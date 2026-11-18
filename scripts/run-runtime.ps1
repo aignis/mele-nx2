@@ -1,15 +1,20 @@
 # Run the built runtime in QEMU and show the HLE trace.
 #
-#   powershell -File scripts/run-runtime.ps1 [-Seconds 20] [-Int] [-Exec] [-Gdb 1234]
+#   powershell -File scripts/run-runtime.ps1 [-Seconds 20] [-Int] [-Exec] [-Gdb 1234] [-LiveDir D:\me1live]
 #
 #   -Int    dump CPU exceptions (ELR/FAR) to out/run-int.log
 #   -Exec   sample the executed PCs to out/run-exec.log (large, short runs only)
 #   -Gdb    expose a QEMU gdbstub on 127.0.0.1:<port> (tools/send_pad_input.py --port)
+#   -LiveDir directory for the live PM4 feed (me1_frame.pm4 + me1_seq), default C:\Temp\.
+#           Exported as ME1_LIVE_DIR and forwarded to the guest on the semihosting
+#           command line (the bare-metal runtime cannot read the host environment).
+#           Give each concurrent QEMU its own directory; no spaces in the path.
 param(
     [int]$Seconds = 20,
     [switch]$Int,
     [switch]$Exec,
-    [int]$Gdb = 0
+    [int]$Gdb = 0,
+    [string]$LiveDir = 'C:\Temp\'
 )
 
 $ErrorActionPreference = 'Continue'
@@ -25,7 +30,14 @@ if ($newest.LastWriteTime -gt (Get-Item $elf).LastWriteTime) {
 
 $outLog = Join-Path $root 'out\run.txt'
 Remove-Item $outLog -ErrorAction SilentlyContinue
-$qargs = @('-M', 'virt', '-cpu', 'max', '-m', '4096', '-nographic', '-semihosting-config', 'enable=on,target=native', '-kernel', $elf)
+if ($LiveDir -match '\s') { throw "-LiveDir no puede contener espacios: $LiveDir" }
+New-Item -ItemType Directory -Force -Path $LiveDir | Out-Null
+$env:ME1_LIVE_DIR = $LiveDir
+# QEMU option values escape ',' as ',,'; the guest accepts '/' or '\' separators.
+$liveArg = 'ME1_LIVE_DIR=' + ($LiveDir -replace '\\', '/' -replace ',', ',,')
+$semi = "enable=on,target=native,arg=me1,arg=$liveArg"
+Write-Host "live feed: $LiveDir" -ForegroundColor Cyan
+$qargs = @('-M', 'virt', '-cpu', 'max', '-m', '4096', '-nographic', '-semihosting-config', $semi, '-kernel', $elf)
 if ($Gdb -gt 0) {
     $qargs += @('-gdb', "tcp:127.0.0.1:$Gdb")
     Write-Host "gdbstub: 127.0.0.1:$Gdb (tools/send_pad_input.py --port $Gdb)" -ForegroundColor Cyan

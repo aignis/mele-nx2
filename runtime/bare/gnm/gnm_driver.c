@@ -18,6 +18,7 @@
 extern uint8_t guest[];
 void me1_log(const char *s, uint64_t v);
 void me1_equeue_signal_flip(int32_t handle, uint64_t flip_arg);
+void me1_puts(const char *s);
 static int seq(const char *a, const char *b) { while (*a && *a == *b) { a++; b++; } return *a == *b; }
 
 #ifndef GNM_GUEST_SIZE
@@ -84,8 +85,15 @@ static unsigned captured;
 static int64_t sh(uint64_t op, void *blk);   /* semihosting, defined below */
 
 #define PM4_RING_BYTES (4u * 1024u * 1024u)
-#define LIVE_FRAME_PATH "C:/Temp/me1_frame.pm4"
-#define LIVE_SEQ_PATH   "C:/Temp/me1_seq"
+/* Base directory: ME1_LIVE_DIR=<dir> on the semihosting command line (run-runtime.ps1
+ * -LiveDir passes it as -semihosting-config arg=...), else C:/Temp/. A bare-metal guest
+ * cannot read the host environment, so the script forwards the variable this way.
+ * The directory must not contain spaces (semihosting joins args with spaces). */
+#define LIVE_DIR_DEFAULT "C:/Temp/"
+#define LIVE_PATH_MAX 512
+static char live_frame_path[LIVE_PATH_MAX], live_seq_path[LIVE_PATH_MAX];
+static uint32_t live_frame_len, live_seq_len;
+static int live_paths_ready;
 static uint8_t pm4_ring[PM4_RING_BYTES];
 static uint32_t pm4_ring_len;
 static uint8_t live_seq;
@@ -105,9 +113,48 @@ static void live_append(uint64_t addr, uint32_t bytes) {
     pm4_ring_len += bytes;
 }
 
+static uint32_t live_join(char *out, const char *dir, uint32_t dn, const char *file) {
+    uint32_t k = 0;
+    for (uint32_t i = 0; i < dn && k < LIVE_PATH_MAX - 32; i++) out[k++] = dir[i];
+    if (k && out[k - 1] != '/' && out[k - 1] != '\\') out[k++] = '/';
+    for (const char *f = file; *f; f++) out[k++] = *f;
+    out[k] = 0;
+    return k;
+}
+
+static void live_paths_init(void) {
+    static char cmd[LIVE_PATH_MAX];
+    static const char key[] = "ME1_LIVE_DIR=";
+    const char *dir = LIVE_DIR_DEFAULT;
+    uint32_t dn = sizeof LIVE_DIR_DEFAULT - 1;
+    uint64_t cb[2] = {(uint64_t)(uintptr_t)cmd, sizeof cmd - 1};
+    if (sh(0x15, cb) == 0) {                        /* SYS_GET_CMDLINE */
+        uint64_t n = cb[1] < sizeof cmd ? cb[1] : sizeof cmd - 1;
+        cmd[n] = 0;
+        for (uint64_t i = 0; i < n; i++) {
+            if (i && cmd[i - 1] != ' ') continue;   /* match at the start of an arg */
+            uint32_t j = 0;
+            while (key[j] && cmd[i + j] == key[j]) j++;
+            if (key[j]) continue;
+            const char *v = cmd + i + j;
+            uint32_t vn = 0;
+            while (v[vn] && v[vn] != ' ') vn++;
+            if (vn) { dir = v; dn = vn; }
+            break;
+        }
+    }
+    live_frame_len = live_join(live_frame_path, dir, dn, "me1_frame.pm4");
+    live_seq_len = live_join(live_seq_path, dir, dn, "me1_seq");
+    live_paths_ready = 1;
+    me1_puts("[live] frame path ");
+    me1_puts(live_frame_path);
+    me1_puts("\n");
+}
+
 static void live_flush(void) {
     uint32_t len = pm4_ring_len;
-    uint64_t ob[3] = {(uint64_t)(uintptr_t)LIVE_FRAME_PATH, 5, sizeof LIVE_FRAME_PATH - 1};
+    if (!live_paths_ready) live_paths_init();
+    uint64_t ob[3] = {(uint64_t)(uintptr_t)live_frame_path, 5, live_frame_len};
     int64_t fd = sh(0x01, ob);                      /* SYS_OPEN, binary write */
     if (fd < 0) {
         me1_log("[live] frame open failed bytes=", len);
@@ -126,7 +173,7 @@ static void live_flush(void) {
 
     /* Signal the new frame only after its bytes are on disk. */
     live_seq++;
-    uint64_t sob[3] = {(uint64_t)(uintptr_t)LIVE_SEQ_PATH, 5, sizeof LIVE_SEQ_PATH - 1};
+    uint64_t sob[3] = {(uint64_t)(uintptr_t)live_seq_path, 5, live_seq_len};
     int64_t sfd = sh(0x01, sob);
     if (sfd >= 0) {
         uint64_t sb[3] = {(uint64_t)sfd, (uint64_t)(uintptr_t)&live_seq, 1};
