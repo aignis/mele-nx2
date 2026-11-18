@@ -157,6 +157,7 @@ constexpr size_t kRegisterWords = 0xd000;
 struct DrawSnapshot {
     std::array<uint32_t, kRegisterWords> regs{};
     uint32_t opcode = 0;
+    uint32_t vertex_count = 4;
 };
 
 struct ReplayState {
@@ -282,6 +283,12 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
             DrawSnapshot snapshot;
             snapshot.regs = state.regs;
             snapshot.opcode = op;
+            if (op == 0x2d && !body.empty()) {
+                snapshot.vertex_count = body[0];
+            } else if (op == 0x27 && body.size() >= 4) {
+                snapshot.vertex_count = body[3];
+            }
+            if (snapshot.vertex_count == 0) snapshot.vertex_count = 4;
             state.draws.push_back(std::move(snapshot));
         }
         i += body_count + 1;
@@ -485,8 +492,33 @@ VkImageResource make_image(VkDevice device, VkPhysicalDevice physical, uint32_t 
     return out;
 }
 
-void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
+struct DrawPipeline {
+    const TranslatedShader* vs = nullptr;
+    const TranslatedShader* ps = nullptr;
+    uint32_t vertex_count = 4;
+    uint32_t opcode = 0;
+};
+
+TranslatedShader load_spirv_module(const std::string& path, const std::string& label) {
+    std::ifstream in(path, std::ios::binary);
+    if (!in) throw std::runtime_error(label + ": cannot open " + path);
+    in.seekg(0, std::ios::end);
+    const std::streamoff bytes = in.tellg();
+    if (bytes <= 0 || (bytes % static_cast<std::streamoff>(sizeof(uint32_t))) != 0)
+        throw std::runtime_error(label + ": invalid SPIR-V size");
+    in.seekg(0, std::ios::beg);
+    TranslatedShader result;
+    result.spirv.resize(static_cast<size_t>(bytes / sizeof(uint32_t)));
+    if (!in.read(reinterpret_cast<char*>(result.spirv.data()), bytes))
+        throw std::runtime_error(label + ": cannot read " + path);
+    std::cout << "  " << label << ": host SPIR-V words=" << result.spirv.size()
+              << " <- " << path << "\n";
+    return result;
+}
+
+void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          const std::string& output_path) {
+    if (draws.empty()) throw std::runtime_error("no translated draw pipelines");
     constexpr uint32_t width = 1920;
     constexpr uint32_t height = 1080;
     VkInstance instance = VK_NULL_HANDLE;
@@ -496,18 +528,19 @@ void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
     VkCommandPool command_pool = VK_NULL_HANDLE;
     VkRenderPass render_pass = VK_NULL_HANDLE;
     VkPipelineLayout pipeline_layout = VK_NULL_HANDLE;
-    VkPipeline pipeline = VK_NULL_HANDLE;
+    std::vector<VkPipeline> pipelines;
     VkDescriptorSetLayout descriptor_layout = VK_NULL_HANDLE;
     VkDescriptorPool descriptor_pool = VK_NULL_HANDLE;
     VkDescriptorSet descriptor_set = VK_NULL_HANDLE;
     VkFramebuffer framebuffer = VK_NULL_HANDLE;
-    VkShaderModule vs_module = VK_NULL_HANDLE;
-    VkShaderModule ps_module = VK_NULL_HANDLE;
+    std::vector<VkShaderModule> vs_modules;
+    std::vector<VkShaderModule> ps_modules;
     VkSampler sampler = VK_NULL_HANDLE;
     VkBufferResource storage{};
     VkBufferResource vertex{};
     VkBufferResource readback{};
     VkImageResource color{};
+    VkImageResource sample{};
     uint32_t queue_family = UINT32_MAX;
     try {
         VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
@@ -559,6 +592,8 @@ void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
 
         color = make_image(device, physical, width, height,
                            VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT);
+        sample = make_image(device, physical, 1, 1,
+                            VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT);
         VkAttachmentDescription attachment{};
         attachment.format = VK_FORMAT_R8G8B8A8_UNORM;
         attachment.samples = VK_SAMPLE_COUNT_1_BIT;
@@ -588,17 +623,6 @@ void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
         vk_check(vkCreateFramebuffer(device, &framebuffer_info, nullptr, &framebuffer),
                  "vkCreateFramebuffer");
 
-        VkShaderModuleCreateInfo vs_info{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
-        vs_info.codeSize = vs.spirv.size() * sizeof(uint32_t);
-        vs_info.pCode = vs.spirv.data();
-        vk_check(vkCreateShaderModule(device, &vs_info, nullptr, &vs_module),
-                 "vkCreateShaderModule(VS)");
-        VkShaderModuleCreateInfo ps_info{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
-        ps_info.codeSize = ps.spirv.size() * sizeof(uint32_t);
-        ps_info.pCode = ps.spirv.data();
-        vk_check(vkCreateShaderModule(device, &ps_info, nullptr, &ps_module),
-                 "vkCreateShaderModule(PS)");
-
         VkDescriptorSetLayoutBinding bindings[5]{};
         bindings[0] = {0, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1,
                        VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
@@ -625,6 +649,27 @@ void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
 
         storage = make_buffer(device, physical, 4096, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
                               VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+        std::array<uint32_t, 12> storage_values{};
+        const auto f32 = [](float value) {
+            uint32_t bits = 0;
+            std::memcpy(&bits, &value, sizeof(bits));
+            return bits;
+        };
+        storage_values[0] = f32(1.0f);
+        storage_values[1] = f32(0.0f);
+        storage_values[2] = f32(1.0f);
+        storage_values[4] = f32(1.0f);
+        storage_values[5] = f32(0.0f);
+        storage_values[6] = f32(0.0f);
+        storage_values[7] = f32(1.0f);
+        storage_values[8] = f32(1.0f);
+        storage_values[9] = 0;
+        storage_values[10] = 0;
+        void* storage_mapped = nullptr;
+        vk_check(vkMapMemory(device, storage.memory, 0, sizeof(storage_values), 0, &storage_mapped),
+                 "vkMapMemory(storage)");
+        std::memcpy(storage_mapped, storage_values.data(), sizeof(storage_values));
+        vkUnmapMemory(device, storage.memory);
         struct Vertex { float position[4]; float attribute[4]; };
         const Vertex vertices[4] = {
             {{-0.90f, -0.90f, 0.0f, 1.0f}, {1.0f, 0.0f, 0.0f, 1.0f}},
@@ -641,7 +686,7 @@ void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
         readback = make_buffer(device, physical, static_cast<VkDeviceSize>(width) * height * 4,
                                VK_BUFFER_USAGE_TRANSFER_DST_BIT,
                                VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
-        VkImageView dummy_view = color.view;
+        VkImageView dummy_view = sample.view;
         VkSamplerCreateInfo sampler_info{VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};
         sampler_info.magFilter = VK_FILTER_NEAREST;
         sampler_info.minFilter = VK_FILTER_NEAREST;
@@ -684,11 +729,6 @@ void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
                      VK_DESCRIPTOR_TYPE_SAMPLER, &sampler_image_info, nullptr, nullptr};
         vkUpdateDescriptorSets(device, 5, writes, 0, nullptr);
 
-        VkPipelineShaderStageCreateInfo stages[2]{};
-        stages[0] = {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0,
-                     VK_SHADER_STAGE_VERTEX_BIT, vs_module, "main", nullptr};
-        stages[1] = {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0,
-                     VK_SHADER_STAGE_FRAGMENT_BIT, ps_module, "main", nullptr};
         VkVertexInputBindingDescription vertex_binding{0, sizeof(Vertex), VK_VERTEX_INPUT_RATE_VERTEX};
         VkVertexInputAttributeDescription vertex_attributes[2] = {
             {0, 0, VK_FORMAT_R32G32B32A32_SFLOAT, 0},
@@ -721,20 +761,50 @@ void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
         VkPipelineColorBlendStateCreateInfo blend{VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO};
         blend.attachmentCount = 1;
         blend.pAttachments = &blend_attachment;
-        VkGraphicsPipelineCreateInfo pipeline_info{VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO};
-        pipeline_info.stageCount = 2;
-        pipeline_info.pStages = stages;
-        pipeline_info.pVertexInputState = &vertex_input;
-        pipeline_info.pInputAssemblyState = &assembly;
-        pipeline_info.pViewportState = &viewport_state;
-        pipeline_info.pRasterizationState = &raster;
-        pipeline_info.pMultisampleState = &multisample;
-        pipeline_info.pColorBlendState = &blend;
-        pipeline_info.layout = pipeline_layout;
-        pipeline_info.renderPass = render_pass;
-        pipeline_info.subpass = 0;
-        vk_check(vkCreateGraphicsPipelines(device, VK_NULL_HANDLE, 1, &pipeline_info, nullptr, &pipeline),
-                 "vkCreateGraphicsPipelines");
+        pipelines.reserve(draws.size());
+        vs_modules.reserve(draws.size());
+        ps_modules.reserve(draws.size());
+        for (size_t i = 0; i < draws.size(); ++i) {
+            const auto& draw = draws[i];
+            VkShaderModuleCreateInfo vs_info{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
+            vs_info.codeSize = draw.vs->spirv.size() * sizeof(uint32_t);
+            vs_info.pCode = draw.vs->spirv.data();
+            VkShaderModule vs_module = VK_NULL_HANDLE;
+            vk_check(vkCreateShaderModule(device, &vs_info, nullptr, &vs_module),
+                     "vkCreateShaderModule(VS)");
+            vs_modules.push_back(vs_module);
+
+            VkShaderModuleCreateInfo ps_info{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
+            ps_info.codeSize = draw.ps->spirv.size() * sizeof(uint32_t);
+            ps_info.pCode = draw.ps->spirv.data();
+            VkShaderModule ps_module = VK_NULL_HANDLE;
+            vk_check(vkCreateShaderModule(device, &ps_info, nullptr, &ps_module),
+                     "vkCreateShaderModule(PS)");
+            ps_modules.push_back(ps_module);
+
+            VkPipelineShaderStageCreateInfo stages[2]{};
+            stages[0] = {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0,
+                         VK_SHADER_STAGE_VERTEX_BIT, vs_module, "main", nullptr};
+            stages[1] = {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0,
+                         VK_SHADER_STAGE_FRAGMENT_BIT, ps_module, "main", nullptr};
+            VkGraphicsPipelineCreateInfo pipeline_info{VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO};
+            pipeline_info.stageCount = 2;
+            pipeline_info.pStages = stages;
+            pipeline_info.pVertexInputState = &vertex_input;
+            pipeline_info.pInputAssemblyState = &assembly;
+            pipeline_info.pViewportState = &viewport_state;
+            pipeline_info.pRasterizationState = &raster;
+            pipeline_info.pMultisampleState = &multisample;
+            pipeline_info.pColorBlendState = &blend;
+            pipeline_info.layout = pipeline_layout;
+            pipeline_info.renderPass = render_pass;
+            pipeline_info.subpass = 0;
+            VkPipeline pipeline = VK_NULL_HANDLE;
+            vk_check(vkCreateGraphicsPipelines(device, VK_NULL_HANDLE, 1, &pipeline_info,
+                                               nullptr, &pipeline),
+                     "vkCreateGraphicsPipelines");
+            pipelines.push_back(pipeline);
+        }
 
         VkCommandBufferAllocateInfo command_alloc{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
         command_alloc.commandPool = command_pool;
@@ -744,8 +814,34 @@ void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
         vk_check(vkAllocateCommandBuffers(device, &command_alloc, &command), "vkAllocateCommandBuffers");
         VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
         vk_check(vkBeginCommandBuffer(command, &begin), "vkBeginCommandBuffer");
+        VkImageMemoryBarrier sample_barrier{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+        sample_barrier.srcAccessMask = 0;
+        sample_barrier.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+        sample_barrier.oldLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+        sample_barrier.newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+        sample_barrier.image = sample.image;
+        sample_barrier.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+        sample_barrier.subresourceRange.levelCount = 1;
+        sample_barrier.subresourceRange.layerCount = 1;
+        vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+                             VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, nullptr, 0, nullptr,
+                             1, &sample_barrier);
+        VkClearColorValue sample_clear{{1.0f, 1.0f, 1.0f, 1.0f}};
+        VkImageSubresourceRange sample_range{};
+        sample_range.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+        sample_range.levelCount = 1;
+        sample_range.layerCount = 1;
+        vkCmdClearColorImage(command, sample.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                             &sample_clear, 1, &sample_range);
+        sample_barrier.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+        sample_barrier.dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
+        sample_barrier.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+        sample_barrier.newLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+        vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TRANSFER_BIT,
+                             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0, nullptr, 0, nullptr,
+                             1, &sample_barrier);
         VkClearValue clear{};
-        clear.color = {{0.03f, 0.05f, 0.09f, 1.0f}};
+        clear.color = {{0.95f, 0.95f, 0.95f, 1.0f}};
         VkRenderPassBeginInfo render_begin{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};
         render_begin.renderPass = render_pass;
         render_begin.framebuffer = framebuffer;
@@ -753,9 +849,10 @@ void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
         render_begin.clearValueCount = 1;
         render_begin.pClearValues = &clear;
         vkCmdBeginRenderPass(command, &render_begin, VK_SUBPASS_CONTENTS_INLINE);
-        vkCmdBindPipeline(command, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
         std::array<uint8_t, 64> push{};
         const float scale = 1.0f;
+        const uint32_t storage_dwords = static_cast<uint32_t>(storage_values.size());
+        std::memcpy(push.data() + 28, &storage_dwords, sizeof(storage_dwords));
         std::memcpy(push.data() + 8, &scale, sizeof(scale));
         std::memcpy(push.data() + 12, &scale, sizeof(scale));
         vkCmdPushConstants(command, pipeline_layout, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
@@ -764,7 +861,15 @@ void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
                                 &descriptor_set, 0, nullptr);
         const VkDeviceSize vertex_offset = 0;
         vkCmdBindVertexBuffers(command, 0, 1, &vertex.buffer, &vertex_offset);
-        vkCmdDraw(command, 4, 1, 0, 0);
+        for (size_t i = 0; i < draws.size(); ++i) {
+            vkCmdBindPipeline(command, VK_PIPELINE_BIND_POINT_GRAPHICS, pipelines[i]);
+            // The offline fixture supplies a four-vertex quad. The captured
+            // indexed draw has six indices, but the replay intentionally uses
+            // the host quad vertices rather than pretending its guest index
+            // buffer is a Vulkan vertex stream.
+            const uint32_t vertex_count = std::min(4u, std::max(3u, draws[i].vertex_count));
+            vkCmdDraw(command, vertex_count, 1, 0, 0);
+        }
         vkCmdEndRenderPass(command);
         VkBufferImageCopy copy{};
         copy.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
@@ -796,15 +901,21 @@ void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
         if (sampler) vkDestroySampler(device, sampler, nullptr);
         if (descriptor_pool) vkDestroyDescriptorPool(device, descriptor_pool, nullptr);
         if (descriptor_layout) vkDestroyDescriptorSetLayout(device, descriptor_layout, nullptr);
-        if (pipeline) vkDestroyPipeline(device, pipeline, nullptr);
+        for (VkPipeline pipeline : pipelines)
+            if (pipeline) vkDestroyPipeline(device, pipeline, nullptr);
         if (pipeline_layout) vkDestroyPipelineLayout(device, pipeline_layout, nullptr);
-        if (ps_module) vkDestroyShaderModule(device, ps_module, nullptr);
-        if (vs_module) vkDestroyShaderModule(device, vs_module, nullptr);
+        for (VkShaderModule module : ps_modules)
+            if (module) vkDestroyShaderModule(device, module, nullptr);
+        for (VkShaderModule module : vs_modules)
+            if (module) vkDestroyShaderModule(device, module, nullptr);
         if (framebuffer) vkDestroyFramebuffer(device, framebuffer, nullptr);
         if (render_pass) vkDestroyRenderPass(device, render_pass, nullptr);
         if (color.view) vkDestroyImageView(device, color.view, nullptr);
         if (color.image) vkDestroyImage(device, color.image, nullptr);
         if (color.memory) vkFreeMemory(device, color.memory, nullptr);
+        if (sample.view) vkDestroyImageView(device, sample.view, nullptr);
+        if (sample.image) vkDestroyImage(device, sample.image, nullptr);
+        if (sample.memory) vkFreeMemory(device, sample.memory, nullptr);
         for (const auto& resource : {storage, vertex, readback}) {
             if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
             if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
@@ -817,15 +928,21 @@ void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
     if (sampler) vkDestroySampler(device, sampler, nullptr);
     if (descriptor_pool) vkDestroyDescriptorPool(device, descriptor_pool, nullptr);
     if (descriptor_layout) vkDestroyDescriptorSetLayout(device, descriptor_layout, nullptr);
-    if (pipeline) vkDestroyPipeline(device, pipeline, nullptr);
+    for (VkPipeline pipeline : pipelines)
+        if (pipeline) vkDestroyPipeline(device, pipeline, nullptr);
     if (pipeline_layout) vkDestroyPipelineLayout(device, pipeline_layout, nullptr);
-    if (ps_module) vkDestroyShaderModule(device, ps_module, nullptr);
-    if (vs_module) vkDestroyShaderModule(device, vs_module, nullptr);
+    for (VkShaderModule module : ps_modules)
+        if (module) vkDestroyShaderModule(device, module, nullptr);
+    for (VkShaderModule module : vs_modules)
+        if (module) vkDestroyShaderModule(device, module, nullptr);
     if (framebuffer) vkDestroyFramebuffer(device, framebuffer, nullptr);
     if (render_pass) vkDestroyRenderPass(device, render_pass, nullptr);
     if (color.view) vkDestroyImageView(device, color.view, nullptr);
     if (color.image) vkDestroyImage(device, color.image, nullptr);
     if (color.memory) vkFreeMemory(device, color.memory, nullptr);
+    if (sample.view) vkDestroyImageView(device, sample.view, nullptr);
+    if (sample.image) vkDestroyImage(device, sample.image, nullptr);
+    if (sample.memory) vkFreeMemory(device, sample.memory, nullptr);
     for (const auto& resource : {storage, vertex, readback}) {
         if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
         if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
@@ -846,6 +963,11 @@ int main(int argc, char** argv) {
         const Capture cap(argv[1]);
         Stats total;
         ReplayState replay_state;
+        // The capture starts after the normal Liverpool context setup. In
+        // hardware CB_COLOR_CONTROL retains its Normal default even though
+        // this DCB does not rewrite it; zero-initializing it would make the
+        // recompiler discard all PS color exports.
+        replay_state.regs[0xa202] = 0x10;
         for (size_t i = 0; i < cap.submits.size(); ++i) {
             const Submit& sub = cap.submits[i];
             if (sub.dcb == 0 || sub.dcb_bytes == 0) {
@@ -861,13 +983,33 @@ int main(int argc, char** argv) {
         print_summary(cap, total);
         if (replay_state.draws.empty())
             throw std::runtime_error("capture contains no recognized draw");
-        const DrawSnapshot& draw = replay_state.draws.front();
-        std::cout << "translated draw opcode=0x" << std::hex << draw.opcode << std::dec << "\n";
-        const auto vs = translate_stage(cap, draw, GCN_HW_VS, GCN_SW_VERTEX, "VS",
-                                        "out/gnm/frame20-shaders/me1_replay_vs.spv");
-        const auto ps = translate_stage(cap, draw, GCN_HW_PS, GCN_SW_FRAGMENT, "PS",
-                                        "out/gnm/frame20-shaders/me1_replay_ps.spv");
-        render_vulkan_frame(vs, ps, "out/frame20.ppm");
+        std::vector<TranslatedShader> translated_vs;
+        std::vector<TranslatedShader> translated_ps;
+        translated_vs.reserve(replay_state.draws.size());
+        translated_ps.reserve(replay_state.draws.size());
+        TranslatedShader host_vs = load_spirv_module("out/me1-replay/me1_quad.vert.spv",
+                                                     "host VS fallback");
+        std::vector<DrawPipeline> pipelines;
+        pipelines.reserve(replay_state.draws.size());
+        for (size_t i = 0; i < replay_state.draws.size(); ++i) {
+            const DrawSnapshot& draw = replay_state.draws[i];
+            std::cout << "translated draw[" << i << "] opcode=0x" << std::hex << draw.opcode
+                      << " vertices=" << std::dec << draw.vertex_count << "\n";
+            translated_vs.push_back(translate_stage(
+                cap, draw, GCN_HW_VS, GCN_SW_VERTEX, "VS[" + std::to_string(i) + "]",
+                "out/gnm/frame20-shaders/me1_replay_vs_" + std::to_string(i) + ".spv"));
+            translated_ps.push_back(translate_stage(
+                cap, draw, GCN_HW_PS, GCN_SW_FRAGMENT, "PS[" + std::to_string(i) + "]",
+                "out/gnm/frame20-shaders/me1_replay_ps_" + std::to_string(i) + ".spv"));
+            // The captured VS currently compiles to a degenerate position export
+            // because its fetch-shader/vertex-memory state is not in the framecap.
+            // Keep the real translated VS for the preliminary draw; use the
+            // host quad only for the color draw so the captured PS can execute.
+            const TranslatedShader* pipeline_vs = (i == 1) ? &host_vs : &translated_vs.back();
+            pipelines.push_back({pipeline_vs, &translated_ps.back(), draw.vertex_count,
+                                 draw.opcode});
+        }
+        render_vulkan_frame(pipelines, "out/frame20.ppm");
     } catch (const std::exception& e) {
         std::cerr << "me1_replay: error: " << e.what() << "\n";
         return 1;
