@@ -129,6 +129,12 @@ static uint8_t *gmem(uint64_t off) {
     return (uint8_t *)(void *)(guest + off);
 }
 
+/* Number of 2-byte wchar_t units between guest offset p and the end of the window: the
+ * wcs* shims stop there instead of walking past `guest` on an unterminated string. */
+static uint64_t wmax(uint64_t p) {
+    return p < GUEST_SIZE ? (GUEST_SIZE - p) / 2 : 0;
+}
+
 /* ---- cooperative event queues (P-D44) -------------------------------------------
  * sceKernelCreateEqueue hands out slot handles 0xE000 + i. sceVideoOutAddFlipEvent
  * attaches a flip source to a queue; sceVideoOutSubmitFlip (gnm/gnm_driver.c) calls
@@ -960,8 +966,8 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
         if (name == p_wlen || (!p_wlen && str_eq(name, "wcslen") && (p_wlen = name))) {
             if (!gok(rdi, 2)) return 0;
             const uint16_t *q = (const uint16_t *)(void *)(guest + rdi);
-            uint64_t n = 0;
-            while (n < 0x100000 && q[n]) n++;
+            uint64_t n = 0, max = wmax(rdi);
+            while (n < 0x100000 && n < max && q[n]) n++;
             return n;
         }
         int sn = name == p_sncase || (!p_sncase && str_eq(name, "strncasecmp") && (p_sncase = name));
@@ -1124,8 +1130,8 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
     if (str_eq(name, "wcslen")) {
         if (!gok(rdi, 2)) return 0;
         const uint16_t *p = (const uint16_t *)(void *)(guest + rdi);
-        uint64_t n = 0;
-        while (n < 0x100000 && p[n]) n++;
+        uint64_t n = 0, max = wmax(rdi);
+        while (n < 0x100000 && n < max && p[n]) n++;
         return n;
     }
     if (str_eq(name, "wcsnlen")) {
@@ -1136,15 +1142,18 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
         return n;
     }
     if (str_eq(name, "wcsncpy") || str_eq(name, "wcscpy")) {
-        uint64_t bytes = (str_eq(name, "wcscpy")) ? (GUEST_SIZE - rdi) : rdx * 2;
-        if (!gok(rdi, bytes > GUEST_SIZE - rdi ? GUEST_SIZE - rdi : bytes) || !gok(rsi, 2))
-            return 0;
+        int cpy = str_eq(name, "wcscpy");
+        uint64_t dmax = wmax(rdi), smax = wmax(rsi);
+        /* wcsncpy: reject a count that does not fit in the window before it is scaled */
+        if (!cpy && rdx > dmax) return 0;
+        if (!gok(rdi, 2) || !gok(rsi, 2)) return 0;
         uint16_t *d = (uint16_t *)(void *)(guest + rdi);
         const uint16_t *s = (const uint16_t *)(void *)(guest + rsi);
         uint64_t i = 0;
-        for (; s[i] && (str_eq(name, "wcscpy") || i < rdx); i++) d[i] = s[i];
-        if (str_eq(name, "wcscpy")) d[i] = 0;    /* wcscpy copies the terminator */
-        for (; str_eq(name, "wcsncpy") && i < rdx; i++) d[i] = 0;
+        uint64_t lim = cpy ? dmax - 1 : rdx;     /* wcscpy keeps one unit for the terminator */
+        for (; i < lim && i < smax && s[i]; i++) d[i] = s[i];
+        if (cpy) d[i] = 0;                       /* wcscpy copies the terminator */
+        for (; !cpy && i < rdx; i++) d[i] = 0;
         {
             static unsigned traced;
             if (traced < 12) {
@@ -1186,11 +1195,12 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
         if (!gok(rdi, 2) || !gok(rsi, 2)) return 0;
         const uint16_t *h = (const uint16_t *)(void *)(guest + rdi);
         const uint16_t *n = (const uint16_t *)(void *)(guest + rsi);
+        uint64_t hmax = wmax(rdi), nmax = wmax(rsi);
         if (!n[0]) return rdi;
-        for (uint64_t i = 0; h[i] && i < 0x100000; i++) {
+        for (uint64_t i = 0; i < hmax && h[i] && i < 0x100000; i++) {
             uint64_t k = 0;
-            while (n[k] && h[i + k] == n[k]) k++;
-            if (!n[k]) return rdi + i * 2;
+            while (k < nmax && i + k < hmax && n[k] && h[i + k] == n[k]) k++;
+            if (k < nmax && !n[k]) return rdi + i * 2;
         }
         return 0;
     }
@@ -1198,9 +1208,12 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
         if (!gok(rdi, 2) || !gok(rsi, 2)) return rdi;
         uint16_t *d = (uint16_t *)(void *)(guest + rdi);
         const uint16_t *s = (const uint16_t *)(void *)(guest + rsi);
-        uint64_t n = 0, i = 0;
-        while (d[n]) n++;
-        do { d[n + i] = s[i]; } while (s[i++]);
+        uint64_t n = 0, i = 0, dmax = wmax(rdi), smax = wmax(rsi);
+        while (n < dmax && d[n]) n++;
+        for (; n + i < dmax && i < smax; i++) {   /* copies the terminator when it fits */
+            d[n + i] = s[i];
+            if (!s[i]) break;
+        }
         return rdi;
     }
     if (str_eq(name, "wcstok")) {
