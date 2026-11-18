@@ -2,6 +2,8 @@
 
 ## Objetivo
 
+- Siguiente prueba: end-to-end QEMU + `me1_replay --live` tras el aviso del orquestador de que finalizó el smoke del Ejecutor 2. El dump actual es cero; de-tiling macro queda pendiente de parámetros GPU y datos reales.
+
 ### Diagnóstico T# y de-tiling (Ejecutor 1)
 - Implementados lectura lineal, micro-tiling 1D de 32 bits y conversión de canales float sin signo; los modos no soportados producen diagnóstico sin detener el replay.
 - El T# real PS1 indica base `0xb520000`, pitch 1920, tile mode 14 (`Thin2DThin`, macro-tiled). En shadPS4 los bits 115:112 son `last_level`, no `array_mode`; este se deriva del tile mode. Se necesita de-tiling macro de shadPS4 antes de poder validar los 16 píxeles reales.

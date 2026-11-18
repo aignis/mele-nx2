@@ -189,6 +189,9 @@ const uint8_t* decode_gcn_image(const uint32_t* t_sharp, const VramRegion& vram,
             : x0 | (y0 << 1) | (x1 << 2) | (y1 << 3) | (x2 << 4) | (y2 << 5);
         offset = ((static_cast<uint64_t>(y / 8) * (image.pitch / 8) + x / 8) * 64 + pixel) * 4;
     } else {
+        // TODO: implement shadPS4-compatible macro de-tiling for tile 14
+        // (Thin2DThin); determine the GPU pipe/bank and macro-tile parameters
+        // for the captured surface before attempting to decode real pixels.
         throw std::runtime_error("unsupported GCN tile mode " + std::to_string(tile));
     }
     return vram.at(image.base_address + offset, 4);
