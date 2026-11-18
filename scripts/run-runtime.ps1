@@ -1,13 +1,15 @@
 # Run the built runtime in QEMU and show the HLE trace.
 #
-#   powershell -File scripts/run-runtime.ps1 [-Seconds 20] [-Int] [-Exec]
+#   powershell -File scripts/run-runtime.ps1 [-Seconds 20] [-Int] [-Exec] [-Gdb 1234]
 #
 #   -Int    dump CPU exceptions (ELR/FAR) to out/run-int.log
 #   -Exec   sample the executed PCs to out/run-exec.log (large, short runs only)
+#   -Gdb    expose a QEMU gdbstub on 127.0.0.1:<port> (tools/send_pad_input.py --port)
 param(
     [int]$Seconds = 20,
     [switch]$Int,
-    [switch]$Exec
+    [switch]$Exec,
+    [int]$Gdb = 0
 )
 
 $ErrorActionPreference = 'Continue'
@@ -24,6 +26,10 @@ if ($newest.LastWriteTime -gt (Get-Item $elf).LastWriteTime) {
 $outLog = Join-Path $root 'out\run.txt'
 Remove-Item $outLog -ErrorAction SilentlyContinue
 $qargs = @('-M', 'virt', '-cpu', 'max', '-m', '4096', '-nographic', '-semihosting-config', 'enable=on,target=native', '-kernel', $elf)
+if ($Gdb -gt 0) {
+    $qargs += @('-gdb', "tcp:127.0.0.1:$Gdb")
+    Write-Host "gdbstub: 127.0.0.1:$Gdb (tools/send_pad_input.py --port $Gdb)" -ForegroundColor Cyan
+}
 if ($Int) {
     $intLog = Join-Path $root 'out\run-int.log'
     Remove-Item $intLog -ErrorAction SilentlyContinue
