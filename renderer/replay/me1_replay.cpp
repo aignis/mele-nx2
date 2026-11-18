@@ -1,0 +1,876 @@
+// Offline ME1 PM4 replay and shader/Vulkan smoke renderer.
+//
+// It consumes the raw ME1FRAME snapshot written by
+// runtime/bare/gnm/gnm_driver.c, resolves guest addresses into its captured
+// ranges, walks the DCB, reuses shadPS4's GCN recompiler, and submits the
+// translated first draw to a headless Vulkan framebuffer.
+
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <map>
+#include <set>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+#include <gcn_recompiler.h>
+#include <vulkan/vulkan.h>
+
+namespace {
+
+constexpr uint32_t kMagic0 = 0x4631454d; // ME1FRAME, little endian
+constexpr uint32_t kMagic1 = 0x454d4152;
+
+struct Range {
+    uint64_t guest = 0;
+    uint64_t size = 0;
+    size_t file_offset = 0;
+};
+
+struct Submit {
+    uint64_t dcb = 0;
+    uint64_t dcb_bytes = 0;
+    uint64_t ccb = 0;
+    uint64_t ccb_bytes = 0;
+};
+
+struct Capture {
+    std::vector<uint8_t> bytes;
+    uint32_t version = 0;
+    std::vector<Submit> submits;
+    std::vector<Range> ranges;
+
+    static uint32_t u32(const std::vector<uint8_t>& b, size_t off) {
+        if (off + 4 > b.size()) throw std::runtime_error("truncated u32");
+        uint32_t v;
+        std::memcpy(&v, b.data() + off, sizeof(v));
+        return v;
+    }
+    static uint64_t u64(const std::vector<uint8_t>& b, size_t off) {
+        if (off + 8 > b.size()) throw std::runtime_error("truncated u64");
+        uint64_t v;
+        std::memcpy(&v, b.data() + off, sizeof(v));
+        return v;
+    }
+
+    explicit Capture(const std::string& path) {
+        std::ifstream in(path, std::ios::binary | std::ios::ate);
+        if (!in) throw std::runtime_error("cannot open capture: " + path);
+        const auto n = in.tellg();
+        if (n < 0) throw std::runtime_error("cannot stat capture");
+        bytes.resize(static_cast<size_t>(n));
+        in.seekg(0);
+        if (!bytes.empty() && !in.read(reinterpret_cast<char*>(bytes.data()), n))
+            throw std::runtime_error("cannot read capture");
+        if (bytes.size() < 24) throw std::runtime_error("capture header is truncated");
+        if (u32(bytes, 0) != kMagic0 || u32(bytes, 4) != kMagic1)
+            throw std::runtime_error("not an ME1FRAME capture");
+        version = u32(bytes, 8);
+        if (version != 1) throw std::runtime_error("unsupported ME1FRAME version");
+        const uint32_t nsub = u32(bytes, 12);
+        const uint32_t nrange = u32(bytes, 16);
+        if (u32(bytes, 20) != 0) throw std::runtime_error("nonzero reserved header");
+
+        size_t off = 24;
+        if (nsub > (bytes.size() - off) / 32) throw std::runtime_error("bad submit count");
+        submits.reserve(nsub);
+        for (uint32_t i = 0; i < nsub; ++i) {
+            submits.push_back({u64(bytes, off), u64(bytes, off + 8),
+                               u64(bytes, off + 16), u64(bytes, off + 24)});
+            off += 32;
+        }
+        ranges.reserve(nrange);
+        for (uint32_t i = 0; i < nrange; ++i) {
+            if (off + 16 > bytes.size()) throw std::runtime_error("truncated range table");
+            const uint64_t guest = u64(bytes, off);
+            const uint64_t size = u64(bytes, off + 8);
+            off += 16;
+            if (size > bytes.size() - off) throw std::runtime_error("truncated range data");
+            ranges.push_back({guest, size, off});
+            off += static_cast<size_t>(size);
+        }
+        if (off != bytes.size()) throw std::runtime_error("trailing capture bytes");
+    }
+
+    std::vector<uint8_t> read(uint64_t guest, uint64_t size) const {
+        for (const Range& r : ranges) {
+            if (guest >= r.guest && size <= r.size && guest - r.guest <= r.size - size) {
+                const size_t off = r.file_offset + static_cast<size_t>(guest - r.guest);
+                return std::vector<uint8_t>(bytes.begin() + off,
+                                            bytes.begin() + off + static_cast<size_t>(size));
+            }
+        }
+        std::ostringstream msg;
+        msg << "guest address is outside captured ranges: 0x" << std::hex << guest
+            << "+0x" << size;
+        throw std::runtime_error(msg.str());
+    }
+
+    std::vector<uint32_t> dwords(uint64_t guest, uint64_t size) const {
+        if ((size & 3) != 0) throw std::runtime_error("PM4 byte size is not dword aligned");
+        const auto raw = read(guest, size);
+        std::vector<uint32_t> out(raw.size() / 4);
+        if (!raw.empty()) std::memcpy(out.data(), raw.data(), raw.size());
+        return out;
+    }
+};
+
+struct Stats {
+    uint64_t packets = 0;
+    uint64_t type2 = 0;
+    uint64_t type3 = 0;
+    uint64_t nop = 0;
+    uint64_t register_packets = 0;
+    uint64_t config_registers = 0;
+    uint64_t context_registers = 0;
+    uint64_t shader_registers = 0;
+    uint64_t uconfig_registers = 0;
+    uint64_t dma = 0;
+    uint64_t index_type = 0;
+    uint64_t num_instances = 0;
+    uint64_t draw_index_auto = 0;
+    uint64_t draw_index_2 = 0;
+    uint64_t dispatch_direct = 0;
+    uint64_t dispatch_indirect = 0;
+    uint64_t events = 0;
+    uint64_t waits = 0;
+    uint64_t acquire = 0;
+    uint64_t indirect = 0;
+    uint64_t unknown = 0;
+    std::map<uint32_t, uint64_t> opcodes;
+    std::set<uint64_t> vs_shaders;
+    std::set<uint64_t> ps_shaders;
+    std::set<uint64_t> cs_shaders;
+    std::set<uint64_t> color_targets;
+};
+
+constexpr size_t kRegisterWords = 0xd000;
+
+struct DrawSnapshot {
+    std::array<uint32_t, kRegisterWords> regs{};
+    uint32_t opcode = 0;
+};
+
+struct ReplayState {
+    std::array<uint32_t, kRegisterWords> regs{};
+    std::vector<DrawSnapshot> draws;
+};
+
+const char* opcode_name(uint32_t op) {
+    switch (op) {
+    case 0x10: return "NOP";
+    case 0x15: return "DISPATCH_DIRECT";
+    case 0x16: return "DISPATCH_INDIRECT";
+    case 0x27: return "DRAW_INDEX_2";
+    case 0x2d: return "DRAW_INDEX_AUTO";
+    case 0x2a: return "INDEX_TYPE";
+    case 0x2f: return "NUM_INSTANCES";
+    case 0x37: return "WRITE_DATA";
+    case 0x3c: return "WAIT_REG_MEM";
+    case 0x3f: return "INDIRECT_BUFFER";
+    case 0x46: return "EVENT_WRITE";
+    case 0x47: return "EVENT_WRITE_EOP";
+    case 0x48: return "EVENT_WRITE_EOS";
+    case 0x49: return "RELEASE_MEM";
+    case 0x50: return "DMA_DATA";
+    case 0x58: return "ACQUIRE_MEM";
+    case 0x68: return "SET_CONFIG_REG";
+    case 0x69: return "SET_CONTEXT_REG";
+    case 0x76: return "SET_SH_REG";
+    case 0x79: return "SET_UCONFIG_REG";
+    default: return nullptr;
+    }
+}
+
+void add_shader(std::set<uint64_t>& set, const std::vector<uint32_t>& body) {
+    if (body.size() >= 2) set.insert(static_cast<uint64_t>(body[1]) << 8);
+}
+
+void process_registers(uint32_t op, const std::vector<uint32_t>& body, Stats& s,
+                       ReplayState& state) {
+    if (body.empty()) return;
+    ++s.register_packets;
+    const uint32_t reg = body[0] & 0xffff;
+    const uint64_t values = body.size() - 1;
+    uint32_t base = 0;
+    switch (op) {
+    case 0x68: s.config_registers += values; base = 0x2000; break;
+    case 0x69:
+        s.context_registers += values;
+        base = 0xa000;
+        // CB_COLOR0_BASE in the PM4 context-register space.
+        if (reg == 0x318 && body.size() >= 2)
+            s.color_targets.insert(static_cast<uint64_t>(body[1]) << 8);
+        break;
+    case 0x76:
+        s.shader_registers += values;
+        base = 0x2c00;
+        // SPI_SHADER_PGM_LO_VS/PS and COMPUTE_PGM_LO offsets in SH space.
+        if (reg == 0x48) add_shader(s.vs_shaders, body);
+        else if (reg == 0x08) add_shader(s.ps_shaders, body);
+        else if (reg == 0x208) add_shader(s.cs_shaders, body);
+        break;
+    case 0x79: s.uconfig_registers += values; base = 0xc000; break;
+    default: break;
+    }
+    if (base != 0) {
+        for (size_t i = 1; i < body.size(); ++i) {
+            const uint32_t index = base + reg + static_cast<uint32_t>(i - 1);
+            if (index < state.regs.size()) state.regs[index] = body[i];
+        }
+    }
+}
+
+void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& state) {
+    size_t i = 0;
+    while (i < words.size()) {
+        const size_t packet_offset = i;
+        const uint32_t h = words[i];
+        const uint32_t type = h >> 30;
+        if (type == 2) {
+            ++s.type2;
+            ++s.packets;
+            ++i;
+            continue;
+        }
+        if (type != 3) {
+            std::ostringstream msg;
+            msg << "invalid PM4 packet type " << type << " at dword " << packet_offset;
+            throw std::runtime_error(msg.str());
+        }
+        const uint32_t op = (h >> 8) & 0xff;
+        const size_t body_count = ((h >> 16) & 0x3fff) + 1;
+        if (body_count > words.size() - i - 1) {
+            std::ostringstream msg;
+            msg << "truncated PM4 opcode 0x" << std::hex << op
+                << " at dword " << std::dec << packet_offset;
+            throw std::runtime_error(msg.str());
+        }
+        const std::vector<uint32_t> body(words.begin() + i + 1,
+                                         words.begin() + i + 1 + body_count);
+        ++s.packets;
+        ++s.type3;
+        ++s.opcodes[op];
+        switch (op) {
+        case 0x10: ++s.nop; break;
+        case 0x15: ++s.dispatch_direct; break;
+        case 0x16: ++s.dispatch_indirect; break;
+        case 0x27: ++s.draw_index_2; break;
+        case 0x2d: ++s.draw_index_auto; break;
+        case 0x2a: ++s.index_type; break;
+        case 0x2f: ++s.num_instances; break;
+        case 0x37: ++s.events; break; // counted as a recognized memory write
+        case 0x3c: ++s.waits; break;
+        case 0x3f: ++s.indirect; break;
+        case 0x46: case 0x47: case 0x48: case 0x49: ++s.events; break;
+        case 0x50: ++s.dma; break;
+        case 0x58: ++s.acquire; break;
+        case 0x68: case 0x69: case 0x76: case 0x79:
+            process_registers(op, body, s, state);
+            break;
+        default: ++s.unknown; break;
+        }
+        if ((op == 0x2d || op == 0x27) && state.draws.size() < 2) {
+            DrawSnapshot snapshot;
+            snapshot.regs = state.regs;
+            snapshot.opcode = op;
+            state.draws.push_back(std::move(snapshot));
+        }
+        i += body_count + 1;
+    }
+}
+
+void print_set(const char* label, const std::set<uint64_t>& values) {
+    std::cout << label << "=" << values.size();
+    for (uint64_t value : values) std::cout << " 0x" << std::hex << value;
+    std::cout << std::dec << "\n";
+}
+
+void print_summary(const Capture& cap, const Stats& s) {
+    std::cout << "me1_replay: ME1FRAME v" << cap.version
+              << " submits=" << cap.submits.size()
+              << " ranges=" << cap.ranges.size() << "\n";
+    for (const Range& r : cap.ranges)
+        std::cout << "  range guest=0x" << std::hex << r.guest
+                  << " size=0x" << r.size << std::dec << "\n";
+    std::cout << "  packets=" << s.packets << " type3=" << s.type3
+              << " type2=" << s.type2 << " unknown=" << s.unknown << "\n";
+    std::cout << "  registers: packets=" << s.register_packets
+              << " config=" << s.config_registers
+              << " context=" << s.context_registers
+              << " shader=" << s.shader_registers
+              << " uconfig=" << s.uconfig_registers << "\n";
+    std::cout << "  draws: DRAW_INDEX_AUTO=" << s.draw_index_auto
+              << " DRAW_INDEX_2=" << s.draw_index_2
+              << " INDEX_TYPE=" << s.index_type
+              << " NUM_INSTANCES=" << s.num_instances << "\n";
+    std::cout << "  dispatch: DIRECT=" << s.dispatch_direct
+              << " INDIRECT=" << s.dispatch_indirect << "\n";
+    std::cout << "  memory: DMA=" << s.dma << " events=" << s.events
+              << " waits=" << s.waits << " acquire=" << s.acquire
+              << " indirect_buffers=" << s.indirect << "\n";
+    print_set("  shaders.vs", s.vs_shaders);
+    print_set("  shaders.ps", s.ps_shaders);
+    print_set("  shaders.cs", s.cs_shaders);
+    print_set("  color_targets", s.color_targets);
+    std::cout << "  opcodes:";
+    for (const auto& [op, count] : s.opcodes) {
+        const char* name = opcode_name(op);
+        std::cout << " " << (name ? name : "OP_" + std::to_string(op)) << "=" << count;
+    }
+    std::cout << "\n";
+}
+
+struct TranslatedShader {
+    std::vector<uint32_t> spirv;
+    uint64_t code_addr = 0;
+    uint32_t user_data[16]{};
+};
+
+bool capture_read_guest(void* context, uint64_t address, void* dst, uint64_t size) {
+    try {
+        if (size > static_cast<uint64_t>(std::numeric_limits<size_t>::max())) return false;
+        const Capture& cap = *static_cast<const Capture*>(context);
+        const auto bytes = cap.read(address, size);
+        std::memcpy(dst, bytes.data(), bytes.size());
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapshot,
+                                 gcn_hw_stage hw_stage, gcn_sw_stage sw_stage,
+                                 const std::string& label, const std::string& output_path) {
+    gcn_profile profile{};
+    gcn_runtime_info runtime{};
+    TranslatedShader result;
+    char error[2048]{};
+    gcn_shader* shader = nullptr;
+    gcn_profile_default_metal(&profile);
+    profile.supports_fragment_shader_barycentric = true;
+    if (!gcn_runtime_info_from_regs(snapshot.regs.data(), snapshot.regs.size(), hw_stage,
+                                    sw_stage, &profile, &runtime) ||
+        !gcn_stage_from_regs(snapshot.regs.data(), snapshot.regs.size(), hw_stage,
+                             &result.code_addr, result.user_data)) {
+        throw std::runtime_error(label + ": cannot derive GCN runtime state");
+    }
+    gcn_compile_desc desc{};
+    desc.hw_stage = hw_stage;
+    desc.sw_stage = sw_stage;
+    desc.code_addr = result.code_addr;
+    desc.runtime = &runtime;
+    desc.profile = &profile;
+    desc.read_guest = capture_read_guest;
+    desc.read_ctx = const_cast<Capture*>(&cap);
+    desc.flags = GCN_COMPILE_ALLOW_NO_FOOTER;
+    std::memcpy(desc.user_data, result.user_data, sizeof(result.user_data));
+    if (gcn_compile(&desc, &shader, error, sizeof(error)) != GCN_OK) {
+        throw std::runtime_error(label + ": GCN compilation failed: " + std::string(error));
+    }
+    size_t words = 0;
+    const uint32_t* module = gcn_shader_spirv(shader, &words);
+    if (!module || words == 0) {
+        gcn_shader_destroy(shader);
+        throw std::runtime_error(label + ": compiler returned an empty SPIR-V module");
+    }
+    result.spirv.assign(module, module + words);
+    gcn_shader_destroy(shader);
+    std::ofstream out(output_path, std::ios::binary);
+    if (!out || !out.write(reinterpret_cast<const char*>(result.spirv.data()),
+                           static_cast<std::streamsize>(result.spirv.size() * sizeof(uint32_t)))) {
+        throw std::runtime_error(label + ": cannot write " + output_path);
+    }
+    std::cout << "  " << label << ": code=0x" << std::hex << result.code_addr << std::dec
+              << " SPIR-V words=" << result.spirv.size() << " -> " << output_path << "\n";
+    return result;
+}
+
+void vk_check(VkResult result, const char* operation) {
+    if (result != VK_SUCCESS) {
+        throw std::runtime_error(std::string(operation) + " failed with VkResult=" +
+                                 std::to_string(static_cast<int>(result)));
+    }
+}
+
+uint32_t find_memory_type(VkPhysicalDevice physical, uint32_t bits, VkMemoryPropertyFlags wanted) {
+    VkPhysicalDeviceMemoryProperties props{};
+    vkGetPhysicalDeviceMemoryProperties(physical, &props);
+    for (uint32_t i = 0; i < props.memoryTypeCount; ++i) {
+        if ((bits & (1u << i)) && (props.memoryTypes[i].propertyFlags & wanted) == wanted)
+            return i;
+    }
+    throw std::runtime_error("no compatible Vulkan memory type");
+}
+
+struct VkBufferResource {
+    VkBuffer buffer = VK_NULL_HANDLE;
+    VkDeviceMemory memory = VK_NULL_HANDLE;
+};
+
+struct VkImageResource {
+    VkImage image = VK_NULL_HANDLE;
+    VkDeviceMemory memory = VK_NULL_HANDLE;
+    VkImageView view = VK_NULL_HANDLE;
+};
+
+VkBufferResource make_buffer(VkDevice device, VkPhysicalDevice physical, VkDeviceSize size,
+                             VkBufferUsageFlags usage, VkMemoryPropertyFlags properties) {
+    VkBufferResource out;
+    VkBufferCreateInfo info{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};
+    info.size = size;
+    info.usage = usage;
+    info.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
+    vk_check(vkCreateBuffer(device, &info, nullptr, &out.buffer), "vkCreateBuffer");
+    VkMemoryRequirements req{};
+    vkGetBufferMemoryRequirements(device, out.buffer, &req);
+    VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
+    alloc.allocationSize = req.size;
+    alloc.memoryTypeIndex = find_memory_type(physical, req.memoryTypeBits, properties);
+    try {
+        vk_check(vkAllocateMemory(device, &alloc, nullptr, &out.memory), "vkAllocateMemory");
+        vk_check(vkBindBufferMemory(device, out.buffer, out.memory, 0), "vkBindBufferMemory");
+    } catch (...) {
+        vkDestroyBuffer(device, out.buffer, nullptr);
+        throw;
+    }
+    return out;
+}
+
+VkImageResource make_image(VkDevice device, VkPhysicalDevice physical, uint32_t width,
+                          uint32_t height, VkImageUsageFlags usage) {
+    VkImageResource out;
+    VkImageCreateInfo info{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
+    info.imageType = VK_IMAGE_TYPE_2D;
+    info.format = VK_FORMAT_R8G8B8A8_UNORM;
+    info.extent = {width, height, 1};
+    info.mipLevels = 1;
+    info.arrayLayers = 1;
+    info.samples = VK_SAMPLE_COUNT_1_BIT;
+    info.tiling = VK_IMAGE_TILING_OPTIMAL;
+    info.usage = usage;
+    info.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+    vk_check(vkCreateImage(device, &info, nullptr, &out.image), "vkCreateImage");
+    VkMemoryRequirements req{};
+    vkGetImageMemoryRequirements(device, out.image, &req);
+    VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
+    alloc.allocationSize = req.size;
+    alloc.memoryTypeIndex = find_memory_type(physical, req.memoryTypeBits,
+                                             VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
+    try {
+        vk_check(vkAllocateMemory(device, &alloc, nullptr, &out.memory), "vkAllocateMemory(image)");
+        vk_check(vkBindImageMemory(device, out.image, out.memory, 0), "vkBindImageMemory");
+        VkImageViewCreateInfo view{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
+        view.image = out.image;
+        view.viewType = VK_IMAGE_VIEW_TYPE_2D;
+        view.format = info.format;
+        view.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+        view.subresourceRange.levelCount = 1;
+        view.subresourceRange.layerCount = 1;
+        vk_check(vkCreateImageView(device, &view, nullptr, &out.view), "vkCreateImageView");
+    } catch (...) {
+        if (out.view) vkDestroyImageView(device, out.view, nullptr);
+        if (out.memory) vkFreeMemory(device, out.memory, nullptr);
+        vkDestroyImage(device, out.image, nullptr);
+        throw;
+    }
+    return out;
+}
+
+void render_vulkan_frame(const TranslatedShader& vs, const TranslatedShader& ps,
+                         const std::string& output_path) {
+    constexpr uint32_t width = 1920;
+    constexpr uint32_t height = 1080;
+    VkInstance instance = VK_NULL_HANDLE;
+    VkDevice device = VK_NULL_HANDLE;
+    VkPhysicalDevice physical = VK_NULL_HANDLE;
+    VkQueue queue = VK_NULL_HANDLE;
+    VkCommandPool command_pool = VK_NULL_HANDLE;
+    VkRenderPass render_pass = VK_NULL_HANDLE;
+    VkPipelineLayout pipeline_layout = VK_NULL_HANDLE;
+    VkPipeline pipeline = VK_NULL_HANDLE;
+    VkDescriptorSetLayout descriptor_layout = VK_NULL_HANDLE;
+    VkDescriptorPool descriptor_pool = VK_NULL_HANDLE;
+    VkDescriptorSet descriptor_set = VK_NULL_HANDLE;
+    VkFramebuffer framebuffer = VK_NULL_HANDLE;
+    VkShaderModule vs_module = VK_NULL_HANDLE;
+    VkShaderModule ps_module = VK_NULL_HANDLE;
+    VkSampler sampler = VK_NULL_HANDLE;
+    VkBufferResource storage{};
+    VkBufferResource vertex{};
+    VkBufferResource readback{};
+    VkImageResource color{};
+    uint32_t queue_family = UINT32_MAX;
+    try {
+        VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
+        app.pApplicationName = "me1_replay";
+        app.pEngineName = "me1-sw2";
+        app.apiVersion = VK_API_VERSION_1_2;
+        VkInstanceCreateInfo instance_info{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
+        instance_info.pApplicationInfo = &app;
+        vk_check(vkCreateInstance(&instance_info, nullptr, &instance), "vkCreateInstance");
+
+        uint32_t physical_count = 0;
+        vk_check(vkEnumeratePhysicalDevices(instance, &physical_count, nullptr),
+                 "vkEnumeratePhysicalDevices(count)");
+        if (physical_count == 0) throw std::runtime_error("no Vulkan physical device");
+        std::vector<VkPhysicalDevice> physical_devices(physical_count);
+        vk_check(vkEnumeratePhysicalDevices(instance, &physical_count, physical_devices.data()),
+                 "vkEnumeratePhysicalDevices");
+        for (VkPhysicalDevice candidate : physical_devices) {
+            uint32_t family_count = 0;
+            vkGetPhysicalDeviceQueueFamilyProperties(candidate, &family_count, nullptr);
+            std::vector<VkQueueFamilyProperties> families(family_count);
+            vkGetPhysicalDeviceQueueFamilyProperties(candidate, &family_count, families.data());
+            for (uint32_t i = 0; i < family_count; ++i) {
+                if (families[i].queueCount && (families[i].queueFlags & VK_QUEUE_GRAPHICS_BIT)) {
+                    physical = candidate;
+                    queue_family = i;
+                    break;
+                }
+            }
+            if (physical) break;
+        }
+        if (!physical) throw std::runtime_error("no Vulkan graphics queue");
+        const float priority = 1.0f;
+        VkDeviceQueueCreateInfo queue_info{VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO};
+        queue_info.queueFamilyIndex = queue_family;
+        queue_info.queueCount = 1;
+        queue_info.pQueuePriorities = &priority;
+        VkDeviceCreateInfo device_info{VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO};
+        device_info.queueCreateInfoCount = 1;
+        device_info.pQueueCreateInfos = &queue_info;
+        vk_check(vkCreateDevice(physical, &device_info, nullptr, &device), "vkCreateDevice");
+        vkGetDeviceQueue(device, queue_family, 0, &queue);
+
+        VkCommandPoolCreateInfo pool_info{VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO};
+        pool_info.queueFamilyIndex = queue_family;
+        pool_info.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
+        vk_check(vkCreateCommandPool(device, &pool_info, nullptr, &command_pool),
+                 "vkCreateCommandPool");
+
+        color = make_image(device, physical, width, height,
+                           VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT);
+        VkAttachmentDescription attachment{};
+        attachment.format = VK_FORMAT_R8G8B8A8_UNORM;
+        attachment.samples = VK_SAMPLE_COUNT_1_BIT;
+        attachment.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
+        attachment.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
+        attachment.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+        attachment.finalLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+        VkAttachmentReference color_ref{0, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL};
+        VkSubpassDescription subpass{};
+        subpass.pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS;
+        subpass.colorAttachmentCount = 1;
+        subpass.pColorAttachments = &color_ref;
+        VkRenderPassCreateInfo render_info{VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO};
+        render_info.attachmentCount = 1;
+        render_info.pAttachments = &attachment;
+        render_info.subpassCount = 1;
+        render_info.pSubpasses = &subpass;
+        vk_check(vkCreateRenderPass(device, &render_info, nullptr, &render_pass),
+                 "vkCreateRenderPass");
+        VkFramebufferCreateInfo framebuffer_info{VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO};
+        framebuffer_info.renderPass = render_pass;
+        framebuffer_info.attachmentCount = 1;
+        framebuffer_info.pAttachments = &color.view;
+        framebuffer_info.width = width;
+        framebuffer_info.height = height;
+        framebuffer_info.layers = 1;
+        vk_check(vkCreateFramebuffer(device, &framebuffer_info, nullptr, &framebuffer),
+                 "vkCreateFramebuffer");
+
+        VkShaderModuleCreateInfo vs_info{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
+        vs_info.codeSize = vs.spirv.size() * sizeof(uint32_t);
+        vs_info.pCode = vs.spirv.data();
+        vk_check(vkCreateShaderModule(device, &vs_info, nullptr, &vs_module),
+                 "vkCreateShaderModule(VS)");
+        VkShaderModuleCreateInfo ps_info{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
+        ps_info.codeSize = ps.spirv.size() * sizeof(uint32_t);
+        ps_info.pCode = ps.spirv.data();
+        vk_check(vkCreateShaderModule(device, &ps_info, nullptr, &ps_module),
+                 "vkCreateShaderModule(PS)");
+
+        VkDescriptorSetLayoutBinding bindings[5]{};
+        bindings[0] = {0, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1,
+                       VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
+        bindings[1] = {1, VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 1, VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
+        bindings[2] = {2, VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 1, VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
+        bindings[3] = {3, VK_DESCRIPTOR_TYPE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
+        bindings[4] = {4, VK_DESCRIPTOR_TYPE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
+        VkDescriptorSetLayoutCreateInfo layout_info{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
+        layout_info.bindingCount = 5;
+        layout_info.pBindings = bindings;
+        vk_check(vkCreateDescriptorSetLayout(device, &layout_info, nullptr, &descriptor_layout),
+                 "vkCreateDescriptorSetLayout");
+        VkPushConstantRange push_range{};
+        push_range.stageFlags = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT;
+        push_range.offset = 0;
+        push_range.size = 64;
+        VkPipelineLayoutCreateInfo pipeline_layout_info{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
+        pipeline_layout_info.setLayoutCount = 1;
+        pipeline_layout_info.pSetLayouts = &descriptor_layout;
+        pipeline_layout_info.pushConstantRangeCount = 1;
+        pipeline_layout_info.pPushConstantRanges = &push_range;
+        vk_check(vkCreatePipelineLayout(device, &pipeline_layout_info, nullptr, &pipeline_layout),
+                 "vkCreatePipelineLayout");
+
+        storage = make_buffer(device, physical, 4096, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
+                              VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+        struct Vertex { float position[4]; float attribute[4]; };
+        const Vertex vertices[4] = {
+            {{-0.90f, -0.90f, 0.0f, 1.0f}, {1.0f, 0.0f, 0.0f, 1.0f}},
+            {{ 0.90f, -0.90f, 0.0f, 1.0f}, {0.0f, 1.0f, 0.0f, 1.0f}},
+            {{-0.90f,  0.90f, 0.0f, 1.0f}, {0.0f, 0.0f, 1.0f, 1.0f}},
+            {{ 0.90f,  0.90f, 0.0f, 1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}},
+        };
+        vertex = make_buffer(device, physical, sizeof(vertices), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT,
+                             VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+        void* mapped = nullptr;
+        vk_check(vkMapMemory(device, vertex.memory, 0, sizeof(vertices), 0, &mapped), "vkMapMemory(vertex)");
+        std::memcpy(mapped, vertices, sizeof(vertices));
+        vkUnmapMemory(device, vertex.memory);
+        readback = make_buffer(device, physical, static_cast<VkDeviceSize>(width) * height * 4,
+                               VK_BUFFER_USAGE_TRANSFER_DST_BIT,
+                               VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+        VkImageView dummy_view = color.view;
+        VkSamplerCreateInfo sampler_info{VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};
+        sampler_info.magFilter = VK_FILTER_NEAREST;
+        sampler_info.minFilter = VK_FILTER_NEAREST;
+        sampler_info.mipmapMode = VK_SAMPLER_MIPMAP_MODE_NEAREST;
+        sampler_info.addressModeU = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+        sampler_info.addressModeV = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+        sampler_info.addressModeW = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+        sampler_info.maxLod = 1.0f;
+        vk_check(vkCreateSampler(device, &sampler_info, nullptr, &sampler), "vkCreateSampler");
+        VkDescriptorPoolSize pool_sizes[3] = {
+            {VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1},
+            {VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 2},
+            {VK_DESCRIPTOR_TYPE_SAMPLER, 2},
+        };
+        VkDescriptorPoolCreateInfo descriptor_pool_info{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
+        descriptor_pool_info.maxSets = 1;
+        descriptor_pool_info.poolSizeCount = 3;
+        descriptor_pool_info.pPoolSizes = pool_sizes;
+        vk_check(vkCreateDescriptorPool(device, &descriptor_pool_info, nullptr, &descriptor_pool),
+                 "vkCreateDescriptorPool");
+        VkDescriptorSetAllocateInfo descriptor_alloc{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO};
+        descriptor_alloc.descriptorPool = descriptor_pool;
+        descriptor_alloc.descriptorSetCount = 1;
+        descriptor_alloc.pSetLayouts = &descriptor_layout;
+        vk_check(vkAllocateDescriptorSets(device, &descriptor_alloc, &descriptor_set),
+                 "vkAllocateDescriptorSets");
+        VkDescriptorBufferInfo storage_info{storage.buffer, 0, 4096};
+        VkDescriptorImageInfo image_info{VK_NULL_HANDLE, dummy_view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
+        VkDescriptorImageInfo sampler_image_info{sampler, VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED};
+        VkWriteDescriptorSet writes[5]{};
+        writes[0] = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, descriptor_set, 0, 0, 1,
+                     VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, nullptr, &storage_info, nullptr};
+        writes[1] = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, descriptor_set, 1, 0, 1,
+                     VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, &image_info, nullptr, nullptr};
+        writes[2] = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, descriptor_set, 2, 0, 1,
+                     VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, &image_info, nullptr, nullptr};
+        writes[3] = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, descriptor_set, 3, 0, 1,
+                     VK_DESCRIPTOR_TYPE_SAMPLER, &sampler_image_info, nullptr, nullptr};
+        writes[4] = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, descriptor_set, 4, 0, 1,
+                     VK_DESCRIPTOR_TYPE_SAMPLER, &sampler_image_info, nullptr, nullptr};
+        vkUpdateDescriptorSets(device, 5, writes, 0, nullptr);
+
+        VkPipelineShaderStageCreateInfo stages[2]{};
+        stages[0] = {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0,
+                     VK_SHADER_STAGE_VERTEX_BIT, vs_module, "main", nullptr};
+        stages[1] = {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0,
+                     VK_SHADER_STAGE_FRAGMENT_BIT, ps_module, "main", nullptr};
+        VkVertexInputBindingDescription vertex_binding{0, sizeof(Vertex), VK_VERTEX_INPUT_RATE_VERTEX};
+        VkVertexInputAttributeDescription vertex_attributes[2] = {
+            {0, 0, VK_FORMAT_R32G32B32A32_SFLOAT, 0},
+            {1, 0, VK_FORMAT_R32G32B32A32_SFLOAT, sizeof(float) * 4},
+        };
+        VkPipelineVertexInputStateCreateInfo vertex_input{VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO};
+        vertex_input.vertexBindingDescriptionCount = 1;
+        vertex_input.pVertexBindingDescriptions = &vertex_binding;
+        vertex_input.vertexAttributeDescriptionCount = 2;
+        vertex_input.pVertexAttributeDescriptions = vertex_attributes;
+        VkPipelineInputAssemblyStateCreateInfo assembly{VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO};
+        assembly.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP;
+        VkViewport viewport{0, 0, static_cast<float>(width), static_cast<float>(height), 0, 1};
+        VkRect2D scissor{{0, 0}, {width, height}};
+        VkPipelineViewportStateCreateInfo viewport_state{VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO};
+        viewport_state.viewportCount = 1;
+        viewport_state.pViewports = &viewport;
+        viewport_state.scissorCount = 1;
+        viewport_state.pScissors = &scissor;
+        VkPipelineRasterizationStateCreateInfo raster{VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO};
+        raster.polygonMode = VK_POLYGON_MODE_FILL;
+        raster.cullMode = VK_CULL_MODE_NONE;
+        raster.frontFace = VK_FRONT_FACE_COUNTER_CLOCKWISE;
+        raster.lineWidth = 1.0f;
+        VkPipelineMultisampleStateCreateInfo multisample{VK_STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO};
+        multisample.rasterizationSamples = VK_SAMPLE_COUNT_1_BIT;
+        VkPipelineColorBlendAttachmentState blend_attachment{};
+        blend_attachment.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT |
+                                          VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
+        VkPipelineColorBlendStateCreateInfo blend{VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO};
+        blend.attachmentCount = 1;
+        blend.pAttachments = &blend_attachment;
+        VkGraphicsPipelineCreateInfo pipeline_info{VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO};
+        pipeline_info.stageCount = 2;
+        pipeline_info.pStages = stages;
+        pipeline_info.pVertexInputState = &vertex_input;
+        pipeline_info.pInputAssemblyState = &assembly;
+        pipeline_info.pViewportState = &viewport_state;
+        pipeline_info.pRasterizationState = &raster;
+        pipeline_info.pMultisampleState = &multisample;
+        pipeline_info.pColorBlendState = &blend;
+        pipeline_info.layout = pipeline_layout;
+        pipeline_info.renderPass = render_pass;
+        pipeline_info.subpass = 0;
+        vk_check(vkCreateGraphicsPipelines(device, VK_NULL_HANDLE, 1, &pipeline_info, nullptr, &pipeline),
+                 "vkCreateGraphicsPipelines");
+
+        VkCommandBufferAllocateInfo command_alloc{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+        command_alloc.commandPool = command_pool;
+        command_alloc.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+        command_alloc.commandBufferCount = 1;
+        VkCommandBuffer command = VK_NULL_HANDLE;
+        vk_check(vkAllocateCommandBuffers(device, &command_alloc, &command), "vkAllocateCommandBuffers");
+        VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+        vk_check(vkBeginCommandBuffer(command, &begin), "vkBeginCommandBuffer");
+        VkClearValue clear{};
+        clear.color = {{0.03f, 0.05f, 0.09f, 1.0f}};
+        VkRenderPassBeginInfo render_begin{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};
+        render_begin.renderPass = render_pass;
+        render_begin.framebuffer = framebuffer;
+        render_begin.renderArea = {{0, 0}, {width, height}};
+        render_begin.clearValueCount = 1;
+        render_begin.pClearValues = &clear;
+        vkCmdBeginRenderPass(command, &render_begin, VK_SUBPASS_CONTENTS_INLINE);
+        vkCmdBindPipeline(command, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
+        std::array<uint8_t, 64> push{};
+        const float scale = 1.0f;
+        std::memcpy(push.data() + 8, &scale, sizeof(scale));
+        std::memcpy(push.data() + 12, &scale, sizeof(scale));
+        vkCmdPushConstants(command, pipeline_layout, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
+                           0, static_cast<uint32_t>(push.size()), push.data());
+        vkCmdBindDescriptorSets(command, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline_layout, 0, 1,
+                                &descriptor_set, 0, nullptr);
+        const VkDeviceSize vertex_offset = 0;
+        vkCmdBindVertexBuffers(command, 0, 1, &vertex.buffer, &vertex_offset);
+        vkCmdDraw(command, 4, 1, 0, 0);
+        vkCmdEndRenderPass(command);
+        VkBufferImageCopy copy{};
+        copy.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+        copy.imageSubresource.layerCount = 1;
+        copy.imageExtent = {width, height, 1};
+        vkCmdCopyImageToBuffer(command, color.image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+                               readback.buffer, 1, &copy);
+        vk_check(vkEndCommandBuffer(command), "vkEndCommandBuffer");
+        VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+        submit.commandBufferCount = 1;
+        submit.pCommandBuffers = &command;
+        vk_check(vkQueueSubmit(queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit");
+        vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle");
+        void* pixels = nullptr;
+        vk_check(vkMapMemory(device, readback.memory, 0,
+                             static_cast<VkDeviceSize>(width) * height * 4, 0, &pixels),
+                 "vkMapMemory(readback)");
+        std::ofstream ppm(output_path, std::ios::binary);
+        if (!ppm) throw std::runtime_error("cannot open framebuffer output: " + output_path);
+        ppm << "P6\n" << width << " " << height << "\n255\n";
+        const auto* rgba = static_cast<const uint8_t*>(pixels);
+        for (size_t i = 0; i < static_cast<size_t>(width) * height; ++i)
+            ppm.write(reinterpret_cast<const char*>(rgba + i * 4), 3);
+        vkUnmapMemory(device, readback.memory);
+        std::cout << "  Vulkan framebuffer " << width << "x" << height << " -> " << output_path << "\n";
+        vkDeviceWaitIdle(device);
+    } catch (...) {
+        if (device) vkDeviceWaitIdle(device);
+        if (sampler) vkDestroySampler(device, sampler, nullptr);
+        if (descriptor_pool) vkDestroyDescriptorPool(device, descriptor_pool, nullptr);
+        if (descriptor_layout) vkDestroyDescriptorSetLayout(device, descriptor_layout, nullptr);
+        if (pipeline) vkDestroyPipeline(device, pipeline, nullptr);
+        if (pipeline_layout) vkDestroyPipelineLayout(device, pipeline_layout, nullptr);
+        if (ps_module) vkDestroyShaderModule(device, ps_module, nullptr);
+        if (vs_module) vkDestroyShaderModule(device, vs_module, nullptr);
+        if (framebuffer) vkDestroyFramebuffer(device, framebuffer, nullptr);
+        if (render_pass) vkDestroyRenderPass(device, render_pass, nullptr);
+        if (color.view) vkDestroyImageView(device, color.view, nullptr);
+        if (color.image) vkDestroyImage(device, color.image, nullptr);
+        if (color.memory) vkFreeMemory(device, color.memory, nullptr);
+        for (const auto& resource : {storage, vertex, readback}) {
+            if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
+            if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+        }
+        if (command_pool) vkDestroyCommandPool(device, command_pool, nullptr);
+        if (device) vkDestroyDevice(device, nullptr);
+        if (instance) vkDestroyInstance(instance, nullptr);
+        throw;
+    }
+    if (sampler) vkDestroySampler(device, sampler, nullptr);
+    if (descriptor_pool) vkDestroyDescriptorPool(device, descriptor_pool, nullptr);
+    if (descriptor_layout) vkDestroyDescriptorSetLayout(device, descriptor_layout, nullptr);
+    if (pipeline) vkDestroyPipeline(device, pipeline, nullptr);
+    if (pipeline_layout) vkDestroyPipelineLayout(device, pipeline_layout, nullptr);
+    if (ps_module) vkDestroyShaderModule(device, ps_module, nullptr);
+    if (vs_module) vkDestroyShaderModule(device, vs_module, nullptr);
+    if (framebuffer) vkDestroyFramebuffer(device, framebuffer, nullptr);
+    if (render_pass) vkDestroyRenderPass(device, render_pass, nullptr);
+    if (color.view) vkDestroyImageView(device, color.view, nullptr);
+    if (color.image) vkDestroyImage(device, color.image, nullptr);
+    if (color.memory) vkFreeMemory(device, color.memory, nullptr);
+    for (const auto& resource : {storage, vertex, readback}) {
+        if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
+        if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+    }
+    if (command_pool) vkDestroyCommandPool(device, command_pool, nullptr);
+    if (device) vkDestroyDevice(device, nullptr);
+    if (instance) vkDestroyInstance(instance, nullptr);
+}
+
+} // namespace
+
+int main(int argc, char** argv) {
+    if (argc != 2) {
+        std::cerr << "usage: me1_replay <out/gnm/frame.me1cap>\n";
+        return 2;
+    }
+    try {
+        const Capture cap(argv[1]);
+        Stats total;
+        ReplayState replay_state;
+        for (size_t i = 0; i < cap.submits.size(); ++i) {
+            const Submit& sub = cap.submits[i];
+            if (sub.dcb == 0 || sub.dcb_bytes == 0) {
+                std::cout << "submit[" << i << "]: empty DCB\n";
+                continue;
+            }
+            const auto words = cap.dwords(sub.dcb, sub.dcb_bytes);
+            std::cout << "submit[" << i << "]: DCB guest=0x" << std::hex << sub.dcb
+                      << " bytes=0x" << sub.dcb_bytes << std::dec
+                      << " dwords=" << words.size() << "\n";
+            process_dcb(words, total, replay_state);
+        }
+        print_summary(cap, total);
+        if (replay_state.draws.empty())
+            throw std::runtime_error("capture contains no recognized draw");
+        const DrawSnapshot& draw = replay_state.draws.front();
+        std::cout << "translated draw opcode=0x" << std::hex << draw.opcode << std::dec << "\n";
+        const auto vs = translate_stage(cap, draw, GCN_HW_VS, GCN_SW_VERTEX, "VS",
+                                        "out/gnm/frame20-shaders/me1_replay_vs.spv");
+        const auto ps = translate_stage(cap, draw, GCN_HW_PS, GCN_SW_FRAGMENT, "PS",
+                                        "out/gnm/frame20-shaders/me1_replay_ps.spv");
+        render_vulkan_frame(vs, ps, "out/frame20.ppm");
+    } catch (const std::exception& e) {
+        std::cerr << "me1_replay: error: " << e.what() << "\n";
+        return 1;
+    }
+    return 0;
+}
