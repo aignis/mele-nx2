@@ -203,6 +203,28 @@ static audio_port *audio_port_find(uint64_t handle) {
 static int sd_dialog_status = SCE_COMMON_DIALOG_STATUS_NONE;
 static int sd_dialog_mode = 1;   /* ORBIS_SAVE_DATA_DIALOG_MODE_LIST */
 
+/* ---- network / PSN offline state (P-D39) -------------------------------------------
+ * The bare runtime has no NIC and no PSN session. NetCtl always reports DISCONNECTED,
+ * socket calls fail fast with ENETDOWN (so UE3 takes its offline path instead of opening
+ * blocking sockets) and NP account calls return SIGNED_OUT. The errno cell lives in the
+ * runtime scratch area and backs sceNetErrnoLoc(). */
+#define SCE_NET_ERRNO_OFF       (LIBC_TABLES_OFF + 0x3100)
+#define SCE_NET_EINVAL          22
+#define SCE_NET_EFAULT          14
+#define SCE_NET_ENOSPC          28
+#define SCE_NET_EAFNOSUPPORT    47
+#define SCE_NET_ENETDOWN        50
+#define SCE_NET_ENETUNREACH     51
+#define SCE_NET_CTL_STATE_DISCONNECTED 0
+#define SCE_NET_CTL_ERROR_INVALID_ADDR 0x80412107u
+#define SCE_NP_ERROR_INVALID_ARGUMENT  0x80550003u
+#define SCE_NP_ERROR_SIGNED_OUT        0x80550006u
+
+static uint64_t net_fail(uint32_t err) {
+    if (gok(SCE_NET_ERRNO_OFF, 4)) *(uint32_t *)(void *)(guest + SCE_NET_ERRNO_OFF) = err;
+    return (uint64_t)-1;
+}
+
 static uint64_t evf_bits[64];
 static int evf_used[64];
 static uint32_t rand_state = 1;
@@ -2244,6 +2266,176 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
         }
         /* CheckBackupData*, Delete, GetParam, cloud data, memory slots: no data as well. */
         return SCE_SAVE_DATA_ERROR_NOT_FOUND;
+    }
+    /* --- P-D39: network and PSN, permanently offline ---------------------------------
+     * No NIC exists. NetCtl reports DISCONNECTED, every socket operation fails at once
+     * with ENETDOWN (so UE3 chooses its offline path instead of opening blocking sockets),
+     * and NP reports SIGNED_OUT while dialog-style APIs auto-finish. */
+    if (str_pref(name, "sceNetCtl")) {
+        if (str_eq(name, "sceNetCtlInit") || str_eq(name, "sceNetCtlTerm")) return 0;
+        if (str_eq(name, "sceNetCtlGetState")) {          /* (int *state) */
+            if (!rdi || !gok(rdi, 4)) return SCE_NET_CTL_ERROR_INVALID_ADDR;
+            *(int32_t *)(void *)(guest + rdi) = SCE_NET_CTL_STATE_DISCONNECTED;
+            return 0;
+        }
+        if (str_eq(name, "sceNetCtlGetInfo")) {           /* (code, OrbisNetCtlInfo*) */
+            if (!rsi || !gok(rsi, 256)) return SCE_NET_CTL_ERROR_INVALID_ADDR;
+            uint8_t *info = gmem(rsi);                     /* link=0, no IP, wired */
+            for (int i = 0; i < 256; i++) info[i] = 0;
+            return 0;
+        }
+        if (str_eq(name, "sceNetCtlGetResult")) {         /* (eventType, int *errorCode) */
+            if (!rsi || !gok(rsi, 4)) return SCE_NET_CTL_ERROR_INVALID_ADDR;
+            *(int32_t *)(void *)(guest + rsi) = 0;
+            return 0;
+        }
+        if (str_eq(name, "sceNetCtlRegisterCallback")) {  /* (func, arg, int *cid) */
+            if (rdx && gok(rdx, 4)) *(int32_t *)(void *)(guest + rdx) = 1;
+            return 0;
+        }
+        return 0;   /* UnregisterCallback / CheckCallback / GetNatInfo / ... */
+    }
+    if (str_pref(name, "sceNet")) {
+        if (str_eq(name, "sceNetInit") || str_eq(name, "sceNetTerm") ||
+            str_eq(name, "sceNetShowIfconfig") || str_eq(name, "sceNetShowNetstat"))
+            return 0;
+        if (str_eq(name, "sceNetErrnoLoc")) return SCE_NET_ERRNO_OFF;
+        if (str_eq(name, "sceNetHtons") || str_eq(name, "sceNetNtohs"))
+            return (uint64_t)__builtin_bswap16((uint16_t)rdi);
+        if (str_eq(name, "sceNetHtonl") || str_eq(name, "sceNetNtohl"))
+            return (uint64_t)__builtin_bswap32((uint32_t)rdi);
+        if (str_eq(name, "sceNetHtonll") || str_eq(name, "sceNetNtohll"))
+            return (uint64_t)__builtin_bswap64(rdi);
+        if (str_eq(name, "sceNetGetMacAddress")) {        /* (addr, flags/len) */
+            /* The second argument is flags in some SDK headers and a length in others;
+             * a fixed fake NIC address is valid either way. */
+            if (rdi && gok(rdi, 6)) {
+                uint8_t *m = gmem(rdi);
+                m[0] = 0x00; m[1] = 0xd9; m[2] = 0xd1;
+                m[3] = 0x12; m[4] = 0x34; m[5] = 0x56;
+                return 0;
+            }
+            return net_fail(SCE_NET_EFAULT);
+        }
+        if (str_eq(name, "sceNetEtherNtostr")) {          /* (addr, str, len) */
+            if (!rdi || !rsi || rdx < 18 || !gok(rdi, 6) || !gok(rsi, 18))
+                return net_fail(rdx && rdx < 18 ? SCE_NET_ENOSPC : SCE_NET_EFAULT);
+            static const char hx[] = "0123456789abcdef";
+            const uint8_t *a = (const uint8_t *)(const void *)(guest + rdi);
+            uint8_t *s = gmem(rsi);
+            for (int i = 0; i < 6; i++) {
+                s[i * 3] = (uint8_t)hx[a[i] >> 4];
+                s[i * 3 + 1] = (uint8_t)hx[a[i] & 15];
+                s[i * 3 + 2] = (uint8_t)(i == 5 ? 0 : ':');
+            }
+            return 0;
+        }
+        if (str_eq(name, "sceNetInetPton")) {             /* (af, src, dst) */
+            if (!rsi || !rdx || !gok(rsi, 1) || !gok(rdx, 4)) return net_fail(SCE_NET_EINVAL);
+            if ((uint32_t)rdi != 2) return net_fail(SCE_NET_EAFNOSUPPORT);   /* AF_INET */
+            const uint8_t *s = (const uint8_t *)(const void *)(guest + rsi);
+            uint32_t v = 0;
+            for (int part = 0; part < 4; part++) {
+                unsigned n = 0;
+                int digits = 0;
+                while (*s >= '0' && *s <= '9' && digits < 3) {
+                    n = n * 10u + (unsigned)(*s - '0');
+                    s++;
+                    digits++;
+                }
+                if (!digits || n > 255) return 0;         /* not a valid dotted quad */
+                v = (v << 8) | n;
+                if (part < 3) {
+                    if (*s != '.') return 0;
+                    s++;
+                }
+            }
+            if (*s != 0) return 0;
+            uint8_t *d = gmem(rdx);
+            d[0] = (uint8_t)(v >> 24); d[1] = (uint8_t)(v >> 16);
+            d[2] = (uint8_t)(v >> 8);  d[3] = (uint8_t)v;
+            return 1;
+        }
+        if (str_eq(name, "sceNetPoolCreate") || str_eq(name, "sceNetResolverCreate") ||
+            str_eq(name, "sceNetEpollCreate"))
+            return 1;                                     /* opaque, non-negative id */
+        if (str_eq(name, "sceNetPoolDestroy") || str_eq(name, "sceNetResolverDestroy") ||
+            str_eq(name, "sceNetResolverAbort") || str_eq(name, "sceNetEpollDestroy") ||
+            str_eq(name, "sceNetEpollControl") || str_eq(name, "sceNetEpollWait") ||
+            str_eq(name, "sceNetSocketClose") || str_eq(name, "sceNetGetSockInfo"))
+            return 0;
+        if (str_eq(name, "sceNetResolverGetError")) {     /* (rid, int *status) */
+            if (rsi && gok(rsi, 4)) *(int32_t *)(void *)(guest + rsi) = 0;
+            return 0;
+        }
+        if (str_eq(name, "sceNetResolverStartNtoa"))
+            return net_fail(SCE_NET_ENETUNREACH);         /* no DNS */
+        /* Socket/bind/listen/accept/connect/send/recv/setsockopt/...: no network. */
+        return net_fail(SCE_NET_ENETDOWN);
+    }
+    if (str_pref(name, "sceNp")) {
+        if (str_pref(name, "sceNpTrophy")) {
+            /* Trophies are handled locally: contexts/handles exist, nothing syncs. */
+            if (str_eq(name, "sceNpTrophyInit") || str_eq(name, "sceNpTrophyTerm") ||
+                str_eq(name, "sceNpTrophyDestroyContext") || str_eq(name, "sceNpTrophyDestroyHandle") ||
+                str_eq(name, "sceNpTrophyAbortHandle") || str_eq(name, "sceNpTrophyRegisterContext"))
+                return 0;
+            if (str_eq(name, "sceNpTrophyCreateContext") || str_eq(name, "sceNpTrophyCreateHandle")) {
+                if (rdi && gok(rdi, 4)) *(int32_t *)(void *)(guest + rdi) = 1;
+                return 0;
+            }
+            if (str_eq(name, "sceNpTrophyUnlockTrophy")) {   /* (ctx, handle, id, int *platId) */
+                if (rcx && gok(rcx, 4)) *(int32_t *)(void *)(guest + rcx) = 0;
+                return 0;
+            }
+            if (str_eq(name, "sceNpTrophyGetTrophyUnlockState")) { /* (ctx, h, flags[16], u32 *count) */
+                if (rdx && gok(rdx, 16)) for (int i = 0; i < 16; i++) gmem(rdx)[i] = 0;
+                if (rcx && gok(rcx, 4)) *(uint32_t *)(void *)(guest + rcx) = 0;
+                return 0;
+            }
+            return 0;
+        }
+        if (str_pref(name, "sceNpCommerceDialog")) {
+            if (str_eq(name, "sceNpCommerceDialogUpdateStatus") ||
+                str_eq(name, "sceNpCommerceDialogGetStatus"))
+                return SCE_COMMON_DIALOG_STATUS_FINISHED;
+            if (str_eq(name, "sceNpCommerceDialogGetResult")) {   /* result@0, authorized@4 */
+                if (!rdi || !gok(rdi, 8)) return SCE_NP_ERROR_INVALID_ARGUMENT;
+                *(int32_t *)(void *)(guest + rdi) = 1;            /* user canceled */
+                gmem(rdi)[4] = 0;                                 /* authorized = false */
+                return 0;
+            }
+            return 0;   /* Initialize / Terminate / Open / Close / Show / Hide */
+        }
+        if (str_eq(name, "sceNpSetNpTitleId") || str_eq(name, "sceNpCheckCallback") ||
+            str_eq(name, "sceNpDeleteRequest") || str_eq(name, "sceNpAbortRequest") ||
+            str_eq(name, "sceNpUnregisterStateCallbackA") ||
+            str_eq(name, "sceNpInGameMessageInitialize") || str_eq(name, "sceNpInGameMessageTerminate") ||
+            str_eq(name, "sceNpInGameMessageDeleteHandle") ||
+            str_eq(name, "sceNpAuthAbortRequest") || str_eq(name, "sceNpAuthDeleteRequest"))
+            return 0;
+        if (str_eq(name, "sceNpRegisterStateCallbackA")) return 1;   /* callback handle */
+        if (str_eq(name, "sceNpCreateRequest") || str_eq(name, "sceNpCreateAsyncRequest")) {
+            static int np_req;
+            np_req++;
+            return 0x20000000u + (uint64_t)np_req;
+        }
+        if (str_eq(name, "sceNpGetState")) {              /* (userId, int *state) */
+            if (!rsi || !gok(rsi, 4)) return SCE_NP_ERROR_INVALID_ARGUMENT;
+            *(int32_t *)(void *)(guest + rsi) = 1;         /* SignedOut */
+            return 0;
+        }
+        if (str_eq(name, "sceNpPollAsync")) {             /* (reqId, int *result) */
+            if (!rsi || !gok(rsi, 4)) return SCE_NP_ERROR_INVALID_ARGUMENT;
+            *(int32_t *)(void *)(guest + rsi) = SCE_NP_ERROR_SIGNED_OUT;
+            return 0;                                      /* OK; operation failed */
+        }
+        if (str_eq(name, "sceNpCheckPlus")) {             /* (reqId, param*, result*) */
+            if (rdx && gok(rdx, 1)) gmem(rdx)[0] = 0;      /* authorized = false */
+            return SCE_NP_ERROR_SIGNED_OUT;
+        }
+        /* Account, availability, auth, Tus/Tss, in-game message: not signed in. */
+        return SCE_NP_ERROR_SIGNED_OUT;
     }
     /* --- P-D36: real mutexes and condition variables ------------------------------
      * They were all "return 0": CondWait never waited (every wait spun through HLE) and,
