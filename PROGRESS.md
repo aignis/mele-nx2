@@ -1,6 +1,13 @@
 # Progreso del Proyecto Mass Effect 1 (PS4 a PC)
 
 ## Objetivo
+
+### Live feed QEMU â†’ Win32 (Ejecutor 1, 2026-11-18)
+- `runtime/bare/gnm/gnm_driver.c` exporta en cada `SubmitFlip` el buffer activo mediante el semihost existente, sin syscalls nuevas.
+- El formato de `out/gnm/me1_fb.raw` es fijo: un byte de secuencia seguido de `1920*1080*4` bytes RGBA. El lector solo acepta el fichero completo, evitando mostrar una escritura parcial.
+- `me1_replay.exe --live` abre la ventana Win32/GDI, pinta negro si todavía no existe el fichero y lo consulta cada 16 ms; ESC/cierre termina limpiamente. `--headless` mantiene el replay Vulkan y `out/frame20.ppm`.
+- Comprobación: `build-me1-replay.ps1` código 0; `--headless` código 0 y PPM de 6.220.817 bytes; `--live` permaneció vivo 3 s sin QEMU (`live_process_alive=True`); `build-runtime.ps1` código 0 y produjo `out/me1_arm64.elf` de 317,4 MiB.
+
 - **Meta final:** Ejecutar el binario PS4 de ME1 fuera de la consola a 60 fps estables.
 - **Fase 1 (Actual):** Menú principal funcional (fondo, texto, logotipos, responde a entrada, navegable sin cuelgues).
 
@@ -65,3 +72,19 @@
 - El segundo PS (`0x9c08000`) conserva su export de color y rasteriza sobre un quad host. El VS capturado se traduce y valida, pero su estado de fetch no está incluido en la captura y produce una posición degenerada; por eso el replay usa un VS host mínimo solo para ese segundo draw, sin sustituir el módulo GCN generado.
 - `renderer/replay/me1_quad.vert` y `scripts/build-me1-replay.ps1` generan el módulo host reproducible. Se inicializan el SSBO, la textura de prueba y los push constants para que el PS no lea memoria indefinida.
 - Comprobación: build y ejecución terminan con código 0; `spirv-val --target-env vulkan1.3` devuelve 0 para los cuatro módulos GCN y el VS host; `out/frame20.ppm` y `out/frame20.png` se generan a 1920x1080. El PPM contiene 2 colores: 1.679.616 píxeles negros del draw y 393.984 píxeles del clear gris, confirmando rasterización no uniforme.
+
+### Resolución de recursos reales del PS1 (Ejecutor 1, 2026-11-18)
+- El recompiler expone y decodifica los descriptores del segundo PS: `fs_img0` → guest `0xb520000`, 1920×1080, `Format10_11_11`; `ssbo_1` → guest `0x3c8a280`, 80 bytes, stride 16; ambos proceden de `user_data`/flatbuf del draw, no de valores inventados.
+- `me1_replay` lee esos rangos desde `ME1FRAME`, crea una imagen Vulkan `VK_FORMAT_B10G11R11_UFLOAT_PACK32`, sube la textura por staging y copia el buffer real al SSBO. Se elimina el dummy 1×1 del PS1.
+- Comprobación: el log informa `resolved PS image ... bytes=8294400 nonzero=0` y `resolved PS buffer ... bytes=80`; la ejecución termina con código 0 y genera PPM/PNG. El bloqueo externo es que la captura contiene el target `0xb520000` completamente a cero (también `out/gnm/frame20-target/guest_0xb520000_0x7ef000.bin`), por lo que no existe contenido gráfico real que el PS pueda mostrar aún; hace falta una captura posterior a los writes GPU o una extracción de VRAM post-submit.
+
+### Esqueleto de lector VRAM y de-tiling (Ejecutor 1, 2026-11-18)
+- Añadidos `VramRegion` y `load_vram_region(path, base_addr, size)` en `renderer/replay/me1_replay.cpp` para cargar dumps post-submit con comprobación de tamaño y acceso por dirección huésped.
+- Añadido `decode_gcn_image(t_sharp, vram, width, height, x, y)`: actualmente devuelve el píxel lineal RGBA8 (`width * 4`) con límites seguros.
+- TODO explícito para el Investigador: decodificar base/pitch/formato/tile mode del T# y sustituir el offset lineal por la fórmula AMD GCN de de-tiling; el stub todavía no se usa para afirmar que el framebuffer sea válido.
+
+### Presentación Win32 del framebuffer (Ejecutor 1, 2026-11-18)
+- SDL2 no está disponible en el entorno; añadido un presenter Win32/GDI en `me1_replay.cpp` que copia el readback RGBA a un DIB BGRA y lo pinta en una ventana de 1920×1080.
+- El modo normal (`me1_replay.exe out/gnm/frame.me1cap`) mantiene la ventana hasta ESC o cierre. `--headless` evita crearla y conserva el volcado `out/frame20.ppm`.
+- `scripts/build-me1-replay.ps1` enlaza `User32.Lib` y `Gdi32.Lib` del Windows SDK x64.
+- Comprobación: build código 0; modo `--headless` código 0 y PPM actualizado; prueba del modo ventana dejó el proceso vivo durante 3 segundos (`window_process_alive=True`) y luego fue cerrado controladamente.

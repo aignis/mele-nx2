@@ -325,6 +325,26 @@ static int me1_videoout_observe(const char *n, const uint64_t *a) {
         me1_log("     addr=", addr);
         me1_log("     hash=", hash);
         me1_log("     changed=", changed);
+        /* Live host feed: [1-byte sequence][1920*1080*4 RGBA bytes].  Keep
+         * this on the existing semihost channel so the bare runtime needs no
+         * new filesystem syscall; me1_replay --live polls the same path. */
+        if (addr && gok(addr, 1920ull * 1080ull * 4ull)) {
+            const char *live_path = "out/gnm/me1_fb.raw";
+            uint64_t path_len = 0;
+            while (live_path[path_len]) path_len++;
+            uint64_t ob[3] = {(uint64_t)(uintptr_t)live_path, 5, path_len};
+            int64_t fd = sh(0x01, ob);
+            if (fd >= 0) {
+                uint8_t sequence = (uint8_t)vo_flips;
+                uint64_t wb[3] = {(uint64_t)fd, (uint64_t)(uintptr_t)&sequence, 1};
+                sh(0x05, wb);
+                wb[1] = (uint64_t)(uintptr_t)(guest + addr);
+                wb[2] = 1920ull * 1080ull * 4ull;
+                sh(0x05, wb);
+                uint64_t cb[1] = {(uint64_t)fd};
+                sh(0x02, cb);
+            }
+        }
     }
     return 0;
 }
