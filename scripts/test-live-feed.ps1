@@ -16,6 +16,14 @@ try {
     if ($Simulated -and $frameExists) { throw 'Live channel exists; refusing to replace it for simulation.' }
 
     $process = Start-Process -FilePath $exe -ArgumentList '--live' -WorkingDirectory $root -PassThru
+    $windowReady = $false
+    for ($attempt = 0; $attempt -lt 60; $attempt++) {
+        $process.Refresh()
+        if ($process.HasExited) { throw "me1_replay exited before opening a window: $($process.ExitCode)" }
+        if ($process.MainWindowHandle -ne [IntPtr]::Zero) { $windowReady = $true; break }
+        Start-Sleep -Milliseconds 500
+    }
+    if (!$windowReady) { throw 'Replay window did not become available within 30 seconds' }
     if (!$frameExists) {
         $sourceFrame = Join-Path $worktree 'out\gnm\me1_frame.pm4'
         $sourceSeq = Join-Path $worktree 'out\gnm\me1_seq'
@@ -55,7 +63,11 @@ try {
 } finally {
     if ($process -and !$process.HasExited) {
         $process.CloseMainWindow() | Out-Null
-        $process.WaitForExit(10000) | Out-Null
+        if (!$process.WaitForExit(10000)) {
+            Write-Warning 'Clean close timed out; stopping the test process.'
+            Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+            $process.WaitForExit()
+        }
     }
     if (!$process -or $process.HasExited) {
         foreach ($path in $created) { Remove-Item -LiteralPath $path -ErrorAction SilentlyContinue }

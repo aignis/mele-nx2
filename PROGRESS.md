@@ -2,6 +2,10 @@
 
 ## Objetivo
 
+### Prueba de ventana live (Ejecutor 1)
+- `scripts/test-live-feed.ps1` espera hasta 30 s a `MainWindowHandle`, solicita cierre limpio y utiliza terminación forzada solo para limpiar si no responde.
+- En el entorno de Relevo la ventana no obtuvo `MainWindowHandle` en 30 s; el smoke simulado no supera todavía la prueba y no se ha validado el cierre limpio.
+
 ### Replay PM4 en vivo (Ejecutor 1)
 - `--live` consulta `C:/Temp/me1_seq` y carga `C:/Temp/me1_frame.pm4` (longitud LE y PM4), mantiene el estado de registros y reproduce los draws mediante el pipeline Vulkan existente en la ventana Win32.
 - La memoria de shaders y recursos procede de `out/gnm/frame.me1cap`: es una captura estática, por lo que frames posteriores pueden contener direcciones o recursos no disponibles o desactualizados. Los errores se registran y la ventana sigue abierta.
