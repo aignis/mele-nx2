@@ -420,6 +420,12 @@ static int me1_videoout_observe(const char *n, const uint64_t *a) {
         me1_log("     addr=", addr);
         me1_log("     hash=", hash);
         me1_log("     changed=", changed);
+        {   /* guest-time stamp (ms) so flip-to-flip pauses can be read from the log */
+            uint64_t c, fq;
+            __asm__ volatile("mrs %0, cntvct_el0" : "=r"(c));
+            __asm__ volatile("mrs %0, cntfrq_el0" : "=r"(fq));
+            me1_log("     t_ms=", fq ? c / (fq / 1000u ? fq / 1000u : 1u) : 0);
+        }
         /* Live host feed: [1-byte sequence][1920*1080*4 RGBA bytes].  Keep
          * this on the existing semihost channel so the bare runtime needs no
          * new filesystem syscall; me1_replay --live polls the same path. */

@@ -283,6 +283,7 @@ static uint64_t net_fail(uint32_t err) {
 
 static uint64_t evf_bits[64];
 static int evf_used[64];
+#define EVF_MAX_YIELDS 500u   /* cap for sceKernelWaitEventFlag, P-D45 */
 static uint32_t rand_state = 1;
 
 /* ---- mutex / condvar objects (P-D36) ------------------------------------------ */
@@ -2063,7 +2064,13 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
         /* Poll/Wait(ef, pattern, mode, uint64 *result, [timeout]) - AND=1 OR=2, CLEAR_ALL=0x10, CLEAR_PAT=0x20 */
         uint64_t pat = rsi, mode = rdx, res = rcx;
         int wait = str_eq(name, "sceKernelWaitEventFlag");
-        uint64_t timeout = wait ? a[10] : 0;
+        /* R8 = SceKernelUseconds *timeout (NULL = no timeout). A zero timeout fails at
+         * once; otherwise wait at most EVF_MAX_YIELDS yields (or the real timeout, if
+         * shorter). The old cap of 200000 yields for NULL stalled the game for seconds. */
+        uint64_t tmo = wait ? a[10] : 0;
+        uint64_t us = (tmo && gok(tmo, 4)) ? *(uint32_t *)(void *)(guest + tmo) : ~0ull;
+        uint64_t f = cnt_freq(), t0 = cnt_value();
+        uint64_t limit = us == ~0ull ? ~0ull : (us * f) / 1000000u;   /* us < 2^32 */
         for (unsigned spin = 0;; spin++) {
             uint64_t cur = evf_bits[i];
             int ok = (mode & 1) ? ((cur & pat) == pat) : ((cur & pat) != 0);
@@ -2074,7 +2081,7 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
                 return 0;
             }
             if (!wait) return 0x80020010ull;                  /* EBUSY */
-            if ((timeout && spin > 64) || spin > 200000) {    /* yields stand in for time */
+            if (us == 0 || spin >= EVF_MAX_YIELDS || cnt_value() - t0 >= limit) {
                 if (res && gok(res, 8)) *(uint64_t *)(void *)(guest + res) = cur;
                 return 0x8002003cull;                         /* ETIMEDOUT */
             }
@@ -2265,6 +2272,27 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
         }
         return 0;   /* GetModuleInfo / GetModuleList / ... */
     }
+    if (str_eq(name, "sceAppContentInitialize")) {
+        /* (const SceAppContentInitParam *init, SceAppContentBootParam *boot): no add-on
+         * content, plain boot. Must succeed (not ENOENT). */
+        if (rsi && gok(rsi, 40)) { uint8_t *p = gmem(rsi); for (int i = 0; i < 40; i++) p[i] = 0; }
+        return 0;
+    }
+    if (str_eq(name, "sceAppContentGetAddcontInfoList")) {
+        /* (serviceLabel, SceAppContentAddcontInfo *list, u32 listNum, u32 *hitNum): no DLC */
+        if (rcx && gok(rcx, 4)) *(uint32_t *)(void *)(guest + rcx) = 0;
+        return 0;
+    }
+    if (str_eq(name, "sceAppContentTemporaryDataMount2")) {
+        /* (option, SceAppContentMountPoint *mountPoint, 16 bytes): empty mount point */
+        if (rsi && gok(rsi, 16)) guest[rsi] = 0;
+        return 0;
+    }
+    /* Raw kernel file I/O is not modelled (the engine reads through FIOS / libc above).
+     * Fail explicitly instead of faking success: a fake fd 0 / 0-byte read hid misses. */
+    if (str_eq(name, "sceKernelOpen") || str_eq(name, "sceKernelStat"))
+        return 0x80020002ull;                             /* SCE_KERNEL_ERROR_ENOENT */
+    if (str_eq(name, "sceKernelRead")) return 0x80020009ull;   /* SCE_KERNEL_ERROR_EBADF */
     if (str_pref(name, "sceSystemService")) {
         if (str_eq(name, "sceSystemServiceParamGetInt")) {      /* (paramId, int *value) */
             if (!rsi || !gok(rsi, 4)) return SCE_SYSTEM_SERVICE_ERROR_PARAMETER;
