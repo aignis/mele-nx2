@@ -129,6 +129,45 @@ static uint8_t *gmem(uint64_t off) {
     return (uint8_t *)(void *)(guest + off);
 }
 
+/* ---- cooperative event queues (P-D44) -------------------------------------------
+ * sceKernelCreateEqueue hands out slot handles 0xE000 + i. sceVideoOutAddFlipEvent
+ * attaches a flip source to a queue; sceVideoOutSubmitFlip (gnm/gnm_driver.c) calls
+ * me1_equeue_signal_flip() after publishing the frame, which marks every queue with a
+ * flip event for that VideoOut handle as pending. sceKernelWaitEqueue consumes the
+ * pending flag (one SceKernelEvent) or yields until its timeout. */
+#define EQ_SLOTS 8
+#define EQ_BASE 0xE000ull
+#define EQ_NONE 0xE0FFull
+static struct {
+    uint8_t used, flip_reg;
+    volatile uint32_t pending;   /* flips since the last delivery */
+    int32_t vo_handle;
+    uint64_t udata, flip_arg;
+} eq_tab[EQ_SLOTS];
+static uint32_t eq_deliveries;
+uint32_t me1_vo_flip_rate;   /* last sceVideoOutSetFlipRate value (0=60Hz) */
+
+static int eq_slot(uint64_t h) {
+    if (h < EQ_BASE || h >= EQ_BASE + EQ_SLOTS) return -1;
+    int i = (int)(h - EQ_BASE);
+    return eq_tab[i].used ? i : -1;
+}
+
+/* Mark the queue `eq` as having a pending event. */
+void me1_equeue_signal(uint64_t eq) {
+    int i = eq_slot(eq);
+    if (i >= 0) eq_tab[i].pending++;
+}
+
+/* A flip was submitted on VideoOut `handle` (flip_arg as passed to SubmitFlip). */
+void me1_equeue_signal_flip(int32_t handle, uint64_t flip_arg) {
+    for (int i = 0; i < EQ_SLOTS; i++)
+        if (eq_tab[i].used && eq_tab[i].flip_reg && eq_tab[i].vo_handle == handle) {
+            eq_tab[i].flip_arg = flip_arg;
+            me1_equeue_signal(EQ_BASE + (uint64_t)i);
+        }
+}
+
 /* ---- virtual pad mailbox (P-D39) ------------------------------------------------
  * The bare runtime has no physical controller, so scePadRead/ReadState used to report a
  * permanently neutral pad. The button mask below lives at a fixed guest offset (in the
@@ -1904,19 +1943,81 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
     if (str_eq(name, "sceKernelSignalSema")) return me1_sema_signal((int)a[5]) ? 0 : 0;
     if (str_eq(name, "sceKernelWaitSema")) return me1_sema_wait((int)a[5], 64);
     if (str_eq(name, "sceKernelCreateEqueue")) {
-        if (rdi && gok(rdi, 8)) *(uint64_t *)(void *)(guest + rdi) = 0xE000ull;
+        /* (SceKernelEqueue *eq, const char *name): slot i -> handle 0xE000 + i. When the
+         * table is full the caller still gets a valid-looking handle (EQ_NONE) that
+         * behaves like the old stub: waits on it always time out. */
+        uint64_t h = EQ_NONE;
+        for (int i = 0; i < EQ_SLOTS; i++)
+            if (!eq_tab[i].used) {
+                eq_tab[i].used = 1; eq_tab[i].pending = 0; eq_tab[i].flip_reg = 0;
+                h = EQ_BASE + (uint64_t)i;
+                break;
+            }
+        if (rdi && gok(rdi, 8)) *(uint64_t *)(void *)(guest + rdi) = h;
+        me1_log("[equeue] create h=", h);
         return 0;
     }
-    if (str_eq(name, "sceKernelDeleteEqueue") || str_eq(name, "sceKernelTriggerEqueue"))
+    if (str_eq(name, "sceKernelDeleteEqueue")) {
+        int i = eq_slot(rdi);
+        if (i >= 0) eq_tab[i].used = 0;
         return 0;
+    }
+    if (str_eq(name, "sceKernelTriggerEqueue")) return 0;
+    if (str_eq(name, "sceVideoOutAddFlipEvent")) {
+        /* (SceKernelEqueue eq, int32_t handle, void *udata) */
+        int i = eq_slot(rdi);
+        if (i < 0) return 0x80020009ull;                  /* EBADF */
+        eq_tab[i].flip_reg = 1;
+        eq_tab[i].vo_handle = (int32_t)rsi;
+        eq_tab[i].udata = rdx;
+        me1_log("[equeue] flip event registered eq=", rdi);
+        return 0;
+    }
+    if (str_eq(name, "sceVideoOutSetFlipRate")) {
+        /* (int32_t handle, int32_t rate): 0 = 60 Hz, 1 = 30 Hz, 2 = 20 Hz. Recorded only. */
+        me1_vo_flip_rate = (uint32_t)rsi;
+        return 0;
+    }
     if (str_eq(name, "sceKernelWaitEqueue")) {
-        /* A blocking wait with no event source: yield so other threads can run, then report
-         * a timeout instead of hanging forever. */
         /* (eq, SceKernelEvent *ev, int num, int *out, SceKernelUseconds *timeout): the count
-         * goes to RCX (this used to write through RBX, a random callee-saved value). */
-        me1_yield();
-        if (rcx && gok(rcx, 4)) *(uint32_t *)(void *)(guest + rcx) = 0;   /* 0 events */
-        return 0x8002003cull;  /* SCE_KERNEL_ERROR_ETIMEDOUT */
+         * goes to RCX (this used to write through RBX, a random callee-saved value); the
+         * timeout pointer is R8 (a[10]), NULL = wait forever. Waiting yields to the other
+         * cooperative threads (the render thread submits the flip that signals us). */
+        int i = eq_slot(rdi);
+        uint64_t tmo = a[10];
+        uint64_t us = (tmo && gok(tmo, 4)) ? *(uint32_t *)(void *)(guest + tmo) : ~0ull;
+        uint64_t f = cnt_freq(), t0 = cnt_value();
+        uint64_t limit = us == ~0ull ? ~0ull : (us * f) / 1000000u;   /* us < 2^32 */
+        for (unsigned spin = 0;; spin++) {
+            if (i >= 0 && eq_tab[i].pending) {
+                eq_tab[i].pending = 0;
+                if (rsi && rdx >= 1 && gok(rsi, 32)) {
+                    /* SceKernelEvent {ident, filter, flags, fflags, data, udata} */
+                    uint8_t *e = (uint8_t *)(void *)(guest + rsi);
+                    *(uint64_t *)(void *)(e + 0) = 0x6;               /* SCE_VIDEO_OUT_EVENT_FLIP */
+                    *(int16_t *)(void *)(e + 8) = -13;                /* EVFILT_VIDEO_OUT */
+                    *(uint16_t *)(void *)(e + 10) = 0;
+                    *(uint32_t *)(void *)(e + 12) = 0;
+                    *(uint64_t *)(void *)(e + 16) = eq_tab[i].flip_arg;
+                    *(uint64_t *)(void *)(e + 24) = eq_tab[i].udata;
+                }
+                if (rcx && gok(rcx, 4)) *(uint32_t *)(void *)(guest + rcx) = 1;
+                eq_deliveries++;
+                me1_log("[equeue] event delivered n=", eq_deliveries);
+
+                return 0;
+            }
+            /* Queues with no event source registered keep the old behaviour (one yield,
+             * then time out). Otherwise bounded even without a timeout so a missing
+             * flip cannot hang the runtime (yields stand in for time). */
+            if (i < 0 || !eq_tab[i].flip_reg || cnt_value() - t0 >= limit || spin > 20000u ||
+                (tmo && us == 0)) {
+                if (i < 0 || !eq_tab[i].flip_reg) me1_yield();
+                if (rcx && gok(rcx, 4)) *(uint32_t *)(void *)(guest + rcx) = 0;   /* 0 events */
+                return 0x8002003cull;                     /* SCE_KERNEL_ERROR_ETIMEDOUT */
+            }
+            me1_yield();
+        }
     }
     if (str_eq(name, "scePthreadSelf") || str_eq(name, "pthread_self")) {
         /* the handle scePthreadCreate handed out (slot + 1); the main thread gets 0x100.

@@ -17,6 +17,7 @@
 
 extern uint8_t guest[];
 void me1_log(const char *s, uint64_t v);
+void me1_equeue_signal_flip(int32_t handle, uint64_t flip_arg);
 static int seq(const char *a, const char *b) { while (*a && *a == *b) { a++; b++; } return *a == *b; }
 
 #ifndef GNM_GUEST_SIZE
@@ -441,6 +442,8 @@ static int me1_videoout_observe(const char *n, const uint64_t *a) {
         }
         vram_dump_once();       /* first flipped frame: raw VRAM snapshot */
         live_flush();           /* publish this frame's PM4 ring and reset it */
+        /* P-D44: wake queues waiting on this handle's flip event (libc_shims.c) */
+        me1_equeue_signal_flip((int32_t)a[5], a[2]);
     }
     return 0;
 }
