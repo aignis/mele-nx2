@@ -101,6 +101,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("capture", type=pathlib.Path)
     ap.add_argument("--extract-dir", type=pathlib.Path)
+    ap.add_argument("--dump-addr", action="append", default=[],
+                    help="dump a guest memory range from this address (hex or decimal)")
+    ap.add_argument("--dump-size", type=lambda x: int(x, 0), default=0x10000)
+    ap.add_argument("--dump-dir", type=pathlib.Path, default=pathlib.Path("out/gnm/frame-dumps"))
     ns = ap.parse_args()
     cap = Capture(ns.capture)
     print(f"capture={cap.path} bytes={len(cap.data)} version={cap.version}")
@@ -125,6 +129,14 @@ def main() -> int:
             (ns.extract_dir / f"submit_{i:03d}_dcb.pm4").write_bytes(cap.read(dcb, dcb_size))
             if ccb and ccb_size:
                 (ns.extract_dir / f"submit_{i:03d}_ccb.pm4").write_bytes(cap.read(ccb, ccb_size))
+    if ns.dump_addr:
+        ns.dump_dir.mkdir(parents=True, exist_ok=True)
+        for text_addr in ns.dump_addr:
+            addr = int(text_addr, 0)
+            data = cap.read(addr, ns.dump_size)
+            out = ns.dump_dir / f"guest_{addr:#x}_{ns.dump_size:#x}.bin"
+            out.write_bytes(data)
+            print(f"dump guest={addr:#x}+{ns.dump_size:#x} -> {out}")
     return 0
 
 

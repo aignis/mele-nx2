@@ -168,7 +168,12 @@ static void full_capture(uint32_t count, const uint64_t *sub) {
     uint64_t ob[3] = {(uint64_t)(uintptr_t)path, 5, 20};
     int64_t fd = sh(0x01, ob);
     if (fd < 0) { me1_log("[gnm] full capture: open failed ", 0); return; }
-    uint64_t ranges[3][2] = {{0x400000, 0x09000000 - 0x400000},
+    /* Shader program registers in the captured DCB resolve to the guest
+     * window around 0x0a4xxxx/0x0bfxxxx.  The old image-only limit at
+     * 0x09000000 dropped those pages, making offline shader replay unable to
+     * resolve otherwise valid GPU addresses.  Extend up to the heap base;
+     * this remains disjoint from the following heap range. */
+    uint64_t ranges[3][2] = {{0x400000, 0x10000000 - 0x400000},
                              {0x10000000, me1_heap_top() - 0x10000000},
                              {0x40000000, me1_direct_top() - 0x40000000}};
     uint32_t head[6] = {0x4631454d, 0x454d4152, 1, count, 3, 0};   /* "ME1FRAME" */
