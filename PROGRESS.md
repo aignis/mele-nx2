@@ -535,3 +535,19 @@ debe mostrar `ARENA_OK` y `THREAD_OK`; `ARENA_FAIL` identifica SD/JIT y
   `OUN0 platform=2`; tamaño: 901176 bytes. `strings` contiene
   `LIFT_LINK_OK entries=75320`, `LIFT_BLOCK_ISOLATED` y
   `LIFT_BLOCK_NOT_EXECUTED`. El ELF enlazado tiene 0 `_shim_*` indefinidos.
+
+### Anclaje del corpus completo (2026-11-19)
+
+- Se actualizo `runtime_lift.c` para pasar la direccion real de
+  `_fn_0xb3ded0` a `LIFT_BLOCK_ISOLATED` y se anadio
+  `-Wl,--no-gc-sections` despues de `switch.specs` en ambas fases del target.
+- Se anadieron placeholders en `lift_placeholders.c` para esos dos simbolos:
+  registran `LIFT_HLE_UNIMPL` una vez, hacen yield en `me1_yield` y devuelven
+  cero en Oodle. El enlace completo queda cerrado sin incorporar la HLE real.
+- Tras borrar solo los dos outputs explicitos, el build produjo un ELF de
+  254300440 bytes y `dist/runtime-lift.nro` de 117407800 bytes. `_fn_0xb3ded0`
+  esta definido y el mapa tiene 0 objetos `out/lift-elf/code_*.o` descartados.
+- `check_nro.py` pasa y el NRO contiene `LIFT_LINK_OK entries=75320`,
+  `LIFT_BLOCK_ISOLATED` y `LIFT_BLOCK_NOT_EXECUTED`. La HLE real (`libc_shims.c`,
+  `threads.c`, `pd3_entry.c`, `ooz_glue.cpp`) queda pendiente antes de ejecutar
+  bloques.

@@ -4,6 +4,7 @@
 #include <unistd.h>
 #include "lift_table_meta.h"
 #include "lift_table.c"
+extern int _fn_0xb3ded0(void);
 static FILE *g_log;
 static bool g_console_ready;
 static void lift_mark(const char *mark) {
@@ -25,7 +26,7 @@ int main(void) {
     lift_mark("LIFT_LINK_OK entries=" LIFT_TABLE_ENTRIES_TEXT);
     lift_mark("LIFT_READY");
     for (i = 0; i < lift_table_n; ++i) if (lift_table[i].guest_addr == 0xb3ded0u) { found = true; break; }
-    if (found) lift_mark("LIFT_BLOCK_ISOLATED guest=0xb3ded0 entry=%p"); else lift_mark("LIFT_BLOCK_FAIL table_address");
+    if (found) { char mark[128]; snprintf(mark, sizeof(mark), "LIFT_BLOCK_ISOLATED guest=0xb3ded0 entry=%p", (void *)&_fn_0xb3ded0); lift_mark(mark); } else lift_mark("LIFT_BLOCK_FAIL table_address");
     lift_mark("LIFT_BLOCK_NOT_EXECUTED"); lift_mark("LIFT_FRAME_OK"); lift_mark("LIFT_DONE");
     if (g_log) fclose(g_log);
     for (i = 0; i < 60 * 60; ++i) { padUpdate(&pad); if (padGetButtonsDown(&pad) & HidNpadButton_Plus) break; consoleUpdate(NULL); svcSleepThread(1000000000LL / 60); }

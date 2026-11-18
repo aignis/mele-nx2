@@ -14,7 +14,7 @@ include $(DEVKITPRO)/libounce/switch2_rules
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
 CFLAGS := -g -Wall -Wextra -O2 -ffunction-sections $(ARCH) $(DEFINES)
 CFLAGS += $(INCLUDE) -D__SWITCH__
-LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(TARGET).map
+LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH) -Wl,-Map,$(TARGET).map
 LIBS := -lkaihen -lvulkan -lnx
 LIBDIRS := $(PORTLIBS) $(LIBNX)
 ROOT := $(abspath $(TOPDIR)/../..)
@@ -24,8 +24,8 @@ export OUTPUT := $(CURDIR)/$(TARGET)
 export TOPDIR := $(CURDIR)
 export VPATH := $(CURDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare
 export DEPSDIR := $(CURDIR)/$(BUILD)
-export OFILES_SRC := runtime_lift.o runtime_lift_support.o shims_gen.o bare_bink_yield.o bare_oodle_hle.o
-export OFILES := runtime_lift.o runtime_lift_support.o shims_gen.o bare_bink_yield.o bare_oodle_hle.o
+export OFILES_SRC := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o bare_bink_yield.o bare_oodle_hle.o
+export OFILES := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o bare_bink_yield.o bare_oodle_hle.o
 export CFLAGS := $(CFLAGS) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare
 export LDFLAGS := $(LDFLAGS)
 export LIBS := $(LIBS)
@@ -50,10 +50,10 @@ TOPDIR := $(abspath $(CURDIR)/..)
 ROOT := $(abspath $(TOPDIR)/../..)
 OUTPUT := $(TOPDIR)/$(TARGET)
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
-LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(TARGET).map
+LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH) -Wl,-Map,$(TARGET).map
 VPATH := $(TOPDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare
-OFILES_SRC := runtime_lift.o runtime_lift_support.o shims_gen.o bare_bink_yield.o bare_oodle_hle.o
-OFILES := runtime_lift.o runtime_lift_support.o shims_gen.o bare_bink_yield.o bare_oodle_hle.o
+OFILES_SRC := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o bare_bink_yield.o bare_oodle_hle.o
+OFILES := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o bare_bink_yield.o bare_oodle_hle.o
 INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare
 LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
 LIBS := -lkaihen -lvulkan -lnx
