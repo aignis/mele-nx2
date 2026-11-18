@@ -720,3 +720,35 @@ python tools/framecap.py out/gnm/frame.me1cap --extract-dir out/gnm/frame20
 El siguiente trabajo ya puede hacerse offline sobre este fixture: cargar el
 estado PM4, localizar los shaders y conectar el command processor de Liverpool
 de shadPS4 con un backend Vulkan mínimo.
+
+## P-D41 (Ejecutor 2, 2026-11-18) — inyección de botones del pad virtual
+
+`scePadRead`/`scePadReadState` leen `ScePadData.buttons` del buzón que el runtime
+mantiene en `guest + LIBC_TABLES_OFF + 0x3000` (`0x0c003000` en AArch64). La API host
+`me1_pad_set_buttons(mask)` y el buzón son la misma memoria; los cambios de máscara se
+registran como `[pad] buttons=0x...` en `out/run.txt`.
+
+`tools/send_pad_input.py` localiza el símbolo `guest` en el ELF, suma el offset del
+buzón y escribe la máscara por el gdbstub de QEMU:
+
+```
+powershell -File scripts/run-runtime.ps1 -Seconds 60 -Gdb 1234
+python tools/send_pad_input.py --buttons cross,up        # 0x4010
+python tools/send_pad_input.py --mask 0                  # soltar
+```
+
+La comprobación automática compila `tests/arm64/pad_inject.c` junto con
+`runtime/bare/libc_shims.c`, lo ejecuta en QEMU con gdbstub, inyecta Cruz+Arriba,
+Círculo+Abajo y la liberación, y verifica la respuesta de `scePadRead`:
+
+```
+python tools/send_pad_input.py --demo
+cross+up: PASS (buttons=0x00004010)
+circle+down: PASS (buttons=0x00002040)
+release: PASS (buttons=0x00000000)
+pad injection demo: PASS (mailbox 0x4c034000)
+```
+
+Máscaras: Cruz `0x4000`, Círculo `0x2000`, Cuadrado `0x8000`, Triángulo `0x1000`,
+Arriba `0x10`, Abajo `0x40`, Izquierda `0x80`, Derecha `0x20`, L1 `0x400`, R1 `0x800`,
+L2 `0x100`, R2 `0x200`, Options `0x8`.

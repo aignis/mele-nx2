@@ -158,6 +158,19 @@ static uint32_t pad_buttons(void) {
     return *(const uint32_t *)(const void *)(guest + PAD_MAILBOX_OFF);
 }
 
+/* Log injected mask changes so a host-side writer (tools/send_pad_input.py over the
+ * QEMU gdbstub) can be observed in out/run.txt without flooding the UART. */
+static uint32_t pad_last_logged;
+
+static uint32_t pad_buttons_logged(void) {
+    uint32_t b = pad_buttons();
+    if (b != pad_last_logged) {
+        pad_last_logged = b;
+        me1_log("[pad] buttons=", b);
+    }
+    return b;
+}
+
 void me1_pad_set_buttons(uint32_t mask) {
     if (gok(PAD_MAILBOX_OFF, 4)) *(uint32_t *)(void *)(guest + PAD_MAILBOX_OFF) = mask;
 }
@@ -2207,7 +2220,7 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
              * Buttons come from the virtual-pad mailbox (P-D39); with no injected input
              * the mask is 0, i.e. the old neutral state. */
             uint64_t d = rsi;
-            uint32_t buttons = pad_buttons();
+            uint32_t buttons = pad_buttons_logged();
             if (!d || !gok(d, 128)) return 0x80920001ull;
             uint8_t *p = gmem(d);
             for (int i = 0; i < 128; i++) p[i] = 0;
