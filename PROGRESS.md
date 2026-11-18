@@ -65,3 +65,14 @@
 - El segundo PS (`0x9c08000`) conserva su export de color y rasteriza sobre un quad host. El VS capturado se traduce y valida, pero su estado de fetch no está incluido en la captura y produce una posición degenerada; por eso el replay usa un VS host mínimo solo para ese segundo draw, sin sustituir el módulo GCN generado.
 - `renderer/replay/me1_quad.vert` y `scripts/build-me1-replay.ps1` generan el módulo host reproducible. Se inicializan el SSBO, la textura de prueba y los push constants para que el PS no lea memoria indefinida.
 - Comprobación: build y ejecución terminan con código 0; `spirv-val --target-env vulkan1.3` devuelve 0 para los cuatro módulos GCN y el VS host; `out/frame20.ppm` y `out/frame20.png` se generan a 1920x1080. El PPM contiene 2 colores: 1.679.616 píxeles negros del draw y 393.984 píxeles del clear gris, confirmando rasterización no uniforme.
+
+### Cierre — volcado VRAM `0xb520000` (Ejecutor 2, 2026-11-18)
+- `out/gnm/vram_0xb520000.bin` (8.294.400 B = 0x7e9000) generado tras el primer `sceVideoOutSubmitFlip`.
+- La región está **completamente a cero**: primera dword `0x00000000` y 0 bytes no nulos en todo el fichero. Es correcto y esperado: QEMU no ejecuta comandos GNM en una GPU real; el HLE solo modela los efectos de memoria de los paquetes CPU (EOP/labels/WRITE_DATA, DMA) y no rasteriza, por lo que no hay escrituras de píxeles a VRAM.
+- El volcado sirve como prueba del mecanismo de dump; **no se usa para el replay**.
+- Corrección: el hash FNV-1a `0x5e509dc5` de los buffers era el hash de 64 KiB de ceros, no evidencia de píxeles reales.
+
+### Live feed PM4 para `me1_replay --live` (Ejecutor 2, 2026-11-18)
+- `runtime/bare/gnm/gnm_driver.c` acumula los DCB/CCB enviados (`live_append`) y en `sceVideoOutSubmitFlip` escribe `C:\Temp\me1_frame.pm4` con formato `u32 LE tamaño + bytes PM4 raw`, seguido de `C:\Temp\me1_seq` (1 byte de secuencia incrementado por frame).
+- El puntero del ring se resetea tras cada flush; el contador de secuencia se actualiza solo cuando el fichero de frame ya está escrito.
+- Requiere que `C:\Temp` exista en el host.

@@ -13,7 +13,7 @@ param(
 )
 
 $ErrorActionPreference = 'Continue'
-$root = Resolve-Path (Join-Path $PSScriptRoot '..')
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $qemu = 'C:\Program Files\qemu\qemu-system-aarch64.exe'
 $elf = Join-Path $root 'out\me1_arm64.elf'
 if (-not (Test-Path $elf)) { throw "no existe $elf; ejecuta antes scripts/build-runtime.ps1" }
@@ -41,8 +41,11 @@ if ($Exec) {
     $qargs += @('-d', 'exec', '-D', $execLog)
 }
 
-$p = Start-Process -FilePath $qemu -ArgumentList $qargs -RedirectStandardOutput $outLog `
-    -RedirectStandardError (Join-Path $root 'out\run-err.txt') -PassThru -NoNewWindow
+# Run from the repository root: semihosting paths in the runtime (out/run.txt,
+# out/gnm/*) are relative to QEMU's working directory.
+$p = Start-Process -FilePath $qemu -ArgumentList $qargs -WorkingDirectory $root `
+    -RedirectStandardOutput $outLog -RedirectStandardError (Join-Path $root 'out\run-err.txt') `
+    -PassThru -NoNewWindow
 if (-not $p.WaitForExit($Seconds * 1000)) { Stop-Process -Id $p.Id -Force }
 
 Write-Host "--- salida ($Seconds s) ---" -ForegroundColor Cyan
