@@ -82,10 +82,16 @@ def pm4_summary(words):
         if op == 0x76 and body:
             reg = body[0] & 0xffff
             vals = body[1:]
-            if reg in (0x48, 0x208):  # VS/PS program low register offsets
+            # SPI_SHADER_PGM_LO_VS = 0x48, SPI_SHADER_PGM_LO_PS = 0x08.
+            if reg in (0x48, 0x08):
                 if vals:
                     shaders.append((reg, vals[0] << 8))
-            elif reg == 0x318 and vals:
+        # CB_COLOR0_BASE lives in the context register space (SET_CONTEXT_REG,
+        # base 0xa000): offset 0x318, address expressed in 256-byte units.
+        elif op == 0x69 and body:
+            reg = body[0] & 0xffff
+            vals = body[1:]
+            if reg == 0x318 and vals:
                 color_bases.append(vals[0] << 8)
         i += n + 1
     return counts, shaders, color_bases
@@ -109,8 +115,14 @@ def main() -> int:
         print(f"submit[{i}] dcb={dcb:#x}+{dcb_size:#x} ccb={ccb:#x}+{ccb_size:#x}")
         words = cap.stream(dcb, dcb_size)
         counts, shaders, colors = pm4_summary(words)
+        draw_ops = ("OP_2d", "OP_27", "OP_35", "OP_24", "OP_25")
+        vs_bases = sorted({x for reg, x in shaders if reg == 0x48})
+        ps_bases = sorted({x for reg, x in shaders if reg == 0x08})
         print("  pm4=" + " ".join(f"{k}={v}" for k, v in counts.most_common()))
+        print("  draws=" + str(sum(counts[op] for op in draw_ops)))
         print("  shader_bases=" + ",".join(f"{x:#x}" for _, x in shaders))
+        print("  vs_shader_bases=" + ",".join(f"{x:#x}" for x in vs_bases))
+        print("  ps_shader_bases=" + ",".join(f"{x:#x}" for x in ps_bases))
         print("  color_bases=" + ",".join(f"{x:#x}" for x in colors))
         if ns.extract_dir:
             ns.extract_dir.mkdir(parents=True, exist_ok=True)
