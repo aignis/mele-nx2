@@ -129,6 +129,62 @@ static uint8_t *gmem(uint64_t off) {
     return (uint8_t *)(void *)(guest + off);
 }
 
+/* ---- virtual pad mailbox (P-D39) ------------------------------------------------
+ * The bare runtime has no physical controller, so scePadRead/ReadState used to report a
+ * permanently neutral pad. The button mask below lives at a fixed guest offset (in the
+ * runtime's scratch area, outside the image, heap, direct arena and thread stacks) so a
+ * debugger, a test harness or a future input driver can write it and simulate menu
+ * presses. The host-side setters touch the same storage.
+ * Values are ScePadButtonDataOffset bits, as stored in ScePadData.buttons. */
+#define PAD_MAILBOX_OFF (LIBC_TABLES_OFF + 0x3000)
+#define PAD_BUTTON_L3       0x00000002u
+#define PAD_BUTTON_R3       0x00000004u
+#define PAD_BUTTON_OPTIONS  0x00000008u
+#define PAD_BUTTON_UP       0x00000010u
+#define PAD_BUTTON_RIGHT    0x00000020u
+#define PAD_BUTTON_DOWN     0x00000040u
+#define PAD_BUTTON_LEFT     0x00000080u
+#define PAD_BUTTON_L2       0x00000100u
+#define PAD_BUTTON_R2       0x00000200u
+#define PAD_BUTTON_L1       0x00000400u
+#define PAD_BUTTON_R1       0x00000800u
+#define PAD_BUTTON_TRIANGLE 0x00001000u
+#define PAD_BUTTON_CIRCLE   0x00002000u
+#define PAD_BUTTON_CROSS    0x00004000u
+#define PAD_BUTTON_SQUARE   0x00008000u
+
+static uint32_t pad_buttons(void) {
+    if (!gok(PAD_MAILBOX_OFF, 4)) return 0;
+    return *(const uint32_t *)(const void *)(guest + PAD_MAILBOX_OFF);
+}
+
+void me1_pad_set_buttons(uint32_t mask) {
+    if (gok(PAD_MAILBOX_OFF, 4)) *(uint32_t *)(void *)(guest + PAD_MAILBOX_OFF) = mask;
+}
+
+uint32_t me1_pad_get_buttons(void) {
+    return pad_buttons();
+}
+
+/* ---- sceAudioOut ports (P-D39) --------------------------------------------------
+ * There is no audio device in the bare runtime; these calls only need to succeed with
+ * plausible values. Each open port remembers its parameters so Output can report the
+ * requested sample count as consumed (a positive value, never an error). */
+#define AUDIO_MAX_PORTS 16
+#define AUDIO_PORT_BASE 0x10000ull
+typedef struct {
+    int used;
+    int type, index;
+    uint32_t len, freq, param;
+} audio_port;
+static audio_port audio_ports[AUDIO_MAX_PORTS];
+
+static audio_port *audio_port_find(uint64_t handle) {
+    if (handle < AUDIO_PORT_BASE || handle >= AUDIO_PORT_BASE + AUDIO_MAX_PORTS) return 0;
+    audio_port *p = &audio_ports[handle - AUDIO_PORT_BASE];
+    return p->used ? p : 0;
+}
+
 static uint64_t evf_bits[64];
 static int evf_used[64];
 static uint32_t rand_state = 1;
@@ -2025,12 +2081,18 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
         if (str_eq(name, "scePadGetHandle")) return 1;
         if (str_eq(name, "scePadReadState") || str_eq(name, "scePadRead")) {
             /* ScePadData (128 B): buttons@0, sticks@4..7 (0x80 = centre), L2/R2@8/9,
-             * orientation quaternion@12 (w = 1), connected@76, timestamp@80 */
+             * orientation quaternion@12 (w = 1), connected@76, timestamp@80.
+             * Buttons come from the virtual-pad mailbox (P-D39); with no injected input
+             * the mask is 0, i.e. the old neutral state. */
             uint64_t d = rsi;
+            uint32_t buttons = pad_buttons();
             if (!d || !gok(d, 128)) return 0x80920001ull;
             uint8_t *p = gmem(d);
             for (int i = 0; i < 128; i++) p[i] = 0;
+            *(uint32_t *)(void *)p = buttons;
             p[4] = p[5] = p[6] = p[7] = 0x80;
+            if (buttons & PAD_BUTTON_L2) p[8] = 0xff;
+            if (buttons & PAD_BUTTON_R2) p[9] = 0xff;
             *(uint32_t *)(void *)(p + 24) = 0x3f800000u;            /* orientation.w = 1.0f */
             p[76] = 1;                                              /* connected */
             *(uint64_t *)(void *)(p + 80) = cnt_value();
@@ -2049,6 +2111,52 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
             return 0;
         }
         return 0;   /* Init / Close / SetLightBar / SetVibration / ... */
+    }
+    /* --- P-D39: sceAudioOut ----------------------------------------------------------
+     * The bare runtime has no audio hardware, so every call returns success at once.
+     * Output reports the port's sample length as consumed so the engine's mixer keeps
+     * its normal cadence instead of blocking or taking an unimplemented-import error. */
+    if (str_pref(name, "sceAudioOut")) {
+        if (str_eq(name, "sceAudioOutInit")) return 0;
+        if (str_eq(name, "sceAudioOutOpen")) {   /* (userId, type, index, len, freq, param) */
+            for (int i = 0; i < AUDIO_MAX_PORTS; i++) {
+                if (audio_ports[i].used) continue;
+                audio_ports[i].used = 1;
+                audio_ports[i].type = (int)rsi;
+                audio_ports[i].index = (int)rdx;
+                audio_ports[i].len = (uint32_t)rcx;
+                audio_ports[i].freq = (uint32_t)a[10];    /* R8 */
+                audio_ports[i].param = (uint32_t)a[11];   /* R9 */
+                return AUDIO_PORT_BASE + (uint64_t)i;
+            }
+            return 0x80260003ull;                          /* no free port */
+        }
+        if (str_eq(name, "sceAudioOutOutput")) {           /* (port, samples) */
+            audio_port *p = audio_port_find(rdi);
+            return p ? p->len : 0;                         /* samples consumed */
+        }
+        if (str_eq(name, "sceAudioOutSetVolume")) return 0;
+        if (str_eq(name, "sceAudioOutClose")) {
+            audio_port *p = audio_port_find(rdi);
+            if (p) p->used = 0;
+            return 0;
+        }
+        if (str_eq(name, "sceAudioOutGetPortState")) {      /* (port, SceAudioOutPortState*) */
+            audio_port *p = audio_port_find(rdi);
+            if (rsi && gok(rsi, 16)) {
+                uint8_t *s = gmem(rsi);
+                for (int i = 0; i < 16; i++) s[i] = 0;
+                if (p) {
+                    s[0] = (uint8_t)p->type;
+                    s[1] = (uint8_t)p->index;
+                    *(uint32_t *)(void *)(s + 4) = p->len;
+                    *(uint32_t *)(void *)(s + 8) = p->freq;
+                    *(uint32_t *)(void *)(s + 12) = p->param;
+                }
+            }
+            return 0;
+        }
+        return 0;   /* GetVolume / SetMixLevel / ... */
     }
     /* --- P-D36: real mutexes and condition variables ------------------------------
      * They were all "return 0": CondWait never waited (every wait spun through HLE) and,
