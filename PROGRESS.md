@@ -508,3 +508,16 @@ debe mostrar `ARENA_OK` y `THREAD_OK`; `ARENA_FAIL` identifica SD/JIT y
   `IO_HASH` de `io.log` contra el FNV-1a 64 de los primeros 64 KiB; la tabla del
   protocolo es la fuente de verdad y el test `tests/test_analyze_sd_logs.py`
   falla si `PROGRESS.md` menciona una marca que el script no conoce.
+### Incidente del volumen (2026-11-19 00:18)
+
+- Se perdió el historial local de Git (`.git` quedó con 0 objetos), junto con
+  `out/`, `dist/`, las capturas y el volcado del juego.
+- Sobrevive el árbol restaurado de 832 ficheros idénticos al último master;
+  el worktree de E2 conserva `out/` y `dist/` como copia de recuperación.
+- Procedimiento seguido: copiar desde el worktree de E2 `dist/`, `out/gnm/`,
+  `out/lift/`, `out/lift-elf/`, `out/lift-gen/`, `out/lift_table.c`,
+  `out/link-objects.rsp` y `out/me1_arm64.elf` sin borrar el origen; ejecutar
+  `git init`, conservar la configuración de identidad disponible, hacer
+  `git add -A` y crear el commit baseline; documentar este incidente y
+  confirmarlo en un commit separado. `out/` y `dist/` permanecen excluidos por
+  `.gitignore`.
