@@ -69,24 +69,36 @@ uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp,
 
 static uint8_t guest_stack[32 * 1024] __attribute__((aligned(16)));
 
+static uint32_t pad_read(uint64_t *ret) {
+    uint64_t a[16] = {0};
+    a[5] = 1;                   /* RDI: pad handle */
+    a[4] = PAD_DATA_OFF;        /* RSI: ScePadData* */
+    *ret = hle_dispatch("scePadRead", a);
+    return *(const uint32_t *)(const void *)(guest + PAD_DATA_OFF);
+}
+
+static void print_pad(uint64_t ret, uint32_t buttons) {
+    const uint8_t *d = guest + PAD_DATA_OFF;
+    puts_uart("PAD_READ ret="); puthex(ret);
+    puts_uart(" buttons="); puthex(buttons);
+    puts_uart(" l2="); puthex(d[8]);
+    puts_uart(" r2="); puthex(d[9]);
+    puts_uart(" connected="); puthex(d[76]);
+    puts_uart("\n");
+}
+
 void main(void) {
+    uint64_t ret;
+    /* Deterministic neutral sample before announcing readiness, so the host script
+     * always sees the 4-state sequence (neutral -> injected -> injected -> release). */
+    uint32_t buttons = pad_read(&ret);
+    print_pad(ret, buttons);
     puts_uart("PAD_INJECT_READY\n");
-    uint32_t last = 0xffffffffu;
     for (;;) {
-        uint64_t a[16] = {0};
-        a[5] = 1;                   /* RDI: pad handle */
-        a[4] = PAD_DATA_OFF;        /* RSI: ScePadData* */
-        uint64_t ret = hle_dispatch("scePadRead", a);
-        const uint8_t *d = guest + PAD_DATA_OFF;
-        uint32_t buttons = *(const uint32_t *)(const void *)d;
-        if (buttons != last) {
-            last = buttons;
-            puts_uart("PAD_READ ret="); puthex(ret);
-            puts_uart(" buttons="); puthex(buttons);
-            puts_uart(" l2="); puthex(d[8]);
-            puts_uart(" r2="); puthex(d[9]);
-            puts_uart(" connected="); puthex(d[76]);
-            puts_uart("\n");
+        uint32_t next = pad_read(&ret);
+        if (next != buttons) {
+            buttons = next;
+            print_pad(ret, buttons);
         }
         for (volatile unsigned spin = 0; spin < 200000u; spin++) {
         }
