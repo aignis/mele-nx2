@@ -1,0 +1,510 @@
+# Progreso del Proyecto Mass Effect 1 (PS4 → Switch 2)
+
+## Directriz del proyecto
+- **Destino:** Nintendo Switch 2 (PS4 → Switch 2), no PC: ARM64, GPU NVIDIA, ~12 GB de memoria unificada, de los que ~9-10 GB quedan para el juego.
+- **Gráficos:** Vulkan es el único backend gráfico.
+- **Producto:** el runtime bare-metal AArch64 es el camino de producto; QEMU es solo banco de pruebas.
+- **Rendimiento:** los 60 fps se miden en el dispositivo, no en QEMU ni en PC.
+
+## Objetivo
+
+### Primer módulo Switch 2: E/S y consola
+- Añadido `runtime/switch/`, un NRO de diagnóstico construido con libnx/libounce: monta SD,
+  lee `probe.ini` (`file=<ruta>`) o usa `sdmc:/switch/runtime-io.bin`, y reutiliza
+  `runtime/vfs` + `Me1GuestFiles` para leer los primeros 64 KiB.
+- La consola usa libnx y `nxlinkStdio`; el diagnóstico también se escribe con flush por línea
+  en `sdmc:/rtio.log`. Informa tamaño, bytes leídos, tiempo y primeros 16 bytes hexadecimales,
+  muestra `pulsa + para salir` y tiene timeout de 60 s. No toca `runtime/bare/`.
+- Verificación en WSL con `/opt/devkitpro`: `make -C runtime/switch` produjo
+  `dist/runtime-io.nro` mediante `elf2nro`, sin errores.
+
+### Tabla de despacho del corpus liftado (Ejecutor 2, 2026-11-18)
+- `scripts/gen_lift_table.py` genera, desde `out/me1_arm64.elf` (la salida del enlace de
+  `scripts/build-runtime.ps1`; el map `out/me1_arm64.map` lleva las mismas direcciones de
+  símbolo), la tabla compacta `{ uint32_t guest_addr; uint32_t offset; }` — 8 B por fila,
+  ordenada por `guest_addr` ascendente — en `out/lift_table.c`.
+- `offset` es la distancia en bytes desde `__lift_begin` (marcador que la capa de plataforma
+  define justo antes del corpus) hasta el inicio de cada función `_fn_0x…`; `__lift_end` cierra
+  el corpus y se usa para validar que todo offset esté en rango. Recuento: **75.320 entradas**
+  (una por `_fn_0x…` definida) y corpus de **115.915.696 bytes** (`__lift_begin..__lift_end`);
+  467 `.o` en `out/lift-elf/` (465 `code_*.o` + `guest_modules_synth.o` + `trampoline_arm64.o`).
+- Ejecutar: `python scripts/gen_lift_table.py` (→ `out/lift_table.c`) y
+  `python scripts/test_gen_lift_table.py` (9 tests; falla con guest_addr duplicado u offset
+  fuera de rango, y comprueba el ELF real). Determinista: dos ejecuciones byte a byte.
+- `scripts/check_nro.py` comprueba NRO/ELF de Switch 2 (ET_DYN+RELR, CPU cortex-a78c si es legible, libounce `OUN0`/`__ounce_platform`, `-lkaihen`, NACP `me1-sw2 probe/me1-sw2/1.0`); `python scripts/test_check_nro.py` (15 tests: `probe` y `runtime-io` reales pasan como Switch 2, y un NRO libnx/switch_rules sintético falla en libounce).
+
+### Causa raíz del memcpy r89: pool GPU fantasma de 2 GB (Ejecutor 1, 2026-11-18)
+- Conclusión **(a)**: el guest hace una copia legítima (subida de textura) a un destino incorrecto por un fallo nuestro.
+- `out/r89-copy-before-20261118-172820/debug.log` (breakpoint justo antes de la llamada, ya terminado; QEMU liberado): `dest=0x10036800 src=0x1dcbae00 bytes=0x100000`; tamaño = retorno virtual `1` × `[obj+0xc]=0x100000`. El descriptor `0x2f573700` es un T# GNM: word0 `0x00100368` → base `0x10036800`, formato 10 (8_8_8_8), 512×512 → 512·512·4 = `0x100000`. El tamaño cuadra con la textura y los datos de origen (`0xffa4a4a4ff707070`) son píxeles RGBA. La cabecera de 16 bytes antes del destino es texto (`abotage_RangeInc`): no es un bloque malloc de 1 MiB, sino el heap vivo (`HEAP_OFF=0x10000000`).
+- Origen de la dirección: `_fn_0x1630c90` crea un pool GPU con `MOV ESI,0x80000000` (`0x1630deb`) y llama al helper `_fn_0x162bcc0`. Nuestro `sceKernelAllocateDirectMemory` falla (`run.log:1016 [dm] ALLOC FAILED len=0x80000000`: el arena directo es de 1 GB, `0x40000000..0x80000000`). El helper pone `R15=0` (`0x162be35`/`0x162be76`) y aun así registra el chunk `{base=0, size=0x80000000}` y el nodo libre `{1,size,base=0}` (`0x162bf28..0x162c006`). El pool reparte entonces direcciones desde 0: la textura cae en el offset `0x10036800` del chunk fantasma = nuestro heap malloc, y el memcpy pisa el nodo `0x1004fc74`.
+- El HLE memcpy es correcto (x0-x2 = dest/src/len; el bucle `stp q0,q1` avanza 32 B dentro de `0x100000`). No hizo falta QEMU nuevo.
+- Siguiente paso: que `sceKernelAllocateDirectMemory` pueda satisfacer ≥2,25 GB (`0xb800000 + 0x80000000 + 0x4000000`), lo que requiere ampliar la ventana guest (`GUEST_SIZE` 2 GB, `mmu_l1` y `-m` de QEMU) o un mapeo perezoso; y que `sceKernelGetDirectMemorySize` devuelva un tamaño coherente.
+
+### Origen de R14 corrupto en r89 (Ejecutor 1)
+- La traza `out/r89-source-20261118-163457/debug.log` capturó la lectura del enlace guest `0x1004fc74` (host `0x598fdc74`) con valor `0xffa4a4a4ff707070` en `_fn_0x6bc220`, tras la carga guest `0x6bc310`.
+- Con un único watchpoint en esa celda, `out/r89-watch-20261118-171204/watch-followup.log` capturó el cambio exacto de `0x1004598e` al valor corrupto. El stop es `hle_dispatch`/`memcpy` en `libc_shims.c:1114`; el store vectorial del ELF exacto es `0x4000f424`, llamado por el guest `_fn_0x9059e0` en `0x905d66` (`memcpy` PLT `0x1cf6700`).
+- Registros del memcpy: destino guest `0x10036800`, origen `0x1ddcfb50`, tamaño `0x100000`; la celda pisada cae a offset `0x19474`, correspondiente a origen `0x1dde8fc4`. La escritura la realiza HLE por una petición guest; queda por investigar por qué ese destino solapa el nodo vivo y de dónde proceden los datos del origen. QEMU se liberó.
+
+### Arranque del runtime final hasta excepción (Ejecutor 1)
+- Una instancia QEMU con el ELF y mapa archivados en `out/boot-final-20261118-162456/` avanzó hasta al menos 23.984.083 crossings y 1533 flips (`0x5fd`). No se observó `EntryMenu` ni captura del menú.
+- Primera excepción en `run.log:15953`: Data Abort EL1, `FAR=0xffa4a4a548fb5070`, `ELR=0x416eaa18`. El desensamblado del ELF archivado sitúa el fallo en `_fn_0x6bc220`, instrucción guest `0x6bc32b` (`MOV EAX,[R14]`); el offset impreso por el runtime no es un desplazamiento guest fiable.
+- El puntero `R14`/`x14` es `0xffa4a4a4ff707070`. La causa de su corrupción aún no está identificada. QEMU se detuvo y quedó liberado.
+
+### Verificación de cesión Bink con inyección (Ejecutor 1)
+- Una instancia del ELF final archivado en `out/bink-yield-verify-20261118-162255/` alcanzó la cola Bink índice 1 con estado 1. El depurador inyectó estado 0 durante un reintento y lo restauró a 1 antes de continuar; no se modificó el ELF ni el runtime final.
+- `debug.log:27-29` registra la inyección, `retry_helper ... error=0x1d3ce14 result=0x0` y `retry_yield reached slot=11`. Se ejecutó un paso de instrucción dentro de `me1_yield` y se continuó el mismo QEMU.
+- `run.log` alcanzó 2.000.000 crossings sin `[exc]`, superando 1.250.000; QEMU se liberó. La prueba de la rama es inducida, no una afirmación de que el error ocurriera de forma natural.
+
+### Verificación runtime final Bink (Ejecutor 1)
+- Commit `4d49a42`: build correcta y contratos libc 11/11. Una instancia del ELF normal alcanzó `hits=8000000` sin `[exc]`; log, ELF y mapa en `out/bink-final-20261118-161904/`.
+- El depurador observó `[trace] queue_drain slot=11 index=1 state=0`, pero el breakpoint de la rama de cesión no estaba aún habilitado. La reconexión al mismo QEMU falló con `failed to get reply to handshake packet within timeout of 0.0 seconds`; por tanto la ejecución real de `me1_yield` para ese error sigue sin demostrarse. QEMU liberado.
+
+### Arranque cooperativo de la cola Bink (Ejecutor 1)
+- `pthread_create` deja el hilo en estado ejecutable y devuelve al creador sin `me1_switch_to` inmediato. El parche reproducible de `tools/patch_hle_fn.py` añade una cesión en el drenaje Bink solo cuando la lectura falla con el error guest `Thread number not started.`; el puente AArch64 preserva registros enteros y vectoriales.
+- Una instancia QEMU con `-NoPreempt` y depurador registró en `out/bink-start-fixed-20261118-161435/debug.log`: `pthread_create returned ... result=0x0`, `started_store ... index=1 value=1`, y `queue_drain slot=11 index=1 state=1`. El run avanzó hasta al menos 1.250.000 crossings con `preempts=0`, superando el bloqueo previo de 1.202.722.
+- La condición de cesión en el error se verificó en código y parche generado; no se observó dinámicamente esa rama en este run exitoso. Después de la prueba se amplió la preservación de registros vectoriales y se recompiló el runtime normal con código 0; queda por probar dinámicamente esa versión final y la rama de error.
+
+### Inicio de cola Bink índice 1 (Ejecutor 1)
+- La traza de depurador `out/bink-start-debug-20261118-161018/debug.log` muestra: `queue_start caller_slot=-1 index=1`, llamada a `pthread_create` con entry `0x60b6d0`, ejecución de `thread_start slot=11` y entrada en `queue_drain slot=11 index=1 state=0`.
+- El campo `index=49` impreso en la línea `thread_start` procede de una lectura especulativa del objeto y no representa el índice Bink; el índice fiable es el argumento observado en `queue_drain`.
+- El creador principal no alcanzó el breakpoint de retorno de `pthread_create` ni el store `started=1` en guest `0x5f1803`: `me1_switch_to` cede al nuevo hilo antes de devolver y, sin preempción, el trabajador gira en la cola cuyo estado aún es cero. No se observó un código de retorno de `pthread_create`.
+- Se usó una sola instancia y se liberó QEMU. La traza utilizó el ELF diagnóstico archivado anterior a una eventual integración de condvars; no demuestra el comportamiento de una build posterior.
+
+### Traza de cola Bink sin preempción (Ejecutor 1)
+- El run instrumentado `out/bink-trace-20261118-160336/run.log:1114` muestra `slot=11 index=1 result=0 error=0x1d3ce14 state=0 initialized=1 error_text=Thread number not started.` La lectura vuelve inmediatamente porque el estado del índice Bink 1 es cero; el campo independiente de inicialización vale 1.
+- El log registra una llamada `scePthreadCondSignal` previa (línea 847, caller slot principal, cond `0x1224ac80`), pero no se ha demostrado que corresponda a esa cola. El camino observado devuelve antes de la espera en condvar, así que el bucle observado no prueba que falte una señal del productor.
+- `preempts=0` en el mismo log; ELF, mapa, código y objeto instrumentados archivados junto al run. QEMU liberado; objeto generado original restaurado y build normal terminada con código 0.
+
+### Run r89 sin preempción (Ejecutor 1)
+- Ejecutado ELF diagnóstico archivado en `out/r89-nopreempt-ready-20261118-153338/`; log y mapa permanecen junto al ELF. El log confirma `ticks=2962 preempts=0`.
+- El log dejó de avanzar tras `pthread_setschedparam` en 1.202.722 crossings; QEMU siguió consumiendo CPU y se detuvo tras 151 s. No hubo `[exc]` ni `EntryMenu`, pero tampoco se alcanzó la zona del fallo de r89 (~49 millones), por lo que no se puede atribuir ni descartar una carrera de preempción. QEMU fue liberado.
+
+### Discriminador de preempción preparado (Ejecutor 1)
+- `me1_irq` comprueba `me1_preempt_enabled` antes de incrementar `irq_preempts` y hacer `me1_yield`. `build-runtime.ps1 -NoPreempt` crea una build diagnóstica sin cambiar el valor predeterminado.
+- Build diagnóstica y build normal terminadas con código 0. ELF y mapa diagnósticos archivados en `out/r89-nopreempt-ready-20261118-153338/`; el ELF habitual se recompiló con preempción habilitada.
+- Desensamblado confirma inicialización a cero y salto que evita `me1_yield`; el contador `preempts=0` queda por verificar en el próximo run. No se lanzó QEMU, reservado al Ejecutor 2.
+
+### Diagnóstico r89: discriminador de preempción (Ejecutor 1)
+- Build con símbolos `-g` y mapa de enlace; se conserva el ELF y mapa exactos de la prueba en `out/r89-nopreempt-20261118-152944/` junto con `run.log`.
+- Poner `me1_preempt_enabled=0` en `timer_start` no desactiva la preempción: `me1_irq` sigue llamando a `me1_yield` sin comprobar esa variable. El log mostró 638 preempts; la prueba fue detenida por inválida antes de poder descartar una carrera.
+- QEMU liberado para Ejecutor 2. Se restauró `me1_preempt_enabled=1` y se reconstruyó el ELF normal con código 0. Falta una prueba futura que además impida el yield desde IRQ; no se ha identificado la causa del abort original.
+
+### Monitorización QEMU de tres minutos (Ejecutor 1)
+- Con el runtime principal, `EntryMenu` no apareció en 181 s; último `SubmitFlip` registrado `0x27d` (637), byte de secuencia final 125 (contador de 8 bits).
+- Payload PM4 variable: primer cambio observado a 5444 bytes con secuencia muestreada 46; también se observaron 8716, 7276 y 4724 bytes. Las muestras de tamaño y secuencia no son atómicas y se tomaron cada 5 s.
+
+### End-to-end live con runtime recompilado (Ejecutor 1)
+- `build-runtime.ps1` terminó con código 0 y generó `out/me1_arm64.elf` a las 15:00:44; el canal se limpió antes del ensayo.
+- `test-end-to-end.ps1` terminó con código 0: ambos procesos seguían vivos tras 10 s, secuencia inicial observada 3 y secuencia final 45. El replay escribe stdout en `out/live-replay.log` y stderr en `out/live-replay.err`.
+- El log registra `[live] frame 3 size=8716 pkts=432 op0=0x58` y `live PM4 processed: 432 packets`. La imagen PS resuelta sigue con `nonzero=0`; el resultado no demuestra render gráfico correcto.
+
+### Preparación de prueba end-to-end (Ejecutor 1)
+- `scripts/test-end-to-end.ps1` lanza QEMU directamente con los parámetros del runtime, espera una secuencia nueva >= 3 (hasta 180 s), inicia el replay live y comprueba ambos procesos 10 s después. Cierra únicamente sus propios procesos.
+- Comprobado `-Simulated` sin QEMU: espera aislada de 2 s y código 1 por timeout, como se esperaba. La prueba real queda pendiente de la señal del orquestador.
+
+- Siguiente prueba: end-to-end QEMU + `me1_replay --live` tras el aviso del orquestador de que finalizó el smoke del Ejecutor 2. El dump actual es cero; de-tiling macro queda pendiente de parámetros GPU y datos reales.
+
+### Diagnóstico T# y de-tiling (Ejecutor 1)
+- Implementados lectura lineal, micro-tiling 1D de 32 bits y conversión de canales float sin signo; los modos no soportados producen diagnóstico sin detener el replay.
+- El T# real PS1 indica base `0xb520000`, pitch 1920, tile mode 14 (`Thin2DThin`, macro-tiled). En shadPS4 los bits 115:112 son `last_level`, no `array_mode`; este se deriva del tile mode. Se necesita de-tiling macro de shadPS4 antes de poder validar los 16 píxeles reales.
+- Build y `--headless` terminan con código 0; el log informa `VRAM decode unavailable: unsupported GCN tile mode 14`. No se han afirmado valores de píxeles todavía.
+
+### Smoke test live simplificado (Ejecutor 1)
+- `scripts/test-live-feed.ps1 -Simulated` comprueba que el proceso vive 5 segundos y lo termina al finalizar, sin depender de `MainWindowHandle`. Build y prueba terminan con código 0; no verifica recepción PM4 ni presentación visual.
+
+### Prueba de ventana live (Ejecutor 1)
+- `scripts/test-live-feed.ps1` espera hasta 30 s a `MainWindowHandle`, solicita cierre limpio y utiliza terminación forzada solo para limpiar si no responde.
+- En el entorno de Relevo la ventana no obtuvo `MainWindowHandle` en 30 s; el smoke simulado no supera todavía la prueba y no se ha validado el cierre limpio.
+
+### Replay PM4 en vivo (Ejecutor 1)
+- `--live` consulta `C:/Temp/me1_seq` y carga `C:/Temp/me1_frame.pm4` (longitud LE y PM4), mantiene el estado de registros y reproduce los draws mediante el pipeline Vulkan existente en la ventana Win32.
+- La memoria de shaders y recursos procede de `out/gnm/frame.me1cap`: es una captura estática, por lo que frames posteriores pueden contener direcciones o recursos no disponibles o desactualizados. Los errores se registran y la ventana sigue abierta.
+- Comprobación: build host código 0; sin QEMU ventana viva; con `submit_002_0_dcb.pm4` simulado en el canal, 432 paquetes procesados, framebuffer Vulkan generado y proceso vivo. Ficheros temporales de prueba retirados.
+
+### Live feed QEMU â†’ Win32 (Ejecutor 1, 2026-11-18)
+- `runtime/bare/gnm/gnm_driver.c` exporta en cada `SubmitFlip` el buffer activo mediante el semihost existente, sin syscalls nuevas.
+- El formato de `out/gnm/me1_fb.raw` es fijo: un byte de secuencia seguido de `1920*1080*4` bytes RGBA. El lector solo acepta el fichero completo, evitando mostrar una escritura parcial.
+- `me1_replay.exe --live` abre la ventana Win32/GDI, pinta negro si todavía no existe el fichero y lo consulta cada 16 ms; ESC/cierre termina limpiamente. `--headless` mantiene el replay Vulkan y `out/frame20.ppm`.
+- Comprobación: `build-me1-replay.ps1` código 0; `--headless` código 0 y PPM de 6.220.817 bytes; `--live` permaneció vivo 3 s sin QEMU (`live_process_alive=True`); `build-runtime.ps1` código 0 y produjo `out/me1_arm64.elf` de 317,4 MiB.
+
+- **Meta final:** Ejecutar el binario PS4 de ME1 en Nintendo Switch 2 (PS4 → Switch 2) a 60 fps estables.
+- **Fase 1 (Actual):** Menú principal funcional (fondo, texto, logotipos, responde a entrada, navegable sin cuelgues).
+
+## Estado Actual
+- **Hito alcanzado (P-D41):** Captura offline completa `out/gnm/frame.me1cap` (673 MB) con las páginas de shaders incluidas; el recompiler de shadPS4 genera SPIR-V válido para el VS y PS reales del frame.
+- **Bloqueo actual:** El ejecutable stock de shadPS4 no acepta `ME1FRAME` como entrada: su CLI exige SELF/ELF. Aún falta un modo runner que inicialice su `Liverpool`/`Presenter`, cargue los rangos de la captura y presente o vuelque el framebuffer.
+
+### Tarea completada — andamiaje `me1_replay` (Ejecutor 1, 2026-11-18)
+- Añadidos `renderer/replay/me1_replay.cpp` y `renderer/replay/CMakeLists.txt`.
+- Añadido `scripts/build-me1-replay.ps1` para compilar el binario host sin dependencias de shadPS4/Vulkan.
+- El lector implementa la cabecera `ME1FRAME`, tabla de submits, rangos de memoria y resolución segura de direcciones huésped.
+- El parser recorre el DCB completo: 432 paquetes PM4, estado/configuración, shaders VS/PS, targets de color, DMA, eventos, draws y dispatches.
+- Comprobación: `out/me1-replay/me1_replay.exe out/gnm/frame.me1cap` termina con `unknown=0`, `DRAW_INDEX_AUTO=1`, `DRAW_INDEX_2=1`, `DISPATCH_DIRECT=18`, VS=2, PS=2 y 3 rangos validados.
+
+### Tarea completada — pad virtual y stubs sceAudioOut (Ejecutor 2, 2026-11-18)
+- Implementado soporte para inyección de botones virtuales en `scePad` (`runtime/bare/libc_shims.c`) mediante buzón fijo y API host `me1_pad_set_buttons`.
+- Implementados stubs HLE completos de `sceAudioOut` (16 puertos, consumo de samples, simulación de estado y volumen).
+- Verificado y fusionado en `master` (commit `51b796e`).
+
+### Tarea completada — respuesta a rutas largas con response file (Ejecutor 2, 2026-11-18)
+- Modificado `scripts/build-runtime.ps1` para generar `out/link-objects.rsp` con los 466 objetos del corpus AArch64.
+- Evita el límite de 32 KiB de línea de comandos en Windows al enlazar desde rutas largas.
+- Integrado y fusionado en `master` (commit `d0fc203`).
+
+### Tarea completada — stubs sceSaveData y diálogo de guardado (Ejecutor 2, 2026-11-18)
+- Implementadas llamadas HLE de `sceSaveData*` (`sceSaveDataMount`, `DirNameSearch`, etc.) devolviendo `NOT_FOUND` / 0 partidas para evitar bloqueos por I/O.
+- Implementada máquina de estados del diálogo de guardado con auto-cancelación limpia.
+- Integrado y fusionado en `master` (commit `8e39405`).
+
+### Tarea completada — stubs offline sceNet, sceNetCtl, sceNp y sceNpTrophy (Ejecutor 2, 2026-11-18)
+- Implementadas llamadas de red y PlayStation Network devolviendo estado offline (`DISCONNECTED`, sockets fallando limpiamente con `ENETDOWN`, diálogos cancelados, cuenta signed-out).
+- Verificado en QEMU: el motor ejecuta el flujo real de inicialización de red y continúa sin bloqueos hacia `sceSystemServiceHideSplashScreen` y `sceSysmoduleLoadModule`.
+- Integrado y fusionado en `master` (commit `5dae8bb`).
+
+### Tarea completada — stubs sceSysmodule y sceSystemService (Ejecutor 2, 2026-11-18)
+- Implementado soporte para `sceSysmoduleLoadModule`, `IsLoaded`, `UnloadModule`.
+- Implementado `sceSystemServiceReceiveEvent` devolviendo `NO_EVENT` (`0x80A10004`) para evitar bucles infinitos de pump.
+- Comprobación en QEMU (smoke 90s): supera los 1,37 millones de hits y entra en el bucle principal de render (`sceAudioOutOutput`, `sceGnmDrawIndexAuto`, `sceVideoOutSubmitFlip`, `sceKernelWaitEqueue`).
+- Integrado y fusionado en `master` (commit `bfb1177`).
+
+### Saltar el splash legal de 15 s (Ejecutor 2, 2026-11-18)
+- Qué hace: cuando FIOS lee `CookedOrbis/Coalesced_INT.bin` (555.580 B, una sola lectura completa), `fios_patch_coalesced()` cambia **solo en el buffer del guest** los 4 bytes del offset `0x77442` (`SFXGame.BioSFHandler_Splash.fShowLegalTime`, UTF-16LE) de `31 00 35 00` ("15") a `30 00 31 00` ("01"). Nunca "00", que rompería el timer. El fichero del juego no se modifica.
+- Solo parchea si el buffer contiene exactamente "15"; si no, deja el buffer intacto y registra `[cfg] fShowLegalTime patch SKIPPED (mismatch) read=<valor>`. Si se aplica, registra `[cfg] fShowLegalTime 15->01 read=0x00350031`. Se registra una sola vez.
+- Dónde: `runtime/bare/libc_shims.c:1822` (la llamada en `sceFiosFHReadSync`/`PreadSync`, justo tras `fios_hread`); la función está en `runtime/bare/libc_shims.c:857`.
+- Verificación: la línea `[cfg] fShowLegalTime 15->01` en el log, y el delta entre `[fios] FHOpenSync .../EntryMenu.xxx` y el primer flip con draw de `MainMenu_I*` (debería bajar unos 14 s).
+
+## Reparto y Próximos Pasos
+- **Ejecutor 1 (Codex):** Preparar `me1_replay` para ejecutar pipelines compute y recibir el frame 150.
+- **Ejecutor 2 (DeepSeek):** Ejecución en curso en QEMU hasta submit 150 (~12:18-12:20) para escribir `out/gnm/frame.me1cap`.
+- **Investigador (Codex):** Soporte en shadPS4 para replay directo de capturas PM4.
+
+### Integración del recompiler de shadPS4 (Ejecutor 1, 2026-11-18)
+- Ampliada la captura de `runtime/bare/gnm/gnm_driver.c` hasta `0x10000000` para conservar las direcciones de programa GCN (`0xa403800`, `0x9c08000`, etc.).
+- Añadido `tools/framecap_gcn_probe.c`: reconstruye los registros PM4 del DCB, alimenta `gcn_runtime_info_from_regs`/`gcn_stage_from_regs` y llama al recompiler existente con el lector de memoria de `ME1FRAME`.
+- Añadido `scripts/build-framecap-gcn-probe.ps1` para reproducir el ejecutable host.
+- Comprobación: `out/framecap_gcn_probe.exe out/gnm/frame.me1cap` genera `captured_vs.spv` (863 palabras) y `captured_ps.spv` (808 palabras); `spirv-val --target-env vulkan1.3` devuelve 0 para ambos.
+- Build comprobada: `C:\src\shadPS4\build\shadps4.exe` existe (60.7 MB) y `--help` funciona. Ejecutarlo con `frame.me1cap` inicializa Vulkan pero rechaza la captura como no-ELF, confirmando que hace falta el runner dedicado.
+
+### Replay Vulkan mínimo en `me1_replay` (Ejecutor 1, 2026-11-18)
+- `renderer/replay/me1_replay.cpp` reconstruye el registro Liverpool del primer draw, llama directamente a `gcn-recompiler` y escribe los módulos `me1_replay_vs.spv` y `me1_replay_ps.spv`.
+- `scripts/build-me1-replay.ps1` enlaza ahora el recompiler y Vulkan SDK; se usa runtime MSVC dinámico para compatibilidad con `gcn_recompiler.lib`.
+- Añadido un backend Vulkan headless mínimo: dispositivo/cola gráfica, render pass, pipeline con los módulos traducidos, descriptor set, vertex buffer y framebuffer RGBA8 de 1920x1080.
+- Comprobación: `out/me1-replay/me1_replay.exe out/gnm/frame.me1cap` termina con código 0 y genera `out/frame20.ppm` (6,220,817 bytes). `spirv-val --target-env vulkan1.3` devuelve 0 para ambos módulos.
+- Limitación conocida: los PS de los dos draws capturados no declaran ninguna salida de color en SPIR-V; por eso el PPM actual contiene únicamente el clear color. El pipeline sí ejecuta los shaders traducidos, pero aún falta reproducir los recursos/draws completos para obtener la imagen de juego.
+
+### Replay Vulkan multi-draw y salida de color (Ejecutor 1, 2026-11-18)
+- `renderer/replay/me1_replay.cpp` ahora recorre los dos `DrawSnapshot` de `frame.me1cap`, traduce y escribe VS/PS independientes (`me1_replay_*_0.spv` y `me1_replay_*_1.spv`) y crea/enlaza dos pipelines dentro del mismo render pass.
+- El segundo PS (`0x9c08000`) conserva su export de color y rasteriza sobre un quad host. El VS capturado se traduce y valida, pero su estado de fetch no está incluido en la captura y produce una posición degenerada; por eso el replay usa un VS host mínimo solo para ese segundo draw, sin sustituir el módulo GCN generado.
+- `renderer/replay/me1_quad.vert` y `scripts/build-me1-replay.ps1` generan el módulo host reproducible. Se inicializan el SSBO, la textura de prueba y los push constants para que el PS no lea memoria indefinida.
+- Comprobación: build y ejecución terminan con código 0; `spirv-val --target-env vulkan1.3` devuelve 0 para los cuatro módulos GCN y el VS host; `out/frame20.ppm` y `out/frame20.png` se generan a 1920x1080. El PPM contiene 2 colores: 1.679.616 píxeles negros del draw y 393.984 píxeles del clear gris, confirmando rasterización no uniforme.
+
+### Resolución de recursos reales del PS1 (Ejecutor 1, 2026-11-18)
+- El recompiler expone y decodifica los descriptores del segundo PS: `fs_img0` → guest `0xb520000`, 1920×1080, `Format10_11_11`; `ssbo_1` → guest `0x3c8a280`, 80 bytes, stride 16; ambos proceden de `user_data`/flatbuf del draw, no de valores inventados.
+- `me1_replay` lee esos rangos desde `ME1FRAME`, crea una imagen Vulkan `VK_FORMAT_B10G11R11_UFLOAT_PACK32`, sube la textura por staging y copia el buffer real al SSBO. Se elimina el dummy 1×1 del PS1.
+- Comprobación: el log informa `resolved PS image ... bytes=8294400 nonzero=0` y `resolved PS buffer ... bytes=80`; la ejecución termina con código 0 y genera PPM/PNG. El bloqueo externo es que la captura contiene el target `0xb520000` completamente a cero (también `out/gnm/frame20-target/guest_0xb520000_0x7ef000.bin`), por lo que no existe contenido gráfico real que el PS pueda mostrar aún; hace falta una captura posterior a los writes GPU o una extracción de VRAM post-submit.
+
+### Esqueleto de lector VRAM y de-tiling (Ejecutor 1, 2026-11-18)
+- Añadidos `VramRegion` y `load_vram_region(path, base_addr, size)` en `renderer/replay/me1_replay.cpp` para cargar dumps post-submit con comprobación de tamaño y acceso por dirección huésped.
+- Añadido `decode_gcn_image(t_sharp, vram, width, height, x, y)`: actualmente devuelve el píxel lineal RGBA8 (`width * 4`) con límites seguros.
+- TODO explícito para el Investigador: decodificar base/pitch/formato/tile mode del T# y sustituir el offset lineal por la fórmula AMD GCN de de-tiling; el stub todavía no se usa para afirmar que el framebuffer sea válido.
+
+### Presentación Win32 del framebuffer (Ejecutor 1, 2026-11-18)
+- SDL2 no está disponible en el entorno; añadido un presenter Win32/GDI en `me1_replay.cpp` que copia el readback RGBA a un DIB BGRA y lo pinta en una ventana de 1920×1080.
+- El modo normal (`me1_replay.exe out/gnm/frame.me1cap`) mantiene la ventana hasta ESC o cierre. `--headless` evita crearla y conserva el volcado `out/frame20.ppm`.
+- `scripts/build-me1-replay.ps1` enlaza `User32.Lib` y `Gdi32.Lib` del Windows SDK x64.
+- Comprobación: build código 0; modo `--headless` código 0 y PPM actualizado; prueba del modo ventana dejó el proceso vivo durante 3 segundos (`window_process_alive=True`) y luego fue cerrado controladamente.
+
+### Cierre — volcado VRAM `0xb520000` (Ejecutor 2, 2026-11-18)
+- `out/gnm/vram_0xb520000.bin` (8.294.400 B = 0x7e9000) generado tras el primer `sceVideoOutSubmitFlip`.
+- La región está **completamente a cero**: primera dword `0x00000000` y 0 bytes no nulos en todo el fichero. Es correcto y esperado: QEMU no ejecuta comandos GNM en una GPU real; el HLE solo modela los efectos de memoria de los paquetes CPU (EOP/labels/WRITE_DATA, DMA) y no rasteriza, por lo que no hay escrituras de píxeles a VRAM.
+- El volcado sirve como prueba del mecanismo de dump; **no se usa para el replay**.
+- Corrección: el hash FNV-1a `0x5e509dc5` de los buffers era el hash de 64 KiB de ceros, no evidencia de píxeles reales.
+
+### Diagnóstico de copia en `0x905d66` (Ejecutor 1, 2026-11-18)
+- Ejecutada una sola instancia de QEMU con `out/me1_arm64.elf` (arena directa de 2,5 GB) y LLDB conectado al `bl` runtime `0x41fe863c`, correspondiente a la llamada guest `0x905d66`.
+- Primer golpe capturado: destino `0x5b736800`, origen `0x1dd36e20`, tamaño `0x100000`; contexto `x19=1`, `x12=0x100000`, recurso `0x2f5ec080`.
+- El destino está fuera del heap bajo `0x10000000` y dentro de la ventana guest ampliada; la copia solicitada por el guest es de 1 MiB y no pisa el heap. No hubo `[exc]` ni `EntryMenu` antes de parar.
+- El run terminó por `breakpoint-hit`, conservando `out/r89-copy-short-20261118-185858/run.log`, logs de LLDB y `exit-reason.txt`. No se lanzó el run largo.
+
+### Comprobación de carga de `EntryMenu.xxx` (Ejecutor 1, 2026-11-18)
+- Añadida la marca `[ENTRYMENU] open` en la rama real de `sceFiosFHOpenSync`; build correcta de `out/me1_arm64.elf`.
+- Una sola instancia de QEMU terminó por tope de tiempo guest: `302367 ms`, `1038` flips. No apareció `[ENTRYMENU]` ni `[exc]`.
+- Las últimas aperturas fueron `SFXWorldResources.xxx`, `SFXVehicleResources.xxx`, `Startup_INT.xxx`, `Core.xxx` y `RefShaderCache-Orbis.xxx`. La arena directa tuvo éxito (`[dm] alloc len=0x80000000`, mapeada desde `0x40000000`).
+- Log y progreso: `out/entrymenu-20261118-191138/run.log` y `progress.log`. No se ejecutó ningún run largo.
+
+### Diagnóstico posterior a `RefShaderCache-Orbis.xxx` (Ejecutor 1, 2026-11-18)
+- Añadida telemetría diagnóstica sin cambiar planificación ni respuestas HLE: `[diag]` cada ~5 s guest con PC/símbolo, hilo actual y último HLE; `[thrdiag]` con estados de slots.
+- Run único `out/entrymenu-diag-20261118-192043/run.log`: se cubrieron `guest_ms=120000..300000` sin `[exc]` ni `[ENTRYMENU]`. Hubo 18 hilos durante toda la ventana; en la muestra de `300000 ms`, main actual (`current=0xffff`) y los 17 slots guest en `RUNNABLE`/main `RUNNING`, sin slots `DONE` ni espera bloqueada.
+- El PC alterna scheduler/runtime (`recomp_lookup_guest`, `memcpy`) y código lifted (`_fn_0x108e2b0+0x458`, `_fn_0x0736300`, `_fn_0x0736500`, `_fn_0x1619f30`), no permanece en una espera HLE única. En HLE dominan `memcpy`, locks/unlocks, `sceKernelUsleep`; `sceFiosFHPreadSync` aparece solo durante carga y luego desaparece. `scePthreadCondWait`/semaforos son bajos y no bloquean todos los hilos.
+- `GLO_Relay_LOAD.bik` se abre y lee completamente (`0xF3982C` bytes) antes de la carga de módulos; no continúa como movie de carga. Tras `RefShaderCache-Orbis.xxx` (tamaño de índice `227812456`) no se abre ningún fichero nuevo; los últimos progresos llegan a `0xD000000`.
+- Los flips de toda la ventana conservan `hash=0x5e509dc5` y `changed=0`, por lo que siguen siendo el mismo frame/quad de carga. Conclusión: el juego está **muy lento/ocupado procesando el shader cache en CPU**, no esperando un fichero o syscall nuestro; no se aplicó ningún fix de flujo.
+- Evidencia adicional: `out/entrymenu-diag-20261118-192043/run.log`, sin QEMU activo al cerrar.
+
+### Coste post-`RefShaderCache` y run largo (Ejecutor 1, 2026-11-18)
+- La build actual conserva el parche de splash en `master` (`3516a71`, `runtime: patch Coalesced fShowLegalTime 15->01 in FIOS read`). La instrumentación añadida solo cuenta llamadas y muestrea PC; no cambia respuestas HLE ni planificación.
+- Ventana guest `120000..300000` del run `out/cost-long-20261118-193707/run.log`: `16.5 M` crossings (`~91.7 k/s`), `12,255,711` llamadas `memcpy` (`~68.1 k/s`) y `29,600,934` llamadas `recomp_lookup_guest` (`~164.4 k/s`). No es un porcentaje de ciclos: el log no tiene contadores de CPU; son proxies de actividad. Los PC muestreados dieron 6/37 muestras en `recomp_lookup_guest`, 2/37 en `_recomp_indirect_jump` y 8/37 en funciones lifted identificables, sin una única espera dominante.
+- Top de actividad HLE/lifted agregada en esa ventana: `memcpy 12,255,710`, `wcscmp 2,191,857`, `malloc 702,797`, `_Towctrans 232,064`, `scePthreadMutexLock 156,852`, `scePthreadMutexUnlock 156,850`, `memset 127,070`, `wcslen 90,335`, `sceKernelUsleep 79,957`, `free 75,935`.
+- Histograma de `memcpy` en la ventana: `<16`: `12,063,716` (98.433%); `16-64`: `67,204` (0.548%); `64-256`: `45,583` (0.372%); `256-4K`: `73,084` (0.596%); `>4K`: `6,124` (0.050%). El predominio de copias diminutas hace plausible que un shim rápido reduzca overhead, pero queda pendiente de benchmark; no se aplicó optimización.
+- Run único detenido después de estancarse: el tiempo guest llegó a `415000 ms`; el último PC fue `_recomp_indirect_jump` (`0x400222ec`) con CPU activa, sin `[exc]`, `[ENTRYMENU]` ni `GuidCache.xxx`. Sí hubo una apertura nueva posterior a `RefShaderCache`: `PlotManagerMap_LOC_INT.xxx` alrededor de `265000..270000 ms`. No se alcanzó `EntryMenu`.
+- Veredicto: **no termina en tiempo razonable con la build actual**. No hay una estimación finita de minutos: el guest deja de avanzar en `415 s` y entra en el bucle de dispatch, así que extrapolar el ritmo anterior sería inválido. El run fue parado manualmente tras confirmar ese no-progreso y no se lanzó el run de 40 minutos.
+
+### Muestreo por hilo del estancamiento (Ejecutor 1, 2026-11-18)
+- Instrumentación solo diagnóstica: cada salto indirecto registra el bloque guest objetivo por hilo; la IRQ toma una muestra por segundo con estado, bloque, bloques ejecutados, cambios y repeticiones. Build correcta y run único `out/threaddiag-20261118-200107/run.log`; se recogieron 61+ muestras, sin `[exc]`.
+- En la ventana: el hilo principal (`slot=0xffff`) ejecutó `9,619,892` bloques, con `9,196,264` cambios y `423,627` repeticiones. El worker `slot=14` hizo `9,255` bloques casi repetidos (`9,253` repeticiones, `1` cambio), pero `slot=15` hizo `16,784` bloques (`14,615` cambios) y `slot=17` `8,066` (`8,065` cambios). Los demás slots muestran actividad o permanecen RUNNABLE sin monopolizar el planificador.
+- Top-5 bloques por aparición en muestras: `0x163fdb0` (`fn_0x163fdb0`), `0x31480` (`fn_0x31480`), `0x5f21d0` (`fn_0x5f21d0`), `0x15ade60` (`fn_0x15ade60`) y `0x11a4a0` (`fn_0x11a4a0`). El PC host `0x400222ec` es `_recomp_indirect_jump` de `runtime/bare/dispatch_guest.S`; no es un bloque guest.
+- Conclusión binaria: **(a) hay progreso**, no (b) starvation ni (c) deadlock funcional. Un worker tiene un tramo de repetición/spin, pero otros workers y el principal continúan cambiando de bloque; el problema observado es coste de CPU/dispatch, no espera global.
+- Higiene: `git status --porcelain --untracked-files=all` no muestra binarios del juego, `.xxx`, logs ni artefactos; `out/` ya está excluido por `.gitignore`, y el juego está fuera del repositorio. No se añadió una regla innecesaria.
+
+### Live feed PM4 para `me1_replay --live` (Ejecutor 2, 2026-11-18)
+- `runtime/bare/gnm/gnm_driver.c` acumula los DCB/CCB enviados (`live_append`) y en `sceVideoOutSubmitFlip` escribe `C:\Temp\me1_frame.pm4` con formato `u32 LE tamaño + bytes PM4 raw`, seguido de `C:\Temp\me1_seq` (1 byte de secuencia incrementado por frame).
+- El puntero del ring se resetea tras cada flush; el contador de secuencia se actualiza solo cuando el fichero de frame ya está escrito.
+- Requiere que `C:\Temp` exista en el host.
+- Directorio configurable: `scripts/run-runtime.ps1 -LiveDir <dir>` (por defecto `C:\Temp\`) crea el directorio, exporta `ME1_LIVE_DIR` y lo pasa al guest como `-semihosting-config ...,arg=ME1_LIVE_DIR=<dir>`; `gnm_driver.c` lo lee con `SYS_GET_CMDLINE` en el primer flip (el runtime bare-metal no ve el entorno del host). Sin el argumento usa `C:/Temp/`. Para dos QEMU simultáneos, usar directorios distintos y sin espacios (p. ej. `-LiveDir C:\Temp\me1a` y `-LiveDir C:\Temp\me1b`); `me1_replay --live` debe leer del mismo directorio. El log muestra `[live] frame path <ruta>`.
+- Prueba (2026-11-18, commit `ebce666`):
+  - Instancia única `run-runtime.ps1 -Seconds 100 -LiveDir C:\Temp\me1a -Log out\run-a.txt`: el log muestra `[live] frame path C:/Temp/me1a/me1_frame.pm4` y en `C:\Temp\me1a` aparecen `me1_frame.pm4` y `me1_seq`. Sin `-LiveDir` (ruta por defecto) se llega a 3 flips en 77 s, como antes.
+  - Dos instancias en paralelo desde el mismo worktree (`me1a`/`run-a.txt` y `me1b`/`run-b.txt`): ninguna falla (sin `[exc]`, stderr vacío) y cada una escribe solo su log, pero **las dos avanzan unas 8 veces más despacio** (~0,4 KB/s de log cada una frente a ~3,2 KB/s en solitario). Ninguna llega al primer flip ni en 100 s ni en 200 s, así que no se crea ningún `me1_seq` y la independencia de los dos canales aún no está comprobada en ejecución. Cada QEMU usa un núcleo completo y hay memoria libre (14,7 GB). La causa está sin aislar: puede ser que las dos instancias compartan los ficheros relativos del worktree (`out/gnm/*` y lecturas de datos del juego) o el mismo ELF.
+  - Estado: dos instancias en paralelo: ~8× más lentas y sin flips; causa no identificada, probable contención; pendiente. `-LiveDir` se deja como está (la separación de canales es correcta por diseño).
+### Inventario de port a NRO Switch 2 (Ejecutor 1, 2026-11-18)
+- Añadido `docs/switch2-port.md`, sin cambios de código: tabla de acoplamientos bare/QEMU → libnx/OunceVK para arranque EL0, memoria, SD/FS, hilos, IRQ/reloj, contexto, Bink, GNM/Vulkan y AOT/JIT.
+- El documento fija el orden de portado y distingue bloqueantes del esqueleto. Marca como pendientes de confirmar contra el SDK los nombres específicos de surface OunceVK y code-memory; no se inventan APIs locales inexistentes.
+### Verificación contra SDK Switch 2 (Ejecutor 1, 2026-11-18)
+- Inspeccionado `/opt/devkitpro` en WSL: `libounce/include/switch/kernel/jit.h` declara `JitType_CodeMemory`, `jitCreate`, `jitTransitionToWritable`, `jitTransitionToExecutable`, `jitGetRwAddr`, `jitGetRxAddr` y `jitClose`.
+- `libounce/include/switch/kernel/svc.h` confirma que `svcSetMemoryPermission` prohíbe `Perm_X`; `libounce` implementa la ruta JIT mediante CodeMemory o los hooks `__nx_jit_*`. `portlibs/switch2/include/kaihen.h` confirma `kaihenMapJitAlias`, `kaihenPublishJitAlias` y `kaihenJitPublishRanges`.
+- OunceVK verificado: `vulkan/vulkan_vi.h` declara `vkCreateViSurfaceNN`; `switch/display/native_window.h` declara `nwindowGetDefault`; `switch2/services/vi2.h` declara `vi2Initialize`, `vi2OpenDefaultDisplay`, `vi2CreateLayer` y `vi2PresentLayer`. `docs/switch2-port.md` actualizado con estas rutas y el veredicto **JIT sí: `jitCreate` + transiciones `jitTransition*`**.
+
+### Lanzamiento por NetLoader con log (Ejecutor 2, 2026-11-18)
+- `scripts/nxlink_run.sh [--dry-run] <nombre> [IP]` lanza `dist/<nombre>.nro` por NetLoader con `nxlink` y guarda la salida en `out/nxlink-<nombre>-<YYYYmmdd-HHMMSS>.log` (tee), imprimiendo al final la ruta del log. `<nombre>` es cualquier nombre base de NRO en `dist/` (sin lista blanca; solo se rechazan nombres vacíos, `.`, `..` o con `/`/`\`). IP por defecto `192.168.1.36` o `$SWITCH_IP`.
+- `--list` imprime los NRO de `dist/` con su veredicto del checker (PASS/FAIL). Antes de lanzar comprueba que `nxlink` existe (`/opt/devkitpro/tools/bin/nxlink`, o `$NXLINK`) y que el NRO pasa `scripts/check_nro.py` (un `FAIL` en `libounce`/NACP/… aborta); avisa de pulsar **Y** (NetLoader) en hbmenu. `--dry-run` imprime el comando exacto y la ruta del log sin lanzar nada.
+- WSL está en **red reflejada** (NAT de Windows, sin `portproxy`): la Switch alcanza el host por la IP de Windows (`192.168.1.36`), no hace falta abrir puertos.
+- `nxlinkStdio` solo emite si el NRO llega por NetLoader: la salida redirigida por `nxlinkStdio` se ve en el tee únicamente cuando hbmenu recibe el NRO vía `nxlink -s`, no al lanzarlo desde la SD.
+
+### Módulo de memoria ejecutable JIT (Ejecutor 1, 2026-11-18)
+- Añadido `runtime/switch/source/jit.c` y `runtime/switch/Makefile.jit`; el NRO crea un buffer `Jit` de 4 KiB, obtiene el alias RW, genera `mov w0,#42; ret`, hace `armDCacheFlush`, publica RW→RX, ejecuta el alias RX y registra tiempos.
+- Cada error de montaje, `jitCreate` o transición queda en `sdmc:/jit.log` como `JIT_FAIL <paso> 0x<Result>`; el éxito queda como `JIT_OK <valor> create_ms=<ms> rx_ms=<ms>`. No se usa `mprotect` ni `svcSetMemoryPermission(Perm_X)`.
+- Build limpia en WSL: `make -f Makefile.jit clean all` con `/opt/devkitpro`; genera `dist/jit.nro`, ELF AArch64, tamaño **344120 bytes**, sin warnings. No se ejecutó en Windows ni en consola; queda pendiente copiar el NRO a la SD y confirmar la línea de `jit.log` en hardware.
+
+### Medición de arena JIT, segundo hilo y reciclaje (Ejecutor 1, 2026-11-18)
+- Ampliado `runtime/switch/source/jit.c`: fase A hace una única `jitCreate` de **32 MiB** y registra `ARENA_OK` con objeto, RW y RX, o `ARENA_FAIL jitCreate 0x<Result>`.
+- Tras publicar la arena con `armDCacheFlush` sobre los 32 MiB y transición RW→RX, fase B crea el hilo con `svcCreateThread`, arranca y espera el hilo; este ejecuta el stub RX y registra `THREAD_OK value=42` con los `Result` de create/start/wait/close, o `THREAD_FAIL <paso> 0x<Result>`.
+- Fase C cierra la arena y ejecuta `jitCreate` de 8 MiB; registra `RECYCLE_OK` solo si la creación y cierre de reciclaje funcionan, o `RECYCLE_FAIL <paso> 0x<Result>`.
+- Build limpia WSL: `make -f Makefile.jit clean all`, sin warnings nuevos; `dist/jit.nro` AArch64 de **368696 bytes**. Verificadas las cadenas de las tres familias de líneas y ausencia de `mprotect`, `svcSetMemoryPermission`, semihosting y MMIO QEMU. La ejecución real y `sdmc:/jit.log` quedan pendientes de consola.
+
+### Hito #4: NRO mínimo con corpus liftado (Ejecutor 1, 2026-11-18)
+- Seleccionado `out/lift-elf/code_212.o`: `nm -u` muestra una sola dependencia, `_fn_0x1cf4d00`; se evita `runtime/bare/` y se proporciona un stub local que deja el retorno guest `x19=0`. El primer bloque real es `_fn_0xb3ded0` (guest `0xb3ded0`). `code_426.o` también tenía una dependencia, pero no se incluyó.
+- Añadidos `runtime/switch/source/lift_probe.c`, `lift_call.S`, `lift_helper.S` y `Makefile.lift`. El wrapper inicializa `x28` al estado guest de 64 MiB y `x26` a `0x1000`; la tabla es `{u32 guest_addr, u32 offset}` y se localiza por `guest_addr` antes de llamar al bloque.
+- `__lift_begin` se define como el símbolo relocable `_fn_0xb3ded0`, al borde del corpus seleccionado; el offset observado es cero. El enlace es PIE `ET_DYN`, AArch64 y contiene `.relr.dyn`; no se usa `.symtab` ni `runtime/bare/`.
+- Build WSL limpia: `make -f Makefile.lift clean all`, sin warnings nuevos; `dist/lift.nro` mide **356408 bytes**. Verificadas cadenas `TABLE_OK`, `BLOCK_OK`, `BLOCK_FAIL` y ausencia de referencias a `runtime/bare`/semihosting en el NRO. Falta ejecutar en consola para confirmar la línea requerida `BLOCK_OK` en `sdmc:/lift.log`.
+- 2026-11-18 — Alineación de NROs con el probe Switch 2: la comparación real mostró que
+  `probe/nro/Makefile` usa `libounce/switch2_rules`, `SWITCH2_CPU` (`cortex-a78c+crypto`),
+  specs de libounce y `-lkaihen -lnx`, mientras `runtime/switch` usaba las reglas/specs
+  de libnx y `cortex-a57`. `Makefile`, `Makefile.jit` y `Makefile.lift` ahora replican
+  las reglas Switch 2, overlay de portlibs y enlace kaiHEN; los tres NACP usan la misma
+  metadata que el probe (`me1-sw2 probe`, `me1-sw2`, `1.0`). Builds limpias de los tres
+  NRO terminaron sin warnings nuevos. `readelf` confirma `ET_DYN`, PIE y RELR en
+  `lift/jit/runtime-io`, y sus NACP contienen la metadata del probe. La verificación en
+  consola queda pendiente; no se solicita hasta confirmar que desapareció el aviso.
+- 2026-11-18 — Instrumentado `probe/nro`: `probe_mark` escribe y cierra cada
+  marcador en `sdmc:/probe.partial`; registra `BOOT`, `SD_OK` y `SEC01`–`SEC14`
+  con `BEGIN` y `OK`/`FAIL 0x...` alrededor de cada bloque, sin alterar el orden
+  ni la lógica. `probe/nro/Makefile` ahora publica `dist/probe.nro`. Build limpia
+  con `/opt/devkitpro` terminada sin warnings nuevos. Falta confirmar en consola
+  que `probe.partial` conserva la última sección al morir el proceso.
+- 2026-11-18 — `runtime/switch/Makefile.lift` regenera `build-lift/lift_table.c`
+  con `scripts/gen_lift_table.py --elf out/me1_arm64.elf` antes de compilar
+  `lift_probe.o`; se eliminó la tabla manual. La tabla contiene **75320** entradas,
+  hash corto **81e271d0**, y para `0xb3ded0` genera offset **0x028f45ac**.
+  Comprobación independiente: `__lift_begin=0x40035fb0` y
+  `_fn_0xb3ded0=0x4292a55c` en el ELF, diferencia `0x028f45ac`. El NRO registra
+  `TABLE_SRC <n> <hash>` y la build limpia termina sin warnings.
+
+### Instrumentación pre-main del probe (Ejecutor 1, 2026-11-18)
+- `probe_mark` es visible desde `probe.h` y `userAppInit` escribe `APPINIT_OK`
+  como marcador mínimo del hook que libounce invoca al final de `__appInit`.
+  `MAIN` es la primera marca de `main`: su ausencia indica bloqueo antes de
+  entrar en `main`; la ausencia de `APPINIT_OK` indica bloqueo anterior a ese
+  hook. `CONSOLE_OK` confirma el retorno de `consoleInit` y `PAD_OK` confirma
+  la configuración HID, que ahora se difiere hasta `show_summary`.
+- `blk_entorno` escribe `B1_SETSYS`, `B1_KAIHEN` y `B1_SET` inmediatamente antes
+  de las tres inicializaciones/IPC correspondientes. La última marca presente
+  acota el bloqueo dentro de la sección 1 sin cambiar sus retornos.
+- En `run_block`, `SECxx_TIMEOUT` se persiste antes de `out_write_pending` y de
+  `file_appendf`, para que sobreviva aunque la escritura del log se bloquee.
+  `SECxx_OK`/`SECxx_FAIL` mantienen su significado para los demás estados.
+- Build limpia: `make clean && make` en `probe/nro` con `/opt/devkitpro`, sin
+  warnings nuevos; `dist/probe.nro` contiene todas las cadenas. No se ejecutó
+  en consola; la observación de `probe.partial` sigue pendiente.
+
+### NRO smoke incremental pre-`main` (Ejecutor 1, 2026-11-18)
+
+| Variante | Qué inicializa | Si vuelve al menú / si cuelga |
+|---|---|---|
+| `SMOKE0` (`SMOKE_LEVEL=0`, `dist/smoke.nro`) | `__appInit` solo retorna; `main` solo duerme 5 s con `svcSleepThread` | Si vuelve, el loader y la entrada/salida a `main` sobreviven sin servicios; si se congela, el fallo está antes de cualquier llamada de aplicación. |
+| `SMOKE1` (`SMOKE_LEVEL=1`) | Añade únicamente `smInitialize` en `__appInit` | Si SMOKE0 vuelve y SMOKE1 se congela, el aislamiento apunta a `sm`; si vuelve, `sm` no es la causa. |
+| `SMOKE2` (`SMOKE_LEVEL=2`) | Añade `nxlinkStdio` a SMOKE1 | Si SMOKE1 vuelve y SMOKE2 se congela, el aislamiento apunta a socket/nxlink; si vuelve, esa ruta no es la causa. |
+| `SMOKE3` (`SMOKE_LEVEL=3`) | Añade `consoleInit`, texto y `consoleUpdate` en `main` a SMOKE2 | Si SMOKE2 vuelve y SMOKE3 se congela, el aislamiento apunta a consola; si vuelve, la consola tampoco es la causa. |
+| `probe-v1` | Inicialización completa de libounce y montaje SD | Comparar con la primera variante que falle acota el servicio añadido; `fsdevMountSdmc` solo queda implicado si SMOKE3 vuelve y `probe-v1` se congela. |
+
+El smoke se construye con `switch2_rules`, `SWITCH2_CPU`, `-D__SWITCH2__`,
+`-lkaihen -lnx` y `SMOKE_LEVEL` (por defecto `0`). Para regenerar la variante
+por defecto: `make clean && make` desde `probe/smoke` (o, desde el repositorio,
+`make -C probe/smoke clean all`). Para las variantes posteriores, usar
+`make -C probe/smoke clean all SMOKE_LEVEL=1`, `=2` o `=3`; cada nivel añade
+una sola dependencia al anterior. La SMOKE0 comprobada en `smoke.elf` tiene
+`__appInit` como `ret` inmediato y no contiene referencias a
+`smInitialize`, `socketInitializeDefault`, `nxlinkStdio`, `fsInitialize` ni
+`fsdevMountSdmc`; `dist/smoke.nro` contiene `OUN0` exactamente en el offset
+304. Build limpia sin warnings; no se ejecutó en consola ni se probó FTP.
+
+Para dejar las tres variantes ejecutables a la vez se usa `make dist-all` desde
+`probe/smoke`: genera `dist/smoke.nro` (SMOKE0), `dist/smoke2.nro` (SMOKE2) y
+`dist/smoke3.nro` (SMOKE3), y recompila SMOKE0 al final para conservar el
+artefacto por defecto. SMOKE2 y SMOKE3 marcan por `write(1,...)`, sin `printf`
+bufferizado, en este orden: `M_SM` antes de `smInitialize`, `M_NX` después de
+`nxlinkStdio`, `M_SLEEP` antes de `svcSleepThread` y `M_DONE` al regresar.
+La prueba se ejecuta siempre en el orden 0 → 2 → 3: si SMOKE0 se congela, el
+fallo es previo a servicios de aplicación; si 0 vuelve y 2 no, la última marca
+(`M_SM` o `M_NX`) identifica `sm` o `nxlink`; si 2 vuelve y 3 no, el fallo está
+en `consoleInit`/presentación. Si 3 vuelve, se puede continuar con `probe-v1`
+para aislar `fs` y `fsdevMountSdmc`.
+
+### NRO Vulkan de presentación (Ejecutor 1, 2026-11-18)
+
+- Base: `ouncebrew/ounce-devkit/examples/vulkan-clear` en el commit MIT
+  `5e957599bd498643d82e5470aec80da67a12685d`. El ejemplo no estaba instalado
+  bajo `/opt/devkitpro`; se contrastó la copia pública fijada antes de adaptar
+  `runtime/switch/Makefile.present` y `runtime/switch/source/present.c`.
+- La adaptación elimina `freopen` a `sdmc:/vulkan-clear.log`, no usa ROMFS ni
+  assets, consulta capabilities/formats/extents/modes, prefiere tres imágenes
+  `R8G8B8A8_UNORM`/`SRGB_NONLINEAR` y `MAILBOX`/`FIFO`, y limpia cada imagen con
+  un patrón RGB animado. Las esperas de fence y acquire están limitadas a 1 s;
+  el bucle dura aproximadamente 5 s y termina limpiamente.
+- Los fallos escriben directamente por `write(1,...)` como
+  `PRESENT_FAIL <etapa> 0x<Result>`; cada segundo se registra
+  `PRESENT_OK frame=N` por nxlink. No se toca `runtime/bare`.
+- Regeneración: `source /opt/devkitpro/devkita64.sh && make -C runtime/switch -f Makefile.present all`.
+  Prueba de formato previa a consola: `python scripts/check_nro.py
+  dist/present.nro`. Debe dar `RESULT: PASS`; en consola se espera un patrón
+  de color cambiante y una línea `PRESENT_OK frame=N` por segundo durante unos
+  5 s, seguido de salida limpia.
+- Comprobado: `dist/present.nro` es PIE/RELR Switch 2, contiene `OUN0` en
+  `304`, y contiene `PRESENT_OK`/`PRESENT_FAIL`. También terminaron en verde
+  las builds de `runtime-io`, `jit` y `lift`; esta última regeneró sus 75320
+  entradas como de costumbre.
+
+### NRO Vulkan escalonado (Ejecutor 1, 2026-11-18)
+
+- Añadido `dist/vkdiag.nro` con `runtime/switch/Makefile.vkdiag` y
+  `source/vkdiag.c`. La sonda incluye `present.c` con `VKDIAG`, por lo que
+  comparte toda la implementación Vulkan y no cambia el comportamiento de
+  `present.nro`.
+- La secuencia por `write(1,...)` es exactamente
+  `VK_INSTANCE_OK`, `VK_DEVICE_OK`, `VK_SWAPCHAIN_OK`, `VK_FRAME_OK` y
+  `VK_DONE`. Los errores salen como `VK_FAIL <etapa> 0x<Result>` y terminan
+  con código no cero. Ejecuta tres frames y destruye los recursos sin esperar
+  cinco segundos.
+- Orden de prueba en consola: primero `vkdiag.nro`, después `present.nro`.
+  Si se detiene antes de `VK_INSTANCE_OK`, el problema está en la creación
+  del driver/instance (`nv`); tras esa marca y antes de `VK_DEVICE_OK`, en
+  selección de dispositivo/cola; tras `VK_DEVICE_OK` y antes de
+  `VK_SWAPCHAIN_OK`, en WSI (capabilities, formato, extent o present mode);
+  tras `VK_SWAPCHAIN_OK` y antes de `VK_FRAME_OK`, en acquire/commands/submit
+  o la primera presentación. `VK_DONE` confirma la salida limpia de la sonda.
+- Regeneración: `source /opt/devkitpro/devkita64.sh && make -C runtime/switch
+  -f Makefile.vkdiag clean all`. Verificación previa: `python
+  scripts/check_nro.py dist/vkdiag.nro` y `strings dist/vkdiag.nro` para las
+  cinco marcas. No se toca `runtime/bare` ni la funcionalidad de `lift`,
+  `jit` o `runtime-io`.
+
+## Protocolo de prueba en consola
+
+Ejecutar las filas en este orden, siempre con el NRO indicado y leyendo el
+log que guarda `scripts/nxlink_run.sh` en `out/nxlink-<nombre>-*.log`. El
+script comprueba el formato antes de lanzar cada artefacto. Cuando se use la
+comprobación local, `--dry-run` va antes del nombre: `bash
+scripts/nxlink_run.sh --dry-run probe`.
+
+| Orden | Comando | Log esperado | Interpretación de fallo o cuelgue |
+|---:|---|---|---|
+| 1 | `bash scripts/nxlink_run.sh probe` | `APPINIT_OK`, `MAIN`, `CONSOLE_OK`, `BOOT`, `SD_OK`, `PAD_OK` y la familia `SEC_` (los nombres `SEC01_BEGIN`/`SEC01_OK` hasta `SEC14_*` se forman dinámicamente). Log SD: `sdmc:/probe.txt` (ya existente). | Sin `APPINIT_OK`: bloqueo en `__appInit`/libounce; sin `MAIN`: antes de `main`; sin `CONSOLE_OK`: consola; falta `SD_OK`: montaje/log SD; un marcador dinámico `SEC_` de timeout identifica el bloque HID/servicio que cuelga. |
+| 2 | `bash scripts/nxlink_run.sh smoke` | No hay marcas de servicio; vuelve tras la espera de 5 s. | Si no vuelve, el fallo es anterior a servicios de aplicación; esta variante no prueba nxlink. |
+| 3 | `bash scripts/nxlink_run.sh smoke2` | `M_SM`, `M_NX`, `M_SLEEP`, `M_DONE`. | Falta `M_SM`: `smInitialize`; falta `M_NX`: `nxlinkStdio`/socket; falta `M_DONE`: espera o retorno del proceso. |
+| 4 | `bash scripts/nxlink_run.sh smoke3` | Las marcas de `smoke2` y texto `SMOKE3 OK`; vuelve tras la espera. | Si `smoke2` termina pero `smoke3` cuelga, el problema está en `consoleInit`/presentación básica. |
+| 5 | `bash scripts/nxlink_run.sh vkdiag` | `VK_INSTANCE_OK`, `VK_DEVICE_OK`, `VK_SWAPCHAIN_OK`, `VK_FRAME_OK`, `VK_DONE`; espejo SD: `sdmc:/vkdiag.log` (append, flush/fsync por línea). | Antes de `VK_INSTANCE_OK`: driver/instance (`nv`); antes de `VK_DEVICE_OK`: dispositivo/cola; antes de `VK_SWAPCHAIN_OK`: WSI/capabilities/formato/extent; antes de `VK_FRAME_OK`: acquire, comandos, submit o primera presentación. `VK_FAIL <etapa> 0x<Result>` da el error Vulkan. |
+| 6 | `bash scripts/nxlink_run.sh present` | Patrón cambiante y `PRESENT_OK frame=N` aproximadamente cada segundo durante ~5 s; salida limpia; espejo SD: `sdmc:/present.log` (append, flush/fsync por línea). | `PRESENT_FAIL <etapa> 0x<Result>` identifica la etapa Vulkan; si `vkdiag` pasó pero aquí falla, revisar el bucle/esperas de presentación. |
+| 7 | `bash scripts/nxlink_run.sh pad` | `PAD_INIT_OK style=... active=...`, `PAD_STYLE ...`, `PAD_STICKS lx=... ly=... rx=... ry=...`; al pulsar botones, un `PAD_BTN <nombre>` por transición; `PAD_NO_INPUT` si no hay fuente tras ~3 s; `PAD_DONE` a ~10 s; espejo SD: `sdmc:/pad.log` (append, flush/fsync por línea). | Sin `PAD_INIT_OK`: init/canal nxlink; `PAD_NO_INPUT`: no hay mando/fuente activa (la máscara y estilos distinguen HID sin fuente); sticks siempre cero con mando conectado: HID mudo; `PAD_FAIL 0x<Result>`: fallo de nxlink con código no cero. |
+| 8 | `bash scripts/nxlink_run.sh lift` | `TABLE_SRC`, `TABLE_OK`, `BLOCK_OK`; después vuelve al menú tras la espera de `+`. Log SD: `sdmc:/lift.log` (ya existente). | `TABLE_FAIL fsdevMountSdmc`: SD/FS; falta `TABLE_OK`: tabla PIE/RELR; `BLOCK_FAIL`: dirección no está en la tabla; cuelgue tras `BLOCK_OK`: corpus liftado o wrapper. |
+| 9 | `bash scripts/nxlink_run.sh runtime` | `APPINIT_OK`, `MAIN`, `RUNTIME_SM_OK`, `RUNTIME_NXLINK_OK`, `RUNTIME_CONSOLE_OK`, `RUNTIME_PAD_OK`, `RUNTIME_FS_OK`, `RUNTIME_NATIVE_OK`, `RUNTIME_NATIVE_DONE`, `RUNTIME_READY`, `RUNTIME_FRAME_OK` y `RUNTIME_DONE`; además presenta frames hasta pulsar `+` o terminar el límite. Espejo SD: `sdmc:/runtime.log` (append, flush/fsync por línea; sustituye al antiguo `runtime.partial`). | Falta `RUNTIME_NATIVE_OK`: despacho nativo; falta `RUNTIME_READY`: Vulkan; falta `RUNTIME_FRAME_OK`: acquire/submit/present; el corpus PIE/RELR aún no está enlazado en este esqueleto. |
+| 10 | `bash scripts/nxlink_run.sh io` | `IO_SD_OK`, `IO_PATH` o `IO_NOPATH`, `IO_OPEN_OK`, `IO_STAT <tamaño>`, `IO_READ_OK`, `IO_HASH <fnv1a64>` y `IO_DONE`; espejo SD: `sdmc:/io.log` (flush por línea). Lee la ruta de `sdmc:/me1_io_path.txt` (por defecto `me1/BioGame/CookedOrbis/Coalesced_INT.bin`). | `IO_SD_FAIL`: SD/fs; `IO_OPEN_FAIL`/`IO_NOTFOUND`: fichero no encontrado; `IO_READ_SHORT`: lectura corta; `IO_READ_FAIL`: error de lectura; el `IO_HASH` se contrasta con el FNV-1a 64 de los primeros 64 KiB calculado en host. |
+
+`runtime-io` y `jit` son comprobaciones funcionales posteriores si las filas
+anteriores pasan: `bash scripts/nxlink_run.sh runtime-io` debe mostrar
+`runtime-io: sdmc mounted`, tamaño/lectura y `pulsa + para salir`; un
+`ERROR:` identifica FS, configuración o VFS. `bash scripts/nxlink_run.sh jit`
+debe mostrar `ARENA_OK` y `THREAD_OK`; `ARENA_FAIL` identifica SD/JIT y
+`THREAD_FAIL` identifica transición, creación, espera o retorno del hilo.
+
+### Hito #3: esqueleto nativo `runtime.nro` (Ejecutor 1, 2026-11-18)
+
+- Añadidos `runtime/switch/source/runtime.c` y `Makefile.runtime`. El NRO
+  reutiliza la implementación Vulkan de `present.c` sin duplicarla, inicializa
+  SM/socket (`smInitialize` + `nxlinkStdio`), consola, HID con ocho jugadores,
+  SD y el bucle `padUpdate` + presentación.
+- `userAppInit` y `main` dejan `APPINIT_OK`/`MAIN`; la ejecución publica
+  `RUNTIME_SM_OK`, `RUNTIME_NXLINK_OK`, `RUNTIME_CONSOLE_OK`, `RUNTIME_PAD_OK`,
+  `RUNTIME_FS_OK`, `RUNTIME_NATIVE_OK`, `RUNTIME_NATIVE_DONE`, `RUNTIME_READY`,
+  `RUNTIME_FRAME_OK` y `RUNTIME_DONE` en `sdmc:/runtime.log` (append con
+  flush/fsync) y por nxlink. Si falla el montaje SD, conserva stdout y emite
+  `RUNTIME_FS_FAIL` sin abortar por esa causa; si falla nxlink, continúa con
+  stdout y emite `RUNTIME_NXLINK_FAIL`.
+- `RUNTIME_NATIVE_OK` procede de un despacho nativo mínimo aislado; el corpus
+  liftado todavía no se enlaza en este NRO. Queda pendiente conectarlo como
+  PIE/RELR cuando se cierre su frontera de imports, sin tocar `runtime/bare/`.
+- Build limpia: `source /opt/devkitpro/devkita64.sh && make -f Makefile.runtime
+  clean all` sin warnings. `dist/runtime.nro` pasa `scripts/check_nro.py` y
+  contiene las marcas anteriores; las builds de `runtime-io`, `present`,
+  `pad`, `vkdiag`, `lift` y `jit` también terminan sin warnings nuevos.
+- Prueba: `bash scripts/nxlink_run.sh runtime`. Log esperado:
+  `out/nxlink-runtime-*.log` con las marcas anteriores y un frame visible;
+  pulsar `+` termina el bucle. La ausencia de `RUNTIME_FRAME_OK` acota el
+  fallo a acquire/submit/presentación.
+
+### NRO de E/S de assets `io.nro` (Ejecutor 2, 2026-11-19)
+
+- Añadidos `runtime/switch/source/io_probe.c` y `runtime/switch/Makefile.io`
+  (sin tocar los demás `Makefile.*` ni fuentes). El NRO monta SD
+  (`fsdevMountSdmc`), lee la ruta objetivo de `sdmc:/me1_io_path.txt` (una
+  línea, sin `\r`; si no existe usa la ruta por defecto
+  `me1/BioGame/CookedOrbis/Coalesced_INT.bin` y marca `IO_NOPATH`), la abre con
+  `me1_io_open` del backend switch (`runtime/vfs/me1_io_switch.c`, fs de
+  libounce con raíz `sdmc:/`), informa `me1_io_stat` (tamaño), lee los primeros
+  64 KiB y registra el hash FNV-1a 64 (`IO_HASH`) para contrastarlo con el host.
+- Registro línea a línea con flush en `sdmc:/io.log` y por stdout (nxlink) si
+  está disponible. Cada error tiene una marca propia y ninguna ruta crashea:
+  `IO_SD_FAIL` (SD ausente), `IO_OPEN_FAIL`/`IO_NOTFOUND` (fichero no
+  encontrado), `IO_READ_SHORT` (lectura corta), `IO_READ_FAIL` (error de
+  lectura).
+- Build limpia WSL: `make -f Makefile.io clean all` sin warnings; `dist/io.nro`
+  (352312 bytes) pasa `scripts/check_nro.py`, contiene todas las marcas
+  (`strings`) y `bash scripts/nxlink_run.sh --dry-run io` resuelve. Las builds
+  de `runtime-io`, `jit`, `lift`, `pad`, `present`, `vkdiag` y `runtime`
+  también terminan sin warnings.
+- Contraste del hash en host (primeros 64 KiB del mismo fichero, FNV-1a 64 con
+  offset `0xcbf29ce484222325` y primo `0x100000001b3`):
+
+      python3 -c "import functools,pathlib,sys;b=pathlib.Path(sys.argv[1]).read_bytes()[:65536];print(f'{functools.reduce(lambda h,c:((h^c)*1099511628211)&0xffffffffffffffff,b,14695981039346656037):016x}')" <fichero>
+
+- Prueba: `bash scripts/nxlink_run.sh io`. Log esperado: `out/nxlink-io-*.log`
+  con las marcas; quedan en la tarjeta `sdmc:/io.log` y
+  `sdmc:/me1_io_path.txt`. El `IO_HASH` debe coincidir con el FNV-1a 64 de los
+  primeros 64 KiB calculado en host.
+
+### Análisis de logs de la microSD (Ejecutor 2, 2026-11-19)
+
+- `python scripts/analyze_sd_logs.py --dir <carpeta-con-logs> [--file <ruta>]`
+  resume los logs copiados de la microSD (`probe.txt`, `lift.log`,
+  `present.log`, `vkdiag.log`, `pad.log`, `runtime.log`, `io.log`) con una
+  línea por prueba (`PASS`, `FAIL (falta X)`, `FAIL (X)` o `NO EJECUTADO`; los
+  ausentes son «no ejecutado», nunca fallo) y, con `--file`, contrasta el
+  `IO_HASH` de `io.log` contra el FNV-1a 64 de los primeros 64 KiB; la tabla del
+  protocolo es la fuente de verdad y el test `tests/test_analyze_sd_logs.py`
+  falla si `PROGRESS.md` menciona una marca que el script no conoce.
