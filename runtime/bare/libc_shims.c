@@ -220,6 +220,10 @@ static int sd_dialog_mode = 1;   /* ORBIS_SAVE_DATA_DIALOG_MODE_LIST */
 #define SCE_NP_ERROR_INVALID_ARGUMENT  0x80550003u
 #define SCE_NP_ERROR_SIGNED_OUT        0x80550006u
 
+/* ---- system services (P-D39) ----------------------------------------------------- */
+#define SCE_SYSTEM_SERVICE_ERROR_PARAMETER 0x80a10003u
+#define SCE_SYSTEM_SERVICE_ERROR_NO_EVENT  0x80a10004u
+
 static uint64_t net_fail(uint32_t err) {
     if (gok(SCE_NET_ERRNO_OFF, 4)) *(uint32_t *)(void *)(guest + SCE_NET_ERRNO_OFF) = err;
     return (uint64_t)-1;
@@ -2115,6 +2119,84 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
             return 0;
         }
         return 0;   /* Initialize / Terminate / setting getters */
+    }
+    /* --- P-D39: sysmodule and system service ------------------------------------------
+     * Modules are "preloaded": LoadModule records the id and succeeds, IsLoaded answers
+     * from that set. ReceiveEvent must report NO_EVENT (not 0, which means "an event is
+     * ready") or UE3's system-event pump never leaves its polling loop. Everything that
+     * would open a system UI is a successful no-op in the bare runtime. */
+    if (str_pref(name, "sceSysmodule")) {
+        static uint16_t sysmod_loaded[64];
+        static int sysmod_count;
+        uint32_t mod = (uint32_t)rdi & 0xffffu;
+        int loaded = 0;
+        for (int i = 0; i < sysmod_count; i++)
+            if (sysmod_loaded[i] == (uint16_t)mod) loaded = 1;
+        if (str_eq(name, "sceSysmoduleLoadModule") ||
+            str_eq(name, "sceSysmoduleLoadModuleInternal") ||
+            str_eq(name, "sceSysmoduleLoadModuleInternalWithArg")) {
+            if (!loaded && sysmod_count < 64) sysmod_loaded[sysmod_count++] = (uint16_t)mod;
+            return 0;
+        }
+        if (str_eq(name, "sceSysmoduleIsLoaded")) return (uint64_t)loaded;
+        if (str_eq(name, "sceSysmoduleUnloadModule") ||
+            str_eq(name, "sceSysmoduleUnloadModuleInternal")) {
+            for (int i = 0; i < sysmod_count; i++) {
+                if (sysmod_loaded[i] == (uint16_t)mod) {
+                    sysmod_loaded[i] = sysmod_loaded[--sysmod_count];
+                    break;
+                }
+            }
+            return 0;
+        }
+        return 0;   /* GetModuleInfo / GetModuleList / ... */
+    }
+    if (str_pref(name, "sceSystemService")) {
+        if (str_eq(name, "sceSystemServiceParamGetInt")) {      /* (paramId, int *value) */
+            if (!rsi || !gok(rsi, 4)) return SCE_SYSTEM_SERVICE_ERROR_PARAMETER;
+            int32_t v;
+            switch ((int32_t)rdi) {
+            case 1:    v = 1; break;   /* LANG: English (US) */
+            case 2:    v = 1; break;   /* DATE_FORMAT: DDMMYYYY */
+            case 3:    v = 1; break;   /* TIME_FORMAT: 24 hours */
+            case 5:    v = 0; break;   /* SUMMERTIME: off */
+            case 1000: v = 1; break;   /* ENTER_BUTTON_ASSIGN: CROSS */
+            default:   v = 0; break;   /* TIME_ZONE (UTC), PARENTAL_LEVEL, ... */
+            }
+            *(int32_t *)(void *)(guest + rsi) = v;
+            return 0;
+        }
+        if (str_eq(name, "sceSystemServiceParamGetString")) {   /* (paramId, buf, size) */
+            if (!rsi || !rdx || !gok(rsi, rdx)) return SCE_SYSTEM_SERVICE_ERROR_PARAMETER;
+            const char *s = (int32_t)rdi == 6 ? "PS4" : "PS4User";   /* SYSTEM_NAME */
+            uint64_t n = 0, cap = rdx;
+            while (s[n] && n + 1 < cap) {
+                gmem(rsi)[n] = (uint8_t)s[n];
+                n++;
+            }
+            gmem(rsi)[n] = 0;
+            return 0;
+        }
+        if (str_eq(name, "sceSystemServiceReceiveEvent")) {
+            /* OrbisSystemServiceEvent: no queued events -> NO_EVENT. Returning 0 here
+             * would mean "event ready" on every call and spin the pump forever. */
+            return SCE_SYSTEM_SERVICE_ERROR_NO_EVENT;
+        }
+        if (str_eq(name, "sceSystemServiceGetStatus")) {        /* 20 B status struct */
+            if (!rdi || !gok(rdi, 20)) return SCE_SYSTEM_SERVICE_ERROR_PARAMETER;
+            uint8_t *p = gmem(rdi);
+            for (int i = 0; i < 20; i++) p[i] = 0;
+            p[6] = 1;                                   /* is_cpu_mode7_cpu_normal */
+            return 0;
+        }
+        if (str_eq(name, "sceSystemServiceGetDisplaySafeAreaInfo")) {   /* float + 128 B */
+            if (!rdi || !gok(rdi, 132)) return SCE_SYSTEM_SERVICE_ERROR_PARAMETER;
+            uint8_t *p = gmem(rdi);
+            for (int i = 0; i < 132; i++) p[i] = 0;
+            *(uint32_t *)(void *)p = 0x3f800000u;       /* ratio = 1.0f */
+            return 0;
+        }
+        return 0;   /* HideSplashScreen / LoadExec / PowerTick / UI navigation / ... */
     }
     if (str_pref(name, "scePad")) {
         if (str_eq(name, "scePadOpen") || str_eq(name, "scePadOpenExt")) return 1;   /* handle */
