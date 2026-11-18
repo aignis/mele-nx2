@@ -73,6 +73,70 @@ uint64_t me1_gnm_flips;
 static unsigned captured;
 #define CAPTURE_MAX 12
 
+/* ---- live feed to the host replay player (P-D43) ------------------------------
+ * Every submitted DCB/CCB is accumulated here between flips. sceVideoOutSubmitFlip
+ * flushes the accumulated PM4 stream to a fixed host path (4-byte little-endian
+ * payload size + raw bytes) and then bumps a 1-byte sequence file, so me1_replay
+ * --live can poll for a new frame, read it and ack nothing (the runtime resets the
+ * ring itself). Paths use forward slashes: Windows accepts them and they avoid C
+ * escape issues. C:\Temp must exist on the host. */
+static int64_t sh(uint64_t op, void *blk);   /* semihosting, defined below */
+
+#define PM4_RING_BYTES (4u * 1024u * 1024u)
+#define LIVE_FRAME_PATH "C:/Temp/me1_frame.pm4"
+#define LIVE_SEQ_PATH   "C:/Temp/me1_seq"
+static uint8_t pm4_ring[PM4_RING_BYTES];
+static uint32_t pm4_ring_len;
+static uint8_t live_seq;
+static int live_overflow_logged;
+
+static void live_append(uint64_t addr, uint32_t bytes) {
+    if (!bytes || !gok(addr, bytes)) return;
+    if ((uint64_t)pm4_ring_len + bytes > PM4_RING_BYTES) {
+        if (!live_overflow_logged) {
+            live_overflow_logged = 1;
+            me1_log("[live] ring full, dropping bytes=", bytes);
+        }
+        return;
+    }
+    const uint8_t *src = (const uint8_t *)(const void *)(guest + addr);
+    for (uint32_t i = 0; i < bytes; i++) pm4_ring[pm4_ring_len + i] = src[i];
+    pm4_ring_len += bytes;
+}
+
+static void live_flush(void) {
+    uint32_t len = pm4_ring_len;
+    uint64_t ob[3] = {(uint64_t)(uintptr_t)LIVE_FRAME_PATH, 5, sizeof LIVE_FRAME_PATH - 1};
+    int64_t fd = sh(0x01, ob);                      /* SYS_OPEN, binary write */
+    if (fd < 0) {
+        me1_log("[live] frame open failed bytes=", len);
+        return;                                     /* keep the ring for the next flip */
+    }
+    uint8_t hdr[4] = {(uint8_t)len, (uint8_t)(len >> 8), (uint8_t)(len >> 16), (uint8_t)(len >> 24)};
+    uint64_t wb[3] = {(uint64_t)fd, (uint64_t)(uintptr_t)hdr, sizeof hdr};
+    sh(0x05, wb);                                   /* SYS_WRITE size */
+    if (len) {
+        wb[1] = (uint64_t)(uintptr_t)pm4_ring;
+        wb[2] = len;
+        sh(0x05, wb);                               /* SYS_WRITE raw PM4 */
+    }
+    uint64_t cb[1] = {(uint64_t)fd};
+    sh(0x02, cb);                                   /* SYS_CLOSE */
+
+    /* Signal the new frame only after its bytes are on disk. */
+    live_seq++;
+    uint64_t sob[3] = {(uint64_t)(uintptr_t)LIVE_SEQ_PATH, 5, sizeof LIVE_SEQ_PATH - 1};
+    int64_t sfd = sh(0x01, sob);
+    if (sfd >= 0) {
+        uint64_t sb[3] = {(uint64_t)sfd, (uint64_t)(uintptr_t)&live_seq, 1};
+        sh(0x05, sb);
+        uint64_t scb[1] = {(uint64_t)sfd};
+        sh(0x02, scb);
+    }
+    me1_log("[live] frame written bytes=", len);
+    pm4_ring_len = 0;                               /* ring reset for the next frame */
+}
+
 static int64_t sh(uint64_t op, void *blk) {
     register uint64_t x0 __asm__("x0") = op;
     register uint64_t x1 __asm__("x1") = (uint64_t)(uintptr_t)blk;
@@ -207,6 +271,8 @@ static void submit(uint32_t count, uint64_t dcb_addrs, uint64_t dcb_sizes, uint6
         uint32_t ds = gok(dcb_sizes, 4 * (i + 1)) ? gp32(dcb_sizes)[i] : 0;
         uint64_t ca = ccb_addrs && gok(ccb_addrs, 8 * (i + 1)) ? ((uint64_t *)(void *)(guest + ccb_addrs))[i] : 0;
         uint32_t cs = ccb_sizes && gok(ccb_sizes, 4 * (i + 1)) ? gp32(ccb_sizes)[i] : 0;
+        if (da && ds) live_append(da, ds);   /* frame stream for the live replay player */
+        if (ca && cs) live_append(ca, cs);
         uint64_t d0 = st_draws;
         if (ca && cs) process(ca, cs / 4, 0);
         if (da && ds) process(da, ds / 4, 0);
@@ -266,6 +332,33 @@ static uint32_t fnv1a32(const uint8_t *p, uint64_t n) {
     return h;
 }
 
+/* P-D42: raw dump of the 1080p framebuffer at 0xb520000 after the first submit flip.
+ * RegisterBuffers supplies pitch/height, so the size follows the engine's own attributes;
+ * this gives the renderer team the GPU-written pixels without a full frame snapshot. */
+#define VO_VRAM_ADDR 0xb520000ull
+static uint64_t vo_fb_bytes = 1920ull * 1080ull * 4ull;
+static int vram_dumped;
+static void vram_dump_once(void) {
+    if (vram_dumped) return;
+    vram_dumped = 1;
+    if (!gok(VO_VRAM_ADDR, vo_fb_bytes)) {
+        me1_log("[vo] vram dump: range invalid bytes=", vo_fb_bytes);
+        return;
+    }
+    static const char path[] = "out/gnm/vram_0xb520000.bin";
+    uint64_t ob[3] = {(uint64_t)(uintptr_t)path, 5, sizeof path - 1}; /* SYS_OPEN, binary write */
+    int64_t fd = sh(0x01, ob);
+    if (fd < 0) {
+        me1_log("[vo] vram dump: open failed ", 0);
+        return;
+    }
+    uint64_t wb[3] = {(uint64_t)fd, (uint64_t)(uintptr_t)(guest + VO_VRAM_ADDR), vo_fb_bytes};
+    sh(0x05, wb);                                          /* SYS_WRITE */
+    uint64_t cb[1] = {(uint64_t)fd};
+    sh(0x02, cb);                                          /* SYS_CLOSE */
+    me1_log("[vo] vram dump written bytes=", vo_fb_bytes);
+}
+
 static int me1_videoout_observe(const char *n, const uint64_t *a) {
     if (seq(n, "SetBufferAttribute")) {
         /* (attribute, pixelFormat, tilingMode, aspectRatio, width, height,
@@ -306,6 +399,7 @@ static int me1_videoout_observe(const char *n, const uint64_t *a) {
             for (int i = 0; i < 8; i++) me1_log("     attr dw=", t[i]);
             me1_log("     pixelFormat=", t[0]); me1_log("     tiling=", t[1]);
             me1_log("     width=", t[3]); me1_log("     height=", t[4]); me1_log("     pitch=", t[5]);
+            if (t[4] && t[5]) vo_fb_bytes = (uint64_t)t[5] * t[4] * 4ull;
             if (captured < CAPTURE_MAX) cap_write("out/gnm/videoout_attr.bin", t, 32);
         }
     } else if (seq(n, "SubmitFlip")) {
@@ -345,6 +439,8 @@ static int me1_videoout_observe(const char *n, const uint64_t *a) {
                 sh(0x02, cb);
             }
         }
+        vram_dump_once();       /* first flipped frame: raw VRAM snapshot */
+        live_flush();           /* publish this frame's PM4 ring and reset it */
     }
     return 0;
 }
