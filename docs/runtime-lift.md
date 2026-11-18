@@ -50,3 +50,25 @@ $u | Where-Object { $_ -notlike '_fn_0x*' } | Group-Object {
 
 El siguiente paso requiere definir la frontera/import table HLE para esos
 1.572 símbolos antes de intentar el target aislado `runtime-lift.nro`.
+## Estado actualizado (reconstrucción)
+
+El target aislado `runtime/switch/Makefile.runtime-lift` enlaza los 466 objetos
+del corpus y produce `dist/runtime-lift.nro`, sin modificar `runtime/bare/` ni
+los Makefiles de las sondas existentes. `tools/gen_shims.py` procesa
+`code_*.s` y `guest_modules_synth.s`, cubriendo exactamente los 1.556 imports
+`_shim_*`. Los símbolos `_recomp_*` y `_g_dispatch_l1` quedan definidos por
+`runtime_lift_support.S`; el bloque guest se marca como aislado y no se ejecuta.
+
+La receta reproduce la tabla desde `out/me1_arm64.elf`, genera el response
+file del corpus y añade literalmente `LIFT_LINK_OK entries=75320`. La salida
+final debe pasar `python scripts/check_nro.py dist/runtime-lift.nro` como PIE,
+RELR y `OUN0 platform=2`, y contener `LIFT_BLOCK_ISOLATED` y
+`LIFT_BLOCK_NOT_EXECUTED`.
+## Nota sobre `shims_gen.c` superviviente
+
+El fichero superviviente de `out/lift-gen/shims_gen.c` precedía a la exclusión
+del trampoline manual `trampoline_arm64.s`: su etiqueta `Lcall_shim_host:`
+introducía el falso positivo `_shim_host`. La regeneración final procesa solo
+`code_*.s` y `guest_modules_synth.s`, elimina ese único nombre no referenciado
+y deja 1.556 stubs, exactamente los 1.556 `_shim_*` indefinidos del diagnóstico
+del enlace. La diferencia respecto al superviviente es de 64 bytes.

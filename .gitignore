@@ -3,6 +3,7 @@ out/
 
 # Switch 2 cross-build intermediates (the distributable NRO lives in dist/, untracked)
 runtime/switch/build/
+runtime/switch/build-runtime-lift/
 runtime/switch/runtime-io.elf
 runtime/switch/runtime-io.nacp
 runtime/switch/runtime-io.nro

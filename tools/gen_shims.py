@@ -27,7 +27,13 @@ def main(argv: list[str]) -> int:
     out.mkdir(parents=True, exist_ok=True)
 
     names: set[str] = set()
-    for s in lift.glob("*.s"):
+    sources = list(lift.glob("code_*.s"))
+    # The synthetic guest-module translation unit is part of the corpus too;
+    # the remaining hand-written trampoline is not.
+    synth = lift / "guest_modules_synth.s"
+    if synth.exists():
+        sources.append(synth)
+    for s in sources:
         names.update(SHIM_RE.findall(s.read_text(encoding="utf-8", errors="replace")))
 
     names.discard("")

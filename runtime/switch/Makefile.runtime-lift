@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: MIT
+# Full lifted-corpus link probe, isolated from Makefile.runtime.
+.SUFFIXES:
+ifeq ($(strip $(DEVKITPRO)),)
+$(error "Please set DEVKITPRO in your environment")
+endif
+TOPDIR ?= $(CURDIR)
+TARGET := runtime-lift
+BUILD := build-runtime-lift
+APP_TITLE := me1-sw2 full lifted corpus
+APP_AUTHOR := me1-sw2
+APP_VERSION := 1.0
+include $(DEVKITPRO)/libounce/switch2_rules
+ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
+CFLAGS := -g -Wall -Wextra -O2 -ffunction-sections $(ARCH) $(DEFINES)
+CFLAGS += $(INCLUDE) -D__SWITCH__
+LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(TARGET).map
+LIBS := -lkaihen -lvulkan -lnx
+LIBDIRS := $(PORTLIBS) $(LIBNX)
+ROOT := $(abspath $(TOPDIR)/../..)
+CORPUS_RSP := $(ROOT)/out/runtime-lift-objects.rsp
+ifneq ($(BUILD),$(notdir $(CURDIR)))
+export OUTPUT := $(CURDIR)/$(TARGET)
+export TOPDIR := $(CURDIR)
+export VPATH := $(CURDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare
+export DEPSDIR := $(CURDIR)/$(BUILD)
+export OFILES_SRC := runtime_lift.o runtime_lift_support.o shims_gen.o bare_bink_yield.o bare_oodle_hle.o
+export OFILES := runtime_lift.o runtime_lift_support.o shims_gen.o bare_bink_yield.o bare_oodle_hle.o
+export CFLAGS := $(CFLAGS) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare
+export LDFLAGS := $(LDFLAGS)
+export LIBS := $(LIBS)
+export INCLUDE := $(foreach dir,$(LIBDIRS),-I$(dir)/include) -I$(CURDIR)/$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare
+export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
+export NROFLAGS += --nacp=$(CURDIR)/$(TARGET).nacp
+.PHONY: all $(BUILD) dist clean corpus-rsp shims
+all: shims corpus-rsp $(BUILD) dist
+shims:
+	@python3 $(ROOT)/tools/gen_shims.py $(ROOT)/out/lift $(ROOT)/out/lift-gen
+$(CORPUS_RSP): $(ROOT)/out/link-objects.rsp
+	@mkdir -p $(dir $@)
+	@sed -e 's#V:/masseffect/me1-sw2#$(ROOT)#g' -e 's#C:/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060#$(ROOT)#g' $< > $@
+$(BUILD): $(CORPUS_RSP)
+	@[ -d $@ ] || mkdir -p $@
+	@$(MAKE) --no-print-directory -C $@ -f $(CURDIR)/Makefile.runtime-lift
+dist: $(BUILD)
+	@mkdir -p $(ROOT)/dist
+	@cp $(TARGET).nro $(ROOT)/dist/runtime-lift.nro
+clean:
+	@rm -rf $(BUILD) $(TARGET).nro $(TARGET).elf $(TARGET).nacp $(TARGET).map $(CORPUS_RSP) $(ROOT)/dist/runtime-lift.nro
+else
+TOPDIR := $(abspath $(CURDIR)/..)
+ROOT := $(abspath $(TOPDIR)/../..)
+OUTPUT := $(TOPDIR)/$(TARGET)
+ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
+LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(TARGET).map
+VPATH := $(TOPDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare
+OFILES_SRC := runtime_lift.o runtime_lift_support.o shims_gen.o bare_bink_yield.o bare_oodle_hle.o
+OFILES := runtime_lift.o runtime_lift_support.o shims_gen.o bare_bink_yield.o bare_oodle_hle.o
+INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare
+LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
+LIBS := -lkaihen -lvulkan -lnx
+LDFLAGS += @$(CORPUS_RSP)
+LD := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-gcc
+CC := $(LD)
+CFLAGS += $(INCLUDE) -D__SWITCH__
+include $(DEVKITPRO)/libounce/switch2_rules
+DEPENDS := $(OFILES:.o=.d)
+all: $(OUTPUT).nro
+$(OUTPUT).nro: $(OUTPUT).elf $(OUTPUT).nacp
+$(OUTPUT).elf: $(OFILES)
+lift_table.c: $(ROOT)/out/me1_arm64.elf $(ROOT)/scripts/gen_lift_table.py
+	@python3 $(ROOT)/scripts/gen_lift_table.py --elf $< -o $@
+	@sha256sum $@ | cut -c1-8 | sed 's/.*/#define TABLE_SRC_SHA256 "&"/' > lift_table_meta.h
+	@entries=$$(sed -n 's/^const uint32_t lift_table_n = \([0-9][0-9]*\)u;/\1/p' $@); printf '#define LIFT_TABLE_ENTRIES_TEXT "%s"\n' "$$entries" >> lift_table_meta.h
+	@touch -d '1 second ago' lift_table_meta.h
+runtime_lift.o: runtime_lift.c lift_table.c
+shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c
+bare_bink_yield.o: $(ROOT)/runtime/bare/bink_yield.S
+	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
+bare_oodle_hle.o: $(ROOT)/runtime/bare/oodle_hle.S
+	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
+-include $(DEPENDS)
+endif

@@ -521,3 +521,17 @@ debe mostrar `ARENA_OK` y `THREAD_OK`; `ARENA_FAIL` identifica SD/JIT y
   `git add -A` y crear el commit baseline; documentar este incidente y
   confirmarlo en un commit separado. `out/` y `dist/` permanecen excluidos por
   `.gitignore`.
+### Reconstrucción del corpus completo `runtime-lift.nro` (2026-11-19)
+
+- Reconstruidos el target aislado `runtime/switch/Makefile.runtime-lift`,
+  `runtime_lift.c`, `runtime_lift_support.S` y el cambio final de
+  `tools/gen_shims.py`; no se tocó `runtime/bare/` ni los Makefiles de los
+  ocho NRO existentes.
+- `tools/gen_shims.py` genera 1.556 stubs y coincide exactamente con los
+  1.556 `_shim_*` indefinidos del corpus; `_shim_host` del superviviente era
+  un falso positivo de `trampoline_arm64.s`.
+- Build aislado: `make -f Makefile.runtime-lift all` completado en WSL.
+  `dist/runtime-lift.nro` pasa `scripts/check_nro.py` como PIE/RELR y
+  `OUN0 platform=2`; tamaño: 901176 bytes. `strings` contiene
+  `LIFT_LINK_OK entries=75320`, `LIFT_BLOCK_ISOLATED` y
+  `LIFT_BLOCK_NOT_EXECUTED`. El ELF enlazado tiene 0 `_shim_*` indefinidos.
