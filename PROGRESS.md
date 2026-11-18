@@ -59,3 +59,9 @@
 - Añadido un backend Vulkan headless mínimo: dispositivo/cola gráfica, render pass, pipeline con los módulos traducidos, descriptor set, vertex buffer y framebuffer RGBA8 de 1920x1080.
 - Comprobación: `out/me1-replay/me1_replay.exe out/gnm/frame.me1cap` termina con código 0 y genera `out/frame20.ppm` (6,220,817 bytes). `spirv-val --target-env vulkan1.3` devuelve 0 para ambos módulos.
 - Limitación conocida: los PS de los dos draws capturados no declaran ninguna salida de color en SPIR-V; por eso el PPM actual contiene únicamente el clear color. El pipeline sí ejecuta los shaders traducidos, pero aún falta reproducir los recursos/draws completos para obtener la imagen de juego.
+
+### Replay Vulkan multi-draw y salida de color (Ejecutor 1, 2026-11-18)
+- `renderer/replay/me1_replay.cpp` ahora recorre los dos `DrawSnapshot` de `frame.me1cap`, traduce y escribe VS/PS independientes (`me1_replay_*_0.spv` y `me1_replay_*_1.spv`) y crea/enlaza dos pipelines dentro del mismo render pass.
+- El segundo PS (`0x9c08000`) conserva su export de color y rasteriza sobre un quad host. El VS capturado se traduce y valida, pero su estado de fetch no está incluido en la captura y produce una posición degenerada; por eso el replay usa un VS host mínimo solo para ese segundo draw, sin sustituir el módulo GCN generado.
+- `renderer/replay/me1_quad.vert` y `scripts/build-me1-replay.ps1` generan el módulo host reproducible. Se inicializan el SSBO, la textura de prueba y los push constants para que el PS no lea memoria indefinida.
+- Comprobación: build y ejecución terminan con código 0; `spirv-val --target-env vulkan1.3` devuelve 0 para los cuatro módulos GCN y el VS host; `out/frame20.ppm` y `out/frame20.png` se generan a 1920x1080. El PPM contiene 2 colores: 1.679.616 píxeles negros del draw y 393.984 píxeles del clear gris, confirmando rasterización no uniforme.
