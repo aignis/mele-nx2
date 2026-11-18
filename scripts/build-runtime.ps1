@@ -91,10 +91,17 @@ $src = @(
     "$runtime\lift_begin.S"   # must stay last: marks the start of the lifted corpus
 )
 $objs = Get-ChildItem $objDir -Filter *.o | Where-Object { $_.Name -ne 'trampoline_arm64.o' }
+# P-D39: Windows caps a process command line at ~32 KiB; 467 chunk objects overflow it
+# when the tree lives under a long path (the driver reports "file name or extension too
+# long"). Hand the object list to clang through a response file instead. Forward slashes
+# are required: the GNU response-file parser treats a backslash as an escape character.
+$rsp = Join-Path $root 'out\link-objects.rsp'
+Set-Content -Path $rsp -Encoding ASCII -Value ($objs | ForEach-Object { '"' + ($_.FullName -replace '\\', '/') + '"' })
+$rspArg = '@' + ($rsp -replace '\\', '/')
 $clangArgs = @(
     '--target=aarch64-none-elf', '-nostdlib', '-ffreestanding', '-O2', '-std=c11',
     '-I', $imports, '-fuse-ld=lld', '-Wl,-Ttext=0x40000000', '-Wl,-e,_start', '-o', $elf
-) + $src + ($objs | ForEach-Object { $_.FullName }) + @("$runtime\lift_end.S")
+) + $src + @($rspArg) + @("$runtime\lift_end.S")
 $t0 = Get-Date
 $log = & $clang @clangArgs 2>&1
 if ($LASTEXITCODE -ne 0) {
