@@ -247,6 +247,25 @@ static int marker(uint32_t *c, uint32_t size, uint64_t str, uint32_t kind) {
 /* VideoOut observation (P-D38): log the display buffers (address + attribute) the engine
  * registers and count flips; return values stay those of the generic path (0). */
 static uint64_t vo_flips;
+
+/* Scanline checksum (P-D42): FNV-1a over the first 64 KiB of the flipped buffer, so the
+ * UART log shows the exact frame where the engine starts writing real pixels (hash != 0
+ * and changing between flips) instead of the zeroed buffer it registered at startup. */
+#define VO_MAX_BUFFERS 16
+#define VO_HASH_BYTES (64u * 1024u)
+static uint64_t vo_addr[VO_MAX_BUFFERS];
+static uint32_t vo_addr_count;
+static uint32_t vo_last_hash[VO_MAX_BUFFERS];
+
+static uint32_t fnv1a32(const uint8_t *p, uint64_t n) {
+    uint32_t h = 2166136261u;
+    for (uint64_t i = 0; i < n; i++) {
+        h ^= p[i];
+        h *= 16777619u;
+    }
+    return h;
+}
+
 static int me1_videoout_observe(const char *n, const uint64_t *a) {
     if (seq(n, "SetBufferAttribute")) {
         /* (attribute, pixelFormat, tilingMode, aspectRatio, width, height,
@@ -269,11 +288,19 @@ static int me1_videoout_observe(const char *n, const uint64_t *a) {
         /* R8 is shim_args[1].  a[10] is the saved guest x11 scratch register,
          * not a call argument. */
         uint64_t attr = a[1];
-        me1_log("[vo] RegisterBuffers start=", a[4] & 0xffffffff);
+        uint32_t start = (uint32_t)a[4];
+        me1_log("[vo] RegisterBuffers start=", start);
         me1_log("     attr_ptr=", attr);
         me1_log("     num=", num);
-        for (uint64_t i = 0; i < num && i < 16; i++)
-            if (gok(addrs + 8 * i, 8)) me1_log("     addr=", ((uint64_t *)(void *)(guest + addrs))[i]);
+        vo_addr_count = 0;
+        for (uint64_t i = 0; i < num && i < VO_MAX_BUFFERS; i++) {
+            if (!gok(addrs + 8 * i, 8)) continue;
+            uint64_t ad = ((uint64_t *)(void *)(guest + addrs))[i];
+            me1_log("     addr=", ad);
+            uint32_t idx = start + (uint32_t)i;
+            if (idx < VO_MAX_BUFFERS) vo_addr[idx] = ad;
+            if (idx + 1 > vo_addr_count) vo_addr_count = idx + 1;
+        }
         if (gok(attr, 32)) {   /* pixelFormat, tilingMode, aspectRatio, width, height, pitchInPixel, option */
             const uint32_t *t = gp32(attr);
             for (int i = 0; i < 8; i++) me1_log("     attr dw=", t[i]);
@@ -283,7 +310,21 @@ static int me1_videoout_observe(const char *n, const uint64_t *a) {
         }
     } else if (seq(n, "SubmitFlip")) {
         vo_flips++;
-        if (vo_flips <= 4 || (vo_flips & 255) == 0) { me1_log("[vo] SubmitFlip n=", vo_flips); me1_log("     buf=", a[4]); }
+        uint32_t idx = (uint32_t)a[4];
+        uint64_t addr = idx < vo_addr_count ? vo_addr[idx] : 0;
+        uint32_t hash = 0;
+        if (addr && gok(addr, VO_HASH_BYTES))
+            hash = fnv1a32((const uint8_t *)(const void *)(guest + addr), VO_HASH_BYTES);
+        uint32_t changed = 0;
+        if (idx < VO_MAX_BUFFERS) {
+            changed = hash != vo_last_hash[idx];
+            vo_last_hash[idx] = hash;
+        }
+        me1_log("[vo] SubmitFlip n=", vo_flips);
+        me1_log("     buf=", idx);
+        me1_log("     addr=", addr);
+        me1_log("     hash=", hash);
+        me1_log("     changed=", changed);
     }
     return 0;
 }
