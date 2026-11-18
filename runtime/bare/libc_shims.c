@@ -624,20 +624,23 @@ static int64_t sh_call(uint64_t op, uint64_t *block) {
     return -1;
 #endif
 }
-static char sh_pathbuf[1024];
-static const char *sh_hostpath(const char *p) {
+/* Host path into the caller's buffer: a shared static buffer could be overwritten by
+ * another cooperative thread that opens a file while this one is still using it. */
+#define SH_PATH_MAX 1024
+static const char *sh_hostpath(const char *p, char *buf, uint64_t cap) {
     const char *root = ME1_HOST_ROOT;
     uint64_t n = 0;
-    while (*root && n < sizeof sh_pathbuf - 1) sh_pathbuf[n++] = *root++;
+    while (*root && n < cap - 1) buf[n++] = *root++;
     if (p[0] == '/' && p[1] == 'a' && p[2] == 'p' && p[3] == 'p' && p[4] == '0') p += 5;
     while (*p == '/' || *p == 0x5c) p++;
-    for (; *p && n < sizeof sh_pathbuf - 1; p++) sh_pathbuf[n++] = (*p == 0x5c) ? '/' : *p;
-    sh_pathbuf[n] = 0;
-    return sh_pathbuf;
+    for (; *p && n < cap - 1; p++) buf[n++] = (*p == 0x5c) ? '/' : *p;
+    buf[n] = 0;
+    return buf;
 }
 /* returns a host handle >= 0 or -1 */
 static int64_t sh_open(const char *guest_path) {
-    const char *hp = sh_hostpath(guest_path);
+    char pathbuf[SH_PATH_MAX];
+    const char *hp = sh_hostpath(guest_path, pathbuf, sizeof pathbuf);
     uint64_t len = 0;
     while (hp[len]) len++;
     uint64_t blk[3] = { (uint64_t)hp, 1 /* "rb" */, len };

@@ -1,6 +1,6 @@
 # Run the built runtime in QEMU and show the HLE trace.
 #
-#   powershell -File scripts/run-runtime.ps1 [-Seconds 20] [-Int] [-Exec] [-Gdb 1234] [-LiveDir D:\me1live]
+#   powershell -File scripts/run-runtime.ps1 [-Seconds 20] [-Int] [-Exec] [-Gdb 1234] [-LiveDir D:\me1live] [-Log out\run-a.txt]
 #
 #   -Int    dump CPU exceptions (ELR/FAR) to out/run-int.log
 #   -Exec   sample the executed PCs to out/run-exec.log (large, short runs only)
@@ -9,12 +9,15 @@
 #           Exported as ME1_LIVE_DIR and forwarded to the guest on the semihosting
 #           command line (the bare-metal runtime cannot read the host environment).
 #           Give each concurrent QEMU its own directory; no spaces in the path.
+#   -Log    QEMU stdout log (default out\run.txt; stderr in out\run-err.txt). Any other
+#           value writes stderr next to it as <name>-err.txt. One log per instance.
 param(
     [int]$Seconds = 20,
     [switch]$Int,
     [switch]$Exec,
     [int]$Gdb = 0,
-    [string]$LiveDir = 'C:\Temp\'
+    [string]$LiveDir = 'C:\Temp\',
+    [string]$Log = 'out\run.txt'
 )
 
 $ErrorActionPreference = 'Continue'
@@ -28,7 +31,9 @@ if ($newest.LastWriteTime -gt (Get-Item $elf).LastWriteTime) {
     throw "out/me1_arm64.elf es más antiguo que runtime/bare/$($newest.Name): la última build falló o no se ejecutó"
 }
 
-$outLog = Join-Path $root 'out\run.txt'
+$outLog = if ([System.IO.Path]::IsPathRooted($Log)) { $Log } else { Join-Path $root $Log }
+$errLog = if ($Log -eq 'out\run.txt') { Join-Path $root 'out\run-err.txt' } `
+          else { Join-Path (Split-Path $outLog) ([System.IO.Path]::GetFileNameWithoutExtension($outLog) + '-err.txt') }
 Remove-Item $outLog -ErrorAction SilentlyContinue
 if ($LiveDir -match '\s') { throw "-LiveDir no puede contener espacios: $LiveDir" }
 New-Item -ItemType Directory -Force -Path $LiveDir | Out-Null
@@ -56,7 +61,7 @@ if ($Exec) {
 # Run from the repository root: semihosting paths in the runtime (out/run.txt,
 # out/gnm/*) are relative to QEMU's working directory.
 $p = Start-Process -FilePath $qemu -ArgumentList $qargs -WorkingDirectory $root `
-    -RedirectStandardOutput $outLog -RedirectStandardError (Join-Path $root 'out\run-err.txt') `
+    -RedirectStandardOutput $outLog -RedirectStandardError $errLog `
     -PassThru -NoNewWindow
 if (-not $p.WaitForExit($Seconds * 1000)) { Stop-Process -Id $p.Id -Force }
 
