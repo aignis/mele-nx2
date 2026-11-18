@@ -456,9 +456,10 @@ void process_registers(uint32_t op, const std::vector<uint32_t>& body, Stats& s,
         s.shader_registers += values;
         base = 0x2c00;
         // SPI_SHADER_PGM_LO_VS/PS and COMPUTE_PGM_LO offsets in SH space.
+        // COMPUTE_PGM_LO is SH offset 0x20c; 0x208 is COMPUTE_NUM_THREAD_Y.
         if (reg == 0x48) add_shader(s.vs_shaders, body);
         else if (reg == 0x08) add_shader(s.ps_shaders, body);
-        else if (reg == 0x208) add_shader(s.cs_shaders, body);
+        else if (reg == 0x20c) add_shader(s.cs_shaders, body);
         break;
     case 0x79: s.uconfig_registers += values; base = 0xc000; break;
     default: break;
