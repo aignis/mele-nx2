@@ -185,6 +185,24 @@ static audio_port *audio_port_find(uint64_t handle) {
     return p->used ? p : 0;
 }
 
+/* ---- sceSaveData / save-data dialog (P-D39) --------------------------------------
+ * The bare runtime has no writable save storage and no interactive dialog. Returning
+ * "success" with untouched output structures made UE3 parse garbage mount points and
+ * left its `while (DialogUpdateStatus() != FINISHED)` loops spinning. These stubs report
+ * a clean "no previous saves" state and auto-cancel the dialog, so the main-menu load
+ * path finishes without waiting for I/O or user input. Error values follow the PS4
+ * SaveData API (0x809f...., same convention as the reference headers). */
+#define SCE_SAVE_DATA_ERROR_PARAMETER     0x809f0000u
+#define SCE_SAVE_DATA_ERROR_NOT_FOUND     0x809f0008u
+#define SCE_SAVE_DATA_ERROR_NO_SPACE_FS   0x809f0012u
+#define SCE_COMMON_DIALOG_STATUS_NONE       0
+#define SCE_COMMON_DIALOG_STATUS_INITIALIZED 1
+#define SCE_COMMON_DIALOG_STATUS_RUNNING    2
+#define SCE_COMMON_DIALOG_STATUS_FINISHED   3
+#define SCE_COMMON_DIALOG_RESULT_USER_CANCELED 1
+static int sd_dialog_status = SCE_COMMON_DIALOG_STATUS_NONE;
+static int sd_dialog_mode = 1;   /* ORBIS_SAVE_DATA_DIALOG_MODE_LIST */
+
 static uint64_t evf_bits[64];
 static int evf_used[64];
 static uint32_t rand_state = 1;
@@ -2157,6 +2175,75 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
             return 0;
         }
         return 0;   /* GetVolume / SetMixLevel / ... */
+    }
+    /* --- P-D39: save data and save-data dialog ----------------------------------------
+     * No save exists on a fresh bare-metal run. Mount/backup checks report NOT_FOUND,
+     * directory searches return zero hits, and the save-data dialog answers itself with
+     * USER_CANCELED, so UE3 never blocks on an operation that will never complete. */
+    if (str_pref(name, "sceSaveData")) {
+        if (str_pref(name, "sceSaveDataDialog")) {
+            /* OrbisSaveDataDialogResult: mode@0, result@4, buttonId@8, pad@12, pointers@16+.
+             * Only mode/result are written: the pointer fields are caller buffers and are
+             * left untouched on a canceled dialog, as on the console. */
+            if (str_eq(name, "sceSaveDataDialogInitialize")) {
+                sd_dialog_status = SCE_COMMON_DIALOG_STATUS_INITIALIZED;
+                return 0;
+            }
+            if (str_eq(name, "sceSaveDataDialogOpen")) {
+                /* OrbisSaveDataDialogParam.mode sits after CommonDialogBaseParam (48 B)
+                 * and the param's own size field: offset 52. */
+                sd_dialog_mode = (rdi && gok(rdi, 56)) ? *(const int32_t *)(const void *)(guest + rdi + 52) : 1;
+                sd_dialog_status = SCE_COMMON_DIALOG_STATUS_RUNNING;
+                return 0;
+            }
+            if (str_eq(name, "sceSaveDataDialogUpdateStatus")) {
+                /* No input source: finish on the first poll, whatever came before. */
+                sd_dialog_status = SCE_COMMON_DIALOG_STATUS_FINISHED;
+                return (uint64_t)sd_dialog_status;
+            }
+            if (str_eq(name, "sceSaveDataDialogGetStatus"))
+                return (uint64_t)sd_dialog_status;
+            if (str_eq(name, "sceSaveDataDialogGetResult")) {
+                if (rdi && gok(rdi, 16)) {
+                    uint8_t *p = gmem(rdi);
+                    *(int32_t *)(void *)p = sd_dialog_mode;
+                    *(int32_t *)(void *)(p + 4) = SCE_COMMON_DIALOG_RESULT_USER_CANCELED;
+                    *(int32_t *)(void *)(p + 8) = 0;
+                    *(int32_t *)(void *)(p + 12) = 0;
+                }
+                return 0;
+            }
+            if (str_eq(name, "sceSaveDataDialogClose") || str_eq(name, "sceSaveDataDialogTerminate")) {
+                sd_dialog_status = SCE_COMMON_DIALOG_STATUS_NONE;
+                return 0;
+            }
+            return 0;   /* Initialize2 / GetStatus2 / ... */
+        }
+        if (str_eq(name, "sceSaveDataInitialize") || str_eq(name, "sceSaveDataInitialize2") ||
+            str_eq(name, "sceSaveDataInitialize3") || str_eq(name, "sceSaveDataTerminate") ||
+            str_eq(name, "sceSaveDataUmount") || str_eq(name, "sceSaveDataUmountWithBackup") ||
+            str_eq(name, "sceSaveDataAbort") || str_eq(name, "sceSaveDataClearProgress") ||
+            str_eq(name, "sceSaveDataCommit") || str_eq(name, "sceSaveDataSetParam") ||
+            str_eq(name, "sceSaveDataSaveIcon"))
+            return 0;
+        if (str_eq(name, "sceSaveDataDirNameSearch")) {
+            /* SdDirNameSearchResult (56 B): hitNum@0, dirNames@8, dirNamesNum@16,
+             * setNum@20, params@24, infos@32. Zero hits = no saved games. */
+            if (!rsi || !gok(rsi, 56)) return SCE_SAVE_DATA_ERROR_PARAMETER;
+            uint8_t *r = gmem(rsi);
+            for (int i = 0; i < 56; i++) r[i] = 0;
+            return 0;
+        }
+        if (str_pref(name, "sceSaveDataMount") || str_pref(name, "sceSaveDataTransferringMount")) {
+            /* SdMountResult (64 B): leave it zeroed even on failure. */
+            if (rsi && gok(rsi, 64)) {
+                uint8_t *r = gmem(rsi);
+                for (int i = 0; i < 64; i++) r[i] = 0;
+            }
+            return SCE_SAVE_DATA_ERROR_NOT_FOUND;
+        }
+        /* CheckBackupData*, Delete, GetParam, cloud data, memory slots: no data as well. */
+        return SCE_SAVE_DATA_ERROR_NOT_FOUND;
     }
     /* --- P-D36: real mutexes and condition variables ------------------------------
      * They were all "return 0": CondWait never waited (every wait spun through HLE) and,
