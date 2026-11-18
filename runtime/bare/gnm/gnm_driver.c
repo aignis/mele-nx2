@@ -1,0 +1,457 @@
+/* P-D38: libSceGnmDriver HLE. Command-writing functions ported from shadPS4
+ * src/core/libraries/gnmdriver/gnmdriver.cpp (GPL-2.0-or-later), base PS4 (non-Neo) paths.
+ *
+ * Until now every sceGnm* import returned 0 without writing anything, so the engine "drew" into
+ * empty command buffers. Here:
+ *   - the PM4 writers produce exactly the packets the real driver writes (sizes are checked the
+ *     same way, so the game's own command-buffer bookkeeping stays consistent);
+ *   - sceGnmSubmit* walks the submitted DCB/CCB with a minimal command processor that performs
+ *     the memory side effects the CPU waits for (EOP/EOS/ReleaseMem labels, WRITE_DATA), follows
+ *     INDIRECT_BUFFER, and counts draws/dispatches;
+ *   - the first submits are captured to out/gnm/ through semihosting (raw PM4 + a summary), for
+ *     the host-side PM4 player / renderer.
+ * Guest addresses are offsets into `guest` (mem_base = guest). */
+#include <stddef.h>
+#include <stdint.h>
+#include "gnm_init_seq.h"
+
+extern uint8_t guest[];
+void me1_log(const char *s, uint64_t v);
+static int seq(const char *a, const char *b) { while (*a && *a == *b) { a++; b++; } return *a == *b; }
+
+#ifndef GNM_GUEST_SIZE
+#define GNM_GUEST_SIZE 0x80000000ull
+#endif
+
+enum {
+    IT_NOP = 0x10, IT_DISPATCH_DIRECT = 0x15, IT_DISPATCH_INDIRECT = 0x16, IT_DRAW_INDIRECT = 0x24,
+    IT_DRAW_INDEX_INDIRECT = 0x25, IT_DRAW_INDEX_2 = 0x27, IT_DRAW_INDEX_AUTO = 0x2d,
+    IT_DRAW_INDEX_OFFSET_2 = 0x35, IT_WRITE_DATA = 0x37, IT_WAIT_REG_MEM = 0x3c,
+    IT_INDIRECT_BUFFER = 0x3f, IT_EVENT_WRITE = 0x46, IT_EVENT_WRITE_EOP = 0x47,
+    IT_EVENT_WRITE_EOS = 0x48, IT_RELEASE_MEM = 0x49, IT_DMA_DATA = 0x50, IT_ACQUIRE_MEM = 0x58,
+    IT_SET_CONTEXT_REG = 0x69, IT_SET_SH_REG = 0x76, IT_SET_UCONFIG_REG = 0x79,
+};
+#define MARKER_PUSH 0x68750001u
+#define MARKER_POP 0x68750002u
+#define MARKER_SET 0x68750003u
+
+static inline uint32_t hdr(uint32_t op, uint32_t count_minus_one, int compute, int pred) {
+    return (3u << 30) | ((count_minus_one & 0x3fff) << 16) | ((op & 0xff) << 8) |
+           ((compute & 1) << 1) | (pred & 1);
+}
+static inline int gok(uint64_t a, uint64_t n) { return a && a < GNM_GUEST_SIZE && n <= GNM_GUEST_SIZE - a; }
+static inline uint32_t *gp32(uint64_t a) { return (uint32_t *)(void *)(guest + a); }
+
+static uint32_t *nop(uint32_t *c, uint32_t data_dwords) {   /* WriteNop: header + N dwords */
+    c[0] = hdr(IT_NOP, data_dwords - 1, 0, 0);
+    c[1] = 0;
+    return c + data_dwords + 1;
+}
+static uint32_t *set_reg(uint32_t *c, uint32_t op, int compute, uint32_t reg, const uint32_t *v, int n) {
+    c[0] = hdr(op, (uint32_t)n, compute, 0);   /* body = reg + n values -> count-1 = n */
+    c[1] = reg;
+    for (int i = 0; i < n; i++) c[2 + i] = v[i];
+    return c + 2 + n;
+}
+#define SH1(c, r, a) set_reg((c), IT_SET_SH_REG, 0, (r), (uint32_t[]){(a)}, 1)
+#define SH2(c, r, a, b) set_reg((c), IT_SET_SH_REG, 0, (r), (uint32_t[]){(a), (b)}, 2)
+#define SH3(c, r, a, b, d) set_reg((c), IT_SET_SH_REG, 0, (r), (uint32_t[]){(a), (b), (d)}, 3)
+#define CSH1(c, r, a) set_reg((c), IT_SET_SH_REG, 1, (r), (uint32_t[]){(a)}, 1)
+#define CTX1(c, r, a) set_reg((c), IT_SET_CONTEXT_REG, 0, (r), (uint32_t[]){(a)}, 1)
+#define CTX2(c, r, a, b) set_reg((c), IT_SET_CONTEXT_REG, 0, (r), (uint32_t[]){(a), (b)}, 2)
+/* "update" variants of the shader setters write a NOP carrying a SET_CONTEXT_REG header */
+static uint32_t *nop_upd(uint32_t *c, uint32_t magic, const uint32_t *v, int n) {
+    c[0] = hdr(IT_NOP, (uint32_t)n, 0, 0);
+    c[1] = magic;
+    for (int i = 0; i < n; i++) c[2 + i] = v[i];
+    return c + 2 + n;
+}
+
+/* ---- statistics / capture ---- */
+static uint64_t st_submits, st_draws, st_dispatches, st_labels, st_bad;
+uint64_t me1_gnm_flips;
+static unsigned captured;
+#define CAPTURE_MAX 12
+
+static int64_t sh(uint64_t op, void *blk) {
+    register uint64_t x0 __asm__("x0") = op;
+    register uint64_t x1 __asm__("x1") = (uint64_t)(uintptr_t)blk;
+    __asm__ volatile("hlt #0xf000" : "+r"(x0) : "r"(x1) : "memory");
+    return (int64_t)x0;
+}
+static void cap_write(const char *path, const void *p, uint64_t n) {
+    uint64_t len = 0; while (path[len]) len++;
+    uint64_t ob[3] = {(uint64_t)(uintptr_t)path, 5 /* wb */, len};
+    int64_t fd = sh(0x01, ob);
+    if (fd < 0) return;
+    uint64_t wb[3] = {(uint64_t)fd, (uint64_t)(uintptr_t)p, n};
+    sh(0x05, wb);
+    uint64_t cb[1] = {(uint64_t)fd};
+    sh(0x02, cb);
+}
+static void cap_name(char *b, const char *pre, unsigned idx, unsigned sub, const char *suf) {
+    int k = 0;
+    for (const char *s = pre; *s; s++) b[k++] = *s;
+    b[k++] = (char)('0' + idx / 100 % 10); b[k++] = (char)('0' + idx / 10 % 10); b[k++] = (char)('0' + idx % 10);
+    b[k++] = '_'; b[k++] = (char)('0' + sub % 10);
+    for (const char *s = suf; *s; s++) b[k++] = *s;
+    b[k] = 0;
+}
+
+/* ---- minimal command processor: memory side effects + counting ---- */
+static void put_label(uint64_t addr, uint32_t data_sel, uint32_t lo, uint32_t hi) {
+    if (data_sel == 1) { if (gok(addr, 4)) *gp32(addr) = lo; }
+    else if (data_sel == 2) { if (gok(addr, 8)) { gp32(addr)[0] = lo; gp32(addr)[1] = hi; } }
+    else if (data_sel == 3 || data_sel == 4) {     /* GPU clock / perf counter: 64-bit time */
+        uint64_t t; __asm__ volatile("mrs %0, cntvct_el0" : "=r"(t));
+        if (gok(addr, 8)) { gp32(addr)[0] = (uint32_t)t; gp32(addr)[1] = (uint32_t)(t >> 32); }
+    } else return;
+    st_labels++;
+}
+
+static void process(uint64_t addr, uint64_t dwords, int depth) {
+    if (depth > 4 || !gok(addr, dwords * 4)) { st_bad++; return; }
+    const uint32_t *c = gp32(addr), *end = c + dwords;
+    while (c < end) {
+        uint32_t h = *c, type = h >> 30;
+        if (type == 2) { c++; continue; }                     /* type-2 filler */
+        if (type != 3) { st_bad++; return; }                  /* type 0/1 not expected */
+        uint32_t op = (h >> 8) & 0xff, n = ((h >> 16) & 0x3fff) + 1;   /* body dwords */
+        const uint32_t *b = c + 1;
+        if (b + n > end) { st_bad++; return; }
+        switch (op) {
+        case IT_DRAW_INDEX_2: case IT_DRAW_INDEX_AUTO: case IT_DRAW_INDEX_OFFSET_2:
+        case IT_DRAW_INDIRECT: case IT_DRAW_INDEX_INDIRECT:
+            st_draws++; break;
+        case IT_DISPATCH_DIRECT: case IT_DISPATCH_INDIRECT:
+            st_dispatches++; break;
+        case IT_EVENT_WRITE_EOP:
+            put_label(b[1] | ((uint64_t)(b[2] & 0xffff) << 32), (b[2] >> 29) & 7, b[3], b[4]);
+            break;
+        case IT_RELEASE_MEM:
+            put_label(b[2] | ((uint64_t)b[3] << 32), (b[1] >> 29) & 7, b[4], b[5]);
+            break;
+        case IT_EVENT_WRITE_EOS:
+            if (((b[2] >> 29) & 7) == 2) put_label(b[1] | ((uint64_t)(b[2] & 0xffff) << 32), 1, b[3], 0);
+            break;
+        case IT_WRITE_DATA: {
+            uint32_t dst_sel = (b[0] >> 8) & 0xf;
+            uint64_t a = b[1] | ((uint64_t)b[2] << 32);
+            if ((dst_sel == 5 || dst_sel == 2) && n >= 3 && gok(a, (uint64_t)(n - 3) * 4)) {
+                for (uint32_t i = 0; i < n - 3; i++) gp32(a)[i] = b[3 + i];
+                st_labels++;
+            }
+            break;
+        }
+        case IT_INDIRECT_BUFFER:
+            process(b[0] | ((uint64_t)(b[1] & 0xffff) << 32), b[2] & 0xfffff, depth + 1);
+            break;
+        default: break;
+        }
+        c = b + n;
+    }
+}
+
+/* Full frame capture for the host PM4 player (P-D38): at submit FULLCAP_AT, before the command
+ * processor runs, write out/gnm/frame.me1cap = header, the submit list and every guest memory
+ * range the GPU can reference (image/stacks, heap, direct memory) at its guest address.
+ *   "ME1FRAME" u32 version=1 u32 nsub u32 nrange u32 0
+ *   nsub x {u64 dcb, u64 dcb_bytes, u64 ccb, u64 ccb_bytes}
+ *   nrange x {u64 addr, u64 bytes, bytes of data} */
+/* Capture an early stable frame.  The first submits contain initialization;
+ * by submit 20 the game has already produced the normal 1080p composition
+ * path, while avoiding a long QEMU run just to obtain the replay fixture. */
+#define FULLCAP_AT 20
+uint64_t me1_heap_top(void), me1_direct_top(void);
+static void full_capture(uint32_t count, const uint64_t *sub) {
+    const char *path = "out/gnm/frame.me1cap";
+    uint64_t ob[3] = {(uint64_t)(uintptr_t)path, 5, 20};
+    int64_t fd = sh(0x01, ob);
+    if (fd < 0) { me1_log("[gnm] full capture: open failed ", 0); return; }
+    uint64_t ranges[3][2] = {{0x400000, 0x09000000 - 0x400000},
+                             {0x10000000, me1_heap_top() - 0x10000000},
+                             {0x40000000, me1_direct_top() - 0x40000000}};
+    uint32_t head[6] = {0x4631454d, 0x454d4152, 1, count, 3, 0};   /* "ME1FRAME" */
+    uint64_t wb[3] = {(uint64_t)fd, (uint64_t)(uintptr_t)head, sizeof head};
+    sh(0x05, wb);
+    wb[1] = (uint64_t)(uintptr_t)sub; wb[2] = 32ull * count; sh(0x05, wb);
+    for (int r = 0; r < 3; r++) {
+        wb[1] = (uint64_t)(uintptr_t)ranges[r]; wb[2] = 16; sh(0x05, wb);
+        wb[1] = (uint64_t)(uintptr_t)(guest + ranges[r][0]); wb[2] = ranges[r][1]; sh(0x05, wb);
+    }
+    uint64_t cb[1] = {(uint64_t)fd};
+    sh(0x02, cb);
+    me1_log("[gnm] full capture written, heap bytes=", ranges[1][1]);
+    me1_log("      direct bytes=", ranges[2][1]);
+}
+
+static void submit(uint32_t count, uint64_t dcb_addrs, uint64_t dcb_sizes, uint64_t ccb_addrs, uint64_t ccb_sizes) {
+    if (st_submits == FULLCAP_AT) {
+        uint64_t sub[16 * 4];
+        uint32_t k = 0;
+        for (uint32_t i = 0; i < count && i < 16; i++, k++) {
+            sub[4 * i + 0] = gok(dcb_addrs, 8 * (i + 1)) ? ((uint64_t *)(void *)(guest + dcb_addrs))[i] : 0;
+            sub[4 * i + 1] = gok(dcb_sizes, 4 * (i + 1)) ? gp32(dcb_sizes)[i] : 0;
+            sub[4 * i + 2] = ccb_addrs && gok(ccb_addrs, 8 * (i + 1)) ? ((uint64_t *)(void *)(guest + ccb_addrs))[i] : 0;
+            sub[4 * i + 3] = ccb_sizes && gok(ccb_sizes, 4 * (i + 1)) ? gp32(ccb_sizes)[i] : 0;
+        }
+        full_capture(k, sub);
+    }
+    for (uint32_t i = 0; i < count && i < 16; i++) {
+        uint64_t da = gok(dcb_addrs, 8 * (i + 1)) ? ((uint64_t *)(void *)(guest + dcb_addrs))[i] : 0;
+        uint32_t ds = gok(dcb_sizes, 4 * (i + 1)) ? gp32(dcb_sizes)[i] : 0;
+        uint64_t ca = ccb_addrs && gok(ccb_addrs, 8 * (i + 1)) ? ((uint64_t *)(void *)(guest + ccb_addrs))[i] : 0;
+        uint32_t cs = ccb_sizes && gok(ccb_sizes, 4 * (i + 1)) ? gp32(ccb_sizes)[i] : 0;
+        uint64_t d0 = st_draws;
+        if (ca && cs) process(ca, cs / 4, 0);
+        if (da && ds) process(da, ds / 4, 0);
+        if (captured < CAPTURE_MAX && da && ds && gok(da, ds)) {
+            char nm[64];
+            cap_name(nm, "out/gnm/submit_", captured, i, "_dcb.pm4");
+            cap_write(nm, guest + da, ds);
+            if (ca && cs && gok(ca, cs)) { cap_name(nm, "out/gnm/submit_", captured, i, "_ccb.pm4"); cap_write(nm, guest + ca, cs); }
+            me1_log("[gnm] captured submit dcb bytes=", ds);
+            me1_log("      draws=", st_draws - d0);
+        }
+    }
+    if (captured < CAPTURE_MAX) captured++;
+    st_submits++;
+    if (st_submits <= 4 || (st_submits & 255) == 0) {
+        me1_log("[gnm] submits=", st_submits);
+        me1_log("      draws=", st_draws);
+        me1_log("      dispatches=", st_dispatches);
+        me1_log("      labels=", st_labels);
+        me1_log("      bad=", st_bad);
+    }
+}
+
+static uint64_t gstr_len(uint64_t a) { uint64_t n = 0; while (gok(a + n, 1) && guest[a + n] && n < 4096) n++; return n; }
+
+static int marker(uint32_t *c, uint32_t size, uint64_t str, uint32_t kind) {
+    if (!c || !gok(str, 1)) return -1;
+    uint64_t len = gstr_len(str);
+    uint32_t psize = (uint32_t)(((len + 8) >> 2) + ((len + 0xc) >> 3) * 2);
+    if (psize + 2 != size) return -1;
+    c[0] = hdr(IT_NOP, psize, 0, 0);
+    c[1] = kind;
+    uint8_t *d = (uint8_t *)&c[2];
+    for (uint64_t i = 0; i < psize * 4ull; i++) d[i] = i <= len ? (i < len ? guest[str + i] : 0) : 0;
+    return 0;
+}
+
+/* VideoOut observation (P-D38): log the display buffers (address + attribute) the engine
+ * registers and count flips; return values stay those of the generic path (0). */
+static uint64_t vo_flips;
+static int me1_videoout_observe(const char *n, const uint64_t *a) {
+    if (seq(n, "SetBufferAttribute")) {
+        /* (attribute, pixelFormat, tilingMode, aspectRatio, width, height,
+         *  pitchInPixel); x86 R8/R9 are saved in a[10]/a[11], and the
+         * seventh argument is [guest RSP+8]. */
+        uint64_t p = a[5];
+        uint32_t pitch = (a[7] + 8 < GNM_GUEST_SIZE)
+            ? *(uint32_t *)(void *)(guest + a[7] + 8) : 0;
+        if (gok(p, 40)) {
+            uint32_t *v = gp32(p);
+            v[0] = (uint32_t)a[4]; v[1] = (uint32_t)a[3];
+            v[2] = (uint32_t)a[2]; v[3] = (uint32_t)a[10];
+            v[4] = (uint32_t)a[11]; v[5] = pitch; v[6] = 0;
+            v[7] = 0; v[8] = 0; v[9] = 0;
+        }
+        return 0;
+    } else if (seq(n, "RegisterBuffers")) {
+        /* (handle, startIndex, const void *const *addresses, int bufferNum, const attr *) */
+        uint64_t addrs = a[3], num = a[2] & 0xffffffff;
+        /* R8 is shim_args[1].  a[10] is the saved guest x11 scratch register,
+         * not a call argument. */
+        uint64_t attr = a[1];
+        me1_log("[vo] RegisterBuffers start=", a[4] & 0xffffffff);
+        me1_log("     attr_ptr=", attr);
+        me1_log("     num=", num);
+        for (uint64_t i = 0; i < num && i < 16; i++)
+            if (gok(addrs + 8 * i, 8)) me1_log("     addr=", ((uint64_t *)(void *)(guest + addrs))[i]);
+        if (gok(attr, 32)) {   /* pixelFormat, tilingMode, aspectRatio, width, height, pitchInPixel, option */
+            const uint32_t *t = gp32(attr);
+            for (int i = 0; i < 8; i++) me1_log("     attr dw=", t[i]);
+            me1_log("     pixelFormat=", t[0]); me1_log("     tiling=", t[1]);
+            me1_log("     width=", t[3]); me1_log("     height=", t[4]); me1_log("     pitch=", t[5]);
+            if (captured < CAPTURE_MAX) cap_write("out/gnm/videoout_attr.bin", t, 32);
+        }
+    } else if (seq(n, "SubmitFlip")) {
+        vo_flips++;
+        if (vo_flips <= 4 || (vo_flips & 255) == 0) { me1_log("[vo] SubmitFlip n=", vo_flips); me1_log("     buf=", a[4]); }
+    }
+    return 0;
+}
+
+/* Returns 1 if `name` is a GnmDriver import handled here (*ret = RAX). a[] as in hle_dispatch. */
+int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
+    if (name[0] == 's' && name[1] == 'c' && name[2] == 'e' && name[3] == 'V' && name[4] == 'i' &&
+        name[5] == 'd' && name[6] == 'e' && name[7] == 'o' && name[8] == 'O' && name[9] == 'u' && name[10] == 't')
+        return me1_videoout_observe(name + 11, a);
+    if (name[0] != 's' || name[1] != 'c' || name[2] != 'e' || name[3] != 'G' || name[4] != 'n' || name[5] != 'm')
+        return 0;
+    const char *n = name + 6;
+#define IS(s) seq(n, s)
+    uint64_t rdi = a[5], rsi = a[4], rdx = a[3], rcx = a[2], r8 = a[10], r9 = a[11];
+    uint64_t sp = a[7];
+    uint32_t *c = gok(rdi, 4) ? gp32(rdi) : 0;
+    uint32_t size = (uint32_t)rsi;
+    int64_t r = 0;
+    const uint32_t *regs = gok(rdx, 64) ? gp32(rdx) : 0;
+
+    if (IS("DrawIndexAuto")) {
+        if (c && size == 7 && (rcx & 0x1ffffffe) == 0) {
+            c[0] = hdr(IT_DRAW_INDEX_AUTO, 1, 0, 0); c[1] = (uint32_t)rdx; c[2] = 2;
+            nop(c + 3, 3);
+        } else r = -1;
+    } else if (IS("DrawIndex")) {
+        if (c && size == 10 && rcx && !(rcx & 1) && (r8 & 0x1ffffffe) == 0) {
+            c[0] = hdr(IT_DRAW_INDEX_2, 4, 0, 0);
+            c[1] = (uint32_t)rdx; c[2] = (uint32_t)rcx; c[3] = (uint32_t)(rcx >> 32); c[4] = (uint32_t)rdx; c[5] = 0;
+            nop(c + 6, 3);
+        } else r = -1;
+    } else if (IS("DrawIndexOffset")) {
+        if (c && size == 9) {
+            c[0] = hdr(IT_DRAW_INDEX_OFFSET_2, 3, 0, r8 & 1);
+            c[1] = (uint32_t)rcx; c[2] = (uint32_t)rdx; c[3] = (uint32_t)rcx; c[4] = 0;
+            nop(c + 5, 3);
+        } else r = -1;
+    } else if (IS("DrawIndirect") || IS("DrawIndexIndirect")) {
+        static const uint32_t sgpr_off[7] = {0, 0, 0x4c, 0, 0xcc, 0, 0x14c};
+        uint64_t flags = gok(sp + 8, 8) ? *(uint64_t *)(void *)(guest + sp + 8) : 0;  /* 7th arg */
+        if (c && size == 9 && rcx < 7 && r8 < 16 && r9 < 16) {
+            int idx = IS("DrawIndexIndirect");
+            c[0] = hdr(idx ? IT_DRAW_INDEX_INDIRECT : IT_DRAW_INDIRECT, 3, 0, flags & 1);
+            c[1] = (uint32_t)rdx;
+            c[2] = r8 ? ((uint32_t)r8 & 0xffff) + sgpr_off[rcx] : 0;
+            c[3] = r9 ? ((uint32_t)r9 & 0xffff) + sgpr_off[rcx] : 0;
+            c[4] = idx ? 0 : 2;
+            nop(c + 5, 3);
+        } else r = -1;
+    } else if (IS("SetVsShader") || IS("UpdateVsShader")) {
+        uint32_t mod = (uint32_t)rcx;
+        if (!c || size <= 0x1c || !regs || (mod & 0xfcfffc3f) || regs[1]) r = -1;
+        else {
+            uint32_t var = mod == 0 ? regs[2] : (regs[2] & 0xfcfffc3f) | mod;
+            c = SH2(c, 0x48, regs[0], 0);
+            c = SH2(c, 0x4a, var, regs[3]);
+            if (IS("SetVsShader")) {
+                c = CTX1(c, 0x207, regs[6]); c = CTX1(c, 0x1b1, regs[4]); c = CTX1(c, 0x1c3, regs[5]);
+            } else {
+                c = nop_upd(c, 0xc01e0207u, &regs[6], 1); c = nop_upd(c, 0xc01e01b1u, &regs[4], 1);
+                c = nop_upd(c, 0xc01e01c3u, &regs[5], 1);
+            }
+            nop(c, 11);
+        }
+    } else if (IS("SetPsShader350") || IS("UpdatePsShader350")) {
+        int upd = IS("UpdatePsShader350");
+        if (!c || size <= 0x27) r = -1;
+        else if (!rdx) {
+            c = SH2(c, 8, 0, 0);
+            c = upd ? nop_upd(c, 0xc01e0203u, (uint32_t[]){0}, 1) : CTX1(c, 0x203, 0);
+            c = CTX1(c, 0x8f, 0xf);
+            nop(c, 0x1d);
+        } else if (!regs || regs[1]) r = -1;
+        else {
+            c = SH2(c, 8, regs[0], 0);
+            c = SH2(c, 10, regs[2], regs[3]);
+            if (!upd) {
+                c = CTX2(c, 0x1c4, regs[4], regs[5]); c = CTX2(c, 0x1b3, regs[6], regs[7]);
+                c = CTX1(c, 0x1b6, regs[8]); c = CTX1(c, 0x1b8, regs[9]);
+                c = CTX1(c, 0x203, regs[10]); c = CTX1(c, 0x8f, regs[11]);
+            } else {
+                c = nop_upd(c, 0xc01e01c4u, &regs[4], 2); c = nop_upd(c, 0xc01e01b3u, &regs[6], 2);
+                c = nop_upd(c, 0xc01e01b6u, &regs[8], 1); c = nop_upd(c, 0xc01e01b8u, &regs[9], 1);
+                c = nop_upd(c, 0xc01e0203u, &regs[10], 1); c = nop_upd(c, 0xc01e008fu, &regs[11], 1);
+            }
+            nop(c, 11);
+        }
+    } else if (IS("SetCsShaderWithModifier")) {
+        uint32_t mod = (uint32_t)rcx;
+        if (!c || size <= 0x18 || !regs || (mod & 0xfffffc3fu) || regs[1]) r = -1;
+        else {
+            c = SH2(c, 0x20c, regs[0], 0);
+            c = SH2(c, 0x212, mod == 0 ? regs[2] : (regs[2] & 0xfffffc3fu) | mod, regs[3]);
+            c = SH3(c, 0x207, regs[4], regs[5], regs[6]);
+            nop(c, 11);
+        }
+    } else if (IS("DispatchDirect")) {
+        if (c && size == 9 && (int32_t)((uint32_t)rdx | (uint32_t)rcx | (uint32_t)r8) > -1) {
+            c[0] = hdr(IT_DISPATCH_DIRECT, 3, 1, r9 & 1);
+            c[1] = (uint32_t)rdx; c[2] = (uint32_t)rcx; c[3] = (uint32_t)r8; c[4] = ((uint32_t)r9 & 0x18) + 1;
+            nop(c + 5, 3);
+        } else r = -1;
+    } else if (IS("DispatchIndirect")) {
+        if (c && size == 7) {
+            c[0] = hdr(IT_DISPATCH_INDIRECT, 1, 1, rcx & 1);
+            c[1] = (uint32_t)rdx; c[2] = ((uint32_t)rcx & 0x18) + 1;
+            nop(c + 3, 3);
+        } else r = -1;
+    } else if (IS("DrawInitDefaultHardwareState350")) {
+        if (!c || size < HW_INIT_PACKET_SIZE) r = 0;
+        else {
+            static const uint32_t clear_seq[12] = {0xc0012800u, 0x80000000u, 0x80000000u, 0xc0001200u, 0u, 0xc0055800u,
+                                                   0x2ec47fc0u, 0xffffffffu, 0u, 0u, 0u, 10u};
+            uint32_t *e = c + HW_INIT_PACKET_SIZE;
+            for (int i = 0; i < 12; i++) *c++ = clear_seq[i];
+            for (unsigned i = 2; i < sizeof(InitSequence350) / 4; i++) *c++ = InitSequence350[i];
+            nop(c, (uint32_t)(e - c - 1));
+            r = HW_INIT_PACKET_SIZE;
+        }
+    } else if (IS("DrawInitToDefaultContextState400")) {
+        if (!c || size != 0x100) r = 0;
+        else {
+            for (unsigned i = 0; i < sizeof(CtxInitSequence400) / 4; i++) c[i] = CtxInitSequence400[i];
+            r = 0x100;
+        }
+    } else if (IS("DispatchInitDefaultHardwareState")) {
+        if (!c || size < HW_INIT_PACKET_SIZE) r = 0;
+        else {
+            c = CSH1(c, 0x216, 0xffffffffu); c = CSH1(c, 0x217, 0xffffffffu); c = CSH1(c, 0x215, 0x170u);
+            c[0] = hdr(IT_ACQUIRE_MEM, 5, 0, 0);
+            c[1] = 0x28000000u; c[2] = 0; c[3] = 0; c[4] = 0; c[5] = 0; c[6] = 0xa;
+            c += 7;
+            c[0] = hdr(IT_NOP, 0xef - 1, 0, 0); c[1] = 0;
+            r = HW_INIT_PACKET_SIZE;
+        }
+    } else if (IS("SetVgtControl")) {
+        if (!c || size != 3 || rdx >= 0x100 || (r8 | rcx) >= 2) r = -1;
+        else CTX1(c, 0x2aa, (((uint32_t)rcx & 1) << 16) | ((uint32_t)rdx & 0xffff));
+    } else if (IS("ResetVgtControl")) {
+        if (!c || size != 3) r = -1; else CTX1(c, 0x2aa, 0xff);
+    } else if (IS("InsertWaitFlipDone")) {
+        /* sceVideoOut buffer labels are not modelled yet: wait on a label that is always 0 */
+        static uint64_t zero_label_guest;
+        if (size != 7 || !c) r = -1;
+        else {
+            c[0] = hdr(IT_WAIT_REG_MEM, 5, 0, 0); c[1] = 0x13;
+            c[2] = (uint32_t)zero_label_guest; c[3] = (uint32_t)(zero_label_guest >> 32);
+            c[4] = 0; c[5] = 0xffffffffu; c[6] = 10;
+        }
+    } else if (IS("InsertPushMarker")) {
+        r = marker(c, size, rdx, MARKER_PUSH);
+    } else if (IS("InsertSetMarker")) {
+        r = marker(c, size, rdx, MARKER_SET);
+    } else if (IS("InsertPopMarker")) {
+        if (c && size == 6) { c[0] = hdr(IT_NOP, 4, 0, 0); c[1] = MARKER_POP; c[2] = c[3] = c[4] = c[5] = 0; }
+        else r = -1;
+    } else if (IS("SubmitCommandBuffers") || IS("SubmitCommandBuffersForWorkload")) {
+        int wl = IS("SubmitCommandBuffersForWorkload");   /* (workload, count, dcb, dcbsz, ccb, ccbsz) */
+        if (wl) submit((uint32_t)rsi, rdx, rcx, r8, r9);
+        else submit((uint32_t)rdi, rsi, rdx, rcx, r8);
+    } else if (IS("SubmitAndFlipCommandBuffers") || IS("SubmitAndFlipCommandBuffersForWorkload")) {
+        int wl = IS("SubmitAndFlipCommandBuffersForWorkload");
+        if (wl) submit((uint32_t)rsi, rdx, rcx, r8, r9);
+        else submit((uint32_t)rdi, rsi, rdx, rcx, r8);
+        me1_gnm_flips++;
+    } else if (IS("SubmitDone") || IS("AreSubmitsAllowed")) {
+        r = IS("AreSubmitsAllowed") ? 1 : 0;
+    } else if (IS("GetGpuCoreClockFrequency")) {
+        r = 800000000;
+    } else {
+        return 0;   /* not handled here: falls back to the generic path */
+    }
+#undef IS
+    *ret = (uint64_t)r;
+    return 1;
+}

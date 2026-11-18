@@ -1,0 +1,45 @@
+# me1-sw2 CI
+#
+# Two jobs today:
+#   analyse  - runs the Python PS4 tools against a synthetic fixture so the parsers
+#              cannot regress (no game data in the repo, ever).
+#   nro      - cross-builds the NRO with devkitPro + ounce-devkit. Kept as a stub until
+#              app/ has real sources; enabled by uncommenting the build step.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Syntax check
+        run: |
+          python -m py_compile tools/ps4elf.py tools/extract_self.py
+      - name: Fixture test (synthetic SELF)
+        run: python tests/test_ps4elf.py
+
+  nro:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkita64:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ounce-devkit
+        run: |
+          git clone --depth 1 https://github.com/ouncebrew/ounce-devkit /opt/ounce-devkit
+          cd /opt/ounce-devkit && sh install.sh
+      - name: Build NRO
+        run: |
+          # enabled once app/ has sources
+          # source $DEVKITPRO/switch2vars.sh
+          # aarch64-none-elf-cmake -S app -B build -DCMAKE_BUILD_TYPE=Release
+          # cmake --build build
+          echo "app/ not implemented yet"
