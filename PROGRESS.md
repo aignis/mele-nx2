@@ -551,3 +551,11 @@ debe mostrar `ARENA_OK` y `THREAD_OK`; `ARENA_FAIL` identifica SD/JIT y
   `LIFT_BLOCK_ISOLATED` y `LIFT_BLOCK_NOT_EXECUTED`. La HLE real (`libc_shims.c`,
   `threads.c`, `pd3_entry.c`, `ooz_glue.cpp`) queda pendiente antes de ejecutar
   bloques.
+
+### Primer arranque en consola (2026-11-19, bloqueado por conectividad)
+
+- El re-gate de `dist/runtime-lift.nro` paso: NRO de 117407800 bytes y
+  `scripts/check_nro.py` con `RESULT: PASS`.
+- La sonda TCP al endpoint FTP/nxlink `192.168.1.36:1337` no llego a la
+  consola: Python `socket.connect_ex` devolvio `TCP_RC=113` (No route to
+  host). Se detuvo el procedimiento sin copiar ni lanzar el NRO.
