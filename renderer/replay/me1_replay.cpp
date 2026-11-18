@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -168,19 +169,39 @@ VramRegion load_vram_region(const char* path, uint64_t base_addr, size_t size) {
     return region;
 }
 
-const uint8_t* decode_gcn_image(const uint32_t* t_sharp, const uint8_t* vram,
-                                uint32_t width, uint32_t height, uint32_t x, uint32_t y) {
-    (void)t_sharp;
-    if (!vram || x >= width || y >= height) return nullptr;
+const uint8_t* decode_gcn_image(const uint32_t* t_sharp, const VramRegion& vram,
+                                uint32_t x, uint32_t y) {
+    gcn_image_desc image{};
+    gcn_decode_image(t_sharp, &image);
+    if (!image.valid || x >= image.width || y >= image.height || image.pitch < image.width)
+        throw std::runtime_error("invalid GCN image or coordinates");
+    const uint32_t tile = image.tiling_index;
+    uint64_t offset = 0;
+    if (tile == 8 || tile == 31) {
+        offset = (static_cast<uint64_t>(y) * image.pitch + x) * 4;
+    } else if (tile == 5 || tile == 9 || tile == 13) {
+        if (image.pitch % 8) throw std::runtime_error("unaligned micro-tile pitch");
+        const uint32_t x0 = x & 1, x1 = (x >> 1) & 1, x2 = (x >> 2) & 1;
+        const uint32_t y0 = y & 1, y1 = (y >> 1) & 1, y2 = (y >> 2) & 1;
+        // shadPS4 tiling.comp: display and thin/depth use different swizzles.
+        const uint32_t pixel = tile == 9
+            ? x0 | (x1 << 1) | (y0 << 2) | (x2 << 3) | (y1 << 4) | (y2 << 5)
+            : x0 | (y0 << 1) | (x1 << 2) | (y1 << 3) | (x2 << 4) | (y2 << 5);
+        offset = ((static_cast<uint64_t>(y / 8) * (image.pitch / 8) + x / 8) * 64 + pixel) * 4;
+    } else {
+        throw std::runtime_error("unsupported GCN tile mode " + std::to_string(tile));
+    }
+    return vram.at(image.base_address + offset, 4);
+}
 
-    // TODO(Investigador): decode the T# fields (base, pitch, data format and
-    // tile mode) and replace this linear address with the AMD GCN de-tiling
-    // formula. The VRAM dump is currently treated as a tightly packed RGBA8
-    // surface solely to provide a safe reader while that specification lands.
-    constexpr uint32_t kBytesPerPixel = 4;
-    const size_t stride = static_cast<size_t>(width) * kBytesPerPixel;
-    return vram + static_cast<size_t>(y) * stride +
-           static_cast<size_t>(x) * kBytesPerPixel;
+float decode_ufloat(uint32_t value, unsigned mantissa_bits) {
+    const uint32_t mantissa = value & ((1u << mantissa_bits) - 1);
+    const uint32_t exponent = value >> mantissa_bits;
+    if (exponent == 31) return mantissa ? std::numeric_limits<float>::quiet_NaN()
+                                      : std::numeric_limits<float>::infinity();
+    if (exponent == 0) return std::ldexp(static_cast<float>(mantissa), -14 - static_cast<int>(mantissa_bits));
+    return std::ldexp(1.0f + static_cast<float>(mantissa) / (1u << mantissa_bits),
+                      static_cast<int>(exponent) - 15);
 }
 
 #if defined(_WIN32)
@@ -637,6 +658,28 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
                       << " pitch=" << decoded.pitch
                       << " format=" << static_cast<unsigned>(decoded.data_format)
                       << " type=" << decoded.type << " valid=" << decoded.valid << "\n";
+            if (fetched && label == "PS[1]" && i == 0 && decoded.base_address == 0xb520000) {
+                const char* dump = "out/gnm/frame20-target/guest_0xb520000_0x7ef000.bin";
+                std::ifstream exists(dump, std::ios::binary);
+                if (exists) {
+                    const auto vram = load_vram_region(dump, decoded.base_address, 0x7ef000);
+                    std::cout << "    T# base=0x" << std::hex << decoded.base_address << std::dec
+                              << " tile=" << static_cast<unsigned>(decoded.tiling_index)
+                              << " pitch=" << decoded.pitch << "\n";
+                    try {
+                    for (uint32_t x = 0; x < 16; ++x) {
+                        uint32_t packed = 0;
+                        std::memcpy(&packed, decode_gcn_image(sharp, vram, x, 0), sizeof(packed));
+                        std::cout << "decoded px[" << x << "] = ("
+                                  << decode_ufloat(packed & 0x7ff, 6) << ", "
+                                  << decode_ufloat((packed >> 11) & 0x7ff, 6) << ", "
+                                  << decode_ufloat((packed >> 22) & 0x3ff, 5) << ")\n";
+                    }
+                    } catch (const std::exception& e) {
+                        std::cerr << "    VRAM decode unavailable: " << e.what() << "\n";
+                    }
+                }
+            }
         }
         result.buffers.resize(shader_info.num_buffers);
         for (uint32_t i = 0; i < shader_info.num_buffers; ++i) {
