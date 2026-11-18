@@ -158,10 +158,10 @@ static void process(uint64_t addr, uint64_t dwords, int depth) {
  *   "ME1FRAME" u32 version=1 u32 nsub u32 nrange u32 0
  *   nsub x {u64 dcb, u64 dcb_bytes, u64 ccb, u64 ccb_bytes}
  *   nrange x {u64 addr, u64 bytes, bytes of data} */
-/* Capture an early stable frame.  The first submits contain initialization;
- * by submit 20 the game has already produced the normal 1080p composition
- * path, while avoiding a long QEMU run just to obtain the replay fixture. */
-#define FULLCAP_AT 20
+/* Capture a frame well inside the continuous render loop.  Submit 20 still carries
+ * initialization; 150 is reached by the running game and contains the steady-state
+ * UI/material composition with its own shader and color-target state. */
+#define FULLCAP_AT 150
 uint64_t me1_heap_top(void), me1_direct_top(void);
 static void full_capture(uint32_t count, const uint64_t *sub) {
     const char *path = "out/gnm/frame.me1cap";
