@@ -15,6 +15,7 @@
 #include <iostream>
 #include <limits>
 #include <map>
+#include <memory>
 #include <set>
 #include <sstream>
 #include <stdexcept>
@@ -299,7 +300,7 @@ void show_frame_window(const uint8_t* rgba, uint32_t width, uint32_t height) {
     if (IsWindow(frame_window.hwnd)) DestroyWindow(frame_window.hwnd);
 }
 
-void show_live_window(const char* path, uint32_t width, uint32_t height) {
+void show_live_window_old(const char* path, uint32_t width, uint32_t height) {
     const size_t frame_bytes = static_cast<size_t>(width) * height * 4;
     const ReplayWin32Window frame_window = create_replay_window(width, height);
     std::vector<uint8_t> rgba(frame_bytes, 0);
@@ -794,7 +795,8 @@ TranslatedShader load_spirv_module(const std::string& path, const std::string& l
 }
 
 void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
-                         const std::string& output_path, bool show_window) {
+                         const std::string& output_path, bool show_window,
+                         std::vector<uint8_t>* live_pixels = nullptr) {
     if (draws.empty()) throw std::runtime_error("no translated draw pipelines");
     constexpr uint32_t width = 1920;
     constexpr uint32_t height = 1080;
@@ -1231,6 +1233,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         if (!ppm) throw std::runtime_error("cannot open framebuffer output: " + output_path);
         ppm << "P6\n" << width << " " << height << "\n255\n";
         const auto* rgba = static_cast<const uint8_t*>(pixels);
+        if (live_pixels) live_pixels->assign(rgba, rgba + static_cast<size_t>(width) * height * 4);
         for (size_t i = 0; i < static_cast<size_t>(width) * height; ++i)
             ppm.write(reinterpret_cast<const char*>(rgba + i * 4), 3);
         if (show_window) show_frame_window(rgba, width, height);
@@ -1293,6 +1296,78 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     if (instance) vkDestroyInstance(instance, nullptr);
 }
 
+void replay_live_pm4(const Capture& cap, const std::vector<uint32_t>& words,
+                     ReplayState& state, std::vector<uint8_t>& pixels) {
+    Stats stats;
+    state.draws.clear();
+    process_dcb(words, stats, state);
+    if (state.draws.empty()) throw std::runtime_error("live PM4 has no recognized draws");
+    std::vector<TranslatedShader> vs, ps;
+    vs.reserve(state.draws.size());
+    ps.reserve(state.draws.size());
+    std::vector<DrawPipeline> pipelines;
+    pipelines.reserve(state.draws.size());
+    TranslatedShader host_vs = load_spirv_module("out/me1-replay/me1_quad.vert.spv", "host VS fallback");
+    for (size_t i = 0; i < state.draws.size(); ++i) {
+        const auto& draw = state.draws[i];
+        vs.push_back(translate_stage(cap, draw, GCN_HW_VS, GCN_SW_VERTEX, "live VS",
+                                    "out/gnm/frame20-shaders/me1_live_vs.spv"));
+        ps.push_back(translate_stage(cap, draw, GCN_HW_PS, GCN_SW_FRAGMENT, "live PS",
+                                    "out/gnm/frame20-shaders/me1_live_ps.spv"));
+        pipelines.push_back({&cap, i == 1 ? &host_vs : &vs.back(), &ps.back(),
+                             draw.vertex_count, draw.opcode});
+    }
+    render_vulkan_frame(pipelines, "out/frame20.ppm", false, &pixels);
+    std::cout << "live PM4 processed: " << stats.packets << " packets\n" << std::flush;
+}
+
+#if defined(_WIN32)
+void show_live_pm4_window() {
+    constexpr uint32_t width = 1920, height = 1080;
+    const ReplayWin32Window window = create_replay_window(width, height);
+    std::vector<uint8_t> rgba(static_cast<size_t>(width) * height * 4, 0), bgra(rgba.size(), 0);
+    int sequence = -1;
+    ReplayState state;
+    state.regs[0xa202] = 0x10;
+    std::unique_ptr<Capture> cap;
+    while (pump_replay_window(window.hwnd)) {
+        std::ifstream seq("C:/Temp/me1_seq", std::ios::binary);
+        unsigned char next = 0;
+        if (seq.read(reinterpret_cast<char*>(&next), 1) && next != sequence) {
+            std::ifstream pm4("C:/Temp/me1_frame.pm4", std::ios::binary | std::ios::ate);
+            if (pm4) {
+                const auto length = pm4.tellg();
+                pm4.seekg(0);
+                uint32_t size = 0;
+                if (pm4.read(reinterpret_cast<char*>(&size), 4) && size && !(size & 3) &&
+                    size <= 64u * 1024u * 1024u && length == static_cast<std::streamoff>(size) + 4) {
+                    std::vector<uint32_t> words(size / 4);
+                    if (pm4.read(reinterpret_cast<char*>(words.data()), size)) {
+                        std::ifstream verify("C:/Temp/me1_seq", std::ios::binary);
+                        unsigned char current = 0;
+                        if (verify.read(reinterpret_cast<char*>(&current), 1) && current == next) {
+                            sequence = next;
+                            try {
+                                if (!cap) cap.reset(new Capture("out/gnm/frame.me1cap"));
+                                replay_live_pm4(*cap, words, state, rgba);
+                                rgba_to_bgra(rgba.data(), bgra);
+                            } catch (const std::exception& e) {
+                                std::cerr << "live PM4: " << e.what() << "\n";
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        paint_replay_window(window.hwnd, window.bitmap_info, bgra, width, height);
+        Sleep(16);
+    }
+    if (IsWindow(window.hwnd)) DestroyWindow(window.hwnd);
+}
+#else
+void show_live_pm4_window() { throw std::runtime_error("live mode requires Win32"); }
+#endif
+
 } // namespace
 
 int main(int argc, char** argv) {
@@ -1313,7 +1388,7 @@ int main(int argc, char** argv) {
     }
     try {
         if (live) {
-            show_live_window("out/gnm/me1_fb.raw", 1920, 1080);
+            show_live_pm4_window();
             return 0;
         }
         const Capture cap(capture_path);

@@ -2,6 +2,11 @@
 
 ## Objetivo
 
+### Replay PM4 en vivo (Ejecutor 1)
+- `--live` consulta `C:/Temp/me1_seq` y carga `C:/Temp/me1_frame.pm4` (longitud LE y PM4), mantiene el estado de registros y reproduce los draws mediante el pipeline Vulkan existente en la ventana Win32.
+- La memoria de shaders y recursos procede de `out/gnm/frame.me1cap`: es una captura estática, por lo que frames posteriores pueden contener direcciones o recursos no disponibles o desactualizados. Los errores se registran y la ventana sigue abierta.
+- Comprobación: build host código 0; sin QEMU ventana viva; con `submit_002_0_dcb.pm4` simulado en el canal, 432 paquetes procesados, framebuffer Vulkan generado y proceso vivo. Ficheros temporales de prueba retirados.
+
 ### Live feed QEMU â†’ Win32 (Ejecutor 1, 2026-11-18)
 - `runtime/bare/gnm/gnm_driver.c` exporta en cada `SubmitFlip` el buffer activo mediante el semihost existente, sin syscalls nuevas.
 - El formato de `out/gnm/me1_fb.raw` es fijo: un byte de secuencia seguido de `1920*1080*4` bytes RGBA. El lector solo acepta el fichero completo, evitando mostrar una escritura parcial.
