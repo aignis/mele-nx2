@@ -212,6 +212,11 @@ def run_demo(args) -> int:
             return 1
         host = "127.0.0.1"
         mailbox = elf_symbol(elf, "guest") + PAD_MAILBOX_OFF
+        if not _wait_for(log, "buttons=0x0000000000000000", 5, proc):
+            print("neutral: scePadRead did not return 0; log:\n"
+                  + log.read_text(errors="replace"))
+            return 1
+        print("neutral: PASS (buttons=0x00000000)")
         cases = [(0x4010, "cross+up"), (0x2040, "circle+down"), (0, "release")]
         for mask, label in cases:
             gdb_write(host, port, mailbox, struct.pack("<I", mask))

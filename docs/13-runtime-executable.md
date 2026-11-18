@@ -738,15 +738,23 @@ python tools/send_pad_input.py --mask 0                  # soltar
 ```
 
 La comprobación automática compila `tests/arm64/pad_inject.c` junto con
-`runtime/bare/libc_shims.c`, lo ejecuta en QEMU con gdbstub, inyecta Cruz+Arriba,
-Círculo+Abajo y la liberación, y verifica la respuesta de `scePadRead`:
+`runtime/bare/libc_shims.c`, lo ejecuta en QEMU con gdbstub y verifica los cuatro
+estados (neutral → Cruz+Arriba → Círculo+Abajo → liberación) con `scePadRead`:
 
 ```
 python tools/send_pad_input.py --demo
+neutral: PASS (buttons=0x00000000)
 cross+up: PASS (buttons=0x00004010)
 circle+down: PASS (buttons=0x00002040)
 release: PASS (buttons=0x00000000)
-pad injection demo: PASS (mailbox 0x4c034000)
+pad injection demo: PASS (mailbox 0x4c03d000)
+```
+
+El contrato host determinista, que usa directamente `me1_pad_set_buttons()` y
+`scePadRead` sin QEMU, se ejecuta con:
+
+```
+python tests/test_pad_input.py     # exit 0 y "pad-contract: PASS"
 ```
 
 Máscaras: Cruz `0x4000`, Círculo `0x2000`, Cuadrado `0x8000`, Triángulo `0x1000`,
