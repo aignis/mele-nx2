@@ -32,7 +32,7 @@ export LIBS := $(LIBS)
 export INCLUDE := $(foreach dir,$(LIBDIRS),-I$(dir)/include) -I$(CURDIR)/$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare
 export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
 export NROFLAGS += --nacp=$(CURDIR)/$(TARGET).nacp
-.PHONY: all $(BUILD) dist clean corpus-rsp shims
+.PHONY: all $(BUILD) dist corpus-rsp shims
 all: shims corpus-rsp $(BUILD) dist
 shims:
 	@python3 $(ROOT)/tools/gen_shims.py $(ROOT)/out/lift $(ROOT)/out/lift-gen
@@ -45,8 +45,6 @@ $(BUILD): $(CORPUS_RSP)
 dist: $(BUILD)
 	@mkdir -p $(ROOT)/dist
 	@cp $(TARGET).nro $(ROOT)/dist/runtime-lift.nro
-clean:
-	@rm -rf $(BUILD) $(TARGET).nro $(TARGET).elf $(TARGET).nacp $(TARGET).map $(CORPUS_RSP) $(ROOT)/dist/runtime-lift.nro
 else
 TOPDIR := $(abspath $(CURDIR)/..)
 ROOT := $(abspath $(TOPDIR)/../..)
