@@ -1322,7 +1322,7 @@ void replay_live_pm4(const Capture& cap, const std::vector<uint32_t>& words,
 }
 
 #if defined(_WIN32)
-void show_live_pm4_window() {
+void show_live_pm4_window(const char* capture_path) {
     constexpr uint32_t width = 1920, height = 1080;
     const ReplayWin32Window window = create_replay_window(width, height);
     std::vector<uint8_t> rgba(static_cast<size_t>(width) * height * 4, 0), bgra(rgba.size(), 0);
@@ -1348,7 +1348,7 @@ void show_live_pm4_window() {
                         if (verify.read(reinterpret_cast<char*>(&current), 1) && current == next) {
                             sequence = next;
                             try {
-                                if (!cap) cap.reset(new Capture("out/gnm/frame.me1cap"));
+                                if (!cap) cap.reset(new Capture(capture_path));
                                 replay_live_pm4(*cap, words, state, rgba);
                                 rgba_to_bgra(rgba.data(), bgra);
                             } catch (const std::exception& e) {
@@ -1365,7 +1365,7 @@ void show_live_pm4_window() {
     if (IsWindow(window.hwnd)) DestroyWindow(window.hwnd);
 }
 #else
-void show_live_pm4_window() { throw std::runtime_error("live mode requires Win32"); }
+void show_live_pm4_window(const char*) { throw std::runtime_error("live mode requires Win32"); }
 #endif
 
 } // namespace
@@ -1374,8 +1374,9 @@ int main(int argc, char** argv) {
     bool headless = false;
     bool live = false;
     const char* capture_path = nullptr;
-    if (argc == 2 && std::string(argv[1]) == "--live") {
+    if ((argc == 2 || argc == 3) && std::string(argv[1]) == "--live") {
         live = true;
+        capture_path = argc == 3 ? argv[2] : "out/gnm/frame.me1cap";
     } else if (argc == 2) {
         capture_path = argv[1];
     } else if (argc == 3 && std::string(argv[1]) == "--headless") {
@@ -1383,12 +1384,12 @@ int main(int argc, char** argv) {
         capture_path = argv[2];
     } else {
         std::cerr << "usage: me1_replay [--headless] <out/gnm/frame.me1cap>\n"
-                  << "       me1_replay --live\n";
+                  << "       me1_replay --live [out/gnm/frame.me1cap]\n";
         return 2;
     }
     try {
         if (live) {
-            show_live_pm4_window();
+            show_live_pm4_window(capture_path);
             return 0;
         }
         const Capture cap(capture_path);

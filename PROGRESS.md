@@ -2,6 +2,9 @@
 
 ## Objetivo
 
+### Smoke test live simplificado (Ejecutor 1)
+- `scripts/test-live-feed.ps1 -Simulated` comprueba que el proceso vive 5 segundos y lo termina al finalizar, sin depender de `MainWindowHandle`. Build y prueba terminan con código 0; no verifica recepción PM4 ni presentación visual.
+
 ### Prueba de ventana live (Ejecutor 1)
 - `scripts/test-live-feed.ps1` espera hasta 30 s a `MainWindowHandle`, solicita cierre limpio y utiliza terminación forzada solo para limpiar si no responde.
 - En el entorno de Relevo la ventana no obtuvo `MainWindowHandle` en 30 s; el smoke simulado no supera todavía la prueba y no se ha validado el cierre limpio.
