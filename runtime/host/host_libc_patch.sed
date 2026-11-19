@@ -11,3 +11,6 @@ s/if (str_eq(name, "sceKernelGetProcessTimeCounter")) uint64_t _me1_t = cnt_valu
 s/if (str_eq(name, "sceKernelReadTsc")) uint64_t _me1_t = cnt_value(); me1_time_yield(_me1_t); return _me1_t;/if (str_eq(name, "sceKernelReadTsc")) { uint64_t _me1_t = cnt_value(); me1_time_yield(_me1_t); return _me1_t; }/
 /GetProcessTimeCounter.*return cnt_value();/c\    if (str_eq(name, "sceKernelGetProcessTimeCounter")) { uint64_t _me1_t = cnt_value(); me1_time_yield(_me1_t); return _me1_t; }
 s/uint64_t c = cnt_value(), f = cnt_freq();/uint64_t c = cnt_value(); me1_time_yield(c); uint64_t f = cnt_freq();/
+# Host POSIX can open a directory read-only; PS4 FIOS FHOpenSync rejects it.
+/static int fios_open_path(const char \*p) {/a\    if (fios_is_dir(p)) return -1;
+/static int64_t fios_size_of(const char \*p) {/a\    if (fl_is_dir(p)) return -1;
