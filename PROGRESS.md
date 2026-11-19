@@ -778,6 +778,12 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - Corrida única `runtime/host/build/qemu-flag-120s.log`: `ME1_ENTRY=0x80`, muestreo de 1 s, 124 lecturas host durante ~120 s. La bandera cambió una vez de `0xffffffff` a `0x00000000` y permaneció en cero; valor final `0x00000000`.
 - En la parada, el hilo principal está `RUNNABLE` en su función `0x80`; los 15 workers vivos son slots 0--14 `RUNNABLE` y slot 15 `RUNNING` en `_fn_0x16446c0`. El slot 15 tenía como último HLE `sceKernelGetProcessTimeCounter`; los demás no estaban dentro de un HLE en el instante del volcado.
 - Las trazas de espera muestran al principal repitiendo `sceKernelUsleep(1)` desde `_fn_0x256b0`/retorno `0x256ea`; no aparece `HOST_HLE_UNIMPL`. El run no demuestra un setter bloqueado: dinámicamente no se observa ningún hilo detenido en HLE ausente ni una escritura posterior de la bandera.
+
+### Cesión en sondeos de tiempo (20-nov-2026)
+- Añadí en host y `lift_threads.c` `me1_time_yield`: los HLE de contador/tiempo llaman a una cesión cada 64 lecturas (o tras lecturas idénticas), y las creaciones/inicios registran `slot`, `run` y `entry`.
+- Corrida única `runtime/host/build/qemu-time-yield-120s.log`: no existe una creación con entry `_fn_0x25630`; sí corren los entries observados hasta `_fn_0x16446c0` (cada uno `run=1`).
+- El cambio deja correr el sondeo: aparecen ocho `HOST_TIME_YIELD` y el banco alcanza `GlobalShaderCache-Orbis.bin` (apertura/lectura). La bandera solo registra `0xffffffff -> 0x00000000`; nunca se observa `1` ni la salida completa del rendezvous.
+- La corrida termina con `SIGSEGV` en guest (`host_pc=0x2411390`, `guest_sp=0x2fab4a8`) después de avanzar a nuevos workers; no es un HLE ausente (`HOST_HLE_UNIMPL` no aparece). Queda pendiente aislar ese fallo antes de afirmar la secuencia `0->1->2->0`.
 # Verificación QEMU posterior al sondeo (20-nov-2026)
 - Corrida válida única `runtime/host/build/qemu-next-300s.log`: `ME1_ENTRY=0x80`, `ME1_SAMPLE_MS=1000`, 300 s nominales, 309 muestras y 64 trazas de espera; no se regeneró el corpus.
 - Tras finalizar `_fn_0x1644320`, el hilo principal queda en `_fn_0x256b0`, bucle en `0x256e0`, llamando `sceKernelUsleep(1)` desde retorno guest `0x256ea` y esperando que la bandera global guest `0x26012b8` deje de ser cero. No alcanza `GlobalShaderCache-Orbis.bin`, submit ni flip.

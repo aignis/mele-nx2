@@ -5,3 +5,9 @@ s/for (uint64_t i = 0; gok(fmt + i \* (uint64_t)isz, (uint64_t)isz); i++) {/for 
 /if (out && gok(out, 8)) \*\(uint64_t \*\)\(void \*\)\(guest + out\) = \(uint64_t\)\(idx + 1\);/a\        me1_switch_to(idx);/
 # Host-only cooperative equivalent of bare timer preemption for a zero-duration sleep.
 s/me1_sleep_ns(rdi \* 1000u);/if (!rdi) me1_yield(); else me1_sleep_ns(rdi * 1000u);/
+# Host-only clock polling yield; place the declaration after the source BOM.
+2i\extern void me1_time_yield(uint64_t);
+s/if (str_eq(name, "sceKernelGetProcessTimeCounter")) uint64_t _me1_t = cnt_value(); me1_time_yield(_me1_t); return _me1_t;/if (str_eq(name, "sceKernelGetProcessTimeCounter")) { uint64_t _me1_t = cnt_value(); me1_time_yield(_me1_t); return _me1_t; }/
+s/if (str_eq(name, "sceKernelReadTsc")) uint64_t _me1_t = cnt_value(); me1_time_yield(_me1_t); return _me1_t;/if (str_eq(name, "sceKernelReadTsc")) { uint64_t _me1_t = cnt_value(); me1_time_yield(_me1_t); return _me1_t; }/
+/GetProcessTimeCounter.*return cnt_value();/c\    if (str_eq(name, "sceKernelGetProcessTimeCounter")) { uint64_t _me1_t = cnt_value(); me1_time_yield(_me1_t); return _me1_t; }
+s/uint64_t c = cnt_value(), f = cnt_freq();/uint64_t c = cnt_value(); me1_time_yield(c); uint64_t f = cnt_freq();/

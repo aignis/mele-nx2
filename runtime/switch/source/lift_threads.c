@@ -23,6 +23,7 @@ typedef struct { uint64_t gpr[12], sp, nzcv, vec[64]; } ThreadCtx;
 typedef struct {
     ThreadCtx ctx;
     uint64_t guest_fn, guest_arg, guest_sp, tls_off, result;
+    unsigned run_count;
     int state, detached;
     char host_stack[HOST_STACK_SIZE] __attribute__((aligned(16)));
 } Thread;
@@ -38,6 +39,8 @@ static uint64_t g_tls_base;
 static int g_started, g_current_idx = -1, g_main_state = TH_RUNNING;
 unsigned lift_thread_switches;
 static unsigned g_thread_events;
+static uint64_t g_last_time_value;
+static unsigned g_time_calls, g_time_same, g_time_yields;
 
 static void thread_event(const char *kind, int slot, int aux) {
     if (g_thread_events < 4096u)
@@ -52,8 +55,9 @@ static ThreadCtx *slot_ctx(int idx) { return idx < 0 ? &g_main_ctx : &g_threads[
 
 static void thread_start(void) {
     Thread *t = &g_threads[g_current_idx];
-    printf("LIFT_THREAD start slot=%d fn=0x%llx arg=0x%llx\n", g_current_idx, (unsigned long long)t->guest_fn,
-           (unsigned long long)t->guest_arg);
+    t->run_count++;
+    printf("LIFT_THREAD start slot=%d run=%u fn=0x%llx arg=0x%llx\n", g_current_idx, t->run_count,
+           (unsigned long long)t->guest_fn, (unsigned long long)t->guest_arg);
     t->state = TH_RUNNING;
     uint64_t host_fn = (uint64_t)(uintptr_t)recomp_lookup_guest(t->guest_fn);
     if (host_fn) t->result = call_guest_thread(host_fn, (uint64_t)(uintptr_t)guest, t->guest_sp, t->tls_off, t->guest_arg);
@@ -109,6 +113,7 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
         *(uint64_t *)(void *)(guest + tls + 0x70) = tls;
         memset(&t->ctx, 0, sizeof t->ctx);
         t->guest_fn = fn; t->guest_arg = arg; t->guest_sp = gsp; t->tls_off = tls; t->result = 0; t->detached = 0;
+        t->run_count = 0;
         t->ctx.gpr[11] = (uint64_t)(uintptr_t)thread_start;
         t->ctx.sp = (uint64_t)(uintptr_t)(t->host_stack + HOST_STACK_SIZE - 16);
         t->ctx.gpr[8] = tls;
@@ -137,6 +142,21 @@ int me1_thread_detach(int idx) {
 }
 int me1_current_slot(void) { return g_current_idx; }
 int me1_thread_count(void) { int n = 0; for (int i = 0; i < THREAD_MAX; i++) n += g_threads[i].state != TH_FREE; return n; }
+
+/* Host and NRO cooperative equivalent of the bare timer preemption around
+ * tight time-poll loops.  Yield periodically even when CNTVCT advances, and
+ * immediately after a few unchanged reads. */
+void me1_time_yield(uint64_t value) {
+    if (value == g_last_time_value) g_time_same++; else g_time_same = 0;
+    g_last_time_value = value;
+    g_time_calls++;
+    if ((g_time_calls & 63u) == 0 || g_time_same >= 4u) {
+        if (g_time_yields < 16u)
+            printf("HOST_TIME_YIELD n=%u slot=%d value=0x%llx same=%u\n", ++g_time_yields,
+                   me1_current_slot(), (unsigned long long)value, g_time_same);
+        me1_yield();
+    }
+}
 
 /* TLS keys */
 #define KEY_MAX 64
