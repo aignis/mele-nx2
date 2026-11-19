@@ -18,6 +18,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <errno.h>
 #include <sys/iosupport.h>
 
 extern int me1_current_slot(void);
@@ -64,10 +65,40 @@ static ssize_t tee_write(struct _reent *r, void *fd, const char *p, size_t n) {
     return (o && o->write_r) ? o->write_r(r, fd, p, n) : (ssize_t)n;
 }
 
-/* SD first (works without a PC), then nxlink (best effort). */
+/* Append one tag to sdmc:/runtime-lift.partial, open+close per mark (same technique as the probe's
+ * probe_mark, which works in userAppInit: libounce already has sdmc: mounted before main), and
+ * mirror it to svcOutputDebugString.  Returns 1 if the SD write worked. */
+int lift_early_mark(const char *tag) {
+    svcOutputDebugString(tag, strlen(tag));
+    FILE *f = fopen("sdmc:/runtime-lift.partial", "a");
+    if (!f) return 0;
+    int ok = fprintf(f, "%s\n", tag) >= 0;
+    if (fflush(f) != 0) ok = 0;
+    if (fclose(f) != 0) ok = 0;
+    return ok;
+}
+
+/* SD first (works without a PC).  sdmc: is normally mounted by libounce before main, so a failing
+ * fsdevMountSdmc must NOT be treated as fatal: open first, mount only if the open fails, and fall
+ * back to /switch/ in case the root is the problem.  Failures are reported with errno / Result. */
 void lift_log_open_sd(const char *path) {
+    char m[96];
     int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
-    if (fd >= 0) { ring_lock(); g_sd_fd = fd; ring_unlock(); lift_log_flush(); }
+    if (fd < 0) {
+        int e = errno;
+        Result rc = fsdevMountSdmc();
+        snprintf(m, sizeof m, "LIFT_SD_OPEN_FAIL errno=%d mount_rc=0x%x", e, (unsigned)rc);
+        lift_early_mark(m);
+        fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    }
+    if (fd < 0) {
+        int e = errno;
+        snprintf(m, sizeof m, "LIFT_SD_OPEN_FAIL2 errno=%d, trying sdmc:/switch/", e);
+        lift_early_mark(m);
+        fd = open("sdmc:/switch/runtime-lift.log", O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    }
+    if (fd >= 0) { ring_lock(); g_sd_fd = fd; ring_unlock(); lift_log_flush(); lift_early_mark("LIFT_SD_LOG_OPEN"); }
+    else lift_early_mark("LIFT_SD_LOG_FAIL (only .partial + debug string)");
 }
 
 int lift_log_attach_nxlink(void) {
@@ -81,7 +112,7 @@ int lift_log_attach_nxlink(void) {
 }
 
 /* Marks emitted before the SD/nxlink sinks exist (userAppInit, first line of main). */
-void lift_log_early(const char *s) { ring_append(s, strlen(s)); ring_append("\n", 1); lift_log_flush(); }
+void lift_log_early(const char *s) { ring_append(s, strlen(s)); ring_append("\n", 1); lift_log_flush(); if (g_sd_fd < 0) lift_early_mark(s); }
 
 void lift_log_line(const char *s) { printf("%s\n", s); fflush(stdout); }
 

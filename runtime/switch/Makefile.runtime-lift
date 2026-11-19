@@ -7,17 +7,21 @@ endif
 TOPDIR ?= $(CURDIR)
 # MIN=1: bisect NRO (runtime-lift-min), same link, main only logs LIFT_MAIN.
 # MIN=2: same, but without lift_guest_arena.o (stock __libnx_initheap).
+# MIN=3: like 2, main logs on SD root, /switch/, nxlink and svcOutputDebugString (runtime_lift_min3.c).
 MIN ?= 0
 TARGET := runtime-lift
 BUILD := build-runtime-lift
 MAIN_O := runtime_lift.o
 DROP_O :=
 ifneq ($(MIN),0)
-TARGET := runtime-lift-min$(if $(filter 2,$(MIN)),2,)
+TARGET := runtime-lift-min$(if $(filter-out 1,$(MIN)),$(MIN),)
 BUILD := build-$(TARGET)
 MAIN_O := runtime_lift_min.o
 endif
-ifeq ($(MIN),2)
+ifeq ($(MIN),3)
+MAIN_O := runtime_lift_min3.o
+endif
+ifneq ($(filter 2 3,$(MIN)),)
 DROP_O := lift_guest_arena.o
 endif
 APP_TITLE := me1-sw2 full lifted corpus

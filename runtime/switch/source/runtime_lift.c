@@ -49,9 +49,7 @@ static void runtime_thread(void *arg) {
 int main(void) {
     lift_log_early("LIFT_MAIN");                           /* first line of main */
     char buf[160];
-    Result rc = fsdevMountSdmc();
-    if (R_SUCCEEDED(rc)) lift_log_open_sd("sdmc:/runtime-lift.log");
-    lift_log_early(R_SUCCEEDED(rc) ? "LIFT_FS_OK" : "LIFT_FS_FAIL");
+    lift_log_open_sd("sdmc:/runtime-lift.log");           /* libounce already mounts sdmc:; mount only on failure */
     int nx = lift_log_attach_nxlink();
     mark(nx ? "LIFT_NXLINK_OK (stdio -> PC, TCP 28771)" : "LIFT_NXLINK_FAIL (SD log only)");
     mark("LIFT_NO_CONSOLEINIT");
