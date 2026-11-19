@@ -89,15 +89,24 @@ int lift_arena_map(void) {
 }
 #endif
 
+#ifdef __SWITCH__
+extern int lift_early_mark(const char *tag);
+#define IMG_MARK(t) lift_early_mark(t)
+#else
+#define IMG_MARK(t) ((void)0)
+#endif
 long lift_arena_load_image(const char *path) {
+    IMG_MARK("LIFT_IMAGE_FOPEN");
     FILE *f = fopen(path, "rb");
-    if (!f) return -errno;
+    if (!f) { IMG_MARK("LIFT_IMAGE_FOPEN_FAIL"); return -errno; }
     fseek(f, 0, SEEK_END);
     long n = ftell(f);
     fseek(f, 0, SEEK_SET);
-    if (n < 0 || (unsigned long long)n > LIFT_ARGS_OFF) { fclose(f); return -EFBIG; }
+    if (n < 0 || (unsigned long long)n > LIFT_ARGS_OFF) { fclose(f); IMG_MARK("LIFT_IMAGE_BAD_SIZE"); return -EFBIG; }
+    IMG_MARK("LIFT_IMAGE_FREAD");
     size_t got = fread(guest, 1, (size_t)n, f);
     fclose(f);
+    IMG_MARK("LIFT_IMAGE_FREAD_DONE");
     return got == (size_t)n ? n : -EIO;
 }
 

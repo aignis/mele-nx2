@@ -8,11 +8,18 @@ TOPDIR ?= $(CURDIR)
 # MIN=1: bisect NRO (runtime-lift-min), same link, main only logs LIFT_MAIN.
 # MIN=2: same, but without lift_guest_arena.o (stock __libnx_initheap).
 # MIN=3: like 2, main logs on SD root, /switch/, nxlink and svcOutputDebugString (runtime_lift_min3.c).
+# STOP=1..4: runtime-lift-sN.nro, runs the steps up to N (1 arena, 2 image, 3 init+patch imports,
+# 4 runtime thread without jumping to the guest) and exits cleanly; own sdmc:/runtime-lift-sN.log/.partial.
+STOP ?= 0
 MIN ?= 0
 TARGET := runtime-lift
 BUILD := build-runtime-lift
 MAIN_O := runtime_lift.o
 DROP_O :=
+ifneq ($(STOP),0)
+TARGET := runtime-lift-s$(STOP)
+BUILD := build-$(TARGET)
+endif
 ifneq ($(MIN),0)
 TARGET := runtime-lift-min$(if $(filter-out 1,$(MIN)),$(MIN),)
 BUILD := build-$(TARGET)
@@ -30,7 +37,7 @@ APP_VERSION := 1.0
 include $(DEVKITPRO)/libounce/switch2_rules
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
 CFLAGS := -g -Wall -Wextra -O2 -ffunction-sections $(ARCH) $(DEFINES)
-CFLAGS += $(INCLUDE) -D__SWITCH__ -DME1_NRO_FILELIST
+CFLAGS += $(INCLUDE) -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=$(STOP) -DLIFT_NAME=$(TARGET)
 LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH) -Wl,-Map,$(TARGET).map
 LIBS := -lkaihen -lvulkan -lnx
 LIBDIRS := $(PORTLIBS) $(LIBNX)
@@ -41,8 +48,8 @@ export OUTPUT := $(CURDIR)/$(TARGET)
 export TOPDIR := $(CURDIR)
 export VPATH := $(CURDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
 export DEPSDIR := $(CURDIR)/$(BUILD)
-export OFILES_SRC := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
-export OFILES := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+export OFILES_SRC := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+export OFILES := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
 export CFLAGS := $(CFLAGS) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
 export LDFLAGS := $(LDFLAGS)
 export LIBS := $(LIBS)
@@ -70,8 +77,8 @@ OUTPUT := $(TOPDIR)/$(TARGET)
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
 LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH) -Wl,-Map,$(TARGET).map
 VPATH := $(TOPDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/runtime/bare/ooz $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
-OFILES_SRC := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
-OFILES := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+OFILES_SRC := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+OFILES := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
 OFILES := $(filter-out $(DROP_O),$(OFILES))
 INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
 LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
@@ -79,7 +86,7 @@ LIBS := -lkaihen -lvulkan -lnx
 LDFLAGS += @$(CORPUS_RSP)
 LD := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-gcc
 CC := $(LD)
-CFLAGS += $(INCLUDE) -D__SWITCH__ -DME1_NRO_FILELIST
+CFLAGS += $(INCLUDE) -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=$(STOP) -DLIFT_NAME=$(TARGET)
 include $(DEVKITPRO)/libounce/switch2_rules
 DEPENDS := $(OFILES:.o=.d)
 all: $(OUTPUT).nro

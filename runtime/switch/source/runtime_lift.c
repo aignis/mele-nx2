@@ -2,11 +2,16 @@
  * real runtime/bare HLE, with the Switch-side platform layer in lift_*.c / lift_nro_io.c.
  *
  * Decision #13: no consoleInit anywhere (it retains the GSV root and zeroes
- * vkEnumeratePhysicalDevices on Switch 2).  Log = sdmc:/runtime-lift.log (flushed every second,
- * works with no PC) + nxlink stdio (TCP 28771) when launched through nxlink.
- * Decision #4: marks before and at the top of main (LIFT_APPINIT_OK / LIFT_MAIN) so a hang in the
- * sm/applet/hid/fs window is visible: the SD log is only opened after fsdevMountSdmc, so earlier
- * marks are kept in RAM and written as soon as the file exists.
+ * vkEnumeratePhysicalDevices on Switch 2).  Log = sdmc:/<name>.log (flushed every second, works with no
+ * PC) + nxlink stdio (TCP 28771) when launched through nxlink.  EVERY mark of main is also appended,
+ * open+close, to sdmc:/<name>.partial and sent to svcOutputDebugString, so a crash loses nothing.
+ *
+ * Bisect family: `make -f Makefile.runtime-lift STOP=n` builds runtime-lift-sN.nro, which runs the
+ * steps up to N and then exits cleanly (own <name>.log / .partial):
+ *   STOP=1 after the guest arena      STOP=2 after reading guest_image.bin
+ *   STOP=3 after init_state+patch_imports
+ *   STOP=4 after creating and starting the runtime thread, WITHOUT jumping to the guest
+ *   (no STOP) the full run: jump to _fn_0x80.
  *
  * Run: SD card needs  /me1/guest_image.bin  (out/lift/guest_image.bin) and the dump's ME1
  * folder copied to  /me1/ME1/  (BIOGame/..., Binaries/...).  See PROGRESS.md. */
@@ -17,22 +22,45 @@
 #include <unistd.h>
 #include "lift_guest_arena.h"
 
+#ifndef LIFT_NAME
+#define LIFT_NAME runtime-lift
+#endif
+#ifndef LIFT_STOP
+#define LIFT_STOP 0
+#endif
+#define LIFT_STR2(x) #x
+#define LIFT_STR(x) LIFT_STR2(x)
+
 extern void _fn_0x80(void);
 extern int lift_patch_imports(void);
 extern uint64_t call_guest_prologue(void *fn, uint64_t base, uint64_t sp, uint64_t fs, uint64_t rdi, uint64_t rsi);
 extern unsigned lift_hle_calls, lift_thread_switches;
 extern const char *lift_last_shim;
 extern void lift_log_early(const char *s);
+extern int lift_early_mark(const char *tag);
 extern void lift_log_open_sd(const char *path);
 extern int lift_log_attach_nxlink(void);
 extern void lift_log_flush(void);
 extern int lift_sampler_start(void);
+extern void lift_sampler_stop(void);
 
 #define RUNTIME_STACK (32u * 1024u * 1024u)
-static volatile int g_entry_done;
+static volatile int g_entry_done, g_thread_ran;
 static uint64_t g_entry_rax;
 
-static void mark(const char *s) { printf("%s\n", s); fflush(stdout); }
+/* Every mark: SD .partial (open+append+close), debug string, stdout (ring -> .log / nxlink). */
+static void mark(const char *s) {
+    lift_early_mark(s);
+    printf("%s\n", s);
+    fflush(stdout);
+    lift_log_flush();
+}
+/* fmt takes up to two %ld */
+static void markf(const char *fmt, long a, long b) {
+    char m[160];
+    snprintf(m, sizeof m, fmt, a, b);
+    mark(m);
+}
 
 void userAppInit(void) { lift_log_early("LIFT_APPINIT_OK"); }
 
@@ -40,46 +68,91 @@ void userAppInit(void) { lift_log_early("LIFT_APPINIT_OK"); }
  * guest threads are fibers on this OS thread, switched by lift_threads.c). */
 static void runtime_thread(void *arg) {
     (void)arg;
-    mark("LIFT_ENTRY _fn_0x80");
+    g_thread_ran = 1;
+    mark("LIFT_RUNTIME_THREAD_RUNNING");
+#if LIFT_STOP == 4
+    g_entry_done = 1;
+    return;
+#else
+    mark("LIFT_JUMP_FN80 (call_guest_prologue)");
     g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                       LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
     g_entry_done = 1;
+#endif
+}
+
+static int stop_here(int n) {
+    if (LIFT_STOP != n) return 0;
+    markf("LIFT_STOP_%ld clean exit (build s%ld)", n, n);
+    lift_sampler_stop();
+    mark("LIFT_EXIT");
+    lift_log_flush();
+    return 1;
 }
 
 int main(void) {
-    lift_log_early("LIFT_MAIN");                           /* first line of main */
-    char buf[160];
-    lift_log_open_sd("sdmc:/runtime-lift.log");           /* libounce already mounts sdmc:; mount only on failure */
+    lift_early_mark("LIFT_MAIN");                         /* first line of main, straight to the SD */
+    lift_log_early("LIFT_MAIN");
+    lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* libounce already mounts sdmc:; mount only on failure */
     int nx = lift_log_attach_nxlink();
     mark(nx ? "LIFT_NXLINK_OK (stdio -> PC, TCP 28771)" : "LIFT_NXLINK_FAIL (SD log only)");
     mark("LIFT_NO_CONSOLEINIT");
     PadState pad;
+    mark("LIFT_PAD_BEGIN");
     padConfigureInput(8, HidNpadStyleSet_NpadStandard);
     padInitializeAny(&pad);
     mark("LIFT_PAD_OK");
     int sr = lift_sampler_start();
-    snprintf(buf, sizeof buf, "LIFT_SAMPLER rc=%d", sr); mark(buf);
+    markf("LIFT_SAMPLER rc=%ld", sr, 0);
 
+    /* ---- step 1: guest arena */
+    mark("LIFT_ARENA_BEGIN");
     int arc = lift_arena_map();
-    snprintf(buf, sizeof buf, "LIFT_ARENA %s rc=%d base=%p size=0x%llx", arc ? "FAIL" : "OK", arc, (void *)guest,
-             (unsigned long long)LIFT_GUEST_SIZE);
-    mark(buf);
-    int ok = 0;
-    if (!arc) {
-        long n = lift_arena_load_image("sdmc:/me1/guest_image.bin");
-        snprintf(buf, sizeof buf, "LIFT_IMAGE %s bytes=%ld", n < 0 ? "FAIL" : "OK", n); mark(buf);
-        if (n > 0) {
-            lift_arena_init_state();
-            snprintf(buf, sizeof buf, "LIFT_PATCH_IMPORTS rc=%d", lift_patch_imports()); mark(buf);
-            ok = 1;
+    {
+        char m[160];
+        snprintf(m, sizeof m, "LIFT_ARENA %s rc=%d base=%p size=0x%llx", arc ? "FAIL" : "OK", arc, (void *)guest,
+                 (unsigned long long)LIFT_GUEST_SIZE);
+        mark(m);
+    }
+    if (arc) goto idle;
+    if (stop_here(1)) return 0;
+
+    /* ---- step 2: guest image */
+    mark("LIFT_IMAGE_BEGIN");
+    long n = lift_arena_load_image("sdmc:/me1/guest_image.bin");
+    markf("LIFT_IMAGE bytes=%ld", n, 0);                   /* bytes<0 = -errno */
+    mark(n > 0 ? "LIFT_IMAGE OK" : "LIFT_IMAGE FAIL");
+    if (n <= 0) goto idle;
+    if (stop_here(2)) return 0;
+
+    /* ---- step 3: init state + import patching */
+    mark("LIFT_INIT_STATE_BEGIN");
+    lift_arena_init_state();
+    mark("LIFT_INIT_STATE_END");
+    mark("LIFT_PATCH_IMPORTS_BEGIN");
+    markf("LIFT_PATCH_IMPORTS rc=%ld", lift_patch_imports(), 0);
+    if (stop_here(3)) return 0;
+
+    /* ---- step 4: runtime thread (32 MiB host stack), and in the full build the jump to the guest */
+    {
+        static Thread t;
+        mark("LIFT_THREAD_CREATE_BEGIN");
+        Result tr = threadCreate(&t, runtime_thread, NULL, NULL, RUNTIME_STACK, 0x2C, -2);
+        markf("LIFT_THREAD_CREATE rc=0x%lx", (long)tr, 0);
+        if (R_SUCCEEDED(tr)) {
+            tr = threadStart(&t);
+            markf("LIFT_THREAD_START rc=0x%lx", (long)tr, 0);
+        }
+        if (LIFT_STOP == 4) {
+            for (int i = 0; i < 100 && !g_entry_done; i++) svcSleepThread(50000000ll);
+            markf("LIFT_THREAD_RAN=%ld done=%ld", g_thread_ran, g_entry_done);
+            if (R_SUCCEEDED(tr)) { threadWaitForExit(&t); threadClose(&t); }
+            mark("LIFT_THREAD_JOINED");
+            if (stop_here(4)) return 0;
         }
     }
-    if (ok) {
-        static Thread t;
-        Result tr = threadCreate(&t, runtime_thread, NULL, NULL, RUNTIME_STACK, 0x2C, -2);
-        if (R_SUCCEEDED(tr)) tr = threadStart(&t);
-        snprintf(buf, sizeof buf, "LIFT_RUNTIME_THREAD rc=0x%x", (unsigned)tr); mark(buf);
-    }
+
+idle:
     mark("LIFT_READY (press + to exit)");
     int reported = 0;
     for (;;) {
@@ -87,10 +160,11 @@ int main(void) {
         if (padGetButtonsDown(&pad) & HidNpadButton_Plus) break;
         if (g_entry_done && !reported) {
             reported = 1;
-            snprintf(buf, sizeof buf, "LIFT_ENTRY_DONE rax=0x%llx hle=%u switches=%u last_shim=%s",
+            char m[200];
+            snprintf(m, sizeof m, "LIFT_ENTRY_DONE rax=0x%llx hle=%u switches=%u last_shim=%s",
                      (unsigned long long)g_entry_rax, lift_hle_calls, lift_thread_switches,
                      lift_last_shim ? lift_last_shim : "-");
-            mark(buf);
+            mark(m);
         }
         svcSleepThread(50000000ll);
     }

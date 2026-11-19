@@ -21,6 +21,13 @@
 #include <errno.h>
 #include <sys/iosupport.h>
 
+/* File-name stem of this build: runtime-lift, runtime-lift-s1 ... (set by the Makefile with -DLIFT_NAME). */
+#ifndef LIFT_NAME
+#define LIFT_NAME runtime-lift
+#endif
+#define LIFT_STR2(x) #x
+#define LIFT_STR(x) LIFT_STR2(x)
+
 extern int me1_current_slot(void);
 extern unsigned lift_hle_calls, lift_thread_switches;
 extern const char *lift_last_shim;
@@ -38,6 +45,9 @@ static int g_nxlink_ok;
 
 static void ring_lock(void) { while (__atomic_test_and_set(&g_ring_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000); }
 static void ring_unlock(void) { __atomic_clear(&g_ring_lock, __ATOMIC_RELEASE); }
+
+/* Raw SD log fd for crash_report.c (-1 until lift_log_open_sd succeeded). */
+int lift_log_fd(void) { return g_sd_fd; }
 
 void lift_log_flush(void) {
     static char tmp[LOG_RING];
@@ -70,7 +80,7 @@ static ssize_t tee_write(struct _reent *r, void *fd, const char *p, size_t n) {
  * mirror it to svcOutputDebugString.  Returns 1 if the SD write worked. */
 int lift_early_mark(const char *tag) {
     svcOutputDebugString(tag, strlen(tag));
-    FILE *f = fopen("sdmc:/runtime-lift.partial", "a");
+    FILE *f = fopen("sdmc:/" LIFT_STR(LIFT_NAME) ".partial", "a");
     if (!f) return 0;
     int ok = fprintf(f, "%s\n", tag) >= 0;
     if (fflush(f) != 0) ok = 0;
@@ -95,7 +105,7 @@ void lift_log_open_sd(const char *path) {
         int e = errno;
         snprintf(m, sizeof m, "LIFT_SD_OPEN_FAIL2 errno=%d, trying sdmc:/switch/", e);
         lift_early_mark(m);
-        fd = open("sdmc:/switch/runtime-lift.log", O_WRONLY | O_CREAT | O_TRUNC, 0666);
+        fd = open("sdmc:/switch/" LIFT_STR(LIFT_NAME) ".log", O_WRONLY | O_CREAT | O_TRUNC, 0666);
     }
     if (fd >= 0) { ring_lock(); g_sd_fd = fd; ring_unlock(); lift_log_flush(); lift_early_mark("LIFT_SD_LOG_OPEN"); }
     else lift_early_mark("LIFT_SD_LOG_FAIL (only .partial + debug string)");
@@ -107,7 +117,8 @@ int lift_log_attach_nxlink(void) {
     g_orig_err = devoptab_list[STD_ERR];
     if (g_orig_out) { g_tee_out = *g_orig_out; g_tee_out.write_r = tee_write; devoptab_list[STD_OUT] = &g_tee_out; }
     if (g_orig_err) { g_tee_err = *g_orig_err; g_tee_err.write_r = tee_write; devoptab_list[STD_ERR] = &g_tee_err; }
-    setvbuf(stdout, NULL, _IOLBF, 0);                     /* line-buffered: lines survive a hang */
+    setvbuf(stdout, NULL, _IONBF, 0);                     /* unbuffered: every line reaches the ring at once */
+    setvbuf(stderr, NULL, _IONBF, 0);
     return g_nxlink_ok;
 }
 
@@ -222,6 +233,13 @@ static void sampler_main(void *arg) {
         fflush(stdout);
         lift_log_flush();
     }
+}
+
+void lift_sampler_stop(void) {
+    if (!g_sampler_run) return;
+    g_sampler_run = 0;
+    threadWaitForExit(&g_sampler);
+    threadClose(&g_sampler);
 }
 
 int lift_sampler_start(void) {
