@@ -284,15 +284,18 @@ static void full_capture(uint32_t count, const uint64_t *sub) {
      * window around 0x0a4xxxx/0x0bfxxxx.  The old image-only limit at
      * 0x09000000 dropped those pages, making offline shader replay unable to
      * resolve otherwise valid GPU addresses.  Extend up to the heap base;
-     * this remains disjoint from the following heap range. */
-    uint64_t ranges[3][2] = {{0x400000, 0x10000000 - 0x400000},
+     * this remains disjoint from the following heap range.
+     * The compute dispatches' buffer resource table (V#s) lives at guest
+     * 0x100380, below 0x400000, so also capture the low image region. */
+    uint64_t ranges[4][2] = {{0x0, 0x400000},
+                             {0x400000, 0x10000000 - 0x400000},
                              {0x10000000, me1_heap_top() - 0x10000000},
                              {0x40000000, me1_direct_top() - 0x40000000}};
-    uint32_t head[6] = {0x4631454d, 0x454d4152, 1, count, 3, 0};   /* "ME1FRAME" */
+    uint32_t head[6] = {0x4631454d, 0x454d4152, 1, count, 4, 0};   /* "ME1FRAME" */
     uint64_t wb[3] = {(uint64_t)fd, (uint64_t)(uintptr_t)head, sizeof head};
     sh(0x05, wb);
     wb[1] = (uint64_t)(uintptr_t)sub; wb[2] = 32ull * count; sh(0x05, wb);
-    for (int r = 0; r < 3; r++) {
+    for (int r = 0; r < 4; r++) {
         wb[1] = (uint64_t)(uintptr_t)ranges[r]; wb[2] = 16; sh(0x05, wb);
         wb[1] = (uint64_t)(uintptr_t)(guest + ranges[r][0]); wb[2] = ranges[r][1]; sh(0x05, wb);
     }
