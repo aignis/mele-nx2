@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <unistd.h>
 #include "probe.h"
 
 __thread Out *t_out;
@@ -19,6 +20,7 @@ ProbeIni g_ini;
 u64 now_ns(void) { return armTicksToNs(armGetSystemTick()); }
 
 /* ---------------------------------------------------------------- output */
+static void out_write_pending(Out *o);
 static void out_append(Out *o, const char *s, size_t n) {
     mutexLock(&o->lock);
     if (o->len + n + 1 > o->cap) {
@@ -43,6 +45,7 @@ void outf(const char *fmt, ...) {
     if (n < 0) return;
     if ((size_t)n >= sizeof line) n = sizeof line - 1;
     out_append(t_out, line, (size_t)n);
+    out_write_pending(t_out);   /* write-through: a kill/hang must not lose the line */
 }
 
 void kv(const char *key, const char *fmt, ...) {
@@ -81,6 +84,7 @@ static void file_append(const char *s, size_t n) {
     if (!f) return;
     fwrite(s, 1, n, f);
     fflush(f);
+    fsync(fileno(f));
     fclose(f);
 }
 
@@ -109,7 +113,7 @@ static void file_appendf(const char *fmt, ...) {
 }
 
 /* write what the block has produced and not yet written */
-static void out_write_pending(Out *o) {
+static void out_write_pending(Out *o) {   /* forward-declared above */
     mutexLock(&o->lock);
     if (o->len > o->flushed) {
         file_append(o->buf + o->flushed, o->len - o->flushed);

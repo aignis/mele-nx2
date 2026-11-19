@@ -33,6 +33,7 @@ static const char *applet_type_name(AppletType t) {
 
 static void info_kv(const char *key, u32 id) {
     u64 v = 0;
+    kv(key, "llamando svcGetInfo id=%u", (unsigned)id);   /* logged BEFORE the call */
     Result rc = svcGetInfo(&v, id, CUR_PROCESS_HANDLE, 0);
     if (R_SUCCEEDED(rc)) kv(key, "%llu", (unsigned long long)v);
     else kv(key, "ERROR rc=0x%x", (unsigned)rc);
@@ -149,9 +150,11 @@ void blk_memoria(void) {
     summary("total=%llu MB heap_override=%llu MB", (unsigned long long)(total / MB),
             (unsigned long long)((envHasHeapOverride() ? envGetHeapOverrideSize() : 0) / MB));
 
+    /* malloc ladder last: it is the riskiest part (a kill here must not hide the svc_* lines) */
     static const u64 steps[] = {64, 256, 512};
     u64 best = 0;
     for (size_t i = 0; i < sizeof steps / sizeof steps[0]; i++) {
+        kv("malloc_step", "intentando %llu MB", (unsigned long long)steps[i]);
         int ok = try_alloc(steps[i] * MB, 1);
         kv("malloc_step", "%llu MB %s", (unsigned long long)steps[i], ok ? "ok" : "FAIL");
         if (!ok) break;
