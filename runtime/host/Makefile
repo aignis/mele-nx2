@@ -11,8 +11,8 @@ TARGET := $(BUILD)/lift-host
 CORPUS := $(wildcard $(ROOT)/out/lift-elf/code_*.o) $(ROOT)/out/lift-elf/guest_modules_synth.o
 IMAGE ?= $(ROOT)/out/lift/guest_image.bin
 
-CFLAGS := -O2 -g -Wall -Wextra -Wno-unused-parameter -Iinclude -I$(SRC) -I$(IMP) -I$(PD3)
-GENCFLAGS := -O1 -g -w -I$(SRC) -I$(IMP) -I$(PD3) -I$(GEN)
+CFLAGS := -O2 -g -Wall -Wextra -Wno-unused-parameter -DME1_HOST_BENCH -Iinclude -I$(SRC) -I$(IMP) -I$(PD3)
+GENCFLAGS := -O1 -g -w -DME1_HOST_BENCH -DME1_HOST_ROOT='"/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1/"' -I$(SRC) -I$(IMP) -I$(PD3) -I$(GEN)
 LDFLAGS := -static -no-pie -Wl,--no-gc-sections
 
 # name -> source; compiled with CFLAGS unless listed in GENSRC (generated, warnings off)
@@ -59,7 +59,16 @@ $(BUILD)/sw_gnm_driver.c: $(BARE)/gnm/gnm_driver.c | $(BUILD)
 $(BUILD)/sw_gnm_driver.o: $(BUILD)/sw_gnm_driver.c
 	$(CC) $(GENCFLAGS) -I$(BARE)/gnm -c $< -o $@
 $(BUILD)/sw_%.c: $(BARE)/%.c | $(BUILD)
-	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< > $@
+	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | awk '\
+		BEGIN { host = 0 } \
+		/^static int64_t sh_call\(uint64_t op, uint64_t \*block\)/ { \
+			print "static int64_t sh_call(uint64_t op, uint64_t *block) {"; \
+			print "#ifdef ME1_HOST_BENCH"; \
+			print "    return host_sh_call(op, block);"; \
+			print "#else"; host = 1; next \
+		} \
+		host && /^}/ { print "#endif"; print; host = 0; next } \
+		!host { print }' > $@
 $(BUILD)/sw_%.o: $(BUILD)/sw_%.c
 	$(CC) $(GENCFLAGS) -c $< -o $@
 $(BUILD)/shims_gen.o: $(GEN)/shims_gen.c | $(BUILD)
