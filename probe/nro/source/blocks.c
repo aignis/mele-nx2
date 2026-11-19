@@ -139,10 +139,10 @@ void blk_memoria(void) {
     info_kv("svc_stack_region_size", InfoType_StackRegionSize);
     info_kv("svc_system_resource_total", InfoType_SystemResourceSizeTotal);
     info_kv("svc_address_space_size", InfoType_AddressSpaceSize);
-    u64 phys = 0;
-    Result rc = svcGetSystemInfo(&phys, SystemInfoType_TotalPhysicalMemorySize, INVALID_HANDLE, 0);
-    if (R_SUCCEEDED(rc)) kv("svc_system_total_physical", "%llu", (unsigned long long)phys);
-    else kv_rc("svc_system_total_physical_rc", rc);
+    /* svcGetSystemInfo(SystemInfoType_TotalPhysicalMemorySize) mata el proceso en
+     * Switch 2 / kaiHEN (probe.txt run 2 termina tras svc_address_space_size sin
+     * llegar a la linea siguiente), asi que no se llama. */
+    kv("svc_system_total_physical", "NO_MEDIDO (svcGetSystemInfo mata el proceso en Switch 2 / kaiHEN, ver probe.txt run 2)");
     kv("loader_heap_override_bytes", "%llu", (unsigned long long)(envHasHeapOverride() ? envGetHeapOverrideSize() : 0));
 
     u64 total = 0;
@@ -150,8 +150,11 @@ void blk_memoria(void) {
     summary("total=%llu MB heap_override=%llu MB", (unsigned long long)(total / MB),
             (unsigned long long)((envHasHeapOverride() ? envGetHeapOverrideSize() : 0) / MB));
 
-    /* malloc ladder last: it is the riskiest part (a kill here must not hide the svc_* lines) */
-    static const u64 steps[] = {64, 256, 512};
+    /* malloc ladder last: only small steps here. The heap override is almost
+     * committed (used ~9.59 GB of ~9.60 GB), so the big ladder lives in block 14
+     * (blk_pesado). A FAIL here is malloc() returning NULL: log it and move on,
+     * never touch enough pages to let the kernel kill the process. */
+    static const u64 steps[] = {1, 16};
     u64 best = 0;
     for (size_t i = 0; i < sizeof steps / sizeof steps[0]; i++) {
         kv("malloc_step", "intentando %llu MB", (unsigned long long)steps[i]);
@@ -161,7 +164,7 @@ void blk_memoria(void) {
         best = steps[i];
     }
     kv("malloc_max_small_ladder_mb", "%llu", (unsigned long long)best);
-    summary("malloc escalon <=512MB: max %llu MB (grande en bloque 14)", (unsigned long long)best);
+    summary("malloc escalon <=16MB: max %llu MB (grande en bloque 14)", (unsigned long long)best);
 }
 
 /* ================================================================ 3 cpu / hilos */
