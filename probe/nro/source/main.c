@@ -193,13 +193,13 @@ static const Block k_blocks[] = {
     {"features", blk_features, 5, 0},
     {"limites", blk_limites, 5, 0},
     {"formatos", blk_formatos, 5, 0},
-    {"presentacion", blk_presentacion, 20, 1},
     {"hid", blk_hid, 5, 0},
     {"audio", blk_audio, 5, 0},
     {"es", blk_es, 20, 0},
     {"red", blk_red, 5, 0},
     {"tiempo", blk_tiempo, 5, 0},
     {"pesado", blk_pesado, 60, 0},   /* 3 heavy steps, each logged before it starts */
+    {"presentacion", blk_presentacion, 20, 1},
 };
 #define NBLOCKS (sizeof k_blocks / sizeof k_blocks[0])
 
@@ -346,7 +346,9 @@ int main(int argc, char **argv) {
             consoleExit(NULL);
             g_console = 0;
             run_block(i);
+            probe_mark("CONSOLE_REINIT");
             g_console = consoleInit(NULL) != NULL;
+            probe_mark("CONSOLE_REINIT_OK");
             screen_progress("[%2u/%u] %-13s ... %s (pantalla cedida a Vulkan)\n", (unsigned)(i + 1),
                             (unsigned)NBLOCKS, k_blocks[i].name, g_rows[i].estado);
         } else {

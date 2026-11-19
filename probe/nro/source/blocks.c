@@ -292,7 +292,7 @@ void blk_hid(void) {
                         : (first_style & HidNpadStyleTag_NpadFullKey) ? HidNpadStyleTag_NpadFullKey
                         : HidNpadStyleTag_NpadJoyDual;
     HidVibrationDeviceHandle vh[2];
-    probe_mark("HID_VIB_INIT");
+    probe_mark("HID_RUMBLE");
     Result rc = hidInitializeVibrationDevices(vh, 2, first, tag);
     Result rumble_rc = rc;
     kv_rc("rumble_init", rc);
@@ -301,7 +301,7 @@ void blk_hid(void) {
         if (R_SUCCEEDED(hidGetVibrationDeviceInfo(vh[0], &vi))) kv("rumble_device", "type=%u position=%u", vi.type, vi.position);
     }
     HidSixAxisSensorHandle sh[2];
-    probe_mark("HID_GYRO_HANDLES");
+    probe_mark("HID_GYRO");
     rc = hidGetSixAxisSensorHandles(sh, (tag == HidNpadStyleTag_NpadJoyDual) ? 2 : 1, first, tag);
     kv_rc("gyro_handles", rc);
     if (R_SUCCEEDED(rc)) {
@@ -394,7 +394,7 @@ void blk_es(void) {
         if (freeb < 6ull * 1024 * MB) { kv("archivo_mayor_4GB", "NO_PROBADO (menos de 6 GB libres)"); return; }
     }
     const char *tmp = "sdmc:/probe_4g.tmp";
-    probe_mark("ES_4G_OPEN");
+    probe_mark("ES_4G");
     int fd = open(tmp, O_CREAT | O_TRUNC | O_WRONLY, 0644);
     if (fd < 0) { kv("archivo_mayor_4GB", "ERROR open errno=%d", errno); return; }
     kv("archivo_mayor_4GB", "iniciando ftruncate a 4 GiB + 4 KiB");
