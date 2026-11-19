@@ -37,6 +37,7 @@ const char *lift_last_shim;        /* last shim name (diagnostics) */
 uint64_t lift_last_site;
 static unsigned g_trace_left = LIFT_TRACE_MAX;
 static unsigned g_sync_trace_count;
+static unsigned g_wait_trace_count;
 
 void me1_diag_block(uint64_t block) { (void)block; }
 void recomp_note_target(uint64_t rip, unsigned long calls) { (void)rip; (void)calls; }
@@ -100,6 +101,18 @@ void host_shim_hit(const void *shim, uint64_t site) {
         printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", lift_hle_calls, name); fflush(stdout); _exit(41);
     }
     shim_ret = hle_dispatch(name, A);
+    if (strstr(name, "Usleep") || strstr(name, "Sleep") || strstr(name, "str_eq")) {
+        unsigned n = ++g_wait_trace_count;
+        if (n <= 64u || (n & 4095u) == 0) {
+            uint64_t sp = A[7], ret = 0;
+            if (sp + 8u <= LIFT_GUEST_SIZE) ret = *(uint64_t *)(void *)(guest + sp);
+            printf("HOST_WAIT_TRACE n=%u name=%s site=0x%llx slot=%d guest_sp=0x%llx guest_ret=0x%llx arg0=0x%llx ret=0x%llx\n",
+                   n, name, (unsigned long long)site, me1_current_slot(),
+                   (unsigned long long)sp, (unsigned long long)ret,
+                   (unsigned long long)A[5], (unsigned long long)shim_ret);
+            fflush(stdout);
+        }
+    }
     if (strstr(name, "Pthread") || strstr(name, "pthread") || strstr(name, "Sema") ||
         strstr(name, "Futex") || strstr(name, "futex") || strstr(name, "Cond") ||
         strstr(name, "cond") || strstr(name, "Usleep") || strstr(name, "Sleep")) {

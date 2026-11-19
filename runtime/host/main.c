@@ -49,6 +49,17 @@ static void host_fault(int signal_number, siginfo_t *info, void *context) {
  * lifted corpus has no architectural guest RIP register: its current lifted host
  * PC identifies the guest block through the ELF symbol table. */
 static volatile sig_atomic_t host_sample_count;
+static void host_sample_guest_stack(uint64_t base, uint64_t sp) {
+    if (sp >= LIFT_GUEST_SIZE || sp + 8u > LIFT_GUEST_SIZE) return;
+    dprintf(STDOUT_FILENO, "HOST_GUEST_STACK");
+    for (unsigned i = 0; i < 8; i++) {
+        uint64_t off = sp + (uint64_t)i * 8u;
+        if (off + 8u > LIFT_GUEST_SIZE) break;
+        dprintf(STDOUT_FILENO, " [%u]=0x%llx", i,
+                (unsigned long long)*(uint64_t *)(uintptr_t)(base + off));
+    }
+    dprintf(STDOUT_FILENO, "\n");
+}
 static void host_sample(int signal_number, siginfo_t *info, void *context) {
     (void)signal_number; (void)info;
     ucontext_t *uc = (ucontext_t *)context;
@@ -60,6 +71,8 @@ static void host_sample(int signal_number, siginfo_t *info, void *context) {
             (unsigned long long)uc->uc_mcontext.regs[26],
             (unsigned long long)uc->uc_mcontext.regs[27],
             (unsigned long long)uc->uc_mcontext.regs[28]);
+    if (uc->uc_mcontext.regs[28] == (uint64_t)(uintptr_t)guest)
+        host_sample_guest_stack(uc->uc_mcontext.regs[28], uc->uc_mcontext.regs[26]);
 }
 
 static void host_enable_samples(void) {
