@@ -36,6 +36,7 @@ unsigned lift_hle_calls;           /* crossings through hle_dispatch */
 const char *lift_last_shim;        /* last shim name (diagnostics) */
 uint64_t lift_last_site;
 static unsigned g_trace_left = LIFT_TRACE_MAX;
+static unsigned g_sync_trace_count;
 
 void me1_diag_block(uint64_t block) { (void)block; }
 void recomp_note_target(uint64_t rip, unsigned long calls) { (void)rip; (void)calls; }
@@ -102,9 +103,12 @@ void host_shim_hit(const void *shim, uint64_t site) {
     if (strstr(name, "Pthread") || strstr(name, "pthread") || strstr(name, "Sema") ||
         strstr(name, "Futex") || strstr(name, "futex") || strstr(name, "Cond") ||
         strstr(name, "cond") || strstr(name, "Usleep") || strstr(name, "Sleep")) {
-        printf("HOST_SYNC_HLE slot=%d name=%s ret=0x%llx\n", me1_current_slot(), name,
-               (unsigned long long)shim_ret);
-        fflush(stdout);
+        unsigned n = ++g_sync_trace_count;
+        if (n <= 64u || (n & 4095u) == 0) {
+            printf("HOST_SYNC_HLE n=%u slot=%d name=%s ret=0x%llx\n", n, me1_current_slot(), name,
+                   (unsigned long long)shim_ret);
+            fflush(stdout);
+        }
     }
     if (g_trace_left) {
         g_trace_left--;
