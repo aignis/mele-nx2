@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/time.h>
 #include <unistd.h>
 #include "lift_guest_arena.h"
 
@@ -44,6 +45,42 @@ static void host_fault(int signal_number, siginfo_t *info, void *context) {
     _exit(128 + signal_number);
 }
 
+/* Sampling is opt-in so the ordinary bench retains its exact execution path.  The
+ * lifted corpus has no architectural guest RIP register: its current lifted host
+ * PC identifies the guest block through the ELF symbol table. */
+static volatile sig_atomic_t host_sample_count;
+static void host_sample(int signal_number, siginfo_t *info, void *context) {
+    (void)signal_number; (void)info;
+    ucontext_t *uc = (ucontext_t *)context;
+    if (!uc) return;
+    dprintf(STDOUT_FILENO,
+            "HOST_SAMPLE n=%d host_pc=0x%llx x19=0x%llx x26=0x%llx x27=0x%llx x28=0x%llx\n",
+            ++host_sample_count, (unsigned long long)uc->uc_mcontext.pc,
+            (unsigned long long)uc->uc_mcontext.regs[19],
+            (unsigned long long)uc->uc_mcontext.regs[26],
+            (unsigned long long)uc->uc_mcontext.regs[27],
+            (unsigned long long)uc->uc_mcontext.regs[28]);
+}
+
+static void host_enable_samples(void) {
+    const char *e = getenv("ME1_SAMPLE_MS");
+    if (!e || !*e) return;
+    long ms = strtol(e, NULL, 10);
+    if (ms <= 0) return;
+    struct sigaction action = {0};
+    action.sa_sigaction = host_sample;
+    action.sa_flags = SA_SIGINFO | SA_RESTART;
+    sigemptyset(&action.sa_mask);
+    sigaction(SIGALRM, &action, NULL);
+    struct itimerval timer = {0};
+    timer.it_value.tv_sec = ms / 1000;
+    timer.it_value.tv_usec = (ms % 1000) * 1000;
+    timer.it_interval = timer.it_value;
+    if (!timer.it_value.tv_sec && !timer.it_value.tv_usec) timer.it_value.tv_usec = timer.it_interval.tv_usec = 1000;
+    setitimer(ITIMER_REAL, &timer, NULL);
+    printf("HOST_SAMPLING interval_ms=%ld\n", ms);
+}
+
 int main(void) {
     struct sigaction action = {0};
     action.sa_sigaction = host_fault;
@@ -51,6 +88,7 @@ int main(void) {
     sigemptyset(&action.sa_mask);
     sigaction(SIGSEGV, &action, NULL);
     sigaction(SIGBUS, &action, NULL);
+    host_enable_samples();
 
     printf("HOST_LINK_OK\n");
     int rc = lift_arena_map();

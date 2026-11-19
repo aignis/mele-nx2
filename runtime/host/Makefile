@@ -13,7 +13,9 @@ IMAGE ?= $(ROOT)/out/lift/guest_image.bin
 HOST_ROOT := /mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1
 
 CFLAGS := -O2 -g -Wall -Wextra -Wno-unused-parameter -DME1_HOST_BENCH -Iinclude -I$(SRC) -I$(IMP) -I$(PD3)
-GENCFLAGS := -O1 -g -w -DME1_HOST_BENCH -DME1_HOST_ROOT='"$(HOST_ROOT)/"' -I$(SRC) -I$(IMP) -I$(PD3) -I$(GEN)
+# The bare benchmark path is built at -O2.  The HLE dispatcher is hot while
+# UE3 enumerates localization keys, so retain the same optimization level.
+GENCFLAGS := -O2 -g -w -DME1_HOST_BENCH -DME1_HOST_ROOT='"$(HOST_ROOT)/"' -I$(SRC) -I$(IMP) -I$(PD3) -I$(GEN)
 LDFLAGS := -static -no-pie -Wl,--no-gc-sections
 
 # name -> source; compiled with CFLAGS unless listed in GENSRC (generated, warnings off)
