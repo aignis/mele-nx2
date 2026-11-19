@@ -44,7 +44,9 @@ long lift_arena_load_image(const char *path) {
     return got == (size_t)n ? n : -EIO;
 }
 
+extern void me1_threads_init(uint64_t tls_base);
 void lift_arena_init_state(void) {
+    me1_threads_init(LIFT_TLS_OFF);
     uint8_t *args = guest + LIFT_ARGS_OFF;
     uint64_t *argv = (uint64_t *)(void *)(guest + LIFT_ARGS_OFF + 0x40);
     const char *nm = "/app0/ME1/LTCG-BioGame.elf";

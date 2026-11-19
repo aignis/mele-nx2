@@ -1,0 +1,144 @@
+/* Cooperative guest threads (fibers) for the lifted corpus: NRO + host bench.
+ * Replaces runtime/bare/threads.c (not edited). Same model: every guest thread owns a host
+ * stack and a guest stack, and blocking HLE calls hand the CPU to the next runnable one.
+ * Differences from bare: (1) no timer-IRQ preemption, (2) me1_thread_create and me1_switch_to
+ * NEVER switch away from the creator: the new thread only starts at the next yield
+ * (the Bink queue publishes `started` after pthread_create returns), (3) deterministic
+ * round-robin, so host logs are reproducible, (4) every first start / finish is logged
+ * (LIFT_THREAD ...). ctx_switch / call_guest_thread come from bare/threads.S (assembled
+ * from a sed copy). Guest memory is `guest` (arena pointer). */
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include "lift_guest_arena.h"
+
+#define THREAD_MAX 48
+#define HOST_STACK_SIZE (256u * 1024u)
+#define GUEST_STACK_SIZE 0x100000u
+#define GUEST_STACK_BASE 0x06000000u
+#define TLS_BLOCK 0x200u
+enum { TH_FREE, TH_RUNNABLE, TH_RUNNING, TH_DONE };
+
+typedef struct { uint64_t gpr[12], sp, nzcv, vec[64]; } ThreadCtx;
+typedef struct {
+    ThreadCtx ctx;
+    uint64_t guest_fn, guest_arg, guest_sp, tls_off, result;
+    int state, detached;
+    char host_stack[HOST_STACK_SIZE] __attribute__((aligned(16)));
+} Thread;
+
+void me1_yield(void);
+extern void ctx_switch(ThreadCtx *from, ThreadCtx *to);
+extern uint64_t call_guest_thread(uint64_t fn, uint64_t base, uint64_t sp, uint64_t fs, uint64_t arg);
+extern void *recomp_lookup_guest(uint64_t rip);
+
+static Thread g_threads[THREAD_MAX];
+static ThreadCtx g_main_ctx;
+static uint64_t g_tls_base;
+static int g_started, g_current_idx = -1, g_main_state = TH_RUNNING;
+unsigned lift_thread_switches;
+
+void me1_threads_init(uint64_t tls_base) {
+    g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING;
+    for (int i = 0; i < THREAD_MAX; i++) g_threads[i].state = TH_FREE;
+}
+static ThreadCtx *slot_ctx(int idx) { return idx < 0 ? &g_main_ctx : &g_threads[idx].ctx; }
+
+static void thread_start(void) {
+    Thread *t = &g_threads[g_current_idx];
+    printf("LIFT_THREAD start slot=%d fn=0x%llx arg=0x%llx\n", g_current_idx, (unsigned long long)t->guest_fn,
+           (unsigned long long)t->guest_arg);
+    t->state = TH_RUNNING;
+    uint64_t host_fn = (uint64_t)(uintptr_t)recomp_lookup_guest(t->guest_fn);
+    if (host_fn) t->result = call_guest_thread(host_fn, (uint64_t)(uintptr_t)guest, t->guest_sp, t->tls_off, t->guest_arg);
+    else printf("LIFT_THREAD no_lifted_code fn=0x%llx\n", (unsigned long long)t->guest_fn);
+    t->state = t->detached ? TH_FREE : TH_DONE;
+    printf("LIFT_THREAD done slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)t->result);
+    for (;;) me1_yield();
+}
+
+void me1_yield(void) {
+    if (!g_started) return;
+    int cur = g_current_idx, next = -2;
+    for (int k = 1; k <= THREAD_MAX + 1; k++) {
+        int c = ((cur + 1 + k) % (THREAD_MAX + 1)) - 1;
+        if (c == cur) continue;
+        if (c == -1 ? g_main_state == TH_RUNNABLE : g_threads[c].state == TH_RUNNABLE) { next = c; break; }
+    }
+    if (next == -2) return;
+    if (cur == -1) g_main_state = TH_RUNNABLE;
+    else if (g_threads[cur].state == TH_RUNNING) g_threads[cur].state = TH_RUNNABLE;
+    if (next == -1) g_main_state = TH_RUNNING; else g_threads[next].state = TH_RUNNING;
+    g_current_idx = next;
+    lift_thread_switches++;
+    ctx_switch(slot_ctx(cur), slot_ctx(next));
+}
+
+/* Hint only: bare switched immediately. Here the creator keeps the CPU; the worker runs at the
+ * creator's next yield (it is already RUNNABLE, and round-robin reaches it). */
+void me1_switch_to(int idx) { (void)idx; }
+
+int me1_thread_create(uint64_t fn, uint64_t arg) {
+    if (!g_started) return -1;
+    for (int i = 0; i < THREAD_MAX; i++) {
+        Thread *t = &g_threads[i];
+        if (t->state != TH_FREE) continue;
+        uint64_t gsp = GUEST_STACK_BASE + (uint64_t)i * GUEST_STACK_SIZE + GUEST_STACK_SIZE - 0x200;
+        uint64_t tls = g_tls_base + (uint64_t)(i + 1) * TLS_BLOCK;
+        if (gsp + 0x1000 > LIFT_GUEST_SIZE || tls + 0x400 > LIFT_GUEST_SIZE) return -1;
+        memset(guest + tls, 0, TLS_BLOCK);
+        *(uint64_t *)(void *)(guest + tls + 0x70) = tls;
+        memset(&t->ctx, 0, sizeof t->ctx);
+        t->guest_fn = fn; t->guest_arg = arg; t->guest_sp = gsp; t->tls_off = tls; t->result = 0; t->detached = 0;
+        t->ctx.gpr[11] = (uint64_t)(uintptr_t)thread_start;
+        t->ctx.sp = (uint64_t)(uintptr_t)(t->host_stack + HOST_STACK_SIZE - 16);
+        t->ctx.gpr[8] = tls;
+        t->ctx.gpr[9] = (uint64_t)(uintptr_t)guest;
+        t->state = TH_RUNNABLE;
+        printf("LIFT_THREAD created slot=%d fn=0x%llx (queued, creator keeps the CPU)\n", i, (unsigned long long)fn);
+        return i;
+    }
+    printf("LIFT_THREAD create_failed no free slot\n");
+    return -1;
+}
+
+int me1_thread_join(int idx) {
+    if (idx < 0 || idx >= THREAD_MAX) return -1;
+    Thread *t = &g_threads[idx];
+    for (int guard = 0; t->state != TH_DONE && guard < 100000; guard++) me1_yield();
+    int rc = (int)t->result;
+    t->state = TH_FREE;
+    return rc;
+}
+int me1_thread_detach(int idx) {
+    if (idx < 0 || idx >= THREAD_MAX) return -1;
+    if (g_threads[idx].state == TH_DONE) g_threads[idx].state = TH_FREE; else g_threads[idx].detached = 1;
+    return 0;
+}
+int me1_current_slot(void) { return g_current_idx; }
+int me1_thread_count(void) { int n = 0; for (int i = 0; i < THREAD_MAX; i++) n += g_threads[i].state != TH_FREE; return n; }
+
+/* TLS keys */
+#define KEY_MAX 64
+static uint64_t g_tls_values[THREAD_MAX + 1][KEY_MAX];
+static int g_key_next = 1;
+int me1_key_create(void) { return g_key_next >= KEY_MAX ? -1 : g_key_next++; }
+void me1_key_set(int key, uint64_t v) { if (key > 0 && key < KEY_MAX) g_tls_values[g_current_idx < 0 ? THREAD_MAX : g_current_idx][key] = v; }
+uint64_t me1_key_get(int key) { return (key > 0 && key < KEY_MAX) ? g_tls_values[g_current_idx < 0 ? THREAD_MAX : g_current_idx][key] : 0; }
+
+/* Semaphores: consume a token or yield and retry; never blocks forever. */
+#define SEMA_MAX 64
+static struct { int count, used; } g_semas[SEMA_MAX];
+int me1_sema_create(int initial) {
+    for (int i = 1; i < SEMA_MAX; i++) if (!g_semas[i].used) { g_semas[i].used = 1; g_semas[i].count = initial; return i; }
+    return -1;
+}
+int me1_sema_signal(int id) { if (id <= 0 || id >= SEMA_MAX || !g_semas[id].used) return -1; g_semas[id].count++; return 0; }
+int me1_sema_wait(int id, int tries) {
+    if (id <= 0 || id >= SEMA_MAX || !g_semas[id].used) return -1;
+    for (int k = 0; k < tries; k++) {
+        if (g_semas[id].count > 0) { g_semas[id].count--; return 0; }
+        me1_yield();
+    }
+    return 0;
+}

@@ -648,3 +648,8 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
   `lift_patch_imports` (marca `LIFT_PATCH_IMPORTS`) pero sigue sin ejecutar el bloque. Sin probar en consola.
 - Pendiente: hilos reales (`me1_thread_*`, `me1_yield`, claves, semáforos) sobre libounce; `call_guest_cb`/`me1_gnm_dispatch`;
   ooz en host; ejecutar el bloque en el NRO; arrancar `_fn_0x80` en el banco y ver el primer placeholder tocado.
+
+## runtime-lift lote 5: hilos cooperativos, GNM real, controles del banco (2026-11-19)
+- `lift_threads.c` (hilos/claves/semáforos cooperativos sobre `bare/threads.S` copiado), `gnm_driver.c` real con stub visible de semihosting, controles `ME1_ENTRY`, `ME1_STOP_AT_PLACEHOLDER`, `ME1_HLE_LIMIT` en el banco.
+- Banco de host compilado limpio. `ME1_ENTRY=0x80 ME1_STOP_AT_PLACEHOLDER=1 make -C runtime/host run` ejecutado 2 veces: logs de 309 líneas idénticos (`cmp`).
+- Ambas ejecuciones terminan igual: tras `FileGetSizeSync` MISS de `/app0/Binaries/EpicInternal.txt` -> `HOST_BLOCK_FAULT signal=11 addr=0x0 host_pc=0x1b1d640` (`L_tso_done_84`, code_137.o), x26=0x2faf520, 48 llamadas HLE. NO se llegó a ningún placeholder; el fallo (NULL deref tras fichero ausente) está pendiente de diagnóstico.

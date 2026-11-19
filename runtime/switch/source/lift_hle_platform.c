@@ -23,3 +23,12 @@ const uint8_t toc_blob_start[1] = {0};
 extern const uint8_t toc_blob_end[] __attribute__((alias("toc_blob_start")));
 const char filelist_start[1] = {0};
 extern const char filelist_end[] __attribute__((alias("filelist_start")));
+
+/* Semihosting replacement for the GNM driver copy (bare uses `hlt #0xf000`). All operations
+ * report failure, so live PM4 files are not written; the driver's counters/logs still run. */
+int64_t sh(uint64_t op, void *blk) {
+    static int once;
+    if (!once) { once = 1; printf("LIFT_HLE_UNIMPL sh(semihosting) first op=0x%llx\n", (unsigned long long)op); }
+    (void)blk;
+    return -1;
+}

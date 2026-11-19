@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
 #include "lift_guest_arena.h"
 #include "import_map.h"
 
@@ -37,6 +38,15 @@ static unsigned g_trace_left = LIFT_TRACE_MAX;
 
 void me1_diag_block(uint64_t block) { (void)block; }
 void recomp_note_target(uint64_t rip, unsigned long calls) { (void)rip; (void)calls; }
+
+/* Bench controls (host main sets them): stop at the first placeholder / after N HLE crossings. */
+int lift_stop_on_placeholder;
+unsigned lift_hle_limit;
+void lift_placeholder_hit(const char *what) {
+    printf("LIFT_PLACEHOLDER_HIT %s last_shim=%s\n", what, lift_last_shim ? lift_last_shim : "-");
+    fflush(stdout);
+    if (lift_stop_on_placeholder) { printf("HOST_STOP_AT_PLACEHOLDER %s\n", what); fflush(stdout); _exit(40); }
+}
 
 void lift_stub_hit(const char *name) {
     static const char *seen[32];
@@ -80,8 +90,12 @@ void host_shim_hit(const void *shim, uint64_t site) {
     if (!name) {
         printf("HOST_HLE_UNRESOLVED site=0x%llx shim=%p\n", (unsigned long long)site, shim);
         fflush(stdout);
+        lift_placeholder_hit("HLE_UNRESOLVED");
         shim_ret = 0;
         return;
+    }
+    if (lift_hle_limit && lift_hle_calls > lift_hle_limit) {
+        printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", lift_hle_calls, name); fflush(stdout); _exit(41);
     }
     shim_ret = hle_dispatch(name, A);
     if (g_trace_left) {
@@ -99,6 +113,7 @@ void me1_dispatch_external_c(uint64_t rip, uint64_t gsp) {
     printf("HOST_INDIRECT_UNMAPPED rip=0x%llx from=0x%llx last_shim=%s\n", (unsigned long long)rip,
            (unsigned long long)from, lift_last_shim ? lift_last_shim : "-");
     fflush(stdout);
+    lift_placeholder_hit("INDIRECT_UNMAPPED");
     shim_ret = 0;
 }
 

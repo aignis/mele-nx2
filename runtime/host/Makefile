@@ -18,7 +18,7 @@ LDFLAGS := -static -no-pie -Wl,--no-gc-sections
 # name -> source; compiled with CFLAGS unless listed in GENSRC (generated, warnings off)
 OBJS := main lift_dispatch lift_dispatch_support lift_placeholders lift_guest_arena lift_hle_platform \
         guest_call dispatch_guest sw_trampoline bink_yield oodle_hle \
-        sw_libc_shims sw_libm_shims sw_heapwatch \
+        sw_libc_shims sw_libm_shims sw_heapwatch lift_threads sw_threads_asm sw_gnm_driver \
         shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
 OFILES := $(addprefix $(BUILD)/,$(addsuffix .o,$(OBJS)))
 
@@ -49,6 +49,15 @@ $(BUILD)/sw_trampoline.S: $(BARE)/trampoline.S | $(BUILD)
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' -e '/^\name:/{n;s/.*/    adr x16, 9f\n    b lift_stub_common\n9: .asciz "\name"/}' $< > $@
 $(BUILD)/sw_trampoline.o: $(BUILD)/sw_trampoline.S
 	$(CC) $(CFLAGS) -c $< -o $@
+$(BUILD)/sw_threads_asm.S: $(BARE)/threads.S | $(BUILD)
+	@sed -e '1s/^﻿//' -e 's/$$//' $< > $@
+$(BUILD)/sw_threads_asm.o: $(BUILD)/sw_threads_asm.S
+	$(CC) $(CFLAGS) -c $< -o $@
+# gnm driver: guest pointer + semihosting `sh` replaced by the platform's (see lift_hle_platform.c)
+$(BUILD)/sw_gnm_driver.c: $(BARE)/gnm/gnm_driver.c | $(BUILD)
+	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' $< > $@
+$(BUILD)/sw_gnm_driver.o: $(BUILD)/sw_gnm_driver.c
+	$(CC) $(GENCFLAGS) -I$(BARE)/gnm -c $< -o $@
 $(BUILD)/sw_%.c: $(BARE)/%.c | $(BUILD)
 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< > $@
 $(BUILD)/sw_%.o: $(BUILD)/sw_%.c

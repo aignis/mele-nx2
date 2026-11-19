@@ -10,7 +10,7 @@
 
 extern void _fn_0xb3ded0(void);
 extern int lift_patch_imports(void);
-extern unsigned lift_hle_calls;
+extern unsigned lift_hle_calls, lift_thread_switches;
 extern const char *lift_last_shim;
 extern uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp,
                               uint64_t rdi, uint64_t rsi, uint64_t rdx);
@@ -54,6 +54,22 @@ int main(void) {
     if (n < 0) return 3;
     lift_arena_init_state();
     printf("HOST_PATCH_IMPORTS rc=%d\n", lift_patch_imports());
+    extern int lift_stop_on_placeholder; extern unsigned lift_hle_limit;
+    const char *e;
+    if ((e = getenv("ME1_STOP_AT_PLACEHOLDER"))) lift_stop_on_placeholder = atoi(e);
+    if ((e = getenv("ME1_HLE_LIMIT"))) lift_hle_limit = (unsigned)atoi(e);
+    e = getenv("ME1_ENTRY");
+    if (e && !strcmp(e, "0x80")) {
+        extern void _fn_0x80(void);
+        extern uint64_t call_guest_prologue(void *fn, uint64_t base, uint64_t sp, uint64_t fs, uint64_t rdi, uint64_t rsi);
+        printf("HOST_ENTRY _fn_0x80 stop_at_placeholder=%d hle_limit=%u\n", lift_stop_on_placeholder, lift_hle_limit);
+        fflush(stdout);
+        uint64_t r = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
+                                         LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
+        printf("HOST_ENTRY_DONE rax=0x%llx\n", (unsigned long long)r);
+        printf("HOST_SUMMARY hle_calls=%u last_shim=%s switches=%u\n", lift_hle_calls, lift_last_shim ? lift_last_shim : "-", lift_thread_switches);
+        return 0;
+    }
     printf("HOST_BLOCK_ENTER guest=0xb3ded0 entry=%p\n", (void *)&_fn_0xb3ded0);
     fflush(stdout);
     /* rdi = args block like _fn_0x80; fs = TLS; stack = STACK_OFF. call_guest_cb saves all callee-saved regs. */
