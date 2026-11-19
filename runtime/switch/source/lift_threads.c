@@ -1,9 +1,9 @@
 /* Cooperative guest threads (fibers) for the lifted corpus: NRO + host bench.
  * Replaces runtime/bare/threads.c (not edited). Same model: every guest thread owns a host
  * stack and a guest stack, and blocking HLE calls hand the CPU to the next runnable one.
- * Differences from bare: (1) no timer-IRQ preemption, (2) me1_thread_create and me1_switch_to
- * NEVER switch away from the creator: the new thread only starts at the next yield
- * (the Bink queue publishes `started` after pthread_create returns), (3) deterministic
+ * Differences from bare: (1) no timer-IRQ preemption, (2) me1_thread_create publishes a
+ * complete context and the host shim calls me1_switch_to only after pthread_create returns,
+ * (3) deterministic
  * round-robin, so host logs are reproducible, (4) every first start / finish is logged
  * (LIFT_THREAD ...). ctx_switch / call_guest_thread come from bare/threads.S (assembled
  * from a sed copy). Guest memory is `guest` (arena pointer). */
@@ -138,8 +138,6 @@ int me1_thread_detach(int idx) {
 int me1_current_slot(void) { return g_current_idx; }
 int me1_thread_count(void) { int n = 0; for (int i = 0; i < THREAD_MAX; i++) n += g_threads[i].state != TH_FREE; return n; }
 
-int me1_current_slot(void);
-
 /* TLS keys */
 #define KEY_MAX 64
 static uint64_t g_tls_values[THREAD_MAX + 1][KEY_MAX];
@@ -162,10 +160,15 @@ int me1_sema_create(int initial) {
 int me1_sema_signal(int id) { if (id <= 0 || id >= SEMA_MAX || !g_semas[id].used) return -1; g_semas[id].count++; thread_event("sema_signal", me1_current_slot(), id); return 0; }
 int me1_sema_wait(int id, int tries) {
     if (id <= 0 || id >= SEMA_MAX || !g_semas[id].used) return -1;
+    /* The guest HLE contract uses this PS4 error for an unsatisfied finite wait.  A
+     * successful return here makes callers continue as if a producer signalled and can
+     * leave all workers parked on the same empty semaphore. */
+    const int timeout = (int)0x8002003c;
     for (int k = 0; k < tries; k++) {
         if (g_semas[id].count > 0) { g_semas[id].count--; thread_event("sema_wait_ok", me1_current_slot(), id); return 0; }
         thread_event("sema_wait_yield", me1_current_slot(), id);
         me1_yield();
     }
-    return 0;
+    thread_event("sema_wait_timeout", me1_current_slot(), id);
+    return timeout;
 }
