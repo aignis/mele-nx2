@@ -1,0 +1,32 @@
+/* Bisect build of runtime-lift.nro: SAME link (corpus + HLE + platform objects), but main only
+ * writes LIFT_MAIN to sdmc:/runtime-lift-min.log and returns; the game is never started.
+ * If this boots and the full NRO does not, the failure is in what the full main adds; if it also
+ * crashes, it is the image size / format / pre-main code of the 119 MB link. */
+#include <switch.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+extern int lift_arena_map(void) __attribute__((weak));
+extern uint8_t *guest;
+static volatile int g_appinit;
+
+void userAppInit(void) { g_appinit = 1; }
+
+int main(void) {
+    Result rc = fsdevMountSdmc();
+    FILE *f = R_SUCCEEDED(rc) ? fopen("sdmc:/runtime-lift-min.log", "wb") : NULL;
+    if (!f) return 1;
+    fprintf(f, "LIFT_MAIN\nLIFT_APPINIT %s\n", g_appinit ? "OK" : "NOT_RUN");
+    fprintf(f, "LIFT_HEAP_OVERRIDE addr=%p size=0x%llx\n", envGetHeapOverrideAddr(),
+            (unsigned long long)envGetHeapOverrideSize());
+    void *p = malloc(1u << 20);
+    fprintf(f, "LIFT_MALLOC_1MB %s\n", p ? "OK" : "FAIL");
+    if (lift_arena_map) {
+        int rc2 = lift_arena_map();
+        fprintf(f, "LIFT_ARENA rc=%d base=%p (custom __libnx_initheap linked)\n", rc2, (void *)guest);
+    } else fprintf(f, "LIFT_ARENA not linked (stock __libnx_initheap)\n");
+    fprintf(f, "LIFT_MIN_DONE\n");
+    fclose(f);
+    return 0;
+}
