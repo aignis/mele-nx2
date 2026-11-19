@@ -271,11 +271,14 @@ void blk_hid(void) {
         {HidNpadIdType_Handheld, "handheld"}, {HidNpadIdType_No1, "p1"}, {HidNpadIdType_No2, "p2"},
         {HidNpadIdType_No3, "p3"}, {HidNpadIdType_No4, "p4"}, {HidNpadIdType_No5, "p5"},
         {HidNpadIdType_No6, "p6"}, {HidNpadIdType_No7, "p7"}, {HidNpadIdType_No8, "p8"}};
+    probe_mark("HID_BEGIN");
     int connected = 0;
     HidNpadIdType first = HidNpadIdType_Handheld;
     u32 first_style = 0;
     for (size_t i = 0; i < sizeof ids / sizeof ids[0]; i++) {
+        { char m[40]; snprintf(m, sizeof m, "HID_NPAD_%s", ids[i].name); probe_mark(m); }
         u32 st = hidGetNpadStyleSet(ids[i].id);
+        probe_mark("HID_STYLE_OK");
         u32 dt = hidGetNpadDeviceType(ids[i].id);
         kv("npad", "%s style=0x%x device_type=0x%x %s", ids[i].name, st, dt, st ? "conectado" : "-");
         if (st) { if (!connected) { first = ids[i].id; first_style = st; } connected++; }
@@ -289,6 +292,7 @@ void blk_hid(void) {
                         : (first_style & HidNpadStyleTag_NpadFullKey) ? HidNpadStyleTag_NpadFullKey
                         : HidNpadStyleTag_NpadJoyDual;
     HidVibrationDeviceHandle vh[2];
+    probe_mark("HID_VIB_INIT");
     Result rc = hidInitializeVibrationDevices(vh, 2, first, tag);
     Result rumble_rc = rc;
     kv_rc("rumble_init", rc);
@@ -297,44 +301,58 @@ void blk_hid(void) {
         if (R_SUCCEEDED(hidGetVibrationDeviceInfo(vh[0], &vi))) kv("rumble_device", "type=%u position=%u", vi.type, vi.position);
     }
     HidSixAxisSensorHandle sh[2];
+    probe_mark("HID_GYRO_HANDLES");
     rc = hidGetSixAxisSensorHandles(sh, (tag == HidNpadStyleTag_NpadJoyDual) ? 2 : 1, first, tag);
     kv_rc("gyro_handles", rc);
     if (R_SUCCEEDED(rc)) {
+#ifdef PROBE_GYRO_START   /* start/stop del sensor: no probado en Switch 2, fuera por defecto */
+        probe_mark("HID_GYRO_START");
         rc = hidStartSixAxisSensor(sh[0]);
         kv_rc("gyro_start", rc);
+        probe_mark("HID_GYRO_STOP");
         if (R_SUCCEEDED(rc)) hidStopSixAxisSensor(sh[0]);
+#else
+        kv("gyro_start", "NO_PROBADO (protegido: PROBE_GYRO_START)");
+#endif
     }
     summary("rumble=%s gyro=%s", R_SUCCEEDED(rumble_rc) ? "SI" : "NO", R_SUCCEEDED(rc) ? "SI" : "NO");
 }
 
 /* ================================================================ 10 audio */
 void blk_audio(void) {
+    probe_mark("AUDIO_INIT");
     Result rc = audoutInitialize();
     kv_rc("audout_init", rc);
     if (R_FAILED(rc)) { summary("audout NO rc=0x%x", (unsigned)rc); return; }
+    probe_mark("AUDIO_QUERY");
     kv("audout_sample_rate", "%u", audoutGetSampleRate());
     kv("audout_channels", "%u", audoutGetChannelCount());
     kv("audout_pcm_format", "%d", (int)audoutGetPcmFormat());
     AudioOutState st;
     if (R_SUCCEEDED(audoutGetAudioOutState(&st))) kv("audout_state", "%d", (int)st);
     summary("audout SI %u Hz %u canales fmt=%d", audoutGetSampleRate(), audoutGetChannelCount(), (int)audoutGetPcmFormat());
+    probe_mark("AUDIO_EXIT");
     audoutExit();
 }
 
 /* ================================================================ 11 e/s */
 void blk_es(void) {
     struct stat st;
+    probe_mark("ES_BEGIN");
     kv("dump", "%s %s", g_ini.dump, stat(g_ini.dump, &st) == 0 ? "existe" : "NO_EXISTE");
     kv("bigfile", "%s", g_ini.bigfile);
     kv("mmap", "NO (newlib/libounce no ofrece mmap de ficheros; solo lectura a buffer)");
+    probe_mark("ES_STAT");
     if (stat(g_ini.bigfile, &st) != 0) {
         block_error("bigfile no encontrado: %s", g_ini.bigfile);
         summary("E/S: bigfile NO encontrado");
     } else {
         kv("bigfile_bytes", "%lld", (long long)st.st_size);
+        probe_mark("ES_FOPEN");
         FILE *f = fopen(g_ini.bigfile, "rb");     /* read only: the dump is never written */
         if (!f) block_error("fopen rb errno=%d", errno);
         else {
+            probe_mark("ES_SEQ_READ");
             size_t bs = 8 * MB;
             u8 *buf = malloc(bs);
             u64 got = 0, t0 = now_ns();
@@ -348,6 +366,7 @@ void blk_es(void) {
             kv("seq_read", "bytes=%llu ms=%llu MBps=%.1f", (unsigned long long)got, (unsigned long long)(dt / 1000000ull), mbs);
             if (mbs > 0) kv("seq_read_227MB_estimado_s", "%.1f", 227.0 / mbs);
             summary("lectura secuencial %.1f MB/s (227 MB ~ %.1f s)", mbs, mbs > 0 ? 227.0 / mbs : 0.0);
+            probe_mark("ES_RANDOM_READ");
             /* random 64 KiB reads */
             u64 span = (u64)st.st_size > 65536 ? (u64)st.st_size - 65536 : 0, seed = 0x9e3779b97f4a7c15ull;
             int reads = 0;
@@ -367,6 +386,7 @@ void blk_es(void) {
     }
     out_checkpoint();
     /* >4 GB file on the SD card (exFAT) - a temporary file, never the dump */
+    probe_mark("ES_STATVFS");
     struct statvfs vf;
     if (statvfs("sdmc:/", &vf) == 0) {
         u64 freeb = (u64)vf.f_bavail * (u64)vf.f_frsize;
@@ -374,11 +394,13 @@ void blk_es(void) {
         if (freeb < 6ull * 1024 * MB) { kv("archivo_mayor_4GB", "NO_PROBADO (menos de 6 GB libres)"); return; }
     }
     const char *tmp = "sdmc:/probe_4g.tmp";
+    probe_mark("ES_4G_OPEN");
     int fd = open(tmp, O_CREAT | O_TRUNC | O_WRONLY, 0644);
     if (fd < 0) { kv("archivo_mayor_4GB", "ERROR open errno=%d", errno); return; }
     kv("archivo_mayor_4GB", "iniciando ftruncate a 4 GiB + 4 KiB");
     out_checkpoint();
     u64 t0 = now_ns();
+    probe_mark("ES_4G_FTRUNCATE");
     int r = ftruncate(fd, (off_t)(4ull * 1024 * MB + 4096));
     int e = errno;
     off_t end = lseek(fd, 0, SEEK_END);

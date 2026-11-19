@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <switch.h>
 
-#define PROBE_VERSION "1.0"
+#define PROBE_VERSION "1.1"
 #define PROBE_LOG     "sdmc:/probe.txt"
 #define PROBE_INI     "sdmc:/probe.ini"
 

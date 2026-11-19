@@ -11,6 +11,7 @@
 static VkInstance g_inst;
 static VkPhysicalDevice g_pd;
 static int g_have_surface_ext;
+static VkSurfaceKHR g_surf;
 static u32 g_dev_api;
 
 static const char *dev_type(VkPhysicalDeviceType t) {
@@ -49,6 +50,16 @@ void blk_vulkan(void) {
     VkResult r = vkCreateInstance(&ci, NULL, &g_inst);
     kv("vkCreateInstance", "%d", (int)r);
     if (r != VK_SUCCESS) { block_error("vkCreateInstance=%d", (int)r); summary("Vulkan NO (instancia %d)", (int)r); return; }
+    /* vulkan-clear crea la superficie VI (nwindowGetDefault) ANTES de enumerar dispositivos;
+     * el driver puede necesitar la ventana para exponer la GPU. */
+    if (g_have_surface_ext) {
+        probe_mark("VK_SURFACE_EARLY");
+        VkViSurfaceCreateInfoNN sci = {.sType = VK_STRUCTURE_TYPE_VI_SURFACE_CREATE_INFO_NN, .window = nwindowGetDefault()};
+        VkResult sr = vkCreateViSurfaceNN(g_inst, &sci, NULL, &g_surf);
+        kv("vkCreateViSurfaceNN_early", "%d", (int)sr);
+        if (sr != VK_SUCCESS) g_surf = VK_NULL_HANDLE;
+    }
+    probe_mark("VK_ENUM_PD");
     u32 npd = 0;
     vkEnumeratePhysicalDevices(g_inst, &npd, NULL);
     kv("physical_devices", "%u", npd);
@@ -259,9 +270,14 @@ void blk_presentacion(void) {
     kv("operation_mode", "%s", appletGetOperationMode() == AppletOperationMode_Console ? "dock" : "handheld");
     if (!g_pd || !g_have_surface_ext) { block_error("sin instancia con VK_NN_vi_surface"); summary("swapchain NO"); return; }
 
-    VkSurfaceKHR surf;
-    VkViSurfaceCreateInfoNN sci = {.sType = VK_STRUCTURE_TYPE_VI_SURFACE_CREATE_INFO_NN, .window = nwindowGetDefault()};
-    VkResult r = vkCreateViSurfaceNN(g_inst, &sci, NULL, &surf);
+    VkSurfaceKHR surf = g_surf;
+    VkResult r = surf ? VK_SUCCESS : VK_ERROR_INITIALIZATION_FAILED;
+    probe_mark("PRES_SURFACE");
+    if (!surf) {
+        VkViSurfaceCreateInfoNN sci = {.sType = VK_STRUCTURE_TYPE_VI_SURFACE_CREATE_INFO_NN, .window = nwindowGetDefault()};
+        r = vkCreateViSurfaceNN(g_inst, &sci, NULL, &surf);
+        g_surf = surf;
+    }
     kv("vkCreateViSurfaceNN", "%d", (int)r);
     if (r != VK_SUCCESS) { block_error("vkCreateViSurfaceNN=%d", (int)r); summary("superficie NO"); return; }
     VkSurfaceCapabilitiesKHR caps;
@@ -301,6 +317,7 @@ void blk_presentacion(void) {
     const char *dext[] = {VK_KHR_SWAPCHAIN_EXTENSION_NAME};
     VkDeviceCreateInfo dci = {.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO, .queueCreateInfoCount = 1, .pQueueCreateInfos = &qci,
                               .enabledExtensionCount = 1, .ppEnabledExtensionNames = dext};
+    probe_mark("PRES_DEVICE");
     VkDevice dev;
     r = vkCreateDevice(g_pd, &dci, NULL, &dev);
     kv("vkCreateDevice", "%d", (int)r);
@@ -314,6 +331,7 @@ void blk_presentacion(void) {
         .imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT,
         .imageSharingMode = VK_SHARING_MODE_EXCLUSIVE, .preTransform = caps.currentTransform,
         .compositeAlpha = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR, .presentMode = VK_PRESENT_MODE_FIFO_KHR, .clipped = VK_TRUE};
+    probe_mark("PRES_SWAPCHAIN");
     VkSwapchainKHR swc;
     r = vkCreateSwapchainKHR(dev, &sw, NULL, &swc);
     kv("vkCreateSwapchainKHR", "%d", (int)r);
@@ -343,6 +361,7 @@ void blk_presentacion(void) {
     VkFence fence;
     vkCreateFence(dev, &fci, NULL, &fence);
 
+    probe_mark("PRES_FRAMES");
     int frames = g_ini.seconds * 60, presented = 0;
     if (frames > 600) frames = 600;
     u64 t0 = 0;
@@ -388,6 +407,7 @@ void blk_presentacion(void) {
     kv("flip_espera_vsync", "%s", (hz > 0 && hz < 75) ? "SI (FIFO limitado por refresco)" : "NO_O_DESCONOCIDO");
     summary("%ux%u %s, FIFO %.1f Hz medidos", caps.currentExtent.width, caps.currentExtent.height,
             appletGetOperationMode() == AppletOperationMode_Console ? "dock" : "handheld", hz);
+    probe_mark("PRES_TEARDOWN");
     vkDeviceWaitIdle(dev);
     vkDestroyFence(dev, fence, NULL);
     vkDestroySemaphore(dev, done, NULL);
@@ -395,5 +415,8 @@ void blk_presentacion(void) {
     vkDestroyCommandPool(dev, pool, NULL);
     vkDestroySwapchainKHR(dev, swc, NULL);
     vkDestroyDevice(dev, NULL);
+    probe_mark("PRES_DESTROY_SURFACE");
     vkDestroySurfaceKHR(g_inst, surf, NULL);
+    g_surf = VK_NULL_HANDLE;
+    probe_mark("PRES_DONE");
 }
