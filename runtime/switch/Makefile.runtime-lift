@@ -13,7 +13,7 @@ APP_VERSION := 1.0
 include $(DEVKITPRO)/libounce/switch2_rules
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
 CFLAGS := -g -Wall -Wextra -O2 -ffunction-sections $(ARCH) $(DEFINES)
-CFLAGS += $(INCLUDE) -D__SWITCH__
+CFLAGS += $(INCLUDE) -D__SWITCH__ -DME1_NRO_FILELIST
 LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH) -Wl,-Map,$(TARGET).map
 LIBS := -lkaihen -lvulkan -lnx
 LIBDIRS := $(PORTLIBS) $(LIBNX)
@@ -24,8 +24,8 @@ export OUTPUT := $(CURDIR)/$(TARGET)
 export TOPDIR := $(CURDIR)
 export VPATH := $(CURDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
 export DEPSDIR := $(CURDIR)/$(BUILD)
-export OFILES_SRC := runtime_lift.o lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o
-export OFILES := runtime_lift.o lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o
+export OFILES_SRC := runtime_lift.o lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+export OFILES := runtime_lift.o lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
 export CFLAGS := $(CFLAGS) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
 export LDFLAGS := $(LDFLAGS)
 export LIBS := $(LIBS)
@@ -53,28 +53,42 @@ OUTPUT := $(TOPDIR)/$(TARGET)
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
 LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH) -Wl,-Map,$(TARGET).map
 VPATH := $(TOPDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/runtime/bare/ooz $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
-OFILES_SRC := runtime_lift.o lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o
-OFILES := runtime_lift.o lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o
+OFILES_SRC := runtime_lift.o lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+OFILES := runtime_lift.o lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
 INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
 LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
 LIBS := -lkaihen -lvulkan -lnx
 LDFLAGS += @$(CORPUS_RSP)
 LD := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-gcc
 CC := $(LD)
-CFLAGS += $(INCLUDE) -D__SWITCH__
+CFLAGS += $(INCLUDE) -D__SWITCH__ -DME1_NRO_FILELIST
 include $(DEVKITPRO)/libounce/switch2_rules
 DEPENDS := $(OFILES:.o=.d)
 all: $(OUTPUT).nro
 $(OUTPUT).nro: $(OUTPUT).elf $(OUTPUT).nacp
 $(OUTPUT).elf: $(OFILES)
-lift_table.c: $(ROOT)/out/me1_arm64.elf $(ROOT)/scripts/gen_lift_table.py
-	@python3 $(ROOT)/scripts/gen_lift_table.py --elf $< -o $@
-	@sha256sum $@ | cut -c1-8 | sed 's/.*/#define TABLE_SRC_SHA256 "&"/' > lift_table_meta.h
-	@entries=$$(sed -n 's/^const uint32_t lift_table_n = \([0-9][0-9]*\)u;/\1/p' $@); printf '#define LIFT_TABLE_ENTRIES_TEXT "%s"\n' "$$entries" >> lift_table_meta.h
-	@touch -d '1 second ago' lift_table_meta.h
-runtime_lift.o: runtime_lift.c lift_table.c
 shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c
 dispatch_gen.o: $(ROOT)/out/lift-gen/dispatch_gen.c
+
+# --- Switch platform copies of the bare HLE (runtime/bare is not edited) ---
+# libc_shims: `hlt #0xf000` semihosting -> nro_sh_call (stdio on sdmc:/me1/ME1/), plus the host-bench patch
+# (bounded wide-format scan, me1_switch_to after thread create) shared with runtime/host.
+sw_libc_shims.c: $(ROOT)/runtime/bare/libc_shims.c $(ROOT)/runtime/host/host_libc_patch.sed $(TOPDIR)/Makefile.runtime-lift
+	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | awk '		BEGIN { host = 0 } 		/^static int64_t sh_call\(uint64_t op, uint64_t \*block\)/ { 			print "extern int64_t nro_sh_call(uint64_t op, uint64_t *block);"; 			print "static int64_t sh_call(uint64_t op, uint64_t *block) { return nro_sh_call(op, block); }"; host = 1; next 		} 		host && /^}/ { host = 0; next } 		!host { print }' | sed -f $(ROOT)/runtime/host/host_libc_patch.sed | sed -e '1s/^\xEF\xBB\xBF//' -e '1i #define ME1_HOST_ROOT "sdmc:/me1/ME1/"' > $@
+sw_gnm_driver.c: $(ROOT)/runtime/bare/gnm/gnm_driver.c $(TOPDIR)/Makefile.runtime-lift
+	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' -e 's/^    st_submits++;/    st_submits++; lift_gnm_submit_hook(st_submits);/' -e '1i extern void lift_gnm_submit_hook(unsigned long long);' $< > $@
+sw_gnm_driver.o: sw_gnm_driver.c
+	@$(CC) $(CFLAGS) -w -I$(ROOT)/runtime/bare/gnm -c $< -o $@
+sw_threads_asm.S: $(ROOT)/runtime/bare/threads.S
+	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< > $@
+sw_threads_asm.o: sw_threads_asm.S
+	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
+# FIOS directory index of the dump (sceFiosDHOpen needs it; semihosting cannot list directories).
+DUMP_ME1 := $(abspath $(ROOT)/../UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1)
+filelist.txt: $(ROOT)/tools/gen_filelist.py
+	@python3 $(ROOT)/tools/gen_filelist.py $(DUMP_ME1) $@
+nro_filelist.o: nro_filelist.S filelist.txt
+	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 sw_%.c: $(ROOT)/runtime/bare/%.c
 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< > $@
 sw_%.o: sw_%.c
@@ -89,8 +103,8 @@ sw_trampoline.S: $(ROOT)/runtime/bare/trampoline.S
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' -e '/^\\name:/{n;s/.*/    adr x16, 9f\n    b lift_stub_common\n9: .asciz "\\name"/}' $< > $@
 sw_trampoline.o: sw_trampoline.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
-  bare_dispatch_guest.S: $(ROOT)/runtime/bare/dispatch_guest.S Makefile.runtime-lift
-	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< | awk '{ print; if ($$0 == "    bl   me1_diag_block") print "    ldr  x0, [sp, #16]" }' > $@
+  bare_dispatch_guest.S: $(ROOT)/runtime/bare/dispatch_guest.S $(TOPDIR)/Makefile.runtime-lift
+	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< | awk '{ if ($$0 == "    bl   me1_diag_block") { print "    bl   lift_diag_block"; print "    ldr  x0, [sp, #16]" } else print }' > $@
 bare_dispatch_guest.o: bare_dispatch_guest.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 bare_guest_call.o: $(ROOT)/runtime/bare/guest_call.S

@@ -27,7 +27,7 @@ void me1_memcpy_note(uint64_t n) { (void)n; }   /* pd3_entry.c diagnostic hook *
  * generated from the real dump, so FIOS directory enumeration stays real. */
 const uint8_t toc_blob_start[1] = {0};
 extern const uint8_t toc_blob_end[] __attribute__((alias("toc_blob_start")));
-#ifndef ME1_HOST_BENCH
+#if !defined(ME1_HOST_BENCH) && !defined(ME1_NRO_FILELIST)
 const char filelist_start[1] = {0};
 extern const char filelist_end[] __attribute__((alias("filelist_start")));
 #endif

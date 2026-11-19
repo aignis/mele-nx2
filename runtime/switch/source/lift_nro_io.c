@@ -1,0 +1,200 @@
+/* Platform layer of runtime-lift.nro (Switch 2): everything the bare runtime gets from QEMU
+ * semihosting and its timer IRQ, rewritten over libnx/libounce.  Nothing here edits runtime/bare.
+ *
+ *  nro_sh_call     : replaces libc_shims' `hlt #0xf000` (open/close/read/seek/size) with stdio on
+ *                    sdmc:/me1/ME1/<path> (the dump's ME1 folder copied as-is) and emits the
+ *                    LIFT_PHASE marks (localization, GlobalShaderCache-Orbis.bin).
+ *  lift_diag_block : per-thread executed-block counter + last block (called from the indirect
+ *                    dispatch of the lifted code, see bare_dispatch_guest.S in the Makefile).
+ *  lift_gnm_submit_hook : first GNM submit mark (the gnm driver copy is patched by sed).
+ *  lift_log_*      : one log, two sinks. Every printf/puts of the runtime (stdout/stderr devoptab)
+ *                    is appended to a RAM ring, flushed to sdmc:/runtime-lift.log by the sampler
+ *                    thread and written straight to the nxlink socket (TCP 28771) when attached.
+ *  lift_sampler_*  : an OS thread that every second prints blocks/HLE/switch deltas per guest
+ *                    thread so a freeze is visible (blocks_delta=0) without a debugger. */
+#include <switch.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <sys/iosupport.h>
+
+extern int me1_current_slot(void);
+extern unsigned lift_hle_calls, lift_thread_switches;
+extern const char *lift_last_shim;
+
+/* ---------------------------------------------------------------- log */
+#define LOG_RING (512u * 1024u)
+static char g_ring[LOG_RING];
+static unsigned g_ring_len;
+static volatile int g_ring_lock;
+static int g_sd_fd = -1;
+static unsigned long long g_dropped;
+static const devoptab_t *g_orig_out, *g_orig_err;
+static devoptab_t g_tee_out, g_tee_err;
+static int g_nxlink_ok;
+
+static void ring_lock(void) { while (__atomic_test_and_set(&g_ring_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000); }
+static void ring_unlock(void) { __atomic_clear(&g_ring_lock, __ATOMIC_RELEASE); }
+
+void lift_log_flush(void) {
+    static char tmp[LOG_RING];
+    unsigned n;
+    ring_lock();
+    n = g_ring_len;
+    if (g_sd_fd < 0) { ring_unlock(); return; }           /* keep buffering until the SD is open */
+    memcpy(tmp, g_ring, n);
+    g_ring_len = 0;
+    ring_unlock();
+    if (n) { ssize_t w = write(g_sd_fd, tmp, n); (void)w; fsync(g_sd_fd); }
+}
+
+static void ring_append(const char *p, size_t n) {
+    ring_lock();
+    if (g_ring_len + n > LOG_RING) {                      /* SD not ready or too slow: drop, but say so */
+        g_dropped += n;
+    } else { memcpy(g_ring + g_ring_len, p, n); g_ring_len += (unsigned)n; }
+    ring_unlock();
+}
+
+static ssize_t tee_write(struct _reent *r, void *fd, const char *p, size_t n) {
+    ring_append(p, n);
+    const devoptab_t *o = g_orig_out;
+    return (o && o->write_r) ? o->write_r(r, fd, p, n) : (ssize_t)n;
+}
+
+/* SD first (works without a PC), then nxlink (best effort). */
+void lift_log_open_sd(const char *path) {
+    int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    if (fd >= 0) { ring_lock(); g_sd_fd = fd; ring_unlock(); lift_log_flush(); }
+}
+
+int lift_log_attach_nxlink(void) {
+    g_nxlink_ok = R_SUCCEEDED(nxlinkStdio()) ? 1 : 0;
+    g_orig_out = devoptab_list[STD_OUT];
+    g_orig_err = devoptab_list[STD_ERR];
+    if (g_orig_out) { g_tee_out = *g_orig_out; g_tee_out.write_r = tee_write; devoptab_list[STD_OUT] = &g_tee_out; }
+    if (g_orig_err) { g_tee_err = *g_orig_err; g_tee_err.write_r = tee_write; devoptab_list[STD_ERR] = &g_tee_err; }
+    setvbuf(stdout, NULL, _IOLBF, 0);                     /* line-buffered: lines survive a hang */
+    return g_nxlink_ok;
+}
+
+/* Marks emitted before the SD/nxlink sinks exist (userAppInit, first line of main). */
+void lift_log_early(const char *s) { ring_append(s, strlen(s)); ring_append("\n", 1); lift_log_flush(); }
+
+void lift_log_line(const char *s) { printf("%s\n", s); fflush(stdout); }
+
+/* ---------------------------------------------------------------- phases */
+static unsigned g_phase_bits;
+static void phase(unsigned bit, const char *name, const char *detail) {
+    if (g_phase_bits & bit) return;
+    g_phase_bits |= bit;
+    printf("LIFT_PHASE %s %s\n", name, detail ? detail : "");
+    fflush(stdout);
+}
+
+void lift_gnm_submit_hook(uint64_t n) {
+    if (n == 1) phase(8, "GNM_FIRST_SUBMIT", NULL);
+}
+
+/* ------------------------------------------------------- semihosting -> stdio */
+#define NRO_MAXF 64
+static FILE *g_files[NRO_MAXF];
+static unsigned g_open_logged;
+
+static int64_t alloc_fd(FILE *f) {
+    for (int i = 1; i < NRO_MAXF; i++) if (!g_files[i]) { g_files[i] = f; return i; }
+    return -1;
+}
+static FILE *get_fd(uint64_t fd) { return (fd > 0 && fd < NRO_MAXF) ? g_files[fd] : NULL; }
+
+/* Same contract as the QEMU/host path: op 1 open, 2 close, 6 read (returns bytes NOT read),
+ * 0x0a seek, 0x0c length, anything else fails (0x15 command line: no debug switches). */
+int64_t nro_sh_call(uint64_t op, uint64_t *block) {
+    switch (op) {
+    case 0x01: {
+        const char *path = (const char *)(uintptr_t)block[0];
+        phase(1, "FIRST_FILE_OPEN", path);
+        if (path && (strstr(path, "Coalesced_INT") || strstr(path, "/Localization") || strstr(path, "Loc_INT") ||
+                     strstr(path, "_INT.")))
+            phase(2, "LOCALIZATION", path);
+        if (path && strstr(path, "GlobalShaderCache-Orbis.bin")) phase(4, "GLOBALSHADERCACHE", path);
+        FILE *f = path ? fopen(path, "rb") : NULL;
+        int64_t fd = f ? alloc_fd(f) : -1;
+        if (f && fd < 0) { fclose(f); }
+        if (g_open_logged < 400) {
+            g_open_logged++;
+            printf("LIFT_FILE open %s -> %lld\n", path ? path : "(null)", (long long)fd);
+        }
+        return fd;
+    }
+    case 0x02: { FILE *f = get_fd(block[0]); if (!f) return -1; fclose(f); g_files[block[0]] = NULL; return 0; }
+    case 0x06: {
+        FILE *f = get_fd(block[0]);
+        if (!f) return -1;
+        size_t got = fread((void *)(uintptr_t)block[1], 1, (size_t)block[2], f);
+        return (int64_t)(block[2] - got);
+    }
+    case 0x0a: { FILE *f = get_fd(block[0]); return (f && fseek(f, (long)block[1], SEEK_SET) == 0) ? 0 : -1; }
+    case 0x0c: {
+        FILE *f = get_fd(block[0]);
+        if (!f) return -1;
+        long cur = ftell(f);
+        if (fseek(f, 0, SEEK_END)) return -1;
+        long n = ftell(f);
+        fseek(f, cur, SEEK_SET);
+        return n;
+    }
+    default: return -1;
+    }
+}
+
+/* ------------------------------------------------------ per-thread block counters */
+#define DIAG_SLOTS 64              /* index = me1_current_slot() + 1 (0 = main fiber) */
+static uint64_t g_blocks[DIAG_SLOTS], g_last_block[DIAG_SLOTS];
+void lift_diag_block(uint64_t block) {
+    int s = me1_current_slot() + 1;
+    if (s < 0 || s >= DIAG_SLOTS) s = DIAG_SLOTS - 1;
+    g_blocks[s]++;
+    g_last_block[s] = block;
+}
+
+/* ---------------------------------------------------------------- sampler thread */
+static Thread g_sampler;
+static volatile int g_sampler_run;
+static uint64_t g_prev[DIAG_SLOTS];
+
+static void sampler_main(void *arg) {
+    (void)arg;
+    unsigned sec = 0, same = 0;
+    while (g_sampler_run) {
+        svcSleepThread(1000000000ll);
+        sec++;
+        uint64_t total = 0;
+        for (int i = 0; i < DIAG_SLOTS; i++) total += g_blocks[i];
+        static uint64_t last_total;
+        same = (total == last_total) ? same + 1 : 0;
+        last_total = total;
+        printf("LIFT_SAMPLE sec=%u blocks=%llu hle=%u switches=%u last_shim=%s slot=%d%s\n", sec,
+               (unsigned long long)total, lift_hle_calls, lift_thread_switches,
+               lift_last_shim ? lift_last_shim : "-", me1_current_slot(),
+               same >= 3 ? " FROZEN_BLOCKS_UNCHANGED" : "");
+        for (int i = 0; i < DIAG_SLOTS; i++) {
+            if (!g_blocks[i] && !g_prev[i]) continue;
+            printf("LIFT_THREAD_SAMPLE slot=%d blocks=%llu delta=%llu last_block=0x%llx\n", i - 1,
+                   (unsigned long long)g_blocks[i], (unsigned long long)(g_blocks[i] - g_prev[i]),
+                   (unsigned long long)g_last_block[i]);
+            g_prev[i] = g_blocks[i];
+        }
+        if (g_dropped) printf("LIFT_LOG_DROPPED bytes=%llu\n", g_dropped);
+        fflush(stdout);
+        lift_log_flush();
+    }
+}
+
+int lift_sampler_start(void) {
+    g_sampler_run = 1;
+    if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x10000, 0x2C, -2))) return -1;
+    return R_SUCCEEDED(threadStart(&g_sampler)) ? 0 : -2;
+}
