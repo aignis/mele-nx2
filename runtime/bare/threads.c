@@ -251,6 +251,9 @@ void me1_thread_diag(void) {
     for (int i = 0; i < THREAD_MAX; i++)
         if (g_threads[i].state != TH_FREE)
             me1_log("[thrdiag] slot_state=", (uint64_t)(((unsigned)i << 8) | (unsigned)g_threads[i].state));
+    for (int i = 0; i < THREAD_MAX; i++)
+        if (g_threads[i].state != TH_FREE)
+            me1_log("[thrdiag] slot_fn=", ((uint64_t)i << 48) | (g_threads[i].guest_fn & 0xffffffffffffull));
     me1_log("[thrdiag] main_state=", (uint64_t)g_main_state);
 }
 

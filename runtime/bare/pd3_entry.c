@@ -257,6 +257,72 @@ static int str_eq_pd(const char *a, const char *b) {
     while (*a && *a == *b) { a++; b++; }
     return *a == *b;
 }
+/* Per-thread HLE statistics (diagnostic only, no behaviour change). Counts crossings per
+ * (thread slot, import), notes errors from sce* calls, and remembers which import each
+ * thread is currently inside (a thread parked in a wait shows up as in=<name>). Reported
+ * with the 250k-crossing [prof] window as [thrprof] lines. */
+#define HS_SLOTS 64   /* slot+1; index 0 = main thread (slot -1) */
+#define HS_TAB 1024
+typedef struct { const char *name; unsigned slot; unsigned n, errs; uint64_t lastret; } HsEnt;
+static HsEnt hs_tab[HS_TAB];
+static const char *hs_in[HS_SLOTS];
+static uint64_t hs_in_gret[HS_SLOTS], hs_in_hits[HS_SLOTS];
+static const char *hs_last[HS_SLOTS];
+static uint64_t hs_last_gret[HS_SLOTS];
+static unsigned hs_err_logged;
+static unsigned hs_idx(int slot) { unsigned s = (unsigned)(slot + 1); return s < HS_SLOTS ? s : HS_SLOTS - 1; }
+static void hs_enter(int slot, const char *name, uint64_t gret, unsigned hn) {
+    unsigned s = hs_idx(slot);
+    hs_in[s] = name; hs_in_gret[s] = gret; hs_in_hits[s] = hn;
+    hs_last[s] = name; hs_last_gret[s] = gret;
+}
+static void hs_leave(int slot, const char *name, uint64_t ret) {
+    unsigned s = hs_idx(slot);
+    hs_in[s] = 0;
+    unsigned h = (unsigned)((((uintptr_t)name >> 3) * 2654435761u) + s * 40503u) & (HS_TAB - 1);
+    HsEnt *e = 0;
+    for (unsigned k = 0; k < HS_TAB; k++, h = (h + 1) & (HS_TAB - 1)) {
+        if (hs_tab[h].name == name && hs_tab[h].slot == s) { e = &hs_tab[h]; break; }
+        if (!hs_tab[h].name) { e = &hs_tab[h]; e->name = name; e->slot = s; break; }
+    }
+    if (!e) return;
+    e->n++; e->lastret = ret;
+    if (name && name[0] == 's' && name[1] == 'c' && name[2] == 'e' &&
+        ((ret >> 32) == 0 || (ret >> 32) == 0xffffffffu) && (int32_t)ret < 0) {   /* 64-bit counters are not errors */
+        if (e->errs++ < 2 && hs_err_logged < 200) {
+            hs_err_logged++;
+            puts_uart("[hleerr] slot="); putdec((uint64_t)s - 1u); puts_uart(" "); puts_uart(name);
+            puts_uart(" ret=0x"); puthex(ret); puts_uart("\n");
+        }
+    }
+}
+static void hs_report(void) {
+    for (unsigned s = 0; s < HS_SLOTS; s++) {
+        unsigned tot = 0;
+        for (unsigned k = 0; k < HS_TAB; k++) if (hs_tab[k].name && hs_tab[k].slot == s) tot += hs_tab[k].n;
+        if (!tot && !hs_in[s]) continue;
+        puts_uart("[thrprof] slot="); putdec(s == 0 ? 0xffffu : (uint64_t)s - 1u);
+        puts_uart(" calls="); putdec(tot);
+        puts_uart(" in="); puts_uart(hs_in[s] ? hs_in[s] : "-");
+        if (hs_in[s]) { puts_uart(" since_hit="); putdec(hs_in_hits[s]); puts_uart(" gret=0x"); puthex(hs_in_gret[s]); }
+        puts_uart(" last="); puts_uart(hs_last[s] ? hs_last[s] : "-");
+        puts_uart(" lgret=0x"); puthex(hs_last_gret[s]);
+        puts_uart(" top:");
+        for (int t = 0; t < 6; t++) {
+            unsigned best = 0, bi = 0;
+            for (unsigned k = 0; k < HS_TAB; k++)
+                if (hs_tab[k].name && hs_tab[k].slot == s && hs_tab[k].n > best) { best = hs_tab[k].n; bi = k; }
+            if (!best) break;
+            puts_uart(" "); puts_uart(hs_tab[bi].name); puts_uart("="); putdec(best);
+            if (hs_tab[bi].errs) { puts_uart("(err="); putdec(hs_tab[bi].errs); puts_uart(" last=0x"); puthex(hs_tab[bi].lastret); puts_uart(")"); }
+            hs_tab[bi].n = 0;
+        }
+        for (unsigned k = 0; k < HS_TAB; k++)
+            if (hs_tab[k].name && hs_tab[k].slot == s) hs_tab[k].n = 0;
+        puts_uart("\n");
+    }
+}
+
 void host_shim_hit(const void *shim, uint64_t site) {
     /* P-D35: shim_args is one global buffer written by the trampoline. A cooperative
      * switch (the preemption below, or a shim that yields: usleep, WaitEqueue, sema
@@ -368,6 +434,7 @@ void host_shim_hit(const void *shim, uint64_t site) {
               putdec(diag_memcpy_bins[3]); puts_uart(","); putdec(diag_memcpy_bins[4]);
               puts_uart(" recomp="); putdec((uint64_t)recomp_lookup_calls); }
             puts_uart("\n");
+            hs_report();
         }
     }
     if ((hnow % 200000u) == 0) {
@@ -435,7 +502,12 @@ void host_shim_hit(const void *shim, uint64_t site) {
             puts_uart(" hits="); putdec(hits); puts_uart("\n");
             watch_last = *w;
         }
-        shim_ret = hle_dispatch(name, A);
+        {
+            int hs_slot = me1_current_slot();
+            hs_enter(hs_slot, name, (A[7] + 8 <= GUEST_SIZE) ? *(uint64_t *)(void *)(guest + A[7]) : 0, hnow);
+            shim_ret = hle_dispatch(name, A);
+            hs_leave(hs_slot, name, shim_ret);
+        }
         if (*w != watch_last) {
             puts_uart("[watch] 2777c00 ");
             puthex(watch_last); puts_uart(" -> "); puthex(*w);
@@ -745,6 +817,7 @@ extern int me1_preempt_enabled;
 extern void me1_diag_sample(uint64_t host_pc);
 static uint64_t irq_ticks, irq_preempts;
 static uint64_t prof_pc[64];
+static int prof_slot[64];
 static unsigned prof_n;
 
 void timer_start(void) {
@@ -777,7 +850,7 @@ void me1_irq(uint64_t *frame) {
     uint64_t elr = frame[31];
     int in_lift = elr >= (uint64_t)(uintptr_t)__lift_begin && elr < (uint64_t)(uintptr_t)__lift_end;
     if ((irq_ticks % 2500u) == 0) { diag_pc = elr; diag_tick = irq_ticks; diag_pending = 1; }
-    if (in_lift && prof_n < 64 && (irq_ticks % 50u) == 0) prof_pc[prof_n++] = elr;
+    if (in_lift && prof_n < 64 && (irq_ticks % 50u) == 0) { prof_slot[prof_n] = me1_current_slot(); prof_pc[prof_n++] = elr; }
     if (in_lift && me1_preempt_enabled) {
         irq_preempts++;
         me1_irq_mark(1);
@@ -789,7 +862,7 @@ void me1_irq(uint64_t *frame) {
 void me1_irq_report(void) {
     puts_uart("[sched] ticks="); putdec(irq_ticks);
     puts_uart(" preempts="); putdec(irq_preempts); puts_uart("\n");
-    for (unsigned i = 0; i < prof_n; i++) { puts_uart("[pcsample] "); sym_host(prof_pc[i]); puts_uart("\n"); }
+    for (unsigned i = 0; i < prof_n; i++) { puts_uart("[pcsample] slot="); putdec(prof_slot[i] < 0 ? 0xffffu : (uint64_t)prof_slot[i]); puts_uart(" "); sym_host(prof_pc[i]); puts_uart("\n"); }
     prof_n = 0;
 }
 
