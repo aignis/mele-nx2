@@ -13,6 +13,7 @@ extern void _fn_0xb3ded0(void);
 extern int lift_patch_imports(void);
 extern unsigned lift_hle_calls, lift_thread_switches;
 extern const char *lift_last_shim;
+extern void me1_host_dump_threads(uint64_t flag, unsigned reads, unsigned changes);
 extern uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp,
                               uint64_t rdi, uint64_t rsi, uint64_t rdx);
 
@@ -49,6 +50,26 @@ static void host_fault(int signal_number, siginfo_t *info, void *context) {
  * lifted corpus has no architectural guest RIP register: its current lifted host
  * PC identifies the guest block through the ELF symbol table. */
 static volatile sig_atomic_t host_sample_count;
+static volatile sig_atomic_t host_flag_reads;
+static volatile sig_atomic_t host_flag_changes;
+static uint32_t host_flag_last;
+static int host_flag_seen;
+static void host_flag_observe(void) {
+    uint32_t value = *(volatile uint32_t *)(guest + 0x26012b8u);
+    host_flag_reads++;
+    if (host_flag_seen && value != host_flag_last) {
+        host_flag_changes++;
+        dprintf(STDOUT_FILENO, "HOST_FLAG_CHANGE n=%d old=0x%08x new=0x%08x\n",
+                (int)host_flag_changes, host_flag_last, value);
+    }
+    host_flag_last = value;
+    host_flag_seen = 1;
+}
+static void host_stop(int signal_number) {
+    (void)signal_number;
+    me1_host_dump_threads(host_flag_last, (unsigned)host_flag_reads, (unsigned)host_flag_changes);
+    _exit(124);
+}
 static void host_sample_guest_stack(uint64_t base, uint64_t sp) {
     if (sp >= LIFT_GUEST_SIZE || sp + 8u > LIFT_GUEST_SIZE) return;
     dprintf(STDOUT_FILENO, "HOST_GUEST_STACK");
@@ -64,6 +85,7 @@ static void host_sample(int signal_number, siginfo_t *info, void *context) {
     (void)signal_number; (void)info;
     ucontext_t *uc = (ucontext_t *)context;
     if (!uc) return;
+    host_flag_observe();
     dprintf(STDOUT_FILENO,
             "HOST_SAMPLE n=%d host_pc=0x%llx x19=0x%llx x26=0x%llx x27=0x%llx x28=0x%llx\n",
             ++host_sample_count, (unsigned long long)uc->uc_mcontext.pc,
@@ -101,6 +123,10 @@ int main(void) {
     sigemptyset(&action.sa_mask);
     sigaction(SIGSEGV, &action, NULL);
     sigaction(SIGBUS, &action, NULL);
+    struct sigaction stop_action = {0};
+    stop_action.sa_handler = host_stop;
+    sigemptyset(&stop_action.sa_mask);
+    sigaction(SIGINT, &stop_action, NULL);
     host_enable_samples();
 
     printf("HOST_LINK_OK\n");

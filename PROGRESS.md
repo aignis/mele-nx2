@@ -773,6 +773,11 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 ### Arena: reserva robusta y diagnóstico (2026-11-19, E2)
 - Consola: `aligned_alloc(2 MiB, 0xe0000000)` -> ENOMEM con heap override 0x22e75d000 (`out/console/*.log-0`). `lift_arena_map` ahora prueba `malloc(size+2 MiB)` alineado a mano, luego `aligned_alloc(64 KiB)` y `aligned_alloc(2 MiB)`; registra cada intento con errno (`LIFT_ARENA_TRY`) y el heap libre aproximado antes y después (`LIFT_HEAP`: `svcGetInfo` total/used + `mallinfo`). Si todo falla, solo SONDEA 3,0/2,5/2,0 GiB y el total en trozos de 64 MiB (`LIFT_ARENA_PROBE`); no se ejecuta el guest con una arena menor: el guest necesita exactamente 0xe0000000 (`GUEST_SIZE` fijo en libc_shims/heapwatch; la arena de memoria directa es 0x40000000..0xE0000000 y los buffers GNM caen ahí).
 - `runtime-lift-min` escribe ese log en `sdmc:/runtime-lift-min.heap.log` (más nxlink si hay).
+
+### Sondeo dinámico de la bandera 0x26012b8 (20-nov-2026)
+- Corrida única `runtime/host/build/qemu-flag-120s.log`: `ME1_ENTRY=0x80`, muestreo de 1 s, 124 lecturas host durante ~120 s. La bandera cambió una vez de `0xffffffff` a `0x00000000` y permaneció en cero; valor final `0x00000000`.
+- En la parada, el hilo principal está `RUNNABLE` en su función `0x80`; los 15 workers vivos son slots 0--14 `RUNNABLE` y slot 15 `RUNNING` en `_fn_0x16446c0`. El slot 15 tenía como último HLE `sceKernelGetProcessTimeCounter`; los demás no estaban dentro de un HLE en el instante del volcado.
+- Las trazas de espera muestran al principal repitiendo `sceKernelUsleep(1)` desde `_fn_0x256b0`/retorno `0x256ea`; no aparece `HOST_HLE_UNIMPL`. El run no demuestra un setter bloqueado: dinámicamente no se observa ningún hilo detenido en HLE ausente ni una escritura posterior de la bandera.
 # Verificación QEMU posterior al sondeo (20-nov-2026)
 - Corrida válida única `runtime/host/build/qemu-next-300s.log`: `ME1_ENTRY=0x80`, `ME1_SAMPLE_MS=1000`, 300 s nominales, 309 muestras y 64 trazas de espera; no se regeneró el corpus.
 - Tras finalizar `_fn_0x1644320`, el hilo principal queda en `_fn_0x256b0`, bucle en `0x256e0`, llamando `sceKernelUsleep(1)` desde retorno guest `0x256ea` y esperando que la bandera global guest `0x26012b8` deje de ser cero. No alcanza `GlobalShaderCache-Orbis.bin`, submit ni flip.

@@ -33,7 +33,13 @@ $(BUILD):
 
 $(BUILD)/main.o: main.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
-$(BUILD)/lift_%.o: $(SRC)/lift_%.c | $(BUILD)
+
+# Host-only dynamic diagnostics.  Keep the Switch source untouched: compile a
+# generated copy with a final fibre-table dump used by the QEMU probe.
+$(BUILD)/lift_threads.c: $(SRC)/lift_threads.c Makefile
+	@awk '1; END { print ""; print "extern const char *lift_last_shim;"; print "static const char *host_thread_state(int s) { return s == TH_RUNNABLE ? \"RUNNABLE\" : s == TH_RUNNING ? \"RUNNING\" : s == TH_DONE ? \"DONE\" : \"FREE\"; }"; print "void me1_host_dump_threads(uint64_t flag, unsigned reads, unsigned changes) {"; print "    printf(\"HOST_FLAG_FINAL value=0x%08llx reads=%u changes=%u current_slot=%d last_hle=%s\\n\", (unsigned long long)flag, reads, changes, g_current_idx, lift_last_shim ? lift_last_shim : \"-\");"; print "    printf(\"HOST_THREAD_STATE main= %s fn=0x80 hle=see_wait_trace\\n\", host_thread_state(g_main_state));"; print "    for (int i = 0; i < THREAD_MAX; i++) if (g_threads[i].state != TH_FREE) printf(\"HOST_THREAD_STATE slot=%d state=%s fn=0x%llx sp=0x%llx hle=%s current=%d\\n\", i, host_thread_state(g_threads[i].state), (unsigned long long)g_threads[i].guest_fn, (unsigned long long)g_threads[i].guest_sp, i == g_current_idx && lift_last_shim ? lift_last_shim : \"not-in-HLE\", i == g_current_idx);"; print "    fflush(stdout);"; print "}"; }' $< > $@
+
+$(BUILD)/lift_%.o: $(BUILD)/lift_%.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/lift_dispatch_support.o: $(SRC)/lift_dispatch_support.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
