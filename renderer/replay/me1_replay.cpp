@@ -20,6 +20,7 @@
 #include <set>
 #include <sstream>
 #include <stdexcept>
+#include <tuple>
 #include <string>
 #include <vector>
 
@@ -199,9 +200,16 @@ struct Capture {
         for (uint32_t i = 0; i < nrange; ++i) {
             if (off + 16 > bytes.size()) throw std::runtime_error("truncated range table");
             const uint64_t guest = u64(bytes, off);
-            const uint64_t size = u64(bytes, off + 8);
+            uint64_t size = u64(bytes, off + 8);
             off += 16;
-            if (size > bytes.size() - off) throw std::runtime_error("truncated range data");
+            if (size > bytes.size() - off) {
+                // The semihosting write of a >2 GiB range can be cut short; keep the part that
+                // was written (last range only) so the replay still works.
+                if (i + 1 != nrange) throw std::runtime_error("truncated range data");
+                std::cerr << "warning: last capture range truncated: " << (bytes.size() - off)
+                          << " of " << size << " bytes present\n";
+                size = bytes.size() - off;
+            }
             ranges.push_back({guest, size, off});
             off += static_cast<size_t>(size);
         }
@@ -966,6 +974,47 @@ TranslatedShader load_spirv_module(const std::string& path, const std::string& l
     return result;
 }
 
+// Shrinks the trailing array of the push-constant block (buf_sizes) so that the block fits
+// `limit` bytes. gcn_push_data is 280 bytes; desktop GPUs expose 256. The array length is
+// replaced by a fresh OpConstant, because the old constant may be shared with other uses.
+std::vector<uint32_t> fit_push_block(const std::vector<uint32_t>& in, uint32_t limit) {
+    std::vector<uint32_t> spv = in;
+    if (spv.size() < 5) return spv;
+    std::map<uint32_t, uint32_t> ptr_pointee, const_val, const_type;
+    std::map<uint32_t, std::pair<size_t, uint32_t>> array_at;   // id -> (word index, length id)
+    uint32_t push_struct = 0;
+    std::map<std::pair<uint32_t, uint32_t>, uint32_t> member_offset;
+    std::map<uint32_t, std::vector<uint32_t>> struct_members;
+    std::vector<std::pair<uint32_t, uint32_t>> push_vars;       // (var type id)
+    for (size_t i = 5; i < spv.size();) {
+        const uint32_t op = spv[i] & 0xffff, n = spv[i] >> 16;
+        if (n == 0 || i + n > spv.size()) return in;
+        if (op == 32 && n >= 4) ptr_pointee[spv[i + 1]] = spv[i + 3];          // OpTypePointer
+        if (op == 43 && n >= 4) { const_type[spv[i + 2]] = spv[i + 1]; const_val[spv[i + 2]] = spv[i + 3]; }
+        if (op == 28 && n == 4) array_at[spv[i + 1]] = {i, spv[i + 3]};          // OpTypeArray
+        if (op == 30) struct_members[spv[i + 1]].assign(spv.begin() + i + 2, spv.begin() + i + n);
+        if (op == 72 && n >= 5 && spv[i + 3] == 35) member_offset[{spv[i + 1], spv[i + 2]}] = spv[i + 4];
+        if (op == 59 && n >= 4 && spv[i + 3] == 9) push_vars.push_back({spv[i + 1], spv[i + 2]});
+        i += n;
+    }
+    for (auto& v : push_vars) { auto it = ptr_pointee.find(v.first); if (it != ptr_pointee.end()) push_struct = it->second; }
+    if (!push_struct || !struct_members.count(push_struct)) return in;
+    const auto& mem = struct_members[push_struct];
+    const uint32_t last = static_cast<uint32_t>(mem.size() - 1);
+    auto arr = array_at.find(mem[last]);
+    auto off = member_offset.find({push_struct, last});
+    if (arr == array_at.end() || off == member_offset.end() || !const_val.count(arr->second.second)) return in;
+    const uint32_t len = const_val[arr->second.second];
+    if (off->second + len * 4 <= limit || limit <= off->second) return in;
+    const uint32_t new_len = (limit - off->second) / 4;
+    const uint32_t new_id = spv[3]++;
+    const size_t at = arr->second.first;
+    spv[at + 3] = new_id;
+    const uint32_t ins[4] = {(4u << 16) | 43u, const_type[arr->second.second], new_id, new_len};
+    spv.insert(spv.begin() + at, ins, ins + 4);
+    return spv;
+}
+
 // A compiled GCN compute shader plus its resource binding table. The gcn_shader
 // handle is kept alive so the draw-time flatbuf/sharp queries can run during the
 // Vulkan dispatch pass; the caller destroys it afterwards.
@@ -1071,6 +1120,10 @@ struct ComputePassResources {
     // Storage images the dispatches wrote, keyed by guest base address, so the
     // draw pass can read the compute output back into the sampled texture.
     std::map<uint64_t, CsStorageOutput> storage_outputs;
+    // One persistent resource per guest surface/buffer, shared by all dispatches, so the
+    // output of one dispatch is the input of the next (the 18 dispatches form a chain).
+    std::map<uint64_t, std::pair<VkBufferResource, uint64_t>> shared_buffers;   // base -> (buf, bytes)
+    std::map<std::tuple<uint64_t, uint32_t, uint32_t, int>, VkImageResource> shared_images;
 
     void destroy(VkDevice device) {
         if (pool) { vkDestroyDescriptorPool(device, pool, nullptr); pool = VK_NULL_HANDLE; }
@@ -1090,6 +1143,7 @@ struct ComputePassResources {
         }
         modules.clear(); set_layouts.clear(); pipeline_layouts.clear(); pipelines.clear();
         buffers.clear(); images.clear(); samplers.clear(); storage_outputs.clear();
+        shared_buffers.clear(); shared_images.clear();
     }
 };
 
@@ -1238,8 +1292,9 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
         res.pipeline_layouts.push_back(pl);
 
         VkShaderModuleCreateInfo smi{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
-        smi.codeSize = cs.spirv.size() * sizeof(uint32_t);
-        smi.pCode = cs.spirv.data();
+        const std::vector<uint32_t> fitted = fit_push_block(cs.spirv, push_size);
+        smi.codeSize = fitted.size() * sizeof(uint32_t);
+        smi.pCode = fitted.data();
         VkShaderModule module = VK_NULL_HANDLE;
         vk_check(vkCreateShaderModule(device, &smi, nullptr, &module), "vkCreateShaderModule(CS)");
         res.modules.push_back(module);
@@ -1317,6 +1372,44 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                              VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 0, nullptr, 0, nullptr, 1, &b);
     }
 
+    // Pre-scan: resolve every V# through the ud12 descriptor tables (flatbuf) and allocate one
+    // buffer per guest base address, sized to the largest V# that references it and
+    // initialised from the captured memory.
+    {
+        std::map<uint64_t, uint64_t> max_size;
+        for (uint32_t d = 0; d < n; ++d) {
+            const auto it = by_addr.find(dispatches[d].code_addr);
+            if (it == by_addr.end()) continue;
+            const ComputeShader& cs = compute[it->second];
+            std::vector<uint32_t> fb(std::max<size_t>(cs.info.flatbuf_size_dw, 16), 0);
+            if (!gcn_shader_build_flatbuf(cs.handle, dispatches[d].user_data, capture_read_guest,
+                                          const_cast<Capture*>(&cap), fb.data(), fb.size()))
+                continue;
+            for (size_t b = 0; b < cs.buffers.size(); ++b) {
+                if (cs.buffers[b].type != GCN_BUFFER_GUEST) continue;
+                uint32_t vs[4]{};
+                gcn_buffer_desc bd{};
+                if (!gcn_shader_fetch_buffer_sharp(cs.handle, static_cast<uint32_t>(b), fb.data(),
+                                                   cs.code_addr, vs))
+                    continue;
+                gcn_decode_buffer(vs, &bd);
+                if (!bd.valid || bd.base_address == 0 || bd.size_bytes == 0) continue;
+                uint64_t& m = max_size[bd.base_address];
+                m = std::max<uint64_t>(m, std::min<uint64_t>(bd.size_bytes, kMaxComputeBuffer));
+            }
+        }
+        for (const auto& [base, size] : max_size) {
+            std::vector<uint8_t> guest;
+            if (!try_read_guest(cap, base, size, guest)) continue;
+            VkBufferResource buf = make_uploaded_buffer(device, physical, guest.data(), guest.size(),
+                                                        VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
+            res.buffers.push_back(buf);
+            res.shared_buffers[base] = {buf, guest.size()};
+            std::cout << "  cs shared buffer: base=0x" << std::hex << base << std::dec
+                      << " bytes=" << guest.size() << "\n";
+        }
+    }
+
     for (uint32_t d = 0; d < n; ++d) {
         const DispatchSnapshot& snap = dispatches[d];
         const auto it = by_addr.find(snap.code_addr);
@@ -1358,12 +1451,10 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
             } else if (binding.type == GCN_BUFFER_GUEST) {
                 if (fetched && desc.valid && desc.base_address != 0 && desc.size_bytes != 0) {
                     const uint64_t size = std::min<uint64_t>(desc.size_bytes, kMaxComputeBuffer);
-                    std::vector<uint8_t> guest;
-                    if (try_read_guest(cap, desc.base_address, size, guest)) {
-                        buf = make_uploaded_buffer(device, physical, guest.data(), guest.size(),
-                                                   VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
-                        res.buffers.push_back(buf);
-                        bound_size = guest.size();
+                    const auto sb = res.shared_buffers.find(desc.base_address);
+                    if (sb != res.shared_buffers.end() && size <= sb->second.second) {
+                        buf = sb->second.first;
+                        bound_size = size;
                     } else {
                         std::cout << "CS_DESC_UNRESOLVED dispatch=" << d << " arg=buf" << b
                                   << " addr=0x" << std::hex << desc.base_address << std::dec << "\n";
@@ -1405,8 +1496,19 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                 const VkImageUsageFlags usage = binding.is_storage
                     ? (VK_IMAGE_USAGE_STORAGE_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
                     : VK_IMAGE_USAGE_SAMPLED_BIT;
-                img = make_image(device, physical, w, h, fmt, usage);
-                res.images.push_back(img);
+                (void)usage;
+                const auto key = std::make_tuple(desc.base_address, w, h, static_cast<int>(fmt));
+                auto si = res.shared_images.find(key);
+                const bool created = si == res.shared_images.end();
+                if (created) {
+                    img = make_image(device, physical, w, h, fmt,
+                                     VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT |
+                                         VK_IMAGE_USAGE_TRANSFER_SRC_BIT);
+                    res.images.push_back(img);
+                    res.shared_images[key] = img;
+                } else {
+                    img = si->second;
+                }
                 if (binding.is_storage)
                     res.storage_outputs[desc.base_address] = {img, w, h, fmt, binding.is_integer};
                 std::cout << "  cs image[" << im << "]: base=0x" << std::hex << desc.base_address
@@ -1415,18 +1517,20 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                           << " tile=" << static_cast<unsigned>(desc.tiling_index)
                           << " storage=" << binding.is_storage
                           << " int=" << static_cast<int>(binding.is_integer) << "\n";
-                VkImageMemoryBarrier b{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
-                b.srcAccessMask = 0;
-                b.dstAccessMask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
-                b.oldLayout = VK_IMAGE_LAYOUT_UNDEFINED;
-                b.newLayout = VK_IMAGE_LAYOUT_GENERAL;
-                b.image = img.image;
-                b.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-                b.subresourceRange.levelCount = 1;
-                b.subresourceRange.layerCount = 1;
-                vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
-                                     VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 0, nullptr,
-                                     0, nullptr, 1, &b);
+                if (created) {
+                    VkImageMemoryBarrier b{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+                    b.srcAccessMask = 0;
+                    b.dstAccessMask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
+                    b.oldLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+                    b.newLayout = VK_IMAGE_LAYOUT_GENERAL;
+                    b.image = img.image;
+                    b.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+                    b.subresourceRange.levelCount = 1;
+                    b.subresourceRange.layerCount = 1;
+                    vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+                                         VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 0, nullptr,
+                                         0, nullptr, 1, &b);
+                }
             } else {
                 std::cout << "CS_DESC_UNRESOLVED dispatch=" << d << " arg=img" << im
                           << " addr=0x" << std::hex << desc.base_address << std::dec << "\n";
@@ -1464,6 +1568,14 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
         vkCmdPushConstants(command, res.pipeline_layouts[cs_index], VK_SHADER_STAGE_COMPUTE_BIT, 0,
                            push_size, &push);
         vkCmdDispatch(command, snap.dims[0], snap.dims[1], snap.dims[2]);
+        {   // the next dispatch reads what this one wrote (shared buffers/images)
+            VkMemoryBarrier mb{VK_STRUCTURE_TYPE_MEMORY_BARRIER};
+            mb.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
+            mb.dstAccessMask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
+            vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                                 VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1, &mb, 0, nullptr, 0,
+                                 nullptr);
+        }
         std::cout << "CS_DISPATCH dispatch=" << d << " cs=0x" << std::hex << snap.code_addr
                   << std::dec << " dims=(" << snap.dims[0] << "," << snap.dims[1] << ","
                   << snap.dims[2] << ") user0=0x" << std::hex << snap.user_data[0] << std::dec
@@ -1557,7 +1669,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
         app.pApplicationName = "me1_replay";
         app.pEngineName = "me1-sw2";
-        app.apiVersion = VK_API_VERSION_1_2;
+        app.apiVersion = VK_API_VERSION_1_3;   // gcn_recompiler emits SPIR-V 1.6
         VkInstanceCreateInfo instance_info{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
         instance_info.pApplicationInfo = &app;
         vk_check(vkCreateInstance(&instance_info, nullptr, &instance), "vkCreateInstance");
@@ -1606,6 +1718,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         enabled_features.robustBufferAccess = supported2.features.robustBufferAccess;
         enabled_features.shaderInt16 = supported2.features.shaderInt16;
         enabled_features.shaderInt64 = supported2.features.shaderInt64;
+        enabled_features.shaderImageGatherExtended = supported2.features.shaderImageGatherExtended;
         enabled_features.shaderStorageImageReadWithoutFormat =
             supported2.features.shaderStorageImageReadWithoutFormat;
         enabled_features.shaderStorageImageWriteWithoutFormat =
@@ -2015,6 +2128,11 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         const float scale = 1.0f;
         const uint32_t storage_dwords = static_cast<uint32_t>(storage_values.size());
         std::memcpy(push.data() + 28, &storage_dwords, sizeof(storage_dwords));
+        // gcn_push_data.buf_sizes[0] (offset 56): the translated PS bounds-checks every read
+        // of its SSBO against this size, so 0 made all constants read as zero (black output).
+        const uint32_t ssbo_bytes = static_cast<uint32_t>(
+            std::max<size_t>(resource_buffer_data.size(), sizeof(storage_values)));
+        std::memcpy(push.data() + 56, &ssbo_bytes, sizeof(ssbo_bytes));
         std::memcpy(push.data() + 8, &scale, sizeof(scale));
         std::memcpy(push.data() + 12, &scale, sizeof(scale));
         vkCmdPushConstants(command, pipeline_layout, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
