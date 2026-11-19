@@ -59,6 +59,17 @@ $(BUILD)/sw_gnm_driver.c: $(BARE)/gnm/gnm_driver.c | $(BUILD)
 	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' $< > $@
 $(BUILD)/sw_gnm_driver.o: $(BUILD)/sw_gnm_driver.c
 	$(CC) $(GENCFLAGS) -I$(BARE)/gnm -c $< -o $@
+$(BUILD)/sw_libc_shims.c: $(BARE)/libc_shims.c Makefile host_libc_patch.sed | $(BUILD)
+	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | awk '\
+		BEGIN { host = 0 } \
+		/^static int64_t sh_call\(uint64_t op, uint64_t \*block\)/ { \
+			print "static int64_t sh_call(uint64_t op, uint64_t *block) {"; \
+			print "#ifdef ME1_HOST_BENCH"; \
+			print "    return host_sh_call(op, block);"; \
+			print "#else"; host = 1; next \
+		} \
+		host && /^}/ { print "#endif"; print; host = 0; next } \
+		!host { print }' | sed -f host_libc_patch.sed > $@
 $(BUILD)/filelist.txt: | $(BUILD)
 	python3 $(ROOT)/tools/gen_filelist.py $(HOST_ROOT) $@
 $(BUILD)/filelist_blob.o: filelist_blob.S $(BUILD)/filelist.txt | $(BUILD)

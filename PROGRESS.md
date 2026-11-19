@@ -6,6 +6,12 @@
 - **Producto:** el runtime bare-metal AArch64 es el camino de producto; QEMU es solo banco de pruebas.
 - **Rendimiento:** los 60 fps se miden en el dispositivo, no en QEMU ni en PC.
 
+### Banco host: ventana de arranque ampliada (2026-11-19)
+
+- `ME1_ENTRY=0x80` se ejecutÃ³ durante cinco minutos con el volcado real. No hubo `HOST_BLOCK_FAULT`, `HOST_HLE_UNIMPL`, placeholder ni llamada a `sceGnmSubmitCommandBuffers`/`sceVideoOutSubmitFlip`. Tras crear los hilos cooperativos iniciales, el Ãºltimo hito observable es la formaciÃ³n de rutas y claves de localizaciÃ³n de UnrealEd. QEMU permaneciÃ³ al 98--99 % de CPU; agotÃ³ el tope sin terminar ni caer.
+- SÃ³lo en la copia generada del banco host se acotÃ³ el escaneo de formato de `wpf_format_x` a 64 Ki caracteres: antes podÃ­a recorrer los 3,5 GiB de arena si un formato UTF-16 no acababa en NUL. Una repeticiÃ³n de dos minutos alcanzÃ³ el mismo punto y tambiÃ©n agotÃ³ el tope, asÃ­ que ese escaneo sin lÃ­mite no explica esta espera. `runtime/bare` permanece intacto.
+- No aparece ninguna llamada HLE sin implementar. Las ausencias observadas son `Binaries/EpicInternal.txt` y `Data/SKU.ini`; FIOS las informa como MISS y el corpus continÃºa.
+
 ## Objetivo
 
 ### Primer módulo Switch 2: E/S y consola

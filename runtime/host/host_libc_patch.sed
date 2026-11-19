@@ -1,0 +1,4 @@
+# The host bench must not spend minutes scanning the whole 3.5 GiB guest arena if
+# a malformed wide format string is not NUL-terminated.  Real UE formats here are
+# short; preserve the normal loop while bounding this diagnostic platform path.
+s/for (uint64_t i = 0; gok(fmt + i \* (uint64_t)isz, (uint64_t)isz); i++) {/for (uint64_t i = 0; i < 0x10000u \&\& gok(fmt + i * (uint64_t)isz, (uint64_t)isz); i++) {/
