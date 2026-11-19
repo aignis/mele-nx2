@@ -182,23 +182,27 @@ typedef struct {
     const char *name;
     void (*fn)(void);
     int timeout_s;
-    int needs_screen_off;  /* presentation owns the display while it runs */
+    int needs_screen_off;  /* runs inside the GPU window: the text console is released */
 } Block;
 
 static const Block k_blocks[] = {
     {"entorno", blk_entorno, 5, 0},
     {"memoria", blk_memoria, 20, 0},
     {"cpu_hilos", blk_cpu, 20, 0},
-    {"vulkan", blk_vulkan, 20, 0},
-    {"features", blk_features, 5, 0},
-    {"limites", blk_limites, 5, 0},
-    {"formatos", blk_formatos, 5, 0},
     {"hid", blk_hid, 5, 0},
     {"audio", blk_audio, 5, 0},
     {"es", blk_es, 20, 0},
     {"red", blk_red, 5, 0},
     {"tiempo", blk_tiempo, 5, 0},
     {"pesado", blk_pesado, 60, 0},   /* 3 heavy steps, each logged before it starts */
+    /* GPU window: the 5 Vulkan blocks run consecutively at the end with the text
+     * console released, because consoleInit retains the GSV root and hides the GPU
+     * from vkEnumeratePhysicalDevices.  The driver releases the console once on
+     * entry and re-inits it once on exit (a single window). */
+    {"vulkan", blk_vulkan, 20, 1},
+    {"features", blk_features, 5, 1},
+    {"limites", blk_limites, 5, 1},
+    {"formatos", blk_formatos, 5, 1},
     {"presentacion", blk_presentacion, 20, 1},
 };
 #define NBLOCKS (sizeof k_blocks / sizeof k_blocks[0])
@@ -333,6 +337,13 @@ int main(int argc, char **argv) {
         consoleUpdate(NULL);
     }
 
+    /* Capture stderr (Vulkan driver / validation output) to the SD so it survives a reboot. */
+    if (freopen("sdmc:/probe_stderr.log", "w", stderr)) {
+        file_appendf("stderr=sdmc:/probe_stderr.log\n");
+    } else {
+        file_appendf("stderr=sin redirigir (freopen fallo)\n");
+    }
+
     char ini_note[96];
     load_ini(ini_note, sizeof ini_note);
     int run = next_run_number();
@@ -341,19 +352,26 @@ int main(int argc, char **argv) {
                  g_ini.bigfile, g_ini.nxlink[0] ? g_ini.nxlink : "-", g_ini.seconds, g_console ? "SI" : "NO");
     screen_progress("me1-sw2 probe v%s  run %d\n%s\nlog: %s\n\n", PROBE_VERSION, run, ini_note, PROBE_LOG);
 
+    int gpu_window = 0;
     for (size_t i = 0; i < NBLOCKS; i++) {
-        if (k_blocks[i].needs_screen_off && g_console) {
-            consoleExit(NULL);
-            g_console = 0;
-            run_block(i);
+        if (k_blocks[i].needs_screen_off && !gpu_window) {
+            /* entering the GPU window: release the text console once so Vulkan sees the GPU */
+            screen_progress("[%2u/%u] %-13s ... (pantalla cedida a Vulkan)\n", (unsigned)(i + 1),
+                            (unsigned)NBLOCKS, k_blocks[i].name);
+            if (g_console) { consoleExit(NULL); g_console = 0; }
+            gpu_window = 1;
+        } else if (!k_blocks[i].needs_screen_off && gpu_window) {
             probe_mark("CONSOLE_REINIT");
             g_console = consoleInit(NULL) != NULL;
             probe_mark("CONSOLE_REINIT_OK");
-            screen_progress("[%2u/%u] %-13s ... %s (pantalla cedida a Vulkan)\n", (unsigned)(i + 1),
-                            (unsigned)NBLOCKS, k_blocks[i].name, g_rows[i].estado);
-        } else {
-            run_block(i);
+            gpu_window = 0;
         }
+        run_block(i);
+    }
+    if (gpu_window) {
+        probe_mark("CONSOLE_REINIT");
+        g_console = consoleInit(NULL) != NULL;
+        probe_mark("CONSOLE_REINIT_OK");
     }
     file_appendf("[fin run %d]\n\n", run);
     screen_progress("\nfin. Pulsa + para ver el resumen.\n");

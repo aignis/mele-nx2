@@ -61,7 +61,8 @@ void blk_vulkan(void) {
     }
     probe_mark("VK_ENUM_PD");
     u32 npd = 0;
-    vkEnumeratePhysicalDevices(g_inst, &npd, NULL);
+    VkResult er = vkEnumeratePhysicalDevices(g_inst, &npd, NULL);
+    kv("vkEnumeratePhysicalDevices", "%d", (int)er);
     kv("physical_devices", "%u", npd);
     if (!npd) { block_error("sin dispositivos fisicos"); summary("Vulkan NO (0 dispositivos)"); return; }
     npd = 1;
@@ -419,4 +420,6 @@ void blk_presentacion(void) {
     vkDestroySurfaceKHR(g_inst, surf, NULL);
     g_surf = VK_NULL_HANDLE;
     probe_mark("PRES_DONE");
+    vkDestroyInstance(g_inst, NULL);
+    g_inst = VK_NULL_HANDLE;
 }
