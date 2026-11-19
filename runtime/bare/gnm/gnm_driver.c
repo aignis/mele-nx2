@@ -191,13 +191,32 @@ static int64_t sh(uint64_t op, void *blk) {
     __asm__ volatile("hlt #0xf000" : "+r"(x0) : "r"(x1) : "memory");
     return (int64_t)x0;
 }
+
+/* SYS_WRITE returns the number of bytes not written (zero is success).  QEMU's
+ * semihosting implementation takes a signed 32-bit length, so a full direct
+ * memory range must not be submitted as one multi-gigabyte request. */
+#define CAPTURE_WRITE_CHUNK (16u * 1024u * 1024u)
+static int cap_write_all(int64_t fd, const void *p, uint64_t n) {
+    const uint8_t *src = (const uint8_t *)p;
+    while (n) {
+        uint64_t chunk = n > CAPTURE_WRITE_CHUNK ? CAPTURE_WRITE_CHUNK : n;
+        uint64_t wb[3] = {(uint64_t)fd, (uint64_t)(uintptr_t)src, chunk};
+        int64_t rc = sh(0x05, wb);                 /* SYS_WRITE */
+        if (rc != 0) {
+            me1_log("[gnm] capture write failed, unwritten=", (uint64_t)rc);
+            return -1;
+        }
+        src += chunk;
+        n -= chunk;
+    }
+    return 0;
+}
 static void cap_write(const char *path, const void *p, uint64_t n) {
     uint64_t len = 0; while (path[len]) len++;
     uint64_t ob[3] = {(uint64_t)(uintptr_t)path, 5 /* wb */, len};
     int64_t fd = sh(0x01, ob);
     if (fd < 0) return;
-    uint64_t wb[3] = {(uint64_t)fd, (uint64_t)(uintptr_t)p, n};
-    sh(0x05, wb);
+    cap_write_all(fd, p, n);
     uint64_t cb[1] = {(uint64_t)fd};
     sh(0x02, cb);
 }
@@ -284,20 +303,22 @@ static void full_capture(uint32_t count, const uint64_t *sub) {
      * window around 0x0a4xxxx/0x0bfxxxx.  The old image-only limit at
      * 0x09000000 dropped those pages, making offline shader replay unable to
      * resolve otherwise valid GPU addresses.  Extend up to the heap base;
-     * this remains disjoint from the following heap range. */
-    uint64_t ranges[3][2] = {{0x400000, 0x10000000 - 0x400000},
+     * this remains disjoint from the following heap range.  Compute V# tables
+     * also live below 0x400000, so capture that low guest region as well. */
+    uint64_t ranges[4][2] = {{0x0, 0x400000},
+                             {0x400000, 0x10000000 - 0x400000},
                              {0x10000000, me1_heap_top() - 0x10000000},
                              {0x40000000, me1_direct_top() - 0x40000000}};
-    uint32_t head[6] = {0x4631454d, 0x454d4152, 1, count, 3, 0};   /* "ME1FRAME" */
-    uint64_t wb[3] = {(uint64_t)fd, (uint64_t)(uintptr_t)head, sizeof head};
-    sh(0x05, wb);
-    wb[1] = (uint64_t)(uintptr_t)sub; wb[2] = 32ull * count; sh(0x05, wb);
-    for (int r = 0; r < 3; r++) {
-        wb[1] = (uint64_t)(uintptr_t)ranges[r]; wb[2] = 16; sh(0x05, wb);
-        wb[1] = (uint64_t)(uintptr_t)(guest + ranges[r][0]); wb[2] = ranges[r][1]; sh(0x05, wb);
+    uint32_t head[6] = {0x4631454d, 0x454d4152, 1, count, 4, 0};   /* "ME1FRAME" */
+    int failed = cap_write_all(fd, head, sizeof head) ||
+                 cap_write_all(fd, sub, 32ull * count);
+    for (int r = 0; r < 4 && !failed; r++) {
+        failed = cap_write_all(fd, ranges[r], sizeof ranges[r]) ||
+                 cap_write_all(fd, guest + ranges[r][0], ranges[r][1]);
     }
     uint64_t cb[1] = {(uint64_t)fd};
     sh(0x02, cb);
+    if (failed) { me1_log("[gnm] full capture: write failed ", 0); return; }
     me1_log("[gnm] full capture written, heap bytes=", ranges[1][1]);
     me1_log("      direct bytes=", ranges[2][1]);
 }

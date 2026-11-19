@@ -685,6 +685,23 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - Banco de host compilado limpio. `ME1_ENTRY=0x80 ME1_STOP_AT_PLACEHOLDER=1 make -C runtime/host run` ejecutado 2 veces: logs de 309 líneas idénticos (`cmp`).
 - Ambas ejecuciones terminan igual: tras `FileGetSizeSync` MISS de `/app0/Binaries/EpicInternal.txt` -> `HOST_BLOCK_FAULT signal=11 addr=0x0 host_pc=0x1b1d640` (`L_tso_done_84`, code_137.o), x26=0x2faf520, 48 llamadas HLE. NO se llegó a ningún placeholder; el fallo (NULL deref tras fichero ausente) está pendiente de diagnóstico.
 
+### Banco host tras volcado de assets (2026-11-19)
+
+- `Coalesced_INT.bin` está presente y el banco lo abre, mide y lee completo (`0x87a3c` bytes); el MISS de `Binaries/EpicInternal.txt` continúa sin ser fatal. Por tanto supera `code_137.o:L_tso_done_84` sin el antiguo NULL/FAR=0.
+- Nueva firma: `HOST_BLOCK_FAULT signal=11 addr=0x400000811ff0 host_pc=0x5802ebc x28=0x400000812000 x26=0x2faf7c0 guest_rel=0xfffffffffffffff0`; `x16=-0x10`. Sucede después de la exploración FIOS de directorios, no al cargar el coalesced.
+
+### Captura GNM robusta (2026-11-19)
+
+- Se incorporó el rango bajo `{0x0, 0x400000}` a `full_capture` (cuatro rangos y cabecera `nrange=4`) para conservar las tablas V# de compute.
+- Las escrituras de captura ahora se trocean a 16 MiB y validan el retorno de cada `SYS_WRITE` (cero bytes no escritos); ante error registran el fallo y cierran el descriptor. Evita el corte de QEMU al pasar una petición de más de `INT32_MAX`.
+- Verificado compilando la copia host: `make -C runtime/host build/sw_gnm_driver.o`.
+
+### Integridad posterior a `make -B` (2026-11-19)
+
+- El corpus contiene **465** fuentes `code_*.s` y **465** objetos `code_*.o`; los 465 objetos son ELF AArch64 (`e_machine=183`), sin objetos x86 ni ausencias.
+- Comparado por SHA-256 contra el worktree de respaldo, sólo difieren `code_124.o` y `code_366.o`, ambos recompilados deliberadamente durante la instrumentación reciente. Los otros 463 objetos coinciden exactamente con la copia base.
+- `runtime/host/build/lift-host` es ELF64 AArch64 y el Makefile enlaza directamente `out/lift-elf/code_*.o`. No fue necesaria recuperación ni borrado; el único árbol de build candidato habría sido `runtime/host/build`.
+
 ### Causa del estado negativo y puente de archivos del banco (2026-11-19)
 
 - El estado negativo que `_fn_0x16b03f0` entrega a `_fn_0x16b5ab0` procede de la ruta FIOS de error: el último recurso obligatorio de esa secuencia es `/app0/BIOGame/CookedOrbis/Coalesced_INT.bin`. `sceFiosFileGetSizeSync` devuelve `FIOS_E_BAD_PATH` porque no puede abrirlo; `_fn_0x161c7e0` convierte ese estado en NULL y `code_137.o:L_tso_done_84` lo desreferencia. `EpicInternal.txt` también falta, pero el corpus continúa tras él; el fallo determinista llega tras el segundo intento de `Coalesced_INT.bin`.
