@@ -41,8 +41,8 @@ $(BUILD)/bink_yield.o: $(BARE)/bink_yield.S | $(BUILD)
 $(BUILD)/oodle_hle.o: $(BARE)/oodle_hle.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 # bare asm copies: BOM/CRLF stripped; trampoline's silent RECOMP_STUBs become visible (decision #11)
-$(BUILD)/sw_dispatch_guest.S: $(BARE)/dispatch_guest.S | $(BUILD)
-	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< > $@
+$(BUILD)/sw_dispatch_guest.S: $(BARE)/dispatch_guest.S Makefile | $(BUILD)
+	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< | awk '{ print; if ($$0 == "    bl   me1_diag_block") print "    ldr  x0, [sp, #16]" }' > $@
 $(BUILD)/dispatch_guest.o: $(BUILD)/sw_dispatch_guest.S
 	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/sw_trampoline.S: $(BARE)/trampoline.S | $(BUILD)

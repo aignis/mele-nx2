@@ -33,6 +33,14 @@ static void host_fault(int signal_number, siginfo_t *info, void *context) {
             uc ? (unsigned long long)uc->uc_mcontext.regs[28] : 0ull,
             uc ? (unsigned long long)uc->uc_mcontext.regs[26] : 0ull,
             (unsigned long long)(addr - base));
+    if (uc) {
+        uint64_t x26 = uc->uc_mcontext.regs[26];
+        dprintf(STDOUT_FILENO, "HOST_FAULT_REGS x0=0x%llx x16=0x%llx x19=0x%llx x20=0x%llx x24=0x%llx ret0=0x%llx ret1=0x%llx\n",
+                (unsigned long long)uc->uc_mcontext.regs[0], (unsigned long long)uc->uc_mcontext.regs[16],
+                (unsigned long long)uc->uc_mcontext.regs[19], (unsigned long long)uc->uc_mcontext.regs[20],
+                (unsigned long long)uc->uc_mcontext.regs[24],
+                (unsigned long long)*(uint64_t *)(uintptr_t)(base + x26), (unsigned long long)*(uint64_t *)(uintptr_t)(base + x26 + 8));
+    }
     _exit(128 + signal_number);
 }
 

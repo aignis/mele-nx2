@@ -89,8 +89,8 @@ sw_trampoline.S: $(ROOT)/runtime/bare/trampoline.S
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' -e '/^\\name:/{n;s/.*/    adr x16, 9f\n    b lift_stub_common\n9: .asciz "\\name"/}' $< > $@
 sw_trampoline.o: sw_trampoline.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
-bare_dispatch_guest.S: $(ROOT)/runtime/bare/dispatch_guest.S
-	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< > $@
+  bare_dispatch_guest.S: $(ROOT)/runtime/bare/dispatch_guest.S Makefile.runtime-lift
+	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< | awk '{ print; if ($$0 == "    bl   me1_diag_block") print "    ldr  x0, [sp, #16]" }' > $@
 bare_dispatch_guest.o: bare_dispatch_guest.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 bare_guest_call.o: $(ROOT)/runtime/bare/guest_call.S
