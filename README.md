@@ -126,3 +126,5 @@ out/        generated reports (gitignored)
 Only use files you dumped from a copy you own. No game files, keys or firmware are distributed
 here. Upstream components keep their licenses: shadPS4 (GPL-2.0-or-later), PS4Recomp (GPL-2.0),
 kaiHEN (GPL-2.0-only with exemption), libnx/libkaihen (ISC), ounce-devkit (MIT).
+
+> Este repositorio es GPL-3.0 (ver `LICENSE`) para poder reutilizar código de shadPS4 y OpenBLOPS-NX; regla de atribución en `docs/reuse-policy.md`.
