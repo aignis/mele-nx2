@@ -23,11 +23,6 @@ int me1_sema_create(int initial) { (void)initial; UNIMPL_ONCE("me1_sema_create")
 int me1_sema_signal(int id) { (void)id; UNIMPL_ONCE("me1_sema_signal"); return 0; }
 int me1_sema_wait(int id, int tries) { (void)id; (void)tries; UNIMPL_ONCE("me1_sema_wait"); return 0; }
 void *recomp_lookup_guest(uint64_t rip) { (void)rip; UNIMPL_ONCE("recomp_lookup_guest"); return NULL; }
-uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp, uint64_t rdi, uint64_t rsi, uint64_t rdx) {
-    (void)fn; (void)base; (void)fs; (void)gsp; (void)rdi; (void)rsi; (void)rdx;
-    UNIMPL_ONCE("call_guest_cb");
-    return 0;
-}
 int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     (void)name; (void)a; (void)ret;
     UNIMPL_ONCE("me1_gnm_dispatch");

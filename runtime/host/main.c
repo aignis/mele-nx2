@@ -1,15 +1,35 @@
+#define _GNU_SOURCE
 #include <signal.h>
+#include <ucontext.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <unistd.h>
+#include "lift_guest_arena.h"
 
-extern void lift_entry(void) __asm__("_fn_0xb3ded0");
+extern void _fn_0xb3ded0(void);
+extern uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp,
+                              uint64_t rdi, uint64_t rsi, uint64_t rdx);
+
+/* oodle_hle.S needs this; real ooz is only linked in the NRO. Host bench: visible failure. */
+uint64_t me1_oodle_decompress_guest(uint64_t a, uint64_t b, uint64_t c, uint64_t d) {
+    (void)a; (void)b; (void)c; (void)d;
+    dprintf(STDOUT_FILENO, "HOST_HLE_UNIMPL me1_oodle_decompress_guest\n");
+    return 0;
+}
 
 static void host_fault(int signal_number, siginfo_t *info, void *context) {
-    (void)context;
-    dprintf(STDOUT_FILENO, "HOST_BLOCK_FAULT signal=%d address=%p\n",
-            signal_number, info ? info->si_addr : NULL);
+    ucontext_t *uc = (ucontext_t *)context;
+    uint64_t pc = uc ? uc->uc_mcontext.pc : 0;
+    uint64_t base = (uint64_t)(uintptr_t)guest;
+    uint64_t addr = (uint64_t)(uintptr_t)(info ? info->si_addr : NULL);
+    /* Host PC is lifted code; x26 = guest RSP, x28 = base. Report guest-relative fault address. */
+    dprintf(STDOUT_FILENO, "HOST_BLOCK_FAULT signal=%d addr=0x%llx host_pc=0x%llx x28=0x%llx x26=0x%llx guest_rel=0x%llx\n",
+            signal_number, (unsigned long long)addr, (unsigned long long)pc,
+            uc ? (unsigned long long)uc->uc_mcontext.regs[28] : 0ull,
+            uc ? (unsigned long long)uc->uc_mcontext.regs[26] : 0ull,
+            (unsigned long long)(addr - base));
     _exit(128 + signal_number);
 }
 
@@ -22,9 +42,19 @@ int main(void) {
     sigaction(SIGBUS, &action, NULL);
 
     printf("HOST_LINK_OK\n");
-    printf("HOST_BLOCK_ENTER guest=0xb3ded0 entry=%p\n", (void *)&lift_entry);
+    int rc = lift_arena_map();
+    printf("HOST_ARENA_MAP rc=%d base=%p size=0x%llx\n", rc, (void *)guest, (unsigned long long)LIFT_GUEST_SIZE);
+    if (rc) return 2;
+    const char *img = getenv("ME1_GUEST_IMAGE");
+    long n = lift_arena_load_image(img ? img : "out/lift/guest_image.bin");
+    printf("HOST_IMAGE_LOAD bytes=%ld\n", n);
+    if (n < 0) return 3;
+    lift_arena_init_state();
+    printf("HOST_BLOCK_ENTER guest=0xb3ded0 entry=%p\n", (void *)&_fn_0xb3ded0);
     fflush(stdout);
-    lift_entry();
-    puts("HOST_BLOCK_RETURN");
+    /* rdi = args block like _fn_0x80; fs = TLS; stack = STACK_OFF. call_guest_cb saves all callee-saved regs. */
+    uint64_t rax = call_guest_cb((void *)&_fn_0xb3ded0, (uint64_t)(uintptr_t)guest, LIFT_TLS_OFF,
+                                 LIFT_STACK_OFF, LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40, 0);
+    printf("HOST_BLOCK_DONE rax=0x%llx\n", (unsigned long long)rax);
     return 0;
 }

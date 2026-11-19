@@ -604,3 +604,19 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 **Sin enlazar aún**: `pd3_entry.c` (arranque/dispatch de bare), `trampoline.S` (enlace shim->hle_dispatch: los `_shim__*` de
 `shims_gen.c` siguen vacíos, así que `hle_dispatch` no se invoca todavía), `exceptions.S`, blobs reales (OrbisTOC.bin, filelist).
 **Bloqueante de diseño**: mapear la arena `guest` (3,5 GB) y fijar x28/mem_base coherente con el corpus liftado.
+
+## Arena guest + banco de host (lote 3, 2026-11-19)
+- `runtime/switch/source/lift_guest_arena.{h,c}` (portable): `lift_arena_map` (host: `mmap` 3,5 GiB NORESERVE; Switch: override de
+  `__libnx_initheap` con un único `svcSetHeapSize(arena + 192 MiB)`, la cola va a malloc; **sin probar en consola**),
+  `lift_arena_load_image` (imagen plana `out/lift/guest_image.bin`, offsets desde 0, x28 = base) y `lift_arena_init_state`
+  (argc/argv, TLS `[tcb+0x70]`, flag crt 0x2646958; mismas constantes que `pd3_entry.c`: ARGS 0x02F00000, STACK 0x02FB0000, TLS 0x02FEF000).
+- El `signal=11` en `0x7726248` era `x28` sin inicializar (el harness llamaba al bloque sin base). Ahora se entra con `call_guest_cb`
+  real (`runtime/bare/guest_call.S`, enlazado tal cual; se quita su placeholder) que fija x28/x27/x26 y preserva x19-x30/d8-d15.
+- `make -C runtime/host run` (2 ejecuciones idénticas): `HOST_ARENA_MAP rc=0 ... size=0xe0000000`, `HOST_IMAGE_LOAD bytes=41426944`,
+  `HOST_BLOCK_ENTER`, `HOST_BLOCK_DONE rax=0x2625d68`. Límite: con la celda `0x2625d60` a cero el bloque sale por el camino corto
+  (`JE` tras el primer load), así que **no se ha ejercitado `_fn_0x1cf4d00`/shims**; `_recomp_*` siguen siendo stubs silenciosos que devuelven 0.
+  El fallo SIGSEGV del harness imprime ahora addr, host_pc, x28, x26 y dirección relativa a la arena.
+- Host: `me1_oodle_decompress_guest` es un stub visible (`HOST_HLE_UNIMPL`); el real solo está en el NRO.
+- NRO: `runtime_lift.c` mapea la arena y carga `sdmc:/me1/guest_image.bin` (marcas `LIFT_ARENA`/`LIFT_IMAGE`); sigue sin ejecutar el bloque.
+  `runtime-lift.nro` 117.555.256 B, enlaza limpio, `check_nro.py` PASS. La imagen no se versiona (`out/` ignorado).
+- Pendiente (lote 4): `patch_imports` (slots GOT -> shims), enlazar `_shim__*` -> `hle_dispatch`, y `_recomp_indirect_*`/`recomp_lookup_guest` reales.
