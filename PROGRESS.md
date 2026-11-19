@@ -672,6 +672,11 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 ## runtime-lift lote 5: hilos cooperativos, GNM real, controles del banco (2026-11-19)
 
 ## Banco host: ruta de error FIOS y NULL en 0x6b6fd0 (2026-11-19)
+
+### Causa aislada (seguimiento)
+
+- La vtable del objeto global `0x2777c00` es `0x23dab98`; el slot virtual `+0xe8` es `_fn_0x16b5ab0`. Éste llama a `_fn_0x16b03f0` y propaga su estado negativo. En `_fn_0x161c7e0`, la comprobación `JS` inmediatamente posterior toma `L_fn_0x161c7e0_loc_0x161cbde`, fuerza `RBX=0` y retorna ese NULL al llamador. `code_137.o:0x6b6fd0` lo desreferencia y produce el `FAR=0`.
+- La ruta se comprobó con instrumentación temporal limitada a esas dos salidas y el log marcó `HOST_161C7E0_ZERO_PATH 2`; se retiró antes de reconstruir el banco. Por ello la causa no es una lectura mal mapeada ni un retorno inventado por FIOS: es la propagación del error de backend de archivo hacia un llamador que no comprueba NULL.
 - `sceFiosFileGetSizeSync` ya devuelve `FIOS_E_BAD_PATH` (`0xffffffff80820005`) para un fichero ausente; no fabrica tamaño, handle ni contenido. El corpus toma el resultado negativo y continúa: tras el MISS de `EpicInternal.txt` alcanza dos MISS de `BIOGame/CookedOrbis/Coalesced_INT.bin`.
 - Se corrigió la copia de plataforma de `dispatch_guest.S` (host y NRO, sin editar `runtime/bare`): tras `me1_diag_block`, `_recomp_indirect_call/jump` recargan `x0` desde el frame antes de `recomp_lookup_guest`. El hook ya no depende de que el diagnóstico preserve ese registro.
 - Con el despacho corregido, la llamada indirecta desde `0x6b6fca` se resuelve al corpus `0x161c7e0` (no es memoria mal mapeada). Esa función recibe `RDI=0x2777c00`, `RSI=0x1224c850`, `RDX=0`, devuelve `RAX=0`, y `0x6b6fd0` intenta desreferenciar ese retorno (`MOV RAX,[RAX]`): `FAR=0`, reproducido dos veces. Falta aislar por qué `0x161c7e0` retorna NULL; no se cambió FIOS para fingir que existen assets.
