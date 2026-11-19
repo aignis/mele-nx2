@@ -14,8 +14,9 @@ static volatile int g_appinit;
 void userAppInit(void) { g_appinit = 1; }
 
 int main(void) {
-    Result rc = fsdevMountSdmc();
-    FILE *f = R_SUCCEEDED(rc) ? fopen("sdmc:/runtime-lift-min.log", "wb") : NULL;
+    /* sdmc: is already mounted by libounce: open first, mount only if that fails (see min3). */
+    FILE *f = fopen("sdmc:/runtime-lift-min.log", "wb");
+    if (!f) { (void)fsdevMountSdmc(); f = fopen("sdmc:/runtime-lift-min.log", "wb"); }
     if (!f) return 1;
     fprintf(f, "LIFT_MAIN\nLIFT_APPINIT %s\n", g_appinit ? "OK" : "NOT_RUN");
     fprintf(f, "LIFT_HEAP_OVERRIDE addr=%p size=0x%llx\n", envGetHeapOverrideAddr(),
@@ -24,7 +25,7 @@ int main(void) {
     fprintf(f, "LIFT_MALLOC_1MB %s\n", p ? "OK" : "FAIL");
     if (lift_arena_map) {
         int rc2 = lift_arena_map();
-        fprintf(f, "LIFT_ARENA rc=%d base=%p (custom __libnx_initheap linked)\n", rc2, (void *)guest);
+        fprintf(f, "LIFT_ARENA rc=%d base=%p (aligned_alloc on loader heap)\n", rc2, (void *)guest);
     } else fprintf(f, "LIFT_ARENA not linked (stock __libnx_initheap)\n");
     fprintf(f, "LIFT_MIN_DONE\n");
     fclose(f);

@@ -4,23 +4,18 @@
 #include <errno.h>
 #ifdef __SWITCH__
 #include <switch.h>
-/* Switch: libnx's default heap is tiny; ask the kernel for arena + a malloc heap in one
- * svcSetHeapSize and hand libnx only the tail. UNTESTED on hardware (no console access). */
-#define LIFT_MALLOC_HEAP (192ull * 1024ull * 1024ull)
-static uint8_t *g_arena_switch;
-void __libnx_initheap(void) {
-    extern void *fake_heap_start, *fake_heap_end;
-    void *addr = NULL;
-    u64 total = LIFT_GUEST_SIZE + LIFT_MALLOC_HEAP + 0x200000ull;
-    if (R_SUCCEEDED(svcSetHeapSize(&addr, total))) {
-        g_arena_switch = (uint8_t *)(((uintptr_t)addr + 0xfffu) & ~0xfffull);
-        fake_heap_start = g_arena_switch + LIFT_GUEST_SIZE;
-        fake_heap_end = (uint8_t *)addr + total;
-    } else {   /* fall back to a normal small heap; lift_arena_map will report failure */
-        if (R_SUCCEEDED(svcSetHeapSize(&addr, 0x2000000))) { fake_heap_start = addr; fake_heap_end = (uint8_t *)addr + 0x2000000; }
-    }
+#include <stdlib.h>
+/* Switch 2 / libounce: the loader hands the NRO its whole heap as an override (~9.5 GB measured by the
+ * probe) and the stock __libnx_initheap uses it without calling svcSetHeapSize.  A custom
+ * __libnx_initheap that calls svcSetHeapSize on that already committed region fails and libounce aborts
+ * with 0x2B20F (LibnxError_HeapAllocFailed) before main, so there is NO __libnx_initheap override here:
+ * the arena is one aligned_alloc on the heap we already have (3.5 GiB is a multiple of 64 KiB). */
+int lift_arena_map(void) {
+    void *p = aligned_alloc(0x200000u, (size_t)LIFT_GUEST_SIZE);
+    if (!p) return -ENOMEM;
+    guest = (uint8_t *)p;
+    return 0;
 }
-int lift_arena_map(void) { if (!g_arena_switch) return -ENOMEM; guest = g_arena_switch; return 0; }
 #else
 #include <sys/mman.h>
 int lift_arena_map(void) {
