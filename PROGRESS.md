@@ -685,6 +685,12 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - Banco de host compilado limpio. `ME1_ENTRY=0x80 ME1_STOP_AT_PLACEHOLDER=1 make -C runtime/host run` ejecutado 2 veces: logs de 309 líneas idénticos (`cmp`).
 - Ambas ejecuciones terminan igual: tras `FileGetSizeSync` MISS de `/app0/Binaries/EpicInternal.txt` -> `HOST_BLOCK_FAULT signal=11 addr=0x0 host_pc=0x1b1d640` (`L_tso_done_84`, code_137.o), x26=0x2faf520, 48 llamadas HLE. NO se llegó a ningún placeholder; el fallo (NULL deref tras fichero ausente) está pendiente de diagnóstico.
 
+### Índice FIOS de directorios del banco (2026-11-19)
+
+- Causa del primer `guest_rel=-0x10`: la ruta host ya abría/medía/leía ficheros reales por POSIX, pero `filelist_start/end` eran vacíos. Por ello el HLE de `sceFiosDHOpen*` no reconocía directorios existentes. El banco genera `runtime/host/build/filelist.txt` desde el volcado real y lo enlaza sólo en `lift-host`; no se guarda ni sube ningún asset.
+- Verificación: el índice contiene 5.568 ficheros y registra `DHOpen OK`/`DHOpenSync OK` para `/app0/BIOGame/CookedOrbis`; después abre, mide y lee los `CharTextures*_Init.tfc`, `Lighting*_Init.tfc` y `Textures*_Init.tfc` reales. El punto anterior (`L_tso_done_84`) queda superado.
+- La nueva repetición conserva una firma `guest_rel=-0x10`, pero no en una llamada HLE: `addr2line` sitúa `host_pc=0x5802fd4` en `_fn_0x1633210` (`code_368.o`). La instrucción guest `0x1633266` almacena en `[RAX-0x10]` con `RAX=0` (`x16=-0x10`); sucede después de lecturas correctas de la enumeración. Es el segundo intento sobre esta firma, por lo que se requiere investigación antes de cambiar semántica del corpus o del HLE.
+
 ### Banco host tras volcado de assets (2026-11-19)
 
 - `Coalesced_INT.bin` está presente y el banco lo abre, mide y lee completo (`0x87a3c` bytes); el MISS de `Binaries/EpicInternal.txt` continúa sin ser fatal. Por tanto supera `code_137.o:L_tso_done_84` sin el antiguo NULL/FAR=0.

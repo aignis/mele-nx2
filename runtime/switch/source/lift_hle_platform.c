@@ -22,12 +22,15 @@ void me1_memcpy_note(uint64_t n) { (void)n; }   /* pd3_entry.c diagnostic hook *
 
 /* shim_fret_bits/shim_fret_set, shim_args/shim_ret live in trampoline.S (linked). */
 
-/* Data blobs bare embeds with .incbin (OrbisTOC.bin, filelist.txt): empty here
- * (start == end). Fios in-memory TOC/listing therefore sees zero-length data. */
+/* Data blobs bare embeds with .incbin (OrbisTOC.bin, filelist.txt): empty for
+ * Switch until its asset index is wired.  The host bench links filelist_blob.S,
+ * generated from the real dump, so FIOS directory enumeration stays real. */
 const uint8_t toc_blob_start[1] = {0};
 extern const uint8_t toc_blob_end[] __attribute__((alias("toc_blob_start")));
+#ifndef ME1_HOST_BENCH
 const char filelist_start[1] = {0};
 extern const char filelist_end[] __attribute__((alias("filelist_start")));
+#endif
 
 /* Semihosting replacement for the GNM driver copy (bare uses `hlt #0xf000`). All operations
  * report failure, so live PM4 files are not written; the driver's counters/logs still run. */
