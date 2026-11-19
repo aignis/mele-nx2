@@ -559,3 +559,30 @@ debe mostrar `ARENA_OK` y `THREAD_OK`; `ARENA_FAIL` identifica SD/JIT y
 - La sonda TCP al endpoint FTP/nxlink `192.168.1.36:1337` no llego a la
   consola: Python `socket.connect_ex` devolvio `TCP_RC=113` (No route to
   host). Se detuvo el procedimiento sin copiar ni lanzar el NRO.
+
+### Inventario de dispatches compute y fix SPIR-V (2026-11-19, E2)
+
+- `renderer/replay/me1_replay.cpp`: el contador de shaders CS leia el offset SH
+  `0x208` (`COMPUTE_NUM_THREAD_Y`) en vez de `0x20c` (`COMPUTE_PGM_LO`); con la
+  correccion el replay cuenta los 18 `DISPATCH_DIRECT` y los 7 shaders CS unicos
+  de `out/gnm/frame.me1cap`.
+- `third_party/shadps4_shader/.../emit_spirv.cpp`: se anade
+  `SpvCapabilityGroupNonUniformVote` (los 6 shaders que emiten
+  `OpGroupNonUniformAny` la requerian). Los 7 modulos recompilados pasan
+  `spirv-val --target-env vulkan1.3` 7/7.
+- Documentado en `docs/cs-dispatch-inventory.md` (tabla de dispatches, shaders
+  unicos y veredicto).
+
+### Harness host AArch64 del bloque 0xb3ded0 (2026-11-19, pendiente)
+
+- Creado `runtime/host/` con Makefile, README, main y el include minimo de
+  Switch para compilar los placeholders; enlaza los 465 objetos presentes en
+  `out/lift-elf/`, `shims_gen.c`, soporte de dispatch, placeholders y los dos
+  trampolines bare que necesita el corpus. No se modificaron `runtime/bare/`,
+  `runtime/switch/Makefile*` ni `renderer/`.
+- Comando reproducible: `make -C runtime/host run`. Usa
+  `aarch64-linux-gnu-gcc` y `qemu-aarch64-static` con `-L /usr/aarch64-linux-gnu`.
+- Dos ejecuciones produjeron exactamente:
+  `HOST_LINK_OK`; `HOST_BLOCK_ENTER guest=0xb3ded0 entry=0x2d5a140`;
+  `HOST_BLOCK_FAULT signal=11 address=0x7726248`. El bloque falla al entrar,
+  antes de tocar HLE; inventario de placeholders tocados: ninguno.
