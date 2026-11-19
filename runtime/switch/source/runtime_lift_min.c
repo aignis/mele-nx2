@@ -34,6 +34,8 @@ int main(void) {
         fprintf(f, "LIFT_ARENA rc=%d base=%p (aligned_alloc on loader heap)\n", rc2, (void *)guest);
     } else fprintf(f, "LIFT_ARENA not linked (stock __libnx_initheap)\n");
     fprintf(f, "LIFT_MIN_DONE\n");
+    fflush(stdout);
+    lift_log_flush();
     fclose(f);
     return 0;
 }
