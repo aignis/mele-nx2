@@ -620,3 +620,31 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - NRO: `runtime_lift.c` mapea la arena y carga `sdmc:/me1/guest_image.bin` (marcas `LIFT_ARENA`/`LIFT_IMAGE`); sigue sin ejecutar el bloque.
   `runtime-lift.nro` 117.555.256 B, enlaza limpio, `check_nro.py` PASS. La imagen no se versiona (`out/` ignorado).
 - Pendiente (lote 4): `patch_imports` (slots GOT -> shims), enlazar `_shim__*` -> `hle_dispatch`, y `_recomp_indirect_*`/`recomp_lookup_guest` reales.
+
+## Despacho real + banco de host (lote 4, 2026-11-19)
+- **Corrección al lote 3**: la celda `0x2625d60` NO era cero; el bloque entraba en el bucle y llamaba a `_fn_0x1cf4d00` (= `wcscmp`,
+  NID `pNtJdE3x49E`), pero el stub silencioso de `_recomp_call_shim` devolvía 0 y daba un "acierto" falso (`rax=0x2625d68`).
+- Enlazado tal cual desde bare (copias `sw_*`/`bare_*` generadas con `sed`: sin BOM/CRLF, sin editar `runtime/bare`): `trampoline.S`
+  (`_recomp_call_shim` -> `host_shim_hit`), `dispatch_guest.S` (`_recomp_indirect_call/jump` -> `recomp_lookup_guest`) y `guest_call.S`.
+- Nuevos en `runtime/switch/source/`: `lift_dispatch.c` (`host_shim_hit` = resolución de nombre + `hle_dispatch` + traza `HOST_HLE_CALL
+  <shim> nid=.. site=..`; `me1_dispatch_external_c` visible `HOST_INDIRECT_UNMAPPED`; `lift_patch_imports` = GOT->identidad PLT, celdas de
+  objetos, guard de pila) y `lift_dispatch_support.S` (`lift_stub_common`: los `_recomp_*` que bare deja en `ret` -- spin_pause,
+  unsupported_instruction, vaeskeygenassist, vpcmp*, x87_fcos, save_jmp_record, setjmp/longjmp... -- ahora imprimen una vez
+  `LIFT_RECOMP_STUB <nombre>` preservando registros y flags; reemplaza a `runtime_lift_support.S`, eliminado).
+- `recomp_lookup_guest` = búsqueda binaria sobre `out/lift-gen/dispatch_gen.c` (75.320 filas, generado con
+  `tools/gen_dispatch_table.py out/lift out/lift-gen`, ya en el target `shims`); misma cuenta que `lift_table.c`. Se usa esta tabla
+  de punteros (reloc. PIE) y no `lift_table.c` porque los offsets de esta última dependen del layout del ELF de bare.
+- Entradas de import (`import_slots`, `me1_import_by_entry`, `me1_name_for`, `me1_identity_for`, `import_map`): generadas por
+  `tools/gen_imports.py`, `gen_objects.py`, `build_import_map.py`; sus entradas (manifest.json, import_map.json) faltaban en el árbol
+  restaurado y se copiaron a `out/pd3-gen`, `out/codex-imports/final`, `out/codex-guest/verified/manifest.json` desde el worktree de E2
+  (`out/` está ignorado: no versionado; hay que repetir la copia en un checkout limpio).
+- Host: se añade `guest_modules_synth.o` (5.201 shims sintéticos en `0x2782000+`) y la HLE real (`libc_shims`, `libm_shims`, `heapwatch`).
+  `ooz` real sigue solo en el NRO (no hay `aarch64-linux-gnu-g++` en WSL): en host `me1_oodle_decompress_guest` es stub visible.
+- Resultado `make -C runtime/host run` (2 ejecuciones, mismo md5 de las líneas `HOST_*`): `HOST_PATCH_IMPORTS rc=0`, 19 líneas
+  `HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00` (rdi=0x2f00000, rsi=0x1da7942..0x1da804e, ret=-104), `HOST_BLOCK_DONE rax=0x0`,
+  `HOST_SUMMARY hle_calls=19 last_shim=wcscmp`. rax=0 porque ninguna entrada de la tabla coincide con la cadena de prueba; no hay
+  placeholders HLE tocados ni `LIFT_RECOMP_STUB`.
+- NRO: `runtime-lift.nro` 119.136.312 B, enlaza sin undefined/duplicados, `check_nro.py` PASS; `runtime_lift.c` llama a
+  `lift_patch_imports` (marca `LIFT_PATCH_IMPORTS`) pero sigue sin ejecutar el bloque. Sin probar en consola.
+- Pendiente: hilos reales (`me1_thread_*`, `me1_yield`, claves, semáforos) sobre libounce; `call_guest_cb`/`me1_gnm_dispatch`;
+  ooz en host; ejecutar el bloque en el NRO; arrancar `_fn_0x80` en el banco y ver el primer placeholder tocado.

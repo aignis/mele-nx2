@@ -22,7 +22,6 @@ uint64_t me1_key_get(int key) { (void)key; UNIMPL_ONCE("me1_key_get"); return 0;
 int me1_sema_create(int initial) { (void)initial; UNIMPL_ONCE("me1_sema_create"); return 0; }
 int me1_sema_signal(int id) { (void)id; UNIMPL_ONCE("me1_sema_signal"); return 0; }
 int me1_sema_wait(int id, int tries) { (void)id; (void)tries; UNIMPL_ONCE("me1_sema_wait"); return 0; }
-void *recomp_lookup_guest(uint64_t rip) { (void)rip; UNIMPL_ONCE("recomp_lookup_guest"); return NULL; }
 int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     (void)name; (void)a; (void)ret;
     UNIMPL_ONCE("me1_gnm_dispatch");

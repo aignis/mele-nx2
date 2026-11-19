@@ -9,6 +9,9 @@
 #include "lift_guest_arena.h"
 
 extern void _fn_0xb3ded0(void);
+extern int lift_patch_imports(void);
+extern unsigned lift_hle_calls;
+extern const char *lift_last_shim;
 extern uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp,
                               uint64_t rdi, uint64_t rsi, uint64_t rdx);
 
@@ -50,11 +53,13 @@ int main(void) {
     printf("HOST_IMAGE_LOAD bytes=%ld\n", n);
     if (n < 0) return 3;
     lift_arena_init_state();
+    printf("HOST_PATCH_IMPORTS rc=%d\n", lift_patch_imports());
     printf("HOST_BLOCK_ENTER guest=0xb3ded0 entry=%p\n", (void *)&_fn_0xb3ded0);
     fflush(stdout);
     /* rdi = args block like _fn_0x80; fs = TLS; stack = STACK_OFF. call_guest_cb saves all callee-saved regs. */
     uint64_t rax = call_guest_cb((void *)&_fn_0xb3ded0, (uint64_t)(uintptr_t)guest, LIFT_TLS_OFF,
                                  LIFT_STACK_OFF, LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40, 0);
     printf("HOST_BLOCK_DONE rax=0x%llx\n", (unsigned long long)rax);
+    printf("HOST_SUMMARY hle_calls=%u last_shim=%s\n", lift_hle_calls, lift_last_shim ? lift_last_shim : "-");
     return 0;
 }

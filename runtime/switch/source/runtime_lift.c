@@ -4,6 +4,7 @@
 #include <unistd.h>
 #include "lift_table_meta.h"
 #include "lift_guest_arena.h"
+extern int lift_patch_imports(void);
 #include "lift_table.c"
 extern int _fn_0xb3ded0(void);
 static FILE *g_log;
@@ -25,7 +26,7 @@ int main(void) {
     if (R_FAILED(fsdevMountSdmc())) lift_mark("LIFT_FS_FAIL");
     else { g_log = fopen("sdmc:/runtime-lift.log", "wb"); lift_mark("LIFT_FS_OK"); }
     { int arc = lift_arena_map(); char am[96]; snprintf(am, sizeof(am), "LIFT_ARENA %s rc=%d base=%p size=0x%llx", arc ? "FAIL" : "OK", arc, (void *)guest, (unsigned long long)LIFT_GUEST_SIZE); lift_mark(am);
-      if (!arc) { long n = lift_arena_load_image("sdmc:/me1/guest_image.bin"); snprintf(am, sizeof(am), "LIFT_IMAGE %s bytes=%ld", n < 0 ? "FAIL" : "OK", n); lift_mark(am); if (n > 0) lift_arena_init_state(); } }
+      if (!arc) { long n = lift_arena_load_image("sdmc:/me1/guest_image.bin"); snprintf(am, sizeof(am), "LIFT_IMAGE %s bytes=%ld", n < 0 ? "FAIL" : "OK", n); lift_mark(am); if (n > 0) { lift_arena_init_state(); snprintf(am, sizeof(am), "LIFT_PATCH_IMPORTS rc=%d", lift_patch_imports()); lift_mark(am); } } }
     lift_mark("LIFT_LINK_OK entries=" LIFT_TABLE_ENTRIES_TEXT);
     lift_mark("LIFT_READY");
     for (i = 0; i < lift_table_n; ++i) if (lift_table[i].guest_addr == 0xb3ded0u) { found = true; break; }

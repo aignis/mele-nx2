@@ -1,20 +1,26 @@
+# AArch64 Linux host bench for the lifted corpus (runs under qemu-aarch64-static).
 ROOT := $(abspath ../..)
+SRC := $(ROOT)/runtime/switch/source
+BARE := $(ROOT)/runtime/bare
+GEN := $(ROOT)/out/lift-gen
+PD3 := $(ROOT)/out/pd3-gen
+IMP := $(ROOT)/out/codex-imports/final
 CC := aarch64-linux-gnu-gcc
 BUILD := build
 TARGET := $(BUILD)/lift-host
-CORPUS := $(wildcard $(ROOT)/out/lift-elf/code_*.o)
-SHIMS := $(ROOT)/out/lift-gen/shims_gen.c
-SUPPORT := $(ROOT)/runtime/switch/source/runtime_lift_support.S
-PLACEHOLDER := $(ROOT)/runtime/switch/source/lift_placeholders.c
-ARENA := $(ROOT)/runtime/switch/source/lift_guest_arena.c
-PLATFORM := $(ROOT)/runtime/switch/source/lift_hle_platform.c
-GUESTCALL := $(ROOT)/runtime/bare/guest_call.S
+CORPUS := $(wildcard $(ROOT)/out/lift-elf/code_*.o) $(ROOT)/out/lift-elf/guest_modules_synth.o
 IMAGE ?= $(ROOT)/out/lift/guest_image.bin
-BINK := $(ROOT)/runtime/bare/bink_yield.S
-OODLE := $(ROOT)/runtime/bare/oodle_hle.S
 
-CFLAGS := -O2 -g -Wall -Wextra -Iinclude -I$(ROOT)/runtime/switch/source
+CFLAGS := -O2 -g -Wall -Wextra -Wno-unused-parameter -Iinclude -I$(SRC) -I$(IMP) -I$(PD3)
+GENCFLAGS := -O1 -g -w -I$(SRC) -I$(IMP) -I$(PD3) -I$(GEN)
 LDFLAGS := -static -no-pie -Wl,--no-gc-sections
+
+# name -> source; compiled with CFLAGS unless listed in GENSRC (generated, warnings off)
+OBJS := main lift_dispatch lift_dispatch_support lift_placeholders lift_guest_arena lift_hle_platform \
+        guest_call dispatch_guest sw_trampoline bink_yield oodle_hle \
+        sw_libc_shims sw_libm_shims sw_heapwatch \
+        shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
+OFILES := $(addprefix $(BUILD)/,$(addsuffix .o,$(OBJS)))
 
 .PHONY: all clean run
 all: $(TARGET)
@@ -24,32 +30,39 @@ $(BUILD):
 
 $(BUILD)/main.o: main.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD)/shims_gen.o: $(SHIMS) | $(BUILD)
+$(BUILD)/lift_%.o: $(SRC)/lift_%.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD)/lift_placeholders.o: $(PLACEHOLDER) | $(BUILD)
+$(BUILD)/lift_dispatch_support.o: $(SRC)/lift_dispatch_support.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD)/runtime_lift_support.o: $(SUPPORT) | $(BUILD)
+$(BUILD)/guest_call.o: $(BARE)/guest_call.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD)/lift_guest_arena.o: $(ARENA) | $(BUILD)
+$(BUILD)/bink_yield.o: $(BARE)/bink_yield.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD)/lift_hle_platform.o: $(PLATFORM) | $(BUILD)
+$(BUILD)/oodle_hle.o: $(BARE)/oodle_hle.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD)/guest_call.o: $(GUESTCALL) | $(BUILD)
+# bare asm copies: BOM/CRLF stripped; trampoline's silent RECOMP_STUBs become visible (decision #11)
+$(BUILD)/sw_dispatch_guest.S: $(BARE)/dispatch_guest.S | $(BUILD)
+	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< > $@
+$(BUILD)/dispatch_guest.o: $(BUILD)/sw_dispatch_guest.S
 	$(CC) $(CFLAGS) -c $< -o $@
-
-$(BUILD)/bink_yield.o: $(BINK) | $(BUILD)
+$(BUILD)/sw_trampoline.S: $(BARE)/trampoline.S | $(BUILD)
+	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' -e '/^\name:/{n;s/.*/    adr x16, 9f\n    b lift_stub_common\n9: .asciz "\name"/}' $< > $@
+$(BUILD)/sw_trampoline.o: $(BUILD)/sw_trampoline.S
 	$(CC) $(CFLAGS) -c $< -o $@
+$(BUILD)/sw_%.c: $(BARE)/%.c | $(BUILD)
+	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< > $@
+$(BUILD)/sw_%.o: $(BUILD)/sw_%.c
+	$(CC) $(GENCFLAGS) -c $< -o $@
+$(BUILD)/shims_gen.o: $(GEN)/shims_gen.c | $(BUILD)
+	$(CC) $(GENCFLAGS) -c $< -o $@
+$(BUILD)/dispatch_gen.o: $(GEN)/dispatch_gen.c | $(BUILD)
+	$(CC) $(GENCFLAGS) -c $< -o $@
+$(BUILD)/%.o: $(PD3)/%.c | $(BUILD)
+	$(CC) $(GENCFLAGS) -c $< -o $@
+$(BUILD)/import_map.o: $(IMP)/import_map.c | $(BUILD)
+	$(CC) $(GENCFLAGS) -c $< -o $@
 
-$(BUILD)/oodle_hle.o: $(OODLE) | $(BUILD)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(TARGET): $(BUILD)/main.o $(BUILD)/shims_gen.o $(BUILD)/lift_placeholders.o $(BUILD)/runtime_lift_support.o $(BUILD)/bink_yield.o $(BUILD)/oodle_hle.o $(BUILD)/lift_guest_arena.o $(BUILD)/lift_hle_platform.o $(BUILD)/guest_call.o $(CORPUS)
+$(TARGET): $(OFILES) $(CORPUS)
 	@echo LINK $@
 	@$(CC) $(LDFLAGS) -o $@ $^
 

@@ -15,8 +15,7 @@ void me1_puts(const char *s) { puts(s); }
 unsigned me1_trace_budget;
 void me1_memcpy_note(uint64_t n) { (void)n; }   /* pd3_entry.c diagnostic hook */
 
-/* trampoline.S owns these on bare (float/double return through XMM0 emulation). */
-uint64_t shim_fret_bits, shim_fret_set;
+/* shim_fret_bits/shim_fret_set, shim_args/shim_ret live in trampoline.S (linked). */
 
 /* Data blobs bare embeds with .incbin (OrbisTOC.bin, filelist.txt): empty here
  * (start == end). Fios in-memory TOC/listing therefore sees zero-length data. */

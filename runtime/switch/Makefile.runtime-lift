@@ -22,20 +22,21 @@ CORPUS_RSP := $(ROOT)/out/runtime-lift-objects.rsp
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 export OUTPUT := $(CURDIR)/$(TARGET)
 export TOPDIR := $(CURDIR)
-export VPATH := $(CURDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare
+export VPATH := $(CURDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
 export DEPSDIR := $(CURDIR)/$(BUILD)
-export OFILES_SRC := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o
-export OFILES := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o
-export CFLAGS := $(CFLAGS) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare
+export OFILES_SRC := runtime_lift.o lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o
+export OFILES := runtime_lift.o lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o
+export CFLAGS := $(CFLAGS) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
 export LDFLAGS := $(LDFLAGS)
 export LIBS := $(LIBS)
-export INCLUDE := $(foreach dir,$(LIBDIRS),-I$(dir)/include) -I$(CURDIR)/$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare
+export INCLUDE := $(foreach dir,$(LIBDIRS),-I$(dir)/include) -I$(CURDIR)/$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
 export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
 export NROFLAGS += --nacp=$(CURDIR)/$(TARGET).nacp
 .PHONY: all $(BUILD) dist corpus-rsp shims
 all: shims corpus-rsp $(BUILD) dist
 shims:
 	@python3 $(ROOT)/tools/gen_shims.py $(ROOT)/out/lift $(ROOT)/out/lift-gen
+	@python3 $(ROOT)/tools/gen_dispatch_table.py $(ROOT)/out/lift $(ROOT)/out/lift-gen >/dev/null
 $(CORPUS_RSP): $(ROOT)/out/link-objects.rsp
 	@mkdir -p $(dir $@)
 	@sed -e 's#V:/masseffect/me1-sw2#$(ROOT)#g' -e 's#C:/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060#$(ROOT)#g' $< > $@
@@ -51,10 +52,10 @@ ROOT := $(abspath $(TOPDIR)/../..)
 OUTPUT := $(TOPDIR)/$(TARGET)
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
 LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH) -Wl,-Map,$(TARGET).map
-VPATH := $(TOPDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/runtime/bare/ooz
-OFILES_SRC := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o
-OFILES := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o
-INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare
+VPATH := $(TOPDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/runtime/bare/ooz $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
+OFILES_SRC := runtime_lift.o lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o
+OFILES := runtime_lift.o lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o
+INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
 LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
 LIBS := -lkaihen -lvulkan -lnx
 LDFLAGS += @$(CORPUS_RSP)
@@ -73,6 +74,7 @@ lift_table.c: $(ROOT)/out/me1_arm64.elf $(ROOT)/scripts/gen_lift_table.py
 	@touch -d '1 second ago' lift_table_meta.h
 runtime_lift.o: runtime_lift.c lift_table.c
 shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c
+dispatch_gen.o: $(ROOT)/out/lift-gen/dispatch_gen.c
 sw_%.c: $(ROOT)/runtime/bare/%.c
 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< > $@
 sw_%.o: sw_%.c
@@ -82,6 +84,14 @@ ooz_glue.o: $(ROOT)/runtime/bare/ooz/ooz_glue.cpp
 bare_bink_yield.o: $(ROOT)/runtime/bare/bink_yield.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 bare_oodle_hle.o: $(ROOT)/runtime/bare/oodle_hle.S
+	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
+sw_trampoline.S: $(ROOT)/runtime/bare/trampoline.S
+	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' -e '/^\\name:/{n;s/.*/    adr x16, 9f\n    b lift_stub_common\n9: .asciz "\\name"/}' $< > $@
+sw_trampoline.o: sw_trampoline.S
+	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
+bare_dispatch_guest.S: $(ROOT)/runtime/bare/dispatch_guest.S
+	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< > $@
+bare_dispatch_guest.o: bare_dispatch_guest.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 bare_guest_call.o: $(ROOT)/runtime/bare/guest_call.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
