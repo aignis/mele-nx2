@@ -773,3 +773,9 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 ### Arena: reserva robusta y diagnóstico (2026-11-19, E2)
 - Consola: `aligned_alloc(2 MiB, 0xe0000000)` -> ENOMEM con heap override 0x22e75d000 (`out/console/*.log-0`). `lift_arena_map` ahora prueba `malloc(size+2 MiB)` alineado a mano, luego `aligned_alloc(64 KiB)` y `aligned_alloc(2 MiB)`; registra cada intento con errno (`LIFT_ARENA_TRY`) y el heap libre aproximado antes y después (`LIFT_HEAP`: `svcGetInfo` total/used + `mallinfo`). Si todo falla, solo SONDEA 3,0/2,5/2,0 GiB y el total en trozos de 64 MiB (`LIFT_ARENA_PROBE`); no se ejecuta el guest con una arena menor: el guest necesita exactamente 0xe0000000 (`GUEST_SIZE` fijo en libc_shims/heapwatch; la arena de memoria directa es 0x40000000..0xE0000000 y los buffers GNM caen ahí).
 - `runtime-lift-min` escribe ese log en `sdmc:/runtime-lift-min.heap.log` (más nxlink si hay).
+# Verificación QEMU posterior al sondeo (20-nov-2026)
+- Corrida válida única `runtime/host/build/qemu-next-300s.log`: `ME1_ENTRY=0x80`, `ME1_SAMPLE_MS=1000`, 300 s nominales, 309 muestras y 64 trazas de espera; no se regeneró el corpus.
+- Tras finalizar `_fn_0x1644320`, el hilo principal queda en `_fn_0x256b0`, bucle en `0x256e0`, llamando `sceKernelUsleep(1)` desde retorno guest `0x256ea` y esperando que la bandera global guest `0x26012b8` deje de ser cero. No alcanza `GlobalShaderCache-Orbis.bin`, submit ni flip.
+- La llamada HLE dominante posterior al sondeo es `sceKernelUsleep` (argumento `1`); no aparece `HOST_HLE_UNIMPL` ni otro HLE faltante que implementar.
+- Los workers se crean y arrancan (slots 0--15, incluidos los de FIOS/localización), pero no hay `LIFT_THREAD done` para ellos durante la ventana; el rastro de planificación alcanza su límite de 4096 eventos y muestra yields alternos. La causa concreta de la bandera no se cambia en esta tarea.
+
