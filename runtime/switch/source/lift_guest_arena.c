@@ -57,6 +57,10 @@ void lift_arena_init_state(void) {
     *(uint64_t *)(args + 8) = LIFT_ARGS_OFF + 0x40;
     uint8_t *tcb = guest + LIFT_TLS_OFF;
     memset(tcb, 0, 0x200);
+    /* x27 models x86 FS.  Code around 0x1633210 reads FS:[0] as the
+     * current TCB/context pointer before indexing it, so it must be the
+     * guest-relative self pointer rather than the zero-filled default. */
+    *(uint64_t *)(void *)tcb = LIFT_TLS_OFF;
     *(uint64_t *)(tcb + 0x70) = LIFT_TLS_OFF;
     *(uint64_t *)(void *)(guest + 0x2646958u) = 1;   /* crt "initialised" flag, same experiment as pd3_entry.c */
 }

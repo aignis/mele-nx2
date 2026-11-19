@@ -87,6 +87,7 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
         uint64_t tls = g_tls_base + (uint64_t)(i + 1) * TLS_BLOCK;
         if (gsp + 0x1000 > LIFT_GUEST_SIZE || tls + 0x400 > LIFT_GUEST_SIZE) return -1;
         memset(guest + tls, 0, TLS_BLOCK);
+        *(uint64_t *)(void *)(guest + tls) = tls;             /* FS:[0] TCB self pointer */
         *(uint64_t *)(void *)(guest + tls + 0x70) = tls;
         memset(&t->ctx, 0, sizeof t->ctx);
         t->guest_fn = fn; t->guest_arg = arg; t->guest_sp = gsp; t->tls_off = tls; t->result = 0; t->detached = 0;

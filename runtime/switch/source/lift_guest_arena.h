@@ -17,6 +17,6 @@ extern uint8_t *guest;              /* defined in lift_hle_platform.c; == x28 */
 int lift_arena_map(void);
 /* Copies a flat guest image (offsets from 0) into the arena. Returns bytes copied or <0. */
 long lift_arena_load_image(const char *path);
-/* argc/argv block, TLS/TCB ([tcb+0x70] = TLS_OFF), stack-guard cell: same contract as pd3_entry.c. */
+/* argc/argv block, self-referential TLS/TCB ([tcb] and [tcb+0x70] = TLS_OFF), stack-guard cell. */
 void lift_arena_init_state(void);
 #endif

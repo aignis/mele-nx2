@@ -685,6 +685,11 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - Banco de host compilado limpio. `ME1_ENTRY=0x80 ME1_STOP_AT_PLACEHOLDER=1 make -C runtime/host run` ejecutado 2 veces: logs de 309 líneas idénticos (`cmp`).
 - Ambas ejecuciones terminan igual: tras `FileGetSizeSync` MISS de `/app0/Binaries/EpicInternal.txt` -> `HOST_BLOCK_FAULT signal=11 addr=0x0 host_pc=0x1b1d640` (`L_tso_done_84`, code_137.o), x26=0x2faf520, 48 llamadas HLE. NO se llegó a ningún placeholder; el fallo (NULL deref tras fichero ausente) está pendiente de diagnóstico.
 
+### TCB/TLS del banco tras FIOS (2026-11-19)
+
+- La firma restante no era un HLE de directorio: `_fn_0x1633210` lee `FS:[0]` (`x27` es la base TLS) y escribía mediante ese puntero; el TCB host tenía cero en ese campo y causaba `guest_rel=-0x10`. La capa de plataforma inicializa ahora el TCB principal y los de hilos como auto-referenciales (`TCB[0] = offset TLS`), además del campo existente `+0x70`.
+- Verificación: el banco deja de emitir `HOST_BLOCK_FAULT`; siguió vivo durante dos ventanas de 25 s y progresó desde los TFC de CookedOrbis hasta la carga/localización de UnrealEd. El proceso se detuvo después de la comprobación; no se hizo captura ni se cambió `runtime/bare`.
+
 ### Índice FIOS de directorios del banco (2026-11-19)
 
 - Causa del primer `guest_rel=-0x10`: la ruta host ya abría/medía/leía ficheros reales por POSIX, pero `filelist_start/end` eran vacíos. Por ello el HLE de `sceFiosDHOpen*` no reconocía directorios existentes. El banco genera `runtime/host/build/filelist.txt` desde el volcado real y lo enlaza sólo en `lift-host`; no se guarda ni sube ningún asset.
