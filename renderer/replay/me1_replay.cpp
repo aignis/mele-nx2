@@ -1015,6 +1015,43 @@ std::vector<uint32_t> fit_push_block(const std::vector<uint32_t>& in, uint32_t l
     return spv;
 }
 
+// Descriptor type of every set-0 binding a SPIR-V module declares (storage buffers, sampled
+// images, samplers). The GCN recompiler numbers bindings per shader, so two draws can use the
+// same binding with different types and each needs its own descriptor-set layout.
+std::map<uint32_t, VkDescriptorType> shader_binding_types(const std::vector<uint32_t>& spv) {
+    std::map<uint32_t, uint32_t> binding_of;            // variable id -> binding
+    std::map<uint32_t, uint32_t> ptr_pointee;           // pointer type -> pointee type
+    std::map<uint32_t, uint32_t> array_elem;            // array type -> element type
+    std::map<uint32_t, VkDescriptorType> type_kind;     // image/sampler type -> descriptor type
+    struct Var { uint32_t type, id, storage; };
+    std::vector<Var> vars;
+    for (size_t i = 5; i < spv.size();) {
+        const uint32_t op = spv[i] & 0xffff, n = spv[i] >> 16;
+        if (n == 0 || i + n > spv.size()) break;
+        if (op == 71 && n >= 4 && spv[i + 2] == 33) binding_of[spv[i + 1]] = spv[i + 3];
+        if (op == 32 && n >= 4) ptr_pointee[spv[i + 1]] = spv[i + 3];
+        if ((op == 28 || op == 29) && n >= 3) array_elem[spv[i + 1]] = spv[i + 2];
+        if (op == 25 && n >= 8)
+            type_kind[spv[i + 1]] = spv[i + 7] == 2 ? VK_DESCRIPTOR_TYPE_STORAGE_IMAGE
+                                                    : VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE;
+        if (op == 26 && n >= 2) type_kind[spv[i + 1]] = VK_DESCRIPTOR_TYPE_SAMPLER;
+        if (op == 59 && n >= 4) vars.push_back({spv[i + 1], spv[i + 2], spv[i + 3]});
+        i += n;
+    }
+    std::map<uint32_t, VkDescriptorType> out;
+    for (const Var& v : vars) {
+        auto b = binding_of.find(v.id);
+        if (b == binding_of.end()) continue;
+        if (v.storage == 12 || v.storage == 2) { out[b->second] = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER; continue; }
+        if (v.storage != 0) continue;
+        uint32_t t = ptr_pointee.count(v.type) ? ptr_pointee[v.type] : 0;
+        while (array_elem.count(t)) t = array_elem[t];
+        auto k = type_kind.find(t);
+        if (k != type_kind.end()) out[b->second] = k->second;
+    }
+    return out;
+}
+
 // A compiled GCN compute shader plus its resource binding table. The gcn_shader
 // handle is kept alive so the draw-time flatbuf/sharp queries can run during the
 // Vulkan dispatch pass; the caller destroys it afterwards.
@@ -1648,11 +1685,14 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     VkQueue queue = VK_NULL_HANDLE;
     VkCommandPool command_pool = VK_NULL_HANDLE;
     VkRenderPass render_pass = VK_NULL_HANDLE;
-    VkPipelineLayout pipeline_layout = VK_NULL_HANDLE;
+    std::vector<VkPipelineLayout> pipeline_layouts;       // one per draw (own bindings)
     std::vector<VkPipeline> pipelines;
-    VkDescriptorSetLayout descriptor_layout = VK_NULL_HANDLE;
+    std::vector<VkDescriptorSetLayout> descriptor_layouts;
     VkDescriptorPool descriptor_pool = VK_NULL_HANDLE;
-    VkDescriptorSet descriptor_set = VK_NULL_HANDLE;
+    std::vector<VkDescriptorSet> descriptor_sets;
+    std::vector<std::vector<uint32_t>> vs_spirv, ps_spirv;
+    uint32_t gfx_push_size = 0;
+    std::vector<std::vector<VkDescriptorSetLayoutBinding>> draw_bindings;
     VkFramebuffer framebuffer = VK_NULL_HANDLE;
     std::vector<VkShaderModule> vs_modules;
     std::vector<VkShaderModule> ps_modules;
@@ -1662,6 +1702,9 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     VkBufferResource vertex{};
     VkBufferResource readback{};
     VkImageResource color{};
+    VkImageResource rt0{};              // draw 0 target, sampled by the following draws
+    VkRenderPass render_pass0 = VK_NULL_HANDLE;
+    VkFramebuffer framebuffer0 = VK_NULL_HANDLE;
     VkImageResource sample{};
     ComputePassResources compute_res;
     uint32_t queue_family = UINT32_MAX;
@@ -1719,6 +1762,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         enabled_features.shaderInt16 = supported2.features.shaderInt16;
         enabled_features.shaderInt64 = supported2.features.shaderInt64;
         enabled_features.shaderImageGatherExtended = supported2.features.shaderImageGatherExtended;
+        // InterpolationFunction capability (interpolateAtCentroid/Sample/Offset).
+        enabled_features.sampleRateShading = supported2.features.sampleRateShading;
         enabled_features.shaderStorageImageReadWithoutFormat =
             supported2.features.shaderStorageImageReadWithoutFormat;
         enabled_features.shaderStorageImageWriteWithoutFormat =
@@ -1727,6 +1772,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         VkPhysicalDeviceVulkan11Features enabled11{
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES};
         enabled11.storageBuffer16BitAccess = supported11.storageBuffer16BitAccess;
+        enabled11.shaderDrawParameters = supported11.shaderDrawParameters;   // DrawParameters
 
         VkPhysicalDeviceVulkan12Features enabled12{
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES};
@@ -1739,9 +1785,28 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         vkEnumerateDeviceExtensionProperties(physical, nullptr, &ext_count, nullptr);
         std::vector<VkExtensionProperties> exts(ext_count);
         vkEnumerateDeviceExtensionProperties(physical, nullptr, &ext_count, exts.data());
-        for (const auto& e : exts)
+        bool barycentric = false;
+        for (const auto& e : exts) {
             if (std::strcmp(e.extensionName, VK_EXT_IMAGE_ROBUSTNESS_EXTENSION_NAME) == 0)
                 image_robust = true;
+            if (std::strcmp(e.extensionName, VK_KHR_FRAGMENT_SHADER_BARYCENTRIC_EXTENSION_NAME) == 0)
+                barycentric = true;
+        }
+        VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR enabled_bary{
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR};
+        if (barycentric) {
+            VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR supported_bary{
+                VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR};
+            VkPhysicalDeviceFeatures2 q{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
+            q.pNext = &supported_bary;
+            vkGetPhysicalDeviceFeatures2(physical, &q);
+            enabled_bary.fragmentShaderBarycentric = supported_bary.fragmentShaderBarycentric;
+            barycentric = supported_bary.fragmentShaderBarycentric == VK_TRUE;
+        }
+        if (barycentric) device_extensions.push_back(VK_KHR_FRAGMENT_SHADER_BARYCENTRIC_EXTENSION_NAME);
+        std::cout << "  fragment barycentric: " << (barycentric ? "enabled" : "unavailable")
+                  << " drawParams=" << static_cast<int>(enabled11.shaderDrawParameters)
+                  << " sampleRate=" << static_cast<int>(enabled_features.sampleRateShading) << "\n";
         VkPhysicalDeviceImageRobustnessFeatures enabled_image_robust{
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES};
         enabled_image_robust.robustImageAccess = VK_TRUE;
@@ -1753,11 +1818,11 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         device_info.pEnabledFeatures = &enabled_features;
         device_info.pNext = &enabled11;
         enabled11.pNext = &enabled12;
-        if (image_robust) {
-            enabled12.pNext = &enabled_image_robust;
-            device_info.enabledExtensionCount = static_cast<uint32_t>(device_extensions.size());
-            device_info.ppEnabledExtensionNames = device_extensions.data();
-        }
+        void** chain_tail = &enabled12.pNext;
+        if (image_robust) { *chain_tail = &enabled_image_robust; chain_tail = &enabled_image_robust.pNext; }
+        if (barycentric) { *chain_tail = &enabled_bary; chain_tail = &enabled_bary.pNext; }
+        device_info.enabledExtensionCount = static_cast<uint32_t>(device_extensions.size());
+        device_info.ppEnabledExtensionNames = device_extensions.empty() ? nullptr : device_extensions.data();
         vk_check(vkCreateDevice(physical, &device_info, nullptr, &device), "vkCreateDevice");
         vkGetDeviceQueue(device, queue_family, 0, &queue);
         {
@@ -1785,6 +1850,10 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
 
         color = make_image(device, physical, width, height, VK_FORMAT_R8G8B8A8_UNORM,
                            VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT);
+        const bool chain = draws.size() > 1;
+        if (chain)
+            rt0 = make_image(device, physical, width, height, VK_FORMAT_R8G8B8A8_UNORM,
+                             VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT);
         sample = make_image(device, physical, sample_width, sample_height, sample_format,
                             VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT);
         VkAttachmentDescription attachment{};
@@ -1806,6 +1875,32 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         render_info.pSubpasses = &subpass;
         vk_check(vkCreateRenderPass(device, &render_info, nullptr, &render_pass),
                  "vkCreateRenderPass");
+        if (chain) {
+            // Draw 0 renders into rt0 (GPU color target 0x56c20000); draw 1 samples it as its
+            // only image, as the captured PS[1] does, and renders into the visible target.
+            VkAttachmentDescription att0 = attachment;
+            att0.finalLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+            VkSubpassDependency dep{};
+            dep.srcSubpass = 0;
+            dep.dstSubpass = VK_SUBPASS_EXTERNAL;
+            dep.srcStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+            dep.dstStageMask = VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT;
+            dep.srcAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+            dep.dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
+            VkRenderPassCreateInfo ri0 = render_info;
+            ri0.pAttachments = &att0;
+            ri0.dependencyCount = 1;
+            ri0.pDependencies = &dep;
+            vk_check(vkCreateRenderPass(device, &ri0, nullptr, &render_pass0), "vkCreateRenderPass(rt0)");
+            VkFramebufferCreateInfo fi0{VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO};
+            fi0.renderPass = render_pass0;
+            fi0.attachmentCount = 1;
+            fi0.pAttachments = &rt0.view;
+            fi0.width = width;
+            fi0.height = height;
+            fi0.layers = 1;
+            vk_check(vkCreateFramebuffer(device, &fi0, nullptr, &framebuffer0), "vkCreateFramebuffer(rt0)");
+        }
         VkFramebufferCreateInfo framebuffer_info{VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO};
         framebuffer_info.renderPass = render_pass;
         framebuffer_info.attachmentCount = 1;
@@ -1816,29 +1911,47 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         vk_check(vkCreateFramebuffer(device, &framebuffer_info, nullptr, &framebuffer),
                  "vkCreateFramebuffer");
 
-        VkDescriptorSetLayoutBinding bindings[5]{};
-        bindings[0] = {0, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1,
-                       VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
-        bindings[1] = {1, VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 1, VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
-        bindings[2] = {2, VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 1, VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
-        bindings[3] = {3, VK_DESCRIPTOR_TYPE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
-        bindings[4] = {4, VK_DESCRIPTOR_TYPE_SAMPLER, 1, VK_SHADER_STAGE_FRAGMENT_BIT, nullptr};
-        VkDescriptorSetLayoutCreateInfo layout_info{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
-        layout_info.bindingCount = 5;
-        layout_info.pBindings = bindings;
-        vk_check(vkCreateDescriptorSetLayout(device, &layout_info, nullptr, &descriptor_layout),
-                 "vkCreateDescriptorSetLayout");
-        VkPushConstantRange push_range{};
-        push_range.stageFlags = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT;
-        push_range.offset = 0;
-        push_range.size = 64;
-        VkPipelineLayoutCreateInfo pipeline_layout_info{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
-        pipeline_layout_info.setLayoutCount = 1;
-        pipeline_layout_info.pSetLayouts = &descriptor_layout;
-        pipeline_layout_info.pushConstantRangeCount = 1;
-        pipeline_layout_info.pPushConstantRanges = &push_range;
-        vk_check(vkCreatePipelineLayout(device, &pipeline_layout_info, nullptr, &pipeline_layout),
-                 "vkCreatePipelineLayout");
+        // Per-draw descriptor layouts: the VS/PS bindings and their types come from the SPIR-V,
+        // because draw 0 and draw 1 use the same binding numbers for different resource types.
+        VkPhysicalDeviceProperties gfx_props{};
+        vkGetPhysicalDeviceProperties(physical, &gfx_props);
+        gfx_push_size = std::min<uint32_t>(static_cast<uint32_t>(sizeof(gcn_push_data)),
+                                           gfx_props.limits.maxPushConstantsSize);
+        for (size_t i = 0; i < draws.size(); ++i) {
+            vs_spirv.push_back(fit_push_block(draws[i].vs->spirv, gfx_push_size));
+            ps_spirv.push_back(fit_push_block(draws[i].ps->spirv, gfx_push_size));
+            std::map<uint32_t, VkShaderStageFlags> stage_of;
+            std::map<uint32_t, VkDescriptorType> type_of;
+            for (const auto& [bnd, t] : shader_binding_types(vs_spirv.back())) {
+                type_of[bnd] = t; stage_of[bnd] |= VK_SHADER_STAGE_VERTEX_BIT;
+            }
+            for (const auto& [bnd, t] : shader_binding_types(ps_spirv.back())) {
+                type_of[bnd] = t; stage_of[bnd] |= VK_SHADER_STAGE_FRAGMENT_BIT;
+            }
+            std::vector<VkDescriptorSetLayoutBinding> bindings;
+            for (const auto& [bnd, t] : type_of) bindings.push_back({bnd, t, 1, stage_of[bnd], nullptr});
+            draw_bindings.push_back(bindings);
+            VkDescriptorSetLayoutCreateInfo layout_info{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
+            layout_info.bindingCount = static_cast<uint32_t>(bindings.size());
+            layout_info.pBindings = bindings.data();
+            VkDescriptorSetLayout dl = VK_NULL_HANDLE;
+            vk_check(vkCreateDescriptorSetLayout(device, &layout_info, nullptr, &dl),
+                     "vkCreateDescriptorSetLayout");
+            descriptor_layouts.push_back(dl);
+            VkPushConstantRange push_range{};
+            push_range.stageFlags = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT;
+            push_range.offset = 0;
+            push_range.size = gfx_push_size;
+            VkPipelineLayoutCreateInfo pipeline_layout_info{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
+            pipeline_layout_info.setLayoutCount = 1;
+            pipeline_layout_info.pSetLayouts = &dl;
+            pipeline_layout_info.pushConstantRangeCount = 1;
+            pipeline_layout_info.pPushConstantRanges = &push_range;
+            VkPipelineLayout pl = VK_NULL_HANDLE;
+            vk_check(vkCreatePipelineLayout(device, &pipeline_layout_info, nullptr, &pl),
+                     "vkCreatePipelineLayout");
+            pipeline_layouts.push_back(pl);
+        }
 
         storage = make_buffer(device, physical, 4096, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT,
                               VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
@@ -1970,38 +2083,49 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         sampler_info.addressModeW = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
         sampler_info.maxLod = 1.0f;
         vk_check(vkCreateSampler(device, &sampler_info, nullptr, &sampler), "vkCreateSampler");
-        VkDescriptorPoolSize pool_sizes[3] = {
-            {VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1},
-            {VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 2},
-            {VK_DESCRIPTOR_TYPE_SAMPLER, 2},
-        };
+        std::map<VkDescriptorType, uint32_t> pool_count;
+        for (const auto& bs : draw_bindings)
+            for (const auto& bd : bs) pool_count[bd.descriptorType]++;
+        std::vector<VkDescriptorPoolSize> pool_sizes;
+        for (const auto& [t, c] : pool_count) pool_sizes.push_back({t, c});
         VkDescriptorPoolCreateInfo descriptor_pool_info{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
-        descriptor_pool_info.maxSets = 1;
-        descriptor_pool_info.poolSizeCount = 3;
-        descriptor_pool_info.pPoolSizes = pool_sizes;
+        descriptor_pool_info.maxSets = static_cast<uint32_t>(draws.size());
+        descriptor_pool_info.poolSizeCount = static_cast<uint32_t>(pool_sizes.size());
+        descriptor_pool_info.pPoolSizes = pool_sizes.data();
         vk_check(vkCreateDescriptorPool(device, &descriptor_pool_info, nullptr, &descriptor_pool),
                  "vkCreateDescriptorPool");
+        descriptor_sets.assign(draws.size(), VK_NULL_HANDLE);
         VkDescriptorSetAllocateInfo descriptor_alloc{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO};
         descriptor_alloc.descriptorPool = descriptor_pool;
-        descriptor_alloc.descriptorSetCount = 1;
-        descriptor_alloc.pSetLayouts = &descriptor_layout;
-        vk_check(vkAllocateDescriptorSets(device, &descriptor_alloc, &descriptor_set),
+        descriptor_alloc.descriptorSetCount = static_cast<uint32_t>(draws.size());
+        descriptor_alloc.pSetLayouts = descriptor_layouts.data();
+        vk_check(vkAllocateDescriptorSets(device, &descriptor_alloc, descriptor_sets.data()),
                  "vkAllocateDescriptorSets");
         VkDescriptorBufferInfo storage_info{storage.buffer, 0, 4096};
         VkDescriptorImageInfo image_info{VK_NULL_HANDLE, sample_view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
         VkDescriptorImageInfo sampler_image_info{sampler, VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED};
-        VkWriteDescriptorSet writes[5]{};
-        writes[0] = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, descriptor_set, 0, 0, 1,
-                     VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, nullptr, &storage_info, nullptr};
-        writes[1] = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, descriptor_set, 1, 0, 1,
-                     VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, &image_info, nullptr, nullptr};
-        writes[2] = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, descriptor_set, 2, 0, 1,
-                     VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, &image_info, nullptr, nullptr};
-        writes[3] = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, descriptor_set, 3, 0, 1,
-                     VK_DESCRIPTOR_TYPE_SAMPLER, &sampler_image_info, nullptr, nullptr};
-        writes[4] = {VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, descriptor_set, 4, 0, 1,
-                     VK_DESCRIPTOR_TYPE_SAMPLER, &sampler_image_info, nullptr, nullptr};
-        vkUpdateDescriptorSets(device, 5, writes, 0, nullptr);
+        VkDescriptorImageInfo rt0_info{VK_NULL_HANDLE, rt0.view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
+        for (size_t i = 0; i < draws.size(); ++i) {
+            std::vector<VkWriteDescriptorSet> writes;
+            bool rt0_bound = false;
+            for (const auto& bd : draw_bindings[i]) {
+                VkWriteDescriptorSet w{VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET};
+                w.dstSet = descriptor_sets[i];
+                w.dstBinding = bd.binding;
+                w.descriptorCount = 1;
+                w.descriptorType = bd.descriptorType;
+                if (bd.descriptorType == VK_DESCRIPTOR_TYPE_STORAGE_BUFFER) w.pBufferInfo = &storage_info;
+                else if (bd.descriptorType == VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE) {
+                    // The first sampled image of every draw after draw 0 is the previous pass.
+                    w.pImageInfo = (chain && i > 0 && !rt0_bound) ? &rt0_info : &image_info;
+                    rt0_bound = rt0_bound || (chain && i > 0);
+                }
+                else if (bd.descriptorType == VK_DESCRIPTOR_TYPE_SAMPLER) w.pImageInfo = &sampler_image_info;
+                else continue;
+                writes.push_back(w);
+            }
+            vkUpdateDescriptorSets(device, static_cast<uint32_t>(writes.size()), writes.data(), 0, nullptr);
+        }
 
         VkVertexInputBindingDescription vertex_binding{0, sizeof(Vertex), VK_VERTEX_INPUT_RATE_VERTEX};
         VkVertexInputAttributeDescription vertex_attributes[2] = {
@@ -2041,16 +2165,16 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         for (size_t i = 0; i < draws.size(); ++i) {
             const auto& draw = draws[i];
             VkShaderModuleCreateInfo vs_info{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
-            vs_info.codeSize = draw.vs->spirv.size() * sizeof(uint32_t);
-            vs_info.pCode = draw.vs->spirv.data();
+            vs_info.codeSize = vs_spirv[i].size() * sizeof(uint32_t);
+            vs_info.pCode = vs_spirv[i].data();
             VkShaderModule vs_module = VK_NULL_HANDLE;
             vk_check(vkCreateShaderModule(device, &vs_info, nullptr, &vs_module),
                      "vkCreateShaderModule(VS)");
             vs_modules.push_back(vs_module);
 
             VkShaderModuleCreateInfo ps_info{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
-            ps_info.codeSize = draw.ps->spirv.size() * sizeof(uint32_t);
-            ps_info.pCode = draw.ps->spirv.data();
+            ps_info.codeSize = ps_spirv[i].size() * sizeof(uint32_t);
+            ps_info.pCode = ps_spirv[i].data();
             VkShaderModule ps_module = VK_NULL_HANDLE;
             vk_check(vkCreateShaderModule(device, &ps_info, nullptr, &ps_module),
                      "vkCreateShaderModule(PS)");
@@ -2070,8 +2194,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             pipeline_info.pRasterizationState = &raster;
             pipeline_info.pMultisampleState = &multisample;
             pipeline_info.pColorBlendState = &blend;
-            pipeline_info.layout = pipeline_layout;
-            pipeline_info.renderPass = render_pass;
+            pipeline_info.layout = pipeline_layouts[i];
+            pipeline_info.renderPass = (chain && i == 0) ? render_pass0 : render_pass;
             pipeline_info.subpass = 0;
             VkPipeline pipeline = VK_NULL_HANDLE;
             vk_check(vkCreateGraphicsPipelines(device, VK_NULL_HANDLE, 1, &pipeline_info,
@@ -2123,8 +2247,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         render_begin.renderArea = {{0, 0}, {width, height}};
         render_begin.clearValueCount = 1;
         render_begin.pClearValues = &clear;
-        vkCmdBeginRenderPass(command, &render_begin, VK_SUBPASS_CONTENTS_INLINE);
-        std::array<uint8_t, 64> push{};
+        std::vector<uint8_t> push(std::max<uint32_t>(gfx_push_size, 64u), 0);
         const float scale = 1.0f;
         const uint32_t storage_dwords = static_cast<uint32_t>(storage_values.size());
         std::memcpy(push.data() + 28, &storage_dwords, sizeof(storage_dwords));
@@ -2135,21 +2258,36 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         std::memcpy(push.data() + 56, &ssbo_bytes, sizeof(ssbo_bytes));
         std::memcpy(push.data() + 8, &scale, sizeof(scale));
         std::memcpy(push.data() + 12, &scale, sizeof(scale));
-        vkCmdPushConstants(command, pipeline_layout, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
-                           0, static_cast<uint32_t>(push.size()), push.data());
-        vkCmdBindDescriptorSets(command, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline_layout, 0, 1,
-                                &descriptor_set, 0, nullptr);
+        push.resize(gfx_push_size);
         const VkDeviceSize vertex_offset = 0;
-        vkCmdBindVertexBuffers(command, 0, 1, &vertex.buffer, &vertex_offset);
-        for (size_t i = 0; i < draws.size(); ++i) {
+        const auto record_draw = [&](size_t i) {
             vkCmdBindPipeline(command, VK_PIPELINE_BIND_POINT_GRAPHICS, pipelines[i]);
+            vkCmdPushConstants(command, pipeline_layouts[i], VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
+                               0, static_cast<uint32_t>(push.size()), push.data());
+            vkCmdBindDescriptorSets(command, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline_layouts[i], 0, 1,
+                                    &descriptor_sets[i], 0, nullptr);
+            vkCmdBindVertexBuffers(command, 0, 1, &vertex.buffer, &vertex_offset);
             // The offline fixture supplies a four-vertex quad. The captured
             // indexed draw has six indices, but the replay intentionally uses
             // the host quad vertices rather than pretending its guest index
             // buffer is a Vulkan vertex stream.
             const uint32_t vertex_count = std::min(4u, std::max(3u, draws[i].vertex_count));
             vkCmdDraw(command, vertex_count, 1, 0, 0);
+        };
+        size_t first_final = 0;
+        if (chain) {
+            VkClearValue clear0{};
+            VkRenderPassBeginInfo rb0 = render_begin;
+            rb0.renderPass = render_pass0;
+            rb0.framebuffer = framebuffer0;
+            rb0.pClearValues = &clear0;
+            vkCmdBeginRenderPass(command, &rb0, VK_SUBPASS_CONTENTS_INLINE);
+            record_draw(0);
+            vkCmdEndRenderPass(command);
+            first_final = 1;
         }
+        vkCmdBeginRenderPass(command, &render_begin, VK_SUBPASS_CONTENTS_INLINE);
+        for (size_t i = first_final; i < draws.size(); ++i) record_draw(i);
         vkCmdEndRenderPass(command);
         VkBufferImageCopy copy{};
         copy.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
@@ -2192,15 +2330,22 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         compute_res.destroy(device);
         if (sampler) vkDestroySampler(device, sampler, nullptr);
         if (descriptor_pool) vkDestroyDescriptorPool(device, descriptor_pool, nullptr);
-        if (descriptor_layout) vkDestroyDescriptorSetLayout(device, descriptor_layout, nullptr);
+        for (VkDescriptorSetLayout l : descriptor_layouts)
+            if (l) vkDestroyDescriptorSetLayout(device, l, nullptr);
         for (VkPipeline pipeline : pipelines)
             if (pipeline) vkDestroyPipeline(device, pipeline, nullptr);
-        if (pipeline_layout) vkDestroyPipelineLayout(device, pipeline_layout, nullptr);
+        for (VkPipelineLayout l : pipeline_layouts)
+            if (l) vkDestroyPipelineLayout(device, l, nullptr);
         for (VkShaderModule module : ps_modules)
             if (module) vkDestroyShaderModule(device, module, nullptr);
         for (VkShaderModule module : vs_modules)
             if (module) vkDestroyShaderModule(device, module, nullptr);
         if (framebuffer) vkDestroyFramebuffer(device, framebuffer, nullptr);
+    if (framebuffer0) vkDestroyFramebuffer(device, framebuffer0, nullptr);
+    if (render_pass0) vkDestroyRenderPass(device, render_pass0, nullptr);
+    if (rt0.view) vkDestroyImageView(device, rt0.view, nullptr);
+    if (rt0.image) vkDestroyImage(device, rt0.image, nullptr);
+    if (rt0.memory) vkFreeMemory(device, rt0.memory, nullptr);
         if (render_pass) vkDestroyRenderPass(device, render_pass, nullptr);
         if (color.view) vkDestroyImageView(device, color.view, nullptr);
         if (color.image) vkDestroyImage(device, color.image, nullptr);
@@ -2220,15 +2365,22 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     compute_res.destroy(device);
     if (sampler) vkDestroySampler(device, sampler, nullptr);
     if (descriptor_pool) vkDestroyDescriptorPool(device, descriptor_pool, nullptr);
-    if (descriptor_layout) vkDestroyDescriptorSetLayout(device, descriptor_layout, nullptr);
+    for (VkDescriptorSetLayout l : descriptor_layouts)
+        if (l) vkDestroyDescriptorSetLayout(device, l, nullptr);
     for (VkPipeline pipeline : pipelines)
         if (pipeline) vkDestroyPipeline(device, pipeline, nullptr);
-    if (pipeline_layout) vkDestroyPipelineLayout(device, pipeline_layout, nullptr);
+    for (VkPipelineLayout l : pipeline_layouts)
+        if (l) vkDestroyPipelineLayout(device, l, nullptr);
     for (VkShaderModule module : ps_modules)
         if (module) vkDestroyShaderModule(device, module, nullptr);
     for (VkShaderModule module : vs_modules)
         if (module) vkDestroyShaderModule(device, module, nullptr);
     if (framebuffer) vkDestroyFramebuffer(device, framebuffer, nullptr);
+    if (framebuffer0) vkDestroyFramebuffer(device, framebuffer0, nullptr);
+    if (render_pass0) vkDestroyRenderPass(device, render_pass0, nullptr);
+    if (rt0.view) vkDestroyImageView(device, rt0.view, nullptr);
+    if (rt0.image) vkDestroyImage(device, rt0.image, nullptr);
+    if (rt0.memory) vkFreeMemory(device, rt0.memory, nullptr);
     if (render_pass) vkDestroyRenderPass(device, render_pass, nullptr);
     if (color.view) vkDestroyImageView(device, color.view, nullptr);
     if (color.image) vkDestroyImage(device, color.image, nullptr);
