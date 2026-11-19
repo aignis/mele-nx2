@@ -27,6 +27,7 @@ extern uint64_t me1_identity_for(uint64_t slot_vaddr);
 extern uint64_t hle_dispatch(const char *name, const uint64_t *a);
 extern uint64_t shim_args[38];
 extern uint64_t shim_ret;
+extern int me1_current_slot(void);
 
 #define LIFT_DATA_CELLS_OFF 0x03000000u
 #define LIFT_TRACE_MAX 48u
@@ -98,6 +99,13 @@ void host_shim_hit(const void *shim, uint64_t site) {
         printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", lift_hle_calls, name); fflush(stdout); _exit(41);
     }
     shim_ret = hle_dispatch(name, A);
+    if (strstr(name, "Pthread") || strstr(name, "pthread") || strstr(name, "Sema") ||
+        strstr(name, "Futex") || strstr(name, "futex") || strstr(name, "Cond") ||
+        strstr(name, "cond") || strstr(name, "Usleep") || strstr(name, "Sleep")) {
+        printf("HOST_SYNC_HLE slot=%d name=%s ret=0x%llx\n", me1_current_slot(), name,
+               (unsigned long long)shim_ret);
+        fflush(stdout);
+    }
     if (g_trace_left) {
         g_trace_left--;
         printf("HOST_HLE_CALL %s nid=%s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx -> 0x%llx\n",

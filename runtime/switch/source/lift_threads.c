@@ -37,9 +37,15 @@ static ThreadCtx g_main_ctx;
 static uint64_t g_tls_base;
 static int g_started, g_current_idx = -1, g_main_state = TH_RUNNING;
 unsigned lift_thread_switches;
+static unsigned g_thread_events;
+
+static void thread_event(const char *kind, int slot, int aux) {
+    if (g_thread_events < 4096u)
+        printf("HOST_THREAD_EVENT n=%u kind=%s slot=%d aux=%d\n", ++g_thread_events, kind, slot, aux);
+}
 
 void me1_threads_init(uint64_t tls_base) {
-    g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING;
+    g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;
     for (int i = 0; i < THREAD_MAX; i++) g_threads[i].state = TH_FREE;
 }
 static ThreadCtx *slot_ctx(int idx) { return idx < 0 ? &g_main_ctx : &g_threads[idx].ctx; }
@@ -65,18 +71,30 @@ void me1_yield(void) {
         if (c == cur) continue;
         if (c == -1 ? g_main_state == TH_RUNNABLE : g_threads[c].state == TH_RUNNABLE) { next = c; break; }
     }
-    if (next == -2) return;
+    if (next == -2) { thread_event("yield_no_runnable", cur, -1); return; }
     if (cur == -1) g_main_state = TH_RUNNABLE;
     else if (g_threads[cur].state == TH_RUNNING) g_threads[cur].state = TH_RUNNABLE;
     if (next == -1) g_main_state = TH_RUNNING; else g_threads[next].state = TH_RUNNING;
     g_current_idx = next;
     lift_thread_switches++;
+    thread_event("yield", cur, next);
     ctx_switch(slot_ctx(cur), slot_ctx(next));
 }
 
-/* Hint only: bare switched immediately. Here the creator keeps the CPU; the worker runs at the
- * creator's next yield (it is already RUNNABLE, and round-robin reaches it). */
-void me1_switch_to(int idx) { (void)idx; }
+/* The worker is fully published by me1_thread_create before this call.  Switch now, as bare
+ * does, but never expose a partially initialized context to the worker. */
+void me1_switch_to(int idx) {
+    int cur = g_current_idx;
+    if (!g_started || idx < 0 || idx >= THREAD_MAX) return;
+    if (g_threads[idx].state != TH_RUNNABLE) return;
+    if (cur == -1) g_main_state = TH_RUNNABLE;
+    else if (g_threads[cur].state == TH_RUNNING) g_threads[cur].state = TH_RUNNABLE;
+    g_threads[idx].state = TH_RUNNING;
+    g_current_idx = idx;
+    thread_event("switch_to", cur, idx);
+    lift_thread_switches++;
+    ctx_switch(slot_ctx(cur), &g_threads[idx].ctx);
+}
 
 int me1_thread_create(uint64_t fn, uint64_t arg) {
     if (!g_started) return -1;
@@ -96,7 +114,8 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
         t->ctx.gpr[8] = tls;
         t->ctx.gpr[9] = (uint64_t)(uintptr_t)guest;
         t->state = TH_RUNNABLE;
-        printf("LIFT_THREAD created slot=%d fn=0x%llx (queued, creator keeps the CPU)\n", i, (unsigned long long)fn);
+        printf("LIFT_THREAD created slot=%d fn=0x%llx\n", i, (unsigned long long)fn);
+        thread_event("created", i, (int)(fn & 0x7fffffff));
         return i;
     }
     printf("LIFT_THREAD create_failed no free slot\n");
@@ -119,6 +138,8 @@ int me1_thread_detach(int idx) {
 int me1_current_slot(void) { return g_current_idx; }
 int me1_thread_count(void) { int n = 0; for (int i = 0; i < THREAD_MAX; i++) n += g_threads[i].state != TH_FREE; return n; }
 
+int me1_current_slot(void);
+
 /* TLS keys */
 #define KEY_MAX 64
 static uint64_t g_tls_values[THREAD_MAX + 1][KEY_MAX];
@@ -131,14 +152,19 @@ uint64_t me1_key_get(int key) { return (key > 0 && key < KEY_MAX) ? g_tls_values
 #define SEMA_MAX 64
 static struct { int count, used; } g_semas[SEMA_MAX];
 int me1_sema_create(int initial) {
-    for (int i = 1; i < SEMA_MAX; i++) if (!g_semas[i].used) { g_semas[i].used = 1; g_semas[i].count = initial; return i; }
+    for (int i = 1; i < SEMA_MAX; i++) if (!g_semas[i].used) {
+        g_semas[i].used = 1; g_semas[i].count = initial;
+        thread_event("sema_create", me1_current_slot(), i);
+        return i;
+    }
     return -1;
 }
-int me1_sema_signal(int id) { if (id <= 0 || id >= SEMA_MAX || !g_semas[id].used) return -1; g_semas[id].count++; return 0; }
+int me1_sema_signal(int id) { if (id <= 0 || id >= SEMA_MAX || !g_semas[id].used) return -1; g_semas[id].count++; thread_event("sema_signal", me1_current_slot(), id); return 0; }
 int me1_sema_wait(int id, int tries) {
     if (id <= 0 || id >= SEMA_MAX || !g_semas[id].used) return -1;
     for (int k = 0; k < tries; k++) {
-        if (g_semas[id].count > 0) { g_semas[id].count--; return 0; }
+        if (g_semas[id].count > 0) { g_semas[id].count--; thread_event("sema_wait_ok", me1_current_slot(), id); return 0; }
+        thread_event("sema_wait_yield", me1_current_slot(), id);
         me1_yield();
     }
     return 0;
