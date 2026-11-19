@@ -24,8 +24,8 @@ export OUTPUT := $(CURDIR)/$(TARGET)
 export TOPDIR := $(CURDIR)
 export VPATH := $(CURDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare
 export DEPSDIR := $(CURDIR)/$(BUILD)
-export OFILES_SRC := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o bare_bink_yield.o bare_oodle_hle.o
-export OFILES := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o bare_bink_yield.o bare_oodle_hle.o
+export OFILES_SRC := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o
+export OFILES := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o
 export CFLAGS := $(CFLAGS) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare
 export LDFLAGS := $(LDFLAGS)
 export LIBS := $(LIBS)
@@ -51,9 +51,9 @@ ROOT := $(abspath $(TOPDIR)/../..)
 OUTPUT := $(TOPDIR)/$(TARGET)
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
 LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH) -Wl,-Map,$(TARGET).map
-VPATH := $(TOPDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare
-OFILES_SRC := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o bare_bink_yield.o bare_oodle_hle.o
-OFILES := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o bare_bink_yield.o bare_oodle_hle.o
+VPATH := $(TOPDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/runtime/bare/ooz
+OFILES_SRC := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o
+OFILES := runtime_lift.o runtime_lift_support.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o
 INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare
 LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
 LIBS := -lkaihen -lvulkan -lnx
@@ -73,6 +73,12 @@ lift_table.c: $(ROOT)/out/me1_arm64.elf $(ROOT)/scripts/gen_lift_table.py
 	@touch -d '1 second ago' lift_table_meta.h
 runtime_lift.o: runtime_lift.c lift_table.c
 shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c
+sw_%.c: $(ROOT)/runtime/bare/%.c
+	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< > $@
+sw_%.o: sw_%.c
+	@$(CC) $(CFLAGS) -w -c $< -o $@
+ooz_glue.o: $(ROOT)/runtime/bare/ooz/ooz_glue.cpp
+	@$(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-g++ $(CFLAGS) -std=gnu++14 -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-strict-aliasing -w -DOOZ_HOST -c $< -o $@
 bare_bink_yield.o: $(ROOT)/runtime/bare/bink_yield.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 bare_oodle_hle.o: $(ROOT)/runtime/bare/oodle_hle.S

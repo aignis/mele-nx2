@@ -586,3 +586,21 @@ debe mostrar `ARENA_OK` y `THREAD_OK`; `ARENA_FAIL` identifica SD/JIT y
   `HOST_LINK_OK`; `HOST_BLOCK_ENTER guest=0xb3ded0 entry=0x2d5a140`;
   `HOST_BLOCK_FAULT signal=11 address=0x7726248`. El bloque falla al entrar,
   antes de tocar HLE; inventario de placeholders tocados: ninguno.
+
+## runtime-lift: HLE real enlazada (lotes 1-2, 2026-11-19)
+`runtime/switch/Makefile.runtime-lift` enlaza ahora, sin editar `runtime/bare`:
+- **ooz real**: `runtime/bare/ooz/ooz_glue.cpp` (g++ devkitA64, `-DOOZ_HOST`) + `source/lift_hle_oodle.c` (reescritura del
+  wrapper `me1_oodle_decompress_guest` sin los `mem*` de `oodle_hle.c`, que chocarían con newlib; `ooz_malloc/free` -> malloc/free).
+- **libc_shims.c, libm_shims.c, heapwatch.c reales** (`hle_dispatch`, `me1_math_dispatch`, `me1_heapwatch_*`), compilados desde una
+  copia generada `sw_*.c` en la que solo cambia `extern uint8_t guest[];` -> `extern uint8_t *guest;` (el array de 3,5 GB de bare no cabe en un NRO).
+- `source/lift_hle_platform.c`: `guest` (puntero, **NULL: falta mapear la arena**), `me1_log/puts`, `me1_trace_budget`,
+  `me1_memcpy_note`, `shim_fret_bits/set`, blobs `toc_blob_*`/`filelist_*` vacíos (start==end).
+Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PASS. Sin probar en consola.
+
+**Placeholders restantes** (`lift_placeholders.c`, cada uno imprime `LIFT_HLE_UNIMPL <sym>` una vez): `me1_yield`,
+`me1_current_slot`, `me1_thread_create/join/detach`, `me1_switch_to`, `me1_key_create/set/get`, `me1_sema_create/signal/wait`
+(threads.c/.S, planificador cooperativo de bare -> reescribir con hilos libounce); `recomp_lookup_guest`, `call_guest_cb`
+(guest_call.S/dispatch_guest.S -> despacho); `me1_gnm_dispatch` (gnm_driver.c, zona del renderer).
+**Sin enlazar aún**: `pd3_entry.c` (arranque/dispatch de bare), `trampoline.S` (enlace shim->hle_dispatch: los `_shim__*` de
+`shims_gen.c` siguen vacíos, así que `hle_dispatch` no se invoca todavía), `exceptions.S`, blobs reales (OrbisTOC.bin, filelist).
+**Bloqueante de diseño**: mapear la arena `guest` (3,5 GB) y fijar x28/mem_base coherente con el corpus liftado.
