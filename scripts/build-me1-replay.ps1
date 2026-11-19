@@ -1,6 +1,7 @@
 param(
     [string]$Clang = 'C:\Program Files\LLVM\bin\clang++.exe',
-    [string]$GcnRoot = 'C:\src\PS4Recomp\3rdparty\gcn-recompiler',
+    [string]$GcnRoot = '',
+    [string]$GcnLib = '',
     [string]$VulkanSdk = 'C:\VulkanSDK\1.4.363.0'
 )
 
@@ -13,8 +14,13 @@ $quadVert = Join-Path $root 'renderer\replay\me1_quad.vert'
 $outDir = Join-Path $root 'out\me1-replay'
 $exe = Join-Path $outDir 'me1_replay.exe'
 $quadSpv = Join-Path $outDir 'me1_quad.vert.spv'
+# Default to the vendored shadPS4 GCN recompiler source and its fixed library
+# (the fix adds SpvCapabilityGroupNonUniformVote, required by the CS shaders).
+# Override with -GcnRoot / -GcnLib for an external build.
+if ($GcnRoot -eq '') { $GcnRoot = Join-Path $root 'third_party\shadps4_shader' }
 $gcnInclude = Join-Path $GcnRoot 'include'
-$gcnLibrary = Join-Path $GcnRoot 'build-me1\gcn_recompiler.lib'
+if ($GcnLib -eq '') { $GcnLib = Join-Path $root 'out\shadps4_shader-build\gcn_recompiler.lib' }
+$gcnLibrary = $GcnLib
 $vulkanInclude = Join-Path $VulkanSdk 'Include'
 $vulkanLibrary = Join-Path $VulkanSdk 'Lib\vulkan-1.lib'
 $windowsKitLib = 'C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0\um\x64'

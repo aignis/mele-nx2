@@ -573,6 +573,26 @@ debe mostrar `ARENA_OK` y `THREAD_OK`; `ARENA_FAIL` identifica SD/JIT y
 - Documentado en `docs/cs-dispatch-inventory.md` (tabla de dispatches, shaders
   unicos y veredicto).
 
+### Ejecución de los 18 DISPATCH_DIRECT en el replay (2026-11-19, E2)
+
+- `renderer/replay/me1_replay.cpp` ahora traduce los 7 shaders CS y graba los 18
+  `DISPATCH_DIRECT` en el command buffer Vulkan (`record_compute_passes`), un
+  descriptor set por dispatch (buffers guest/flatbuf, imágenes sampled/storage y
+  sampler). Los descriptores no resueltos (flatbuf parcial) se atan a dummy
+  zeroed (buffer 16 MiB, imágenes 4x32) para que el dispatch siga corriendo.
+- Para que los shaders (perfil Metal de shadPS4) ejecuten en desktop se habilita
+  en el device `robustBufferAccess`, `VK_EXT_image_robustness`, `shaderInt8/16/64`,
+  `storageBuffer8/16BitAccess` y `shaderStorageImageWriteWithoutFormat`. El push
+  constant `gcn_push_data` (280 B) supera los 256 B de NVIDIA: se recorta a
+  `maxPushConstantsSize` (estos shaders solo leen `buf_sizes[0..6]`). El formato
+  de imagen se elige por `is_integer` (R32G32B32A32_UINT/SFLOAT) para que el tipo
+  numérico case con el `OpTypeImage` (u32/f32).
+- Resultado: `me1_replay --headless` corre los 18 dispatches sin perder el device
+  (antes `VK_ERROR_DEVICE_LOST`). El PPM es idéntico al de `--no-compute`
+  (hash `d6c3b2f3…`): en el replay el compute escribe en imágenes Vulkan que el
+  draw no relee, así que la imagen no cambia; en el juego sí depende (el draw 0
+  muestrea `0xea06000`, salida de los dispatches 12/14/16).
+
 ### Harness host AArch64 del bloque 0xb3ded0 (2026-11-19, pendiente)
 
 - Creado `runtime/host/` con Makefile, README, main y el include minimo de
