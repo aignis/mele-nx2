@@ -1051,6 +1051,14 @@ ComputeShader translate_cs(const Capture& cap, const DispatchSnapshot& snapshot,
 
 // Vulkan handles created by the compute pass. All of them live until the queue
 // has gone idle; destroy() releases them in one place.
+struct CsStorageOutput {
+    VkImageResource image;
+    uint32_t width = 0;
+    uint32_t height = 0;
+    VkFormat format = VK_FORMAT_UNDEFINED;
+    bool is_integer = false;
+};
+
 struct ComputePassResources {
     std::vector<VkShaderModule> modules;
     std::vector<VkDescriptorSetLayout> set_layouts;
@@ -1060,6 +1068,9 @@ struct ComputePassResources {
     std::vector<VkBufferResource> buffers;
     std::vector<VkImageResource> images;
     std::vector<VkSampler> samplers;
+    // Storage images the dispatches wrote, keyed by guest base address, so the
+    // draw pass can read the compute output back into the sampled texture.
+    std::map<uint64_t, CsStorageOutput> storage_outputs;
 
     void destroy(VkDevice device) {
         if (pool) { vkDestroyDescriptorPool(device, pool, nullptr); pool = VK_NULL_HANDLE; }
@@ -1078,7 +1089,7 @@ struct ComputePassResources {
             if (buf.memory) vkFreeMemory(device, buf.memory, nullptr);
         }
         modules.clear(); set_layouts.clear(); pipeline_layouts.clear(); pipelines.clear();
-        buffers.clear(); images.clear(); samplers.clear();
+        buffers.clear(); images.clear(); samplers.clear(); storage_outputs.clear();
     }
 };
 
@@ -1103,6 +1114,65 @@ bool try_read_guest(const Capture& cap, uint64_t addr, uint64_t size, std::vecto
     } catch (...) {
         return false;
     }
+}
+
+// Round an IEEE-754 fp32 to an unsigned N-bit float (5-bit exponent, (N-5)-bit
+// mantissa) as used by the B10G11R11 surface format.
+static uint32_t fp32_to_ufloat(float x, uint32_t mantissa_bits) {
+    uint32_t u = 0;
+    std::memcpy(&u, &x, sizeof(u));
+    const uint32_t sign = u >> 31;
+    const uint32_t e = (u >> 23) & 0xFF;
+    const uint32_t m = u & 0x7FFFFF;
+    const uint32_t exp_max = (1u << 5) - 1;
+    if (e == 0xFF) {             // inf / NaN
+        if (m) return (exp_max << mantissa_bits) | ((1u << mantissa_bits) - 1);
+        return sign ? 0 : (exp_max << mantissa_bits);
+    }
+    int e2 = static_cast<int>(e) - 127 + 15;   // rebias to 5-bit (bias 15)
+    if (e2 <= 0) return 0;                     // too small -> +0
+    if (e2 >= static_cast<int>(exp_max)) return exp_max << mantissa_bits;  // too big -> inf
+    uint32_t m2 = m >> (23 - mantissa_bits);
+    const uint32_t dropped_mask = (1u << (23 - mantissa_bits)) - 1;
+    const uint32_t half = 1u << (23 - mantissa_bits - 1);
+    const uint32_t dropped = m & dropped_mask;
+    if (dropped > half || (dropped == half && (m2 & 1))) m2++;
+    if (m2 == (1u << mantissa_bits)) { m2 = 0; e2++; if (e2 >= static_cast<int>(exp_max)) return exp_max << mantissa_bits; }
+    return (static_cast<uint32_t>(e2) << mantissa_bits) | m2;
+}
+
+// Downsample a src_w x src_h R32G32B32A32_UINT image (16 bytes/texel, tightly
+// packed) to dst_w x dst_h B10G11R11 grayscale and return the number of
+// non-zero output texels. The R component of each compute texel is taken as an
+// 8-bit luminance (the GCN source image is R8).
+static size_t downsample_compute_to_b10g11r11(const uint32_t* src, uint32_t src_w, uint32_t src_h,
+                                              uint32_t dst_w, uint32_t dst_h,
+                                              std::vector<uint8_t>& out) {
+    out.resize(static_cast<size_t>(dst_w) * dst_h * 4);
+    size_t nonzero = 0;
+    uint32_t max_c[4] = {0, 0, 0, 0};
+    for (uint32_t y = 0; y < dst_h; ++y) {
+        const uint32_t sy = static_cast<uint32_t>((static_cast<uint64_t>(y) * src_h) / dst_h);
+        for (uint32_t x = 0; x < dst_w; ++x) {
+            const uint32_t sx = static_cast<uint32_t>((static_cast<uint64_t>(x) * src_w) / dst_w);
+            const uint32_t* texel = src + (static_cast<size_t>(sy) * src_w + sx) * 4;
+            uint32_t v = texel[0];
+            for (int c = 0; c < 4; ++c) {
+                if (texel[c] > max_c[c]) max_c[c] = texel[c];
+                if (c > 0 && v == 0 && texel[c] != 0) v = texel[c];  // fall back to first lit lane
+            }
+            if (v) ++nonzero;
+            const float f = static_cast<uint8_t>(v & 0xFF) / 255.0f;
+            const uint32_t word = fp32_to_ufloat(f, 6) |
+                                  (fp32_to_ufloat(f, 6) << 11) |
+                                  (fp32_to_ufloat(f, 5) << 22);
+            std::memcpy(out.data() + (static_cast<size_t>(y) * dst_w + x) * 4, &word, 4);
+        }
+    }
+    std::cout << "  cs readback: " << src_w << "x" << src_h << " -> " << dst_w << "x" << dst_h
+              << " nonzero=" << nonzero << " max_rgba=0x" << std::hex << max_c[0] << ",0x"
+              << max_c[1] << ",0x" << max_c[2] << ",0x" << max_c[3] << std::dec << "\n";
+    return nonzero;
 }
 
 // Records the compute dispatches (one per DispatchSnapshot, in capture order)
@@ -1333,9 +1403,12 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                 const VkFormat fmt = binding.is_integer ? VK_FORMAT_R32G32B32A32_UINT
                                                         : VK_FORMAT_R32G32B32A32_SFLOAT;
                 const VkImageUsageFlags usage = binding.is_storage
-                    ? VK_IMAGE_USAGE_STORAGE_BIT : VK_IMAGE_USAGE_SAMPLED_BIT;
+                    ? (VK_IMAGE_USAGE_STORAGE_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT)
+                    : VK_IMAGE_USAGE_SAMPLED_BIT;
                 img = make_image(device, physical, w, h, fmt, usage);
                 res.images.push_back(img);
+                if (binding.is_storage)
+                    res.storage_outputs[desc.base_address] = {img, w, h, fmt, binding.is_integer};
                 std::cout << "  cs image[" << im << "]: base=0x" << std::hex << desc.base_address
                           << std::dec << " " << desc.width << "x" << desc.height
                           << " fmt=" << static_cast<unsigned>(desc.data_format)
@@ -1697,6 +1770,75 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         readback = make_buffer(device, physical, static_cast<VkDeviceSize>(width) * height * 4,
                                VK_BUFFER_USAGE_TRANSFER_DST_BIT,
                                VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+        // --- compute pre-pass ---
+        // Run the dispatches in their own command buffer, read the written storage
+        // image back to the host and use it as the draw's sampled texture, so the
+        // PPM reflects the compute output instead of the (zeroed) capture bytes.
+        if (!no_compute && !compute.empty() && !dispatches.empty()) {
+            VkCommandBufferAllocateInfo cs_alloc{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+            cs_alloc.commandPool = command_pool;
+            cs_alloc.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+            cs_alloc.commandBufferCount = 1;
+            VkCommandBuffer cs_command = VK_NULL_HANDLE;
+            vk_check(vkAllocateCommandBuffers(device, &cs_alloc, &cs_command),
+                     "vkAllocateCommandBuffers(CS)");
+            VkCommandBufferBeginInfo cs_begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+            cs_begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+            vk_check(vkBeginCommandBuffer(cs_command, &cs_begin), "vkBeginCommandBuffer(CS)");
+            record_compute_passes(device, physical, queue_family, cs_command, compute, dispatches,
+                                  capture, compute_res);
+            const uint64_t kCsFeedAddress = 0xea06000ull;   // sampled by the skipped draw[0]
+            auto out_it = compute_res.storage_outputs.find(kCsFeedAddress);
+            if (out_it == compute_res.storage_outputs.end() && !compute_res.storage_outputs.empty())
+                out_it = compute_res.storage_outputs.begin();
+            const uint32_t cs_w = out_it != compute_res.storage_outputs.end() ? out_it->second.width : 0;
+            const uint32_t cs_h = out_it != compute_res.storage_outputs.end() ? out_it->second.height : 0;
+            VkBufferResource cs_readback{};
+            if (cs_w && cs_h) {
+                VkImageMemoryBarrier b{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+                b.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
+                b.dstAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
+                b.oldLayout = VK_IMAGE_LAYOUT_GENERAL;
+                b.newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+                b.image = out_it->second.image.image;
+                b.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+                b.subresourceRange.levelCount = 1;
+                b.subresourceRange.layerCount = 1;
+                vkCmdPipelineBarrier(cs_command, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                                     VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, nullptr, 0, nullptr, 1, &b);
+                const VkDeviceSize cs_bytes = static_cast<VkDeviceSize>(cs_w) * cs_h * 16;
+                cs_readback = make_buffer(device, physical, cs_bytes, VK_BUFFER_USAGE_TRANSFER_DST_BIT,
+                                          VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT |
+                                              VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+                VkBufferImageCopy c{};
+                c.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+                c.imageSubresource.layerCount = 1;
+                c.imageExtent = {cs_w, cs_h, 1};
+                vkCmdCopyImageToBuffer(cs_command, out_it->second.image.image,
+                                       VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, cs_readback.buffer, 1, &c);
+            }
+            vk_check(vkEndCommandBuffer(cs_command), "vkEndCommandBuffer(CS)");
+            VkSubmitInfo cs_submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+            cs_submit.commandBufferCount = 1;
+            cs_submit.pCommandBuffers = &cs_command;
+            vk_check(vkQueueSubmit(queue, 1, &cs_submit, VK_NULL_HANDLE), "vkQueueSubmit(CS)");
+            vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle(CS)");
+            if (cs_readback.buffer && cs_w && cs_h) {
+                void* cs_mapped = nullptr;
+                vk_check(vkMapMemory(device, cs_readback.memory, 0,
+                                     static_cast<VkDeviceSize>(cs_w) * cs_h * 16, 0, &cs_mapped),
+                         "vkMapMemory(cs readback)");
+                const auto* texels = static_cast<const uint32_t*>(cs_mapped);
+                const size_t nonzero = downsample_compute_to_b10g11r11(
+                    texels, cs_w, cs_h, sample_row_pitch, sample_height, texture_data);
+                if (nonzero == 0)
+                    std::cout << "  cs readback: output is all zero (compute inputs unresolved?)\n";
+                vkUnmapMemory(device, cs_readback.memory);
+            }
+            if (cs_readback.buffer) vkDestroyBuffer(device, cs_readback.buffer, nullptr);
+            if (cs_readback.memory) vkFreeMemory(device, cs_readback.memory, nullptr);
+            vkFreeCommandBuffers(device, command_pool, 1, &cs_command);
+        }
         sample_upload = make_buffer(device, physical, texture_data.size(),
                                     VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
                                     VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
@@ -1833,18 +1975,6 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         vk_check(vkAllocateCommandBuffers(device, &command_alloc, &command), "vkAllocateCommandBuffers");
         VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
         vk_check(vkBeginCommandBuffer(command, &begin), "vkBeginCommandBuffer");
-        if (!no_compute) {
-            record_compute_passes(device, physical, queue_family, command, compute, dispatches,
-                                  capture, compute_res);
-            if (!compute.empty() && !dispatches.empty()) {
-                VkMemoryBarrier cs_barrier{VK_STRUCTURE_TYPE_MEMORY_BARRIER};
-                cs_barrier.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
-                cs_barrier.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT;
-                vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
-                                     VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, 0, 1, &cs_barrier, 0,
-                                     nullptr, 0, nullptr);
-            }
-        }
         VkImageMemoryBarrier sample_barrier{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
         sample_barrier.srcAccessMask = 0;
         sample_barrier.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
