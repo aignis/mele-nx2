@@ -10,6 +10,9 @@ runtime/switch/runtime-io.nro
 runtime/switch/runtime-io.map
 dist/
 
+# host/QEMU bench build directories (diagnostic builds stay on disk, untracked)
+runtime/host/build-*/
+
 # python
 __pycache__/
 *.pyc

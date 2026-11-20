@@ -760,6 +760,11 @@ static int fios_nfiles;
 static fios_handle fios_handles[64];
 #define FIOS_MAXH 64
 #define FIOS_MAX_OPS 256
+/* FIOS directory tracing ([fiosd] lines, per-handle read counts): off by default.
+ * Build with -DFIOS_TRACE=1 to enable. */
+#ifndef FIOS_TRACE
+#define FIOS_TRACE 0
+#endif
 /* Suppress temporary [fiosdir] instrumentation: its helper fsynced each field. */
 #define fios_open_diag(stage, value) ((void)0)
 /* FIOS is called from guest workers. Protect the shared handle table even when the
@@ -1032,7 +1037,9 @@ typedef struct {
     char lastdir[256];
 } fios_dir;
 static fios_dir fios_dirs[8];
+#if FIOS_TRACE
 static unsigned fios_dir_reads[8];
+#endif
 typedef struct { int used; uint64_t result, count; } fios_op;
 static fios_op fios_ops[FIOS_MAX_OPS];
 
@@ -1046,7 +1053,9 @@ static int fios_dir_open(const char *path) {
             h->used = 1;
             h->cur = filelist_start;
             h->lastdir[0] = 0;
+#if FIOS_TRACE
             fios_dir_reads[d] = 0;
+#endif
             return d;
         }
     return -2;
@@ -1084,7 +1093,9 @@ static uint64_t fios_dir_read(int d, uint64_t ent) {
         *(uint16_t *)(void *)(e + 12) = (uint16_t)n;
         *(uint16_t *)(void *)(e + 14) = (uint16_t)m;
         *(uint16_t *)(void *)(e + 16) = (uint16_t)name_off;
+#if FIOS_TRACE
         fios_dir_reads[d]++;
+#endif
         return 0;
     }
     h->cur = 0;
@@ -1945,6 +1956,7 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
                 else if (d < 0) res = FIOS_ERR(0x03);   /* CANT_ALLOCATE_DH */
                 else if (rsi && gok(rsi, 4)) *(uint32_t *)(void *)(guest + rsi) = (uint32_t)d;
             }
+#if FIOS_TRACE
             me1_puts(sync ? "[fiosd] DHOpenSync path=" : "[fiosd] DHOpen path=");
             me1_puts(p ? p : "<null>");
             me1_log(" plen=", fios_path_length);
@@ -1953,6 +1965,10 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
             me1_log(" count=", count);
             me1_log(" dh=", (uint64_t)(int64_t)d);
             me1_log(" gret=", fios_cur_gret);
+#else
+            (void)d;
+            fios_log(name, p, res == 0 || res == FIOS_E_BAD_SIZE);
+#endif
             if (sync) return res;
             return (uint64_t)fios_op_new(res, count);
         }
@@ -1960,19 +1976,25 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
             int d = (int)(uint32_t)rsi;
             if (d <= 0 || d >= 8 || !fios_dirs[d].used) return FIOS_E_BAD_DH;
             uint64_t r = fios_dir_read(d, rdx);
+#if FIOS_TRACE
             if (r == FIOS_E_EOF) {
                 me1_puts("[fiosd] DHReadSync EOF");
                 me1_log(" dh=", (uint64_t)(uint32_t)rsi);
                 me1_log(" reads=", fios_dir_reads[d]);
                 me1_log(" gret=", fios_cur_gret);
             }
+#endif
             return r;
         }
         if (str_eq(name, "sceFiosDHCloseSync")) {
             int d = (int)(uint32_t)rsi;
+#if FIOS_TRACE
             me1_puts("[fiosd] DHCloseSync");
             me1_log(" dh=", (uint64_t)(uint32_t)rsi);
             if (d > 0 && d < 8) { me1_log(" reads=", fios_dir_reads[d]); fios_dirs[d].used = 0; }
+#else
+            if (d > 0 && d < 8) fios_dirs[d].used = 0;
+#endif
             return 0;
         }
         /* async ops: everything completes immediately */
