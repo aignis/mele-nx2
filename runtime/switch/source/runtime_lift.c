@@ -221,9 +221,11 @@ idle:
             reported = 1;
             mark("LIFT_ENTRY_DONE_MARK_BEGIN");
             char m[200];
+            unsigned hle = __atomic_load_n(&lift_hle_calls, __ATOMIC_RELAXED);
+            unsigned switches = __atomic_load_n(&lift_thread_switches, __ATOMIC_RELAXED);
+            const char *last_shim = __atomic_load_n(&lift_last_shim, __ATOMIC_RELAXED);
             snprintf(m, sizeof m, "LIFT_ENTRY_DONE rax=0x%llx hle=%u switches=%u last_shim=%s",
-                     (unsigned long long)g_entry_rax, lift_hle_calls, lift_thread_switches,
-                     lift_last_shim ? lift_last_shim : "-");
+                     (unsigned long long)g_entry_rax, hle, switches, last_shim ? last_shim : "-");
             mark(m);
             mark("LIFT_ENTRY_DONE_MARK_END");
         }

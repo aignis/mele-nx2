@@ -91,7 +91,7 @@ void me1_yield(void) {
     else if (g_threads[cur].state == TH_RUNNING) g_threads[cur].state = TH_RUNNABLE;
     if (next == -1) g_main_state = TH_RUNNING; else g_threads[next].state = TH_RUNNING;
     g_current_idx = next;
-    lift_thread_switches++;
+    __atomic_add_fetch(&lift_thread_switches, 1, __ATOMIC_RELAXED);
     thread_event("yield", cur, next);
     ctx_switch(slot_ctx(cur), slot_ctx(next));
 }
@@ -107,7 +107,7 @@ void me1_switch_to(int idx) {
     g_threads[idx].state = TH_RUNNING;
     g_current_idx = idx;
     thread_event("switch_to", cur, idx);
-    lift_thread_switches++;
+    __atomic_add_fetch(&lift_thread_switches, 1, __ATOMIC_RELAXED);
     ctx_switch(slot_ctx(cur), &g_threads[idx].ctx);
 }
 

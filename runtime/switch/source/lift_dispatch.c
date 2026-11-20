@@ -41,6 +41,10 @@ static unsigned g_trace_left = LIFT_TRACE_MAX;
 static unsigned g_sync_trace_count;
 static unsigned g_wait_trace_count;
 
+static const char *last_shim_load(void) {
+    return __atomic_load_n(&lift_last_shim, __ATOMIC_RELAXED);
+}
+
 void me1_diag_block(uint64_t block) { (void)block; }
 void recomp_note_target(uint64_t rip, unsigned long calls) { (void)rip; (void)calls; }
 
@@ -48,7 +52,8 @@ void recomp_note_target(uint64_t rip, unsigned long calls) { (void)rip; (void)ca
 int lift_stop_on_placeholder;
 unsigned lift_hle_limit;
 void lift_placeholder_hit(const char *what) {
-    printf("LIFT_PLACEHOLDER_HIT %s last_shim=%s\n", what, lift_last_shim ? lift_last_shim : "-");
+    const char *last = last_shim_load();
+    printf("LIFT_PLACEHOLDER_HIT %s last_shim=%s\n", what, last ? last : "-");
     fflush(stdout);
     if (lift_stop_on_placeholder) { printf("HOST_STOP_AT_PLACEHOLDER %s\n", what); fflush(stdout); _exit(40); }
 }
@@ -56,8 +61,13 @@ void lift_placeholder_hit(const char *what) {
 void lift_stub_hit(const char *name) {
     static const char *seen[32];
     static unsigned n;
-    for (unsigned i = 0; i < n; i++) if (seen[i] == name) return;
+    static volatile int seen_lock;
+    while (__atomic_test_and_set(&seen_lock, __ATOMIC_ACQUIRE)) { __asm__ volatile("" ::: "memory"); }
+    for (unsigned i = 0; i < n; i++) {
+        if (seen[i] == name) { __atomic_clear(&seen_lock, __ATOMIC_RELEASE); return; }
+    }
     if (n < 32) seen[n++] = name;
+    __atomic_clear(&seen_lock, __ATOMIC_RELEASE);
     printf("LIFT_RECOMP_STUB %s (no-op, first hit)\n", name);
     fflush(stdout);
 }
@@ -90,8 +100,9 @@ void host_shim_hit(const void *shim, uint64_t site) {
         name = resolve_name(shim, site, &nid);
         nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid;
     }
-    lift_hle_calls++;
-    lift_last_shim = name; lift_last_site = site;
+    unsigned calls = __atomic_add_fetch(&lift_hle_calls, 1, __ATOMIC_RELAXED);
+    __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);
+    lift_last_site = site;
     lift_trace("HLE", name ? name : "(unresolved)", site, A[5]);   /* before the call: last line = culprit */
     if (!name) {
         printf("HOST_HLE_UNRESOLVED site=0x%llx shim=%p\n", (unsigned long long)site, shim);
@@ -100,13 +111,13 @@ void host_shim_hit(const void *shim, uint64_t site) {
         shim_ret = 0;
         return;
     }
-    if (lift_hle_limit && lift_hle_calls > lift_hle_limit) {
-        printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", lift_hle_calls, name); fflush(stdout); _exit(41);
+    if (lift_hle_limit && calls > lift_hle_limit) {
+        printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", calls, name); fflush(stdout); _exit(41);
     }
     shim_ret = hle_dispatch(name, A);
     lift_trace_hle(name, site, A, shim_ret);
     if (strstr(name, "Usleep") || strstr(name, "Sleep") || strstr(name, "str_eq")) {
-        unsigned n = ++g_wait_trace_count;
+        unsigned n = __atomic_add_fetch(&g_wait_trace_count, 1, __ATOMIC_RELAXED);
         if (n <= 64u || (n & 4095u) == 0) {
             uint64_t sp = A[7], ret = 0;
             if (sp + 8u <= LIFT_GUEST_SIZE) ret = *(uint64_t *)(void *)(guest + sp);
@@ -120,15 +131,17 @@ void host_shim_hit(const void *shim, uint64_t site) {
     if (strstr(name, "Pthread") || strstr(name, "pthread") || strstr(name, "Sema") ||
         strstr(name, "Futex") || strstr(name, "futex") || strstr(name, "Cond") ||
         strstr(name, "cond") || strstr(name, "Usleep") || strstr(name, "Sleep")) {
-        unsigned n = ++g_sync_trace_count;
+        unsigned n = __atomic_add_fetch(&g_sync_trace_count, 1, __ATOMIC_RELAXED);
         if (n <= 64u || (n & 4095u) == 0) {
             printf("HOST_SYNC_HLE n=%u slot=%d name=%s ret=0x%llx\n", n, me1_current_slot(), name,
                    (unsigned long long)shim_ret);
             fflush(stdout);
         }
     }
-    if (g_trace_left) {
-        g_trace_left--;
+    unsigned remaining = __atomic_load_n(&g_trace_left, __ATOMIC_RELAXED);
+    while (remaining && !__atomic_compare_exchange_n(&g_trace_left, &remaining, remaining - 1,
+                                                      0, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) { }
+    if (remaining) {
         printf("HOST_HLE_CALL %s nid=%s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx -> 0x%llx\n",
                name, nid, (unsigned long long)site, (unsigned long long)A[5], (unsigned long long)A[4],
                (unsigned long long)A[3], (unsigned long long)shim_ret);
@@ -139,8 +152,9 @@ void host_shim_hit(const void *shim, uint64_t site) {
 /* Indirect branch to a guest RIP that has no lifted function (trampoline.S). */
 void me1_dispatch_external_c(uint64_t rip, uint64_t gsp) {
     uint64_t from = (gsp + 8 <= LIFT_GUEST_SIZE) ? *(uint64_t *)(void *)(guest + gsp) : 0;
+    const char *last = last_shim_load();
     printf("HOST_INDIRECT_UNMAPPED rip=0x%llx from=0x%llx last_shim=%s\n", (unsigned long long)rip,
-           (unsigned long long)from, lift_last_shim ? lift_last_shim : "-");
+           (unsigned long long)from, last ? last : "-");
     fflush(stdout);
     lift_placeholder_hit("INDIRECT_UNMAPPED");
     shim_ret = 0;
