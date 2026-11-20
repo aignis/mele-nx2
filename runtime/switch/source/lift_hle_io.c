@@ -14,7 +14,10 @@ extern uint32_t me1_pad_get_buttons(void) __attribute__((weak));
 
 #define USER_ID 0x10000001u
 #define PAD_HANDLE 1u
-#define AUDIO_PORT_BASE 0x10000ull
+#define ME1_PAD_DATA_SIZE 120   /* sizeof(OrbisPadData) */
+#define ME1_PAD_INFO_SIZE 28    /* sizeof(OrbisPadControllerInformation), reserve[8] at +20 */
+/* shadPS4 handle: 0x20000000 | (type << 16) | port index */
+#define AUDIO_HANDLE_FLAG 0x20000000ull
 #define AUDIO_MAX_PORTS 16
 
 static int g_strict;
@@ -123,12 +126,12 @@ static void put16(uint8_t *p, uint16_t v) { memcpy(p, &v, 2); }
 static void put64(uint8_t *p, uint64_t v) { memcpy(p, &v, 8); }
 static void putf(uint8_t *p, float v) { memcpy(p, &v, 4); }
 
-/* OrbisPadData, 128 bytes zeroed then filled (offsets from shadPS4 pad.h):
+/* OrbisPadData, 120 bytes zeroed then filled (offsets from shadPS4 pad.h):
  * buttons@0 lstick@4 rstick@6 l2/r2@8/9 orientation@12(x,y,z,w) accel@28 gyro@40
  * touchNum@52 touch[2]@60 (x u16,y u16,id u8) connected@76 timestamp@80
  * connectedCount@104 deviceUniqueDataLen@107. */
 static void fill_pad_data(uint8_t *p, const Me1PadSample *s, int connected, uint64_t t) {
-    memset(p, 0, 128);
+    memset(p, 0, ME1_PAD_DATA_SIZE);
     put32(p + 0, s->buttons);
     p[4] = s->lx; p[5] = s->ly; p[6] = s->rx; p[7] = s->ry;
     p[8] = s->l2; p[9] = s->r2;
@@ -162,7 +165,7 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
     }
     if (is(name, "scePadOpen") || is(name, "scePadOpenExt")) {   /* (userId, type, index, param) */
         if (g_strict && !pad_inited) return ME1_PAD_ERROR_NOT_INITIALIZED;
-        if (g_strict && (uint32_t)rsi != 0) return ME1_PAD_ERROR_INVALID_PORT;   /* only the standard port */
+        if (g_strict && (uint32_t)rsi != 0) return ME1_PAD_ERROR_INVALID_ARG;   /* only the standard port */
         pad_opened = 1;
         return PAD_HANDLE;
     }
@@ -180,7 +183,7 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
         int multi = is(name, "scePadRead");
         uint64_t err;
         if (!pad_handle_ok(rdi, &err)) return err;
-        if (!gok(gsize, rsi, 128)) return ME1_PAD_ERROR_INVALID_ARG;
+        if (!gok(gsize, rsi, ME1_PAD_DATA_SIZE)) return ME1_PAD_ERROR_INVALID_ARG;
         if (multi && ((int32_t)rdx < 1 || (int32_t)rdx > 64)) return ME1_PAD_ERROR_INVALID_ARG;
         Me1PadSample s;
         int connected = sample_pad(&s);
@@ -191,14 +194,14 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
     if (is(name, "scePadGetControllerInformation")) {
         uint64_t err;
         if (!pad_handle_ok(rdi, &err)) return err;
-        if (!gok(gsize, rsi, 20)) return ME1_PAD_ERROR_INVALID_ARG;
+        if (!gok(gsize, rsi, ME1_PAD_INFO_SIZE)) return ME1_PAD_ERROR_INVALID_ARG;
         Me1PadSample s;
         int connected = sample_pad(&s);
         uint8_t *p = guest + rsi;
-        memset(p, 0, 20);
-        putf(p + 0, 44.86f);                       /* touchPadInfo.pixelDensity */
-        put16(p + 4, 1920); put16(p + 6, 950);     /* touchPadInfo.resolution */
-        p[8] = 2; p[9] = 2;                        /* stickInfo dead zones */
+        memset(p, 0, ME1_PAD_INFO_SIZE);
+        putf(p + 0, 1.0f);                         /* touchPadInfo.pixelDensity */
+        put16(p + 4, 1920); put16(p + 6, 942);     /* touchPadInfo.resolution */
+        p[8] = 1; p[9] = 1;                        /* stickInfo dead zones */
         p[10] = 0;                                 /* connectionType: standard */
         p[11] = connected ? 1 : 0;                 /* connectedCount */
         p[12] = connected ? 1 : 0;                 /* connected */
@@ -263,8 +266,13 @@ static uint64_t user_call(const char *name, const uint64_t *a, uint8_t *guest, u
 }
 
 /* ------------------------------------------------------------------ audio */
+static int audio_slot(uint64_t h) {
+    if ((h >> 32) || !(h & AUDIO_HANDLE_FLAG)) return -1;
+    const uint32_t idx = (uint32_t)h & 0xffffu;
+    return idx < AUDIO_MAX_PORTS ? (int)idx : -1;
+}
 static int audio_valid_len(uint32_t n) { return n >= 256 && n <= 2048 && n % 256 == 0; }
-static int audio_valid_type(uint32_t t) { return t <= 4 || t == 127; }
+static int audio_valid_type(uint32_t t) { return t <= 8 || t == 14 || t == 126 || t == 127; }
 
 static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize) {
     const uint64_t rdi = a[5], rsi = a[4], rdx = a[3], rcx = a[2];
@@ -282,7 +290,7 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
         for (int i = 0; i < AUDIO_MAX_PORTS; i++) {
             if (audio_ports[i].used) continue;
             audio_ports[i] = (AudioPort){1, type, index, len, freq, param};
-            return AUDIO_PORT_BASE + (uint64_t)i;
+            return AUDIO_HANDLE_FLAG | ((uint64_t)type << 16) | (uint64_t)i;
         }
         return ME1_AUDIO_ERROR_PORT_FULL;
     }
@@ -294,19 +302,21 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
         for (uint32_t i = 0; i < n; i++) {
             uint64_t h;
             memcpy(&h, guest + rdi + 16ull * i, 8);
-            if (h < AUDIO_PORT_BASE || h >= AUDIO_PORT_BASE + AUDIO_MAX_PORTS) return ME1_AUDIO_ERROR_INVALID_PORT;
-            if (!audio_ports[h - AUDIO_PORT_BASE].used) return ME1_AUDIO_ERROR_NOT_OPENED;
-            if (i == 0) first = audio_ports[h - AUDIO_PORT_BASE].len;
+            const int hs = audio_slot(h);
+            if (hs < 0) return ME1_AUDIO_ERROR_INVALID_PORT;
+            if (!audio_ports[hs].used) return ME1_AUDIO_ERROR_NOT_OPENED;
+            if (i == 0) first = audio_ports[hs].len;
         }
         return first;
     }
-    if (rdi < AUDIO_PORT_BASE || rdi >= AUDIO_PORT_BASE + AUDIO_MAX_PORTS) {
+    const int slot = audio_slot(rdi);
+    if (slot < 0) {
         if (is(name, "sceAudioOutOutput") || is(name, "sceAudioOutClose") ||
             is(name, "sceAudioOutSetVolume") || is(name, "sceAudioOutGetPortState"))
             return ME1_AUDIO_ERROR_INVALID_PORT;
         return 0;
     }
-    AudioPort *p = &audio_ports[rdi - AUDIO_PORT_BASE];
+    AudioPort *p = &audio_ports[slot];
     if (!p->used) {
         if (is(name, "sceAudioOutOutput") || is(name, "sceAudioOutClose") ||
             is(name, "sceAudioOutSetVolume") || is(name, "sceAudioOutGetPortState"))
@@ -320,10 +330,10 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
     }
     if (is(name, "sceAudioOutClose")) { p->used = 0; return 0; }
     if (is(name, "sceAudioOutSetVolume")) return 0;   /* (port, flag, int *vol) */
-    if (is(name, "sceAudioOutGetPortState")) {     /* OrbisAudioOutPortState, 24 bytes */
-        if (!gok(gsize, rsi, 24)) return ME1_AUDIO_ERROR_INVALID_POINTER;
+    if (is(name, "sceAudioOutGetPortState")) {     /* OrbisAudioOutPortState, 32 bytes */
+        if (!gok(gsize, rsi, 32)) return ME1_AUDIO_ERROR_INVALID_POINTER;
         uint8_t *s = guest + rsi;
-        memset(s, 0, 24);
+        memset(s, 0, 32);   /* rerouteCounter@6, flag@8, reserved64[2]@16 stay 0 */
         const uint32_t fmt = p->param & 0xffu;
         put16(s + 0, 1);                           /* output: connected, primary */
         s[2] = (fmt == 0 || fmt == 3) ? 1 : (fmt == 1 || fmt == 4) ? 2 : 8;   /* channels */

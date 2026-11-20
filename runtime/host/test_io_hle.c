@@ -95,8 +95,8 @@ static void test_pad(void) {
     CHECK_EQ(g[0x100 + 76], 1);                                           /* connected */
     CHECK_EQ(r64(0x100 + 80), 123456789ull);                              /* timestamp */
     CHECK_EQ(g[0x100 + 104], 1);                                          /* connectedCount */
-    CHECK_EQ(g[0x100 + 127], 0);                                          /* the struct is zeroed to 128 B */
-    CHECK_EQ(g[0x100 + 128], 0xAA);                                       /* ... and no further */
+    CHECK_EQ(g[0x100 + 119], 0);                                          /* OrbisPadData is 120 B, zeroed */
+    CHECK_EQ(g[0x100 + 120], 0xAA);                                       /* ... and nothing is written past it */
 
     fake_time = 123456999ull;
     CHECK_EQ(call("scePadRead", 1, 0x200, 4, 0, 0, 0), 1);                /* Read returns a count */
@@ -110,12 +110,12 @@ static void test_pad(void) {
     CHECK_EQ(call("scePadRead", 1, 0x200, 65, 0, 0, 0), ME1_PAD_ERROR_INVALID_ARG);
 
     /* controller information */
-    memset(g + 0x300, 0xAA, 32);
+    memset(g + 0x300, 0xAA, 40);
     CHECK_EQ(call("scePadGetControllerInformation", 1, 0x300, 0, 0, 0, 0), 0);
-    CHECK(rf(0x300) == 44.86f); CHECK_EQ(r16(0x304), 1920); CHECK_EQ(r16(0x306), 950);
-    CHECK_EQ(g[0x308], 2); CHECK_EQ(g[0x309], 2); CHECK_EQ(g[0x30a], 0);
+    CHECK(rf(0x300) == 1.0f); CHECK_EQ(r16(0x304), 1920); CHECK_EQ(r16(0x306), 942);
+    CHECK_EQ(g[0x308], 1); CHECK_EQ(g[0x309], 1); CHECK_EQ(g[0x30a], 0);
     CHECK_EQ(g[0x30b], 1); CHECK_EQ(g[0x30c], 1); CHECK_EQ(r32(0x310), 0);
-    CHECK_EQ(g[0x314], 0xAA);
+    CHECK_EQ(g[0x31b], 0); CHECK_EQ(g[0x31c], 0xAA);                          /* 28-byte struct */
     injected_connected = 0;
     call("scePadGetControllerInformation", 1, 0x300, 0, 0, 0, 0);
     CHECK_EQ(g[0x30b], 0); CHECK_EQ(g[0x30c], 0);
@@ -132,7 +132,7 @@ static void test_pad(void) {
     CHECK_EQ(call("scePadReadState", 1, 0x100, 0, 0, 0, 0), ME1_PAD_ERROR_NOT_INITIALIZED);
     CHECK_EQ(call("scePadInit", 0, 0, 0, 0, 0, 0), 0);
     CHECK_EQ(call("scePadReadState", 1, 0x100, 0, 0, 0, 0), ME1_PAD_ERROR_INVALID_HANDLE);   /* not opened */
-    CHECK_EQ(call("scePadOpen", 0x10000001u, 2, 0, 0, 0, 0), ME1_PAD_ERROR_INVALID_PORT);
+    CHECK_EQ(call("scePadOpen", 0x10000001u, 2, 0, 0, 0, 0), ME1_PAD_ERROR_INVALID_ARG);
     CHECK_EQ(call("scePadOpen", 0x10000001u, 0, 0, 0, 0, 0), 1);
     CHECK_EQ(call("scePadReadState", 1, 0x100, 0, 0, 0, 0), 0);
     CHECK_EQ(call("scePadClose", 1, 0, 0, 0, 0, 0), 0);
@@ -188,14 +188,16 @@ static void test_audio(void) {
     CHECK_EQ(call("sceAudioOutInit", 0, 0, 0, 0, 0, 0), 0);
     /* (userId, type, index, len, freq, param) = MAIN, 256 samples, 48 kHz, stereo S16 */
     uint64_t h = call("sceAudioOutOpen", 0x10000001u, 0, 0, 256, 48000, 1);
-    CHECK(h >= 0x10000 && h < 0x10000 + 16);
+    CHECK_EQ(h & 0xffffffffffff0000ull, 0x20000000ull);   /* 0x20000000 | (type << 16) | index */
+    CHECK((h & 0xffff) < 16);
     CHECK_EQ(call("sceAudioOutOutput", h, 0x1000, 0, 0, 0, 0), 256);      /* silent, instant, samples consumed */
     CHECK_EQ(call("sceAudioOutOutput", h, 0, 0, 0, 0, 0), 0);             /* NULL = drain */
     CHECK_EQ(call("sceAudioOutSetVolume", h, 3, 0x1100, 0, 0, 0), 0);
-    memset(g + 0x1200, 0xAA, 40);
+    memset(g + 0x1200, 0xAA, 48);
     CHECK_EQ(call("sceAudioOutGetPortState", h, 0x1200, 0, 0, 0, 0), 0);
     CHECK_EQ(r16(0x1200), 1); CHECK_EQ(g[0x1202], 2); CHECK_EQ(r16(0x1204), 127);
-    CHECK_EQ(r64(0x1208), 0); CHECK_EQ(g[0x1218], 0xAA);                  /* 24-byte struct */
+    CHECK_EQ(r16(0x1206), 0); CHECK_EQ(r64(0x1208), 0); CHECK_EQ(r64(0x1210), 0); CHECK_EQ(r64(0x1218), 0);
+    CHECK_EQ(g[0x1220], 0xAA);                                           /* 32-byte struct */
     CHECK_EQ(call("sceAudioOutGetLastOutputTime", h, 0x1300, 0, 0, 0, 0), 0);
     CHECK_EQ(r64(0x1300), 5000);
     /* batched output: array of {handle, ptr} */
@@ -220,7 +222,7 @@ static void test_audio(void) {
 
     /* lenient accepts what the engine always got; strict returns the SDK codes */
     me1_io_reset();
-    CHECK(call("sceAudioOutOpen", 0, 9, 0, 100, 44100, 99) >= 0x10000);
+    CHECK(call("sceAudioOutOpen", 0, 9, 0, 100, 44100, 99) >= 0x20000000ull);
     me1_io_reset();
     me1_io_set_strict(1);
     CHECK_EQ(call("sceAudioOutOpen", 0, 0, 0, 256, 48000, 1), ME1_AUDIO_ERROR_NOT_INIT);
@@ -230,8 +232,12 @@ static void test_audio(void) {
     CHECK_EQ(call("sceAudioOutOpen", 0, 0, 0, 4096, 48000, 1), ME1_AUDIO_ERROR_INVALID_SIZE);
     CHECK_EQ(call("sceAudioOutOpen", 0, 0, 0, 256, 44100, 1), ME1_AUDIO_ERROR_INVALID_SAMPLE_FREQ);
     CHECK_EQ(call("sceAudioOutOpen", 0, 0, 0, 256, 48000, 8), ME1_AUDIO_ERROR_INVALID_FORMAT);
+    CHECK(call("sceAudioOutOpen", 0, 14, 0, 256, 48000, 1) >= 0x20000000ull);   /* 5-8, 14, 126, 127 are valid types */
+    CHECK(call("sceAudioOutOpen", 0, 126, 0, 256, 48000, 1) >= 0x20000000ull);
+    me1_io_reset();
+    call("sceAudioOutInit", 0, 0, 0, 0, 0, 0);
     h = call("sceAudioOutOpen", 0, 127, 0, 2048, 48000, 7);
-    CHECK(h >= 0x10000);
+    CHECK_EQ(h, 0x20000000ull | (127ull << 16) | 0);   /* type 127 in the handle */
     CHECK_EQ(call("sceAudioOutOutput", h, GSIZE + 16, 0, 0, 0, 0), ME1_AUDIO_ERROR_INVALID_POINTER);
     CHECK_EQ(call("sceAudioOutOutput", h, 0x1000, 0, 0, 0, 0), 2048);
     me1_io_set_strict(0);
