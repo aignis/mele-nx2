@@ -832,6 +832,12 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - Test de host: `runtime/switch/test/test_fs_guard.c` (8 comprobaciones, PASSED): `aarch64-linux-gnu-gcc -static test_fs_guard.c ../source/lift_fs_guard.c` y `qemu-aarch64-static ./t <dir> <fichero>`.
 - Makefile: el `sed -f host_libc_patch.sed` inserta `extern me1_time_yield` con `2i`, que caía dentro del comentario de cabecera de libc_shims; ahora la copia del NRO quita el BOM y antepone `#include <stdint.h>` antes del parche.
 
+### Traza completa y robustez del informe de excepciones (E2, 20-nov)
+- `lift_nro_io.c` ya no limita el `.trace` a 400 eventos; cada HLE y bloque indirecto se escribe con secuencia y `armGetSystemTick()` directamente al fd, con `fsync` cada 4 registros y un `Mutex` para serializar escritores.
+- Cada retorno HLE registra nombre, sitio, `rdi`, `rsi`, `rdx` y valor de retorno (`HLE_RET`); el primer bloque posterior queda marcado `BLK_AFTER_HLE`.
+- `crash_report.c` conserva el símbolo fuerte `__libnx_exception_handler` confirmado en el ELF, amplía `__nx_exception_stack` a 128 KiB, sincroniza la línea `LIFT_CRASH desc` inmediatamente y omite el escaneo especulativo de pila.
+- `dist/runtime-lift.nro` reconstruido; `scripts/check_nro.py` da `RESULT: PASS` (PIE, RELR, OUN0/platform=2, kaiHEN y NACP).
+
 ## replay.nro: GNM replay en la pantalla de la consola (2026-11-20, E2)
 ### Estado del renderer antes del port
 - `renderer/replay/me1_replay.cpp` (da7412e, 0 errores de validación en PC) hace: lee `frame.me1cap` (cabecera + 4 rangos guest, 2,8 GB), recorre el DCB, traduce VS/PS/CS con `libgcn_recompiler` (shadPS4 GCN -> SPIR-V), ejecuta los compute y los 2 draws en un framebuffer offscreen 1920x1080 y lo lee a CPU (PPM). Dependencias de PC: `windows.h` (solo ventana GDI), rutas relativas `out/...`, el SPIR-V del VS host leído de fichero, `gcn_recompiler.lib` MSVC y `vulkan-1.lib`. No usa Vulkan para presentar (ventana Win32 con los píxeles).
@@ -847,3 +853,8 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - `runtime-lift.nro` ahora: `memset` a cero de la arena en pasos de 256 MiB (`LIFT_ARENA_ZERO ... t=ms`), `sdmc:/runtime-lift.trace` (write+fsync, primeras 400 llamadas HLE `HLE nombre sitio rdi` y saltos indirectos `BLK`), y `LIFT_REGS` (x28, x26, x27, rdi/rsi, sp host, tpidr_el0, fn) antes del salto.
 - `runtime-lift-a.nro` / `-b.nro`: fallo deliberado (escritura a 0) en el hilo runtime / en main, para ver si `__libnx_exception_handler` funciona en Switch 2. Si no deja `LIFT_CRASH`, el canal es `.trace`.
 - Hallazgos: el corpus usa `ldapr` (RCpc) y x18 en ~40.000 líneas; RELR descartado (lift.nro dio BLOCK_OK). La primera marca del hilo runtime sale corrupta en `.log` y falta en `.partial` (también en s4).
+### Intento de traza FIOS bare (2026-11-20)
+- Se añadió temporalmente traza exclusiva a `runtime/bare/libc_shims.c` para `Cache` y `CookedOrbis` (`fios_dir_read`/`sceFiosDHReadSync`): retorno, tamaño, tipo, `nameLength`, `fullPathLength`, `offsetToName`, nombre y terminador.
+- `scripts/build-runtime.ps1` reconstruyó correctamente `out/me1_arm64.elf` (318,2 MB). Se ejecutó una única instancia QEMU de 120 s y se guardó `out/bare-fios-dir-entry80-120s.log` (107.833 bytes).
+- La corrida bare no alcanzó FIOS: terminó en una excepción guest antes de `GlobalShaderCache-Orbis.bin`, con `ELR=0x4001fd74`, durante `scePthreadCondWait`; por ello no existe traza `DHReadSync` de `Cache`/`CookedOrbis` ni evidencia nueva para modificar el banco.
+- La instrumentación se revirtió exclusivamente con `git checkout -- runtime/bare/libc_shims.c`; `pd3_entry.c` y `threads.c` no se tocaron. El banco queda sin cambios en esta tarea y no se puede afirmar el criterio de `Core.xxx`/`sceGnmDispatchDirect`.

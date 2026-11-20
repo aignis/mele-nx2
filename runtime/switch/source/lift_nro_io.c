@@ -202,25 +202,50 @@ int64_t nro_sh_call(uint64_t op, uint64_t *block) {
 
 
 /* ---------------------------------------------------------------- guest trace (crash breadcrumbs)
- * The first LIFT_TRACE_MAX events of the guest (HLE names, indirect-branch targets) are written with
- * write(2) + fsync to sdmc:/<name>.trace and to svcOutputDebugString: no stdio, no ring, so the last
- * line on the SD is the last thing the guest did even if the process dies without a crash report. */
-#define LIFT_TRACE_MAX 400u
+ * Every event is written directly to sdmc:/<name>.trace.  This is deliberately independent of the
+ * stdio ring: if the guest dies without entering the exception handler, the last complete record is
+ * still on the card.  The sequence and tick fields make concurrent guest fibers unambiguous. */
 static int g_trace_fd = -1;
 static volatile unsigned g_trace_n;
+static Mutex g_trace_lock;
+static int g_trace_lock_ready;
 void lift_trace_open(void) {
     g_trace_fd = open("sdmc:/" LIFT_STR(LIFT_NAME) ".trace", O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    mutexInit(&g_trace_lock);
+    g_trace_lock_ready = 1;
 }
 void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
     if (g_trace_fd < 0) return;
     unsigned n = __atomic_fetch_add(&g_trace_n, 1, __ATOMIC_RELAXED);
-    if (n >= LIFT_TRACE_MAX) return;
-    char buf[200];
-    int l = snprintf(buf, sizeof buf, "T%03u %s %s 0x%llx 0x%llx\n", n, kind, name ? name : "-",
+    uint64_t tick = armGetSystemTick();
+    char buf[240];
+    int l = snprintf(buf, sizeof buf, "T%u tick=%llu %s %s 0x%llx 0x%llx\n", n,
+                     (unsigned long long)tick, kind, name ? name : "-",
                      (unsigned long long)a, (unsigned long long)b);
     if (l > 0) {
+        if (g_trace_lock_ready) mutexLock(&g_trace_lock);
         ssize_t w = write(g_trace_fd, buf, (size_t)l); (void)w;
-        fsync(g_trace_fd);
+        if ((n & 3u) == 3u) fsync(g_trace_fd);
+        if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
+        svcOutputDebugString(buf, (size_t)l);
+    }
+}
+
+void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret) {
+    if (g_trace_fd < 0) return;
+    unsigned n = __atomic_fetch_add(&g_trace_n, 1, __ATOMIC_RELAXED);
+    uint64_t tick = armGetSystemTick();
+    char buf[320];
+    int l = snprintf(buf, sizeof buf,
+                     "T%u tick=%llu HLE_RET %s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx ret=0x%llx\n",
+                     n, (unsigned long long)tick, name ? name : "-", (unsigned long long)site,
+                     (unsigned long long)a[5], (unsigned long long)a[4], (unsigned long long)a[3],
+                     (unsigned long long)ret);
+    if (l > 0) {
+        if (g_trace_lock_ready) mutexLock(&g_trace_lock);
+        ssize_t w = write(g_trace_fd, buf, (size_t)l); (void)w;
+        if ((n & 3u) == 3u) fsync(g_trace_fd);
+        if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
         svcOutputDebugString(buf, (size_t)l);
     }
 }
@@ -228,12 +253,18 @@ void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
 /* ------------------------------------------------------ per-thread block counters */
 #define DIAG_SLOTS 64              /* index = me1_current_slot() + 1 (0 = main fiber) */
 static uint64_t g_blocks[DIAG_SLOTS], g_last_block[DIAG_SLOTS];
+static unsigned g_trace_hle_seen;
 void lift_diag_block(uint64_t block) {
     int s = me1_current_slot() + 1;
     if (s < 0 || s >= DIAG_SLOTS) s = DIAG_SLOTS - 1;
     g_blocks[s]++;
     g_last_block[s] = block;
-    if (g_trace_n < LIFT_TRACE_MAX) lift_trace("BLK", "indirect", block, (uint64_t)s);
+    if (g_trace_hle_seen != lift_hle_calls) {
+        g_trace_hle_seen = lift_hle_calls;
+        lift_trace("BLK_AFTER_HLE", "guest", block, (uint64_t)s);
+    } else {
+        lift_trace("BLK", "indirect", block, (uint64_t)s);
+    }
 }
 
 /* ---------------------------------------------------------------- sampler thread */

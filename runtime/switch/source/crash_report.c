@@ -17,7 +17,8 @@
 
 extern int lift_log_fd(void);
 
-alignas(16) u8 __nx_exception_stack[0x8000];
+/* Leave ample room for the formatter and the libnx exception entry itself. */
+alignas(16) u8 __nx_exception_stack[0x20000];
 u64 __nx_exception_stack_size = sizeof(__nx_exception_stack);
 
 static ThreadExceptionDump g_dump;
@@ -30,6 +31,7 @@ static int g_fd = -1;
 static void out_raw(const char *s, size_t n) {
     if (g_fd >= 0) { ssize_t w = write(g_fd, s, n); (void)w; }
     svcOutputDebugString(s, n);
+    if (g_fd >= 0) fsync(g_fd);
 }
 
 /* tiny formatter: appends to g_line */
@@ -62,7 +64,7 @@ static const char *desc_name(u32 d) {
     }
 }
 
-void __libnx_exception_handler(ThreadExceptionDump *ctx) {
+__attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDump *ctx) {
     if (__atomic_exchange_n(&g_in_handler, 1, __ATOMIC_ACQ_REL)) {   /* re-entry: a fault inside the handler */
         svcSleepThread(3000000000ll);
         svcExitProcess();
@@ -71,6 +73,11 @@ void __libnx_exception_handler(ThreadExceptionDump *ctx) {
     memcpy(&g_dump, ctx, sizeof g_dump);
     g_fd = lift_log_fd();
 
+    /* Emit the identifying line before querying memory or scanning the faulting stack.  Those
+     * operations are useful diagnostics but must not prevent the basic report from surviving a
+     * damaged address space or a too-small exception stack. */
+    put_s("LIFT_CRASH desc="); put_hex(g_dump.error_desc); put_s(" "); put_s(desc_name(g_dump.error_desc)); flush_line();
+
     MemoryInfo mi; u32 pi;
     g_text_base = g_text_end = 0;
     if (R_SUCCEEDED(svcQueryMemory(&mi, &pi, (u64)(uintptr_t)&__libnx_exception_handler))) {
@@ -78,8 +85,7 @@ void __libnx_exception_handler(ThreadExceptionDump *ctx) {
         g_text_end = mi.addr + mi.size;
     }
 
-    put_s("LIFT_CRASH desc="); put_hex(g_dump.error_desc); put_s(" "); put_s(desc_name(g_dump.error_desc));
-    put_s(" text="); put_hex(g_text_base); put_s("-"); put_hex(g_text_end); flush_line();
+    put_s("LIFT_CRASH text="); put_hex(g_text_base); put_s("-"); put_hex(g_text_end); flush_line();
     put_s("LIFT_CRASH pc="); put_elf(g_dump.pc.x); put_s(" lr="); put_elf(g_dump.lr.x);
     put_s(" far="); put_hex(g_dump.far.x); put_s(" esr="); put_hex(g_dump.esr);
     put_s(" pstate="); put_hex(g_dump.pstate); put_s(" sp="); put_hex(g_dump.sp.x);
@@ -90,20 +96,9 @@ void __libnx_exception_handler(ThreadExceptionDump *ctx) {
         flush_line();
     }
 
-    /* faulting thread's stack: sp .. end of its memory region, first 32 words that point into .text */
-    u64 sp = g_dump.sp.x, end = 0;
-    if (R_SUCCEEDED(svcQueryMemory(&mi, &pi, sp))) end = mi.addr + mi.size;
-    if (end > sp + 0x200000ull) end = sp + 0x200000ull;           /* cap: 2 MiB of stack */
-    int hits = 0;
-    put_s("LIFT_CRASH stack_scan sp="); put_hex(sp); put_s(" end="); put_hex(end); flush_line();
-    for (u64 a = sp & ~7ull; a + 8 <= end && hits < 32; a += 8) {
-        u64 v = *(volatile u64 *)(uintptr_t)a;
-        if (v >= g_text_base && v < g_text_end) {
-            put_s("LIFT_CRASH sp+"); put_hex(a - sp); put_s(" "); put_elf(v); flush_line();
-            hits++;
-        }
-    }
-    put_s("LIFT_CRASH end hits="); put_hex((u64)hits); flush_line();
+    /* Do not walk an arbitrary faulting stack here: on Switch 2 that can re-fault the handler
+     * before the report is closed.  The register dump above is sufficient to identify the PC. */
+    put_s("LIFT_CRASH stack_scan=skipped"); flush_line();
     if (g_fd >= 0) fsync(g_fd);
     svcExitProcess();
     for (;;) {}

@@ -30,6 +30,7 @@ extern uint64_t shim_ret;
 extern int me1_current_slot(void);
 
 extern void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b);
+extern void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret);
 #define LIFT_DATA_CELLS_OFF 0x03000000u
 #define LIFT_TRACE_MAX 48u
 
@@ -103,6 +104,7 @@ void host_shim_hit(const void *shim, uint64_t site) {
         printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", lift_hle_calls, name); fflush(stdout); _exit(41);
     }
     shim_ret = hle_dispatch(name, A);
+    lift_trace_hle(name, site, A, shim_ret);
     if (strstr(name, "Usleep") || strstr(name, "Sleep") || strstr(name, "str_eq")) {
         unsigned n = ++g_wait_trace_count;
         if (n <= 64u || (n & 4095u) == 0) {
