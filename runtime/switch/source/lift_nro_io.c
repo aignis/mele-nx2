@@ -200,6 +200,31 @@ int64_t nro_sh_call(uint64_t op, uint64_t *block) {
     }
 }
 
+
+/* ---------------------------------------------------------------- guest trace (crash breadcrumbs)
+ * The first LIFT_TRACE_MAX events of the guest (HLE names, indirect-branch targets) are written with
+ * write(2) + fsync to sdmc:/<name>.trace and to svcOutputDebugString: no stdio, no ring, so the last
+ * line on the SD is the last thing the guest did even if the process dies without a crash report. */
+#define LIFT_TRACE_MAX 400u
+static int g_trace_fd = -1;
+static volatile unsigned g_trace_n;
+void lift_trace_open(void) {
+    g_trace_fd = open("sdmc:/" LIFT_STR(LIFT_NAME) ".trace", O_WRONLY | O_CREAT | O_TRUNC, 0666);
+}
+void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
+    if (g_trace_fd < 0) return;
+    unsigned n = __atomic_fetch_add(&g_trace_n, 1, __ATOMIC_RELAXED);
+    if (n >= LIFT_TRACE_MAX) return;
+    char buf[200];
+    int l = snprintf(buf, sizeof buf, "T%03u %s %s 0x%llx 0x%llx\n", n, kind, name ? name : "-",
+                     (unsigned long long)a, (unsigned long long)b);
+    if (l > 0) {
+        ssize_t w = write(g_trace_fd, buf, (size_t)l); (void)w;
+        fsync(g_trace_fd);
+        svcOutputDebugString(buf, (size_t)l);
+    }
+}
+
 /* ------------------------------------------------------ per-thread block counters */
 #define DIAG_SLOTS 64              /* index = me1_current_slot() + 1 (0 = main fiber) */
 static uint64_t g_blocks[DIAG_SLOTS], g_last_block[DIAG_SLOTS];
@@ -208,6 +233,7 @@ void lift_diag_block(uint64_t block) {
     if (s < 0 || s >= DIAG_SLOTS) s = DIAG_SLOTS - 1;
     g_blocks[s]++;
     g_last_block[s] = block;
+    if (g_trace_n < LIFT_TRACE_MAX) lift_trace("BLK", "indirect", block, (uint64_t)s);
 }
 
 /* ---------------------------------------------------------------- sampler thread */

@@ -830,3 +830,8 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - `runtime/switch/source/replay_nro.c` + `Makefile.replay` -> `dist/replay.nro` (11.509.816 B, `check_nro.py` PASS): mismo log que runtime-lift (`.partial` instantáneo, `sdmc:/replay.log`, nxlink, `crash_report.c`), sin `consoleInit`.
 - SD: `sdmc:/me1/frame.me1cap` (de `out/gnm/frame.me1cap`, 2,8 GB). Logs: `sdmc:/replay.log`, `sdmc:/replay.partial`. Salidas: `sdmc:/me1/replay-*.spv` y `replay-frame20-compute.ppm`.
 - Pendiente de consola: no se ha ejecutado. Riesgos: excepciones C++ / `thread_local` del recompilador sobre libounce, características Vulkan (int8/16/64, subgrupos) en OunceVK, lectura de 2,8 GB desde la SD.
+
+### Crash tras LIFT_JUMP_FN80: instrumentación (E2, 20-nov)
+- `runtime-lift.nro` ahora: `memset` a cero de la arena en pasos de 256 MiB (`LIFT_ARENA_ZERO ... t=ms`), `sdmc:/runtime-lift.trace` (write+fsync, primeras 400 llamadas HLE `HLE nombre sitio rdi` y saltos indirectos `BLK`), y `LIFT_REGS` (x28, x26, x27, rdi/rsi, sp host, tpidr_el0, fn) antes del salto.
+- `runtime-lift-a.nro` / `-b.nro`: fallo deliberado (escritura a 0) en el hilo runtime / en main, para ver si `__libnx_exception_handler` funciona en Switch 2. Si no deja `LIFT_CRASH`, el canal es `.trace`.
+- Hallazgos: el corpus usa `ldapr` (RCpc) y x18 en ~40.000 líneas; RELR descartado (lift.nro dio BLOCK_OK). La primera marca del hilo runtime sale corrupta en `.log` y falta en `.partial` (también en s4).

@@ -44,6 +44,11 @@ extern void lift_log_flush(void);
 extern int lift_sampler_start(void);
 extern void lift_fios_selfcheck(void);
 extern void lift_sampler_stop(void);
+extern void lift_trace_open(void);
+extern void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b);
+#ifndef LIFT_FAULT
+#define LIFT_FAULT 0
+#endif
 
 #define RUNTIME_STACK (32u * 1024u * 1024u)
 static volatile int g_entry_done, g_thread_ran;
@@ -75,6 +80,23 @@ static void runtime_thread(void *arg) {
     g_entry_done = 1;
     return;
 #else
+#if LIFT_FAULT == 1
+    mark("LIFT_FAULT_TEST runtime thread: writing to address 0 now");
+    *(volatile int *)0 = 1;
+    mark("LIFT_FAULT_TEST NOT REACHED");
+    g_entry_done = 1;
+    return;
+#endif
+    {
+        char m[240];
+        uint64_t sp_now; __asm__ volatile("mov %0, sp" : "=r"(sp_now));
+        snprintf(m, sizeof m, "LIFT_REGS x28(base)=%p x26(guest sp off)=0x%llx x27(FS off)=0x%llx rdi=0x%llx rsi=0x%llx host_sp=0x%llx tpidr_el0=%p fn=%p",
+                 (void *)guest, (unsigned long long)LIFT_STACK_OFF, (unsigned long long)LIFT_TLS_OFF,
+                 (unsigned long long)LIFT_ARGS_OFF, (unsigned long long)(LIFT_ARGS_OFF + 0x40), (unsigned long long)sp_now,
+                 armGetTls(), (void *)&_fn_0x80);
+        mark(m);
+    }
+    lift_trace("JUMP", "_fn_0x80", (uint64_t)(uintptr_t)&_fn_0x80, (uint64_t)(uintptr_t)guest);
     mark("LIFT_JUMP_FN80 (call_guest_prologue)");
     g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                       LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
@@ -94,6 +116,7 @@ static int stop_here(int n) {
 int main(void) {
     lift_early_mark("LIFT_MAIN");                         /* first line of main, straight to the SD */
     lift_log_early("LIFT_MAIN");
+    lift_trace_open();
     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* libounce already mounts sdmc:; mount only on failure */
     int nx = lift_log_attach_nxlink();
     mark(nx ? "LIFT_NXLINK_OK (stdio -> PC, TCP 28771)" : "LIFT_NXLINK_FAIL (SD log only)");
@@ -117,6 +140,19 @@ int main(void) {
         mark(m);
     }
     if (arc) goto idle;
+    /* Arena must be all zero (QEMU hands the guest zeroed RAM and the crt relies on it).  Done in 256 MiB steps with
+     * a mark and a timestamp each, so a fault here (page not backed) is localised; also proves every page is mapped. */
+    {
+        const uint64_t t0 = armGetSystemTick();
+        for (uint64_t off = 0; off < LIFT_GUEST_SIZE; off += 0x10000000ull) {
+            uint64_t len = LIFT_GUEST_SIZE - off < 0x10000000ull ? LIFT_GUEST_SIZE - off : 0x10000000ull;
+            memset(guest + off, 0, len);
+            char m[120];
+            snprintf(m, sizeof m, "LIFT_ARENA_ZERO off=0x%llx len=0x%llx t=%llu ms", (unsigned long long)off,
+                     (unsigned long long)len, (unsigned long long)armTicksToNs(armGetSystemTick() - t0) / 1000000ull);
+            mark(m);
+        }
+    }
     if (stop_here(1)) return 0;
 
     /* ---- step 2: guest image */
@@ -135,6 +171,11 @@ int main(void) {
     markf("LIFT_PATCH_IMPORTS rc=%ld", lift_patch_imports(), 0);
     if (stop_here(3)) return 0;
 
+#if LIFT_FAULT == 2
+    mark("LIFT_FAULT_TEST main thread: writing to address 0 now");
+    *(volatile int *)0 = 1;
+    mark("LIFT_FAULT_TEST NOT REACHED");
+#endif
     /* ---- step 4: runtime thread (32 MiB host stack), and in the full build the jump to the guest */
     {
         static Thread t;

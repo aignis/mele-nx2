@@ -29,6 +29,7 @@ extern uint64_t shim_args[38];
 extern uint64_t shim_ret;
 extern int me1_current_slot(void);
 
+extern void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b);
 #define LIFT_DATA_CELLS_OFF 0x03000000u
 #define LIFT_TRACE_MAX 48u
 
@@ -90,6 +91,7 @@ void host_shim_hit(const void *shim, uint64_t site) {
     }
     lift_hle_calls++;
     lift_last_shim = name; lift_last_site = site;
+    lift_trace("HLE", name ? name : "(unresolved)", site, A[5]);   /* before the call: last line = culprit */
     if (!name) {
         printf("HOST_HLE_UNRESOLVED site=0x%llx shim=%p\n", (unsigned long long)site, shim);
         fflush(stdout);
