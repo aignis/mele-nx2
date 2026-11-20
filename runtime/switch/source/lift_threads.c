@@ -47,6 +47,13 @@ static void thread_event(const char *kind, int slot, int aux) {
         printf("HOST_THREAD_EVENT n=%u kind=%s slot=%d aux=%d\n", ++g_thread_events, kind, slot, aux);
 }
 
+static int has_runnable_other(int cur) {
+    if (cur != -1 && g_main_state == TH_RUNNABLE) return 1;
+    for (int i = 0; i < THREAD_MAX; i++)
+        if (i != cur && g_threads[i].state == TH_RUNNABLE) return 1;
+    return 0;
+}
+
 void me1_threads_init(uint64_t tls_base) {
     g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;
     for (int i = 0; i < THREAD_MAX; i++) g_threads[i].state = TH_FREE;
@@ -70,6 +77,10 @@ static void thread_start(void) {
 void me1_yield(void) {
     if (!g_started) return;
     int cur = g_current_idx, next = -2;
+    if (!has_runnable_other(cur)) {
+        thread_event("yield_no_runnable", cur, -1);
+        return;
+    }
     for (int k = 1; k <= THREAD_MAX + 1; k++) {
         int c = ((cur + 1 + k) % (THREAD_MAX + 1)) - 1;
         if (c == cur) continue;
@@ -150,6 +161,7 @@ int me1_thread_count(void) { int n = 0; for (int i = 0; i < THREAD_MAX; i++) n +
  * tight time-poll loops.  Yield periodically even when CNTVCT advances, and
  * immediately after a few unchanged reads. */
 void me1_time_yield(uint64_t value) {
+    if (!has_runnable_other(g_current_idx)) return;
     if (value == g_last_time_value) g_time_same++; else g_time_same = 0;
     g_last_time_value = value;
     g_time_calls++;

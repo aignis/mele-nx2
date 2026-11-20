@@ -853,6 +853,12 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - `runtime-lift.nro` ahora: `memset` a cero de la arena en pasos de 256 MiB (`LIFT_ARENA_ZERO ... t=ms`), `sdmc:/runtime-lift.trace` (write+fsync, primeras 400 llamadas HLE `HLE nombre sitio rdi` y saltos indirectos `BLK`), y `LIFT_REGS` (x28, x26, x27, rdi/rsi, sp host, tpidr_el0, fn) antes del salto.
 - `runtime-lift-a.nro` / `-b.nro`: fallo deliberado (escritura a 0) en el hilo runtime / en main, para ver si `__libnx_exception_handler` funciona en Switch 2. Si no deja `LIFT_CRASH`, el canal es `.trace`.
 - Hallazgos: el corpus usa `ldapr` (RCpc) y x18 en ~40.000 líneas; RELR descartado (lift.nro dio BLOCK_OK). La primera marca del hilo runtime sale corrupta en `.log` y falta en `.partial` (también en s4).
+### Guardado de scheduler en arranque sin workers (2026-11-20)
+- `me1_yield` ya evitaba `ctx_switch` sin runnable, pero `me1_time_yield` seguia actualizando contadores y llamando a `me1_yield` con `g_current_idx=-1`; esto producia `HOST_TIME_YIELD`/`yield_no_runnable` durante el arranque slot-less.
+- `runtime/switch/source/lift_threads.c` ahora usa `has_runnable_other`: ambos caminos retornan antes de acceder a contextos o estado temporal cuando no hay otro hilo runnable. Con un worker runnable, la cesion normal no cambia.
+- Regresion nativa: `python tests/test_thread_time_yield.py` pasa tras 200 llamadas. Compilando el `lift_threads.c` de `HEAD` anterior, el mismo caso produjo 16 `HOST_TIME_YIELD` y 196 eventos `yield_no_runnable`, demostrando el fallo previo.
+- `make -C runtime/host build/lift-host` termina correctamente. No se construyo NRO; `Makefile.runtime-lift` y fuentes de E2 ya tenian cambios ajenos y no se tocaron. No aparecen otras rutas de tiempo en `runtime/switch/source`.
+
 ### Comparacion de arranque consola/QEMU (2026-11-20)
 - Se compararon `out/console/run5/runtime-lift.trace` y `runtime-lift.log` contra `runtime/host/build/qemu-core-bare-offset-entry80-120s.log`, sin ejecutar QEMU nuevo. La consola contiene 230 llamadas HLE en `.trace`; ambos logs tienen 48 lineas explicitas `HOST_HLE_CALL` por el limite de ese canal.
 - La primera divergencia por orden es la llamada 11, `sceKernelGetProcessTimeCounterFrequency`: consola, `out/console/run5/runtime-lift.log:61`, devuelve `0x1dcd650` (30 MHz); QEMU, `runtime/host/build/qemu-core-bare-offset-entry80-120s.log:24`, devuelve `0x3b9aca0` (62.5 MHz). Nombre, `site=0x1cf6760` y `rdi/rsi/rdx` son identicos.
