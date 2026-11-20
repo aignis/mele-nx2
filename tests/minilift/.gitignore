@@ -1,6 +1,8 @@
 /build-fcmp/
 /build-atomic/
 /build-atomic-unaligned/
+/build-refcount/
+/build-rendezvous/
 /mini-fcmp.elf
 /mini-fcmp.map
 /mini-fcmp.nacp
@@ -13,3 +15,11 @@
 /mini-atomic-unaligned.map
 /mini-atomic-unaligned.nacp
 /mini-atomic-unaligned.nro
+/mini-refcount.elf
+/mini-refcount.map
+/mini-refcount.nacp
+/mini-refcount.nro
+/mini-rendezvous.elf
+/mini-rendezvous.map
+/mini-rendezvous.nacp
+/mini-rendezvous.nro

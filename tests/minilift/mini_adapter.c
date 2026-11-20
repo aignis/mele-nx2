@@ -18,6 +18,9 @@ extern void MINI_ENTRY(void);
 extern uint64_t call_guest_prologue(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t shim_args[38], shim_ret;
 uint8_t *guest;
+#ifdef MINI_SYNC
+extern uint64_t hle_dispatch(const char *name, const uint64_t *args);
+#endif
 #ifdef __SWITCH__
 int lift_early_mark(const char *tag) {
     FILE *f = fopen("sdmc:/mini-" MINI_NAME ".partial", "a");
@@ -40,6 +43,16 @@ void host_shim_hit(const void *shim, uint64_t site) {
     (void)site;
     uintptr_t id = (uintptr_t)shim;
     if (id == 2) { fflush(stdout); exit((int)shim_args[5]); }
+#ifdef MINI_SYNC
+    static const char *const sync_names[] = { "scePthreadCreate", "scePthreadJoin", "scePthreadMutexLock",
+        "scePthreadMutexUnlock", "scePthreadCondWait", "scePthreadCondSignal" };
+    if (id >= 3 && id < 3 + sizeof(sync_names) / sizeof(sync_names[0])) {
+        uint64_t args[38];
+        memcpy(args, shim_args, sizeof args);
+        shim_ret = hle_dispatch(sync_names[id - 3], args);
+        return;
+    }
+#endif
     if (id != 1 || shim_args[5] >= LIFT_GUEST_SIZE) {
         fprintf(stderr, "MINI_BAD_IMPORT id=%llu\n", (unsigned long long)id); exit(91);
     }

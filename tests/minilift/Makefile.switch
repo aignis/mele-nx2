@@ -4,8 +4,8 @@ ifeq ($(strip $(DEVKITPRO)),)
 $(error Please set DEVKITPRO)
 endif
 CASE ?= fcmp
-ifeq ($(filter $(CASE),fcmp atomic atomic-unaligned),)
-$(error CASE must be fcmp, atomic or atomic-unaligned)
+ifeq ($(filter $(CASE),fcmp atomic atomic-unaligned refcount rendezvous),)
+$(error unknown mini CASE)
 endif
 TOPDIR ?= $(CURDIR)
 ROOT := $(abspath $(TOPDIR)/../..)
@@ -19,6 +19,10 @@ APP_VERSION := 1.0
 include $(DEVKITPRO)/libounce/switch2_rules
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
 CFLAGS := -g -Wall -O2 -ffunction-sections -fdata-sections $(ARCH) $(INCLUDE) -D__SWITCH__ -DMINI_ENTRY=$(MINI_ENTRY) -DMINI_NAME='"$(MINI_NAME)"'
+ifeq ($(CASE),rendezvous)
+CFLAGS += -DMINI_SYNC -fshort-wchar
+SYNC_OBJS := mini_sync_support.o guest_call.o sw_libc_shims.o
+endif
 LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,--gc-sections -Wl,-Map,$(TARGET).map
 LIBS := -lnx
 ifneq ($(BUILD),$(notdir $(CURDIR)))
@@ -26,7 +30,7 @@ export TOPDIR := $(CURDIR)
 export OUTPUT := $(CURDIR)/$(TARGET)
 export VPATH := $(CURDIR) $(ROOT)/runtime/switch/source $(ROOT)/runtime/bare $(OUT)
 export DEPSDIR := $(CURDIR)/$(BUILD)
-export OFILES := mini_adapter.o lift_guest_arena.o lift_threads.o threads_asm.o trampoline.o dispatch_guest.o dispatch_gen.o code_000.o
+export OFILES := mini_adapter.o lift_guest_arena.o lift_threads.o threads_asm.o trampoline.o dispatch_guest.o dispatch_gen.o code_000.o $(SYNC_OBJS)
 export CFLAGS := $(CFLAGS)
 export LDFLAGS := $(LDFLAGS)
 export LIBS := $(LIBS)
@@ -47,7 +51,7 @@ ROOT := $(abspath $(TOPDIR)/../..)
 OUT := $(ROOT)/out/minilift/$(CASE)
 OUTPUT := $(TOPDIR)/$(TARGET)
 VPATH := $(TOPDIR) $(ROOT)/runtime/switch/source $(ROOT)/runtime/bare $(OUT)
-OFILES := mini_adapter.o lift_guest_arena.o lift_threads.o threads_asm.o trampoline.o dispatch_guest.o dispatch_gen.o code_000.o
+OFILES := mini_adapter.o lift_guest_arena.o lift_threads.o threads_asm.o trampoline.o dispatch_guest.o dispatch_gen.o code_000.o $(SYNC_OBJS)
 INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(ROOT)/runtime/switch/source
 LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib
 LIBS := -lnx
@@ -61,6 +65,10 @@ $(OUTPUT).nro: $(OUTPUT).elf $(OUTPUT).nacp
 $(OUTPUT).elf: $(OFILES)
 threads_asm.o: $(ROOT)/runtime/bare/threads.S
 	$(CC) $(CFLAGS) -c $< -o $@
+sw_libc_shims.o: $(OUT)/sw_libc_shims.c
+	$(CC) $(CFLAGS) -w -c $< -o $@
+$(OUT)/sw_libc_shims.c: $(ROOT)/runtime/bare/libc_shims.c $(ROOT)/runtime/host/host_libc_patch.sed
+	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | sed -e '1s/^\xEF\xBB\xBF//' -e '1i #include <stdint.h>' -e '1i #include <string.h>' | awk 'BEGIN { skip = 0 } /^static int64_t sh_call\(uint64_t op, uint64_t \*block\)/ { print "extern int64_t mini_sh_call(uint64_t op, uint64_t *block);"; print "static int64_t sh_call(uint64_t op, uint64_t *block) { return mini_sh_call(op, block); }"; skip = 1; next } skip && /^}/ { skip = 0; next } !skip { print }' | sed -f $(ROOT)/runtime/host/host_libc_patch.sed > $@
 code_000.o: $(OUT)/code_000.s
 	@'/mnt/c/Program Files/LLVM/bin/clang.exe' --target=aarch64-none-elf -march=armv8.5-a -c ../../../out/minilift/$(CASE)/code_000.s -o code_000.o
 -include $(OFILES:.o=.d)
