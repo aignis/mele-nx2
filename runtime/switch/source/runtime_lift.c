@@ -30,6 +30,7 @@
 #endif
 #define LIFT_STR2(x) #x
 #define LIFT_STR(x) LIFT_STR2(x)
+#define LIFT_BUILD_HASH "a10901b"
 
 extern void _fn_0x80(void);
 extern int lift_patch_imports(void);
@@ -121,6 +122,7 @@ int main(void) {
     lift_log_early("LIFT_MAIN");
     lift_trace_open();
     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* libounce already mounts sdmc:; mount only on failure */
+    mark("LIFT_BUILD " LIFT_BUILD_HASH " trace_ring time_yield");
     int nx = lift_log_attach_nxlink();
     mark(nx ? "LIFT_NXLINK_OK (stdio -> PC, TCP 28771)" : "LIFT_NXLINK_FAIL (SD log only)");
     mark("LIFT_NO_CONSOLEINIT");
