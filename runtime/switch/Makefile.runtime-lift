@@ -49,6 +49,19 @@ endif
 ifneq ($(filter 2 3,$(MIN)),)
 DROP_O := lift_guest_arena.o
 endif
+# GFX=1 (use Makefile.runtime-lift-gfx): render-job variant. Links lift_render_job.o, libgcn_recompiler and the
+# renderer/replay renderer (me1_replay.cpp, __SWITCH__ + LIFT_GFX) and installs the render-job sink; off by default,
+# so every other target of this file is byte-for-byte what it was.
+GFX ?= 0
+GFX_TARGET ?= runtime-lift-gfx
+GCNLIB_DIR ?= $(CURDIR)/build-gcnlib
+export GCNLIB_DIR
+GFX_O :=
+ifeq ($(GFX),1)
+TARGET := $(GFX_TARGET)
+BUILD := build-$(TARGET)
+GFX_O := lift_render_job.o lift_gfx.o overlay.o me1_replay.o
+endif
 APP_TITLE := me1-sw2 full lifted corpus
 APP_AUTHOR := me1-sw2
 APP_VERSION := 1.0
@@ -69,6 +82,8 @@ export TOPDIR := $(CURDIR)
 export VPATH := $(CURDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
 export DEPSDIR := $(CURDIR)/$(BUILD)
 export OFILES_SRC := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+export GFX
+export GFX_TARGET
 export OFILES := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
 export CFLAGS := $(CFLAGS) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
 export LDFLAGS := $(LDFLAGS)
@@ -99,6 +114,7 @@ LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH
 VPATH := $(TOPDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/runtime/bare/ooz $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
 OFILES_SRC := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
 OFILES := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+OFILES += $(GFX_O)
 OFILES := $(filter-out $(DROP_O),$(OFILES))
 INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
 LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
@@ -106,11 +122,32 @@ LIBS := -lkaihen -lvulkan -lnx
 LDFLAGS += @$(CORPUS_RSP)
 LD := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-gcc
 CC := $(LD)
+CXX := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-g++
+ifeq ($(GFX),1)
+VPATH += $(ROOT)/renderer/replay
+INCLUDE += -I$(ROOT)/renderer/replay -I$(ROOT)/third_party/shadps4_shader/include
+LIBPATHS += -L$(GCNLIB_DIR)
+LIBS := -lgcn_recompiler -lkaihen -lvulkan -lnx
+LD := $(CXX)
+endif
 CFLAGS += $(INCLUDE) -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=$(STOP) -DLIFT_FAULT=$(FAULT) -DLIFT_NAME=$(TARGET) -DLIFT_TRACE_FULL=$(TRACE_FULL) -DLIFT_TRACE_RING=$(if $(filter 1,$(NORING)),0,1)
+ifeq ($(GFX),1)
+CFLAGS += -DLIFT_GFX=1
+endif
 include $(DEVKITPRO)/libounce/switch2_rules
 DEPENDS := $(OFILES:.o=.d)
 all: $(OUTPUT).nro
 $(OUTPUT).nro: $(OUTPUT).elf $(OUTPUT).nacp
+ifeq ($(GFX),1)
+# libgcc (unwinder, SME) of the C++ renderer touches gcspr_el0/tpidr2_el0, which the T239 lacks: same verified patch as replay.nro.
+$(OUTPUT).nro: $(ROOT)/scripts/patch_replay_libgcc.py
+	@python3 $(ROOT)/scripts/patch_replay_libgcc.py $(OUTPUT).elf $(CURDIR)/$(TARGET)-nx2.elf
+	@elf2nro $(CURDIR)/$(TARGET)-nx2.elf $@ $(NROFLAGS)
+	@echo built ... $(notdir $@)
+me1_replay.o: me1_replay.cpp me1_quad_vert_spv.h
+	@echo me1_replay.cpp
+	@$(CXX) -std=gnu++23 -O2 -g -w -ffunction-sections $(ARCH) -I$(PORTLIBS_SWITCH2)/include $(INCLUDE) -D__SWITCH__ -DLIFT_GFX=1 -c $< -o $@
+endif
 $(OUTPUT).elf: $(OFILES)
 shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c
 dispatch_gen.o: $(ROOT)/out/lift-gen/dispatch_gen.c

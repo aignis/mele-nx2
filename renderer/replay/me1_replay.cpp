@@ -50,6 +50,10 @@ extern "C" int lift_early_mark(const char* tag);   // runtime/switch/source/lift
 extern "C" {
 #include "../../runtime/switch/source/lift_render_job.c"
 }
+#else
+extern "C" {
+#include "../../runtime/switch/source/lift_render_job.h"   // linked as lift_render_job.o (GFX variant)
+}
 #endif
 #include <vulkan/vulkan.h>
 
@@ -1814,7 +1818,9 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
 }
 
 #if defined(__SWITCH__)
-extern "C" int replay_plus_pressed(void);   // runtime/switch/source/replay_nro.c
+extern "C" int replay_plus_pressed(void);   // runtime/switch/source/replay_nro.c, lift_gfx.c in the GFX variant
+// Frames shown per presentation: replay.nro keeps the capture on screen for 30 s; the GFX variant sets a few seconds.
+static uint32_t g_present_frames = 30 * 60;
 
 // Shows `src` (the replay colour image, layout TRANSFER_SRC_OPTIMAL) on the console screen until + is pressed
 // or 30 s elapse. Swapchain / frame loop adapted from runtime/switch/source/present.c (ounce-devkit
@@ -1945,7 +1951,7 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
         vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, nullptr, 0,
                              nullptr, 1, &b);
     };
-    const uint32_t max_frames = 30 * 60;
+    const uint32_t max_frames = g_present_frames;
     uint32_t presented = 0;
     for (uint32_t frame = 0; frame < max_frames; ++frame) {
         if (replay_plus_pressed()) break;
@@ -3027,7 +3033,6 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     return frame_hash;
 }
 
-#if !defined(__SWITCH__)
 // ---- render jobs (graphics plan, step 6): one job per flip, no files -----------------------
 // The runtime side (lift_render_job.c) collects the PM4 streams enqueued since the last flip
 // and calls the sink with pointers into guest memory. This renderer wraps that memory in an
@@ -3065,6 +3070,7 @@ struct JobRenderer {
     }
 };
 
+#if !defined(__SWITCH__)
 // Host test: feed the existing frame.me1cap through the job interface (guest image in memory,
 // spans noted like the pm4 ring does, flip like VideoOut does) and compare the frame hash.
 int run_job_test(const char* capture_path, const std::string& expected) {
@@ -3094,6 +3100,75 @@ int run_job_test(const char* capture_path, const std::string& expected) {
     if (lift_render_flips() != static_cast<uint64_t>(flips)) ok = false;
     std::cout << (ok ? "JOB_TEST PASS" : "JOB_TEST FAIL") << std::endl;
     return ok ? 0 : 1;
+}
+#endif
+
+#if defined(__SWITCH__) && defined(LIFT_GFX)
+// ---- GFX variant (runtime-lift-*-gfx.nro): the lifted runtime's flips become render jobs, each one is replayed
+// with this renderer and shown with switch_present_loop. No consoleInit (decision #13): the screen is the
+// Vulkan swapchain plus the text overlay fed by the runtime log (overlay.c via lift_nro_io.c).
+// The job runs on its own thread with a big stack (gcn recompiler + Vulkan are stack hungry) and the sink waits
+// for it, because the job (spans, guest pointers) is only valid during the sink call.
+namespace {
+struct GfxState {
+    JobRenderer renderer;
+    uint32_t attempts = 0, presented = 0, failed = 0;
+    bool stop = false;
+};
+GfxState* g_gfx = nullptr;
+constexpr uint32_t kGfxMaxPresents = 6;    // frames with draws shown before the sink goes quiet
+constexpr uint32_t kGfxMaxFailures = 40;   // flips without a recognised draw logged before going quiet
+constexpr size_t kGfxStack = 32u << 20;
+
+struct GfxCall { const LiftRenderJob* job; std::string hash; std::string error; };
+
+void gfx_thread(void* arg) {
+    GfxCall* c = static_cast<GfxCall*>(arg);
+    try {
+        c->hash = g_gfx->renderer.render(*c->job);
+    } catch (const std::exception& e) {
+        c->error = e.what();
+    }
+}
+
+void gfx_sink(const LiftRenderJob* job, void*) {
+    GfxState& g = *g_gfx;
+    if (g.stop || replay_plus_pressed()) { g.stop = true; return; }
+    if (g.presented >= kGfxMaxPresents || g.failed >= kGfxMaxFailures) return;
+    ++g.attempts;
+    GfxCall call{job, {}, {}};
+    void* stack = aligned_alloc(0x1000, kGfxStack);
+    Thread t{};
+    if (!stack || R_FAILED(threadCreate(&t, gfx_thread, &call, stack, kGfxStack, 0x2C, -2))) {
+        printf("GFX_JOB flip=%llu thread create failed\n", (unsigned long long)job->flip_id);
+        ++g.failed;
+        free(stack);
+        return;
+    }
+    threadStart(&t);
+    threadWaitForExit(&t);
+    threadClose(&t);
+    free(stack);
+    if (call.error.empty()) {
+        ++g.presented;
+        printf("GFX_JOB flip=%llu spans=%u OK hash=%s presented=%u\n", (unsigned long long)job->flip_id,
+               job->span_count, call.hash.c_str(), g.presented);
+    } else {
+        ++g.failed;
+        printf("GFX_JOB flip=%llu spans=%u FAIL %s\n", (unsigned long long)job->flip_id, job->span_count,
+               call.error.c_str());
+    }
+    lift_early_mark(call.error.empty() ? "GFX_JOB_OK" : "GFX_JOB_FAIL");
+}
+}  // namespace
+
+extern "C" void lift_gfx_install(const uint8_t* guest, uint64_t guest_size, uint32_t present_frames) {
+    static GfxState state;
+    g_gfx = &state;
+    g_present_frames = present_frames;
+    lift_render_set_guest(guest, guest_size);
+    lift_render_set_sink(&gfx_sink, nullptr);
+    lift_early_mark("GFX_INSTALLED");
 }
 #endif
 
@@ -3150,7 +3225,9 @@ int main(int argc, char** argv) {
 #endif
         REPLAY_MARK("REPLAY_CAPTURE_OPEN");
         std::unique_ptr<Capture> cap_owner(new Capture(capture_path));
+#if !defined(__SWITCH__)
         GuestImage guest_image;  // keeps the flat buffer alive when --from-memory is used
+#endif
         if (from_memory) {
 #if defined(__SWITCH__)
             throw std::runtime_error("--from-memory is a host-only test");

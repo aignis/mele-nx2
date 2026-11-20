@@ -47,6 +47,9 @@ extern int lift_early_mark(const char *tag);
 extern void lift_log_open_sd(const char *path);
 extern int lift_log_attach_nxlink(void);
 extern void lift_log_flush(void);
+#ifdef LIFT_GFX
+extern void lift_gfx_install(const uint8_t *guest, uint64_t guest_size, uint32_t present_frames);
+#endif
 extern int lift_sampler_start(void);
 extern void lift_fios_selfcheck(void);
 extern void lift_sampler_stop(void);
@@ -185,6 +188,11 @@ int main(void) {
     mark("LIFT_PATCH_IMPORTS_BEGIN");
     markf("LIFT_PATCH_IMPORTS rc=%ld", lift_patch_imports(), 0);
     if (stop_here(3)) return 0;
+#ifdef LIFT_GFX
+    /* GFX variant: every VideoOut flip becomes a render job replayed and shown by renderer/replay (opt-in, GFX=1) */
+    lift_gfx_install(guest, LIFT_GUEST_SIZE, 240u);
+    mark("LIFT_GFX_SINK_ON");
+#endif
 
 #if LIFT_FAULT == 2
     mark("LIFT_FAULT_TEST main thread: writing to address 0 now");
