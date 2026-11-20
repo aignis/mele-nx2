@@ -1,0 +1,23 @@
+warning: safe.directory ''*'' not absolute
+diff --git a/runtime/switch/source/lift_dispatch.c b/runtime/switch/source/lift_dispatch.c
+index 66dfb6b..ba15348 100644
+--- a/runtime/switch/source/lift_dispatch.c
++++ b/runtime/switch/source/lift_dispatch.c
+@@ -28,6 +28,7 @@ extern uint64_t hle_dispatch(const char *name, const uint64_t *a);
+ extern uint64_t shim_args[38];
+ extern uint64_t shim_ret;
+ extern int me1_current_slot(void);
++extern int lift_early_mark(const char *tag);
+ 
+ extern void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b);
+ extern void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret);
+@@ -77,6 +78,9 @@ static const char *resolve_name(const void *shim, uint64_t site, const char **ni
+ 
+ /* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site. */
+ void host_shim_hit(const void *shim, uint64_t site) {
++    static unsigned first_entry;
++    if (!__atomic_exchange_n(&first_entry, 1, __ATOMIC_RELAXED))
++        lift_early_mark("LIFT_FIRST_HLE_ENTER");
+     uint64_t A[38];
+     for (int i = 0; i < 38; i++) A[i] = shim_args[i];
+     const char *nid = "?";
