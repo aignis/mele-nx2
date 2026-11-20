@@ -46,6 +46,7 @@ extern void lift_fios_selfcheck(void);
 extern void lift_sampler_stop(void);
 extern void lift_trace_open(void);
 extern void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b);
+extern void lift_trace_tail_flush(void);
 #ifndef LIFT_FAULT
 #define LIFT_FAULT 0
 #endif
@@ -108,7 +109,9 @@ static int stop_here(int n) {
     if (LIFT_STOP != n) return 0;
     markf("LIFT_STOP_%ld clean exit (build s%ld)", n, n);
     lift_sampler_stop();
+    lift_trace_tail_flush();
     mark("LIFT_EXIT");
+    lift_trace_tail_flush();
     lift_log_flush();
     return 1;
 }

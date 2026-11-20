@@ -202,52 +202,85 @@ int64_t nro_sh_call(uint64_t op, uint64_t *block) {
 
 
 /* ---------------------------------------------------------------- guest trace (crash breadcrumbs)
- * Every event is written directly to sdmc:/<name>.trace.  This is deliberately independent of the
- * stdio ring: if the guest dies without entering the exception handler, the last complete record is
- * still on the card.  The sequence and tick fields make concurrent guest fibers unambiguous. */
+ * The default path keeps only the newest 4096 records in RAM and snapshots them every two seconds.
+ * TRACE_FULL=1 restores the unbounded fd trace for lab runs; it is intentionally off for console runs. */
+#ifndef LIFT_TRACE_FULL
+#define LIFT_TRACE_FULL 0
+#endif
+#define TRACE_RING_COUNT 4096u
+#define TRACE_RECORD_SIZE 384u
+typedef struct { uint64_t seq; char text[TRACE_RECORD_SIZE]; } TraceRecord;
+static TraceRecord g_trace_ring[TRACE_RING_COUNT];
+#if LIFT_TRACE_FULL
 static int g_trace_fd = -1;
+#endif
 static volatile unsigned g_trace_n;
 static Mutex g_trace_lock;
 static int g_trace_lock_ready;
+static unsigned g_trace_name_n;
+typedef struct { const char *name; unsigned count; } TraceNameCount;
+static TraceNameCount g_trace_names[64];
+
+static int trace_is_noisy(const char *name) {
+    static const char *const names[] = { "sinf", "strlen", "strcpy", "wcslen", "scePthreadMutexLock",
+        "scePthreadMutexUnlock", "scePthreadGetthreadid" };
+    for (unsigned i = 0; i < sizeof(names) / sizeof(names[0]); i++) if (name && strcmp(name, names[i]) == 0) return 1;
+    return 0;
+}
+static void trace_count_name(const char *name) {
+    if (!name) return;
+    for (unsigned i = 0; i < g_trace_name_n; i++) if (strcmp(g_trace_names[i].name, name) == 0) { g_trace_names[i].count++; return; }
+    if (g_trace_name_n < sizeof(g_trace_names) / sizeof(g_trace_names[0])) {
+        g_trace_names[g_trace_name_n].name = name; g_trace_names[g_trace_name_n].count = 1; g_trace_name_n++;
+    }
+}
 void lift_trace_open(void) {
-    g_trace_fd = open("sdmc:/" LIFT_STR(LIFT_NAME) ".trace", O_WRONLY | O_CREAT | O_TRUNC, 0666);
     mutexInit(&g_trace_lock);
     g_trace_lock_ready = 1;
+#if LIFT_TRACE_FULL
+    g_trace_fd = open("sdmc:/" LIFT_STR(LIFT_NAME) ".trace", O_WRONLY | O_CREAT | O_TRUNC, 0666);
+#endif
+}
+static void trace_record(const char *line, size_t len) {
+    if (!line || !len) return;
+    unsigned n = __atomic_fetch_add(&g_trace_n, 1, __ATOMIC_RELAXED);
+    if (len >= TRACE_RECORD_SIZE) len = TRACE_RECORD_SIZE - 1;
+    if (g_trace_lock_ready) mutexLock(&g_trace_lock);
+    g_trace_ring[n % TRACE_RING_COUNT].seq = n;
+    memcpy(g_trace_ring[n % TRACE_RING_COUNT].text, line, len);
+    g_trace_ring[n % TRACE_RING_COUNT].text[len] = 0;
+#if LIFT_TRACE_FULL
+    if (g_trace_fd >= 0) { ssize_t w = write(g_trace_fd, line, len); (void)w; if ((n & 63u) == 63u) fsync(g_trace_fd); }
+#endif
+    if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
 }
 void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
-    if (g_trace_fd < 0) return;
-    unsigned n = __atomic_fetch_add(&g_trace_n, 1, __ATOMIC_RELAXED);
-    uint64_t tick = armGetSystemTick();
-    char buf[240];
-    int l = snprintf(buf, sizeof buf, "T%u tick=%llu %s %s 0x%llx 0x%llx\n", n,
-                     (unsigned long long)tick, kind, name ? name : "-",
-                     (unsigned long long)a, (unsigned long long)b);
-    if (l > 0) {
-        if (g_trace_lock_ready) mutexLock(&g_trace_lock);
-        ssize_t w = write(g_trace_fd, buf, (size_t)l); (void)w;
-        if ((n & 3u) == 3u) fsync(g_trace_fd);
-        if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
-        svcOutputDebugString(buf, (size_t)l);
-    }
+    if (kind && strcmp(kind, "HLE") == 0) trace_count_name(name);
+    if (trace_is_noisy(name)) return;
+    char buf[TRACE_RECORD_SIZE];
+    int l = snprintf(buf, sizeof buf, "tick=%llu %s %s 0x%llx 0x%llx\n", (unsigned long long)armGetSystemTick(),
+                     kind, name ? name : "-", (unsigned long long)a, (unsigned long long)b);
+    if (l > 0) trace_record(buf, (size_t)l);
 }
-
 void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret) {
-    if (g_trace_fd < 0) return;
-    unsigned n = __atomic_fetch_add(&g_trace_n, 1, __ATOMIC_RELAXED);
-    uint64_t tick = armGetSystemTick();
-    char buf[320];
-    int l = snprintf(buf, sizeof buf,
-                     "T%u tick=%llu HLE_RET %s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx ret=0x%llx\n",
-                     n, (unsigned long long)tick, name ? name : "-", (unsigned long long)site,
-                     (unsigned long long)a[5], (unsigned long long)a[4], (unsigned long long)a[3],
-                     (unsigned long long)ret);
-    if (l > 0) {
-        if (g_trace_lock_ready) mutexLock(&g_trace_lock);
-        ssize_t w = write(g_trace_fd, buf, (size_t)l); (void)w;
-        if ((n & 3u) == 3u) fsync(g_trace_fd);
-        if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
-        svcOutputDebugString(buf, (size_t)l);
+    if (trace_is_noisy(name)) return;
+    char buf[TRACE_RECORD_SIZE];
+    int l = snprintf(buf, sizeof buf, "tick=%llu HLE_RET %s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx ret=0x%llx\n",
+                     (unsigned long long)armGetSystemTick(), name ? name : "-", (unsigned long long)site,
+                     (unsigned long long)a[5], (unsigned long long)a[4], (unsigned long long)a[3], (unsigned long long)ret);
+    if (l > 0) trace_record(buf, (size_t)l);
+}
+void lift_trace_tail_flush(void) {
+    int fd = open("sdmc:/" LIFT_STR(LIFT_NAME) ".trace.tail", O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    if (fd < 0) return;
+    if (g_trace_lock_ready) mutexLock(&g_trace_lock);
+    unsigned end = g_trace_n, first = end > TRACE_RING_COUNT ? end - TRACE_RING_COUNT : 0;
+    for (unsigned n = first; n < end; n++) {
+        TraceRecord *r = &g_trace_ring[n % TRACE_RING_COUNT];
+        if (r->seq == n) { ssize_t w = write(fd, r->text, strlen(r->text)); (void)w; }
     }
+    if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
+    fsync(fd); close(fd);
 }
 
 /* ------------------------------------------------------ per-thread block counters */
@@ -275,18 +308,37 @@ static uint64_t g_prev[DIAG_SLOTS];
 static void sampler_main(void *arg) {
     (void)arg;
     unsigned sec = 0, same = 0;
+    unsigned prev_hle = 0;
     while (g_sampler_run) {
         svcSleepThread(1000000000ll);
         sec++;
         uint64_t total = 0;
         for (int i = 0; i < DIAG_SLOTS; i++) total += g_blocks[i];
         static uint64_t last_total;
-        same = (total == last_total) ? same + 1 : 0;
+        same = (total == last_total && lift_hle_calls == prev_hle) ? same + 1 : 0;
         last_total = total;
-        printf("LIFT_SAMPLE sec=%u blocks=%llu hle=%u switches=%u last_shim=%s slot=%d%s\n", sec,
-               (unsigned long long)total, lift_hle_calls, lift_thread_switches,
+        unsigned hle_now = lift_hle_calls;
+        printf("LIFT_SAMPLE sec=%u blocks=%llu hle=%u hle_rate=%u/s switches=%u last_shim=%s slot=%d%s\n", sec,
+               (unsigned long long)total, lift_hle_calls, hle_now - prev_hle, lift_thread_switches,
                lift_last_shim ? lift_last_shim : "-", me1_current_slot(),
                same >= 3 ? " FROZEN_BLOCKS_UNCHANGED" : "");
+        prev_hle = hle_now;
+        if ((sec & 1u) == 0) {
+            unsigned used[10] = {0};
+            printf("LIFT_HLE_TOP");
+            for (unsigned rank = 0; rank < 10; rank++) {
+                unsigned best = 0, bi = 0;
+                for (unsigned i = 0; i < g_trace_name_n; i++) {
+                    int seen = 0; for (unsigned j = 0; j < rank; j++) if (used[j] == i + 1) seen = 1;
+                    if (!seen && g_trace_names[i].count > best) { best = g_trace_names[i].count; bi = i + 1; }
+                }
+                if (!best) break;
+                used[rank] = bi;
+                printf(" %s=%u", g_trace_names[bi - 1].name, best);
+            }
+            printf("\n");
+            lift_trace_tail_flush();
+        }
         for (int i = 0; i < DIAG_SLOTS; i++) {
             if (!g_blocks[i] && !g_prev[i]) continue;
             printf("LIFT_THREAD_SAMPLE slot=%d blocks=%llu delta=%llu last_block=0x%llx\n", i - 1,

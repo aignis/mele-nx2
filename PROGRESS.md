@@ -832,6 +832,11 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - Test de host: `runtime/switch/test/test_fs_guard.c` (8 comprobaciones, PASSED): `aarch64-linux-gnu-gcc -static test_fs_guard.c ../source/lift_fs_guard.c` y `qemu-aarch64-static ./t <dir> <fichero>`.
 - Makefile: el `sed -f host_libc_patch.sed` inserta `extern me1_time_yield` con `2i`, que caía dentro del comentario de cabecera de libc_shims; ahora la copia del NRO quita el BOM y antepone `#include <stdint.h>` antes del parche.
 
+### Trace ring y muestreo de HLE (E2, 20-nov)
+- El trace por defecto usa un anillo de 4096 registros en memoria y vuelca los Ãºltimos eventos a `sdmc:/runtime-lift.trace.tail` cada 2 s y al salir; `TRACE_FULL=1` conserva el trace completo opcional, desactivado por defecto.
+- Se excluyen del anillo `sinf`, `strlen`, `strcpy`, `wcslen`, `scePthreadMutexLock/Unlock` y `scePthreadGetthreadid`, pero se cuentan y se muestran las 10 llamadas mÃ¡s frecuentes en `LIFT_HLE_TOP`.
+- `LIFT_SAMPLE` incluye `hle_rate` y solo marca `FROZEN_BLOCKS_UNCHANGED` si ni bloques ni HLE avanzan durante 3 s.
+
 ### Traza completa y robustez del informe de excepciones (E2, 20-nov)
 - `lift_nro_io.c` ya no limita el `.trace` a 400 eventos; cada HLE y bloque indirecto se escribe con secuencia y `armGetSystemTick()` directamente al fd, con `fsync` cada 4 registros y un `Mutex` para serializar escritores.
 - Cada retorno HLE registra nombre, sitio, `rdi`, `rsi`, `rdx` y valor de retorno (`HLE_RET`); el primer bloque posterior queda marcado `BLK_AFTER_HLE`.
