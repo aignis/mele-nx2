@@ -207,16 +207,23 @@ int64_t nro_sh_call(uint64_t op, uint64_t *block) {
 #ifndef LIFT_TRACE_FULL
 #define LIFT_TRACE_FULL 0
 #endif
+#ifndef LIFT_TRACE_RING
+#define LIFT_TRACE_RING 1
+#endif
 #define TRACE_RING_COUNT 4096u
 #define TRACE_RECORD_SIZE 384u
+#if LIFT_TRACE_RING
 typedef struct { uint64_t seq; char text[TRACE_RECORD_SIZE]; } TraceRecord;
 static TraceRecord g_trace_ring[TRACE_RING_COUNT];
+#endif
 #if LIFT_TRACE_FULL
 static int g_trace_fd = -1;
 #endif
 static volatile unsigned g_trace_n;
+#if LIFT_TRACE_RING
 static Mutex g_trace_lock;
 static int g_trace_lock_ready;
+#endif
 static unsigned g_trace_name_n;
 typedef struct { const char *name; unsigned count; } TraceNameCount;
 static TraceNameCount g_trace_names[64];
@@ -235,13 +242,19 @@ static void trace_count_name(const char *name) {
     }
 }
 void lift_trace_open(void) {
+#if LIFT_TRACE_RING
     mutexInit(&g_trace_lock);
     g_trace_lock_ready = 1;
+#endif
 #if LIFT_TRACE_FULL
     g_trace_fd = open("sdmc:/" LIFT_STR(LIFT_NAME) ".trace", O_WRONLY | O_CREAT | O_TRUNC, 0666);
 #endif
 }
 static void trace_record(const char *line, size_t len) {
+#if !LIFT_TRACE_RING
+    (void)line; (void)len;
+    return;
+#else
     if (!line || !len) return;
     unsigned n = __atomic_fetch_add(&g_trace_n, 1, __ATOMIC_RELAXED);
     if (len >= TRACE_RECORD_SIZE) len = TRACE_RECORD_SIZE - 1;
@@ -253,6 +266,7 @@ static void trace_record(const char *line, size_t len) {
     if (g_trace_fd >= 0) { ssize_t w = write(g_trace_fd, line, len); (void)w; if ((n & 63u) == 63u) fsync(g_trace_fd); }
 #endif
     if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
+#endif
 }
 void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
     if (kind && strcmp(kind, "HLE") == 0) trace_count_name(name);
@@ -271,6 +285,9 @@ void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t
     if (l > 0) trace_record(buf, (size_t)l);
 }
 void lift_trace_tail_flush(void) {
+#if !LIFT_TRACE_RING
+    return;
+#else
     int fd = open("sdmc:/" LIFT_STR(LIFT_NAME) ".trace.tail", O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (fd < 0) return;
     if (g_trace_lock_ready) mutexLock(&g_trace_lock);
@@ -281,6 +298,7 @@ void lift_trace_tail_flush(void) {
     }
     if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
     fsync(fd); close(fd);
+#endif
 }
 
 /* ------------------------------------------------------ per-thread block counters */
@@ -361,7 +379,7 @@ void lift_sampler_stop(void) {
 
 int lift_sampler_start(void) {
     g_sampler_run = 1;
-    if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x10000, 0x2C, -2))) return -1;
+    if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x200000, 0x2C, -2))) return -1;
     return R_SUCCEEDED(threadStart(&g_sampler)) ? 0 : -2;
 }
 

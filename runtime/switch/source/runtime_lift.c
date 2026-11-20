@@ -31,6 +31,11 @@
 #define LIFT_STR2(x) #x
 #define LIFT_STR(x) LIFT_STR2(x)
 #define LIFT_BUILD_HASH "a10901b"
+#if LIFT_TRACE_RING
+#define LIFT_TRACE_MODE "trace_ring"
+#else
+#define LIFT_TRACE_MODE "no_ring"
+#endif
 
 extern void _fn_0x80(void);
 extern int lift_patch_imports(void);
@@ -90,6 +95,7 @@ static void runtime_thread(void *arg) {
     return;
 #endif
     {
+        mark("LIFT_REGS_BEGIN");
         char m[240];
         uint64_t sp_now; __asm__ volatile("mov %0, sp" : "=r"(sp_now));
         snprintf(m, sizeof m, "LIFT_REGS x28(base)=%p x26(guest sp off)=0x%llx x27(FS off)=0x%llx rdi=0x%llx rsi=0x%llx host_sp=0x%llx tpidr_el0=%p fn=%p",
@@ -97,9 +103,13 @@ static void runtime_thread(void *arg) {
                  (unsigned long long)LIFT_ARGS_OFF, (unsigned long long)(LIFT_ARGS_OFF + 0x40), (unsigned long long)sp_now,
                  armGetTls(), (void *)&_fn_0x80);
         mark(m);
+        mark("LIFT_REGS_END");
     }
+    mark("LIFT_TRACE_JUMP_BEGIN");
     lift_trace("JUMP", "_fn_0x80", (uint64_t)(uintptr_t)&_fn_0x80, (uint64_t)(uintptr_t)guest);
+    mark("LIFT_TRACE_JUMP_END");
     mark("LIFT_JUMP_FN80 (call_guest_prologue)");
+    mark("LIFT_CALL_PROLOGUE_BEGIN");
     g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                       LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
     g_entry_done = 1;
@@ -122,7 +132,7 @@ int main(void) {
     lift_log_early("LIFT_MAIN");
     lift_trace_open();
     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* libounce already mounts sdmc:; mount only on failure */
-    mark("LIFT_BUILD " LIFT_BUILD_HASH " trace_ring time_yield");
+    mark("LIFT_BUILD " LIFT_BUILD_HASH " " LIFT_TRACE_MODE " time_yield");
     int nx = lift_log_attach_nxlink();
     mark(nx ? "LIFT_NXLINK_OK (stdio -> PC, TCP 28771)" : "LIFT_NXLINK_FAIL (SD log only)");
     mark("LIFT_NO_CONSOLEINIT");
@@ -202,21 +212,27 @@ int main(void) {
 
 idle:
     mark("LIFT_READY (press + to exit)");
+    mark("LIFT_IDLE_LOOP_BEGIN");
     int reported = 0;
     for (;;) {
         padUpdate(&pad);
         if (padGetButtonsDown(&pad) & HidNpadButton_Plus) break;
         if (g_entry_done && !reported) {
             reported = 1;
+            mark("LIFT_ENTRY_DONE_MARK_BEGIN");
             char m[200];
             snprintf(m, sizeof m, "LIFT_ENTRY_DONE rax=0x%llx hle=%u switches=%u last_shim=%s",
                      (unsigned long long)g_entry_rax, lift_hle_calls, lift_thread_switches,
                      lift_last_shim ? lift_last_shim : "-");
             mark(m);
+            mark("LIFT_ENTRY_DONE_MARK_END");
         }
         svcSleepThread(50000000ll);
     }
     mark("LIFT_EXIT");
+    mark("LIFT_TRACE_TAIL_BEGIN");
+    lift_trace_tail_flush();
+    mark("LIFT_TRACE_TAIL_END");
     lift_log_flush();
     return 0;
 }

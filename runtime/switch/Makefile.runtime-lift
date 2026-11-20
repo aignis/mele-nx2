@@ -15,6 +15,7 @@ STOP ?= 0
 FAULT ?= 0
 # TRACE_FULL=1 keeps the old unbounded trace fd; default is the low-overhead 4096-record tail ring.
 TRACE_FULL ?= 0
+NORING ?= 0
 MIN ?= 0
 TARGET := runtime-lift
 BUILD := build-runtime-lift
@@ -33,6 +34,10 @@ TARGET := runtime-lift-min$(if $(filter-out 1,$(MIN)),$(MIN),)
 BUILD := build-$(TARGET)
 MAIN_O := runtime_lift_min.o
 endif
+ifneq ($(NORING),0)
+TARGET := runtime-lift-noring
+BUILD := build-runtime-lift-noring
+endif
 ifeq ($(MIN),3)
 MAIN_O := runtime_lift_min3.o
 endif
@@ -45,7 +50,7 @@ APP_VERSION := 1.0
 include $(DEVKITPRO)/libounce/switch2_rules
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
 CFLAGS := -g -Wall -Wextra -O2 -ffunction-sections $(ARCH) $(DEFINES)
-CFLAGS += $(INCLUDE) -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=$(STOP) -DLIFT_FAULT=$(FAULT) -DLIFT_NAME=$(TARGET) -DLIFT_TRACE_FULL=$(TRACE_FULL)
+CFLAGS += $(INCLUDE) -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=$(STOP) -DLIFT_FAULT=$(FAULT) -DLIFT_NAME=$(TARGET) -DLIFT_TRACE_FULL=$(TRACE_FULL) -DLIFT_TRACE_RING=$(if $(filter 1,$(NORING)),0,1)
 LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH) -Wl,-Map,$(TARGET).map
 LIBS := -lkaihen -lvulkan -lnx
 LIBDIRS := $(PORTLIBS) $(LIBNX)
@@ -94,7 +99,7 @@ LIBS := -lkaihen -lvulkan -lnx
 LDFLAGS += @$(CORPUS_RSP)
 LD := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-gcc
 CC := $(LD)
-CFLAGS += $(INCLUDE) -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=$(STOP) -DLIFT_FAULT=$(FAULT) -DLIFT_NAME=$(TARGET) -DLIFT_TRACE_FULL=$(TRACE_FULL)
+CFLAGS += $(INCLUDE) -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=$(STOP) -DLIFT_FAULT=$(FAULT) -DLIFT_NAME=$(TARGET) -DLIFT_TRACE_FULL=$(TRACE_FULL) -DLIFT_TRACE_RING=$(if $(filter 1,$(NORING)),0,1)
 include $(DEVKITPRO)/libounce/switch2_rules
 DEPENDS := $(OFILES:.o=.d)
 all: $(OUTPUT).nro
