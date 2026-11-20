@@ -1,0 +1,18 @@
+# Isolated host diagnostic: make -f Makefile.core-probe BUILD=build-e1-core-probe ...
+override CORPUS = $(filter-out $(ROOT)/out/lift-elf/code_146.o $(ROOT)/out/lift-elf/code_366.o $(ROOT)/out/lift-elf/code_407.o,$(wildcard $(ROOT)/out/lift-elf/code_*.o)) $(ROOT)/out/lift-elf/guest_modules_synth.o $(BUILD)/core_code_146.o $(BUILD)/core_code_366.o $(BUILD)/core_code_407.o $(BUILD)/core_probe_asm.o $(BUILD)/core_probe_c.o
+include Makefile
+$(BUILD)/core_code_%.s: $(ROOT)/out/lift-elf/code_%.s $(ROOT)/tools/instrument_core_probe.py | $(BUILD)
+	python3 $(ROOT)/tools/instrument_core_probe.py $< $@
+$(BUILD)/core_code_%.o: $(BUILD)/core_code_%.s
+	$(CC) -march=armv8.5-a -c $< -o $@
+$(BUILD)/core_probe_asm.o: core_probe.S | $(BUILD)
+	$(CC) -c $< -o $@
+$(BUILD)/core_probe_c.o: core_probe.c | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+# Test both values on a generated diagnostic copy; the source FIOS is untouched.
+PROBE_FILE_FLAG ?= 0
+.PHONY: core_probe_force
+core_probe_force:
+$(BUILD)/sw_libc_shims.o: $(BUILD)/sw_libc_shims.c Makefile.core-probe core_probe_force
+	sed 's/is_dir ? 1u : 2u/is_dir ? 1u : $(PROBE_FILE_FLAG)u/' $< > $(BUILD)/sw_libc_probe.c
+	$(CC) $(GENCFLAGS) -c $(BUILD)/sw_libc_probe.c -o $@
