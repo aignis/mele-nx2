@@ -1,6 +1,18 @@
 # Isolated host diagnostic: make -f Makefile.core-probe BUILD=build-e1-core-probe ...
-override CORPUS = $(filter-out $(ARTIFACT_ROOT)/out/lift-elf/code_146.o $(ARTIFACT_ROOT)/out/lift-elf/code_148.o $(ARTIFACT_ROOT)/out/lift-elf/code_366.o $(ARTIFACT_ROOT)/out/lift-elf/code_376.o $(ARTIFACT_ROOT)/out/lift-elf/code_378.o $(ARTIFACT_ROOT)/out/lift-elf/code_394.o $(ARTIFACT_ROOT)/out/lift-elf/code_407.o $(ARTIFACT_ROOT)/out/lift-elf/code_430.o,$(wildcard $(ARTIFACT_ROOT)/out/lift-elf/code_*.o)) $(ARTIFACT_ROOT)/out/lift-elf/guest_modules_synth.o $(BUILD)/core_code_146.o $(BUILD)/core_code_148.o $(BUILD)/core_code_366.o $(BUILD)/core_code_376.o $(BUILD)/core_code_378.o $(BUILD)/core_code_394.o $(BUILD)/core_code_407.o $(BUILD)/core_code_430.o $(BUILD)/core_probe_asm.o $(BUILD)/core_probe_c.o
+SYNC_FLAG_PROBE ?= 0
+ifeq ($(SYNC_FLAG_PROBE),1)
+SYNC_FLAG_FILTER := $(ARTIFACT_ROOT)/out/lift-elf/code_002.o
+SYNC_FLAG_OBJECT := $(BUILD)/sync_code_002.o
+endif
+override CORPUS = $(filter-out $(ARTIFACT_ROOT)/out/lift-elf/code_146.o $(ARTIFACT_ROOT)/out/lift-elf/code_148.o $(ARTIFACT_ROOT)/out/lift-elf/code_366.o $(ARTIFACT_ROOT)/out/lift-elf/code_376.o $(ARTIFACT_ROOT)/out/lift-elf/code_378.o $(ARTIFACT_ROOT)/out/lift-elf/code_394.o $(ARTIFACT_ROOT)/out/lift-elf/code_407.o $(ARTIFACT_ROOT)/out/lift-elf/code_430.o $(if $(SYNC_FLAG_FILTER),$(SYNC_FLAG_FILTER),),$(wildcard $(ARTIFACT_ROOT)/out/lift-elf/code_*.o)) $(ARTIFACT_ROOT)/out/lift-elf/guest_modules_synth.o $(BUILD)/core_code_146.o $(BUILD)/core_code_148.o $(BUILD)/core_code_366.o $(BUILD)/core_code_376.o $(BUILD)/core_code_378.o $(BUILD)/core_code_394.o $(BUILD)/core_code_407.o $(BUILD)/core_code_430.o $(BUILD)/core_probe_asm.o $(BUILD)/core_probe_c.o $(if $(SYNC_FLAG_OBJECT),$(SYNC_FLAG_OBJECT),)
 include Makefile
+
+# Optional handshake entry probes for the guest global at 0x26012b8.  The default
+# core-probe corpus stays byte-for-byte on the ordinary object list.
+ifeq ($(SYNC_FLAG_PROBE),1)
+$(TARGET): $(BUILD)/sync_flag_probe.o $(BUILD)/sync_flag_probe_c.o
+endif
+
 $(BUILD)/core_code_%.s: $(ARTIFACT_ROOT)/out/lift-elf/code_%.s $(ROOT)/tools/instrument_core_probe.py | $(BUILD)
 	python3 $(ROOT)/tools/instrument_core_probe.py $< $@
 $(BUILD)/core_code_%.o: $(BUILD)/core_code_%.s
@@ -8,6 +20,14 @@ $(BUILD)/core_code_%.o: $(BUILD)/core_code_%.s
 $(BUILD)/core_probe_asm.o: core_probe.S | $(BUILD)
 	$(CC) -c $< -o $@
 $(BUILD)/core_probe_c.o: core_probe.c | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+$(BUILD)/sync_code_002.s: $(ARTIFACT_ROOT)/out/lift-elf/code_002.s $(ROOT)/tools/instrument_sync_flag_probe.py | $(BUILD)
+	python3 $(ROOT)/tools/instrument_sync_flag_probe.py $< $@
+$(BUILD)/sync_code_002.o: $(BUILD)/sync_code_002.s
+	$(CC) -march=armv8.5-a -c $< -o $@
+$(BUILD)/sync_flag_probe.o: sync_flag_probe.S | $(BUILD)
+	$(CC) -c $< -o $@
+$(BUILD)/sync_flag_probe_c.o: sync_flag_probe.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 # Test both values on a generated diagnostic copy; the source FIOS is untouched.
 PROBE_FILE_FLAG ?= 0
