@@ -78,6 +78,8 @@ static void thread_start(void) {
 }
 
 void me1_yield(void) {
+    extern void lift_pm4_resume(void) __attribute__((weak));
+    if (lift_pm4_resume) lift_pm4_resume();
     if (!g_started) return;
     int cur = g_current_idx, next = -2;
     if (!has_runnable_other(cur)) {

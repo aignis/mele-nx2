@@ -41,6 +41,7 @@ extern uint64_t hle_dispatch(const char *name, const uint64_t *a);
 extern int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret);
 extern void lift_equeue_trigger_flip(int32_t handle, uint64_t flip_arg);
 extern void me1_yield(void);
+extern void lift_pm4_resume(void) __attribute__((weak));
 
 /* shim_args layout (trampoline.S): a[0..7] = RAX RBX RCX RDX RSI RDI RBP RSP, a[10]/a[11] = R8/R9 */
 #define RDI (a[5])
@@ -122,6 +123,9 @@ static void label_set(int i, uint64_t v) { if (vo.labels) put64(vo.labels + 8u *
 static int port_ok(uint64_t handle) { return vo.open && (int32_t)handle == 1; }
 int lift_videoout_port_ok(int32_t handle) { return port_ok((uint64_t)(uint32_t)handle); }
 uint64_t lift_videoout_vblank_count(void) { return vo_vblank_count(); }
+int lift_videoout_label_pending(uint64_t addr) {
+    return vo.open && vo.prev_index >= 0 && addr == vo.labels + 8u * (unsigned)vo.prev_index && get64(addr) != 0;
+}
 
 static void reset_port(void) {
     uint64_t labels = vo.labels;
@@ -220,6 +224,7 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     if (vo.prev_index != -1) label_set(vo.prev_index, 0);   /* driver.cpp Flip: always, even same index */
     if (index != -1) label_set(index, 1);
     vo.prev_index = index;
+    if (lift_pm4_resume) lift_pm4_resume();
     lift_equeue_trigger_flip(handle, (uint64_t)arg);   /* driver.cpp Flip: flip events of the port */
     (void)eop;
     return VO_OK;
