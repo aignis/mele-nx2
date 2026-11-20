@@ -113,8 +113,8 @@ dispatch_gen.o: $(ROOT)/out/lift-gen/dispatch_gen.c
 # (bounded wide-format scan, me1_switch_to after thread create) shared with runtime/host.
 sw_libc_shims.c: $(ROOT)/runtime/bare/libc_shims.c $(ROOT)/runtime/host/host_libc_patch.sed $(TOPDIR)/Makefile.runtime-lift
 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | sed -e '1s/^\xEF\xBB\xBF//' -e '1i #include <stdint.h>' -e '1i #include <string.h>' | awk '		BEGIN { host = 0 } 		/^static int64_t sh_call\(uint64_t op, uint64_t \*block\)/ { 			print "extern int64_t nro_sh_call(uint64_t op, uint64_t *block);"; 			print "static int64_t sh_call(uint64_t op, uint64_t *block) { return nro_sh_call(op, block); }"; host = 1; next 		} 		host && /^}/ { host = 0; next } 		!host { print }' | sed -f $(ROOT)/runtime/host/host_libc_patch.sed | sed -e '1s/^\xEF\xBB\xBF//' -e '1i #define ME1_HOST_ROOT "sdmc:/me1/ME1/"' > $@
-sw_gnm_driver.c: $(ROOT)/runtime/bare/gnm/gnm_driver.c $(TOPDIR)/Makefile.runtime-lift
-	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' -e 's/^    st_submits++;/    st_submits++; lift_gnm_submit_hook(st_submits);/' -e '1i extern void lift_gnm_submit_hook(unsigned long long);' $< > $@
+sw_gnm_driver.c: $(ROOT)/runtime/bare/gnm/gnm_driver.c $(ROOT)/runtime/host/host_timer_patch.sed $(TOPDIR)/Makefile.runtime-lift
+	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' -e 's/^    st_submits++;/    st_submits++; lift_gnm_submit_hook(st_submits);/' -e '1i extern void lift_gnm_submit_hook(unsigned long long);' $< | sed -f $(ROOT)/runtime/host/host_timer_patch.sed > $@
 sw_gnm_driver.o: sw_gnm_driver.c
 	@$(CC) $(CFLAGS) -w -I$(ROOT)/runtime/bare/gnm -c $< -o $@
 sw_threads_asm.S: $(ROOT)/runtime/bare/threads.S

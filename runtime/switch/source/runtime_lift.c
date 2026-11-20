@@ -30,7 +30,7 @@
 #endif
 #define LIFT_STR2(x) #x
 #define LIFT_STR(x) LIFT_STR2(x)
-#define LIFT_BUILD_HASH "a10901b"
+#define LIFT_BUILD_HASH "8594597"
 #if LIFT_TRACE_RING
 #define LIFT_TRACE_MODE "trace_ring"
 #else
