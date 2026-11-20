@@ -63,6 +63,9 @@ ALLOWED_SYSREGS = {
 }
 SYSREG_NAMES = {0xD51BE040: "cntvct_el0", 0xD51B0020: "ctr_el0",
                 0xD51B00E0: "dczid_el0", 0xD5180000: "midr_el1"}
+# Read-only cache description registers occur in libnx/libounce and the
+# console-tested probe.nro. Their MSR encodings remain forbidden.
+READ_ONLY_SYSREGS = {0xD51B0020: "ctr_el0", 0xD51B00E0: "dczid_el0"}
 
 
 def _check_nro_sysregs(data, image_size, segment):
@@ -80,7 +83,7 @@ def _check_nro_sysregs(data, image_size, segment):
         if word & 0xFFF00000 not in (0xD5300000, 0xD5100000):
             continue
         reg = word & 0xFFDFFFE0
-        if reg not in ALLOWED_SYSREGS:
+        if reg not in ALLOWED_SYSREGS and not (word & 0x00200000 and reg in READ_ONLY_SYSREGS):
             count += 1
             if len(bad) < 12:
                 bad.append("%s %s at 0x%x (0x%08x)" % (

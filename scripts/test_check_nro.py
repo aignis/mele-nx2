@@ -187,9 +187,11 @@ class SyntheticNroTest(unittest.TestCase):
                     word = (base & ~0x200000) | direction | rt
                     self.assertEqual(check_nro._check_nro_sysregs(
                         struct.pack('<I', word), 4, (0, 4)).verdict, 'PASS')
+        for word in (0xd53b00e5, 0xd53b0028):
+            self.assertEqual(check_nro._check_nro_sysregs(struct.pack('<I', word), 4, (0, 4)).verdict, 'PASS')
         for word, name in ((0xd53be040, 'cntvct_el0'), (0xd51be047, 'cntvct_el0'),
-                           (0xd53b00e5, 'dczid_el0'), (0xd5380000, 'midr_el1'),
-                           (0xd53b0028, 'ctr_el0'), (0xd5381000, 'sysreg=')):
+                           (0xd51b00e5, 'dczid_el0'), (0xd5380000, 'midr_el1'),
+                           (0xd51b0028, 'ctr_el0'), (0xd5381000, 'sysreg=')):
             result = check_nro._check_nro_sysregs(struct.pack('<I', word), 4, (0, 4))
             self.assertEqual(result.verdict, 'FAIL')
             self.assertIn(name, result.detail)
