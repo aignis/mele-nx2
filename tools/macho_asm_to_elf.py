@@ -101,6 +101,11 @@ def split_q_access(line: str) -> list[str] | None:
 
 def convert_line(line: str) -> str | None:
     stripped = line.strip()
+    # The Switch EL0 clock is the physical counter (libnx armGetSystemTick).
+    # PS4Recomp emits CNTVCT for guest RDTSC; use the shared ELF corpus clock.
+    if re.match(r"^mrs\s+x\d+,\s*cntvct_el0\b", stripped, re.IGNORECASE):
+        line = re.sub(r"\bcntvct_el0\b", "cntpct_el0", line, flags=re.IGNORECASE)
+        stripped = line.strip()
     for directive in DROP_DIRECTIVES:
         if stripped.startswith(directive):
             return None

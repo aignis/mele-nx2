@@ -63,8 +63,8 @@ $(BUILD)/sw_threads_asm.S: $(BARE)/threads.S | $(BUILD)
 $(BUILD)/sw_threads_asm.o: $(BUILD)/sw_threads_asm.S
 	$(CC) $(CFLAGS) -c $< -o $@
 # gnm driver: guest pointer + semihosting `sh` replaced by the platform's (see lift_hle_platform.c)
-$(BUILD)/sw_gnm_driver.c: $(BARE)/gnm/gnm_driver.c | $(BUILD)
-	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' $< > $@
+$(BUILD)/sw_gnm_driver.c: $(BARE)/gnm/gnm_driver.c host_timer_patch.sed Makefile | $(BUILD)
+	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' $< | sed -f host_timer_patch.sed > $@
 $(BUILD)/sw_gnm_driver.o: $(BUILD)/sw_gnm_driver.c
 	$(CC) $(GENCFLAGS) -I$(BARE)/gnm -c $< -o $@
 $(BUILD)/sw_libc_shims.c: $(BARE)/libc_shims.c Makefile host_libc_patch.sed | $(BUILD)
