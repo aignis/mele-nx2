@@ -1,0 +1,73 @@
+diff --git a/runtime/switch/source/lift_nro_io.c b/runtime/switch/source/lift_nro_io.c
+index c3a3f42..c3c6b97 100644
+--- a/runtime/switch/source/lift_nro_io.c
++++ b/runtime/switch/source/lift_nro_io.c
+@@ -43,6 +43,30 @@ static const devoptab_t *g_orig_out, *g_orig_err;
+ static devoptab_t g_tee_out, g_tee_err;
+ static int g_nxlink_ok;
+ 
++/* Diagnostic (runtime-lift-fios): from the FIOS open of save_data.png on, every stdout chunk and
++ * every trace record (noisy HLE included) also goes to sdmc:/<LIFT_NAME>.armed.txt with
++ * write+fsync, so the last line on the SD is the last thing that ran before the process died. */
++static int g_armed_fd = -1;
++static Mutex g_armed_lock;
++static void armed_write(const char *p, size_t n) {
++    if (g_armed_fd < 0 || !p || !n) return;
++    mutexLock(&g_armed_lock);
++    ssize_t w = write(g_armed_fd, p, n); (void)w;
++    fsync(g_armed_fd);
++    mutexUnlock(&g_armed_lock);
++}
++void lift_log_flush(void);
++static void armed_start(const char *why) {
++    if (g_armed_fd >= 0) return;
++    mutexInit(&g_armed_lock);
++    lift_log_flush();
++    g_armed_fd = open("sdmc:/" LIFT_STR(LIFT_NAME) ".armed.txt", O_WRONLY | O_CREAT | O_TRUNC, 0666);
++    char line[300];
++    int n = snprintf(line, sizeof line, "ARMED tick=%llu at %.200s\n", (unsigned long long)armGetSystemTick(),
++                     why ? why : "-");
++    if (n > 0) armed_write(line, (size_t)(n < (int)sizeof line ? n : (int)sizeof line - 1));
++}
++
+ static void ring_lock(void) { while (__atomic_test_and_set(&g_ring_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000); }
+ static void ring_unlock(void) { __atomic_clear(&g_ring_lock, __ATOMIC_RELEASE); }
+ 
+@@ -73,6 +97,7 @@ static void ring_append(const char *p, size_t n) {
+ 
+ static ssize_t tee_write(struct _reent *r, void *fd, const char *p, size_t n) {
+     ring_append(p, n);
++    armed_write(p, n);
+     const devoptab_t *o = g_orig_out;
+     return (o && o->write_r) ? o->write_r(r, fd, p, n) : (ssize_t)n;
+ }
+@@ -179,6 +204,7 @@ int64_t nro_sh_call(uint64_t op, uint64_t *block) {
+             g_open_logged++;
+             printf("LIFT_FILE open %s -> %lld%s\n", path ? path : "(null)", (long long)fd, is_dir ? " DIR_REJECTED" : "");
+         }
++        if (path && strstr(path, "save_data.png")) armed_start(path);
+         return fd;
+     }
+     case 0x02: { FILE *f = get_fd(block[0]); if (!f) return -1; fclose(f); g_files[block[0]] = NULL; return 0; }
+@@ -268,18 +294,19 @@ static void trace_record(const char *line, size_t len) {
+     if (g_trace_fd >= 0) { ssize_t w = write(g_trace_fd, line, len); (void)w; if ((n & 63u) == 63u) fsync(g_trace_fd); }
+ #endif
+     if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
++    armed_write(line, len);
+ #endif
+ }
+ void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
+     if (kind && strcmp(kind, "HLE") == 0) trace_count_name(name);
+-    if (trace_is_noisy(name)) return;
++    if (g_armed_fd < 0 && trace_is_noisy(name)) return;
+     char buf[TRACE_RECORD_SIZE];
+     int l = snprintf(buf, sizeof buf, "tick=%llu %s %s 0x%llx 0x%llx\n", (unsigned long long)armGetSystemTick(),
+                      kind, name ? name : "-", (unsigned long long)a, (unsigned long long)b);
+     if (l > 0) trace_record(buf, (size_t)l);
+ }
+ void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret) {
+-    if (trace_is_noisy(name)) return;
++    if (g_armed_fd < 0 && trace_is_noisy(name)) return;
+     char buf[TRACE_RECORD_SIZE];
+     int l = snprintf(buf, sizeof buf, "tick=%llu HLE_RET %s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx ret=0x%llx\n",
+                      (unsigned long long)armGetSystemTick(), name ? name : "-", (unsigned long long)site,
