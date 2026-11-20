@@ -1,3 +1,4 @@
+.SECONDARY:
 # SPDX-License-Identifier: MIT
 # Full lifted-corpus link probe, isolated from Makefile.runtime.
 .SUFFIXES:

@@ -1,3 +1,4 @@
+.SECONDARY:
 # AArch64 Linux host bench for the lifted corpus (runs under qemu-aarch64-static).
 ROOT := $(abspath ../..)
 SRC := $(ROOT)/runtime/switch/source

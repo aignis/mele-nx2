@@ -104,14 +104,34 @@ void lift_pm4_resume(void) {
     }
     pumping = 0;
 }
-int lift_pm4_enqueue(uint64_t addr, uint32_t dwords) {
+int lift_pm4_batch_prepare(LiftPm4Batch *batch, uint64_t addr, uint32_t dwords) {
     if (!valid(addr, 4ull * dwords)) return -1;
-    lift_pm4_resume();
     Job *j = calloc(1, sizeof *j);
     if (!j) { printf("[pm4] cannot allocate queued submit\n"); return -1; }
     j->depth = 1; j->frames[0] = (Frame){addr, dwords, 0};
+    if (batch->tail) ((Job *)batch->tail)->next = j; else batch->head = j;
+    batch->tail = j;
+    return 0;
+}
+void lift_pm4_batch_discard(LiftPm4Batch *batch) {
+    Job *j = batch->head;
+    while (j) { Job *next = j->next; free(j); j = next; }
+    batch->head = batch->tail = NULL;
+}
+void lift_pm4_batch_commit_next(LiftPm4Batch *batch) {
+    Job *j = batch->head;
+    if (!j) return;
+    batch->head = j->next;
+    if (!batch->head) batch->tail = NULL;
+    j->next = NULL;
+    lift_pm4_resume();
     if (tail) tail->next = j; else head = j;
     tail = j;
     lift_pm4_resume();
+}
+int lift_pm4_enqueue(uint64_t addr, uint32_t dwords) {
+    LiftPm4Batch batch = {0};
+    if (lift_pm4_batch_prepare(&batch, addr, dwords)) return -1;
+    lift_pm4_batch_commit_next(&batch);
     return 0;
 }

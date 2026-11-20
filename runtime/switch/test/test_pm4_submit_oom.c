@@ -1,4 +1,6 @@
-/* Exercise the generated platform GNM submit path with a forced queue allocation failure. */
+/* Exercise the generated platform GNM submit path with a forced queue allocation failure.
+ * Link the generated sw_gnm_driver.o and lift_pm4_queue.c with -DLIFT_PM4_TEST
+ * and -Wl,--wrap=calloc,--wrap=free; run the AArch64 binary with qemu-aarch64-static. */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -6,8 +8,16 @@
 #include "../source/lift_pm4_queue.h"
 uint8_t *guest;
 static int fail_allocation;
+static unsigned buffer_count = 1;
+static int track_allocations;
+static unsigned staged_allocs, staged_frees;
 void *__real_calloc(size_t, size_t);
-void *__wrap_calloc(size_t n, size_t s) { if (fail_allocation) { fail_allocation=0; return NULL; } return __real_calloc(n,s); }
+void *__wrap_calloc(size_t n, size_t s) {
+ if (fail_allocation && --fail_allocation == 0) return NULL;
+ void *p = __real_calloc(n,s); if (p && track_allocations) staged_allocs++; return p;
+}
+void __real_free(void *);
+void __wrap_free(void *p) { if (p && track_allocations) staged_frees++; __real_free(p); }
 uint64_t lift_pm4_test_now_ns(void) { return 0; }
 void me1_yield(void) { }
 int me1_has_runnable_other(void) { return 1; }
@@ -25,8 +35,8 @@ static void p64(uint64_t off,uint64_t v) { memcpy(guest+off,&v,8); }
 static uint32_t g32(uint64_t off) { uint32_t v; memcpy(&v,guest+off,4); return v; }
 static uint64_t submit(const char *name,int workload) {
  uint64_t a[38]={0},r=0;
- if (workload) { a[4]=1; a[3]=0x1000; a[2]=0x2000; }
- else { a[5]=1; a[4]=0x1000; a[3]=0x2000; }
+ if (workload) { a[4]=buffer_count; a[3]=0x1000; a[2]=0x2000; }
+ else { a[5]=buffer_count; a[4]=0x1000; a[3]=0x2000; }
  if (!me1_gnm_dispatch(name,a,&r)) abort();
  return r;
 }
@@ -44,6 +54,27 @@ int main(void) {
  p64(0x1000,0x3000);p32(0x2000,20);fail_allocation=1;
  CHECK(submit("sceGnmSubmitCommandBuffers",0)==(uint64_t)-1 && g32(0x4004)==0);
  p32(0x5000,0);lift_pm4_resume();CHECK(g32(0x4004)==0xabcdef01);
+ /* Reject the entire three-DCB submit without altering an existing suspended queue. */
+ p32(0x5000,1); p32(0x4004,0); p64(0x1000,0x6000); p32(0x2000,48);
+ CHECK(submit("sceGnmSubmitCommandBuffers",0)==0 && g32(0x4004)==0);
+ buffer_count=3;
+ for (unsigned i=0;i<3;i++) {
+  uint64_t command=0x7000+0x100*i, target=0x8000+4*i;
+  p64(0x1000+8*i,command);p32(0x2000+4*i,20);
+  p32(command,0xc0033700);p32(command+4,0x500);p32(command+8,(uint32_t)target);
+  p32(command+12,0);p32(command+16,0x11110000+i);p32(target,0);
+ }
+ p32(0x5000,0); /* Prior WAIT is ready; failure must not advance it. */
+ track_allocations=1; fail_allocation=3;
+ CHECK(submit("sceGnmSubmitCommandBuffers",0)==(uint64_t)-1 && fail_allocation==0);
+ CHECK(staged_allocs==2 && staged_frees==2); track_allocations=0;
+ CHECK(g32(0x5000)==0 && g32(0x4004)==0);
+ CHECK(g32(0x8000)==0 && g32(0x8004)==0 && g32(0x8008)==0);
+ lift_pm4_resume(); CHECK(g32(0x4004)==0xabcdef01);
+ CHECK(g32(0x8000)==0 && g32(0x8004)==0 && g32(0x8008)==0);
+ CHECK(submit("sceGnmSubmitCommandBuffers",0)==0);
+ CHECK(g32(0x8000)==0x11110000 && g32(0x8004)==0x11110001 && g32(0x8008)==0x11110002);
+ buffer_count=1;p64(0x1000,0x3000);p32(0x2000,20);
  const char *names[]={"sceGnmSubmitCommandBuffers","sceGnmSubmitCommandBuffersForWorkload","sceGnmSubmitAndFlipCommandBuffers","sceGnmSubmitAndFlipCommandBuffersForWorkload"};
  for (unsigned i=0;i<4;i++) {
   p32(0x4000,0); uint64_t flips=me1_gnm_flips; fail_allocation=1;
