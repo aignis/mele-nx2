@@ -950,7 +950,7 @@ static void fios_log(const char *fn, const char *p, int found) {
  * allocates that, calls sceFiosDHOpenSync(NULL, &dh, path, {buf, n}), then loops
  * sceFiosDHReadSync(NULL, dh, &entry) while it returns 0, and DHCloseSync.
  * SceFiosDirEntry (offsets read by the engine): +0 int64 fileSize, +8 u32 statFlags
- * (bit0 directory, bit1 readable file), +12 u16 nameLength, +14 u16 fullPathLength,
+ * (SCE_FIOS_STAT_DIRECTORY=1; regular files have flags=0), +12 u16 nameLength, +14 u16 fullPathLength,
  * +16 u16 offsetToName, +0x18 char fullPath[1024]. */
 extern const char filelist_start[], filelist_end[];
 #define FIOS_ERR(n) (0xffffffff80820000ull | (n))
@@ -1078,7 +1078,7 @@ static uint64_t fios_dir_read(int d, uint64_t ent) {
         for (int i = 0; i < h->klen + n && m < 1023; i++) fp[m++] = l[i];
         fp[m] = 0;
         *(uint64_t *)(void *)(e + 0) = is_dir ? 0 : fl_size(l);
-        *(uint32_t *)(void *)(e + 8) = is_dir ? 1u : 2u;
+        *(uint32_t *)(void *)(e + 8) = is_dir ? 1u : 0u;
         *(uint16_t *)(void *)(e + 12) = (uint16_t)n;
         *(uint16_t *)(void *)(e + 14) = (uint16_t)m;
         *(uint16_t *)(void *)(e + 16) = (uint16_t)name_off;
