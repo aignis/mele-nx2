@@ -46,6 +46,11 @@ extern "C" int lift_early_mark(const char* tag);   // runtime/switch/source/lift
 #endif
 
 #include <gcn_recompiler.h>
+#if !defined(__SWITCH__)
+extern "C" {
+#include "../../runtime/switch/source/lift_render_job.c"
+}
+#endif
 #include <vulkan/vulkan.h>
 
 namespace {
@@ -824,9 +829,59 @@ bool capture_read_guest(void* context, uint64_t address, void* dst, uint64_t siz
     }
 }
 
+// A compiled GCN compute shader plus its resource binding table. The gcn_shader
+// handle is kept alive so the draw-time flatbuf/sharp queries can run during the
+// Vulkan dispatch pass; the caller destroys it afterwards.
+struct ComputeShader {
+    gcn_shader* handle = nullptr;
+    std::vector<uint32_t> spirv;
+    uint64_t code_addr = 0;
+    gcn_shader_info info{};
+    std::vector<gcn_buffer_binding> buffers;
+    std::vector<gcn_image_binding> images;
+    std::vector<gcn_sampler_binding> samplers;
+    bool cached = false;   // handle owned by a ShaderCache: the caller must not destroy it
+};
+
+// ---- shader cache, indexed by guest code address ----------------------------------------
+// A shader is compiled once per (stage, code address, runtime-state fingerprint). The
+// fingerprint covers the GCN runtime info derived from the registers plus the 16 user-data
+// dwords, i.e. everything gcn_compile receives besides the guest bytes at the address; the
+// per-draw resources (flat buffer, sharps) are always rebuilt from the cached handle and the
+// current guest memory. The cache owns the gcn_shader handles.
+uint64_t fnv1a(const void* data, size_t n, uint64_t h = 1469598103934665603ull) {
+    const uint8_t* p = static_cast<const uint8_t*>(data);
+    for (size_t i = 0; i < n; ++i) { h ^= p[i]; h *= 1099511628211ull; }
+    return h;
+}
+struct ShaderKey {
+    uint32_t hw = 0, sw = 0;
+    uint64_t addr = 0, fingerprint = 0;
+    bool operator<(const ShaderKey& o) const {
+        return std::tie(hw, sw, addr, fingerprint) < std::tie(o.hw, o.sw, o.addr, o.fingerprint);
+    }
+};
+struct CachedGraphics {
+    gcn_shader* handle = nullptr;
+    std::vector<uint32_t> spirv;
+};
+struct ShaderCache {
+    std::map<ShaderKey, CachedGraphics> graphics;
+    std::map<ShaderKey, ComputeShader> compute;
+    size_t hits = 0, misses = 0;
+    ShaderCache() = default;
+    ShaderCache(const ShaderCache&) = delete;
+    ShaderCache& operator=(const ShaderCache&) = delete;
+    ~ShaderCache() {
+        for (auto& e : graphics) if (e.second.handle) gcn_shader_destroy(e.second.handle);
+        for (auto& e : compute) if (e.second.handle) gcn_shader_destroy(e.second.handle);
+    }
+};
+
 TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapshot,
                                  gcn_hw_stage hw_stage, gcn_sw_stage sw_stage,
-                                 const std::string& label, const std::string& output_path) {
+                                 const std::string& label, const std::string& output_path,
+                                 ShaderCache* cache = nullptr, bool emit_files = true) {
     gcn_profile profile{};
     gcn_runtime_info runtime{};
     TranslatedShader result;
@@ -840,6 +895,19 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
                              &result.code_addr, result.user_data)) {
         throw std::runtime_error(label + ": cannot derive GCN runtime state");
     }
+    ShaderKey key;
+    key.hw = static_cast<uint32_t>(hw_stage);
+    key.sw = static_cast<uint32_t>(sw_stage);
+    key.addr = result.code_addr;
+    key.fingerprint = fnv1a(result.user_data, sizeof(result.user_data), fnv1a(&runtime, sizeof(runtime)));
+    bool owned = true;   // false when the shader handle belongs to the cache
+    const auto cached = cache ? cache->graphics.find(key) : decltype(cache->graphics.end()){};
+    if (cache && cached != cache->graphics.end()) {
+        shader = cached->second.handle;
+        result.spirv = cached->second.spirv;
+        owned = false;
+        ++cache->hits;
+    } else {
     gcn_compile_desc desc{};
     desc.hw_stage = hw_stage;
     desc.sw_stage = sw_stage;
@@ -860,6 +928,12 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
         throw std::runtime_error(label + ": compiler returned an empty SPIR-V module");
     }
     result.spirv.assign(module, module + words);
+    if (cache) {
+        cache->graphics[key] = CachedGraphics{shader, result.spirv};
+        owned = false;
+        ++cache->misses;
+    }
+    }
     gcn_shader_info shader_info{};
     gcn_shader_get_info(shader, &shader_info);
     if (shader_info.flatbuf_size_dw >= 16 && shader_info.flatbuf_size_dw <= 65536) {
@@ -886,7 +960,7 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
                       << " pitch=" << decoded.pitch
                       << " format=" << static_cast<unsigned>(decoded.data_format)
                       << " type=" << decoded.type << " valid=" << decoded.valid << "\n";
-            if (fetched && label == "PS[1]" && i == 0 && decoded.base_address == 0xb520000) {
+            if (emit_files && fetched && label == "PS[1]" && i == 0 && decoded.base_address == 0xb520000) {
                 const char* dump = "out/gnm/frame20-target/guest_0xb520000_0x7ef000.bin";
                 std::ifstream exists(dump, std::ios::binary);
                 if (exists) {
@@ -938,14 +1012,18 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
                       << static_cast<unsigned>(decoded.clamp_z) << "\n";
         }
     }
-    gcn_shader_destroy(shader);
-    std::ofstream out(out_path(output_path), std::ios::binary);
-    if (!out || !out.write(reinterpret_cast<const char*>(result.spirv.data()),
-                           static_cast<std::streamsize>(result.spirv.size() * sizeof(uint32_t)))) {
-        throw std::runtime_error(label + ": cannot write " + output_path);
+    if (owned) gcn_shader_destroy(shader);
+    if (emit_files) {
+        std::ofstream out(out_path(output_path), std::ios::binary);
+        if (!out || !out.write(reinterpret_cast<const char*>(result.spirv.data()),
+                               static_cast<std::streamsize>(result.spirv.size() * sizeof(uint32_t)))) {
+            throw std::runtime_error(label + ": cannot write " + output_path);
+        }
     }
     std::cout << "  " << label << ": code=0x" << std::hex << result.code_addr << std::dec
-              << " SPIR-V words=" << result.spirv.size() << " -> " << output_path << "\n";
+              << " SPIR-V words=" << result.spirv.size();
+    if (emit_files) std::cout << " -> " << output_path;
+    std::cout << (owned ? "" : " (cached)") << "\n";
     return result;
 }
 
@@ -1048,9 +1126,15 @@ struct DrawPipeline {
     uint32_t opcode = 0;
 };
 
-#if defined(__SWITCH__)
 #include "me1_quad_vert_spv.h"
-#endif
+
+// The host quad vertex shader compiled into the binary (no file needed).
+TranslatedShader embedded_quad_vs(const std::string& label) {
+    TranslatedShader embedded;
+    embedded.spirv.assign(kQuadVertSpv, kQuadVertSpv + sizeof(kQuadVertSpv) / sizeof(kQuadVertSpv[0]));
+    std::cout << "  " << label << ": host SPIR-V words=" << embedded.spirv.size() << " <- embedded" << std::endl;
+    return embedded;
+}
 
 TranslatedShader load_spirv_module(const std::string& path, const std::string& label) {
 #if defined(__SWITCH__)
@@ -1155,21 +1239,9 @@ std::map<uint32_t, VkDescriptorType> shader_binding_types(const std::vector<uint
     return out;
 }
 
-// A compiled GCN compute shader plus its resource binding table. The gcn_shader
-// handle is kept alive so the draw-time flatbuf/sharp queries can run during the
-// Vulkan dispatch pass; the caller destroys it afterwards.
-struct ComputeShader {
-    gcn_shader* handle = nullptr;
-    std::vector<uint32_t> spirv;
-    uint64_t code_addr = 0;
-    gcn_shader_info info{};
-    std::vector<gcn_buffer_binding> buffers;
-    std::vector<gcn_image_binding> images;
-    std::vector<gcn_sampler_binding> samplers;
-};
-
 ComputeShader translate_cs(const Capture& cap, const DispatchSnapshot& snapshot,
-                           const std::string& label) {
+                           const std::string& label, ShaderCache* cache = nullptr,
+                           bool emit_files = true) {
     gcn_profile profile{};
     gcn_runtime_info runtime{};
     ComputeShader result;
@@ -1184,6 +1256,19 @@ ComputeShader translate_cs(const Capture& cap, const DispatchSnapshot& snapshot,
         !gcn_stage_from_regs(snapshot.regs.data(), snapshot.regs.size(), GCN_HW_CS,
                              &code_addr, user_data)) {
         throw std::runtime_error(label + ": cannot derive GCN compute state");
+    }
+    ShaderKey key;
+    key.hw = static_cast<uint32_t>(GCN_HW_CS);
+    key.sw = static_cast<uint32_t>(GCN_SW_COMPUTE);
+    key.addr = code_addr;
+    key.fingerprint = fnv1a(user_data, sizeof(user_data), fnv1a(&runtime, sizeof(runtime)));
+    if (cache) {
+        const auto hit = cache->compute.find(key);
+        if (hit != cache->compute.end()) {
+            ++cache->hits;
+            std::cout << "  " << label << ": code=0x" << std::hex << code_addr << std::dec << " (cached)\n";
+            return hit->second;
+        }
     }
     gcn_compile_desc desc{};
     desc.hw_stage = GCN_HW_CS;
@@ -1206,7 +1291,7 @@ ComputeShader translate_cs(const Capture& cap, const DispatchSnapshot& snapshot,
     }
     result.spirv.assign(module, module + words);
     result.code_addr = code_addr;
-    {
+    if (emit_files) {
         std::ostringstream spv_path;
         spv_path << "out/gnm/frame20-shaders/me1_replay_cs_" << std::hex << code_addr << ".spv";
         std::ofstream spv(out_path(spv_path.str()), std::ios::binary);
@@ -1224,6 +1309,11 @@ ComputeShader translate_cs(const Capture& cap, const DispatchSnapshot& snapshot,
     for (uint32_t i = 0; i < result.info.num_samplers; ++i)
         gcn_shader_get_sampler(shader, i, &result.samplers[i]);
     result.handle = shader;
+    if (cache) {
+        result.cached = true;
+        cache->compute[key] = result;
+        ++cache->misses;
+    }
 
     std::cout << "  " << label << ": code=0x" << std::hex << code_addr << std::dec
               << " SPIR-V words=" << result.spirv.size()
@@ -1937,7 +2027,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          const Capture& capture,
                          bool no_compute,
                          const std::string& output_path, bool show_window,
-                         std::vector<uint8_t>* live_pixels = nullptr) {
+                         std::vector<uint8_t>* live_pixels = nullptr,
+                         std::string* hash_out = nullptr) {
     if (draws.empty()) throw std::runtime_error("no translated draw pipelines");
     constexpr uint32_t width = 1920;
     constexpr uint32_t height = 1080;
@@ -2657,9 +2748,12 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         for (size_t i = 0; i < static_cast<size_t>(width) * height; ++i)
             ppm_bytes.append(reinterpret_cast<const char*>(rgba + i * 4), 3);
         const std::string frame_hash = sha256_hex(ppm_bytes);
-        std::ofstream ppm(out_path(output_path), std::ios::binary);
-        if (!ppm) throw std::runtime_error("cannot open framebuffer output: " + output_path);
-        ppm.write(ppm_bytes.data(), static_cast<std::streamsize>(ppm_bytes.size()));
+        if (hash_out) *hash_out = frame_hash;
+        if (!output_path.empty()) {   // empty path = in-memory job: the hash is the result
+            std::ofstream ppm(out_path(output_path), std::ios::binary);
+            if (!ppm) throw std::runtime_error("cannot open framebuffer output: " + output_path);
+            ppm.write(ppm_bytes.data(), static_cast<std::streamsize>(ppm_bytes.size()));
+        }
 #if defined(__SWITCH__)
         (void)show_window;
         REPLAY_MARK("REPLAY_PRESENT_BEGIN");
@@ -2671,7 +2765,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         if (show_window) show_frame_window(rgba, width, height);
 #endif
         vkUnmapMemory(device, readback.memory);
-        std::cout << "  Vulkan framebuffer " << width << "x" << height << " -> " << output_path << "\n";
+        std::cout << "  Vulkan framebuffer " << width << "x" << height
+                  << (output_path.empty() ? std::string(" (in memory)") : " -> " + output_path) << "\n";
         std::cout << "  frame_hash=" << frame_hash << "\n";
         vkDeviceWaitIdle(device);
     } catch (...) {
@@ -2844,6 +2939,164 @@ void show_live_pm4_window(const char*) { throw std::runtime_error("live mode req
 
 } // namespace
 
+struct ReplayOptions {
+    bool no_compute = false;
+    size_t max_dispatches = std::numeric_limits<size_t>::max();
+    bool show_window = false;
+    bool embedded_host_vs = false;   // job path: no file for the host VS
+    bool emit_files = true;          // false: no SPIR-V dumps, no PPM (job path)
+    std::string output_path;         // empty + emit_files -> out/frame20-*.ppm
+    ShaderCache* cache = nullptr;    // optional shader cache (job path)
+};
+
+// Replays the PM4 of `cap` and returns the SHA-256 of the rendered frame. Throws on failure.
+std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
+    Stats total;
+    ReplayState replay_state;
+    // The capture starts after the normal Liverpool context setup. In
+    // hardware CB_COLOR_CONTROL retains its Normal default even though
+    // this DCB does not rewrite it; zero-initializing it would make the
+    // recompiler discard all PS color exports.
+    replay_state.regs[0xa202] = 0x10;
+    for (size_t i = 0; i < cap.submits.size(); ++i) {
+        const Submit& sub = cap.submits[i];
+        if (sub.dcb == 0 || sub.dcb_bytes == 0) {
+            std::cout << "submit[" << i << "]: empty DCB\n";
+            continue;
+        }
+        const auto words = cap.dwords(sub.dcb, sub.dcb_bytes);
+        std::cout << "submit[" << i << "]: DCB guest=0x" << std::hex << sub.dcb
+                  << " bytes=0x" << sub.dcb_bytes << std::dec
+                  << " dwords=" << words.size() << "\n";
+        process_dcb(words, total, replay_state);
+    }
+    print_summary(cap, total);
+    if (replay_state.draws.empty())
+        throw std::runtime_error("capture contains no recognized draw");
+    std::vector<TranslatedShader> translated_vs;
+    std::vector<TranslatedShader> translated_ps;
+    translated_vs.reserve(replay_state.draws.size());
+    translated_ps.reserve(replay_state.draws.size());
+    TranslatedShader host_vs = opt.embedded_host_vs
+        ? embedded_quad_vs("host VS fallback")
+        : load_spirv_module("out/me1-replay/me1_quad.vert.spv", "host VS fallback");
+    std::vector<DrawPipeline> pipelines;
+    pipelines.reserve(replay_state.draws.size());
+    for (size_t i = 0; i < replay_state.draws.size(); ++i) {
+        const DrawSnapshot& draw = replay_state.draws[i];
+        std::cout << "translated draw[" << i << "] opcode=0x" << std::hex << draw.opcode
+                  << " vertices=" << std::dec << draw.vertex_count << "\n";
+        translated_vs.push_back(translate_stage(
+            cap, draw, GCN_HW_VS, GCN_SW_VERTEX, "VS[" + std::to_string(i) + "]",
+            "out/gnm/frame20-shaders/me1_replay_vs_" + std::to_string(i) + ".spv",
+            opt.cache, opt.emit_files));
+        translated_ps.push_back(translate_stage(
+            cap, draw, GCN_HW_PS, GCN_SW_FRAGMENT, "PS[" + std::to_string(i) + "]",
+            "out/gnm/frame20-shaders/me1_replay_ps_" + std::to_string(i) + ".spv",
+            opt.cache, opt.emit_files));
+        // The captured VS currently compiles to a degenerate position export
+        // because its fetch-shader/vertex-memory state is not in the framecap.
+        // Keep the real translated VS for the preliminary draw; use the
+        // host quad only for the color draw so the captured PS can execute.
+        const TranslatedShader* pipeline_vs = (i == 1) ? &host_vs : &translated_vs.back();
+        pipelines.push_back({&cap, pipeline_vs, &translated_ps.back(), draw.vertex_count,
+                             draw.opcode});
+    }
+    if (replay_state.dispatches.size() > opt.max_dispatches)
+        replay_state.dispatches.resize(opt.max_dispatches);
+    REPLAY_MARK("REPLAY_DRAW_SHADERS_COMPILED");
+    std::vector<ComputeShader> compute_shaders;
+    if (!opt.no_compute) {
+        std::set<uint64_t> seen;
+        for (const DispatchSnapshot& d : replay_state.dispatches) {
+            if (d.code_addr == 0 || !seen.insert(d.code_addr).second) continue;
+            std::ostringstream label;
+            label << "CS[" << std::hex << d.code_addr << "]";
+            compute_shaders.push_back(translate_cs(cap, d, label.str(), opt.cache, opt.emit_files));
+        }
+    }
+    REPLAY_MARK("REPLAY_COMPUTE_SHADERS_COMPILED");
+    std::string output_path = opt.output_path;
+    if (output_path.empty() && opt.emit_files)
+        output_path = opt.no_compute ? "out/frame20-nocompute.ppm" : "out/frame20-compute.ppm";
+    std::string frame_hash;
+    render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, opt.no_compute,
+                        output_path, opt.show_window, nullptr, &frame_hash);
+    for (ComputeShader& cs : compute_shaders)
+        if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
+    return frame_hash;
+}
+
+#if !defined(__SWITCH__)
+// ---- render jobs (graphics plan, step 6): one job per flip, no files -----------------------
+// The runtime side (lift_render_job.c) collects the PM4 streams enqueued since the last flip
+// and calls the sink with pointers into guest memory. This renderer wraps that memory in an
+// in-memory Capture, replays the streams with the shader cache, and returns the frame hash.
+struct JobRenderer {
+    ShaderCache cache;
+    std::string last_hash;
+    std::vector<std::string> hashes;
+    std::string error;
+
+    static void sink(const LiftRenderJob* job, void* user) {
+        JobRenderer& self = *static_cast<JobRenderer*>(user);
+        try {
+            self.last_hash = self.render(*job);
+            self.hashes.push_back(self.last_hash);
+        } catch (const std::exception& e) {
+            self.error = e.what();
+            std::cerr << "render job failed: " << e.what() << std::endl;
+        }
+    }
+
+    std::string render(const LiftRenderJob& job) {
+        std::vector<Submit> submits;
+        for (uint32_t i = 0; i < job.span_count; ++i)
+            submits.push_back({job.spans[i].addr, static_cast<uint64_t>(job.spans[i].dwords) * 4, 0, 0});
+        std::vector<Range> ranges;
+        ranges.push_back({0, job.guest_size, 0});   // the whole guest image is addressable
+        const Capture cap(job.guest, static_cast<size_t>(job.guest_size), submits, ranges);
+        ReplayOptions opt;
+        opt.no_compute = false;
+        opt.embedded_host_vs = true;
+        opt.emit_files = false;
+        opt.cache = &cache;
+        return replay_capture(cap, opt);
+    }
+};
+
+// Host test: feed the existing frame.me1cap through the job interface (guest image in memory,
+// spans noted like the pm4 ring does, flip like VideoOut does) and compare the frame hash.
+int run_job_test(const char* capture_path, const std::string& expected) {
+    const Capture src(capture_path);
+    GuestImage image;
+    image.load(src);
+    JobRenderer renderer;
+    lift_render_set_guest(image.base, image.size);
+    lift_render_set_sink(&JobRenderer::sink, &renderer);
+    int flips = 0;
+    for (int round = 0; round < 2; ++round) {   // the second flip must be served by the shader cache
+        for (const Submit& s : src.submits)
+            if (s.dcb && s.dcb_bytes) lift_render_note_pm4(s.dcb, static_cast<uint32_t>(s.dcb_bytes / 4));
+        lift_render_flip(0, 1 + round);
+        ++flips;
+    }
+    lift_render_set_sink(nullptr, nullptr);
+    bool ok = renderer.error.empty() && renderer.hashes.size() == 2;
+    for (const std::string& h : renderer.hashes) {
+        std::cout << "JOB_TEST frame_hash=" << h << "\n";
+        if (!expected.empty() && h != expected) ok = false;
+    }
+    if (renderer.hashes.size() == 2 && renderer.hashes[0] != renderer.hashes[1]) ok = false;
+    std::cout << "JOB_TEST flips=" << lift_render_flips() << " dropped_spans=" << lift_render_dropped_spans()
+              << " shader_cache hits=" << renderer.cache.hits << " misses=" << renderer.cache.misses << "\n";
+    if (renderer.cache.hits == 0 || renderer.cache.misses == 0) ok = false;   // second flip must hit
+    if (lift_render_flips() != static_cast<uint64_t>(flips)) ok = false;
+    std::cout << (ok ? "JOB_TEST PASS" : "JOB_TEST FAIL") << std::endl;
+    return ok ? 0 : 1;
+}
+#endif
+
 #if defined(__SWITCH__)
 extern "C" int me1_replay_main(int argc, char** argv) {
 #else
@@ -2853,6 +3106,8 @@ int main(int argc, char** argv) {
     bool live = false;
     bool no_compute = false;
     bool from_memory = false;  // host test: feed the capture through the in-memory guest source
+    bool job_test = false;     // host test: feed the capture through the render-job interface
+    std::string expect_hash;
     size_t max_dispatches = std::numeric_limits<size_t>::max();
     const char* capture_path = nullptr;
     for (int i = 1; i < argc; ++i) {
@@ -2865,6 +3120,10 @@ int main(int argc, char** argv) {
             no_compute = true;
         } else if (arg == "--from-memory") {
             from_memory = true;
+        } else if (arg == "--job-test") {
+            job_test = true;
+        } else if (arg == "--expect-hash" && i + 1 < argc) {
+            expect_hash = argv[++i];
         } else if (arg == "--max-dispatch" && i + 1 < argc) {
             max_dispatches = static_cast<size_t>(std::stoull(argv[++i]));
         } else if (capture_path == nullptr) {
@@ -2886,6 +3145,9 @@ int main(int argc, char** argv) {
             show_live_pm4_window(capture_path);
             return 0;
         }
+#if !defined(__SWITCH__)
+        if (job_test) return run_job_test(capture_path, expect_hash);
+#endif
         REPLAY_MARK("REPLAY_CAPTURE_OPEN");
         std::unique_ptr<Capture> cap_owner(new Capture(capture_path));
         GuestImage guest_image;  // keeps the flat buffer alive when --from-memory is used
@@ -2903,74 +3165,11 @@ int main(int argc, char** argv) {
         }
         const Capture& cap = *cap_owner;
         REPLAY_MARK("REPLAY_CAPTURE_PARSED");
-        Stats total;
-        ReplayState replay_state;
-        // The capture starts after the normal Liverpool context setup. In
-        // hardware CB_COLOR_CONTROL retains its Normal default even though
-        // this DCB does not rewrite it; zero-initializing it would make the
-        // recompiler discard all PS color exports.
-        replay_state.regs[0xa202] = 0x10;
-        for (size_t i = 0; i < cap.submits.size(); ++i) {
-            const Submit& sub = cap.submits[i];
-            if (sub.dcb == 0 || sub.dcb_bytes == 0) {
-                std::cout << "submit[" << i << "]: empty DCB\n";
-                continue;
-            }
-            const auto words = cap.dwords(sub.dcb, sub.dcb_bytes);
-            std::cout << "submit[" << i << "]: DCB guest=0x" << std::hex << sub.dcb
-                      << " bytes=0x" << sub.dcb_bytes << std::dec
-                      << " dwords=" << words.size() << "\n";
-            process_dcb(words, total, replay_state);
-        }
-        print_summary(cap, total);
-        if (replay_state.draws.empty())
-            throw std::runtime_error("capture contains no recognized draw");
-        std::vector<TranslatedShader> translated_vs;
-        std::vector<TranslatedShader> translated_ps;
-        translated_vs.reserve(replay_state.draws.size());
-        translated_ps.reserve(replay_state.draws.size());
-        TranslatedShader host_vs = load_spirv_module("out/me1-replay/me1_quad.vert.spv",
-                                                     "host VS fallback");
-        std::vector<DrawPipeline> pipelines;
-        pipelines.reserve(replay_state.draws.size());
-        for (size_t i = 0; i < replay_state.draws.size(); ++i) {
-            const DrawSnapshot& draw = replay_state.draws[i];
-            std::cout << "translated draw[" << i << "] opcode=0x" << std::hex << draw.opcode
-                      << " vertices=" << std::dec << draw.vertex_count << "\n";
-            translated_vs.push_back(translate_stage(
-                cap, draw, GCN_HW_VS, GCN_SW_VERTEX, "VS[" + std::to_string(i) + "]",
-                "out/gnm/frame20-shaders/me1_replay_vs_" + std::to_string(i) + ".spv"));
-            translated_ps.push_back(translate_stage(
-                cap, draw, GCN_HW_PS, GCN_SW_FRAGMENT, "PS[" + std::to_string(i) + "]",
-                "out/gnm/frame20-shaders/me1_replay_ps_" + std::to_string(i) + ".spv"));
-            // The captured VS currently compiles to a degenerate position export
-            // because its fetch-shader/vertex-memory state is not in the framecap.
-            // Keep the real translated VS for the preliminary draw; use the
-            // host quad only for the color draw so the captured PS can execute.
-            const TranslatedShader* pipeline_vs = (i == 1) ? &host_vs : &translated_vs.back();
-            pipelines.push_back({&cap, pipeline_vs, &translated_ps.back(), draw.vertex_count,
-                                 draw.opcode});
-        }
-        if (replay_state.dispatches.size() > max_dispatches)
-            replay_state.dispatches.resize(max_dispatches);
-        REPLAY_MARK("REPLAY_DRAW_SHADERS_COMPILED");
-        std::vector<ComputeShader> compute_shaders;
-        if (!no_compute) {
-            std::set<uint64_t> seen;
-            for (const DispatchSnapshot& d : replay_state.dispatches) {
-                if (d.code_addr == 0 || !seen.insert(d.code_addr).second) continue;
-                std::ostringstream label;
-                label << "CS[" << std::hex << d.code_addr << "]";
-                compute_shaders.push_back(translate_cs(cap, d, label.str()));
-            }
-        }
-        REPLAY_MARK("REPLAY_COMPUTE_SHADERS_COMPILED");
-        const std::string output_path = no_compute ? "out/frame20-nocompute.ppm"
-                                                   : "out/frame20-compute.ppm";
-        render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, no_compute,
-                            output_path, !headless);
-        for (ComputeShader& cs : compute_shaders)
-            if (cs.handle) gcn_shader_destroy(cs.handle);
+        ReplayOptions opt;
+        opt.no_compute = no_compute;
+        opt.max_dispatches = max_dispatches;
+        opt.show_window = !headless;
+        (void)replay_capture(cap, opt);
     } catch (const std::exception& e) {
         std::cerr << "me1_replay: error: " << e.what() << std::endl;
         REPLAY_MARK("REPLAY_ERROR (see log)");

@@ -7,6 +7,7 @@
 #include <string.h>
 #include <time.h>
 #include "lift_pm4_queue.h"
+extern void lift_render_note_pm4(uint64_t addr, uint32_t dwords) __attribute__((weak));   /* lift_render_job.c */
 #ifdef LIFT_PM4_TEST
 extern uint8_t *guest;
 #define PM4_GUEST_SIZE (64u * 1024u * 1024u)
@@ -124,6 +125,7 @@ void lift_pm4_batch_commit_next(LiftPm4Batch *batch) {
     batch->head = j->next;
     if (!batch->head) batch->tail = NULL;
     j->next = NULL;
+    if (lift_render_note_pm4) lift_render_note_pm4(j->frames[0].addr, j->frames[0].count);   /* render job ring */
     lift_pm4_resume();
     if (tail) tail->next = j; else head = j;
     tail = j;

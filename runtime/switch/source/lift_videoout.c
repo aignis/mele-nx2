@@ -42,6 +42,7 @@ extern int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret);
 extern void lift_equeue_trigger_flip(int32_t handle, uint64_t flip_arg);
 extern void me1_yield(void);
 extern void lift_pm4_resume(void) __attribute__((weak));
+extern void lift_render_flip(int32_t buffer_index, int64_t flip_arg) __attribute__((weak));   /* lift_render_job.c */
 
 /* shim_args layout (trampoline.S): a[0..7] = RAX RBX RCX RDX RSI RDI RBP RSP, a[10]/a[11] = R8/R9 */
 #define RDI (a[5])
@@ -225,6 +226,7 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     if (index != -1) label_set(index, 1);
     vo.prev_index = index;
     if (lift_pm4_resume) lift_pm4_resume();
+    if (lift_render_flip) lift_render_flip(index, arg);   /* render job: pm4 streams since the last flip */
     lift_equeue_trigger_flip(handle, (uint64_t)arg);   /* driver.cpp Flip: flip events of the port */
     (void)eop;
     return VO_OK;
@@ -305,10 +307,32 @@ static int gnm_wait_flip_done(const uint64_t *a, uint64_t *ret) {
 
 static int seq(const char *n, const char *s) { return strcmp(n, s) == 0; }
 
+/* sceGnmSubmitAndFlipCommandBuffers(count, dcbs, dcb_sizes, ccbs, ccb_sizes, vo_handle,
+ * buffer_index, flip_mode, flip_arg) and the ForWorkload variant (workload first, so every
+ * argument shifts by one). The first six arguments are registers; the rest are on the guest
+ * stack above the return address (a[7] = RSP). Like shadPS4 the command buffers are submitted
+ * first and the flip (SubmitFlip: event, labels) follows; a failed submit skips the flip. */
+static uint64_t gnm_submit_and_flip(const char *name, const uint64_t *a, int workload) {
+    uint64_t r = 0;
+    if (!me1_gnm_dispatch(name, a, &r)) return VO_E_INVALID_VALUE;
+    if ((int64_t)r != 0) return r;                       /* enqueue failed: no flip */
+    const uint64_t sp = a[7];
+    const uint64_t nstack = workload ? 4 : 3;            /* handle?, index, mode, arg */
+    if (sp == 0 || !gok(sp + 8, 8 * nstack)) return VO_E_INVALID_ADDRESS;
+    const uint32_t handle = workload ? (uint32_t)get64(sp + 8) : (uint32_t)R9;
+    const uint64_t k = workload ? 1 : 0;                 /* index of buffer_index among the stack slots */
+    const int32_t index = (int32_t)get64(sp + 8 + 8 * k);
+    /* flip_mode (slot k+1) is accepted and ignored: every flip completes immediately */
+    const int64_t arg = (int64_t)get64(sp + 8 + 8 * (k + 2));
+    return vo_flip((int32_t)handle, index, arg, 0);
+}
+
 /* Returns 1 if `name` was handled (*ret = RAX). a[] as in hle_dispatch. */
 int lift_videoout_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     if (name[0] != 's' || name[1] != 'c' || name[2] != 'e') return 0;
     if (!strcmp(name, "sceGnmInsertWaitFlipDone")) return gnm_wait_flip_done(a, ret);
+    if (!strcmp(name, "sceGnmSubmitAndFlipCommandBuffers")) { *ret = gnm_submit_and_flip(name, a, 0); return 1; }
+    if (!strcmp(name, "sceGnmSubmitAndFlipCommandBuffersForWorkload")) { *ret = gnm_submit_and_flip(name, a, 1); return 1; }
     if (strncmp(name, "sceVideoOut", 11) != 0) return 0;
     const char *n = name + 11;
     uint64_t r, ignored;
