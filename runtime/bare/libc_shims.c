@@ -10,7 +10,11 @@
 
 #include <stdint.h>
 
+#if defined(ME1_FIOS_TEST)
+#define GUEST_SIZE 4096u
+#else
 #define GUEST_SIZE (3584u * 1024u * 1024u) /* 3.5 GB window (r89: 2 GB in P-D36, 1 GB in P-D35) */
+#endif
 /* Guest layout (P-D35): heap and direct memory must NOT overlap each other, the thread
  * stacks (0x06000000+) or the game's direct mapping. Before this the heap started at
  * 0x03800000 with no upper bound and grew through both. */
@@ -755,20 +759,50 @@ static fios_file fios_files[4];
 static int fios_nfiles;
 static fios_handle fios_handles[64];
 #define FIOS_MAXH 64
+extern void lift_log_flush(void) __attribute__((weak));
+static int fios_open_diag_active;
+static void fios_open_diag(const char *stage, uint64_t v) {
+    if (!fios_open_diag_active) return;
+    me1_puts("[fiosdir] "); me1_puts(stage); me1_log(" =", v);
+    if (lift_log_flush) lift_log_flush();
+}
+/* FIOS is called from guest workers. Protect the shared handle table even when the
+ * platform scheduler preempts between two HLE calls. */
+static volatile int fios_handles_lock;
+static void fios_handles_acquire(void) {
+    while (__sync_lock_test_and_set(&fios_handles_lock, 1)) { }
+}
+static void fios_handles_release(void) { __sync_lock_release(&fios_handles_lock); }
+
+static uint64_t fios_path_error;
+static uint64_t fios_path_length;
 
 static void fios_init_table(void) {
-    if (fios_nfiles) return;
+    fios_handles_acquire();
+    if (fios_nfiles) { fios_handles_release(); return; }
     fios_files[0].name = "OrbisTOC.bin";  /* matched as a path suffix */
     fios_files[0].data = toc_blob_start;
     fios_files[0].size = (uint64_t)(toc_blob_end - toc_blob_start);
     fios_nfiles = 1;
+    fios_handles_release();
 }
 static const char *fios_path(uint64_t off) {
-    if (!off || off >= GUEST_SIZE) return "";
-    return (const char *)(void *)(guest + off);
+    fios_path_error = 0;
+    fios_path_length = 0;
+    if (!off || off >= GUEST_SIZE) { fios_path_error = 0xffffffff80820006ull; fios_open_diag("fios_path error", fios_path_error); return 0; }
+    uint64_t limit = GUEST_SIZE - off;
+    if (limit > 1024) limit = 1024;
+    for (uint64_t i = 0; i < limit; i++) {
+        if (!gok(off + i, 1)) { fios_path_error = 0xffffffff80820006ull; fios_open_diag("fios_path error", fios_path_error); return 0; }
+        if (!guest[off + i]) { fios_path_length = i; fios_open_diag("fios_path length", i); return (const char *)(void *)(guest + off); }
+    }
+    fios_path_error = limit == GUEST_SIZE - off ? 0xffffffff80820006ull : 0xffffffff80820018ull;
+    fios_open_diag("fios_path error", fios_path_error);
+    return 0;
 }
 static int fios_lower(int c) { return (c >= 'A' && c <= 'Z') ? c + 32 : c; }
 static int fios_suffix(const char *p, const char *suf) {
+    if (!p) return 0;
     uint64_t lp = 0, ls = 0;
     while (lp < 1024 && p[lp]) lp++;
     while (suf[ls]) ls++;
@@ -778,9 +812,11 @@ static int fios_suffix(const char *p, const char *suf) {
     return lp == ls || p[lp - ls - 1] == '/' || p[lp - ls - 1] == 0x5c;
 }
 static int fios_find(const char *p) {
+    if (!p) return -1;
     fios_init_table();
     for (int i = 0; i < fios_nfiles; i++)
-        if (fios_suffix(p, fios_files[i].name)) return i;
+        if (fios_suffix(p, fios_files[i].name)) { fios_open_diag("fios_find", (uint64_t)i); return i; }
+    fios_open_diag("fios_find", ~0ull);
     return -1;
 }
 /* size of a file (table or host), or -1 */
@@ -797,15 +833,20 @@ static int64_t fios_size_of(const char *p) {
 }
 static int fios_is_dir(const char *p) { return fl_is_dir(p); }
 static int fios_open_path(const char *p) {
+    if (!p) return -1;
     int f = fios_find(p);
+    fios_open_diag("fios_find result", (uint64_t)(int64_t)f);
     int64_t fd = -1, size;
     if (f >= 0) size = (int64_t)fios_files[f].size;
     else {
         fd = sh_open(p);
+        fios_open_diag("sh_open", (uint64_t)fd);
         if (fd < 0) return -1;
         size = sh_flen(fd);
+        fios_open_diag("sh_flen", (uint64_t)size);
         if (size < 0) { sh_close(fd); return -1; }
     }
+    fios_handles_acquire();
     for (int h = 1; h < FIOS_MAXH; h++)
         if (!fios_handles[h].used) {
             fios_handles[h].used = 1;
@@ -820,8 +861,11 @@ static int fios_open_path(const char *p) {
                 for (; st + k < n; k++) fios_handles[h].tail[k] = p[st + k];
                 fios_handles[h].tail[k] = 0;
             }
+            fios_handles_release();
+            fios_open_diag("handle reserved", (uint64_t)h);
             return h;
         }
+    fios_handles_release();
     if (fd >= 0) sh_close(fd);
     return -2;
 }
@@ -841,9 +885,12 @@ static uint64_t fios_hread(int h, uint64_t pos, uint64_t buf, uint64_t len) {
     return sh_read(fh->shfd, dst, len);
 }
 static void fios_hclose(int h) {
-    if (!fios_handle_ok(h)) return;
-    if (fios_handles[h].shfd >= 0) sh_close(fios_handles[h].shfd);
+    fios_handles_acquire();
+    if (!fios_handle_ok(h)) { fios_handles_release(); return; }
+    int64_t fd = fios_handles[h].shfd;
     fios_handles[h].used = 0;
+    fios_handles_release();
+    if (fd >= 0) sh_close(fd);
 }
 static uint64_t fios_cur_gret;  /* guest return address of the current Fios call */
 static uint64_t fios_cur_rsp;
@@ -918,6 +965,7 @@ extern const char filelist_start[], filelist_end[];
 /* "/app0/BIOGame\\CookedOrbis/" -> "biogame/cookedorbis/" (lowercase, '/' separators,
  * "./" dropped, ".." pops a component); with_slash adds a trailing '/' when non-empty. */
 static int fl_norm(const char *p, char *out, int cap, int with_slash) {
+    if (!p || cap <= 0) return -1;
     int n = 0;
     if (p[0] == '/' && p[1] == 'a' && p[2] == 'p' && p[3] == 'p' && p[4] == '0') p += 5;
     while (*p) {
@@ -1806,7 +1854,24 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
             return 0;
         }
         if (str_eq(name, "sceFiosFHOpenSync")) {
+            fios_open_diag_active = 1;
+            me1_log("[fiosdir] slot=", (uint64_t)me1_current_slot());
+            fios_open_diag("gret", fios_cur_gret);
+            fios_open_diag("rdi", rdi); fios_open_diag("rsi", rsi); fios_open_diag("rdx", rdx);
+            fios_open_diag("rcx", rcx); fios_open_diag("r8", a[10]); fios_open_diag("r9", a[11]);
+            fios_open_diag("path address", rdx);
+            int out_ok = rsi && gok(rsi, 4);
+            if (out_ok) *(uint32_t *)(void *)(guest + rsi) = 0;
+            fios_open_diag("out pointer valid", (uint64_t)out_ok);
+            if (!out_ok) { fios_open_diag("return", FIOS_ERR(0x06)); fios_open_diag_active = 0; return FIOS_ERR(0x06); }
             const char *p = fios_path(rdx);
+            if (p) {
+                fios_open_diag("path bytes", fios_path_length);
+                me1_puts("[fiosdir] path="); me1_puts(p); me1_puts("\n");
+                for (uint64_t i = 0; i < fios_path_length && i < 16; i++) me1_log("[fiosdir] path byte", (uint8_t)p[i]);
+                fios_open_diag("fl_is_dir", (uint64_t)fl_is_dir(p));
+            }
+            if (!p) { fios_open_diag("return", fios_path_error); fios_open_diag_active = 0; return fios_path_error; }
             int h = fios_open_path(p);
             fios_log(name, p, h > 0);
             if (fios_suffix(p, "EntryMenu.xxx")) {
@@ -1816,9 +1881,12 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
             }
             fios_read_traced = 0;
             { extern unsigned me1_trace_budget; if (fios_suffix(p, "GlobalShaderCache-Orbis.bin")) me1_trace_budget = 800; }
-            if (h == -1) return FIOS_ENOENT;
-            if (h < 0) return FIOS_ERR(0x02);           /* CANT_ALLOCATE_FH */
-            if (rsi && gok(rsi, 4)) *(uint32_t *)(void *)(guest + rsi) = (uint32_t)h;
+            if (h == -1) { fios_open_diag("return", FIOS_ENOENT); fios_open_diag_active = 0; return FIOS_ENOENT; }
+            if (h < 0) { fios_open_diag("return", FIOS_ERR(0x02)); fios_open_diag_active = 0; return FIOS_ERR(0x02); }
+            *(uint32_t *)(void *)(guest + rsi) = (uint32_t)h;
+            fios_open_diag("fh written", (uint64_t)h);
+            fios_open_diag("return", 0);
+            fios_open_diag_active = 0;
             return 0;
         }
         if (str_eq(name, "sceFiosFHReadSync") || str_eq(name, "sceFiosFHPreadSync")) {

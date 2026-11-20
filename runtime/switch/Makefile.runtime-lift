@@ -38,6 +38,10 @@ ifneq ($(NORING),0)
 TARGET := runtime-lift-noring
 BUILD := build-runtime-lift-noring
 endif
+ifeq ($(FIOSDIR),1)
+TARGET := runtime-lift-c42-fiosdir
+BUILD := build-runtime-lift-c42-fiosdir
+endif
 ifeq ($(MIN),3)
 MAIN_O := runtime_lift_min3.o
 endif
@@ -55,6 +59,7 @@ LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH)
 LIBS := -lkaihen -lvulkan -lnx
 LIBDIRS := $(PORTLIBS) $(LIBNX)
 ROOT := $(abspath $(TOPDIR)/../..)
+BARE_ROOT ?= $(ROOT)
 LIFT_OBJ_DIR ?= lift-elf
 CORPUS_RSP := $(ROOT)/out/$(TARGET)-objects-$(LIFT_OBJ_DIR).rsp
 ifneq ($(BUILD),$(notdir $(CURDIR)))
@@ -112,7 +117,7 @@ dispatch_gen.o: $(ROOT)/out/lift-gen/dispatch_gen.c
 # --- Switch platform copies of the bare HLE (runtime/bare is not edited) ---
 # libc_shims: `hlt #0xf000` semihosting -> nro_sh_call (stdio on sdmc:/me1/ME1/), plus the host-bench patch
 # (bounded wide-format scan, me1_switch_to after thread create) shared with runtime/host.
-sw_libc_shims.c: $(ROOT)/runtime/bare/libc_shims.c $(ROOT)/runtime/host/host_libc_patch.sed $(TOPDIR)/Makefile.runtime-lift
+sw_libc_shims.c: $(BARE_ROOT)/runtime/bare/libc_shims.c $(ROOT)/runtime/host/host_libc_patch.sed $(TOPDIR)/Makefile.runtime-lift
 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | sed -e '1s/^\xEF\xBB\xBF//' -e '1i #include <stdint.h>' -e '1i #include <string.h>' | awk '		BEGIN { host = 0 } 		/^static int64_t sh_call\(uint64_t op, uint64_t \*block\)/ { 			print "extern int64_t nro_sh_call(uint64_t op, uint64_t *block);"; 			print "static int64_t sh_call(uint64_t op, uint64_t *block) { return nro_sh_call(op, block); }"; host = 1; next 		} 		host && /^}/ { host = 0; next } 		!host { print }' | sed -f $(ROOT)/runtime/host/host_libc_patch.sed | sed -e '1s/^\xEF\xBB\xBF//' -e '1i #define ME1_HOST_ROOT "sdmc:/me1/ME1/"' > $@
 sw_gnm_driver.c: $(ROOT)/runtime/bare/gnm/gnm_driver.c $(ROOT)/runtime/host/host_timer_patch.sed $(TOPDIR)/Makefile.runtime-lift
 	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' -e 's/^    st_submits++;/    st_submits++; lift_gnm_submit_hook(st_submits);/' -e '1i extern void lift_gnm_submit_hook(unsigned long long);' $< | sed -f $(ROOT)/runtime/host/host_timer_patch.sed > $@

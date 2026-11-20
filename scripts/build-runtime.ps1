@@ -1,6 +1,8 @@
 ﻿param(
     [switch]$Force,
     [string]$DataDir = '',
+    [string]$BuildRoot = '',
+    [string]$RuntimeDir = '',
     [switch]$NoPreempt
 )
 
@@ -20,7 +22,7 @@
 
 $ErrorActionPreference = 'Continue'  # native stderr (warnings) must not abort the build
 
-$root = Resolve-Path (Join-Path $PSScriptRoot '..')
+$root = if ($BuildRoot) { (Resolve-Path $BuildRoot).Path } else { (Resolve-Path (Join-Path $PSScriptRoot '..')).Path }
 $clang = 'C:\Program Files\LLVM\bin\clang.exe'
 $py = 'C:\Users\halco\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe'
 $recomp = 'C:\src\PS4Recomp\ps4-recomp.exe'
@@ -29,9 +31,9 @@ $lift = Join-Path $root 'out\lift'
 $objDir = Join-Path $root 'out\lift-elf'
 $pkg = Join-Path $root 'out\codex-guest\verified'
 $imports = Join-Path $root 'out\codex-imports\final'
-$runtime = Join-Path $root 'runtime\bare'
+$runtime = if ($RuntimeDir) { (Resolve-Path $RuntimeDir).Path } else { Join-Path $root 'runtime\bare' }
 $elf = Join-Path $root 'out\me1_arm64.elf'
-$dataDir = if ($DataDir) { (Resolve-Path $DataDir).Path } else { $root.Path }
+$dataDir = if ($DataDir) { (Resolve-Path $DataDir).Path } else { $root }
 
 Write-Host '[1] verificar entradas'
 foreach ($p in @("$pkg\image.bin", "$pkg\manifest.json", "$imports\import_map.c", "$imports\dispatch_functions.c", $recomp)) {
