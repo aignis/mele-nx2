@@ -1138,3 +1138,9 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - `scripts/bench_core_check.sh` recibe repo, raiz de artefactos, build, guest image y log; compila el banco con `Makefile.core-probe` y limita QEMU a 120 s.
 - Un lock por build y el chequeo de `qemu-aarch64-st` impiden QEMU concurrente; `timeout` termina la instancia y stdout produce solo la linea de veredicto.
 - Antes de #68, QEMU reprodujo `CORE_LIST=EMPTY`, assert `UnLinker.cpp(5818)` y 72 consultas a `_fn_0x16b54e0`; tras #68, `origin/master` da `CORE_LIST=OK`, `assert=NONE` y 133 consultas en 120 s.
+
+
+### Replay: fuente de memoria guest en memoria (plan grafico, paso 5) (2026-11-20)
+- `renderer/replay/me1_replay.cpp`: `Capture` tiene un segundo constructor `Capture(guest_base, guest_size, submits, ranges)` donde la direccion guest A es `guest_base[A]` (como `guest + addr` del runtime). `read()` valida contra `ranges` igual que antes y copia de memoria en vez de leer el fichero; el camino de fichero no cambia. Nada de `runtime/bare` ni del NRO.
+- Test de host: `me1_replay --headless --from-memory out/gnm/frame.me1cap` carga los rangos en una imagen plana dispersa (VirtualAlloc, ~3 GB, solo Windows) y repite el replay leyendo de ese buffer.
+- Comprobar: `powershell scripts/build-me1-replay.ps1` y despues `powershell scripts/test-me1-replay-memory.ps1` (imprime ambos hashes y PASS/FAIL). Resultado: fichero y memoria dan `frame_hash=b44e7e0b76cbf4493494ebbc9b7ea5226bfc90217df46c05c0cd7f139f71c86b` (identico al baseline `out/me1-replay/baseline.txt`); la salida completa de ambos modos es identica salvo la linea de marca. Fichero ~2,5 s, memoria ~30 s (carga de 2,8 GB).

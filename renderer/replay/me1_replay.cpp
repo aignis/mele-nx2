@@ -178,6 +178,10 @@ struct Capture {
     // guest ranges are read from the file on demand (the Switch heap cannot spare it twice).
     mutable std::ifstream in;
     size_t file_size = 0;
+    // Alternative guest source: a flat in-memory image where guest address A is mem[A] (the
+    // runtime's `guest + addr`). When set, the file is not used; `ranges` still bounds what is valid.
+    const uint8_t* mem = nullptr;
+    size_t mem_size = 0;
     uint32_t version = 0;
     std::vector<Submit> submits;
     std::vector<Range> ranges;
@@ -203,6 +207,14 @@ struct Capture {
         uint64_t v;
         std::memcpy(&v, b.data() + off, sizeof(v));
         return v;
+    }
+
+    // In-memory guest source: `guest_base[A]` is guest address A. The caller keeps the buffer alive.
+    Capture(const uint8_t* guest_base, size_t guest_size, std::vector<Submit> submit_list,
+            std::vector<Range> range_list)
+        : mem(guest_base), mem_size(guest_size), version(1), submits(std::move(submit_list)),
+          ranges(std::move(range_list)) {
+        if (!mem) throw std::runtime_error("null guest memory");
     }
 
     explicit Capture(const std::string& path) {
@@ -254,6 +266,11 @@ struct Capture {
     std::vector<uint8_t> read(uint64_t guest, uint64_t size) const {
         for (const Range& r : ranges) {
             if (guest >= r.guest && size <= r.size && guest - r.guest <= r.size - size) {
+                if (mem) {
+                    if (guest > mem_size || size > mem_size - guest)
+                        throw std::runtime_error("guest address is outside the memory image");
+                    return std::vector<uint8_t>(mem + guest, mem + guest + size);
+                }
                 const size_t off = r.file_offset + static_cast<size_t>(guest - r.guest);
                 return rd(off, static_cast<size_t>(size));
             }
@@ -272,6 +289,46 @@ struct Capture {
         return out;
     }
 };
+
+#if !defined(__SWITCH__)
+// Host test helper: a sparse flat guest image (address A at base[A]) filled from a file-backed
+// Capture, so the same capture can be replayed through the in-memory guest source.
+struct GuestImage {
+    uint8_t* base = nullptr;
+    size_t size = 0;
+    GuestImage() = default;
+    GuestImage(const GuestImage&) = delete;
+    GuestImage& operator=(const GuestImage&) = delete;
+    ~GuestImage() {
+#if defined(_WIN32)
+        if (base) VirtualFree(base, 0, MEM_RELEASE);
+#endif
+    }
+    void load(const Capture& cap) {
+#if defined(_WIN32)
+        uint64_t end = 0;
+        for (const Range& r : cap.ranges) end = std::max(end, r.guest + r.size);
+        size = static_cast<size_t>(end);
+        base = static_cast<uint8_t*>(VirtualAlloc(nullptr, size, MEM_RESERVE, PAGE_NOACCESS));
+        if (!base) throw std::runtime_error("cannot reserve guest image");
+        for (const Range& r : cap.ranges) {
+            if (r.size == 0) continue;
+            if (!VirtualAlloc(base + r.guest, static_cast<size_t>(r.size), MEM_COMMIT, PAGE_READWRITE))
+                throw std::runtime_error("cannot commit guest range (out of memory)");
+            constexpr uint64_t kChunk = 64ull << 20;
+            for (uint64_t o = 0; o < r.size; o += kChunk) {
+                const uint64_t n = std::min<uint64_t>(kChunk, r.size - o);
+                const auto bytes = cap.read(r.guest + o, static_cast<size_t>(n));
+                std::memcpy(base + r.guest + o, bytes.data(), bytes.size());
+            }
+        }
+#else
+        (void)cap;
+        throw std::runtime_error("--from-memory is implemented for Windows hosts only");
+#endif
+    }
+};
+#endif
 
 // Optional post-submit VRAM source. A ME1FRAME snapshot contains guest ranges,
 // but GPU-written render targets may be exported separately after the submit.
@@ -2795,6 +2852,7 @@ int main(int argc, char** argv) {
     bool headless = false;
     bool live = false;
     bool no_compute = false;
+    bool from_memory = false;  // host test: feed the capture through the in-memory guest source
     size_t max_dispatches = std::numeric_limits<size_t>::max();
     const char* capture_path = nullptr;
     for (int i = 1; i < argc; ++i) {
@@ -2805,6 +2863,8 @@ int main(int argc, char** argv) {
             live = true;
         } else if (arg == "--no-compute") {
             no_compute = true;
+        } else if (arg == "--from-memory") {
+            from_memory = true;
         } else if (arg == "--max-dispatch" && i + 1 < argc) {
             max_dispatches = static_cast<size_t>(std::stoull(argv[++i]));
         } else if (capture_path == nullptr) {
@@ -2827,7 +2887,21 @@ int main(int argc, char** argv) {
             return 0;
         }
         REPLAY_MARK("REPLAY_CAPTURE_OPEN");
-        const Capture cap(capture_path);
+        std::unique_ptr<Capture> cap_owner(new Capture(capture_path));
+        GuestImage guest_image;  // keeps the flat buffer alive when --from-memory is used
+        if (from_memory) {
+#if defined(__SWITCH__)
+            throw std::runtime_error("--from-memory is a host-only test");
+#else
+            const Capture& file_cap = *cap_owner;
+            guest_image.load(file_cap);
+            std::cout << "me1_replay: guest memory image from buffer, size=0x" << std::hex
+                      << guest_image.size << std::dec << "\n";
+            cap_owner.reset(new Capture(guest_image.base, guest_image.size, file_cap.submits,
+                                        file_cap.ranges));
+#endif
+        }
+        const Capture& cap = *cap_owner;
         REPLAY_MARK("REPLAY_CAPTURE_PARSED");
         Stats total;
         ReplayState replay_state;
