@@ -1009,3 +1009,8 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - Decision #51: el Investigador no encontro un retorno negativo registrado en los logs y trazas disponibles. La instrumentacion historica `HOST_161C7E0_ZERO_PATH` solo conto un camino y fue retirada; no prueba el valor retornado por `_fn_0x16b03f0`.
 - El analisis del corpus indica que `_fn_0x16b03f0` retorna un puntero en RAX y sus llamadores prueban NULL y desreferencian el resultado. Las afirmaciones anteriores de este fichero sobre un estado negativo propagado por esa funcion quedan corregidas; atribuirlo a FIOS o a un asset seria especulativo.
 - La tarea activa es la ventana de muerte de `runtime-lift-c42-nolog`: la build `runtime-lift-c42-armlate.nro` ya esta preparada; pendiente su ejecucion en consola y lectura de la traza armada.
+
+### Despliegue y analizador armlate (2026-11-20)
+- Subido por FTP a `/switch/runtime-lift-c42-armlate.nro`; SIZE remoto 119164984 bytes, igual al archivo de `dist/`. La consola debe ejecutar el NRO manualmente el usuario.
+- Preparado `scripts/analyze_armlate.py`: `python scripts/analyze_armlate.py <archivo.armed.txt> [archivo.trace] -n 30`. Muestra la ultima linea, ultimas llamadas y retornos HLE, y valida los intervalos de cualquier ultimo `memcpy` pendiente contra el limite y las reglas de `gok`. El emparejamiento carece de ID de hilo y es orientativo; ausencia de retorno no prueba la causa del corte. `.trace` es opcional porque `armlate` no habilita su anillo.
+- El analizador no se ejecuto, como se solicito. Pendiente la ejecucion manual en consola y recoger sus archivos.
