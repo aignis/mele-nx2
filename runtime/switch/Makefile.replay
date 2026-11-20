@@ -25,7 +25,7 @@ export OUTPUT := $(CURDIR)/$(TARGET)
 export TOPDIR := $(CURDIR)
 export VPATH := $(CURDIR)/source $(ROOT)/renderer/replay
 export DEPSDIR := $(CURDIR)/$(BUILD)
-export OFILES := replay_nro.o lift_nro_io.o crash_report.o lift_fs_guard.o me1_replay.o
+export OFILES := replay_nro.o lift_nro_io.o crash_report.o lift_fs_guard.o overlay.o me1_replay.o
 export CFLAGS := $(CFLAGS)
 export LDFLAGS := $(LDFLAGS)
 export LIBS := $(LIBS)
@@ -49,7 +49,7 @@ OUTPUT := $(TOPDIR)/$(TARGET)
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
 LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(TARGET).map
 VPATH := $(TOPDIR)/source $(ROOT)/renderer/replay
-OFILES := replay_nro.o lift_nro_io.o crash_report.o lift_fs_guard.o me1_replay.o
+OFILES := replay_nro.o lift_nro_io.o crash_report.o lift_fs_guard.o overlay.o me1_replay.o
 INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD) -I$(ROOT)/renderer/replay -I$(ROOT)/third_party/shadps4_shader/include
 LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib -L$(TOPDIR)/build-gcnlib
 LIBS := -lgcn_recompiler -lkaihen -lvulkan -lnx
@@ -60,7 +60,10 @@ CFLAGS += $(INCLUDE) -D__SWITCH__ -DLIFT_NAME=replay
 include $(DEVKITPRO)/libounce/switch2_rules
 DEPENDS := $(OFILES:.o=.d)
 all: $(OUTPUT).nro
-$(OUTPUT).nro: $(OUTPUT).elf $(OUTPUT).nacp
+$(OUTPUT).nro: $(OUTPUT).elf $(OUTPUT).nacp $(ROOT)/scripts/patch_replay_libgcc.py
+	@python3 $(ROOT)/scripts/patch_replay_libgcc.py $(OUTPUT).elf $(CURDIR)/replay-nx2.elf
+	@elf2nro $(CURDIR)/replay-nx2.elf $@ $(NROFLAGS)
+	@echo built ... $(notdir $@)
 $(OUTPUT).elf: $(OFILES)
 me1_replay.o: me1_replay.cpp me1_quad_vert_spv.h
 	@echo me1_replay.cpp

@@ -45,6 +45,7 @@ int main(void) {
     int nx = lift_log_attach_nxlink();
     mark(nx ? "REPLAY_NXLINK_OK (stdio -> PC, TCP 28771)" : "REPLAY_NXLINK_FAIL (SD log only)");
     mark("REPLAY_NO_CONSOLEINIT");
+    mark("OVERLAY TEST: Vulkan bitmap ASCII 0123456789");
     padConfigureInput(8, HidNpadStyleSet_NpadStandard);
     padInitializeAny(&g_pad);
     g_pad_ok = 1;

@@ -61,7 +61,9 @@ void lift_log_flush(void) {
     if (n) { ssize_t w = write(g_sd_fd, tmp, n); (void)w; fsync(g_sd_fd); }
 }
 
+extern void overlay_log_append(const char *, size_t) __attribute__((weak));
 static void ring_append(const char *p, size_t n) {
+    if (overlay_log_append) overlay_log_append(p, n);
     ring_lock();
     if (g_ring_len + n > LOG_RING) {                      /* SD not ready or too slow: drop, but say so */
         g_dropped += n;

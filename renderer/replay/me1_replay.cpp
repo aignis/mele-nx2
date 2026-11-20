@@ -37,6 +37,7 @@
 #if defined(__SWITCH__)
 // Switch 2 (libounce/OunceVK) build: see runtime/switch/Makefile.replay and PROGRESS.md.
 #include <switch.h>
+#include "../../runtime/switch/source/overlay.h"
 #define VK_USE_PLATFORM_VI_NN 1
 extern "C" int lift_early_mark(const char* tag);   // runtime/switch/source/lift_nro_io.c
 #define REPLAY_MARK(s) lift_early_mark(s)
@@ -1683,7 +1684,7 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
     VkSurfaceFormatKHR format = formats[0];
     for (const VkSurfaceFormatKHR& f : formats)
         if (f.format == VK_FORMAT_R8G8B8A8_UNORM && f.colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR) { format = f; break; }
-    const VkImageUsageFlags usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT;
+    const VkImageUsageFlags usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
     if ((caps.supportedUsageFlags & usage) != usage) throw std::runtime_error("swapchain cannot be a transfer target");
     VkExtent2D extent = caps.currentExtent;
     if (extent.width == UINT32_MAX) {
@@ -1720,6 +1721,49 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
     vk_check(vkGetSwapchainImagesKHR(device, swapchain, &n_images, nullptr), "swapchain images");
     std::vector<VkImage> images(n_images);
     vk_check(vkGetSwapchainImagesKHR(device, swapchain, &n_images, images.data()), "swapchain images");
+
+    // Load the blitted frame, then overlay bitmap runs with clear attachments.
+    VkAttachmentDescription overlay_att{};
+    overlay_att.format = format.format;
+    overlay_att.samples = VK_SAMPLE_COUNT_1_BIT;
+    overlay_att.loadOp = VK_ATTACHMENT_LOAD_OP_LOAD;
+    overlay_att.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
+    overlay_att.initialLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+    overlay_att.finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+    VkAttachmentReference overlay_ref{0, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL};
+    VkSubpassDescription overlay_sub{};
+    overlay_sub.pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS;
+    overlay_sub.colorAttachmentCount = 1;
+    overlay_sub.pColorAttachments = &overlay_ref;
+    VkSubpassDependency overlay_dep{};
+    overlay_dep.srcSubpass = VK_SUBPASS_EXTERNAL;
+    overlay_dep.dstSubpass = 0;
+    overlay_dep.srcStageMask = VK_PIPELINE_STAGE_TRANSFER_BIT;
+    overlay_dep.dstStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+    overlay_dep.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+    overlay_dep.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+    VkRenderPassCreateInfo overlay_rp_info{VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO};
+    overlay_rp_info.attachmentCount = 1; overlay_rp_info.pAttachments = &overlay_att;
+    overlay_rp_info.subpassCount = 1; overlay_rp_info.pSubpasses = &overlay_sub;
+    overlay_rp_info.dependencyCount = 1; overlay_rp_info.pDependencies = &overlay_dep;
+    VkRenderPass overlay_rp = VK_NULL_HANDLE;
+    vk_check(vkCreateRenderPass(device, &overlay_rp_info, nullptr, &overlay_rp), "overlay render pass");
+    std::vector<VkImageView> overlay_views(n_images);
+    std::vector<VkFramebuffer> overlay_fbs(n_images);
+    for (uint32_t i = 0; i < n_images; ++i) {
+        VkImageViewCreateInfo vi{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
+        vi.image = images[i]; vi.viewType = VK_IMAGE_VIEW_TYPE_2D; vi.format = format.format;
+        vi.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+        vk_check(vkCreateImageView(device, &vi, nullptr, &overlay_views[i]), "overlay view");
+        VkFramebufferCreateInfo fi{VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO};
+        fi.renderPass = overlay_rp; fi.attachmentCount = 1; fi.pAttachments = &overlay_views[i];
+        fi.width = extent.width; fi.height = extent.height; fi.layers = 1;
+        vk_check(vkCreateFramebuffer(device, &fi, nullptr, &overlay_fbs[i]), "overlay framebuffer");
+    }
+    constexpr size_t max_rects = OVERLAY_LINES * OVERLAY_COLS * 8 * 4;
+    std::vector<overlay_rect> glyph_rects(max_rects);
+    std::vector<VkClearRect> clear_rects;
+    clear_rects.reserve(max_rects);
 
     VkCommandPoolCreateInfo pool_info{VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO};
     pool_info.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
@@ -1775,8 +1819,28 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
         blit.dstOffsets[1] = {static_cast<int32_t>(extent.width), static_cast<int32_t>(extent.height), 1};
         vkCmdBlitImage(cmd, src, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, images[index],
                        VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit, VK_FILTER_LINEAR);
-        barrier(images[index], VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,
-                VK_ACCESS_TRANSFER_WRITE_BIT, 0);
+        struct overlay_snapshot snapshot{};
+        overlay_snapshot(&snapshot);
+        size_t rect_count = overlay_rects(&snapshot, glyph_rects.data(), glyph_rects.size(), extent.width, extent.height);
+        clear_rects.clear();
+        for (size_t i = 0; i < std::min(rect_count, glyph_rects.size()); ++i) {
+            const auto& q = glyph_rects[i];
+            clear_rects.push_back({{{static_cast<int32_t>(q.x), static_cast<int32_t>(q.y)}, {q.w, q.h}}, 0, 1});
+        }
+        VkRenderPassBeginInfo overlay_begin{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};
+        overlay_begin.renderPass = overlay_rp; overlay_begin.framebuffer = overlay_fbs[index];
+        overlay_begin.renderArea = {{0, 0}, extent};
+        vkCmdBeginRenderPass(cmd, &overlay_begin, VK_SUBPASS_CONTENTS_INLINE);
+        VkClearAttachment ink{};
+        ink.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+        ink.colorAttachment = 0;
+        ink.clearValue.color = {{0.0f, 0.0f, 0.0f, 1.0f}};
+        VkClearRect background{{{0, 0}, {std::min(extent.width, uint32_t(OVERLAY_COLS * 8 * OVERLAY_SCALE)),
+                                            std::min(extent.height, uint32_t(OVERLAY_LINES * 8 * OVERLAY_SCALE))}}, 0, 1};
+        vkCmdClearAttachments(cmd, 1, &ink, 1, &background);
+        ink.clearValue.color = {{1.0f, 1.0f, 1.0f, 1.0f}};
+        if (!clear_rects.empty()) vkCmdClearAttachments(cmd, 1, &ink, static_cast<uint32_t>(clear_rects.size()), clear_rects.data());
+        vkCmdEndRenderPass(cmd);
         vk_check(vkEndCommandBuffer(cmd), "present end");
         const VkPipelineStageFlags wait_stage = VK_PIPELINE_STAGE_TRANSFER_BIT;
         VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
@@ -1803,6 +1867,9 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
     vkDestroySemaphore(device, rendered, nullptr);
     vkDestroySemaphore(device, acquired, nullptr);
     vkDestroyCommandPool(device, pool, nullptr);
+    for (auto fb : overlay_fbs) vkDestroyFramebuffer(device, fb, nullptr);
+    for (auto view : overlay_views) vkDestroyImageView(device, view, nullptr);
+    vkDestroyRenderPass(device, overlay_rp, nullptr);
     vkDestroySwapchainKHR(device, swapchain, nullptr);
 }
 #endif
@@ -2539,6 +2606,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
 #if defined(__SWITCH__)
         (void)show_window;
         REPLAY_MARK("REPLAY_PRESENT_BEGIN");
+        static constexpr char overlay_demo[] = "OVERLAY TEST: Vulkan bitmap ASCII 0123456789\n";
+        overlay_log_append(overlay_demo, sizeof(overlay_demo) - 1);
         switch_present_loop(physical, device, queue, queue_family, vi_surface, color.image, width, height);
         REPLAY_MARK("REPLAY_PRESENT_END");
 #else
