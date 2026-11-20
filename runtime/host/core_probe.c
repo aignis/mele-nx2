@@ -7,6 +7,8 @@
 static unsigned long long entries, iter_count, dhread_count, dhread_cooked;
 static int lookup_active;
 extern uint8_t *guest;
+void tarray_write_dump(void);
+void gate_dump(void);
 void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret) {
     extern void host_thread_probe_hle(const char *, uint64_t, const uint64_t *) __attribute__((weak));
     if (host_thread_probe_hle) host_thread_probe_hle(name,site,a);
@@ -70,6 +72,8 @@ void core_probe_resolver(const uint8_t *guest, uint64_t rsi) {
     if (host_thread_probe_dump) host_thread_probe_dump();
     uint64_t obj=read64(guest,0x26b4058), vt=read64(guest,obj), fn=read64(guest,vt+0x10);
     printf("CORE_PROBE_RESOLVER obj=0x%" PRIx64 " vtable=0x%" PRIx64 " slot10=0x%" PRIx64 " rsi=0x%" PRIx64 " entries=%llu iter=%llu dhread=%llu cooked=%llu\n",obj,vt,fn,rsi,entries,iter_count,dhread_count,dhread_cooked);
+    tarray_write_dump();
+    gate_dump();
     fflush(stdout);
 }
 
@@ -104,6 +108,73 @@ void list_probe_query(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rd
         if (ch >= 32 && ch < 127) putchar((char)ch); else printf("\\u%04x", ch);
     }
     printf("\"\n"); fflush(stdout);
+}
+
+static uint32_t read32(const uint8_t *g, uint64_t p) {
+    uint32_t v = 0; if (p < LIMIT && 4 <= LIMIT - p) memcpy(&v, g + p, 4); return v;
+}
+
+/* Per-entry TArray write at 0x161efd1 in _fn_0x161e3f0: destination array base,
+ * data pointer, element index (offset>>4), count and capacity. */
+typedef struct { uint64_t base, data, dest; uint32_t index, count, cap; } TArrayRec;
+static unsigned tw_count;
+static TArrayRec tw_last[5];
+void tarray_write_probe(const uint8_t *g, uint64_t rbp, uint64_t tag, uint64_t data, uint64_t offset) {
+    uint64_t base = read64(g, rbp - 1192);      /* [RBP-0x4a8] holds the TArray pointer */
+    uint64_t data_p = read64(g, base);
+    uint32_t count = read32(g, base + 8);
+    uint32_t cap = read32(g, base + 12);
+    uint32_t index = (uint32_t)(offset >> 4);
+    uint64_t dest = data + offset;
+    (void)tag;
+    if (tw_count < 20)
+        printf("TARRAY_WRITE n=%u base=0x%" PRIx64 " data=0x%" PRIx64 " index=%u count=%u cap=%u dest=0x%" PRIx64 " data_p=0x%" PRIx64 "\n",
+               tw_count, base, data, index, count, cap, dest, data_p);
+    tw_last[tw_count % 5] = (TArrayRec){base, data, dest, index, count, cap};
+    tw_count++;
+}
+void tarray_write_dump(void) {
+    if (!tw_count) return;
+    printf("TARRAY_WRITE_TOTAL total=%u\n", tw_count);
+    unsigned n = tw_count < 5 ? tw_count : 5;
+    for (unsigned k = 0; k < n; k++) {
+        unsigned i = (tw_count - n + k) % 5;
+        printf("TARRAY_WRITE_LAST base=0x%" PRIx64 " data=0x%" PRIx64 " index=%u count=%u cap=%u dest=0x%" PRIx64 "\n",
+               tw_last[i].base, tw_last[i].data, tw_last[i].index, tw_last[i].count, tw_last[i].cap, tw_last[i].dest);
+    }
+    fflush(stdout);
+}
+
+/* Gate at 0x161ef58 in _fn_0x161e3f0: does the entry pass the write gate?
+ * r13 = return of _fn_0x759760, flag = [RBP-0x4b8] & 1, base = TArray arg2. */
+typedef struct { uint32_t r13; uint32_t flag; uint64_t base; } GateRec;
+static unsigned gp_count, gp_r13_zero, gp_flag_set, gp_nonzero_printed;
+static GateRec gp_last[5];
+void gate_probe(const uint8_t *g, uint64_t rbp, uint64_t tag, uint64_t r13, uint64_t rbx) {
+    (void)tag; (void)rbx;
+    uint32_t r13l = (uint32_t)r13 & 0xff;
+    uint32_t flag = (uint32_t)g[rbp - 1208] & 1u;   /* [RBP+0xfffffb48] = R9L */
+    uint64_t base = read64(g, rbp - 1192);          /* [RBP+0xfffffb58] = TArray (arg2) */
+    if (gp_count < 20)
+        printf("GATE_759760 n=%u r13l=0x%x flag=%u base=0x%" PRIx64 "\n", gp_count, r13l, flag, base);
+    else if (r13l && gp_nonzero_printed < 60)
+        printf("GATE_759760 n=%u r13l=0x%x flag=%u base=0x%" PRIx64 " (nonzero)\n", gp_count, r13l, flag, base);
+    if (r13l) gp_nonzero_printed++;
+    if (!r13l) gp_r13_zero++;
+    if (flag) gp_flag_set++;
+    gp_last[gp_count % 5] = (GateRec){r13l, flag, base};
+    gp_count++;
+}
+void gate_dump(void) {
+    if (!gp_count) return;
+    printf("GATE_759760_TOTAL total=%u r13_zero=%u nonzero=%u flag_set=%u\n",
+           gp_count, gp_r13_zero, gp_count - gp_r13_zero, gp_flag_set);
+    unsigned n = gp_count < 5 ? gp_count : 5;
+    for (unsigned k = 0; k < n; k++) {
+        unsigned i = (gp_count - n + k) % 5;
+        printf("GATE_759760_LAST r13l=0x%x flag=%u base=0x%" PRIx64 "\n", gp_last[i].r13, gp_last[i].flag, gp_last[i].base);
+    }
+    fflush(stdout);
 }
 
 /* FIOS scanner virtual call at 0x161ecbd: real destination and fiber. */
