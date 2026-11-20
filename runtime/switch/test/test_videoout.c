@@ -20,7 +20,7 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
     return 0;
 }
 int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret) { (void)name; (void)a; gnm_calls++; *ret = 0; return 1; }
-void me1_equeue_signal_flip(int32_t handle, uint64_t arg) { (void)handle; (void)arg; flip_signals++; }
+void lift_equeue_trigger_flip(int32_t handle, uint64_t arg) { (void)handle; (void)arg; flip_signals++; }
 void me1_yield(void) { yields++; }
 int lift_videoout_dispatch(const char *name, const uint64_t *a, uint64_t *ret);
 
@@ -95,7 +95,7 @@ int main(void) {
     unsigned polls = 0;
     while (g64(((uint64_t)g32(CMD + 12) << 32) | g32(CMD + 8)) != g32(CMD + 16) && polls < 1000) polls++;
     CHECK(polls == 0, "WaitFlipDone(1) condition true after the next flip");
-    CHECK(flip_signals == 1 && gnm_calls == 3, "EOP flip signals the equeue; SubmitFlip forwards to gnm");
+    CHECK(flip_signals == 3 && gnm_calls == 3, "every flip triggers flip events; SubmitFlip forwards to gnm");
     CHECK(call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0) == 0 && g64(STATUS) == 3 &&
           (int32_t)g32(STATUS + 56) == 0, "flip count 3, current 0");
     CHECK(call("sceVideoOutSubmitFlip", h, 5, 1, 0, 0) == 0x8029000Au, "unregistered slot rejected");
@@ -111,7 +111,6 @@ int main(void) {
     clock_gettime(CLOCK_MONOTONIC, &t1);
     double ms = (t1.tv_sec - t0.tv_sec) * 1e3 + (t1.tv_nsec - t0.tv_nsec) / 1e6;
     CHECK(ms < 40.0, "WaitVblank <= ~1 vblank");
-    CHECK(call("sceVideoOutAddVblankEvent", 0xE000, h, 0, 0, 0) == 0, "AddVblankEvent accepted");
 
     CHECK(call("sceVideoOutUnregisterBuffers", h, 0, 0, 0, 0) == 0, "UnregisterBuffers group 0");
     CHECK(call("sceVideoOutSubmitFlip", h, 0, 1, 0, 0) == 0x8029000Au, "flip after unregister rejected");

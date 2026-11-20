@@ -18,11 +18,12 @@
  *   C:/src/shadPS4/src/core/libraries/videoout/video_out.h, buffer.h, videoout_error.h (layouts)
  *   C:/src/shadPS4/src/core/libraries/gnmdriver/gnmdriver.cpp:1185 (sceGnmInsertWaitFlipDone)
  *
- * Still delegated: SetBufferAttribute (gnm_driver), AddFlipEvent / SetFlipRate / the equeues
- * (libc_shims).  RegisterBuffers and SubmitFlip are also forwarded to gnm_driver afterwards so
- * its observation (frame hash, live feed, PM4 ring publication, flip event signal) is kept.
- * Vblank events are accepted and counted but not delivered: libc_shims' equeue only models
- * flip events (ident 0x6). */
+ * Still delegated: SetBufferAttribute (gnm_driver), SetFlipRate (libc_shims).  Flip and vblank
+ * events and the equeues live in lift_equeue.c: every completed flip calls
+ * lift_equeue_trigger_flip(), and vblank events read lift_videoout_vblank_count().
+ * RegisterBuffers and SubmitFlip are also forwarded to gnm_driver afterwards so its observation
+ * (frame hash, live feed, PM4 ring publication) is kept; gnm_driver's own attr read (a[1]) only
+ * feeds its log and VRAM dump size, never our return value. */
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -38,7 +39,7 @@ extern uint8_t *guest;
 
 extern uint64_t hle_dispatch(const char *name, const uint64_t *a);
 extern int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret);
-extern void me1_equeue_signal_flip(int32_t handle, uint64_t flip_arg);
+extern void lift_equeue_trigger_flip(int32_t handle, uint64_t flip_arg);
 extern void me1_yield(void);
 
 /* shim_args layout (trampoline.S): a[0..7] = RAX RBX RCX RDX RSI RDI RBP RSP, a[10]/a[11] = R8/R9 */
@@ -83,7 +84,6 @@ static struct {
     uint64_t flip_count, flip_process_time, flip_tsc, submit_tsc;
     int64_t flip_arg;
     int32_t gc_queue_num, flip_pending_num, current_buffer;
-    uint32_t vblank_events;
 } vo;
 
 static uint64_t vo_now_ns(void) {
@@ -116,6 +116,8 @@ static uint64_t get64(uint64_t p) { uint64_t v; memcpy(&v, guest + p, 8); return
 static void label_set(int i, uint64_t v) { if (vo.labels) put64(vo.labels + 8u * (unsigned)i, v); }
 
 static int port_ok(uint64_t handle) { return vo.open && (int32_t)handle == 1; }
+int lift_videoout_port_ok(int32_t handle) { return port_ok((uint64_t)(uint32_t)handle); }
+uint64_t lift_videoout_vblank_count(void) { return vo_vblank_count(); }
 
 static void reset_port(void) {
     uint64_t labels = vo.labels;
@@ -213,6 +215,7 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     vo.gc_queue_num = 0;
     if (vo.prev_index != -1) label_set(vo.prev_index, 0);   /* driver.cpp Flip: always, even same index */
     vo.prev_index = index;
+    lift_equeue_trigger_flip(handle, (uint64_t)arg);   /* driver.cpp Flip: flip events of the port */
     (void)eop;
     return VO_OK;
 }
@@ -320,13 +323,11 @@ int lift_videoout_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     else if (seq(n, "SubmitEopFlip")) {
         /* (handle, buf_id, mode, flip_arg, void **unk) */
         r = vo_flip((int32_t)RDI, (int32_t)RSI, (int64_t)RCX, 1);
-        if (r == VO_OK) me1_equeue_signal_flip((int32_t)RDI, RCX);
     }
     else if (seq(n, "GetFlipStatus")) r = vo_flip_status(a);
     else if (seq(n, "IsFlipPending")) r = port_ok(RDI) ? (uint64_t)(uint32_t)vo.flip_pending_num : VO_E_INVALID_HANDLE;
     else if (seq(n, "GetVblankStatus")) r = vo_vblank_status(a);
     else if (seq(n, "WaitVblank")) r = vo_wait_vblank(a);
-    else if (seq(n, "AddVblankEvent")) { r = port_ok(RSI) ? VO_OK : VO_E_INVALID_HANDLE; if (!r) vo.vblank_events++; }
     else if (seq(n, "GetResolutionStatus")) r = vo_resolution(a);
     else if (seq(n, "ConfigureOutputMode_")) {
         /* (handle, reserved, const Mode *, options, size_mode, size_options) */

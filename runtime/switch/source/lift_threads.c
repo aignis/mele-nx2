@@ -54,6 +54,9 @@ static int has_runnable_other(int cur) {
     return 0;
 }
 
+/* lift_equeue.c: an infinite wait with no other runnable fiber can never be released. */
+int me1_has_runnable_other(void) { return g_started && has_runnable_other(g_current_idx); }
+
 void me1_threads_init(uint64_t tls_base) {
     g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;
     for (int i = 0; i < THREAD_MAX; i++) g_threads[i].state = TH_FREE;

@@ -114,10 +114,13 @@ void host_shim_hit(const void *shim, uint64_t site) {
     if (lift_hle_limit && calls > lift_hle_limit) {
         printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", calls, name); fflush(stdout); _exit(41);
     }
-    {   /* libSceVideoOut + sceGnmInsertWaitFlipDone (lift_videoout.c), outside runtime/bare */
+    {   /* libSceVideoOut + sceGnmInsertWaitFlipDone (lift_videoout.c) and the kernel equeues /
+         * VideoOut events (lift_equeue.c), outside runtime/bare */
         extern int lift_videoout_dispatch(const char *, const uint64_t *, uint64_t *);
+        extern int lift_equeue_dispatch(const char *, const uint64_t *, uint64_t *);
         uint64_t vo_ret;
-        shim_ret = lift_videoout_dispatch(name, A, &vo_ret) ? vo_ret : hle_dispatch(name, A);
+        if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
+        else shim_ret = hle_dispatch(name, A);
     }
     lift_trace_hle(name, site, A, shim_ret);
     if (strstr(name, "Usleep") || strstr(name, "Sleep") || strstr(name, "str_eq")) {

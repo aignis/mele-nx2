@@ -22,7 +22,7 @@ LDFLAGS := -static -no-pie -Wl,--no-gc-sections
 HOST_COUNTER_SED := 's/cntpct_el0/cntvct_el0/g'
 
 # name -> source; compiled with CFLAGS unless listed in GENSRC (generated, warnings off)
-OBJS := main lift_dispatch lift_videoout lift_dispatch_support lift_placeholders lift_guest_arena lift_hle_platform \
+OBJS := main lift_dispatch lift_videoout lift_equeue lift_dispatch_support lift_placeholders lift_guest_arena lift_hle_platform \
         guest_call dispatch_guest sw_trampoline bink_yield oodle_hle \
         sw_libc_shims sw_libm_shims sw_heapwatch lift_threads sw_threads_asm sw_gnm_driver filelist_blob \
         shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
