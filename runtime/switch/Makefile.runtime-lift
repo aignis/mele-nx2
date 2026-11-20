@@ -55,7 +55,8 @@ LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH)
 LIBS := -lkaihen -lvulkan -lnx
 LIBDIRS := $(PORTLIBS) $(LIBNX)
 ROOT := $(abspath $(TOPDIR)/../..)
-CORPUS_RSP := $(ROOT)/out/runtime-lift-objects.rsp
+LIFT_OBJ_DIR ?= lift-elf
+CORPUS_RSP := $(ROOT)/out/$(TARGET)-objects-$(LIFT_OBJ_DIR).rsp
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 export OUTPUT := $(CURDIR)/$(TARGET)
 export TOPDIR := $(CURDIR)
@@ -76,7 +77,7 @@ shims:
 	@python3 $(ROOT)/tools/gen_dispatch_table.py $(ROOT)/out/lift $(ROOT)/out/lift-gen >/dev/null
 $(CORPUS_RSP): $(ROOT)/out/link-objects.rsp
 	@mkdir -p $(dir $@)
-	@sed -e 's#V:/masseffect/me1-sw2#$(ROOT)#g' -e 's#C:/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060#$(ROOT)#g' $< > $@
+	@sed -e 's#V:/masseffect/me1-sw2#$(ROOT)#g' -e 's#C:/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060#$(ROOT)#g' -e 's#/out/lift-elf/#/out/$(LIFT_OBJ_DIR)/#g' $< > $@
 $(BUILD): $(CORPUS_RSP)
 	@[ -d $@ ] || mkdir -p $@
 	@$(MAKE) --no-print-directory -C $@ -f $(CURDIR)/Makefile.runtime-lift
