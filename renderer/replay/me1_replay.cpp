@@ -34,6 +34,16 @@
 #include <windows.h>
 #endif
 
+#if defined(__SWITCH__)
+// Switch 2 (libounce/OunceVK) build: see runtime/switch/Makefile.replay and PROGRESS.md.
+#include <switch.h>
+#define VK_USE_PLATFORM_VI_NN 1
+extern "C" int lift_early_mark(const char* tag);   // runtime/switch/source/lift_nro_io.c
+#define REPLAY_MARK(s) lift_early_mark(s)
+#else
+#define REPLAY_MARK(s) ((void)0)
+#endif
+
 #include <gcn_recompiler.h>
 #include <vulkan/vulkan.h>
 
@@ -41,6 +51,17 @@ namespace {
 
 constexpr uint32_t kMagic0 = 0x4631454d; // ME1FRAME, little endian
 constexpr uint32_t kMagic1 = 0x454d4152;
+
+// Dump/output file path. PC: unchanged (relative to the repo). Switch: sdmc:/me1/replay-<file name>.
+std::string out_path(const std::string& p) {
+#if defined(__SWITCH__)
+    const size_t i = p.find_last_of('/');
+    return "sdmc:/me1/replay-" + (i == std::string::npos ? p : p.substr(i + 1));
+#else
+    return p;
+#endif
+}
+
 
 // Minimal SHA-256 (FIPS 180-4) so the offline replay can hash its own PPM
 // deterministically without linking an extra library.
@@ -152,11 +173,24 @@ struct Submit {
 };
 
 struct Capture {
-    std::vector<uint8_t> bytes;
+    // The capture (up to ~3 GB) is NOT loaded into memory: only the header/range table is parsed and
+    // guest ranges are read from the file on demand (the Switch heap cannot spare it twice).
+    mutable std::ifstream in;
+    size_t file_size = 0;
     uint32_t version = 0;
     std::vector<Submit> submits;
     std::vector<Range> ranges;
 
+    std::vector<uint8_t> rd(size_t off, size_t n) const {
+        if (off > file_size || n > file_size - off) throw std::runtime_error("truncated capture read");
+        std::vector<uint8_t> out(n);
+        if (n == 0) return out;
+        in.clear();
+        in.seekg(static_cast<std::streamoff>(off));
+        if (!in.read(reinterpret_cast<char*>(out.data()), static_cast<std::streamsize>(n)))
+            throw std::runtime_error("cannot read capture");
+        return out;
+    }
     static uint32_t u32(const std::vector<uint8_t>& b, size_t off) {
         if (off + 4 > b.size()) throw std::runtime_error("truncated u32");
         uint32_t v;
@@ -171,57 +205,56 @@ struct Capture {
     }
 
     explicit Capture(const std::string& path) {
-        std::ifstream in(path, std::ios::binary | std::ios::ate);
+        in.open(path, std::ios::binary | std::ios::ate);
         if (!in) throw std::runtime_error("cannot open capture: " + path);
         const auto n = in.tellg();
         if (n < 0) throw std::runtime_error("cannot stat capture");
-        bytes.resize(static_cast<size_t>(n));
-        in.seekg(0);
-        if (!bytes.empty() && !in.read(reinterpret_cast<char*>(bytes.data()), n))
-            throw std::runtime_error("cannot read capture");
-        if (bytes.size() < 24) throw std::runtime_error("capture header is truncated");
-        if (u32(bytes, 0) != kMagic0 || u32(bytes, 4) != kMagic1)
+        file_size = static_cast<size_t>(n);
+        if (file_size < 24) throw std::runtime_error("capture header is truncated");
+        const std::vector<uint8_t> head = rd(0, 24);
+        if (u32(head, 0) != kMagic0 || u32(head, 4) != kMagic1)
             throw std::runtime_error("not an ME1FRAME capture");
-        version = u32(bytes, 8);
+        version = u32(head, 8);
         if (version != 1) throw std::runtime_error("unsupported ME1FRAME version");
-        const uint32_t nsub = u32(bytes, 12);
-        const uint32_t nrange = u32(bytes, 16);
-        if (u32(bytes, 20) != 0) throw std::runtime_error("nonzero reserved header");
+        const uint32_t nsub = u32(head, 12);
+        const uint32_t nrange = u32(head, 16);
+        if (u32(head, 20) != 0) throw std::runtime_error("nonzero reserved header");
 
         size_t off = 24;
-        if (nsub > (bytes.size() - off) / 32) throw std::runtime_error("bad submit count");
+        if (nsub > (file_size - off) / 32) throw std::runtime_error("bad submit count");
         submits.reserve(nsub);
+        const std::vector<uint8_t> subs = rd(off, static_cast<size_t>(nsub) * 32);
         for (uint32_t i = 0; i < nsub; ++i) {
-            submits.push_back({u64(bytes, off), u64(bytes, off + 8),
-                               u64(bytes, off + 16), u64(bytes, off + 24)});
-            off += 32;
+            submits.push_back({u64(subs, i * 32), u64(subs, i * 32 + 8),
+                               u64(subs, i * 32 + 16), u64(subs, i * 32 + 24)});
         }
+        off += static_cast<size_t>(nsub) * 32;
         ranges.reserve(nrange);
         for (uint32_t i = 0; i < nrange; ++i) {
-            if (off + 16 > bytes.size()) throw std::runtime_error("truncated range table");
-            const uint64_t guest = u64(bytes, off);
-            uint64_t size = u64(bytes, off + 8);
+            if (off + 16 > file_size) throw std::runtime_error("truncated range table");
+            const std::vector<uint8_t> rh = rd(off, 16);
+            const uint64_t guest = u64(rh, 0);
+            uint64_t size = u64(rh, 8);
             off += 16;
-            if (size > bytes.size() - off) {
+            if (size > file_size - off) {
                 // The semihosting write of a >2 GiB range can be cut short; keep the part that
                 // was written (last range only) so the replay still works.
                 if (i + 1 != nrange) throw std::runtime_error("truncated range data");
-                std::cerr << "warning: last capture range truncated: " << (bytes.size() - off)
-                          << " of " << size << " bytes present\n";
-                size = bytes.size() - off;
+                std::cerr << "warning: last capture range truncated: " << (file_size - off)
+                          << " of " << size << " bytes present" << std::endl;
+                size = file_size - off;
             }
             ranges.push_back({guest, size, off});
             off += static_cast<size_t>(size);
         }
-        if (off != bytes.size()) throw std::runtime_error("trailing capture bytes");
+        if (off != file_size) throw std::runtime_error("trailing capture bytes");
     }
 
     std::vector<uint8_t> read(uint64_t guest, uint64_t size) const {
         for (const Range& r : ranges) {
             if (guest >= r.guest && size <= r.size && guest - r.guest <= r.size - size) {
                 const size_t off = r.file_offset + static_cast<size_t>(guest - r.guest);
-                return std::vector<uint8_t>(bytes.begin() + off,
-                                            bytes.begin() + off + static_cast<size_t>(size));
+                return rd(off, static_cast<size_t>(size));
             }
         }
         std::ostringstream msg;
@@ -848,7 +881,7 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
         }
     }
     gcn_shader_destroy(shader);
-    std::ofstream out(output_path, std::ios::binary);
+    std::ofstream out(out_path(output_path), std::ios::binary);
     if (!out || !out.write(reinterpret_cast<const char*>(result.spirv.data()),
                            static_cast<std::streamsize>(result.spirv.size() * sizeof(uint32_t)))) {
         throw std::runtime_error(label + ": cannot write " + output_path);
@@ -957,7 +990,19 @@ struct DrawPipeline {
     uint32_t opcode = 0;
 };
 
+#if defined(__SWITCH__)
+#include "me1_quad_vert_spv.h"
+#endif
+
 TranslatedShader load_spirv_module(const std::string& path, const std::string& label) {
+#if defined(__SWITCH__)
+    if (path.find("me1_quad.vert.spv") != std::string::npos) {
+        TranslatedShader embedded;
+        embedded.spirv.assign(kQuadVertSpv, kQuadVertSpv + sizeof(kQuadVertSpv) / sizeof(kQuadVertSpv[0]));
+        std::cout << "  " << label << ": host SPIR-V words=" << embedded.spirv.size() << " <- embedded" << std::endl;
+        return embedded;
+    }
+#endif
     std::ifstream in(path, std::ios::binary);
     if (!in) throw std::runtime_error(label + ": cannot open " + path);
     in.seekg(0, std::ios::end);
@@ -1106,7 +1151,7 @@ ComputeShader translate_cs(const Capture& cap, const DispatchSnapshot& snapshot,
     {
         std::ostringstream spv_path;
         spv_path << "out/gnm/frame20-shaders/me1_replay_cs_" << std::hex << code_addr << ".spv";
-        std::ofstream spv(spv_path.str(), std::ios::binary);
+        std::ofstream spv(out_path(spv_path.str()), std::ios::binary);
         spv.write(reinterpret_cast<const char*>(result.spirv.data()),
                   static_cast<std::streamsize>(result.spirv.size() * sizeof(uint32_t)));
     }
@@ -1620,6 +1665,148 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
     }
 }
 
+#if defined(__SWITCH__)
+extern "C" int replay_plus_pressed(void);   // runtime/switch/source/replay_nro.c
+
+// Shows `src` (the replay colour image, layout TRANSFER_SRC_OPTIMAL) on the console screen until + is pressed
+// or 30 s elapse. Swapchain / frame loop adapted from runtime/switch/source/present.c (ounce-devkit
+// examples/vulkan-clear); the image is blitted (scaled and converted) into the swapchain image.
+void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue queue, uint32_t queue_family,
+                         VkSurfaceKHR surface, VkImage src, uint32_t src_w, uint32_t src_h) {
+    VkSurfaceCapabilitiesKHR caps{};
+    vk_check(vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physical, surface, &caps), "surface caps");
+    uint32_t fmt_count = 0;
+    vk_check(vkGetPhysicalDeviceSurfaceFormatsKHR(physical, surface, &fmt_count, nullptr), "surface formats");
+    if (fmt_count == 0) throw std::runtime_error("no surface format");
+    std::vector<VkSurfaceFormatKHR> formats(fmt_count);
+    vk_check(vkGetPhysicalDeviceSurfaceFormatsKHR(physical, surface, &fmt_count, formats.data()), "surface formats");
+    VkSurfaceFormatKHR format = formats[0];
+    for (const VkSurfaceFormatKHR& f : formats)
+        if (f.format == VK_FORMAT_R8G8B8A8_UNORM && f.colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR) { format = f; break; }
+    const VkImageUsageFlags usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT;
+    if ((caps.supportedUsageFlags & usage) != usage) throw std::runtime_error("swapchain cannot be a transfer target");
+    VkExtent2D extent = caps.currentExtent;
+    if (extent.width == UINT32_MAX) {
+        uint32_t w = 1280, h = 720;
+        nwindowGetDimensions(nwindowGetDefault(), &w, &h);
+        extent.width = w;
+        extent.height = h;
+    }
+    uint32_t image_count = 3;
+    if (image_count < caps.minImageCount) image_count = caps.minImageCount;
+    if (caps.maxImageCount != 0 && image_count > caps.maxImageCount) image_count = caps.maxImageCount;
+    VkSurfaceTransformFlagBitsKHR transform = caps.currentTransform;
+    if (caps.supportedTransforms & VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR) transform = VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR;
+    VkCompositeAlphaFlagBitsKHR alpha = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
+    if (!(caps.supportedCompositeAlpha & alpha))
+        alpha = static_cast<VkCompositeAlphaFlagBitsKHR>(caps.supportedCompositeAlpha & -caps.supportedCompositeAlpha);
+    VkSwapchainCreateInfoKHR sc{VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR};
+    sc.surface = surface;
+    sc.minImageCount = image_count;
+    sc.imageFormat = format.format;
+    sc.imageColorSpace = format.colorSpace;
+    sc.imageExtent = extent;
+    sc.imageArrayLayers = 1;
+    sc.imageUsage = usage;
+    sc.imageSharingMode = VK_SHARING_MODE_EXCLUSIVE;
+    sc.preTransform = transform;
+    sc.compositeAlpha = alpha;
+    sc.presentMode = VK_PRESENT_MODE_FIFO_KHR;
+    sc.clipped = VK_TRUE;
+    VkSwapchainKHR swapchain = VK_NULL_HANDLE;
+    vk_check(vkCreateSwapchainKHR(device, &sc, nullptr, &swapchain), "vkCreateSwapchainKHR");
+    REPLAY_MARK("REPLAY_SWAPCHAIN_OK");
+    uint32_t n_images = 0;
+    vk_check(vkGetSwapchainImagesKHR(device, swapchain, &n_images, nullptr), "swapchain images");
+    std::vector<VkImage> images(n_images);
+    vk_check(vkGetSwapchainImagesKHR(device, swapchain, &n_images, images.data()), "swapchain images");
+
+    VkCommandPoolCreateInfo pool_info{VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO};
+    pool_info.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
+    pool_info.queueFamilyIndex = queue_family;
+    VkCommandPool pool = VK_NULL_HANDLE;
+    vk_check(vkCreateCommandPool(device, &pool_info, nullptr, &pool), "present pool");
+    VkCommandBufferAllocateInfo cb_info{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+    cb_info.commandPool = pool;
+    cb_info.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+    cb_info.commandBufferCount = 1;
+    VkCommandBuffer cmd = VK_NULL_HANDLE;
+    vk_check(vkAllocateCommandBuffers(device, &cb_info, &cmd), "present cmd");
+    VkSemaphoreCreateInfo sem_info{VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO};
+    VkSemaphore acquired = VK_NULL_HANDLE, rendered = VK_NULL_HANDLE;
+    vk_check(vkCreateSemaphore(device, &sem_info, nullptr, &acquired), "present sem");
+    vk_check(vkCreateSemaphore(device, &sem_info, nullptr, &rendered), "present sem");
+    VkFenceCreateInfo fence_info{VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};
+    fence_info.flags = VK_FENCE_CREATE_SIGNALED_BIT;
+    VkFence fence = VK_NULL_HANDLE;
+    vk_check(vkCreateFence(device, &fence_info, nullptr, &fence), "present fence");
+
+    auto barrier = [&](VkImage image, VkImageLayout from, VkImageLayout to, VkAccessFlags src_a, VkAccessFlags dst_a) {
+        VkImageMemoryBarrier b{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+        b.srcAccessMask = src_a;
+        b.dstAccessMask = dst_a;
+        b.oldLayout = from;
+        b.newLayout = to;
+        b.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+        b.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+        b.image = image;
+        b.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+        vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, nullptr, 0,
+                             nullptr, 1, &b);
+    };
+    const uint32_t max_frames = 30 * 60;
+    uint32_t presented = 0;
+    for (uint32_t frame = 0; frame < max_frames; ++frame) {
+        if (replay_plus_pressed()) break;
+        vk_check(vkWaitForFences(device, 1, &fence, VK_TRUE, 1000000000ull), "present fence wait");
+        vk_check(vkResetFences(device, 1, &fence), "present fence reset");
+        uint32_t index = 0;
+        VkResult r = vkAcquireNextImageKHR(device, swapchain, 1000000000ull, acquired, VK_NULL_HANDLE, &index);
+        if (r != VK_SUCCESS && r != VK_SUBOPTIMAL_KHR) throw std::runtime_error("vkAcquireNextImageKHR failed");
+        VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+        begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+        vk_check(vkResetCommandBuffer(cmd, 0), "present reset");
+        vk_check(vkBeginCommandBuffer(cmd, &begin), "present begin");
+        barrier(images[index], VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, VK_ACCESS_TRANSFER_WRITE_BIT);
+        VkImageBlit blit{};
+        blit.srcSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+        blit.srcOffsets[1] = {static_cast<int32_t>(src_w), static_cast<int32_t>(src_h), 1};
+        blit.dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+        blit.dstOffsets[1] = {static_cast<int32_t>(extent.width), static_cast<int32_t>(extent.height), 1};
+        vkCmdBlitImage(cmd, src, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, images[index],
+                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit, VK_FILTER_LINEAR);
+        barrier(images[index], VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,
+                VK_ACCESS_TRANSFER_WRITE_BIT, 0);
+        vk_check(vkEndCommandBuffer(cmd), "present end");
+        const VkPipelineStageFlags wait_stage = VK_PIPELINE_STAGE_TRANSFER_BIT;
+        VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+        submit.waitSemaphoreCount = 1;
+        submit.pWaitSemaphores = &acquired;
+        submit.pWaitDstStageMask = &wait_stage;
+        submit.commandBufferCount = 1;
+        submit.pCommandBuffers = &cmd;
+        submit.signalSemaphoreCount = 1;
+        submit.pSignalSemaphores = &rendered;
+        vk_check(vkQueueSubmit(queue, 1, &submit, fence), "present submit");
+        VkPresentInfoKHR present{VK_STRUCTURE_TYPE_PRESENT_INFO_KHR};
+        present.waitSemaphoreCount = 1;
+        present.pWaitSemaphores = &rendered;
+        present.swapchainCount = 1;
+        present.pSwapchains = &swapchain;
+        present.pImageIndices = &index;
+        r = vkQueuePresentKHR(queue, &present);
+        if (r != VK_SUCCESS && r != VK_SUBOPTIMAL_KHR) throw std::runtime_error("vkQueuePresentKHR failed");
+        if (++presented == 1) REPLAY_MARK("REPLAY_FIRST_PRESENT_OK");
+    }
+    vkDeviceWaitIdle(device);
+    vkDestroyFence(device, fence, nullptr);
+    vkDestroySemaphore(device, rendered, nullptr);
+    vkDestroySemaphore(device, acquired, nullptr);
+    vkDestroyCommandPool(device, pool, nullptr);
+    vkDestroySwapchainKHR(device, swapchain, nullptr);
+}
+#endif
+
 void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          const std::vector<ComputeShader>& compute,
                          const std::vector<DispatchSnapshot>& dispatches,
@@ -1683,6 +1870,9 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     VkDevice device = VK_NULL_HANDLE;
     VkPhysicalDevice physical = VK_NULL_HANDLE;
     VkQueue queue = VK_NULL_HANDLE;
+#if defined(__SWITCH__)
+    VkSurfaceKHR vi_surface = VK_NULL_HANDLE;
+#endif
     VkCommandPool command_pool = VK_NULL_HANDLE;
     VkRenderPass render_pass = VK_NULL_HANDLE;
     std::vector<VkPipelineLayout> pipeline_layouts;       // one per draw (own bindings)
@@ -1715,7 +1905,21 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         app.apiVersion = VK_API_VERSION_1_3;   // gcn_recompiler emits SPIR-V 1.6
         VkInstanceCreateInfo instance_info{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
         instance_info.pApplicationInfo = &app;
+#if defined(__SWITCH__)
+        const char* instance_exts[] = {VK_KHR_SURFACE_EXTENSION_NAME, VK_NN_VI_SURFACE_EXTENSION_NAME};
+        instance_info.enabledExtensionCount = 2;
+        instance_info.ppEnabledExtensionNames = instance_exts;
+#endif
         vk_check(vkCreateInstance(&instance_info, nullptr, &instance), "vkCreateInstance");
+        REPLAY_MARK("REPLAY_VK_INSTANCE_OK");
+#if defined(__SWITCH__)
+        {
+            VkViSurfaceCreateInfoNN surface_info{VK_STRUCTURE_TYPE_VI_SURFACE_CREATE_INFO_NN};
+            surface_info.window = nwindowGetDefault();
+            vk_check(vkCreateViSurfaceNN(instance, &surface_info, nullptr, &vi_surface), "vkCreateViSurfaceNN");
+            REPLAY_MARK("REPLAY_VK_SURFACE_OK");
+        }
+#endif
 
         uint32_t physical_count = 0;
         vk_check(vkEnumeratePhysicalDevices(instance, &physical_count, nullptr),
@@ -1730,7 +1934,13 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             std::vector<VkQueueFamilyProperties> families(family_count);
             vkGetPhysicalDeviceQueueFamilyProperties(candidate, &family_count, families.data());
             for (uint32_t i = 0; i < family_count; ++i) {
-                if (families[i].queueCount && (families[i].queueFlags & VK_QUEUE_GRAPHICS_BIT)) {
+                VkBool32 can_present = VK_TRUE;
+#if defined(__SWITCH__)
+                can_present = VK_FALSE;
+                vk_check(vkGetPhysicalDeviceSurfaceSupportKHR(candidate, i, vi_surface, &can_present),
+                         "vkGetPhysicalDeviceSurfaceSupportKHR");
+#endif
+                if (families[i].queueCount && (families[i].queueFlags & VK_QUEUE_GRAPHICS_BIT) && can_present) {
                     physical = candidate;
                     queue_family = i;
                     break;
@@ -1811,6 +2021,9 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES};
         enabled_image_robust.robustImageAccess = VK_TRUE;
         if (image_robust) device_extensions.push_back(VK_EXT_IMAGE_ROBUSTNESS_EXTENSION_NAME);
+#if defined(__SWITCH__)
+        device_extensions.push_back(VK_KHR_SWAPCHAIN_EXTENSION_NAME);
+#endif
 
         VkDeviceCreateInfo device_info{VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO};
         device_info.queueCreateInfoCount = 1;
@@ -1825,6 +2038,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         device_info.ppEnabledExtensionNames = device_extensions.empty() ? nullptr : device_extensions.data();
         vk_check(vkCreateDevice(physical, &device_info, nullptr, &device), "vkCreateDevice");
         vkGetDeviceQueue(device, queue_family, 0, &queue);
+        REPLAY_MARK("REPLAY_VK_DEVICE_OK");
         {
             VkPhysicalDeviceProperties props{};
             vkGetPhysicalDeviceProperties(physical, &props);
@@ -2299,8 +2513,10 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
         submit.commandBufferCount = 1;
         submit.pCommandBuffers = &command;
+        REPLAY_MARK("REPLAY_SUBMIT_BEGIN");
         vk_check(vkQueueSubmit(queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit");
         vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle");
+        REPLAY_MARK("REPLAY_SUBMIT_DONE");
         void* pixels = nullptr;
         vk_check(vkMapMemory(device, readback.memory, 0,
                              static_cast<VkDeviceSize>(width) * height * 4, 0, &pixels),
@@ -2317,10 +2533,17 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         for (size_t i = 0; i < static_cast<size_t>(width) * height; ++i)
             ppm_bytes.append(reinterpret_cast<const char*>(rgba + i * 4), 3);
         const std::string frame_hash = sha256_hex(ppm_bytes);
-        std::ofstream ppm(output_path, std::ios::binary);
+        std::ofstream ppm(out_path(output_path), std::ios::binary);
         if (!ppm) throw std::runtime_error("cannot open framebuffer output: " + output_path);
         ppm.write(ppm_bytes.data(), static_cast<std::streamsize>(ppm_bytes.size()));
+#if defined(__SWITCH__)
+        (void)show_window;
+        REPLAY_MARK("REPLAY_PRESENT_BEGIN");
+        switch_present_loop(physical, device, queue, queue_family, vi_surface, color.image, width, height);
+        REPLAY_MARK("REPLAY_PRESENT_END");
+#else
         if (show_window) show_frame_window(rgba, width, height);
+#endif
         vkUnmapMemory(device, readback.memory);
         std::cout << "  Vulkan framebuffer " << width << "x" << height << " -> " << output_path << "\n";
         std::cout << "  frame_hash=" << frame_hash << "\n";
@@ -2359,6 +2582,9 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         }
         if (command_pool) vkDestroyCommandPool(device, command_pool, nullptr);
         if (device) vkDestroyDevice(device, nullptr);
+#if defined(__SWITCH__)
+        if (vi_surface) vkDestroySurfaceKHR(instance, vi_surface, nullptr);
+#endif
         if (instance) vkDestroyInstance(instance, nullptr);
         throw;
     }
@@ -2394,6 +2620,9 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     }
     if (command_pool) vkDestroyCommandPool(device, command_pool, nullptr);
     if (device) vkDestroyDevice(device, nullptr);
+#if defined(__SWITCH__)
+    if (vi_surface) vkDestroySurfaceKHR(instance, vi_surface, nullptr);
+#endif
     if (instance) vkDestroyInstance(instance, nullptr);
 }
 
@@ -2489,7 +2718,11 @@ void show_live_pm4_window(const char*) { throw std::runtime_error("live mode req
 
 } // namespace
 
+#if defined(__SWITCH__)
+extern "C" int me1_replay_main(int argc, char** argv) {
+#else
 int main(int argc, char** argv) {
+#endif
     bool headless = false;
     bool live = false;
     bool no_compute = false;
@@ -2524,7 +2757,9 @@ int main(int argc, char** argv) {
             show_live_pm4_window(capture_path);
             return 0;
         }
+        REPLAY_MARK("REPLAY_CAPTURE_OPEN");
         const Capture cap(capture_path);
+        REPLAY_MARK("REPLAY_CAPTURE_PARSED");
         Stats total;
         ReplayState replay_state;
         // The capture starts after the normal Liverpool context setup. In
@@ -2575,6 +2810,7 @@ int main(int argc, char** argv) {
         }
         if (replay_state.dispatches.size() > max_dispatches)
             replay_state.dispatches.resize(max_dispatches);
+        REPLAY_MARK("REPLAY_DRAW_SHADERS_COMPILED");
         std::vector<ComputeShader> compute_shaders;
         if (!no_compute) {
             std::set<uint64_t> seen;
@@ -2585,6 +2821,7 @@ int main(int argc, char** argv) {
                 compute_shaders.push_back(translate_cs(cap, d, label.str()));
             }
         }
+        REPLAY_MARK("REPLAY_COMPUTE_SHADERS_COMPILED");
         const std::string output_path = no_compute ? "out/frame20-nocompute.ppm"
                                                    : "out/frame20-compute.ppm";
         render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, no_compute,
@@ -2592,7 +2829,8 @@ int main(int argc, char** argv) {
         for (ComputeShader& cs : compute_shaders)
             if (cs.handle) gcn_shader_destroy(cs.handle);
     } catch (const std::exception& e) {
-        std::cerr << "me1_replay: error: " << e.what() << "\n";
+        std::cerr << "me1_replay: error: " << e.what() << std::endl;
+        REPLAY_MARK("REPLAY_ERROR (see log)");
         return 1;
     }
     return 0;

@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: MIT
+# replay.nro: GNM frame replay (renderer/replay/me1_replay.cpp) on the Switch 2 screen with OunceVK.
+# Needs build-gcnlib/libgcn_recompiler.a (make -f Makefile.gcnlib -j8).  Build in WSL:
+#   source /opt/devkitpro/devkita64.sh; make -f Makefile.replay all      -> dist/replay.nro
+.SUFFIXES:
+ifeq ($(strip $(DEVKITPRO)),)
+$(error "Please set DEVKITPRO in your environment")
+endif
+TOPDIR ?= $(CURDIR)
+TARGET := replay
+BUILD := build-replay
+APP_TITLE := me1-sw2 GNM replay
+APP_AUTHOR := me1-sw2
+APP_VERSION := 1.0
+include $(DEVKITPRO)/libounce/switch2_rules
+ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
+CFLAGS := -g -Wall -Wextra -O2 -ffunction-sections $(ARCH) $(DEFINES)
+CFLAGS += $(INCLUDE) -D__SWITCH__
+LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(TARGET).map
+LIBS := -lgcn_recompiler -lkaihen -lvulkan -lnx
+LIBDIRS := $(PORTLIBS) $(LIBNX)
+ROOT := $(abspath $(TOPDIR)/../..)
+ifneq ($(BUILD),$(notdir $(CURDIR)))
+export OUTPUT := $(CURDIR)/$(TARGET)
+export TOPDIR := $(CURDIR)
+export VPATH := $(CURDIR)/source $(ROOT)/renderer/replay
+export DEPSDIR := $(CURDIR)/$(BUILD)
+export OFILES := replay_nro.o lift_nro_io.o crash_report.o lift_fs_guard.o me1_replay.o
+export CFLAGS := $(CFLAGS)
+export LDFLAGS := $(LDFLAGS)
+export LIBS := $(LIBS)
+export INCLUDE := $(foreach dir,$(LIBDIRS),-I$(dir)/include) -I$(CURDIR)/$(BUILD)
+export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib) -L$(CURDIR)/build-gcnlib
+export NROFLAGS += --nacp=$(CURDIR)/$(TARGET).nacp
+.PHONY: all $(BUILD) dist clean
+all: $(BUILD) dist
+$(BUILD):
+	@[ -d $@ ] || mkdir -p $@
+	@$(MAKE) --no-print-directory -C $@ -f $(CURDIR)/Makefile.replay
+dist: $(BUILD)
+	@mkdir -p $(ROOT)/dist
+	@cp $(TARGET).nro $(ROOT)/dist/$(TARGET).nro
+clean:
+	@rm -rf $(BUILD) $(TARGET).nro $(TARGET).elf $(TARGET).nacp $(TARGET).map $(ROOT)/dist/$(TARGET).nro
+else
+TOPDIR := $(abspath $(CURDIR)/..)
+ROOT := $(abspath $(TOPDIR)/../..)
+OUTPUT := $(TOPDIR)/$(TARGET)
+ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
+LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(TARGET).map
+VPATH := $(TOPDIR)/source $(ROOT)/renderer/replay
+OFILES := replay_nro.o lift_nro_io.o crash_report.o lift_fs_guard.o me1_replay.o
+INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD) -I$(ROOT)/renderer/replay -I$(ROOT)/third_party/shadps4_shader/include
+LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib -L$(TOPDIR)/build-gcnlib
+LIBS := -lgcn_recompiler -lkaihen -lvulkan -lnx
+CC := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-gcc
+CXX := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-g++
+LD := $(CXX)
+CFLAGS += $(INCLUDE) -D__SWITCH__ -DLIFT_NAME=replay
+include $(DEVKITPRO)/libounce/switch2_rules
+DEPENDS := $(OFILES:.o=.d)
+all: $(OUTPUT).nro
+$(OUTPUT).nro: $(OUTPUT).elf $(OUTPUT).nacp
+$(OUTPUT).elf: $(OFILES)
+me1_replay.o: me1_replay.cpp me1_quad_vert_spv.h
+	@echo me1_replay.cpp
+	@$(CXX) -std=gnu++23 -O2 -g -w -ffunction-sections $(ARCH) -I$(PORTLIBS_SWITCH2)/include $(INCLUDE) -D__SWITCH__ -c $< -o $@
+-include $(DEPENDS)
+endif
