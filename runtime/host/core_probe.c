@@ -59,11 +59,13 @@ void core_probe_iter(const uint8_t *g, uint64_t entry) {
     fflush(stdout);
 }
 void core_probe_resolver(const uint8_t *guest, uint64_t rsi) {
+    extern void host_thread_probe_dump(void) __attribute__((weak));
     static int once;
     if (once) return;
     static const uint16_t core[] = {'C','o','r','e',0};
     if (rsi >= LIMIT || sizeof core > LIMIT-rsi || memcmp(guest+rsi, core, sizeof core)) return;
     once = 1; lookup_active = 1;
+    if (host_thread_probe_dump) host_thread_probe_dump();
     uint64_t obj=read64(guest,0x26b4058), vt=read64(guest,obj), fn=read64(guest,vt+0x10);
     printf("CORE_PROBE_RESOLVER obj=0x%" PRIx64 " vtable=0x%" PRIx64 " slot10=0x%" PRIx64 " rsi=0x%" PRIx64 " entries=%llu iter=%llu dhread=%llu cooked=%llu\n",obj,vt,fn,rsi,entries,iter_count,dhread_count,dhread_cooked);
     fflush(stdout);
