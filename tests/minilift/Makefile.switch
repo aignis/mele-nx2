@@ -1,0 +1,67 @@
+# Small lifted guests on libounce; shares the production arena and bridges.
+.SUFFIXES:
+ifeq ($(strip $(DEVKITPRO)),)
+$(error Please set DEVKITPRO)
+endif
+CASE ?= fcmp
+ifeq ($(filter $(CASE),fcmp atomic atomic-unaligned),)
+$(error CASE must be fcmp, atomic or atomic-unaligned)
+endif
+TOPDIR ?= $(CURDIR)
+ROOT := $(abspath $(TOPDIR)/../..)
+OUT := $(ROOT)/out/minilift/$(CASE)
+include $(OUT)/config.mk
+TARGET := mini-$(CASE)
+BUILD := build-$(CASE)
+APP_TITLE := me1-sw2 mini $(CASE)
+APP_AUTHOR := me1-sw2
+APP_VERSION := 1.0
+include $(DEVKITPRO)/libounce/switch2_rules
+ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
+CFLAGS := -g -Wall -O2 -ffunction-sections -fdata-sections $(ARCH) $(INCLUDE) -D__SWITCH__ -DMINI_ENTRY=$(MINI_ENTRY) -DMINI_NAME='"$(MINI_NAME)"'
+LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,--gc-sections -Wl,-Map,$(TARGET).map
+LIBS := -lnx
+ifneq ($(BUILD),$(notdir $(CURDIR)))
+export TOPDIR := $(CURDIR)
+export OUTPUT := $(CURDIR)/$(TARGET)
+export VPATH := $(CURDIR) $(ROOT)/runtime/switch/source $(ROOT)/runtime/bare $(OUT)
+export DEPSDIR := $(CURDIR)/$(BUILD)
+export OFILES := mini_adapter.o lift_guest_arena.o lift_threads.o threads_asm.o trampoline.o dispatch_guest.o dispatch_gen.o code_000.o
+export CFLAGS := $(CFLAGS)
+export LDFLAGS := $(LDFLAGS)
+export LIBS := $(LIBS)
+export INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(ROOT)/runtime/switch/source
+export LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib
+export NROFLAGS := --nacp=$(CURDIR)/$(TARGET).nacp --romfsdir=$(OUT)/romfs
+.PHONY: all $(BUILD) dist
+all: $(BUILD) dist
+$(BUILD):
+	@mkdir -p $(BUILD) $(OUT)/romfs
+	@cp $(OUT)/lift/guest_image.bin $(OUT)/romfs/guest_image.bin
+	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile.switch CASE=$(CASE)
+dist: $(BUILD)
+	@mkdir -p $(ROOT)/dist
+	@cp $(TARGET).nro $(ROOT)/dist/$(TARGET).nro
+else
+ROOT := $(abspath $(TOPDIR)/../..)
+OUT := $(ROOT)/out/minilift/$(CASE)
+OUTPUT := $(TOPDIR)/$(TARGET)
+VPATH := $(TOPDIR) $(ROOT)/runtime/switch/source $(ROOT)/runtime/bare $(OUT)
+OFILES := mini_adapter.o lift_guest_arena.o lift_threads.o threads_asm.o trampoline.o dispatch_guest.o dispatch_gen.o code_000.o
+INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(ROOT)/runtime/switch/source
+LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib
+LIBS := -lnx
+CC := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-gcc
+LD := $(CC)
+CFLAGS += $(INCLUDE)
+include $(DEVKITPRO)/libounce/switch2_rules
+.PHONY: all
+all: $(OUTPUT).nro
+$(OUTPUT).nro: $(OUTPUT).elf $(OUTPUT).nacp
+$(OUTPUT).elf: $(OFILES)
+threads_asm.o: $(ROOT)/runtime/bare/threads.S
+	$(CC) $(CFLAGS) -c $< -o $@
+code_000.o: $(OUT)/code_000.s
+	@'/mnt/c/Program Files/LLVM/bin/clang.exe' --target=aarch64-none-elf -march=armv8.5-a -c ../../../out/minilift/$(CASE)/code_000.s -o code_000.o
+-include $(OFILES:.o=.d)
+endif

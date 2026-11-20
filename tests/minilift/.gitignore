@@ -1,0 +1,15 @@
+/build-fcmp/
+/build-atomic/
+/build-atomic-unaligned/
+/mini-fcmp.elf
+/mini-fcmp.map
+/mini-fcmp.nacp
+/mini-fcmp.nro
+/mini-atomic.elf
+/mini-atomic.map
+/mini-atomic.nacp
+/mini-atomic.nro
+/mini-atomic-unaligned.elf
+/mini-atomic-unaligned.map
+/mini-atomic-unaligned.nacp
+/mini-atomic-unaligned.nro
