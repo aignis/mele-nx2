@@ -1,0 +1,1594 @@
+id	chunk	line	func	x86	arm
+1	code_002.s	71976	_fn_0x2c7c0		str x30, [sp, #-16]!
+2	code_002.s	71980	_fn_0x2c7c0	0x2c7c0: PUSH RBP	sub x26, x26, #8
+3	code_002.s	71981	_fn_0x2c7c0	0x2c7c0: PUSH RBP	str x25, [x28, x26]
+4	code_002.s	71986	_fn_0x2c7c0	0x2c7c4: PUSH R15	str x15, [x28, x26]
+5	code_002.s	71989	_fn_0x2c7c0	0x2c7c6: PUSH R14	str x14, [x28, x26]
+6	code_002.s	71992	_fn_0x2c7c0	0x2c7c8: PUSH RBX	str x20, [x28, x26]
+7	code_002.s	71995	_fn_0x2c7c0	0x2c7c9: PUSH RAX	str x19, [x28, x26]
+8	code_002.s	71999	_fn_0x2c7c0	0x2c7ca: MOV RBX, [RDI+0x10]	add x7, x16, #7
+9	code_002.s	72001	_fn_0x2c7c0	0x2c7ca: MOV RBX, [RDI+0x10]	tbz x7, #4, L_tso_ok_1864
+10	code_002.s	72002	_fn_0x2c7c0	0x2c7ca: MOV RBX, [RDI+0x10]	ldr x20, [x28, x16]
+11	code_002.s	72003	_fn_0x2c7c0	0x2c7ca: MOV RBX, [RDI+0x10]	dmb ishld
+12	code_002.s	72004	_fn_0x2c7c0	0x2c7ca: MOV RBX, [RDI+0x10]	b L_tso_done_1864
+13	code_002.s	72006	_fn_0x2c7c0	0x2c7ca: MOV RBX, [RDI+0x10]	add x7, x28, x16
+14	code_002.s	72007	_fn_0x2c7c0	0x2c7ca: MOV RBX, [RDI+0x10]	ldapr x20, [x7]
+15	code_002.s	72010	_fn_0x2c7c0	0x2c7ce: MOV R15, RDI	mov x15, x24
+16	code_002.s	72014	_fn_0x2c7c0	0x2c7d1: LEA R14, [RIP+0x1ccece8]	mov x14, x16
+17	code_002.s	72020	_fn_0x2c7c0	0x2c7e0: DEC RBX	subs x20, x20, #1
+18	code_002.s	72022	_fn_0x2c7c0	0x2c7e3: JE .+26	b.eq L_fn_0x2c7c0_loc_0x2c7ff
+19	code_002.s	72026	_fn_0x2c7c0	0x2c7e5: MOV RDI, R15	mov x24, x15
+20	code_002.s	72031	_fn_0x2c7c0	0x2c7eb: CALL .+80	movz x16, #0xc7f0, lsl #0
+21	code_002.s	72033	_fn_0x2c7c0	0x2c7eb: CALL .+80	str x16, [x28, x26]
+22	code_002.s	72034	_fn_0x2c7c0	0x2c7eb: CALL .+80	bl _fn_0x2c840
+23	code_002.s	72038	_fn_0x2c7c0	0x2c7f2: JLE .-20	b.le L_fn_0x2c7c0_loc_0x2c7e0
+24	code_002.s	72042	_fn_0x2c7c0	0x2c7f4: ADD RSP, 0x8	adds x26, x26, #8
+25	code_002.s	72044	_fn_0x2c7c0	0x2c7f8: POP RBX	ldr x20, [x28, x26]
+26	code_002.s	72047	_fn_0x2c7c0	0x2c7f9: POP R14	ldr x14, [x28, x26]
+27	code_002.s	72050	_fn_0x2c7c0	0x2c7fb: POP R15	ldr x15, [x28, x26]
+28	code_002.s	72053	_fn_0x2c7c0	0x2c7fd: POP RBP	ldr x25, [x28, x26]
+29	code_002.s	72056	_fn_0x2c7c0	0x2c7fe: RET	ldr x16, [x28, x26]
+30	code_002.s	72058	_fn_0x2c7c0	0x2c7fe: RET	ldr x30, [sp], #16
+31	code_002.s	72059	_fn_0x2c7c0	0x2c7fe: RET	ret
+32	code_002.s	72063	_fn_0x2c7c0	0x2c7ff: LEA RSI, [RIP+0x1ccecb2]	movz x16, #0xb4b8, lsl #0
+33	code_002.s	72067	_fn_0x2c7c0	0x2c806: MOV RDI, R15	mov x24, x15
+34	code_002.s	72071	_fn_0x2c7c0	0x2c80d: POP RBX	ldr x20, [x28, x26]
+35	code_002.s	72074	_fn_0x2c7c0	0x2c80e: POP R14	ldr x14, [x28, x26]
+36	code_002.s	72077	_fn_0x2c7c0	0x2c810: POP R15	ldr x15, [x28, x26]
+37	code_002.s	72080	_fn_0x2c7c0	0x2c812: POP RBP	ldr x25, [x28, x26]
+38	code_002.s	72083	_fn_0x2c7c0	0x2c813: JMP .+40	ldr x30, [sp], #16
+39	code_002.s	72084	_fn_0x2c7c0	0x2c813: JMP .+40	b _fn_0x2c840
+40	code_002.s	72085	_fn_0x2c7c0	0x2c813: JMP .+40	ldr x30, [sp], #16
+41	code_002.s	72086	_fn_0x2c7c0	0x2c813: JMP .+40	ret
+42	code_002.s	72126	_fn_0x2c840		str x30, [sp, #-16]!
+43	code_002.s	72130	_fn_0x2c840	0x2c840: PUSH RBP	sub x26, x26, #8
+44	code_002.s	72131	_fn_0x2c840	0x2c840: PUSH RBP	str x25, [x28, x26]
+45	code_002.s	72136	_fn_0x2c840	0x2c844: PUSH R14	str x14, [x28, x26]
+46	code_002.s	72139	_fn_0x2c840	0x2c846: PUSH RBX	str x20, [x28, x26]
+47	code_002.s	72144	_fn_0x2c840	0x2c84b: MOV R14, [RIP+0x256e2ae]	movk x16, #0x259, lsl #16
+48	code_002.s	72147	_fn_0x2c840	0x2c84b: MOV R14, [RIP+0x256e2ae]	tbz x7, #4, L_tso_ok_1865
+49	code_002.s	72148	_fn_0x2c840	0x2c84b: MOV R14, [RIP+0x256e2ae]	ldr x14, [x28, x16]
+50	code_002.s	72149	_fn_0x2c840	0x2c84b: MOV R14, [RIP+0x256e2ae]	dmb ishld
+51	code_002.s	72150	_fn_0x2c840	0x2c84b: MOV R14, [RIP+0x256e2ae]	b L_tso_done_1865
+52	code_002.s	72152	_fn_0x2c840	0x2c84b: MOV R14, [RIP+0x256e2ae]	add x7, x28, x16
+53	code_002.s	72153	_fn_0x2c840	0x2c84b: MOV R14, [RIP+0x256e2ae]	ldapr x14, [x7]
+54	code_002.s	72156	_fn_0x2c840	0x2c852: MOV RBX, RDI	mov x20, x24
+55	code_002.s	72160	_fn_0x2c840	0x2c855: MOV RAX, [R14]	eor x7, x7, x16
+56	code_002.s	72161	_fn_0x2c840	0x2c855: MOV RAX, [R14]	tbz x7, #4, L_tso_ok_1866
+57	code_002.s	72162	_fn_0x2c840	0x2c855: MOV RAX, [R14]	ldr x19, [x28, x16]
+58	code_002.s	72163	_fn_0x2c840	0x2c855: MOV RAX, [R14]	dmb ishld
+59	code_002.s	72164	_fn_0x2c840	0x2c855: MOV RAX, [R14]	b L_tso_done_1866
+60	code_002.s	72166	_fn_0x2c840	0x2c855: MOV RAX, [R14]	add x7, x28, x16
+61	code_002.s	72167	_fn_0x2c840	0x2c855: MOV RAX, [R14]	ldapr x19, [x7]
+62	code_002.s	72170	_fn_0x2c840	0x2c858: MOV [RBP-0x18], RAX	mov x16, x25
+63	code_002.s	72172	_fn_0x2c840	0x2c858: MOV [RBP-0x18], RAX	str x19, [x28, x16]
+64	code_002.s	72175	_fn_0x2c840	0x2c85c: Prefix(0xc5) Prefix(0xfb) VMOVSD X1, [RSI]	movi v1.16b, #0
+65	code_002.s	72176	_fn_0x2c840	0x2c85c: Prefix(0xc5) Prefix(0xfb) VMOVSD X1, [RSI]	ldr d1, [x28, x16]
+66	code_002.s	72177	_fn_0x2c840	0x2c85c: Prefix(0xc5) Prefix(0xfb) VMOVSD X1, [RSI]	movi v17.16b, #0
+67	code_002.s	72181	_fn_0x2c840	0x2c860: Prefix(0xc5) Prefix(0xf9) VUCOMISD X1, [+0x1ccebd0]	ldr d16, [x28, x16]
+68	code_002.s	72182	_fn_0x2c840	0x2c860: Prefix(0xc5) Prefix(0xf9) VUCOMISD X1, [+0x1ccebd0]	fcmp d1, d16
+69	code_002.s	72184	_fn_0x2c840	0x2c860: Prefix(0xc5) Prefix(0xf9) VUCOMISD X1, [+0x1ccebd0]	axflag
+70	code_002.s	72185	_fn_0x2c840	0x2c860: Prefix(0xc5) Prefix(0xf9) VUCOMISD X1, [+0x1ccebd0]	rmif x2, #0, #1
+71	code_002.s	72187	_fn_0x2c840	0x2c868: JNE .+39	b.ne L_fn_0x2c840_loc_0x2c891
+72	code_002.s	72191	_fn_0x2c840	0x2c86a: JP .+37	b.vs L_fn_0x2c840_loc_0x2c891
+73	code_002.s	72195	_fn_0x2c840	0x2c86c: MOV RDI, RBX	mov x24, x20
+74	code_002.s	72199	_fn_0x2c840	0x2c86f: CALL .+30179884	movk x16, #0x2, lsl #16
+75	code_002.s	72200	_fn_0x2c840	0x2c86f: CALL .+30179884	str x16, [x28, x26]
+76	code_002.s	72201	_fn_0x2c840	0x2c86f: CALL .+30179884	bl _fn_0x1cf4aa0
+77	code_002.s	72206	_fn_0x2c840	0x2c876: MOV EAX, -0x1	movk w19, #0xffff, lsl #16
+78	code_002.s	72210	_fn_0x2c840	0x2c87d: JE .+57	b.eq L_fn_0x2c840_loc_0x2c8b8
+79	code_002.s	72214	_fn_0x2c840	0x2c87f: MOV RCX, [R14]	mov x16, x14
+80	code_002.s	72217	_fn_0x2c840	0x2c87f: MOV RCX, [R14]	tbz x7, #4, L_tso_ok_1867
+81	code_002.s	72218	_fn_0x2c840	0x2c87f: MOV RCX, [R14]	ldr x21, [x28, x16]
+82	code_002.s	72219	_fn_0x2c840	0x2c87f: MOV RCX, [R14]	dmb ishld
+83	code_002.s	72220	_fn_0x2c840	0x2c87f: MOV RCX, [R14]	b L_tso_done_1867
+84	code_002.s	72222	_fn_0x2c840	0x2c87f: MOV RCX, [R14]	add x7, x28, x16
+85	code_002.s	72223	_fn_0x2c840	0x2c87f: MOV RCX, [R14]	ldapr x21, [x7]
+86	code_002.s	72226	_fn_0x2c840	0x2c882: CMP RCX, [RBP-0x18]	mov x16, x25
+87	code_002.s	72228	_fn_0x2c840	0x2c882: CMP RCX, [RBP-0x18]	ldr x16, [x28, x16]
+88	code_002.s	72231	_fn_0x2c840	0x2c886: JNE .+65	b.ne L_fn_0x2c840_loc_0x2c8c9
+89	code_002.s	72235	_fn_0x2c840	0x2c888: ADD RSP, 0x20	adds x26, x26, #32
+90	code_002.s	72237	_fn_0x2c840	0x2c88c: POP RBX	ldr x20, [x28, x26]
+91	code_002.s	72240	_fn_0x2c840	0x2c88d: POP R14	ldr x14, [x28, x26]
+92	code_002.s	72243	_fn_0x2c840	0x2c88f: POP RBP	ldr x25, [x28, x26]
+93	code_002.s	72246	_fn_0x2c840	0x2c890: RET	ldr x16, [x28, x26]
+94	code_002.s	72248	_fn_0x2c840	0x2c890: RET	ldr x30, [sp], #16
+95	code_002.s	72249	_fn_0x2c840	0x2c890: RET	ret
+96	code_002.s	72253	_fn_0x2c840	0x2c891: Prefix(0xc5) Prefix(0xf9) VXORPD X0, X0, X0	eor v0.16b, v0.16b, v0.16b
+97	code_002.s	72254	_fn_0x2c840	0x2c891: Prefix(0xc5) Prefix(0xf9) VXORPD X0, X0, X0	movi v16.16b, #0
+98	code_002.s	72256	_fn_0x2c840	0x2c895: Prefix(0xc5) Prefix(0xf9) VUCOMISD X1, X0	fcmp d1, d0
+99	code_002.s	72258	_fn_0x2c840	0x2c895: Prefix(0xc5) Prefix(0xf9) VUCOMISD X1, X0	axflag
+100	code_002.s	72259	_fn_0x2c840	0x2c895: Prefix(0xc5) Prefix(0xf9) VUCOMISD X1, X0	rmif x2, #0, #1
+101	code_002.s	72261	_fn_0x2c840	0x2c899: JNE .+53	b.ne L_fn_0x2c840_loc_0x2c8d0
+102	code_002.s	72265	_fn_0x2c840	0x2c89b: JP .+51	b.vs L_fn_0x2c840_loc_0x2c8d0
+103	code_002.s	72269	_fn_0x2c840	0x2c89d: MOV RDI, RBX	mov x24, x20
+104	code_002.s	72273	_fn_0x2c840	0x2c8a0: CALL .+30187787	movk x16, #0x2, lsl #16
+105	code_002.s	72274	_fn_0x2c840	0x2c8a0: CALL .+30187787	str x16, [x28, x26]
+106	code_002.s	72275	_fn_0x2c840	0x2c8a0: CALL .+30187787	bl _fn_0x1cf69b0
+107	code_002.s	72279	_fn_0x2c840	0x2c8a5: CMP EAX, -0x7ffdfff0	cmp w19, w16
+108	code_002.s	72281	_fn_0x2c840	0x2c8aa: JE .+146	b.eq L_fn_0x2c840_loc_0x2c942
+109	code_002.s	72285	_fn_0x2c840	0x2c8b0: TEST EAX, EAX	tst w19, w19
+110	code_002.s	72287	_fn_0x2c840	0x2c8b2: JNE .+161	b.ne L_fn_0x2c840_loc_0x2c959
+111	code_002.s	72291	_fn_0x2c840	0x2c8b8: MOV EAX, [RBX+0x8]	mov x16, x20
+112	code_002.s	72294	_fn_0x2c840	0x2c8b8: MOV EAX, [RBX+0x8]	eor x7, x7, x16
+113	code_002.s	72295	_fn_0x2c840	0x2c8b8: MOV EAX, [RBX+0x8]	tbz x7, #4, L_tso_ok_1868
+114	code_002.s	72296	_fn_0x2c840	0x2c8b8: MOV EAX, [RBX+0x8]	ldr w19, [x28, x16]
+115	code_002.s	72297	_fn_0x2c840	0x2c8b8: MOV EAX, [RBX+0x8]	dmb ishld
+116	code_002.s	72298	_fn_0x2c840	0x2c8b8: MOV EAX, [RBX+0x8]	b L_tso_done_1868
+117	code_002.s	72300	_fn_0x2c840	0x2c8b8: MOV EAX, [RBX+0x8]	add x7, x28, x16
+118	code_002.s	72301	_fn_0x2c840	0x2c8b8: MOV EAX, [RBX+0x8]	ldapr w19, [x7]
+119	code_002.s	72304	_fn_0x2c840	0x2c8bb: INC EAX	adds w19, w19, #1
+120	code_002.s	72308	_fn_0x2c840	0x2c8bd: MOV [RBX+0x8], EAX	add x7, x16, #3
+121	code_002.s	72310	_fn_0x2c840	0x2c8bd: MOV [RBX+0x8], EAX	tbz x7, #4, L_tso_ok_1869
+122	code_002.s	72311	_fn_0x2c840	0x2c8bd: MOV [RBX+0x8], EAX	dmb ish
+123	code_002.s	72312	_fn_0x2c840	0x2c8bd: MOV [RBX+0x8], EAX	str w19, [x28, x16]
+124	code_002.s	72313	_fn_0x2c840	0x2c8bd: MOV [RBX+0x8], EAX	b L_tso_done_1869
+125	code_002.s	72315	_fn_0x2c840	0x2c8bd: MOV [RBX+0x8], EAX	add x7, x28, x16
+126	code_002.s	72316	_fn_0x2c840	0x2c8bd: MOV [RBX+0x8], EAX	stlr w19, [x7]
+127	code_002.s	72319	_fn_0x2c840	0x2c8c0: MOV RCX, [R14]	mov x16, x14
+128	code_002.s	72322	_fn_0x2c840	0x2c8c0: MOV RCX, [R14]	tbz x7, #4, L_tso_ok_1870
+129	code_002.s	72323	_fn_0x2c840	0x2c8c0: MOV RCX, [R14]	ldr x21, [x28, x16]
+130	code_002.s	72324	_fn_0x2c840	0x2c8c0: MOV RCX, [R14]	dmb ishld
+131	code_002.s	72325	_fn_0x2c840	0x2c8c0: MOV RCX, [R14]	b L_tso_done_1870
+132	code_002.s	72327	_fn_0x2c840	0x2c8c0: MOV RCX, [R14]	add x7, x28, x16
+133	code_002.s	72328	_fn_0x2c840	0x2c8c0: MOV RCX, [R14]	ldapr x21, [x7]
+134	code_002.s	72331	_fn_0x2c840	0x2c8c3: CMP RCX, [RBP-0x18]	mov x16, x25
+135	code_002.s	72333	_fn_0x2c840	0x2c8c3: CMP RCX, [RBP-0x18]	ldr x16, [x28, x16]
+136	code_002.s	72336	_fn_0x2c840	0x2c8c7: JE .-65	b.eq L_fn_0x2c840_loc_0x2c888
+137	code_002.s	72340	_fn_0x2c840	0x2c8c9: CALL .+30186226	sub x26, x26, #8
+138	code_002.s	72343	_fn_0x2c840	0x2c8c9: CALL .+30186226	str x16, [x28, x26]
+139	code_002.s	72344	_fn_0x2c840	0x2c8c9: CALL .+30186226	bl _fn_0x1cf63c0
+140	code_002.s	72347	_fn_0x2c840	0x2c8c9: CALL .+30186226	ldr x30, [sp], #16
+141	code_002.s	72348	_fn_0x2c840	0x2c8c9: CALL .+30186226	b _recomp_indirect_jump
+142	code_002.s	72352	_fn_0x2c840	0x2c8d0: LEA RSI, [RBP-0x28]	mov x16, x25
+143	code_002.s	72356	_fn_0x2c840	0x2c8d4: MOV EDI, 0x4	mov w24, #0x4
+144	code_002.s	72360	_fn_0x2c840	0x2c8d9: Prefix(0xc5) Prefix(0xfb) VMOVSD [RBP-0x30], X1	str d1, [x28, x16]
+145	code_002.s	72364	_fn_0x2c840	0x2c8de: CALL .+30187453	movk x16, #0x2, lsl #16
+146	code_002.s	72365	_fn_0x2c840	0x2c8de: CALL .+30187453	str x16, [x28, x26]
+147	code_002.s	72366	_fn_0x2c840	0x2c8de: CALL .+30187453	bl _fn_0x1cf68a0
+148	code_002.s	72370	_fn_0x2c840	0x2c8e3: IMUL RAX, [RBP-0x28], 0x3b9aca00	ldr x1, [x28, x16]
+149	code_002.s	72373	_fn_0x2c840	0x2c8e3: IMUL RAX, [RBP-0x28], 0x3b9aca00	mul x19, x1, x3
+150	code_002.s	72377	_fn_0x2c840	0x2c8eb: Prefix(0xc5) Prefix(0xfb) VMOVSD X2, [RBP-0x30]	movi v2.16b, #0
+151	code_002.s	72378	_fn_0x2c840	0x2c8eb: Prefix(0xc5) Prefix(0xfb) VMOVSD X2, [RBP-0x30]	ldr d2, [x28, x16]
+152	code_002.s	72379	_fn_0x2c840	0x2c8eb: Prefix(0xc5) Prefix(0xfb) VMOVSD X2, [RBP-0x30]	movi v18.16b, #0
+153	code_002.s	72384	_fn_0x2c840	0x2c8f3: ADD RAX, [RBP-0x20]	sub x16, x16, #32
+154	code_002.s	72385	_fn_0x2c840	0x2c8f3: ADD RAX, [RBP-0x20]	ldr x16, [x28, x16]
+155	code_002.s	72388	_fn_0x2c840	0x2c8f7: Prefix(0xc4) Prefix(0xe1) Prefix(0xf9) VMOVQ X0, RAX	fmov d0, x19
+156	code_002.s	72390	_fn_0x2c840	0x2c8f7: Prefix(0xc4) Prefix(0xe1) Prefix(0xf9) VMOVQ X0, RAX	movi v16.16b, #0
+157	code_002.s	72395	_fn_0x2c840	0x2c8fe: Prefix(0xc5) Prefix(0xf9) VPUNPCKLDQ X0, X0, [+0x1cceb6a]	movz x16, #0xb470, lsl #0
+158	code_002.s	72397	_fn_0x2c840	0x2c8fe: Prefix(0xc5) Prefix(0xf9) VPUNPCKLDQ X0, X0, [+0x1cceb6a]	ldr q30, [x28, x16]
+159	code_002.s	72398	_fn_0x2c840	0x2c8fe: Prefix(0xc5) Prefix(0xf9) VPUNPCKLDQ X0, X0, [+0x1cceb6a]	zip1 v0.4s, v0.4s, v30.4s
+160	code_002.s	72399	_fn_0x2c840	0x2c8fe: Prefix(0xc5) Prefix(0xf9) VPUNPCKLDQ X0, X0, [+0x1cceb6a]	movi v16.16b, #0
+161	code_002.s	72403	_fn_0x2c840	0x2c906: Prefix(0xc5) Prefix(0xf9) VSUBPD X0, X0, [+0x1cceb72]	ldr q30, [x28, x16]
+162	code_002.s	72404	_fn_0x2c840	0x2c906: Prefix(0xc5) Prefix(0xf9) VSUBPD X0, X0, [+0x1cceb72]	fsub v0.2d, v0.2d, v30.2d
+163	code_002.s	72405	_fn_0x2c840	0x2c906: Prefix(0xc5) Prefix(0xf9) VSUBPD X0, X0, [+0x1cceb72]	movi v16.16b, #0
+164	code_002.s	72407	_fn_0x2c840	0x2c90e: Prefix(0xc5) Prefix(0xf9) VHADDPD X0, X0, X0	faddp v0.2d, v0.2d, v0.2d
+165	code_002.s	72408	_fn_0x2c840	0x2c90e: Prefix(0xc5) Prefix(0xf9) VHADDPD X0, X0, X0	movi v16.16b, #0
+166	code_002.s	72412	_fn_0x2c840	0x2c912: Prefix(0xc5) Prefix(0xfb) VDIVSD X0, X0, [+0x1cceb26]	ldr d30, [x28, x16]
+167	code_002.s	72413	_fn_0x2c840	0x2c912: Prefix(0xc5) Prefix(0xfb) VDIVSD X0, X0, [+0x1cceb26]	fdiv d30, d0, d30
+168	code_002.s	72416	_fn_0x2c840	0x2c912: Prefix(0xc5) Prefix(0xfb) VDIVSD X0, X0, [+0x1cceb26]	movi v16.16b, #0
+169	code_002.s	72418	_fn_0x2c840	0x2c91a: Prefix(0xc5) Prefix(0xeb) VSUBSD X1, X2, X0	fsub d30, d2, d0
+170	code_002.s	72421	_fn_0x2c840	0x2c91a: Prefix(0xc5) Prefix(0xeb) VSUBSD X1, X2, X0	movi v17.16b, #0
+171	code_002.s	72425	_fn_0x2c840	0x2c91e: Prefix(0xc5) REP VMULSD X1, X1, [+0x1cceb22]	ldr d30, [x28, x16]
+172	code_002.s	72426	_fn_0x2c840	0x2c91e: Prefix(0xc5) REP VMULSD X1, X1, [+0x1cceb22]	fmul d30, d1, d30
+173	code_002.s	72429	_fn_0x2c840	0x2c91e: Prefix(0xc5) REP VMULSD X1, X1, [+0x1cceb22]	movi v17.16b, #0
+174	code_002.s	72431	_fn_0x2c840	0x2c926: Prefix(0xc5) Prefix(0xf9) VUCOMISD X2, X0	fcmp d2, d0
+175	code_002.s	72433	_fn_0x2c840	0x2c926: Prefix(0xc5) Prefix(0xf9) VUCOMISD X2, X0	axflag
+176	code_002.s	72434	_fn_0x2c840	0x2c926: Prefix(0xc5) Prefix(0xf9) VUCOMISD X2, X0	rmif x2, #0, #1
+177	code_002.s	72436	_fn_0x2c840	0x2c92a: Prefix(0xc4) Prefix(0xe1) Prefix(0xfb) VCVTTSD2SI RSI, X1	fcvtzs x23, d1
+178	code_002.s	72437	_fn_0x2c840	0x2c92a: Prefix(0xc4) Prefix(0xe1) Prefix(0xfb) VCVTTSD2SI RSI, X1	fcmeq d30, d1, d1
+179	code_002.s	72438	_fn_0x2c840	0x2c92a: Prefix(0xc4) Prefix(0xe1) Prefix(0xfb) VCVTTSD2SI RSI, X1	fmov x2, d30
+180	code_002.s	72441	_fn_0x2c840	0x2c92a: Prefix(0xc4) Prefix(0xe1) Prefix(0xfb) VCVTTSD2SI RSI, X1	add x23, x23, x1, lsr #6
+181	code_002.s	72444	_fn_0x2c840	0x2c92a: Prefix(0xc4) Prefix(0xe1) Prefix(0xfb) VCVTTSD2SI RSI, X1	orr x23, x23, x2
+182	code_002.s	72449	_fn_0x2c840	0x2c932: CALL .+30187625	movz x16, #0xc937, lsl #0
+183	code_002.s	72451	_fn_0x2c840	0x2c932: CALL .+30187625	str x16, [x28, x26]
+184	code_002.s	72452	_fn_0x2c840	0x2c932: CALL .+30187625	bl _fn_0x1cf69a0
+185	code_002.s	72456	_fn_0x2c840	0x2c937: CMP EAX, -0x7ffdffc4	cmp w19, w16
+186	code_002.s	72458	_fn_0x2c840	0x2c93c: JNE .-146	b.ne L_fn_0x2c840_loc_0x2c8b0
+187	code_002.s	72462	_fn_0x2c840	0x2c942: MOV EAX, -0x2	movz w19, #0xfffe
+188	code_002.s	72466	_fn_0x2c840	0x2c947: MOV RCX, [R14]	add x7, x16, #7
+189	code_002.s	72468	_fn_0x2c840	0x2c947: MOV RCX, [R14]	tbz x7, #4, L_tso_ok_1871
+190	code_002.s	72469	_fn_0x2c840	0x2c947: MOV RCX, [R14]	ldr x21, [x28, x16]
+191	code_002.s	72470	_fn_0x2c840	0x2c947: MOV RCX, [R14]	dmb ishld
+192	code_002.s	72471	_fn_0x2c840	0x2c947: MOV RCX, [R14]	b L_tso_done_1871
+193	code_002.s	72473	_fn_0x2c840	0x2c947: MOV RCX, [R14]	add x7, x28, x16
+194	code_002.s	72474	_fn_0x2c840	0x2c947: MOV RCX, [R14]	ldapr x21, [x7]
+195	code_002.s	72477	_fn_0x2c840	0x2c94a: CMP RCX, [RBP-0x18]	mov x16, x25
+196	code_002.s	72479	_fn_0x2c840	0x2c94a: CMP RCX, [RBP-0x18]	ldr x16, [x28, x16]
+197	code_002.s	72482	_fn_0x2c840	0x2c94e: JE .-204	b.eq L_fn_0x2c840_loc_0x2c888
+198	code_002.s	72486	_fn_0x2c840	0x2c954: JMP .-144	b L_fn_0x2c840_loc_0x2c8c9
+199	code_002.s	72490	_fn_0x2c840	0x2c959: MOV EAX, -0x1	movz w19, #0xffff
+200	code_002.s	72494	_fn_0x2c840	0x2c95e: MOV RCX, [R14]	add x7, x16, #7
+201	code_002.s	72496	_fn_0x2c840	0x2c95e: MOV RCX, [R14]	tbz x7, #4, L_tso_ok_1872
+202	code_002.s	72497	_fn_0x2c840	0x2c95e: MOV RCX, [R14]	ldr x21, [x28, x16]
+203	code_002.s	72498	_fn_0x2c840	0x2c95e: MOV RCX, [R14]	dmb ishld
+204	code_002.s	72499	_fn_0x2c840	0x2c95e: MOV RCX, [R14]	b L_tso_done_1872
+205	code_002.s	72501	_fn_0x2c840	0x2c95e: MOV RCX, [R14]	add x7, x28, x16
+206	code_002.s	72502	_fn_0x2c840	0x2c95e: MOV RCX, [R14]	ldapr x21, [x7]
+207	code_002.s	72505	_fn_0x2c840	0x2c961: CMP RCX, [RBP-0x18]	mov x16, x25
+208	code_002.s	72507	_fn_0x2c840	0x2c961: CMP RCX, [RBP-0x18]	ldr x16, [x28, x16]
+209	code_002.s	72510	_fn_0x2c840	0x2c965: JE .-227	b.eq L_fn_0x2c840_loc_0x2c888
+210	code_002.s	72514	_fn_0x2c840	0x2c96b: JMP .-167	b L_fn_0x2c840_loc_0x2c8c9
+211	code_002.s	72515	_fn_0x2c840	0x2c96b: JMP .-167	ldr x30, [sp], #16
+212	code_002.s	72516	_fn_0x2c840	0x2c96b: JMP .-167	ret
+213	code_002.s	72520	_fn_0x2c970		str x30, [sp, #-16]!
+214	code_002.s	72524	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	mov x16, x24
+215	code_002.s	72527	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	eor x7, x7, x16
+216	code_002.s	72528	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	tbz x7, #4, L_tso_ok_1873
+217	code_002.s	72529	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	ldr w17, [x28, x16]
+218	code_002.s	72530	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	dmb ishld
+219	code_002.s	72531	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	b L_tso_done_1873
+220	code_002.s	72533	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	add x7, x28, x16
+221	code_002.s	72534	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	ldapr w17, [x7]
+222	code_002.s	72536	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	subs w17, w17, #1
+223	code_002.s	72539	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	tbz x7, #4, L_tso_ok_1874
+224	code_002.s	72540	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	dmb ish
+225	code_002.s	72541	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	str w17, [x28, x16]
+226	code_002.s	72542	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	b L_tso_done_1874
+227	code_002.s	72544	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	add x7, x28, x16
+228	code_002.s	72545	_fn_0x2c970	0x2c970: DEC [RDI+0x8]	stlr w17, [x7]
+229	code_002.s	72548	_fn_0x2c970	0x2c973: JMP .+30179352	ldr x30, [sp], #16
+230	code_002.s	72549	_fn_0x2c970	0x2c973: JMP .+30179352	b _fn_0x1cf4990
+231	code_002.s	72550	_fn_0x2c970	0x2c973: JMP .+30179352	ldr x30, [sp], #16
+232	code_002.s	72551	_fn_0x2c970	0x2c973: JMP .+30179352	ret
+233	code_004.s	32832	_fn_0x42310		str x30, [sp, #-16]!
+234	code_004.s	32836	_fn_0x42310	0x42310: CMP EDX, 0x8	cmp w22, #8
+235	code_004.s	32838	_fn_0x42310	0x42313: JA .+59	b.hi L_fn_0x42310_loc_0x42350
+236	code_004.s	32842	_fn_0x42310	0x42315: POPCNT EAX, EDX	mov w0, w22
+237	code_004.s	32845	_fn_0x42310	0x42315: POPCNT EAX, EDX	sub w0, w0, w1
+238	code_004.s	32848	_fn_0x42310	0x42315: POPCNT EAX, EDX	and w0, w0, #0x33333333
+239	code_004.s	32851	_fn_0x42310	0x42315: POPCNT EAX, EDX	and w0, w0, #0x0f0f0f0f
+240	code_004.s	32854	_fn_0x42310	0x42315: POPCNT EAX, EDX	lsr w0, w0, #24
+241	code_004.s	32858	_fn_0x42310	0x42319: CMP EAX, 0x1	cmp w19, #1
+242	code_004.s	32860	_fn_0x42310	0x4231c: JA .+50	b.hi L_fn_0x42310_loc_0x42350
+243	code_004.s	32864	_fn_0x42310	0x4231e: TEST EDX, EDX	tst w22, w22
+244	code_004.s	32866	_fn_0x42310	0x42320: JE .+47	b.eq L_fn_0x42310_loc_0x42351
+245	code_004.s	32870	_fn_0x42310	0x42322: MOV R9L, EDX	mov w9, w22
+246	code_004.s	32876	_fn_0x42310	0x4232b: TEST DL, 0x3	and w17, w22, #0xff
+247	code_004.s	32879	_fn_0x42310	0x4232b: TEST DL, 0x3	ands w17, w17, w16, lsl #24
+248	code_004.s	32884	_fn_0x42310	0x42331: CMOVNE R9L, EDX	csel w9, w22, w9, ne
+249	code_004.s	32889	_fn_0x42310	0x42337: AND R9L, 0x1	and w9, w9, w16
+250	code_004.s	32895	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	mov x16, x24
+251	code_004.s	32898	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	add x7, x16, #3
+252	code_004.s	32900	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	tbz x7, #4, L_tso_ok_957
+253	code_004.s	32901	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	ldr w17, [x28, x16]
+254	code_004.s	32902	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	dmb ishld
+255	code_004.s	32903	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	b L_tso_done_957
+256	code_004.s	32905	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	add x7, x28, x16
+257	code_004.s	32906	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	ldapr w17, [x7]
+258	code_004.s	32908	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	adds w17, w17, #1
+259	code_004.s	32911	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	tbz x7, #4, L_tso_ok_958
+260	code_004.s	32912	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	dmb ish
+261	code_004.s	32913	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	str w17, [x28, x16]
+262	code_004.s	32914	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	b L_tso_done_958
+263	code_004.s	32916	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	add x7, x28, x16
+264	code_004.s	32917	_fn_0x42310	0x42340: INC [RDI+4*RAX+0xc]	stlr w17, [x7]
+265	code_004.s	32920	_fn_0x42310	0x42344: ADD RDI, 0x28	adds x24, x24, #40
+266	code_004.s	32924	_fn_0x42310	0x4234b: JMP .+6095408	ldr x30, [sp], #16
+267	code_004.s	32925	_fn_0x42310	0x4234b: JMP .+6095408	b _fn_0x612580
+268	code_004.s	32929	_fn_0x42310	0x42350: RET	ldr x16, [x28, x26]
+269	code_004.s	32931	_fn_0x42310	0x42350: RET	ldr x30, [sp], #16
+270	code_004.s	32932	_fn_0x42310	0x42350: RET	ret
+271	code_004.s	32936	_fn_0x42310	0x42351: MOV EAX, 0x20	mov w19, #0x20
+272	code_004.s	32940	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	add x16, x16, #12
+273	code_004.s	32943	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	tbz x7, #4, L_tso_ok_959
+274	code_004.s	32944	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	ldr w17, [x28, x16]
+275	code_004.s	32945	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	dmb ishld
+276	code_004.s	32946	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	b L_tso_done_959
+277	code_004.s	32948	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	add x7, x28, x16
+278	code_004.s	32949	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	ldapr w17, [x7]
+279	code_004.s	32951	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	adds w17, w17, #1
+280	code_004.s	32954	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	tbz x7, #4, L_tso_ok_960
+281	code_004.s	32955	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	dmb ish
+282	code_004.s	32956	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	str w17, [x28, x16]
+283	code_004.s	32957	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	b L_tso_done_960
+284	code_004.s	32959	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	add x7, x28, x16
+285	code_004.s	32960	_fn_0x42310	0x42356: INC [RDI+4*RAX+0xc]	stlr w17, [x7]
+286	code_004.s	32963	_fn_0x42310	0x4235a: ADD RDI, 0x28	adds x24, x24, #40
+287	code_004.s	32967	_fn_0x42310	0x42361: JMP .+6095386	ldr x30, [sp], #16
+288	code_004.s	32968	_fn_0x42310	0x42361: JMP .+6095386	b _fn_0x612580
+289	code_004.s	32969	_fn_0x42310	0x42361: JMP .+6095386	ldr x30, [sp], #16
+290	code_004.s	32970	_fn_0x42310	0x42361: JMP .+6095386	ret
+291	code_126.s	34062	_fn_0x6109c0		str x30, [sp, #-16]!
+292	code_126.s	34066	_fn_0x6109c0	0x6109c0: ADD EDX, ECX	add w22, w22, w21
+293	code_126.s	34071	_fn_0x6109c0	0x6109c4: CMP EDX, [RDI+0x8]	add x16, x16, #8
+294	code_126.s	34074	_fn_0x6109c0	0x6109c4: CMP EDX, [RDI+0x8]	tbz x7, #4, L_tso_ok_658
+295	code_126.s	34075	_fn_0x6109c0	0x6109c4: CMP EDX, [RDI+0x8]	ldr w16, [x28, x16]
+296	code_126.s	34076	_fn_0x6109c0	0x6109c4: CMP EDX, [RDI+0x8]	dmb ishld
+297	code_126.s	34077	_fn_0x6109c0	0x6109c4: CMP EDX, [RDI+0x8]	b L_tso_done_658
+298	code_126.s	34079	_fn_0x6109c0	0x6109c4: CMP EDX, [RDI+0x8]	add x7, x28, x16
+299	code_126.s	34080	_fn_0x6109c0	0x6109c4: CMP EDX, [RDI+0x8]	ldapr w16, [x7]
+300	code_126.s	34082	_fn_0x6109c0	0x6109c4: CMP EDX, [RDI+0x8]	cmp w22, w16
+301	code_126.s	34084	_fn_0x6109c0	0x6109c7: JBE .+168	b.ls L_fn_0x6109c0_loc_0x610a75
+302	code_126.s	34088	_fn_0x6109c0	0x6109cd: MOV ECX, EDX	mov w21, w22
+303	code_126.s	34092	_fn_0x6109c0	0x6109d2: Prefix(0xc4) Prefix(0xe1) Prefix(0xfa) VCVTSI2SS X2, X0, RCX	scvtf s30, x21
+304	code_126.s	34095	_fn_0x6109c0	0x6109d2: Prefix(0xc4) Prefix(0xe1) Prefix(0xfa) VCVTSI2SS X2, X0, RCX	movi v18.16b, #0
+305	code_126.s	34098	_fn_0x6109c0	0x6109d7: Prefix(0xc5) Prefix(0xfa) VMOVSS X0, [RDI]	movi v0.16b, #0
+306	code_126.s	34099	_fn_0x6109c0	0x6109d7: Prefix(0xc5) Prefix(0xfa) VMOVSS X0, [RDI]	ldr s0, [x28, x16]
+307	code_126.s	34100	_fn_0x6109c0	0x6109d7: Prefix(0xc5) Prefix(0xfa) VMOVSS X0, [RDI]	movi v16.16b, #0
+308	code_126.s	34104	_fn_0x6109c0	0x6109de: Prefix(0xc5) Prefix(0xea) VDIVSS X2, X2, X0	fdiv s30, s2, s0
+309	code_126.s	34107	_fn_0x6109c0	0x6109de: Prefix(0xc5) Prefix(0xea) VDIVSS X2, X2, X0	movi v18.16b, #0
+310	code_126.s	34109	_fn_0x6109c0	0x6109e2: Prefix(0xc4) Prefix(0xe1) REPN VCVTSI2SS X1, X1, RAX	scvtf s30, x19
+311	code_126.s	34111	_fn_0x6109c0	0x6109e2: Prefix(0xc4) Prefix(0xe1) REPN VCVTSI2SS X1, X1, RAX	movi v17.16b, #0
+312	code_126.s	34113	_fn_0x6109c0	0x6109e7: Prefix(0xc5) Prefix(0xf8) VUCOMISS X2, X1	fcmp s2, s1
+313	code_126.s	34115	_fn_0x6109c0	0x6109e7: Prefix(0xc5) Prefix(0xf8) VUCOMISS X2, X1	axflag
+314	code_126.s	34116	_fn_0x6109c0	0x6109e7: Prefix(0xc5) Prefix(0xf8) VUCOMISS X2, X1	rmif x2, #0, #1
+315	code_126.s	34118	_fn_0x6109c0	0x6109eb: JBE .+116	b.ls L_fn_0x6109c0_loc_0x610a61
+316	code_126.s	34122	_fn_0x6109c0	0x6109ed: Prefix(0xc5) REPN VMULSS X1, X1, [RDI+0x4]	mov x16, x24
+317	code_126.s	34124	_fn_0x6109c0	0x6109ed: Prefix(0xc5) REPN VMULSS X1, X1, [RDI+0x4]	ldr s30, [x28, x16]
+318	code_126.s	34125	_fn_0x6109c0	0x6109ed: Prefix(0xc5) REPN VMULSS X1, X1, [RDI+0x4]	fmul s30, s1, s30
+319	code_126.s	34128	_fn_0x6109c0	0x6109ed: Prefix(0xc5) REPN VMULSS X1, X1, [RDI+0x4]	movi v17.16b, #0
+320	code_126.s	34133	_fn_0x6109c0	0x6109f7: LEA RCX, [RIP+0x1735c12]	movk x16, #0x1d4, lsl #16
+321	code_126.s	34136	_fn_0x6109c0	0x6109fe: Prefix(0xc5) REPN VMAXSS X1, X1, X2	fcmgt s30, s1, s2
+322	code_126.s	34137	_fn_0x6109c0	0x6109fe: Prefix(0xc5) REPN VMAXSS X1, X1, X2	bsl v30.16b, v1.16b, v2.16b
+323	code_126.s	34139	_fn_0x6109c0	0x6109fe: Prefix(0xc5) REPN VMAXSS X1, X1, X2	movi v17.16b, #0
+324	code_126.s	34141	_fn_0x6109c0	0x610a02: Prefix(0xc4) Prefix(0x61) Prefix(0xfa) VCVTTSS2SI R8, X1	fcvtzs x8, s1
+325	code_126.s	34142	_fn_0x6109c0	0x610a02: Prefix(0xc4) Prefix(0x61) Prefix(0xfa) VCVTTSS2SI R8, X1	fcmeq s30, s1, s1
+326	code_126.s	34143	_fn_0x6109c0	0x610a02: Prefix(0xc4) Prefix(0x61) Prefix(0xfa) VCVTTSS2SI R8, X1	fmov w2, s30
+327	code_126.s	34146	_fn_0x6109c0	0x610a02: Prefix(0xc4) Prefix(0x61) Prefix(0xfa) VCVTTSS2SI R8, X1	clz x1, x1
+328	code_126.s	34149	_fn_0x6109c0	0x610a02: Prefix(0xc4) Prefix(0x61) Prefix(0xfa) VCVTTSS2SI R8, X1	and x2, x2, #0x8000000000000000
+329	code_126.s	34156	_fn_0x6109c0	0x610a10: MOV RAX, RSI	mov x19, x23
+330	code_126.s	34162	_fn_0x6109c0	0x610a19: MOV RDX, RAX	mov x22, x19
+331	code_126.s	34168	_fn_0x6109c0	0x610a22: CMP [RCX+4*RAX], R8L	mov x16, x21
+332	code_126.s	34171	_fn_0x6109c0	0x610a22: CMP [RCX+4*RAX], R8L	eor x7, x7, x16
+333	code_126.s	34172	_fn_0x6109c0	0x610a22: CMP [RCX+4*RAX], R8L	tbz x7, #4, L_tso_ok_659
+334	code_126.s	34173	_fn_0x6109c0	0x610a22: CMP [RCX+4*RAX], R8L	ldr w17, [x28, x16]
+335	code_126.s	34174	_fn_0x6109c0	0x610a22: CMP [RCX+4*RAX], R8L	dmb ishld
+336	code_126.s	34175	_fn_0x6109c0	0x610a22: CMP [RCX+4*RAX], R8L	b L_tso_done_659
+337	code_126.s	34177	_fn_0x6109c0	0x610a22: CMP [RCX+4*RAX], R8L	add x7, x28, x16
+338	code_126.s	34178	_fn_0x6109c0	0x610a22: CMP [RCX+4*RAX], R8L	ldapr w17, [x7]
+339	code_126.s	34180	_fn_0x6109c0	0x610a22: CMP [RCX+4*RAX], R8L	cmp w17, w8
+340	code_126.s	34184	_fn_0x6109c0	0x610a26: LEA RCX, [RCX+4*RAX+0x4]	add x16, x16, #4
+341	code_126.s	34189	_fn_0x6109c0	0x610a2f: CMOVAE RCX, R9	csel x21, x9, x21, cs
+342	code_126.s	34195	_fn_0x6109c0	0x610a39: JG .-43	b.gt L_fn_0x6109c0_loc_0x610a10
+343	code_126.s	34199	_fn_0x6109c0	0x610a3b: MOV ECX, [RCX]	mov x16, x21
+344	code_126.s	34202	_fn_0x6109c0	0x610a3b: MOV ECX, [RCX]	tbz x7, #4, L_tso_ok_660
+345	code_126.s	34203	_fn_0x6109c0	0x610a3b: MOV ECX, [RCX]	ldr w21, [x28, x16]
+346	code_126.s	34204	_fn_0x6109c0	0x610a3b: MOV ECX, [RCX]	dmb ishld
+347	code_126.s	34205	_fn_0x6109c0	0x610a3b: MOV ECX, [RCX]	b L_tso_done_660
+348	code_126.s	34207	_fn_0x6109c0	0x610a3b: MOV ECX, [RCX]	add x7, x28, x16
+349	code_126.s	34208	_fn_0x6109c0	0x610a3b: MOV ECX, [RCX]	ldapr w21, [x7]
+350	code_126.s	34211	_fn_0x6109c0	0x610a3d: Prefix(0xc4) Prefix(0xe1) Prefix(0xe2) VCVTSI2SS X1, X3, RCX	scvtf s30, x21
+351	code_126.s	34214	_fn_0x6109c0	0x610a3d: Prefix(0xc4) Prefix(0xe1) Prefix(0xe2) VCVTSI2SS X1, X3, RCX	movi v17.16b, #0
+352	code_126.s	34218	_fn_0x6109c0	0x610a46: Prefix(0xc5) Prefix(0xfa) VMULSS X0, X0, X1	fmul s30, s0, s1
+353	code_126.s	34221	_fn_0x6109c0	0x610a46: Prefix(0xc5) Prefix(0xfa) VMULSS X0, X0, X1	movi v16.16b, #0
+354	code_126.s	34223	_fn_0x6109c0	0x610a4a: Prefix(0xc4) Prefix(0xe3) Prefix(0x79) VROUNDSS X0, X0, X0, 0xa	frintp s30, s0
+355	code_126.s	34225	_fn_0x6109c0	0x610a4a: Prefix(0xc4) Prefix(0xe3) Prefix(0x79) VROUNDSS X0, X0, X0, 0xa	movi v16.16b, #0
+356	code_126.s	34227	_fn_0x6109c0	0x610a50: Prefix(0xc4) Prefix(0xe1) Prefix(0xfa) VCVTTSS2SI RAX, X0	fcvtzs x19, s0
+357	code_126.s	34228	_fn_0x6109c0	0x610a50: Prefix(0xc4) Prefix(0xe1) Prefix(0xfa) VCVTTSS2SI RAX, X0	fcmeq s30, s0, s0
+358	code_126.s	34229	_fn_0x6109c0	0x610a50: Prefix(0xc4) Prefix(0xe1) Prefix(0xfa) VCVTTSS2SI RAX, X0	fmov w2, s30
+359	code_126.s	34232	_fn_0x6109c0	0x610a50: Prefix(0xc4) Prefix(0xe1) Prefix(0xfa) VCVTTSS2SI RAX, X0	clz x1, x1
+360	code_126.s	34235	_fn_0x6109c0	0x610a50: Prefix(0xc4) Prefix(0xe1) Prefix(0xfa) VCVTTSS2SI RAX, X0	and x2, x2, #0x8000000000000000
+361	code_126.s	34239	_fn_0x6109c0	0x610a55: MOV [RDI+0x8], EAX	add x16, x16, #8
+362	code_126.s	34242	_fn_0x6109c0	0x610a55: MOV [RDI+0x8], EAX	tbz x7, #4, L_tso_ok_661
+363	code_126.s	34243	_fn_0x6109c0	0x610a55: MOV [RDI+0x8], EAX	dmb ish
+364	code_126.s	34244	_fn_0x6109c0	0x610a55: MOV [RDI+0x8], EAX	str w19, [x28, x16]
+365	code_126.s	34245	_fn_0x6109c0	0x610a55: MOV [RDI+0x8], EAX	b L_tso_done_661
+366	code_126.s	34247	_fn_0x6109c0	0x610a55: MOV [RDI+0x8], EAX	add x7, x28, x16
+367	code_126.s	34248	_fn_0x6109c0	0x610a55: MOV [RDI+0x8], EAX	stlr w19, [x7]
+368	code_126.s	34251	_fn_0x6109c0	0x610a58: MOV EAX, 0x1	mov w19, #0x1
+369	code_126.s	34256	_fn_0x6109c0	0x610a60: RET	ldr x16, [x28, x26]
+370	code_126.s	34258	_fn_0x6109c0	0x610a60: RET	ldr x30, [sp], #16
+371	code_126.s	34259	_fn_0x6109c0	0x610a60: RET	ret
+372	code_126.s	34263	_fn_0x6109c0	0x610a61: Prefix(0xc5) Prefix(0xfa) VMULSS X0, X0, X1	fmul s30, s0, s1
+373	code_126.s	34266	_fn_0x6109c0	0x610a61: Prefix(0xc5) Prefix(0xfa) VMULSS X0, X0, X1	movi v16.16b, #0
+374	code_126.s	34268	_fn_0x6109c0	0x610a65: Prefix(0xc4) Prefix(0xe3) Prefix(0x79) VROUNDSS X0, X0, X0, 0xa	frintp s30, s0
+375	code_126.s	34270	_fn_0x6109c0	0x610a65: Prefix(0xc4) Prefix(0xe3) Prefix(0x79) VROUNDSS X0, X0, X0, 0xa	movi v16.16b, #0
+376	code_126.s	34272	_fn_0x6109c0	0x610a6b: Prefix(0xc4) Prefix(0xe1) Prefix(0xfa) VCVTTSS2SI RAX, X0	fcvtzs x19, s0
+377	code_126.s	34273	_fn_0x6109c0	0x610a6b: Prefix(0xc4) Prefix(0xe1) Prefix(0xfa) VCVTTSS2SI RAX, X0	fcmeq s30, s0, s0
+378	code_126.s	34274	_fn_0x6109c0	0x610a6b: Prefix(0xc4) Prefix(0xe1) Prefix(0xfa) VCVTTSS2SI RAX, X0	fmov w2, s30
+379	code_126.s	34277	_fn_0x6109c0	0x610a6b: Prefix(0xc4) Prefix(0xe1) Prefix(0xfa) VCVTTSS2SI RAX, X0	clz x1, x1
+380	code_126.s	34280	_fn_0x6109c0	0x610a6b: Prefix(0xc4) Prefix(0xe1) Prefix(0xfa) VCVTTSS2SI RAX, X0	and x2, x2, #0x8000000000000000
+381	code_126.s	34284	_fn_0x6109c0	0x610a70: MOV [RDI+0x8], EAX	add x16, x16, #8
+382	code_126.s	34287	_fn_0x6109c0	0x610a70: MOV [RDI+0x8], EAX	tbz x7, #4, L_tso_ok_662
+383	code_126.s	34288	_fn_0x6109c0	0x610a70: MOV [RDI+0x8], EAX	dmb ish
+384	code_126.s	34289	_fn_0x6109c0	0x610a70: MOV [RDI+0x8], EAX	str w19, [x28, x16]
+385	code_126.s	34290	_fn_0x6109c0	0x610a70: MOV [RDI+0x8], EAX	b L_tso_done_662
+386	code_126.s	34292	_fn_0x6109c0	0x610a70: MOV [RDI+0x8], EAX	add x7, x28, x16
+387	code_126.s	34293	_fn_0x6109c0	0x610a70: MOV [RDI+0x8], EAX	stlr w19, [x7]
+388	code_126.s	34296	_fn_0x6109c0	0x610a73: XOR EAX, EAX	eor w19, w19, w19
+389	code_126.s	34301	_fn_0x6109c0	0x610a75: XOR ECX, ECX	eor w21, w21, w21
+390	code_126.s	34306	_fn_0x6109c0	0x610a7a: RET	ldr x16, [x28, x26]
+391	code_126.s	34308	_fn_0x6109c0	0x610a7a: RET	ldr x30, [sp], #16
+392	code_126.s	34309	_fn_0x6109c0	0x610a7a: RET	ret
+393	code_126.s	34310	_fn_0x6109c0	0x610a7a: RET	ldr x30, [sp], #16
+394	code_126.s	34311	_fn_0x6109c0	0x610a7a: RET	ret
+395	code_126.s	44584	_fn_0x6122b0		str x30, [sp, #-16]!
+396	code_126.s	44588	_fn_0x6122b0	0x6122b0: PUSH RBP	sub x26, x26, #8
+397	code_126.s	44589	_fn_0x6122b0	0x6122b0: PUSH RBP	str x25, [x28, x26]
+398	code_126.s	44594	_fn_0x6122b0	0x6122b4: PUSH R15	str x15, [x28, x26]
+399	code_126.s	44597	_fn_0x6122b0	0x6122b6: PUSH R14	str x14, [x28, x26]
+400	code_126.s	44600	_fn_0x6122b0	0x6122b8: PUSH R13	str x13, [x28, x26]
+401	code_126.s	44603	_fn_0x6122b0	0x6122ba: PUSH R12	str x12, [x28, x26]
+402	code_126.s	44606	_fn_0x6122b0	0x6122bc: PUSH RBX	str x20, [x28, x26]
+403	code_126.s	44611	_fn_0x6122b0	0x6122c1: MOV R15, [RIP+0x1f88838]	movk x16, #0x259, lsl #16
+404	code_126.s	44614	_fn_0x6122b0	0x6122c1: MOV R15, [RIP+0x1f88838]	tbz x7, #4, L_tso_ok_1117
+405	code_126.s	44615	_fn_0x6122b0	0x6122c1: MOV R15, [RIP+0x1f88838]	ldr x15, [x28, x16]
+406	code_126.s	44616	_fn_0x6122b0	0x6122c1: MOV R15, [RIP+0x1f88838]	dmb ishld
+407	code_126.s	44617	_fn_0x6122b0	0x6122c1: MOV R15, [RIP+0x1f88838]	b L_tso_done_1117
+408	code_126.s	44619	_fn_0x6122b0	0x6122c1: MOV R15, [RIP+0x1f88838]	add x7, x28, x16
+409	code_126.s	44620	_fn_0x6122b0	0x6122c1: MOV R15, [RIP+0x1f88838]	ldapr x15, [x7]
+410	code_126.s	44623	_fn_0x6122b0	0x6122c8: MOV [RBP-0x78], RDX	mov x16, x25
+411	code_126.s	44625	_fn_0x6122b0	0x6122c8: MOV [RBP-0x78], RDX	str x22, [x28, x16]
+412	code_126.s	44629	_fn_0x6122b0	0x6122cc: MOV [RBP-0x70], RDI	str x24, [x28, x16]
+413	code_126.s	44635	_fn_0x6122b0	0x6122d6: MOV R14L, ESI	mov w14, w23
+414	code_126.s	44640	_fn_0x6122b0	0x6122dc: MOV RAX, [R15]	add x7, x16, #7
+415	code_126.s	44642	_fn_0x6122b0	0x6122dc: MOV RAX, [R15]	tbz x7, #4, L_tso_ok_1118
+416	code_126.s	44643	_fn_0x6122b0	0x6122dc: MOV RAX, [R15]	ldr x19, [x28, x16]
+417	code_126.s	44644	_fn_0x6122b0	0x6122dc: MOV RAX, [R15]	dmb ishld
+418	code_126.s	44645	_fn_0x6122b0	0x6122dc: MOV RAX, [R15]	b L_tso_done_1118
+419	code_126.s	44647	_fn_0x6122b0	0x6122dc: MOV RAX, [R15]	add x7, x28, x16
+420	code_126.s	44648	_fn_0x6122b0	0x6122dc: MOV RAX, [R15]	ldapr x19, [x7]
+421	code_126.s	44651	_fn_0x6122b0	0x6122df: MOV [RBP-0x30], RAX	mov x16, x25
+422	code_126.s	44653	_fn_0x6122b0	0x6122df: MOV [RBP-0x30], RAX	str x19, [x28, x16]
+423	code_126.s	44655	_fn_0x6122b0	0x6122e3: JNE .+9	b.ne L_fn_0x6122b0_loc_0x6122ee
+424	code_126.s	44659	_fn_0x6122b0	0x6122e5: TEST R9, R9	tst x9, x9
+425	code_126.s	44661	_fn_0x6122b0	0x6122e8: JE .+509	b.eq L_fn_0x6122b0_loc_0x6124eb
+426	code_126.s	44665	_fn_0x6122b0	0x6122ee: MOV RAX, [RBP-0x70]	mov x16, x25
+427	code_126.s	44667	_fn_0x6122b0	0x6122ee: MOV RAX, [RBP-0x70]	ldr x19, [x28, x16]
+428	code_126.s	44671	_fn_0x6122b0	0x6122f2: MOV [RBP-0x68], R9	str x9, [x28, x16]
+429	code_126.s	44675	_fn_0x6122b0	0x6122f6: CMP [RAX+0x124], 0x0	add x7, x28, x16
+430	code_126.s	44676	_fn_0x6122b0	0x6122f6: CMP [RAX+0x124], 0x0	ldaprb w17, [x7]
+431	code_126.s	44679	_fn_0x6122b0	0x6122f6: CMP [RAX+0x124], 0x0	subs w17, w17, w0, lsl #24
+432	code_126.s	44681	_fn_0x6122b0	0x6122fd: JE .+41	b.eq L_fn_0x6122b0_loc_0x612328
+433	code_126.s	44685	_fn_0x6122b0	0x6122ff: CMP [RBP+0x18], 0x0	mov x16, x25
+434	code_126.s	44687	_fn_0x6122b0	0x6122ff: CMP [RBP+0x18], 0x0	ldrb w17, [x28, x16]
+435	code_126.s	44690	_fn_0x6122b0	0x6122ff: CMP [RBP+0x18], 0x0	subs w17, w17, w0, lsl #24
+436	code_126.s	44692	_fn_0x6122b0	0x612303: JE .+35	b.eq L_fn_0x6122b0_loc_0x612328
+437	code_126.s	44696	_fn_0x6122b0	0x612305: TEST R12, R12	tst x12, x12
+438	code_126.s	44698	_fn_0x6122b0	0x612308: JE .+12	b.eq L_fn_0x6122b0_loc_0x612316
+439	code_126.s	44702	_fn_0x6122b0	0x61230a: MOV RAX, [R12+Reg(0)]	mov x16, x12
+440	code_126.s	44705	_fn_0x6122b0	0x61230a: MOV RAX, [R12+Reg(0)]	tbz x7, #4, L_tso_ok_1119
+441	code_126.s	44706	_fn_0x6122b0	0x61230a: MOV RAX, [R12+Reg(0)]	ldr x19, [x28, x16]
+442	code_126.s	44707	_fn_0x6122b0	0x61230a: MOV RAX, [R12+Reg(0)]	dmb ishld
+443	code_126.s	44708	_fn_0x6122b0	0x61230a: MOV RAX, [R12+Reg(0)]	b L_tso_done_1119
+444	code_126.s	44710	_fn_0x6122b0	0x61230a: MOV RAX, [R12+Reg(0)]	add x7, x28, x16
+445	code_126.s	44711	_fn_0x6122b0	0x61230a: MOV RAX, [R12+Reg(0)]	ldapr x19, [x7]
+446	code_126.s	44714	_fn_0x6122b0	0x61230e: MOV RDI, R12	mov x24, x12
+447	code_126.s	44718	_fn_0x6122b0	0x612311: CALL [RAX+0x18]	add x7, x16, #7
+448	code_126.s	44720	_fn_0x6122b0	0x612311: CALL [RAX+0x18]	tbz x7, #4, L_tso_ok_1120
+449	code_126.s	44721	_fn_0x6122b0	0x612311: CALL [RAX+0x18]	ldr x0, [x28, x16]
+450	code_126.s	44722	_fn_0x6122b0	0x612311: CALL [RAX+0x18]	dmb ishld
+451	code_126.s	44723	_fn_0x6122b0	0x612311: CALL [RAX+0x18]	b L_tso_done_1120
+452	code_126.s	44725	_fn_0x6122b0	0x612311: CALL [RAX+0x18]	add x7, x28, x16
+453	code_126.s	44726	_fn_0x6122b0	0x612311: CALL [RAX+0x18]	ldapr x0, [x7]
+454	code_126.s	44728	_fn_0x6122b0	0x612311: CALL [RAX+0x18]	sub x26, x26, #8
+455	code_126.s	44731	_fn_0x6122b0	0x612311: CALL [RAX+0x18]	str x16, [x28, x26]
+456	code_126.s	44732	_fn_0x6122b0	0x612311: CALL [RAX+0x18]	bl _recomp_indirect_call
+457	code_126.s	44734	_fn_0x6122b0	0x612314: JMP .+14	b L_fn_0x6122b0_loc_0x612324
+458	code_126.s	44738	_fn_0x6122b0	0x612316: MOV RDX, [RBP+0x10]	mov x16, x25
+459	code_126.s	44740	_fn_0x6122b0	0x612316: MOV RDX, [RBP+0x10]	ldr x22, [x28, x16]
+460	code_126.s	44745	_fn_0x6122b0	0x61231f: XOR ESI, ESI	tst w23, w23
+461	code_126.s	44749	_fn_0x6122b0	0x612321: CALL [RBP-0x68]	ldr x0, [x28, x16]
+462	code_126.s	44752	_fn_0x6122b0	0x612321: CALL [RBP-0x68]	movk x16, #0x61, lsl #16
+463	code_126.s	44753	_fn_0x6122b0	0x612321: CALL [RBP-0x68]	str x16, [x28, x26]
+464	code_126.s	44754	_fn_0x6122b0	0x612321: CALL [RBP-0x68]	bl _recomp_indirect_call
+465	code_126.s	44758	_fn_0x6122b0	0x612324: MOV R9, [RBP-0x68]	mov x16, x25
+466	code_126.s	44760	_fn_0x6122b0	0x612324: MOV R9, [RBP-0x68]	ldr x9, [x28, x16]
+467	code_126.s	44764	_fn_0x6122b0	0x612328: MOV RAX, [RBP-0x70]	mov x16, x25
+468	code_126.s	44766	_fn_0x6122b0	0x612328: MOV RAX, [RBP-0x70]	ldr x19, [x28, x16]
+469	code_126.s	44770	_fn_0x6122b0	0x61232c: CMP [RAX+0x120], 0x0	add x7, x28, x16
+470	code_126.s	44771	_fn_0x6122b0	0x61232c: CMP [RAX+0x120], 0x0	ldaprb w17, [x7]
+471	code_126.s	44774	_fn_0x6122b0	0x61232c: CMP [RAX+0x120], 0x0	subs w17, w17, w0, lsl #24
+472	code_126.s	44776	_fn_0x6122b0	0x612333: JE .+12	b.eq L_fn_0x6122b0_loc_0x612341
+473	code_126.s	44780	_fn_0x6122b0	0x612335: MOV RDI, RBX	mov x24, x20
+474	code_126.s	44784	_fn_0x6122b0	0x612338: CALL .-6183805	movk x16, #0x61, lsl #16
+475	code_126.s	44785	_fn_0x6122b0	0x612338: CALL .-6183805	str x16, [x28, x26]
+476	code_126.s	44786	_fn_0x6122b0	0x612338: CALL .-6183805	bl _fn_0x2c7c0
+477	code_126.s	44790	_fn_0x6122b0	0x61233d: MOV R9, [RBP-0x68]	ldr x9, [x28, x16]
+478	code_126.s	44794	_fn_0x6122b0	0x612341: MOV RAX, [RBP-0x78]	mov x16, x25
+479	code_126.s	44796	_fn_0x6122b0	0x612341: MOV RAX, [RBP-0x78]	ldr x19, [x28, x16]
+480	code_126.s	44801	_fn_0x6122b0	0x612347: MOV R13L, [RBP+0x20]	add x16, x16, #32
+481	code_126.s	44802	_fn_0x6122b0	0x612347: MOV R13L, [RBP+0x20]	ldr w13, [x28, x16]
+482	code_126.s	44806	_fn_0x6122b0	0x61234b: MOV RCX, [RAX+0x8]	add x7, x16, #7
+483	code_126.s	44808	_fn_0x6122b0	0x61234b: MOV RCX, [RAX+0x8]	tbz x7, #4, L_tso_ok_1121
+484	code_126.s	44809	_fn_0x6122b0	0x61234b: MOV RCX, [RAX+0x8]	ldr x21, [x28, x16]
+485	code_126.s	44810	_fn_0x6122b0	0x61234b: MOV RCX, [RAX+0x8]	dmb ishld
+486	code_126.s	44811	_fn_0x6122b0	0x61234b: MOV RCX, [RAX+0x8]	b L_tso_done_1121
+487	code_126.s	44813	_fn_0x6122b0	0x61234b: MOV RCX, [RAX+0x8]	add x7, x28, x16
+488	code_126.s	44814	_fn_0x6122b0	0x61234b: MOV RCX, [RAX+0x8]	ldapr x21, [x7]
+489	code_126.s	44817	_fn_0x6122b0	0x61234f: MOV RSI, [RAX+0x10]	mov x16, x19
+490	code_126.s	44820	_fn_0x6122b0	0x61234f: MOV RSI, [RAX+0x10]	eor x7, x7, x16
+491	code_126.s	44821	_fn_0x6122b0	0x61234f: MOV RSI, [RAX+0x10]	tbz x7, #4, L_tso_ok_1122
+492	code_126.s	44822	_fn_0x6122b0	0x61234f: MOV RSI, [RAX+0x10]	ldr x23, [x28, x16]
+493	code_126.s	44823	_fn_0x6122b0	0x61234f: MOV RSI, [RAX+0x10]	dmb ishld
+494	code_126.s	44824	_fn_0x6122b0	0x61234f: MOV RSI, [RAX+0x10]	b L_tso_done_1122
+495	code_126.s	44826	_fn_0x6122b0	0x61234f: MOV RSI, [RAX+0x10]	add x7, x28, x16
+496	code_126.s	44827	_fn_0x6122b0	0x61234f: MOV RSI, [RAX+0x10]	ldapr x23, [x7]
+497	code_126.s	44830	_fn_0x6122b0	0x612353: MOV EAX, R14L	mov w19, w14
+498	code_126.s	44832	_fn_0x6122b0	0x612356: DIV ESI	udiv w16, w19, w23
+499	code_126.s	44836	_fn_0x6122b0	0x612358: MOV RAX, [RCX+8*RDX]	mov x16, x21
+500	code_126.s	44839	_fn_0x6122b0	0x612358: MOV RAX, [RCX+8*RDX]	eor x7, x7, x16
+501	code_126.s	44840	_fn_0x6122b0	0x612358: MOV RAX, [RCX+8*RDX]	tbz x7, #4, L_tso_ok_1123
+502	code_126.s	44841	_fn_0x6122b0	0x612358: MOV RAX, [RCX+8*RDX]	ldr x19, [x28, x16]
+503	code_126.s	44842	_fn_0x6122b0	0x612358: MOV RAX, [RCX+8*RDX]	dmb ishld
+504	code_126.s	44843	_fn_0x6122b0	0x612358: MOV RAX, [RCX+8*RDX]	b L_tso_done_1123
+505	code_126.s	44845	_fn_0x6122b0	0x612358: MOV RAX, [RCX+8*RDX]	add x7, x28, x16
+506	code_126.s	44846	_fn_0x6122b0	0x612358: MOV RAX, [RCX+8*RDX]	ldapr x19, [x7]
+507	code_126.s	44849	_fn_0x6122b0	0x61235c: MOV [RBP-0x80], RBX	mov x16, x25
+508	code_126.s	44851	_fn_0x6122b0	0x61235c: MOV [RBP-0x80], RBX	str x20, [x28, x16]
+509	code_126.s	44855	_fn_0x6122b0	0x612363: JE .+168	b.eq L_fn_0x6122b0_loc_0x612411
+510	code_126.s	44859	_fn_0x6122b0	0x612369: NOP [RAX]	nop
+511	code_126.s	44863	_fn_0x6122b0	0x612370: CMP [RAX], R14L	mov x16, x19
+512	code_126.s	44866	_fn_0x6122b0	0x612370: CMP [RAX], R14L	tbz x7, #4, L_tso_ok_1124
+513	code_126.s	44867	_fn_0x6122b0	0x612370: CMP [RAX], R14L	ldr w17, [x28, x16]
+514	code_126.s	44868	_fn_0x6122b0	0x612370: CMP [RAX], R14L	dmb ishld
+515	code_126.s	44869	_fn_0x6122b0	0x612370: CMP [RAX], R14L	b L_tso_done_1124
+516	code_126.s	44871	_fn_0x6122b0	0x612370: CMP [RAX], R14L	add x7, x28, x16
+517	code_126.s	44872	_fn_0x6122b0	0x612370: CMP [RAX], R14L	ldapr w17, [x7]
+518	code_126.s	44874	_fn_0x6122b0	0x612370: CMP [RAX], R14L	cmp w17, w14
+519	code_126.s	44876	_fn_0x6122b0	0x612373: JE .+14	b.eq L_fn_0x6122b0_loc_0x612383
+520	code_126.s	44880	_fn_0x6122b0	0x612375: MOV RAX, [RAX+0x10]	mov x16, x19
+521	code_126.s	44883	_fn_0x6122b0	0x612375: MOV RAX, [RAX+0x10]	eor x7, x7, x16
+522	code_126.s	44884	_fn_0x6122b0	0x612375: MOV RAX, [RAX+0x10]	tbz x7, #4, L_tso_ok_1125
+523	code_126.s	44885	_fn_0x6122b0	0x612375: MOV RAX, [RAX+0x10]	ldr x19, [x28, x16]
+524	code_126.s	44886	_fn_0x6122b0	0x612375: MOV RAX, [RAX+0x10]	dmb ishld
+525	code_126.s	44887	_fn_0x6122b0	0x612375: MOV RAX, [RAX+0x10]	b L_tso_done_1125
+526	code_126.s	44889	_fn_0x6122b0	0x612375: MOV RAX, [RAX+0x10]	add x7, x28, x16
+527	code_126.s	44890	_fn_0x6122b0	0x612375: MOV RAX, [RAX+0x10]	ldapr x19, [x7]
+528	code_126.s	44893	_fn_0x6122b0	0x612379: TEST RAX, RAX	tst x19, x19
+529	code_126.s	44895	_fn_0x6122b0	0x61237c: JNE .-14	b.ne L_fn_0x6122b0_loc_0x612370
+530	code_126.s	44899	_fn_0x6122b0	0x61237e: JMP .+142	b L_fn_0x6122b0_loc_0x612411
+531	code_126.s	44903	_fn_0x6122b0	0x612383: CMP RAX, [RCX+8*RSI]	mov x16, x21
+532	code_126.s	44906	_fn_0x6122b0	0x612383: CMP RAX, [RCX+8*RSI]	eor x7, x7, x16
+533	code_126.s	44907	_fn_0x6122b0	0x612383: CMP RAX, [RCX+8*RSI]	tbz x7, #4, L_tso_ok_1126
+534	code_126.s	44908	_fn_0x6122b0	0x612383: CMP RAX, [RCX+8*RSI]	ldr x16, [x28, x16]
+535	code_126.s	44909	_fn_0x6122b0	0x612383: CMP RAX, [RCX+8*RSI]	dmb ishld
+536	code_126.s	44910	_fn_0x6122b0	0x612383: CMP RAX, [RCX+8*RSI]	b L_tso_done_1126
+537	code_126.s	44912	_fn_0x6122b0	0x612383: CMP RAX, [RCX+8*RSI]	add x7, x28, x16
+538	code_126.s	44913	_fn_0x6122b0	0x612383: CMP RAX, [RCX+8*RSI]	ldapr x16, [x7]
+539	code_126.s	44915	_fn_0x6122b0	0x612383: CMP RAX, [RCX+8*RSI]	cmp x19, x16
+540	code_126.s	44917	_fn_0x6122b0	0x612387: JE .+132	b.eq L_fn_0x6122b0_loc_0x612411
+541	code_126.s	44921	_fn_0x6122b0	0x61238d: MOV R14, [RAX+0x8]	mov x16, x19
+542	code_126.s	44924	_fn_0x6122b0	0x61238d: MOV R14, [RAX+0x8]	eor x7, x7, x16
+543	code_126.s	44925	_fn_0x6122b0	0x61238d: MOV R14, [RAX+0x8]	tbz x7, #4, L_tso_ok_1127
+544	code_126.s	44926	_fn_0x6122b0	0x61238d: MOV R14, [RAX+0x8]	ldr x14, [x28, x16]
+545	code_126.s	44927	_fn_0x6122b0	0x61238d: MOV R14, [RAX+0x8]	dmb ishld
+546	code_126.s	44928	_fn_0x6122b0	0x61238d: MOV R14, [RAX+0x8]	b L_tso_done_1127
+547	code_126.s	44930	_fn_0x6122b0	0x61238d: MOV R14, [RAX+0x8]	add x7, x28, x16
+548	code_126.s	44931	_fn_0x6122b0	0x61238d: MOV R14, [RAX+0x8]	ldapr x14, [x7]
+549	code_126.s	44934	_fn_0x6122b0	0x612391: MOV RBX, [R14]	mov x16, x14
+550	code_126.s	44937	_fn_0x6122b0	0x612391: MOV RBX, [R14]	tbz x7, #4, L_tso_ok_1128
+551	code_126.s	44938	_fn_0x6122b0	0x612391: MOV RBX, [R14]	ldr x20, [x28, x16]
+552	code_126.s	44939	_fn_0x6122b0	0x612391: MOV RBX, [R14]	dmb ishld
+553	code_126.s	44940	_fn_0x6122b0	0x612391: MOV RBX, [R14]	b L_tso_done_1128
+554	code_126.s	44942	_fn_0x6122b0	0x612391: MOV RBX, [R14]	add x7, x28, x16
+555	code_126.s	44943	_fn_0x6122b0	0x612391: MOV RBX, [R14]	ldapr x20, [x7]
+556	code_126.s	44946	_fn_0x6122b0	0x612394: CMP RBX, R14	cmp x20, x14
+557	code_126.s	44948	_fn_0x6122b0	0x612397: JE .+25	b.eq L_fn_0x6122b0_loc_0x6123b2
+558	code_126.s	44952	_fn_0x6122b0	0x612399: NOP [RAX]	nop
+559	code_126.s	44956	_fn_0x6122b0	0x6123a0: CMP [RBX+0x18], R13L	mov x16, x20
+560	code_126.s	44959	_fn_0x6122b0	0x6123a0: CMP [RBX+0x18], R13L	eor x7, x7, x16
+561	code_126.s	44960	_fn_0x6122b0	0x6123a0: CMP [RBX+0x18], R13L	tbz x7, #4, L_tso_ok_1129
+562	code_126.s	44961	_fn_0x6122b0	0x6123a0: CMP [RBX+0x18], R13L	ldr w17, [x28, x16]
+563	code_126.s	44962	_fn_0x6122b0	0x6123a0: CMP [RBX+0x18], R13L	dmb ishld
+564	code_126.s	44963	_fn_0x6122b0	0x6123a0: CMP [RBX+0x18], R13L	b L_tso_done_1129
+565	code_126.s	44965	_fn_0x6122b0	0x6123a0: CMP [RBX+0x18], R13L	add x7, x28, x16
+566	code_126.s	44966	_fn_0x6122b0	0x6123a0: CMP [RBX+0x18], R13L	ldapr w17, [x7]
+567	code_126.s	44968	_fn_0x6122b0	0x6123a0: CMP [RBX+0x18], R13L	cmp w17, w13
+568	code_126.s	44970	_fn_0x6122b0	0x6123a4: JLE .+345	b.le L_fn_0x6122b0_loc_0x612503
+569	code_126.s	44974	_fn_0x6122b0	0x6123aa: MOV RBX, [RBX]	mov x16, x20
+570	code_126.s	44977	_fn_0x6122b0	0x6123aa: MOV RBX, [RBX]	tbz x7, #4, L_tso_ok_1130
+571	code_126.s	44978	_fn_0x6122b0	0x6123aa: MOV RBX, [RBX]	ldr x20, [x28, x16]
+572	code_126.s	44979	_fn_0x6122b0	0x6123aa: MOV RBX, [RBX]	dmb ishld
+573	code_126.s	44980	_fn_0x6122b0	0x6123aa: MOV RBX, [RBX]	b L_tso_done_1130
+574	code_126.s	44982	_fn_0x6122b0	0x6123aa: MOV RBX, [RBX]	add x7, x28, x16
+575	code_126.s	44983	_fn_0x6122b0	0x6123aa: MOV RBX, [RBX]	ldapr x20, [x7]
+576	code_126.s	44986	_fn_0x6122b0	0x6123ad: CMP RBX, R14	cmp x20, x14
+577	code_126.s	44988	_fn_0x6122b0	0x6123b0: JNE .-18	b.ne L_fn_0x6122b0_loc_0x6123a0
+578	code_126.s	44992	_fn_0x6122b0	0x6123b2: MOV RDI, [R14+0x18]	mov x16, x14
+579	code_126.s	44995	_fn_0x6122b0	0x6123b2: MOV RDI, [R14+0x18]	eor x7, x7, x16
+580	code_126.s	44996	_fn_0x6122b0	0x6123b2: MOV RDI, [R14+0x18]	tbz x7, #4, L_tso_ok_1131
+581	code_126.s	44997	_fn_0x6122b0	0x6123b2: MOV RDI, [R14+0x18]	ldr x24, [x28, x16]
+582	code_126.s	44998	_fn_0x6122b0	0x6123b2: MOV RDI, [R14+0x18]	dmb ishld
+583	code_126.s	44999	_fn_0x6122b0	0x6123b2: MOV RDI, [R14+0x18]	b L_tso_done_1131
+584	code_126.s	45001	_fn_0x6122b0	0x6123b2: MOV RDI, [R14+0x18]	add x7, x28, x16
+585	code_126.s	45002	_fn_0x6122b0	0x6123b2: MOV RDI, [R14+0x18]	ldapr x24, [x7]
+586	code_126.s	45005	_fn_0x6122b0	0x6123b6: MOV ECX, [R14+0x20]	mov x16, x14
+587	code_126.s	45008	_fn_0x6122b0	0x6123b6: MOV ECX, [R14+0x20]	eor x7, x7, x16
+588	code_126.s	45009	_fn_0x6122b0	0x6123b6: MOV ECX, [R14+0x20]	tbz x7, #4, L_tso_ok_1132
+589	code_126.s	45010	_fn_0x6122b0	0x6123b6: MOV ECX, [R14+0x20]	ldr w21, [x28, x16]
+590	code_126.s	45011	_fn_0x6122b0	0x6123b6: MOV ECX, [R14+0x20]	dmb ishld
+591	code_126.s	45012	_fn_0x6122b0	0x6123b6: MOV ECX, [R14+0x20]	b L_tso_done_1132
+592	code_126.s	45014	_fn_0x6122b0	0x6123b6: MOV ECX, [R14+0x20]	add x7, x28, x16
+593	code_126.s	45015	_fn_0x6122b0	0x6123b6: MOV ECX, [R14+0x20]	ldapr w21, [x7]
+594	code_126.s	45018	_fn_0x6122b0	0x6123ba: MOV ESI, 0x30	mov w23, #0x30
+595	code_126.s	45023	_fn_0x6122b0	0x6123c1: MOV RBX, R9	mov x20, x9
+596	code_126.s	45027	_fn_0x6122b0	0x6123c4: MOV RAX, [RDI]	eor x7, x7, x16
+597	code_126.s	45028	_fn_0x6122b0	0x6123c4: MOV RAX, [RDI]	tbz x7, #4, L_tso_ok_1133
+598	code_126.s	45029	_fn_0x6122b0	0x6123c4: MOV RAX, [RDI]	ldr x19, [x28, x16]
+599	code_126.s	45030	_fn_0x6122b0	0x6123c4: MOV RAX, [RDI]	dmb ishld
+600	code_126.s	45031	_fn_0x6122b0	0x6123c4: MOV RAX, [RDI]	b L_tso_done_1133
+601	code_126.s	45033	_fn_0x6122b0	0x6123c4: MOV RAX, [RDI]	add x7, x28, x16
+602	code_126.s	45034	_fn_0x6122b0	0x6123c4: MOV RAX, [RDI]	ldapr x19, [x7]
+603	code_126.s	45037	_fn_0x6122b0	0x6123c7: CALL [RAX+0x10]	mov x16, x19
+604	code_126.s	45040	_fn_0x6122b0	0x6123c7: CALL [RAX+0x10]	eor x7, x7, x16
+605	code_126.s	45041	_fn_0x6122b0	0x6123c7: CALL [RAX+0x10]	tbz x7, #4, L_tso_ok_1134
+606	code_126.s	45042	_fn_0x6122b0	0x6123c7: CALL [RAX+0x10]	ldr x0, [x28, x16]
+607	code_126.s	45043	_fn_0x6122b0	0x6123c7: CALL [RAX+0x10]	dmb ishld
+608	code_126.s	45044	_fn_0x6122b0	0x6123c7: CALL [RAX+0x10]	b L_tso_done_1134
+609	code_126.s	45046	_fn_0x6122b0	0x6123c7: CALL [RAX+0x10]	add x7, x28, x16
+610	code_126.s	45047	_fn_0x6122b0	0x6123c7: CALL [RAX+0x10]	ldapr x0, [x7]
+611	code_126.s	45049	_fn_0x6122b0	0x6123c7: CALL [RAX+0x10]	sub x26, x26, #8
+612	code_126.s	45052	_fn_0x6122b0	0x6123c7: CALL [RAX+0x10]	str x16, [x28, x26]
+613	code_126.s	45053	_fn_0x6122b0	0x6123c7: CALL [RAX+0x10]	bl _recomp_indirect_call
+614	code_126.s	45057	_fn_0x6122b0	0x6123ca: MOV CL, [RBP+0x18]	ldrb w16, [x28, x16]
+615	code_126.s	45061	_fn_0x6122b0	0x6123cd: MOV [RAX+0x10], R12	add x16, x16, #16
+616	code_126.s	45064	_fn_0x6122b0	0x6123cd: MOV [RAX+0x10], R12	tbz x7, #4, L_tso_ok_1135
+617	code_126.s	45065	_fn_0x6122b0	0x6123cd: MOV [RAX+0x10], R12	dmb ish
+618	code_126.s	45066	_fn_0x6122b0	0x6123cd: MOV [RAX+0x10], R12	str x12, [x28, x16]
+619	code_126.s	45067	_fn_0x6122b0	0x6123cd: MOV [RAX+0x10], R12	b L_tso_done_1135
+620	code_126.s	45069	_fn_0x6122b0	0x6123cd: MOV [RAX+0x10], R12	add x7, x28, x16
+621	code_126.s	45070	_fn_0x6122b0	0x6123cd: MOV [RAX+0x10], R12	stlr x12, [x7]
+622	code_126.s	45073	_fn_0x6122b0	0x6123d1: MOV [RAX+0x18], R13L	mov x16, x19
+623	code_126.s	45076	_fn_0x6122b0	0x6123d1: MOV [RAX+0x18], R13L	eor x7, x7, x16
+624	code_126.s	45077	_fn_0x6122b0	0x6123d1: MOV [RAX+0x18], R13L	tbz x7, #4, L_tso_ok_1136
+625	code_126.s	45078	_fn_0x6122b0	0x6123d1: MOV [RAX+0x18], R13L	dmb ish
+626	code_126.s	45079	_fn_0x6122b0	0x6123d1: MOV [RAX+0x18], R13L	str w13, [x28, x16]
+627	code_126.s	45080	_fn_0x6122b0	0x6123d1: MOV [RAX+0x18], R13L	b L_tso_done_1136
+628	code_126.s	45082	_fn_0x6122b0	0x6123d1: MOV [RAX+0x18], R13L	add x7, x28, x16
+629	code_126.s	45083	_fn_0x6122b0	0x6123d1: MOV [RAX+0x18], R13L	stlr w13, [x7]
+630	code_126.s	45086	_fn_0x6122b0	0x6123d5: MOV RDX, [RBP+0x10]	mov x16, x25
+631	code_126.s	45088	_fn_0x6122b0	0x6123d5: MOV RDX, [RBP+0x10]	ldr x22, [x28, x16]
+632	code_126.s	45092	_fn_0x6122b0	0x6123d9: MOV [RAX+0x1c], CL	add x7, x28, x16
+633	code_126.s	45093	_fn_0x6122b0	0x6123d9: MOV [RAX+0x1c], CL	stlrb w21, [x7]
+634	code_126.s	45097	_fn_0x6122b0	0x6123dc: MOVZX ECX, [RBP-0x33]	ldrh w21, [x28, x16]
+635	code_126.s	45101	_fn_0x6122b0	0x6123e0: MOV [RAX+0x1d], CX	add x7, x16, #1
+636	code_126.s	45103	_fn_0x6122b0	0x6123e0: MOV [RAX+0x1d], CX	tbz x7, #4, L_tso_ok_1137
+637	code_126.s	45104	_fn_0x6122b0	0x6123e0: MOV [RAX+0x1d], CX	dmb ish
+638	code_126.s	45105	_fn_0x6122b0	0x6123e0: MOV [RAX+0x1d], CX	strh w21, [x28, x16]
+639	code_126.s	45106	_fn_0x6122b0	0x6123e0: MOV [RAX+0x1d], CX	b L_tso_done_1137
+640	code_126.s	45108	_fn_0x6122b0	0x6123e0: MOV [RAX+0x1d], CX	add x7, x28, x16
+641	code_126.s	45109	_fn_0x6122b0	0x6123e0: MOV [RAX+0x1d], CX	stlrh w21, [x7]
+642	code_126.s	45112	_fn_0x6122b0	0x6123e4: MOV CL, [RBP-0x31]	mov x16, x25
+643	code_126.s	45114	_fn_0x6122b0	0x6123e4: MOV CL, [RBP-0x31]	ldrb w16, [x28, x16]
+644	code_126.s	45118	_fn_0x6122b0	0x6123e7: MOV [RAX+0x1f], CL	add x16, x16, #31
+645	code_126.s	45120	_fn_0x6122b0	0x6123e7: MOV [RAX+0x1f], CL	stlrb w21, [x7]
+646	code_126.s	45124	_fn_0x6122b0	0x6123ea: MOV [RAX+0x20], RBX	add x7, x16, #7
+647	code_126.s	45126	_fn_0x6122b0	0x6123ea: MOV [RAX+0x20], RBX	tbz x7, #4, L_tso_ok_1138
+648	code_126.s	45127	_fn_0x6122b0	0x6123ea: MOV [RAX+0x20], RBX	dmb ish
+649	code_126.s	45128	_fn_0x6122b0	0x6123ea: MOV [RAX+0x20], RBX	str x20, [x28, x16]
+650	code_126.s	45129	_fn_0x6122b0	0x6123ea: MOV [RAX+0x20], RBX	b L_tso_done_1138
+651	code_126.s	45131	_fn_0x6122b0	0x6123ea: MOV [RAX+0x20], RBX	add x7, x28, x16
+652	code_126.s	45132	_fn_0x6122b0	0x6123ea: MOV [RAX+0x20], RBX	stlr x20, [x7]
+653	code_126.s	45135	_fn_0x6122b0	0x6123ee: MOV [RAX+0x28], RDX	mov x16, x19
+654	code_126.s	45138	_fn_0x6122b0	0x6123ee: MOV [RAX+0x28], RDX	eor x7, x7, x16
+655	code_126.s	45139	_fn_0x6122b0	0x6123ee: MOV [RAX+0x28], RDX	tbz x7, #4, L_tso_ok_1139
+656	code_126.s	45140	_fn_0x6122b0	0x6123ee: MOV [RAX+0x28], RDX	dmb ish
+657	code_126.s	45141	_fn_0x6122b0	0x6123ee: MOV [RAX+0x28], RDX	str x22, [x28, x16]
+658	code_126.s	45142	_fn_0x6122b0	0x6123ee: MOV [RAX+0x28], RDX	b L_tso_done_1139
+659	code_126.s	45144	_fn_0x6122b0	0x6123ee: MOV [RAX+0x28], RDX	add x7, x28, x16
+660	code_126.s	45145	_fn_0x6122b0	0x6123ee: MOV [RAX+0x28], RDX	stlr x22, [x7]
+661	code_126.s	45148	_fn_0x6122b0	0x6123f2: MOV [RAX], R14	mov x16, x19
+662	code_126.s	45151	_fn_0x6122b0	0x6123f2: MOV [RAX], R14	tbz x7, #4, L_tso_ok_1140
+663	code_126.s	45152	_fn_0x6122b0	0x6123f2: MOV [RAX], R14	dmb ish
+664	code_126.s	45153	_fn_0x6122b0	0x6123f2: MOV [RAX], R14	str x14, [x28, x16]
+665	code_126.s	45154	_fn_0x6122b0	0x6123f2: MOV [RAX], R14	b L_tso_done_1140
+666	code_126.s	45156	_fn_0x6122b0	0x6123f2: MOV [RAX], R14	add x7, x28, x16
+667	code_126.s	45157	_fn_0x6122b0	0x6123f2: MOV [RAX], R14	stlr x14, [x7]
+668	code_126.s	45160	_fn_0x6122b0	0x6123f5: MOV RCX, [R14+0x8]	mov x16, x14
+669	code_126.s	45163	_fn_0x6122b0	0x6123f5: MOV RCX, [R14+0x8]	eor x7, x7, x16
+670	code_126.s	45164	_fn_0x6122b0	0x6123f5: MOV RCX, [R14+0x8]	tbz x7, #4, L_tso_ok_1141
+671	code_126.s	45165	_fn_0x6122b0	0x6123f5: MOV RCX, [R14+0x8]	ldr x21, [x28, x16]
+672	code_126.s	45166	_fn_0x6122b0	0x6123f5: MOV RCX, [R14+0x8]	dmb ishld
+673	code_126.s	45167	_fn_0x6122b0	0x6123f5: MOV RCX, [R14+0x8]	b L_tso_done_1141
+674	code_126.s	45169	_fn_0x6122b0	0x6123f5: MOV RCX, [R14+0x8]	add x7, x28, x16
+675	code_126.s	45170	_fn_0x6122b0	0x6123f5: MOV RCX, [R14+0x8]	ldapr x21, [x7]
+676	code_126.s	45173	_fn_0x6122b0	0x6123f9: MOV [RAX+0x8], RCX	mov x16, x19
+677	code_126.s	45176	_fn_0x6122b0	0x6123f9: MOV [RAX+0x8], RCX	eor x7, x7, x16
+678	code_126.s	45177	_fn_0x6122b0	0x6123f9: MOV [RAX+0x8], RCX	tbz x7, #4, L_tso_ok_1142
+679	code_126.s	45178	_fn_0x6122b0	0x6123f9: MOV [RAX+0x8], RCX	dmb ish
+680	code_126.s	45179	_fn_0x6122b0	0x6123f9: MOV [RAX+0x8], RCX	str x21, [x28, x16]
+681	code_126.s	45180	_fn_0x6122b0	0x6123f9: MOV [RAX+0x8], RCX	b L_tso_done_1142
+682	code_126.s	45182	_fn_0x6122b0	0x6123f9: MOV [RAX+0x8], RCX	add x7, x28, x16
+683	code_126.s	45183	_fn_0x6122b0	0x6123f9: MOV [RAX+0x8], RCX	stlr x21, [x7]
+684	code_126.s	45186	_fn_0x6122b0	0x6123fd: MOV RCX, [R14+0x8]	mov x16, x14
+685	code_126.s	45189	_fn_0x6122b0	0x6123fd: MOV RCX, [R14+0x8]	eor x7, x7, x16
+686	code_126.s	45190	_fn_0x6122b0	0x6123fd: MOV RCX, [R14+0x8]	tbz x7, #4, L_tso_ok_1143
+687	code_126.s	45191	_fn_0x6122b0	0x6123fd: MOV RCX, [R14+0x8]	ldr x21, [x28, x16]
+688	code_126.s	45192	_fn_0x6122b0	0x6123fd: MOV RCX, [R14+0x8]	dmb ishld
+689	code_126.s	45193	_fn_0x6122b0	0x6123fd: MOV RCX, [R14+0x8]	b L_tso_done_1143
+690	code_126.s	45195	_fn_0x6122b0	0x6123fd: MOV RCX, [R14+0x8]	add x7, x28, x16
+691	code_126.s	45196	_fn_0x6122b0	0x6123fd: MOV RCX, [R14+0x8]	ldapr x21, [x7]
+692	code_126.s	45199	_fn_0x6122b0	0x612401: MOV [RCX], RAX	mov x16, x21
+693	code_126.s	45202	_fn_0x6122b0	0x612401: MOV [RCX], RAX	tbz x7, #4, L_tso_ok_1144
+694	code_126.s	45203	_fn_0x6122b0	0x612401: MOV [RCX], RAX	dmb ish
+695	code_126.s	45204	_fn_0x6122b0	0x612401: MOV [RCX], RAX	str x19, [x28, x16]
+696	code_126.s	45205	_fn_0x6122b0	0x612401: MOV [RCX], RAX	b L_tso_done_1144
+697	code_126.s	45207	_fn_0x6122b0	0x612401: MOV [RCX], RAX	add x7, x28, x16
+698	code_126.s	45208	_fn_0x6122b0	0x612401: MOV [RCX], RAX	stlr x19, [x7]
+699	code_126.s	45211	_fn_0x6122b0	0x612404: MOV [R14+0x8], RAX	mov x16, x14
+700	code_126.s	45214	_fn_0x6122b0	0x612404: MOV [R14+0x8], RAX	eor x7, x7, x16
+701	code_126.s	45215	_fn_0x6122b0	0x612404: MOV [R14+0x8], RAX	tbz x7, #4, L_tso_ok_1145
+702	code_126.s	45216	_fn_0x6122b0	0x612404: MOV [R14+0x8], RAX	dmb ish
+703	code_126.s	45217	_fn_0x6122b0	0x612404: MOV [R14+0x8], RAX	str x19, [x28, x16]
+704	code_126.s	45218	_fn_0x6122b0	0x612404: MOV [R14+0x8], RAX	b L_tso_done_1145
+705	code_126.s	45220	_fn_0x6122b0	0x612404: MOV [R14+0x8], RAX	add x7, x28, x16
+706	code_126.s	45221	_fn_0x6122b0	0x612404: MOV [R14+0x8], RAX	stlr x19, [x7]
+707	code_126.s	45224	_fn_0x6122b0	0x612408: INC [R14+0x10]	mov x16, x14
+708	code_126.s	45227	_fn_0x6122b0	0x612408: INC [R14+0x10]	eor x7, x7, x16
+709	code_126.s	45228	_fn_0x6122b0	0x612408: INC [R14+0x10]	tbz x7, #4, L_tso_ok_1146
+710	code_126.s	45229	_fn_0x6122b0	0x612408: INC [R14+0x10]	ldr x17, [x28, x16]
+711	code_126.s	45230	_fn_0x6122b0	0x612408: INC [R14+0x10]	dmb ishld
+712	code_126.s	45231	_fn_0x6122b0	0x612408: INC [R14+0x10]	b L_tso_done_1146
+713	code_126.s	45233	_fn_0x6122b0	0x612408: INC [R14+0x10]	add x7, x28, x16
+714	code_126.s	45234	_fn_0x6122b0	0x612408: INC [R14+0x10]	ldapr x17, [x7]
+715	code_126.s	45236	_fn_0x6122b0	0x612408: INC [R14+0x10]	adds x17, x17, #1
+716	code_126.s	45239	_fn_0x6122b0	0x612408: INC [R14+0x10]	tbz x7, #4, L_tso_ok_1147
+717	code_126.s	45240	_fn_0x6122b0	0x612408: INC [R14+0x10]	dmb ish
+718	code_126.s	45241	_fn_0x6122b0	0x612408: INC [R14+0x10]	str x17, [x28, x16]
+719	code_126.s	45242	_fn_0x6122b0	0x612408: INC [R14+0x10]	b L_tso_done_1147
+720	code_126.s	45244	_fn_0x6122b0	0x612408: INC [R14+0x10]	add x7, x28, x16
+721	code_126.s	45245	_fn_0x6122b0	0x612408: INC [R14+0x10]	stlr x17, [x7]
+722	code_126.s	45248	_fn_0x6122b0	0x61240c: JMP .+196	b L_fn_0x6122b0_loc_0x6124d5
+723	code_126.s	45252	_fn_0x6122b0	0x612411: MOV RBX, [RBP-0x70]	mov x16, x25
+724	code_126.s	45254	_fn_0x6122b0	0x612411: MOV RBX, [RBP-0x70]	ldr x20, [x28, x16]
+725	code_126.s	45258	_fn_0x6122b0	0x612415: LEA RDX, [RIP+0x17345f8]	mov x22, x16
+726	code_126.s	45264	_fn_0x6122b0	0x612423: MOV R13, R9	mov x13, x9
+727	code_126.s	45268	_fn_0x6122b0	0x612426: MOV RDI, [RBX+0x8]	add x7, x16, #7
+728	code_126.s	45270	_fn_0x6122b0	0x612426: MOV RDI, [RBX+0x8]	tbz x7, #4, L_tso_ok_1148
+729	code_126.s	45271	_fn_0x6122b0	0x612426: MOV RDI, [RBX+0x8]	ldr x24, [x28, x16]
+730	code_126.s	45272	_fn_0x6122b0	0x612426: MOV RDI, [RBX+0x8]	dmb ishld
+731	code_126.s	45273	_fn_0x6122b0	0x612426: MOV RDI, [RBX+0x8]	b L_tso_done_1148
+732	code_126.s	45275	_fn_0x6122b0	0x612426: MOV RDI, [RBX+0x8]	add x7, x28, x16
+733	code_126.s	45276	_fn_0x6122b0	0x612426: MOV RDI, [RBX+0x8]	ldapr x24, [x7]
+734	code_126.s	45279	_fn_0x6122b0	0x61242a: MOV RAX, [RDI]	mov x16, x24
+735	code_126.s	45282	_fn_0x6122b0	0x61242a: MOV RAX, [RDI]	tbz x7, #4, L_tso_ok_1149
+736	code_126.s	45283	_fn_0x6122b0	0x61242a: MOV RAX, [RDI]	ldr x19, [x28, x16]
+737	code_126.s	45284	_fn_0x6122b0	0x61242a: MOV RAX, [RDI]	dmb ishld
+738	code_126.s	45285	_fn_0x6122b0	0x61242a: MOV RAX, [RDI]	b L_tso_done_1149
+739	code_126.s	45287	_fn_0x6122b0	0x61242a: MOV RAX, [RDI]	add x7, x28, x16
+740	code_126.s	45288	_fn_0x6122b0	0x61242a: MOV RAX, [RDI]	ldapr x19, [x7]
+741	code_126.s	45291	_fn_0x6122b0	0x61242d: CALL [RAX+0x10]	mov x16, x19
+742	code_126.s	45294	_fn_0x6122b0	0x61242d: CALL [RAX+0x10]	eor x7, x7, x16
+743	code_126.s	45295	_fn_0x6122b0	0x61242d: CALL [RAX+0x10]	tbz x7, #4, L_tso_ok_1150
+744	code_126.s	45296	_fn_0x6122b0	0x61242d: CALL [RAX+0x10]	ldr x0, [x28, x16]
+745	code_126.s	45297	_fn_0x6122b0	0x61242d: CALL [RAX+0x10]	dmb ishld
+746	code_126.s	45298	_fn_0x6122b0	0x61242d: CALL [RAX+0x10]	b L_tso_done_1150
+747	code_126.s	45300	_fn_0x6122b0	0x61242d: CALL [RAX+0x10]	add x7, x28, x16
+748	code_126.s	45301	_fn_0x6122b0	0x61242d: CALL [RAX+0x10]	ldapr x0, [x7]
+749	code_126.s	45303	_fn_0x6122b0	0x61242d: CALL [RAX+0x10]	sub x26, x26, #8
+750	code_126.s	45306	_fn_0x6122b0	0x61242d: CALL [RAX+0x10]	str x16, [x28, x26]
+751	code_126.s	45307	_fn_0x6122b0	0x61242d: CALL [RAX+0x10]	bl _recomp_indirect_call
+752	code_126.s	45311	_fn_0x6122b0	0x612430: MOV RDI, [RBX+0x8]	add x7, x16, #7
+753	code_126.s	45313	_fn_0x6122b0	0x612430: MOV RDI, [RBX+0x8]	tbz x7, #4, L_tso_ok_1151
+754	code_126.s	45314	_fn_0x6122b0	0x612430: MOV RDI, [RBX+0x8]	ldr x24, [x28, x16]
+755	code_126.s	45315	_fn_0x6122b0	0x612430: MOV RDI, [RBX+0x8]	dmb ishld
+756	code_126.s	45316	_fn_0x6122b0	0x612430: MOV RDI, [RBX+0x8]	b L_tso_done_1151
+757	code_126.s	45318	_fn_0x6122b0	0x612430: MOV RDI, [RBX+0x8]	add x7, x28, x16
+758	code_126.s	45319	_fn_0x6122b0	0x612430: MOV RDI, [RBX+0x8]	ldapr x24, [x7]
+759	code_126.s	45322	_fn_0x6122b0	0x612434: MOV [RAX+0x10], 0x0	mov x17, #0
+760	code_126.s	45325	_fn_0x6122b0	0x612434: MOV [RAX+0x10], 0x0	add x7, x16, #7
+761	code_126.s	45327	_fn_0x6122b0	0x612434: MOV [RAX+0x10], 0x0	tbz x7, #4, L_tso_ok_1152
+762	code_126.s	45328	_fn_0x6122b0	0x612434: MOV [RAX+0x10], 0x0	dmb ish
+763	code_126.s	45329	_fn_0x6122b0	0x612434: MOV [RAX+0x10], 0x0	str x17, [x28, x16]
+764	code_126.s	45330	_fn_0x6122b0	0x612434: MOV [RAX+0x10], 0x0	b L_tso_done_1152
+765	code_126.s	45332	_fn_0x6122b0	0x612434: MOV [RAX+0x10], 0x0	add x7, x28, x16
+766	code_126.s	45333	_fn_0x6122b0	0x612434: MOV [RAX+0x10], 0x0	stlr x17, [x7]
+767	code_126.s	45336	_fn_0x6122b0	0x61243c: MOV R15, RAX	mov x15, x19
+768	code_126.s	45342	_fn_0x6122b0	0x612446: XOR ECX, ECX	eor w21, w21, w21
+769	code_126.s	45346	_fn_0x6122b0	0x612448: MOV [RAX+0x18], RDI	add x7, x16, #7
+770	code_126.s	45348	_fn_0x6122b0	0x612448: MOV [RAX+0x18], RDI	tbz x7, #4, L_tso_ok_1153
+771	code_126.s	45349	_fn_0x6122b0	0x612448: MOV [RAX+0x18], RDI	dmb ish
+772	code_126.s	45350	_fn_0x6122b0	0x612448: MOV [RAX+0x18], RDI	str x24, [x28, x16]
+773	code_126.s	45351	_fn_0x6122b0	0x612448: MOV [RAX+0x18], RDI	b L_tso_done_1153
+774	code_126.s	45353	_fn_0x6122b0	0x612448: MOV [RAX+0x18], RDI	add x7, x28, x16
+775	code_126.s	45354	_fn_0x6122b0	0x612448: MOV [RAX+0x18], RDI	stlr x24, [x7]
+776	code_126.s	45357	_fn_0x6122b0	0x61244c: MOV [RAX+0x20], 0x0	mov w17, #0x0
+777	code_126.s	45360	_fn_0x6122b0	0x61244c: MOV [RAX+0x20], 0x0	add x7, x16, #3
+778	code_126.s	45362	_fn_0x6122b0	0x61244c: MOV [RAX+0x20], 0x0	tbz x7, #4, L_tso_ok_1154
+779	code_126.s	45363	_fn_0x6122b0	0x61244c: MOV [RAX+0x20], 0x0	dmb ish
+780	code_126.s	45364	_fn_0x6122b0	0x61244c: MOV [RAX+0x20], 0x0	str w17, [x28, x16]
+781	code_126.s	45365	_fn_0x6122b0	0x61244c: MOV [RAX+0x20], 0x0	b L_tso_done_1154
+782	code_126.s	45367	_fn_0x6122b0	0x61244c: MOV [RAX+0x20], 0x0	add x7, x28, x16
+783	code_126.s	45368	_fn_0x6122b0	0x61244c: MOV [RAX+0x20], 0x0	stlr w17, [x7]
+784	code_126.s	45371	_fn_0x6122b0	0x612453: MOV [RAX], RAX	mov x16, x19
+785	code_126.s	45374	_fn_0x6122b0	0x612453: MOV [RAX], RAX	tbz x7, #4, L_tso_ok_1155
+786	code_126.s	45375	_fn_0x6122b0	0x612453: MOV [RAX], RAX	dmb ish
+787	code_126.s	45376	_fn_0x6122b0	0x612453: MOV [RAX], RAX	str x19, [x28, x16]
+788	code_126.s	45377	_fn_0x6122b0	0x612453: MOV [RAX], RAX	b L_tso_done_1155
+789	code_126.s	45379	_fn_0x6122b0	0x612453: MOV [RAX], RAX	add x7, x28, x16
+790	code_126.s	45380	_fn_0x6122b0	0x612453: MOV [RAX], RAX	stlr x19, [x7]
+791	code_126.s	45383	_fn_0x6122b0	0x612456: MOV [RAX+0x8], RAX	mov x16, x19
+792	code_126.s	45386	_fn_0x6122b0	0x612456: MOV [RAX+0x8], RAX	eor x7, x7, x16
+793	code_126.s	45387	_fn_0x6122b0	0x612456: MOV [RAX+0x8], RAX	tbz x7, #4, L_tso_ok_1156
+794	code_126.s	45388	_fn_0x6122b0	0x612456: MOV [RAX+0x8], RAX	dmb ish
+795	code_126.s	45389	_fn_0x6122b0	0x612456: MOV [RAX+0x8], RAX	str x19, [x28, x16]
+796	code_126.s	45390	_fn_0x6122b0	0x612456: MOV [RAX+0x8], RAX	b L_tso_done_1156
+797	code_126.s	45392	_fn_0x6122b0	0x612456: MOV [RAX+0x8], RAX	add x7, x28, x16
+798	code_126.s	45393	_fn_0x6122b0	0x612456: MOV [RAX+0x8], RAX	stlr x19, [x7]
+799	code_126.s	45396	_fn_0x6122b0	0x61245a: MOV RAX, [RDI]	mov x16, x24
+800	code_126.s	45399	_fn_0x6122b0	0x61245a: MOV RAX, [RDI]	tbz x7, #4, L_tso_ok_1157
+801	code_126.s	45400	_fn_0x6122b0	0x61245a: MOV RAX, [RDI]	ldr x19, [x28, x16]
+802	code_126.s	45401	_fn_0x6122b0	0x61245a: MOV RAX, [RDI]	dmb ishld
+803	code_126.s	45402	_fn_0x6122b0	0x61245a: MOV RAX, [RDI]	b L_tso_done_1157
+804	code_126.s	45404	_fn_0x6122b0	0x61245a: MOV RAX, [RDI]	add x7, x28, x16
+805	code_126.s	45405	_fn_0x6122b0	0x61245a: MOV RAX, [RDI]	ldapr x19, [x7]
+806	code_126.s	45408	_fn_0x6122b0	0x61245d: CALL [RAX+0x10]	mov x16, x19
+807	code_126.s	45411	_fn_0x6122b0	0x61245d: CALL [RAX+0x10]	eor x7, x7, x16
+808	code_126.s	45412	_fn_0x6122b0	0x61245d: CALL [RAX+0x10]	tbz x7, #4, L_tso_ok_1158
+809	code_126.s	45413	_fn_0x6122b0	0x61245d: CALL [RAX+0x10]	ldr x0, [x28, x16]
+810	code_126.s	45414	_fn_0x6122b0	0x61245d: CALL [RAX+0x10]	dmb ishld
+811	code_126.s	45415	_fn_0x6122b0	0x61245d: CALL [RAX+0x10]	b L_tso_done_1158
+812	code_126.s	45417	_fn_0x6122b0	0x61245d: CALL [RAX+0x10]	add x7, x28, x16
+813	code_126.s	45418	_fn_0x6122b0	0x61245d: CALL [RAX+0x10]	ldapr x0, [x7]
+814	code_126.s	45420	_fn_0x6122b0	0x61245d: CALL [RAX+0x10]	sub x26, x26, #8
+815	code_126.s	45423	_fn_0x6122b0	0x61245d: CALL [RAX+0x10]	str x16, [x28, x26]
+816	code_126.s	45424	_fn_0x6122b0	0x61245d: CALL [RAX+0x10]	bl _recomp_indirect_call
+817	code_126.s	45428	_fn_0x6122b0	0x612460: MOV ECX, [RBP+0x20]	ldr w21, [x28, x16]
+818	code_126.s	45432	_fn_0x6122b0	0x612463: MOV [RAX+0x10], R12	add x7, x16, #7
+819	code_126.s	45434	_fn_0x6122b0	0x612463: MOV [RAX+0x10], R12	tbz x7, #4, L_tso_ok_1159
+820	code_126.s	45435	_fn_0x6122b0	0x612463: MOV [RAX+0x10], R12	dmb ish
+821	code_126.s	45436	_fn_0x6122b0	0x612463: MOV [RAX+0x10], R12	str x12, [x28, x16]
+822	code_126.s	45437	_fn_0x6122b0	0x612463: MOV [RAX+0x10], R12	b L_tso_done_1159
+823	code_126.s	45439	_fn_0x6122b0	0x612463: MOV [RAX+0x10], R12	add x7, x28, x16
+824	code_126.s	45440	_fn_0x6122b0	0x612463: MOV [RAX+0x10], R12	stlr x12, [x7]
+825	code_126.s	45443	_fn_0x6122b0	0x612467: MOV RDX, [RBP+0x10]	mov x16, x25
+826	code_126.s	45445	_fn_0x6122b0	0x612467: MOV RDX, [RBP+0x10]	ldr x22, [x28, x16]
+827	code_126.s	45449	_fn_0x6122b0	0x61246b: LEA RDI, [RBP-0x50]	mov x24, x16
+828	code_126.s	45454	_fn_0x6122b0	0x612472: MOV [RAX+0x18], ECX	mov x16, x19
+829	code_126.s	45457	_fn_0x6122b0	0x612472: MOV [RAX+0x18], ECX	eor x7, x7, x16
+830	code_126.s	45458	_fn_0x6122b0	0x612472: MOV [RAX+0x18], ECX	tbz x7, #4, L_tso_ok_1160
+831	code_126.s	45459	_fn_0x6122b0	0x612472: MOV [RAX+0x18], ECX	dmb ish
+832	code_126.s	45460	_fn_0x6122b0	0x612472: MOV [RAX+0x18], ECX	str w21, [x28, x16]
+833	code_126.s	45461	_fn_0x6122b0	0x612472: MOV [RAX+0x18], ECX	b L_tso_done_1160
+834	code_126.s	45463	_fn_0x6122b0	0x612472: MOV [RAX+0x18], ECX	add x7, x28, x16
+835	code_126.s	45464	_fn_0x6122b0	0x612472: MOV [RAX+0x18], ECX	stlr w21, [x7]
+836	code_126.s	45467	_fn_0x6122b0	0x612475: MOV CL, [RBP+0x18]	mov x16, x25
+837	code_126.s	45469	_fn_0x6122b0	0x612475: MOV CL, [RBP+0x18]	ldrb w16, [x28, x16]
+838	code_126.s	45473	_fn_0x6122b0	0x612478: MOV [RAX+0x1c], CL	add x16, x16, #28
+839	code_126.s	45475	_fn_0x6122b0	0x612478: MOV [RAX+0x1c], CL	stlrb w21, [x7]
+840	code_126.s	45479	_fn_0x6122b0	0x61247b: MOVZX ECX, [RBP-0x33]	ldrh w21, [x28, x16]
+841	code_126.s	45483	_fn_0x6122b0	0x61247f: MOV [RAX+0x1d], CX	add x7, x16, #1
+842	code_126.s	45485	_fn_0x6122b0	0x61247f: MOV [RAX+0x1d], CX	tbz x7, #4, L_tso_ok_1161
+843	code_126.s	45486	_fn_0x6122b0	0x61247f: MOV [RAX+0x1d], CX	dmb ish
+844	code_126.s	45487	_fn_0x6122b0	0x61247f: MOV [RAX+0x1d], CX	strh w21, [x28, x16]
+845	code_126.s	45488	_fn_0x6122b0	0x61247f: MOV [RAX+0x1d], CX	b L_tso_done_1161
+846	code_126.s	45490	_fn_0x6122b0	0x61247f: MOV [RAX+0x1d], CX	add x7, x28, x16
+847	code_126.s	45491	_fn_0x6122b0	0x61247f: MOV [RAX+0x1d], CX	stlrh w21, [x7]
+848	code_126.s	45494	_fn_0x6122b0	0x612483: MOV CL, [RBP-0x31]	mov x16, x25
+849	code_126.s	45496	_fn_0x6122b0	0x612483: MOV CL, [RBP-0x31]	ldrb w16, [x28, x16]
+850	code_126.s	45500	_fn_0x6122b0	0x612486: MOV [RAX+0x1f], CL	add x16, x16, #31
+851	code_126.s	45502	_fn_0x6122b0	0x612486: MOV [RAX+0x1f], CL	stlrb w21, [x7]
+852	code_126.s	45506	_fn_0x6122b0	0x612489: MOV [RAX+0x20], R13	add x7, x16, #7
+853	code_126.s	45508	_fn_0x6122b0	0x612489: MOV [RAX+0x20], R13	tbz x7, #4, L_tso_ok_1162
+854	code_126.s	45509	_fn_0x6122b0	0x612489: MOV [RAX+0x20], R13	dmb ish
+855	code_126.s	45510	_fn_0x6122b0	0x612489: MOV [RAX+0x20], R13	str x13, [x28, x16]
+856	code_126.s	45511	_fn_0x6122b0	0x612489: MOV [RAX+0x20], R13	b L_tso_done_1162
+857	code_126.s	45513	_fn_0x6122b0	0x612489: MOV [RAX+0x20], R13	add x7, x28, x16
+858	code_126.s	45514	_fn_0x6122b0	0x612489: MOV [RAX+0x20], R13	stlr x13, [x7]
+859	code_126.s	45517	_fn_0x6122b0	0x61248d: MOV [RAX+0x28], RDX	mov x16, x19
+860	code_126.s	45520	_fn_0x6122b0	0x61248d: MOV [RAX+0x28], RDX	eor x7, x7, x16
+861	code_126.s	45521	_fn_0x6122b0	0x61248d: MOV [RAX+0x28], RDX	tbz x7, #4, L_tso_ok_1163
+862	code_126.s	45522	_fn_0x6122b0	0x61248d: MOV [RAX+0x28], RDX	dmb ish
+863	code_126.s	45523	_fn_0x6122b0	0x61248d: MOV [RAX+0x28], RDX	str x22, [x28, x16]
+864	code_126.s	45524	_fn_0x6122b0	0x61248d: MOV [RAX+0x28], RDX	b L_tso_done_1163
+865	code_126.s	45526	_fn_0x6122b0	0x61248d: MOV [RAX+0x28], RDX	add x7, x28, x16
+866	code_126.s	45527	_fn_0x6122b0	0x61248d: MOV [RAX+0x28], RDX	stlr x22, [x7]
+867	code_126.s	45530	_fn_0x6122b0	0x612491: MOV [RAX], R15	mov x16, x19
+868	code_126.s	45533	_fn_0x6122b0	0x612491: MOV [RAX], R15	tbz x7, #4, L_tso_ok_1164
+869	code_126.s	45534	_fn_0x6122b0	0x612491: MOV [RAX], R15	dmb ish
+870	code_126.s	45535	_fn_0x6122b0	0x612491: MOV [RAX], R15	str x15, [x28, x16]
+871	code_126.s	45536	_fn_0x6122b0	0x612491: MOV [RAX], R15	b L_tso_done_1164
+872	code_126.s	45538	_fn_0x6122b0	0x612491: MOV [RAX], R15	add x7, x28, x16
+873	code_126.s	45539	_fn_0x6122b0	0x612491: MOV [RAX], R15	stlr x15, [x7]
+874	code_126.s	45542	_fn_0x6122b0	0x612494: LEA RDX, [RBP-0x60]	mov x16, x25
+875	code_126.s	45546	_fn_0x6122b0	0x612498: MOV RCX, [R15+0x8]	mov x16, x15
+876	code_126.s	45549	_fn_0x6122b0	0x612498: MOV RCX, [R15+0x8]	eor x7, x7, x16
+877	code_126.s	45550	_fn_0x6122b0	0x612498: MOV RCX, [R15+0x8]	tbz x7, #4, L_tso_ok_1165
+878	code_126.s	45551	_fn_0x6122b0	0x612498: MOV RCX, [R15+0x8]	ldr x21, [x28, x16]
+879	code_126.s	45552	_fn_0x6122b0	0x612498: MOV RCX, [R15+0x8]	dmb ishld
+880	code_126.s	45553	_fn_0x6122b0	0x612498: MOV RCX, [R15+0x8]	b L_tso_done_1165
+881	code_126.s	45555	_fn_0x6122b0	0x612498: MOV RCX, [R15+0x8]	add x7, x28, x16
+882	code_126.s	45556	_fn_0x6122b0	0x612498: MOV RCX, [R15+0x8]	ldapr x21, [x7]
+883	code_126.s	45559	_fn_0x6122b0	0x61249c: MOV R9, RDX	mov x9, x22
+884	code_126.s	45563	_fn_0x6122b0	0x61249f: MOV [RAX+0x8], RCX	add x7, x16, #7
+885	code_126.s	45565	_fn_0x6122b0	0x61249f: MOV [RAX+0x8], RCX	tbz x7, #4, L_tso_ok_1166
+886	code_126.s	45566	_fn_0x6122b0	0x61249f: MOV [RAX+0x8], RCX	dmb ish
+887	code_126.s	45567	_fn_0x6122b0	0x61249f: MOV [RAX+0x8], RCX	str x21, [x28, x16]
+888	code_126.s	45568	_fn_0x6122b0	0x61249f: MOV [RAX+0x8], RCX	b L_tso_done_1166
+889	code_126.s	45570	_fn_0x6122b0	0x61249f: MOV [RAX+0x8], RCX	add x7, x28, x16
+890	code_126.s	45571	_fn_0x6122b0	0x61249f: MOV [RAX+0x8], RCX	stlr x21, [x7]
+891	code_126.s	45574	_fn_0x6122b0	0x6124a3: MOV RCX, [R15+0x8]	mov x16, x15
+892	code_126.s	45577	_fn_0x6122b0	0x6124a3: MOV RCX, [R15+0x8]	eor x7, x7, x16
+893	code_126.s	45578	_fn_0x6122b0	0x6124a3: MOV RCX, [R15+0x8]	tbz x7, #4, L_tso_ok_1167
+894	code_126.s	45579	_fn_0x6122b0	0x6124a3: MOV RCX, [R15+0x8]	ldr x21, [x28, x16]
+895	code_126.s	45580	_fn_0x6122b0	0x6124a3: MOV RCX, [R15+0x8]	dmb ishld
+896	code_126.s	45581	_fn_0x6122b0	0x6124a3: MOV RCX, [R15+0x8]	b L_tso_done_1167
+897	code_126.s	45583	_fn_0x6122b0	0x6124a3: MOV RCX, [R15+0x8]	add x7, x28, x16
+898	code_126.s	45584	_fn_0x6122b0	0x6124a3: MOV RCX, [R15+0x8]	ldapr x21, [x7]
+899	code_126.s	45587	_fn_0x6122b0	0x6124a7: MOV [RCX], RAX	mov x16, x21
+900	code_126.s	45590	_fn_0x6122b0	0x6124a7: MOV [RCX], RAX	tbz x7, #4, L_tso_ok_1168
+901	code_126.s	45591	_fn_0x6122b0	0x6124a7: MOV [RCX], RAX	dmb ish
+902	code_126.s	45592	_fn_0x6122b0	0x6124a7: MOV [RCX], RAX	str x19, [x28, x16]
+903	code_126.s	45593	_fn_0x6122b0	0x6124a7: MOV [RCX], RAX	b L_tso_done_1168
+904	code_126.s	45595	_fn_0x6122b0	0x6124a7: MOV [RCX], RAX	add x7, x28, x16
+905	code_126.s	45596	_fn_0x6122b0	0x6124a7: MOV [RCX], RAX	stlr x19, [x7]
+906	code_126.s	45599	_fn_0x6122b0	0x6124aa: MOV [R15+0x8], RAX	mov x16, x15
+907	code_126.s	45602	_fn_0x6122b0	0x6124aa: MOV [R15+0x8], RAX	eor x7, x7, x16
+908	code_126.s	45603	_fn_0x6122b0	0x6124aa: MOV [R15+0x8], RAX	tbz x7, #4, L_tso_ok_1169
+909	code_126.s	45604	_fn_0x6122b0	0x6124aa: MOV [R15+0x8], RAX	dmb ish
+910	code_126.s	45605	_fn_0x6122b0	0x6124aa: MOV [R15+0x8], RAX	str x19, [x28, x16]
+911	code_126.s	45606	_fn_0x6122b0	0x6124aa: MOV [R15+0x8], RAX	b L_tso_done_1169
+912	code_126.s	45608	_fn_0x6122b0	0x6124aa: MOV [R15+0x8], RAX	add x7, x28, x16
+913	code_126.s	45609	_fn_0x6122b0	0x6124aa: MOV [R15+0x8], RAX	stlr x19, [x7]
+914	code_126.s	45612	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	mov x16, x15
+915	code_126.s	45615	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	eor x7, x7, x16
+916	code_126.s	45616	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	tbz x7, #4, L_tso_ok_1170
+917	code_126.s	45617	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	ldr x17, [x28, x16]
+918	code_126.s	45618	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	dmb ishld
+919	code_126.s	45619	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	b L_tso_done_1170
+920	code_126.s	45621	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	add x7, x28, x16
+921	code_126.s	45622	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	ldapr x17, [x7]
+922	code_126.s	45624	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	adds x17, x17, #1
+923	code_126.s	45627	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	tbz x7, #4, L_tso_ok_1171
+924	code_126.s	45628	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	dmb ish
+925	code_126.s	45629	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	str x17, [x28, x16]
+926	code_126.s	45630	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	b L_tso_done_1171
+927	code_126.s	45632	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	add x7, x28, x16
+928	code_126.s	45633	_fn_0x6122b0	0x6124ae: INC [R15+0x10]	stlr x17, [x7]
+929	code_126.s	45636	_fn_0x6122b0	0x6124b2: MOV [RBP-0x60], R14L	mov x16, x25
+930	code_126.s	45638	_fn_0x6122b0	0x6124b2: MOV [RBP-0x60], R14L	str w14, [x28, x16]
+931	code_126.s	45642	_fn_0x6122b0	0x6124b6: MOV [RBP-0x58], R15	str x15, [x28, x16]
+932	code_126.s	45646	_fn_0x6122b0	0x6124ba: MOV R15, [RIP+0x1f8863f]	add x7, x16, #7
+933	code_126.s	45648	_fn_0x6122b0	0x6124ba: MOV R15, [RIP+0x1f8863f]	tbz x7, #4, L_tso_ok_1172
+934	code_126.s	45649	_fn_0x6122b0	0x6124ba: MOV R15, [RIP+0x1f8863f]	ldr x15, [x28, x16]
+935	code_126.s	45650	_fn_0x6122b0	0x6124ba: MOV R15, [RIP+0x1f8863f]	dmb ishld
+936	code_126.s	45651	_fn_0x6122b0	0x6124ba: MOV R15, [RIP+0x1f8863f]	b L_tso_done_1172
+937	code_126.s	45653	_fn_0x6122b0	0x6124ba: MOV R15, [RIP+0x1f8863f]	add x7, x28, x16
+938	code_126.s	45654	_fn_0x6122b0	0x6124ba: MOV R15, [RIP+0x1f8863f]	ldapr x15, [x7]
+939	code_126.s	45657	_fn_0x6122b0	0x6124c1: MOV ECX, R14L	mov w21, w14
+940	code_126.s	45661	_fn_0x6122b0	0x6124c4: MOV [RSP+Reg(0)], 0x0	str x17, [x28, x16]
+941	code_126.s	45665	_fn_0x6122b0	0x6124cc: MOV RSI, [RBP-0x78]	ldr x23, [x28, x16]
+942	code_126.s	45669	_fn_0x6122b0	0x6124d0: CALL .+1499	movk x16, #0x61, lsl #16
+943	code_126.s	45670	_fn_0x6122b0	0x6124d0: CALL .+1499	str x16, [x28, x26]
+944	code_126.s	45671	_fn_0x6122b0	0x6124d0: CALL .+1499	bl _fn_0x612ab0
+945	code_126.s	45675	_fn_0x6122b0	0x6124d5: MOV RAX, [RBP-0x70]	mov x16, x25
+946	code_126.s	45677	_fn_0x6122b0	0x6124d5: MOV RAX, [RBP-0x70]	ldr x19, [x28, x16]
+947	code_126.s	45681	_fn_0x6122b0	0x6124d9: CMP [RAX+0x120], 0x0	add x7, x28, x16
+948	code_126.s	45682	_fn_0x6122b0	0x6124d9: CMP [RAX+0x120], 0x0	ldaprb w17, [x7]
+949	code_126.s	45685	_fn_0x6122b0	0x6124d9: CMP [RAX+0x120], 0x0	subs w17, w17, w0, lsl #24
+950	code_126.s	45687	_fn_0x6122b0	0x6124e0: JE .+9	b.eq L_fn_0x6122b0_loc_0x6124eb
+951	code_126.s	45691	_fn_0x6122b0	0x6124e2: MOV RDI, [RBP-0x80]	mov x16, x25
+952	code_126.s	45693	_fn_0x6122b0	0x6124e2: MOV RDI, [RBP-0x80]	ldr x24, [x28, x16]
+953	code_126.s	45697	_fn_0x6122b0	0x6124e6: CALL .-6183803	movk x16, #0x61, lsl #16
+954	code_126.s	45698	_fn_0x6122b0	0x6124e6: CALL .-6183803	str x16, [x28, x26]
+955	code_126.s	45699	_fn_0x6122b0	0x6124e6: CALL .-6183803	bl _fn_0x2c970
+956	code_126.s	45703	_fn_0x6122b0	0x6124eb: MOV RAX, [R15]	mov x16, x15
+957	code_126.s	45706	_fn_0x6122b0	0x6124eb: MOV RAX, [R15]	tbz x7, #4, L_tso_ok_1173
+958	code_126.s	45707	_fn_0x6122b0	0x6124eb: MOV RAX, [R15]	ldr x19, [x28, x16]
+959	code_126.s	45708	_fn_0x6122b0	0x6124eb: MOV RAX, [R15]	dmb ishld
+960	code_126.s	45709	_fn_0x6122b0	0x6124eb: MOV RAX, [R15]	b L_tso_done_1173
+961	code_126.s	45711	_fn_0x6122b0	0x6124eb: MOV RAX, [R15]	add x7, x28, x16
+962	code_126.s	45712	_fn_0x6122b0	0x6124eb: MOV RAX, [R15]	ldapr x19, [x7]
+963	code_126.s	45715	_fn_0x6122b0	0x6124ee: CMP RAX, [RBP-0x30]	mov x16, x25
+964	code_126.s	45717	_fn_0x6122b0	0x6124ee: CMP RAX, [RBP-0x30]	ldr x16, [x28, x16]
+965	code_126.s	45720	_fn_0x6122b0	0x6124f2: JNE .+124	b.ne L_fn_0x6122b0_loc_0x612570
+966	code_126.s	45724	_fn_0x6122b0	0x6124f4: ADD RSP, 0x68	adds x26, x26, #104
+967	code_126.s	45726	_fn_0x6122b0	0x6124f8: POP RBX	ldr x20, [x28, x26]
+968	code_126.s	45729	_fn_0x6122b0	0x6124f9: POP R12	ldr x12, [x28, x26]
+969	code_126.s	45732	_fn_0x6122b0	0x6124fb: POP R13	ldr x13, [x28, x26]
+970	code_126.s	45735	_fn_0x6122b0	0x6124fd: POP R14	ldr x14, [x28, x26]
+971	code_126.s	45738	_fn_0x6122b0	0x6124ff: POP R15	ldr x15, [x28, x26]
+972	code_126.s	45741	_fn_0x6122b0	0x612501: POP RBP	ldr x25, [x28, x26]
+973	code_126.s	45744	_fn_0x6122b0	0x612502: RET	ldr x16, [x28, x26]
+974	code_126.s	45746	_fn_0x6122b0	0x612502: RET	ldr x30, [sp], #16
+975	code_126.s	45747	_fn_0x6122b0	0x612502: RET	ret
+976	code_126.s	45751	_fn_0x6122b0	0x612503: MOV RDI, [R14+0x18]	mov x16, x14
+977	code_126.s	45754	_fn_0x6122b0	0x612503: MOV RDI, [R14+0x18]	eor x7, x7, x16
+978	code_126.s	45755	_fn_0x6122b0	0x612503: MOV RDI, [R14+0x18]	tbz x7, #4, L_tso_ok_1174
+979	code_126.s	45756	_fn_0x6122b0	0x612503: MOV RDI, [R14+0x18]	ldr x24, [x28, x16]
+980	code_126.s	45757	_fn_0x6122b0	0x612503: MOV RDI, [R14+0x18]	dmb ishld
+981	code_126.s	45758	_fn_0x6122b0	0x612503: MOV RDI, [R14+0x18]	b L_tso_done_1174
+982	code_126.s	45760	_fn_0x6122b0	0x612503: MOV RDI, [R14+0x18]	add x7, x28, x16
+983	code_126.s	45761	_fn_0x6122b0	0x612503: MOV RDI, [R14+0x18]	ldapr x24, [x7]
+984	code_126.s	45764	_fn_0x6122b0	0x612507: MOV ECX, [R14+0x20]	mov x16, x14
+985	code_126.s	45767	_fn_0x6122b0	0x612507: MOV ECX, [R14+0x20]	eor x7, x7, x16
+986	code_126.s	45768	_fn_0x6122b0	0x612507: MOV ECX, [R14+0x20]	tbz x7, #4, L_tso_ok_1175
+987	code_126.s	45769	_fn_0x6122b0	0x612507: MOV ECX, [R14+0x20]	ldr w21, [x28, x16]
+988	code_126.s	45770	_fn_0x6122b0	0x612507: MOV ECX, [R14+0x20]	dmb ishld
+989	code_126.s	45771	_fn_0x6122b0	0x612507: MOV ECX, [R14+0x20]	b L_tso_done_1175
+990	code_126.s	45773	_fn_0x6122b0	0x612507: MOV ECX, [R14+0x20]	add x7, x28, x16
+991	code_126.s	45774	_fn_0x6122b0	0x612507: MOV ECX, [R14+0x20]	ldapr w21, [x7]
+992	code_126.s	45777	_fn_0x6122b0	0x61250b: MOV ESI, 0x30	mov w23, #0x30
+993	code_126.s	45782	_fn_0x6122b0	0x612512: MOV RAX, [RDI]	add x7, x16, #7
+994	code_126.s	45784	_fn_0x6122b0	0x612512: MOV RAX, [RDI]	tbz x7, #4, L_tso_ok_1176
+995	code_126.s	45785	_fn_0x6122b0	0x612512: MOV RAX, [RDI]	ldr x19, [x28, x16]
+996	code_126.s	45786	_fn_0x6122b0	0x612512: MOV RAX, [RDI]	dmb ishld
+997	code_126.s	45787	_fn_0x6122b0	0x612512: MOV RAX, [RDI]	b L_tso_done_1176
+998	code_126.s	45789	_fn_0x6122b0	0x612512: MOV RAX, [RDI]	add x7, x28, x16
+999	code_126.s	45790	_fn_0x6122b0	0x612512: MOV RAX, [RDI]	ldapr x19, [x7]
+1000	code_126.s	45793	_fn_0x6122b0	0x612515: CALL [RAX+0x10]	mov x16, x19
+1001	code_126.s	45796	_fn_0x6122b0	0x612515: CALL [RAX+0x10]	eor x7, x7, x16
+1002	code_126.s	45797	_fn_0x6122b0	0x612515: CALL [RAX+0x10]	tbz x7, #4, L_tso_ok_1177
+1003	code_126.s	45798	_fn_0x6122b0	0x612515: CALL [RAX+0x10]	ldr x0, [x28, x16]
+1004	code_126.s	45799	_fn_0x6122b0	0x612515: CALL [RAX+0x10]	dmb ishld
+1005	code_126.s	45800	_fn_0x6122b0	0x612515: CALL [RAX+0x10]	b L_tso_done_1177
+1006	code_126.s	45802	_fn_0x6122b0	0x612515: CALL [RAX+0x10]	add x7, x28, x16
+1007	code_126.s	45803	_fn_0x6122b0	0x612515: CALL [RAX+0x10]	ldapr x0, [x7]
+1008	code_126.s	45805	_fn_0x6122b0	0x612515: CALL [RAX+0x10]	sub x26, x26, #8
+1009	code_126.s	45808	_fn_0x6122b0	0x612515: CALL [RAX+0x10]	str x16, [x28, x26]
+1010	code_126.s	45809	_fn_0x6122b0	0x612515: CALL [RAX+0x10]	bl _recomp_indirect_call
+1011	code_126.s	45813	_fn_0x6122b0	0x612518: MOV R13L, [RBP+0x20]	ldr w13, [x28, x16]
+1012	code_126.s	45817	_fn_0x6122b0	0x61251c: MOV CL, [RBP+0x18]	ldrb w16, [x28, x16]
+1013	code_126.s	45821	_fn_0x6122b0	0x61251f: MOV [RAX+0x10], R12	add x16, x16, #16
+1014	code_126.s	45824	_fn_0x6122b0	0x61251f: MOV [RAX+0x10], R12	tbz x7, #4, L_tso_ok_1178
+1015	code_126.s	45825	_fn_0x6122b0	0x61251f: MOV [RAX+0x10], R12	dmb ish
+1016	code_126.s	45826	_fn_0x6122b0	0x61251f: MOV [RAX+0x10], R12	str x12, [x28, x16]
+1017	code_126.s	45827	_fn_0x6122b0	0x61251f: MOV [RAX+0x10], R12	b L_tso_done_1178
+1018	code_126.s	45829	_fn_0x6122b0	0x61251f: MOV [RAX+0x10], R12	add x7, x28, x16
+1019	code_126.s	45830	_fn_0x6122b0	0x61251f: MOV [RAX+0x10], R12	stlr x12, [x7]
+1020	code_126.s	45833	_fn_0x6122b0	0x612523: MOV R9, [RBP-0x68]	mov x16, x25
+1021	code_126.s	45835	_fn_0x6122b0	0x612523: MOV R9, [RBP-0x68]	ldr x9, [x28, x16]
+1022	code_126.s	45839	_fn_0x6122b0	0x612527: MOV RDX, [RBP+0x10]	ldr x22, [x28, x16]
+1023	code_126.s	45843	_fn_0x6122b0	0x61252b: MOV [RAX+0x18], R13L	add x7, x16, #3
+1024	code_126.s	45845	_fn_0x6122b0	0x61252b: MOV [RAX+0x18], R13L	tbz x7, #4, L_tso_ok_1179
+1025	code_126.s	45846	_fn_0x6122b0	0x61252b: MOV [RAX+0x18], R13L	dmb ish
+1026	code_126.s	45847	_fn_0x6122b0	0x61252b: MOV [RAX+0x18], R13L	str w13, [x28, x16]
+1027	code_126.s	45848	_fn_0x6122b0	0x61252b: MOV [RAX+0x18], R13L	b L_tso_done_1179
+1028	code_126.s	45850	_fn_0x6122b0	0x61252b: MOV [RAX+0x18], R13L	add x7, x28, x16
+1029	code_126.s	45851	_fn_0x6122b0	0x61252b: MOV [RAX+0x18], R13L	stlr w13, [x7]
+1030	code_126.s	45854	_fn_0x6122b0	0x61252f: MOV [RAX+0x1c], CL	mov x16, x19
+1031	code_126.s	45857	_fn_0x6122b0	0x61252f: MOV [RAX+0x1c], CL	stlrb w21, [x7]
+1032	code_126.s	45861	_fn_0x6122b0	0x612532: MOVZX ECX, [RBP-0x33]	ldrh w21, [x28, x16]
+1033	code_126.s	45865	_fn_0x6122b0	0x612536: MOV [RAX+0x1d], CX	add x7, x16, #1
+1034	code_126.s	45867	_fn_0x6122b0	0x612536: MOV [RAX+0x1d], CX	tbz x7, #4, L_tso_ok_1180
+1035	code_126.s	45868	_fn_0x6122b0	0x612536: MOV [RAX+0x1d], CX	dmb ish
+1036	code_126.s	45869	_fn_0x6122b0	0x612536: MOV [RAX+0x1d], CX	strh w21, [x28, x16]
+1037	code_126.s	45870	_fn_0x6122b0	0x612536: MOV [RAX+0x1d], CX	b L_tso_done_1180
+1038	code_126.s	45872	_fn_0x6122b0	0x612536: MOV [RAX+0x1d], CX	add x7, x28, x16
+1039	code_126.s	45873	_fn_0x6122b0	0x612536: MOV [RAX+0x1d], CX	stlrh w21, [x7]
+1040	code_126.s	45876	_fn_0x6122b0	0x61253a: MOV CL, [RBP-0x31]	mov x16, x25
+1041	code_126.s	45878	_fn_0x6122b0	0x61253a: MOV CL, [RBP-0x31]	ldrb w16, [x28, x16]
+1042	code_126.s	45882	_fn_0x6122b0	0x61253d: MOV [RAX+0x1f], CL	add x16, x16, #31
+1043	code_126.s	45884	_fn_0x6122b0	0x61253d: MOV [RAX+0x1f], CL	stlrb w21, [x7]
+1044	code_126.s	45888	_fn_0x6122b0	0x612540: MOV [RAX+0x20], R9	add x7, x16, #7
+1045	code_126.s	45890	_fn_0x6122b0	0x612540: MOV [RAX+0x20], R9	tbz x7, #4, L_tso_ok_1181
+1046	code_126.s	45891	_fn_0x6122b0	0x612540: MOV [RAX+0x20], R9	dmb ish
+1047	code_126.s	45892	_fn_0x6122b0	0x612540: MOV [RAX+0x20], R9	str x9, [x28, x16]
+1048	code_126.s	45893	_fn_0x6122b0	0x612540: MOV [RAX+0x20], R9	b L_tso_done_1181
+1049	code_126.s	45895	_fn_0x6122b0	0x612540: MOV [RAX+0x20], R9	add x7, x28, x16
+1050	code_126.s	45896	_fn_0x6122b0	0x612540: MOV [RAX+0x20], R9	stlr x9, [x7]
+1051	code_126.s	45899	_fn_0x6122b0	0x612544: MOV [RAX+0x28], RDX	mov x16, x19
+1052	code_126.s	45902	_fn_0x6122b0	0x612544: MOV [RAX+0x28], RDX	eor x7, x7, x16
+1053	code_126.s	45903	_fn_0x6122b0	0x612544: MOV [RAX+0x28], RDX	tbz x7, #4, L_tso_ok_1182
+1054	code_126.s	45904	_fn_0x6122b0	0x612544: MOV [RAX+0x28], RDX	dmb ish
+1055	code_126.s	45905	_fn_0x6122b0	0x612544: MOV [RAX+0x28], RDX	str x22, [x28, x16]
+1056	code_126.s	45906	_fn_0x6122b0	0x612544: MOV [RAX+0x28], RDX	b L_tso_done_1182
+1057	code_126.s	45908	_fn_0x6122b0	0x612544: MOV [RAX+0x28], RDX	add x7, x28, x16
+1058	code_126.s	45909	_fn_0x6122b0	0x612544: MOV [RAX+0x28], RDX	stlr x22, [x7]
+1059	code_126.s	45912	_fn_0x6122b0	0x612548: MOV [RAX], RBX	mov x16, x19
+1060	code_126.s	45915	_fn_0x6122b0	0x612548: MOV [RAX], RBX	tbz x7, #4, L_tso_ok_1183
+1061	code_126.s	45916	_fn_0x6122b0	0x612548: MOV [RAX], RBX	dmb ish
+1062	code_126.s	45917	_fn_0x6122b0	0x612548: MOV [RAX], RBX	str x20, [x28, x16]
+1063	code_126.s	45918	_fn_0x6122b0	0x612548: MOV [RAX], RBX	b L_tso_done_1183
+1064	code_126.s	45920	_fn_0x6122b0	0x612548: MOV [RAX], RBX	add x7, x28, x16
+1065	code_126.s	45921	_fn_0x6122b0	0x612548: MOV [RAX], RBX	stlr x20, [x7]
+1066	code_126.s	45924	_fn_0x6122b0	0x61254b: MOV RCX, [RBX+0x8]	mov x16, x20
+1067	code_126.s	45927	_fn_0x6122b0	0x61254b: MOV RCX, [RBX+0x8]	eor x7, x7, x16
+1068	code_126.s	45928	_fn_0x6122b0	0x61254b: MOV RCX, [RBX+0x8]	tbz x7, #4, L_tso_ok_1184
+1069	code_126.s	45929	_fn_0x6122b0	0x61254b: MOV RCX, [RBX+0x8]	ldr x21, [x28, x16]
+1070	code_126.s	45930	_fn_0x6122b0	0x61254b: MOV RCX, [RBX+0x8]	dmb ishld
+1071	code_126.s	45931	_fn_0x6122b0	0x61254b: MOV RCX, [RBX+0x8]	b L_tso_done_1184
+1072	code_126.s	45933	_fn_0x6122b0	0x61254b: MOV RCX, [RBX+0x8]	add x7, x28, x16
+1073	code_126.s	45934	_fn_0x6122b0	0x61254b: MOV RCX, [RBX+0x8]	ldapr x21, [x7]
+1074	code_126.s	45937	_fn_0x6122b0	0x61254f: MOV [RAX+0x8], RCX	mov x16, x19
+1075	code_126.s	45940	_fn_0x6122b0	0x61254f: MOV [RAX+0x8], RCX	eor x7, x7, x16
+1076	code_126.s	45941	_fn_0x6122b0	0x61254f: MOV [RAX+0x8], RCX	tbz x7, #4, L_tso_ok_1185
+1077	code_126.s	45942	_fn_0x6122b0	0x61254f: MOV [RAX+0x8], RCX	dmb ish
+1078	code_126.s	45943	_fn_0x6122b0	0x61254f: MOV [RAX+0x8], RCX	str x21, [x28, x16]
+1079	code_126.s	45944	_fn_0x6122b0	0x61254f: MOV [RAX+0x8], RCX	b L_tso_done_1185
+1080	code_126.s	45946	_fn_0x6122b0	0x61254f: MOV [RAX+0x8], RCX	add x7, x28, x16
+1081	code_126.s	45947	_fn_0x6122b0	0x61254f: MOV [RAX+0x8], RCX	stlr x21, [x7]
+1082	code_126.s	45950	_fn_0x6122b0	0x612553: MOV RCX, [RBX+0x8]	mov x16, x20
+1083	code_126.s	45953	_fn_0x6122b0	0x612553: MOV RCX, [RBX+0x8]	eor x7, x7, x16
+1084	code_126.s	45954	_fn_0x6122b0	0x612553: MOV RCX, [RBX+0x8]	tbz x7, #4, L_tso_ok_1186
+1085	code_126.s	45955	_fn_0x6122b0	0x612553: MOV RCX, [RBX+0x8]	ldr x21, [x28, x16]
+1086	code_126.s	45956	_fn_0x6122b0	0x612553: MOV RCX, [RBX+0x8]	dmb ishld
+1087	code_126.s	45957	_fn_0x6122b0	0x612553: MOV RCX, [RBX+0x8]	b L_tso_done_1186
+1088	code_126.s	45959	_fn_0x6122b0	0x612553: MOV RCX, [RBX+0x8]	add x7, x28, x16
+1089	code_126.s	45960	_fn_0x6122b0	0x612553: MOV RCX, [RBX+0x8]	ldapr x21, [x7]
+1090	code_126.s	45963	_fn_0x6122b0	0x612557: MOV [RCX], RAX	mov x16, x21
+1091	code_126.s	45966	_fn_0x6122b0	0x612557: MOV [RCX], RAX	tbz x7, #4, L_tso_ok_1187
+1092	code_126.s	45967	_fn_0x6122b0	0x612557: MOV [RCX], RAX	dmb ish
+1093	code_126.s	45968	_fn_0x6122b0	0x612557: MOV [RCX], RAX	str x19, [x28, x16]
+1094	code_126.s	45969	_fn_0x6122b0	0x612557: MOV [RCX], RAX	b L_tso_done_1187
+1095	code_126.s	45971	_fn_0x6122b0	0x612557: MOV [RCX], RAX	add x7, x28, x16
+1096	code_126.s	45972	_fn_0x6122b0	0x612557: MOV [RCX], RAX	stlr x19, [x7]
+1097	code_126.s	45975	_fn_0x6122b0	0x61255a: MOV [RBX+0x8], RAX	mov x16, x20
+1098	code_126.s	45978	_fn_0x6122b0	0x61255a: MOV [RBX+0x8], RAX	eor x7, x7, x16
+1099	code_126.s	45979	_fn_0x6122b0	0x61255a: MOV [RBX+0x8], RAX	tbz x7, #4, L_tso_ok_1188
+1100	code_126.s	45980	_fn_0x6122b0	0x61255a: MOV [RBX+0x8], RAX	dmb ish
+1101	code_126.s	45981	_fn_0x6122b0	0x61255a: MOV [RBX+0x8], RAX	str x19, [x28, x16]
+1102	code_126.s	45982	_fn_0x6122b0	0x61255a: MOV [RBX+0x8], RAX	b L_tso_done_1188
+1103	code_126.s	45984	_fn_0x6122b0	0x61255a: MOV [RBX+0x8], RAX	add x7, x28, x16
+1104	code_126.s	45985	_fn_0x6122b0	0x61255a: MOV [RBX+0x8], RAX	stlr x19, [x7]
+1105	code_126.s	45988	_fn_0x6122b0	0x61255e: INC [R14+0x10]	mov x16, x14
+1106	code_126.s	45991	_fn_0x6122b0	0x61255e: INC [R14+0x10]	eor x7, x7, x16
+1107	code_126.s	45992	_fn_0x6122b0	0x61255e: INC [R14+0x10]	tbz x7, #4, L_tso_ok_1189
+1108	code_126.s	45993	_fn_0x6122b0	0x61255e: INC [R14+0x10]	ldr x17, [x28, x16]
+1109	code_126.s	45994	_fn_0x6122b0	0x61255e: INC [R14+0x10]	dmb ishld
+1110	code_126.s	45995	_fn_0x6122b0	0x61255e: INC [R14+0x10]	b L_tso_done_1189
+1111	code_126.s	45997	_fn_0x6122b0	0x61255e: INC [R14+0x10]	add x7, x28, x16
+1112	code_126.s	45998	_fn_0x6122b0	0x61255e: INC [R14+0x10]	ldapr x17, [x7]
+1113	code_126.s	46000	_fn_0x6122b0	0x61255e: INC [R14+0x10]	adds x17, x17, #1
+1114	code_126.s	46003	_fn_0x6122b0	0x61255e: INC [R14+0x10]	tbz x7, #4, L_tso_ok_1190
+1115	code_126.s	46004	_fn_0x6122b0	0x61255e: INC [R14+0x10]	dmb ish
+1116	code_126.s	46005	_fn_0x6122b0	0x61255e: INC [R14+0x10]	str x17, [x28, x16]
+1117	code_126.s	46006	_fn_0x6122b0	0x61255e: INC [R14+0x10]	b L_tso_done_1190
+1118	code_126.s	46008	_fn_0x6122b0	0x61255e: INC [R14+0x10]	add x7, x28, x16
+1119	code_126.s	46009	_fn_0x6122b0	0x61255e: INC [R14+0x10]	stlr x17, [x7]
+1120	code_126.s	46012	_fn_0x6122b0	0x612562: CMP RBX, R14	cmp x20, x14
+1121	code_126.s	46014	_fn_0x6122b0	0x612565: JNE .-150	b.ne L_fn_0x6122b0_loc_0x6124d5
+1122	code_126.s	46018	_fn_0x6122b0	0x61256b: JMP .-446	b L_fn_0x6122b0_loc_0x6123b2
+1123	code_126.s	46022	_fn_0x6122b0	0x612570: CALL .+24002123	sub x26, x26, #8
+1124	code_126.s	46025	_fn_0x6122b0	0x612570: CALL .+24002123	str x16, [x28, x26]
+1125	code_126.s	46026	_fn_0x6122b0	0x612570: CALL .+24002123	bl _fn_0x1cf63c0
+1126	code_126.s	46029	_fn_0x6122b0	0x612570: CALL .+24002123	ldr x30, [sp], #16
+1127	code_126.s	46030	_fn_0x6122b0	0x612570: CALL .+24002123	b _recomp_indirect_jump
+1128	code_126.s	46031	_fn_0x6122b0	0x612570: CALL .+24002123	ldr x30, [sp], #16
+1129	code_126.s	46032	_fn_0x6122b0	0x612570: CALL .+24002123	ret
+1130	code_126.s	46036	_fn_0x612580		str x30, [sp, #-16]!
+1131	code_126.s	46040	_fn_0x612580	0x612580: PUSH RBP	sub x26, x26, #8
+1132	code_126.s	46041	_fn_0x612580	0x612580: PUSH RBP	str x25, [x28, x26]
+1133	code_126.s	46047	_fn_0x612580	0x612587: MOV R10L, ECX	mov w10, w21
+1134	code_126.s	46053	_fn_0x612580	0x612591: LEA RAX, [RDI+0x70]	mov x16, x24
+1135	code_126.s	46057	_fn_0x612580	0x612595: MOV ESI, EDX	mov w23, w22
+1136	code_126.s	46061	_fn_0x612580	0x612597: LEA RCX, [RDI+0xb0]	mov x21, x16
+1137	code_126.s	46067	_fn_0x612580	0x6125a7: PUSH R11	sub x26, x26, #8
+1138	code_126.s	46068	_fn_0x612580	0x6125a7: PUSH R11	str x11, [x28, x26]
+1139	code_126.s	46071	_fn_0x612580	0x6125a9: PUSH R10	str x10, [x28, x26]
+1140	code_126.s	46075	_fn_0x612580	0x6125ab: PUSH 0x0	str x16, [x28, x26]
+1141	code_126.s	46079	_fn_0x612580	0x6125ad: CALL .-770	movk x16, #0x61, lsl #16
+1142	code_126.s	46080	_fn_0x612580	0x6125ad: CALL .-770	str x16, [x28, x26]
+1143	code_126.s	46081	_fn_0x612580	0x6125ad: CALL .-770	bl _fn_0x6122b0
+1144	code_126.s	46085	_fn_0x612580	0x6125b6: POP RBP	ldr x25, [x28, x26]
+1145	code_126.s	46088	_fn_0x612580	0x6125b7: RET	ldr x16, [x28, x26]
+1146	code_126.s	46090	_fn_0x612580	0x6125b7: RET	ldr x30, [sp], #16
+1147	code_126.s	46091	_fn_0x612580	0x6125b7: RET	ret
+1148	code_126.s	46092	_fn_0x612580	0x6125b7: RET	ldr x30, [sp], #16
+1149	code_126.s	46093	_fn_0x612580	0x6125b7: RET	ret
+1150	code_126.s	48199	_fn_0x612ab0		str x30, [sp, #-16]!
+1151	code_126.s	48203	_fn_0x612ab0	0x612ab0: PUSH RBP	sub x26, x26, #8
+1152	code_126.s	48204	_fn_0x612ab0	0x612ab0: PUSH RBP	str x25, [x28, x26]
+1153	code_126.s	48209	_fn_0x612ab0	0x612ab4: PUSH R15	str x15, [x28, x26]
+1154	code_126.s	48212	_fn_0x612ab0	0x612ab6: PUSH R14	str x14, [x28, x26]
+1155	code_126.s	48215	_fn_0x612ab0	0x612ab8: PUSH R13	str x13, [x28, x26]
+1156	code_126.s	48218	_fn_0x612ab0	0x612aba: PUSH R12	str x12, [x28, x26]
+1157	code_126.s	48221	_fn_0x612ab0	0x612abc: PUSH RBX	str x20, [x28, x26]
+1158	code_126.s	48227	_fn_0x612ab0	0x612ac4: MOV RBX, [RSI+0x8]	mov x16, x23
+1159	code_126.s	48230	_fn_0x612ab0	0x612ac4: MOV RBX, [RSI+0x8]	eor x7, x7, x16
+1160	code_126.s	48231	_fn_0x612ab0	0x612ac4: MOV RBX, [RSI+0x8]	tbz x7, #4, L_tso_ok_1273
+1161	code_126.s	48232	_fn_0x612ab0	0x612ac4: MOV RBX, [RSI+0x8]	ldr x20, [x28, x16]
+1162	code_126.s	48233	_fn_0x612ab0	0x612ac4: MOV RBX, [RSI+0x8]	dmb ishld
+1163	code_126.s	48234	_fn_0x612ab0	0x612ac4: MOV RBX, [RSI+0x8]	b L_tso_done_1273
+1164	code_126.s	48236	_fn_0x612ab0	0x612ac4: MOV RBX, [RSI+0x8]	add x7, x28, x16
+1165	code_126.s	48237	_fn_0x612ab0	0x612ac4: MOV RBX, [RSI+0x8]	ldapr x20, [x7]
+1166	code_126.s	48240	_fn_0x612ab0	0x612ac8: MOV RSI, [RSI+0x10]	mov x16, x23
+1167	code_126.s	48243	_fn_0x612ab0	0x612ac8: MOV RSI, [RSI+0x10]	eor x7, x7, x16
+1168	code_126.s	48244	_fn_0x612ab0	0x612ac8: MOV RSI, [RSI+0x10]	tbz x7, #4, L_tso_ok_1274
+1169	code_126.s	48245	_fn_0x612ab0	0x612ac8: MOV RSI, [RSI+0x10]	ldr x23, [x28, x16]
+1170	code_126.s	48246	_fn_0x612ab0	0x612ac8: MOV RSI, [RSI+0x10]	dmb ishld
+1171	code_126.s	48247	_fn_0x612ab0	0x612ac8: MOV RSI, [RSI+0x10]	b L_tso_done_1274
+1172	code_126.s	48249	_fn_0x612ab0	0x612ac8: MOV RSI, [RSI+0x10]	add x7, x28, x16
+1173	code_126.s	48250	_fn_0x612ab0	0x612ac8: MOV RSI, [RSI+0x10]	ldapr x23, [x7]
+1174	code_126.s	48253	_fn_0x612ab0	0x612acc: MOV R10, RCX	mov x10, x21
+1175	code_126.s	48259	_fn_0x612ab0	0x612ad5: XOR EDX, EDX	eor w22, w22, w22
+1176	code_126.s	48265	_fn_0x612ab0	0x612adc: DIV RCX	udiv x16, x19, x21
+1177	code_126.s	48269	_fn_0x612ab0	0x612adf: MOV R12, [RBX+8*RDX]	mov x16, x20
+1178	code_126.s	48272	_fn_0x612ab0	0x612adf: MOV R12, [RBX+8*RDX]	eor x7, x7, x16
+1179	code_126.s	48273	_fn_0x612ab0	0x612adf: MOV R12, [RBX+8*RDX]	tbz x7, #4, L_tso_ok_1275
+1180	code_126.s	48274	_fn_0x612ab0	0x612adf: MOV R12, [RBX+8*RDX]	ldr x12, [x28, x16]
+1181	code_126.s	48275	_fn_0x612ab0	0x612adf: MOV R12, [RBX+8*RDX]	dmb ishld
+1182	code_126.s	48276	_fn_0x612ab0	0x612adf: MOV R12, [RBX+8*RDX]	b L_tso_done_1275
+1183	code_126.s	48278	_fn_0x612ab0	0x612adf: MOV R12, [RBX+8*RDX]	add x7, x28, x16
+1184	code_126.s	48279	_fn_0x612ab0	0x612adf: MOV R12, [RBX+8*RDX]	ldapr x12, [x7]
+1185	code_126.s	48282	_fn_0x612ab0	0x612ae3: TEST R12, R12	tst x12, x12
+1186	code_126.s	48284	_fn_0x612ab0	0x612ae6: JE .+24	b.eq L_fn_0x612ab0_loc_0x612b00
+1187	code_126.s	48288	_fn_0x612ab0	0x612ae8: MOV ECX, [R8]	mov x16, x8
+1188	code_126.s	48291	_fn_0x612ab0	0x612ae8: MOV ECX, [R8]	tbz x7, #4, L_tso_ok_1276
+1189	code_126.s	48292	_fn_0x612ab0	0x612ae8: MOV ECX, [R8]	ldr w21, [x28, x16]
+1190	code_126.s	48293	_fn_0x612ab0	0x612ae8: MOV ECX, [R8]	dmb ishld
+1191	code_126.s	48294	_fn_0x612ab0	0x612ae8: MOV ECX, [R8]	b L_tso_done_1276
+1192	code_126.s	48296	_fn_0x612ab0	0x612ae8: MOV ECX, [R8]	add x7, x28, x16
+1193	code_126.s	48297	_fn_0x612ab0	0x612ae8: MOV ECX, [R8]	ldapr w21, [x7]
+1194	code_126.s	48300	_fn_0x612ab0	0x612aeb: LEA RAX, [RBX+8*RDX]	mov x16, x20
+1195	code_126.s	48304	_fn_0x612ab0	0x612aef: NOP	nop
+1196	code_126.s	48308	_fn_0x612ab0	0x612af0: CMP ECX, [R12+Reg(0)]	mov x16, x12
+1197	code_126.s	48311	_fn_0x612ab0	0x612af0: CMP ECX, [R12+Reg(0)]	tbz x7, #4, L_tso_ok_1277
+1198	code_126.s	48312	_fn_0x612ab0	0x612af0: CMP ECX, [R12+Reg(0)]	ldr w16, [x28, x16]
+1199	code_126.s	48313	_fn_0x612ab0	0x612af0: CMP ECX, [R12+Reg(0)]	dmb ishld
+1200	code_126.s	48314	_fn_0x612ab0	0x612af0: CMP ECX, [R12+Reg(0)]	b L_tso_done_1277
+1201	code_126.s	48316	_fn_0x612ab0	0x612af0: CMP ECX, [R12+Reg(0)]	add x7, x28, x16
+1202	code_126.s	48317	_fn_0x612ab0	0x612af0: CMP ECX, [R12+Reg(0)]	ldapr w16, [x7]
+1203	code_126.s	48319	_fn_0x612ab0	0x612af0: CMP ECX, [R12+Reg(0)]	cmp w21, w16
+1204	code_126.s	48321	_fn_0x612ab0	0x612af4: JE .+78	b.eq L_fn_0x612ab0_loc_0x612b44
+1205	code_126.s	48325	_fn_0x612ab0	0x612af6: MOV R12, [R12+Reg(0)+0x10]	mov x16, x12
+1206	code_126.s	48328	_fn_0x612ab0	0x612af6: MOV R12, [R12+Reg(0)+0x10]	eor x7, x7, x16
+1207	code_126.s	48329	_fn_0x612ab0	0x612af6: MOV R12, [R12+Reg(0)+0x10]	tbz x7, #4, L_tso_ok_1278
+1208	code_126.s	48330	_fn_0x612ab0	0x612af6: MOV R12, [R12+Reg(0)+0x10]	ldr x12, [x28, x16]
+1209	code_126.s	48331	_fn_0x612ab0	0x612af6: MOV R12, [R12+Reg(0)+0x10]	dmb ishld
+1210	code_126.s	48332	_fn_0x612ab0	0x612af6: MOV R12, [R12+Reg(0)+0x10]	b L_tso_done_1278
+1211	code_126.s	48334	_fn_0x612ab0	0x612af6: MOV R12, [R12+Reg(0)+0x10]	add x7, x28, x16
+1212	code_126.s	48335	_fn_0x612ab0	0x612af6: MOV R12, [R12+Reg(0)+0x10]	ldapr x12, [x7]
+1213	code_126.s	48338	_fn_0x612ab0	0x612afb: TEST R12, R12	tst x12, x12
+1214	code_126.s	48340	_fn_0x612ab0	0x612afe: JNE .-16	b.ne L_fn_0x612ab0_loc_0x612af0
+1215	code_126.s	48344	_fn_0x612ab0	0x612b00: MOV [RBP-0x30], RDX	mov x16, x25
+1216	code_126.s	48346	_fn_0x612ab0	0x612b00: MOV [RBP-0x30], RDX	str x22, [x28, x16]
+1217	code_126.s	48350	_fn_0x612ab0	0x612b04: MOV EDX, [R13+0x18]	add x7, x16, #3
+1218	code_126.s	48352	_fn_0x612ab0	0x612b04: MOV EDX, [R13+0x18]	tbz x7, #4, L_tso_ok_1279
+1219	code_126.s	48353	_fn_0x612ab0	0x612b04: MOV EDX, [R13+0x18]	ldr w22, [x28, x16]
+1220	code_126.s	48354	_fn_0x612ab0	0x612b04: MOV EDX, [R13+0x18]	dmb ishld
+1221	code_126.s	48355	_fn_0x612ab0	0x612b04: MOV EDX, [R13+0x18]	b L_tso_done_1279
+1222	code_126.s	48357	_fn_0x612ab0	0x612b04: MOV EDX, [R13+0x18]	add x7, x28, x16
+1223	code_126.s	48358	_fn_0x612ab0	0x612b04: MOV EDX, [R13+0x18]	ldapr w22, [x7]
+1224	code_126.s	48361	_fn_0x612ab0	0x612b08: MOV [RBP-0x38], RDI	mov x16, x25
+1225	code_126.s	48363	_fn_0x612ab0	0x612b08: MOV [RBP-0x38], RDI	str x24, [x28, x16]
+1226	code_126.s	48367	_fn_0x612ab0	0x612b0c: LEA RDI, [R13+0x20]	mov x24, x16
+1227	code_126.s	48373	_fn_0x612ab0	0x612b18: MOV [RBP-0x40], R10	mov x16, x25
+1228	code_126.s	48375	_fn_0x612ab0	0x612b18: MOV [RBP-0x40], R10	str x10, [x28, x16]
+1229	code_126.s	48379	_fn_0x612ab0	0x612b1c: CALL .-8545	movk x16, #0x61, lsl #16
+1230	code_126.s	48380	_fn_0x612ab0	0x612b1c: CALL .-8545	str x16, [x28, x26]
+1231	code_126.s	48381	_fn_0x612ab0	0x612b1c: CALL .-8545	bl _fn_0x6109c0
+1232	code_126.s	48387	_fn_0x612ab0	0x612b27: JE .+34	b.eq L_fn_0x612ab0_loc_0x612b4b
+1233	code_126.s	48391	_fn_0x612ab0	0x612b29: Prefix(0xc5) Prefix(0xf8) VMOVUPS X0, [RBX]	mov x16, x20
+1234	code_126.s	48392	_fn_0x612ab0	0x612b29: Prefix(0xc5) Prefix(0xf8) VMOVUPS X0, [RBX]	ldr q0, [x28, x16]
+1235	code_126.s	48393	_fn_0x612ab0	0x612b29: Prefix(0xc5) Prefix(0xf8) VMOVUPS X0, [RBX]	movi v16.16b, #0
+1236	code_126.s	48398	_fn_0x612ab0	0x612b30: Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS [R14], X0	str q0, [x28, x16]
+1237	code_126.s	48402	_fn_0x612ab0	0x612b35: TEST R15B, 0x1	lsl w17, w17, #24
+1238	code_126.s	48405	_fn_0x612ab0	0x612b39: JNE .+62	b.ne L_fn_0x612ab0_loc_0x612b79
+1239	code_126.s	48409	_fn_0x612ab0	0x612b3b: MOV R14, [R13+0x8]	mov x16, x13
+1240	code_126.s	48412	_fn_0x612ab0	0x612b3b: MOV R14, [R13+0x8]	eor x7, x7, x16
+1241	code_126.s	48413	_fn_0x612ab0	0x612b3b: MOV R14, [R13+0x8]	tbz x7, #4, L_tso_ok_1280
+1242	code_126.s	48414	_fn_0x612ab0	0x612b3b: MOV R14, [R13+0x8]	ldr x14, [x28, x16]
+1243	code_126.s	48415	_fn_0x612ab0	0x612b3b: MOV R14, [R13+0x8]	dmb ishld
+1244	code_126.s	48416	_fn_0x612ab0	0x612b3b: MOV R14, [R13+0x8]	b L_tso_done_1280
+1245	code_126.s	48418	_fn_0x612ab0	0x612b3b: MOV R14, [R13+0x8]	add x7, x28, x16
+1246	code_126.s	48419	_fn_0x612ab0	0x612b3b: MOV R14, [R13+0x8]	ldapr x14, [x7]
+1247	code_126.s	48422	_fn_0x612ab0	0x612b3f: JMP .+269	b L_fn_0x612ab0_loc_0x612c51
+1248	code_126.s	48426	_fn_0x612ab0	0x612b44: XOR ECX, ECX	eor w21, w21, w21
+1249	code_126.s	48429	_fn_0x612ab0	0x612b46: JMP .+305	b L_fn_0x612ab0_loc_0x612c7c
+1250	code_126.s	48433	_fn_0x612ab0	0x612b4b: MOV RDI, [R13+0x30]	mov x16, x13
+1251	code_126.s	48436	_fn_0x612ab0	0x612b4b: MOV RDI, [R13+0x30]	eor x7, x7, x16
+1252	code_126.s	48437	_fn_0x612ab0	0x612b4b: MOV RDI, [R13+0x30]	tbz x7, #4, L_tso_ok_1281
+1253	code_126.s	48438	_fn_0x612ab0	0x612b4b: MOV RDI, [R13+0x30]	ldr x24, [x28, x16]
+1254	code_126.s	48439	_fn_0x612ab0	0x612b4b: MOV RDI, [R13+0x30]	dmb ishld
+1255	code_126.s	48440	_fn_0x612ab0	0x612b4b: MOV RDI, [R13+0x30]	b L_tso_done_1281
+1256	code_126.s	48442	_fn_0x612ab0	0x612b4b: MOV RDI, [R13+0x30]	add x7, x28, x16
+1257	code_126.s	48443	_fn_0x612ab0	0x612b4b: MOV RDI, [R13+0x30]	ldapr x24, [x7]
+1258	code_126.s	48446	_fn_0x612ab0	0x612b4f: MOV ECX, [R13+0x38]	mov x16, x13
+1259	code_126.s	48449	_fn_0x612ab0	0x612b4f: MOV ECX, [R13+0x38]	eor x7, x7, x16
+1260	code_126.s	48450	_fn_0x612ab0	0x612b4f: MOV ECX, [R13+0x38]	tbz x7, #4, L_tso_ok_1282
+1261	code_126.s	48451	_fn_0x612ab0	0x612b4f: MOV ECX, [R13+0x38]	ldr w21, [x28, x16]
+1262	code_126.s	48452	_fn_0x612ab0	0x612b4f: MOV ECX, [R13+0x38]	dmb ishld
+1263	code_126.s	48453	_fn_0x612ab0	0x612b4f: MOV ECX, [R13+0x38]	b L_tso_done_1282
+1264	code_126.s	48455	_fn_0x612ab0	0x612b4f: MOV ECX, [R13+0x38]	add x7, x28, x16
+1265	code_126.s	48456	_fn_0x612ab0	0x612b4f: MOV ECX, [R13+0x38]	ldapr w21, [x7]
+1266	code_126.s	48459	_fn_0x612ab0	0x612b53: MOV ESI, 0x18	mov w23, #0x18
+1267	code_126.s	48464	_fn_0x612ab0	0x612b5a: MOV RAX, [RDI]	add x7, x16, #7
+1268	code_126.s	48466	_fn_0x612ab0	0x612b5a: MOV RAX, [RDI]	tbz x7, #4, L_tso_ok_1283
+1269	code_126.s	48467	_fn_0x612ab0	0x612b5a: MOV RAX, [RDI]	ldr x19, [x28, x16]
+1270	code_126.s	48468	_fn_0x612ab0	0x612b5a: MOV RAX, [RDI]	dmb ishld
+1271	code_126.s	48469	_fn_0x612ab0	0x612b5a: MOV RAX, [RDI]	b L_tso_done_1283
+1272	code_126.s	48471	_fn_0x612ab0	0x612b5a: MOV RAX, [RDI]	add x7, x28, x16
+1273	code_126.s	48472	_fn_0x612ab0	0x612b5a: MOV RAX, [RDI]	ldapr x19, [x7]
+1274	code_126.s	48475	_fn_0x612ab0	0x612b5d: CALL [RAX+0x10]	mov x16, x19
+1275	code_126.s	48478	_fn_0x612ab0	0x612b5d: CALL [RAX+0x10]	eor x7, x7, x16
+1276	code_126.s	48479	_fn_0x612ab0	0x612b5d: CALL [RAX+0x10]	tbz x7, #4, L_tso_ok_1284
+1277	code_126.s	48480	_fn_0x612ab0	0x612b5d: CALL [RAX+0x10]	ldr x0, [x28, x16]
+1278	code_126.s	48481	_fn_0x612ab0	0x612b5d: CALL [RAX+0x10]	dmb ishld
+1279	code_126.s	48482	_fn_0x612ab0	0x612b5d: CALL [RAX+0x10]	b L_tso_done_1284
+1280	code_126.s	48484	_fn_0x612ab0	0x612b5d: CALL [RAX+0x10]	add x7, x28, x16
+1281	code_126.s	48485	_fn_0x612ab0	0x612b5d: CALL [RAX+0x10]	ldapr x0, [x7]
+1282	code_126.s	48487	_fn_0x612ab0	0x612b5d: CALL [RAX+0x10]	sub x26, x26, #8
+1283	code_126.s	48490	_fn_0x612ab0	0x612b5d: CALL [RAX+0x10]	str x16, [x28, x26]
+1284	code_126.s	48491	_fn_0x612ab0	0x612b5d: CALL [RAX+0x10]	bl _recomp_indirect_call
+1285	code_126.s	48494	_fn_0x612ab0	0x612b60: Prefix(0xc5) Prefix(0xf8) VMOVUPS X0, [RBX]	ldr q0, [x28, x16]
+1286	code_126.s	48495	_fn_0x612ab0	0x612b60: Prefix(0xc5) Prefix(0xf8) VMOVUPS X0, [RBX]	movi v16.16b, #0
+1287	code_126.s	48500	_fn_0x612ab0	0x612b67: Prefix(0xc5) Prefix(0xf8) VMOVUPS [RAX], X0	str q0, [x28, x16]
+1288	code_126.s	48504	_fn_0x612ab0	0x612b6b: MOV [RAX+0x10], 0x0	add x16, x16, #16
+1289	code_126.s	48507	_fn_0x612ab0	0x612b6b: MOV [RAX+0x10], 0x0	tbz x7, #4, L_tso_ok_1285
+1290	code_126.s	48508	_fn_0x612ab0	0x612b6b: MOV [RAX+0x10], 0x0	dmb ish
+1291	code_126.s	48509	_fn_0x612ab0	0x612b6b: MOV [RAX+0x10], 0x0	str x17, [x28, x16]
+1292	code_126.s	48510	_fn_0x612ab0	0x612b6b: MOV [RAX+0x10], 0x0	b L_tso_done_1285
+1293	code_126.s	48512	_fn_0x612ab0	0x612b6b: MOV [RAX+0x10], 0x0	add x7, x28, x16
+1294	code_126.s	48513	_fn_0x612ab0	0x612b6b: MOV [RAX+0x10], 0x0	stlr x17, [x7]
+1295	code_126.s	48516	_fn_0x612ab0	0x612b73: TEST R15B, 0x1	and w17, w15, #0xff
+1296	code_126.s	48519	_fn_0x612ab0	0x612b73: TEST R15B, 0x1	ands w17, w17, w16, lsl #24
+1297	code_126.s	48521	_fn_0x612ab0	0x612b77: JE .-62	b.eq L_fn_0x612ab0_loc_0x612b3b
+1298	code_126.s	48525	_fn_0x612ab0	0x612b79: MOV RAX, [RBP-0x40]	mov x16, x25
+1299	code_126.s	48527	_fn_0x612ab0	0x612b79: MOV RAX, [RBP-0x40]	ldr x19, [x28, x16]
+1300	code_126.s	48533	_fn_0x612ab0	0x612b83: MOV R8L, 0x8	mov w8, #0x8
+1301	code_126.s	48538	_fn_0x612ab0	0x612b8c: LEA RSI, [8*R15+0x8]	add x16, x16, #8
+1302	code_126.s	48542	_fn_0x612ab0	0x612b94: LEA RBX, [8*R15]	mov x20, x16
+1303	code_126.s	48544	_fn_0x612ab0	0x612b9c: DIV R15	udiv x16, x19, x15
+1304	code_126.s	48548	_fn_0x612ab0	0x612b9f: MOV RDI, [R13+0x30]	mov x16, x13
+1305	code_126.s	48551	_fn_0x612ab0	0x612b9f: MOV RDI, [R13+0x30]	eor x7, x7, x16
+1306	code_126.s	48552	_fn_0x612ab0	0x612b9f: MOV RDI, [R13+0x30]	tbz x7, #4, L_tso_ok_1286
+1307	code_126.s	48553	_fn_0x612ab0	0x612b9f: MOV RDI, [R13+0x30]	ldr x24, [x28, x16]
+1308	code_126.s	48554	_fn_0x612ab0	0x612b9f: MOV RDI, [R13+0x30]	dmb ishld
+1309	code_126.s	48555	_fn_0x612ab0	0x612b9f: MOV RDI, [R13+0x30]	b L_tso_done_1286
+1310	code_126.s	48557	_fn_0x612ab0	0x612b9f: MOV RDI, [R13+0x30]	add x7, x28, x16
+1311	code_126.s	48558	_fn_0x612ab0	0x612b9f: MOV RDI, [R13+0x30]	ldapr x24, [x7]
+1312	code_126.s	48561	_fn_0x612ab0	0x612ba3: MOV ECX, [R13+0x38]	mov x16, x13
+1313	code_126.s	48564	_fn_0x612ab0	0x612ba3: MOV ECX, [R13+0x38]	eor x7, x7, x16
+1314	code_126.s	48565	_fn_0x612ab0	0x612ba3: MOV ECX, [R13+0x38]	tbz x7, #4, L_tso_ok_1287
+1315	code_126.s	48566	_fn_0x612ab0	0x612ba3: MOV ECX, [R13+0x38]	ldr w21, [x28, x16]
+1316	code_126.s	48567	_fn_0x612ab0	0x612ba3: MOV ECX, [R13+0x38]	dmb ishld
+1317	code_126.s	48568	_fn_0x612ab0	0x612ba3: MOV ECX, [R13+0x38]	b L_tso_done_1287
+1318	code_126.s	48570	_fn_0x612ab0	0x612ba3: MOV ECX, [R13+0x38]	add x7, x28, x16
+1319	code_126.s	48571	_fn_0x612ab0	0x612ba3: MOV ECX, [R13+0x38]	ldapr w21, [x7]
+1320	code_126.s	48574	_fn_0x612ab0	0x612ba7: MOV [RBP-0x30], RDX	mov x16, x25
+1321	code_126.s	48576	_fn_0x612ab0	0x612ba7: MOV [RBP-0x30], RDX	str x22, [x28, x16]
+1322	code_126.s	48581	_fn_0x612ab0	0x612bad: MOV RAX, [RDI]	add x7, x16, #7
+1323	code_126.s	48583	_fn_0x612ab0	0x612bad: MOV RAX, [RDI]	tbz x7, #4, L_tso_ok_1288
+1324	code_126.s	48584	_fn_0x612ab0	0x612bad: MOV RAX, [RDI]	ldr x19, [x28, x16]
+1325	code_126.s	48585	_fn_0x612ab0	0x612bad: MOV RAX, [RDI]	dmb ishld
+1326	code_126.s	48586	_fn_0x612ab0	0x612bad: MOV RAX, [RDI]	b L_tso_done_1288
+1327	code_126.s	48588	_fn_0x612ab0	0x612bad: MOV RAX, [RDI]	add x7, x28, x16
+1328	code_126.s	48589	_fn_0x612ab0	0x612bad: MOV RAX, [RDI]	ldapr x19, [x7]
+1329	code_126.s	48592	_fn_0x612ab0	0x612bb0: CALL [RAX+0x18]	mov x16, x19
+1330	code_126.s	48595	_fn_0x612ab0	0x612bb0: CALL [RAX+0x18]	eor x7, x7, x16
+1331	code_126.s	48596	_fn_0x612ab0	0x612bb0: CALL [RAX+0x18]	tbz x7, #4, L_tso_ok_1289
+1332	code_126.s	48597	_fn_0x612ab0	0x612bb0: CALL [RAX+0x18]	ldr x0, [x28, x16]
+1333	code_126.s	48598	_fn_0x612ab0	0x612bb0: CALL [RAX+0x18]	dmb ishld
+1334	code_126.s	48599	_fn_0x612ab0	0x612bb0: CALL [RAX+0x18]	b L_tso_done_1289
+1335	code_126.s	48601	_fn_0x612ab0	0x612bb0: CALL [RAX+0x18]	add x7, x28, x16
+1336	code_126.s	48602	_fn_0x612ab0	0x612bb0: CALL [RAX+0x18]	ldapr x0, [x7]
+1337	code_126.s	48604	_fn_0x612ab0	0x612bb0: CALL [RAX+0x18]	sub x26, x26, #8
+1338	code_126.s	48607	_fn_0x612ab0	0x612bb0: CALL [RAX+0x18]	str x16, [x28, x26]
+1339	code_126.s	48608	_fn_0x612ab0	0x612bb0: CALL [RAX+0x18]	bl _recomp_indirect_call
+1340	code_126.s	48614	_fn_0x612ab0	0x612bb9: XOR ESI, ESI	eor w23, w23, w23
+1341	code_126.s	48619	_fn_0x612ab0	0x612bbe: CALL .+24001357	movz x16, #0x2bc3, lsl #0
+1342	code_126.s	48621	_fn_0x612ab0	0x612bbe: CALL .+24001357	str x16, [x28, x26]
+1343	code_126.s	48622	_fn_0x612ab0	0x612bbe: CALL .+24001357	bl _fn_0x1cf6710
+1344	code_126.s	48626	_fn_0x612ab0	0x612bc3: MOV [R14+8*R15], -0x1	movk x17, #0xffff, lsl #32
+1345	code_126.s	48629	_fn_0x612ab0	0x612bc3: MOV [R14+8*R15], -0x1	add x16, x16, x15, lsl #3
+1346	code_126.s	48632	_fn_0x612ab0	0x612bc3: MOV [R14+8*R15], -0x1	tbz x7, #4, L_tso_ok_1290
+1347	code_126.s	48633	_fn_0x612ab0	0x612bc3: MOV [R14+8*R15], -0x1	dmb ish
+1348	code_126.s	48634	_fn_0x612ab0	0x612bc3: MOV [R14+8*R15], -0x1	str x17, [x28, x16]
+1349	code_126.s	48635	_fn_0x612ab0	0x612bc3: MOV [R14+8*R15], -0x1	b L_tso_done_1290
+1350	code_126.s	48637	_fn_0x612ab0	0x612bc3: MOV [R14+8*R15], -0x1	add x7, x28, x16
+1351	code_126.s	48638	_fn_0x612ab0	0x612bc3: MOV [R14+8*R15], -0x1	stlr x17, [x7]
+1352	code_126.s	48641	_fn_0x612ab0	0x612bcb: MOV RAX, [R13+0x10]	mov x16, x13
+1353	code_126.s	48644	_fn_0x612ab0	0x612bcb: MOV RAX, [R13+0x10]	eor x7, x7, x16
+1354	code_126.s	48645	_fn_0x612ab0	0x612bcb: MOV RAX, [R13+0x10]	tbz x7, #4, L_tso_ok_1291
+1355	code_126.s	48646	_fn_0x612ab0	0x612bcb: MOV RAX, [R13+0x10]	ldr x19, [x28, x16]
+1356	code_126.s	48647	_fn_0x612ab0	0x612bcb: MOV RAX, [R13+0x10]	dmb ishld
+1357	code_126.s	48648	_fn_0x612ab0	0x612bcb: MOV RAX, [R13+0x10]	b L_tso_done_1291
+1358	code_126.s	48650	_fn_0x612ab0	0x612bcb: MOV RAX, [R13+0x10]	add x7, x28, x16
+1359	code_126.s	48651	_fn_0x612ab0	0x612bcb: MOV RAX, [R13+0x10]	ldapr x19, [x7]
+1360	code_126.s	48654	_fn_0x612ab0	0x612bcf: TEST RAX, RAX	tst x19, x19
+1361	code_126.s	48656	_fn_0x612ab0	0x612bd2: JE .+117	b.eq L_fn_0x612ab0_loc_0x612c49
+1362	code_126.s	48660	_fn_0x612ab0	0x612bd4: MOV RSI, [R13+0x8]	mov x16, x13
+1363	code_126.s	48663	_fn_0x612ab0	0x612bd4: MOV RSI, [R13+0x8]	eor x7, x7, x16
+1364	code_126.s	48664	_fn_0x612ab0	0x612bd4: MOV RSI, [R13+0x8]	tbz x7, #4, L_tso_ok_1292
+1365	code_126.s	48665	_fn_0x612ab0	0x612bd4: MOV RSI, [R13+0x8]	ldr x23, [x28, x16]
+1366	code_126.s	48666	_fn_0x612ab0	0x612bd4: MOV RSI, [R13+0x8]	dmb ishld
+1367	code_126.s	48667	_fn_0x612ab0	0x612bd4: MOV RSI, [R13+0x8]	b L_tso_done_1292
+1368	code_126.s	48669	_fn_0x612ab0	0x612bd4: MOV RSI, [R13+0x8]	add x7, x28, x16
+1369	code_126.s	48670	_fn_0x612ab0	0x612bd4: MOV RSI, [R13+0x8]	ldapr x23, [x7]
+1370	code_126.s	48673	_fn_0x612ab0	0x612bd8: XOR ECX, ECX	eor w21, w21, w21
+1371	code_126.s	48676	_fn_0x612ab0	0x612bda: JMP .+12	b L_fn_0x612ab0_loc_0x612be8
+1372	code_126.s	48680	_fn_0x612ab0	0x612be0: INC RCX	adds x21, x21, #1
+1373	code_126.s	48684	_fn_0x612ab0	0x612be6: JAE .+73	b.cs L_fn_0x612ab0_loc_0x612c31
+1374	code_126.s	48688	_fn_0x612ab0	0x612be8: MOV RDI, [RSI+8*RCX]	mov x16, x23
+1375	code_126.s	48691	_fn_0x612ab0	0x612be8: MOV RDI, [RSI+8*RCX]	eor x7, x7, x16
+1376	code_126.s	48692	_fn_0x612ab0	0x612be8: MOV RDI, [RSI+8*RCX]	tbz x7, #4, L_tso_ok_1293
+1377	code_126.s	48693	_fn_0x612ab0	0x612be8: MOV RDI, [RSI+8*RCX]	ldr x24, [x28, x16]
+1378	code_126.s	48694	_fn_0x612ab0	0x612be8: MOV RDI, [RSI+8*RCX]	dmb ishld
+1379	code_126.s	48695	_fn_0x612ab0	0x612be8: MOV RDI, [RSI+8*RCX]	b L_tso_done_1293
+1380	code_126.s	48697	_fn_0x612ab0	0x612be8: MOV RDI, [RSI+8*RCX]	add x7, x28, x16
+1381	code_126.s	48698	_fn_0x612ab0	0x612be8: MOV RDI, [RSI+8*RCX]	ldapr x24, [x7]
+1382	code_126.s	48701	_fn_0x612ab0	0x612bec: TEST RDI, RDI	tst x24, x24
+1383	code_126.s	48703	_fn_0x612ab0	0x612bef: JE .-17	b.eq L_fn_0x612ab0_loc_0x612be0
+1384	code_126.s	48707	_fn_0x612ab0	0x612bf1: LEA RBX, [RSI+8*RCX]	mov x16, x23
+1385	code_126.s	48711	_fn_0x612ab0	0x612bf5: DATA16 CS NOP [RAX+RAX]	nop
+1386	code_126.s	48715	_fn_0x612ab0	0x612c00: MOV EAX, [RDI]	mov x16, x24
+1387	code_126.s	48718	_fn_0x612ab0	0x612c00: MOV EAX, [RDI]	tbz x7, #4, L_tso_ok_1294
+1388	code_126.s	48719	_fn_0x612ab0	0x612c00: MOV EAX, [RDI]	ldr w19, [x28, x16]
+1389	code_126.s	48720	_fn_0x612ab0	0x612c00: MOV EAX, [RDI]	dmb ishld
+1390	code_126.s	48721	_fn_0x612ab0	0x612c00: MOV EAX, [RDI]	b L_tso_done_1294
+1391	code_126.s	48723	_fn_0x612ab0	0x612c00: MOV EAX, [RDI]	add x7, x28, x16
+1392	code_126.s	48724	_fn_0x612ab0	0x612c00: MOV EAX, [RDI]	ldapr w19, [x7]
+1393	code_126.s	48727	_fn_0x612ab0	0x612c02: XOR EDX, EDX	eor w22, w22, w22
+1394	code_126.s	48729	_fn_0x612ab0	0x612c04: DIV R15L	udiv w16, w19, w15
+1395	code_126.s	48733	_fn_0x612ab0	0x612c07: MOV RAX, [RDI+0x10]	mov x16, x24
+1396	code_126.s	48736	_fn_0x612ab0	0x612c07: MOV RAX, [RDI+0x10]	eor x7, x7, x16
+1397	code_126.s	48737	_fn_0x612ab0	0x612c07: MOV RAX, [RDI+0x10]	tbz x7, #4, L_tso_ok_1295
+1398	code_126.s	48738	_fn_0x612ab0	0x612c07: MOV RAX, [RDI+0x10]	ldr x19, [x28, x16]
+1399	code_126.s	48739	_fn_0x612ab0	0x612c07: MOV RAX, [RDI+0x10]	dmb ishld
+1400	code_126.s	48740	_fn_0x612ab0	0x612c07: MOV RAX, [RDI+0x10]	b L_tso_done_1295
+1401	code_126.s	48742	_fn_0x612ab0	0x612c07: MOV RAX, [RDI+0x10]	add x7, x28, x16
+1402	code_126.s	48743	_fn_0x612ab0	0x612c07: MOV RAX, [RDI+0x10]	ldapr x19, [x7]
+1403	code_126.s	48746	_fn_0x612ab0	0x612c0b: MOV [RBX], RAX	mov x16, x20
+1404	code_126.s	48749	_fn_0x612ab0	0x612c0b: MOV [RBX], RAX	tbz x7, #4, L_tso_ok_1296
+1405	code_126.s	48750	_fn_0x612ab0	0x612c0b: MOV [RBX], RAX	dmb ish
+1406	code_126.s	48751	_fn_0x612ab0	0x612c0b: MOV [RBX], RAX	str x19, [x28, x16]
+1407	code_126.s	48752	_fn_0x612ab0	0x612c0b: MOV [RBX], RAX	b L_tso_done_1296
+1408	code_126.s	48754	_fn_0x612ab0	0x612c0b: MOV [RBX], RAX	add x7, x28, x16
+1409	code_126.s	48755	_fn_0x612ab0	0x612c0b: MOV [RBX], RAX	stlr x19, [x7]
+1410	code_126.s	48758	_fn_0x612ab0	0x612c0e: MOV RAX, [R14+8*RDX]	mov x16, x14
+1411	code_126.s	48761	_fn_0x612ab0	0x612c0e: MOV RAX, [R14+8*RDX]	eor x7, x7, x16
+1412	code_126.s	48762	_fn_0x612ab0	0x612c0e: MOV RAX, [R14+8*RDX]	tbz x7, #4, L_tso_ok_1297
+1413	code_126.s	48763	_fn_0x612ab0	0x612c0e: MOV RAX, [R14+8*RDX]	ldr x19, [x28, x16]
+1414	code_126.s	48764	_fn_0x612ab0	0x612c0e: MOV RAX, [R14+8*RDX]	dmb ishld
+1415	code_126.s	48765	_fn_0x612ab0	0x612c0e: MOV RAX, [R14+8*RDX]	b L_tso_done_1297
+1416	code_126.s	48767	_fn_0x612ab0	0x612c0e: MOV RAX, [R14+8*RDX]	add x7, x28, x16
+1417	code_126.s	48768	_fn_0x612ab0	0x612c0e: MOV RAX, [R14+8*RDX]	ldapr x19, [x7]
+1418	code_126.s	48771	_fn_0x612ab0	0x612c12: MOV [RDI+0x10], RAX	mov x16, x24
+1419	code_126.s	48774	_fn_0x612ab0	0x612c12: MOV [RDI+0x10], RAX	eor x7, x7, x16
+1420	code_126.s	48775	_fn_0x612ab0	0x612c12: MOV [RDI+0x10], RAX	tbz x7, #4, L_tso_ok_1298
+1421	code_126.s	48776	_fn_0x612ab0	0x612c12: MOV [RDI+0x10], RAX	dmb ish
+1422	code_126.s	48777	_fn_0x612ab0	0x612c12: MOV [RDI+0x10], RAX	str x19, [x28, x16]
+1423	code_126.s	48778	_fn_0x612ab0	0x612c12: MOV [RDI+0x10], RAX	b L_tso_done_1298
+1424	code_126.s	48780	_fn_0x612ab0	0x612c12: MOV [RDI+0x10], RAX	add x7, x28, x16
+1425	code_126.s	48781	_fn_0x612ab0	0x612c12: MOV [RDI+0x10], RAX	stlr x19, [x7]
+1426	code_126.s	48784	_fn_0x612ab0	0x612c16: MOV [R14+8*RDX], RDI	mov x16, x14
+1427	code_126.s	48787	_fn_0x612ab0	0x612c16: MOV [R14+8*RDX], RDI	eor x7, x7, x16
+1428	code_126.s	48788	_fn_0x612ab0	0x612c16: MOV [R14+8*RDX], RDI	tbz x7, #4, L_tso_ok_1299
+1429	code_126.s	48789	_fn_0x612ab0	0x612c16: MOV [R14+8*RDX], RDI	dmb ish
+1430	code_126.s	48790	_fn_0x612ab0	0x612c16: MOV [R14+8*RDX], RDI	str x24, [x28, x16]
+1431	code_126.s	48791	_fn_0x612ab0	0x612c16: MOV [R14+8*RDX], RDI	b L_tso_done_1299
+1432	code_126.s	48793	_fn_0x612ab0	0x612c16: MOV [R14+8*RDX], RDI	add x7, x28, x16
+1433	code_126.s	48794	_fn_0x612ab0	0x612c16: MOV [R14+8*RDX], RDI	stlr x24, [x7]
+1434	code_126.s	48797	_fn_0x612ab0	0x612c1a: MOV RSI, [R13+0x8]	mov x16, x13
+1435	code_126.s	48800	_fn_0x612ab0	0x612c1a: MOV RSI, [R13+0x8]	eor x7, x7, x16
+1436	code_126.s	48801	_fn_0x612ab0	0x612c1a: MOV RSI, [R13+0x8]	tbz x7, #4, L_tso_ok_1300
+1437	code_126.s	48802	_fn_0x612ab0	0x612c1a: MOV RSI, [R13+0x8]	ldr x23, [x28, x16]
+1438	code_126.s	48803	_fn_0x612ab0	0x612c1a: MOV RSI, [R13+0x8]	dmb ishld
+1439	code_126.s	48804	_fn_0x612ab0	0x612c1a: MOV RSI, [R13+0x8]	b L_tso_done_1300
+1440	code_126.s	48806	_fn_0x612ab0	0x612c1a: MOV RSI, [R13+0x8]	add x7, x28, x16
+1441	code_126.s	48807	_fn_0x612ab0	0x612c1a: MOV RSI, [R13+0x8]	ldapr x23, [x7]
+1442	code_126.s	48810	_fn_0x612ab0	0x612c1e: MOV RDI, [RSI+8*RCX]	mov x16, x23
+1443	code_126.s	48813	_fn_0x612ab0	0x612c1e: MOV RDI, [RSI+8*RCX]	eor x7, x7, x16
+1444	code_126.s	48814	_fn_0x612ab0	0x612c1e: MOV RDI, [RSI+8*RCX]	tbz x7, #4, L_tso_ok_1301
+1445	code_126.s	48815	_fn_0x612ab0	0x612c1e: MOV RDI, [RSI+8*RCX]	ldr x24, [x28, x16]
+1446	code_126.s	48816	_fn_0x612ab0	0x612c1e: MOV RDI, [RSI+8*RCX]	dmb ishld
+1447	code_126.s	48817	_fn_0x612ab0	0x612c1e: MOV RDI, [RSI+8*RCX]	b L_tso_done_1301
+1448	code_126.s	48819	_fn_0x612ab0	0x612c1e: MOV RDI, [RSI+8*RCX]	add x7, x28, x16
+1449	code_126.s	48820	_fn_0x612ab0	0x612c1e: MOV RDI, [RSI+8*RCX]	ldapr x24, [x7]
+1450	code_126.s	48823	_fn_0x612ab0	0x612c22: LEA RBX, [RSI+8*RCX]	mov x16, x23
+1451	code_126.s	48827	_fn_0x612ab0	0x612c26: TEST RDI, RDI	tst x24, x24
+1452	code_126.s	48829	_fn_0x612ab0	0x612c29: JNE .-43	b.ne L_fn_0x612ab0_loc_0x612c00
+1453	code_126.s	48833	_fn_0x612ab0	0x612c2b: MOV RAX, [R13+0x10]	mov x16, x13
+1454	code_126.s	48836	_fn_0x612ab0	0x612c2b: MOV RAX, [R13+0x10]	eor x7, x7, x16
+1455	code_126.s	48837	_fn_0x612ab0	0x612c2b: MOV RAX, [R13+0x10]	tbz x7, #4, L_tso_ok_1302
+1456	code_126.s	48838	_fn_0x612ab0	0x612c2b: MOV RAX, [R13+0x10]	ldr x19, [x28, x16]
+1457	code_126.s	48839	_fn_0x612ab0	0x612c2b: MOV RAX, [R13+0x10]	dmb ishld
+1458	code_126.s	48840	_fn_0x612ab0	0x612c2b: MOV RAX, [R13+0x10]	b L_tso_done_1302
+1459	code_126.s	48842	_fn_0x612ab0	0x612c2b: MOV RAX, [R13+0x10]	add x7, x28, x16
+1460	code_126.s	48843	_fn_0x612ab0	0x612c2b: MOV RAX, [R13+0x10]	ldapr x19, [x7]
+1461	code_126.s	48846	_fn_0x612ab0	0x612c2f: JMP .-81	b L_fn_0x612ab0_loc_0x612be0
+1462	code_126.s	48850	_fn_0x612ab0	0x612c31: CMP RAX, 0x2	cmp x19, #2
+1463	code_126.s	48852	_fn_0x612ab0	0x612c35: JB .+18	b.cc L_fn_0x612ab0_loc_0x612c49
+1464	code_126.s	48856	_fn_0x612ab0	0x612c37: MOV RDI, [R13+0x30]	mov x16, x13
+1465	code_126.s	48859	_fn_0x612ab0	0x612c37: MOV RDI, [R13+0x30]	eor x7, x7, x16
+1466	code_126.s	48860	_fn_0x612ab0	0x612c37: MOV RDI, [R13+0x30]	tbz x7, #4, L_tso_ok_1303
+1467	code_126.s	48861	_fn_0x612ab0	0x612c37: MOV RDI, [R13+0x30]	ldr x24, [x28, x16]
+1468	code_126.s	48862	_fn_0x612ab0	0x612c37: MOV RDI, [R13+0x30]	dmb ishld
+1469	code_126.s	48863	_fn_0x612ab0	0x612c37: MOV RDI, [R13+0x30]	b L_tso_done_1303
+1470	code_126.s	48865	_fn_0x612ab0	0x612c37: MOV RDI, [R13+0x30]	add x7, x28, x16
+1471	code_126.s	48866	_fn_0x612ab0	0x612c37: MOV RDI, [R13+0x30]	ldapr x24, [x7]
+1472	code_126.s	48869	_fn_0x612ab0	0x612c3b: LEA RDX, [8*RAX+0x8]	lsl x16, x19, #3
+1473	code_126.s	48873	_fn_0x612ab0	0x612c43: MOV RAX, [RDI]	mov x16, x24
+1474	code_126.s	48876	_fn_0x612ab0	0x612c43: MOV RAX, [RDI]	tbz x7, #4, L_tso_ok_1304
+1475	code_126.s	48877	_fn_0x612ab0	0x612c43: MOV RAX, [RDI]	ldr x19, [x28, x16]
+1476	code_126.s	48878	_fn_0x612ab0	0x612c43: MOV RAX, [RDI]	dmb ishld
+1477	code_126.s	48879	_fn_0x612ab0	0x612c43: MOV RAX, [RDI]	b L_tso_done_1304
+1478	code_126.s	48881	_fn_0x612ab0	0x612c43: MOV RAX, [RDI]	add x7, x28, x16
+1479	code_126.s	48882	_fn_0x612ab0	0x612c43: MOV RAX, [RDI]	ldapr x19, [x7]
+1480	code_126.s	48885	_fn_0x612ab0	0x612c46: CALL [RAX+0x20]	mov x16, x19
+1481	code_126.s	48888	_fn_0x612ab0	0x612c46: CALL [RAX+0x20]	eor x7, x7, x16
+1482	code_126.s	48889	_fn_0x612ab0	0x612c46: CALL [RAX+0x20]	tbz x7, #4, L_tso_ok_1305
+1483	code_126.s	48890	_fn_0x612ab0	0x612c46: CALL [RAX+0x20]	ldr x0, [x28, x16]
+1484	code_126.s	48891	_fn_0x612ab0	0x612c46: CALL [RAX+0x20]	dmb ishld
+1485	code_126.s	48892	_fn_0x612ab0	0x612c46: CALL [RAX+0x20]	b L_tso_done_1305
+1486	code_126.s	48894	_fn_0x612ab0	0x612c46: CALL [RAX+0x20]	add x7, x28, x16
+1487	code_126.s	48895	_fn_0x612ab0	0x612c46: CALL [RAX+0x20]	ldapr x0, [x7]
+1488	code_126.s	48897	_fn_0x612ab0	0x612c46: CALL [RAX+0x20]	sub x26, x26, #8
+1489	code_126.s	48900	_fn_0x612ab0	0x612c46: CALL [RAX+0x20]	str x16, [x28, x26]
+1490	code_126.s	48901	_fn_0x612ab0	0x612c46: CALL [RAX+0x20]	bl _recomp_indirect_call
+1491	code_126.s	48905	_fn_0x612ab0	0x612c49: MOV [R13+0x10], R15	mov x16, x13
+1492	code_126.s	48908	_fn_0x612ab0	0x612c49: MOV [R13+0x10], R15	eor x7, x7, x16
+1493	code_126.s	48909	_fn_0x612ab0	0x612c49: MOV [R13+0x10], R15	tbz x7, #4, L_tso_ok_1306
+1494	code_126.s	48910	_fn_0x612ab0	0x612c49: MOV [R13+0x10], R15	dmb ish
+1495	code_126.s	48911	_fn_0x612ab0	0x612c49: MOV [R13+0x10], R15	str x15, [x28, x16]
+1496	code_126.s	48912	_fn_0x612ab0	0x612c49: MOV [R13+0x10], R15	b L_tso_done_1306
+1497	code_126.s	48914	_fn_0x612ab0	0x612c49: MOV [R13+0x10], R15	add x7, x28, x16
+1498	code_126.s	48915	_fn_0x612ab0	0x612c49: MOV [R13+0x10], R15	stlr x15, [x7]
+1499	code_126.s	48918	_fn_0x612ab0	0x612c4d: MOV [R13+0x8], R14	mov x16, x13
+1500	code_126.s	48921	_fn_0x612ab0	0x612c4d: MOV [R13+0x8], R14	eor x7, x7, x16
+1501	code_126.s	48922	_fn_0x612ab0	0x612c4d: MOV [R13+0x8], R14	tbz x7, #4, L_tso_ok_1307
+1502	code_126.s	48923	_fn_0x612ab0	0x612c4d: MOV [R13+0x8], R14	dmb ish
+1503	code_126.s	48924	_fn_0x612ab0	0x612c4d: MOV [R13+0x8], R14	str x14, [x28, x16]
+1504	code_126.s	48925	_fn_0x612ab0	0x612c4d: MOV [R13+0x8], R14	b L_tso_done_1307
+1505	code_126.s	48927	_fn_0x612ab0	0x612c4d: MOV [R13+0x8], R14	add x7, x28, x16
+1506	code_126.s	48928	_fn_0x612ab0	0x612c4d: MOV [R13+0x8], R14	stlr x14, [x7]
+1507	code_126.s	48933	_fn_0x612ab0	0x612c51: MOV RBX, [RBP-0x30]	mov x16, x25
+1508	code_126.s	48935	_fn_0x612ab0	0x612c51: MOV RBX, [RBP-0x30]	ldr x20, [x28, x16]
+1509	code_126.s	48939	_fn_0x612ab0	0x612c55: MOV RDI, [RBP-0x38]	ldr x24, [x28, x16]
+1510	code_126.s	48944	_fn_0x612ab0	0x612c5b: MOV RAX, [R14+8*RBX]	mov x16, x14
+1511	code_126.s	48947	_fn_0x612ab0	0x612c5b: MOV RAX, [R14+8*RBX]	eor x7, x7, x16
+1512	code_126.s	48948	_fn_0x612ab0	0x612c5b: MOV RAX, [R14+8*RBX]	tbz x7, #4, L_tso_ok_1308
+1513	code_126.s	48949	_fn_0x612ab0	0x612c5b: MOV RAX, [R14+8*RBX]	ldr x19, [x28, x16]
+1514	code_126.s	48950	_fn_0x612ab0	0x612c5b: MOV RAX, [R14+8*RBX]	dmb ishld
+1515	code_126.s	48951	_fn_0x612ab0	0x612c5b: MOV RAX, [R14+8*RBX]	b L_tso_done_1308
+1516	code_126.s	48953	_fn_0x612ab0	0x612c5b: MOV RAX, [R14+8*RBX]	add x7, x28, x16
+1517	code_126.s	48954	_fn_0x612ab0	0x612c5b: MOV RAX, [R14+8*RBX]	ldapr x19, [x7]
+1518	code_126.s	48957	_fn_0x612ab0	0x612c5f: MOV [R12+Reg(0)+0x10], RAX	mov x16, x12
+1519	code_126.s	48960	_fn_0x612ab0	0x612c5f: MOV [R12+Reg(0)+0x10], RAX	eor x7, x7, x16
+1520	code_126.s	48961	_fn_0x612ab0	0x612c5f: MOV [R12+Reg(0)+0x10], RAX	tbz x7, #4, L_tso_ok_1309
+1521	code_126.s	48962	_fn_0x612ab0	0x612c5f: MOV [R12+Reg(0)+0x10], RAX	dmb ish
+1522	code_126.s	48963	_fn_0x612ab0	0x612c5f: MOV [R12+Reg(0)+0x10], RAX	str x19, [x28, x16]
+1523	code_126.s	48964	_fn_0x612ab0	0x612c5f: MOV [R12+Reg(0)+0x10], RAX	b L_tso_done_1309
+1524	code_126.s	48966	_fn_0x612ab0	0x612c5f: MOV [R12+Reg(0)+0x10], RAX	add x7, x28, x16
+1525	code_126.s	48967	_fn_0x612ab0	0x612c5f: MOV [R12+Reg(0)+0x10], RAX	stlr x19, [x7]
+1526	code_126.s	48970	_fn_0x612ab0	0x612c64: MOV RAX, [R13+0x8]	mov x16, x13
+1527	code_126.s	48973	_fn_0x612ab0	0x612c64: MOV RAX, [R13+0x8]	eor x7, x7, x16
+1528	code_126.s	48974	_fn_0x612ab0	0x612c64: MOV RAX, [R13+0x8]	tbz x7, #4, L_tso_ok_1310
+1529	code_126.s	48975	_fn_0x612ab0	0x612c64: MOV RAX, [R13+0x8]	ldr x19, [x28, x16]
+1530	code_126.s	48976	_fn_0x612ab0	0x612c64: MOV RAX, [R13+0x8]	dmb ishld
+1531	code_126.s	48977	_fn_0x612ab0	0x612c64: MOV RAX, [R13+0x8]	b L_tso_done_1310
+1532	code_126.s	48979	_fn_0x612ab0	0x612c64: MOV RAX, [R13+0x8]	add x7, x28, x16
+1533	code_126.s	48980	_fn_0x612ab0	0x612c64: MOV RAX, [R13+0x8]	ldapr x19, [x7]
+1534	code_126.s	48983	_fn_0x612ab0	0x612c68: MOV [RAX+8*RBX], R12	mov x16, x19
+1535	code_126.s	48986	_fn_0x612ab0	0x612c68: MOV [RAX+8*RBX], R12	eor x7, x7, x16
+1536	code_126.s	48987	_fn_0x612ab0	0x612c68: MOV [RAX+8*RBX], R12	tbz x7, #4, L_tso_ok_1311
+1537	code_126.s	48988	_fn_0x612ab0	0x612c68: MOV [RAX+8*RBX], R12	dmb ish
+1538	code_126.s	48989	_fn_0x612ab0	0x612c68: MOV [RAX+8*RBX], R12	str x12, [x28, x16]
+1539	code_126.s	48990	_fn_0x612ab0	0x612c68: MOV [RAX+8*RBX], R12	b L_tso_done_1311
+1540	code_126.s	48992	_fn_0x612ab0	0x612c68: MOV [RAX+8*RBX], R12	add x7, x28, x16
+1541	code_126.s	48993	_fn_0x612ab0	0x612c68: MOV [RAX+8*RBX], R12	stlr x12, [x7]
+1542	code_126.s	48996	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	mov x16, x13
+1543	code_126.s	48999	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	eor x7, x7, x16
+1544	code_126.s	49000	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	tbz x7, #4, L_tso_ok_1312
+1545	code_126.s	49001	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	ldr x17, [x28, x16]
+1546	code_126.s	49002	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	dmb ishld
+1547	code_126.s	49003	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	b L_tso_done_1312
+1548	code_126.s	49005	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	add x7, x28, x16
+1549	code_126.s	49006	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	ldapr x17, [x7]
+1550	code_126.s	49008	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	adds x17, x17, #1
+1551	code_126.s	49011	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	tbz x7, #4, L_tso_ok_1313
+1552	code_126.s	49012	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	dmb ish
+1553	code_126.s	49013	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	str x17, [x28, x16]
+1554	code_126.s	49014	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	b L_tso_done_1313
+1555	code_126.s	49016	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	add x7, x28, x16
+1556	code_126.s	49017	_fn_0x612ab0	0x612c6c: INC [R13+0x18]	stlr x17, [x7]
+1557	code_126.s	49020	_fn_0x612ab0	0x612c70: LEA RAX, [8*RBX]	lsl x16, x20, #3
+1558	code_126.s	49024	_fn_0x612ab0	0x612c78: ADD RAX, [R13+0x8]	add x16, x16, #8
+1559	code_126.s	49027	_fn_0x612ab0	0x612c78: ADD RAX, [R13+0x8]	tbz x7, #4, L_tso_ok_1314
+1560	code_126.s	49028	_fn_0x612ab0	0x612c78: ADD RAX, [R13+0x8]	ldr x16, [x28, x16]
+1561	code_126.s	49029	_fn_0x612ab0	0x612c78: ADD RAX, [R13+0x8]	dmb ishld
+1562	code_126.s	49030	_fn_0x612ab0	0x612c78: ADD RAX, [R13+0x8]	b L_tso_done_1314
+1563	code_126.s	49032	_fn_0x612ab0	0x612c78: ADD RAX, [R13+0x8]	add x7, x28, x16
+1564	code_126.s	49033	_fn_0x612ab0	0x612c78: ADD RAX, [R13+0x8]	ldapr x16, [x7]
+1565	code_126.s	49035	_fn_0x612ab0	0x612c78: ADD RAX, [R13+0x8]	adds x19, x19, x16
+1566	code_126.s	49039	_fn_0x612ab0	0x612c7c: MOV [RDI], R12	mov x16, x24
+1567	code_126.s	49042	_fn_0x612ab0	0x612c7c: MOV [RDI], R12	tbz x7, #4, L_tso_ok_1315
+1568	code_126.s	49043	_fn_0x612ab0	0x612c7c: MOV [RDI], R12	dmb ish
+1569	code_126.s	49044	_fn_0x612ab0	0x612c7c: MOV [RDI], R12	str x12, [x28, x16]
+1570	code_126.s	49045	_fn_0x612ab0	0x612c7c: MOV [RDI], R12	b L_tso_done_1315
+1571	code_126.s	49047	_fn_0x612ab0	0x612c7c: MOV [RDI], R12	add x7, x28, x16
+1572	code_126.s	49048	_fn_0x612ab0	0x612c7c: MOV [RDI], R12	stlr x12, [x7]
+1573	code_126.s	49051	_fn_0x612ab0	0x612c7f: MOV [RDI+0x8], RAX	mov x16, x24
+1574	code_126.s	49054	_fn_0x612ab0	0x612c7f: MOV [RDI+0x8], RAX	eor x7, x7, x16
+1575	code_126.s	49055	_fn_0x612ab0	0x612c7f: MOV [RDI+0x8], RAX	tbz x7, #4, L_tso_ok_1316
+1576	code_126.s	49056	_fn_0x612ab0	0x612c7f: MOV [RDI+0x8], RAX	dmb ish
+1577	code_126.s	49057	_fn_0x612ab0	0x612c7f: MOV [RDI+0x8], RAX	str x19, [x28, x16]
+1578	code_126.s	49058	_fn_0x612ab0	0x612c7f: MOV [RDI+0x8], RAX	b L_tso_done_1316
+1579	code_126.s	49060	_fn_0x612ab0	0x612c7f: MOV [RDI+0x8], RAX	add x7, x28, x16
+1580	code_126.s	49061	_fn_0x612ab0	0x612c7f: MOV [RDI+0x8], RAX	stlr x19, [x7]
+1581	code_126.s	49064	_fn_0x612ab0	0x612c83: MOV [RDI+0x10], CL	mov x16, x24
+1582	code_126.s	49067	_fn_0x612ab0	0x612c83: MOV [RDI+0x10], CL	stlrb w21, [x7]
+1583	code_126.s	49073	_fn_0x612ab0	0x612c8d: POP RBX	ldr x20, [x28, x26]
+1584	code_126.s	49076	_fn_0x612ab0	0x612c8e: POP R12	ldr x12, [x28, x26]
+1585	code_126.s	49079	_fn_0x612ab0	0x612c90: POP R13	ldr x13, [x28, x26]
+1586	code_126.s	49082	_fn_0x612ab0	0x612c92: POP R14	ldr x14, [x28, x26]
+1587	code_126.s	49085	_fn_0x612ab0	0x612c94: POP R15	ldr x15, [x28, x26]
+1588	code_126.s	49088	_fn_0x612ab0	0x612c96: POP RBP	ldr x25, [x28, x26]
+1589	code_126.s	49091	_fn_0x612ab0	0x612c97: RET	ldr x16, [x28, x26]
+1590	code_126.s	49093	_fn_0x612ab0	0x612c97: RET	ldr x30, [sp], #16
+1591	code_126.s	49094	_fn_0x612ab0	0x612c97: RET	ret
+1592	code_126.s	49095	_fn_0x612ab0	0x612c97: RET	ldr x30, [sp], #16
+1593	code_126.s	49096	_fn_0x612ab0	0x612c97: RET	ret
