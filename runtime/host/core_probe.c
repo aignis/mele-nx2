@@ -177,6 +177,26 @@ void gate_dump(void) {
     fflush(stdout);
 }
 
+/* Invocation of the virtual enumerator _fn_0x161e3f0:
+ * caller (gret), arg1 (directory), arg2 (TArray), arg4 (RCX), arg5 (R8), R9 and fiber. */
+static unsigned vc_count;
+void vcall_161e3f0_probe(const uint8_t *g, uint64_t rsp, uint64_t arg1, uint64_t arg2,
+                         uint64_t arg4, uint64_t arg5, uint64_t r9) {
+    uint64_t gret = read64(g, rsp);
+    printf("VCALL_161E3F0 n=%u gret=0x%" PRIx64 " arg1=0x%" PRIx64 " arg2=0x%" PRIx64
+           " arg4=0x%" PRIx64 " arg5=0x%" PRIx64 " r9=0x%" PRIx64 " r9l=0x%x slot=%d",
+           vc_count, gret, arg1, arg2, arg4, arg5, r9, (unsigned)(r9 & 0xffu), me1_current_slot());
+    if (arg1 < LIMIT && arg1 > 0x1000) {
+        char s[65]; unsigned i = 0;
+        for (; i < 64 && arg1 + i < LIMIT && g[arg1 + i]; i++) s[i] = (char)g[arg1 + i];
+        s[i] = 0;
+        if (i) printf(" dir=\"%s\"", s);
+    }
+    printf("\n");
+    fflush(stdout);
+    vc_count++;
+}
+
 /* FIOS scanner virtual call at 0x161ecbd: real destination and fiber. */
 void scanner_vcall_probe(const uint8_t *g, uint64_t rsi, uint64_t site, uint64_t rdi) {
     uint64_t vt = read64(g, rdi);
