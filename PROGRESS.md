@@ -1072,3 +1072,9 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - Log sdmc:/runtime-lift-c42-coreprobe.armed.txt: CORE_PROBE_ENTRY con RSI ANSI en 0x161ecbd y CORE_PROBE_RESOLVER con objeto, vtable y slot +0x10 en 0x747dda; cada linea usa fsync. QEMU anterior out/e1-core-probe8.log no alcanzo 0x161ecbd; CORE_PROBE_ITER captura nombres en 0x161eee0.
 - La subida FTP a 192.168.1.36:5000 estaba inaccesible en el primer intento; pendiente verificar segundo intento y tamano remoto.
 - Construccion reproducible: bash runtime/host/build_coreprobe_switch.sh en WSL con devkitPro; reutiliza build-runtime-lift-c42-noflagm2 y sus objetos, sin modificar fuentes de E2.
+
+### Sonda de lista Core y espera experimental (2026-11-20)
+- Banco aislado flags=2, out/e1-core-probe9.log: 8136 entradas en 0x161eee0, todas con [0x2777c00+0x200]=0 y [0x2777c00+0x208]=0; termina en assert conocido de Core.
+- Cambio experimental sin commit en lift_threads.c y host_libc_patch.sed: espera usa plazo monotono indicado por puntero guest, no 64 iteraciones; falta validar semantica completa y preempcion segura antes de considerarlo terminado.
+- out/e1-core-probe11.log, una sola instancia QEMU con el cambio experimental: timeouts observados en semaforos 9-12, enumera shader cache y termina en el mismo assert de Core, sin submit ni flip registrado. No mide global_blocks=0x3a5a2ac ni identifica un senalizador ausente; las funciones 0x11a4a0/0x135c20 no aparecen como entradas de hilo en este registro.
+- dist/runtime-lift-c42-coreprobe.nro confirmado 119164984 bytes y check_nro PASS; el orquestador realiza la subida por FTP.

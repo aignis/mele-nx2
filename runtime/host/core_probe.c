@@ -53,6 +53,9 @@ void core_probe_iter(const uint8_t *g, uint64_t entry) {
     size_t len=strlen(path);
     printf("CORE_PROBE_ITER n=%llu flags=0x%x path=\"%s\" name_off=%u name=\"%s\"\n",
            ++iter_count,flags,path,name_off,name_off<=len ? path+name_off : "<OUT_OF_PATH>");
+    uint64_t array=read64(g,0x2777e00); uint32_t count=0;
+    memcpy(&count,g+0x2777e08,4);
+    printf("CORE_PROBE_LIST n=%llu array=0x%llx count=%u\n",iter_count,(unsigned long long)array,count);
     fflush(stdout);
 }
 void core_probe_resolver(const uint8_t *guest, uint64_t rsi) {
