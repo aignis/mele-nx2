@@ -18,6 +18,6 @@ s/uint64_t c = cnt_value(), f = cnt_freq();/uint64_t c = cnt_value(); me1_time_y
 # represented by the file-only host index.  FIOS must still enumerate it.
 /static int fl_is_dir(const char \*path) {/a\    extern uint64_t me1_threads_current_guest_fn(void);
 /int k = fl_norm(path, key, sizeof key, 1);/a\    if (k == 14 && !memcmp(key, "biogame/cache/", 14)) return 1;
-/int name_off = m + h->klen;/c\        int name_off = 0x18 + m + h->klen;
+/int name_off = 0x18 + m + h->klen;/c\        int name_off = m + h->klen;
 /static void wpf_trace(const char \*fn, uint64_t fmt, uint64_t out) {/a\    extern uint64_t me1_threads_current_guest_fn(void);
 /me1_puts("\\\"\\n");/a\    if (wpf_has(out, "Failed to find") || wpf_has(out, "Assertion failed")) { me1_puts("[appErrorf] formatted=" ); wpf_put_w(out); me1_log(" caller_thread_fn=", me1_threads_current_guest_fn()); }
