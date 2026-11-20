@@ -178,6 +178,31 @@ def _detail(findings, name):
 
 
 class SyntheticNroTest(unittest.TestCase):
+    def test_system_registers_allowlist_and_directions(self):
+        allowed = [0xd53be020, 0xd53be000, 0xd53b4200, 0xd53b4400,
+                   0xd53b4420, 0xd53bd040, 0xd53bd060]
+        for base in allowed:
+            for direction in (0, 0x200000):
+                for rt in (0, 7, 31):
+                    word = (base & ~0x200000) | direction | rt
+                    self.assertEqual(check_nro._check_nro_sysregs(
+                        struct.pack('<I', word), 4, (0, 4)).verdict, 'PASS')
+        for word, name in ((0xd53be040, 'cntvct_el0'), (0xd51be047, 'cntvct_el0'),
+                           (0xd53b00e5, 'dczid_el0'), (0xd5380000, 'midr_el1'),
+                           (0xd53b0028, 'ctr_el0'), (0xd5381000, 'sysreg=')):
+            result = check_nro._check_nro_sysregs(struct.pack('<I', word), 4, (0, 4))
+            self.assertEqual(result.verdict, 'FAIL')
+            self.assertIn(name, result.detail)
+
+    def test_system_register_scan_limits_and_non_register_instructions(self):
+        # SVC, DSB and SYS/DC are outside the requested MRS/MSR-register class.
+        data = struct.pack('<IIIII', 0xd4000001, 0xd5033f9f, 0xd50b7e28,
+                           0xd53be040, 0xd503201f)
+        self.assertEqual(check_nro._check_nro_sysregs(data, len(data), (0, 12)).verdict, 'PASS')
+        self.assertEqual(check_nro._check_nro_sysregs(data, len(data), (0, 16)).verdict, 'FAIL')
+        self.assertEqual(check_nro._check_nro_sysregs(data, len(data), (1, 16)).verdict, 'FAIL')
+        self.assertEqual(check_nro._check_nro_sysregs(data, len(data), (0, 24)).verdict, 'FAIL')
+
     def test_valid_switch2_nro_passes(self):
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, "valid.nro")

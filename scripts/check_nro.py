@@ -55,6 +55,42 @@ ASSET_MAGIC = b"ASET"
 OUNCE_MAGIC = b"OUN0"
 SWITCH2_PLATFORM = 2
 
+# Register encoding with the direction bit (MRS/MSR) and Rt masked out.
+ALLOWED_SYSREGS = {
+    0xD51BE020: "cntpct_el0", 0xD51BE000: "cntfrq_el0",
+    0xD51B4200: "nzcv", 0xD51B4400: "fpcr", 0xD51B4420: "fpsr",
+    0xD51BD040: "tpidr_el0", 0xD51BD060: "tpidrro_el0",
+}
+SYSREG_NAMES = {0xD51BE040: "cntvct_el0", 0xD51B0020: "ctr_el0",
+                0xD51B00E0: "dczid_el0", 0xD5180000: "midr_el1"}
+
+
+def _check_nro_sysregs(data, image_size, segment):
+    """Scan aligned MRS/MSR register instructions in the NRO text segment.
+
+    Text may include literal data; matches are conservative, not proof of execution.
+    """
+    off, size = segment
+    if off % 4 or size % 4 or not size or off + size > min(image_size, len(data)):
+        return _fail("sysregs", "invalid text segment offset=0x%x size=0x%x" % (off, size))
+    bad = []
+    count = 0
+    view = memoryview(data)[off:off + size]
+    for i, (word,) in enumerate(struct.iter_unpack("<I", view)):
+        if word & 0xFFF00000 not in (0xD5300000, 0xD5100000):
+            continue
+        reg = word & 0xFFDFFFE0
+        if reg not in ALLOWED_SYSREGS:
+            count += 1
+            if len(bad) < 12:
+                bad.append("%s %s at 0x%x (0x%08x)" % (
+                    "mrs" if word & 0x00200000 else "msr",
+                    SYSREG_NAMES.get(reg, "sysreg=0x%08x" % reg), off + i * 4, word))
+    if count:
+        return _fail("sysregs", "%d disallowed MRS/MSR in text: %s; text may contain data" %
+                     (count, "; ".join(bad)))
+    return _pass("sysregs", "no disallowed MRS/MSR in aligned text words (data may be embedded)")
+
 # kaiHEN's Switch 2 JIT map SVC: ``mov w0, #0xfdf2`` (__nx_jit_map_code prologue).
 KAIHEN_JIT_SVC = bytes.fromhex("40be9f52")
 
@@ -403,6 +439,8 @@ def check_nro(path, title=None, author=None, version=None):
         size, segments, nacp = _read_nro(data)
     except ValueError as exc:
         return findings + [_fail("nro", str(exc))]
+
+    findings.append(_check_nro_sysregs(data, size, segments[0]))
 
     # 2. ET_DYN / PIE (read from DF_1_PIE in .dynamic).
     dyn = _find_nro_dynamic(data)
