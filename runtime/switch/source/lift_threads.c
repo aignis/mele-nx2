@@ -141,6 +141,9 @@ int me1_thread_detach(int idx) {
     return 0;
 }
 int me1_current_slot(void) { return g_current_idx; }
+uint64_t me1_threads_current_guest_fn(void) {
+    return g_current_idx < 0 ? UINT64_C(0x80) : g_threads[g_current_idx].guest_fn;
+}
 int me1_thread_count(void) { int n = 0; for (int i = 0; i < THREAD_MAX; i++) n += g_threads[i].state != TH_FREE; return n; }
 
 /* Host and NRO cooperative equivalent of the bare timer preemption around
