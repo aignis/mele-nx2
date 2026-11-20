@@ -1,21 +1,26 @@
 diff --git a/runtime/switch/source/lift_nro_io.c b/runtime/switch/source/lift_nro_io.c
-index c3a3f42..c3c6b97 100644
+index c3a3f42..7c263b7 100644
 --- a/runtime/switch/source/lift_nro_io.c
 +++ b/runtime/switch/source/lift_nro_io.c
-@@ -43,6 +43,30 @@ static const devoptab_t *g_orig_out, *g_orig_err;
+@@ -43,6 +43,35 @@ static const devoptab_t *g_orig_out, *g_orig_err;
  static devoptab_t g_tee_out, g_tee_err;
  static int g_nxlink_ok;
  
 +/* Diagnostic (runtime-lift-fios): from the FIOS open of save_data.png on, every stdout chunk and
 + * every trace record (noisy HLE included) also goes to sdmc:/<LIFT_NAME>.armed.txt with
 + * write+fsync, so the last line on the SD is the last thing that ran before the process died. */
++/* LIFT_ARMED_SYNC=N: fsync every N armed writes (1 = every write; each write() is already an FS IPC). */
++#ifndef LIFT_ARMED_SYNC
++#define LIFT_ARMED_SYNC 1
++#endif
 +static int g_armed_fd = -1;
 +static Mutex g_armed_lock;
++static unsigned g_armed_n;
 +static void armed_write(const char *p, size_t n) {
 +    if (g_armed_fd < 0 || !p || !n) return;
 +    mutexLock(&g_armed_lock);
 +    ssize_t w = write(g_armed_fd, p, n); (void)w;
-+    fsync(g_armed_fd);
++    if (++g_armed_n % LIFT_ARMED_SYNC == 0) fsync(g_armed_fd);
 +    mutexUnlock(&g_armed_lock);
 +}
 +void lift_log_flush(void);
@@ -33,7 +38,7 @@ index c3a3f42..c3c6b97 100644
  static void ring_lock(void) { while (__atomic_test_and_set(&g_ring_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000); }
  static void ring_unlock(void) { __atomic_clear(&g_ring_lock, __ATOMIC_RELEASE); }
  
-@@ -73,6 +97,7 @@ static void ring_append(const char *p, size_t n) {
+@@ -73,6 +102,7 @@ static void ring_append(const char *p, size_t n) {
  
  static ssize_t tee_write(struct _reent *r, void *fd, const char *p, size_t n) {
      ring_append(p, n);
@@ -41,7 +46,7 @@ index c3a3f42..c3c6b97 100644
      const devoptab_t *o = g_orig_out;
      return (o && o->write_r) ? o->write_r(r, fd, p, n) : (ssize_t)n;
  }
-@@ -179,6 +204,7 @@ int64_t nro_sh_call(uint64_t op, uint64_t *block) {
+@@ -179,6 +209,7 @@ int64_t nro_sh_call(uint64_t op, uint64_t *block) {
              g_open_logged++;
              printf("LIFT_FILE open %s -> %lld%s\n", path ? path : "(null)", (long long)fd, is_dir ? " DIR_REJECTED" : "");
          }
@@ -49,7 +54,7 @@ index c3a3f42..c3c6b97 100644
          return fd;
      }
      case 0x02: { FILE *f = get_fd(block[0]); if (!f) return -1; fclose(f); g_files[block[0]] = NULL; return 0; }
-@@ -268,18 +294,19 @@ static void trace_record(const char *line, size_t len) {
+@@ -268,18 +299,19 @@ static void trace_record(const char *line, size_t len) {
      if (g_trace_fd >= 0) { ssize_t w = write(g_trace_fd, line, len); (void)w; if ((n & 63u) == 63u) fsync(g_trace_fd); }
  #endif
      if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
@@ -71,3 +76,55 @@ index c3a3f42..c3c6b97 100644
      char buf[TRACE_RECORD_SIZE];
      int l = snprintf(buf, sizeof buf, "tick=%llu HLE_RET %s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx ret=0x%llx\n",
                       (unsigned long long)armGetSystemTick(), name ? name : "-", (unsigned long long)site,
+@@ -306,17 +338,25 @@ void lift_trace_tail_flush(void) {
+ /* ------------------------------------------------------ per-thread block counters */
+ #define DIAG_SLOTS 64              /* index = me1_current_slot() + 1 (0 = main fiber) */
+ static uint64_t g_blocks[DIAG_SLOTS], g_last_block[DIAG_SLOTS];
++static uint64_t g_min_sp[DIAG_SLOTS], g_max_sp[DIAG_SLOTS];
+ static unsigned g_trace_hle_seen;
+ void lift_diag_block(uint64_t block) {
+     int s = me1_current_slot() + 1;
+     if (s < 0 || s >= DIAG_SLOTS) s = DIAG_SLOTS - 1;
+     g_blocks[s]++;
+     g_last_block[s] = block;
++    /* Host stack depth of the dispatching thread: lowest sp seen per slot (the indirect dispatch
++     * nests 608 B per blr until the guest function returns).  Armed BLK lines carry sp instead
++     * of the slot. */
++    uint64_t sp = (uint64_t)(uintptr_t)__builtin_frame_address(0);
++    if (!g_min_sp[s] || sp < g_min_sp[s]) g_min_sp[s] = sp;
++    if (!g_max_sp[s] || sp > g_max_sp[s]) g_max_sp[s] = sp;
++    uint64_t b = g_armed_fd >= 0 ? sp : (uint64_t)s;
+     if (g_trace_hle_seen != lift_hle_calls) {
+         g_trace_hle_seen = lift_hle_calls;
+-        lift_trace("BLK_AFTER_HLE", "guest", block, (uint64_t)s);
++        lift_trace("BLK_AFTER_HLE", "guest", block, b);
+     } else {
+-        lift_trace("BLK", "indirect", block, (uint64_t)s);
++        lift_trace("BLK", "indirect", block, b);
+     }
+ }
+ 
+@@ -361,9 +401,9 @@ static void sampler_main(void *arg) {
+         }
+         for (int i = 0; i < DIAG_SLOTS; i++) {
+             if (!g_blocks[i] && !g_prev[i]) continue;
+-            printf("LIFT_THREAD_SAMPLE slot=%d blocks=%llu delta=%llu last_block=0x%llx\n", i - 1,
++            printf("LIFT_THREAD_SAMPLE slot=%d blocks=%llu delta=%llu last_block=0x%llx stack_depth=%llu\n", i - 1,
+                    (unsigned long long)g_blocks[i], (unsigned long long)(g_blocks[i] - g_prev[i]),
+-                   (unsigned long long)g_last_block[i]);
++                   (unsigned long long)g_last_block[i], (unsigned long long)(g_max_sp[i] - g_min_sp[i]));
+             g_prev[i] = g_blocks[i];
+         }
+         if (g_dropped) printf("LIFT_LOG_DROPPED bytes=%llu\n", g_dropped);
+@@ -380,6 +420,11 @@ void lift_sampler_stop(void) {
+ }
+ 
+ int lift_sampler_start(void) {
++#ifdef LIFT_NO_SAMPLER
++    /* Isolation build: no sampler thread (no per-second prints, block-counter reads or trace.tail
++     * flushes).  The RAM log reaches the SD only when armed_start() flushes it. */
++    return 0;
++#endif
+     g_sampler_run = 1;
+     if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x200000, 0x2C, -2))) return -1;
+     return R_SUCCEEDED(threadStart(&g_sampler)) ? 0 : -2;
