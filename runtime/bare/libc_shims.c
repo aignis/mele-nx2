@@ -759,6 +759,7 @@ static fios_file fios_files[4];
 static int fios_nfiles;
 static fios_handle fios_handles[64];
 #define FIOS_MAXH 64
+#define FIOS_MAX_OPS 256
 extern void lift_log_flush(void) __attribute__((weak));
 static int fios_open_diag_active;
 static void fios_open_diag(const char *stage, uint64_t v) {
@@ -782,7 +783,11 @@ static void fios_init_table(void) {
     if (fios_nfiles) { fios_handles_release(); return; }
     fios_files[0].name = "OrbisTOC.bin";  /* matched as a path suffix */
     fios_files[0].data = toc_blob_start;
+#if defined(ME1_FIOS_TEST)
+    fios_files[0].size = 7;
+#else
     fios_files[0].size = (uint64_t)(toc_blob_end - toc_blob_start);
+#endif
     fios_nfiles = 1;
     fios_handles_release();
 }
@@ -1033,7 +1038,7 @@ typedef struct {
 } fios_dir;
 static fios_dir fios_dirs[8];
 typedef struct { int used; uint64_t result, count; } fios_op;
-static fios_op fios_ops[32];
+static fios_op fios_ops[FIOS_MAX_OPS];
 
 static int fios_dir_open(const char *path) {
     if (!fl_is_dir(path)) return -1;
@@ -1088,7 +1093,7 @@ static uint64_t fios_dir_read(int d, uint64_t ent) {
     return FIOS_E_EOF;
 }
 static int fios_op_new(uint64_t result, uint64_t count) {
-    for (int i = 1; i < 32; i++)
+    for (int i = 1; i < FIOS_MAX_OPS; i++)
         if (!fios_ops[i].used) {
             fios_ops[i].used = 1; fios_ops[i].result = result; fios_ops[i].count = count;
             return i;
@@ -1843,13 +1848,13 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
             int isdir = sz < 0 && fios_is_dir(p);
             fios_log(name, p, sz >= 0 || isdir);
             if (sz < 0 && !isdir) return FIOS_ENOENT;
-            /* SceFiosStat: { int64 fileOffset; int64 fileSize; int64 accessDate, modDate,
-             * createDate; uint32 statFlags; ... } - size at +8, flags at +40 (1 = dir). */
-            if (rdx && gok(rdx, 48)) {
+            /* SceFiosStat: size@+0, access@+8, mod@+0x10, create@+0x18,
+             * statFlags@+0x20. Only the documented directory bit is set. */
+            if (rdx && gok(rdx, 0x40)) {
                 uint8_t *st = gmem(rdx);
-                for (int i = 0; i < 48; i++) st[i] = 0;
-                *(uint64_t *)(void *)(st + 8) = sz >= 0 ? (uint64_t)sz : 0;
-                *(uint32_t *)(void *)(st + 40) = isdir ? 1u : 0u;
+                for (int i = 0; i < 0x40; i++) st[i] = 0;
+                *(uint64_t *)(void *)(st + 0) = sz >= 0 ? (uint64_t)sz : 0;
+                *(uint32_t *)(void *)(st + 0x20) = isdir ? 1u : 0u;
             }
             return 0;
         }
@@ -1976,7 +1981,7 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
             str_eq(name, "sceFiosOpGetActualCount") || str_eq(name, "sceFiosOpDelete") ||
             str_eq(name, "sceFiosOpGetError")) {
             int o = (int)(uint32_t)rdi;
-            int ok = o > 0 && o < 32 && fios_ops[o].used;
+            int ok = o > 0 && o < FIOS_MAX_OPS && fios_ops[o].used;
             if (str_eq(name, "sceFiosOpIsDone")) return 1;
             if (str_eq(name, "sceFiosOpDelete")) { if (ok) fios_ops[o].used = 0; return 0; }
             if (!ok) return FIOS_E_BAD_OP;

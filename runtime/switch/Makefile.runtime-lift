@@ -38,9 +38,9 @@ ifneq ($(NORING),0)
 TARGET := runtime-lift-noring
 BUILD := build-runtime-lift-noring
 endif
-ifeq ($(FIOSDIR),1)
-TARGET := runtime-lift-c42-fiosdir
-BUILD := build-runtime-lift-c42-fiosdir
+ifneq ($(FIOSDIR),)
+TARGET := runtime-lift-c42-fiosdir$(FIOSDIR)
+BUILD := build-runtime-lift-c42-fiosdir$(FIOSDIR)
 endif
 ifeq ($(MIN),3)
 MAIN_O := runtime_lift_min3.o

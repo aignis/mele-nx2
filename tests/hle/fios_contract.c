@@ -25,6 +25,21 @@ static uint64_t open_at(uint64_t out, uint64_t path) {
     a[5] = 0; a[4] = out; a[3] = path;
     return hle_dispatch("sceFiosFHOpenSync", a);
 }
+static uint64_t stat_at(uint64_t path, uint64_t out) {
+    uint64_t a[12] = {0};
+    a[4] = path; a[3] = out;
+    return hle_dispatch("sceFiosStatSync", a);
+}
+static uint64_t async_dir_open(uint64_t path) {
+    uint64_t a[12] = {0};
+    a[4] = 128; a[3] = path; a[2] = 0; a[10] = 0;
+    return hle_dispatch("sceFiosDHOpen", a);
+}
+static uint64_t op_wait(uint64_t op) {
+    uint64_t a[12] = {0};
+    a[5] = op;
+    return hle_dispatch("sceFiosOpWait", a);
+}
 static THREAD_RET thread_open(void *v) {
     uint64_t out = *(uint64_t *)v;
     uintptr_t ret = (uintptr_t)open_at(out, 32);
@@ -38,6 +53,25 @@ static THREAD_RET thread_open(void *v) {
 int main(void) {
     memcpy(guest + 32, "/app0/OrbisTOC.bin", 19);
     if (open_at(16, 32) != 0 || *(uint32_t *)(guest + 16) != 1) return 1;
+
+    memset(guest + 256, 0xaa, 0x40);
+    if (stat_at(32, 256) != 0) return 10;
+    for (unsigned i = 0; i < 0x40; i++) {
+        uint8_t expected = i == 0 ? 7 : 0;
+        if (guest[256 + i] != expected) return 11;
+    }
+    memcpy(guest + 80, "/app0/", 7);
+    memset(guest + 320, 0xaa, 0x40);
+    if (stat_at(80, 320) != 0) return 12;
+    for (unsigned i = 0; i < 0x40; i++) {
+        uint8_t expected = i == 0x20 ? 1 : 0;
+        if (guest[320 + i] != expected) return 13;
+    }
+
+    for (unsigned i = 0; i < 40; i++) {
+        uint64_t op = async_dir_open(80);
+        if (!op || op_wait(op) != UINT64_C(0xffffffff80820008)) return 14;
+    }
 
     memset(guest + 4090, 'x', 6);
     if (open_at(24, 4090) != UINT64_C(0xffffffff80820006)) return 2;
