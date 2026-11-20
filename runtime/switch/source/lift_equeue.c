@@ -45,6 +45,7 @@ extern void me1_yield(void);
 extern int me1_has_runnable_other(void);            /* lift_threads.c */
 extern int lift_videoout_port_ok(int32_t handle);   /* lift_videoout.c */
 extern uint64_t lift_videoout_vblank_count(void);
+extern uint64_t lift_videoout_tsc(void);
 
 #define RDI (a[5])
 #define RSI (a[4])
@@ -137,7 +138,7 @@ static uint64_t add_event(int qi, uint64_t ident, int16_t filter, uint16_t flags
     return K_OK;
 }
 
-static uint64_t tsc(void) { return now_ns(); }
+static uint64_t tsc(void) { return lift_videoout_tsc(); }
 
 /* EqueueEvent::TriggerDisplay: data = time[11:0] | count[15:12] | hint[63:16], count saturating at 15. */
 static void trigger_display(Ev *e, uint64_t hint) {
@@ -316,7 +317,7 @@ int lift_equeue_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
         else if (seq(n, "GetEventId") || seq(n, "GetEventCount") || seq(n, "GetEventData")) {
             uint64_t p = RDI;
             if (!gok(p, 32) || (seq(n, "GetEventData") && !gok(RSI, 8))) r = VO_E_INVALID_ADDRESS;
-            else if ((int16_t)get32(p + 8) != F_VIDEOOUT) r = VO_E_INVALID_EVENT;
+            else if ((int16_t)get32(p + 8) != F_VIDEOOUT) r = (uint64_t)(int64_t)-22;
             else {
                 uint64_t ident = get64(p), data = get64(p + 16);
                 if (seq(n, "GetEventCount")) r = (data >> 12) & 0xfu;
@@ -331,7 +332,7 @@ int lift_equeue_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
                     case 0x7: case 0x63: r = 1; break;       /* Vblank, SysVblank */
                     case 0x59: r = 2; break;                 /* PreVblankStart */
                     case 0x51: r = 8; break;                 /* SetMode */
-                    case 0x58: r = 12; break;                /* Position */
+                    case 0x54: r = 12; break;                /* Position */
                     default: r = VO_E_INVALID_EVENT; break;
                     }
                 }

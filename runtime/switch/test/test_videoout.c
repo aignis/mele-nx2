@@ -1,7 +1,7 @@
 /* Host test for runtime/switch/source/lift_videoout.c (no console, no corpus).
  *   gcc -O1 -Wall -Wextra -DLIFT_VIDEOOUT_TEST test_videoout.c ../source/lift_videoout.c -o t && ./t
  * Exercises Open -> RegisterBuffers -> GetBufferLabelAddress -> InsertWaitFlipDone -> SubmitFlip
- * with the flip labels a GPU would lock, checks that every lock is released one flip later,
+ * checks that SubmitFlip sets each label and releases the previous label one flip later,
  * that WaitVblank returns, and that nothing blocks (alarm(10) fails the test on a hang). */
 #include <signal.h>
 #include <stdint.h>
@@ -12,6 +12,7 @@
 #include <unistd.h>
 
 uint8_t *guest;
+uint64_t lift_videoout_test_tsc(void) { return 0xabc; }
 static uint64_t heap = 0x100000;
 static unsigned gnm_calls, flip_signals, yields;
 
@@ -74,11 +75,11 @@ int main(void) {
     CHECK(call("sceGnmInsertWaitFlipDone", CMD, 7, h, 1, 0) == 0, "InsertWaitFlipDone ok");
     CHECK(g32(CMD) == 0xC0053C00u && g32(CMD + 4) == 0x13u, "WAIT_REG_MEM header, mem ==");
     CHECK(((uint64_t)g32(CMD + 12) << 32 | g32(CMD + 8)) == labels + 8, "polls labels[1]");
-    CHECK(g32(CMD + 16) == 0 && g32(CMD + 20) == 0xffffffffu, "waits for 0, full mask");
+    CHECK(g32(CMD + 16) == 0 && g32(CMD + 20) == 0xffffffffu && g32(CMD + 24) == 10, "waits for 0, full mask, poll 10");
     CHECK(call("sceGnmInsertWaitFlipDone", CMD, 6, h, 1, 0) == (uint64_t)-1, "bad size -> -1");
+    CHECK(call("sceGnmInsertWaitFlipDone", CMD, 7, h + 1, 1, 0) == (uint64_t)-1, "bad handle cannot fall back to fake label");
 
-    /* frame 1 shows buffer 0: the DCB locks labels[0] (EOP flip WRITE_DATA 1), CPU flips */
-    s64(labels, 1);
+    /* Each submit locks its own label and completes the previous flip. */
     CHECK(call("sceVideoOutSubmitFlip", h, 0, 1, 111, 0) == 0, "SubmitFlip buf 0");
     CHECK(g64(labels) == 1, "label of the buffer on screen stays locked");
     CHECK(call("sceVideoOutIsFlipPending", h, 0, 0, 0, 0) == 0, "no pending flip (synchronous)");
@@ -86,14 +87,15 @@ int main(void) {
     CHECK(g64(STATUS) == 1 && (int64_t)g64(STATUS + 24) == 111 && (int32_t)g32(STATUS + 56) == 0,
           "flip count 1, arg 111, current 0");
     /* frame 2 shows buffer 1: the previous lock (buffer 0) must be released */
-    s64(labels + 8, 1);
     CHECK(call("sceVideoOutSubmitFlip", h, 1, 1, 222, 0) == 0, "SubmitFlip buf 1");
     CHECK(g64(labels) == 0, "labels[0] released one flip later");
     CHECK(g64(labels + 8) == 1, "labels[1] locked while on screen");
-    /* a WaitFlipDone(1) waiter (poll until 0) is released by the next flip, without hanging */
+    /* Evaluate the generated WAIT_REG_MEM against guest memory before and after completion. */
+    uint64_t wait_addr = ((uint64_t)g32(CMD + 12) << 32) | g32(CMD + 8);
+    CHECK((g32(wait_addr) & g32(CMD + 20)) != (g32(CMD + 16) & g32(CMD + 20)), "wait condition is pending while buffer 1 is displayed");
     CHECK(call("sceVideoOutSubmitEopFlip", h, 0, 1, 333, 0) == 0, "SubmitEopFlip buf 0");
     unsigned polls = 0;
-    while (g64(((uint64_t)g32(CMD + 12) << 32) | g32(CMD + 8)) != g32(CMD + 16) && polls < 1000) polls++;
+    while ((g32(wait_addr) & g32(CMD + 20)) != (g32(CMD + 16) & g32(CMD + 20)) && polls < 1000) polls++;
     CHECK(polls == 0, "WaitFlipDone(1) condition true after the next flip");
     CHECK(flip_signals == 3 && gnm_calls == 3, "every flip triggers flip events; SubmitFlip forwards to gnm");
     CHECK(call("sceVideoOutGetFlipStatus", h, STATUS, 0, 0, 0) == 0 && g64(STATUS) == 3 &&

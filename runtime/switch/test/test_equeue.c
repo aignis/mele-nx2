@@ -15,6 +15,7 @@
 #include <unistd.h>
 
 uint8_t *guest;
+uint64_t lift_videoout_test_tsc(void) { return 0xabc; }
 static uint64_t heap = 0x100000;
 static unsigned yields, hook_at;
 static int runnable_other;
@@ -147,6 +148,7 @@ int main(void) {
     CHECK(call("sceVideoOutSubmitEopFlip", h, 1, 1, 0x1234, 0) == 0, "EOP flip 2");
     CHECK(call("sceKernelWaitEqueue", q1, EV, 4, OUT, TMO) == 0 && g32(OUT) == 1, "one flip event (coalesced)");
     CHECK(g64(EV) == 6 && gfilter(EV) == -13 && g64(EV + 24) == 0xabc, "ident 6, EVFILT_VIDEO_OUT, udata");
+    CHECK(g64(EV + 16) == (0xabcull | (2ull << 12) | (0x1234ull << 16)), "flip event packs tsc, count and flipArg");
     CHECK(call("sceVideoOutGetEventId", EV, 0, 0, 0, 0) == 0, "GetEventId -> FLIP (0)");
     CHECK(call("sceVideoOutGetEventCount", EV, 0, 0, 0, 0) == 2, "GetEventCount -> 2 flips");
     CHECK(call("sceVideoOutGetEventData", EV, DATA, 0, 0, 0) == 0 && g64(DATA) == 0x1234, "GetEventData -> last flip arg");
@@ -157,7 +159,7 @@ int main(void) {
           call("sceVideoOutGetEventData", EV, DATA, 0, 0, 0) == 0 && (int64_t)g64(DATA) == -1, "negative arg sign-extended");
     CHECK(call("sceVideoOutGetEventCount", EV, 0, 0, 0, 0) == 1, "count restarts after clear");
     s32(EV + 8, 0xfff5);   /* EVFILT_USER */
-    CHECK(call("sceVideoOutGetEventId", EV, 0, 0, 0, 0) == 0x8029000Du, "GetEventId on non-VideoOut event");
+    CHECK(call("sceVideoOutGetEventId", EV, 0, 0, 0, 0) == (uint64_t)(int64_t)-22, "GetEventId on non-VideoOut event");
 
     /* mixed sources in one wait */
     call("sceKernelAddUserEvent", q1, 9, 0, 0, 0);
@@ -183,6 +185,15 @@ int main(void) {
     CHECK(call("sceVideoOutGetEventId", EV, 0, 0, 0, 0) == 1, "GetEventId -> VBLANK (1)");
     CHECK(call("sceVideoOutGetEventCount", EV, 0, 0, 0, 0) >= 1, "vblank count >= 1");
     CHECK(call("sceVideoOutDeleteVblankEvent", q1, h, 0, 0, 0) == 0, "DeleteVblankEvent");
+
+    /* Internal VideoOut identifiers map to public event IDs. */
+    s32(EV + 8, (uint16_t)-13);
+    s64(EV, 0x6); CHECK(call("sceVideoOutGetEventId", EV, 0, 0, 0, 0) == 0, "map 0x6");
+    s64(EV, 0x7); CHECK(call("sceVideoOutGetEventId", EV, 0, 0, 0, 0) == 1, "map 0x7");
+    s64(EV, 0x51); CHECK(call("sceVideoOutGetEventId", EV, 0, 0, 0, 0) == 8, "map 0x51");
+    s64(EV, 0x54); CHECK(call("sceVideoOutGetEventId", EV, 0, 0, 0, 0) == 12, "map 0x54");
+    s32(EV + 8, (uint16_t)-11);
+    CHECK(call("sceVideoOutGetEventId", EV, 0, 0, 0, 0) == (uint64_t)(int64_t)-22, "invalid filter returns -EINVAL");
 
     /* teardown */
     CHECK(call("sceKernelDeleteEqueue", q1, 0, 0, 0, 0) == 0, "DeleteEqueue");

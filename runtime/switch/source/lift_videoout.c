@@ -8,7 +8,7 @@
  * WAIT_REG_MEM emitted by sceGnmInsertWaitFlipDone polls a real guest address.
  *
  * Label protocol (shadPS4): RegisterBuffers clears the label of each registered slot; the GPU
- * (EOP flip / WRITE_DATA in the DCB) writes 1 to lock the buffer it is about to show; every
+ * (EOP flip / WRITE_DATA in the DCB) may write 1 to lock the buffer it is about to show; every
  * flip clears the label of the previously shown buffer, so InsertWaitFlipDone(buf) - wait
  * until label[buf] == 0 - is released one flip later.
  *
@@ -92,7 +92,10 @@ static uint64_t vo_now_ns(void) {
     return (uint64_t)ts.tv_sec * 1000000000ull + (uint64_t)ts.tv_nsec;
 }
 static uint64_t vo_tsc(void) {
-#if defined(__aarch64__) && !defined(LIFT_VIDEOOUT_TEST)
+#if defined(LIFT_VIDEOOUT_TEST)
+    extern uint64_t lift_videoout_test_tsc(void);
+    return lift_videoout_test_tsc();
+#elif defined(__aarch64__)
     uint64_t c;
 #ifdef ME1_HOST_BENCH
     __asm__ volatile("mrs %0, cntvct_el0" : "=r"(c));  /* qemu-user traps CNTPCT_EL0 */
@@ -104,6 +107,7 @@ static uint64_t vo_tsc(void) {
     return vo_now_ns();
 #endif
 }
+uint64_t lift_videoout_tsc(void) { return vo_tsc(); }
 static uint64_t vo_vblank_count(void) {
     return vo.open ? (vo_now_ns() - vo.t0_ns) / VO_VBLANK_NS : 0;
 }
@@ -214,6 +218,7 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     vo.flip_pending_num = 0;             /* submitted and completed in the same call */
     vo.gc_queue_num = 0;
     if (vo.prev_index != -1) label_set(vo.prev_index, 0);   /* driver.cpp Flip: always, even same index */
+    if (index != -1) label_set(index, 1);
     vo.prev_index = index;
     lift_equeue_trigger_flip(handle, (uint64_t)arg);   /* driver.cpp Flip: flip events of the port */
     (void)eop;
@@ -279,7 +284,7 @@ static uint64_t vo_resolution(const uint64_t *a) {
 static int gnm_wait_flip_done(const uint64_t *a, uint64_t *ret) {
     uint64_t c = RDI;
     uint32_t size = (uint32_t)RSI, buf = (uint32_t)RCX;
-    if (!port_ok(RDX) || !vo.labels) return 0;    /* VideoOut not opened here: keep gnm_driver's path */
+    if (!port_ok(RDX) || !vo.labels) { *ret = (uint64_t)-1; return 1; }
     if (size != 7 || !gok(c, 28) || buf >= VO_BUFFERS) { *ret = (uint64_t)-1; return 1; }
     uint64_t addr = (vo.labels + 8ull * buf) & ~3ull;
     put32(c + 0, 0xC0053C00u);
