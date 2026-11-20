@@ -6,6 +6,6 @@ $(BUILD)/lift_dispatch_probe.c: $(SRC)/lift_dispatch.c | $(BUILD)
 $(BUILD)/lift_dispatch.o: $(BUILD)/lift_dispatch_probe.c core_probe_force
 	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/sw_libc_shims.o: $(BUILD)/sw_libc_shims.c Makefile.thread-probe core_probe_force
-	sed -e 's/is_dir ? 1u : 2u/is_dir ? 1u : 2u/' -e 's/return me1_sema_wait_guest((int)a\[5\], (int)a\[4\], a\[3\]);/return me1_sema_wait((int)a[5], 64);/' $< > $(BUILD)/sw_libc_original_wait.c
+	sed -e 's/is_dir ? 1u : 2u/is_dir ? 1u : 2u/' $(if $(filter 1,$(PROBE_TOC_HOST)),-e 's/^    fios_nfiles = 1;/    fios_nfiles = fios_files[0].size ? 1 : 0;/') -e 's/return me1_sema_wait_guest((int)a\[5\], (int)a\[4\], a\[3\]);/return me1_sema_wait((int)a[5], 64);/' $< > $(BUILD)/sw_libc_original_wait.c
 	$(CC) $(GENCFLAGS) -c $(BUILD)/sw_libc_original_wait.c -o $@
 $(TARGET): $(BUILD)/thread_probe.o

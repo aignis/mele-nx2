@@ -1,4 +1,5 @@
 /* Host-only observations for guest PCs 0x161ecbd and 0x747dda. */
+#define _GNU_SOURCE
 #include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -13,6 +14,9 @@ void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t
     extern void host_thread_probe_hle(const char *, uint64_t, const uint64_t *) __attribute__((weak));
     if (host_thread_probe_hle) host_thread_probe_hle(name,site,a);
     (void)site;
+    { extern unsigned init_hle_window;
+      if (!strcmp(name, "sceFiosFHOpenSync") && a[3] < LIMIT - 64 && memmem(guest + a[3], 64, "OrbisTOC", 8)) init_hle_window = 60;
+      if (init_hle_window) { init_hle_window--; printf("INIT_HLE %s site=0x%" PRIx64 " rdi=0x%" PRIx64 " rsi=0x%" PRIx64 " rdx=0x%" PRIx64 " rcx=0x%" PRIx64 " ret=0x%" PRIx64 "\n", name, site, a[5], a[4], a[3], a[2], ret); fflush(stdout); } }
     if (strcmp(name, "sceFiosDHReadSync") || ret || a[3] >= LIMIT || LIMIT-a[3] < 0x19) return;
     dhread_count++;
     uint64_t p = a[3] + 0x18, n = LIMIT-p;
@@ -232,4 +236,22 @@ void core_probe_lookup(const uint8_t *g, uint64_t rsi, uint64_t site, uint64_t o
         }
     }
     printf("\"\n"); fflush(stdout);
+}
+
+/* FFileManager::Init path: the slot-0 vcall in _fn_0x7610a0 and the entry of _fn_0x16b3c40.
+ * gret = caller guest PC; rax = vtable pointer used by CALL [RAX]; early-out gates of the
+ * init: [this+8] (non-zero skips the scan) and bit 0 of byte 0x269de64. */
+void init_vcall_probe(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rax, uint64_t rdi) {
+    printf("INIT_VCALL site=0x%" PRIx64 " slot=%d rdi=0x%" PRIx64 " rax=0x%" PRIx64 " dest=0x%" PRIx64
+           " gret=0x%" PRIx64 "\n", site, me1_current_slot(), rdi, rax, read64(g, rax), read64(g, rsp));
+    fflush(stdout);
+}
+unsigned init_hle_window;
+void init_entry_probe(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi) {
+    init_hle_window = 0;
+    uint32_t this8 = 0; if (rdi < LIMIT && LIMIT - rdi >= 12) memcpy(&this8, g + rdi + 8, 4);
+    printf("INIT_ENTRY site=0x%" PRIx64 " slot=%d rdi=0x%" PRIx64 " gret=0x%" PRIx64 " this8=0x%x g269de64=0x%x"
+           " count208=%u\n", site, me1_current_slot(), rdi, read64(g, rsp), this8, g[0x269de64],
+           (unsigned)read64(g, rdi + 0x208));
+    fflush(stdout);
 }

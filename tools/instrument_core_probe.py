@@ -21,8 +21,13 @@ sites = {
     ],
     'code_376.s': [
         ('// 0x16b0c40: PUSH RBP', 'list_probe_ctor_asm'),
+        ('// 0x16b3c40: PUSH RBP', 'init_entry_16b3c40_asm'),
         ('// 0x16b3e70: PUSH RBP', 'list_probe_query_16b3e70_asm'),
         ('// 0x16b54e0: PUSH RBP', 'list_probe_query_16b54e0_asm'),
+    ],
+    'code_148.s': [
+        ('// 0x7610a0: PUSH RBP', 'fn_entry_7610a0_asm'),
+        ('// 0x761914: CALL [RAX]', 'init_vcall_761914_asm'),
     ],
     'code_378.s': [('// 0x16d3470: PUSH RBP', 'fn_entry_16d3470_asm')],
     'code_394.s': [('// 0x17e3920: PUSH RBP', 'fn_entry_17e3920_asm')],

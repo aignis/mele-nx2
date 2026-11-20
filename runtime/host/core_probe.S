@@ -334,3 +334,8 @@ PROBE3 gate_759760_asm, gate_probe, x25, x13, x20, 0x161ef58
 .endm
 
 PROBEV vcall_161e3f0_asm, vcall_161e3f0_probe, x26, x24, x23, x21, x8, x9
+
+/* FFileManager::Init path (slot +0x00 of vtable 0x23dab98). */
+PROBE3 init_vcall_761914_asm, init_vcall_probe, x26, x19, x24, 0x761914
+PROBE  init_entry_16b3c40_asm, init_entry_probe, x26, 0x16b3c40
+PROBE  fn_entry_7610a0_asm,    fn_entry_probe,   x26, 0x7610a0
