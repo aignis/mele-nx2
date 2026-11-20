@@ -73,6 +73,52 @@ void core_probe_resolver(const uint8_t *guest, uint64_t rsi) {
     fflush(stdout);
 }
 
+extern int me1_current_slot(void);
+
+/* Constructor _fn_0x16b0c40: who constructs the package-list object and on which fiber.
+ * gret = caller guest PC (top of guest stack at entry). */
+void list_probe_ctor(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi) {
+    uint64_t gret = read64(g, rsp);
+    printf("LIST_CTOR site=0x%" PRIx64 " slot=%d obj=0x%" PRIx64 " gret=0x%" PRIx64 "\n",
+           site, me1_current_slot(), rdi, gret);
+    fflush(stdout);
+}
+
+/* Queries _fn_0x16b3e70 / _fn_0x16b54e0: fiber, caller and looked-up wide string. */
+void list_probe_query(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi, uint64_t rsi) {
+    uint64_t gret = read64(g, rsp);
+    printf("LIST_QUERY site=0x%" PRIx64 " slot=%d obj=0x%" PRIx64 " gret=0x%" PRIx64 " rsi=0x%" PRIx64 " wide=\"",
+           site, me1_current_slot(), rdi, gret, rsi);
+    if (rsi >= LIMIT) printf("<OUT_OF_ARENA>");
+    else for (unsigned i = 0; i < 256 && rsi + 2ull*i + 2 <= LIMIT; i++) {
+        uint16_t ch; memcpy(&ch, g + rsi + 2ull*i, 2);
+        if (!ch) break;
+        if (ch >= 32 && ch < 127) putchar((char)ch); else printf("\\u%04x", ch);
+    }
+    printf("\"\n"); fflush(stdout);
+}
+
+/* FIOS scanner virtual call at 0x161ecbd: real destination and fiber. */
+void scanner_vcall_probe(const uint8_t *g, uint64_t rsi, uint64_t site, uint64_t rdi) {
+    uint64_t vt = read64(g, rdi);
+    uint64_t dest = read64(g, vt + 0x20);
+    entries++;
+    printf("SCANNER_VCALL n=%llu site=0x%" PRIx64 " slot=%d obj=0x%" PRIx64 " vtable=0x%" PRIx64 " dest=0x%" PRIx64 " name=\"",
+           entries, site, me1_current_slot(), rdi, vt, dest);
+    if (rsi >= LIMIT) printf("<OUT_OF_ARENA>");
+    else {
+        uint64_t max = LIMIT - rsi; if (max > 1024) max = 1024;
+        uint64_t i = 0;
+        for (; i < max && g[rsi + i]; i++) {
+            unsigned c = g[rsi + i];
+            if (c >= 32 && c < 127 && c != '\\' && c != '"') putchar(c);
+            else printf("\\x%02x", c);
+        }
+        if (i == max) printf("<TRUNCATED>");
+    }
+    printf("\"\n"); fflush(stdout);
+}
+
 void core_probe_lookup(const uint8_t *g, uint64_t rsi, uint64_t site, uint64_t object) {
     if (!lookup_active) return;
     uint64_t vt=read64(g,object), fn=read64(g,vt+0xd8), array=read64(g,object+0x200);

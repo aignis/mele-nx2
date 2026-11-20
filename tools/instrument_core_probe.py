@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Instrument only two lifted chunks for the host Core resolver investigation."""
+"""Instrument lifted chunks for the host Core/package-list resolver investigation."""
 import argparse
 from pathlib import Path
 
@@ -8,15 +8,28 @@ parser.add_argument('source', type=Path)
 parser.add_argument('output', type=Path)
 args = parser.parse_args()
 src = args.source.read_text(encoding='utf-8-sig')
-sites = {'code_366.s': ('// 0x161ecbd: CALL [RAX+0x20]', 'core_probe_entry_asm'),
-         'code_146.s': ('// 0x747dda: MOV RDI, [RIP+0x1f6c277]', 'core_probe_resolver_asm')}
-selected = [] if args.source.name == 'code_407.s' else [sites[args.source.name]]
+
+# filename -> list of (marker comment, probe asm target)
+sites = {
+    'code_146.s': [('// 0x747dda: MOV RDI, [RIP+0x1f6c277]', 'core_probe_resolver_asm')],
+    'code_366.s': [
+        ('// 0x161ecbd: CALL [RAX+0x20]', 'scanner_vcall_asm'),
+        ('// 0x161eee0: MOV RDI, R14', 'core_probe_iter_asm'),
+    ],
+    'code_376.s': [
+        ('// 0x16b0c40: PUSH RBP', 'list_probe_ctor_asm'),
+        ('// 0x16b3e70: PUSH RBP', 'list_probe_query_16b3e70_asm'),
+        ('// 0x16b54e0: PUSH RBP', 'list_probe_query_16b54e0_asm'),
+    ],
+    'code_407.s': [],
+}
 if args.source.name == 'code_407.s':
-    for pc in ('18c6f05','18c6fb1','18c7060','18c70fe','18c71c6','18c7207','18c724a','18c7286'):
-        selected.append((f'// 0x{pc}: CALL [RAX+0xd8]', f'core_probe_lookup_{pc}_asm'))
-if args.source.name == 'code_366.s':
-    selected.append(('// 0x161eee0: MOV RDI, R14', 'core_probe_iter_asm'))
-for marker, target in selected:
+    sites['code_407.s'] = [
+        (f'// 0x{pc}: CALL [RAX+0xd8]', f'core_probe_lookup_{pc}_asm')
+        for pc in ('18c6f05', '18c6fb1', '18c7060', '18c70fe',
+                   '18c71c6', '18c7207', '18c724a', '18c7286')
+    ]
+for marker, target in sites.get(args.source.name, []):
     if src.count(marker) != 1:
         raise SystemExit(f'unexpected number of sites: {marker}')
     src = src.replace(marker, f'stp x30, xzr, [sp, #-16]!\n    bl {target}\n    ldr x30, [sp], #16\n    {marker}')
