@@ -1,16 +1,17 @@
 .SECONDARY:
 # AArch64 Linux host bench for the lifted corpus (runs under qemu-aarch64-static).
 ROOT := $(abspath ../..)
+ARTIFACT_ROOT ?= $(ROOT)
 SRC := $(ROOT)/runtime/switch/source
 BARE := $(ROOT)/runtime/bare
-GEN := $(ROOT)/out/lift-gen
-PD3 := $(ROOT)/out/pd3-gen
-IMP := $(ROOT)/out/codex-imports/final
+GEN := $(ARTIFACT_ROOT)/out/lift-gen
+PD3 := $(ARTIFACT_ROOT)/out/pd3-gen
+IMP := $(ARTIFACT_ROOT)/out/codex-imports/final
 CC := aarch64-linux-gnu-gcc
 BUILD := build
 TARGET := $(BUILD)/lift-host
-CORPUS := $(wildcard $(ROOT)/out/lift-elf/code_*.o) $(ROOT)/out/lift-elf/guest_modules_synth.o
-IMAGE ?= $(ROOT)/out/lift/guest_image.bin
+CORPUS := $(wildcard $(ARTIFACT_ROOT)/out/lift-elf/code_*.o) $(ARTIFACT_ROOT)/out/lift-elf/guest_modules_synth.o
+IMAGE ?= $(ARTIFACT_ROOT)/out/lift/guest_image.bin
 HOST_ROOT := /mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1
 
 CFLAGS := -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -Iinclude -I$(SRC) -I$(IMP) -I$(PD3)
