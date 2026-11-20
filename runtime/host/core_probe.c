@@ -8,6 +8,8 @@ static unsigned long long entries, iter_count, dhread_count, dhread_cooked;
 static int lookup_active;
 extern uint8_t *guest;
 void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret) {
+    extern void host_thread_probe_hle(const char *, uint64_t, const uint64_t *) __attribute__((weak));
+    if (host_thread_probe_hle) host_thread_probe_hle(name,site,a);
     (void)site;
     if (strcmp(name, "sceFiosDHReadSync") || ret || a[3] >= LIMIT || LIMIT-a[3] < 0x19) return;
     dhread_count++;
