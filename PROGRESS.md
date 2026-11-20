@@ -1004,3 +1004,8 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - `_fn_0x6db710` carga objeto en RDI+0x90 y despacha por vtable+0x10. `_fn_0x1619f30` copia tramos al destino: origen objeto+0xc0+campo[0xb0]-campo[0xbc], longitud positiva limitada al restante y al tramo disponible; actualiza punteros y contadores. La identidad de las clases UE3 no queda probada por estos bloques solos.
 - `memcpy` de `runtime/bare/libc_shims.c` comprueba origen y destino completos contra GUEST_SIZE=0xe0000000 antes de copiar y retorna 0 si salen de la arena. Una corrupcion de metadatos o el uso posterior del retorno sigue siendo posible; faltan argumentos observados del punto mortal.
 - Verificado: `scripts/check_nro.py` PASS, barrido de palabras alineadas del texto: 0 `axflag` y 0 `cntvct_el0`; `git diff --check` del parche sin errores. Pendiente ejecutar en consola y recoger `.armed.txt`, `.log` y `.partial`.
+
+### Correccion: supuesto negativo de `_fn_0x16b03f0` (2026-11-20)
+- Decision #51: el Investigador no encontro un retorno negativo registrado en los logs y trazas disponibles. La instrumentacion historica `HOST_161C7E0_ZERO_PATH` solo conto un camino y fue retirada; no prueba el valor retornado por `_fn_0x16b03f0`.
+- El analisis del corpus indica que `_fn_0x16b03f0` retorna un puntero en RAX y sus llamadores prueban NULL y desreferencian el resultado. Las afirmaciones anteriores de este fichero sobre un estado negativo propagado por esa funcion quedan corregidas; atribuirlo a FIOS o a un asset seria especulativo.
+- La tarea activa es la ventana de muerte de `runtime-lift-c42-nolog`: la build `runtime-lift-c42-armlate.nro` ya esta preparada; pendiente su ejecucion en consola y lectura de la traza armada.
