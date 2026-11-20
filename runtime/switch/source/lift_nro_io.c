@@ -141,6 +141,8 @@ void lift_gnm_submit_hook(uint64_t n) {
 }
 
 /* ------------------------------------------------------- semihosting -> stdio */
+extern FILE *lift_fopen_rb_nodir(const char *path, int *is_dir);
+static int g_selfcheck;
 #define NRO_MAXF 64
 static FILE *g_files[NRO_MAXF];
 static unsigned g_open_logged;
@@ -157,17 +159,23 @@ int64_t nro_sh_call(uint64_t op, uint64_t *block) {
     switch (op) {
     case 0x01: {
         const char *path = (const char *)(uintptr_t)block[0];
-        phase(1, "FIRST_FILE_OPEN", path);
-        if (path && (strstr(path, "Coalesced_INT") || strstr(path, "/Localization") || strstr(path, "Loc_INT") ||
-                     strstr(path, "_INT.")))
-            phase(2, "LOCALIZATION", path);
-        if (path && strstr(path, "GlobalShaderCache-Orbis.bin")) phase(4, "GLOBALSHADERCACHE", path);
-        FILE *f = path ? fopen(path, "rb") : NULL;
+        if (!g_selfcheck) {
+            phase(1, "FIRST_FILE_OPEN", path);
+            if (path && (strstr(path, "Coalesced_INT") || strstr(path, "/Localization") || strstr(path, "Loc_INT") ||
+                         strstr(path, "_INT.")))
+                phase(2, "LOCALIZATION", path);
+            if (path && strstr(path, "GlobalShaderCache-Orbis.bin")) phase(4, "GLOBALSHADERCACHE", path);
+        }
+        /* PS4 FIOS cannot open a directory as a file (/app0/ included): reject it, like bare's fios_open_path /
+         * fios_size_of do with runtime/host/host_libc_patch.sed (-1 -> FIOS_E_BAD_PATH / ENOENT). */
+        int is_dir = 0;
+        FILE *f = path ? lift_fopen_rb_nodir(path, &is_dir) : NULL;
         int64_t fd = f ? alloc_fd(f) : -1;
         if (f && fd < 0) { fclose(f); }
-        if (g_open_logged < 400) {
+        if (g_selfcheck) { if (fd > 0) { fclose(g_files[fd]); g_files[fd] = NULL; } return is_dir ? -1 : (fd >= 0 ? 0 : -2); }
+        if (g_open_logged < 400 || is_dir) {
             g_open_logged++;
-            printf("LIFT_FILE open %s -> %lld\n", path ? path : "(null)", (long long)fd);
+            printf("LIFT_FILE open %s -> %lld%s\n", path ? path : "(null)", (long long)fd, is_dir ? " DIR_REJECTED" : "");
         }
         return fd;
     }
@@ -246,4 +254,19 @@ int lift_sampler_start(void) {
     g_sampler_run = 1;
     if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x10000, 0x2C, -2))) return -1;
     return R_SUCCEEDED(threadStart(&g_sampler)) ? 0 : -2;
+}
+
+/* Demonstrates the directory rejection on the real SD (one LIFT_FIOS_SELFCHECK line each): the /app0/ root
+ * (maps to sdmc:/me1/ME1/), the same without the trailing slash, and the image file.  Expected: -1 -1 and 0 (file ok). */
+void lift_fios_selfcheck(void) {
+    static const char *paths[] = { "sdmc:/me1/ME1/", "sdmc:/me1/ME1", "sdmc:/me1/", "sdmc:/me1/guest_image.bin" };
+    g_selfcheck = 1;
+    for (unsigned i = 0; i < sizeof paths / sizeof paths[0]; i++) {
+        uint64_t blk[3] = { (uint64_t)(uintptr_t)paths[i], 1, strlen(paths[i]) };
+        int64_t rc = nro_sh_call(0x01, blk);
+        printf("LIFT_FIOS_SELFCHECK open %s -> %lld (%s)\n", paths[i], (long long)rc,
+               rc == -1 ? "directory rejected" : rc == 0 ? "file opened" : "not found");
+    }
+    g_selfcheck = 0;
+    fflush(stdout);
 }

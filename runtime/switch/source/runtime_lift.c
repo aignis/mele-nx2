@@ -42,6 +42,7 @@ extern void lift_log_open_sd(const char *path);
 extern int lift_log_attach_nxlink(void);
 extern void lift_log_flush(void);
 extern int lift_sampler_start(void);
+extern void lift_fios_selfcheck(void);
 extern void lift_sampler_stop(void);
 
 #define RUNTIME_STACK (32u * 1024u * 1024u)
@@ -97,6 +98,7 @@ int main(void) {
     int nx = lift_log_attach_nxlink();
     mark(nx ? "LIFT_NXLINK_OK (stdio -> PC, TCP 28771)" : "LIFT_NXLINK_FAIL (SD log only)");
     mark("LIFT_NO_CONSOLEINIT");
+    lift_fios_selfcheck();                                 /* directory rejection, see lift_fs_guard.c */
     PadState pad;
     mark("LIFT_PAD_BEGIN");
     padConfigureInput(8, HidNpadStyleSet_NpadStandard);
