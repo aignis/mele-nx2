@@ -9,6 +9,16 @@
 #include <unistd.h>
 #include "lift_guest_arena.h"
 
+/* lift_dispatch.c traces every HLE through lift_trace/lift_trace_hle, which live in the NRO's
+ * lift_nro_io.c.  The bench has its own HOST_HLE_CALL log, so these are no-ops here (weak, in
+ * case a host trace sink is linked later). */
+__attribute__((weak)) void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
+    (void)kind; (void)name; (void)a; (void)b;
+}
+__attribute__((weak)) void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret) {
+    (void)name; (void)site; (void)a; (void)ret;
+}
+
 extern void _fn_0xb3ded0(void);
 extern int lift_patch_imports(void);
 extern unsigned lift_hle_calls, lift_thread_switches;

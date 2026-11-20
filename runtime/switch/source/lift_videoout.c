@@ -1,0 +1,350 @@
+/* libSceVideoOut for the lifted runtime (NRO and AArch64 host bench), outside runtime/bare.
+ *
+ * host_shim_hit (lift_dispatch.c) offers every HLE name to lift_videoout_dispatch() before
+ * hle_dispatch(); what is not handled here keeps going to libc_shims / gnm_driver as before.
+ * Model: one port (handle 1), synchronous flips (there is no GPU thread: the PM4 of a submit
+ * has already been walked by gnm_driver when the CPU flips), vblank derived from the
+ * monotonic clock at 59.94 Hz, and 16 flip labels (u64) that live in guest memory so the
+ * WAIT_REG_MEM emitted by sceGnmInsertWaitFlipDone polls a real guest address.
+ *
+ * Label protocol (shadPS4): RegisterBuffers clears the label of each registered slot; the GPU
+ * (EOP flip / WRITE_DATA in the DCB) writes 1 to lock the buffer it is about to show; every
+ * flip clears the label of the previously shown buffer, so InsertWaitFlipDone(buf) - wait
+ * until label[buf] == 0 - is released one flip later.
+ *
+ * Adapted from shadPS4 (GPL-2.0-or-later, decision #21):
+ *   C:/src/shadPS4/src/core/libraries/videoout/video_out.cpp  (syscall contracts, errors, Mode)
+ *   C:/src/shadPS4/src/core/libraries/videoout/driver.cpp     (RegisterBuffers, Flip, labels)
+ *   C:/src/shadPS4/src/core/libraries/videoout/video_out.h, buffer.h, videoout_error.h (layouts)
+ *   C:/src/shadPS4/src/core/libraries/gnmdriver/gnmdriver.cpp:1185 (sceGnmInsertWaitFlipDone)
+ *
+ * Still delegated: SetBufferAttribute (gnm_driver), AddFlipEvent / SetFlipRate / the equeues
+ * (libc_shims).  RegisterBuffers and SubmitFlip are also forwarded to gnm_driver afterwards so
+ * its observation (frame hash, live feed, PM4 ring publication, flip event signal) is kept.
+ * Vblank events are accepted and counted but not delivered: libc_shims' equeue only models
+ * flip events (ident 0x6). */
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <time.h>
+
+#ifdef LIFT_VIDEOOUT_TEST
+extern uint8_t *guest;
+#define VO_GUEST_SIZE (64ull * 1024ull * 1024ull)
+#else
+#include "lift_guest_arena.h"
+#define VO_GUEST_SIZE LIFT_GUEST_SIZE
+#endif
+
+extern uint64_t hle_dispatch(const char *name, const uint64_t *a);
+extern int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret);
+extern void me1_equeue_signal_flip(int32_t handle, uint64_t flip_arg);
+extern void me1_yield(void);
+
+/* shim_args layout (trampoline.S): a[0..7] = RAX RBX RCX RDX RSI RDI RBP RSP, a[10]/a[11] = R8/R9 */
+#define RDI (a[5])
+#define RSI (a[4])
+#define RDX (a[3])
+#define RCX (a[2])
+#define R8  (a[10])
+#define R9  (a[11])
+
+#define VO_OK 0u
+#define VO_E_INVALID_VALUE        0x80290001u
+#define VO_E_INVALID_ADDRESS      0x80290002u
+#define VO_E_INVALID_PITCH        0x80290004u
+#define VO_E_INVALID_TILING_MODE  0x80290007u
+#define VO_E_INVALID_ASPECT_RATIO 0x80290008u
+#define VO_E_RESOURCE_BUSY        0x80290009u
+#define VO_E_INVALID_INDEX        0x8029000Au
+#define VO_E_INVALID_HANDLE       0x8029000Bu
+#define VO_E_NO_EMPTY_SLOT        0x8029000Fu
+#define VO_E_SLOT_OCCUPIED        0x80290010u
+#define VO_E_ENOMEM               0x8029100Cu
+
+#define VO_BUFFERS 16
+#define VO_GROUPS 4
+#define VO_ATTR_SIZE 40u                 /* BufferAttribute: 8 x u32 + u64 (buffer.h) */
+#define VO_VBLANK_NS 16683350ull         /* 59.94 Hz */
+#define VO_WIDTH 1920
+#define VO_HEIGHT 1080
+
+static struct {
+    int open;
+    uint64_t labels;                     /* guest address of u64 labels[16] */
+    int32_t slot_group[VO_BUFFERS];
+    uint64_t slot_addr[VO_BUFFERS];
+    uint8_t group_used[VO_GROUPS];
+    uint8_t group_attr[VO_GROUPS][VO_ATTR_SIZE];
+    int32_t prev_index;
+    int32_t flip_rate;
+    uint64_t t0_ns;
+    /* FlipStatus */
+    uint64_t flip_count, flip_process_time, flip_tsc, submit_tsc;
+    int64_t flip_arg;
+    int32_t gc_queue_num, flip_pending_num, current_buffer;
+    uint32_t vblank_events;
+} vo;
+
+static uint64_t vo_now_ns(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec * 1000000000ull + (uint64_t)ts.tv_nsec;
+}
+static uint64_t vo_tsc(void) {
+#if defined(__aarch64__) && !defined(LIFT_VIDEOOUT_TEST)
+    uint64_t c;
+#ifdef ME1_HOST_BENCH
+    __asm__ volatile("mrs %0, cntvct_el0" : "=r"(c));  /* qemu-user traps CNTPCT_EL0 */
+#else
+    __asm__ volatile("mrs %0, cntpct_el0" : "=r"(c));  /* same counter as sceKernelReadTsc; CNTVCT kills the NRO */
+#endif
+    return c;
+#else
+    return vo_now_ns();
+#endif
+}
+static uint64_t vo_vblank_count(void) {
+    return vo.open ? (vo_now_ns() - vo.t0_ns) / VO_VBLANK_NS : 0;
+}
+
+static int gok(uint64_t p, uint64_t n) { return p && p < VO_GUEST_SIZE && n <= VO_GUEST_SIZE - p; }
+static void put32(uint64_t p, uint32_t v) { memcpy(guest + p, &v, 4); }
+static void put64(uint64_t p, uint64_t v) { memcpy(guest + p, &v, 8); }
+static uint32_t get32(uint64_t p) { uint32_t v; memcpy(&v, guest + p, 4); return v; }
+static uint64_t get64(uint64_t p) { uint64_t v; memcpy(&v, guest + p, 8); return v; }
+static void label_set(int i, uint64_t v) { if (vo.labels) put64(vo.labels + 8u * (unsigned)i, v); }
+
+static int port_ok(uint64_t handle) { return vo.open && (int32_t)handle == 1; }
+
+static void reset_port(void) {
+    uint64_t labels = vo.labels;
+    memset(&vo, 0, sizeof vo);
+    vo.labels = labels;                  /* the guest block is reused on the next Open */
+    for (int i = 0; i < VO_BUFFERS; i++) vo.slot_group[i] = -1;
+    vo.prev_index = -1;
+    vo.current_buffer = -1;
+    vo.flip_arg = -1;
+    if (labels) memset(guest + labels, 0, 8u * VO_BUFFERS);
+}
+
+/* sceVideoOutOpen(userId, busType, index, param) -> handle */
+static uint64_t vo_open(const uint64_t *a) {
+    if ((int32_t)RSI != 0 || (int32_t)RDX != 0) return VO_E_INVALID_VALUE;   /* main bus, index 0 */
+    if (vo.open) return VO_E_RESOURCE_BUSY;
+    if (!vo.labels) {
+        uint64_t m[38] = {0};
+        m[5] = 8u * VO_BUFFERS;                                             /* malloc(128) */
+        uint64_t p = hle_dispatch("malloc", m);
+        if (!gok(p, 8u * VO_BUFFERS)) return VO_E_ENOMEM;
+        vo.labels = p;
+    }
+    reset_port();
+    vo.open = 1;
+    vo.t0_ns = vo_now_ns();
+    printf("[vo2] Open handle=1 labels=0x%llx\n", (unsigned long long)vo.labels);
+    return 1;
+}
+
+/* sceVideoOutRegisterBuffers(handle, startIndex, addresses, bufferNum, attribute) -> group */
+static uint64_t vo_register(const uint64_t *a) {
+    uint64_t addrs = RDX, attr = R8;
+    int32_t start = (int32_t)RSI, num = (int32_t)RCX;
+    if (!addrs || !attr) return VO_E_INVALID_ADDRESS;
+    if (!port_ok(RDI)) return VO_E_INVALID_HANDLE;
+    int g = 0;
+    while (g < VO_GROUPS && vo.group_used[g]) g++;
+    if (g >= VO_GROUPS) return VO_E_NO_EMPTY_SLOT;
+    if (start < 0 || num < 0 || start + num > VO_BUFFERS) return VO_E_INVALID_VALUE;
+    if (!gok(attr, VO_ATTR_SIZE) || (num && !gok(addrs, 8ull * (unsigned)num))) return VO_E_INVALID_ADDRESS;
+    for (int i = start; i < start + num; i++) if (vo.slot_group[i] != -1) return VO_E_SLOT_OCCUPIED;
+    /* attr: pixel_format, tiling_mode, aspect_ratio, width, height, pitch, option, reserved0, reserved1 */
+    uint32_t tiling = get32(attr + 4), aspect = get32(attr + 8), width = get32(attr + 12);
+    uint32_t pitch = get32(attr + 20), res0 = get32(attr + 28);
+    uint64_t res1 = get64(attr + 32);
+    if (res0 || res1) return VO_E_INVALID_VALUE;
+    if (aspect) return VO_E_INVALID_ASPECT_RATIO;
+    if (width > pitch) return VO_E_INVALID_PITCH;
+    if (tiling > 1) return VO_E_INVALID_TILING_MODE;
+    memcpy(vo.group_attr[g], guest + attr, VO_ATTR_SIZE);
+    vo.group_used[g] = 1;
+    for (int i = 0; i < num; i++) {
+        vo.slot_group[start + i] = g;
+        vo.slot_addr[start + i] = get64(addrs + 8u * (unsigned)i);
+        label_set(start + i, 0);        /* registering resets the flip label */
+        printf("[vo2] RegisterBuffers slot=%d addr=0x%llx group=%d %ux%u pitch=%u\n", start + i,
+               (unsigned long long)vo.slot_addr[start + i], g, width, get32(attr + 16), pitch);
+    }
+    return (uint64_t)g;
+}
+
+/* sceVideoOutUnregisterBuffers(handle, attributeIndex) */
+static uint64_t vo_unregister(const uint64_t *a) {
+    if (!port_ok(RDI)) return VO_E_INVALID_HANDLE;
+    int32_t g = (int32_t)RSI;
+    if (g < 0 || g >= VO_GROUPS || !vo.group_used[g]) return VO_E_INVALID_VALUE;
+    vo.group_used[g] = 0;
+    for (int i = 0; i < VO_BUFFERS; i++) if (vo.slot_group[i] == g) vo.slot_group[i] = -1;
+    return VO_OK;
+}
+
+/* sceVideoOutSubmitChangeBufferAttribute(handle, attributeIndex, attribute) */
+static uint64_t vo_change_attr(const uint64_t *a) {
+    if (!port_ok(RDI)) return VO_E_INVALID_HANDLE;
+    int32_t g = (int32_t)RSI;
+    uint64_t attr = RDX;
+    if (g < 0 || g >= VO_GROUPS || !vo.group_used[g] || !gok(attr, VO_ATTR_SIZE)) return VO_E_INVALID_VALUE;
+    memcpy(vo.group_attr[g], guest + attr, VO_ATTR_SIZE);
+    return VO_OK;
+}
+
+/* Synchronous flip (driver.cpp SubmitFlip + Flip): status, then release the previous label. */
+static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
+    if (!port_ok((uint64_t)(uint32_t)handle)) return VO_E_INVALID_HANDLE;
+    if (index < -1 || index >= VO_BUFFERS) return VO_E_INVALID_INDEX;
+    if (index != -1 && vo.slot_group[index] < 0) return VO_E_INVALID_INDEX;
+    vo.submit_tsc = vo_tsc();
+    vo.flip_count++;
+    vo.flip_process_time = vo_now_ns() / 1000u;
+    vo.flip_tsc = vo_tsc();
+    vo.flip_arg = arg;
+    vo.current_buffer = index;
+    vo.flip_pending_num = 0;             /* submitted and completed in the same call */
+    vo.gc_queue_num = 0;
+    if (vo.prev_index != -1) label_set(vo.prev_index, 0);   /* driver.cpp Flip: always, even same index */
+    vo.prev_index = index;
+    (void)eop;
+    return VO_OK;
+}
+
+/* sceVideoOutGetFlipStatus(handle, FlipStatus *) - 64-byte layout of video_out.h */
+static uint64_t vo_flip_status(const uint64_t *a) {
+    uint64_t p = RSI;
+    if (!p) return VO_E_INVALID_ADDRESS;
+    if (!port_ok(RDI)) return VO_E_INVALID_HANDLE;
+    if (!gok(p, 64)) return VO_E_INVALID_ADDRESS;
+    put64(p + 0, vo.flip_count);
+    put64(p + 8, vo.flip_process_time);
+    put64(p + 16, vo.flip_tsc);
+    put64(p + 24, (uint64_t)vo.flip_arg);
+    put64(p + 32, vo.submit_tsc);
+    put64(p + 40, 0);
+    put32(p + 48, (uint32_t)vo.gc_queue_num);
+    put32(p + 52, (uint32_t)vo.flip_pending_num);
+    put32(p + 56, (uint32_t)vo.current_buffer);
+    put32(p + 60, 0);
+    return VO_OK;
+}
+
+/* sceVideoOutGetVblankStatus(handle, SceVideoOutVblankStatus *) - 40 bytes */
+static uint64_t vo_vblank_status(const uint64_t *a) {
+    uint64_t p = RSI;
+    if (!p) return VO_E_INVALID_ADDRESS;
+    if (!port_ok(RDI)) return VO_E_INVALID_HANDLE;
+    if (!gok(p, 40)) return VO_E_INVALID_ADDRESS;
+    put64(p + 0, vo_vblank_count());
+    put64(p + 8, vo_now_ns() / 1000u);
+    put64(p + 16, vo_tsc());
+    put64(p + 24, 0);
+    put64(p + 32, 0);
+    return VO_OK;
+}
+
+/* sceVideoOutWaitVblank(handle): returns at the next 59.94 Hz boundary, yielding meanwhile. */
+static uint64_t vo_wait_vblank(const uint64_t *a) {
+    if (!port_ok(RDI)) return VO_E_INVALID_HANDLE;
+    uint64_t target = (vo_vblank_count() + 1) * VO_VBLANK_NS + vo.t0_ns;
+    while (vo_now_ns() < target) me1_yield();
+    return VO_OK;
+}
+
+/* sceVideoOutGetResolutionStatus(handle, SceVideoOutResolutionStatus *) */
+static uint64_t vo_resolution(const uint64_t *a) {
+    uint64_t p = RSI;
+    if (!port_ok(RDI)) return VO_E_INVALID_HANDLE;
+    if (!gok(p, 44)) return VO_E_INVALID_ADDRESS;
+    put32(p + 0, VO_WIDTH); put32(p + 4, VO_HEIGHT);           /* full */
+    put32(p + 8, VO_WIDTH); put32(p + 12, VO_HEIGHT);          /* pane */
+    put64(p + 16, 3);                                         /* SCE_VIDEO_OUT_REFRESH_RATE_59_94HZ */
+    float inch = 50.0f; memcpy(guest + p + 24, &inch, 4);
+    memset(guest + p + 28, 0, 16);                            /* flags, reserved */
+    return VO_OK;
+}
+
+/* sceGnmInsertWaitFlipDone(cmdbuf, size, videoOutHandle, displayBufferIndex): WAIT_REG_MEM
+ * (mem, ==, ref 0) on labels[buf]; PM4 type-3 header 0xC0053C00 = WAIT_REG_MEM, 5 dwords. */
+static int gnm_wait_flip_done(const uint64_t *a, uint64_t *ret) {
+    uint64_t c = RDI;
+    uint32_t size = (uint32_t)RSI, buf = (uint32_t)RCX;
+    if (!port_ok(RDX) || !vo.labels) return 0;    /* VideoOut not opened here: keep gnm_driver's path */
+    if (size != 7 || !gok(c, 28) || buf >= VO_BUFFERS) { *ret = (uint64_t)-1; return 1; }
+    uint64_t addr = (vo.labels + 8ull * buf) & ~3ull;
+    put32(c + 0, 0xC0053C00u);
+    put32(c + 4, 0x13u);                 /* memory space, function "equal" */
+    put32(c + 8, (uint32_t)addr);
+    put32(c + 12, (uint32_t)(addr >> 32));
+    put32(c + 16, 0);                    /* reference */
+    put32(c + 20, 0xffffffffu);          /* mask */
+    put32(c + 24, 10);                   /* poll interval */
+    *ret = 0;
+    return 1;
+}
+
+static int seq(const char *n, const char *s) { return strcmp(n, s) == 0; }
+
+/* Returns 1 if `name` was handled (*ret = RAX). a[] as in hle_dispatch. */
+int lift_videoout_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
+    if (name[0] != 's' || name[1] != 'c' || name[2] != 'e') return 0;
+    if (!strcmp(name, "sceGnmInsertWaitFlipDone")) return gnm_wait_flip_done(a, ret);
+    if (strncmp(name, "sceVideoOut", 11) != 0) return 0;
+    const char *n = name + 11;
+    uint64_t r, ignored;
+    if (seq(n, "Open")) r = vo_open(a);
+    else if (seq(n, "Close")) { if (port_ok(RDI)) reset_port(); r = VO_OK; }
+    else if (seq(n, "RegisterBuffers")) {
+        r = vo_register(a);
+        if (r < VO_GROUPS) (void)me1_gnm_dispatch(name, a, &ignored);   /* keep the observer */
+    }
+    else if (seq(n, "UnregisterBuffers")) r = vo_unregister(a);
+    else if (seq(n, "SubmitChangeBufferAttribute")) r = vo_change_attr(a);
+    else if (seq(n, "GetBufferLabelAddress")) {
+        if (!RSI || !gok(RSI, 8)) r = VO_E_INVALID_ADDRESS;
+        else if (!port_ok(RDI)) r = VO_E_INVALID_HANDLE;
+        else { put64(RSI, vo.labels); r = 16; }
+    }
+    else if (seq(n, "SubmitFlip")) {
+        /* (handle, bufferIndex, flipMode, flipArg) */
+        r = vo_flip((int32_t)RDI, (int32_t)RSI, (int64_t)RCX, 0);
+        if (r == VO_OK) (void)me1_gnm_dispatch(name, a, &ignored);      /* hash, live feed, flip event */
+    }
+    else if (seq(n, "SubmitEopFlip")) {
+        /* (handle, buf_id, mode, flip_arg, void **unk) */
+        r = vo_flip((int32_t)RDI, (int32_t)RSI, (int64_t)RCX, 1);
+        if (r == VO_OK) me1_equeue_signal_flip((int32_t)RDI, RCX);
+    }
+    else if (seq(n, "GetFlipStatus")) r = vo_flip_status(a);
+    else if (seq(n, "IsFlipPending")) r = port_ok(RDI) ? (uint64_t)(uint32_t)vo.flip_pending_num : VO_E_INVALID_HANDLE;
+    else if (seq(n, "GetVblankStatus")) r = vo_vblank_status(a);
+    else if (seq(n, "WaitVblank")) r = vo_wait_vblank(a);
+    else if (seq(n, "AddVblankEvent")) { r = port_ok(RSI) ? VO_OK : VO_E_INVALID_HANDLE; if (!r) vo.vblank_events++; }
+    else if (seq(n, "GetResolutionStatus")) r = vo_resolution(a);
+    else if (seq(n, "ConfigureOutputMode_")) {
+        /* (handle, reserved, const Mode *, options, size_mode, size_options) */
+        if (!port_ok(RDI)) r = VO_E_INVALID_HANDLE;
+        else if ((uint32_t)RSI != 0) r = VO_E_INVALID_VALUE;
+        else r = VO_OK;
+    }
+    else if (seq(n, "ModeSetAny_")) {
+        /* (Mode *mode, u32 size): all fields "any" (0xff), then mode->size = size */
+        uint32_t size = (uint32_t)RSI;
+        if (gok(RDI, size) && size >= 4) { memset(guest + RDI, 0xff, size); put32(RDI, size); }
+        r = VO_OK;
+    }
+    else if (seq(n, "GetDeviceCapabilityInfo_")) {
+        if (gok(RSI, 8)) put64(RSI, 0);   /* no HDR */
+        r = VO_OK;
+    }
+    else return 0;
+    *ret = r;
+    return 1;
+}

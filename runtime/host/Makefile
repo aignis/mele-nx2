@@ -17,9 +17,12 @@ CFLAGS := -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BE
 # UE3 enumerates localization keys, so retain the same optimization level.
 GENCFLAGS := -O2 -g -w -fshort-wchar -DME1_HOST_BENCH -DME1_HOST_ROOT='"$(HOST_ROOT)/"' -I$(SRC) -I$(IMP) -I$(PD3) -I$(GEN)
 LDFLAGS := -static -no-pie -Wl,--no-gc-sections
+# The shared .sed patches move the timer to CNTPCT_EL0 for the console (cntvct_el0 kills the
+# NRO, decision #30); qemu-user traps CNTPCT_EL0 (SIGILL), so the bench copies read CNTVCT_EL0.
+HOST_COUNTER_SED := 's/cntpct_el0/cntvct_el0/g'
 
 # name -> source; compiled with CFLAGS unless listed in GENSRC (generated, warnings off)
-OBJS := main lift_dispatch lift_dispatch_support lift_placeholders lift_guest_arena lift_hle_platform \
+OBJS := main lift_dispatch lift_videoout lift_dispatch_support lift_placeholders lift_guest_arena lift_hle_platform \
         guest_call dispatch_guest sw_trampoline bink_yield oodle_hle \
         sw_libc_shims sw_libm_shims sw_heapwatch lift_threads sw_threads_asm sw_gnm_driver filelist_blob \
         shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
@@ -40,6 +43,9 @@ $(BUILD)/lift_threads.c: $(SRC)/lift_threads.c Makefile
 	@awk '1; END { print ""; print "extern const char *lift_last_shim;"; print "static const char *host_thread_state(int s) { return s == TH_RUNNABLE ? \"RUNNABLE\" : s == TH_RUNNING ? \"RUNNING\" : s == TH_DONE ? \"DONE\" : \"FREE\"; }"; print "void me1_host_dump_threads(uint64_t flag, unsigned reads, unsigned changes) {"; print "    printf(\"HOST_FLAG_FINAL value=0x%08llx reads=%u changes=%u current_slot=%d last_hle=%s\\n\", (unsigned long long)flag, reads, changes, g_current_idx, lift_last_shim ? lift_last_shim : \"-\");"; print "    printf(\"HOST_THREAD_STATE main= %s fn=0x80 hle=see_wait_trace\\n\", host_thread_state(g_main_state));"; print "    for (int i = 0; i < THREAD_MAX; i++) if (g_threads[i].state != TH_FREE) printf(\"HOST_THREAD_STATE slot=%d state=%s fn=0x%llx sp=0x%llx hle=%s current=%d\\n\", i, host_thread_state(g_threads[i].state), (unsigned long long)g_threads[i].guest_fn, (unsigned long long)g_threads[i].guest_sp, i == g_current_idx && lift_last_shim ? lift_last_shim : \"not-in-HLE\", i == g_current_idx);"; print "    fflush(stdout);"; print "}"; }' $< > $@
 
 $(BUILD)/lift_%.o: $(BUILD)/lift_%.c | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+# Platform sources compiled straight from runtime/switch/source (lift_dispatch, lift_videoout, ...).
+$(BUILD)/lift_%.o: $(SRC)/lift_%.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/lift_dispatch_support.o: $(SRC)/lift_dispatch_support.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -64,7 +70,7 @@ $(BUILD)/sw_threads_asm.o: $(BUILD)/sw_threads_asm.S
 	$(CC) $(CFLAGS) -c $< -o $@
 # gnm driver: guest pointer + semihosting `sh` replaced by the platform's (see lift_hle_platform.c)
 $(BUILD)/sw_gnm_driver.c: $(BARE)/gnm/gnm_driver.c host_timer_patch.sed Makefile | $(BUILD)
-	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' $< | sed -f host_timer_patch.sed > $@
+	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' $< | sed -f host_timer_patch.sed | sed -e $(HOST_COUNTER_SED) > $@
 $(BUILD)/sw_gnm_driver.o: $(BUILD)/sw_gnm_driver.c
 	$(CC) $(GENCFLAGS) -I$(BARE)/gnm -c $< -o $@
 $(BUILD)/sw_libc_shims.c: $(BARE)/libc_shims.c Makefile host_libc_patch.sed | $(BUILD)
@@ -77,7 +83,7 @@ $(BUILD)/sw_libc_shims.c: $(BARE)/libc_shims.c Makefile host_libc_patch.sed | $(
 			print "#else"; host = 1; next \
 		} \
 		host && /^}/ { print "#endif"; print; host = 0; next } \
-		!host { print }' | sed -f host_libc_patch.sed > $@
+		!host { print }' | sed -f host_libc_patch.sed | sed -e $(HOST_COUNTER_SED) > $@
 $(BUILD)/filelist.txt: | $(BUILD)
 	python3 $(ROOT)/tools/gen_filelist.py $(HOST_ROOT) $@
 $(BUILD)/filelist_blob.o: filelist_blob.S $(BUILD)/filelist.txt | $(BUILD)
