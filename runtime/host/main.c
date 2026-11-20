@@ -127,6 +127,8 @@ static void host_enable_samples(void) {
 }
 
 int main(void) {
+    /* Preserve the final HLE/FIOS records when QEMU reports a guest brk/SIGTRAP. */
+    setvbuf(stdout, NULL, _IONBF, 0);
     struct sigaction action = {0};
     action.sa_sigaction = host_fault;
     action.sa_flags = SA_SIGINFO;

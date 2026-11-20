@@ -87,7 +87,7 @@ $(BUILD)/sw_libc_shims.c: $(BARE)/libc_shims.c Makefile host_libc_patch.sed | $(
 $(BUILD)/filelist.txt: | $(BUILD)
 	python3 $(ROOT)/tools/gen_filelist.py $(HOST_ROOT) $@
 $(BUILD)/filelist_blob.o: filelist_blob.S $(BUILD)/filelist.txt | $(BUILD)
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -DFILELIST_PATH=\"$(BUILD)/filelist.txt\" -c $< -o $@
 $(BUILD)/sw_%.c: $(BARE)/%.c | $(BUILD)
 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | awk '\
 		BEGIN { host = 0 } \
