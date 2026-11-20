@@ -832,6 +832,12 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - Test de host: `runtime/switch/test/test_fs_guard.c` (8 comprobaciones, PASSED): `aarch64-linux-gnu-gcc -static test_fs_guard.c ../source/lift_fs_guard.c` y `qemu-aarch64-static ./t <dir> <fichero>`.
 - Makefile: el `sed -f host_libc_patch.sed` inserta `extern me1_time_yield` con `2i`, que caía dentro del comentario de cabecera de libc_shims; ahora la copia del NRO quita el BOM y antepone `#include <stdint.h>` antes del parche.
 
+### Aislamiento de GetProcessTimeCounter (E2, 20-nov)
+- Las tres variantes temporales se construyeron en `out/wt-gptc`, worktree separado basado en `b469dd9`; sus cambios no se incorporan al árbol principal. Se reutilizaron el corpus y los artefactos generados de `out/`, y el índice de archivos se generó desde el volcado real de ME1 (5568 archivos).
+- El parche temporal de `runtime/host/host_libc_patch.sed` sustituye exclusivamente el cuerpo HLE de `sceKernelGetProcessTimeCounter` por `lift_gptc_value`, sin `me1_time_yield`. Los modos devuelven respectivamente un contador incrementado en 1000, `cnt_value()` o `armGetSystemTick()`; la primera invocación escribe y sincroniza `GPTC_BODY_BEFORE` y `GPTC_BODY_AFTER` en su propio `.partial`. El trace usa `write` y `fsync` para cada registro.
+- En WSL, desde `out/wt-gptc/runtime/switch`, cargar `/opt/devkitpro/devkita64.sh`, establecer `DEVKITPRO=/opt/devkitpro` y ejecutar `make -f Makefile.runtime-lift TARGET=runtime-lift-gptc-const BUILD=build-gptc-const DEFINES=-DGPTC_MODE=1 DUMP_ME1=/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1 all`; para las otras variantes usar `TARGET=runtime-lift-gptc-cnt BUILD=build-gptc-cnt DEFINES=-DGPTC_MODE=2` o `TARGET=runtime-lift-gptc-armtick BUILD=build-gptc-armtick DEFINES=-DGPTC_MODE=3`, conservando el mismo `DUMP_ME1`.
+- Los NRO quedan en `out/wt-gptc/dist/`; cada uno tiene su `LIFT_BUILD` y nombres de log derivados de su `TARGET`. `scripts/check_nro.py` dio PASS en los tres; ejecución en consola pendiente.
+
 ### Trace ring y muestreo de HLE (E2, 20-nov)
 - El trace por defecto usa un anillo de 4096 registros en memoria y vuelca los Ãºltimos eventos a `sdmc:/runtime-lift.trace.tail` cada 2 s y al salir; `TRACE_FULL=1` conserva el trace completo opcional, desactivado por defecto.
 - Se excluyen del anillo `sinf`, `strlen`, `strcpy`, `wcslen`, `scePthreadMutexLock/Unlock` y `scePthreadGetthreadid`, pero se cuentan y se muestran las 10 llamadas mÃ¡s frecuentes en `LIFT_HLE_TOP`.
