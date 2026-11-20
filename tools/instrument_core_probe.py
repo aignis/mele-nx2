@@ -21,6 +21,9 @@ sites = {
         ('// 0x16b3e70: PUSH RBP', 'list_probe_query_16b3e70_asm'),
         ('// 0x16b54e0: PUSH RBP', 'list_probe_query_16b54e0_asm'),
     ],
+    'code_378.s': [('// 0x16d3470: PUSH RBP', 'fn_entry_16d3470_asm')],
+    'code_394.s': [('// 0x17e3920: PUSH RBP', 'fn_entry_17e3920_asm')],
+    'code_430.s': [('// 0x1ae30f0: PUSH RBP', 'fn_entry_1ae30f0_asm')],
     'code_407.s': [],
 }
 if args.source.name == 'code_407.s':

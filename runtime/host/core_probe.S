@@ -169,3 +169,6 @@ PROBE  list_probe_ctor_asm,            list_probe_ctor,  x26, 0x16b0c40
 PROBEQ list_probe_query_16b3e70_asm,   list_probe_query, x26, 0x16b3e70
 PROBEQ list_probe_query_16b54e0_asm,   list_probe_query, x26, 0x16b54e0
 PROBE  scanner_vcall_asm,              scanner_vcall_probe, x23, 0x161ecbd
+PROBE  fn_entry_16d3470_asm,           fn_entry_probe, x26, 0x16d3470
+PROBE  fn_entry_17e3920_asm,           fn_entry_probe, x26, 0x17e3920
+PROBE  fn_entry_1ae30f0_asm,           fn_entry_probe, x26, 0x1ae30f0

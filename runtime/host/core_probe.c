@@ -75,6 +75,14 @@ void core_probe_resolver(const uint8_t *guest, uint64_t rsi) {
 
 extern int me1_current_slot(void);
 
+/* Generic function-entry probe: fiber and caller guest PC (top of guest stack). */
+void fn_entry_probe(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi) {
+    uint64_t gret = read64(g, rsp);
+    printf("FN_ENTRY site=0x%" PRIx64 " slot=%d rdi=0x%" PRIx64 " gret=0x%" PRIx64 "\n",
+           site, me1_current_slot(), rdi, gret);
+    fflush(stdout);
+}
+
 /* Constructor _fn_0x16b0c40: who constructs the package-list object and on which fiber.
  * gret = caller guest PC (top of guest stack at entry). */
 void list_probe_ctor(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi) {
