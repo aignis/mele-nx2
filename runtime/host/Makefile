@@ -28,6 +28,12 @@ OBJS := main lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatc
         guest_call dispatch_guest sw_trampoline bink_yield oodle_hle \
         sw_libc_shims sw_libm_shims sw_heapwatch lift_threads sw_threads_asm sw_gnm_driver filelist_blob \
         shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
+# IO_HLE=1: use lift_hle_io.c for pad / audio-out / user service (see host_io_patch.sed).
+IO_HLE ?= 0
+ifeq ($(IO_HLE),1)
+OBJS += lift_hle_io
+IO_PATCH := | sed -f host_io_patch.sed
+endif
 OFILES := $(addprefix $(BUILD)/,$(addsuffix .o,$(OBJS)))
 
 .PHONY: all clean run
@@ -76,7 +82,7 @@ $(BUILD)/sw_gnm_driver.c: $(BARE)/gnm/gnm_driver.c host_timer_patch.sed $(SRC)/l
 	@printf "\nvoid lift_pm4_execute_packet(uint64_t addr, uint64_t dwords) { process(addr, dwords, 0); }\n" >> $@
 $(BUILD)/sw_gnm_driver.o: $(BUILD)/sw_gnm_driver.c
 	$(CC) $(GENCFLAGS) -I$(BARE)/gnm -c $< -o $@
-$(BUILD)/sw_libc_shims.c: $(BARE)/libc_shims.c Makefile host_libc_patch.sed | $(BUILD)
+$(BUILD)/sw_libc_shims.c: $(BARE)/libc_shims.c Makefile host_libc_patch.sed host_io_patch.sed | $(BUILD)
 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | awk '\
 		BEGIN { host = 0 } \
 		/^static int64_t sh_call\(uint64_t op, uint64_t \*block\)/ { \
@@ -86,7 +92,7 @@ $(BUILD)/sw_libc_shims.c: $(BARE)/libc_shims.c Makefile host_libc_patch.sed | $(
 			print "#else"; host = 1; next \
 		} \
 		host && /^}/ { print "#endif"; print; host = 0; next } \
-		!host { print }' | sed -f host_libc_patch.sed | sed -e $(HOST_COUNTER_SED) > $@
+		!host { print }' | sed -f host_libc_patch.sed $(IO_PATCH) | sed -e $(HOST_COUNTER_SED) > $@
 $(BUILD)/filelist.txt: | $(BUILD)
 	python3 $(ROOT)/tools/gen_filelist.py $(HOST_ROOT) $@
 $(BUILD)/filelist_blob.o: filelist_blob.S $(BUILD)/filelist.txt | $(BUILD)

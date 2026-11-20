@@ -1,0 +1,348 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ * See lift_hle_io.h for provenance (shadPS4 semantics) and the verification caveat. */
+#include "lift_hle_io.h"
+
+#include <string.h>
+#include <time.h>
+
+/* The bare shim keeps the virtual-pad mailbox; absent in the host unit test. */
+#if defined(ME1_IO_NO_MAILBOX)
+static uint32_t (*const me1_pad_get_buttons)(void) = 0;   /* unit test: no bare mailbox */
+#else
+extern uint32_t me1_pad_get_buttons(void) __attribute__((weak));
+#endif
+
+#define USER_ID 0x10000001u
+#define PAD_HANDLE 1u
+#define AUDIO_PORT_BASE 0x10000ull
+#define AUDIO_MAX_PORTS 16
+
+static int g_strict;
+static Me1PadSampler g_sampler;
+static uint64_t (*g_time_us)(void);
+
+/* pad */
+static int pad_inited, pad_opened;
+/* user service */
+static int us_inited, us_login_pending;
+/* audio */
+typedef struct { int used; uint32_t type, index, len, freq, param; } AudioPort;
+static int audio_inited;
+static AudioPort audio_ports[AUDIO_MAX_PORTS];
+
+void me1_io_set_pad_sampler(Me1PadSampler f) { g_sampler = f; }
+void me1_io_set_time_us(uint64_t (*f)(void)) { g_time_us = f; }
+void me1_io_set_strict(int strict) { g_strict = strict; }
+void me1_io_reset(void) {
+    pad_inited = pad_opened = 0;
+    us_inited = us_login_pending = 0;
+    audio_inited = 0;
+    memset(audio_ports, 0, sizeof audio_ports);
+}
+
+static uint64_t now_us(void) {
+    if (g_time_us) return g_time_us();
+    struct timespec ts;
+#if defined(_WIN32)
+    timespec_get(&ts, TIME_UTC);
+#else
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+#endif
+    return (uint64_t)ts.tv_sec * 1000000ull + (uint64_t)ts.tv_nsec / 1000ull;
+}
+
+static int starts_with(const char *s, const char *p) { return strncmp(s, p, strlen(p)) == 0; }
+static int is(const char *s, const char *n) { return strcmp(s, n) == 0; }
+static int gok(uint64_t guest_size, uint64_t addr, uint64_t n) {
+    return addr != 0 && addr < guest_size && n <= guest_size - addr;
+}
+
+/* ------------------------------------------------------------------ pad */
+void me1_pad_neutral(Me1PadSample *s) {
+    memset(s, 0, sizeof *s);
+    s->lx = s->ly = s->rx = s->ry = 0x80;
+    s->orientation[3] = 1.0f;
+    s->acceleration[1] = 9.81f;     /* resting pad: gravity on +y (shadPS4 default) */
+    s->connected = 1;
+}
+
+uint32_t me1_pad_buttons_from_hid(uint64_t h) {
+    uint32_t b = 0;
+    /* Face buttons by position: Switch B (bottom) = Cross, A (right) = Circle,
+     * Y (left) = Square, X (top) = Triangle. */
+    if (h & ME1_HID_B) b |= ME1_PAD_CROSS;
+    if (h & ME1_HID_A) b |= ME1_PAD_CIRCLE;
+    if (h & ME1_HID_Y) b |= ME1_PAD_SQUARE;
+    if (h & ME1_HID_X) b |= ME1_PAD_TRIANGLE;
+    if (h & ME1_HID_L) b |= ME1_PAD_L1;
+    if (h & ME1_HID_R) b |= ME1_PAD_R1;
+    if (h & ME1_HID_ZL) b |= ME1_PAD_L2;
+    if (h & ME1_HID_ZR) b |= ME1_PAD_R2;
+    if (h & ME1_HID_STICK_L) b |= ME1_PAD_L3;
+    if (h & ME1_HID_STICK_R) b |= ME1_PAD_R3;
+    if (h & ME1_HID_PLUS) b |= ME1_PAD_OPTIONS;
+    if (h & ME1_HID_MINUS) b |= ME1_PAD_TOUCH_PAD;
+    if (h & ME1_HID_UP) b |= ME1_PAD_UP;
+    if (h & ME1_HID_DOWN) b |= ME1_PAD_DOWN;
+    if (h & ME1_HID_LEFT) b |= ME1_PAD_LEFT;
+    if (h & ME1_HID_RIGHT) b |= ME1_PAD_RIGHT;
+    return b;
+}
+
+static uint8_t stick_x(int32_t v) {
+    if (v < -32768) v = -32768;
+    if (v > 32767) v = 32767;
+    return (uint8_t)((v + 32768) >> 8);
+}
+
+void me1_pad_sample_from_hid(Me1PadSample *s, uint64_t h, int32_t lx, int32_t ly, int32_t rx,
+                             int32_t ry) {
+    me1_pad_neutral(s);
+    s->buttons = me1_pad_buttons_from_hid(h);
+    s->lx = stick_x(lx);
+    s->ly = stick_x(-ly);                        /* libnx y is up, Orbis y is down */
+    s->rx = stick_x(rx);
+    s->ry = stick_x(-ry);
+    if (h & ME1_HID_ZL) s->l2 = 0xff;
+    if (h & ME1_HID_ZR) s->r2 = 0xff;
+}
+
+static int sample_pad(Me1PadSample *s) {
+    if (g_sampler) return g_sampler(s);
+    me1_pad_neutral(s);
+    if (me1_pad_get_buttons) {
+        s->buttons = me1_pad_get_buttons();
+        if (s->buttons & ME1_PAD_L2) s->l2 = 0xff;
+        if (s->buttons & ME1_PAD_R2) s->r2 = 0xff;
+    }
+    return 1;
+}
+
+static void put32(uint8_t *p, uint32_t v) { memcpy(p, &v, 4); }
+static void put16(uint8_t *p, uint16_t v) { memcpy(p, &v, 2); }
+static void put64(uint8_t *p, uint64_t v) { memcpy(p, &v, 8); }
+static void putf(uint8_t *p, float v) { memcpy(p, &v, 4); }
+
+/* OrbisPadData, 128 bytes zeroed then filled (offsets from shadPS4 pad.h):
+ * buttons@0 lstick@4 rstick@6 l2/r2@8/9 orientation@12(x,y,z,w) accel@28 gyro@40
+ * touchNum@52 touch[2]@60 (x u16,y u16,id u8) connected@76 timestamp@80
+ * connectedCount@104 deviceUniqueDataLen@107. */
+static void fill_pad_data(uint8_t *p, const Me1PadSample *s, int connected, uint64_t t) {
+    memset(p, 0, 128);
+    put32(p + 0, s->buttons);
+    p[4] = s->lx; p[5] = s->ly; p[6] = s->rx; p[7] = s->ry;
+    p[8] = s->l2; p[9] = s->r2;
+    for (int i = 0; i < 4; i++) putf(p + 12 + 4 * i, s->orientation[i]);
+    for (int i = 0; i < 3; i++) putf(p + 28 + 4 * i, s->acceleration[i]);
+    for (int i = 0; i < 3; i++) putf(p + 40 + 4 * i, s->angular_velocity[i]);
+    p[52] = s->touch_num > 2 ? 2 : s->touch_num;
+    for (int i = 0; i < 2; i++) {
+        put16(p + 60 + 8 * i, s->touch[i].x);
+        put16(p + 62 + 8 * i, s->touch[i].y);
+        p[64 + 8 * i] = s->touch[i].id;
+    }
+    p[76] = connected ? 1 : 0;
+    put64(p + 80, t);
+    p[104] = connected ? 1 : 0;
+}
+
+static int pad_handle_ok(uint64_t h, uint64_t *err) {
+    if ((uint32_t)h != PAD_HANDLE || (h >> 32) != 0) { *err = ME1_PAD_ERROR_INVALID_HANDLE; return 0; }
+    if (g_strict && !pad_inited) { *err = ME1_PAD_ERROR_NOT_INITIALIZED; return 0; }
+    if (g_strict && !pad_opened) { *err = ME1_PAD_ERROR_INVALID_HANDLE; return 0; }
+    return 1;
+}
+
+static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize) {
+    const uint64_t rdi = a[5], rsi = a[4], rdx = a[3];
+    if (is(name, "scePadInit")) {
+        if (g_strict && pad_inited) return ME1_PAD_ERROR_ALREADY_OPENED;
+        pad_inited = 1;
+        return 0;
+    }
+    if (is(name, "scePadOpen") || is(name, "scePadOpenExt")) {   /* (userId, type, index, param) */
+        if (g_strict && !pad_inited) return ME1_PAD_ERROR_NOT_INITIALIZED;
+        if (g_strict && (uint32_t)rsi != 0) return ME1_PAD_ERROR_INVALID_PORT;   /* only the standard port */
+        pad_opened = 1;
+        return PAD_HANDLE;
+    }
+    if (is(name, "scePadGetHandle")) {
+        if (g_strict && !pad_opened) return ME1_PAD_ERROR_INVALID_HANDLE;
+        return PAD_HANDLE;
+    }
+    if (is(name, "scePadClose")) {
+        uint64_t err;
+        if (!pad_handle_ok(rdi, &err)) return err;
+        pad_opened = 0;
+        return 0;
+    }
+    if (is(name, "scePadReadState") || is(name, "scePadRead")) {
+        int multi = is(name, "scePadRead");
+        uint64_t err;
+        if (!pad_handle_ok(rdi, &err)) return err;
+        if (!gok(gsize, rsi, 128)) return ME1_PAD_ERROR_INVALID_ARG;
+        if (multi && ((int32_t)rdx < 1 || (int32_t)rdx > 64)) return ME1_PAD_ERROR_INVALID_ARG;
+        Me1PadSample s;
+        int connected = sample_pad(&s);
+        fill_pad_data(guest + rsi, &s, connected, now_us());
+        if (multi) return 1;                       /* one fresh state per call */
+        return 0;
+    }
+    if (is(name, "scePadGetControllerInformation")) {
+        uint64_t err;
+        if (!pad_handle_ok(rdi, &err)) return err;
+        if (!gok(gsize, rsi, 20)) return ME1_PAD_ERROR_INVALID_ARG;
+        Me1PadSample s;
+        int connected = sample_pad(&s);
+        uint8_t *p = guest + rsi;
+        memset(p, 0, 20);
+        putf(p + 0, 44.86f);                       /* touchPadInfo.pixelDensity */
+        put16(p + 4, 1920); put16(p + 6, 950);     /* touchPadInfo.resolution */
+        p[8] = 2; p[9] = 2;                        /* stickInfo dead zones */
+        p[10] = 0;                                 /* connectionType: standard */
+        p[11] = connected ? 1 : 0;                 /* connectedCount */
+        p[12] = connected ? 1 : 0;                 /* connected */
+        put32(p + 16, 0);                          /* deviceClass: standard */
+        return 0;
+    }
+    if (is(name, "scePadIsConnected")) return 1;
+    (void)guest;
+    return 0;   /* SetVibration / SetLightBar / ResetLightBar / SetMotionSensorState / ... */
+}
+
+/* ----------------------------------------------------------- user service */
+static uint64_t user_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize) {
+    const uint64_t rdi = a[5], rsi = a[4], rdx = a[3];
+    if (is(name, "sceUserServiceInitialize")) {
+        if (g_strict && us_inited) return ME1_USER_ERROR_ALREADY_INITIALIZED;
+        us_inited = 1;
+        us_login_pending = 1;                      /* one LOGIN for the initial user */
+        return 0;
+    }
+    if (is(name, "sceUserServiceTerminate")) {
+        if (g_strict && !us_inited) return ME1_USER_ERROR_NOT_INITIALIZED;
+        us_inited = 0;
+        us_login_pending = 0;
+        return 0;
+    }
+    if (g_strict && !us_inited) return ME1_USER_ERROR_NOT_INITIALIZED;
+    if (!us_inited) { us_inited = 1; us_login_pending = 1; }   /* lenient: implicit Initialize */
+    if (is(name, "sceUserServiceGetInitialUser")) {
+        if (!gok(gsize, rdi, 4)) return ME1_USER_ERROR_INVALID_ARGUMENT;
+        put32(guest + rdi, USER_ID);
+        return 0;
+    }
+    if (is(name, "sceUserServiceGetEvent")) {      /* SceUserServiceEvent { int type; int userId; } */
+        if (!gok(gsize, rdi, 8)) return ME1_USER_ERROR_INVALID_ARGUMENT;
+        if (!us_login_pending) return ME1_USER_ERROR_NO_EVENT;
+        us_login_pending = 0;
+        put32(guest + rdi, 0);                     /* SCE_USER_SERVICE_EVENT_TYPE_LOGIN */
+        put32(guest + rdi + 4, USER_ID);
+        return 0;
+    }
+    if (is(name, "sceUserServiceGetLoginUserIdList")) {   /* { int userId[4]; } */
+        if (!gok(gsize, rdi, 16)) return ME1_USER_ERROR_INVALID_ARGUMENT;
+        put32(guest + rdi, USER_ID);
+        for (int i = 1; i < 4; i++) put32(guest + rdi + 4 * i, 0xffffffffu);
+        return 0;
+    }
+    if (is(name, "sceUserServiceGetUserName")) {   /* (userId, char *name, size) */
+        const char *n = "Shepard";
+        if ((uint32_t)rdi != USER_ID || !gok(gsize, rsi, rdx) || rdx < 1) return ME1_USER_ERROR_INVALID_ARGUMENT;
+        uint64_t i = 0;
+        for (; n[i] && i + 1 < rdx; i++) guest[rsi + i] = (uint8_t)n[i];
+        guest[rsi + i] = 0;
+        return 0;
+    }
+    if (is(name, "sceUserServiceGetUserColor")) {  /* (userId, int *color) */
+        if (!gok(gsize, rsi, 4)) return ME1_USER_ERROR_INVALID_ARGUMENT;
+        put32(guest + rsi, 0);                     /* blue */
+        return 0;
+    }
+    return 0;   /* setting getters and the rest */
+}
+
+/* ------------------------------------------------------------------ audio */
+static int audio_valid_len(uint32_t n) { return n >= 256 && n <= 2048 && n % 256 == 0; }
+static int audio_valid_type(uint32_t t) { return t <= 4 || t == 127; }
+
+static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize) {
+    const uint64_t rdi = a[5], rsi = a[4], rdx = a[3], rcx = a[2];
+    if (is(name, "sceAudioOutInit")) { audio_inited = 1; return 0; }
+    if (is(name, "sceAudioOutOpen")) {             /* (userId, type, index, len, freq, param) */
+        const uint32_t type = (uint32_t)rsi, index = (uint32_t)rdx, len = (uint32_t)rcx;
+        const uint32_t freq = (uint32_t)a[10], param = (uint32_t)a[11];
+        if (g_strict) {
+            if (!audio_inited) return ME1_AUDIO_ERROR_NOT_INIT;
+            if (!audio_valid_type(type)) return ME1_AUDIO_ERROR_INVALID_PORT_TYPE;
+            if (!audio_valid_len(len)) return ME1_AUDIO_ERROR_INVALID_SIZE;
+            if (freq != 48000) return ME1_AUDIO_ERROR_INVALID_SAMPLE_FREQ;
+            if ((param & 0xffu) > 7) return ME1_AUDIO_ERROR_INVALID_FORMAT;
+        }
+        for (int i = 0; i < AUDIO_MAX_PORTS; i++) {
+            if (audio_ports[i].used) continue;
+            audio_ports[i] = (AudioPort){1, type, index, len, freq, param};
+            return AUDIO_PORT_BASE + (uint64_t)i;
+        }
+        return ME1_AUDIO_ERROR_PORT_FULL;
+    }
+    /* every other call takes a port handle in RDI (Outputs takes an array, handled below) */
+    if (is(name, "sceAudioOutOutputs")) {          /* (SceAudioOutOutputParam *param, uint32 num) */
+        const uint32_t n = (uint32_t)rsi;
+        if (!gok(gsize, rdi, 16ull * (n ? n : 1)) || n == 0) return ME1_AUDIO_ERROR_INVALID_POINTER;
+        uint64_t first = 0;
+        for (uint32_t i = 0; i < n; i++) {
+            uint64_t h;
+            memcpy(&h, guest + rdi + 16ull * i, 8);
+            if (h < AUDIO_PORT_BASE || h >= AUDIO_PORT_BASE + AUDIO_MAX_PORTS) return ME1_AUDIO_ERROR_INVALID_PORT;
+            if (!audio_ports[h - AUDIO_PORT_BASE].used) return ME1_AUDIO_ERROR_NOT_OPENED;
+            if (i == 0) first = audio_ports[h - AUDIO_PORT_BASE].len;
+        }
+        return first;
+    }
+    if (rdi < AUDIO_PORT_BASE || rdi >= AUDIO_PORT_BASE + AUDIO_MAX_PORTS) {
+        if (is(name, "sceAudioOutOutput") || is(name, "sceAudioOutClose") ||
+            is(name, "sceAudioOutSetVolume") || is(name, "sceAudioOutGetPortState"))
+            return ME1_AUDIO_ERROR_INVALID_PORT;
+        return 0;
+    }
+    AudioPort *p = &audio_ports[rdi - AUDIO_PORT_BASE];
+    if (!p->used) {
+        if (is(name, "sceAudioOutOutput") || is(name, "sceAudioOutClose") ||
+            is(name, "sceAudioOutSetVolume") || is(name, "sceAudioOutGetPortState"))
+            return ME1_AUDIO_ERROR_NOT_OPENED;
+        return 0;
+    }
+    if (is(name, "sceAudioOutOutput")) {           /* (port, samples): silent, returns at once */
+        if (rsi == 0) return 0;                    /* NULL = just wait for the port to drain */
+        if (g_strict && !gok(gsize, rsi, 1)) return ME1_AUDIO_ERROR_INVALID_POINTER;
+        return p->len;                             /* samples consumed (never negative) */
+    }
+    if (is(name, "sceAudioOutClose")) { p->used = 0; return 0; }
+    if (is(name, "sceAudioOutSetVolume")) return 0;   /* (port, flag, int *vol) */
+    if (is(name, "sceAudioOutGetPortState")) {     /* OrbisAudioOutPortState, 24 bytes */
+        if (!gok(gsize, rsi, 24)) return ME1_AUDIO_ERROR_INVALID_POINTER;
+        uint8_t *s = guest + rsi;
+        memset(s, 0, 24);
+        const uint32_t fmt = p->param & 0xffu;
+        put16(s + 0, 1);                           /* output: connected, primary */
+        s[2] = (fmt == 0 || fmt == 3) ? 1 : (fmt == 1 || fmt == 4) ? 2 : 8;   /* channels */
+        put16(s + 4, 127);                         /* volume */
+        return 0;
+    }
+    if (is(name, "sceAudioOutGetLastOutputTime")) {   /* (port, uint64 *time) */
+        if (!gok(gsize, rsi, 8)) return ME1_AUDIO_ERROR_INVALID_POINTER;
+        put64(guest + rsi, now_us());
+        return 0;
+    }
+    (void)rdx;
+    return 0;   /* SetMixLevel / SetHeadphoneOutMode / ... */
+}
+
+int me1_io_hle(const char *name, const uint64_t *a, uint8_t *guest, uint64_t guest_size,
+               uint64_t *ret) {
+    if (starts_with(name, "scePad")) { *ret = pad_call(name, a, guest, guest_size); return 1; }
+    if (starts_with(name, "sceUserService")) { *ret = user_call(name, a, guest, guest_size); return 1; }
+    if (starts_with(name, "sceAudioOut")) { *ret = audio_call(name, a, guest, guest_size); return 1; }
+    return 0;
+}
