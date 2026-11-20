@@ -2027,99 +2027,53 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
 }
 #endif
 
-void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
-                         const std::vector<ComputeShader>& compute,
-                         const std::vector<DispatchSnapshot>& dispatches,
-                         const Capture& capture,
-                         bool no_compute,
-                         const std::string& output_path, bool show_window,
-                         std::vector<uint8_t>* live_pixels = nullptr,
-                         std::string* hash_out = nullptr) {
-    if (draws.empty()) throw std::runtime_error("no translated draw pipelines");
-    constexpr uint32_t width = 1920;
-    constexpr uint32_t height = 1080;
-    std::vector<uint8_t> texture_data;
-    std::vector<uint8_t> resource_buffer_data;
-    VkFormat sample_format = VK_FORMAT_R8G8B8A8_UNORM;
-    uint32_t sample_width = 1;
-    uint32_t sample_height = 1;
-    uint32_t sample_row_pitch = 1;
-    for (const DrawPipeline& draw : draws) {
-        if (!draw.capture || !draw.ps || draw.ps->images.empty()) continue;
-        const gcn_image_desc& image = draw.ps->images.front();
-        if (!image.valid || image.base_address == 0 || image.width == 0 || image.height == 0)
-            continue;
-        // The first draw's auxiliary R8 image is not the color-composition
-        // source. The second draw's Format10_11_11 target is the resource
-        // described by PS1 and is the one replayed here.
-        if (image.data_format != 6 && image.data_format != 10) continue;
-        sample_width = image.width;
-        sample_height = image.height;
-        sample_row_pitch = image.pitch;
-        if (image.data_format == 6) {
-            sample_format = VK_FORMAT_B10G11R11_UFLOAT_PACK32;
-        } else if (image.data_format == 10) {
-            sample_format = VK_FORMAT_R8G8B8A8_UNORM;
-        } else {
-            throw std::runtime_error("PS image format is not supported by the replay: " +
-                                     std::to_string(image.data_format));
-        }
-        const uint64_t row_bytes = static_cast<uint64_t>(image.pitch) * 4;
-        const uint64_t image_bytes = row_bytes * image.height;
-        if (image_bytes == 0 || image_bytes > 256ull * 1024ull * 1024ull)
-            throw std::runtime_error("PS image size is invalid");
-        texture_data = draw.capture->read(image.base_address, image_bytes);
-        if (!draw.ps->buffers.empty()) {
-            const gcn_buffer_desc& buffer = draw.ps->buffers.front();
-            if (buffer.valid && buffer.base_address && buffer.size_bytes)
-                resource_buffer_data = draw.capture->read(buffer.base_address, buffer.size_bytes);
-        }
-        std::cout << "  resolved PS image: guest=0x" << std::hex << image.base_address
-                  << std::dec << " bytes=" << texture_data.size() << " format="
-                  << static_cast<unsigned>(image.data_format) << " nonzero="
-                  << std::count_if(texture_data.begin(), texture_data.end(),
-                                   [](uint8_t byte) { return byte != 0; }) << "\n";
-        if (!resource_buffer_data.empty())
-            std::cout << "  resolved PS buffer: guest=0x" << std::hex
-                      << draw.ps->buffers.front().base_address << std::dec
-                      << " bytes=" << resource_buffer_data.size() << "\n";
-        break;
-    }
-    if (texture_data.empty())
-        throw std::runtime_error("no resolvable PS texture in captured resources");
+// Vulkan instance + (Switch: VI surface) + device + queue + command pool + pipeline cache. render_vulkan_frame
+// builds one per call unless the caller passes a shared one (render jobs: created by the first job, reused by the
+// next ones, destroyed with the owner). Everything per frame (images, buffers, pipelines) is still per call, but the
+// VkPipelineCache persists, so identical pipelines are not recompiled.
+struct VkContext {
     VkInstance instance = VK_NULL_HANDLE;
-    VkDevice device = VK_NULL_HANDLE;
     VkPhysicalDevice physical = VK_NULL_HANDLE;
+    VkDevice device = VK_NULL_HANDLE;
     VkQueue queue = VK_NULL_HANDLE;
+    uint32_t queue_family = UINT32_MAX;
+    VkCommandPool command_pool = VK_NULL_HANDLE;
+    VkPipelineCache pipeline_cache = VK_NULL_HANDLE;
 #if defined(__SWITCH__)
     VkSurfaceKHR vi_surface = VK_NULL_HANDLE;
 #endif
-    VkCommandPool command_pool = VK_NULL_HANDLE;
-    VkRenderPass render_pass = VK_NULL_HANDLE;
-    std::vector<VkPipelineLayout> pipeline_layouts;       // one per draw (own bindings)
-    std::vector<VkPipeline> pipelines;
-    std::vector<VkDescriptorSetLayout> descriptor_layouts;
-    VkDescriptorPool descriptor_pool = VK_NULL_HANDLE;
-    std::vector<VkDescriptorSet> descriptor_sets;
-    std::vector<std::vector<uint32_t>> vs_spirv, ps_spirv;
-    uint32_t gfx_push_size = 0;
-    std::vector<std::vector<VkDescriptorSetLayoutBinding>> draw_bindings;
-    VkFramebuffer framebuffer = VK_NULL_HANDLE;
-    std::vector<VkShaderModule> vs_modules;
-    std::vector<VkShaderModule> ps_modules;
-    VkSampler sampler = VK_NULL_HANDLE;
-    VkBufferResource storage{};
-    VkBufferResource sample_upload{};
-    VkBufferResource vertex{};
-    VkBufferResource readback{};
-    VkImageResource color{};
-    VkImageResource rt0{};              // draw 0 target, sampled by the following draws
-    VkRenderPass render_pass0 = VK_NULL_HANDLE;
-    VkFramebuffer framebuffer0 = VK_NULL_HANDLE;
-    VkImageResource sample{};
-    ComputePassResources compute_res;
-    uint32_t queue_family = UINT32_MAX;
-    try {
+    bool ready = false;
+    unsigned creations = 0;   // how many times a device was created for this context
+    VkContext() = default;
+    VkContext(const VkContext&) = delete;
+    VkContext& operator=(const VkContext&) = delete;
+    ~VkContext() { destroy(); }
+    void destroy() {
+        if (device) vkDeviceWaitIdle(device);
+        if (pipeline_cache) vkDestroyPipelineCache(device, pipeline_cache, nullptr);
+        if (command_pool) vkDestroyCommandPool(device, command_pool, nullptr);
+        if (device) vkDestroyDevice(device, nullptr);
+#if defined(__SWITCH__)
+        if (vi_surface) vkDestroySurfaceKHR(instance, vi_surface, nullptr);
+        vi_surface = VK_NULL_HANDLE;
+#endif
+        if (instance) vkDestroyInstance(instance, nullptr);
+        instance = VK_NULL_HANDLE; physical = VK_NULL_HANDLE; device = VK_NULL_HANDLE; queue = VK_NULL_HANDLE;
+        command_pool = VK_NULL_HANDLE; pipeline_cache = VK_NULL_HANDLE; queue_family = UINT32_MAX;
+        ready = false;
+    }
+};
+
+void create_vk_context(VkContext& c) {
+    VkInstance& instance = c.instance;
+    VkPhysicalDevice& physical = c.physical;
+    VkDevice& device = c.device;
+    VkQueue& queue = c.queue;
+    uint32_t& queue_family = c.queue_family;
+    VkCommandPool& command_pool = c.command_pool;
+#if defined(__SWITCH__)
+    VkSurfaceKHR& vi_surface = c.vi_surface;
+#endif
         VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
         app.pApplicationName = "me1_replay";
         app.pEngineName = "me1-sw2";
@@ -2282,6 +2236,120 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         pool_info.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
         vk_check(vkCreateCommandPool(device, &pool_info, nullptr, &command_pool),
                  "vkCreateCommandPool");
+    VkPipelineCacheCreateInfo cache_info{VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO};
+    if (vkCreatePipelineCache(device, &cache_info, nullptr, &c.pipeline_cache) != VK_SUCCESS)
+        c.pipeline_cache = VK_NULL_HANDLE;   // optional: pipelines are then simply not cached
+    c.ready = true;
+    ++c.creations;
+    std::cout << "VK_DEVICE_CREATED #" << c.creations << std::endl;
+}
+
+void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
+                         const std::vector<ComputeShader>& compute,
+                         const std::vector<DispatchSnapshot>& dispatches,
+                         const Capture& capture,
+                         bool no_compute,
+                         const std::string& output_path, bool show_window,
+                         std::vector<uint8_t>* live_pixels = nullptr,
+                         std::string* hash_out = nullptr,
+                         VkContext* shared = nullptr) {
+    if (draws.empty()) throw std::runtime_error("no translated draw pipelines");
+    VkContext own;
+    VkContext& ctx = shared ? *shared : own;
+    constexpr uint32_t width = 1920;
+    constexpr uint32_t height = 1080;
+    std::vector<uint8_t> texture_data;
+    std::vector<uint8_t> resource_buffer_data;
+    VkFormat sample_format = VK_FORMAT_R8G8B8A8_UNORM;
+    uint32_t sample_width = 1;
+    uint32_t sample_height = 1;
+    uint32_t sample_row_pitch = 1;
+    for (const DrawPipeline& draw : draws) {
+        if (!draw.capture || !draw.ps || draw.ps->images.empty()) continue;
+        const gcn_image_desc& image = draw.ps->images.front();
+        if (!image.valid || image.base_address == 0 || image.width == 0 || image.height == 0)
+            continue;
+        // The first draw's auxiliary R8 image is not the color-composition
+        // source. The second draw's Format10_11_11 target is the resource
+        // described by PS1 and is the one replayed here.
+        if (image.data_format != 6 && image.data_format != 10) continue;
+        sample_width = image.width;
+        sample_height = image.height;
+        sample_row_pitch = image.pitch;
+        if (image.data_format == 6) {
+            sample_format = VK_FORMAT_B10G11R11_UFLOAT_PACK32;
+        } else if (image.data_format == 10) {
+            sample_format = VK_FORMAT_R8G8B8A8_UNORM;
+        } else {
+            throw std::runtime_error("PS image format is not supported by the replay: " +
+                                     std::to_string(image.data_format));
+        }
+        const uint64_t row_bytes = static_cast<uint64_t>(image.pitch) * 4;
+        const uint64_t image_bytes = row_bytes * image.height;
+        if (image_bytes == 0 || image_bytes > 256ull * 1024ull * 1024ull)
+            throw std::runtime_error("PS image size is invalid");
+        texture_data = draw.capture->read(image.base_address, image_bytes);
+        if (!draw.ps->buffers.empty()) {
+            const gcn_buffer_desc& buffer = draw.ps->buffers.front();
+            if (buffer.valid && buffer.base_address && buffer.size_bytes)
+                resource_buffer_data = draw.capture->read(buffer.base_address, buffer.size_bytes);
+        }
+        std::cout << "  resolved PS image: guest=0x" << std::hex << image.base_address
+                  << std::dec << " bytes=" << texture_data.size() << " format="
+                  << static_cast<unsigned>(image.data_format) << " nonzero="
+                  << std::count_if(texture_data.begin(), texture_data.end(),
+                                   [](uint8_t byte) { return byte != 0; }) << "\n";
+        if (!resource_buffer_data.empty())
+            std::cout << "  resolved PS buffer: guest=0x" << std::hex
+                      << draw.ps->buffers.front().base_address << std::dec
+                      << " bytes=" << resource_buffer_data.size() << "\n";
+        break;
+    }
+    if (texture_data.empty())
+        throw std::runtime_error("no resolvable PS texture in captured resources");
+    VkInstance instance = VK_NULL_HANDLE;
+    VkDevice device = VK_NULL_HANDLE;
+    VkPhysicalDevice physical = VK_NULL_HANDLE;
+    VkQueue queue = VK_NULL_HANDLE;
+#if defined(__SWITCH__)
+    VkSurfaceKHR vi_surface = VK_NULL_HANDLE;
+#endif
+    VkCommandPool command_pool = VK_NULL_HANDLE;
+    VkRenderPass render_pass = VK_NULL_HANDLE;
+    std::vector<VkPipelineLayout> pipeline_layouts;       // one per draw (own bindings)
+    std::vector<VkPipeline> pipelines;
+    std::vector<VkDescriptorSetLayout> descriptor_layouts;
+    VkDescriptorPool descriptor_pool = VK_NULL_HANDLE;
+    std::vector<VkDescriptorSet> descriptor_sets;
+    std::vector<std::vector<uint32_t>> vs_spirv, ps_spirv;
+    uint32_t gfx_push_size = 0;
+    std::vector<std::vector<VkDescriptorSetLayoutBinding>> draw_bindings;
+    VkFramebuffer framebuffer = VK_NULL_HANDLE;
+    std::vector<VkShaderModule> vs_modules;
+    std::vector<VkShaderModule> ps_modules;
+    VkSampler sampler = VK_NULL_HANDLE;
+    VkBufferResource storage{};
+    VkBufferResource sample_upload{};
+    VkBufferResource vertex{};
+    VkBufferResource readback{};
+    VkImageResource color{};
+    VkImageResource rt0{};              // draw 0 target, sampled by the following draws
+    VkRenderPass render_pass0 = VK_NULL_HANDLE;
+    VkFramebuffer framebuffer0 = VK_NULL_HANDLE;
+    VkImageResource sample{};
+    ComputePassResources compute_res;
+    uint32_t queue_family = UINT32_MAX;
+    try {
+        if (!ctx.ready) create_vk_context(ctx);
+        instance = ctx.instance;
+        device = ctx.device;
+        physical = ctx.physical;
+        queue = ctx.queue;
+        queue_family = ctx.queue_family;
+        command_pool = ctx.command_pool;
+#if defined(__SWITCH__)
+        vi_surface = ctx.vi_surface;
+#endif
 
         color = make_image(device, physical, width, height, VK_FORMAT_R8G8B8A8_UNORM,
                            VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT);
@@ -2633,7 +2701,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             pipeline_info.renderPass = (chain && i == 0) ? render_pass0 : render_pass;
             pipeline_info.subpass = 0;
             VkPipeline pipeline = VK_NULL_HANDLE;
-            vk_check(vkCreateGraphicsPipelines(device, VK_NULL_HANDLE, 1, &pipeline_info,
+            vk_check(vkCreateGraphicsPipelines(device, ctx.pipeline_cache, 1, &pipeline_info,
                                                nullptr, &pipeline),
                      "vkCreateGraphicsPipelines");
             pipelines.push_back(pipeline);
@@ -2807,12 +2875,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
             if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
         }
-        if (command_pool) vkDestroyCommandPool(device, command_pool, nullptr);
-        if (device) vkDestroyDevice(device, nullptr);
-#if defined(__SWITCH__)
-        if (vi_surface) vkDestroySurfaceKHR(instance, vi_surface, nullptr);
-#endif
-        if (instance) vkDestroyInstance(instance, nullptr);
+        if (!shared || !ctx.ready) ctx.destroy();   // a shared context survives a failed job
         throw;
     }
     compute_res.destroy(device);
@@ -2845,12 +2908,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
         if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
     }
-    if (command_pool) vkDestroyCommandPool(device, command_pool, nullptr);
-    if (device) vkDestroyDevice(device, nullptr);
-#if defined(__SWITCH__)
-    if (vi_surface) vkDestroySurfaceKHR(instance, vi_surface, nullptr);
-#endif
-    if (instance) vkDestroyInstance(instance, nullptr);
+    if (!shared) ctx.destroy();
 }
 
 void replay_live_pm4(const Capture& cap, ReplayState& state, const Stats& stats,
@@ -2953,6 +3011,7 @@ struct ReplayOptions {
     bool emit_files = true;          // false: no SPIR-V dumps, no PPM (job path)
     std::string output_path;         // empty + emit_files -> out/frame20-*.ppm
     ShaderCache* cache = nullptr;    // optional shader cache (job path)
+    VkContext* vk = nullptr;         // optional shared Vulkan context (job path)
 };
 
 // Replays the PM4 of `cap` and returns the SHA-256 of the rendered frame. Throws on failure.
@@ -3027,7 +3086,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         output_path = opt.no_compute ? "out/frame20-nocompute.ppm" : "out/frame20-compute.ppm";
     std::string frame_hash;
     render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, opt.no_compute,
-                        output_path, opt.show_window, nullptr, &frame_hash);
+                        output_path, opt.show_window, nullptr, &frame_hash, opt.vk);
     for (ComputeShader& cs : compute_shaders)
         if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
     return frame_hash;
@@ -3039,6 +3098,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
 // in-memory Capture, replays the streams with the shader cache, and returns the frame hash.
 struct JobRenderer {
     ShaderCache cache;
+    VkContext vk;   // instance/device/queue/pool/pipeline cache: created by the first job, destroyed with the renderer
     std::string last_hash;
     std::vector<std::string> hashes;
     std::string error;
@@ -3066,6 +3126,7 @@ struct JobRenderer {
         opt.embedded_host_vs = true;
         opt.emit_files = false;
         opt.cache = &cache;
+        opt.vk = &vk;
         return replay_capture(cap, opt);
     }
 };
@@ -3097,6 +3158,8 @@ int run_job_test(const char* capture_path, const std::string& expected) {
     std::cout << "JOB_TEST flips=" << lift_render_flips() << " dropped_spans=" << lift_render_dropped_spans()
               << " shader_cache hits=" << renderer.cache.hits << " misses=" << renderer.cache.misses << "\n";
     if (renderer.cache.hits == 0 || renderer.cache.misses == 0) ok = false;   // second flip must hit
+    std::cout << "JOB_TEST device_creations=" << renderer.vk.creations << "\n";
+    if (renderer.vk.creations != 1) ok = false;   // both flips share one Vulkan device
     if (lift_render_flips() != static_cast<uint64_t>(flips)) ok = false;
     std::cout << (ok ? "JOB_TEST PASS" : "JOB_TEST FAIL") << std::endl;
     return ok ? 0 : 1;
