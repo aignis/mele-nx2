@@ -1116,3 +1116,9 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - 2 de llenado (R9=0): `_fn_0x164bc50` (code_370, `XOR R9L,R9L` en 0x1650388, gret 0x165038f, arg2 0x2faf8c0) y `_fn_0x768d30` (code_148, gret 0x768dec, arg2 0x2faf5b0).
 - La pasada de llenado SI se dispara (no falta), pero enumera 0 entradas: tras las dos invocaciones R9=0 no hay ningun GATE con flag=0 ni TARRAY_WRITE (flag_set=8136, todas de las secas). Las 8.136 entradas las consumen las 32 pasadas secas.
 - Conclusion: el segundo pase no falta; corre despues de las pasadas de conteo y no recibe entradas (handle FIOS ya agotado o no reabierto). Siguiente incognita: por que la enumeracion de llenado entrega 0 entradas, apuntando a FIOS (re-apertura/rewind del directorio) antes que a la lista.
+
+### FIOS en las dos pasadas de llenado (2026-11-20)
+- Instrumentacion en el shim FIOS (runtime/bare/libc_shims.c, region de directorios): log de DHOpen/DHOpenSync (path, plen, blen, rc, count, dh, gret) y de DHReadSync EOF / DHCloseSync con el numero de entradas leidas por handle.
+- Las dos pasadas de llenado (R9=0, gret 0x165038f y 0x768dec, arg2 0x2faf8c0 y 0x2faf5b0) piden ambas `/app0/BIOGame/Cache` (plen=19). DHOpen async (blen=0) devuelve rc=0x80820008 (BAD_SIZE) con count=0x1000; DHOpenSync (blen=0x1000) devuelve rc=0 y dh=1 (handle valido). DHReadSync devuelve EOF inmediato: reads=0.
+- La hipotesis se descarta: no es reabrir/rebobinar ni un handle agotado o erroneo. `/app0/BIOGame/Cache` es un directorio de cache escribible y vacio; `host_libc_patch.sed` fuerza `fl_is_dir("biogame/cache/")=1` para que FIOS lo enumere, pero el indice de solo ficheros no tiene nada bajo `cache/`, por eso 0 entradas.
+- Las pasadas secas (R9=1) enumeran `/app0/BIOGame/Content` (2 entradas, subdirectorios Images/Packages) y `/app0/BIOGame/CookedOrbis` (4068 x2 = 8136, el total del gate) ademas de DLCs (BAD_PATH). El relleno (R9=0) es para Cache, no para CookedOrbis.

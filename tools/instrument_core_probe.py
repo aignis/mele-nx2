@@ -17,6 +17,7 @@ sites = {
         ('// 0x161eee0: MOV RDI, R14', 'core_probe_iter_asm'),
         ('// 0x161efd1: LEA R13, [R15+RBX]', 'tarray_write_asm'),
         ('// 0x161ef58: TEST R13L, R13L', 'gate_759760_asm'),
+        ('// 0x161e3f0: PUSH RBP', 'vcall_161e3f0_asm'),
     ],
     'code_376.s': [
         ('// 0x16b0c40: PUSH RBP', 'list_probe_ctor_asm'),
