@@ -57,6 +57,14 @@ GFX_TARGET ?= runtime-lift-gfx
 GCNLIB_DIR ?= $(CURDIR)/build-gcnlib
 export GCNLIB_DIR
 GFX_O :=
+# HEAP=1: the guest heap of lift_heap.c (split/coalescing allocator in front of bare's bump+first-fit one, see
+# PROGRESS.md "Heap del guest"). Off by default: a plain build is unchanged.
+HEAP ?= 0
+export HEAP
+HEAP_O :=
+ifeq ($(HEAP),1)
+HEAP_O := lift_heap.o lift_heap_core.o
+endif
 ifeq ($(GFX),1)
 TARGET := $(GFX_TARGET)
 BUILD := build-$(TARGET)
@@ -114,7 +122,7 @@ LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH
 VPATH := $(TOPDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/runtime/bare/ooz $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
 OFILES_SRC := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
 OFILES := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
-OFILES += $(GFX_O)
+OFILES += $(GFX_O) $(HEAP_O)
 OFILES := $(filter-out $(DROP_O),$(OFILES))
 INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
 LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib

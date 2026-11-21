@@ -49,6 +49,11 @@ RENDER_STATS ?= 0
 ifeq ($(RENDER_STATS),1)
 OBJS += lift_render_job
 endif
+# HEAP=1: link lift_heap.c (HEAP_STAT diagnostics with ME1_HEAP_STATS=1).
+HEAP ?= 0
+ifeq ($(HEAP),1)
+OBJS += lift_heap lift_heap_core
+endif
 # EXTRA_CFLAGS: e.g. -DHOST_STACK_SIZE=1048576 -DLIFT_STACK_PROBE
 CFLAGS += $(EXTRA_CFLAGS)
 OFILES := $(addprefix $(BUILD)/,$(addsuffix .o,$(OBJS)))

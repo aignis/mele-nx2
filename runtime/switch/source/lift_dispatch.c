@@ -169,9 +169,17 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
          * VideoOut events (lift_equeue.c), outside runtime/bare */
         extern int lift_videoout_dispatch(const char *, const uint64_t *, uint64_t *);
         extern int lift_equeue_dispatch(const char *, const uint64_t *, uint64_t *);
+        extern int lift_heap_dispatch(const char *, const uint64_t *, uint64_t *) __attribute__((weak));
         uint64_t vo_ret;
-        if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
+        /* malloc family: lift_heap.c (split/coalescing allocator) in front of bare's bump+first-fit heap */
+        if (lift_heap_dispatch && lift_heap_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
+        else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
         else shim_ret = hle_dispatch(name, A);
+    }
+    {   /* malloc-family diagnostics (lift_heap.c, weak: absent unless linked) */
+        extern int lift_heap_stats_on __attribute__((weak));
+        extern void lift_heap_observe(const char *, const uint64_t *, uint64_t) __attribute__((weak));
+        if (&lift_heap_stats_on && lift_heap_observe && lift_heap_stats_on) lift_heap_observe(name, A, shim_ret);
     }
     lift_trace_hle(name, site, A, shim_ret);
 #ifdef ME1_HLE_HISTORY

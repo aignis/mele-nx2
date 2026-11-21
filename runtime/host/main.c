@@ -169,6 +169,14 @@ int main(void) {
     if (n < 0) return 3;
     lift_arena_init_state();
     {
+        extern int lift_heap_stats_on __attribute__((weak));
+        const char *hs = getenv("ME1_HEAP_STATS");
+        if (&lift_heap_stats_on && hs && *hs && *hs != '0') lift_heap_stats_on = 1;
+        extern int lift_heap_enabled __attribute__((weak));
+        const char *ha = getenv("ME1_HEAP_ALLOC");               /* 0 = bare's allocator (baseline) */
+        if (&lift_heap_enabled && ha && *ha == '0') lift_heap_enabled = 0;
+    }
+    {
         extern void lift_render_set_guest(const uint8_t *, uint64_t) __attribute__((weak));
         extern void lift_render_enable_stats(int) __attribute__((weak));
         const char *rs = getenv("ME1_RENDER_STATS");

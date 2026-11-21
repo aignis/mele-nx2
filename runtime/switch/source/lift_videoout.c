@@ -146,7 +146,10 @@ static uint64_t vo_open(const uint64_t *a) {
     if (!vo.labels) {
         uint64_t m[38] = {0};
         m[5] = 8u * VO_BUFFERS;                                             /* malloc(128) */
-        uint64_t p = hle_dispatch("malloc", m);
+        extern int lift_heap_dispatch(const char *, const uint64_t *, uint64_t *) __attribute__((weak));
+        uint64_t p;
+        /* one heap only: with lift_heap.c linked, bare's malloc must not hand out the same region */
+        if (!(lift_heap_dispatch && lift_heap_dispatch("malloc", m, &p))) p = hle_dispatch("malloc", m);
         if (!gok(p, 8u * VO_BUFFERS)) return VO_E_ENOMEM;
         vo.labels = p;
     }
