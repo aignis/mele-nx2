@@ -1132,8 +1132,16 @@ VkBufferResource make_buffer(VkDevice device, VkPhysicalDevice physical, VkDevic
     VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
     alloc.allocationSize = req.size;
     alloc.memoryTypeIndex = find_memory_type(physical, req.memoryTypeBits, properties);
+    static unsigned long long s_allocs = 0, s_bytes = 0;
     try {
-        vk_check(vkAllocateMemory(device, &alloc, nullptr, &out.memory), "vkAllocateMemory");
+        const VkResult ar = vkAllocateMemory(device, &alloc, nullptr, &out.memory);
+        if (ar != VK_SUCCESS) {
+            std::fprintf(stderr, "ME1_VK_ALLOC_FAIL rc=%d size=%llu usage=0x%x props=0x%x type=%u req_bits=0x%x prior_allocs=%llu prior_bytes=%llu\n",
+                         (int)ar, (unsigned long long)alloc.allocationSize, (unsigned)usage, (unsigned)properties,
+                         alloc.memoryTypeIndex, (unsigned)req.memoryTypeBits, s_allocs, s_bytes);
+            std::fflush(stderr);
+        } else { ++s_allocs; s_bytes += alloc.allocationSize; }
+        vk_check(ar, "vkAllocateMemory");
         vk_check(vkBindBufferMemory(device, out.buffer, out.memory, 0), "vkBindBufferMemory");
     } catch (...) {
         vkDestroyBuffer(device, out.buffer, nullptr);
