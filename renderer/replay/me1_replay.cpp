@@ -57,6 +57,7 @@ extern "C" {
 }
 #endif
 #include <vulkan/vulkan.h>
+#include "shadps4_formats.h"   // shadPS4 liverpool_to_vk tables (GPL-2.0-or-later), see shadps4_formats.h
 
 namespace {
 
@@ -1209,7 +1210,8 @@ struct ReplayImageData {
     std::vector<uint8_t> bytes;
 };
 
-VkFormat gcn_vertex_format(uint8_t data, uint8_t number) {
+// Hand-written fallbacks, kept for pairs shadPS4's table does not map (see gcn_vertex_format / gcn_image_vk_format).
+VkFormat gcn_vertex_format_hand(uint8_t data, uint8_t number) {
     if (data == 13 && number == 7) return VK_FORMAT_R32G32B32_SFLOAT;
     if (data == 11 && number == 7) return VK_FORMAT_R32G32_SFLOAT;
     if (data == 14 && number == 7) return VK_FORMAT_R32G32B32A32_SFLOAT;
@@ -1217,6 +1219,12 @@ VkFormat gcn_vertex_format(uint8_t data, uint8_t number) {
     if (data == 10 && number == 4) return VK_FORMAT_R8G8B8A8_UINT;
     if (data == 5 && number == 7) return VK_FORMAT_R16G16_SFLOAT;
     return VK_FORMAT_UNDEFINED;
+}
+
+// Vertex buffer formats: shadPS4's LiverpoolToVK::SurfaceFormat (the table its pipeline cache uses for V#s), then the hand table.
+VkFormat gcn_vertex_format(uint8_t data, uint8_t number) {
+    const VkFormat f = shadps4_surface_format(data, number);
+    return f != VK_FORMAT_UNDEFINED ? f : gcn_vertex_format_hand(data, number);
 }
 
 uint32_t gcn_image_bytes_per_texel(uint8_t data_format) {
@@ -1239,7 +1247,7 @@ uint32_t gcn_bc_block_bytes(uint8_t format) {
     return (format == 35 || format == 38) ? 8 : 16;
 }
 
-VkFormat gcn_image_vk_format(const gcn_image_desc& image) {
+VkFormat gcn_image_vk_format_hand(const gcn_image_desc& image) {
     switch (image.data_format) {
     case 1: return image.num_format == 1 ? VK_FORMAT_R8_SNORM : VK_FORMAT_R8_UNORM;
     case 3: return image.num_format == 1 ? VK_FORMAT_R8G8_SNORM : VK_FORMAT_R8G8_UNORM;
@@ -1265,6 +1273,18 @@ VkFormat gcn_image_vk_format(const gcn_image_desc& image) {
     }
 }
 
+// Image formats: shadPS4's table first, restricted to what the replay's upload/sampling path handles (a data format it can
+// detile or a block-coded one, float/normalised/sRGB numbers); anything else keeps the hand-written answer.
+VkFormat gcn_image_vk_format(const gcn_image_desc& image) {
+    const bool path_ok = gcn_image_bytes_per_texel(image.data_format) != 0 || gcn_is_bc(image.data_format);
+    const bool float_like = image.num_format == 0 || image.num_format == 1 || image.num_format == 7 || image.num_format == 9;
+    if (path_ok && float_like) {
+        const VkFormat f = shadps4_surface_format(image.data_format, image.num_format);
+        if (f != VK_FORMAT_UNDEFINED) return f;
+    }
+    return gcn_image_vk_format_hand(image);
+}
+
 VkComponentMapping gcn_component_mapping(const gcn_image_desc& image) {
     const auto decode = [](uint8_t x) {
         switch (x) {
@@ -1277,8 +1297,8 @@ VkComponentMapping gcn_component_mapping(const gcn_image_desc& image) {
         default: throw std::runtime_error("invalid T# component selector");
         }
     };
-    return {decode(image.dst_sel[0]), decode(image.dst_sel[1]),
-            decode(image.dst_sel[2]), decode(image.dst_sel[3])};
+    for (const uint8_t sel : image.dst_sel) (void)decode(sel);   // validate the selectors (throws on 2/3/>7)
+    return shadps4_image_swizzle(image.data_format, image.dst_sel);   // shadPS4 ComponentMapping(RemapSwizzle(...))
 }
 
 // PS4 base-mode, single-sample 2D macro addressing, adapted from shadPS4
@@ -4192,7 +4212,12 @@ int main(int argc, char** argv) {
             if (gcn_vertex_format(11, 7) != VK_FORMAT_R32G32_SFLOAT ||
                 gcn_vertex_format(14, 7) != VK_FORMAT_R32G32B32A32_SFLOAT ||
                 gcn_vertex_format(10, 4) != VK_FORMAT_R8G8B8A8_UINT ||
-                gcn_vertex_format(14, 0) != VK_FORMAT_UNDEFINED) return 1;
+                gcn_vertex_format(14, 0) != VK_FORMAT_UNDEFINED ||
+                // formats only shadPS4's table maps (the hand table returned UNDEFINED)
+                gcn_vertex_format(12, 7) != VK_FORMAT_R16G16B16A16_SFLOAT ||
+                gcn_vertex_format(3, 0) != VK_FORMAT_R8G8_UNORM ||
+                gcn_vertex_format(1, 4) != VK_FORMAT_R8_UINT ||
+                gcn_vertex_format(4, 7) != VK_FORMAT_R32_SFLOAT) return 1;
             std::cout << "vertex formats PASS\n";
             return 0;
         } else if (arg == "--test-macro-tiles") {

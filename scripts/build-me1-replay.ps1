@@ -35,8 +35,23 @@ if (-not (Test-Path $quadVert)) { throw "No se encuentra: $quadVert" }
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 & (Join-Path $VulkanSdk 'Bin\glslangValidator.exe') -V $quadVert -o $quadSpv 2>&1 | Out-Host
 if ($LASTEXITCODE -ne 0) { throw "compilación del VS host fallida ($LASTEXITCODE)" }
+# shadPS4 GNM->Vulkan format tables (renderer/replay/shadps4/, copied from shadPS4, GPL-2.0-or-later) + their bridge.
+$shadDir = Join-Path $root 'renderer/replay/shadps4'
+$objDir = Join-Path $outDir 'obj'
+New-Item -ItemType Directory -Force -Path $objDir | Out-Null
+$shadObjs = @()
+foreach ($unit in @(@('renderer/replay/shadps4_formats.cpp', 'shadps4_formats.obj'),
+                    @('renderer/replay/shadps4/video_core/renderer_vulkan/liverpool_to_vk.cpp', 'liverpool_to_vk.obj'),
+                    @('renderer/replay/shadps4/common/number_utils.cpp', 'number_utils.obj'))) {
+    $obj = Join-Path $objDir $unit[1]
+    & $Clang -std=c++23 -c -O2 -fms-runtime-lib=dll -D_CRT_SECURE_NO_WARNINGS -DFMT_USE_NONTYPE_TEMPLATE_ARGS=0 -w `
+        -I $shadDir -I (Join-Path $shadDir 'common') -I (Join-Path $GcnRoot 'src') -I (Join-Path $GcnRoot 'externals/magic_enum/include') `
+        -I (Join-Path $GcnRoot 'externals/fmt/include') -I $vulkanInclude (Join-Path $root $unit[0]) -o $obj 2>&1 | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "compilacion de $($unit[0]) fallida ($LASTEXITCODE)" }
+    $shadObjs += $obj
+}
 & $Clang -std=c++17 -O2 -Wall -Wextra -Wpedantic -fms-runtime-lib=dll -D_CRT_SECURE_NO_WARNINGS `
-    -I $gcnInclude -I $vulkanInclude $src $gcnLibrary $vulkanLibrary $user32Library $gdi32Library -o $exe 2>&1 | Out-Host
+    -I $gcnInclude -I $vulkanInclude -I (Join-Path $root 'renderer/replay') $src $shadObjs $gcnLibrary $vulkanLibrary $user32Library $gdi32Library -o $exe 2>&1 | Out-Host
 if ($LASTEXITCODE -ne 0) { throw "build de me1_replay fallido ($LASTEXITCODE)" }
 
 Write-Host "listo: $exe"

@@ -5,7 +5,7 @@ All three inventories are parsed from the source, not curated by hand:
     replay names; `case 0x..` of the dispatch switch in process_dcb. A packet the replay executes (draws, dispatches,
     register writes, index type, instance count) is implemented; one it only counts/skips (events, waits, DMA, indirect
     buffers, acquire) is partial; no case at all = missing.
-  * Texture formats: universe = shadPS4 AmdGpu::DataFormat (pixel_format.h); supported = `case N:` of gcn_image_vk_format.
+  * Texture formats: universe = shadPS4 AmdGpu::DataFormat (pixel_format.h); supported = `case N:` of gcn_image_vk_format_hand.
   * Vertex formats: universe = the vertex-capable DataFormat values 1..14; supported = data formats named by gcn_vertex_format.
 """
 import pathlib
@@ -48,11 +48,17 @@ def main():
     enum = enum[enum.index('enum class DataFormat'):]
     enum = enum[:enum.index('};')]
     fmts = {int(v): n for n, v in re.findall(r'Format(\w+)\s*=\s*(\d+)', enum) if n != 'Invalid'}
-    tex = {int(c) for c in re.findall(r'case (\d+):', function_body(replay, 'VkFormat gcn_image_vk_format'))}
+    # Supported texture formats = the data formats the upload/detile path handles (the hand table's cases); shadPS4's table
+    # (renderer/replay/shadps4/.../liverpool_to_vk.cpp, used first by gcn_image_vk_format) names the Vulkan format.
+    tex = {int(c) for c in re.findall(r'case (\d+):', function_body(replay, 'VkFormat gcn_image_vk_format_hand'))}
     for v, n in sorted(fmts.items()):
         items.append(dict(name=n, group='textura', weight=1, state='implemented' if v in tex else 'missing'))
     # --- vertex formats
-    vert = {int(d) for d in re.findall(r'data == (\d+)', function_body(replay, 'VkFormat gcn_vertex_format'))}
+    # Vertex formats: shadPS4's SurfaceFormat table (gcn_vertex_format asks it first) plus the hand table.
+    ltv = (ROOT / 'renderer' / 'replay' / 'shadps4' / 'video_core' / 'renderer_vulkan' / 'liverpool_to_vk.cpp').read_text(errors='replace')
+    by_name = {n: v for v, n in fmts.items()}
+    vert = {by_name[n] for n in re.findall(r'CreateSurfaceFormatInfo\(AmdGpu::DataFormat::Format(\w+),[^;]*?vk::Format::e(?!Undefined)', ltv, re.S) if n in by_name}
+    vert |= {int(d) for d in re.findall(r'data == (\d+)', function_body(replay, 'VkFormat gcn_vertex_format_hand'))}
     for v in range(1, 15):
         if v in fmts:
             items.append(dict(name=fmts[v], group='vértice', weight=1, state='implemented' if v in vert else 'missing'))

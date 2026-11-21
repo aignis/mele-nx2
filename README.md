@@ -140,7 +140,7 @@ Generado por `python tools/progress/render.py` (datos de `tools/progress/collect
 | Instrucciones x86-64 liftadas | 100.0% | 329/330 | [docs/progress/x86.svg](docs/progress/x86.svg) |
 | Opcodes GCN (shaders) | 67.1% | 540/933 | [docs/progress/gcn.svg](docs/progress/gcn.svg) |
 | Etapas de shader | 42.9% | 3/7 | [docs/progress/stages.svg](docs/progress/stages.svg) |
-| PM4, texturas y vértices (replay) | 29.5% | 26/88 | [docs/progress/gfx.svg](docs/progress/gfx.svg) |
+| PM4, texturas y vértices (replay) | 37.5% | 33/88 | [docs/progress/gfx.svg](docs/progress/gfx.svg) |
 
 Shaders del juego traducidos (compilar-solo, `docs/shader_audit.md`): 62283/62483 (99.68%). En la categoría GCN los elementos de shaders pesan raíz cuadrada del recuento.
 
