@@ -251,7 +251,7 @@ void me1_key_set(int key, uint64_t v) { if (key > 0 && key < KEY_MAX) g_tls_valu
 uint64_t me1_key_get(int key) { return (key > 0 && key < KEY_MAX) ? g_tls_values[g_current_idx < 0 ? THREAD_MAX : g_current_idx][key] : 0; }
 
 /* Semaphores: consume a token or yield and retry; never blocks forever. */
-#define SEMA_MAX 64
+#define SEMA_MAX 512
 static struct { int count, used; } g_semas[SEMA_MAX];
 int me1_sema_create(int initial) {
     for (int i = 1; i < SEMA_MAX; i++) if (!g_semas[i].used) {
@@ -259,6 +259,7 @@ int me1_sema_create(int initial) {
         thread_event("sema_create", me1_current_slot(), i);
         return i;
     }
+    { static unsigned fails; if (fails++ < 5) printf("LIFT_SEMA create_failed table full (SEMA_MAX=%d)\n", SEMA_MAX); }
     return -1;
 }
 int me1_sema_signal(int id) { if (id <= 0 || id >= SEMA_MAX || !g_semas[id].used) return -1; g_semas[id].count++; thread_event("sema_signal", me1_current_slot(), id); return 0; }
@@ -282,4 +283,24 @@ int me1_sema_wait(int id, int tries) {
 void lift_spin_yield_c(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi) {
     (void)g; (void)rsp; (void)site; (void)rdi;
     me1_yield();
+}
+
+/* scePthreadExit/pthread_exit never return in the guest; the bare stub returned 0 and the guest ran off the end of the
+ * thread function into garbage (HOST_INDIRECT_UNMAPPED ... last_shim=scePthreadExit).  Finish the fiber like thread_start
+ * does when the entry function returns.  Main (slot -1) cannot exit this way: ignore. */
+void me1_thread_exit(uint64_t result) {
+    if (g_current_idx < 0 || !g_started) return;
+    Thread *t = &g_threads[g_current_idx];
+    t->result = result;
+    t->state = t->detached ? TH_FREE : TH_DONE;
+    printf("LIFT_THREAD exit slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)result);
+    for (;;) me1_yield();
+}
+
+/* sceKernelDeleteSema was an unhandled stub: handles were never recycled, the table filled up, sceKernelCreateSema failed and
+ * the guest spun on sceKernelWaitSema(-1) without ever yielding (long2: slot 29, all other fibers RUNNABLE but starved). */
+int me1_sema_delete(int id) {
+    if (id <= 0 || id >= SEMA_MAX || !g_semas[id].used) return -1;
+    g_semas[id].used = 0; g_semas[id].count = 0;
+    return 0;
 }

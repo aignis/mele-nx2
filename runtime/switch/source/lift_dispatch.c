@@ -186,6 +186,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
     if (lift_hle_limit && calls > lift_hle_limit) {
         printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", calls, name); fflush(stdout); _exit(41);
     }
+    if (strcmp(name, "scePthreadExit") == 0 || strcmp(name, "pthread_exit") == 0) {
+        extern void me1_thread_exit(uint64_t);
+        me1_thread_exit(A[5]);   /* returns only on the main thread */
+    }
     {   /* libSceVideoOut + sceGnmInsertWaitFlipDone (lift_videoout.c) and the kernel equeues /
          * VideoOut events (lift_equeue.c), outside runtime/bare */
         extern int lift_videoout_dispatch(const char *, const uint64_t *, uint64_t *);
@@ -193,7 +197,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         extern int lift_heap_dispatch(const char *, const uint64_t *, uint64_t *) __attribute__((weak));
         uint64_t vo_ret;
         /* malloc family: lift_heap.c (split/coalescing allocator) in front of bare's bump+first-fit heap */
-        if (lift_heap_dispatch && lift_heap_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
+        extern int me1_sema_delete(int);
+        if (strcmp(name, "sceKernelDeleteSema") == 0) shim_ret = me1_sema_delete((int)A[5]) ? 0x80020003u : 0;
+        else if (lift_heap_dispatch && lift_heap_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
         else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
         else shim_ret = hle_dispatch(name, A);
     }
