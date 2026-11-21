@@ -3513,6 +3513,15 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     }
     for (size_t i = 0; i < replay_state.draws.size(); ++i) {
         const DrawSnapshot& draw = replay_state.draws[i];
+        uint64_t ps_addr = 0;
+        uint32_t ps_ud[16]{};
+        if (opt.max_draws > 2 &&
+            gcn_stage_from_regs(draw.regs.data(), draw.regs.size(), GCN_HW_PS, &ps_addr, ps_ud) &&
+            ps_addr == 0) {
+            std::cout << "DRAW_SKIP draw=" << i
+                      << " PS=0; depth/stencil effects not emulated\n";
+            continue;
+        }
         std::cout << "translated draw[" << i << "] opcode=0x" << std::hex << draw.opcode
                   << " vertices=" << std::dec << draw.vertex_count << "\n";
         translated_vs.push_back(translate_stage(
@@ -3536,6 +3545,8 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         pipelines.push_back({&cap, pipeline_vs, &translated_ps.back(), draw.vertex_count,
                              draw.opcode});
     }
+    if (pipelines.empty())
+        throw std::runtime_error("all selected draws have no PS; depth/stencil effects not emulated");
     if (replay_state.dispatches.size() > opt.max_dispatches)
         replay_state.dispatches.resize(opt.max_dispatches);
     REPLAY_MARK("REPLAY_DRAW_SHADERS_COMPILED");
