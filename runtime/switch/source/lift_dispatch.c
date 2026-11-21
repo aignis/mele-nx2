@@ -169,6 +169,12 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
                (unsigned long long)fs, (unsigned long long)local, (unsigned long long)guardp,
                (unsigned long long)guard, (unsigned long long)ret, me1_current_slot());
         fflush(stdout);
+#ifdef ME1_HLE_HISTORY
+        /* This is a controlled guest termination, not necessarily a host signal.
+         * Dump here as well as from host_fault(), while the 128 records still
+         * describe the code immediately preceding the failed frame. */
+        lift_host_hle_history_dump();
+#endif
     }
     if (!name) {
         printf("HOST_HLE_UNRESOLVED site=0x%llx shim=%p\n", (unsigned long long)site, shim);
