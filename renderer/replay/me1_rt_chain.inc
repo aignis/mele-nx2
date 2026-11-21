@@ -356,6 +356,12 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                                 ++stats.guest_sampled;
                             } else {
                                 ++stats.dummy_sampled;
+                                std::ostringstream why;
+                                why << "draw " << i << " image " << k << " guest texture unusable: base=0x" << std::hex << im.base_address
+                                    << std::dec << " " << im.width << "x" << im.height << " dfmt=" << int(im.data_format)
+                                    << " nfmt=" << int(im.num_format) << " tile=" << int(im.tiling_index)
+                                    << " vkfmt=" << fmt << " bytes=" << need;
+                                stats.failures.push_back(why.str());
                             }
                         } else {
                             ++stats.dummy_sampled;   // feedback loop: the pass samples one of its own targets
@@ -363,6 +369,11 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                         }
                     } else {
                         ++stats.dummy_sampled;
+                        std::ostringstream why;
+                        why << "draw " << i << " image " << k << " dummy: valid=" << im.valid << " base=0x" << std::hex << im.base_address
+                            << std::dec << " fetched=" << (k < ps.image_fetched.size() ? int(ps.image_fetched[k]) : -1)
+                            << " " << im.width << "x" << im.height << " type=" << im.type << " dfmt=" << int(im.data_format);
+                        stats.failures.push_back(why.str());
                     }
                     image_infos[binding] = ii;
                 }

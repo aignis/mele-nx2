@@ -4144,7 +4144,8 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
             shadps4_rt_decode(draw.regs.data(), &rt);
             std::ostringstream rts;
             rts << "RT_DRAW draw=" << i << " seq=" << draw.seq << " prim=" << rt.primitive_type
-                << " vp=" << (rt.has_viewport ? 1 : 0) << " scissor=" << rt.scissor_x0 << "," << rt.scissor_y0
+                << " vp=" << (rt.has_viewport ? 1 : 0) << "(" << rt.vp_xscale << "," << rt.vp_xoffset << ","
+                << rt.vp_yscale << "," << rt.vp_yoffset << ") scissor=" << rt.scissor_x0 << "," << rt.scissor_y0
                 << "-" << rt.scissor_x1 << "," << rt.scissor_y1 << " depth_test=" << rt.depth_test
                 << " zwrite=" << rt.depth_write << " zfunc=" << rt.depth_func << " ccmode=" << rt.color_control_mode;
             for (const RtColor& c : rt.color) {
