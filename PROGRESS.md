@@ -1182,3 +1182,9 @@ Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PAS
 - Repetido `scripts/bench_core_check.sh` desde el worktree limpio `out/wt-clean`, sin el experimento sin commit de semaforos (`lift_threads.c` y reglas de `host_libc_patch.sed`). HEAD probado: `b3d11cd5c2f281cd58c419fea3c7b83f935eba62`.
 - Resultado a 120 s: `CORE_LIST=OK`, `assert="NONE"`, 133 consultas; QEMU terminó por timeout (`run_rc=124`). El resultado anterior se mantiene sin cambios.
 - Log: `out/e2-clean-check.log`; build aislado: `out/e2-clean-check-build`. No quedó ningún proceso QEMU activo.
+
+### Banco host despues de Startup_INT, 600 s desde `wt-clean` (2026-11-21)
+- En `out/e2-post-startup-600.log`, build normal desde `wt-clean` en `e01aff5`, sin `SYNC_FLAG_PROBE`; el dispatcher ya limita `HOST_HLE_CALL` a 48 registros. QEMU corrió una única instancia hasta el timeout de 600 s.
+- `Startup_INT.xxx` termina de leerse (líneas 2573-2586, 0x2c29eed B); después no hay otro `FHOpenSync` ni acceso a otro fichero. No aparecen `SubmitCommandBuffers`, `sceVideoOutSubmitFlip` ni `sceGnm*`.
+- Frente a `out/e2-clean-check.log` (120 s), los 48 nombres `HOST_HLE_CALL` son iguales; no aparece un nombre HLE nuevo en esos registros. La única `LIFT_HLE_UNIMPL` sigue siendo `sh(semihosting)` (línea 2033); no hay `HOST_HLE_UNRESOLVED`, assert ni `HOST_INDIRECT_UNMAPPED`. Las muestras de sincronizacion siguen siendo pthread mutex/getthreadid; p. ej. `HOST_SYNC_HLE` líneas 2228-2229.
+- Se inicia el trabajador número 18 (slot 17) en líneas 2322-2329; no se crea slot 18. Al timeout, el principal sigue RUNNING y los 18 slots 0-17 están RUNNABLE (líneas 2601-2620). Conclusión: no muere ni alcanza submit; permanece en procesamiento guest CPU-bound tras Startup, sin progreso observable a nuevos ficheros. No se demuestra un HLE bloqueado.
