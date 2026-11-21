@@ -202,6 +202,14 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         extern void lift_heap_observe(const char *, const uint64_t *, uint64_t) __attribute__((weak));
         if (&lift_heap_stats_on && lift_heap_observe && lift_heap_stats_on) lift_heap_observe(name, A, shim_ret);
     }
+    {   /* polling sleeps: after yielding to the other fibers, really sleep 100 us (NRO only) */
+        extern void lift_usleep_pause(void) __attribute__((weak));
+        if (lift_usleep_pause && !strcmp(name, "sceKernelUsleep") && A[5] <= 1000u) {
+            extern void me1_yield(void);
+            me1_yield();            /* usleep(0) has a zero-tick deadline in bare and never yielded */
+            lift_usleep_pause();
+        }
+    }
     lift_trace_hle(name, site, A, shim_ret);
 #ifdef ME1_HLE_HISTORY
     host_hle_history_record(name, site, A, shim_ret);

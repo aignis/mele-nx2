@@ -286,7 +286,20 @@ static void trace_record(const char *line, size_t len) {
     lift_trace_ring_push(&g_trace_ring_state, line, len, trace_write_full, NULL);
 #endif
 }
+#ifdef LIFT_NOLOG
+static void nolog_hle_check(void);
+#endif
 void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
+#ifdef LIFT_NOLOG
+    nolog_hle_check();
+    /* Guest termination imports have no HLE of their own: record them at once. */
+    if (kind && name && strcmp(kind, "HLE") == 0 &&
+        (!strcmp(name, "abort") || !strcmp(name, "exit") || !strcmp(name, "__stack_chk_fail"))) {
+        printf("LIFT_GUEST_TERMINATE %s site=0x%llx arg0=0x%llx\n", name, (unsigned long long)a,
+               (unsigned long long)b);
+        lift_log_flush();
+    }
+#endif
     if (kind && strcmp(kind, "HLE") == 0) trace_count_name(name);
     if (trace_is_noisy(name)) return;
     char buf[TRACE_RECORD_SIZE];
@@ -321,12 +334,40 @@ void lift_trace_tail_flush(void) {
 #define DIAG_SLOTS 64              /* index = me1_current_slot() + 1 (0 = main fiber) */
 static uint64_t g_blocks[DIAG_SLOTS], g_last_block[DIAG_SLOTS];
 static unsigned g_trace_hle_seen;
+#ifdef LIFT_NOLOG
+/* LIFT_NOLOG: no sampler thread and no trace ring. The guest thread itself writes a short crumb (and
+ * flushes the RAM log to sdmc with fsync) every LIFT_NOLOG_BLOCKS indirect dispatches or LIFT_NOLOG_HLE
+ * HLE calls, so the run keeps nearly full speed and the last crumb bounds the death point. */
+#ifndef LIFT_NOLOG_BLOCKS
+#define LIFT_NOLOG_BLOCKS 10000u
+#endif
+#ifndef LIFT_NOLOG_HLE
+#define LIFT_NOLOG_HLE 50000u
+#endif
+static uint64_t g_nolog_blocks;
+static unsigned g_nolog_hle, g_nolog_n;
+static void nolog_crumb(const char *why, uint64_t block) {
+    g_nolog_hle = lift_hle_calls;
+    printf("LIFT_CRUMB n=%u why=%s blocks=%llu hle=%u last=0x%llx shim=%s slot=%d sp=0x%llx tick=%llu\n",
+           ++g_nolog_n, why, (unsigned long long)g_nolog_blocks, lift_hle_calls, (unsigned long long)block,
+           lift_last_shim ? lift_last_shim : "-", me1_current_slot(),
+           (unsigned long long)(uintptr_t)__builtin_frame_address(0), (unsigned long long)armGetSystemTick());
+    lift_log_flush();
+}
+static void nolog_hle_check(void) {
+    if (lift_hle_calls - g_nolog_hle >= LIFT_NOLOG_HLE) nolog_crumb("hle", 0);
+}
+#endif
 extern void lift_quota_tick(void);
 void lift_diag_block(uint64_t block) {
     int s = me1_current_slot() + 1;
     if (s < 0 || s >= DIAG_SLOTS) s = DIAG_SLOTS - 1;
     __atomic_add_fetch(&g_blocks[s], 1, __ATOMIC_RELAXED);
     __atomic_store_n(&g_last_block[s], block, __ATOMIC_RELAXED);
+#ifdef LIFT_NOLOG
+    if (++g_nolog_blocks % LIFT_NOLOG_BLOCKS == 0) nolog_crumb("blk", block);
+    else if (lift_hle_calls - g_nolog_hle >= LIFT_NOLOG_HLE) nolog_crumb("hle", block);
+#endif
     unsigned hle_now = __atomic_load_n(&lift_hle_calls, __ATOMIC_RELAXED);
     if (__atomic_exchange_n(&g_trace_hle_seen, hle_now, __ATOMIC_RELAXED) != hle_now) {
         lift_trace("BLK_AFTER_HLE", "guest", block, (uint64_t)s);
@@ -407,6 +448,12 @@ void lift_sampler_stop(void) {
 }
 
 int lift_sampler_start(void) {
+#ifdef LIFT_NOLOG
+    printf("LIFT_NOLOG no sampler, no trace ring; crumbs every %u dispatches / %u HLE\n",
+           LIFT_NOLOG_BLOCKS, LIFT_NOLOG_HLE);
+    lift_log_flush();
+    return 0;
+#endif
     __atomic_store_n(&g_sampler_run, 1, __ATOMIC_RELAXED);
     if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x200000, 0x2C, -2))) return -1;
     return R_SUCCEEDED(threadStart(&g_sampler)) ? 0 : -2;
@@ -426,3 +473,7 @@ void lift_fios_selfcheck(void) {
     g_selfcheck = 0;
     fflush(stdout);
 }
+
+/* Real pause for polling sleeps (sceKernelUsleep with a tiny argument): the guest thread would otherwise
+ * spin a core at the same priority as the host main thread. Called from lift_dispatch.c (weak). */
+void lift_usleep_pause(void) { svcSleepThread(100000ll); }

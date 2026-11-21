@@ -203,7 +203,7 @@ int main(void) {
     {
         static Thread t;
         mark("LIFT_THREAD_CREATE_BEGIN");
-        Result tr = threadCreate(&t, runtime_thread, NULL, NULL, RUNTIME_STACK, 0x2C, -2);
+        Result tr = threadCreate(&t, runtime_thread, NULL, NULL, RUNTIME_STACK, 0x2E, -2);
         markf("LIFT_THREAD_CREATE rc=0x%lx", (long)tr, 0);
         if (R_SUCCEEDED(tr)) {
             tr = threadStart(&t);
