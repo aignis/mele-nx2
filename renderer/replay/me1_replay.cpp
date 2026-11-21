@@ -2688,10 +2688,10 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             {{ 0.90f,  0.90f, 0.0f, 1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}},
         };
         const Vertex plane_vertices[4] = {
-            {{-0.90f, -0.90f, 0.0f, 1.0f}, {0.0f, 1.0f, 0.0f, 1.0f}},
-            {{ 0.90f, -0.90f, 0.0f, 1.0f}, {1.0f, 1.0f, 0.0f, 1.0f}},
-            {{-0.90f,  0.90f, 0.0f, 1.0f}, {0.0f, 0.0f, 0.0f, 1.0f}},
-            {{ 0.90f,  0.90f, 0.0f, 1.0f}, {1.0f, 0.0f, 0.0f, 1.0f}},
+            {{-0.90f, -0.90f, 0.0f, 1.0f}, {0.0f, 0.0f, 0.0f, 1.0f}},
+            {{ 0.90f, -0.90f, 0.0f, 1.0f}, {1.0f, 0.0f, 0.0f, 1.0f}},
+            {{-0.90f,  0.90f, 0.0f, 1.0f}, {0.0f, 1.0f, 0.0f, 1.0f}},
+            {{ 0.90f,  0.90f, 0.0f, 1.0f}, {1.0f, 1.0f, 0.0f, 1.0f}},
         };
         const Vertex* vertices = multi_plane_ps ? plane_vertices : chain_vertices;
         vertex = make_buffer(device, physical, sizeof(chain_vertices), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT,
