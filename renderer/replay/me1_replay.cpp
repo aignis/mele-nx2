@@ -2320,6 +2320,13 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
         vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, nullptr, 0,
                              nullptr, 1, &b);
     };
+    const uint32_t ov_w = std::min(extent.width, uint32_t(OVERLAY_COLS * 8 * OVERLAY_SCALE));
+    const uint32_t ov_h = std::min(extent.height, uint32_t(OVERLAY_LINES * 8 * OVERLAY_SCALE));
+    VkBufferResource ov_buf = make_buffer(device, physical, static_cast<VkDeviceSize>(ov_w) * ov_h * 4,
+                                          VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
+                                          VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+    void* ov_map = nullptr;
+    vk_check(vkMapMemory(device, ov_buf.memory, 0, VK_WHOLE_SIZE, 0, &ov_map), "overlay map");
     const uint32_t max_frames = g_present_frames;
     uint32_t presented = 0;
     for (uint32_t frame = 0; frame < max_frames; ++frame) {
@@ -2349,20 +2356,36 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
             const auto& q = glyph_rects[i];
             clear_rects.push_back({{{static_cast<int32_t>(q.x), static_cast<int32_t>(q.y)}, {q.w, q.h}}, 0, 1});
         }
-        VkRenderPassBeginInfo overlay_begin{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};
-        overlay_begin.renderPass = overlay_rp; overlay_begin.framebuffer = overlay_fbs[index];
-        overlay_begin.renderArea = {{0, 0}, extent};
-        vkCmdBeginRenderPass(cmd, &overlay_begin, VK_SUBPASS_CONTENTS_INLINE);
-        VkClearAttachment ink{};
-        ink.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-        ink.colorAttachment = 0;
-        ink.clearValue.color = {{0.0f, 0.0f, 0.0f, 1.0f}};
-        VkClearRect background{{{0, 0}, {std::min(extent.width, uint32_t(OVERLAY_COLS * 8 * OVERLAY_SCALE)),
-                                            std::min(extent.height, uint32_t(OVERLAY_LINES * 8 * OVERLAY_SCALE))}}, 0, 1};
-        vkCmdClearAttachments(cmd, 1, &ink, 1, &background);
-        ink.clearValue.color = {{1.0f, 1.0f, 1.0f, 1.0f}};
-        if (!clear_rects.empty()) vkCmdClearAttachments(cmd, 1, &ink, static_cast<uint32_t>(clear_rects.size()), clear_rects.data());
-        vkCmdEndRenderPass(cmd);
+        // No vkCmdClearAttachments here: a text screen is thousands of rects and OunceVK/nvgpu dies above ~2.7k rects
+        // (PBDMA error, context failed -> primary arena poisoned -> every later vkAllocateMemory -3). The text is
+        // rasterised on the CPU into a staging buffer and copied into the swapchain image.
+        if (frame == 0) printf("GFX_OVERLAY rects=%zu staging=%ux%u (clear-rect path removed)\n", rect_count, ov_w, ov_h);
+        {
+            uint32_t* px = static_cast<uint32_t*>(ov_map);
+            std::fill(px, px + static_cast<size_t>(ov_w) * ov_h, 0xff000000u);
+            for (size_t i = 0; i < std::min(rect_count, glyph_rects.size()); ++i) {
+                const auto& q = glyph_rects[i];
+                for (uint32_t y = q.y; y < q.y + q.h && y < ov_h; ++y)
+                    for (uint32_t x = q.x; x < q.x + q.w && x < ov_w; ++x) px[static_cast<size_t>(y) * ov_w + x] = 0xffffffffu;
+            }
+        }
+        VkBufferImageCopy ov_copy{};
+        ov_copy.bufferRowLength = ov_w;
+        ov_copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+        ov_copy.imageExtent = {ov_w, ov_h, 1};
+        vkCmdCopyBufferToImage(cmd, ov_buf.buffer, images[index], VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &ov_copy);
+        {
+            VkImageMemoryBarrier pb{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+            pb.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+            pb.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+            pb.newLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+            pb.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+            pb.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+            pb.image = images[index];
+            pb.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+            vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, 0, 0, nullptr, 0,
+                                 nullptr, 1, &pb);
+        }
         vk_check(vkEndCommandBuffer(cmd), "present end");
         const VkPipelineStageFlags wait_stage = VK_PIPELINE_STAGE_TRANSFER_BIT;
         VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
