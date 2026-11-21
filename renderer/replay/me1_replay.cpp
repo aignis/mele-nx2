@@ -990,6 +990,8 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
                       << " base=0x" << std::hex << decoded.base_address << std::dec
                       << " " << decoded.width << "x" << decoded.height
                       << " pitch=" << decoded.pitch
+                      << " tile=" << static_cast<unsigned>(decoded.tiling_index)
+                      << " num_format=" << static_cast<unsigned>(decoded.num_format)
                       << " format=" << static_cast<unsigned>(decoded.data_format)
                       << " type=" << decoded.type << " valid=" << decoded.valid
                       << " binding=" << result.image_bindings[i].spirv_binding
@@ -1182,8 +1184,47 @@ VkFormat gcn_image_vk_format(const gcn_image_desc& image) {
     case 3: return image.num_format == 1 ? VK_FORMAT_R8G8_SNORM : VK_FORMAT_R8G8_UNORM;
     case 6: return VK_FORMAT_B10G11R11_UFLOAT_PACK32;
     case 10: return VK_FORMAT_R8G8B8A8_UNORM;
+    case 35: return image.num_format == 9 ? VK_FORMAT_BC1_RGBA_SRGB_BLOCK :
+                    image.num_format == 0 ? VK_FORMAT_BC1_RGBA_UNORM_BLOCK : VK_FORMAT_UNDEFINED;
+    case 37: return image.num_format == 9 ? VK_FORMAT_BC3_SRGB_BLOCK :
+                    image.num_format == 0 ? VK_FORMAT_BC3_UNORM_BLOCK : VK_FORMAT_UNDEFINED;
     default: return VK_FORMAT_UNDEFINED;
     }
+}
+
+uint64_t gcn_linear_image_size(const gcn_image_desc& image) {
+    if (image.data_format == 35 || image.data_format == 37) {
+        if (image.tiling_index != 8 && image.tiling_index != 31 && image.tiling_index != 13)
+            throw std::runtime_error("BC texture requires unsupported GCN tile mode " +
+                                     std::to_string(image.tiling_index));
+        if (image.pitch < image.width || image.pitch % 4)
+            throw std::runtime_error("BC texture has invalid pitch");
+        const uint64_t block_rows = (image.height + 3ull) / 4;
+        if (image.tiling_index == 13 && (image.pitch / 4) % 8)
+            throw std::runtime_error("BC microtile pitch is not aligned to eight blocks");
+        return static_cast<uint64_t>(image.pitch / 4) *
+               (image.tiling_index == 13 ? (block_rows + 7) & ~7ull : block_rows) *
+               (image.data_format == 35 ? 8 : 16);
+    }
+    return static_cast<uint64_t>(image.pitch) * image.height *
+           gcn_image_bytes_per_texel(image.data_format);
+}
+
+// Thin1DThin block addressing follows shadPS4 tiling.comp, GPL-2.0-or-later:
+// https://github.com/shadps4-emu/shadPS4/blob/main/src/video_core/host_shaders/tiling.comp
+void detile_bc13(const gcn_image_desc& image, std::vector<uint8_t>& bytes) {
+    if ((image.data_format != 35 && image.data_format != 37) || image.tiling_index != 13) return;
+    const uint32_t block_bytes = image.data_format == 35 ? 8 : 16;
+    const uint32_t pitch = image.pitch / 4, height = (image.height + 3) / 4;
+    std::vector<uint8_t> linear(static_cast<size_t>(pitch) * height * block_bytes);
+    for (uint32_t y = 0; y < height; ++y) for (uint32_t x = 0; x < pitch; ++x) {
+        const uint32_t z = (x & 1) | ((y & 1) << 1) | ((x & 2) << 1) |
+                           ((y & 2) << 2) | ((x & 4) << 2) | ((y & 4) << 3);
+        const size_t src = ((static_cast<size_t>(y / 8) * (pitch / 8) + x / 8) * 64 + z) * block_bytes;
+        const size_t dst = (static_cast<size_t>(y) * pitch + x) * block_bytes;
+        std::memcpy(linear.data() + dst, bytes.data() + src, block_bytes);
+    }
+    bytes.swap(linear);
 }
 
 #include "me1_quad_vert_spv.h"
@@ -2277,6 +2318,7 @@ void create_vk_context(VkContext& c) {
         enabled_features.robustBufferAccess = supported2.features.robustBufferAccess;
         enabled_features.shaderInt16 = supported2.features.shaderInt16;
         enabled_features.shaderInt64 = supported2.features.shaderInt64;
+        enabled_features.textureCompressionBC = supported2.features.textureCompressionBC;
         enabled_features.shaderImageGatherExtended = supported2.features.shaderImageGatherExtended;
         // InterpolationFunction capability (interpolateAtCentroid/Sample/Offset).
         enabled_features.sampleRateShading = supported2.features.sampleRateShading;
@@ -2409,12 +2451,11 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         }
         if (image_index < draw.ps->image_bindings.size())
             primary_sample_binding = draw.ps->image_bindings[image_index].spirv_binding;
-        const uint64_t row_bytes = static_cast<uint64_t>(image.pitch) *
-                                   gcn_image_bytes_per_texel(image.data_format);
-        const uint64_t image_bytes = row_bytes * image.height;
+        const uint64_t image_bytes = gcn_linear_image_size(image);
         if (image_bytes == 0 || image_bytes > 256ull * 1024ull * 1024ull)
             throw std::runtime_error("PS image size is invalid");
         texture_data = draw.capture->read(image.base_address, image_bytes);
+        detile_bc13(image, texture_data);
         if (!draw.ps->buffers.empty()) {
             const gcn_buffer_desc& buffer = draw.ps->buffers.front();
             if (buffer.valid && buffer.base_address && buffer.size_bytes)
@@ -2447,14 +2488,16 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             if (!draw.capture || !draw.ps || draw.ps->images.empty()) continue;
             const gcn_image_desc& image = draw.ps->images.front();
             if (!image.valid || image.base_address == 0 || image.width == 0 || image.height == 0 ||
-                (image.data_format != 1 && image.data_format != 3)) continue;
+                (image.data_format != 1 && image.data_format != 3 &&
+                 image.data_format != 35 && image.data_format != 37)) continue;
             use_ps_image(draw, 0, image);
             break;
         }
     }
     const bool multi_plane_ps = draws.size() == 1 && draws[0].ps &&
         draws[0].ps->images.size() > 1 &&
-        (draws[0].ps->images[0].data_format == 1 || draws[0].ps->images[0].data_format == 3);
+        (draws[0].ps->images[0].data_format == 1 || draws[0].ps->images[0].data_format == 3 ||
+         draws[0].ps->images[0].data_format == 35 || draws[0].ps->images[0].data_format == 37);
     if (multi_plane_ps) {
         const DrawPipeline& draw = draws[0];
         for (uint32_t i = 1; i < draw.ps->images.size(); ++i) {
@@ -2464,10 +2507,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             if (!image.valid || image.base_address == 0 || image.width == 0 || image.height == 0)
                 continue;
             const VkFormat format = gcn_image_vk_format(image);
-            const uint32_t bpp = gcn_image_bytes_per_texel(image.data_format);
-            const uint64_t row_bytes = static_cast<uint64_t>(image.pitch) * bpp;
-            const uint64_t byte_count = row_bytes * image.height;
-            if (format == VK_FORMAT_UNDEFINED || !bpp || !byte_count ||
+            const uint64_t byte_count = gcn_linear_image_size(image);
+            if (format == VK_FORMAT_UNDEFINED || !byte_count ||
                 byte_count > 256ull * 1024ull * 1024ull)
                 continue;
             ReplayImageData plane;
@@ -2475,6 +2516,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             plane.desc = image;
             plane.format = format;
             plane.bytes = draw.capture->read(image.base_address, byte_count);
+            detile_bc13(image, plane.bytes);
             std::cout << "  resolved PS image[" << i << "]: binding=" << plane.binding
                       << " guest=0x" << std::hex << image.base_address << std::dec
                       << " bytes=" << plane.bytes.size() << " format="
@@ -3751,6 +3793,32 @@ int main(int argc, char** argv) {
         const std::string arg = argv[i];
         if (arg == "--headless") {
             headless = true;
+        } else if (arg == "--test-bc-layout") {
+            gcn_image_desc image{};
+            image.width = 12; image.height = 7; image.pitch = 16; image.tiling_index = 8;
+            image.data_format = 35; image.num_format = 9;
+            if (gcn_image_vk_format(image) != VK_FORMAT_BC1_RGBA_SRGB_BLOCK ||
+                gcn_linear_image_size(image) != 64) return 1;
+            image.data_format = 37; image.num_format = 0;
+            if (gcn_image_vk_format(image) != VK_FORMAT_BC3_UNORM_BLOCK ||
+                gcn_linear_image_size(image) != 128) return 1;
+            image.width = 32; image.height = 32; image.pitch = 32; image.tiling_index = 13;
+            for (uint32_t format : {35u, 37u}) {
+                image.data_format = format;
+                const size_t block_bytes = format == 35 ? 8 : 16;
+                std::vector<uint8_t> tiled(gcn_linear_image_size(image));
+                for (size_t i = 0; i < 64; ++i) tiled[i * block_bytes] = static_cast<uint8_t>(i);
+                detile_bc13(image, tiled);
+                if (tiled[(1 * 8 + 0) * block_bytes] != 2 ||
+                    tiled[(0 * 8 + 2) * block_bytes] != 4 ||
+                    tiled[(4 * 8 + 4) * block_bytes] != 48 ||
+                    tiled[(7 * 8 + 7) * block_bytes] != 63) return 1;
+            }
+            image.tiling_index = 14;
+            try { (void)gcn_linear_image_size(image); return 1; }
+            catch (const std::runtime_error&) {}
+            std::cout << "BC layout PASS\n";
+            return 0;
         } else if (arg == "--live") {
             live = true;
         } else if (arg == "--no-compute") {
