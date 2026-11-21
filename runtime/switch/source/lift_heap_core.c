@@ -171,7 +171,9 @@ int lift_heap_free(LiftHeap *h, uint64_t p) {
     h->live_bytes -= size - HDR;
     h->live_blocks--;
     h->n_free++;
-    H(h, blk)->size &= ~0ull;                 /* flags stay as they are; release_block expects F_INUSE set */
+    /* Keep the size and predecessor flag intact here: release_block() needs both
+     * to find and coalesce neighbours.  It writes the resulting free header. */
+    H(h, blk)->size &= ~F_INUSE;
     release_block(h, blk);
     return 1;
 }

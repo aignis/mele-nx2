@@ -155,6 +155,21 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
     __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);
     lift_last_site = site;
     lift_trace("HLE", name ? name : "(unresolved)", site, A[5]);   /* before the call: last line = culprit */
+    if (name && strcmp(name, "__stack_chk_fail") == 0) {
+        /* The corpus uses an imported global guard, not FS:0x28.  Capture
+         * both sides of the comparison while x25/RBP and x26/RSP are still
+         * the guest registers from the failing frame. */
+        uint64_t rbp = A[6], rsp = A[7], fs = A[18], local = 0, guardp = 0, guard = 0, ret = 0;
+        if (rbp >= 0x30 && rbp - 0x30 + 8 <= LIFT_GUEST_SIZE) local = *(uint64_t *)(void *)(guest + rbp - 0x30);
+        if (UINT64_C(0x259ab00) + 8 <= LIFT_GUEST_SIZE) guardp = *(uint64_t *)(void *)(guest + 0x259ab00);
+        if (guardp + 8 <= LIFT_GUEST_SIZE) guard = *(uint64_t *)(void *)(guest + guardp);
+        if (rsp + 8 <= LIFT_GUEST_SIZE) ret = *(uint64_t *)(void *)(guest + rsp);
+        printf("LIFT_STACK_CHK site=0x%llx rbp=0x%llx rsp=0x%llx x27=0x%llx local=0x%llx guardp=0x%llx guard=0x%llx ret=0x%llx slot=%d\n",
+               (unsigned long long)site, (unsigned long long)rbp, (unsigned long long)rsp,
+               (unsigned long long)fs, (unsigned long long)local, (unsigned long long)guardp,
+               (unsigned long long)guard, (unsigned long long)ret, me1_current_slot());
+        fflush(stdout);
+    }
     if (!name) {
         printf("HOST_HLE_UNRESOLVED site=0x%llx shim=%p\n", (unsigned long long)site, shim);
         fflush(stdout);
