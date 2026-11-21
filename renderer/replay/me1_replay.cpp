@@ -290,6 +290,13 @@ struct Capture {
         throw std::runtime_error(msg.str());
     }
 
+    bool contains(uint64_t guest, uint64_t size) const {
+        if (mem) return guest <= mem_size && size <= mem_size - guest;
+        for (const Range& r : ranges)
+            if (guest >= r.guest && size <= r.size && guest - r.guest <= r.size - size) return true;
+        return false;
+    }
+
     std::vector<uint32_t> dwords(uint64_t guest, uint64_t size) const {
         if ((size & 3) != 0) throw std::runtime_error("PM4 byte size is not dword aligned");
         const auto raw = read(guest, size);
@@ -1138,6 +1145,15 @@ struct DrawPipeline {
     uint32_t vertex_count = 4;
     uint32_t opcode = 0;
 };
+
+uint32_t gcn_image_bytes_per_texel(uint8_t data_format) {
+    switch (data_format) {
+    case 1: return 1; // Format8
+    case 3: return 2; // Format8_8
+    case 6: case 10: return 4;
+    default: return 0;
+    }
+}
 
 #include "me1_quad_vert_spv.h"
 
@@ -2273,15 +2289,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     uint32_t sample_width = 1;
     uint32_t sample_height = 1;
     uint32_t sample_row_pitch = 1;
-    for (const DrawPipeline& draw : draws) {
-        if (!draw.capture || !draw.ps || draw.ps->images.empty()) continue;
-        const gcn_image_desc& image = draw.ps->images.front();
-        if (!image.valid || image.base_address == 0 || image.width == 0 || image.height == 0)
-            continue;
-        // The first draw's auxiliary R8 image is not the color-composition
-        // source. The second draw's Format10_11_11 target is the resource
-        // described by PS1 and is the one replayed here.
-        if (image.data_format != 6 && image.data_format != 10) continue;
+    const auto use_ps_image = [&](const DrawPipeline& draw, const gcn_image_desc& image) {
         sample_width = image.width;
         sample_height = image.height;
         sample_row_pitch = image.pitch;
@@ -2289,11 +2297,22 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             sample_format = VK_FORMAT_B10G11R11_UFLOAT_PACK32;
         } else if (image.data_format == 10) {
             sample_format = VK_FORMAT_R8G8B8A8_UNORM;
+        } else if (image.data_format == 1) {
+            if (image.num_format > 1)
+                throw std::runtime_error("PS Format8 number format is unsupported: " +
+                                         std::to_string(image.num_format));
+            sample_format = image.num_format == 1 ? VK_FORMAT_R8_SNORM : VK_FORMAT_R8_UNORM;
+        } else if (image.data_format == 3) {
+            if (image.num_format > 1)
+                throw std::runtime_error("PS Format8_8 number format is unsupported: " +
+                                         std::to_string(image.num_format));
+            sample_format = image.num_format == 1 ? VK_FORMAT_R8G8_SNORM : VK_FORMAT_R8G8_UNORM;
         } else {
             throw std::runtime_error("PS image format is not supported by the replay: " +
                                      std::to_string(image.data_format));
         }
-        const uint64_t row_bytes = static_cast<uint64_t>(image.pitch) * 4;
+        const uint64_t row_bytes = static_cast<uint64_t>(image.pitch) *
+                                   gcn_image_bytes_per_texel(image.data_format);
         const uint64_t image_bytes = row_bytes * image.height;
         if (image_bytes == 0 || image_bytes > 256ull * 1024ull * 1024ull)
             throw std::runtime_error("PS image size is invalid");
@@ -2312,7 +2331,28 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             std::cout << "  resolved PS buffer: guest=0x" << std::hex
                       << draw.ps->buffers.front().base_address << std::dec
                       << " bytes=" << resource_buffer_data.size() << "\n";
+    };
+    for (const DrawPipeline& draw : draws) {
+        if (!draw.capture || !draw.ps || draw.ps->images.empty()) continue;
+        const gcn_image_desc& image = draw.ps->images.front();
+        if (!image.valid || image.base_address == 0 || image.width == 0 || image.height == 0)
+            continue;
+        // The first draw's auxiliary R8 image is not the color-composition
+        // source. The second draw's Format10_11_11 target is the resource
+        // described by PS1 and is the one replayed here.
+        if (image.data_format != 6 && image.data_format != 10) continue;
+        use_ps_image(draw, image);
         break;
+    }
+    if (texture_data.empty()) {
+        for (const DrawPipeline& draw : draws) {
+            if (!draw.capture || !draw.ps || draw.ps->images.empty()) continue;
+            const gcn_image_desc& image = draw.ps->images.front();
+            if (!image.valid || image.base_address == 0 || image.width == 0 || image.height == 0 ||
+                (image.data_format != 1 && image.data_format != 3)) continue;
+            use_ps_image(draw, image);
+            break;
+        }
     }
     if (texture_data.empty())
         throw std::runtime_error("no resolvable PS texture in captured resources");
@@ -3048,12 +3088,14 @@ void print_unresolved_ps_diagnostics(const Capture& cap,
             const bool fetched = i < ps->image_fetched.size() && ps->image_fetched[i];
             const bool attempted = i < ps->image_fetched.size();
             const gcn_image_desc image = i < ps->images.size() ? ps->images[i] : gcn_image_desc{};
-            const uint64_t row_bytes = static_cast<uint64_t>(image.pitch) * 4;
+            const uint32_t bytes_per_texel = gcn_image_bytes_per_texel(image.data_format);
+            const uint64_t row_bytes = static_cast<uint64_t>(image.pitch) * bytes_per_texel;
             const bool multiply_ok = image.height == 0 || row_bytes == 0 ||
                 static_cast<uint64_t>(image.height) <= std::numeric_limits<uint64_t>::max() / row_bytes;
             const uint64_t image_bytes = multiply_ok ? row_bytes * image.height : 0;
             const bool size_ok = multiply_ok && image_bytes != 0 && image_bytes <= 256ull * 1024ull * 1024ull;
-            const bool range_fits = size_ok && image.base_address <= cap.mem_size &&
+            const bool range_fits = size_ok && cap.contains(image.base_address, image_bytes);
+            const bool range_fits_guest = size_ok && image.base_address <= cap.mem_size &&
                 image_bytes <= static_cast<uint64_t>(cap.mem_size) - image.base_address;
             std::string reason;
             auto add_reason = [&reason](const char* value) {
@@ -3065,7 +3107,7 @@ void print_unresolved_ps_diagnostics(const Capture& cap,
             else {
                 if (!image.valid || image.width == 0 || image.height == 0) add_reason("invalid_image");
                 if (image.base_address == 0) add_reason("base_zero");
-                if (image.data_format != 6 && image.data_format != 10) add_reason("format_unsupported");
+                if (bytes_per_texel == 0) add_reason("format_unsupported");
                 if (!size_ok) add_reason("size_invalid");
                 else if (!range_fits) add_reason("range_outside_guest_size");
                 if (i != 0 && reason.empty()) add_reason("not_first_image_considered_by_renderer");
@@ -3078,9 +3120,11 @@ void print_unresolved_ps_diagnostics(const Capture& cap,
                  << " base=0x" << std::hex << image.base_address << std::dec
                  << " format=" << static_cast<unsigned>(image.data_format)
                  << " type=" << image.type << " width=" << image.width << " height=" << image.height
-                 << " pitch=" << image.pitch << " valid=" << image.valid
+                 << " pitch=" << image.pitch << " num_format=" << static_cast<unsigned>(image.num_format)
+                 << " valid=" << image.valid
                  << " bytes=" << (size_ok ? image_bytes : 0)
-                 << " range_fits_guest_size=" << (range_fits ? "yes" : "no")
+                 << " range_fits_guest_size=" << (cap.mem ? (range_fits_guest ? "yes" : "no") : "n/a")
+                 << " range_fits_capture=" << (range_fits ? "yes" : "no")
                  << " flatbuf=" << (ps->flatbuf_built ? (ps->flatbuf_ok ? "ok" : "partial") : "unavailable")
                  << " reject=" << reason;
             lines.push_back(line.str());
@@ -3167,7 +3211,9 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, opt.no_compute,
                             output_path, opt.show_window, nullptr, &frame_hash, opt.vk);
     } catch (const std::exception& e) {
-        if (opt.job_id != 0 && std::string(e.what()) == "no resolvable PS texture in captured resources")
+        const std::string error = e.what();
+        if (error == "no resolvable PS texture in captured resources" ||
+            error.find("guest address is outside captured ranges:") == 0)
             print_unresolved_ps_diagnostics(cap, pipelines, opt.job_id);
         throw;
     }

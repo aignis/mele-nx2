@@ -47,8 +47,13 @@ $(BUILD)/ooz_glue.o: $(BARE)/ooz/ooz_glue.cpp | $(BUILD)
 endif
 # RENDER_STATS=1: link lift_render_job.c (per-flip RENDER_FLIP draw/dispatch counts with ME1_RENDER_STATS=1).
 RENDER_STATS ?= 0
-ifeq ($(RENDER_STATS),1)
+# JOBDUMP=1: also enable opt-in ME1FRAME dumps for selected flips.
+JOBDUMP ?= 0
+ifneq ($(filter 1,$(RENDER_STATS) $(JOBDUMP)),)
 OBJS += lift_render_job
+endif
+ifeq ($(JOBDUMP),1)
+CFLAGS += -DME1_JOBDUMP
 endif
 # HEAP=1: link lift_heap.c (HEAP_STAT diagnostics with ME1_HEAP_STATS=1).
 HEAP ?= 0
