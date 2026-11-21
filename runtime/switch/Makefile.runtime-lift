@@ -75,7 +75,7 @@ endif
 ifeq ($(GFX),1)
 TARGET := $(GFX_TARGET)
 BUILD := build-$(TARGET)
-GFX_O := lift_render_job.o lift_gfx.o overlay.o me1_replay.o ouncevk_channel_tap.o
+GFX_O := lift_render_job.o lift_gfx.o overlay.o me1_replay.o ouncevk_channel_tap.o shadps4_formats.o liverpool_to_vk.o number_utils.o shadps4_tiling.o amdgpu_tiling.o
 endif
 APP_TITLE := me1-sw2 full lifted corpus
 APP_AUTHOR := me1-sw2
@@ -170,6 +170,26 @@ $(OUTPUT).nro: $(ROOT)/scripts/patch_replay_libgcc.py
 	@python3 $(ROOT)/scripts/patch_replay_libgcc.py $(OUTPUT).elf $(CURDIR)/$(TARGET)-nx2.elf
 	@elf2nro $(CURDIR)/$(TARGET)-nx2.elf $@ $(NROFLAGS)
 	@echo built ... $(notdir $@)
+# shadPS4 format tables / tiling (renderer/replay/shadps4, copied, GPL-2.0-or-later); same units as scripts/build-me1-replay.ps1.
+SHAD_DIR := $(ROOT)/renderer/replay/shadps4
+GCN_SRC := $(ROOT)/third_party/shadps4_shader
+VULKAN_HPP_INC ?= /mnt/c/VulkanSDK/1.4.363.0/Include
+SHAD_CXX = $(CXX) -I$(VULKAN_HPP_INC) -DVULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL=0 -std=gnu++23 -O2 -g -w -ffunction-sections $(ARCH) -DFMT_USE_NONTYPE_TEMPLATE_ARGS=0 -I$(SHAD_DIR) -I$(SHAD_DIR)/common -I$(GCN_SRC)/src -I$(GCN_SRC)/externals/magic_enum/include -I$(GCN_SRC)/externals/fmt/include -I$(PORTLIBS_SWITCH2)/include $(INCLUDE) -D__SWITCH__
+shadps4_formats.o: $(ROOT)/renderer/replay/shadps4_formats.cpp
+	@echo $<
+	@$(SHAD_CXX) -c $< -o $@
+liverpool_to_vk.o: $(SHAD_DIR)/video_core/renderer_vulkan/liverpool_to_vk.cpp
+	@echo $<
+	@$(SHAD_CXX) -c $< -o $@
+number_utils.o: $(SHAD_DIR)/common/number_utils.cpp
+	@echo $<
+	@$(SHAD_CXX) -c $< -o $@
+shadps4_tiling.o: $(ROOT)/renderer/replay/shadps4_tiling.cpp
+	@echo $<
+	@$(SHAD_CXX) -c $< -o $@
+amdgpu_tiling.o: $(SHAD_DIR)/video_core/amdgpu/tiling.cpp
+	@echo $<
+	@$(SHAD_CXX) -c $< -o $@
 me1_replay.o: me1_replay.cpp me1_quad_vert_spv.h
 	@echo me1_replay.cpp
 	@$(CXX) -std=gnu++23 -O2 -g -w -ffunction-sections $(ARCH) -I$(PORTLIBS_SWITCH2)/include $(INCLUDE) -D__SWITCH__ -DLIFT_GFX=1 -c $< -o $@

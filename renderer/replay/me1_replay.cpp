@@ -2218,6 +2218,7 @@ std::vector<uint32_t> read_compute_uint_image(VkDevice device, VkPhysicalDevice 
 }
 
 #if defined(__SWITCH__)
+extern "C" int replay_overlay_visible(void) __attribute__((weak));  // lift_gfx.c: Minus toggles the full log overlay (off by default); absent in replay.nro (always full)
 extern "C" int replay_plus_pressed(void);   // runtime/switch/source/replay_nro.c, lift_gfx.c in the GFX variant
 // Frames shown per presentation: replay.nro keeps the capture on screen for 30 s; the GFX variant sets a few seconds.
 static uint32_t g_present_frames = 30 * 60;
@@ -2381,29 +2382,36 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
                        VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit, VK_FILTER_LINEAR);
         struct overlay_snapshot snapshot{};
         overlay_snapshot(&snapshot);
-        size_t rect_count = overlay_rects(&snapshot, glyph_rects.data(), glyph_rects.size(), extent.width, extent.height);
-        clear_rects.clear();
-        for (size_t i = 0; i < std::min(rect_count, glyph_rects.size()); ++i) {
-            const auto& q = glyph_rects[i];
-            clear_rects.push_back({{{static_cast<int32_t>(q.x), static_cast<int32_t>(q.y)}, {q.w, q.h}}, 0, 1});
+        // Overlay off by default: only a one-row status line (the last log line) in the top-left corner. Minus shows the whole log.
+        const bool ov_full = !replay_overlay_visible || replay_overlay_visible() != 0;
+        uint32_t ov_rows = OVERLAY_LINES;
+        if (!ov_full) {
+            int last = -1;
+            for (int li = OVERLAY_LINES - 1; li >= 0; --li) if (snapshot.lines[li][0]) { last = li; break; }
+            struct overlay_snapshot one{};
+            if (last >= 0) memcpy(one.lines[0], snapshot.lines[last], OVERLAY_COLS + 1);
+            snapshot = one;
+            ov_rows = 1;
         }
+        const uint32_t ov_cur_h = std::min(ov_h, uint32_t(ov_rows * 8 * OVERLAY_SCALE));
+        size_t rect_count = overlay_rects(&snapshot, glyph_rects.data(), glyph_rects.size(), extent.width, extent.height);
         // No vkCmdClearAttachments here: a text screen is thousands of rects and OunceVK/nvgpu dies above ~2.7k rects
         // (PBDMA error, context failed -> primary arena poisoned -> every later vkAllocateMemory -3). The text is
         // rasterised on the CPU into a staging buffer and copied into the swapchain image.
         if (frame == 0) printf("GFX_OVERLAY rects=%zu staging=%ux%u (clear-rect path removed)\n", rect_count, ov_w, ov_h);
         {
             uint32_t* px = static_cast<uint32_t*>(ov_map);
-            std::fill(px, px + static_cast<size_t>(ov_w) * ov_h, 0xff000000u);
+            std::fill(px, px + static_cast<size_t>(ov_w) * ov_cur_h, 0xff000000u);
             for (size_t i = 0; i < std::min(rect_count, glyph_rects.size()); ++i) {
                 const auto& q = glyph_rects[i];
-                for (uint32_t y = q.y; y < q.y + q.h && y < ov_h; ++y)
+                for (uint32_t y = q.y; y < q.y + q.h && y < ov_cur_h; ++y)
                     for (uint32_t x = q.x; x < q.x + q.w && x < ov_w; ++x) px[static_cast<size_t>(y) * ov_w + x] = 0xffffffffu;
             }
         }
         VkBufferImageCopy ov_copy{};
         ov_copy.bufferRowLength = ov_w;
         ov_copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
-        ov_copy.imageExtent = {ov_w, ov_h, 1};
+        ov_copy.imageExtent = {ov_w, ov_cur_h, 1};
         vkCmdCopyBufferToImage(cmd, ov_buf.buffer, images[index], VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &ov_copy);
         {
             VkImageMemoryBarrier pb{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
@@ -4375,6 +4383,7 @@ int run_job_test(const char* capture_path, const std::string& expected) {
 // The job runs on its own thread with a big stack (gcn recompiler + Vulkan are stack hungry) and the sink waits
 // for it, because the job (spans, guest pointers) is only valid during the sink call.
 struct LoCh { int32_t recorded; uint32_t fd, rc; uint64_t ts; uint32_t info32; uint16_t info16, status; uint32_t eirc, ei[32]; };
+extern "C" void me1_yield(void);
 extern "C" int lo_ouncevk_channel_error(LoCh*);                  // ouncevk_channel_tap.c (GPL-3.0, Jorsall1/LostOdysseyRecomp)
 extern "C" const char* lo_ouncevk_channel_error_name(uint32_t);
 namespace {
@@ -4384,6 +4393,9 @@ struct GfxState {
     bool stop = false;
 };
 GfxState* g_gfx = nullptr;
+#ifndef LIFT_GFX_SETTLE
+#define LIFT_GFX_SETTLE 64
+#endif
 constexpr uint32_t kGfxMaxPresents = 6;    // frames with draws shown before the sink goes quiet
 constexpr uint32_t kGfxMaxFailures = 40;   // flips without a recognised draw logged before going quiet
 constexpr size_t kGfxStack = 32u << 20;
@@ -4404,6 +4416,13 @@ void gfx_sink(const LiftRenderJob* job, void*) {
     if (g.stop || replay_plus_pressed()) { g.stop = true; return; }
     if (g.presented >= kGfxMaxPresents || g.failed >= kGfxMaxFailures) return;
     ++g.attempts;
+    // The job runs synchronously inside SubmitFlip: the fibers (Bink decoder workers, slots 16/17) are cooperative and only
+    // advance while this one yields, so on a slow console the movie planes can still be half written when the flip arrives
+    // (padfix7: Y plane 2.79 M non-zero bytes vs 4.70 M complete). Let the other fibers run LIFT_GFX_SETTLE switches first.
+    {
+        for (int i = 0; i < LIFT_GFX_SETTLE; ++i) me1_yield();
+        if (g.attempts <= 3) printf("GFX_SETTLE flip=%llu yields=%d\n", (unsigned long long)job->flip_id, LIFT_GFX_SETTLE);
+    }
     GfxCall call{job, {}, {}};
     void* stack = aligned_alloc(0x1000, kGfxStack);
     Thread t{};

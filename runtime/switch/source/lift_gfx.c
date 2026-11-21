@@ -12,6 +12,7 @@
 
 static PadState g_gfx_pad;
 static int g_gfx_pad_ok;
+static int g_overlay_on;
 
 int replay_plus_pressed(void) {
     if (!g_gfx_pad_ok) {
@@ -19,8 +20,12 @@ int replay_plus_pressed(void) {
         g_gfx_pad_ok = 1;
     }
     padUpdate(&g_gfx_pad);
+    if (padGetButtonsDown(&g_gfx_pad) & HidNpadButton_Minus) g_overlay_on ^= 1;
     return (padGetButtonsDown(&g_gfx_pad) & HidNpadButton_Plus) != 0;
 }
+/* The log overlay is off by default (a one-row status line only); Minus toggles it. Latched in replay_plus_pressed(), which
+ * every present loop frame and every render job already polls. */
+int replay_overlay_visible(void) { return g_overlay_on; }
 
 /* Link stubs. The corpus link needs -Wl,--no-gc-sections, so unlike replay.nro (which gc-sections) the Rust half of
  * libouncevk (std::fs/process/random, the NIR "compiler_rs" externs) is no longer dropped as dead code and its
