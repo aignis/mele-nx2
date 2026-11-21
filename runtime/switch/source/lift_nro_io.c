@@ -321,6 +321,7 @@ void lift_trace_tail_flush(void) {
 #define DIAG_SLOTS 64              /* index = me1_current_slot() + 1 (0 = main fiber) */
 static uint64_t g_blocks[DIAG_SLOTS], g_last_block[DIAG_SLOTS];
 static unsigned g_trace_hle_seen;
+extern void lift_quota_tick(void);
 void lift_diag_block(uint64_t block) {
     int s = me1_current_slot() + 1;
     if (s < 0 || s >= DIAG_SLOTS) s = DIAG_SLOTS - 1;
@@ -332,6 +333,7 @@ void lift_diag_block(uint64_t block) {
     } else {
         lift_trace("BLK", "indirect", block, (uint64_t)s);
     }
+    lift_quota_tick();
 }
 
 /* ---------------------------------------------------------------- sampler thread */

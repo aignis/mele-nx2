@@ -45,7 +45,10 @@ static const char *last_shim_load(void) {
     return __atomic_load_n(&lift_last_shim, __ATOMIC_RELAXED);
 }
 
-void me1_diag_block(uint64_t block) { (void)block; }
+extern void lift_quota_tick(void);
+/* Returns its argument: the host bench's unpatched dispatch_guest.S feeds x0 straight to recomp_lookup_guest after this call
+ * (the NRO copy reloads x0 itself), and lift_quota_tick may yield and clobber it. */
+uint64_t me1_diag_block(uint64_t block) { lift_quota_tick(); return block; }
 void recomp_note_target(uint64_t rip, unsigned long calls) { (void)rip; (void)calls; }
 
 /* Bench controls (host main sets them): stop at the first placeholder / after N HLE crossings. */
@@ -85,8 +88,17 @@ static const char *resolve_name(const void *shim, uint64_t site, const char **ni
     return name;
 }
 
-/* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site. */
+extern void lift_hle_enter(void);
+extern void lift_hle_leave(void);
+static void host_shim_hit_inner(const void *shim, uint64_t site);
+/* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site.  The depth counter tells the dispatch
+ * quota (lift_threads.c) that this fiber is inside an HLE and must not be preempted by it. */
 void host_shim_hit(const void *shim, uint64_t site) {
+    lift_hle_enter();
+    host_shim_hit_inner(shim, site);
+    lift_hle_leave();
+}
+static void host_shim_hit_inner(const void *shim, uint64_t site) {
     uint64_t A[38];
     for (int i = 0; i < 38; i++) A[i] = shim_args[i];
     const char *nid = "?";

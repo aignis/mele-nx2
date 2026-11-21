@@ -34,6 +34,16 @@ ifeq ($(IO_HLE),1)
 OBJS += lift_hle_io
 IO_PATCH := | sed -f host_io_patch.sed
 endif
+# OODLE=1: real Oodle (kraken) decompression like the NRO. ooz_glue.cpp is C++ and the WSL cross toolchain has no
+# aarch64 g++, so it is compiled with devkitA64's g++ (freestanding flags, no libstdc++ needed) and linked here.
+OODLE ?= 0
+DKA_CXX ?= /opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++
+ifeq ($(OODLE),1)
+OBJS += lift_hle_oodle ooz_glue
+CFLAGS += -DME1_HOST_REAL_OODLE
+$(BUILD)/ooz_glue.o: $(BARE)/ooz/ooz_glue.cpp | $(BUILD)
+	$(DKA_CXX) -O2 -std=gnu++14 -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-strict-aliasing -w -DOOZ_HOST -c $< -o $@
+endif
 OFILES := $(addprefix $(BUILD)/,$(addsuffix .o,$(OBJS)))
 
 .PHONY: all clean run

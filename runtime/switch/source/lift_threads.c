@@ -9,6 +9,7 @@
  * from a sed copy). Guest memory is `guest` (arena pointer). */
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include "lift_guest_arena.h"
 
@@ -29,6 +30,7 @@ typedef struct {
 } Thread;
 
 void me1_yield(void);
+static int has_runnable_other(int cur);
 extern void ctx_switch(ThreadCtx *from, ThreadCtx *to);
 extern uint64_t call_guest_thread(uint64_t fn, uint64_t base, uint64_t sp, uint64_t fs, uint64_t arg);
 extern void *recomp_lookup_guest(uint64_t rip);
@@ -41,6 +43,38 @@ unsigned lift_thread_switches;
 static unsigned g_thread_events;
 static uint64_t g_last_time_value;
 static unsigned g_time_calls, g_time_same, g_time_yields;
+
+/* Dispatch quota (cooperative scheduler fairness).  The guest scheduler is cooperative: a guest thread that
+ * spins on a condition another fiber must change (UE3 FlushAsyncLoading: _fn_0x73ffe0 polls [R12+0x78] while
+ * the loader workers are RUNNABLE) never gives the CPU away, because it calls no blocking HLE.  Every
+ * lift_yield_quota indirect dispatches (me1_diag_block / lift_diag_block call lift_quota_tick) the running fiber
+ * yields if another one is RUNNABLE.  Off (0) unless -DLIFT_YIELD_QUOTA=N or ME1_YIELD_QUOTA=N (host).  It never
+ * yields while the fiber is inside an HLE (lift_hle_enter/leave around host_shim_hit: a guest callback made by
+ * an HLE may sit under runtime locks); after resuming nothing carries over from before the yield: the dispatch
+ * SAVE frame (x8-x15, v0-v31, NZCV, RIP) lives on the fiber's own host stack, and shim_args/shim_ret are only
+ * read between the trampoline and its HLE, never across a dispatch. */
+#ifndef LIFT_YIELD_QUOTA
+#define LIFT_YIELD_QUOTA 0u
+#endif
+unsigned lift_yield_quota = LIFT_YIELD_QUOTA;
+unsigned long long lift_quota_yields, lift_quota_skipped_hle;
+static unsigned g_quota_left = 0xffffffffu;
+static unsigned g_hle_depth[THREAD_MAX + 1];
+void lift_hle_enter(void) { int s = g_current_idx + 1; if (s >= 0 && s <= THREAD_MAX) g_hle_depth[s]++; }
+void lift_hle_leave(void) { int s = g_current_idx + 1; if (s >= 0 && s <= THREAD_MAX && g_hle_depth[s]) g_hle_depth[s]--; }
+void lift_quota_tick(void) {
+    if (__builtin_expect(g_quota_left > 1u, 1)) { g_quota_left--; return; }
+    g_quota_left = lift_yield_quota ? lift_yield_quota : 0xffffffffu;
+    if (!lift_yield_quota || !g_started) return;
+    int s = g_current_idx + 1;
+    if (s < 0 || s > THREAD_MAX) return;
+    if (g_hle_depth[s]) { lift_quota_skipped_hle++; return; }
+    if (!has_runnable_other(g_current_idx)) return;
+    lift_quota_yields++;
+    if (lift_quota_yields <= 16u || (lift_quota_yields & 0xffffu) == 0)
+        printf("LIFT_QUOTA_YIELD n=%llu slot=%d\n", lift_quota_yields, g_current_idx);
+    me1_yield();
+}
 
 static void thread_event(const char *kind, int slot, int aux) {
     if (g_thread_events < 4096u)
@@ -59,6 +93,12 @@ int me1_has_runnable_other(void) { return g_started && has_runnable_other(g_curr
 
 void me1_threads_init(uint64_t tls_base) {
     g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;
+    {
+        const char *q = getenv("ME1_YIELD_QUOTA");
+        if (q && *q) lift_yield_quota = (unsigned)strtoul(q, NULL, 0);
+        g_quota_left = lift_yield_quota ? lift_yield_quota : 0xffffffffu;
+        printf("LIFT_YIELD_QUOTA %u\n", lift_yield_quota);
+    }
     for (int i = 0; i < THREAD_MAX; i++) g_threads[i].state = TH_FREE;
 }
 static ThreadCtx *slot_ctx(int idx) { return idx < 0 ? &g_main_ctx : &g_threads[idx].ctx; }

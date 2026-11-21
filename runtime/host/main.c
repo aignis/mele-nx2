@@ -30,12 +30,15 @@ extern int me1_current_slot(void);
 extern uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp,
                               uint64_t rdi, uint64_t rsi, uint64_t rdx);
 
-/* oodle_hle.S needs this; real ooz is only linked in the NRO. Host bench: visible failure. */
+/* oodle_hle.S needs this; real ooz is linked with OODLE=1 (Makefile: lift_hle_oodle.c + ooz_glue.cpp, as in the NRO).
+ * Without it the bench makes the failure visible and Oodle-compressed packages come out empty. */
+#ifndef ME1_HOST_REAL_OODLE
 uint64_t me1_oodle_decompress_guest(uint64_t a, uint64_t b, uint64_t c, uint64_t d) {
     (void)a; (void)b; (void)c; (void)d;
     dprintf(STDOUT_FILENO, "HOST_HLE_UNIMPL me1_oodle_decompress_guest\n");
     return 0;
 }
+#endif
 
 static void host_fault(int signal_number, siginfo_t *info, void *context) {
     ucontext_t *uc = (ucontext_t *)context;
