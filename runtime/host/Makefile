@@ -28,8 +28,9 @@ OBJS := main lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatc
         guest_call dispatch_guest sw_trampoline bink_yield oodle_hle \
         sw_libc_shims sw_libm_shims sw_heapwatch lift_threads sw_threads_asm sw_gnm_driver filelist_blob \
         shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
-# IO_HLE=1: use lift_hle_io.c for pad / audio-out / user service (see host_io_patch.sed).
-IO_HLE ?= 0
+# Use the bounded platform HLE for pad/audio/user service by default.  The inline
+# bare pad shim clears 128 bytes although OrbisPadData is 120 bytes.
+IO_HLE ?= 1
 ifeq ($(IO_HLE),1)
 OBJS += lift_hle_io
 IO_PATCH := | sed -f host_io_patch.sed
