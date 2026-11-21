@@ -32,6 +32,20 @@ extern uint64_t me1_heap_top(void);
 static LiftHeap g_heap;
 static int g_ready;
 
+#ifdef ME1_HEAP_BAD_TRACE
+static unsigned g_bad_trace_count;
+static void trace_bad_heap_call(const char *op, uint64_t p, uint64_t n, const LiftHeap *h, const uint64_t *a) {
+    if (g_bad_trace_count++ >= 24u) return;
+    uint64_t sp = a[7], gret = 0, hdr = 0;
+    if (sp < LIFT_GUEST_SIZE && LIFT_GUEST_SIZE - sp >= 8u) gret = *(uint64_t *)(void *)(guest + sp);
+    if (p >= h->base + 16u && p < h->top) hdr = *(uint64_t *)(void *)(guest + p - 16u);
+    printf("LIFT_HEAP_INVALID n=%u api=%s p=0x%llx size=0x%llx top=0x%llx hdr=0x%llx gret=0x%llx via=%s\n",
+           g_bad_trace_count, op, (unsigned long long)p, (unsigned long long)n,
+           (unsigned long long)h->top, (unsigned long long)hdr,
+           (unsigned long long)gret, op);
+}
+#endif
+
 #define HEAP_START 0x10001000ull
 #define HEAP_LIMIT 0x40000000ull     /* start of the direct-memory arena */
 
@@ -61,12 +75,16 @@ int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     if (ms ? (!strcmp(op, "Free")) : (!strcmp(op, "free"))) {
         LiftHeap *h = heap();
         if (p0 && !lift_heap_free(h, p0)) {            /* not a live block of this heap: ignored, but say so (first 24) */
+#ifdef ME1_HEAP_BAD_TRACE
+            trace_bad_heap_call(name, p0, 0, h, a);
+#else
             static unsigned bad;
             if (bad++ < 24) {
                 uint64_t hs = (p0 >= h->base + 16 && p0 < h->top) ? *(uint64_t *)(void *)(guest + p0 - 16) : 0;
                 printf("LIFT_HEAP_BAD_FREE p=0x%llx base=0x%llx top=0x%llx hdr=0x%llx via=%s\n", (unsigned long long)p0,
                        (unsigned long long)h->base, (unsigned long long)h->top, (unsigned long long)hs, name);
             }
+#endif
         }
         *ret = 0;
         return 1;
@@ -77,9 +95,13 @@ int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
         uint64_t bad0 = h->n_bad_free;
         *ret = lift_heap_realloc(h, p0, p1);
         if (h->n_bad_free != bad0) {                    /* realloc of a pointer that is not a live block here */
+#ifdef ME1_HEAP_BAD_TRACE
+            trace_bad_heap_call(name, p0, p1, h, a);
+#else
             static unsigned badr;
             if (badr++ < 24) printf("LIFT_HEAP_BAD_REALLOC p=0x%llx n=0x%llx top=0x%llx via=%s%s", (unsigned long long)p0,
                                     (unsigned long long)p1, (unsigned long long)h->top, name, "\n");
+#endif
         }
         return 1;
     }
@@ -98,7 +120,11 @@ int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
         uint64_t np = lift_heap_memalign(h, p2, p1);
         if (np) {
             memcpy(guest + np, guest + p0, old < p1 ? old : p1);
+            uint64_t bad0 = h->n_bad_free;
             lift_heap_free(h, p0);
+#ifdef ME1_HEAP_BAD_TRACE
+            if (h->n_bad_free != bad0) trace_bad_heap_call(name, p0, p1, h, a);
+#endif
         }
         *ret = np;
         return 1;
