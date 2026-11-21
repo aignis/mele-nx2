@@ -2677,17 +2677,28 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         }
         vkUnmapMemory(device, storage.memory);
         struct Vertex { float position[4]; float attribute[4]; };
-        const Vertex vertices[4] = {
+        // The two-draw chain (frame.me1cap) keeps the legacy colour-pattern attribute: its
+        // deterministic output is pinned by the b44e7e0b reference hash.  The single-draw
+        // Y/CbCr composition PS samples the plane at attribute.xy, so that quad carries real
+        // UVs (left->0, right->1, top->0, bottom->1) instead of the folded pattern.
+        const Vertex chain_vertices[4] = {
             {{-0.90f, -0.90f, 0.0f, 1.0f}, {1.0f, 0.0f, 0.0f, 1.0f}},
             {{ 0.90f, -0.90f, 0.0f, 1.0f}, {0.0f, 1.0f, 0.0f, 1.0f}},
             {{-0.90f,  0.90f, 0.0f, 1.0f}, {0.0f, 0.0f, 1.0f, 1.0f}},
             {{ 0.90f,  0.90f, 0.0f, 1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}},
         };
-        vertex = make_buffer(device, physical, sizeof(vertices), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT,
+        const Vertex plane_vertices[4] = {
+            {{-0.90f, -0.90f, 0.0f, 1.0f}, {0.0f, 1.0f, 0.0f, 1.0f}},
+            {{ 0.90f, -0.90f, 0.0f, 1.0f}, {1.0f, 1.0f, 0.0f, 1.0f}},
+            {{-0.90f,  0.90f, 0.0f, 1.0f}, {0.0f, 0.0f, 0.0f, 1.0f}},
+            {{ 0.90f,  0.90f, 0.0f, 1.0f}, {1.0f, 0.0f, 0.0f, 1.0f}},
+        };
+        const Vertex* vertices = multi_plane_ps ? plane_vertices : chain_vertices;
+        vertex = make_buffer(device, physical, sizeof(chain_vertices), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT,
                              VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
         void* mapped = nullptr;
-        vk_check(vkMapMemory(device, vertex.memory, 0, sizeof(vertices), 0, &mapped), "vkMapMemory(vertex)");
-        std::memcpy(mapped, vertices, sizeof(vertices));
+        vk_check(vkMapMemory(device, vertex.memory, 0, sizeof(chain_vertices), 0, &mapped), "vkMapMemory(vertex)");
+        std::memcpy(mapped, vertices, sizeof(chain_vertices));
         vkUnmapMemory(device, vertex.memory);
         readback = make_buffer(device, physical, static_cast<VkDeviceSize>(width) * height * 4,
                                VK_BUFFER_USAGE_TRANSFER_DST_BIT,
