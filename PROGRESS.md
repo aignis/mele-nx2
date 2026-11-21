@@ -1376,3 +1376,12 @@ Nota 21-nov (heap): `toc-yield` y `toc-yield-gfx` se reconstruyeron con `HEAP=1`
 
 ### Capturas del menú v2 (21-nov, E1)
 Ventana fija ampliada a `0x6a000000–0x86000000` (`lift_render_job.c`, paso intermedio; la captura selectiva por descriptores del DCB sigue pendiente). QEMU, `OODLE=1 HEAP=1`, cuota 4096, `PROBE_FILE_FLAG=2`, mismo script de pad. Los flips cambian respecto a la v1 (el tiempo no es determinista): 1686 pantalla inicial, 1792 tras OPTIONS, 2066 tras el primer CROSS, 2268 tras el segundo CROSS. Ficheros de ~1,56 GB en `V:\masseffect\me1-sw2\out\jobdump\run-20261121-menu2\flip_{1686,1792,2066,2268}.me1cap`. Cabecera verificada con `out/scan/hdr.py`: `0x7f408000` y `0x7c370000` caen dentro de `0x6a000000–0x86000000` en las cuatro. Falta reproducirlas en el replay (E2).
+
+### Replay de UI en PC: en pausa (21-nov, E2)
+Pruebas en `flip_2268` y `flip_1686` (`out/jobdump/run-20261121-menu2/e2-<n>/`), 200 draws, sin `--no-compute` (el compute ya estaba activo por defecto; solo se omitían 2 buffers `CS_BUFFER_SKIP type=4`). PNG: `.../e2-2268/out/flip2268-compute200.png` (franja cian con degradado sobre negro) y `.../e2-1686/out/flip1686-compute200.png` (franja cian sobre blanco con viñeta). Casi no cambia respecto a la corrida sin compute. Los draws sin PS (28-30) son solo profundidad/stencil: no escriben color, así que activarlos no cambia el PNG; se siguen omitiendo. No aparece UI reconocible.
+Falta (lista corta):
+- Una sola franja rotada cubre la imagen: probable VS/matriz o constantes de UI mal resueltas (buffers de constantes del VS), o draws posteriores sin textura/atlas resuelto.
+- Los 2 buffers `CS_BUFFER_SKIP type=4` de los dispatches finales (buf3).
+- Texturas macrotileadas (modos 13/14) y BC validadas solo con test sintético, sin datos reales.
+- Blend/depth/scissor por draw no emulados.
+Siguiente foco del equipo: lo que dé la consola con `padfix4`.
