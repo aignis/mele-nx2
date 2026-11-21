@@ -69,6 +69,7 @@ void shadps4_rt_decode(const uint32_t* raw, RtDraw* out) {
     // scissor = generic ∩ window ∩ viewport-scissor 0 (PA_SC_*); window offsets applied to the window scissor
     int32_t x0 = 0, y0 = 0, x1 = 32768, y1 = 32768;
     const auto clip = [&](int32_t ax, int32_t ay, int32_t bx, int32_t by) {
+        if (bx <= ax || by <= ay) return;   // zero-area scissor = register never written
         x0 = std::max(x0, ax); y0 = std::max(y0, ay); x1 = std::min(x1, bx); y1 = std::min(y1, by);
     };
     clip(r.generic_scissor.top_left_x, r.generic_scissor.top_left_y,

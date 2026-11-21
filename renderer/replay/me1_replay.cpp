@@ -13,6 +13,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <iostream>
 #include <limits>
@@ -1210,6 +1211,7 @@ struct DrawPipeline {
     uint32_t opcode = 0;
     uint64_t index_address = 0;
     uint32_t index_type = 0;
+    const DrawSnapshot* snap = nullptr;   // register state of the draw (render targets, viewport, blend, depth)
 };
 
 struct ReplayImageData {
@@ -2467,6 +2469,7 @@ struct VkContext {
     unsigned creations = 0;   // how many times a device was created for this context
     // GPU de-tiling (shadPS4 tiling.comp): needs scalar block layout + 8/16-bit storage; pipelines cached per variant.
     bool gpu_detile_ok = false, sbuf8 = false, sbuf16 = false;
+    bool dynamic_rendering = false;   // Vulkan 1.3 dynamicRendering enabled (render-target chain executor)
     VkDescriptorSetLayout detile_dsl = VK_NULL_HANDLE;
     VkPipelineLayout detile_layout = VK_NULL_HANDLE;
     std::map<std::string, VkPipeline> detile_pipelines;
@@ -2571,7 +2574,10 @@ void create_vk_context(VkContext& c) {
         VkPhysicalDeviceFeatures2 supported2{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
         supported2.pNext = &supported11;
         supported11.pNext = &supported12;
+        VkPhysicalDeviceVulkan13Features supported13{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES};
+        supported12.pNext = &supported13;
         vkGetPhysicalDeviceFeatures2(physical, &supported2);
+        supported12.pNext = nullptr;
 
         VkPhysicalDeviceFeatures enabled_features{};
         enabled_features.robustBufferAccess = supported2.features.robustBufferAccess;
@@ -2642,7 +2648,11 @@ void create_vk_context(VkContext& c) {
         device_info.pEnabledFeatures = &enabled_features;
         device_info.pNext = &enabled11;
         enabled11.pNext = &enabled12;
-        void** chain_tail = &enabled12.pNext;
+        VkPhysicalDeviceVulkan13Features enabled13{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES};
+        enabled13.dynamicRendering = supported13.dynamicRendering;
+        c.dynamic_rendering = supported13.dynamicRendering == VK_TRUE;
+        enabled12.pNext = &enabled13;
+        void** chain_tail = &enabled13.pNext;
         if (image_robust) { *chain_tail = &enabled_image_robust; chain_tail = &enabled_image_robust.pNext; }
         if (barycentric) { *chain_tail = &enabled_bary; chain_tail = &enabled_bary.pNext; }
         device_info.enabledExtensionCount = static_cast<uint32_t>(device_extensions.size());
@@ -2867,6 +2877,8 @@ void detile_image(VkContext* ctx, const gcn_image_desc& image, std::vector<uint8
     detile_bc13(image, bytes);
     detile_new_uncompressed(image, bytes);
 }
+
+#include "me1_rt_chain.inc"   // multi-pass render-target chain executor (--rt-chain)
 
 void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          const std::vector<ComputeShader>& compute,
@@ -4013,6 +4025,8 @@ void show_live_pm4_window(const char*) { throw std::runtime_error("live mode req
 struct ReplayOptions {
     bool no_compute = false;
     bool inventory_images = false;
+    bool rt_chain = false;           // run the render-target chain executor instead of render_vulkan_frame
+    std::string rt_dump_prefix;      // PPM per colour target: <prefix>rtN_<base>.ppm
     size_t max_dispatches = std::numeric_limits<size_t>::max();
     size_t max_draws = 2;
     bool show_window = false;
@@ -4230,8 +4244,8 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
              translated_ps.back().images[0].data_format == 3);
         const TranslatedShader* pipeline_vs = (i == 1 || single_draw_multiplane)
             ? &host_vs : &translated_vs.back();
-        pipelines.push_back({&cap, pipeline_vs, &translated_ps.back(), draw.vertex_count,
-                             draw.opcode, draw.index_address, draw.index_type});
+        pipelines.push_back({&cap, opt.rt_chain ? &translated_vs.back() : pipeline_vs, &translated_ps.back(),
+                             draw.vertex_count, draw.opcode, draw.index_address, draw.index_type, &draw});
     }
     if (pipelines.empty())
         throw std::runtime_error("all selected draws have no PS; depth/stencil effects not emulated");
@@ -4253,6 +4267,16 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     if (output_path.empty() && opt.emit_files)
         output_path = opt.no_compute ? "out/frame20-nocompute.ppm" : "out/frame20-compute.ppm";
     std::string frame_hash;
+    if (opt.rt_chain) {
+        VkContext own_ctx;
+        ChainStats chain_stats;
+        frame_hash = render_rt_chain(opt.vk ? *opt.vk : own_ctx, pipelines, replay_state.dispatches, cap,
+                                     opt.rt_dump_prefix, &chain_stats);
+        std::cout << "  frame_hash=" << frame_hash << "\n";
+        for (ComputeShader& cs : compute_shaders)
+            if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
+        return frame_hash;
+    }
     try {
         render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, opt.no_compute,
                             output_path, opt.show_window, nullptr, &frame_hash, opt.vk);
@@ -4445,6 +4469,8 @@ int main(int argc, char** argv) {
     bool from_memory = false;  // host test: feed the capture through the in-memory guest source
     bool job_test = false;     // host test: feed the capture through the render-job interface
     bool inventory_images = false;
+    bool rt_chain = false;
+    std::string rt_dump_prefix;
     std::string expect_hash;
     size_t max_dispatches = std::numeric_limits<size_t>::max();
     size_t max_draws = 2;
@@ -4572,6 +4598,10 @@ int main(int argc, char** argv) {
             return 0;
         } else if (arg == "--inventory-images") {
             inventory_images = true;
+        } else if (arg == "--rt-chain") {
+            rt_chain = true;
+        } else if (arg == "--rt-dump" && i + 1 < argc) {
+            rt_dump_prefix = argv[++i];
         } else if (arg == "--test-geometry-bindings") {
             const std::map<uint32_t, VkDescriptorType> vs{{0, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER},
                                                            {1, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER}};
@@ -4674,6 +4704,8 @@ int main(int argc, char** argv) {
         ReplayOptions opt;
         opt.no_compute = no_compute;
         opt.inventory_images = inventory_images;
+        opt.rt_chain = rt_chain;
+        opt.rt_dump_prefix = rt_dump_prefix;
         opt.max_dispatches = max_dispatches;
         opt.max_draws = max_draws;
         opt.show_window = !headless;
