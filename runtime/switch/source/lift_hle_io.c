@@ -2,6 +2,7 @@
  * See lift_hle_io.h for provenance (shadPS4 semantics) and the verification caveat. */
 #include "lift_hle_io.h"
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
@@ -128,6 +129,10 @@ static uint32_t scripted_buttons(void) {
         p = (*e == '+') ? e + 1 : e;
         if (e == p && *e) break;
     }
+    static uint32_t last; static unsigned reads;
+    reads++;
+    if (reads == 1) printf("PAD_SCRIPT first_read\n");
+    if (m != last) { printf("PAD_SCRIPT t=%.2f mask=0x%x reads=%u\n", t, m, reads); last = m; }
     return m;
 }
 
