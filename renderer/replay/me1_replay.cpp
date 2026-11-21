@@ -611,6 +611,8 @@ struct DrawSnapshot {
     std::array<uint32_t, kRegisterWords> regs{};
     uint32_t opcode = 0;
     uint32_t vertex_count = 4;
+    uint64_t index_address = 0;
+    uint32_t index_type = 0;
 };
 
 struct DispatchSnapshot {
@@ -626,6 +628,7 @@ struct ReplayState {
     std::vector<DrawSnapshot> draws;
     std::vector<DispatchSnapshot> dispatches;
     size_t max_draws = 2;
+    uint32_t index_type = 0;
 };
 
 const char* opcode_name(uint32_t op) {
@@ -743,14 +746,17 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
             break;
         default: ++s.unknown; break;
         }
+        if (op == 0x2a && !body.empty()) state.index_type = body[0] & 3;
         if ((op == 0x2d || op == 0x27) && state.draws.size() < state.max_draws) {
             DrawSnapshot snapshot;
             snapshot.regs = state.regs;
             snapshot.opcode = op;
+            snapshot.index_type = state.index_type;
             if (op == 0x2d && !body.empty()) {
                 snapshot.vertex_count = body[0];
             } else if (op == 0x27 && body.size() >= 4) {
                 snapshot.vertex_count = body[3];
+                snapshot.index_address = uint64_t(body[1]) | (uint64_t(body[2]) << 32);
             }
             if (snapshot.vertex_count == 0) snapshot.vertex_count = 4;
             state.draws.push_back(std::move(snapshot));
@@ -821,6 +827,7 @@ void print_summary(const Capture& cap, const Stats& s) {
 }
 
 struct TranslatedShader {
+    struct VertexInput { gcn_vertex_attrib attribute{}; gcn_buffer_desc buffer{}; bool fetched = false; };
     std::vector<uint32_t> spirv;
     uint64_t code_addr = 0;
     uint32_t user_data[16]{};
@@ -832,8 +839,10 @@ struct TranslatedShader {
     std::vector<uint8_t> image_fetched;
     std::vector<gcn_image_binding> image_bindings;
     std::vector<gcn_buffer_desc> buffers;
+    std::vector<gcn_buffer_binding> buffer_bindings;
     std::vector<gcn_sampler_desc> samplers;
     std::vector<gcn_sampler_binding> sampler_bindings;
+    std::vector<VertexInput> vertex_inputs;
 };
 
 bool capture_read_guest(void* context, uint64_t address, void* dst, uint64_t size) {
@@ -957,6 +966,23 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
     }
     gcn_shader_info shader_info{};
     gcn_shader_get_info(shader, &shader_info);
+    result.buffer_bindings.resize(shader_info.num_buffers);
+    for (uint32_t i = 0; i < shader_info.num_buffers; ++i)
+        gcn_shader_get_buffer(shader, i, &result.buffer_bindings[i]);
+    for (uint32_t i = 0; i < shader_info.num_vertex_attribs; ++i) {
+        TranslatedShader::VertexInput input;
+        uint32_t sharp[4]{};
+        if (!gcn_shader_get_vertex_attrib(shader, i, &input.attribute)) continue;
+        input.fetched = gcn_shader_fetch_vertex_attrib_sharp(shader, i, result.user_data,
+                        capture_read_guest, const_cast<Capture*>(&cap), sharp);
+        if (input.fetched) gcn_decode_buffer(sharp, &input.buffer);
+        std::cout << "  fetch location=" << input.attribute.location
+                  << " addr=0x" << std::hex << input.buffer.base_address << std::dec
+                  << " bytes=" << input.buffer.size_bytes << " stride=" << input.buffer.stride
+                  << " dfmt=" << unsigned(input.buffer.data_format)
+                  << " nfmt=" << unsigned(input.buffer.num_format) << "\n";
+        result.vertex_inputs.push_back(input);
+    }
     result.num_images = shader_info.num_images;
     result.image_bindings.resize(shader_info.num_images);
     for (uint32_t i = 0; i < shader_info.num_images; ++i)
@@ -1160,6 +1186,8 @@ struct DrawPipeline {
     const TranslatedShader* ps = nullptr;
     uint32_t vertex_count = 4;
     uint32_t opcode = 0;
+    uint64_t index_address = 0;
+    uint32_t index_type = 0;
 };
 
 struct ReplayImageData {
@@ -1338,6 +1366,24 @@ std::map<uint32_t, VkDescriptorType> shader_binding_types(const std::vector<uint
         if (k != type_kind.end()) out[b->second] = k->second;
     }
     return out;
+}
+
+std::map<uint32_t, uint32_t> conflicting_vertex_bindings(
+    const std::map<uint32_t, VkDescriptorType>& vertex_types,
+    const std::map<uint32_t, VkDescriptorType>& fragment_types) {
+    std::map<uint32_t, uint32_t> relocated;
+    uint32_t next_binding = 0;
+    for (const auto& [b, t] : vertex_types) next_binding = std::max(next_binding, b + 1);
+    for (const auto& [b, t] : fragment_types) next_binding = std::max(next_binding, b + 1);
+    bool conflict = false;
+    for (const auto& [b, t] : vertex_types) {
+        const auto other = fragment_types.find(b);
+        if (other != fragment_types.end() && other->second != t) conflict = true;
+    }
+    if (conflict)
+        for (const auto& [b, t] : vertex_types)
+            if (fragment_types.count(b)) relocated[b] = next_binding++;
+    return relocated;
 }
 
 ComputeShader translate_cs(const Capture& cap, const DispatchSnapshot& snapshot,
@@ -2550,6 +2596,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     std::vector<std::vector<uint32_t>> vs_spirv, ps_spirv;
     uint32_t gfx_push_size = 0;
     std::vector<std::vector<VkDescriptorSetLayoutBinding>> draw_bindings;
+    std::vector<std::map<uint32_t, uint32_t>> draw_vertex_remap(draws.size());
+    std::vector<std::map<uint32_t, VkDescriptorBufferInfo>> draw_vertex_buffers(draws.size());
     VkFramebuffer framebuffer = VK_NULL_HANDLE;
     std::vector<VkShaderModule> vs_modules;
     std::vector<VkShaderModule> ps_modules;
@@ -2560,6 +2608,11 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     VkBufferResource readback{};
     std::vector<VkImageResource> extra_sample_images;
     std::vector<VkBufferResource> extra_sample_uploads;
+    std::vector<VkBufferResource> geometry_uploads;
+    std::vector<std::vector<VkBuffer>> geometry_vertices(draws.size());
+    std::vector<VkBuffer> geometry_indices(draws.size(), VK_NULL_HANDLE);
+    std::vector<std::vector<VkVertexInputBindingDescription>> geometry_bindings(draws.size());
+    std::vector<std::vector<VkVertexInputAttributeDescription>> geometry_attributes(draws.size());
     std::vector<VkSampler> plane_samplers;
     std::map<uint32_t, VkDescriptorImageInfo> plane_image_infos;
     std::map<uint32_t, VkDescriptorImageInfo> plane_sampler_infos;
@@ -2578,6 +2631,49 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         queue = ctx.queue;
         queue_family = ctx.queue_family;
         command_pool = ctx.command_pool;
+        for (size_t di = 0; di < draws.size(); ++di) {
+            const auto& draw = draws[di];
+            if (draw.opcode != 0x27 || draw.vs->vertex_inputs.empty() ||
+                !draw.ps || draw.ps->images.size() < 3) continue;
+            for (const auto& input : draw.vs->vertex_inputs) {
+                const auto& a = input.attribute;
+                const auto& b = input.buffer;
+                VkFormat fmt = VK_FORMAT_UNDEFINED;
+                if (b.data_format == 13 && b.num_format == 7) fmt = VK_FORMAT_R32G32B32_SFLOAT;
+                if (b.data_format == 10 && b.num_format == 0) fmt = VK_FORMAT_R8G8B8A8_UNORM;
+                if (b.data_format == 5 && b.num_format == 7) fmt = VK_FORMAT_R16G16_SFLOAT;
+                if (fmt == VK_FORMAT_UNDEFINED || !input.fetched || a.step_rate != 0)
+                    throw std::runtime_error("unsupported fetch vertex format or step rate at location " +
+                                             std::to_string(a.location));
+                const size_t size = std::max<size_t>(b.size_bytes, 16);
+                if (size > 64u * 1024u * 1024u) throw std::runtime_error("vertex buffer too large");
+                std::vector<uint8_t> bytes;
+                if (!try_read_guest(*draw.capture, b.base_address, b.size_bytes, bytes)) {
+                    std::cout << "VERTEX_MISSING location=" << a.location << " base=0x" << std::hex
+                              << b.base_address << std::dec << " using zero buffer\n";
+                    bytes.assign(size, 0);
+                }
+                bytes.resize(size, 0);
+                geometry_uploads.push_back(make_uploaded_buffer(device, physical, bytes.data(), bytes.size(),
+                                                                 VK_BUFFER_USAGE_VERTEX_BUFFER_BIT));
+                const uint32_t binding = static_cast<uint32_t>(geometry_vertices[di].size());
+                geometry_vertices[di].push_back(geometry_uploads.back().buffer);
+                geometry_bindings[di].push_back({binding, b.stride, VK_VERTEX_INPUT_RATE_VERTEX});
+                geometry_attributes[di].push_back({a.location, binding, fmt, a.inst_offset});
+            }
+            if (draw.index_type > 1) throw std::runtime_error("unsupported index type");
+            const size_t bytes_count = static_cast<size_t>(draw.vertex_count) * (draw.index_type ? 4 : 2);
+            if (!bytes_count || bytes_count > 64u * 1024u * 1024u) throw std::runtime_error("invalid index size");
+            std::vector<uint8_t> indices;
+            if (!try_read_guest(*draw.capture, draw.index_address, bytes_count, indices)) {
+                std::cout << "INDEX_MISSING base=0x" << std::hex << draw.index_address << std::dec
+                          << " using zero buffer\n";
+                indices.assign(bytes_count, 0);
+            }
+            geometry_uploads.push_back(make_uploaded_buffer(device, physical, indices.data(), indices.size(),
+                                                             VK_BUFFER_USAGE_INDEX_BUFFER_BIT));
+            geometry_indices[di] = geometry_uploads.back().buffer;
+        }
 #if defined(__SWITCH__)
         vi_surface = ctx.vi_surface;
 #endif
@@ -2661,6 +2757,22 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         for (size_t i = 0; i < draws.size(); ++i) {
             vs_spirv.push_back(fit_push_block(draws[i].vs->spirv, gfx_push_size));
             ps_spirv.push_back(fit_push_block(draws[i].ps->spirv, gfx_push_size));
+            // Separately compiled stages each start at binding zero. Move colliding
+            // VS bindings to unused slots in the combined graphics layout.
+            auto vertex_types = shader_binding_types(vs_spirv.back());
+            const auto fragment_types = shader_binding_types(ps_spirv.back());
+            const auto relocated = conflicting_vertex_bindings(vertex_types, fragment_types);
+            draw_vertex_remap[i] = relocated;
+            auto& vertex_code = vs_spirv.back();
+            for (size_t pos = 5; pos < vertex_code.size();) {
+                const uint32_t instruction = vertex_code[pos], count = instruction >> 16;
+                if (!count || pos + count > vertex_code.size()) break;
+                if ((instruction & 0xffff) == 71 && count >= 4 && vertex_code[pos + 2] == 33) {
+                    const auto found = relocated.find(vertex_code[pos + 3]);
+                    if (found != relocated.end()) vertex_code[pos + 3] = found->second;
+                }
+                pos += count;
+            }
             std::map<uint32_t, VkShaderStageFlags> stage_of;
             std::map<uint32_t, VkDescriptorType> type_of;
             for (const auto& [bnd, t] : shader_binding_types(vs_spirv.back())) {
@@ -2947,6 +3059,31 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         VkDescriptorImageInfo sampler_image_info{sampler, VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED};
         VkDescriptorImageInfo rt0_info{VK_NULL_HANDLE, rt0.view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
         for (size_t i = 0; i < draws.size(); ++i) {
+            if (geometry_indices[i]) {
+                const TranslatedShader& vs = *draws[i].vs;
+                for (size_t j = 0; j < vs.buffer_bindings.size(); ++j) {
+                    const auto& binding = vs.buffer_bindings[j];
+                    std::vector<uint8_t> bytes;
+                    if (binding.type == GCN_BUFFER_FLATBUF) {
+                        const auto* p = reinterpret_cast<const uint8_t*>(vs.flatbuf.data());
+                        bytes.assign(p, p + vs.flatbuf.size() * sizeof(uint32_t));
+                    } else if (binding.type == GCN_BUFFER_GUEST && j < vs.buffers.size()) {
+                        const auto& b = vs.buffers[j];
+                        if (b.size_bytes && b.size_bytes <= 64u * 1024u * 1024u)
+                            (void)try_read_guest(*draws[i].capture, b.base_address, b.size_bytes, bytes);
+                    }
+                    if (bytes.empty()) {
+                        std::cout << "VS_BUFFER_MISSING binding=" << binding.spirv_binding << " using zeros\n";
+                        bytes.assign(4096, 0);
+                    }
+                    geometry_uploads.push_back(make_uploaded_buffer(device, physical, bytes.data(), bytes.size(),
+                                                                     VK_BUFFER_USAGE_STORAGE_BUFFER_BIT));
+                    const auto mapped = draw_vertex_remap[i].find(binding.spirv_binding);
+                    const uint32_t target = mapped == draw_vertex_remap[i].end()
+                                          ? binding.spirv_binding : mapped->second;
+                    draw_vertex_buffers[i][target] = {geometry_uploads.back().buffer, 0, bytes.size()};
+                }
+            }
             std::vector<VkWriteDescriptorSet> writes;
             bool rt0_bound = false;
             for (const auto& bd : draw_bindings[i]) {
@@ -2955,7 +3092,10 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                 w.dstBinding = bd.binding;
                 w.descriptorCount = 1;
                 w.descriptorType = bd.descriptorType;
-                if (bd.descriptorType == VK_DESCRIPTOR_TYPE_STORAGE_BUFFER) w.pBufferInfo = &storage_info;
+                if (bd.descriptorType == VK_DESCRIPTOR_TYPE_STORAGE_BUFFER) {
+                    auto vb = draw_vertex_buffers[i].find(bd.binding);
+                    w.pBufferInfo = vb == draw_vertex_buffers[i].end() ? &storage_info : &vb->second;
+                }
                 else if (bd.descriptorType == VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE) {
                     if (multi_plane_ps && i == 0) {
                         const auto plane = plane_image_infos.find(bd.binding);
@@ -3014,6 +3154,15 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         ps_modules.reserve(draws.size());
         for (size_t i = 0; i < draws.size(); ++i) {
             const auto& draw = draws[i];
+            VkPipelineVertexInputStateCreateInfo draw_vertex_input = vertex_input;
+            VkPipelineInputAssemblyStateCreateInfo draw_assembly = assembly;
+            if (!geometry_vertices[i].empty()) {
+                draw_vertex_input.vertexBindingDescriptionCount = static_cast<uint32_t>(geometry_bindings[i].size());
+                draw_vertex_input.pVertexBindingDescriptions = geometry_bindings[i].data();
+                draw_vertex_input.vertexAttributeDescriptionCount = static_cast<uint32_t>(geometry_attributes[i].size());
+                draw_vertex_input.pVertexAttributeDescriptions = geometry_attributes[i].data();
+                draw_assembly.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
+            }
             VkShaderModuleCreateInfo vs_info{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
             vs_info.codeSize = vs_spirv[i].size() * sizeof(uint32_t);
             vs_info.pCode = vs_spirv[i].data();
@@ -3038,8 +3187,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             VkGraphicsPipelineCreateInfo pipeline_info{VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO};
             pipeline_info.stageCount = 2;
             pipeline_info.pStages = stages;
-            pipeline_info.pVertexInputState = &vertex_input;
-            pipeline_info.pInputAssemblyState = &assembly;
+            pipeline_info.pVertexInputState = &draw_vertex_input;
+            pipeline_info.pInputAssemblyState = &draw_assembly;
             pipeline_info.pViewportState = &viewport_state;
             pipeline_info.pRasterizationState = &raster;
             pipeline_info.pMultisampleState = &multisample;
@@ -3171,6 +3320,15 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                                0, static_cast<uint32_t>(push.size()), push.data());
             vkCmdBindDescriptorSets(command, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline_layouts[i], 0, 1,
                                     &descriptor_sets[i], 0, nullptr);
+            if (geometry_indices[i]) {
+                std::vector<VkDeviceSize> offsets(geometry_vertices[i].size(), 0);
+                vkCmdBindVertexBuffers(command, 0, static_cast<uint32_t>(geometry_vertices[i].size()),
+                                       geometry_vertices[i].data(), offsets.data());
+                vkCmdBindIndexBuffer(command, geometry_indices[i], 0,
+                                     draws[i].index_type ? VK_INDEX_TYPE_UINT32 : VK_INDEX_TYPE_UINT16);
+                vkCmdDrawIndexed(command, draws[i].vertex_count, 1, 0, 0, 0);
+                return;
+            }
             vkCmdBindVertexBuffers(command, 0, 1, &vertex.buffer, &vertex_offset);
             // The offline fixture supplies a four-vertex quad. The captured
             // indexed draw has six indices, but the replay intentionally uses
@@ -3284,6 +3442,10 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
             if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
         }
+        for (const VkBufferResource& resource : geometry_uploads) {
+            if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
+            if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+        }
         for (const VkBufferResource& resource : extra_sample_uploads) {
             if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
             if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
@@ -3325,6 +3487,10 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         if (image.memory) vkFreeMemory(device, image.memory, nullptr);
     }
     for (const auto& resource : {storage, vertex, readback, sample_upload}) {
+        if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
+        if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+    }
+    for (const VkBufferResource& resource : geometry_uploads) {
         if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
         if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
     }
@@ -3585,7 +3751,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         const TranslatedShader* pipeline_vs = (i == 1 || single_draw_multiplane)
             ? &host_vs : &translated_vs.back();
         pipelines.push_back({&cap, pipeline_vs, &translated_ps.back(), draw.vertex_count,
-                             draw.opcode});
+                             draw.opcode, draw.index_address, draw.index_type});
     }
     if (pipelines.empty())
         throw std::runtime_error("all selected draws have no PS; depth/stencil effects not emulated");
@@ -3793,6 +3959,16 @@ int main(int argc, char** argv) {
         const std::string arg = argv[i];
         if (arg == "--headless") {
             headless = true;
+        } else if (arg == "--test-geometry-bindings") {
+            const std::map<uint32_t, VkDescriptorType> vs{{0, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER},
+                                                           {1, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER}};
+            const std::map<uint32_t, VkDescriptorType> ps{{0, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER},
+                                                           {1, VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE},
+                                                           {2, VK_DESCRIPTOR_TYPE_SAMPLER}};
+            const auto result = conflicting_vertex_bindings(vs, ps);
+            if (result.size() != 2 || result.at(0) != 3 || result.at(1) != 4) return 1;
+            std::cout << "geometry bindings PASS\n";
+            return 0;
         } else if (arg == "--test-bc-layout") {
             gcn_image_desc image{};
             image.width = 12; image.height = 7; image.pitch = 16; image.tiling_index = 8;
