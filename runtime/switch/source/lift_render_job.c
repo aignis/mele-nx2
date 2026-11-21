@@ -23,7 +23,19 @@ static uint64_t g_guest_size;
 typedef struct JobDumpRange { uint64_t addr, size; } JobDumpRange;
 extern uint64_t me1_heap_top(void) __attribute__((weak));
 
+/* ME1_JOBDUMP_FLIPS="2500,4000,4800" overrides the default selection (flips 1, 2, 3, 50, 300). */
 static int jobdump_selected(uint64_t flip) {
+    const char *list = getenv("ME1_JOBDUMP_FLIPS");
+    if (list && *list) {
+        for (const char *p = list; *p;) {
+            char *end;
+            unsigned long long v = strtoull(p, &end, 10);
+            if (end == p) break;
+            if (v == flip) return 1;
+            p = (*end == ',' || *end == '+' || *end == ':') ? end + 1 : end;   /* ',' splits qemu -E: use '+' there */
+        }
+        return 0;
+    }
     return flip == 1 || flip == 2 || flip == 3 || flip == 50 || flip == 300;
 }
 
