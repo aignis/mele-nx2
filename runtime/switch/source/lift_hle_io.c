@@ -2,6 +2,7 @@
  * See lift_hle_io.h for provenance (shadPS4 semantics) and the verification caveat. */
 #include "lift_hle_io.h"
 
+#include <stdlib.h>
 #include <string.h>
 #include <time.h>
 
@@ -110,11 +111,31 @@ void me1_pad_sample_from_hid(Me1PadSample *s, uint64_t h, int32_t lx, int32_t ly
     if (h & ME1_HID_ZR) s->r2 = 0xff;
 }
 
+/* Host-bench test hook: ME1_PAD_SCRIPT="startsec-endsec:0xmask+startsec-endsec:0xmask" ORs the mask into the
+ * buttons while the HLE clock (seconds since the first pad read) is inside the interval ('+' separates entries:
+ * qemu -E splits on commas). Absent on the console (getenv returns NULL there). */
+static uint32_t scripted_buttons(void) {
+    static int init; static uint64_t t0; static const char *spec;
+    if (!init) { init = 1; spec = getenv("ME1_PAD_SCRIPT"); t0 = now_us(); }
+    if (!spec || !*spec) return 0;
+    double t = (double)(now_us() - t0) / 1e6;
+    uint32_t m = 0;
+    for (const char *p = spec; *p;) {
+        char *e; double a = strtod(p, &e); if (e == p || *e != '-') break;
+        p = e + 1; double b = strtod(p, &e); if (e == p || *e != ':') break;
+        p = e + 1; unsigned long v = strtoul(p, &e, 0); if (e == p) break;
+        if (t >= a && t < b) m |= (uint32_t)v;
+        p = (*e == '+') ? e + 1 : e;
+        if (e == p && *e) break;
+    }
+    return m;
+}
+
 static int sample_pad(Me1PadSample *s) {
     if (g_sampler) return g_sampler(s);
     me1_pad_neutral(s);
     if (me1_pad_get_buttons) {
-        s->buttons = me1_pad_get_buttons();
+        s->buttons = me1_pad_get_buttons() | scripted_buttons();
         if (s->buttons & ME1_PAD_L2) s->l2 = 0xff;
         if (s->buttons & ME1_PAD_R2) s->r2 = 0xff;
     }

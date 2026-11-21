@@ -1347,3 +1347,6 @@ Nota 21-nov (heap): `toc-yield` y `toc-yield-gfx` se reconstruyeron con `HEAP=1`
 ### Captura con las texturas de UI (QEMU, 2026-11-21)
 - `lift_render_job.c` (`jobdump_write`) añade el rango `0x6c000000..0x70000000` (64 MB) a la cabecera `ME1FRAME` (la tabla de rangos mantiene el formato; ahora 6 rangos: `0..0x35185d10`, `0x40d51000`, `0x4b800500`, `0x4bcf4600`, `0x4f000000..0x5b000000`, `0x6c000000..0x70000000`).
 - `out/jobdump/run-20261121-tex/flip_2500.me1cap` (1.160.460.568 B, ~1,08 GiB; flip 2.500, mismo entorno que `run-20261121-padfix3`, 520 s). Verificado leyendo la cabecera: las bases `0x6ee3c000`, `0x6c86c400` y `0x6cc70400` caen dentro del rango `0x6c000000..0x70000000`, con datos no nulos.
+
+### Captura con buffers hasta 0x7a000000 (QEMU, 2026-11-21)
+- `jobdump_write` captura ahora `0x6c000000..0x7a000000` (224 MB) como un rango mas de la cabecera. `out/jobdump/run-20261121-tex2/flip_2500.me1cap` (1.328.131.304 B, ~1,24 GiB; 520 s, mismo entorno que `padfix3`): leyendo la cabecera, `0x772d9c00`, `0x773ba600`, `0x6ee3c000`, `0x6c86c400` y `0x6cc70400` caen dentro de rangos (6 rangos: `0..0x351759e0`, `0x40d51000`, `0x4b800500`, `0x4bcf4600`, `0x4f000000..0x5b000000`, `0x6c000000..0x7a000000`).
