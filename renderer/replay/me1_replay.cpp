@@ -2474,7 +2474,9 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             std::cout << "  resolved PS image[" << i << "]: binding=" << plane.binding
                       << " guest=0x" << std::hex << image.base_address << std::dec
                       << " bytes=" << plane.bytes.size() << " format="
-                      << static_cast<unsigned>(image.data_format) << " " << image.width
+                      << static_cast<unsigned>(image.data_format)
+                      << " num_format=" << static_cast<unsigned>(image.num_format)
+                      << " " << image.width
                       << "x" << image.height << " nonzero="
                       << std::count_if(plane.bytes.begin(), plane.bytes.end(),
                                        [](uint8_t byte) { return byte != 0; }) << "\n";
@@ -2780,7 +2782,12 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                             min_value = std::min(min_value, value);
                             max_value = std::max(max_value, value);
                             if (value) ++nonzero;
-                            bytes[dst + c] = static_cast<uint8_t>(std::min(value, 255u));
+                            uint8_t byte = static_cast<uint8_t>(std::min(value, 255u));
+                            // Bink chroma (RG8) is decoded as signed bytes (0 = neutral);
+                            // the T# is UNORM so the sampled value must be recentred.
+                            if (desc.data_format == 3 && desc.num_format == 0)
+                                byte = static_cast<uint8_t>(byte + 128u);
+                            bytes[dst + c] = byte;
                         }
                     }
                     std::cout << "  compute plane base=0x" << std::hex << desc.base_address
