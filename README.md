@@ -142,6 +142,8 @@ Generado por `python tools/progress/render.py` (datos de `tools/progress/collect
 | Etapas de shader | 42.9% | 3/7 | [docs/progress/stages.svg](docs/progress/stages.svg) |
 | PM4, texturas y vértices (replay) | 29.5% | 26/88 | [docs/progress/gfx.svg](docs/progress/gfx.svg) |
 
+Shaders del juego traducidos (compilar-solo, `docs/shader_audit.md`): 62283/62483 (99.68%). En la categoría GCN los elementos de shaders pesan raíz cuadrada del recuento.
+
 ![Imports del sistema](docs/progress/imports.svg)
 ![Instrucciones x86-64 liftadas](docs/progress/x86.svg)
 ![Opcodes GCN (shaders)](docs/progress/gcn.svg)

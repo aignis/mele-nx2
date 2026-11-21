@@ -112,11 +112,18 @@ def main():
                      f'[docs/progress/{cat}.svg](docs/progress/{cat}.svg) |')
         detail.append(f'![{title}](docs/progress/{cat}.svg)')
         print(f'{cat}: {100.0 * by_w["implemented"] / tot:.1f}% por peso, {by_n["implemented"]}/{len(items)} elementos')
+    extra = []
+    sj = ROOT / 'out' / 'progress' / 'gcn_shaders.json'
+    if sj.exists():
+        import json
+        sh = json.loads(sj.read_text(encoding='utf-8'))
+        extra = ['', f'Shaders del juego traducidos (compilar-solo, `docs/shader_audit.md`): {sh["ok"]}/{sh["total"]} ({sh["percent"]}%). '
+                     'En la categoría GCN los elementos de shaders pesan raíz cuadrada del recuento.']
     block = '\n'.join([BEGIN, '## Progreso', '',
                        'Generado por `python tools/progress/render.py` (datos de `tools/progress/collect_*.py`). '
                        'Peso: imports = raíz cuadrada de los sitios de llamada, x86 = apariciones del mnemónico, GCN = 1 por opcode. '
                        'Colores: verde implementado, azul sin verificar, amarillo parcial, naranja stub, gris ausente.', '',
-                       *lines, '', *detail, END])
+                       *lines, *extra, '', *detail, END])
     readme = ROOT / 'README.md'
     text = readme.read_text(encoding='utf-8') if readme.exists() else ''
     if BEGIN in text and END in text:
