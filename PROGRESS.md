@@ -1343,3 +1343,7 @@ Nota 21-nov (heap): `toc-yield` y `toc-yield-gfx` se reconstruyeron con `HEAP=1`
 ### Capturas `.me1cap` tras la pelicula (QEMU, 2026-11-21)
 - `out/jobdump/run-20261121-padfix3/` (`qemu.log` incluido; corrida de 950 s, 7.690 flips, `OODLE=1 HEAP=1`, cuota 4096, `PROBE_FILE_FLAG=2`, `WAIT_PROBE=1` para el spin-yield del banco): `flip_1700.me1cap`, `flip_2500.me1cap`, `flip_4000.me1cap`, `flip_4800.me1cap` (1.093.332.424 B cada una; 6 rangos: `0..heap_top` y la ventana GPU `0x4f000000..0x5b000000`, el mismo formato que `run-20261121-1022`). Numero de flip = `RENDER_FLIP id`.
 - Mecanismo: `ME1_JOBDUMP` (`JOBDUMP=1` al compilar) + `ME1_JOBDUMP_DIR`; la seleccion se pasa ahora con `ME1_JOBDUMP_FLIPS` (separador `+` o `:` dentro de `qemu -E`, porque la coma parte las variables; por defecto sigue 1/2/3/50/300). Script `out/scan/yield_dump.sh` (`JDIR=... JFLIPS=1700+2500+4000+4800 yield_dump.sh 4096 950 LOG`).
+
+### Captura con las texturas de UI (QEMU, 2026-11-21)
+- `lift_render_job.c` (`jobdump_write`) añade el rango `0x6c000000..0x70000000` (64 MB) a la cabecera `ME1FRAME` (la tabla de rangos mantiene el formato; ahora 6 rangos: `0..0x35185d10`, `0x40d51000`, `0x4b800500`, `0x4bcf4600`, `0x4f000000..0x5b000000`, `0x6c000000..0x70000000`).
+- `out/jobdump/run-20261121-tex/flip_2500.me1cap` (1.160.460.568 B, ~1,08 GiB; flip 2.500, mismo entorno que `run-20261121-padfix3`, 520 s). Verificado leyendo la cabecera: las bases `0x6ee3c000`, `0x6c86c400` y `0x6cc70400` caen dentro del rango `0x6c000000..0x70000000`, con datos no nulos.

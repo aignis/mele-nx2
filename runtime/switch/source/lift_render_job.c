@@ -119,6 +119,13 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
             ? g_guest_size - 0x4f000000ull : 0x0c000000ull;
         if (!jobdump_add_range(ranges, &nranges, 0x4f000000ull, bytes)) return;
     }
+    /* UI frames sample textures that live higher in the direct-memory arena (PS T# bases seen at 0x6c86c400,
+     * 0x6cc70400, 0x6ee3c000): capture 0x6c000000..0x70000000 as one more header range. */
+    if (0x6c000000ull < g_guest_size) {
+        const uint64_t bytes = g_guest_size - 0x6c000000ull < 0x04000000ull
+            ? g_guest_size - 0x6c000000ull : 0x04000000ull;
+        if (!jobdump_add_range(ranges, &nranges, 0x6c000000ull, bytes)) return;
+    }
     for (uint32_t i = 0; i < span_count; ++i)
         if (!jobdump_walk_pm4(ranges, &nranges, spans[i].addr, spans[i].dwords, 0)) return;
 
