@@ -1141,7 +1141,8 @@ VkBufferResource make_buffer(VkDevice device, VkPhysicalDevice physical, VkDevic
 }
 
 VkImageResource make_image(VkDevice device, VkPhysicalDevice physical, uint32_t width,
-                          uint32_t height, VkFormat format, VkImageUsageFlags usage) {
+                          uint32_t height, VkFormat format, VkImageUsageFlags usage,
+                          VkComponentMapping components = {}) {
     VkImageResource out;
     VkImageCreateInfo info{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
     info.imageType = VK_IMAGE_TYPE_2D;
@@ -1167,6 +1168,7 @@ VkImageResource make_image(VkDevice device, VkPhysicalDevice physical, uint32_t 
         view.image = out.image;
         view.viewType = VK_IMAGE_VIEW_TYPE_2D;
         view.format = info.format;
+        view.components = components;
         view.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
         view.subresourceRange.levelCount = 1;
         view.subresourceRange.layerCount = 1;
@@ -1201,6 +1203,9 @@ uint32_t gcn_image_bytes_per_texel(uint8_t data_format) {
     switch (data_format) {
     case 1: return 1; // Format8
     case 3: return 2; // Format8_8
+    case 2: return 2; // Format16
+    case 4: return 4; // Format32
+    case 12: return 8; // Format16_16_16_16
     case 6: case 10: return 4;
     default: return 0;
     }
@@ -1219,7 +1224,13 @@ VkFormat gcn_image_vk_format(const gcn_image_desc& image) {
     case 1: return image.num_format == 1 ? VK_FORMAT_R8_SNORM : VK_FORMAT_R8_UNORM;
     case 3: return image.num_format == 1 ? VK_FORMAT_R8G8_SNORM : VK_FORMAT_R8G8_UNORM;
     case 6: return VK_FORMAT_B10G11R11_UFLOAT_PACK32;
-    case 10: return VK_FORMAT_R8G8B8A8_UNORM;
+    case 2: return image.num_format == 7 ? VK_FORMAT_R16_SFLOAT :
+                   image.num_format == 0 ? VK_FORMAT_R16_UNORM : VK_FORMAT_UNDEFINED;
+    case 4: return image.num_format == 7 ? VK_FORMAT_R32_SFLOAT : VK_FORMAT_UNDEFINED;
+    case 10: return image.num_format == 9 ? VK_FORMAT_R8G8B8A8_SRGB :
+                    image.num_format == 0 ? VK_FORMAT_R8G8B8A8_UNORM : VK_FORMAT_UNDEFINED;
+    case 12: return image.num_format == 7 ? VK_FORMAT_R16G16B16A16_SFLOAT :
+                    image.num_format == 0 ? VK_FORMAT_R16G16B16A16_UNORM : VK_FORMAT_UNDEFINED;
     case 35: return image.num_format == 9 ? VK_FORMAT_BC1_RGBA_SRGB_BLOCK :
                     image.num_format == 0 ? VK_FORMAT_BC1_RGBA_UNORM_BLOCK : VK_FORMAT_UNDEFINED;
     case 37: return image.num_format == 9 ? VK_FORMAT_BC3_SRGB_BLOCK :
@@ -1232,6 +1243,22 @@ VkFormat gcn_image_vk_format(const gcn_image_desc& image) {
                     image.num_format == 0 ? VK_FORMAT_BC7_UNORM_BLOCK : VK_FORMAT_UNDEFINED;
     default: return VK_FORMAT_UNDEFINED;
     }
+}
+
+VkComponentMapping gcn_component_mapping(const gcn_image_desc& image) {
+    const auto decode = [](uint8_t x) {
+        switch (x) {
+        case 0: return VK_COMPONENT_SWIZZLE_ZERO;
+        case 1: return VK_COMPONENT_SWIZZLE_ONE;
+        case 4: return VK_COMPONENT_SWIZZLE_R;
+        case 5: return VK_COMPONENT_SWIZZLE_G;
+        case 6: return VK_COMPONENT_SWIZZLE_B;
+        case 7: return VK_COMPONENT_SWIZZLE_A;
+        default: throw std::runtime_error("invalid T# component selector");
+        }
+    };
+    return {decode(image.dst_sel[0]), decode(image.dst_sel[1]),
+            decode(image.dst_sel[2]), decode(image.dst_sel[3])};
 }
 
 uint64_t gcn_linear_image_size(const gcn_image_desc& image) {
@@ -1248,8 +1275,34 @@ uint64_t gcn_linear_image_size(const gcn_image_desc& image) {
                (image.tiling_index == 13 ? (block_rows + 7) & ~7ull : block_rows) *
                gcn_bc_block_bytes(image.data_format);
     }
+    if (image.data_format == 2 || image.data_format == 4 || image.data_format == 12 ||
+        (image.data_format == 10 && image.num_format == 9)) {
+        if (image.tiling_index != 8 && image.tiling_index != 31 && image.tiling_index != 13)
+            throw std::runtime_error("texture requires unsupported GCN tile mode " +
+                                     std::to_string(image.tiling_index));
+        if (image.tiling_index == 13 && image.pitch % 8)
+            throw std::runtime_error("microtile pitch is not aligned to eight texels");
+        return static_cast<uint64_t>(image.pitch) *
+               (image.tiling_index == 13 ? (image.height + 7ull) & ~7ull : image.height) *
+               gcn_image_bytes_per_texel(image.data_format);
+    }
     return static_cast<uint64_t>(image.pitch) * image.height *
            gcn_image_bytes_per_texel(image.data_format);
+}
+
+void detile_new_uncompressed(const gcn_image_desc& image, std::vector<uint8_t>& bytes) {
+    if (image.tiling_index != 13 || (image.data_format != 2 && image.data_format != 4 &&
+        image.data_format != 12 && !(image.data_format == 10 && image.num_format == 9))) return;
+    const size_t bpp = gcn_image_bytes_per_texel(image.data_format);
+    std::vector<uint8_t> linear(static_cast<size_t>(image.pitch) * image.height * bpp);
+    for (uint32_t y = 0; y < image.height; ++y) for (uint32_t x = 0; x < image.pitch; ++x) {
+        const uint32_t z = (x & 1) | ((y & 1) << 1) | ((x & 2) << 1) |
+                           ((y & 2) << 2) | ((x & 4) << 2) | ((y & 4) << 3);
+        const size_t src = ((static_cast<size_t>(y / 8) * (image.pitch / 8) + x / 8) * 64 + z) * bpp;
+        const size_t dst = (static_cast<size_t>(y) * image.pitch + x) * bpp;
+        std::memcpy(linear.data() + dst, bytes.data() + src, bpp);
+    }
+    bytes.swap(linear);
 }
 
 // Thin1DThin block addressing follows shadPS4 tiling.comp, GPL-2.0-or-later:
@@ -2499,12 +2552,16 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     uint32_t sample_width = 1;
     uint32_t sample_height = 1;
     uint32_t sample_row_pitch = 1;
+    VkComponentMapping sample_components{};
     const auto use_ps_image = [&](const DrawPipeline& draw, uint32_t image_index,
                                   const gcn_image_desc& image) {
         sample_width = image.width;
         sample_height = image.height;
         sample_row_pitch = image.pitch;
         sample_format = gcn_image_vk_format(image);
+        if (image.data_format == 2 || image.data_format == 4 || image.data_format == 12 ||
+            (image.data_format == 10 && image.num_format == 9))
+            sample_components = gcn_component_mapping(image);
         if (sample_format == VK_FORMAT_UNDEFINED) {
             throw std::runtime_error("PS image format is not supported by the replay: " +
                                      std::to_string(image.data_format));
@@ -2516,6 +2573,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             throw std::runtime_error("PS image size is invalid");
         texture_data = draw.capture->read(image.base_address, image_bytes);
         detile_bc13(image, texture_data);
+        detile_new_uncompressed(image, texture_data);
         if (!draw.ps->buffers.empty()) {
             const gcn_buffer_desc& buffer = draw.ps->buffers.front();
             if (buffer.valid && buffer.base_address && buffer.size_bytes)
@@ -2548,7 +2606,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             if (!draw.capture || !draw.ps || draw.ps->images.empty()) continue;
             const gcn_image_desc& image = draw.ps->images.front();
             if (!image.valid || image.base_address == 0 || image.width == 0 || image.height == 0 ||
-                (image.data_format != 1 && image.data_format != 3 && !gcn_is_bc(image.data_format))) continue;
+                (image.data_format != 1 && image.data_format != 2 && image.data_format != 3 &&
+                 image.data_format != 4 && image.data_format != 12 && !gcn_is_bc(image.data_format))) continue;
             use_ps_image(draw, 0, image);
             break;
         }
@@ -2556,7 +2615,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     const bool multi_plane_ps = draws.size() == 1 && draws[0].ps &&
         draws[0].ps->images.size() > 1 &&
         (draws[0].ps->images[0].data_format == 1 || draws[0].ps->images[0].data_format == 3 ||
-         gcn_is_bc(draws[0].ps->images[0].data_format));
+         draws[0].ps->images[0].data_format == 2 || draws[0].ps->images[0].data_format == 4 ||
+         draws[0].ps->images[0].data_format == 12 || gcn_is_bc(draws[0].ps->images[0].data_format));
     if (multi_plane_ps) {
         const DrawPipeline& draw = draws[0];
         for (uint32_t i = 1; i < draw.ps->images.size(); ++i) {
@@ -2576,6 +2636,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             plane.format = format;
             plane.bytes = draw.capture->read(image.base_address, byte_count);
             detile_bc13(image, plane.bytes);
+            detile_new_uncompressed(image, plane.bytes);
             std::cout << "  resolved PS image[" << i << "]: binding=" << plane.binding
                       << " guest=0x" << std::hex << image.base_address << std::dec
                       << " bytes=" << plane.bytes.size() << " format="
@@ -2698,13 +2759,16 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             rt0 = make_image(device, physical, width, height, VK_FORMAT_R8G8B8A8_UNORM,
                              VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT);
         sample = make_image(device, physical, sample_width, sample_height, sample_format,
-                            VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT);
+                            VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, sample_components);
         extra_sample_images.reserve(extra_image_data.size());
         extra_sample_uploads.reserve(extra_image_data.size());
         for (const ReplayImageData& plane : extra_image_data) {
             extra_sample_images.push_back(make_image(
                 device, physical, plane.desc.width, plane.desc.height, plane.format,
-                VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT));
+                VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT,
+                (plane.desc.data_format == 2 || plane.desc.data_format == 4 || plane.desc.data_format == 12 ||
+                 (plane.desc.data_format == 10 && plane.desc.num_format == 9))
+                    ? gcn_component_mapping(plane.desc) : VkComponentMapping{}));
         }
         VkAttachmentDescription attachment{};
         attachment.format = VK_FORMAT_R8G8B8A8_UNORM;
@@ -4002,6 +4066,30 @@ int main(int argc, char** argv) {
         const std::string arg = argv[i];
         if (arg == "--headless") {
             headless = true;
+        } else if (arg == "--test-image-formats") {
+            gcn_image_desc image{};
+            image.width = image.height = image.pitch = 8; image.tiling_index = 13;
+            image.dst_sel[0] = 6; image.dst_sel[1] = 5; image.dst_sel[2] = 4; image.dst_sel[3] = 1;
+            const auto swizzle = gcn_component_mapping(image);
+            if (swizzle.r != VK_COMPONENT_SWIZZLE_B || swizzle.g != VK_COMPONENT_SWIZZLE_G ||
+                swizzle.b != VK_COMPONENT_SWIZZLE_R || swizzle.a != VK_COMPONENT_SWIZZLE_ONE) return 1;
+            struct Test { uint8_t format, number; VkFormat expected; size_t bpp; };
+            for (const Test t : {Test{2,7,VK_FORMAT_R16_SFLOAT,2},
+                                 Test{4,7,VK_FORMAT_R32_SFLOAT,4},
+                                 Test{12,0,VK_FORMAT_R16G16B16A16_UNORM,8},
+                                 Test{12,7,VK_FORMAT_R16G16B16A16_SFLOAT,8},
+                                 Test{10,9,VK_FORMAT_R8G8B8A8_SRGB,4}}) {
+                image.data_format = t.format; image.num_format = t.number;
+                if (gcn_image_vk_format(image) != t.expected ||
+                    gcn_linear_image_size(image) != 64 * t.bpp) return 1;
+                std::vector<uint8_t> tiled(64 * t.bpp);
+                for (size_t i = 0; i < 64; ++i) tiled[i * t.bpp] = static_cast<uint8_t>(i);
+                detile_new_uncompressed(image, tiled);
+                if (tiled[8 * t.bpp] != 2 || tiled[2 * t.bpp] != 4 ||
+                    tiled[36 * t.bpp] != 48 || tiled[63 * t.bpp] != 63) return 1;
+            }
+            std::cout << "image formats PASS\n";
+            return 0;
         } else if (arg == "--inventory-images") {
             inventory_images = true;
         } else if (arg == "--test-geometry-bindings") {
