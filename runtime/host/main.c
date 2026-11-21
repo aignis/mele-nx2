@@ -162,6 +162,15 @@ int main(void) {
     printf("HOST_IMAGE_LOAD bytes=%ld\n", n);
     if (n < 0) return 3;
     lift_arena_init_state();
+    {
+        extern void lift_render_set_guest(const uint8_t *, uint64_t) __attribute__((weak));
+        extern void lift_render_enable_stats(int) __attribute__((weak));
+        const char *rs = getenv("ME1_RENDER_STATS");
+        if (lift_render_set_guest && lift_render_enable_stats && rs && *rs && *rs != '0') {
+            lift_render_set_guest(guest, LIFT_GUEST_SIZE);
+            lift_render_enable_stats(1);
+        }
+    }
     printf("HOST_PATCH_IMPORTS rc=%d\n", lift_patch_imports());
     extern int lift_stop_on_placeholder; extern unsigned lift_hle_limit;
     const char *e;

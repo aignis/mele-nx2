@@ -14,7 +14,9 @@
 #include "lift_guest_arena.h"
 
 #define THREAD_MAX 48
+#ifndef HOST_STACK_SIZE
 #define HOST_STACK_SIZE (256u * 1024u)
+#endif
 #define GUEST_STACK_SIZE 0x100000u
 #define GUEST_STACK_BASE 0x06000000u
 #define TLS_BLOCK 0x200u
@@ -57,6 +59,22 @@ static unsigned g_time_calls, g_time_same, g_time_yields;
 #define LIFT_YIELD_QUOTA 0u
 #endif
 unsigned lift_yield_quota = LIFT_YIELD_QUOTA;
+#ifdef LIFT_STACK_PROBE
+/* High-water mark of every worker fibre's host stack (painted 0xA5 at creation): bytes used, 0 = never touched. */
+void lift_stack_report(void) {
+    unsigned maxused = 0; int maxslot = -1;
+    for (int i = 0; i < THREAD_MAX; i++) {
+        if (g_threads[i].state == TH_FREE) continue;
+        const unsigned char *b = (const unsigned char *)g_threads[i].host_stack;
+        unsigned off = 0;
+        while (off < HOST_STACK_SIZE && b[off] == 0xA5) off++;
+        unsigned used = HOST_STACK_SIZE - off;
+        if (used > maxused) { maxused = used; maxslot = i; }
+        printf("LIFT_STACK slot=%d used=%u of=%u\n", i, used, (unsigned)HOST_STACK_SIZE);
+    }
+    printf("LIFT_STACK_MAX slot=%d used=%u of=%u\n", maxslot, maxused, (unsigned)HOST_STACK_SIZE);
+}
+#endif
 unsigned long long lift_quota_yields, lift_quota_skipped_hle;
 static unsigned g_quota_left = 0xffffffffu;
 static unsigned g_hle_depth[THREAD_MAX + 1];
@@ -71,6 +89,9 @@ void lift_quota_tick(void) {
     if (g_hle_depth[s]) { lift_quota_skipped_hle++; return; }
     if (!has_runnable_other(g_current_idx)) return;
     lift_quota_yields++;
+#ifdef LIFT_STACK_PROBE
+    if ((lift_quota_yields & 0x3fffu) == 0) lift_stack_report();
+#endif
     if (lift_quota_yields <= 16u || (lift_quota_yields & 0xffffu) == 0)
         printf("LIFT_QUOTA_YIELD n=%llu slot=%d\n", lift_quota_yields, g_current_idx);
     me1_yield();
@@ -168,6 +189,9 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
         *(uint64_t *)(void *)(guest + tls) = tls;             /* FS:[0] TCB self pointer */
         *(uint64_t *)(void *)(guest + tls + 0x70) = tls;
         memset(&t->ctx, 0, sizeof t->ctx);
+#ifdef LIFT_STACK_PROBE
+        memset(t->host_stack, 0xA5, sizeof t->host_stack);
+#endif
         t->guest_fn = fn; t->guest_arg = arg; t->guest_sp = gsp; t->tls_off = tls; t->result = 0; t->detached = 0;
         t->run_count = 0;
         t->ctx.gpr[11] = (uint64_t)(uintptr_t)thread_start;
