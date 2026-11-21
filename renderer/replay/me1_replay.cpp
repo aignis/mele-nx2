@@ -59,6 +59,7 @@ extern "C" {
 #endif
 #include <vulkan/vulkan.h>
 #include "shadps4_formats.h"   // shadPS4 liverpool_to_vk tables (GPL-2.0-or-later), see shadps4_formats.h
+#include "shadps4_rt.h"        // shadPS4 register layout decode + render-target registry
 #include "shadps4_tiling.h"    // shadPS4 tiling configuration + tiling.comp (GPL-2.0-or-later), see shadps4_tiling.h
 #include "tiling_spv.h"        // tiling.comp compiled by tools/gen_tiling_spv.py
 
@@ -617,11 +618,13 @@ struct DrawSnapshot {
     uint32_t vertex_count = 4;
     uint64_t index_address = 0;
     uint32_t index_type = 0;
+    uint32_t seq = 0;   // position among draws+dispatches in DCB order
 };
 
 struct DispatchSnapshot {
     std::array<uint32_t, kRegisterWords> regs{};
     uint32_t opcode = 0;
+    uint32_t seq = 0;   // position among draws+dispatches in DCB order
     uint32_t dims[3] = {1, 1, 1}; // grid size from the DISPATCH_DIRECT body
     uint64_t code_addr = 0;
     uint32_t user_data[16]{};
@@ -633,6 +636,7 @@ struct ReplayState {
     std::vector<DispatchSnapshot> dispatches;
     size_t max_draws = 2;
     uint32_t index_type = 0;
+    uint32_t next_seq = 0;
 };
 
 const char* opcode_name(uint32_t op) {
@@ -755,6 +759,7 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
             DrawSnapshot snapshot;
             snapshot.regs = state.regs;
             snapshot.opcode = op;
+            snapshot.seq = state.next_seq++;
             snapshot.index_type = state.index_type;
             if (op == 0x2d && !body.empty()) {
                 snapshot.vertex_count = body[0];
@@ -769,6 +774,7 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
             DispatchSnapshot snapshot;
             snapshot.regs = state.regs;
             snapshot.opcode = op;
+            snapshot.seq = state.next_seq++;
             if (body.size() >= 3) {
                 snapshot.dims[0] = body[0];
                 snapshot.dims[1] = body[1];
@@ -4116,8 +4122,28 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     if (opt.inventory_images) {
         std::map<std::pair<unsigned, unsigned>, size_t> counts;
         size_t empty = 0, failed = 0;
+        RtRegistry rt_registry;
+        size_t rt_fed = 0, rt_tex = 0;
         for (size_t i = 0; i < replay_state.draws.size(); ++i) {
             const auto& draw = replay_state.draws[i];
+            RtDraw rt;
+            shadps4_rt_decode(draw.regs.data(), &rt);
+            std::ostringstream rts;
+            rts << "RT_DRAW draw=" << i << " seq=" << draw.seq << " prim=" << rt.primitive_type
+                << " vp=" << (rt.has_viewport ? 1 : 0) << " scissor=" << rt.scissor_x0 << "," << rt.scissor_y0
+                << "-" << rt.scissor_x1 << "," << rt.scissor_y1 << " depth_test=" << rt.depth_test
+                << " zwrite=" << rt.depth_write << " zfunc=" << rt.depth_func << " ccmode=" << rt.color_control_mode;
+            for (const RtColor& c : rt.color) {
+                if (!c.valid) continue;
+                const uint32_t id = rt_registry.touch_color(c, static_cast<uint32_t>(i));
+                rts << " | CB" << c.slot << "->#" << id << " mask=" << c.write_mask << " blend="
+                    << rt.blend[c.slot].enable << " tile=" << c.tile_mode << " fc=" << c.fast_clear;
+            }
+            if (rt.depth.valid) {
+                const uint32_t id = rt_registry.touch_depth(rt, static_cast<uint32_t>(i));
+                rts << " | DB->#" << id << " fmt=" << rt.depth.z_format << " clear=" << rt.depth.clear_depth;
+            }
+            std::cout << rts.str() << "\n";
             uint64_t addr = 0;
             uint32_t ud[16]{};
             if (!gcn_stage_from_regs(draw.regs.data(), draw.regs.size(), GCN_HW_PS, &addr, ud) || !addr) {
@@ -4127,8 +4153,19 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
             try {
                 auto ps = translate_stage(cap, draw, GCN_HW_PS, GCN_SW_FRAGMENT,
                                           "INVENTORY_PS[" + std::to_string(i) + "]", "", nullptr, false);
-                for (const auto& image : ps.images)
-                    if (image.valid) ++counts[{image.data_format, image.num_format}];
+                for (const auto& image : ps.images) {
+                    if (!image.valid) continue;
+                    ++counts[{image.data_format, image.num_format}];
+                    ++rt_tex;
+                    const int hit = rt_registry.find_color(image.base_address, static_cast<uint32_t>(i));
+                    std::cout << "RT_TEX draw=" << i << " base=0x" << std::hex << image.base_address << std::dec
+                              << " " << image.width << "x" << image.height << " dfmt="
+                              << static_cast<unsigned>(image.data_format) << " nfmt="
+                              << static_cast<unsigned>(image.num_format) << " tile="
+                              << static_cast<unsigned>(image.tiling_index);
+                    if (hit >= 0) { ++rt_fed; std::cout << " <- " << rt_registry.describe(hit); }
+                    std::cout << "\n";
+                }
             } catch (const std::exception& e) {
                 ++failed;
                 std::cout << "INVENTORY_FAIL draw=" << i << " " << e.what() << "\n";
@@ -4136,6 +4173,9 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         }
         std::cout << "INVENTORY_SUMMARY draws=" << replay_state.draws.size()
                   << " no_ps=" << empty << " failed=" << failed << "\n";
+        std::cout << "RT_SUMMARY targets=" << rt_registry.entries().size() << " textures=" << rt_tex
+                  << " fed_by_earlier_pass=" << rt_fed << "\n";
+        for (const RtEntry& e : rt_registry.entries()) std::cout << "RT_ENTRY " << rt_registry.describe(e.id) << "\n";
         for (const auto& [format, count] : counts)
             std::cout << "INVENTORY_FORMAT data=" << format.first << " num=" << format.second
                       << " bindings=" << count << "\n";

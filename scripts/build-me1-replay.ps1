@@ -44,6 +44,7 @@ foreach ($unit in @(@('renderer/replay/shadps4_formats.cpp', 'shadps4_formats.ob
                     @('renderer/replay/shadps4/video_core/renderer_vulkan/liverpool_to_vk.cpp', 'liverpool_to_vk.obj'),
                     @('renderer/replay/shadps4/common/number_utils.cpp', 'number_utils.obj'),
                     @('renderer/replay/shadps4_tiling.cpp', 'shadps4_tiling.obj'),
+                    @('renderer/replay/shadps4_rt.cpp', 'shadps4_rt.obj'),
                     @('renderer/replay/shadps4/video_core/amdgpu/tiling.cpp', 'amdgpu_tiling.obj'))) {
     $obj = Join-Path $objDir $unit[1]
     & $Clang -std=c++23 -c -O2 -fms-runtime-lib=dll -D_CRT_SECURE_NO_WARNINGS -DFMT_USE_NONTYPE_TEMPLATE_ARGS=0 -w `
