@@ -625,6 +625,7 @@ struct ReplayState {
     std::array<uint32_t, kRegisterWords> regs{};
     std::vector<DrawSnapshot> draws;
     std::vector<DispatchSnapshot> dispatches;
+    size_t max_draws = 2;
 };
 
 const char* opcode_name(uint32_t op) {
@@ -742,7 +743,7 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
             break;
         default: ++s.unknown; break;
         }
-        if ((op == 0x2d || op == 0x27) && state.draws.size() < 2) {
+        if ((op == 0x2d || op == 0x27) && state.draws.size() < state.max_draws) {
             DrawSnapshot snapshot;
             snapshot.regs = state.regs;
             snapshot.opcode = op;
@@ -937,7 +938,9 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
     desc.flags = GCN_COMPILE_ALLOW_NO_FOOTER;
     std::memcpy(desc.user_data, result.user_data, sizeof(result.user_data));
     if (gcn_compile(&desc, &shader, error, sizeof(error)) != GCN_OK) {
-        throw std::runtime_error(label + ": GCN compilation failed: " + std::string(error));
+        std::ostringstream msg;
+        msg << label << ": GCN compilation failed at 0x" << std::hex << result.code_addr << ": " << error;
+        throw std::runtime_error(msg.str());
     }
     size_t words = 0;
     const uint32_t* module = gcn_shader_spirv(shader, &words);
@@ -3385,6 +3388,7 @@ void show_live_pm4_window(const char*) { throw std::runtime_error("live mode req
 struct ReplayOptions {
     bool no_compute = false;
     size_t max_dispatches = std::numeric_limits<size_t>::max();
+    size_t max_draws = 2;
     bool show_window = false;
     bool embedded_host_vs = false;   // job path: no file for the host VS
     bool emit_files = true;          // false: no SPIR-V dumps, no PPM (job path)
@@ -3470,6 +3474,7 @@ void print_unresolved_ps_diagnostics(const Capture& cap,
 std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     Stats total;
     ReplayState replay_state;
+    replay_state.max_draws = opt.max_draws;
     // The capture starts after the normal Liverpool context setup. In
     // hardware CB_COLOR_CONTROL retains its Normal default even though
     // this DCB does not rewrite it; zero-initializing it would make the
@@ -3499,6 +3504,13 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         : load_spirv_module("out/me1-replay/me1_quad.vert.spv", "host VS fallback");
     std::vector<DrawPipeline> pipelines;
     pipelines.reserve(replay_state.draws.size());
+    for (size_t i = 0; i < replay_state.draws.size(); ++i) {
+        uint64_t addr = 0;
+        uint32_t ud[16]{};
+        gcn_stage_from_regs(replay_state.draws[i].regs.data(), replay_state.draws[i].regs.size(),
+                            GCN_HW_PS, &addr, ud);
+        std::cout << "DRAW_PS draw=" << i << " addr=0x" << std::hex << addr << std::dec << "\n";
+    }
     for (size_t i = 0; i < replay_state.draws.size(); ++i) {
         const DrawSnapshot& draw = replay_state.draws[i];
         std::cout << "translated draw[" << i << "] opcode=0x" << std::hex << draw.opcode
@@ -3722,6 +3734,7 @@ int main(int argc, char** argv) {
     bool job_test = false;     // host test: feed the capture through the render-job interface
     std::string expect_hash;
     size_t max_dispatches = std::numeric_limits<size_t>::max();
+    size_t max_draws = 2;
     const char* capture_path = nullptr;
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
@@ -3739,6 +3752,8 @@ int main(int argc, char** argv) {
             expect_hash = argv[++i];
         } else if (arg == "--max-dispatch" && i + 1 < argc) {
             max_dispatches = static_cast<size_t>(std::stoull(argv[++i]));
+        } else if (arg == "--max-draws" && i + 1 < argc) {
+            max_draws = static_cast<size_t>(std::stoull(argv[++i]));
         } else if (capture_path == nullptr) {
             capture_path = argv[i];
         } else {
@@ -3783,6 +3798,7 @@ int main(int argc, char** argv) {
         ReplayOptions opt;
         opt.no_compute = no_compute;
         opt.max_dispatches = max_dispatches;
+        opt.max_draws = max_draws;
         opt.show_window = !headless;
         (void)replay_capture(cap, opt);
     } catch (const std::exception& e) {
