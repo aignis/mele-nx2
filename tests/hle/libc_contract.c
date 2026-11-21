@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 uint8_t guest[96u * 1024u * 1024u];
+void me1_memcpy_note(uint64_t n) { (void)n; }   /* pd3_entry.c hook, referenced by libc_shims.c */
 extern uint64_t hle_dispatch(const char *, const uint64_t *);
 static uint64_t call(const char *name, uint64_t di, uint64_t si, uint64_t dx) {
     uint64_t a[8] = {0}; a[5]=di; a[4]=si; a[3]=dx;
@@ -36,7 +37,16 @@ int main(int argc,char **argv) {
         ok=p && p<=sizeof guest-24 && !memcmp(guest+p,zeros,24);
     } else if(!strcmp(argv[1],"malloc-overflow")) ok=call("malloc",UINT64_MAX,0,0)==0;
     else if(!strcmp(argv[1],"calloc-overflow")) ok=call("calloc",UINT64_C(1)<<63,2,0)==0;
-    else return 2;
+    else if(!strcmp(argv[1],"audit-errno")) {
+        uint64_t e=call("__error",0,0,0);
+        ok=e && e+4<=sizeof guest && call("__error",0,0,0)==e;
+    } else if(!strcmp(argv[1],"audit-stdio")) {
+        ok=call("fopen",0x200,0x200,0)==0 && call("fwrite",0x200,1,7)==7 && call("fread",0x200,1,7)==0 &&
+           call("fseek",0,0,0)==UINT64_MAX && call("feof",0,0,0)==1;
+    } else if(!strcmp(argv[1],"audit-unimpl-enosys")) {
+        ok=call("sceHttpInit",0,0,0)==0x8002004Eull && call("sceKernelIsProspero",0,0,0)==0 &&
+           call("scePthreadAttrInit",0,0,0)==0 && call("totally_unknown_symbol",5,0,0)==0;
+    } else return 2;
     printf("%s: %s\n",argv[1],ok?"PASS":"FAIL");
     return ok?0:1;
 }

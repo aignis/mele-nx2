@@ -104,6 +104,44 @@ static int str_pref(const char *a, const char *b) {
 
 unsigned hle_guard_hits;
 
+/* P-AUDIT: imports no handler claimed. Logs "UNIMPL_IMPORT <name> ret=0x.." once per name (names come from
+ * the per-site cache, so the pointer is stable; a string compare covers duplicate sites).
+ * me1_unimpl_count / me1_unimpl_last let the host harness (tools/audit_imports.py) see the fall-through. */
+unsigned me1_unimpl_count;
+const char *me1_unimpl_last;
+static uint64_t unimpl_import(const char *name) {
+    static const char *seen[1024];
+    static unsigned nseen;
+    uint64_t ret = 0;
+    if (str_pref(name, "scePthread") || str_pref(name, "pthread_")) ret = 0;       /* attr/sched/affinity: no-op success */
+    else if (str_pref(name, "sceGnm") || str_pref(name, "sceVideoOut")) ret = 0;   /* gnm_driver "observed, not handled": 0 as before */
+    else if (str_pref(name, "sce")) {
+        /* closing/destroying something that could never be opened is a harmless no-op; anything else is ENOSYS */
+        static const char *const cleanup[] = {"Terminate", "Destroy", "Close", "Delete", "Unreserve", "Unset", "Unload", "Free"};
+        ret = 0x8002004Eull;                                                        /* SCE_KERNEL_ERROR_ENOSYS (0x80020000 | 78) */
+        for (unsigned c = 0; c < sizeof cleanup / sizeof cleanup[0]; c++)
+            for (const char *n = name; *n; n++)
+                if (str_pref(n, cleanup[c])) ret = 0;
+    }
+    me1_unimpl_count++;
+    me1_unimpl_last = name;
+    unsigned i = 0;
+    for (; i < nseen; i++) if (seen[i] == name) return ret;
+    for (i = 0; i < nseen; i++) if (str_eq(seen[i], name)) return ret;
+    if (nseen < 1024) seen[nseen++] = name;
+    char buf[160];
+    unsigned k = 0;
+    const char *pre = "UNIMPL_IMPORT ";
+    while (*pre) buf[k++] = *pre++;
+    for (const char *n = name; *n && k < sizeof buf - 8; n++) buf[k++] = *n;
+    const char *post = " ret=";
+    while (*post) buf[k++] = *post++;
+    buf[k] = 0;
+    me1_log(buf, ret);
+    return ret;
+}
+
+
 /* Every guest access goes through this check: the guest can (and does) hand us pointers
  * that are not guest offsets, e.g. when a data import has no valid storage yet. */
 static int gok(uint64_t off, uint64_t len) {
@@ -287,6 +325,7 @@ static int sd_dialog_mode = 1;   /* ORBIS_SAVE_DATA_DIALOG_MODE_LIST */
  * blocking sockets) and NP account calls return SIGNED_OUT. The errno cell lives in the
  * runtime scratch area and backs sceNetErrnoLoc(). */
 #define SCE_NET_ERRNO_OFF       (LIBC_TABLES_OFF + 0x3100)
+#define LIBC_ERRNO_OFF          (LIBC_TABLES_OFF + 0x3140)   /* int errno cell returned by __error() (P-AUDIT) */
 #define SCE_NET_EINVAL          22
 #define SCE_NET_EFAULT          14
 #define SCE_NET_ENOSPC          28
@@ -3009,7 +3048,54 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
         }
         return 0;
     }
-    if (str_pref(name, "scePthread") || str_pref(name, "pthread_")) return 0;
+    /* --- P-AUDIT (tools/audit_imports.py): libc/pthread/kernel imports that used to fall through --------
+     * errno: FreeBSD's __error() returns an int*; the NULL it returned was dereferenced by the caller. */
+    if (str_eq(name, "__error")) return LIBC_ERRNO_OFF;
+    /* C stdio: no filesystem behind it (the game reads through FIOS / sceKernel*). Every open fails with ENOENT, so
+     * no FILE* is ever handed out; only the pre-opened streams exist, and writes to them are discarded. */
+    if (str_eq(name, "fopen") || str_eq(name, "freopen") || str_eq(name, "tmpfile")) {
+        if (gok(LIBC_ERRNO_OFF, 4)) *(uint32_t *)(void *)(guest + LIBC_ERRNO_OFF) = 2;   /* ENOENT */
+        return 0;
+    }
+    if (str_eq(name, "fwrite")) return rdx;                       /* (ptr, size, nmemb, stream): all items "written" */
+    if (str_eq(name, "fread")) return 0;                          /* 0 items: EOF */
+    if (str_eq(name, "fclose") || str_eq(name, "fflush") || str_eq(name, "rewind") || str_eq(name, "fwide") ||
+        str_eq(name, "ferror") || str_eq(name, "clearerr") || str_eq(name, "setvbuf") || str_eq(name, "setbuf"))
+        return 0;
+    if (str_eq(name, "fseek") || str_eq(name, "fseeko") || str_eq(name, "ftell") || str_eq(name, "ftello") ||
+        str_eq(name, "fgetc") || str_eq(name, "getc") || str_eq(name, "ungetc") || str_eq(name, "fgets"))
+        return str_eq(name, "fgets") ? 0 : (uint64_t)-1;          /* -1 / EOF / NULL */
+    if (str_eq(name, "feof")) return 1;
+    if (str_eq(name, "fputc") || str_eq(name, "putc")) return rdi & 0xff;
+    if (str_eq(name, "atexit")) return 0;                         /* handlers never run: the process is killed, not exited */
+    /* pthread/kernel: the cooperative scheduler has no priorities, affinity or cancellation, so these succeed as
+     * no-ops (attribute objects are never read back by the runtime). */
+    if (str_pref(name, "scePthreadAttr") || str_pref(name, "pthread_attr_") ||
+        str_pref(name, "scePthreadMutexattr") || str_pref(name, "pthread_mutexattr_") ||
+        str_pref(name, "scePthreadCondattr") || str_pref(name, "pthread_condattr_") ||
+        str_eq(name, "scePthreadSetaffinity") || str_eq(name, "scePthreadGetaffinity") ||
+        str_eq(name, "scePthreadSetprio") || str_eq(name, "scePthreadGetprio") ||
+        str_eq(name, "scePthreadSetschedparam") || str_eq(name, "scePthreadGetschedparam") ||
+        str_eq(name, "pthread_setschedparam") || str_eq(name, "pthread_getschedparam") ||
+        str_eq(name, "scePthreadRename") || str_eq(name, "scePthreadSetcancelstate") ||
+        str_eq(name, "scePthreadCancel") || str_eq(name, "scePthreadKeyDelete"))
+        return 0;
+    if (str_eq(name, "scePthreadEqual") || str_eq(name, "pthread_equal")) return rdi == rsi;
+    if (str_eq(name, "sceRandomGetRandomNumber")) {                /* (void *buf, size_t size): xorshift64 bytes, 0 = ok */
+        if (!rsi || rsi > (1u << 20) || !gok(rdi, rsi)) return 0x80020016ull;   /* EINVAL */
+        static uint64_t rs = 0x9e3779b97f4a7c15ull;
+        for (uint64_t i = 0; i < rsi; i++) {
+            rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17;
+            guest[rdi + i] = (uint8_t)(rs >> 24);
+        }
+        return 0;
+    }
+    if (str_eq(name, "sceKernelCancelSema")) return 0;            /* waiters are never parked on a kernel object here */
+    if (str_eq(name, "sceKernelIsProspero")) return 0;           /* bool, not an error code: this is a base PS4 */
+    if (str_eq(name, "sceKernelDeleteSema")) return 0;            /* the semaphore table slot is leaked, never reused */
 
-    return 0;
+    /* No handler matched: the import has no implementation. Say so once and return something defined
+     * (success for pthread attr/sched no-ops, ENOSYS for other sce* imports, 0/NULL for libc symbols)
+     * instead of leaving RAX to whatever the caller had in it. */
+    return unimpl_import(name);
 }
