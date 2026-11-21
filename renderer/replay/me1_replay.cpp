@@ -10,6 +10,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <iomanip>
@@ -58,6 +59,8 @@ extern "C" {
 #endif
 #include <vulkan/vulkan.h>
 #include "shadps4_formats.h"   // shadPS4 liverpool_to_vk tables (GPL-2.0-or-later), see shadps4_formats.h
+#include "shadps4_tiling.h"    // shadPS4 tiling configuration + tiling.comp (GPL-2.0-or-later), see shadps4_tiling.h
+#include "tiling_spv.h"        // tiling.comp compiled by tools/gen_tiling_spv.py
 
 namespace {
 
@@ -2456,6 +2459,11 @@ struct VkContext {
 #endif
     bool ready = false;
     unsigned creations = 0;   // how many times a device was created for this context
+    // GPU de-tiling (shadPS4 tiling.comp): needs scalar block layout + 8/16-bit storage; pipelines cached per variant.
+    bool gpu_detile_ok = false, sbuf8 = false, sbuf16 = false;
+    VkDescriptorSetLayout detile_dsl = VK_NULL_HANDLE;
+    VkPipelineLayout detile_layout = VK_NULL_HANDLE;
+    std::map<std::string, VkPipeline> detile_pipelines;
     VkContext() = default;
     VkContext(const VkContext&) = delete;
     VkContext& operator=(const VkContext&) = delete;
@@ -2463,6 +2471,11 @@ struct VkContext {
     void destroy() {
         if (device) vkDeviceWaitIdle(device);
         if (pipeline_cache) vkDestroyPipelineCache(device, pipeline_cache, nullptr);
+        for (auto& kv : detile_pipelines) vkDestroyPipeline(device, kv.second, nullptr);
+        detile_pipelines.clear();
+        if (detile_layout) vkDestroyPipelineLayout(device, detile_layout, nullptr);
+        if (detile_dsl) vkDestroyDescriptorSetLayout(device, detile_dsl, nullptr);
+        detile_layout = VK_NULL_HANDLE; detile_dsl = VK_NULL_HANDLE; gpu_detile_ok = false;
         if (command_pool) vkDestroyCommandPool(device, command_pool, nullptr);
         if (device) vkDestroyDevice(device, nullptr);
 #if defined(__SWITCH__)
@@ -2576,6 +2589,10 @@ void create_vk_context(VkContext& c) {
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES};
         enabled12.shaderInt8 = supported12.shaderInt8;
         enabled12.storageBuffer8BitAccess = supported12.storageBuffer8BitAccess;
+        enabled12.scalarBlockLayout = supported12.scalarBlockLayout;   // shadPS4 tiling.comp (GL_EXT_scalar_block_layout)
+        c.gpu_detile_ok = supported12.scalarBlockLayout == VK_TRUE;
+        c.sbuf8 = supported12.storageBuffer8BitAccess == VK_TRUE;
+        c.sbuf16 = supported11.storageBuffer16BitAccess == VK_TRUE;
 
         bool image_robust = false;
         std::vector<const char*> device_extensions;
@@ -2657,6 +2674,194 @@ void create_vk_context(VkContext& c) {
     std::cout << "VK_DEVICE_CREATED #" << c.creations << std::endl;
 }
 
+// ---- GPU (de)tiling: shadPS4 tiling.comp dispatched on the replay device --------------------------------------
+// The shader (renderer/replay/shadps4/video_core/host_shaders/tiling.comp, GPL-2.0-or-later, shadPS4 Emulator
+// Project) is specialised exactly like shadPS4's TileManager::GetTilingPipeline (see shadps4_tiling.cpp). It runs in
+// both directions (IS_TILER), which the synthetic tests use for round trips. Anything the GPU path does not cover
+// returns false and the caller keeps the CPU routines (detile_bc13 / detile_new_uncompressed).
+struct DetileGeometry {
+    bool needed = false;       // false: this image is read as-is (linear aligned / unsupported -> CPU decides)
+    uint32_t tile_mode = 0, bpp = 0, pitch = 0, padded_h = 0;   // bpp in bytes; pitch/rows in texels or BC blocks
+    size_t in_bytes = 0;       // tiled size == linear padded size
+    size_t out_bytes = 0;      // linear size handed to the rest of the replay (padding rows dropped)
+};
+DetileGeometry detile_geometry(const gcn_image_desc& image) {
+    DetileGeometry g;
+    const bool macro = image.tiling_index == 0 || image.tiling_index == 14;
+    const bool new_format = image.data_format == 2 || image.data_format == 4 ||
+                            image.data_format == 12 || (image.data_format == 10 && image.num_format == 9);
+    const bool macro_format = image.data_format == 1 || image.data_format == 6 || image.data_format == 10;
+    g.tile_mode = image.tiling_index;
+    if (gcn_is_bc(image.data_format)) {
+        if (image.tiling_index != 13) return g;
+        g.needed = true;
+        g.bpp = gcn_bc_block_bytes(image.data_format);
+        g.pitch = image.pitch / 4;
+        const uint32_t rows = (image.height + 3) / 4;
+        g.padded_h = (rows + 7) & ~7u;
+        g.out_bytes = static_cast<size_t>(g.pitch) * rows * g.bpp;
+    } else if ((new_format && (image.tiling_index == 13 || macro)) || (macro && macro_format)) {
+        g.needed = true;
+        g.bpp = gcn_image_bytes_per_texel(image.data_format);
+        g.pitch = image.pitch;
+        g.padded_h = macro ? gcn_macro_layout(image).height : (image.height + 7) & ~7u;
+        g.out_bytes = static_cast<size_t>(image.pitch) * image.height * g.bpp;
+    } else {
+        return g;
+    }
+    g.in_bytes = static_cast<size_t>(g.pitch) * g.padded_h * g.bpp;
+    return g;
+}
+
+VkPipeline detile_pipeline(VkContext& c, uint32_t tile_mode, uint32_t bits, bool tiler,
+                           const Shadps4TilingParams& tp) {
+    const std::string key = std::to_string(tile_mode) + "/" + std::to_string(bits) + (tiler ? "t" : "d");
+    if (const auto it = c.detile_pipelines.find(key); it != c.detile_pipelines.end()) return it->second;
+    const TilingSpv* variant = nullptr;
+    for (const TilingSpv& v : kTilingSpvTable)
+        if (v.bits == bits && v.macro == tp.macro) variant = &v;
+    if (!variant) return VK_NULL_HANDLE;
+    if (!c.detile_dsl) {
+        VkDescriptorSetLayoutBinding bindings[3]{};
+        for (uint32_t i = 0; i < 3; ++i) {
+            bindings[i].binding = i;
+            bindings[i].descriptorType = i < 2 ? VK_DESCRIPTOR_TYPE_STORAGE_BUFFER : VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
+            bindings[i].descriptorCount = 1;
+            bindings[i].stageFlags = VK_SHADER_STAGE_COMPUTE_BIT;
+        }
+        VkDescriptorSetLayoutCreateInfo dsl{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
+        dsl.bindingCount = 3; dsl.pBindings = bindings;
+        vk_check(vkCreateDescriptorSetLayout(c.device, &dsl, nullptr, &c.detile_dsl), "vkCreateDescriptorSetLayout(detile)");
+        VkPipelineLayoutCreateInfo pl{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
+        pl.setLayoutCount = 1; pl.pSetLayouts = &c.detile_dsl;
+        vk_check(vkCreatePipelineLayout(c.device, &pl, nullptr, &c.detile_layout), "vkCreatePipelineLayout(detile)");
+    }
+    VkShaderModuleCreateInfo smi{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
+    smi.codeSize = variant->count * 4; smi.pCode = variant->words;
+    VkShaderModule module = VK_NULL_HANDLE;
+    vk_check(vkCreateShaderModule(c.device, &smi, nullptr, &module), "vkCreateShaderModule(detile)");
+    uint32_t spec[12];
+    std::memcpy(spec, tp.spec, sizeof(spec));
+    spec[3] = tiler ? 1 : 0;
+    VkSpecializationMapEntry entries[12];
+    for (uint32_t i = 0; i < 12; ++i) entries[i] = {i, i * 4, 4};
+    VkSpecializationInfo si{};
+    si.mapEntryCount = tp.spec_count; si.pMapEntries = entries; si.dataSize = tp.spec_count * 4; si.pData = spec;
+    VkComputePipelineCreateInfo cpi{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};
+    cpi.stage = {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0, VK_SHADER_STAGE_COMPUTE_BIT,
+                 module, "main", &si};
+    cpi.layout = c.detile_layout;
+    VkPipeline pipeline = VK_NULL_HANDLE;
+    const VkResult r = vkCreateComputePipelines(c.device, c.pipeline_cache, 1, &cpi, nullptr, &pipeline);
+    vkDestroyShaderModule(c.device, module, nullptr);
+    if (r != VK_SUCCESS) return VK_NULL_HANDLE;
+    c.detile_pipelines[key] = pipeline;
+    return pipeline;
+}
+
+// tile=false: `bytes` holds the tiled surface (g.in_bytes) and receives the linear one; tile=true: the reverse.
+bool gpu_tiling_run(VkContext& c, const DetileGeometry& g, bool tile, std::vector<uint8_t>& bytes) {
+    if (!c.ready || !c.gpu_detile_ok || !g.needed || g.bpp == 0 || g.bpp > 16 || (g.bpp & (g.bpp - 1))) return false;
+    if ((g.bpp == 1 && !c.sbuf8) || (g.bpp == 2 && !c.sbuf16)) return false;
+    Shadps4TilingParams tp{};
+    if (!shadps4_tiling_params(g.tile_mode, g.bpp * 8, 1, &tp) || tp.linear) return false;
+    if (tp.macro && (g.pitch % tp.macro_pitch || g.padded_h % tp.macro_height)) return false;
+    if (!tp.macro && ((g.pitch | g.padded_h) & 7)) return false;
+    VkPipeline pipeline = detile_pipeline(c, g.tile_mode, g.bpp * 8, tile, tp);
+    if (!pipeline) return false;
+    struct Mip { uint32_t size, pitch_height, offset; };
+    struct Info { uint32_t bank_swizzle, micro_tiled_mips, num_mips; Mip mips[16]; } info{};
+    info.num_mips = 1;
+    info.mips[0] = {static_cast<uint32_t>(g.in_bytes), g.pitch | (g.padded_h << 16), 0};
+    bytes.resize(g.in_bytes, 0);
+    const VkMemoryPropertyFlags host = VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT;
+    VkBufferResource tiled, linear, ubo;
+    VkDescriptorPool pool = VK_NULL_HANDLE;
+    VkCommandBuffer cmd = VK_NULL_HANDLE;
+    const auto cleanup = [&] {
+        if (cmd) vkFreeCommandBuffers(c.device, c.command_pool, 1, &cmd);
+        if (pool) vkDestroyDescriptorPool(c.device, pool, nullptr);
+        for (VkBufferResource* b : {&tiled, &linear, &ubo}) {
+            if (b->buffer) vkDestroyBuffer(c.device, b->buffer, nullptr);
+            if (b->memory) vkFreeMemory(c.device, b->memory, nullptr);
+        }
+    };
+    try {
+        tiled = make_buffer(c.device, c.physical, g.in_bytes, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT, host);
+        linear = make_buffer(c.device, c.physical, g.in_bytes, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT, host);
+        ubo = make_buffer(c.device, c.physical, sizeof(info), VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT, host);
+        const auto upload = [&](VkBufferResource& b, const void* data, size_t n) {
+            void* p = nullptr;
+            vk_check(vkMapMemory(c.device, b.memory, 0, n, 0, &p), "vkMapMemory(detile)");
+            std::memcpy(p, data, n);
+            vkUnmapMemory(c.device, b.memory);
+        };
+        upload(ubo, &info, sizeof(info));
+        upload(tile ? linear : tiled, bytes.data(), g.in_bytes);
+        VkDescriptorPoolSize sizes[2] = {{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 2}, {VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 1}};
+        VkDescriptorPoolCreateInfo dpi{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
+        dpi.maxSets = 1; dpi.poolSizeCount = 2; dpi.pPoolSizes = sizes;
+        vk_check(vkCreateDescriptorPool(c.device, &dpi, nullptr, &pool), "vkCreateDescriptorPool(detile)");
+        VkDescriptorSetAllocateInfo dai{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO};
+        dai.descriptorPool = pool; dai.descriptorSetCount = 1; dai.pSetLayouts = &c.detile_dsl;
+        VkDescriptorSet set = VK_NULL_HANDLE;
+        vk_check(vkAllocateDescriptorSets(c.device, &dai, &set), "vkAllocateDescriptorSets(detile)");
+        VkDescriptorBufferInfo bi[3] = {{tiled.buffer, 0, g.in_bytes}, {linear.buffer, 0, g.in_bytes}, {ubo.buffer, 0, sizeof(info)}};
+        VkWriteDescriptorSet w[3]{};
+        for (uint32_t i = 0; i < 3; ++i) {
+            w[i].sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
+            w[i].dstSet = set; w[i].dstBinding = i; w[i].descriptorCount = 1;
+            w[i].descriptorType = i < 2 ? VK_DESCRIPTOR_TYPE_STORAGE_BUFFER : VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER;
+            w[i].pBufferInfo = &bi[i];
+        }
+        vkUpdateDescriptorSets(c.device, 3, w, 0, nullptr);
+        VkCommandBufferAllocateInfo cai{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+        cai.commandPool = c.command_pool; cai.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY; cai.commandBufferCount = 1;
+        vk_check(vkAllocateCommandBuffers(c.device, &cai, &cmd), "vkAllocateCommandBuffers(detile)");
+        VkCommandBufferBeginInfo bgi{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+        bgi.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+        vk_check(vkBeginCommandBuffer(cmd, &bgi), "vkBeginCommandBuffer(detile)");
+        vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, pipeline);
+        vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, c.detile_layout, 0, 1, &set, 0, nullptr);
+        vkCmdDispatch(cmd, static_cast<uint32_t>((g.in_bytes / g.bpp + 63) / 64), 1, 1);
+        VkMemoryBarrier mb{VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr, VK_ACCESS_SHADER_WRITE_BIT, VK_ACCESS_HOST_READ_BIT};
+        vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_HOST_BIT, 0, 1, &mb, 0, nullptr, 0, nullptr);
+        vk_check(vkEndCommandBuffer(cmd), "vkEndCommandBuffer(detile)");
+        VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+        submit.commandBufferCount = 1; submit.pCommandBuffers = &cmd;
+        vk_check(vkQueueSubmit(c.queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit(detile)");
+        vk_check(vkQueueWaitIdle(c.queue), "vkQueueWaitIdle(detile)");
+        void* p = nullptr;
+        VkBufferResource& result = tile ? tiled : linear;
+        vk_check(vkMapMemory(c.device, result.memory, 0, g.in_bytes, 0, &p), "vkMapMemory(detile readback)");
+        std::memcpy(bytes.data(), p, g.in_bytes);
+        vkUnmapMemory(c.device, result.memory);
+    } catch (...) {
+        cleanup();
+        throw;
+    }
+    cleanup();
+    return true;
+}
+
+// Decode a captured surface: GPU first, CPU routines when the GPU path is off/unavailable/fails.
+void detile_image(VkContext* ctx, const gcn_image_desc& image, std::vector<uint8_t>& bytes) {
+    static const bool cpu_only = std::getenv("ME1_CPU_DETILE") != nullptr;
+    if (ctx && !cpu_only) {
+        try {
+            const DetileGeometry g = detile_geometry(image);
+            if (g.needed && bytes.size() >= g.in_bytes && gpu_tiling_run(*ctx, g, false, bytes)) {
+                bytes.resize(g.out_bytes);
+                return;
+            }
+        } catch (const std::exception& e) {
+            std::cout << "  GPU detile failed (" << e.what() << "), using the CPU path\n";
+        }
+    }
+    detile_bc13(image, bytes);
+    detile_new_uncompressed(image, bytes);
+}
+
 void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          const std::vector<ComputeShader>& compute,
                          const std::vector<DispatchSnapshot>& dispatches,
@@ -2672,6 +2877,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     constexpr uint32_t width = 1920;
     constexpr uint32_t height = 1080;
     std::vector<uint8_t> texture_data;
+    gcn_image_desc texture_desc{};
     std::vector<uint8_t> resource_buffer_data;
     std::vector<ReplayImageData> extra_image_data;
     uint32_t primary_sample_binding = UINT32_MAX;
@@ -2699,8 +2905,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         if (image_bytes == 0 || image_bytes > 256ull * 1024ull * 1024ull)
             throw std::runtime_error("PS image size is invalid");
         texture_data = draw.capture->read(image.base_address, image_bytes);
-        detile_bc13(image, texture_data);
-        detile_new_uncompressed(image, texture_data);
+        texture_desc = image;   // detiled once the device exists (GPU), see detile_image()
         if (!draw.ps->buffers.empty()) {
             const gcn_buffer_desc& buffer = draw.ps->buffers.front();
             if (buffer.valid && buffer.base_address && buffer.size_bytes)
@@ -2762,8 +2967,6 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             plane.desc = image;
             plane.format = format;
             plane.bytes = draw.capture->read(image.base_address, byte_count);
-            detile_bc13(image, plane.bytes);
-            detile_new_uncompressed(image, plane.bytes);
             std::cout << "  resolved PS image[" << i << "]: binding=" << plane.binding
                       << " guest=0x" << std::hex << image.base_address << std::dec
                       << " bytes=" << plane.bytes.size() << " format="
@@ -2826,6 +3029,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     uint32_t queue_family = UINT32_MAX;
     try {
         if (!ctx.ready) create_vk_context(ctx);
+        detile_image(&ctx, texture_desc, texture_data);
+        for (ReplayImageData& plane : extra_image_data) detile_image(&ctx, plane.desc, plane.bytes);
         instance = ctx.instance;
         device = ctx.device;
         physical = ctx.physical;
@@ -4250,6 +4455,56 @@ int main(int argc, char** argv) {
             if (gcn_macro_offset(depth, 1, 0) != 4 || gcn_macro_offset(depth, 0, 8) != 320 ||
                 gcn_macro_offset(depth, 4, 0) != 51200) return 1;
             std::cout << "macro tiles 0/14 PASS\n";
+            return 0;
+        } else if (arg == "--test-gpu-detile") {
+            // Per tile mode (0, 8, 13, 14): random linear surface -> GPU tiler (shadPS4 tiling.comp, IS_TILER) ->
+            // detile_image (GPU) must give the surface back, and must agree with the CPU routines on the same bytes.
+            VkContext ctx;
+            create_vk_context(ctx);
+            if (!ctx.gpu_detile_ok) { std::cout << "gpu detile: scalarBlockLayout unavailable, FAIL\n"; return 1; }
+            struct Case { uint32_t mode; uint8_t fmt, nfmt; };
+            const std::vector<Case> cases = {
+                {0,1,7},{0,2,7},{0,4,7},{0,6,7},{0,10,7},{0,12,7},
+                {14,1,7},{14,2,7},{14,4,7},{14,6,7},{14,10,7},{14,12,7},
+                {13,2,7},{13,4,7},{13,12,7},{13,10,9},{13,35,9},{13,37,0},{13,38,0},{13,39,1},{13,41,9},
+                {8,1,7},{8,10,7},{8,35,9}};
+            uint32_t state = 12345;
+            std::map<uint32_t, uint32_t> passed;
+            for (const Case& cs : cases) {
+                gcn_image_desc image{};
+                image.width = image.pitch = 256; image.height = 128; image.num_samples = 1;
+                image.data_format = cs.fmt; image.num_format = cs.nfmt; image.tiling_index = cs.mode;
+                const DetileGeometry g = detile_geometry(image);
+                if (cs.mode == 8) {   // linear aligned: no work, bytes pass through untouched
+                    std::vector<uint8_t> bytes(gcn_linear_image_size(image)), orig;
+                    for (auto& b : bytes) { state = state * 1664525u + 1013904223u; b = uint8_t(state >> 24); }
+                    orig = bytes;
+                    detile_image(&ctx, image, bytes);
+                    if (g.needed || bytes != orig) { std::cout << "FAIL linear mode 8 fmt " << int(cs.fmt) << "\n"; return 1; }
+                    ++passed[cs.mode];
+                    continue;
+                }
+                if (!g.needed) { std::cout << "FAIL mode " << cs.mode << " fmt " << int(cs.fmt) << " not routed to the GPU\n"; return 1; }
+                std::vector<uint8_t> linear(g.in_bytes);
+                for (auto& b : linear) { state = state * 1664525u + 1013904223u; b = uint8_t(state >> 24); }
+                std::vector<uint8_t> tiled = linear;
+                if (!gpu_tiling_run(ctx, g, true, tiled) || tiled == linear) {
+                    std::cout << "FAIL mode " << cs.mode << " fmt " << int(cs.fmt) << " GPU tiler\n"; return 1;
+                }
+                std::vector<uint8_t> gpu = tiled, cpu = tiled;
+                detile_image(&ctx, image, gpu);
+                detile_bc13(image, cpu);
+                detile_new_uncompressed(image, cpu);
+                if (gpu.size() != g.out_bytes || cpu.size() != g.out_bytes ||
+                    !std::equal(gpu.begin(), gpu.end(), linear.begin()) || gpu != cpu) {
+                    std::cout << "FAIL mode " << cs.mode << " fmt " << int(cs.fmt) << " round trip / CPU mismatch (gpu==cpu: "
+                              << (gpu == cpu) << ")\n";
+                    return 1;
+                }
+                ++passed[cs.mode];
+            }
+            for (const auto& kv : passed) std::cout << "gpu detile mode " << kv.first << ": " << kv.second << " formats PASS\n";
+            std::cout << "gpu detile PASS\n";
             return 0;
         } else if (arg == "--test-image-formats") {
             gcn_image_desc image{};
