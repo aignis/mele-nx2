@@ -41,6 +41,45 @@ static unsigned g_trace_left = LIFT_TRACE_MAX;
 static unsigned g_sync_trace_count;
 static unsigned g_wait_trace_count;
 
+#ifdef ME1_HLE_HISTORY
+#define HOST_HLE_HISTORY_CAP 128u
+typedef struct {
+    volatile uint64_t seq;
+    uint64_t site, a0, a1, a2, ret;
+    int slot;
+    const char *name;
+} HostHleHistory;
+static HostHleHistory g_host_hle_history[HOST_HLE_HISTORY_CAP];
+static volatile uint64_t g_host_hle_history_seq;
+
+static void host_hle_history_record(const char *name, uint64_t site, const uint64_t *a, uint64_t ret) {
+    uint64_t seq = __atomic_add_fetch(&g_host_hle_history_seq, 1, __ATOMIC_RELAXED);
+    HostHleHistory *r = &g_host_hle_history[(seq - 1u) % HOST_HLE_HISTORY_CAP];
+    __atomic_store_n(&r->seq, 0, __ATOMIC_RELAXED);
+    r->site = site; r->a0 = a[5]; r->a1 = a[4]; r->a2 = a[3];
+    r->ret = ret; r->slot = me1_current_slot(); r->name = name;
+    __atomic_store_n(&r->seq, seq, __ATOMIC_RELEASE);
+}
+
+void lift_host_hle_history_dump(void) {
+    uint64_t end = __atomic_load_n(&g_host_hle_history_seq, __ATOMIC_ACQUIRE);
+    uint64_t start = end > HOST_HLE_HISTORY_CAP ? end - HOST_HLE_HISTORY_CAP + 1u : 1u;
+    for (uint64_t seq = start; seq <= end; ++seq) {
+        HostHleHistory *r = &g_host_hle_history[(seq - 1u) % HOST_HLE_HISTORY_CAP];
+        if (__atomic_load_n(&r->seq, __ATOMIC_ACQUIRE) != seq) continue;
+        uint64_t site = r->site, a0 = r->a0, a1 = r->a1, a2 = r->a2, ret = r->ret;
+        int slot = r->slot;
+        const char *name = r->name;
+        if (__atomic_load_n(&r->seq, __ATOMIC_ACQUIRE) == seq)
+            printf("HOST_HLE_HISTORY seq=%llu slot=%d name=%s site=0x%llx a0=0x%llx a1=0x%llx a2=0x%llx ret=0x%llx\n",
+                   (unsigned long long)seq, slot, name ? name : "?", (unsigned long long)site,
+                   (unsigned long long)a0, (unsigned long long)a1, (unsigned long long)a2,
+                   (unsigned long long)ret);
+    }
+    fflush(stdout);
+}
+#endif
+
 static const char *last_shim_load(void) {
     return __atomic_load_n(&lift_last_shim, __ATOMIC_RELAXED);
 }
@@ -135,6 +174,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         else shim_ret = hle_dispatch(name, A);
     }
     lift_trace_hle(name, site, A, shim_ret);
+#ifdef ME1_HLE_HISTORY
+    host_hle_history_record(name, site, A, shim_ret);
+#endif
     if (strstr(name, "Usleep") || strstr(name, "Sleep") || strstr(name, "str_eq")) {
         unsigned n = __atomic_add_fetch(&g_wait_trace_count, 1, __ATOMIC_RELAXED);
         if (n <= 64u || (n & 4095u) == 0) {

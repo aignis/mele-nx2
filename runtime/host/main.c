@@ -26,6 +26,9 @@ extern const char *lift_last_shim;
 extern void me1_host_dump_threads(uint64_t flag, unsigned reads, unsigned changes);
 extern uint64_t me1_host_loop_probe_blocks(int slot) __attribute__((weak));
 extern void me1_host_loop_probe_dump(void) __attribute__((weak));
+#ifdef ME1_HLE_HISTORY
+extern void lift_host_hle_history_dump(void) __attribute__((weak));
+#endif
 extern int me1_current_slot(void);
 extern uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp,
                               uint64_t rdi, uint64_t rsi, uint64_t rdx);
@@ -45,6 +48,9 @@ static void host_fault(int signal_number, siginfo_t *info, void *context) {
     uint64_t pc = uc ? uc->uc_mcontext.pc : 0;
     uint64_t base = (uint64_t)(uintptr_t)guest;
     uint64_t addr = (uint64_t)(uintptr_t)(info ? info->si_addr : NULL);
+#ifdef ME1_HLE_HISTORY
+    if (lift_host_hle_history_dump) lift_host_hle_history_dump();
+#endif
     /* Host PC is lifted code; x26 = guest RSP, x28 = base. Report guest-relative fault address. */
     dprintf(STDOUT_FILENO, "HOST_BLOCK_FAULT signal=%d addr=0x%llx host_pc=0x%llx x28=0x%llx x26=0x%llx guest_rel=0x%llx\n",
             signal_number, (unsigned long long)addr, (unsigned long long)pc,
