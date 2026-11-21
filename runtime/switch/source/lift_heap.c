@@ -71,7 +71,14 @@ int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     uint64_t p0 = a[5], p1 = a[4], p2 = a[3];
     int ms = 0;
     if (!strncmp(name, "sceLibcMspace", 13)) { op = name + 13; ms = 1; p0 = a[4]; p1 = a[3]; p2 = a[2]; }
-    if (ms ? (!strcmp(op, "Malloc")) : (!strcmp(op, "malloc"))) { *ret = lift_heap_malloc(heap(), p0); return 1; }
+    if (ms ? (!strcmp(op, "Malloc")) : (!strcmp(op, "malloc"))) {
+        *ret = lift_heap_malloc(heap(), p0);
+        /* ME1_HEAP_ZERO=1: hand out zeroed blocks like the old bump allocator did (fresh arena = zero); the guest may rely on it. */
+        static int zero = -1;
+        if (zero < 0) { const char *e = getenv("ME1_HEAP_ZERO"); zero = e && *e && *e != '0'; }
+        if (zero && *ret && p0 && *ret + p0 <= LIFT_GUEST_SIZE) memset(guest + *ret, 0, (size_t)p0);
+        return 1;
+    }
     if (ms ? (!strcmp(op, "Free")) : (!strcmp(op, "free"))) {
         LiftHeap *h = heap();
         if (p0 && !lift_heap_free(h, p0)) {            /* not a live block of this heap: ignored, but say so (first 24) */

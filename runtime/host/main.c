@@ -64,6 +64,20 @@ static void host_fault(int signal_number, siginfo_t *info, void *context) {
                 (unsigned long long)uc->uc_mcontext.regs[19], (unsigned long long)uc->uc_mcontext.regs[20],
                 (unsigned long long)uc->uc_mcontext.regs[24],
                 (unsigned long long)*(uint64_t *)(uintptr_t)(base + x26), (unsigned long long)*(uint64_t *)(uintptr_t)(base + x26 + 8));
+        if (x26 + 24u * 8u <= LIFT_GUEST_SIZE) {
+            dprintf(STDOUT_FILENO, "HOST_FAULT_STACK");
+            for (unsigned i = 0; i < 24; i++)
+                dprintf(STDOUT_FILENO, " [%u]=0x%llx", i, (unsigned long long)*(uint64_t *)(uintptr_t)(base + x26 + i * 8u));
+            dprintf(STDOUT_FILENO, "\n");
+        }
+        if (x26 + 512u * 8u <= LIFT_GUEST_SIZE) {
+            dprintf(STDOUT_FILENO, "HOST_FAULT_CODEPTRS");
+            for (unsigned i = 0; i < 512; i++) {
+                uint64_t v = *(uint64_t *)(uintptr_t)(base + x26 + i * 8u);
+                if (v >= 0x1000u && v < 0x1d00000u) dprintf(STDOUT_FILENO, " [%u]=0x%llx", i, (unsigned long long)v);
+            }
+            dprintf(STDOUT_FILENO, "\n");
+        }
     }
     _exit(128 + signal_number);
 }

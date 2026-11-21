@@ -75,7 +75,7 @@ endif
 ifeq ($(GFX),1)
 TARGET := $(GFX_TARGET)
 BUILD := build-$(TARGET)
-GFX_O := lift_render_job.o lift_gfx.o overlay.o me1_replay.o
+GFX_O := lift_render_job.o lift_gfx.o overlay.o me1_replay.o ouncevk_channel_tap.o
 endif
 APP_TITLE := me1-sw2 full lifted corpus
 APP_AUTHOR := me1-sw2
@@ -153,6 +153,7 @@ VPATH += $(ROOT)/renderer/replay
 INCLUDE += -I$(ROOT)/renderer/replay -I$(ROOT)/third_party/shadps4_shader/include
 LIBPATHS += -L$(GCNLIB_DIR)
 LIBS := -lgcn_recompiler -lkaihen -lvulkan -lnx
+LDFLAGS += -Wl,--wrap=nvIoctl
 LD := $(CXX)
 endif
 CFLAGS += $(INCLUDE) -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=$(STOP) -DLIFT_FAULT=$(FAULT) -DLIFT_NAME=$(TARGET) -DLIFT_TRACE_FULL=$(TRACE_FULL) -DLIFT_TRACE_RING=$(if $(filter 1,$(NORING)),0,1)

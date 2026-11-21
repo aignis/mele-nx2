@@ -4061,6 +4061,9 @@ int run_job_test(const char* capture_path, const std::string& expected) {
 // Vulkan swapchain plus the text overlay fed by the runtime log (overlay.c via lift_nro_io.c).
 // The job runs on its own thread with a big stack (gcn recompiler + Vulkan are stack hungry) and the sink waits
 // for it, because the job (spans, guest pointers) is only valid during the sink call.
+struct LoCh { int32_t recorded; uint32_t fd, rc; uint64_t ts; uint32_t info32; uint16_t info16, status; uint32_t eirc, ei[32]; };
+extern "C" int lo_ouncevk_channel_error(LoCh*);                  // ouncevk_channel_tap.c (GPL-3.0, Jorsall1/LostOdysseyRecomp)
+extern "C" const char* lo_ouncevk_channel_error_name(uint32_t);
 namespace {
 struct GfxState {
     JobRenderer renderer;
@@ -4108,6 +4111,16 @@ void gfx_sink(const LiftRenderJob* job, void*) {
         lift_early_mark("GFX_JOB_OK");
     } else {
         ++g.failed;
+        {   // GPU channel error type (info32: 8 idle timeout, 13 GR exception, 31 MMU fault, 32 PBDMA), see ouncevk_channel_tap.c
+            LoCh ce{};
+            if (lo_ouncevk_channel_error(&ce)) {
+                char m[256];
+                snprintf(m, sizeof m, "GFX_GPU_CHANNEL_ERROR info32=%u (%s) info16=0x%x status=0x%x ei0=0x%x ei1=0x%x ei2=0x%x",
+                         ce.info32, lo_ouncevk_channel_error_name(ce.info32), ce.info16, ce.status, ce.ei[0], ce.ei[1], ce.ei[2]);
+                printf("%s\n", m);
+                lift_early_mark(m);
+            }
+        }
         printf("GFX_JOB flip=%llu spans=%u FAIL %s\n", (unsigned long long)job->flip_id, job->span_count,
                call.error.c_str());
         // The .partial mark used to carry only the bare tag, so a console failure looked like it
