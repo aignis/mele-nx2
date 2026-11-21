@@ -1385,3 +1385,8 @@ Falta (lista corta):
 - Texturas macrotileadas (modos 13/14) y BC validadas solo con test sintético, sin datos reales.
 - Blend/depth/scissor por draw no emulados.
 Siguiente foco del equipo: lo que dé la consola con `padfix4`.
+
+### Franja rotada de `flip_2268`: no son constantes mal resueltas (21-nov, E2)
+Primer draw con PS (draw 8, VS `0x5506ac00`): `flatbuf=ok`, buffer[0] (288 B, `0x4fcc3680`) y buffer[1] (96 B, `0x4fcc37c0`) se leen de la captura con valores plausibles: buffer[1] contiene una proyección 3D (escalas 3,732 y 6,635; 3,732*16/9 = 6,635, es decir FOV vertical y aspecto 16:9) y una posición de cámara; buffer[0] lleva matrices de mundo/vista y vectores. Los vértices (`0x55063400`) son un quad de ±450 × ±800 unidades, no coordenadas de pantalla. Es un plano 3D (escena del fondo de creación de personaje) proyectado en perspectiva: la franja ligeramente rotada es ese plano, no un error de matriz. Los V# del VS llegan al shader.
+Lo que sí falla y explica la imagen: (1) el único `resolved PS image` es `0x7f408000` (8.294.400 B, formato 10) con `nonzero=0`: es el framebuffer/color target del juego, que sin GPU nadie escribe, así que la textura muestreada está a cero y el color cian sale de constantes del PS; (2) 3 draws usan vértices en `0x5bacb800-0x5bacb81c` e índices `0x5bac6c00`, fuera de la captura (se sustituyen por ceros); (3) el replay no dibuja el resultado de un pase sobre el siguiente (los render targets intermedios no se reproducen entre draws), por lo que cualquier UI que lea un target previo sale vacía.
+Falta para obtener UI: ejecutar los pases en orden con sus render targets reales (un target por RT del draw, no una sola imagen final) y capturar la memoria `0x5bac...`. Reproducción de UI en PC sigue en pausa.
