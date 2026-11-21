@@ -1706,6 +1706,45 @@ struct ComputePassResources {
     }
 };
 
+// Persistent cache of the compute pass's guest-surface images across render jobs (one job per
+// flip). The Bink movie decoder splits a frame across flips: job N writes the Y/CbCr planes as
+// storage images and job N+1 reads the previous frame's plane as a sampled image (INTER blocks).
+// Without this every job creates empty images, so the INTER blocks decode against zero and the
+// planes come out partial (padfix7: first frame 4.70 M non-zero Y bytes, later ~2.79 M). The guest
+// memory does NOT hold the decode result (the guest's compute is HLE'd and never runs), so the
+// previous frame's plane only exists in the Vulkan image the previous job wrote; keep it alive here.
+struct ComputeImageCache {
+    VkDevice device = VK_NULL_HANDLE;   // set on first store; must stay alive until destroy()
+    std::map<std::tuple<uint64_t, uint32_t, uint32_t, int>, VkImageResource> images;  // (base,w,h,fmt)
+    ComputeImageCache() = default;
+    ComputeImageCache(const ComputeImageCache&) = delete;
+    ComputeImageCache& operator=(const ComputeImageCache&) = delete;
+    ~ComputeImageCache() { destroy(); }
+
+    VkImageResource* find(uint64_t base, uint32_t w, uint32_t h, int fmt) {
+        auto it = images.find(std::make_tuple(base, w, h, fmt));
+        return it == images.end() ? nullptr : &it->second;
+    }
+    void store(uint64_t base, uint32_t w, uint32_t h, int fmt, VkDevice dev,
+               const VkImageResource& img) {
+        device = dev;
+        images[std::make_tuple(base, w, h, fmt)] = img;
+    }
+    size_t size() const { return images.size(); }
+    void destroy() {
+        if (!device) return;
+        vkDeviceWaitIdle(device);
+        for (auto& kv : images) {
+            VkImageResource& img = kv.second;
+            if (img.view) vkDestroyImageView(device, img.view, nullptr);
+            if (img.image) vkDestroyImage(device, img.image, nullptr);
+            if (img.memory) vkFreeMemory(device, img.memory, nullptr);
+        }
+        images.clear();
+        device = VK_NULL_HANDLE;
+    }
+};
+
 VkBufferResource make_uploaded_buffer(VkDevice device, VkPhysicalDevice physical,
                                       const void* data, VkDeviceSize size,
                                       VkBufferUsageFlags usage) {
@@ -1796,7 +1835,8 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                            VkCommandBuffer command,
                            const std::vector<ComputeShader>& compute,
                            const std::vector<DispatchSnapshot>& dispatches,
-                           const Capture& cap, ComputePassResources& res) {
+                           const Capture& cap, ComputePassResources& res,
+                           ComputeImageCache* image_cache = nullptr) {
     if (compute.empty() || dispatches.empty()) return;
     constexpr VkDeviceSize kMaxComputeBuffer = 256ull * 1024ull * 1024ull;
     // Unresolved descriptors bind to this zeroed buffer. It is large so reads
@@ -2059,12 +2099,29 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                 const auto key = std::make_tuple(desc.base_address, w, h, static_cast<int>(fmt));
                 auto si = res.shared_images.find(key);
                 const bool created = si == res.shared_images.end();
+                bool reused_cached = false;
                 if (created) {
-                    img = make_image(device, physical, w, h, fmt,
-                                     VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT |
-                                         VK_IMAGE_USAGE_TRANSFER_SRC_BIT);
-                    res.images.push_back(img);
+                    // A guest surface written by a previous job's compute must be reused in this
+                    // job: the Bink decoder's INTER blocks read the previous frame's plane (a
+                    // sampled image whose guest address is the previous job's storage output).
+                    VkImageResource* cached = image_cache
+                        ? image_cache->find(desc.base_address, w, h, static_cast<int>(fmt)) : nullptr;
+                    if (cached) {
+                        img = *cached;   // already in GENERAL layout with the previous job's writes
+                        reused_cached = true;
+                    } else {
+                        img = make_image(device, physical, w, h, fmt,
+                                         VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT |
+                                             VK_IMAGE_USAGE_TRANSFER_SRC_BIT);
+                    }
                     res.shared_images[key] = img;
+                    if (image_cache) {
+                        if (!reused_cached)
+                            image_cache->store(desc.base_address, w, h, static_cast<int>(fmt),
+                                               device, img);
+                    } else {
+                        res.images.push_back(img);   // no cache: res owns and destroys the image
+                    }
                 } else {
                     img = si->second;
                 }
@@ -2075,8 +2132,9 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                           << " fmt=" << static_cast<unsigned>(desc.data_format)
                           << " tile=" << static_cast<unsigned>(desc.tiling_index)
                           << " storage=" << binding.is_storage
-                          << " int=" << static_cast<int>(binding.is_integer) << "\n";
-                if (created) {
+                          << " int=" << static_cast<int>(binding.is_integer)
+                          << (reused_cached ? " cached=1" : "") << "\n";
+                if (created && !reused_cached) {
                     VkImageMemoryBarrier b{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
                     b.srcAccessMask = 0;
                     b.dstAccessMask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
@@ -2896,7 +2954,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          const std::string& output_path, bool show_window,
                          std::vector<uint8_t>* live_pixels = nullptr,
                          std::string* hash_out = nullptr,
-                         VkContext* shared = nullptr) {
+                         VkContext* shared = nullptr,
+                         ComputeImageCache* compute_cache = nullptr) {
     if (draws.empty()) throw std::runtime_error("no translated draw pipelines");
     VkContext own;
     VkContext& ctx = shared ? *shared : own;
@@ -3313,7 +3372,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             cs_begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
             vk_check(vkBeginCommandBuffer(cs_command, &cs_begin), "vkBeginCommandBuffer(CS)");
             record_compute_passes(device, physical, queue_family, cs_command, compute, dispatches,
-                                  capture, compute_res);
+                                  capture, compute_res, compute_cache);
             const uint64_t kCsFeedAddress = 0xea06000ull;   // sampled by the skipped draw[0]
             auto out_it = compute_res.storage_outputs.find(kCsFeedAddress);
             if (out_it == compute_res.storage_outputs.end() && !compute_res.storage_outputs.empty())
@@ -4043,6 +4102,7 @@ struct ReplayOptions {
     std::string output_path;         // empty + emit_files -> out/frame20-*.ppm
     ShaderCache* cache = nullptr;    // optional shader cache (job path)
     VkContext* vk = nullptr;         // optional shared Vulkan context (job path)
+    ComputeImageCache* compute_cache = nullptr;  // optional cross-job compute-image cache (job path)
     uint64_t job_id = 0;             // nonzero only for a live GFX job
 };
 
@@ -4288,7 +4348,8 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     }
     try {
         render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, opt.no_compute,
-                            output_path, opt.show_window, nullptr, &frame_hash, opt.vk);
+                            output_path, opt.show_window, nullptr, &frame_hash, opt.vk,
+                            opt.compute_cache);
     } catch (const std::exception& e) {
         const std::string error = e.what();
         if (error == "no resolvable PS texture in captured resources" ||
@@ -4308,6 +4369,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
 struct JobRenderer {
     ShaderCache cache;
     VkContext vk;   // instance/device/queue/pool/pipeline cache: created by the first job, destroyed with the renderer
+    ComputeImageCache compute_cache;   // declared after vk so it is destroyed before the device goes away
     std::string last_hash;
     std::vector<std::string> hashes;
     std::string error;
@@ -4336,6 +4398,7 @@ struct JobRenderer {
         opt.emit_files = false;
         opt.cache = &cache;
         opt.vk = &vk;
+        opt.compute_cache = &compute_cache;
         opt.job_id = job.flip_id;
         return replay_capture(cap, opt);
     }

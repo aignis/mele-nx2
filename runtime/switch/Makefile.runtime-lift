@@ -75,7 +75,7 @@ endif
 ifeq ($(GFX),1)
 TARGET := $(GFX_TARGET)
 BUILD := build-$(TARGET)
-GFX_O := lift_render_job.o lift_gfx.o overlay.o me1_replay.o ouncevk_channel_tap.o shadps4_formats.o liverpool_to_vk.o number_utils.o shadps4_tiling.o amdgpu_tiling.o
+GFX_O := lift_render_job.o lift_gfx.o overlay.o me1_replay.o ouncevk_channel_tap.o shadps4_formats.o liverpool_to_vk.o number_utils.o shadps4_tiling.o amdgpu_tiling.o shadps4_rt.o
 endif
 APP_TITLE := me1-sw2 full lifted corpus
 APP_AUTHOR := me1-sw2
@@ -188,6 +188,9 @@ shadps4_tiling.o: $(ROOT)/renderer/replay/shadps4_tiling.cpp
 	@echo $<
 	@$(SHAD_CXX) -c $< -o $@
 amdgpu_tiling.o: $(SHAD_DIR)/video_core/amdgpu/tiling.cpp
+	@echo $<
+	@$(SHAD_CXX) -c $< -o $@
+shadps4_rt.o: $(ROOT)/renderer/replay/shadps4_rt.cpp
 	@echo $<
 	@$(SHAD_CXX) -c $< -o $@
 me1_replay.o: me1_replay.cpp me1_quad_vert_spv.h
