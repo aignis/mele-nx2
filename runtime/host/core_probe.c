@@ -292,3 +292,20 @@ void wait_probe_1637540(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t 
     dump_stack(g, rsp, 8);
     printf("\n"); fflush(stdout);
 }
+
+/* Render-command ring probes: push at 0x162fad8 (r15 = new command) and Execute 0x165bc10 (rdi = command). */
+static unsigned cmd_push_n, cmd_exec_n;
+void cmd_push_probe(const uint8_t *g, uint64_t r15, uint64_t site, uint64_t rdi) {
+    unsigned k = ++cmd_push_n;
+    if (k > 40 && (k % 500)) return;
+    printf("CMD_PUSH n=%u slot=%d cmd=0x%" PRIx64 " vt=0x%" PRIx64 " ev=0x%" PRIx64 " g7a8=0x%" PRIx64 " g7b0=0x%" PRIx64 " g7b8=0x%" PRIx64 "\n",
+           k, me1_current_slot(), r15, read64(g, r15), read64(g, r15 + 8), read64(g, 0x27477a8), read64(g, 0x27477b0), read64(g, 0x27477b8));
+    fflush(stdout);
+}
+void cmd_exec_probe(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi) {
+    unsigned k = ++cmd_exec_n;
+    if (k > 30000) return;
+    printf("CMD_EXEC n=%u slot=%d cmd=0x%" PRIx64 " ev=0x%" PRIx64 " gret=0x%" PRIx64 " g7a8=0x%" PRIx64 "\n",
+           k, me1_current_slot(), rdi, read64(g, rdi + 8), read64(g, rsp), read64(g, 0x27477a8));
+    fflush(stdout);
+}

@@ -341,3 +341,5 @@ PROBE  init_entry_16b3c40_asm, init_entry_probe, x26, 0x16b3c40
 PROBE  fn_entry_7610a0_asm,    fn_entry_probe,   x26, 0x7610a0
 PROBEQ wait_163fdb0_asm,   wait_probe_163fdb0,  x26, 0x163fdb0
 PROBEQ wait_1637540_asm,   wait_probe_1637540,  x26, 0x1637540
+PROBE  cmd_push_asm,       cmd_push_probe,       x15, 0x162fad8
+PROBE  cmd_exec_asm,       cmd_exec_probe,       x26, 0x165bc10

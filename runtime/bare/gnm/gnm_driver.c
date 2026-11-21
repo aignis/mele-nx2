@@ -250,12 +250,37 @@ static void process(uint64_t addr, uint64_t dwords, int depth) {
         uint32_t op = (h >> 8) & 0xff, n = ((h >> 16) & 0x3fff) + 1;   /* body dwords */
         const uint32_t *b = c + 1;
         if (b + n > end) { st_bad++; return; }
+        {   /* diagnostics: first sighting of each PM4 opcode / EVENT_WRITE event type */
+            static uint64_t seen_op[4], seen_ev;
+            if (!(seen_op[op >> 6 & 3] & (1ull << (op & 63)))) { seen_op[op >> 6 & 3] |= 1ull << (op & 63); me1_log("[gnm] first PM4 op=", op); }
+            if (op == IT_EVENT_WRITE && !(seen_ev & (1ull << (b[0] & 63)))) { seen_ev |= 1ull << (b[0] & 63); me1_log("[gnm] first EVENT_WRITE ctl=", b[0]); }
+        }
         switch (op) {
         case IT_DRAW_INDEX_2: case IT_DRAW_INDEX_AUTO: case IT_DRAW_INDEX_OFFSET_2:
         case IT_DRAW_INDIRECT: case IT_DRAW_INDEX_INDIRECT:
             st_draws++; break;
         case IT_DISPATCH_DIRECT: case IT_DISPATCH_INDIRECT:
             st_dispatches++; break;
+        case IT_EVENT_WRITE:
+            /* ZPASS_DONE (0x15) / PIXEL_PIPE_STAT_DUMP (0x39, what Gnm's ZPass Begin/End emit): the occlusion-query result. Each render backend (RB) writes a 16-byte
+             * entry {begin, end} (Begin writes at the query address, End at address + 8) with bit 63 set
+             * as "valid". The engine polls those words (GetRenderQueryResult: AND of every word, wait for
+             * bit 63); without the write the render thread waits forever. Report a growing sample count
+             * so end > begin (visible). 8 RBs: sceKernelIsNeoMode() is 0 (base PS4). */
+            if (((b[0] & 0x3f) == 0x15 || (b[0] & 0x3f) == 0x39) && n >= 3) {
+                uint64_t qa = b[1] | ((uint64_t)(b[2] & 0xffff) << 32);
+                static uint64_t zp_seq;
+                static unsigned zp_logged;
+                if (gok(qa, 8 * 16)) {
+                    uint64_t v = (1ull << 63) | ++zp_seq;
+                    for (int rb = 0; rb < 8; rb++) {
+                        gp32(qa + 16 * rb)[0] = (uint32_t)v; gp32(qa + 16 * rb)[1] = (uint32_t)(v >> 32);
+                    }
+                    st_labels++;
+                }
+                if (zp_logged < 8) { zp_logged++; me1_log("[gnm] ZPASS/PIPE_STAT_DUMP addr=", qa); }
+            }
+            break;
         case IT_EVENT_WRITE_EOP:
             put_label(b[1] | ((uint64_t)(b[2] & 0xffff) << 32), (b[2] >> 29) & 7, b[3], b[4]);
             break;
