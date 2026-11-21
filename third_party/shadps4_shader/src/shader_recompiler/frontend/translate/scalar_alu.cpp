@@ -66,6 +66,13 @@ void Translator::EmitScalarAlu(const GcnInst& inst) {
             return S_OR_B64(NegateMode::Src1, false, inst);
         case Opcode::S_NAND_B32:
             return S_AND_B32(NegateMode::Result, inst);
+        // ME1 additions (the upstream translator logs these as missing): 32-bit OR/XOR variants
+        case Opcode::S_ORN2_B32:
+            return S_OR_XOR_B32(NegateMode::Src1, false, inst);
+        case Opcode::S_NOR_B32:
+            return S_OR_XOR_B32(NegateMode::Result, false, inst);
+        case Opcode::S_XNOR_B32:
+            return S_OR_XOR_B32(NegateMode::Result, true, inst);
         case Opcode::S_NAND_B64:
             return S_AND_B64(NegateMode::Result, inst);
         case Opcode::S_NOR_B64:
@@ -130,6 +137,21 @@ void Translator::EmitScalarAlu(const GcnInst& inst) {
             return S_SAVEEXEC_B64(NegateMode::None, false, inst);
         case Opcode::S_ORN2_SAVEEXEC_B64:
             return S_SAVEEXEC_B64(NegateMode::Src1, true, inst);
+        // ME1 additions: the remaining SAVEEXEC logic ops and S_CMOV (EXEC = S0 <op> EXEC variants)
+        case Opcode::S_OR_SAVEEXEC_B64:
+            return S_SAVEEXEC_LOGIC_B64(0, inst);
+        case Opcode::S_XOR_SAVEEXEC_B64:
+            return S_SAVEEXEC_LOGIC_B64(1, inst);
+        case Opcode::S_ANDN2_SAVEEXEC_B64:
+            return S_SAVEEXEC_LOGIC_B64(2, inst);
+        case Opcode::S_NAND_SAVEEXEC_B64:
+            return S_SAVEEXEC_LOGIC_B64(3, inst);
+        case Opcode::S_NOR_SAVEEXEC_B64:
+            return S_SAVEEXEC_LOGIC_B64(4, inst);
+        case Opcode::S_XNOR_SAVEEXEC_B64:
+            return S_SAVEEXEC_LOGIC_B64(5, inst);
+        case Opcode::S_CMOV_B32:
+            return S_CMOV_B32(inst);
         case Opcode::S_ABS_I32:
             return S_ABS_I32(inst);
         default:
@@ -381,6 +403,27 @@ void Translator::S_OR_B64(NegateMode negate, bool is_xor, const GcnInst& inst) {
     SetDst64(inst.dst[0], result);
 }
 
+void Translator::S_OR_XOR_B32(NegateMode negate, bool is_xor, const GcnInst& inst) {
+    const IR::U32 src0{GetSrc(inst.src[0])};
+    IR::U32 src1{GetSrc(inst.src[1])};
+    if (negate == NegateMode::Src1) {
+        src1 = ir.BitwiseNot(src1);
+    }
+    IR::U32 result = is_xor ? ir.BitwiseXor(src0, src1) : ir.BitwiseOr(src0, src1);
+    if (negate == NegateMode::Result) {
+        result = ir.BitwiseNot(result);
+    }
+    SetDst(inst.dst[0], result);
+    ir.SetScc(ir.INotEqual(result, ir.Imm32(0)));
+}
+
+void Translator::S_CMOV_B32(const GcnInst& inst) {
+    // if SCC: D = S0, otherwise D keeps its value
+    const IR::U32 old_value{GetSrc(inst.dst[0])};
+    const IR::U32 src0{GetSrc(inst.src[0])};
+    SetDst(inst.dst[0], IR::U32{ir.Select(ir.GetScc(), src0, old_value)});
+}
+
 void Translator::S_XOR_B32(const GcnInst& inst) {
     const IR::U32 src0{GetSrc(inst.src[0])};
     const IR::U32 src1{GetSrc(inst.src[1])};
@@ -626,6 +669,29 @@ void Translator::S_SAVEEXEC_B64(NegateMode negate, bool is_or, const GcnInst& in
     }
     IR::U64 result = is_or ? ir.BitwiseOr(exec, src) : ir.BitwiseAnd(exec, src);
     if (negate == NegateMode::Result) {
+        result = ir.BitwiseNot(result);
+    }
+    const IR::U1 result_u1 = ir.InverseBallot(result);
+    ir.SetExec(result_u1);
+    ir.SetScc(result_u1);
+}
+
+// op: 0 OR, 1 XOR, 2 ANDN2 (S0 & ~EXEC), 3 NAND, 4 NOR, 5 XNOR. D = old EXEC; EXEC = result; SCC = (EXEC != 0).
+void Translator::S_SAVEEXEC_LOGIC_B64(int op, const GcnInst& inst) {
+    const IR::U64 exec{ir.Ballot(ir.GetExec())};
+    const IR::U64 src{GetSrc64(inst.src[0])};
+    SetDst64(inst.dst[0], exec);
+    IR::U64 result = [&]() -> IR::U64 {
+        switch (op) {
+        case 0: case 4: return ir.BitwiseOr(src, exec);
+        case 1: case 5: return ir.BitwiseXor(src, exec);
+        default: return op == 2 ? ir.BitwiseAnd(src, ir.BitwiseNot(exec)) : ir.BitwiseAnd(exec, src);
+        }
+    }();
+    if (op == 4 || op == 5) {
+        result = ir.BitwiseNot(result);
+    }
+    if (op == 3) {
         result = ir.BitwiseNot(result);
     }
     const IR::U1 result_u1 = ir.InverseBallot(result);
