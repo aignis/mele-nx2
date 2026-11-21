@@ -1,0 +1,1895 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1000" height="630" fill="#14171c"/>
+<text x="12" y="26" fill="#e8ecf1" font-size="20" font-weight="600">Opcodes GCN (shaders) - 56.7% implementado (por peso), 527/929 elementos</text>
+<rect x="12" y="38" width="12" height="12" fill="#3dbb79"/><text x="28" y="49" fill="#c8cdd4" font-size="12">implementado 56.7%</text>
+<rect x="162" y="38" width="12" height="12" fill="#88919e"/><text x="178" y="49" fill="#c8cdd4" font-size="12">ausente 43.3%</text>
+<rect x="4.0" y="62.0" width="402.6" height="349.5" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>V_CMP_F_F32 (VOPC): peso 1, implementado</title><rect x="6.0" y="80.0" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LT_F32 (VOPC): peso 1, implementado</title><rect x="6.0" y="103.5" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_EQ_F32 (VOPC): peso 1, implementado</title><rect x="6.0" y="127.1" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LE_F32 (VOPC): peso 1, implementado</title><rect x="6.0" y="150.6" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GT_F32 (VOPC): peso 1, implementado</title><rect x="6.0" y="174.2" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LG_F32 (VOPC): peso 1, implementado</title><rect x="6.0" y="197.7" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GE_F32 (VOPC): peso 1, implementado</title><rect x="6.0" y="221.2" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_O_F32 (VOPC): peso 1, ausente</title><rect x="6.0" y="244.8" width="22.5" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMP_U_F32 (VOPC): peso 1, implementado</title><rect x="6.0" y="268.3" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NGE_F32 (VOPC): peso 1, implementado</title><rect x="6.0" y="291.8" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NLG_F32 (VOPC): peso 1, ausente</title><rect x="6.0" y="315.4" width="22.5" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMP_NGT_F32 (VOPC): peso 1, implementado</title><rect x="6.0" y="338.9" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NLE_F32 (VOPC): peso 1, implementado</title><rect x="6.0" y="362.5" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NEQ_F32 (VOPC): peso 1, implementado</title><rect x="6.0" y="386.0" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NLT_F32 (VOPC): peso 1, implementado</title><rect x="29.5" y="80.0" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_TRU_F32 (VOPC): peso 1, ausente</title><rect x="29.5" y="103.5" width="22.5" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMP_T_F32 (VOPC): peso 1, ausente</title><rect x="29.5" y="127.1" width="22.5" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_F_F32 (VOPC): peso 1, implementado</title><rect x="29.5" y="150.6" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_LT_F32 (VOPC): peso 1, implementado</title><rect x="29.5" y="174.2" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_EQ_F32 (VOPC): peso 1, implementado</title><rect x="29.5" y="197.7" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_LE_F32 (VOPC): peso 1, implementado</title><rect x="29.5" y="221.2" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_GT_F32 (VOPC): peso 1, implementado</title><rect x="29.5" y="244.8" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_LG_F32 (VOPC): peso 1, implementado</title><rect x="29.5" y="268.3" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_GE_F32 (VOPC): peso 1, implementado</title><rect x="29.5" y="291.8" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_O_F32 (VOPC): peso 1, ausente</title><rect x="29.5" y="315.4" width="22.5" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_U_F32 (VOPC): peso 1, ausente</title><rect x="29.5" y="338.9" width="22.5" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_NGE_F32 (VOPC): peso 1, implementado</title><rect x="29.5" y="362.5" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_NLG_F32 (VOPC): peso 1, implementado</title><rect x="29.5" y="386.0" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_NGT_F32 (VOPC): peso 1, implementado</title><rect x="53.1" y="80.0" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_NLE_F32 (VOPC): peso 1, implementado</title><rect x="53.1" y="103.5" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_NEQ_F32 (VOPC): peso 1, implementado</title><rect x="53.1" y="127.1" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_NLT_F32 (VOPC): peso 1, implementado</title><rect x="53.1" y="150.6" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_TRU_F32 (VOPC): peso 1, ausente</title><rect x="53.1" y="174.2" width="22.5" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_T_F32 (VOPC): peso 1, ausente</title><rect x="53.1" y="197.7" width="22.5" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMP_F_F64 (VOPC): peso 1, implementado</title><rect x="53.1" y="221.2" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LT_F64 (VOPC): peso 1, implementado</title><rect x="53.1" y="244.8" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_EQ_F64 (VOPC): peso 1, implementado</title><rect x="53.1" y="268.3" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LE_F64 (VOPC): peso 1, implementado</title><rect x="53.1" y="291.8" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GT_F64 (VOPC): peso 1, implementado</title><rect x="53.1" y="315.4" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LG_F64 (VOPC): peso 1, implementado</title><rect x="53.1" y="338.9" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GE_F64 (VOPC): peso 1, implementado</title><rect x="53.1" y="362.5" width="22.5" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_O_F64 (VOPC): peso 1, ausente</title><rect x="53.1" y="386.0" width="22.5" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMP_U_F64 (VOPC): peso 1, implementado</title><rect x="76.6" y="80.0" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NGE_F64 (VOPC): peso 1, implementado</title><rect x="100.1" y="80.0" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NLG_F64 (VOPC): peso 1, ausente</title><rect x="123.5" y="80.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMP_NGT_F64 (VOPC): peso 1, implementado</title><rect x="146.9" y="80.0" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NLE_F64 (VOPC): peso 1, implementado</title><rect x="170.3" y="80.0" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NEQ_F64 (VOPC): peso 1, implementado</title><rect x="193.8" y="80.0" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NLT_F64 (VOPC): peso 1, implementado</title><rect x="217.2" y="80.0" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_TRU_F64 (VOPC): peso 1, ausente</title><rect x="240.6" y="80.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMP_T_F64 (VOPC): peso 1, ausente</title><rect x="264.0" y="80.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_F_F64 (VOPC): peso 1, ausente</title><rect x="287.4" y="80.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_LT_F64 (VOPC): peso 1, ausente</title><rect x="310.9" y="80.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_EQ_F64 (VOPC): peso 1, ausente</title><rect x="334.3" y="80.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_LE_F64 (VOPC): peso 1, ausente</title><rect x="357.7" y="80.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_GT_F64 (VOPC): peso 1, ausente</title><rect x="381.1" y="80.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_LG_F64 (VOPC): peso 1, ausente</title><rect x="76.6" y="103.7" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_GE_F64 (VOPC): peso 1, ausente</title><rect x="76.6" y="127.2" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_O_F64 (VOPC): peso 1, ausente</title><rect x="76.6" y="150.7" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_U_F64 (VOPC): peso 1, ausente</title><rect x="76.6" y="174.2" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_NGE_F64 (VOPC): peso 1, ausente</title><rect x="76.6" y="197.8" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_NLG_F64 (VOPC): peso 1, ausente</title><rect x="76.6" y="221.3" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_NGT_F64 (VOPC): peso 1, ausente</title><rect x="76.6" y="244.8" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_NLE_F64 (VOPC): peso 1, ausente</title><rect x="76.6" y="268.4" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_NEQ_F64 (VOPC): peso 1, ausente</title><rect x="76.6" y="291.9" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_NLT_F64 (VOPC): peso 1, ausente</title><rect x="76.6" y="315.4" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_TRU_F64 (VOPC): peso 1, ausente</title><rect x="76.6" y="338.9" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_T_F64 (VOPC): peso 1, ausente</title><rect x="76.6" y="362.5" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_F_F32 (VOPC): peso 1, ausente</title><rect x="76.6" y="386.0" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_LT_F32 (VOPC): peso 1, ausente</title><rect x="100.2" y="103.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_EQ_F32 (VOPC): peso 1, ausente</title><rect x="123.6" y="103.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_LE_F32 (VOPC): peso 1, ausente</title><rect x="147.0" y="103.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_GT_F32 (VOPC): peso 1, ausente</title><rect x="170.4" y="103.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_LG_F32 (VOPC): peso 1, ausente</title><rect x="193.8" y="103.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_GE_F32 (VOPC): peso 1, ausente</title><rect x="217.3" y="103.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_O_F32 (VOPC): peso 1, ausente</title><rect x="240.7" y="103.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_U_F32 (VOPC): peso 1, ausente</title><rect x="264.1" y="103.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_NGE_F32 (VOPC): peso 1, ausente</title><rect x="287.5" y="103.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_NLG_F32 (VOPC): peso 1, ausente</title><rect x="310.9" y="103.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_NGT_F32 (VOPC): peso 1, ausente</title><rect x="334.3" y="103.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_NLE_F32 (VOPC): peso 1, ausente</title><rect x="357.7" y="103.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_NEQ_F32 (VOPC): peso 1, ausente</title><rect x="381.2" y="103.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_NLT_F32 (VOPC): peso 1, ausente</title><rect x="100.2" y="127.3" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_TRU_F32 (VOPC): peso 1, ausente</title><rect x="100.2" y="150.8" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_T_F32 (VOPC): peso 1, ausente</title><rect x="100.2" y="174.4" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_F_F32 (VOPC): peso 1, ausente</title><rect x="100.2" y="197.9" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_LT_F32 (VOPC): peso 1, ausente</title><rect x="100.2" y="221.4" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_EQ_F32 (VOPC): peso 1, ausente</title><rect x="100.2" y="244.9" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_LE_F32 (VOPC): peso 1, ausente</title><rect x="100.2" y="268.4" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_GT_F32 (VOPC): peso 1, ausente</title><rect x="100.2" y="291.9" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_LG_F32 (VOPC): peso 1, ausente</title><rect x="100.2" y="315.5" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_GE_F32 (VOPC): peso 1, ausente</title><rect x="100.2" y="339.0" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_O_F32 (VOPC): peso 1, ausente</title><rect x="100.2" y="362.5" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_U_F32 (VOPC): peso 1, ausente</title><rect x="100.2" y="386.0" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_NGE_F32 (VOPC): peso 1, ausente</title><rect x="123.8" y="127.3" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_NLG_F32 (VOPC): peso 1, ausente</title><rect x="147.2" y="127.3" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_NGT_F32 (VOPC): peso 1, ausente</title><rect x="170.6" y="127.3" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_NLE_F32 (VOPC): peso 1, ausente</title><rect x="194.0" y="127.3" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_NEQ_F32 (VOPC): peso 1, ausente</title><rect x="217.4" y="127.3" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_NLT_F32 (VOPC): peso 1, ausente</title><rect x="240.8" y="127.3" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_TRU_F32 (VOPC): peso 1, ausente</title><rect x="264.2" y="127.3" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_T_F32 (VOPC): peso 1, ausente</title><rect x="287.6" y="127.3" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_F_F64 (VOPC): peso 1, ausente</title><rect x="311.0" y="127.3" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_LT_F64 (VOPC): peso 1, ausente</title><rect x="334.4" y="127.3" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_EQ_F64 (VOPC): peso 1, ausente</title><rect x="357.8" y="127.3" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_LE_F64 (VOPC): peso 1, ausente</title><rect x="381.2" y="127.3" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_GT_F64 (VOPC): peso 1, ausente</title><rect x="123.8" y="151.0" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_LG_F64 (VOPC): peso 1, ausente</title><rect x="123.8" y="174.5" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_GE_F64 (VOPC): peso 1, ausente</title><rect x="123.8" y="198.0" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_O_F64 (VOPC): peso 1, ausente</title><rect x="123.8" y="221.5" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_U_F64 (VOPC): peso 1, ausente</title><rect x="123.8" y="245.0" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_NGE_F64 (VOPC): peso 1, ausente</title><rect x="123.8" y="268.5" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_NLG_F64 (VOPC): peso 1, ausente</title><rect x="123.8" y="292.0" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_NGT_F64 (VOPC): peso 1, ausente</title><rect x="123.8" y="315.5" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_NLE_F64 (VOPC): peso 1, ausente</title><rect x="123.8" y="339.0" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_NEQ_F64 (VOPC): peso 1, ausente</title><rect x="123.8" y="362.5" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_NLT_F64 (VOPC): peso 1, ausente</title><rect x="123.8" y="386.0" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_TRU_F64 (VOPC): peso 1, ausente</title><rect x="147.3" y="151.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPS_T_F64 (VOPC): peso 1, ausente</title><rect x="170.7" y="151.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_F_F64 (VOPC): peso 1, ausente</title><rect x="194.1" y="151.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_LT_F64 (VOPC): peso 1, ausente</title><rect x="217.5" y="151.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_EQ_F64 (VOPC): peso 1, ausente</title><rect x="240.9" y="151.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_LE_F64 (VOPC): peso 1, ausente</title><rect x="264.3" y="151.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_GT_F64 (VOPC): peso 1, ausente</title><rect x="287.6" y="151.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_LG_F64 (VOPC): peso 1, ausente</title><rect x="311.0" y="151.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_GE_F64 (VOPC): peso 1, ausente</title><rect x="334.4" y="151.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_O_F64 (VOPC): peso 1, ausente</title><rect x="357.8" y="151.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_U_F64 (VOPC): peso 1, ausente</title><rect x="381.2" y="151.0" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_NGE_F64 (VOPC): peso 1, ausente</title><rect x="147.3" y="174.7" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_NLG_F64 (VOPC): peso 1, ausente</title><rect x="147.3" y="198.2" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_NGT_F64 (VOPC): peso 1, ausente</title><rect x="147.3" y="221.7" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_NLE_F64 (VOPC): peso 1, ausente</title><rect x="147.3" y="245.2" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_NEQ_F64 (VOPC): peso 1, ausente</title><rect x="147.3" y="268.6" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_NLT_F64 (VOPC): peso 1, ausente</title><rect x="147.3" y="292.1" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_TRU_F64 (VOPC): peso 1, ausente</title><rect x="147.3" y="315.6" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPSX_T_F64 (VOPC): peso 1, ausente</title><rect x="147.3" y="339.1" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMP_F_I32 (VOPC): peso 1, ausente</title><rect x="147.3" y="362.6" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMP_LT_I32 (VOPC): peso 1, implementado</title><rect x="147.3" y="386.0" width="22.6" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_EQ_I32 (VOPC): peso 1, implementado</title><rect x="170.9" y="174.7" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LE_I32 (VOPC): peso 1, implementado</title><rect x="194.3" y="174.7" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GT_I32 (VOPC): peso 1, implementado</title><rect x="217.7" y="174.7" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NE_I32 (VOPC): peso 1, implementado</title><rect x="241.0" y="174.7" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GE_I32 (VOPC): peso 1, implementado</title><rect x="264.4" y="174.7" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_TRU_I32 (VOPC): peso 1, ausente</title><rect x="287.7" y="174.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMP_T_I32 (VOPC): peso 1, ausente</title><rect x="311.1" y="174.7" width="22.4" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMP_CLASS_F32 (VOPC): peso 1, implementado</title><rect x="334.5" y="174.7" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LT_I16 (VOPC): peso 1, implementado</title><rect x="357.8" y="174.7" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_EQ_I16 (VOPC): peso 1, implementado</title><rect x="381.2" y="174.7" width="22.4" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LE_I16 (VOPC): peso 1, implementado</title><rect x="170.9" y="198.4" width="22.6" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GT_I16 (VOPC): peso 1, implementado</title><rect x="170.9" y="221.9" width="22.6" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NE_I16 (VOPC): peso 1, implementado</title><rect x="170.9" y="245.3" width="22.6" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GE_I16 (VOPC): peso 1, implementado</title><rect x="170.9" y="268.8" width="22.6" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_F_I32 (VOPC): peso 1, ausente</title><rect x="170.9" y="292.2" width="22.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_LT_I32 (VOPC): peso 1, implementado</title><rect x="170.9" y="315.7" width="22.6" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_EQ_I32 (VOPC): peso 1, implementado</title><rect x="170.9" y="339.2" width="22.6" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_LE_I32 (VOPC): peso 1, implementado</title><rect x="170.9" y="362.6" width="22.6" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_GT_I32 (VOPC): peso 1, implementado</title><rect x="170.9" y="386.1" width="22.6" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_LG_I32 (VOPC): peso 1, implementado</title><rect x="194.6" y="198.4" width="22.3" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_NE_I32 (VOPC): peso 1, ausente</title><rect x="217.9" y="198.4" width="22.3" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_GE_I32 (VOPC): peso 1, implementado</title><rect x="241.2" y="198.4" width="22.3" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_TRU_I32 (VOPC): peso 1, ausente</title><rect x="264.6" y="198.4" width="22.3" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_T_I32 (VOPC): peso 1, ausente</title><rect x="287.9" y="198.4" width="22.3" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_CLASS_F32 (VOPC): peso 1, ausente</title><rect x="311.2" y="198.4" width="22.3" height="22.7" fill="#88919e"/>
+</g>
+<g><title>V_CMP_F_I64 (VOPC): peso 1, implementado</title><rect x="334.6" y="198.4" width="22.3" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LT_I64 (VOPC): peso 1, implementado</title><rect x="357.9" y="198.4" width="22.3" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_EQ_I64 (VOPC): peso 1, implementado</title><rect x="381.2" y="198.4" width="22.3" height="22.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LE_I64 (VOPC): peso 1, implementado</title><rect x="194.6" y="222.2" width="22.7" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GT_I64 (VOPC): peso 1, implementado</title><rect x="194.6" y="245.6" width="22.7" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LG_I64 (VOPC): peso 1, ausente</title><rect x="194.6" y="269.0" width="22.7" height="22.4" fill="#88919e"/>
+</g>
+<g><title>V_CMP_NE_I64 (VOPC): peso 1, implementado</title><rect x="194.6" y="292.4" width="22.7" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GE_I64 (VOPC): peso 1, implementado</title><rect x="194.6" y="315.9" width="22.7" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_TRU_I64 (VOPC): peso 1, implementado</title><rect x="194.6" y="339.3" width="22.7" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_T_I64 (VOPC): peso 1, ausente</title><rect x="194.6" y="362.7" width="22.7" height="22.4" fill="#88919e"/>
+</g>
+<g><title>V_CMP_CLASS_F64 (VOPC): peso 1, ausente</title><rect x="194.6" y="386.1" width="22.7" height="22.4" fill="#88919e"/>
+</g>
+<g><title>V_CMP_LT_U16 (VOPC): peso 1, implementado</title><rect x="218.2" y="222.2" width="22.3" height="22.8" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_EQ_U16 (VOPC): peso 1, implementado</title><rect x="241.5" y="222.2" width="22.3" height="22.8" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LE_U16 (VOPC): peso 1, implementado</title><rect x="264.8" y="222.2" width="22.3" height="22.8" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GT_U16 (VOPC): peso 1, implementado</title><rect x="288.1" y="222.2" width="22.3" height="22.8" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NE_U16 (VOPC): peso 1, implementado</title><rect x="311.4" y="222.2" width="22.3" height="22.8" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GE_U16 (VOPC): peso 1, implementado</title><rect x="334.7" y="222.2" width="22.3" height="22.8" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_F_I64 (VOPC): peso 1, ausente</title><rect x="358.0" y="222.2" width="22.3" height="22.8" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_LT_I64 (VOPC): peso 1, ausente</title><rect x="381.3" y="222.2" width="22.3" height="22.8" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_EQ_I64 (VOPC): peso 1, implementado</title><rect x="218.2" y="246.0" width="22.7" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_LE_I64 (VOPC): peso 1, ausente</title><rect x="218.2" y="269.3" width="22.7" height="22.4" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_GT_I64 (VOPC): peso 1, ausente</title><rect x="218.2" y="292.7" width="22.7" height="22.4" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_LG_I64 (VOPC): peso 1, ausente</title><rect x="218.2" y="316.1" width="22.7" height="22.4" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_NE_I64 (VOPC): peso 1, ausente</title><rect x="218.2" y="339.4" width="22.7" height="22.4" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_GE_I64 (VOPC): peso 1, ausente</title><rect x="218.2" y="362.8" width="22.7" height="22.4" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_TRU_I64 (VOPC): peso 1, ausente</title><rect x="218.2" y="386.2" width="22.7" height="22.4" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_T_I64 (VOPC): peso 1, ausente</title><rect x="241.9" y="246.0" width="22.2" height="22.9" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_CLASS_F64 (VOPC): peso 1, ausente</title><rect x="265.2" y="246.0" width="22.2" height="22.9" fill="#88919e"/>
+</g>
+<g><title>V_CMP_F_U32 (VOPC): peso 1, implementado</title><rect x="288.4" y="246.0" width="22.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LT_U32 (VOPC): peso 1, implementado</title><rect x="311.6" y="246.0" width="22.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_EQ_U32 (VOPC): peso 1, implementado</title><rect x="334.9" y="246.0" width="22.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LE_U32 (VOPC): peso 1, implementado</title><rect x="358.1" y="246.0" width="22.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GT_U32 (VOPC): peso 1, implementado</title><rect x="381.3" y="246.0" width="22.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_NE_U32 (VOPC): peso 1, implementado</title><rect x="241.9" y="269.8" width="22.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GE_U32 (VOPC): peso 1, implementado</title><rect x="241.9" y="293.1" width="22.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_TRU_U32 (VOPC): peso 1, implementado</title><rect x="241.9" y="316.4" width="22.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_T_U32 (VOPC): peso 1, ausente</title><rect x="241.9" y="339.7" width="22.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>V_CMP_F_F16 (VOPC): peso 1, ausente</title><rect x="241.9" y="363.0" width="22.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>V_CMP_LT_F16 (VOPC): peso 1, ausente</title><rect x="241.9" y="386.2" width="22.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>V_CMP_EQ_F16 (VOPC): peso 1, ausente</title><rect x="265.7" y="269.8" width="22.1" height="23.0" fill="#88919e"/>
+</g>
+<g><title>V_CMP_LE_F16 (VOPC): peso 1, ausente</title><rect x="288.9" y="269.8" width="22.1" height="23.0" fill="#88919e"/>
+</g>
+<g><title>V_CMP_GT_F16 (VOPC): peso 1, ausente</title><rect x="312.0" y="269.8" width="22.1" height="23.0" fill="#88919e"/>
+</g>
+<g><title>V_CMP_LG_F16 (VOPC): peso 1, ausente</title><rect x="335.2" y="269.8" width="22.1" height="23.0" fill="#88919e"/>
+</g>
+<g><title>V_CMP_GE_F16 (VOPC): peso 1, ausente</title><rect x="358.3" y="269.8" width="22.1" height="23.0" fill="#88919e"/>
+</g>
+<g><title>V_CMP_O_F16 (VOPC): peso 1, ausente</title><rect x="381.4" y="269.8" width="22.1" height="23.0" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_F_U32 (VOPC): peso 1, implementado</title><rect x="265.7" y="293.8" width="22.9" height="22.2" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_LT_U32 (VOPC): peso 1, implementado</title><rect x="265.7" y="316.9" width="22.9" height="22.2" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_EQ_U32 (VOPC): peso 1, implementado</title><rect x="265.7" y="340.1" width="22.9" height="22.2" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_LE_U32 (VOPC): peso 1, implementado</title><rect x="265.7" y="363.2" width="22.9" height="22.2" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_GT_U32 (VOPC): peso 1, implementado</title><rect x="265.7" y="386.4" width="22.9" height="22.2" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_NE_U32 (VOPC): peso 1, implementado</title><rect x="289.7" y="293.8" width="22.0" height="23.1" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_GE_U32 (VOPC): peso 1, implementado</title><rect x="312.7" y="293.8" width="22.0" height="23.1" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_TRU_U32 (VOPC): peso 1, implementado</title><rect x="335.6" y="293.8" width="22.0" height="23.1" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_T_U32 (VOPC): peso 1, ausente</title><rect x="358.6" y="293.8" width="22.0" height="23.1" fill="#88919e"/>
+</g>
+<g><title>V_CMP_F_U64 (VOPC): peso 1, ausente</title><rect x="381.6" y="293.8" width="22.0" height="23.1" fill="#88919e"/>
+</g>
+<g><title>V_CMP_LT_U64 (VOPC): peso 1, implementado</title><rect x="289.7" y="317.9" width="23.2" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_EQ_U64 (VOPC): peso 1, implementado</title><rect x="289.7" y="340.8" width="23.2" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LE_U64 (VOPC): peso 1, ausente</title><rect x="289.7" y="363.7" width="23.2" height="21.9" fill="#88919e"/>
+</g>
+<g><title>V_CMP_GT_U64 (VOPC): peso 1, implementado</title><rect x="289.7" y="386.6" width="23.2" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_LG_U64 (VOPC): peso 1, ausente</title><rect x="313.9" y="317.9" width="21.7" height="23.4" fill="#88919e"/>
+</g>
+<g><title>V_CMP_NE_U64 (VOPC): peso 1, implementado</title><rect x="336.5" y="317.9" width="21.7" height="23.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CMP_GE_U64 (VOPC): peso 1, ausente</title><rect x="359.2" y="317.9" width="21.7" height="23.4" fill="#88919e"/>
+</g>
+<g><title>V_CMP_TRU_U64 (VOPC): peso 1, ausente</title><rect x="381.9" y="317.9" width="21.7" height="23.4" fill="#88919e"/>
+</g>
+<g><title>V_CMP_T_U64 (VOPC): peso 1, ausente</title><rect x="313.9" y="342.3" width="23.7" height="21.4" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_F_U64 (VOPC): peso 1, ausente</title><rect x="313.9" y="364.7" width="23.7" height="21.4" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_LT_U64 (VOPC): peso 1, ausente</title><rect x="313.9" y="387.1" width="23.7" height="21.4" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_EQ_U64 (VOPC): peso 1, implementado</title><rect x="338.6" y="342.3" width="21.0" height="24.2" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_LE_U64 (VOPC): peso 1, ausente</title><rect x="360.6" y="342.3" width="21.0" height="24.2" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_GT_U64 (VOPC): peso 1, ausente</title><rect x="382.6" y="342.3" width="21.0" height="24.2" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_LG_U64 (VOPC): peso 1, implementado</title><rect x="338.6" y="367.5" width="25.4" height="20.0" fill="#3dbb79"/>
+</g>
+<g><title>V_CMPX_NE_U64 (VOPC): peso 1, ausente</title><rect x="338.6" y="388.5" width="25.4" height="20.0" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_GE_U64 (VOPC): peso 1, ausente</title><rect x="365.0" y="367.5" width="18.8" height="27.0" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_TRU_U64 (VOPC): peso 1, ausente</title><rect x="384.8" y="367.5" width="18.8" height="27.0" fill="#88919e"/>
+</g>
+<g><title>V_CMPX_T_U64 (VOPC): peso 1, ausente</title><rect x="365.0" y="395.5" width="38.6" height="13.0" fill="#88919e"/>
+</g>
+<text x="9.0" y="76.0" fill="#e8ecf1" font-size="12" font-weight="600">VOPC</text>
+<rect x="4.0" y="411.5" width="402.6" height="206.5" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>DS_ADD_U32 (DS): peso 1, implementado</title><rect x="6.0" y="429.5" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_SUB_U32 (DS): peso 1, implementado</title><rect x="6.0" y="452.8" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_RSUB_U32 (DS): peso 1, ausente</title><rect x="6.0" y="476.1" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_INC_U32 (DS): peso 1, implementado</title><rect x="6.0" y="499.5" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_DEC_U32 (DS): peso 1, implementado</title><rect x="6.0" y="522.8" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_MIN_I32 (DS): peso 1, implementado</title><rect x="6.0" y="546.1" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_MAX_I32 (DS): peso 1, implementado</title><rect x="6.0" y="569.4" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_MIN_U32 (DS): peso 1, implementado</title><rect x="6.0" y="592.7" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_MAX_U32 (DS): peso 1, implementado</title><rect x="28.8" y="429.5" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_AND_B32 (DS): peso 1, implementado</title><rect x="28.8" y="452.8" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_OR_B32 (DS): peso 1, implementado</title><rect x="28.8" y="476.1" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_XOR_B32 (DS): peso 1, implementado</title><rect x="28.8" y="499.5" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_MSKOR_B32 (DS): peso 1, ausente</title><rect x="28.8" y="522.8" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_WRITE_B32 (DS): peso 1, implementado</title><rect x="28.8" y="546.1" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_WRITE2_B32 (DS): peso 1, implementado</title><rect x="28.8" y="569.4" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_WRITE2ST64_B32 (DS): peso 1, implementado</title><rect x="28.8" y="592.7" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_CMPST_B32 (DS): peso 1, implementado</title><rect x="51.6" y="429.5" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_CMPST_F32 (DS): peso 1, ausente</title><rect x="51.6" y="452.8" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_F32 (DS): peso 1, ausente</title><rect x="51.6" y="476.1" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_F32 (DS): peso 1, ausente</title><rect x="51.6" y="499.5" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_NOP (DS): peso 1, ausente</title><rect x="51.6" y="522.8" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_GWS_SEMA_RELEASE_ALL (DS): peso 1, ausente</title><rect x="51.6" y="546.1" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_GWS_INIT (DS): peso 1, ausente</title><rect x="51.6" y="569.4" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_GWS_SEMA_V (DS): peso 1, ausente</title><rect x="51.6" y="592.7" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_GWS_SEMA_BR (DS): peso 1, ausente</title><rect x="74.3" y="429.5" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_GWS_SEMA_P (DS): peso 1, ausente</title><rect x="74.3" y="452.8" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_GWS_BARRIER (DS): peso 1, ausente</title><rect x="74.3" y="476.1" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_WRITE_B8 (DS): peso 1, ausente</title><rect x="74.3" y="499.5" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_WRITE_B16 (DS): peso 1, implementado</title><rect x="74.3" y="522.8" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_ADD_RTN_U32 (DS): peso 1, implementado</title><rect x="74.3" y="546.1" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_SUB_RTN_U32 (DS): peso 1, implementado</title><rect x="74.3" y="569.4" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_RSUB_RTN_U32 (DS): peso 1, ausente</title><rect x="74.3" y="592.7" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_INC_RTN_U32 (DS): peso 1, ausente</title><rect x="97.1" y="429.5" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_DEC_RTN_U32 (DS): peso 1, ausente</title><rect x="97.1" y="452.8" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_RTN_I32 (DS): peso 1, ausente</title><rect x="97.1" y="476.1" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_RTN_I32 (DS): peso 1, ausente</title><rect x="97.1" y="499.5" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_RTN_U32 (DS): peso 1, implementado</title><rect x="97.1" y="522.8" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_MAX_RTN_U32 (DS): peso 1, implementado</title><rect x="97.1" y="546.1" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_AND_RTN_B32 (DS): peso 1, implementado</title><rect x="97.1" y="569.4" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_OR_RTN_B32 (DS): peso 1, implementado</title><rect x="97.1" y="592.7" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_XOR_RTN_B32 (DS): peso 1, implementado</title><rect x="119.9" y="429.5" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_MSKOR_RTN_B32 (DS): peso 1, ausente</title><rect x="119.9" y="452.8" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_WRXCHG_RTN_B32 (DS): peso 1, ausente</title><rect x="119.9" y="476.1" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_WRXCHG2_RTN_B32 (DS): peso 1, ausente</title><rect x="119.9" y="499.5" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_WRXCHG2ST64_RTN_B32 (DS): peso 1, ausente</title><rect x="119.9" y="522.8" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_CMPST_RTN_B32 (DS): peso 1, implementado</title><rect x="119.9" y="546.1" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_CMPST_RTN_F32 (DS): peso 1, ausente</title><rect x="119.9" y="569.4" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_RTN_F32 (DS): peso 1, ausente</title><rect x="119.9" y="592.7" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_RTN_F32 (DS): peso 1, ausente</title><rect x="142.7" y="429.5" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_WRAP_RTN_B32 (DS): peso 1, ausente</title><rect x="142.7" y="452.8" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_SWIZZLE_B32 (DS): peso 1, implementado</title><rect x="142.7" y="476.1" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_READ_B32 (DS): peso 1, implementado</title><rect x="142.7" y="499.5" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_READ2_B32 (DS): peso 1, implementado</title><rect x="142.7" y="522.8" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_READ2ST64_B32 (DS): peso 1, implementado</title><rect x="142.7" y="546.1" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_READ_I8 (DS): peso 1, ausente</title><rect x="142.7" y="569.4" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_READ_U8 (DS): peso 1, ausente</title><rect x="142.7" y="592.7" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_READ_I16 (DS): peso 1, ausente</title><rect x="165.4" y="429.5" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_READ_U16 (DS): peso 1, implementado</title><rect x="165.4" y="452.8" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_CONSUME (DS): peso 1, implementado</title><rect x="165.4" y="476.1" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_APPEND (DS): peso 1, implementado</title><rect x="165.4" y="499.5" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_ORDERED_COUNT (DS): peso 1, ausente</title><rect x="165.4" y="522.8" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_ADD_U64 (DS): peso 1, implementado</title><rect x="165.4" y="546.1" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_SUB_U64 (DS): peso 1, ausente</title><rect x="165.4" y="569.4" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_RSUB_U64 (DS): peso 1, ausente</title><rect x="165.4" y="592.7" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_INC_U64 (DS): peso 1, ausente</title><rect x="188.2" y="429.5" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_DEC_U64 (DS): peso 1, ausente</title><rect x="188.2" y="452.8" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_I64 (DS): peso 1, ausente</title><rect x="188.2" y="476.1" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_I64 (DS): peso 1, ausente</title><rect x="188.2" y="499.5" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_U64 (DS): peso 1, ausente</title><rect x="188.2" y="522.8" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_U64 (DS): peso 1, ausente</title><rect x="188.2" y="546.1" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_AND_B64 (DS): peso 1, ausente</title><rect x="188.2" y="569.4" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_OR_B64 (DS): peso 1, ausente</title><rect x="188.2" y="592.7" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_XOR_B64 (DS): peso 1, ausente</title><rect x="211.0" y="429.5" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MSKOR_B64 (DS): peso 1, ausente</title><rect x="211.0" y="452.8" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_WRITE_B64 (DS): peso 1, implementado</title><rect x="211.0" y="476.1" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_WRITE2_B64 (DS): peso 1, implementado</title><rect x="211.0" y="499.5" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_WRITE2ST64_B64 (DS): peso 1, implementado</title><rect x="211.0" y="522.8" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_CMPST_B64 (DS): peso 1, implementado</title><rect x="211.0" y="546.1" width="21.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>DS_CMPST_F64 (DS): peso 1, ausente</title><rect x="211.0" y="569.4" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_F64 (DS): peso 1, ausente</title><rect x="211.0" y="592.7" width="21.8" height="22.3" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_F64 (DS): peso 1, ausente</title><rect x="233.8" y="429.5" width="23.4" height="20.8" fill="#88919e"/>
+</g>
+<g><title>DS_ADD_RTN_U64 (DS): peso 1, ausente</title><rect x="258.2" y="429.5" width="23.4" height="20.8" fill="#88919e"/>
+</g>
+<g><title>DS_SUB_RTN_U64 (DS): peso 1, ausente</title><rect x="282.6" y="429.5" width="23.4" height="20.8" fill="#88919e"/>
+</g>
+<g><title>DS_RSUB_RTN_U64 (DS): peso 1, ausente</title><rect x="307.0" y="429.5" width="23.4" height="20.8" fill="#88919e"/>
+</g>
+<g><title>DS_INC_RTN_U64 (DS): peso 1, ausente</title><rect x="331.4" y="429.5" width="23.4" height="20.8" fill="#88919e"/>
+</g>
+<g><title>DS_DEC_RTN_U64 (DS): peso 1, ausente</title><rect x="355.8" y="429.5" width="23.4" height="20.8" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_RTN_I64 (DS): peso 1, ausente</title><rect x="380.2" y="429.5" width="23.4" height="20.8" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_RTN_I64 (DS): peso 1, ausente</title><rect x="233.8" y="451.3" width="21.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_RTN_U64 (DS): peso 1, ausente</title><rect x="233.8" y="474.8" width="21.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_RTN_U64 (DS): peso 1, ausente</title><rect x="233.8" y="498.3" width="21.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>DS_AND_RTN_B64 (DS): peso 1, ausente</title><rect x="233.8" y="521.9" width="21.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>DS_OR_RTN_B64 (DS): peso 1, ausente</title><rect x="233.8" y="545.4" width="21.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>DS_XOR_RTN_B64 (DS): peso 1, ausente</title><rect x="233.8" y="568.9" width="21.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>DS_MSKOR_RTN_B64 (DS): peso 1, ausente</title><rect x="233.8" y="592.5" width="21.6" height="22.5" fill="#88919e"/>
+</g>
+<g><title>DS_WRXCHG_RTN_B64 (DS): peso 1, ausente</title><rect x="256.3" y="451.3" width="23.7" height="20.5" fill="#88919e"/>
+</g>
+<g><title>DS_WRXCHG2_RTN_B64 (DS): peso 1, ausente</title><rect x="281.0" y="451.3" width="23.7" height="20.5" fill="#88919e"/>
+</g>
+<g><title>DS_WRXCHG2ST64_RTN_B64 (DS): peso 1, ausente</title><rect x="305.7" y="451.3" width="23.7" height="20.5" fill="#88919e"/>
+</g>
+<g><title>DS_CMPST_RTN_B64 (DS): peso 1, implementado</title><rect x="330.4" y="451.3" width="23.7" height="20.5" fill="#3dbb79"/>
+</g>
+<g><title>DS_CMPST_RTN_F64 (DS): peso 1, ausente</title><rect x="355.1" y="451.3" width="23.7" height="20.5" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_RTN_F64 (DS): peso 1, ausente</title><rect x="379.9" y="451.3" width="23.7" height="20.5" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_RTN_F64 (DS): peso 1, ausente</title><rect x="256.3" y="472.8" width="21.2" height="22.9" fill="#88919e"/>
+</g>
+<g><title>DS_READ_B64 (DS): peso 1, implementado</title><rect x="256.3" y="496.6" width="21.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>DS_READ2_B64 (DS): peso 1, implementado</title><rect x="256.3" y="520.5" width="21.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>DS_READ2ST64_B64 (DS): peso 1, implementado</title><rect x="256.3" y="544.4" width="21.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>DS_CONDXCHG32_RTN_B64 (DS): peso 1, ausente</title><rect x="256.3" y="568.3" width="21.2" height="22.9" fill="#88919e"/>
+</g>
+<g><title>DS_ADD_SRC2_U32 (DS): peso 1, ausente</title><rect x="256.3" y="592.1" width="21.2" height="22.9" fill="#88919e"/>
+</g>
+<g><title>DS_SUB_SRC2_U32 (DS): peso 1, ausente</title><rect x="278.6" y="472.8" width="24.2" height="20.1" fill="#88919e"/>
+</g>
+<g><title>DS_RSUB_SRC2_U32 (DS): peso 1, ausente</title><rect x="303.8" y="472.8" width="24.2" height="20.1" fill="#88919e"/>
+</g>
+<g><title>DS_INC_SRC2_U32 (DS): peso 1, ausente</title><rect x="329.0" y="472.8" width="24.2" height="20.1" fill="#88919e"/>
+</g>
+<g><title>DS_DEC_SRC2_U32 (DS): peso 1, ausente</title><rect x="354.2" y="472.8" width="24.2" height="20.1" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_SRC2_I32 (DS): peso 1, ausente</title><rect x="379.4" y="472.8" width="24.2" height="20.1" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_SRC2_I32 (DS): peso 1, ausente</title><rect x="278.6" y="493.8" width="20.7" height="23.4" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_SRC2_U32 (DS): peso 1, ausente</title><rect x="278.6" y="518.3" width="20.7" height="23.4" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_SRC2_U32 (DS): peso 1, ausente</title><rect x="278.6" y="542.7" width="20.7" height="23.4" fill="#88919e"/>
+</g>
+<g><title>DS_AND_SRC2_B32 (DS): peso 1, ausente</title><rect x="278.6" y="567.1" width="20.7" height="23.4" fill="#88919e"/>
+</g>
+<g><title>DS_OR_SRC2_B32 (DS): peso 1, ausente</title><rect x="278.6" y="591.6" width="20.7" height="23.4" fill="#88919e"/>
+</g>
+<g><title>DS_XOR_SRC2_B32 (DS): peso 1, ausente</title><rect x="300.3" y="493.8" width="19.9" height="24.5" fill="#88919e"/>
+</g>
+<g><title>DS_WRITE_SRC2_B32 (DS): peso 1, ausente</title><rect x="321.1" y="493.8" width="19.9" height="24.5" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_SRC2_F32 (DS): peso 1, ausente</title><rect x="342.0" y="493.8" width="19.9" height="24.5" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_SRC2_F32 (DS): peso 1, ausente</title><rect x="362.9" y="493.8" width="19.9" height="24.5" fill="#88919e"/>
+</g>
+<g><title>DS_ADD_SRC2_U64 (DS): peso 1, ausente</title><rect x="383.7" y="493.8" width="19.9" height="24.5" fill="#88919e"/>
+</g>
+<g><title>DS_SUB_SRC2_U64 (DS): peso 1, ausente</title><rect x="300.3" y="519.3" width="21.0" height="23.2" fill="#88919e"/>
+</g>
+<g><title>DS_RSUB_SRC2_U64 (DS): peso 1, ausente</title><rect x="300.3" y="543.5" width="21.0" height="23.2" fill="#88919e"/>
+</g>
+<g><title>DS_INC_SRC2_U64 (DS): peso 1, ausente</title><rect x="300.3" y="567.6" width="21.0" height="23.2" fill="#88919e"/>
+</g>
+<g><title>DS_DEC_SRC2_U64 (DS): peso 1, ausente</title><rect x="300.3" y="591.8" width="21.0" height="23.2" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_SRC2_I64 (DS): peso 1, ausente</title><rect x="322.2" y="519.3" width="19.6" height="24.8" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_SRC2_I64 (DS): peso 1, ausente</title><rect x="342.8" y="519.3" width="19.6" height="24.8" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_SRC2_U64 (DS): peso 1, ausente</title><rect x="363.4" y="519.3" width="19.6" height="24.8" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_SRC2_U64 (DS): peso 1, ausente</title><rect x="384.0" y="519.3" width="19.6" height="24.8" fill="#88919e"/>
+</g>
+<g><title>DS_AND_SRC2_B64 (DS): peso 1, ausente</title><rect x="322.2" y="545.1" width="21.5" height="22.6" fill="#88919e"/>
+</g>
+<g><title>DS_OR_SRC2_B64 (DS): peso 1, ausente</title><rect x="322.2" y="568.7" width="21.5" height="22.6" fill="#88919e"/>
+</g>
+<g><title>DS_XOR_SRC2_B64 (DS): peso 1, ausente</title><rect x="322.2" y="592.4" width="21.5" height="22.6" fill="#88919e"/>
+</g>
+<g><title>DS_WRITE_SRC2_B64 (DS): peso 1, ausente</title><rect x="344.7" y="545.1" width="19.0" height="25.6" fill="#88919e"/>
+</g>
+<g><title>DS_MIN_SRC2_F64 (DS): peso 1, ausente</title><rect x="364.6" y="545.1" width="19.0" height="25.6" fill="#88919e"/>
+</g>
+<g><title>DS_MAX_SRC2_F64 (DS): peso 1, ausente</title><rect x="384.6" y="545.1" width="19.0" height="25.6" fill="#88919e"/>
+</g>
+<g><title>DS_WRITE_B96 (DS): peso 1, ausente</title><rect x="344.7" y="571.7" width="23.0" height="21.2" fill="#88919e"/>
+</g>
+<g><title>DS_WRITE_B128 (DS): peso 1, ausente</title><rect x="344.7" y="593.8" width="23.0" height="21.2" fill="#88919e"/>
+</g>
+<g><title>DS_CONDXCHG32_RTN_B128 (DS): peso 1, ausente</title><rect x="368.6" y="571.7" width="17.0" height="28.6" fill="#88919e"/>
+</g>
+<g><title>DS_READ_B96 (DS): peso 1, ausente</title><rect x="386.6" y="571.7" width="17.0" height="28.6" fill="#88919e"/>
+</g>
+<g><title>DS_READ_B128 (DS): peso 1, ausente</title><rect x="368.6" y="601.2" width="34.9" height="13.8" fill="#88919e"/>
+</g>
+<text x="9.0" y="425.5" fill="#e8ecf1" font-size="12" font-weight="600">DS</text>
+<rect x="406.6" y="62.0" width="252.0" height="216.7" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>IMAGE_LOAD (MIMG): peso 1, implementado</title><rect x="408.6" y="80.0" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_LOAD_MIP (MIMG): peso 1, implementado</title><rect x="408.6" y="101.9" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_LOAD_PCK (MIMG): peso 1, ausente</title><rect x="408.6" y="123.7" width="23.3" height="20.9" fill="#88919e"/>
+</g>
+<g><title>IMAGE_LOAD_PCK_SGN (MIMG): peso 1, ausente</title><rect x="408.6" y="145.6" width="23.3" height="20.9" fill="#88919e"/>
+</g>
+<g><title>IMAGE_LOAD_MIP_PCK (MIMG): peso 1, ausente</title><rect x="408.6" y="167.4" width="23.3" height="20.9" fill="#88919e"/>
+</g>
+<g><title>IMAGE_LOAD_MIP_PCK_SGN (MIMG): peso 1, ausente</title><rect x="408.6" y="189.3" width="23.3" height="20.9" fill="#88919e"/>
+</g>
+<g><title>IMAGE_STORE (MIMG): peso 1, implementado</title><rect x="408.6" y="211.2" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_STORE_MIP (MIMG): peso 1, implementado</title><rect x="408.6" y="233.0" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_STORE_PCK (MIMG): peso 1, ausente</title><rect x="408.6" y="254.9" width="23.3" height="20.9" fill="#88919e"/>
+</g>
+<g><title>IMAGE_STORE_MIP_PCK (MIMG): peso 1, ausente</title><rect x="432.8" y="80.0" width="23.3" height="20.9" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GET_RESINFO (MIMG): peso 1, implementado</title><rect x="432.8" y="101.9" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_SWAP (MIMG): peso 1, implementado</title><rect x="432.8" y="123.7" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_CMPSWAP (MIMG): peso 1, implementado</title><rect x="432.8" y="145.6" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_ADD (MIMG): peso 1, implementado</title><rect x="432.8" y="167.4" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_SUB (MIMG): peso 1, ausente</title><rect x="432.8" y="189.3" width="23.3" height="20.9" fill="#88919e"/>
+</g>
+<g><title>IMAGE_ATOMIC_SMIN (MIMG): peso 1, implementado</title><rect x="432.8" y="211.2" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_UMIN (MIMG): peso 1, implementado</title><rect x="432.8" y="233.0" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_SMAX (MIMG): peso 1, implementado</title><rect x="432.8" y="254.9" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_UMAX (MIMG): peso 1, implementado</title><rect x="457.1" y="80.0" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_AND (MIMG): peso 1, implementado</title><rect x="457.1" y="101.9" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_OR (MIMG): peso 1, implementado</title><rect x="457.1" y="123.7" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_XOR (MIMG): peso 1, implementado</title><rect x="457.1" y="145.6" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_INC (MIMG): peso 1, implementado</title><rect x="457.1" y="167.4" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_DEC (MIMG): peso 1, implementado</title><rect x="457.1" y="189.3" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_FCMPSWAP (MIMG): peso 1, ausente</title><rect x="457.1" y="211.2" width="23.3" height="20.9" fill="#88919e"/>
+</g>
+<g><title>IMAGE_ATOMIC_FMIN (MIMG): peso 1, implementado</title><rect x="457.1" y="233.0" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_ATOMIC_FMAX (MIMG): peso 1, implementado</title><rect x="457.1" y="254.9" width="23.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE (MIMG): peso 1, implementado</title><rect x="481.4" y="80.0" width="20.9" height="23.2" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_CL (MIMG): peso 1, ausente</title><rect x="503.3" y="80.0" width="20.9" height="23.2" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_D (MIMG): peso 1, implementado</title><rect x="525.2" y="80.0" width="20.9" height="23.2" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_D_CL (MIMG): peso 1, ausente</title><rect x="547.1" y="80.0" width="20.9" height="23.2" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_L (MIMG): peso 1, implementado</title><rect x="569.0" y="80.0" width="20.9" height="23.2" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_B (MIMG): peso 1, implementado</title><rect x="590.9" y="80.0" width="20.9" height="23.2" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_B_CL (MIMG): peso 1, ausente</title><rect x="612.8" y="80.0" width="20.9" height="23.2" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_LZ (MIMG): peso 1, implementado</title><rect x="634.7" y="80.0" width="20.9" height="23.2" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_C (MIMG): peso 1, implementado</title><rect x="481.4" y="104.2" width="23.6" height="20.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_CL (MIMG): peso 1, ausente</title><rect x="481.4" y="125.8" width="23.6" height="20.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_D (MIMG): peso 1, ausente</title><rect x="481.4" y="147.3" width="23.6" height="20.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_D_CL (MIMG): peso 1, ausente</title><rect x="481.4" y="168.9" width="23.6" height="20.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_L (MIMG): peso 1, ausente</title><rect x="481.4" y="190.5" width="23.6" height="20.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_B (MIMG): peso 1, ausente</title><rect x="481.4" y="212.0" width="23.6" height="20.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_B_CL (MIMG): peso 1, ausente</title><rect x="481.4" y="233.6" width="23.6" height="20.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_LZ (MIMG): peso 1, implementado</title><rect x="481.4" y="255.2" width="23.6" height="20.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_O (MIMG): peso 1, implementado</title><rect x="505.9" y="104.2" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_CL_O (MIMG): peso 1, ausente</title><rect x="527.5" y="104.2" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_D_O (MIMG): peso 1, implementado</title><rect x="549.0" y="104.2" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_D_CL_O (MIMG): peso 1, ausente</title><rect x="570.5" y="104.2" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_L_O (MIMG): peso 1, implementado</title><rect x="592.0" y="104.2" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_B_O (MIMG): peso 1, implementado</title><rect x="613.5" y="104.2" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_B_CL_O (MIMG): peso 1, ausente</title><rect x="635.1" y="104.2" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_LZ_O (MIMG): peso 1, implementado</title><rect x="505.9" y="128.9" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_O (MIMG): peso 1, implementado</title><rect x="505.9" y="153.5" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_CL_O (MIMG): peso 1, ausente</title><rect x="505.9" y="178.2" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_D_O (MIMG): peso 1, ausente</title><rect x="505.9" y="202.8" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_D_CL_O (MIMG): peso 1, ausente</title><rect x="505.9" y="227.5" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_L_O (MIMG): peso 1, ausente</title><rect x="505.9" y="252.1" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_B_O (MIMG): peso 1, ausente</title><rect x="527.5" y="128.9" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_B_CL_O (MIMG): peso 1, ausente</title><rect x="549.0" y="128.9" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_LZ_O (MIMG): peso 1, implementado</title><rect x="570.5" y="128.9" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_GATHER4 (MIMG): peso 1, implementado</title><rect x="592.0" y="128.9" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_GATHER4_CL (MIMG): peso 1, ausente</title><rect x="613.5" y="128.9" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_L (MIMG): peso 1, implementado</title><rect x="635.1" y="128.9" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_GATHER4_B (MIMG): peso 1, ausente</title><rect x="527.5" y="153.5" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_B_CL (MIMG): peso 1, ausente</title><rect x="527.5" y="178.2" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_LZ (MIMG): peso 1, implementado</title><rect x="527.5" y="202.8" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_GATHER4_C (MIMG): peso 1, implementado</title><rect x="527.5" y="227.5" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_GATHER4_C_CL (MIMG): peso 1, ausente</title><rect x="527.5" y="252.1" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_C_L (MIMG): peso 1, implementado</title><rect x="549.0" y="153.5" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_GATHER4_C_B (MIMG): peso 1, ausente</title><rect x="570.5" y="153.5" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_C_B_CL (MIMG): peso 1, ausente</title><rect x="592.0" y="153.5" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_C_LZ (MIMG): peso 1, implementado</title><rect x="613.5" y="153.5" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_GATHER4_O (MIMG): peso 1, implementado</title><rect x="635.1" y="153.5" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_GATHER4_CL_O (MIMG): peso 1, ausente</title><rect x="549.0" y="178.2" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_L_O (MIMG): peso 1, ausente</title><rect x="549.0" y="202.8" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_B_O (MIMG): peso 1, ausente</title><rect x="549.0" y="227.5" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_B_CL_O (MIMG): peso 1, ausente</title><rect x="549.0" y="252.1" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_LZ_O (MIMG): peso 1, implementado</title><rect x="570.5" y="178.2" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_GATHER4_C_O (MIMG): peso 1, implementado</title><rect x="592.0" y="178.2" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_GATHER4_C_CL_O (MIMG): peso 1, ausente</title><rect x="613.5" y="178.2" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_C_L_O (MIMG): peso 1, ausente</title><rect x="635.1" y="178.2" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_C_B_O (MIMG): peso 1, ausente</title><rect x="570.5" y="202.8" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_C_B_CL_O (MIMG): peso 1, ausente</title><rect x="570.5" y="227.5" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_GATHER4_C_LZ_O (MIMG): peso 1, implementado</title><rect x="570.5" y="252.1" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_GET_LOD (MIMG): peso 1, implementado</title><rect x="592.0" y="202.8" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_CD (MIMG): peso 1, implementado</title><rect x="613.5" y="202.8" width="20.5" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>IMAGE_SAMPLE_CD_CL (MIMG): peso 1, ausente</title><rect x="635.1" y="202.8" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_CD (MIMG): peso 1, ausente</title><rect x="592.0" y="227.5" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_CD_CL (MIMG): peso 1, ausente</title><rect x="592.0" y="252.1" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_CD_O (MIMG): peso 1, ausente</title><rect x="613.5" y="227.5" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_CD_CL_O (MIMG): peso 1, ausente</title><rect x="635.1" y="227.5" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_CD_O (MIMG): peso 1, ausente</title><rect x="613.5" y="252.1" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<g><title>IMAGE_SAMPLE_C_CD_CL_O (MIMG): peso 1, ausente</title><rect x="635.1" y="252.1" width="20.5" height="23.6" fill="#88919e"/>
+</g>
+<text x="411.6" y="76.0" fill="#e8ecf1" font-size="12" font-weight="600">MIMG</text>
+<rect x="406.6" y="278.7" width="252.0" height="179.1" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>V_MAD_LEGACY_F32 (VOP3): peso 1, implementado</title><rect x="408.6" y="296.7" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MAD_F32 (VOP3): peso 1, implementado</title><rect x="408.6" y="319.5" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MAD_I32_I24 (VOP3): peso 1, implementado</title><rect x="408.6" y="342.2" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MAD_U32_U24 (VOP3): peso 1, implementado</title><rect x="408.6" y="364.9" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CUBEID_F32 (VOP3): peso 1, implementado</title><rect x="408.6" y="387.6" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CUBESC_F32 (VOP3): peso 1, implementado</title><rect x="408.6" y="410.4" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CUBETC_F32 (VOP3): peso 1, implementado</title><rect x="408.6" y="433.1" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_CUBEMA_F32 (VOP3): peso 1, implementado</title><rect x="431.4" y="296.7" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_BFE_U32 (VOP3): peso 1, implementado</title><rect x="431.4" y="319.5" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_BFE_I32 (VOP3): peso 1, implementado</title><rect x="431.4" y="342.2" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_BFI_B32 (VOP3): peso 1, implementado</title><rect x="431.4" y="364.9" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_FMA_F32 (VOP3): peso 1, implementado</title><rect x="431.4" y="387.6" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_FMA_F64 (VOP3): peso 1, implementado</title><rect x="431.4" y="410.4" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_LERP_U8 (VOP3): peso 1, ausente</title><rect x="431.4" y="433.1" width="21.8" height="21.7" fill="#88919e"/>
+</g>
+<g><title>V_ALIGNBIT_B32 (VOP3): peso 1, implementado</title><rect x="454.3" y="296.7" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_ALIGNBYTE_B32 (VOP3): peso 1, implementado</title><rect x="454.3" y="319.5" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MULLIT_F32 (VOP3): peso 1, ausente</title><rect x="454.3" y="342.2" width="21.8" height="21.7" fill="#88919e"/>
+</g>
+<g><title>V_MIN3_F32 (VOP3): peso 1, implementado</title><rect x="454.3" y="364.9" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MIN3_I32 (VOP3): peso 1, implementado</title><rect x="454.3" y="387.6" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MIN3_U32 (VOP3): peso 1, implementado</title><rect x="454.3" y="410.4" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MAX3_F32 (VOP3): peso 1, implementado</title><rect x="454.3" y="433.1" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MAX3_I32 (VOP3): peso 1, implementado</title><rect x="477.1" y="296.7" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MAX3_U32 (VOP3): peso 1, implementado</title><rect x="477.1" y="319.5" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MED3_F32 (VOP3): peso 1, implementado</title><rect x="477.1" y="342.2" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MED3_I32 (VOP3): peso 1, implementado</title><rect x="477.1" y="364.9" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MED3_U32 (VOP3): peso 1, implementado</title><rect x="477.1" y="387.6" width="21.8" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>V_SAD_U8 (VOP3): peso 1, ausente</title><rect x="477.1" y="410.4" width="21.8" height="21.7" fill="#88919e"/>
+</g>
+<g><title>V_SAD_HI_U8 (VOP3): peso 1, ausente</title><rect x="477.1" y="433.1" width="21.8" height="21.7" fill="#88919e"/>
+</g>
+<g><title>V_SAD_U16 (VOP3): peso 1, ausente</title><rect x="499.9" y="296.7" width="21.4" height="22.2" fill="#88919e"/>
+</g>
+<g><title>V_SAD_U32 (VOP3): peso 1, implementado</title><rect x="522.3" y="296.7" width="21.4" height="22.2" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_PK_U8_F32 (VOP3): peso 1, implementado</title><rect x="544.7" y="296.7" width="21.4" height="22.2" fill="#3dbb79"/>
+</g>
+<g><title>V_DIV_FIXUP_F32 (VOP3): peso 1, ausente</title><rect x="567.1" y="296.7" width="21.4" height="22.2" fill="#88919e"/>
+</g>
+<g><title>V_DIV_FIXUP_F64 (VOP3): peso 1, ausente</title><rect x="589.4" y="296.7" width="21.4" height="22.2" fill="#88919e"/>
+</g>
+<g><title>V_LSHL_B64 (VOP3): peso 1, implementado</title><rect x="611.8" y="296.7" width="21.4" height="22.2" fill="#3dbb79"/>
+</g>
+<g><title>V_LSHR_B64 (VOP3): peso 1, implementado</title><rect x="634.2" y="296.7" width="21.4" height="22.2" fill="#3dbb79"/>
+</g>
+<g><title>V_ASHR_I64 (VOP3): peso 1, implementado</title><rect x="499.9" y="319.9" width="21.9" height="21.6" fill="#3dbb79"/>
+</g>
+<g><title>V_ADD_F64 (VOP3): peso 1, implementado</title><rect x="499.9" y="342.6" width="21.9" height="21.6" fill="#3dbb79"/>
+</g>
+<g><title>V_MUL_F64 (VOP3): peso 1, implementado</title><rect x="499.9" y="365.2" width="21.9" height="21.6" fill="#3dbb79"/>
+</g>
+<g><title>V_MIN_F64 (VOP3): peso 1, implementado</title><rect x="499.9" y="387.9" width="21.9" height="21.6" fill="#3dbb79"/>
+</g>
+<g><title>V_MAX_F64 (VOP3): peso 1, implementado</title><rect x="499.9" y="410.5" width="21.9" height="21.6" fill="#3dbb79"/>
+</g>
+<g><title>V_LDEXP_F64 (VOP3): peso 1, ausente</title><rect x="499.9" y="433.2" width="21.9" height="21.6" fill="#88919e"/>
+</g>
+<g><title>V_MUL_LO_U32 (VOP3): peso 1, implementado</title><rect x="522.9" y="319.9" width="21.3" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>V_MUL_HI_U32 (VOP3): peso 1, implementado</title><rect x="545.1" y="319.9" width="21.3" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>V_MUL_LO_I32 (VOP3): peso 1, implementado</title><rect x="567.4" y="319.9" width="21.3" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>V_MUL_HI_I32 (VOP3): peso 1, implementado</title><rect x="589.7" y="319.9" width="21.3" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>V_DIV_SCALE_F32 (VOP3): peso 1, ausente</title><rect x="612.0" y="319.9" width="21.3" height="22.3" fill="#88919e"/>
+</g>
+<g><title>V_DIV_SCALE_F64 (VOP3): peso 1, ausente</title><rect x="634.3" y="319.9" width="21.3" height="22.3" fill="#88919e"/>
+</g>
+<g><title>V_DIV_FMAS_F32 (VOP3): peso 1, ausente</title><rect x="522.9" y="343.2" width="22.1" height="21.5" fill="#88919e"/>
+</g>
+<g><title>V_DIV_FMAS_F64 (VOP3): peso 1, ausente</title><rect x="522.9" y="365.7" width="22.1" height="21.5" fill="#88919e"/>
+</g>
+<g><title>V_MSAD_U8 (VOP3): peso 1, ausente</title><rect x="522.9" y="388.3" width="22.1" height="21.5" fill="#88919e"/>
+</g>
+<g><title>V_QSAD_U8 (VOP3): peso 1, ausente</title><rect x="522.9" y="410.8" width="22.1" height="21.5" fill="#88919e"/>
+</g>
+<g><title>V_QSAD_PK_U16_U8 (VOP3): peso 1, ausente</title><rect x="522.9" y="433.3" width="22.1" height="21.5" fill="#88919e"/>
+</g>
+<g><title>V_MQSAD_U8 (VOP3): peso 1, ausente</title><rect x="545.9" y="343.2" width="21.1" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_MQSAD_PK_U16_U8 (VOP3): peso 1, ausente</title><rect x="568.0" y="343.2" width="21.1" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_TRIG_PREOP_F64 (VOP3): peso 1, ausente</title><rect x="590.2" y="343.2" width="21.1" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_MQSAD_U32_U8 (VOP3): peso 1, ausente</title><rect x="612.3" y="343.2" width="21.1" height="22.5" fill="#88919e"/>
+</g>
+<g><title>V_MAD_U64_U32 (VOP3): peso 1, implementado</title><rect x="634.4" y="343.2" width="21.1" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_MAD_I64_I32 (VOP3): peso 1, ausente</title><rect x="545.9" y="366.7" width="22.3" height="21.3" fill="#88919e"/>
+</g>
+<g><title>V_ADD_NC_U16 (VOP3): peso 1, implementado</title><rect x="545.9" y="389.0" width="22.3" height="21.3" fill="#3dbb79"/>
+</g>
+<g><title>V_LSHRREV_B16 (VOP3): peso 1, implementado</title><rect x="545.9" y="411.2" width="22.3" height="21.3" fill="#3dbb79"/>
+</g>
+<g><title>V_ASHRREV_I16 (VOP3): peso 1, implementado</title><rect x="545.9" y="433.5" width="22.3" height="21.3" fill="#3dbb79"/>
+</g>
+<g><title>V_ADD_NC_I16 (VOP3): peso 1, implementado</title><rect x="569.2" y="366.7" width="20.8" height="22.8" fill="#3dbb79"/>
+</g>
+<g><title>V_SUB_NC_I16 (VOP3): peso 1, implementado</title><rect x="591.0" y="366.7" width="20.8" height="22.8" fill="#3dbb79"/>
+</g>
+<g><title>V_SUB_CO_U32 (VOP3): peso 1, ausente</title><rect x="612.9" y="366.7" width="20.8" height="22.8" fill="#88919e"/>
+</g>
+<g><title>V_LSHLREV_B16 (VOP3): peso 1, implementado</title><rect x="634.7" y="366.7" width="20.8" height="22.8" fill="#3dbb79"/>
+</g>
+<g><title>V_MAD_F16 (VOP3): peso 1, ausente</title><rect x="569.2" y="390.4" width="22.8" height="20.8" fill="#88919e"/>
+</g>
+<g><title>V_LSHL_ADD_U32 (VOP3): peso 1, implementado</title><rect x="569.2" y="412.2" width="22.8" height="20.8" fill="#3dbb79"/>
+</g>
+<g><title>V_ADD_LSHL_U32 (VOP3): peso 1, implementado</title><rect x="569.2" y="434.0" width="22.8" height="20.8" fill="#3dbb79"/>
+</g>
+<g><title>V_MIN3_F16 (VOP3): peso 1, implementado</title><rect x="593.0" y="390.4" width="20.2" height="23.5" fill="#3dbb79"/>
+</g>
+<g><title>V_MAX3_F16 (VOP3): peso 1, implementado</title><rect x="614.2" y="390.4" width="20.2" height="23.5" fill="#3dbb79"/>
+</g>
+<g><title>V_MED3_F16 (VOP3): peso 1, implementado</title><rect x="635.4" y="390.4" width="20.2" height="23.5" fill="#3dbb79"/>
+</g>
+<g><title>V_MAD_I16 (VOP3): peso 1, implementado</title><rect x="593.0" y="415.0" width="24.4" height="19.4" fill="#3dbb79"/>
+</g>
+<g><title>V_ADD3_U32 (VOP3): peso 1, implementado</title><rect x="593.0" y="435.4" width="24.4" height="19.4" fill="#3dbb79"/>
+</g>
+<g><title>V_LSHL_OR_B32 (VOP3): peso 1, implementado</title><rect x="618.4" y="415.0" width="18.1" height="26.2" fill="#3dbb79"/>
+</g>
+<g><title>V_AND_OR_B32 (VOP3): peso 1, implementado</title><rect x="637.5" y="415.0" width="18.1" height="26.2" fill="#3dbb79"/>
+</g>
+<g><title>V_OR3_B32 (VOP3): peso 1, implementado</title><rect x="618.4" y="442.2" width="37.1" height="12.6" fill="#3dbb79"/>
+</g>
+<text x="411.6" y="292.7" fill="#e8ecf1" font-size="12" font-weight="600">VOP3</text>
+<rect x="406.6" y="457.8" width="252.0" height="160.2" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>V_NOP (VOP1): peso 1, implementado</title><rect x="408.6" y="475.8" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_MOV_B32 (VOP1): peso 1, implementado</title><rect x="408.6" y="499.2" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_READFIRSTLANE_B32 (VOP1): peso 1, implementado</title><rect x="408.6" y="522.5" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_I32_F64 (VOP1): peso 1, implementado</title><rect x="408.6" y="545.9" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_F64_I32 (VOP1): peso 1, implementado</title><rect x="408.6" y="569.3" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_F32_I32 (VOP1): peso 1, implementado</title><rect x="408.6" y="592.6" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_F32_U32 (VOP1): peso 1, implementado</title><rect x="430.4" y="475.8" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_U32_F32 (VOP1): peso 1, implementado</title><rect x="430.4" y="499.2" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_I32_F32 (VOP1): peso 1, implementado</title><rect x="430.4" y="522.5" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_MOV_FED_B32 (VOP1): peso 1, ausente</title><rect x="430.4" y="545.9" width="20.9" height="22.4" fill="#88919e"/>
+</g>
+<g><title>V_CVT_F16_F32 (VOP1): peso 1, implementado</title><rect x="430.4" y="569.3" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_F32_F16 (VOP1): peso 1, implementado</title><rect x="430.4" y="592.6" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_RPI_I32_F32 (VOP1): peso 1, implementado</title><rect x="452.3" y="475.8" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_FLR_I32_F32 (VOP1): peso 1, implementado</title><rect x="452.3" y="499.2" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_OFF_F32_I4 (VOP1): peso 1, implementado</title><rect x="452.3" y="522.5" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_F32_F64 (VOP1): peso 1, implementado</title><rect x="452.3" y="545.9" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_F64_F32 (VOP1): peso 1, implementado</title><rect x="452.3" y="569.3" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_F32_UBYTE0 (VOP1): peso 1, implementado</title><rect x="452.3" y="592.6" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_F32_UBYTE1 (VOP1): peso 1, implementado</title><rect x="474.2" y="475.8" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_F32_UBYTE2 (VOP1): peso 1, implementado</title><rect x="474.2" y="499.2" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_F32_UBYTE3 (VOP1): peso 1, implementado</title><rect x="474.2" y="522.5" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_U32_F64 (VOP1): peso 1, ausente</title><rect x="474.2" y="545.9" width="20.9" height="22.4" fill="#88919e"/>
+</g>
+<g><title>V_CVT_F64_U32 (VOP1): peso 1, implementado</title><rect x="474.2" y="569.3" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_TRUNC_F64 (VOP1): peso 1, implementado</title><rect x="474.2" y="592.6" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CEIL_F64 (VOP1): peso 1, ausente</title><rect x="496.1" y="475.8" width="20.9" height="22.4" fill="#88919e"/>
+</g>
+<g><title>V_RNDNE_F64 (VOP1): peso 1, ausente</title><rect x="496.1" y="499.2" width="20.9" height="22.4" fill="#88919e"/>
+</g>
+<g><title>V_FLOOR_F64 (VOP1): peso 1, implementado</title><rect x="496.1" y="522.5" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_FRACT_F32 (VOP1): peso 1, implementado</title><rect x="496.1" y="545.9" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_TRUNC_F32 (VOP1): peso 1, implementado</title><rect x="496.1" y="569.3" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_CEIL_F32 (VOP1): peso 1, implementado</title><rect x="496.1" y="592.6" width="20.9" height="22.4" fill="#3dbb79"/>
+</g>
+<g><title>V_RNDNE_F32 (VOP1): peso 1, implementado</title><rect x="518.0" y="475.8" width="22.1" height="21.1" fill="#3dbb79"/>
+</g>
+<g><title>V_FLOOR_F32 (VOP1): peso 1, implementado</title><rect x="541.1" y="475.8" width="22.1" height="21.1" fill="#3dbb79"/>
+</g>
+<g><title>V_EXP_F32 (VOP1): peso 1, implementado</title><rect x="564.2" y="475.8" width="22.1" height="21.1" fill="#3dbb79"/>
+</g>
+<g><title>V_LOG_CLAMP_F32 (VOP1): peso 1, implementado</title><rect x="587.3" y="475.8" width="22.1" height="21.1" fill="#3dbb79"/>
+</g>
+<g><title>V_LOG_F32 (VOP1): peso 1, implementado</title><rect x="610.4" y="475.8" width="22.1" height="21.1" fill="#3dbb79"/>
+</g>
+<g><title>V_RCP_CLAMP_F32 (VOP1): peso 1, implementado</title><rect x="633.5" y="475.8" width="22.1" height="21.1" fill="#3dbb79"/>
+</g>
+<g><title>V_RCP_LEGACY_F32 (VOP1): peso 1, implementado</title><rect x="518.0" y="497.9" width="20.7" height="22.6" fill="#3dbb79"/>
+</g>
+<g><title>V_RCP_F32 (VOP1): peso 1, implementado</title><rect x="518.0" y="521.5" width="20.7" height="22.6" fill="#3dbb79"/>
+</g>
+<g><title>V_RCP_IFLAG_F32 (VOP1): peso 1, implementado</title><rect x="518.0" y="545.2" width="20.7" height="22.6" fill="#3dbb79"/>
+</g>
+<g><title>V_RSQ_CLAMP_F32 (VOP1): peso 1, implementado</title><rect x="518.0" y="568.8" width="20.7" height="22.6" fill="#3dbb79"/>
+</g>
+<g><title>V_RSQ_LEGACY_F32 (VOP1): peso 1, implementado</title><rect x="518.0" y="592.4" width="20.7" height="22.6" fill="#3dbb79"/>
+</g>
+<g><title>V_RSQ_F32 (VOP1): peso 1, implementado</title><rect x="539.6" y="497.9" width="22.4" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>V_RCP_F64 (VOP1): peso 1, implementado</title><rect x="563.0" y="497.9" width="22.4" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>V_RCP_CLAMP_F64 (VOP1): peso 1, ausente</title><rect x="586.4" y="497.9" width="22.4" height="20.9" fill="#88919e"/>
+</g>
+<g><title>V_RSQ_F64 (VOP1): peso 1, ausente</title><rect x="609.8" y="497.9" width="22.4" height="20.9" fill="#88919e"/>
+</g>
+<g><title>V_RSQ_CLAMP_F64 (VOP1): peso 1, ausente</title><rect x="633.2" y="497.9" width="22.4" height="20.9" fill="#88919e"/>
+</g>
+<g><title>V_SQRT_F32 (VOP1): peso 1, implementado</title><rect x="539.6" y="519.8" width="20.3" height="23.1" fill="#3dbb79"/>
+</g>
+<g><title>V_SQRT_F64 (VOP1): peso 1, ausente</title><rect x="539.6" y="543.8" width="20.3" height="23.1" fill="#88919e"/>
+</g>
+<g><title>V_SIN_F32 (VOP1): peso 1, implementado</title><rect x="539.6" y="567.9" width="20.3" height="23.1" fill="#3dbb79"/>
+</g>
+<g><title>V_COS_F32 (VOP1): peso 1, implementado</title><rect x="539.6" y="591.9" width="20.3" height="23.1" fill="#3dbb79"/>
+</g>
+<g><title>V_NOT_B32 (VOP1): peso 1, implementado</title><rect x="560.9" y="519.8" width="22.9" height="20.4" fill="#3dbb79"/>
+</g>
+<g><title>V_BFREV_B32 (VOP1): peso 1, implementado</title><rect x="584.8" y="519.8" width="22.9" height="20.4" fill="#3dbb79"/>
+</g>
+<g><title>V_FFBH_U32 (VOP1): peso 1, implementado</title><rect x="608.7" y="519.8" width="22.9" height="20.4" fill="#3dbb79"/>
+</g>
+<g><title>V_FFBL_B32 (VOP1): peso 1, implementado</title><rect x="632.7" y="519.8" width="22.9" height="20.4" fill="#3dbb79"/>
+</g>
+<g><title>V_FFBH_I32 (VOP1): peso 1, implementado</title><rect x="560.9" y="541.2" width="19.5" height="23.9" fill="#3dbb79"/>
+</g>
+<g><title>V_FREXP_EXP_I32_F64 (VOP1): peso 1, implementado</title><rect x="560.9" y="566.1" width="19.5" height="23.9" fill="#3dbb79"/>
+</g>
+<g><title>V_FREXP_MANT_F64 (VOP1): peso 1, implementado</title><rect x="560.9" y="591.1" width="19.5" height="23.9" fill="#3dbb79"/>
+</g>
+<g><title>V_FRACT_F64 (VOP1): peso 1, implementado</title><rect x="581.4" y="541.2" width="19.5" height="23.9" fill="#3dbb79"/>
+</g>
+<g><title>V_FREXP_EXP_I32_F32 (VOP1): peso 1, implementado</title><rect x="581.4" y="566.1" width="19.5" height="23.9" fill="#3dbb79"/>
+</g>
+<g><title>V_FREXP_MANT_F32 (VOP1): peso 1, implementado</title><rect x="581.4" y="591.1" width="19.5" height="23.9" fill="#3dbb79"/>
+</g>
+<g><title>V_CLREXCP (VOP1): peso 1, ausente</title><rect x="601.9" y="541.2" width="26.3" height="17.7" fill="#88919e"/>
+</g>
+<g><title>V_MOVRELD_B32 (VOP1): peso 1, implementado</title><rect x="629.2" y="541.2" width="26.3" height="17.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MOVRELS_B32 (VOP1): peso 1, implementado</title><rect x="601.9" y="559.9" width="26.3" height="17.7" fill="#3dbb79"/>
+</g>
+<g><title>V_MOVRELSD_B32 (VOP1): peso 1, implementado</title><rect x="629.2" y="559.9" width="26.3" height="17.7" fill="#3dbb79"/>
+</g>
+<g><title>V_LOG_LEGACY_F32 (VOP1): peso 1, ausente</title><rect x="601.9" y="578.6" width="26.3" height="17.7" fill="#88919e"/>
+</g>
+<g><title>V_EXP_LEGACY_F32 (VOP1): peso 1, ausente</title><rect x="601.9" y="597.3" width="26.3" height="17.7" fill="#88919e"/>
+</g>
+<g><title>V_RCP_F16 (VOP1): peso 1, ausente</title><rect x="629.2" y="578.6" width="26.3" height="17.7" fill="#88919e"/>
+</g>
+<g><title>V_SQRT_F16 (VOP1): peso 1, ausente</title><rect x="629.2" y="597.3" width="26.3" height="17.7" fill="#88919e"/>
+</g>
+<text x="411.6" y="471.8" fill="#e8ecf1" font-size="12" font-weight="600">VOP1</text>
+<rect x="658.6" y="62.0" width="170.2" height="198.8" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>V_CNDMASK_B32 (VOP2): peso 1, implementado</title><rect x="660.6" y="80.0" width="22.7" height="21.0" fill="#3dbb79"/>
+</g>
+<g><title>V_READLANE_B32 (VOP2): peso 1, implementado</title><rect x="684.3" y="80.0" width="22.7" height="21.0" fill="#3dbb79"/>
+</g>
+<g><title>V_WRITELANE_B32 (VOP2): peso 1, implementado</title><rect x="708.1" y="80.0" width="22.7" height="21.0" fill="#3dbb79"/>
+</g>
+<g><title>V_ADD_F32 (VOP2): peso 1, implementado</title><rect x="731.8" y="80.0" width="22.7" height="21.0" fill="#3dbb79"/>
+</g>
+<g><title>V_SUB_F32 (VOP2): peso 1, implementado</title><rect x="755.5" y="80.0" width="22.7" height="21.0" fill="#3dbb79"/>
+</g>
+<g><title>V_SUBREV_F32 (VOP2): peso 1, implementado</title><rect x="779.3" y="80.0" width="22.7" height="21.0" fill="#3dbb79"/>
+</g>
+<g><title>V_MAC_LEGACY_F32 (VOP2): peso 1, implementado</title><rect x="803.0" y="80.0" width="22.7" height="21.0" fill="#3dbb79"/>
+</g>
+<g><title>V_MUL_LEGACY_F32 (VOP2): peso 1, implementado</title><rect x="660.6" y="102.0" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>V_MUL_F32 (VOP2): peso 1, implementado</title><rect x="660.6" y="124.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>V_MUL_I32_I24 (VOP2): peso 1, implementado</title><rect x="660.6" y="146.8" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>V_MUL_HI_I32_I24 (VOP2): peso 1, ausente</title><rect x="660.6" y="169.2" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>V_MUL_U32_U24 (VOP2): peso 1, implementado</title><rect x="660.6" y="191.6" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>V_MUL_HI_U32_U24 (VOP2): peso 1, ausente</title><rect x="660.6" y="214.0" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>V_MIN_LEGACY_F32 (VOP2): peso 1, implementado</title><rect x="660.6" y="236.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>V_MAX_LEGACY_F32 (VOP2): peso 1, implementado</title><rect x="683.8" y="102.0" width="22.8" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>V_MIN_F32 (VOP2): peso 1, implementado</title><rect x="707.7" y="102.0" width="22.8" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>V_MAX_F32 (VOP2): peso 1, implementado</title><rect x="731.5" y="102.0" width="22.8" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>V_MIN_I32 (VOP2): peso 1, implementado</title><rect x="755.3" y="102.0" width="22.8" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>V_MAX_I32 (VOP2): peso 1, implementado</title><rect x="779.1" y="102.0" width="22.8" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>V_MIN_U32 (VOP2): peso 1, implementado</title><rect x="803.0" y="102.0" width="22.8" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>V_MAX_U32 (VOP2): peso 1, implementado</title><rect x="683.8" y="123.8" width="22.2" height="21.5" fill="#3dbb79"/>
+</g>
+<g><title>V_LSHR_B32 (VOP2): peso 1, implementado</title><rect x="683.8" y="146.3" width="22.2" height="21.5" fill="#3dbb79"/>
+</g>
+<g><title>V_LSHRREV_B32 (VOP2): peso 1, implementado</title><rect x="683.8" y="168.8" width="22.2" height="21.5" fill="#3dbb79"/>
+</g>
+<g><title>V_ASHR_I32 (VOP2): peso 1, implementado</title><rect x="683.8" y="191.3" width="22.2" height="21.5" fill="#3dbb79"/>
+</g>
+<g><title>V_ASHRREV_I32 (VOP2): peso 1, implementado</title><rect x="683.8" y="213.8" width="22.2" height="21.5" fill="#3dbb79"/>
+</g>
+<g><title>V_LSHL_B32 (VOP2): peso 1, implementado</title><rect x="683.8" y="236.3" width="22.2" height="21.5" fill="#3dbb79"/>
+</g>
+<g><title>V_LSHLREV_B32 (VOP2): peso 1, implementado</title><rect x="707.0" y="123.8" width="23.0" height="20.8" fill="#3dbb79"/>
+</g>
+<g><title>V_AND_B32 (VOP2): peso 1, implementado</title><rect x="731.0" y="123.8" width="23.0" height="20.8" fill="#3dbb79"/>
+</g>
+<g><title>V_OR_B32 (VOP2): peso 1, implementado</title><rect x="754.9" y="123.8" width="23.0" height="20.8" fill="#3dbb79"/>
+</g>
+<g><title>V_XOR_B32 (VOP2): peso 1, implementado</title><rect x="778.9" y="123.8" width="23.0" height="20.8" fill="#3dbb79"/>
+</g>
+<g><title>V_BFM_B32 (VOP2): peso 1, implementado</title><rect x="802.8" y="123.8" width="23.0" height="20.8" fill="#3dbb79"/>
+</g>
+<g><title>V_MAC_F32 (VOP2): peso 1, implementado</title><rect x="707.0" y="145.6" width="22.0" height="21.6" fill="#3dbb79"/>
+</g>
+<g><title>V_MADMK_F32 (VOP2): peso 1, implementado</title><rect x="707.0" y="168.3" width="22.0" height="21.6" fill="#3dbb79"/>
+</g>
+<g><title>V_MADAK_F32 (VOP2): peso 1, implementado</title><rect x="707.0" y="190.9" width="22.0" height="21.6" fill="#3dbb79"/>
+</g>
+<g><title>V_BCNT_U32_B32 (VOP2): peso 1, implementado</title><rect x="707.0" y="213.5" width="22.0" height="21.6" fill="#3dbb79"/>
+</g>
+<g><title>V_MBCNT_LO_U32_B32 (VOP2): peso 1, implementado</title><rect x="707.0" y="236.2" width="22.0" height="21.6" fill="#3dbb79"/>
+</g>
+<g><title>V_MBCNT_HI_U32_B32 (VOP2): peso 1, implementado</title><rect x="730.0" y="145.6" width="23.2" height="20.6" fill="#3dbb79"/>
+</g>
+<g><title>V_ADD_I32 (VOP2): peso 1, implementado</title><rect x="754.2" y="145.6" width="23.2" height="20.6" fill="#3dbb79"/>
+</g>
+<g><title>V_SUB_I32 (VOP2): peso 1, implementado</title><rect x="778.4" y="145.6" width="23.2" height="20.6" fill="#3dbb79"/>
+</g>
+<g><title>V_SUBREV_I32 (VOP2): peso 1, implementado</title><rect x="802.6" y="145.6" width="23.2" height="20.6" fill="#3dbb79"/>
+</g>
+<g><title>V_ADDC_U32 (VOP2): peso 1, implementado</title><rect x="730.0" y="167.2" width="21.8" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_SUBB_U32 (VOP2): peso 1, implementado</title><rect x="730.0" y="190.1" width="21.8" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_SUBBREV_U32 (VOP2): peso 1, implementado</title><rect x="730.0" y="213.0" width="21.8" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_LDEXP_F32 (VOP2): peso 1, implementado</title><rect x="730.0" y="235.9" width="21.8" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_PKACCUM_U8_F32 (VOP2): peso 1, ausente</title><rect x="752.8" y="167.2" width="23.7" height="20.1" fill="#88919e"/>
+</g>
+<g><title>V_CVT_PKNORM_I16_F32 (VOP2): peso 1, implementado</title><rect x="777.5" y="167.2" width="23.7" height="20.1" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_PKNORM_U16_F32 (VOP2): peso 1, implementado</title><rect x="802.1" y="167.2" width="23.7" height="20.1" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_PKRTZ_F16_F32 (VOP2): peso 1, implementado</title><rect x="752.8" y="188.3" width="21.2" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_PK_U16_U32 (VOP2): peso 1, implementado</title><rect x="752.8" y="211.8" width="21.2" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_CVT_PK_I16_I32 (VOP2): peso 1, implementado</title><rect x="752.8" y="235.3" width="21.2" height="22.5" fill="#3dbb79"/>
+</g>
+<g><title>V_ADD_F16 (VOP2): peso 1, implementado</title><rect x="775.0" y="188.3" width="24.9" height="19.1" fill="#3dbb79"/>
+</g>
+<g><title>V_SUB_F16 (VOP2): peso 1, implementado</title><rect x="800.9" y="188.3" width="24.9" height="19.1" fill="#3dbb79"/>
+</g>
+<g><title>V_SUBREV_F16 (VOP2): peso 1, ausente</title><rect x="775.0" y="208.5" width="19.7" height="24.2" fill="#88919e"/>
+</g>
+<g><title>V_MUL_F16 (VOP2): peso 1, implementado</title><rect x="775.0" y="233.6" width="19.7" height="24.2" fill="#3dbb79"/>
+</g>
+<g><title>V_MAX_F16 (VOP2): peso 1, implementado</title><rect x="795.7" y="208.5" width="30.1" height="15.8" fill="#3dbb79"/>
+</g>
+<g><title>V_MIN_F16 (VOP2): peso 1, implementado</title><rect x="795.7" y="225.3" width="30.1" height="15.8" fill="#3dbb79"/>
+</g>
+<g><title>V_LDEXP_F16 (VOP2): peso 1, ausente</title><rect x="795.7" y="242.0" width="30.1" height="15.8" fill="#88919e"/>
+</g>
+<text x="663.6" y="76.0" fill="#e8ecf1" font-size="12" font-weight="600">VOP2</text>
+<rect x="828.8" y="62.0" width="167.2" height="198.8" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>BUFFER_LOAD_FORMAT_X (MUBUF): peso 1, implementado</title><rect x="830.8" y="80.0" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_LOAD_FORMAT_XY (MUBUF): peso 1, implementado</title><rect x="854.1" y="80.0" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_LOAD_FORMAT_XYZ (MUBUF): peso 1, implementado</title><rect x="877.4" y="80.0" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_LOAD_FORMAT_XYZW (MUBUF): peso 1, implementado</title><rect x="900.7" y="80.0" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_STORE_FORMAT_X (MUBUF): peso 1, implementado</title><rect x="924.0" y="80.0" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_STORE_FORMAT_XY (MUBUF): peso 1, implementado</title><rect x="947.4" y="80.0" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_STORE_FORMAT_XYZ (MUBUF): peso 1, implementado</title><rect x="970.7" y="80.0" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_STORE_FORMAT_XYZW (MUBUF): peso 1, implementado</title><rect x="830.8" y="102.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_LOAD_UBYTE (MUBUF): peso 1, implementado</title><rect x="830.8" y="124.7" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_LOAD_SBYTE (MUBUF): peso 1, implementado</title><rect x="830.8" y="147.1" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_LOAD_USHORT (MUBUF): peso 1, implementado</title><rect x="830.8" y="169.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_LOAD_SSHORT (MUBUF): peso 1, implementado</title><rect x="830.8" y="191.8" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_LOAD_DWORD (MUBUF): peso 1, implementado</title><rect x="830.8" y="214.1" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_LOAD_DWORDX2 (MUBUF): peso 1, implementado</title><rect x="830.8" y="236.5" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_LOAD_DWORDX4 (MUBUF): peso 1, implementado</title><rect x="854.1" y="102.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_LOAD_DWORDX3 (MUBUF): peso 1, implementado</title><rect x="877.4" y="102.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_STORE_BYTE (MUBUF): peso 1, implementado</title><rect x="900.7" y="102.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_STORE_SHORT (MUBUF): peso 1, implementado</title><rect x="924.0" y="102.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_STORE_DWORD (MUBUF): peso 1, implementado</title><rect x="947.4" y="102.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_STORE_DWORDX2 (MUBUF): peso 1, implementado</title><rect x="970.7" y="102.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_STORE_DWORDX4 (MUBUF): peso 1, implementado</title><rect x="854.1" y="124.7" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_STORE_DWORDX3 (MUBUF): peso 1, implementado</title><rect x="854.1" y="147.1" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_SWAP (MUBUF): peso 1, implementado</title><rect x="854.1" y="169.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_CMPSWAP (MUBUF): peso 1, implementado</title><rect x="854.1" y="191.8" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_ADD (MUBUF): peso 1, implementado</title><rect x="854.1" y="214.1" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_SUB (MUBUF): peso 1, ausente</title><rect x="854.1" y="236.5" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_ATOMIC_SMIN (MUBUF): peso 1, implementado</title><rect x="877.4" y="124.7" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_UMIN (MUBUF): peso 1, implementado</title><rect x="900.7" y="124.7" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_SMAX (MUBUF): peso 1, implementado</title><rect x="924.0" y="124.7" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_UMAX (MUBUF): peso 1, implementado</title><rect x="947.4" y="124.7" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_AND (MUBUF): peso 1, implementado</title><rect x="970.7" y="124.7" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_OR (MUBUF): peso 1, implementado</title><rect x="877.4" y="147.1" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_XOR (MUBUF): peso 1, implementado</title><rect x="877.4" y="169.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_INC (MUBUF): peso 1, implementado</title><rect x="877.4" y="191.8" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_DEC (MUBUF): peso 1, implementado</title><rect x="877.4" y="214.1" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_FCMPSWAP (MUBUF): peso 1, implementado</title><rect x="877.4" y="236.5" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_FMIN (MUBUF): peso 1, implementado</title><rect x="900.7" y="147.1" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_FMAX (MUBUF): peso 1, implementado</title><rect x="924.0" y="147.1" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_SWAP_X2 (MUBUF): peso 1, ausente</title><rect x="947.4" y="147.1" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_ATOMIC_CMPSWAP_X2 (MUBUF): peso 1, ausente</title><rect x="970.7" y="147.1" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_ATOMIC_ADD_X2 (MUBUF): peso 1, ausente</title><rect x="900.7" y="169.4" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_ATOMIC_SUB_X2 (MUBUF): peso 1, ausente</title><rect x="900.7" y="191.8" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_ATOMIC_SMIN_X2 (MUBUF): peso 1, implementado</title><rect x="900.7" y="214.1" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_UMIN_X2 (MUBUF): peso 1, implementado</title><rect x="900.7" y="236.5" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_SMAX_X2 (MUBUF): peso 1, implementado</title><rect x="924.0" y="169.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_UMAX_X2 (MUBUF): peso 1, implementado</title><rect x="947.4" y="169.4" width="22.3" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>BUFFER_ATOMIC_AND_X2 (MUBUF): peso 1, ausente</title><rect x="970.7" y="169.4" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_ATOMIC_OR_X2 (MUBUF): peso 1, ausente</title><rect x="924.0" y="191.8" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_ATOMIC_XOR_X2 (MUBUF): peso 1, ausente</title><rect x="924.0" y="214.1" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_ATOMIC_INC_X2 (MUBUF): peso 1, ausente</title><rect x="924.0" y="236.5" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_ATOMIC_DEC_X2 (MUBUF): peso 1, ausente</title><rect x="947.4" y="191.8" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_ATOMIC_FCMPSWAP_X2 (MUBUF): peso 1, ausente</title><rect x="970.7" y="191.8" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_ATOMIC_FMIN_X2 (MUBUF): peso 1, ausente</title><rect x="947.4" y="214.1" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_ATOMIC_FMAX_X2 (MUBUF): peso 1, ausente</title><rect x="947.4" y="236.5" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_WBINVL1_SC (MUBUF): peso 1, ausente</title><rect x="970.7" y="214.1" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<g><title>BUFFER_WBINVL1 (MUBUF): peso 1, ausente</title><rect x="970.7" y="236.5" width="22.3" height="21.4" fill="#88919e"/>
+</g>
+<text x="833.8" y="76.0" fill="#e8ecf1" font-size="12" font-weight="600">MUBUF</text>
+<rect x="658.6" y="260.8" width="181.4" height="163.6" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>S_MOV_B32 (SOP1): peso 1, implementado</title><rect x="660.6" y="278.8" width="20.3" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>S_MOV_B64 (SOP1): peso 1, implementado</title><rect x="660.6" y="302.8" width="20.3" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>S_CMOV_B32 (SOP1): peso 1, ausente</title><rect x="660.6" y="326.7" width="20.3" height="22.9" fill="#88919e"/>
+</g>
+<g><title>S_CMOV_B64 (SOP1): peso 1, ausente</title><rect x="660.6" y="350.6" width="20.3" height="22.9" fill="#88919e"/>
+</g>
+<g><title>S_NOT_B32 (SOP1): peso 1, implementado</title><rect x="660.6" y="374.6" width="20.3" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>S_NOT_B64 (SOP1): peso 1, implementado</title><rect x="660.6" y="398.5" width="20.3" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>S_WQM_B32 (SOP1): peso 1, ausente</title><rect x="681.9" y="278.8" width="20.3" height="22.9" fill="#88919e"/>
+</g>
+<g><title>S_WQM_B64 (SOP1): peso 1, implementado</title><rect x="681.9" y="302.8" width="20.3" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>S_BREV_B32 (SOP1): peso 1, implementado</title><rect x="681.9" y="326.7" width="20.3" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>S_BREV_B64 (SOP1): peso 1, ausente</title><rect x="681.9" y="350.6" width="20.3" height="22.9" fill="#88919e"/>
+</g>
+<g><title>S_BCNT0_I32_B32 (SOP1): peso 1, ausente</title><rect x="681.9" y="374.6" width="20.3" height="22.9" fill="#88919e"/>
+</g>
+<g><title>S_BCNT0_I32_B64 (SOP1): peso 1, ausente</title><rect x="681.9" y="398.5" width="20.3" height="22.9" fill="#88919e"/>
+</g>
+<g><title>S_BCNT1_I32_B32 (SOP1): peso 1, implementado</title><rect x="703.1" y="278.8" width="21.5" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>S_BCNT1_I32_B64 (SOP1): peso 1, implementado</title><rect x="725.6" y="278.8" width="21.5" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>S_FF0_I32_B32 (SOP1): peso 1, ausente</title><rect x="748.1" y="278.8" width="21.5" height="21.7" fill="#88919e"/>
+</g>
+<g><title>S_FF0_I32_B64 (SOP1): peso 1, ausente</title><rect x="770.6" y="278.8" width="21.5" height="21.7" fill="#88919e"/>
+</g>
+<g><title>S_FF1_I32_B32 (SOP1): peso 1, implementado</title><rect x="793.0" y="278.8" width="21.5" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>S_FF1_I32_B64 (SOP1): peso 1, implementado</title><rect x="815.5" y="278.8" width="21.5" height="21.7" fill="#3dbb79"/>
+</g>
+<g><title>S_FLBIT_I32_B32 (SOP1): peso 1, implementado</title><rect x="703.1" y="301.5" width="20.1" height="23.2" fill="#3dbb79"/>
+</g>
+<g><title>S_FLBIT_I32_B64 (SOP1): peso 1, implementado</title><rect x="703.1" y="325.7" width="20.1" height="23.2" fill="#3dbb79"/>
+</g>
+<g><title>S_FLBIT_I32 (SOP1): peso 1, ausente</title><rect x="703.1" y="349.9" width="20.1" height="23.2" fill="#88919e"/>
+</g>
+<g><title>S_FLBIT_I32_I64 (SOP1): peso 1, ausente</title><rect x="703.1" y="374.1" width="20.1" height="23.2" fill="#88919e"/>
+</g>
+<g><title>S_SEXT_I32_I8 (SOP1): peso 1, ausente</title><rect x="703.1" y="398.3" width="20.1" height="23.2" fill="#88919e"/>
+</g>
+<g><title>S_SEXT_I32_I16 (SOP1): peso 1, ausente</title><rect x="724.2" y="301.5" width="21.8" height="21.4" fill="#88919e"/>
+</g>
+<g><title>S_BITSET0_B32 (SOP1): peso 1, implementado</title><rect x="747.0" y="301.5" width="21.8" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>S_BITSET0_B64 (SOP1): peso 1, implementado</title><rect x="769.7" y="301.5" width="21.8" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>S_BITSET1_B32 (SOP1): peso 1, implementado</title><rect x="792.5" y="301.5" width="21.8" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>S_BITSET1_B64 (SOP1): peso 1, implementado</title><rect x="815.2" y="301.5" width="21.8" height="21.4" fill="#3dbb79"/>
+</g>
+<g><title>S_GETPC_B64 (SOP1): peso 1, implementado</title><rect x="724.2" y="323.9" width="19.7" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>S_SETPC_B64 (SOP1): peso 1, implementado</title><rect x="724.2" y="348.5" width="19.7" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>S_SWAPPC_B64 (SOP1): peso 1, implementado</title><rect x="724.2" y="373.2" width="19.7" height="23.6" fill="#3dbb79"/>
+</g>
+<g><title>S_RFE_B64 (SOP1): peso 1, ausente</title><rect x="724.2" y="397.8" width="19.7" height="23.6" fill="#88919e"/>
+</g>
+<g><title>S_AND_SAVEEXEC_B64 (SOP1): peso 1, implementado</title><rect x="744.9" y="323.9" width="22.3" height="20.9" fill="#3dbb79"/>
+</g>
+<g><title>S_OR_SAVEEXEC_B64 (SOP1): peso 1, ausente</title><rect x="768.2" y="323.9" width="22.3" height="20.9" fill="#88919e"/>
+</g>
+<g><title>S_XOR_SAVEEXEC_B64 (SOP1): peso 1, ausente</title><rect x="791.4" y="323.9" width="22.3" height="20.9" fill="#88919e"/>
+</g>
+<g><title>S_ANDN2_SAVEEXEC_B64 (SOP1): peso 1, ausente</title><rect x="814.7" y="323.9" width="22.3" height="20.9" fill="#88919e"/>
+</g>
+<g><title>S_ORN2_SAVEEXEC_B64 (SOP1): peso 1, implementado</title><rect x="744.9" y="345.8" width="18.9" height="24.6" fill="#3dbb79"/>
+</g>
+<g><title>S_NAND_SAVEEXEC_B64 (SOP1): peso 1, ausente</title><rect x="744.9" y="371.4" width="18.9" height="24.6" fill="#88919e"/>
+</g>
+<g><title>S_NOR_SAVEEXEC_B64 (SOP1): peso 1, ausente</title><rect x="744.9" y="396.9" width="18.9" height="24.6" fill="#88919e"/>
+</g>
+<g><title>S_XNOR_SAVEEXEC_B64 (SOP1): peso 1, ausente</title><rect x="764.8" y="345.8" width="23.4" height="19.9" fill="#88919e"/>
+</g>
+<g><title>S_QUADMASK_B32 (SOP1): peso 1, ausente</title><rect x="789.2" y="345.8" width="23.4" height="19.9" fill="#88919e"/>
+</g>
+<g><title>S_QUADMASK_B64 (SOP1): peso 1, ausente</title><rect x="813.6" y="345.8" width="23.4" height="19.9" fill="#88919e"/>
+</g>
+<g><title>S_MOVRELS_B32 (SOP1): peso 1, ausente</title><rect x="764.8" y="366.7" width="26.4" height="17.6" fill="#88919e"/>
+</g>
+<g><title>S_MOVRELS_B64 (SOP1): peso 1, ausente</title><rect x="764.8" y="385.3" width="26.4" height="17.6" fill="#88919e"/>
+</g>
+<g><title>S_MOVRELD_B32 (SOP1): peso 1, ausente</title><rect x="764.8" y="403.9" width="26.4" height="17.6" fill="#88919e"/>
+</g>
+<g><title>S_MOVRELD_B64 (SOP1): peso 1, ausente</title><rect x="792.3" y="366.7" width="21.9" height="21.3" fill="#88919e"/>
+</g>
+<g><title>S_CBRANCH_JOIN (SOP1): peso 1, ausente</title><rect x="815.1" y="366.7" width="21.9" height="21.3" fill="#88919e"/>
+</g>
+<g><title>S_MOV_REGRD_B32 (SOP1): peso 1, ausente</title><rect x="792.3" y="389.0" width="29.5" height="15.7" fill="#88919e"/>
+</g>
+<g><title>S_ABS_I32 (SOP1): peso 1, implementado</title><rect x="792.3" y="405.7" width="29.5" height="15.7" fill="#3dbb79"/>
+</g>
+<g><title>S_MOV_FED_B32 (SOP1): peso 1, ausente</title><rect x="822.7" y="389.0" width="14.2" height="32.4" fill="#88919e"/>
+</g>
+<text x="663.6" y="274.8" fill="#e8ecf1" font-size="12" font-weight="600">SOP1</text>
+<rect x="840.0" y="260.8" width="156.0" height="163.6" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>S_ADD_U32 (SOP2): peso 1, implementado</title><rect x="842.0" y="278.8" width="20.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>S_SUB_U32 (SOP2): peso 1, implementado</title><rect x="842.0" y="302.8" width="20.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>S_ADD_I32 (SOP2): peso 1, implementado</title><rect x="842.0" y="326.7" width="20.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>S_SUB_I32 (SOP2): peso 1, implementado</title><rect x="842.0" y="350.6" width="20.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>S_ADDC_U32 (SOP2): peso 1, implementado</title><rect x="842.0" y="374.6" width="20.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>S_SUBB_U32 (SOP2): peso 1, implementado</title><rect x="842.0" y="398.5" width="20.2" height="22.9" fill="#3dbb79"/>
+</g>
+<g><title>S_MIN_I32 (SOP2): peso 1, implementado</title><rect x="863.2" y="278.8" width="20.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>S_MIN_U32 (SOP2): peso 1, implementado</title><rect x="885.0" y="278.8" width="20.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>S_MAX_I32 (SOP2): peso 1, implementado</title><rect x="906.8" y="278.8" width="20.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>S_MAX_U32 (SOP2): peso 1, implementado</title><rect x="928.6" y="278.8" width="20.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>S_CSELECT_B32 (SOP2): peso 1, implementado</title><rect x="950.4" y="278.8" width="20.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>S_CSELECT_B64 (SOP2): peso 1, implementado</title><rect x="972.2" y="278.8" width="20.8" height="22.3" fill="#3dbb79"/>
+</g>
+<g><title>S_AND_B32 (SOP2): peso 1, implementado</title><rect x="863.2" y="302.1" width="20.1" height="23.1" fill="#3dbb79"/>
+</g>
+<g><title>S_AND_B64 (SOP2): peso 1, implementado</title><rect x="863.2" y="326.2" width="20.1" height="23.1" fill="#3dbb79"/>
+</g>
+<g><title>S_OR_B32 (SOP2): peso 1, implementado</title><rect x="863.2" y="350.3" width="20.1" height="23.1" fill="#3dbb79"/>
+</g>
+<g><title>S_OR_B64 (SOP2): peso 1, implementado</title><rect x="863.2" y="374.3" width="20.1" height="23.1" fill="#3dbb79"/>
+</g>
+<g><title>S_XOR_B32 (SOP2): peso 1, implementado</title><rect x="863.2" y="398.4" width="20.1" height="23.1" fill="#3dbb79"/>
+</g>
+<g><title>S_XOR_B64 (SOP2): peso 1, implementado</title><rect x="884.3" y="302.1" width="20.9" height="22.1" fill="#3dbb79"/>
+</g>
+<g><title>S_ANDN2_B32 (SOP2): peso 1, implementado</title><rect x="906.2" y="302.1" width="20.9" height="22.1" fill="#3dbb79"/>
+</g>
+<g><title>S_ANDN2_B64 (SOP2): peso 1, implementado</title><rect x="928.2" y="302.1" width="20.9" height="22.1" fill="#3dbb79"/>
+</g>
+<g><title>S_ORN2_B32 (SOP2): peso 1, ausente</title><rect x="950.1" y="302.1" width="20.9" height="22.1" fill="#88919e"/>
+</g>
+<g><title>S_ORN2_B64 (SOP2): peso 1, implementado</title><rect x="972.1" y="302.1" width="20.9" height="22.1" fill="#3dbb79"/>
+</g>
+<g><title>S_NAND_B32 (SOP2): peso 1, implementado</title><rect x="884.3" y="325.3" width="19.9" height="23.3" fill="#3dbb79"/>
+</g>
+<g><title>S_NAND_B64 (SOP2): peso 1, implementado</title><rect x="884.3" y="349.6" width="19.9" height="23.3" fill="#3dbb79"/>
+</g>
+<g><title>S_NOR_B32 (SOP2): peso 1, ausente</title><rect x="884.3" y="373.9" width="19.9" height="23.3" fill="#88919e"/>
+</g>
+<g><title>S_NOR_B64 (SOP2): peso 1, implementado</title><rect x="884.3" y="398.2" width="19.9" height="23.3" fill="#3dbb79"/>
+</g>
+<g><title>S_XNOR_B32 (SOP2): peso 1, ausente</title><rect x="905.2" y="325.3" width="21.2" height="21.9" fill="#88919e"/>
+</g>
+<g><title>S_XNOR_B64 (SOP2): peso 1, implementado</title><rect x="927.4" y="325.3" width="21.2" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>S_LSHL_B32 (SOP2): peso 1, implementado</title><rect x="949.6" y="325.3" width="21.2" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>S_LSHL_B64 (SOP2): peso 1, implementado</title><rect x="971.8" y="325.3" width="21.2" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>S_LSHR_B32 (SOP2): peso 1, implementado</title><rect x="905.2" y="348.1" width="19.5" height="23.8" fill="#3dbb79"/>
+</g>
+<g><title>S_LSHR_B64 (SOP2): peso 1, ausente</title><rect x="905.2" y="372.9" width="19.5" height="23.8" fill="#88919e"/>
+</g>
+<g><title>S_ASHR_I32 (SOP2): peso 1, implementado</title><rect x="905.2" y="397.7" width="19.5" height="23.8" fill="#3dbb79"/>
+</g>
+<g><title>S_ASHR_I64 (SOP2): peso 1, implementado</title><rect x="925.7" y="348.1" width="21.8" height="21.3" fill="#3dbb79"/>
+</g>
+<g><title>S_BFM_B32 (SOP2): peso 1, implementado</title><rect x="948.5" y="348.1" width="21.8" height="21.3" fill="#3dbb79"/>
+</g>
+<g><title>S_BFM_B64 (SOP2): peso 1, implementado</title><rect x="971.2" y="348.1" width="21.8" height="21.3" fill="#3dbb79"/>
+</g>
+<g><title>S_MUL_I32 (SOP2): peso 1, implementado</title><rect x="925.7" y="370.4" width="18.5" height="25.0" fill="#3dbb79"/>
+</g>
+<g><title>S_BFE_U32 (SOP2): peso 1, implementado</title><rect x="925.7" y="396.4" width="18.5" height="25.0" fill="#3dbb79"/>
+</g>
+<g><title>S_BFE_I32 (SOP2): peso 1, implementado</title><rect x="945.2" y="370.4" width="23.4" height="19.8" fill="#3dbb79"/>
+</g>
+<g><title>S_BFE_U64 (SOP2): peso 1, ausente</title><rect x="969.6" y="370.4" width="23.4" height="19.8" fill="#88919e"/>
+</g>
+<g><title>S_BFE_I64 (SOP2): peso 1, ausente</title><rect x="945.2" y="391.2" width="15.3" height="30.2" fill="#88919e"/>
+</g>
+<g><title>S_CBRANCH_G_FORK (SOP2): peso 1, ausente</title><rect x="961.5" y="391.2" width="15.3" height="30.2" fill="#88919e"/>
+</g>
+<g><title>S_ABSDIFF_I32 (SOP2): peso 1, implementado</title><rect x="977.7" y="391.2" width="15.3" height="30.2" fill="#3dbb79"/>
+</g>
+<text x="845.0" y="274.8" fill="#e8ecf1" font-size="12" font-weight="600">SOP2</text>
+<rect x="658.6" y="424.5" width="147.2" height="104.8" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>S_NOP (SOPP): peso 1, implementado</title><rect x="660.6" y="442.5" width="21.0" height="20.2" fill="#3dbb79"/>
+</g>
+<g><title>S_ENDPGM (SOPP): peso 1, implementado</title><rect x="660.6" y="463.7" width="21.0" height="20.2" fill="#3dbb79"/>
+</g>
+<g><title>S_BRANCH (SOPP): peso 1, implementado</title><rect x="660.6" y="484.9" width="21.0" height="20.2" fill="#3dbb79"/>
+</g>
+<g><title>S_CBRANCH_SCC0 (SOPP): peso 1, implementado</title><rect x="660.6" y="506.1" width="21.0" height="20.2" fill="#3dbb79"/>
+</g>
+<g><title>S_CBRANCH_SCC1 (SOPP): peso 1, implementado</title><rect x="682.6" y="442.5" width="21.0" height="20.2" fill="#3dbb79"/>
+</g>
+<g><title>S_CBRANCH_VCCZ (SOPP): peso 1, implementado</title><rect x="682.6" y="463.7" width="21.0" height="20.2" fill="#3dbb79"/>
+</g>
+<g><title>S_CBRANCH_VCCNZ (SOPP): peso 1, implementado</title><rect x="682.6" y="484.9" width="21.0" height="20.2" fill="#3dbb79"/>
+</g>
+<g><title>S_CBRANCH_EXECZ (SOPP): peso 1, implementado</title><rect x="682.6" y="506.1" width="21.0" height="20.2" fill="#3dbb79"/>
+</g>
+<g><title>S_CBRANCH_EXECNZ (SOPP): peso 1, implementado</title><rect x="704.6" y="442.5" width="21.0" height="20.2" fill="#3dbb79"/>
+</g>
+<g><title>S_BARRIER (SOPP): peso 1, implementado</title><rect x="704.6" y="463.7" width="21.0" height="20.2" fill="#3dbb79"/>
+</g>
+<g><title>S_SETKILL (SOPP): peso 1, ausente</title><rect x="704.6" y="484.9" width="21.0" height="20.2" fill="#88919e"/>
+</g>
+<g><title>S_WAITCNT (SOPP): peso 1, implementado</title><rect x="704.6" y="506.1" width="21.0" height="20.2" fill="#3dbb79"/>
+</g>
+<g><title>S_SETHALT (SOPP): peso 1, ausente</title><rect x="726.7" y="442.5" width="18.3" height="23.2" fill="#88919e"/>
+</g>
+<g><title>S_SLEEP (SOPP): peso 1, ausente</title><rect x="746.0" y="442.5" width="18.3" height="23.2" fill="#88919e"/>
+</g>
+<g><title>S_SETPRIO (SOPP): peso 1, implementado</title><rect x="765.2" y="442.5" width="18.3" height="23.2" fill="#3dbb79"/>
+</g>
+<g><title>S_SENDMSG (SOPP): peso 1, implementado</title><rect x="784.5" y="442.5" width="18.3" height="23.2" fill="#3dbb79"/>
+</g>
+<g><title>S_SENDMSGHALT (SOPP): peso 1, ausente</title><rect x="726.7" y="466.7" width="22.1" height="19.2" fill="#88919e"/>
+</g>
+<g><title>S_TRAP (SOPP): peso 1, implementado</title><rect x="726.7" y="486.9" width="22.1" height="19.2" fill="#3dbb79"/>
+</g>
+<g><title>S_ICACHE_INV (SOPP): peso 1, ausente</title><rect x="726.7" y="507.1" width="22.1" height="19.2" fill="#88919e"/>
+</g>
+<g><title>S_INCPERFLEVEL (SOPP): peso 1, ausente</title><rect x="749.8" y="466.7" width="17.0" height="25.0" fill="#88919e"/>
+</g>
+<g><title>S_DECPERFLEVEL (SOPP): peso 1, ausente</title><rect x="767.8" y="466.7" width="17.0" height="25.0" fill="#88919e"/>
+</g>
+<g><title>S_TTRACEDATA (SOPP): peso 1, implementado</title><rect x="785.8" y="466.7" width="17.0" height="25.0" fill="#3dbb79"/>
+</g>
+<g><title>S_CBRANCH_CDBGSYS (SOPP): peso 1, ausente</title><rect x="749.8" y="492.7" width="26.0" height="16.3" fill="#88919e"/>
+</g>
+<g><title>S_CBRANCH_CDBGUSER (SOPP): peso 1, ausente</title><rect x="749.8" y="510.0" width="26.0" height="16.3" fill="#88919e"/>
+</g>
+<g><title>S_CBRANCH_CDBGSYS_OR_USER (SOPP): peso 1, ausente</title><rect x="776.8" y="492.7" width="26.0" height="16.3" fill="#88919e"/>
+</g>
+<g><title>S_CBRANCH_CDBGSYS_AND_USER (SOPP): peso 1, ausente</title><rect x="776.8" y="510.0" width="26.0" height="16.3" fill="#88919e"/>
+</g>
+<text x="663.6" y="438.5" fill="#e8ecf1" font-size="12" font-weight="600">SOPP</text>
+<rect x="658.6" y="529.3" width="147.2" height="88.7" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>V_PK_MAD_I16 (VOP3P): peso 1, ausente</title><rect x="660.6" y="547.3" width="18.5" height="21.9" fill="#88919e"/>
+</g>
+<g><title>V_PK_MUL_LO_U16 (VOP3P): peso 1, implementado</title><rect x="660.6" y="570.2" width="18.5" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_ADD_I16 (VOP3P): peso 1, implementado</title><rect x="660.6" y="593.1" width="18.5" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_SUB_I16 (VOP3P): peso 1, implementado</title><rect x="680.1" y="547.3" width="18.5" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_LSHLREV_B16 (VOP3P): peso 1, implementado</title><rect x="680.1" y="570.2" width="18.5" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_LSHRREV_B16 (VOP3P): peso 1, implementado</title><rect x="680.1" y="593.1" width="18.5" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_ASHRREV_I16 (VOP3P): peso 1, ausente</title><rect x="699.6" y="547.3" width="18.5" height="21.9" fill="#88919e"/>
+</g>
+<g><title>V_PK_MAX_I16 (VOP3P): peso 1, ausente</title><rect x="699.6" y="570.2" width="18.5" height="21.9" fill="#88919e"/>
+</g>
+<g><title>V_PK_MIN_I16 (VOP3P): peso 1, ausente</title><rect x="699.6" y="593.1" width="18.5" height="21.9" fill="#88919e"/>
+</g>
+<g><title>V_PK_MAD_U16 (VOP3P): peso 1, implementado</title><rect x="719.2" y="547.3" width="18.5" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_ADD_U16 (VOP3P): peso 1, implementado</title><rect x="719.2" y="570.2" width="18.5" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_SUB_U16 (VOP3P): peso 1, implementado</title><rect x="719.2" y="593.1" width="18.5" height="21.9" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_MAX_U16 (VOP3P): peso 1, implementado</title><rect x="738.7" y="547.3" width="20.7" height="19.6" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_MIN_U16 (VOP3P): peso 1, implementado</title><rect x="760.4" y="547.3" width="20.7" height="19.6" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_FMA_F16 (VOP3P): peso 1, implementado</title><rect x="782.1" y="547.3" width="20.7" height="19.6" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_ADD_F16 (VOP3P): peso 1, implementado</title><rect x="738.7" y="567.9" width="17.6" height="23.0" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_MUL_F16 (VOP3P): peso 1, implementado</title><rect x="738.7" y="592.0" width="17.6" height="23.0" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_MIN_F16 (VOP3P): peso 1, implementado</title><rect x="757.3" y="567.9" width="22.3" height="18.2" fill="#3dbb79"/>
+</g>
+<g><title>V_PK_MAX_F16 (VOP3P): peso 1, implementado</title><rect x="780.6" y="567.9" width="22.3" height="18.2" fill="#3dbb79"/>
+</g>
+<g><title>V_MAD_MIX_F32 (VOP3P): peso 1, implementado</title><rect x="757.3" y="587.1" width="14.5" height="27.9" fill="#3dbb79"/>
+</g>
+<g><title>V_MAD_MIXLO_F16 (VOP3P): peso 1, implementado</title><rect x="772.8" y="587.1" width="14.5" height="27.9" fill="#3dbb79"/>
+</g>
+<g><title>V_MAD_MIXHI_F16 (VOP3P): peso 1, implementado</title><rect x="788.3" y="587.1" width="14.5" height="27.9" fill="#3dbb79"/>
+</g>
+<text x="663.6" y="543.3" fill="#e8ecf1" font-size="12" font-weight="600">VOP3P</text>
+<rect x="805.8" y="424.5" width="105.1" height="118.6" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>S_MOVK_I32 (SOPK): peso 1, implementado</title><rect x="807.8" y="442.5" width="23.1" height="18.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CMOVK_I32 (SOPK): peso 1, implementado</title><rect x="807.8" y="462.2" width="23.1" height="18.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CMPK_EQ_I32 (SOPK): peso 1, implementado</title><rect x="807.8" y="481.9" width="23.1" height="18.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CMPK_LG_I32 (SOPK): peso 1, implementado</title><rect x="807.8" y="501.6" width="23.1" height="18.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CMPK_GT_I32 (SOPK): peso 1, implementado</title><rect x="807.8" y="521.4" width="23.1" height="18.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CMPK_GE_I32 (SOPK): peso 1, implementado</title><rect x="831.9" y="442.5" width="18.3" height="23.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CMPK_LT_I32 (SOPK): peso 1, implementado</title><rect x="851.1" y="442.5" width="18.3" height="23.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CMPK_LE_I32 (SOPK): peso 1, implementado</title><rect x="870.4" y="442.5" width="18.3" height="23.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CMPK_EQ_U32 (SOPK): peso 1, implementado</title><rect x="889.7" y="442.5" width="18.3" height="23.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CMPK_LG_U32 (SOPK): peso 1, implementado</title><rect x="831.9" y="467.1" width="18.3" height="23.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CMPK_GT_U32 (SOPK): peso 1, implementado</title><rect x="831.9" y="491.8" width="18.3" height="23.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CMPK_GE_U32 (SOPK): peso 1, implementado</title><rect x="831.9" y="516.4" width="18.3" height="23.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CMPK_LT_U32 (SOPK): peso 1, implementado</title><rect x="851.1" y="467.1" width="18.3" height="23.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CMPK_LE_U32 (SOPK): peso 1, implementado</title><rect x="870.4" y="467.1" width="18.3" height="23.7" fill="#3dbb79"/>
+</g>
+<g><title>S_ADDK_I32 (SOPK): peso 1, implementado</title><rect x="889.7" y="467.1" width="18.3" height="23.7" fill="#3dbb79"/>
+</g>
+<g><title>S_MULK_I32 (SOPK): peso 1, implementado</title><rect x="851.1" y="491.8" width="18.3" height="23.7" fill="#3dbb79"/>
+</g>
+<g><title>S_CBRANCH_I_FORK (SOPK): peso 1, ausente</title><rect x="851.1" y="516.4" width="18.3" height="23.7" fill="#88919e"/>
+</g>
+<g><title>S_GETREG_B32 (SOPK): peso 1, ausente</title><rect x="870.4" y="491.8" width="18.3" height="23.7" fill="#88919e"/>
+</g>
+<g><title>S_SETREG_B32 (SOPK): peso 1, ausente</title><rect x="889.7" y="491.8" width="18.3" height="23.7" fill="#88919e"/>
+</g>
+<g><title>S_GETREG_REGRD_B32 (SOPK): peso 1, ausente</title><rect x="870.4" y="516.4" width="18.3" height="23.7" fill="#88919e"/>
+</g>
+<g><title>S_SETREG_IMM32_B32 (SOPK): peso 1, ausente</title><rect x="889.7" y="516.4" width="18.3" height="23.7" fill="#88919e"/>
+</g>
+<text x="810.8" y="438.5" fill="#e8ecf1" font-size="12" font-weight="600">SOPK</text>
+<rect x="910.9" y="424.5" width="85.1" height="118.6" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>S_CMP_EQ_I32 (SOPC): peso 1, implementado</title><rect x="912.9" y="442.5" width="19.3" height="22.2" fill="#3dbb79"/>
+</g>
+<g><title>S_CMP_LG_I32 (SOPC): peso 1, implementado</title><rect x="933.2" y="442.5" width="19.3" height="22.2" fill="#3dbb79"/>
+</g>
+<g><title>S_CMP_GT_I32 (SOPC): peso 1, implementado</title><rect x="953.5" y="442.5" width="19.3" height="22.2" fill="#3dbb79"/>
+</g>
+<g><title>S_CMP_GE_I32 (SOPC): peso 1, implementado</title><rect x="973.7" y="442.5" width="19.3" height="22.2" fill="#3dbb79"/>
+</g>
+<g><title>S_CMP_LT_I32 (SOPC): peso 1, implementado</title><rect x="912.9" y="465.7" width="23.9" height="17.9" fill="#3dbb79"/>
+</g>
+<g><title>S_CMP_LE_I32 (SOPC): peso 1, implementado</title><rect x="912.9" y="484.5" width="23.9" height="17.9" fill="#3dbb79"/>
+</g>
+<g><title>S_CMP_EQ_U32 (SOPC): peso 1, implementado</title><rect x="912.9" y="503.4" width="23.9" height="17.9" fill="#3dbb79"/>
+</g>
+<g><title>S_CMP_LG_U32 (SOPC): peso 1, implementado</title><rect x="912.9" y="522.2" width="23.9" height="17.9" fill="#3dbb79"/>
+</g>
+<g><title>S_CMP_GT_U32 (SOPC): peso 1, implementado</title><rect x="937.9" y="465.7" width="17.7" height="24.1" fill="#3dbb79"/>
+</g>
+<g><title>S_CMP_GE_U32 (SOPC): peso 1, implementado</title><rect x="956.6" y="465.7" width="17.7" height="24.1" fill="#3dbb79"/>
+</g>
+<g><title>S_CMP_LT_U32 (SOPC): peso 1, implementado</title><rect x="975.3" y="465.7" width="17.7" height="24.1" fill="#3dbb79"/>
+</g>
+<g><title>S_CMP_LE_U32 (SOPC): peso 1, implementado</title><rect x="937.9" y="490.8" width="17.7" height="24.1" fill="#3dbb79"/>
+</g>
+<g><title>S_BITCMP0_B32 (SOPC): peso 1, implementado</title><rect x="937.9" y="515.9" width="17.7" height="24.1" fill="#3dbb79"/>
+</g>
+<g><title>S_BITCMP1_B32 (SOPC): peso 1, implementado</title><rect x="956.6" y="490.8" width="17.7" height="24.1" fill="#3dbb79"/>
+</g>
+<g><title>S_BITCMP0_B64 (SOPC): peso 1, implementado</title><rect x="975.3" y="490.8" width="17.7" height="24.1" fill="#3dbb79"/>
+</g>
+<g><title>S_BITCMP1_B64 (SOPC): peso 1, implementado</title><rect x="956.6" y="515.9" width="17.7" height="24.1" fill="#3dbb79"/>
+</g>
+<g><title>S_SETVSKIP (SOPC): peso 1, ausente</title><rect x="975.3" y="515.9" width="17.7" height="24.1" fill="#88919e"/>
+</g>
+<text x="915.9" y="438.5" fill="#e8ecf1" font-size="12" font-weight="600">SOPC</text>
+<rect x="805.8" y="543.1" width="95.1" height="74.9" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>S_LOAD_DWORD (SMRD): peso 1, implementado</title><rect x="807.8" y="561.1" width="21.8" height="17.3" fill="#3dbb79"/>
+</g>
+<g><title>S_LOAD_DWORDX2 (SMRD): peso 1, implementado</title><rect x="807.8" y="579.4" width="21.8" height="17.3" fill="#3dbb79"/>
+</g>
+<g><title>S_LOAD_DWORDX4 (SMRD): peso 1, implementado</title><rect x="807.8" y="597.7" width="21.8" height="17.3" fill="#3dbb79"/>
+</g>
+<g><title>S_LOAD_DWORDX8 (SMRD): peso 1, implementado</title><rect x="830.6" y="561.1" width="21.8" height="17.3" fill="#3dbb79"/>
+</g>
+<g><title>S_LOAD_DWORDX16 (SMRD): peso 1, implementado</title><rect x="830.6" y="579.4" width="21.8" height="17.3" fill="#3dbb79"/>
+</g>
+<g><title>S_BUFFER_LOAD_DWORD (SMRD): peso 1, implementado</title><rect x="830.6" y="597.7" width="21.8" height="17.3" fill="#3dbb79"/>
+</g>
+<g><title>S_BUFFER_LOAD_DWORDX2 (SMRD): peso 1, implementado</title><rect x="853.4" y="561.1" width="21.8" height="17.3" fill="#3dbb79"/>
+</g>
+<g><title>S_BUFFER_LOAD_DWORDX4 (SMRD): peso 1, implementado</title><rect x="876.1" y="561.1" width="21.8" height="17.3" fill="#3dbb79"/>
+</g>
+<g><title>S_BUFFER_LOAD_DWORDX8 (SMRD): peso 1, implementado</title><rect x="853.4" y="579.4" width="21.8" height="17.3" fill="#3dbb79"/>
+</g>
+<g><title>S_BUFFER_LOAD_DWORDX16 (SMRD): peso 1, implementado</title><rect x="853.4" y="597.7" width="21.8" height="17.3" fill="#3dbb79"/>
+</g>
+<g><title>S_MEMTIME (SMRD): peso 1, implementado</title><rect x="876.1" y="579.4" width="21.8" height="17.3" fill="#3dbb79"/>
+</g>
+<g><title>S_DCACHE_INV (SMRD): peso 1, ausente</title><rect x="876.1" y="597.7" width="21.8" height="17.3" fill="#88919e"/>
+</g>
+<text x="810.8" y="557.1" fill="#e8ecf1" font-size="12" font-weight="600">SMRD</text>
+<rect x="900.9" y="543.1" width="63.4" height="74.9" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>TBUFFER_LOAD_FORMAT_X (MTBUF): peso 1, implementado</title><rect x="902.9" y="545.1" width="18.8" height="25.6" fill="#3dbb79"/>
+</g>
+<g><title>TBUFFER_LOAD_FORMAT_XY (MTBUF): peso 1, implementado</title><rect x="922.7" y="545.1" width="18.8" height="25.6" fill="#3dbb79"/>
+</g>
+<g><title>TBUFFER_LOAD_FORMAT_XYZ (MTBUF): peso 1, implementado</title><rect x="942.5" y="545.1" width="18.8" height="25.6" fill="#3dbb79"/>
+</g>
+<g><title>TBUFFER_LOAD_FORMAT_XYZW (MTBUF): peso 1, implementado</title><rect x="902.9" y="571.7" width="22.8" height="21.2" fill="#3dbb79"/>
+</g>
+<g><title>TBUFFER_STORE_FORMAT_X (MTBUF): peso 1, implementado</title><rect x="902.9" y="593.8" width="22.8" height="21.2" fill="#3dbb79"/>
+</g>
+<g><title>TBUFFER_STORE_FORMAT_XY (MTBUF): peso 1, implementado</title><rect x="926.7" y="571.7" width="16.8" height="28.6" fill="#3dbb79"/>
+</g>
+<g><title>TBUFFER_STORE_FORMAT_XYZ (MTBUF): peso 1, implementado</title><rect x="944.5" y="571.7" width="16.8" height="28.6" fill="#3dbb79"/>
+</g>
+<g><title>TBUFFER_STORE_FORMAT_XYZW (MTBUF): peso 1, implementado</title><rect x="926.7" y="601.2" width="34.6" height="13.8" fill="#3dbb79"/>
+</g>
+<rect x="964.3" y="543.1" width="31.7" height="56.2" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>V_INTERP_P1_F32 (VINTRP): peso 1, implementado</title><rect x="966.3" y="545.1" width="26.7" height="16.4" fill="#3dbb79"/>
+</g>
+<g><title>V_INTERP_P2_F32 (VINTRP): peso 1, implementado</title><rect x="966.3" y="562.5" width="26.7" height="16.4" fill="#3dbb79"/>
+</g>
+<g><title>V_INTERP_MOV_F32 (VINTRP): peso 1, implementado</title><rect x="966.3" y="579.9" width="26.7" height="16.4" fill="#3dbb79"/>
+</g>
+<rect x="964.3" y="599.3" width="31.7" height="18.7" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>EXP (EXP): peso 1, ausente</title><rect x="966.3" y="601.3" width="26.7" height="13.7" fill="#88919e"/>
+</g>
+</svg>
