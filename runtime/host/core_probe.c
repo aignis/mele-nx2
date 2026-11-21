@@ -309,3 +309,32 @@ void cmd_exec_probe(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi)
            k, me1_current_slot(), rdi, read64(g, rdi + 8), read64(g, rsp), read64(g, 0x27477a8));
     fflush(stdout);
 }
+
+/* Chain walk at 0x1aede7f in _fn_0x1aedc20: rdx = [rbx+0x58]; while (rdx != rax && (rdx = [rdx+0x68])) ; */
+void chain_probe(const uint8_t *g, uint64_t rbx, uint64_t site, uint64_t rdi) {
+    static unsigned n, printed;
+    uint64_t rax = read64(g, 0x277c228);
+    uint64_t p = read64(g, rbx + 0x58), nodes[16]; int k = 0, found = 0, cyc = 0;
+    for (int i = 0; i < 4096 && p; i++) {
+        if (p == rax) { found = 1; break; }
+        if (i < 16) nodes[k++] = p;
+        p = read64(g, p + 0x68);
+        if (i == 4095) cyc = 1;
+    }
+    n++;
+    if (!cyc && printed > 40) return;
+    printed++;
+    printf("CHAIN n=%u slot=%d rbx=0x%" PRIx64 " rax=0x%" PRIx64 " found=%d cyc=%d nodes:", n, me1_current_slot(), rbx, rax, found, cyc);
+    for (int i = 0; i < k && i < 10; i++) printf(" %" PRIx64, nodes[i]);
+    printf("\n"); fflush(stdout);
+}
+
+/* Producer ring-buffer wait in _fn_0x6a2870 (0x6a29b8): the guest spins on the consumer position with direct
+ * branches only (no dispatch, no HLE when the wake event [R15+0x70] is NULL), so the cooperative scheduler never
+ * ran the consumer (render thread). Yield once per iteration. */
+void spin_yield_probe(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi) {
+    extern void me1_yield(void);
+    static unsigned n;
+    if (++n <= 5 || (n % 100000) == 0) { printf("SPIN_YIELD n=%u slot=%d\n", n, me1_current_slot()); fflush(stdout); }
+    me1_yield();
+}

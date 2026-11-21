@@ -276,3 +276,10 @@ int me1_sema_wait(int id, int tries) {
     thread_event("sema_wait_timeout", me1_current_slot(), id);
     return timeout;
 }
+
+/* Called (through lift_spin_yield.S) from the lifted ring-buffer wait loop in _fn_0x6a2870: the guest spins on
+ * the consumer position with direct branches only, so without this the consumer fiber never ran. */
+void lift_spin_yield_c(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi) {
+    (void)g; (void)rsp; (void)site; (void)rdi;
+    me1_yield();
+}
