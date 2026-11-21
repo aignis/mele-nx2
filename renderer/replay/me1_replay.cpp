@@ -980,7 +980,9 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
                   << " addr=0x" << std::hex << input.buffer.base_address << std::dec
                   << " bytes=" << input.buffer.size_bytes << " stride=" << input.buffer.stride
                   << " dfmt=" << unsigned(input.buffer.data_format)
-                  << " nfmt=" << unsigned(input.buffer.num_format) << "\n";
+                  << " nfmt=" << unsigned(input.buffer.num_format)
+                  << " step=" << unsigned(input.attribute.step_rate)
+                  << " divisor=" << input.attribute.divisor << "\n";
         result.vertex_inputs.push_back(input);
     }
     result.num_images = shader_info.num_images;
@@ -1198,6 +1200,16 @@ struct ReplayImageData {
     VkFormat format = VK_FORMAT_UNDEFINED;
     std::vector<uint8_t> bytes;
 };
+
+VkFormat gcn_vertex_format(uint8_t data, uint8_t number) {
+    if (data == 13 && number == 7) return VK_FORMAT_R32G32B32_SFLOAT;
+    if (data == 11 && number == 7) return VK_FORMAT_R32G32_SFLOAT;
+    if (data == 14 && number == 7) return VK_FORMAT_R32G32B32A32_SFLOAT;
+    if (data == 10 && number == 0) return VK_FORMAT_R8G8B8A8_UNORM;
+    if (data == 10 && number == 4) return VK_FORMAT_R8G8B8A8_UINT;
+    if (data == 5 && number == 7) return VK_FORMAT_R16G16_SFLOAT;
+    return VK_FORMAT_UNDEFINED;
+}
 
 uint32_t gcn_image_bytes_per_texel(uint8_t data_format) {
     switch (data_format) {
@@ -2776,13 +2788,15 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             for (const auto& input : draw.vs->vertex_inputs) {
                 const auto& a = input.attribute;
                 const auto& b = input.buffer;
-                VkFormat fmt = VK_FORMAT_UNDEFINED;
-                if (b.data_format == 13 && b.num_format == 7) fmt = VK_FORMAT_R32G32B32_SFLOAT;
-                if (b.data_format == 10 && b.num_format == 0) fmt = VK_FORMAT_R8G8B8A8_UNORM;
-                if (b.data_format == 5 && b.num_format == 7) fmt = VK_FORMAT_R16G16_SFLOAT;
-                if (fmt == VK_FORMAT_UNDEFINED || !input.fetched || a.step_rate != 0)
-                    throw std::runtime_error("unsupported fetch vertex format or step rate at location " +
-                                             std::to_string(a.location));
+                VkFormat fmt = gcn_vertex_format(b.data_format, b.num_format);
+                if (fmt == VK_FORMAT_UNDEFINED || !input.fetched || a.step_rate != 0) {
+                    std::ostringstream msg;
+                    msg << "unsupported fetch draw=" << di << " location=" << a.location
+                        << " dfmt=" << unsigned(b.data_format) << " nfmt=" << unsigned(b.num_format)
+                        << " step=" << unsigned(a.step_rate) << " divisor=" << a.divisor
+                        << " fetched=" << input.fetched;
+                    throw std::runtime_error(msg.str());
+                }
                 const size_t size = std::max<size_t>(b.size_bytes, 16);
                 if (size > 64u * 1024u * 1024u) throw std::runtime_error("vertex buffer too large");
                 std::vector<uint8_t> bytes;
@@ -4130,6 +4144,13 @@ int main(int argc, char** argv) {
         const std::string arg = argv[i];
         if (arg == "--headless") {
             headless = true;
+        } else if (arg == "--test-vertex-formats") {
+            if (gcn_vertex_format(11, 7) != VK_FORMAT_R32G32_SFLOAT ||
+                gcn_vertex_format(14, 7) != VK_FORMAT_R32G32B32A32_SFLOAT ||
+                gcn_vertex_format(10, 4) != VK_FORMAT_R8G8B8A8_UINT ||
+                gcn_vertex_format(14, 0) != VK_FORMAT_UNDEFINED) return 1;
+            std::cout << "vertex formats PASS\n";
+            return 0;
         } else if (arg == "--test-macro-tiles") {
             for (uint32_t mode : {0u, 14u}) for (uint32_t format : {1u, 2u, 4u, 6u, 10u, 12u}) {
                 gcn_image_desc image{};
