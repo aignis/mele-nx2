@@ -24,6 +24,9 @@ extern int lift_patch_imports(void);
 extern unsigned lift_hle_calls, lift_thread_switches;
 extern const char *lift_last_shim;
 extern void me1_host_dump_threads(uint64_t flag, unsigned reads, unsigned changes);
+extern uint64_t me1_host_loop_probe_blocks(int slot) __attribute__((weak));
+extern void me1_host_loop_probe_dump(void) __attribute__((weak));
+extern int me1_current_slot(void);
 extern uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp,
                               uint64_t rdi, uint64_t rsi, uint64_t rdx);
 
@@ -78,6 +81,7 @@ static void host_flag_observe(void) {
 static void host_stop(int signal_number) {
     (void)signal_number;
     me1_host_dump_threads(host_flag_last, (unsigned)host_flag_reads, (unsigned)host_flag_changes);
+    if (me1_host_loop_probe_dump) me1_host_loop_probe_dump();
     _exit(124);
 }
 static void host_sample_guest_stack(uint64_t base, uint64_t sp) {
@@ -96,9 +100,14 @@ static void host_sample(int signal_number, siginfo_t *info, void *context) {
     ucontext_t *uc = (ucontext_t *)context;
     if (!uc) return;
     host_flag_observe();
+    uint64_t blocks_main = me1_host_loop_probe_blocks ? me1_host_loop_probe_blocks(-1) : 0;
+    uint64_t blocks_workers = 0;
+    if (me1_host_loop_probe_blocks)
+        for (int slot = 0; slot < 48; slot++) blocks_workers += me1_host_loop_probe_blocks(slot);
     dprintf(STDOUT_FILENO,
-            "HOST_SAMPLE n=%d host_pc=0x%llx x19=0x%llx x26=0x%llx x27=0x%llx x28=0x%llx\n",
-            ++host_sample_count, (unsigned long long)uc->uc_mcontext.pc,
+            "HOST_SAMPLE n=%d slot=%d blocks_main=%llu blocks_workers=%llu host_pc=0x%llx x19=0x%llx x26=0x%llx x27=0x%llx x28=0x%llx\n",
+            ++host_sample_count, me1_current_slot(), (unsigned long long)blocks_main,
+            (unsigned long long)blocks_workers, (unsigned long long)uc->uc_mcontext.pc,
             (unsigned long long)uc->uc_mcontext.regs[19],
             (unsigned long long)uc->uc_mcontext.regs[26],
             (unsigned long long)uc->uc_mcontext.regs[27],
