@@ -1206,6 +1206,14 @@ uint32_t gcn_image_bytes_per_texel(uint8_t data_format) {
     }
 }
 
+bool gcn_is_bc(uint8_t format) {
+    return format == 35 || format == 37 || format == 38 || format == 39 || format == 41;
+}
+
+uint32_t gcn_bc_block_bytes(uint8_t format) {
+    return (format == 35 || format == 38) ? 8 : 16;
+}
+
 VkFormat gcn_image_vk_format(const gcn_image_desc& image) {
     switch (image.data_format) {
     case 1: return image.num_format == 1 ? VK_FORMAT_R8_SNORM : VK_FORMAT_R8_UNORM;
@@ -1216,12 +1224,18 @@ VkFormat gcn_image_vk_format(const gcn_image_desc& image) {
                     image.num_format == 0 ? VK_FORMAT_BC1_RGBA_UNORM_BLOCK : VK_FORMAT_UNDEFINED;
     case 37: return image.num_format == 9 ? VK_FORMAT_BC3_SRGB_BLOCK :
                     image.num_format == 0 ? VK_FORMAT_BC3_UNORM_BLOCK : VK_FORMAT_UNDEFINED;
+    case 38: return image.num_format == 0 || image.num_format == 9 ? VK_FORMAT_BC4_UNORM_BLOCK :
+                    image.num_format == 1 ? VK_FORMAT_BC4_SNORM_BLOCK : VK_FORMAT_UNDEFINED;
+    case 39: return image.num_format == 0 || image.num_format == 9 ? VK_FORMAT_BC5_UNORM_BLOCK :
+                    image.num_format == 1 ? VK_FORMAT_BC5_SNORM_BLOCK : VK_FORMAT_UNDEFINED;
+    case 41: return image.num_format == 9 ? VK_FORMAT_BC7_SRGB_BLOCK :
+                    image.num_format == 0 ? VK_FORMAT_BC7_UNORM_BLOCK : VK_FORMAT_UNDEFINED;
     default: return VK_FORMAT_UNDEFINED;
     }
 }
 
 uint64_t gcn_linear_image_size(const gcn_image_desc& image) {
-    if (image.data_format == 35 || image.data_format == 37) {
+    if (gcn_is_bc(image.data_format)) {
         if (image.tiling_index != 8 && image.tiling_index != 31 && image.tiling_index != 13)
             throw std::runtime_error("BC texture requires unsupported GCN tile mode " +
                                      std::to_string(image.tiling_index));
@@ -1232,7 +1246,7 @@ uint64_t gcn_linear_image_size(const gcn_image_desc& image) {
             throw std::runtime_error("BC microtile pitch is not aligned to eight blocks");
         return static_cast<uint64_t>(image.pitch / 4) *
                (image.tiling_index == 13 ? (block_rows + 7) & ~7ull : block_rows) *
-               (image.data_format == 35 ? 8 : 16);
+               gcn_bc_block_bytes(image.data_format);
     }
     return static_cast<uint64_t>(image.pitch) * image.height *
            gcn_image_bytes_per_texel(image.data_format);
@@ -1241,8 +1255,8 @@ uint64_t gcn_linear_image_size(const gcn_image_desc& image) {
 // Thin1DThin block addressing follows shadPS4 tiling.comp, GPL-2.0-or-later:
 // https://github.com/shadps4-emu/shadPS4/blob/main/src/video_core/host_shaders/tiling.comp
 void detile_bc13(const gcn_image_desc& image, std::vector<uint8_t>& bytes) {
-    if ((image.data_format != 35 && image.data_format != 37) || image.tiling_index != 13) return;
-    const uint32_t block_bytes = image.data_format == 35 ? 8 : 16;
+    if (!gcn_is_bc(image.data_format) || image.tiling_index != 13) return;
+    const uint32_t block_bytes = gcn_bc_block_bytes(image.data_format);
     const uint32_t pitch = image.pitch / 4, height = (image.height + 3) / 4;
     std::vector<uint8_t> linear(static_cast<size_t>(pitch) * height * block_bytes);
     for (uint32_t y = 0; y < height; ++y) for (uint32_t x = 0; x < pitch; ++x) {
@@ -2534,8 +2548,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             if (!draw.capture || !draw.ps || draw.ps->images.empty()) continue;
             const gcn_image_desc& image = draw.ps->images.front();
             if (!image.valid || image.base_address == 0 || image.width == 0 || image.height == 0 ||
-                (image.data_format != 1 && image.data_format != 3 &&
-                 image.data_format != 35 && image.data_format != 37)) continue;
+                (image.data_format != 1 && image.data_format != 3 && !gcn_is_bc(image.data_format))) continue;
             use_ps_image(draw, 0, image);
             break;
         }
@@ -2543,7 +2556,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     const bool multi_plane_ps = draws.size() == 1 && draws[0].ps &&
         draws[0].ps->images.size() > 1 &&
         (draws[0].ps->images[0].data_format == 1 || draws[0].ps->images[0].data_format == 3 ||
-         draws[0].ps->images[0].data_format == 35 || draws[0].ps->images[0].data_format == 37);
+         gcn_is_bc(draws[0].ps->images[0].data_format));
     if (multi_plane_ps) {
         const DrawPipeline& draw = draws[0];
         for (uint32_t i = 1; i < draw.ps->images.size(); ++i) {
@@ -3595,6 +3608,7 @@ void show_live_pm4_window(const char*) { throw std::runtime_error("live mode req
 
 struct ReplayOptions {
     bool no_compute = false;
+    bool inventory_images = false;
     size_t max_dispatches = std::numeric_limits<size_t>::max();
     size_t max_draws = 2;
     bool show_window = false;
@@ -3701,6 +3715,34 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         process_dcb(words, total, replay_state);
     }
     print_summary(cap, total);
+    if (opt.inventory_images) {
+        std::map<std::pair<unsigned, unsigned>, size_t> counts;
+        size_t empty = 0, failed = 0;
+        for (size_t i = 0; i < replay_state.draws.size(); ++i) {
+            const auto& draw = replay_state.draws[i];
+            uint64_t addr = 0;
+            uint32_t ud[16]{};
+            if (!gcn_stage_from_regs(draw.regs.data(), draw.regs.size(), GCN_HW_PS, &addr, ud) || !addr) {
+                ++empty;
+                continue;
+            }
+            try {
+                auto ps = translate_stage(cap, draw, GCN_HW_PS, GCN_SW_FRAGMENT,
+                                          "INVENTORY_PS[" + std::to_string(i) + "]", "", nullptr, false);
+                for (const auto& image : ps.images)
+                    if (image.valid) ++counts[{image.data_format, image.num_format}];
+            } catch (const std::exception& e) {
+                ++failed;
+                std::cout << "INVENTORY_FAIL draw=" << i << " " << e.what() << "\n";
+            }
+        }
+        std::cout << "INVENTORY_SUMMARY draws=" << replay_state.draws.size()
+                  << " no_ps=" << empty << " failed=" << failed << "\n";
+        for (const auto& [format, count] : counts)
+            std::cout << "INVENTORY_FORMAT data=" << format.first << " num=" << format.second
+                      << " bindings=" << count << "\n";
+        return {};
+    }
     if (replay_state.draws.empty())
         throw std::runtime_error("capture contains no recognized draw");
     std::vector<TranslatedShader> translated_vs;
@@ -3951,6 +3993,7 @@ int main(int argc, char** argv) {
     bool no_compute = false;
     bool from_memory = false;  // host test: feed the capture through the in-memory guest source
     bool job_test = false;     // host test: feed the capture through the render-job interface
+    bool inventory_images = false;
     std::string expect_hash;
     size_t max_dispatches = std::numeric_limits<size_t>::max();
     size_t max_draws = 2;
@@ -3959,6 +4002,8 @@ int main(int argc, char** argv) {
         const std::string arg = argv[i];
         if (arg == "--headless") {
             headless = true;
+        } else if (arg == "--inventory-images") {
+            inventory_images = true;
         } else if (arg == "--test-geometry-bindings") {
             const std::map<uint32_t, VkDescriptorType> vs{{0, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER},
                                                            {1, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER}};
@@ -3979,9 +4024,9 @@ int main(int argc, char** argv) {
             if (gcn_image_vk_format(image) != VK_FORMAT_BC3_UNORM_BLOCK ||
                 gcn_linear_image_size(image) != 128) return 1;
             image.width = 32; image.height = 32; image.pitch = 32; image.tiling_index = 13;
-            for (uint32_t format : {35u, 37u}) {
+            for (uint32_t format : {35u, 37u, 38u, 39u, 41u}) {
                 image.data_format = format;
-                const size_t block_bytes = format == 35 ? 8 : 16;
+                const size_t block_bytes = gcn_bc_block_bytes(format);
                 std::vector<uint8_t> tiled(gcn_linear_image_size(image));
                 for (size_t i = 0; i < 64; ++i) tiled[i * block_bytes] = static_cast<uint8_t>(i);
                 detile_bc13(image, tiled);
@@ -3990,6 +4035,14 @@ int main(int argc, char** argv) {
                     tiled[(4 * 8 + 4) * block_bytes] != 48 ||
                     tiled[(7 * 8 + 7) * block_bytes] != 63) return 1;
             }
+            image.data_format = 38; image.num_format = 0;
+            if (gcn_image_vk_format(image) != VK_FORMAT_BC4_UNORM_BLOCK) return 1;
+            image.data_format = 39; image.num_format = 1;
+            if (gcn_image_vk_format(image) != VK_FORMAT_BC5_SNORM_BLOCK) return 1;
+            image.data_format = 41; image.num_format = 9;
+            if (gcn_image_vk_format(image) != VK_FORMAT_BC7_SRGB_BLOCK) return 1;
+            image.num_format = 0;
+            if (gcn_image_vk_format(image) != VK_FORMAT_BC7_UNORM_BLOCK) return 1;
             image.tiling_index = 14;
             try { (void)gcn_linear_image_size(image); return 1; }
             catch (const std::runtime_error&) {}
@@ -4052,6 +4105,7 @@ int main(int argc, char** argv) {
         REPLAY_MARK("REPLAY_CAPTURE_PARSED");
         ReplayOptions opt;
         opt.no_compute = no_compute;
+        opt.inventory_images = inventory_images;
         opt.max_dispatches = max_dispatches;
         opt.max_draws = max_draws;
         opt.show_window = !headless;
