@@ -1261,7 +1261,65 @@ VkComponentMapping gcn_component_mapping(const gcn_image_desc& image) {
             decode(image.dst_sel[2]), decode(image.dst_sel[3])};
 }
 
+// PS4 base-mode, single-sample 2D macro addressing, adapted from shadPS4
+// tiling.comp and amdgpu/tiling.cpp (GPL-2.0-or-later).
+struct MacroTileLayout {
+    uint32_t pitch, height, bpp, split, banks, bank_height, aspect;
+};
+MacroTileLayout gcn_macro_layout(const gcn_image_desc& image) {
+    const uint32_t bpp = gcn_image_bytes_per_texel(image.data_format);
+    if ((image.tiling_index != 0 && image.tiling_index != 14) ||
+        (bpp != 1 && bpp != 2 && bpp != 4 && bpp != 8) || image.num_samples > 1)
+        throw std::runtime_error("unsupported macro-tiled texture configuration");
+    const uint32_t tile_bytes = 64 * bpp;
+    const uint32_t split = image.tiling_index == 0 ? 64 : std::min(1024u, std::max(256u, tile_bytes * 2));
+    const uint32_t effective = std::min(tile_bytes, split);
+    uint32_t mode = 0;
+    for (uint32_t n = effective / 64; n > 1; n >>= 1) ++mode;
+    static const uint32_t banks[] = {16,16,16,16,8};
+    static const uint32_t heights[] = {4,2,1,1,1};
+    static const uint32_t aspects[] = {4,2,2,2,1};
+    if (mode >= 5) throw std::runtime_error("unsupported macro tile size");
+    const uint32_t macro_width = 64 * aspects[mode];
+    const uint32_t macro_height = 8 * heights[mode] * banks[mode] / aspects[mode];
+    if (image.pitch < image.width || image.pitch % macro_width)
+        throw std::runtime_error("macro-tiled texture pitch is not aligned");
+    return {image.pitch, (image.height + macro_height - 1) / macro_height * macro_height,
+            bpp, split, banks[mode], heights[mode], aspects[mode]};
+}
+size_t gcn_macro_offset(const MacroTileLayout& l, uint32_t x, uint32_t y) {
+    const uint32_t pixel = (x & 1) | ((y & 1) << 1) | ((x & 2) << 1) |
+                           ((y & 2) << 2) | ((x & 4) << 2) | ((y & 4) << 3);
+    const uint32_t tile_bytes = 64 * l.bpp;
+    const uint32_t split_slice = tile_bytes > l.split ? pixel * l.bpp / l.split : 0;
+    const uint32_t element = tile_bytes > l.split ? pixel * l.bpp % l.split : pixel * l.bpp;
+    const uint32_t effective = std::min(tile_bytes, l.split);
+    const uint32_t macro_width = 64 * l.aspect, macro_height = 8 * l.bank_height * l.banks / l.aspect;
+    const uint32_t macro_bytes = effective * (macro_width / 8) * (macro_height / 8) / (8 * l.banks);
+    const uint32_t per_row = l.pitch / macro_width;
+    const size_t macro_offset = (static_cast<size_t>(y / macro_height) * per_row + x / macro_width) * macro_bytes;
+    const size_t slice_offset = static_cast<size_t>(per_row) * (l.height / macro_height) * macro_bytes * split_slice;
+    const size_t tile_offset = ((y / 8) % l.bank_height) * effective;
+    const size_t total = slice_offset + macro_offset + element + tile_offset;
+    const uint32_t tx = x / 8, ty = y / 8;
+    const uint32_t pipe = ((tx ^ ty ^ (tx >> 1)) & 1) | ((((tx >> 1) ^ (ty >> 1)) & 1) << 1) |
+                          ((((tx >> 2) ^ (ty >> 2)) & 1) << 2);
+    const uint32_t bx = x / 64, by = y / (8 * l.bank_height);
+    uint32_t bank = ((bx ^ (by >> 3)) & 1) | ((((bx >> 1) ^ (by >> 2) ^ (by >> 3)) & 1) << 1) |
+                    ((((bx >> 2) ^ (by >> 1)) & 1) << 2) | ((((bx >> 3) ^ by) & 1) << 3);
+    bank = (bank ^ ((l.banks / 2 + 1) * split_slice)) & (l.banks - 1);
+    uint32_t bank_bits = l.banks == 16 ? 4 : l.banks == 8 ? 3 : 0;
+    return (total & 255) | (static_cast<size_t>(pipe) << 8) |
+           (static_cast<size_t>(bank) << 11) | ((total >> 8) << (11 + bank_bits));
+}
+
 uint64_t gcn_linear_image_size(const gcn_image_desc& image) {
+    if ((image.tiling_index == 0 || image.tiling_index == 14) &&
+        (image.data_format == 1 || image.data_format == 2 || image.data_format == 4 ||
+         image.data_format == 6 || image.data_format == 10 || image.data_format == 12)) {
+        const auto layout = gcn_macro_layout(image);
+        return static_cast<uint64_t>(layout.pitch) * layout.height * layout.bpp;
+    }
     if (gcn_is_bc(image.data_format)) {
         if (image.tiling_index != 8 && image.tiling_index != 31 && image.tiling_index != 13)
             throw std::runtime_error("BC texture requires unsupported GCN tile mode " +
@@ -1291,15 +1349,21 @@ uint64_t gcn_linear_image_size(const gcn_image_desc& image) {
 }
 
 void detile_new_uncompressed(const gcn_image_desc& image, std::vector<uint8_t>& bytes) {
-    if (image.tiling_index != 13 || (image.data_format != 2 && image.data_format != 4 &&
-        image.data_format != 12 && !(image.data_format == 10 && image.num_format == 9))) return;
+    const bool macro = image.tiling_index == 0 || image.tiling_index == 14;
+    const bool new_format = image.data_format == 2 || image.data_format == 4 ||
+                            image.data_format == 12 || (image.data_format == 10 && image.num_format == 9);
+    const bool macro_format = image.data_format == 1 || image.data_format == 6 || image.data_format == 10;
+    if (!(new_format && (image.tiling_index == 13 || macro)) && !(macro && macro_format)) return;
     const size_t bpp = gcn_image_bytes_per_texel(image.data_format);
+    const auto layout = macro ? gcn_macro_layout(image) : MacroTileLayout{};
     std::vector<uint8_t> linear(static_cast<size_t>(image.pitch) * image.height * bpp);
     for (uint32_t y = 0; y < image.height; ++y) for (uint32_t x = 0; x < image.pitch; ++x) {
         const uint32_t z = (x & 1) | ((y & 1) << 1) | ((x & 2) << 1) |
                            ((y & 2) << 2) | ((x & 4) << 2) | ((y & 4) << 3);
-        const size_t src = ((static_cast<size_t>(y / 8) * (image.pitch / 8) + x / 8) * 64 + z) * bpp;
+        const size_t src = macro ? gcn_macro_offset(layout, x, y) :
+            ((static_cast<size_t>(y / 8) * (image.pitch / 8) + x / 8) * 64 + z) * bpp;
         const size_t dst = (static_cast<size_t>(y) * image.pitch + x) * bpp;
+        if (src + bpp > bytes.size()) throw std::runtime_error("macro tile address outside image");
         std::memcpy(linear.data() + dst, bytes.data() + src, bpp);
     }
     bytes.swap(linear);
@@ -4066,6 +4130,37 @@ int main(int argc, char** argv) {
         const std::string arg = argv[i];
         if (arg == "--headless") {
             headless = true;
+        } else if (arg == "--test-macro-tiles") {
+            for (uint32_t mode : {0u, 14u}) for (uint32_t format : {1u, 2u, 4u, 6u, 10u, 12u}) {
+                gcn_image_desc image{};
+                image.width = image.pitch = 256; image.height = 128; image.num_samples = 1;
+                image.data_format = format; image.num_format = 7; image.tiling_index = mode;
+                const auto l = gcn_macro_layout(image);
+                const size_t size = gcn_linear_image_size(image);
+                std::vector<uint8_t> seen(size / l.bpp, 0);
+                for (uint32_t y = 0; y < image.height; ++y) for (uint32_t x = 0; x < image.pitch; ++x) {
+                    const size_t off = gcn_macro_offset(l, x, y);
+                    if (off % l.bpp || off >= size || seen[off / l.bpp]++) return 1;
+                }
+                std::vector<uint8_t> tiled(size);
+                for (uint32_t y = 0; y < image.height; ++y) for (uint32_t x = 0; x < image.pitch; ++x)
+                    tiled[gcn_macro_offset(l, x, y)] = static_cast<uint8_t>((x + y * 3) & 255);
+                detile_new_uncompressed(image, tiled);
+                for (uint32_t y = 0; y < image.height; ++y) for (uint32_t x = 0; x < image.pitch; ++x)
+                    if (tiled[(static_cast<size_t>(y) * image.pitch + x) * l.bpp] != ((x + y * 3) & 255)) return 1;
+            }
+            gcn_image_desc image{};
+            image.width = image.pitch = 256; image.height = 128; image.data_format = 4;
+            image.num_format = 7; image.num_samples = 1; image.tiling_index = 14;
+            const auto l = gcn_macro_layout(image);
+            if (gcn_macro_offset(l, 0, 0) != 0 || gcn_macro_offset(l, 1, 0) != 4 ||
+                gcn_macro_offset(l, 8, 0) != 256 || gcn_macro_offset(l, 0, 8) != 16640) return 1;
+            image.tiling_index = 0;
+            const auto depth = gcn_macro_layout(image);
+            if (gcn_macro_offset(depth, 1, 0) != 4 || gcn_macro_offset(depth, 0, 8) != 320 ||
+                gcn_macro_offset(depth, 4, 0) != 51200) return 1;
+            std::cout << "macro tiles 0/14 PASS\n";
+            return 0;
         } else if (arg == "--test-image-formats") {
             gcn_image_desc image{};
             image.width = image.height = image.pitch = 8; image.tiling_index = 13;
