@@ -255,3 +255,40 @@ void init_entry_probe(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rd
            (unsigned)read64(g, rdi + 0x208));
     fflush(stdout);
 }
+
+/* WAIT_PROBE: _fn_0x163fdb0 (timed event wait: rdi=event object, esi=timeout) and _fn_0x1637540
+ * (completion wait over u64 words at obj+0x10..). Rate limited: first calls and every 2000th. */
+static void dump_stack(const uint8_t *g, uint64_t rsp, int n) {
+    printf(" stack:");
+    for (int i = 0; i < n; i++) printf(" %" PRIx64, read64(g, rsp + 8ull * i));
+}
+void wait_probe_163fdb0(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi, uint64_t rsi) {
+    static unsigned n_main, n_other;
+    int slot = me1_current_slot();
+    unsigned *c = slot < 0 ? &n_main : &n_other;
+    unsigned k = ++*c;
+    static uint64_t last_obj[2], last_esi[2]; static unsigned printed[2];
+    int mi = slot < 0;
+    if (last_obj[mi] == rdi && last_esi[mi] == (rsi & 0xffffffffull)) return;   /* same wait repeated */
+    last_obj[mi] = rdi; last_esi[mi] = rsi & 0xffffffffull;
+    if (++printed[mi] > (mi ? 3000u : 300u)) return;
+    printf("WAIT_EVT n=%u slot=%d obj=0x%" PRIx64 " esi=0x%" PRIx64 " vt=0x%" PRIx64 " w0=0x%" PRIx64 " w8=0x%" PRIx64 " w10=0x%" PRIx64,
+           k, slot, rdi, rsi & 0xffffffffull, read64(g, rdi), read64(g, rdi + 8), read64(g, rdi + 16), read64(g, rdi + 24));
+    dump_stack(g, rsp, 8);
+    printf(" g2614164=%x g26865c8=%x g2778008=%x", (unsigned)read64(g, 0x2614164) & 0xffffffffu,
+           (unsigned)read64(g, 0x26865c8) & 0xffffffffu, (unsigned)read64(g, 0x2778008) & 0xffffffffu);
+    printf("\n"); fflush(stdout);
+}
+void wait_probe_1637540(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi, uint64_t rsi) {
+    static unsigned n;
+    unsigned k = ++n;
+    static uint64_t last_obj; static unsigned printed;
+    if (last_obj == rdi) return;
+    last_obj = rdi;
+    if (++printed > 3000) return;
+    printf("WAIT_TASK n=%u slot=%d obj=0x%" PRIx64 " out=0x%" PRIx64 " f138=0x%" PRIx64 " f140=0x%" PRIx64 " words:",
+           k, me1_current_slot(), rdi, rsi, read64(g, rdi + 0x138), read64(g, rdi + 0x140));
+    for (int i = 0; i < 8; i++) printf(" %" PRIx64, read64(g, rdi + 0x10 + 8ull * i));
+    dump_stack(g, rsp, 8);
+    printf("\n"); fflush(stdout);
+}
