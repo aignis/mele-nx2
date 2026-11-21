@@ -815,8 +815,12 @@ struct TranslatedShader {
     std::vector<uint32_t> spirv;
     uint64_t code_addr = 0;
     uint32_t user_data[16]{};
+    uint32_t num_images = 0;
+    bool flatbuf_built = false;
+    bool flatbuf_ok = false;
     std::vector<uint32_t> flatbuf;
     std::vector<gcn_image_desc> images;
+    std::vector<uint8_t> image_fetched;
     std::vector<gcn_buffer_desc> buffers;
     std::vector<gcn_sampler_desc> samplers;
 };
@@ -940,22 +944,27 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
     }
     gcn_shader_info shader_info{};
     gcn_shader_get_info(shader, &shader_info);
+    result.num_images = shader_info.num_images;
     if (shader_info.flatbuf_size_dw >= 16 && shader_info.flatbuf_size_dw <= 65536) {
         result.flatbuf.resize(shader_info.flatbuf_size_dw);
         const bool flatbuf_ok = gcn_shader_build_flatbuf(
             shader, result.user_data, capture_read_guest, const_cast<Capture*>(&cap),
             result.flatbuf.data(), result.flatbuf.size());
+        result.flatbuf_built = true;
+        result.flatbuf_ok = flatbuf_ok;
         std::cout << "  " << label << ": resources buffers=" << shader_info.num_buffers
                   << " images=" << shader_info.num_images
                   << " samplers=" << shader_info.num_samplers
                   << " flatbuf_dw=" << shader_info.flatbuf_size_dw
                   << " flatbuf=" << (flatbuf_ok ? "ok" : "partial") << "\n";
         result.images.resize(shader_info.num_images);
+        result.image_fetched.resize(shader_info.num_images, 0);
         for (uint32_t i = 0; i < shader_info.num_images; ++i) {
             uint32_t sharp[8]{};
             gcn_image_desc decoded{};
             const bool fetched = gcn_shader_fetch_image_sharp(
                 shader, i, result.flatbuf.data(), sharp);
+            result.image_fetched[i] = fetched ? 1 : 0;
             if (fetched) gcn_decode_image(sharp, &decoded);
             result.images[i] = decoded;
             std::cout << "    image[" << i << "]: fetched=" << (fetched ? "yes" : "no")
@@ -3012,7 +3021,76 @@ struct ReplayOptions {
     std::string output_path;         // empty + emit_files -> out/frame20-*.ppm
     ShaderCache* cache = nullptr;    // optional shader cache (job path)
     VkContext* vk = nullptr;         // optional shared Vulkan context (job path)
+    uint64_t job_id = 0;             // nonzero only for a live GFX job
 };
+
+void print_unresolved_ps_diagnostics(const Capture& cap,
+                                     const std::vector<DrawPipeline>& draws,
+                                     uint64_t job_id) {
+    std::vector<std::string> lines;
+    for (size_t d = 0; d < draws.size(); ++d) {
+        const TranslatedShader* ps = draws[d].ps;
+        if (!ps) {
+            std::ostringstream line;
+            line << "GFX_TEX_DIAG flip=" << job_id << " draw=" << d << " PS=missing num_images=0";
+            lines.push_back(line.str());
+            continue;
+        }
+        if (ps->num_images == 0) {
+            std::ostringstream line;
+            line << "GFX_TEX_DIAG flip=" << job_id << " draw=" << d << " PS=0x"
+                 << std::hex << ps->code_addr << std::dec << " num_images=0 flatbuf="
+                 << (ps->flatbuf_built ? (ps->flatbuf_ok ? "ok" : "partial") : "unavailable");
+            lines.push_back(line.str());
+            continue;
+        }
+        for (uint32_t i = 0; i < ps->num_images; ++i) {
+            const bool fetched = i < ps->image_fetched.size() && ps->image_fetched[i];
+            const bool attempted = i < ps->image_fetched.size();
+            const gcn_image_desc image = i < ps->images.size() ? ps->images[i] : gcn_image_desc{};
+            const uint64_t row_bytes = static_cast<uint64_t>(image.pitch) * 4;
+            const bool multiply_ok = image.height == 0 || row_bytes == 0 ||
+                static_cast<uint64_t>(image.height) <= std::numeric_limits<uint64_t>::max() / row_bytes;
+            const uint64_t image_bytes = multiply_ok ? row_bytes * image.height : 0;
+            const bool size_ok = multiply_ok && image_bytes != 0 && image_bytes <= 256ull * 1024ull * 1024ull;
+            const bool range_fits = size_ok && image.base_address <= cap.mem_size &&
+                image_bytes <= static_cast<uint64_t>(cap.mem_size) - image.base_address;
+            std::string reason;
+            auto add_reason = [&reason](const char* value) {
+                if (!reason.empty()) reason += ",";
+                reason += value;
+            };
+            if (!attempted) add_reason("flatbuf_unavailable");
+            else if (!fetched) add_reason("fetch_failed");
+            else {
+                if (!image.valid || image.width == 0 || image.height == 0) add_reason("invalid_image");
+                if (image.base_address == 0) add_reason("base_zero");
+                if (image.data_format != 6 && image.data_format != 10) add_reason("format_unsupported");
+                if (!size_ok) add_reason("size_invalid");
+                else if (!range_fits) add_reason("range_outside_guest_size");
+                if (i != 0 && reason.empty()) add_reason("not_first_image_considered_by_renderer");
+                if (reason.empty()) add_reason("eligible");
+            }
+            std::ostringstream line;
+            line << "GFX_TEX_DIAG flip=" << job_id << " draw=" << d << " PS=0x"
+                 << std::hex << ps->code_addr << std::dec << " num_images=" << ps->num_images
+                 << " image=" << i << " fetch=" << (attempted ? (fetched ? "yes" : "no") : "not-run")
+                 << " base=0x" << std::hex << image.base_address << std::dec
+                 << " format=" << static_cast<unsigned>(image.data_format)
+                 << " type=" << image.type << " width=" << image.width << " height=" << image.height
+                 << " pitch=" << image.pitch << " valid=" << image.valid
+                 << " bytes=" << (size_ok ? image_bytes : 0)
+                 << " range_fits_guest_size=" << (range_fits ? "yes" : "no")
+                 << " flatbuf=" << (ps->flatbuf_built ? (ps->flatbuf_ok ? "ok" : "partial") : "unavailable")
+                 << " reject=" << reason;
+            lines.push_back(line.str());
+        }
+    }
+    const size_t shown = std::min<size_t>(lines.size(), lines.size() > 24 ? 23 : 24);
+    for (size_t i = 0; i < shown; ++i) std::cout << lines[i] << std::endl;
+    if (lines.size() > shown)
+        std::cout << "GFX_TEX_DIAG flip=" << job_id << " omitted=" << (lines.size() - shown) << std::endl;
+}
 
 // Replays the PM4 of `cap` and returns the SHA-256 of the rendered frame. Throws on failure.
 std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
@@ -3085,8 +3163,14 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     if (output_path.empty() && opt.emit_files)
         output_path = opt.no_compute ? "out/frame20-nocompute.ppm" : "out/frame20-compute.ppm";
     std::string frame_hash;
-    render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, opt.no_compute,
-                        output_path, opt.show_window, nullptr, &frame_hash, opt.vk);
+    try {
+        render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, opt.no_compute,
+                            output_path, opt.show_window, nullptr, &frame_hash, opt.vk);
+    } catch (const std::exception& e) {
+        if (opt.job_id != 0 && std::string(e.what()) == "no resolvable PS texture in captured resources")
+            print_unresolved_ps_diagnostics(cap, pipelines, opt.job_id);
+        throw;
+    }
     for (ComputeShader& cs : compute_shaders)
         if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
     return frame_hash;
@@ -3127,6 +3211,7 @@ struct JobRenderer {
         opt.emit_files = false;
         opt.cache = &cache;
         opt.vk = &vk;
+        opt.job_id = job.flip_id;
         return replay_capture(cap, opt);
     }
 };
