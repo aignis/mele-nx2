@@ -30,6 +30,17 @@ def main():
     for f in (base / 'translate').glob('*.cpp'):
         used |= set(re.findall(r'Opcode::([A-Z][A-Z0-9_]+)', f.read_text(errors='replace')))
     items = [dict(name=n, group=g, weight=1, state='implemented' if n in used else 'missing') for n, g in names.items()]
+    # Game shaders translated (tools/shader_audit): one item per stage and outcome; weight = sqrt(count) so 62K shaders do not
+    # drown the 929 opcodes (the exact count and percentage are in out/shader_audit.md and the README summary).
+    summary = ROOT / 'out' / 'progress' / 'gcn_shaders.json'
+    if summary.exists():
+        import json
+        sh = json.loads(summary.read_text(encoding='utf-8'))
+        for stage, v in sorted(sh['stages'].items()):
+            if v.get('ok'):
+                items.append(dict(name=f'{stage} traducidos ({v["ok"]})', group='shaders del juego traducidos', weight=v['ok'] ** 0.5, state='implemented'))
+            if v.get('fail'):
+                items.append(dict(name=f'{stage} sin traducir ({v["fail"]})', group='shaders del juego traducidos', weight=v['fail'] ** 0.5, state='missing'))
     write('gcn', items)
     print('gcn: opcodes', len(items), 'with case', sum(i['state'] == 'implemented' for i in items))
 
