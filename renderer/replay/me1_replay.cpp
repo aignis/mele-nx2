@@ -828,8 +828,10 @@ struct TranslatedShader {
     std::vector<uint32_t> flatbuf;
     std::vector<gcn_image_desc> images;
     std::vector<uint8_t> image_fetched;
+    std::vector<gcn_image_binding> image_bindings;
     std::vector<gcn_buffer_desc> buffers;
     std::vector<gcn_sampler_desc> samplers;
+    std::vector<gcn_sampler_binding> sampler_bindings;
 };
 
 bool capture_read_guest(void* context, uint64_t address, void* dst, uint64_t size) {
@@ -952,6 +954,12 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
     gcn_shader_info shader_info{};
     gcn_shader_get_info(shader, &shader_info);
     result.num_images = shader_info.num_images;
+    result.image_bindings.resize(shader_info.num_images);
+    for (uint32_t i = 0; i < shader_info.num_images; ++i)
+        gcn_shader_get_image(shader, i, &result.image_bindings[i]);
+    result.sampler_bindings.resize(shader_info.num_samplers);
+    for (uint32_t i = 0; i < shader_info.num_samplers; ++i)
+        gcn_shader_get_sampler(shader, i, &result.sampler_bindings[i]);
     if (shader_info.flatbuf_size_dw >= 16 && shader_info.flatbuf_size_dw <= 65536) {
         result.flatbuf.resize(shader_info.flatbuf_size_dw);
         const bool flatbuf_ok = gcn_shader_build_flatbuf(
@@ -979,7 +987,9 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
                       << " " << decoded.width << "x" << decoded.height
                       << " pitch=" << decoded.pitch
                       << " format=" << static_cast<unsigned>(decoded.data_format)
-                      << " type=" << decoded.type << " valid=" << decoded.valid << "\n";
+                      << " type=" << decoded.type << " valid=" << decoded.valid
+                      << " binding=" << result.image_bindings[i].spirv_binding
+                      << " integer=" << result.image_bindings[i].is_integer << "\n";
             if (emit_files && fetched && label == "PS[1]" && i == 0 && decoded.base_address == 0xb520000) {
                 const char* dump = "out/gnm/frame20-target/guest_0xb520000_0x7ef000.bin";
                 std::ifstream exists(dump, std::ios::binary);
@@ -1146,12 +1156,29 @@ struct DrawPipeline {
     uint32_t opcode = 0;
 };
 
+struct ReplayImageData {
+    uint32_t binding = 0;
+    gcn_image_desc desc{};
+    VkFormat format = VK_FORMAT_UNDEFINED;
+    std::vector<uint8_t> bytes;
+};
+
 uint32_t gcn_image_bytes_per_texel(uint8_t data_format) {
     switch (data_format) {
     case 1: return 1; // Format8
     case 3: return 2; // Format8_8
     case 6: case 10: return 4;
     default: return 0;
+    }
+}
+
+VkFormat gcn_image_vk_format(const gcn_image_desc& image) {
+    switch (image.data_format) {
+    case 1: return VK_FORMAT_R8_UNORM;
+    case 3: return VK_FORMAT_R8G8_UNORM;
+    case 6: return VK_FORMAT_B10G11R11_UFLOAT_PACK32;
+    case 10: return VK_FORMAT_R8G8B8A8_UNORM;
+    default: return VK_FORMAT_UNDEFINED;
     }
 }
 
@@ -1842,6 +1869,81 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
     }
 }
 
+std::vector<uint32_t> read_compute_uint_image(VkDevice device, VkPhysicalDevice physical,
+                                               VkQueue queue, VkCommandPool command_pool,
+                                               const CsStorageOutput& output) {
+    if (!output.is_integer || output.format != VK_FORMAT_R32G32B32A32_UINT)
+        throw std::runtime_error("PS Y/CbCr compute output is not a UINT4 image");
+    const VkDeviceSize byte_count = static_cast<VkDeviceSize>(output.width) * output.height * 16;
+    VkBufferResource staging = make_buffer(device, physical, byte_count,
+        VK_BUFFER_USAGE_TRANSFER_DST_BIT,
+        VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+    VkCommandBuffer command = VK_NULL_HANDLE;
+    try {
+        VkCommandBufferAllocateInfo ai{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+        ai.commandPool = command_pool;
+        ai.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+        ai.commandBufferCount = 1;
+        vk_check(vkAllocateCommandBuffers(device, &ai, &command),
+                 "vkAllocateCommandBuffers(PS plane readback)");
+        VkCommandBufferBeginInfo bi{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+        bi.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+        vk_check(vkBeginCommandBuffer(command, &bi), "vkBeginCommandBuffer(PS plane readback)");
+        VkImageMemoryBarrier before{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+        before.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
+        before.dstAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
+        before.oldLayout = VK_IMAGE_LAYOUT_GENERAL;
+        before.newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+        before.image = output.image.image;
+        before.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+        before.subresourceRange.levelCount = 1;
+        before.subresourceRange.layerCount = 1;
+        vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                             VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, nullptr, 0, nullptr,
+                             1, &before);
+        VkBufferImageCopy copy{};
+        copy.bufferRowLength = output.width;
+        copy.bufferImageHeight = output.height;
+        copy.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+        copy.imageSubresource.layerCount = 1;
+        copy.imageExtent = {output.width, output.height, 1};
+        vkCmdCopyImageToBuffer(command, output.image.image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+                               staging.buffer, 1, &copy);
+        VkImageMemoryBarrier after{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+        after.srcAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
+        after.dstAccessMask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
+        after.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+        after.newLayout = VK_IMAGE_LAYOUT_GENERAL;
+        after.image = output.image.image;
+        after.subresourceRange = before.subresourceRange;
+        vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TRANSFER_BIT,
+                             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 0, nullptr, 0, nullptr,
+                             1, &after);
+        vk_check(vkEndCommandBuffer(command), "vkEndCommandBuffer(PS plane readback)");
+        VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+        submit.commandBufferCount = 1;
+        submit.pCommandBuffers = &command;
+        vk_check(vkQueueSubmit(queue, 1, &submit, VK_NULL_HANDLE),
+                 "vkQueueSubmit(PS plane readback)");
+        vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle(PS plane readback)");
+        void* mapped = nullptr;
+        vk_check(vkMapMemory(device, staging.memory, 0, byte_count, 0, &mapped),
+                 "vkMapMemory(PS plane readback)");
+        std::vector<uint32_t> pixels(static_cast<size_t>(output.width) * output.height * 4);
+        std::memcpy(pixels.data(), mapped, static_cast<size_t>(byte_count));
+        vkUnmapMemory(device, staging.memory);
+        vkFreeCommandBuffers(device, command_pool, 1, &command);
+        vkDestroyBuffer(device, staging.buffer, nullptr);
+        vkFreeMemory(device, staging.memory, nullptr);
+        return pixels;
+    } catch (...) {
+        if (command) vkFreeCommandBuffers(device, command_pool, 1, &command);
+        if (staging.buffer) vkDestroyBuffer(device, staging.buffer, nullptr);
+        if (staging.memory) vkFreeMemory(device, staging.memory, nullptr);
+        throw;
+    }
+}
+
 #if defined(__SWITCH__)
 extern "C" int replay_plus_pressed(void);   // runtime/switch/source/replay_nro.c, lift_gfx.c in the GFX variant
 // Frames shown per presentation: replay.nro keeps the capture on screen for 30 s; the GFX variant sets a few seconds.
@@ -2285,32 +2387,24 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     constexpr uint32_t height = 1080;
     std::vector<uint8_t> texture_data;
     std::vector<uint8_t> resource_buffer_data;
+    std::vector<ReplayImageData> extra_image_data;
+    uint32_t primary_sample_binding = UINT32_MAX;
     VkFormat sample_format = VK_FORMAT_R8G8B8A8_UNORM;
     uint32_t sample_width = 1;
     uint32_t sample_height = 1;
     uint32_t sample_row_pitch = 1;
-    const auto use_ps_image = [&](const DrawPipeline& draw, const gcn_image_desc& image) {
+    const auto use_ps_image = [&](const DrawPipeline& draw, uint32_t image_index,
+                                  const gcn_image_desc& image) {
         sample_width = image.width;
         sample_height = image.height;
         sample_row_pitch = image.pitch;
-        if (image.data_format == 6) {
-            sample_format = VK_FORMAT_B10G11R11_UFLOAT_PACK32;
-        } else if (image.data_format == 10) {
-            sample_format = VK_FORMAT_R8G8B8A8_UNORM;
-        } else if (image.data_format == 1) {
-            if (image.num_format > 1)
-                throw std::runtime_error("PS Format8 number format is unsupported: " +
-                                         std::to_string(image.num_format));
-            sample_format = image.num_format == 1 ? VK_FORMAT_R8_SNORM : VK_FORMAT_R8_UNORM;
-        } else if (image.data_format == 3) {
-            if (image.num_format > 1)
-                throw std::runtime_error("PS Format8_8 number format is unsupported: " +
-                                         std::to_string(image.num_format));
-            sample_format = image.num_format == 1 ? VK_FORMAT_R8G8_SNORM : VK_FORMAT_R8G8_UNORM;
-        } else {
+        sample_format = gcn_image_vk_format(image);
+        if (sample_format == VK_FORMAT_UNDEFINED) {
             throw std::runtime_error("PS image format is not supported by the replay: " +
                                      std::to_string(image.data_format));
         }
+        if (image_index < draw.ps->image_bindings.size())
+            primary_sample_binding = draw.ps->image_bindings[image_index].spirv_binding;
         const uint64_t row_bytes = static_cast<uint64_t>(image.pitch) *
                                    gcn_image_bytes_per_texel(image.data_format);
         const uint64_t image_bytes = row_bytes * image.height;
@@ -2341,7 +2435,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         // source. The second draw's Format10_11_11 target is the resource
         // described by PS1 and is the one replayed here.
         if (image.data_format != 6 && image.data_format != 10) continue;
-        use_ps_image(draw, image);
+        use_ps_image(draw, 0, image);
         break;
     }
     if (texture_data.empty()) {
@@ -2350,9 +2444,44 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             const gcn_image_desc& image = draw.ps->images.front();
             if (!image.valid || image.base_address == 0 || image.width == 0 || image.height == 0 ||
                 (image.data_format != 1 && image.data_format != 3)) continue;
-            use_ps_image(draw, image);
+            use_ps_image(draw, 0, image);
             break;
         }
+    }
+    const bool multi_plane_ps = draws.size() == 1 && draws[0].ps &&
+        draws[0].ps->images.size() > 1 &&
+        (draws[0].ps->images[0].data_format == 1 || draws[0].ps->images[0].data_format == 3);
+    if (multi_plane_ps) {
+        const DrawPipeline& draw = draws[0];
+        for (uint32_t i = 1; i < draw.ps->images.size(); ++i) {
+            if (i >= draw.ps->image_fetched.size() || !draw.ps->image_fetched[i] ||
+                i >= draw.ps->image_bindings.size()) continue;
+            const gcn_image_desc& image = draw.ps->images[i];
+            if (!image.valid || image.base_address == 0 || image.width == 0 || image.height == 0)
+                continue;
+            const VkFormat format = gcn_image_vk_format(image);
+            const uint32_t bpp = gcn_image_bytes_per_texel(image.data_format);
+            const uint64_t row_bytes = static_cast<uint64_t>(image.pitch) * bpp;
+            const uint64_t byte_count = row_bytes * image.height;
+            if (format == VK_FORMAT_UNDEFINED || !bpp || !byte_count ||
+                byte_count > 256ull * 1024ull * 1024ull)
+                continue;
+            ReplayImageData plane;
+            plane.binding = draw.ps->image_bindings[i].spirv_binding;
+            plane.desc = image;
+            plane.format = format;
+            plane.bytes = draw.capture->read(image.base_address, byte_count);
+            std::cout << "  resolved PS image[" << i << "]: binding=" << plane.binding
+                      << " guest=0x" << std::hex << image.base_address << std::dec
+                      << " bytes=" << plane.bytes.size() << " format="
+                      << static_cast<unsigned>(image.data_format) << " " << image.width
+                      << "x" << image.height << " nonzero="
+                      << std::count_if(plane.bytes.begin(), plane.bytes.end(),
+                                       [](uint8_t byte) { return byte != 0; }) << "\n";
+            extra_image_data.push_back(std::move(plane));
+        }
+        if (primary_sample_binding == UINT32_MAX && !draw.ps->image_bindings.empty())
+            primary_sample_binding = draw.ps->image_bindings[0].spirv_binding;
     }
     if (texture_data.empty())
         throw std::runtime_error("no resolvable PS texture in captured resources");
@@ -2381,6 +2510,11 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     VkBufferResource sample_upload{};
     VkBufferResource vertex{};
     VkBufferResource readback{};
+    std::vector<VkImageResource> extra_sample_images;
+    std::vector<VkBufferResource> extra_sample_uploads;
+    std::vector<VkSampler> plane_samplers;
+    std::map<uint32_t, VkDescriptorImageInfo> plane_image_infos;
+    std::map<uint32_t, VkDescriptorImageInfo> plane_sampler_infos;
     VkImageResource color{};
     VkImageResource rt0{};              // draw 0 target, sampled by the following draws
     VkRenderPass render_pass0 = VK_NULL_HANDLE;
@@ -2408,6 +2542,13 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                              VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT);
         sample = make_image(device, physical, sample_width, sample_height, sample_format,
                             VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT);
+        extra_sample_images.reserve(extra_image_data.size());
+        extra_sample_uploads.reserve(extra_image_data.size());
+        for (const ReplayImageData& plane : extra_image_data) {
+            extra_sample_images.push_back(make_image(
+                device, physical, plane.desc.width, plane.desc.height, plane.format,
+                VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT));
+        }
         VkAttachmentDescription attachment{};
         attachment.format = VK_FORMAT_R8G8B8A8_UNORM;
         attachment.samples = VK_SAMPLE_COUNT_1_BIT;
@@ -2607,14 +2748,51 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                                      static_cast<VkDeviceSize>(cs_w) * cs_h * 16, 0, &cs_mapped),
                          "vkMapMemory(cs readback)");
                 const auto* texels = static_cast<const uint32_t*>(cs_mapped);
-                const size_t nonzero = downsample_compute_to_b10g11r11(
+                const size_t nonzero = multi_plane_ps ? 0 : downsample_compute_to_b10g11r11(
                     texels, cs_w, cs_h, sample_row_pitch, sample_height, texture_data);
                 if (nonzero == 0)
-                    std::cout << "  cs readback: output is all zero (compute inputs unresolved?)\n";
+                    std::cout << (multi_plane_ps
+                        ? "  cs readback: kept PS Y/CbCr planes as sampled inputs\n"
+                        : "  cs readback: output is all zero (compute inputs unresolved?)\n");
                 vkUnmapMemory(device, cs_readback.memory);
             }
             if (cs_readback.buffer) vkDestroyBuffer(device, cs_readback.buffer, nullptr);
             if (cs_readback.memory) vkFreeMemory(device, cs_readback.memory, nullptr);
+            if (multi_plane_ps && !draws[0].ps->images.empty()) {
+                const auto copy_compute_plane = [&](const gcn_image_desc& desc,
+                                                    std::vector<uint8_t>& bytes,
+                                                    uint32_t channels, uint32_t first_channel) {
+                    const auto output = compute_res.storage_outputs.find(desc.base_address);
+                    if (output == compute_res.storage_outputs.end()) return false;
+                    const auto pixels = read_compute_uint_image(
+                        device, physical, queue, command_pool, output->second);
+                    const uint32_t bpp = gcn_image_bytes_per_texel(desc.data_format);
+                    bytes.assign(static_cast<size_t>(desc.pitch) * desc.height * bpp, 0);
+                    uint32_t min_value = UINT32_MAX, max_value = 0;
+                    uint64_t nonzero = 0;
+                    const uint32_t w = std::min(desc.width, output->second.width);
+                    const uint32_t h = std::min(desc.height, output->second.height);
+                    for (uint32_t y = 0; y < h; ++y) for (uint32_t x = 0; x < w; ++x) {
+                        const size_t src = (static_cast<size_t>(y) * output->second.width + x) * 4;
+                        const size_t dst = (static_cast<size_t>(y) * desc.pitch + x) * bpp;
+                        for (uint32_t c = 0; c < channels && c < bpp; ++c) {
+                            const uint32_t value = pixels[src + first_channel + c];
+                            min_value = std::min(min_value, value);
+                            max_value = std::max(max_value, value);
+                            if (value) ++nonzero;
+                            bytes[dst + c] = static_cast<uint8_t>(std::min(value, 255u));
+                        }
+                    }
+                    std::cout << "  compute plane base=0x" << std::hex << desc.base_address
+                              << std::dec << " min=" << (min_value == UINT32_MAX ? 0 : min_value)
+                              << " max=" << max_value << " nonzero=" << nonzero << "\n";
+                    return true;
+                };
+                copy_compute_plane(draws[0].ps->images[0], texture_data, 1, 0);
+                for (size_t i = 0; i < extra_image_data.size(); ++i)
+                    copy_compute_plane(extra_image_data[i].desc, extra_image_data[i].bytes,
+                                       gcn_image_bytes_per_texel(extra_image_data[i].desc.data_format), 0);
+            }
             vkFreeCommandBuffers(device, command_pool, 1, &cs_command);
         }
         sample_upload = make_buffer(device, physical, texture_data.size(),
@@ -2625,6 +2803,17 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                  "vkMapMemory(sample_upload)");
         std::memcpy(sample_mapped, texture_data.data(), texture_data.size());
         vkUnmapMemory(device, sample_upload.memory);
+        for (const ReplayImageData& plane : extra_image_data) {
+            extra_sample_uploads.push_back(make_buffer(
+                device, physical, plane.bytes.size(), VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
+                VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT));
+            void* plane_mapped = nullptr;
+            vk_check(vkMapMemory(device, extra_sample_uploads.back().memory, 0,
+                                 plane.bytes.size(), 0, &plane_mapped),
+                     "vkMapMemory(extra PS image)");
+            std::memcpy(plane_mapped, plane.bytes.data(), plane.bytes.size());
+            vkUnmapMemory(device, extra_sample_uploads.back().memory);
+        }
         VkImageView sample_view = sample.view;
         VkSamplerCreateInfo sampler_info{VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};
         sampler_info.magFilter = VK_FILTER_NEAREST;
@@ -2635,6 +2824,42 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         sampler_info.addressModeW = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
         sampler_info.maxLod = 1.0f;
         vk_check(vkCreateSampler(device, &sampler_info, nullptr, &sampler), "vkCreateSampler");
+        if (multi_plane_ps) {
+            if (primary_sample_binding != UINT32_MAX)
+                plane_image_infos[primary_sample_binding] =
+                    {VK_NULL_HANDLE, sample.view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
+            for (size_t i = 0; i < extra_image_data.size(); ++i)
+                plane_image_infos[extra_image_data[i].binding] =
+                    {VK_NULL_HANDLE, extra_sample_images[i].view,
+                     VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
+            const TranslatedShader& ps = *draws[0].ps;
+            plane_samplers.reserve(ps.samplers.size());
+            for (size_t i = 0; i < ps.samplers.size() && i < ps.sampler_bindings.size(); ++i) {
+                const gcn_sampler_desc& desc = ps.samplers[i];
+                VkSamplerCreateInfo info{VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};
+                info.magFilter = desc.xy_mag_filter == 0 ? VK_FILTER_NEAREST : VK_FILTER_LINEAR;
+                info.minFilter = desc.xy_min_filter == 0 ? VK_FILTER_NEAREST : VK_FILTER_LINEAR;
+                info.mipmapMode = desc.mip_filter == 2 ? VK_SAMPLER_MIPMAP_MODE_LINEAR
+                                                       : VK_SAMPLER_MIPMAP_MODE_NEAREST;
+                const auto address_mode = [](uint8_t clamp) {
+                    if (clamp == 0) return VK_SAMPLER_ADDRESS_MODE_REPEAT;
+                    if (clamp == 1) return VK_SAMPLER_ADDRESS_MODE_MIRRORED_REPEAT;
+                    return VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+                };
+                info.addressModeU = address_mode(desc.clamp_x);
+                info.addressModeV = address_mode(desc.clamp_y);
+                info.addressModeW = address_mode(desc.clamp_z);
+                info.mipLodBias = desc.lod_bias;
+                info.minLod = desc.min_lod;
+                info.maxLod = std::max(desc.min_lod, desc.max_lod);
+                VkSampler handle = VK_NULL_HANDLE;
+                vk_check(vkCreateSampler(device, &info, nullptr, &handle),
+                         "vkCreateSampler(PS resource)");
+                plane_samplers.push_back(handle);
+                plane_sampler_infos[ps.sampler_bindings[i].spirv_binding] =
+                    {handle, VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED};
+            }
+        }
         std::map<VkDescriptorType, uint32_t> pool_count;
         for (const auto& bs : draw_bindings)
             for (const auto& bd : bs) pool_count[bd.descriptorType]++;
@@ -2668,11 +2893,20 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                 w.descriptorType = bd.descriptorType;
                 if (bd.descriptorType == VK_DESCRIPTOR_TYPE_STORAGE_BUFFER) w.pBufferInfo = &storage_info;
                 else if (bd.descriptorType == VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE) {
-                    // The first sampled image of every draw after draw 0 is the previous pass.
-                    w.pImageInfo = (chain && i > 0 && !rt0_bound) ? &rt0_info : &image_info;
-                    rt0_bound = rt0_bound || (chain && i > 0);
+                    if (multi_plane_ps && i == 0) {
+                        const auto plane = plane_image_infos.find(bd.binding);
+                        w.pImageInfo = plane == plane_image_infos.end() ? &image_info : &plane->second;
+                    } else {
+                        // The first sampled image of every draw after draw 0 is the previous pass.
+                        w.pImageInfo = (chain && i > 0 && !rt0_bound) ? &rt0_info : &image_info;
+                        rt0_bound = rt0_bound || (chain && i > 0);
+                    }
                 }
-                else if (bd.descriptorType == VK_DESCRIPTOR_TYPE_SAMPLER) w.pImageInfo = &sampler_image_info;
+                else if (bd.descriptorType == VK_DESCRIPTOR_TYPE_SAMPLER) {
+                    const auto plane = multi_plane_ps && i == 0
+                        ? plane_sampler_infos.find(bd.binding) : plane_sampler_infos.end();
+                    w.pImageInfo = plane != plane_sampler_infos.end() ? &plane->second : &sampler_image_info;
+                }
                 else continue;
                 writes.push_back(w);
             }
@@ -2764,6 +2998,28 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         vk_check(vkAllocateCommandBuffers(device, &command_alloc, &command), "vkAllocateCommandBuffers");
         VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
         vk_check(vkBeginCommandBuffer(command, &begin), "vkBeginCommandBuffer");
+        std::vector<VkImageMemoryBarrier> compute_to_graphics;
+        std::set<VkImage> synchronized_compute_images;
+        for (const auto& [base, output] : compute_res.storage_outputs) {
+            (void)base;
+            if (!output.image.image || !synchronized_compute_images.insert(output.image.image).second)
+                continue;
+            VkImageMemoryBarrier barrier{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+            barrier.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
+            barrier.dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
+            barrier.oldLayout = VK_IMAGE_LAYOUT_GENERAL;
+            barrier.newLayout = VK_IMAGE_LAYOUT_GENERAL;
+            barrier.image = output.image.image;
+            barrier.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+            barrier.subresourceRange.levelCount = 1;
+            barrier.subresourceRange.layerCount = 1;
+            compute_to_graphics.push_back(barrier);
+        }
+        if (!compute_to_graphics.empty())
+            vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                                 VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0, nullptr, 0, nullptr,
+                                 static_cast<uint32_t>(compute_to_graphics.size()),
+                                 compute_to_graphics.data());
         VkImageMemoryBarrier sample_barrier{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
         sample_barrier.srcAccessMask = 0;
         sample_barrier.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
@@ -2791,6 +3047,39 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TRANSFER_BIT,
                              VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0, nullptr, 0, nullptr,
                              1, &sample_barrier);
+        for (size_t i = 0; i < extra_sample_images.size(); ++i) {
+            const ReplayImageData& plane = extra_image_data[i];
+            VkImageMemoryBarrier before{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+            before.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+            before.oldLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+            before.newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+            before.image = extra_sample_images[i].image;
+            before.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+            before.subresourceRange.levelCount = 1;
+            before.subresourceRange.layerCount = 1;
+            vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+                                 VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, nullptr, 0, nullptr,
+                                 1, &before);
+            VkBufferImageCopy copy{};
+            copy.bufferRowLength = plane.desc.pitch;
+            copy.bufferImageHeight = plane.desc.height;
+            copy.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+            copy.imageSubresource.layerCount = 1;
+            copy.imageExtent = {plane.desc.width, plane.desc.height, 1};
+            vkCmdCopyBufferToImage(command, extra_sample_uploads[i].buffer,
+                                   extra_sample_images[i].image,
+                                   VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
+            VkImageMemoryBarrier after{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+            after.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+            after.dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
+            after.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+            after.newLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+            after.image = extra_sample_images[i].image;
+            after.subresourceRange = before.subresourceRange;
+            vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TRANSFER_BIT,
+                                 VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0, nullptr, 0, nullptr,
+                                 1, &after);
+        }
         VkClearValue clear{};
         clear.color = {{0.95f, 0.95f, 0.95f, 1.0f}};
         VkRenderPassBeginInfo render_begin{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};
@@ -2896,6 +3185,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         if (device) vkDeviceWaitIdle(device);
         compute_res.destroy(device);
         if (sampler) vkDestroySampler(device, sampler, nullptr);
+        for (VkSampler plane_sampler : plane_samplers)
+            if (plane_sampler) vkDestroySampler(device, plane_sampler, nullptr);
         if (descriptor_pool) vkDestroyDescriptorPool(device, descriptor_pool, nullptr);
         for (VkDescriptorSetLayout l : descriptor_layouts)
             if (l) vkDestroyDescriptorSetLayout(device, l, nullptr);
@@ -2920,7 +3211,16 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         if (sample.view) vkDestroyImageView(device, sample.view, nullptr);
         if (sample.image) vkDestroyImage(device, sample.image, nullptr);
         if (sample.memory) vkFreeMemory(device, sample.memory, nullptr);
+        for (const VkImageResource& image : extra_sample_images) {
+            if (image.view) vkDestroyImageView(device, image.view, nullptr);
+            if (image.image) vkDestroyImage(device, image.image, nullptr);
+            if (image.memory) vkFreeMemory(device, image.memory, nullptr);
+        }
         for (const auto& resource : {storage, vertex, readback, sample_upload}) {
+            if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
+            if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+        }
+        for (const VkBufferResource& resource : extra_sample_uploads) {
             if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
             if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
         }
@@ -2929,6 +3229,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     }
     compute_res.destroy(device);
     if (sampler) vkDestroySampler(device, sampler, nullptr);
+    for (VkSampler plane_sampler : plane_samplers)
+        if (plane_sampler) vkDestroySampler(device, plane_sampler, nullptr);
     if (descriptor_pool) vkDestroyDescriptorPool(device, descriptor_pool, nullptr);
     for (VkDescriptorSetLayout l : descriptor_layouts)
         if (l) vkDestroyDescriptorSetLayout(device, l, nullptr);
@@ -2953,7 +3255,16 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     if (sample.view) vkDestroyImageView(device, sample.view, nullptr);
     if (sample.image) vkDestroyImage(device, sample.image, nullptr);
     if (sample.memory) vkFreeMemory(device, sample.memory, nullptr);
+    for (const VkImageResource& image : extra_sample_images) {
+        if (image.view) vkDestroyImageView(device, image.view, nullptr);
+        if (image.image) vkDestroyImage(device, image.image, nullptr);
+        if (image.memory) vkFreeMemory(device, image.memory, nullptr);
+    }
     for (const auto& resource : {storage, vertex, readback, sample_upload}) {
+        if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
+        if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+    }
+    for (const VkBufferResource& resource : extra_sample_uploads) {
         if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
         if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
     }
@@ -3185,7 +3496,12 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         // because its fetch-shader/vertex-memory state is not in the framecap.
         // Keep the real translated VS for the preliminary draw; use the
         // host quad only for the color draw so the captured PS can execute.
-        const TranslatedShader* pipeline_vs = (i == 1) ? &host_vs : &translated_vs.back();
+        const bool single_draw_multiplane = replay_state.draws.size() == 1 &&
+            translated_ps.back().num_images > 1 && !translated_ps.back().images.empty() &&
+            (translated_ps.back().images[0].data_format == 1 ||
+             translated_ps.back().images[0].data_format == 3);
+        const TranslatedShader* pipeline_vs = (i == 1 || single_draw_multiplane)
+            ? &host_vs : &translated_vs.back();
         pipelines.push_back({&cap, pipeline_vs, &translated_ps.back(), draw.vertex_count,
                              draw.opcode});
     }
