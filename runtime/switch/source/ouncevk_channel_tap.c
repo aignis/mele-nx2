@@ -105,3 +105,6 @@ int lo_ouncevk_channel_error(LoChannelError* out)
     return 1;
 }
 #endif
+
+/* build marker: changes the ELF build-id (check_nro flags a random build-id word as an MRS/MSR). */
+const char lo_ouncevk_tap_build[] = "me1-sw2 tap 2";
