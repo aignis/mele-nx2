@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 630" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1000" height="630" fill="#14171c"/>
+<text x="12" y="26" fill="#e8ecf1" font-size="20" font-weight="600">Etapas de shader - 42.9% implementado (por peso), 3/7 elementos</text>
+<rect x="12" y="38" width="12" height="12" fill="#3dbb79"/><text x="28" y="49" fill="#c8cdd4" font-size="12">implementado 42.9%</text>
+<rect x="162" y="38" width="12" height="12" fill="#88919e"/><text x="178" y="49" fill="#c8cdd4" font-size="12">ausente 57.1%</text>
+<rect x="4.0" y="62.0" width="283.4" height="556.0" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>PS (rasterización): peso 1, implementado</title><rect x="6.0" y="80.0" width="278.4" height="267.0" fill="#3dbb79"/>
+<text x="9.0" y="91.0" fill="#0c0f12" font-size="10">PS</text>
+</g>
+<g><title>VS (rasterización): peso 1, implementado</title><rect x="6.0" y="348.0" width="278.4" height="267.0" fill="#3dbb79"/>
+<text x="9.0" y="359.0" fill="#0c0f12" font-size="10">VS</text>
+</g>
+<text x="9.0" y="76.0" fill="#e8ecf1" font-size="12" font-weight="600">rasterización</text>
+<rect x="287.4" y="62.0" width="283.4" height="556.0" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>GS (geometría): peso 1, ausente</title><rect x="289.4" y="80.0" width="278.4" height="267.0" fill="#88919e"/>
+<text x="292.4" y="91.0" fill="#0c0f12" font-size="10">GS</text>
+</g>
+<g><title>ES (geometría): peso 1, ausente</title><rect x="289.4" y="348.0" width="278.4" height="267.0" fill="#88919e"/>
+<text x="292.4" y="359.0" fill="#0c0f12" font-size="10">ES</text>
+</g>
+<text x="292.4" y="76.0" fill="#e8ecf1" font-size="12" font-weight="600">geometría</text>
+<rect x="570.9" y="62.0" width="425.1" height="370.7" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>HS (teselación): peso 1, ausente</title><rect x="572.9" y="80.0" width="209.6" height="349.7" fill="#88919e"/>
+<text x="575.9" y="91.0" fill="#0c0f12" font-size="10">HS</text>
+</g>
+<g><title>LS (teselación): peso 1, ausente</title><rect x="783.4" y="80.0" width="209.6" height="349.7" fill="#88919e"/>
+<text x="786.4" y="91.0" fill="#0c0f12" font-size="10">LS</text>
+</g>
+<text x="575.9" y="76.0" fill="#e8ecf1" font-size="12" font-weight="600">teselación</text>
+<rect x="570.9" y="432.7" width="425.1" height="185.3" fill="#14171c" stroke="#14171c" stroke-width="3"/>
+<g><title>CS (cómputo): peso 1, implementado</title><rect x="572.9" y="450.7" width="420.1" height="164.3" fill="#3dbb79"/>
+<text x="575.9" y="461.7" fill="#0c0f12" font-size="10">CS</text>
+</g>
+<text x="575.9" y="446.7" fill="#e8ecf1" font-size="12" font-weight="600">cómputo</text>
+</svg>

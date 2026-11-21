@@ -18,6 +18,8 @@ CATEGORIES = [
     ('imports', 'Imports del sistema'),
     ('x86', 'Instrucciones x86-64 liftadas'),
     ('gcn', 'Opcodes GCN (shaders)'),
+    ('stages', 'Etapas de shader'),
+    ('gfx', 'PM4, texturas y vértices (replay)'),
 ]
 
 
