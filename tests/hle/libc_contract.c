@@ -46,6 +46,17 @@ int main(int argc,char **argv) {
     } else if(!strcmp(argv[1],"audit-unimpl-enosys")) {
         ok=call("sceHttpInit",0,0,0)==0x8002004Eull && call("sceKernelIsProspero",0,0,0)==0 &&
            call("scePthreadAttrInit",0,0,0)==0 && call("totally_unknown_symbol",5,0,0)==0;
+    } else if(!strcmp(argv[1],"audit-msgdialog")) {
+        call("sceMsgDialogInitialize",0,0,0); call("sceMsgDialogOpen",0x300,0,0);
+        ok=call("sceMsgDialogUpdateStatus",0,0,0)==3 && call("sceMsgDialogGetStatus",0,0,0)==3 &&
+           call("sceMsgDialogGetResult",0x400,0,0)==0 && *(int32_t*)(guest+0x404)==0 && *(int32_t*)(guest+0x408)==1;
+    } else if(!strcmp(argv[1],"audit-savedata-create")) {
+        uint64_t ro=call("sceSaveDataMount2",0x500,0x600,0);   /* mode 0 first: must fail */
+        ok=ro!=0;
+        *(uint32_t*)(guest+0x500+32)=4;
+        ok=ok && call("sceSaveDataMount2",0x500,0x600,0)==0 && !strcmp((char*)guest+0x600,"/savedata0");
+    } else if(!strcmp(argv[1],"audit-getstack")) {
+        ok=call("scePthreadAttrGetstack",0,0x700,0x710)==0 && *(uint64_t*)(guest+0x710)==0x100000;
     } else return 2;
     printf("%s: %s\n",argv[1],ok?"PASS":"FAIL");
     return ok?0:1;

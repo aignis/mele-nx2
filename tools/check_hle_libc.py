@@ -9,7 +9,7 @@ import tempfile
 
 CASES=['strlen','memcpy','strncpy-padding','strcpy-terminator','strcpy-unused-rdx',
        'memmove-overlap-right','memmove-overlap-left','malloc-small','calloc-small',
-       'malloc-overflow','calloc-overflow','audit-errno','audit-stdio','audit-unimpl-enosys']
+       'malloc-overflow','calloc-overflow','audit-errno','audit-stdio','audit-unimpl-enosys','audit-msgdialog','audit-savedata-create','audit-getstack']
 
 def main():
     root=Path(__file__).resolve().parents[1]

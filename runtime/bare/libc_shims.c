@@ -317,6 +317,9 @@ static audio_port *audio_port_find(uint64_t handle) {
 #define SCE_COMMON_DIALOG_STATUS_FINISHED   3
 #define SCE_COMMON_DIALOG_RESULT_USER_CANCELED 1
 static int sd_dialog_status = SCE_COMMON_DIALOG_STATUS_NONE;
+static int msg_dialog_status = SCE_COMMON_DIALOG_STATUS_NONE;   /* sceMsgDialog*, same state machine */
+static int msg_dialog_mode = 1;                                  /* OrbisMsgDialogMode of the last Open */
+static int sd_mount_created;                                     /* a save was "created" this run: later mounts succeed */
 static int sd_dialog_mode = 1;   /* ORBIS_SAVE_DATA_DIALOG_MODE_LIST */
 
 /* ---- network / PSN offline state (P-D39) -------------------------------------------
@@ -2092,7 +2095,8 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
         if (out && gok(out, 8)) *(uint64_t *)(void *)(guest + out) = phys;
         return 0;
     }
-    if (str_eq(name, "sceKernelMapDirectMemory") || str_eq(name, "sceKernelMapFlexibleMemory")) {
+    if (str_eq(name, "sceKernelMapDirectMemory") || str_eq(name, "sceKernelMapNamedDirectMemory") ||
+        str_eq(name, "sceKernelMapFlexibleMemory")) {   /* Named: the v1 arguments + a trailing name */
         /* sceKernelMapDirectMemory(void **addr, size_t len, int prot, int flags,
          *                          off_t directMemoryStart, size_t alignment)
          * -> R8 (a[10]) is the physical start; R9 (a[11]) is the ALIGNMENT. Reading R9
@@ -2561,6 +2565,10 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
         if (rsi && gok(rsi, 40)) { uint8_t *p = gmem(rsi); for (int i = 0; i < 40; i++) p[i] = 0; }
         return 0;
     }
+    if (str_eq(name, "sceAppContentAppParamGetInt")) {   /* (paramId, int32 *value): no app params -> 0 */
+        if (rsi && gok(rsi, 4)) *(int32_t *)(void *)(guest + rsi) = 0;
+        return 0;
+    }
     if (str_eq(name, "sceAppContentGetAddcontInfoList")) {
         /* (serviceLabel, SceAppContentAddcontInfo *list, u32 listNum, u32 *hitNum): no DLC */
         if (rcx && gok(rcx, 4)) *(uint32_t *)(void *)(guest + rcx) = 0;
@@ -2705,6 +2713,39 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
         }
         return 0;   /* GetVolume / SetMixLevel / ... */
     }
+    /* --- P-AUDIT: sceMsgDialog / sceCommonDialog -----------------------------------------------------
+     * The game loops `Open; usleep(1000); UpdateStatus` until it reads FINISHED (3) (_fn_0x1624c10), so a constant 0
+     * hangs it. Same shape as shadPS4 src/core/libraries/system/msgdialog.cpp (GPL-2.0-or-later): Open -> RUNNING,
+     * the first poll answers FINISHED and GetResult reports result=OK, buttonId=OK. There is no UI to show. */
+    if (str_pref(name, "sceMsgDialog")) {
+        if (str_eq(name, "sceMsgDialogInitialize")) { msg_dialog_status = SCE_COMMON_DIALOG_STATUS_INITIALIZED; return 0; }
+        if (str_eq(name, "sceMsgDialogOpen")) {
+            /* OrbisMsgDialogParam { CommonDialog::BaseParam (0x30); size_t size; int mode; ... }: mode at 0x38 */
+            msg_dialog_mode = (rdi && gok(rdi, 0x3c)) ? *(const int32_t *)(const void *)(guest + rdi + 0x38) : 1;
+            msg_dialog_status = SCE_COMMON_DIALOG_STATUS_RUNNING;
+            return 0;
+        }
+        if (str_eq(name, "sceMsgDialogUpdateStatus")) {
+            if (msg_dialog_status == SCE_COMMON_DIALOG_STATUS_RUNNING) msg_dialog_status = SCE_COMMON_DIALOG_STATUS_FINISHED;
+            return (uint64_t)msg_dialog_status;
+        }
+        if (str_eq(name, "sceMsgDialogGetStatus")) return (uint64_t)msg_dialog_status;
+        if (str_eq(name, "sceMsgDialogGetResult")) {   /* OrbisMsgDialogResult { int mode; int result; int buttonId; u8 reserved[32]; } */
+            if (!rdi || !gok(rdi, 48)) return 0x80ba0002ull;      /* SCE_COMMON_DIALOG_ERROR_PARAM_INVALID-like */
+            uint8_t *p = gmem(rdi);
+            for (int i = 0; i < 48; i++) p[i] = 0;
+            *(int32_t *)(void *)p = msg_dialog_mode;
+            *(int32_t *)(void *)(p + 4) = 0;                       /* SCE_COMMON_DIALOG_RESULT_OK */
+            *(int32_t *)(void *)(p + 8) = 1;                       /* SCE_MSG_DIALOG_BUTTON_ID_OK / YES */
+            return 0;
+        }
+        if (str_eq(name, "sceMsgDialogClose") || str_eq(name, "sceMsgDialogTerminate")) {
+            msg_dialog_status = SCE_COMMON_DIALOG_STATUS_NONE;
+            return 0;
+        }
+        return 0;   /* ProgressBarInc / ProgressBarSetValue / SystemMessage...: nothing to draw */
+    }
+    if (str_pref(name, "sceCommonDialog")) return 0;   /* Initialize / IsUsed: no dialog is ever shown */
     /* --- P-D39: save data and save-data dialog ----------------------------------------
      * No save exists on a fresh bare-metal run. Mount/backup checks report NOT_FOUND,
      * directory searches return zero hits, and the save-data dialog answers itself with
@@ -2764,10 +2805,27 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
             return 0;
         }
         if (str_pref(name, "sceSaveDataMount") || str_pref(name, "sceSaveDataTransferringMount")) {
-            /* SdMountResult (64 B): leave it zeroed even on failure. */
+            /* SdMountResult (64 B): leave it zeroed even on failure.
+             * P-AUDIT: with a create flag (OrbisSaveDataMountMode CREATE=4 / CREATE2=0x20, shadPS4
+             * src/core/libraries/save_data/savedata.cpp) the mount succeeds and mountPoint = "/savedata0"
+             * (result: mountPoint[16]@0, requiredBlocks@16, mountStatus@28 = 1 CREATED). Later mounts of the
+             * same run succeed too. The files under /savedata0 are not backed by the host yet (sceKernelOpen
+             * still fails), so nothing is persisted. mountMode: Mount2 @32, Mount (v1, fingerprint) @40. */
+            int v2 = str_eq(name, "sceSaveDataMount2");
+            uint32_t mode = (rdi && gok(rdi, 48)) ? *(const uint32_t *)(const void *)(guest + rdi + (v2 ? 32 : 40)) : 0;
             if (rsi && gok(rsi, 64)) {
                 uint8_t *r = gmem(rsi);
                 for (int i = 0; i < 64; i++) r[i] = 0;
+            }
+            if ((mode & (4u | 0x20u)) || sd_mount_created) {
+                if (mode & (4u | 0x20u)) sd_mount_created = 1;
+                if (rsi && gok(rsi, 64)) {
+                    uint8_t *r = gmem(rsi);
+                    const char *mp = "/savedata0";
+                    for (int i = 0; mp[i]; i++) r[i] = (uint8_t)mp[i];
+                    *(uint32_t *)(void *)(r + 28) = (mode & (4u | 0x20u)) ? 1u : 0u;
+                }
+                return 0;
             }
             return SCE_SAVE_DATA_ERROR_NOT_FOUND;
         }
@@ -3070,6 +3128,16 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
     if (str_eq(name, "atexit")) return 0;                         /* handlers never run: the process is killed, not exited */
     /* pthread/kernel: the cooperative scheduler has no priorities, affinity or cancellation, so these succeed as
      * no-ops (attribute objects are never read back by the runtime). */
+    if (str_eq(name, "scePthreadAttrGetstack") || str_eq(name, "pthread_attr_getstack") ||
+        str_eq(name, "scePthreadAttrGetstackaddr")) {
+        /* (attr, void **addr, size_t *size): the calling thread's guest stack. Slot i owns 1 MB at
+         * 0x06000000 + i*0x100000 (threads.c); the main thread gets the 1 MB window around its RSP. */
+        int slot = me1_current_slot();
+        uint64_t base = slot >= 0 ? 0x06000000ull + (uint64_t)slot * 0x100000ull : (a[7] & ~0xFFFFFull);
+        if (rsi && gok(rsi, 8)) *(uint64_t *)(void *)(guest + rsi) = base;
+        if (!str_eq(name, "scePthreadAttrGetstackaddr") && rdx && gok(rdx, 8)) *(uint64_t *)(void *)(guest + rdx) = 0x100000ull;
+        return 0;
+    }
     if (str_pref(name, "scePthreadAttr") || str_pref(name, "pthread_attr_") ||
         str_pref(name, "scePthreadMutexattr") || str_pref(name, "pthread_mutexattr_") ||
         str_pref(name, "scePthreadCondattr") || str_pref(name, "pthread_condattr_") ||
