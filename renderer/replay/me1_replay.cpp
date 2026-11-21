@@ -40,6 +40,7 @@
 #include "../../runtime/switch/source/overlay.h"
 #define VK_USE_PLATFORM_VI_NN 1
 extern "C" int lift_early_mark(const char* tag);   // runtime/switch/source/lift_nro_io.c
+extern "C" void lift_log_flush(void);              // runtime/switch/source/lift_nro_io.c
 #define REPLAY_MARK(s) lift_early_mark(s)
 #else
 #define REPLAY_MARK(s) ((void)0)
@@ -3670,12 +3671,21 @@ void gfx_sink(const LiftRenderJob* job, void*) {
         ++g.presented;
         printf("GFX_JOB flip=%llu spans=%u OK hash=%s presented=%u\n", (unsigned long long)job->flip_id,
                job->span_count, call.hash.c_str(), g.presented);
+        lift_early_mark("GFX_JOB_OK");
     } else {
         ++g.failed;
         printf("GFX_JOB flip=%llu spans=%u FAIL %s\n", (unsigned long long)job->flip_id, job->span_count,
                call.error.c_str());
+        // The .partial mark used to carry only the bare tag, so a console failure looked like it
+        // had "no reason".  Put the real cause in the .partial mark too, and flush the RAM log so
+        // the printf + GFX_TEX_DIAG detail reaches the SD .log at once (under LIFT_NOLOG the ring
+        // is only flushed on 10k-dispatch crumbs, which can delay or drop this line).
+        char fail_mark[768];
+        snprintf(fail_mark, sizeof fail_mark, "GFX_JOB_FAIL flip=%llu spans=%u %s",
+                 (unsigned long long)job->flip_id, job->span_count, call.error.c_str());
+        lift_early_mark(fail_mark);
     }
-    lift_early_mark(call.error.empty() ? "GFX_JOB_OK" : "GFX_JOB_FAIL");
+    lift_log_flush();
 }
 }  // namespace
 
