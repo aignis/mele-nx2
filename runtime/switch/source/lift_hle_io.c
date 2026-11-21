@@ -115,6 +115,8 @@ void me1_pad_sample_from_hid(Me1PadSample *s, uint64_t h, int32_t lx, int32_t ly
 /* Host-bench test hook: ME1_PAD_SCRIPT="startsec-endsec:0xmask+startsec-endsec:0xmask" ORs the mask into the
  * buttons while the HLE clock (seconds since the first pad read) is inside the interval ('+' separates entries:
  * qemu -E splits on commas). Absent on the console (getenv returns NULL there). */
+/* Number of scripted-pad events so far (first read + every mask change); lift_render_job.c uses it to time captures. */
+unsigned me1_pad_edge_count;
 static uint32_t scripted_buttons(void) {
     static int init; static uint64_t t0; static const char *spec;
     if (!init) { init = 1; spec = getenv("ME1_PAD_SCRIPT"); t0 = now_us(); }
@@ -131,8 +133,8 @@ static uint32_t scripted_buttons(void) {
     }
     static uint32_t last; static unsigned reads;
     reads++;
-    if (reads == 1) printf("PAD_SCRIPT first_read\n");
-    if (m != last) { printf("PAD_SCRIPT t=%.2f mask=0x%x reads=%u\n", t, m, reads); last = m; }
+    if (reads == 1) { me1_pad_edge_count++; printf("PAD_SCRIPT first_read\n"); }
+    if (m != last) { me1_pad_edge_count++; printf("PAD_SCRIPT t=%.2f mask=0x%x reads=%u\n", t, m, reads); last = m; }
     return m;
 }
 
@@ -375,8 +377,24 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
     return 0;   /* SetMixLevel / SetHeadphoneOutMode / ... */
 }
 
+/* localeconv(): C-locale struct lconv (FreeBSD/Orbis layout: ten char* then the char fields at CHAR_MAX) in the
+ * libc scratch area of the guest (LIBC_TABLES_OFF 0x0C000000 + 0x3800, unused by the bare shims). Without it the
+ * import returned a stale register (code bytes as a pointer) and _fn_0x43b060 crashed after the character-creation
+ * load (pad3, PROGRESS.md). */
+#define LOCALECONV_OFF 0x0C003800ull
+static uint64_t localeconv_call(uint8_t *guest, uint64_t guest_size) {
+    if (!gok(guest_size, LOCALECONV_OFF, 0x100)) return 0;
+    uint8_t *p = guest + LOCALECONV_OFF;
+    memset(p, 0, 0x100);
+    memcpy(p + 0x80, ".", 2);                 /* "." at +0x80, "" at +0x82 */
+    for (int i = 0; i < 10; i++) put64(p + 8 * i, LOCALECONV_OFF + (i == 0 ? 0x80 : 0x82));
+    memset(p + 0x50, 127, 14);                /* int_frac_digits .. int_n_sign_posn = CHAR_MAX */
+    return LOCALECONV_OFF;
+}
+
 int me1_io_hle(const char *name, const uint64_t *a, uint8_t *guest, uint64_t guest_size,
                uint64_t *ret) {
+    if (is(name, "localeconv")) { *ret = localeconv_call(guest, guest_size); return 1; }
     if (starts_with(name, "scePad")) { *ret = pad_call(name, a, guest, guest_size); return 1; }
     if (starts_with(name, "sceUserService")) { *ret = user_call(name, a, guest, guest_size); return 1; }
     if (starts_with(name, "sceAudioOut")) { *ret = audio_call(name, a, guest, guest_size); return 1; }

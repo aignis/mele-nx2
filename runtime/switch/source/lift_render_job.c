@@ -24,7 +24,20 @@ typedef struct JobDumpRange { uint64_t addr, size; } JobDumpRange;
 extern uint64_t me1_heap_top(void) __attribute__((weak));
 
 /* ME1_JOBDUMP_FLIPS="2500,4000,4800" overrides the default selection (flips 1, 2, 3, 50, 300). */
+extern unsigned me1_pad_edge_count __attribute__((weak));
+/* ME1_JOBDUMP_PADEDGE=N: dump the flip N flips after each scripted-pad event (first read, every press/release). */
+static int jobdump_pad_edge(uint64_t flip) {
+    const char *n = getenv("ME1_JOBDUMP_PADEDGE");
+    static unsigned seen; static uint64_t due;
+    if (!n || !*n || !&me1_pad_edge_count) return 0;
+    unsigned e = me1_pad_edge_count;
+    if (e != seen) { seen = e; due = flip + strtoull(n, NULL, 10); }
+    if (due && flip >= due) { due = 0; return 1; }
+    return 0;
+}
+
 static int jobdump_selected(uint64_t flip) {
+    if (jobdump_pad_edge(flip)) return 1;
     const char *list = getenv("ME1_JOBDUMP_FLIPS");
     if (list && *list) {
         for (const char *p = list; *p;) {
@@ -120,11 +133,11 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
         if (!jobdump_add_range(ranges, &nranges, 0x4f000000ull, bytes)) return;
     }
     /* UI frames sample textures that live higher in the direct-memory arena (PS T# bases seen at 0x6c86c400,
-     * 0x6cc70400, 0x6ee3c000): capture 0x6c000000..0x7a000000 as one more header range. */
-    if (0x6c000000ull < g_guest_size) {
-        const uint64_t bytes = g_guest_size - 0x6c000000ull < 0x0e000000ull
-            ? g_guest_size - 0x6c000000ull : 0x0e000000ull;
-        if (!jobdump_add_range(ranges, &nranges, 0x6c000000ull, bytes)) return;
+     * 0x6cc70400, 0x6ee3c000): capture 0x6a000000..0x7a000000 as one more header range. */
+    if (0x6a000000ull < g_guest_size) {
+        const uint64_t bytes = g_guest_size - 0x6a000000ull < 0x10000000ull
+            ? g_guest_size - 0x6a000000ull : 0x10000000ull;
+        if (!jobdump_add_range(ranges, &nranges, 0x6a000000ull, bytes)) return;
     }
     for (uint32_t i = 0; i < span_count; ++i)
         if (!jobdump_walk_pm4(ranges, &nranges, spans[i].addr, spans[i].dwords, 0)) return;

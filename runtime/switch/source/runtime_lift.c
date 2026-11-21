@@ -21,6 +21,22 @@
 #include <string.h>
 #include <unistd.h>
 #include "lift_guest_arena.h"
+#include "lift_hle_io.h"
+
+/* Real controller -> guest. The host main thread (idle loop below) samples libnx every ~8 ms into this snapshot; the guest
+ * thread reads it from scePadReadState/scePadRead (lift_hle_io.c sample_pad -> sampler). Buttons use Nintendo semantics
+ * for confirm/back (Switch A = Cross = accept, B = Circle = back, X = Triangle, Y = Square); everything else is positional
+ * (me1_pad_buttons_from_hid). '+' also reaches the guest as OPTIONS but still closes the NRO. */
+static volatile uint64_t g_hid_buttons;
+static volatile int32_t g_hid_lx, g_hid_ly, g_hid_rx, g_hid_ry;
+static int nro_pad_sampler(Me1PadSample *s) {
+    uint64_t h = g_hid_buttons;
+    uint64_t swapped = h & ~(ME1_HID_A | ME1_HID_B);
+    if (h & ME1_HID_A) swapped |= ME1_HID_B;       /* A -> Cross */
+    if (h & ME1_HID_B) swapped |= ME1_HID_A;       /* B -> Circle */
+    me1_pad_sample_from_hid(s, swapped, g_hid_lx, g_hid_ly, g_hid_rx, g_hid_ry);
+    return 1;
+}
 
 #ifndef LIFT_NAME
 #define LIFT_NAME runtime-lift
@@ -145,6 +161,8 @@ int main(void) {
     padConfigureInput(8, HidNpadStyleSet_NpadStandard);
     padInitializeAny(&pad);
     mark("LIFT_PAD_OK");
+    me1_io_set_pad_sampler(nro_pad_sampler);
+    mark("LIFT_PAD_SAMPLER");
     int sr = lift_sampler_start();
     markf("LIFT_SAMPLER rc=%ld", sr, 0);
 
@@ -225,6 +243,11 @@ idle:
     for (;;) {
         padUpdate(&pad);
         if (padGetButtonsDown(&pad) & HidNpadButton_Plus) break;
+        {
+            HidAnalogStickState l = padGetStickPos(&pad, 0), r = padGetStickPos(&pad, 1);
+            g_hid_lx = l.x; g_hid_ly = l.y; g_hid_rx = r.x; g_hid_ry = r.y;
+            g_hid_buttons = padGetButtons(&pad);
+        }
         if (g_entry_done && !reported) {
             reported = 1;
             mark("LIFT_ENTRY_DONE_MARK_BEGIN");
@@ -237,7 +260,7 @@ idle:
             mark(m);
             mark("LIFT_ENTRY_DONE_MARK_END");
         }
-        svcSleepThread(50000000ll);
+        svcSleepThread(8000000ll);
     }
     mark("LIFT_EXIT");
     mark("LIFT_TRACE_TAIL_BEGIN");
