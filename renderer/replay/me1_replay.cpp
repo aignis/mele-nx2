@@ -1174,8 +1174,8 @@ uint32_t gcn_image_bytes_per_texel(uint8_t data_format) {
 
 VkFormat gcn_image_vk_format(const gcn_image_desc& image) {
     switch (image.data_format) {
-    case 1: return VK_FORMAT_R8_UNORM;
-    case 3: return VK_FORMAT_R8G8_UNORM;
+    case 1: return image.num_format == 1 ? VK_FORMAT_R8_SNORM : VK_FORMAT_R8_UNORM;
+    case 3: return image.num_format == 1 ? VK_FORMAT_R8G8_SNORM : VK_FORMAT_R8G8_UNORM;
     case 6: return VK_FORMAT_B10G11R11_UFLOAT_PACK32;
     case 10: return VK_FORMAT_R8G8B8A8_UNORM;
     default: return VK_FORMAT_UNDEFINED;
