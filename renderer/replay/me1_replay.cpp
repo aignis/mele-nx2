@@ -1694,11 +1694,21 @@ ComputeShader translate_cs(const Capture& cap, const RegisterFile& regs,
                              &code_addr, user_data)) {
         throw std::runtime_error(label + ": cannot derive GCN compute state");
     }
+    // The compiled module depends on the code and on the register-derived compile settings, NOT on the 16 user-data
+    // dwords: those are SRT inputs, flattened per dispatch (gcn_shader_build_flatbuf) into the flatbuf bound for that
+    // dispatch. Measured on the movie compute shaders: same code with different user_data gave the same SPIR-V and the
+    // same buffer/image/flatbuf info. Keying on user_data made every movie flip recompile all of its CS (~80 ms).
+    uint32_t code_bytes = 0;
+    uint64_t code_hash = 0;
+    const bool have_code_hash =
+        gcn_find_binary_info(capture_read_guest, const_cast<Capture*>(&cap), code_addr, &code_bytes, &code_hash);
     ShaderKey key;
     key.hw = static_cast<uint32_t>(GCN_HW_CS);
     key.sw = static_cast<uint32_t>(GCN_SW_COMPUTE);
     key.addr = code_addr;
-    key.fingerprint = fnv1a(user_data, sizeof(user_data), fnv1a(&runtime, sizeof(runtime)));
+    key.fingerprint = fnv1a(&runtime, sizeof(runtime), have_code_hash
+        ? fnv1a(&code_hash, sizeof(code_hash))
+        : fnv1a(user_data, sizeof(user_data)));
     if (cache) {
         const auto hit = cache->compute.find(key);
         if (hit != cache->compute.end()) {
@@ -3369,6 +3379,38 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          bool compute_only = false,
                          FrameOutput output = FrameOutput::Readback,
                          [[maybe_unused]] uint64_t movie_flip = 0) {
+    if (compute_only) {
+        // Dropped movie flip (the sink skipped it): only its compute matters -- it advances the Bink reference planes,
+        // which stay in the cross-job compute-image cache. The capture texture (up to 256 MiB), its detile, the
+        // geometry uploads, the render pass and every draw pipeline only feed the draw/present this flip never does,
+        // and the readback below copies the planes to the host just to throw them away, so none of that runs here.
+        VkContext own;
+        VkContext& ctx = shared ? *shared : own;
+        if (!ctx.ready) create_vk_context(ctx);
+        if (no_compute || compute.empty() || dispatches.empty()) throw ComputeOnlyDone{};
+        upload_pool_reset(ctx.device);   // previous job is finished and its buffers destroyed
+        VkCommandBufferAllocateInfo cs_alloc{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+        cs_alloc.commandPool = ctx.command_pool;
+        cs_alloc.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+        cs_alloc.commandBufferCount = 1;
+        VkCommandBuffer cs_command = VK_NULL_HANDLE;
+        vk_check(vkAllocateCommandBuffers(ctx.device, &cs_alloc, &cs_command), "vkAllocateCommandBuffers(CS)");
+        VkCommandBufferBeginInfo cs_begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+        cs_begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+        vk_check(vkBeginCommandBuffer(cs_command, &cs_begin), "vkBeginCommandBuffer(CS)");
+        ComputePassResources compute_res;
+        record_compute_passes(ctx.device, ctx.physical, ctx.queue_family, cs_command, compute, dispatches,
+                              capture, compute_res, compute_cache);
+        vk_check(vkEndCommandBuffer(cs_command), "vkEndCommandBuffer(CS)");
+        VkSubmitInfo cs_submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+        cs_submit.commandBufferCount = 1;
+        cs_submit.pCommandBuffers = &cs_command;
+        vk_check(vkQueueSubmit(ctx.queue, 1, &cs_submit, VK_NULL_HANDLE), "vkQueueSubmit(CS)");
+        vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(CS)");
+        vkFreeCommandBuffers(ctx.device, ctx.command_pool, 1, &cs_command);
+        throw ComputeOnlyDone{};   // the planes stay in the compute cache for the next job
+    }
+
     if (draws.empty()) throw std::runtime_error("no translated draw pipelines");
     VkContext own;
     VkContext& ctx = shared ? *shared : own;
@@ -3877,12 +3919,6 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             cs_submit.pCommandBuffers = &cs_command;
             vk_check(vkQueueSubmit(queue, 1, &cs_submit, VK_NULL_HANDLE), "vkQueueSubmit(CS)");
             vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle(CS)");
-            if (compute_only) {   // movie flip dropped by the sink: the planes stay in the compute cache for the next job
-                if (cs_readback.buffer) vkDestroyBuffer(device, cs_readback.buffer, nullptr);
-                if (cs_readback.memory) vkFreeMemory(device, cs_readback.memory, nullptr);
-                vkFreeCommandBuffers(device, command_pool, 1, &cs_command);
-                throw ComputeOnlyDone{};
-            }
             if (cs_readback.buffer && cs_w && cs_h) {
                 void* cs_mapped = nullptr;
                 vk_check(vkMapMemory(device, cs_readback.memory, 0,
@@ -4866,6 +4902,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     if (routed_simple && replay_state.draws.size() > 2) replay_state.draws.resize(2);
     std::vector<DrawPipeline> pipelines;
     pipelines.reserve(replay_state.draws.size());
+    if (opt.compute_only) replay_state.draws.clear();
     if (replay_diagnostics()) for (size_t i = 0; i < replay_state.draws.size(); ++i) {
         uint64_t addr = 0;
         uint32_t ud[16]{};
@@ -4919,7 +4956,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
                              draw.vertex_count, draw.opcode, draw.index_address, draw.index_type, &draw,
                              single_draw_multiplane && !use_chain ? &translated_vs.back() : nullptr});
     }
-    if (pipelines.empty())
+    if (pipelines.empty() && !opt.compute_only)
         throw std::runtime_error("all selected draws have no PS; depth/stencil effects not emulated");
     if (replay_state.dispatches.size() > opt.max_dispatches)
         replay_state.dispatches.resize(opt.max_dispatches);
@@ -5288,6 +5325,51 @@ void note_incident_sink(const LiftRenderJob* job, LiftIncidentSink result) {
         lift_incident_note(LIFT_IME_SINK, job->incident_dialog, job->flip_id, result, 0);
 }
 
+// The sink is synchronous, so a single persistent worker with the big stack replaces the thread created per job:
+// a dropped movie flip now costs its compute only, not a 32 MiB stack + threadCreate/threadStart/threadClose.
+struct GfxWorker {
+    Thread thread{};
+    void* stack = nullptr;
+    Semaphore jobs{}, done{};
+    GfxCall* call = nullptr;
+    bool ready = false, failed = false;
+};
+GfxWorker g_gfx_worker;
+
+void gfx_worker_main(void*) {
+    for (;;) {
+        semaphoreWait(&g_gfx_worker.jobs);
+        GfxCall* c = g_gfx_worker.call;
+        gfx_thread(c);
+        semaphoreSignal(&g_gfx_worker.done);
+    }
+}
+
+// Runs one call on the shared worker. False when the worker could not be created (the caller falls back).
+bool gfx_run_call(GfxCall& call) {
+    GfxWorker& w = g_gfx_worker;
+    if (!w.ready) {
+        if (w.failed) return false;
+        w.stack = aligned_alloc(0x1000, kGfxStack);
+        if (!w.stack) { w.failed = true; return false; }
+        semaphoreInit(&w.jobs, 0);
+        semaphoreInit(&w.done, 0);
+        if (R_FAILED(threadCreate(&w.thread, gfx_worker_main, &w, w.stack, kGfxStack, 0x2C, -2))) {
+            free(w.stack); w.stack = nullptr; w.failed = true;
+            return false;
+        }
+        if (R_FAILED(threadStart(&w.thread))) {
+            threadClose(&w.thread); free(w.stack); w.stack = nullptr; w.failed = true;
+            return false;
+        }
+        w.ready = true;
+    }
+    w.call = &call;
+    semaphoreSignal(&w.jobs);
+    semaphoreWait(&w.done);
+    return true;
+}
+
 void gfx_sink(const LiftRenderJob* job, void*) {
     GfxState& g = *g_gfx;
     if (g.stop || replay_plus_pressed()) { g.stop = true; note_incident_sink(job, LIFT_SINK_STOPPED); return; }
@@ -5307,20 +5389,23 @@ void gfx_sink(const LiftRenderJob* job, void*) {
     call.pm4.begin_dcb(0);
     call.pm4.report = lift_incident_pm4_record;
     call.pm4.sample = lift_perf_pm4_sample;
-    void* stack = aligned_alloc(0x1000, kGfxStack);
-    Thread t{};
-    if (!stack || R_FAILED(threadCreate(&t, gfx_thread, &call, stack, kGfxStack, 0x2C, -2))) {
+    bool ran = gfx_run_call(call);
+    if (!ran) {
+        void* stack = aligned_alloc(0x1000, kGfxStack);
+        Thread t{};
+        if (stack && R_SUCCEEDED(threadCreate(&t, gfx_thread, &call, stack, kGfxStack, 0x2C, -2))) {
+            if (R_SUCCEEDED(threadStart(&t))) { threadWaitForExit(&t); ran = true; }
+            threadClose(&t);
+        }
+        free(stack);
+    }
+    if (!ran) {
         note_incident_sink(job, LIFT_SINK_THREAD_ERROR);
         fprintf(stderr, "GFX_JOB flip=%llu thread create failed\n", (unsigned long long)job->flip_id);
         ++g.failed;
         g.last_done_ns = gfx_now_ns();
-        free(stack);
         return;
     }
-    threadStart(&t);
-    threadWaitForExit(&t);
-    threadClose(&t);
-    free(stack);
     if (call.skipped) { ++g.skipped; note_incident_sink(job, LIFT_SINK_DROPPED); return; }
     g.last_done_ns = gfx_now_ns();
     if (!call.failed) {
