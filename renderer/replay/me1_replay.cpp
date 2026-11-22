@@ -3565,7 +3565,8 @@ struct MovieConverter {
             try {
                 WorkScope profile(WorkPhase::Pipeline);
                 pipelines[i]=context.pipeline_objects.get(device,key.finish(),di,li,[&](VkPipelineLayout saved,const VkAllocationCallbacks* allocator,VkPipeline* out){
-                    auto ci=pi;if(saved)ci.layout=saved;return vkCreateComputePipelines(device,context.pipeline_cache,1,&ci,allocator,out);
+                    auto ci=pi;if(saved)ci.layout=saved;
+                    init_stage=4+i*2;init_result=vkCreateComputePipelines(device,context.pipeline_cache,1,&ci,allocator,out);return static_cast<VkResult>(init_result);
                 },borrowed[i]);
             }catch(...){vkDestroyShaderModule(device,m,nullptr);throw;}
             vkDestroyShaderModule(device,m,nullptr); check_init(VK_SUCCESS,4+i*2,"movie convert pipeline"); }
