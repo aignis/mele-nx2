@@ -650,6 +650,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
 
         std::string hash;
         uint32_t last_draw_best = 0;
+        const Dump* best_dump = nullptr;
         for (const Dump& dmp : dumps) {
             const RtEntry& e = registry.entries()[dmp.id];
             const ChainImage& im = images[dmp.id];
@@ -666,7 +667,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             }
             vkUnmapMemory(device, dmp.buf.memory);
             std::cout << "CHAIN_RT " << registry.describe(dmp.id) << " nonzero_px=" << nonzero << "\n";
-            if (e.last_draw >= last_draw_best) { last_draw_best = e.last_draw; hash = sha256_hex(ppm); }
+            if (e.last_draw >= last_draw_best) { last_draw_best = e.last_draw; hash = sha256_hex(ppm); best_dump = &dmp; }
             if (!dump_prefix.empty()) {
                 std::ostringstream name;
                 name << dump_prefix << "rt" << dmp.id << "_" << std::hex << e.base << ".ppm";
@@ -674,6 +675,16 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 out.write(ppm.data(), static_cast<std::streamsize>(ppm.size()));
             }
         }
+#if defined(__SWITCH__)
+        // Show the last-written colour target (the final frame of the chain) on the console; its RGBA8 copy is in
+        // TRANSFER_SRC layout after the submit above.
+        if (best_dump) {
+            const ChainImage& bi = images[best_dump->id];
+            switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, best_dump->rgba, bi.width, bi.height);
+        }
+#else
+        (void)best_dump;
+#endif
         std::cout << "CHAIN_SUMMARY draws=" << stats.draws << " drawn=" << stats.drawn << " skipped=" << stats.skipped
                   << " tex_from_rt=" << stats.rt_sampled << " tex_from_guest=" << stats.guest_sampled
                   << " tex_dummy=" << stats.dummy_sampled << " dispatches_not_executed=" << stats.dispatches_seen << "\n";

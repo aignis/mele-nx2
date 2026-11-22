@@ -2923,6 +2923,8 @@ void create_vk_context(VkContext& c) {
             VkPhysicalDeviceProperties props{};
             vkGetPhysicalDeviceProperties(physical, &props);
             std::cout << "  device: " << props.deviceName
+                      << " api=" << VK_VERSION_MAJOR(props.apiVersion) << "." << VK_VERSION_MINOR(props.apiVersion)
+                      << "." << VK_VERSION_PATCH(props.apiVersion) << " dynRendering=" << static_cast<int>(c.dynamic_rendering)
                       << " int8=" << static_cast<int>(enabled12.shaderInt8)
                       << " int16=" << static_cast<int>(enabled_features.shaderInt16)
                       << " int64=" << static_cast<int>(enabled_features.shaderInt64)
@@ -4638,6 +4640,24 @@ struct JobRenderer {
         opt.vk = &vk;
         opt.compute_cache = &compute_cache;
         opt.job_id = job.flip_id;
+        // Live jobs run the render-target chain (the UI needs it; the simple path draws everything into one target).
+        // On the console it is the default; on PC the pinned job test (hash b44e7e0b) uses the simple path unless
+        // ME1_LIVE_CHAIN=1. ME1_LIVE_CHAIN=0 forces the simple path everywhere.
+        const char* env = std::getenv("ME1_LIVE_CHAIN");
+#if defined(__SWITCH__)
+        opt.rt_chain = !(env && env[0] == '0');
+#else
+        opt.rt_chain = env && env[0] == '1';
+#endif
+        if (opt.rt_chain) {
+            try {
+                return replay_capture(cap, opt);
+            } catch (const std::exception& e) {
+                if (std::string(e.what()).find("dynamic rendering") == std::string::npos) throw;
+                std::cerr << "render chain unavailable (" << e.what() << "), using the simple path" << std::endl;
+                opt.rt_chain = false;
+            }
+        }
         return replay_capture(cap, opt);
     }
 };
