@@ -691,12 +691,14 @@ GCN_API gcn_status gcn_compile(const gcn_compile_desc* desc, gcn_shader** out, c
         return GCN_ERR_INVALID_ARG;
     }
     CompileSnapshot snapshot{desc->read_guest, desc->read_ctx, {}, {}};
-    if (desc->read_guest) {
+    const bool frozen_guest = (desc->flags & GCN_COMPILE_FROZEN_GUEST) != 0;
+    if (desc->read_guest && !frozen_guest) {
         snapshot.chunks.reserve(64);
         snapshot.data.reserve(64 * CompileSnapshot::kChunk);
     }
-    GcnShim::GuestMemoryScope scope{desc->read_guest ? CompileSnapshot::Read : nullptr,
-                                    desc->read_guest ? &snapshot : nullptr};
+    GcnShim::GuestMemoryScope scope{
+        frozen_guest ? desc->read_guest : (desc->read_guest ? CompileSnapshot::Read : nullptr),
+        frozen_guest ? desc->read_ctx : (desc->read_guest ? &snapshot : nullptr)};
     const GcnShim::HostFpEnvScope fp_env; // exact float bits whatever the caller's FZ
     GcnShim::LastError().clear();
 

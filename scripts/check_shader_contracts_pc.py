@@ -22,7 +22,7 @@ def run(name,args,cwd=out):
         raise RuntimeError(f'{name} failed ({proc.returncode}): see {out/(name+".txt")}')
 
 clang = Path('C:/Program Files/LLVM/bin/clang++.exe')
-for test in ('shader_exact','shader_request_capture','shader_package_contract'):
+for test in ('shader_exact','shader_frozen','shader_request_capture','shader_package_contract'):
     run('build-'+test,[clang,'-std=c++17','-O2','-w','-fms-runtime-lib=dll','-D_CRT_SECURE_NO_WARNINGS',
                       '-I'+str(root/'third_party/shadps4_shader/include'),root/f'runtime/switch/test/test_{test}.cpp',
                       root/'out/shadps4_shader-build/gcn_recompiler.lib','-o',out/(test+'.exe')])
@@ -41,6 +41,7 @@ for label,idx,name in [('cs-0463',old_index,'request-0463.me1req'),
     run('refresh-'+label,[out/'shader_exact.exe','--refresh',cap['capture'],request,dest])
     inputs.append({'label':label,'legacy':item,'capture':cap,'refreshed':str(dest),
                    'sha256':hashlib.sha256(dest.read_bytes()).hexdigest()})
+run('frozen-policy',[out/'shader_frozen.exe',out/'cs-0463.me1req',source/'recheck-8df/requests/request-0000.me1req'])
 run('request-capture',[out/'shader_request_capture.exe',out/'cs-0463.me1req'])
 run('exact-selection',[out/'shader_exact.exe',out/'miss-code.me1req',out/'miss-variant.me1req',
                        out/'vs-0005.me1req',out/'vs-0688.me1req'])

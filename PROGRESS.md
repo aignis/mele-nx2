@@ -2089,3 +2089,24 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   no hubo banco de pixeles ni medicion completa M1 antes de cambiar prioridad.
 - Directriz nueva: rama experimental aislada, consultar OunceVK real, NRO con
   nombre propio y manifiesto antes de revision/FTP. Mantener camino A/B y F22.
+
+### 22-nov: retomar principal; lectura congelada y corpus completo f5
+- Experimento upstream entregado a E3: e1/upstream-switch-experiment, checkpoint
+  433e4c5, out/wt-upstream-experiment; traspaso y manifiesto en docs de esa rama.
+- GCN_COMPILE_FROZEN_GUEST omite solo CompileSnapshot en fuentes inmutables;
+  CapturedShaderRequest lo activa por defecto. Replay vivo conserva snapshot.
+  No cambia especializacion/seleccion ni fuerza ID; hash de build cambia y
+  conserva formato f5. Futuras entregas deben regenerar paquetes con ese hash.
+- PASS AArch64 hosrun: 995 generadas, 995 resueltas, cero traducciones del
+  verificador, request.check original y firma funcional conservados.
+- PC PASS: SPIR-V identico con/sin snapshot sobre lectura completa; snapshot
+  conserva rechazo 0x6eb69800+256; frozen rechaza bytes realmente ausentes.
+  Ocho selecciones exactas en ambos ordenes, misses y negativos pasan.
+- 0498 del lote historico 953 refresca desde transcript autoritativo y conserva
+  referencia; captura022 rechazada ahora en lectura real 0x4bcf4600+4.
+  No confundir ese ordinal con el del lote995. Sin validacion GPU nueva.
+- Fuentes, blobs Git normalizados, SHA de checkout, 995 entradas, outputs y
+  comandos acreditados en docs/shader-frozen-f5-manifest.json y
+  out/shader-frozen-f5; manifiesto no equipara hashes EOL diferentes.
+- Presupuestos/medicion M1 retomados del avance c1323cb. Enlace CPU completo,
+  trampolines, procedencia durante build y code_012 funcional siguen pendientes.

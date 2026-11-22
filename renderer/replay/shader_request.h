@@ -46,10 +46,10 @@ struct CapturedShaderRequest {
         }
         if(r.pos!=b.size())throw ShaderPackageError("request trailing data");
     }
-    gcn_compile_desc desc(gcn_profile& profile,gcn_runtime_info& runtime) {
+    gcn_compile_desc desc(gcn_profile& profile,gcn_runtime_info& runtime, bool frozen_guest = true) {
         if(native){profile=recorded_profile;runtime=recorded_runtime;}
         else {gcn_profile_default_metal(&profile);profile.supports_fragment_shader_barycentric=true;}
-        gcn_compile_desc d{};d.hw_stage=hw;d.sw_stage=sw;d.flags=flags;d.profile=&profile;d.runtime=&runtime;
+        gcn_compile_desc d{};d.hw_stage=hw;d.sw_stage=sw;d.flags=flags | (frozen_guest ? GCN_COMPILE_FROZEN_GUEST : 0);d.profile=&profile;d.runtime=&runtime;
         d.read_guest=ShaderRequestProbe::read;d.read_ctx=&memory;
         if((!native&&!gcn_runtime_info_from_regs(regs.data(),regs.size(),hw,sw,&profile,&runtime))||
            !gcn_stage_from_regs(regs.data(),regs.size(),hw,&d.code_addr,d.user_data))throw ShaderPackageError("request register decode");

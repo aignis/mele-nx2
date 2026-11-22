@@ -280,6 +280,11 @@ enum {
      * predicate (counted per subgroup; a barrier there fails the translation). Not part of any
      * shader cache key: for direct compiles in tests only. */
     GCN_COMPILE_WAVE64_FALLBACK = 1u << 2,
+    /* Immutable input only (owned capture/transcript): read the exact requested
+     * bytes without CompileSnapshot's speculative 256-byte reads. The caller
+     * guarantees stable contents for the whole compile. Live replay keeps snapshots.
+     * This affects reading policy, not shader specialization or package identity. */
+    GCN_COMPILE_FROZEN_GUEST = 1u << 3,
 };
 
 typedef struct gcn_compile_desc {
