@@ -321,12 +321,12 @@ Corte del 22 de noviembre de 2026. Los cambios de implementación citados perten
 | F0.2 | Perfil flip_2268 y escena 3D | Banco precargado y 24 jobs medidos en PC | E1/E2 | out/upload-batch-check/REPORT.txt, phases.csv y results.txt | e3b883e | Escena 3D interactiva y consola |
 | F0.3 | Memoria por propietario | Implementado y validado en banco | E1 | PROGRESS.md; auditoría ampliada | 4d5d56d | Medir pendiente entre jobs del juego |
 | F1 | Command processor y dos slots | Pendiente | E1 | PROGRESS.md; auditoría ampliada | — | Memoria referenciada estable, orden, compute de descartes, cadencia y píxeles |
-| F2 | Shaders y pipelines fuera de consola | Pendiente | E1 | PROGRESS.md; auditoría ampliada | — | Paquete y tours sin compilación, caché persistente y cobertura |
+| F2 | Shaders y pipelines fuera de consola | Parcial local, consola pendiente | E1 | PROGRESS.md; auditoría ampliada | — | Paquete y tours sin compilación, caché persistente y cobertura |
 | F3 | Backend en tiempo real e importación | Pendiente | E1 | PROGRESS.md; auditoría ampliada | — | Cachés, invalidación, coherencia CPU/GPU y tiempo total |
 | F4 | Multihilo guest | Pendiente, condicionada al techo | E1 | PROGRESS.md; auditoría ampliada | — | Adelantar si supera 16,7 ms, HLE seguro y equivalencia funcional |
 | F5 | Ajuste final | Pendiente | E1 | PROGRESS.md; auditoría ampliada | — | 60 FPS en Eden Prime, Ciudadela y Mako y ≤1 % por encima de 16,6 ms |
 | F1.1 | Preservar datos guest hasta su consumo, orden y efectos compute de descartes | Pendiente | E1 | Auditoria, fase 1 | — | Pruebas de carreras, orden, hashes y presion de memoria |
-| F2.1 | Recoger corpus GCN y traducirlo en PC | Pendiente | E1 | Auditoria, fase 2 | — | Cobertura por etapa y shader ausente |
+| F2.1 | Recoger corpus GCN y traducirlo en PC | Paquete validado PC y AArch64/hosrun, consola pendiente | E1 | out/shader-package-check; docs/shader-package.md | 04aa239 | Tours y cobertura en consola |
 | F2.2 | Preconstruir pipelines y persistir VkPipelineCache | Pendiente | E1 | Auditoria, fase 2 | — | Arranque y tours sin compilacion en consola |
 | F3.1 | Consultar capacidades reales e importar un rango pequeno | Pendiente | E1 | Decision 232, OunceVK 20261117.1 | — | Coherencia CPU/GPU y coste con presupuesto de uploads |
 | F3.2 | Integrar Liverpool, Rasterizer, Scheduler/Runtime y caches | Pendiente | E1 | Auditoria, fase 3 y decision 232 | — | Backend persistente, invalidacion y tiempo total |
@@ -362,3 +362,20 @@ Corte del 22 de noviembre de 2026. Los cambios de implementación citados perten
 | UP5 | CPU y pared del trabajo real, captura precargada y PPM fuera | Validado en PC, granularidad CPU documentada | E1 | out/upload-batch-check/REPORT.txt y phases.csv | e3b883e | Escena 3D interactiva y consola |
 | VK1 | Avisos Vulkan de capacidades y formatos de la base | Pendiente de correccion, cinco clases persisten | E1 | out/upload-batch-check/validation-summary.txt | e3b883e | Corregir con pruebas visuales y de compatibilidad |
 | HLE1 | Revisar la cifra historica de 13,6 us entre HLE | Alcance corregido por decision 236 | E1 | Decision 236 | — | Medir el coste del cruce si se necesita presupuestarlo |
+
+
+### Entrega F2.1: herramienta de paquetes (22-nov)
+
+Responsable E1; c?digo `04aa239`. Comandos y contrato en [shader-package.md](shader-package.md).
+Estado local: exportaci?n de 112 variantes reales (39 VS, 59 PS, 14 CS), inspecci?n y
+verificaci?n completas; AArch64/hosrun conserva byte a byte las 112 variantes con el
+archivo reproducible del worktree. La repetici?n de 16 jobs desde un proceso nuevo y sin traducci?n conserva los 16 hashes: `compiles=0 hits=112 misses=0`.
+Controles negativos locales: truncamiento, integridad, contrato incompatible, blob interno
+corrupto, variantes ausentes y especializaci?n incompatible de una clave existente: pasan,
+con cero llamadas al traductor en los fallos de cobertura.
+Evidencia: `out/shader-package-check/` (`generate.txt`, `cached.txt`, `verify.txt`,
+`hos-full.txt`, `negative.txt`, `specialization.txt`, `switch.txt`).
+Cierre local cumplido: 16 hashes coincidentes y contador de traducciones cero. Los 13 targets de 1686 y los 13 de 2268 tambi?n coinciden byte a byte con las referencias anteriores al paquete; evidencia en `targets-validation.txt`.
+Pendiente de consola: cargar el paquete con el NRO combinado, verificar cobertura e im?genes
+y contador cero. F2 completo sigue abierto: corpus de tours, preconstrucci?n y persistencia
+de pipelines (F2.2), y validaci?n gr?fica real en Switch no se dan por ejecutados.
