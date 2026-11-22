@@ -1518,6 +1518,7 @@ void detile_bc13(const gcn_image_desc& image, std::vector<uint8_t>& bytes) {
 }
 
 #include "me1_quad_vert_spv.h"
+#include "me1_movie_convert_spv.h"
 
 // The host quad vertex shader compiled into the binary (no file needed).
 TranslatedShader embedded_quad_vs(const std::string& label) {
@@ -2443,6 +2444,11 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                           << " storage=" << binding.is_storage
                           << " int=" << static_cast<int>(binding.is_integer)
                           << (reused_cached ? " cached=1" : "") << "\n";
+                if (created && reused_cached) {
+                    VkImageMemoryBarrier b{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER}; b.srcAccessMask=VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT; b.dstAccessMask=VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
+                    b.oldLayout=b.newLayout=VK_IMAGE_LAYOUT_GENERAL; b.srcQueueFamilyIndex=b.dstQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED; b.image=img.image; b.subresourceRange={VK_IMAGE_ASPECT_COLOR_BIT,0,1,0,1};
+                    vkCmdPipelineBarrier(command,VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,0,0,nullptr,0,nullptr,1,&b);
+                }
                 if (created && !reused_cached) {
                     VkImageMemoryBarrier b{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
                     b.srcAccessMask = 0;
@@ -2857,6 +2863,7 @@ struct VkContext {
     unsigned creations = 0;   // how many times a device was created for this context
     // GPU de-tiling (shadPS4 tiling.comp): needs scalar block layout + 8/16-bit storage; pipelines cached per variant.
     bool gpu_detile_ok = false, sbuf8 = false, sbuf16 = false;
+    bool movie_convert_ok = false;
     bool dynamic_rendering = false;   // Vulkan 1.3 dynamicRendering enabled (render-target chain executor)
     VkDescriptorSetLayout detile_dsl = VK_NULL_HANDLE;
     VkPipelineLayout detile_layout = VK_NULL_HANDLE;
@@ -2972,6 +2979,12 @@ void create_vk_context(VkContext& c) {
         enabled_features.shaderInt16 = supported2.features.shaderInt16;
         enabled_features.shaderInt64 = supported2.features.shaderInt64;
         enabled_features.textureCompressionBC = supported2.features.textureCompressionBC;
+        enabled_features.shaderStorageImageExtendedFormats = supported2.features.shaderStorageImageExtendedFormats;
+        VkFormatProperties movie_y_props{}, movie_c_props{};
+        vkGetPhysicalDeviceFormatProperties(physical,VK_FORMAT_R8_UNORM,&movie_y_props);
+        vkGetPhysicalDeviceFormatProperties(physical,VK_FORMAT_R8G8_UNORM,&movie_c_props);
+        constexpr VkFormatFeatureFlags movie_need = VK_FORMAT_FEATURE_STORAGE_IMAGE_BIT | VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT | VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
+        c.movie_convert_ok = enabled_features.shaderStorageImageExtendedFormats && (movie_y_props.optimalTilingFeatures & movie_need)==movie_need && (movie_c_props.optimalTilingFeatures & movie_need)==movie_need;
         enabled_features.shaderImageGatherExtended = supported2.features.shaderImageGatherExtended;
         // InterpolationFunction capability (interpolateAtCentroid/Sample/Offset).
         enabled_features.sampleRateShading = supported2.features.sampleRateShading;
@@ -3274,6 +3287,74 @@ void detile_image(VkContext* ctx, const gcn_image_desc& image, std::vector<uint8
 struct ComputeOnlyDone {};
 enum class FrameOutput { Readback, Direct, VerifyDirect };
 
+// Conservative preflight: only the known movie PS and effective compute outputs use this path.
+bool movie_convert_compatible(const std::vector<DrawPipeline>& draws, const std::vector<ComputeShader>& compute,
+                              const std::vector<DispatchSnapshot>& dispatches, const Capture& capture) {
+    if (std::getenv("ME1_DISABLE_GPU_PLANES") || draws.size()!=1 || !draws[0].ps || dispatches.empty()) return false;
+    const auto& ps=*draws[0].ps;
+    if (sha256_hex(std::string(reinterpret_cast<const char*>(ps.spirv.data()),ps.spirv.size()*4)) != "13e74b3efb223d2ec8327cdfef9b3a96fa246dbbd63f7fd1c5b95596f9e8d882") return false;
+    if (ps.images.size()!=2 || ps.image_bindings.size()!=2 || ps.samplers.size()!=2 || ps.sampler_bindings.size()!=2 || ps.buffer_bindings.size()!=1 || ps.buffers.size()!=1 || !ps.buffers[0].valid || !ps.buffers[0].base_address || ps.buffers[0].size_bytes < 80) return false;
+    if (ps.buffer_bindings[0].spirv_binding!=0 || ps.image_bindings[0].spirv_binding!=1 || ps.image_bindings[1].spirv_binding!=2 || ps.sampler_bindings[0].spirv_binding!=3 || ps.sampler_bindings[1].spirv_binding!=4) return false;
+    for (size_t i=0;i<2;++i) { const auto& d=ps.images[i];
+        if (i>=ps.image_fetched.size() || !ps.image_fetched[i] || !d.valid || !d.base_address || d.type!=9 || d.data_format!=(i?3:1) || d.num_format!=0 || d.pitch!=d.width || !d.width || !d.height) return false;
+    }
+    bool found[2]{};
+    for (const auto& ds: dispatches) {
+        const ComputeShader* cs=nullptr; for (const auto& c:compute) if (c.code_addr==ds.code_addr) { cs=&c; break; }
+        if (!cs) return false;
+        std::vector<uint32_t> fb(std::max<size_t>(cs->info.flatbuf_size_dw,16),0);
+        if (!gcn_shader_build_flatbuf(cs->handle,ds.user_data,capture_read_guest,const_cast<Capture*>(&capture),fb.data(),fb.size())) return false;
+        for (size_t i=0;i<cs->images.size();++i) {
+            if (!cs->images[i].is_storage) continue;
+            uint32_t sharp[8]{}; gcn_image_desc d{};
+            if (!gcn_shader_fetch_image_sharp(cs->handle,static_cast<uint32_t>(i),fb.data(),sharp)) return false;
+            gcn_decode_image(sharp,&d);
+            for (size_t j=0;j<2;++j) if (d.base_address==ps.images[j].base_address) found[j]=d.valid && cs->images[i].is_integer && d.width==ps.images[j].width && d.height==ps.images[j].height && d.data_format==ps.images[j].data_format;
+        }
+    }
+    return found[0] && found[1];
+}
+struct MovieConverter {
+    VkDevice device=VK_NULL_HANDLE; VkDescriptorSetLayout dsl=VK_NULL_HANDLE; VkPipelineLayout layout=VK_NULL_HANDLE;
+    VkDescriptorPool pool=VK_NULL_HANDLE; VkPipeline pipelines[2]{}; VkDescriptorSet sets[2]{};
+    ~MovieConverter() { if (!device) return; if(pool) vkDestroyDescriptorPool(device,pool,nullptr); for(auto p:pipelines) if(p) vkDestroyPipeline(device,p,nullptr); if(layout) vkDestroyPipelineLayout(device,layout,nullptr); if(dsl) vkDestroyDescriptorSetLayout(device,dsl,nullptr); }
+    void init(VkDevice dev) {
+        device=dev;
+        VkDescriptorSetLayoutBinding bindings[2]={{0,VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,1,VK_SHADER_STAGE_COMPUTE_BIT,nullptr},{1,VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,1,VK_SHADER_STAGE_COMPUTE_BIT,nullptr}};
+        VkDescriptorSetLayoutCreateInfo di{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO}; di.bindingCount=2; di.pBindings=bindings;
+        vk_check(vkCreateDescriptorSetLayout(device,&di,nullptr,&dsl),"movie convert dsl");
+        VkPipelineLayoutCreateInfo li{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO}; li.setLayoutCount=1; li.pSetLayouts=&dsl;
+        vk_check(vkCreatePipelineLayout(device,&li,nullptr,&layout),"movie convert layout");
+        const uint32_t* words[2]={kMovieConvertY,kMovieConvertC}; const size_t lengths[2]={sizeof(kMovieConvertY),sizeof(kMovieConvertC)};
+        for (int i=0;i<2;++i) { VkShaderModuleCreateInfo mi{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO}; mi.codeSize=lengths[i]; mi.pCode=words[i]; VkShaderModule m=VK_NULL_HANDLE;
+            vk_check(vkCreateShaderModule(device,&mi,nullptr,&m),"movie convert module");
+            VkComputePipelineCreateInfo pi{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO}; pi.layout=layout; pi.stage={VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,nullptr,0,VK_SHADER_STAGE_COMPUTE_BIT,m,"main",nullptr};
+            VkResult result=vkCreateComputePipelines(device,VK_NULL_HANDLE,1,&pi,nullptr,&pipelines[i]); vkDestroyShaderModule(device,m,nullptr); vk_check(result,"movie convert pipeline"); }
+        VkDescriptorPoolSize sz{VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,4}; VkDescriptorPoolCreateInfo pi{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO}; pi.maxSets=2; pi.poolSizeCount=1; pi.pPoolSizes=&sz;
+        vk_check(vkCreateDescriptorPool(device,&pi,nullptr,&pool),"movie convert pool");
+        VkDescriptorSetLayout layouts[2]={dsl,dsl}; VkDescriptorSetAllocateInfo ai{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO}; ai.descriptorPool=pool; ai.descriptorSetCount=2; ai.pSetLayouts=layouts;
+        vk_check(vkAllocateDescriptorSets(device,&ai,sets),"movie convert sets");
+    }
+    void record(VkCommandBuffer cmd,const ComputePassResources& res,const TranslatedShader& ps,VkImageResource out[2]) {
+        for (size_t i=0;i<2;++i) {
+            auto it=res.storage_outputs.find(ps.images[i].base_address);
+            if(it==res.storage_outputs.end() || !it->second.is_integer || it->second.format!=VK_FORMAT_R32G32B32A32_UINT || it->second.width!=ps.images[i].width || it->second.height!=ps.images[i].height) throw std::runtime_error("movie convert output missing");
+            VkImageMemoryBarrier bars[2]{};
+            bars[0].sType=bars[1].sType=VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
+            bars[0].srcAccessMask=VK_ACCESS_SHADER_WRITE_BIT; bars[0].dstAccessMask=VK_ACCESS_SHADER_READ_BIT; bars[0].oldLayout=bars[0].newLayout=VK_IMAGE_LAYOUT_GENERAL; bars[0].image=it->second.image.image;
+            bars[1].dstAccessMask=VK_ACCESS_SHADER_WRITE_BIT; bars[1].oldLayout=VK_IMAGE_LAYOUT_UNDEFINED; bars[1].newLayout=VK_IMAGE_LAYOUT_GENERAL; bars[1].image=out[i].image;
+            for(auto& b:bars) { b.srcQueueFamilyIndex=b.dstQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED; b.subresourceRange={VK_IMAGE_ASPECT_COLOR_BIT,0,1,0,1}; }
+            vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT | VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,0,0,nullptr,0,nullptr,2,bars);
+            VkDescriptorImageInfo info[2]={{VK_NULL_HANDLE,it->second.image.view,VK_IMAGE_LAYOUT_GENERAL},{VK_NULL_HANDLE,out[i].view,VK_IMAGE_LAYOUT_GENERAL}};
+            VkWriteDescriptorSet writes[2]{}; for(uint32_t j=0;j<2;++j) { writes[j].sType=VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET; writes[j].dstSet=sets[i]; writes[j].dstBinding=j; writes[j].descriptorCount=1; writes[j].descriptorType=VK_DESCRIPTOR_TYPE_STORAGE_IMAGE; writes[j].pImageInfo=&info[j]; }
+            vkUpdateDescriptorSets(device,2,writes,0,nullptr); vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_COMPUTE,pipelines[i]); vkCmdBindDescriptorSets(cmd,VK_PIPELINE_BIND_POINT_COMPUTE,layout,0,1,&sets[i],0,nullptr);
+            vkCmdDispatch(cmd,(ps.images[i].width+7)/8,(ps.images[i].height+7)/8,1);
+            VkImageMemoryBarrier b=bars[1]; b.srcAccessMask=VK_ACCESS_SHADER_WRITE_BIT; b.dstAccessMask=VK_ACCESS_SHADER_READ_BIT; b.oldLayout=VK_IMAGE_LAYOUT_GENERAL; b.newLayout=VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+            vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,0,0,nullptr,0,nullptr,1,&b);
+        }
+    }
+};
+
 void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          const std::vector<ComputeShader>& compute,
                          const Pm4Snapshots<DispatchSnapshot>& dispatches,
@@ -3292,6 +3373,11 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     VkContext& ctx = shared ? *shared : own;
     constexpr uint32_t width = 1920;
     constexpr uint32_t height = 1080;
+    if (!ctx.ready) create_vk_context(ctx);
+    MovieConverter converter;
+    bool gpu_planes = !no_compute && !compute_only && ctx.movie_convert_ok && movie_convert_compatible(draws,compute,dispatches,capture);
+    if (gpu_planes) { try { converter.init(ctx.device); } catch (const std::exception& e) { std::cerr << "movie converter unavailable: " << e.what() << "\n"; gpu_planes=false; } }
+    REPLAY_LOG << "MOVIE_GPU_PLANES enabled=" << gpu_planes << "\n";
     std::vector<uint8_t> texture_data;
     gcn_image_desc texture_desc{};
     std::vector<uint8_t> resource_buffer_data;
@@ -3320,8 +3406,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         const uint64_t image_bytes = gcn_linear_image_size(image);
         if (image_bytes == 0 || image_bytes > 256ull * 1024ull * 1024ull)
             throw std::runtime_error("PS image size is invalid");
-        texture_data = draw.capture->read(image.base_address, image_bytes);
-        texture_desc = image;   // detiled once the device exists (GPU), see detile_image()
+        texture_data = gpu_planes ? std::vector<uint8_t>(4,0) : draw.capture->read(image.base_address, image_bytes);
+        texture_desc = gpu_planes ? gcn_image_desc{} : image;   // detiled once the device exists (GPU), see detile_image()
         if (!draw.ps->buffers.empty()) {
             const gcn_buffer_desc& buffer = draw.ps->buffers.front();
             if (buffer.valid && buffer.base_address && buffer.size_bytes)
@@ -3382,7 +3468,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             plane.binding = draw.ps->image_bindings[i].spirv_binding;
             plane.desc = image;
             plane.format = format;
-            plane.bytes = draw.capture->read(image.base_address, byte_count);
+            if (!gpu_planes) plane.bytes = draw.capture->read(image.base_address, byte_count);
             REPLAY_LOG << "  resolved PS image[" << i << "]: binding=" << plane.binding
                       << " guest=0x" << std::hex << image.base_address << std::dec
                       << " bytes=" << plane.bytes.size() << " format="
@@ -3512,13 +3598,13 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             rt0 = make_image(device, physical, width, height, VK_FORMAT_R8G8B8A8_UNORM,
                              VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT);
         sample = make_image(device, physical, sample_width, sample_height, sample_format,
-                            VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, sample_components);
+                            VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | (gpu_planes ? VK_IMAGE_USAGE_STORAGE_BIT : 0), sample_components);
         extra_sample_images.reserve(extra_image_data.size());
         extra_sample_uploads.reserve(extra_image_data.size());
         for (const ReplayImageData& plane : extra_image_data) {
             extra_sample_images.push_back(make_image(
                 device, physical, plane.desc.width, plane.desc.height, plane.format,
-                VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT,
+                VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | (gpu_planes ? VK_IMAGE_USAGE_STORAGE_BIT : 0),
                 (plane.desc.data_format == 2 || plane.desc.data_format == 4 || plane.desc.data_format == 12 ||
                  (plane.desc.data_format == 10 && plane.desc.num_format == 9))
                     ? gcn_component_mapping(plane.desc) : VkComponentMapping{}));
@@ -3743,8 +3829,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             auto out_it = compute_res.storage_outputs.find(kCsFeedAddress);
             if (out_it == compute_res.storage_outputs.end() && !compute_res.storage_outputs.empty())
                 out_it = compute_res.storage_outputs.begin();
-            const uint32_t cs_w = out_it != compute_res.storage_outputs.end() ? out_it->second.width : 0;
-            const uint32_t cs_h = out_it != compute_res.storage_outputs.end() ? out_it->second.height : 0;
+            const uint32_t cs_w = !gpu_planes && out_it != compute_res.storage_outputs.end() ? out_it->second.width : 0;
+            const uint32_t cs_h = !gpu_planes && out_it != compute_res.storage_outputs.end() ? out_it->second.height : 0;
             VkBufferResource cs_readback{};
             if (cs_w && cs_h) {
                 VkImageMemoryBarrier b{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
@@ -3768,6 +3854,10 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                 c.imageExtent = {cs_w, cs_h, 1};
                 vkCmdCopyImageToBuffer(cs_command, out_it->second.image.image,
                                        VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, cs_readback.buffer, 1, &c);
+            }
+            if (gpu_planes) {
+                if (extra_sample_images.size()!=1) throw std::runtime_error("movie converted plane missing");
+                VkImageResource outputs[2]={sample,extra_sample_images[0]}; converter.record(cs_command,compute_res,*draws[0].ps,outputs);
             }
             vk_check(vkEndCommandBuffer(cs_command), "vkEndCommandBuffer(CS)");
             VkSubmitInfo cs_submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
@@ -3800,7 +3890,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
 #if defined(__SWITCH__) && defined(LIFT_GFX)
             if (compute_begin_ns) planes_begin_ns = gfx_timing_ns();
 #endif
-            if (multi_plane_ps && !draws[0].ps->images.empty()) {
+            if (multi_plane_ps && !gpu_planes && !draws[0].ps->images.empty()) {
                 const auto copy_compute_plane = [&](const gcn_image_desc& desc,
                                                     std::vector<uint8_t>& bytes,
                                                     uint32_t channels, uint32_t first_channel) {
@@ -3848,6 +3938,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                    (unsigned long long)movie_flip, (unsigned long long)(planes_begin_ns ? planes_begin_ns - compute_begin_ns : 0),
                    (unsigned long long)(planes_begin_ns ? gfx_timing_ns() - planes_begin_ns : 0));
 #endif
+        if (!gpu_planes) {
         sample_upload = make_buffer(device, physical, texture_data.size(),
                                     VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
                                     VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
@@ -3866,6 +3957,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                      "vkMapMemory(extra PS image)");
             std::memcpy(plane_mapped, plane.bytes.data(), plane.bytes.size());
             vkUnmapMemory(device, extra_sample_uploads.back().memory);
+        }
         }
         VkImageView sample_view = sample.view;
         VkSamplerCreateInfo sampler_info{VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};
@@ -4120,6 +4212,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                                  VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0, nullptr, 0, nullptr,
                                  static_cast<uint32_t>(compute_to_graphics.size()),
                                  compute_to_graphics.data());
+        if (!gpu_planes) {
         VkImageMemoryBarrier sample_barrier{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
         sample_barrier.srcAccessMask = 0;
         sample_barrier.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
@@ -4179,6 +4272,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TRANSFER_BIT,
                                  VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0, nullptr, 0, nullptr,
                                  1, &after);
+        }
         }
         VkClearValue clear{};
         clear.color = {{0.95f, 0.95f, 0.95f, 1.0f}};
