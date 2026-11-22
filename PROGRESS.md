@@ -2256,3 +2256,25 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - Revision341 exige accessor soloASM, contrato/guard x87-MMX-MXCSR-DF y cruces
   productor/consumidor emitidos antes de promover o volver a regenerar corpus.
   06e57b3/7f00399 y evidencias anteriores permanecen inmutables. Sin FTP.
+
+### 22-nov: corte PF/OF v2 para revision341, sin promover corpus
+- Rama e1/pfof-review-fix; implementacion6132d4a y politicas db53b40. Accessor ASM TLS x16-only,
+  sin C/pila/vectores/escrituras FP/NZCV. Gate binario Linux/Switch y fallback
+  main/OS-thread pasan; FS70/x27/x18 preservados. Liveness existente reutilizado
+  con CALL lector; pruebas conservan fronteras y omiten productor muerto.
+- Contrato explicito x87-F64/MMX-separado/MXCSR-RC-FTZ/DF-host, offsets asserted;
+  corregida lectura FS70 residual en x87RoundBegin. No acredita semantica x86
+  completa. ABI ELF v2 obligatorio antes de enlaces host/Switch; negativo real
+  rechaza mezclar code012 experimental. Hash permitido no elude el gate ABI.
+- Banco253/4048 flags definidos y efectos dirigidos memoria/RAX sin diferencias.
+  Conserva640 SETcc/PUSHFQ8d5/768 Jcc-CMOVcc y negativos anteriores.
+- Productores UCOMISS/ADD y consumidores JP/SETP/CMOVP emitidos atraviesan shim,
+  yield e indirect_jump reales:24HLE/24jumps,16 PF opuestos vivos,15 consultas
+  x87/MMX/MXCSR/DF, errors0 en Linux/QEMU y hosrun con9 objetos Switch reales.
+- FP2 positivos36/36 y3 negativos35 fallos;61 instrucciones iguales al ELF.
+  Runtime-contracts y Go test/vet pasan; preparacion CPU sin opt-in compila.
+- docs/pfof-review-v2.md y pfof-review-v2-results.json fijan28 fuentes y282
+  artefactos;222 evidencias previas y3 archivos del candidato historico intactos.
+- Relift completo preservado como REVIEW_BLOCKED. Solo7 funciones sinteticas
+  nuevas tras341; sin NRO del juego/FTP. Revision previa al proximo relift,
+  Horizon/ciclos por usuario y semantica completa del juego siguen pendientes.
