@@ -59,12 +59,29 @@ struct Pm4Allocator {
 template <typename T>
 using Pm4Vector = std::vector<T, Pm4Allocator<T>>;
 
-template <typename Copy>
-auto pm4_copy(Pm4Probe* probe, LiftPm4Operation operation, uint64_t bytes, const Copy& copy) {
+template <typename T>
+using Pm4Snapshots = Pm4Vector<std::unique_ptr<T>>;
+
+template <typename Allocate>
+auto pm4_allocate(Pm4Probe* probe, LiftPm4Operation operation, uint64_t bytes, const Allocate& allocate,
+                  size_t size = 0, size_t capacity = 0) {
     try {
-        return copy();
+        return allocate();
     } catch (const std::bad_alloc&) {
-        if (probe) probe->failed(operation, bytes);
+        if (probe) probe->failed(operation, bytes, size, capacity);
         throw;
     }
+}
+
+/* These snapshots contain an entire register file. Grow just the index so
+ * existing snapshots retain their addresses and never have to be copied. */
+template <typename T>
+T& append_snapshot(Pm4Snapshots<T>& snapshots, Pm4Probe* probe, LiftPm4Operation operation) {
+    if (probe) {
+        probe->site.size = snapshots.size();
+        probe->site.capacity = snapshots.capacity();
+    }
+    auto snapshot = pm4_allocate(probe, operation, sizeof(T), [] { return std::make_unique<T>(); },
+                                 snapshots.size(), snapshots.capacity());
+    return *snapshots.emplace_back(std::move(snapshot));
 }

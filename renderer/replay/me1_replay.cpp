@@ -304,7 +304,7 @@ struct Capture {
                 if (mem) {
                     if (guest > mem_size || size > mem_size - guest)
                         throw std::runtime_error("guest address is outside the memory image");
-                    return pm4_copy(probe, LIFT_PM4_DCB_BYTES, size,
+                    return pm4_allocate(probe, LIFT_PM4_DCB_BYTES, size,
                                     [&] { return std::vector<uint8_t>(mem + guest, mem + guest + size); });
                 }
                 const size_t off = r.file_offset + static_cast<size_t>(guest - r.guest);
@@ -328,7 +328,7 @@ struct Capture {
         if ((size & 3) != 0) throw std::runtime_error("PM4 byte size is not dword aligned");
         if (probe) probe->begin_dcb(guest);
         const auto raw = read(guest, size, probe);
-        auto out = pm4_copy(probe, LIFT_PM4_DCB_DWORDS, raw.size(),
+        auto out = pm4_allocate(probe, LIFT_PM4_DCB_DWORDS, raw.size(),
                             [&] { return std::vector<uint32_t>(raw.size() / 4); });
         if (!raw.empty()) std::memcpy(out.data(), raw.data(), raw.size());
         return out;
@@ -666,15 +666,15 @@ struct DispatchSnapshot {
 
 struct ReplayState {
     std::array<uint32_t, kRegisterWords> regs{};
-    Pm4Vector<DrawSnapshot> draws;
-    Pm4Vector<DispatchSnapshot> dispatches;
+    Pm4Snapshots<DrawSnapshot> draws;
+    Pm4Snapshots<DispatchSnapshot> dispatches;
     size_t max_draws = 2;
     uint32_t index_type = 0;
     uint32_t next_seq = 0;
 
     explicit ReplayState(Pm4Probe* probe = nullptr)
-        : draws(Pm4Allocator<DrawSnapshot>(probe, LIFT_PM4_DRAW_GROW)),
-          dispatches(Pm4Allocator<DispatchSnapshot>(probe, LIFT_PM4_DISPATCH_GROW)) {}
+        : draws(Pm4Snapshots<DrawSnapshot>::allocator_type(probe, LIFT_PM4_DRAW_GROW)),
+          dispatches(Pm4Snapshots<DispatchSnapshot>::allocator_type(probe, LIFT_PM4_DISPATCH_GROW)) {}
 };
 
 const char* opcode_name(uint32_t op) {
@@ -798,7 +798,7 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
         }
         if (op == 0x2a && !body.empty()) state.index_type = body[0] & 3;
         if ((op == 0x2d || op == 0x27) && state.draws.size() < state.max_draws) {
-            DrawSnapshot snapshot;
+            DrawSnapshot& snapshot = append_snapshot(state.draws, probe, LIFT_PM4_DRAW_SNAPSHOT);
             snapshot.regs = state.regs;
             snapshot.opcode = op;
             snapshot.seq = state.next_seq++;
@@ -810,14 +810,9 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
                 snapshot.index_address = uint64_t(body[1]) | (uint64_t(body[2]) << 32);
             }
             if (snapshot.vertex_count == 0) snapshot.vertex_count = 4;
-            if (probe && state.draws.size() == state.draws.capacity()) {
-                probe->site.size = state.draws.size();
-                probe->site.capacity = state.draws.capacity();
-            }
-            state.draws.push_back(std::move(snapshot));
         }
         if (op == 0x15 && state.dispatches.size() < 64) {
-            DispatchSnapshot snapshot;
+            DispatchSnapshot& snapshot = append_snapshot(state.dispatches, probe, LIFT_PM4_DISPATCH_SNAPSHOT);
             snapshot.regs = state.regs;
             snapshot.opcode = op;
             snapshot.seq = state.next_seq++;
@@ -835,11 +830,6 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
                 snapshot.code_addr = code_addr;
                 std::memcpy(snapshot.user_data, user_data, sizeof(user_data));
             }
-            if (probe && state.dispatches.size() == state.dispatches.capacity()) {
-                probe->site.size = state.dispatches.size();
-                probe->site.capacity = state.dispatches.capacity();
-            }
-            state.dispatches.push_back(std::move(snapshot));
         }
         i += body_count + 1;
     }
@@ -2113,7 +2103,7 @@ static size_t downsample_compute_to_b10g11r11(const uint32_t* src, uint32_t src_
 void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t /*queue_family*/,
                            VkCommandBuffer command,
                            const std::vector<ComputeShader>& compute,
-                           const Pm4Vector<DispatchSnapshot>& dispatches,
+                           const Pm4Snapshots<DispatchSnapshot>& dispatches,
                            const Capture& cap, ComputePassResources& res,
                            ComputeImageCache* image_cache = nullptr) {
     if (compute.empty() || dispatches.empty()) return;
@@ -2256,11 +2246,11 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
     {
         std::map<uint64_t, uint64_t> max_size;
         for (uint32_t d = 0; d < n; ++d) {
-            const auto it = by_addr.find(dispatches[d].code_addr);
+            const auto it = by_addr.find(dispatches[d]->code_addr);
             if (it == by_addr.end()) continue;
             const ComputeShader& cs = compute[it->second];
             std::vector<uint32_t> fb(std::max<size_t>(cs.info.flatbuf_size_dw, 16), 0);
-            if (!gcn_shader_build_flatbuf(cs.handle, dispatches[d].user_data, capture_read_guest,
+            if (!gcn_shader_build_flatbuf(cs.handle, dispatches[d]->user_data, capture_read_guest,
                                           const_cast<Capture*>(&cap), fb.data(), fb.size()))
                 continue;
             for (size_t b = 0; b < cs.buffers.size(); ++b) {
@@ -2289,7 +2279,7 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
     }
 
     for (uint32_t d = 0; d < n; ++d) {
-        const DispatchSnapshot& snap = dispatches[d];
+        const DispatchSnapshot& snap = *dispatches[d];
         const auto it = by_addr.find(snap.code_addr);
         if (it == by_addr.end()) {
             REPLAY_LOG << "CS_DISPATCH_UNBOUND dispatch=" << d << " cs=0x" << std::hex
@@ -3234,7 +3224,7 @@ struct ComputeOnlyDone {};
 
 void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          const std::vector<ComputeShader>& compute,
-                         const Pm4Vector<DispatchSnapshot>& dispatches,
+                         const Pm4Snapshots<DispatchSnapshot>& dispatches,
                          const Capture& capture,
                          bool no_compute,
                          const std::string& output_path, bool show_window,
@@ -4366,7 +4356,7 @@ void replay_live_pm4(const Capture& cap, ReplayState& state, const Stats& stats,
     pipelines.reserve(state.draws.size());
     TranslatedShader host_vs = load_spirv_module("out/me1-replay/me1_quad.vert.spv", "host VS fallback");
     for (size_t i = 0; i < state.draws.size(); ++i) {
-        const auto& draw = state.draws[i];
+        const auto& draw = *state.draws[i];
         vs.push_back(translate_stage(cap, draw, GCN_HW_VS, GCN_SW_VERTEX, "live VS",
                                     "out/gnm/frame20-shaders/me1_live_vs.spv"));
         ps.push_back(translate_stage(cap, draw, GCN_HW_PS, GCN_SW_FRAGMENT, "live PS",
@@ -4579,7 +4569,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         RtRegistry rt_registry;
         size_t rt_fed = 0, rt_tex = 0;
         for (size_t i = 0; i < replay_state.draws.size(); ++i) {
-            const auto& draw = replay_state.draws[i];
+            const auto& draw = *replay_state.draws[i];
             RtDraw rt;
             shadps4_rt_decode(draw.regs.data(), &rt);
             std::ostringstream rts;
@@ -4661,12 +4651,13 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     if (replay_diagnostics()) for (size_t i = 0; i < replay_state.draws.size(); ++i) {
         uint64_t addr = 0;
         uint32_t ud[16]{};
-        gcn_stage_from_regs(replay_state.draws[i].regs.data(), replay_state.draws[i].regs.size(),
+        const auto& regs = replay_state.draws[i]->regs;
+        gcn_stage_from_regs(regs.data(), regs.size(),
                             GCN_HW_PS, &addr, ud);
         REPLAY_LOG << "DRAW_PS draw=" << i << " addr=0x" << std::hex << addr << std::dec << "\n";
     }
     for (size_t i = 0; i < replay_state.draws.size(); ++i) {
-        const DrawSnapshot& draw = replay_state.draws[i];
+        const DrawSnapshot& draw = *replay_state.draws[i];
         uint64_t ps_addr = 0;
         uint32_t ps_ud[16]{};
         bool ps_less = false;
@@ -4718,7 +4709,8 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     std::vector<ComputeShader> compute_shaders;
     if (!opt.no_compute) {
         std::set<uint64_t> seen;
-        for (const DispatchSnapshot& d : replay_state.dispatches) {
+        for (const auto& snapshot : replay_state.dispatches) {
+            const DispatchSnapshot& d = *snapshot;
             if (d.code_addr == 0 || !seen.insert(d.code_addr).second) continue;
             std::ostringstream label;
             label << "CS[" << std::hex << d.code_addr << "]";
@@ -4743,7 +4735,8 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         {
             std::map<uint64_t, size_t> by_addr;
             for (size_t k = 0; k < compute_shaders.size(); ++k) by_addr[compute_shaders[k].code_addr] = k;
-            for (const DispatchSnapshot& dsn : replay_state.dispatches) {
+            for (const auto& snapshot : replay_state.dispatches) {
+                const DispatchSnapshot& dsn = *snapshot;
                 const auto f = by_addr.find(dsn.code_addr);
                 if (f == by_addr.end()) continue;
                 const ComputeShader& cs = compute_shaders[f->second];

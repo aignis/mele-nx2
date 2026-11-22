@@ -180,7 +180,7 @@ static size_t format_pm4(char out[PM4_LINE_SIZE], const LiftPm4Fault *f) {
     static const char *const ops[] = {
         "dcb_bytes", "dcb_dwords", "packet_body", "opcode_insert",
         "color_target_insert", "vs_insert", "ps_insert", "cs_insert",
-        "draw_grow", "dispatch_grow"
+        "draw_grow", "dispatch_grow", "draw_snapshot", "dispatch_snapshot"
     };
     char *p = pm4_text(out, "LIFT_INCIDENT PM4_ALLOC path=");
     p = pm4_text(p, paths[f->path]);
