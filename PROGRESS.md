@@ -1,5 +1,8 @@
 # Progreso del Proyecto Mass Effect 1 (PS4 → Switch 2)
 
+**Revisión externa de ME1-UI** · [Informe, bancos y preguntas abiertas](docs/me1-ui-review.md).
+
+
 ## Directriz del proyecto
 - **Destino:** Nintendo Switch 2 (PS4 → Switch 2), no PC: ARM64, GPU NVIDIA, ~12 GB de memoria unificada, de los que ~9-10 GB quedan para el juego.
 - **Gráficos:** Vulkan es el único backend gráfico.
@@ -1771,3 +1774,8 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - NRO combinado local `out/integrated-ui-movie-check/runtime-lift-c42-toc-yield-integrated-ui-movie-gfx.nro` (133.316.664 B, SHA-256 `ed6acef93daf8c2b44087e16694f818d66c1d08dd020b60bc79df08bfae0aa26`). Pasó `check_nro.py` y el escaneo de instrucciones dio cero coincidencias. Copia cotejada por SHA-256. FTP y SD intactos.
 - El NRO validado de `9ca95d7` se subi? por FTP al nombre libre `/switch/ME1-UI.nro`. La descarga completa (133316664 B) coincidi? con el fichero local, `SHA-256 ed6acef93daf8c2b44087e16694f818d66c1d08dd020b60bc79df08bfae0aa26`. La copia y el registro de verificaci?n est?n en `out/integrated-ui-movie-check/`. Los NRO anteriores se conservaron.
 - Consola, primera descarga FTP de `ME1-UI` a las 12:37:52, parcial en `out/console/run26-me1-ui-123752/`. El volcado acaba en el flip 122 y registra GPU=0, respaldo=122 y 122 motivos `ps_hash`. El primero fue en el flip 1, detalle `0x0`, resultado `0x0`. El SPIR-V del pixel shader difiere de la firma admitida por la guarda, antes de inicializar el convertidor Vulkan. El parcial carece de marcas de inicio y cierre y no apareció un .log del candidato. La segunda lectura en `out/console/run26-me1-ui-123826/` tuvo el mismo SHA-256, de modo que no aporta una segunda sesión distinguible. FTP solo en lectura.
+
+### Corte para revisión externa de `9ca95d7`
+
+- El [informe de revisión](docs/me1-ui-review.md) reúne comparaciones reproducibles, límites de PC/QEMU y observaciones de consola. El parcial ampliado leído por FTP tras la última pasada conserva 380 respaldos por `ps_hash`, aceptación y Term del IME y `sink=ok` en 997. Último acquire correcto en 1039, primer error en 1040, backoff en 1059 durante la traducción de VS con `std::bad_alloc`. El usuario observó a Shepard invisible y una pantalla blanquecina tras confirmar el nombre. Falta correlacionar los píxeles y el mando con el primer fallo.
+- `4b2a8af` conserva huellas del primer rechazo y se verificó por separado en PC y QEMU. Las mismas 1.611 palabras SPIR-V de PC producen la misma firma histórica en x86-64 y AArch64. El módulo emitido por el traductor original de Switch y la huella de consola siguen pendientes.
