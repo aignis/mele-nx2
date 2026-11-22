@@ -4374,6 +4374,7 @@ struct ReplayOptions {
     ComputeImageCache* compute_cache = nullptr;  // optional cross-job compute-image cache (job path)
     uint64_t job_id = 0;             // nonzero only for a live GFX job
     bool route_by_compute = false;   // live job: compute dispatches present (Bink movie) -> simple path, draws only (UI) -> chain
+    ChainImageCache* chain_cache = nullptr;   // optional cross-job colour render-target cache (job path)
     uint64_t present_base = 0;       // guest address of the flip buffer (the chain presents the target with this base)
 };
 
@@ -4541,14 +4542,16 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     std::vector<TranslatedShader> translated_ps;
     translated_vs.reserve(replay_state.draws.size());
     translated_ps.reserve(replay_state.draws.size());
-    TranslatedShader host_vs = opt.embedded_host_vs
-        ? embedded_quad_vs("host VS fallback")
-        : load_spirv_module("out/me1-replay/me1_quad.vert.spv", "host VS fallback");
     // Live-job routing: a job with compute dispatches (Bink movie) keeps the simple path, draws only (UI) use the chain.
     // Movie job = compute dispatches feeding a PS with at most two draws (flip_001: 18 dispatches, 1 draw). The menu
     // frame (flip_2268) also has compute (22 dispatches) but 140 draws, so compute alone does not identify a movie.
     const bool movie_job = !replay_state.dispatches.empty() && replay_state.draws.size() <= 2;
     const bool use_chain = opt.rt_chain && !(opt.route_by_compute && movie_job);
+    // The host quad VS is only the simple path's stand-in; chain jobs (most live jobs) never build it.
+    TranslatedShader host_vs;
+    if (!use_chain) host_vs = opt.embedded_host_vs
+        ? embedded_quad_vs("host VS fallback")
+        : load_spirv_module("out/me1-replay/me1_quad.vert.spv", "host VS fallback");
     // A job routed to the simple path behaves as before (first two draws only, no PS-less skipping).
     const bool routed_simple = opt.route_by_compute && !use_chain;
     if (routed_simple && replay_state.draws.size() > 2) replay_state.draws.resize(2);
@@ -4672,7 +4675,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
                       << " buffers=" << nb << " written=" << nbw << " images=" << ni << " storage=" << niw << std::endl;
         }
         frame_hash = render_rt_chain(opt.vk ? *opt.vk : own_ctx, pipelines, replay_state.dispatches, cap,
-                                     opt.rt_dump_prefix, &chain_stats, opt.present_base, &cs_info);
+                                     opt.rt_dump_prefix, &chain_stats, opt.present_base, &cs_info, opt.chain_cache);
         std::cout << "  frame_hash=" << frame_hash << "\n";
         for (ComputeShader& cs : compute_shaders)
             if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
@@ -4701,6 +4704,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
 struct JobRenderer {
     ShaderCache cache;
     VkContext vk;   // instance/device/queue/pool/pipeline cache: created by the first job, destroyed with the renderer
+    ChainImageCache chain_cache;       // declared after vk so it is destroyed before the device goes away
     ComputeImageCache compute_cache;   // declared after vk so it is destroyed before the device goes away
     std::string last_hash;
     std::vector<std::string> hashes;
@@ -4731,6 +4735,7 @@ struct JobRenderer {
         opt.cache = std::getenv("ME1_NO_SHADER_CACHE") ? nullptr : &cache;
         opt.vk = &vk;
         opt.compute_cache = &compute_cache;
+        opt.chain_cache = &chain_cache;
         opt.job_id = job.flip_id;
         // Live jobs run the render-target chain (the UI needs it; the simple path draws everything into one target).
         // On the console it is the default; on PC the pinned job test (hash b44e7e0b) uses the simple path unless

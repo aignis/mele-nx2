@@ -20,6 +20,38 @@ struct ChainImage {
     bool written = false;
 };
 
+// Colour render targets that persist across live jobs (one job per flip), like the GPU's own memory: a target that
+// a pass does not clear keeps the previous frame's contents. Keyed by guest base + size + format; images idle for
+// more than kIdleJobs jobs are destroyed. Used only by the job path (the PC CLI renders every capture from scratch).
+struct ChainImageCache {
+    using Key = std::tuple<uint64_t, uint32_t, uint32_t, uint32_t>;   // base, width, height, VkFormat
+    struct Entry { ChainImage im; uint64_t last_job = 0; };
+    static constexpr uint64_t kIdleJobs = 12;
+    std::map<Key, Entry> entries;
+    uint64_t job = 0;
+    VkDevice device = VK_NULL_HANDLE;
+    ChainImageCache() = default;
+    ChainImageCache(const ChainImageCache&) = delete;
+    ChainImageCache& operator=(const ChainImageCache&) = delete;
+    static void free_image(VkDevice d, ChainImage& x) {
+        if (x.view) vkDestroyImageView(d, x.view, nullptr);
+        if (x.image) vkDestroyImage(d, x.image, nullptr);
+        if (x.memory) vkFreeMemory(d, x.memory, nullptr);
+        x = ChainImage{};
+    }
+    void evict_idle() {
+        for (auto it = entries.begin(); it != entries.end();) {
+            if (job > it->second.last_job + kIdleJobs) { free_image(device, it->second.im); it = entries.erase(it); }
+            else ++it;
+        }
+    }
+    void destroy() {
+        if (device) for (auto& [k, e] : entries) free_image(device, e.im);
+        entries.clear();
+    }
+    ~ChainImageCache() { destroy(); }
+};
+
 // Images a compute dispatch touches (guest base address, storage = written), used to tell which draw textures are
 // produced by compute work the chain does not execute yet.
 struct DispatchImageInfo {
@@ -85,8 +117,10 @@ VkPrimitiveTopology chain_topology(uint32_t prim) {
 std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& draws,
                             const std::vector<DispatchSnapshot>& dispatches, const Capture& capture,
                             const std::string& dump_prefix, ChainStats* stats_out, uint64_t present_base,
-                            const std::vector<DispatchImageInfo>* cs_info = nullptr) {
+                            const std::vector<DispatchImageInfo>* cs_info = nullptr, ChainImageCache* cache = nullptr) {
     ChainStats stats;
+    std::set<uint32_t> persisted;      // image ids owned by `cache` (not destroyed by this job's cleanup)
+    std::set<uint32_t> touched_in_job;  // colour targets already bound by a pass in this job
     std::map<uint64_t, uint32_t> cs_written;   // guest base -> seq of the first dispatch writing it as a storage image
     if (cs_info) for (const DispatchImageInfo& di : *cs_info) for (const auto& im : di.images)
         if (im.storage) cs_written.emplace(im.base, di.seq);
@@ -102,6 +136,10 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
     if (!ctx.ready) create_vk_context(ctx);
     if (!ctx.dynamic_rendering) throw std::runtime_error("dynamic rendering (Vulkan 1.3) not available");
     VkDevice device = ctx.device;
+    if (cache) {
+        if (cache->device != device) { cache->entries.clear(); cache->device = device; }   // device changed: old handles are gone
+        ++cache->job;
+    }
     upload_pool_reset(device);   // previous job is finished and its buffers destroyed
     VkPhysicalDevice physical = ctx.physical;
     std::vector<std::function<void()>> cleanup;
@@ -143,6 +181,16 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 im.format = e.data_format == 1 ? VK_FORMAT_D16_UNORM : VK_FORMAT_D32_SFLOAT;
                 im.aspect = VK_IMAGE_ASPECT_DEPTH_BIT;
             }
+            ChainImageCache::Key cache_key{e.base, im.width, im.height, static_cast<uint32_t>(im.format)};
+            if (cache && e.kind == 0) {
+                const auto hit = cache->entries.find(cache_key);
+                if (hit != cache->entries.end()) {
+                    im = hit->second.im;               // keeps the layout and the "written" state of the previous job
+                    hit->second.last_job = cache->job;
+                    persisted.insert(e.id);
+                    continue;
+                }
+            }
             VkImageCreateInfo info{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
             info.imageType = VK_IMAGE_TYPE_2D; info.format = im.format;
             info.extent = {im.width, im.height, 1}; info.mipLevels = 1; info.arrayLayers = 1;
@@ -163,11 +211,16 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             vi.subresourceRange = {im.aspect, 0, 1, 0, 1};
             vk_check(vkCreateImageView(device, &vi, nullptr, &im.view), "vkCreateImageView(rt)");
             cleanup.push_back([&, id = e.id] {
+                if (persisted.count(id)) return;   // owned by the cache
                 ChainImage& x = images[id];
                 if (x.view) vkDestroyImageView(device, x.view, nullptr);
                 if (x.image) vkDestroyImage(device, x.image, nullptr);
                 if (x.memory) vkFreeMemory(device, x.memory, nullptr);
             });
+            if (cache && e.kind == 0) {
+                cache->entries[cache_key] = {im, cache->job};
+                persisted.insert(e.id);
+            }
         }
 
         // ---- small helpers -----------------------------------------------------------------------------------
@@ -596,6 +649,15 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     catt[s].imageView = im.view;
                     catt[s].imageLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
                     catt[s].loadOp = im.written ? VK_ATTACHMENT_LOAD_OP_LOAD : VK_ATTACHMENT_LOAD_OP_CLEAR;
+                    if (cache && r.color[s].fast_clear && touched_in_job.insert(static_cast<uint32_t>(t.color[s])).second) {
+                        // CB_COLOR_INFO.FAST_CLEAR: the target is cleared to CLEAR_WORD0/1 when first bound in the frame
+                        // (shadPS4 does the same); only 8-bit RGBA words are decoded, any other format clears to zero.
+                        catt[s].loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
+                        if (r.color[s].data_format == 10) {
+                            const uint32_t w0 = r.color[s].clear_word0;
+                            for (int c = 0; c < 4; ++c) catt[s].clearValue.color.float32[c] = static_cast<float>((w0 >> (8 * c)) & 0xff) / 255.0f;
+                        }
+                    }
                     catt[s].storeOp = VK_ATTACHMENT_STORE_OP_STORE;
                     im.written = true;
                     rw = rw ? std::min(rw, im.width) : im.width;
@@ -781,6 +843,10 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
 #if defined(__SWITCH__)
         // Present the flip buffer's target straight from the chain image (TRANSFER_SRC after the submit above).
         if (stats.drawn == 0) throw std::runtime_error("render chain drew nothing");
+        ChainImageCache::Entry* persisted_flip = nullptr;
+        if (present_id < 0 && cache && present_base)
+            for (auto& [k, ce] : cache->entries)
+                if (std::get<0>(k) == present_base && ce.im.written) { persisted_flip = &ce; break; }
         if (present_id >= 0) {
             const ChainImage& bi = images[present_id];
             uint32_t pw = 0, ph = 0;
@@ -789,6 +855,28 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                       << " shown=" << pw << "x" << ph << "\n";
             switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, bi.image, pw, ph);
             hash = "presented";
+        } else if (persisted_flip) {
+            // No pass of this job rendered into the flip buffer, but an earlier job did (persistent target): show it.
+            VkCommandBufferAllocateInfo pca{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+            pca.commandPool = ctx.command_pool; pca.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY; pca.commandBufferCount = 1;
+            VkCommandBuffer pcmd = VK_NULL_HANDLE;
+            vk_check(vkAllocateCommandBuffers(device, &pca, &pcmd), "vkAllocateCommandBuffers(persisted)");
+            VkCommandBufferBeginInfo pbegin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+            vk_check(vkBeginCommandBuffer(pcmd, &pbegin), "vkBeginCommandBuffer(persisted)");
+            if (persisted_flip->im.layout != VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
+                transition(pcmd, persisted_flip->im.image, VK_IMAGE_ASPECT_COLOR_BIT, persisted_flip->im.layout, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
+            vk_check(vkEndCommandBuffer(pcmd), "vkEndCommandBuffer(persisted)");
+            VkSubmitInfo psub{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+            psub.commandBufferCount = 1; psub.pCommandBuffers = &pcmd;
+            vk_check(vkQueueSubmit(ctx.queue, 1, &psub, VK_NULL_HANDLE), "vkQueueSubmit(persisted)");
+            vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(persisted)");
+            persisted_flip->im.layout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+            vkFreeCommandBuffers(device, ctx.command_pool, 1, &pcmd);
+            uint32_t pw = 0, ph = 0;
+            display_size(persisted_flip->im.width, persisted_flip->im.height, &pw, &ph);
+            std::cout << "CHAIN_PRESENT persisted target flip_base=0x" << std::hex << present_base << std::dec << " (not rendered by this job) shown=" << pw << "x" << ph << "\n";
+            switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, persisted_flip->im.image, pw, ph);
+            hash = "persisted";
         } else {
             // No pass rendered into the flip buffer: show clean black instead of an unrelated target.
             std::cout << "CHAIN_PRESENT none (flip_base=0x" << std::hex << present_base << std::dec << " not rendered by this job): black\n";
@@ -840,6 +928,15 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         std::cout << "CHAIN_SUMMARY draws=" << stats.draws << " drawn=" << stats.drawn << " skipped=" << stats.skipped
                   << " tex_from_rt=" << stats.rt_sampled << " tex_from_guest=" << stats.guest_sampled
                   << " tex_dummy=" << stats.dummy_sampled << " dispatches_not_executed=" << stats.dispatches_seen << "\n";
+        if (cache) {
+            for (const RtEntry& e : registry.entries()) {
+                if (!persisted.count(e.id) || e.kind != 0) continue;
+                const ChainImage& im = images[e.id];
+                const ChainImageCache::Key k{e.base, im.width, im.height, static_cast<uint32_t>(im.format)};
+                const auto it = cache->entries.find(k);
+                if (it != cache->entries.end()) it->second.im = im;   // final layout + written flag
+            }
+        }
         for (const std::string& f : stats.failures) std::cout << "CHAIN_FAIL " << f << "\n";
         {
             uint32_t read_by_draws = 0, rt_bases = 0;
@@ -854,9 +951,21 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         std::cout << "CHAIN_CAUSES dummy_textures compute_written=" << cause_compute << " outside_capture=" << cause_outside
                   << " format_unsupported=" << cause_format << " other=" << cause_other << "\n";
         finish();
+        if (cache) cache->evict_idle();
         if (stats_out) *stats_out = stats;
         return hash;
     } catch (...) {
+        if (cache) {
+            // The recorded commands never ran: the layouts stored for this job's images are unknown. Drop them.
+            try {
+                vkDeviceWaitIdle(device);
+                for (auto it = cache->entries.begin(); it != cache->entries.end();) {
+                    if (it->second.last_job == cache->job) { ChainImageCache::free_image(device, it->second.im); it = cache->entries.erase(it); }
+                    else ++it;
+                }
+            } catch (...) {}
+            persisted.clear();
+        }
         try { finish(); } catch (...) {}
         throw;
     }
