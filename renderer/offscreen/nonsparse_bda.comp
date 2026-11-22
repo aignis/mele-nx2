@@ -1,0 +1,26 @@
+#version 460
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+layout(local_size_x=1) in;
+layout(std430,set=0,binding=0) readonly buffer Table { uint64_t entries[]; } table_data;
+struct Slot {uint status;uint value;uint table_loads;uint fault_touches;};
+layout(std430,set=0,binding=1) buffer Output { Slot slots[]; } output_data;
+layout(std430,set=0,binding=2) buffer Faults {uint words[];} faults;
+layout(std430,set=0,binding=3) readonly buffer Requests {uint64_t addresses[];} requests;
+layout(buffer_reference,std430,buffer_reference_align=4) readonly buffer PhysicalPage {uint values[];};
+void main(){
+ uint i=gl_GlobalInvocationID.x;uint64_t a=requests.addresses[i];
+ output_data.slots[i]=Slot(0u,0u,0u,0u);
+ const uint64_t end=uint64_t(1)<<ME1_DOMAIN_BITS;
+ if(a>=end||end-a<uint64_t(4)){output_data.slots[i].status=1u;return;}
+ if((a&uint64_t(3))!=uint64_t(0)){output_data.slots[i].status=3u;return;}
+ uint page=uint(a>>ME1_PAGE_BITS);
+ output_data.slots[i].table_loads=1u;
+ uint64_t bda=table_data.entries[page];
+ if(bda==uint64_t(0)){
+  output_data.slots[i].status=2u;output_data.slots[i].fault_touches=1u;
+  atomicOr(faults.words[page>>5],1u<<(page&31u));return;
+ }
+ const uint64_t mask=(uint64_t(1)<<ME1_PAGE_BITS)-uint64_t(1);
+ output_data.slots[i].value=PhysicalPage(bda+(a&mask)).values[0];
+}
