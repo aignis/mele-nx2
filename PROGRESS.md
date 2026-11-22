@@ -2073,3 +2073,19 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   upstream como conjunto con adaptadores guest/plataforma explicitos.
 - Preservados commits 1f1d0bb/8deff2c, candidato F22 y FTP. La lectura ausente
   exacta se conserva; 971 solicitudes f5 son evidencia separada de E2 (#293).
+
+### 22-nov: enlace inicial video_core guardado antes del experimento Switch
+- Build PC incremental enlaza y construye Liverpool/Rasterizer/Scheduler/Runtime,
+  BufferCache/TextureCache/PipelineCache; reutiliza bootstrap y objetos upstream.
+- Captura flip_2268 original: un submit de 66092 B, seis rangos; el primer rango
+  empieza en cero y otros no estan alineados. Adaptador de mapeo identidad PC
+  no es interfaz guest portable: el proceso termina con 0xc0000005 tras
+  UPSTREAM_BACKEND_LINKED al intentar cargar. No acredita procesar el submit.
+- Artefactos y manifiesto de objetos: out/upstream-submit-first. Checkout externo
+  intacto. El build upstream externo contiene modificaciones previas declaradas.
+- Desactivados HLE compute y reconocimientos de copia/clear solo en copia
+  generada del Rasterizer para verificar operaciones originales.
+- M1 guardado en c1323cb. Objetos Switch y RAM DIAG OFF PASS posteriormente;
+  no hubo banco de pixeles ni medicion completa M1 antes de cambiar prioridad.
+- Directriz nueva: rama experimental aislada, consultar OunceVK real, NRO con
+  nombre propio y manifiesto antes de revision/FTP. Mantener camino A/B y F22.

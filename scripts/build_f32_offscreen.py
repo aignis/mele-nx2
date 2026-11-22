@@ -1,7 +1,7 @@
 """Incremental PC bootstrap using local shadPS4 sources and its existing COFF build."""
 import argparse,hashlib,json,re,subprocess
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--upstream',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--request',type=Path);p.add_argument('--constant',type=Path);p.add_argument('--fixture',type=Path);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--upstream',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--request',type=Path);p.add_argument('--constant',type=Path);p.add_argument('--fixture',type=Path);p.add_argument('--submit-capture',type=Path);p.add_argument('--submit-index',type=int,default=0);a=p.parse_args()
 u=a.upstream.resolve();b=u/'build';out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
 root=Path(__file__).resolve().parents[1];ninja=(b/'build.ninja').read_text()
 lines=ninja.splitlines();index=next(i for i,l in enumerate(lines) if l.startswith('build ') and 'vk_instance.cpp.obj:' in l)
@@ -36,9 +36,22 @@ tile=tile[:end]+'\nvoid TileManager::TileLinearBuffer(const Buffer* linear,const
 (out/'tile_manager_offscreen.cpp').write_text(tile,encoding='utf-8')
 flags='/I"'+str(out/'include')+'" '+' '.join(variables[x] for x in ('DEFINES','INCLUDES','FLAGS'))
 objects=[]
-for src in [out/'vk_instance_offscreen.cpp',out/'tile_manager_offscreen.cpp',root/'renderer/offscreen/bootstrap.cpp']:
+backend_sources=[]
+if a.submit_capture:
+ raster=(u/'src/video_core/renderer_vulkan/vk_rasterizer.cpp').read_text(encoding='utf-8')
+ raster=raster.replace('if (ExecuteShaderHLE(cs, liverpool->regs, cs_program, *this)) {','if (false) {')
+ old='if (IsComputeImageCopy(pipeline) || IsComputeMetaClear(pipeline) ||\n        IsComputeImageClear(pipeline)) {'
+ assert old in raster
+ raster=raster.replace(old,'if (false) {')
+ raster='extern "C" {unsigned long long me1_upstream_draws=0,me1_upstream_dispatches=0;}\n'+raster
+ raster=raster.replace('DebugState.IncDispatch();','++me1_upstream_dispatches;DebugState.IncDispatch();')
+ raster=raster.replace('DebugState.IncDraw();','++me1_upstream_draws;DebugState.IncDraw();')
+ (out/'vk_rasterizer_offscreen.cpp').write_text(raster,encoding='utf-8')
+ backend_sources=[out/'vk_rasterizer_offscreen.cpp']
+main=root/('renderer/offscreen/upstream_submit.cpp' if a.submit_capture else 'renderer/offscreen/bootstrap.cpp')
+for src in [out/'vk_instance_offscreen.cpp',out/'tile_manager_offscreen.cpp',*backend_sources,main]:
  obj=out/(src.stem+'.obj');rsp=out/(src.stem+'.rsp');rsp.write_text(flags+' /c "'+str(src)+'" /Fo"'+str(obj)+'" /I"'+str(root/'renderer/offscreen')+'"',encoding='utf-8');subprocess.run([str(compiler),'@'+str(rsp)],cwd=b,check=True);objects.append(obj)
-original=[p for p in (b/'CMakeFiles/shadps4.dir').rglob('*.obj') if p.name not in ('main.cpp.obj','vk_instance.cpp.obj','tile_manager.cpp.obj')]
+original=[p for p in (b/'CMakeFiles/shadps4.dir').rglob('*.obj') if p.name not in ('main.cpp.obj','vk_instance.cpp.obj','tile_manager.cpp.obj',*(['vk_rasterizer.cpp.obj'] if a.submit_capture else []))]
 rsp=out/'archive.rsp';rsp.write_text('/OUT:"'+str(out/'upstream.lib')+'"\n'+'\n'.join('"'+str(p)+'"' for p in original));subprocess.run([str(libtool),'@'+str(rsp)],check=True)
 index=next(i for i,l in enumerate(lines) if l.startswith('build shadps4.exe:'))
 linkvars={}
@@ -48,10 +61,11 @@ for l in lines[index+1:]:
   k,v=l.strip().split(' = ',1);linkvars[k]=v
 rsp=out/'link.rsp';rsp.write_text('/OUT:"'+str(out/'f32-offscreen.exe')+'" /SUBSYSTEM:CONSOLE /OPT:REF /OPT:ICF '+ ' '.join('"'+str(p)+'"' for p in objects)+' "'+str(out/'upstream.lib')+'" '+linkvars['LINK_LIBRARIES'])
 subprocess.run([str(linker),'@'+str(rsp)],cwd=b,check=True)
-(out/'provenance.json').write_text(json.dumps({'upstream':str(u),'commit':subprocess.check_output(['git','-C',str(u),'rev-parse','HEAD'],text=True).strip(),'dirty':subprocess.check_output(['git','-C',str(u),'status','--short'],text=True),'instance_source_sha256':hashlib.sha256((u/'src/video_core/renderer_vulkan/vk_instance.cpp').read_bytes()).hexdigest(),'tile_manager_source_sha256':hashlib.sha256((u/'src/video_core/texture_cache/tile_manager.cpp').read_bytes()).hexdigest(),'generated_tile_manager_sha256':hashlib.sha256((out/'tile_manager_offscreen.cpp').read_bytes()).hexdigest(),'mode':'incremental original objects, offscreen compute; not production vendoring','objects':[{'path':str(p.relative_to(b)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in original]},indent=2))
+(out/'provenance.json').write_text(json.dumps({'upstream':str(u),'commit':subprocess.check_output(['git','-C',str(u),'rev-parse','HEAD'],text=True).strip(),'dirty':subprocess.check_output(['git','-C',str(u),'status','--short'],text=True),'instance_source_sha256':hashlib.sha256((u/'src/video_core/renderer_vulkan/vk_instance.cpp').read_bytes()).hexdigest(),'tile_manager_source_sha256':hashlib.sha256((u/'src/video_core/texture_cache/tile_manager.cpp').read_bytes()).hexdigest(),'generated_tile_manager_sha256':hashlib.sha256((out/'tile_manager_offscreen.cpp').read_bytes()).hexdigest(),'mode':('incremental full video_core submit experiment; historical COFF objects, not production vendoring' if a.submit_capture else 'incremental original objects, offscreen compute; not production vendoring'),'generated_sources':[{'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in [out/'vk_instance_offscreen.cpp',out/'tile_manager_offscreen.cpp',*backend_sources,main]],'objects':[{'path':str(p.relative_to(b)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in original]},indent=2))
 command=[str(out/'f32-offscreen.exe')]
+if a.submit_capture:command += [str(a.submit_capture.resolve()),str(a.submit_index)]
 if a.fixture:command += [str(a.fixture.resolve())]
 if a.request:
  if not a.constant:raise RuntimeError('--constant required with --request')
  command += [str(a.request.resolve()),str(a.constant.resolve())]
-subprocess.run(command,cwd=out,check=True)
+subprocess.run(command,cwd=out,check=True,timeout=120)
