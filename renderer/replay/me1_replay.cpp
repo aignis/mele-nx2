@@ -334,6 +334,9 @@ struct GuestImage {
         size = static_cast<size_t>(end);
         base = static_cast<uint8_t*>(VirtualAlloc(nullptr, size, MEM_RESERVE, PAGE_NOACCESS));
         if (!base) throw std::runtime_error("cannot reserve guest image");
+        // The job path treats the whole image as addressable (as on the console), so commit it all (uncaptured
+        // pages read as zero) instead of faulting on a texture/buffer outside the captured ranges.
+        if (!VirtualAlloc(base, size, MEM_COMMIT, PAGE_READWRITE)) throw std::runtime_error("cannot commit guest image (out of memory)");
         for (const Range& r : cap.ranges) {
             if (r.size == 0) continue;
             if (!VirtualAlloc(base + r.guest, static_cast<size_t>(r.size), MEM_COMMIT, PAGE_READWRITE))
@@ -4368,6 +4371,7 @@ struct ReplayOptions {
     VkContext* vk = nullptr;         // optional shared Vulkan context (job path)
     ComputeImageCache* compute_cache = nullptr;  // optional cross-job compute-image cache (job path)
     uint64_t job_id = 0;             // nonzero only for a live GFX job
+    bool route_by_compute = false;   // live job: compute dispatches present (Bink movie) -> simple path, draws only (UI) -> chain
     uint64_t present_base = 0;       // guest address of the flip buffer (the chain presents the target with this base)
 };
 
@@ -4538,6 +4542,14 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     TranslatedShader host_vs = opt.embedded_host_vs
         ? embedded_quad_vs("host VS fallback")
         : load_spirv_module("out/me1-replay/me1_quad.vert.spv", "host VS fallback");
+    // Live-job routing: a job with compute dispatches (Bink movie) keeps the simple path, draws only (UI) use the chain.
+    // Movie job = compute dispatches feeding a PS with at most two draws (flip_001: 18 dispatches, 1 draw). The menu
+    // frame (flip_2268) also has compute (22 dispatches) but 140 draws, so compute alone does not identify a movie.
+    const bool movie_job = !replay_state.dispatches.empty() && replay_state.draws.size() <= 2;
+    const bool use_chain = opt.rt_chain && !(opt.route_by_compute && movie_job);
+    // A job routed to the simple path behaves as before (first two draws only, no PS-less skipping).
+    const bool routed_simple = opt.route_by_compute && !use_chain;
+    if (routed_simple && replay_state.draws.size() > 2) replay_state.draws.resize(2);
     std::vector<DrawPipeline> pipelines;
     pipelines.reserve(replay_state.draws.size());
     for (size_t i = 0; i < replay_state.draws.size(); ++i) {
@@ -4551,7 +4563,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         const DrawSnapshot& draw = replay_state.draws[i];
         uint64_t ps_addr = 0;
         uint32_t ps_ud[16]{};
-        if (opt.max_draws > 2 &&
+        if (opt.max_draws > 2 && !routed_simple &&
             gcn_stage_from_regs(draw.regs.data(), draw.regs.size(), GCN_HW_PS, &ps_addr, ps_ud) &&
             ps_addr == 0) {
             std::cout << "DRAW_SKIP draw=" << i
@@ -4578,7 +4590,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
              translated_ps.back().images[0].data_format == 3);
         const TranslatedShader* pipeline_vs = (i == 1 || single_draw_multiplane)
             ? &host_vs : &translated_vs.back();
-        pipelines.push_back({&cap, opt.rt_chain ? &translated_vs.back() : pipeline_vs, &translated_ps.back(),
+        pipelines.push_back({&cap, use_chain ? &translated_vs.back() : pipeline_vs, &translated_ps.back(),
                              draw.vertex_count, draw.opcode, draw.index_address, draw.index_type, &draw});
     }
     if (pipelines.empty())
@@ -4601,7 +4613,11 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     if (output_path.empty() && opt.emit_files)
         output_path = opt.no_compute ? "out/frame20-nocompute.ppm" : "out/frame20-compute.ppm";
     std::string frame_hash;
-    if (opt.rt_chain) {
+    if (opt.rt_chain && opt.route_by_compute) {
+        std::cout << "LIVE_ROUTE dispatches=" << replay_state.dispatches.size() << " draws=" << pipelines.size() << " -> "
+                  << (movie_job ? "simple" : "chain") << std::endl;
+    }
+    if (use_chain) {
         VkContext own_ctx;
         ChainStats chain_stats;
         frame_hash = render_rt_chain(opt.vk ? *opt.vk : own_ctx, pipelines, replay_state.dispatches, cap,
@@ -4661,7 +4677,7 @@ struct JobRenderer {
         opt.no_compute = false;
         opt.embedded_host_vs = true;
         opt.emit_files = false;
-        opt.cache = &cache;
+        opt.cache = std::getenv("ME1_NO_SHADER_CACHE") ? nullptr : &cache;
         opt.vk = &vk;
         opt.compute_cache = &compute_cache;
         opt.job_id = job.flip_id;
@@ -4675,6 +4691,8 @@ struct JobRenderer {
         opt.rt_chain = env && env[0] == '1';
 #endif
         opt.present_base = job.buffer_addr;
+        opt.route_by_compute = true;
+        opt.max_draws = 600;   // the chain needs the whole frame (UI = hundreds of draws); a compute job is cut back to 2 later
         if (opt.rt_chain) {
             try {
                 return replay_capture(cap, opt);

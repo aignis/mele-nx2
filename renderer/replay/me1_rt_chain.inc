@@ -247,6 +247,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         for (size_t i = 0; i < draws.size(); ++i) {
             const DrawPipeline& d = draws[i];
             const RtDraw& r = rt[i];
+            if (std::getenv("ME1_CHAIN_TRACE")) { std::fprintf(stderr, "chain draw %zu\n", i); std::fflush(stderr); }
             const DrawTargets& t = targets[i];
             if (!d.snap || !d.vs || !d.ps) { ++stats.skipped; continue; }
             if (t.max_slot == 0 && t.depth < 0) { ++stats.skipped; stats.failures.push_back("draw " + std::to_string(i) + ": no render target"); continue; }
@@ -284,6 +285,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 vk_check(vkCreatePipelineLayout(device, &pli, nullptr, &pl), "vkCreatePipelineLayout(chain)");
                 cleanup.push_back([&, pl] { vkDestroyPipelineLayout(device, pl, nullptr); });
 
+                if (std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T0 ", stderr); std::fflush(stderr); }
                 // buffers: flatbuf / guest V# of both stages
                 std::map<uint32_t, VkDescriptorBufferInfo> buffer_infos;
                 std::vector<uint8_t> push(std::max<uint32_t>(push_size, 64u), 0);
@@ -304,6 +306,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     }
                 }
 
+                if (std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T1 ", stderr); std::fflush(stderr); }
                 // images and samplers of the PS
                 std::map<uint32_t, VkDescriptorImageInfo> image_infos, sampler_infos;
                 std::set<int> sampled_rts;
@@ -336,6 +339,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                             const uint64_t need = gcn_linear_image_size(im);
                             if (fmt != VK_FORMAT_UNDEFINED && need && need <= 256ull * 1024 * 1024 &&
                                 try_read_guest(*d.capture, im.base_address, need, bytes)) {
+                                if (std::getenv("ME1_CHAIN_TRACE")) { std::fprintf(stderr, "[tex base=%llx %ux%u fmt=%d tile=%d bytes=%zu] ", (unsigned long long)im.base_address, im.width, im.height, (int)fmt, (int)im.tiling_index, bytes.size()); std::fflush(stderr); }
                                 detile_image(&ctx, im, bytes);
                                 VkComponentMapping comps{};
                                 try { comps = gcn_component_mapping(im); } catch (...) {}
@@ -516,10 +520,12 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 gp.pInputAssemblyState = &ia; gp.pViewportState = &vp; gp.pRasterizationState = &rs;
                 gp.pMultisampleState = &ms; gp.pDepthStencilState = &ds; gp.pColorBlendState = &cb;
                 gp.pDynamicState = &dsi; gp.layout = pl;
+                if (std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T2 ", stderr); std::fflush(stderr); }
                 VkPipeline pipeline = VK_NULL_HANDLE;
                 vk_check(vkCreateGraphicsPipelines(device, ctx.pipeline_cache, 1, &gp, nullptr, &pipeline), "vkCreateGraphicsPipelines(chain)");
                 cleanup.push_back([&, pipeline] { vkDestroyPipeline(device, pipeline, nullptr); });
 
+                if (std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T3 ", stderr); std::fflush(stderr); }
                 // ---- record the pass ----
                 for (int id : sampled_rts) to_layout(images[id], VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, true);
                 std::vector<VkRenderingAttachmentInfo> catt(t.max_slot);
@@ -574,6 +580,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 }
                 vkCmdSetViewport(cmd, 0, 1, &viewport);
                 vkCmdSetScissor(cmd, 0, 1, &scissor);
+                if (std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T4 ", stderr); std::fflush(stderr); }
                 vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
                 vkCmdPushConstants(cmd, pl, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, push_size, push.data());
                 vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pl, 0, 1, &set, 0, nullptr);
