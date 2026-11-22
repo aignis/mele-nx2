@@ -5,6 +5,7 @@
 // ranges, walks the DCB, reuses shadPS4's GCN recompiler, and submits the
 // translated first draw to a headless Vulkan framebuffer.
 
+#include <chrono>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -3180,6 +3181,9 @@ void detile_image(VkContext* ctx, const gcn_image_desc& image, std::vector<uint8
 
 #include "me1_rt_chain.inc"   // multi-pass render-target chain executor (--rt-chain)
 
+// Thrown by render_vulkan_frame(compute_only) right after the compute pre-pass: the usual cleanup of its catch block runs.
+struct ComputeOnlyDone {};
+
 void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          const std::vector<ComputeShader>& compute,
                          const std::vector<DispatchSnapshot>& dispatches,
@@ -3189,7 +3193,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          std::vector<uint8_t>* live_pixels = nullptr,
                          std::string* hash_out = nullptr,
                          VkContext* shared = nullptr,
-                         ComputeImageCache* compute_cache = nullptr) {
+                         ComputeImageCache* compute_cache = nullptr,
+                         bool compute_only = false) {
     if (draws.empty()) throw std::runtime_error("no translated draw pipelines");
     VkContext own;
     VkContext& ctx = shared ? *shared : own;
@@ -3648,6 +3653,12 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             cs_submit.pCommandBuffers = &cs_command;
             vk_check(vkQueueSubmit(queue, 1, &cs_submit, VK_NULL_HANDLE), "vkQueueSubmit(CS)");
             vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle(CS)");
+            if (compute_only) {   // movie flip dropped by the sink: the planes stay in the compute cache for the next job
+                if (cs_readback.buffer) vkDestroyBuffer(device, cs_readback.buffer, nullptr);
+                if (cs_readback.memory) vkFreeMemory(device, cs_readback.memory, nullptr);
+                vkFreeCommandBuffers(device, command_pool, 1, &cs_command);
+                throw ComputeOnlyDone{};
+            }
             if (cs_readback.buffer && cs_w && cs_h) {
                 void* cs_mapped = nullptr;
                 vk_check(vkMapMemory(device, cs_readback.memory, 0,
@@ -4385,6 +4396,7 @@ struct ReplayOptions {
     ComputeImageCache* compute_cache = nullptr;  // optional cross-job compute-image cache (job path)
     uint64_t job_id = 0;             // nonzero only for a live GFX job
     bool route_by_compute = false;   // live job: compute dispatches present (Bink movie) -> simple path, draws only (UI) -> chain
+    bool compute_only = false;   // movie job dropped by the sink: run the compute only (no draw, no present); other jobs return ""
     ChainImageCache* chain_cache = nullptr;   // optional cross-job colour render-target cache (job path)
     uint64_t present_base = 0;       // guest address of the flip buffer (the chain presents the target with this base)
 };
@@ -4557,6 +4569,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     // Movie job = compute dispatches feeding a PS with at most two draws (flip_001: 18 dispatches, 1 draw). The menu
     // frame (flip_2268) also has compute (22 dispatches) but 140 draws, so compute alone does not identify a movie.
     const bool movie_job = !replay_state.dispatches.empty() && replay_state.draws.size() <= 2;
+    if (opt.compute_only && !movie_job) return {};   // not a movie flip: nothing to keep in sync
     const bool use_chain = opt.rt_chain && !(opt.route_by_compute && movie_job);
     // The host quad VS is only the simple path's stand-in; chain jobs (most live jobs) never build it.
     TranslatedShader host_vs;
@@ -4695,7 +4708,11 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     try {
         render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, opt.no_compute,
                             output_path, opt.show_window, nullptr, &frame_hash, opt.vk,
-                            opt.compute_cache);
+                            opt.compute_cache, opt.compute_only);
+    } catch (const ComputeOnlyDone&) {
+        for (ComputeShader& cs : compute_shaders)
+            if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
+        return "compute-only";
     } catch (const std::exception& e) {
         const std::string error = e.what();
         if (error == "no resolvable PS texture in captured resources" ||
@@ -4721,6 +4738,11 @@ struct JobRenderer {
     std::vector<std::string> hashes;
     std::string error;
 
+    static void sink_compute_only(const LiftRenderJob* job, void* user) {   // host --job-seq: a "~path" is a dropped flip
+        JobRenderer& self = *static_cast<JobRenderer*>(user);
+        self.compute_only(*job);
+    }
+
     static void sink(const LiftRenderJob* job, void* user) {
         JobRenderer& self = *static_cast<JobRenderer*>(user);
         try {
@@ -4732,7 +4754,31 @@ struct JobRenderer {
         }
     }
 
-    std::string render(const LiftRenderJob& job) {
+    // Dropped movie flips (decision: Bink INTER reads the previous frame's plane, so every movie flip's compute must run).
+    // LIFT_GFX_MOVIE_COMPUTE=0 turns it off. Returns true when the flip was a movie flip and its compute ran.
+    bool compute_only(const LiftRenderJob& job) {
+        static const bool enabled = [] { const char* e = std::getenv("LIFT_GFX_MOVIE_COMPUTE"); return !(e && e[0] == '0'); }();
+        if (!enabled) return false;
+        const auto t0 = std::chrono::steady_clock::now();
+        std::string r;
+        try {
+            r = render(job, true);
+        } catch (const std::exception& e) {
+            if (movie_cs_errors++ < 5) std::printf("MOVIE_CS flip=%llu FAIL %s\n", (unsigned long long)job.flip_id, e.what());
+            return false;
+        }
+        if (r.empty()) { ++movie_cs_probed; return false; }
+        const long ms = static_cast<long>(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count());
+        ++movie_cs_runs; movie_cs_ms_total += static_cast<uint64_t>(ms); movie_cs_ms_max = std::max<uint64_t>(movie_cs_ms_max, static_cast<uint64_t>(ms));
+        if (movie_cs_runs <= 20 || (movie_cs_runs % 50) == 0)
+            std::printf("MOVIE_CS flip=%llu ms=%ld runs=%llu avg_ms=%llu max_ms=%llu probed_other=%llu\n", (unsigned long long)job.flip_id, ms,
+                        (unsigned long long)movie_cs_runs, (unsigned long long)(movie_cs_ms_total / movie_cs_runs),
+                        (unsigned long long)movie_cs_ms_max, (unsigned long long)movie_cs_probed);
+        return true;
+    }
+    uint64_t movie_cs_runs = 0, movie_cs_ms_total = 0, movie_cs_ms_max = 0, movie_cs_probed = 0, movie_cs_errors = 0;
+
+    std::string render(const LiftRenderJob& job, bool compute_only_mode = false) {
         std::vector<Submit> submits;
         for (uint32_t i = 0; i < job.span_count; ++i)
             submits.push_back({job.spans[i].addr, static_cast<uint64_t>(job.spans[i].dwords) * 4, 0, 0});
@@ -4748,6 +4794,7 @@ struct JobRenderer {
         opt.compute_cache = &compute_cache;
         opt.chain_cache = &chain_cache;
         opt.job_id = job.flip_id;
+        opt.compute_only = compute_only_mode;
         // Live jobs run the render-target chain (the UI needs it; the simple path draws everything into one target).
         // On the console it is the default; on PC the pinned job test (hash b44e7e0b) uses the simple path unless
         // ME1_LIVE_CHAIN=1. ME1_LIVE_CHAIN=0 forces the simple path everywhere.
@@ -4813,17 +4860,19 @@ int run_job_test(const char* capture_path, const std::string& expected) {
 int run_job_seq(const std::vector<std::string>& paths) {
     JobRenderer renderer;
     int n = 0;
-    for (const std::string& path : paths) {
+    for (const std::string& arg : paths) {
+        const bool dropped = !arg.empty() && arg[0] == '~';
+        const std::string path = dropped ? arg.substr(1) : arg;
         const Capture src(path.c_str());
         GuestImage image;
         image.load(src);
         lift_render_set_guest(image.base, image.size);
-        lift_render_set_sink(&JobRenderer::sink, &renderer);
+        lift_render_set_sink(dropped ? &JobRenderer::sink_compute_only : &JobRenderer::sink, &renderer);
         for (const Submit& s : src.submits)
             if (s.dcb && s.dcb_bytes) lift_render_note_pm4(s.dcb, static_cast<uint32_t>(s.dcb_bytes / 4));
         lift_render_flip(0, 1 + n++);
         lift_render_set_sink(nullptr, nullptr);
-        std::cout << "JOB_SEQ " << path << " frame_hash=" << renderer.last_hash << std::endl;
+        std::cout << "JOB_SEQ " << arg << (dropped ? std::string(" (compute-only)") : " frame_hash=" + renderer.last_hash) << std::endl;
     }
     return renderer.error.empty() ? 0 : 1;
 }
@@ -4868,12 +4917,13 @@ constexpr uint64_t kGfxBackoffMs = 30000;
 uint64_t gfx_now_ns() { return armTicksToNs(armGetSystemTick()); }
 constexpr size_t kGfxStack = 32u << 20;
 
-struct GfxCall { const LiftRenderJob* job; std::string hash; std::string error; };
+struct GfxCall { const LiftRenderJob* job; std::string hash; std::string error; bool compute_only = false; bool ran = false; };
 
 void gfx_thread(void* arg) {
     GfxCall* c = static_cast<GfxCall*>(arg);
     try {
-        c->hash = g_gfx->renderer.render(*c->job);
+        if (c->compute_only) c->ran = g_gfx->renderer.compute_only(*c->job);
+        else c->hash = g_gfx->renderer.render(*c->job);
     } catch (const std::exception& e) {
         c->error = e.what();
     }
@@ -4885,6 +4935,17 @@ void gfx_sink(const LiftRenderJob* job, void*) {
     const uint64_t now = gfx_now_ns();
     if ((g.last_done_ns && now - g.last_done_ns < kGfxMinGapMs * 1000000ull) || now < g.retry_after_ns) {
         if ((++g.skipped & 0x3ff) == 1) printf("GFX_SKIP flips_dropped=%u presented=%u failed=%u\n", g.skipped, g.presented, g.failed);
+        // A dropped movie flip still has to run its compute (Bink INTER reference), on the big stack like a normal job.
+        if (now >= g.retry_after_ns) {
+            static void* cs_stack = aligned_alloc(0x1000, kGfxStack);
+            GfxCall cs_call{job, {}, {}, true, false};
+            Thread ct{};
+            if (cs_stack && R_SUCCEEDED(threadCreate(&ct, gfx_thread, &cs_call, cs_stack, kGfxStack, 0x2C, -2))) {
+                threadStart(&ct);
+                threadWaitForExit(&ct);
+                threadClose(&ct);
+            }
+        }
         return;
     }
     ++g.attempts;
