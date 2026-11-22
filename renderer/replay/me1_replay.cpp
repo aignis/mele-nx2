@@ -1617,11 +1617,21 @@ ComputeShader translate_cs(const Capture& cap, const DispatchSnapshot& snapshot,
                              &code_addr, user_data)) {
         throw std::runtime_error(label + ": cannot derive GCN compute state");
     }
+    // The compiled module depends on the code and on the register-derived compile settings, NOT on the 16 user-data
+    // dwords: those are SRT inputs, flattened per dispatch (gcn_shader_build_flatbuf) into the flatbuf bound for that
+    // dispatch. Measured on the movie compute shaders: same code with different user_data gave the same SPIR-V and the
+    // same buffer/image/flatbuf info. Keying on user_data made every movie flip recompile all of its CS (~80 ms).
+    uint32_t code_bytes = 0;
+    uint64_t code_hash = 0;
+    const bool have_code_hash =
+        gcn_find_binary_info(capture_read_guest, const_cast<Capture*>(&cap), code_addr, &code_bytes, &code_hash);
     ShaderKey key;
     key.hw = static_cast<uint32_t>(GCN_HW_CS);
     key.sw = static_cast<uint32_t>(GCN_SW_COMPUTE);
     key.addr = code_addr;
-    key.fingerprint = fnv1a(user_data, sizeof(user_data), fnv1a(&runtime, sizeof(runtime)));
+    key.fingerprint = fnv1a(&runtime, sizeof(runtime), have_code_hash
+        ? fnv1a(&code_hash, sizeof(code_hash))
+        : fnv1a(user_data, sizeof(user_data)));
     if (cache) {
         const auto hit = cache->compute.find(key);
         if (hit != cache->compute.end()) {
