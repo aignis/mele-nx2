@@ -989,7 +989,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             uint32_t pw = 0, ph = 0;
             display_size(persisted_flip->im.width, persisted_flip->im.height, &pw, &ph);
             std::cout << "CHAIN_PRESENT persisted target flip_base=0x" << std::hex << present_base << std::dec << " (not rendered by this job) shown=" << pw << "x" << ph << "\n";
-            switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, persisted_flip->im.image, pw, ph);
+            switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, persisted_flip->im.image, pw, ph, false);
             hash = "persisted";
         } else {
             // No pass rendered into the flip buffer: keep whatever is on screen (the swapchain is persistent), do not

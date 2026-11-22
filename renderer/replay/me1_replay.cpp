@@ -2510,6 +2510,7 @@ std::vector<uint32_t> read_compute_uint_image(VkDevice device, VkPhysicalDevice 
 }
 
 #if defined(__SWITCH__)
+#include "visible_fps.h"
 extern "C" int replay_overlay_visible(void) __attribute__((weak));  // lift_gfx.c: Minus toggles the full log overlay (off by default); absent in replay.nro (always full)
 extern "C" int replay_plus_pressed(void);   // runtime/switch/source/replay_nro.c, lift_gfx.c in the GFX variant
 // Frames shown per presentation: replay.nro keeps the capture on screen for 30 s; the GFX variant sets a few seconds.
@@ -2523,9 +2524,10 @@ static uint64_t gfx_timing_ns() { return armTicksToNs(armGetSystemTick()); }
 // or 30 s elapse. Swapchain / frame loop adapted from runtime/switch/source/present.c (ounce-devkit
 // examples/vulkan-clear); the image is blitted (scaled and converted) into the swapchain image.
 void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue queue, uint32_t queue_family,
-                         VkSurfaceKHR surface, VkImage src, uint32_t src_w, uint32_t src_h) {
+                         VkSurfaceKHR surface, VkImage src, uint32_t src_w, uint32_t src_h, bool fresh = true) {
     // perf2: the swapchain and everything around it live across jobs (a job used to create and destroy it, which
     // blanked the screen between presentations: the flicker of combo5). The last presented image stays on screen.
+    static VisibleFps visible_fps;
     static VkDevice cached_dev = VK_NULL_HANDLE;
     static VkExtent2D extent{};
     static VkSurfaceFormatKHR format{};
@@ -2611,7 +2613,7 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
     fence = VK_NULL_HANDLE;
     vk_check(vkCreateFence(device, &fence_info, nullptr, &fence), "present fence");
 
-    ov_w = std::min(extent.width, uint32_t(OVERLAY_COLS * 8 * OVERLAY_SCALE));
+    ov_w = extent.width;
     ov_h = std::min(extent.height, uint32_t(OVERLAY_LINES * 8 * OVERLAY_SCALE));
     ov_buf = make_buffer(device, physical, static_cast<VkDeviceSize>(ov_w) * ov_h * 4,
                                           VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
@@ -2686,6 +2688,24 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
                     for (uint32_t x = q.x; x < q.x + q.w && x < ov_w; ++x) px[static_cast<size_t>(y) * ov_w + x] = 0xffffffffu;
             }
         }
+        {
+            char fps_text[32];
+            std::snprintf(fps_text, sizeof fps_text, "FPS %.1f", visible_fps.value);
+            struct overlay_snapshot fps_snapshot{};
+            std::strncpy(fps_snapshot.lines[0], fps_text, OVERLAY_COLS);
+            const uint32_t fps_w = std::min(ov_w, static_cast<uint32_t>(std::strlen(fps_text)) * 8u * OVERLAY_SCALE);
+            const uint32_t fps_x = ov_w - fps_w;
+            uint32_t* px = static_cast<uint32_t*>(ov_map);
+            for (uint32_t y = 0; y < std::min(ov_cur_h, 8u * OVERLAY_SCALE); ++y)
+                std::fill(px + static_cast<size_t>(y) * ov_w + fps_x, px + static_cast<size_t>(y + 1) * ov_w, 0xff000000u);
+            const size_t count = overlay_rects(&fps_snapshot, glyph_rects.data(), glyph_rects.size(), ov_w, ov_cur_h);
+            for (size_t i = 0; i < std::min(count, glyph_rects.size()); ++i) {
+                const auto& q = glyph_rects[i];
+                for (uint32_t y = q.y; y < q.y + q.h && y < ov_cur_h; ++y)
+                    for (uint32_t x = q.x; x < q.x + q.w && fps_x + x < ov_w; ++x)
+                        px[static_cast<size_t>(y) * ov_w + fps_x + x] = 0xffffffffu;
+            }
+        }
         VkBufferImageCopy ov_copy{};
         ov_copy.bufferRowLength = ov_w;
         ov_copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
@@ -2722,7 +2742,10 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
         present.pImageIndices = &index;
         r = vkQueuePresentKHR(queue, &present);
         if (r != VK_SUCCESS && r != VK_SUBOPTIMAL_KHR) throw std::runtime_error("vkQueuePresentKHR failed");
-        if (++presented == 1) REPLAY_MARK("REPLAY_FIRST_PRESENT_OK");
+        if (++presented == 1) {
+            if (fresh) visible_fps.presented(armTicksToNs(armGetSystemTick()));
+            REPLAY_MARK("REPLAY_FIRST_PRESENT_OK");
+        }
     }
     vkQueueWaitIdle(queue);   // swapchain, pool and sync objects stay alive for the next job
 }
