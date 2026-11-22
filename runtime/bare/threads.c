@@ -26,7 +26,15 @@ typedef struct {
     uint64_t sp;      /* 96: host stack pointer */
     uint64_t nzcv;    /* 104 */
     uint64_t vec[64]; /* 112: q0..q31 */
+    uint64_t fpcr;    /* 624 */
+    uint64_t fpsr;    /* 632 */
 } ThreadCtx;
+_Static_assert(offsetof(ThreadCtx, sp)==96, "stack ABI");
+_Static_assert(offsetof(ThreadCtx, nzcv)==104, "nzcv ABI");
+_Static_assert(offsetof(ThreadCtx, vec)==112, "vector ABI");
+_Static_assert(offsetof(ThreadCtx, fpcr)==624, "fpcr ABI");
+_Static_assert(offsetof(ThreadCtx, fpsr)==632, "fpsr ABI");
+_Static_assert(sizeof(ThreadCtx)==640, "context ABI");
 
 typedef struct Thread {
     ThreadCtx ctx;

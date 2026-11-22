@@ -637,3 +637,11 @@ PM4 de flip2268 ni al presupuesto de texturas. El fallo inicial del submit PC
 upstream tampoco tiene causa demostrada; identidad es una incompatibilidad
 identificada, no diagnostico acreditado (#304). F22 y FTP permanecen intactos.
 Siguiente bloque E1: enlace CPU completo con procedencia durante build y contratos.
+
+### Corte FP de fibras integrado (22-nov; pendiente revision independiente)
+Reutilizado parche/banco inv-fp-fibers-0deedb7. Ambas declaraciones y ASM
+reconstruidos como640B con asserts; objeto actual36/36 y61 instrucciones iguales
+al ELF, hash fijado pre/post enlace. Original y parciales son negativos esperados,
+no equivalencia acreditada. Documentos fp-fiber-integration.md/fp-fiber-results.json.
+No cierra Horizon, cruces guest/HLE completos, politica FP inicial ni MXCSR completo.
+ME1-CPU-M1 anterior queda retirado como candidato; F22 archivado preservado.

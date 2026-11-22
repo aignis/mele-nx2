@@ -2168,3 +2168,19 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - Evidencia out/cpu-link-integrated. Se conserva el limite pre/post: no detecta
   una sustitucion transitoria restaurada durante el linker. Candidato sin FTP,
   F22 y experimento E3 intactos; manifiesto y auditoria de esta entrega siguen.
+
+### 22-nov: prioridad FPCR/FPSR integrada, pendiente revision independiente
+- Parche revisado inv-fp-fibers-0deedb7 aplicado tras cotejar las tres bases.
+  Ambas declaraciones ThreadCtx=640B; offsets SP96/NZCV104/vector112/FPCR624/
+  FPSR632 fijados por asserts. Ensamblador y objetos dependientes reconstruidos
+  conjuntamente en build-ME1-CPU-M1-FP, preservando M1 y F22.
+- run.sh: completo36/36; original y dos parciales35 fallos esperados cada uno.
+  object-check.sh reproduce35 fallos con objeto antiguo; objeto nuevo36/36.
+  Banco reutilizable versionado:2 positivos,3 negativos, llamador preservado.
+- ctx_switch61 instrucciones identicas objeto/ELF; SHA del objeto nuevo coincide
+  con las entradas antes/despues del manifiesto del enlace guardado535/575.
+  Postlink PASS; candidato anterior ME1-CPU-M1 queda como evidencia prearreglo.
+- Documentacion y hashes en docs/fp-fiber-integration.md y fp-fiber-results.json;
+  logs en out/fp-fibers-integration. Banco no acredita MXCSR completo.
+- Pendientes Horizon, cruces guest/HLE completos y politica FP inicial. Tampoco
+  cierra atomicidad, TLS/join ni equivalencia de todo el corpus. Sin FTP.

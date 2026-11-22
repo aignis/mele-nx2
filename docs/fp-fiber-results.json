@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "scope": "FPCR/FPSR across cooperative switches; C guest fixture",
+  "cases": {
+    "fixed": {
+      "role": "positive",
+      "checks": 36,
+      "failures": 0,
+      "exit": 0,
+      "executable_sha256": "a933da7a311dd7c48d8801f6387fa31a1ed2332172ac7e12b8417fd8fc4807c3"
+    },
+    "omit-both": {
+      "role": "negative_expected_failure",
+      "checks": 36,
+      "failures": 35,
+      "exit": 1,
+      "executable_sha256": "b1593122273ffef9c27e60e9214e970dc3107e9ac3df2ebdbe20c45ca9b707bd"
+    },
+    "omit-fpcr": {
+      "role": "negative_expected_failure",
+      "checks": 36,
+      "failures": 35,
+      "exit": 1,
+      "executable_sha256": "74141f0506c169fd02176eff207bbbfc6d859e3d6cfc7ed079de9b03021870e4"
+    },
+    "omit-fpsr": {
+      "role": "negative_expected_failure",
+      "checks": 36,
+      "failures": 35,
+      "exit": 1,
+      "executable_sha256": "78c94ab6072ef6ca76b37d9edab8aada2a74600476bf75653a6816a662b1ec20"
+    },
+    "linked": {
+      "role": "positive",
+      "checks": 36,
+      "failures": 0,
+      "exit": 0,
+      "executable_sha256": "1c6e84b7e2f6085158c9a06a4a9a1d55e39e385f527dc134b97d287556df41dc"
+    }
+  },
+  "ctx_switch_instructions": 61,
+  "linked_object": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/wt-job-memory/runtime/switch/build-ME1-CPU-M1-FP/sw_threads_asm.o",
+    "sha256": "e3ffa6c275be1a9a7beb13cf01f96638d57177c73c92927cbfd435d86641e282"
+  },
+  "elf": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/cpu-link-fp-integrated/plan.elf",
+    "sha256": "a10bd07c1b003411eebfe42028a99427897f1bb481d75853cfb3d010c66be628"
+  },
+  "inputs": {
+    "runtime/switch/source/lift_threads.c": "7435d839c7a9822cbbd9a9863e34de255de5b09cb51b7e47923d1fadafe46c24",
+    "runtime/bare/threads.c": "75eafa6045966398ce908283e431b46d5c65ae08fe16af134c4efedfcdd60b58",
+    "runtime/bare/threads.S": "0051b7dc7a3fb6436d2d061d6a07731f9ef640f6a964b4d8692b1fa2b85078c2",
+    "runtime/switch/test/fp_fibers/probe.c": "1b325af1eaa96e1cf80a67aeb004dab933728acc12aa1ae9cdb13e5cfe624220",
+    "runtime/switch/test/fp_fibers/caller.S": "242fe8aa1a5f95b1ca513c355f9cfd42d2cc635ef6cea9c455161dc1b5423d49"
+  },
+  "pending": [
+    "Horizon execution",
+    "full guest/HLE crossings",
+    "initial FP policy",
+    "full MXCSR equivalence"
+  ],
+  "link_manifest_runtime_objects": {
+    "sw_threads_asm.o": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/wt-job-memory/runtime/switch/build-ME1-CPU-M1-FP/sw_threads_asm.o",
+      "sha256": "e3ffa6c275be1a9a7beb13cf01f96638d57177c73c92927cbfd435d86641e282",
+      "bytes": 2712
+    },
+    "lift_threads.o": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/wt-job-memory/runtime/switch/build-ME1-CPU-M1-FP/lift_threads.o",
+      "sha256": "ac887f1ec649d93dcf2275993fb8fef25a7ecc5fe9ced04e596d9ef8040e8446",
+      "bytes": 71280
+    }
+  },
+  "reviewed_patch": {
+    "path": "out/inv-fp-fibers-0deedb7/proposed.patch",
+    "sha256": "8f7c000a47431173e716034e448e4930a519ecc74005bef64b37d24146345db9"
+  },
+  "base_commit": "9358388e6794f4b3d0512d2bf7e2b095e80557ed",
+  "original_script_controls": {
+    "base": {
+      "checks": 36,
+      "failures": 35,
+      "role": "negative_expected_failure",
+      "sha256": "66a7886889e769deee7fcdcf527b09b07fc4256045f386d4d78e29ea6b2714d8"
+    },
+    "fixed": {
+      "checks": 36,
+      "failures": 0,
+      "role": "positive",
+      "sha256": "cab0e62298b6e27bab1076006d778644c523b6a72bf501abb3fa5ff0ecae289d"
+    },
+    "fixed-cr": {
+      "checks": 36,
+      "failures": 35,
+      "role": "negative_expected_failure",
+      "sha256": "0187be97cd546789e137bfe9fff176b5761f875e4feea44940a2301ca03ef7c9"
+    },
+    "fixed-sr": {
+      "checks": 36,
+      "failures": 35,
+      "role": "negative_expected_failure",
+      "sha256": "067dcfec265dd7758490f48b0717a0e547cedec5fb3cfc62aa43e6e09bd041c6"
+    },
+    "linked-object": {
+      "checks": 36,
+      "failures": 35,
+      "role": "negative_expected_failure",
+      "sha256": "139928cc25c4ad1876f0e17ea93c81cb4763e5563dfbab52516e69ff2e1a5d91"
+    }
+  },
+  "commands": [
+    "wsl bash /mnt/v/masseffect/me1-sw2/out/fp-fibers-integration/run.sh",
+    "wsl bash /mnt/v/masseffect/me1-sw2/out/fp-fibers-integration/object-check.sh (old linked object, negative)",
+    "wsl bash /mnt/v/masseffect/me1-sw2/out/fp-fibers-integration/object-check-fixed.sh (current object, positive)",
+    "wsl python3 scripts/check_fp_fibers.py --out NEW_DIR --object runtime/switch/build-ME1-CPU-M1-FP/sw_threads_asm.o --elf ../cpu-link-fp-integrated/plan.elf"
+  ],
+  "source_hashes": {
+    "runtime/switch/source/lift_threads.c": {
+      "checkout_sha256": "7435d839c7a9822cbbd9a9863e34de255de5b09cb51b7e47923d1fadafe46c24",
+      "lf_normalized_sha256": "e080f60b4a304f9fa3378003e717064f8351aae21bb088e24bd4799058c11b0b",
+      "git_filtered_blob_oid": "d64a96deb39eda971341ef1e8626b16df3ef5297"
+    },
+    "runtime/bare/threads.c": {
+      "checkout_sha256": "75eafa6045966398ce908283e431b46d5c65ae08fe16af134c4efedfcdd60b58",
+      "lf_normalized_sha256": "4106f2a54fb8d30e89f2185920bd82fda20238a237fb06af0920f8723c92feda",
+      "git_filtered_blob_oid": "0cfabca053be3d50b148f67f69be91ea50866dfa"
+    },
+    "runtime/bare/threads.S": {
+      "checkout_sha256": "0051b7dc7a3fb6436d2d061d6a07731f9ef640f6a964b4d8692b1fa2b85078c2",
+      "lf_normalized_sha256": "d50942a60efb6ca96fb1afccea017949bf387873256cc1651cb610ebd758f619",
+      "git_filtered_blob_oid": "ec6856b0d7c8870df8fbb4072a5f9f0b8fba9c6c"
+    },
+    "scripts/check_fp_fibers.py": {
+      "checkout_sha256": "ab7b702b6d416988f6903f531d76a71a816d266d803469f60c24314423605d2f",
+      "lf_normalized_sha256": "ab7b702b6d416988f6903f531d76a71a816d266d803469f60c24314423605d2f",
+      "git_filtered_blob_oid": "1176f11c0f717fcea7b6ac0833acb3c0ed378507"
+    },
+    "runtime/switch/test/fp_fibers/probe.c": {
+      "checkout_sha256": "1b325af1eaa96e1cf80a67aeb004dab933728acc12aa1ae9cdb13e5cfe624220",
+      "lf_normalized_sha256": "1b325af1eaa96e1cf80a67aeb004dab933728acc12aa1ae9cdb13e5cfe624220",
+      "git_filtered_blob_oid": "4708b474d01deabb955ccc156b11b51f14149b4d"
+    },
+    "runtime/switch/test/fp_fibers/caller.S": {
+      "checkout_sha256": "242fe8aa1a5f95b1ca513c355f9cfd42d2cc635ef6cea9c455161dc1b5423d49",
+      "lf_normalized_sha256": "242fe8aa1a5f95b1ca513c355f9cfd42d2cc635ef6cea9c455161dc1b5423d49",
+      "git_filtered_blob_oid": "36b6d668034f666549ee6a681c1f35ced8965cf3"
+    }
+  }
+}
