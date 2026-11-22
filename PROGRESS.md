@@ -2110,3 +2110,20 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   out/shader-frozen-f5; manifiesto no equipara hashes EOL diferentes.
 - Presupuestos/medicion M1 retomados del avance c1323cb. Enlace CPU completo,
   trampolines, procedencia durante build y code_012 funcional siguen pendientes.
+
+### 22-nov: M1, completar politica existente y contadores de memoria
+- Configuracion existente ME1_TEXTURE_CACHE_MIB (0..4096, defecto16), en Switch
+  sdmc:/me1/texture-cache-mib.txt; conserva expulsion y entradas fijadas al job.
+  Presupuesto sobre GPU retenida + snapshot de origen, no limite de transitorios.
+- Metricas sin mapa/caches adicionales: SampledTex y staging actualizan reservas,
+  liberaciones, bytes GPU vivos/acumulados y pico GPU; snapshot retenido separado.
+  Salida distingue residente, acumulados y pico observado de memoria rastreada.
+- WorkScope reutilizado para fases exclusivas del hilo worker; acumulados CPU y
+  pared en RAM, con DIAG OFF y volcado al salir. Snapshot incluye intentos fallidos.
+- Objetos renderer/runtime I/O Switch compilan. Banco RAM AArch64 DIAG OFF pasa,
+  sin fopen antes del dump y con valores >4GiB. Mocks existentes versionados.
+- Dieciseis hashes del renderer coinciden. Banco alternado 0/16/64MiB en curso,
+  sin readback durante 30 jobs medidos; imagenes verificadas despues.
+- Criterio reutilizacion: ampliar GuestTextureCache/reserve/retire y WorkScope
+  existentes; no sustituye TextureCache/PageManager upstream ni cierra deuda #296.
+  El experimento de E3 queda separado. Enlace CPU completo es el siguiente bloque.

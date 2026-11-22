@@ -56,6 +56,7 @@ typedef struct {
     uint64_t pipeline_calls, pipeline_hits, pipeline_entries, host_live, host_peak, pipeline_ns;
     uint64_t disk_loaded, disk_saved, disk_rejected, disk_io, disk_retry;
     uint64_t texture_budget,texture_resident,texture_peak,texture_hits,texture_local_hits;
+    uint64_t texture_gpu_live,texture_gpu_peak,texture_gpu_allocated,texture_gpu_freed,texture_allocations,texture_frees,texture_source_live;
     uint64_t texture_uploads,texture_upload_bytes,texture_waits,texture_evictions,texture_jobs;
     uint64_t work_jobs,work_failed,work_last_flip,work_wall_ns,work_cpu_ns,work_cpu_invalid;
     uint64_t work_phase_wall[11],work_phase_cpu[11];

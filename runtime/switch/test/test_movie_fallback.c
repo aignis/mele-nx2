@@ -23,6 +23,7 @@ int __wrap_fclose(FILE *f) {
     size_t n = fread(snapshot, 1, sizeof snapshot - 1, f);
     snapshot[n] = 0;
     assert(strstr(snapshot,"TEXTURE_CACHE budget=16777216 resident=4000000 peak=4294967302 hits=9 local_hits=0 uploads=10 upload_bytes=4294967303"));
+    assert(strstr(snapshot,"gpu_live=4294967306 gpu_peak=8589934612 gpu_allocated=8589934612 gpu_freed=4294967306 allocations=10 frees=5 source_live=1234"));
     assert(strstr(snapshot,"WORK_TOTAL jobs=5 failed=1 last_flip=2268 wall_ns=4294967304 cpu_ns=4294967305 cpu_invalid=0"));
     assert(strstr(snapshot,"WORK_PHASE name=cleanup wall_ns=4294967304 cpu_ns=4294967305"));
     assert(strstr(snapshot, "SHADER_PACKAGE compiles=4294967297 hits=0 misses=0 entries=112 strict=1 target=switch2-aarch64-libounce\n"));
@@ -59,6 +60,8 @@ int main(void) {
     caches.shader_request_regs[0]=53248;caches.shader_request_reads_ok[0]=77;caches.shader_request_reads_failed[0]=1;
     strcpy(caches.shader_request_path[0],"sdmc:/me1/shader-miss-123-code.me1req");
     caches.texture_budget=16777216;caches.texture_resident=4000000;caches.texture_peak=4294967302ull;
+    caches.texture_gpu_live=4294967306ull;caches.texture_gpu_allocated=8589934612ull;caches.texture_gpu_freed=4294967306ull;
+    caches.texture_gpu_peak=8589934612ull;caches.texture_allocations=10;caches.texture_frees=5;caches.texture_source_live=1234;
     caches.texture_hits=9;caches.texture_uploads=10;caches.texture_upload_bytes=4294967303ull;
     caches.work_jobs=5;caches.work_failed=1;caches.work_last_flip=2268;
     caches.work_wall_ns=4294967304ull;caches.work_cpu_ns=4294967305ull;

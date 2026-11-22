@@ -501,6 +501,14 @@ void lift_perf_dump(void) {
     out=pm4_number(out," waits=",caches.texture_waits,10);
     out=pm4_number(out," evictions=",caches.texture_evictions,10);
     out=pm4_number(out," jobs=",caches.texture_jobs,10);
+    out=pm4_number(out," gpu_live=",caches.texture_gpu_live,10);
+    out=pm4_number(out," gpu_peak=",caches.texture_gpu_peak,10);
+    out=pm4_number(out," gpu_allocated=",caches.texture_gpu_allocated,10);
+    out=pm4_number(out," gpu_freed=",caches.texture_gpu_freed,10);
+    out=pm4_number(out," allocations=",caches.texture_allocations,10);
+    out=pm4_number(out," frees=",caches.texture_frees,10);
+    out=pm4_number(out," source_live=",caches.texture_source_live,10);
+
     *out++='\n';
     out=pm4_text(out,"LIFT_PERF WORK_TOTAL");
     out=pm4_number(out," jobs=",caches.work_jobs,10);

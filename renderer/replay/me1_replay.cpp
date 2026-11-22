@@ -5191,6 +5191,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
 // and calls the sink with pointers into guest memory. This renderer wraps that memory in an
 // in-memory Capture, replays the streams with the shader cache, and returns the frame hash.
 bool classify_movie_job(const LiftRenderJob& job, const char** phase = nullptr, Pm4Probe* pm4 = nullptr) {
+    WorkScope classify_time(WorkPhase::Parse);
     WorkScope profile(WorkPhase::Parse);
     std::vector<Submit> submits;
     for (uint32_t i = 0; i < job.span_count; ++i)
@@ -5404,6 +5405,14 @@ int run_job_seq(const std::vector<std::string>& paths) {
     if(std::getenv("ME1_TEST_COMPUTE_MUTATION")&&!g_compute_mutation_done)throw std::runtime_error("no indirect compute descriptor mutation exercised");
     return renderer.error.empty() ? 0 : 1;
 }
+void texture_counters(const char* label,unsigned index,const ChainImageCache& chain) {
+    const auto& t=chain.texture_metrics;const auto& c=chain.guest_textures;
+    std::cout<<label<<" index="<<index<<" budget="<<c.budget<<" resident="<<c.resident<<" peak="<<t.peak
+        <<" hits="<<t.hits<<" local_hits="<<t.local_hits<<" uploads="<<t.uploads<<" upload_bytes="<<t.upload_bytes
+        <<" waits="<<t.waits<<" evictions="<<c.evictions<<" allocations="<<t.allocations<<" frees="<<t.frees
+        <<" gpu_live="<<t.gpu_live<<" gpu_peak="<<t.gpu_peak<<" gpu_allocated="<<t.gpu_allocated<<" gpu_freed="<<t.gpu_freed
+        <<" source_live="<<t.source_live<<" jobs="<<t.jobs<<"\n";
+}
 int run_pipeline_bench(const char* a,const char* b) {
     if(replay_diagnostics())throw std::runtime_error("pipeline bench requires ME1_REPLAY_DIAG=0");
     const Capture sources[2]={Capture(a),Capture(b)};
@@ -5434,10 +5443,18 @@ int run_pipeline_bench(const char* a,const char* b) {
                 <<" shader_loads="<<g_shader_package.hits-loads<<" entries="<<renderer.vk.pipeline_objects.entries.size()
                 <<" key_bytes="<<renderer.vk.pipeline_objects.key_bytes<<" host_live="<<renderer.vk.pipeline_objects.memory.live.load()
                 <<" host_peak="<<renderer.vk.pipeline_objects.memory.peak.load()<<" process_private="<<private_bytes<<"\n";
+            texture_counters("TEXTURE_SAMPLE",n,renderer.chain_cache);
+            uint64_t phase_wall=0,phase_cpu=0;
+            for(const auto& t:profile.phases){phase_wall+=t.wall;phase_cpu+=t.cpu;}
+            std::cout<<"TEXTURE_TIME index="<<n<<" wall_ns="<<phase_wall<<" cpu_ns="<<phase_cpu<<" cpu_valid="<<profile.cpu_valid<<" readback=0\n";
             for(size_t i=0;i<static_cast<size_t>(WorkPhase::Count);++i)std::cout<<"PIPELINE_PHASE index="<<n<<" phase="<<i<<" wall_ns="<<profile.phases[i].wall<<" cpu_ns="<<profile.phases[i].cpu<<"\n";
         }
         renderer.chain_readback=true;
         for(unsigned i=0;i<2;++i){renderer.verification_prefix=prefix?std::string(prefix)+std::to_string(i)+"-":"";hashes[i]=renderer.render(jobs[i]);std::cout<<"PIPELINE_IMAGE capture="<<i<<" hash="<<hashes[i]<<"\n";}
+        renderer.chain_cache.guest_textures.clear();
+        texture_counters("TEXTURE_RELEASED",0,renderer.chain_cache);
+        if(renderer.chain_cache.texture_metrics.gpu_live || renderer.chain_cache.texture_metrics.source_live)
+            throw std::runtime_error("sampled texture allocations survived explicit cache release");
     }
     {
         JobRenderer recreated;
@@ -5654,6 +5671,8 @@ void snapshot_cache_counters() {
     LiftCacheCounters c=g_render_metrics;
     auto& tex=g_gfx->renderer.chain_cache.guest_textures;auto& tm=g_gfx->renderer.chain_cache.texture_metrics;
     c.texture_budget=tex.budget;c.texture_resident=tex.resident;c.texture_peak=tm.peak;
+    c.texture_gpu_live=tm.gpu_live;c.texture_gpu_peak=tm.gpu_peak;c.texture_gpu_allocated=tm.gpu_allocated;c.texture_gpu_freed=tm.gpu_freed;
+    c.texture_allocations=tm.allocations;c.texture_frees=tm.frees;c.texture_source_live=tm.source_live;
     c.texture_hits=tm.hits;c.texture_local_hits=tm.local_hits;c.texture_uploads=tm.uploads;
     c.texture_upload_bytes=tm.upload_bytes;c.texture_waits=tm.waits;c.texture_evictions=tex.evictions;c.texture_jobs=tm.jobs;
     c.shader_compiles=g_shader_package.compiles;c.shader_hits=g_shader_package.hits;c.shader_misses=g_shader_package.misses;c.package_entries=g_shader_package.entries.size();c.strict=g_shader_package.no_compile||std::getenv("ME1_SHADER_NO_COMPILE");

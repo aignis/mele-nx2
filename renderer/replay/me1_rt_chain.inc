@@ -20,18 +20,27 @@ struct ChainImage {
     bool written = false;
 };
 
+// Telemetry only; ownership/eviction remain in GuestTextureCache and SampledTex.
+struct TextureMetrics {
+    uint64_t jobs=0,hits=0,local_hits=0,uploads=0,upload_bytes=0,waits=0,peak=0;
+    uint64_t gpu_live=0,gpu_peak=0,gpu_allocated=0,gpu_freed=0,allocations=0,frees=0,source_live=0;
+    void allocate(uint64_t n){gpu_live+=n;gpu_allocated+=n;++allocations;gpu_peak=std::max(gpu_peak,gpu_live);}
+    void release(uint64_t n){gpu_live-=n;gpu_freed+=n;++frees;}
+};
+
 struct SampledTex {
     VkDevice device;
     VkImageResource resource{};
     VkDeviceSize allocation_bytes = 0;
 
-    explicit SampledTex(VkDevice device) : device(device) {}
+    TextureMetrics* metrics = nullptr;
+    explicit SampledTex(VkDevice device,TextureMetrics* metrics) : device(device),metrics(metrics) {}
     SampledTex(const SampledTex&) = delete;
     SampledTex& operator=(const SampledTex&) = delete;
     ~SampledTex() {
         if (resource.view) vkDestroyImageView(device, resource.view, nullptr);
         if (resource.image) vkDestroyImage(device, resource.image, nullptr);
-        if (resource.memory) replay_free_memory(device, resource.memory);
+        if (resource.memory) {replay_free_memory(device, resource.memory);if(metrics)metrics->release(allocation_bytes);}
     }
 };
 
@@ -48,6 +57,8 @@ struct GuestTextureCache {
         uint64_t bytes() const { return texture->allocation_bytes + source.capacity(); }
     };
 
+    TextureMetrics* metrics;
+    explicit GuestTextureCache(TextureMetrics* metrics=nullptr):metrics(metrics){}
     // Retention budget: snapshots plus Vulkan images. Transients are measured separately.
     uint64_t budget = configured_budget();
     static uint64_t configured_budget() {
@@ -69,12 +80,15 @@ struct GuestTextureCache {
     std::map<Key, Entry> entries;
     uint64_t resident = 0, evictions = 0;
 
-    void erase(std::map<Key, Entry>::iterator it) {
+    void erase(std::map<Key, Entry>::iterator it,bool eviction=true) {
         resident -= it->second.bytes();
+        if(metrics)metrics->source_live-=it->second.source.capacity();
         entries.erase(it);
-        ++evictions;
+        if(eviction)++evictions;
     }
 
+    void clear(){while(!entries.empty())erase(entries.begin(),false);}
+    ~GuestTextureCache(){clear();}
     bool reserve(uint64_t bytes, uint64_t job) {
         if (bytes > budget) return false;
         while (resident > budget - bytes) {
@@ -116,14 +130,14 @@ struct GuestTextureSource {
 // Colour render targets that persist across live jobs (one job per flip), like the GPU's own memory: a target that
 // a pass does not clear keeps the previous frame's contents. Keyed by guest base + size + format; images idle for
 // more than kIdleJobs jobs are destroyed. Used only by the job path (the PC CLI renders every capture from scratch).
-struct TextureMetrics {uint64_t jobs=0,hits=0,local_hits=0,uploads=0,upload_bytes=0,waits=0,peak=0;};
+
 struct ChainImageCache {
     using Key = std::tuple<uint64_t, uint32_t, uint32_t, uint32_t>;   // base, width, height, VkFormat
     struct Entry { ChainImage im; uint64_t last_job = 0; };
     static constexpr uint64_t kIdleJobs = 12;
     std::map<Key, Entry> entries;
-    GuestTextureCache guest_textures;
     TextureMetrics texture_metrics;
+    GuestTextureCache guest_textures{&texture_metrics};
     std::set<uint64_t> flip_bases;   // every VideoOut buffer address seen so far (the game double-buffers them)
     uint64_t job = 0;
     VkDevice device = VK_NULL_HANDLE;
@@ -271,7 +285,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
     const auto release_staging = [&] {
         if (staging_map) vkUnmapMemory(device, staging.memory);
         if (staging.buffer) vkDestroyBuffer(device, staging.buffer, nullptr);
-        if (staging.memory) replay_free_memory(device, staging.memory);
+        if (staging.memory) {replay_free_memory(device, staging.memory);if(cache)cache->texture_metrics.release(staging_bytes);}
         staging = {};
         staging_map = nullptr;
         staging_bytes = 0;
@@ -279,7 +293,9 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
     };
     const auto note_texture_peak = [&](uint64_t scratch = 0) {
         stats.texture_cached = guest_textures ? guest_textures->resident : 0;
-        stats.texture_peak = std::max(stats.texture_peak, stats.texture_cached + stats.texture_transient + staging_bytes + scratch);
+        const uint64_t tracked=cache ? cache->texture_metrics.gpu_live+cache->texture_metrics.source_live+scratch
+                                     : stats.texture_cached+stats.texture_transient+staging_bytes+scratch;
+        stats.texture_peak=std::max(stats.texture_peak,tracked);
     };
     note_texture_peak();
     upload_pool_reset(device);   // previous job is finished and its buffers destroyed
@@ -431,7 +447,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         std::map<GuestTextureCache::Key, VkImageView> tex_cache;
         const auto make_texture = [&](uint32_t w, uint32_t h, VkFormat format, VkComponentMapping comps,
                                       uint32_t layers, uint64_t source_bytes, bool& retain) {
-            auto image = std::make_unique<SampledTex>(device);
+            auto image = std::make_unique<SampledTex>(device,cache?&cache->texture_metrics:nullptr);
             VkImageResource& t = image->resource;
             const bool cube = layers == 6;
             VkImageCreateInfo info{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
@@ -445,11 +461,12 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             vkGetImageMemoryRequirements(device, t.image, &req);
             VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
             alloc.allocationSize = req.size;
-            image->allocation_bytes = req.size;
             retain = retain && guest_textures->reserve(req.size + source_bytes, cache->job);
             alloc.memoryTypeIndex = find_memory_type(physical, req.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
             vk_check(replay_allocate_memory(device, &alloc, &t.memory,
                                             retain ? LIFT_VK_GUEST_CACHE : LIFT_VK_TEXTURE), "vkAllocateMemory(tex)");
+            image->allocation_bytes=req.size;
+            if(image->metrics)image->metrics->allocate(req.size);
             vk_check(vkBindImageMemory(device, t.image, t.memory, 0), "vkBindImageMemory(tex)");
             VkImageViewCreateInfo vi{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
             vi.image = t.image; vi.viewType = cube ? VK_IMAGE_VIEW_TYPE_CUBE : VK_IMAGE_VIEW_TYPE_2D; vi.format = format; vi.components = comps;
@@ -487,6 +504,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     VkMemoryRequirements req{};
                     vkGetBufferMemoryRequirements(device, staging.buffer, &req);
                     staging_bytes = req.size;
+                    if(cache)cache->texture_metrics.allocate(staging_bytes);
                     vk_check(vkMapMemory(device, staging.memory, 0, staging_capacity, 0, &staging_map), "vkMapMemory(texture batch)");
                 }
                 if (!texture_cmd) {
@@ -585,6 +603,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 auto it = guest_textures->entries.emplace(key, GuestTextureCache::Entry{
                     std::move(image), std::move(snapshot), cache->job}).first;
                 guest_textures->resident += it->second.bytes();
+                if(guest_textures->metrics)guest_textures->metrics->source_live+=it->second.source.capacity();
             } else keep_transient(std::move(image));
             note_texture_peak(snapshot.capacity()+bytes.capacity()+face.capacity());
             queue_texture(handle, im.width, im.height, im.pitch, src.layers, bytes);
