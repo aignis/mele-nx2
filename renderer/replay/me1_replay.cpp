@@ -4807,6 +4807,26 @@ int run_job_test(const char* capture_path, const std::string& expected) {
     std::cout << (ok ? "JOB_TEST PASS" : "JOB_TEST FAIL") << std::endl;
     return ok ? 0 : 1;
 }
+
+// Host test: feed several captures, in the order given, through ONE JobRenderer (so the compute-image cache carries
+// the Bink reference planes from job to job) and print the frame hash of each. Used to see what dropping flips does.
+int run_job_seq(const std::vector<std::string>& paths) {
+    JobRenderer renderer;
+    int n = 0;
+    for (const std::string& path : paths) {
+        const Capture src(path.c_str());
+        GuestImage image;
+        image.load(src);
+        lift_render_set_guest(image.base, image.size);
+        lift_render_set_sink(&JobRenderer::sink, &renderer);
+        for (const Submit& s : src.submits)
+            if (s.dcb && s.dcb_bytes) lift_render_note_pm4(s.dcb, static_cast<uint32_t>(s.dcb_bytes / 4));
+        lift_render_flip(0, 1 + n++);
+        lift_render_set_sink(nullptr, nullptr);
+        std::cout << "JOB_SEQ " << path << " frame_hash=" << renderer.last_hash << std::endl;
+    }
+    return renderer.error.empty() ? 0 : 1;
+}
 #endif
 
 #if defined(__SWITCH__) && defined(LIFT_GFX)
@@ -4951,7 +4971,8 @@ int main(int argc, char** argv) {
     bool live = false;
     bool no_compute = false;
     bool from_memory = false;  // host test: feed the capture through the in-memory guest source
-    bool job_test = false;     // host test: feed the capture through the render-job interface
+    bool job_test = false;
+    std::vector<std::string> job_seq;   // --job-seq a b c ...     // host test: feed the capture through the render-job interface
     bool inventory_images = false;
     bool rt_chain = false;
     std::string rt_dump_prefix;
@@ -5141,6 +5162,8 @@ int main(int argc, char** argv) {
             from_memory = true;
         } else if (arg == "--job-test") {
             job_test = true;
+        } else if (arg == "--job-seq") {
+            while (i + 1 < argc) job_seq.push_back(argv[++i]);
         } else if (arg == "--expect-hash" && i + 1 < argc) {
             expect_hash = argv[++i];
         } else if (arg == "--max-dispatch" && i + 1 < argc) {
@@ -5156,7 +5179,7 @@ int main(int argc, char** argv) {
     }
     if (live) {
         if (capture_path == nullptr) capture_path = "out/gnm/frame.me1cap";
-    } else if (capture_path == nullptr) {
+    } else if (capture_path == nullptr && job_seq.empty()) {
         std::cerr << "usage: me1_replay [--headless] [--no-compute] <out/gnm/frame.me1cap>\n"
                   << "       me1_replay --live [out/gnm/frame.me1cap]\n";
         return 2;
@@ -5167,6 +5190,7 @@ int main(int argc, char** argv) {
             return 0;
         }
 #if !defined(__SWITCH__)
+        if (!job_seq.empty()) return run_job_seq(job_seq);
         if (job_test) return run_job_test(capture_path, expect_hash);
 #endif
         REPLAY_MARK("REPLAY_CAPTURE_OPEN");
