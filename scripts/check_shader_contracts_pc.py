@@ -39,9 +39,11 @@ for label,idx,name in [('cs-0463',old_index,'request-0463.me1req'),
     cap = caps[request.parent.name]
     dest = out/(label+'.me1req')
     run('refresh-'+label,[out/'shader_exact.exe','--refresh',cap['capture'],request,dest])
+    if label=='cs-0463':
+        run('refresh-live-'+label,[out/'shader_exact.exe','--refresh-live',cap['capture'],request,out/'cs-0463-live.me1req'])
     inputs.append({'label':label,'legacy':item,'capture':cap,'refreshed':str(dest),
                    'sha256':hashlib.sha256(dest.read_bytes()).hexdigest()})
-run('frozen-policy',[out/'shader_frozen.exe',out/'cs-0463.me1req',source/'recheck-8df/requests/request-0000.me1req'])
+run('frozen-policy',[out/'shader_frozen.exe',out/'cs-0463-live.me1req'])
 run('request-capture',[out/'shader_request_capture.exe',out/'cs-0463.me1req'])
 run('exact-selection',[out/'shader_exact.exe',out/'miss-code.me1req',out/'miss-variant.me1req',
                        out/'vs-0005.me1req',out/'vs-0688.me1req'])
@@ -56,6 +58,6 @@ for _ in range(2):
     n, = struct.unpack_from('<I',body,pos);pos+=4+n
 one = body[:countpos]+struct.pack('<I',1)+body[first:pos]
 (out/'single.me1spk').write_bytes(b'ME1SPK03'+hashlib.sha256(one).hexdigest().encode()+one)
-run('cache-negative-controls',[out/'shader_package_contract.exe',out/'single.me1spk',out/'cs-0463.me1req'])
+run('cache-negative-controls',[out/'shader_package_contract.exe',out/'single.me1spk',out/'cs-0463-live.me1req'])
 (out/'inputs.json').write_text(json.dumps(inputs,indent=2)+'\n')
 print('SHADER_CONTRACTS_PC_PASS requests=3 exact_selections=8 misses_replayed=2 cache_negative_controls=pass')

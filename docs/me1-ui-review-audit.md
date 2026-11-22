@@ -645,3 +645,12 @@ al ELF, hash fijado pre/post enlace. Original y parciales son negativos esperado
 no equivalencia acreditada. Documentos fp-fiber-integration.md/fp-fiber-results.json.
 No cierra Horizon, cruces guest/HLE completos, politica FP inicial ni MXCSR completo.
 ME1-CPU-M1 anterior queda retirado como candidato; F22 archivado preservado.
+
+### Ajuste final de politica de lectura (#308, pendiente revision)
+Elimina el bit congelado transitorio antes de elegir el modo; refrescos ya no
+lo persisten. Entrada completa de captura original ejercita realmente snapshot
+vivo y exacto, mismo SPIR-V/recursos; ausencia exacta sigue siendo error.
+995 solicitudes f5 AArch64 actuales pasan sin traduccion de verificacion. PC y
+hosrun conservan seleccion8, misses2 y negativos12. 0498 conserva referencias y
+cada byte de sus tres rangos procede de su transcript autoritativo, no de022.
+Hashes y alcance en shader-frozen-policy-results.json. No acredita GPU/Horizon.

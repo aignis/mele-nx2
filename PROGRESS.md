@@ -2184,3 +2184,18 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   logs en out/fp-fibers-integration. Banco no acredita MXCSR completo.
 - Pendientes Horizon, cruces guest/HLE completos y politica FP inicial. Tampoco
   cierra atomicidad, TLS/join ni equivalencia de todo el corpus. Sin FTP.
+
+### 22-nov: politica congelada/viva corregida (#308), pendiente revision
+- CapturedShaderRequest::desc elimina primero el bit transitorio almacenado;
+  el llamador determina modo. Refresh no serializa el bit y ofrece --refresh-live.
+- Banco con transcript completo para ambos modos: SPIR-V y recursos iguales,
+  bit almacenado hostil no fuerza modo; vivo68 lecturas frente exacto131, incluye
+  una lectura256B exclusiva del snapshot vivo. Ausencia real sigue rechazandose.
+- PC y hosrun pasan seleccion exacta8,2 misses reproducibles,12 negativos nativos
+  y cach? positiva/negativa. Corpus AArch64 actual995 sin deduplicar: generacion995,
+  verificacion0 traducciones, contrato natural dd79a020...-f5, sin forzar ID.
+- 0498 del lote953 usa solo sus tres rangos registrados: todos los bytes cotejados
+  contra lecturas exitosas del request original. Capture022 sigue negativo exacto
+  0x4bcf4600+4; no se completa memoria ni se sustituye referencia funcional.
+- docs/shader-frozen-policy-results.json fija fuentes,995 SHA, salida y procedencia
+  exacta0498; evidencia out/shader-frozen-policy-final. Sin validacion GPU nueva.

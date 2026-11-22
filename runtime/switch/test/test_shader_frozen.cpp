@@ -28,17 +28,20 @@
 #include "../../../renderer/replay/capture.h"
 
 // Stable captured memory: exact reads preserve semantics, live mode keeps snapshots.
-static std::vector<uint32_t> compile(const char* path,bool frozen,bool expect_missing) {
+using ProbeRead=std::pair<uint64_t,uint64_t>;
+static std::vector<uint32_t> compile(const char* path,bool frozen,std::vector<ProbeRead>& reads) {
     CapturedShaderRequest request(path);gcn_profile profile{};gcn_runtime_info runtime{};
-    auto d=request.desc(profile,runtime,frozen);gcn_shader* shader=nullptr;char err[2048]{};
+    request.flags|=GCN_COMPILE_FROZEN_GUEST; // hostile/stale stored policy bit must not override the caller.
+    auto d=request.desc(profile,runtime,frozen);
+    if(bool(d.flags&GCN_COMPILE_FROZEN_GUEST)!=frozen)throw std::runtime_error("stored frozen flag overrode requested mode");
+    struct Reader {ShaderRequestProbe* memory;std::vector<ProbeRead>* reads;} reader{&request.memory,&reads};
+    d.read_ctx=&reader;d.read_guest=[](void* ctx,uint64_t a,void* dst,uint64_t n)->bool {
+        auto& r=*static_cast<Reader*>(ctx);r.reads->emplace_back(a,n);
+        return ShaderRequestProbe::read(r.memory,a,dst,n);
+    };
+    gcn_shader* shader=nullptr;char err[2048]{};
     const auto status=gcn_compile(&d,&shader,err,sizeof err);
     std::unique_ptr<gcn_shader,decltype(&gcn_shader_destroy)> hold(shader,gcn_shader_destroy);
-    if(expect_missing) {
-        if(status==GCN_OK || !request.memory.uncaptured || request.memory.uncaptured_size!=256)
-            throw std::runtime_error("live snapshot unexpectedly lost its wider-read policy");
-        printf("FROZEN_CONTROL snapshot_missing_address=0x%llx bytes=%llu\n",request.memory.uncaptured_address,request.memory.uncaptured_size);
-        return {};
-    }
     request.memory.require_complete();
     if(status!=GCN_OK)throw std::runtime_error(err);
     request.check(shader,d);
@@ -47,11 +50,15 @@ static std::vector<uint32_t> compile(const char* path,bool frozen,bool expect_mi
 }
 int main(int argc,char** argv) {
     try {
-        if(argc!=3)throw std::runtime_error("usage: frozen complete_request partial_transcript");
-        const auto live=compile(argv[1],false,false),frozen=compile(argv[1],true,false);
+        if(argc!=2)throw std::runtime_error("usage: frozen complete_request_for_both_modes");
+        std::vector<ProbeRead> live_reads,frozen_reads;
+        const auto live=compile(argv[1],false,live_reads),frozen=compile(argv[1],true,frozen_reads);
         if(live!=frozen)throw std::runtime_error("frozen changed SPIR-V on identical input");
-        compile(argv[2],false,true);compile(argv[2],true,false);
-        CapturedShaderRequest missing(argv[2]);gcn_profile p{};gcn_runtime_info r{};
+        size_t wider=0;
+        for(const auto& r:live_reads)if(r.second==256&&std::find(frozen_reads.begin(),frozen_reads.end(),r)==frozen_reads.end())++wider;
+        if(!wider)throw std::runtime_error("complete input did not exercise live snapshot reads");
+        printf("FROZEN_POLICY stored_flag_cleared=1 live_reads=%zu exact_reads=%zu live_only_chunks=%zu\n",live_reads.size(),frozen_reads.size(),wider);
+        CapturedShaderRequest missing(argv[1]);gcn_profile p{};gcn_runtime_info r{};
         auto d=missing.desc(p,r);missing.memory.reads.clear();gcn_shader* bad=nullptr;char err[2048]{};
         gcn_status status=GCN_ERR_READ_CODE;
         try{status=gcn_compile(&d,&bad,err,sizeof err);}

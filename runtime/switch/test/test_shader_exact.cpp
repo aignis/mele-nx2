@@ -27,9 +27,9 @@
 #include "../../../renderer/replay/pm4_alloc_probe.h"
 #include "../../../renderer/replay/capture.h"
 
-static int refresh_request(const char* capture,const char* input,const char* output) {
+static int refresh_request(const char* capture,const char* input,const char* output,bool frozen_guest=true) {
     CapturedShaderRequest original(input);gcn_profile profile{};gcn_runtime_info runtime{};
-    auto d=original.desc(profile,runtime);Capture cap(capture);
+    auto d=original.desc(profile,runtime,frozen_guest);Capture cap(capture);
     ShaderRequestProbe evidence;evidence.source=[](void* ctx,uint64_t address,void* dst,uint64_t size)->bool {
         const auto& capture=*static_cast<const Capture*>(ctx);
         if(!capture.contains(address,size)) {
@@ -47,7 +47,7 @@ static int refresh_request(const char* capture,const char* input,const char* out
     std::vector<uint8_t> b;
     ShaderPackage::str(b,ShaderPackage::key(d));ShaderPackage::str(b,ShaderRequestProbe::variant(shader));
     ShaderPackage::str(b,signature.first);ShaderPackage::str(b,signature.second);
-    ShaderPackage::u32(b,d.hw_stage);ShaderPackage::u32(b,d.sw_stage);ShaderPackage::u32(b,d.flags);
+    ShaderPackage::u32(b,d.hw_stage);ShaderPackage::u32(b,d.sw_stage);ShaderPackage::u32(b,d.flags & ~GCN_COMPILE_FROZEN_GUEST);
     ShaderPackage::u32(b,uint32_t(original.regs.size()));ShaderPackage::bytes(b,original.regs.data(),original.regs.size()*4);
     ShaderPackage::u32(b,uint32_t(evidence.reads.size()));
     for(const auto& r:evidence.reads){ShaderPackage::bytes(b,&r.addr,8);ShaderPackage::u32(b,r.size);ShaderPackage::u32(b,r.ok);if(r.ok)ShaderPackage::bytes(b,r.bytes.data(),r.bytes.size());}
@@ -57,7 +57,7 @@ static int refresh_request(const char* capture,const char* input,const char* out
 }
 
 int main(int argc,char** argv) {
-    try { if(argc==5&&std::string(argv[1])=="--refresh")return refresh_request(argv[2],argv[3],argv[4]); }
+    try { if(argc==5&&(std::string(argv[1])=="--refresh"||std::string(argv[1])=="--refresh-live"))return refresh_request(argv[2],argv[3],argv[4],std::string(argv[1])!="--refresh-live"); }
     catch(const std::exception& e){printf("REQUEST_REFRESH_FAIL %s\n",e.what());return 1;}
 #if defined(__SWITCH__)
     fsdevMountSdmc();freopen("sdmc:/exact.txt","w",stdout);setvbuf(stdout,nullptr,_IONBF,0);
