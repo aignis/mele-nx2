@@ -169,6 +169,9 @@ int main(void) {
     mark("LIFT_PAD_OK");
     me1_io_set_pad_sampler(nro_pad_sampler);
     mark("LIFT_PAD_SAMPLER");
+#ifdef LIFT_SHEPARD_TRACE
+    mark("SHEPARD_TRACE active");
+#endif
     int sr = lift_sampler_start();
     markf("LIFT_SAMPLER rc=%ld", sr, 0);
 
