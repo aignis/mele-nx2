@@ -31,7 +31,7 @@ struct SampledTex {
     ~SampledTex() {
         if (resource.view) vkDestroyImageView(device, resource.view, nullptr);
         if (resource.image) vkDestroyImage(device, resource.image, nullptr);
-        if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+        if (resource.memory) replay_free_memory(device, resource.memory);
     }
 };
 
@@ -113,7 +113,7 @@ struct ChainImageCache {
     static void free_image(VkDevice d, ChainImage& x) {
         if (x.view) vkDestroyImageView(d, x.view, nullptr);
         if (x.image) vkDestroyImage(d, x.image, nullptr);
-        if (x.memory) vkFreeMemory(d, x.memory, nullptr);
+        if (x.memory) replay_free_memory(d, x.memory);
         x = ChainImage{};
     }
     void evict_idle() {
@@ -237,7 +237,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
     const auto release_staging = [&] {
         if (staging_map) vkUnmapMemory(device, staging.memory);
         if (staging.buffer) vkDestroyBuffer(device, staging.buffer, nullptr);
-        if (staging.memory) vkFreeMemory(device, staging.memory, nullptr);
+        if (staging.memory) replay_free_memory(device, staging.memory);
         staging = {};
         staging_map = nullptr;
         staging_bytes = 0;
@@ -316,7 +316,8 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
             alloc.allocationSize = req.size;
             alloc.memoryTypeIndex = find_memory_type(physical, req.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
-            vk_check(vkAllocateMemory(device, &alloc, nullptr, &im.memory), "vkAllocateMemory(rt)");
+            vk_check(replay_allocate_memory(device, &alloc, &im.memory,
+                                            cache && e.kind == 0 ? LIFT_VK_CHAIN_CACHE : LIFT_VK_CHAIN_RT), "vkAllocateMemory(rt)");
             vk_check(vkBindImageMemory(device, im.image, im.memory, 0), "vkBindImageMemory(rt)");
             VkImageViewCreateInfo vi{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
             vi.image = im.image; vi.viewType = VK_IMAGE_VIEW_TYPE_2D; vi.format = im.format;
@@ -327,7 +328,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 ChainImage& x = images[id];
                 if (x.view) vkDestroyImageView(device, x.view, nullptr);
                 if (x.image) vkDestroyImage(device, x.image, nullptr);
-                if (x.memory) vkFreeMemory(device, x.memory, nullptr);
+                if (x.memory) replay_free_memory(device, x.memory);
             });
             if (cache && e.kind == 0) {
                 cache->entries[cache_key] = {im, cache->job};
@@ -340,7 +341,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         const auto track_buffer = [&](VkBufferResource b) {
             cleanup.push_back([&, b] {
                 if (b.buffer) vkDestroyBuffer(device, b.buffer, nullptr);
-                if (b.memory) vkFreeMemory(device, b.memory, nullptr);
+                if (b.memory) replay_free_memory(device, b.memory);
             });
             return b;
         };
@@ -394,7 +395,8 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             image->allocation_bytes = req.size;
             retain = retain && guest_textures->reserve(req.size + source_bytes, cache->job);
             alloc.memoryTypeIndex = find_memory_type(physical, req.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
-            vk_check(vkAllocateMemory(device, &alloc, nullptr, &t.memory), "vkAllocateMemory(tex)");
+            vk_check(replay_allocate_memory(device, &alloc, &t.memory,
+                                            retain ? LIFT_VK_GUEST_CACHE : LIFT_VK_TEXTURE), "vkAllocateMemory(tex)");
             vk_check(vkBindImageMemory(device, t.image, t.memory, 0), "vkBindImageMemory(tex)");
             VkImageViewCreateInfo vi{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
             vi.image = t.image; vi.viewType = cube ? VK_IMAGE_VIEW_TYPE_CUBE : VK_IMAGE_VIEW_TYPE_2D; vi.format = format; vi.components = comps;
@@ -428,7 +430,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     release_staging();
                     staging_capacity = batch_limit;
                     staging = make_buffer(device, physical, staging_capacity, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
-                                          VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+                                          VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, LIFT_VK_STAGING);
                     VkMemoryRequirements req{};
                     vkGetBufferMemoryRequirements(device, staging.buffer, &req);
                     staging_bytes = req.size;
@@ -621,13 +623,13 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 }
                 if (found == copied_surfaces.end()) {
                     ChainImage ci{}; ci.width = crop_safe ? crop_w : src.width; ci.height = crop_safe ? crop_h : src.height; ci.format = src.format; ci.aspect = VK_IMAGE_ASPECT_COLOR_BIT;
-                    VkImageResource made = make_image(device, physical, ci.width, ci.height, ci.format, VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_SAMPLED_BIT);
+                    VkImageResource made = make_image(device, physical, ci.width, ci.height, ci.format, VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_SAMPLED_BIT, {}, LIFT_VK_SCENE_COPY);
                     if (replay_diagnostics()) { VkMemoryRequirements req{}; vkGetImageMemoryRequirements(device,made.image,&req); copy_memory_allocated += req.size; }
                     ci.image = made.image; ci.memory = made.memory; ci.view = made.view;
                     found = copied_surfaces.emplace(dest.base, ci).first;
                     if (crop_safe) direct_crop_shapes[dest.base] = {crop_w,crop_h};
                     REPLAY_LOG << "CHAIN_COPY_MODE direct=" << crop_safe << " dst=0x" << std::hex << dest.base << std::dec << " size=" << ci.width << "x" << ci.height << "\n";
-                    cleanup.push_back([&, made] { vkDestroyImageView(device,made.view,nullptr); vkDestroyImage(device,made.image,nullptr); vkFreeMemory(device,made.memory,nullptr); });
+                    cleanup.push_back([&, made] { vkDestroyImageView(device,made.view,nullptr); vkDestroyImage(device,made.image,nullptr); replay_free_memory(device, made.memory); });
                 }
                 ChainImage& dst = found->second;
                 if (dst.format != src.format || dst.width > src.width || dst.height > src.height || (!crop_safe && (dst.width != src.width || dst.height != src.height))) continue;
@@ -640,8 +642,8 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
 #if !defined(__SWITCH__)
                 if (std::getenv("ME1_VERIFY_CHAIN_COPY")) {
                     const size_t bytes = size_t(dst.width)*dst.height*4;
-                    auto a = track_buffer(make_buffer(device,physical,bytes,VK_BUFFER_USAGE_TRANSFER_DST_BIT,host));
-                    auto b = track_buffer(make_buffer(device,physical,bytes,VK_BUFFER_USAGE_TRANSFER_DST_BIT,host));
+                    auto a = track_buffer(make_buffer(device,physical,bytes,VK_BUFFER_USAGE_TRANSFER_DST_BIT,host, LIFT_VK_READBACK));
+                    auto b = track_buffer(make_buffer(device,physical,bytes,VK_BUFFER_USAGE_TRANSFER_DST_BIT,host, LIFT_VK_READBACK));
                     to_layout(dst, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, true);
                     VkBufferImageCopy c{}; c.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT,0,0,1}; c.imageExtent = {dst.width,dst.height,1};
                     vkCmdCopyImageToBuffer(cmd,src.image,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,a.buffer,1,&c);
@@ -758,11 +760,11 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                             auto view = copied_views.find(view_key);
                             if (view == copied_views.end()) {
                                 ChainImage ci{}; ci.width=im.width; ci.height=im.height; ci.format=selected->format; ci.aspect=VK_IMAGE_ASPECT_COLOR_BIT;
-                                VkImageResource made = make_image(device,physical,ci.width,ci.height,ci.format,VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT);
+                                VkImageResource made = make_image(device,physical,ci.width,ci.height,ci.format,VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT, {}, LIFT_VK_SCENE_COPY);
                                 if (replay_diagnostics()) { VkMemoryRequirements req{}; vkGetImageMemoryRequirements(device,made.image,&req); copy_memory_allocated += req.size; }
                                 ci.image=made.image; ci.memory=made.memory; ci.view=made.view;
                                 view=copied_views.emplace(view_key,ci).first;
-                                cleanup.push_back([&, made] { vkDestroyImageView(device,made.view,nullptr); vkDestroyImage(device,made.image,nullptr); vkFreeMemory(device,made.memory,nullptr); });
+                                cleanup.push_back([&, made] { vkDestroyImageView(device,made.view,nullptr); vkDestroyImage(device,made.image,nullptr); replay_free_memory(device, made.memory); });
                             }
                             ChainImage& cropped = view->second;
                             if (view_versions[view_key] != copy_versions[im.base_address]) {
@@ -1188,9 +1190,9 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
             alloc.allocationSize = req.size;
             alloc.memoryTypeIndex = find_memory_type(physical, req.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
-            vk_check(vkAllocateMemory(device, &alloc, nullptr, &dmp.mem), "vkAllocateMemory(dump)");
+            vk_check(replay_allocate_memory(device, &alloc, &dmp.mem, LIFT_VK_READBACK), "vkAllocateMemory(dump)");
             vk_check(vkBindImageMemory(device, dmp.rgba, dmp.mem, 0), "vkBindImageMemory(dump)");
-            cleanup.push_back([&, dmp] { vkDestroyImage(device, dmp.rgba, nullptr); vkFreeMemory(device, dmp.mem, nullptr); });
+            cleanup.push_back([&, dmp] { vkDestroyImage(device, dmp.rgba, nullptr); replay_free_memory(device, dmp.mem); });
             transition(cmd, dmp.rgba, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
             VkImageBlit blit{};
             blit.srcSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
@@ -1201,7 +1203,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                            1, &blit, VK_FILTER_NEAREST);
             transition(cmd, dmp.rgba, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
             dmp.buf = track_buffer(make_buffer(device, physical, static_cast<VkDeviceSize>(im.width) * im.height * 4,
-                                               VK_BUFFER_USAGE_TRANSFER_DST_BIT, host));
+                                               VK_BUFFER_USAGE_TRANSFER_DST_BIT, host, LIFT_VK_READBACK));
             VkBufferImageCopy copy{};
             copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
             copy.imageExtent = {im.width, im.height, 1};

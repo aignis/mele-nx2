@@ -57,6 +57,8 @@ GFX_TARGET ?= runtime-lift-gfx
 GCNLIB_DIR ?= $(CURDIR)/build-gcnlib
 export GCNLIB_DIR
 GFX_O :=
+MEMTRACE ?= $(GFX)
+export MEMTRACE
 # HEAP=1: the guest heap of lift_heap.c (split/coalescing allocator in front of bare's bump+first-fit one, see
 # PROGRESS.md "Heap del guest"). Off by default: a plain build is unchanged.
 HEAP ?= 0
@@ -155,8 +157,14 @@ LIBPATHS += -L$(GCNLIB_DIR)
 LIBS := -lgcn_recompiler -lkaihen -lvulkan -lnx
 LDFLAGS += -Wl,--wrap=nvIoctl
 LD := $(CXX)
+ifeq ($(MEMTRACE),1)
+OFILES += lift_job_memory.o
+MEMTRACE_FLAGS := -DLIFT_JOB_MEMORY
+MEMTRACE_HEAP_SYMBOLS := malloc calloc aligned_alloc memalign valloc pvalloc posix_memalign realloc reallocarray free _malloc_r _calloc_r _memalign_r _realloc_r _free_r
+LDFLAGS += $(foreach sym,$(MEMTRACE_HEAP_SYMBOLS),-Wl,--wrap=$(sym))
 endif
-CFLAGS += $(INCLUDE) -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=$(STOP) -DLIFT_FAULT=$(FAULT) -DLIFT_NAME=$(TARGET) -DLIFT_TRACE_FULL=$(TRACE_FULL) -DLIFT_TRACE_RING=$(if $(filter 1,$(NORING)),0,1)
+endif
+CFLAGS += $(INCLUDE) $(MEMTRACE_FLAGS) -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=$(STOP) -DLIFT_FAULT=$(FAULT) -DLIFT_NAME=$(TARGET) -DLIFT_TRACE_FULL=$(TRACE_FULL) -DLIFT_TRACE_RING=$(if $(filter 1,$(NORING)),0,1)
 ifeq ($(GFX),1)
 CFLAGS += -DLIFT_GFX=1
 endif
@@ -193,9 +201,9 @@ amdgpu_tiling.o: $(SHAD_DIR)/video_core/amdgpu/tiling.cpp
 shadps4_rt.o: $(ROOT)/renderer/replay/shadps4_rt.cpp
 	@echo $<
 	@$(SHAD_CXX) -c $< -o $@
-me1_replay.o: me1_replay.cpp me1_quad_vert_spv.h me1_movie_convert_spv.h pm4_alloc_probe.h $(TOPDIR)/source/lift_diag.h
+me1_replay.o: me1_replay.cpp me1_rt_chain.inc me1_quad_vert_spv.h me1_movie_convert_spv.h pm4_alloc_probe.h $(TOPDIR)/source/lift_diag.h $(TOPDIR)/source/lift_job_memory.h
 	@echo me1_replay.cpp
-	@$(CXX) -std=gnu++23 -O2 -g -w -ffunction-sections $(ARCH) -I$(PORTLIBS_SWITCH2)/include $(INCLUDE) -D__SWITCH__ -DLIFT_GFX=1 -c $< -o $@
+	@$(CXX) -std=gnu++23 -O2 -g -w -ffunction-sections $(ARCH) -I$(PORTLIBS_SWITCH2)/include $(INCLUDE) $(MEMTRACE_FLAGS) -D__SWITCH__ -DLIFT_GFX=1 -c $< -o $@
 endif
 $(OUTPUT).elf: $(OFILES)
 shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c

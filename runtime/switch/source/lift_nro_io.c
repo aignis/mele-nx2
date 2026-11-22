@@ -23,6 +23,9 @@
 #include "lift_trace_ring.h"
 #include "lift_trace_stats.h"
 #include "lift_diag.h"
+#ifdef LIFT_JOB_MEMORY
+#include "lift_job_memory.h"
+#endif
 
 /* File-name stem of this build: runtime-lift, runtime-lift-s1 ... (set by the Makefile with -DLIFT_NAME). */
 #ifndef LIFT_NAME
@@ -461,6 +464,14 @@ void lift_perf_dump(void) {
         out[-1] = 0;
         write_partial(snapshot, 1);
     }
+#ifdef LIFT_JOB_MEMORY
+    static char memory[LIFT_JOB_MEMORY_DUMP_SIZE];
+    const size_t bytes = lift_job_memory_format(memory, sizeof memory);
+    if (bytes) {
+        memory[bytes - 1] = 0;
+        write_partial(memory, 1);
+    }
+#endif
 }
 #endif
 

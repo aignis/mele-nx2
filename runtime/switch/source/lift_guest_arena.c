@@ -23,7 +23,7 @@ static void log_heap(const char *when) {
     printf("LIFT_HEAP %s svc_total=0x%llx svc_used=0x%llx svc_free_approx=0x%llx", when, (unsigned long long)total,
            (unsigned long long)used, (unsigned long long)(total > used ? total - used : 0));
     if (mallinfo) { struct mallinfo mi = mallinfo(); printf(" malloc_arena=0x%llx malloc_inuse=0x%llx malloc_free=0x%llx",
-        (unsigned long long)(unsigned)mi.arena, (unsigned long long)(unsigned)mi.uordblks, (unsigned long long)(unsigned)mi.fordblks); }
+        (unsigned long long)mi.arena, (unsigned long long)mi.uordblks, (unsigned long long)mi.fordblks); }
     printf("%s", "\n");
     fflush(stdout);
 }
