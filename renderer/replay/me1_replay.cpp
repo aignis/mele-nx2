@@ -1790,12 +1790,12 @@ struct UploadPool {
 UploadPool g_upload_pool;
 constexpr uint64_t kFixtureFingerprint = 0xeaee99d877017cf3ull;   // DRAWS_FP of frame.me1cap
 #if defined(__SWITCH__)
-// The console driver's arena is 64 MiB shared with images and readbacks (decision #103): the upload pool gets 48 MiB in total (ME1_UPLOAD_CAP_MB overrides); a buffer that does not fit is refused (the chain skips that draw).
+// The console driver's arena is 64 MiB shared with images and readbacks (decision #103): the upload pool gets 96 MiB in total (as LostOdysseyRecomp, decision #99) (ME1_UPLOAD_CAP_MB overrides); a buffer that does not fit is refused (the chain skips that draw).
 constexpr VkDeviceSize kUploadChunkSize = 24ull * 1024 * 1024;
 VkDeviceSize upload_pool_cap() {
     static VkDeviceSize cap = [] {
         const char* e = std::getenv("ME1_UPLOAD_CAP_MB");
-        const unsigned long long mb = e ? std::strtoull(e, nullptr, 10) : 48;
+        const unsigned long long mb = e ? std::strtoull(e, nullptr, 10) : 96;
         return static_cast<VkDeviceSize>(mb) * 1024 * 1024;
     }();
     return cap;
