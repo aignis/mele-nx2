@@ -842,6 +842,22 @@ GCN_API void gcn_shader_destroy(gcn_shader* shader) {
     delete shader;
 }
 
+GCN_API size_t gcn_shader_spirv_storage_bytes(const gcn_shader* s) {
+    if (!s) return 0;
+    const auto external_bytes = [](const auto& container) -> size_t {
+        const auto data = reinterpret_cast<uintptr_t>(container.data());
+        const auto begin = reinterpret_cast<uintptr_t>(&container);
+        if (data >= begin && data < begin + sizeof(container)) return 0;
+        return container.capacity() * sizeof(*container.data());
+    };
+    return sizeof(*s) + external_bytes(s->spirv) + external_bytes(s->gs_copy) +
+           external_bytes(s->info.flattened_ud_buf) + external_bytes(s->info.srt_info.program) +
+           external_bytes(s->spec.fetch_shader_data.attributes) + external_bytes(s->spec.vs_attribs) +
+           external_bytes(s->spec.buffers) + external_bytes(s->spec.images) +
+           external_bytes(s->spec.fmasks) + external_bytes(s->spec.samplers) +
+           external_bytes(s->spec.image_tables);
+}
+
 GCN_API const uint32_t* gcn_shader_spirv(const gcn_shader* s, size_t* num_words) {
     if (!s) {
         return nullptr;

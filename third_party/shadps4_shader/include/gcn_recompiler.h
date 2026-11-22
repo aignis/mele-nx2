@@ -305,6 +305,9 @@ typedef struct gcn_shader gcn_shader;
 GCN_API gcn_status gcn_compile(const gcn_compile_desc* desc, gcn_shader** out, char* err,
                                size_t err_size);
 GCN_API void gcn_shader_destroy(gcn_shader* shader);
+/* Retained SPIR-V translator storage, including external vector capacities.
+ * Excludes allocator overhead and MSL conversion state. */
+GCN_API size_t gcn_shader_spirv_storage_bytes(const gcn_shader* shader);
 
 GCN_API const uint32_t* gcn_shader_spirv(const gcn_shader* shader, size_t* num_words);
 /* NULL if MSL was not requested or failed. Entry point name is "main0". */

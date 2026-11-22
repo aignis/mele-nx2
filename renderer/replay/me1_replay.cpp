@@ -975,6 +975,7 @@ bool capture_read_guest(void* context, uint64_t address, void* dst, uint64_t siz
 // Vulkan dispatch pass; the caller destroys it afterwards.
 struct ComputeShader {
     gcn_shader* handle = nullptr;
+    std::shared_ptr<gcn_shader> lifetime;
     std::vector<uint32_t> spirv;
     uint64_t code_addr = 0;
     gcn_shader_info info{};
@@ -982,14 +983,11 @@ struct ComputeShader {
     std::vector<gcn_image_binding> images;
     std::vector<gcn_sampler_binding> samplers;
     bool cached = false;   // handle owned by a ShaderCache: the caller must not destroy it
+    uint64_t cache_job = 0, cache_bytes = 0;
 };
 
-// ---- shader cache, indexed by guest code address ----------------------------------------
-// A shader is compiled once per (stage, code address, runtime-state fingerprint). The
-// fingerprint covers the GCN runtime info derived from the registers plus the 16 user-data
-// dwords, i.e. everything gcn_compile receives besides the guest bytes at the address; the
-// per-draw resources (flat buffer, sharps) are always rebuilt from the cached handle and the
-// current guest memory. The cache owns the gcn_shader handles.
+// Program identity follows the compute cache fix (00fc988). Graphics permutations also
+// pass the translator's StageSpecialization compatibility check for the current draw.
 uint64_t fnv1a(const void* data, size_t n, uint64_t h = 1469598103934665603ull) {
     const uint8_t* p = static_cast<const uint8_t*>(data);
     for (size_t i = 0; i < n; ++i) { h ^= p[i]; h *= 1099511628211ull; }
@@ -998,25 +996,61 @@ uint64_t fnv1a(const void* data, size_t n, uint64_t h = 1469598103934665603ull) 
 struct ShaderKey {
     uint32_t hw = 0, sw = 0;
     uint64_t addr = 0, fingerprint = 0;
+    std::array<char, 65> code{};
     bool operator<(const ShaderKey& o) const {
-        return std::tie(hw, sw, addr, fingerprint) < std::tie(o.hw, o.sw, o.addr, o.fingerprint);
+        return std::tie(hw, sw, addr, fingerprint, code) < std::tie(o.hw, o.sw, o.addr, o.fingerprint, o.code);
     }
 };
 struct CachedGraphics {
     gcn_shader* handle = nullptr;
     std::vector<uint32_t> spirv;
     GcnFingerprint gcn;
+    uint64_t last_job = 0, bytes = 0;
 };
 struct ShaderCache {
-    std::map<ShaderKey, CachedGraphics> graphics;
+    std::multimap<ShaderKey, CachedGraphics> graphics;
     std::map<ShaderKey, ComputeShader> compute;
     size_t hits = 0, misses = 0;
+    uint64_t job = 0, resident = 0, peak = 0, evictions = 0, bypasses = 0;
+    uint64_t budget = [] {
+        const char* value = std::getenv("ME1_SHADER_CACHE_MB");
+        return (value ? std::strtoull(value, nullptr, 10) : 32) * 1024 * 1024;
+    }();
+    bool admit(uint64_t bytes) {
+        if (bytes > budget || resident > budget - bytes || graphics.size() + compute.size() >= 2048) {
+            ++bypasses;
+            return false;
+        }
+        return true;
+    }
+    void added(uint64_t bytes) { resident += bytes; peak = std::max(peak, resident); }
+    // Called with no draw/dispatch from the previous job still referencing a cached handle.
+    void begin_job() {
+        ++job;
+        while (resident > budget * 3 / 4 || graphics.size() + compute.size() >= 2048) {
+            auto g = graphics.end();
+            auto c = compute.end();
+            uint64_t oldest = UINT64_MAX;
+            for (auto it = graphics.begin(); it != graphics.end(); ++it)
+                if (it->second.last_job < oldest) { oldest = it->second.last_job; g = it; }
+            for (auto it = compute.begin(); it != compute.end(); ++it)
+                if (it->second.cache_job < oldest) { oldest = it->second.cache_job; c = it; g = graphics.end(); }
+            if (g != graphics.end()) {
+                resident -= g->second.bytes;
+                gcn_shader_destroy(g->second.handle);
+                graphics.erase(g);
+            } else if (c != compute.end()) {
+                resident -= c->second.cache_bytes;
+                compute.erase(c);
+            } else break;
+            ++evictions;
+        }
+    }
     ShaderCache() = default;
     ShaderCache(const ShaderCache&) = delete;
     ShaderCache& operator=(const ShaderCache&) = delete;
     ~ShaderCache() {
         for (auto& e : graphics) if (e.second.handle) gcn_shader_destroy(e.second.handle);
-        for (auto& e : compute) if (e.second.handle) gcn_shader_destroy(e.second.handle);
     }
 };
 
@@ -1029,6 +1063,7 @@ TranslatedShader translate_stage(const Capture& cap, const RegisterFile& regs,
     TranslatedShader result;
     char error[2048]{};
     gcn_shader* shader = nullptr;
+    std::unique_ptr<gcn_shader, decltype(&gcn_shader_destroy)> temporary(nullptr, gcn_shader_destroy);
     gcn_profile_default_metal(&profile);
     profile.supports_fragment_shader_barycentric = true;
     if (!gcn_runtime_info_from_regs(regs.data(), regs.size(), hw_stage,
@@ -1038,19 +1073,45 @@ TranslatedShader translate_stage(const Capture& cap, const RegisterFile& regs,
         throw std::runtime_error(label + ": cannot derive GCN runtime state");
     }
     ShaderKey key;
+    ShaderCache* accounting = cache;
     key.hw = static_cast<uint32_t>(hw_stage);
     key.sw = static_cast<uint32_t>(sw_stage);
-    key.addr = result.code_addr;
-    key.fingerprint = fnv1a(result.user_data, sizeof(result.user_data), fnv1a(&runtime, sizeof(runtime)));
+    uint32_t code_bytes = 0;
+    uint64_t binary_hash = 0;
+    const bool identified = gcn_find_binary_info(capture_read_guest, const_cast<Capture*>(&cap),
+                                                result.code_addr, &code_bytes, &binary_hash);
+    key.fingerprint = fnv1a(&profile, sizeof(profile), fnv1a(&runtime, sizeof(runtime)));
+    key.addr = result.code_addr;  // preserve address-dependent fetch/PC-relative specialization
+    if (identified) {
+        const auto bytes = cap.read(result.code_addr, code_bytes);
+        Sha256 digest(true);
+        digest.update(bytes.data(), bytes.size());
+        digest.finish_hex(key.code.data());
+    } else {
+        if (cache) ++cache->bypasses;
+        cache = nullptr;
+    }
+    if (std::getenv("ME1_LEGACY_GRAPHICS_CACHE")) {
+        key.addr = result.code_addr;
+        key.fingerprint = fnv1a(result.user_data, sizeof(result.user_data), fnv1a(&runtime, sizeof(runtime)));
+    }
     bool owned = true;   // false when the shader handle belongs to the cache
-    const auto cached = cache ? cache->graphics.find(key) : decltype(cache->graphics.end()){};
+    auto cached = cache ? cache->graphics.lower_bound(key) : decltype(cache->graphics.end()){};
+    if (cache) {
+        const auto end = cache->graphics.upper_bound(key);
+        while (cached != end && !gcn_shader_is_compatible(cached->second.handle, result.user_data,
+                   &runtime, capture_read_guest, const_cast<Capture*>(&cap))) ++cached;
+        if (cached == end) cached = cache->graphics.end();
+    }
     if (cache && cached != cache->graphics.end()) {
+        cached->second.last_job = cache->job;
         shader = cached->second.handle;
         result.spirv = cached->second.spirv;
         result.gcn = cached->second.gcn;
         owned = false;
         ++cache->hits;
     } else {
+    if (accounting) ++accounting->misses;
     gcn_compile_desc desc{};
     desc.hw_stage = hw_stage;
     desc.sw_stage = sw_stage;
@@ -1066,10 +1127,10 @@ TranslatedShader translate_stage(const Capture& cap, const RegisterFile& regs,
         msg << label << ": GCN compilation failed at 0x" << std::hex << result.code_addr << ": " << error;
         throw std::runtime_error(msg.str());
     }
+    temporary.reset(shader);
     size_t words = 0;
     const uint32_t* module = gcn_shader_spirv(shader, &words);
     if (!module || words == 0) {
-        gcn_shader_destroy(shader);
         throw std::runtime_error(label + ": compiler returned an empty SPIR-V module");
     }
     result.spirv.assign(module, module + words);
@@ -1092,10 +1153,13 @@ TranslatedShader translate_stage(const Capture& cap, const RegisterFile& regs,
             // Diagnostics must not change rendering when the source cannot be sampled.
         }
     }
-    if (owned && cache) {
-        cache->graphics[key] = CachedGraphics{shader, result.spirv, result.gcn};
+    const uint64_t retained = gcn_shader_spirv_storage_bytes(shader) + result.spirv.size() * sizeof(uint32_t) +
+                              sizeof(CachedGraphics) + sizeof(ShaderKey);
+    if (owned && cache && cache->admit(retained)) {
+        cache->graphics.emplace(key, CachedGraphics{shader, result.spirv, result.gcn, cache->job, retained});
+        cache->added(retained);
+        temporary.release();
         owned = false;
-        ++cache->misses;
     }
     result.buffer_bindings.resize(shader_info.num_buffers);
     for (uint32_t i = 0; i < shader_info.num_buffers; ++i)
@@ -1207,7 +1271,6 @@ TranslatedShader translate_stage(const Capture& cap, const RegisterFile& regs,
                       << static_cast<unsigned>(decoded.clamp_z) << "\n";
         }
     }
-    if (owned) gcn_shader_destroy(shader);
     if (emit_files) {
         std::ofstream out(out_path(output_path), std::ios::binary);
         if (!out || !out.write(reinterpret_cast<const char*>(result.spirv.data()),
@@ -1219,6 +1282,17 @@ TranslatedShader translate_stage(const Capture& cap, const RegisterFile& regs,
               << " SPIR-V words=" << result.spirv.size();
     if (emit_files) REPLAY_LOG << " -> " << output_path;
     REPLAY_LOG << (owned ? "" : " (cached)") << "\n";
+    if (cache && cached != cache->graphics.end() && std::getenv("ME1_VERIFY_GRAPHICS_CACHE")) {
+        const auto reference = translate_stage(cap, regs, hw_stage, sw_stage, label, "", nullptr, false);
+        const auto same_bindings = [](const auto& a, const auto& b) {
+            return a.size() == b.size() && (a.empty() || !std::memcmp(a.data(), b.data(), a.size() * sizeof(a[0])));
+        };
+        if (result.spirv != reference.spirv ||
+            !same_bindings(result.buffer_bindings, reference.buffer_bindings) ||
+            !same_bindings(result.image_bindings, reference.image_bindings) ||
+            !same_bindings(result.sampler_bindings, reference.sampler_bindings))
+            throw std::runtime_error("graphics cache differs from fresh translation: " + label);
+    }
     return result;
 }
 
@@ -1775,11 +1849,13 @@ ComputeShader translate_cs(const Capture& cap, const RegisterFile& regs,
     if (cache) {
         const auto hit = cache->compute.find(key);
         if (hit != cache->compute.end()) {
+            hit->second.cache_job = cache->job;
             ++cache->hits;
             REPLAY_LOG << "  " << label << ": code=0x" << std::hex << code_addr << std::dec << " (cached)\n";
             return hit->second;
         }
     }
+    if (cache) ++cache->misses;
     gcn_compile_desc desc{};
     desc.hw_stage = GCN_HW_CS;
     desc.sw_stage = GCN_SW_COMPUTE;
@@ -1793,10 +1869,11 @@ ComputeShader translate_cs(const Capture& cap, const RegisterFile& regs,
     if (gcn_compile(&desc, &shader, error, sizeof(error)) != GCN_OK) {
         throw std::runtime_error(label + ": GCN CS compilation failed: " + std::string(error));
     }
+    result.lifetime = std::shared_ptr<gcn_shader>(shader, gcn_shader_destroy);
+    result.cached = true; // lifetime owns the handle even when the cache declines admission
     size_t words = 0;
     const uint32_t* module = gcn_shader_spirv(shader, &words);
     if (!module || words == 0) {
-        gcn_shader_destroy(shader);
         throw std::runtime_error(label + ": compiler returned an empty CS SPIR-V module");
     }
     result.spirv.assign(module, module + words);
@@ -1819,10 +1896,15 @@ ComputeShader translate_cs(const Capture& cap, const RegisterFile& regs,
     for (uint32_t i = 0; i < result.info.num_samplers; ++i)
         gcn_shader_get_sampler(shader, i, &result.samplers[i]);
     result.handle = shader;
-    if (cache) {
+    result.cache_bytes = gcn_shader_spirv_storage_bytes(shader) + result.spirv.capacity() * sizeof(uint32_t) +
+                         result.buffers.capacity() * sizeof(gcn_buffer_binding) +
+                         result.images.capacity() * sizeof(gcn_image_binding) +
+                         result.samplers.capacity() * sizeof(gcn_sampler_binding) + sizeof(ComputeShader) + sizeof(ShaderKey);
+    if (cache && cache->admit(result.cache_bytes)) {
         result.cached = true;
+        result.cache_job = cache->job;
         cache->compute[key] = result;
-        ++cache->misses;
+        cache->added(result.cache_bytes);
     }
 
     REPLAY_LOG << "  " << label << ": code=0x" << std::hex << code_addr << std::dec
@@ -5243,6 +5325,7 @@ struct JobRenderer {
     std::string render(const LiftRenderJob& job, bool compute_only_mode = false,
                        const char** failure_phase = nullptr, Pm4Probe* pm4 = nullptr,
                        [[maybe_unused]] LiftJobFailure* failure = nullptr) {
+        cache.begin_job();
         if (failure_phase) *failure_phase = "replay.capture";
         if (pm4) pm4->site.path = LIFT_PM4_PRIMARY;
         std::vector<Submit> submits;
@@ -5344,7 +5427,16 @@ int run_job_seq(const std::vector<std::string>& paths) {
         lift_render_set_sink(dropped ? &JobRenderer::sink_compute_only : &JobRenderer::sink, &renderer);
         for (const Submit& s : src.submits)
             if (s.dcb && s.dcb_bytes) lift_render_note_pm4(s.dcb, static_cast<uint32_t>(s.dcb_bytes / 4));
+        const size_t previous_hits = renderer.cache.hits, previous_misses = renderer.cache.misses;
+        const auto started = std::chrono::steady_clock::now();
         lift_render_flip(0, 1 + n++);
+        const auto elapsed = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - started).count();
+        std::cout << "JOB_CACHE job=" << n << " ms=" << elapsed
+                  << " hits=" << renderer.cache.hits - previous_hits
+                  << " compilations=" << renderer.cache.misses - previous_misses
+                  << " entries=" << renderer.cache.graphics.size() + renderer.cache.compute.size()
+                  << " retained=" << renderer.cache.resident << " peak=" << renderer.cache.peak
+                  << " evictions=" << renderer.cache.evictions << " bypasses=" << renderer.cache.bypasses << "\n";
         lift_render_set_sink(nullptr, nullptr);
         std::cout << "JOB_SEQ " << arg << (dropped ? std::string(" (compute-only)") : " frame_hash=" + renderer.last_hash) << std::endl;
     }
