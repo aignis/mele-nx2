@@ -24,6 +24,7 @@ struct SampledTex {
     VkDevice device;
     VkImageResource resource{};
     VkDeviceSize allocation_bytes = 0;
+    bool can_read_back = false;
 
     explicit SampledTex(VkDevice device) : device(device) {}
     SampledTex(const SampledTex&) = delete;
@@ -374,17 +375,26 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         VkBufferResource dummy_buffer = track_buffer(make_uploaded_buffer(device, physical, zeros.data(), zeros.size(),
                                                                           VK_BUFFER_USAGE_STORAGE_BUFFER_BIT));
         // 1x1 white RGBA8 dummy texture.
-        std::map<GuestTextureCache::Key, VkImageView> tex_cache;
+        // Sample one recognisable selector job, independent of flip numbering.
+#if defined(LIFT_SHEPARD_SAMPLE)
+        const bool sample_requested = true;
+#else
+        const bool sample_requested = !dump_prefix.empty() && std::getenv("ME1_SHEPARD_SAMPLE");
+#endif
+        static bool shepard_sample_taken = false;
+        uint64_t scene_source = 0, scene_copy = 0;
+        std::map<GuestTextureCache::Key, SampledTex*> tex_cache;
         const auto make_texture = [&](uint32_t w, uint32_t h, VkFormat format, VkComponentMapping comps,
-                                      uint32_t layers, uint64_t source_bytes, bool& retain) {
+                                      uint32_t layers, uint64_t source_bytes, bool& retain, bool can_read_back = false) {
             auto image = std::make_unique<SampledTex>(device);
             VkImageResource& t = image->resource;
+            image->can_read_back = can_read_back;
             const bool cube = layers == 6;
             VkImageCreateInfo info{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
             info.imageType = VK_IMAGE_TYPE_2D; info.format = format; info.extent = {w, h, 1};
             info.mipLevels = 1; info.arrayLayers = layers; if (cube) info.flags = VK_IMAGE_CREATE_CUBE_COMPATIBLE_BIT; info.samples = VK_SAMPLE_COUNT_1_BIT;
             info.tiling = VK_IMAGE_TILING_OPTIMAL;
-            info.usage = VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
+            info.usage = VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | (can_read_back ? VK_IMAGE_USAGE_TRANSFER_SRC_BIT : 0);
             info.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
             vk_check(vkCreateImage(device, &info, nullptr, &t.image), "vkCreateImage(tex)");
             VkMemoryRequirements req{};
@@ -474,7 +484,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         const VkImage dummy_image = dummy->resource.image;
         const VkImageView dummy_tex = keep_transient(std::move(dummy));
         queue_texture(dummy_image, 1, 1, 1, 1, std::vector<uint8_t>(4, 255));
-        const auto sample_guest = [&](const gcn_image_desc& im, const GuestTextureSource& src, VkFormat format, bool* first = nullptr) {
+        const auto sample_guest = [&](const gcn_image_desc& im, const GuestTextureSource& src, VkFormat format, bool* first = nullptr, SampledTex** selected_texture = nullptr) {
             VkComponentMapping comps{};
             try { comps = gcn_component_mapping(im); } catch (...) {}
             const GuestTextureCache::Key key{im.base_address, im.width, im.height, im.pitch, im.type,
@@ -484,7 +494,8 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             const auto local = tex_cache.find(key);
             if (local != tex_cache.end()) {
                 ++stats.tex_reused;
-                return local->second;
+                if (selected_texture) *selected_texture = local->second;
+                return local->second->resource.view;
             }
             if (first) *first = true;
             const bool trace = replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE");
@@ -493,8 +504,10 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 if (old != guest_textures->entries.end()) {
                     if (src.matches(old->second.source)) {
                         old->second.last_job = cache->job;
-                        const VkImageView view = old->second.texture->resource.view;
-                        tex_cache.emplace(key, view);
+                        auto* tex = old->second.texture.get();
+                        const VkImageView view = tex->resource.view;
+                        tex_cache.emplace(key, tex);
+                        if (selected_texture) *selected_texture = tex;
                         ++stats.tex_reused;
                         ++stats.texture_cache_hits;
                         if (trace) REPLAY_LOG << "CHAIN_GUEST_TEXTURE reuse base=0x" << std::hex << src.base << std::dec << "\n";
@@ -520,7 +533,9 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     bytes.insert(bytes.end(), face.begin(), face.end());
                 }
             }
-            auto image = make_texture(im.width, im.height, format, comps, src.layers, snapshot.capacity(), retain);
+            auto image = make_texture(im.width, im.height, format, comps, src.layers, snapshot.capacity(), retain,
+                                      scene_copy && src.base == scene_copy);
+            SampledTex* tex = image.get();
             const VkImage handle = image->resource.image;
             const VkImageView view = image->resource.view;
             if (retain) {
@@ -529,7 +544,8 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 guest_textures->resident += it->second.bytes();
             } else keep_transient(std::move(image));
             queue_texture(handle, im.width, im.height, im.pitch, src.layers, bytes);
-            tex_cache.emplace(key, view);
+            tex_cache.emplace(key, tex);
+            if (selected_texture) *selected_texture = tex;
             if (trace) REPLAY_LOG << "CHAIN_GUEST_TEXTURE upload base=0x" << std::hex << src.base << std::dec
                                   << " bytes=" << bytes.size() << " retained=" << retain << "\n";
             return view;
@@ -557,6 +573,83 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         std::map<CopyViewKey, uint64_t> view_versions;
         size_t dispatch_cursor = 0;
         uint32_t copied_dispatches = 0;
+
+        constexpr uint32_t sample_x = 1250, sample_y = 496, sample_w = 128, sample_h = 24;
+        constexpr size_t sample_bytes = sample_w * sample_h * 4;
+        constexpr size_t no_draw = std::numeric_limits<size_t>::max();
+        struct RegionSample { VkBufferResource data{}; VkFormat format = VK_FORMAT_UNDEFINED; };
+        RegionSample samples[3];
+        size_t compose_draw = no_draw, last_scene_writer = no_draw, sampled_writer = no_draw;
+        uint32_t sample_seq = 0, sample_binding = 0;
+        uint64_t compose_base = 0, actual_present_base = 0;
+        bool sample_copy_shader = false, sample_copy_applied = false, sample_pose_drawn = false;
+        const char* sample_binding_source = "unbound";
+        if (sample_requested && !shepard_sample_taken && present_base && cs_info) {
+            for (size_t i = 0; i < draws.size(); ++i) {
+                const auto& draw = draws[i];
+                const auto& t = targets[i];
+                if (!draw.snap || !draw.ps || t.color[0] < 0) continue;
+                const auto& target = registry.entries()[t.color[0]];
+                if (target.base != present_base && (!cache || !cache->flip_bases.count(target.base))) continue;
+                for (size_t k = 0; k < draw.ps->images.size() && k < draw.ps->image_bindings.size(); ++k) {
+                    const auto& image = draw.ps->images[k];
+                    if (draw.ps->image_bindings[k].spirv_binding != 2 || !image.valid || !image.base_address || image.width != 1920 || image.height != 1080 ||
+                        image.type != 9 || gcn_image_vk_format(image) != VK_FORMAT_B10G11R11_UFLOAT_PACK32) continue;
+                    uint32_t matches = 0, last_seq = 0;
+                    uint64_t source_base = 0;
+                    for (const auto& cs : *cs_info) {
+                        if (cs.seq >= draw.snap->seq || cs.buffers.size() != 3) continue;
+                        const auto& from = cs.buffers[1];
+                        const auto& to = cs.buffers[2];
+                        if (cs.buffers[0].written || from.written || !to.written ||
+                            !from.base || from.base == to.base || to.base != image.base_address ||
+                            from.size != 1920u * 1088u * 4u || to.size != from.size) continue;
+                        const int src_id = registry.find_color(from.base, static_cast<uint32_t>(i));
+                        if (src_id < 0) continue;
+                        const auto& source = images[src_id];
+                        if (source.width != 1920 || source.height != 1088 ||
+                            source.format != VK_FORMAT_B10G11R11_UFLOAT_PACK32) continue;
+                        if (source_base != from.base) {
+                            source_base = from.base;
+                            matches = 0;
+                        }
+                        ++matches;
+                        last_seq = cs.seq;
+                    }
+                    if (matches != 2) continue;
+                    compose_draw = i;
+                    scene_source = source_base;
+                    scene_copy = image.base_address;
+                    sample_seq = last_seq;
+                    sample_binding = draw.ps->image_bindings[k].spirv_binding;
+                    compose_base = target.base;
+                    break;
+                }
+                if (compose_draw != no_draw) break;
+            }
+        }
+        const auto record_region = [&](ChainImage& image, RegionSample& sample) {
+            if (sample.data.buffer || image.width < sample_x + sample_w || image.height < sample_y + sample_h)
+                return;
+            if (image.format != VK_FORMAT_B10G11R11_UFLOAT_PACK32 &&
+                image.format != VK_FORMAT_R8G8B8A8_UNORM && image.format != VK_FORMAT_R8G8B8A8_SRGB &&
+                image.format != VK_FORMAT_B8G8R8A8_UNORM && image.format != VK_FORMAT_B8G8R8A8_SRGB) return;
+            try {
+                sample.data = track_buffer(make_buffer(device, physical, sample_bytes,
+                    VK_BUFFER_USAGE_TRANSFER_DST_BIT, host));
+            } catch (const std::exception&) {
+                return;
+            }
+            sample.format = image.format;
+            const VkImageLayout before = image.layout;
+            to_layout(image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, true);
+            VkBufferImageCopy region{};
+            region.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+            region.imageOffset = {sample_x, sample_y, 0};
+            region.imageExtent = {sample_w, sample_h, 1};
+            vkCmdCopyImageToBuffer(cmd, image.image, image.layout, sample.data.buffer, 1, &region);
+            if (before != VK_IMAGE_LAYOUT_UNDEFINED) to_layout(image, before, true);
+        };
         const auto apply_dispatches_before = [&](uint32_t seq, size_t draw_index) {
             if (!cs_info) return;
             while (dispatch_cursor < cs_info->size() && (*cs_info)[dispatch_cursor].seq < seq) {
@@ -567,6 +660,13 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 }
                 for (const auto& im : d.images) if (im.storage) for (auto& kv : copied_surfaces)
                     if (im.base == kv.first) kv.second.written = false;
+                const bool sampling_this_copy = compose_draw != no_draw && d.seq == sample_seq;
+                if (sampling_this_copy) {
+                    sample_copy_shader = d.copy_shader;
+                    sampled_writer = last_scene_writer;
+                    const int src_id = registry.find_color(scene_source, static_cast<uint32_t>(draw_index));
+                    if (src_id >= 0 && images[src_id].written) record_region(images[src_id], samples[0]);
+                }
                 if (!d.copy_shader || d.buffers.size() != 3 || d.buffers[0].written || d.buffers[1].written || !d.buffers[2].written) continue;
                 const auto& source = d.buffers[1]; const auto& dest = d.buffers[2];
                 if ((source.base <= dest.base ? dest.base - source.base < source.size : source.base - dest.base < dest.size) || source.size != dest.size || source.size == 0 || source.size % 4 || d.copy_words != source.size/4 || d.copy_bound < d.copy_words || d.copy_invocations < d.copy_words) continue;
@@ -637,6 +737,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 vkCmdCopyImage(cmd, src.image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, dst.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
                 dst.written = true;
                 ++copy_versions[dest.base];
+                if (sampling_this_copy) sample_copy_applied = true;
 #if !defined(__SWITCH__)
                 if (std::getenv("ME1_VERIFY_CHAIN_COPY")) {
                     const size_t bytes = size_t(dst.width)*dst.height*4;
@@ -750,6 +851,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     if (im.valid && im.base_address) sampled_bases.insert(im.base_address);
                     const uint32_t binding = ps.image_bindings[k].spirv_binding;
                     VkDescriptorImageInfo ii{VK_NULL_HANDLE, dummy_tex, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
+                    const bool sample_consumer = i == compose_draw && binding == sample_binding && im.base_address == scene_copy;
                     auto copied = copied_surfaces.find(im.base_address);
                     if (copied != copied_surfaces.end() && copied->second.written && im.valid && im.type == 9 && im.width <= copied->second.width && im.height <= copied->second.height && gcn_image_vk_format(im) == copied->second.format) {
                         ChainImage* selected = &copied->second;
@@ -758,7 +860,8 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                             auto view = copied_views.find(view_key);
                             if (view == copied_views.end()) {
                                 ChainImage ci{}; ci.width=im.width; ci.height=im.height; ci.format=selected->format; ci.aspect=VK_IMAGE_ASPECT_COLOR_BIT;
-                                VkImageResource made = make_image(device,physical,ci.width,ci.height,ci.format,VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT);
+                                VkImageResource made = make_image(device,physical,ci.width,ci.height,ci.format,VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT |
+                                    (compose_draw != no_draw && im.base_address == scene_copy ? VK_IMAGE_USAGE_TRANSFER_SRC_BIT : 0));
                                 if (replay_diagnostics()) { VkMemoryRequirements req{}; vkGetImageMemoryRequirements(device,made.image,&req); copy_memory_allocated += req.size; }
                                 ci.image=made.image; ci.memory=made.memory; ci.view=made.view;
                                 view=copied_views.emplace(view_key,ci).first;
@@ -776,6 +879,10 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                             selected=&cropped;
                         }
                         ChainImage& src = *selected;
+                        if (sample_consumer) {
+                            sample_binding_source = "copy";
+                            record_region(src, samples[1]);
+                        }
                         to_layout(src, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, true);
                         VkImageViewCreateInfo vi{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO}; vi.image=src.image; vi.viewType=VK_IMAGE_VIEW_TYPE_2D; vi.format=src.format;
                         vi.components=gcn_component_mapping(im); vi.subresourceRange={VK_IMAGE_ASPECT_COLOR_BIT,0,1,0,1};
@@ -790,6 +897,10 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                         if (hit >= 0 && !is_attachment) {
                             // sample the earlier pass's image (identity data, T# swizzle on a dedicated view)
                             ChainImage& src = images[hit];
+                            if (sample_consumer) {
+                                sample_binding_source = "rt";
+                                record_region(src, samples[1]);
+                            }
                             VkImageViewCreateInfo vi{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
                             vi.image = src.image; vi.viewType = VK_IMAGE_VIEW_TYPE_2D; vi.format = src.format;
                             try { vi.components = gcn_component_mapping(im); } catch (...) {}
@@ -806,9 +917,23 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                         } else if (hit < 0) {
                             const VkFormat fmt = gcn_image_vk_format(im);
                             const uint64_t need = gcn_linear_image_size(im);
+                            SampledTex* guest_texture = nullptr;
                             const VkImageView view = (fmt != VK_FORMAT_UNDEFINED && need && need <= 256ull * 1024 * 1024)
-                                ? sample_guest(im, {*d.capture, im.base_address, need, need, 1}, fmt) : VK_NULL_HANDLE;
+                                ? sample_guest(im, {*d.capture, im.base_address, need, need, 1}, fmt, nullptr,
+                                               sample_consumer ? &guest_texture : nullptr) : VK_NULL_HANDLE;
                             if (view) {
+                                if (sample_consumer && guest_texture) {
+                                    sample_binding_source = "guest";
+                                    if (guest_texture->can_read_back) {
+                                        ChainImage sampled{};
+                                        sampled.image = guest_texture->resource.image;
+                                        sampled.format = fmt;
+                                        sampled.width = im.width;
+                                        sampled.height = im.height;
+                                        sampled.layout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+                                        record_region(sampled, samples[1]);
+                                    }
+                                }
                                 if (cs_written.count(im.base_address)) ++cause_compute;
                                 ii.imageView = view;
                                 ++stats.guest_sampled;
@@ -874,6 +999,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                             << " " << im.width << "x" << im.height << " type=" << im.type << " dfmt=" << int(im.data_format);
                         stats.failures.push_back(why.str());
                     }
+                    if (sample_consumer && ii.imageView == dummy_tex) sample_binding_source = "dummy";
                     image_infos[binding] = ii;
                 }
                 for (size_t k = 0; k < ps.samplers.size() && k < ps.sampler_bindings.size(); ++k) {
@@ -1115,6 +1241,12 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 VkMemoryBarrier mb{VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr,
                                    VK_ACCESS_MEMORY_WRITE_BIT, VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT};
                 vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, 0, 1, &mb, 0, nullptr, 0, nullptr);
+                if (compose_draw != no_draw) {
+                    for (const auto& color : r.color)
+                        if (color.valid && color.base == scene_source && color.write_mask)
+                            last_scene_writer = i;
+                    if (i == compose_draw) sample_pose_drawn = true;
+                }
                 ++stats.drawn;
             } catch (const ChainTextureTransferFailure&) {
                 throw;
@@ -1159,6 +1291,10 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             } else if (present_base && cache) {
                 cache->flip_bases.insert(present_base);
             }
+        }
+        if (compose_draw != no_draw && present_id >= 0) {
+            actual_present_base = registry.entries()[present_id].base;
+            record_region(images[present_id], samples[2]);
         }
         // Display size: a 1920x1088 render target (8-row aligned) is shown as 1920x1080, not squeezed into it.
         const auto display_size = [](uint32_t w, uint32_t h, uint32_t* ow, uint32_t* oh) {
@@ -1217,6 +1353,54 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         submit.pCommandBuffers = texture_cmd ? both : both + 1;
         vk_check(vkQueueSubmit(ctx.queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit(chain)");
         vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(chain)");
+        if (compose_draw != no_draw) {
+            shepard_sample_taken = true;
+            std::ostringstream mark;
+            mark << "SHEPARD_REGION";
+#if defined(__SWITCH__) && defined(LIFT_GFX)
+            mark << " flip=" << g_timing_flip;
+#endif
+            mark << " seq=" << sample_seq << " writer=";
+            if (sampled_writer == no_draw) mark << "unknown";
+            else mark << sampled_writer;
+            mark << " draw=" << compose_draw << " draw_seq=" << draws[compose_draw].snap->seq
+                 << " copy_shader=" << sample_copy_shader << " applied=" << sample_copy_applied
+                 << " binding=" << sample_binding << " bound=" << sample_binding_source
+                 << " drawn=" << sample_pose_drawn << std::hex
+                 << " source_base=0x" << scene_source << " target_view=0x" << scene_copy
+                 << " compose=0x" << compose_base << " present=0x" << actual_present_base << std::dec
+                 << " rect=" << sample_x << "," << sample_y << "," << sample_w << "," << sample_h;
+            const char* names[] = {"source", "view", "presented"};
+            for (size_t stage = 0; stage < 3; ++stage) {
+                const auto& sample = samples[stage];
+                mark << " " << names[stage] << "=";
+                void* pixels = nullptr;
+                if (!sample.data.buffer || vkMapMemory(device, sample.data.memory, 0, sample_bytes, 0, &pixels) != VK_SUCCESS) {
+                    mark << "unavailable";
+                    continue;
+                }
+                const auto* ws = static_cast<const uint32_t*>(pixels);
+                uint32_t mask = 0;
+                for (size_t k = 0; k < 32; ++k) {
+                    const uint32_t v = ws[(sample_h / 2) * sample_w + k * 4];
+                    const bool lit = sample.format == VK_FORMAT_B10G11R11_UFLOAT_PACK32 ? v != 0 : (v & 0xffffff) != 0;
+                    if (lit) mask |= uint32_t(1) << k;
+                }
+                Sha256 digest;
+                digest.update(pixels, sample_bytes);
+                mark << static_cast<int>(sample.format) << ":0x" << std::hex << mask << std::dec << ":" << digest.hexdigest();
+#if !defined(__SWITCH__)
+                std::ofstream raw(dump_prefix + "shepard-" + names[stage] + ".raw", std::ios::binary);
+                if (raw) raw.write(static_cast<const char*>(pixels), sample_bytes);
+#endif
+                vkUnmapMemory(device, sample.data.memory);
+            }
+#if defined(__SWITCH__) && defined(LIFT_GFX)
+            lift_perf_shepard_sample(mark.str().c_str());
+#else
+            REPLAY_SUMMARY << mark.str() << "\n";
+#endif
+        }
 
 #if !defined(__SWITCH__)
         for (const auto& v : copy_verify) {
