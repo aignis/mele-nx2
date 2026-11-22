@@ -19,6 +19,9 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+#ifdef LIFT_SHEPARD_TRACE
+#include <time.h>
+#endif
 #include <unistd.h>
 #include "lift_guest_arena.h"
 #include "lift_hle_io.h"
@@ -244,13 +247,28 @@ idle:
     mark("LIFT_READY (press + to exit)");
     mark("LIFT_IDLE_LOOP_BEGIN");
     int reported = 0;
+#ifdef LIFT_SHEPARD_TRACE
+    uint64_t last_hid = 0;
+#endif
     for (;;) {
         padUpdate(&pad);
         if (padGetButtonsDown(&pad) & HidNpadButton_Plus) break;
         {
             HidAnalogStickState l = padGetStickPos(&pad, 0), r = padGetStickPos(&pad, 1);
             g_hid_lx = l.x; g_hid_ly = l.y; g_hid_rx = r.x; g_hid_ry = r.y;
-            g_hid_buttons = padGetButtons(&pad);
+            uint64_t hid = padGetButtons(&pad);
+#ifdef LIFT_SHEPARD_TRACE
+            if (hid != last_hid) {
+                struct timespec ts;
+                clock_gettime(CLOCK_MONOTONIC, &ts); /* same clock as OrbisPadData's timestamp */
+                g_hid_buttons = hid;
+                printf("SHEPARD_HID us=%llu from=0x%llx to=0x%llx\n",
+                       (unsigned long long)ts.tv_sec * 1000000ull + (unsigned long long)ts.tv_nsec / 1000u,
+                       (unsigned long long)last_hid, (unsigned long long)hid);
+                last_hid = hid;
+            } else
+#endif
+            g_hid_buttons = hid;
         }
         if (g_entry_done && !reported) {
             reported = 1;
