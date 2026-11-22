@@ -4937,6 +4937,48 @@ void gfx_thread(void* arg) {
     }
 }
 
+// The sink is synchronous, so a single persistent worker with the big stack replaces the thread created per job:
+// a dropped movie flip now costs its compute only, not a 32 MiB stack + threadCreate/threadStart/threadClose.
+struct GfxWorker {
+    Thread thread{};
+    void* stack = nullptr;
+    Semaphore jobs{}, done{};
+    GfxCall* call = nullptr;
+    bool ready = false, failed = false;
+};
+GfxWorker g_gfx_worker;
+
+void gfx_worker_main(void*) {
+    for (;;) {
+        semaphoreWait(&g_gfx_worker.jobs);
+        GfxCall* c = g_gfx_worker.call;
+        gfx_thread(c);
+        semaphoreSignal(&g_gfx_worker.done);
+    }
+}
+
+// Runs one call on the shared worker. False when the worker could not be created (the caller falls back).
+bool gfx_run_call(GfxCall& call) {
+    GfxWorker& w = g_gfx_worker;
+    if (!w.ready) {
+        if (w.failed) return false;
+        w.stack = aligned_alloc(0x1000, kGfxStack);
+        if (!w.stack) { w.failed = true; return false; }
+        semaphoreInit(&w.jobs, 0);
+        semaphoreInit(&w.done, 0);
+        if (R_FAILED(threadCreate(&w.thread, gfx_worker_main, &w, w.stack, kGfxStack, 0x2C, -2)) ||
+            R_FAILED(threadStart(&w.thread))) {
+            w.failed = true;
+            return false;
+        }
+        w.ready = true;
+    }
+    w.call = &call;
+    semaphoreSignal(&w.jobs);
+    semaphoreWait(&w.done);
+    return true;
+}
+
 void gfx_sink(const LiftRenderJob* job, void*) {
     GfxState& g = *g_gfx;
     if (g.stop || replay_plus_pressed()) { g.stop = true; return; }
@@ -4945,14 +4987,8 @@ void gfx_sink(const LiftRenderJob* job, void*) {
         if ((++g.skipped & 0x3ff) == 1) printf("GFX_SKIP flips_dropped=%u presented=%u failed=%u\n", g.skipped, g.presented, g.failed);
         // A dropped movie flip still has to run its compute (Bink INTER reference), on the big stack like a normal job.
         if (now >= g.retry_after_ns) {
-            static void* cs_stack = aligned_alloc(0x1000, kGfxStack);
             GfxCall cs_call{job, {}, {}, true, false};
-            Thread ct{};
-            if (cs_stack && R_SUCCEEDED(threadCreate(&ct, gfx_thread, &cs_call, cs_stack, kGfxStack, 0x2C, -2))) {
-                threadStart(&ct);
-                threadWaitForExit(&ct);
-                threadClose(&ct);
-            }
+            gfx_run_call(cs_call);
         }
         return;
     }
@@ -4965,19 +5001,24 @@ void gfx_sink(const LiftRenderJob* job, void*) {
         if (g.attempts <= 3) printf("GFX_SETTLE flip=%llu yields=%d\n", (unsigned long long)job->flip_id, LIFT_GFX_SETTLE);
     }
     GfxCall call{job, {}, {}};
-    void* stack = aligned_alloc(0x1000, kGfxStack);
-    Thread t{};
-    if (!stack || R_FAILED(threadCreate(&t, gfx_thread, &call, stack, kGfxStack, 0x2C, -2))) {
+    bool ran = gfx_run_call(call);
+    if (!ran) {   // worker creation failed: one-shot thread, as before
+        void* stack = aligned_alloc(0x1000, kGfxStack);
+        Thread t{};
+        if (stack && R_SUCCEEDED(threadCreate(&t, gfx_thread, &call, stack, kGfxStack, 0x2C, -2))) {
+            threadStart(&t);
+            threadWaitForExit(&t);
+            threadClose(&t);
+            ran = true;
+        }
+        free(stack);
+    }
+    if (!ran) {
         printf("GFX_JOB flip=%llu thread create failed\n", (unsigned long long)job->flip_id);
         ++g.failed;
         g.last_done_ns = gfx_now_ns();
-        free(stack);
         return;
     }
-    threadStart(&t);
-    threadWaitForExit(&t);
-    threadClose(&t);
-    free(stack);
     g.last_done_ns = gfx_now_ns();
     if (call.error.empty()) {
         g.fail_streak = 0;
