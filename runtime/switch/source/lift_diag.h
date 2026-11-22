@@ -30,6 +30,13 @@ typedef struct {
     LiftPm4Memory memory;
 } LiftPm4Fault;
 
+enum LiftMovieReason {
+    LIFT_MOVIE_GPU, LIFT_MOVIE_NO_COMPUTE, LIFT_MOVIE_CAPABILITY, LIFT_MOVIE_DISABLED,
+    LIFT_MOVIE_DRAW, LIFT_MOVIE_PS_HASH, LIFT_MOVIE_PS_RESOURCES, LIFT_MOVIE_BINDINGS,
+    LIFT_MOVIE_IMAGE, LIFT_MOVIE_CS_MISSING, LIFT_MOVIE_FLATBUF, LIFT_MOVIE_SHARP,
+    LIFT_MOVIE_OUTPUT, LIFT_MOVIE_INIT, LIFT_MOVIE_REASON_COUNT
+};
+
 enum LiftWorkerMark {
     LIFT_WORKER_BEGIN, LIFT_ACQUIRE_BEGIN, LIFT_ACQUIRE_END, LIFT_WORKER_END
 };
@@ -49,6 +56,7 @@ void lift_incident_pm4_rearm(void);
 void lift_perf_pm4_sample(LiftPm4Fault *allocation);
 void lift_perf_worker_mark(uint64_t flip, enum LiftWorkerMark mark, int32_t result);
 void lift_perf_movie_route(uint64_t flip, int gpu);
+void lift_perf_movie_reason(uint64_t flip, enum LiftMovieReason reason, uint64_t detail, int32_t result);
 void lift_perf_dump(void);
 #ifdef __cplusplus
 }

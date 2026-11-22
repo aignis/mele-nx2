@@ -2874,6 +2874,7 @@ struct VkContext {
     // GPU de-tiling (shadPS4 tiling.comp): needs scalar block layout + 8/16-bit storage; pipelines cached per variant.
     bool gpu_detile_ok = false, sbuf8 = false, sbuf16 = false;
     bool movie_convert_ok = false;
+    uint64_t movie_capability_detail = 0;
     bool dynamic_rendering = false;   // Vulkan 1.3 dynamicRendering enabled (render-target chain executor)
     VkDescriptorSetLayout detile_dsl = VK_NULL_HANDLE;
     VkPipelineLayout detile_layout = VK_NULL_HANDLE;
@@ -2995,6 +2996,7 @@ void create_vk_context(VkContext& c) {
         vkGetPhysicalDeviceFormatProperties(physical,VK_FORMAT_R8G8_UNORM,&movie_c_props);
         constexpr VkFormatFeatureFlags movie_need = VK_FORMAT_FEATURE_STORAGE_IMAGE_BIT | VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT | VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
         c.movie_convert_ok = enabled_features.shaderStorageImageExtendedFormats && (movie_y_props.optimalTilingFeatures & movie_need)==movie_need && (movie_c_props.optimalTilingFeatures & movie_need)==movie_need;
+        c.movie_capability_detail = (enabled_features.shaderStorageImageExtendedFormats ? 1ull : 0ull) | (uint64_t(movie_y_props.optimalTilingFeatures) << 1) | (uint64_t(movie_c_props.optimalTilingFeatures) << 33);
         enabled_features.shaderImageGatherExtended = supported2.features.shaderImageGatherExtended;
         // InterpolationFunction capability (interpolateAtCentroid/Sample/Offset).
         enabled_features.sampleRateShading = supported2.features.sampleRateShading;
@@ -3299,52 +3301,57 @@ enum class FrameOutput { Readback, Direct, VerifyDirect };
 
 // Conservative preflight: only the known movie PS and effective compute outputs use this path.
 bool movie_convert_compatible(const std::vector<DrawPipeline>& draws, const std::vector<ComputeShader>& compute,
-                              const Pm4Snapshots<DispatchSnapshot>& dispatches, const Capture& capture) {
-    if (std::getenv("ME1_DISABLE_GPU_PLANES") || draws.size()!=1 || !draws[0].ps || dispatches.empty()) return false;
+                              const Pm4Snapshots<DispatchSnapshot>& dispatches, const Capture& capture,
+                              LiftMovieReason& reason, uint64_t& detail) {
+    if (std::getenv("ME1_DISABLE_GPU_PLANES")) { reason=LIFT_MOVIE_DISABLED; return false; }
+    if (draws.size()!=1 || !draws[0].ps || dispatches.empty()) { reason=LIFT_MOVIE_DRAW; detail=draws.size() | (uint64_t(dispatches.size()) << 32); return false; }
     const auto& ps=*draws[0].ps;
-    if (sha256_hex(std::string(reinterpret_cast<const char*>(ps.spirv.data()),ps.spirv.size()*4)) != "13e74b3efb223d2ec8327cdfef9b3a96fa246dbbd63f7fd1c5b95596f9e8d882") return false;
-    if (ps.images.size()!=2 || ps.image_bindings.size()!=2 || ps.samplers.size()!=2 || ps.sampler_bindings.size()!=2 || ps.buffer_bindings.size()!=1 || ps.buffers.size()!=1 || !ps.buffers[0].valid || !ps.buffers[0].base_address || ps.buffers[0].size_bytes < 80) return false;
-    if (ps.buffer_bindings[0].spirv_binding!=0 || ps.image_bindings[0].spirv_binding!=1 || ps.image_bindings[1].spirv_binding!=2 || ps.sampler_bindings[0].spirv_binding!=3 || ps.sampler_bindings[1].spirv_binding!=4) return false;
+    if (sha256_hex(std::string(reinterpret_cast<const char*>(ps.spirv.data()),ps.spirv.size()*4)) != "13e74b3efb223d2ec8327cdfef9b3a96fa246dbbd63f7fd1c5b95596f9e8d882") { reason=LIFT_MOVIE_PS_HASH; return false; }
+    if (ps.images.size()!=2 || ps.image_bindings.size()!=2 || ps.samplers.size()!=2 || ps.sampler_bindings.size()!=2 || ps.buffer_bindings.size()!=1 || ps.buffers.size()!=1 || !ps.buffers[0].valid || !ps.buffers[0].base_address || ps.buffers[0].size_bytes < 80) { reason=LIFT_MOVIE_PS_RESOURCES; detail=ps.images.size() | (uint64_t(ps.samplers.size()) << 16) | (uint64_t(ps.buffers.size()) << 32); return false; }
+    if (ps.buffer_bindings[0].spirv_binding!=0 || ps.image_bindings[0].spirv_binding!=1 || ps.image_bindings[1].spirv_binding!=2 || ps.sampler_bindings[0].spirv_binding!=3 || ps.sampler_bindings[1].spirv_binding!=4) { reason=LIFT_MOVIE_BINDINGS; return false; }
     for (size_t i=0;i<2;++i) { const auto& d=ps.images[i];
-        if (i>=ps.image_fetched.size() || !ps.image_fetched[i] || !d.valid || !d.base_address || d.type!=9 || d.data_format!=(i?3:1) || d.num_format!=0 || d.pitch!=d.width || !d.width || !d.height) return false;
+        if (i>=ps.image_fetched.size() || !ps.image_fetched[i] || !d.valid || !d.base_address || d.type!=9 || d.data_format!=(i?3:1) || d.num_format!=0 || d.pitch!=d.width || !d.width || !d.height) { reason=LIFT_MOVIE_IMAGE; detail=i | (uint64_t(d.type)<<8) | (uint64_t(d.data_format)<<16) | (uint64_t(d.num_format)<<24) | (uint64_t(d.pitch!=d.width)<<32) | (uint64_t(d.valid!=0)<<33) | (uint64_t(d.base_address!=0)<<34) | (uint64_t(i<ps.image_fetched.size() && ps.image_fetched[i])<<35) | (uint64_t(d.width!=0)<<36) | (uint64_t(d.height!=0)<<37); return false; }
     }
     bool found[2]{};
     for (const auto& snapshot : dispatches) {
         const DispatchSnapshot& ds = *snapshot;
         const ComputeShader* cs=nullptr; for (const auto& c:compute) if (c.code_addr==ds.code_addr) { cs=&c; break; }
-        if (!cs) return false;
+        if (!cs) { reason=LIFT_MOVIE_CS_MISSING; detail=ds.code_addr; return false; }
         std::vector<uint32_t> fb(std::max<size_t>(cs->info.flatbuf_size_dw,16),0);
-        if (!gcn_shader_build_flatbuf(cs->handle,ds.user_data,capture_read_guest,const_cast<Capture*>(&capture),fb.data(),fb.size())) return false;
+        if (!gcn_shader_build_flatbuf(cs->handle,ds.user_data,capture_read_guest,const_cast<Capture*>(&capture),fb.data(),fb.size())) { reason=LIFT_MOVIE_FLATBUF; detail=ds.code_addr; return false; }
         for (size_t i=0;i<cs->images.size();++i) {
             if (!cs->images[i].is_storage) continue;
             uint32_t sharp[8]{}; gcn_image_desc d{};
-            if (!gcn_shader_fetch_image_sharp(cs->handle,static_cast<uint32_t>(i),fb.data(),sharp)) return false;
+            if (!gcn_shader_fetch_image_sharp(cs->handle,static_cast<uint32_t>(i),fb.data(),sharp)) { reason=LIFT_MOVIE_SHARP; detail=i; return false; }
             gcn_decode_image(sharp,&d);
             for (size_t j=0;j<2;++j) if (d.base_address==ps.images[j].base_address) found[j]=d.valid && cs->images[i].is_integer && d.width==ps.images[j].width && d.height==ps.images[j].height && d.data_format==ps.images[j].data_format;
         }
     }
-    return found[0] && found[1];
+    if (!found[0] || !found[1]) { reason=LIFT_MOVIE_OUTPUT; detail=(found[0]?1u:0u)|(found[1]?2u:0u); return false; }
+    return true;
 }
 struct MovieConverter {
     VkDevice device=VK_NULL_HANDLE; VkDescriptorSetLayout dsl=VK_NULL_HANDLE; VkPipelineLayout layout=VK_NULL_HANDLE;
     VkDescriptorPool pool=VK_NULL_HANDLE; VkPipeline pipelines[2]{}; VkDescriptorSet sets[2]{};
+    uint64_t init_stage=0; int32_t init_result=0;
+    void check_init(VkResult result, uint64_t stage, const char* operation) { init_stage=stage; init_result=result; vk_check(result,operation); }
     ~MovieConverter() { if (!device) return; if(pool) vkDestroyDescriptorPool(device,pool,nullptr); for(auto p:pipelines) if(p) vkDestroyPipeline(device,p,nullptr); if(layout) vkDestroyPipelineLayout(device,layout,nullptr); if(dsl) vkDestroyDescriptorSetLayout(device,dsl,nullptr); }
     void init(VkDevice dev) {
         device=dev;
         VkDescriptorSetLayoutBinding bindings[2]={{0,VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,1,VK_SHADER_STAGE_COMPUTE_BIT,nullptr},{1,VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,1,VK_SHADER_STAGE_COMPUTE_BIT,nullptr}};
         VkDescriptorSetLayoutCreateInfo di{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO}; di.bindingCount=2; di.pBindings=bindings;
-        vk_check(vkCreateDescriptorSetLayout(device,&di,nullptr,&dsl),"movie convert dsl");
+        check_init(vkCreateDescriptorSetLayout(device,&di,nullptr,&dsl),1,"movie convert dsl");
         VkPipelineLayoutCreateInfo li{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO}; li.setLayoutCount=1; li.pSetLayouts=&dsl;
-        vk_check(vkCreatePipelineLayout(device,&li,nullptr,&layout),"movie convert layout");
+        check_init(vkCreatePipelineLayout(device,&li,nullptr,&layout),2,"movie convert layout");
         const uint32_t* words[2]={kMovieConvertY,kMovieConvertC}; const size_t lengths[2]={sizeof(kMovieConvertY),sizeof(kMovieConvertC)};
         for (int i=0;i<2;++i) { VkShaderModuleCreateInfo mi{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO}; mi.codeSize=lengths[i]; mi.pCode=words[i]; VkShaderModule m=VK_NULL_HANDLE;
-            vk_check(vkCreateShaderModule(device,&mi,nullptr,&m),"movie convert module");
+            check_init(vkCreateShaderModule(device,&mi,nullptr,&m),3+i*2,"movie convert module");
             VkComputePipelineCreateInfo pi{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO}; pi.layout=layout; pi.stage={VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,nullptr,0,VK_SHADER_STAGE_COMPUTE_BIT,m,"main",nullptr};
-            VkResult result=vkCreateComputePipelines(device,VK_NULL_HANDLE,1,&pi,nullptr,&pipelines[i]); vkDestroyShaderModule(device,m,nullptr); vk_check(result,"movie convert pipeline"); }
+            VkResult result=vkCreateComputePipelines(device,VK_NULL_HANDLE,1,&pi,nullptr,&pipelines[i]); vkDestroyShaderModule(device,m,nullptr); check_init(result,4+i*2,"movie convert pipeline"); }
         VkDescriptorPoolSize sz{VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,4}; VkDescriptorPoolCreateInfo pi{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO}; pi.maxSets=2; pi.poolSizeCount=1; pi.pPoolSizes=&sz;
-        vk_check(vkCreateDescriptorPool(device,&pi,nullptr,&pool),"movie convert pool");
+        check_init(vkCreateDescriptorPool(device,&pi,nullptr,&pool),7,"movie convert pool");
         VkDescriptorSetLayout layouts[2]={dsl,dsl}; VkDescriptorSetAllocateInfo ai{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO}; ai.descriptorPool=pool; ai.descriptorSetCount=2; ai.pSetLayouts=layouts;
-        vk_check(vkAllocateDescriptorSets(device,&ai,sets),"movie convert sets");
+        check_init(vkAllocateDescriptorSets(device,&ai,sets),8,"movie convert sets");
     }
     void record(VkCommandBuffer cmd,const ComputePassResources& res,const TranslatedShader& ps,VkImageResource out[2]) {
         for (size_t i=0;i<2;++i) {
@@ -3418,9 +3425,16 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     constexpr uint32_t height = 1080;
     if (!ctx.ready) create_vk_context(ctx);
     MovieConverter converter;
-    bool gpu_planes = !no_compute && !compute_only && ctx.movie_convert_ok && movie_convert_compatible(draws,compute,dispatches,capture);
+    LiftMovieReason movie_reason=LIFT_MOVIE_GPU; uint64_t movie_detail=0; int32_t movie_result=0;
+    bool gpu_planes = false;
+    if (no_compute || compute_only) movie_reason=LIFT_MOVIE_NO_COMPUTE;
+    else if (!ctx.movie_convert_ok) { movie_reason=LIFT_MOVIE_CAPABILITY; movie_detail=ctx.movie_capability_detail; }
+    else gpu_planes=movie_convert_compatible(draws,compute,dispatches,capture,movie_reason,movie_detail);
     if (gpu_planes) {
         try {
+#if !defined(__SWITCH__)
+            if (std::getenv("ME1_TEST_MOVIE_INIT_FAIL")) converter.check_init(VK_ERROR_OUT_OF_HOST_MEMORY, 1, "movie convert injected failure");
+#endif
             converter.init(ctx.device);
         } catch (const std::exception& e) {
             static bool warned;
@@ -3429,8 +3443,13 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                 warned = true;
             }
             gpu_planes = false;
+            movie_reason=LIFT_MOVIE_INIT; movie_detail=converter.init_stage; movie_result=converter.init_result;
         }
     }
+#if defined(__SWITCH__) && defined(LIFT_GFX)
+    if (movie_flip && !compute_only) lift_perf_movie_reason(movie_flip, movie_reason, movie_detail, movie_result);
+#endif
+    REPLAY_LOG << "MOVIE_DIAG reason=" << movie_reason << " detail=" << movie_detail << " result=" << movie_result << "\n";
     REPLAY_LOG << "MOVIE_GPU_PLANES enabled=" << gpu_planes << "\n";
     std::vector<uint8_t> texture_data;
     gcn_image_desc texture_desc{};
