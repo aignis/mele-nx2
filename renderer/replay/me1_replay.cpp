@@ -4763,9 +4763,9 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
                     if (cs.buffers[b].type != GCN_BUFFER_GUEST) continue;
                     uint32_t vs4[4]{};
                     gcn_buffer_desc bd{};
-                    if (!gcn_shader_fetch_buffer_sharp(cs.handle, static_cast<uint32_t>(b), fb.data(), cs.code_addr, vs4)) continue;
+                    if (!gcn_shader_fetch_buffer_sharp(cs.handle, static_cast<uint32_t>(b), fb.data(), cs.code_addr, vs4)) { di.resources_complete = false; continue; }
                     gcn_decode_buffer(vs4, &bd);
-                    if (!bd.valid || !bd.base_address || !bd.size_bytes) continue;
+                    if (!bd.valid || !bd.base_address || !bd.size_bytes) { di.resources_complete = false; continue; }
                     if (di.copy_shader && di.buffers.empty() && !cs.buffers[b].is_written && cap.contains(bd.base_address, 4)) {
                         auto first = cap.read(bd.base_address, 4); std::memcpy(&di.copy_bound, first.data(), 4);
                     }
@@ -4774,10 +4774,10 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
                 for (size_t im = 0; im < cs.images.size(); ++im) {
                     uint32_t ts[8]{};
                     gcn_image_desc desc{};
-                    if (!gcn_shader_fetch_image_sharp(cs.handle, static_cast<uint32_t>(im), fb.data(), ts)) continue;
+                    if (!gcn_shader_fetch_image_sharp(cs.handle, static_cast<uint32_t>(im), fb.data(), ts)) { di.resources_complete = false; continue; }
                     gcn_decode_image(ts, &desc);
-                    if (!desc.valid || !desc.base_address) continue;
-                    di.images.push_back({desc.base_address, desc.width, desc.height, desc.data_format, cs.images[im].is_storage});
+                    if (!desc.valid || !desc.base_address) { di.resources_complete = false; continue; }
+                    di.images.push_back({desc.base_address, desc.width, desc.height, desc.data_format, cs.images[im].is_storage, gcn_linear_image_size(desc)});
                 }
                 cs_info.push_back(std::move(di));
             }
