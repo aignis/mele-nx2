@@ -52,9 +52,10 @@ endif
 # GFX=1 (use Makefile.runtime-lift-gfx): render-job variant. Links lift_render_job.o, libgcn_recompiler and the
 # renderer/replay renderer (me1_replay.cpp, __SWITCH__ + LIFT_GFX) and installs the render-job sink; off by default,
 # so every other target of this file is byte-for-byte what it was.
+.DEFAULT_GOAL := all
 GFX ?= 0
 GFX_TARGET ?= runtime-lift-gfx
-GCNLIB_DIR ?= $(CURDIR)/build-gcnlib
+override GCNLIB_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/build-gcnlib)
 export GCNLIB_DIR
 GFX_O :=
 MEMTRACE ?= $(GFX)
@@ -126,6 +127,12 @@ ifneq ($(SPIN_YIELD),0)
 	@$(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-gcc -march=armv8.5-a -c $(SPIN_DIR)/code_135.s -o $(SPIN_DIR)/code_135.o
 	@sed -i 's#/out/$(LIFT_OBJ_DIR)/code_135\.o#/out/$(LIFT_OBJ_DIR)-spin/code_135.o#' $@
 endif
+ifeq ($(GFX),1)
+.PHONY: gcnlib
+gcnlib:
+	@$(MAKE) --no-print-directory -C $(CURDIR) -f Makefile.gcnlib
+$(BUILD): gcnlib
+endif
 $(BUILD): $(CORPUS_RSP)
 	@[ -d $@ ] || mkdir -p $@
 	@$(MAKE) --no-print-directory -C $@ -f $(CURDIR)/Makefile.runtime-lift
@@ -153,8 +160,8 @@ CXX := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-g++
 ifeq ($(GFX),1)
 VPATH += $(ROOT)/renderer/replay
 INCLUDE += -I$(ROOT)/renderer/replay -I$(ROOT)/third_party/shadps4_shader/include
-LIBPATHS += -L$(GCNLIB_DIR)
-LIBS := -lgcn_recompiler -lkaihen -lvulkan -lnx
+LIBS := $(GCNLIB_DIR)/libgcn_recompiler.a -lkaihen -lvulkan -lnx
+$(OUTPUT).elf: $(GCNLIB_DIR)/libgcn_recompiler.a
 LDFLAGS += -Wl,--wrap=nvIoctl
 LD := $(CXX)
 ifeq ($(MEMTRACE),1)
