@@ -1680,3 +1680,9 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - En PC, `flip_001` entrega el mismo hash `36defbd1…` con readback normal y verificación de la presentación directa integrada. El banco de renderer conserva `b44e7e0b…`. QEMU AArch64 pasó las 402 comprobaciones HLE. Logs, regiones y hashes en `out/combined-candidate-check/`.
 - La copia recortada registra 8.847.360 B de pico y cero retenidos en ambos replays. Con DIAG OFF, `flip_1686` conserva el mismo hash de presentación y se omiten las trazas de copia.
 - NRO local `dist/runtime-lift-c42-toc-yield-shepard-candidate-gfx.nro` (133.296.184 B, SHA-256 `bc7c59ad83793e19d3e515da7eabb78109c4d5c7b7198dba34d926456af2b599`). `check_nro.py` PASS, cero coincidencias en el escaneo de instrucciones y copia en `dist` cotejada por SHA-256. Registro en `out/combined-candidate-check/switch-build.log`.
+
+### Volcados de framebuffer por semihosting
+
+- Excluidos del driver Switch `vram_0xb520000.bin` y `me1_fb.raw`. Los dos volcados se conservan en el driver con semihosting. El observador sigue contando y señalizando flips, y VideoOut sigue entregando los jobs al renderer.
+- Banco AArch64/QEMU con el driver generado, logger de plataforma, VideoOut y el sink de jobs. Antes se reprodujo el aviso de apertura de VRAM. Con el cambio hubo cero aperturas de ambos volcados y dos jobs entregados con sus dos eventos de puerto y dos del observador. El aviso de fallo de apertura de la captura completa siguió visible. En la variante con semihosting simulado se verificaron dos escrituras de framebuffer con su secuencia y el volcado único de VRAM. Logs en `out/switch-flip-dumps-check/`.
+- Pasaron los bancos VideoOut (46), submit+flip (32) y cola de render (9). El objeto GNM generado por devkitA64 excluye las dos rutas y el aviso espurio. Revisión en `e1/switch-flip-dumps`, descendiente del candidato, lista para la siguiente compilación ordinaria.

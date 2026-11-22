@@ -432,7 +432,9 @@ static uint32_t fnv1a32(const uint8_t *p, uint64_t n) {
 
 /* P-D42: raw dump of the 1080p framebuffer at 0xb520000 after the first submit flip.
  * RegisterBuffers supplies pitch/height, so the size follows the engine's own attributes;
- * this gives the renderer team the GPU-written pixels without a full frame snapshot. */
+ * this gives the renderer team the GPU-written pixels without a full frame snapshot.
+ * Switch presents through VideoOut's render hook and has no semihost file sink. */
+#if !defined(__SWITCH__)
 #define VO_VRAM_ADDR 0xb520000ull
 static uint64_t vo_fb_bytes = 1920ull * 1080ull * 4ull;
 static int vram_dumped;
@@ -456,6 +458,7 @@ static void vram_dump_once(void) {
     sh(0x02, cb);                                          /* SYS_CLOSE */
     me1_log("[vo] vram dump written bytes=", vo_fb_bytes);
 }
+#endif
 
 static int me1_videoout_observe(const char *n, const uint64_t *a) {
     if (seq(n, "SetBufferAttribute")) {
@@ -497,7 +500,9 @@ static int me1_videoout_observe(const char *n, const uint64_t *a) {
             for (int i = 0; i < 8; i++) me1_log("     attr dw=", t[i]);
             me1_log("     pixelFormat=", t[0]); me1_log("     tiling=", t[1]);
             me1_log("     width=", t[3]); me1_log("     height=", t[4]); me1_log("     pitch=", t[5]);
+#if !defined(__SWITCH__)
             if (t[4] && t[5]) vo_fb_bytes = (uint64_t)t[5] * t[4] * 4ull;
+#endif
             if (captured < CAPTURE_MAX) cap_write("out/gnm/videoout_attr.bin", t, 32);
         }
     } else if (seq(n, "SubmitFlip")) {
@@ -523,6 +528,7 @@ static int me1_videoout_observe(const char *n, const uint64_t *a) {
             __asm__ volatile("mrs %0, cntfrq_el0" : "=r"(fq));
             me1_log("     t_ms=", fq ? c / (fq / 1000u ? fq / 1000u : 1u) : 0);
         }
+#if !defined(__SWITCH__)
         /* Live host feed: [1-byte sequence][1920*1080*4 RGBA bytes].  Keep
          * this on the existing semihost channel so the bare runtime needs no
          * new filesystem syscall; me1_replay --live polls the same path. */
@@ -544,6 +550,7 @@ static int me1_videoout_observe(const char *n, const uint64_t *a) {
             }
         }
         vram_dump_once();       /* first flipped frame: raw VRAM snapshot */
+#endif
         live_flush();           /* publish this frame's PM4 ring and reset it */
         /* P-D44: wake queues waiting on this handle's flip event (libc_shims.c) */
         me1_equeue_signal_flip((int32_t)a[5], a[2]);
