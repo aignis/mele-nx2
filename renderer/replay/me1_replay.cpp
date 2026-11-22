@@ -1790,13 +1790,12 @@ struct UploadPool {
 UploadPool g_upload_pool;
 constexpr uint64_t kFixtureFingerprint = 0xeaee99d877017cf3ull;   // DRAWS_FP of frame.me1cap
 #if defined(__SWITCH__)
-// The console driver's arena is 64 MiB shared with images and readbacks (decision #103): the upload pool gets one
-// 24 MiB chunk in total (ME1_UPLOAD_CAP_MB overrides); a buffer that does not fit is refused (the chain skips that draw).
+// The console driver's arena is 64 MiB shared with images and readbacks (decision #103): the upload pool gets 48 MiB in total (ME1_UPLOAD_CAP_MB overrides); a buffer that does not fit is refused (the chain skips that draw).
 constexpr VkDeviceSize kUploadChunkSize = 24ull * 1024 * 1024;
 VkDeviceSize upload_pool_cap() {
     static VkDeviceSize cap = [] {
         const char* e = std::getenv("ME1_UPLOAD_CAP_MB");
-        const unsigned long long mb = e ? std::strtoull(e, nullptr, 10) : 24;
+        const unsigned long long mb = e ? std::strtoull(e, nullptr, 10) : 48;
         return static_cast<VkDeviceSize>(mb) * 1024 * 1024;
     }();
     return cap;
@@ -1838,7 +1837,10 @@ VkBufferResource make_uploaded_buffer(VkDevice device, VkPhysicalDevice physical
     if (!chunk) {
         VkDeviceSize total = 0;
         for (const UploadChunk& c0 : g_upload_pool.chunks) total += c0.size;
-        const VkDeviceSize need = std::max<VkDeviceSize>(kUploadChunkSize, (req.size + align - 1) / align * align);
+        const VkDeviceSize min_need = (req.size + align - 1) / align * align;
+        // Chunks are 24 MiB but shrink to what is left under the cap, so the cap is usable without fragmentation.
+        const VkDeviceSize need = std::max<VkDeviceSize>(min_need,
+            std::min<VkDeviceSize>(kUploadChunkSize, upload_pool_cap() > total ? upload_pool_cap() - total : 0));
         if (total + need > upload_pool_cap()) {
             vkDestroyBuffer(device, out.buffer, nullptr);
             throw std::runtime_error("upload pool exhausted (" + std::to_string(req.size) + " bytes requested, cap " +
@@ -1846,7 +1848,7 @@ VkBufferResource make_uploaded_buffer(VkDevice device, VkPhysicalDevice physical
         }
         UploadChunk c;
         c.type = type;
-        c.size = std::max<VkDeviceSize>(kUploadChunkSize, (req.size + align - 1) / align * align);
+        c.size = need;
         VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
         alloc.allocationSize = c.size;
         alloc.memoryTypeIndex = type;
