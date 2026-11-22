@@ -2145,3 +2145,26 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - Enlace CPU ya preparado: corpus aislado de466 objetos, sustitucion code_012;
   archivo GCN aislado con100 miembros, orden/bytes conservados y nombres unicos.
   Verificador revisado preparado; enlace final y contratos todavia pendientes.
+
+### 22-nov: enlace CPU nuevo y regresion funcional de code_012
+- Integrado verificador de E2, reutiliza check_nro y patch_replay_libgcc.
+  GNU ar renombra100 miembros GCN en copia, mismo orden/bytes; resuelve1 nombre
+  ambiguo. Adapta INPUT de libounce/OunceVK y ELF ET_REL con sufijo.a.
+- Corregida igualdad RSP/mapa: cada entrada debe tener exactamente1 LOAD;
+  faltante+duplicado no puede compensarse. Herramientas/backend ld fijados por
+  hash antes/despues. Nuevos/alterados objetos y miembros requieren hash exacto.
+- ME1-CPU-M1.nro nuevo:535 entradas,575 miembros,466 objetos corpus (465 chunks),
+  code_012 sustituido por objeto MMX/SSE preparado. Guard-v2 y postlink PASS:
+  cabecera128B revisada del plan nuevo, tres segmentos contra ELF con5 parches
+  libgcc declarados, atributos CPU/OUN0/NACP. No se usa f22.json como procedencia.
+- Regresion nueva usa funcion integra0xb9c30 del objeto realmente enlazado;
+  x86 original y AArch64 Linux/hosrun NRO coinciden en32 casos sinteticos,
+  25 con cuerpo vectorial y dos sitios VPMULHUW. Callback/trampolin reales;
+  pila guest, FS/base y retorno entero/flotante pasan. Control antiguo alcanza
+  unsupported0xb9deb esperado; es un negativo, no equivalencia positiva antigua.
+- No acredita otras45 funciones, rama memcpy corta, todo el corpus, TLS/join,
+  atomicidad/concurrencia, MMX/x87 ni ejecucion del juego en hardware. Objetos no
+  sustituidos se conservan; no se atribuye regeneracion completa del corpus.
+- Evidencia out/cpu-link-integrated. Se conserva el limite pre/post: no detecta
+  una sustitucion transitoria restaurada durante el linker. Candidato sin FTP,
+  F22 y experimento E3 intactos; manifiesto y auditoria de esta entrega siguen.

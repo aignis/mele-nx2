@@ -179,6 +179,29 @@ CFLAGS += $(INCLUDE) $(MEMTRACE_FLAGS) -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_ST
 ifeq ($(GFX),1)
 CFLAGS += -DLIFT_GFX=1
 endif
+# Optional guarded link; all evidence must be supplied before linking.
+ifeq ($(LINK_VERIFY),1)
+ifneq ($(GFX),1)
+$(error LINK_VERIFY currently requires GFX=1 and the declared libgcc patch)
+endif
+ifeq ($(strip $(LINK_PLAN_MAP)),)
+$(error LINK_PLAN_MAP is required)
+endif
+ifeq ($(strip $(LINK_POLICY)),)
+$(error LINK_POLICY is required)
+endif
+ifeq ($(strip $(LINK_MANIFEST)),)
+$(error LINK_MANIFEST is required)
+endif
+ifeq ($(strip $(LINK_REPORT)),)
+$(error LINK_REPORT is required)
+endif
+ifeq ($(strip $(LINK_NRO_HEADER_SHA256)),)
+$(error LINK_NRO_HEADER_SHA256 is required)
+endif
+LINK_REAL_LD := $(LD)
+LD := python3 $(ROOT)/scripts/link_guard.py --plan-map $(LINK_PLAN_MAP) --map $(TARGET).map --rsp $(CORPUS_RSP) --policy $(LINK_POLICY) --manifest $(LINK_MANIFEST) --elf $(OUTPUT).elf -- $(LINK_REAL_LD)
+endif
 include $(DEVKITPRO)/libounce/switch2_rules
 DEPENDS := $(OFILES:.o=.d)
 all: $(OUTPUT).nro
@@ -188,6 +211,9 @@ ifeq ($(GFX),1)
 $(OUTPUT).nro: $(ROOT)/scripts/patch_replay_libgcc.py
 	@python3 $(ROOT)/scripts/patch_replay_libgcc.py $(OUTPUT).elf $(CURDIR)/$(TARGET)-nx2.elf
 	@elf2nro $(CURDIR)/$(TARGET)-nx2.elf $@ $(NROFLAGS)
+ifeq ($(LINK_VERIFY),1)
+	@python3 $(ROOT)/scripts/postlink.py --elf $(OUTPUT).elf --nro $@ --map $(TARGET).map --rsp $(CORPUS_RSP) --link-manifest $(LINK_MANIFEST) --header-sha256 $(LINK_NRO_HEADER_SHA256) --patch libgcc --out $(LINK_REPORT)
+endif
 	@echo built ... $(notdir $@)
 # shadPS4 format tables / tiling (renderer/replay/shadps4, copied, GPL-2.0-or-later); same units as scripts/build-me1-replay.ps1.
 SHAD_DIR := $(ROOT)/renderer/replay/shadps4
