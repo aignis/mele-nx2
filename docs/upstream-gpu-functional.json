@@ -672,6 +672,9 @@
       "No full Rasterizer/BufferCache instantiated; no draws or image output",
       "Single reported run each; no longevity, pressure, GC or asynchronous readback coverage",
       "Driver warns NVK is not a conformant Vulkan implementation"
-    ]
+    ],
+    "firmware": "unknown: not captured",
+    "ouncevk_version": "unknown: no version/build recorded",
+    "destruction_observed": "VALIDATION follows resource block: buffers/pipelines/fences destructed without observed failure; no full closure marker"
   }
 }
