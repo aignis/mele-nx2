@@ -4565,12 +4565,16 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         const DrawSnapshot& draw = replay_state.draws[i];
         uint64_t ps_addr = 0;
         uint32_t ps_ud[16]{};
+        bool ps_less = false;
         if (opt.max_draws > 2 && !routed_simple &&
             gcn_stage_from_regs(draw.regs.data(), draw.regs.size(), GCN_HW_PS, &ps_addr, ps_ud) &&
             ps_addr == 0) {
-            std::cout << "DRAW_SKIP draw=" << i
-                      << " PS=0; depth/stencil effects not emulated\n";
-            continue;
+            if (!use_chain) {
+                std::cout << "DRAW_SKIP draw=" << i
+                          << " PS=0; depth/stencil effects not emulated\n";
+                continue;
+            }
+            ps_less = true;   // the render chain runs depth/stencil-only draws (depth prepass, shadow maps)
         }
         std::cout << "translated draw[" << i << "] opcode=0x" << std::hex << draw.opcode
                   << " vertices=" << std::dec << draw.vertex_count << "\n";
@@ -4578,6 +4582,11 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
             cap, draw, GCN_HW_VS, GCN_SW_VERTEX, "VS[" + std::to_string(i) + "]",
             "out/gnm/frame20-shaders/me1_replay_vs_" + std::to_string(i) + ".spv",
             opt.cache, opt.emit_files));
+        if (ps_less) {
+            pipelines.push_back({&cap, &translated_vs.back(), nullptr, draw.vertex_count, draw.opcode,
+                                 draw.index_address, draw.index_type, &draw});
+            continue;
+        }
         translated_ps.push_back(translate_stage(
             cap, draw, GCN_HW_PS, GCN_SW_FRAGMENT, "PS[" + std::to_string(i) + "]",
             "out/gnm/frame20-shaders/me1_replay_ps_" + std::to_string(i) + ".spv",
@@ -4622,8 +4631,48 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     if (use_chain) {
         VkContext own_ctx;
         ChainStats chain_stats;
+        // Which guest images each dispatch touches (diagnostics for textures produced by compute).
+        std::vector<DispatchImageInfo> cs_info;
+        {
+            std::map<uint64_t, size_t> by_addr;
+            for (size_t k = 0; k < compute_shaders.size(); ++k) by_addr[compute_shaders[k].code_addr] = k;
+            for (const DispatchSnapshot& dsn : replay_state.dispatches) {
+                const auto f = by_addr.find(dsn.code_addr);
+                if (f == by_addr.end()) continue;
+                const ComputeShader& cs = compute_shaders[f->second];
+                std::vector<uint32_t> fb(std::max<size_t>(cs.info.flatbuf_size_dw, 16), 0);
+                if (!gcn_shader_build_flatbuf(cs.handle, dsn.user_data, capture_read_guest, const_cast<Capture*>(&cap),
+                                              fb.data(), fb.size())) continue;
+                DispatchImageInfo di;
+                di.seq = dsn.seq;
+                for (size_t b = 0; b < cs.buffers.size(); ++b) {
+                    if (cs.buffers[b].type != GCN_BUFFER_GUEST) continue;
+                    uint32_t vs4[4]{};
+                    gcn_buffer_desc bd{};
+                    if (!gcn_shader_fetch_buffer_sharp(cs.handle, static_cast<uint32_t>(b), fb.data(), cs.code_addr, vs4)) continue;
+                    gcn_decode_buffer(vs4, &bd);
+                    if (!bd.valid || !bd.base_address || !bd.size_bytes) continue;
+                    di.buffers.push_back({bd.base_address, bd.size_bytes, cs.buffers[b].is_written});
+                }
+                for (size_t im = 0; im < cs.images.size(); ++im) {
+                    uint32_t ts[8]{};
+                    gcn_image_desc desc{};
+                    if (!gcn_shader_fetch_image_sharp(cs.handle, static_cast<uint32_t>(im), fb.data(), ts)) continue;
+                    gcn_decode_image(ts, &desc);
+                    if (!desc.valid || !desc.base_address) continue;
+                    di.images.push_back({desc.base_address, desc.width, desc.height, desc.data_format, cs.images[im].is_storage});
+                }
+                cs_info.push_back(std::move(di));
+            }
+        }
+        {
+            size_t nb = 0, nbw = 0, ni = 0, niw = 0;
+            for (const auto& di : cs_info) { nb += di.buffers.size(); ni += di.images.size(); for (const auto& b : di.buffers) nbw += b.written; for (const auto& im : di.images) niw += im.storage; }
+            std::cout << "CHAIN_CS_INFO dispatches_resolved=" << cs_info.size() << "/" << replay_state.dispatches.size() << " shaders=" << compute_shaders.size()
+                      << " buffers=" << nb << " written=" << nbw << " images=" << ni << " storage=" << niw << std::endl;
+        }
         frame_hash = render_rt_chain(opt.vk ? *opt.vk : own_ctx, pipelines, replay_state.dispatches, cap,
-                                     opt.rt_dump_prefix, &chain_stats, opt.present_base);
+                                     opt.rt_dump_prefix, &chain_stats, opt.present_base, &cs_info);
         std::cout << "  frame_hash=" << frame_hash << "\n";
         for (ComputeShader& cs : compute_shaders)
             if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);

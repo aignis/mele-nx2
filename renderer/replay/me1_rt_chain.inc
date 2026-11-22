@@ -20,6 +20,16 @@ struct ChainImage {
     bool written = false;
 };
 
+// Images a compute dispatch touches (guest base address, storage = written), used to tell which draw textures are
+// produced by compute work the chain does not execute yet.
+struct DispatchImageInfo {
+    uint32_t seq = 0;
+    struct Img { uint64_t base = 0; uint32_t width = 0, height = 0, format = 0; bool storage = false; };
+    std::vector<Img> images;
+    struct Buf { uint64_t base = 0, size = 0; bool written = false; };
+    std::vector<Buf> buffers;
+};
+
 struct ChainStats {
     uint32_t draws = 0, drawn = 0, skipped = 0, rt_sampled = 0, guest_sampled = 0, dummy_sampled = 0;
     uint32_t dispatches_seen = 0;
@@ -74,8 +84,19 @@ VkPrimitiveTopology chain_topology(uint32_t prim) {
 // named <dump_prefix>rtN_<base>.ppm when dump_prefix is not empty.
 std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& draws,
                             const std::vector<DispatchSnapshot>& dispatches, const Capture& capture,
-                            const std::string& dump_prefix, ChainStats* stats_out, uint64_t present_base) {
+                            const std::string& dump_prefix, ChainStats* stats_out, uint64_t present_base,
+                            const std::vector<DispatchImageInfo>* cs_info = nullptr) {
     ChainStats stats;
+    std::map<uint64_t, uint32_t> cs_written;   // guest base -> seq of the first dispatch writing it as a storage image
+    if (cs_info) for (const DispatchImageInfo& di : *cs_info) for (const auto& im : di.images)
+        if (im.storage) cs_written.emplace(im.base, di.seq);
+    std::set<uint64_t> sampled_bases;   // every T# base a drawn PS reads
+    struct WrittenBuf { uint64_t base, size; uint32_t seq; };
+    std::vector<WrittenBuf> cs_buf_written;   // guest buffers a dispatch writes (skinning, particles...)
+    if (cs_info) for (const DispatchImageInfo& di : *cs_info) for (const auto& b : di.buffers)
+        if (b.written && b.size) cs_buf_written.push_back({b.base, b.size, di.seq});
+    uint32_t draws_after_cs_buffer = 0;
+    uint32_t cause_compute = 0, cause_outside = 0, cause_format = 0, cause_other = 0;
     stats.draws = static_cast<uint32_t>(draws.size());
     stats.dispatches_seen = static_cast<uint32_t>(dispatches.size());
     if (!ctx.ready) create_vk_context(ctx);
@@ -100,7 +121,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             if (!draws[i].snap) continue;
             shadps4_rt_decode(draws[i].snap->regs.data(), &rt[i]);
             for (const RtColor& c : rt[i].color) {
-                if (!c.valid) continue;
+                if (!c.valid || !draws[i].ps) continue;   // a PS-less draw (depth prepass / shadow) writes depth only
                 targets[i].color[c.slot] = static_cast<int>(registry.touch_color(c, static_cast<uint32_t>(i)));
                 targets[i].max_slot = std::max(targets[i].max_slot, c.slot + 1);
             }
@@ -249,15 +270,38 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             const RtDraw& r = rt[i];
             if (std::getenv("ME1_CHAIN_TRACE")) { std::fprintf(stderr, "chain draw %zu\n", i); std::fflush(stderr); }
             const DrawTargets& t = targets[i];
-            if (!d.snap || !d.vs || !d.ps) { ++stats.skipped; continue; }
+            if (!d.snap || !d.vs) { ++stats.skipped; continue; }
+            static const TranslatedShader empty_ps{};
+            const TranslatedShader& ps_sh = d.ps ? *d.ps : empty_ps;
             if (t.max_slot == 0 && t.depth < 0) { ++stats.skipped; stats.failures.push_back("draw " + std::to_string(i) + ": no render target"); continue; }
+            if (!cs_buf_written.empty() && d.snap) {
+                const auto overlaps = [&](uint64_t base, uint64_t size, uint32_t* seq_out) {
+                    for (const WrittenBuf& w : cs_buf_written)
+                        if ((std::getenv("ME1_CS_ANYORDER") || w.seq < d.snap->seq) && base < w.base + w.size && w.base < base + std::max<uint64_t>(size, 1)) { *seq_out = w.seq; return true; }
+                    return false;
+                };
+                uint32_t wseq = 0;
+                bool dep = false;
+                uint64_t dep_base = 0;
+                for (const auto& in : d.vs->vertex_inputs)
+                    if (!dep && in.fetched && overlaps(in.buffer.base_address, in.buffer.size_bytes, &wseq)) { dep = true; dep_base = in.buffer.base_address; }
+                for (const TranslatedShader* sh : {d.vs, d.ps})
+                    if (sh) for (const auto& b : sh->buffers)
+                        if (!dep && b.valid && overlaps(b.base_address, b.size_bytes, &wseq)) { dep = true; dep_base = b.base_address; }
+                if (dep) {
+                    ++draws_after_cs_buffer;
+                    if (draws_after_cs_buffer <= 12)
+                        std::cout << "CHAIN_CS_DEP draw " << i << " reads guest buffer 0x" << std::hex << dep_base << std::dec
+                                  << " written by dispatch seq " << wseq << " (not executed; the draw sees stale data)\n";
+                }
+            }
             try {
                 // shaders and layout (same preparation as render_vulkan_frame)
                 check_push_slots(*d.vs, push_size, "VS");
-                check_push_slots(*d.ps, push_size, "PS");
+                if (d.ps) check_push_slots(*d.ps, push_size, "PS");
                 std::vector<uint32_t> vs_spv = fit_push_block(d.vs->spirv, push_size);
-                std::vector<uint32_t> ps_spv = fit_push_block(d.ps->spirv, push_size);
-                const auto relocated = conflicting_vertex_bindings(shader_binding_types(vs_spv), shader_binding_types(ps_spv));
+                std::vector<uint32_t> ps_spv = d.ps ? fit_push_block(d.ps->spirv, push_size) : std::vector<uint32_t>{};
+                const auto relocated = conflicting_vertex_bindings(shader_binding_types(vs_spv), d.ps ? shader_binding_types(ps_spv) : std::map<uint32_t, VkDescriptorType>{});
                 for (size_t pos = 5; pos < vs_spv.size();) {
                     const uint32_t instruction = vs_spv[pos], count = instruction >> 16;
                     if (!count || pos + count > vs_spv.size()) break;
@@ -270,7 +314,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 std::map<uint32_t, VkShaderStageFlags> stage_of;
                 std::map<uint32_t, VkDescriptorType> type_of;
                 for (const auto& [b, ty] : shader_binding_types(vs_spv)) { type_of[b] = ty; stage_of[b] |= VK_SHADER_STAGE_VERTEX_BIT; }
-                for (const auto& [b, ty] : shader_binding_types(ps_spv)) { type_of[b] = ty; stage_of[b] |= VK_SHADER_STAGE_FRAGMENT_BIT; }
+                if (d.ps) for (const auto& [b, ty] : shader_binding_types(ps_spv)) { type_of[b] = ty; stage_of[b] |= VK_SHADER_STAGE_FRAGMENT_BIT; }
                 std::vector<VkDescriptorSetLayoutBinding> bindings;
                 for (const auto& [b, ty] : type_of) bindings.push_back({b, ty, 1, stage_of[b], nullptr});
                 VkDescriptorSetLayoutCreateInfo dli{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
@@ -294,7 +338,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     // the larger size per slot (and pads the smaller buffer), see me1_replay.cpp.
                     std::vector<StageBuffer> stage_buffers;
                     read_stage_buffers(*d.vs, true, *d.capture, stage_buffers);
-                    read_stage_buffers(*d.ps, false, *d.capture, stage_buffers);
+                    if (d.ps) read_stage_buffers(*d.ps, false, *d.capture, stage_buffers);
                     const DrawPushPatch patch = make_draw_push(r, stage_buffers, push_size, i);
                     apply_draw_push(push, patch);
                     for (const StageBuffer& sb : stage_buffers) {
@@ -310,9 +354,10 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 // images and samplers of the PS
                 std::map<uint32_t, VkDescriptorImageInfo> image_infos, sampler_infos;
                 std::set<int> sampled_rts;
-                const TranslatedShader& ps = *d.ps;
+                const TranslatedShader& ps = ps_sh;
                 for (size_t k = 0; k < ps.images.size() && k < ps.image_bindings.size(); ++k) {
                     const gcn_image_desc& im = ps.images[k];
+                    if (im.valid && im.base_address) sampled_bases.insert(im.base_address);
                     const uint32_t binding = ps.image_bindings[k].spirv_binding;
                     VkDescriptorImageInfo ii{VK_NULL_HANDLE, dummy_tex.view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
                     if (im.valid && im.base_address && k < ps.image_fetched.size() && ps.image_fetched[k] &&
@@ -339,6 +384,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                             const uint64_t need = gcn_linear_image_size(im);
                             if (fmt != VK_FORMAT_UNDEFINED && need && need <= 256ull * 1024 * 1024 &&
                                 try_read_guest(*d.capture, im.base_address, need, bytes)) {
+                                if (cs_written.count(im.base_address)) ++cause_compute;
                                 if (std::getenv("ME1_CHAIN_TRACE")) { std::fprintf(stderr, "[tex base=%llx %ux%u fmt=%d tile=%d bytes=%zu] ", (unsigned long long)im.base_address, im.width, im.height, (int)fmt, (int)im.tiling_index, bytes.size()); std::fflush(stderr); }
                                 detile_image(&ctx, im, bytes);
                                 VkComponentMapping comps{};
@@ -349,7 +395,17 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                                 ++stats.guest_sampled;
                             } else {
                                 ++stats.dummy_sampled;
+                                const auto cw = cs_written.find(im.base_address);
+                                const char* cause = cw != cs_written.end() ? "compute-written (dispatch not executed)"
+                                                  : fmt == VK_FORMAT_UNDEFINED ? "format unsupported"
+                                                  : !capture.contains(im.base_address, std::max<uint64_t>(need, 1)) ? "outside capture (texture pool)"
+                                                  : "unreadable";
+                                if (cw != cs_written.end()) ++cause_compute;
+                                else if (fmt == VK_FORMAT_UNDEFINED) ++cause_format;
+                                else if (!capture.contains(im.base_address, std::max<uint64_t>(need, 1))) ++cause_outside;
+                                else ++cause_other;
                                 std::ostringstream why;
+                                why << "[cause=" << cause << "] ";
                                 why << "draw " << i << " image " << k << " guest texture unusable: base=0x" << std::hex << im.base_address
                                     << std::dec << " " << im.width << "x" << im.height << " dfmt=" << int(im.data_format)
                                     << " nfmt=" << int(im.num_format) << " tile=" << int(im.tiling_index)
@@ -464,8 +520,10 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 VkShaderModuleCreateInfo smi{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
                 smi.codeSize = vs_spv.size() * 4; smi.pCode = vs_spv.data();
                 vk_check(vkCreateShaderModule(device, &smi, nullptr, &vsm), "vkCreateShaderModule(VS chain)");
-                smi.codeSize = ps_spv.size() * 4; smi.pCode = ps_spv.data();
-                vk_check(vkCreateShaderModule(device, &smi, nullptr, &psm), "vkCreateShaderModule(PS chain)");
+                if (d.ps) {
+                    smi.codeSize = ps_spv.size() * 4; smi.pCode = ps_spv.data();
+                    vk_check(vkCreateShaderModule(device, &smi, nullptr, &psm), "vkCreateShaderModule(PS chain)");
+                }
                 cleanup.push_back([&, vsm, psm] { vkDestroyShaderModule(device, vsm, nullptr); vkDestroyShaderModule(device, psm, nullptr); });
                 VkPipelineShaderStageCreateInfo stages[2]{};
                 stages[0] = {VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0, VK_SHADER_STAGE_VERTEX_BIT, vsm, "main", nullptr};
@@ -516,7 +574,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 rci.colorAttachmentCount = t.max_slot; rci.pColorAttachmentFormats = cformats.data();
                 rci.depthAttachmentFormat = has_depth ? images[t.depth].format : VK_FORMAT_UNDEFINED;
                 VkGraphicsPipelineCreateInfo gp{VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO};
-                gp.pNext = &rci; gp.stageCount = 2; gp.pStages = stages; gp.pVertexInputState = &vin;
+                gp.pNext = &rci; gp.stageCount = d.ps ? 2 : 1; gp.pStages = stages; gp.pVertexInputState = &vin;
                 gp.pInputAssemblyState = &ia; gp.pViewportState = &vp; gp.pRasterizationState = &rs;
                 gp.pMultisampleState = &ms; gp.pDepthStencilState = &ds; gp.pColorBlendState = &cb;
                 gp.pDynamicState = &dsi; gp.layout = pl;
@@ -783,6 +841,18 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                   << " tex_from_rt=" << stats.rt_sampled << " tex_from_guest=" << stats.guest_sampled
                   << " tex_dummy=" << stats.dummy_sampled << " dispatches_not_executed=" << stats.dispatches_seen << "\n";
         for (const std::string& f : stats.failures) std::cout << "CHAIN_FAIL " << f << "\n";
+        {
+            uint32_t read_by_draws = 0, rt_bases = 0;
+            for (const auto& [base, seq] : cs_written) {
+                (void)seq;
+                if (sampled_bases.count(base)) ++read_by_draws;
+                if (registry.find_color(base, 0xffffffffu) >= 0) ++rt_bases;
+            }
+            std::cout << "CHAIN_CS draws_reading_compute_written_buffers=" << draws_after_cs_buffer << " dispatches=" << stats.dispatches_seen << " distinct_storage_images=" << cs_written.size()
+                      << " read_by_draw_textures=" << read_by_draws << " also_render_targets=" << rt_bases << "\n";
+        }
+        std::cout << "CHAIN_CAUSES dummy_textures compute_written=" << cause_compute << " outside_capture=" << cause_outside
+                  << " format_unsupported=" << cause_format << " other=" << cause_other << "\n";
         finish();
         if (stats_out) *stats_out = stats;
         return hash;
