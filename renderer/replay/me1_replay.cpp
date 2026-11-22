@@ -1216,6 +1216,7 @@ struct DrawPipeline {
     uint64_t index_address = 0;
     uint32_t index_type = 0;
     const DrawSnapshot* snap = nullptr;   // register state of the draw (render targets, viewport, blend, depth)
+    const TranslatedShader* movie_fetch = nullptr;
 };
 
 struct ReplayImageData {
@@ -3562,12 +3563,31 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             {{-0.90f,  0.90f, 0.0f, 1.0f}, {0.0f, 0.0f, 1.0f, 1.0f}},
             {{ 0.90f,  0.90f, 0.0f, 1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}},
         };
-        const Vertex plane_vertices[4] = {
+        Vertex plane_vertices[4] = {
             {{-0.90f, -0.90f, 0.0f, 1.0f}, {0.0f, 0.0f, 0.0f, 1.0f}},
             {{ 0.90f, -0.90f, 0.0f, 1.0f}, {1.0f, 0.0f, 0.0f, 1.0f}},
             {{-0.90f,  0.90f, 0.0f, 1.0f}, {0.0f, 1.0f, 0.0f, 1.0f}},
             {{ 0.90f,  0.90f, 0.0f, 1.0f}, {1.0f, 1.0f, 0.0f, 1.0f}},
         };
+        if (multi_plane_ps && draws.size() == 1 && draws[0].movie_fetch) {
+            bool got_pos = false, got_uv = false;
+            for (const auto& input : draws[0].movie_fetch->vertex_inputs) {
+                const auto& a = input.attribute; const auto& b = input.buffer;
+                const bool pos = a.location == 0 && b.data_format == 14;
+                const bool uv = a.location == 1 && b.data_format == 11;
+                if (!input.fetched || a.step_rate != 0 || b.num_format != 7 || (!pos && !uv) || !b.stride)
+                    continue;
+                for (uint32_t v = 0; v < 4; ++v) {
+                    auto data = draws[0].capture->read(b.base_address + a.inst_offset + uint64_t(v) * b.stride, pos ? 16 : 8);
+                    std::memcpy(pos ? plane_vertices[v].position : plane_vertices[v].attribute, data.data(), data.size());
+                }
+                if (pos) got_pos = true; else got_uv = true;
+            }
+            if (!got_pos || !got_uv) throw std::runtime_error("movie vertex fetch unavailable");
+            for (const auto& v : plane_vertices)
+                std::cout << "MOVIE_VERTEX x=" << v.position[0] << " y=" << v.position[1]
+                          << " u=" << v.attribute[0] << " v=" << v.attribute[1] << "\n";
+        }
         const Vertex* vertices = multi_plane_ps ? plane_vertices : chain_vertices;
         vertex = make_buffer(device, physical, sizeof(chain_vertices), VK_BUFFER_USAGE_VERTEX_BUFFER_BIT,
                              VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
@@ -3855,6 +3875,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         VkPipelineInputAssemblyStateCreateInfo assembly{VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO};
         assembly.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP;
         VkViewport viewport{0, 0, static_cast<float>(width), static_cast<float>(height), 0, 1};
+        if (multi_plane_ps && draws.size() == 1 && draws[0].movie_fetch) { viewport.y = static_cast<float>(height); viewport.height = -static_cast<float>(height); }
         VkRect2D scissor{{0, 0}, {width, height}};
         VkPipelineViewportStateCreateInfo viewport_state{VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO};
         viewport_state.viewportCount = 1;
@@ -4607,7 +4628,8 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         const TranslatedShader* pipeline_vs = (i == 1 || single_draw_multiplane)
             ? &host_vs : &translated_vs.back();
         pipelines.push_back({&cap, use_chain ? &translated_vs.back() : pipeline_vs, &translated_ps.back(),
-                             draw.vertex_count, draw.opcode, draw.index_address, draw.index_type, &draw});
+                             draw.vertex_count, draw.opcode, draw.index_address, draw.index_type, &draw,
+                             single_draw_multiplane && !use_chain ? &translated_vs.back() : nullptr});
     }
     if (pipelines.empty())
         throw std::runtime_error("all selected draws have no PS; depth/stencil effects not emulated");
