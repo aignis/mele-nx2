@@ -1940,3 +1940,15 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - Prioridad: contratos guest/comandos/shaders/recursos/alias/barreras/vida util. FPS y
   aparicion de Shepard dejan de ser criterio de entrega. Cobertura F22 incompleta en
   consola conocida; las claves truncadas no permiten reconstruir especializacion.
+
+
+### 22-nov: guardar avance P1/P2/P3 antes de prioridad CPU
+- Identidad primaria etapa/GCN/perfil sin direccion/runtime bruto; carga compatible de indices
+  V2 y escritura nueva V3. PC pasa reubicacion + runtime incompatible + restauracion.
+- Prototipo normal fallback, admision RAM de variantes, snapshot acotado/reproducible y
+  negativos con transcript de lecturas guest. PC pasa fallback, replay de snapshot,
+  hit positivo, negativo repetido, cambio de lectura y recargas de paquete/contrato.
+- Evidencia out/shared-contract-check/package-controls.txt. Es avance, no entrega validada:
+  siguen pendientes diagnostico runtime/RAM conectado al volcado Switch, M1 texturas,
+  totales CPU/pared por WorkScope y controles ampliados. Investigador no lo ha validado.
+- Se atiende primero politica CPU por instruccion urgente. F3.2 ya guardado en af66f15.

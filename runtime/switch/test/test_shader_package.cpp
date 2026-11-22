@@ -98,7 +98,7 @@ int main(int argc,char** argv) {
         d.read_guest=ShaderRequestProbe::read;d.read_ctx=&memory;
         if(!gcn_runtime_info_from_regs(regs.data(),regs.size(),hw,sw,&profile,&runtime)||!gcn_stage_from_regs(regs.data(),regs.size(),hw,&d.code_addr,d.user_data))throw std::runtime_error("request register decode failed");
         const auto actual_key=ShaderPackage::key(d);
-        if(actual_key!=key)throw std::runtime_error("PC/AArch64 key mismatch "+name+" expected="+key+" actual="+actual_key);
+        if(actual_key!=ShaderPackage::primary_key(key))throw std::runtime_error("PC/AArch64 key mismatch "+name+" expected="+key+" actual="+actual_key);
         g_shader_package.no_compile=true;
         char err[512]{};gcn_shader* shader=nullptr;
         try {

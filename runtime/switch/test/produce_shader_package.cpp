@@ -42,7 +42,7 @@ struct Request {
         gcn_profile_default_metal(&p);p.supports_fragment_shader_barycentric=true;
         gcn_compile_desc d{};d.hw_stage=hw;d.sw_stage=sw;d.flags=flags;d.profile=&p;d.runtime=&runtime;d.read_guest=ShaderRequestProbe::read;d.read_ctx=&memory;
         if(!gcn_runtime_info_from_regs(regs.data(),regs.size(),hw,sw,&p,&runtime)||!gcn_stage_from_regs(regs.data(),regs.size(),hw,&d.code_addr,d.user_data))throw std::runtime_error("register decode");
-        if(ShaderPackage::key(d)!=key)throw std::runtime_error("GCN/runtime/profile identity mismatch");return d;
+        if(ShaderPackage::key(d)!=ShaderPackage::primary_key(key))throw std::runtime_error("GCN/runtime/profile identity mismatch");return d;
     }
     void check(gcn_shader* s,const gcn_compile_desc& d){
         if(!gcn_shader_is_compatible(s,d.user_data,d.runtime,d.read_guest,d.read_ctx))throw std::runtime_error("native variant not compatible");
