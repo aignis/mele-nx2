@@ -28,6 +28,7 @@ struct ChainImageCache {
     struct Entry { ChainImage im; uint64_t last_job = 0; };
     static constexpr uint64_t kIdleJobs = 12;
     std::map<Key, Entry> entries;
+    std::set<uint64_t> flip_bases;   // every VideoOut buffer address seen so far (the game double-buffers them)
     uint64_t job = 0;
     VkDevice device = VK_NULL_HANDLE;
     ChainImageCache() = default;
@@ -841,6 +842,20 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 if (!rgb) continue;
                 if (present_id < 0 || e.last_draw >= best_last) { best_last = e.last_draw; present_id = static_cast<int>(e.id); }
             }
+            // The game renders frame N+1 into the OTHER VideoOut buffer while flip N shows this one, and the sink drops
+            // most flips, so the buffer being flipped is usually rendered by a job that never ran (combo5: 129 chain
+            // jobs, none rendered the flip buffer: 71 stale "persisted", 58 black = the flicker). Prefer an image of
+            // this job rendered into any known flip buffer over a stale or black frame.
+            if (present_id < 0 && present_base && cache) {
+                cache->flip_bases.insert(present_base);
+                for (const RtEntry& e : registry.entries()) {
+                    if (e.kind != 0 || !images[e.id].written || !cache->flip_bases.count(e.base)) continue;
+                    if (present_id < 0 || e.last_draw >= best_last) { best_last = e.last_draw; present_id = static_cast<int>(e.id); }
+                }
+                if (present_id >= 0) std::cout << "CHAIN_PRESENT other flip buffer base=0x" << std::hex << registry.entries()[present_id].base << std::dec << " (flip_base=0x" << std::hex << present_base << std::dec << " not rendered by this job)\n";
+            } else if (present_base && cache) {
+                cache->flip_bases.insert(present_base);
+            }
         }
         // Display size: a 1920x1088 render target (8-row aligned) is shown as 1920x1080, not squeezed into it.
         const auto display_size = [](uint32_t w, uint32_t h, uint32_t* ow, uint32_t* oh) {
@@ -939,9 +954,13 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         // Present the flip buffer's target straight from the chain image (TRANSFER_SRC after the submit above).
         if (stats.drawn == 0) throw std::runtime_error("render chain drew nothing");
         ChainImageCache::Entry* persisted_flip = nullptr;
-        if (present_id < 0 && cache && present_base)
-            for (auto& [k, ce] : cache->entries)
-                if (std::get<0>(k) == present_base && ce.im.written) { persisted_flip = &ce; break; }
+        if (present_id < 0 && cache && present_base) {
+            // Freshest persisted image of any known flip buffer (the one flipped now first, then the other buffer).
+            for (auto& [k, ce] : cache->entries) {
+                if (!ce.im.written || !cache->flip_bases.count(std::get<0>(k))) continue;
+                if (!persisted_flip || ce.last_job > persisted_flip->last_job) persisted_flip = &ce;
+            }
+        }
         if (present_id >= 0) {
             const ChainImage& bi = images[present_id];
             uint32_t pw = 0, ph = 0;
