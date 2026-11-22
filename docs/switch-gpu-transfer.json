@@ -1,0 +1,43 @@
+{
+  "time": "20261122-224551",
+  "revision": "c6e557f91a66efdd5cb8fa2b085f6bebe7ee30ea",
+  "files": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-bda-nro-final-v4\\ME1-BDA-F952.nro",
+      "bytes": 9736248,
+      "sha256": "7509f2c011273112ee73f68f549afaeed4a16daeb321a5db895fc138e65c5c2d",
+      "destination": "/switch/ME1-BDA-F952/ME1-BDA-F952.nro",
+      "destination_sha256": "7509f2c011273112ee73f68f549afaeed4a16daeb321a5db895fc138e65c5c2d",
+      "verified": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952.nro",
+      "bytes": 10195000,
+      "sha256": "a3315e2c93a6825bbbbcfe049cf4a5b0a0abec4b41d5a0068bf0da0b3958b727",
+      "destination": "/switch/ME1-GCN-F952/ME1-GCN-F952.nro",
+      "destination_sha256": "a3315e2c93a6825bbbbcfe049cf4a5b0a0abec4b41d5a0068bf0da0b3958b727",
+      "verified": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952.spv",
+      "bytes": 4104,
+      "sha256": "98141aef8a2030cda62907884f2e634117a40121dfc39549f548b26c75f397d0",
+      "destination": "/ME1-GCN-F952.spv",
+      "destination_sha256": "98141aef8a2030cda62907884f2e634117a40121dfc39549f548b26c75f397d0",
+      "verified": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952-resources.bin",
+      "bytes": 16713040,
+      "sha256": "4ac6b582f179ae76cc314e8296fe2d855cd437bf70b1d612663ab0e83a82e769",
+      "destination": "/ME1-GCN-F952-resources.bin",
+      "destination_sha256": "4ac6b582f179ae76cc314e8296fe2d855cd437bf70b1d612663ab0e83a82e769",
+      "verified": true
+    }
+  ],
+  "switch_executed": false,
+  "complete": true,
+  "ftp_endpoint": "192.168.1.36:5000",
+  "untouched": "F22, CAPS and all paths outside the four named destinations; no filename collisions were present",
+  "verification": "Full RETR bytes compared to local manifest artifacts; returned copies in out/e3-switch-upload/*.readback"
+}
