@@ -66,7 +66,7 @@ extern void lift_log_flush(void);
 #ifdef LIFT_GFX
 extern void lift_gfx_install(const uint8_t *guest, uint64_t guest_size, uint32_t present_frames);
 #ifndef LIFT_GFX_PRESENT_FRAMES
-#define LIFT_GFX_PRESENT_FRAMES 2u   /* present each rendered flip once per swapchain image, not 240x (decision #112) */
+#define LIFT_GFX_PRESENT_FRAMES 120u /* ~2 s at vsync: with 2 the image lasted ~33 ms every ~14 s and the console showed nothing (decision #114); the swapchain is destroyed after the job, so keep it on screen for a while */
 #endif
 #endif
 extern int lift_sampler_start(void);
