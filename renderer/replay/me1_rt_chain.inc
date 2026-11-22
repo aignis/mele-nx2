@@ -284,36 +284,22 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 // buffers: flatbuf / guest V# of both stages
                 std::map<uint32_t, VkDescriptorBufferInfo> buffer_infos;
                 std::vector<uint8_t> push(std::max<uint32_t>(push_size, 64u), 0);
-                gcn_push_data* pd = reinterpret_cast<gcn_push_data*>(push.data());
-                if (push.size() >= sizeof(float) * 4) {
-                    const float xs = r.vp_xscale != 0 ? r.vp_xscale : 1.0f, ys = r.vp_yscale != 0 ? r.vp_yscale : 1.0f;
-                    std::memcpy(push.data(), std::array<float, 4>{r.vp_xoffset, r.vp_yoffset, xs, ys}.data(), 16);
-                }
-                const auto bind_buffers = [&](const TranslatedShader& sh, bool is_vs) {
-                    for (size_t j = 0; j < sh.buffer_bindings.size(); ++j) {
-                        const auto& bb = sh.buffer_bindings[j];
-                        std::vector<uint8_t> bytes;
-                        if (bb.type == GCN_BUFFER_FLATBUF) {
-                            const auto* p = reinterpret_cast<const uint8_t*>(sh.flatbuf.data());
-                            bytes.assign(p, p + sh.flatbuf.size() * sizeof(uint32_t));
-                        } else if (bb.type == GCN_BUFFER_GUEST && j < sh.buffers.size()) {
-                            const auto& g = sh.buffers[j];
-                            if (g.size_bytes && g.size_bytes <= 256u * 1024u * 1024u)
-                                (void)try_read_guest(*d.capture, g.base_address, g.size_bytes, bytes);
-                        }
-                        const uint32_t real = static_cast<uint32_t>(bytes.size());
-                        if (bytes.empty()) bytes.assign(4096, 0);
-                        if (bb.buffer_slot < GCN_MAX_BUFFERS && 56 + 4 * (bb.buffer_slot + 1) <= push.size())
-                            pd->buf_sizes[bb.buffer_slot] = real ? real : 4096;
-                        VkBufferResource br = track_buffer(make_uploaded_buffer(device, physical, bytes.data(), bytes.size(),
+                {
+                    // Both stages number their buffers from slot 0 but share one push block: make_draw_push takes
+                    // the larger size per slot (and pads the smaller buffer), see me1_replay.cpp.
+                    std::vector<StageBuffer> stage_buffers;
+                    read_stage_buffers(*d.vs, true, *d.capture, stage_buffers);
+                    read_stage_buffers(*d.ps, false, *d.capture, stage_buffers);
+                    const DrawPushPatch patch = make_draw_push(r, stage_buffers, push_size, i);
+                    apply_draw_push(push, patch);
+                    for (const StageBuffer& sb : stage_buffers) {
+                        VkBufferResource br = track_buffer(make_uploaded_buffer(device, physical, sb.bytes.data(), sb.bytes.size(),
                                                                                 VK_BUFFER_USAGE_STORAGE_BUFFER_BIT));
-                        uint32_t target = bb.spirv_binding;
-                        if (is_vs) { const auto m = relocated.find(target); if (m != relocated.end()) target = m->second; }
-                        buffer_infos[target] = {br.buffer, 0, bytes.size()};
+                        uint32_t target = sb.spirv_binding;
+                        if (sb.vertex) { const auto m = relocated.find(target); if (m != relocated.end()) target = m->second; }
+                        buffer_infos[target] = {br.buffer, 0, sb.bytes.size()};
                     }
-                };
-                bind_buffers(*d.vs, true);
-                bind_buffers(*d.ps, false);
+                }
 
                 // images and samplers of the PS
                 std::map<uint32_t, VkDescriptorImageInfo> image_infos, sampler_infos;

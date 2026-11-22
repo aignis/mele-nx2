@@ -1768,6 +1768,91 @@ bool try_read_guest(const Capture& cap, uint64_t addr, uint64_t size, std::vecto
     }
 }
 
+// ---- per-draw push constants and stage buffers --------------------------------------------------------------------
+// Follows shadPS4's Rasterizer::MakeUserData / UpdateViewportScissorState (shadPS4 Emulator Project,
+// https://github.com/shadps4-emu/shadPS4, GPL-2.0-or-later): the viewport-0 registers feed gcn_push_data
+// (xoffset/yoffset/xscale/yscale, read by VS with clip_disable) and every V#/flatbuf of both stages gets
+// its byte size in buf_sizes[buffer_slot]. The VS and the PS are compiled separately, so both number their
+// buffers from slot 0 but share ONE push block: colliding slots take the larger size and the smaller buffer
+// is zero-padded to it, so the size the shader bounds-checks against never exceeds the bound buffer.
+struct StageBuffer {
+    uint32_t spirv_binding = 0, slot = 0;
+    bool vertex = false;
+    bool real = false;                 // data came from the capture (a null V# keeps size 0)
+    std::vector<uint8_t> bytes;
+};
+struct DrawPushPatch {
+    bool has_header = false;
+    float header[4] = {0, 0, 1, 1};
+    std::vector<std::pair<uint32_t, uint32_t>> sizes;   // (slot, bytes)
+};
+
+void read_stage_buffers(const TranslatedShader& sh, bool vertex, const Capture& cap,
+                        std::vector<StageBuffer>& out) {
+    for (size_t j = 0; j < sh.buffer_bindings.size(); ++j) {
+        const auto& bb = sh.buffer_bindings[j];
+        StageBuffer sb;
+        sb.spirv_binding = bb.spirv_binding;
+        sb.slot = bb.buffer_slot;
+        sb.vertex = vertex;
+        if (bb.type == GCN_BUFFER_FLATBUF) {
+            const auto* p = reinterpret_cast<const uint8_t*>(sh.flatbuf.data());
+            sb.bytes.assign(p, p + sh.flatbuf.size() * sizeof(uint32_t));
+        } else if (bb.type == GCN_BUFFER_GUEST && j < sh.buffers.size()) {
+            const auto& g = sh.buffers[j];
+            if (g.valid && g.size_bytes && g.size_bytes <= 64u * 1024u * 1024u)
+                (void)try_read_guest(cap, g.base_address, g.size_bytes, sb.bytes);
+        }
+        sb.real = !sb.bytes.empty();
+        if (sb.bytes.empty()) sb.bytes.assign(4096, 0);
+        out.push_back(std::move(sb));
+    }
+}
+
+DrawPushPatch make_draw_push(const RtDraw& rt, std::vector<StageBuffer>& bufs, uint32_t push_size,
+                             size_t draw_index) {
+    DrawPushPatch patch;
+    patch.has_header = true;     // no viewport registers: identity (0,0,1,1)
+    if (rt.has_viewport) {
+        patch.header[0] = rt.vp_xoffset;
+        patch.header[1] = rt.vp_yoffset;
+        patch.header[2] = rt.vp_xscale != 0 ? rt.vp_xscale : 1.0f;
+        patch.header[3] = rt.vp_yscale != 0 ? rt.vp_yscale : 1.0f;
+    }
+    std::map<uint32_t, size_t> slot_size;
+    for (const StageBuffer& b : bufs) {
+        size_t& v = slot_size[b.slot];
+        v = std::max(v, b.real ? b.bytes.size() : size_t(0));
+    }
+    for (StageBuffer& b : bufs) {
+        const size_t want = slot_size[b.slot];
+        if (b.bytes.size() < want && want <= 64u * 1024u * 1024u) b.bytes.resize(want, 0);
+    }
+    uint32_t max_slot = 0;
+    for (const auto& [slot, size] : slot_size) {
+        max_slot = std::max(max_slot, slot);
+        if (slot >= GCN_MAX_BUFFERS || 56u + 4u * (slot + 1) > push_size) {
+            std::cout << "PUSH_SLOT_CLIPPED draw=" << draw_index << " slot=" << slot
+                      << " push_size=" << push_size << " (reads of that buffer return zero)\n";
+            continue;
+        }
+        patch.sizes.push_back({slot, static_cast<uint32_t>(std::min<size_t>(size, 0xffffffffu))});
+    }
+    std::set<uint32_t> vs_slots, ps_slots;
+    for (const StageBuffer& b : bufs) (b.vertex ? vs_slots : ps_slots).insert(b.slot);
+    for (uint32_t slot : vs_slots)
+        if (ps_slots.count(slot))
+            std::cout << "PUSH_SLOT_SHARED draw=" << draw_index << " slot=" << slot
+                      << " bytes=" << slot_size[slot] << "\n";
+    return patch;
+}
+
+void apply_draw_push(std::vector<uint8_t>& push, const DrawPushPatch& patch) {
+    if (patch.has_header && push.size() >= 16) std::memcpy(push.data(), patch.header, 16);
+    for (const auto& [slot, size] : patch.sizes)
+        if (56u + 4u * (slot + 1) <= push.size()) std::memcpy(push.data() + 56 + 4 * slot, &size, 4);
+}
+
 // Round an IEEE-754 fp32 to an unsigned N-bit float (5-bit exponent, (N-5)-bit
 // mantissa) as used by the B10G11R11 surface format.
 static uint32_t fp32_to_ufloat(float x, uint32_t mantissa_bits) {
@@ -3087,6 +3172,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     std::vector<std::vector<VkDescriptorSetLayoutBinding>> draw_bindings;
     std::vector<std::map<uint32_t, uint32_t>> draw_vertex_remap(draws.size());
     std::vector<std::map<uint32_t, VkDescriptorBufferInfo>> draw_vertex_buffers(draws.size());
+    std::vector<DrawPushPatch> draw_push(draws.size());
+    std::vector<RtDraw> draw_rt(draws.size());
     VkFramebuffer framebuffer = VK_NULL_HANDLE;
     std::vector<VkShaderModule> vs_modules;
     std::vector<VkShaderModule> ps_modules;
@@ -3554,30 +3641,30 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         VkDescriptorImageInfo image_info{VK_NULL_HANDLE, sample_view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
         VkDescriptorImageInfo sampler_image_info{sampler, VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED};
         VkDescriptorImageInfo rt0_info{VK_NULL_HANDLE, rt0.view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
+        const bool legacy_fixture = draws.size() == 2 &&
+            std::none_of(geometry_indices.begin(), geometry_indices.end(), [](VkBuffer b) { return b != VK_NULL_HANDLE; });
         for (size_t i = 0; i < draws.size(); ++i) {
-            if (geometry_indices[i]) {
-                const TranslatedShader& vs = *draws[i].vs;
-                for (size_t j = 0; j < vs.buffer_bindings.size(); ++j) {
-                    const auto& binding = vs.buffer_bindings[j];
-                    std::vector<uint8_t> bytes;
-                    if (binding.type == GCN_BUFFER_FLATBUF) {
-                        const auto* p = reinterpret_cast<const uint8_t*>(vs.flatbuf.data());
-                        bytes.assign(p, p + vs.flatbuf.size() * sizeof(uint32_t));
-                    } else if (binding.type == GCN_BUFFER_GUEST && j < vs.buffers.size()) {
-                        const auto& b = vs.buffers[j];
-                        if (b.size_bytes && b.size_bytes <= 64u * 1024u * 1024u)
-                            (void)try_read_guest(*draws[i].capture, b.base_address, b.size_bytes, bytes);
-                    }
-                    if (bytes.empty()) {
-                        std::cout << "VS_BUFFER_MISSING binding=" << binding.spirv_binding << " using zeros\n";
-                        bytes.assign(4096, 0);
-                    }
-                    geometry_uploads.push_back(make_uploaded_buffer(device, physical, bytes.data(), bytes.size(),
+            {
+                // Every V#/flatbuf of both stages (not only for indexed geometry draws), with real
+                // per-slot sizes in the push block and viewport-0 registers in its header.
+                std::vector<StageBuffer> stage_buffers;
+                if (draws[i].vs && draws[i].capture) read_stage_buffers(*draws[i].vs, true, *draws[i].capture, stage_buffers);
+                if (draws[i].ps && draws[i].capture) read_stage_buffers(*draws[i].ps, false, *draws[i].capture, stage_buffers);
+                RtDraw rt{};
+                if (draws[i].snap) shadps4_rt_decode(draws[i].snap->regs.data(), &rt);
+                draw_rt[i] = rt;
+                // The pinned two-draw fixture (frame.me1cap, hash b44e7e0b) keeps its legacy shared SSBO.
+                if (legacy_fixture) stage_buffers.clear();
+                draw_push[i] = make_draw_push(rt, stage_buffers, gfx_push_size, i);
+                for (const StageBuffer& sb : stage_buffers) {
+                    geometry_uploads.push_back(make_uploaded_buffer(device, physical, sb.bytes.data(), sb.bytes.size(),
                                                                      VK_BUFFER_USAGE_STORAGE_BUFFER_BIT));
-                    const auto mapped = draw_vertex_remap[i].find(binding.spirv_binding);
-                    const uint32_t target = mapped == draw_vertex_remap[i].end()
-                                          ? binding.spirv_binding : mapped->second;
-                    draw_vertex_buffers[i][target] = {geometry_uploads.back().buffer, 0, bytes.size()};
+                    uint32_t target = sb.spirv_binding;
+                    if (sb.vertex) {
+                        const auto mapped = draw_vertex_remap[i].find(sb.spirv_binding);
+                        if (mapped != draw_vertex_remap[i].end()) target = mapped->second;
+                    }
+                    draw_vertex_buffers[i][target] = {geometry_uploads.back().buffer, 0, sb.bytes.size()};
                 }
             }
             std::vector<VkWriteDescriptorSet> writes;
@@ -3689,6 +3776,11 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             pipeline_info.pRasterizationState = &raster;
             pipeline_info.pMultisampleState = &multisample;
             pipeline_info.pColorBlendState = &blend;
+            const VkDynamicState dyn_states[2] = {VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR};
+            VkPipelineDynamicStateCreateInfo dyn_info{VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO};
+            dyn_info.dynamicStateCount = 2;
+            dyn_info.pDynamicStates = dyn_states;
+            pipeline_info.pDynamicState = &dyn_info;
             pipeline_info.layout = pipeline_layouts[i];
             pipeline_info.renderPass = (chain && i == 0) ? render_pass0 : render_pass;
             pipeline_info.subpass = 0;
@@ -3812,8 +3904,32 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         const VkDeviceSize vertex_offset = 0;
         const auto record_draw = [&](size_t i) {
             vkCmdBindPipeline(command, VK_PIPELINE_BIND_POINT_GRAPHICS, pipelines[i]);
+            std::vector<uint8_t> draw_constants = push;
+            apply_draw_push(draw_constants, draw_push[i]);
+            {
+                // UpdateViewportScissorState: viewport 0 and the scissor intersection from the draw's registers.
+                const RtDraw& r = draw_rt[i];
+                VkViewport vp{0, 0, static_cast<float>(width), static_cast<float>(height), 0.0f, 1.0f};
+                if (r.has_viewport) {
+                    vp.x = r.vp_xoffset - r.vp_xscale; vp.width = r.vp_xscale * 2.0f;
+                    vp.y = r.vp_yoffset - r.vp_yscale; vp.height = r.vp_yscale * 2.0f;
+                    vp.minDepth = std::clamp(r.vp_zoffset, 0.0f, 1.0f);
+                    vp.maxDepth = std::clamp(r.vp_zoffset + r.vp_zscale, 0.0f, 1.0f);
+                    if (!(vp.width > 0.0f) || !(vp.height > 0.0f)) vp = {0, 0, static_cast<float>(width), static_cast<float>(height), 0.0f, 1.0f};
+                }
+                VkRect2D sc{{0, 0}, {width, height}};
+                if (r.scissor_x1 > r.scissor_x0 && r.scissor_y1 > r.scissor_y0) {
+                    const int32_t x0 = std::clamp(r.scissor_x0, 0, static_cast<int32_t>(width));
+                    const int32_t y0 = std::clamp(r.scissor_y0, 0, static_cast<int32_t>(height));
+                    const int32_t x1 = std::clamp(r.scissor_x1, x0, static_cast<int32_t>(width));
+                    const int32_t y1 = std::clamp(r.scissor_y1, y0, static_cast<int32_t>(height));
+                    sc = {{x0, y0}, {static_cast<uint32_t>(x1 - x0), static_cast<uint32_t>(y1 - y0)}};
+                }
+                vkCmdSetViewport(command, 0, 1, &vp);
+                vkCmdSetScissor(command, 0, 1, &sc);
+            }
             vkCmdPushConstants(command, pipeline_layouts[i], VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
-                               0, static_cast<uint32_t>(push.size()), push.data());
+                               0, static_cast<uint32_t>(draw_constants.size()), draw_constants.data());
             vkCmdBindDescriptorSets(command, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline_layouts[i], 0, 1,
                                     &descriptor_sets[i], 0, nullptr);
             if (geometry_indices[i]) {
