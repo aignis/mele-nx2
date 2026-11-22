@@ -11,7 +11,9 @@ import shutil
 import subprocess
 import sys
 
-source, stage = map(lambda s: Path(s).resolve(), sys.argv[1:])
+pfof = "--pfof" in sys.argv[1:]
+args = [s for s in sys.argv[1:] if s != "--pfof"]
+source, stage = map(lambda s: Path(s).resolve(), args)
 if source == stage or source in stage.parents:
     raise SystemExit('stage must be outside the installed checkout')
 stage.mkdir(parents=True, exist_ok=True)
@@ -84,6 +86,10 @@ root = Path(__file__).resolve().parents[1]
 shutil.copytree(root / 'tools/lifter-cpu', stage / 'cmd/me1-cpu-check', dirs_exist_ok=True)
 for test in (root/'tools/lifter-cpu-tests').glob('*.go'):
     shutil.copyfile(test,stage/'pkg/lifter'/test.name)
+if pfof:
+    from apply_pfof_lifter import apply
+    apply(stage, originals)
+    subprocess.run(['gofmt','-w','pkg/lifter'],cwd=stage,check=True)
 subprocess.run(['gofmt', '-w', 'pkg/lifter/arm64_lifter.go', 'pkg/lifter/arm64_lifter_ext.go',
                 'pkg/lifter/opcodes.go', 'pkg/lifter/arm64_lifter_mmx.go', 'pkg/lifter/probe_mmx_test.go', 'cmd/lifter-difftest-me1', 'cmd/me1-cpu-check'], cwd=stage, check=True)
 patch = []
@@ -92,11 +98,11 @@ for rel, before in originals.items():
                                       fromfile='a/'+rel, tofile='b/'+rel))
 (stage.parent / 'pmulhuw.patch').write_bytes(''.join(patch).encode())
 (stage.parent / 'lifter-source-manifest.json').write_text(json.dumps({
-    'source': str(source), 'commit': subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip(),
+    'pfof_host_context_v1':pfof, 'source': str(source), 'commit': subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip(),
     'files_before': manifest,
     'files_after': {rel: hashlib.sha256((stage / rel).read_bytes()).hexdigest()
                     for rel in manifest if rel.startswith(('pkg/lifter/', 'cmd/'))},
     'added_files': {p.relative_to(stage).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                    for p in [*(stage/'cmd/me1-cpu-check').glob('*.go'),stage/'pkg/lifter/probe_mmx_test.go']},
+                    for p in [*(stage/'cmd/me1-cpu-check').glob('*.go'),stage/'pkg/lifter/probe_mmx_test.go',*([stage/'pkg/lifter/arm64_flags_host.go'] if pfof else [])]},
 }, indent=2))
 print(f'LIFTER_STAGE_READY {stage} files={len(manifest)}')

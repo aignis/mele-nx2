@@ -94,7 +94,7 @@ $gameRoot = 'V:\masseffect\UP0006-CUSA19500_00-METR000000000000-A0100-V0100\ME1'
 Write-Host '[5] enlazar'
 $src = @(
     "$runtime\pd3_entry.c", "$runtime\libc_shims.c", "$runtime\libm_shims.c", "$runtime\trampoline.S", "$runtime\bink_yield.S",
-    "$runtime\dispatch_guest.S", "$runtime\exceptions.S", "$runtime\toc_blob.S", "$runtime\filelist_blob.S", "$runtime\probe.S", "$runtime\guest_call.S", "$runtime\oodle_hle.S", "$runtime\oodle_hle.c", "$runtime\gnm\gnm_driver.c", "$runtime\heapwatch.c", "$runtime\oodle_selftest.S", $oozObj,"$runtime\threads.S", "$runtime\threads.c", "$runtime\image_blob.S",
+    "$runtime\dispatch_guest.S", "$runtime\exceptions.S", "$runtime\toc_blob.S", "$runtime\filelist_blob.S", "$runtime\probe.S", "$runtime\guest_call.S", "$runtime\oodle_hle.S", "$runtime\oodle_hle.c", "$runtime\gnm\gnm_driver.c", "$runtime\heapwatch.c", "$runtime\oodle_selftest.S", $oozObj,"$runtime\threads.S", "$runtime\threads.c", "$runtime\guest_context.c", "$runtime\guest_context.S", "$runtime\image_blob.S",
     (Join-Path $root 'out\lift-gen\shims_gen.c'),
     "$gen\imports_gen.c", "$gen\objects_gen.c", "$gen\dispatch_gen.c", "$gen\import_names.c", "$gen\import_ids.c",
     "$imports\import_map.c", "$imports\dispatch_functions.c",

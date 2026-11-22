@@ -1,0 +1,7 @@
+package main
+import("encoding/hex";"encoding/json";"os";"ps4-recomp/pkg/lifter";"ps4-recomp/pkg/disasm";"golang.org/x/arch/x86/x86asm")
+type Case struct{Name string; Code string; Lines []string}
+func main(){var cases []Case;if e:=json.NewDecoder(os.Stdin).Decode(&cases);e!=nil{panic(e)}
+for i:=range cases {l:=lifter.NewArm64Lifter(nil);l.SetTSO(true);f:=&disasm.Function{EntryAddr:uint64(0x1000+i*0x100),UsesYmm:true};b,e:=hex.DecodeString(cases[i].Code);if e!=nil{panic(e)};pc:=f.EntryAddr;var last disasm.Instruction
+for len(b)>0{ins,e:=x86asm.Decode(b,64);if e!=nil{panic(e)};last=disasm.Instruction{Address:pc,Inst:ins};seq,e:=l.LiftInstructionToBuf(last,pc+uint64(ins.Len),f,nil);if e!=nil{panic(e)};cases[i].Lines=append(cases[i].Lines,seq...);pc+=uint64(ins.Len);b=b[ins.Len:]};cases[i].Lines=append(cases[i].Lines,l.EndBlock(last)...)}
+if e:=json.NewEncoder(os.Stdout).Encode(cases);e!=nil{panic(e)}}

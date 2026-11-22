@@ -1,4 +1,5 @@
-﻿/* Cooperative threads (fibers) for the bare-metal runtime.
+#include "guest_context.h"
+/* Cooperative threads (fibers) for the bare-metal runtime.
  *
  * The game launches a worker and waits for a flag it sets (observed in `_fn_0x25570`: a global
  * is set to -1, a thread is launched, then `while (flag == -1) sceKernelUsleep(100)`). With no
@@ -38,6 +39,7 @@ _Static_assert(sizeof(ThreadCtx)==640, "context ABI");
 
 typedef struct Thread {
     ThreadCtx ctx;
+    LiftGuestContext cpu;
     uint64_t guest_fn;
     uint64_t guest_arg;
     uint64_t guest_sp;
@@ -57,6 +59,7 @@ extern void me1_log(const char *s, uint64_t v);
 
 static Thread g_threads[THREAD_MAX];
 static ThreadCtx g_main_ctx;
+static LiftGuestContext g_main_cpu;
 static uint8_t *g_guest;
 static uint64_t g_tls_base;
 static int g_started;
@@ -112,6 +115,8 @@ void me1_yield(void);
 
 void me1_threads_init(uint8_t *guest, uint64_t tls_base) {
     g_guest = guest;
+    lift_guest_context_reset(&g_main_cpu);
+    lift_guest_context_activate(&g_main_cpu);
     g_tls_base = tls_base;
     g_started = 1;
     g_current_idx = -1;
@@ -170,6 +175,7 @@ void me1_yield(void) {
     else g_threads[next].state = TH_RUNNING;
 
     g_current_idx = next;
+    lift_guest_context_activate(next < 0 ? &g_main_cpu : &g_threads[next].cpu);
     ctx_switch(slot_ctx(cur), slot_ctx(next));
     /* back on this thread: restore its interrupt state */
     if (me1_preempt_enabled) {
@@ -187,6 +193,7 @@ void me1_switch_to(int idx) {
     else if (g_threads[cur].state == TH_RUNNING) g_threads[cur].state = TH_RUNNABLE;
     g_threads[idx].state = TH_RUNNING;
     g_current_idx = idx;
+    lift_guest_context_activate(&g_threads[idx].cpu);
     ctx_switch(slot_ctx(cur), &g_threads[idx].ctx);
     if (me1_preempt_enabled) {
         if (in_irq[g_current_idx + 1]) __asm__ volatile("msr daifset, #2" ::: "memory");
@@ -199,6 +206,7 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
     for (int i = 0; i < THREAD_MAX; i++) {
         Thread *t = &g_threads[i];
         if (t->state != TH_FREE) continue;
+        lift_guest_context_reset(&t->cpu);
         uint64_t gsp = GUEST_STACK_BASE + (uint64_t)i * GUEST_STACK_SIZE + GUEST_STACK_SIZE - 0x200;
         /* slot i uses TLS block i + 1: block 0 is the main thread's TCB (TLS_OFF) */
         uint64_t tls = g_tls_base + (uint64_t)(i + 1) * TLS_BLOCK;

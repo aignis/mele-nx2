@@ -1,4 +1,5 @@
-﻿// Real indirect-branch entry points: guest RIP -> ARM64 code.
+#include "guest_context_asm.h"
+// Real indirect-branch entry points: guest RIP -> ARM64 code.
 //
 // The lifter replaces every x86 indirect call/jump with `b _recomp_indirect_call` /
 // `b _recomp_indirect_jump`, keeping the guest target in x0.
@@ -47,6 +48,10 @@
     stp  q26, q27, [sp, #512]
     stp  q28, q29, [sp, #544]
     stp  q30, q31, [sp, #576]
+    bl _recomp_guest_context_v1
+    mov x4, x16
+    ldr x3, [sp, #24]
+    LIFT_MATERIALIZE_GUEST_FLAGS x4, x3
     .endm
 
     .macro RESTORE_LIVE

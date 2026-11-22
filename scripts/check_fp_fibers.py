@@ -53,8 +53,8 @@ for mode, omit in [('fixed', ()), ('omit-both', ('fpcr', 'fpsr')),
         (case / 'ctx.S').write_text(text)
         obj = case / 'ctx.S'
     run(['aarch64-linux-gnu-gcc', '-O1', '-g', '-static', '-Wall', '-Wextra',
-         '-I' + str(source.parent), fixture / 'probe.c', fixture / 'caller.S', source,
-         obj, '-o', case / 'probe.elf'], case / 'build.txt')
+         '-I' + str(source.parent), '-I' + str(root / 'runtime/bare'), fixture / 'probe.c', fixture / 'caller.S', source,
+         obj, root / 'runtime/bare/guest_context.c', root / 'runtime/bare/guest_context.S', '-o', case / 'probe.elf'], case / 'build.txt')
     proc = subprocess.run(['qemu-aarch64-static', '-cpu', 'cortex-a76',
                            str(case / 'probe.elf')], stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, timeout=20)

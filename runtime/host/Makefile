@@ -14,7 +14,7 @@ CORPUS := $(wildcard $(ARTIFACT_ROOT)/out/lift-elf/code_*.o) $(ARTIFACT_ROOT)/ou
 IMAGE ?= $(ARTIFACT_ROOT)/out/lift/guest_image.bin
 HOST_ROOT := /mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1
 
-CFLAGS := -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -Iinclude -I$(SRC) -I$(IMP) -I$(PD3)
+CFLAGS := -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I$(BARE) -Iinclude -I$(SRC) -I$(IMP) -I$(PD3)
 # The bare benchmark path is built at -O2.  The HLE dispatcher is hot while
 # UE3 enumerates localization keys, so retain the same optimization level.
 GENCFLAGS := -O2 -g -w -fshort-wchar -DME1_HOST_BENCH -DME1_HOST_ROOT='"$(HOST_ROOT)/"' -I$(SRC) -I$(IMP) -I$(PD3) -I$(GEN)
@@ -25,7 +25,7 @@ HOST_COUNTER_SED := 's/cntpct_el0/cntvct_el0/g'
 
 # name -> source; compiled with CFLAGS unless listed in GENSRC (generated, warnings off)
 OBJS := main lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatch_support lift_cpu_fault lift_placeholders lift_guest_arena lift_hle_platform \
-        guest_call dispatch_guest sw_trampoline bink_yield oodle_hle \
+        guest_call guest_context guest_context_asm dispatch_guest sw_trampoline bink_yield oodle_hle \
         sw_libc_shims sw_libm_shims sw_heapwatch lift_threads sw_threads_asm sw_gnm_driver filelist_blob \
         shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
 # Use the bounded platform HLE for pad/audio/user service by default.  The inline
@@ -85,6 +85,10 @@ $(BUILD)/lift_%.o: $(SRC)/lift_%.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/lift_dispatch_support.o: $(SRC)/lift_dispatch_support.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
+$(BUILD)/guest_context.o: $(BARE)/guest_context.c $(BARE)/guest_context.h | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+$(BUILD)/guest_context_asm.o: $(BARE)/guest_context.S | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/guest_call.o: $(BARE)/guest_call.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/bink_yield.o: $(BARE)/bink_yield.S | $(BUILD)
@@ -92,11 +96,11 @@ $(BUILD)/bink_yield.o: $(BARE)/bink_yield.S | $(BUILD)
 $(BUILD)/oodle_hle.o: $(BARE)/oodle_hle.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 # Bare asm copies: incomplete CPU helpers terminate; PAUSE has its own hint helper.
-$(BUILD)/sw_dispatch_guest.S: $(BARE)/dispatch_guest.S Makefile | $(BUILD)
+$(BUILD)/sw_dispatch_guest.S: $(BARE)/dispatch_guest.S $(BARE)/guest_context_asm.h Makefile | $(BUILD)
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< | awk '{ print; if ($$0 == "    bl   me1_diag_block") print "    ldr  x0, [sp, #16]" }' > $@
 $(BUILD)/dispatch_guest.o: $(BUILD)/sw_dispatch_guest.S
 	$(CC) $(CFLAGS) -c $< -o $@
-$(BUILD)/sw_trampoline.S: $(BARE)/trampoline.S Makefile | $(BUILD)
+$(BUILD)/sw_trampoline.S: $(BARE)/trampoline.S $(BARE)/guest_context_asm.h Makefile | $(BUILD)
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' -e '/^    RECOMP_STUB _recomp_spin_pause$$/d' -e '/^    RECOMP_STUB _recomp_unsupported_instruction$$/d' -e '/^\\name:/{n;s/.*/    adr x16, 9f\n    b lift_stub_common\n9: .asciz "\\name"/}' $< > $@
 $(BUILD)/sw_trampoline.o: $(BUILD)/sw_trampoline.S
 	$(CC) $(CFLAGS) -c $< -o $@
