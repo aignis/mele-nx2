@@ -2513,6 +2513,10 @@ extern "C" int replay_overlay_visible(void) __attribute__((weak));  // lift_gfx.
 extern "C" int replay_plus_pressed(void);   // runtime/switch/source/replay_nro.c, lift_gfx.c in the GFX variant
 // Frames shown per presentation: replay.nro keeps the capture on screen for 30 s; the GFX variant sets a few seconds.
 static uint32_t g_present_frames = 30 * 60;
+#if defined(LIFT_GFX)
+static uint64_t g_timing_flip = 0;
+static uint64_t gfx_timing_ns() { return armTicksToNs(armGetSystemTick()); }
+#endif
 
 // Shows `src` (the replay colour image, layout TRANSFER_SRC_OPTIMAL) on the console screen until + is pressed
 // or 30 s elapse. Swapchain / frame loop adapted from runtime/switch/source/present.c (ounce-devkit
@@ -2636,6 +2640,9 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
         vk_check(vkResetFences(device, 1, &fence), "present fence reset");
         uint32_t index = 0;
         VkResult r = vkAcquireNextImageKHR(device, swapchain, 1000000000ull, acquired, VK_NULL_HANDLE, &index);
+#if defined(LIFT_GFX)
+        if (frame == 0) printf("GFX_TIMING acquire flip=%llu ns=%llu result=%d\n", (unsigned long long)g_timing_flip, (unsigned long long)gfx_timing_ns(), (int)r);
+#endif
         if (r != VK_SUCCESS && r != VK_SUBOPTIMAL_KHR) throw std::runtime_error("vkAcquireNextImageKHR failed");
         VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
         begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
@@ -4897,6 +4904,7 @@ void gfx_thread(void* arg) {
     } catch (const std::exception& e) {
         c->error = e.what();
     }
+    if (!c->compute_only) printf("GFX_TIMING worker_end flip=%llu ns=%llu\n", (unsigned long long)c->job->flip_id, (unsigned long long)gfx_timing_ns());
 }
 
 void gfx_sink(const LiftRenderJob* job, void*) {
@@ -4919,6 +4927,8 @@ void gfx_sink(const LiftRenderJob* job, void*) {
         return;
     }
     ++g.attempts;
+    g_timing_flip = job->flip_id;
+    printf("GFX_TIMING admit flip=%llu ns=%llu skipped=%u\n", (unsigned long long)job->flip_id, (unsigned long long)gfx_timing_ns(), g.skipped);
     // The job runs synchronously inside SubmitFlip: the fibers (Bink decoder workers, slots 16/17) are cooperative and only
     // advance while this one yields, so on a slow console the movie planes can still be half written when the flip arrives
     // (padfix7: Y plane 2.79 M non-zero bytes vs 4.70 M complete). Let the other fibers run LIFT_GFX_SETTLE switches first.
