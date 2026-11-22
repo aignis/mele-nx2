@@ -1,6 +1,9 @@
 #include <assert.h>
 #include "lift_nro_io.c"
 
+#define GCN_SIG "b2d220f547fa3aad9700d30ac1a8e012d63f2e9c02dae18b1539afd57aa9c554"
+#define SPIRV_SIG "13e74b3efb223d2ec8327cdfef9b3a96fa246dbbd63f7fd1c5b95596f9e8d882"
+
 static FILE *partial;
 static unsigned open_count, notices;
 void svcSleepThread(int64_t ns) { (void)ns; }
@@ -23,6 +26,10 @@ int __wrap_fclose(FILE *f) {
     assert(strstr(snapshot, "MOVIE_FIRST reason=disabled flip=4 detail=0x2 result=0x0\n"));
     assert(strstr(snapshot, "MOVIE_REASON name=disabled count=5\n"));
     assert(strstr(snapshot, "MOVIE_REASON name=init count=6\n"));
+    assert(strstr(snapshot, "MOVIE_PS_HASH flip=42 addr=0x56c24200 gcn_bytes=172 gcn_sha256="
+                  GCN_SIG " spirv_bytes=6444 spirv_guard=" SPIRV_SIG "\n"));
+    assert(!strstr(snapshot, "MOVIE_PS_HASH flip=43"));
+    assert(strstr(snapshot, "MOVIE_REASON name=ps_hash count=2\n"));
     assert(!strstr(snapshot, "MOVIE_ROUTE flip=8 "));
     assert(strstr(snapshot, "MOVIE_ROUTE flip=9 route=gpu\n"));
     assert(strstr(snapshot, "MOVIE_ROUTE flip=40 route=fallback\n"));
@@ -38,6 +45,13 @@ int main(void) {
     }
     // An attempt can fail before the old completed-route counter is reached.
     lift_perf_movie_reason(41, LIFT_MOVIE_INIT, 1, -1);
+    LiftMoviePsFingerprint shader = {0x56c24200, 6444, 172, GCN_SIG, SPIRV_SIG};
+    lift_perf_movie_reason(42, LIFT_MOVIE_PS_HASH, 0, 0);
+    lift_perf_movie_ps_hash(42, &shader);
+    shader.address += 0x100;
+    shader.gcn_sha256[0] = '0';
+    lift_perf_movie_reason(43, LIFT_MOVIE_PS_HASH, 0, 0);
+    lift_perf_movie_ps_hash(43, &shader);
     assert(!open_count && !notices);
     lift_perf_dump();
     assert(open_count == 1 && !partial);
