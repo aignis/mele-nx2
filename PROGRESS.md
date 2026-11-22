@@ -1872,3 +1872,18 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   anterior conservado en `out/pipeline-cache-check/candidate-before-scoped-560929a`.
 - No se ha ejecutado el juego en consola: arranque/carga graficos, medidas de memoria,
   cadencia y persistencia real siguen pendientes. No se transfirio cache Vulkan de PC.
+
+
+### 22-nov: F3.2, dependencias previas del banco offscreen
+- Cotejado diseno del Investigador con video_core local `9ac8b23`; sin cambios de runtime.
+- Bootstrap headless no crea VkDevice; GetParams y WAIT_REG_MEM acceden a punteros guest
+  directamente; caches requieren Core::Memory/backing pages y PageManager. Sparse/BDA
+  y bypass de ExecuteShaderHLE/IsComputeImageCopy son requisitos adicionales del banco.
+- Fuente/destino y orden historico de flip_2268 cotejados: seq19 antes draw17, seq96
+  despues draw82 y antes draw83; consumidores 83/88/92. Segundo CS disponible 0x4b804100.
+- Las solicitudes de shaders no contienen el RT producido por draw82: ejecutar prefijo
+  o exportar snapshot GPU de la frontera antes de afirmar ejecucion del CS real de escena.
+- Evidencia: out/f32-preflight/source-closure.json (36 cpp, cierre 189 fuentes/42759 lineas),
+  dependencies.json y reference-order.txt. Es auditoria de fuentes, no build ni banco pasado.
+- Seguimiento: docs/f32-video-core-cut.md y fila F3.2 de auditoria; ejecucion generica,
+  alias, mutaciones, correccion visual, hashes y hardware permanecen pendientes separados.

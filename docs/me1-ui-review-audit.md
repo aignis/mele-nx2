@@ -332,7 +332,7 @@ Corte del 22 de noviembre de 2026. Los cambios de implementación citados perten
 | F2.2b | Persistir con identidad, integridad, limites y recuperacion | Validado PC: 19 controles, reemplazo y archivo caliente; consola pendiente | E1 | docs/pipeline-cache.md; faults-final.txt; ram-counters.txt | bbd8e41 | Comprobar carga/guardado real en SD y UUIDs OunceVK |
 | F2.1a | Producir blobs con la ABI del destino | 112 variantes AArch64 producidas y resueltas sin traducir al verificar | E1 | native-package/sdmc/producer.txt; manifest.json | bbd8e41 | Validacion grafica en consola, sin exigir el mismo paquete PC |
 | F3.1 | Consultar capacidades reales e importar un rango pequeno | Pendiente | E1 | Decision 232, OunceVK 20261117.1 | — | Coherencia CPU/GPU y coste con presupuesto de uploads |
-| F3.2 | Integrar Liverpool, Rasterizer, Scheduler/Runtime y caches | Pendiente | E1 | Auditoria, fase 3 y decision 232 | — | Backend persistente, invalidacion y tiempo total |
+| F3.2 | Integrar Liverpool, Rasterizer, Scheduler/Runtime y caches | Preflight de dependencias cotejado; banco offscreen pendiente | E1 | Auditoria, fase 3 y decision 232 | — | Backend persistente, invalidacion y tiempo total |
 | DRV1 | Medir reservas host y Vulkan en el heap compartido | Parcial local | E1 | 4d5d56d, decision 228 | 4d5d56d | Pendiente del juego, evitar sumar respaldos compartidos |
 | DRV2 | Sondear limites por tipo y revisar topes con evidencia | Pendiente | E1 | Auditoria actualizada, decision 232 | — | Banco en consola, mantener presupuesto hasta medir |
 | DRV3 | Exponer importacion guest y verificar coherencia cpu_cached | Pendiente | E1 | Decision 232 | — | Capacidades reales y prueba de rango pequeno antes del driver |
@@ -463,3 +463,14 @@ preparados bajo `candidate/me1/`. La cache del driver se genera en la consola.
 Publicacion de codigo/documentos: `origin/dev/e1-f22-pipelines-20261122`.
 La rama historica de revision conserva `118a49a2bf96a2bcb663cf3606b6226c352fbda1`.
 Evidencia completa y limites: `out/pipeline-cache-check/REPORT.txt`; FTP pendiente de revision.
+
+
+### F3.2, preflight 22-nov
+
+E1 cotejo el diseno del Investigador con upstream `9ac8b23`. Dependencias concretas,
+responsables, siguiente accion y criterios de cierre en [f32-video-core-cut.md](f32-video-core-cut.md).
+El constructor headless no crea dispositivo; guest pointers, Core::Memory/backing pages,
+PageManager, sparse/BDA y bypass de HLE/heuristicas de copia requieren adaptacion.
+El orden de copia de flip_2268 esta cotejado solo en el replay historico. No se ha ejecutado
+el backend upstream ni validado un segundo CS, alias o mutaciones. Correccion visual,
+conservacion de hashes y consola tienen estados separados en el plan de comprobaciones.
