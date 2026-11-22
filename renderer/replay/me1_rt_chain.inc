@@ -120,7 +120,7 @@ VkPrimitiveTopology chain_topology(uint32_t prim) {
 // Returns the frame hash (sha256 of the last-written colour target as RGB8) and dumps every colour target as a PPM
 // named <dump_prefix>rtN_<base>.ppm when dump_prefix is not empty.
 std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& draws,
-                            const Pm4Snapshots<DispatchSnapshot>& dispatches, const Capture& capture,
+                            const Pm4Snapshots<DispatchSnapshot>& dispatches, const Capture& capture, RegisterFile& regs,
                             const std::string& dump_prefix, ChainStats* stats_out, uint64_t present_base,
                             const std::vector<DispatchImageInfo>* cs_info = nullptr, ChainImageCache* cache = nullptr) {
     ChainStats stats;
@@ -162,7 +162,8 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         for (size_t i = 0; i < draws.size(); ++i) {
             for (int& c : targets[i].color) c = -1;
             if (!draws[i].snap) continue;
-            shadps4_rt_decode(draws[i].snap->regs.data(), &rt[i]);
+            draws[i].snap->regs.expand(regs);
+            shadps4_rt_decode(regs.data(), &rt[i]);
             for (const RtColor& c : rt[i].color) {
                 if (!c.valid || !draws[i].ps) continue;   // a PS-less draw (depth prepass / shadow) writes depth only
                 targets[i].color[c.slot] = static_cast<int>(registry.touch_color(c, static_cast<uint32_t>(i)));

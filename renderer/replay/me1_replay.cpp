@@ -8,6 +8,7 @@
 #include <chrono>
 #include <algorithm>
 #include <array>
+#include <bitset>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -645,9 +646,42 @@ struct Stats {
 };
 
 constexpr size_t kRegisterWords = 0xd000;
+constexpr size_t kRegisterPageWords = 64;
+constexpr size_t kRegisterPages = kRegisterWords / kRegisterPageWords;
+struct alignas(uint64_t) RegisterFile : std::array<uint32_t, kRegisterWords> {};
+using RegisterPages = std::bitset<kRegisterPages>;
+
+// Untouched pages retain the initial zero state. Keep written pages even
+// when a later PM4 packet clears their registers.
+struct RegisterSnapshot {
+    struct Page {
+        uint32_t start;
+        std::array<uint32_t, kRegisterPageWords> words;
+    };
+    Pm4Vector<Page> pages;
+
+    void save(const RegisterFile& regs, const RegisterPages& written, Pm4Probe* probe, LiftPm4Operation op) {
+        Pm4Vector<Page> saved{Pm4Allocator<Page>(probe, op)};
+        saved.reserve(written.count());
+        for (size_t i = 0; i < written.size(); ++i) {
+            if (!written[i]) continue;
+            Page page;
+            page.start = static_cast<uint32_t>(i * kRegisterPageWords);
+            std::copy_n(regs.data() + page.start, kRegisterPageWords, page.words.data());
+            saved.push_back(page);
+        }
+        pages = std::move(saved);
+    }
+
+    void expand(RegisterFile& restored) const {
+        restored.fill(0);
+        for (const Page& page : pages)
+            std::copy(page.words.begin(), page.words.end(), restored.data() + page.start);
+    }
+};
 
 struct DrawSnapshot {
-    std::array<uint32_t, kRegisterWords> regs{};
+    RegisterSnapshot regs;
     uint32_t opcode = 0;
     uint32_t vertex_count = 4;
     uint64_t index_address = 0;
@@ -656,7 +690,7 @@ struct DrawSnapshot {
 };
 
 struct DispatchSnapshot {
-    std::array<uint32_t, kRegisterWords> regs{};
+    RegisterSnapshot regs;
     uint32_t opcode = 0;
     uint32_t seq = 0;   // position among draws+dispatches in DCB order
     uint32_t dims[3] = {1, 1, 1}; // grid size from the DISPATCH_DIRECT body
@@ -665,7 +699,8 @@ struct DispatchSnapshot {
 };
 
 struct ReplayState {
-    std::array<uint32_t, kRegisterWords> regs{};
+    RegisterFile regs{};
+    RegisterPages written_pages;
     Pm4Snapshots<DrawSnapshot> draws;
     Pm4Snapshots<DispatchSnapshot> dispatches;
     size_t max_draws = 2;
@@ -675,6 +710,11 @@ struct ReplayState {
     explicit ReplayState(Pm4Probe* probe = nullptr)
         : draws(Pm4Snapshots<DrawSnapshot>::allocator_type(probe, LIFT_PM4_DRAW_GROW)),
           dispatches(Pm4Snapshots<DispatchSnapshot>::allocator_type(probe, LIFT_PM4_DISPATCH_GROW)) {}
+
+    void write_reg(size_t index, uint32_t value) {
+        regs[index] = value;
+        written_pages.set(index / kRegisterPageWords);
+    }
 };
 
 const char* opcode_name(uint32_t op) {
@@ -738,7 +778,7 @@ void process_registers(uint32_t op, const Pm4Vector<uint32_t>& body, Stats& s,
     if (base != 0) {
         for (size_t i = 1; i < body.size(); ++i) {
             const uint32_t index = base + reg + static_cast<uint32_t>(i - 1);
-            if (index < state.regs.size()) state.regs[index] = body[i];
+            if (index < state.regs.size()) state.write_reg(index, body[i]);
         }
     }
 }
@@ -799,7 +839,7 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
         if (op == 0x2a && !body.empty()) state.index_type = body[0] & 3;
         if ((op == 0x2d || op == 0x27) && state.draws.size() < state.max_draws) {
             DrawSnapshot& snapshot = append_snapshot(state.draws, probe, LIFT_PM4_DRAW_SNAPSHOT);
-            snapshot.regs = state.regs;
+            snapshot.regs.save(state.regs, state.written_pages, probe, LIFT_PM4_DRAW_REG_PAGES);
             snapshot.opcode = op;
             snapshot.seq = state.next_seq++;
             snapshot.index_type = state.index_type;
@@ -813,7 +853,7 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
         }
         if (op == 0x15 && state.dispatches.size() < 64) {
             DispatchSnapshot& snapshot = append_snapshot(state.dispatches, probe, LIFT_PM4_DISPATCH_SNAPSHOT);
-            snapshot.regs = state.regs;
+            snapshot.regs.save(state.regs, state.written_pages, probe, LIFT_PM4_DISPATCH_REG_PAGES);
             snapshot.opcode = op;
             snapshot.seq = state.next_seq++;
             if (body.size() >= 3) {
@@ -956,7 +996,7 @@ struct ShaderCache {
     }
 };
 
-TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapshot,
+TranslatedShader translate_stage(const Capture& cap, const RegisterFile& regs,
                                  gcn_hw_stage hw_stage, gcn_sw_stage sw_stage,
                                  const std::string& label, const std::string& output_path,
                                  ShaderCache* cache = nullptr, bool emit_files = true) {
@@ -967,9 +1007,9 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
     gcn_shader* shader = nullptr;
     gcn_profile_default_metal(&profile);
     profile.supports_fragment_shader_barycentric = true;
-    if (!gcn_runtime_info_from_regs(snapshot.regs.data(), snapshot.regs.size(), hw_stage,
+    if (!gcn_runtime_info_from_regs(regs.data(), regs.size(), hw_stage,
                                     sw_stage, &profile, &runtime) ||
-        !gcn_stage_from_regs(snapshot.regs.data(), snapshot.regs.size(), hw_stage,
+        !gcn_stage_from_regs(regs.data(), regs.size(), hw_stage,
                              &result.code_addr, result.user_data)) {
         throw std::runtime_error(label + ": cannot derive GCN runtime state");
     }
@@ -1635,7 +1675,7 @@ std::map<uint32_t, uint32_t> conflicting_vertex_bindings(
     return relocated;
 }
 
-ComputeShader translate_cs(const Capture& cap, const DispatchSnapshot& snapshot,
+ComputeShader translate_cs(const Capture& cap, const RegisterFile& regs,
                            const std::string& label, ShaderCache* cache = nullptr,
                            bool emit_files = true) {
     gcn_profile profile{};
@@ -1647,9 +1687,9 @@ ComputeShader translate_cs(const Capture& cap, const DispatchSnapshot& snapshot,
     profile.supports_fragment_shader_barycentric = true;
     uint64_t code_addr = 0;
     uint32_t user_data[16]{};
-    if (!gcn_runtime_info_from_regs(snapshot.regs.data(), snapshot.regs.size(), GCN_HW_CS,
+    if (!gcn_runtime_info_from_regs(regs.data(), regs.size(), GCN_HW_CS,
                                     GCN_SW_COMPUTE, &profile, &runtime) ||
-        !gcn_stage_from_regs(snapshot.regs.data(), snapshot.regs.size(), GCN_HW_CS,
+        !gcn_stage_from_regs(regs.data(), regs.size(), GCN_HW_CS,
                              &code_addr, user_data)) {
         throw std::runtime_error(label + ": cannot derive GCN compute state");
     }
@@ -3237,7 +3277,7 @@ enum class FrameOutput { Readback, Direct, VerifyDirect };
 void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          const std::vector<ComputeShader>& compute,
                          const Pm4Snapshots<DispatchSnapshot>& dispatches,
-                         const Capture& capture,
+                         const Capture& capture, RegisterFile& regs,
                          bool no_compute,
                          const std::string& output_path, bool show_window,
                          std::vector<uint8_t>* live_pixels = nullptr,
@@ -3906,7 +3946,10 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                 if (draws[i].vs && draws[i].capture) read_stage_buffers(*draws[i].vs, true, *draws[i].capture, stage_buffers);
                 if (draws[i].ps && draws[i].capture) read_stage_buffers(*draws[i].ps, false, *draws[i].capture, stage_buffers);
                 RtDraw rt{};
-                if (draws[i].snap) shadps4_rt_decode(draws[i].snap->regs.data(), &rt);
+                if (draws[i].snap) {
+                    draws[i].snap->regs.expand(regs);
+                    shadps4_rt_decode(regs.data(), &rt);
+                }
                 draw_rt[i] = rt;
                 // The pinned two-draw fixture (frame.me1cap, hash b44e7e0b) keeps its legacy shared SSBO.
                 if (legacy_fixture) { stage_buffers.clear(); draw_rt[i] = RtDraw{}; }   // pinned fixture: legacy full-target viewport
@@ -4416,17 +4459,20 @@ void replay_live_pm4(const Capture& cap, ReplayState& state, const Stats& stats,
     ps.reserve(state.draws.size());
     std::vector<DrawPipeline> pipelines;
     pipelines.reserve(state.draws.size());
+    auto scratch = std::make_unique<RegisterFile>();  // live inspection keeps the parser's state for the next frame
+    RegisterFile& regs = *scratch;
     TranslatedShader host_vs = load_spirv_module("out/me1-replay/me1_quad.vert.spv", "host VS fallback");
     for (size_t i = 0; i < state.draws.size(); ++i) {
         const auto& draw = *state.draws[i];
-        vs.push_back(translate_stage(cap, draw, GCN_HW_VS, GCN_SW_VERTEX, "live VS",
+        draw.regs.expand(regs);
+        vs.push_back(translate_stage(cap, regs, GCN_HW_VS, GCN_SW_VERTEX, "live VS",
                                     "out/gnm/frame20-shaders/me1_live_vs.spv"));
-        ps.push_back(translate_stage(cap, draw, GCN_HW_PS, GCN_SW_FRAGMENT, "live PS",
+        ps.push_back(translate_stage(cap, regs, GCN_HW_PS, GCN_SW_FRAGMENT, "live PS",
                                     "out/gnm/frame20-shaders/me1_live_ps.spv"));
         pipelines.push_back({&cap, i == 1 ? &host_vs : &vs.back(), &ps.back(),
                              draw.vertex_count, draw.opcode});
     }
-    render_vulkan_frame(pipelines, {}, {}, cap, true, "out/frame20.ppm", false, &pixels);
+    render_vulkan_frame(pipelines, {}, {}, cap, regs, true, "out/frame20.ppm", false, &pixels);
     REPLAY_LOG << "live PM4 processed: " << stats.packets << " packets\n" << std::flush;
 }
 
@@ -4439,7 +4485,7 @@ void show_live_pm4_window(const char* capture_path) {
     uint32_t previous_size = 0, previous_opcode = 0;
     bool have_previous = false;
     ReplayState state;
-    state.regs[0xa202] = 0x10;
+    state.write_reg(0xa202, 0x10);
     std::unique_ptr<Capture> cap;
     while (pump_replay_window(window.hwnd)) {
         std::ifstream seq("C:/Temp/me1_seq", std::ios::binary);
@@ -4608,7 +4654,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     // hardware CB_COLOR_CONTROL retains its Normal default even though
     // this DCB does not rewrite it; zero-initializing it would make the
     // recompiler discard all PS color exports.
-    replay_state.regs[0xa202] = 0x10;
+    replay_state.write_reg(0xa202, 0x10);
     for (size_t i = 0; i < cap.submits.size(); ++i) {
         const Submit& sub = cap.submits[i];
         if (sub.dcb == 0 || sub.dcb_bytes == 0) {
@@ -4626,6 +4672,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     opt.phase("replay.summary");
     print_summary(cap, total);
     opt.phase("replay.draw_shaders");
+    RegisterFile& regs = replay_state.regs;  // parsing has finished; reuse the dense file as decode scratch
     if (opt.inventory_images) {
         std::map<std::pair<unsigned, unsigned>, size_t> counts;
         size_t empty = 0, failed = 0;
@@ -4634,7 +4681,8 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         for (size_t i = 0; i < replay_state.draws.size(); ++i) {
             const auto& draw = *replay_state.draws[i];
             RtDraw rt;
-            shadps4_rt_decode(draw.regs.data(), &rt);
+            draw.regs.expand(regs);
+            shadps4_rt_decode(regs.data(), &rt);
             std::ostringstream rts;
             rts << "RT_DRAW draw=" << i << " seq=" << draw.seq << " prim=" << rt.primitive_type
                 << " vp=" << (rt.has_viewport ? 1 : 0) << "(" << rt.vp_xscale << "," << rt.vp_xoffset << ","
@@ -4654,12 +4702,12 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
             REPLAY_LOG << rts.str() << "\n";
             uint64_t addr = 0;
             uint32_t ud[16]{};
-            if (!gcn_stage_from_regs(draw.regs.data(), draw.regs.size(), GCN_HW_PS, &addr, ud) || !addr) {
+            if (!gcn_stage_from_regs(regs.data(), regs.size(), GCN_HW_PS, &addr, ud) || !addr) {
                 ++empty;
                 continue;
             }
             try {
-                auto ps = translate_stage(cap, draw, GCN_HW_PS, GCN_SW_FRAGMENT,
+                auto ps = translate_stage(cap, regs, GCN_HW_PS, GCN_SW_FRAGMENT,
                                           "INVENTORY_PS[" + std::to_string(i) + "]", "", nullptr, false);
                 for (const auto& image : ps.images) {
                     if (!image.valid) continue;
@@ -4714,18 +4762,19 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     if (replay_diagnostics()) for (size_t i = 0; i < replay_state.draws.size(); ++i) {
         uint64_t addr = 0;
         uint32_t ud[16]{};
-        const auto& regs = replay_state.draws[i]->regs;
+        replay_state.draws[i]->regs.expand(regs);
         gcn_stage_from_regs(regs.data(), regs.size(),
                             GCN_HW_PS, &addr, ud);
         REPLAY_LOG << "DRAW_PS draw=" << i << " addr=0x" << std::hex << addr << std::dec << "\n";
     }
     for (size_t i = 0; i < replay_state.draws.size(); ++i) {
         const DrawSnapshot& draw = *replay_state.draws[i];
+        draw.regs.expand(regs);
         uint64_t ps_addr = 0;
         uint32_t ps_ud[16]{};
         bool ps_less = false;
         if (opt.max_draws > 2 && !routed_simple &&
-            gcn_stage_from_regs(draw.regs.data(), draw.regs.size(), GCN_HW_PS, &ps_addr, ps_ud) &&
+            gcn_stage_from_regs(regs.data(), regs.size(), GCN_HW_PS, &ps_addr, ps_ud) &&
             ps_addr == 0) {
             if (!use_chain) {
                 REPLAY_LOG << "DRAW_SKIP draw=" << i
@@ -4737,7 +4786,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         REPLAY_LOG << "translated draw[" << i << "] opcode=0x" << std::hex << draw.opcode
                   << " vertices=" << std::dec << draw.vertex_count << "\n";
         translated_vs.push_back(translate_stage(
-            cap, draw, GCN_HW_VS, GCN_SW_VERTEX, "VS[" + std::to_string(i) + "]",
+            cap, regs, GCN_HW_VS, GCN_SW_VERTEX, "VS[" + std::to_string(i) + "]",
             "out/gnm/frame20-shaders/me1_replay_vs_" + std::to_string(i) + ".spv",
             opt.cache, opt.emit_files));
         if (ps_less) {
@@ -4746,7 +4795,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
             continue;
         }
         translated_ps.push_back(translate_stage(
-            cap, draw, GCN_HW_PS, GCN_SW_FRAGMENT, "PS[" + std::to_string(i) + "]",
+            cap, regs, GCN_HW_PS, GCN_SW_FRAGMENT, "PS[" + std::to_string(i) + "]",
             "out/gnm/frame20-shaders/me1_replay_ps_" + std::to_string(i) + ".spv",
             opt.cache, opt.emit_files));
         // The captured VS currently compiles to a degenerate position export
@@ -4777,7 +4826,8 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
             if (d.code_addr == 0 || !seen.insert(d.code_addr).second) continue;
             std::ostringstream label;
             label << "CS[" << std::hex << d.code_addr << "]";
-            compute_shaders.push_back(translate_cs(cap, d, label.str(), opt.cache, opt.emit_files));
+            d.regs.expand(regs);
+            compute_shaders.push_back(translate_cs(cap, regs, label.str(), opt.cache, opt.emit_files));
         }
     }
     REPLAY_MARK("REPLAY_COMPUTE_SHADERS_COMPILED");
@@ -4841,7 +4891,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
                       << " buffers=" << nb << " written=" << nbw << " images=" << ni << " storage=" << niw << std::endl;
         }
         opt.phase("replay.chain");
-        frame_hash = render_rt_chain(opt.vk ? *opt.vk : own_ctx, pipelines, replay_state.dispatches, cap,
+        frame_hash = render_rt_chain(opt.vk ? *opt.vk : own_ctx, pipelines, replay_state.dispatches, cap, regs,
                                      opt.rt_dump_prefix, &chain_stats, opt.present_base, &cs_info, opt.chain_cache);
         REPLAY_LOG << "  frame_hash=" << frame_hash << "\n";
         for (ComputeShader& cs : compute_shaders)
@@ -4851,7 +4901,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     opt.phase("replay.simple");
     try {
         const bool live_movie = movie_job && opt.job_id && output_path.empty() && !opt.show_window;
-        render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, opt.no_compute,
+        render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, regs, opt.no_compute,
                             output_path, opt.show_window, nullptr, &frame_hash, opt.vk,
                             opt.compute_cache, opt.compute_only,
                             live_movie ? opt.movie_output : FrameOutput::Readback,
@@ -5096,7 +5146,7 @@ void gfx_thread(void* arg) {
             submits.push_back({c->job->spans[i].addr, uint64_t(c->job->spans[i].dwords) * 4, 0, 0});
         const Capture cap(c->job->guest, size_t(c->job->guest_size), submits, {{0, c->job->guest_size, 0}});
         c->phase = "probe.state";
-        ReplayState state(&c->pm4); state.max_draws = 3; state.regs[0xa202] = 0x10;
+        ReplayState state(&c->pm4); state.max_draws = 3; state.write_reg(0xa202, 0x10);
         Stats stats(&c->pm4);
         for (const Submit& sub : cap.submits) {
             if (!sub.dcb || !sub.dcb_bytes) continue;

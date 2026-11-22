@@ -223,7 +223,7 @@ static size_t format_pm4(char out[PM4_LINE_SIZE], const char *prefix, const Lift
     static const char *const ops[] = {
         "dcb_bytes", "dcb_dwords", "packet_body", "opcode_insert",
         "color_target_insert", "vs_insert", "ps_insert", "cs_insert",
-        "draw_grow", "dispatch_grow", "draw_snapshot", "dispatch_snapshot"
+        "draw_grow", "dispatch_grow", "draw_snapshot", "dispatch_snapshot", "draw_reg_pages", "dispatch_reg_pages"
     };
     char *p = pm4_text(out, prefix);
     p = pm4_text(p, " path=");
