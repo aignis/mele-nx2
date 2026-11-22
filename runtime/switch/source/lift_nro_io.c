@@ -151,6 +151,73 @@ typedef struct {
 static IncidentEvent g_incident_events[INCIDENT_EVENTS];
 static unsigned g_incident_next, g_incident_count;
 static IncidentBackoff g_incident_backoff;
+static LiftPm4Fault g_pm4_primary, g_pm4_fallback;
+static int g_pm4_rearmed;
+
+static char *pm4_text(char *out, const char *text) {
+    size_t n = strlen(text);
+    memcpy(out, text, n);
+    return out + n;
+}
+
+static char *pm4_number(char *out, const char *label, uint64_t value, unsigned base) {
+    char digits[20];
+    unsigned count = 0;
+    do {
+        digits[count++] = "0123456789abcdef"[value % base];
+        value /= base;
+    } while (value);
+    out = pm4_text(out, label);
+    while (count) *out++ = digits[--count];
+    return out;
+}
+
+enum { PM4_LINE_SIZE = 320 };
+/* Fixed strings and at most 20 digits per field. Keep this path independent
+ * of stdio and the filesystem so a failed allocator cannot hide the warning. */
+static size_t format_pm4(char out[PM4_LINE_SIZE], const LiftPm4Fault *f) {
+    static const char *const paths[] = {"classify", "primary", "fallback"};
+    static const char *const ops[] = {
+        "dcb_bytes", "dcb_dwords", "packet_body", "opcode_insert",
+        "color_target_insert", "vs_insert", "ps_insert", "cs_insert",
+        "draw_grow", "dispatch_grow"
+    };
+    char *p = pm4_text(out, "LIFT_INCIDENT PM4_ALLOC path=");
+    p = pm4_text(p, paths[f->path]);
+    p = pm4_text(p, " operation=");
+    p = pm4_text(p, ops[f->operation]);
+    p = pm4_number(p, " flip=", f->flip, 10);
+    p = pm4_number(p, " dcb=0x", f->dcb, 16);
+    p = pm4_number(p, " offset_dw=", f->offset_dw, 10);
+    p = pm4_number(p, " opcode=0x", f->opcode, 16);
+    p = pm4_number(p, " bytes=", f->bytes, 10);
+    p = pm4_number(p, " size=", f->size, 10);
+    p = pm4_number(p, " capacity=", f->capacity, 10);
+    *p = 0;
+    return (size_t)(p - out);
+}
+
+void lift_incident_pm4_rearm(void) {
+    __atomic_store_n(&g_pm4_rearmed, 1, __ATOMIC_RELAXED);
+}
+
+void lift_incident_pm4_record(const LiftPm4Fault *fault) {
+    ring_lock();
+    if (__atomic_exchange_n(&g_pm4_rearmed, 0, __ATOMIC_RELAXED)) {
+        g_pm4_primary.flip = 0;
+        g_pm4_fallback.flip = 0;
+    }
+    LiftPm4Fault *first = fault->path == LIFT_PM4_FALLBACK ? &g_pm4_fallback : &g_pm4_primary;
+    if (first->flip) { ring_unlock(); return; }
+    *first = *fault;
+    ring_unlock();
+
+    char line[PM4_LINE_SIZE];
+    size_t used = format_pm4(line, fault);
+    line[used++] = '\n';
+    svcOutputDebugString(line, used);
+    if (overlay_log_append) overlay_log_append(line, used);
+}
 
 void lift_incident_note(enum LiftIncidentEvent event, uint32_t dialog, uint64_t a,
                         uint64_t b, uint64_t c) {
@@ -216,13 +283,22 @@ void lift_incident_dump(void) {
     for (unsigned i = 0; i < count; ++i)
         events[i] = g_incident_events[(oldest + i) % INCIDENT_EVENTS];
     IncidentBackoff backoff = g_incident_backoff;
+    LiftPm4Fault primary = g_pm4_primary, fallback = g_pm4_fallback;
     ring_unlock();
-    if (!count && !backoff.flip) return;
-    char snapshot[320 + INCIDENT_EVENTS * 160];
+    if (!count && !backoff.flip && !primary.flip && !fallback.flip) return;
+    char snapshot[320 + 2 * PM4_LINE_SIZE + INCIDENT_EVENTS * 160];
     size_t used = 0;
     if (backoff.flip) {
         int n = format_backoff(snapshot, sizeof snapshot, &backoff);
         if (n > 0 && (size_t)n < sizeof snapshot) used = (size_t)n;
+    }
+    if (primary.flip) {
+        if (used) snapshot[used++] = '\n';
+        used += format_pm4(snapshot + used, &primary);
+    }
+    if (fallback.flip) {
+        if (used) snapshot[used++] = '\n';
+        used += format_pm4(snapshot + used, &fallback);
     }
     for (unsigned i = 0; i < count; ++i) {
         size_t previous = used;

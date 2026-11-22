@@ -38,6 +38,7 @@
 #endif
 
 #include "../../runtime/switch/source/lift_diag.h"
+#include "pm4_alloc_probe.h"
 
 static bool replay_diagnostics() {
 #if defined(__SWITCH__)
@@ -297,13 +298,14 @@ struct Capture {
         if (off != file_size) throw std::runtime_error("trailing capture bytes");
     }
 
-    std::vector<uint8_t> read(uint64_t guest, uint64_t size) const {
+    std::vector<uint8_t> read(uint64_t guest, uint64_t size, Pm4Probe* probe = nullptr) const {
         for (const Range& r : ranges) {
             if (guest >= r.guest && size <= r.size && guest - r.guest <= r.size - size) {
                 if (mem) {
                     if (guest > mem_size || size > mem_size - guest)
                         throw std::runtime_error("guest address is outside the memory image");
-                    return std::vector<uint8_t>(mem + guest, mem + guest + size);
+                    return pm4_copy(probe, LIFT_PM4_DCB_BYTES, size,
+                                    [&] { return std::vector<uint8_t>(mem + guest, mem + guest + size); });
                 }
                 const size_t off = r.file_offset + static_cast<size_t>(guest - r.guest);
                 return rd(off, static_cast<size_t>(size));
@@ -322,10 +324,12 @@ struct Capture {
         return false;
     }
 
-    std::vector<uint32_t> dwords(uint64_t guest, uint64_t size) const {
+    std::vector<uint32_t> dwords(uint64_t guest, uint64_t size, Pm4Probe* probe = nullptr) const {
         if ((size & 3) != 0) throw std::runtime_error("PM4 byte size is not dword aligned");
-        const auto raw = read(guest, size);
-        std::vector<uint32_t> out(raw.size() / 4);
+        if (probe) probe->begin_dcb(guest);
+        const auto raw = read(guest, size, probe);
+        auto out = pm4_copy(probe, LIFT_PM4_DCB_DWORDS, raw.size(),
+                            [&] { return std::vector<uint32_t>(raw.size() / 4); });
         if (!raw.empty()) std::memcpy(out.data(), raw.data(), raw.size());
         return out;
     }
@@ -603,6 +607,10 @@ void show_live_window(const char*, uint32_t, uint32_t) {
 }
 #endif
 
+using Pm4Set = std::set<uint64_t, std::less<uint64_t>, Pm4Allocator<uint64_t>>;
+using Pm4Opcodes = std::map<uint32_t, uint64_t, std::less<uint32_t>,
+                            Pm4Allocator<std::pair<const uint32_t, uint64_t>>>;
+
 struct Stats {
     uint64_t packets = 0;
     uint64_t type2 = 0;
@@ -625,11 +633,15 @@ struct Stats {
     uint64_t acquire = 0;
     uint64_t indirect = 0;
     uint64_t unknown = 0;
-    std::map<uint32_t, uint64_t> opcodes;
-    std::set<uint64_t> vs_shaders;
-    std::set<uint64_t> ps_shaders;
-    std::set<uint64_t> cs_shaders;
-    std::set<uint64_t> color_targets;
+    Pm4Opcodes opcodes;
+    Pm4Set vs_shaders, ps_shaders, cs_shaders, color_targets;
+
+    explicit Stats(Pm4Probe* probe = nullptr)
+        : opcodes(Pm4Opcodes::allocator_type(probe, LIFT_PM4_OPCODES)),
+          vs_shaders(Pm4Set::allocator_type(probe, LIFT_PM4_VS)),
+          ps_shaders(Pm4Set::allocator_type(probe, LIFT_PM4_PS)),
+          cs_shaders(Pm4Set::allocator_type(probe, LIFT_PM4_CS)),
+          color_targets(Pm4Set::allocator_type(probe, LIFT_PM4_COLOR_TARGETS)) {}
 };
 
 constexpr size_t kRegisterWords = 0xd000;
@@ -654,11 +666,15 @@ struct DispatchSnapshot {
 
 struct ReplayState {
     std::array<uint32_t, kRegisterWords> regs{};
-    std::vector<DrawSnapshot> draws;
-    std::vector<DispatchSnapshot> dispatches;
+    Pm4Vector<DrawSnapshot> draws;
+    Pm4Vector<DispatchSnapshot> dispatches;
     size_t max_draws = 2;
     uint32_t index_type = 0;
     uint32_t next_seq = 0;
+
+    explicit ReplayState(Pm4Probe* probe = nullptr)
+        : draws(Pm4Allocator<DrawSnapshot>(probe, LIFT_PM4_DRAW_GROW)),
+          dispatches(Pm4Allocator<DispatchSnapshot>(probe, LIFT_PM4_DISPATCH_GROW)) {}
 };
 
 const char* opcode_name(uint32_t op) {
@@ -687,11 +703,11 @@ const char* opcode_name(uint32_t op) {
     }
 }
 
-void add_shader(std::set<uint64_t>& set, const std::vector<uint32_t>& body) {
+void add_shader(Pm4Set& set, const Pm4Vector<uint32_t>& body) {
     if (body.size() >= 2) set.insert(static_cast<uint64_t>(body[1]) << 8);
 }
 
-void process_registers(uint32_t op, const std::vector<uint32_t>& body, Stats& s,
+void process_registers(uint32_t op, const Pm4Vector<uint32_t>& body, Stats& s,
                        ReplayState& state) {
     if (body.empty()) return;
     ++s.register_packets;
@@ -727,7 +743,7 @@ void process_registers(uint32_t op, const std::vector<uint32_t>& body, Stats& s,
     }
 }
 
-void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& state) {
+void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& state, Pm4Probe* probe = nullptr) {
     size_t i = 0;
     while (i < words.size()) {
         const size_t packet_offset = i;
@@ -752,8 +768,12 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
                 << " at dword " << std::dec << packet_offset;
             throw std::runtime_error(msg.str());
         }
-        const std::vector<uint32_t> body(words.begin() + i + 1,
-                                         words.begin() + i + 1 + body_count);
+        if (probe) {
+            probe->site.offset_dw = packet_offset;
+            probe->site.opcode = op;
+        }
+        const Pm4Vector<uint32_t> body(words.begin() + i + 1, words.begin() + i + 1 + body_count,
+                                       Pm4Allocator<uint32_t>(probe, LIFT_PM4_BODY));
         ++s.packets;
         ++s.type3;
         ++s.opcodes[op];
@@ -790,6 +810,10 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
                 snapshot.index_address = uint64_t(body[1]) | (uint64_t(body[2]) << 32);
             }
             if (snapshot.vertex_count == 0) snapshot.vertex_count = 4;
+            if (probe && state.draws.size() == state.draws.capacity()) {
+                probe->site.size = state.draws.size();
+                probe->site.capacity = state.draws.capacity();
+            }
             state.draws.push_back(std::move(snapshot));
         }
         if (op == 0x15 && state.dispatches.size() < 64) {
@@ -811,13 +835,17 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
                 snapshot.code_addr = code_addr;
                 std::memcpy(snapshot.user_data, user_data, sizeof(user_data));
             }
+            if (probe && state.dispatches.size() == state.dispatches.capacity()) {
+                probe->site.size = state.dispatches.size();
+                probe->site.capacity = state.dispatches.capacity();
+            }
             state.dispatches.push_back(std::move(snapshot));
         }
         i += body_count + 1;
     }
 }
 
-void print_set(const char* label, const std::set<uint64_t>& values) {
+void print_set(const char* label, const Pm4Set& values) {
     REPLAY_LOG << label << "=" << values.size();
     for (uint64_t value : values) REPLAY_LOG << " 0x" << std::hex << value;
     REPLAY_LOG << std::dec << "\n";
@@ -2085,7 +2113,7 @@ static size_t downsample_compute_to_b10g11r11(const uint32_t* src, uint32_t src_
 void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t /*queue_family*/,
                            VkCommandBuffer command,
                            const std::vector<ComputeShader>& compute,
-                           const std::vector<DispatchSnapshot>& dispatches,
+                           const Pm4Vector<DispatchSnapshot>& dispatches,
                            const Capture& cap, ComputePassResources& res,
                            ComputeImageCache* image_cache = nullptr) {
     if (compute.empty() || dispatches.empty()) return;
@@ -3206,7 +3234,7 @@ struct ComputeOnlyDone {};
 
 void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          const std::vector<ComputeShader>& compute,
-                         const std::vector<DispatchSnapshot>& dispatches,
+                         const Pm4Vector<DispatchSnapshot>& dispatches,
                          const Capture& capture,
                          bool no_compute,
                          const std::string& output_path, bool show_window,
@@ -4440,6 +4468,7 @@ struct ReplayOptions {
     ChainImageCache* chain_cache = nullptr;   // optional cross-job colour render-target cache (job path)
     uint64_t present_base = 0;       // guest address of the flip buffer (the chain presents the target with this base)
     const char** failure_phase = nullptr;
+    Pm4Probe* pm4 = nullptr;
 
     void phase(const char* name) const { if (failure_phase) *failure_phase = name; }
 };
@@ -4519,8 +4548,8 @@ void print_unresolved_ps_diagnostics(const Capture& cap,
 // Replays the PM4 of `cap` and returns the SHA-256 of the rendered frame. Throws on failure.
 std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     opt.phase("replay.state");
-    Stats total;
-    ReplayState replay_state;
+    Stats total(opt.pm4);
+    ReplayState replay_state(opt.pm4);
     replay_state.max_draws = opt.max_draws;
     // The capture starts after the normal Liverpool context setup. In
     // hardware CB_COLOR_CONTROL retains its Normal default even though
@@ -4534,12 +4563,12 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
             continue;
         }
         opt.phase("replay.dwords");
-        const auto words = cap.dwords(sub.dcb, sub.dcb_bytes);
+        const auto words = cap.dwords(sub.dcb, sub.dcb_bytes, opt.pm4);
         REPLAY_LOG << "submit[" << i << "]: DCB guest=0x" << std::hex << sub.dcb
                   << " bytes=0x" << sub.dcb_bytes << std::dec
                   << " dwords=" << words.size() << "\n";
         opt.phase("replay.process_dcb");
-        process_dcb(words, total, replay_state);
+        process_dcb(words, total, replay_state, opt.pm4);
     }
     opt.phase("replay.summary");
     print_summary(cap, total);
@@ -4831,8 +4860,10 @@ struct JobRenderer {
     }
     uint64_t movie_cs_runs = 0, movie_cs_ms_total = 0, movie_cs_ms_max = 0, movie_cs_probed = 0, movie_cs_errors = 0;
 
-    std::string render(const LiftRenderJob& job, bool compute_only_mode = false, const char** failure_phase = nullptr) {
+    std::string render(const LiftRenderJob& job, bool compute_only_mode = false,
+                       const char** failure_phase = nullptr, Pm4Probe* pm4 = nullptr) {
         if (failure_phase) *failure_phase = "replay.capture";
+        if (pm4) pm4->site.path = LIFT_PM4_PRIMARY;
         std::vector<Submit> submits;
         for (uint32_t i = 0; i < job.span_count; ++i)
             submits.push_back({job.spans[i].addr, static_cast<uint64_t>(job.spans[i].dwords) * 4, 0, 0});
@@ -4841,6 +4872,7 @@ struct JobRenderer {
         const Capture cap(job.guest, static_cast<size_t>(job.guest_size), submits, ranges);
         ReplayOptions opt;
         opt.failure_phase = failure_phase;
+        opt.pm4 = pm4;
         opt.no_compute = false;
         opt.embedded_host_vs = true;
         opt.emit_files = false;
@@ -4869,6 +4901,7 @@ struct JobRenderer {
                 if (std::strstr(e.what(), "VkResult=-4")) throw;   // device lost: the simple path would die too
                 std::fprintf(stderr, "render chain failed (%s), using the simple path\n", e.what());
                 opt.rt_chain = false;
+                if (pm4) pm4->site.path = LIFT_PM4_FALLBACK;
             }
         }
         return replay_capture(cap, opt);
@@ -4981,6 +5014,7 @@ struct GfxCall {
     bool device_lost = false;
     bool ran = false;
     bool skipped = false;
+    Pm4Probe pm4;
 };
 
 void gfx_thread(void* arg) {
@@ -4991,14 +5025,14 @@ void gfx_thread(void* arg) {
             submits.push_back({c->job->spans[i].addr, uint64_t(c->job->spans[i].dwords) * 4, 0, 0});
         const Capture cap(c->job->guest, size_t(c->job->guest_size), submits, {{0, c->job->guest_size, 0}});
         c->phase = "probe.state";
-        ReplayState state; state.max_draws = 3; state.regs[0xa202] = 0x10;
-        Stats stats;
+        ReplayState state(&c->pm4); state.max_draws = 3; state.regs[0xa202] = 0x10;
+        Stats stats(&c->pm4);
         for (const Submit& sub : cap.submits) {
             if (!sub.dcb || !sub.dcb_bytes) continue;
             c->phase = "probe.dwords";
-            const auto words = cap.dwords(sub.dcb, sub.dcb_bytes);
+            const auto words = cap.dwords(sub.dcb, sub.dcb_bytes, &c->pm4);
             c->phase = "probe.process_dcb";
-            process_dcb(words, stats, state);
+            process_dcb(words, stats, state, &c->pm4);
         }
         const bool movie = !state.dispatches.empty() && state.draws.size() <= 2;
         const uint64_t now = gfx_now_ns();
@@ -5010,7 +5044,7 @@ void gfx_thread(void* arg) {
         } else {
             g_timing_flip = c->job->flip_id;
             LIFT_DIAG_PRINTF("GFX_TIMING admit flip=%llu ns=%llu movie=%d skipped=%u\n", (unsigned long long)c->job->flip_id, (unsigned long long)now, movie, g_gfx->skipped);
-            c->hash = g_gfx->renderer.render(*c->job, false, &c->phase);
+            c->hash = g_gfx->renderer.render(*c->job, false, &c->phase, &c->pm4);
         }
     } catch (const std::exception& e) {
         c->failed = true;
@@ -5039,6 +5073,10 @@ void gfx_sink(const LiftRenderJob* job, void*) {
         if (g.attempts <= 3) LIFT_DIAG_PRINTF("GFX_SETTLE flip=%llu yields=%d\n", (unsigned long long)job->flip_id, LIFT_GFX_SETTLE);
     }
     GfxCall call{job};
+    call.pm4.site.flip = job->flip_id;
+    call.pm4.site.path = LIFT_PM4_CLASSIFY;
+    call.pm4.begin_dcb(0);
+    call.pm4.report = lift_incident_pm4_record;
     void* stack = aligned_alloc(0x1000, kGfxStack);
     Thread t{};
     if (!stack || R_FAILED(threadCreate(&t, gfx_thread, &call, stack, kGfxStack, 0x2C, -2))) {
@@ -5056,6 +5094,7 @@ void gfx_sink(const LiftRenderJob* job, void*) {
     if (call.skipped) { ++g.skipped; note_incident_sink(job, LIFT_SINK_DROPPED); return; }
     g.last_done_ns = gfx_now_ns();
     if (!call.failed) {
+        if (call.pm4.site.path == LIFT_PM4_PRIMARY) lift_incident_pm4_rearm();
         note_incident_sink(job, LIFT_SINK_OK);
         g.fail_streak = 0;
         ++g.presented;

@@ -10,6 +10,19 @@ enum LiftIncidentSink {
     LIFT_SINK_DROPPED, LIFT_SINK_FAILED, LIFT_SINK_OK
 };
 
+enum LiftPm4Path { LIFT_PM4_CLASSIFY, LIFT_PM4_PRIMARY, LIFT_PM4_FALLBACK };
+enum LiftPm4Operation {
+    LIFT_PM4_DCB_BYTES, LIFT_PM4_DCB_DWORDS, LIFT_PM4_BODY, LIFT_PM4_OPCODES,
+    LIFT_PM4_COLOR_TARGETS, LIFT_PM4_VS, LIFT_PM4_PS, LIFT_PM4_CS,
+    LIFT_PM4_DRAW_GROW, LIFT_PM4_DISPATCH_GROW
+};
+typedef struct {
+    uint64_t flip, dcb, offset_dw, bytes, size, capacity;
+    uint32_t opcode;
+    enum LiftPm4Path path;
+    enum LiftPm4Operation operation;
+} LiftPm4Fault;
+
 #if defined(__SWITCH__) && defined(LIFT_GFX)
 #ifdef __cplusplus
 extern "C" {
@@ -20,6 +33,8 @@ void lift_incident_note(enum LiftIncidentEvent event, uint32_t dialog, uint64_t 
                         uint64_t b, uint64_t c);
 void lift_incident_backoff(uint64_t flip, const char *phase, const char *cause);
 void lift_incident_dump(void);
+void lift_incident_pm4_record(const LiftPm4Fault *fault);
+void lift_incident_pm4_rearm(void);
 #ifdef __cplusplus
 }
 #endif
