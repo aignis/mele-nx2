@@ -30,8 +30,8 @@ namespace {
 
 constexpr u32 kMagic = 0x534E4347; // "GCNS"
 // Bump when the serialized layout below changes without a source change elsewhere.
-#define GCN_SHADER_CACHE_FORMAT "3"
-constexpr u32 kFormatVersion = 10; // 2: Info::uses_guest_memory, 3: Info::null_image_reads,
+#define GCN_SHADER_CACHE_FORMAT "4"
+constexpr u32 kFormatVersion = 11; // 2: Info::uses_guest_memory, 3: Info::null_image_reads,
                                    // 4: Info::zeroed_write_lanes,
                                    // 5: Info::unpredicated_wave_regions / per_subgroup_lane_ops,
                                    // 6: Info::per_lane_ends (u4-graphics) or Info::image_tables,
@@ -67,13 +67,17 @@ struct Writer {
     template <typename T>
     void Pod(const T& v) {
         static_assert(std::is_trivially_copyable_v<T>);
+        const u32 bytes = sizeof(T);
+        Raw(&bytes, sizeof(bytes));
         Raw(&v, sizeof(T));
     }
+    template <size_t N> void Pod(const std::bitset<N>& b) { Bits(b); }
     // Contiguous container of trivially copyable elements.
     template <typename C>
     void Seq(const C& c) {
         using T = std::remove_cvref_t<decltype(*c.data())>;
         static_assert(std::is_trivially_copyable_v<T>);
+        Pod(static_cast<u32>(sizeof(T)));
         Pod(static_cast<u32>(c.size()));
         if (c.size()) {
             Raw(c.data(), c.size() * sizeof(T));
@@ -93,9 +97,9 @@ struct Writer {
     }
     template <size_t N>
     void Bits(const std::bitset<N>& b) {
-        for (size_t w = 0; w < N / 64; w++) {
+        for (size_t w = 0; w < (N + 63) / 64; w++) {
             u64 v = 0;
-            for (size_t i = 0; i < 64; i++) {
+            for (size_t i = 0; i < 64 && w * 64 + i < N; i++) {
                 v |= u64(b[w * 64 + i]) << i;
             }
             Pod(v);
@@ -121,16 +125,22 @@ struct Reader {
     template <typename T>
     void Pod(T& v) {
         static_assert(std::is_trivially_copyable_v<T>);
+        u32 bytes = 0;
+        Raw(&bytes, sizeof(bytes));
+        if (bytes != sizeof(T)) { ok = false; return; }
         Raw(&v, sizeof(T));
     }
+    template <size_t N> void Pod(std::bitset<N>& b) { Bits(b); }
     // `max` bounds the element count (fixed-capacity containers, corrupt input).
     template <typename C>
     void Seq(C& c, size_t max = SIZE_MAX) {
         using T = std::remove_cvref_t<decltype(*c.data())>;
         static_assert(std::is_trivially_copyable_v<T>);
+        u32 bytes = 0;
+        Pod(bytes);
         u32 n = 0;
         Pod(n);
-        if (!ok || n > max || size_t(n) * sizeof(T) > size - off) {
+        if (!ok || bytes != sizeof(T) || n > max || size_t(n) * sizeof(T) > size - off) {
             ok = false;
             return;
         }
@@ -155,10 +165,10 @@ struct Reader {
     template <size_t N>
     void Bits(std::bitset<N>& b) {
         b.reset();
-        for (size_t w = 0; w < N / 64; w++) {
+        for (size_t w = 0; w < (N + 63) / 64; w++) {
             u64 v = 0;
             Pod(v);
-            for (size_t i = 0; i < 64; i++) {
+            for (size_t i = 0; i < 64 && w * 64 + i < N; i++) {
                 b[w * 64 + i] = (v >> i) & 1;
             }
         }
@@ -489,6 +499,10 @@ GCN_API gcn_status gcn_shader_deserialize(const void* data, size_t size, uint64_
     if (!r.ok || trailer != kMagic || r.off != r.size ||
         sh->info.srt_info.flattened_bufsize_dw < NUM_USER_DATA_REGS) {
         CopyErr(err, err_size, "truncated or corrupt shader blob");
+        return GCN_ERR_INVALID_ARG;
+    }
+    if (sh->info.srt_info.flattened_bufsize_dw > (1u << 20)) {
+        CopyErr(err, err_size, "excessive flattened user data");
         return GCN_ERR_INVALID_ARG;
     }
     sh->info.flattened_ud_buf.assign(sh->info.srt_info.flattened_bufsize_dw, 0);

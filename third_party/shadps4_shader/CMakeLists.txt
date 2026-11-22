@@ -54,16 +54,17 @@ list(APPEND GCN_ID_INPUTS ${GCN_ID_SPIRV_CROSS_INPUTS})
 set(GCN_ID_LIST ${CMAKE_CURRENT_BINARY_DIR}/gcn_build_id_inputs.txt)
 string(REPLACE ";" "\n" GCN_ID_LIST_CONTENT "${GCN_ID_INPUTS}")
 file(CONFIGURE OUTPUT ${GCN_ID_LIST} CONTENT "${GCN_ID_LIST_CONTENT}\n")
-add_custom_command(
-    OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/gcn_build_id.h
-    COMMAND ${CMAKE_COMMAND} -DLIST=${GCN_ID_LIST} -DOUT=${CMAKE_CURRENT_BINARY_DIR}/gcn_build_id.h
-            -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/gcn_build_id.cmake
-    DEPENDS ${GCN_ID_INPUTS} ${GCN_ID_LIST} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/gcn_build_id.cmake
-    COMMENT "Computing the gcn-recompiler build ID"
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+get_filename_component(GCN_PROJECT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+add_custom_target(gcn_content_id
+    COMMAND ${Python3_EXECUTABLE} ${GCN_PROJECT_ROOT}/scripts/gcn_switch_build_id.py
+            ${GCN_PROJECT_ROOT} ${CMAKE_CURRENT_BINARY_DIR}/gcn_build_id.h
+    BYPRODUCTS ${CMAKE_CURRENT_BINARY_DIR}/gcn_build_id.h
     VERBATIM)
 list(APPEND GCN_SOURCES ${CMAKE_CURRENT_BINARY_DIR}/gcn_build_id.h)
 
 add_library(gcn_recompiler STATIC ${GCN_SOURCES})
+add_dependencies(gcn_recompiler gcn_content_id)
 target_include_directories(gcn_recompiler
     PUBLIC  ${CMAKE_CURRENT_SOURCE_DIR}/include
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src
