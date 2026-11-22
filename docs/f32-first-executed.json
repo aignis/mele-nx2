@@ -1,0 +1,42 @@
+{
+  "status": "first original CS executed on PC, controlled copy fixture; phase F3.2 remains open",
+  "checks": {
+    "guest_ranges": "seven invalid guards plus valid cross-page nonidentity read/write and backing ownership",
+    "bootstrap": "upstream VkInstance/Scheduler/Runtime/Buffer",
+    "compute": "upstream TranslateProgram/EmitSPIRV/ComputePipeline, HLE never called",
+    "output_bytes_checked": 8355840,
+    "copied_bytes": 256,
+    "untouched_sentinel_bytes": 8355584,
+    "negative_skip_dispatch_exit": 1
+  },
+  "artifacts": {
+    "f32-offscreen.exe": {
+      "bytes": 58373632,
+      "sha256": "473e3fa3a2280065e8d04cf0a40196d19e6566d50c52409295402c7966cb953a"
+    },
+    "cs-original.spv": {
+      "bytes": 4012,
+      "sha256": "f255125035a35ebe55d30372a6554646ef455a22b213d4495996777f18e1b701"
+    },
+    "cs-output-pass.bin": {
+      "bytes": 8355840,
+      "sha256": "99f3c1ebc7f4f34d47136c2ea19e081d5adb090a4e169e0d12865f3e05b8c3a7"
+    },
+    "const-full.bin": {
+      "bytes": 1152,
+      "sha256": "d23e64394cd19df542a30a1b8af26e97d5f55d0ff0bb7ef85b583dde0a6ffcbf"
+    },
+    "request-56.me1req": {
+      "bytes": 213579,
+      "sha256": "94cdcea412b7e6478fe2c0af74fdb013557ab23e55e0ad3b44df812494c92b02"
+    }
+  },
+  "pending": [
+    "second CS",
+    "storage image",
+    "compute-to-compute",
+    "alias and indirect resource mutation",
+    "draw82 GPU frontier export and visual validation",
+    "Switch"
+  ]
+}

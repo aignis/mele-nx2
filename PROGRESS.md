@@ -1887,3 +1887,21 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   dependencies.json y reference-order.txt. Es auditoria de fuentes, no build ni banco pasado.
 - Seguimiento: docs/f32-video-core-cut.md y fila F3.2 de auditoria; ejecucion generica,
   alias, mutaciones, correccion visual, hashes y hardware permanecen pendientes separados.
+
+
+### 22-nov: F3.2, bootstrap offscreen y primer CS ejecutados en PC
+- Banco independiente en renderer/offscreen; reutiliza Instance, Scheduler, Runtime, Buffer,
+  DescriptorHeap, ComputePipeline y TranslateProgram/EmitSPIRV del upstream local 9ac8b23.
+- Adaptador guest con backing retenido: validos no identidad y cruce de pagina; siete
+  controles de rango/mapa invalidos. No conecta todavia Core::Memory ni SRT indirectas.
+- CS original 0x4b803f00/request-56, sin HLE ni sustituciones: un dispatch, 8355840 bytes
+  de destino comparados (256 copiados y resto sentinel), writeback guest comprobado.
+- Negativo saltando dispatch falla como debe. spirv-val Vulkan1.3 pasa. Logs y hashes en
+  out/f32-preflight/compute-final.txt, negative-skip.txt, executed-result.json;
+  procedencia del build/objetos en out/f32-bootstrap/provenance.json.
+- Comando reproducible y limites en docs/f32-video-core-cut.md; resultado versionado en
+  docs/f32-first-executed.json. Se elige exportar frontera GPU del replay antes seq96/draw83
+  para la escena real; aun pendiente. La constante CPU extraida no representa ese RT.
+- F3.2 abierta: segundo CS, imagen storage, compute->compute, alias/mutaciones, caches
+  BufferCache/TextureCache, indirectos y Switch. No se acredita correccion visual ni
+  conservacion de hashes de escena. Candidato F2.2 y FTP intactos.

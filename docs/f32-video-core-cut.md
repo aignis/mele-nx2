@@ -1,6 +1,8 @@
 # F3.2: primer corte offscreen, dependencias verificadas
 
-Estado 22-nov: preflight de fuentes terminado; banco no integrado ni ejecutado.
+Estado 22-nov: bootstrap offscreen y primer CS original ejecutados en PC con datos
+controlados. F3.2 sigue abierta: segundo CS, caches de recursos, imagen storage,
+compute->compute, alias y escena real pendientes.
 Responsable E1. Referencia upstream local: shadPS4 `9ac8b23bdc0f278d5b41ae5b0181cf142deba0f9`.
 Se conserva `me1_replay` como referencia. El candidato FTP F2.2 no cambia.
 
@@ -74,3 +76,81 @@ El extent en bytes se obtendra de los descriptores y tiling, no de ancho*alto de
 Siguiente bloque: bootstrap offscreen y adaptador de memoria guest, reutilizando las
 clases upstream; despues una frontera CS con productores/consumidores y controles de
 alias. No ampliar el replay como renderer en vivo ni sustituir el CS por copia Vulkan.
+
+
+## Primer bloque compilado y ejecutado (22-nov)
+
+`renderer/offscreen/bootstrap.cpp`, `guest_memory.h` y `compute_case.h` forman un banco
+independiente. No modifica el replay, el NRO F2.2 ni los archivos del FTP. La compilacion
+incremental reutiliza las clases originales Instance, Scheduler, Runtime, Buffer,
+DescriptorHeap y ComputePipeline y las funciones TranslateProgram / EmitSPIRV.
+El bootstrap completa el constructor headless con el cuerpo de inicializacion de
+dispositivo del constructor de ventana, sin crear ventana, Presenter ni estado ImGui.
+La copia adaptada se genera fuera de Git y conserva el SPDX upstream.
+
+Se reutilizan los objetos COFF del build local de shadPS4, sin main ni vk_instance;
+el segundo se recompila con la adaptacion. `out/f32-bootstrap/provenance.json` registra
+commit upstream, cambios locales preexistentes, fuente Instance y SHA-256 de cada objeto.
+Es un banco incremental PC que requiere ese build, no un port autocontenido ni un target
+Switch. Las modificaciones locales anteriores de framecap/memoria no se alteran.
+El shader se compila con el recompilador upstream del mismo banco, no con el archivo C
+ABI de F2.2. No se usa el parcheo heuristico de punteros del antiguo framecap_runner.
+
+### Comando reproducible desde la raiz de me1-sw2
+
+```powershell
+python out/wt-job-memory/scripts/extract_f32_guest_range.py --capture out/jobdump/run-20261121-menu2/flip_2268.me1cap --guest 0x50d9f340 --size 1152 --out out/f32-preflight/const-full.bin
+python out/wt-job-memory/scripts/build_f32_offscreen.py --upstream C:/src/shadPS4 --out out/f32-bootstrap --request out/shader-package-corrected/requests/request-56.me1req --constant out/f32-preflight/const-full.bin
+```
+
+Requiere clang-cl, llvm-lib y lld-link instalados; incluye y enlaza las dependencias del
+`C:/src/shadPS4/build/build.ninja` existente. `bootstrap.cpp` tambien puede ejecutarse sin
+argumentos para comprobar solo memoria y el fill/readback mediante Runtime.
+
+### Resultado ejecutado y limites
+
+- GPU NVIDIA GeForce RTX 2080 Ti. SPIR-V validado con spirv-val para Vulkan 1.3.
+- Memoria guest: direccion host distinta de guest, lectura/escritura que cruza pagina,
+  propietario externo liberado y siete controles negativos de rangos/mapeos. Las
+  escrituras invalidas no modifican parcialmente el backing.
+- El adaptador conserva backing compartido y traduce rangos con comprobacion de overflow;
+  Translate exige un unico rango de backing. Este corte admite descriptores inline. La
+  compilacion de SRT indirectas sigue pendiente de adaptar; el banco no se ofrece como
+  cargador seguro de solicitudes arbitrarias ni integra aun Core::Memory/PageManager.
+- GCN de request-56: CS `0x4b803f00`, SHA-256
+  `79c8da4b17e864dce55e1e842e51aca77e65af6bb384a1642515717d898e1c60`.
+  Se entrega al compilador mediante un span host traducido y acotado; el pgm_base y
+  los bindings conservan direcciones guest. No se reconoce la firma para elegir una
+  operacion sustituta. El oracle de copia pertenece exclusivamente a esta fixture.
+- Recursos efectivos: constante 1152 B en `0x50d9f340`, fuente 8355840 B en `0x7cb68000`,
+  destino 8355840 B en `0x7c370000` y flatbuf real de los user registers.
+  Fuente inicializada con patron conocido; destino inicializado a 0xcd. Ningun recurso dummy.
+- Un dispatch 1x1x1, workgroup original 64x1x1. Comparados los 8355840 bytes del destino:
+  primeros 256 coinciden con la fuente y los 8355584 restantes conservan 0xcd. Readback
+  invalidado y escritura de vuelta al backing guest tambien comparada byte a byte.
+- Se preservan los recursos hasta Scheduler::Finish. Hay flush de escrituras host,
+  barrera host->compute, seguimiento de accesos Runtime, barrera compute->host,
+  finalizacion y invalidate antes de lectura CPU.
+- Se llama directamente a ComputePipeline/dispatch. ExecuteShaderHLE y las tres
+  heuristicas IsComputeImageCopy/MetaClear/ImageClear no forman parte del recorrido.
+  Control negativo `ME1_F32_SKIP_DISPATCH=1`: termina con exit 1 y fallo de comparacion,
+  confirmando que el patron no aparece sin ejecutar el shader.
+
+Evidencia: `out/f32-preflight/compute-final.txt`, `negative-skip.txt`, `spirv-val.txt`,
+`executed-result.json`, `const-full.bin.json` y `out/f32-bootstrap/provenance.json`.
+Resumen versionado: `docs/f32-first-executed.json`. No se atribuye un rendimiento ni
+una mejora visual a este banco. No se han vuelto a ejecutar las series de replay.
+DescriptorHeap y VkPipelineCache se usan para el pipeline del caso; las caches
+BufferCache/TextureCache y la ruta Liverpool completa todavia no estan conectadas.
+
+### Procedencia elegida para la frontera del draw82
+
+Se elige exportar la frontera GPU del replay de referencia justo antes de seq96 / draw83,
+despues de sus productores hasta draw82, en `flip_2268` de `run-20261121-menu2`.
+La exportacion debera registrar direccion guest, formato, pitch, tiling, extension completa,
+orden y hashes; la preparacion tiled se reutilizara de TileManager. Esa exportacion GPU
+esta pendiente: `const-full.bin` es solamente backing CPU del buffer constante en el
+mismo flip (offset de fichero 917066084), no el RT del draw82.
+El primer resultado ejecutado usa una fuente sintetica conocida, no afirma que copie la
+escena real ni valida Shepard. Correccion visual y conservacion de hashes siguen pendientes
+por separado. El criterio de dos CS de la decision 261 aun no se considera alcanzado.

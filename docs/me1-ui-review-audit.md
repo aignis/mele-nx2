@@ -332,7 +332,7 @@ Corte del 22 de noviembre de 2026. Los cambios de implementación citados perten
 | F2.2b | Persistir con identidad, integridad, limites y recuperacion | Validado PC: 19 controles, reemplazo y archivo caliente; consola pendiente | E1 | docs/pipeline-cache.md; faults-final.txt; ram-counters.txt | bbd8e41 | Comprobar carga/guardado real en SD y UUIDs OunceVK |
 | F2.1a | Producir blobs con la ABI del destino | 112 variantes AArch64 producidas y resueltas sin traducir al verificar | E1 | native-package/sdmc/producer.txt; manifest.json | bbd8e41 | Validacion grafica en consola, sin exigir el mismo paquete PC |
 | F3.1 | Consultar capacidades reales e importar un rango pequeno | Pendiente | E1 | Decision 232, OunceVK 20261117.1 | — | Coherencia CPU/GPU y coste con presupuesto de uploads |
-| F3.2 | Integrar Liverpool, Rasterizer, Scheduler/Runtime y caches | Preflight de dependencias cotejado; banco offscreen pendiente | E1 | Auditoria, fase 3 y decision 232 | — | Backend persistente, invalidacion y tiempo total |
+| F3.2 | Integrar Liverpool, Rasterizer, Scheduler/Runtime y caches | Bootstrap y primer CS con datos conocidos ejecutados PC; F3.2 abierta | E1 | Auditoria, fase 3 y decision 232 | — | Backend persistente, invalidacion y tiempo total |
 | DRV1 | Medir reservas host y Vulkan en el heap compartido | Parcial local | E1 | 4d5d56d, decision 228 | 4d5d56d | Pendiente del juego, evitar sumar respaldos compartidos |
 | DRV2 | Sondear limites por tipo y revisar topes con evidencia | Pendiente | E1 | Auditoria actualizada, decision 232 | — | Banco en consola, mantener presupuesto hasta medir |
 | DRV3 | Exponer importacion guest y verificar coherencia cpu_cached | Pendiente | E1 | Decision 232 | — | Capacidades reales y prueba de rango pequeno antes del driver |
@@ -474,3 +474,16 @@ PageManager, sparse/BDA y bypass de HLE/heuristicas de copia requieren adaptacio
 El orden de copia de flip_2268 esta cotejado solo en el replay historico. No se ha ejecutado
 el backend upstream ni validado un segundo CS, alias o mutaciones. Correccion visual,
 conservacion de hashes y consola tienen estados separados en el plan de comprobaciones.
+
+
+### F3.2, primer resultado ejecutado 22-nov
+
+E1 integra el bootstrap PC y adaptador guest acotado con clases upstream. El CS original
+0x4b803f00 se traduce y ejecuta sin HLE; destino completo 8355840 B comparado (256 copiados,
+resto sentinel). Pasan siete guardas de memoria y el control negativo sin dispatch falla
+como debe. Comandos, procedencia y limites en `docs/f32-video-core-cut.md`; resumen en
+`docs/f32-first-executed.json`. Segundo CS, storage image, compute->compute, caches de
+recursos y adaptacion de accesos indirectos siguen pendientes. Para draw82 se elige exportar
+la frontera GPU del replay antes de seq96/draw83; exportacion aun pendiente. No hay nueva
+validacion visual ni hashes de escena, ni prueba de Switch. Responsable E1; cierre del
+primer criterio de decision 261 exige dos CS distintos con bytes correctos.
