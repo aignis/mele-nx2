@@ -2099,3 +2099,10 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   Memoria guest no identidad es dependencia obligatoria, no un fallback oculto.
 - E3 continua experimento; E1 vuelve a contratos shaders, fuentes congeladas,
   presupuestos/medicion y CPU. Referencia actual/F22 y ambos backends conservados.
+
+### 22-nov: E3 BDA/GCN v4 verificados en Switch 2
+- Originales preservados: V:/masseffect/me1-sw2/out/console/e3-gpu-read-20261122-225452; cinco hashes en docs/switch-gpu-results.json.
+- IDs E3-F952-BDA-v4 y E3-F952-GCN-v4; nueve casos BDA PASS; GCN PASS con 8355840 bytes y readback SHA-256 06884e7b2adcd5db6c8a6f7f9ebb2a66e10e5e59f116dc70800b72e511917253, igual a fixture.
+- VMA BDA: allocations4489584/bloques67141632 B; GCN: allocations41781504/bloques50267264 B. No acredita pico/consumo total.
+- VALIDATION enabled=0; sin evidencia Vulkan/sync validada en consola. Sin Rasterizer/cache completos, draws, imagenes, GC ni estabilidad prolongada.
+- Siguiente corte propuesto, sin implementar: docs/upstream-draw-compute-draw-plan.md. Sin repetir pruebas ni incorporar dumps/binarios.

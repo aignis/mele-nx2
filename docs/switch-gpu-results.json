@@ -1,0 +1,62 @@
+{
+  "switch_executed": true,
+  "artifact_revision": "c6e557f91a66efdd5cb8fa2b085f6bebe7ee30ea",
+  "transfer_record": "docs/switch-gpu-transfer.json",
+  "originals": "V:\\masseffect\\me1-sw2\\out\\console\\e3-gpu-read-20261122-225452",
+  "files": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\console\\e3-gpu-read-20261122-225452\\ME1-BDA-F952-driver.txt",
+      "bytes": 251,
+      "sha256": "d69f128f3c61aa971b9eea2af581b7b1d8b1e70561206e1c07bc1b2748ec1041"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\console\\e3-gpu-read-20261122-225452\\ME1-BDA-F952.txt",
+      "bytes": 1356,
+      "sha256": "75fea170cb8bdf304753d3a28c4fde6e7db93ca93a52ed757ec20bf6ffc3e965"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\console\\e3-gpu-read-20261122-225452\\ME1-GCN-F952-driver.txt",
+      "bytes": 251,
+      "sha256": "a85cc1771927718875474b3e846836dcae4fd5fa127dd52581846f915acea518"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\console\\e3-gpu-read-20261122-225452\\ME1-GCN-F952-output.bin",
+      "bytes": 8355840,
+      "sha256": "06884e7b2adcd5db6c8a6f7f9ebb2a66e10e5e59f116dc70800b72e511917253"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\console\\e3-gpu-read-20261122-225452\\ME1-GCN-F952.txt",
+      "bytes": 1008,
+      "sha256": "c01ff20ce4351ee6c2b6498af0de11534f1eaf5860185c3331275042bd3c9bff"
+    }
+  ],
+  "build_ids": [
+    "E3-F952-BDA-v4",
+    "E3-F952-GCN-v4"
+  ],
+  "bda_cases": 9,
+  "gcn_bytes": 8355840,
+  "gcn_readback_sha256": "06884e7b2adcd5db6c8a6f7f9ebb2a66e10e5e59f116dc70800b72e511917253",
+  "vma": {
+    "bda": {
+      "blocks": 3,
+      "allocations": 8,
+      "allocation_bytes": 4489584,
+      "block_bytes": 67141632
+    },
+    "gcn": {
+      "blocks": 4,
+      "allocations": 7,
+      "allocation_bytes": 41781504,
+      "block_bytes": 50267264
+    }
+  },
+  "validation_enabled": false,
+  "limitations": [
+    "No Vulkan/synchronization validation on Switch; errors=0 is not validation evidence",
+    "VMA figures are instantaneous allocator statistics, not peak/total/free system memory",
+    "No full Rasterizer/BufferCache instantiated; no draws or image output",
+    "Single reported run each; no longevity, pressure, GC or asynchronous readback coverage",
+    "Driver warns NVK is not a conformant Vulkan implementation"
+  ]
+}

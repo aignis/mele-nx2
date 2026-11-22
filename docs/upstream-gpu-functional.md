@@ -4,6 +4,8 @@ Base ea9d1a1; rama e3/upstream-switch-experiment, raiz comprobada V:/masseffect/
 
 ## Resultado vigente
 
+Actualizacion Switch posterior al corte PC: ambos NRO v4 ejecutados; evidencia y limites en docs/switch-gpu-results.json y seccion final. Las menciones sin ejecucion/transferencia mas abajo describen el checkpoint de preparacion historico.
+
 PC RTX 2080 Ti: tres positivos y cinco negativos pasan con VK_LAYER_KHRONOS_validation y validacion de sincronizacion activas, cero errores. Verificador independiente en scripts/verify_nonsparse_gpu.py; comandos, entorno, SHA-256, resultados y logs en out/e3-gpu-verification-final-v4-entropy/results.json. Tanto BDA como GCN declaran dominio guest de 32 bits, paginas de 16 KiB y buffers normales sin sparse. Los NRO v4 pasan check_nro junto con sus ELF, pero NO se han ejecutado en Switch ni transferido.
 
 El banco BDA es un shader sintetico de contrato. El otro ejecuta el CS GCN original de seq96, traducido desde 64 bytes inmutables, con su grid capturado 32640,1,1 y workgroup 64,1,1; copia completa de 8355840 bytes. La constante de 1152 bytes procede de la captura; el origen de 8355840 bytes es entrada CPU controlada, primero patron periodico y despues SHAKE256. El destino empieza como sentinel. No se acredita el productor draw82 ni fuente producida por draw vivo, imagen final, Rasterizer o backend completo.
@@ -82,3 +84,11 @@ SOURCE=out/e3-nonsparse-source/coherent; DOMAIN=out/e3-nonsparse-domain32; PC_BD
 Manifiesto versionado docs/upstream-gpu-functional.json. Hashes SHA-256 de fuentes miden bytes del checkout; se incluye tambien normalizacion LF para distinguirlos de blobs Git con conversion EOL. Las salidas viejas v1/v2/v3, smoke de un grupo y los intentos fallidos quedan como evidencia historica; no son la entrega vigente.
 
 Pendientes de integracion: portar el contrato de dominio a la ruta BDA original del emisor antes de habilitar DMA; conectar Core::Memory/PageManager/BufferCache/Rasterizer y consumidores f952 como conjunto con memoria no identidad; acotar streams y ownership de submits/recursos vivos; IRQ/WAIT/VideoOut; imagenes/alias; estabilidad y presupuesto en Switch. No se acredita equivalencia del renderer propio ni cierre de backend por estos bancos. Retirada e integracion solo despues de revision independiente y a traves de E1.
+
+## Switch 2: evidencia recuperada el 22-nov a las 22:54
+
+Originales conservados en V:/masseffect/me1-sw2/out/console/e3-gpu-read-20261122-225452. Se verificaron IDs E3-F952-BDA-v4 y E3-F952-GCN-v4; BDA_FUNCTION_PASS con nueve casos y GCN_GPU_PASS con 8355840 bytes comparados/copiados. Readback de 8355840 bytes SHA-256 06884e7b2adcd5db6c8a6f7f9ebb2a66e10e5e59f116dc70800b72e511917253, igual a la fixture empaquetada. Los cinco archivos originales, tamanos y hashes exactos constan en docs/switch-gpu-results.json. No se repitieron pruebas.
+
+Switch anuncia gates BDA/int64 y GCN int16/int8/storage8/storage16 activos; cola0 flags0xf, sparseBinding=1, sparseResidencyBuffer=0, sparse_requested=0. BDA VMA: 8 allocations/4489584 B, 3 bloques/67141632 B. GCN: 7 allocations/41781504 B, 4 bloques/50267264 B. Son estadisticas instantaneas del allocator, no pico total, memoria libre o consumo completo CPU/driver.
+
+Ambos informes terminan VALIDATION enabled=0 errors=0: no acredita validacion Vulkan/sync en Switch. stderr contiene aviso de NVK no conforme para uso de prueba y mensajes de cache; no se observa un error explicito de ejecucion en esos archivos. No hay codigo de retorno capturado ni marcador tras destruccion RAII. Los PASS y el readback acreditan estos bancos concretos, no estabilidad prolongada, GC, caches/Rasterizer completos ni renderer integrado. No son imagenes: no se genera PNG de datos SHAKE. Siguiente corte propuesto, sin implementar: docs/upstream-draw-compute-draw-plan.md.
