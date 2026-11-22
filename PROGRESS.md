@@ -2243,3 +2243,16 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - docs/pfof-integration.md contiene comandos, alcances y limites. Manifiesto del
   candidato historico declara PF/OF pendiente; sus3 archivos mantienen SHA.
   Opt-in --pfof; corpus/NRO historicos intactos, sin FTP. No se abre otro bloque.
+
+### 22-nov: relift PF/OF experimental detenido por revision341
+- Rama e1/pfof-candidate; salidas pfof-game-candidate{,-v2,-v3} preservadas como
+  experimentos bloqueados, NO candidatos aprobados ni runtime promovido.
+- Emision completa conserva70119 funciones/6584913 instrucciones. Adaptador
+  ampliado detecta512 wrappers sin x86 y conserva sus cuerpos flag-neutral;
+  se reutiliza disasm.Decode existente para INSERTQ en3 sitios. Controles
+  dirigidos rechazan las dos versiones previas del adaptador. Sin exclusiones.
+- Banco0xb9c30 conserva32 casos x86/AArch64 con contexto real; intento previo
+  atrapaba memset de libc por error del banco, corregido sin sustituirlo.
+- Revision341 exige accessor soloASM, contrato/guard x87-MMX-MXCSR-DF y cruces
+  productor/consumidor emitidos antes de promover o volver a regenerar corpus.
+  06e57b3/7f00399 y evidencias anteriores permanecen inmutables. Sin FTP.
