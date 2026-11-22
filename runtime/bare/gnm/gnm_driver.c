@@ -93,6 +93,7 @@ static int64_t sh(uint64_t op, void *blk);   /* semihosting, defined below */
 #define LIVE_PATH_MAX 512
 static char live_frame_path[LIVE_PATH_MAX], live_seq_path[LIVE_PATH_MAX];
 static uint32_t live_frame_len, live_seq_len;
+static uint8_t live_enabled;   /* only when the cmdline carries ME1_LIVE_DIR= (run-runtime.ps1); the NRO never does */
 static int live_paths_ready;
 static uint8_t pm4_ring[PM4_RING_BYTES];
 static uint32_t pm4_ring_len;
@@ -139,21 +140,24 @@ static void live_paths_init(void) {
             const char *v = cmd + i + j;
             uint32_t vn = 0;
             while (v[vn] && v[vn] != ' ') vn++;
-            if (vn) { dir = v; dn = vn; }
+            if (vn) { dir = v; dn = vn; live_enabled = 1; }
             break;
         }
     }
     live_frame_len = live_join(live_frame_path, dir, dn, "me1_frame.pm4");
     live_seq_len = live_join(live_seq_path, dir, dn, "me1_seq");
     live_paths_ready = 1;
-    me1_puts("[live] frame path ");
-    me1_puts(live_frame_path);
-    me1_puts("\n");
+    if (live_enabled) {
+        me1_puts("[live] frame path ");
+        me1_puts(live_frame_path);
+        me1_puts("\n");
+    }
 }
 
 static void live_flush(void) {
     uint32_t len = pm4_ring_len;
     if (!live_paths_ready) live_paths_init();
+    if (!live_enabled) { pm4_ring_len = 0; return; }   /* no live feed: no failing open per flip, ring does not grow */
     uint64_t ob[3] = {(uint64_t)(uintptr_t)live_frame_path, 5, live_frame_len};
     int64_t fd = sh(0x01, ob);                      /* SYS_OPEN, binary write */
     if (fd < 0) {

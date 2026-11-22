@@ -4453,14 +4453,29 @@ namespace {
 struct GfxState {
     JobRenderer renderer;
     uint32_t attempts = 0, presented = 0, failed = 0;
+    uint32_t skipped = 0;          // flips dropped because the previous job had finished less than kGfxMinGapMs ago
+    uint32_t fail_streak = 0;      // consecutive failed jobs
+    uint64_t last_done_ns = 0;     // end of the last job (0 = none yet)
+    uint64_t retry_after_ns = 0;   // failure back-off: no job before this time
     bool stop = false;
 };
 GfxState* g_gfx = nullptr;
 #ifndef LIFT_GFX_SETTLE
 #define LIFT_GFX_SETTLE 64
 #endif
-constexpr uint32_t kGfxMaxPresents = 6;    // frames with draws shown before the sink goes quiet
-constexpr uint32_t kGfxMaxFailures = 40;   // flips without a recognised draw logged before going quiet
+// Flip policy (decision #112): a job costs ~10 s on the console and the guest is blocked while it runs, so rendering
+// every flip would starve the guest (the menu needs ~2000 flips). Only the flip that arrives once the previous job has
+// finished AND the guest has run kGfxMinGapMs since then is rendered; the flips in between are dropped (counted).
+// Failures never silence the sink: they are logged in a bounded way (first kGfxLogFirstFailures, then every
+// kGfxLogEveryFailures-th), after kGfxBackoffAfter consecutive failures retries are spaced kGfxBackoffMs apart, and a
+// lost device (VkResult -4) stops rendering for good (the guest keeps running).
+#ifndef LIFT_GFX_MIN_GAP_MS
+#define LIFT_GFX_MIN_GAP_MS 4000
+#endif
+constexpr uint64_t kGfxMinGapMs = LIFT_GFX_MIN_GAP_MS;
+constexpr uint32_t kGfxLogFirstFailures = 20, kGfxLogEveryFailures = 50, kGfxBackoffAfter = 20;
+constexpr uint64_t kGfxBackoffMs = 30000;
+uint64_t gfx_now_ns() { return armTicksToNs(armGetSystemTick()); }
 constexpr size_t kGfxStack = 32u << 20;
 
 struct GfxCall { const LiftRenderJob* job; std::string hash; std::string error; };
@@ -4477,7 +4492,11 @@ void gfx_thread(void* arg) {
 void gfx_sink(const LiftRenderJob* job, void*) {
     GfxState& g = *g_gfx;
     if (g.stop || replay_plus_pressed()) { g.stop = true; return; }
-    if (g.presented >= kGfxMaxPresents || g.failed >= kGfxMaxFailures) return;
+    const uint64_t now = gfx_now_ns();
+    if ((g.last_done_ns && now - g.last_done_ns < kGfxMinGapMs * 1000000ull) || now < g.retry_after_ns) {
+        if ((++g.skipped & 0x3ff) == 1) printf("GFX_SKIP flips_dropped=%u presented=%u failed=%u\n", g.skipped, g.presented, g.failed);
+        return;
+    }
     ++g.attempts;
     // The job runs synchronously inside SubmitFlip: the fibers (Bink decoder workers, slots 16/17) are cooperative and only
     // advance while this one yields, so on a slow console the movie planes can still be half written when the flip arrives
@@ -4492,6 +4511,7 @@ void gfx_sink(const LiftRenderJob* job, void*) {
     if (!stack || R_FAILED(threadCreate(&t, gfx_thread, &call, stack, kGfxStack, 0x2C, -2))) {
         printf("GFX_JOB flip=%llu thread create failed\n", (unsigned long long)job->flip_id);
         ++g.failed;
+        g.last_done_ns = gfx_now_ns();
         free(stack);
         return;
     }
@@ -4499,13 +4519,24 @@ void gfx_sink(const LiftRenderJob* job, void*) {
     threadWaitForExit(&t);
     threadClose(&t);
     free(stack);
+    g.last_done_ns = gfx_now_ns();
     if (call.error.empty()) {
+        g.fail_streak = 0;
         ++g.presented;
         printf("GFX_JOB flip=%llu spans=%u OK hash=%s presented=%u\n", (unsigned long long)job->flip_id,
                job->span_count, call.hash.c_str(), g.presented);
         lift_early_mark("GFX_JOB_OK");
     } else {
         ++g.failed;
+        ++g.fail_streak;
+        if (call.error.find("VkResult=-4") != std::string::npos) {
+            g.stop = true;   // device lost: nothing more can be rendered, keep the guest running
+            printf("GFX_STOP device lost after flip=%llu (presented=%u failed=%u)\n", (unsigned long long)job->flip_id, g.presented, g.failed);
+        } else if (g.fail_streak >= kGfxBackoffAfter) {
+            g.retry_after_ns = g.last_done_ns + kGfxBackoffMs * 1000000ull;
+        }
+        const bool log_this = g.failed <= kGfxLogFirstFailures || (g.failed % kGfxLogEveryFailures) == 0;
+        if (!log_this) { lift_log_flush(); return; }
         {   // GPU channel error type (info32: 8 idle timeout, 13 GR exception, 31 MMU fault, 32 PBDMA), see ouncevk_channel_tap.c
             LoCh ce{};
             if (lo_ouncevk_channel_error(&ce)) {

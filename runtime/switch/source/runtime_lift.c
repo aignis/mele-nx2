@@ -65,6 +65,9 @@ extern int lift_log_attach_nxlink(void);
 extern void lift_log_flush(void);
 #ifdef LIFT_GFX
 extern void lift_gfx_install(const uint8_t *guest, uint64_t guest_size, uint32_t present_frames);
+#ifndef LIFT_GFX_PRESENT_FRAMES
+#define LIFT_GFX_PRESENT_FRAMES 2u   /* present each rendered flip once per swapchain image, not 240x (decision #112) */
+#endif
 #endif
 extern int lift_sampler_start(void);
 extern void lift_fios_selfcheck(void);
@@ -208,7 +211,7 @@ int main(void) {
     if (stop_here(3)) return 0;
 #ifdef LIFT_GFX
     /* GFX variant: every VideoOut flip becomes a render job replayed and shown by renderer/replay (opt-in, GFX=1) */
-    lift_gfx_install(guest, LIFT_GUEST_SIZE, 240u);
+    lift_gfx_install(guest, LIFT_GUEST_SIZE, LIFT_GFX_PRESENT_FRAMES);
     mark("LIFT_GFX_SINK_ON");
 #endif
 
