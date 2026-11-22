@@ -4888,7 +4888,7 @@ GfxState* g_gfx = nullptr;
 #ifndef LIFT_GFX_MIN_GAP_MS
 #define LIFT_GFX_MIN_GAP_MS 4000
 #endif
-constexpr uint64_t kGfxMovieGapMs = 4000;
+constexpr uint64_t kGfxMovieGapMs = 0;
 constexpr uint64_t kGfxUiGapMs = 0;
 constexpr uint32_t kGfxLogFirstFailures = 20, kGfxLogEveryFailures = 50, kGfxBackoffAfter = 20;
 constexpr uint64_t kGfxBackoffMs = 30000;
