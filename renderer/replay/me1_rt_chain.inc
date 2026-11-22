@@ -35,6 +35,10 @@ struct SampledTex {
     }
 };
 
+struct ChainTextureTransferFailure : std::runtime_error {
+    using std::runtime_error::runtime_error;
+};
+
 struct GuestTextureCache {
     using Key = std::array<uint64_t, 13>;
     struct Entry {
@@ -224,7 +228,10 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         ? &cache->guest_textures : nullptr;
     std::vector<std::unique_ptr<SampledTex>> transient_textures;
     VkBufferResource staging{};
-    VkDeviceSize staging_capacity = 0, staging_bytes = 0;
+    constexpr VkDeviceSize staging_budget = 4u << 20;
+    // 768 is divisible by 4 and by the texel/block sizes, including 3-, 6- and 12-byte formats.
+    constexpr VkDeviceSize staging_alignment = 768;
+    VkDeviceSize staging_capacity = 0, staging_bytes = 0, staging_cursor = 0;
     void* staging_map = nullptr;
     VkCommandBuffer texture_cmd = VK_NULL_HANDLE;
     const auto release_staging = [&] {
@@ -339,12 +346,10 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         };
         VkCommandBufferAllocateInfo cai{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
         cai.commandPool = ctx.command_pool; cai.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY; cai.commandBufferCount = 1;
-        VkCommandBuffer upload_cmd = VK_NULL_HANDLE, cmd = VK_NULL_HANDLE;
-        vk_check(vkAllocateCommandBuffers(device, &cai, &upload_cmd), "vkAllocateCommandBuffers(upload)");
+        VkCommandBuffer cmd = VK_NULL_HANDLE;
         vk_check(vkAllocateCommandBuffers(device, &cai, &cmd), "vkAllocateCommandBuffers(chain)");
-        cleanup.push_back([&] { VkCommandBuffer c[2] = {upload_cmd, cmd}; vkFreeCommandBuffers(device, ctx.command_pool, 2, c); });
+        cleanup.push_back([&, cmd] { vkFreeCommandBuffers(device, ctx.command_pool, 1, &cmd); });
         VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
-        vk_check(vkBeginCommandBuffer(upload_cmd, &begin), "vkBeginCommandBuffer(upload)");
         vk_check(vkBeginCommandBuffer(cmd, &begin), "vkBeginCommandBuffer(chain)");
 
         const auto transition = [&](VkCommandBuffer c, VkImage img, VkImageAspectFlags aspect, VkImageLayout from,
@@ -370,9 +375,8 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                                                                           VK_BUFFER_USAGE_STORAGE_BUFFER_BIT));
         // 1x1 white RGBA8 dummy texture.
         std::map<GuestTextureCache::Key, VkImageView> tex_cache;
-        const auto upload_texture = [&](uint32_t w, uint32_t h, uint32_t row_len, VkFormat format, VkComponentMapping comps,
-                                        const std::vector<uint8_t>& bytes, uint32_t layers, uint64_t source_bytes,
-                                        bool& retain) {
+        const auto make_texture = [&](uint32_t w, uint32_t h, VkFormat format, VkComponentMapping comps,
+                                      uint32_t layers, uint64_t source_bytes, bool& retain) {
             auto image = std::make_unique<SampledTex>(device);
             VkImageResource& t = image->resource;
             const bool cube = layers == 6;
@@ -396,61 +400,68 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             vi.image = t.image; vi.viewType = cube ? VK_IMAGE_VIEW_TYPE_CUBE : VK_IMAGE_VIEW_TYPE_2D; vi.format = format; vi.components = comps;
             vi.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, layers};
             vk_check(vkCreateImageView(device, &vi, nullptr, &t.view), "vkCreateImageView(tex)");
-            // Reuse staging after the GPU has consumed it.
-            if (staging_capacity < bytes.size()) {
-                release_staging();
-                staging_capacity = std::max<size_t>(bytes.size(), 4u * 1024 * 1024);
-                staging = make_buffer(device, physical, staging_capacity, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
-                                      VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
-                VkMemoryRequirements requirements{};
-                vkGetBufferMemoryRequirements(device, staging.buffer, &requirements);
-                staging_bytes = requirements.size;
-                const VkResult mapped = vkMapMemory(device, staging.memory, 0, staging_capacity, 0, &staging_map);
-                if (mapped != VK_SUCCESS) release_staging();
-                vk_check(mapped, "vkMapMemory(tex staging)");
-            }
-            note_texture_peak(req.size + (retain ? source_bytes : 0));
-            std::memcpy(staging_map, bytes.data(), bytes.size());
+            return image;
+        };
+        const auto flush_texture_batch = [&] {
+            if (!texture_cmd) return;
+            vk_check(vkEndCommandBuffer(texture_cmd), "vkEndCommandBuffer(texture batch)");
+            VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+            submit.commandBufferCount = 1;
+            submit.pCommandBuffers = &texture_cmd;
+            vk_check(vkQueueSubmit(ctx.queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit(texture batch)");
+            ++stats.texture_waits;
+            vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(texture batch)");
+            vkFreeCommandBuffers(device, ctx.command_pool, 1, &texture_cmd);
+            texture_cmd = VK_NULL_HANDLE;
+            staging_cursor = 0;
+        };
+        const auto queue_texture = [&](VkImage image, uint32_t w, uint32_t h, uint32_t row_len, uint32_t layers,
+                                       const std::vector<uint8_t>& bytes) {
+            const VkDeviceSize batch_limit = std::max(staging_budget, VkDeviceSize(bytes.size()));
+            VkDeviceSize offset = (staging_cursor + staging_alignment - 1) / staging_alignment * staging_alignment;
             try {
-                VkCommandBufferAllocateInfo uca{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
-                uca.commandPool = ctx.command_pool; uca.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY; uca.commandBufferCount = 1;
-                vk_check(vkAllocateCommandBuffers(device, &uca, &texture_cmd), "vkAllocateCommandBuffers(tex)");
-                const VkCommandBuffer ucmd = texture_cmd;
-                VkCommandBufferBeginInfo ubegin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
-                ubegin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
-                vk_check(vkBeginCommandBuffer(ucmd, &ubegin), "vkBeginCommandBuffer(tex)");
-                transition(ucmd, t.image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED,
-                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, layers);
-                std::vector<VkBufferImageCopy> copies(layers);
-                for (uint32_t f = 0; f < layers; ++f) {
-                    VkBufferImageCopy& copy = copies[f];
-                    copy.bufferOffset = static_cast<VkDeviceSize>(bytes.size() / layers) * f;
-                    copy.bufferRowLength = row_len == w ? 0 : row_len;
-                    copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, f, 1};
-                    copy.imageExtent = {w, h, 1};
+                if (offset + bytes.size() > batch_limit || staging_capacity < bytes.size()) {
+                    flush_texture_batch();
+                    offset = 0;
                 }
-                vkCmdCopyBufferToImage(ucmd, staging.buffer, t.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, layers, copies.data());
-                transition(ucmd, t.image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-                           VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, layers);
-                vk_check(vkEndCommandBuffer(ucmd), "vkEndCommandBuffer(tex)");
-                VkSubmitInfo usub{VK_STRUCTURE_TYPE_SUBMIT_INFO};
-                usub.commandBufferCount = 1; usub.pCommandBuffers = &ucmd;
-                vk_check(vkQueueSubmit(ctx.queue, 1, &usub, VK_NULL_HANDLE), "vkQueueSubmit(tex)");
-                ++stats.texture_waits;
-                vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(tex)");
-                vkFreeCommandBuffers(device, ctx.command_pool, 1, &texture_cmd);
-                texture_cmd = VK_NULL_HANDLE;
-            } catch (...) {
-                if (texture_cmd) {
-                    vkQueueWaitIdle(ctx.queue);
-                    vkFreeCommandBuffers(device, ctx.command_pool, 1, &texture_cmd);
-                    texture_cmd = VK_NULL_HANDLE;
+                if (staging_capacity < bytes.size()) {
+                    release_staging();
+                    staging_capacity = batch_limit;
+                    staging = make_buffer(device, physical, staging_capacity, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
+                                          VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+                    VkMemoryRequirements req{};
+                    vkGetBufferMemoryRequirements(device, staging.buffer, &req);
+                    staging_bytes = req.size;
+                    vk_check(vkMapMemory(device, staging.memory, 0, staging_capacity, 0, &staging_map), "vkMapMemory(texture batch)");
                 }
-                throw;
+                if (!texture_cmd) {
+                    vk_check(vkAllocateCommandBuffers(device, &cai, &texture_cmd), "vkAllocateCommandBuffers(texture batch)");
+                    VkCommandBufferBeginInfo ubegin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+                    ubegin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+                    vk_check(vkBeginCommandBuffer(texture_cmd, &ubegin), "vkBeginCommandBuffer(texture batch)");
+                }
+            } catch (const std::exception& e) {
+                // Once a batch fails, none of its pending images may be reused by later draws or jobs.
+                throw ChainTextureTransferFailure(e.what());
             }
+            note_texture_peak();
+            std::memcpy(static_cast<uint8_t*>(staging_map) + offset, bytes.data(), bytes.size());
+            staging_cursor = offset + bytes.size();
+            transition(texture_cmd, image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED,
+                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, layers);
+            std::array<VkBufferImageCopy, 6> copies{};
+            for (uint32_t f = 0; f < layers; ++f) {
+                VkBufferImageCopy& copy = copies[f];
+                copy.bufferOffset = offset + static_cast<VkDeviceSize>(bytes.size() / layers) * f;
+                copy.bufferRowLength = row_len == w ? 0 : row_len;
+                copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, f, 1};
+                copy.imageExtent = {w, h, 1};
+            }
+            vkCmdCopyBufferToImage(texture_cmd, staging.buffer, image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, layers, copies.data());
+            transition(texture_cmd, image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                       VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, layers);
             ++stats.texture_uploads;
             stats.texture_upload_bytes += bytes.size();
-            return image;
         };
         const auto keep_transient = [&](std::unique_ptr<SampledTex> image) {
             const VkImageView view = image->resource.view;
@@ -459,8 +470,10 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             return view;
         };
         bool keep_dummy = false;
-        const VkImageView dummy_tex = keep_transient(upload_texture(1, 1, 1, VK_FORMAT_R8G8B8A8_UNORM,
-            {}, std::vector<uint8_t>(4, 255), 1, 0, keep_dummy));
+        auto dummy = make_texture(1, 1, VK_FORMAT_R8G8B8A8_UNORM, {}, 1, 0, keep_dummy);
+        const VkImage dummy_image = dummy->resource.image;
+        const VkImageView dummy_tex = keep_transient(std::move(dummy));
+        queue_texture(dummy_image, 1, 1, 1, 1, std::vector<uint8_t>(4, 255));
         const auto sample_guest = [&](const gcn_image_desc& im, const GuestTextureSource& src, VkFormat format, bool* first = nullptr) {
             VkComponentMapping comps{};
             try { comps = gcn_component_mapping(im); } catch (...) {}
@@ -507,14 +520,15 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     bytes.insert(bytes.end(), face.begin(), face.end());
                 }
             }
-            auto image = upload_texture(im.width, im.height, im.pitch, format, comps, bytes, src.layers,
-                                        snapshot.capacity(), retain);
+            auto image = make_texture(im.width, im.height, format, comps, src.layers, snapshot.capacity(), retain);
+            const VkImage handle = image->resource.image;
             const VkImageView view = image->resource.view;
             if (retain) {
                 auto it = guest_textures->entries.emplace(key, GuestTextureCache::Entry{
                     std::move(image), std::move(snapshot), cache->job}).first;
                 guest_textures->resident += it->second.bytes();
             } else keep_transient(std::move(image));
+            queue_texture(handle, im.width, im.height, im.pitch, src.layers, bytes);
             tex_cache.emplace(key, view);
             if (trace) REPLAY_LOG << "CHAIN_GUEST_TEXTURE upload base=0x" << std::hex << src.base << std::dec
                                   << " bytes=" << bytes.size() << " retained=" << retain << "\n";
@@ -845,6 +859,8 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                             ii.imageView = view;
                             ++stats.guest_sampled;
                             if (first) ++stats.cube_sampled;
+                        } catch (const ChainTextureTransferFailure&) {
+                            throw;
                         } catch (const std::exception& e) {
                             ++stats.dummy_sampled;
                             ++stats.cube_failed;
@@ -1100,6 +1116,8 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                                    VK_ACCESS_MEMORY_WRITE_BIT, VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT};
                 vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, 0, 1, &mb, 0, nullptr, 0, nullptr);
                 ++stats.drawn;
+            } catch (const ChainTextureTransferFailure&) {
+                throw;
             } catch (const std::exception& e) {
                 ++stats.skipped;
                 stats.failures.push_back("draw " + std::to_string(i) + ": " + e.what());
@@ -1191,11 +1209,12 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             dumps.push_back(dmp);
         }
         (void)can_blit;
-        vk_check(vkEndCommandBuffer(upload_cmd), "vkEndCommandBuffer(upload)");
+        if (texture_cmd) vk_check(vkEndCommandBuffer(texture_cmd), "vkEndCommandBuffer(texture batch)");
         vk_check(vkEndCommandBuffer(cmd), "vkEndCommandBuffer(chain)");
-        VkCommandBuffer both[2] = {upload_cmd, cmd};
+        const VkCommandBuffer both[2] = {texture_cmd, cmd};
         VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
-        submit.commandBufferCount = 2; submit.pCommandBuffers = both;
+        submit.commandBufferCount = texture_cmd ? 2 : 1;
+        submit.pCommandBuffers = texture_cmd ? both : both + 1;
         vk_check(vkQueueSubmit(ctx.queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit(chain)");
         vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(chain)");
 
