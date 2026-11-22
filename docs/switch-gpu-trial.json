@@ -1,0 +1,92 @@
+{
+  "base_revision": "c6e557f91a66efdd5cb8fa2b085f6bebe7ee30ea",
+  "effective_worktree": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore",
+  "root_checkout": "V:\\masseffect\\me1-sw2",
+  "switch_executed": false,
+  "uploaded": false,
+  "preserved_root_files": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\.sentry-native\\installation_id",
+      "bytes": 70,
+      "sha256": "077fd6be0927c5081c7a3a172b6066035ef74e754ac402fbcf095455937b9fd9"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\dist\\probe.nro",
+      "bytes": 9652421,
+      "sha256": "06da591a28cc433055c61aa08d24083a6fef7db1e5426a38237b74837e49e1dd"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\PROGRESS.md",
+      "bytes": 210857,
+      "sha256": "1768e00521244699e8122e0e9307498af91022ff74fe64e49400e86fa28906bc"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\runtime\\host\\host_libc_patch.sed",
+      "bytes": 3213,
+      "sha256": "1bc05cd36da561208b7db33c1f94bc2e482ae569884f67725d3067c3d840815a"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\runtime\\host\\test_heap.c",
+      "bytes": 9872,
+      "sha256": "fa0be8a90ad078484925b7fb6f33543633fa229a6a6a3b5d409f69a7972394b0"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\runtime\\switch\\source\\lift_heap_core.c",
+      "bytes": 11658,
+      "sha256": "32084e5e919c84757aea8f8e60a4190c012799650c91e2f1fa05620789fe55c2"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\runtime\\switch\\source\\lift_heap_core.h",
+      "bytes": 2129,
+      "sha256": "7be46b6b0d3a7831e3dc580f96bc2ade436b207f9bd9cd2ab02a816b60966f03"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\runtime\\switch\\source\\lift_heap.c",
+      "bytes": 9856,
+      "sha256": "14b948ef4a9f4796dd5c367111ad2929d518ea686f9c55c23dea696c0102e2fe"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\runtime\\switch\\source\\lift_threads.c",
+      "bytes": 11449,
+      "sha256": "5cb99fd7a80d937b6bbe5b5c0ba4bc4d37b4f8cfaa6767ed71aa5b13dea26756"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-bda-nro-final-v4\\ME1-BDA-F952.nro",
+      "bytes": 9736248,
+      "sha256": "7509f2c011273112ee73f68f549afaeed4a16daeb321a5db895fc138e65c5c2d"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952.nro",
+      "bytes": 10195000,
+      "sha256": "a3315e2c93a6825bbbbcfe049cf4a5b0a0abec4b41d5a0068bf0da0b3958b727"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952.spv",
+      "bytes": 4104,
+      "sha256": "98141aef8a2030cda62907884f2e634117a40121dfc39549f548b26c75f397d0"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952-resources.bin",
+      "bytes": 16713040,
+      "sha256": "4ac6b582f179ae76cc314e8296fe2d855cd437bf70b1d612663ab0e83a82e769"
+    }
+  ],
+  "boot_sources": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\nonsparse_bda_probe.cpp",
+      "sha256": "fce06eafae4a337a7efc238cdf052be1a19227c20d926042a90a7ccc46607ec2"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_gcn_gpu.cpp",
+      "sha256": "d24df158664a5425b6738ab5ca2bb379cf0f0e220191ab6483dd4ccedbfd0f04"
+    }
+  ],
+  "verification": {
+    "root_nine_files_unchanged": true,
+    "artifact_hashes_rechecked": true,
+    "boot_without_consoleInit": true,
+    "method": "Python hashlib/stat equality before commit; source inspection; no builds or GPU runs"
+  }
+}
