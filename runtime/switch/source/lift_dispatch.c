@@ -144,18 +144,37 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
     static uint64_t nc_site[4096];
     static const void *nc_shim[4096];
     static const char *nc_name[4096], *nc_nid[4096];
+    /* perf1: everything that depends only on the name is decided once per call site (cache miss) instead of
+     * strcmp/strstr chains on every HLE crossing. */
+    enum { F_STK = 1, F_PEXIT = 2, F_SEMADEL = 4, F_USLEEP = 8, F_WAIT = 16, F_SYNC = 32, F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256 };
+    static unsigned short nc_flags[4096];
     unsigned h = (unsigned)((site >> 4) ^ (site >> 16)) & 4095u;
     const char *name;
-    if (nc_site[h] == site && nc_shim[h] == shim) { name = nc_name[h]; nid = nc_nid[h]; }
+    unsigned fl;
+    if (nc_site[h] == site && nc_shim[h] == shim) { name = nc_name[h]; nid = nc_nid[h]; fl = nc_flags[h]; }
     else {
         name = resolve_name(shim, site, &nid);
-        nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid;
+        fl = 0;
+        if (name) {
+            if (!strcmp(name, "__stack_chk_fail")) fl |= F_STK;
+            if (!strcmp(name, "scePthreadExit") || !strcmp(name, "pthread_exit")) fl |= F_PEXIT;
+            if (!strcmp(name, "sceKernelDeleteSema")) fl |= F_SEMADEL;
+            if (!strcmp(name, "sceKernelUsleep")) fl |= F_USLEEP;
+            if (strstr(name, "Usleep") || strstr(name, "Sleep") || strstr(name, "str_eq")) fl |= F_WAIT;
+            if (strstr(name, "Pthread") || strstr(name, "pthread") || strstr(name, "Sema") || strstr(name, "Futex") ||
+                strstr(name, "futex") || strstr(name, "Cond") || strstr(name, "cond") || strstr(name, "Usleep") ||
+                strstr(name, "Sleep")) fl |= F_SYNC;
+            if (!strcmp(name, "memcpy")) fl |= F_MEMCPY;
+            if (!strcmp(name, "memset")) fl |= F_MEMSET;
+            if (!strcmp(name, "memmove")) fl |= F_MEMMOVE;
+        }
+        nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid; nc_flags[h] = (unsigned short)fl;
     }
     unsigned calls = __atomic_add_fetch(&lift_hle_calls, 1, __ATOMIC_RELAXED);
     __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);
     lift_last_site = site;
     lift_trace("HLE", name ? name : "(unresolved)", site, A[5]);   /* before the call: last line = culprit */
-    if (name && strcmp(name, "__stack_chk_fail") == 0) {
+    if (fl & F_STK) {
         /* The corpus uses an imported global guard, not FS:0x28.  Capture
          * both sides of the comparison while x25/RBP and x26/RSP are still
          * the guest registers from the failing frame. */
@@ -186,10 +205,22 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
     if (lift_hle_limit && calls > lift_hle_limit) {
         printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", calls, name); fflush(stdout); _exit(41);
     }
-    if (strcmp(name, "scePthreadExit") == 0 || strcmp(name, "pthread_exit") == 0) {
+    if (fl & F_PEXIT) {
         extern void me1_thread_exit(uint64_t);
         me1_thread_exit(A[5]);   /* returns only on the main thread */
     }
+    if (fl & (F_MEMCPY | F_MEMSET | F_MEMMOVE)) {
+        /* same semantics as the bare shims (range check on both sides, then the native ARM64 routine) without
+         * walking the name chains of heap/videoout/equeue/libm/libc first */
+        uint64_t d = A[5], n = A[3];
+        if (d >= LIFT_GUEST_SIZE || n > LIFT_GUEST_SIZE - d) shim_ret = 0;
+        else if (fl & F_MEMSET) { memset(guest + d, (int)(uint8_t)A[4], (size_t)n); shim_ret = d; }
+        else {
+            uint64_t sr = A[4];
+            if (sr >= LIFT_GUEST_SIZE || n > LIFT_GUEST_SIZE - sr) shim_ret = 0;
+            else { memmove(guest + d, guest + sr, (size_t)n); shim_ret = d; }
+        }
+    } else
     {   /* libSceVideoOut + sceGnmInsertWaitFlipDone (lift_videoout.c) and the kernel equeues /
          * VideoOut events (lift_equeue.c), outside runtime/bare */
         extern int lift_videoout_dispatch(const char *, const uint64_t *, uint64_t *);
@@ -198,7 +229,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         uint64_t vo_ret;
         /* malloc family: lift_heap.c (split/coalescing allocator) in front of bare's bump+first-fit heap */
         extern int me1_sema_delete(int);
-        if (strcmp(name, "sceKernelDeleteSema") == 0) shim_ret = me1_sema_delete((int)A[5]) ? 0x80020003u : 0;
+        if (fl & F_SEMADEL) shim_ret = me1_sema_delete((int)A[5]) ? 0x80020003u : 0;
         else if (lift_heap_dispatch && lift_heap_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
         else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
         else shim_ret = hle_dispatch(name, A);
@@ -210,7 +241,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
     }
     {   /* polling sleeps: after yielding to the other fibers, really sleep 100 us (NRO only) */
         extern void lift_usleep_pause(void) __attribute__((weak));
-        if (lift_usleep_pause && !strcmp(name, "sceKernelUsleep") && A[5] <= 1000u) {
+        if (lift_usleep_pause && (fl & F_USLEEP) && A[5] <= 1000u) {
             extern void me1_yield(void);
             me1_yield();            /* usleep(0) has a zero-tick deadline in bare and never yielded */
             lift_usleep_pause();
@@ -220,7 +251,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
 #ifdef ME1_HLE_HISTORY
     host_hle_history_record(name, site, A, shim_ret);
 #endif
-    if (strstr(name, "Usleep") || strstr(name, "Sleep") || strstr(name, "str_eq")) {
+    if (fl & F_WAIT) {
         unsigned n = __atomic_add_fetch(&g_wait_trace_count, 1, __ATOMIC_RELAXED);
         if (n <= 64u || (n & 4095u) == 0) {
             uint64_t sp = A[7], ret = 0;
@@ -232,9 +263,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
             fflush(stdout);
         }
     }
-    if (strstr(name, "Pthread") || strstr(name, "pthread") || strstr(name, "Sema") ||
-        strstr(name, "Futex") || strstr(name, "futex") || strstr(name, "Cond") ||
-        strstr(name, "cond") || strstr(name, "Usleep") || strstr(name, "Sleep")) {
+    if (fl & F_SYNC) {
         unsigned n = __atomic_add_fetch(&g_sync_trace_count, 1, __ATOMIC_RELAXED);
         if (n <= 64u || (n & 4095u) == 0) {
             printf("HOST_SYNC_HLE n=%u slot=%d name=%s ret=0x%llx\n", n, me1_current_slot(), name,

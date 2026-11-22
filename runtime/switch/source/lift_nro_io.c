@@ -294,12 +294,18 @@ void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
 #ifdef LIFT_NOLOG
     nolog_hle_check();
     /* Guest termination imports have no HLE of their own: record them at once. */
-    if (kind && name && strcmp(kind, "HLE") == 0 &&
+    if (kind && name && kind[0] == 'H' && (name[0] == 'a' || name[0] == 'e' || name[0] == '_') && strcmp(kind, "HLE") == 0 &&
         (!strcmp(name, "abort") || !strcmp(name, "exit") || !strcmp(name, "__stack_chk_fail"))) {
         printf("LIFT_GUEST_TERMINATE %s site=0x%llx arg0=0x%llx\n", name, (unsigned long long)a,
                (unsigned long long)b);
         lift_log_flush();
     }
+#endif
+#if defined(LIFT_NOLOG) && !LIFT_TRACE_RING
+    /* perf1: with no ring and no sampler nothing consumes the per-call record or the name stats (LIFT_HLE_TOP);
+     * building them (2 snprintf + a mutex + a strcmp walk per HLE and per indirect block) cost most of the
+     * ~13 us per HLE measured on the console. */
+    return;
 #endif
     if (kind && strcmp(kind, "HLE") == 0) trace_count_name(name);
     if (trace_is_noisy(name)) return;
@@ -309,6 +315,10 @@ void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
     if (l > 0) trace_record(buf, (size_t)l);
 }
 void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret) {
+#if defined(LIFT_NOLOG) && !LIFT_TRACE_RING
+    (void)name; (void)site; (void)a; (void)ret;
+    return;
+#endif
     if (trace_is_noisy(name)) return;
     char buf[TRACE_RECORD_SIZE];
     int l = snprintf(buf, sizeof buf, "tick=%llu HLE_RET %s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx ret=0x%llx\n",
