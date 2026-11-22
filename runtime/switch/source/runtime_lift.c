@@ -355,11 +355,13 @@ idle:
 #endif
     for (;;) {
         padUpdate(&pad);
-        if (padGetButtonsDown(&pad) & HidNpadButton_Plus) break;
+        uint64_t hid = padGetButtons(&pad);
+        if (me1_lift_exit_update((hid & HidNpadButton_Plus) != 0,
+                                 (padGetButtonsDown(&pad) & HidNpadButton_Plus) != 0,
+                                 padIsConnected(&pad))) break;
         {
             HidAnalogStickState l = padGetStickPos(&pad, 0), r = padGetStickPos(&pad, 1);
             g_hid_lx = l.x; g_hid_ly = l.y; g_hid_rx = r.x; g_hid_ry = r.y;
-            uint64_t hid = padGetButtons(&pad);
 #ifdef LIFT_GFX
             const uint64_t diag_buttons = HidNpadButton_StickL | HidNpadButton_StickR;
             if (!me1_ime_active() && (hid & diag_buttons) == diag_buttons && !diag_chord) {

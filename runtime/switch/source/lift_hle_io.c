@@ -48,8 +48,33 @@ extern void overlay_ime_name(const char *name) __attribute__((weak));
 extern int me1_swkbd_open(const uint16_t *, uint32_t) __attribute__((weak));
 extern int me1_swkbd_poll(uint16_t *, uint32_t) __attribute__((weak));
 extern uint32_t me1_swkbd_close(void) __attribute__((weak));
-static int g_ime_active;
-int me1_ime_active(void) { return __atomic_load_n(&g_ime_active, __ATOMIC_RELAXED); }
+enum { IME_ACTIVE = 1, EXIT_WAIT_RELEASE = 2, EXIT_REQUESTED = 4 };
+static unsigned g_exit_state;
+int me1_ime_active(void) {
+    return (__atomic_load_n(&g_exit_state, __ATOMIC_RELAXED) & IME_ACTIVE) != 0;
+}
+int me1_lift_exit_requested(void) {
+    return (__atomic_load_n(&g_exit_state, __ATOMIC_RELAXED) & EXIT_REQUESTED) != 0;
+}
+
+int me1_lift_exit_update(int plus_held, int plus_pressed, int connected) {
+    unsigned state = __atomic_load_n(&g_exit_state, __ATOMIC_RELAXED);
+    for (;;) {
+        if (state & EXIT_REQUESTED) return 1;
+        if ((state & IME_ACTIVE) || !connected) return 0;
+        /* A dialog might open and close between host pad updates. Require a
+         * connected, released sample even if we never saw its input. */
+        if (state & EXIT_WAIT_RELEASE) {
+            if (plus_held) return 0;
+        } else if (!plus_pressed) {
+            return 0;
+        }
+        unsigned next = (state & EXIT_WAIT_RELEASE) ? 0 : EXIT_REQUESTED;
+        if (__atomic_compare_exchange_n(&g_exit_state, &state, next, 0,
+                                        __ATOMIC_RELAXED, __ATOMIC_RELAXED))
+            return next == EXIT_REQUESTED;
+    }
+}
 /* user service */
 static int us_inited, us_login_pending;
 /* audio */
@@ -64,7 +89,7 @@ void me1_io_reset(void) {
     pad_inited = pad_opened = 0;
     if (ime.native) me1_swkbd_close();
     memset(&ime, 0, sizeof ime);
-    __atomic_store_n(&g_ime_active, 0, __ATOMIC_RELAXED);
+    __atomic_store_n(&g_exit_state, 0, __ATOMIC_RELAXED);
     if (overlay_ime_name) overlay_ime_name(NULL);
     us_inited = us_login_pending = 0;
     audio_inited = 0;
@@ -176,7 +201,7 @@ static int sample_pad(Me1PadSample *s) {
 }
 
 /* The dialog owns its buttons until they come up, including after Term. */
-#define IME_BUTTONS (ME1_PAD_CROSS | ME1_PAD_CIRCLE | ME1_PAD_R2)
+#define IME_BUTTONS (ME1_PAD_CROSS | ME1_PAD_CIRCLE | ME1_PAD_R2 | ME1_PAD_OPTIONS)
 static void ime_finish(uint32_t endstatus) {
     ime.endstatus = endstatus;
     ime.status = IME_FINISHED;
@@ -290,6 +315,8 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
             s.buttons &= ~masked;
             if (masked & ME1_PAD_R2) s.r2 = 0;
         }
+        if (ime.status == IME_NONE && (__atomic_load_n(&g_exit_state, __ATOMIC_RELAXED) & EXIT_WAIT_RELEASE))
+            s.buttons &= ~ME1_PAD_OPTIONS;
         fill_pad_data(guest + rsi, &s, connected, now_us());
         if (pending) {
             ime.pad_pending &= ~pending;
@@ -368,7 +395,7 @@ static uint64_t ime_init(uint8_t *guest, uint64_t size, uint64_t param) {
     ime.status = IME_RUNNING;
     if (++ime.dialog == 0) ++ime.dialog;
     ime.pad_pending = ime.flip_pending = 0;
-    __atomic_store_n(&g_ime_active, 1, __ATOMIC_RELAXED);
+    __atomic_fetch_or(&g_exit_state, IME_ACTIVE | EXIT_WAIT_RELEASE, __ATOMIC_RELAXED);
     ime.native = me1_swkbd_open && me1_swkbd_poll && me1_swkbd_close &&
                  me1_swkbd_open(ime.text, max_units);
     if (ime.native) LIFT_DIAG_PUTS("IME_NAME opened backend=swkbd");
@@ -437,7 +464,7 @@ static int ime_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_
             ime.status = IME_NONE;
             ime.pad_pending |= IME_AFTER_TERM;
             ime.flip_pending |= IME_AFTER_TERM;
-            __atomic_store_n(&g_ime_active, 0, __ATOMIC_RELAXED);
+            __atomic_fetch_and(&g_exit_state, (unsigned)~IME_ACTIVE, __ATOMIC_RELAXED);
             if (overlay_ime_name) overlay_ime_name(NULL);
         }
         if (ime.dialog) lift_incident_note(LIFT_IME_TERM, ime.dialog, result, 0, 0);

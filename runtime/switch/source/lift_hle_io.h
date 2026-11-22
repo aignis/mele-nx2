@@ -118,6 +118,8 @@ int me1_swkbd_poll(uint16_t *text, uint32_t max_units);
 uint32_t me1_swkbd_close(void);  /* platform Result, zero on success */
 uint32_t me1_ime_note_flip(uint64_t flip);  /* dialog ID when this flip was recorded */
 int me1_ime_active(void);
+int me1_lift_exit_update(int plus_held, int plus_pressed, int connected); /* host pad sampler only */
+int me1_lift_exit_requested(void);  /* shared with the renderer */
 
 /* Returns 1 and sets *ret when `name` is a scePad, sceAudioOut or sceUserService import.
  * a[] uses the shim argument order: a[5]=RDI a[4]=RSI a[3]=RDX a[2]=RCX a[10]=R8 a[11]=R9. */

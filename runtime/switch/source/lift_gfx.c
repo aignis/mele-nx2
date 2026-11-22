@@ -9,6 +9,7 @@
 #include <errno.h>
 #include <stddef.h>
 #include <sys/types.h>
+#include "lift_hle_io.h"
 
 static PadState g_gfx_pad;
 static int g_gfx_pad_ok;
@@ -21,7 +22,7 @@ int replay_plus_pressed(void) {
     }
     padUpdate(&g_gfx_pad);
     if (padGetButtonsDown(&g_gfx_pad) & HidNpadButton_Minus) g_overlay_on ^= 1;
-    return (padGetButtonsDown(&g_gfx_pad) & HidNpadButton_Plus) != 0;
+    return me1_lift_exit_requested();
 }
 /* The log overlay is off by default (a one-row status line only); Minus toggles it. Latched in replay_plus_pressed(), which
  * every present loop frame and every render job already polls. */

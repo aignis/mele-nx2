@@ -44,7 +44,7 @@ int overlay_ime_snapshot(struct overlay_snapshot *out) {
         memset(out, 0, sizeof *out);
         snprintf(out->lines[0], sizeof out->lines[0], "Confirm your first name");
         snprintf(out->lines[1], sizeof out->lines[1], "First name: %.68s", ime_name);
-        snprintf(out->lines[2], sizeof out->lines[2], "A / ZR: Accept   B: Cancel");
+        snprintf(out->lines[2], sizeof out->lines[2], "A / ZR / +: Accept   B: Cancel");
     }
     release();
     return visible;

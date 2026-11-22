@@ -357,19 +357,26 @@ static void test_ime_native(void) {
     CHECK_EQ(call("sceImeDialogInit", PARAM, 0, 0, 0, 0, 0), 0);
     CHECK(!overlay_ime_snapshot(&panel));
     CHECK_EQ(call("sceImeDialogGetStatus", 0, 0, 0, 0, 0, 0), 1);
-    injected.buttons = ME1_PAD_CROSS | ME1_PAD_LEFT;
+    injected.buttons = ME1_PAD_OPTIONS | ME1_PAD_LEFT;
+    CHECK(!me1_lift_exit_update(1, 1, 1));
+    CHECK(!me1_lift_exit_requested());
     CHECK_EQ(ime_pad_buttons(), 0);
     mock_swkbd_reply = ME1_SWKBD_ACCEPTED;
     CHECK_EQ(call("sceImeDialogGetStatus", 0, 0, 0, 0, 0, 0), 2);
     CHECK_EQ(call("sceImeDialogGetResult", RESULT, 0, 0, 0, 0, 0), 0);
     CHECK_EQ(r32(RESULT), 0);
     CHECK(memcmp(g + NAME, edited, sizeof edited) == 0);
+    CHECK(!me1_lift_exit_update(1, 0, 1));
     me1_ime_note_flip(100);
     CHECK_EQ(call("sceImeDialogTerm", 0, 0, 0, 0, 0, 0), 0);
+    CHECK(!me1_lift_exit_update(0, 0, 0));  /* applet took the pad */
+    CHECK(!me1_lift_exit_update(1, 1, 1));  /* it reappears with + still held */
+    CHECK(!me1_lift_exit_requested());
     CHECK_EQ(ime_pad_buttons(), 0);
     fake_time += 120000;
     CHECK_EQ(ime_pad_buttons(), 0);
     injected.buttons = 0;
+    CHECK(!me1_lift_exit_update(0, 0, 1));
     CHECK_EQ(ime_pad_buttons(), 0);
     injected.buttons = ME1_PAD_LEFT;
     CHECK_EQ(ime_pad_buttons(), ME1_PAD_LEFT);
@@ -396,12 +403,21 @@ static void test_ime_native(void) {
     CHECK_EQ(call("sceImeDialogGetStatus", 0, 0, 0, 0, 0, 0), 1);
     injected.buttons = 0;
     CHECK_EQ(call("sceImeDialogGetStatus", 0, 0, 0, 0, 0, 0), 1);
-    injected.buttons = ME1_PAD_CROSS;
+    injected.buttons = ME1_PAD_OPTIONS;
+    CHECK(!me1_lift_exit_update(1, 1, 1));
     CHECK_EQ(call("sceImeDialogGetStatus", 0, 0, 0, 0, 0, 0), 2);
     CHECK_EQ(call("sceImeDialogGetResult", RESULT, 0, 0, 0, 0, 0), 0);
     CHECK_EQ(r32(RESULT), 0);
     CHECK(memcmp(g + NAME, jane, sizeof jane) == 0);
     CHECK_EQ(call("sceImeDialogTerm", 0, 0, 0, 0, 0, 0), 0);
+    CHECK(!me1_lift_exit_update(1, 0, 1));
+    CHECK(!me1_lift_exit_requested());
+    CHECK_EQ(ime_pad_buttons(), 0);
+    injected.buttons |= ME1_PAD_LEFT;
+    CHECK_EQ(ime_pad_buttons(), ME1_PAD_LEFT);
+    CHECK(!me1_lift_exit_update(0, 0, 1));
+    CHECK(me1_lift_exit_update(1, 1, 1));
+    CHECK(me1_lift_exit_requested());
     CHECK_EQ(mock_swkbd_closes, 3);
     me1_io_reset();
 }
