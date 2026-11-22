@@ -711,6 +711,9 @@ struct ReplayState {
         : draws(Pm4Snapshots<DrawSnapshot>::allocator_type(probe, LIFT_PM4_DRAW_GROW)),
           dispatches(Pm4Snapshots<DispatchSnapshot>::allocator_type(probe, LIFT_PM4_DISPATCH_GROW)) {}
 
+    // Menu DCBs can contain compute too. Movie jobs have at most two draws.
+    bool is_movie() const { return !dispatches.empty() && draws.size() <= 2; }
+
     void write_reg(size_t index, uint32_t value) {
         regs[index] = value;
         written_pages.set(index / kRegisterPageWords);
@@ -4751,11 +4754,8 @@ void print_unresolved_ps_diagnostics(const Capture& cap,
         REPLAY_LOG << "GFX_TEX_DIAG flip=" << job_id << " omitted=" << (lines.size() - shown) << std::endl;
 }
 
-// Replays the PM4 of `cap` and returns the SHA-256 of the rendered frame. Throws on failure.
-std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
+void parse_capture(const Capture& cap, const ReplayOptions& opt, Stats& total, ReplayState& replay_state) {
     opt.phase("replay.state");
-    Stats total(opt.pm4);
-    ReplayState replay_state(opt.pm4);
     replay_state.max_draws = opt.max_draws;
     // The capture starts after the normal Liverpool context setup. In
     // hardware CB_COLOR_CONTROL retains its Normal default even though
@@ -4776,6 +4776,9 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         opt.phase("replay.process_dcb");
         process_dcb(words, total, replay_state, opt.pm4);
     }
+}
+
+std::string replay_parsed(const Capture& cap, const ReplayOptions& opt, const Stats& total, ReplayState& replay_state) {
     opt.phase("replay.summary");
     print_summary(cap, total);
     opt.phase("replay.draw_shaders");
@@ -4850,10 +4853,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     std::vector<TranslatedShader> translated_ps;
     translated_vs.reserve(replay_state.draws.size());
     translated_ps.reserve(replay_state.draws.size());
-    // Live-job routing: a job with compute dispatches (Bink movie) keeps the simple path, draws only (UI) use the chain.
-    // Movie job = compute dispatches feeding a PS with at most two draws (flip_001: 18 dispatches, 1 draw). The menu
-    // frame (flip_2268) also has compute (22 dispatches) but 140 draws, so compute alone does not identify a movie.
-    const bool movie_job = !replay_state.dispatches.empty() && replay_state.draws.size() <= 2;
+    const bool movie_job = replay_state.is_movie();
     if (opt.compute_only && !movie_job) return {};   // not a movie flip: nothing to keep in sync
     const bool use_chain = opt.rt_chain && !(opt.route_by_compute && movie_job);
     // The host quad VS is only the simple path's stand-in; chain jobs (most live jobs) never build it.
@@ -5029,6 +5029,14 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     return frame_hash;
 }
 
+// Replays the PM4 of `cap` and returns the SHA-256 of the rendered frame. Throws on failure.
+std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
+    Stats total(opt.pm4);
+    ReplayState state(opt.pm4);
+    parse_capture(cap, opt, total, state);
+    return replay_parsed(cap, opt, total, state);
+}
+
 // ---- render jobs (graphics plan, step 6): one job per flip, no files -----------------------
 // The runtime side (lift_render_job.c) collects the PM4 streams enqueued since the last flip
 // and calls the sink with pointers into guest memory. This renderer wraps that memory in an
@@ -5044,7 +5052,7 @@ struct JobRenderer {
 
     static void sink_compute_only(const LiftRenderJob* job, void* user) {   // host --job-seq: a "~path" is a dropped flip
         JobRenderer& self = *static_cast<JobRenderer*>(user);
-        self.compute_only(*job);
+        self.render(*job, true);
     }
 
     static void sink(const LiftRenderJob* job, void* user) {
@@ -5058,32 +5066,67 @@ struct JobRenderer {
         }
     }
 
-    // Dropped movie flips (decision: Bink INTER reads the previous frame's plane, so every movie flip's compute must run).
-    // LIFT_GFX_MOVIE_COMPUTE=0 turns it off. Returns true when the flip was a movie flip and its compute ran.
-    bool compute_only(const LiftRenderJob& job) {
-        static const bool enabled = [] { const char* e = std::getenv("LIFT_GFX_MOVIE_COMPUTE"); return !(e && e[0] == '0'); }();
-        if (!enabled) return false;
-        const auto t0 = std::chrono::steady_clock::now();
-        std::string r;
-        try {
-            r = render(job, true);
-        } catch (const std::exception& e) {
-            if (movie_cs_errors++ < 5) std::fprintf(stderr, "MOVIE_CS flip=%llu FAIL %s\n", (unsigned long long)job.flip_id, e.what());
-            return false;
-        }
-        if (r.empty()) { ++movie_cs_probed; return false; }
-        const long ms = static_cast<long>(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count());
-        ++movie_cs_runs; movie_cs_ms_total += static_cast<uint64_t>(ms); movie_cs_ms_max = std::max<uint64_t>(movie_cs_ms_max, static_cast<uint64_t>(ms));
-        if (movie_cs_runs <= 20 || (movie_cs_runs % 50) == 0)
-            LIFT_DIAG_PRINTF("MOVIE_CS flip=%llu ms=%ld runs=%llu avg_ms=%llu max_ms=%llu probed_other=%llu\n", (unsigned long long)job.flip_id, ms,
-                        (unsigned long long)movie_cs_runs, (unsigned long long)(movie_cs_ms_total / movie_cs_runs),
-                        (unsigned long long)movie_cs_ms_max, (unsigned long long)movie_cs_probed);
-        return true;
-    }
     uint64_t movie_cs_runs = 0, movie_cs_ms_total = 0, movie_cs_ms_max = 0, movie_cs_probed = 0, movie_cs_errors = 0;
 
+    using DropDecision = bool (*)(void*, bool);
+    using Clock = std::chrono::steady_clock;
+
     std::string render(const LiftRenderJob& job, bool compute_only_mode = false,
-                       const char** failure_phase = nullptr, Pm4Probe* pm4 = nullptr) {
+                       const char** failure_phase = nullptr, Pm4Probe* pm4 = nullptr,
+                       DropDecision drop = nullptr, void* user = nullptr) {
+        static const bool compute_dropped = [] {
+            const char* setting = std::getenv("LIFT_GFX_MOVIE_COMPUTE");
+            return !(setting && setting[0] == '0');
+        }();
+        if (compute_only_mode && !compute_dropped) return {};
+        auto compute_start = compute_only_mode ? Clock::now() : Clock::time_point{};
+        std::string result;
+        try {
+            result = render_job(job, failure_phase, pm4, drop, user, compute_dropped, compute_only_mode, compute_start);
+        } catch (const std::exception& e) {
+            if (!compute_only_mode) throw;
+            if (movie_cs_errors++ < 5) std::fprintf(stderr, "MOVIE_CS flip=%llu FAIL %s\n", (unsigned long long)job.flip_id, e.what());
+            return {};
+        }
+        if (compute_only_mode && compute_dropped) {
+            if (result.empty()) {
+                ++movie_cs_probed;
+            } else {
+                const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - compute_start).count();
+                ++movie_cs_runs;
+                movie_cs_ms_total += static_cast<uint64_t>(ms);
+                movie_cs_ms_max = std::max<uint64_t>(movie_cs_ms_max, static_cast<uint64_t>(ms));
+                if (movie_cs_runs <= 20 || (movie_cs_runs % 50) == 0)
+                    LIFT_DIAG_PRINTF("MOVIE_CS flip=%llu ms=%ld runs=%llu avg_ms=%llu max_ms=%llu probed_other=%llu\n",
+                        (unsigned long long)job.flip_id, static_cast<long>(ms), (unsigned long long)movie_cs_runs,
+                        (unsigned long long)(movie_cs_ms_total / movie_cs_runs), (unsigned long long)movie_cs_ms_max,
+                        (unsigned long long)movie_cs_probed);
+            }
+        }
+        return result;
+    }
+
+private:
+    static std::string render_primary(const Capture& cap, ReplayOptions& opt, DropDecision& drop, void* user,
+                                      bool compute_dropped, bool& compute_only_mode, Clock::time_point& compute_start) {
+        Stats total(opt.pm4);
+        ReplayState state(opt.pm4);
+        parse_capture(cap, opt, total, state);
+        const bool movie = state.is_movie();
+        if (drop && drop(user, movie)) {
+            compute_only_mode = true;
+            compute_start = Clock::now();
+        }
+        drop = nullptr; // An already admitted job keeps its decision on the fallback.
+        // Bink INTER reads the previous planes, including flips that were never presented.
+        if (compute_only_mode && (!compute_dropped || !movie)) return {};
+        opt.compute_only = compute_only_mode;
+        return replay_parsed(cap, opt, total, state);
+    }
+
+    std::string render_job(const LiftRenderJob& job, const char** failure_phase, Pm4Probe* pm4,
+                           DropDecision drop, void* user, bool compute_dropped,
+                           bool& compute_only_mode, Clock::time_point& compute_start) {
         if (failure_phase) *failure_phase = "replay.capture";
         if (pm4) pm4->site.path = LIFT_PM4_PRIMARY;
         std::vector<Submit> submits;
@@ -5103,7 +5146,6 @@ struct JobRenderer {
         opt.compute_cache = &compute_cache;
         opt.chain_cache = &chain_cache;
         opt.job_id = job.flip_id;
-        opt.compute_only = compute_only_mode;
         // Live jobs run the render-target chain (the UI needs it; the simple path draws everything into one target).
         // On the console it is the default; on PC the pinned job test (hash b44e7e0b) uses the simple path unless
         // ME1_LIVE_CHAIN=1. ME1_LIVE_CHAIN=0 forces the simple path everywhere.
@@ -5119,17 +5161,16 @@ struct JobRenderer {
         opt.present_base = job.buffer_addr;
         opt.route_by_compute = true;
         opt.max_draws = 600;   // the chain needs the whole frame (UI = hundreds of draws); a compute job is cut back to 2 later
-        if (opt.rt_chain) {
-            try {
-                return replay_capture(cap, opt);
-            } catch (const std::exception& e) {
-                if (std::strstr(e.what(), "VkResult=-4")) throw;   // device lost: the simple path would die too
-                std::fprintf(stderr, "render chain failed (%s), using the simple path\n", e.what());
-                opt.rt_chain = false;
-                if (pm4) pm4->site.path = LIFT_PM4_FALLBACK;
-            }
+        try {
+            return render_primary(cap, opt, drop, user, compute_dropped, compute_only_mode, compute_start);
+        } catch (const std::exception& e) {
+            if (!opt.rt_chain || std::strstr(e.what(), "VkResult=-4")) throw;
+            std::fprintf(stderr, "render chain failed (%s), using the simple path\n", e.what());
+            opt.rt_chain = false;
+            if (pm4) pm4->site.path = LIFT_PM4_FALLBACK;
         }
-        return replay_capture(cap, opt);
+        // Once unwound, retry with fresh PM4 state and record allocations against the fallback.
+        return render_primary(cap, opt, drop, user, compute_dropped, compute_only_mode, compute_start);
     }
 };
 
@@ -5233,11 +5274,10 @@ constexpr size_t kGfxStack = 32u << 20;
 struct GfxCall {
     const LiftRenderJob* job;
     std::string hash;
-    const char* phase = "probe.capture";
+    const char* phase = "replay.capture";
     char error[192] = {};
     bool failed = false;
     bool device_lost = false;
-    bool ran = false;
     bool skipped = false;
     Pm4Probe pm4;
 };
@@ -5248,31 +5288,20 @@ void gfx_thread(void* arg) {
     g_first_acquire_measured = false;
     lift_perf_worker_mark(g_timing_flip, LIFT_WORKER_BEGIN, 0);
     try {
-        std::vector<Submit> submits;
-        for (uint32_t i = 0; i < c->job->span_count; ++i)
-            submits.push_back({c->job->spans[i].addr, uint64_t(c->job->spans[i].dwords) * 4, 0, 0});
-        const Capture cap(c->job->guest, size_t(c->job->guest_size), submits, {{0, c->job->guest_size, 0}});
-        c->phase = "probe.state";
-        ReplayState state(&c->pm4); state.max_draws = 3; state.write_reg(0xa202, 0x10);
-        Stats stats(&c->pm4);
-        for (const Submit& sub : cap.submits) {
-            if (!sub.dcb || !sub.dcb_bytes) continue;
-            c->phase = "probe.dwords";
-            const auto words = cap.dwords(sub.dcb, sub.dcb_bytes, &c->pm4);
-            c->phase = "probe.process_dcb";
-            process_dcb(words, stats, state, &c->pm4);
-        }
-        const bool movie = !state.dispatches.empty() && state.draws.size() <= 2;
-        const uint64_t now = gfx_now_ns();
-        const uint64_t gap = movie ? kGfxMovieGapMs : kGfxUiGapMs;
-        if (g_gfx->last_done_ns && now - g_gfx->last_done_ns < gap * 1000000ull) {
-            c->skipped = true;
-            c->ran = g_gfx->renderer.compute_only(*c->job);
-            LIFT_DIAG_PRINTF("GFX_TIMING drop flip=%llu ns=%llu movie=1\n", (unsigned long long)c->job->flip_id, (unsigned long long)now);
-        } else {
-            LIFT_DIAG_PRINTF("GFX_TIMING admit flip=%llu ns=%llu movie=%d skipped=%u\n", (unsigned long long)c->job->flip_id, (unsigned long long)now, movie, g_gfx->skipped);
-            c->hash = g_gfx->renderer.render(*c->job, false, &c->phase, &c->pm4);
-        }
+        c->hash = g_gfx->renderer.render(*c->job, false, &c->phase, &c->pm4, [](void* user, bool movie) {
+            auto& call = *static_cast<GfxCall*>(user);
+            const uint64_t now = gfx_now_ns();
+            const uint64_t gap = movie ? kGfxMovieGapMs : kGfxUiGapMs;
+            call.skipped = g_gfx->last_done_ns && now - g_gfx->last_done_ns < gap * 1000000ull;
+            if (call.skipped) {
+                LIFT_DIAG_PRINTF("GFX_TIMING drop flip=%llu ns=%llu movie=%d\n", (unsigned long long)call.job->flip_id,
+                                 (unsigned long long)now, movie);
+            } else {
+                LIFT_DIAG_PRINTF("GFX_TIMING admit flip=%llu ns=%llu movie=%d skipped=%u\n",
+                                 (unsigned long long)call.job->flip_id, (unsigned long long)now, movie, g_gfx->skipped);
+            }
+            return call.skipped;
+        }, c);
     } catch (const std::exception& e) {
         c->failed = true;
         c->device_lost = std::strstr(e.what(), "VkResult=-4") != nullptr;
@@ -5303,7 +5332,6 @@ void gfx_sink(const LiftRenderJob* job, void*) {
     }
     GfxCall call{job};
     call.pm4.site.flip = job->flip_id;
-    call.pm4.site.path = LIFT_PM4_CLASSIFY;
     call.pm4.begin_dcb(0);
     call.pm4.report = lift_incident_pm4_record;
     call.pm4.sample = lift_perf_pm4_sample;
