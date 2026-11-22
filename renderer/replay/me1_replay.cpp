@@ -1786,7 +1786,22 @@ struct UploadPool {
 };
 UploadPool g_upload_pool;
 constexpr uint64_t kFixtureFingerprint = 0xeaee99d877017cf3ull;   // DRAWS_FP of frame.me1cap
+#if defined(__SWITCH__)
+// The console driver's arena is 64 MiB shared with images and readbacks (decision #103): the upload pool gets one
+// 24 MiB chunk in total (ME1_UPLOAD_CAP_MB overrides); a buffer that does not fit is refused (the chain skips that draw).
+constexpr VkDeviceSize kUploadChunkSize = 24ull * 1024 * 1024;
+VkDeviceSize upload_pool_cap() {
+    static VkDeviceSize cap = [] {
+        const char* e = std::getenv("ME1_UPLOAD_CAP_MB");
+        const unsigned long long mb = e ? std::strtoull(e, nullptr, 10) : 24;
+        return static_cast<VkDeviceSize>(mb) * 1024 * 1024;
+    }();
+    return cap;
+}
+#else
 constexpr VkDeviceSize kUploadChunkSize = 32ull * 1024 * 1024;
+VkDeviceSize upload_pool_cap() { return ~0ull; }
+#endif
 
 void upload_pool_reset(VkDevice device) {
     if (g_upload_pool.device != device) {   // new device: old chunks died with it
@@ -1818,6 +1833,14 @@ VkBufferResource make_uploaded_buffer(VkDevice device, VkPhysicalDevice physical
         if (at + req.size <= c.size) { chunk = &c; break; }
     }
     if (!chunk) {
+        VkDeviceSize total = 0;
+        for (const UploadChunk& c0 : g_upload_pool.chunks) total += c0.size;
+        const VkDeviceSize need = std::max<VkDeviceSize>(kUploadChunkSize, (req.size + align - 1) / align * align);
+        if (total + need > upload_pool_cap()) {
+            vkDestroyBuffer(device, out.buffer, nullptr);
+            throw std::runtime_error("upload pool exhausted (" + std::to_string(req.size) + " bytes requested, cap " +
+                                     std::to_string(upload_pool_cap()) + ")");
+        }
         UploadChunk c;
         c.type = type;
         c.size = std::max<VkDeviceSize>(kUploadChunkSize, (req.size + align - 1) / align * align);
@@ -4029,7 +4052,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                 const RtDraw& r = draw_rt[i];
                 VkViewport vp{0, 0, static_cast<float>(width), static_cast<float>(height), 0.0f, 1.0f};
                 if (r.has_viewport) {
-                    vp.x = r.vp_xoffset - r.vp_xscale; vp.width = r.vp_xscale * 2.0f;
+                    // Vulkan has no negative width: an X flip (xscale < 0) keeps the same area unflipped.
+                    vp.x = r.vp_xoffset - std::fabs(r.vp_xscale); vp.width = std::fabs(r.vp_xscale) * 2.0f;
                     vp.y = r.vp_yoffset - r.vp_yscale; vp.height = r.vp_yscale * 2.0f;
                     vp.minDepth = std::clamp(r.vp_zoffset, 0.0f, 1.0f);
                     vp.maxDepth = std::clamp(r.vp_zoffset + r.vp_zscale, 0.0f, 1.0f);
@@ -4344,6 +4368,7 @@ struct ReplayOptions {
     VkContext* vk = nullptr;         // optional shared Vulkan context (job path)
     ComputeImageCache* compute_cache = nullptr;  // optional cross-job compute-image cache (job path)
     uint64_t job_id = 0;             // nonzero only for a live GFX job
+    uint64_t present_base = 0;       // guest address of the flip buffer (the chain presents the target with this base)
 };
 
 void print_unresolved_ps_diagnostics(const Capture& cap,
@@ -4580,7 +4605,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         VkContext own_ctx;
         ChainStats chain_stats;
         frame_hash = render_rt_chain(opt.vk ? *opt.vk : own_ctx, pipelines, replay_state.dispatches, cap,
-                                     opt.rt_dump_prefix, &chain_stats);
+                                     opt.rt_dump_prefix, &chain_stats, opt.present_base);
         std::cout << "  frame_hash=" << frame_hash << "\n";
         for (ComputeShader& cs : compute_shaders)
             if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
@@ -4649,12 +4674,14 @@ struct JobRenderer {
 #else
         opt.rt_chain = env && env[0] == '1';
 #endif
+        opt.present_base = job.buffer_addr;
         if (opt.rt_chain) {
             try {
                 return replay_capture(cap, opt);
             } catch (const std::exception& e) {
-                if (std::string(e.what()).find("dynamic rendering") == std::string::npos) throw;
-                std::cerr << "render chain unavailable (" << e.what() << "), using the simple path" << std::endl;
+                const std::string why = e.what();
+                if (why.find("VkResult=-4") != std::string::npos) throw;   // device lost: the simple path would die too
+                std::cerr << "render chain failed (" << why << "), using the simple path" << std::endl;
                 opt.rt_chain = false;
             }
         }

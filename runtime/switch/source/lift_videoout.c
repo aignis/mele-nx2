@@ -43,6 +43,7 @@ extern void lift_equeue_trigger_flip(int32_t handle, uint64_t flip_arg);
 extern void me1_yield(void);
 extern void lift_pm4_resume(void) __attribute__((weak));
 extern void lift_render_flip(int32_t buffer_index, int64_t flip_arg) __attribute__((weak));   /* lift_render_job.c */
+extern void lift_render_set_flip_addr(uint64_t addr) __attribute__((weak));
 
 /* shim_args layout (trampoline.S): a[0..7] = RAX RBX RCX RDX RSI RDI RBP RSP, a[10]/a[11] = R8/R9 */
 #define RDI (a[5])
@@ -229,6 +230,7 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     if (index != -1) label_set(index, 1);
     vo.prev_index = index;
     if (lift_pm4_resume) lift_pm4_resume();
+    if (lift_render_set_flip_addr) lift_render_set_flip_addr(index >= 0 && index < VO_BUFFERS ? vo.slot_addr[index] : 0);
     if (lift_render_flip) lift_render_flip(index, arg);   /* render job: pm4 streams since the last flip */
     lift_equeue_trigger_flip(handle, (uint64_t)arg);   /* driver.cpp Flip: flip events of the port */
     (void)eop;

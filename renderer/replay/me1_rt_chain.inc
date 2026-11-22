@@ -74,7 +74,7 @@ VkPrimitiveTopology chain_topology(uint32_t prim) {
 // named <dump_prefix>rtN_<base>.ppm when dump_prefix is not empty.
 std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& draws,
                             const std::vector<DispatchSnapshot>& dispatches, const Capture& capture,
-                            const std::string& dump_prefix, ChainStats* stats_out) {
+                            const std::string& dump_prefix, ChainStats* stats_out, uint64_t present_base) {
     ChainStats stats;
     stats.draws = static_cast<uint32_t>(draws.size());
     stats.dispatches_seen = static_cast<uint32_t>(dispatches.size());
@@ -556,7 +556,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 vkCmdBeginRendering(cmd, &ri);
                 VkViewport viewport{0, 0, static_cast<float>(rw), static_cast<float>(rh), 0.0f, 1.0f};
                 if (r.has_viewport) {
-                    viewport.x = r.vp_xoffset - r.vp_xscale; viewport.width = r.vp_xscale * 2.0f;
+                    viewport.x = r.vp_xoffset - std::fabs(r.vp_xscale); viewport.width = std::fabs(r.vp_xscale) * 2.0f;
                     viewport.y = r.vp_yoffset - r.vp_yscale; viewport.height = r.vp_yscale * 2.0f;
                     viewport.minDepth = std::clamp(r.vp_zoffset, 0.0f, 1.0f);
                     viewport.maxDepth = std::clamp(r.vp_zoffset + r.vp_zscale, 0.0f, 1.0f);
@@ -602,10 +602,26 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         struct Dump { uint32_t id; VkBufferResource buf; VkImage rgba; VkDeviceMemory mem; };
         std::vector<Dump> dumps;
         const bool can_blit = true;
+        // Presented target: the colour target whose base is the flip buffer (VideoOut), else the last one written.
+        int present_id = -1;
+        {
+            uint32_t best_last = 0;
+            for (const RtEntry& e : registry.entries()) {
+                if (e.kind != 0 || !images[e.id].written) continue;
+                if (present_base && e.base == present_base) { present_id = static_cast<int>(e.id); break; }
+                if (present_id < 0 || e.last_draw >= best_last) { best_last = e.last_draw; present_id = static_cast<int>(e.id); }
+            }
+        }
+#if defined(__SWITCH__)
+        constexpr bool dump_all = false;   // 8 MB RGBA copy + host buffer per target would exhaust the 64 MiB arena
+#else
+        constexpr bool dump_all = true;
+#endif
         for (const RtEntry& e : registry.entries()) {
             ChainImage& im = images[e.id];
             if (e.kind != 0 || !im.written) continue;
             to_layout(im, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, true);
+            if (!dump_all) continue;
             Dump dmp{e.id, {}, VK_NULL_HANDLE, VK_NULL_HANDLE};
             VkImageCreateInfo info{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
             info.imageType = VK_IMAGE_TYPE_2D; info.format = VK_FORMAT_R8G8B8A8_UNORM;
@@ -676,11 +692,13 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             }
         }
 #if defined(__SWITCH__)
-        // Show the last-written colour target (the final frame of the chain) on the console; its RGBA8 copy is in
-        // TRANSFER_SRC layout after the submit above.
-        if (best_dump) {
-            const ChainImage& bi = images[best_dump->id];
-            switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, best_dump->rgba, bi.width, bi.height);
+        // Present the flip buffer's target straight from the chain image (TRANSFER_SRC after the submit above).
+        if (stats.drawn == 0 || present_id < 0) throw std::runtime_error("render chain drew nothing");
+        {
+            const ChainImage& bi = images[present_id];
+            std::cout << "CHAIN_PRESENT " << registry.describe(present_id) << " flip_base=0x" << std::hex << present_base << std::dec << "\n";
+            switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, bi.image, bi.width, bi.height);
+            hash = "presented";
         }
 #else
         (void)best_dump;

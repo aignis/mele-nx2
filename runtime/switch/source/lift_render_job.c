@@ -221,6 +221,9 @@ void lift_render_note_pm4(uint64_t addr, uint32_t dwords) {
     g_span_count++;
 }
 
+static uint64_t g_flip_addr;
+void lift_render_set_flip_addr(uint64_t addr) { g_flip_addr = addr; }
+
 void lift_render_flip(int32_t buffer_index, int64_t flip_arg) {
 #if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
     if (g_guest && jobdump_selected(g_flips + 1)) jobdump_write(g_flips + 1, g_spans, g_span_count);
@@ -236,6 +239,8 @@ void lift_render_flip(int32_t buffer_index, int64_t flip_arg) {
     job.flip_id = ++g_flips;
     job.buffer_index = buffer_index;
     job.flip_arg = flip_arg;
+    job.buffer_addr = g_flip_addr;
+    g_flip_addr = 0;
     job.span_count = g_span_count;
     job.spans = g_spans;
     job.guest = g_guest;
