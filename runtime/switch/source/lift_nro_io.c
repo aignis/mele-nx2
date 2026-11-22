@@ -391,16 +391,30 @@ void lift_incident_dump(void) {
     if (used) write_partial(snapshot, 1);
 }
 
+static char g_shepard_sample[640];
+
+void lift_perf_shepard_sample(const char *sample) {
+    ring_lock();
+    if (!g_shepard_sample[0]) {
+        const size_t bytes = strnlen(sample, sizeof g_shepard_sample - 1);
+        memcpy(g_shepard_sample, sample, bytes);
+        g_shepard_sample[bytes] = 0;
+    }
+    ring_unlock();
+}
+
 void lift_perf_dump(void) {
     static const char *const marks[] = {"worker_begin", "acquire_begin", "acquire_end", "worker_end"};
     WorkerMark worker[PERF_WORKER_RECORDS];
     LiftPm4Fault allocations[PERF_PM4_RECORDS];
     MovieRoute movie[PERF_MOVIE_RECORDS];
+    char shepard_sample[sizeof g_shepard_sample];
     uint64_t movie_reasons[LIFT_MOVIE_REASON_COUNT], first_flip, first_detail;
     int32_t first_result; int first_seen; enum LiftMovieReason first_reason;
     ring_lock();
     uint64_t worker_end = g_worker_marks_written, pm4_end = g_pm4_reservations_written;
     uint64_t movie_end = g_movie_routes_written, movie_gpu = g_movie_gpu;
+    memcpy(shepard_sample, g_shepard_sample, sizeof shepard_sample);
     memcpy(movie_reasons, g_movie_reasons, sizeof movie_reasons);
     first_seen=g_movie_first_seen; first_flip=g_movie_first_flip; first_detail=g_movie_first_detail; first_result=g_movie_first_result; first_reason=g_movie_first_reason;
     unsigned worker_count = worker_end < PERF_WORKER_RECORDS ? (unsigned)worker_end : PERF_WORKER_RECORDS;
@@ -413,8 +427,12 @@ void lift_perf_dump(void) {
     for (unsigned i = 0; i < movie_count; ++i)
         movie[i] = g_movie_routes[(movie_end - movie_count + i) % PERF_MOVIE_RECORDS];
     ring_unlock();
-    static char snapshot[2048 + PERF_MOVIE_RECORDS * 96 + PERF_WORKER_RECORDS * 180 + PERF_PM4_RECORDS * PM4_LINE_SIZE + 1];
+    static char snapshot[2048 + sizeof g_shepard_sample + PERF_MOVIE_RECORDS * 96 + PERF_WORKER_RECORDS * 180 + PERF_PM4_RECORDS * PM4_LINE_SIZE + 1];
     char *out = snapshot;
+    if (shepard_sample[0]) {
+        out = pm4_text(out, shepard_sample);
+        *out++ = '\n';
+    }
     if (movie_count) {
         out = pm4_text(out, "LIFT_PERF MOVIE_ROUTE_SUMMARY");
         out = pm4_number(out, " gpu=", movie_gpu, 10);

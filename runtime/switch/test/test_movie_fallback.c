@@ -19,6 +19,8 @@ int __wrap_fclose(FILE *f) {
     rewind(f);
     size_t n = fread(snapshot, 1, sizeof snapshot - 1, f);
     snapshot[n] = 0;
+    assert(strstr(snapshot, "SHEPARD_REGION first\n"));
+    assert(!strstr(snapshot, "SHEPARD_REGION overwrite"));
     assert(strstr(snapshot, "MOVIE_ROUTE_SUMMARY gpu=30 fallback=10 last_flip=40\n"));
     assert(strstr(snapshot, "MOVIE_FIRST reason=disabled flip=4 detail=0x2 result=0x0\n"));
     assert(strstr(snapshot, "MOVIE_REASON name=disabled count=5\n"));
@@ -38,6 +40,8 @@ int main(void) {
     }
     // An attempt can fail before the old completed-route counter is reached.
     lift_perf_movie_reason(41, LIFT_MOVIE_INIT, 1, -1);
+    lift_perf_shepard_sample("SHEPARD_REGION first");
+    lift_perf_shepard_sample("SHEPARD_REGION overwrite");
     assert(!open_count && !notices);
     lift_perf_dump();
     assert(open_count == 1 && !partial);
