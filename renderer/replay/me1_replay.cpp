@@ -1745,18 +1745,80 @@ struct ComputeImageCache {
     }
 };
 
+// Upload pool (pattern of LostOdysseyRecomp's persistent upload ring, GPL-3.0, Jorsall1/LostOdysseyRecomp): host-visible
+// memory is allocated once in a few big persistently mapped chunks and every uploaded buffer is a VkBuffer bound at an
+// aligned offset inside a chunk, so a job does not make one vkAllocateMemory per V#/flatbuf (the Switch 2 driver has a
+// 64 MiB arena and answers -3 once it is exhausted, decision #103). VkBufferResource::memory stays null for pooled
+// buffers (the existing cleanup only frees non-null memory) and offset 0 of the VkBuffer is the data, so no call site
+// changes. upload_pool_reset() rewinds the chunks; call it when no earlier upload is still in use (start of a job).
+struct UploadChunk { VkDeviceMemory memory = VK_NULL_HANDLE; uint8_t* mapped = nullptr; VkDeviceSize size = 0, cursor = 0; uint32_t type = 0; };
+struct UploadPool {
+    VkDevice device = VK_NULL_HANDLE;
+    std::vector<UploadChunk> chunks;
+    unsigned long long allocs = 0;
+};
+UploadPool g_upload_pool;
+constexpr VkDeviceSize kUploadChunkSize = 32ull * 1024 * 1024;
+
+void upload_pool_reset(VkDevice device) {
+    if (g_upload_pool.device != device) {   // new device: old chunks died with it
+        g_upload_pool.chunks.clear();
+        g_upload_pool.device = device;
+    }
+    for (UploadChunk& c : g_upload_pool.chunks) c.cursor = 0;
+}
+
 VkBufferResource make_uploaded_buffer(VkDevice device, VkPhysicalDevice physical,
                                       const void* data, VkDeviceSize size,
                                       VkBufferUsageFlags usage) {
-    VkBufferResource out = make_buffer(device, physical, size, usage,
+    if (g_upload_pool.device != device) upload_pool_reset(device);
+    VkBufferResource out;
+    VkBufferCreateInfo info{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};
+    info.size = std::max<VkDeviceSize>(size, 4);
+    info.usage = usage;
+    info.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
+    vk_check(vkCreateBuffer(device, &info, nullptr, &out.buffer), "vkCreateBuffer(upload)");
+    VkMemoryRequirements req{};
+    vkGetBufferMemoryRequirements(device, out.buffer, &req);
+    const uint32_t type = find_memory_type(physical, req.memoryTypeBits,
         VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
-    if (size != 0) {
-        void* mapped = nullptr;
-        vk_check(vkMapMemory(device, out.memory, 0, size, 0, &mapped), "vkMapMemory(CS upload)");
-        std::memcpy(mapped, data, static_cast<size_t>(size));
-        vkUnmapMemory(device, out.memory);
+    const VkDeviceSize align = std::max<VkDeviceSize>(req.alignment, 256);
+    UploadChunk* chunk = nullptr;
+    for (UploadChunk& c : g_upload_pool.chunks) {
+        if (c.type != type) continue;
+        const VkDeviceSize at = (c.cursor + align - 1) / align * align;
+        if (at + req.size <= c.size) { chunk = &c; break; }
     }
-    return out;
+    if (!chunk) {
+        UploadChunk c;
+        c.type = type;
+        c.size = std::max<VkDeviceSize>(kUploadChunkSize, (req.size + align - 1) / align * align);
+        VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
+        alloc.allocationSize = c.size;
+        alloc.memoryTypeIndex = type;
+        VkResult ar = vkAllocateMemory(device, &alloc, nullptr, &c.memory);
+        if (ar == VK_SUCCESS) {
+            void* mapped = nullptr;
+            ar = vkMapMemory(device, c.memory, 0, c.size, 0, &mapped);
+            c.mapped = static_cast<uint8_t*>(mapped);
+            if (ar != VK_SUCCESS) { vkFreeMemory(device, c.memory, nullptr); c.memory = VK_NULL_HANDLE; }
+        }
+        if (ar != VK_SUCCESS) {
+            vkDestroyBuffer(device, out.buffer, nullptr);
+            std::fprintf(stderr, "ME1_UPLOAD_POOL_FAIL rc=%d chunk=%llu chunks=%zu\n", (int)ar,
+                         (unsigned long long)c.size, g_upload_pool.chunks.size());
+            vk_check(ar, "vkAllocateMemory(upload pool)");
+        }
+        ++g_upload_pool.allocs;
+        g_upload_pool.chunks.push_back(c);
+        chunk = &g_upload_pool.chunks.back();
+    }
+    const VkDeviceSize at = (chunk->cursor + align - 1) / align * align;
+    VkResult br = vkBindBufferMemory(device, out.buffer, chunk->memory, at);
+    if (br != VK_SUCCESS) { vkDestroyBuffer(device, out.buffer, nullptr); vk_check(br, "vkBindBufferMemory(upload)"); }
+    chunk->cursor = at + req.size;
+    if (size != 0) std::memcpy(chunk->mapped + at, data, static_cast<size_t>(size));
+    return out;   // memory stays null: owned by the pool
 }
 
 bool try_read_guest(const Capture& cap, uint64_t addr, uint64_t size, std::vector<uint8_t>& out) {
@@ -1824,9 +1886,27 @@ DrawPushPatch make_draw_push(const RtDraw& rt, std::vector<StageBuffer>& bufs, u
         size_t& v = slot_size[b.slot];
         v = std::max(v, b.real ? b.bytes.size() : size_t(0));
     }
+    // Padding a small buffer up to a huge colliding one would cost as much pool memory as the big one: above 4 MiB
+    // the slot size is clamped to the smallest real buffer instead (reads past it return zero) and it is logged.
+    {
+        std::map<uint32_t, size_t> smallest;
+        for (const StageBuffer& b : bufs) {
+            if (!b.real) continue;
+            auto it = smallest.find(b.slot);
+            if (it == smallest.end() || b.bytes.size() < it->second) smallest[b.slot] = b.bytes.size();
+        }
+        for (auto& [slot, size] : slot_size) {
+            const auto sm = smallest.find(slot);
+            if (sm != smallest.end() && size > sm->second && size - sm->second > 4u * 1024u * 1024u) {
+                std::cout << "PUSH_SLOT_TRUNCATED draw=" << draw_index << " slot=" << slot << " bytes=" << size
+                          << " -> " << sm->second << "\n";
+                size = sm->second;
+            }
+        }
+    }
     for (StageBuffer& b : bufs) {
         const size_t want = slot_size[b.slot];
-        if (b.bytes.size() < want && want <= 64u * 1024u * 1024u) b.bytes.resize(want, 0);
+        if (b.bytes.size() < want) b.bytes.resize(want, 0);
     }
     uint32_t max_slot = 0;
     for (const auto& [slot, size] : slot_size) {
@@ -3205,6 +3285,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         for (ReplayImageData& plane : extra_image_data) detile_image(&ctx, plane.desc, plane.bytes);
         instance = ctx.instance;
         device = ctx.device;
+        upload_pool_reset(device);   // previous job is finished and its buffers destroyed
         physical = ctx.physical;
         queue = ctx.queue;
         queue_family = ctx.queue_family;

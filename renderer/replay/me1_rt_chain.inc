@@ -81,6 +81,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
     if (!ctx.ready) create_vk_context(ctx);
     if (!ctx.dynamic_rendering) throw std::runtime_error("dynamic rendering (Vulkan 1.3) not available");
     VkDevice device = ctx.device;
+    upload_pool_reset(device);   // previous job is finished and its buffers destroyed
     VkPhysicalDevice physical = ctx.physical;
     std::vector<std::function<void()>> cleanup;
     const auto finish = [&] {
