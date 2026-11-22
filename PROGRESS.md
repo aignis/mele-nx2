@@ -2106,3 +2106,10 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - VMA BDA: allocations4489584/bloques67141632 B; GCN: allocations41781504/bloques50267264 B. No acredita pico/consumo total.
 - VALIDATION enabled=0; sin evidencia Vulkan/sync validada en consola. Sin Rasterizer/cache completos, draws, imagenes, GC ni estabilidad prolongada.
 - Siguiente corte propuesto, sin implementar: docs/upstream-draw-compute-draw-plan.md. Sin repetir pruebas ni incorporar dumps/binarios.
+
+### 22-nov: E3 seq96 por caches upstream, checkpoint PC
+- Liverpool -> Rasterizer::DispatchDirect -> BindBuffers/ObtainBuffer -> BufferCache no sparse/PipelineCache f952: copia8355840 B y hash fixture06884e7b...917253 desde GuestMemory; A/B completo con readback v4 preservado.
+- Positivo y cinco negativos en out/e3-compute-cache-gate-headless-v3; once controles host de frontera separados. Cierre backend y validacion Vulkan/sync cero errores en positivo.
+- PageManager32 mantiene contadores; Protect Read cubre fuente/destino sin desproteccion; fixture congelada, sin tracking de CPU vivo. GC/async desactivados.
+- Corregidos fuga de VkShaderModule al cierre y extension swapchain indebida en bootstrap headless; desv?os upstream conservados con rechazo explicito.
+- Procedencia101 unidades y limites en docs/upstream-compute-cache.md/.json. ARM64/NRO de esta ruta pendientes; no se han transferido ni reemplazado runtime/F22/CAPS.

@@ -1,0 +1,39 @@
+﻿# Corte compute upstream f952: checkpoint PC
+
+Base documental reconciliada 5744f4e, worktree V:/masseffect/me1-sw2/out/wt-e3-vcore. Fuente inmutable f952ac205b8b31f52e47c37a15e0b22b9558f2aa. Switch v4 y originales conservados; firmware/OunceVK siguen desconocidos en docs/switch-gpu-trial-report.md. El plan draw->compute->draw queda posterior; no se amplia a draw82.
+
+## Evidencia vigente
+
+Gate out/e3-compute-cache-gate-headless-v3/results.json: positivo y cinco negativos PASS. Ejecucion PC de la misma seq96 y fixture SHAKE: Liverpool consume SET_SH_REG+DISPATCH_DIRECT propios del banco, Rasterizer::DispatchDirect obtiene el pipeline de PipelineCache, BindBuffers hace tres ObtainBuffer del BufferCache no sparse y emite un vkCmdDispatch real. Contadores observados: dispatch1/binds1/obtains3/compiles1, tres writebacks; grid32640x1x1/workgroup64x1x1. Traduccion de 64 B GCN en el CPU donde se ejecuta el banco, no carga el SPIR-V v4 ni hace copia HLE.
+
+Resultado descargado a GuestMemory: 8355840 B, SHA-256 06884e7b2adcd5db6c8a6f7f9ebb2a66e10e5e59f116dc70800b72e511917253. Comparacion completa con fuente del mismo run y A/B por bytes contra readback v4 conservado (sin volver a ejecutarlo). VALIDATION enabled=1 errors=0 y CACHE_BACKEND_CLOSED antes de CACHE_PASS. Subgrupo fisico32 en RTX2080Ti, sin soporte subgroup64 requerido. VMA11 allocations/90292224 B y7 bloques/131416064 B: no consumo total ni pico.
+
+Seis eventos Protect Read (perms1, fence0) cubren fuente0x7cb68000+0x7f8000 y destino0x7c370000+0x7f8000 exactamente, sin duplicados/desproteccion. Particiones fuente622592+4194304+3538944 B y destino589824+4194304+3571712 B. El gate interno comprueba cada pagina4KiB antes del dispatch y al completar fence; conservados contadores originales PageManager, con limites para los campos de7/1 bits y dominio32.
+
+Negativos integrados: mutar fuente congelada, cruce de2^32, lectura prematura, dispatch omitido y retencion deliberada del modulo shader. Los tres primeros fallan antes de dispositivo, omision no acredita recuperacion de submit ni descarga, y la retencion provoca VUID de destruccion y codigo1: valida el gate de cierre. Banco host adicional: once negativos/controles de frontera en out/e3-compute-memory-contract-v2; fences y copia simulados explicitamente, GPU=0. Incluye escritura fuera de salida, sentinel y alias16KiB/codigo-datos; no confundirlo con el positivo GPU.
+
+## Adaptaciones y limites
+
+101 unidades compiladas desde f952 y adaptadores explicitos; ninguna fuente/objeto moderno video_core ni upstream.lib. Respuestas, objetos, entradas, ejecutable, bibliotecas externas disponibles y SHA-256 en docs/upstream-compute-cache.json. Dependencias externas locales por hash; no se declara reconstruccion de submodulos historicos. Source snapshot conservado; generated diff out/e3-compute-cache-linked-v2/adaptations.patch. Traduccion inline reutiliza frontera Info/SRT del exportador previo, DMA=false; rechaza SRT indirecto y cualquier IR ReadConst restante.
+
+Core::Memory se adapta a la interfaz acotada del banco mediante Me1::GuestMemory ya existente; no se instancia el gestor de memoria completo de runtime. Cuatro regiones (codigo, constante, fuente y destino) se hashean antes de publicar mapeos, con backing separado y rechazo de alias4/16KiB y host. No acepta acceso guest por memcpy de reserva; los punteros host de StreamBuffer::Copy requieren registro de extension y dominio host. La fuente original y los respaldos se revalidan; solo el destino admite GuestMemory::Write, ordenado tras fence de dispatch, autorizacion de descarga y fence de transferencia.
+
+Se conserva el algoritmo PageManager/MemoryTracker y Rasterizer::MapMemory. Solo su aplicacion de proteccion host/signal handler se adapta a una auditoria de rangos/permisos bajo contrato de fixture inmutable: se apoya en las APIs existentes y hallazgos out/e2-pagemanager-review/REPORT.md. No es una opcion Horizon upstream ya validada. No detecta ni acredita CPU mutante, invalidacion general, page faults host, alias imagen/buffer ni coherencia del runtime vivo. ReadbacksMode=Disabled evita read-watch preciso; la descarga se pide con Rasterizer::ReadMemory, Liverpool activo, despues de Finish. InvalidateMemory no se usa como sustituto de descarga.
+
+DownloadBufferMemory conserva seleccion/copia upstream, rechaza async en esta frontera, agrega TransferWrite->HostRead, invalida VMA despues de Finish y usa GuestMemory::Write comprobado; no usa TryWriteBacking f952. Recursos retenidos y GC desactivado; streams acotados32/16/4/16MiB. Cache de pipelines en memoria upstream conservada; persistencia/disco/debugger/renderdoc sin configurar, hooks explicitos sin persistencia. No es una cache nueva ni renderer paralelo.
+
+Predicados upstream HLE/copia/clear conservados: si seleccionan un desvio el banco aborta antes de ejecutar su operacion GPU. No se usa if(false). El shader probado no selecciona esos desvíos. Solo compute; la construccion TextureCache/BlitHelper/TileManager no acredita imagenes o draws.
+
+Se detectaron y corrigieron dos defectos del bootstrap/cierre: Instance headless no debe habilitar swapchain sin surface; PipelineCache historico deja modulos raw sin liberar. Se reutiliza destroyShaderModule de su ruta ReplaceShader al cerrar la cache tras fence, con deduplicacion y pipelines ya retirados; el destructor moderno local tambien es default, no se ha acreditado una correccion upstream aislada. Callback se mantiene vivo durante device.reset y su contador puede invalidar el PASS despues del cierre. Gate externo comprueba tambien todos los mensajes: prototipos gpu-run-reserved y gate-v2 NO son PASS validos; quedan como diagnostico.
+
+## Reproduccion y siguiente paso
+
+Desde este worktree, prerequisitos congelados del corte anterior:
+
+    python scripts/build_f952_compute_cache.py --adapt --link --out out/NEW-COMPUTE-CACHE
+    python scripts/test_f952_compute_memory.py --out out/NEW-MEMORY-CONTRACT
+    python scripts/verify_f952_compute_cache.py --exe out/NEW-COMPUTE-CACHE/compute-cache.exe --out out/NEW-CACHE-GATE
+
+El build vigente se cerro incrementalmente agregando spin_lock/recursive_lock/tiling/regs y glslang externos al primer enlace: comandos individuales exactos en compile-results.json/link.rsp; el script incorpora ya esa clausura para reconstruccion limpia. Antes de acreditar otro build exigir el mismo gate y hashes.
+
+Pendiente ARM64/NRO: el pass SRT historico contiene implementacion x86 y un aborto ARM aun con roots vacias. Hay que portar la porcion inline independiente de arquitectura manteniendo rechazo de SRT dinamico, compilar los mismos componentes en ARM64 y sus dependencias portables, adaptar el loader/headless sin SDL, registrar subgrupo real y cierre. Todavia no hay NRO de esta ruta ni transferencia ni resultado Switch. Este checkpoint no sustituye runtime/F22/CAPS y no acredita renderer completo. No contiene imagenes: no corresponde PNG de la fixture de datos.

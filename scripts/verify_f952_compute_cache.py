@@ -1,0 +1,14 @@
+﻿"""Gate the new compute-cache path, including device destruction; do not rerun v4 baselines."""
+import argparse,hashlib,json,os,re,subprocess,time
+from pathlib import Path
+p=argparse.ArgumentParser();p.add_argument('--exe',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();r=Path(__file__).resolve().parents[1];out=a.out.resolve();assert r/'out' in out.parents;out.mkdir(parents=True,exist_ok=True)
+exe=a.exe.resolve();package=r/'out/e3-gcn-nro-final-v4/ME1-GCN-F952-resources.bin';code=r/'out/e3-gcn-f952-full/gcn-original-64bytes.bin';request=Path('V:/masseffect/me1-sw2/out/f32-frontier-final/seq96-request-0.me1req');reference=r/'out/e3-gpu-verification-final-v4-entropy/gcn-entropy-positive/gcn-output.bin';expected='06884e7b2adcd5db6c8a6f7f9ebb2a66e10e5e59f116dc70800b72e511917253'
+cases=[('positive',{},0,'CACHE_PASS'),('mutated-source',{'ME1_CACHE_MUTATE_SOURCE':'1'},1,'external fixture mutated'),('cross-domain',{'ME1_CACHE_CROSS_DOMAIN':'1'},1,'crosses 2^32'),('premature-read',{'ME1_CACHE_PREMATURE_READ':'1'},1,'incomplete synchronized'),('omitted-dispatch',{'ME1_CACHE_SKIP_DISPATCH':'1'},1,'Read protected'),('retained-module-negative',{'ME1_CACHE_KEEP_MODULE':'1'},1,'Vulkan validation error including backend close')]
+env=os.environ.copy();env.update(ME1_VALIDATE_GPU='1',VK_LAYER_PATH='C:/VulkanSDK/1.4.363.0/Bin',VK_LAYER_VALIDATE_SYNC='1');rows=[]
+for name,changes,exit_code,marker in cases:
+ work=out/name;work.mkdir(exist_ok=True);cmd=[str(exe),str(package),str(code),str(request)];t=time.perf_counter();proc=subprocess.run(cmd,cwd=work,env=env|changes,capture_output=True,text=True,timeout=120);log=proc.stdout+proc.stderr;(work/'run.txt').write_text(log,encoding='utf-8');errors=bool(re.search(r'Validation Error|SYNC-HAZARD|<Error>|<Critical>',log));passed=proc.returncode==exit_code and marker in log
+ if name=='positive':
+  result=(work/'cache-output.bin').read_bytes() if (work/'cache-output.bin').exists() else b'';sha=hashlib.sha256(result).hexdigest();AB=result==reference.read_bytes();passed &= len(result)==8355840 and sha==expected and AB and not errors and 'CACHE_BACKEND_CLOSED' in log and 'VALIDATION enabled=1 errors=0' in log
+ else:sha=None;AB=None;passed &= (errors if name=='retained-module-negative' else not errors)
+ row=dict(case=name,command=cmd,environment={k:env[k] for k in ['ME1_VALIDATE_GPU','VK_LAYER_PATH','VK_LAYER_VALIDATE_SYNC']}|changes,exit=proc.returncode,expected_exit=exit_code,marker=marker,seconds=time.perf_counter()-t,validation_error_observed=errors,output_sha256=sha,AB_equal_to_preserved_v4=AB,passed=bool(passed),log=str(work/'run.txt'));rows.append(row);(out/'results.json').write_text(json.dumps(rows,indent=2));print(name,proc.returncode,'PASS' if passed else 'FAIL',flush=True)
+assert all(x['passed'] for x in rows),'compute-cache gate failed'
