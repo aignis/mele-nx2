@@ -26,6 +26,97 @@
 #include "lift_guest_arena.h"
 #include "lift_hle_io.h"
 
+/* AppletDisplay launch order follows switchbrew/switch-examples,
+ * applet/libapplets/software-keyboard. libounce supplies the same API. */
+static SwkbdInline g_name_keyboard;
+enum { NAME_KEYBOARD_CAP = sizeof g_name_keyboard.calcArg.inputText / sizeof(uint16_t) - 1 };
+static uint16_t g_name_edit[NAME_KEYBOARD_CAP + 1];
+static uint32_t g_name_limit;
+static int g_name_reply, g_name_shown;
+static uint64_t g_name_started, g_name_update;
+
+static void name_keyboard_accept(const char *text, SwkbdDecidedEnterArg *arg) {
+    (void)arg;
+    ssize_t units = utf8_to_utf16(g_name_edit, (const uint8_t *)text, g_name_limit);
+    if (units < 0 || (size_t)units > g_name_limit) g_name_reply = ME1_SWKBD_FAILED;
+    else {
+        g_name_edit[units] = 0;
+        g_name_reply = ME1_SWKBD_ACCEPTED;
+    }
+}
+
+static void name_keyboard_cancel(void) { g_name_reply = ME1_SWKBD_CANCELLED; }
+
+int me1_swkbd_open(const uint16_t *text, uint32_t max_units) {
+    uint8_t initial[NAME_KEYBOARD_CAP * 3 + 1];
+    g_name_limit = max_units < NAME_KEYBOARD_CAP ? max_units : NAME_KEYBOARD_CAP;
+    uint32_t length = 0;
+    while (length <= g_name_limit && text[length]) ++length;
+    if (length > g_name_limit) return 0;
+    ssize_t bytes = utf16_to_utf8(initial, text, sizeof initial - 1);
+    if (bytes < 0 || (size_t)bytes >= sizeof initial) return 0;
+    initial[bytes] = 0;
+
+    Result rc = swkbdInlineCreate(&g_name_keyboard);
+    if (R_FAILED(rc)) {
+        printf("IME_NAME swkbd create rc=0x%x\n", (unsigned)rc);
+        return 0;
+    }
+    rc = swkbdInlineLaunchForLibraryApplet(&g_name_keyboard, SwkbdInlineMode_AppletDisplay, 0);
+    if (R_FAILED(rc)) {
+        printf("IME_NAME swkbd launch rc=0x%x\n", (unsigned)rc);
+        swkbdInlineClose(&g_name_keyboard);
+        return 0;
+    }
+    g_name_reply = ME1_SWKBD_RUNNING;
+    g_name_shown = 0;
+    g_name_started = armGetSystemTick();
+    g_name_update = 0;
+    swkbdInlineSetDecidedEnterCallback(&g_name_keyboard, name_keyboard_accept);
+    swkbdInlineSetDecidedCancelCallback(&g_name_keyboard, name_keyboard_cancel);
+    swkbdInlineSetInputText(&g_name_keyboard, (const char *)initial);
+    swkbdInlineSetCursorPos(&g_name_keyboard, (s32)length);
+    SwkbdAppearArg appear;
+    swkbdInlineMakeAppearArg(&appear, SwkbdType_Normal);
+    swkbdInlineAppearArgSetStringLenMax(&appear, (s32)g_name_limit);
+    swkbdInlineAppearArgSetOkButtonText(&appear, "Done");
+    swkbdInlineAppear(&g_name_keyboard, &appear);
+    return 1;
+}
+
+int me1_swkbd_poll(uint16_t *text, uint32_t max_units) {
+    uint64_t tick = armGetSystemTick();
+    if (g_name_update && armTicksToNs(tick - g_name_update) < 8000000) return ME1_SWKBD_RUNNING;
+    g_name_update = tick;
+    SwkbdState state = SwkbdState_Inactive;
+    Result rc = swkbdInlineUpdate(&g_name_keyboard, &state);
+    if (R_FAILED(rc)) {
+        printf("IME_NAME swkbd update rc=0x%x\n", (unsigned)rc);
+        return ME1_SWKBD_FAILED;
+    }
+    if (!g_name_shown && state == SwkbdState_Shown) {
+        g_name_shown = 1;
+        puts("IME_NAME swkbd shown");
+    }
+    if (g_name_reply == ME1_SWKBD_ACCEPTED) {
+        size_t length = 0;
+        while (g_name_edit[length]) ++length;
+        if (length > max_units) return ME1_SWKBD_FAILED;
+        memcpy(text, g_name_edit, (length + 1) * sizeof *text);
+    }
+    if (g_name_reply != ME1_SWKBD_RUNNING) return g_name_reply;
+    if (!appletHolderActive(&g_name_keyboard.holder) ||
+        (g_name_shown && state == SwkbdState_Initialized) ||
+        (!g_name_shown && armTicksToNs(tick - g_name_started) > 8000000000ull)) return ME1_SWKBD_FAILED;
+    return ME1_SWKBD_RUNNING;
+}
+
+int me1_swkbd_close(void) {
+    Result rc = swkbdInlineClose(&g_name_keyboard);
+    if (R_FAILED(rc)) printf("IME_NAME swkbd close rc=0x%x\n", (unsigned)rc);
+    return R_SUCCEEDED(rc);
+}
+
 /* Real controller -> guest. The host main thread (idle loop below) samples libnx every ~8 ms into this snapshot; the guest
  * thread reads it from scePadReadState/scePadRead (lift_hle_io.c sample_pad -> sampler). Buttons use Nintendo semantics
  * for confirm/back (Switch A = Cross = accept, B = Circle = back, X = Triangle, Y = Square); everything else is positional

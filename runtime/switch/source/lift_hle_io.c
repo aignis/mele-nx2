@@ -34,11 +34,18 @@ enum { IME_ACCEPTED, IME_CANCELLED, IME_ABORTED };
 #define IME_NOT_RUNNING  0x80bc0105u
 #define IME_NOT_FINISHED 0x80bc0106u
 #define IME_NOT_IN_USE   0x80bc0107u
+#define IME_MAX_UNITS 2048u
 static struct {
-    int keyboard_open, status, armed;
+    int keyboard_open, status, armed, native, flip_pending;
     uint32_t suppressed, endstatus;
+    uint64_t resume_at, buffer;
+    uint32_t max_units;
+    uint16_t text[IME_MAX_UNITS + 1];
 } ime;
 extern void overlay_ime_name(const char *name) __attribute__((weak));
+extern int me1_swkbd_open(const uint16_t *, uint32_t) __attribute__((weak));
+extern int me1_swkbd_poll(uint16_t *, uint32_t) __attribute__((weak));
+extern int me1_swkbd_close(void) __attribute__((weak));
 /* user service */
 static int us_inited, us_login_pending;
 /* audio */
@@ -51,6 +58,7 @@ void me1_io_set_time_us(uint64_t (*f)(void)) { g_time_us = f; }
 void me1_io_set_strict(int strict) { g_strict = strict; }
 void me1_io_reset(void) {
     pad_inited = pad_opened = 0;
+    if (ime.native) me1_swkbd_close();
     memset(&ime, 0, sizeof ime);
     if (overlay_ime_name) overlay_ime_name(NULL);
     us_inited = us_login_pending = 0;
@@ -167,12 +175,27 @@ static int sample_pad(Me1PadSample *s) {
 static void ime_finish(uint32_t endstatus) {
     ime.endstatus = endstatus;
     ime.status = IME_FINISHED;
-    printf("IME_NAME finished endstatus=%u\n", endstatus);
+    ime.flip_pending = 1;
+    printf("IME_NAME finished endstatus=%u backend=%s\n", endstatus, ime.native ? "swkbd" : "internal");
+}
+
+void me1_ime_note_flip(uint64_t flip) {
+    if (!ime.flip_pending) return;
+    ime.flip_pending = 0;
+    printf("IME_NAME first_flip=%llu endstatus=%u\n", (unsigned long long)flip, ime.endstatus);
 }
 
 static uint32_t ime_input(uint32_t buttons) {
     uint32_t choice = buttons & IME_BUTTONS;
-    ime.suppressed &= choice;
+    ime.suppressed &= buttons;
+    if (ime.resume_at) {
+        if (now_us() < ime.resume_at) {
+            ime.suppressed |= buttons;
+            if (ime.status == IME_RUNNING && choice) ime.armed = 0;
+            return buttons;
+        }
+        ime.resume_at = 0;
+    }
     if (ime.status != IME_NONE) ime.suppressed |= choice;
     if (ime.status == IME_RUNNING) {
         if (!choice) ime.armed = 1;
@@ -247,7 +270,8 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
         if (multi && ((int32_t)rdx < 1 || (int32_t)rdx > 64)) return ME1_PAD_ERROR_INVALID_ARG;
         Me1PadSample s;
         int connected = sample_pad(&s);
-        if (ime.status != IME_NONE || ime.suppressed) {
+        if (ime.native) me1_pad_neutral(&s);
+        else if (ime.status != IME_NONE || ime.suppressed || ime.resume_at) {
             uint32_t masked = ime_input(connected ? s.buttons : 0);
             s.buttons &= ~masked;
             if (masked & ME1_PAD_R2) s.r2 = 0;
@@ -280,7 +304,30 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
 
 /* Orbis layout and status values follow shadPS4 (shadPS4 Emulator Project,
  * GPL-2.0-or-later), src/core/libraries/ime/{ime_common,ime_dialog,ime_error}.h.
- * ME1 only needs to confirm its prefilled name. Leave the UTF-16 buffer in place. */
+ * Keep the guest buffer untouched until the native keyboard confirms its edit. */
+static void ime_internal_open(void) {
+    char label[OVERLAY_COLS - 12];
+    size_t length = 0;
+    while (length < sizeof label - 1 && ime.text[length]) {
+        uint16_t unit = ime.text[length];
+        label[length++] = unit >= 32 && unit <= 126 ? (char)unit : '?';
+    }
+    label[length] = 0;
+    Me1PadSample pad;
+    uint32_t initial = sample_pad(&pad) ? pad.buttons : 0;
+    ime.armed = !(initial & IME_BUTTONS);
+    ime.suppressed = (ime.suppressed | IME_BUTTONS) & initial;
+    if (overlay_ime_name) overlay_ime_name(label);
+    puts("IME_NAME opened backend=internal");
+}
+
+static int ime_close_native(void) {
+    int closed = me1_swkbd_close();
+    /* Input may take a few HID updates to return to the game after close. */
+    ime.resume_at = now_us() + 120000;
+    return closed;
+}
+
 static uint64_t ime_init(uint8_t *guest, uint64_t size, uint64_t param) {
     if (ime.status != IME_NONE) return 0x80bc0001u;
     if (!gok(size, param, 96)) return 0x80bc0031u;
@@ -288,25 +335,40 @@ static uint64_t ime_init(uint8_t *guest, uint64_t size, uint64_t param) {
     uint64_t buffer;
     memcpy(&max_units, guest + param + 0x24, sizeof max_units);
     memcpy(&buffer, guest + param + 0x28, sizeof buffer);
-    if (!max_units || max_units > 2048) return 0x80bc0016u;
+    if (!max_units || max_units > IME_MAX_UNITS) return 0x80bc0016u;
     if (!gok(size, buffer, 2ull * (max_units + 1))) return 0x80bc0017u;
 
-    char label[OVERLAY_COLS - 12];
-    size_t length = 0;
-    while (length < max_units && length < sizeof label - 1) {
-        uint16_t unit;
-        memcpy(&unit, guest + buffer + 2 * length, sizeof unit);
-        if (!unit) break;
-        label[length++] = unit >= 32 && unit <= 126 ? (char)unit : '?';
-    }
-    label[length] = 0;
-    Me1PadSample pad;
-    uint32_t initial = sample_pad(&pad) ? pad.buttons & IME_BUTTONS : 0;
-    ime.armed = initial == 0;
-    ime.suppressed = initial;
+    ime.buffer = buffer;
+    ime.max_units = max_units;
+    memcpy(ime.text, guest + buffer, max_units * sizeof(uint16_t));
+    ime.text[max_units] = 0;
     ime.status = IME_RUNNING;
-    if (overlay_ime_name) overlay_ime_name(label);
+    ime.native = me1_swkbd_open && me1_swkbd_poll && me1_swkbd_close &&
+                 me1_swkbd_open(ime.text, max_units);
+    if (ime.native) puts("IME_NAME opened backend=swkbd");
+    else ime_internal_open();
     return 0;
+}
+
+static void ime_poll_native(uint8_t *guest, uint64_t size) {
+    int reply = me1_swkbd_poll(ime.text, ime.max_units);
+    if (reply == ME1_SWKBD_RUNNING) return;
+    int closed = ime_close_native();
+    int valid_buffer = gok(size, ime.buffer, 2ull * (ime.max_units + 1));
+    if (reply == ME1_SWKBD_CANCELLED || !valid_buffer) ime_finish(IME_CANCELLED);
+    else if (closed && reply == ME1_SWKBD_ACCEPTED) {
+        uint32_t length = 0;
+        while (length < ime.max_units && ime.text[length]) ++length;
+        ime.text[length] = 0;
+        memcpy(guest + ime.buffer, ime.text, 2ull * (length + 1));
+        ime_finish(IME_ACCEPTED);
+    } else {
+        memcpy(ime.text, guest + ime.buffer, ime.max_units * sizeof(uint16_t));
+        ime.text[ime.max_units] = 0;
+        puts("IME_NAME swkbd failed, reverting to internal");
+        ime_internal_open();
+    }
+    ime.native = 0;
 }
 
 static int ime_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t size, uint64_t *ret) {
@@ -326,7 +388,8 @@ static int ime_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_
         ime.keyboard_open = 0;
     } else if (is(name, "sceImeDialogInit")) result = ime_init(guest, size, arg);
     else if (is(name, "sceImeDialogGetStatus")) {
-        if (ime.status == IME_RUNNING) {
+        if (ime.native) ime_poll_native(guest, size);
+        else if (ime.status == IME_RUNNING) {
             Me1PadSample pad;
             if (sample_pad(&pad)) ime_input(pad.buttons);
         }
@@ -349,7 +412,11 @@ static int ime_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_
     } else if (is(name, "sceImeDialogAbort")) {
         if (ime.status == IME_NONE) result = IME_NOT_IN_USE;
         else if (ime.status != IME_RUNNING) result = IME_NOT_RUNNING;
-        else ime_finish(IME_ABORTED);
+        else {
+            if (ime.native) ime_close_native();
+            ime_finish(IME_ABORTED);
+            ime.native = 0;
+        }
     } else return 0;
     *ret = result;
     return 1;

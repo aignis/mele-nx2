@@ -111,6 +111,13 @@ void me1_io_set_time_us(uint64_t (*f)(void));   /* default: CLOCK_MONOTONIC */
 void me1_io_set_strict(int strict);
 void me1_io_reset(void);
 
+/* Optional platform keyboard. Poll fills text only on acceptance. */
+enum { ME1_SWKBD_FAILED = -1, ME1_SWKBD_RUNNING, ME1_SWKBD_ACCEPTED, ME1_SWKBD_CANCELLED };
+int me1_swkbd_open(const uint16_t *text, uint32_t max_units);
+int me1_swkbd_poll(uint16_t *text, uint32_t max_units);
+int me1_swkbd_close(void);
+void me1_ime_note_flip(uint64_t flip);
+
 /* Returns 1 and sets *ret when `name` is a scePad, sceAudioOut or sceUserService import.
  * a[] uses the shim argument order: a[5]=RDI a[4]=RSI a[3]=RDX a[2]=RCX a[10]=R8 a[11]=R9. */
 int me1_io_hle(const char *name, const uint64_t *a, uint8_t *guest, uint64_t guest_size,
