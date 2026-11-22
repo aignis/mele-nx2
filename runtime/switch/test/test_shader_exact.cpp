@@ -30,7 +30,15 @@
 static int refresh_request(const char* capture,const char* input,const char* output) {
     CapturedShaderRequest original(input);gcn_profile profile{};gcn_runtime_info runtime{};
     auto d=original.desc(profile,runtime);Capture cap(capture);
-    ShaderRequestProbe evidence;evidence.source=capture_read_guest;evidence.context=&cap;
+    ShaderRequestProbe evidence;evidence.source=[](void* ctx,uint64_t address,void* dst,uint64_t size)->bool {
+        const auto& capture=*static_cast<const Capture*>(ctx);
+        if(!capture.contains(address,size)) {
+            std::ostringstream error;
+            error << "probe_uncaptured_read address=0x" << std::hex << address << " bytes=" << std::dec << size;
+            throw ShaderPackageError(error.str());
+        }
+        return capture_read_guest(ctx,address,dst,size);
+    };evidence.context=&cap;
     d.read_guest=ShaderRequestProbe::read;d.read_ctx=&evidence;gcn_shader* shader=nullptr;char err[2048]{};
     const auto status=gcn_compile(&d,&shader,err,sizeof err);
     std::unique_ptr<gcn_shader,decltype(&gcn_shader_destroy)> hold(shader,gcn_shader_destroy);

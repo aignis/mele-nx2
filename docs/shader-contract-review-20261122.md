@@ -149,3 +149,12 @@ el bloque de integracion MMX/documentacion. Solicito al Investigador revisar
 ME1REQ03, motivos, limites, invalidacion de negativos y modos. La cobertura de
 995, la normalizacion diagnostica del verificador y la validacion grafica no se
 consideran acreditadas por el cierre de esta entrega. F22 permanece intacto.
+
+## Integracion posterior a revision favorable
+Parches funcionales aplicados sobre caaefc3, sin cambiar f5 ni seleccion exacta.
+Banco PC PASS. Repeticion nativa de 995 bloqueada antes de generar por lectura
+ampliada de 256 bytes ausente en el transcript. contains se verifica por lectura;
+0498 tampoco refresca desde el transcript anterior bajo esta frontera ampliada.
+No se adopta el PASS f4 como f5. Evidencia y hashes en
+functional-runtime-integration-results.json. Se solicita revision integrada y
+resolucion de esta discrepancia de cobertura antes de acreditar 995.

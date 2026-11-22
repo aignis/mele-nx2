@@ -1,0 +1,32 @@
+{
+  "base": "caaefc3853e74d13b527cee87c74f16885dfb788",
+  "shader_pc": "PASS 8 exact selections, misses=2, cache negative controls; functional signature metadata mutation PASS",
+  "native": {
+    "contract": "f5, current checkout; no ID override",
+    "requests_index_count": 995,
+    "generated": 0,
+    "result": "NATIVE_PACKAGE_FAIL probe_uncaptured_read address=0x6eb69800 bytes=256",
+    "static_nro": "PASS"
+  },
+  "refresh_0498": {
+    "missing": "REQUEST_REFRESH_FAIL recompiler: probe_uncaptured_read address=0x4bcf4600 bytes=256",
+    "transcript": "REQUEST_REFRESH_FAIL recompiler: probe_uncaptured_read address=0x4bcf4600 bytes=256"
+  },
+  "runtime": "PASS before/after real fibers, sink reentry and carry; Switch objects compile",
+  "hashes": {
+    "out\\shader-functional-f5\\native\\sdmc\\switch\\probe.nro": "ccc1f04137450628126289f3ac3f0e076ad41e8aa6c2c32cd913bea9922443b2",
+    "out\\shader-functional-f5\\native\\probe-patched.elf": "1ab8247a961c87d7a1afbe32c97cb2e48b8b04976718e66854520e9966d7522d",
+    "out\\wt-job-memory\\runtime\\switch\\build-gcnlib\\libgcn_recompiler.a": "6a4f3e055c661e7d7f228a52cce67b5284959208d175fed287bc833d176932d3",
+    "out\\shader-functional-f5\\native\\sdmc\\producer.txt": "29ac3641b4acbccf6f149aa8abe56b53a5d01945f9f12f1cd8f3ee3c44065c75",
+    "out\\shader-functional-f5\\pc\\functional.txt": "2322c5829a10aa2010e34899f5e33589dd5e749a263ba03ef28c34a013736fe6",
+    "out\\runtime-contract-integration\\lift_dispatch-switch.o": "587ceb44fb0a501593aa08d59659dc84725794d2ed6bd47007ec277c6d4b65a1",
+    "out\\runtime-contract-integration\\lift_render_job-switch.o": "adc9eb3eab538e7e4498b83416ec33de73559a9ccd4fa335a8fc53a1cbd689d7"
+  },
+  "limits": [
+    "No new graphics evidence or FTP",
+    "995 regeneration blocked by new widened snapshot reads absent in historical evidence",
+    "Span snapshot owns addresses only, not DCB/CCB or guest resources",
+    "MMX full chunk execution, trampolines and link remain pending",
+    "flip_896 real failure uncorroborated; flip_2268 list memory measurement separate pending task"
+  ]
+}

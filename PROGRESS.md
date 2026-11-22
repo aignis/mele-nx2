@@ -2027,3 +2027,22 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - Comandos, hashes y limites en docs/mmx-integration-20261122.md y su resumen JSON.
   No se prepara NRO ni se hace FTP. Publicacion en rama de desarrollo, no en la rama
   historica de revision; comprobacion remota se registra en out/cpu-mmx-integration.
+
+### 22-nov: firmas funcionales integradas; repeticion f5 pendiente
+- Aplicados los parches revisados: request.check original en generacion;
+  firma funcional excluye solo pgm_hash/code_addr; conserva bindings, sharps
+  relativos a direccion actual y flatbuf. Sin forzar IDs ni cambiar seleccion.
+- Capture::contains ya existia; refresh lo comprueba en cada lectura y falla
+  con probe_uncaptured_read antes de convertir ausencia en fallo guest.
+- PC PASS: ocho selecciones exactas, dos misses y negativos. Mutacion de
+  pgm_hash: firma antigua difiere, funcional coincide; especializacion exacta.
+- Intento f5 nativo de 995 sin deduplicar: NRO estatico PASS, cero generadas;
+  falta 0x6eb69800+256 en primer transcript. CompileSnapshot actual amplia
+  lecturas a 256 bytes; no se inventan datos. 0498 falla desde 022 y captura
+  del transcript por ausencia de 0x4bcf4600+256. No se acredita PASS 995 f5.
+- Se solicita revision integrada y cobertura autoritativa ampliada o criterio
+  del Investigador para estas lecturas especulativas. Evidencias y hashes:
+  docs/functional-runtime-integration-results.json, out/shader-functional-f5.
+- Pico flip_2268: medicion, orden, pixeles, renderer y build Switch como tarea
+  independiente pendiente. Fallo real flip_896 sin corroborar con la sonda.
+- F22 y checkout raiz intactos; sin FTP.

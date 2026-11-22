@@ -42,8 +42,12 @@ struct ShaderRequestProbe {
         if(gcn_shader_serialize(s,&p,&n)!=GCN_OK)throw std::runtime_error("probe serialize failed");
         std::unique_ptr<void,decltype(&gcn_free)> hold(p,gcn_free);return ShaderPackage::digest(p,n);
     }
-    static std::pair<std::string,std::string> resources(gcn_shader* s,const gcn_compile_desc& d) {
+    static std::pair<std::string,std::string> resources_impl(gcn_shader* s,const gcn_compile_desc& d,bool functional) {
         gcn_shader_info info{};gcn_shader_get_info(s,&info);
+        /* Functional signature: pgm_hash (OrbShdr footer/code hash) and code_addr (guest address
+         * rebound by Rebind) are not bindings; zero both and keep every other info field, the
+         * per-resource bindings/sharps (current d.code_addr) and the flatbuf. */
+        if(functional){info.pgm_hash=0;info.code_addr=0;}
         std::vector<uint8_t> b;value(b,info);
         std::vector<uint32_t> flat(info.flatbuf_size_dw);
         const uint32_t flat_ok=gcn_shader_build_flatbuf(s,d.user_data,d.read_guest,d.read_ctx,flat.data(),flat.size());
@@ -61,6 +65,12 @@ struct ShaderRequestProbe {
             uint32_t sharp[4]{};uint32_t ok=gcn_shader_fetch_sampler_sharp(s,i,flat.data(),sharp);value(b,ok);value(b,sharp);
         }
         return {ShaderPackage::digest(b.data(),b.size()),ShaderPackage::digest(flat.data(),flat.size()*4)};
+    }
+    static std::pair<std::string,std::string> resources(gcn_shader* s,const gcn_compile_desc& d) {
+        return resources_impl(s,d,false);
+    }
+    static std::pair<std::string,std::string> functional_resources(gcn_shader* s,const gcn_compile_desc& d) {
+        return resources_impl(s,d,true);
     }
 };
 std::pair<std::string,std::string> shader_request_resources(gcn_shader* s,const gcn_compile_desc& d) {
