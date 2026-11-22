@@ -17,11 +17,21 @@ enum LiftPm4Operation {
     LIFT_PM4_DRAW_GROW, LIFT_PM4_DISPATCH_GROW, LIFT_PM4_DRAW_SNAPSHOT, LIFT_PM4_DISPATCH_SNAPSHOT
 };
 typedef struct {
+    uint64_t wall_ns, free_bytes;
+    uint32_t total_rc, used_rc;
+    int sampled;
+} LiftPm4Memory;
+typedef struct {
     uint64_t flip, dcb, offset_dw, bytes, size, capacity;
     uint32_t opcode;
     enum LiftPm4Path path;
     enum LiftPm4Operation operation;
+    LiftPm4Memory memory;
 } LiftPm4Fault;
+
+enum LiftWorkerMark {
+    LIFT_WORKER_BEGIN, LIFT_ACQUIRE_BEGIN, LIFT_ACQUIRE_END, LIFT_WORKER_END
+};
 
 #if defined(__SWITCH__) && defined(LIFT_GFX)
 #ifdef __cplusplus
@@ -35,6 +45,9 @@ void lift_incident_backoff(uint64_t flip, const char *phase, const char *cause);
 void lift_incident_dump(void);
 void lift_incident_pm4_record(const LiftPm4Fault *fault);
 void lift_incident_pm4_rearm(void);
+void lift_perf_pm4_sample(LiftPm4Fault *allocation);
+void lift_perf_worker_mark(uint64_t flip, enum LiftWorkerMark mark, int32_t result);
+void lift_perf_dump(void);
 #ifdef __cplusplus
 }
 #endif

@@ -153,6 +153,49 @@ static unsigned g_incident_next, g_incident_count;
 static IncidentBackoff g_incident_backoff;
 static LiftPm4Fault g_pm4_primary, g_pm4_fallback;
 static int g_pm4_rearmed;
+enum { PERF_WORKER_RECORDS = 128, PERF_PM4_RECORDS = 96 };
+typedef struct {
+    uint64_t flip, wall_ns, cpu_ticks;
+    uint32_t cpu_rc;
+    int32_t result;
+    enum LiftWorkerMark mark;
+} WorkerMark;
+static WorkerMark g_worker_marks[PERF_WORKER_RECORDS];
+static LiftPm4Fault g_pm4_reservations[PERF_PM4_RECORDS];
+static uint64_t g_worker_marks_written, g_pm4_reservations_written;
+
+void lift_perf_worker_mark(uint64_t flip, enum LiftWorkerMark mark, int32_t result) {
+    WorkerMark entry = {0};
+    entry.wall_ns = armTicksToNs(armGetSystemTick());
+    entry.cpu_rc = svcGetInfo(&entry.cpu_ticks, InfoType_ThreadTickCount, CUR_THREAD_HANDLE, TickCountInfo_Total);
+    entry.flip = flip;
+    entry.mark = mark;
+    entry.result = result;
+    ring_lock();
+    g_worker_marks[g_worker_marks_written++ % PERF_WORKER_RECORDS] = entry;
+    ring_unlock();
+}
+
+void lift_perf_pm4_sample(LiftPm4Fault *allocation) {
+    /* Only the synchronous GFX worker samples PM4. Recheck its process limit
+     * on each flip and read usage immediately before each large allocation. */
+    static uint64_t sampled_flip, total;
+    static uint32_t total_rc;
+    if (sampled_flip != allocation->flip) {
+        sampled_flip = allocation->flip;
+        total_rc = svcGetInfo(&total, InfoType_TotalMemorySize, CUR_PROCESS_HANDLE, 0);
+    }
+    uint64_t used = 0;
+    LiftPm4Memory *m = &allocation->memory;
+    m->used_rc = svcGetInfo(&used, InfoType_UsedMemorySize, CUR_PROCESS_HANDLE, 0);
+    m->total_rc = total_rc;
+    m->free_bytes = !total_rc && !m->used_rc && total >= used ? total - used : 0;
+    m->wall_ns = armTicksToNs(armGetSystemTick());
+    m->sampled = 1;
+    ring_lock();
+    g_pm4_reservations[g_pm4_reservations_written++ % PERF_PM4_RECORDS] = *allocation;
+    ring_unlock();
+}
 
 static char *pm4_text(char *out, const char *text) {
     size_t n = strlen(text);
@@ -172,17 +215,18 @@ static char *pm4_number(char *out, const char *label, uint64_t value, unsigned b
     return out;
 }
 
-enum { PM4_LINE_SIZE = 320 };
+enum { PM4_LINE_SIZE = 416 };
 /* Fixed strings and at most 20 digits per field. Keep this path independent
  * of stdio and the filesystem so a failed allocator cannot hide the warning. */
-static size_t format_pm4(char out[PM4_LINE_SIZE], const LiftPm4Fault *f) {
+static size_t format_pm4(char out[PM4_LINE_SIZE], const char *prefix, const LiftPm4Fault *f) {
     static const char *const paths[] = {"classify", "primary", "fallback"};
     static const char *const ops[] = {
         "dcb_bytes", "dcb_dwords", "packet_body", "opcode_insert",
         "color_target_insert", "vs_insert", "ps_insert", "cs_insert",
         "draw_grow", "dispatch_grow", "draw_snapshot", "dispatch_snapshot"
     };
-    char *p = pm4_text(out, "LIFT_INCIDENT PM4_ALLOC path=");
+    char *p = pm4_text(out, prefix);
+    p = pm4_text(p, " path=");
     p = pm4_text(p, paths[f->path]);
     p = pm4_text(p, " operation=");
     p = pm4_text(p, ops[f->operation]);
@@ -193,6 +237,12 @@ static size_t format_pm4(char out[PM4_LINE_SIZE], const LiftPm4Fault *f) {
     p = pm4_number(p, " bytes=", f->bytes, 10);
     p = pm4_number(p, " size=", f->size, 10);
     p = pm4_number(p, " capacity=", f->capacity, 10);
+    if (f->memory.sampled) {
+        p = pm4_number(p, " reserve_ns=", f->memory.wall_ns, 10);
+        p = pm4_number(p, " process_free=", f->memory.free_bytes, 10);
+        p = pm4_number(p, " total_rc=0x", f->memory.total_rc, 16);
+        p = pm4_number(p, " used_rc=0x", f->memory.used_rc, 16);
+    }
     *p = 0;
     return (size_t)(p - out);
 }
@@ -213,7 +263,7 @@ void lift_incident_pm4_record(const LiftPm4Fault *fault) {
     ring_unlock();
 
     char line[PM4_LINE_SIZE];
-    size_t used = format_pm4(line, fault);
+    size_t used = format_pm4(line, "LIFT_INCIDENT PM4_ALLOC", fault);
     line[used++] = '\n';
     svcOutputDebugString(line, used);
     if (overlay_log_append) overlay_log_append(line, used);
@@ -294,11 +344,11 @@ void lift_incident_dump(void) {
     }
     if (primary.flip) {
         if (used) snapshot[used++] = '\n';
-        used += format_pm4(snapshot + used, &primary);
+        used += format_pm4(snapshot + used, "LIFT_INCIDENT PM4_ALLOC", &primary);
     }
     if (fallback.flip) {
         if (used) snapshot[used++] = '\n';
-        used += format_pm4(snapshot + used, &fallback);
+        used += format_pm4(snapshot + used, "LIFT_INCIDENT PM4_ALLOC", &fallback);
     }
     for (unsigned i = 0; i < count; ++i) {
         size_t previous = used;
@@ -316,6 +366,42 @@ void lift_incident_dump(void) {
         used += (size_t)n;
     }
     if (used) write_partial(snapshot, 1);
+}
+
+void lift_perf_dump(void) {
+    static const char *const marks[] = {"worker_begin", "acquire_begin", "acquire_end", "worker_end"};
+    WorkerMark worker[PERF_WORKER_RECORDS];
+    LiftPm4Fault allocations[PERF_PM4_RECORDS];
+    ring_lock();
+    uint64_t worker_end = g_worker_marks_written, pm4_end = g_pm4_reservations_written;
+    unsigned worker_count = worker_end < PERF_WORKER_RECORDS ? (unsigned)worker_end : PERF_WORKER_RECORDS;
+    unsigned pm4_count = pm4_end < PERF_PM4_RECORDS ? (unsigned)pm4_end : PERF_PM4_RECORDS;
+    for (unsigned i = 0; i < worker_count; ++i)
+        worker[i] = g_worker_marks[(worker_end - worker_count + i) % PERF_WORKER_RECORDS];
+    for (unsigned i = 0; i < pm4_count; ++i)
+        allocations[i] = g_pm4_reservations[(pm4_end - pm4_count + i) % PERF_PM4_RECORDS];
+    ring_unlock();
+    static char snapshot[PERF_WORKER_RECORDS * 180 + PERF_PM4_RECORDS * PM4_LINE_SIZE + 1];
+    char *out = snapshot;
+    for (unsigned i = 0; i < worker_count; ++i) {
+        const WorkerMark *m = &worker[i];
+        out = pm4_text(out, "LIFT_PERF ");
+        out = pm4_text(out, marks[m->mark]);
+        out = pm4_number(out, " flip=", m->flip, 10);
+        out = pm4_number(out, " wall_ns=", m->wall_ns, 10);
+        out = pm4_number(out, " cpu_ticks=", m->cpu_ticks, 10);
+        out = pm4_number(out, " cpu_rc=0x", m->cpu_rc, 16);
+        out = pm4_number(out, " result=0x", (uint32_t)m->result, 16);
+        *out++ = '\n';
+    }
+    for (unsigned i = 0; i < pm4_count; ++i) {
+        out += format_pm4(out, "LIFT_PERF PM4_RESERVE", &allocations[i]);
+        *out++ = '\n';
+    }
+    if (out != snapshot) {
+        out[-1] = 0;
+        write_partial(snapshot, 1);
+    }
 }
 #endif
 
@@ -362,6 +448,7 @@ void lift_diag_toggle(void) {
     extern void lift_gfx_log_config(void);
     lift_gfx_log_config();
     lift_incident_dump();
+    lift_perf_dump();
 }
 #endif
 

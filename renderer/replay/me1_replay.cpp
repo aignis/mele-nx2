@@ -2552,6 +2552,7 @@ extern "C" int replay_plus_pressed(void);   // runtime/switch/source/replay_nro.
 static uint32_t g_present_frames = 30 * 60;
 #if defined(LIFT_GFX)
 static uint64_t g_timing_flip = 0;
+static bool g_first_acquire_measured;
 static uint64_t gfx_timing_ns() { return armTicksToNs(armGetSystemTick()); }
 #endif
 
@@ -2677,7 +2678,17 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
         vk_check(vkWaitForFences(device, 1, &fence, VK_TRUE, 1000000000ull), "present fence wait");
         vk_check(vkResetFences(device, 1, &fence), "present fence reset");
         uint32_t index = 0;
+#ifdef LIFT_GFX
+        const bool measure_acquire = frame == 0 && g_timing_flip && !g_first_acquire_measured;
+        if (measure_acquire) {
+            g_first_acquire_measured = true;
+            lift_perf_worker_mark(g_timing_flip, LIFT_ACQUIRE_BEGIN, 0);
+        }
+#endif
         VkResult r = vkAcquireNextImageKHR(device, swapchain, 1000000000ull, acquired, VK_NULL_HANDLE, &index);
+#ifdef LIFT_GFX
+        if (measure_acquire) lift_perf_worker_mark(g_timing_flip, LIFT_ACQUIRE_END, r);
+#endif
 #if defined(LIFT_GFX)
         if (frame == 0) LIFT_DIAG_PRINTF("GFX_TIMING acquire flip=%llu ns=%llu result=%d\n", (unsigned long long)g_timing_flip, (unsigned long long)gfx_timing_ns(), (int)r);
 #endif
@@ -5012,6 +5023,9 @@ struct GfxCall {
 
 void gfx_thread(void* arg) {
     GfxCall* c = static_cast<GfxCall*>(arg);
+    g_timing_flip = c->job->flip_id;
+    g_first_acquire_measured = false;
+    lift_perf_worker_mark(g_timing_flip, LIFT_WORKER_BEGIN, 0);
     try {
         std::vector<Submit> submits;
         for (uint32_t i = 0; i < c->job->span_count; ++i)
@@ -5035,7 +5049,6 @@ void gfx_thread(void* arg) {
             c->ran = g_gfx->renderer.compute_only(*c->job);
             LIFT_DIAG_PRINTF("GFX_TIMING drop flip=%llu ns=%llu movie=1\n", (unsigned long long)c->job->flip_id, (unsigned long long)now);
         } else {
-            g_timing_flip = c->job->flip_id;
             LIFT_DIAG_PRINTF("GFX_TIMING admit flip=%llu ns=%llu movie=%d skipped=%u\n", (unsigned long long)c->job->flip_id, (unsigned long long)now, movie, g_gfx->skipped);
             c->hash = g_gfx->renderer.render(*c->job, false, &c->phase, &c->pm4);
         }
@@ -5044,6 +5057,8 @@ void gfx_thread(void* arg) {
         c->device_lost = std::strstr(e.what(), "VkResult=-4") != nullptr;
         std::strncpy(c->error, e.what(), sizeof c->error - 1);
     }
+    lift_perf_worker_mark(g_timing_flip, LIFT_WORKER_END, c->failed);
+    g_timing_flip = 0;
     if (!c->skipped) LIFT_DIAG_PRINTF("GFX_TIMING worker_end flip=%llu ns=%llu\n", (unsigned long long)c->job->flip_id, (unsigned long long)gfx_timing_ns());
 }
 
@@ -5070,6 +5085,7 @@ void gfx_sink(const LiftRenderJob* job, void*) {
     call.pm4.site.path = LIFT_PM4_CLASSIFY;
     call.pm4.begin_dcb(0);
     call.pm4.report = lift_incident_pm4_record;
+    call.pm4.sample = lift_perf_pm4_sample;
     void* stack = aligned_alloc(0x1000, kGfxStack);
     Thread t{};
     if (!stack || R_FAILED(threadCreate(&t, gfx_thread, &call, stack, kGfxStack, 0x2C, -2))) {

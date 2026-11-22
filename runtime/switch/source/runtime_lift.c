@@ -402,6 +402,7 @@ idle:
     }
 #ifdef LIFT_GFX
     lift_incident_dump();
+    lift_perf_dump();
 #endif
     mark("LIFT_EXIT");
     mark("LIFT_TRACE_TAIL_BEGIN");
