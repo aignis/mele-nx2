@@ -51,6 +51,7 @@ int main(int argc,char** argv) {
         if(argc!=3)throw std::runtime_error("usage: upstream-submit capture.me1cap submit_index");
         Me1::Capture cap(argv[1]);const size_t index=std::stoull(argv[2]);
         if(index>=cap.submits.size())throw std::runtime_error("submit index outside capture");
+        throw std::runtime_error("guest_nonidentity_adapter_required: identity PC prototype disabled before submit (#300)");
         Common::ElfInfo::Instance().InitializeForReplay("CUSA19500","ME1 upstream offscreen");
         EmulatorSettings.SetExtraFmemInMBytes(4096);auto* memory=Core::Memory::Instance();
         Vulkan::Instance instance(false,false);Vulkan::Scheduler scheduler(instance);Vulkan::Runtime runtime(instance,scheduler);

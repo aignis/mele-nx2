@@ -2089,3 +2089,13 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   no hubo banco de pixeles ni medicion completa M1 antes de cambiar prioridad.
 - Directriz nueva: rama experimental aislada, consultar OunceVK real, NRO con
   nombre propio y manifiesto antes de revision/FTP. Mantener camino A/B y F22.
+
+### 22-nov: experimento aislado entregado a E3, linea principal retoma E1
+- Rama e1/upstream-switch-experiment desde 773007b. Traspaso completo en
+  docs/upstream-experiment-handoff.md; fuentes/artefactos propios.
+- ME1-UPSTREAM-CAPS.nro y ELF check_nro PASS; manifiesto versionado. Solo sonda:
+  OunceVK real y submit mixto no ejecutados; sin FTP. Datos PC no son consola.
+- Prototipo identidad bloqueado explicitamente antes de submit por #300.
+  Memoria guest no identidad es dependencia obligatoria, no un fallback oculto.
+- E3 continua experimento; E1 vuelve a contratos shaders, fuentes congeladas,
+  presupuestos/medicion y CPU. Referencia actual/F22 y ambos backends conservados.
