@@ -1,0 +1,49 @@
+{
+  "base": "a4231f24d09d631ea71490243eaa5cf7870ad50f",
+  "files": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\docs\\upstream-first-command.md",
+      "sha256": "35ec186b3170a2f447175827b106e566e327c5427705f1d2b1e996116bf55704"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\upstream_memory_probe.cpp",
+      "sha256": "565be5839cf7e76e32694363f6e6459aec9e8a52e696f1278329d8d9a434a6a2"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\upstream_map_diagnostic.cpp",
+      "sha256": "6816957bb0748d799e87d4c991d41d844d41981321599bcc3d825831c426b013"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\build_upstream_memory_bridge.py",
+      "sha256": "7ea9bbc87ed2402bf4c293b8c0373a24f98430f36a91bbb5003e4de49ee7c34a"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\diagnose_upstream_map.py",
+      "sha256": "2cb9829821172ff159cb3bddc9a7f54987f9e342c9c16f79ac74e2722113a337"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-map-final\\results.json",
+      "sha256": "07a1796b0c75be8ece80436f6f867f69c70aba8517d01ce1bdf25c39ae7b364e"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-memory-bridge-final\\results.json",
+      "sha256": "18ffcc06826b693537cfb9745478bf16dbce81866d0a950cafb691aaf52fb792"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-memory-bridge-final\\upstream-bridge.patch",
+      "sha256": "95c952385144ec1e877e7f3cd19b12e5ecf8a36f0b1da686aedad6fc784b39f0"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-submit-diagnostic\\workspace-before.json",
+      "sha256": "03b41f5b4ade09560333829fa394cf1e6d991be6f27155f6f0a02abbda29f279"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-submit-diagnostic\\workspace-after.json",
+      "sha256": "c26d4529b17082e4310b9e74b77eb766dddb10240c808a6886920190ee44b390"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\console\\caps-e2-read-20261122-205806-940581\\REPORT.md",
+      "sha256": "5e4e13f4850f7deace5bbe874d2dc1adf229b63d3facfdb24c4b9566f30a4986"
+    }
+  ]
+}
