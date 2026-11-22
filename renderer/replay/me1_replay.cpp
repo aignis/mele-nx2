@@ -477,7 +477,7 @@ ReplayWin32Window create_replay_window(uint32_t width, uint32_t height) {
     RECT outer{0, 0, static_cast<LONG>(width), static_cast<LONG>(height)};
     if (!AdjustWindowRect(&outer, WS_OVERLAPPEDWINDOW, FALSE))
         throw std::runtime_error("AdjustWindowRect failed");
-    HWND window = CreateWindowExW(0, kClassName, L"Mass Effect 1 — ME1FRAME replay",
+    HWND window = CreateWindowExW(0, kClassName, L"Mass Effect 1 â€” ME1FRAME replay",
                                   WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT,
                                   outer.right - outer.left, outer.bottom - outer.top,
                                   nullptr, nullptr, instance, nullptr);
@@ -4888,47 +4888,50 @@ GfxState* g_gfx = nullptr;
 #ifndef LIFT_GFX_MIN_GAP_MS
 #define LIFT_GFX_MIN_GAP_MS 4000
 #endif
-constexpr uint64_t kGfxMinGapMs = LIFT_GFX_MIN_GAP_MS;
+constexpr uint64_t kGfxMovieGapMs = 4000;
+constexpr uint64_t kGfxUiGapMs = 0;
 constexpr uint32_t kGfxLogFirstFailures = 20, kGfxLogEveryFailures = 50, kGfxBackoffAfter = 20;
 constexpr uint64_t kGfxBackoffMs = 30000;
 uint64_t gfx_now_ns() { return armTicksToNs(armGetSystemTick()); }
 constexpr size_t kGfxStack = 32u << 20;
 
-struct GfxCall { const LiftRenderJob* job; std::string hash; std::string error; bool compute_only = false; bool ran = false; };
+struct GfxCall { const LiftRenderJob* job; std::string hash; std::string error; bool compute_only = false; bool ran = false; bool skipped = false; };
 
 void gfx_thread(void* arg) {
     GfxCall* c = static_cast<GfxCall*>(arg);
     try {
-        if (c->compute_only) c->ran = g_gfx->renderer.compute_only(*c->job);
-        else c->hash = g_gfx->renderer.render(*c->job);
+        std::vector<Submit> submits;
+        for (uint32_t i = 0; i < c->job->span_count; ++i)
+            submits.push_back({c->job->spans[i].addr, uint64_t(c->job->spans[i].dwords) * 4, 0, 0});
+        const Capture cap(c->job->guest, size_t(c->job->guest_size), submits, {{0, c->job->guest_size, 0}});
+        ReplayState state; state.max_draws = 3; state.regs[0xa202] = 0x10;
+        Stats stats;
+        for (const Submit& sub : cap.submits)
+            if (sub.dcb && sub.dcb_bytes) process_dcb(cap.dwords(sub.dcb, sub.dcb_bytes), stats, state);
+        const bool movie = !state.dispatches.empty() && state.draws.size() <= 2;
+        const uint64_t now = gfx_now_ns();
+        const uint64_t gap = movie ? kGfxMovieGapMs : kGfxUiGapMs;
+        if (g_gfx->last_done_ns && now - g_gfx->last_done_ns < gap * 1000000ull) {
+            c->skipped = true;
+            c->ran = g_gfx->renderer.compute_only(*c->job);
+            printf("GFX_TIMING drop flip=%llu ns=%llu movie=1\n", (unsigned long long)c->job->flip_id, (unsigned long long)now);
+        } else {
+            g_timing_flip = c->job->flip_id;
+            printf("GFX_TIMING admit flip=%llu ns=%llu movie=%d skipped=%u\n", (unsigned long long)c->job->flip_id, (unsigned long long)now, movie, g_gfx->skipped);
+            c->hash = g_gfx->renderer.render(*c->job);
+        }
     } catch (const std::exception& e) {
         c->error = e.what();
     }
-    if (!c->compute_only) printf("GFX_TIMING worker_end flip=%llu ns=%llu\n", (unsigned long long)c->job->flip_id, (unsigned long long)gfx_timing_ns());
+    if (!c->skipped) printf("GFX_TIMING worker_end flip=%llu ns=%llu\n", (unsigned long long)c->job->flip_id, (unsigned long long)gfx_timing_ns());
 }
 
 void gfx_sink(const LiftRenderJob* job, void*) {
     GfxState& g = *g_gfx;
     if (g.stop || replay_plus_pressed()) { g.stop = true; return; }
     const uint64_t now = gfx_now_ns();
-    if ((g.last_done_ns && now - g.last_done_ns < kGfxMinGapMs * 1000000ull) || now < g.retry_after_ns) {
-        if ((++g.skipped & 0x3ff) == 1) printf("GFX_SKIP flips_dropped=%u presented=%u failed=%u\n", g.skipped, g.presented, g.failed);
-        // A dropped movie flip still has to run its compute (Bink INTER reference), on the big stack like a normal job.
-        if (now >= g.retry_after_ns) {
-            static void* cs_stack = aligned_alloc(0x1000, kGfxStack);
-            GfxCall cs_call{job, {}, {}, true, false};
-            Thread ct{};
-            if (cs_stack && R_SUCCEEDED(threadCreate(&ct, gfx_thread, &cs_call, cs_stack, kGfxStack, 0x2C, -2))) {
-                threadStart(&ct);
-                threadWaitForExit(&ct);
-                threadClose(&ct);
-            }
-        }
-        return;
-    }
+    if (now < g.retry_after_ns) { ++g.skipped; return; }
     ++g.attempts;
-    g_timing_flip = job->flip_id;
-    printf("GFX_TIMING admit flip=%llu ns=%llu skipped=%u\n", (unsigned long long)job->flip_id, (unsigned long long)gfx_timing_ns(), g.skipped);
     // The job runs synchronously inside SubmitFlip: the fibers (Bink decoder workers, slots 16/17) are cooperative and only
     // advance while this one yields, so on a slow console the movie planes can still be half written when the flip arrives
     // (padfix7: Y plane 2.79 M non-zero bytes vs 4.70 M complete). Let the other fibers run LIFT_GFX_SETTLE switches first.
@@ -4950,6 +4953,7 @@ void gfx_sink(const LiftRenderJob* job, void*) {
     threadWaitForExit(&t);
     threadClose(&t);
     free(stack);
+    if (call.skipped) { ++g.skipped; return; }
     g.last_done_ns = gfx_now_ns();
     if (call.error.empty()) {
         g.fail_streak = 0;
@@ -4997,6 +5001,7 @@ extern "C" void lift_gfx_install(const uint8_t* guest, uint64_t guest_size, uint
     static GfxState state;
     g_gfx = &state;
     g_present_frames = present_frames;
+    printf("GFX_TIMING config movie_gap_ms=%llu ui_gap_ms=%llu backoff_ms=%llu presents=%u\n", (unsigned long long)kGfxMovieGapMs, (unsigned long long)kGfxUiGapMs, (unsigned long long)kGfxBackoffMs, present_frames);
     lift_render_set_guest(guest, guest_size);
     lift_render_set_sink(&gfx_sink, nullptr);
     lift_early_mark("GFX_INSTALLED");
