@@ -2657,11 +2657,12 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
         vkCmdBlitImage(cmd, src, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, images[index],
                        VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit, VK_FILTER_LINEAR);
         struct overlay_snapshot snapshot{};
-        overlay_snapshot(&snapshot);
+        const bool ime_visible = overlay_ime_snapshot(&snapshot) != 0;
+        if (!ime_visible) overlay_snapshot(&snapshot);
         // Overlay off by default: only a one-row status line (the last log line) in the top-left corner. Minus shows the whole log.
         const bool ov_full = !replay_overlay_visible || replay_overlay_visible() != 0;
-        uint32_t ov_rows = OVERLAY_LINES;
-        if (!ov_full) {
+        uint32_t ov_rows = ime_visible ? 3 : OVERLAY_LINES;
+        if (!ime_visible && !ov_full) {
             int last = -1;
             for (int li = OVERLAY_LINES - 1; li >= 0; --li) if (snapshot.lines[li][0]) { last = li; break; }
             struct overlay_snapshot one{};

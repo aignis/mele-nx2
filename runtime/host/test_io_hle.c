@@ -7,6 +7,7 @@
 #include <string.h>
 
 #include "lift_hle_io.h"
+#include "overlay.h"
 
 #define GSIZE 0x10000u
 static uint8_t g[GSIZE];
@@ -250,12 +251,85 @@ static void test_dispatch(void) {
     CHECK_EQ(ret, 7);
 }
 
+static uint32_t ime_pad_buttons(void) {
+    CHECK_EQ(call("scePadReadState", 1, 0x1800, 0, 0, 0, 0), 0);
+    return r32(0x1800);
+}
+
+static void test_ime(void) {
+    enum { KEYBOARD = 0x1000, PARAM = 0x1100, NAME = 0x1200, RESULT = 0x1300 };
+    const uint16_t jane[] = {'J', 'a', 'n', 'e', 0};
+    const uint64_t handler = 0x4000, text_ptr = NAME;
+    const uint32_t max_units = 16;
+    struct overlay_snapshot panel;
+
+    me1_io_reset();
+    me1_io_set_pad_sampler(sampler);
+    me1_pad_neutral(&injected);
+    injected_connected = 1;
+    memset(g + PARAM, 0, 96);
+    memcpy(g + KEYBOARD + 16, &handler, sizeof handler);
+    memcpy(g + PARAM + 0x24, &max_units, sizeof max_units);
+    memcpy(g + PARAM + 0x28, &text_ptr, sizeof text_ptr);
+    memcpy(g + NAME, jane, sizeof jane);
+    CHECK_EQ(call("sceImeKeyboardOpen", 1, KEYBOARD, 0, 0, 0, 0), 0);
+    CHECK_EQ(call("sceImeKeyboardOpen", 1, KEYBOARD, 0, 0, 0, 0), 0x80bc0001u);
+    injected.buttons = ME1_PAD_CROSS;
+    CHECK_EQ(call("sceImeDialogInit", PARAM, 0, 0, 0, 0, 0), 0);
+    CHECK(overlay_ime_snapshot(&panel));
+    CHECK(strcmp(panel.lines[1], "First name: Jane") == 0);
+    CHECK(strstr(panel.lines[2], "Accept") && strstr(panel.lines[2], "Cancel"));
+    CHECK_EQ(call("sceImeDialogGetStatus", 0, 0, 0, 0, 0, 0), 1);
+    CHECK_EQ(ime_pad_buttons(), 0);
+    injected.buttons = 0;
+    CHECK_EQ(call("sceImeDialogGetStatus", 0, 0, 0, 0, 0, 0), 1);
+    injected.buttons = ME1_PAD_R2;
+    injected.r2 = 0xff;
+    CHECK_EQ(call("sceImeDialogGetStatus", 0, 0, 0, 0, 0, 0), 2);
+    CHECK_EQ(call("sceImeDialogGetResult", RESULT, 0, 0, 0, 0, 0), 0);
+    CHECK_EQ(r32(RESULT), 0);
+    CHECK(memcmp(g + NAME, jane, sizeof jane) == 0);
+    CHECK_EQ(call("sceImeDialogTerm", 0, 0, 0, 0, 0, 0), 0);
+    CHECK(!overlay_ime_snapshot(&panel));
+    CHECK_EQ(ime_pad_buttons(), 0);
+    CHECK_EQ(g[0x1800 + 9], 0);
+    injected.buttons = 0;
+    injected.r2 = 0;
+    CHECK_EQ(ime_pad_buttons(), 0);
+
+    CHECK_EQ(call("sceImeDialogInit", PARAM, 0, 0, 0, 0, 0), 0);
+    CHECK_EQ(call("sceImeDialogGetStatus", 0, 0, 0, 0, 0, 0), 1);
+    injected.buttons = ME1_PAD_CIRCLE;
+    CHECK_EQ(ime_pad_buttons(), 0);
+    CHECK_EQ(call("sceImeDialogGetStatus", 0, 0, 0, 0, 0, 0), 2);
+    CHECK_EQ(call("sceImeDialogGetResult", RESULT, 0, 0, 0, 0, 0), 0);
+    CHECK_EQ(r32(RESULT), 1);
+    CHECK(memcmp(g + NAME, jane, sizeof jane) == 0);
+    CHECK_EQ(call("sceImeDialogTerm", 0, 0, 0, 0, 0, 0), 0);
+    CHECK_EQ(ime_pad_buttons(), 0);
+    injected.buttons = 0;
+    CHECK_EQ(ime_pad_buttons(), 0);
+    injected.buttons = ME1_PAD_CIRCLE;
+    CHECK_EQ(ime_pad_buttons(), ME1_PAD_CIRCLE);
+    CHECK_EQ(call("sceImeDialogInit", PARAM, 0, 0, 0, 0, 0), 0);
+    CHECK_EQ(call("sceImeDialogAbort", 0, 0, 0, 0, 0, 0), 0);
+    CHECK_EQ(call("sceImeDialogGetStatus", 0, 0, 0, 0, 0, 0), 2);
+    CHECK_EQ(call("sceImeDialogGetResult", RESULT, 0, 0, 0, 0, 0), 0);
+    CHECK_EQ(r32(RESULT), 2);
+    CHECK_EQ(call("sceImeDialogTerm", 0, 0, 0, 0, 0, 0), 0);
+    CHECK_EQ(call("sceImeKeyboardClose", 1, 0, 0, 0, 0, 0), 0);
+    CHECK_EQ(call("sceImeKeyboardOpen", 1, KEYBOARD, 0, 0, 0, 0), 0);
+    CHECK_EQ(call("sceImeKeyboardClose", 1, 0, 0, 0, 0, 0), 0);
+    me1_io_reset();
+}
+
 int main(void) {
     test_hid_mapping();
     test_pad();
     test_user_service();
     test_audio();
     test_dispatch();
+    test_ime();
     printf("io_hle: %d checks, %d failures\n", checks, failures);
     printf(failures ? "FAIL\n" : "PASS\n");
     return failures ? 1 : 0;

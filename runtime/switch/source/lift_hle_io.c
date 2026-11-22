@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * See lift_hle_io.h for provenance (shadPS4 semantics) and the verification caveat. */
 #include "lift_hle_io.h"
+#include "overlay.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -28,6 +29,16 @@ static uint64_t (*g_time_us)(void);
 
 /* pad */
 static int pad_inited, pad_opened;
+enum { IME_NONE, IME_RUNNING, IME_FINISHED };
+enum { IME_ACCEPTED, IME_CANCELLED, IME_ABORTED };
+#define IME_NOT_RUNNING  0x80bc0105u
+#define IME_NOT_FINISHED 0x80bc0106u
+#define IME_NOT_IN_USE   0x80bc0107u
+static struct {
+    int keyboard_open, status, armed;
+    uint32_t suppressed, endstatus;
+} ime;
+extern void overlay_ime_name(const char *name) __attribute__((weak));
 /* user service */
 static int us_inited, us_login_pending;
 /* audio */
@@ -40,6 +51,8 @@ void me1_io_set_time_us(uint64_t (*f)(void)) { g_time_us = f; }
 void me1_io_set_strict(int strict) { g_strict = strict; }
 void me1_io_reset(void) {
     pad_inited = pad_opened = 0;
+    memset(&ime, 0, sizeof ime);
+    if (overlay_ime_name) overlay_ime_name(NULL);
     us_inited = us_login_pending = 0;
     audio_inited = 0;
     memset(audio_ports, 0, sizeof audio_ports);
@@ -149,6 +162,25 @@ static int sample_pad(Me1PadSample *s) {
     return 1;
 }
 
+/* The dialog owns its buttons until they come up, including after Term. */
+#define IME_BUTTONS (ME1_PAD_CROSS | ME1_PAD_CIRCLE | ME1_PAD_R2)
+static void ime_finish(uint32_t endstatus) {
+    ime.endstatus = endstatus;
+    ime.status = IME_FINISHED;
+    printf("IME_NAME finished endstatus=%u\n", endstatus);
+}
+
+static uint32_t ime_input(uint32_t buttons) {
+    uint32_t choice = buttons & IME_BUTTONS;
+    ime.suppressed &= choice;
+    if (ime.status != IME_NONE) ime.suppressed |= choice;
+    if (ime.status == IME_RUNNING) {
+        if (!choice) ime.armed = 1;
+        else if (ime.armed) ime_finish((choice & ME1_PAD_CIRCLE) ? IME_CANCELLED : IME_ACCEPTED);
+    }
+    return ime.suppressed;
+}
+
 static void put32(uint8_t *p, uint32_t v) { memcpy(p, &v, 4); }
 static void put16(uint8_t *p, uint16_t v) { memcpy(p, &v, 2); }
 static void put64(uint8_t *p, uint64_t v) { memcpy(p, &v, 8); }
@@ -215,6 +247,11 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
         if (multi && ((int32_t)rdx < 1 || (int32_t)rdx > 64)) return ME1_PAD_ERROR_INVALID_ARG;
         Me1PadSample s;
         int connected = sample_pad(&s);
+        if (ime.status != IME_NONE || ime.suppressed) {
+            uint32_t masked = ime_input(connected ? s.buttons : 0);
+            s.buttons &= ~masked;
+            if (masked & ME1_PAD_R2) s.r2 = 0;
+        }
         fill_pad_data(guest + rsi, &s, connected, now_us());
         if (multi) return 1;                       /* one fresh state per call */
         return 0;
@@ -239,6 +276,83 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
     if (is(name, "scePadIsConnected")) return 1;
     (void)guest;
     return 0;   /* SetVibration / SetLightBar / ResetLightBar / SetMotionSensorState / ... */
+}
+
+/* Orbis layout and status values follow shadPS4 (shadPS4 Emulator Project,
+ * GPL-2.0-or-later), src/core/libraries/ime/{ime_common,ime_dialog,ime_error}.h.
+ * ME1 only needs to confirm its prefilled name. Leave the UTF-16 buffer in place. */
+static uint64_t ime_init(uint8_t *guest, uint64_t size, uint64_t param) {
+    if (ime.status != IME_NONE) return 0x80bc0001u;
+    if (!gok(size, param, 96)) return 0x80bc0031u;
+    uint32_t max_units;
+    uint64_t buffer;
+    memcpy(&max_units, guest + param + 0x24, sizeof max_units);
+    memcpy(&buffer, guest + param + 0x28, sizeof buffer);
+    if (!max_units || max_units > 2048) return 0x80bc0016u;
+    if (!gok(size, buffer, 2ull * (max_units + 1))) return 0x80bc0017u;
+
+    char label[OVERLAY_COLS - 12];
+    size_t length = 0;
+    while (length < max_units && length < sizeof label - 1) {
+        uint16_t unit;
+        memcpy(&unit, guest + buffer + 2 * length, sizeof unit);
+        if (!unit) break;
+        label[length++] = unit >= 32 && unit <= 126 ? (char)unit : '?';
+    }
+    label[length] = 0;
+    Me1PadSample pad;
+    uint32_t initial = sample_pad(&pad) ? pad.buttons & IME_BUTTONS : 0;
+    ime.armed = initial == 0;
+    ime.suppressed = initial;
+    ime.status = IME_RUNNING;
+    if (overlay_ime_name) overlay_ime_name(label);
+    return 0;
+}
+
+static int ime_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t size, uint64_t *ret) {
+    uint64_t arg = a[5];
+    uint64_t result = 0;
+    if (is(name, "sceImeKeyboardOpen")) {
+        uint64_t handler = 0;
+        if (!gok(size, a[4], 32)) result = 0x80bc0031u;
+        else {
+            memcpy(&handler, guest + a[4] + 16, sizeof handler);
+            if (!handler) result = 0x80bc0022u;
+            else if (ime.keyboard_open) result = 0x80bc0001u;
+            else ime.keyboard_open = 1;
+        }
+    } else if (is(name, "sceImeKeyboardClose")) {
+        if (!ime.keyboard_open) result = 0x80bc0002u;
+        ime.keyboard_open = 0;
+    } else if (is(name, "sceImeDialogInit")) result = ime_init(guest, size, arg);
+    else if (is(name, "sceImeDialogGetStatus")) {
+        if (ime.status == IME_RUNNING) {
+            Me1PadSample pad;
+            if (sample_pad(&pad)) ime_input(pad.buttons);
+        }
+        result = ime.status;
+    } else if (is(name, "sceImeDialogGetResult")) {
+        if (ime.status == IME_NONE) result = IME_NOT_IN_USE;
+        else if (ime.status != IME_FINISHED) result = IME_NOT_FINISHED;
+        else if (!gok(size, arg, 16)) result = 0x80bc0031u;
+        else {
+            memset(guest + arg, 0, 16);
+            put32(guest + arg, ime.endstatus);
+        }
+    } else if (is(name, "sceImeDialogTerm")) {
+        if (ime.status == IME_NONE) result = IME_NOT_IN_USE;
+        else if (ime.status != IME_FINISHED) result = IME_NOT_FINISHED;
+        else {
+            ime.status = IME_NONE;
+            if (overlay_ime_name) overlay_ime_name(NULL);
+        }
+    } else if (is(name, "sceImeDialogAbort")) {
+        if (ime.status == IME_NONE) result = IME_NOT_IN_USE;
+        else if (ime.status != IME_RUNNING) result = IME_NOT_RUNNING;
+        else ime_finish(IME_ABORTED);
+    } else return 0;
+    *ret = result;
+    return 1;
 }
 
 /* ----------------------------------------------------------- user service */
@@ -398,5 +512,6 @@ int me1_io_hle(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gue
     if (starts_with(name, "scePad")) { *ret = pad_call(name, a, guest, guest_size); return 1; }
     if (starts_with(name, "sceUserService")) { *ret = user_call(name, a, guest, guest_size); return 1; }
     if (starts_with(name, "sceAudioOut")) { *ret = audio_call(name, a, guest, guest_size); return 1; }
+    if (starts_with(name, "sceIme")) return ime_call(name, a, guest, guest_size, ret);
     return 0;
 }
