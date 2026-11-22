@@ -37,6 +37,12 @@ enum LiftMovieReason {
     LIFT_MOVIE_OUTPUT, LIFT_MOVIE_INIT, LIFT_MOVIE_REASON_COUNT
 };
 
+typedef struct {
+    uint64_t address, spirv_bytes;
+    uint32_t gcn_bytes;
+    char gcn_sha256[65], spirv_guard[65];
+} LiftMoviePsFingerprint;
+
 enum LiftWorkerMark {
     LIFT_WORKER_BEGIN, LIFT_ACQUIRE_BEGIN, LIFT_ACQUIRE_END, LIFT_WORKER_END
 };
@@ -57,6 +63,7 @@ void lift_perf_pm4_sample(LiftPm4Fault *allocation);
 void lift_perf_worker_mark(uint64_t flip, enum LiftWorkerMark mark, int32_t result);
 void lift_perf_movie_route(uint64_t flip, int gpu);
 void lift_perf_movie_reason(uint64_t flip, enum LiftMovieReason reason, uint64_t detail, int32_t result);
+void lift_perf_movie_ps_hash(uint64_t flip, const LiftMoviePsFingerprint *ps);
 void lift_perf_dump(void);
 #ifdef __cplusplus
 }

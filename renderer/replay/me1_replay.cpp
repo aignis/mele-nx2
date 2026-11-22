@@ -108,7 +108,9 @@ struct Sha256 {
     std::array<uint8_t, 64> block{};
     size_t block_len = 0;
 
-    Sha256() {
+    bool standard_words = false;
+
+    explicit Sha256(bool standard = false) : standard_words(standard) {
         static constexpr uint32_t iv[8] = {
             0x6a09e667u, 0xbb67ae85u, 0x3c6ef372u, 0xa54ff53au,
             0x510e527fu, 0x9b05688cu, 0x1f83d9abu, 0x5be0cd19u};
@@ -134,7 +136,8 @@ struct Sha256 {
         for (int i = 0; i < 16; ++i) {
             uint32_t v;
             std::memcpy(&v, p + i * 4, sizeof(v));
-            w[i] = v;
+            w[i] = standard_words ? (uint32_t(p[i*4]) << 24 | uint32_t(p[i*4+1]) << 16 |
+                                     uint32_t(p[i*4+2]) << 8 | p[i*4+3]) : v;
         }
         for (int i = 16; i < 64; ++i) {
             const uint32_t s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >> 3);
@@ -173,7 +176,7 @@ struct Sha256 {
         }
     }
 
-    std::string hexdigest() {
+    void finish() {
         const uint64_t bits = bit_count;
         static const uint8_t zero[64] = {};
         const std::array<uint8_t, 1> one{0x80};
@@ -183,6 +186,18 @@ struct Sha256 {
         std::array<uint8_t, 8> lenbytes{};
         for (int i = 0; i < 8; ++i) lenbytes[i] = static_cast<uint8_t>(bits >> (56 - 8 * i));
         update(lenbytes.data(), lenbytes.size());
+    }
+
+    void finish_hex(char* out) {
+        finish();
+        static constexpr char hex[] = "0123456789abcdef";
+        for (uint32_t word : state)
+            for (int shift = 28; shift >= 0; shift -= 4) *out++ = hex[(word >> shift) & 15];
+        *out = 0;
+    }
+
+    std::string hexdigest() {
+        finish();
         std::ostringstream os;
         os << std::hex << std::setfill('0');
         for (int i = 0; i < 8; ++i) os << std::setw(8) << state[i];
@@ -916,10 +931,16 @@ void print_summary(const Capture& cap, const Stats& s) {
     REPLAY_LOG << "\n";
 }
 
+struct GcnFingerprint {
+    uint32_t bytes = 0;
+    std::array<char, 65> sha256{};
+};
+
 struct TranslatedShader {
     struct VertexInput { gcn_vertex_attrib attribute{}; gcn_buffer_desc buffer{}; bool fetched = false; };
     std::vector<uint32_t> spirv;
     uint64_t code_addr = 0;
+    GcnFingerprint gcn;
     uint32_t user_data[16]{};
     uint32_t num_images = 0;
     bool flatbuf_built = false;
@@ -982,6 +1003,7 @@ struct ShaderKey {
 struct CachedGraphics {
     gcn_shader* handle = nullptr;
     std::vector<uint32_t> spirv;
+    GcnFingerprint gcn;
 };
 struct ShaderCache {
     std::map<ShaderKey, CachedGraphics> graphics;
@@ -1023,6 +1045,7 @@ TranslatedShader translate_stage(const Capture& cap, const RegisterFile& regs,
     if (cache && cached != cache->graphics.end()) {
         shader = cached->second.handle;
         result.spirv = cached->second.spirv;
+        result.gcn = cached->second.gcn;
         owned = false;
         ++cache->hits;
     } else {
@@ -1048,14 +1071,30 @@ TranslatedShader translate_stage(const Capture& cap, const RegisterFile& regs,
         throw std::runtime_error(label + ": compiler returned an empty SPIR-V module");
     }
     result.spirv.assign(module, module + words);
-    if (cache) {
-        cache->graphics[key] = CachedGraphics{shader, result.spirv};
-        owned = false;
-        ++cache->misses;
-    }
     }
     gcn_shader_info shader_info{};
     gcn_shader_get_info(shader, &shader_info);
+    if (owned && hw_stage == GCN_HW_PS) {
+        // Match the compiler's dword read and keep the fingerprint with a cached module.
+        result.gcn.bytes = shader_info.code_size / 4 * 4;
+        try {
+            Sha256 digest(true);
+            if (cap.mem && cap.contains(result.code_addr, result.gcn.bytes)) {
+                digest.update(cap.mem + result.code_addr, result.gcn.bytes);
+            } else {
+                const auto code = cap.read(result.code_addr, result.gcn.bytes);
+                digest.update(code.data(), code.size());
+            }
+            digest.finish_hex(result.gcn.sha256.data());
+        } catch (...) {
+            // Diagnostics must not change rendering when the source cannot be sampled.
+        }
+    }
+    if (owned && cache) {
+        cache->graphics[key] = CachedGraphics{shader, result.spirv, result.gcn};
+        owned = false;
+        ++cache->misses;
+    }
     result.buffer_bindings.resize(shader_info.num_buffers);
     for (uint32_t i = 0; i < shader_info.num_buffers; ++i)
         gcn_shader_get_buffer(shader, i, &result.buffer_bindings[i]);
@@ -3302,11 +3341,21 @@ enum class FrameOutput { Readback, Direct, VerifyDirect };
 // Conservative preflight: only the known movie PS and effective compute outputs use this path.
 bool movie_convert_compatible(const std::vector<DrawPipeline>& draws, const std::vector<ComputeShader>& compute,
                               const Pm4Snapshots<DispatchSnapshot>& dispatches, const Capture& capture,
-                              LiftMovieReason& reason, uint64_t& detail) {
+                              LiftMovieReason& reason, uint64_t& detail, LiftMoviePsFingerprint& rejected_ps) {
     if (std::getenv("ME1_DISABLE_GPU_PLANES")) { reason=LIFT_MOVIE_DISABLED; return false; }
     if (draws.size()!=1 || !draws[0].ps || dispatches.empty()) { reason=LIFT_MOVIE_DRAW; detail=draws.size() | (uint64_t(dispatches.size()) << 32); return false; }
     const auto& ps=*draws[0].ps;
-    if (sha256_hex(std::string(reinterpret_cast<const char*>(ps.spirv.data()),ps.spirv.size()*4)) != "13e74b3efb223d2ec8327cdfef9b3a96fa246dbbd63f7fd1c5b95596f9e8d882") { reason=LIFT_MOVIE_PS_HASH; return false; }
+    const size_t spirv_bytes = ps.spirv.size() * sizeof(uint32_t);
+    const auto signature = sha256_hex(std::string(reinterpret_cast<const char*>(ps.spirv.data()), spirv_bytes));
+    if (signature != "13e74b3efb223d2ec8327cdfef9b3a96fa246dbbd63f7fd1c5b95596f9e8d882") {
+        reason = LIFT_MOVIE_PS_HASH;
+        rejected_ps.address = ps.code_addr;
+        rejected_ps.gcn_bytes = ps.gcn.bytes;
+        rejected_ps.spirv_bytes = spirv_bytes;
+        std::memcpy(rejected_ps.gcn_sha256, ps.gcn.sha256.data(), ps.gcn.sha256.size());
+        std::memcpy(rejected_ps.spirv_guard, signature.c_str(), sizeof rejected_ps.spirv_guard);
+        return false;
+    }
     if (ps.images.size()!=2 || ps.image_bindings.size()!=2 || ps.samplers.size()!=2 || ps.sampler_bindings.size()!=2 || ps.buffer_bindings.size()!=1 || ps.buffers.size()!=1 || !ps.buffers[0].valid || !ps.buffers[0].base_address || ps.buffers[0].size_bytes < 80) { reason=LIFT_MOVIE_PS_RESOURCES; detail=ps.images.size() | (uint64_t(ps.samplers.size()) << 16) | (uint64_t(ps.buffers.size()) << 32); return false; }
     if (ps.buffer_bindings[0].spirv_binding!=0 || ps.image_bindings[0].spirv_binding!=1 || ps.image_bindings[1].spirv_binding!=2 || ps.sampler_bindings[0].spirv_binding!=3 || ps.sampler_bindings[1].spirv_binding!=4) { reason=LIFT_MOVIE_BINDINGS; return false; }
     for (size_t i=0;i<2;++i) { const auto& d=ps.images[i];
@@ -3426,10 +3475,11 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     if (!ctx.ready) create_vk_context(ctx);
     MovieConverter converter;
     LiftMovieReason movie_reason=LIFT_MOVIE_GPU; uint64_t movie_detail=0; int32_t movie_result=0;
+    LiftMoviePsFingerprint rejected_ps{};
     bool gpu_planes = false;
     if (no_compute || compute_only) movie_reason=LIFT_MOVIE_NO_COMPUTE;
     else if (!ctx.movie_convert_ok) { movie_reason=LIFT_MOVIE_CAPABILITY; movie_detail=ctx.movie_capability_detail; }
-    else gpu_planes=movie_convert_compatible(draws,compute,dispatches,capture,movie_reason,movie_detail);
+    else gpu_planes=movie_convert_compatible(draws,compute,dispatches,capture,movie_reason,movie_detail,rejected_ps);
     if (gpu_planes) {
         try {
 #if !defined(__SWITCH__)
@@ -3447,7 +3497,10 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         }
     }
 #if defined(__SWITCH__) && defined(LIFT_GFX)
-    if (movie_flip && !compute_only) lift_perf_movie_reason(movie_flip, movie_reason, movie_detail, movie_result);
+    if (movie_flip && !compute_only) {
+        lift_perf_movie_reason(movie_flip, movie_reason, movie_detail, movie_result);
+        if (movie_reason == LIFT_MOVIE_PS_HASH) lift_perf_movie_ps_hash(movie_flip, &rejected_ps);
+    }
 #endif
     REPLAY_LOG << "MOVIE_DIAG reason=" << movie_reason << " detail=" << movie_detail << " result=" << movie_result << "\n";
     REPLAY_LOG << "MOVIE_GPU_PLANES enabled=" << gpu_planes << "\n";
