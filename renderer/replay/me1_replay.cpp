@@ -3345,15 +3345,34 @@ bool movie_convert_compatible(const std::vector<DrawPipeline>& draws, const std:
     if (std::getenv("ME1_DISABLE_GPU_PLANES")) { reason=LIFT_MOVIE_DISABLED; return false; }
     if (draws.size()!=1 || !draws[0].ps || dispatches.empty()) { reason=LIFT_MOVIE_DRAW; detail=draws.size() | (uint64_t(dispatches.size()) << 32); return false; }
     const auto& ps=*draws[0].ps;
-    const size_t spirv_bytes = ps.spirv.size() * sizeof(uint32_t);
-    const auto signature = sha256_hex(std::string(reinterpret_cast<const char*>(ps.spirv.data()), spirv_bytes));
-    if (signature != "13e74b3efb223d2ec8327cdfef9b3a96fa246dbbd63f7fd1c5b95596f9e8d882") {
+    // Identify the guest program, not the host-dependent ordering of its translated SPIR-V.
+    // Re-read the capture: an address-only shader-cache hit must not hide changed guest code.
+    std::array<char, 65> current_gcn{};
+    if (ps.gcn.bytes && ps.gcn.bytes <= 4u * 1024 * 1024) {
+        try {
+            Sha256 digest(true);
+            if (capture.mem && capture.contains(ps.code_addr, ps.gcn.bytes))
+                digest.update(capture.mem + ps.code_addr, ps.gcn.bytes);
+            else {
+                const auto code = capture.read(ps.code_addr, ps.gcn.bytes);
+                digest.update(code.data(), code.size());
+            }
+            digest.finish_hex(current_gcn.data());
+        } catch (...) { /* A missing source must take the conservative fallback. */ }
+    }
+    constexpr char expected_gcn[] = "b2d220f547fa3aad9700d30ac1a8e012d63f2e9c02dae18b1539afd57aa9c554";
+    if (ps.gcn.bytes != 172 || std::strcmp(current_gcn.data(), expected_gcn) != 0 ||
+        std::strcmp(current_gcn.data(), ps.gcn.sha256.data()) != 0) {
         reason = LIFT_MOVIE_PS_HASH;
         rejected_ps.address = ps.code_addr;
         rejected_ps.gcn_bytes = ps.gcn.bytes;
-        rejected_ps.spirv_bytes = spirv_bytes;
-        std::memcpy(rejected_ps.gcn_sha256, ps.gcn.sha256.data(), ps.gcn.sha256.size());
-        std::memcpy(rejected_ps.spirv_guard, signature.c_str(), sizeof rejected_ps.spirv_guard);
+        rejected_ps.spirv_bytes = ps.spirv.size() * sizeof(uint32_t);
+        std::memcpy(rejected_ps.gcn_sha256, current_gcn.data(), current_gcn.size());
+        const auto spirv_signature = sha256_hex(std::string(reinterpret_cast<const char*>(ps.spirv.data()), rejected_ps.spirv_bytes));
+        std::memcpy(rejected_ps.spirv_guard, spirv_signature.c_str(), sizeof rejected_ps.spirv_guard);
+        if (current_gcn[0]) for (size_t i=0; i<16; ++i) {
+            const char c=current_gcn[i]; detail=(detail << 4) | (c <= '9' ? c-'0' : c-'a'+10);
+        }
         return false;
     }
     if (ps.images.size()!=2 || ps.image_bindings.size()!=2 || ps.samplers.size()!=2 || ps.sampler_bindings.size()!=2 || ps.buffer_bindings.size()!=1 || ps.buffers.size()!=1 || !ps.buffers[0].valid || !ps.buffers[0].base_address || ps.buffers[0].size_bytes < 80) { reason=LIFT_MOVIE_PS_RESOURCES; detail=ps.images.size() | (uint64_t(ps.samplers.size()) << 16) | (uint64_t(ps.buffers.size()) << 32); return false; }
