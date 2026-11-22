@@ -20,6 +20,77 @@ struct ChainImage {
     bool written = false;
 };
 
+struct SampledTex {
+    VkDevice device;
+    VkImageResource resource{};
+    VkDeviceSize allocation_bytes = 0;
+
+    explicit SampledTex(VkDevice device) : device(device) {}
+    SampledTex(const SampledTex&) = delete;
+    SampledTex& operator=(const SampledTex&) = delete;
+    ~SampledTex() {
+        if (resource.view) vkDestroyImageView(device, resource.view, nullptr);
+        if (resource.image) vkDestroyImage(device, resource.image, nullptr);
+        if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+    }
+};
+
+struct GuestTextureCache {
+    using Key = std::array<uint64_t, 13>;
+    struct Entry {
+        std::unique_ptr<SampledTex> texture;
+        std::vector<uint8_t> source;
+        uint64_t last_job;
+        uint64_t bytes() const { return texture->allocation_bytes + source.capacity(); }
+    };
+
+    static constexpr uint64_t budget = 16u << 20;  // host source snapshots plus Vulkan image allocations
+    std::map<Key, Entry> entries;
+    uint64_t resident = 0;
+
+    void erase(std::map<Key, Entry>::iterator it) {
+        resident -= it->second.bytes();
+        entries.erase(it);
+    }
+
+    bool reserve(uint64_t bytes, uint64_t job) {
+        if (bytes > budget) return false;
+        while (resident > budget - bytes) {
+            auto oldest = entries.end();
+            for (auto it = entries.begin(); it != entries.end(); ++it)
+                if (it->second.last_job != job &&
+                    (oldest == entries.end() || it->second.last_job < oldest->second.last_job)) oldest = it;
+            if (oldest == entries.end()) return false;
+            erase(oldest);
+        }
+        return true;
+    }
+
+    void retire(uint64_t job, bool failed = false) {
+        for (auto it = entries.begin(); it != entries.end();) {
+            const uint64_t last = it->second.last_job;
+            if ((failed && last == job) || job - last > 12) erase(it++);
+            else ++it;
+        }
+    }
+};
+
+struct GuestTextureSource {
+    const Capture& capture;
+    uint64_t base, face_bytes, stride;
+    uint32_t layers;
+
+    bool matches(const std::vector<uint8_t>& snapshot) const {
+        if (!capture.mem || snapshot.size() != face_bytes * layers) return false;
+        for (uint32_t i = 0; i < layers; ++i) {
+            const uint64_t address = base + stride * i;
+            if (!capture.contains(address, face_bytes) ||
+                std::memcmp(capture.mem + address, snapshot.data() + i * face_bytes, face_bytes)) return false;
+        }
+        return true;
+    }
+};
+
 // Colour render targets that persist across live jobs (one job per flip), like the GPU's own memory: a target that
 // a pass does not clear keeps the previous frame's contents. Keyed by guest base + size + format; images idle for
 // more than kIdleJobs jobs are destroyed. Used only by the job path (the PC CLI renders every capture from scratch).
@@ -28,6 +99,7 @@ struct ChainImageCache {
     struct Entry { ChainImage im; uint64_t last_job = 0; };
     static constexpr uint64_t kIdleJobs = 12;
     std::map<Key, Entry> entries;
+    GuestTextureCache guest_textures;
     std::set<uint64_t> flip_bases;   // every VideoOut buffer address seen so far (the game double-buffers them)
     uint64_t job = 0;
     VkDevice device = VK_NULL_HANDLE;
@@ -70,6 +142,8 @@ struct DispatchImageInfo {
 struct ChainStats {
     uint32_t draws = 0, drawn = 0, skipped = 0, rt_sampled = 0, guest_sampled = 0, dummy_sampled = 0, tex_reused = 0, cube_sampled = 0, cube_failed = 0;
     uint32_t dispatches_seen = 0;
+    uint32_t texture_uploads = 0, texture_waits = 0, texture_cache_hits = 0;
+    uint64_t texture_upload_bytes = 0, texture_transient = 0, texture_peak = 0, texture_cached = 0;
     std::vector<std::string> failures;
 };
 
@@ -142,14 +216,39 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
     if (!ctx.dynamic_rendering) throw std::runtime_error("dynamic rendering (Vulkan 1.3) not available");
     VkDevice device = ctx.device;
     if (cache) {
-        if (cache->device != device) { cache->entries.clear(); cache->device = device; }   // device changed: old handles are gone
+        if (cache->device != device) { cache->entries.clear(); cache->device = device; }
         ++cache->job;
     }
+    const char* cache_setting = std::getenv("ME1_CHAIN_GUEST_CACHE");
+    GuestTextureCache* guest_textures = cache && capture.mem && (!cache_setting || cache_setting[0] != '0')
+        ? &cache->guest_textures : nullptr;
+    std::vector<std::unique_ptr<SampledTex>> transient_textures;
+    VkBufferResource staging{};
+    VkDeviceSize staging_capacity = 0, staging_bytes = 0;
+    void* staging_map = nullptr;
+    VkCommandBuffer texture_cmd = VK_NULL_HANDLE;
+    const auto release_staging = [&] {
+        if (staging_map) vkUnmapMemory(device, staging.memory);
+        if (staging.buffer) vkDestroyBuffer(device, staging.buffer, nullptr);
+        if (staging.memory) vkFreeMemory(device, staging.memory, nullptr);
+        staging = {};
+        staging_map = nullptr;
+        staging_bytes = 0;
+        staging_capacity = 0;
+    };
+    const auto note_texture_peak = [&](uint64_t scratch = 0) {
+        stats.texture_cached = guest_textures ? guest_textures->resident : 0;
+        stats.texture_peak = std::max(stats.texture_peak, stats.texture_cached + stats.texture_transient + staging_bytes + scratch);
+    };
+    note_texture_peak();
     upload_pool_reset(device);   // previous job is finished and its buffers destroyed
     VkPhysicalDevice physical = ctx.physical;
     std::vector<std::function<void()>> cleanup;
     const auto finish = [&] {
         vkDeviceWaitIdle(device);
+        if (texture_cmd) vkFreeCommandBuffers(device, ctx.command_pool, 1, &texture_cmd);
+        texture_cmd = VK_NULL_HANDLE;
+        release_staging();
         for (auto it = cleanup.rbegin(); it != cleanup.rend(); ++it) (*it)();
         cleanup.clear();
     };
@@ -270,18 +369,13 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         VkBufferResource dummy_buffer = track_buffer(make_uploaded_buffer(device, physical, zeros.data(), zeros.size(),
                                                                           VK_BUFFER_USAGE_STORAGE_BUFFER_BIT));
         // 1x1 white RGBA8 dummy texture.
-        struct SampledTex { VkImage image = VK_NULL_HANDLE; VkDeviceMemory memory = VK_NULL_HANDLE; VkImageView view = VK_NULL_HANDLE; };
-        VkBufferResource staging{};
-        size_t staging_capacity = 0;
-        void* staging_map = nullptr;
-        cleanup.push_back([&] {
-            if (staging.buffer) { vkUnmapMemory(device, staging.memory); vkDestroyBuffer(device, staging.buffer, nullptr); vkFreeMemory(device, staging.memory, nullptr); }
-        });
-        // Guest textures already uploaded in this job (a texture is usually sampled by many draws).
-        std::map<std::tuple<uint64_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t>, SampledTex> tex_cache;
+        std::map<GuestTextureCache::Key, VkImageView> tex_cache;
         const auto upload_texture = [&](uint32_t w, uint32_t h, uint32_t row_len, VkFormat format, VkComponentMapping comps,
-                                        const std::vector<uint8_t>& bytes, uint32_t layers = 1, bool cube = false) {
-            SampledTex t;
+                                        const std::vector<uint8_t>& bytes, uint32_t layers, uint64_t source_bytes,
+                                        bool& retain) {
+            auto image = std::make_unique<SampledTex>(device);
+            VkImageResource& t = image->resource;
+            const bool cube = layers == 6;
             VkImageCreateInfo info{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
             info.imageType = VK_IMAGE_TYPE_2D; info.format = format; info.extent = {w, h, 1};
             info.mipLevels = 1; info.arrayLayers = layers; if (cube) info.flags = VK_IMAGE_CREATE_CUBE_COMPATIBLE_BIT; info.samples = VK_SAMPLE_COUNT_1_BIT;
@@ -293,6 +387,8 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             vkGetImageMemoryRequirements(device, t.image, &req);
             VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
             alloc.allocationSize = req.size;
+            image->allocation_bytes = req.size;
+            retain = retain && guest_textures->reserve(req.size + source_bytes, cache->job);
             alloc.memoryTypeIndex = find_memory_type(physical, req.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
             vk_check(vkAllocateMemory(device, &alloc, nullptr, &t.memory), "vkAllocateMemory(tex)");
             vk_check(vkBindImageMemory(device, t.image, t.memory, 0), "vkBindImageMemory(tex)");
@@ -300,51 +396,130 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             vi.image = t.image; vi.viewType = cube ? VK_IMAGE_VIEW_TYPE_CUBE : VK_IMAGE_VIEW_TYPE_2D; vi.format = format; vi.components = comps;
             vi.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, layers};
             vk_check(vkCreateImageView(device, &vi, nullptr, &t.view), "vkCreateImageView(tex)");
-            cleanup.push_back([&, t] {
-                vkDestroyImageView(device, t.view, nullptr);
-                vkDestroyImage(device, t.image, nullptr);
-                vkFreeMemory(device, t.memory, nullptr);
-            });
-            // One host-visible staging buffer, reused for every texture of the job: the copy is submitted and waited
-            // for right away, so a frame with hundreds of textures does not pile their bytes into the upload pool
-            // (combo4 on the console: "upload pool exhausted" skipped 84 of 110 draws per job).
+            // Reuse staging after the GPU has consumed it.
             if (staging_capacity < bytes.size()) {
-                if (staging.buffer) { vkUnmapMemory(device, staging.memory); vkDestroyBuffer(device, staging.buffer, nullptr); vkFreeMemory(device, staging.memory, nullptr); staging = {}; }
+                release_staging();
                 staging_capacity = std::max<size_t>(bytes.size(), 4u * 1024 * 1024);
                 staging = make_buffer(device, physical, staging_capacity, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
                                       VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
-                vk_check(vkMapMemory(device, staging.memory, 0, staging_capacity, 0, &staging_map), "vkMapMemory(tex staging)");
+                VkMemoryRequirements requirements{};
+                vkGetBufferMemoryRequirements(device, staging.buffer, &requirements);
+                staging_bytes = requirements.size;
+                const VkResult mapped = vkMapMemory(device, staging.memory, 0, staging_capacity, 0, &staging_map);
+                if (mapped != VK_SUCCESS) release_staging();
+                vk_check(mapped, "vkMapMemory(tex staging)");
             }
+            note_texture_peak(req.size + (retain ? source_bytes : 0));
             std::memcpy(staging_map, bytes.data(), bytes.size());
-            VkCommandBufferAllocateInfo uca{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
-            uca.commandPool = ctx.command_pool; uca.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY; uca.commandBufferCount = 1;
-            VkCommandBuffer ucmd = VK_NULL_HANDLE;
-            vk_check(vkAllocateCommandBuffers(device, &uca, &ucmd), "vkAllocateCommandBuffers(tex)");
-            VkCommandBufferBeginInfo ubegin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
-            ubegin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
-            vk_check(vkBeginCommandBuffer(ucmd, &ubegin), "vkBeginCommandBuffer(tex)");
-            transition(ucmd, t.image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED,
-                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, layers);
-            std::vector<VkBufferImageCopy> copies(layers);
-            for (uint32_t f = 0; f < layers; ++f) {
-                VkBufferImageCopy& copy = copies[f];
-                copy.bufferOffset = static_cast<VkDeviceSize>(bytes.size() / layers) * f;
-                copy.bufferRowLength = row_len == w ? 0 : row_len;
-                copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, f, 1};
-                copy.imageExtent = {w, h, 1};
+            try {
+                VkCommandBufferAllocateInfo uca{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+                uca.commandPool = ctx.command_pool; uca.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY; uca.commandBufferCount = 1;
+                vk_check(vkAllocateCommandBuffers(device, &uca, &texture_cmd), "vkAllocateCommandBuffers(tex)");
+                const VkCommandBuffer ucmd = texture_cmd;
+                VkCommandBufferBeginInfo ubegin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+                ubegin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+                vk_check(vkBeginCommandBuffer(ucmd, &ubegin), "vkBeginCommandBuffer(tex)");
+                transition(ucmd, t.image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED,
+                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, layers);
+                std::vector<VkBufferImageCopy> copies(layers);
+                for (uint32_t f = 0; f < layers; ++f) {
+                    VkBufferImageCopy& copy = copies[f];
+                    copy.bufferOffset = static_cast<VkDeviceSize>(bytes.size() / layers) * f;
+                    copy.bufferRowLength = row_len == w ? 0 : row_len;
+                    copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, f, 1};
+                    copy.imageExtent = {w, h, 1};
+                }
+                vkCmdCopyBufferToImage(ucmd, staging.buffer, t.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, layers, copies.data());
+                transition(ucmd, t.image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+                           VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, layers);
+                vk_check(vkEndCommandBuffer(ucmd), "vkEndCommandBuffer(tex)");
+                VkSubmitInfo usub{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+                usub.commandBufferCount = 1; usub.pCommandBuffers = &ucmd;
+                vk_check(vkQueueSubmit(ctx.queue, 1, &usub, VK_NULL_HANDLE), "vkQueueSubmit(tex)");
+                ++stats.texture_waits;
+                vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(tex)");
+                vkFreeCommandBuffers(device, ctx.command_pool, 1, &texture_cmd);
+                texture_cmd = VK_NULL_HANDLE;
+            } catch (...) {
+                if (texture_cmd) {
+                    vkQueueWaitIdle(ctx.queue);
+                    vkFreeCommandBuffers(device, ctx.command_pool, 1, &texture_cmd);
+                    texture_cmd = VK_NULL_HANDLE;
+                }
+                throw;
             }
-            vkCmdCopyBufferToImage(ucmd, staging.buffer, t.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, layers, copies.data());
-            transition(ucmd, t.image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-                       VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, layers);
-            vk_check(vkEndCommandBuffer(ucmd), "vkEndCommandBuffer(tex)");
-            VkSubmitInfo usub{VK_STRUCTURE_TYPE_SUBMIT_INFO};
-            usub.commandBufferCount = 1; usub.pCommandBuffers = &ucmd;
-            vk_check(vkQueueSubmit(ctx.queue, 1, &usub, VK_NULL_HANDLE), "vkQueueSubmit(tex)");
-            vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(tex)");
-            vkFreeCommandBuffers(device, ctx.command_pool, 1, &ucmd);
-            return t;
+            ++stats.texture_uploads;
+            stats.texture_upload_bytes += bytes.size();
+            return image;
         };
-        const SampledTex dummy_tex = upload_texture(1, 1, 1, VK_FORMAT_R8G8B8A8_UNORM, {}, std::vector<uint8_t>(4, 255));
+        const auto keep_transient = [&](std::unique_ptr<SampledTex> image) {
+            const VkImageView view = image->resource.view;
+            stats.texture_transient += image->allocation_bytes;
+            transient_textures.push_back(std::move(image));
+            return view;
+        };
+        bool keep_dummy = false;
+        const VkImageView dummy_tex = keep_transient(upload_texture(1, 1, 1, VK_FORMAT_R8G8B8A8_UNORM,
+            {}, std::vector<uint8_t>(4, 255), 1, 0, keep_dummy));
+        const auto sample_guest = [&](const gcn_image_desc& im, const GuestTextureSource& src, VkFormat format, bool* first = nullptr) {
+            VkComponentMapping comps{};
+            try { comps = gcn_component_mapping(im); } catch (...) {}
+            const GuestTextureCache::Key key{im.base_address, im.width, im.height, im.pitch, im.type,
+                static_cast<uint64_t>(format), uint64_t(im.data_format) << 8 | im.num_format,
+                im.tiling_index, im.num_samples, im.pow2pad, src.face_bytes, src.stride,
+                uint64_t(comps.r) | uint64_t(comps.g) << 8 | uint64_t(comps.b) << 16 | uint64_t(comps.a) << 24};
+            const auto local = tex_cache.find(key);
+            if (local != tex_cache.end()) {
+                ++stats.tex_reused;
+                return local->second;
+            }
+            if (first) *first = true;
+            const bool trace = replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE");
+            if (guest_textures) {
+                const auto old = guest_textures->entries.find(key);
+                if (old != guest_textures->entries.end()) {
+                    if (src.matches(old->second.source)) {
+                        old->second.last_job = cache->job;
+                        const VkImageView view = old->second.texture->resource.view;
+                        tex_cache.emplace(key, view);
+                        ++stats.tex_reused;
+                        ++stats.texture_cache_hits;
+                        if (trace) REPLAY_LOG << "CHAIN_GUEST_TEXTURE reuse base=0x" << std::hex << src.base << std::dec << "\n";
+                        return view;
+                    }
+                    guest_textures->erase(old);
+                }
+            }
+            bool retain = guest_textures && src.face_bytes * src.layers <= GuestTextureCache::budget;
+            std::vector<uint8_t> snapshot, bytes, face;
+            if (retain && src.layers > 1) snapshot.reserve(src.face_bytes * src.layers);
+            for (uint32_t i = 0; i < src.layers; ++i) {
+                if (!try_read_guest(src.capture, src.base + src.stride * i, src.face_bytes, face))
+                    return VkImageView(VK_NULL_HANDLE);
+                if (retain) {
+                    if (src.layers == 1) snapshot = face;
+                    else snapshot.insert(snapshot.end(), face.begin(), face.end());
+                }
+                detile_image(&ctx, im, face);
+                if (src.layers == 1) bytes = std::move(face);
+                else {
+                    if (i && face.size() * i != bytes.size()) throw std::runtime_error("face size mismatch");
+                    bytes.insert(bytes.end(), face.begin(), face.end());
+                }
+            }
+            auto image = upload_texture(im.width, im.height, im.pitch, format, comps, bytes, src.layers,
+                                        snapshot.capacity(), retain);
+            const VkImageView view = image->resource.view;
+            if (retain) {
+                auto it = guest_textures->entries.emplace(key, GuestTextureCache::Entry{
+                    std::move(image), std::move(snapshot), cache->job}).first;
+                guest_textures->resident += it->second.bytes();
+            } else keep_transient(std::move(image));
+            tex_cache.emplace(key, view);
+            if (trace) REPLAY_LOG << "CHAIN_GUEST_TEXTURE upload base=0x" << std::hex << src.base << std::dec
+                                  << " bytes=" << bytes.size() << " retained=" << retain << "\n";
+            return view;
+        };
         VkSampler default_sampler = VK_NULL_HANDLE;
         {
             VkSamplerCreateInfo si{VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};
@@ -560,7 +735,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     const gcn_image_desc& im = ps.images[k];
                     if (im.valid && im.base_address) sampled_bases.insert(im.base_address);
                     const uint32_t binding = ps.image_bindings[k].spirv_binding;
-                    VkDescriptorImageInfo ii{VK_NULL_HANDLE, dummy_tex.view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
+                    VkDescriptorImageInfo ii{VK_NULL_HANDLE, dummy_tex, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
                     auto copied = copied_surfaces.find(im.base_address);
                     if (copied != copied_surfaces.end() && copied->second.written && im.valid && im.type == 9 && im.width <= copied->second.width && im.height <= copied->second.height && gcn_image_vk_format(im) == copied->second.format) {
                         ChainImage* selected = &copied->second;
@@ -611,32 +786,17 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                             ii.imageView = v;
                             sampled_rts.insert(hit);
                             ++stats.rt_sampled;
+                            if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE"))
+                                REPLAY_LOG << "CHAIN_RT_READ draw=" << i << " base=0x" << std::hex << im.base_address
+                                           << std::dec << " target=" << hit << "\n";
                         } else if (hit < 0) {
                             const VkFormat fmt = gcn_image_vk_format(im);
-                            std::vector<uint8_t> bytes;
                             const uint64_t need = gcn_linear_image_size(im);
-                            VkComponentMapping tex_comps{};
-                            try { tex_comps = gcn_component_mapping(im); } catch (...) {}
-                            const auto tex_key = std::make_tuple(im.base_address, im.width, im.height, static_cast<uint32_t>(fmt), im.pitch,
-                                                                 static_cast<uint32_t>(im.tiling_index),
-                                                                 static_cast<uint32_t>(tex_comps.r) | (static_cast<uint32_t>(tex_comps.g) << 4),
-                                                                 static_cast<uint32_t>(tex_comps.b) | (static_cast<uint32_t>(tex_comps.a) << 4), 0u);
-                            const auto cached_tex = tex_cache.find(tex_key);
-                            if (cached_tex != tex_cache.end()) {
-                                ii.imageView = cached_tex->second.view;
-                                ++stats.guest_sampled;
-                                ++stats.tex_reused;
-                            } else if (fmt != VK_FORMAT_UNDEFINED && need && need <= 256ull * 1024 * 1024 &&
-                                try_read_guest(*d.capture, im.base_address, need, bytes)) {
+                            const VkImageView view = (fmt != VK_FORMAT_UNDEFINED && need && need <= 256ull * 1024 * 1024)
+                                ? sample_guest(im, {*d.capture, im.base_address, need, need, 1}, fmt) : VK_NULL_HANDLE;
+                            if (view) {
                                 if (cs_written.count(im.base_address)) ++cause_compute;
-                                if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE")) { std::fprintf(stderr, "[tex base=%llx %ux%u fmt=%d tile=%d bytes=%zu] ", (unsigned long long)im.base_address, im.width, im.height, (int)fmt, (int)im.tiling_index, bytes.size()); std::fflush(stderr); }
-                                detile_image(&ctx, im, bytes);
-                                VkComponentMapping comps{};
-                                try { comps = gcn_component_mapping(im); } catch (...) {}
-                                const uint32_t row = gcn_is_bc(im.data_format) ? im.pitch : im.pitch;
-                                const SampledTex tex = upload_texture(im.width, im.height, row, fmt, comps, bytes);
-                                tex_cache[tex_key] = tex;
-                                ii.imageView = tex.view;
+                                ii.imageView = view;
                                 ++stats.guest_sampled;
                             } else {
                                 ++stats.dummy_sampled;
@@ -665,51 +825,31 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                                im.width && im.height && im.type == 11 && im.width == im.height) {
                         // Cubemap: 6 consecutive slices, each holding the whole mip chain; only level 0 is uploaded.
                         const VkFormat fmt = gcn_image_vk_format(im);
-                        VkComponentMapping tex_comps{};
-                        try { tex_comps = gcn_component_mapping(im); } catch (...) {}
-                        const auto tex_key = std::make_tuple(im.base_address, im.width, im.height, static_cast<uint32_t>(fmt), im.pitch,
-                                                             static_cast<uint32_t>(im.tiling_index),
-                                                             static_cast<uint32_t>(tex_comps.r) | (static_cast<uint32_t>(tex_comps.g) << 4),
-                                                             static_cast<uint32_t>(tex_comps.b) | (static_cast<uint32_t>(tex_comps.a) << 4), 11u);
-                        const auto cached_tex = tex_cache.find(tex_key);
-                        const char* cube_why = nullptr;
-                        if (cached_tex != tex_cache.end()) {
-                            ii.imageView = cached_tex->second.view;
-                            ++stats.guest_sampled; ++stats.tex_reused;
-                        } else {
-                            try {
-                                if (fmt == VK_FORMAT_UNDEFINED) throw std::runtime_error("format unsupported");
-                                const uint64_t face0 = gcn_linear_image_size(im);
-                                // slice stride = sum of the level sizes (each level re-padded), aligned to 256 bytes
-                                uint64_t stride = 0;
-                                for (uint32_t lv = 0; lv <= im.last_level && lv < 16; ++lv) {
-                                    gcn_image_desc m = im;
-                                    m.width = std::max(1u, im.width >> lv); m.height = std::max(1u, im.height >> lv);
-                                    const uint32_t pad = gcn_is_bc(im.data_format) ? 32u : 8u;
-                                    m.pitch = (m.width + pad - 1) / pad * pad;
-                                    stride += gcn_linear_image_size(m);
-                                }
-                                stride = (stride + 255) & ~255ull;
-                                if (!face0 || stride * 6 > 256ull * 1024 * 1024) throw std::runtime_error("cube size");
-                                std::vector<uint8_t> all, face;
-                                for (uint32_t f = 0; f < 6; ++f) {
-                                    if (!try_read_guest(*d.capture, im.base_address + stride * f, face0, face))
-                                        throw std::runtime_error("unreadable face " + std::to_string(f) + " stride " + std::to_string(stride) + " bytes " + std::to_string(face0));
-                                    detile_image(&ctx, im, face);
-                                    if (f && face.size() * f != all.size()) throw std::runtime_error("face size mismatch");
-                                    all.insert(all.end(), face.begin(), face.end());
-                                }
-                                const SampledTex tex = upload_texture(im.width, im.height, im.pitch, fmt, tex_comps, all, 6, true);
-                                tex_cache[tex_key] = tex;
-                                ii.imageView = tex.view;
-                                ++stats.guest_sampled; ++stats.cube_sampled;
-                            } catch (const std::exception& e) {
-                                ++stats.dummy_sampled;
-                                stats.failures.push_back("draw " + std::to_string(i) + ": cubemap unusable (" + e.what() + ")");
-                                cube_why = "x";
+                        try {
+                            if (fmt == VK_FORMAT_UNDEFINED) throw std::runtime_error("format unsupported");
+                            const uint64_t face0 = gcn_linear_image_size(im);
+                            // Slice stride includes the padded mip chain.
+                            uint64_t stride = 0;
+                            for (uint32_t lv = 0; lv <= im.last_level && lv < 16; ++lv) {
+                                gcn_image_desc m = im;
+                                m.width = std::max(1u, im.width >> lv); m.height = std::max(1u, im.height >> lv);
+                                const uint32_t pad = gcn_is_bc(im.data_format) ? 32u : 8u;
+                                m.pitch = (m.width + pad - 1) / pad * pad;
+                                stride += gcn_linear_image_size(m);
                             }
+                            stride = (stride + 255) & ~255ull;
+                            if (!face0 || std::max(face0, stride) > (256ull * 1024 * 1024) / 6) throw std::runtime_error("cube size");
+                            bool first = false;
+                            const VkImageView view = sample_guest(im, {*d.capture, im.base_address, face0, stride, 6}, fmt, &first);
+                            if (!view) throw std::runtime_error("unreadable cube face");
+                            ii.imageView = view;
+                            ++stats.guest_sampled;
+                            if (first) ++stats.cube_sampled;
+                        } catch (const std::exception& e) {
+                            ++stats.dummy_sampled;
+                            ++stats.cube_failed;
+                            stats.failures.push_back("draw " + std::to_string(i) + ": cubemap unusable (" + e.what() + ")");
                         }
-                        if (cube_why) ++stats.cube_failed;
                     } else {
                         ++stats.dummy_sampled;
                         std::ostringstream why;
@@ -753,7 +893,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 VkDescriptorSet set = VK_NULL_HANDLE;
                 vk_check(vkAllocateDescriptorSets(device, &dai, &set), "vkAllocateDescriptorSets(chain)");
                 VkDescriptorBufferInfo dummy_info{dummy_buffer.buffer, 0, 4096};
-                VkDescriptorImageInfo dummy_image{VK_NULL_HANDLE, dummy_tex.view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
+                VkDescriptorImageInfo dummy_image{VK_NULL_HANDLE, dummy_tex, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
                 VkDescriptorImageInfo dummy_sampler{default_sampler, VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED};
                 std::vector<VkWriteDescriptorSet> writes;
                 for (const auto& b : bindings) {
@@ -1213,6 +1353,14 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                   << " format_unsupported=" << cause_format << " other=" << cause_other << "\n";
         finish();
         if (cache) cache->evict_idle();
+        if (guest_textures) {
+            guest_textures->retire(cache->job);
+            stats.texture_cached = guest_textures->resident;
+        }
+        REPLAY_LOG << "CHAIN_TEXTURE uploads=" << stats.texture_uploads
+                   << " bytes=" << stats.texture_upload_bytes << " waits=" << stats.texture_waits
+                   << " cache_hits=" << stats.texture_cache_hits << " peak=" << stats.texture_peak
+                   << " retained=" << stats.texture_cached << "\n";
         if (stats_out) *stats_out = stats;
         return hash;
     } catch (...) {
@@ -1228,6 +1376,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             persisted.clear();
         }
         try { finish(); } catch (...) {}
+        if (guest_textures) guest_textures->retire(cache->job, true);
         throw;
     }
 }
