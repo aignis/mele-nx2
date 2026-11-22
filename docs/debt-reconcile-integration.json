@@ -1,0 +1,7 @@
+{
+  "proposal": "V:\\masseffect\\me1-sw2\\out\\e2-debt-reconcile\\debt-reconcile.patch",
+  "sha256": "9fb00aae2054f60006c5d6486b98d21156a3cbba126a763a5d01eb5778013510",
+  "adaptation": "correct lost characters; statuses updated through decisions322 and shader policy3625518; historical rows distinguished",
+  "code_changed": false,
+  "independent_review": "pending integrated review"
+}

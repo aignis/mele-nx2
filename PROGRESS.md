@@ -2214,3 +2214,12 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - Tres archivos F22 vuelven a cotejarse completos, hashes originales intactos.
   No se retira el backend ni toca E3. Revision independiente/hardware pendientes.
   Incidente real flip896 sigue sin corroborarse; no se atribuye al pico flip2268.
+
+### 22-nov: seguimiento de deuda reconciliado con propuesta E2 (#315)
+- Aplicado parche documental de E2 tras --check, corregidos caracteres perdidos
+  y actualizados estados conocidos hasta322/3625518. Cada componente indica
+  reemplazo existente, responsable, evidencia y pendientes. Filas viejas historicas.
+- M1 configura/mide cache existente; no sustituye upstream. Liverpool PM4 y
+  transferencias PC de E3 no se confunden con Rasterizer/BufferCache completos.
+- No se modifica E3 ni candidatos. Comprobado diff y correspondencia con decisiones;
+  la actualizacion documental no acredita nuevas capacidades.

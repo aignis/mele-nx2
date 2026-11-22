@@ -367,6 +367,21 @@ Corte del 22 de noviembre de 2026. Los cambios de implementación citados perten
 | HLE1 | Revisar la cifra historica de 13,6 us entre HLE | Alcance corregido por decision 236 | E1 | Decision 236 | — | Medir el coste del cruce si se necesita presupuestarlo |
 
 
+### Seguimiento vigente de sustitucion de deuda (decisiones 294-322)
+
+Integra la propuesta de E2 out/e2-debt-reconcile/debt-reconcile.patch, corrige caracteres perdidos y actualiza los estados hasta el corte conocido. E3 prepara el experimento aislado; E1 integra al runtime tras validacion; Investigador valida. Codigo localizado no equivale a sustitucion. Se conservan ambos backends durante la evaluacion; replay y F3.2 son regresiones correlacionadas, no referencia visual definitiva. Retirar cada camino solo tras acreditar correccion, cobertura, estabilidad y consumo en Switch.
+
+| Componente propio | Implementacion reutilizable considerada | Responsable | Evidencia vigente | Pendiente para sustituir |
+| --- | --- | --- | --- | --- |
+| PM4 parcial y reconstruccion por job | Liverpool de shadPS4 9ac8b23 | E3; E1 integra | 6a9e924/798c8cc: WRITE_DATA PC real sobre memoria no identidad; c0ad00d: WAIT Equal/indirectos inmutables y negativos, validados (#312,317). | Otros paquetes/esperas, ciclos/profundidad, PM4 automodificable, ownership runtime vivo, GPU y Switch. |
+| Clasificacion por draws, geometria sustituta y render propio | Liverpool/Rasterizer/Runtime de shadPS4 9ac8b23 | E3; E1 integra | Enlace PC y bancos PM4; F3.2 sigue parcial. | Draws, compute y copias originales, recursos, oraculos/sentinel/negativos; backend completo y Switch no acreditados. |
+| Caches propias de buffers, imagenes, targets y compute | BufferCache/TextureCache/PipelineCache y PageManager upstream | E3; E1 integra | Dependencias en out/e2-upstream-adapters/REPORT.md; M1 mide cache actual sin reemplazarla. | Coherencia, alias, recursos, vidas utiles y memoria; adoptar como conjunto. M1 configura/observa la cache existente, no cierra esta deuda. |
+| Barreras y vidas utiles especiales por job, render sincrono | Scheduler y sincronizacion video_core 9ac8b23 | E3; E1 integra | Timeline/sync2 anunciados por Switch; no prueban ejecucion backend. | Ownership, orden, esperas, recursos en vuelo y dependencias GPU con negativos. |
+| Reconocimientos pelicula/copia y politicas propias shaders/pipelines | shader_recompiler y PipelineCache upstream | E3; E1 integra | Corpus f5 995/112 validado (#308); politica transitoria corregida en3625518, banco vivo/congelado y procedencia0498 completos, pendiente revision integrada. | No acredita GPU ni sustitucion. Probar dispatches/draws originales, especializacion y pipelines reales. |
+| Arena BufferCache sparse | BufferCache historico shadPS4 f952ac205b8b31f52e47c37a15e0b22b9558f2aa, buffers por rango y tabla BDA | E3; Investigador valida; E1 integra | Switch sparseBinding=1/sparseResidencyBuffer=0. ea9d1a1 acredita asignador/transferencias Vulkan PC, no BufferCache ni shaders guest (#320). | Adaptar APIs/coherencia/BDA/vida util. GC/readback historicos insuficientes (#318-319); primer banco acotado puede retener recursos. Medir bloques/pico real y presion/retiro; quitar solo SPARSE_RESIDENCY no es fallback valido. |
+
+BACK0/BACK2 y ARQ4/ARQ5 anteriores son estados/propuestas historicos, no sustituciones acreditadas ni mandato de duplicar infraestructura. CAPS consulto Vulkan real en Switch (#309-311); el heap anunciado es capacidad total, no libre. El fallo inicial previo al mapeo no fue diagnosticado por identidad (#304); despues se reprodujo el minimo upstream0x400000 frente a mapeo0 (#312), sin atribuirlo retroactivamente a toda excepcion. No acreditar ring de faults operativo, desreferencia GPU BDA ni memoria no coherente por las transferencias de ea9d1a1.
+
 ### Entrega F2.1: herramienta de paquetes (22-nov)
 
 Responsable E1; c?digo `04aa239`. Comandos y contrato en [shader-package.md](shader-package.md).
