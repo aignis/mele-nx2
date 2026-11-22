@@ -35,6 +35,7 @@ typedef struct {
     const LiftRenderSpan *spans; /* every stream enqueued since the previous flip, in order */
     const uint8_t *guest;        /* guest address A is guest[A] */
     uint64_t guest_size;
+    uint32_t incident_dialog;   /* records the first flip after an IME close or Term */
 } LiftRenderJob;
 
 typedef void (*LiftRenderSink)(const LiftRenderJob *job, void *user);

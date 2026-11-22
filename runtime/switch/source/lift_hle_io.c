@@ -31,14 +31,15 @@ static uint64_t (*g_time_us)(void);
 /* pad */
 static int pad_inited, pad_opened;
 enum { IME_NONE, IME_RUNNING, IME_FINISHED };
-enum { IME_ACCEPTED, IME_CANCELLED, IME_ABORTED };
+enum { IME_ACCEPTED, IME_CANCELLED, IME_ABORTED, IME_NATIVE_FAILED };
+enum { IME_AFTER_CLOSE = 1, IME_AFTER_TERM = 2 };
 #define IME_NOT_RUNNING  0x80bc0105u
 #define IME_NOT_FINISHED 0x80bc0106u
 #define IME_NOT_IN_USE   0x80bc0107u
 #define IME_MAX_UNITS 2048u
 static struct {
-    int keyboard_open, status, armed, native, flip_pending;
-    uint32_t suppressed, endstatus;
+    int keyboard_open, status, armed, native;
+    uint32_t suppressed, endstatus, dialog, pad_pending, flip_pending;
     uint64_t resume_at, buffer;
     uint32_t max_units;
     uint16_t text[IME_MAX_UNITS + 1];
@@ -46,7 +47,7 @@ static struct {
 extern void overlay_ime_name(const char *name) __attribute__((weak));
 extern int me1_swkbd_open(const uint16_t *, uint32_t) __attribute__((weak));
 extern int me1_swkbd_poll(uint16_t *, uint32_t) __attribute__((weak));
-extern int me1_swkbd_close(void) __attribute__((weak));
+extern uint32_t me1_swkbd_close(void) __attribute__((weak));
 static int g_ime_active;
 int me1_ime_active(void) { return __atomic_load_n(&g_ime_active, __ATOMIC_RELAXED); }
 /* user service */
@@ -179,14 +180,21 @@ static int sample_pad(Me1PadSample *s) {
 static void ime_finish(uint32_t endstatus) {
     ime.endstatus = endstatus;
     ime.status = IME_FINISHED;
-    ime.flip_pending = 1;
+    if (!ime.native) {
+        ime.pad_pending |= IME_AFTER_CLOSE;
+        ime.flip_pending |= IME_AFTER_CLOSE;
+    }
+    lift_incident_note(LIFT_IME_FINISH, ime.dialog, endstatus, ime.native, 0);
     LIFT_DIAG_PRINTF("IME_NAME finished endstatus=%u backend=%s\n", endstatus, ime.native ? "swkbd" : "internal");
 }
 
-void me1_ime_note_flip(uint64_t flip) {
-    if (!ime.flip_pending) return;
+uint32_t me1_ime_note_flip(uint64_t flip) {
+    if (!ime.flip_pending) return 0;
+    lift_incident_note(LIFT_IME_FLIP, ime.dialog, flip, ime.flip_pending, 0);
+    if (ime.flip_pending & IME_AFTER_CLOSE)
+        LIFT_DIAG_PRINTF("IME_NAME first_flip=%llu endstatus=%u\n", (unsigned long long)flip, ime.endstatus);
     ime.flip_pending = 0;
-    LIFT_DIAG_PRINTF("IME_NAME first_flip=%llu endstatus=%u\n", (unsigned long long)flip, ime.endstatus);
+    return ime.dialog;
 }
 
 static uint32_t ime_input(uint32_t buttons) {
@@ -274,6 +282,8 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
         if (multi && ((int32_t)rdx < 1 || (int32_t)rdx > 64)) return ME1_PAD_ERROR_INVALID_ARG;
         Me1PadSample s;
         int connected = sample_pad(&s);
+        uint32_t raw = connected ? s.buttons : 0;
+        uint32_t pending = ime.pad_pending;
         if (ime.native) me1_pad_neutral(&s);
         else if (ime.status != IME_NONE || ime.suppressed || ime.resume_at) {
             uint32_t masked = ime_input(connected ? s.buttons : 0);
@@ -281,6 +291,11 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
             if (masked & ME1_PAD_R2) s.r2 = 0;
         }
         fill_pad_data(guest + rsi, &s, connected, now_us());
+        if (pending) {
+            ime.pad_pending &= ~pending;
+            lift_incident_note(LIFT_IME_PAD, ime.dialog, pending | ((uint32_t)!!connected << 2),
+                               raw, s.buttons);
+        }
         if (multi) return 1;                       /* one fresh state per call */
         return 0;
     }
@@ -325,11 +340,15 @@ static void ime_internal_open(void) {
     LIFT_DIAG_PUTS("IME_NAME opened backend=internal");
 }
 
-static int ime_close_native(void) {
-    int closed = me1_swkbd_close();
+static int ime_close_native(uint32_t decision) {
+    lift_incident_note(LIFT_IME_CLOSE_BEGIN, ime.dialog, decision, 0, 0);
+    uint32_t rc = me1_swkbd_close();
+    lift_incident_note(LIFT_IME_CLOSE_END, ime.dialog, decision, rc, 0);
+    ime.pad_pending |= IME_AFTER_CLOSE;
+    ime.flip_pending |= IME_AFTER_CLOSE;
     /* Input may take a few HID updates to return to the game after close. */
     ime.resume_at = now_us() + 120000;
-    return closed;
+    return rc == 0;
 }
 
 static uint64_t ime_init(uint8_t *guest, uint64_t size, uint64_t param) {
@@ -347,6 +366,8 @@ static uint64_t ime_init(uint8_t *guest, uint64_t size, uint64_t param) {
     memcpy(ime.text, guest + buffer, max_units * sizeof(uint16_t));
     ime.text[max_units] = 0;
     ime.status = IME_RUNNING;
+    if (++ime.dialog == 0) ++ime.dialog;
+    ime.pad_pending = ime.flip_pending = 0;
     __atomic_store_n(&g_ime_active, 1, __ATOMIC_RELAXED);
     ime.native = me1_swkbd_open && me1_swkbd_poll && me1_swkbd_close &&
                  me1_swkbd_open(ime.text, max_units);
@@ -358,7 +379,9 @@ static uint64_t ime_init(uint8_t *guest, uint64_t size, uint64_t param) {
 static void ime_poll_native(uint8_t *guest, uint64_t size) {
     int reply = me1_swkbd_poll(ime.text, ime.max_units);
     if (reply == ME1_SWKBD_RUNNING) return;
-    int closed = ime_close_native();
+    uint32_t decision = reply == ME1_SWKBD_ACCEPTED ? IME_ACCEPTED :
+                        reply == ME1_SWKBD_CANCELLED ? IME_CANCELLED : IME_NATIVE_FAILED;
+    int closed = ime_close_native(decision);
     int valid_buffer = gok(size, ime.buffer, 2ull * (ime.max_units + 1));
     if (reply == ME1_SWKBD_CANCELLED || !valid_buffer) ime_finish(IME_CANCELLED);
     else if (closed && reply == ME1_SWKBD_ACCEPTED) {
@@ -412,14 +435,17 @@ static int ime_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_
         else if (ime.status != IME_FINISHED) result = IME_NOT_FINISHED;
         else {
             ime.status = IME_NONE;
+            ime.pad_pending |= IME_AFTER_TERM;
+            ime.flip_pending |= IME_AFTER_TERM;
             __atomic_store_n(&g_ime_active, 0, __ATOMIC_RELAXED);
             if (overlay_ime_name) overlay_ime_name(NULL);
         }
+        if (ime.dialog) lift_incident_note(LIFT_IME_TERM, ime.dialog, result, 0, 0);
     } else if (is(name, "sceImeDialogAbort")) {
         if (ime.status == IME_NONE) result = IME_NOT_IN_USE;
         else if (ime.status != IME_RUNNING) result = IME_NOT_RUNNING;
         else {
-            if (ime.native) ime_close_native();
+            if (ime.native) ime_close_native(IME_ABORTED);
             ime_finish(IME_ABORTED);
             ime.native = 0;
         }

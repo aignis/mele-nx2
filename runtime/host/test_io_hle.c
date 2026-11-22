@@ -55,7 +55,7 @@ int me1_swkbd_poll(uint16_t *text, uint32_t max_units) {
     }
     return mock_swkbd_reply;
 }
-int me1_swkbd_close(void) { ++mock_swkbd_closes; return 1; }
+uint32_t me1_swkbd_close(void) { ++mock_swkbd_closes; return 0; }
 
 static void test_hid_mapping(void) {
     CHECK_EQ(ME1_HID_A, 1u); CHECK_EQ(ME1_HID_DOWN, 1u << 15);   /* libnx HidNpadButton values */

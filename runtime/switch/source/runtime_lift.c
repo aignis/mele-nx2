@@ -112,10 +112,10 @@ int me1_swkbd_poll(uint16_t *text, uint32_t max_units) {
     return ME1_SWKBD_RUNNING;
 }
 
-int me1_swkbd_close(void) {
+uint32_t me1_swkbd_close(void) {
     Result rc = swkbdInlineClose(&g_name_keyboard);
     if (R_FAILED(rc)) fprintf(stderr, "IME_NAME swkbd close rc=0x%x\n", (unsigned)rc);
-    return R_SUCCEEDED(rc);
+    return rc;
 }
 
 /* Real controller -> guest. The host main thread (idle loop below) samples libnx every ~8 ms into this snapshot; the guest
@@ -398,6 +398,9 @@ idle:
         }
         svcSleepThread(8000000ll);
     }
+#ifdef LIFT_GFX
+    lift_incident_dump();
+#endif
     mark("LIFT_EXIT");
     mark("LIFT_TRACE_TAIL_BEGIN");
     lift_trace_tail_flush();

@@ -111,13 +111,14 @@ static ssize_t tee_error(struct _reent *r, void *fd, const char *p, size_t n) {
 /* Append one tag to sdmc:/runtime-lift.partial, open+close per mark (same technique as the probe's
  * probe_mark, which works in userAppInit: libounce already has sdmc: mounted before main), and
  * mirror it to svcOutputDebugString.  Returns 1 if the SD write worked. */
-int lift_early_mark(const char *tag) {
-    if (!lift_diag_enabled()) return 0;
+static int write_partial(const char *tag, int error) {
+    if (!error && !lift_diag_enabled()) return 0;
 #ifdef LIFT_GFX
     flush_lock();
-    if (!lift_diag_enabled()) { flush_unlock(); return 0; }
+    if (!error && !lift_diag_enabled()) { flush_unlock(); return 0; }
 #endif
-    svcOutputDebugString(tag, strlen(tag));
+    if (error) fprintf(stderr, "%s\n", tag);
+    else svcOutputDebugString(tag, strlen(tag));
     FILE *f = fopen("sdmc:/" LIFT_STR(LIFT_NAME) ".partial", "a");
     int ok = 0;
     if (f) {
@@ -130,6 +131,117 @@ int lift_early_mark(const char *tag) {
 #endif
     return ok;
 }
+
+int lift_early_mark(const char *tag) { return write_partial(tag, 0); }
+
+#ifdef LIFT_GFX
+/* The recent IME events rotate. The first backoff has its own slot for the
+ * lifetime of the process. Copy under the lock and write outside it. */
+enum { INCIDENT_EVENTS = 24 };
+typedef struct {
+    uint64_t a, b, c;
+    uint32_t dialog, focus;
+    enum LiftIncidentEvent kind;
+} IncidentEvent;
+typedef struct {
+    uint64_t flip;
+    const char *phase;  /* renderer phase literals have static lifetime */
+    char cause[192];
+} IncidentBackoff;
+static IncidentEvent g_incident_events[INCIDENT_EVENTS];
+static unsigned g_incident_next, g_incident_count;
+static IncidentBackoff g_incident_backoff;
+
+void lift_incident_note(enum LiftIncidentEvent event, uint32_t dialog, uint64_t a,
+                        uint64_t b, uint64_t c) {
+    uint32_t focus = event == LIFT_IME_PAD ? appletGetFocusState() : 0;
+    ring_lock();
+    g_incident_events[g_incident_next] = (IncidentEvent){a, b, c, dialog, focus, event};
+    g_incident_next = (g_incident_next + 1) % INCIDENT_EVENTS;
+    if (g_incident_count < INCIDENT_EVENTS) ++g_incident_count;
+    ring_unlock();
+}
+
+static int format_backoff(char *out, size_t size, const IncidentBackoff *e) {
+    return snprintf(out, size, "LIFT_INCIDENT first_backoff flip=%llu phase=%s cause=%s",
+                    (unsigned long long)e->flip, e->phase, e->cause);
+}
+
+void lift_incident_backoff(uint64_t flip, const char *phase, const char *cause) {
+    ring_lock();
+    if (g_incident_backoff.flip) { ring_unlock(); return; }
+    g_incident_backoff.flip = flip;
+    g_incident_backoff.phase = phase;
+    size_t i = 0;
+    while (i + 1 < sizeof g_incident_backoff.cause && cause[i]) {
+        g_incident_backoff.cause[i] = cause[i] == '\n' || cause[i] == '\r' ? ' ' : cause[i];
+        ++i;
+    }
+    g_incident_backoff.cause[i] = 0;
+    ring_unlock();
+    char line[320];
+    format_backoff(line, sizeof line, &g_incident_backoff);
+    write_partial(line, 1);
+}
+
+static int format_ime(char *out, size_t size, const IncidentEvent *e) {
+    const unsigned long long a = e->a, b = e->b, c = e->c;
+    switch (e->kind) {
+    case LIFT_IME_CLOSE_BEGIN:
+        return snprintf(out, size, "IME dialog=%u close_begin decision=%llu", e->dialog, a);
+    case LIFT_IME_CLOSE_END:
+        return snprintf(out, size, "IME dialog=%u close_end decision=%llu rc=0x%llx", e->dialog, a, b);
+    case LIFT_IME_FINISH:
+        return snprintf(out, size, "IME dialog=%u finish endstatus=%llu native=%llu", e->dialog, a, b);
+    case LIFT_IME_TERM:
+        return snprintf(out, size, "IME dialog=%u term rc=0x%llx", e->dialog, a);
+    case LIFT_IME_PAD:
+        return snprintf(out, size, "IME dialog=%u pad after=%llu raw=0x%llx delivered=0x%llx connected=%llu focus_cached=%u",
+                        e->dialog, a & 3, b, c, a >> 2, e->focus);
+    case LIFT_IME_FLIP:
+        return snprintf(out, size, "IME dialog=%u flip=%llu after=%llu", e->dialog, a, b);
+    case LIFT_IME_SINK: {
+        static const char *const result[] = {"no_sink", "stopped", "backoff", "thread_error", "dropped", "failed", "ok"};
+        return snprintf(out, size, "IME dialog=%u flip=%llu sink=%s", e->dialog, a, result[b]);
+    }
+    }
+    return 0;
+}
+
+void lift_incident_dump(void) {
+    IncidentEvent events[INCIDENT_EVENTS];
+    ring_lock();
+    unsigned count = g_incident_count;
+    unsigned oldest = (g_incident_next + INCIDENT_EVENTS - count) % INCIDENT_EVENTS;
+    for (unsigned i = 0; i < count; ++i)
+        events[i] = g_incident_events[(oldest + i) % INCIDENT_EVENTS];
+    IncidentBackoff backoff = g_incident_backoff;
+    ring_unlock();
+    if (!count && !backoff.flip) return;
+    char snapshot[320 + INCIDENT_EVENTS * 160];
+    size_t used = 0;
+    if (backoff.flip) {
+        int n = format_backoff(snapshot, sizeof snapshot, &backoff);
+        if (n > 0 && (size_t)n < sizeof snapshot) used = (size_t)n;
+    }
+    for (unsigned i = 0; i < count; ++i) {
+        size_t previous = used;
+        int n = snprintf(snapshot + used, sizeof snapshot - used, "%sLIFT_INCIDENT ", used ? "\n" : "");
+        if (n < 0 || (size_t)n >= sizeof snapshot - used) {
+            snapshot[previous] = 0;
+            break;
+        }
+        used += (size_t)n;
+        n = format_ime(snapshot + used, sizeof snapshot - used, &events[i]);
+        if (n <= 0 || (size_t)n >= sizeof snapshot - used) {
+            snapshot[previous] = 0;
+            break;
+        }
+        used += (size_t)n;
+    }
+    if (used) write_partial(snapshot, 1);
+}
+#endif
 
 /* SD first (works without a PC).  sdmc: is normally mounted by libounce before main, so a failing
  * fsdevMountSdmc must NOT be treated as fatal: open first, mount only if the open fails, and fall
@@ -173,6 +285,7 @@ void lift_diag_toggle(void) {
     printf("GFX_DIAG enabled\n");
     extern void lift_gfx_log_config(void);
     lift_gfx_log_config();
+    lift_incident_dump();
 }
 #endif
 

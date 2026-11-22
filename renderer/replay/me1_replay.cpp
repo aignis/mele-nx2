@@ -4439,6 +4439,9 @@ struct ReplayOptions {
     bool compute_only = false;   // movie job dropped by the sink: run the compute only (no draw, no present); other jobs return ""
     ChainImageCache* chain_cache = nullptr;   // optional cross-job colour render-target cache (job path)
     uint64_t present_base = 0;       // guest address of the flip buffer (the chain presents the target with this base)
+    const char** failure_phase = nullptr;
+
+    void phase(const char* name) const { if (failure_phase) *failure_phase = name; }
 };
 
 void print_unresolved_ps_diagnostics(const Capture& cap,
@@ -4515,6 +4518,7 @@ void print_unresolved_ps_diagnostics(const Capture& cap,
 
 // Replays the PM4 of `cap` and returns the SHA-256 of the rendered frame. Throws on failure.
 std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
+    opt.phase("replay.state");
     Stats total;
     ReplayState replay_state;
     replay_state.max_draws = opt.max_draws;
@@ -4529,13 +4533,17 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
             REPLAY_LOG << "submit[" << i << "]: empty DCB\n";
             continue;
         }
+        opt.phase("replay.dwords");
         const auto words = cap.dwords(sub.dcb, sub.dcb_bytes);
         REPLAY_LOG << "submit[" << i << "]: DCB guest=0x" << std::hex << sub.dcb
                   << " bytes=0x" << sub.dcb_bytes << std::dec
                   << " dwords=" << words.size() << "\n";
+        opt.phase("replay.process_dcb");
         process_dcb(words, total, replay_state);
     }
+    opt.phase("replay.summary");
     print_summary(cap, total);
+    opt.phase("replay.draw_shaders");
     if (opt.inventory_images) {
         std::map<std::pair<unsigned, unsigned>, size_t> counts;
         size_t empty = 0, failed = 0;
@@ -4677,6 +4685,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     if (replay_state.dispatches.size() > opt.max_dispatches)
         replay_state.dispatches.resize(opt.max_dispatches);
     REPLAY_MARK("REPLAY_DRAW_SHADERS_COMPILED");
+    opt.phase("replay.compute_shaders");
     std::vector<ComputeShader> compute_shaders;
     if (!opt.no_compute) {
         std::set<uint64_t> seen;
@@ -4697,6 +4706,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
                   << (movie_job ? "simple" : "chain") << std::endl;
     }
     if (use_chain) {
+        opt.phase("replay.chain_prepare");
         VkContext own_ctx;
         ChainStats chain_stats;
         // Which guest images each dispatch touches (diagnostics for textures produced by compute).
@@ -4739,6 +4749,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
             REPLAY_LOG << "CHAIN_CS_INFO dispatches_resolved=" << cs_info.size() << "/" << replay_state.dispatches.size() << " shaders=" << compute_shaders.size()
                       << " buffers=" << nb << " written=" << nbw << " images=" << ni << " storage=" << niw << std::endl;
         }
+        opt.phase("replay.chain");
         frame_hash = render_rt_chain(opt.vk ? *opt.vk : own_ctx, pipelines, replay_state.dispatches, cap,
                                      opt.rt_dump_prefix, &chain_stats, opt.present_base, &cs_info, opt.chain_cache);
         REPLAY_LOG << "  frame_hash=" << frame_hash << "\n";
@@ -4746,6 +4757,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
             if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
         return frame_hash;
     }
+    opt.phase("replay.simple");
     try {
         render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, opt.no_compute,
                             output_path, opt.show_window, nullptr, &frame_hash, opt.vk,
@@ -4819,7 +4831,8 @@ struct JobRenderer {
     }
     uint64_t movie_cs_runs = 0, movie_cs_ms_total = 0, movie_cs_ms_max = 0, movie_cs_probed = 0, movie_cs_errors = 0;
 
-    std::string render(const LiftRenderJob& job, bool compute_only_mode = false) {
+    std::string render(const LiftRenderJob& job, bool compute_only_mode = false, const char** failure_phase = nullptr) {
+        if (failure_phase) *failure_phase = "replay.capture";
         std::vector<Submit> submits;
         for (uint32_t i = 0; i < job.span_count; ++i)
             submits.push_back({job.spans[i].addr, static_cast<uint64_t>(job.spans[i].dwords) * 4, 0, 0});
@@ -4827,6 +4840,7 @@ struct JobRenderer {
         ranges.push_back({0, job.guest_size, 0});   // the whole guest image is addressable
         const Capture cap(job.guest, static_cast<size_t>(job.guest_size), submits, ranges);
         ReplayOptions opt;
+        opt.failure_phase = failure_phase;
         opt.no_compute = false;
         opt.embedded_host_vs = true;
         opt.emit_files = false;
@@ -4852,9 +4866,8 @@ struct JobRenderer {
             try {
                 return replay_capture(cap, opt);
             } catch (const std::exception& e) {
-                const std::string why = e.what();
-                if (why.find("VkResult=-4") != std::string::npos) throw;   // device lost: the simple path would die too
-                std::cerr << "render chain failed (" << why << "), using the simple path" << std::endl;
+                if (std::strstr(e.what(), "VkResult=-4")) throw;   // device lost: the simple path would die too
+                std::fprintf(stderr, "render chain failed (%s), using the simple path\n", e.what());
                 opt.rt_chain = false;
             }
         }
@@ -4959,7 +4972,16 @@ constexpr uint64_t kGfxBackoffMs = 30000;
 uint64_t gfx_now_ns() { return armTicksToNs(armGetSystemTick()); }
 constexpr size_t kGfxStack = 32u << 20;
 
-struct GfxCall { const LiftRenderJob* job; std::string hash; std::string error; bool compute_only = false; bool ran = false; bool skipped = false; };
+struct GfxCall {
+    const LiftRenderJob* job;
+    std::string hash;
+    const char* phase = "probe.capture";
+    char error[192] = {};
+    bool failed = false;
+    bool device_lost = false;
+    bool ran = false;
+    bool skipped = false;
+};
 
 void gfx_thread(void* arg) {
     GfxCall* c = static_cast<GfxCall*>(arg);
@@ -4968,10 +4990,16 @@ void gfx_thread(void* arg) {
         for (uint32_t i = 0; i < c->job->span_count; ++i)
             submits.push_back({c->job->spans[i].addr, uint64_t(c->job->spans[i].dwords) * 4, 0, 0});
         const Capture cap(c->job->guest, size_t(c->job->guest_size), submits, {{0, c->job->guest_size, 0}});
+        c->phase = "probe.state";
         ReplayState state; state.max_draws = 3; state.regs[0xa202] = 0x10;
         Stats stats;
-        for (const Submit& sub : cap.submits)
-            if (sub.dcb && sub.dcb_bytes) process_dcb(cap.dwords(sub.dcb, sub.dcb_bytes), stats, state);
+        for (const Submit& sub : cap.submits) {
+            if (!sub.dcb || !sub.dcb_bytes) continue;
+            c->phase = "probe.dwords";
+            const auto words = cap.dwords(sub.dcb, sub.dcb_bytes);
+            c->phase = "probe.process_dcb";
+            process_dcb(words, stats, state);
+        }
         const bool movie = !state.dispatches.empty() && state.draws.size() <= 2;
         const uint64_t now = gfx_now_ns();
         const uint64_t gap = movie ? kGfxMovieGapMs : kGfxUiGapMs;
@@ -4982,19 +5010,26 @@ void gfx_thread(void* arg) {
         } else {
             g_timing_flip = c->job->flip_id;
             LIFT_DIAG_PRINTF("GFX_TIMING admit flip=%llu ns=%llu movie=%d skipped=%u\n", (unsigned long long)c->job->flip_id, (unsigned long long)now, movie, g_gfx->skipped);
-            c->hash = g_gfx->renderer.render(*c->job);
+            c->hash = g_gfx->renderer.render(*c->job, false, &c->phase);
         }
     } catch (const std::exception& e) {
-        c->error = e.what();
+        c->failed = true;
+        c->device_lost = std::strstr(e.what(), "VkResult=-4") != nullptr;
+        std::strncpy(c->error, e.what(), sizeof c->error - 1);
     }
     if (!c->skipped) LIFT_DIAG_PRINTF("GFX_TIMING worker_end flip=%llu ns=%llu\n", (unsigned long long)c->job->flip_id, (unsigned long long)gfx_timing_ns());
 }
 
+void note_incident_sink(const LiftRenderJob* job, LiftIncidentSink result) {
+    if (job->incident_dialog)
+        lift_incident_note(LIFT_IME_SINK, job->incident_dialog, job->flip_id, result, 0);
+}
+
 void gfx_sink(const LiftRenderJob* job, void*) {
     GfxState& g = *g_gfx;
-    if (g.stop || replay_plus_pressed()) { g.stop = true; return; }
+    if (g.stop || replay_plus_pressed()) { g.stop = true; note_incident_sink(job, LIFT_SINK_STOPPED); return; }
     const uint64_t now = gfx_now_ns();
-    if (now < g.retry_after_ns) { ++g.skipped; return; }
+    if (now < g.retry_after_ns) { ++g.skipped; note_incident_sink(job, LIFT_SINK_BACKOFF); return; }
     ++g.attempts;
     // The job runs synchronously inside SubmitFlip: the fibers (Bink decoder workers, slots 16/17) are cooperative and only
     // advance while this one yields, so on a slow console the movie planes can still be half written when the flip arrives
@@ -5003,10 +5038,11 @@ void gfx_sink(const LiftRenderJob* job, void*) {
         for (int i = 0; i < LIFT_GFX_SETTLE; ++i) me1_yield();
         if (g.attempts <= 3) LIFT_DIAG_PRINTF("GFX_SETTLE flip=%llu yields=%d\n", (unsigned long long)job->flip_id, LIFT_GFX_SETTLE);
     }
-    GfxCall call{job, {}, {}};
+    GfxCall call{job};
     void* stack = aligned_alloc(0x1000, kGfxStack);
     Thread t{};
     if (!stack || R_FAILED(threadCreate(&t, gfx_thread, &call, stack, kGfxStack, 0x2C, -2))) {
+        note_incident_sink(job, LIFT_SINK_THREAD_ERROR);
         fprintf(stderr, "GFX_JOB flip=%llu thread create failed\n", (unsigned long long)job->flip_id);
         ++g.failed;
         g.last_done_ns = gfx_now_ns();
@@ -5017,22 +5053,25 @@ void gfx_sink(const LiftRenderJob* job, void*) {
     threadWaitForExit(&t);
     threadClose(&t);
     free(stack);
-    if (call.skipped) { ++g.skipped; return; }
+    if (call.skipped) { ++g.skipped; note_incident_sink(job, LIFT_SINK_DROPPED); return; }
     g.last_done_ns = gfx_now_ns();
-    if (call.error.empty()) {
+    if (!call.failed) {
+        note_incident_sink(job, LIFT_SINK_OK);
         g.fail_streak = 0;
         ++g.presented;
         LIFT_DIAG_PRINTF("GFX_JOB flip=%llu spans=%u OK hash=%s presented=%u\n", (unsigned long long)job->flip_id,
                job->span_count, call.hash.c_str(), g.presented);
         lift_early_mark("GFX_JOB_OK");
     } else {
+        note_incident_sink(job, LIFT_SINK_FAILED);
         ++g.failed;
         ++g.fail_streak;
-        if (call.error.find("VkResult=-4") != std::string::npos) {
+        if (call.device_lost) {
             g.stop = true;   // device lost: nothing more can be rendered, keep the guest running
             fprintf(stderr, "GFX_STOP device lost after flip=%llu (presented=%u failed=%u)\n", (unsigned long long)job->flip_id, g.presented, g.failed);
         } else if (g.fail_streak >= kGfxBackoffAfter) {
             g.retry_after_ns = g.last_done_ns + kGfxBackoffMs * 1000000ull;
+            lift_incident_backoff(job->flip_id, call.phase, call.error);
         }
         const bool log_this = g.failed <= kGfxLogFirstFailures || (g.failed % kGfxLogEveryFailures) == 0;
         if (!log_this) { lift_log_flush(); return; }
@@ -5047,14 +5086,14 @@ void gfx_sink(const LiftRenderJob* job, void*) {
             }
         }
         fprintf(stderr, "GFX_JOB flip=%llu spans=%u FAIL %s\n", (unsigned long long)job->flip_id, job->span_count,
-               call.error.c_str());
+               call.error);
         // The .partial mark used to carry only the bare tag, so a console failure looked like it
         // had "no reason".  Put the real cause in the .partial mark too, and flush the RAM log so
         // the printf + GFX_TEX_DIAG detail reaches the SD .log at once (under LIFT_NOLOG the ring
         // is only flushed on 10k-dispatch crumbs, which can delay or drop this line).
         char fail_mark[768];
         snprintf(fail_mark, sizeof fail_mark, "GFX_JOB_FAIL flip=%llu spans=%u %s",
-                 (unsigned long long)job->flip_id, job->span_count, call.error.c_str());
+                 (unsigned long long)job->flip_id, job->span_count, call.error);
         lift_early_mark(fail_mark);
     }
     lift_log_flush();

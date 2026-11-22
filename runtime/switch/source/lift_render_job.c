@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT -- see lift_render_job.h. Valid C and C++. */
 #include "lift_render_job.h"
+#include "lift_diag.h"
 #include <stdio.h>
 #if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
 #include <stdlib.h>
@@ -222,7 +223,7 @@ void lift_render_note_pm4(uint64_t addr, uint32_t dwords) {
 }
 
 static uint64_t g_flip_addr;
-extern void me1_ime_note_flip(uint64_t flip) __attribute__((weak));
+extern uint32_t me1_ime_note_flip(uint64_t flip) __attribute__((weak));
 void lift_render_set_flip_addr(uint64_t addr) { g_flip_addr = addr; }
 
 void lift_render_flip(int32_t buffer_index, int64_t flip_arg) {
@@ -238,7 +239,7 @@ void lift_render_flip(int32_t buffer_index, int64_t flip_arg) {
     }
     LiftRenderJob job;
     job.flip_id = ++g_flips;
-    if (me1_ime_note_flip) me1_ime_note_flip(job.flip_id);
+    job.incident_dialog = me1_ime_note_flip ? me1_ime_note_flip(job.flip_id) : 0;
     job.buffer_index = buffer_index;
     job.flip_arg = flip_arg;
     job.buffer_addr = g_flip_addr;
@@ -248,5 +249,7 @@ void lift_render_flip(int32_t buffer_index, int64_t flip_arg) {
     job.guest = g_guest;
     job.guest_size = g_guest_size;
     if (g_sink && g_guest) g_sink(&job, g_sink_user);
+    else if (job.incident_dialog)
+        lift_incident_note(LIFT_IME_SINK, job.incident_dialog, job.flip_id, LIFT_SINK_NONE, 0);
     g_span_count = 0;                       /* the next job starts empty, with or without a sink */
 }

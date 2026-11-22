@@ -115,8 +115,8 @@ void me1_io_reset(void);
 enum { ME1_SWKBD_FAILED = -1, ME1_SWKBD_RUNNING, ME1_SWKBD_ACCEPTED, ME1_SWKBD_CANCELLED };
 int me1_swkbd_open(const uint16_t *text, uint32_t max_units);
 int me1_swkbd_poll(uint16_t *text, uint32_t max_units);
-int me1_swkbd_close(void);
-void me1_ime_note_flip(uint64_t flip);
+uint32_t me1_swkbd_close(void);  /* platform Result, zero on success */
+uint32_t me1_ime_note_flip(uint64_t flip);  /* dialog ID when this flip was recorded */
 int me1_ime_active(void);
 
 /* Returns 1 and sets *ret when `name` is a scePad, sceAudioOut or sceUserService import.
