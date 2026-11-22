@@ -1851,3 +1851,12 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - Referencia PC de `flip_001` para cotejar con E2, PS en `0x56c24200`, 172 B de GCN y SHA-256 `b2d220f547fa3aad9700d30ac1a8e012d63f2e9c02dae18b1539afd57aa9c554`. SPIR-V de 6.444 B (1.611 palabras) y `spirv_guard=13e74b3efb223d2ec8327cdfef9b3a96fa246dbbd63f7fd1c5b95596f9e8d882`. La huella GCN coincide con `hashlib` sobre los bytes extraídos de la captura. El SHA-256 estándar pasó el vector conocido `abc`.
 - La variante de banco con una firma esperada distinta rechazó por `ps_hash` en frío y con caché, recogió las dos huellas completas y produjo los mismos píxeles que la variante normal con GPU (`36defbd1…`). QEMU AArch64 usó esas huellas en la prueba DIAG OFF, verificó que el rechazo siguiente no sustituye al primero y observó una sola apertura en `lift_perf_dump`. Logs en `out/movie-ps-fingerprint-check/`. SD intacta.
 - NRO local `out/movie-ps-fingerprint-check/runtime-lift-c42-toc-yield-movie-ps-fingerprint-gfx.nro` con SHA-256 `7b5010dfa274ceb176a9c899932419fef3393b7b7d9d543965703956be406a21`. Pasó `check_nro.py` y el escaneo de instrucciones dio cero coincidencias. Copia cotejada por SHA-256.
+
+
+### 22-nov: revision de entrega F2.2, marcador aislado
+- Init consulta solo `sdmc:/me1/f22/shaders.strict`; el global no activa strict.
+  Paquete: `sdmc:/me1/shaders.me1spk`; NRO FTP: `/switch/ME1-F22.nro`.
+- Hosrun: NRO de prueba arranca, cinco controles de rutas pasan, 112 variantes cargadas,
+  una solicitud compatible resuelta sin traducir. Evidencia: `out/f22-release/paths-test.txt`.
+- Arranque del juego, graficos, contadores y persistencia SD/Vulkan pendientes de consola.
+  No se transfiere la cache Vulkan de PC.

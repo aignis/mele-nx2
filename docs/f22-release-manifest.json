@@ -1,0 +1,29 @@
+{
+  "source_base": "3884bd50abfd9f12325b5ff0f9a3d607e8f173d3",
+  "review_ref_before": "118a49a2bf96a2bcb663cf3606b6226c352fbda1",
+  "review_ref_name": "refs/heads/review/me1-ui-9ca95d7",
+  "files": [
+    {
+      "path": "switch/ME1-F22.nro",
+      "bytes": 133419064,
+      "sha256": "fb76736104c758b3411ed97dbf40acf081b4b6f33a4f345e3b461e5211927630"
+    },
+    {
+      "path": "me1/shaders.me1spk",
+      "bytes": 1842022,
+      "sha256": "31fc1cc5b32183399a579aeea3e2066ab5decd9bca6bb522bb5dd52215dde8b6"
+    },
+    {
+      "path": "me1/f22/shaders.strict",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "status": "static PASS; hosrun probe startup and native load PASS; game startup, graphics and real SD/Vulkan persistence pending console",
+  "runtime_paths": {
+    "package": "sdmc:/me1/shaders.me1spk",
+    "strict": "sdmc:/me1/f22/shaders.strict",
+    "vulkan_cache_console_only": "sdmc:/me1/pipelines.vkcache"
+  },
+  "global_strict_marker_consulted": false
+}

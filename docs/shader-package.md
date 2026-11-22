@@ -87,10 +87,14 @@ salida parcial. Las lecturas registradas bastaron para las 112 variantes actuale
 tours nuevos deben ampliar la evidencia desde sus capturas.
 
 En consola el runtime busca `sdmc:/me1/shaders.me1spk`. Para validar cero traducciones,
-crear `sdmc:/me1/shaders.strict`: una variante ausente falla explicitamente y conserva
+crear `sdmc:/me1/f22/shaders.strict`: una variante ausente falla explicitamente y conserva
 el ultimo frame presentado. Sin modo estricto se permite traducir una variante ausente.
 Un archivo corrupto o un destino/contrato incompatible siempre falla explicitamente.
-No se ha hecho FTP; la entrega combinada requiere revision previa.
+El marcador global `sdmc:/me1/shaders.strict` no se consulta ni activa el modo estricto.
+El paquete permanece en `sdmc:/me1/shaders.me1spk`; FTP usa `/me1/shaders.me1spk`
+y `/me1/f22/shaders.strict`. El NRO se entrega como `/switch/ME1-F22.nro`.
+La cache Vulkan se crea en consola (`sdmc:/me1/pipelines.vkcache`); no transferir la de PC.
+Validacion grafica, arranque del juego y persistencia SD reales pendientes de consola.
 
 ## Controles internos y memoria
 
@@ -104,3 +108,20 @@ compute muta un V# inline con la misma clave y comprueba rechazo sin traducir, n
 y restauracion de residencia; en ese control user_data cambia. El caso indirecto con
 user_data intacto sigue en seguimiento R8. Al salir, DIAG OFF conserva en RAM y vuelca
 `LIFT_PERF SHADER_PACKAGE`: compiles, hits, misses, entries, strict y target.
+
+## Revision de entrega F2.2 (22-nov)
+
+El marcador estricto esta aislado en `/me1/f22/shaders.strict` (archivo vacio).
+El antiguo `/me1/shaders.strict` puede permanecer: este candidato no lo consulta.
+La sonda nativa `runtime/switch/test/test_shader_package_paths.cpp` ejecuta el init real:
+solo global => strict=0; solo F2.2 => strict=1; ambos => strict=1;
+ninguno => strict=0; F2.2 sin paquete => rechazo explicito.
+Carga 112 variantes y resuelve una solicitud real compatible sin traducir.
+
+```bash
+bash scripts/test_shader_package_paths_hosrun.sh /path/to/native.me1spk /path/to/hosrun /path/to/test-output /path/to/requests
+```
+
+Esta prueba acredita arranque del NRO de prueba y carga del paquete bajo hosrun;
+no acredita arranque del juego, graficos ni persistencia SD/Vulkan en consola.
+Los controles estaticos y hashes del candidato se registran en `docs/f22-release-manifest.json`.

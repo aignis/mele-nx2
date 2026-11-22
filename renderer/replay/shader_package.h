@@ -149,7 +149,7 @@ struct ShaderPackage {
     if (const char *p = std::getenv("ME1_SHADER_EXPORT"))
       output = p;
 #if defined(__SWITCH__)
-    std::ifstream strict_file("sdmc:/me1/shaders.strict");
+    std::ifstream strict_file("sdmc:/me1/f22/shaders.strict");
     if(strict_file)no_compile=true;
     if (input.empty()) {
       std::ifstream f("sdmc:/me1/shaders.me1spk");
