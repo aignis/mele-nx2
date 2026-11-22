@@ -3175,6 +3175,37 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          VkContext* shared = nullptr,
                          ComputeImageCache* compute_cache = nullptr,
                          bool compute_only = false) {
+    if (compute_only) {
+        // Dropped movie flip (the sink skipped it): only its compute matters -- it advances the Bink reference planes,
+        // which stay in the cross-job compute-image cache. The capture texture (up to 256 MiB), its detile, the
+        // geometry uploads, the render pass and every draw pipeline only feed the draw/present this flip never does,
+        // and the readback below copies the planes to the host just to throw them away, so none of that runs here.
+        VkContext own;
+        VkContext& ctx = shared ? *shared : own;
+        if (!ctx.ready) create_vk_context(ctx);
+        if (no_compute || compute.empty() || dispatches.empty()) throw ComputeOnlyDone{};
+        upload_pool_reset(ctx.device);   // previous job is finished and its buffers destroyed
+        VkCommandBufferAllocateInfo cs_alloc{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+        cs_alloc.commandPool = ctx.command_pool;
+        cs_alloc.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+        cs_alloc.commandBufferCount = 1;
+        VkCommandBuffer cs_command = VK_NULL_HANDLE;
+        vk_check(vkAllocateCommandBuffers(ctx.device, &cs_alloc, &cs_command), "vkAllocateCommandBuffers(CS)");
+        VkCommandBufferBeginInfo cs_begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+        cs_begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+        vk_check(vkBeginCommandBuffer(cs_command, &cs_begin), "vkBeginCommandBuffer(CS)");
+        ComputePassResources compute_res;
+        record_compute_passes(ctx.device, ctx.physical, ctx.queue_family, cs_command, compute, dispatches,
+                              capture, compute_res, compute_cache);
+        vk_check(vkEndCommandBuffer(cs_command), "vkEndCommandBuffer(CS)");
+        VkSubmitInfo cs_submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+        cs_submit.commandBufferCount = 1;
+        cs_submit.pCommandBuffers = &cs_command;
+        vk_check(vkQueueSubmit(ctx.queue, 1, &cs_submit, VK_NULL_HANDLE), "vkQueueSubmit(CS)");
+        vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(CS)");
+        vkFreeCommandBuffers(ctx.device, ctx.command_pool, 1, &cs_command);
+        throw ComputeOnlyDone{};   // the planes stay in the compute cache for the next job
+    }
     if (draws.empty()) throw std::runtime_error("no translated draw pipelines");
     VkContext own;
     VkContext& ctx = shared ? *shared : own;
@@ -3633,12 +3664,6 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             cs_submit.pCommandBuffers = &cs_command;
             vk_check(vkQueueSubmit(queue, 1, &cs_submit, VK_NULL_HANDLE), "vkQueueSubmit(CS)");
             vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle(CS)");
-            if (compute_only) {   // movie flip dropped by the sink: the planes stay in the compute cache for the next job
-                if (cs_readback.buffer) vkDestroyBuffer(device, cs_readback.buffer, nullptr);
-                if (cs_readback.memory) vkFreeMemory(device, cs_readback.memory, nullptr);
-                vkFreeCommandBuffers(device, command_pool, 1, &cs_command);
-                throw ComputeOnlyDone{};
-            }
             if (cs_readback.buffer && cs_w && cs_h) {
                 void* cs_mapped = nullptr;
                 vk_check(vkMapMemory(device, cs_readback.memory, 0,
@@ -4561,6 +4586,9 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     if (routed_simple && replay_state.draws.size() > 2) replay_state.draws.resize(2);
     std::vector<DrawPipeline> pipelines;
     pipelines.reserve(replay_state.draws.size());
+    // A dropped movie flip only runs its dispatches: the draws only feed the draw/present it never does, and their
+    // VS/PS translation plus the PS texture resolution dominated the per-flip cost. movie_job was decided above.
+    if (opt.compute_only) replay_state.draws.clear();
     for (size_t i = 0; i < replay_state.draws.size(); ++i) {
         uint64_t addr = 0;
         uint32_t ud[16]{};
@@ -4611,7 +4639,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         pipelines.push_back({&cap, use_chain ? &translated_vs.back() : pipeline_vs, &translated_ps.back(),
                              draw.vertex_count, draw.opcode, draw.index_address, draw.index_type, &draw});
     }
-    if (pipelines.empty())
+    if (pipelines.empty() && !opt.compute_only)
         throw std::runtime_error("all selected draws have no PS; depth/stencil effects not emulated");
     if (replay_state.dispatches.size() > opt.max_dispatches)
         replay_state.dispatches.resize(opt.max_dispatches);
