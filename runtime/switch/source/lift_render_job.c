@@ -222,6 +222,7 @@ void lift_render_note_pm4(uint64_t addr, uint32_t dwords) {
 }
 
 static uint64_t g_flip_addr;
+extern void me1_ime_note_flip(uint64_t flip) __attribute__((weak));
 void lift_render_set_flip_addr(uint64_t addr) { g_flip_addr = addr; }
 
 void lift_render_flip(int32_t buffer_index, int64_t flip_arg) {
@@ -237,6 +238,7 @@ void lift_render_flip(int32_t buffer_index, int64_t flip_arg) {
     }
     LiftRenderJob job;
     job.flip_id = ++g_flips;
+    if (me1_ime_note_flip) me1_ime_note_flip(job.flip_id);
     job.buffer_index = buffer_index;
     job.flip_arg = flip_arg;
     job.buffer_addr = g_flip_addr;
