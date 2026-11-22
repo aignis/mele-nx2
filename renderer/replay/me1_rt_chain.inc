@@ -63,7 +63,7 @@ struct DispatchImageInfo {
 };
 
 struct ChainStats {
-    uint32_t draws = 0, drawn = 0, skipped = 0, rt_sampled = 0, guest_sampled = 0, dummy_sampled = 0;
+    uint32_t draws = 0, drawn = 0, skipped = 0, rt_sampled = 0, guest_sampled = 0, dummy_sampled = 0, tex_reused = 0;
     uint32_t dispatches_seen = 0;
     std::vector<std::string> failures;
 };
@@ -265,6 +265,14 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                                                                           VK_BUFFER_USAGE_STORAGE_BUFFER_BIT));
         // 1x1 white RGBA8 dummy texture.
         struct SampledTex { VkImage image = VK_NULL_HANDLE; VkDeviceMemory memory = VK_NULL_HANDLE; VkImageView view = VK_NULL_HANDLE; };
+        VkBufferResource staging{};
+        size_t staging_capacity = 0;
+        void* staging_map = nullptr;
+        cleanup.push_back([&] {
+            if (staging.buffer) { vkUnmapMemory(device, staging.memory); vkDestroyBuffer(device, staging.buffer, nullptr); vkFreeMemory(device, staging.memory, nullptr); }
+        });
+        // Guest textures already uploaded in this job (a texture is usually sampled by many draws).
+        std::map<std::tuple<uint64_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t>, SampledTex> tex_cache;
         const auto upload_texture = [&](uint32_t w, uint32_t h, uint32_t row_len, VkFormat format, VkComponentMapping comps,
                                         const std::vector<uint8_t>& bytes) {
             SampledTex t;
@@ -291,17 +299,39 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 vkDestroyImage(device, t.image, nullptr);
                 vkFreeMemory(device, t.memory, nullptr);
             });
-            VkBufferResource staging = track_buffer(make_uploaded_buffer(device, physical, bytes.data(), bytes.size(),
-                                                                         VK_BUFFER_USAGE_TRANSFER_SRC_BIT));
-            transition(upload_cmd, t.image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED,
+            // One host-visible staging buffer, reused for every texture of the job: the copy is submitted and waited
+            // for right away, so a frame with hundreds of textures does not pile their bytes into the upload pool
+            // (combo4 on the console: "upload pool exhausted" skipped 84 of 110 draws per job).
+            if (staging_capacity < bytes.size()) {
+                if (staging.buffer) { vkUnmapMemory(device, staging.memory); vkDestroyBuffer(device, staging.buffer, nullptr); vkFreeMemory(device, staging.memory, nullptr); staging = {}; }
+                staging_capacity = std::max<size_t>(bytes.size(), 4u * 1024 * 1024);
+                staging = make_buffer(device, physical, staging_capacity, VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
+                                      VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+                vk_check(vkMapMemory(device, staging.memory, 0, staging_capacity, 0, &staging_map), "vkMapMemory(tex staging)");
+            }
+            std::memcpy(staging_map, bytes.data(), bytes.size());
+            VkCommandBufferAllocateInfo uca{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+            uca.commandPool = ctx.command_pool; uca.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY; uca.commandBufferCount = 1;
+            VkCommandBuffer ucmd = VK_NULL_HANDLE;
+            vk_check(vkAllocateCommandBuffers(device, &uca, &ucmd), "vkAllocateCommandBuffers(tex)");
+            VkCommandBufferBeginInfo ubegin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+            ubegin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+            vk_check(vkBeginCommandBuffer(ucmd, &ubegin), "vkBeginCommandBuffer(tex)");
+            transition(ucmd, t.image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED,
                        VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
             VkBufferImageCopy copy{};
             copy.bufferRowLength = row_len == w ? 0 : row_len;
             copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
             copy.imageExtent = {w, h, 1};
-            vkCmdCopyBufferToImage(upload_cmd, staging.buffer, t.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
-            transition(upload_cmd, t.image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
+            vkCmdCopyBufferToImage(ucmd, staging.buffer, t.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
+            transition(ucmd, t.image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                        VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+            vk_check(vkEndCommandBuffer(ucmd), "vkEndCommandBuffer(tex)");
+            VkSubmitInfo usub{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+            usub.commandBufferCount = 1; usub.pCommandBuffers = &ucmd;
+            vk_check(vkQueueSubmit(ctx.queue, 1, &usub, VK_NULL_HANDLE), "vkQueueSubmit(tex)");
+            vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(tex)");
+            vkFreeCommandBuffers(device, ctx.command_pool, 1, &ucmd);
             return t;
         };
         const SampledTex dummy_tex = upload_texture(1, 1, 1, VK_FORMAT_R8G8B8A8_UNORM, {}, std::vector<uint8_t>(4, 255));
@@ -435,7 +465,18 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                             const VkFormat fmt = gcn_image_vk_format(im);
                             std::vector<uint8_t> bytes;
                             const uint64_t need = gcn_linear_image_size(im);
-                            if (fmt != VK_FORMAT_UNDEFINED && need && need <= 256ull * 1024 * 1024 &&
+                            VkComponentMapping tex_comps{};
+                            try { tex_comps = gcn_component_mapping(im); } catch (...) {}
+                            const auto tex_key = std::make_tuple(im.base_address, im.width, im.height, static_cast<uint32_t>(fmt), im.pitch,
+                                                                 static_cast<uint32_t>(im.tiling_index),
+                                                                 static_cast<uint32_t>(tex_comps.r) | (static_cast<uint32_t>(tex_comps.g) << 4),
+                                                                 static_cast<uint32_t>(tex_comps.b) | (static_cast<uint32_t>(tex_comps.a) << 4), 0u);
+                            const auto cached_tex = tex_cache.find(tex_key);
+                            if (cached_tex != tex_cache.end()) {
+                                ii.imageView = cached_tex->second.view;
+                                ++stats.guest_sampled;
+                                ++stats.tex_reused;
+                            } else if (fmt != VK_FORMAT_UNDEFINED && need && need <= 256ull * 1024 * 1024 &&
                                 try_read_guest(*d.capture, im.base_address, need, bytes)) {
                                 if (cs_written.count(im.base_address)) ++cause_compute;
                                 if (std::getenv("ME1_CHAIN_TRACE")) { std::fprintf(stderr, "[tex base=%llx %ux%u fmt=%d tile=%d bytes=%zu] ", (unsigned long long)im.base_address, im.width, im.height, (int)fmt, (int)im.tiling_index, bytes.size()); std::fflush(stderr); }
@@ -444,6 +485,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                                 try { comps = gcn_component_mapping(im); } catch (...) {}
                                 const uint32_t row = gcn_is_bc(im.data_format) ? im.pitch : im.pitch;
                                 const SampledTex tex = upload_texture(im.width, im.height, row, fmt, comps, bytes);
+                                tex_cache[tex_key] = tex;
                                 ii.imageView = tex.view;
                                 ++stats.guest_sampled;
                             } else {
@@ -937,7 +979,29 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 if (it != cache->entries.end()) it->second.im = im;   // final layout + written flag
             }
         }
-        for (const std::string& f : stats.failures) std::cout << "CHAIN_FAIL " << f << "\n";
+        {
+            // At most 12 individual lines per job (the console log had 8,175 of them for 171 jobs); the totals by cause
+            // are always printed.
+            std::map<std::string, uint32_t> by_cause;
+            size_t shown = 0;
+            for (const std::string& f : stats.failures) {
+                std::string key = f;
+                const size_t colon = key.find(": ");
+                if (colon != std::string::npos) key = key.substr(colon + 2);
+                key = key.substr(0, key.find(" ("));
+                key = key.substr(0, key.find(" base="));
+                if (f.rfind("[cause=", 0) == 0) key = f.substr(0, f.find(']') + 1);
+                ++by_cause[key];
+                if (shown < 12) { std::cout << "CHAIN_FAIL " << f << "\n"; ++shown; }
+            }
+            if (stats.failures.size() > shown) std::cout << "CHAIN_FAIL ... " << (stats.failures.size() - shown) << " more\n";
+            for (const auto& [k, c] : by_cause) std::cout << "CHAIN_FAIL_TOTAL " << c << " x " << k << "\n";
+            unsigned long long pool_used = 0, pool_reserved = 0;
+            upload_pool_usage(&pool_used, &pool_reserved);
+            std::cout << "CHAIN_POOL used=" << pool_used << " reserved=" << pool_reserved << " cap=" << upload_pool_cap()
+                      << " tex_reused=" << stats.tex_reused << " tex_uploaded=" << (stats.guest_sampled - stats.tex_reused)
+                      << " tex_dummy=" << stats.dummy_sampled << "\n";
+        }
         {
             uint32_t read_by_draws = 0, rt_bases = 0;
             for (const auto& [base, seq] : cs_written) {

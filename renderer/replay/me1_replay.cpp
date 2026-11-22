@@ -1802,8 +1802,19 @@ VkDeviceSize upload_pool_cap() {
 }
 #else
 constexpr VkDeviceSize kUploadChunkSize = 32ull * 1024 * 1024;
-VkDeviceSize upload_pool_cap() { return ~0ull; }
+VkDeviceSize upload_pool_cap() {   // PC: unlimited unless ME1_UPLOAD_CAP_MB is set (to reproduce the console's limit)
+    static VkDeviceSize cap = [] {
+        const char* e = std::getenv("ME1_UPLOAD_CAP_MB");
+        return e ? static_cast<VkDeviceSize>(std::strtoull(e, nullptr, 10)) * 1024 * 1024 : ~0ull;
+    }();
+    return cap;
+}
 #endif
+// Bytes handed out by the pool in the current job (sum of the chunk cursors) and reserved in total.
+void upload_pool_usage(unsigned long long* used, unsigned long long* reserved) {
+    *used = *reserved = 0;
+    for (const UploadChunk& c : g_upload_pool.chunks) { *used += c.cursor; *reserved += c.size; }
+}
 
 void upload_pool_reset(VkDevice device) {
     if (g_upload_pool.device != device) {   // new device: old chunks died with it
