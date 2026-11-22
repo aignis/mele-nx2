@@ -2223,3 +2223,23 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   transferencias PC de E3 no se confunden con Rasterizer/BufferCache completos.
 - No se modifica E3 ni candidatos. Comprobado diff y correspondencia con decisiones;
   la actualizacion documental no acredita nuevas capacidades.
+
+### 22-nov: PF/OF persistente, gates CPU y ABI hosrun para revision
+- Implementacion propia 06e57b3 en e1/job-memory: prefijo GuestContext reutilizado,
+  PF/AF/DF host por fibra y main; OF en NZCV canonico. ThreadCtx conserva640B.
+  FS70 numerico/x27/x18 preservados; slots reutilizados se reinicializan.
+- Banco ampliado181 encodings/2896 comprobaciones definidas sin diferencias.
+  Gates regenerados640 SETcc, PUSHFQ mascara8d5 y768 Jcc/CMOVcc sin diferencias.
+  Originales negativos44+2 y56/768 y controles de comparadores conservados.
+- ABI runtime real en QEMU: positivo errors0; negativos accessor3/shared1/HLE1.
+  Main/dos fibras/reuso,12 callbacks,24 dispatches,24 HLE y12 externos.
+- ME1-PFOF-ABI reconstruye9 objetos reales; ELF/NRO estaticos y hosrun PASS,
+  hash NRO antes/despues igual. Esto NO acredita Horizon ni juego completo.
+- FPCR/FPSR conserva2 positivos36/36 y3 negativos35 fallos; objeto recompilado
+  coincide por SHA con fp-final y61 instrucciones con ELF historico.
+- Procedencia en docs/pfof-integration-results.json:27 fuentes,222 artefactos,
+  compiladores/hosrun y manifiesto lifter. Prefijo local coincide; objeto90b3df8
+  ausente del clon shallow, procedencia historica exacta pendiente de cotejo.
+- docs/pfof-integration.md contiene comandos, alcances y limites. Manifiesto del
+  candidato historico declara PF/OF pendiente; sus3 archivos mantienen SHA.
+  Opt-in --pfof; corpus/NRO historicos intactos, sin FTP. No se abre otro bloque.

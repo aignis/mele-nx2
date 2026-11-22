@@ -4489,6 +4489,7 @@
     "initial FP policy/full guest-HLE crossings/MXCSR equivalence",
     "all CPU corpus functions/atomics/TLS/join",
     "real flip896 incident corroboration",
-    "complete upstream GPU replacement"
+    "complete upstream GPU replacement",
+    "PF/OF representation defect remains in this historical candidate; host-context fix 06e57b3 is opt-in, not applied to its corpus or binaries; relift/relink and Horizon validation pending"
   ]
 }
