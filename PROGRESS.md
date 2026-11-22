@@ -1212,3 +1212,19 @@ Pendientes en `dist/` (verificados el 21-nov: existen, `check_nro.py` RESULT: PA
 - Corrida única: `out/e2-loop-probe-180.log`. Muestras `HOST_LOOP_PROBE` líneas 2746-39466: las 36.381 lecturas muestran siempre `R12=0x185984b0`, `value=0x20264`; main `blocks_main` sube de 180.771 a 447.218.211. `HOST_SAMPLE` línea 2624 (muestra 9) a 39422 (179): 168.365 a 446.700.148 bloques en 170 s, ~2.626.658 bloques/s; workers llegan a 4.047 y no avanzan más.
 - Veredicto: gira en `_fn_0x73ffe0`, bucle de `0x742a70`; `test edx,edx; jle` solo sale si el valor se hace no positivo. La ubicación inicial del contador de salidas quedó tras un salto incondicional, por lo que `exits=0` de esta corrida no es evidencia; se corrigió para futuras corridas y se recompiló, sin repetir QEMU. El valor observado permaneció positivo y constante, así que no se ve progreso del main ni bloqueo causado por workers.
 - Al timeout: 18 workers (slots 0-17), 4.047 bloques acumulados; `HOST_LOOP_FINAL` línea 39487. Build: `out/e2-loop-probe-build/lift-host`.
+
+## Análisis de velocidad: consola vs QEMU (E1, 22-nov, solo datos existentes, sin cambios de código)
+
+Datos: consola = migas `LIFT_CRUMB` de `out/console/run17/runtime-lift-c42-toc-yield-padfix9-gfx.log` (los logs `padfix4/5` no están en local; este cubre 2.017 migas = 20 M bloques, 203 s de reloj, `tick` a 19,2 MHz; es el NRO gfx con jobs de render). QEMU = `HOST_SAMPLE` (1 por segundo, solo bloques; no hay HLE ni ticks) de `out/padtest/long1.log`, `out/e1-spin.log`, `out/e1-padfix2-1700.log`. Scripts: `out/scan/crumbs.py`, `out/scan/qsamp.py`.
+
+| fase | consola bloques/s | consola HLE/s | ticks/HLE | bloques/HLE | QEMU bloques/s (main) |
+|---|---|---|---|---|---|
+| arranque (primeros 70 s, 2,3 M bloques) | 33.000 | 35.000 | 544 (28 µs) | 0,94 | ~330.000 |
+| intermedio (70-117 s) | 66.000-179.000 | 56.000-105.000 | 183-340 | 0,6-3,2 | 370.000-600.000 |
+| estable (117-203 s) | 148.000 | 73.000 | 262 (13,6 µs) | 2,0 | 130.000-220.000 (+ 40.000-65.000 en workers) |
+
+- Reparto de shims en las migas (la miga guarda el último shim HLE llamado, así que mide frecuencia, no tiempo): memcpy 90,1 %, wcscmp 2,9 %, malloc 2,6 %, free 1,1 %, memset 1,0 %, `_Towctrans` 0,6 %, `sceKernelUsleep` 0,5 %; `scePthreadMutexLock/Unlock` 0,3 %; `sceKernelReadTsc` y FIOS no aparecen. Las migas por HLE (53) caen sobre wcscmp 58 %, `_Towctrans` 21 %.
+- `Startup_INT.xxx` (0x2c29eed B = 46 MB): apertura y lectura completa (`got=0x2c29eed`) caen entre dos migas consecutivas (n=36 y n=37), 0,66 s en total incluyendo 10.000 bloques y 12.249 HLE. Cota superior: ≥70 MB/s de lectura efectiva. No es I/O de la SD.
+- La cifra de ~2,6 M bloques/s de QEMU (#73) es del bucle de espera (`e2-loop-probe-180`); en la carga real QEMU hace 0,3-0,6 M/s y en régimen ~0,2 M/s. La consola está a 2-4× de QEMU en régimen estable, no 20×.
+- Conclusión: en régimen estable (2 bloques por HLE, ~14 µs por HLE, memcpy como shim dominante) el coste lo llevan las llamadas HLE y la copia, no el I/O. La mayor diferencia está en el arranque (33 k vs ~330 k bloques/s, 28 µs/HLE): 10× más lento que QEMU, con 65 aperturas de fichero y mucha traza `[fios]`; el motivo no se puede separar con estos datos (candidatos: escritura de log a la SD con fsync, coste de memcpy por tamaño, o el registro de FIOS).
+- Mide para saber: (1) ticks acumulados dentro de cada shim (al menos memcpy, malloc y los de FIOS/log) en la miga, con `cntvct` solo en la consola; (2) contador HLE periódico en `HOST_SAMPLE` de QEMU para comparar HLE/s; (3) un log del NRO sin las trazas `[fios]` en el arranque para ver si el escribir a la SD es lo que frena esa fase.
