@@ -2519,6 +2519,22 @@ static uint32_t g_present_frames = 30 * 60;
 // examples/vulkan-clear); the image is blitted (scaled and converted) into the swapchain image.
 void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue queue, uint32_t queue_family,
                          VkSurfaceKHR surface, VkImage src, uint32_t src_w, uint32_t src_h) {
+    // perf2: the swapchain and everything around it live across jobs (a job used to create and destroy it, which
+    // blanked the screen between presentations: the flicker of combo5). The last presented image stays on screen.
+    static VkDevice cached_dev = VK_NULL_HANDLE;
+    static VkExtent2D extent{};
+    static VkSurfaceFormatKHR format{};
+    static VkSwapchainKHR swapchain = VK_NULL_HANDLE;
+    static std::vector<VkImage> images;
+    static VkCommandPool pool = VK_NULL_HANDLE;
+    static VkCommandBuffer cmd = VK_NULL_HANDLE;
+    static VkSemaphore acquired = VK_NULL_HANDLE, rendered = VK_NULL_HANDLE;
+    static VkFence fence = VK_NULL_HANDLE;
+    static VkBufferResource ov_buf;
+    static void* ov_map = nullptr;
+    static std::vector<overlay_rect> glyph_rects;
+    static uint32_t ov_w = 0, ov_h = 0;
+    if (cached_dev != device) {
     VkSurfaceCapabilitiesKHR caps{};
     vk_check(vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physical, surface, &caps), "surface caps");
     uint32_t fmt_count = 0;
@@ -2526,12 +2542,12 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
     if (fmt_count == 0) throw std::runtime_error("no surface format");
     std::vector<VkSurfaceFormatKHR> formats(fmt_count);
     vk_check(vkGetPhysicalDeviceSurfaceFormatsKHR(physical, surface, &fmt_count, formats.data()), "surface formats");
-    VkSurfaceFormatKHR format = formats[0];
+    format = formats[0];
     for (const VkSurfaceFormatKHR& f : formats)
         if (f.format == VK_FORMAT_R8G8B8A8_UNORM && f.colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR) { format = f; break; }
     const VkImageUsageFlags usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
     if ((caps.supportedUsageFlags & usage) != usage) throw std::runtime_error("swapchain cannot be a transfer target");
-    VkExtent2D extent = caps.currentExtent;
+    extent = caps.currentExtent;
     if (extent.width == UINT32_MAX) {
         uint32_t w = 1280, h = 720;
         nwindowGetDimensions(nwindowGetDefault(), &w, &h);
@@ -2559,77 +2575,46 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
     sc.compositeAlpha = alpha;
     sc.presentMode = VK_PRESENT_MODE_FIFO_KHR;
     sc.clipped = VK_TRUE;
-    VkSwapchainKHR swapchain = VK_NULL_HANDLE;
+    swapchain = VK_NULL_HANDLE;
     vk_check(vkCreateSwapchainKHR(device, &sc, nullptr, &swapchain), "vkCreateSwapchainKHR");
     REPLAY_MARK("REPLAY_SWAPCHAIN_OK");
     uint32_t n_images = 0;
     vk_check(vkGetSwapchainImagesKHR(device, swapchain, &n_images, nullptr), "swapchain images");
-    std::vector<VkImage> images(n_images);
+    images.assign(n_images, VK_NULL_HANDLE);
     vk_check(vkGetSwapchainImagesKHR(device, swapchain, &n_images, images.data()), "swapchain images");
 
-    // Load the blitted frame, then overlay bitmap runs with clear attachments.
-    VkAttachmentDescription overlay_att{};
-    overlay_att.format = format.format;
-    overlay_att.samples = VK_SAMPLE_COUNT_1_BIT;
-    overlay_att.loadOp = VK_ATTACHMENT_LOAD_OP_LOAD;
-    overlay_att.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
-    overlay_att.initialLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
-    overlay_att.finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
-    VkAttachmentReference overlay_ref{0, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL};
-    VkSubpassDescription overlay_sub{};
-    overlay_sub.pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS;
-    overlay_sub.colorAttachmentCount = 1;
-    overlay_sub.pColorAttachments = &overlay_ref;
-    VkSubpassDependency overlay_dep{};
-    overlay_dep.srcSubpass = VK_SUBPASS_EXTERNAL;
-    overlay_dep.dstSubpass = 0;
-    overlay_dep.srcStageMask = VK_PIPELINE_STAGE_TRANSFER_BIT;
-    overlay_dep.dstStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
-    overlay_dep.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
-    overlay_dep.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
-    VkRenderPassCreateInfo overlay_rp_info{VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO};
-    overlay_rp_info.attachmentCount = 1; overlay_rp_info.pAttachments = &overlay_att;
-    overlay_rp_info.subpassCount = 1; overlay_rp_info.pSubpasses = &overlay_sub;
-    overlay_rp_info.dependencyCount = 1; overlay_rp_info.pDependencies = &overlay_dep;
-    VkRenderPass overlay_rp = VK_NULL_HANDLE;
-    vk_check(vkCreateRenderPass(device, &overlay_rp_info, nullptr, &overlay_rp), "overlay render pass");
-    std::vector<VkImageView> overlay_views(n_images);
-    std::vector<VkFramebuffer> overlay_fbs(n_images);
-    for (uint32_t i = 0; i < n_images; ++i) {
-        VkImageViewCreateInfo vi{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
-        vi.image = images[i]; vi.viewType = VK_IMAGE_VIEW_TYPE_2D; vi.format = format.format;
-        vi.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
-        vk_check(vkCreateImageView(device, &vi, nullptr, &overlay_views[i]), "overlay view");
-        VkFramebufferCreateInfo fi{VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO};
-        fi.renderPass = overlay_rp; fi.attachmentCount = 1; fi.pAttachments = &overlay_views[i];
-        fi.width = extent.width; fi.height = extent.height; fi.layers = 1;
-        vk_check(vkCreateFramebuffer(device, &fi, nullptr, &overlay_fbs[i]), "overlay framebuffer");
-    }
     constexpr size_t max_rects = OVERLAY_LINES * OVERLAY_COLS * 8 * 4;
-    std::vector<overlay_rect> glyph_rects(max_rects);
-    std::vector<VkClearRect> clear_rects;
-    clear_rects.reserve(max_rects);
+    glyph_rects.assign(max_rects, overlay_rect{});
 
     VkCommandPoolCreateInfo pool_info{VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO};
     pool_info.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
     pool_info.queueFamilyIndex = queue_family;
-    VkCommandPool pool = VK_NULL_HANDLE;
+    pool = VK_NULL_HANDLE;
     vk_check(vkCreateCommandPool(device, &pool_info, nullptr, &pool), "present pool");
     VkCommandBufferAllocateInfo cb_info{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
     cb_info.commandPool = pool;
     cb_info.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
     cb_info.commandBufferCount = 1;
-    VkCommandBuffer cmd = VK_NULL_HANDLE;
+    cmd = VK_NULL_HANDLE;
     vk_check(vkAllocateCommandBuffers(device, &cb_info, &cmd), "present cmd");
     VkSemaphoreCreateInfo sem_info{VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO};
-    VkSemaphore acquired = VK_NULL_HANDLE, rendered = VK_NULL_HANDLE;
+    acquired = VK_NULL_HANDLE; rendered = VK_NULL_HANDLE;
     vk_check(vkCreateSemaphore(device, &sem_info, nullptr, &acquired), "present sem");
     vk_check(vkCreateSemaphore(device, &sem_info, nullptr, &rendered), "present sem");
     VkFenceCreateInfo fence_info{VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};
     fence_info.flags = VK_FENCE_CREATE_SIGNALED_BIT;
-    VkFence fence = VK_NULL_HANDLE;
+    fence = VK_NULL_HANDLE;
     vk_check(vkCreateFence(device, &fence_info, nullptr, &fence), "present fence");
 
+    ov_w = std::min(extent.width, uint32_t(OVERLAY_COLS * 8 * OVERLAY_SCALE));
+    ov_h = std::min(extent.height, uint32_t(OVERLAY_LINES * 8 * OVERLAY_SCALE));
+    ov_buf = make_buffer(device, physical, static_cast<VkDeviceSize>(ov_w) * ov_h * 4,
+                                          VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
+                                          VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+    ov_map = nullptr;
+    vk_check(vkMapMemory(device, ov_buf.memory, 0, VK_WHOLE_SIZE, 0, &ov_map), "overlay map");
+    cached_dev = device;
+    }
     auto barrier = [&](VkImage image, VkImageLayout from, VkImageLayout to, VkAccessFlags src_a, VkAccessFlags dst_a) {
         VkImageMemoryBarrier b{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
         b.srcAccessMask = src_a;
@@ -2643,13 +2628,6 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
         vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, nullptr, 0,
                              nullptr, 1, &b);
     };
-    const uint32_t ov_w = std::min(extent.width, uint32_t(OVERLAY_COLS * 8 * OVERLAY_SCALE));
-    const uint32_t ov_h = std::min(extent.height, uint32_t(OVERLAY_LINES * 8 * OVERLAY_SCALE));
-    VkBufferResource ov_buf = make_buffer(device, physical, static_cast<VkDeviceSize>(ov_w) * ov_h * 4,
-                                          VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
-                                          VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
-    void* ov_map = nullptr;
-    vk_check(vkMapMemory(device, ov_buf.memory, 0, VK_WHOLE_SIZE, 0, &ov_map), "overlay map");
     const uint32_t max_frames = g_present_frames;
     uint32_t presented = 0;
     for (uint32_t frame = 0; frame < max_frames; ++frame) {
@@ -2737,15 +2715,7 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
         if (r != VK_SUCCESS && r != VK_SUBOPTIMAL_KHR) throw std::runtime_error("vkQueuePresentKHR failed");
         if (++presented == 1) REPLAY_MARK("REPLAY_FIRST_PRESENT_OK");
     }
-    vkDeviceWaitIdle(device);
-    vkDestroyFence(device, fence, nullptr);
-    vkDestroySemaphore(device, rendered, nullptr);
-    vkDestroySemaphore(device, acquired, nullptr);
-    vkDestroyCommandPool(device, pool, nullptr);
-    for (auto fb : overlay_fbs) vkDestroyFramebuffer(device, fb, nullptr);
-    for (auto view : overlay_views) vkDestroyImageView(device, view, nullptr);
-    vkDestroyRenderPass(device, overlay_rp, nullptr);
-    vkDestroySwapchainKHR(device, swapchain, nullptr);
+    vkQueueWaitIdle(queue);   // swapchain, pool and sync objects stay alive for the next job
 }
 #endif
 

@@ -973,42 +973,10 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, persisted_flip->im.image, pw, ph);
             hash = "persisted";
         } else {
-            // No pass rendered into the flip buffer: show clean black instead of an unrelated target.
-            std::cout << "CHAIN_PRESENT none (flip_base=0x" << std::hex << present_base << std::dec << " not rendered by this job): black\n";
-            VkImageCreateInfo bi{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
-            bi.imageType = VK_IMAGE_TYPE_2D; bi.format = VK_FORMAT_R8G8B8A8_UNORM; bi.extent = {1920, 1080, 1};
-            bi.mipLevels = 1; bi.arrayLayers = 1; bi.samples = VK_SAMPLE_COUNT_1_BIT; bi.tiling = VK_IMAGE_TILING_OPTIMAL;
-            bi.usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
-            VkImage black = VK_NULL_HANDLE; VkDeviceMemory black_mem = VK_NULL_HANDLE;
-            vk_check(vkCreateImage(device, &bi, nullptr, &black), "vkCreateImage(black)");
-            VkMemoryRequirements breq{};
-            vkGetImageMemoryRequirements(device, black, &breq);
-            VkMemoryAllocateInfo balloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
-            balloc.allocationSize = breq.size;
-            balloc.memoryTypeIndex = find_memory_type(physical, breq.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
-            vk_check(vkAllocateMemory(device, &balloc, nullptr, &black_mem), "vkAllocateMemory(black)");
-            vk_check(vkBindImageMemory(device, black, black_mem, 0), "vkBindImageMemory(black)");
-            VkCommandBufferAllocateInfo bca{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
-            bca.commandPool = ctx.command_pool; bca.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY; bca.commandBufferCount = 1;
-            VkCommandBuffer bcmd = VK_NULL_HANDLE;
-            vk_check(vkAllocateCommandBuffers(device, &bca, &bcmd), "vkAllocateCommandBuffers(black)");
-            VkCommandBufferBeginInfo bbegin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
-            vk_check(vkBeginCommandBuffer(bcmd, &bbegin), "vkBeginCommandBuffer(black)");
-            transition(bcmd, black, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
-            const VkClearColorValue zero{};
-            const VkImageSubresourceRange range{VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
-            vkCmdClearColorImage(bcmd, black, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &zero, 1, &range);
-            transition(bcmd, black, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
-            vk_check(vkEndCommandBuffer(bcmd), "vkEndCommandBuffer(black)");
-            VkSubmitInfo bsub{VK_STRUCTURE_TYPE_SUBMIT_INFO};
-            bsub.commandBufferCount = 1; bsub.pCommandBuffers = &bcmd;
-            vk_check(vkQueueSubmit(ctx.queue, 1, &bsub, VK_NULL_HANDLE), "vkQueueSubmit(black)");
-            vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(black)");
-            switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, black, 1920, 1080);
-            vkFreeCommandBuffers(device, ctx.command_pool, 1, &bcmd);
-            vkDestroyImage(device, black, nullptr);
-            vkFreeMemory(device, black_mem, nullptr);
-            hash = "black";
+            // No pass rendered into the flip buffer: keep whatever is on screen (the swapchain is persistent), do not
+            // present black: those black presentations were the flicker of combo5 (58 of 152 jobs).
+            std::cout << "CHAIN_PRESENT none (flip_base=0x" << std::hex << present_base << std::dec << " not rendered by this job): screen kept\n";
+            hash = "kept";
         }
 #else
         (void)best_dump;
