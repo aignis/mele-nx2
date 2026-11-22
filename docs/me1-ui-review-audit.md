@@ -326,8 +326,11 @@ Corte del 22 de noviembre de 2026. Los cambios de implementación citados perten
 | F4 | Multihilo guest | Pendiente, condicionada al techo | E1 | PROGRESS.md; auditoría ampliada | — | Adelantar si supera 16,7 ms, HLE seguro y equivalencia funcional |
 | F5 | Ajuste final | Pendiente | E1 | PROGRESS.md; auditoría ampliada | — | 60 FPS en Eden Prime, Ciudadela y Mako y ≤1 % por encima de 16,6 ms |
 | F1.1 | Preservar datos guest hasta su consumo, orden y efectos compute de descartes | Pendiente | E1 | Auditoria, fase 1 | — | Pruebas de carreras, orden, hashes y presion de memoria |
-| F2.1 | Recoger corpus GCN y traducirlo en PC | PC probado; resolvedor AArch64 rechaza runtime nativo | E1 | out/shader-package-corrected/hos-explain; docs/shader-package.md | Correcciones en curso | Resolver ABI de runtime y repetir selecci?n real antes de consola |
-| F2.2 | Preconstruir pipelines y persistir VkPipelineCache | Pendiente | E1 | Auditoria, fase 2 | — | Arranque y tours sin compilacion en consola |
+| F2.1 | Recoger corpus GCN y traducirlo fuera de consola | Productor ABI Switch y resolvedor nativo validados en hosrun; graficos pendientes | E1 | docs/shader-package.md; out/pipeline-cache-check/native-package | bbd8e41, 8d3a24f | Verificar imagenes y cero traducciones en Switch; ampliar tours |
+| F2.2 | Preconstruir pipelines y persistir VkPipelineCache | Parcial: objetos por dispositivo y persistencia probados en PC; preconstruccion pendiente | E1 | docs/pipeline-cache.md; out/pipeline-cache-check | bbd8e41, 8d3a24f | Validar OunceVK/SD y corpus de pipelines para arranque |
+| F2.2a | Reutilizar objetos por dispositivo y respetar sus vidas utiles | Validado PC: 64 objetos, cero creaciones calientes y memoria liberada al recrear | E1 | results.json; faults-final.txt; final-frames-checked.txt | bbd8e41 | Medir creaciones y memoria en Switch |
+| F2.2b | Persistir con identidad, integridad, limites y recuperacion | Validado PC: 19 controles, reemplazo y archivo caliente; consola pendiente | E1 | docs/pipeline-cache.md; faults-final.txt; ram-counters.txt | bbd8e41 | Comprobar carga/guardado real en SD y UUIDs OunceVK |
+| F2.1a | Producir blobs con la ABI del destino | 112 variantes AArch64 producidas y resueltas sin traducir al verificar | E1 | native-package/sdmc/producer.txt; manifest.json | bbd8e41 | Validacion grafica en consola, sin exigir el mismo paquete PC |
 | F3.1 | Consultar capacidades reales e importar un rango pequeno | Pendiente | E1 | Decision 232, OunceVK 20261117.1 | — | Coherencia CPU/GPU y coste con presupuesto de uploads |
 | F3.2 | Integrar Liverpool, Rasterizer, Scheduler/Runtime y caches | Pendiente | E1 | Auditoria, fase 3 y decision 232 | — | Backend persistente, invalidacion y tiempo total |
 | DRV1 | Medir reservas host y Vulkan en el heap compartido | Parcial local | E1 | 4d5d56d, decision 228 | 4d5d56d | Pendiente del juego, evitar sumar respaldos compartidos |
@@ -408,3 +411,55 @@ incluye las fuentes/cabeceras y el archivo SPIRV-Cross efectivamente enlazado cu
 habilitado. La mutaci?n sint?tica de cabecera y biblioteca cambia ese contrato; esto no
 valida la ejecuci?n de MSL. F2.2 permanece pausado hasta cerrar el resolvedor AArch64.
 No se publica esta correcci?n como paquete portable validado ni se transfiere por FTP.
+
+
+### Entrega F2.2 y prioridad Switch (decision 253, 22-nov)
+
+Codigo `bbd8e41` y `8d3a24f`; responsable E1. Se adapta `532103f` a los lotes actuales:
+pipelines, layouts y descriptor layouts retenidos por dispositivo; los transitorios se
+liberan tras esperar el lote. La pelicula y compute guest tambien reutilizan pipelines.
+La ruta simple de respaldo sigue por job. No se acredita preconstruccion de todo el juego.
+Comandos, limites, claves y cualificacion de memoria en [pipeline-cache.md](pipeline-cache.md).
+
+Cuatro series independientes, con capturas 1686/2268 precargadas, dos jobs frios, cuatro
+calentamientos y 24 muestras alternadas sin readbacks. Pasan las 26 imagenes por serie
+(12 targets y presentado por pantalla) y la recreacion del contexto. Los 24 jobs calientes
+pasan de 2532 creaciones a cero; 64 entradas retienen 866.200 B host comunicados mediante
+callbacks y 5632 B contabilizados de claves/entradas. Todos los contextos liberan esas
+reservas. Pared mediana: 522,274 / 533,876 / 512,369 / 499,465 ms para referencia, objetos,
+archivo ausente y archivo cargado. No se atribuye una mejora consistente del tiempo total
+a objetos o persistencia: son series secuenciales, CPU cuantizada y cache global del driver
+sin controlar. En el par frio, crear pipelines consumio 122,287 ms sin archivo y 11,088 ms
+con archivo; muestra descriptiva de arranque. Rendimiento en Switch pendiente.
+
+Pasan 19 controles de formato/identidad/UUIDs/tamano, E/S, rechazo de driver inyectado,
+limite de objetos y limpieza tras error parcial, conservando la imagen. La pelicula
+reutiliza nueve pipelines: el primer frame los crea y los siete siguientes no crean ninguno.
+Los 16 hashes de referencia coinciden y no se llama al traductor. RAM con DIAG OFF y
+contadores superiores a 4 GiB verificados bajo QEMU. El NRO hace checkpoint de persistencia
+antes del volcado final, mientras SD sigue montada.
+
+La generacion del paquete ya no depende de compartir la ABI con PC: `produce_switch_shader_package.sh`
+compila con el archivo Switch reproducible bajo hosrun. Se generaron las 112 variantes y
+se volvio a leer el archivo con 112 consultas compatibles, recursos/flatbuf coincidentes
+y cero traducciones en esa verificacion. ME1SPK02 lleva destino ABI comprobado. Archivo
+local de 1.842.022 B, SHA-256 `31fc1cc5b32183399a579aeea3e2066ab5decd9bca6bb522bb5dd52215dde8b6`.
+Esto acredita produccion y resolucion nativas, no graficos en consola. Se conserva el
+fallo antiguo de `request-14` al usar blobs Windows en AArch64 como caso experimental;
+la investigacion universal no bloquea el candidato. No se cambia la guarda SPIR-V de
+copia de escena ni se da por resuelta la visibilidad de Shepard.
+
+Pendientes de consola: imagenes del paquete nativo, llamadas a gcn_compile, creaciones,
+memoria, UUIDs y persistencia/recuperacion real en SD. F2 sigue parcial por tours/escena 3D
+y corpus/preconstruccion de pipelines. La publicacion va a una rama de desarrollo de
+origin; el codigo historico de `review/me1-ui-9ca95d7` se conserva. FTP requiere revision.
+
+
+Candidato local: `out/pipeline-cache-check/candidate/manifest.json` y `README.txt`.
+NRO `switch/ME1-F22.nro`, 133.419.064 B, SHA-256
+`621a8af1fb74232ef9139229500b9cc7e03e318aaf532254784e53933fff0b19`.
+`check_nro.py` y escaneo de instrucciones pasan. El paquete y el marcador estricto estan
+preparados bajo `candidate/me1/`. La cache del driver se genera en la consola.
+Publicacion de codigo/documentos: `origin/dev/e1-f22-pipelines-20261122`.
+La rama historica de revision conserva `118a49a2bf96a2bcb663cf3606b6226c352fbda1`.
+Evidencia completa y limites: `out/pipeline-cache-check/REPORT.txt`; FTP pendiente de revision.

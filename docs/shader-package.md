@@ -1,113 +1,106 @@
-# Paquete local de shaders ME1 (fase 2)
+# Paquetes de shaders: destino principal Switch 2
 
-Estado rectificado tras revisi?n E2: PC probado; carga cruzada del resolvedor AArch64 pendiente.
-El roundtrip anterior no acredita la interpretaci?n nativa del runtime. Ver la rectificaci?n
-en la auditor?a y `out/shader-package-corrected/hos-explain/sdmc/package-result.txt`.
+Se reutiliza `gcn_shader_serialize/deserialize` y el resolvedor valida identidad GCN,
+etapas, direccion, runtime, perfil y `gcn_shader_is_compatible` con los recursos actuales.
+La carga precede a las dos rutas de traduccion, VS/PS y CS. Los recursos se reconstruyen
+por draw. La generacion y la validacion grafica tienen estados independientes.
 
-El replay usa `gcn_shader_serialize/deserialize` para conservar SPIR-V, tablas de recursos,
-programa SRT, fetch shader y StageSpecialization. La consulta precede a las dos llamadas a
-`gcn_compile`, VS/PS y CS, tanto en PC como en Switch. Los recursos se reconstruyen por draw.
+## Estado local, 22-nov
 
-## Comandos PC
+- Corpus Windows: 112 variantes; conserva los 16 hashes de referencia y no traduce al cargar.
+- Productor Switch ejecutado en PC bajo hosrun: 112 compilaciones AArch64 con el archivo
+  reproducible del worktree; genera 112 variantes y vuelve a cargar el archivo con cero
+  traducciones. Las 112 solicitudes reales conservan compatibilidad, recursos y flatbuf.
+- Paquete Switch local: `out/pipeline-cache-check/native-package/sdmc/shaders-switch.me1spk`,
+  1.842.022 bytes, SHA-256 `31fc1cc5b32183399a579aeea3e2066ab5decd9bca6bb522bb5dd52215dde8b6`.
+- Validacion grafica del paquete Switch: pendiente de consola. La generacion nativa y
+  las consultas de recursos no acreditan imagenes, cobertura del juego ni rendimiento.
+- El fallo universal antiguo sigue reproducible: `request-14` de Windows se rechaza en
+  AArch64 por runtime nativo. No bloquea el candidato segun la decision 253. El productor
+  AArch64 genera y resuelve ese mismo estado mediante blobs de destino Switch.
 
-Desde la ra?z que contiene las capturas; sustituir REPLAY por el ejecutable compilado:
+## Formato y contrato de destino
+
+`ME1SPK02`: magic de 8 bytes, SHA-256 estandar del payload en 64 caracteres y payload.
+Enteros del contenedor: u32 little endian. Payload: string destino, string ID del traductor,
+numero de entradas; por entrada, string clave, longitud y blob. Los strings incluyen
+longitud u32. Destinos admitidos: `windows-x64-msvc` y `switch2-aarch64-libounce`.
+El destino se comprueba antes de deserializar. No se promete un contenedor universal.
+El formato antiguo ME1SPK01 se rechaza en el runtime de producto por carecer de destino;
+solo el banco experimental del resolvedor permite leerlo explicitamente para reproducir
+la diferencia de ABI. No se deben cambiar etiquetas de destino para compartir blobs.
+
+Los blobs conservan formato 11/f4 y parte de su representacion nativa. El ID cubre fuentes,
+cabeceras, dependencias, shim y modo del traductor. En modo MSL tambien incluye SPIRV-Cross
+realmente enlazado. El candidato usa Vulkan sin MSL. El productor y el NRO usan el mismo
+archivo `.a` de Switch; conservar su hash y regenerar paquetes al cambiar fuentes/toolchain.
+
+Limites: archivo 128 MiB, 4096 entradas, strings 4096 bytes, blob 16 MiB, GCN 1 MiB.
+El decoder limita cantidades antes de reservar vectores/mapas/strings y aplica un
+presupuesto acumulado de 32 MiB; flatbuf hasta 1.048.576 dwords. Los bitsets se codifican
+por palabras u64. La integridad cubre destino, contrato, claves y blobs. Escritura mediante
+temporal y reemplazo. Todos los paquetes y las solicitudes de captura quedan fuera de Git.
+
+## Capturar solicitudes reales en PC
+
+El banco exporta registros y lecturas usadas para identidad, compatibilidad, recursos y
+flatbuf. No es un corpus construido con estados sinteticos. Desde la raiz del proyecto:
 
 ```powershell
-REPLAY --shader-package-generate out/shaders.me1spk --job-seq out/jobdump/run-20261121-menu2/flip_1686.me1cap out/jobdump/run-20261121-menu2/flip_2268.me1cap
-REPLAY --shader-package-inspect out/shaders.me1spk
-REPLAY --shader-package-verify out/shaders.me1spk
-REPLAY --shader-package out/shaders.me1spk --shader-no-compile --job-seq out/jobdump/run-20261121-menu2/flip_1686.me1cap
+New-Item -ItemType Directory -Force out/shader-native/requests
+python out/wt-job-memory/scripts/validate_shader_package.py --root . --replay out/pipeline-cache-check/me1_replay_candidate.exe --out out/shader-native --probe-prefix V:/masseffect/me1-sw2/out/shader-native/requests/request-
 ```
 
-Los comandos de generaci?n recorren los jobs reales. `ME1_LIVE_CHAIN=1` selecciona la cadena
-de targets de men?; `ME1_REPLAY_DIAG=0` evita diagn?sticos costosos. Se puede usar simult?neamente
-`--shader-package entrada` y `--shader-package-generate salida` para ampliar un corpus.
-Alternativas de entorno: `ME1_SHADER_EXPORT`, `ME1_SHADER_PACKAGE`, `ME1_SHADER_NO_COMPILE=1`.
-Una variante ausente con traducci?n deshabilitada falla expl?citamente sin entrar en el
-compilador ni usar el respaldo simple. Sin modo estricto se traduce la variante ausente.
-Un paquete corrupto o incompatible siempre falla expl?citamente.
+Genera, inspecciona, verifica y reproduce cuatro menus, titulo alternado y ocho frames de
+pelicula; exige 16 hashes coincidentes y cero llamadas a gcn_compile en la carga. Tambien
+prueba corrupcion, contrato/destino incompatible y variantes ausentes. `JOB_CACHE compilations`
+conserva el significado historico de misses residentes, que incluye deserializaciones;
+`SHADER_PACKAGE compiles` es el contador de llamadas al traductor.
 
-Banco completo, con paquetes y logs fuera de Git:
+Comandos independientes del replay:
 
 ```powershell
-python out/wt-job-memory/scripts/validate_shader_package.py --root . --replay out/shader-package-corrected/me1_replay.exe --out out/shader-package-corrected/reproduced
+$env:ME1_REPLAY_DIAG='0'
+$env:ME1_LIVE_CHAIN='1'
+$replay='out/pipeline-cache-check/me1_replay_candidate.exe'
+& $replay --shader-package-generate out/pc.me1spk --job-seq out/jobdump/run-20261121-menu2/flip_1686.me1cap
+& $replay --shader-package-inspect out/pc.me1spk
+& $replay --shader-package-verify out/pc.me1spk
+& $replay --shader-package out/pc.me1spk --shader-no-compile --job-seq out/jobdump/run-20261121-menu2/flip_1686.me1cap
 ```
 
-Incluye cuatro men?s 1686/1792/2066/2268, t?tulo alternado 1700/2500/4000/1700 y pel?cula
-001?008. Genera, inspecciona, verifica y repite desde un proceso nuevo sin traducci?n;
-compara los 16 hashes y exige `SHADER_PACKAGE compiles=0`. `JOB_CACHE compilations` conserva
-su significado hist?rico de misses de la cach? residente: incluye deserializaciones y no
-es el contador de llamadas al traductor. Prueba truncamiento, integridad, contrato ajeno,
-blob interno corrupto con digest externo correcto, paquete vac?o y una especializaci?n
-incompatible del mismo c?digo/etapas/runtime (conserva una variante y retira la otra).
-
-## AArch64 y Switch
+## Producir el paquete Switch en PC
 
 ```bash
-bash out/wt-job-memory/scripts/check_shader_package_hosrun.sh   /mnt/v/masseffect/me1-sw2/out/shader-package-corrected/corpus.me1spk   /tmp/me1-hos-build/src/hosrun /tmp/me1-package-check \
-  /mnt/v/masseffect/me1-sw2/out/shader-package-corrected/requests
+bash out/wt-job-memory/scripts/produce_switch_shader_package.sh \
+  /mnt/v/masseffect/me1-sw2/out/shader-package-corrected/requests \
+  /tmp/me1-hos-build/src/hosrun \
+  /mnt/v/masseffect/me1-sw2/out/pipeline-cache-check/native-package
 ```
 
-Usa el archivo `.a` reproducible del mismo worktree, no una biblioteca del checkout ra?z.
-El hosrun local necesita la adaptaci?n de arranque libounce ya acreditada en
-`out/movie-arch-compare/RESULT.txt`. Comprueba deserializaci?n, consultas y reserializaci?n
-id?ntica byte a byte, sin Vulkan ni compilaci?n de shaders. Esto acredita la lectura cruzada
-del corpus usado, no su ejecuci?n gr?fica en consola.
+Requiere el hosrun local adaptado al arranque libounce, acreditado previamente en
+`out/movie-arch-compare/RESULT.txt`. El script compila con el SDK Switch, enlaza el archivo
+reproducible del worktree y ejecuta el productor con hosrun. El resultado es
+`sdmc/shaders-switch.me1spk` en el directorio de salida; `sdmc/producer.txt` separa las
+compilaciones de generacion y la carga/verificacion sin traduccion. Un fallo retira la
+salida parcial. Las lecturas registradas bastaron para las 112 variantes actuales; los
+tours nuevos deben ampliar la evidencia desde sus capturas.
 
-Switch busca autom?ticamente `sdmc:/me1/shaders.me1spk`; si no existe conserva la ruta de
-traducci?n habitual. El modo estricto se activa con `ME1_SHADER_NO_COMPILE=1` antes de lanzar
-jobs. La transferencia del NRO/paquete y la validaci?n real en consola siguen pendientes.
+En consola el runtime busca `sdmc:/me1/shaders.me1spk`. Para validar cero traducciones,
+crear `sdmc:/me1/shaders.strict`: una variante ausente falla explicitamente y conserva
+el ultimo frame presentado. Sin modo estricto se permite traducir una variante ausente.
+Un archivo corrupto o un destino/contrato incompatible siempre falla explicitamente.
+No se ha hecho FTP; la entrega combinada requiere revision previa.
 
-## Contrato y l?mites
-
-`ME1SPK01`, seguido de 64 caracteres SHA-256 est?ndar del payload. Enteros del contenedor
-son u32 little endian. Payload: longitud y texto del contrato, n?mero de entradas; por
-entrada, longitud y clave textual, longitud y blob. La clave contiene hardware stage,
-software stage, direcci?n guest, SHA-256 del GCN, SHA-256 del runtime y del perfil.
-La direcci?n se conserva de forma conservadora por fetch y referencias relativas al PC.
-Para cada clave pueden existir varias especializaciones; se eligen exclusivamente mediante
-`gcn_shader_is_compatible` con recursos y user_data actuales.
-
-Formato del blob 11, sufijo de contrato f4. CMake y Makefile usan el mismo generador de
-identidad por contenido, incluyendo fuentes, cabeceras, dependencias y shim de Switch.
-Los POD y secuencias incorporan guardas de tama?o; los bitsets se codifican por palabras
-u64 expl?citas para evitar el almacenamiento diferente de MSVC y libstdc++.
-El resto de POD mantiene su ABI nativa: el corpus x86-64 Windows ? AArch64 libounce se
-valida expl?citamente y no se promete portabilidad a otras ABI o a etapas no cubiertas.
-El perfil/runtime de la clave proceden de estructuras p?blicas inicializadas a cero.
-
-L?mites de lectura: 128 MiB de archivo, 4096 entradas, claves/contrato de 4096 bytes,
-16 MiB por blob y 1 MiB de GCN por identidad. El serializador limita el flatbuf a
-1.048.576 dwords antes de reservarlo. Se verifica integridad antes de deserializar.
-La escritura usa temporal y reemplazo. Los paquetes se conservan en `out/`, fuera de Git.
-La cach? de pipelines Vulkan y los tours de juego quedan en seguimiento independiente F2.2.
-
-## Resultado local 22-nov, c?digo 04aa239
-
-112 variantes (39 VS, 59 PS, 14 CS), 111 claves: existe una clave con dos
-especializaciones reales. Paquete 1.841.994 bytes, SHA-256
-`d216e9f49534fdb45dcec7d241decd15c21259bb0593521f25414428e09f5226`.
-Los 16 jobs conservan sus hashes desde el paquete con `compiles=0 hits=112 misses=0`.
-Los 26 targets de 1686/2268 coinciden con las referencias anteriores. Los 112 blobs
-pasan el roundtrip AArch64 y todos los controles negativos pasan. Logs locales en
-`out/shader-package-check`. La ejecuci?n gr?fica en consola est? pendiente.
-
-
-### Controles a?adidos tras E2
+## Controles internos y memoria
 
 ```powershell
-python out/wt-job-memory/scripts/test_shader_blob_limits.py --package out/shader-package-corrected/corpus.me1spk --replay out/shader-package-corrected/me1_replay.exe --out out/shader-package-corrected/limits
+python out/wt-job-memory/scripts/test_shader_blob_limits.py --package out/pipeline-cache-check/corpus-pc-v2.me1spk --replay out/pipeline-cache-check/me1_replay_candidate.exe --out out/pipeline-cache-check/limits-v2
 python out/wt-job-memory/scripts/test_gcn_build_id.py
 ```
 
-`--probe-prefix` en el banco `validate_shader_package.py` exporta registros y lecturas
-usadas por clave/compatibilidad/recursos/flatbuf. El cuarto argumento del banco hosrun
-selecciona el directorio de esas solicitudes. El banco ejecuta `ShaderPackage::resolve`
-y compara claves, variante, recursos y flatbuf, adem?s del roundtrip.
-Actualmente detecta el rechazo por runtime nativo de `request-14` en AArch64; no se da por
-pasada la carga cruzada. `ME1_TEST_COMPUTE_MUTATION=1` y
-`ME1_TEST_COMPUTE_MUTATION_ONLY=1` ejecutan el control de V# inline con clave compute
-intacta en `--job-seq` y paran antes de crear el contexto Vulkan.
-El paquete usado en ese control necesita una salida `ME1_SHADER_EXPORT` distinta para
-conservar la variante mutada como artefacto local. La fase estricta exige cero traducciones;
-solo despu?s se habilita una traducci?n de control para probar reemplazo y restauraci?n.
+Pasan los 23 contadores internos manipulados con digest exterior recalculado. El control
+compute muta un V# inline con la misma clave y comprueba rechazo sin traducir, nueva variante
+y restauracion de residencia; en ese control user_data cambia. El caso indirecto con
+user_data intacto sigue en seguimiento R8. Al salir, DIAG OFF conserva en RAM y vuelca
+`LIFT_PERF SHADER_PACKAGE`: compiles, hits, misses, entries, strict y target.
