@@ -609,16 +609,29 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         struct Dump { uint32_t id; VkBufferResource buf; VkImage rgba; VkDeviceMemory mem; };
         std::vector<Dump> dumps;
         const bool can_blit = true;
-        // Presented target: the colour target whose base is the flip buffer (VideoOut), else the last one written.
+        // Presented target: the colour target whose base is the flip buffer (VideoOut). When the flip buffer is known
+        // but no pass of this job rendered into it, nothing valid exists to show: present clean black (an arbitrary
+        // target, e.g. a single-channel R8 one, shows up as red noise). Without a known flip buffer (PC CLI) the last
+        // written target with at least RGB channels is used.
         int present_id = -1;
         {
             uint32_t best_last = 0;
             for (const RtEntry& e : registry.entries()) {
                 if (e.kind != 0 || !images[e.id].written) continue;
-                if (present_base && e.base == present_base) { present_id = static_cast<int>(e.id); break; }
+                if (present_base) {
+                    if (e.base == present_base) { present_id = static_cast<int>(e.id); break; }
+                    continue;
+                }
+                const bool rgb = e.data_format != 2 && e.data_format != 3 && e.data_format != 1 && e.data_format != 4 && e.data_format != 5;
+                if (!rgb) continue;
                 if (present_id < 0 || e.last_draw >= best_last) { best_last = e.last_draw; present_id = static_cast<int>(e.id); }
             }
         }
+        // Display size: a 1920x1088 render target (8-row aligned) is shown as 1920x1080, not squeezed into it.
+        const auto display_size = [](uint32_t w, uint32_t h, uint32_t* ow, uint32_t* oh) {
+            *ow = w > 1920 && w - 1920 < 16 ? 1920 : w;
+            *oh = h > 1080 && h - 1080 < 16 ? 1080 : h;
+        };
 #if defined(__SWITCH__)
         constexpr bool dump_all = false;   // 8 MB RGBA copy + host buffer per target would exhaust the 64 MiB arena
 #else
@@ -691,6 +704,15 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             vkUnmapMemory(device, dmp.buf.memory);
             std::cout << "CHAIN_RT " << registry.describe(dmp.id) << " nonzero_px=" << nonzero << "\n";
             if (e.last_draw >= last_draw_best) { last_draw_best = e.last_draw; hash = sha256_hex(ppm); best_dump = &dmp; }
+            if (!dump_prefix.empty() && static_cast<int>(dmp.id) == present_id) {
+                uint32_t pw = 0, ph = 0;
+                display_size(im.width, im.height, &pw, &ph);
+                std::string pp = "P6\n" + std::to_string(pw) + " " + std::to_string(ph) + "\n255\n";
+                const size_t hdr = ppm.find("255\n") + 4;
+                for (uint32_t y = 0; y < ph; ++y) pp.append(ppm, hdr + static_cast<size_t>(y) * im.width * 3, static_cast<size_t>(pw) * 3);
+                std::ofstream po(out_path(dump_prefix + "presented.ppm"), std::ios::binary);
+                po.write(pp.data(), static_cast<std::streamsize>(pp.size()));
+            }
             if (!dump_prefix.empty()) {
                 std::ostringstream name;
                 name << dump_prefix << "rt" << dmp.id << "_" << std::hex << e.base << ".ppm";
@@ -700,15 +722,62 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         }
 #if defined(__SWITCH__)
         // Present the flip buffer's target straight from the chain image (TRANSFER_SRC after the submit above).
-        if (stats.drawn == 0 || present_id < 0) throw std::runtime_error("render chain drew nothing");
-        {
+        if (stats.drawn == 0) throw std::runtime_error("render chain drew nothing");
+        if (present_id >= 0) {
             const ChainImage& bi = images[present_id];
-            std::cout << "CHAIN_PRESENT " << registry.describe(present_id) << " flip_base=0x" << std::hex << present_base << std::dec << "\n";
-            switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, bi.image, bi.width, bi.height);
+            uint32_t pw = 0, ph = 0;
+            display_size(bi.width, bi.height, &pw, &ph);
+            std::cout << "CHAIN_PRESENT " << registry.describe(present_id) << " flip_base=0x" << std::hex << present_base << std::dec
+                      << " shown=" << pw << "x" << ph << "\n";
+            switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, bi.image, pw, ph);
             hash = "presented";
+        } else {
+            // No pass rendered into the flip buffer: show clean black instead of an unrelated target.
+            std::cout << "CHAIN_PRESENT none (flip_base=0x" << std::hex << present_base << std::dec << " not rendered by this job): black\n";
+            VkImageCreateInfo bi{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
+            bi.imageType = VK_IMAGE_TYPE_2D; bi.format = VK_FORMAT_R8G8B8A8_UNORM; bi.extent = {1920, 1080, 1};
+            bi.mipLevels = 1; bi.arrayLayers = 1; bi.samples = VK_SAMPLE_COUNT_1_BIT; bi.tiling = VK_IMAGE_TILING_OPTIMAL;
+            bi.usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
+            VkImage black = VK_NULL_HANDLE; VkDeviceMemory black_mem = VK_NULL_HANDLE;
+            vk_check(vkCreateImage(device, &bi, nullptr, &black), "vkCreateImage(black)");
+            VkMemoryRequirements breq{};
+            vkGetImageMemoryRequirements(device, black, &breq);
+            VkMemoryAllocateInfo balloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
+            balloc.allocationSize = breq.size;
+            balloc.memoryTypeIndex = find_memory_type(physical, breq.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
+            vk_check(vkAllocateMemory(device, &balloc, nullptr, &black_mem), "vkAllocateMemory(black)");
+            vk_check(vkBindImageMemory(device, black, black_mem, 0), "vkBindImageMemory(black)");
+            VkCommandBufferAllocateInfo bca{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+            bca.commandPool = ctx.command_pool; bca.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY; bca.commandBufferCount = 1;
+            VkCommandBuffer bcmd = VK_NULL_HANDLE;
+            vk_check(vkAllocateCommandBuffers(device, &bca, &bcmd), "vkAllocateCommandBuffers(black)");
+            VkCommandBufferBeginInfo bbegin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+            vk_check(vkBeginCommandBuffer(bcmd, &bbegin), "vkBeginCommandBuffer(black)");
+            transition(bcmd, black, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
+            const VkClearColorValue zero{};
+            const VkImageSubresourceRange range{VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+            vkCmdClearColorImage(bcmd, black, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &zero, 1, &range);
+            transition(bcmd, black, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
+            vk_check(vkEndCommandBuffer(bcmd), "vkEndCommandBuffer(black)");
+            VkSubmitInfo bsub{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+            bsub.commandBufferCount = 1; bsub.pCommandBuffers = &bcmd;
+            vk_check(vkQueueSubmit(ctx.queue, 1, &bsub, VK_NULL_HANDLE), "vkQueueSubmit(black)");
+            vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(black)");
+            switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, black, 1920, 1080);
+            vkFreeCommandBuffers(device, ctx.command_pool, 1, &bcmd);
+            vkDestroyImage(device, black, nullptr);
+            vkFreeMemory(device, black_mem, nullptr);
+            hash = "black";
         }
 #else
         (void)best_dump;
+        if (!dump_prefix.empty() && present_id < 0) {
+            // Same rule as the console: nothing rendered into the flip buffer -> clean black 1920x1080.
+            std::string pp = "P6\n1920 1080\n255\n";
+            pp.append(static_cast<size_t>(1920) * 1080 * 3, '\0');
+            std::ofstream po(out_path(dump_prefix + "presented.ppm"), std::ios::binary);
+            po.write(pp.data(), static_cast<std::streamsize>(pp.size()));
+        }
 #endif
         std::cout << "CHAIN_SUMMARY draws=" << stats.draws << " drawn=" << stats.drawn << " skipped=" << stats.skipped
                   << " tex_from_rt=" << stats.rt_sampled << " tex_from_guest=" << stats.guest_sampled

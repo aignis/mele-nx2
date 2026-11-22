@@ -4890,6 +4890,7 @@ int main(int argc, char** argv) {
     bool inventory_images = false;
     bool rt_chain = false;
     std::string rt_dump_prefix;
+    uint64_t present_base_arg = 0;   // --present-base: guest address of the flip buffer (selects the presented target)
     std::string expect_hash;
     size_t max_dispatches = std::numeric_limits<size_t>::max();
     size_t max_draws = 2;
@@ -5021,6 +5022,8 @@ int main(int argc, char** argv) {
             rt_chain = true;
         } else if (arg == "--rt-dump" && i + 1 < argc) {
             rt_dump_prefix = argv[++i];
+        } else if (arg == "--present-base" && i + 1 < argc) {
+            present_base_arg = std::stoull(argv[++i], nullptr, 0);
         } else if (arg == "--test-geometry-bindings") {
             const std::map<uint32_t, VkDescriptorType> vs{{0, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER},
                                                            {1, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER}};
@@ -5125,6 +5128,7 @@ int main(int argc, char** argv) {
         opt.inventory_images = inventory_images;
         opt.rt_chain = rt_chain;
         opt.rt_dump_prefix = rt_dump_prefix;
+        opt.present_base = present_base_arg;
         opt.max_dispatches = max_dispatches;
         opt.max_draws = max_draws;
         opt.show_window = !headless;
