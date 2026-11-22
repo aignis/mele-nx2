@@ -166,11 +166,24 @@ static uint64_t g_worker_marks_written, g_pm4_reservations_written;
 typedef struct { uint64_t flip; int gpu; } MovieRoute;
 static MovieRoute g_movie_routes[PERF_MOVIE_RECORDS];
 static uint64_t g_movie_routes_written, g_movie_gpu;
+static uint64_t g_movie_reasons[LIFT_MOVIE_REASON_COUNT];
+static uint64_t g_movie_first_flip, g_movie_first_detail;
+static int32_t g_movie_first_result;
+static int g_movie_first_seen;
+static enum LiftMovieReason g_movie_first_reason;
 
 void lift_perf_movie_route(uint64_t flip, int gpu) {
     ring_lock();
     g_movie_routes[g_movie_routes_written++ % PERF_MOVIE_RECORDS] = (MovieRoute){flip, gpu};
     g_movie_gpu += gpu != 0;
+    ring_unlock();
+}
+
+void lift_perf_movie_reason(uint64_t flip, enum LiftMovieReason reason, uint64_t detail, int32_t result) {
+    ring_lock();
+    if (reason < 0 || reason >= LIFT_MOVIE_REASON_COUNT) reason = LIFT_MOVIE_INIT;
+    ++g_movie_reasons[reason];
+    if (reason != LIFT_MOVIE_GPU && !g_movie_first_seen) { g_movie_first_seen=1; g_movie_first_flip=flip; g_movie_first_reason=reason; g_movie_first_detail=detail; g_movie_first_result=result; }
     ring_unlock();
 }
 
@@ -383,9 +396,13 @@ void lift_perf_dump(void) {
     WorkerMark worker[PERF_WORKER_RECORDS];
     LiftPm4Fault allocations[PERF_PM4_RECORDS];
     MovieRoute movie[PERF_MOVIE_RECORDS];
+    uint64_t movie_reasons[LIFT_MOVIE_REASON_COUNT], first_flip, first_detail;
+    int32_t first_result; int first_seen; enum LiftMovieReason first_reason;
     ring_lock();
     uint64_t worker_end = g_worker_marks_written, pm4_end = g_pm4_reservations_written;
     uint64_t movie_end = g_movie_routes_written, movie_gpu = g_movie_gpu;
+    memcpy(movie_reasons, g_movie_reasons, sizeof movie_reasons);
+    first_seen=g_movie_first_seen; first_flip=g_movie_first_flip; first_detail=g_movie_first_detail; first_result=g_movie_first_result; first_reason=g_movie_first_reason;
     unsigned worker_count = worker_end < PERF_WORKER_RECORDS ? (unsigned)worker_end : PERF_WORKER_RECORDS;
     unsigned pm4_count = pm4_end < PERF_PM4_RECORDS ? (unsigned)pm4_end : PERF_PM4_RECORDS;
     unsigned movie_count = movie_end < PERF_MOVIE_RECORDS ? (unsigned)movie_end : PERF_MOVIE_RECORDS;
@@ -396,7 +413,7 @@ void lift_perf_dump(void) {
     for (unsigned i = 0; i < movie_count; ++i)
         movie[i] = g_movie_routes[(movie_end - movie_count + i) % PERF_MOVIE_RECORDS];
     ring_unlock();
-    static char snapshot[128 + PERF_MOVIE_RECORDS * 96 + PERF_WORKER_RECORDS * 180 + PERF_PM4_RECORDS * PM4_LINE_SIZE + 1];
+    static char snapshot[2048 + PERF_MOVIE_RECORDS * 96 + PERF_WORKER_RECORDS * 180 + PERF_PM4_RECORDS * PM4_LINE_SIZE + 1];
     char *out = snapshot;
     if (movie_count) {
         out = pm4_text(out, "LIFT_PERF MOVIE_ROUTE_SUMMARY");
@@ -404,6 +421,20 @@ void lift_perf_dump(void) {
         out = pm4_number(out, " fallback=", movie_end - movie_gpu, 10);
         out = pm4_number(out, " last_flip=", movie[movie_count - 1].flip, 10);
         *out++ = '\n';
+    }
+    static const char *const movie_names[LIFT_MOVIE_REASON_COUNT] = {
+        "gpu", "no_compute", "capability", "disabled", "draw", "ps_hash", "ps_resources", "bindings",
+        "image", "cs_missing", "flatbuf", "sharp", "output", "init"
+    };
+    if (first_seen) {
+        out = pm4_text(out, "LIFT_PERF MOVIE_FIRST reason="); out = pm4_text(out, movie_names[first_reason]);
+        out = pm4_number(out, " flip=", first_flip, 10);
+        out = pm4_number(out, " detail=0x", first_detail, 16);
+        out = pm4_number(out, " result=0x", (uint32_t)first_result, 16); *out++='\n';
+    }
+    for (unsigned i=0; i<LIFT_MOVIE_REASON_COUNT; ++i) if (movie_reasons[i]) {
+        out = pm4_text(out, "LIFT_PERF MOVIE_REASON name="); out = pm4_text(out, movie_names[i]);
+        out = pm4_number(out, " count=", movie_reasons[i], 10); *out++='\n';
     }
     for (unsigned i = 0; i < movie_count; ++i) {
         out = pm4_text(out, "LIFT_PERF MOVIE_ROUTE");
