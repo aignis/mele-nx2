@@ -1035,7 +1035,7 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
                       << " tile=" << static_cast<unsigned>(decoded.tiling_index)
                       << " num_format=" << static_cast<unsigned>(decoded.num_format)
                       << " format=" << static_cast<unsigned>(decoded.data_format)
-                      << " type=" << decoded.type << " valid=" << decoded.valid
+                      << " type=" << decoded.type << " lv=" << decoded.base_level << "-" << decoded.last_level << " arr=" << decoded.base_array << "-" << decoded.last_array << " valid=" << decoded.valid
                       << " binding=" << result.image_bindings[i].spirv_binding
                       << " integer=" << result.image_bindings[i].is_integer << "\n";
             if (emit_files && fetched && label == "PS[1]" && i == 0 && decoded.base_address == 0xb520000) {

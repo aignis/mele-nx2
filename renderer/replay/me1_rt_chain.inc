@@ -63,7 +63,7 @@ struct DispatchImageInfo {
 };
 
 struct ChainStats {
-    uint32_t draws = 0, drawn = 0, skipped = 0, rt_sampled = 0, guest_sampled = 0, dummy_sampled = 0, tex_reused = 0;
+    uint32_t draws = 0, drawn = 0, skipped = 0, rt_sampled = 0, guest_sampled = 0, dummy_sampled = 0, tex_reused = 0, cube_sampled = 0, cube_failed = 0;
     uint32_t dispatches_seen = 0;
     std::vector<std::string> failures;
 };
@@ -243,13 +243,13 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         vk_check(vkBeginCommandBuffer(cmd, &begin), "vkBeginCommandBuffer(chain)");
 
         const auto transition = [&](VkCommandBuffer c, VkImage img, VkImageAspectFlags aspect, VkImageLayout from,
-                                    VkImageLayout to) {
+                                    VkImageLayout to, uint32_t layer_count = 1) {
             VkImageMemoryBarrier b{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
             b.srcAccessMask = VK_ACCESS_MEMORY_WRITE_BIT;
             b.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT;
             b.oldLayout = from; b.newLayout = to;
             b.srcQueueFamilyIndex = b.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
-            b.image = img; b.subresourceRange = {aspect, 0, 1, 0, 1};
+            b.image = img; b.subresourceRange = {aspect, 0, 1, 0, layer_count};
             vkCmdPipelineBarrier(c, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, 0, 0, nullptr,
                                  0, nullptr, 1, &b);
         };
@@ -274,11 +274,11 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         // Guest textures already uploaded in this job (a texture is usually sampled by many draws).
         std::map<std::tuple<uint64_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t>, SampledTex> tex_cache;
         const auto upload_texture = [&](uint32_t w, uint32_t h, uint32_t row_len, VkFormat format, VkComponentMapping comps,
-                                        const std::vector<uint8_t>& bytes) {
+                                        const std::vector<uint8_t>& bytes, uint32_t layers = 1, bool cube = false) {
             SampledTex t;
             VkImageCreateInfo info{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
             info.imageType = VK_IMAGE_TYPE_2D; info.format = format; info.extent = {w, h, 1};
-            info.mipLevels = 1; info.arrayLayers = 1; info.samples = VK_SAMPLE_COUNT_1_BIT;
+            info.mipLevels = 1; info.arrayLayers = layers; if (cube) info.flags = VK_IMAGE_CREATE_CUBE_COMPATIBLE_BIT; info.samples = VK_SAMPLE_COUNT_1_BIT;
             info.tiling = VK_IMAGE_TILING_OPTIMAL;
             info.usage = VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
             info.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
@@ -291,8 +291,8 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             vk_check(vkAllocateMemory(device, &alloc, nullptr, &t.memory), "vkAllocateMemory(tex)");
             vk_check(vkBindImageMemory(device, t.image, t.memory, 0), "vkBindImageMemory(tex)");
             VkImageViewCreateInfo vi{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
-            vi.image = t.image; vi.viewType = VK_IMAGE_VIEW_TYPE_2D; vi.format = format; vi.components = comps;
-            vi.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+            vi.image = t.image; vi.viewType = cube ? VK_IMAGE_VIEW_TYPE_CUBE : VK_IMAGE_VIEW_TYPE_2D; vi.format = format; vi.components = comps;
+            vi.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, layers};
             vk_check(vkCreateImageView(device, &vi, nullptr, &t.view), "vkCreateImageView(tex)");
             cleanup.push_back([&, t] {
                 vkDestroyImageView(device, t.view, nullptr);
@@ -318,14 +318,18 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             ubegin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
             vk_check(vkBeginCommandBuffer(ucmd, &ubegin), "vkBeginCommandBuffer(tex)");
             transition(ucmd, t.image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED,
-                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
-            VkBufferImageCopy copy{};
-            copy.bufferRowLength = row_len == w ? 0 : row_len;
-            copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
-            copy.imageExtent = {w, h, 1};
-            vkCmdCopyBufferToImage(ucmd, staging.buffer, t.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
+                       VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, layers);
+            std::vector<VkBufferImageCopy> copies(layers);
+            for (uint32_t f = 0; f < layers; ++f) {
+                VkBufferImageCopy& copy = copies[f];
+                copy.bufferOffset = static_cast<VkDeviceSize>(bytes.size() / layers) * f;
+                copy.bufferRowLength = row_len == w ? 0 : row_len;
+                copy.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, f, 1};
+                copy.imageExtent = {w, h, 1};
+            }
+            vkCmdCopyBufferToImage(ucmd, staging.buffer, t.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, layers, copies.data());
             transition(ucmd, t.image, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
-                       VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
+                       VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, layers);
             vk_check(vkEndCommandBuffer(ucmd), "vkEndCommandBuffer(tex)");
             VkSubmitInfo usub{VK_STRUCTURE_TYPE_SUBMIT_INFO};
             usub.commandBufferCount = 1; usub.pCommandBuffers = &ucmd;
@@ -511,6 +515,55 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                             ++stats.dummy_sampled;   // feedback loop: the pass samples one of its own targets
                             stats.failures.push_back("draw " + std::to_string(i) + ": texture is its own render target (feedback), dummy bound");
                         }
+                    } else if (im.valid && im.base_address && k < ps.image_fetched.size() && ps.image_fetched[k] &&
+                               im.width && im.height && im.type == 11 && im.width == im.height) {
+                        // Cubemap: 6 consecutive slices, each holding the whole mip chain; only level 0 is uploaded.
+                        const VkFormat fmt = gcn_image_vk_format(im);
+                        VkComponentMapping tex_comps{};
+                        try { tex_comps = gcn_component_mapping(im); } catch (...) {}
+                        const auto tex_key = std::make_tuple(im.base_address, im.width, im.height, static_cast<uint32_t>(fmt), im.pitch,
+                                                             static_cast<uint32_t>(im.tiling_index),
+                                                             static_cast<uint32_t>(tex_comps.r) | (static_cast<uint32_t>(tex_comps.g) << 4),
+                                                             static_cast<uint32_t>(tex_comps.b) | (static_cast<uint32_t>(tex_comps.a) << 4), 11u);
+                        const auto cached_tex = tex_cache.find(tex_key);
+                        const char* cube_why = nullptr;
+                        if (cached_tex != tex_cache.end()) {
+                            ii.imageView = cached_tex->second.view;
+                            ++stats.guest_sampled; ++stats.tex_reused;
+                        } else {
+                            try {
+                                if (fmt == VK_FORMAT_UNDEFINED) throw std::runtime_error("format unsupported");
+                                const uint64_t face0 = gcn_linear_image_size(im);
+                                // slice stride = sum of the level sizes (each level re-padded), aligned to 256 bytes
+                                uint64_t stride = 0;
+                                for (uint32_t lv = 0; lv <= im.last_level && lv < 16; ++lv) {
+                                    gcn_image_desc m = im;
+                                    m.width = std::max(1u, im.width >> lv); m.height = std::max(1u, im.height >> lv);
+                                    const uint32_t pad = gcn_is_bc(im.data_format) ? 32u : 8u;
+                                    m.pitch = (m.width + pad - 1) / pad * pad;
+                                    stride += gcn_linear_image_size(m);
+                                }
+                                stride = (stride + 255) & ~255ull;
+                                if (!face0 || stride * 6 > 256ull * 1024 * 1024) throw std::runtime_error("cube size");
+                                std::vector<uint8_t> all, face;
+                                for (uint32_t f = 0; f < 6; ++f) {
+                                    if (!try_read_guest(*d.capture, im.base_address + stride * f, face0, face))
+                                        throw std::runtime_error("unreadable face " + std::to_string(f) + " stride " + std::to_string(stride) + " bytes " + std::to_string(face0));
+                                    detile_image(&ctx, im, face);
+                                    if (f && face.size() * f != all.size()) throw std::runtime_error("face size mismatch");
+                                    all.insert(all.end(), face.begin(), face.end());
+                                }
+                                const SampledTex tex = upload_texture(im.width, im.height, im.pitch, fmt, tex_comps, all, 6, true);
+                                tex_cache[tex_key] = tex;
+                                ii.imageView = tex.view;
+                                ++stats.guest_sampled; ++stats.cube_sampled;
+                            } catch (const std::exception& e) {
+                                ++stats.dummy_sampled;
+                                stats.failures.push_back("draw " + std::to_string(i) + ": cubemap unusable (" + e.what() + ")");
+                                cube_why = "x";
+                            }
+                        }
+                        if (cube_why) ++stats.cube_failed;
                     } else {
                         ++stats.dummy_sampled;
                         std::ostringstream why;
@@ -969,7 +1022,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
 #endif
         std::cout << "CHAIN_SUMMARY draws=" << stats.draws << " drawn=" << stats.drawn << " skipped=" << stats.skipped
                   << " tex_from_rt=" << stats.rt_sampled << " tex_from_guest=" << stats.guest_sampled
-                  << " tex_dummy=" << stats.dummy_sampled << " dispatches_not_executed=" << stats.dispatches_seen << "\n";
+                  << " tex_dummy=" << stats.dummy_sampled << " cube_ok=" << stats.cube_sampled << " cube_fail=" << stats.cube_failed << " dispatches_not_executed=" << stats.dispatches_seen << "\n";
         if (cache) {
             for (const RtEntry& e : registry.entries()) {
                 if (!persisted.count(e.id) || e.kind != 0) continue;
