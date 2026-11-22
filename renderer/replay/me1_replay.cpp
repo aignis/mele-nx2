@@ -37,6 +37,23 @@
 #include <windows.h>
 #endif
 
+#include "../../runtime/switch/source/lift_diag.h"
+
+static bool replay_diagnostics() {
+#if defined(__SWITCH__)
+    return lift_diag_enabled();
+#else
+    static const char* setting = std::getenv("ME1_REPLAY_DIAG");
+    return !setting || setting[0] != '0';
+#endif
+}
+
+#define REPLAY_LOG for (bool log_once = replay_diagnostics(); log_once; log_once = false) std::cout
+#if defined(__SWITCH__)
+#define REPLAY_SUMMARY REPLAY_LOG
+#else
+#define REPLAY_SUMMARY std::cout
+#endif
 #if defined(__SWITCH__)
 // Switch 2 (libounce/OunceVK) build: see runtime/switch/Makefile.replay and PROGRESS.md.
 #include <switch.h>
@@ -535,7 +552,7 @@ void show_frame_window(const uint8_t* rgba, uint32_t width, uint32_t height) {
     std::vector<uint8_t> bgra(static_cast<size_t>(width) * height * 4);
     rgba_to_bgra(rgba, bgra);
 
-    std::cout << "  Win32 framebuffer window open (ESC or close to exit)\n";
+    REPLAY_LOG << "  Win32 framebuffer window open (ESC or close to exit)\n";
     bool running = true;
     while (running) {
         running = pump_replay_window(frame_window.hwnd);
@@ -552,7 +569,7 @@ void show_live_window_old(const char* path, uint32_t width, uint32_t height) {
     std::vector<uint8_t> rgba(frame_bytes, 0);
     std::vector<uint8_t> bgra(frame_bytes, 0);
     uint8_t sequence = 0xff;
-    std::cout << "  Win32 live framebuffer window open (ESC or close to exit)\n";
+    REPLAY_LOG << "  Win32 live framebuffer window open (ESC or close to exit)\n";
     bool running = true;
     while (running) {
         running = pump_replay_window(frame_window.hwnd);
@@ -801,44 +818,44 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
 }
 
 void print_set(const char* label, const std::set<uint64_t>& values) {
-    std::cout << label << "=" << values.size();
-    for (uint64_t value : values) std::cout << " 0x" << std::hex << value;
-    std::cout << std::dec << "\n";
+    REPLAY_LOG << label << "=" << values.size();
+    for (uint64_t value : values) REPLAY_LOG << " 0x" << std::hex << value;
+    REPLAY_LOG << std::dec << "\n";
 }
 
 void print_summary(const Capture& cap, const Stats& s) {
-    std::cout << "me1_replay: ME1FRAME v" << cap.version
+    REPLAY_LOG << "me1_replay: ME1FRAME v" << cap.version
               << " submits=" << cap.submits.size()
               << " ranges=" << cap.ranges.size() << "\n";
     for (const Range& r : cap.ranges)
-        std::cout << "  range guest=0x" << std::hex << r.guest
+        REPLAY_LOG << "  range guest=0x" << std::hex << r.guest
                   << " size=0x" << r.size << std::dec << "\n";
-    std::cout << "  packets=" << s.packets << " type3=" << s.type3
+    REPLAY_LOG << "  packets=" << s.packets << " type3=" << s.type3
               << " type2=" << s.type2 << " unknown=" << s.unknown << "\n";
-    std::cout << "  registers: packets=" << s.register_packets
+    REPLAY_LOG << "  registers: packets=" << s.register_packets
               << " config=" << s.config_registers
               << " context=" << s.context_registers
               << " shader=" << s.shader_registers
               << " uconfig=" << s.uconfig_registers << "\n";
-    std::cout << "  draws: DRAW_INDEX_AUTO=" << s.draw_index_auto
+    REPLAY_LOG << "  draws: DRAW_INDEX_AUTO=" << s.draw_index_auto
               << " DRAW_INDEX_2=" << s.draw_index_2
               << " INDEX_TYPE=" << s.index_type
               << " NUM_INSTANCES=" << s.num_instances << "\n";
-    std::cout << "  dispatch: DIRECT=" << s.dispatch_direct
+    REPLAY_LOG << "  dispatch: DIRECT=" << s.dispatch_direct
               << " INDIRECT=" << s.dispatch_indirect << "\n";
-    std::cout << "  memory: DMA=" << s.dma << " events=" << s.events
+    REPLAY_LOG << "  memory: DMA=" << s.dma << " events=" << s.events
               << " waits=" << s.waits << " acquire=" << s.acquire
               << " indirect_buffers=" << s.indirect << "\n";
     print_set("  shaders.vs", s.vs_shaders);
     print_set("  shaders.ps", s.ps_shaders);
     print_set("  shaders.cs", s.cs_shaders);
     print_set("  color_targets", s.color_targets);
-    std::cout << "  opcodes:";
+    REPLAY_LOG << "  opcodes:";
     for (const auto& [op, count] : s.opcodes) {
         const char* name = opcode_name(op);
-        std::cout << " " << (name ? name : "OP_" + std::to_string(op)) << "=" << count;
+        REPLAY_LOG << " " << (name ? name : "OP_" + std::to_string(op)) << "=" << count;
     }
-    std::cout << "\n";
+    REPLAY_LOG << "\n";
 }
 
 struct TranslatedShader {
@@ -991,7 +1008,7 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
         input.fetched = gcn_shader_fetch_vertex_attrib_sharp(shader, i, result.user_data,
                         capture_read_guest, const_cast<Capture*>(&cap), sharp);
         if (input.fetched) gcn_decode_buffer(sharp, &input.buffer);
-        std::cout << "  fetch location=" << input.attribute.location
+        REPLAY_LOG << "  fetch location=" << input.attribute.location
                   << " addr=0x" << std::hex << input.buffer.base_address << std::dec
                   << " bytes=" << input.buffer.size_bytes << " stride=" << input.buffer.stride
                   << " dfmt=" << unsigned(input.buffer.data_format)
@@ -1014,7 +1031,7 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
             result.flatbuf.data(), result.flatbuf.size());
         result.flatbuf_built = true;
         result.flatbuf_ok = flatbuf_ok;
-        std::cout << "  " << label << ": resources buffers=" << shader_info.num_buffers
+        REPLAY_LOG << "  " << label << ": resources buffers=" << shader_info.num_buffers
                   << " images=" << shader_info.num_images
                   << " samplers=" << shader_info.num_samplers
                   << " flatbuf_dw=" << shader_info.flatbuf_size_dw
@@ -1029,7 +1046,7 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
             result.image_fetched[i] = fetched ? 1 : 0;
             if (fetched) gcn_decode_image(sharp, &decoded);
             result.images[i] = decoded;
-            std::cout << "    image[" << i << "]: fetched=" << (fetched ? "yes" : "no")
+            REPLAY_LOG << "    image[" << i << "]: fetched=" << (fetched ? "yes" : "no")
                       << " base=0x" << std::hex << decoded.base_address << std::dec
                       << " " << decoded.width << "x" << decoded.height
                       << " pitch=" << decoded.pitch
@@ -1044,14 +1061,14 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
                 std::ifstream exists(dump, std::ios::binary);
                 if (exists) {
                     const auto vram = load_vram_region(dump, decoded.base_address, 0x7ef000);
-                    std::cout << "    T# base=0x" << std::hex << decoded.base_address << std::dec
+                    REPLAY_LOG << "    T# base=0x" << std::hex << decoded.base_address << std::dec
                               << " tile=" << static_cast<unsigned>(decoded.tiling_index)
                               << " pitch=" << decoded.pitch << "\n";
                     try {
                     for (uint32_t x = 0; x < 16; ++x) {
                         uint32_t packed = 0;
                         std::memcpy(&packed, decode_gcn_image(sharp, vram, x, 0), sizeof(packed));
-                        std::cout << "decoded px[" << x << "] = ("
+                        REPLAY_LOG << "decoded px[" << x << "] = ("
                                   << decode_ufloat(packed & 0x7ff, 6) << ", "
                                   << decode_ufloat((packed >> 11) & 0x7ff, 6) << ", "
                                   << decode_ufloat((packed >> 22) & 0x3ff, 5) << ")\n";
@@ -1070,7 +1087,7 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
                 shader, i, result.flatbuf.data(), result.code_addr, sharp);
             if (fetched) gcn_decode_buffer(sharp, &decoded);
             result.buffers[i] = decoded;
-            std::cout << "    buffer[" << i << "]: fetched=" << (fetched ? "yes" : "no")
+            REPLAY_LOG << "    buffer[" << i << "]: fetched=" << (fetched ? "yes" : "no")
                       << " base=0x" << std::hex << decoded.base_address << std::dec
                       << " bytes=" << decoded.size_bytes << " stride=" << decoded.stride
                       << " format=" << static_cast<unsigned>(decoded.data_format)
@@ -1084,7 +1101,7 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
                 shader, i, result.flatbuf.data(), sharp);
             if (fetched) gcn_decode_sampler(sharp, &decoded);
             result.samplers[i] = decoded;
-            std::cout << "    sampler[" << i << "]: fetched=" << (fetched ? "yes" : "no")
+            REPLAY_LOG << "    sampler[" << i << "]: fetched=" << (fetched ? "yes" : "no")
                       << " filter=" << static_cast<unsigned>(decoded.filter_mode)
                       << " clamp=" << static_cast<unsigned>(decoded.clamp_x) << ","
                       << static_cast<unsigned>(decoded.clamp_y) << ","
@@ -1099,10 +1116,10 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
             throw std::runtime_error(label + ": cannot write " + output_path);
         }
     }
-    std::cout << "  " << label << ": code=0x" << std::hex << result.code_addr << std::dec
+    REPLAY_LOG << "  " << label << ": code=0x" << std::hex << result.code_addr << std::dec
               << " SPIR-V words=" << result.spirv.size();
-    if (emit_files) std::cout << " -> " << output_path;
-    std::cout << (owned ? "" : " (cached)") << "\n";
+    if (emit_files) REPLAY_LOG << " -> " << output_path;
+    REPLAY_LOG << (owned ? "" : " (cached)") << "\n";
     return result;
 }
 
@@ -1448,7 +1465,7 @@ void detile_bc13(const gcn_image_desc& image, std::vector<uint8_t>& bytes) {
 TranslatedShader embedded_quad_vs(const std::string& label) {
     TranslatedShader embedded;
     embedded.spirv.assign(kQuadVertSpv, kQuadVertSpv + sizeof(kQuadVertSpv) / sizeof(kQuadVertSpv[0]));
-    std::cout << "  " << label << ": host SPIR-V words=" << embedded.spirv.size() << " <- embedded" << std::endl;
+    REPLAY_LOG << "  " << label << ": host SPIR-V words=" << embedded.spirv.size() << " <- embedded" << std::endl;
     return embedded;
 }
 
@@ -1457,7 +1474,7 @@ TranslatedShader load_spirv_module(const std::string& path, const std::string& l
     if (path.find("me1_quad.vert.spv") != std::string::npos) {
         TranslatedShader embedded;
         embedded.spirv.assign(kQuadVertSpv, kQuadVertSpv + sizeof(kQuadVertSpv) / sizeof(kQuadVertSpv[0]));
-        std::cout << "  " << label << ": host SPIR-V words=" << embedded.spirv.size() << " <- embedded" << std::endl;
+        REPLAY_LOG << "  " << label << ": host SPIR-V words=" << embedded.spirv.size() << " <- embedded" << std::endl;
         return embedded;
     }
 #endif
@@ -1472,7 +1489,7 @@ TranslatedShader load_spirv_module(const std::string& path, const std::string& l
     result.spirv.resize(static_cast<size_t>(bytes / sizeof(uint32_t)));
     if (!in.read(reinterpret_cast<char*>(result.spirv.data()), bytes))
         throw std::runtime_error(label + ": cannot read " + path);
-    std::cout << "  " << label << ": host SPIR-V words=" << result.spirv.size()
+    REPLAY_LOG << "  " << label << ": host SPIR-V words=" << result.spirv.size()
               << " <- " << path << "\n";
     return result;
 }
@@ -1627,7 +1644,7 @@ ComputeShader translate_cs(const Capture& cap, const DispatchSnapshot& snapshot,
         const auto hit = cache->compute.find(key);
         if (hit != cache->compute.end()) {
             ++cache->hits;
-            std::cout << "  " << label << ": code=0x" << std::hex << code_addr << std::dec << " (cached)\n";
+            REPLAY_LOG << "  " << label << ": code=0x" << std::hex << code_addr << std::dec << " (cached)\n";
             return hit->second;
         }
     }
@@ -1676,7 +1693,7 @@ ComputeShader translate_cs(const Capture& cap, const DispatchSnapshot& snapshot,
         ++cache->misses;
     }
 
-    std::cout << "  " << label << ": code=0x" << std::hex << code_addr << std::dec
+    REPLAY_LOG << "  " << label << ": code=0x" << std::hex << code_addr << std::dec
               << " SPIR-V words=" << result.spirv.size()
               << " wg=" << result.info.workgroup_size[0] << "x"
               << result.info.workgroup_size[1] << "x" << result.info.workgroup_size[2]
@@ -1967,7 +1984,7 @@ DrawPushPatch make_draw_push(const RtDraw& rt, std::vector<StageBuffer>& bufs, u
         for (auto& [slot, size] : slot_size) {
             const auto sm = smallest.find(slot);
             if (sm != smallest.end() && size > sm->second && size - sm->second > 4u * 1024u * 1024u) {
-                std::cout << "PUSH_SLOT_TRUNCATED draw=" << draw_index << " slot=" << slot << " bytes=" << size
+                REPLAY_LOG << "PUSH_SLOT_TRUNCATED draw=" << draw_index << " slot=" << slot << " bytes=" << size
                           << " -> " << sm->second << "\n";
                 size = sm->second;
             }
@@ -1981,7 +1998,7 @@ DrawPushPatch make_draw_push(const RtDraw& rt, std::vector<StageBuffer>& bufs, u
     for (const auto& [slot, size] : slot_size) {
         max_slot = std::max(max_slot, slot);
         if (slot >= GCN_MAX_BUFFERS || 56u + 4u * (slot + 1) > push_size) {
-            std::cout << "PUSH_SLOT_CLIPPED draw=" << draw_index << " slot=" << slot
+            REPLAY_LOG << "PUSH_SLOT_CLIPPED draw=" << draw_index << " slot=" << slot
                       << " push_size=" << push_size << " (size not stored; check_push_slots should have refused the shader)\n";
             continue;
         }
@@ -1991,7 +2008,7 @@ DrawPushPatch make_draw_push(const RtDraw& rt, std::vector<StageBuffer>& bufs, u
     for (const StageBuffer& b : bufs) (b.vertex ? vs_slots : ps_slots).insert(b.slot);
     for (uint32_t slot : vs_slots)
         if (ps_slots.count(slot))
-            std::cout << "PUSH_SLOT_SHARED draw=" << draw_index << " slot=" << slot
+            REPLAY_LOG << "PUSH_SLOT_SHARED draw=" << draw_index << " slot=" << slot
                       << " bytes=" << slot_size[slot] << "\n";
     return patch;
 }
@@ -2055,7 +2072,7 @@ static size_t downsample_compute_to_b10g11r11(const uint32_t* src, uint32_t src_
             std::memcpy(out.data() + (static_cast<size_t>(y) * dst_w + x) * 4, &word, 4);
         }
     }
-    std::cout << "  cs readback: " << src_w << "x" << src_h << " -> " << dst_w << "x" << dst_h
+    REPLAY_LOG << "  cs readback: " << src_w << "x" << src_h << " -> " << dst_w << "x" << dst_h
               << " nonzero=" << nonzero << " max_rgba=0x" << std::hex << max_c[0] << ",0x"
               << max_c[1] << ",0x" << max_c[2] << ",0x" << max_c[3] << std::dec << "\n";
     return nonzero;
@@ -2238,7 +2255,7 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                                                         VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
             res.buffers.push_back(buf);
             res.shared_buffers[base] = {buf, guest.size()};
-            std::cout << "  cs shared buffer: base=0x" << std::hex << base << std::dec
+            REPLAY_LOG << "  cs shared buffer: base=0x" << std::hex << base << std::dec
                       << " bytes=" << guest.size() << "\n";
         }
     }
@@ -2247,7 +2264,7 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
         const DispatchSnapshot& snap = dispatches[d];
         const auto it = by_addr.find(snap.code_addr);
         if (it == by_addr.end()) {
-            std::cout << "CS_DISPATCH_UNBOUND dispatch=" << d << " cs=0x" << std::hex
+            REPLAY_LOG << "CS_DISPATCH_UNBOUND dispatch=" << d << " cs=0x" << std::hex
                       << snap.code_addr << std::dec << "\n";
             continue;
         }
@@ -2289,15 +2306,15 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                         buf = sb->second.first;
                         bound_size = size;
                     } else {
-                        std::cout << "CS_DESC_UNRESOLVED dispatch=" << d << " arg=buf" << b
+                        REPLAY_LOG << "CS_DESC_UNRESOLVED dispatch=" << d << " arg=buf" << b
                                   << " addr=0x" << std::hex << desc.base_address << std::dec << "\n";
                     }
                 } else {
-                    std::cout << "CS_DESC_UNRESOLVED dispatch=" << d << " arg=buf" << b
+                    REPLAY_LOG << "CS_DESC_UNRESOLVED dispatch=" << d << " arg=buf" << b
                               << " addr=0x" << std::hex << desc.base_address << std::dec << "\n";
                 }
             } else {
-                std::cout << "CS_BUFFER_SKIP dispatch=" << d << " arg=buf" << b
+                REPLAY_LOG << "CS_BUFFER_SKIP dispatch=" << d << " arg=buf" << b
                           << " type=" << binding.type << "\n";
             }
             if (bound_size > static_cast<VkDeviceSize>(std::numeric_limits<uint32_t>::max()))
@@ -2361,7 +2378,7 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                 }
                 if (binding.is_storage)
                     res.storage_outputs[desc.base_address] = {img, w, h, fmt, binding.is_integer};
-                std::cout << "  cs image[" << im << "]: base=0x" << std::hex << desc.base_address
+                REPLAY_LOG << "  cs image[" << im << "]: base=0x" << std::hex << desc.base_address
                           << std::dec << " " << desc.width << "x" << desc.height
                           << " fmt=" << static_cast<unsigned>(desc.data_format)
                           << " tile=" << static_cast<unsigned>(desc.tiling_index)
@@ -2383,7 +2400,7 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                                          0, nullptr, 1, &b);
                 }
             } else {
-                std::cout << "CS_DESC_UNRESOLVED dispatch=" << d << " arg=img" << im
+                REPLAY_LOG << "CS_DESC_UNRESOLVED dispatch=" << d << " arg=img" << im
                           << " addr=0x" << std::hex << desc.base_address << std::dec << "\n";
             }
             image_infos.push_back({VK_NULL_HANDLE, img.view, VK_IMAGE_LAYOUT_GENERAL});
@@ -2427,7 +2444,7 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                                  VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1, &mb, 0, nullptr, 0,
                                  nullptr);
         }
-        std::cout << "CS_DISPATCH dispatch=" << d << " cs=0x" << std::hex << snap.code_addr
+        REPLAY_LOG << "CS_DISPATCH dispatch=" << d << " cs=0x" << std::hex << snap.code_addr
                   << std::dec << " dims=(" << snap.dims[0] << "," << snap.dims[1] << ","
                   << snap.dims[2] << ") user0=0x" << std::hex << snap.user_data[0] << std::dec
                   << " flatbuf=" << (flatbuf_ok ? "ok" : "partial") << "\n";
@@ -2644,7 +2661,7 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
         uint32_t index = 0;
         VkResult r = vkAcquireNextImageKHR(device, swapchain, 1000000000ull, acquired, VK_NULL_HANDLE, &index);
 #if defined(LIFT_GFX)
-        if (frame == 0) printf("GFX_TIMING acquire flip=%llu ns=%llu result=%d\n", (unsigned long long)g_timing_flip, (unsigned long long)gfx_timing_ns(), (int)r);
+        if (frame == 0) LIFT_DIAG_PRINTF("GFX_TIMING acquire flip=%llu ns=%llu result=%d\n", (unsigned long long)g_timing_flip, (unsigned long long)gfx_timing_ns(), (int)r);
 #endif
         if (r != VK_SUCCESS && r != VK_SUBOPTIMAL_KHR) throw std::runtime_error("vkAcquireNextImageKHR failed");
         VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
@@ -2678,7 +2695,7 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
         // No vkCmdClearAttachments here: a text screen is thousands of rects and OunceVK/nvgpu dies above ~2.7k rects
         // (PBDMA error, context failed -> primary arena poisoned -> every later vkAllocateMemory -3). The text is
         // rasterised on the CPU into a staging buffer and copied into the swapchain image.
-        if (frame == 0) printf("GFX_OVERLAY rects=%zu staging=%ux%u (clear-rect path removed)\n", rect_count, ov_w, ov_h);
+        if (frame == 0) LIFT_DIAG_PRINTF("GFX_OVERLAY rects=%zu staging=%ux%u (clear-rect path removed)\n", rect_count, ov_w, ov_h);
         {
             uint32_t* px = static_cast<uint32_t*>(ov_map);
             std::fill(px, px + static_cast<size_t>(ov_w) * ov_cur_h, 0xff000000u);
@@ -2690,7 +2707,8 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
         }
         {
             char fps_text[32];
-            std::snprintf(fps_text, sizeof fps_text, "FPS %.1f", visible_fps.value);
+            std::snprintf(fps_text, sizeof fps_text, "FPS %.1f  DIAG %s", visible_fps.value,
+                          lift_diag_enabled() ? "ON" : "OFF");
             struct overlay_snapshot fps_snapshot{};
             std::strncpy(fps_snapshot.lines[0], fps_text, OVERLAY_COLS);
             const uint32_t fps_w = std::min(ov_w, static_cast<uint32_t>(std::strlen(fps_text)) * 8u * OVERLAY_SCALE);
@@ -2932,7 +2950,7 @@ void create_vk_context(VkContext& c) {
             barycentric = supported_bary.fragmentShaderBarycentric == VK_TRUE;
         }
         if (barycentric) device_extensions.push_back(VK_KHR_FRAGMENT_SHADER_BARYCENTRIC_EXTENSION_NAME);
-        std::cout << "  fragment barycentric: " << (barycentric ? "enabled" : "unavailable")
+        REPLAY_LOG << "  fragment barycentric: " << (barycentric ? "enabled" : "unavailable")
                   << " drawParams=" << static_cast<int>(enabled11.shaderDrawParameters)
                   << " sampleRate=" << static_cast<int>(enabled_features.sampleRateShading) << "\n";
         VkPhysicalDeviceImageRobustnessFeatures enabled_image_robust{
@@ -2964,7 +2982,7 @@ void create_vk_context(VkContext& c) {
         {
             VkPhysicalDeviceProperties props{};
             vkGetPhysicalDeviceProperties(physical, &props);
-            std::cout << "  device: " << props.deviceName
+            REPLAY_LOG << "  device: " << props.deviceName
                       << " api=" << VK_VERSION_MAJOR(props.apiVersion) << "." << VK_VERSION_MINOR(props.apiVersion)
                       << "." << VK_VERSION_PATCH(props.apiVersion) << " dynRendering=" << static_cast<int>(c.dynamic_rendering)
                       << " int8=" << static_cast<int>(enabled12.shaderInt8)
@@ -2990,7 +3008,7 @@ void create_vk_context(VkContext& c) {
         c.pipeline_cache = VK_NULL_HANDLE;   // optional: pipelines are then simply not cached
     c.ready = true;
     ++c.creations;
-    std::cout << "VK_DEVICE_CREATED #" << c.creations << std::endl;
+    REPLAY_LOG << "VK_DEVICE_CREATED #" << c.creations << std::endl;
 }
 
 // ---- GPU (de)tiling: shadPS4 tiling.comp dispatched on the replay device --------------------------------------
@@ -3174,7 +3192,7 @@ void detile_image(VkContext* ctx, const gcn_image_desc& image, std::vector<uint8
                 return;
             }
         } catch (const std::exception& e) {
-            std::cout << "  GPU detile failed (" << e.what() << "), using the CPU path\n";
+            REPLAY_LOG << "  GPU detile failed (" << e.what() << "), using the CPU path\n";
         }
     }
     detile_bc13(image, bytes);
@@ -3237,13 +3255,13 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             if (buffer.valid && buffer.base_address && buffer.size_bytes)
                 resource_buffer_data = draw.capture->read(buffer.base_address, buffer.size_bytes);
         }
-        std::cout << "  resolved PS image: guest=0x" << std::hex << image.base_address
+        REPLAY_LOG << "  resolved PS image: guest=0x" << std::hex << image.base_address
                   << std::dec << " bytes=" << texture_data.size() << " format="
                   << static_cast<unsigned>(image.data_format) << " nonzero="
                   << std::count_if(texture_data.begin(), texture_data.end(),
                                    [](uint8_t byte) { return byte != 0; }) << "\n";
         if (!resource_buffer_data.empty())
-            std::cout << "  resolved PS buffer: guest=0x" << std::hex
+            REPLAY_LOG << "  resolved PS buffer: guest=0x" << std::hex
                       << draw.ps->buffers.front().base_address << std::dec
                       << " bytes=" << resource_buffer_data.size() << "\n";
     };
@@ -3293,7 +3311,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             plane.desc = image;
             plane.format = format;
             plane.bytes = draw.capture->read(image.base_address, byte_count);
-            std::cout << "  resolved PS image[" << i << "]: binding=" << plane.binding
+            REPLAY_LOG << "  resolved PS image[" << i << "]: binding=" << plane.binding
                       << " guest=0x" << std::hex << image.base_address << std::dec
                       << " bytes=" << plane.bytes.size() << " format="
                       << static_cast<unsigned>(image.data_format)
@@ -3386,7 +3404,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                 if (size > 64u * 1024u * 1024u) throw std::runtime_error("vertex buffer too large");
                 std::vector<uint8_t> bytes;
                 if (!try_read_guest(*draw.capture, b.base_address, b.size_bytes, bytes)) {
-                    std::cout << "VERTEX_MISSING location=" << a.location << " base=0x" << std::hex
+                    REPLAY_LOG << "VERTEX_MISSING location=" << a.location << " base=0x" << std::hex
                               << b.base_address << std::dec << " using zero buffer\n";
                     bytes.assign(size, 0);
                 }
@@ -3403,7 +3421,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             if (!bytes_count || bytes_count > 64u * 1024u * 1024u) throw std::runtime_error("invalid index size");
             std::vector<uint8_t> indices;
             if (!try_read_guest(*draw.capture, draw.index_address, bytes_count, indices)) {
-                std::cout << "INDEX_MISSING base=0x" << std::hex << draw.index_address << std::dec
+                REPLAY_LOG << "INDEX_MISSING base=0x" << std::hex << draw.index_address << std::dec
                           << " using zero buffer\n";
                 indices.assign(bytes_count, 0);
             }
@@ -3608,7 +3626,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             }
             if (!got_pos || !got_uv) throw std::runtime_error("movie vertex fetch unavailable");
             for (const auto& v : plane_vertices)
-                std::cout << "MOVIE_VERTEX x=" << v.position[0] << " y=" << v.position[1]
+                REPLAY_LOG << "MOVIE_VERTEX x=" << v.position[0] << " y=" << v.position[1]
                           << " u=" << v.attribute[0] << " v=" << v.attribute[1] << "\n";
         }
         const Vertex* vertices = multi_plane_ps ? plane_vertices : chain_vertices;
@@ -3689,7 +3707,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                 const size_t nonzero = multi_plane_ps ? 0 : downsample_compute_to_b10g11r11(
                     texels, cs_w, cs_h, sample_row_pitch, sample_height, texture_data);
                 if (nonzero == 0)
-                    std::cout << (multi_plane_ps
+                    REPLAY_LOG << (multi_plane_ps
                         ? "  cs readback: kept PS Y/CbCr planes as sampled inputs\n"
                         : "  cs readback: output is all zero (compute inputs unresolved?)\n");
                 vkUnmapMemory(device, cs_readback.memory);
@@ -3726,7 +3744,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                             bytes[dst + c] = byte;
                         }
                     }
-                    std::cout << "  compute plane base=0x" << std::hex << desc.base_address
+                    REPLAY_LOG << "  compute plane base=0x" << std::hex << desc.base_address
                               << std::dec << " min=" << (min_value == UINT32_MAX ? 0 : min_value)
                               << " max=" << max_value << " nonzero=" << nonzero << "\n";
                     return true;
@@ -3826,7 +3844,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         VkDescriptorImageInfo sampler_image_info{sampler, VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED};
         VkDescriptorImageInfo rt0_info{VK_NULL_HANDLE, rt0.view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
         const uint64_t fixture_fp = draws_fingerprint(draws);
-        std::cout << "DRAWS_FP=0x" << std::hex << fixture_fp << std::dec << "\n";
+        REPLAY_LOG << "DRAWS_FP=0x" << std::hex << fixture_fp << std::dec << "\n";
         const bool legacy_fixture = fixture_fp == kFixtureFingerprint;
         for (size_t i = 0; i < draws.size(); ++i) {
             {
@@ -4201,16 +4219,16 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         (void)show_window;
         REPLAY_MARK("REPLAY_PRESENT_BEGIN");
         static constexpr char overlay_demo[] = "OVERLAY TEST: Vulkan bitmap ASCII 0123456789\n";
-        overlay_log_append(overlay_demo, sizeof(overlay_demo) - 1);
+        if (replay_diagnostics()) overlay_log_append(overlay_demo, sizeof(overlay_demo) - 1);
         switch_present_loop(physical, device, queue, queue_family, vi_surface, color.image, width, height);
         REPLAY_MARK("REPLAY_PRESENT_END");
 #else
         if (show_window) show_frame_window(rgba, width, height);
 #endif
         vkUnmapMemory(device, readback.memory);
-        std::cout << "  Vulkan framebuffer " << width << "x" << height
+        REPLAY_LOG << "  Vulkan framebuffer " << width << "x" << height
                   << (output_path.empty() ? std::string(" (in memory)") : " -> " + output_path) << "\n";
-        std::cout << "  frame_hash=" << frame_hash << "\n";
+        REPLAY_LOG << "  frame_hash=" << frame_hash << "\n";
         vkDeviceWaitIdle(device);
     } catch (...) {
         if (device) vkDeviceWaitIdle(device);
@@ -4329,7 +4347,7 @@ void replay_live_pm4(const Capture& cap, ReplayState& state, const Stats& stats,
                              draw.vertex_count, draw.opcode});
     }
     render_vulkan_frame(pipelines, {}, {}, cap, true, "out/frame20.ppm", false, &pixels);
-    std::cout << "live PM4 processed: " << stats.packets << " packets\n" << std::flush;
+    REPLAY_LOG << "live PM4 processed: " << stats.packets << " packets\n" << std::flush;
 }
 
 #if defined(_WIN32)
@@ -4365,17 +4383,17 @@ void show_live_pm4_window(const char* capture_path) {
                                 state.draws.clear();
                                 process_dcb(words, stats, state);
                                 const uint32_t opcode = (words.front() >> 8) & 0xff;
-                                std::cout << "[live] frame " << static_cast<unsigned>(next)
+                                REPLAY_LOG << "[live] frame " << static_cast<unsigned>(next)
                                           << " size=" << size << " pkts=" << stats.packets
                                           << " op0=0x" << std::hex << std::setw(2)
                                           << std::setfill('0') << opcode << std::dec
                                           << std::setfill(' ') << "\n";
                                 if (have_previous && previous_size == size && previous_opcode == opcode)
-                                    std::cout << "[live] static frame (splash?)\n";
+                                    REPLAY_LOG << "[live] static frame (splash?)\n";
                                 previous_size = size;
                                 previous_opcode = opcode;
                                 have_previous = true;
-                                std::cout << std::flush;
+                                REPLAY_LOG << std::flush;
                                 const std::wstring title = L"ME1 Live | frame #" +
                                     std::to_wstring(static_cast<unsigned>(next)) + L" | PKTs: " +
                                     std::to_wstring(stats.packets);
@@ -4490,9 +4508,9 @@ void print_unresolved_ps_diagnostics(const Capture& cap,
         }
     }
     const size_t shown = std::min<size_t>(lines.size(), lines.size() > 24 ? 23 : 24);
-    for (size_t i = 0; i < shown; ++i) std::cout << lines[i] << std::endl;
+    for (size_t i = 0; i < shown; ++i) REPLAY_LOG << lines[i] << std::endl;
     if (lines.size() > shown)
-        std::cout << "GFX_TEX_DIAG flip=" << job_id << " omitted=" << (lines.size() - shown) << std::endl;
+        REPLAY_LOG << "GFX_TEX_DIAG flip=" << job_id << " omitted=" << (lines.size() - shown) << std::endl;
 }
 
 // Replays the PM4 of `cap` and returns the SHA-256 of the rendered frame. Throws on failure.
@@ -4508,11 +4526,11 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     for (size_t i = 0; i < cap.submits.size(); ++i) {
         const Submit& sub = cap.submits[i];
         if (sub.dcb == 0 || sub.dcb_bytes == 0) {
-            std::cout << "submit[" << i << "]: empty DCB\n";
+            REPLAY_LOG << "submit[" << i << "]: empty DCB\n";
             continue;
         }
         const auto words = cap.dwords(sub.dcb, sub.dcb_bytes);
-        std::cout << "submit[" << i << "]: DCB guest=0x" << std::hex << sub.dcb
+        REPLAY_LOG << "submit[" << i << "]: DCB guest=0x" << std::hex << sub.dcb
                   << " bytes=0x" << sub.dcb_bytes << std::dec
                   << " dwords=" << words.size() << "\n";
         process_dcb(words, total, replay_state);
@@ -4543,7 +4561,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
                 const uint32_t id = rt_registry.touch_depth(rt, static_cast<uint32_t>(i));
                 rts << " | DB->#" << id << " fmt=" << rt.depth.z_format << " clear=" << rt.depth.clear_depth;
             }
-            std::cout << rts.str() << "\n";
+            REPLAY_LOG << rts.str() << "\n";
             uint64_t addr = 0;
             uint32_t ud[16]{};
             if (!gcn_stage_from_regs(draw.regs.data(), draw.regs.size(), GCN_HW_PS, &addr, ud) || !addr) {
@@ -4558,26 +4576,26 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
                     ++counts[{image.data_format, image.num_format}];
                     ++rt_tex;
                     const int hit = rt_registry.find_color(image.base_address, static_cast<uint32_t>(i));
-                    std::cout << "RT_TEX draw=" << i << " base=0x" << std::hex << image.base_address << std::dec
+                    REPLAY_LOG << "RT_TEX draw=" << i << " base=0x" << std::hex << image.base_address << std::dec
                               << " " << image.width << "x" << image.height << " dfmt="
                               << static_cast<unsigned>(image.data_format) << " nfmt="
                               << static_cast<unsigned>(image.num_format) << " tile="
                               << static_cast<unsigned>(image.tiling_index);
-                    if (hit >= 0) { ++rt_fed; std::cout << " <- " << rt_registry.describe(hit); }
-                    std::cout << "\n";
+                    if (hit >= 0) { ++rt_fed; REPLAY_LOG << " <- " << rt_registry.describe(hit); }
+                    REPLAY_LOG << "\n";
                 }
             } catch (const std::exception& e) {
                 ++failed;
-                std::cout << "INVENTORY_FAIL draw=" << i << " " << e.what() << "\n";
+                REPLAY_LOG << "INVENTORY_FAIL draw=" << i << " " << e.what() << "\n";
             }
         }
-        std::cout << "INVENTORY_SUMMARY draws=" << replay_state.draws.size()
+        REPLAY_LOG << "INVENTORY_SUMMARY draws=" << replay_state.draws.size()
                   << " no_ps=" << empty << " failed=" << failed << "\n";
-        std::cout << "RT_SUMMARY targets=" << rt_registry.entries().size() << " textures=" << rt_tex
+        REPLAY_LOG << "RT_SUMMARY targets=" << rt_registry.entries().size() << " textures=" << rt_tex
                   << " fed_by_earlier_pass=" << rt_fed << "\n";
-        for (const RtEntry& e : rt_registry.entries()) std::cout << "RT_ENTRY " << rt_registry.describe(e.id) << "\n";
+        for (const RtEntry& e : rt_registry.entries()) REPLAY_LOG << "RT_ENTRY " << rt_registry.describe(e.id) << "\n";
         for (const auto& [format, count] : counts)
-            std::cout << "INVENTORY_FORMAT data=" << format.first << " num=" << format.second
+            REPLAY_LOG << "INVENTORY_FORMAT data=" << format.first << " num=" << format.second
                       << " bindings=" << count << "\n";
         return {};
     }
@@ -4603,12 +4621,12 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     if (routed_simple && replay_state.draws.size() > 2) replay_state.draws.resize(2);
     std::vector<DrawPipeline> pipelines;
     pipelines.reserve(replay_state.draws.size());
-    for (size_t i = 0; i < replay_state.draws.size(); ++i) {
+    if (replay_diagnostics()) for (size_t i = 0; i < replay_state.draws.size(); ++i) {
         uint64_t addr = 0;
         uint32_t ud[16]{};
         gcn_stage_from_regs(replay_state.draws[i].regs.data(), replay_state.draws[i].regs.size(),
                             GCN_HW_PS, &addr, ud);
-        std::cout << "DRAW_PS draw=" << i << " addr=0x" << std::hex << addr << std::dec << "\n";
+        REPLAY_LOG << "DRAW_PS draw=" << i << " addr=0x" << std::hex << addr << std::dec << "\n";
     }
     for (size_t i = 0; i < replay_state.draws.size(); ++i) {
         const DrawSnapshot& draw = replay_state.draws[i];
@@ -4619,13 +4637,13 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
             gcn_stage_from_regs(draw.regs.data(), draw.regs.size(), GCN_HW_PS, &ps_addr, ps_ud) &&
             ps_addr == 0) {
             if (!use_chain) {
-                std::cout << "DRAW_SKIP draw=" << i
+                REPLAY_LOG << "DRAW_SKIP draw=" << i
                           << " PS=0; depth/stencil effects not emulated\n";
                 continue;
             }
             ps_less = true;   // the render chain runs depth/stencil-only draws (depth prepass, shadow maps)
         }
-        std::cout << "translated draw[" << i << "] opcode=0x" << std::hex << draw.opcode
+        REPLAY_LOG << "translated draw[" << i << "] opcode=0x" << std::hex << draw.opcode
                   << " vertices=" << std::dec << draw.vertex_count << "\n";
         translated_vs.push_back(translate_stage(
             cap, draw, GCN_HW_VS, GCN_SW_VERTEX, "VS[" + std::to_string(i) + "]",
@@ -4675,7 +4693,7 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         output_path = opt.no_compute ? "out/frame20-nocompute.ppm" : "out/frame20-compute.ppm";
     std::string frame_hash;
     if (opt.rt_chain && opt.route_by_compute) {
-        std::cout << "LIVE_ROUTE dispatches=" << replay_state.dispatches.size() << " draws=" << pipelines.size() << " -> "
+        REPLAY_LOG << "LIVE_ROUTE dispatches=" << replay_state.dispatches.size() << " draws=" << pipelines.size() << " -> "
                   << (movie_job ? "simple" : "chain") << std::endl;
     }
     if (use_chain) {
@@ -4718,12 +4736,12 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         {
             size_t nb = 0, nbw = 0, ni = 0, niw = 0;
             for (const auto& di : cs_info) { nb += di.buffers.size(); ni += di.images.size(); for (const auto& b : di.buffers) nbw += b.written; for (const auto& im : di.images) niw += im.storage; }
-            std::cout << "CHAIN_CS_INFO dispatches_resolved=" << cs_info.size() << "/" << replay_state.dispatches.size() << " shaders=" << compute_shaders.size()
+            REPLAY_LOG << "CHAIN_CS_INFO dispatches_resolved=" << cs_info.size() << "/" << replay_state.dispatches.size() << " shaders=" << compute_shaders.size()
                       << " buffers=" << nb << " written=" << nbw << " images=" << ni << " storage=" << niw << std::endl;
         }
         frame_hash = render_rt_chain(opt.vk ? *opt.vk : own_ctx, pipelines, replay_state.dispatches, cap,
                                      opt.rt_dump_prefix, &chain_stats, opt.present_base, &cs_info, opt.chain_cache);
-        std::cout << "  frame_hash=" << frame_hash << "\n";
+        REPLAY_LOG << "  frame_hash=" << frame_hash << "\n";
         for (ComputeShader& cs : compute_shaders)
             if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
         return frame_hash;
@@ -4787,14 +4805,14 @@ struct JobRenderer {
         try {
             r = render(job, true);
         } catch (const std::exception& e) {
-            if (movie_cs_errors++ < 5) std::printf("MOVIE_CS flip=%llu FAIL %s\n", (unsigned long long)job.flip_id, e.what());
+            if (movie_cs_errors++ < 5) std::fprintf(stderr, "MOVIE_CS flip=%llu FAIL %s\n", (unsigned long long)job.flip_id, e.what());
             return false;
         }
         if (r.empty()) { ++movie_cs_probed; return false; }
         const long ms = static_cast<long>(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count());
         ++movie_cs_runs; movie_cs_ms_total += static_cast<uint64_t>(ms); movie_cs_ms_max = std::max<uint64_t>(movie_cs_ms_max, static_cast<uint64_t>(ms));
         if (movie_cs_runs <= 20 || (movie_cs_runs % 50) == 0)
-            std::printf("MOVIE_CS flip=%llu ms=%ld runs=%llu avg_ms=%llu max_ms=%llu probed_other=%llu\n", (unsigned long long)job.flip_id, ms,
+            LIFT_DIAG_PRINTF("MOVIE_CS flip=%llu ms=%ld runs=%llu avg_ms=%llu max_ms=%llu probed_other=%llu\n", (unsigned long long)job.flip_id, ms,
                         (unsigned long long)movie_cs_runs, (unsigned long long)(movie_cs_ms_total / movie_cs_runs),
                         (unsigned long long)movie_cs_ms_max, (unsigned long long)movie_cs_probed);
         return true;
@@ -4960,16 +4978,16 @@ void gfx_thread(void* arg) {
         if (g_gfx->last_done_ns && now - g_gfx->last_done_ns < gap * 1000000ull) {
             c->skipped = true;
             c->ran = g_gfx->renderer.compute_only(*c->job);
-            printf("GFX_TIMING drop flip=%llu ns=%llu movie=1\n", (unsigned long long)c->job->flip_id, (unsigned long long)now);
+            LIFT_DIAG_PRINTF("GFX_TIMING drop flip=%llu ns=%llu movie=1\n", (unsigned long long)c->job->flip_id, (unsigned long long)now);
         } else {
             g_timing_flip = c->job->flip_id;
-            printf("GFX_TIMING admit flip=%llu ns=%llu movie=%d skipped=%u\n", (unsigned long long)c->job->flip_id, (unsigned long long)now, movie, g_gfx->skipped);
+            LIFT_DIAG_PRINTF("GFX_TIMING admit flip=%llu ns=%llu movie=%d skipped=%u\n", (unsigned long long)c->job->flip_id, (unsigned long long)now, movie, g_gfx->skipped);
             c->hash = g_gfx->renderer.render(*c->job);
         }
     } catch (const std::exception& e) {
         c->error = e.what();
     }
-    if (!c->skipped) printf("GFX_TIMING worker_end flip=%llu ns=%llu\n", (unsigned long long)c->job->flip_id, (unsigned long long)gfx_timing_ns());
+    if (!c->skipped) LIFT_DIAG_PRINTF("GFX_TIMING worker_end flip=%llu ns=%llu\n", (unsigned long long)c->job->flip_id, (unsigned long long)gfx_timing_ns());
 }
 
 void gfx_sink(const LiftRenderJob* job, void*) {
@@ -4983,13 +5001,13 @@ void gfx_sink(const LiftRenderJob* job, void*) {
     // (padfix7: Y plane 2.79 M non-zero bytes vs 4.70 M complete). Let the other fibers run LIFT_GFX_SETTLE switches first.
     {
         for (int i = 0; i < LIFT_GFX_SETTLE; ++i) me1_yield();
-        if (g.attempts <= 3) printf("GFX_SETTLE flip=%llu yields=%d\n", (unsigned long long)job->flip_id, LIFT_GFX_SETTLE);
+        if (g.attempts <= 3) LIFT_DIAG_PRINTF("GFX_SETTLE flip=%llu yields=%d\n", (unsigned long long)job->flip_id, LIFT_GFX_SETTLE);
     }
     GfxCall call{job, {}, {}};
     void* stack = aligned_alloc(0x1000, kGfxStack);
     Thread t{};
     if (!stack || R_FAILED(threadCreate(&t, gfx_thread, &call, stack, kGfxStack, 0x2C, -2))) {
-        printf("GFX_JOB flip=%llu thread create failed\n", (unsigned long long)job->flip_id);
+        fprintf(stderr, "GFX_JOB flip=%llu thread create failed\n", (unsigned long long)job->flip_id);
         ++g.failed;
         g.last_done_ns = gfx_now_ns();
         free(stack);
@@ -5004,7 +5022,7 @@ void gfx_sink(const LiftRenderJob* job, void*) {
     if (call.error.empty()) {
         g.fail_streak = 0;
         ++g.presented;
-        printf("GFX_JOB flip=%llu spans=%u OK hash=%s presented=%u\n", (unsigned long long)job->flip_id,
+        LIFT_DIAG_PRINTF("GFX_JOB flip=%llu spans=%u OK hash=%s presented=%u\n", (unsigned long long)job->flip_id,
                job->span_count, call.hash.c_str(), g.presented);
         lift_early_mark("GFX_JOB_OK");
     } else {
@@ -5012,7 +5030,7 @@ void gfx_sink(const LiftRenderJob* job, void*) {
         ++g.fail_streak;
         if (call.error.find("VkResult=-4") != std::string::npos) {
             g.stop = true;   // device lost: nothing more can be rendered, keep the guest running
-            printf("GFX_STOP device lost after flip=%llu (presented=%u failed=%u)\n", (unsigned long long)job->flip_id, g.presented, g.failed);
+            fprintf(stderr, "GFX_STOP device lost after flip=%llu (presented=%u failed=%u)\n", (unsigned long long)job->flip_id, g.presented, g.failed);
         } else if (g.fail_streak >= kGfxBackoffAfter) {
             g.retry_after_ns = g.last_done_ns + kGfxBackoffMs * 1000000ull;
         }
@@ -5024,11 +5042,11 @@ void gfx_sink(const LiftRenderJob* job, void*) {
                 char m[256];
                 snprintf(m, sizeof m, "GFX_GPU_CHANNEL_ERROR info32=%u (%s) info16=0x%x status=0x%x ei0=0x%x ei1=0x%x ei2=0x%x",
                          ce.info32, lo_ouncevk_channel_error_name(ce.info32), ce.info16, ce.status, ce.ei[0], ce.ei[1], ce.ei[2]);
-                printf("%s\n", m);
+                fprintf(stderr, "%s\n", m);
                 lift_early_mark(m);
             }
         }
-        printf("GFX_JOB flip=%llu spans=%u FAIL %s\n", (unsigned long long)job->flip_id, job->span_count,
+        fprintf(stderr, "GFX_JOB flip=%llu spans=%u FAIL %s\n", (unsigned long long)job->flip_id, job->span_count,
                call.error.c_str());
         // The .partial mark used to carry only the bare tag, so a console failure looked like it
         // had "no reason".  Put the real cause in the .partial mark too, and flush the RAM log so
@@ -5043,11 +5061,15 @@ void gfx_sink(const LiftRenderJob* job, void*) {
 }
 }  // namespace
 
+extern "C" void lift_gfx_log_config() {
+    LIFT_DIAG_PRINTF("GFX_TIMING config movie_gap_ms=%llu ui_gap_ms=%llu backoff_ms=%llu presents=%u\n", (unsigned long long)kGfxMovieGapMs, (unsigned long long)kGfxUiGapMs, (unsigned long long)kGfxBackoffMs, g_present_frames);
+}
+
 extern "C" void lift_gfx_install(const uint8_t* guest, uint64_t guest_size, uint32_t present_frames) {
     static GfxState state;
     g_gfx = &state;
     g_present_frames = present_frames;
-    printf("GFX_TIMING config movie_gap_ms=%llu ui_gap_ms=%llu backoff_ms=%llu presents=%u\n", (unsigned long long)kGfxMovieGapMs, (unsigned long long)kGfxUiGapMs, (unsigned long long)kGfxBackoffMs, present_frames);
+    lift_gfx_log_config();
     lift_render_set_guest(guest, guest_size);
     lift_render_set_sink(&gfx_sink, nullptr);
     lift_early_mark("GFX_INSTALLED");

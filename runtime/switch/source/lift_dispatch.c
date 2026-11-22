@@ -1,3 +1,4 @@
+#include "lift_diag.h"
 /* Dispatch layer for the lifted corpus, shared by the NRO and the host bench.
  * Replaces what runtime/bare/pd3_entry.c does around trampoline.S (not edited):
  *   host_shim_hit  : name resolution + hle_dispatch + visible HOST_HLE_CALL trace
@@ -106,7 +107,7 @@ static void shepard_path_note(uint64_t block) {
     unsigned index = (SHEPARD_PATH_LIMIT - shepard_left--) % 8;
     shepard_path[index] = block;
     if (index == 7) {
-        printf("SHEPARD_PATH edge=%u first=%u rip=%llx,%llx,%llx,%llx,%llx,%llx,%llx,%llx\n",
+        LIFT_DIAG_PRINTF("SHEPARD_PATH edge=%u first=%u rip=%llx,%llx,%llx,%llx,%llx,%llx,%llx,%llx\n",
                shepard_edge, SHEPARD_PATH_LIMIT - shepard_left - 8,
                (unsigned long long)shepard_path[0], (unsigned long long)shepard_path[1],
                (unsigned long long)shepard_path[2], (unsigned long long)shepard_path[3],
@@ -128,7 +129,7 @@ static void shepard_pad_note(const char *name, const uint64_t *a, uint64_t ret) 
     if (ret != (strcmp(name, "scePadRead") == 0 ? 1u : 0u) ||
         !dst || dst > LIFT_GUEST_SIZE - 88) {
         if (++errors <= 16)
-            printf("SHEPARD_READ_ERROR poll=%u api=%s ret=0x%llx caller=0x%llx\n",
+            fprintf(stderr, "SHEPARD_READ_ERROR poll=%u api=%s ret=0x%llx caller=0x%llx\n",
                    poll, name, (unsigned long long)ret, (unsigned long long)shepard_guest_return(a[7]));
         return;
     }
@@ -139,7 +140,7 @@ static void shepard_pad_note(const char *name, const uint64_t *a, uint64_t ret) 
     uint64_t usec;
     memcpy(&usec, guest + dst + 80, sizeof usec);
     shepard_slot = me1_current_slot();
-    printf("SHEPARD_READ edge=%u poll=%u us=%llu flip=%llu slot=%d api=%s caller=0x%llx from=0x%x to=0x%x connected=%u\n",
+    LIFT_DIAG_PRINTF("SHEPARD_READ edge=%u poll=%u us=%llu flip=%llu slot=%d api=%s caller=0x%llx from=0x%x to=0x%x connected=%u\n",
            ++shepard_edge, poll, (unsigned long long)usec, (unsigned long long)shepard_flip(),
            shepard_slot, name, (unsigned long long)shepard_guest_return(a[7]), shepard_buttons,
            buttons, (unsigned)guest[dst + 76]);
@@ -165,7 +166,7 @@ int lift_stop_on_placeholder;
 unsigned lift_hle_limit;
 void lift_placeholder_hit(const char *what) {
     const char *last = last_shim_load();
-    printf("LIFT_PLACEHOLDER_HIT %s last_shim=%s\n", what, last ? last : "-");
+    fprintf(stderr, "LIFT_PLACEHOLDER_HIT %s last_shim=%s\n", what, last ? last : "-");
     fflush(stdout);
     if (lift_stop_on_placeholder) { printf("HOST_STOP_AT_PLACEHOLDER %s\n", what); fflush(stdout); _exit(40); }
 }
@@ -180,7 +181,7 @@ void lift_stub_hit(const char *name) {
     }
     if (n < 32) seen[n++] = name;
     __atomic_clear(&seen_lock, __ATOMIC_RELEASE);
-    printf("LIFT_RECOMP_STUB %s (no-op, first hit)\n", name);
+    LIFT_DIAG_PRINTF("LIFT_RECOMP_STUB %s (no-op, first hit)\n", name);
     fflush(stdout);
 }
 
@@ -258,7 +259,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         if (UINT64_C(0x259ab00) + 8 <= LIFT_GUEST_SIZE) guardp = *(uint64_t *)(void *)(guest + 0x259ab00);
         if (guardp + 8 <= LIFT_GUEST_SIZE) guard = *(uint64_t *)(void *)(guest + guardp);
         if (rsp + 8 <= LIFT_GUEST_SIZE) ret = *(uint64_t *)(void *)(guest + rsp);
-        printf("LIFT_STACK_CHK site=0x%llx rbp=0x%llx rsp=0x%llx x27=0x%llx local=0x%llx guardp=0x%llx guard=0x%llx ret=0x%llx slot=%d\n",
+        fprintf(stderr, "LIFT_STACK_CHK site=0x%llx rbp=0x%llx rsp=0x%llx x27=0x%llx local=0x%llx guardp=0x%llx guard=0x%llx ret=0x%llx slot=%d\n",
                (unsigned long long)site, (unsigned long long)rbp, (unsigned long long)rsp,
                (unsigned long long)fs, (unsigned long long)local, (unsigned long long)guardp,
                (unsigned long long)guard, (unsigned long long)ret, me1_current_slot());
@@ -271,7 +272,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
 #endif
     }
     if (!name) {
-        printf("HOST_HLE_UNRESOLVED site=0x%llx shim=%p\n", (unsigned long long)site, shim);
+        fprintf(stderr, "HOST_HLE_UNRESOLVED site=0x%llx shim=%p\n", (unsigned long long)site, shim);
         fflush(stdout);
         lift_placeholder_hit("HLE_UNRESOLVED");
         shim_ret = 0;
@@ -310,9 +311,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         else shim_ret = hle_dispatch(name, A);
     }
 #ifdef LIFT_SHEPARD_TRACE
-    if (fl & F_PAD_READ) shepard_pad_note(name, A, shim_ret);
+    if ((fl & F_PAD_READ) && lift_diag_enabled()) shepard_pad_note(name, A, shim_ret);
     if (fl & F_IME)
-        printf("SHEPARD_IME edge=%u poll=%u flip=%llu slot=%d api=%s caller=0x%llx ret=0x%llx\n",
+        LIFT_DIAG_PRINTF("SHEPARD_IME edge=%u poll=%u flip=%llu slot=%d api=%s caller=0x%llx ret=0x%llx\n",
                shepard_edge, shepard_poll, (unsigned long long)shepard_flip(), me1_current_slot(), name,
                (unsigned long long)shepard_guest_return(A[7]), (unsigned long long)shim_ret);
 #endif
@@ -333,22 +334,22 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
 #ifdef ME1_HLE_HISTORY
     host_hle_history_record(name, site, A, shim_ret);
 #endif
-    if (fl & F_WAIT) {
+    if ((fl & F_WAIT) && lift_diag_enabled()) {
         unsigned n = __atomic_add_fetch(&g_wait_trace_count, 1, __ATOMIC_RELAXED);
         if (n <= 64u || (n & 4095u) == 0) {
             uint64_t sp = A[7], ret = 0;
             if (sp + 8u <= LIFT_GUEST_SIZE) ret = *(uint64_t *)(void *)(guest + sp);
-            printf("HOST_WAIT_TRACE n=%u name=%s site=0x%llx slot=%d guest_sp=0x%llx guest_ret=0x%llx arg0=0x%llx ret=0x%llx\n",
+            LIFT_DIAG_PRINTF("HOST_WAIT_TRACE n=%u name=%s site=0x%llx slot=%d guest_sp=0x%llx guest_ret=0x%llx arg0=0x%llx ret=0x%llx\n",
                    n, name, (unsigned long long)site, me1_current_slot(),
                    (unsigned long long)sp, (unsigned long long)ret,
                    (unsigned long long)A[5], (unsigned long long)shim_ret);
             fflush(stdout);
         }
     }
-    if (fl & F_SYNC) {
+    if ((fl & F_SYNC) && lift_diag_enabled()) {
         unsigned n = __atomic_add_fetch(&g_sync_trace_count, 1, __ATOMIC_RELAXED);
         if (n <= 64u || (n & 4095u) == 0) {
-            printf("HOST_SYNC_HLE n=%u slot=%d name=%s ret=0x%llx\n", n, me1_current_slot(), name,
+            LIFT_DIAG_PRINTF("HOST_SYNC_HLE n=%u slot=%d name=%s ret=0x%llx\n", n, me1_current_slot(), name,
                    (unsigned long long)shim_ret);
             fflush(stdout);
         }
@@ -356,8 +357,8 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
     unsigned remaining = __atomic_load_n(&g_trace_left, __ATOMIC_RELAXED);
     while (remaining && !__atomic_compare_exchange_n(&g_trace_left, &remaining, remaining - 1,
                                                       0, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) { }
-    if (remaining) {
-        printf("HOST_HLE_CALL %s nid=%s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx -> 0x%llx\n",
+    if (remaining && lift_diag_enabled()) {
+        LIFT_DIAG_PRINTF("HOST_HLE_CALL %s nid=%s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx -> 0x%llx\n",
                name, nid, (unsigned long long)site, (unsigned long long)A[5], (unsigned long long)A[4],
                (unsigned long long)A[3], (unsigned long long)shim_ret);
         fflush(stdout);
@@ -368,7 +369,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
 void me1_dispatch_external_c(uint64_t rip, uint64_t gsp) {
     uint64_t from = (gsp + 8 <= LIFT_GUEST_SIZE) ? *(uint64_t *)(void *)(guest + gsp) : 0;
     const char *last = last_shim_load();
-    printf("HOST_INDIRECT_UNMAPPED rip=0x%llx from=0x%llx last_shim=%s\n", (unsigned long long)rip,
+    fprintf(stderr, "HOST_INDIRECT_UNMAPPED rip=0x%llx from=0x%llx last_shim=%s\n", (unsigned long long)rip,
            (unsigned long long)from, last ? last : "-");
     fflush(stdout);
     lift_placeholder_hit("INDIRECT_UNMAPPED");

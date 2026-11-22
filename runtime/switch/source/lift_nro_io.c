@@ -22,6 +22,7 @@
 #include <sys/iosupport.h>
 #include "lift_trace_ring.h"
 #include "lift_trace_stats.h"
+#include "lift_diag.h"
 
 /* File-name stem of this build: runtime-lift, runtime-lift-s1 ... (set by the Makefile with -DLIFT_NAME). */
 #ifndef LIFT_NAME
@@ -45,6 +46,10 @@ static unsigned long long g_dropped;
 static const devoptab_t *g_orig_out, *g_orig_err;
 static devoptab_t g_tee_out, g_tee_err;
 static int g_nxlink_ok;
+#ifdef LIFT_GFX
+static int g_diag_on;
+int lift_diag_enabled(void) { return __atomic_load_n(&g_diag_on, __ATOMIC_RELAXED); }
+#endif
 
 static void ring_lock(void) { while (__atomic_test_and_set(&g_ring_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000); }
 static void ring_unlock(void) { __atomic_clear(&g_ring_lock, __ATOMIC_RELEASE); }
@@ -55,13 +60,15 @@ static unsigned long long ring_dropped(void) {
 }
 
 /* Raw SD log fd for crash_report.c (-1 until lift_log_open_sd succeeded). */
-int lift_log_fd(void) { ring_lock(); int fd = g_sd_fd; ring_unlock(); return fd; }
+int lift_log_fd(void) { ring_lock(); int fd = lift_diag_enabled() ? g_sd_fd : -1; ring_unlock(); return fd; }
 
 void lift_log_flush(void) {
+    if (!lift_diag_enabled()) return;
     static char tmp[LOG_RING];
     unsigned n;
     int fd;
     flush_lock();
+    if (!lift_diag_enabled()) { flush_unlock(); return; }
     ring_lock();
     n = g_ring_len;
     fd = g_sd_fd;
@@ -75,8 +82,10 @@ void lift_log_flush(void) {
 
 extern void overlay_log_append(const char *, size_t) __attribute__((weak));
 static void ring_append(const char *p, size_t n) {
+    if (!lift_diag_enabled()) return;
     if (overlay_log_append) overlay_log_append(p, n);
     ring_lock();
+    if (!lift_diag_enabled()) { ring_unlock(); return; }
     if (g_ring_len + n > LOG_RING) {                      /* SD not ready or too slow: drop, but say so */
         g_dropped += n;
     } else { memcpy(g_ring + g_ring_len, p, n); g_ring_len += (unsigned)n; }
@@ -84,21 +93,41 @@ static void ring_append(const char *p, size_t n) {
 }
 
 static ssize_t tee_write(struct _reent *r, void *fd, const char *p, size_t n) {
+    if (!lift_diag_enabled()) return (ssize_t)n;
     ring_append(p, n);
     const devoptab_t *o = g_orig_out;
     return (o && o->write_r) ? o->write_r(r, fd, p, n) : (ssize_t)n;
+}
+
+static ssize_t tee_error(struct _reent *r, void *fd, const char *p, size_t n) {
+    if (lift_diag_enabled()) ring_append(p, n);
+    else {
+        if (overlay_log_append) overlay_log_append(p, n);
+        svcOutputDebugString(p, n);
+    }
+    return g_orig_err && g_orig_err->write_r ? g_orig_err->write_r(r, fd, p, n) : (ssize_t)n;
 }
 
 /* Append one tag to sdmc:/runtime-lift.partial, open+close per mark (same technique as the probe's
  * probe_mark, which works in userAppInit: libounce already has sdmc: mounted before main), and
  * mirror it to svcOutputDebugString.  Returns 1 if the SD write worked. */
 int lift_early_mark(const char *tag) {
+    if (!lift_diag_enabled()) return 0;
+#ifdef LIFT_GFX
+    flush_lock();
+    if (!lift_diag_enabled()) { flush_unlock(); return 0; }
+#endif
     svcOutputDebugString(tag, strlen(tag));
     FILE *f = fopen("sdmc:/" LIFT_STR(LIFT_NAME) ".partial", "a");
-    if (!f) return 0;
-    int ok = fprintf(f, "%s\n", tag) >= 0;
-    if (fflush(f) != 0) ok = 0;
-    if (fclose(f) != 0) ok = 0;
+    int ok = 0;
+    if (f) {
+        ok = fprintf(f, "%s\n", tag) >= 0;
+        if (fflush(f) != 0) ok = 0;
+        if (fclose(f) != 0) ok = 0;
+    }
+#ifdef LIFT_GFX
+    flush_unlock();
+#endif
     return ok;
 }
 
@@ -106,6 +135,7 @@ int lift_early_mark(const char *tag) {
  * fsdevMountSdmc must NOT be treated as fatal: open first, mount only if the open fails, and fall
  * back to /switch/ in case the root is the problem.  Failures are reported with errno / Result. */
 void lift_log_open_sd(const char *path) {
+    if (!lift_diag_enabled()) return;
     char m[96];
     int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (fd < 0) {
@@ -125,25 +155,47 @@ void lift_log_open_sd(const char *path) {
     else lift_early_mark("LIFT_SD_LOG_FAIL (only .partial + debug string)");
 }
 
+#ifdef LIFT_GFX
+void lift_diag_toggle(void) {
+    if (lift_diag_enabled()) {
+        printf("GFX_DIAG disabled\n");
+        lift_log_flush();
+        flush_lock();
+        __atomic_store_n(&g_diag_on, 0, __ATOMIC_RELAXED);
+        ring_lock();
+        g_ring_len = 0;
+        ring_unlock();
+        flush_unlock();
+        return;
+    }
+    __atomic_store_n(&g_diag_on, 1, __ATOMIC_RELAXED);
+    if (g_sd_fd < 0) lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log");
+    printf("GFX_DIAG enabled\n");
+    extern void lift_gfx_log_config(void);
+    lift_gfx_log_config();
+}
+#endif
+
 int lift_log_attach_nxlink(void) {
     g_nxlink_ok = R_SUCCEEDED(nxlinkStdio()) ? 1 : 0;
     g_orig_out = devoptab_list[STD_OUT];
     g_orig_err = devoptab_list[STD_ERR];
     if (g_orig_out) { g_tee_out = *g_orig_out; g_tee_out.write_r = tee_write; devoptab_list[STD_OUT] = &g_tee_out; }
-    if (g_orig_err) { g_tee_err = *g_orig_err; g_tee_err.write_r = tee_write; devoptab_list[STD_ERR] = &g_tee_err; }
+    if (g_orig_err) { g_tee_err = *g_orig_err; g_tee_err.write_r = tee_error; devoptab_list[STD_ERR] = &g_tee_err; }
     setvbuf(stdout, NULL, _IONBF, 0);                     /* unbuffered: every line reaches the ring at once */
     setvbuf(stderr, NULL, _IONBF, 0);
     return g_nxlink_ok;
 }
 
 /* Marks emitted before the SD/nxlink sinks exist (userAppInit, first line of main). */
-void lift_log_early(const char *s) { ring_append(s, strlen(s)); ring_append("\n", 1); lift_log_flush(); if (lift_log_fd() < 0) lift_early_mark(s); }
+void lift_log_early(const char *s) { if (!lift_diag_enabled()) return; ring_append(s, strlen(s)); ring_append("\n", 1); lift_log_flush(); if (lift_log_fd() < 0) lift_early_mark(s); }
 
-void lift_log_line(const char *s) { printf("%s\n", s); fflush(stdout); }
+void lift_log_line(const char *s) { if (!lift_diag_enabled()) return; printf("%s\n", s); fflush(stdout); }
 
 /* ---------------------------------------------------------------- phases */
 static unsigned g_phase_bits;
 static void phase(unsigned bit, const char *name, const char *detail) {
+    if (!lift_diag_enabled()) return;
     if (g_phase_bits & bit) return;
     g_phase_bits |= bit;
     printf("LIFT_PHASE %s %s\n", name, detail ? detail : "");
@@ -188,7 +240,7 @@ int64_t nro_sh_call(uint64_t op, uint64_t *block) {
         if (f && fd < 0) { fclose(f); }
         { extern void lift_perf_note_open(const char *); if (f) lift_perf_note_open(path); }
         if (g_selfcheck) { if (fd > 0) { fclose(g_files[fd]); g_files[fd] = NULL; } return is_dir ? -1 : (fd >= 0 ? 0 : -2); }
-        if (g_open_logged < 400 || is_dir) {
+        if (lift_diag_enabled() && (g_open_logged < 400 || is_dir)) {
             g_open_logged++;
             printf("LIFT_FILE open %s -> %lld%s\n", path ? path : "(null)", (long long)fd, is_dir ? " DIR_REJECTED" : "");
         }
@@ -261,6 +313,7 @@ static void trace_count_name(const char *name) {
     lift_trace_stats_add(&g_trace_stats, name, trace_stats_lock, trace_stats_unlock, &g_trace_stats_lock);
 }
 void lift_trace_open(void) {
+    if (!lift_diag_enabled()) return;
     mutexInit(&g_trace_stats_lock);
 #if LIFT_TRACE_RING
     mutexInit(&g_trace_lock);
@@ -292,11 +345,11 @@ static void nolog_hle_check(void);
 #endif
 void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
 #ifdef LIFT_NOLOG
-    nolog_hle_check();
+    if (lift_diag_enabled()) nolog_hle_check();
     /* Guest termination imports have no HLE of their own: record them at once. */
     if (kind && name && kind[0] == 'H' && (name[0] == 'a' || name[0] == 'e' || name[0] == '_') && strcmp(kind, "HLE") == 0 &&
         (!strcmp(name, "abort") || !strcmp(name, "exit") || !strcmp(name, "__stack_chk_fail"))) {
-        printf("LIFT_GUEST_TERMINATE %s site=0x%llx arg0=0x%llx\n", name, (unsigned long long)a,
+        fprintf(stderr, "LIFT_GUEST_TERMINATE %s site=0x%llx arg0=0x%llx\n", name, (unsigned long long)a,
                (unsigned long long)b);
         lift_log_flush();
     }
@@ -307,6 +360,7 @@ void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
      * ~13 us per HLE measured on the console. */
     return;
 #endif
+    if (!lift_diag_enabled()) return;
     if (kind && strcmp(kind, "HLE") == 0) trace_count_name(name);
     if (trace_is_noisy(name)) return;
     char buf[TRACE_RECORD_SIZE];
@@ -331,6 +385,7 @@ static void trace_write_tail(const LiftTraceRecord *record, void *context) {
     ssize_t w = write(fd, record->text, strlen(record->text)); (void)w;
 }
 void lift_trace_tail_flush(void) {
+    if (!lift_diag_enabled()) return;
 #if !LIFT_TRACE_RING
     return;
 #else
@@ -374,6 +429,7 @@ extern void lift_quota_tick(void);
 extern uint64_t me1_diag_block(uint64_t block);
 #endif
 void lift_diag_block(uint64_t block) {
+    if (!lift_diag_enabled()) { lift_quota_tick(); return; }
     int s = me1_current_slot() + 1;
     if (s < 0 || s >= DIAG_SLOTS) s = DIAG_SLOTS - 1;
     __atomic_add_fetch(&g_blocks[s], 1, __ATOMIC_RELAXED);
@@ -406,6 +462,7 @@ static void sampler_main(void *arg) {
     unsigned prev_hle = 0;
     while (__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) {
         svcSleepThread(1000000000ll);
+        if (!lift_diag_enabled()) continue;
         sec++;
         uint64_t blocks[DIAG_SLOTS], last_blocks[DIAG_SLOTS], total = 0;
         for (int i = 0; i < DIAG_SLOTS; i++) {
@@ -467,7 +524,7 @@ void lift_sampler_stop(void) {
 
 int lift_sampler_start(void) {
 #ifdef LIFT_NOLOG
-    printf("LIFT_NOLOG no sampler, no trace ring; crumbs every %u dispatches / %u HLE\n",
+    LIFT_DIAG_PRINTF("LIFT_NOLOG no sampler, no trace ring; crumbs every %u dispatches / %u HLE\n",
            LIFT_NOLOG_BLOCKS, LIFT_NOLOG_HLE);
     lift_log_flush();
     return 0;
@@ -485,7 +542,7 @@ void lift_fios_selfcheck(void) {
     for (unsigned i = 0; i < sizeof paths / sizeof paths[0]; i++) {
         uint64_t blk[3] = { (uint64_t)(uintptr_t)paths[i], 1, strlen(paths[i]) };
         int64_t rc = nro_sh_call(0x01, blk);
-        printf("LIFT_FIOS_SELFCHECK open %s -> %lld (%s)\n", paths[i], (long long)rc,
+        LIFT_DIAG_PRINTF("LIFT_FIOS_SELFCHECK open %s -> %lld (%s)\n", paths[i], (long long)rc,
                rc == -1 ? "directory rejected" : rc == 0 ? "file opened" : "not found");
     }
     g_selfcheck = 0;

@@ -356,7 +356,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         for (size_t i = 0; i < draws.size(); ++i) {
             const DrawPipeline& d = draws[i];
             const RtDraw& r = rt[i];
-            if (std::getenv("ME1_CHAIN_TRACE")) { std::fprintf(stderr, "chain draw %zu\n", i); std::fflush(stderr); }
+            if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE")) { std::fprintf(stderr, "chain draw %zu\n", i); std::fflush(stderr); }
             const DrawTargets& t = targets[i];
             if (!d.snap || !d.vs) { ++stats.skipped; continue; }
             static const TranslatedShader empty_ps{};
@@ -379,7 +379,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 if (dep) {
                     ++draws_after_cs_buffer;
                     if (draws_after_cs_buffer <= 12)
-                        std::cout << "CHAIN_CS_DEP draw " << i << " reads guest buffer 0x" << std::hex << dep_base << std::dec
+                        REPLAY_LOG << "CHAIN_CS_DEP draw " << i << " reads guest buffer 0x" << std::hex << dep_base << std::dec
                                   << " written by dispatch seq " << wseq << " (not executed; the draw sees stale data)\n";
                 }
             }
@@ -417,7 +417,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 vk_check(vkCreatePipelineLayout(device, &pli, nullptr, &pl), "vkCreatePipelineLayout(chain)");
                 cleanup.push_back([&, pl] { vkDestroyPipelineLayout(device, pl, nullptr); });
 
-                if (std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T0 ", stderr); std::fflush(stderr); }
+                if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T0 ", stderr); std::fflush(stderr); }
                 // buffers: flatbuf / guest V# of both stages
                 std::map<uint32_t, VkDescriptorBufferInfo> buffer_infos;
                 std::vector<uint8_t> push(std::max<uint32_t>(push_size, 64u), 0);
@@ -438,7 +438,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     }
                 }
 
-                if (std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T1 ", stderr); std::fflush(stderr); }
+                if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T1 ", stderr); std::fflush(stderr); }
                 // images and samplers of the PS
                 std::map<uint32_t, VkDescriptorImageInfo> image_infos, sampler_infos;
                 std::set<int> sampled_rts;
@@ -484,7 +484,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                             } else if (fmt != VK_FORMAT_UNDEFINED && need && need <= 256ull * 1024 * 1024 &&
                                 try_read_guest(*d.capture, im.base_address, need, bytes)) {
                                 if (cs_written.count(im.base_address)) ++cause_compute;
-                                if (std::getenv("ME1_CHAIN_TRACE")) { std::fprintf(stderr, "[tex base=%llx %ux%u fmt=%d tile=%d bytes=%zu] ", (unsigned long long)im.base_address, im.width, im.height, (int)fmt, (int)im.tiling_index, bytes.size()); std::fflush(stderr); }
+                                if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE")) { std::fprintf(stderr, "[tex base=%llx %ux%u fmt=%d tile=%d bytes=%zu] ", (unsigned long long)im.base_address, im.width, im.height, (int)fmt, (int)im.tiling_index, bytes.size()); std::fflush(stderr); }
                                 detile_image(&ctx, im, bytes);
                                 VkComponentMapping comps{};
                                 try { comps = gcn_component_mapping(im); } catch (...) {}
@@ -727,12 +727,12 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 gp.pInputAssemblyState = &ia; gp.pViewportState = &vp; gp.pRasterizationState = &rs;
                 gp.pMultisampleState = &ms; gp.pDepthStencilState = &ds; gp.pColorBlendState = &cb;
                 gp.pDynamicState = &dsi; gp.layout = pl;
-                if (std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T2 ", stderr); std::fflush(stderr); }
+                if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T2 ", stderr); std::fflush(stderr); }
                 VkPipeline pipeline = VK_NULL_HANDLE;
                 vk_check(vkCreateGraphicsPipelines(device, ctx.pipeline_cache, 1, &gp, nullptr, &pipeline), "vkCreateGraphicsPipelines(chain)");
                 cleanup.push_back([&, pipeline] { vkDestroyPipeline(device, pipeline, nullptr); });
 
-                if (std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T3 ", stderr); std::fflush(stderr); }
+                if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T3 ", stderr); std::fflush(stderr); }
                 // ---- record the pass ----
                 for (int id : sampled_rts) to_layout(images[id], VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, true);
                 std::vector<VkRenderingAttachmentInfo> catt(t.max_slot);
@@ -796,7 +796,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 }
                 vkCmdSetViewport(cmd, 0, 1, &viewport);
                 vkCmdSetScissor(cmd, 0, 1, &scissor);
-                if (std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T4 ", stderr); std::fflush(stderr); }
+                if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T4 ", stderr); std::fflush(stderr); }
                 vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
                 vkCmdPushConstants(cmd, pl, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, push_size, push.data());
                 vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pl, 0, 1, &set, 0, nullptr);
@@ -852,7 +852,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     if (e.kind != 0 || !images[e.id].written || !cache->flip_bases.count(e.base)) continue;
                     if (present_id < 0 || e.last_draw >= best_last) { best_last = e.last_draw; present_id = static_cast<int>(e.id); }
                 }
-                if (present_id >= 0) std::cout << "CHAIN_PRESENT other flip buffer base=0x" << std::hex << registry.entries()[present_id].base << std::dec << " (flip_base=0x" << std::hex << present_base << std::dec << " not rendered by this job)\n";
+                if (present_id >= 0) REPLAY_LOG << "CHAIN_PRESENT other flip buffer base=0x" << std::hex << registry.entries()[present_id].base << std::dec << " (flip_base=0x" << std::hex << present_base << std::dec << " not rendered by this job)\n";
             } else if (present_base && cache) {
                 cache->flip_bases.insert(present_base);
             }
@@ -932,7 +932,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 nonzero += (rgba[px * 4] | rgba[px * 4 + 1] | rgba[px * 4 + 2]) != 0;
             }
             vkUnmapMemory(device, dmp.buf.memory);
-            std::cout << "CHAIN_RT " << registry.describe(dmp.id) << " nonzero_px=" << nonzero << "\n";
+            REPLAY_LOG << "CHAIN_RT " << registry.describe(dmp.id) << " nonzero_px=" << nonzero << "\n";
             if (e.last_draw >= last_draw_best) { last_draw_best = e.last_draw; hash = sha256_hex(ppm); best_dump = &dmp; }
             if (!dump_prefix.empty() && static_cast<int>(dmp.id) == present_id) {
                 uint32_t pw = 0, ph = 0;
@@ -965,7 +965,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             const ChainImage& bi = images[present_id];
             uint32_t pw = 0, ph = 0;
             display_size(bi.width, bi.height, &pw, &ph);
-            std::cout << "CHAIN_PRESENT " << registry.describe(present_id) << " flip_base=0x" << std::hex << present_base << std::dec
+            REPLAY_LOG << "CHAIN_PRESENT " << registry.describe(present_id) << " flip_base=0x" << std::hex << present_base << std::dec
                       << " shown=" << pw << "x" << ph << "\n";
             switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, bi.image, pw, ph);
             hash = "presented";
@@ -988,17 +988,18 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             vkFreeCommandBuffers(device, ctx.command_pool, 1, &pcmd);
             uint32_t pw = 0, ph = 0;
             display_size(persisted_flip->im.width, persisted_flip->im.height, &pw, &ph);
-            std::cout << "CHAIN_PRESENT persisted target flip_base=0x" << std::hex << present_base << std::dec << " (not rendered by this job) shown=" << pw << "x" << ph << "\n";
+            REPLAY_LOG << "CHAIN_PRESENT persisted target flip_base=0x" << std::hex << present_base << std::dec << " (not rendered by this job) shown=" << pw << "x" << ph << "\n";
             switch_present_loop(physical, device, ctx.queue, ctx.queue_family, ctx.vi_surface, persisted_flip->im.image, pw, ph, false);
             hash = "persisted";
         } else {
             // No pass rendered into the flip buffer: keep whatever is on screen (the swapchain is persistent), do not
             // present black: those black presentations were the flicker of combo5 (58 of 152 jobs).
-            std::cout << "CHAIN_PRESENT none (flip_base=0x" << std::hex << present_base << std::dec << " not rendered by this job): screen kept\n";
+            REPLAY_LOG << "CHAIN_PRESENT none (flip_base=0x" << std::hex << present_base << std::dec << " not rendered by this job): screen kept\n";
             hash = "kept";
         }
 #else
         (void)best_dump;
+        if (present_id >= 0) REPLAY_SUMMARY << "CHAIN_PRESENT " << registry.describe(present_id) << "\n";
         if (!dump_prefix.empty() && present_id < 0) {
             // Same rule as the console: nothing rendered into the flip buffer -> clean black 1920x1080.
             std::string pp = "P6\n1920 1080\n255\n";
@@ -1007,7 +1008,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             po.write(pp.data(), static_cast<std::streamsize>(pp.size()));
         }
 #endif
-        std::cout << "CHAIN_SUMMARY draws=" << stats.draws << " drawn=" << stats.drawn << " skipped=" << stats.skipped
+        REPLAY_SUMMARY << "CHAIN_SUMMARY draws=" << stats.draws << " drawn=" << stats.drawn << " skipped=" << stats.skipped
                   << " tex_from_rt=" << stats.rt_sampled << " tex_from_guest=" << stats.guest_sampled
                   << " tex_dummy=" << stats.dummy_sampled << " cube_ok=" << stats.cube_sampled << " cube_fail=" << stats.cube_failed << " dispatches_not_executed=" << stats.dispatches_seen << "\n";
         if (cache) {
@@ -1032,13 +1033,13 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 key = key.substr(0, key.find(" base="));
                 if (f.rfind("[cause=", 0) == 0) key = f.substr(0, f.find(']') + 1);
                 ++by_cause[key];
-                if (shown < 12) { std::cout << "CHAIN_FAIL " << f << "\n"; ++shown; }
+                if (shown < 12) { REPLAY_LOG << "CHAIN_FAIL " << f << "\n"; ++shown; }
             }
-            if (stats.failures.size() > shown) std::cout << "CHAIN_FAIL ... " << (stats.failures.size() - shown) << " more\n";
-            for (const auto& [k, c] : by_cause) std::cout << "CHAIN_FAIL_TOTAL " << c << " x " << k << "\n";
+            if (stats.failures.size() > shown) REPLAY_LOG << "CHAIN_FAIL ... " << (stats.failures.size() - shown) << " more\n";
+            for (const auto& [k, c] : by_cause) REPLAY_LOG << "CHAIN_FAIL_TOTAL " << c << " x " << k << "\n";
             unsigned long long pool_used = 0, pool_reserved = 0;
             upload_pool_usage(&pool_used, &pool_reserved);
-            std::cout << "CHAIN_POOL used=" << pool_used << " reserved=" << pool_reserved << " cap=" << upload_pool_cap()
+            REPLAY_LOG << "CHAIN_POOL used=" << pool_used << " reserved=" << pool_reserved << " cap=" << upload_pool_cap()
                       << " tex_reused=" << stats.tex_reused << " tex_uploaded=" << (stats.guest_sampled - stats.tex_reused)
                       << " tex_dummy=" << stats.dummy_sampled << "\n";
         }
@@ -1049,10 +1050,10 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 if (sampled_bases.count(base)) ++read_by_draws;
                 if (registry.find_color(base, 0xffffffffu) >= 0) ++rt_bases;
             }
-            std::cout << "CHAIN_CS draws_reading_compute_written_buffers=" << draws_after_cs_buffer << " dispatches=" << stats.dispatches_seen << " distinct_storage_images=" << cs_written.size()
+            REPLAY_LOG << "CHAIN_CS draws_reading_compute_written_buffers=" << draws_after_cs_buffer << " dispatches=" << stats.dispatches_seen << " distinct_storage_images=" << cs_written.size()
                       << " read_by_draw_textures=" << read_by_draws << " also_render_targets=" << rt_bases << "\n";
         }
-        std::cout << "CHAIN_CAUSES dummy_textures compute_written=" << cause_compute << " outside_capture=" << cause_outside
+        REPLAY_LOG << "CHAIN_CAUSES dummy_textures compute_written=" << cause_compute << " outside_capture=" << cause_outside
                   << " format_unsupported=" << cause_format << " other=" << cause_other << "\n";
         finish();
         if (cache) cache->evict_idle();

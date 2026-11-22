@@ -658,6 +658,10 @@ static int wpf_has(uint64_t w, const char *k) {   /* ASCII substring in a guest 
     return 0;
 }
 static void wpf_trace(const char *fn, uint64_t fmt, uint64_t out) {
+#if defined(__SWITCH__) && defined(LIFT_GFX)
+    extern int lift_diag_enabled(void);
+    if (!lift_diag_enabled()) return;
+#endif
     static unsigned keyed;
     int key = wpf_has(out, "Shader") || wpf_has(out, "rror") || wpf_has(out, "ail") ||
               wpf_has(out, "arn") || wpf_has(out, "ssert") || wpf_has(out, "issing");

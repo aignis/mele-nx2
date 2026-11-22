@@ -1,3 +1,4 @@
+#include "lift_diag.h"
 /* Cooperative guest threads (fibers) for the lifted corpus: NRO + host bench.
  * Replaces runtime/bare/threads.c (not edited). Same model: every guest thread owns a host
  * stack and a guest stack, and blocking HLE calls hand the CPU to the next runnable one.
@@ -70,9 +71,9 @@ void lift_stack_report(void) {
         while (off < HOST_STACK_SIZE && b[off] == 0xA5) off++;
         unsigned used = HOST_STACK_SIZE - off;
         if (used > maxused) { maxused = used; maxslot = i; }
-        printf("LIFT_STACK slot=%d used=%u of=%u\n", i, used, (unsigned)HOST_STACK_SIZE);
+        LIFT_DIAG_PRINTF("LIFT_STACK slot=%d used=%u of=%u\n", i, used, (unsigned)HOST_STACK_SIZE);
     }
-    printf("LIFT_STACK_MAX slot=%d used=%u of=%u\n", maxslot, maxused, (unsigned)HOST_STACK_SIZE);
+    LIFT_DIAG_PRINTF("LIFT_STACK_MAX slot=%d used=%u of=%u\n", maxslot, maxused, (unsigned)HOST_STACK_SIZE);
 }
 #endif
 unsigned long long lift_quota_yields, lift_quota_skipped_hle;
@@ -93,13 +94,13 @@ void lift_quota_tick(void) {
     if ((lift_quota_yields & 0x3fffu) == 0) lift_stack_report();
 #endif
     if (lift_quota_yields <= 16u || (lift_quota_yields & 0xffffu) == 0)
-        printf("LIFT_QUOTA_YIELD n=%llu slot=%d\n", lift_quota_yields, g_current_idx);
+        LIFT_DIAG_PRINTF("LIFT_QUOTA_YIELD n=%llu slot=%d\n", lift_quota_yields, g_current_idx);
     me1_yield();
 }
 
 static void thread_event(const char *kind, int slot, int aux) {
     if (g_thread_events < 4096u)
-        printf("HOST_THREAD_EVENT n=%u kind=%s slot=%d aux=%d\n", ++g_thread_events, kind, slot, aux);
+        LIFT_DIAG_PRINTF("HOST_THREAD_EVENT n=%u kind=%s slot=%d aux=%d\n", ++g_thread_events, kind, slot, aux);
 }
 
 static int has_runnable_other(int cur) {
@@ -118,7 +119,7 @@ void me1_threads_init(uint64_t tls_base) {
         const char *q = getenv("ME1_YIELD_QUOTA");
         if (q && *q) lift_yield_quota = (unsigned)strtoul(q, NULL, 0);
         g_quota_left = lift_yield_quota ? lift_yield_quota : 0xffffffffu;
-        printf("LIFT_YIELD_QUOTA %u\n", lift_yield_quota);
+        LIFT_DIAG_PRINTF("LIFT_YIELD_QUOTA %u\n", lift_yield_quota);
     }
     for (int i = 0; i < THREAD_MAX; i++) g_threads[i].state = TH_FREE;
 }
@@ -127,14 +128,14 @@ static ThreadCtx *slot_ctx(int idx) { return idx < 0 ? &g_main_ctx : &g_threads[
 static void thread_start(void) {
     Thread *t = &g_threads[g_current_idx];
     t->run_count++;
-    printf("LIFT_THREAD start slot=%d run=%u fn=0x%llx arg=0x%llx\n", g_current_idx, t->run_count,
+    LIFT_DIAG_PRINTF("LIFT_THREAD start slot=%d run=%u fn=0x%llx arg=0x%llx\n", g_current_idx, t->run_count,
            (unsigned long long)t->guest_fn, (unsigned long long)t->guest_arg);
     t->state = TH_RUNNING;
     uint64_t host_fn = (uint64_t)(uintptr_t)recomp_lookup_guest(t->guest_fn);
     if (host_fn) t->result = call_guest_thread(host_fn, (uint64_t)(uintptr_t)guest, t->guest_sp, t->tls_off, t->guest_arg);
-    else printf("LIFT_THREAD no_lifted_code fn=0x%llx\n", (unsigned long long)t->guest_fn);
+    else fprintf(stderr, "LIFT_THREAD no_lifted_code fn=0x%llx\n", (unsigned long long)t->guest_fn);
     t->state = t->detached ? TH_FREE : TH_DONE;
-    printf("LIFT_THREAD done slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)t->result);
+    LIFT_DIAG_PRINTF("LIFT_THREAD done slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)t->result);
     for (;;) me1_yield();
 }
 
@@ -199,11 +200,11 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
         t->ctx.gpr[8] = tls;
         t->ctx.gpr[9] = (uint64_t)(uintptr_t)guest;
         t->state = TH_RUNNABLE;
-        printf("LIFT_THREAD created slot=%d fn=0x%llx\n", i, (unsigned long long)fn);
+        LIFT_DIAG_PRINTF("LIFT_THREAD created slot=%d fn=0x%llx\n", i, (unsigned long long)fn);
         thread_event("created", i, (int)(fn & 0x7fffffff));
         return i;
     }
-    printf("LIFT_THREAD create_failed no free slot\n");
+    fprintf(stderr, "LIFT_THREAD create_failed no free slot\n");
     return -1;
 }
 
@@ -236,7 +237,7 @@ void me1_time_yield(uint64_t value) {
     g_time_calls++;
     if ((g_time_calls & 63u) == 0 || g_time_same >= 4u) {
         if (g_time_yields < 16u)
-            printf("HOST_TIME_YIELD n=%u slot=%d value=0x%llx same=%u\n", ++g_time_yields,
+            LIFT_DIAG_PRINTF("HOST_TIME_YIELD n=%u slot=%d value=0x%llx same=%u\n", ++g_time_yields,
                    me1_current_slot(), (unsigned long long)value, g_time_same);
         me1_yield();
     }
@@ -259,7 +260,7 @@ int me1_sema_create(int initial) {
         thread_event("sema_create", me1_current_slot(), i);
         return i;
     }
-    { static unsigned fails; if (fails++ < 5) printf("LIFT_SEMA create_failed table full (SEMA_MAX=%d)\n", SEMA_MAX); }
+    { static unsigned fails; if (fails++ < 5) fprintf(stderr, "LIFT_SEMA create_failed table full (SEMA_MAX=%d)\n", SEMA_MAX); }
     return -1;
 }
 int me1_sema_signal(int id) { if (id <= 0 || id >= SEMA_MAX || !g_semas[id].used) return -1; g_semas[id].count++; thread_event("sema_signal", me1_current_slot(), id); return 0; }
@@ -293,7 +294,7 @@ void me1_thread_exit(uint64_t result) {
     Thread *t = &g_threads[g_current_idx];
     t->result = result;
     t->state = t->detached ? TH_FREE : TH_DONE;
-    printf("LIFT_THREAD exit slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)result);
+    LIFT_DIAG_PRINTF("LIFT_THREAD exit slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)result);
     for (;;) me1_yield();
 }
 

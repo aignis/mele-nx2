@@ -49,7 +49,7 @@ static int wait_ready(uint64_t packet, uint32_t n, uint64_t *poll) {
     if (!(control & 0x10)) return 1; /* register waits are not modelled */
     uint64_t addr = ((uint64_t)(high & 0xffffu) << 32) | (low & ~3u);
     *poll = addr;
-    if (!valid(addr, 4)) { printf("[pm4] invalid WAIT_REG_MEM address=0x%llx\n", (unsigned long long)addr); return 1; }
+    if (!valid(addr, 4)) { fprintf(stderr, "[pm4] invalid WAIT_REG_MEM address=0x%llx\n", (unsigned long long)addr); return 1; }
     uint32_t value = __atomic_load_n((uint32_t *)(void *)(guest + addr), __ATOMIC_ACQUIRE);
     /* POLL_ADDRESS_LO[1:0] selects byte swap (AMD PM4 WAIT_REG_MEM). */
     switch (low & 3u) {
@@ -88,7 +88,7 @@ void lift_pm4_resume(void) {
                     me1_yield();
                     continue;
                 }
-                printf("[pm4] WAIT_REG_MEM timeout addr=0x%llx pc=0x%llx\n", (unsigned long long)addr, (unsigned long long)p);
+                fprintf(stderr, "[pm4] WAIT_REG_MEM timeout addr=0x%llx pc=0x%llx\n", (unsigned long long)addr, (unsigned long long)p);
             }
             job->waiting = 0;
             f->pc += n + 1;
@@ -108,7 +108,7 @@ void lift_pm4_resume(void) {
 int lift_pm4_batch_prepare(LiftPm4Batch *batch, uint64_t addr, uint32_t dwords) {
     if (!valid(addr, 4ull * dwords)) return -1;
     Job *j = calloc(1, sizeof *j);
-    if (!j) { printf("[pm4] cannot allocate queued submit\n"); return -1; }
+    if (!j) { fprintf(stderr, "[pm4] cannot allocate queued submit\n"); return -1; }
     j->depth = 1; j->frames[0] = (Frame){addr, dwords, 0};
     if (batch->tail) ((Job *)batch->tail)->next = j; else batch->head = j;
     batch->tail = j;

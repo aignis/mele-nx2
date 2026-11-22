@@ -25,6 +25,7 @@
 #include <unistd.h>
 #include "lift_guest_arena.h"
 #include "lift_hle_io.h"
+#include "lift_diag.h"
 
 /* AppletDisplay launch order follows switchbrew/switch-examples,
  * applet/libapplets/software-keyboard. libounce supplies the same API. */
@@ -59,12 +60,12 @@ int me1_swkbd_open(const uint16_t *text, uint32_t max_units) {
 
     Result rc = swkbdInlineCreate(&g_name_keyboard);
     if (R_FAILED(rc)) {
-        printf("IME_NAME swkbd create rc=0x%x\n", (unsigned)rc);
+        fprintf(stderr, "IME_NAME swkbd create rc=0x%x\n", (unsigned)rc);
         return 0;
     }
     rc = swkbdInlineLaunchForLibraryApplet(&g_name_keyboard, SwkbdInlineMode_AppletDisplay, 0);
     if (R_FAILED(rc)) {
-        printf("IME_NAME swkbd launch rc=0x%x\n", (unsigned)rc);
+        fprintf(stderr, "IME_NAME swkbd launch rc=0x%x\n", (unsigned)rc);
         swkbdInlineClose(&g_name_keyboard);
         return 0;
     }
@@ -91,12 +92,12 @@ int me1_swkbd_poll(uint16_t *text, uint32_t max_units) {
     SwkbdState state = SwkbdState_Inactive;
     Result rc = swkbdInlineUpdate(&g_name_keyboard, &state);
     if (R_FAILED(rc)) {
-        printf("IME_NAME swkbd update rc=0x%x\n", (unsigned)rc);
+        fprintf(stderr, "IME_NAME swkbd update rc=0x%x\n", (unsigned)rc);
         return ME1_SWKBD_FAILED;
     }
     if (!g_name_shown && state == SwkbdState_Shown) {
         g_name_shown = 1;
-        puts("IME_NAME swkbd shown");
+        LIFT_DIAG_PUTS("IME_NAME swkbd shown");
     }
     if (g_name_reply == ME1_SWKBD_ACCEPTED) {
         size_t length = 0;
@@ -113,7 +114,7 @@ int me1_swkbd_poll(uint16_t *text, uint32_t max_units) {
 
 int me1_swkbd_close(void) {
     Result rc = swkbdInlineClose(&g_name_keyboard);
-    if (R_FAILED(rc)) printf("IME_NAME swkbd close rc=0x%x\n", (unsigned)rc);
+    if (R_FAILED(rc)) fprintf(stderr, "IME_NAME swkbd close rc=0x%x\n", (unsigned)rc);
     return R_SUCCEEDED(rc);
 }
 
@@ -179,6 +180,10 @@ static uint64_t g_entry_rax;
 
 /* Every mark: SD .partial (open+append+close), debug string, stdout (ring -> .log / nxlink). */
 static void mark(const char *s) {
+    if (!lift_diag_enabled()) {
+        if (strstr(s, "FAIL") || strstr(s, "ERROR")) fprintf(stderr, "%s\n", s);
+        return;
+    }
     lift_early_mark(s);
     printf("%s\n", s);
     fflush(stdout);
@@ -186,6 +191,7 @@ static void mark(const char *s) {
 }
 /* fmt takes up to two %ld */
 static void markf(const char *fmt, long a, long b) {
+    if (!lift_diag_enabled()) return;
     char m[160];
     snprintf(m, sizeof m, fmt, a, b);
     mark(m);
@@ -344,6 +350,9 @@ idle:
 #ifdef LIFT_SHEPARD_TRACE
     uint64_t last_hid = 0;
 #endif
+#ifdef LIFT_GFX
+    int diag_chord = 0;
+#endif
     for (;;) {
         padUpdate(&pad);
         if (padGetButtonsDown(&pad) & HidNpadButton_Plus) break;
@@ -351,12 +360,23 @@ idle:
             HidAnalogStickState l = padGetStickPos(&pad, 0), r = padGetStickPos(&pad, 1);
             g_hid_lx = l.x; g_hid_ly = l.y; g_hid_rx = r.x; g_hid_ry = r.y;
             uint64_t hid = padGetButtons(&pad);
+#ifdef LIFT_GFX
+            const uint64_t diag_buttons = HidNpadButton_StickL | HidNpadButton_StickR;
+            if (!me1_ime_active() && (hid & diag_buttons) == diag_buttons && !diag_chord) {
+                diag_chord = 1;
+                lift_diag_toggle();
+            }
+            if (diag_chord) {
+                if (!(hid & diag_buttons)) diag_chord = 0;
+                hid &= ~diag_buttons;
+            }
+#endif
 #ifdef LIFT_SHEPARD_TRACE
             if (hid != last_hid) {
                 struct timespec ts;
                 clock_gettime(CLOCK_MONOTONIC, &ts); /* same clock as OrbisPadData's timestamp */
                 g_hid_buttons = hid;
-                printf("SHEPARD_HID us=%llu from=0x%llx to=0x%llx\n",
+                LIFT_DIAG_PRINTF("SHEPARD_HID us=%llu from=0x%llx to=0x%llx\n",
                        (unsigned long long)ts.tv_sec * 1000000ull + (unsigned long long)ts.tv_nsec / 1000u,
                        (unsigned long long)last_hid, (unsigned long long)hid);
                 last_hid = hid;

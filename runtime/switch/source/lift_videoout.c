@@ -1,3 +1,4 @@
+#include "lift_diag.h"
 /* libSceVideoOut for the lifted runtime (NRO and AArch64 host bench), outside runtime/bare.
  *
  * host_shim_hit (lift_dispatch.c) offers every HLE name to lift_videoout_dispatch() before
@@ -157,7 +158,7 @@ static uint64_t vo_open(const uint64_t *a) {
     reset_port();
     vo.open = 1;
     vo.t0_ns = vo_now_ns();
-    printf("[vo2] Open handle=1 labels=0x%llx\n", (unsigned long long)vo.labels);
+    LIFT_DIAG_PRINTF("[vo2] Open handle=1 labels=0x%llx\n", (unsigned long long)vo.labels);
     return 1;
 }
 
@@ -187,7 +188,7 @@ static uint64_t vo_register(const uint64_t *a) {
         vo.slot_group[start + i] = g;
         vo.slot_addr[start + i] = get64(addrs + 8u * (unsigned)i);
         label_set(start + i, 0);        /* registering resets the flip label */
-        printf("[vo2] RegisterBuffers slot=%d addr=0x%llx group=%d %ux%u pitch=%u\n", start + i,
+        LIFT_DIAG_PRINTF("[vo2] RegisterBuffers slot=%d addr=0x%llx group=%d %ux%u pitch=%u\n", start + i,
                (unsigned long long)vo.slot_addr[start + i], g, width, get32(attr + 16), pitch);
     }
     return (uint64_t)g;

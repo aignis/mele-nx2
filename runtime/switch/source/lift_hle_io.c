@@ -2,6 +2,7 @@
  * See lift_hle_io.h for provenance (shadPS4 semantics) and the verification caveat. */
 #include "lift_hle_io.h"
 #include "overlay.h"
+#include "lift_diag.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -46,6 +47,8 @@ extern void overlay_ime_name(const char *name) __attribute__((weak));
 extern int me1_swkbd_open(const uint16_t *, uint32_t) __attribute__((weak));
 extern int me1_swkbd_poll(uint16_t *, uint32_t) __attribute__((weak));
 extern int me1_swkbd_close(void) __attribute__((weak));
+static int g_ime_active;
+int me1_ime_active(void) { return __atomic_load_n(&g_ime_active, __ATOMIC_RELAXED); }
 /* user service */
 static int us_inited, us_login_pending;
 /* audio */
@@ -60,6 +63,7 @@ void me1_io_reset(void) {
     pad_inited = pad_opened = 0;
     if (ime.native) me1_swkbd_close();
     memset(&ime, 0, sizeof ime);
+    __atomic_store_n(&g_ime_active, 0, __ATOMIC_RELAXED);
     if (overlay_ime_name) overlay_ime_name(NULL);
     us_inited = us_login_pending = 0;
     audio_inited = 0;
@@ -176,13 +180,13 @@ static void ime_finish(uint32_t endstatus) {
     ime.endstatus = endstatus;
     ime.status = IME_FINISHED;
     ime.flip_pending = 1;
-    printf("IME_NAME finished endstatus=%u backend=%s\n", endstatus, ime.native ? "swkbd" : "internal");
+    LIFT_DIAG_PRINTF("IME_NAME finished endstatus=%u backend=%s\n", endstatus, ime.native ? "swkbd" : "internal");
 }
 
 void me1_ime_note_flip(uint64_t flip) {
     if (!ime.flip_pending) return;
     ime.flip_pending = 0;
-    printf("IME_NAME first_flip=%llu endstatus=%u\n", (unsigned long long)flip, ime.endstatus);
+    LIFT_DIAG_PRINTF("IME_NAME first_flip=%llu endstatus=%u\n", (unsigned long long)flip, ime.endstatus);
 }
 
 static uint32_t ime_input(uint32_t buttons) {
@@ -318,7 +322,7 @@ static void ime_internal_open(void) {
     ime.armed = !(initial & IME_BUTTONS);
     ime.suppressed = (ime.suppressed | IME_BUTTONS) & initial;
     if (overlay_ime_name) overlay_ime_name(label);
-    puts("IME_NAME opened backend=internal");
+    LIFT_DIAG_PUTS("IME_NAME opened backend=internal");
 }
 
 static int ime_close_native(void) {
@@ -343,9 +347,10 @@ static uint64_t ime_init(uint8_t *guest, uint64_t size, uint64_t param) {
     memcpy(ime.text, guest + buffer, max_units * sizeof(uint16_t));
     ime.text[max_units] = 0;
     ime.status = IME_RUNNING;
+    __atomic_store_n(&g_ime_active, 1, __ATOMIC_RELAXED);
     ime.native = me1_swkbd_open && me1_swkbd_poll && me1_swkbd_close &&
                  me1_swkbd_open(ime.text, max_units);
-    if (ime.native) puts("IME_NAME opened backend=swkbd");
+    if (ime.native) LIFT_DIAG_PUTS("IME_NAME opened backend=swkbd");
     else ime_internal_open();
     return 0;
 }
@@ -365,7 +370,7 @@ static void ime_poll_native(uint8_t *guest, uint64_t size) {
     } else {
         memcpy(ime.text, guest + ime.buffer, ime.max_units * sizeof(uint16_t));
         ime.text[ime.max_units] = 0;
-        puts("IME_NAME swkbd failed, reverting to internal");
+        fprintf(stderr, "IME_NAME swkbd failed, reverting to internal\n");
         ime_internal_open();
     }
     ime.native = 0;
@@ -407,6 +412,7 @@ static int ime_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_
         else if (ime.status != IME_FINISHED) result = IME_NOT_FINISHED;
         else {
             ime.status = IME_NONE;
+            __atomic_store_n(&g_ime_active, 0, __ATOMIC_RELAXED);
             if (overlay_ime_name) overlay_ime_name(NULL);
         }
     } else if (is(name, "sceImeDialogAbort")) {

@@ -117,6 +117,7 @@ int me1_swkbd_open(const uint16_t *text, uint32_t max_units);
 int me1_swkbd_poll(uint16_t *text, uint32_t max_units);
 int me1_swkbd_close(void);
 void me1_ime_note_flip(uint64_t flip);
+int me1_ime_active(void);
 
 /* Returns 1 and sets *ret when `name` is a scePad, sceAudioOut or sceUserService import.
  * a[] uses the shim argument order: a[5]=RDI a[4]=RSI a[3]=RDX a[2]=RCX a[10]=R8 a[11]=R9. */

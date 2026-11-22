@@ -1,3 +1,4 @@
+#include "lift_diag.h"
 /* Kernel event queues (kqueue) for the lifted runtime (NRO and AArch64 host bench), outside
  * runtime/bare.
  *
@@ -225,7 +226,7 @@ static uint64_t wait_equeue(const uint64_t *a) {
         if (deadline && now_ns() >= deadline) break;               /* timeout */
         if (!deadline && !me1_has_runnable_other() && !has_vblank_source(qi)) {
             if (lift_equeue_deadlocks++ < 16)
-                printf("LIFT_EQUEUE_DEADLOCK eq=0x%llx name=%s events=%d: infinite wait, nothing can trigger\n",
+                fprintf(stderr, "LIFT_EQUEUE_DEADLOCK eq=0x%llx name=%s events=%d: infinite wait, nothing can trigger\n",
                        (unsigned long long)RDI, q[qi].name, q[qi].n);
             break;
         }
@@ -246,7 +247,7 @@ static uint64_t create_equeue(const uint64_t *a) {
         q[i].used = 1;
         memcpy(q[i].name, guest + name, len);
         put64(eqp, EQ_BASE + (uint64_t)i);
-        printf("[eq2] create h=0x%llx name=%s\n", (unsigned long long)(EQ_BASE + (uint64_t)i), q[i].name);
+        LIFT_DIAG_PRINTF("[eq2] create h=0x%llx name=%s\n", (unsigned long long)(EQ_BASE + (uint64_t)i), q[i].name);
         return K_OK;
     }
     return K_ENOMEM;
@@ -300,7 +301,7 @@ int lift_equeue_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
             else if (qi < 0) r = VO_E_INVALID_EVENT_QUEUE;
             else {
                 r = add_event(qi, flip ? VO_EV_FLIP : VO_EV_VBLANK, F_VIDEOOUT, 0, RDX, (int32_t)RSI);
-                printf("[eq2] %s eq=0x%llx handle=%d udata=0x%llx\n", n, (unsigned long long)RDI,
+                LIFT_DIAG_PRINTF("[eq2] %s eq=0x%llx handle=%d udata=0x%llx\n", n, (unsigned long long)RDI,
                        (int32_t)RSI, (unsigned long long)RDX);
             }
         }
