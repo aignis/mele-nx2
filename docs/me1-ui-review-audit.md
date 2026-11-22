@@ -598,3 +598,42 @@ El bloque de shaders anterior queda cerrado a revision segun respuesta del
 orquestador; 0498 es negativo de captura fallida y pgm_hash/OpString son diagnosticos.
 No se amplian shaders ni M1/WorkScope en este bloque. Detalles y evidencia en
 docs/mmx-integration-20261122.md y docs/mmx-integration-results.json.
+
+### M1 y tiempos por fase: corte local posterior a 2edcc72
+
+Estado: implementado y comprobado localmente por E1; revision independiente y
+medicion real Switch pendientes. Reutiliza GuestTextureCache/reserve/retire,
+SampledTex y WorkScope existentes. No se introduce cache paralela ni se acredita
+sustitucion por TextureCache/PageManager upstream: esa deuda queda abierta y E3
+mantiene su experimento separado. Default16MiB se conserva; configuracion explicita
+0..4096MiB mediante entorno o /me1/texture-cache-mib.txt en Switch.
+
+El presupuesto solo acota GPU retenida + snapshots host; el trabajo actual puede
+necesitar transitorios por encima del limite. Contadores GPU vivos, acumulados de
+reservas/liberaciones y pico GPU estan separados. Pico combinado es observado en
+puntos del pipeline e incluye capacidades host rastreadas, no todo el heap/driver.
+CPU y pared son intervalos exclusivos del hilo worker, no tiempo GPU ni CPU de
+otros hilos. RAM/DIAG OFF conserva contadores y vuelca al salir, incluyendo fallos.
+
+Banco PC: 30 jobs alternados por presupuesto, 24 calientes; readbacks y verificacion
+posteriores. Pasan 16 hashes generales, 26 PPM completos por cada uno de 0/16/64/256,
+recreacion de contexto y memoria cero al limpiar. Paquete propio: cero traducciones
+en los bancos. Durante 24 jobs calientes, 0MiB sube 1.577.774.304B; 16/64 suben
+1.574.628.576B; 256 sube 12.583.008B con 804 aciertos. A 256 quedan 229.251.136B
+retenidos y mediana pared 54,374ms frente a 577,422ms a cero. Esto NO acredita FPS
+ni el mismo consumo en consola; hubo carga externa no controlada. Son referencias
+correlacionadas del renderer incompleto, no imagen definitiva correcta del juego.
+
+Objetos renderer/runtime I/O compilan para Switch. Banco AArch64 de serializacion
+RAM con DIAG OFF pasa, sin I/O antes del dump; sus valores >4GiB son sinteticos,
+no una prueba de reservas reales de ese tamano. Fuentes, hashes EOL distinguidos,
+comandos, tablas, limites y logs: docs/m1-texture-budget.md y m1-budget-results.json;
+datos completos en out/m1-budget-final-v2. El primer parser fallo por intercalado
+stdout/stderr; corregido flush solo de la linea PC y repetido en directorio nuevo.
+
+No cierra F1/F4, ownership guest, compute general ni estabilidad de consola.
+El fallo real flip896 sigue sin corroborarse con la sonda; no se atribuye al pico
+PM4 de flip2268 ni al presupuesto de texturas. El fallo inicial del submit PC
+upstream tampoco tiene causa demostrada; identidad es una incompatibilidad
+identificada, no diagnostico acreditado (#304). F22 y FTP permanecen intactos.
+Siguiente bloque E1: enlace CPU completo con procedencia durante build y contratos.

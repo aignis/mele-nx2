@@ -1,0 +1,246 @@
+{
+  "base": "431b475",
+  "patch": "flush PC-only telemetry record; reusable benchmark --reuse validated against binary/package hashes",
+  "scope": "M1 retention policy and metrics on existing replay cache; no upstream backend replacement",
+  "configuration": {
+    "env": "ME1_TEXTURE_CACHE_MIB",
+    "switch_file": "sdmc:/me1/texture-cache-mib.txt",
+    "default_mib": 16,
+    "range_mib": [
+      0,
+      4096
+    ],
+    "applies_to": "retained sampled images plus source snapshot capacities; transient allocations not capped"
+  },
+  "results": {
+    "0": {
+      "warm_jobs": 24,
+      "hits": 0,
+      "uploads": 852,
+      "upload_bytes": 1577774304,
+      "allocations": 900,
+      "frees": 900,
+      "gpu_allocated": 1908719616,
+      "gpu_freed": 1908719616,
+      "evictions": 0,
+      "median_wall_ms": 577.4217,
+      "median_worker_cpu_ms": 421.875,
+      "retained_bytes": 0,
+      "gpu_live_bytes": 0,
+      "source_live_bytes": 0,
+      "gpu_peak_bytes": 79119360,
+      "tracked_observed_peak_bytes": 85869568,
+      "verified_images": 26,
+      "after_release_gpu": 0,
+      "after_release_source": 0
+    },
+    "16": {
+      "warm_jobs": 24,
+      "hits": 12,
+      "uploads": 840,
+      "upload_bytes": 1574628576,
+      "allocations": 888,
+      "frees": 888,
+      "gpu_allocated": 1905573888,
+      "gpu_freed": 1905573888,
+      "evictions": 216,
+      "median_wall_ms": 577.6307,
+      "median_worker_cpu_ms": 445.3125,
+      "retained_bytes": 16777216,
+      "gpu_live_bytes": 8388608,
+      "source_live_bytes": 8388608,
+      "gpu_peak_bytes": 79119360,
+      "tracked_observed_peak_bytes": 102548512,
+      "verified_images": 26,
+      "after_release_gpu": 0,
+      "after_release_source": 0
+    },
+    "64": {
+      "warm_jobs": 24,
+      "hits": 12,
+      "uploads": 840,
+      "upload_bytes": 1574628576,
+      "allocations": 888,
+      "frees": 888,
+      "gpu_allocated": 1905573888,
+      "gpu_freed": 1905573888,
+      "evictions": 672,
+      "median_wall_ms": 579.9149,
+      "median_worker_cpu_ms": 437.5,
+      "retained_bytes": 66467904,
+      "gpu_live_bytes": 33221120,
+      "source_live_bytes": 33246784,
+      "gpu_peak_bytes": 79119360,
+      "tracked_observed_peak_bytes": 125879328,
+      "verified_images": 26,
+      "after_release_gpu": 0,
+      "after_release_source": 0
+    },
+    "256": {
+      "warm_jobs": 24,
+      "hits": 804,
+      "uploads": 48,
+      "upload_bytes": 12583008,
+      "allocations": 72,
+      "frees": 72,
+      "gpu_allocated": 113258496,
+      "gpu_freed": 113258496,
+      "evictions": 24,
+      "median_wall_ms": 54.3744,
+      "median_worker_cpu_ms": 46.875,
+      "retained_bytes": 229251136,
+      "gpu_live_bytes": 114674176,
+      "source_live_bytes": 114576960,
+      "gpu_peak_bytes": 118868992,
+      "tracked_observed_peak_bytes": 234685472,
+      "verified_images": 26,
+      "after_release_gpu": 0,
+      "after_release_source": 0
+    }
+  },
+  "reference_images": 16,
+  "zero_shader_translations_in_budget_runs": true,
+  "readbacks_excluded_from_measured_jobs": true,
+  "warm_phase_records_per_budget": 264,
+  "RAM": "DIAG OFF: no fopen until explicit dump; >4GiB values are synthetic serialization controls, not actual allocation",
+  "sources": [
+    {
+      "path": "renderer/replay/me1_replay.cpp",
+      "checkout_sha256": "79705ee7352f4adc45298f442f95015dd1e4ec9c335f19b2e141b64e333cd9ed",
+      "normalized_git_blob": "2a0a49314394236bdf82f4bf3cfefdfbca80de6c"
+    },
+    {
+      "path": "renderer/replay/me1_rt_chain.inc",
+      "checkout_sha256": "0d182e09321a16d5370d3adfa69973a523483baa28ddfcdaee4770fd246ff2aa",
+      "normalized_git_blob": "d0a0a1a1ec3b5140c6db18768ca4420fa8b98fc8"
+    },
+    {
+      "path": "renderer/replay/work_profile.h",
+      "checkout_sha256": "374df333bd409d3a3af819081c38eefd64b9d9bbfb8cd43a39bbf45ff0f2e7f7",
+      "normalized_git_blob": "5491bfe324695918c5985f7529a74635320ddf89"
+    },
+    {
+      "path": "runtime/switch/source/lift_diag.h",
+      "checkout_sha256": "36cceccb6e31c06f23f2e43415d4bf69dfa7b64e6286f256e3ac281dcb5779b6",
+      "normalized_git_blob": "8934c0a69f42c2d762965c7dafbe605a80d01882"
+    },
+    {
+      "path": "runtime/switch/source/lift_nro_io.c",
+      "checkout_sha256": "5d286985d7e8dfa9d3d18b65c08ce466c543201f4a40e2955a89b655400d5ae2",
+      "normalized_git_blob": "ea930ae96b41ca1eee332edeb79ba15c01eb6ebc"
+    },
+    {
+      "path": "runtime/switch/test/test_movie_fallback.c",
+      "checkout_sha256": "e6ada0638e1792253311178137215f40a818b6056b6e949cf1b90b039368c123",
+      "normalized_git_blob": "40bf10a69f0e102cd5b35114005baa629b2dba9b"
+    },
+    {
+      "path": "runtime/switch/test/mock/switch.h",
+      "checkout_sha256": "f645b692704d4af0b4abfb7543d0fb8c1c6bf6e0a66efeb3703d24270f80b10d",
+      "normalized_git_blob": "e0d53912485fffe08ae5e23ff614db1b59278344"
+    },
+    {
+      "path": "runtime/switch/test/mock/sys/iosupport.h",
+      "checkout_sha256": "07eb80c56a47f5a433196856a1cab250140416d5868482db3beeb0a5ba5350aa",
+      "normalized_git_blob": "eaf70f0b52794ccabc433d2ceb6a83cbba464f51"
+    },
+    {
+      "path": "scripts/check_texture_budget_pc.py",
+      "checkout_sha256": "814a8eb14f7e711375c1a213710b19fa86f6badf1f4a36080009db5b0451bfcd",
+      "normalized_git_blob": "feabacf81ed9d351a0b6bc3121e40fa919763aae"
+    },
+    {
+      "path": "scripts/check_m1_switch.sh",
+      "checkout_sha256": "4778d7dd6f12a11757c1e8b324804cb94d8e48a2425277d099bf79bf21f1fc58",
+      "normalized_git_blob": "2deabc69d1c5ae91ff66e8d013d40b97aadf949c"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\me1_replay.exe",
+      "bytes": 2727936,
+      "sha256": "767db4f6ef3e253b994408520dac725a5acc5ea37c168bf6952feb6ecc30382c"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\current-pc.me1spk",
+      "bytes": 1727788,
+      "sha256": "f6560a49c61deca7ea4404d25e4a9df00aedbc14376eca821001d29bb6f383e0"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\generation.txt",
+      "bytes": 19558,
+      "sha256": "5bee1ac38db618f27df7d48791bdd97ae47d627366a44cbd483ad23ee3ff4485"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\results.json",
+      "bytes": 108844,
+      "sha256": "c7b53624672bed47c831ca1a2deacab3e12e6d1636af6aa8fd42058a1ee3c818"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\run.txt",
+      "bytes": 1372,
+      "sha256": "6a9b0fed60f95f7267399fd573e8b1f40faa81600d30fccc89733741a39a5fe3"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\extend.txt",
+      "bytes": 538,
+      "sha256": "979ee5dd02b9cdedec5edfbc2480b72d6f6c1620382b3a18b9d2d5993b73f5c0"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final\\ram-versioned.txt",
+      "bytes": 9312,
+      "sha256": "3a49c29832e9d193359be323132bd3687187465ec961d5d43ca8d6d428d23e8c"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-0.txt",
+      "bytes": 39130,
+      "sha256": "39979edd511df84236d4ddacd109bd48b2365a1e15da6ee7d841d0ec2103da69"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-16.txt",
+      "bytes": 39994,
+      "sha256": "df5c747118dd9c8bb304f5b7cbd2c69ff81e839df09fa46c66c7efdff19f2fdf"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-64.txt",
+      "bytes": 40000,
+      "sha256": "0baebb2e0e9939ec706b06c82e74e128e80befeed2e89ec72fc4da2dc25305ae"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-256.txt",
+      "bytes": 39257,
+      "sha256": "c7fb9d9aede9106ecd2a9669a5d59146da267cb2f2d5d33380d38c7cb9173d9f"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\switch.txt",
+      "bytes": 9368,
+      "sha256": "296fb1cbeaa521c35681135488b36e8b2eb4b97d720e6f513feee4579fa1a3a2"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\switch\\me1_replay.o",
+      "bytes": 18201024,
+      "sha256": "ca54c88dc6ef009c68d8444c49c6de30f860a20cdc6069921f0f27b6da325568"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\switch\\lift_nro_io.o",
+      "bytes": 45448,
+      "sha256": "57769919f134e74680f72ede002371d3822a7d148fb62a9d0ac337b7a2385e57"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\switch\\ram-counters",
+      "bytes": 74464,
+      "sha256": "c0f02705b7a250382f3d429abf2ea62e8f570357b786f3f4429615a55d321a52"
+    }
+  ],
+  "limitations": [
+    "GPU allocation counters exact for sampled images and their staging; exclude RT/compute/pipelines/driver and total process memory",
+    "tracked observed peak additionally samples retained snapshots and local vector capacities; excludes internal detiler scratch and allocator overhead",
+    "CPU is exclusive worker thread time; Windows clock quantized, other driver threads and GPU time excluded",
+    "Concurrent team/host load not controlled; medians do not establish console FPS or whole game gain",
+    "Verification follows the 30 measured jobs; released totals include verification jobs",
+    "Existing incomplete replay images are correlated regression references, not definitive scene correctness",
+    "No new Switch performance or graphics validation; default16 retained",
+    "CPU full link and code_012 functional execution separate pending work"
+  ],
+  "Switch": "Current-source renderer and runtime I/O objects compiled; AArch64/QEMU RAM controls PASS, no console performance claim"
+}

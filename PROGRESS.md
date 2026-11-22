@@ -2127,3 +2127,21 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - Criterio reutilizacion: ampliar GuestTextureCache/reserve/retire y WorkScope
   existentes; no sustituye TextureCache/PageManager upstream ni cierra deuda #296.
   El experimento de E3 queda separado. Enlace CPU completo es el siguiente bloque.
+
+### 22-nov: M1 medido, pendiente revision independiente
+- 0/16/64/256MiB pasan 16 hashes, 26 PPM completos por presupuesto, recreacion
+  y liberacion total; 24 jobs calientes alternados sin readbacks. Cero traducciones.
+- Bytes subidos: 0=1577774304, 16/64=1574628576, 256=12583008; aciertos=0/12/12/804.
+  Reservas/liberaciones GPU calientes=900/900, 888/888, 888/888, 72/72.
+- Retenido=0/16777216/66467904/229251136B. GPU vivo y fuente separados;
+  los tres ultimos conservan default16 como configuracion de uso normal.
+- Medianas pared PC=577.422/577.631/579.915/54.374ms; no acreditan FPS ni
+  memoria de consola, carga externa no controlada. Imagenes son regresiones
+  correlacionadas de un replay incompleto. Pico GPU y pico observado distinguidos.
+- Objetos Switch actuales y banco RAM AArch64 DIAG OFF pasan, >4GiB sinteticos,
+  sin fopen antes del dump. Once fases exclusivas suman sus totales CPU/pared.
+- Auditoria actualizada; evidencia en docs/m1-budget-results.json y
+  docs/m1-texture-budget.md; out/m1-budget-final-v2. Primer intento preservado.
+- Enlace CPU ya preparado: corpus aislado de466 objetos, sustitucion code_012;
+  archivo GCN aislado con100 miembros, orden/bytes conservados y nombres unicos.
+  Verificador revisado preparado; enlace final y contratos todavia pendientes.

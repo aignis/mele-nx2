@@ -3,7 +3,7 @@ Measured alternations exclude readbacks; verification is separate and compares r
 """
 import argparse,hashlib,json,os,re,statistics,subprocess
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--data-root',type=Path,required=True);p.add_argument('--binary',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--budgets',type=int,nargs='+',default=[0,16,64]);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--data-root',type=Path,required=True);p.add_argument('--binary',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--budgets',type=int,nargs='+',default=[0,16,64]);p.add_argument('--reuse',action='store_true');a=p.parse_args()
 root=a.data_root.resolve();exe=a.binary.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
 env={k:v for k,v in os.environ.items() if not k.startswith('ME1_')};env.update(ME1_REPLAY_DIAG='0',ME1_LIVE_CHAIN='1',ME1_VERIFY_MOVIE_DIRECT='1')
 def run(name,args,e):
@@ -12,11 +12,15 @@ def run(name,args,e):
  text=log.read_text();assert r.returncode==0,(name,r.returncode,text[-2000:]);return text
 caps=[root/f'out/jobdump/run-20261121-menu2/flip_{n}.me1cap' for n in (1686,1792,2066,2268)]+[root/f'out/jobdump/run-20261121-padfix3/flip_{n}.me1cap' for n in (1700,2500,4000,1700)]+[root/f'out/jobdump/run-20261122-movie/flip_{n:03}.me1cap' for n in range(1,9)]
 package=out/'current-pc.me1spk';generation=env|{'ME1_SHADER_EXPORT':str(package)}
-t=run('generation',['--job-seq',*caps],generation)
+t=(out/'generation.txt').read_text() if a.reuse else run('generation',['--job-seq',*caps],generation)
 hashes=lambda t:re.findall(r'frame_hash=([a-f0-9]+)',t)
 assert len(hashes(t))==16 and hashes(t)==hashes((root/'out/shader-package-check/generate.txt').read_text())
 print('REGRESSION_PASS reference_images=16',flush=True)
 result={'exe_sha256':hashlib.sha256(exe.read_bytes()).hexdigest(),'package_sha256':hashlib.sha256(package.read_bytes()).hexdigest(),'regression_hashes':hashes(t),'budgets':{}}
+if a.reuse:
+ previous=json.loads((out/'results.json').read_text())
+ assert previous['exe_sha256']==result['exe_sha256'] and previous['package_sha256']==result['package_sha256'] and previous['regression_hashes']==result['regression_hashes']
+ result=previous
 for budget in a.budgets:
  name=f'budget-{budget}';e=env|{'ME1_TEXTURE_CACHE_MIB':str(budget),'ME1_SHADER_PACKAGE':str(package),'ME1_SHADER_NO_COMPILE':'1','ME1_PIPELINE_VERIFY_PREFIX':str(out/(name+'-'))}
  t=run(name,['--pipeline-bench',caps[0],caps[3]],e)

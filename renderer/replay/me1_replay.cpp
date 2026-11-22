@@ -5411,7 +5411,7 @@ void texture_counters(const char* label,unsigned index,const ChainImageCache& ch
         <<" hits="<<t.hits<<" local_hits="<<t.local_hits<<" uploads="<<t.uploads<<" upload_bytes="<<t.upload_bytes
         <<" waits="<<t.waits<<" evictions="<<c.evictions<<" allocations="<<t.allocations<<" frees="<<t.frees
         <<" gpu_live="<<t.gpu_live<<" gpu_peak="<<t.gpu_peak<<" gpu_allocated="<<t.gpu_allocated<<" gpu_freed="<<t.gpu_freed
-        <<" source_live="<<t.source_live<<" jobs="<<t.jobs<<"\n";
+        <<" source_live="<<t.source_live<<" jobs="<<t.jobs<<std::endl;
 }
 int run_pipeline_bench(const char* a,const char* b) {
     if(replay_diagnostics())throw std::runtime_error("pipeline bench requires ME1_REPLAY_DIAG=0");
