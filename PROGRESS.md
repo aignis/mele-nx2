@@ -1952,3 +1952,23 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   siguen pendientes diagnostico runtime/RAM conectado al volcado Switch, M1 texturas,
   totales CPU/pared por WorkScope y controles ampliados. Investigador no lo ha validado.
 - Se atiende primero politica CPU por instruccion urgente. F3.2 ya guardado en af66f15.
+
+### 22-nov: politica de fallo CPU y multiplicacion high unsigned
+- Guardado previo shaders: 8df7d14. Los helpers CPU incompletos ya no retornan:
+  primer incidente RAM de 392 B independiente de DIAG y salida explicita del proceso.
+  Unsupported conserva sitio/funcion/mensaje de la ABI; PAUSE tiene YIELD propio.
+- Hosrun: dos incidentes DIAG OFF y ausencia de retorno comprobados; preservacion
+  PAUSE de GPR/SIMD/NZCV/FPCR/FPSR. NRO/ELF de banco pasan check_nro.py.
+- PMULHUW/VPMULHUW reutilizan liftPmulhw unsigned. 32 encodings, 56 casos x 8
+  estados en x86 real/ARM64 QEMU: 448 ejecuciones por arquitectura sin diferencias.
+  Oraculo entero exacto, alias, memoria y cero VEX.128; fuentes y controles acotados.
+- code_012 reemitido desde bytes guest y CFG guardado: mismas 13.114 direcciones,
+  46 funciones, referencias unsupported 2->0. Lowering FlagM2 previo reutilizado:
+  25 sitios, cero conflictos; objeto A78C ensambla y auditoria ISA limpia.
+- Fuentes instaladas del lifter intactas, copia/parche y procedencia documentados
+  en docs/investigator-cpu-20261122-1815.md y docs/cpu-policy-results.json.
+  Evidencia out/cpu-fault-check.log y out/cpu-policy-check/directed-final.log.
+- Implementacion local comprobada; solicito validacion independiente al Investigador.
+  Ejecucion completa del chunk/enlace de otro candidato y consola pendientes.
+  F22 cotejado localmente (NRO/paquete/marcador), intacto; sin operaciones FTP.
+  Siguiente bloque: retomar P1/P2/P3/M1 y WorkScope RAM. L1/M2/submits sin draws abiertos.

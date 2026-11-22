@@ -179,4 +179,19 @@ static inline void dt_make_state(DtState *st, uint8_t *scratch, unsigned test, u
                      (uint32_t)(m & 0x8000);
         memcpy(scratch + (DT_MEM_TARGET - DT_SCRATCH_BASE), &v, 4);
     }
+#ifdef DT_DIRECTED_WORDS
+    /* Exact integer inputs, including values excluded by the FP NaN filter.
+       Shared by real x86 and lifted ARM tests; enabled only for packed words. */
+    static const uint16_t words[] = {0, 1, 2, 0x7fff, 0x8000, 0xfffe, 0xffff, 0x1234,
+                                    0xabcd, 0x100, 0xff, 0x5555, 0xaaaa, 0x8001, 0x7ffe, 3};
+    for (unsigned i = 0; i < 16; ++i)
+        for (unsigned lane = 0; lane < 16; ++lane) {
+            uint16_t w = trial == 0 ? 0xffff : trial == 1 ? 0 : words[(i * 3 + lane + trial) & 15];
+            memcpy(&st->ymm[i][lane * 2], &w, 2);
+        }
+    for (unsigned lane = 0; lane < 0x200; ++lane) {
+        uint16_t w = trial == 0 ? 0xffff : trial == 1 ? 0 : words[(lane + trial * 3) & 15];
+        memcpy(scratch + (DT_MEM_TARGET - DT_SCRATCH_BASE) - 0x200 + lane * 2, &w, 2);
+    }
+#endif
 }

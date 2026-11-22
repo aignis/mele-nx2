@@ -519,3 +519,24 @@ Liverpool ni BufferCache/TextureCache completas. FPS y aparicion de Shepard son 
 El paquete F22 ha mostrado cobertura incompleta en consola (decisiones 263-265); no se
 considera cobertura general ni se deduce una especializacion concreta de claves truncadas.
 El siguiente uso normal permitira traduccion de respaldo; strict queda para pruebas.
+
+### Correccion CPU del informe 18:15 (22-nov)
+
+Responsable E1. Implementacion local comprobada, revision independiente del
+Investigador solicitada y pendiente. Contratos, comandos y limites en
+`docs/investigator-cpu-20261122-1815.md`; hashes en `docs/cpu-policy-results.json`.
+Los helpers CPU incompletos conservan primer incidente RAM sin DIAG y terminan;
+unsupported respeta sitio/funcion/mensaje del emisor. PAUSE conserva estado con
+YIELD. Hosrun acredita dos incidentes, no retorno y preservacion de estado;
+check_nro PASS para NRO/ELF del banco. No es prueba de hardware.
+
+PMULHUW/VPMULHUW reutilizan el lowering signed con multiplicacion unsigned:
+32 encodings, 56 casos y 448 ejecuciones por arquitectura, x86 real/ARM64 QEMU,
+sin diferencias y con oraculo entero exacto (sin tolerancia NaN). Alias, memoria,
+registros altos y VEX.128/256 comprobados. code_012 reemitido con el CFG guardado,
+13.114 instrucciones/mismas direcciones y referencias unsupported 2->0. Ensamblado
+A78C y lowering FlagM2 liveness-checked limpios. No acredita el corpus completo,
+un CFG nuevo ni la ejecucion completa del chunk en el juego. El NRO FTP permanece
+intacto. Cierre de este bloque exige revision del Investigador; integracion en otro
+candidato y consola siguen pendientes. Retomar despues P1/P2/P3/M1 y WorkScope RAM;
+L1, M2, ComputeImageCache general y submits sin draws siguen abiertos explicitamente.

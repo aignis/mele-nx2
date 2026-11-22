@@ -118,10 +118,13 @@ static DtState st;
 int main(void) {
     mmu_enable();
     uint8_t *scr = (uint8_t *)(uintptr_t)DT_SCRATCH_BASE;
-    const char *path = "out/difftest/asm.bin";
+#ifndef DT_RESULT_PATH
+#define DT_RESULT_PATH "out/difftest/asm.bin"
+#endif
+    const char *path = DT_RESULT_PATH;
     uint64_t ob[3] = {(uint64_t)(uintptr_t)path, 5 /* "wb" */, slen(path)};
     int64_t fd = sh(0x01, ob);
-    if (fd < 0) { sh_puts("cannot open out/difftest/asm.bin\n"); goto done; }
+    if (fd < 0) { sh_puts("cannot open " DT_RESULT_PATH "\n"); goto done; }
     uint64_t faults = 0;
     for (unsigned t = 0; t < lt_count; t++) {
         for (unsigned k = 0; k < DT_TRIALS; k++) {

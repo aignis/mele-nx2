@@ -45,7 +45,7 @@ shl smov smax smin smulh smull smull2 sqadd sqxtn sqxtn2 sqxtun sqxtun2 sshl
 sshr stlr stlrb stlrh stp str strb strh sub subs sxtb sxth sxtl sxtl2 sxtw
 swpal tbl tbnz tbz tst trn1 trn2 uabd uaddlp ucvtf udiv umax uminv umov
 umulh umin uminv uqadd uqsub ush l ushl ushr uxtb uxth uxtl uxtl2 uzp1 uzp2
-zip1 zip2 casal caspal ldaddal clz ubfx umull'''.split())
+zip1 zip2 casal caspal ldaddal clz ubfx umull umull2'''.split())
 BASE.discard('ush')  # guard against a line-wrap typo in the list above
 BASE.add('ushr')
 

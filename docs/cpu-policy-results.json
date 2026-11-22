@@ -1,0 +1,142 @@
+{
+  "implementation_status": "locally_executed_pending_independent_validation",
+  "hardware_status": "pending",
+  "F22_changed": false,
+  "FTP_operations": 0,
+  "hosrun": {
+    "cases": 2,
+    "DIAG": 0,
+    "RAM_record_bytes": 392,
+    "return_sentinels": 0,
+    "pause_full_state_passes": 2
+  },
+  "packed_high": {
+    "encodings": 32,
+    "unsigned_encodings": 16,
+    "signed_encodings": 16,
+    "cases": 56,
+    "trials": 8,
+    "executions_per_arch": 448,
+    "vector_bytes_per_arch": 229376,
+    "unchanged_memory_bytes_per_arch": 57344,
+    "exact_integer_oracle": true,
+    "nan_tolerance": false,
+    "corrupted_results_rejected": 2
+  },
+  "relift": {
+    "functions": 46,
+    "instructions": 13114,
+    "same_ordered_guest_addresses": true,
+    "unsupported_before": 2,
+    "unsupported_after": 0,
+    "flagm2_lowered": 25,
+    "live_scratch_conflicts": 0,
+    "full_guest_execution": "pending",
+    "source": "original guest_image.bin; existing emitted function/basic block boundaries, conservative flags"
+  },
+  "files": [
+    {
+      "path": "out\\lift\\code_012.s",
+      "bytes": 1419308,
+      "sha256": "b6d98ea08e02be350edbd25e1b3886669c4596a48fe91d5268a78fba76ee1a8f"
+    },
+    {
+      "path": "out\\lift\\guest_image.bin",
+      "bytes": 41426944,
+      "sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+    },
+    {
+      "path": "out\\cpu-policy-check\\directed\\relift\\code_012.s",
+      "bytes": 1541075,
+      "sha256": "001fff814dbdd83b44b41724b84b43b6647f81f1462cb2f56413cc12b1d1df1b"
+    },
+    {
+      "path": "out\\cpu-policy-check\\directed\\relift-a78c\\code_012.o",
+      "bytes": 364656,
+      "sha256": "b4787e71aaec2585c37f2622bea5c2b09fad77741d50b88238b4b755a6e44f13"
+    },
+    {
+      "path": "out\\cpu-policy-check\\lifter-source-manifest.json",
+      "bytes": 50259,
+      "sha256": "f81e5e6e1aae1cca7f733ffd719fef3466728f63c762699d1ab7e88bde4d6910"
+    },
+    {
+      "path": "out\\wt-job-memory\\docs\\patches\\ps4recomp-pmulhuw-20261122.patch",
+      "bytes": 3451,
+      "sha256": "647f430ca6083861abf22088641ef5cb24edeb478621cec2eb8bfa4395d31b68"
+    },
+    {
+      "path": "out\\cpu-policy-check\\directed-final.log",
+      "bytes": 1514,
+      "sha256": "c70ab39104137ab187a17a622bc368e71b8236ea80c8990a37ae48e0bab68c2f"
+    },
+    {
+      "path": "out\\cpu-policy-check\\directed\\native.bin",
+      "bytes": 390656,
+      "sha256": "da90d8b1c29087f4a526da8f3ce58ee91f57efc337c37d9ce711b7f396d14a59"
+    },
+    {
+      "path": "out\\cpu-policy-check\\directed\\asm.bin",
+      "bytes": 390656,
+      "sha256": "99510d63af0742896551079f66af3c30923cc267be148e5812c01de27894e8c2"
+    },
+    {
+      "path": "out\\cpu-policy-check\\allocations.txt",
+      "bytes": 230,
+      "sha256": "07053c5a241aecca432549d3953444fa1a6d1768c5f384450b9e16e5134eb750"
+    },
+    {
+      "path": "out\\cpu-fault-check.log",
+      "bytes": 1640,
+      "sha256": "2f7180eff40245c66aea6bd790d0166a3b5f2406844ed86f977d230995a4e90f"
+    },
+    {
+      "path": "out\\cpu-fault-check\\probe.nro",
+      "bytes": 290872,
+      "sha256": "3afcbb3c90fe6bd9cac6589b09bae34635b749e756bc07fa36de24f65eb64b2f"
+    },
+    {
+      "path": "out\\cpu-fault-check\\probe.elf",
+      "bytes": 3807792,
+      "sha256": "87889acc44111e225c6eb619f5419d51ffc429f4e2699177136e81e62d166f43"
+    },
+    {
+      "path": "out\\cpu-fault-check\\u\\cpu-fault.bin",
+      "bytes": 392,
+      "sha256": "5f2d764ed67df702671ab5453f0307b85b6f0964c53041a20210de501bdb9e3d"
+    },
+    {
+      "path": "out\\cpu-fault-check\\h\\cpu-fault.bin",
+      "bytes": 392,
+      "sha256": "c62ff3ca28b639967883b4d97ec7a7dc101c28deb5769eb03dbeeab8e9807eff"
+    },
+    {
+      "path": "out\\cpu-fault-check\\static.txt",
+      "bytes": 1196,
+      "sha256": "b2a313ff5d345c5b59b9cac2bf67c707ad5aeef110447164a023c61954e64164"
+    },
+    {
+      "path": "out\\cpu-policy-check\\directed\\relift-a78c\\isa.txt",
+      "bytes": 10665,
+      "sha256": "e45f02a841e1d8286f1fce6741b90d13e9e033ee29f3bfc0903098b046b762f0"
+    }
+  ],
+  "candidate_intact": [
+    {
+      "path": "out\\pipeline-cache-check\\candidate\\switch\\ME1-F22.nro",
+      "bytes": 133419064,
+      "sha256": "fb76736104c758b3411ed97dbf40acf081b4b6f33a4f345e3b461e5211927630"
+    },
+    {
+      "path": "out\\pipeline-cache-check\\candidate\\me1\\shaders.me1spk",
+      "bytes": 1842022,
+      "sha256": "31fc1cc5b32183399a579aeea3e2066ab5decd9bca6bb522bb5dd52215dde8b6"
+    },
+    {
+      "path": "out\\pipeline-cache-check\\candidate\\me1\\f22\\shaders.strict",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "installed_source_unchanged_files": 393
+}

@@ -4,7 +4,7 @@
  *   host_shim_hit  : name resolution + hle_dispatch + visible HOST_HLE_CALL trace
  *   me1_dispatch_external_c : indirect call to an address with no lifted code (visible)
  *   lift_patch_imports      : GOT slots -> PLT identity / shim, object cells, stack guard
- *   lift_stub_hit           : the _recomp_* helpers bare leaves as silent `ret` (decision #11)
+ *   Incomplete CPU helpers terminate through lift_cpu_fault.c (independent of DIAG).
  * recomp_lookup_guest (binary search over the sorted corpus table) comes from the
  * generated dispatch_gen.c. */
 #include <stdint.h>
@@ -169,20 +169,6 @@ void lift_placeholder_hit(const char *what) {
     fprintf(stderr, "LIFT_PLACEHOLDER_HIT %s last_shim=%s\n", what, last ? last : "-");
     fflush(stdout);
     if (lift_stop_on_placeholder) { printf("HOST_STOP_AT_PLACEHOLDER %s\n", what); fflush(stdout); _exit(40); }
-}
-
-void lift_stub_hit(const char *name) {
-    static const char *seen[32];
-    static unsigned n;
-    static volatile int seen_lock;
-    while (__atomic_test_and_set(&seen_lock, __ATOMIC_ACQUIRE)) { __asm__ volatile("" ::: "memory"); }
-    for (unsigned i = 0; i < n; i++) {
-        if (seen[i] == name) { __atomic_clear(&seen_lock, __ATOMIC_RELEASE); return; }
-    }
-    if (n < 32) seen[n++] = name;
-    __atomic_clear(&seen_lock, __ATOMIC_RELEASE);
-    LIFT_DIAG_PRINTF("LIFT_RECOMP_STUB %s (no-op, first hit)\n", name);
-    fflush(stdout);
 }
 
 static const char *resolve_name(const void *shim, uint64_t site, const char **nid) {
