@@ -1,4 +1,4 @@
-﻿"""Bounded immutable-fixture adaptations; upstream algorithms stay in generated copies."""
+"""Bounded immutable-fixture adaptations; upstream algorithms stay in generated copies."""
 from pathlib import Path
 import difflib,re
 
@@ -58,8 +58,13 @@ public:
  regs=source('video_core/amdgpu/regs_shader.h');regs=regs.replace('#include "common/assert.h"','#include "common/assert.h"\n#include "f952_compute_memory.h"')
  start=regs.index('static constexpr Shader::ShaderParams GetParams(');end=regs.index('\n} // namespace AmdGpu',start)
  regs=regs[:start]+'''static inline Shader::ShaderParams GetParams(const auto& sh) {
- const auto code=E3::Program(sh.address << 8);
- return {.user_data=sh.user_data,.code=code,.hash=XXH3_64bits(code.data(),code.size_bytes())};
+ const auto address=u64(sh.address)<<8;const auto code=E3::Program(address);
+ const auto metadata=E3::guest->ProgramMetadata(address);BinaryInfo bininfo{};
+ static_assert(sizeof(BinaryInfo)==32 && offsetof(BinaryInfo,shader_hash)==16);
+ if(metadata.size()!=sizeof(bininfo))throw std::runtime_error("BinaryInfo extent");memcpy(&bininfo,metadata.data(),sizeof(bininfo));
+ if(!bininfo.Valid()||bininfo.length!=code.size_bytes()||bininfo.length%4)throw std::runtime_error("BinaryInfo validity/code length");
+ printf("PROGRAM_PARAMS guest=0x%llx code_bytes=%zu BinaryInfo_hash=0x%llx\\n",(unsigned long long)address,code.size_bytes(),(unsigned long long)bininfo.shader_hash);
+ return {.user_data=sh.user_data,.code=code,.hash=bininfo.shader_hash};
 }
 '''+regs[end:];save('video_core/amdgpu/regs_shader.h',regs,s/'src/video_core/amdgpu/regs_shader.h')
  def page(x):
@@ -108,6 +113,7 @@ public:
   x=x.replace('    cmdbuf.copyBuffer(buffer.buffer, download_buffer.Handle(), copies);','''    cmdbuf.copyBuffer(buffer.buffer, download_buffer.Handle(), copies);
     const vk::MemoryBarrier2 host_barrier{.srcStageMask=vk::PipelineStageFlagBits2::eTransfer,.srcAccessMask=vk::AccessFlagBits2::eTransferWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead};
     cmdbuf.pipelineBarrier2(vk::DependencyInfo{.memoryBarrierCount=1,.pMemoryBarriers=&host_barrier});''')
+  x=x.replace('            const u64 dst_offset = copy.dstOffset - offset;','            const u64 dst_offset = copy.dstOffset - offset;\n            if(copy.dstOffset<offset||dst_offset>total_size_bytes||copy.size>total_size_bytes-dst_offset)\n                throw std::runtime_error("download host span outside mapped extent");')
   x=x.replace(old,'''            E3::HostSpanScope download_span(download + dst_offset,copy.size);
             E3::guest->Write(copy_device_addr,download + dst_offset,copy.size);''')
   x=x.replace('''    if constexpr (async) {
@@ -165,5 +171,8 @@ public:
  adapt('video_core/renderer_vulkan/vk_platform.cpp',platform)
 
  adapt('video_core/renderer_vulkan/vk_scheduler.cpp',lambda x:x.replace('    ImGui::Core::TextureManager::Submit();','    // No ImGui submissions in this headless bank.'))
+ from f952_inline_srt_portable import portable
+ rel='shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp'
+ save('srt_inline_portable.cpp',portable(source(rel)),s/'src'/rel)
  (o/'adaptations.patch').write_text(''.join(patch),encoding='utf-8')
  return inc,generated

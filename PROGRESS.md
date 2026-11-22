@@ -2113,3 +2113,9 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - PageManager32 mantiene contadores; Protect Read cubre fuente/destino sin desproteccion; fixture congelada, sin tracking de CPU vivo. GC/async desactivados.
 - Corregidos fuga de VkShaderModule al cierre y extension swapchain indebida en bootstrap headless; desv?os upstream conservados con rechazo explicito.
 - Procedencia101 unidades y limites en docs/upstream-compute-cache.md/.json. ARM64/NRO de esta ruta pendientes; no se han transferido ni reemplazado runtime/F22/CAPS.
+
+### 23-nov: E3 identidad BinaryInfo y pass inline portable
+- Nuevo gate PC v6: cien unidades coherentes; copia8355840 B/hash esperado/A-B y cinco negativos PASS, validacion/cierre sin errores.
+- BinaryInfo original32 B restaurado como identidad PipelineCache/HLE: shader_hash0xd0b46c74. Codigo64 B y metadata extraidos sin huecos inventados, procedencia exacta en docs/upstream-compute-cache.json.
+- PassInfo/FlattenExtendedUserdataPass conservados por bytes; andamiaje JIT x86 retirado, SRT dinamico sigue rechazado.
+- Confirmadas4080 paginas4KiB Read exactas, fuente/destino; counters sin wrap. ARM64/NRO aun en preparacion; sin nuevas ejecuciones Switch ni cambios de runtime.

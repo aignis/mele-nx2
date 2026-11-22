@@ -21,7 +21,7 @@ if a.link:
  # Rebuild every compiler unit with this exact header closure; SRT remains fail-closed.
  srt=s/'src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp'
  units += [x for x in sorted((s/'src/shader_recompiler').rglob('*.cpp')) if x!=srt]
- units += [r/'out/e3-gcn-f952-full/srt_inline_boundary.cpp',s/'src/video_core/amdgpu/pixel_format.cpp',s/'src/common/number_utils.cpp',s/'src/common/decoder.cpp',s/'src/common/spin_lock.cpp',s/'src/common/recursive_lock.cpp',s/'src/video_core/amdgpu/tiling.cpp',s/'src/video_core/amdgpu/regs.cpp']
+ units += [o/'srt_inline_portable.cpp',s/'src/video_core/amdgpu/pixel_format.cpp',s/'src/common/number_utils.cpp',s/'src/common/spin_lock.cpp',s/'src/common/recursive_lock.cpp',s/'src/video_core/amdgpu/tiling.cpp',s/'src/video_core/amdgpu/regs.cpp']
 def one(src):
  name=(str(src.relative_to(s/'src')) if src.is_relative_to(s/'src') else src.name).replace('\\','_').replace('/','_');obj=o/(name+'.obj');rsp=o/(name+'.rsp');rsp.write_text(flags+' /c "'+str(src)+'" /Fo"'+str(obj)+'"');cmd=['C:/Program Files/LLVM/bin/clang-cl.exe','@'+str(rsp)];proc=subprocess.run(cmd,capture_output=True,text=True);log=proc.stdout+proc.stderr;(o/(name+'.txt')).write_text(log,encoding='utf-8');return dict(source=str(src),sha256=hashlib.sha256(src.read_bytes()).hexdigest(),command=cmd,exit=proc.returncode,object=str(obj),errors=[x for x in log.splitlines() if 'error:' in x][:3])
 rows=[]

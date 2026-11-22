@@ -1,4 +1,6 @@
-﻿# Corte compute upstream f952: checkpoint PC
+# Corte compute upstream f952: checkpoint PC
+
+Actualizacion vigente: out/e3-compute-cache-original-metadata-v6 y gate-original-metadata-v6, 100 unidades recompiladas/enlazadas con cabeceras coherentes. Positivo y cinco negativos PASS otra vez, original BinaryInfo hash0xd0b46c74 y validacion/core/sync/cierre sin errores. La seccion inicial siguiente conserva detalles del checkpoint971420c; usar los registros v6 del JSON para revision vigente.
 
 Base documental reconciliada 5744f4e, worktree V:/masseffect/me1-sw2/out/wt-e3-vcore. Fuente inmutable f952ac205b8b31f52e47c37a15e0b22b9558f2aa. Switch v4 y originales conservados; firmware/OunceVK siguen desconocidos en docs/switch-gpu-trial-report.md. El plan draw->compute->draw queda posterior; no se amplia a draw82.
 
@@ -37,3 +39,17 @@ Desde este worktree, prerequisitos congelados del corte anterior:
 El build vigente se cerro incrementalmente agregando spin_lock/recursive_lock/tiling/regs y glslang externos al primer enlace: comandos individuales exactos en compile-results.json/link.rsp; el script incorpora ya esa clausura para reconstruccion limpia. Antes de acreditar otro build exigir el mismo gate y hashes.
 
 Pendiente ARM64/NRO: el pass SRT historico contiene implementacion x86 y un aborto ARM aun con roots vacias. Hay que portar la porcion inline independiente de arquitectura manteniendo rechazo de SRT dinamico, compilar los mismos componentes en ARM64 y sus dependencias portables, adaptar el loader/headless sin SDL, registrar subgrupo real y cierre. Todavia no hay NRO de esta ruta ni transferencia ni resultado Switch. Este checkpoint no sustituye runtime/F22/CAPS y no acredita renderer completo. No contiene imagenes: no corresponde PNG de la fixture de datos.
+
+## Identidad original y pass portable (23-nov)
+
+El request autoritativo tambien contiene BinaryInfo32 B en0x4b803f60, SHA-256 8b3eb091adebb68214379cbdc03cc9b3c283067d278fa79f6504ecc75e9ceec2. Se conserva su shader_hash original0xd0b46c74 para PipelineCache/HLE; XXH3 del codigo usado en checkpoint971420c queda solo como identificacion derivada historica. El codigo conserva SHA-256 79c8da4b17e864dce55e1e842e51aca77e65af6bb384a1642515717d898e1c60. Esto no invalida las copias v4 Switch ni sus hashes.
+
+export_f952_cache_inputs.py extrae codigo64 y metadata32 desde sus lecturas exactas disponibles, sin incluir o inventar el hueco32B entre ambos. Contenedor E3CP0001 de128 B, SHA-256 327f62e9bdf01aa507d248a24b1244a27dac62ffd9e2ebe5324dcaadfab94cee, en out/e3-cache-inputs-original-metadata. Code/BinaryInfo se congelan y hashean antes de Map; metadata se coloca en su offset real dentro del mismo backing de pagina de codigo, sin crear un alias con datos. GetParams conserva BinaryInfo valido/longitud/hash originales con limites registrados; no hace busqueda host sin limite.
+
+El pass portable conserva byte a byte PassInfo y FlattenExtendedUserdataPass upstream, con hashes LF en el JSON; retira andamiaje Xbyak, generacion ejecutable y aborto general ARM. SRT indirecto sigue rechazado; RegisterWalkerCode siempre rechaza. El pase inline corre tambien en el gate PC v6, sin objetos modernos ni JIT x86. Contadores u64 usan CAS con rechazo antes de overflow; no se permite desproteccion/unmap antes de descarga completa.
+
+Una comprobacion independiente de los seis eventos Protect valida4080 paginas4KiB distintas: cobertura exacta de los dos rangos requeridos y cero ReadWrite/None. El resultado vuelve a ser8355840 bytes, hash esperado y A/B identico al v4 conservado. Banco host de once controles repasa metadata congelada; sus fences permanecen simulados, sin GPU.
+
+Comandos vigentes: python scripts/export_f952_cache_inputs.py --out out/e3-cache-inputs-original-metadata; python scripts/build_f952_compute_cache.py --adapt --link --out out/e3-compute-cache-original-metadata-v6; python scripts/verify_f952_compute_cache.py --exe out/e3-compute-cache-original-metadata-v6/compute-cache.exe --out out/e3-compute-cache-gate-original-metadata-v6; python scripts/test_f952_compute_memory.py --out out/e3-compute-memory-contract-original-metadata-v6.
+
+La clausura ARM64 esta en preparacion independiente. No hay resultado Switch de esta ruta ni NRO aceptado aun. El contrato PM4 de este banco solo cubre los dos paquetes construidos SET_SH_REG/DISPATCH_DIRECT: otros accesos directos Liverpool, seguimiento CPU vivo, coherencia general, repeticion, presion, GC, imagenes y draws siguen pendientes.

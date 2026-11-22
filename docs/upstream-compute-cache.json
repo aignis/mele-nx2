@@ -1,17 +1,17 @@
 {
   "upstream": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa",
-  "base": "5744f4e",
+  "base": "971420c",
   "switch_executed": false,
   "nro_built": false,
   "build_id": "E3-F952-CACHE-WIP-v1",
-  "scope": "bounded frozen seq96 compute through Liverpool/Rasterizer/BindBuffers/BufferCache/PipelineCache; PC only",
+  "scope": "PC frozen seq96 with original BinaryInfo identity and portable upstream inline flattening; no Switch execution of cache path",
   "tests": [
     {
       "case": "positive",
       "command": [
-        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\compute-cache.exe",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\compute-cache.exe",
         "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952-resources.bin",
-        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-f952-full\\gcn-original-64bytes.bin",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-cache-inputs-original-metadata\\ME1-CACHE-F952-program.bin",
         "V:\\masseffect\\me1-sw2\\out\\f32-frontier-final\\seq96-request-0.me1req"
       ],
       "environment": {
@@ -22,19 +22,19 @@
       "exit": 0,
       "expected_exit": 0,
       "marker": "CACHE_PASS",
-      "seconds": 2.8200532000046223,
+      "seconds": 3.5098709000158124,
       "validation_error_observed": false,
       "output_sha256": "06884e7b2adcd5db6c8a6f7f9ebb2a66e10e5e59f116dc70800b72e511917253",
       "AB_equal_to_preserved_v4": true,
       "passed": true,
-      "log": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-headless-v3\\positive\\run.txt"
+      "log": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-original-metadata-v6\\positive\\run.txt"
     },
     {
       "case": "mutated-source",
       "command": [
-        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\compute-cache.exe",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\compute-cache.exe",
         "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952-resources.bin",
-        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-f952-full\\gcn-original-64bytes.bin",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-cache-inputs-original-metadata\\ME1-CACHE-F952-program.bin",
         "V:\\masseffect\\me1-sw2\\out\\f32-frontier-final\\seq96-request-0.me1req"
       ],
       "environment": {
@@ -46,19 +46,19 @@
       "exit": 1,
       "expected_exit": 1,
       "marker": "external fixture mutated",
-      "seconds": 0.21389419998740777,
+      "seconds": 0.22029779996955767,
       "validation_error_observed": false,
       "output_sha256": null,
       "AB_equal_to_preserved_v4": null,
       "passed": true,
-      "log": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-headless-v3\\mutated-source\\run.txt"
+      "log": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-original-metadata-v6\\mutated-source\\run.txt"
     },
     {
       "case": "cross-domain",
       "command": [
-        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\compute-cache.exe",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\compute-cache.exe",
         "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952-resources.bin",
-        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-f952-full\\gcn-original-64bytes.bin",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-cache-inputs-original-metadata\\ME1-CACHE-F952-program.bin",
         "V:\\masseffect\\me1-sw2\\out\\f32-frontier-final\\seq96-request-0.me1req"
       ],
       "environment": {
@@ -70,19 +70,19 @@
       "exit": 1,
       "expected_exit": 1,
       "marker": "crosses 2^32",
-      "seconds": 0.15966589999152347,
+      "seconds": 0.1735497000045143,
       "validation_error_observed": false,
       "output_sha256": null,
       "AB_equal_to_preserved_v4": null,
       "passed": true,
-      "log": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-headless-v3\\cross-domain\\run.txt"
+      "log": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-original-metadata-v6\\cross-domain\\run.txt"
     },
     {
       "case": "premature-read",
       "command": [
-        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\compute-cache.exe",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\compute-cache.exe",
         "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952-resources.bin",
-        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-f952-full\\gcn-original-64bytes.bin",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-cache-inputs-original-metadata\\ME1-CACHE-F952-program.bin",
         "V:\\masseffect\\me1-sw2\\out\\f32-frontier-final\\seq96-request-0.me1req"
       ],
       "environment": {
@@ -94,19 +94,19 @@
       "exit": 1,
       "expected_exit": 1,
       "marker": "incomplete synchronized",
-      "seconds": 0.24880060000577942,
+      "seconds": 0.2834702000254765,
       "validation_error_observed": false,
       "output_sha256": null,
       "AB_equal_to_preserved_v4": null,
       "passed": true,
-      "log": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-headless-v3\\premature-read\\run.txt"
+      "log": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-original-metadata-v6\\premature-read\\run.txt"
     },
     {
       "case": "omitted-dispatch",
       "command": [
-        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\compute-cache.exe",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\compute-cache.exe",
         "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952-resources.bin",
-        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-f952-full\\gcn-original-64bytes.bin",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-cache-inputs-original-metadata\\ME1-CACHE-F952-program.bin",
         "V:\\masseffect\\me1-sw2\\out\\f32-frontier-final\\seq96-request-0.me1req"
       ],
       "environment": {
@@ -118,19 +118,19 @@
       "exit": 1,
       "expected_exit": 1,
       "marker": "Read protected",
-      "seconds": 0.7350065999780782,
+      "seconds": 0.7921135000069626,
       "validation_error_observed": false,
       "output_sha256": null,
       "AB_equal_to_preserved_v4": null,
       "passed": true,
-      "log": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-headless-v3\\omitted-dispatch\\run.txt"
+      "log": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-original-metadata-v6\\omitted-dispatch\\run.txt"
     },
     {
       "case": "retained-module-negative",
       "command": [
-        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\compute-cache.exe",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\compute-cache.exe",
         "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952-resources.bin",
-        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-f952-full\\gcn-original-64bytes.bin",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-cache-inputs-original-metadata\\ME1-CACHE-F952-program.bin",
         "V:\\masseffect\\me1-sw2\\out\\f32-frontier-final\\seq96-request-0.me1req"
       ],
       "environment": {
@@ -142,12 +142,12 @@
       "exit": 1,
       "expected_exit": 1,
       "marker": "Vulkan validation error including backend close",
-      "seconds": 2.65937579999445,
+      "seconds": 3.150567599979695,
       "validation_error_observed": true,
       "output_sha256": null,
       "AB_equal_to_preserved_v4": null,
       "passed": true,
-      "log": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-headless-v3\\retained-module-negative\\run.txt"
+      "log": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-original-metadata-v6\\retained-module-negative\\run.txt"
     }
   ],
   "host_boundary": {
@@ -159,12 +159,12 @@
       "-IC:/src/shadPS4/externals/xxhash",
       "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_memory_test.cpp",
       "-o",
-      "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-memory-contract-v2\\memory-contract.exe"
+      "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-memory-contract-original-metadata-v6\\memory-contract.exe"
     ],
     "run": [
-      "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-memory-contract-v2\\memory-contract.exe",
+      "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-memory-contract-original-metadata-v6\\memory-contract.exe",
       "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952-resources.bin",
-      "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-f952-full\\gcn-original-64bytes.bin"
+      "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-cache-inputs-original-metadata\\ME1-CACHE-F952-program.bin"
     ],
     "exit": 0,
     "passed": true,
@@ -173,15 +173,15 @@
     "files": [
       {
         "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_memory_test.cpp",
-        "sha256": "e225b951c87bb7cd712a3cf4739fbc96d9d92b17f5d924909084244a9bc5cd3a"
+        "sha256": "31396f3e8851c7560eb47d7c7d74ba0fa7fa2af310697ae1255ee581a7f7f04b"
       },
       {
         "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_memory.h",
-        "sha256": "12ae37296475d0a7670be0022d909adb00d30604156b4c579ddf07f3909f893d"
+        "sha256": "2822a503720e077ce5018843bfcfc0bb9fba4c4bb7af0be1dc616c6e47abe301"
       },
       {
         "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_fixture.h",
-        "sha256": "d8873755f5793e1a9287db25b7a189a2db30758e1675c0306a520d6a9e6b295c"
+        "sha256": "646adeb7acfa4d5aa119e54ab51dc5a32117d15dfcb2356cf7b7b8382198b0b0"
       },
       {
         "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\guest_memory.h",
@@ -193,19 +193,19 @@
       },
       {
         "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\test_f952_compute_memory.py",
-        "sha256": "68cc0a6f6386fd41936f34e8895d85448e78fcf581876c522ab30f0551b17780"
+        "sha256": "3c72cc108678c968cb6d172fc1e38e1c725d5e7ba700ed5eb485999110bad99f"
       },
       {
         "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952-resources.bin",
         "sha256": "4ac6b582f179ae76cc314e8296fe2d855cd437bf70b1d612663ab0e83a82e769"
       },
       {
-        "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-f952-full\\gcn-original-64bytes.bin",
-        "sha256": "79c8da4b17e864dce55e1e842e51aca77e65af6bb384a1642515717d898e1c60"
+        "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-cache-inputs-original-metadata\\ME1-CACHE-F952-program.bin",
+        "sha256": "327f62e9bdf01aa507d248a24b1244a27dac62ffd9e2ebe5324dcaadfab94cee"
       },
       {
-        "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-memory-contract-v2\\memory-contract.exe",
-        "sha256": "28a92c7625030900b796bf00e1ed11c711e74a6b337f848366840d8b02aad0fe"
+        "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-memory-contract-original-metadata-v6\\memory-contract.exe",
+        "sha256": "b48b9029f3414d6f8ecb3d888c242f7bc8593cc0e915fa96da7f99b939f9d432"
       }
     ]
   },
@@ -213,947 +213,1080 @@
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\buffer_cache\\buffer.cpp",
       "source_sha256": "ffefc98b0a543fa88d28b87cfd8fb1867ca8d2b9ff5a8365a213276a5b0c0aa2",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_buffer_cache_buffer.cpp.obj",
-      "object_sha256": "6a605f057ce39e01117bdac4b93aec9debafc3bd8124974c5866e9815283f87e",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_buffer_cache_buffer.cpp.rsp",
-      "response_sha256": "e924be31605070a5be97d4e677acb159d161b2248a92a2084f01e7cadf539abe"
+      "source_sha256_lf": "ffefc98b0a543fa88d28b87cfd8fb1867ca8d2b9ff5a8365a213276a5b0c0aa2",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_buffer_cache_buffer.cpp.obj",
+      "object_sha256": "f9f33602a7bb45c40af9dd93d4b68b1e9027c77b7f24c2466766b1553837bd12",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_buffer_cache_buffer.cpp.rsp",
+      "response_sha256": "abf1aa1e3d6d576613ff4252a4d1cb720b86a4eb7bb25977e0f18ad33d20bac3"
     },
     {
-      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\buffer_cache.cpp",
-      "source_sha256": "393930aabb87f53748392f8aac92cb9f6205063982f34222f1c32c2e3de8662d",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\buffer_cache.cpp.obj",
-      "object_sha256": "3289a83dfaed4fe468b5e544e25553fcae98d6dc25d4dba3b9adc857198b2b8b",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\buffer_cache.cpp.rsp",
-      "response_sha256": "a408fd9ee5948de5ca233a674a15612786e386e5eb2533efa8edcd20cf3e2b12"
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\buffer_cache.cpp",
+      "source_sha256": "77fddd8e1625e4476fc6b00868ab6014d58e844758e0cdf9e98124a823029fb9",
+      "source_sha256_lf": "99c980063e404d654030c8423cb9996fe9ac8d6cb770e0b997c7f93bf0ef89ab",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\buffer_cache.cpp.obj",
+      "object_sha256": "afea2e5c5c924a60f790c5b7a67b21893eb045e72c821c554ff3bf06bccde8db",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\buffer_cache.cpp.rsp",
+      "response_sha256": "b9c20aeddc403231863ef294ef8f241bf78032163aca6320fb52a98d42801cae"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\buffer_cache\\fault_manager.cpp",
       "source_sha256": "aea42c3db5bea1402e5352528757f039dc7992ca696659c8402fb463a52cb5a8",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_buffer_cache_fault_manager.cpp.obj",
-      "object_sha256": "ac6ecf600dba9f6dd40062fed406b250965b359465d3319f46364a2da3078772",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_buffer_cache_fault_manager.cpp.rsp",
-      "response_sha256": "0a334dc04f34bf2de179c57e520d787ad614fe802b5b77c9f05d74941cc5111c"
+      "source_sha256_lf": "aea42c3db5bea1402e5352528757f039dc7992ca696659c8402fb463a52cb5a8",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_buffer_cache_fault_manager.cpp.obj",
+      "object_sha256": "aed9f66c047fa06c66b47fc9af893975074bb9c8f184193adf66f1ddf941e250",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_buffer_cache_fault_manager.cpp.rsp",
+      "response_sha256": "209d3a4998efd1560b41fc14d932bc22acd1ccc9e2e9f2cb89b1f2b34d1b8f46"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\texture_cache\\blit_helper.cpp",
       "source_sha256": "f10840c883eebf0d2d8fc56e56a549174b4c5a74a15cd08cd95475dc8ee27472",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_blit_helper.cpp.obj",
-      "object_sha256": "f1b81aa9897e1211d377fa67430c468c93cd7deaa4be715b94d6686872fa8a6a",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_blit_helper.cpp.rsp",
-      "response_sha256": "8de130013bee7cd9b2a9e6daf9b4bfaa9639dfe8fb0853560db191523888704c"
+      "source_sha256_lf": "f10840c883eebf0d2d8fc56e56a549174b4c5a74a15cd08cd95475dc8ee27472",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_blit_helper.cpp.obj",
+      "object_sha256": "dee1eaecdddadfd27415a3dbb52ea8fbe9af3441d87af2a40bf481e6abe451b7",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_blit_helper.cpp.rsp",
+      "response_sha256": "3e8480d8dcccab74e1e825400e7a64126d6d702d336e9f999ac93a1e3c59b442"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\texture_cache\\host_compatibility.cpp",
       "source_sha256": "98319c79325e9e16dbf509b771062e0c15487200b3116e03ee5c2609c23b6cdd",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_host_compatibility.cpp.obj",
-      "object_sha256": "87b442c721541f89a3ee604d9f63c7b221e541b842ba15a7be338a28e6385b67",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_host_compatibility.cpp.rsp",
-      "response_sha256": "4b65ec850ab8db49cca29b26a7f8695782a8c4461421aea17537b1f8da224339"
+      "source_sha256_lf": "98319c79325e9e16dbf509b771062e0c15487200b3116e03ee5c2609c23b6cdd",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_host_compatibility.cpp.obj",
+      "object_sha256": "2df0c44f14dcac98734adc9f8d4aca2fcfcb1c7b02ca4232131dae42bcef1c60",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_host_compatibility.cpp.rsp",
+      "response_sha256": "f4724f99437dd7e11d4fbe7d0e49c883f9b197cda8a17e4076be660e8178a775"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\texture_cache\\image.cpp",
       "source_sha256": "b28b5f25a4a73137c629b7d500105f72d2c0cf061573a8d3f96704ac4254f958",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_image.cpp.obj",
-      "object_sha256": "f0f9e3e098d5bfaaf3a025e832b3015a84bff37e5f0de9e0224ccfaab04a63ab",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_image.cpp.rsp",
-      "response_sha256": "d34b1b12afa2a3cf84f511065219bbe16a02b64902da361531f0bc2cd323a3f9"
+      "source_sha256_lf": "b28b5f25a4a73137c629b7d500105f72d2c0cf061573a8d3f96704ac4254f958",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_image.cpp.obj",
+      "object_sha256": "7349c7b221b15db1e1fb9dd93330875ef78a24882e8bee06297d28877949b990",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_image.cpp.rsp",
+      "response_sha256": "8b9f7ee17af52334972cc91a5f28c80603ca5568cefd5774ace631b8c0e9056d"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\texture_cache\\image_info.cpp",
       "source_sha256": "2abbd815fa403275995fc017e65cca8d589110b7fff30a981a74b5769e0c8175",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_image_info.cpp.obj",
-      "object_sha256": "dc455cbbef3aa19c1db69971d021b618af18fe9641a4b09af33db2388bf6e7bc",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_image_info.cpp.rsp",
-      "response_sha256": "9e34f2df6e94a399393a4789137e80cff9de40ce153656c0924f0419597788c7"
+      "source_sha256_lf": "2abbd815fa403275995fc017e65cca8d589110b7fff30a981a74b5769e0c8175",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_image_info.cpp.obj",
+      "object_sha256": "7d28066f73c9ba7c180e21e1122177bac9f406b8947b6a7395fcda9b699688e1",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_image_info.cpp.rsp",
+      "response_sha256": "daedb76a7ef2e8d206de1725a93bbe8b9211b11a7cddf11435158bc1702a778d"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\texture_cache\\image_view.cpp",
       "source_sha256": "ceca820853a8cffcbfed64c058d351c43dd050921ac122e0b70f3b03e7201127",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_image_view.cpp.obj",
-      "object_sha256": "e02252d414b4cd53e56abe31f6bf1b75f8cf9a22490b75eb243b86e99b9dec08",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_image_view.cpp.rsp",
-      "response_sha256": "46169070413beccadb01af44b503c198a8792e2e6bb7dac1da8f8bcae828d0ee"
+      "source_sha256_lf": "ceca820853a8cffcbfed64c058d351c43dd050921ac122e0b70f3b03e7201127",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_image_view.cpp.obj",
+      "object_sha256": "4f7331298b5cd8a9e9f382a6adc17131bf61bc9df735bacbe2a0aa56b1761a51",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_image_view.cpp.rsp",
+      "response_sha256": "542024d8069c35fe36a6705100bbb9795da0a7b100331871a2710e24aa405f86"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\texture_cache\\sampler.cpp",
       "source_sha256": "547cde4d49df10376654a367c871639c20f19d109c4ba8b85cdbe7ae18ce4498",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_sampler.cpp.obj",
-      "object_sha256": "6aecc628de1d9a510b96cf5a841c0fcb8e41f25f486ec1c77f63ab903afcf3ce",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_sampler.cpp.rsp",
-      "response_sha256": "e25e56c8d672dd8546f4e7204948990d2ccf42b05446e401637f40ad60baac4b"
+      "source_sha256_lf": "547cde4d49df10376654a367c871639c20f19d109c4ba8b85cdbe7ae18ce4498",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_sampler.cpp.obj",
+      "object_sha256": "d97e500bbaa17d1b50d0ead3c428d5771c3e8e7513eb10f18bf8f004553f39e4",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_sampler.cpp.rsp",
+      "response_sha256": "e0a23c77707525d34f6788de792ed5c03b9a1359b2ed6366c5038a641348d19e"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\texture_cache\\texture_cache.cpp",
       "source_sha256": "9e026b88912f4ec0f31ba3db2b9bb9e73878716378ada90ce7ea447dc662819d",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_texture_cache.cpp.obj",
-      "object_sha256": "d02615cbf63965801ad8de98cc969528baa8b3a0fbcee378342bfb2cba149137",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_texture_cache.cpp.rsp",
-      "response_sha256": "9b35122ac37c15baab1c9e2063c8de25910521b57a2b45da4ac50e3891382e6a"
+      "source_sha256_lf": "9e026b88912f4ec0f31ba3db2b9bb9e73878716378ada90ce7ea447dc662819d",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_texture_cache.cpp.obj",
+      "object_sha256": "ee7667581565ac4bff20fd960e8b56153ebc8f53450602ff3a3f20deebc43d12",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_texture_cache.cpp.rsp",
+      "response_sha256": "d4440d0ed549117205caf9fe1f80ace9080220122b80f506ea8c529db0922874"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\texture_cache\\tile_manager.cpp",
       "source_sha256": "0cdfb1078a142024a3949962c8094e73753be07fca0d4e6def2e951783c52914",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_tile_manager.cpp.obj",
-      "object_sha256": "67b7fb6832496903adf038aa5374953cb3c2e9a6e17da1dd5bfa2447deefd387",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_texture_cache_tile_manager.cpp.rsp",
-      "response_sha256": "ae04248b24aa19a0a3c5b4d9ff6519b6497502690bff10cd28d5c598db205f45"
+      "source_sha256_lf": "0cdfb1078a142024a3949962c8094e73753be07fca0d4e6def2e951783c52914",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_tile_manager.cpp.obj",
+      "object_sha256": "d93a69e76f83b07b04230f5d88ab4e6133d8d7368ab060eef82b9c8f7da0fee6",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_texture_cache_tile_manager.cpp.rsp",
+      "response_sha256": "803f9a169a64d75eedcbfd339340428d8cf120bd0eedba25e99dd8354eafa72d"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\renderer_vulkan\\liverpool_to_vk.cpp",
       "source_sha256": "c6e97d56a0393f8c615baa2f7c8938d8f97105fa4b945135aeef71ff0ff108bb",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_liverpool_to_vk.cpp.obj",
-      "object_sha256": "6411cdf3a14265aba96bebd2e860c9bd54422b6524d65dc78737f36cbad49d00",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_liverpool_to_vk.cpp.rsp",
-      "response_sha256": "c3f3e12ab69c8e2accb9240834bd0de7b01be7cf305c89d30c5b9c8f3579bda1"
+      "source_sha256_lf": "c6e97d56a0393f8c615baa2f7c8938d8f97105fa4b945135aeef71ff0ff108bb",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_liverpool_to_vk.cpp.obj",
+      "object_sha256": "b819bb62bf1957158403be0ae2c1da4af1b366e8b509bd1375d95369df71dee0",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_liverpool_to_vk.cpp.rsp",
+      "response_sha256": "d83a978818b1d2d4d7324bc9254b99353978996658514edee9d68ca35c351378"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\renderer_vulkan\\vk_common.cpp",
       "source_sha256": "23e3458fb053fa02e1665e7c4ffb1978fc9fbaf6845acd7a54df54e3e6be91d1",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_vk_common.cpp.obj",
-      "object_sha256": "5a2feafb9afe33895959bf074d2f87efccf9d362bc01e5cc5195c9fefc703c49",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_vk_common.cpp.rsp",
-      "response_sha256": "4da89598e4b5314d976b91d0ee4b4a1659a2dc49ec0ef42d2c778b847e05de71"
+      "source_sha256_lf": "23e3458fb053fa02e1665e7c4ffb1978fc9fbaf6845acd7a54df54e3e6be91d1",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_vk_common.cpp.obj",
+      "object_sha256": "46cba55312d49ee9a864d257a8af14da49fb7151468403a6daf5c60d7edc2f8d",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_vk_common.cpp.rsp",
+      "response_sha256": "f7100e332efc107426e22ff27857e1c1dc9d878550f29cf1916fb4db8bfa6716"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\renderer_vulkan\\vk_compute_pipeline.cpp",
       "source_sha256": "69d9fb60865b960cf579b70665003b94f46320f75fee12749574a0e626c1f83e",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_vk_compute_pipeline.cpp.obj",
-      "object_sha256": "a35537be166750e60de9089bfe4d9961844774db5e47a66d274f79d972971711",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_vk_compute_pipeline.cpp.rsp",
-      "response_sha256": "0475612ca5af7e290ee891e08b1a89f11716df680ad1e36072a27d9a62033f71"
+      "source_sha256_lf": "69d9fb60865b960cf579b70665003b94f46320f75fee12749574a0e626c1f83e",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_vk_compute_pipeline.cpp.obj",
+      "object_sha256": "ab6e8cbf775c207862d3c14eb199812916ff69e283eeb39aea67358cae757fd4",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_vk_compute_pipeline.cpp.rsp",
+      "response_sha256": "79f8caa5d227c61d65adf2b1a30ac89d22816ef7a8737e744ee1c06daafab63e"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\renderer_vulkan\\vk_graphics_pipeline.cpp",
       "source_sha256": "ecea1a8fc33ed5624843610d58415d2515b829aaa0cff4f817d1be7e704b1035",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_vk_graphics_pipeline.cpp.obj",
-      "object_sha256": "6fb4c9e4b85df5690642648281c4f357364ddb92973846eaf77c20437fac7250",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_vk_graphics_pipeline.cpp.rsp",
-      "response_sha256": "fb0e09fad0a9e1a9c8b11bee64e9639a12b3c95fbfe998fb9051053f44af9c19"
+      "source_sha256_lf": "ecea1a8fc33ed5624843610d58415d2515b829aaa0cff4f817d1be7e704b1035",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_vk_graphics_pipeline.cpp.obj",
+      "object_sha256": "441eeb8ebe56da442d34fb2e32fc6586c317ef63cb342cdbe6700cf1ed13381d",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_vk_graphics_pipeline.cpp.rsp",
+      "response_sha256": "10d503881b70eb7d10a5d77361fea917438c3a68ba7be79f9ff0a8b58f390780"
     },
     {
-      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_instance.cpp",
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_instance.cpp",
       "source_sha256": "609960d6d18ba10df53c0ba34319950e15c872f302f43d7d581d3e142d881a24",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_instance.cpp.obj",
-      "object_sha256": "61e9d197f30becdd3b5a3ab7c49761738141cff7071b00fdd1fc5d6e88c2bf48",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_instance.cpp.rsp",
-      "response_sha256": "d9496b4c0325aa0cb7410884927cdd3a9b53b840da2c51156115c839700a817a"
+      "source_sha256_lf": "1de9eab9c8323fadf0f8a831c327fbff9739cdd96a11aa073337cecb6f05c63d",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_instance.cpp.obj",
+      "object_sha256": "b44765f205b6b998c43c14177a32f59a40375912cef915807b3617699cf209fa",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_instance.cpp.rsp",
+      "response_sha256": "8f465693fe2f9cfd2b93ee97c1e5fd4e02b47e55abda6a237bcfb9ee22a96cdf"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\renderer_vulkan\\vk_master_semaphore.cpp",
       "source_sha256": "b45b18d097a26e69a9c4c918f15179fc5628ef830b73b8bba40bb5878fc379fa",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_vk_master_semaphore.cpp.obj",
-      "object_sha256": "0b2e1bbbf142b505c964d07e0ee2084c36743d9959bee1e8fa9c6c493b0707f8",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_vk_master_semaphore.cpp.rsp",
-      "response_sha256": "1bb7e46e89d2725a0ba8fbf74c6e11b127b92441a2d41238fa02573361d5b3f9"
+      "source_sha256_lf": "b45b18d097a26e69a9c4c918f15179fc5628ef830b73b8bba40bb5878fc379fa",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_vk_master_semaphore.cpp.obj",
+      "object_sha256": "e34e05c056be2ab8a858b88b5f4c9fd1a63920a4f827096a605ac98a8319de47",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_vk_master_semaphore.cpp.rsp",
+      "response_sha256": "766a71ecd0e5adcb32e1dd1493454091f12fd6745a566de25e418877069ea9b4"
     },
     {
-      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_pipeline_cache.cpp",
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_pipeline_cache.cpp",
       "source_sha256": "698d95922800189e516ba9be7928c2378f016058b3f6f1759790ebdd9b5ab1d7",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_pipeline_cache.cpp.obj",
-      "object_sha256": "c63ea932b974624b5177e4ad926d0f7644f21e7fc978bc02388bf85c1e47cd0d",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_pipeline_cache.cpp.rsp",
-      "response_sha256": "4782dd3d8dbbab2aad412713e48ef6bdc86edf2942a8b02fc1d810690b66c0b7"
+      "source_sha256_lf": "d5964a5bafd6ad9b4516eb9441bba7fac685ca95ce426904e55e9ca2937f6351",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_pipeline_cache.cpp.obj",
+      "object_sha256": "86d63430123cef211605d7887ed9a3d6c5e9425ef972bf662aa66a05c57a3560",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_pipeline_cache.cpp.rsp",
+      "response_sha256": "823d0df9487a0613fa3db4c5ef2e2e7d93f578301cff1d0b428e4144bd55f7d4"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\renderer_vulkan\\vk_pipeline_common.cpp",
       "source_sha256": "e460d51564cb609188aa8dba4bfce700967068f62e8331302e4d3e7a4c9dd774",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_vk_pipeline_common.cpp.obj",
-      "object_sha256": "4ba4224e7a289df52954690b805ce67a106089c04759245450f547717bce0d35",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_vk_pipeline_common.cpp.rsp",
-      "response_sha256": "bd947a42882e003a98096fa41502df3e0efe3a50902241c855d7eeec68a5c4b9"
+      "source_sha256_lf": "e460d51564cb609188aa8dba4bfce700967068f62e8331302e4d3e7a4c9dd774",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_vk_pipeline_common.cpp.obj",
+      "object_sha256": "5992b556c4234b3f6851b43384d271fed8c0dd4455514a6dac402eb3cdead091",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_vk_pipeline_common.cpp.rsp",
+      "response_sha256": "ee292853715af800cc0686df978793bc67831ceea68d697124d094e0dd9c8fc3"
     },
     {
-      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_platform.cpp",
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_platform.cpp",
       "source_sha256": "a01cc9b0b03b936242bee7805db91e3a774e5bf06465a04d10ee9388fe1245d3",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_platform.cpp.obj",
-      "object_sha256": "8e206be28327d188336c2d3b3469d3bb32eb75aa7ec9b8a49368b03e09b36931",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_platform.cpp.rsp",
-      "response_sha256": "4f749360789125e05bace73869881e3a5eb321c98f5d53e0b30003e44c26b460"
+      "source_sha256_lf": "6d96e6be2f576d49e263ee140a623cb89869693a3a14dc2eb6a2f58b73606f76",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_platform.cpp.obj",
+      "object_sha256": "ad01d1cc8471feac1f40a66f71b91eb45a955268619c606a18aaeedab997509d",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_platform.cpp.rsp",
+      "response_sha256": "1f2b1bccec467461c5c3312c59fd72fe9cba4430f6fe88d094a5b456ee2f9e49"
     },
     {
-      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_rasterizer.cpp",
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_rasterizer.cpp",
       "source_sha256": "0382e3669d3fe5b17b72b52249c5d18bace9d23bf088d1d6788525abd3ec6a25",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_rasterizer.cpp.obj",
-      "object_sha256": "dab09d481396b1267413d3941edc7f233a3b7431506b2ee851aa2f5a00305648",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_rasterizer.cpp.rsp",
-      "response_sha256": "78e5a63ee2ec8bdb5d1bf0c0f2f240c35dc8f2254519a0b4f10222a925859c45"
+      "source_sha256_lf": "af105acb7feea847933344ebde2c2786c43cd69aacc4054f6a8c210b242879ab",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_rasterizer.cpp.obj",
+      "object_sha256": "c019f65ef512a95424aadf9377e2d0c904ccaabf815029f23b0c018a80274076",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_rasterizer.cpp.rsp",
+      "response_sha256": "d05dc71ace8011fa63f566ab87fb37075521a1cf44e80971974e0306a1ef7114"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\renderer_vulkan\\vk_resource_pool.cpp",
       "source_sha256": "06299a13c42a302d2e64e1f093ff2cca80ad03710488cdd583406a1d3089d632",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_vk_resource_pool.cpp.obj",
-      "object_sha256": "a9ca06b400c1a6f2ad90ca5da2d3177a5f1ca7e213165d3d1c4d729912236277",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_renderer_vulkan_vk_resource_pool.cpp.rsp",
-      "response_sha256": "d891863064af46f546a7f6dadf5e186b0b005a4f5d0250b3783e6b5b5a63ffc1"
+      "source_sha256_lf": "06299a13c42a302d2e64e1f093ff2cca80ad03710488cdd583406a1d3089d632",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_vk_resource_pool.cpp.obj",
+      "object_sha256": "2078dc9408e29fca991990f38b7d644c1ee44d16cb1ae32cc66bd1e65e8a8b46",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_renderer_vulkan_vk_resource_pool.cpp.rsp",
+      "response_sha256": "fe803fb912711b4852cf7ce2056782a5e7ed0f37ebfb4f4ac94ebeab40e66777"
     },
     {
-      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_scheduler.cpp",
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_scheduler.cpp",
       "source_sha256": "cd4dc3a4c5289faef5e0b3dd33ed98cfe104ee72363b61b5f9765ae47ec3069f",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_scheduler.cpp.obj",
-      "object_sha256": "672e1275fc01d3eb7d474b374109f0813966a95873740eda5316395a1c5114c6",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_scheduler.cpp.rsp",
-      "response_sha256": "1be5b8450906e9352c6b8db116cf0ab3c1ecd1654a6dc74d0b9186855a6dbd1c"
+      "source_sha256_lf": "ad13c5e68a3e2d16026835b7492820b3c483b4930252720e3c73e1ea00942ace",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_scheduler.cpp.obj",
+      "object_sha256": "ac24d4c20aef5e9243d5f032259becb5eebbc9bf5c2604d11c0f6ae6a22175ea",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_scheduler.cpp.rsp",
+      "response_sha256": "0bac91606300b3916792ccbfeb0ef0fc317ed9e96356354adbbfc35bb59eef79"
     },
     {
-      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_shader_hle.cpp",
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_shader_hle.cpp",
       "source_sha256": "14d85331451abe361f8152953812a268208f25a05caaf5df5fb8e316db499241",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_shader_hle.cpp.obj",
-      "object_sha256": "a6a05045f6dca4d24128663a7b3ef9380f25101488db28f9a8b10c50e34a8035",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_shader_hle.cpp.rsp",
-      "response_sha256": "197ee3b662e53e6b5cb8facc8a71655a6e830aacd4300b164228d1176ee37a0d"
+      "source_sha256_lf": "f943cd3b2eee602f544d479deb1f8e2a1d24e80faa8a1a4dbdae0cf9ea1c9c8a",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_shader_hle.cpp.obj",
+      "object_sha256": "0f49ff445b3d34b9eb6ebc93c14b79760b7e73645b4bf87deb98c6830ae29358",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_shader_hle.cpp.rsp",
+      "response_sha256": "b06afc6b7a1472000a25cb1b01a36a4ed12407a89fc0c2c347089dce545281d0"
     },
     {
-      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_shader_util.cpp",
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_shader_util.cpp",
       "source_sha256": "8270f6b76505c7e98e6561da0d2efb5ee70b4ef7510409fbbf926fe7dfda22b5",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_shader_util.cpp.obj",
-      "object_sha256": "d58840223b374322fa3139f661718d411ca61bed11a42700a22441796bdf40eb",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\vk_shader_util.cpp.rsp",
-      "response_sha256": "95563df736e62c251ec2f0e5f7f1f9b563f9c803fa908cb8d87bbf22a5113596"
+      "source_sha256_lf": "770f5866db32e84e3bca180f44e34ab591f2964f61626c5952cffa2b1447d205",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_shader_util.cpp.obj",
+      "object_sha256": "278bad0697bb0970f56c543c78854c9191ede8fcfa2c4ca1b1dbf9feeb6678b9",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\vk_shader_util.cpp.rsp",
+      "response_sha256": "d0d2244bb0d601b4051fe38e966fb7486f6d55f8203d99026fe12d509e7910d9"
     },
     {
-      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\page_manager.cpp",
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\page_manager.cpp",
       "source_sha256": "adf57155ad2ff271ba4ed47f46b1d295f7670617c18a3c20af6c5af991e5aeb9",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\page_manager.cpp.obj",
-      "object_sha256": "be8f1acc8f8efe123d20657a6dd239d627f46e8b32dd3df7a326bc3f8e8e989a",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\page_manager.cpp.rsp",
-      "response_sha256": "5a7c72df248aa39afa6de6065d1016607ea489be89f5d80d493a048d8c60642d"
+      "source_sha256_lf": "de724aacf95094c88ef95ec8d40ff22e25b6c8d7a45d76ebd6e970bba67471c4",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\page_manager.cpp.obj",
+      "object_sha256": "a219739ac50cf1b5ae361c4bfd0f97c6d04a2aec063a8d77d9884636fee92ada",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\page_manager.cpp.rsp",
+      "response_sha256": "530dc96445e834304ba4d340dc65c3110c143ec0dcc147bb97713eb907280d1c"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\amdgpu\\liverpool.cpp",
       "source_sha256": "a9aaca4c8ce2313c98882b087759d13b1d7777d700479ef8f95b83ccb1654673",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_amdgpu_liverpool.cpp.obj",
-      "object_sha256": "96e58f6fbc509ec29b55b40af370d01fcdf07be2329d91d2c3eb4465fd3a9b77",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_amdgpu_liverpool.cpp.rsp",
-      "response_sha256": "737b369bfd1d397057de2089cad8d60f46f495351f123a316f17b0ddf78ddc2a"
+      "source_sha256_lf": "a9aaca4c8ce2313c98882b087759d13b1d7777d700479ef8f95b83ccb1654673",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_amdgpu_liverpool.cpp.obj",
+      "object_sha256": "e660f016c4e04b4eed52d7f8edeb304f667681c0e34e379691c54b5d546e0067",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_amdgpu_liverpool.cpp.rsp",
+      "response_sha256": "e390f9942083f8a34171b928e98c165d858eb5d8b0644e67fbae0356e3bb04ea"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_cache_probe.cpp",
-      "source_sha256": "86172e4b12a1d8f49df983b49c9a94bf81364ad4f57b33b53a1274d3b34f8752",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\f952_compute_cache_probe.cpp.obj",
-      "object_sha256": "2db108cef91b5eb768028ca8d255aaa9c20a1801113cacb73f0af297b177d2a6",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\f952_compute_cache_probe.cpp.rsp",
-      "response_sha256": "6eb24e5701dbc57502840c692fc79298f228d701519f6043e57702fea198e0a0"
+      "source_sha256": "a58bb693c34688dd3d98bb8a79ae0678b2eb2112c674deab9a62a25e8d7013e4",
+      "source_sha256_lf": "d8634668eff09d17d5afd44550ebe94c3594cba8bf55ddb58847ef2e6b0b10c7",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\f952_compute_cache_probe.cpp.obj",
+      "object_sha256": "3621750ebc90dc4efbd1c194f317ae52b27809e9054b42d24b281764bf78b938",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\f952_compute_cache_probe.cpp.rsp",
+      "response_sha256": "3ec2301ec9a0d7f0e2b965e7a40f9ebf455b78dae528f0858ea4dce4abee124a"
+    },
+    {
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_platform.cpp",
+      "source_sha256": "39b95ffa1bfd4828ad6a44a3a348b3c015273a2c6fe17e9972975507c15a64a9",
+      "source_sha256_lf": "dfd8a3151d3ad85b71226256bbbec23e8aea5422d873f62a0f44990e824e5bd7",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\f952_compute_platform.cpp.obj",
+      "object_sha256": "a5ac2699d15d732da2a788fe33de83528093746be7f23ab27c0b0917481160f7",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\f952_compute_platform.cpp.rsp",
+      "response_sha256": "543d73ba89da5753e24d198aeebd24d7aaa473f8df7f063f4c8b0605fd861e57"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-f952-full\\compiler_platform.cpp",
       "source_sha256": "a8b727edadc5a9a6201c774ba52def5951067b5c214e69ce783fd15a949c9cdb",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\compiler_platform.cpp.obj",
-      "object_sha256": "832fd26591971519c0e6ed59fe01e3cb561ff37d15b591b680c428bb84616ee2",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\compiler_platform.cpp.rsp",
-      "response_sha256": "ca3bdbd6821386df12f067e498b65d76814c715b7f4a5ebb93c7c6a9521d4b66"
+      "source_sha256_lf": "a8b727edadc5a9a6201c774ba52def5951067b5c214e69ce783fd15a949c9cdb",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\compiler_platform.cpp.obj",
+      "object_sha256": "221847520421f95bed00688865ffdbaf1008c187bf8cc6855ef3619adcf28a2d",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\compiler_platform.cpp.rsp",
+      "response_sha256": "f63fdd4c74ad2f3092f8a468ea22f0c84e4fe044ac59c4251f1f00f9224c7e0a"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv.cpp",
       "source_sha256": "993b20e0fa6405704b83dcc79e648dc23b8cbcc15f2823222d3a45a2b7c31d31",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv.cpp.obj",
-      "object_sha256": "1c9d8f3a4abeb5213a788b3dba5a487ef6af93493513bc0f40794948371b1185",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv.cpp.rsp",
-      "response_sha256": "ab26ed7ad015821396b02ca557c027e20ea570f65043c9cd489da08b33d0a6c6"
+      "source_sha256_lf": "993b20e0fa6405704b83dcc79e648dc23b8cbcc15f2823222d3a45a2b7c31d31",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv.cpp.obj",
+      "object_sha256": "2e2ec1f5efec62c9b750b31af8a8a29c344490a11aadf824de0c364ccda1c53c",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv.cpp.rsp",
+      "response_sha256": "4ff09af79862b1a3a61fefbac8836f4846d94262cd4238ed091da0c6378070bb"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_atomic.cpp",
       "source_sha256": "3d347390d9a36fdab010c4e2f1a140da5ee360256ac8377f6913d619c6263852",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_atomic.cpp.obj",
-      "object_sha256": "e5cb266c199c4317ee658b4b1c83c293549002481782c99cd9fb9730adfe1a4a",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_atomic.cpp.rsp",
-      "response_sha256": "33564ea1aeaec35c9ae8a44f9fe6f7f968a214c73d64b142bcf9261edfb43604"
+      "source_sha256_lf": "3d347390d9a36fdab010c4e2f1a140da5ee360256ac8377f6913d619c6263852",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_atomic.cpp.obj",
+      "object_sha256": "3b03f9c548fda512fd2a577332199f9243daaf2448c7e342274778d239a91b0f",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_atomic.cpp.rsp",
+      "response_sha256": "093d1541a161bbb5a54cce17ce30529d9d7c6e632a56347d52c14eb0d283a607"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_barriers.cpp",
       "source_sha256": "777f396c5bb5a7ee99881562927c224000bf243395779038e304fb6262695d48",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_barriers.cpp.obj",
-      "object_sha256": "394ea6a7d941c558f2f2a2db0699c7a25e48a03499ea7433eb11910a87bdbc2c",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_barriers.cpp.rsp",
-      "response_sha256": "d087e89f8b38a91457f5896fc2ab0cacb670294edbc4281f9e5d264f19168207"
+      "source_sha256_lf": "777f396c5bb5a7ee99881562927c224000bf243395779038e304fb6262695d48",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_barriers.cpp.obj",
+      "object_sha256": "41a04fa30fb04d2229f36e5fcc367c701b709352bccf55ab0acf355a08d93689",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_barriers.cpp.rsp",
+      "response_sha256": "8011a402505d180ff969989dd12ebb316df5322376d46edba96d77249f2e9e16"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_bitwise_conversion.cpp",
       "source_sha256": "43267d351d36fd9e5d23c721ea6f6c2560ebb7e5f8a0e275572d6d298f188549",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_bitwise_conversion.cpp.obj",
-      "object_sha256": "9f4b28f6a4e972ee078ed0df339d0aa14d12f22e468b42a4febd58d4512e84d8",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_bitwise_conversion.cpp.rsp",
-      "response_sha256": "1b846060fde0d82c1f083c6e4de468fc2753b73b819a8177b0fe809a0617f877"
+      "source_sha256_lf": "43267d351d36fd9e5d23c721ea6f6c2560ebb7e5f8a0e275572d6d298f188549",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_bitwise_conversion.cpp.obj",
+      "object_sha256": "d5fd6a462ffa8f92c4862aa493896a6a83ad701041c6f9a1b3be5140d959645b",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_bitwise_conversion.cpp.rsp",
+      "response_sha256": "9211299350beb6f3b251b5a118582eb56dcc5437eab10d7051a8aadba0f2e86f"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_composite.cpp",
       "source_sha256": "169a5e36166dbe6c25bbc8a08ef964a55cd51ca334c310c12bd3a808d8817832",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_composite.cpp.obj",
-      "object_sha256": "cbccc4e26fa588dd41a9dab7190b392eb63d470b19f73284eb44ac67d9dbcf29",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_composite.cpp.rsp",
-      "response_sha256": "134d48ca660e9408f94252ecc0becfa1812fc0deb25c77e5f36383125cf068eb"
+      "source_sha256_lf": "169a5e36166dbe6c25bbc8a08ef964a55cd51ca334c310c12bd3a808d8817832",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_composite.cpp.obj",
+      "object_sha256": "18b78d68925f372112f879e6eadf44b637c8870ed167a85744d677655cea93f3",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_composite.cpp.rsp",
+      "response_sha256": "b6ca5f20d747e0df648ef9150a1e0a71d7de2ea2f1a669ce7bf65959606fbd3c"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_context_get_set.cpp",
       "source_sha256": "ee11128e9760c146b2893e10fbac1180347c8920f07baebd1e8e3a297b7c3c4f",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_context_get_set.cpp.obj",
-      "object_sha256": "1f74076c598ebac4de9e48aee61b6ab2035fd406378e599bf36d02bf1cd43753",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_context_get_set.cpp.rsp",
-      "response_sha256": "c2663d7b0b8ee84191762787705006aae2bde6afc4b08e1a2d513573d518b5e1"
+      "source_sha256_lf": "ee11128e9760c146b2893e10fbac1180347c8920f07baebd1e8e3a297b7c3c4f",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_context_get_set.cpp.obj",
+      "object_sha256": "bb33cf0146f44f2e4367c9942ace9792c6a8a2860f10d6498fc197305954f241",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_context_get_set.cpp.rsp",
+      "response_sha256": "4cab6f8b950f020544bbf637a8fe29b3369ec34932e4d01b8577eb580db11a2a"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_convert.cpp",
       "source_sha256": "0d0668cf23ebb2808a66ac3fa5058d0d6bde867e489f9ae7372e6d1936e719c2",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_convert.cpp.obj",
-      "object_sha256": "1116f57e71d4a8f3f36c8ff7f6a6d3593819ea839e42570ac579a53284165081",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_convert.cpp.rsp",
-      "response_sha256": "73ce6e1e9d8fdb65a66f9b5446faf7f20a252833a5776f07b517a0cf546b8abd"
+      "source_sha256_lf": "0d0668cf23ebb2808a66ac3fa5058d0d6bde867e489f9ae7372e6d1936e719c2",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_convert.cpp.obj",
+      "object_sha256": "1a585a491a6ac5fb329cbeccce794bdae0e98e7c3abcd15629a73fa27de42397",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_convert.cpp.rsp",
+      "response_sha256": "12f8f0286bf456a446582e2f65bd97d42a6353a368fb65c9a75b8f5aaae6644c"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_discard_frag.cpp",
       "source_sha256": "8a26563d64958a4e0ab0ccd57e6ac981ae4ab8c34542adde74e42a18eaaac45c",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_discard_frag.cpp.obj",
-      "object_sha256": "e61a099148c2c6a28329b676fa28d7e311dcfecb50b5700617fafa2bdd68c521",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_discard_frag.cpp.rsp",
-      "response_sha256": "ace1975aad814e223331f256976df169bfa5f45e6c88012aa996bb15954e7cba"
+      "source_sha256_lf": "8a26563d64958a4e0ab0ccd57e6ac981ae4ab8c34542adde74e42a18eaaac45c",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_discard_frag.cpp.obj",
+      "object_sha256": "25953e45492c26562ef231ff7293b61ac3b2cb29a6e0dccf288883ca8537b1e5",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_discard_frag.cpp.rsp",
+      "response_sha256": "dceeefbd9e1bf7871f09215e0d6436f0f094bf433653aef7eb207c0d76f3fe5e"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_floating_point.cpp",
       "source_sha256": "e713548060e22b9eb81123c80f0d0888abf6d1d76273deb435c24eed60c37606",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_floating_point.cpp.obj",
-      "object_sha256": "b10f5754104b3fe785435480b6b22c4b2d5bc4f6ea78598044490633acc68b3f",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_floating_point.cpp.rsp",
-      "response_sha256": "fd56e89f864f352abcdc0283b7b2f0e5896561e5cbdd9ea935c939b793c76726"
+      "source_sha256_lf": "e713548060e22b9eb81123c80f0d0888abf6d1d76273deb435c24eed60c37606",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_floating_point.cpp.obj",
+      "object_sha256": "15ee80163fd081bf21ac44d00b70683caf05f78564e4d1c6254b5f33e0ed70bf",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_floating_point.cpp.rsp",
+      "response_sha256": "13d87a1bb452ee51698a04a198b43c776d01f7c9552ed43c864897c3fb38f82e"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_image.cpp",
       "source_sha256": "1a3952aa98adebe3678d5a4208c879d9e87a56eeaf094ee1fe069da78d84b92e",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_image.cpp.obj",
-      "object_sha256": "ef7e4229d3c903d658be5ab44503008d6de43c085f8ce2d80b206c280f472bf7",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_image.cpp.rsp",
-      "response_sha256": "dc37fa3c8e25df21ca250c758ef1c9c2743c92a11a96e67e7a9037ea4be80ab0"
+      "source_sha256_lf": "1a3952aa98adebe3678d5a4208c879d9e87a56eeaf094ee1fe069da78d84b92e",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_image.cpp.obj",
+      "object_sha256": "d62b7f56675355e9eac6d3c03b158d22fbb1e06e47d8ae27582ed15899169ca3",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_image.cpp.rsp",
+      "response_sha256": "9a7dcfe791aa3178f2df48b3065602e0d19556aff9e39dc27ecf1cd995d7a397"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_integer.cpp",
       "source_sha256": "50c856f4768ba6ce04288d345bea37302e4fe183448b4f5a51e9140866793a3b",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_integer.cpp.obj",
-      "object_sha256": "64e687fa2d323d5ff8373bbbda048cac8fc7cde99c20da323b84aace95834b40",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_integer.cpp.rsp",
-      "response_sha256": "2779f07c5cddd79c12a132567691903d2676dc26300eb1c25fe4d64e140de0a5"
+      "source_sha256_lf": "50c856f4768ba6ce04288d345bea37302e4fe183448b4f5a51e9140866793a3b",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_integer.cpp.obj",
+      "object_sha256": "ba606346deaf87a92885ae12c11de26c399c12c33d9394e6495e0189ec5f47aa",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_integer.cpp.rsp",
+      "response_sha256": "40f48f05a17c9c560c94170736eb081319b8eb23a8b69291f68747692fb368da"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_logical.cpp",
       "source_sha256": "2ca8cbe85e42cdb8226be2d33b64178c5c963f83150ccedce3e04ad6b3199c1c",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_logical.cpp.obj",
-      "object_sha256": "433f6827ecbc4608de3b444abb5780612ccf7d46b688611d2889c77cfc574ba1",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_logical.cpp.rsp",
-      "response_sha256": "5a7f3f51b7ffad0bb12dc4f5d781c8badbb7cb158292522a092c820397332db7"
+      "source_sha256_lf": "2ca8cbe85e42cdb8226be2d33b64178c5c963f83150ccedce3e04ad6b3199c1c",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_logical.cpp.obj",
+      "object_sha256": "8d62f14c172232a9b19c95ee6ab2d23ae14efbcec4124085c0712d3514ad4ed1",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_logical.cpp.rsp",
+      "response_sha256": "f4f24ae7ecf91013874ebd425fbef45a04e85cdbc8b035853aa78e60934e43eb"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_quad_rect.cpp",
       "source_sha256": "f7f13d4cb1735d9e2023306aeaeb314b4f676c1504f71158acaee680b9fada1e",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_quad_rect.cpp.obj",
-      "object_sha256": "e141e519936500bf5411a7c8974b4a0dca317341c18d7c14dc36633490deddf9",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_quad_rect.cpp.rsp",
-      "response_sha256": "e6dcbb7d2be40b35930da378191cbe8bab860748b50af73d1202432cac617435"
+      "source_sha256_lf": "f7f13d4cb1735d9e2023306aeaeb314b4f676c1504f71158acaee680b9fada1e",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_quad_rect.cpp.obj",
+      "object_sha256": "9cc72e95558cb99fbeff29f81cc476abf20bea8978713986fee45e9a53a57a6b",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_quad_rect.cpp.rsp",
+      "response_sha256": "f4426a74b31ef5a3f1c9144440dbfd39aa6af8f45b15f93fa6f634709ffebb40"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_select.cpp",
       "source_sha256": "c0201a364ecce7394ed433444ba4302698d13e44ddc1492912e9c52fb37b11c3",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_select.cpp.obj",
-      "object_sha256": "76187a5dbfdce85a27ea3777f588fe15cb77e9208329555e528e6b6c4ac7eee3",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_select.cpp.rsp",
-      "response_sha256": "2b96fb6929cff5484dd1a603960195ff8df1a597f790014a267ef90785f51868"
+      "source_sha256_lf": "c0201a364ecce7394ed433444ba4302698d13e44ddc1492912e9c52fb37b11c3",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_select.cpp.obj",
+      "object_sha256": "c69b802b4db71f7e60e394b2b8da5e6f63902096f9e1770272b561061706c3ad",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_select.cpp.rsp",
+      "response_sha256": "101c61d79ae05df1990b1bfe335dd0a57719d6873003d405e0e7d9d6268bcd34"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_shared_memory.cpp",
       "source_sha256": "a46dc4067e59d5b9e2346f53cf60b8cc6f62c1855340a4256b3b6ae25065585f",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_shared_memory.cpp.obj",
-      "object_sha256": "aee936012e885e8ea597264b81b0dda38b52e4047644ea05dcf773449fa35904",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_shared_memory.cpp.rsp",
-      "response_sha256": "2462ccb3f43e86b025e1f816c9b95a01baa8101e7fc99bb958da9612c5a5955d"
+      "source_sha256_lf": "a46dc4067e59d5b9e2346f53cf60b8cc6f62c1855340a4256b3b6ae25065585f",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_shared_memory.cpp.obj",
+      "object_sha256": "46b5992de2e7b4293179c31da24ed8bf993a1186b640e73412e512e18313723c",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_shared_memory.cpp.rsp",
+      "response_sha256": "00c4022a0479d974de3ebb61a5ec1251753a7211ed6575fdc02bacdbd2f8edee"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_special.cpp",
       "source_sha256": "02bb04491f84411b2252ad9f9dbdd75b6ec97f2ab82ce20c74bd938f108a29b0",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_special.cpp.obj",
-      "object_sha256": "ed6e0eb9e0109ba6a31ac4d2280f68a29127096260a9c6ba83fb25636c0bdf38",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_special.cpp.rsp",
-      "response_sha256": "64b7324a957ebaa8657ddfc762b0d4c30be4bf735f7ef1156379e022a9c7ad51"
+      "source_sha256_lf": "02bb04491f84411b2252ad9f9dbdd75b6ec97f2ab82ce20c74bd938f108a29b0",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_special.cpp.obj",
+      "object_sha256": "afa4a79e07a778b40dbd70f9def9f166b606b19cc84222c67810907fa305d5a7",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_special.cpp.rsp",
+      "response_sha256": "bb4b97df24634235671c6ba4c864e883b09cdd1717193fce56866ac61372d100"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_undefined.cpp",
       "source_sha256": "286aca224a4721a3ec8e73c5daea1f3ca60e23c8703623df404c3aac95cba980",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_undefined.cpp.obj",
-      "object_sha256": "230495a7e7b3047a96cf91e212f04bc1244f4b446b5512357993860f43f4d274",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_undefined.cpp.rsp",
-      "response_sha256": "73f1e565f3992d1b959deb6dc817244091aafe5c532c62352ee44126a09862e4"
+      "source_sha256_lf": "286aca224a4721a3ec8e73c5daea1f3ca60e23c8703623df404c3aac95cba980",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_undefined.cpp.obj",
+      "object_sha256": "54a2349e896e399b8187e8edfcfcfac722d804fa418ccb296c8098799e29069c",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_undefined.cpp.rsp",
+      "response_sha256": "19c0c2b17da67b5d5e76979cc84660678bd2db0a78199cf164912eec1eeee4d8"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_warp.cpp",
       "source_sha256": "be5e3bad7c5da73a86f85687e8760c778b6371cc219dd2aced78233c6c76fcc7",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_warp.cpp.obj",
-      "object_sha256": "284bcc61410a04d3d0121c718781f30faea37697cbe5fc76eff31c2ea3db85be",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_emit_spirv_warp.cpp.rsp",
-      "response_sha256": "562f9f182ab3f2b772dcc52d20d6b3d6b4d4b1bdf3d3c21ba8059dc54726d87f"
+      "source_sha256_lf": "be5e3bad7c5da73a86f85687e8760c778b6371cc219dd2aced78233c6c76fcc7",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_warp.cpp.obj",
+      "object_sha256": "a000e4fa49c426130c0f7f3e1a4c3f645c2ebcdc2c459dc1cc1915b71b90c931",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_emit_spirv_warp.cpp.rsp",
+      "response_sha256": "0b3814eb47882f45c44021d5013afcb6cff421fbddd34f0812b88316d3d4c18a"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\backend\\spirv\\spirv_emit_context.cpp",
       "source_sha256": "771773fefb66a165b51209eb4de1c108ec3d854d4de83e1d0a43b5d71de0fa21",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_spirv_emit_context.cpp.obj",
-      "object_sha256": "bd068f2c1557297f20323a40d1275596ba654c894c831e3adb42acc71595291f",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_backend_spirv_spirv_emit_context.cpp.rsp",
-      "response_sha256": "2cba287912807c953ea71438872c145d122320af5605a1c66101372b4cc2679f"
+      "source_sha256_lf": "771773fefb66a165b51209eb4de1c108ec3d854d4de83e1d0a43b5d71de0fa21",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_spirv_emit_context.cpp.obj",
+      "object_sha256": "617faf91ec6e677363d9dcc0c3b8fabf05a3fdaa61b80c32acf783fb4f34d7e2",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_backend_spirv_spirv_emit_context.cpp.rsp",
+      "response_sha256": "31d15fca8b5b385dcb41ad9f7a935215fef80261570c13db104b6a34bd9b6390"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\control_flow_graph.cpp",
       "source_sha256": "154fa67f728bb091b628b5408be91e475d100bf5fdc409c40e15ae3bb63b5e68",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_control_flow_graph.cpp.obj",
-      "object_sha256": "004a99e961f1f283c9a680ab7fac56877dbecff630623be524f4b302dec2082a",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_control_flow_graph.cpp.rsp",
-      "response_sha256": "f951c56a1f3b67cfbbb122e65a490619417a16f21c2ff2d27ff4a221bc2f1dcf"
+      "source_sha256_lf": "154fa67f728bb091b628b5408be91e475d100bf5fdc409c40e15ae3bb63b5e68",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_control_flow_graph.cpp.obj",
+      "object_sha256": "c243900a39e6d57b63a8f736fa3d271a4981dccaaee3b57fb63f3de86df5477e",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_control_flow_graph.cpp.rsp",
+      "response_sha256": "e28c8c4db14cb2d2197bfe88bf8e3c66027d625d4d49807a4a3b7d0aa535ee89"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\copy_shader.cpp",
       "source_sha256": "a07179cd7f34fd63e8c9f41ed57e22f2219c3fe3b7b23d8352a0cdeb4bfc87bb",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_copy_shader.cpp.obj",
-      "object_sha256": "c98db13b180d46c82be2fd7d798a425ee6cc118c2577ddbb584a8489d336fa14",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_copy_shader.cpp.rsp",
-      "response_sha256": "d41b7b4c771d40be563cdec8b95debabe2af3eaf708c859d3cb491530c296dae"
+      "source_sha256_lf": "a07179cd7f34fd63e8c9f41ed57e22f2219c3fe3b7b23d8352a0cdeb4bfc87bb",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_copy_shader.cpp.obj",
+      "object_sha256": "37d0da47c23d147e0a0038668256c09231bc279b297da8f9f6767b1649d95f0b",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_copy_shader.cpp.rsp",
+      "response_sha256": "5b2b9e0ecc94384e39c3fc74271d91e5de2c630e79d7d9ff07c329fe4e4908ef"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\decode.cpp",
       "source_sha256": "7f6c65d2eb7f5ffb137d3a518f8b3224b6692b58cbf6d0f8d852262d1b2e19dd",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_decode.cpp.obj",
-      "object_sha256": "8e21d50d7b6713509aacd9beb102b87e96913d879a55377414d67e7ad8f6bba9",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_decode.cpp.rsp",
-      "response_sha256": "6d1affe31e5cef30b04cf3d39f1ff779baaa354e56bc938e3d15ca194f3fa4eb"
+      "source_sha256_lf": "7f6c65d2eb7f5ffb137d3a518f8b3224b6692b58cbf6d0f8d852262d1b2e19dd",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_decode.cpp.obj",
+      "object_sha256": "d15333123970e8f3764e62fa746203b1a2eb774d04e0dd76de0dd141c40a18f2",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_decode.cpp.rsp",
+      "response_sha256": "8580a138ecca952302125bb8066792cb1cb9fb5e12f0033d4ff477d6484a1976"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\fetch_shader.cpp",
       "source_sha256": "a427ac5e5364f6b41fc65a9ba07843c18240fc6cc300198eaf57c92ea50d23e6",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_fetch_shader.cpp.obj",
-      "object_sha256": "bd6ab51606fbbbdad3f127a48fe89179a83f5dad13ebdf9032ac1536fc3701ee",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_fetch_shader.cpp.rsp",
-      "response_sha256": "3a3d1f38dc4ec8c952aca7a9fc19f24636fbae572401f2e1d9599fb69ef56a33"
+      "source_sha256_lf": "a427ac5e5364f6b41fc65a9ba07843c18240fc6cc300198eaf57c92ea50d23e6",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_fetch_shader.cpp.obj",
+      "object_sha256": "7f07a5a64386ec5a6e9c765957f2156db1bb7251de3715cb9d693871fb3427b9",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_fetch_shader.cpp.rsp",
+      "response_sha256": "542aa829d57a668c224b55f1c10a862ba56faed9bd409b3c0b1d3500656d6c01"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\format.cpp",
       "source_sha256": "8754fef372a58598a500313e2d96ffdeb138b4ffdb67493e5e7749867617ba3b",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_format.cpp.obj",
-      "object_sha256": "4a76f6faa15bf41403916dbe808d7d3372726c89b64d575181b8a71d94846329",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_format.cpp.rsp",
-      "response_sha256": "44a446adc6f173a770e9ea8d4fc1f4fe2140a0abd770111a845dcb9ebc630920"
+      "source_sha256_lf": "8754fef372a58598a500313e2d96ffdeb138b4ffdb67493e5e7749867617ba3b",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_format.cpp.obj",
+      "object_sha256": "02966343c0c9b33b96002323ee729d2c436ad7c1af8b4636adfed6892f7539a7",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_format.cpp.rsp",
+      "response_sha256": "67e09c4a99696b655143c9142dd44275ce49181dd0d92eadfdf3d172ec54caaa"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\instruction.cpp",
       "source_sha256": "23e63532052f06a9f87ca0499576b83feea493bf3106cb10a22c15750d45e9c8",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_instruction.cpp.obj",
-      "object_sha256": "6b40a266f93904035646ce3190837fca8ba7174c6a5373dff0ebdfd048dc0986",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_instruction.cpp.rsp",
-      "response_sha256": "039b5effe37be6284765a4de0a0927ef45f57f70ef50615bbc2f438f5f4f1360"
+      "source_sha256_lf": "23e63532052f06a9f87ca0499576b83feea493bf3106cb10a22c15750d45e9c8",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_instruction.cpp.obj",
+      "object_sha256": "a61f166529c27deed6f11138366b7e76ac9924641900c527b11d95862fcd0fcd",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_instruction.cpp.rsp",
+      "response_sha256": "b17ff2a523d09cec5a562f710ee8327139fa87251734a801a7e703ab967596e0"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\structured_control_flow.cpp",
       "source_sha256": "71557df512ae57670ac131fc8dc65ea1adf8fc5f10a2adfe907f0328fc49f99e",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_structured_control_flow.cpp.obj",
-      "object_sha256": "84a9672e7b6b299a42297a1bc5fa61f431bea6f162d35851b58b0b7f65c0502d",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_structured_control_flow.cpp.rsp",
-      "response_sha256": "90131373c98186d59569c570c4d0f24b34f63accd8356247a4ccebc2d56b5af1"
+      "source_sha256_lf": "71557df512ae57670ac131fc8dc65ea1adf8fc5f10a2adfe907f0328fc49f99e",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_structured_control_flow.cpp.obj",
+      "object_sha256": "cc699c2d6863ae371594c55875ef51149260d5573c74e5cd4aeabef1f6726700",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_structured_control_flow.cpp.rsp",
+      "response_sha256": "1f3cd5bf2906d292cc17ed004588aad113ae370a4a589ac4f6c114d6660e3b82"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\translate\\data_share.cpp",
       "source_sha256": "8def7c2d8fe2a50ca3b8a73e1ad108a5a2868359338c2d4799d9e30474db25d4",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_data_share.cpp.obj",
-      "object_sha256": "6eaceb6afb2dc0c1da29ae270abd36f1f62b8c9bdf81a7b6acaca7e49b5c19ea",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_data_share.cpp.rsp",
-      "response_sha256": "1241b156fbe74b7b31e97c456ff2caae41304a237ef3b481f5cc5093531f91e1"
+      "source_sha256_lf": "8def7c2d8fe2a50ca3b8a73e1ad108a5a2868359338c2d4799d9e30474db25d4",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_data_share.cpp.obj",
+      "object_sha256": "447e05740738c8c3b58f063e380360b25c2f3f5085500e610b4c452d5bc56748",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_data_share.cpp.rsp",
+      "response_sha256": "eca41b572a71f85fb0205e9b35fe65c2ebb73ba34712d3f8b89d9acdf4148a16"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\translate\\export.cpp",
       "source_sha256": "61e8eaf8590c26be66112f78153b12789a0047c3b16ef27506f544db7f0d67db",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_export.cpp.obj",
-      "object_sha256": "dbcce20964b69e65851fee9c730aafa61092629c05794af44522b9d5257bad67",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_export.cpp.rsp",
-      "response_sha256": "0f74d0c5d2e06d7b6e38c9b84a37e54a0d768d223745168c16636f6af88b3e8e"
+      "source_sha256_lf": "61e8eaf8590c26be66112f78153b12789a0047c3b16ef27506f544db7f0d67db",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_export.cpp.obj",
+      "object_sha256": "802333b92da8bfb75247fdf5f4e0c7fba4e69a7ba06533fea3a28e93e6762964",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_export.cpp.rsp",
+      "response_sha256": "b7108d7d63873f0cee8f93e398369854db058c0a05bf3040665f991cafb09f2f"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\translate\\scalar_alu.cpp",
       "source_sha256": "3c9be26b963da58e0af9cd5403550b9d6b35e2652584a95b34f8e4405887fc22",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_scalar_alu.cpp.obj",
-      "object_sha256": "2b5e6e6b486c959e05ca5ba949b18cc3a1e5119cc2efbc90f3c5805d60d4d441",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_scalar_alu.cpp.rsp",
-      "response_sha256": "a65d6af025a517ed73ed2cef472286c9e6a94fe48299bc61bea56e1e74bd76a6"
+      "source_sha256_lf": "3c9be26b963da58e0af9cd5403550b9d6b35e2652584a95b34f8e4405887fc22",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_scalar_alu.cpp.obj",
+      "object_sha256": "a3c69d1796cc9d1ee676dbacdc374b5d874e1577b5f1d1aa6b7a271ba7c2bc15",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_scalar_alu.cpp.rsp",
+      "response_sha256": "01c35463d910227409c2ed4369f39a94ea6f0c3b9a8ba9b9a1097ec15c88fc44"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\translate\\scalar_flow.cpp",
       "source_sha256": "a15b1293814ab8142c046935a664aacb1229856a2db2d1171e2b20940907298f",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_scalar_flow.cpp.obj",
-      "object_sha256": "3ebca1eeb7970189ba837b37e58da519845abe0ad8f815845840d64b1bb1f43a",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_scalar_flow.cpp.rsp",
-      "response_sha256": "6a4f2faac608c4ac1168180c625405bbc4568d79e41952f64ac4a16023841805"
+      "source_sha256_lf": "a15b1293814ab8142c046935a664aacb1229856a2db2d1171e2b20940907298f",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_scalar_flow.cpp.obj",
+      "object_sha256": "6ecaf502f2e4155fff5ecd5d510e93d1ac9f189e0f27c5eb5be3b45f998147ce",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_scalar_flow.cpp.rsp",
+      "response_sha256": "f192ace57070c999cd17e015d4ad95a4cca644fa4370a1ec1b78c85a5da4e333"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\translate\\scalar_memory.cpp",
       "source_sha256": "18da0f56d8f79938c2039ba78d5a91cdf4c6225023481c47a394ce33d16bbfde",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_scalar_memory.cpp.obj",
-      "object_sha256": "4d0ba49f80490e988f69abd89cac2ba40c4a3df5902b5c5f75d55b41402ae1bf",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_scalar_memory.cpp.rsp",
-      "response_sha256": "c2c94d1fb5ddb10b231f2286b9441f37205adb09379e3cd52d5083e27c938d3d"
+      "source_sha256_lf": "18da0f56d8f79938c2039ba78d5a91cdf4c6225023481c47a394ce33d16bbfde",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_scalar_memory.cpp.obj",
+      "object_sha256": "f670eb55c3297b69d978b4736593936376627bc9c88dc3c90ddc841527d0fadf",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_scalar_memory.cpp.rsp",
+      "response_sha256": "864435d8a685ed06a8b66a6b53ced2b01c5b25edbbfacd21566b233c1c6d97ff"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\translate\\translate.cpp",
       "source_sha256": "664ef2e335f7087bdfa8a00cb3058f13447775635d59f55fef1053b67a2255fd",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_translate.cpp.obj",
-      "object_sha256": "af806e3784e3f2713461a35acea55f32aa3f0e16e9dbf5711f70a89482fa2dfe",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_translate.cpp.rsp",
-      "response_sha256": "bb06dae21c14d5368dc97816cce01b7cff14f08eb7788849673f2032d0676ba8"
+      "source_sha256_lf": "664ef2e335f7087bdfa8a00cb3058f13447775635d59f55fef1053b67a2255fd",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_translate.cpp.obj",
+      "object_sha256": "d7d5a6a615e647b7da167f5e19f0bdcacc710e6caccc0b6eead473b4170a96f2",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_translate.cpp.rsp",
+      "response_sha256": "d716c855b4e1d215816ef0fa7f0d3bc5de2cc263434eb460d5a94e798a95dfb7"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\translate\\vector_alu.cpp",
       "source_sha256": "9b23acf5f268bbd233ba8dbcd8599239eb9386bd3f9d86f203ef516cfc656a62",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_vector_alu.cpp.obj",
-      "object_sha256": "7c04389d3e057e3ed03ee87873978862e20d47b141ea3857e7c441eac25afdc7",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_vector_alu.cpp.rsp",
-      "response_sha256": "f1f520ac0c6fcce9b3ad701fa7a30e2d1d5440a0601680ec1e225c961804d406"
+      "source_sha256_lf": "9b23acf5f268bbd233ba8dbcd8599239eb9386bd3f9d86f203ef516cfc656a62",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_vector_alu.cpp.obj",
+      "object_sha256": "13daf44d9219e960a2a005166779fd3bcd73cb772c60f3c7ba18c8d2bfdc9f26",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_vector_alu.cpp.rsp",
+      "response_sha256": "5a545c8c1a3291a25a9cb64e0a5117e9877d56c302307c5402fd89e2fcb3deb2"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\translate\\vector_interpolation.cpp",
       "source_sha256": "7500d014a80cd402ccaf9aeb6f0fa134adddec43c92a4ce38948fda077b2bac3",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_vector_interpolation.cpp.obj",
-      "object_sha256": "ce061247bf0b6290796932a015f0d7b2b76ed7d96fb7c1af4ccebdd9671390ff",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_vector_interpolation.cpp.rsp",
-      "response_sha256": "e290c9480f7ba6f692b0abd69f438b8deb8b7df3f12bbcc763f449165dfca787"
+      "source_sha256_lf": "7500d014a80cd402ccaf9aeb6f0fa134adddec43c92a4ce38948fda077b2bac3",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_vector_interpolation.cpp.obj",
+      "object_sha256": "4ca1dd805a52eb8502806d73b330806b46c7b8ea147fcd39fbaa4321c8f7a9e3",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_vector_interpolation.cpp.rsp",
+      "response_sha256": "1774f1cbdad983fb672ed8f5c73307765dfec8eadff03d7ee3617a5479e9660e"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\frontend\\translate\\vector_memory.cpp",
       "source_sha256": "98d86fe07a13e76b245f23a276554434ea110e0506cc322a9614214165a2b706",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_vector_memory.cpp.obj",
-      "object_sha256": "361103903ce39c72f37d7ed6fcc01ab1953df5ac8b7148091e09acdee15efd3f",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_frontend_translate_vector_memory.cpp.rsp",
-      "response_sha256": "2ab6b8912458e88da09fb96cfd580af69bdd22b59188e7a9663d5979bfce8438"
+      "source_sha256_lf": "98d86fe07a13e76b245f23a276554434ea110e0506cc322a9614214165a2b706",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_vector_memory.cpp.obj",
+      "object_sha256": "53f112b1e88d0783513714190ce5d31841106760e887e5f39c92483e0a8f14b1",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_frontend_translate_vector_memory.cpp.rsp",
+      "response_sha256": "8abdebc3177b9c7d3d970034d79da36efb25402cd9adb9496967af4dd7cdaa47"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\abstract_syntax_list.cpp",
       "source_sha256": "d460eba18a8c5dba05256c23865feef47ed9abdc406ac3cd793f14650a23349c",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_abstract_syntax_list.cpp.obj",
-      "object_sha256": "e9c5279d1d696ccbc96db4272805ee10ec89ab04b4ada36fb14571300ff14f68",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_abstract_syntax_list.cpp.rsp",
-      "response_sha256": "4340cc22e0c0800c79ac1fabebff548fa27bfb394ff9497a46aab33ac67bd8dd"
+      "source_sha256_lf": "d460eba18a8c5dba05256c23865feef47ed9abdc406ac3cd793f14650a23349c",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_abstract_syntax_list.cpp.obj",
+      "object_sha256": "c6530dacb8bc990f586bfdaa342cdc2df002a3b639ec0abb5db7cbfcee0b92d0",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_abstract_syntax_list.cpp.rsp",
+      "response_sha256": "8c8ded7c0d596c2cdc2617c47c1954799362513304756b91b2c8c76b6460df31"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\attribute.cpp",
       "source_sha256": "9b7b232ea76e3b43bec922f2a5b1394bc899a1844d58eb1998c51f6bd9cf1c86",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_attribute.cpp.obj",
-      "object_sha256": "e685ff84719a2c664db1a3cc3b117c33bd5e9372e86fcc552faa6cc0b2ddfa57",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_attribute.cpp.rsp",
-      "response_sha256": "ace93e7826db94f8c4cb0e0b3a03ac9ac659224604de00669e626338c892d818"
+      "source_sha256_lf": "9b7b232ea76e3b43bec922f2a5b1394bc899a1844d58eb1998c51f6bd9cf1c86",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_attribute.cpp.obj",
+      "object_sha256": "f26029068b816af84b7c2dee1c4eafb6682f06d7d65acff6b393f25b909da0aa",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_attribute.cpp.rsp",
+      "response_sha256": "1cc41e64dcb3fe3ad734cfb06025b53e68511bc3117c2fa2dc0191df259f9d7d"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\basic_block.cpp",
       "source_sha256": "0aea9581dd74e6f0d1ba984407e8d13b9250efb1a8b71dd1b08d8c305ff6dd77",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_basic_block.cpp.obj",
-      "object_sha256": "151e61f1efd8f82941322e0239da323216af86a9dd2a98c4745a8d9b062c8b6c",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_basic_block.cpp.rsp",
-      "response_sha256": "ed16f86228d9ed62b7f7a302d02658cd32a8c18ca2f8f78570c63923fc1355bf"
+      "source_sha256_lf": "0aea9581dd74e6f0d1ba984407e8d13b9250efb1a8b71dd1b08d8c305ff6dd77",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_basic_block.cpp.obj",
+      "object_sha256": "2e5059d4859d07ac28982b1c515ea96fda5779af67799c1ec3d64b382cc36348",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_basic_block.cpp.rsp",
+      "response_sha256": "457b4f95bdc0786c9fb0006f0ef7bd92af6dd8b4bf4c0d2fae9cb56735e44337"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\ir_emitter.cpp",
       "source_sha256": "05bbc56cc2755e7800328e2e0eb2bd56b4dfb0a8ec7865e69626cad067d58d52",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_ir_emitter.cpp.obj",
-      "object_sha256": "8aa59905a14f447e95ca215f1c09612b25c2ce80d11133a7d3d3fcd7ba2749dc",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_ir_emitter.cpp.rsp",
-      "response_sha256": "04502c1c754cac372351a9ee59712850441bf2c228cd83ecf49b406b84e11dab"
+      "source_sha256_lf": "05bbc56cc2755e7800328e2e0eb2bd56b4dfb0a8ec7865e69626cad067d58d52",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_ir_emitter.cpp.obj",
+      "object_sha256": "5da40969f9277f50a0657472335dbc200982835267f8609d0797a1bac52b8ae7",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_ir_emitter.cpp.rsp",
+      "response_sha256": "49c3b6ef42bbd0c0fddc69b8188837846cb578da548d51b21008a1f830a4707a"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\microinstruction.cpp",
       "source_sha256": "92a1fef05fc06e13e904ba0d3caebc85cba883b126c9d93fdaa95074e7e10914",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_microinstruction.cpp.obj",
-      "object_sha256": "89be612e8c0c86df38773bf2381f1c23a236e17c43ed80b75ce9c3a01d689f96",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_microinstruction.cpp.rsp",
-      "response_sha256": "631b83198790685c9b3309c7f9f090d695fd28ad695c31e3c7c7a60e231dda79"
+      "source_sha256_lf": "92a1fef05fc06e13e904ba0d3caebc85cba883b126c9d93fdaa95074e7e10914",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_microinstruction.cpp.obj",
+      "object_sha256": "741e52f110ce2bed038f76d50105ccd415e59bb17390e7a2267af712cd879fad",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_microinstruction.cpp.rsp",
+      "response_sha256": "35d908ed4385eeb9282ed1c0fd99b33f79b7eb05077b37d661c151a0f2bcfe2e"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\opcodes.cpp",
       "source_sha256": "9d845e50034f0b731a7714979db3b1ee807901637dd0048fb443b18f9bd72c96",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_opcodes.cpp.obj",
-      "object_sha256": "5d41a4c19d25d639fe3b8c2405d63d020931c53432c058af1f1b0c8b83b51d93",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_opcodes.cpp.rsp",
-      "response_sha256": "31d7112314cdc1f54e6ee46757381afa8ed4f59a87bd096cebab8db8982ceb62"
+      "source_sha256_lf": "9d845e50034f0b731a7714979db3b1ee807901637dd0048fb443b18f9bd72c96",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_opcodes.cpp.obj",
+      "object_sha256": "80742afead6424909c970db304a5f13df824c4336266955978d62f1b3cc8b1d6",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_opcodes.cpp.rsp",
+      "response_sha256": "b1f642d3e52cab6059c8be2ae34b9f7af627c9360084d7142c028b8a437587cf"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\constant_propagation_pass.cpp",
       "source_sha256": "c9d0913b44e87e383b39afffb3a24cfbee3a629a534a35cd4531c6ec365f84e6",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_constant_propagation_pass.cpp.obj",
-      "object_sha256": "806ded04269b1bbe9560cb2d602df170b8ee0de229b4e1ad2d0e8aeacfe7b50e",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_constant_propagation_pass.cpp.rsp",
-      "response_sha256": "5beba55d68b65e6a103b179bb2c45d443463a1d11594be49c01c2bd7390d6546"
+      "source_sha256_lf": "c9d0913b44e87e383b39afffb3a24cfbee3a629a534a35cd4531c6ec365f84e6",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_constant_propagation_pass.cpp.obj",
+      "object_sha256": "33593652b59fe952a07811bdb95040f31f30934bcb58995fc7699ebe4b3d1896",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_constant_propagation_pass.cpp.rsp",
+      "response_sha256": "9c743fb98b1c5a2afe2e0c64c594a05cae0961dc6e19c4bd4540146a05270cc3"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\dead_code_elimination_pass.cpp",
       "source_sha256": "d705a5b5616e0272e7381e68416ff44a562fb4985d0c627d9a26f6a56f52d5c7",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_dead_code_elimination_pass.cpp.obj",
-      "object_sha256": "26ab5263f8d7db84ec0c21e6b8a1b4b96a6f964535f94fadd06234f469980653",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_dead_code_elimination_pass.cpp.rsp",
-      "response_sha256": "00698bd940579072edb67b1892512b4661abe68a49c79124706973c3d5f3de73"
+      "source_sha256_lf": "d705a5b5616e0272e7381e68416ff44a562fb4985d0c627d9a26f6a56f52d5c7",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_dead_code_elimination_pass.cpp.obj",
+      "object_sha256": "4362babd6437ea5ec540621dd16c58ed5831d589d4821f44c514dfa9232e99c4",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_dead_code_elimination_pass.cpp.rsp",
+      "response_sha256": "bfed3584c516eb77d6ae42211bcd55093d61dd28288e26daf1e04de704ab6f43"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\hull_shader_transform.cpp",
       "source_sha256": "488f08bacecc6ec0c73bc8d457a8d742e889a45d8d60964906217c8df9c8c2bc",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_hull_shader_transform.cpp.obj",
-      "object_sha256": "efd76a910cbfb19f0cf0336790aa2923037dffaed5de7411a05f0bb172dd15a0",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_hull_shader_transform.cpp.rsp",
-      "response_sha256": "c9bc4bd2d490e23bb262a1d768cbc4d0c8b66ce06061dbed1b89089ce8b8c6eb"
+      "source_sha256_lf": "488f08bacecc6ec0c73bc8d457a8d742e889a45d8d60964906217c8df9c8c2bc",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_hull_shader_transform.cpp.obj",
+      "object_sha256": "7ad3bc79e0be1a63642eea5c089a0c566eeede581ffa9fe073893b453b260c8a",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_hull_shader_transform.cpp.rsp",
+      "response_sha256": "ddd06cceae477b0c49665740d55a4fb8c73655b2a1f59a752b03d6584ed73751"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\identity_removal_pass.cpp",
       "source_sha256": "75f5f295bf22bb7e7a9075078be6c0d12877cf5fdb4839174f944df76985f418",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_identity_removal_pass.cpp.obj",
-      "object_sha256": "b459c3a7042d1a2fd929bbc52a3e7aaa4e8ffd85b5a54b6ada9045124578f3ad",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_identity_removal_pass.cpp.rsp",
-      "response_sha256": "617c3d7c5a1125dfcdeb7c0307291b4f4a650c243cde76e4dc91f5949c621c32"
+      "source_sha256_lf": "75f5f295bf22bb7e7a9075078be6c0d12877cf5fdb4839174f944df76985f418",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_identity_removal_pass.cpp.obj",
+      "object_sha256": "7f474d03e990aa8766f4afb10505d287be246c74ca50f7db08dce3941339de0b",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_identity_removal_pass.cpp.rsp",
+      "response_sha256": "23b89fa33da132a060cea3c850d08f4b8684088a453e0de3e36243d65c75b620"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\inject_clip_distance_attributes.cpp",
       "source_sha256": "87fbafba3a6fd8ab4c3177aa8a6294e8bf1fe7df906251eb380cca2e4d719b00",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_inject_clip_distance_attributes.cpp.obj",
-      "object_sha256": "1ab3a1f8c3a59db1eeed47f286f698702fde478e7fb10d601384dcfb9346e0ab",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_inject_clip_distance_attributes.cpp.rsp",
-      "response_sha256": "c3b754739e0b05150931e84381dcb1b5bbed0a955a0856598771caa291658447"
+      "source_sha256_lf": "87fbafba3a6fd8ab4c3177aa8a6294e8bf1fe7df906251eb380cca2e4d719b00",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_inject_clip_distance_attributes.cpp.obj",
+      "object_sha256": "f2dcb2f97a5bbf36756c7bf4ff23f68f8a53b7fb6a353b3d73f16f53ed3e064e",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_inject_clip_distance_attributes.cpp.rsp",
+      "response_sha256": "9991e0738a4a314ab2bfbdad813ef60a0dab1af773ce83355e2ff186b4598b5d"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\lower_buffer_format_to_raw.cpp",
       "source_sha256": "c7e0e2fb535cefe1e99c80096beac9aab5b5bfea6077c5e7acba86b0fc362fef",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_lower_buffer_format_to_raw.cpp.obj",
-      "object_sha256": "922e243e677ace23da6de7f96535d3b0a40f010a699198fe6a30c83bfc954d93",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_lower_buffer_format_to_raw.cpp.rsp",
-      "response_sha256": "8baf8e88f672ed4b8fb1f2bcf4792f29fe122e4bb456432b1b8442b73c3fd9bd"
+      "source_sha256_lf": "c7e0e2fb535cefe1e99c80096beac9aab5b5bfea6077c5e7acba86b0fc362fef",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_lower_buffer_format_to_raw.cpp.obj",
+      "object_sha256": "b1688b7bf7ebfa382dbff5696191fc209d8516e329cd6f2e4ed9ea6667191875",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_lower_buffer_format_to_raw.cpp.rsp",
+      "response_sha256": "4bbb1abbb4625dddad2db64ebc01bdbe5410bc10fd9a6cda62bd9b44179e6c5c"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\lower_fp64_to_fp32.cpp",
       "source_sha256": "987edfd7752dc5ef17de1cc24952633e75372f16eebb375e8b49667e39c289ad",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_lower_fp64_to_fp32.cpp.obj",
-      "object_sha256": "9defd971c4ee36a56526dae514ef9d7bb17fed682fa2c1f2b19e2219210353fa",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_lower_fp64_to_fp32.cpp.rsp",
-      "response_sha256": "c4f2900fdf888633cd9d645205999415e54db3f352950363454b44731cf4441f"
+      "source_sha256_lf": "987edfd7752dc5ef17de1cc24952633e75372f16eebb375e8b49667e39c289ad",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_lower_fp64_to_fp32.cpp.obj",
+      "object_sha256": "56390a0aa91dd562142085c786d4c904c5b74624012e0e28397b28ee2468bc92",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_lower_fp64_to_fp32.cpp.rsp",
+      "response_sha256": "796096bb438f035472e9e79d9774fb10147818a7985fa3383e939b0adea4fa2a"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\lower_user_clip_planes.cpp",
       "source_sha256": "50c4de5ef45a529f76347bfb453df2d98feb6260c45d526d9ee55036eb302936",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_lower_user_clip_planes.cpp.obj",
-      "object_sha256": "efad04e9190cc4b9503169feefcbc747975f163ea82b857286f51645f028a19b",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_lower_user_clip_planes.cpp.rsp",
-      "response_sha256": "3c8d0fd92ea7928cd4a56365dfe7040b02c43351b3ef248ee600280bbf00713f"
+      "source_sha256_lf": "50c4de5ef45a529f76347bfb453df2d98feb6260c45d526d9ee55036eb302936",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_lower_user_clip_planes.cpp.obj",
+      "object_sha256": "a8753820cec5d10b67c92b33a7f58ca551640db9bb5beed99409b951bce93051",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_lower_user_clip_planes.cpp.rsp",
+      "response_sha256": "46c5419d7c46249c16e7ffc042792b7ea2ae4dd0c57ed2ef87f08499f93ae19e"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\readlane_elimination_pass.cpp",
       "source_sha256": "d19d761176141f05bd3eff9ba9258b8b206fb6c577a9ae5119571cc4617af5a3",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_readlane_elimination_pass.cpp.obj",
-      "object_sha256": "de61c3449f078e9584058bf177f6f9e10b9489d784657fe7ee15fd6551c1fdf2",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_readlane_elimination_pass.cpp.rsp",
-      "response_sha256": "095f1fc40af25830b361568f36d50579f2c9c77ffe71596f760215c4bd4f6d4d"
+      "source_sha256_lf": "d19d761176141f05bd3eff9ba9258b8b206fb6c577a9ae5119571cc4617af5a3",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_readlane_elimination_pass.cpp.obj",
+      "object_sha256": "b116fc39f978f53ee2c878662b5aca02da36058fefb74a522a9158b391a98a3f",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_readlane_elimination_pass.cpp.rsp",
+      "response_sha256": "4499f01021026709fa03e41e3f2c6940da7deb2d591cf5cac32648d4c3f70c90"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\resource_tracking_pass.cpp",
       "source_sha256": "43026cb9b1c30ac0ae2365f64699891e461f538a28f0b3a3abcc7dc035066851",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_resource_tracking_pass.cpp.obj",
-      "object_sha256": "361378dc0db6650465b6e672f3a4e419425a03fd9dae3e2126afe00d494caa40",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_resource_tracking_pass.cpp.rsp",
-      "response_sha256": "bb363d3de74ebc5dd5e70fa051a4ecc3bbfa8c0e934b25760a5fcd472f70830d"
+      "source_sha256_lf": "43026cb9b1c30ac0ae2365f64699891e461f538a28f0b3a3abcc7dc035066851",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_resource_tracking_pass.cpp.obj",
+      "object_sha256": "58c4bf097a1dbf5acf3b03e6e72950d26f748b367aba586f02b906fc167d9e24",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_resource_tracking_pass.cpp.rsp",
+      "response_sha256": "2f7d304951554281e3e77c0979a8b4ce678e8911981d2c5c4ee8351fbb8bc13e"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\ring_access_elimination.cpp",
       "source_sha256": "b456b314e9011ebee51a5bb48c759f3e4c5f6ac4309e39f7bdadecd57cfa67e5",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_ring_access_elimination.cpp.obj",
-      "object_sha256": "efa401853dd112f80336e9c64c7bf22dd9545ed581800040fc7ef2f624793bc7",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_ring_access_elimination.cpp.rsp",
-      "response_sha256": "e10de29ec2d1ffd4fefc391a57d3d3c78c5532cac14db02adb58ff256ea75af5"
+      "source_sha256_lf": "b456b314e9011ebee51a5bb48c759f3e4c5f6ac4309e39f7bdadecd57cfa67e5",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_ring_access_elimination.cpp.obj",
+      "object_sha256": "b5a75badf8443be6eb0a3e16decc656af7869c1035fd0660a6de660b54a8dfd1",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_ring_access_elimination.cpp.rsp",
+      "response_sha256": "9c0a98179856b04bced85cdb9de6c2ea0125b363f1bc92448f30949f60c3dd28"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\shader_info_collection_pass.cpp",
       "source_sha256": "70e97d0eff307276f932e7720e2d134d026201dcad7fb04880467ee52d93ce8f",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_shader_info_collection_pass.cpp.obj",
-      "object_sha256": "956c39bf68bba45f37d7f42f39ba760fcbcd17acf4c143491b578c5b488a6798",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_shader_info_collection_pass.cpp.rsp",
-      "response_sha256": "1f4fae090a3cf559e5550bf21c7b9a77441e6c7a6e5826694017f4706aec128c"
+      "source_sha256_lf": "70e97d0eff307276f932e7720e2d134d026201dcad7fb04880467ee52d93ce8f",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_shader_info_collection_pass.cpp.obj",
+      "object_sha256": "345a99476bb2e6c0c369f4308bfade3199f108a4580a3f75f490ca25f0e15587",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_shader_info_collection_pass.cpp.rsp",
+      "response_sha256": "4f5f113572f9167eddc84709f8cfbb4bb0d6e1d6ac8f899765abd4e6f8210bed"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\shared_memory_barrier_pass.cpp",
       "source_sha256": "de3344c9f5600ef86302fb49ff226fceca254d7d02def7b56f5c935f1edb4151",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_shared_memory_barrier_pass.cpp.obj",
-      "object_sha256": "0a371923c7760dd69a91fc4e4ed1806974a9c8ada46bc7f118b15b2a412d2c2d",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_shared_memory_barrier_pass.cpp.rsp",
-      "response_sha256": "681178f19f9e6fcd4eca048be7393ae662ab33712c48f53f471d607ed0e6e828"
+      "source_sha256_lf": "de3344c9f5600ef86302fb49ff226fceca254d7d02def7b56f5c935f1edb4151",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_shared_memory_barrier_pass.cpp.obj",
+      "object_sha256": "fadf6f96c43c9d484a544c41d106b0d0ed512b77f73317efe4b4664b279d5a75",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_shared_memory_barrier_pass.cpp.rsp",
+      "response_sha256": "8a3876dba3280b6084a25eb3c2d84e80f86520b61ce13af919bd694cf2aa5091"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\shared_memory_simplify_pass.cpp",
       "source_sha256": "57a5cec398d953abef30d2bf01e158dacef3879ce679d091af078fe63fc55c6c",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_shared_memory_simplify_pass.cpp.obj",
-      "object_sha256": "a9f68959c2e002c950df0fecde344d9e85e50b13c6a0d012b251e6e8d90ad696",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_shared_memory_simplify_pass.cpp.rsp",
-      "response_sha256": "6861b84c60947d57d1afef4866327a29cada989c96429ff8d23523a08b6cb952"
+      "source_sha256_lf": "57a5cec398d953abef30d2bf01e158dacef3879ce679d091af078fe63fc55c6c",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_shared_memory_simplify_pass.cpp.obj",
+      "object_sha256": "2dd1b4836490368b306d6bb0df37399b7e1e87a86cd19e9b2a76333df790162a",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_shared_memory_simplify_pass.cpp.rsp",
+      "response_sha256": "7b9e808aa2bcb0b240e35ae07937f55d12b945e3d9d4f63d95d76877ec520994"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\shared_memory_to_storage_pass.cpp",
       "source_sha256": "99f4422293326112a2ca92058b5412338120ad72ecb190fb742a330316a010d1",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_shared_memory_to_storage_pass.cpp.obj",
-      "object_sha256": "d9caee5cfa7f119af924fba6b8ca73fb12d366ac8db5637648a806ac4165e4b2",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_shared_memory_to_storage_pass.cpp.rsp",
-      "response_sha256": "b3dbaf875958a561428f7d0b95c93dce7bc6e0c71f4172e0e59307e5f46a6945"
+      "source_sha256_lf": "99f4422293326112a2ca92058b5412338120ad72ecb190fb742a330316a010d1",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_shared_memory_to_storage_pass.cpp.obj",
+      "object_sha256": "8bce5714688b53d86d9caeb8905d1032ab53bf6a70f5386a34d448dddb5113a5",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_shared_memory_to_storage_pass.cpp.rsp",
+      "response_sha256": "631b2e0df2e5d9a507c9e62308f143c525fd5d9b3dd8f2c5d3928d067abca8af"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\passes\\ssa_rewrite_pass.cpp",
       "source_sha256": "5fb183d3d9b294f0e83530640bbc2101f49ed9ebdeb53b3192cd6265ee6f68a3",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_ssa_rewrite_pass.cpp.obj",
-      "object_sha256": "6b8e4501311fca577a4392eb9077c927a85bbf2d15e7a1f4c3d54096a1684bf3",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_passes_ssa_rewrite_pass.cpp.rsp",
-      "response_sha256": "93ab51f02fd5be63547719535d44221e756d523e999831b5200bfd2dbeb48400"
+      "source_sha256_lf": "5fb183d3d9b294f0e83530640bbc2101f49ed9ebdeb53b3192cd6265ee6f68a3",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_ssa_rewrite_pass.cpp.obj",
+      "object_sha256": "5a669d16bd0725e375318c11b265f5edf2c80de98981b19f538a1a6c92bc67a0",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_passes_ssa_rewrite_pass.cpp.rsp",
+      "response_sha256": "905745e92a7165d4caaf78e8f027dc963dbc751b4f1628818656d9812a54ec5a"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\patch.cpp",
       "source_sha256": "9421a7d5ff04ba906bb8ed55344a2367971eb4b06699674f983192db29ce0bc2",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_patch.cpp.obj",
-      "object_sha256": "82b6a9eca3eafc8b3fe1d59232f33b39d12cfeed791f0493a7b4926089dc832e",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_patch.cpp.rsp",
-      "response_sha256": "3fac5988a3b6b16851e20dda114acc8e36987e50e058beff308528287375a920"
+      "source_sha256_lf": "9421a7d5ff04ba906bb8ed55344a2367971eb4b06699674f983192db29ce0bc2",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_patch.cpp.obj",
+      "object_sha256": "76cb31d509d75f4d08c3bb90cfa4cf88ae561884b2ae96cc05156dc67641437f",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_patch.cpp.rsp",
+      "response_sha256": "2f49c28f44ebd6d073616fc21abc6cb463749e81244ac4f874d2eed6f9c29199"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\post_order.cpp",
       "source_sha256": "9c3f3745b4da6bc8ede1835e0a52c1ff78b5b84f191258f69831d6ebc40c74c7",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_post_order.cpp.obj",
-      "object_sha256": "f7cfa257887ad58a7ee463cc2a1a7eb678b8d19f1ca726356363cfd14e00a462",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_post_order.cpp.rsp",
-      "response_sha256": "9bab0e577f1f25c6282ef10426340eeda5d91bdaa12598f1040c3607e368d41b"
+      "source_sha256_lf": "9c3f3745b4da6bc8ede1835e0a52c1ff78b5b84f191258f69831d6ebc40c74c7",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_post_order.cpp.obj",
+      "object_sha256": "702342496644eb6bf448a3cc76e259dbbf8ad2ef4e9fde6f300c915708f956a3",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_post_order.cpp.rsp",
+      "response_sha256": "5e104672100c79130ad18f55873efd66255909bb194fd2d81601033845457e16"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\program.cpp",
       "source_sha256": "361a4c4ec288b3e4d8def57cef9c4c5c953d4e9d544b025731b41b15e9ed02fc",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_program.cpp.obj",
-      "object_sha256": "1cb551cd9e4743e3dd0aa9c52d7dc8dbded1e2fbaba3e67ff7670300cabd7250",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_program.cpp.rsp",
-      "response_sha256": "cdcfb3f63d946297c7fcdc4ccc983a92d51e9d7a6bcf553646b13cf521739150"
+      "source_sha256_lf": "361a4c4ec288b3e4d8def57cef9c4c5c953d4e9d544b025731b41b15e9ed02fc",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_program.cpp.obj",
+      "object_sha256": "f1243a097abf7c30e9f017c72818d94e1a0ac16dda4a44a864bf90b0b687c5e2",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_program.cpp.rsp",
+      "response_sha256": "731ac2f64c2aee157c78cc38bb11ac52f49b66c12c0cfeacf74990b67000177e"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\type.cpp",
       "source_sha256": "efe3920f637975293fef2adff66f507a9502a27fa1789cb9cfb925d043a43064",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_type.cpp.obj",
-      "object_sha256": "c615283b48bc8b50736d2fc7f4bffdebac7acbab756b74b308c0753847a0ed10",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_type.cpp.rsp",
-      "response_sha256": "a3ee8dbdd480451f7c4a509e12c837863a6df422a8fc5c14d3f8ac83088f0d58"
+      "source_sha256_lf": "efe3920f637975293fef2adff66f507a9502a27fa1789cb9cfb925d043a43064",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_type.cpp.obj",
+      "object_sha256": "161233b6c8e75ea1680dd6c4e781287b495554f8081b65e594d3eddfdc95716b",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_type.cpp.rsp",
+      "response_sha256": "ac1fdb03e9685953256103fd2d4417541608288d9d317e3d7dc1fd0784ead6dc"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\ir\\value.cpp",
       "source_sha256": "be3758e6cdf6fec0622940370f9345c4a553f5e1e3cf9a5b79d848ff80937e8e",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_value.cpp.obj",
-      "object_sha256": "b5f15df73322b747587523f7c0755761fd1ddeb992c21a4f9725dd4a243bc47c",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_ir_value.cpp.rsp",
-      "response_sha256": "405e74fdef9fc0b316cb9994cb3afc18199cbb0d2e840b7383efc02fa72b6b34"
+      "source_sha256_lf": "be3758e6cdf6fec0622940370f9345c4a553f5e1e3cf9a5b79d848ff80937e8e",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_value.cpp.obj",
+      "object_sha256": "b31538fbfe2c1c7ffd5fa0b5093bfa2f119985faf142fc67bb94f2e935c2ae8c",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_ir_value.cpp.rsp",
+      "response_sha256": "54fc94e26a0d2985d694848318e68b3fc8a6bcc14c8c83dfcdb3405790d5440f"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\shader_recompiler\\recompiler.cpp",
       "source_sha256": "ee6fd779bc59e7ceaaeb96afd9e199c4636c647f5ff0b5173860e2495ff38593",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_recompiler.cpp.obj",
-      "object_sha256": "24fbe9fb6ab457c6a62ab314e7eae470e747325b9ac6888571795666f75a43ba",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\shader_recompiler_recompiler.cpp.rsp",
-      "response_sha256": "3a095685abe670437c9f9127686fdeb91c9f867c0731c4926ba0a2355ac3ecc1"
+      "source_sha256_lf": "ee6fd779bc59e7ceaaeb96afd9e199c4636c647f5ff0b5173860e2495ff38593",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_recompiler.cpp.obj",
+      "object_sha256": "5ed4296c9a8e68fca215b6e7d16dfa4350e3dfa078b65514de417cf427f1eb12",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\shader_recompiler_recompiler.cpp.rsp",
+      "response_sha256": "6c097ea62b175ac73c61113e27f87fd35c44d7a47572ceb9279b10f63d31f070"
     },
     {
-      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-f952-full\\srt_inline_boundary.cpp",
-      "source_sha256": "211c393f8a1d5e3eb798538923a2eef09cfd6c1224623fb1feebcde09f5efa46",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\srt_inline_boundary.cpp.obj",
-      "object_sha256": "7ffd9921f22e6f146333ea5ea2cdf66b24d1309d13b87e443978d2a82c603cb7",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\srt_inline_boundary.cpp.rsp",
-      "response_sha256": "68c1482b5e9f5b76bb3066f1460abeef6d109745a731a8e3194325e53d941398"
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\srt_inline_portable.cpp",
+      "source_sha256": "7ddf482b90189f793a8787ef480c64f6337e698d61aedcf583c3eaa0953ba17d",
+      "source_sha256_lf": "be034acba917069a75514ece5549e0e2c36a84531543d015388b863cc1658d25",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\srt_inline_portable.cpp.obj",
+      "object_sha256": "5e692b8d2210169d1422ef243087d7a3c63171284ef1be3128feb901d0aa7b94",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\srt_inline_portable.cpp.rsp",
+      "response_sha256": "8d1c854a5c5d1fc472d58f4d267abbbbf83367d1f0c3c8414851b3ae55e5d58c"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\amdgpu\\pixel_format.cpp",
       "source_sha256": "0be4184fd489be5503ff968167ae6cc65d5cf0bcd612fc3538bafa98948e0324",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_amdgpu_pixel_format.cpp.obj",
-      "object_sha256": "4ea1399b534bba3bdeec89e6b266fbddac1f12c19aa63f7f14a955cf60a56820",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_amdgpu_pixel_format.cpp.rsp",
-      "response_sha256": "daa455aeffe86b2adcfab8acd891f9eda4d87e4e88c41dcea9ac326a08c1d341"
+      "source_sha256_lf": "0be4184fd489be5503ff968167ae6cc65d5cf0bcd612fc3538bafa98948e0324",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_amdgpu_pixel_format.cpp.obj",
+      "object_sha256": "6f25ed94d6b83dd29f7e60b8fed404d7ba69a9cdfa2486ed0128cdd765ad42ea",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_amdgpu_pixel_format.cpp.rsp",
+      "response_sha256": "90aa07e58ea081097fc78a9cb8fce011068a6338ef1fdb0798b965c8bdb9f0c9"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\common\\number_utils.cpp",
       "source_sha256": "1461acd73f872803e88615d4a9a5c7783aba25e0dacfa91199d93a8981a41b7a",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\common_number_utils.cpp.obj",
-      "object_sha256": "28e3dab75430640049bf7c75960e5e85a473621fe3e4133ca7d0a3f2d8c3a36e",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\common_number_utils.cpp.rsp",
-      "response_sha256": "0ab69f5dbd7df936ec8b863455196385ae011274c695baa24d32034ba97bba9e"
-    },
-    {
-      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\common\\decoder.cpp",
-      "source_sha256": "2819ba61f3fec971f1f7cea7439799f20557e60ea8e40f1d19e867301246cf10",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\common_decoder.cpp.obj",
-      "object_sha256": "bc02766785c90b05217426e5ebac007b498cda52d1c3a140c2f23bd1b26abba0",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\common_decoder.cpp.rsp",
-      "response_sha256": "fbbd2c818ecfbd32108f1753dadfb6b121f94c48a1db193827927881853ceea4"
-    },
-    {
-      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_platform.cpp",
-      "source_sha256": "f6e66644bac5191c1a9aea0db3922dce9af9b2677d7efc11ad36455974d75ad0",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\f952_compute_platform.cpp.obj",
-      "object_sha256": "632e4f4cd85749f56e7cf3e604c1282be8a2dd5dab014dfaf67a97e57314224c",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\f952_compute_platform.cpp.rsp",
-      "response_sha256": "43d46f5717002f63f56908a8c073d9e97d106f0b4a42a62899bbcfb7256161c3"
+      "source_sha256_lf": "1461acd73f872803e88615d4a9a5c7783aba25e0dacfa91199d93a8981a41b7a",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\common_number_utils.cpp.obj",
+      "object_sha256": "54b95ef046f0f22f54a06623505793b14ecad444f2334348045561612d8db7ad",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\common_number_utils.cpp.rsp",
+      "response_sha256": "bd16b3c8d2172ba778db4e641c4c5d749d40c725e8e8645112b08e12f90c6ef5"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\common\\spin_lock.cpp",
       "source_sha256": "46c0ddc1e2ef3d4e91fe8b1145e5c10d1e62f47df22658d7ca3379d12be4b6ed",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\common_spin_lock.cpp.obj",
-      "object_sha256": "bbf5c6f931b3e37d8ea972ab1640cfd3d13e9bb2bbe6935db45cc4dfdb74174d",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\common_spin_lock.cpp.rsp",
-      "response_sha256": "e98ffcd8badbd20a22e9a3f74b8cb929fa28a8053e70e95d744f4a87ca53e4e5"
+      "source_sha256_lf": "46c0ddc1e2ef3d4e91fe8b1145e5c10d1e62f47df22658d7ca3379d12be4b6ed",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\common_spin_lock.cpp.obj",
+      "object_sha256": "0733b9360e3ac1550f992bd6eb0798a91fe8102274b25c72f1328b411cf14f36",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\common_spin_lock.cpp.rsp",
+      "response_sha256": "38980d535ebe664c455fffc4b8b80a01ff28dde37d55e2c50f65b19e541bd163"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\common\\recursive_lock.cpp",
       "source_sha256": "be7041edc4fc132adc4572136b9e7a2f9fc5db9637d0c8a4963118f9d25c9e70",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\common_recursive_lock.cpp.obj",
-      "object_sha256": "c58f66825f5bc128dad706354a0c64647d186f04bfc261a3757b71bcb40a6846",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\common_recursive_lock.cpp.rsp",
-      "response_sha256": "83cd6be4790eef9ff716926b96649afb95dd1edd63402d765a2202a5f1398fc0"
+      "source_sha256_lf": "be7041edc4fc132adc4572136b9e7a2f9fc5db9637d0c8a4963118f9d25c9e70",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\common_recursive_lock.cpp.obj",
+      "object_sha256": "8191e2a4f8370d2dc92a40f392806e1aadc773e0f911fdd7ce027ef9935d95f5",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\common_recursive_lock.cpp.rsp",
+      "response_sha256": "b91008d277390dd843c55f12def59b7eb88fecbc47dc79563702093f3e27daf7"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\amdgpu\\tiling.cpp",
       "source_sha256": "8d14b14f62f24279d0fe852a8489ff39f4a9e106f7cdac91abb0c4b56c7164fb",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_amdgpu_tiling.cpp.obj",
-      "object_sha256": "bdd314d452e0f660435e0598bf4253be1a9d5911ee44e5707d41a28a539b3994",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_amdgpu_tiling.cpp.rsp",
-      "response_sha256": "b6814f35f8e15d34e88f7a89a33c370ac96808e3b755d0ed5d39aaf54a6a6290"
+      "source_sha256_lf": "8d14b14f62f24279d0fe852a8489ff39f4a9e106f7cdac91abb0c4b56c7164fb",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_amdgpu_tiling.cpp.obj",
+      "object_sha256": "946c8b2df8250787f2fcca11341df136f31b13d17266977d1e803c7f2595e9a7",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_amdgpu_tiling.cpp.rsp",
+      "response_sha256": "951e97125f158d1eb84d8e25aa9abae6f542caf9a8696f3d7df01ab61d1d4c24"
     },
     {
       "source": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\amdgpu\\regs.cpp",
       "source_sha256": "72b64f7bfc1a4d86ead3099999a8e440b01e9187cb378dbe651a2882c75ec646",
-      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_amdgpu_regs.cpp.obj",
-      "object_sha256": "b7d85b2b2e987217c067bccd10f0e4ce760f7fa5921b8eafd830e7ed024da439",
-      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\video_core_amdgpu_regs.cpp.rsp",
-      "response_sha256": "aa8500b81bf23ffd429ea199d21eb3fce2e66fb3e62193f8b3d288a6a1524f05"
+      "source_sha256_lf": "72b64f7bfc1a4d86ead3099999a8e440b01e9187cb378dbe651a2882c75ec646",
+      "object": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_amdgpu_regs.cpp.obj",
+      "object_sha256": "4c61f2da37fac2928acbc810e4c984adb914612adde607780e0343a3047bfe39",
+      "response": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\video_core_amdgpu_regs.cpp.rsp",
+      "response_sha256": "563f2d44ff8e78ac417c3a0c5fdd51cb8f530586304eb88bd5dbaf0995a753cf"
     }
   ],
   "files": [
     {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_memory.h",
-      "bytes": 10716,
-      "sha256": "12ae37296475d0a7670be0022d909adb00d30604156b4c579ddf07f3909f893d"
-    },
-    {
       "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_memory_test.cpp",
-      "bytes": 2813,
-      "sha256": "e225b951c87bb7cd712a3cf4739fbc96d9d92b17f5d924909084244a9bc5cd3a"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_fixture.h",
-      "bytes": 2046,
-      "sha256": "d8873755f5793e1a9287db25b7a189a2db30758e1675c0306a520d6a9e6b295c"
+      "bytes": 3862,
+      "sha256": "31396f3e8851c7560eb47d7c7d74ba0fa7fa2af310697ae1255ee581a7f7f04b",
+      "sha256_lf": "8e1919681e025863927c4c52ff2d488eaae439169f71fdede5202fbe46f0f142"
     },
     {
       "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_cache_probe.cpp",
-      "bytes": 6404,
-      "sha256": "86172e4b12a1d8f49df983b49c9a94bf81364ad4f57b33b53a1274d3b34f8752"
+      "bytes": 8113,
+      "sha256": "a58bb693c34688dd3d98bb8a79ae0678b2eb2112c674deab9a62a25e8d7013e4",
+      "sha256_lf": "d8634668eff09d17d5afd44550ebe94c3594cba8bf55ddb58847ef2e6b0b10c7"
     },
     {
       "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_platform.cpp",
-      "bytes": 1825,
-      "sha256": "f6e66644bac5191c1a9aea0db3922dce9af9b2677d7efc11ad36455974d75ad0"
+      "bytes": 2175,
+      "sha256": "39b95ffa1bfd4828ad6a44a3a348b3c015273a2c6fe17e9972975507c15a64a9",
+      "sha256_lf": "dfd8a3151d3ad85b71226256bbbec23e8aea5422d873f62a0f44990e824e5bd7"
     },
     {
       "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_validation.h",
-      "bytes": 155,
-      "sha256": "d6157921bf9b77cefdfb9b669500ee8f7c4b87ba0a2bfaa3c986369b8d4c27a4"
+      "bytes": 156,
+      "sha256": "1aa36f51f3f5be5752f3c3fe6ebd2645a91e88e7c4dfc44befbd428679ac2f06",
+      "sha256_lf": "1aa36f51f3f5be5752f3c3fe6ebd2645a91e88e7c4dfc44befbd428679ac2f06"
     },
     {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\build_f952_compute_cache.py",
-      "bytes": 4418,
-      "sha256": "a0dbe571d6b40d745891fb76639892233e7cd6e41a3d7e56efde73d338776072"
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_fixture.h",
+      "bytes": 3352,
+      "sha256": "646adeb7acfa4d5aa119e54ab51dc5a32117d15dfcb2356cf7b7b8382198b0b0",
+      "sha256_lf": "bfab16860135d2da6eaa5f68d0dd1962eace40cb6dcad66f16b295f22b931dcb"
     },
     {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\f952_compute_cache_overlay.py",
-      "bytes": 14372,
-      "sha256": "31c253a46dca1ef9b8be17cc77b90c6e3e4ccbbd2d6f92f27d67ca6cf8096a50"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\test_f952_compute_memory.py",
-      "bytes": 1668,
-      "sha256": "68cc0a6f6386fd41936f34e8895d85448e78fcf581876c522ab30f0551b17780"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\verify_f952_compute_cache.py",
-      "bytes": 2860,
-      "sha256": "33020239d14fa24adb000f4a10ecc4ef2ca19e309e0d6f73868f15d473d1a772"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\include\\shader_recompiler\\info.h",
-      "bytes": 6739,
-      "sha256": "d2a9cf4b977e9bfd289daeaff1a24651e46c2cd46858b627ccc91c673fbd85b1"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\include\\core\\emulator_settings.h",
-      "bytes": 1413,
-      "sha256": "a8cb1830ca187cca0a4e7254992a57be7c84f3b9f1624590b7e9db4a738fba2b"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\include\\core\\debug_state.h",
-      "bytes": 418,
-      "sha256": "fc065d0d3d46ed11462840bacbaeb294afa114981c6c1a91bacd5867cdcd79d7"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\include\\core\\memory.h",
-      "bytes": 985,
-      "sha256": "cddfe62623b50e5db59cc5a8fe6e43978256b3aded545d5d55cc24f42cf059de"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\include\\video_core\\buffer_cache\\buffer_cache.h",
-      "bytes": 8074,
-      "sha256": "852a8cd0fc6db2f649ef4f7e93de2fdf03e72608ea5cc28c216f93eab9fe3065"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\include\\video_core\\buffer_cache\\buffer.h",
-      "bytes": 7247,
-      "sha256": "442cf651da9db30139f8370921d8a33b2343303bc39a10a5a56cb56db0d255d9"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\include\\video_core\\amdgpu\\regs_shader.h",
-      "bytes": 5976,
-      "sha256": "0b015ad3bdf51b83b24538b32f4f2a0d98ee4b5e6e1ee983d860219d5ada424b"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\adaptations.patch",
-      "bytes": 27071,
-      "sha256": "c31e4be80bb10e9f3b94b440117edd97a2e6488e5b1a62aba75f564fc7fadfb9"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\link.rsp",
-      "bytes": 18985,
-      "sha256": "69aca10669166011f66629c89b41ec351a7e4b2c350a77a2c7b127bb07f3f1eb"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-linked-v2\\compute-cache.exe",
-      "bytes": 5380096,
-      "sha256": "27e5efb6219fa34e7fb6c892d3d84ef7e97b54ec9000c6c38e96f25bcc8248c1"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-headless-v3\\results.json",
-      "bytes": 6156,
-      "sha256": "8c55f65166e6c8e371417849af23f00ccc05582ccf784f0bca16b1de4b9aef5a"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-headless-v3\\positive\\run.txt",
-      "bytes": 21817,
-      "sha256": "0f75ecef51241718cfc94f5b48498675f0b4621a1058abaeff8e05e69562fa01"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-headless-v3\\positive\\cache-output.bin",
-      "bytes": 8355840,
-      "sha256": "06884e7b2adcd5db6c8a6f7f9ebb2a66e10e5e59f116dc70800b72e511917253"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\source-manifest.json",
-      "bytes": 167490,
-      "sha256": "8cfede0a2fbca8aa0adba8c6e6bbc9bb8dd05c926ba10385fb0a1243935715c2"
-    },
-    {
-      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-nro-final-v4\\ME1-GCN-F952-resources.bin",
-      "bytes": 16713040,
-      "sha256": "4ac6b582f179ae76cc314e8296fe2d855cd437bf70b1d612663ab0e83a82e769"
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\f952_compute_memory.h",
+      "bytes": 15949,
+      "sha256": "2822a503720e077ce5018843bfcfc0bb9fba4c4bb7af0be1dc616c6e47abe301",
+      "sha256_lf": "c868b2187274680c50626386945ee2190aac435b19af1d3dac9339d7e86442f0"
     },
     {
       "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\guest_memory.h",
       "bytes": 3773,
-      "sha256": "cbc3a6153563fb6b3c11fd3518e2a4618f5efe7f83d2b65836d8435c047c4b6d"
+      "sha256": "cbc3a6153563fb6b3c11fd3518e2a4618f5efe7f83d2b65836d8435c047c4b6d",
+      "sha256_lf": "2b1092f8c21b52dab6d6e002addabf7cd9e0db6c42fbc72fcf2655f856f6d81d"
     },
     {
       "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\replay\\sha256.h",
       "bytes": 4713,
-      "sha256": "09730743e900b49a3df566a2ee2501783274de60034e0462298efb94eb1fdd8a"
+      "sha256": "09730743e900b49a3df566a2ee2501783274de60034e0462298efb94eb1fdd8a",
+      "sha256_lf": "3dbf4486a12646f39b5e1f01ba829cdbbf43f47c2378d8af34a420f06f73fa4f"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\build_f952_compute_cache.py",
+      "bytes": 4438,
+      "sha256": "2881fd60d9abb52d17e00e87a4a3bc4e4c1a99bc6c377da3d73535068f8a4815",
+      "sha256_lf": "4a2c1b985c4d6f600f344fd51dfc2d662a7edec3a34ffcd5aefd8979e834203c"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\f952_compute_cache_overlay.py",
+      "bytes": 15496,
+      "sha256": "14d949040608218695a500279f9db456b0476d76721ef58bebd7393a07f871dc",
+      "sha256_lf": "d728aa5964aba9a542033afecb7c64d22bc1f6b6fc58a48632e1c9b98f645746"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\f952_inline_srt_portable.py",
+      "bytes": 1611,
+      "sha256": "912815b160fcfc3d76967698cd560ea85e773fdb67460b9fdd2c6b1d12abf6bf",
+      "sha256_lf": "00081e0096a8912c21fa3e7250388dfcf9e2a44bc4d1669e41470e4a5a554c6e"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\export_f952_cache_inputs.py",
+      "bytes": 1911,
+      "sha256": "35c6ef6f31f67fd84be06ef0aeec148a0a974a677262815c14c93f8bdac50d6d",
+      "sha256_lf": "a98574926eea0fce45df799538b9a077965901b4adb63764eca993050ac8c154"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\test_f952_compute_memory.py",
+      "bytes": 1693,
+      "sha256": "3c72cc108678c968cb6d172fc1e38e1c725d5e7ba700ed5eb485999110bad99f",
+      "sha256_lf": "77e825d8a3a66fc0997eba72c38f5d101f593db718397bddb4fe5d2125d059e3"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\verify_f952_compute_cache.py",
+      "bytes": 2929,
+      "sha256": "75f557fa5481705d0edb8969b3f7ce37b62faade1f25988cb348f4bcbcc8e837",
+      "sha256_lf": "52312df14a37dfdd0cde789517270c08d001fc1f964b4d402327c4f26c9c9b7f"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\include\\core\\debug_state.h",
+      "bytes": 418,
+      "sha256": "fc065d0d3d46ed11462840bacbaeb294afa114981c6c1a91bacd5867cdcd79d7",
+      "sha256_lf": "c17a2ebefb7182f7d3c3572dece5285c4268f6274aaf2c7c5dbfc6dc652d8367"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\include\\core\\emulator_settings.h",
+      "bytes": 1413,
+      "sha256": "a8cb1830ca187cca0a4e7254992a57be7c84f3b9f1624590b7e9db4a738fba2b",
+      "sha256_lf": "fb8cd61d757f0d73a36386d5872788cfc991f80f007a8d3e1800c82738ebc305"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\include\\core\\memory.h",
+      "bytes": 985,
+      "sha256": "cddfe62623b50e5db59cc5a8fe6e43978256b3aded545d5d55cc24f42cf059de",
+      "sha256_lf": "25774331a66f8c9231ee65408dc63e222becaaf42c77f9f634e35e168078618e"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\include\\shader_recompiler\\info.h",
+      "bytes": 6739,
+      "sha256": "d2a9cf4b977e9bfd289daeaff1a24651e46c2cd46858b627ccc91c673fbd85b1",
+      "sha256_lf": "c5b044d050e73cba483eb517c3c0f561af4fc0752c9dbc54574d7e5d948219da"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\include\\video_core\\amdgpu\\regs_shader.h",
+      "bytes": 6581,
+      "sha256": "48963df56372866ca26419093fa4235b1273ce520f5bcfdbc4827157f71cb021",
+      "sha256_lf": "8ca504a5e803b39faa602b6a52f251e077593a4ef3ad83749d6603d7e1189fdb"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\include\\video_core\\buffer_cache\\buffer.h",
+      "bytes": 7247,
+      "sha256": "442cf651da9db30139f8370921d8a33b2343303bc39a10a5a56cb56db0d255d9",
+      "sha256_lf": "d3c6d9a677d2a14058a6da237734ff2e777473af0f62e2e979a4956a4f817bd4"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\include\\video_core\\buffer_cache\\buffer_cache.h",
+      "bytes": 8074,
+      "sha256": "852a8cd0fc6db2f649ef4f7e93de2fdf03e72608ea5cc28c216f93eab9fe3065",
+      "sha256_lf": "2c18ac8beee61c180ba116b199468531f60451fa699bf6410ffecdf9ecdb1e53"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\adaptations.patch",
+      "bytes": 36696,
+      "sha256": "e3515bf2772f9e69a13dd9e9b72d91565b535c5e4dd7ac3b0e01e47a0a3e977f",
+      "sha256_lf": "72444ec09eb822fe4a8be8f1ba790f2320f971dce308059cd9ba1167fadf5246"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\link.rsp",
+      "bytes": 19999,
+      "sha256": "f0ecb65090d91e9347bcdbe7a4cca65dd1fcb113c6a5bf383a753377d95f68fd",
+      "sha256_lf": "f0ecb65090d91e9347bcdbe7a4cca65dd1fcb113c6a5bf383a753377d95f68fd"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-original-metadata-v6\\compute-cache.exe",
+      "bytes": 4922880,
+      "sha256": "67a44f5b8dfdfe366bf2c2ab401882997ce686f7964822efc4a2e023266f5417"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-original-metadata-v6\\results.json",
+      "bytes": 6389,
+      "sha256": "a817483ac55e77eb948f9ea7a2c264a453cef0b2b514b0e5797364d52554252d",
+      "sha256_lf": "2b043cae236ea0ae116b866f12bca44234b075b4b2947a5a35ae4dcf388f6884"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-original-metadata-v6\\positive\\run.txt",
+      "bytes": 21883,
+      "sha256": "9803a08c4ef15f53baacad3d01aaf78ebcfde165b500e153e01c8812ce6064ce"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-gate-original-metadata-v6\\positive\\cache-output.bin",
+      "bytes": 8355840,
+      "sha256": "06884e7b2adcd5db6c8a6f7f9ebb2a66e10e5e59f116dc70800b72e511917253"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-cache-inputs-original-metadata\\program-provenance.json",
+      "bytes": 755,
+      "sha256": "7d9fa798b2ad4f77ccbd63965965c46aab312e2b2cc1d3c24d12fd919f1d073b",
+      "sha256_lf": "4a9c197f72fe5c293d22ffe429210e8130ff41a6e25c4fcd9f78050d412f0de2"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-cache-inputs-original-metadata\\ME1-CACHE-F952-program.bin",
+      "bytes": 128,
+      "sha256": "327f62e9bdf01aa507d248a24b1244a27dac62ffd9e2ebe5324dcaadfab94cee"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\source-manifest.json",
+      "bytes": 167490,
+      "sha256": "8cfede0a2fbca8aa0adba8c6e6bbc9bb8dd05c926ba10385fb0a1243935715c2",
+      "sha256_lf": "a05351948cfc28b38221daa6fb07c259fe6b653fda327d4d7f26a8ac52ccccda"
     },
     {
       "path": "C:\\src\\shadPS4\\build\\externals\\spdlog\\spdlog.lib",
@@ -1760,5 +1893,30 @@
       "bytes": 8100036,
       "sha256": "8ad195de6d64e236db9bf33f4267c8b3c7a1aa0eb87810b3739b5aef9d3faaef"
     }
-  ]
+  ],
+  "program": {
+    "request": "V:\\masseffect\\me1-sw2\\out\\f32-frontier-final\\seq96-request-0.me1req",
+    "request_sha256": "7a9bca98b2e096dc4a65fd576d7d2e1c08f04ac0b00156344ba894825d10e60a",
+    "code_guest": 1266695936,
+    "metadata_guest": 1266696032,
+    "code_bytes": 64,
+    "metadata_bytes": 32,
+    "program_hash": "0xd0b46c74",
+    "code_sha256": "79c8da4b17e864dce55e1e842e51aca77e65af6bb384a1642515717d898e1c60",
+    "metadata_sha256": "8b3eb091adebb68214379cbdc03cc9b3c283067d278fa79f6504ecc75e9ceec2",
+    "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-cache-inputs-original-metadata\\ME1-CACHE-F952-program.bin",
+    "sha256": "327f62e9bdf01aa507d248a24b1244a27dac62ffd9e2ebe5324dcaadfab94cee",
+    "bytes": 128,
+    "gap_bytes_included": false
+  },
+  "portable_srt_reuse": {
+    "struct PassInfo {": {
+      "equal": true,
+      "sha256_lf": "e4302b366eb91e562cc23d2830b131f23e62ffd2392dd20c512e37e80f3fd95f"
+    },
+    "void FlattenExtendedUserdataPass(": {
+      "equal": true,
+      "sha256_lf": "772cae89323509aeca4aa571518ad3a6b8b7f73381c9688fbad855919fcc611f"
+    }
+  }
 }
