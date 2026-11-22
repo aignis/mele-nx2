@@ -1,0 +1,188 @@
+{
+  "base": "798c8cc",
+  "scope": "CPU PM4 only; no Rasterizer/GPU/Switch execution",
+  "results": [
+    {
+      "mode": "normal",
+      "command": [
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\memory-probe.exe",
+        "normal"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "output": "SEQUENCE_BEGIN mode=normal ib_guest=0x23ff0 nonidentity=1 rasterizer=0\nWAIT_RELEASE mode=normal polls=135 prior_writes=0 value=0x114 mask=0xff ref=0x14\nSEQUENCE_PASS mode=normal writes=2 blocked_initial=1 blocked_mismatch=1 order=1 gpu_draws=0 gpu_dispatches=0\n"
+    },
+    {
+      "mode": "chain",
+      "command": [
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\memory-probe.exe",
+        "chain"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "passed": true,
+      "output": "SEQUENCE_BEGIN mode=chain ib_guest=0x23ff0 nonidentity=1 rasterizer=0\nWAIT_RELEASE mode=chain polls=41 prior_writes=0 value=0x114 mask=0xff ref=0x14\nSEQUENCE_PASS mode=chain writes=1 blocked_initial=1 blocked_mismatch=1 order=1 gpu_draws=0 gpu_dispatches=0\n"
+    },
+    {
+      "mode": "invalid-ib",
+      "command": [
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\memory-probe.exe",
+        "invalid-ib"
+      ],
+      "exit": 41,
+      "expected_exit": 41,
+      "passed": true,
+      "output": "SEQUENCE_BEGIN mode=invalid-ib ib_guest=0x23ff0 nonidentity=1 rasterizer=0\nACCESS_REJECTED operation=read guest=0x27ffc bytes=52 writes=0 destinations_unchanged=1\n"
+    },
+    {
+      "mode": "invalid-wait",
+      "command": [
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\memory-probe.exe",
+        "invalid-wait"
+      ],
+      "exit": 41,
+      "expected_exit": 41,
+      "passed": true,
+      "output": "SEQUENCE_BEGIN mode=invalid-wait ib_guest=0x23ff0 nonidentity=1 rasterizer=0\nACCESS_REJECTED operation=read guest=0x28000 bytes=4 writes=0 destinations_unchanged=1\n"
+    },
+    {
+      "mode": "invalid-write",
+      "command": [
+        "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\memory-probe.exe",
+        "invalid-write"
+      ],
+      "exit": 41,
+      "expected_exit": 41,
+      "passed": true,
+      "output": "SEQUENCE_BEGIN mode=invalid-write ib_guest=0x23ff0 nonidentity=1 rasterizer=0\nACCESS_REJECTED operation=write guest=0x27ffc bytes=8 writes=0 destinations_unchanged=1\n"
+    }
+  ],
+  "files": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\build_upstream_memory_bridge.py",
+      "size": 7178,
+      "sha256": "34a270aef9991eb0d9430aade89bf1b457fbacbcdcaf4802296e63eea6074e7d"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\upstream_command_overlay.py",
+      "size": 4890,
+      "sha256": "a7a6c97040a059f91ef95378808750d1ffc01a5a793f9069640d5ad2e915e291"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\upstream_command_sequence.cpp",
+      "size": 6723,
+      "sha256": "d190728f42b0060bbfe03e2a69c6a7720bc5956e36366eb5bc312b8bfceabd6e"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\docs\\upstream-command-sequence.md",
+      "size": 7315,
+      "sha256": "7c0a5768eaf36379a8ec75a40a121be0d37d22187ff36b9b603d17c77541fd98"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\memory_bridge.rsp",
+      "size": 4820,
+      "sha256": "060ea05f7d390a2443480d85055e2d24e398814db603f168c1bb2a83f2748692"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\memory_bridge.obj",
+      "size": 213780,
+      "sha256": "c639d5f1cca9232b80a78304d2c85766cdef52836709e9e5fd2e4a8372abacc4"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\memory_bridge-build.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\liverpool_bridge.rsp",
+      "size": 4826,
+      "sha256": "078068cc782062b9997be5735caf6651f87d976e00b1ea020897e7b643ba91f7"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\liverpool_bridge.obj",
+      "size": 331626,
+      "sha256": "01cb50c122f24eeb4409d4a67b8d2902b5b9f49052e4de882e4440c06c861b63"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\liverpool_bridge-build.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\upstream_command_sequence.rsp",
+      "size": 4833,
+      "sha256": "849f310f8494bcbac93240456633e14a521536abd478aed864dd0b57a2a1bd75"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\upstream_command_sequence.obj",
+      "size": 136554,
+      "sha256": "2e7b230261d1b343084c283725aaddb4240f9b4f57748324fcede255518abcf4"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\upstream_command_sequence-build.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\link.rsp",
+      "size": 7486,
+      "sha256": "c2a2425c7202cd7fa4824054c5ad9fd467fefa9e62069285f3ac43e07424e9c4"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\memory-probe.exe",
+      "size": 58372608,
+      "sha256": "e29b12c851d9802044a44791fb9e0a94f470e9c338a8ad541706c74eaea4af3c"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\link.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\normal-run.txt",
+      "size": 261,
+      "sha256": "c9b646fa06e0bf480e769f95fa75716d7e0f63edaf988dacd21d0be5d6a78f1f"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\chain-run.txt",
+      "size": 257,
+      "sha256": "13f0ca3d47c347e432c1dfad07f8bd2754169897825773a3c30dcb643f3a3280"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\invalid-ib-run.txt",
+      "size": 163,
+      "sha256": "c91b83e498d87aea485de6661142e6709b4175627167441d3763632837f07ac0"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\invalid-wait-run.txt",
+      "size": 164,
+      "sha256": "fc1f31d6b68f2b3ac3fe7a17ea5d005d7bd58a4ee78e739f9273f16fbd524c13"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\invalid-write-run.txt",
+      "size": 166,
+      "sha256": "ba468efabe8d07a3fceff127086b29312eb25c4a2ed3557a79660058ea9b8098"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\run.txt",
+      "size": 1011,
+      "sha256": "69cda63fb6186f15999a2fca5fd9101cf3bf77b46de76b1fcf893b580fb5e908"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\upstream-bridge.patch",
+      "size": 7935,
+      "sha256": "bcd41625368d19106a59bb4c3d229a6fff1103f6363f4621819b70b7444269bc"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\results.json",
+      "size": 6883,
+      "sha256": "84691bb483b0d15f5901c1b1be3db06267286ed805519a9028e61b42f202a40f"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-command-sequence-fixed\\direct-access-candidates.json",
+      "size": 24037,
+      "sha256": "d0d33671ee40e2f43c07e2726d9519ce548eefa8f2a6db575724979918312e86"
+    }
+  ]
+}
