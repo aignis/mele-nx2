@@ -3289,7 +3289,7 @@ enum class FrameOutput { Readback, Direct, VerifyDirect };
 
 // Conservative preflight: only the known movie PS and effective compute outputs use this path.
 bool movie_convert_compatible(const std::vector<DrawPipeline>& draws, const std::vector<ComputeShader>& compute,
-                              const std::vector<DispatchSnapshot>& dispatches, const Capture& capture) {
+                              const Pm4Snapshots<DispatchSnapshot>& dispatches, const Capture& capture) {
     if (std::getenv("ME1_DISABLE_GPU_PLANES") || draws.size()!=1 || !draws[0].ps || dispatches.empty()) return false;
     const auto& ps=*draws[0].ps;
     if (sha256_hex(std::string(reinterpret_cast<const char*>(ps.spirv.data()),ps.spirv.size()*4)) != "13e74b3efb223d2ec8327cdfef9b3a96fa246dbbd63f7fd1c5b95596f9e8d882") return false;
@@ -3299,7 +3299,8 @@ bool movie_convert_compatible(const std::vector<DrawPipeline>& draws, const std:
         if (i>=ps.image_fetched.size() || !ps.image_fetched[i] || !d.valid || !d.base_address || d.type!=9 || d.data_format!=(i?3:1) || d.num_format!=0 || d.pitch!=d.width || !d.width || !d.height) return false;
     }
     bool found[2]{};
-    for (const auto& ds: dispatches) {
+    for (const auto& snapshot : dispatches) {
+        const DispatchSnapshot& ds = *snapshot;
         const ComputeShader* cs=nullptr; for (const auto& c:compute) if (c.code_addr==ds.code_addr) { cs=&c; break; }
         if (!cs) return false;
         std::vector<uint32_t> fb(std::max<size_t>(cs->info.flatbuf_size_dw,16),0);
@@ -3376,7 +3377,18 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     if (!ctx.ready) create_vk_context(ctx);
     MovieConverter converter;
     bool gpu_planes = !no_compute && !compute_only && ctx.movie_convert_ok && movie_convert_compatible(draws,compute,dispatches,capture);
-    if (gpu_planes) { try { converter.init(ctx.device); } catch (const std::exception& e) { std::cerr << "movie converter unavailable: " << e.what() << "\n"; gpu_planes=false; } }
+    if (gpu_planes) {
+        try {
+            converter.init(ctx.device);
+        } catch (const std::exception& e) {
+            static bool warned;
+            if (!warned) {
+                std::fprintf(stderr, "movie converter unavailable: %s\n", e.what());
+                warned = true;
+            }
+            gpu_planes = false;
+        }
+    }
     REPLAY_LOG << "MOVIE_GPU_PLANES enabled=" << gpu_planes << "\n";
     std::vector<uint8_t> texture_data;
     gcn_image_desc texture_desc{};
@@ -3933,6 +3945,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             vkFreeCommandBuffers(device, command_pool, 1, &cs_command);
         }
 #if defined(__SWITCH__) && defined(LIFT_GFX)
+        if (movie_flip && !compute_only) lift_perf_movie_route(movie_flip, gpu_planes);
         if (compute_begin_ns)
             LIFT_DIAG_PRINTF("GFX_TIMING movie_planes flip=%llu compute_ns=%llu planes_ns=%llu\n",
                    (unsigned long long)movie_flip, (unsigned long long)(planes_begin_ns ? planes_begin_ns - compute_begin_ns : 0),

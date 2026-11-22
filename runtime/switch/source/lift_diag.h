@@ -48,6 +48,7 @@ void lift_incident_pm4_record(const LiftPm4Fault *fault);
 void lift_incident_pm4_rearm(void);
 void lift_perf_pm4_sample(LiftPm4Fault *allocation);
 void lift_perf_worker_mark(uint64_t flip, enum LiftWorkerMark mark, int32_t result);
+void lift_perf_movie_route(uint64_t flip, int gpu);
 void lift_perf_dump(void);
 #ifdef __cplusplus
 }

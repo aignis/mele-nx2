@@ -153,7 +153,7 @@ static unsigned g_incident_next, g_incident_count;
 static IncidentBackoff g_incident_backoff;
 static LiftPm4Fault g_pm4_primary, g_pm4_fallback;
 static int g_pm4_rearmed;
-enum { PERF_WORKER_RECORDS = 128, PERF_PM4_RECORDS = 96 };
+enum { PERF_WORKER_RECORDS = 128, PERF_PM4_RECORDS = 96, PERF_MOVIE_RECORDS = 32 };
 typedef struct {
     uint64_t flip, wall_ns, cpu_ticks;
     uint32_t cpu_rc;
@@ -163,6 +163,16 @@ typedef struct {
 static WorkerMark g_worker_marks[PERF_WORKER_RECORDS];
 static LiftPm4Fault g_pm4_reservations[PERF_PM4_RECORDS];
 static uint64_t g_worker_marks_written, g_pm4_reservations_written;
+typedef struct { uint64_t flip; int gpu; } MovieRoute;
+static MovieRoute g_movie_routes[PERF_MOVIE_RECORDS];
+static uint64_t g_movie_routes_written, g_movie_gpu;
+
+void lift_perf_movie_route(uint64_t flip, int gpu) {
+    ring_lock();
+    g_movie_routes[g_movie_routes_written++ % PERF_MOVIE_RECORDS] = (MovieRoute){flip, gpu};
+    g_movie_gpu += gpu != 0;
+    ring_unlock();
+}
 
 void lift_perf_worker_mark(uint64_t flip, enum LiftWorkerMark mark, int32_t result) {
     WorkerMark entry = {0};
@@ -372,17 +382,35 @@ void lift_perf_dump(void) {
     static const char *const marks[] = {"worker_begin", "acquire_begin", "acquire_end", "worker_end"};
     WorkerMark worker[PERF_WORKER_RECORDS];
     LiftPm4Fault allocations[PERF_PM4_RECORDS];
+    MovieRoute movie[PERF_MOVIE_RECORDS];
     ring_lock();
     uint64_t worker_end = g_worker_marks_written, pm4_end = g_pm4_reservations_written;
+    uint64_t movie_end = g_movie_routes_written, movie_gpu = g_movie_gpu;
     unsigned worker_count = worker_end < PERF_WORKER_RECORDS ? (unsigned)worker_end : PERF_WORKER_RECORDS;
     unsigned pm4_count = pm4_end < PERF_PM4_RECORDS ? (unsigned)pm4_end : PERF_PM4_RECORDS;
+    unsigned movie_count = movie_end < PERF_MOVIE_RECORDS ? (unsigned)movie_end : PERF_MOVIE_RECORDS;
     for (unsigned i = 0; i < worker_count; ++i)
         worker[i] = g_worker_marks[(worker_end - worker_count + i) % PERF_WORKER_RECORDS];
     for (unsigned i = 0; i < pm4_count; ++i)
         allocations[i] = g_pm4_reservations[(pm4_end - pm4_count + i) % PERF_PM4_RECORDS];
+    for (unsigned i = 0; i < movie_count; ++i)
+        movie[i] = g_movie_routes[(movie_end - movie_count + i) % PERF_MOVIE_RECORDS];
     ring_unlock();
-    static char snapshot[PERF_WORKER_RECORDS * 180 + PERF_PM4_RECORDS * PM4_LINE_SIZE + 1];
+    static char snapshot[128 + PERF_MOVIE_RECORDS * 96 + PERF_WORKER_RECORDS * 180 + PERF_PM4_RECORDS * PM4_LINE_SIZE + 1];
     char *out = snapshot;
+    if (movie_count) {
+        out = pm4_text(out, "LIFT_PERF MOVIE_ROUTE_SUMMARY");
+        out = pm4_number(out, " gpu=", movie_gpu, 10);
+        out = pm4_number(out, " fallback=", movie_end - movie_gpu, 10);
+        out = pm4_number(out, " last_flip=", movie[movie_count - 1].flip, 10);
+        *out++ = '\n';
+    }
+    for (unsigned i = 0; i < movie_count; ++i) {
+        out = pm4_text(out, "LIFT_PERF MOVIE_ROUTE");
+        out = pm4_number(out, " flip=", movie[i].flip, 10);
+        out = pm4_text(out, movie[i].gpu ? " route=gpu" : " route=fallback");
+        *out++ = '\n';
+    }
     for (unsigned i = 0; i < worker_count; ++i) {
         const WorkerMark *m = &worker[i];
         out = pm4_text(out, "LIFT_PERF ");
