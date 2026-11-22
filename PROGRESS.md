@@ -1972,3 +1972,26 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   Ejecucion completa del chunk/enlace de otro candidato y consola pendientes.
   F22 cotejado localmente (NRO/paquete/marcador), intacto; sin operaciones FTP.
   Siguiente bloque: retomar P1/P2/P3/M1 y WorkScope RAM. L1/M2/submits sin draws abiertos.
+
+### 22-nov: seleccion exacta y misses reproducibles, bloque parcial
+- Bitset, tamanos de recursos y especializacion exactos en la API comun de paquete
+  y cache; comodines deshabilitados. Contrato f5: regenerar paquetes, F22 intacto.
+- PC/AArch64: ocho selecciones en ambos ordenes para CS/runtime y VS 0005/0688;
+  consultas de recursos/flatbuf conservadas. Rechazo del control de descriptores
+  nulos por bitset, sin acreditar ejecucion GPU de recursos nulos.
+- Misses de codigo/variante conservan registros, user_data, runtime/perfil y lecturas
+  en RAM (8 MiB retenidos, limites por solicitud). ME1REQ03 con destino/contrato/digest.
+  Hosrun produce y consume dos misses nativos, crea paquete y verifica sin traducir.
+  Doce controles negativos pasan sin paquetes parciales; modo normal/strict explicito.
+- Lectura no capturada del probe es error, distinta de false registrado o bytes cero.
+  RAM DIAG OFF verifica motivos, rutas y contadores >4 GiB; objetos Switch compilan
+  sin enlazar candidato nuevo. No se ha medido ni cerrado M1/WorkScope.
+- E2 fijo 8df7d14: 995 generadas, 179 resueltas, fallo 0179 y 816 no verificadas.
+  El PASS antiguo de 995 no valida f5. Dos VS y 0463 se recapturan desde fuentes
+  reales conservando referencias. 0498 recapturada falla la comparacion y se rechaza.
+- Par 0175/0179 de E2: Info difiere solo en pgm_hash y SPIR-V solo en OpString;
+  la firma actual de consultas incluye metadatos, no solo bindings. Sin relajarla.
+- Evidencia y dependencia del Investigador en docs/shader-contract-review-20261122.md;
+  resumen docs/shader-contract-results.json y logs out/shared-contract-check.
+  Pendientes: 0463/0498, repetir 995 con contrato final, revision independiente,
+  consola. L1/M2/ComputeImageCache/submits sin draws siguen abiertos. Sin FTP.

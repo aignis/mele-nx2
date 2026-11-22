@@ -540,3 +540,30 @@ un CFG nuevo ni la ejecucion completa del chunk en el juego. El NRO FTP permanec
 intacto. Cierre de este bloque exige revision del Investigador; integracion en otro
 candidato y consola siguen pendientes. Retomar despues P1/P2/P3/M1 y WorkScope RAM;
 L1, M2, ComputeImageCache general y submits sin draws siguen abiertos explicitamente.
+
+### P1/P2/P3: seleccion exacta y diagnostico reproducible, 22-nov
+
+Responsable E1; revision independiente Investigador pendiente. Implementacion local
+parcial, no cierre del bloque. Se deshabilitan comodines con igualdad de bitset,
+listas y especializacion compartida entre paquete y caches. PC/AArch64 comprueban
+ocho selecciones en ambos ordenes para variantes runtime y dos VS, reconstruccion
+de recursos/flatbuf, y rechazo de nulidad distinta. No acredita semantica GPU nula.
+Contrato f5 y ME1REQ03: primeros misses con registros/user_data/lecturas en RAM,
+presupuesto retenido explicito, exportacion al cierre y productor de la misma ABI.
+Dos solicitudes nativas reproducidas, verificacion de paquete sin traduccion y doce
+controles negativos. El banco conserva las comparaciones de consultas y no usa
+igualdad de firmas SPIR-V como sustituto. Memoria DIAG OFF/contadores de 64 bits
+comprobados; arranque/graficos/SD del juego en hardware pendientes.
+
+E2 sobre 8df7d14 genero 995, resolvio 179 y fallo en 0179; quedan 816 sin verificar.
+El PASS del productor antiguo no valida esta seleccion. 0463 necesita mas lecturas
+que su probe antiguo; se recaptura desde la captura original. 0498 recapturada
+falla contra su referencia antigua y sigue rechazada. Un segundo par de E2 solo
+difiere en pgm_hash de Info y en OpString SPIR-V: el fingerprint incluye metadatos.
+No se ha relajado ni sustituido la comparacion. Dependencia: Investigador debe
+contrastar la referencia de 0498 y el contrato de pgm_hash/reubicacion antes de
+otro intento de ese par. Evidencia/comandos en docs/shader-contract-review-20261122.md
+y docs/shader-contract-results.json. Cierre: resolver esa dependencia, validar el
+par requerido y repetir 995 sin deduplicar con el contrato final, seguido de revision.
+M1/texturas y tiempos CPU/pared por WorkScope permanecen pendientes; no se avanzan
+antes del cierre solicitado. L1, M2 y submits sin draws siguen abiertos. F22 intacto.

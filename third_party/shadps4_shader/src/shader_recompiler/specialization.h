@@ -218,7 +218,15 @@ struct StageSpecialization {
     }
 
     bool operator==(const StageSpecialization& other) const {
-        if (!Valid()) {
+        if (!Valid() || !other.Valid()) {
+            return false;
+        }
+
+        // Standalone cache contract: null bindings are not wildcards. Reuse
+        // requires the same bound slots and resource-list lengths, in either
+        // comparison direction, before indexing any specialization vector.
+        if (bitset != other.bitset || buffers.size() != other.buffers.size() ||
+            images.size() != other.images.size() || samplers.size() != other.samplers.size()) {
             return false;
         }
 
@@ -244,14 +252,6 @@ struct StageSpecialization {
 
         if (image_tables != other.image_tables) {
             return false;
-        }
-
-        // For VS which only generates geometry and doesn't have any inputs, its start
-        // bindings still may change as they depend on previously processed FS. The check below
-        // handles this case and prevents generation of redundant permutations. This is also safe
-        // for other types of shaders with no bindings.
-        if (buffers.empty() && images.empty() && samplers.empty()) {
-            return true;
         }
 
         if (start != other.start) {

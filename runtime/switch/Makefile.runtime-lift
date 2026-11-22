@@ -212,7 +212,7 @@ amdgpu_tiling.o: $(SHAD_DIR)/video_core/amdgpu/tiling.cpp
 shadps4_rt.o: $(ROOT)/renderer/replay/shadps4_rt.cpp
 	@echo $<
 	@$(SHAD_CXX) -c $< -o $@
-me1_replay.o: me1_replay.cpp me1_rt_chain.inc work_profile.h shader_package.h shader_probe.h pipeline_cache.h sha256.h me1_quad_vert_spv.h me1_movie_convert_spv.h pm4_alloc_probe.h $(TOPDIR)/source/lift_diag.h $(TOPDIR)/source/lift_job_memory.h
+me1_replay.o: me1_replay.cpp me1_rt_chain.inc work_profile.h shader_package.h shader_probe.h shader_request.h capture.h pipeline_cache.h sha256.h me1_quad_vert_spv.h me1_movie_convert_spv.h pm4_alloc_probe.h $(TOPDIR)/source/lift_diag.h $(TOPDIR)/source/lift_job_memory.h $(ROOT)/third_party/shadps4_shader/include/gcn_recompiler.h
 	@echo me1_replay.cpp
 	@$(CXX) -std=gnu++23 -O2 -g -w -ffunction-sections $(ARCH) -I$(PORTLIBS_SWITCH2)/include $(INCLUDE) $(MEMTRACE_FLAGS) -D__SWITCH__ -DLIFT_GFX=1 -c $< -o $@
 endif

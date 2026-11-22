@@ -1,0 +1,26 @@
+{
+  "producer": "E2 diagnostics on frozen 8df7d14",
+  "request": "request-0179.me1req",
+  "info_difference_offsets": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "info_field": "gcn_shader_info.pgm_hash",
+  "runtime_profile_bitset_spec_buffers_info_buffers_flatbuf_identical": true,
+  "spirv_differing_words": [
+    77,
+    78,
+    79
+  ],
+  "differing_instructions": [
+    {
+      "offset_word": 75,
+      "opcode": 7,
+      "words": 5,
+      "old_hex": "0700050001000000307865663165653866630000",
+      "selected_hex": "0700050001000000307833626134383435310000"
+    }
+  ]
+}

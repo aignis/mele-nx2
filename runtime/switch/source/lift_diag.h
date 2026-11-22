@@ -56,6 +56,11 @@ typedef struct {
     uint64_t pipeline_calls, pipeline_hits, pipeline_entries, host_live, host_peak, pipeline_ns;
     uint64_t disk_loaded, disk_saved, disk_rejected, disk_io, disk_retry;
     char target[32], load_state[24], save_state[24];
+    uint64_t shader_reasons[6], shader_negative_hits, shader_negative_invalidations;
+    uint64_t shader_request_bytes, shader_request_limit_rejections, shader_request_dump_errors;
+    uint64_t shader_request_flip[6], shader_request_reads_ok[6], shader_request_reads_failed[6];
+    uint32_t shader_request_seen[6], shader_request_complete[6], shader_request_regs[6];
+    char shader_request_path[6][112];
 } LiftCacheCounters;
 
 #if defined(__SWITCH__) && defined(LIFT_GFX)

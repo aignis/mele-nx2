@@ -454,7 +454,7 @@ void lift_perf_dump(void) {
     for (unsigned i = 0; i < movie_count; ++i)
         movie[i] = g_movie_routes[(movie_end - movie_count + i) % PERF_MOVIE_RECORDS];
     ring_unlock();
-    static char snapshot[4096 + PERF_MOVIE_RECORDS * 96 + PERF_WORKER_RECORDS * 180 + PERF_PM4_RECORDS * PM4_LINE_SIZE + 1];
+    static char snapshot[8192 + PERF_MOVIE_RECORDS * 96 + PERF_WORKER_RECORDS * 180 + PERF_PM4_RECORDS * PM4_LINE_SIZE + 1];
     char *out = snapshot;
     out = pm4_text(out, "LIFT_PERF UPLOAD_BATCH");
     out = pm4_number(out, " cuts=", uploads.cuts, 10);
@@ -472,6 +472,24 @@ void lift_perf_dump(void) {
     out = pm4_number(out, " entries=", caches.package_entries, 10);
     out = pm4_number(out, " strict=", caches.strict, 10);
     out = pm4_text(out, " target="); out = pm4_text(out, caches.target[0] ? caches.target : "none"); *out++ = '\n';
+    static const char *const shader_reasons[6]={"code_absent","variant_incompatible","contract","blob","compile_failure","identity_read"};
+    out=pm4_text(out,"LIFT_PERF SHADER_REQUEST_RAM");
+    out=pm4_number(out," bytes=",caches.shader_request_bytes,10);
+    out=pm4_number(out," limit_rejections=",caches.shader_request_limit_rejections,10);
+    out=pm4_number(out," dump_errors=",caches.shader_request_dump_errors,10);
+    out=pm4_number(out," negative_hits=",caches.shader_negative_hits,10);
+    out=pm4_number(out," negative_invalidations=",caches.shader_negative_invalidations,10);*out++='\n';
+    for(unsigned i=0;i<6;++i) {
+        out=pm4_text(out,"LIFT_PERF SHADER_REASON name=");out=pm4_text(out,shader_reasons[i]);
+        out=pm4_number(out," count=",caches.shader_reasons[i],10);
+        out=pm4_number(out," first=",caches.shader_request_seen[i],10);
+        out=pm4_number(out," complete=",caches.shader_request_complete[i],10);
+        out=pm4_number(out," flip=",caches.shader_request_flip[i],10);
+        out=pm4_number(out," registers=",caches.shader_request_regs[i],10);
+        out=pm4_number(out," reads_ok=",caches.shader_request_reads_ok[i],10);
+        out=pm4_number(out," reads_failed=",caches.shader_request_reads_failed[i],10);
+        out=pm4_text(out," path=");out=pm4_text(out,caches.shader_request_path[i][0]?caches.shader_request_path[i]:"pending");*out++='\n';
+    }
     out = pm4_text(out, "LIFT_PERF PIPELINE_CACHE");
     out = pm4_number(out, " calls=", caches.pipeline_calls, 10);
     out = pm4_number(out, " hits=", caches.pipeline_hits, 10);

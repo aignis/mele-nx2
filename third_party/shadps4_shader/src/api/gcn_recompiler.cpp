@@ -1321,7 +1321,9 @@ GCN_API bool gcn_shader_explain_mismatch(const gcn_shader* s, const uint32_t use
         if (have == spec) {
             return false;
         }
-        if (!(have.runtime_info == spec.runtime_info)) {
+        if (have.bitset != spec.bitset) {
+            put("bound resource bitset (null bindings are not wildcards)");
+        } else if (!(have.runtime_info == spec.runtime_info)) {
             put("runtime info");
         } else if (have.vs_attribs != spec.vs_attribs) {
             put("vertex attributes");
@@ -1482,6 +1484,11 @@ inline bool MaskBit(const u64 mask[2], u32 i) {
 // mixed here is one operator== requires equal, under the same conditions.
 u64 SpecHash(const Shader::StageSpecialization& sp, const u64 mask[2]) {
     u64 h = 0x6a09e667f3bcc909ull;
+    // Exact binding selection is shared by all compatibility entry points.
+    // Hashes remain a prefilter; the functional comparison is still mandatory.
+    for (u32 i = 0; i < Shader::StageSpecialization::MaxStageResources; ++i) {
+        if (sp.bitset[i]) HashMix(h, 4000 + i);
+    }
     HashMix(h, sp.vs_attribs.size());
     for (const auto& a : sp.vs_attribs) {
         HashMix(h, a.divisor);

@@ -670,8 +670,8 @@ GCN_API int gcn_shader_find_compatible_flat(const gcn_shader* const* list, uint3
  * permutations are indexed by the same hash, so a lookup compares only the permutations with an
  * equal hash instead of all of them.
  *
- * gcn_shader_is_compatible() compares a buffer or image slot only where the draw has a resource
- * bound, so hashes are taken under a slot mask: the draw's own (gcn_draw_spec_mask). For every
+ * gcn_shader_is_compatible() requires equal resource bitsets and specialization; an unbound
+ * slot is never a wildcard. Hashes use the draw's slot mask (gcn_draw_spec_mask). For every
  * permutation s with gcn_shader_same_resource_layout(s, base) that is compatible with the draw,
  * gcn_shader_spec_hash(s, mask) == gcn_draw_spec_hash(spec, mask). The hash covers only part of
  * what is compared, so equal hashes are confirmed with gcn_shader_matches_draw_spec(), which is

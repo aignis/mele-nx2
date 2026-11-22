@@ -61,13 +61,13 @@ struct Relocated {
 };
 struct FooterGate {
  Request* request;uint64_t code;bool blocked=true;
- static bool read(void* ctx,uint64_t address,void* dst,uint64_t size){auto& g=*static_cast<FooterGate*>(ctx);if(g.blocked&&address>=g.code+64&&address<g.code+4096)return false;return ShaderRequestProbe::read(&g.request->memory,address,dst,size);}
+ static bool read(void* ctx,uint64_t address,void* dst,uint64_t size){auto& g=*static_cast<FooterGate*>(ctx);if(g.blocked&&((address>=g.code&&address-g.code<0x100000)||(address<g.code&&size>g.code-address)))return false;return ShaderRequestProbe::read(&g.request->memory,address,dst,size);}
 };
 struct ReplayReads {
  static bool read(void* context,uint64_t address,void* dst,uint64_t n){auto& t=*static_cast<ShaderPackage::Transcript*>(context);for(const auto& r:t.reads)if(!r.ok&&address==r.address&&n==r.size)return false;for(const auto& r:t.reads)if(r.ok&&address>=r.address&&n<=r.size&&address-r.address<=r.size-n){memcpy(dst,r.bytes.data()+address-r.address,n);return true;}return false;}
 };
 int main(int argc,char** argv){try{
- if(argc!=3)return 2;Request request(argv[2]);gcn_profile profile{};gcn_runtime_info runtime{};auto d=request.desc(profile,runtime);
+ if(argc!=3)return 2;Request request(argv[2]);gcn_profile profile{};gcn_runtime_info runtime{};auto d=request.desc(profile,runtime);shader_probe_regs=request.regs.data();shader_probe_reg_count=request.regs.size();
  ShaderPackage package;package.loaded=true;package.no_compile=true;package.load(argv[1]);char err[2048]{};gcn_shader* shader=nullptr;
  if(package.resolve(&d,&shader,err,sizeof err)!=GCN_OK)throw std::runtime_error(err);gcn_shader_destroy(shader);
  Relocated relocated{&request,d.code_addr,d.code_addr+0x100000000ull};auto moved=d;moved.code_addr=relocated.to;moved.read_guest=Relocated::read;moved.read_ctx=&relocated;
@@ -81,9 +81,9 @@ int main(int argc,char** argv){try{
  if(package.reasons[ShaderPackage::IncompatibleVariant]!=1||package.reasons[ShaderPackage::MissingCode])throw std::runtime_error("miss reason collapsed");
  ShaderPackage fallback;fallback.loaded=true;fallback.input="RAM-only-test";
  if(fallback.resolve(&d,&shader,err,sizeof err)!=GCN_OK)throw std::runtime_error(err);gcn_shader_destroy(shader);
- if(fallback.compiles!=1||fallback.entries.size()!=1||!fallback.first_request.complete||fallback.first_request.transcript.truncated)throw std::runtime_error("normal fallback/complete RAM request");
+ if(fallback.compiles!=1||fallback.entries.size()!=1||!fallback.first_request()->complete||fallback.first_request()->transcript.truncated)throw std::runtime_error("normal fallback/complete RAM request");
  fallback.dump_first_request("first-request.bin");
- auto replay=d;replay.runtime=&fallback.first_request.runtime;replay.profile=&fallback.first_request.profile;replay.read_guest=ReplayReads::read;replay.read_ctx=&fallback.first_request.transcript;std::memcpy(replay.user_data,fallback.first_request.user_data,64);
+ auto replay=d;replay.runtime=&fallback.first_request()->runtime;replay.profile=&fallback.first_request()->profile;replay.read_guest=ReplayReads::read;replay.read_ctx=&fallback.first_request()->transcript;std::memcpy(replay.user_data,fallback.first_request()->user_data,64);
  if(gcn_compile(&replay,&shader,err,sizeof err)!=GCN_OK)throw std::runtime_error("RAM request not replayable");gcn_shader_destroy(shader);
  if(fallback.resolve(&d,&shader,err,sizeof err)!=GCN_OK||fallback.compiles!=1)throw std::runtime_error("fallback variant not cached");gcn_shader_destroy(shader);
  FooterGate gate{&request,d.code_addr,true};auto unavailable=d;unavailable.read_guest=FooterGate::read;unavailable.read_ctx=&gate;

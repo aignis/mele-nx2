@@ -30,7 +30,7 @@ namespace {
 
 constexpr u32 kMagic = 0x534E4347; // "GCNS"
 // Bump when the serialized layout below changes without a source change elsewhere.
-#define GCN_SHADER_CACHE_FORMAT "4"
+#define GCN_SHADER_CACHE_FORMAT "5"
 constexpr u32 kFormatVersion = 11; // 2: Info::uses_guest_memory, 3: Info::null_image_reads,
                                    // 4: Info::zeroed_write_lanes,
                                    // 5: Info::unpredicated_wave_regions / per_subgroup_lane_ops,

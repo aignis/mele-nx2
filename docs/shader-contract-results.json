@@ -1,0 +1,308 @@
+{
+  "status": "partial_pending_reference_investigation_and_independent_review",
+  "implementation_base": "7108b615f2a54b358c7d0db2e2e8ddcf2839d846",
+  "translator_contract": "0c0afa39c6384981413745399dc720068b649d637ebb968cb56420dc37f8fb1b-f5",
+  "exact_selection": {
+    "PC": 8,
+    "AArch64_hosrun": 8,
+    "package_orders": 2,
+    "cache_list_orders": 2,
+    "VS_requests": [
+      "recheck-8df/request-0005",
+      "recheck-8df/request-0688"
+    ],
+    "CS_runtime_variants": 2,
+    "real_SRT_null_bitset_rejected": true,
+    "wildcards_enabled": false,
+    "GPU_execution_of_null_resources": "not_validated"
+  },
+  "miss_requests": {
+    "format": "ME1REQ03",
+    "registers": 53248,
+    "retained_evidence_budget": 8388608,
+    "retained_evidence_in_positive_test": 471452,
+    "native_first_misses_replayed": 2,
+    "producer_verification_translations": 0,
+    "negative_controls": 12,
+    "captures_are_native_ABI": true,
+    "filesystem_on_miss": false,
+    "console_shutdown_SD_validation": "pending"
+  },
+  "E2_frozen_baseline": {
+    "revision": "8df7d14746629bad0431b7ea95af658d5c3ed388",
+    "new": {
+      "script_exit": 1,
+      "generated": 995,
+      "resolved": 179,
+      "failed_request": "request-0179.me1req",
+      "unverified_count": 816,
+      "failure": "native resource/flatbuf mismatch",
+      "package": "removed by producer after failure"
+    },
+    "old": {
+      "hosrun_exit": 0,
+      "generated": 995,
+      "resolved": 995,
+      "verification_compiles": 0
+    },
+    "ordering_tests": "pairs/results.json and pairs/ps-results.json",
+    "caveat": "resource/flatbuf match is compatible behavior for these requests; no exact specialization identity or Switch visual proof"
+  },
+  "open_dependency": {
+    "required_CS_pair": "final/request-0463 and final/request-0498 (953 index, not 995 ordinals)",
+    "first_uncaptured_read": {
+      "address": "0x4b900000",
+      "bytes": 256
+    },
+    "0463_refresh": "pass with original resource/flatbuf references",
+    "0498_refresh": "rejected: resource/flatbuf reference mismatch; not retried or suppressed",
+    "additional_pair": "0175/0179, Info difference only pgm_hash; SPIR-V differences confined to OpString",
+    "requested_investigator_action": "Compare 0498 against original capture 022 and decide the program-metadata/functional-reference contract before another attempt."
+  },
+  "capture_parser_refactor_body_unchanged": true,
+  "hardware_graphics_validation": "pending",
+  "M1_and_WorkScope": "deferred until this block closes",
+  "FTP_operations": 0,
+  "candidate_intact": [
+    {
+      "path": "out\\pipeline-cache-check\\candidate\\switch\\ME1-F22.nro",
+      "bytes": 133419064,
+      "sha256": "fb76736104c758b3411ed97dbf40acf081b4b6f33a4f345e3b461e5211927630"
+    },
+    {
+      "path": "out\\pipeline-cache-check\\candidate\\me1\\shaders.me1spk",
+      "bytes": 1842022,
+      "sha256": "31fc1cc5b32183399a579aeea3e2066ab5decd9bca6bb522bb5dd52215dde8b6"
+    },
+    {
+      "path": "out\\pipeline-cache-check\\candidate\\me1\\f22\\shaders.strict",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "out\\shared-contract-check\\request-native-checked.log",
+      "bytes": 3330,
+      "sha256": "6e03219a24c78fabc6a17c59daa44097ea51fe0e3216590e0c477baeb1d99b5e"
+    },
+    {
+      "path": "out\\shared-contract-check\\request-native\\request-probe.nro",
+      "bytes": 2297912,
+      "sha256": "d31ce60279cf63fc057ac7e2e3f64b4b353f1b5e23c62cf2807f9a71fb68f975"
+    },
+    {
+      "path": "out\\shared-contract-check\\request-native\\producer-probe.nro",
+      "bytes": 2289720,
+      "sha256": "76fac03d776caaba7c8dcd96be4cbb8bf0ce209b47dd5126dae8d2e18c3d95c3"
+    },
+    {
+      "path": "out\\shared-contract-check\\request-native\\exact-probe.nro",
+      "bytes": 2318392,
+      "sha256": "fe3547881f218b68f414bdc06cde8e72647ca1c6529744be21a1c58af10d8a51"
+    },
+    {
+      "path": "out\\shared-contract-check\\request-native\\verified-package.me1spk",
+      "bytes": 221593,
+      "sha256": "887ce2a19b7f6c3366228f77005745bf2207f147e35df41df258a1a800de2ecf"
+    },
+    {
+      "path": "out\\shared-contract-check\\request-native\\sdmc\\miss-code.me1req",
+      "bytes": 234096,
+      "sha256": "95af0fc105fc424d05cc44d8fa4a7505d206c42bc4b81752f8ea7c9273320e07"
+    },
+    {
+      "path": "out\\shared-contract-check\\request-native\\sdmc\\miss-variant.me1req",
+      "bytes": 235388,
+      "sha256": "3868d1bf3e8691d9858b4065355e6c5ee6ebd77f27eb1740c4e945435f24502b"
+    },
+    {
+      "path": "out\\shared-contract-check\\request-native\\request-faults.json",
+      "bytes": 3338,
+      "sha256": "1c4204456c1382981fc62700ea01275fc20bb8e8c8d652a599a1005dcd2e58b3"
+    },
+    {
+      "path": "out\\shared-contract-check\\request-native\\static.txt",
+      "bytes": 1227,
+      "sha256": "80cc5a8dc0072216dc6415099e8884cc36f1e02e2c7c57dd78f13c8ced5b642e"
+    },
+    {
+      "path": "out\\shared-contract-check\\pc-checked\\inputs.json",
+      "bytes": 4044,
+      "sha256": "51d19439fa3561703361bb92244f85414436effdc03952edcadd29b59aaa112f"
+    },
+    {
+      "path": "out\\shared-contract-check\\pc-checked\\exact-selection.txt",
+      "bytes": 494,
+      "sha256": "68a498076e3cb02d7f006d69a41a3cea2221ed4168c062d28810ffba0be72040"
+    },
+    {
+      "path": "out\\shared-contract-check\\pc-checked\\request-capture.txt",
+      "bytes": 445,
+      "sha256": "9e5d19aec0856f97643088aeb61bf969dfa4e3eb92c592b4405b8b49de0e640c"
+    },
+    {
+      "path": "out\\shared-contract-check\\pc-checked\\cache-negative-controls.txt",
+      "bytes": 384,
+      "sha256": "70f1f2b22a7ff8b0ad39da155c93e34aa8f28516de85f2091c527eaba2b04ebc"
+    },
+    {
+      "path": "out\\shared-contract-check\\ram-counters.txt",
+      "bytes": 3251,
+      "sha256": "2be016cae0e839111af911ffef1cc21fdddadff8156d818c6f1c0ee53616450a"
+    },
+    {
+      "path": "out\\shared-contract-check\\switch-objects-checked.txt",
+      "bytes": 225,
+      "sha256": "fd574aee6b94ee9cd3d4da81fdf810e1e8d073ed5d7e46f2715e6a40f770b808"
+    },
+    {
+      "path": "out\\shared-contract-check\\exact\\refresh.txt",
+      "bytes": 256,
+      "sha256": "bec97aaacfb15e91d5ec1388c1c76ba0b34ee35902d256a010b8e16926c03957"
+    },
+    {
+      "path": "out\\shared-contract-check\\exact\\refresh-other.json",
+      "bytes": 1945,
+      "sha256": "fd1c219d0bdeb9b3f18f0d73cde0da0006b0ab8673ab57ee8e789a172caab1af"
+    },
+    {
+      "path": "out\\wt-job-memory\\docs\\shader-contract-legacy-analysis.json",
+      "bytes": 594,
+      "sha256": "e72898d1403b18b8d4c96abda6b7876f9b698c94c4bb3e23119f96be64d6e1f8"
+    },
+    {
+      "path": "out\\wt-job-memory\\runtime\\switch\\build-gcnlib\\libgcn_recompiler.a",
+      "bytes": 5759376,
+      "sha256": "6a4f3e055c661e7d7f228a52cce67b5284959208d175fed287bc833d176932d3"
+    },
+    {
+      "path": "out\\wt-job-memory\\out\\shadps4_shader-build\\gcn_recompiler.lib",
+      "bytes": 7860978,
+      "sha256": "75d2ef8224ad57e07f0d98b19257e203bde20a9beaaf894179e96a1c8edd35e6"
+    },
+    {
+      "path": "out\\shared-contract-check\\paths-native.log",
+      "bytes": 1141,
+      "sha256": "3a6d17d1990425c631c44775a5f40780baf8e133e9a0899ec556680d007d3464"
+    }
+  ],
+  "implementation_files": [
+    {
+      "path": "out\\wt-job-memory\\renderer\\replay\\capture.h",
+      "bytes": 7133,
+      "sha256": "6007de4498b94d26502e985a842f6a54846b4fb65bf707d913042e097b40e179"
+    },
+    {
+      "path": "out\\wt-job-memory\\renderer\\replay\\me1_replay.cpp",
+      "bytes": 354291,
+      "sha256": "6964e885401f24b29641352e68864999aeac58f94531cfd3d7f99ab6d05e530b"
+    },
+    {
+      "path": "out\\wt-job-memory\\renderer\\replay\\shader_package.h",
+      "bytes": 20931,
+      "sha256": "05b5aa4cc021db9d55d13b2220df50fb930b00880c8f95259a370d0d3589eedf"
+    },
+    {
+      "path": "out\\wt-job-memory\\renderer\\replay\\shader_probe.h",
+      "bytes": 5931,
+      "sha256": "4774872d4ba143ac67bcb37f4c94a275cd69f324d2953c3f85c6ae9afad8a9e0"
+    },
+    {
+      "path": "out\\wt-job-memory\\renderer\\replay\\shader_request.h",
+      "bytes": 5655,
+      "sha256": "8cfe30155fca857671903258c078bed9ba7e3644d04de1da6540b1adf53a4ba9"
+    },
+    {
+      "path": "out\\wt-job-memory\\runtime\\switch\\Makefile.runtime-lift",
+      "bytes": 17345,
+      "sha256": "794dcc1d1db9fb45ae18ea47da135f26fab1fe152d1513995e3223becfaead11"
+    },
+    {
+      "path": "out\\wt-job-memory\\runtime\\switch\\source\\lift_diag.h",
+      "bytes": 4242,
+      "sha256": "cee04763319520a4eeebaba57c0f2e152565ad1691933970dcf297d66dbfa382"
+    },
+    {
+      "path": "out\\wt-job-memory\\runtime\\switch\\source\\lift_nro_io.c",
+      "bytes": 45395,
+      "sha256": "eadbdc3d2e63a5f05e9163e4cbc1979f0629e2f5023d3cf14ad52cb9f60e0e0f"
+    },
+    {
+      "path": "out\\wt-job-memory\\runtime\\switch\\test\\produce_shader_package.cpp",
+      "bytes": 3912,
+      "sha256": "9fcdb1678b2287dfc17f7bb323f14bbb731624318d921fedc836a10923f0562a"
+    },
+    {
+      "path": "out\\wt-job-memory\\runtime\\switch\\test\\test_movie_fallback.c",
+      "bytes": 5035,
+      "sha256": "33ff6746aa283bb81915f280dc7bf79751ebccdcc3cc31ba058e70c9ebf92aac"
+    },
+    {
+      "path": "out\\wt-job-memory\\runtime\\switch\\test\\test_shader_exact.cpp",
+      "bytes": 7371,
+      "sha256": "4ff29b9561b9b72d18e962bc5aad8d104c9dff59a27c0348d34c65f1ad29c038"
+    },
+    {
+      "path": "out\\wt-job-memory\\runtime\\switch\\test\\test_shader_package_contract.cpp",
+      "bytes": 9016,
+      "sha256": "df714d14de02322d6292f35c5764bef8b64d11c1849ab7c0e84e1e1a39e6cf53"
+    },
+    {
+      "path": "out\\wt-job-memory\\runtime\\switch\\test\\test_shader_package_paths.cpp",
+      "bytes": 3569,
+      "sha256": "fe1b8b5c80ba27e0684a69491a957b48c6b52a68ea23a4e02eb5f2ff6e005709"
+    },
+    {
+      "path": "out\\wt-job-memory\\runtime\\switch\\test\\test_shader_request_capture.cpp",
+      "bytes": 7502,
+      "sha256": "a61609fc179317b8eaa5647dcd3d840dc55aef4d0f076972e865872163611088"
+    },
+    {
+      "path": "out\\wt-job-memory\\scripts\\check_shader_contracts_pc.py",
+      "bytes": 3306,
+      "sha256": "c793a1d387d7a9ce0162470ebd6df639a0a9d066a87b30fd5bac456cd79b3c5e"
+    },
+    {
+      "path": "out\\wt-job-memory\\scripts\\check_shader_request_hosrun.sh",
+      "bytes": 3077,
+      "sha256": "82472e74d7779b02cfa1c2597b9dd49141fe9cf70e758ed3fec90ea9c45e3b43"
+    },
+    {
+      "path": "out\\wt-job-memory\\scripts\\check_shader_runtime_objects.sh",
+      "bytes": 482,
+      "sha256": "4f38d7ed9f106f5a35a3b6b3c2c09b7acff5e577edf14e1465bf4672545996ca"
+    },
+    {
+      "path": "out\\wt-job-memory\\scripts\\test_shader_package_paths_hosrun.sh",
+      "bytes": 1712,
+      "sha256": "87edd08052f14a98d539885f5538c8e0de9b3a40585eac1e81df47d09817e231"
+    },
+    {
+      "path": "out\\wt-job-memory\\scripts\\test_shader_request_faults.py",
+      "bytes": 3646,
+      "sha256": "4b17d66500ce4e566277cccea9647784dde8d1ee262bb97db7ae0558f2dbdc17"
+    },
+    {
+      "path": "out\\wt-job-memory\\third_party\\shadps4_shader\\include\\gcn_recompiler.h",
+      "bytes": 59348,
+      "sha256": "acea4fa0e933d1c7d7ed8b4f516e1bdb3f9ec94524fa3c033c8424c29464197e"
+    },
+    {
+      "path": "out\\wt-job-memory\\third_party\\shadps4_shader\\src\\api\\gcn_recompiler.cpp",
+      "bytes": 72536,
+      "sha256": "67a0a56b7f5b00f39a90906956b80de90cf2d8c3ba4639acb70b40a125953db6"
+    },
+    {
+      "path": "out\\wt-job-memory\\third_party\\shadps4_shader\\src\\api\\gcn_shader_cache.cpp",
+      "bytes": 19104,
+      "sha256": "a11d2696ee30cebb6b1286aacfb395a1135f8a18036f1438c869d6b58dcfa3e1"
+    },
+    {
+      "path": "out\\wt-job-memory\\third_party\\shadps4_shader\\src\\shader_recompiler\\specialization.h",
+      "bytes": 11844,
+      "sha256": "612f67e24dd3ab8182e0b75c409d73fa048bc963e8c3cda27e7716ca372e9eb5"
+    }
+  ],
+  "mode_policy_controls": 9
+}

@@ -22,3 +22,7 @@ jobs ni una cadencia sostenida del juego. Pipelines y compatibilidad estan acred
 solo dentro de su alcance. El paquete contiene GCN ccd60656 en otra direccion/runtime;
 no contiene 7b499611. Las claves de misses truncadas no reconstruyen la especializacion.
 No atribuir codigo ausente, variante incompatible y fallo de contrato a una misma causa.
+
+Avance posterior a la prioridad CPU: seleccion exacta y solicitudes ME1REQ03 en
+`docs/shader-contract-review-20261122.md`. Controles locales PC/AArch64 ejecutados;
+0498 y la validacion de 995 siguen abiertos. No es un cierre de P1/P2/P3 ni M1.

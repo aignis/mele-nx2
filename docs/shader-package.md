@@ -125,3 +125,23 @@ bash scripts/test_shader_package_paths_hosrun.sh /path/to/native.me1spk /path/to
 Esta prueba acredita arranque del NRO de prueba y carga del paquete bajo hosrun;
 no acredita arranque del juego, graficos ni persistencia SD/Vulkan en consola.
 Los controles estaticos y hashes del candidato se registran en `docs/f22-release-manifest.json`.
+
+## Desarrollo f5, aun sin candidato de consola
+
+Las rutas de F22 anteriores describen el NRO archivado ce384342 y permanecen
+intactas en FTP. El runtime en desarrollo usa modo normal por defecto y consulta
+`sdmc:/me1/shader-mode.txt` (`normal` o `strict`), o ME1_SHADER_MODE en el banco PC.
+Los dos marcadores historicos no activan strict en esta implementacion nueva.
+El paquete sigue en `sdmc:/me1/shaders.me1spk`; un contrato invalido permite respaldo
+en normal y se rechaza en strict. El banco de rutas se ha alineado con esta politica.
+
+La seleccion exige bitset/especializacion exactos y las referencias funcionales
+siguen comprobadas. El contrato f5 obliga a regenerar los paquetes. Los primeros
+misses normales conservan evidencia acotada en RAM y se exportan al cierre como
+`sdmc:/me1/shader-miss-<tick_ns>-<motivo>.me1req` (ME1REQ03), consumible por el
+productor de la misma ABI/contrato. Los archivos parciales se rechazan.
+
+Comandos, limites, pruebas PC/AArch64 y las dependencias abiertas del corpus en
+[shader-contract-review-20261122.md](shader-contract-review-20261122.md). No se
+acredita cobertura de 995 ni correccion visual por estos bancos. Revision del
+Investigador, contraste de 0498 y prueba grafica de consola pendientes.
