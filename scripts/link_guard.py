@@ -3,6 +3,7 @@
 import argparse, hashlib, json, re, subprocess, sys, shutil, struct, shlex
 from pathlib import Path
 import link_verify as verify
+import cpu_abi
 
 def sha(b): return hashlib.sha256(b).hexdigest()
 def read_ar(path):
@@ -85,12 +86,23 @@ def enforce_policy(actual,policy):
     used_change.add(k)
   if set(allow_new)!=used_new or set(allow_change)!=used_change:raise ValueError('unused exceptions in '+field)
 
+def enforce_cpu_abi(actual,policy):
+ runtime=[v['path'] for k,v in actual['files'].items() if re.fullmatch(r'(bare_)?guest_context(_asm)?\.o',Path(k).name)]
+ active=policy.get('cpu_abi')
+ if not active:
+  active=any(cpu_abi.tags(p) for p in runtime)
+ if not active:return {}
+ if policy.get('cpu_abi') not in (None,cpu_abi.ABI_ID.decode()):raise ValueError('unknown requested CPU ABI')
+ if not runtime:raise ValueError('missing CPU ABI runtime objects')
+ paths=[actual['files'][p]['path'] for p in actual['rsp']]+runtime
+ return cpu_abi.require(paths)
+
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--plan-map',required=True,type=Path);ap.add_argument('--map',required=True,type=Path);ap.add_argument('--rsp',required=True,type=Path);ap.add_argument('--policy',required=True,type=Path);ap.add_argument('--manifest',required=True,type=Path);ap.add_argument('--elf',required=True,type=Path);ap.add_argument('command',nargs=argparse.REMAINDER);a=ap.parse_args();cmd=a.command[1:] if a.command[:1]==['--'] else a.command
  if not cmd:raise ValueError('missing linker command')
  if a.plan_map.resolve()==a.map.resolve():raise ValueError('plan map must be separate from generated map')
  if a.manifest.exists():raise ValueError('manifest already exists; choose a new output')
- wd=Path.cwd(); policy_id=verify.identity(a.policy);plan_id=verify.identity(a.plan_map);rsp_id=verify.identity(a.rsp);policy=json.loads(a.policy.read_text());before=snapshot(a.plan_map,a.rsp,wd);enforce_policy(before,policy)
+ wd=Path.cwd(); policy_id=verify.identity(a.policy);plan_id=verify.identity(a.plan_map);rsp_id=verify.identity(a.rsp);policy=json.loads(a.policy.read_text());before=snapshot(a.plan_map,a.rsp,wd);enforce_policy(before,policy);cpu_abi_before=enforce_cpu_abi(before,policy)
  executable=shutil.which(cmd[0]);
  if not executable:raise ValueError('linker executable not found')
  linker=verify.identity(Path(executable))
@@ -98,17 +110,18 @@ def main():
  if backend.name.endswith(('-g++','-gcc')):
   backend=Path(subprocess.check_output([executable,'-print-prog-name=ld'],text=True).strip())
  backend_id=verify.identity(backend)
- tool_paths=[Path(__file__),Path(verify.__file__),Path(verify.check_nro.__file__),Path(verify.patch_replay_libgcc.__file__),Path(__file__).with_name("postlink.py")]
+ tool_paths=[Path(__file__),Path(verify.__file__),Path(verify.check_nro.__file__),Path(verify.patch_replay_libgcc.__file__),Path(__file__).with_name("postlink.py"),Path(cpu_abi.__file__)]
  tools={str(p.resolve()):verify.identity(p) for p in tool_paths}
  p=subprocess.run(cmd); 
  if p.returncode:raise ValueError('link command failed: '+str(p.returncode))
- after=snapshot(a.map,a.rsp,wd);enforce_policy(after,policy)
+ after=snapshot(a.map,a.rsp,wd);enforce_policy(after,policy);cpu_abi_after=enforce_cpu_abi(after,policy)
+ if cpu_abi_before!=cpu_abi_after:raise ValueError("CPU ABI inputs changed")
  if backend_id!=verify.identity(backend):raise ValueError('linker backend changed during link')
  if any(v!=verify.identity(Path(k)) for k,v in tools.items()):raise ValueError('verification tool changed during link')
  if before!=after:raise ValueError('link inputs or LOAD order changed between pre/post snapshots')
  if linker!=verify.identity(Path(executable)):raise ValueError('linker changed during link')
  if policy_id!=verify.identity(a.policy) or plan_id!=verify.identity(a.plan_map) or rsp_id!=verify.identity(a.rsp):raise ValueError('policy, plan or rsp changed during link')
- data={'kind':'link-guard-v2','status':'PASS','scope':'hashes immediately before and after link; transient replacement restored during link remains possible','cwd':str(wd),'command':cmd,'linker':linker,'backend_linker':backend_id,'tools':tools,'elf':verify.identity(a.elf),'policy':policy_id,'plan_map':plan_id,'result_map':verify.identity(a.map),'rsp':rsp_id,'before':before,'after':after};a.manifest.parent.mkdir(parents=True,exist_ok=True);a.manifest.write_text(json.dumps(data,indent=2)+'\n');print('LINK_GUARD_PASS files=%d archive_members=%d' %(len(after['files']),len(after['members'])))
+ data={'cpu_abi':cpu_abi_after,'kind':'link-guard-v2','status':'PASS','scope':'hashes immediately before and after link; transient replacement restored during link remains possible','cwd':str(wd),'command':cmd,'linker':linker,'backend_linker':backend_id,'tools':tools,'elf':verify.identity(a.elf),'policy':policy_id,'plan_map':plan_id,'result_map':verify.identity(a.map),'rsp':rsp_id,'before':before,'after':after};a.manifest.parent.mkdir(parents=True,exist_ok=True);a.manifest.write_text(json.dumps(data,indent=2)+'\n');print('LINK_GUARD_PASS files=%d archive_members=%d' %(len(after['files']),len(after['members'])))
 if __name__=='__main__':
  try:main()
  except (ValueError,OSError,KeyError,subprocess.SubprocessError) as e:print('LINK_GUARD_FAIL:',e,file=sys.stderr);sys.exit(1)

@@ -2,6 +2,7 @@
 // Prefix reused from PS4Recomp 90b3df8 pkg/runtime/core/recomp_context.h.
 // OS memory/threading members are excluded; this prefix is host-owned, never FS data.
 #pragma once
+#include "guest_context_abi.h"
 #include <stdint.h>
 #include <stddef.h>
 // 128-bit vector union for XMM registers
@@ -77,3 +78,9 @@ _Static_assert(sizeof(LiftGuestContext)==0x340, "host context ABI");
 LiftGuestContext *lift_guest_context_current(void);
 void lift_guest_context_activate(LiftGuestContext *context);
 void lift_guest_context_reset(LiftGuestContext *context);
+
+_Static_assert(offsetof(LiftGuestContext, fpu_stack)==0x2a0, "x87 stack ABI");
+_Static_assert(offsetof(LiftGuestContext, fpu_top)==0x2e0, "x87 top ABI");
+_Static_assert(offsetof(LiftGuestContext, fpu_cw)==0x2e4, "x87 control ABI");
+_Static_assert(offsetof(LiftGuestContext, fpu_sw)==0x2e6, "x87 status ABI");
+_Static_assert(offsetof(LiftGuestContext, mxcsr)==0x2e8, "MXCSR ABI");

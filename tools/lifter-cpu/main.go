@@ -97,7 +97,8 @@ func reemit(image []byte,source,out string,recordUnsupported bool) {
 	}
 	must(scanner.Err())
 	// Successor boundaries and instructions originate in the existing emitted CFG.
-	// Dead flag elision is disabled here: all flags are conservatively live.
+	// Reuse conservative per-block liveness; block ends and host calls retain flags.
+ for _,fn:=range functions {analyzeHostFlags(fn)}
 	l := lifter.NewArm64Lifter(known)
 	d := &disasm.Disassembler{Functions: functions}
 	e := emitter.NewAsmEmitter(&elfloader.LoadedELF{}, d, l)
@@ -122,12 +123,13 @@ func reemit(image []byte,source,out string,recordUnsupported bool) {
   label:=fmt.Sprintf("_fn_0x%x:",f.Addr);text:=string(b);start:=strings.Index(text,label);if start<0 {panic("lost function")};end:=strings.Index(text[start:],"\n.globl ");if end<0 {end=len(text)} else {end+=start}
   text=text[:start]+label+"\n"+strings.Join(lines,"\n")+"\n"+text[end:];b=[]byte(text);stubCount++
  }
+ if reliftCPUABI!="" {b=append(b, []byte("\n.pushsection .me1.cpuabi,\"\",%progbits\n.asciz \""+reliftCPUABI+"\"\n.popsection\n")...)}
  must(os.WriteFile(p,b,0644))
  unsupported:=strings.Count(string(b),"_recomp_unsupported_instruction")
 
  if unsupported>0 && !recordUnsupported {panic("unsupported helper remains in re-lifted chunk")}
  target:=filepath.Join(out,filepath.Base(source));if p!=target {must(os.Rename(p,target))}
- report:=map[string]interface{}{"source":source,"functions":len(funcs),"flag_neutral_saved_shims":stubCount,"instructions":count,"unsupported_references":unsupported,"output":target,"all_flags_live":true,"CFG":"saved instruction/block boundaries; not rediscovered"}
+ report:=map[string]interface{}{"source":source,"functions":len(funcs),"flag_neutral_saved_shims":stubCount,"instructions":count,"unsupported_references":unsupported,"output":target,"liveness":"existing conservative block pass with host CALL barrier","CFG":"saved instruction/block boundaries; not rediscovered"}
  encoded,err:=json.MarshalIndent(report,"","  ");must(err);must(os.WriteFile(filepath.Join(out,"relift.json"),encoded,0644))
  status:="RELIFT_PASS";if unsupported>0 {status="RELIFT_WITH_UNSUPPORTED"}
  fmt.Printf("%s functions=%d instructions=%d unsupported_references=%d output=%s\n",status,len(funcs),count,unsupported,target)

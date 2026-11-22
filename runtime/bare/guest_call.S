@@ -32,7 +32,7 @@ call_guest_cb:
     sub  x26, x26, #8             // guest CALL: push a return address
     str  xzr, [x28, x26]
     stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v1
+    bl _recomp_guest_context_v2
     mov x4, x16
     ldp x16, x30, [sp], #16
     ldr x17, [x4, #0x330]
@@ -40,7 +40,7 @@ call_guest_cb:
     blr  x16
     mrs x17, nzcv
     stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v1
+    bl _recomp_guest_context_v2
     mov x4, x16
     ldp x16, x30, [sp], #16
     str x17, [x4, #0x330]

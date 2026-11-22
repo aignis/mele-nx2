@@ -15,6 +15,7 @@ def apply(stage, originals):
         part=before[start:end];changed=transform(part)
         if changed==part:raise RuntimeError('unchanged '+fname)
         p.write_bytes((before[:start]+changed+before[end:]).encode())
+    (stage/'pkg/lifter/host_context_v2_test.go').write_bytes((root/'tools/lifter-cpu/host_context_v2_test.go.txt').read_bytes().removeprefix(bytes.fromhex('efbbbf')))
     (stage/'pkg/lifter/arm64_flags_host.go').write_bytes((root/'tools/lifter-cpu/arm64_flags_host.go.txt').read_bytes())
     function('arm64_lifter_mmx.go','(l *Arm64Lifter) emitLoadCtxPtr',lambda s:s[:s.index('{')+1]+'\n\treturn l.hostContext(reg)\n}\n')
     edit('arm64_lifter_fpu.go','''loadCtxPtr := func(reg string) []string {
@@ -59,6 +60,19 @@ def apply(stage, originals):
         if cond=="pf" {cond="ne"} else {cond="eq"}
         lines=append(lines,fmt.Sprintf("    fcsel d28, d29, d28, %s",cond),"    msr nzcv, x5")
     } else {lines = append(lines, fmt.Sprintf("    fcsel d28, d29, d28, %s", cond))}''')
+    # The rounding helper is also a context consumer; FS70 remains numeric guest TLS.
+    rel='pkg/lifter/arm64_lifter_fpu.go';p=stage/rel;before=p.read_text();originals.setdefault(rel,before)
+    before=before.replace('x87RoundBegin()', 'l.x87RoundBegin()').replace('func l.x87RoundBegin()', 'func (l *Arm64Lifter) x87RoundBegin()')
+    before=before.replace('return []string{\n\t\t"    add  x5, x27, #0x70",\n\t\t"    ldr  x5, [x28, x5]",', 'code:=l.hostContext("x5")\n    return append(code,')
+    at=before.index('func (l *Arm64Lifter) x87RoundBegin()');end=before.index('\nfunc ',at+5)
+    part=before[at:end];part=part.replace('\n\t}\n}', '\n    )\n}')
+    before=before[:at]+part+before[end:];p.write_bytes(before.encode())
+    # Reuse the existing conservative per-block pass, retaining C-visible flags at CALL.
+    rel='pkg/disasm/carry_liveness.go';p=stage/rel;before=p.read_text();originals.setdefault(rel,before)
+    before=before.replace('case x86asm.ADC, x86asm.SBB, x86asm.RCL, x86asm.RCR, x86asm.CMC, x86asm.LAHF,', 'case x86asm.CALL, x86asm.ADC, x86asm.SBB, x86asm.RCL, x86asm.RCR, x86asm.CMC, x86asm.LAHF,')
+    p.write_bytes(before.encode())
+    (stage/'pkg/disasm/me1_host_liveness.go').write_text('package disasm\nfunc AnalyzeHostFlagLiveness(fn *Function) { d:=&Disassembler{}; d.analyzeBlockFlagLiveness(fn) }\n')
+    (stage/'cmd/me1-cpu-check/abi.go').write_text('package main\nimport "ps4-recomp/pkg/disasm"\nconst reliftCPUABI = "ME1CPU2:NZCV_OF:PF_AF_DF_HOST:X87_F64:MMX_SEPARATE:MXCSR_RC_FTZ:CTX832"\nfunc analyzeHostFlags(fn *disasm.Function) {disasm.AnalyzeHostFlagLiveness(fn)}\n')
     # Compute arithmetic PF/AF at the original producer; no duplicate guest reads.
     def arith(s):
         s=s.replace('// res: where the result is computed', '''if flags && isAddSub {
@@ -147,9 +161,9 @@ def apply(stage, originals):
     function('arm64_lifter_simd.go','(l *Arm64Lifter) liftPtest',lambda s:s.replace('\tl.cpol = carrySub','    lines=append(lines,l.clearParityAux()...)\n\tl.cpol = carrySub'))
     # Structural expectations updated for the reviewed ABI/representation, not the comparators.
     rel='pkg/lifter/arm64_lifter_test.go';p=stage/rel;before=p.read_text();originals.setdefault(rel,before)
-    p.write_bytes(before.replace('"cmp x19, x20"','"subs x3, x19, x20"').replace('"add  x16, x27, #0x70", "ldr  x16, [x28, x16]"','"bl _recomp_guest_context_v1"').encode())
+    p.write_bytes(before.replace('"cmp x19, x20"','"subs x3, x19, x20"').replace('"add  x16, x27, #0x70", "ldr  x16, [x28, x16]"','"bl _recomp_guest_context_v2"').encode())
     rel='pkg/lifter/arm64_regress_test.go';p=stage/rel;before=p.read_text();originals.setdefault(rel,before)
     p.write_bytes(before.replace('"axflag", "rmif x2, #0, #1"','"axflag", "strb w2, [x6, #0x9c]"').encode())
 
-    rel='pkg/lifter/arm64_lifter_test.go';p=stage/rel;s=p.read_text().replace('"add  x16, x27, #0x70"','"bl _recomp_guest_context_v1"').replace('"ldr  x16, [x28, x16]",','').replace('"cmp w16, w17"','"subs w3, w16, w17"');p.write_bytes(s.encode())
+    rel='pkg/lifter/arm64_lifter_test.go';p=stage/rel;s=p.read_text().replace('"add  x16, x27, #0x70"','"bl _recomp_guest_context_v2"').replace('"ldr  x16, [x28, x16]",','').replace('"cmp w16, w17"','"subs w3, w16, w17"');p.write_bytes(s.encode())
     rel='pkg/lifter/arm64_regress_test.go';p=stage/rel;s=p.read_text().replace('"cmn w3, w2, lsl #24"','"adds w3, w3, w2, lsl #24"');p.write_bytes(s.encode())

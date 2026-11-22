@@ -48,7 +48,7 @@
     stp  q26, q27, [sp, #512]
     stp  q28, q29, [sp, #544]
     stp  q30, q31, [sp, #576]
-    bl _recomp_guest_context_v1
+    bl _recomp_guest_context_v2
     mov x4, x16
     ldr x3, [sp, #24]
     LIFT_MATERIALIZE_GUEST_FLAGS x4, x3

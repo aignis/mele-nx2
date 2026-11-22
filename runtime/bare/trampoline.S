@@ -26,7 +26,7 @@ _recomp_call_shim:
     stp  x29, x30, [sp, #80]
     mov  x29, sp
     stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v1
+    bl _recomp_guest_context_v2
     mov x4, x16
     ldp x16, x30, [sp], #16
     mrs x3, nzcv
@@ -62,7 +62,7 @@ _recomp_call_shim:
     ldr  d0, [x2, #8]              // shim_fret_bits follows shim_fret_set
 1:
     stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v1
+    bl _recomp_guest_context_v2
     mov x4, x16
     ldp x16, x30, [sp], #16
     ldr x3, [sp, #104]
@@ -95,7 +95,7 @@ _recomp_dispatch_external:
     stp  x29, x30, [sp, #192]
     mov  x29, sp
     stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v1
+    bl _recomp_guest_context_v2
     mov x4, x16
     ldp x16, x30, [sp], #16
     mrs x3, nzcv
@@ -109,7 +109,7 @@ _recomp_dispatch_external:
     add  x2, x2, :lo12:shim_ret
     ldr  x19, [x2]
     stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v1
+    bl _recomp_guest_context_v2
     mov x4, x16
     ldp x16, x30, [sp], #16
     ldr x3, [sp, #216]
@@ -154,7 +154,7 @@ call_guest_prologue:
     mov  x22, xzr
     mov  x25, xzr
     stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v1
+    bl _recomp_guest_context_v2
     mov x4, x16
     ldp x16, x30, [sp], #16
     ldr x17, [x4, #0x330]
@@ -162,7 +162,7 @@ call_guest_prologue:
     blr  x9
     mrs x17, nzcv
     stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v1
+    bl _recomp_guest_context_v2
     mov x4, x16
     ldp x16, x30, [sp], #16
     str x17, [x4, #0x330]

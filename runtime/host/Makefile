@@ -85,9 +85,9 @@ $(BUILD)/lift_%.o: $(SRC)/lift_%.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/lift_dispatch_support.o: $(SRC)/lift_dispatch_support.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
-$(BUILD)/guest_context.o: $(BARE)/guest_context.c $(BARE)/guest_context.h | $(BUILD)
+$(BUILD)/guest_context.o: $(BARE)/guest_context.c $(BARE)/guest_context.h $(BARE)/guest_context_abi.h | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
-$(BUILD)/guest_context_asm.o: $(BARE)/guest_context.S | $(BUILD)
+$(BUILD)/guest_context_asm.o: $(BARE)/guest_context.S $(BARE)/guest_context_abi.h | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/guest_call.o: $(BARE)/guest_call.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -151,7 +151,11 @@ $(BUILD)/%.o: $(PD3)/%.c | $(BUILD)
 $(BUILD)/import_map.o: $(IMP)/import_map.c | $(BUILD)
 	$(CC) $(GENCFLAGS) -c $< -o $@
 
-$(TARGET): $(OFILES) $(CORPUS)
+.PHONY: cpu-abi-check
+cpu-abi-check: $(CORPUS) $(BUILD)/guest_context.o
+	@python3 $(ROOT)/scripts/cpu_abi.py --runtime $(BUILD)/guest_context.o --objects $(CORPUS)
+
+$(TARGET): $(OFILES) $(CORPUS) | cpu-abi-check
 	@echo LINK $@
 	@$(CC) $(LDFLAGS) -o $@ $^
 

@@ -105,7 +105,7 @@ call_guest_thread:
     mov  x25, xzr
     mov  x29, xzr
     stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v1
+    bl _recomp_guest_context_v2
     mov x4, x16
     ldp x16, x30, [sp], #16
     ldr x17, [x4, #0x330]
@@ -113,7 +113,7 @@ call_guest_thread:
     blr  x9
     mrs x17, nzcv
     stp x16, x30, [sp, #-16]!
-    bl _recomp_guest_context_v1
+    bl _recomp_guest_context_v2
     mov x4, x16
     ldp x16, x30, [sp], #16
     str x17, [x4, #0x330]

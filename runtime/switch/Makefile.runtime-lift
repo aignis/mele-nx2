@@ -242,7 +242,11 @@ me1_replay.o: me1_replay.cpp me1_rt_chain.inc work_profile.h shader_package.h sh
 	@echo me1_replay.cpp
 	@$(CXX) -std=gnu++23 -O2 -g -w -ffunction-sections $(ARCH) -I$(PORTLIBS_SWITCH2)/include $(INCLUDE) $(MEMTRACE_FLAGS) -D__SWITCH__ -DLIFT_GFX=1 -c $< -o $@
 endif
-$(OUTPUT).elf: $(OFILES)
+.PHONY: cpu-abi-check
+cpu-abi-check: bare_guest_context.o $(CORPUS_RSP)
+	@python3 $(ROOT)/scripts/cpu_abi.py --rsp $(CORPUS_RSP) --runtime bare_guest_context.o
+
+$(OUTPUT).elf: $(OFILES) | cpu-abi-check
 shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c
 dispatch_gen.o: $(ROOT)/out/lift-gen/dispatch_gen.c
 
@@ -284,9 +288,9 @@ sw_trampoline.o: sw_trampoline.S
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< | awk '{ if ($$0 == "    bl   me1_diag_block") { print "    bl   lift_diag_block"; print "    ldr  x0, [sp, #16]" } else print }' > $@
 bare_dispatch_guest.o: bare_dispatch_guest.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
-bare_guest_context.o: $(ROOT)/runtime/bare/guest_context.c $(ROOT)/runtime/bare/guest_context.h
+bare_guest_context.o: $(ROOT)/runtime/bare/guest_context.c $(ROOT)/runtime/bare/guest_context.h $(ROOT)/runtime/bare/guest_context_abi.h
 	$(CC) $(CFLAGS) -c $< -o $@
-bare_guest_context_asm.o: $(ROOT)/runtime/bare/guest_context.S
+bare_guest_context_asm.o: $(ROOT)/runtime/bare/guest_context.S $(ROOT)/runtime/bare/guest_context_abi.h
 	$(CC) $(CFLAGS) -c $< -o $@
 bare_guest_call.o: $(ROOT)/runtime/bare/guest_call.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@

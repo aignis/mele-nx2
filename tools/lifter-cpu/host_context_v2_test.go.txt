@@ -1,0 +1,14 @@
+﻿package lifter
+import("testing";"ps4-recomp/pkg/disasm";"golang.org/x/arch/x86/x86asm";"strings")
+func TestHostFlagLivenessPreservesCallsAndBoundaries(t *testing.T) {
+ for _,middle:=range []x86asm.Op{x86asm.NOP,x86asm.CALL} {
+  b:=&disasm.BasicBlock{StartAddr:0x1000,Insts:[]disasm.Instruction{{Address:0x1000,Inst:x86asm.Inst{Op:x86asm.ADD}},{Address:0x1003,Inst:x86asm.Inst{Op:middle}},{Address:0x1008,Inst:x86asm.Inst{Op:x86asm.ADD}}}}
+  f:=&disasm.Function{EntryAddr:0x1000,Blocks:map[uint64]*disasm.BasicBlock{0x1000:b},BlockOrder:[]uint64{0x1000}}
+  disasm.AnalyzeHostFlagLiveness(f)
+  if b.Insts[0].SkipFlags!=(middle==x86asm.NOP) || b.Insts[2].SkipFlags {t.Fatalf("lost boundary/call flags or failed dead-flag elision: %v",middle)}
+ }
+}
+func TestHostAccessorSequenceHasOnlyV2Call(t *testing.T) {
+ l:=NewArm64Lifter(nil);code:=strings.Join(l.hostContext("x6"),"\n")
+ if !strings.Contains(code,"bl _recomp_guest_context_v2") || strings.Contains(code,"x27") {t.Fatal(code)}
+}

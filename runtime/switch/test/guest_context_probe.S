@@ -109,7 +109,7 @@ probe_accessor:
     mov x16,#1
     msr fpsr,x16
     str x30,[sp,#-16]!
-    bl _recomp_guest_context_v1
+    bl _recomp_guest_context_v2
     ldr x30,[sp],#16
     sub sp,sp,#832
     stp x0,x1,[sp,#0]
@@ -290,7 +290,7 @@ probe_callback:
     adrp x0,probe_nested_nv
     str x3,[x0,:lo12:probe_nested_nv]
     stp x16,x30,[sp,#-16]!
-    bl _recomp_guest_context_v1
+    bl _recomp_guest_context_v2
     mov x4,x16
     ldp x16,x30,[sp],#16
     ldrb w0,[x4,#0x9c]

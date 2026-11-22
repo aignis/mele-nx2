@@ -98,11 +98,11 @@ for rel, before in originals.items():
                                       fromfile='a/'+rel, tofile='b/'+rel))
 (stage.parent / 'pmulhuw.patch').write_bytes(''.join(patch).encode())
 (stage.parent / 'lifter-source-manifest.json').write_text(json.dumps({
-    'pfof_host_context_v1':pfof, 'source': str(source), 'commit': subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip(),
+    'pfof_host_context_v2':pfof, 'source': str(source), 'commit': subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip(),
     'files_before': manifest,
     'files_after': {rel: hashlib.sha256((stage / rel).read_bytes()).hexdigest()
                     for rel in manifest if rel.startswith(('pkg/lifter/', 'cmd/'))},
     'added_files': {p.relative_to(stage).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                    for p in [*(stage/'cmd/me1-cpu-check').glob('*.go'),stage/'pkg/lifter/probe_mmx_test.go',*([stage/'pkg/lifter/arm64_flags_host.go'] if pfof else [])]},
+                    for p in [*(stage/'cmd/me1-cpu-check').glob('*.go'),stage/'pkg/lifter/probe_mmx_test.go',*([stage/'pkg/lifter/arm64_flags_host.go',stage/'pkg/lifter/host_context_v2_test.go',stage/'pkg/disasm/me1_host_liveness.go'] if pfof else [])]},
 }, indent=2))
 print(f'LIFTER_STAGE_READY {stage} files={len(manifest)}')

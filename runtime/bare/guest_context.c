@@ -8,15 +8,15 @@
 #endif
 /* The main context also covers guest entry before scheduler initialization.
  * Each OS thread owns its pointer; cooperative fibers own their context storage. */
-static CONTEXT_TLS LiftGuestContext main_context = {
+CONTEXT_TLS LiftGuestContext lift_host_main_context_v2 = {
     .fpu_cw=0x37f, .mxcsr=0x1f80, .arm_nzcv=0x20000000u
 };
-static CONTEXT_TLS LiftGuestContext *active_context;
+CONTEXT_TLS LiftGuestContext *lift_host_active_context_v2;
 LiftGuestContext *lift_guest_context_current(void) {
-    return active_context ? active_context : &main_context;
+    return lift_host_active_context_v2 ? lift_host_active_context_v2 : &lift_host_main_context_v2;
 }
 void lift_guest_context_activate(LiftGuestContext *context) {
-    active_context=context;
+    lift_host_active_context_v2=context;
 }
 void lift_guest_context_reset(LiftGuestContext *context) {
     for(size_t i=0;i<sizeof(*context);i++)((unsigned char*)context)[i]=0;
