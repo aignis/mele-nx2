@@ -1069,12 +1069,29 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     gp.pMultisampleState = &ms; gp.pDepthStencilState = &ds; gp.pColorBlendState = &cb;
                     gp.pDynamicState = &dsi; gp.layout = pl;
                     if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T2 ", stderr); std::fflush(stderr); }
-                    VkPipeline pipeline = VK_NULL_HANDLE;
+                    PipelineKey key;
+                    key.add(uint32_t(VK_SHADER_STAGE_ALL_GRAPHICS));key.words(vs_spv.data(),vs_spv.size());key.words(ps_spv.data(),ps_spv.size());key.bindings(dli,pli);
+                    key.add(gp.flags);key.add(gp.stageCount);key.add(vin.flags);key.add(uint64_t(vbind.size()));
+                    for(const auto& v:vbind){key.add(v.binding);key.add(v.stride);key.add(v.inputRate);}
+                    key.add(uint64_t(vattr.size()));for(const auto& v:vattr){key.add(v.location);key.add(v.binding);key.add(v.format);key.add(v.offset);}
+                    key.add(ia.flags);key.add(ia.topology);key.add(ia.primitiveRestartEnable);key.add(vp.viewportCount);key.add(vp.scissorCount);
+                    key.add(rs.flags);key.add(rs.depthClampEnable);key.add(rs.rasterizerDiscardEnable);key.add(rs.polygonMode);key.add(rs.cullMode);key.add(rs.frontFace);key.add(rs.depthBiasEnable);key.add(rs.depthBiasConstantFactor);key.add(rs.depthBiasClamp);key.add(rs.depthBiasSlopeFactor);key.add(rs.lineWidth);
+                    key.add(ms.flags);key.add(ms.rasterizationSamples);key.add(ms.sampleShadingEnable);key.add(ms.minSampleShading);key.add(ms.alphaToCoverageEnable);key.add(ms.alphaToOneEnable);
+                    key.add(ds.flags);key.add(ds.depthTestEnable);key.add(ds.depthWriteEnable);key.add(ds.depthCompareOp);key.add(ds.depthBoundsTestEnable);key.add(ds.stencilTestEnable);key.add(ds.minDepthBounds);key.add(ds.maxDepthBounds);
+                    for(const auto& st:{ds.front,ds.back}){key.add(st.failOp);key.add(st.passOp);key.add(st.depthFailOp);key.add(st.compareOp);key.add(st.compareMask);key.add(st.writeMask);key.add(st.reference);}
+                    key.add(cb.flags);key.add(cb.logicOpEnable);key.add(cb.logicOp);key.add(uint64_t(cba.size()));
+                    for(const auto& blend:cba){key.add(blend.blendEnable);key.add(blend.srcColorBlendFactor);key.add(blend.dstColorBlendFactor);key.add(blend.colorBlendOp);key.add(blend.srcAlphaBlendFactor);key.add(blend.dstAlphaBlendFactor);key.add(blend.alphaBlendOp);key.add(blend.colorWriteMask);}
+                    for(float v:cb.blendConstants)key.add(v);
+                    key.add(rci.viewMask);key.add(uint64_t(cformats.size()));for(auto f:cformats)key.add(f);key.add(rci.depthAttachmentFormat);key.add(rci.stencilAttachmentFormat);
+                    key.add(dsi.flags);key.add(dsi.dynamicStateCount);for(uint32_t d=0;d<dsi.dynamicStateCount;++d)key.add(dsi.pDynamicStates[d]);
+                    VkPipeline pipeline = VK_NULL_HANDLE;bool retained=false;
                     {
                         WorkScope profile(WorkPhase::Pipeline);
-                        vk_check(vkCreateGraphicsPipelines(device, ctx.pipeline_cache, 1, &gp, nullptr, &pipeline), "vkCreateGraphicsPipelines(chain)");
+                        pipeline=ctx.pipeline_objects.get(device,key.finish(),dli,pli,[&](VkPipelineLayout saved,const VkAllocationCallbacks* allocator,VkPipeline* out){
+                            auto ci=gp;if(saved)ci.layout=saved;return vkCreateGraphicsPipelines(device,ctx.pipeline_cache,1,&ci,allocator,out);
+                        },retained);
                     }
-                    batch_cleanup.push_back([&, pipeline] { vkDestroyPipeline(device, pipeline, nullptr); });
+                    if(!retained)batch_cleanup.push_back([&, pipeline] { vkDestroyPipeline(device, pipeline, nullptr); });
 
                     if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T3 ", stderr); std::fflush(stderr); }
                     WorkScope command_profile(WorkPhase::Commands);

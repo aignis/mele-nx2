@@ -37,12 +37,12 @@ summary={'jobs':len(hashes(export)),'hashes':hashes(loaded),'package_sha256':has
 # Negative controls retain a correct outer digest when testing the inner contract/blob.
 b=package.read_bytes()
 def write(name,body):
- p=out/(name+'.me1spk');p.write_bytes(b'ME1SPK01'+hashlib.sha256(body).hexdigest().encode()+body);return p
+ p=out/(name+'.me1spk');p.write_bytes(b'ME1SPK02'+hashlib.sha256(body).hexdigest().encode()+body);return p
 p=out/'truncated.me1spk';p.write_bytes(b[:100]);run('reject-truncated',['--shader-package-verify',p],ok=False)
 p=out/'corrupt.me1spk';c=bytearray(b);c[-1]^=1;p.write_bytes(c);run('reject-integrity',['--shader-package-verify',p],ok=False)
-body=bytearray(b[72:]);body[4]^=1;p=write('foreign-contract',body);run('reject-contract',['--shader-package-verify',p],ok=False)
+body=bytearray(b[72:]);targetlen=struct.unpack_from('<I',body)[0];body[4+targetlen+4]^=1;p=write('foreign-contract',body);run('reject-contract',['--shader-package-verify',p],ok=False)
 body=bytearray(b[72:]);body[-1]^=1;p=write('corrupt-blob',body);run('reject-blob',['--shader-package-verify',p],ok=False)
-body=b[72:];idlen=struct.unpack_from('<I',body)[0];offset=4+idlen
+body=b[72:];targetlen=struct.unpack_from('<I',body)[0];idstart=4+targetlen;idlen=struct.unpack_from('<I',body,idstart)[0];offset=idstart+4+idlen
 # Empty but compatible package: integrity and contract valid, requested variants absent.
 p=write('missing-variants',body[:offset]+struct.pack('<I',0))
 t=run('reject-missing',['--shader-package',p,'--shader-no-compile','--job-seq',menus[0]],ok=False)
@@ -63,3 +63,8 @@ p=write('missing-specialization',body[:offset]+struct.pack('<I',count-1)+b''.joi
 t=run('reject-specialization',['--shader-package',p,'--shader-no-compile','--job-seq',menus[0]],ok=False)
 assert 'missing compatible variant' in t and 'SHADER_PACKAGE compiles=0 ' in t
 print('PASS same GCN/stage/runtime key, incompatible specialization rejected',flush=True)
+
+body=bytearray(b[72:]);body[4]^=1;p=write('foreign-abi',body)
+t=run('reject-abi',['--shader-package-verify',p],ok=False)
+assert 'destination ABI mismatch' in t
+print('PASS foreign destination ABI rejected before shader loading',flush=True)

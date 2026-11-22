@@ -4,7 +4,9 @@ import argparse,hashlib,struct,subprocess
 p=argparse.ArgumentParser();p.add_argument('--package',type=Path,required=True);p.add_argument('--replay',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 b=a.package.read_bytes();pos=72
 u=lambda data,off:struct.unpack_from('<I',data,off)[0]
+n=u(b,pos);pos+=4+n
 n=u(b,pos);identity=b[pos+4:pos+4+n];pos+=4+n
+metadata=b[72:pos]
 count=u(b,pos);pos+=4;n=u(b,pos);key=b[pos+4:pos+4+n];pos+=4+n;n=u(b,pos);blob=b[pos+4:pos+4+n]
 class Layout:
  def __init__(self,data):self.b=data;self.p=0;self.targets={}
@@ -43,8 +45,8 @@ for _ in range(3):l.pod()
 assert l.p==len(blob),(l.p,len(blob))
 for name,offset in l.targets.items():
  mutated=bytearray(blob);struct.pack_into('<I',mutated,offset,0xffffffff)
- body=struct.pack('<I',len(identity))+identity+struct.pack('<I',1)+struct.pack('<I',len(key))+key+struct.pack('<I',len(mutated))+mutated
- path=a.out/(name+'.me1spk');path.write_bytes(b'ME1SPK01'+hashlib.sha256(body).hexdigest().encode()+body)
+ body=metadata+struct.pack('<I',1)+struct.pack('<I',len(key))+key+struct.pack('<I',len(mutated))+mutated
+ path=a.out/(name+'.me1spk');path.write_bytes(b'ME1SPK02'+hashlib.sha256(body).hexdigest().encode()+body)
  result=subprocess.run([str(a.replay.resolve()),'--shader-package-verify',str(path.resolve())],capture_output=True,text=True)
  (a.out/(name+'.txt')).write_text(result.stdout+result.stderr)
  assert result.returncode!=0 and ('allocation/count limit' in result.stdout+result.stderr or name=='flatbuf_dwords' and 'excessive flattened user data' in result.stdout+result.stderr),name

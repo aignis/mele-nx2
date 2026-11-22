@@ -8,6 +8,7 @@
 #include <chrono>
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <bitset>
 #include <cmath>
 #include <cstdint>
@@ -36,6 +37,7 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#include <psapi.h>
 #endif
 
 #include "../../runtime/switch/source/lift_diag.h"
@@ -1205,7 +1207,10 @@ void vk_check(VkResult result, const char* operation) {
         throw std::runtime_error(std::string(operation) + " failed with VkResult=" +
                                  std::to_string(static_cast<int>(result)));
     }
+
 }
+
+#include "pipeline_cache.h"
 
 VkResult replay_queue_submit(VkQueue queue, uint32_t count, const VkSubmitInfo* submits, VkFence fence) {
     WorkScope profile(WorkPhase::Submit);
@@ -1912,6 +1917,7 @@ struct ComputePassResources {
     std::vector<VkDescriptorSetLayout> set_layouts;
     std::vector<VkPipelineLayout> pipeline_layouts;
     std::vector<VkPipeline> pipelines;
+    std::set<VkPipeline> borrowed_pipelines;
     VkDescriptorPool pool = VK_NULL_HANDLE;
     std::vector<VkBufferResource> buffers;
     std::vector<VkImageResource> images;
@@ -1926,7 +1932,7 @@ struct ComputePassResources {
 
     void destroy(VkDevice device) {
         if (pool) { vkDestroyDescriptorPool(device, pool, nullptr); pool = VK_NULL_HANDLE; }
-        for (VkPipeline p : pipelines) if (p) vkDestroyPipeline(device, p, nullptr);
+        for (VkPipeline p : pipelines) if (p && !borrowed_pipelines.count(p)) vkDestroyPipeline(device, p, nullptr);
         for (VkPipelineLayout l : pipeline_layouts) if (l) vkDestroyPipelineLayout(device, l, nullptr);
         for (VkDescriptorSetLayout l : set_layouts) if (l) vkDestroyDescriptorSetLayout(device, l, nullptr);
         for (VkShaderModule m : modules) if (m) vkDestroyShaderModule(device, m, nullptr);
@@ -1940,7 +1946,7 @@ struct ComputePassResources {
             if (buf.buffer) vkDestroyBuffer(device, buf.buffer, nullptr);
             if (buf.memory) replay_free_memory(device, buf.memory);
         }
-        modules.clear(); set_layouts.clear(); pipeline_layouts.clear(); pipelines.clear();
+        modules.clear(); set_layouts.clear(); pipeline_layouts.clear(); pipelines.clear(); borrowed_pipelines.clear();
         buffers.clear(); images.clear(); samplers.clear(); storage_outputs.clear();
         shared_buffers.clear(); shared_images.clear();
     }
@@ -2315,7 +2321,7 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                            const std::vector<ComputeShader>& compute,
                            const Pm4Snapshots<DispatchSnapshot>& dispatches,
                            const Capture& cap, ComputePassResources& res,
-                           ComputeImageCache* image_cache = nullptr) {
+                           ComputeImageCache* image_cache = nullptr, PipelineObjects* objects = nullptr, VkPipelineCache driver_cache = VK_NULL_HANDLE) {
     if (compute.empty() || dispatches.empty()) return;
     constexpr VkDeviceSize kMaxComputeBuffer = 256ull * 1024ull * 1024ull;
     // Unresolved descriptors bind to this zeroed buffer. It is large so reads
@@ -2384,9 +2390,15 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
         cpi.stage.pName = "main";
         cpi.layout = pl;
         VkPipeline pipeline = VK_NULL_HANDLE;
-        vk_check(vkCreateComputePipelines(device, VK_NULL_HANDLE, 1, &cpi, nullptr, &pipeline),
-                 "vkCreateComputePipelines(CS)");
-        res.pipelines.push_back(pipeline);
+        bool retained=false;
+        if(objects){
+            PipelineKey key;key.add(uint32_t(VK_SHADER_STAGE_COMPUTE_BIT));key.words(fitted.data(),fitted.size());key.bindings(li,pli);
+            WorkScope profile(WorkPhase::Pipeline);
+            pipeline=objects->get(device,key.finish(),li,pli,[&](VkPipelineLayout saved,const VkAllocationCallbacks* allocator,VkPipeline* out){
+                auto ci=cpi;if(saved)ci.layout=saved;return vkCreateComputePipelines(device,driver_cache,1,&ci,allocator,out);
+            },retained);
+        }else vk_check(vkCreateComputePipelines(device,driver_cache,1,&cpi,nullptr,&pipeline),"vkCreateComputePipelines(CS)");
+        res.pipelines.push_back(pipeline);if(retained)res.borrowed_pipelines.insert(pipeline);
     }
 
     uint32_t max_ssbo = 1, max_simg = 1, max_storage_img = 1, max_sampler = 1;
@@ -3026,6 +3038,8 @@ struct VkContext {
     uint32_t queue_family = UINT32_MAX;
     VkCommandPool command_pool = VK_NULL_HANDLE;
     VkPipelineCache pipeline_cache = VK_NULL_HANDLE;
+    PipelineObjects pipeline_objects;
+    DriverPipelineCache pipeline_disk;
 #if defined(__SWITCH__)
     VkSurfaceKHR vi_surface = VK_NULL_HANDLE;
 #endif
@@ -3045,7 +3059,12 @@ struct VkContext {
     ~VkContext() { destroy(); }
     void destroy() {
         if (device) vkDeviceWaitIdle(device);
-        if (pipeline_cache) vkDestroyPipelineCache(device, pipeline_cache, nullptr);
+        if(device){
+            pipeline_objects.summary("before_destroy");
+            pipeline_disk.save(device,pipeline_cache);pipeline_disk.summary();
+            pipeline_objects.clear(device);
+        }
+        if (pipeline_cache) vkDestroyPipelineCache(device, pipeline_cache, &pipeline_objects.memory.callbacks);
         for (auto& kv : detile_pipelines) vkDestroyPipeline(device, kv.second, nullptr);
         detile_pipelines.clear();
         if (detile_layout) vkDestroyPipelineLayout(device, detile_layout, nullptr);
@@ -3055,6 +3074,7 @@ struct VkContext {
         if (device) {
             upload_pool_release(device);
             vkDestroyDevice(device, nullptr);
+            pipeline_objects.summary("released");
 #ifdef LIFT_JOB_MEMORY
             lift_memory_vk_destroy(reinterpret_cast<uintptr_t>(device));
 #endif
@@ -3263,9 +3283,7 @@ void create_vk_context(VkContext& c) {
         pool_info.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
         vk_check(vkCreateCommandPool(device, &pool_info, nullptr, &command_pool),
                  "vkCreateCommandPool");
-    VkPipelineCacheCreateInfo cache_info{VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO};
-    if (vkCreatePipelineCache(device, &cache_info, nullptr, &c.pipeline_cache) != VK_SUCCESS)
-        c.pipeline_cache = VK_NULL_HANDLE;   // optional: pipelines are then simply not cached
+    c.pipeline_disk.create(physical,device,c.pipeline_cache,&c.pipeline_objects.memory.callbacks);
     c.ready = true;
     ++c.creations;
     REPLAY_LOG << "VK_DEVICE_CREATED #" << c.creations << std::endl;
@@ -3528,12 +3546,12 @@ bool movie_convert_compatible(const std::vector<DrawPipeline>& draws, const std:
 }
 struct MovieConverter {
     VkDevice device=VK_NULL_HANDLE; VkDescriptorSetLayout dsl=VK_NULL_HANDLE; VkPipelineLayout layout=VK_NULL_HANDLE;
-    VkDescriptorPool pool=VK_NULL_HANDLE; VkPipeline pipelines[2]{}; VkDescriptorSet sets[2]{};
+    VkDescriptorPool pool=VK_NULL_HANDLE; VkPipeline pipelines[2]{}; bool borrowed[2]{}; VkDescriptorSet sets[2]{};
     uint64_t init_stage=0; int32_t init_result=0;
     void check_init(VkResult result, uint64_t stage, const char* operation) { init_stage=stage; init_result=result; vk_check(result,operation); }
-    ~MovieConverter() { if (!device) return; if(pool) vkDestroyDescriptorPool(device,pool,nullptr); for(auto p:pipelines) if(p) vkDestroyPipeline(device,p,nullptr); if(layout) vkDestroyPipelineLayout(device,layout,nullptr); if(dsl) vkDestroyDescriptorSetLayout(device,dsl,nullptr); }
-    void init(VkDevice dev) {
-        device=dev;
+    ~MovieConverter() { if (!device) return; if(pool) vkDestroyDescriptorPool(device,pool,nullptr); for(unsigned i=0;i<2;++i) if(pipelines[i]&&!borrowed[i]) vkDestroyPipeline(device,pipelines[i],nullptr); if(layout) vkDestroyPipelineLayout(device,layout,nullptr); if(dsl) vkDestroyDescriptorSetLayout(device,dsl,nullptr); }
+    void init(VkContext& context) {
+        device=context.device;
         VkDescriptorSetLayoutBinding bindings[2]={{0,VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,1,VK_SHADER_STAGE_COMPUTE_BIT,nullptr},{1,VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,1,VK_SHADER_STAGE_COMPUTE_BIT,nullptr}};
         VkDescriptorSetLayoutCreateInfo di{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO}; di.bindingCount=2; di.pBindings=bindings;
         check_init(vkCreateDescriptorSetLayout(device,&di,nullptr,&dsl),1,"movie convert dsl");
@@ -3543,7 +3561,14 @@ struct MovieConverter {
         for (int i=0;i<2;++i) { VkShaderModuleCreateInfo mi{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO}; mi.codeSize=lengths[i]; mi.pCode=words[i]; VkShaderModule m=VK_NULL_HANDLE;
             check_init(vkCreateShaderModule(device,&mi,nullptr,&m),3+i*2,"movie convert module");
             VkComputePipelineCreateInfo pi{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO}; pi.layout=layout; pi.stage={VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,nullptr,0,VK_SHADER_STAGE_COMPUTE_BIT,m,"main",nullptr};
-            VkResult result=vkCreateComputePipelines(device,VK_NULL_HANDLE,1,&pi,nullptr,&pipelines[i]); vkDestroyShaderModule(device,m,nullptr); check_init(result,4+i*2,"movie convert pipeline"); }
+            PipelineKey key;key.add(uint32_t(VK_SHADER_STAGE_COMPUTE_BIT));key.words(words[i],lengths[i]/4);key.bindings(di,li);
+            try {
+                WorkScope profile(WorkPhase::Pipeline);
+                pipelines[i]=context.pipeline_objects.get(device,key.finish(),di,li,[&](VkPipelineLayout saved,const VkAllocationCallbacks* allocator,VkPipeline* out){
+                    auto ci=pi;if(saved)ci.layout=saved;return vkCreateComputePipelines(device,context.pipeline_cache,1,&ci,allocator,out);
+                },borrowed[i]);
+            }catch(...){vkDestroyShaderModule(device,m,nullptr);throw;}
+            vkDestroyShaderModule(device,m,nullptr); check_init(VK_SUCCESS,4+i*2,"movie convert pipeline"); }
         VkDescriptorPoolSize sz{VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,4}; VkDescriptorPoolCreateInfo pi{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO}; pi.maxSets=2; pi.poolSizeCount=1; pi.pPoolSizes=&sz;
         check_init(vkCreateDescriptorPool(device,&pi,nullptr,&pool),7,"movie convert pool");
         VkDescriptorSetLayout layouts[2]={dsl,dsl}; VkDescriptorSetAllocateInfo ai{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO}; ai.descriptorPool=pool; ai.descriptorSetCount=2; ai.pSetLayouts=layouts;
@@ -3603,7 +3628,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         vk_check(vkBeginCommandBuffer(cs_command, &cs_begin), "vkBeginCommandBuffer(CS)");
         ComputePassResources compute_res;
         record_compute_passes(ctx.device, ctx.physical, ctx.queue_family, cs_command, compute, dispatches,
-                              capture, compute_res, compute_cache);
+                              capture, compute_res, compute_cache, &ctx.pipeline_objects,ctx.pipeline_cache);
         vk_check(vkEndCommandBuffer(cs_command), "vkEndCommandBuffer(CS)");
         VkSubmitInfo cs_submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
         cs_submit.commandBufferCount = 1;
@@ -3632,7 +3657,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
 #if !defined(__SWITCH__)
             if (std::getenv("ME1_TEST_MOVIE_INIT_FAIL")) converter.check_init(VK_ERROR_OUT_OF_HOST_MEMORY, 1, "movie convert injected failure");
 #endif
-            converter.init(ctx.device);
+            converter.init(ctx);
         } catch (const std::exception& e) {
             static bool warned;
             if (!warned) {
@@ -4097,7 +4122,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             cs_begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
             vk_check(vkBeginCommandBuffer(cs_command, &cs_begin), "vkBeginCommandBuffer(CS)");
             record_compute_passes(device, physical, queue_family, cs_command, compute, dispatches,
-                                  capture, compute_res, compute_cache);
+                                  capture, compute_res, compute_cache, &ctx.pipeline_objects,ctx.pipeline_cache);
             const uint64_t kCsFeedAddress = 0xea06000ull;   // sampled by the skipped draw[0]
             auto out_it = compute_res.storage_outputs.find(kCsFeedAddress);
             if (out_it == compute_res.storage_outputs.end() && !compute_res.storage_outputs.empty())
@@ -5487,6 +5512,7 @@ int run_job_seq(const std::vector<std::string>& paths) {
         for (const Submit& s : src.submits)
             if (s.dcb && s.dcb_bytes) lift_render_note_pm4(s.dcb, static_cast<uint32_t>(s.dcb_bytes / 4));
         const size_t previous_hits = renderer.cache.hits, previous_misses = renderer.cache.misses;
+        const uint64_t pipeline_calls=renderer.vk.pipeline_objects.calls,pipeline_hits=renderer.vk.pipeline_objects.hits,pipeline_ns=renderer.vk.pipeline_objects.create_ns;
         const auto started = std::chrono::steady_clock::now();
         lift_render_flip(0, 1 + n++);
         const auto elapsed = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - started).count();
@@ -5496,12 +5522,118 @@ int run_job_seq(const std::vector<std::string>& paths) {
                   << " entries=" << renderer.cache.graphics.size() + renderer.cache.compute.size()
                   << " retained=" << renderer.cache.resident << " peak=" << renderer.cache.peak
                   << " evictions=" << renderer.cache.evictions << " bypasses=" << renderer.cache.bypasses << "\n";
+        std::cout<<"PIPELINE_JOB index="<<n<<" calls="<<renderer.vk.pipeline_objects.calls-pipeline_calls<<" hits="<<renderer.vk.pipeline_objects.hits-pipeline_hits<<" create_ns="<<renderer.vk.pipeline_objects.create_ns-pipeline_ns<<" entries="<<renderer.vk.pipeline_objects.entries.size()<<" host_live="<<renderer.vk.pipeline_objects.memory.live.load()<<"\n";
         lift_render_set_sink(nullptr, nullptr);
         std::cout << "JOB_SEQ " << arg << (dropped ? std::string(" (compute-only)") : " frame_hash=" + renderer.last_hash) << std::endl;
     }
     if(std::getenv("ME1_TEST_COMPUTE_MUTATION")&&!g_compute_mutation_done)throw std::runtime_error("no indirect compute descriptor mutation exercised");
     return renderer.error.empty() ? 0 : 1;
 }
+int run_pipeline_bench(const char* a,const char* b) {
+    if(replay_diagnostics())throw std::runtime_error("pipeline bench requires ME1_REPLAY_DIAG=0");
+    const Capture sources[2]={Capture(a),Capture(b)};
+    GuestImage images[2];std::vector<LiftRenderSpan> spans[2];LiftRenderJob jobs[2]{};
+    for(unsigned i=0;i<2;++i){
+        images[i].load(sources[i]);for(const auto& sub:sources[i].submits)if(sub.dcb&&sub.dcb_bytes)spans[i].push_back({sub.dcb,uint32_t(sub.dcb_bytes/4)});
+        jobs[i].spans=spans[i].data();jobs[i].span_count=uint32_t(spans[i].size());jobs[i].guest=images[i].base;jobs[i].guest_size=images[i].size;jobs[i].buffer_addr=0x56420000;
+    }
+    std::string hashes[2];const char* prefix=std::getenv("ME1_PIPELINE_VERIFY_PREFIX");
+    {
+        JobRenderer renderer;renderer.chain_readback=false;
+        for(unsigned n=0;n<30;++n){
+            const unsigned index=n%2;jobs[index].flip_id=n+1;classify_movie_job(jobs[index]);
+            const auto calls=renderer.vk.pipeline_objects.calls,hits=renderer.vk.pipeline_objects.hits,ns=renderer.vk.pipeline_objects.create_ns;
+            const auto compiles=g_shader_package.compiles,loads=g_shader_package.hits;
+            WorkProfile profile;const auto started=work_clock();g_work_profile=&profile;
+            try{renderer.render(jobs[index]);}catch(...){g_work_profile=nullptr;throw;}
+            profile.change(WorkPhase::Other);const auto finished=work_clock();g_work_profile=nullptr;
+            if(g_shader_package.compiles!=compiles)throw std::runtime_error("pipeline bench invoked shader translator");
+            uint64_t private_bytes=0;
+#if defined(_WIN32)
+            PROCESS_MEMORY_COUNTERS_EX memory{};
+            if(K32GetProcessMemoryInfo(GetCurrentProcess(),reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&memory),sizeof(memory)))private_bytes=memory.PrivateUsage;
+#endif
+            std::cout<<"PIPELINE_SAMPLE group="<<(n<2?"cold":n<6?"warmup":"warm")<<" index="<<n<<" capture="<<index
+                <<" wall_ns="<<finished.wall-started.wall<<" cpu_ns="<<finished.cpu-started.cpu<<" calls="<<renderer.vk.pipeline_objects.calls-calls
+                <<" hits="<<renderer.vk.pipeline_objects.hits-hits<<" create_ns="<<renderer.vk.pipeline_objects.create_ns-ns
+                <<" shader_loads="<<g_shader_package.hits-loads<<" entries="<<renderer.vk.pipeline_objects.entries.size()
+                <<" key_bytes="<<renderer.vk.pipeline_objects.key_bytes<<" host_live="<<renderer.vk.pipeline_objects.memory.live.load()
+                <<" host_peak="<<renderer.vk.pipeline_objects.memory.peak.load()<<" process_private="<<private_bytes<<"\n";
+            for(size_t i=0;i<static_cast<size_t>(WorkPhase::Count);++i)std::cout<<"PIPELINE_PHASE index="<<n<<" phase="<<i<<" wall_ns="<<profile.phases[i].wall<<" cpu_ns="<<profile.phases[i].cpu<<"\n";
+        }
+        renderer.chain_readback=true;
+        for(unsigned i=0;i<2;++i){renderer.verification_prefix=prefix?std::string(prefix)+std::to_string(i)+"-":"";hashes[i]=renderer.render(jobs[i]);std::cout<<"PIPELINE_IMAGE capture="<<i<<" hash="<<hashes[i]<<"\n";}
+    }
+    {
+        JobRenderer recreated;
+        if(!recreated.vk.pipeline_objects.entries.empty())throw std::runtime_error("pipelines crossed device lifetime");
+        for(unsigned i=0;i<2;++i)if(recreated.render(jobs[i])!=hashes[i])throw std::runtime_error("pipeline context recreation changed pixels");
+        if(!recreated.vk.pipeline_objects.created)throw std::runtime_error("recreated context did not rebuild pipeline objects");
+        std::cout<<"PIPELINE_RECREATE_PASS created="<<recreated.vk.pipeline_objects.created<<" disk="<<recreated.vk.pipeline_disk.state<<"\n";
+    }
+    return 0;
+}
+
+int test_pipeline_cache_failures(const char* path) {
+    const char* configured=std::getenv("ME1_PIPELINE_CACHE_FILE");
+    if(!configured||!*configured)throw std::runtime_error("pipeline fault test needs its own ME1_PIPELINE_CACHE_FILE");
+    const std::string file=configured;
+    const Capture source(path);GuestImage image;image.load(source);std::vector<LiftRenderSpan> spans;
+    for(const auto& s:source.submits)if(s.dcb&&s.dcb_bytes)spans.push_back({s.dcb,uint32_t(s.dcb_bytes/4)});
+    LiftRenderJob job{};job.spans=spans.data();job.span_count=uint32_t(spans.size());job.guest=image.base;job.guest_size=image.size;job.buffer_addr=0x56420000;classify_movie_job(job);
+    auto env=[](const char* name,const char* value){
+#if defined(_WIN32)
+        _putenv_s(name,value);
+#else
+        if(*value)setenv(name,value,1);else unsetenv(name);
+#endif
+    };
+    auto read=[&]{std::ifstream f(file,std::ios::binary|std::ios::ate);auto n=f.tellg();if(!f||n<0||n>64*1024*1024+140)throw std::runtime_error("fault-test cache read");std::vector<uint8_t>b(static_cast<size_t>(n));f.seekg(0);f.read(reinterpret_cast<char*>(b.data()),b.size());return b;};
+    auto write=[&](const std::vector<uint8_t>& b){std::ofstream f(file,std::ios::binary|std::ios::trunc);f.write(reinterpret_cast<const char*>(b.data()),b.size());if(!f)throw std::runtime_error("fault-test cache write");};
+    std::string expected;
+    {JobRenderer first;expected=first.render(job);}
+    const auto seed=read();if(seed.size()<172)throw std::runtime_error("driver did not save a bounded cache");
+    auto check=[&](const std::string& name,const std::vector<uint8_t>& data,const char* load,const char* io="",bool driver=false){
+        write(data);
+        if(name=="oversize"){std::fstream f(file,std::ios::binary|std::ios::in|std::ios::out);f.seekp(DriverPipelineCache{}.cap+140);f.put(0);}
+        env("ME1_TEST_PIPELINE_IO",io);env("ME1_TEST_PIPELINE_DRIVER_REJECT",driver?"1":"");
+        {
+            JobRenderer r;
+            if(name=="object_limit")r.vk.pipeline_objects.max_entries=2;
+            if(name=="object_failure"){
+                create_vk_context(r.vk);const auto live=r.vk.pipeline_objects.memory.live.load();
+                VkDescriptorSetLayoutCreateInfo di{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
+                VkDescriptorSetLayout dummy=VK_NULL_HANDLE;
+                VkPipelineLayoutCreateInfo pi{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};pi.setLayoutCount=1;pi.pSetLayouts=&dummy;
+                bool retained=false,failed=false;
+                try{r.vk.pipeline_objects.get(r.vk.device,"injected",di,pi,[](VkPipelineLayout,const VkAllocationCallbacks*,VkPipeline*){return VK_ERROR_INITIALIZATION_FAILED;},retained);}
+                catch(const std::exception&){failed=true;}
+                if(!failed||!r.vk.pipeline_objects.entries.empty()||r.vk.pipeline_objects.memory.live.load()!=live)throw std::runtime_error("pipeline failure leaked partial layouts");
+            }
+            if(r.render(job)!=expected)throw std::runtime_error("pipeline fault changed pixels: "+name);
+            if(r.vk.pipeline_disk.state!=load)throw std::runtime_error("wrong pipeline load recovery state: "+name+" "+r.vk.pipeline_disk.state);
+            if(name=="object_limit"&&(r.vk.pipeline_objects.entries.size()!=2||!r.vk.pipeline_objects.bypasses))throw std::runtime_error("pipeline object cap not exercised");
+            r.vk.pipeline_disk.save(r.vk.device,r.vk.pipeline_cache);
+            if((*io&&strcmp(io,"read"))&&(read()!=data||std::ifstream(file+".tmp")))throw std::runtime_error("failed replacement changed the last valid cache");
+            std::cout<<"PIPELINE_FAULT_PASS name="<<name<<" load="<<r.vk.pipeline_disk.state<<" save="<<r.vk.pipeline_disk.save_state<<" hash="<<expected<<"\n";
+            r.vk.pipeline_disk.path.clear(); // explicit flush above; avoid a second save in this test
+        }
+        env("ME1_TEST_PIPELINE_IO","");env("ME1_TEST_PIPELINE_DRIVER_REJECT","");
+    };
+    check("valid",seed,"loaded");check("truncated",{seed.begin(),seed.begin()+100},"size");
+    auto corrupt=seed;corrupt.back()^=1;check("integrity",corrupt,"integrity");
+    for(const auto& field:std::vector<std::pair<const char*,size_t>>{{"vendor",72},{"device",76},{"driver",80},{"api",84},{"pipeline_uuid",88},{"device_uuid",104},{"driver_uuid",120},{"length",136},{"vk_uuid",164}}){
+        auto changed=seed;changed[field.second]^=1;auto hash=ShaderPackage::digest(changed.data()+72,changed.size()-72);memcpy(changed.data()+8,hash.data(),64);
+        check(field.first,changed,field.second<88?"identity":field.second<140?"uuid_size":"vk_header");
+    }
+    check("oversize",seed,"size");check("driver_reject",seed,"driver_retry","",true);
+    check("io_read",seed,"io_read","read");check("io_write",seed,"loaded","write");check("io_replace",seed,"loaded","rename");
+    check("object_limit",seed,"loaded");check("object_failure",seed,"loaded");
+    write(seed);
+    std::cout<<"PIPELINE_FAULTS_COMPLETE hash="<<expected<<" translations="<<g_shader_package.compiles<<"\n";
+    return g_shader_package.compiles?1:0;
+}
+
 int run_work_bench(const char* path, bool recovery = false, bool oversized = false) {
     if (replay_diagnostics()) throw std::runtime_error("work bench requires ME1_REPLAY_DIAG=0");
     const Capture source(path);
@@ -5640,6 +5772,17 @@ struct GfxCall {
     LiftJobFailure failure{};
 };
 
+void snapshot_cache_counters() {
+    if(!g_gfx)return;
+    auto& objects=g_gfx->renderer.vk.pipeline_objects;auto& disk=g_gfx->renderer.vk.pipeline_disk;
+    LiftCacheCounters c{};
+    c.shader_compiles=g_shader_package.compiles;c.shader_hits=g_shader_package.hits;c.shader_misses=g_shader_package.misses;c.package_entries=g_shader_package.entries.size();c.strict=g_shader_package.no_compile||std::getenv("ME1_SHADER_NO_COMPILE");
+    c.pipeline_calls=objects.calls;c.pipeline_hits=objects.hits;c.pipeline_entries=objects.entries.size();c.host_live=objects.memory.live.load();c.host_peak=objects.memory.peak.load();c.pipeline_ns=objects.create_ns;
+    c.disk_loaded=disk.loaded_bytes;c.disk_saved=disk.saved_bytes;c.disk_rejected=disk.rejected;c.disk_io=disk.io_failures;c.disk_retry=disk.driver_retries;
+    std::strncpy(c.target,ShaderPackage::target(),sizeof(c.target)-1);std::strncpy(c.load_state,disk.state.c_str(),sizeof(c.load_state)-1);std::strncpy(c.save_state,disk.save_state.c_str(),sizeof(c.save_state)-1);
+    lift_perf_cache_counters(&c);
+}
+
 void gfx_thread(void* arg) {
     GfxCall* c = static_cast<GfxCall*>(arg);
     g_timing_flip = c->job->flip_id;
@@ -5674,6 +5817,7 @@ void gfx_thread(void* arg) {
 #endif
     lift_perf_worker_mark(g_timing_flip, LIFT_WORKER_END, c->failed);
     lift_perf_upload_counters(&g_upload_pool);
+    snapshot_cache_counters();
     g_timing_flip = 0;
     if (!c->skipped) LIFT_DIAG_PRINTF("GFX_TIMING worker_end flip=%llu ns=%llu\n", (unsigned long long)c->job->flip_id, (unsigned long long)gfx_timing_ns());
 }
@@ -5822,6 +5966,15 @@ void gfx_sink(const LiftRenderJob* job, void*) {
 }
 }  // namespace
 
+extern "C" void lift_gfx_flush_pipeline_cache() {
+    if(g_gfx&&g_gfx->renderer.vk.ready){
+        auto& vk=g_gfx->renderer.vk;
+        vk.pipeline_disk.save(vk.device,vk.pipeline_cache);
+        snapshot_cache_counters();
+        vk.pipeline_disk.path.clear(); // flushed while SD is mounted; no duplicate destructor write
+    }
+}
+
 extern "C" void lift_gfx_log_config() {
     LIFT_DIAG_PRINTF("GFX_TIMING config movie_gap_ms=%llu ui_gap_ms=%llu backoff_ms=%llu presents=%u\n", (unsigned long long)kGfxMovieGapMs, (unsigned long long)kGfxUiGapMs, (unsigned long long)kGfxBackoffMs, g_present_frames);
 }
@@ -5868,6 +6021,8 @@ int main(int argc, char** argv) {
             try { g_shader_package.loaded=true; g_shader_package.load(argv[++i]); g_shader_package.inspect(arg == "--shader-package-verify"); return 0; }
             catch(const std::exception& e) { std::cerr << e.what() << "\n"; return 1; }
         }
+        if(arg == "--test-pipeline-cache" && i+1<argc)return test_pipeline_cache_failures(argv[++i]);
+        if(arg == "--pipeline-bench" && i+2<argc) { const char* a=argv[++i];const char* b=argv[++i];return run_pipeline_bench(a,b); }
         if ((arg == "--work-bench" || arg == "--test-upload-recovery" || arg == "--test-upload-oversize") && i + 1 < argc)
             return run_work_bench(argv[++i], arg == "--test-upload-recovery", arg == "--test-upload-oversize");
 #endif

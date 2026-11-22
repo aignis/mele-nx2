@@ -42,7 +42,7 @@ int main(int argc,char** argv) {
 #endif
   try {
     g_shader_package.loaded = true;
-    g_shader_package.load(root+"/shaders.me1spk");
+    g_shader_package.load(root+"/shaders.me1spk",true);
     g_shader_package.inspect(true);
     size_t checked = 0;
     for (const auto &e : g_shader_package.entries) {

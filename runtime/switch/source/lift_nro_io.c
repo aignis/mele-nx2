@@ -411,6 +411,10 @@ void lift_incident_dump(void) {
 }
 
 static LiftUploadCounters g_upload_counters;
+static LiftCacheCounters g_cache_counters;
+void lift_perf_cache_counters(const LiftCacheCounters *counters) {
+    ring_lock(); g_cache_counters = *counters; ring_unlock();
+}
 
 void lift_perf_upload_counters(const LiftUploadCounters *counters) {
     ring_lock();
@@ -420,6 +424,7 @@ void lift_perf_upload_counters(const LiftUploadCounters *counters) {
 
 void lift_perf_dump(void) {
     LiftUploadCounters uploads;
+    LiftCacheCounters caches;
     static const char *const marks[] = {"worker_begin", "acquire_begin", "acquire_end", "worker_end"};
     WorkerMark worker[PERF_WORKER_RECORDS];
     LiftPm4Fault allocations[PERF_PM4_RECORDS];
@@ -431,6 +436,7 @@ void lift_perf_dump(void) {
     LiftMoviePsFingerprint ps;
     ring_lock();
     uploads = g_upload_counters;
+    caches = g_cache_counters;
     uint64_t worker_end = g_worker_marks_written, pm4_end = g_pm4_reservations_written;
     uint64_t movie_end = g_movie_routes_written, movie_gpu = g_movie_gpu;
     memcpy(movie_reasons, g_movie_reasons, sizeof movie_reasons);
@@ -448,7 +454,7 @@ void lift_perf_dump(void) {
     for (unsigned i = 0; i < movie_count; ++i)
         movie[i] = g_movie_routes[(movie_end - movie_count + i) % PERF_MOVIE_RECORDS];
     ring_unlock();
-    static char snapshot[2688 + PERF_MOVIE_RECORDS * 96 + PERF_WORKER_RECORDS * 180 + PERF_PM4_RECORDS * PM4_LINE_SIZE + 1];
+    static char snapshot[4096 + PERF_MOVIE_RECORDS * 96 + PERF_WORKER_RECORDS * 180 + PERF_PM4_RECORDS * PM4_LINE_SIZE + 1];
     char *out = snapshot;
     out = pm4_text(out, "LIFT_PERF UPLOAD_BATCH");
     out = pm4_number(out, " cuts=", uploads.cuts, 10);
@@ -459,6 +465,27 @@ void lift_perf_dump(void) {
     out = pm4_number(out, " calls=", uploads.calls, 10);
     out = pm4_number(out, " bytes=", uploads.bytes, 10);
     *out++ = '\n';
+    out = pm4_text(out, "LIFT_PERF SHADER_PACKAGE");
+    out = pm4_number(out, " compiles=", caches.shader_compiles, 10);
+    out = pm4_number(out, " hits=", caches.shader_hits, 10);
+    out = pm4_number(out, " misses=", caches.shader_misses, 10);
+    out = pm4_number(out, " entries=", caches.package_entries, 10);
+    out = pm4_number(out, " strict=", caches.strict, 10);
+    out = pm4_text(out, " target="); out = pm4_text(out, caches.target[0] ? caches.target : "none"); *out++ = '\n';
+    out = pm4_text(out, "LIFT_PERF PIPELINE_CACHE");
+    out = pm4_number(out, " calls=", caches.pipeline_calls, 10);
+    out = pm4_number(out, " hits=", caches.pipeline_hits, 10);
+    out = pm4_number(out, " entries=", caches.pipeline_entries, 10);
+    out = pm4_number(out, " host_live=", caches.host_live, 10);
+    out = pm4_number(out, " host_peak=", caches.host_peak, 10);
+    out = pm4_number(out, " create_ns=", caches.pipeline_ns, 10);
+    out = pm4_number(out, " loaded=", caches.disk_loaded, 10);
+    out = pm4_number(out, " saved=", caches.disk_saved, 10);
+    out = pm4_number(out, " rejected=", caches.disk_rejected, 10);
+    out = pm4_number(out, " io=", caches.disk_io, 10);
+    out = pm4_number(out, " driver_retry=", caches.disk_retry, 10);
+    out = pm4_text(out, " load="); out = pm4_text(out, caches.load_state[0] ? caches.load_state : "none");
+    out = pm4_text(out, " save="); out = pm4_text(out, caches.save_state[0] ? caches.save_state : "none"); *out++ = '\n';
     if (movie_count) {
         out = pm4_text(out, "LIFT_PERF MOVIE_ROUTE_SUMMARY");
         out = pm4_number(out, " gpu=", movie_gpu, 10);

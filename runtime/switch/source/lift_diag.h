@@ -51,6 +51,13 @@ typedef struct {
     uint64_t cuts, retries, exhausted, oversized, prep_failures, calls, bytes;
 } LiftUploadCounters;
 
+typedef struct {
+    uint64_t shader_compiles, shader_hits, shader_misses, package_entries, strict;
+    uint64_t pipeline_calls, pipeline_hits, pipeline_entries, host_live, host_peak, pipeline_ns;
+    uint64_t disk_loaded, disk_saved, disk_rejected, disk_io, disk_retry;
+    char target[32], load_state[24], save_state[24];
+} LiftCacheCounters;
+
 #if defined(__SWITCH__) && defined(LIFT_GFX)
 #ifdef __cplusplus
 extern "C" {
@@ -70,6 +77,8 @@ void lift_perf_movie_reason(uint64_t flip, enum LiftMovieReason reason, uint64_t
 void lift_perf_movie_ps_hash(uint64_t flip, const LiftMoviePsFingerprint *ps);
 void lift_perf_dump(void);
 void lift_perf_upload_counters(const LiftUploadCounters *counters);
+void lift_perf_cache_counters(const LiftCacheCounters *counters);
+void lift_gfx_flush_pipeline_cache(void);
 #ifdef __cplusplus
 }
 #endif

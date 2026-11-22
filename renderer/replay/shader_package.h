@@ -13,7 +13,7 @@ struct ShaderPackage {
   std::vector<Entry> entries;
   uint64_t compiles = 0, hits = 0, misses = 0;
   bool loaded = false, no_compile = false;
-  std::string input, output;
+  std::string input, output, destination;
   static constexpr size_t max_bytes = 128 * 1024 * 1024;
   static std::string digest(const void *p, size_t n) {
     Sha256 h(true);
@@ -60,7 +60,16 @@ struct ShaderPackage {
       return s;
     }
   };
-  void load(const std::string &path) {
+  static const char* target() {
+#if defined(__SWITCH__)
+    return "switch2-aarch64-libounce";
+#elif defined(_WIN64)
+    return "windows-x64-msvc";
+#else
+    return "unsupported-host";
+#endif
+  }
+  void load(const std::string &path, bool allow_legacy_probe = false) {
     std::ifstream f(path, std::ios::binary | std::ios::ate);
     if (!f)
       throw ShaderPackageError("cannot open shader package: " + path);
@@ -74,12 +83,16 @@ struct ShaderPackage {
     Reader r{b};
     char magic[8];
     r.take(magic, 8);
-    if (memcmp(magic, "ME1SPK01", 8))
-      throw ShaderPackageError("shader package format mismatch");
+    const bool legacy=!memcmp(magic,"ME1SPK01",8);
+    if(memcmp(magic,"ME1SPK02",8)&&!legacy)throw ShaderPackageError("shader package format mismatch");
+    if(legacy&&!allow_legacy_probe)throw ShaderPackageError("shader package lacks explicit destination ABI");
     char hash[64];
     r.take(hash, 64);
     if (std::string(hash, 64) != digest(b.data() + 72, b.size() - 72))
       throw ShaderPackageError("shader package integrity mismatch");
+    destination=legacy?"legacy-unspecified":r.str();
+    if(!legacy&&destination!=target())throw ShaderPackageError("shader package destination ABI mismatch");
+    if(!std::strcmp(target(),"unsupported-host"))throw ShaderPackageError("unsupported shader package host ABI");
     if (r.str() != gcn_shader_cache_id())
       throw ShaderPackageError("shader package translator contract mismatch");
     const auto count = r.u32();
@@ -102,6 +115,7 @@ struct ShaderPackage {
   }
   void save() {
     std::vector<uint8_t> body;
+    str(body, target());
     str(body, gcn_shader_cache_id());
     u32(body, uint32_t(entries.size()));
     for (const auto &e : entries) {
@@ -112,7 +126,7 @@ struct ShaderPackage {
     const std::string temp = output + ".tmp";
     std::ofstream f(temp, std::ios::binary | std::ios::trunc);
     auto h = digest(body.data(), body.size());
-    f.write("ME1SPK01", 8);
+    f.write("ME1SPK02", 8);
     f.write(h.data(), 64);
     f.write(reinterpret_cast<const char *>(body.data()), body.size());
     f.close();
@@ -135,9 +149,11 @@ struct ShaderPackage {
     if (const char *p = std::getenv("ME1_SHADER_EXPORT"))
       output = p;
 #if defined(__SWITCH__)
+    std::ifstream strict_file("sdmc:/me1/shaders.strict");
+    if(strict_file)no_compile=true;
     if (input.empty()) {
       std::ifstream f("sdmc:/me1/shaders.me1spk");
-      if (f)
+      if (f || no_compile)
         input = "sdmc:/me1/shaders.me1spk";
     }
 #endif
@@ -229,7 +245,7 @@ struct ShaderPackage {
                 << " sha256=" << digest(e.blob.data(), e.blob.size()) << "\n";
     }
     std::cout << "package entries=" << entries.size()
-              << " contract=" << gcn_shader_cache_id() << " verified=" << verify
+              << " destination=" << (destination.empty()?target():destination) << " contract=" << gcn_shader_cache_id() << " verified=" << verify
               << "\n";
   }
   ~ShaderPackage() {
