@@ -12,6 +12,9 @@
 #include <unistd.h>
 #include "lift_guest_arena.h"
 #include "import_map.h"
+#ifdef LIFT_SHEPARD_TRACE
+#include "lift_hle_io.h"
+#endif
 
 typedef struct { uint64_t vaddr; uint32_t type; void (*fn)(void); const char *name; } import_slot;
 extern const import_slot import_slots[];
@@ -85,9 +88,76 @@ static const char *last_shim_load(void) {
 }
 
 extern void lift_quota_tick(void);
+#ifdef LIFT_SHEPARD_TRACE
+/* Only the guest scheduler thread writes this state. Sample the polling fiber's
+ * indirect targets after each press and release; other fibers can run between them. */
+extern uint64_t lift_render_flips(void) __attribute__((weak));
+enum { SHEPARD_PATH_LIMIT = 64 };
+static unsigned shepard_poll, shepard_edge, shepard_left;
+static int shepard_slot;
+static uint32_t shepard_buttons;
+static uint64_t shepard_path[8];
+
+static uint64_t shepard_flip(void) {
+    return lift_render_flips ? lift_render_flips() : 0;
+}
+
+static void shepard_path_note(uint64_t block) {
+    unsigned index = (SHEPARD_PATH_LIMIT - shepard_left--) % 8;
+    shepard_path[index] = block;
+    if (index == 7) {
+        printf("SHEPARD_PATH edge=%u first=%u rip=%llx,%llx,%llx,%llx,%llx,%llx,%llx,%llx\n",
+               shepard_edge, SHEPARD_PATH_LIMIT - shepard_left - 8,
+               (unsigned long long)shepard_path[0], (unsigned long long)shepard_path[1],
+               (unsigned long long)shepard_path[2], (unsigned long long)shepard_path[3],
+               (unsigned long long)shepard_path[4], (unsigned long long)shepard_path[5],
+               (unsigned long long)shepard_path[6], (unsigned long long)shepard_path[7]);
+    }
+}
+
+static uint64_t shepard_guest_return(uint64_t sp) {
+    uint64_t rip = 0;
+    if (sp && sp <= LIFT_GUEST_SIZE - sizeof rip) memcpy(&rip, guest + sp, sizeof rip);
+    return rip;
+}
+
+static void shepard_pad_note(const char *name, const uint64_t *a, uint64_t ret) {
+    static unsigned errors;
+    uint64_t dst = a[4];
+    unsigned poll = ++shepard_poll;
+    if (ret != (strcmp(name, "scePadRead") == 0 ? 1u : 0u) ||
+        !dst || dst > LIFT_GUEST_SIZE - 88) {
+        if (++errors <= 16)
+            printf("SHEPARD_READ_ERROR poll=%u api=%s ret=0x%llx caller=0x%llx\n",
+                   poll, name, (unsigned long long)ret, (unsigned long long)shepard_guest_return(a[7]));
+        return;
+    }
+    uint32_t buttons;
+    memcpy(&buttons, guest + dst, sizeof buttons);
+    if (shepard_edge && buttons == shepard_buttons) return;
+    /* The shared OrbisPadData HLE writes connected@76 and timestamp@80. */
+    uint64_t usec;
+    memcpy(&usec, guest + dst + 80, sizeof usec);
+    shepard_slot = me1_current_slot();
+    printf("SHEPARD_READ edge=%u poll=%u us=%llu flip=%llu slot=%d api=%s caller=0x%llx from=0x%x to=0x%x connected=%u\n",
+           ++shepard_edge, poll, (unsigned long long)usec, (unsigned long long)shepard_flip(),
+           shepard_slot, name, (unsigned long long)shepard_guest_return(a[7]), shepard_buttons,
+           buttons, (unsigned)guest[dst + 76]);
+    shepard_left = ((buttons ^ shepard_buttons) & (ME1_PAD_CROSS | ME1_PAD_CIRCLE)) ? SHEPARD_PATH_LIMIT : 0;
+    shepard_buttons = buttons;
+}
+#endif
 /* Returns its argument: the host bench's unpatched dispatch_guest.S feeds x0 straight to recomp_lookup_guest after this call
  * (the NRO copy reloads x0 itself), and lift_quota_tick may yield and clobber it. */
+#ifdef LIFT_SHEPARD_TRACE
+uint64_t me1_diag_block(uint64_t block) {
+    if (shepard_left && me1_current_slot() == shepard_slot) shepard_path_note(block);
+    lift_quota_tick();
+    return block;
+}
+#else
 uint64_t me1_diag_block(uint64_t block) { lift_quota_tick(); return block; }
+#endif
 void recomp_note_target(uint64_t rip, unsigned long calls) { (void)rip; (void)calls; }
 
 /* Bench controls (host main sets them): stop at the first placeholder / after N HLE crossings. */
@@ -146,7 +216,8 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
     static const char *nc_name[4096], *nc_nid[4096];
     /* perf1: everything that depends only on the name is decided once per call site (cache miss) instead of
      * strcmp/strstr chains on every HLE crossing. */
-    enum { F_STK = 1, F_PEXIT = 2, F_SEMADEL = 4, F_USLEEP = 8, F_WAIT = 16, F_SYNC = 32, F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256 };
+    enum { F_STK = 1, F_PEXIT = 2, F_SEMADEL = 4, F_USLEEP = 8, F_WAIT = 16, F_SYNC = 32,
+           F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024 };
     static unsigned short nc_flags[4096];
     unsigned h = (unsigned)((site >> 4) ^ (site >> 16)) & 4095u;
     const char *name;
@@ -167,6 +238,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
             if (!strcmp(name, "memcpy")) fl |= F_MEMCPY;
             if (!strcmp(name, "memset")) fl |= F_MEMSET;
             if (!strcmp(name, "memmove")) fl |= F_MEMMOVE;
+#ifdef LIFT_SHEPARD_TRACE
+            if (!strcmp(name, "scePadReadState") || !strcmp(name, "scePadRead")) fl |= F_PAD_READ;
+            if (!strncmp(name, "sceIme", 6)) fl |= F_IME;
+#endif
         }
         nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid; nc_flags[h] = (unsigned short)fl;
     }
@@ -234,6 +309,13 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
         else shim_ret = hle_dispatch(name, A);
     }
+#ifdef LIFT_SHEPARD_TRACE
+    if (fl & F_PAD_READ) shepard_pad_note(name, A, shim_ret);
+    if (fl & F_IME)
+        printf("SHEPARD_IME edge=%u poll=%u flip=%llu slot=%d api=%s caller=0x%llx ret=0x%llx\n",
+               shepard_edge, shepard_poll, (unsigned long long)shepard_flip(), me1_current_slot(), name,
+               (unsigned long long)shepard_guest_return(A[7]), (unsigned long long)shim_ret);
+#endif
     {   /* malloc-family diagnostics (lift_heap.c, weak: absent unless linked) */
         extern int lift_heap_stats_on __attribute__((weak));
         extern void lift_heap_observe(const char *, const uint64_t *, uint64_t) __attribute__((weak));

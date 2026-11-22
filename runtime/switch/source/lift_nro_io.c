@@ -370,6 +370,9 @@ static void nolog_hle_check(void) {
 }
 #endif
 extern void lift_quota_tick(void);
+#ifdef LIFT_SHEPARD_TRACE
+extern uint64_t me1_diag_block(uint64_t block);
+#endif
 void lift_diag_block(uint64_t block) {
     int s = me1_current_slot() + 1;
     if (s < 0 || s >= DIAG_SLOTS) s = DIAG_SLOTS - 1;
@@ -385,7 +388,11 @@ void lift_diag_block(uint64_t block) {
     } else {
         lift_trace("BLK", "indirect", block, (uint64_t)s);
     }
+#ifdef LIFT_SHEPARD_TRACE
+    me1_diag_block(block);   /* samples the guest path, then ticks the quota */
+#else
     lift_quota_tick();
+#endif
 }
 
 /* ---------------------------------------------------------------- sampler thread */
