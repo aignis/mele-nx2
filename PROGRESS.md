@@ -1860,3 +1860,15 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   una solicitud compatible resuelta sin traducir. Evidencia: `out/f22-release/paths-test.txt`.
 - Arranque del juego, graficos, contadores y persistencia SD/Vulkan pendientes de consola.
   No se transfiere la cache Vulkan de PC.
+- Correccion implementada en `560929a`; `review_ref_before` normalizado a
+  `118a49a2bf96a2bcb663cf3606b6226c352fbda1` (SHA ASCII sin BOM/NUL).
+- NRO reconstruido: check_nro PASS; escaneo AXFLAG/XAFLAG/CNTVCT limpio, rutas del
+  binario comprobadas. Logs: `out/f22-release/build.txt`, `check-nro.txt`, `static-extra.txt`.
+- FTP autorizado completado: `/switch/ME1-F22.nro` (133419064 B), `/me1/shaders.me1spk`
+  (1842022 B), `/me1/f22/shaders.strict` (0 B). Los tres se leyeron completos de vuelta;
+  tamano y SHA-256 coinciden. No existian en esas rutas; no se sustituyeron archivos previos.
+  Evidencia versionada: `docs/f22-release-manifest.json`, `docs/f22-ftp-verified.json`.
+- Candidato local actualizado en `out/f22-release/candidate` y `out/pipeline-cache-check/candidate`;
+  anterior conservado en `out/pipeline-cache-check/candidate-before-scoped-560929a`.
+- No se ha ejecutado el juego en consola: arranque/carga graficos, medidas de memoria,
+  cadencia y persistencia real siguen pendientes. No se transfirio cache Vulkan de PC.

@@ -19,11 +19,13 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ],
-  "status": "static PASS; hosrun probe startup and native load PASS; game startup, graphics and real SD/Vulkan persistence pending console",
+  "status": "FTP verified; static PASS; hosrun probe startup/native load PASS; game startup, graphics, counters and real SD/Vulkan persistence pending console",
   "runtime_paths": {
     "package": "sdmc:/me1/shaders.me1spk",
     "strict": "sdmc:/me1/f22/shaders.strict",
     "vulkan_cache_console_only": "sdmc:/me1/pipelines.vkcache"
   },
-  "global_strict_marker_consulted": false
+  "global_strict_marker_consulted": false,
+  "source": "560929a0b8f3dede8fad2c9232a92b70468c4127",
+  "ftp": "all three complete readbacks match size and SHA-256; destinations did not previously exist; previous files untouched"
 }

@@ -1,0 +1,38 @@
+[
+  {
+    "remote": "/switch/ME1-F22.nro",
+    "expected": {
+      "bytes": 133419064,
+      "sha256": "fb76736104c758b3411ed97dbf40acf081b4b6f33a4f345e3b461e5211927630"
+    },
+    "backup": null,
+    "readback": {
+      "bytes": 133419064,
+      "sha256": "fb76736104c758b3411ed97dbf40acf081b4b6f33a4f345e3b461e5211927630"
+    }
+  },
+  {
+    "remote": "/me1/shaders.me1spk",
+    "expected": {
+      "bytes": 1842022,
+      "sha256": "31fc1cc5b32183399a579aeea3e2066ab5decd9bca6bb522bb5dd52215dde8b6"
+    },
+    "backup": null,
+    "readback": {
+      "bytes": 1842022,
+      "sha256": "31fc1cc5b32183399a579aeea3e2066ab5decd9bca6bb522bb5dd52215dde8b6"
+    }
+  },
+  {
+    "remote": "/me1/f22/shaders.strict",
+    "expected": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "backup": null,
+    "readback": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+]
