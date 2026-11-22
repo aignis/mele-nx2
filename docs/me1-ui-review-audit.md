@@ -326,7 +326,7 @@ Corte del 22 de noviembre de 2026. Los cambios de implementación citados perten
 | F4 | Multihilo guest | Pendiente, condicionada al techo | E1 | PROGRESS.md; auditoría ampliada | — | Adelantar si supera 16,7 ms, HLE seguro y equivalencia funcional |
 | F5 | Ajuste final | Pendiente | E1 | PROGRESS.md; auditoría ampliada | — | 60 FPS en Eden Prime, Ciudadela y Mako y ≤1 % por encima de 16,6 ms |
 | F1.1 | Preservar datos guest hasta su consumo, orden y efectos compute de descartes | Pendiente | E1 | Auditoria, fase 1 | — | Pruebas de carreras, orden, hashes y presion de memoria |
-| F2.1 | Recoger corpus GCN y traducirlo en PC | Paquete validado PC y AArch64/hosrun, consola pendiente | E1 | out/shader-package-check; docs/shader-package.md | 04aa239 | Tours y cobertura en consola |
+| F2.1 | Recoger corpus GCN y traducirlo en PC | PC probado; resolvedor AArch64 rechaza runtime nativo | E1 | out/shader-package-corrected/hos-explain; docs/shader-package.md | Correcciones en curso | Resolver ABI de runtime y repetir selecci?n real antes de consola |
 | F2.2 | Preconstruir pipelines y persistir VkPipelineCache | Pendiente | E1 | Auditoria, fase 2 | — | Arranque y tours sin compilacion en consola |
 | F3.1 | Consultar capacidades reales e importar un rango pequeno | Pendiente | E1 | Decision 232, OunceVK 20261117.1 | — | Coherencia CPU/GPU y coste con presupuesto de uploads |
 | F3.2 | Integrar Liverpool, Rasterizer, Scheduler/Runtime y caches | Pendiente | E1 | Auditoria, fase 3 y decision 232 | — | Backend persistente, invalidacion y tiempo total |
@@ -379,3 +379,32 @@ Cierre local cumplido: 16 hashes coincidentes y contador de traducciones cero. L
 Pendiente de consola: cargar el paquete con el NRO combinado, verificar cobertura e im?genes
 y contador cero. F2 completo sigue abierto: corpus de tours, preconstrucci?n y persistencia
 de pipelines (F2.2), y validaci?n gr?fica real en Switch no se dan por ejecutados.
+
+
+### Rectificaci?n de F2.1 tras revisi?n E2 (22-nov)
+
+El roundtrip de `04aa239` conserva bytes, pero no acredita la interpretaci?n del runtime
+ni la selecci?n de variantes. Se retira el alcance de ?carga cruzada validada? de F2.1.
+La nueva prueba ejecuta el resolvedor real bajo hosrun con registros y lecturas de memoria
+exportados del recorrido de capturas. Recalcula perfil, runtime, direcci?n y user_data;
+compara clave, variante elegida, bindings/sharps y flatbuf con PC, sin compilar.
+El PS `0x55004400`, `request-14.me1req`, falla en AArch64 por `runtime info`.
+Su clave, firmas de recursos y flatbuf coinciden con PC. Evidencia conservada en
+`out/shader-package-corrected/hos-explain/sdmc/package-result.txt`.
+La representaci?n nativa de RuntimeInfo/HwFragmentRuntimeInfo sigue pendiente de corregir;
+la igualdad de tama?o externo no acredita los layouts internos de bitfields y uniones.
+
+Correcciones parciales probadas: hit compute condicionado a compatibilidad; expulsi?n y
+contabilidad al reemplazarlo, con vida compartida del handle anterior. El control muta un V#
+inline de un CS real sin cambiar la clave (user_data s? cambia): rechaza en modo estricto sin
+traducir, compila una variante para el control, restaura estado, compatibilidad y contabilidad.
+El control indirecto con user_data intacto sigue pendiente: ese recorrido no lo ejercit?.
+Los 23 controles de cantidades internas manipuladas recalculan el SHA-256 exterior y
+rechazan con diagn?stico de l?mite antes de reservas de secuencias, mapas y flatbuf.
+Logs: `mutation.txt`, `limits.txt` y `id-validation.txt` en el directorio anterior.
+
+El contrato usado es Vulkan sin MSL, igual en PC y Switch. El generador distingue MSL e
+incluye las fuentes/cabeceras y el archivo SPIRV-Cross efectivamente enlazado cuando est?
+habilitado. La mutaci?n sint?tica de cabecera y biblioteca cambia ese contrato; esto no
+valida la ejecuci?n de MSL. F2.2 permanece pausado hasta cerrar el resolvedor AArch64.
+No se publica esta correcci?n como paquete portable validado ni se transfiere por FTP.

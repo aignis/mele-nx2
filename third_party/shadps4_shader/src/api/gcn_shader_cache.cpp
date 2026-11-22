@@ -111,7 +111,17 @@ struct Reader {
     const u8* p;
     size_t size;
     size_t off = 0;
-    bool ok = true;
+    bool ok = true, limited = false;
+    size_t allocation_left = 32u * 1024u * 1024u;
+    bool Count(size_t n, size_t maximum, size_t wire_bytes, size_t alloc_bytes) {
+        if (!ok) return false;
+        if (n > maximum || (alloc_bytes && n > allocation_left / alloc_bytes)) {
+            limited = true; ok = false; return false;
+        }
+        if (wire_bytes && n > (size - off) / wire_bytes) { ok = false; return false; }
+        allocation_left -= n * alloc_bytes;
+        return true;
+    }
 
     bool Raw(void* dst, size_t n) {
         if (!ok || n > size - off) {
@@ -133,14 +143,14 @@ struct Reader {
     template <size_t N> void Pod(std::bitset<N>& b) { Bits(b); }
     // `max` bounds the element count (fixed-capacity containers, corrupt input).
     template <typename C>
-    void Seq(C& c, size_t max = SIZE_MAX) {
+    void Seq(C& c, size_t max = 1u << 20) {
         using T = std::remove_cvref_t<decltype(*c.data())>;
         static_assert(std::is_trivially_copyable_v<T>);
         u32 bytes = 0;
         Pod(bytes);
         u32 n = 0;
         Pod(n);
-        if (!ok || bytes != sizeof(T) || n > max || size_t(n) * sizeof(T) > size - off) {
+        if (bytes != sizeof(T) || !Count(n, max, sizeof(T), sizeof(T))) {
             ok = false;
             return;
         }
@@ -152,7 +162,7 @@ struct Reader {
     void Str(std::string& s) {
         u32 n = 0;
         Pod(n);
-        if (!ok || n > size - off) {
+        if (!Count(n, 1u << 20, 1, 1)) {
             ok = false;
             return;
         }
@@ -189,12 +199,13 @@ void ReadMap(Reader& r, std::map<K, V>& m) {
     m.clear();
     u32 n = 0;
     r.Pod(n);
+    if (!r.Count(n, 4096, sizeof(K) + sizeof(V) + 8, sizeof(std::pair<const K,V>) + 64)) return;
     for (u32 i = 0; i < n && r.ok; i++) {
         K k{};
         V v{};
         r.Pod(k);
         r.Pod(v);
-        m.emplace(k, v);
+        if (r.ok) m.emplace(k, v);
     }
 }
 
@@ -301,6 +312,7 @@ void ReadInfo(Reader& r, Info& info) {
     u32 n = 0;
     r.Pod(n);
     info.gs_copy_data.attr_map.clear();
+    if (!r.Count(n, 256, 24, 80)) return;
     for (u32 i = 0; i < n && r.ok; i++) {
         u32 k{};
         IR::Attribute a{};
@@ -451,7 +463,7 @@ GCN_API gcn_status gcn_shader_serialize(const gcn_shader* s, void** out_data, si
 
 GCN_API gcn_status gcn_shader_deserialize(const void* data, size_t size, uint64_t code_addr,
                                           gcn_shader** out, char* err, size_t err_size) {
-    if (!data || !out) {
+    if (!data || !out || size > 16u * 1024u * 1024u) {
         CopyErr(err, err_size, "invalid arguments");
         return GCN_ERR_INVALID_ARG;
     }
@@ -480,6 +492,7 @@ GCN_API gcn_status gcn_shader_deserialize(const void* data, size_t size, uint64_
     auto& b = sh->msl_bindings;
     u32 nbuf = 0;
     r.Pod(nbuf);
+    if (!r.Count(nbuf, NUM_BUFFERS, 24, 96)) nbuf = 0;
     for (u32 i = 0; i < nbuf && r.ok; i++) {
         u32 k = 0;
         r.Pod(k);
@@ -498,10 +511,10 @@ GCN_API gcn_status gcn_shader_deserialize(const void* data, size_t size, uint64_
     r.Pod(trailer);
     if (!r.ok || trailer != kMagic || r.off != r.size ||
         sh->info.srt_info.flattened_bufsize_dw < NUM_USER_DATA_REGS) {
-        CopyErr(err, err_size, "truncated or corrupt shader blob");
+        CopyErr(err, err_size, r.limited ? "shader blob allocation/count limit" : "truncated or corrupt shader blob");
         return GCN_ERR_INVALID_ARG;
     }
-    if (sh->info.srt_info.flattened_bufsize_dw > (1u << 20)) {
+    if (!r.Count(sh->info.srt_info.flattened_bufsize_dw, 1u << 20, 0, 4)) {
         CopyErr(err, err_size, "excessive flattened user data");
         return GCN_ERR_INVALID_ARG;
     }

@@ -4,6 +4,7 @@ parser=argparse.ArgumentParser(description='Export and verify real ME1 shader va
 parser.add_argument('--root',type=Path,required=True,help='checkout with out/jobdump captures')
 parser.add_argument('--replay',type=Path,required=True)
 parser.add_argument('--out',type=Path,required=True)
+parser.add_argument('--probe-prefix',help='optional prefix for captured resolver request fixtures')
 a=parser.parse_args()
 root=a.root.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);exe=a.replay.resolve()
 menus=[root/f'out/jobdump/run-20261121-menu2/flip_{n}.me1cap' for n in (1686,1792,2066,2268)]
@@ -14,6 +15,7 @@ base=os.environ.copy()
 for k in list(base):
  if k.startswith('ME1_'):del base[k]
 base.update(ME1_REPLAY_DIAG='0',ME1_LIVE_CHAIN='1',ME1_VERIFY_MOVIE_DIRECT='1')
+if a.probe_prefix:base['ME1_SHADER_PROBE_PREFIX']=a.probe_prefix
 def run(name,args,env=None,ok=True):
  with (out/(name+'.txt')).open('w') as log:
   p=subprocess.run([str(exe),*map(str,args)],cwd=root,env=env or base,stdout=log,stderr=subprocess.STDOUT)

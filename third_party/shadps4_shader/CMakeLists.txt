@@ -43,22 +43,15 @@ set(GCN_SOURCES
 
 # Build identity for persistent shader caches (gcn_shader_cache_id): a hash of every source that
 # influences the translation output, regenerated whenever one of them changes.
-file(GLOB_RECURSE GCN_ID_INPUTS CONFIGURE_DEPENDS
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp ${CMAKE_CURRENT_SOURCE_DIR}/src/*.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/include/*.h
-    ${EXT}/sirit/src/*.cpp ${EXT}/sirit/src/*.h ${EXT}/sirit/include/*.h)
-file(GLOB GCN_ID_SPIRV_CROSS_INPUTS CONFIGURE_DEPENDS
-    ${GCN_SPIRV_CROSS_DIR}/spirv_*.cpp ${GCN_SPIRV_CROSS_DIR}/spirv_*.hpp
-    ${GCN_SPIRV_CROSS_DIR}/libspirv-cross.a)
-list(APPEND GCN_ID_INPUTS ${GCN_ID_SPIRV_CROSS_INPUTS})
-set(GCN_ID_LIST ${CMAKE_CURRENT_BINARY_DIR}/gcn_build_id_inputs.txt)
-string(REPLACE ";" "\n" GCN_ID_LIST_CONTENT "${GCN_ID_INPUTS}")
-file(CONFIGURE OUTPUT ${GCN_ID_LIST} CONTENT "${GCN_ID_LIST_CONTENT}\n")
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 get_filename_component(GCN_PROJECT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+set(GCN_ID_OPTIONS)
+if (GCN_BUILD_MSL)
+    list(APPEND GCN_ID_OPTIONS --spirv-cross-dir ${GCN_SPIRV_CROSS_DIR})
+endif()
 add_custom_target(gcn_content_id
     COMMAND ${Python3_EXECUTABLE} ${GCN_PROJECT_ROOT}/scripts/gcn_switch_build_id.py
-            ${GCN_PROJECT_ROOT} ${CMAKE_CURRENT_BINARY_DIR}/gcn_build_id.h
+            ${GCN_PROJECT_ROOT} ${CMAKE_CURRENT_BINARY_DIR}/gcn_build_id.h ${GCN_ID_OPTIONS}
     BYPRODUCTS ${CMAKE_CURRENT_BINARY_DIR}/gcn_build_id.h
     VERBATIM)
 list(APPEND GCN_SOURCES ${CMAKE_CURRENT_BINARY_DIR}/gcn_build_id.h)

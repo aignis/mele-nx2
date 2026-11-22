@@ -1025,6 +1025,7 @@ TranslatedShader translate_stage(const Capture& cap, const RegisterFile& regs,
     desc.read_ctx = const_cast<Capture*>(&cap);
     desc.flags = GCN_COMPILE_ALLOW_NO_FOOTER;
     std::memcpy(desc.user_data, result.user_data, sizeof(result.user_data));
+    shader_probe_regs=regs.data(); shader_probe_reg_count=regs.size();
     if (g_shader_package.resolve(&desc, &shader, error, sizeof(error)) != GCN_OK) {
         std::ostringstream msg;
         msg << label << ": GCN compilation failed at 0x" << std::hex << result.code_addr << ": " << error;
@@ -1760,11 +1761,16 @@ ComputeShader translate_cs(const Capture& cap, const RegisterFile& regs,
         : fnv1a(user_data, sizeof(user_data)));
     if (cache) {
         const auto hit = cache->compute.find(key);
-        if (hit != cache->compute.end()) {
+        if (hit != cache->compute.end() && gcn_shader_is_compatible(hit->second.handle, user_data,
+                &runtime, capture_read_guest, const_cast<Capture*>(&cap))) {
             hit->second.cache_job = cache->job;
             ++cache->hits;
             REPLAY_LOG << "  " << label << ": code=0x" << std::hex << code_addr << std::dec << " (cached)\n";
             return hit->second;
+        }
+        if(hit != cache->compute.end()) {
+            cache->resident -= hit->second.cache_bytes;
+            cache->compute.erase(hit); // preceding dispatches retain their shared lifetime
         }
     }
     if (cache) ++cache->misses;
@@ -1778,6 +1784,7 @@ ComputeShader translate_cs(const Capture& cap, const RegisterFile& regs,
     desc.read_ctx = const_cast<Capture*>(&cap);
     desc.flags = GCN_COMPILE_ALLOW_NO_FOOTER;
     std::memcpy(desc.user_data, user_data, sizeof(user_data));
+    shader_probe_regs=regs.data(); shader_probe_reg_count=regs.size();
     if (g_shader_package.resolve(&desc, &shader, error, sizeof(error)) != GCN_OK) {
         throw std::runtime_error(label + ": GCN CS compilation failed: " + std::string(error));
     }
@@ -1841,6 +1848,64 @@ struct CsStorageOutput {
     VkFormat format = VK_FORMAT_UNDEFINED;
     bool is_integer = false;
 };
+
+#if !defined(__SWITCH__)
+bool g_compute_mutation_done=false;
+void test_compute_cache_mutation(const Capture& cap,const RegisterFile& regs,const ComputeShader& original,ShaderCache* cache) {
+    if(!std::getenv("ME1_TEST_COMPUTE_MUTATION")||g_compute_mutation_done||!cap.mem||!cache)return;
+    uint64_t addr=0;uint32_t user[16]{};gcn_stage_from_regs(regs.data(),regs.size(),GCN_HW_CS,&addr,user);
+    gcn_profile profile{};gcn_profile_default_metal(&profile);profile.supports_fragment_shader_barycentric=true;
+    gcn_runtime_info runtime{};gcn_runtime_info_from_regs(regs.data(),regs.size(),GCN_HW_CS,GCN_SW_COMPUTE,&profile,&runtime);
+    std::vector<uint32_t> flat(original.info.flatbuf_size_dw);
+    std::vector<std::pair<uint64_t,uint64_t>> reads;
+    auto observe=[](void* p,uint64_t a,uint64_t n){static_cast<std::vector<std::pair<uint64_t,uint64_t>>*>(p)->emplace_back(a,n);};
+    gcn_shader_build_flatbuf_tracked(original.handle,user,capture_read_guest,const_cast<Capture*>(&cap),flat.data(),flat.size(),observe,&reads);
+    auto attempt=[&](const RegisterFile& altered,bool same_user,const std::function<void()>& restore) {
+        uint32_t changed_user[16]{};uint64_t code=0;gcn_stage_from_regs(altered.data(),altered.size(),GCN_HW_CS,&code,changed_user);
+        if(gcn_shader_is_compatible(original.handle,changed_user,&runtime,capture_read_guest,const_cast<Capture*>(&cap))) {restore();return false;}
+        const uint64_t resident=cache->resident;
+        ShaderKey before;bool found=false;
+        for(const auto& e:cache->compute)if(e.second.handle==original.handle){before=e.first;found=true;break;}
+        if(!found)throw std::runtime_error("mutation fixture original not cached");
+        const uint64_t compiles=g_shader_package.compiles;
+        const bool strict=g_shader_package.no_compile;g_shader_package.no_compile=true;
+        bool rejected=false;
+        try {auto wrong=translate_cs(cap,altered,"compute mutation missing variant",cache,false);}
+        catch(const ShaderPackageError& e){rejected=strstr(e.what(),"missing compatible variant")!=nullptr;}
+        g_shader_package.no_compile=strict;
+        if(!rejected||g_shader_package.compiles!=compiles)throw std::runtime_error("compute mutation used incompatible hit or compiled in strict mode");
+        auto variant=translate_cs(cap,altered,"compute mutation new variant",cache,false);
+        if(code!=addr||cache->compute.find(before)==cache->compute.end()||variant.handle==original.handle)throw std::runtime_error("compute mutation key changed or stale handle reused");
+        restore();
+        auto restored=translate_cs(cap,regs,"compute mutation restore",cache,false);
+        if(!gcn_shader_is_compatible(restored.handle,user,&runtime,capture_read_guest,const_cast<Capture*>(&cap))||cache->resident!=resident)
+            throw std::runtime_error("compute mutation failed to restore compatible variant/accounting");
+        g_compute_mutation_done=true;
+        std::cout<<"COMPUTE_MUTATION_PASS key_equal=1 user_data_equal="<<same_user<<" rejected_without_compile=1 resident_restored=1 previous_handle_alive=1\n";
+        return true;
+    };
+    for(uint32_t i=0;i<original.info.num_buffers;++i) {
+        gcn_buffer_binding binding{};gcn_shader_get_buffer(original.handle,i,&binding);if(binding.type!=GCN_BUFFER_GUEST)continue;
+        uint32_t sharp[4]{};if(!gcn_shader_fetch_buffer_sharp(original.handle,i,flat.data(),addr,sharp))continue;
+        for(auto range:reads)for(uint64_t off=0;off+16<=range.second&&off<1024*1024;off+=4) {
+            const uint64_t a=range.first+off;if(!cap.contains(a,16)||memcmp(cap.mem+a,sharp,16))continue;
+            uint8_t* word=const_cast<uint8_t*>(cap.mem+a+4);uint32_t saved=0;memcpy(&saved,word,4);
+            const uint32_t changed=saved^(4u<<16);memcpy(word,&changed,4);
+            struct Restore { uint8_t* p;uint32_t v;~Restore(){memcpy(p,&v,4);} } guard{word,saved};
+            if(attempt(regs,true,[&]{memcpy(word,&saved,4);}))return;
+        }
+        // Captured CS may carry the V# directly in SGPRs. It still has exactly the same
+        // cache key: code/runtime remain unchanged while the descriptor input changes.
+        for(size_t slot=0;slot+4<=16;++slot)if(!memcmp(user+slot,sharp,16)) {
+            const auto start=std::search(regs.begin(),regs.end(),user,user+16);
+            if(start==regs.end())continue;
+            RegisterFile altered=regs;altered[size_t(start-regs.begin())+slot+1]^=4u<<16;
+            if(attempt(altered,false,[]{}))return;
+        }
+    }
+}
+
+#endif
 
 struct ComputePassResources {
     std::vector<VkShaderModule> modules;
@@ -5128,8 +5193,17 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
             label << "CS[" << std::hex << d.code_addr << "]";
             d.regs.expand(regs);
             compute_shaders.push_back(translate_cs(cap, regs, label.str(), opt.cache, opt.emit_files));
+#if !defined(__SWITCH__)
+            test_compute_cache_mutation(cap,regs,compute_shaders.back(),opt.cache);
+#endif
         }
     }
+#if !defined(__SWITCH__)
+    if(std::getenv("ME1_TEST_COMPUTE_MUTATION_ONLY")) {
+        if(!g_compute_mutation_done)throw std::runtime_error("no indirect compute mutation exercised");
+        return "compute-mutation-only";
+    }
+#endif
     REPLAY_MARK("REPLAY_COMPUTE_SHADERS_COMPILED");
     std::string output_path = opt.output_path;
     if (output_path.empty() && opt.emit_files)
@@ -5425,6 +5499,7 @@ int run_job_seq(const std::vector<std::string>& paths) {
         lift_render_set_sink(nullptr, nullptr);
         std::cout << "JOB_SEQ " << arg << (dropped ? std::string(" (compute-only)") : " frame_hash=" + renderer.last_hash) << std::endl;
     }
+    if(std::getenv("ME1_TEST_COMPUTE_MUTATION")&&!g_compute_mutation_done)throw std::runtime_error("no indirect compute descriptor mutation exercised");
     return renderer.error.empty() ? 0 : 1;
 }
 int run_work_bench(const char* path, bool recovery = false, bool oversized = false) {

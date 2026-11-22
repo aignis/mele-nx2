@@ -4,14 +4,33 @@ from pathlib import Path
 import sys
 
 
-root, output = map(Path, sys.argv[1:])
+import argparse
+parser = argparse.ArgumentParser()
+parser.add_argument("root", type=Path)
+parser.add_argument("output", type=Path)
+parser.add_argument("--spirv-cross-dir", type=Path)
+args = parser.parse_args()
+root, output = args.root.resolve(), args.output.resolve()
 translator = root / "third_party/shadps4_shader"
 inputs = [root / "runtime/switch/Makefile.gcnlib", Path(__file__)]
 for folder in ("src", "include", "externals/sirit", "externals/fmt", "externals/magic_enum", "externals/boost"):
     inputs.extend(path for path in (translator / folder).rglob("*")
                   if path.suffix in {".c", ".cpp", ".cc", ".h", ".hpp", ".inc", ".inl"})
 inputs.extend((root / "runtime/switch/gcn_shim").rglob("*.h"))
+# Shared Vulkan-only builds omit SPIRV-Cross. MSL builds have a separate contract
+# that includes the actual headers/sources and linked archive.
+external = []
+if args.spirv_cross_dir:
+    cross = args.spirv_cross_dir.resolve()
+    archive = cross / "libspirv-cross.a"
+    if not archive.is_file():
+        raise SystemExit("MSL identity requires libspirv-cross.a")
+    external = sorted(p for p in cross.rglob("*") if p.suffix in {".cpp", ".h", ".hpp", ".a"})
 digest = hashlib.sha256()
+digest.update(b"msl1" if external else b"vk-nomsl")
+for path in external:
+    digest.update(path.relative_to(cross).as_posix().encode() + b"\0")
+    digest.update(hashlib.sha256(path.read_bytes()).digest())
 for path in sorted(set(inputs), key=lambda path: path.relative_to(root).as_posix()):
     digest.update(path.relative_to(root).as_posix().encode())
     digest.update(b"\0")

@@ -1,3 +1,4 @@
+void shader_probe_record(const gcn_compile_desc&, gcn_shader*);
 // Local precompiled GCN variants. Included after Sha256, inside the replay
 // namespace. Wire contract: LE u32 lengths, bounded strings/blobs, SHA-256 of
 // complete payload.
@@ -209,6 +210,7 @@ struct ShaderPackage {
       entries.push_back(std::move(e));
       save();
     }
+    shader_probe_record(*d, *shader);
     compiled.release();
     return rc;
   }
@@ -240,3 +242,5 @@ struct ShaderPackage {
   }
 };
 ShaderPackage g_shader_package;
+
+#include "shader_probe.h"

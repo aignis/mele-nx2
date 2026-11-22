@@ -1,5 +1,9 @@
 # Paquete local de shaders ME1 (fase 2)
 
+Estado rectificado tras revisi?n E2: PC probado; carga cruzada del resolvedor AArch64 pendiente.
+El roundtrip anterior no acredita la interpretaci?n nativa del runtime. Ver la rectificaci?n
+en la auditor?a y `out/shader-package-corrected/hos-explain/sdmc/package-result.txt`.
+
 El replay usa `gcn_shader_serialize/deserialize` para conservar SPIR-V, tablas de recursos,
 programa SRT, fetch shader y StageSpecialization. La consulta precede a las dos llamadas a
 `gcn_compile`, VS/PS y CS, tanto en PC como en Switch. Los recursos se reconstruyen por draw.
@@ -26,7 +30,7 @@ Un paquete corrupto o incompatible siempre falla expl?citamente.
 Banco completo, con paquetes y logs fuera de Git:
 
 ```powershell
-python out/wt-job-memory/scripts/validate_shader_package.py --root . --replay out/shader-package-check/me1_replay_final.exe --out out/shader-package-check/reproduced
+python out/wt-job-memory/scripts/validate_shader_package.py --root . --replay out/shader-package-corrected/me1_replay.exe --out out/shader-package-corrected/reproduced
 ```
 
 Incluye cuatro men?s 1686/1792/2066/2268, t?tulo alternado 1700/2500/4000/1700 y pel?cula
@@ -40,7 +44,8 @@ incompatible del mismo c?digo/etapas/runtime (conserva una variante y retira la 
 ## AArch64 y Switch
 
 ```bash
-bash out/wt-job-memory/scripts/check_shader_package_hosrun.sh   /mnt/v/masseffect/me1-sw2/out/shader-package-check/corpus.me1spk   /tmp/me1-hos-build/src/hosrun /tmp/me1-package-check
+bash out/wt-job-memory/scripts/check_shader_package_hosrun.sh   /mnt/v/masseffect/me1-sw2/out/shader-package-corrected/corpus.me1spk   /tmp/me1-hos-build/src/hosrun /tmp/me1-package-check \
+  /mnt/v/masseffect/me1-sw2/out/shader-package-corrected/requests
 ```
 
 Usa el archivo `.a` reproducible del mismo worktree, no una biblioteca del checkout ra?z.
@@ -86,3 +91,23 @@ Los 16 jobs conservan sus hashes desde el paquete con `compiles=0 hits=112 misse
 Los 26 targets de 1686/2268 coinciden con las referencias anteriores. Los 112 blobs
 pasan el roundtrip AArch64 y todos los controles negativos pasan. Logs locales en
 `out/shader-package-check`. La ejecuci?n gr?fica en consola est? pendiente.
+
+
+### Controles a?adidos tras E2
+
+```powershell
+python out/wt-job-memory/scripts/test_shader_blob_limits.py --package out/shader-package-corrected/corpus.me1spk --replay out/shader-package-corrected/me1_replay.exe --out out/shader-package-corrected/limits
+python out/wt-job-memory/scripts/test_gcn_build_id.py
+```
+
+`--probe-prefix` en el banco `validate_shader_package.py` exporta registros y lecturas
+usadas por clave/compatibilidad/recursos/flatbuf. El cuarto argumento del banco hosrun
+selecciona el directorio de esas solicitudes. El banco ejecuta `ShaderPackage::resolve`
+y compara claves, variante, recursos y flatbuf, adem?s del roundtrip.
+Actualmente detecta el rechazo por runtime nativo de `request-14` en AArch64; no se da por
+pasada la carga cruzada. `ME1_TEST_COMPUTE_MUTATION=1` y
+`ME1_TEST_COMPUTE_MUTATION_ONLY=1` ejecutan el control de V# inline con clave compute
+intacta en `--job-seq` y paran antes de crear el contexto Vulkan.
+El paquete usado en ese control necesita una salida `ME1_SHADER_EXPORT` distinta para
+conservar la variante mutada como artefacto local. La fase estricta exige cero traducciones;
+solo despu?s se habilita una traducci?n de control para probar reemplazo y restauraci?n.
