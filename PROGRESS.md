@@ -2278,3 +2278,8 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - Relift completo preservado como REVIEW_BLOCKED. Solo7 funciones sinteticas
   nuevas tras341; sin NRO del juego/FTP. Revision previa al proximo relift,
   Horizon/ciclos por usuario y semantica completa del juego siguen pendientes.
+
+
+## 2026-11-23 E1: NRO dirigido PF/OF/ABI para revision (sin transferencia)
+
+Rama e1/pfof-directed-nro desde f4350bd. Entrega y comandos en docs/pfof-directed-sd.md; evidencia out/pfof-directed-sd-review. ID pfof-sd-8393645b243dd74b, SHA256 NRO 1a91b093e7d9f1442c2b6dd988495dc90de0805b6e89d139f5d7d7c2c56839d2. Boot libnx sin consoleInit, contextos/puentes reales y bancos existentes, informes SD por ejecucion y marcador tras cierre comprobado de los registros. Dos hosrun PASS: ABI errors0, emitidos HLE24/indirect24/OF72/state15/opposite16 y FP36/36. Siete negativos del comparador rechazados; FP2 positivos/3 negativos y ABI PC1 positivo/3 negativos conservados. Enlace guardado27 LOAD/143 miembros y controles estaticos PASS. 282 artefactos v2 intactos y tres relifts REVIEW_BLOCKED. Sin FTP ni Horizon, sin rendimiento/ciclos ni nuevo corpus del juego. Revision previa a transferencia pendiente.

@@ -1,7 +1,7 @@
 ﻿"""Build small emitted producer/consumer and state fixtures, not the game corpus."""
 import argparse,json,struct,subprocess,sys,hashlib
 from pathlib import Path
-root=Path(__file__).resolve().parents[1];p=argparse.ArgumentParser();p.add_argument('--lifter',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False)
+root=Path(__file__).resolve().parents[1];p=argparse.ArgumentParser();p.add_argument('--lifter',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--directed-of',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False)
 image=bytearray(0x10000);lines=['.section __TEXT,__recomp_guest,regular,pure_instructions'];specs=[]
 def fn(pc,parts,blocks=()):
  entry=pc;lines.extend(['.globl _fn_0x%x'%entry,'_fn_0x%x:'%entry])
@@ -14,7 +14,12 @@ def producer(entry,fp):
  at=entry+sum(len(bytes.fromhex(x)) for x in parts)
  parts+=['e8'+struct.pack('<i',0x7777-at-5).hex(),'b900200000','ffe1'];fn(entry,parts)
 producer(0x1000,True);producer(0x1100,False)
-fn(0x2000,['0f9a4704','b844332211','bbddccbbaa','0f4ac3','894708','7a06','c6470500','eb04','c6470501','c3'],[0x2016,0x201c,0x2020])
+consumer=['0f9a4704','b844332211','bbddccbbaa','0f4ac3','894708','7a06','c6470500','eb04','c6470501']
+blocks=[0x2016,0x201c,0x2020]
+if a.directed_of:
+ consumer+=['0f90470c','b844332211','bbddccbbaa','0f40c3','894710','7006','c6471400','eb04','c6471401']
+ blocks += [0x2036,0x203c,0x2040]
+fn(0x2000,consumer+['c3'],blocks)
 for pc,df in [(0x3000,'fd'),(0x3100,'fc')]:fn(pc,['dd07','0f6f4708','0fae5710',df,'c3'])
 fn(0x3200,['d9fc','dd5718','0f7f4720','0fae5f28','9c','8f4730','d97f38','c3'])
 lines+=['.globl _fn_0x7777','_fn_0x7777:','    adrp x0, _shim_review_crossing@PAGE','    add  x0, x0, _shim_review_crossing@PAGEOFF','    movz x1, #0x7777','    b    _recomp_call_shim']

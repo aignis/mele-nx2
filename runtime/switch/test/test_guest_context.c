@@ -37,6 +37,10 @@ int probe_check_registers(const uint64_t *state,void *expected,uint64_t x18) {
     require(!bad,"accessor GPR/vector/x18");return bad!=0;
 }
 void *recomp_lookup_guest(uint64_t target) {
+#ifdef LIFT_DIRECTED_BANK
+    extern int directed_fp_phase;extern void directed_fp_entry(void);
+    if(directed_fp_phase)return (void*)directed_fp_entry;
+#endif
 #ifdef LIFT_EMITTED_CONTEXT_GATE
     if(target==0x2000) {extern void _fn_0x2000(void);return (void*)_fn_0x2000;}
 #endif
@@ -82,6 +86,7 @@ void host_shim_hit(uint64_t tag) {
 }
 #ifdef LIFT_EMITTED_CONTEXT_GATE
 extern void _fn_0x1000(void),_fn_0x1100(void),_fn_0x2000(void),_fn_0x3000(void),_fn_0x3100(void),_fn_0x3200(void);
+static unsigned emitted_of_checks;
 static unsigned emitted_hle,emitted_jumps,opposite_seen,state_checks,emitted_done[3];
 void _shim_review_crossing(void) { abort(); } /* address is passed to the real bridge */
 void review_emitted_jump(void) {
@@ -114,11 +119,23 @@ static void emitted_state(uint64_t who,int seed) {
 static void emitted_cross(uint64_t who) {
     uint64_t off=0x500000+who*0x100,fs=0x1000+who*0x200;uint32_t *m=(void*)(guest+off);
     for(int mode=0;mode<2;mode++) {
-      memset(m,0,64);m[0]=mode==0?(who==1?0x7fc00000u:0u):(who==1?2u:0u);
+      memset(m,0,64);m[0]=mode==0?(who==1?0x7fc00000u:0u):(who==1?
+#ifdef LIFT_DIRECTED_OF
+      0x7fffffffu
+#else
+      2u
+#endif
+      :0u);
       call_guest_cb(mode==0?(void*)_fn_0x1000:(void*)_fn_0x1100,(uint64_t)guest,fs,0x5100000+who*0x1000,off,0,0);
       require(((uint8_t*)m)[4]==(who==1),"emitted producer->shim/yield->SETP memory");
       require(((uint8_t*)m)[5]==(who==1),"emitted JP across basic blocks");
       require(m[2]==(who==1?0xaabbccddu:0x11223344u),"emitted CMOVP after indirect_jump");
+#ifdef LIFT_DIRECTED_OF
+      unsigned of=mode==1&&who==1;emitted_of_checks+=3;
+      require(((uint8_t*)m)[12]==of,"emitted producer->shim/yield->SETO memory");
+      require(((uint8_t*)m)[20]==of,"emitted JO across basic blocks");
+      require(m[4]==(of?0xaabbccddu:0x11223344u),"emitted CMOVO after indirect_jump");
+#endif
     }
 }
 #endif
@@ -152,6 +169,11 @@ uint64_t probe_worker(uint64_t who) {
 #ifdef LIFT_EMITTED_CONTEXT_GATE
         emitted_cross(who);
         emitted_state(who,0);
+#ifdef LIFT_DIRECTED_OF
+        // Overflow input 0x7fffffff+1 also produces AF=1. Verify it, then
+        // restore the AF=0 setup expected by the separate adapter on next turn.
+        require(cpu->af==(who==1),"emitted overflowing ADD AF");cpu->af=0;
+#endif
 #endif
     }
 #ifdef LIFT_EMITTED_CONTEXT_GATE
@@ -165,7 +187,7 @@ static void *host_thread(void *unused) {
     return NULL;
 }
 int main(void) {
-#ifdef __SWITCH__
+#if defined(__SWITCH__) && !defined(LIFT_DIRECTED_BANK)
     fsdevMountSdmc();freopen("sdmc:/guest-context-result.txt","w",stdout);
     freopen("sdmc:/guest-context-errors.txt","w",stderr);setvbuf(stdout,NULL,_IONBF,0);
     puts("OS_THREAD_CASE PC_only; cooperative fibers and real Switch objects below");
@@ -189,6 +211,10 @@ int main(void) {
     printf("GUEST_CONTEXT_ABI errors=%u accessor=all_GPR_vector_NZCV_FP fibers=3 callbacks=%u dispatches=%u HLE=%u external=%u reuse=1\n",errors,callbacks,dispatches,hle_calls,externals);
 #ifdef LIFT_EMITTED_CONTEXT_GATE
     require(emitted_hle==24&&emitted_jumps==24&&state_checks==15&&opposite_seen>0,"all emitted crossings/state checks exercised");
+    #ifdef LIFT_DIRECTED_OF
+    require(emitted_of_checks==72,"all OF consumers exercised");
+    printf("EMITTED_OF_GATE errors=%u decisions=%u\n",errors,emitted_of_checks);
+#endif
     printf("EMITTED_CONTEXT_GATE errors=%u HLE=%u indirect_jump=%u state=%u opposite=%u\n",errors,emitted_hle,emitted_jumps,state_checks,opposite_seen);
 #endif
     free(guest);return errors?1:0;
