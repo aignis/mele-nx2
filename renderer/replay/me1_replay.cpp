@@ -4756,6 +4756,9 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
                                               fb.data(), fb.size())) continue;
                 DispatchImageInfo di;
                 di.seq = dsn.seq;
+                di.copy_shader = sha256_hex(std::string(reinterpret_cast<const char*>(cs.spirv.data()), cs.spirv.size()*4)) == "f222aefb35c14b6133adb8093b022040f1c890b370f2eff67e72be9761365660";
+                di.copy_words = fb.size() > 6 ? fb[6] : 0;
+                di.copy_invocations = uint64_t(dsn.dims[0]) * dsn.dims[1] * dsn.dims[2] * 64;
                 for (size_t b = 0; b < cs.buffers.size(); ++b) {
                     if (cs.buffers[b].type != GCN_BUFFER_GUEST) continue;
                     uint32_t vs4[4]{};
@@ -4763,6 +4766,9 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
                     if (!gcn_shader_fetch_buffer_sharp(cs.handle, static_cast<uint32_t>(b), fb.data(), cs.code_addr, vs4)) continue;
                     gcn_decode_buffer(vs4, &bd);
                     if (!bd.valid || !bd.base_address || !bd.size_bytes) continue;
+                    if (di.copy_shader && di.buffers.empty() && !cs.buffers[b].is_written && cap.contains(bd.base_address, 4)) {
+                        auto first = cap.read(bd.base_address, 4); std::memcpy(&di.copy_bound, first.data(), 4);
+                    }
                     di.buffers.push_back({bd.base_address, bd.size_bytes, cs.buffers[b].is_written});
                 }
                 for (size_t im = 0; im < cs.images.size(); ++im) {

@@ -57,6 +57,9 @@ struct ChainImageCache {
 // produced by compute work the chain does not execute yet.
 struct DispatchImageInfo {
     uint32_t seq = 0;
+    bool copy_shader = false;
+    uint64_t copy_invocations = 0;
+    uint32_t copy_words = 0, copy_bound = 0;
     struct Img { uint64_t base = 0; uint32_t width = 0, height = 0, format = 0; bool storage = false; };
     std::vector<Img> images;
     struct Buf { uint64_t base = 0, size = 0; bool written = false; };
@@ -352,9 +355,68 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         vkGetPhysicalDeviceProperties(physical, &props);
         const uint32_t push_size = std::min<uint32_t>(static_cast<uint32_t>(sizeof(gcn_push_data)), props.limits.maxPushConstantsSize);
 
+        struct CopyVerify { uint32_t seq; size_t bytes; VkBufferResource src, dst; };
+        std::vector<CopyVerify> copy_verify;
+        std::map<uint64_t, ChainImage> copied_surfaces;
+        using CopyViewKey = std::tuple<uint64_t,uint32_t,uint32_t>;
+        std::map<CopyViewKey, ChainImage> copied_views;
+        std::map<uint64_t, uint64_t> copy_versions;
+        std::map<CopyViewKey, uint64_t> view_versions;
+        size_t dispatch_cursor = 0;
+        uint32_t copied_dispatches = 0;
+        const auto apply_dispatches_before = [&](uint32_t seq, size_t draw_index) {
+            if (!cs_info) return;
+            while (dispatch_cursor < cs_info->size() && (*cs_info)[dispatch_cursor].seq < seq) {
+                const DispatchImageInfo& d = (*cs_info)[dispatch_cursor++];
+                for (const auto& b : d.buffers) if (b.written) for (auto& kv : copied_surfaces) {
+                    const uint64_t n = uint64_t(kv.second.width) * kv.second.height * 4;
+                    if (b.base < kv.first + n && kv.first < b.base + b.size) kv.second.written = false;
+                }
+                for (const auto& im : d.images) if (im.storage) for (auto& kv : copied_surfaces)
+                    if (im.base == kv.first) kv.second.written = false;
+                if (!d.copy_shader || d.buffers.size() != 3 || d.buffers[0].written || d.buffers[1].written || !d.buffers[2].written) continue;
+                const auto& source = d.buffers[1]; const auto& dest = d.buffers[2];
+                if ((source.base <= dest.base ? dest.base - source.base < source.size : source.base - dest.base < dest.size) || source.size != dest.size || source.size == 0 || source.size % 4 || d.copy_words != source.size/4 || d.copy_bound < d.copy_words || d.copy_invocations < d.copy_words) continue;
+                const int src_id = registry.find_color(source.base, static_cast<uint32_t>(draw_index));
+                if (src_id < 0) continue;
+                ChainImage& src = images[src_id];
+                if (!src.written || src.format != VK_FORMAT_B10G11R11_UFLOAT_PACK32 || uint64_t(src.width)*src.height*4 != source.size) continue;
+                auto found = copied_surfaces.find(dest.base);
+                if (found == copied_surfaces.end()) {
+                    ChainImage ci{}; ci.width = src.width; ci.height = src.height; ci.format = src.format; ci.aspect = VK_IMAGE_ASPECT_COLOR_BIT;
+                    VkImageResource made = make_image(device, physical, ci.width, ci.height, ci.format, VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_SAMPLED_BIT);
+                    ci.image = made.image; ci.memory = made.memory; ci.view = made.view;
+                    found = copied_surfaces.emplace(dest.base, ci).first;
+                    cleanup.push_back([&, made] { vkDestroyImageView(device,made.view,nullptr); vkDestroyImage(device,made.image,nullptr); vkFreeMemory(device,made.memory,nullptr); });
+                }
+                ChainImage& dst = found->second;
+                if (dst.width != src.width || dst.height != src.height || dst.format != src.format) continue;
+                to_layout(src, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, true);
+                to_layout(dst, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, dst.written);
+                VkImageCopy region{}; region.srcSubresource = {VK_IMAGE_ASPECT_COLOR_BIT,0,0,1}; region.dstSubresource = region.srcSubresource; region.extent = {src.width,src.height,1};
+                vkCmdCopyImage(cmd, src.image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, dst.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+                dst.written = true;
+                ++copy_versions[dest.base];
+#if !defined(__SWITCH__)
+                if (std::getenv("ME1_VERIFY_CHAIN_COPY")) {
+                    const size_t bytes = size_t(src.width)*src.height*4;
+                    auto a = track_buffer(make_buffer(device,physical,bytes,VK_BUFFER_USAGE_TRANSFER_DST_BIT,host));
+                    auto b = track_buffer(make_buffer(device,physical,bytes,VK_BUFFER_USAGE_TRANSFER_DST_BIT,host));
+                    to_layout(dst, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, true);
+                    VkBufferImageCopy c{}; c.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT,0,0,1}; c.imageExtent = {src.width,src.height,1};
+                    vkCmdCopyImageToBuffer(cmd,src.image,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,a.buffer,1,&c);
+                    vkCmdCopyImageToBuffer(cmd,dst.image,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,b.buffer,1,&c);
+                    copy_verify.push_back({d.seq,bytes,a,b});
+                }
+#endif
+                ++copied_dispatches;
+                std::cout << "CHAIN_COPY seq=" << d.seq << " src=0x" << std::hex << source.base << " dst=0x" << dest.base << std::dec << " size=" << src.width << "x" << src.height << " before_draw=" << draw_index << "\n";
+            }
+        };
         // ---- per draw: resources, pipeline, recorded commands ------------------------------------------------------
         for (size_t i = 0; i < draws.size(); ++i) {
             const DrawPipeline& d = draws[i];
+            if (d.snap) apply_dispatches_before(d.snap->seq, i);
             const RtDraw& r = rt[i];
             if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE")) { std::fprintf(stderr, "chain draw %zu\n", i); std::fflush(stderr); }
             const DrawTargets& t = targets[i];
@@ -448,7 +510,38 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     if (im.valid && im.base_address) sampled_bases.insert(im.base_address);
                     const uint32_t binding = ps.image_bindings[k].spirv_binding;
                     VkDescriptorImageInfo ii{VK_NULL_HANDLE, dummy_tex.view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
-                    if (im.valid && im.base_address && k < ps.image_fetched.size() && ps.image_fetched[k] &&
+                    auto copied = copied_surfaces.find(im.base_address);
+                    if (copied != copied_surfaces.end() && copied->second.written && im.valid && im.type == 9 && im.width <= copied->second.width && im.height <= copied->second.height && gcn_image_vk_format(im) == copied->second.format) {
+                        ChainImage* selected = &copied->second;
+                        if (im.width != selected->width || im.height != selected->height) {
+                            const CopyViewKey view_key{im.base_address, im.width, im.height};
+                            auto view = copied_views.find(view_key);
+                            if (view == copied_views.end()) {
+                                ChainImage ci{}; ci.width=im.width; ci.height=im.height; ci.format=selected->format; ci.aspect=VK_IMAGE_ASPECT_COLOR_BIT;
+                                VkImageResource made = make_image(device,physical,ci.width,ci.height,ci.format,VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT);
+                                ci.image=made.image; ci.memory=made.memory; ci.view=made.view;
+                                view=copied_views.emplace(view_key,ci).first;
+                                cleanup.push_back([&, made] { vkDestroyImageView(device,made.view,nullptr); vkDestroyImage(device,made.image,nullptr); vkFreeMemory(device,made.memory,nullptr); });
+                            }
+                            ChainImage& cropped = view->second;
+                            if (view_versions[view_key] != copy_versions[im.base_address]) {
+                                to_layout(*selected,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,true);
+                                to_layout(cropped,VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,cropped.written);
+                                VkImageCopy region{}; region.srcSubresource={VK_IMAGE_ASPECT_COLOR_BIT,0,0,1}; region.dstSubresource=region.srcSubresource;
+                                region.extent={im.width,im.height,1};
+                                vkCmdCopyImage(cmd,selected->image,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,cropped.image,VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,1,&region);
+                                cropped.written=true; view_versions[view_key]=copy_versions[im.base_address];
+                            }
+                            selected=&cropped;
+                        }
+                        ChainImage& src = *selected;
+                        to_layout(src, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, true);
+                        VkImageViewCreateInfo vi{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO}; vi.image=src.image; vi.viewType=VK_IMAGE_VIEW_TYPE_2D; vi.format=src.format;
+                        vi.components=gcn_component_mapping(im); vi.subresourceRange={VK_IMAGE_ASPECT_COLOR_BIT,0,1,0,1};
+                        VkImageView v=VK_NULL_HANDLE; vk_check(vkCreateImageView(device,&vi,nullptr,&v), "copy sample view");
+                        cleanup.push_back([&,v] { vkDestroyImageView(device,v,nullptr); }); ii.imageView=v; ++stats.rt_sampled;
+                        std::cout << "CHAIN_COPY_READ draw=" << i << " base=0x" << std::hex << im.base_address << std::dec << "\n";
+                    } else if (im.valid && im.base_address && k < ps.image_fetched.size() && ps.image_fetched[k] &&
                         im.width && im.height && im.type == 9) {
                         const int hit = registry.find_color(im.base_address, static_cast<uint32_t>(i));
                         bool is_attachment = false;
@@ -914,6 +1007,16 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         vk_check(vkQueueSubmit(ctx.queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit(chain)");
         vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(chain)");
 
+#if !defined(__SWITCH__)
+        for (const auto& v : copy_verify) {
+            void *a = nullptr, *b = nullptr;
+            vk_check(vkMapMemory(device,v.src.memory,0,v.bytes,0,&a), "copy verify src");
+            vk_check(vkMapMemory(device,v.dst.memory,0,v.bytes,0,&b), "copy verify dst");
+            const bool equal = std::memcmp(a,b,v.bytes) == 0;
+            std::cout << "CHAIN_COPY_VERIFY seq=" << v.seq << " bytes=" << v.bytes << " equal=" << equal << " sha=" << sha256_hex(std::string(static_cast<char*>(a),v.bytes)) << "\n";
+            vkUnmapMemory(device,v.src.memory); vkUnmapMemory(device,v.dst.memory);
+        }
+#endif
         std::string hash;
         uint32_t last_draw_best = 0;
         const Dump* best_dump = nullptr;
@@ -1010,7 +1113,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
 #endif
         REPLAY_SUMMARY << "CHAIN_SUMMARY draws=" << stats.draws << " drawn=" << stats.drawn << " skipped=" << stats.skipped
                   << " tex_from_rt=" << stats.rt_sampled << " tex_from_guest=" << stats.guest_sampled
-                  << " tex_dummy=" << stats.dummy_sampled << " cube_ok=" << stats.cube_sampled << " cube_fail=" << stats.cube_failed << " dispatches_not_executed=" << stats.dispatches_seen << "\n";
+                  << " tex_dummy=" << stats.dummy_sampled << " cube_ok=" << stats.cube_sampled << " cube_fail=" << stats.cube_failed << " dispatches_copied=" << copied_dispatches << " dispatches_not_executed=" << (stats.dispatches_seen - copied_dispatches) << "\n";
         if (cache) {
             for (const RtEntry& e : registry.entries()) {
                 if (!persisted.count(e.id) || e.kind != 0) continue;
