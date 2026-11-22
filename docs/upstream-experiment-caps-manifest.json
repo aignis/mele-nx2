@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "name": "ME1-UPSTREAM-CAPS",
+  "branch": "e1/upstream-switch-experiment",
+  "base_commit": "773007b",
+  "purpose": "diagnostic capability query only; full GPU backend NRO not delivered",
+  "hardware_executed": false,
+  "submit_executed": false,
+  "ftp_transferred": false,
+  "static_validation": "PASS check_nro.py NRO plus matching patched ELF",
+  "query_reference": "shadPS4 9ac8b23 src/video_core/renderer_vulkan/vk_instance.cpp::CreateDevice",
+  "source_checkout_sha256": {
+    "renderer\\offscreen\\ouncevk_capabilities.cpp": "fcb09e133a6eda2df80ef9d60356acf395b9ea403814ac1faf811b037561ff22",
+    "scripts\\build_upstream_caps.sh": "6140910be0fb44222f03f3066bad963ebbebf3e2ce117944f55f2d438cb593b8",
+    "scripts\\preflight_upstream_switch.py": "e67330abae5e9cb909323b978606686262830903193ffee16766d798a9ae27e3"
+  },
+  "artifacts": {
+    "out\\upstream-switch-experiment\\caps\\ME1-UPSTREAM-CAPS-patched.elf": {
+      "bytes": 16040576,
+      "sha256": "b259a7d21611e9dd8f15e0b795c38073a131eb5a1c42ba499c3ffaa835f16179"
+    },
+    "out\\upstream-switch-experiment\\caps\\ME1-UPSTREAM-CAPS.nacp": {
+      "bytes": 16384,
+      "sha256": "d5656bee5b67767500b8d0bebbfec82129e7ad5cc4804b20cea7933bb1ce69ff"
+    },
+    "out\\upstream-switch-experiment\\caps\\ME1-UPSTREAM-CAPS.nro": {
+      "bytes": 9543736,
+      "sha256": "13ea4b77ead159f1e6ad0db5920f3f03af4048f6c1bc1f5a2d0140d98bd784a8"
+    },
+    "out\\upstream-switch-experiment\\caps\\static.txt": {
+      "bytes": 1250,
+      "sha256": "9f95a96335cbf316e9e9dfe3945cec1af12ebfcf67825119478e0a48780505e7"
+    },
+    "out\\upstream-switch-experiment\\caps\\hashes.txt": {
+      "bytes": 299,
+      "sha256": "74d00569b31d248e5692fff037237db98d8eecc05c63a12584ba58653700c94a"
+    },
+    "out\\upstream-switch-experiment\\caps\\pc-query.txt": {
+      "bytes": 30138,
+      "sha256": "9b193c88edde6271bc60d390b2bd2568ceb39b0b45f5548d93378ddfc9846442"
+    },
+    "out\\upstream-switch-experiment\\caps\\ME1-UPSTREAM-CAPS.elf": {
+      "bytes": 16040576,
+      "sha256": "a0d982c08d8d7dcdcbd2b89c3e57afa6568a93562dbc11d67ac80a5cfcf36d38"
+    }
+  },
+  "installed_driver_hashes": "13ea4b77ead159f1e6ad0db5920f3f03af4048f6c1bc1f5a2d0140d98bd784a8  ME1-UPSTREAM-CAPS.nro\nb259a7d21611e9dd8f15e0b795c38073a131eb5a1c42ba499c3ffaa835f16179  ME1-UPSTREAM-CAPS-patched.elf\n7e2643ffa1db263cae45ae3d3568fbab40e6ecd25838351035a622f1b583d15e  /opt/devkitpro/portlibs/switch2/lib/libouncevk.a\n",
+  "limits": [
+    "PC query exercised NVIDIA host driver; not OunceVK hardware evidence",
+    "API version in installed README is not proof of sparse/feature support",
+    "Guest nonidentity memory adapter required before submits; old identity PC prototype now guarded",
+    "No representative mixed submit, output comparison, stability or memory/performance evidence",
+    "NRO contains capability query only; preserves existing candidates"
+  ]
+}
