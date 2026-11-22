@@ -1,0 +1,101 @@
+{
+  "base": "c0ad00d",
+  "upstream": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa",
+  "scope": "creation + normal Vulkan transfers; no full BufferCache/guest shader/Switch",
+  "budget": {
+    "domain_bits": 32,
+    "page_bits": 14,
+    "pages": 262144,
+    "bda_table_bytes": 2097152,
+    "fault_bitmap_bytes": 32768,
+    "fault_download_bytes": 65536,
+    "original_cache_fixed_staging_bytes": 536870912,
+    "original_cache_fixed_download_bytes": 33554432,
+    "original_cache_fixed_ubo_bytes": 67108864,
+    "original_cache_fixed_device_stream_bytes": 134217728,
+    "original_cache_gds_bytes": 65536,
+    "original_cache_fixed_total_bytes_at_domain32": 774012928,
+    "original_cache_fixed_total_bytes_at_domain40": 1317142528,
+    "creation_microprobe_allocation_bytes_measured": 4440064,
+    "full_cache_instantiated": false,
+    "shader_bda_dereference_executed": false,
+    "guest_dispatch_executed": false
+  },
+  "files": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\docs\\upstream-nonsparse-creation.md",
+      "bytes": 9234,
+      "sha256": "b4261a6a45a8494d4c10dc636eb632f2ea6adbe1cd16240adcee923945067dc3"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\fetch_nonsparse_snapshot.py",
+      "bytes": 1506,
+      "sha256": "12d600729892dd412bfb0c1c9113a73c3e1d979b0358653a2b759c132e1db501"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\preflight_nonsparse_coherent.py",
+      "bytes": 3594,
+      "sha256": "0426efbcba2165afedd4a6579568ba5f064681e8cde2732f6978843be275b75b"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\scripts\\build_nonsparse_creation.py",
+      "bytes": 3147,
+      "sha256": "e0255d8c0aa54d7afea562f6852d69b3c42101bac2f376388511f1df9f48d345"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\renderer\\offscreen\\nonsparse_creation_probe.cpp",
+      "bytes": 9520,
+      "sha256": "9d4019ab82edd46b525704e08e13c59a958ce5aa0df396d44efe54e8864fc15c"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\source-manifest.json",
+      "bytes": 167490,
+      "sha256": "8cfede0a2fbca8aa0adba8c6e6bbc9bb8dd05c926ba10385fb0a1243935715c2"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-domain32\\results.json",
+      "bytes": 4334,
+      "sha256": "5b80ac981ce43e26057cd42c04939ddd95e20df6a0ec7b6efea27aaf4de185f4"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-domain32\\domain32.patch",
+      "bytes": 900,
+      "sha256": "6652e06bfa197f9f4027a282d2482f2cdc8a93ec1135fef5a45db1eca3ea2340"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-domain32\\header-closure.json",
+      "bytes": 262212,
+      "sha256": "d919a7117da6b94bbd7cc33f3e7f671891cc32b9c6a5ce05214920fb43d9c5bc"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-creation-v2\\budget.json",
+      "bytes": 714,
+      "sha256": "77786b2865d7169cde982169a86761bae094c78ffe6db15007f97a0b9e6892b7"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-creation-v2\\results.json",
+      "bytes": 5637,
+      "sha256": "26daa569a564cc64702de54b5b4a0cfcd7cd328a2ab2cedfac70a3a6cc5afdcf"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-creation-v2\\negative-skip-upload.json",
+      "bytes": 661,
+      "sha256": "cdd1905de20a4756c4f9e773b5cb02d551f1f9e627b4cc6ce4c86eebdc635a3a"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-creation-v2\\normal-creation.exe",
+      "bytes": 151552,
+      "sha256": "18c8d3641adc8b587fad5fdfceeb7c1c965fea1e533307d33bcd0594b2e384af"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\e2-buffer-fixes\\REPORT.md",
+      "bytes": 1567,
+      "sha256": "a8e7ddf59fa7869c7323f21d465765afff1ca816a67efee8a32dbfdd844dd53d"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\e2-buffer-fixes\\proposed.patch",
+      "bytes": 1487,
+      "sha256": "ee0180904fdbc5a67b41c61a60546d737a6b96e376f17bfc1981eb2ebbde14c3"
+    }
+  ]
+}
