@@ -1,4 +1,4 @@
-#include "compute_case.h"
+#include "fixture_bank.h"
 #include "guest_memory.h"
 #include "video_core/buffer_cache/buffer.h"
 #include "video_core/renderer_vulkan/vk_instance.h"
@@ -63,6 +63,8 @@ int main(int argc, char **argv) {
             if (!memory.Write(guest, buffer.mapped_data.data(), 8192))
                 throw std::runtime_error("GPU writeback range");
         }
+        if (argc == 2)
+            RunFixture(instance, scheduler, runtime, argv[1]);
         if (argc == 3)
             ComputeCase(instance, scheduler, runtime, argv[1], argv[2]);
         scheduler.Finish();

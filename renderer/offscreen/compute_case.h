@@ -60,96 +60,119 @@ struct CaseReader {
         return s;
     }
 };
-void ComputeCase(const Vulkan::Instance &instance, Vulkan::Scheduler &scheduler,
-                 Vulkan::Runtime &runtime, const char *request, const char *constant_file) {
-    CaseReader reader(request);
-    auto key = reader.Str();
-    reader.Str();
-    reader.Str();
-    reader.Str();
-    if (reader.U32() != 6 || reader.U32() != 5)
-        throw std::runtime_error("case is not compute");
-    reader.U32();
+struct CompiledCs {
+    CaseReader reader;
+    std::string key;
     AmdGpu::Regs regs{};
-    auto n = reader.U32();
-    if (n != AmdGpu::Regs::NumRegs)
-        throw std::runtime_error("register layout mismatch");
-    reader.Take(regs.reg_array.data(), n * 4);
-    auto &cs = regs.cs_program;
-    auto code_addr = cs.Address<uint64_t>();
-    Me1::GuestMemory guest;
     std::shared_ptr<std::vector<uint8_t>> code;
-    n = reader.U32();
-    if (n > 4096)
-        throw std::runtime_error("reads limit");
-    for (uint32_t i = 0; i < n; ++i) {
-        auto addr = reader.U64();
-        auto size = reader.U32();
-        auto ok = reader.U32();
-        if (size > 1024 * 1024)
-            throw std::runtime_error("read limit");
-        if (ok) {
-            auto data = std::make_shared<std::vector<uint8_t>>(size);
-            reader.Take(data->data(), size);
-            if (addr == code_addr && size > 8) {
-                if (code)
-                    throw std::runtime_error("duplicate full code");
-                code = data;
+    Shader::Info info;
+    Shader::Profile profile{};
+    Shader::Pools pools;
+    vk::UniqueShaderModule module;
+    std::array<vk::DescriptorPoolSize, 1> poolsizes{
+        {vk::DescriptorPoolSize{vk::DescriptorType::eStorageBuffer, 64}}};
+    std::unique_ptr<Vulkan::DescriptorHeap> heap;
+    vk::UniquePipelineCache cache;
+    std::unique_ptr<Vulkan::ComputePipeline> pipeline;
+    CompiledCs(const char *request, const Vulkan::Instance &instance, Vulkan::Scheduler &scheduler)
+        : reader(request) {
+        key = reader.Str();
+        reader.Str();
+        reader.Str();
+        reader.Str();
+        if (reader.U32() != 6 || reader.U32() != 5)
+            throw std::runtime_error("case is not compute");
+        reader.U32();
+        auto n = reader.U32();
+        if (n != AmdGpu::Regs::NumRegs)
+            throw std::runtime_error("register layout mismatch");
+        reader.Take(regs.reg_array.data(), n * 4);
+        auto &cs = regs.cs_program;
+        auto code_addr = cs.Address<uint64_t>();
+        Me1::GuestMemory guest;
+        n = reader.U32();
+        if (n > 4096)
+            throw std::runtime_error("reads limit");
+        for (uint32_t i = 0; i < n; ++i) {
+            auto addr = reader.U64();
+            auto size = reader.U32();
+            auto ok = reader.U32();
+            if (size > 1024 * 1024)
+                throw std::runtime_error("read limit");
+            if (ok) {
+                auto data = std::make_shared<std::vector<uint8_t>>(size);
+                reader.Take(data->data(), size);
+                if (addr == code_addr && size > 8) {
+                    if (code)
+                        throw std::runtime_error("duplicate full code");
+                    code = data;
+                }
             }
         }
+        if (!code || code->size() % 4 || reader.pos != reader.bytes.size())
+            throw std::runtime_error("missing bounded code");
+        guest.Map(code_addr, code);
+        auto code_span = guest.Translate(code_addr, code->size());
+        Shader::ShaderParams params{
+            .user_data = cs.user_data,
+            .code = std::span((const uint32_t *)code_span.data(), code_span.size() / 4),
+            .hash = XXH3_64bits(code_span.data(), code_span.size())};
+        info = Shader::Info(Shader::HwStage::Compute, Shader::SwStage::Compute, params);
+        info.pgm_base = code_addr;
+        Shader::RuntimeInfo rt{};
+        rt.hw_stage = Shader::HwStage::Compute;
+        rt.sw_stage = Shader::SwStage::Compute;
+        rt.props.num_user_data = cs.settings.num_user_regs;
+        rt.props.num_allocated_vgprs = cs.settings.num_vgprs * 4;
+        rt.props.fp_denorm_mode32 = cs.settings.fp_denorm_mode32;
+        rt.props.fp_denorm_mode16_64 = cs.settings.fp_denorm_mode64;
+        rt.props.fp_round_mode32 = cs.settings.fp_round_mode32;
+        rt.props.fp_round_mode16_64 = cs.settings.fp_round_mode64;
+        rt.props.dx10_clamp = cs.settings.dx10_clamp;
+        rt.hw.cs.workgroup_size = {cs.num_thread_x.full, cs.num_thread_y.full,
+                                   cs.num_thread_z.full};
+        rt.hw.cs.tgid_enable = {cs.IsTgidEnabled(0), cs.IsTgidEnabled(1), cs.IsTgidEnabled(2)};
+        rt.hw.cs.shared_memory_size = cs.SharedMemSize();
+        profile.supported_spirv = 0x00010600;
+        profile.subgroup_size = instance.SubgroupSize();
+        profile.support_int64 = instance.IsShaderInt64Supported();
+        profile.needs_buffer_offsets = false;
+        auto program = Shader::TranslateProgram(params.code, pools, info, rt, profile);
+        if (info.srt_info.walker_func || !info.images.empty() || !info.samplers.empty())
+            throw std::runtime_error("first cut only supports inline buffer descriptors");
+        info.RefreshFlatBuf();
+        Shader::Backend::Bindings bindings{};
+        auto spv = Shader::Backend::SPIRV::EmitSPIRV(profile, rt, program, bindings);
+        {
+            std::ofstream f("cs-original.spv", std::ios::binary);
+            f.write((char *)spv.data(), spv.size() * 4);
+        }
+        const auto device = instance.GetDevice();
+        auto made_module =
+            device.createShaderModuleUnique({.codeSize = spv.size() * 4, .pCode = spv.data()});
+        if (made_module.result != vk::Result::eSuccess)
+            throw std::runtime_error("shader module");
+        module = std::move(made_module.value);
+        heap = std::make_unique<Vulkan::DescriptorHeap>(instance, scheduler.GetWorkSemaphore(),
+                                                        poolsizes);
+        auto made_cache = device.createPipelineCacheUnique({});
+        if (made_cache.result != vk::Result::eSuccess)
+            throw std::runtime_error("pipeline cache");
+        cache = std::move(made_cache.value);
+        Vulkan::ComputePipeline::SerializationSupport serial{};
+        pipeline = std::make_unique<Vulkan::ComputePipeline>(instance, scheduler, *heap, profile,
+                                                             *cache, Vulkan::ComputePipelineKey{},
+                                                             info, *module, serial, false);
     }
-    if (!code || code->size() % 4 || reader.pos != reader.bytes.size())
-        throw std::runtime_error("missing bounded code");
-    guest.Map(code_addr, code);
-    auto code_span = guest.Translate(code_addr, code->size());
-    Shader::ShaderParams params{
-        .user_data = cs.user_data,
-        .code = std::span((const uint32_t *)code_span.data(), code_span.size() / 4),
-        .hash = XXH3_64bits(code_span.data(), code_span.size())};
-    Shader::Info info(Shader::HwStage::Compute, Shader::SwStage::Compute, params);
-    info.pgm_base = code_addr;
-    Shader::RuntimeInfo rt{};
-    rt.hw_stage = Shader::HwStage::Compute;
-    rt.sw_stage = Shader::SwStage::Compute;
-    rt.props.num_user_data = cs.settings.num_user_regs;
-    rt.props.num_allocated_vgprs = cs.settings.num_vgprs * 4;
-    rt.props.fp_denorm_mode32 = cs.settings.fp_denorm_mode32;
-    rt.props.fp_denorm_mode16_64 = cs.settings.fp_denorm_mode64;
-    rt.props.fp_round_mode32 = cs.settings.fp_round_mode32;
-    rt.props.fp_round_mode16_64 = cs.settings.fp_round_mode64;
-    rt.props.dx10_clamp = cs.settings.dx10_clamp;
-    rt.hw.cs.workgroup_size = {cs.num_thread_x.full, cs.num_thread_y.full, cs.num_thread_z.full};
-    rt.hw.cs.tgid_enable = {cs.IsTgidEnabled(0), cs.IsTgidEnabled(1), cs.IsTgidEnabled(2)};
-    rt.hw.cs.shared_memory_size = cs.SharedMemSize();
-    Shader::Profile profile{};
-    profile.supported_spirv = 0x00010600;
-    profile.subgroup_size = instance.SubgroupSize();
-    profile.support_int64 = instance.IsShaderInt64Supported();
-    profile.needs_buffer_offsets = false;
-    Shader::Pools pools;
-    auto program = Shader::TranslateProgram(params.code, pools, info, rt, profile);
-    if (info.srt_info.walker_func || !info.images.empty() || !info.samplers.empty())
-        throw std::runtime_error("first cut only supports inline buffer descriptors");
-    info.RefreshFlatBuf();
-    Shader::Backend::Bindings bindings{};
-    auto spv = Shader::Backend::SPIRV::EmitSPIRV(profile, rt, program, bindings);
-    {
-        std::ofstream f("cs-original.spv", std::ios::binary);
-        f.write((char *)spv.data(), spv.size() * 4);
-    }
+};
+void ComputeCase(const Vulkan::Instance &instance, Vulkan::Scheduler &scheduler,
+                 Vulkan::Runtime &runtime, const char *request, const char *constant_file) {
+    CompiledCs compiled(request, instance, scheduler);
+    auto &info = compiled.info;
+    auto &key = compiled.key;
+    auto &pipeline = *compiled.pipeline;
     const auto device = instance.GetDevice();
-    auto module =
-        device.createShaderModuleUnique({.codeSize = spv.size() * 4, .pCode = spv.data()});
-    if (module.result != vk::Result::eSuccess)
-        throw std::runtime_error("shader module");
-    const std::array poolsizes = {vk::DescriptorPoolSize{vk::DescriptorType::eStorageBuffer, 64}};
-    Vulkan::DescriptorHeap heap(instance, scheduler.GetWorkSemaphore(), poolsizes);
-    auto cache = device.createPipelineCacheUnique({});
-    if (cache.result != vk::Result::eSuccess)
-        throw std::runtime_error("pipeline cache");
-    Vulkan::ComputePipeline::SerializationSupport serial{};
-    Vulkan::ComputePipeline pipeline(instance, scheduler, heap, profile, *cache.value, {}, info,
-                                     *module.value, serial, false);
+    Me1::GuestMemory guest;
     std::vector<std::unique_ptr<VideoCore::Buffer>> buffers;
     std::vector<vk::DescriptorBufferInfo> descs;
     descs.reserve(info.buffers.size());

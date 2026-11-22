@@ -1,8 +1,9 @@
 # F3.2: primer corte offscreen, dependencias verificadas
 
-Estado 22-nov: bootstrap offscreen y primer CS original ejecutados en PC con datos
-controlados. F3.2 sigue abierta: segundo CS, caches de recursos, imagen storage,
-compute->compute, alias y escena real pendientes.
+Estado 22-nov: frontera GPU de flip_2268 exportada y CS original ejecutado en PC,
+segundo CS y cadena compute->compute ejecutados con bytes correctos. Estos resultados se guardan
+como regresiones; no acreditan por si solos una capacidad generica (decision 267). F3.2 sigue abierta: imagen
+storage, Liverpool/Rasterizer en vivo, caches completas, indirectos y consola pendientes.
 Responsable E1. Referencia upstream local: shadPS4 `9ac8b23bdc0f278d5b41ae5b0181cf142deba0f9`.
 Se conserva `me1_replay` como referencia. El candidato FTP F2.2 no cambia.
 
@@ -12,9 +13,10 @@ renderer_vulkan, buffer_cache, texture_cache, page_manager y cache_storage.
 Su cierre de includes entre comillas alcanza 189 ficheros / 42.759 lineas;
 no es una lista de enlace completa ni una estimacion del codigo que debe adaptarse.
 Evidencia con SHA-256 por fuente: `out/f32-preflight/source-closure.json`.
-No se ha copiado el backend ni escrito un sustituto propio para sus caches.
+Se generan copias adaptadas de Instance y TileManager para el banco, conservando las
+clases y algoritmos upstream. No se ha escrito un sustituto de sus caches completas.
 
-## Dependencias anteriores a ejecutar el banco
+## Dependencias identificadas del backend completo
 
 | Dependencia comprobada | Fuente upstream | Siguiente accion E1 | Criterio de cierre |
 | --- | --- | --- | --- |
@@ -57,28 +59,28 @@ frontera con layout/pitch/tiling documentados. En el segundo caso solo acredita 
 recursos; no valida que Liverpool ejecute correctamente los draws productores del prefijo.
 El extent en bytes se obtendra de los descriptores y tiling, no de ancho*alto de un PPM.
 
-## Comprobaciones pendientes del primer banco
+## Estado de las comprobaciones del primer banco
 
 | Control | Estado | Evidencia necesaria |
 | --- | --- | --- |
-| Original CS copia y segundo CS | Pendiente | Dispatch real, bindings y readbacks, no reconocimiento de firma |
-| Fuente/destino y orden seq19/96 | Orden de referencia cotejado; backend pendiente | Snapshot anterior y posterior de los rangos tocados y consumidores |
-| Alias exacto e imagen/buffer | Pendiente | Recursos con mismo backing; coherencia despues de productor y barrera |
+| Original CS copia y segundo CS | Ejecutados PC, bytes correctos | Dispatch real, bindings y readbacks, no reconocimiento de firma |
+| Fuente/destino y orden seq19/96 | seq96 exportada en frontera; CS aislado ejecutado PC, Liverpool pendiente | Snapshot anterior y posterior de los rangos tocados y consumidores |
+| Alias exacto e imagen/buffer | Buffer compartido entre CS validado; alias imagen/buffer vivo pendiente | Recursos con mismo backing; coherencia despues de productor y barrera |
 | Solapamiento parcial | Pendiente | Respetar semantica/orden definido del CS; no asumir memmove para invocaciones en carrera |
-| Descriptor mutado con mismo shader | Pendiente | Nuevo rango/formato/dimension efectivo; no reutilizar binding viejo |
+| Descriptor mutado con mismo shader | Mutacion inline validada en cadena; hit de cache pendiente | Nuevo rango/formato/dimension efectivo; no reutilizar binding viejo |
 | Descriptor indirecto mutado con user_data intacto | Pendiente | Cambio detectado sin depender del valor del puntero de tabla |
 | GCN modificado en misma direccion | Pendiente | Identidad por contenido e incompatibilidad de variante detectadas |
-| Rango guest invalido | Pendiente | Rechazo antes del acceso host, sin lectura o escritura fuera de captura |
-| Hashes del replay | Referencias historicas disponibles | Coincidencia se informa aparte; no prueba por si sola correccion visual |
-| Correccion visual | Pendiente | Inspeccion de imagenes y contorno; preservar hashes no corrige una referencia defectuosa |
+| Rango guest invalido | Siete guardas CPU validadas; indirectos pendientes | Rechazo antes del acceso host, sin lectura o escritura fuera de captura |
+| Hashes del replay | Hash presentado de 2268 conservado frente a base | Coincidencia se informa aparte; no prueba por si sola correccion visual |
+| Correccion visual | Contorno de 24 filas conservado; escena completa pendiente | Inspeccion de imagenes y contorno; preservar hashes no corrige una referencia defectuosa |
 | Hardware Switch | Pendiente | Capacidades, estabilidad y medidas reales; no condiciona avanzar el banco PC |
 
-Siguiente bloque: bootstrap offscreen y adaptador de memoria guest, reutilizando las
-clases upstream; despues una frontera CS con productores/consumidores y controles de
-alias. No ampliar el replay como renderer en vivo ni sustituir el CS por copia Vulkan.
+Siguiente bloque: imagen storage y dependencias/caches del backend vivo. El corte de
+buffers y el adaptador del banco no cierran Core::Memory ni accesos indirectos. No ampliar
+el replay como renderer en vivo ni sustituir los CS originales por operaciones host.
 
 
-## Primer bloque compilado y ejecutado (22-nov)
+## Primer bloque compilado y ejecutado (764a327, historico)
 
 `renderer/offscreen/bootstrap.cpp`, `guest_memory.h` y `compute_case.h` forman un banco
 independiente. No modifica el replay, el NRO F2.2 ni los archivos del FTP. La compilacion
@@ -143,14 +145,99 @@ una mejora visual a este banco. No se han vuelto a ejecutar las series de replay
 DescriptorHeap y VkPipelineCache se usan para el pipeline del caso; las caches
 BufferCache/TextureCache y la ruta Liverpool completa todavia no estan conectadas.
 
-### Procedencia elegida para la frontera del draw82
+### Procedencia de la frontera del draw82
 
-Se elige exportar la frontera GPU del replay de referencia justo antes de seq96 / draw83,
-despues de sus productores hasta draw82, en `flip_2268` de `run-20261121-menu2`.
-La exportacion debera registrar direccion guest, formato, pitch, tiling, extension completa,
-orden y hashes; la preparacion tiled se reutilizara de TileManager. Esa exportacion GPU
-esta pendiente: `const-full.bin` es solamente backing CPU del buffer constante en el
-mismo flip (offset de fichero 917066084), no el RT del draw82.
-El primer resultado ejecutado usa una fuente sintetica conocida, no afirma que copie la
-escena real ni valida Shepard. Correccion visual y conservacion de hashes siguen pendientes
-por separado. El criterio de dos CS de la decision 261 aun no se considera alcanzado.
+Se exporta del replay de referencia justo antes de seq96 / draw83, despues de sus
+productores hasta draw82, en `flip_2268` de `run-20261121-menu2`. El readback de fuente
+se registra ANTES de vkCmdCopyImage y el de referencia DESPUES, antes de draw83.
+El PC recompilado desde todas sus fuentes conserva el hash presentado frente al binario
+anterior. Los nuevos readbacks coinciden con los de la compilacion incremental.
+
+Salida actual: `out/f32-source-export/`. `export-provenance.json` contiene captura completa
+(SHA-256 y tamano), ejecutable, comando, entorno y hashes de cada fichero exportado.
+`seq96-request-0.me1req` registra el GCN, todos los registros y descriptores del dispatch
+real mediante shader_probe_record, comprobando compatibilidad con el shader traducido.
+`seq96-dispatch.json` conserva grid 32640x1x1 y rangos. La constante CPU real (1152 B en
+0x4fcf1080) acompana a la fuente GPU; no se confunde con el antiguo const-full.bin.
+La exportacion y los binarios/datos de juego quedan fuera de Git.
+
+## Frontera de escena, segundo CS y dependencia: resultado ejecutado
+
+Banco con fuente y destino `0x7cb68000` / `0x7c370000`, 1920x1088, pitch 1920, formato
+Vulkan 122 (B10G11R11), tile mode 14, 32 bits, una muestra/capa/mip y bank_swizzle=0.
+Los consumidores de la copia en el replay usan tile14 y vista 1920x1080; las ocho filas
+de padding tambien se comparan. La salida de readback es lineal: no se presenta como
+memoria guest tiled sin conversion.
+
+TileManager retilea fuente y referencia con el algoritmo upstream. La pequena entrada
+TileLinearBuffer reutiliza el cuerpo de TileImage para recibir el buffer lineal ya
+exportado, conservando specialization constants, cache de pipelines, TilingInfo, barreras
+y seguimiento de recursos. No introduce un tiler nuevo. El CS original trabaja sobre
+esos buffers guest tiled; el detiler upstream reconstruye los texeles para otra comparacion.
+Los slots guest conservan un mismo Buffer por direccion y tamano entre dispatches.
+El backing y todos los buffers auxiliares se retienen hasta Finish, tambien al fallar;
+el writeback final sincroniza todos los slots con el adaptador guest.
+
+| Caso | Comparacion completa | Control negativo |
+| --- | --- | --- |
+| CS copia real de seq96 | 8355840 B tiled + 8355840 B lineales | Omitir dispatch: rechazo |
+| Contorno Shepard, rect 1250,496,128,24 | 12288 B packed; 24 filas con borde entre x1310 y x1313 | Incluido en la comparacion completa de escena |
+| Segundo CS 0x4b804100 | 196608 B, relleno float 0.25 con constante conocida | Omitir dispatch: rechazo |
+| Clear -> copy, dos CS distintos | 196608 B del consumidor; sin espera CPU intermedia | Omitir productor, omitir consumidor o invertir orden: rechazos |
+
+El GCN de copia tiene SHA-256 79c8da4b17e864dce55e1e842e51aca77e65af6bb384a1642515717d898e1c60;
+el segundo e971e0c067e83f603a4c594266bb203c674b6f8c17f3f9d264efd9f57da4fd83.
+Se compilan y ejecutan sus instrucciones; ninguna ruta HLE ni reconocimiento de firma
+selecciona una operacion sustituta en el banco. Hay tres positivos y cinco negativos.
+spirv-val Vulkan1.3 acepta los modulos de los tres casos.
+
+La cadena es un grafo CONTROLADO, no PM4 extraido de la escena: el segundo CS escribe en
+0x7b810000 y el copy original lee ese mismo Buffer, con destino 0x90000000. Se modifican
+solo descriptores inline y constante de limite, conservando el codigo GCN. La constante
+del clear y el resultado esperado son float 0.25; no son recursos dummy. El comando de
+cada caso y las mutaciones figuran en provenance.json/results.json. No se hace readback
+ni reupload del productor entre los dos dispatches. Runtime inserta la dependencia por
+accesos; los negativos prueban el efecto del productor y del orden.
+
+### Reproduccion desde la raiz del proyecto
+
+```powershell
+powershell -ExecutionPolicy Bypass -File out/wt-job-memory/scripts/build-me1-replay.ps1
+python out/wt-job-memory/scripts/export_f32_frontier.py --replay out/wt-job-memory/out/me1-replay/me1_replay.exe --capture out/jobdump/run-20261121-menu2/flip_2268.me1cap --out out/f32-source-export
+python out/wt-job-memory/scripts/prepare_f32_fixtures.py --frontier out/f32-source-export --requests out/shader-package-corrected/requests --out out/f32-fixtures-final
+python out/wt-job-memory/scripts/build_f32_offscreen.py --upstream C:/src/shadPS4 --out out/f32-scene-bank --fixture out/f32-fixtures-final/scene.json
+python out/wt-job-memory/scripts/validate_f32_fixtures.py --exe out/f32-scene-bank/f32-offscreen.exe --fixtures out/f32-fixtures-final --out out/f32-validation-final
+```
+
+Prerequisitos: SDK/compiladores indicados por los scripts, archivo GCN PC del worktree y
+build PC local de shadPS4 9ac8b23. No se modifica ese checkout externo. Su estado local,
+hashes de objetos y las dos fuentes adaptadas generadas constan en provenance.json del
+banco. Este sigue siendo un corte PC incremental, no un port completo de video_core.
+
+Evidencia actual: out/f32-source-export/export-provenance.json,
+out/f32-frontier/full-source-build.txt, out/f32-fixtures-final/provenance.json,
+out/f32-validation-final/results.json y subdirectorios scene/second/chain y negativos.
+El recorte reproducible es scene/contour.ppm, sus metricas scene/contour.json. Resumen
+versionado: docs/f32-frontier-results.json. Los pilotos out/f32-frontier y
+out/f32-frontier-repro se conservan; sus primeros campos source_sha256 usaban el hash
+historico y no son la procedencia definitiva.
+
+Se distinguen las validaciones: igualdad de bytes del CS y region de contorno acreditadas;
+hash presentado conservado; apariencia completa de la escena, iluminacion y consola
+pendientes. El hash historico `frame_hash` del replay NO es SHA-256 estandar. Se conserva
+por compatibilidad de las referencias. El nuevo source_sha256 y todas las identidades
+de ficheros se calculan con SHA-256 estandar y se cotejan tambien con hashlib.
+No se atribuye una mejora de rendimiento. F3.2 sigue abierta para imagen storage,
+indirectos, alias de vistas/formatos, Core::Memory/PageManager, caches completas y backend
+Liverpool/Rasterizer en vivo. El candidato de consola y sus tres ficheros siguen intactos;
+no hubo operaciones FTP.
+
+
+## Criterio actualizado por decisiones 266 y 267
+
+Esta entrega de frontera queda congelada como regresion con evidencia de implementacion,
+pendiente de validacion independiente del Investigador. Su exito no cierra una capacidad
+generica. El trabajo siguiente se mide por contratos de memoria guest, comandos originales,
+especializacion de shaders, recursos/alias, sincronizacion y vida util, con entradas distintas
+y rechazos explicitos. La visibilidad de Shepard y las cifras FPS pasan a regresiones.
+Los dos CS, el grafo controlado y el tiler no equivalen a Liverpool ni caches completas.

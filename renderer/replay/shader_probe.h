@@ -48,9 +48,9 @@ struct ShaderRequestProbe {
         return {ShaderPackage::digest(b.data(),b.size()),ShaderPackage::digest(flat.data(),flat.size()*4)};
     }
 };
-void shader_probe_record(const gcn_compile_desc& d,gcn_shader* s) {
+void shader_probe_record(const gcn_compile_desc& d,gcn_shader* s,const char* override_prefix) {
 #if !defined(__SWITCH__)
-    const char* prefix=std::getenv("ME1_SHADER_PROBE_PREFIX");if(!prefix)return;
+    const char* prefix=override_prefix?override_prefix:std::getenv("ME1_SHADER_PROBE_PREFIX");if(!prefix)return;
     if(!shader_probe_regs||shader_probe_reg_count>65536)throw std::runtime_error("missing probe registers");
     ShaderRequestProbe reads;reads.source=d.read_guest;reads.context=d.read_ctx;
     auto tracked=d;tracked.read_guest=ShaderRequestProbe::read;tracked.read_ctx=&reads;
@@ -70,6 +70,6 @@ void shader_probe_record(const gcn_compile_desc& d,gcn_shader* s) {
     static unsigned id=0;std::ofstream f(std::string(prefix)+std::to_string(id++)+".me1req",std::ios::binary);
     f.write(reinterpret_cast<const char*>(b.data()),b.size());if(!f)throw std::runtime_error("probe write failed");
 #else
-    (void)d;(void)s;
+    (void)d;(void)s;(void)override_prefix;
 #endif
 }

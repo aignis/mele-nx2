@@ -1,4 +1,4 @@
-void shader_probe_record(const gcn_compile_desc&, gcn_shader*);
+void shader_probe_record(const gcn_compile_desc&, gcn_shader*, const char* override_prefix = nullptr);
 // Local precompiled GCN variants. Included after Sha256, inside the replay
 // namespace. Wire contract: LE u32 lengths, bounded strings/blobs, SHA-256 of
 // complete payload.

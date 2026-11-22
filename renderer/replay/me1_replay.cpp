@@ -5281,6 +5281,21 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
                     if (!desc.valid || !desc.base_address) { di.resources_complete = false; continue; }
                     di.images.push_back({desc.base_address, desc.width, desc.height, desc.data_format, cs.images[im].is_storage, gcn_linear_image_size(desc)});
                 }
+#if !defined(__SWITCH__)
+                if(const char* prefix=std::getenv("ME1_FRONTIER_PREFIX")) {
+                    const uint32_t selected=std::getenv("ME1_FRONTIER_SEQ")?uint32_t(std::strtoul(std::getenv("ME1_FRONTIER_SEQ"),nullptr,0)):96;
+                    if(dsn.seq==selected) {
+                        di.frontier_prefix=prefix;dsn.regs.expand(regs);
+                        gcn_profile p{};gcn_profile_default_metal(&p);p.supports_fragment_shader_barycentric=true;gcn_runtime_info runtime{};
+                        if(!gcn_runtime_info_from_regs(regs.data(),regs.size(),GCN_HW_CS,GCN_SW_COMPUTE,&p,&runtime))throw std::runtime_error("frontier runtime decode");
+                        gcn_compile_desc desc{};desc.hw_stage=GCN_HW_CS;desc.sw_stage=GCN_SW_COMPUTE;desc.profile=&p;desc.runtime=&runtime;desc.read_guest=capture_read_guest;desc.read_ctx=const_cast<Capture*>(&cap);desc.flags=GCN_COMPILE_ALLOW_NO_FOOTER;desc.code_addr=dsn.code_addr;std::memcpy(desc.user_data,dsn.user_data,sizeof(desc.user_data));
+                        shader_probe_regs=regs.data();shader_probe_reg_count=regs.size();const std::string probe_prefix=di.frontier_prefix+"request-";shader_probe_record(desc,cs.handle,probe_prefix.c_str());
+                        std::ofstream state(di.frontier_prefix+"dispatch.json");state<<"{\"seq\":"<<dsn.seq<<",\"code_guest\":"<<dsn.code_addr<<",\"dims\":["<<dsn.dims[0]<<","<<dsn.dims[1]<<","<<dsn.dims[2]<<"],\"buffers\":[";
+                        for(size_t bi=0;bi<di.buffers.size();++bi){const auto& b=di.buffers[bi];if(bi)state<<",";state<<"{\"guest\":"<<b.base<<",\"bytes\":"<<b.size<<",\"written\":"<<b.written<<"}";if(!b.written&&b.size<=65536){auto bytes=cap.read(b.base,b.size);std::ofstream f(di.frontier_prefix+"guest-"+std::to_string(b.base)+".bin",std::ios::binary);if(!f.write(reinterpret_cast<const char*>(bytes.data()),bytes.size()))throw std::runtime_error("frontier guest export");}}
+                        state<<"]}\n";
+                    }
+                }
+#endif
                 cs_info.push_back(std::move(di));
             }
         }

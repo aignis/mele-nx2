@@ -332,16 +332,16 @@ Corte del 22 de noviembre de 2026. Los cambios de implementación citados perten
 | F2.2b | Persistir con identidad, integridad, limites y recuperacion | Validado PC: 19 controles, reemplazo y archivo caliente; consola pendiente | E1 | docs/pipeline-cache.md; faults-final.txt; ram-counters.txt | bbd8e41 | Comprobar carga/guardado real en SD y UUIDs OunceVK |
 | F2.1a | Producir blobs con la ABI del destino | 112 variantes AArch64 producidas y resueltas sin traducir al verificar | E1 | native-package/sdmc/producer.txt; manifest.json | bbd8e41 | Validacion grafica en consola, sin exigir el mismo paquete PC |
 | F3.1 | Consultar capacidades reales e importar un rango pequeno | Pendiente | E1 | Decision 232, OunceVK 20261117.1 | — | Coherencia CPU/GPU y coste con presupuesto de uploads |
-| F3.2 | Integrar Liverpool, Rasterizer, Scheduler/Runtime y caches | Bootstrap y primer CS con datos conocidos ejecutados PC; F3.2 abierta | E1 | Auditoria, fase 3 y decision 232 | — | Backend persistente, invalidacion y tiempo total |
+| F3.2 | Integrar Liverpool, Rasterizer, Scheduler/Runtime y caches | Regresiones PC guardadas; contratos genericos en curso; revision independiente pendiente | E1 | Auditoria, fase 3 y decision 232 | — | Backend persistente, invalidacion y tiempo total |
 | DRV1 | Medir reservas host y Vulkan en el heap compartido | Parcial local | E1 | 4d5d56d, decision 228 | 4d5d56d | Pendiente del juego, evitar sumar respaldos compartidos |
 | DRV2 | Sondear limites por tipo y revisar topes con evidencia | Pendiente | E1 | Auditoria actualizada, decision 232 | — | Banco en consola, mantener presupuesto hasta medir |
 | DRV3 | Exponer importacion guest y verificar coherencia cpu_cached | Pendiente | E1 | Decision 232 | — | Capacidades reales y prueba de rango pequeno antes del driver |
 | DRV4 | Presupuestar compute y detile en la cola grafica | Pendiente | E1/E2 | Auditoria, hallazgos del driver | — | Tiempos CPU y GPU por fase |
 | DRV5 | Limitar ClearAttachments y controlar PBDMA/device lost | Pendiente de cotejo | E1 | Auditoria, ouncevk numero 2 | — | Revisar llamadas y reproducir limite en banco |
-| BACK0 | Adoptar video_core de shadPS4 como backend en vivo | Plan adoptado, implementacion pendiente | E1 | Decisiones 231 y 232 | — | Primer bloque Liverpool/Rasterizer/Scheduler/Runtime y caches |
+| BACK0 | Adoptar video_core de shadPS4 como backend en vivo | Corte compute offscreen ejecutado PC; backend vivo pendiente | E1 | Decisiones 231 y 232 | — | Primer bloque Liverpool/Rasterizer/Scheduler/Runtime y caches |
 | BACK1 | Licencia compatible y reutilizacion de infraestructura | Revisado en auditoria | Investigador | docs/reuse-policy.md; auditoria | — | Cotejar dependencias del bloque integrado |
 | BACK2 | Confirmar extensiones obligatorias con vkdiag | Pendiente | E1 | Auditoria, renderer recomendado | — | Consulta en OunceVK instalado |
-| BACK3 | Adaptar direcciones host a guest mas offset | Pendiente | E1 | Auditoria, coste de integracion | — | Validez de cada acceso y hashes |
+| BACK3 | Adaptar direcciones host a guest mas offset | Adaptador acotado del banco validado; Core::Memory e indirectos pendientes | E1 | Auditoria, coste de integracion | — | Validez de cada acceso y hashes |
 | BACK4 | Validar permisos de pagina y excepciones en Horizon/kaiHEN | Pendiente | E1 | Auditoria, coste de integracion | — | Sondeo pequeno y comparacion muestreada si procede |
 | OPT1 | RHI Vulkan nativo de UE3 como alternativa | Sin evaluar, fuera de la implementacion acordada | Orquestador | Auditoria, alternativa no evaluada | — | Analisis y decision antes de cambiar backend |
 | ARQ1 | Hilos guest -> Un hilo host por hilo guest, con afinidad; HLE seguro entre hilos | Pendiente, alcance de fases 1-5 | E1 | Auditoria, arquitectura objetivo | — | Validar componente y medir tiempo total |
@@ -487,3 +487,35 @@ recursos y adaptacion de accesos indirectos siguen pendientes. Para draw82 se el
 la frontera GPU del replay antes de seq96/draw83; exportacion aun pendiente. No hay nueva
 validacion visual ni hashes de escena, ni prueba de Switch. Responsable E1; cierre del
 primer criterio de decision 261 exige dos CS distintos con bytes correctos.
+
+
+### F3.2: frontera real, segundo CS y cadena (22-nov)
+
+E1 exporta el RT GPU despues de draw82 y antes de seq96/draw83, con solicitud de shader,
+registros/descriptores reales, constante, grid y layout. El replay reconstruido completo
+conserva su hash presentado. Banco upstream: CS copia original, 8355840 B tiled y lineales
+coincidentes con referencia; contorno 12288 B y 24 filas conservados. Segundo CS original:
+196608 B correctos. Cadena controlada clear->copy: 196608 B correctos sin espera CPU entre
+dispatches. Tres positivos, cinco negativos y spirv-val Vulkan1.3 pasan. SHA-256 estandar
+para procedencia; frame_hash mantiene por compatibilidad el algoritmo historico del replay.
+El primer criterio de dos CS sobre buffers de decision 261 se acredita LOCALMENTE en PC.
+Responsable E1; siguiente accion: imagen storage y dependencias de recursos del backend.
+Cierre global pendiente: Core::Memory/PageManager e indirectos, BufferCache/TextureCache,
+Liverpool/Rasterizer en vivo, alias de vistas/formatos y Switch. La conservacion de bytes,
+contorno y hash no acredita iluminacion ni apariencia completa de escena. Procedencia y
+comandos en docs/f32-video-core-cut.md; resumen docs/f32-frontier-results.json. Candidato
+F2.2 intacto, sin transferencia nueva.
+
+
+### Cambio de criterio 267 (22-nov)
+
+La frontera/dos CS quedan como regresiones, no como criterio de cierre arquitectonico.
+Responsable E1: definir y verificar contratos de interfaz guest, comandos originales,
+especializacion/cobertura de shaders, recursos/alias, barreras y vida util. Responsable
+Investigador: validar cada entrega contra correccion, abstraccion, generalizacion y
+rendimiento (decision 266). Los resultados anteriores son evidencia de implementacion;
+la revision independiente de esta frontera sigue pendiente. F3.2 no integra todavia
+Liverpool ni BufferCache/TextureCache completas. FPS y aparicion de Shepard son regresiones.
+El paquete F22 ha mostrado cobertura incompleta en consola (decisiones 263-265); no se
+considera cobertura general ni se deduce una especializacion concreta de claves truncadas.
+El siguiente uso normal permitira traduccion de respaldo; strict queda para pruebas.

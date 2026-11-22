@@ -1,0 +1,164 @@
+{
+  "status": "saved regression evidence for two specific original CS; not closure of a generic backend capability",
+  "capture": {
+    "bytes": 1557093940,
+    "sha256": "7b4606d16b69bd4a373c315dc0589c0376ab0d28aef786b84ad00432adb312db"
+  },
+  "frontier": {
+    "seq": 96,
+    "after_draw": 82,
+    "before_draw": 83,
+    "width": 1920,
+    "height": 1088,
+    "vk_format": 122,
+    "tile_mode": 14,
+    "pitch": 1920,
+    "bytes": 8355840,
+    "source_guest": 2092335104,
+    "dest_guest": 2083979264,
+    "readback_layout": "linear Vulkan image texels, packed native format",
+    "source_sha256": "472a56134cefa45121c3dc93dbe8afa101ca73556f3b95485318551a629be512"
+  },
+  "contour": {
+    "rect": [
+      1250,
+      496,
+      128,
+      24
+    ],
+    "bytes": 12288,
+    "sha256": "1923e6c592859e546ed2efeba96090b106d760760ad4ffbfac02f5a0e15a35a2",
+    "row_edges_x": [
+      1312,
+      1313,
+      1313,
+      1313,
+      1312,
+      1312,
+      1312,
+      1312,
+      1312,
+      1312,
+      1312,
+      1312,
+      1312,
+      1311,
+      1311,
+      1311,
+      1311,
+      1311,
+      1311,
+      1311,
+      1311,
+      1311,
+      1310,
+      1310
+    ]
+  },
+  "reference_frame_hash_legacy": "e23fbc937dd336bafeeb16d68bd922e4765f94c8616062073b3a3e85ad5db1bd",
+  "frame_hash_algorithm": "legacy replay hash; not standard SHA-256",
+  "cases": [
+    {
+      "case": "scene",
+      "exit": 0,
+      "expected_rejection": false,
+      "raw_tiled_bytes_compared": 8355840,
+      "bytes_compared": 8355840,
+      "linear_sha256": "472a56134cefa45121c3dc93dbe8afa101ca73556f3b95485318551a629be512",
+      "raw_sha256": "6c9354c09b8b1925bd22fe22c491ac7266a2a540507e3529800c4b5afb0a52a7",
+      "contour_bytes": 12288,
+      "contour_sha256": "1923e6c592859e546ed2efeba96090b106d760760ad4ffbfac02f5a0e15a35a2",
+      "contour_row_edges_x": [
+        1312,
+        1313,
+        1313,
+        1313,
+        1312,
+        1312,
+        1312,
+        1312,
+        1312,
+        1312,
+        1312,
+        1312,
+        1312,
+        1311,
+        1311,
+        1311,
+        1311,
+        1311,
+        1311,
+        1311,
+        1311,
+        1311,
+        1310,
+        1310
+      ]
+    },
+    {
+      "case": "second",
+      "exit": 0,
+      "expected_rejection": false,
+      "raw_tiled_bytes_compared": 0,
+      "bytes_compared": 196608,
+      "linear_sha256": "e136d6d0cbe653797837c87c5d2d9df15f390b223518c2d4ee76489fdc320d8e",
+      "raw_sha256": "e136d6d0cbe653797837c87c5d2d9df15f390b223518c2d4ee76489fdc320d8e"
+    },
+    {
+      "case": "chain",
+      "exit": 0,
+      "expected_rejection": false,
+      "raw_tiled_bytes_compared": 0,
+      "bytes_compared": 196608,
+      "linear_sha256": "e136d6d0cbe653797837c87c5d2d9df15f390b223518c2d4ee76489fdc320d8e",
+      "raw_sha256": "e136d6d0cbe653797837c87c5d2d9df15f390b223518c2d4ee76489fdc320d8e"
+    },
+    {
+      "case": "scene-skip",
+      "exit": 1,
+      "expected_rejection": true
+    },
+    {
+      "case": "second-skip",
+      "exit": 1,
+      "expected_rejection": true
+    },
+    {
+      "case": "chain-no-producer",
+      "exit": 1,
+      "expected_rejection": true
+    },
+    {
+      "case": "chain-no-consumer",
+      "exit": 1,
+      "expected_rejection": true
+    },
+    {
+      "case": "chain-reverse",
+      "exit": 1,
+      "expected_rejection": true
+    }
+  ],
+  "input_provenance": "out/f32-source-export/export-provenance.json; out/f32-fixtures-final/provenance.json",
+  "limitations": [
+    "CPU backing for constants; source GPU exported at checkpoint",
+    "two-CS chain is a controlled graph with modified descriptors, not captured scene PM4",
+    "inline descriptors only; no Core::Memory/PageManager or complete cache integration",
+    "contour preserved; full scene appearance and console pending"
+  ],
+  "replay_executable": {
+    "bytes": 2685440,
+    "sha256": "ac7583c93764fc50fe4cc6632fcbd7fc2b7bb13407937de2474abfba1968bf12"
+  },
+  "source_unchanged_across_full_rebuild": true,
+  "tiling_contract": {
+    "num_bits": 32,
+    "num_samples": 1,
+    "bank_swizzle": 0,
+    "mips": 1,
+    "layers": 1,
+    "implementation": "upstream TileManager, one-level 32-bit colour"
+  },
+  "independent_review": "pending; decision 266",
+  "delivery_criterion": "generic component contracts and semantic coverage, decision 267"
+}

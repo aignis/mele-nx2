@@ -137,6 +137,9 @@ struct DispatchImageInfo {
     bool copy_shader = false;
     uint64_t copy_invocations = 0;
     uint32_t copy_words = 0, copy_bound = 0;
+#if !defined(__SWITCH__)
+    std::string frontier_prefix;
+#endif
     struct Img { uint64_t base = 0; uint32_t width = 0, height = 0, format = 0; bool storage = false; uint64_t size = 0; };
     std::vector<Img> images;
     struct Buf { uint64_t base = 0, size = 0; bool written = false; };
@@ -569,7 +572,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
         vkGetPhysicalDeviceProperties(physical, &props);
         const uint32_t push_size = std::min<uint32_t>(static_cast<uint32_t>(sizeof(gcn_push_data)), props.limits.maxPushConstantsSize);
 
-        struct CopyVerify { uint32_t seq; size_t bytes; VkBufferResource src, dst; };
+        struct CopyVerify { uint32_t seq; size_t bytes; VkBufferResource src, dst; std::string prefix; uint32_t width, height, format, tile, pitch, before_draw; uint64_t source, dest; };
         std::vector<CopyVerify> copy_verify;
         uint64_t copy_memory_allocated = 0;
         std::map<uint64_t, ChainImage> copied_surfaces;
@@ -656,20 +659,27 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 if (dst.format != src.format || dst.width > src.width || dst.height > src.height || (!crop_safe && (dst.width != src.width || dst.height != src.height))) continue;
                 to_layout(src, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, true);
                 to_layout(dst, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, dst.written);
+#if !defined(__SWITCH__)
+                CopyVerify verify{};
+                const bool verify_copy = std::getenv("ME1_VERIFY_CHAIN_COPY") || !d.frontier_prefix.empty();
+                if (verify_copy) {
+                    const size_t bytes = size_t(dst.width)*dst.height*4;
+                    verify = {d.seq,bytes,track_buffer(make_buffer(device,physical,bytes,VK_BUFFER_USAGE_TRANSFER_DST_BIT,host,LIFT_VK_READBACK)),track_buffer(make_buffer(device,physical,bytes,VK_BUFFER_USAGE_TRANSFER_DST_BIT,host,LIFT_VK_READBACK)),d.frontier_prefix,src.width,src.height,uint32_t(src.format),0,src.width,uint32_t(draw_index),source.base,dest.base};
+                    for(size_t j=draw_index;j-->0;) {bool matched=false;for(const auto& color:rt[j].color)if(color.valid&&color.base==source.base){verify.tile=color.tile_mode;verify.pitch=color.pitch;matched=true;break;}if(matched)break;}
+                    VkBufferImageCopy c{};c.imageSubresource={VK_IMAGE_ASPECT_COLOR_BIT,0,0,1};c.imageExtent={dst.width,dst.height,1};
+                    vkCmdCopyImageToBuffer(cmd,src.image,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,verify.src.buffer,1,&c);
+                }
+#endif
                 VkImageCopy region{}; region.srcSubresource = {VK_IMAGE_ASPECT_COLOR_BIT,0,0,1}; region.dstSubresource = region.srcSubresource; region.extent = {dst.width,dst.height,1};
                 vkCmdCopyImage(cmd, src.image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, dst.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
                 dst.written = true;
                 ++copy_versions[dest.base];
 #if !defined(__SWITCH__)
-                if (std::getenv("ME1_VERIFY_CHAIN_COPY")) {
-                    const size_t bytes = size_t(dst.width)*dst.height*4;
-                    auto a = track_buffer(make_buffer(device,physical,bytes,VK_BUFFER_USAGE_TRANSFER_DST_BIT,host, LIFT_VK_READBACK));
-                    auto b = track_buffer(make_buffer(device,physical,bytes,VK_BUFFER_USAGE_TRANSFER_DST_BIT,host, LIFT_VK_READBACK));
-                    to_layout(dst, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, true);
-                    VkBufferImageCopy c{}; c.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT,0,0,1}; c.imageExtent = {dst.width,dst.height,1};
-                    vkCmdCopyImageToBuffer(cmd,src.image,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,a.buffer,1,&c);
-                    vkCmdCopyImageToBuffer(cmd,dst.image,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,b.buffer,1,&c);
-                    copy_verify.push_back({d.seq,bytes,a,b});
+                if (verify_copy) {
+                    to_layout(dst,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,true);
+                    VkBufferImageCopy c{};c.imageSubresource={VK_IMAGE_ASPECT_COLOR_BIT,0,0,1};c.imageExtent={dst.width,dst.height,1};
+                    vkCmdCopyImageToBuffer(cmd,dst.image,VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,verify.dst.buffer,1,&c);
+                    copy_verify.push_back(verify);
                 }
 #endif
                 ++copied_dispatches;
@@ -1310,6 +1320,12 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             vk_check(vkMapMemory(device,v.dst.memory,0,v.bytes,0,&b), "copy verify dst");
             const bool equal = std::memcmp(a,b,v.bytes) == 0;
             REPLAY_LOG << "CHAIN_COPY_VERIFY seq=" << v.seq << " bytes=" << v.bytes << " equal=" << equal << " sha=" << sha256_hex(std::string(static_cast<char*>(a),v.bytes)) << "\n";
+            if(!v.prefix.empty()) {
+                auto write=[&](const std::string& suffix,const void* p,size_t n){std::ofstream f(v.prefix+suffix,std::ios::binary);if(!f.write(static_cast<const char*>(p),n))throw std::runtime_error("frontier export failed");};
+                write("source-linear.bin",a,v.bytes);write("reference-linear.bin",b,v.bytes);
+                std::ofstream meta(v.prefix+"image.json");
+                meta<<"{\"seq\":"<<v.seq<<",\"after_draw\":"<<(v.before_draw-1)<<",\"before_draw\":"<<v.before_draw<<",\"width\":"<<v.width<<",\"height\":"<<v.height<<",\"vk_format\":"<<v.format<<",\"tile_mode\":"<<v.tile<<",\"pitch\":"<<v.pitch<<",\"bytes\":"<<v.bytes<<",\"source_guest\":"<<v.source<<",\"dest_guest\":"<<v.dest<<",\"readback_layout\":\"linear Vulkan image texels, packed native format\",\"source_sha256\":\""<<ShaderPackage::digest(a,v.bytes)<<"\"}\n";
+            }
             vkUnmapMemory(device,v.src.memory); vkUnmapMemory(device,v.dst.memory);
         }
 #endif

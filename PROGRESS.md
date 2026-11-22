@@ -1905,3 +1905,38 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - F3.2 abierta: segundo CS, imagen storage, compute->compute, alias/mutaciones, caches
   BufferCache/TextureCache, indirectos y Switch. No se acredita correccion visual ni
   conservacion de hashes de escena. Candidato F2.2 y FTP intactos.
+
+
+### 22-nov: F3.2, frontera GPU real, segundo CS y dependencia ejecutados
+- Exportador PC por secuencia PM4: fuente GPU despues de draw82 y ANTES de seq96/draw83;
+  referencia tras vkCmdCopyImage, antes draw83. Exporta solicitud real GCN/registros/
+  descriptores, grid, constante CPU de 1152 B y formato/pitch/tile mode. Procedencia completa
+  en out/f32-source-export/export-provenance.json, incluida SHA-256 de la captura.
+- Replay recompilado desde todas las fuentes con build-me1-replay.ps1; conserva hash
+  presentado de 2268 e23fbc937dd336bafeeb16d68bd922e4765f94c8616062073b3a3e85ad5db1bd.
+  Este es un hash LEGACY del replay, no SHA-256 estandar. Nuevos campos source_sha256 y
+  hashes de ficheros son estandar, cotejados con hashlib; no se modifica el algoritmo viejo.
+- TileManager upstream retilea fuente/referencia (B10G11R11, 1920x1088/pitch1920, tile14).
+  CS original 0x4b803f00: 8355840 B tiled y 8355840 B lineales coincidentes. Contorno de
+  Shepard: 12288 B y las 24 filas coinciden; borde x1310..1313. Sin HLE ni recursos dummy.
+- Segundo CS 0x4b804100: 196608 B correctos con constante conocida. Cadena CONTROLADA
+  clear->copy: 196608 B correctos, un mismo Buffer por guest base, barreras Runtime y sin
+  espera/readback/reupload CPU entre etapas. No se presenta como PM4 de la escena.
+- Cinco negativos rechazan como deben: omitir escena, omitir segundo, omitir productor,
+  omitir consumidor e invertir orden. Tres positivos y spirv-val Vulkan1.3 pasan.
+- Backings y auxiliares retenidos hasta Finish incluso en fallo; writeback final de todos
+  los slots guest. Scripts de exportacion/preparacion/validacion y comandos versionados
+  en docs/f32-video-core-cut.md. Resultados: docs/f32-frontier-results.json y
+  out/f32-validation-final/results.json (scene/contour.ppm y contour.json).
+- Primer criterio local de decision261 (dos CS distintos sobre buffers) alcanzado en PC.
+  F3.2 abierta: imagen storage, alias de vistas/formatos, indirectos, Core::Memory,
+  BufferCache/TextureCache y Liverpool/Rasterizer vivos; apariencia completa y Switch
+  pendientes. Candidato F2.2 cotejado por SHA-256 local; no hubo operaciones FTP.
+
+
+### 22-nov: criterio 267, guardar frontera como regresion
+- Frontera, segundo CS y cadena guardados como evidencia de regresion, no cierre de
+  capacidad generica. Revision independiente del Investigador pendiente (decision266).
+- Prioridad: contratos guest/comandos/shaders/recursos/alias/barreras/vida util. FPS y
+  aparicion de Shepard dejan de ser criterio de entrega. Cobertura F22 incompleta en
+  consola conocida; las claves truncadas no permiten reconstruir especializacion.
