@@ -1,0 +1,459 @@
+{
+  "status": "integrated_and_locally_executed_pending_review_of_extension",
+  "base_revision": "2a650435dd7d35c87198c494f0382cef8f9315f2",
+  "external_checkout_unchanged_files": 393,
+  "source_manifest": {
+    "path": "out\\wt-job-memory\\docs\\mmx-lifter-source-manifest.json",
+    "bytes": 50491,
+    "sha256": "98f70177ed41100c2d6ce1cf5c7920af5854ee5308c79e279020c65c6d06a478"
+  },
+  "MMX": {
+    "emitter": "actual LiftInstructionToBuf; MMX encodings without 0x66",
+    "bare": [
+      {
+        "variant": "fixed",
+        "process_exit": 1,
+        "verdict": "content checked by compare_emitted.py"
+      },
+      {
+        "variant": "old",
+        "process_exit": 1,
+        "verdict": "content checked by compare_emitted.py"
+      }
+    ],
+    "positive_blocks": 7,
+    "old_negative_blocks": 7,
+    "linux_cases": 56,
+    "unaligned_guest_cases": 16,
+    "q16_q17_q18_guards": 8,
+    "x86_reference_cases": 24,
+    "scope": "MMX arithmetic, register/memory/alias, context MMX fields and vector preservation; not x87/MMX aliasing, whole chunk or NRO execution",
+    "commands": [
+      {
+        "name": "old-emitter",
+        "argv": [
+          "go",
+          "test",
+          "./pkg/lifter",
+          "-run",
+          "^TestWriteEmittedProbe$",
+          "-count=1",
+          "-v"
+        ],
+        "cwd": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\lifter",
+        "exit": 0,
+        "observed_inputs_before": {},
+        "observed_inputs_after": {}
+      },
+      {
+        "name": "go-test",
+        "argv": [
+          "go",
+          "test",
+          "./pkg/lifter",
+          "-count=1"
+        ],
+        "cwd": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\lifter",
+        "exit": 0,
+        "observed_inputs_before": {},
+        "observed_inputs_after": {}
+      },
+      {
+        "name": "go-vet",
+        "argv": [
+          "go",
+          "vet",
+          "./pkg/lifter",
+          "./cmd/me1-cpu-check"
+        ],
+        "cwd": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\lifter",
+        "exit": 0,
+        "observed_inputs_before": {},
+        "observed_inputs_after": {}
+      },
+      {
+        "name": "native-build",
+        "argv": [
+          "C:\\Program Files\\LLVM\\bin\\clang.exe",
+          "-O1",
+          "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\tools\\difftest\\mmx\\native.c",
+          "-o",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\native.exe"
+        ],
+        "cwd": "V:\\masseffect\\me1-sw2\\out\\wt-job-memory",
+        "exit": 0,
+        "observed_inputs_before": {},
+        "observed_inputs_after": {}
+      },
+      {
+        "name": "native",
+        "argv": [
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\native.exe"
+        ],
+        "cwd": "V:\\masseffect\\me1-sw2\\out\\wt-job-memory",
+        "exit": 0,
+        "observed_inputs_before": {
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\native.exe": "cd5de4b9465728f2372a007f43000768bb8829ba391c23e0c07824a09c368569",
+          "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\tools\\difftest\\mmx\\native.c": "8faf5525eb21906a897e2907f64a10ddeb50f3a5fdbcb40f1f23a744cebbb2d0"
+        },
+        "observed_inputs_after": {
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\native.exe": "cd5de4b9465728f2372a007f43000768bb8829ba391c23e0c07824a09c368569",
+          "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\tools\\difftest\\mmx\\native.c": "8faf5525eb21906a897e2907f64a10ddeb50f3a5fdbcb40f1f23a744cebbb2d0"
+        }
+      },
+      {
+        "name": "fixed-build",
+        "argv": [
+          "C:\\Program Files\\LLVM\\bin\\clang.exe",
+          "--target=aarch64-none-elf",
+          "-march=armv8.5-a",
+          "-mstrict-align",
+          "-nostdlib",
+          "-ffreestanding",
+          "-O1",
+          "-fuse-ld=lld",
+          "-Wl,-Ttext=0x40080000",
+          "-Wl,-e,_start",
+          "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\tools\\difftest\\mmx\\emitted_bare.c",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\emitted.s",
+          "-o",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\fixed-bare.elf"
+        ],
+        "cwd": "V:\\masseffect\\me1-sw2\\out\\wt-job-memory",
+        "exit": 0,
+        "observed_inputs_before": {},
+        "observed_inputs_after": {}
+      },
+      {
+        "name": "bare",
+        "argv": [
+          "C:\\Program Files\\qemu\\qemu-system-aarch64.exe",
+          "-M",
+          "virt",
+          "-cpu",
+          "max",
+          "-m",
+          "1024",
+          "-nographic",
+          "-semihosting-config",
+          "enable=on,target=native",
+          "-kernel",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\fixed-bare.elf"
+        ],
+        "cwd": "V:\\masseffect\\me1-sw2\\out\\wt-job-memory",
+        "exit": 1,
+        "observed_inputs_before": {
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\fixed-bare.elf": "f7c20cded943cc9aa8e76e0d6ba3cf2bd69144472615ff5bc175669138cab06d",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\emitted.s": "3fdf51405769e7c491d6e2aa8845c98264a71514fcfa39d2bd7cd1bbc3dd1252",
+          "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\tools\\difftest\\mmx\\emitted_bare.c": "09b8e61a972647de1003b48db671e07a44ad21d2f569019490795ab4ff7a5dd9"
+        },
+        "observed_inputs_after": {
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\fixed-bare.elf": "f7c20cded943cc9aa8e76e0d6ba3cf2bd69144472615ff5bc175669138cab06d",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\emitted.s": "3fdf51405769e7c491d6e2aa8845c98264a71514fcfa39d2bd7cd1bbc3dd1252",
+          "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\tools\\difftest\\mmx\\emitted_bare.c": "09b8e61a972647de1003b48db671e07a44ad21d2f569019490795ab4ff7a5dd9"
+        }
+      },
+      {
+        "name": "old-build",
+        "argv": [
+          "C:\\Program Files\\LLVM\\bin\\clang.exe",
+          "--target=aarch64-none-elf",
+          "-march=armv8.5-a",
+          "-mstrict-align",
+          "-nostdlib",
+          "-ffreestanding",
+          "-O1",
+          "-fuse-ld=lld",
+          "-Wl,-Ttext=0x40080000",
+          "-Wl,-e,_start",
+          "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\tools\\difftest\\mmx\\emitted_bare.c",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\old-emitted.s",
+          "-o",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\old-bare.elf"
+        ],
+        "cwd": "V:\\masseffect\\me1-sw2\\out\\wt-job-memory",
+        "exit": 0,
+        "observed_inputs_before": {},
+        "observed_inputs_after": {}
+      },
+      {
+        "name": "old-bare",
+        "argv": [
+          "C:\\Program Files\\qemu\\qemu-system-aarch64.exe",
+          "-M",
+          "virt",
+          "-cpu",
+          "max",
+          "-m",
+          "1024",
+          "-nographic",
+          "-semihosting-config",
+          "enable=on,target=native",
+          "-kernel",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\old-bare.elf"
+        ],
+        "cwd": "V:\\masseffect\\me1-sw2\\out\\wt-job-memory",
+        "exit": 1,
+        "observed_inputs_before": {
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\old-bare.elf": "beea2f589e59888ed0b20a448b5dcf7fee107660dd69443ba306a0c31511c406",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\old-emitted.s": "ddbce967343a2b1bcc5dca23b137072bfe90ab24af4ee61795b6491714a2c0e3",
+          "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\tools\\difftest\\mmx\\emitted_bare.c": "09b8e61a972647de1003b48db671e07a44ad21d2f569019490795ab4ff7a5dd9"
+        },
+        "observed_inputs_after": {
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\old-bare.elf": "beea2f589e59888ed0b20a448b5dcf7fee107660dd69443ba306a0c31511c406",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\old-emitted.s": "ddbce967343a2b1bcc5dca23b137072bfe90ab24af4ee61795b6491714a2c0e3",
+          "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\tools\\difftest\\mmx\\emitted_bare.c": "09b8e61a972647de1003b48db671e07a44ad21d2f569019490795ab4ff7a5dd9"
+        }
+      },
+      {
+        "name": "linux-run",
+        "argv": [
+          "wsl",
+          "-e",
+          "bash",
+          "/mnt/v/masseffect/me1-sw2/out/wt-job-memory/scripts/check_mmx_linux.sh",
+          "/mnt/v/masseffect/me1-sw2/out/cpu-mmx-integration/lifter",
+          "/mnt/v/masseffect/me1-sw2/out/cpu-mmx-integration/check"
+        ],
+        "cwd": "V:\\masseffect\\me1-sw2\\out\\wt-job-memory",
+        "exit": 0,
+        "observed_inputs_before": {
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\emitted.s": "3fdf51405769e7c491d6e2aa8845c98264a71514fcfa39d2bd7cd1bbc3dd1252",
+          "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\tools\\difftest\\mmx\\emitted_linux.c": "229492b030f5abf049537ab50e2b67339302bbed4fe4331114b04648e4e1c65d",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\lifter\\pkg\\runtime\\core\\recomp_context.h": "62f7c072b94857483b1ac539f555cd7a059076bf5bb0a8614714ef6b503a0845"
+        },
+        "observed_inputs_after": {
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\emitted.s": "3fdf51405769e7c491d6e2aa8845c98264a71514fcfa39d2bd7cd1bbc3dd1252",
+          "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\tools\\difftest\\mmx\\emitted_linux.c": "229492b030f5abf049537ab50e2b67339302bbed4fe4331114b04648e4e1c65d",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\lifter\\pkg\\runtime\\core\\recomp_context.h": "62f7c072b94857483b1ac539f555cd7a059076bf5bb0a8614714ef6b503a0845"
+        }
+      },
+      {
+        "name": "compare",
+        "argv": [
+          "python",
+          "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\tools\\difftest\\mmx\\compare_emitted.py",
+          "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check"
+        ],
+        "cwd": "V:\\masseffect\\me1-sw2\\out\\wt-job-memory",
+        "exit": 0,
+        "observed_inputs_before": {},
+        "observed_inputs_after": {}
+      }
+    ],
+    "files": [
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\emitted.s",
+        "bytes": 2762,
+        "sha256": "3fdf51405769e7c491d6e2aa8845c98264a71514fcfa39d2bd7cd1bbc3dd1252"
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\old-emitted.s",
+        "bytes": 2762,
+        "sha256": "ddbce967343a2b1bcc5dca23b137072bfe90ab24af4ee61795b6491714a2c0e3"
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\fixed-bare.elf",
+        "bytes": 68160,
+        "sha256": "f7c20cded943cc9aa8e76e0d6ba3cf2bd69144472615ff5bc175669138cab06d"
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\old-bare.elf",
+        "bytes": 68160,
+        "sha256": "beea2f589e59888ed0b20a448b5dcf7fee107660dd69443ba306a0c31511c406"
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\emitted-linux",
+        "bytes": 634352,
+        "sha256": "37fc81d70d502467186351e787ab1c4c31f98e0152964e8ebd65b7472e7a5ffb"
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\native.exe",
+        "bytes": 144384,
+        "sha256": "cd5de4b9465728f2372a007f43000768bb8829ba391c23e0c07824a09c368569"
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\native.txt",
+        "bytes": 576,
+        "sha256": "42dc936704562d6e54884e669d5eb29a2822090ac0ea4604c4af2ea3d90b1cb2"
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\bare.txt",
+        "bytes": 138,
+        "sha256": "2ea888218a7df0d6a261935cd140ab6328c5a9b95115dfbe3f36771cb9c1fe4a"
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\old-bare.txt",
+        "bytes": 138,
+        "sha256": "99d024ccaa759aca6d97ee71b13c067af94d48c2ba75000c17d1c83777778811"
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\linux.txt",
+        "bytes": 1489,
+        "sha256": "a5d65304a4c8ac1026ad91309ad4a31a332ad095d6147338e96b6e5833c81f1e"
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\go-test.txt",
+        "bytes": 34,
+        "sha256": "ca665deab784bd6f67ec67e2631c578c5bd54f41517ac9189c0ac9ceab6fd85c"
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\go-vet.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "V:\\masseffect\\me1-sw2\\out\\cpu-mmx-integration\\check\\compare.txt",
+        "bytes": 126,
+        "sha256": "702dcaf1fa6333616c1f53c6d87477be2d585a3d7cdc1190f2d17301e753a155"
+      }
+    ]
+  },
+  "SSE_VEX": {
+    "tests": 56,
+    "trials": 8,
+    "executions_per_arch": 448,
+    "exact_integer_oracle": true
+  },
+  "chunk": {
+    "functions": 46,
+    "instructions": 13114,
+    "unsupported_references": 0,
+    "assembler": "PASS",
+    "ISA_audit": "PASS",
+    "whole_chunk_execution": "pending",
+    "full_NRO_link": "pending"
+  },
+  "documents": {
+    "before": {
+      "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\README.md": "256dbd2430c5bb0463c536003a10f5605b005114bff322579fbbef036ab5f6eb",
+      "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\out\\progress\\summary.md": "4ae0da1d1af7602662020aa208e87ad3b47bf2635bdedd1c9fd99b3847dc57a5"
+    },
+    "after": {
+      "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\README.md": "256dbd2430c5bb0463c536003a10f5605b005114bff322579fbbef036ab5f6eb",
+      "V:\\masseffect\\me1-sw2\\out\\wt-job-memory\\out\\progress\\summary.md": "4ae0da1d1af7602662020aa208e87ad3b47bf2635bdedd1c9fd99b3847dc57a5"
+    },
+    "equal": true,
+    "manifest_sha256": "f04e18a0a1a707ffeff022e5c6f8c5e9be55bf69e6e6e512e46f68929e88c300",
+    "manifest_files_verified": 465,
+    "JSON_LF": true
+  },
+  "validated_patches": [
+    {
+      "path": "out\\e2-progress-review\\progress-generator.patch",
+      "bytes": 64453,
+      "sha256": "071d4bc75a9f2831c887f88f51e11bbea3d8f21f700b3a87a41cfb2c43344d03"
+    },
+    {
+      "path": "out\\e2-f32-review\\f32-documentation.patch",
+      "bytes": 16898,
+      "sha256": "a3c056da6883bc20bfd0843a3a4776ee4f7056134b5c70783de57fba9171e9cd"
+    },
+    {
+      "path": "out\\e2-mmx-regression\\proposed.patch",
+      "bytes": 607,
+      "sha256": "da2b5a518cb65d53194fef86a3743b2b406219be73c530c91978f417d4e2be74"
+    }
+  ],
+  "E2_regression_sources": [
+    {
+      "path": "out\\e2-mmx-regression\\probe-lifter-inv-1900\\pkg\\lifter\\probe_mmx_test.go",
+      "bytes": 2894,
+      "sha256": "6af91b2aa516b5876ed6415d83c3e174438dd81cd656b8c607e0f2e275abe859"
+    },
+    {
+      "path": "out\\e2-mmx-regression\\probe-lifter-inv-1900\\probe_harness.c",
+      "bytes": 3633,
+      "sha256": "09b8e61a972647de1003b48db671e07a44ad21d2f569019490795ab4ff7a5dd9"
+    },
+    {
+      "path": "out\\e2-mmx-regression\\native.c",
+      "bytes": 803,
+      "sha256": "8faf5525eb21906a897e2907f64a10ddeb50f3a5fdbcb40f1f23a744cebbb2d0"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "out\\wt-job-memory\\docs\\mmx-lifter-source-manifest.json",
+      "bytes": 50491,
+      "sha256": "98f70177ed41100c2d6ce1cf5c7920af5854ee5308c79e279020c65c6d06a478"
+    },
+    {
+      "path": "out\\wt-job-memory\\docs\\patches\\ps4recomp-pmulhuw-mmx-20261122.patch",
+      "bytes": 4038,
+      "sha256": "914893e62a360fff23abdc8f877f8ae21de60691634681b8f7ae6fd4464fa6d7"
+    },
+    {
+      "path": "out\\cpu-mmx-integration\\check\\results.json",
+      "bytes": 12311,
+      "sha256": "b27472e76ae640a2ce262a4f1c4d807a14f333d84eaccfaa97c3f44580f04aa0"
+    },
+    {
+      "path": "out\\cpu-mmx-integration\\sse-relift.txt",
+      "bytes": 1498,
+      "sha256": "4c8868545c2f62c55d6e9b5cf0d498e88381a228637c4039acb0c8b8da5c8947"
+    },
+    {
+      "path": "out\\cpu-mmx-integration\\sse\\relift-a78c\\code_012.o",
+      "bytes": 364656,
+      "sha256": "b4787e71aaec2585c37f2622bea5c2b09fad77741d50b88238b4b755a6e44f13"
+    },
+    {
+      "path": "out\\cpu-mmx-integration\\sse\\relift-a78c\\isa.txt",
+      "bytes": 10663,
+      "sha256": "7344c6f813c91ace73a7d42b54e72dde8a4bc348007c92d60cfddfd5c819c95b"
+    },
+    {
+      "path": "out\\document-integration\\idempotence.json",
+      "bytes": 763,
+      "sha256": "e17ae030148e5c62967908c566260f06fb3832a56e9186411407bfd127a78b6a"
+    },
+    {
+      "path": "out\\wt-job-memory\\tools\\progress\\evidence.json",
+      "bytes": 5568,
+      "sha256": "a71bf60ac97414efd78c508582b74ea855e7daa6ee88458cf1db2dbbeaf8b29c"
+    },
+    {
+      "path": "out\\wt-job-memory\\tools\\progress\\inventories-20261122.json",
+      "bytes": 42238,
+      "sha256": "f04e18a0a1a707ffeff022e5c6f8c5e9be55bf69e6e6e512e46f68929e88c300"
+    },
+    {
+      "path": "out\\wt-job-memory\\docs\\f32-evidence-provenance.json",
+      "bytes": 7315,
+      "sha256": "59ae367cb3a38591fe8b934026a860dc7e1321c0b146f128aff72495f3fee387"
+    },
+    {
+      "path": "out\\wt-job-memory\\docs\\shader-contract-results.json",
+      "bytes": 12900,
+      "sha256": "09e8a3b3c5d62db15735938546663569cadc305ed7fbad0a851e89e7c3565248"
+    }
+  ],
+  "shader_block": "closed to further implementation; code review requested; 0498 negative, pgm_hash diagnostic",
+  "new_console_candidate": false,
+  "FTP_operations": 0,
+  "candidate_intact": [
+    {
+      "path": "out\\pipeline-cache-check\\candidate\\switch\\ME1-F22.nro",
+      "bytes": 133419064,
+      "sha256": "fb76736104c758b3411ed97dbf40acf081b4b6f33a4f345e3b461e5211927630"
+    },
+    {
+      "path": "out\\pipeline-cache-check\\candidate\\me1\\shaders.me1spk",
+      "bytes": 1842022,
+      "sha256": "31fc1cc5b32183399a579aeea3e2066ab5decd9bca6bb522bb5dd52215dde8b6"
+    },
+    {
+      "path": "out\\pipeline-cache-check\\candidate\\me1\\f22\\shaders.strict",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "publication_branch": "origin/dev/e1-f22-pipelines-20261122",
+  "limits": [
+    "x87/MMX shared-state semantics not tested",
+    "unaligned memory tested on AArch64 Linux, not Switch",
+    "full CPU trampolines, chunk execution, linkage and hardware remain open",
+    "F22 predates CPU corrections"
+  ]
+}

@@ -1995,3 +1995,35 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   resumen docs/shader-contract-results.json y logs out/shared-contract-check.
   Pendientes: 0463/0498, repetir 995 con contrato final, revision independiente,
   consola. L1/M2/ComputeImageCache/submits sin draws siguen abiertos. Sin FTP.
+
+### 22-nov: F3.2, precision de la revision independiente
+
+- Regresiones aceptadas dentro de su alcance; F3.2 permanece abierta. El oraculo
+  de escena procede de copia Vulkan de respaldo y tiler compartido, no es un
+  oraculo independiente de GCN o layout.
+- El segundo CS usa constante uniforme y dimensiones controladas; no acredita el
+  dispatch ni los recursos reales. La cadena tampoco reproduce PM4 de escena.
+- La exportacion canonica es `out/f32-source-export`. Repeticion aislada: tres
+  positivos y cinco controles negativos; comando y hashes en
+  `docs/f32-evidence-provenance.json`. El hash medido ahora del banco no identifica
+  retroactivamente el ejecutable del resultado historico.
+
+### 22-nov: integrar MMX y documentacion validada
+- Decision del orquestador: bloque shaders 86e8e00/2a65043 cerrado a revision;
+  0498 queda como regresion negativa de captura 022 fallida y SRT a ceros.
+  pgm_hash/OpString del otro par son diagnosticos. Solicitada revision del codigo.
+- prepare_lifter_cpu.py aplica MMX .4h->.8h, copia las regresiones y regenera
+  manifiesto; checkout externo intacto. Siete bloques reales pasan; los siete
+  generados restaurando las dos lineas antiguas fallan.
+- AArch64/Linux: 56 casos, 16 lecturas guest no alineadas, ocho guardas de q16-18;
+  referencia x86 de 24 casos y oraculo entero, otros MMX y fuente conservados.
+  go test/vet pasan. SSE/VEX conserva 448 ejecuciones por arquitectura.
+- code_012 reemitido/ensamblado sin unsupported, ISA limpia; ejecucion completa,
+  trampolines, enlace nuevo y hardware siguen pendientes. F22 conserva codigo anterior.
+- README/generador/manifiesto de 465 fuentes integrados y cotejados; LF e idempotencia
+  comprobados. Importaciones e inventario conservan limites de procedencia.
+- Correcciones F3.2 incorporadas conservando entradas posteriores. Regresiones
+  acotadas aceptadas, sin cierre arquitectonico ni oraculo independiente.
+- Comandos, hashes y limites en docs/mmx-integration-20261122.md y su resumen JSON.
+  No se prepara NRO ni se hace FTP. Publicacion en rama de desarrollo, no en la rama
+  historica de revision; comprobacion remota se registra en out/cpu-mmx-integration.

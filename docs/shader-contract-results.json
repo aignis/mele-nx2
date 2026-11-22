@@ -304,5 +304,17 @@
       "sha256": "612f67e24dd3ab8182e0b75c409d73fa048bc963e8c3cda27e7716ca372e9eb5"
     }
   ],
-  "mode_policy_controls": 9
+  "mode_policy_controls": 9,
+  "orchestrator_resolution": {
+    "date": "2026-11-22",
+    "status": "implementation_block_closed_pending_code_review",
+    "0498": "negative regression from failed capture 022 with zero SRT; no visual validation required",
+    "0175_0179": "pgm_hash and OpString are diagnostic; relocated address, effective resources and specialization match",
+    "evidence": {
+      "path": "out\\e2-shader-corpus\\recheck-8df\\ps-diagnostics\\result.json",
+      "bytes": 1715,
+      "sha256": "677dd517fb74e1966734d43712d20aed277502c88f96e7ac1e095d0ffb7a7440"
+    },
+    "next_action": "Investigator code review of 86e8e00/2a65043; no further shader changes during this integration"
+  }
 }

@@ -92,3 +92,8 @@ Solicito al Investigador validar politica sin retorno, ABI/registro RAM, PAUSE,
 unsigned/alias/VEX y limites del re-lift antes de considerar cerrado el bloque.
 Consola y equivalencia completa CPU siguen abiertas. P1/P2/P3 de shaders estan
 guardados en 8df7d14; M1, WorkScope RAM, L1, M2 y submits sin draws siguen abiertos.
+
+Actualizacion de integracion MMX (decisiones 279/281): se aplica .8h mediante la
+copia preparada, con regresiones y manifiesto nuevo. Ver docs/mmx-integration-20261122.md.
+No modifica el alcance historico de este informe ni incorpora aun las correcciones
+al NRO F22. Trampolines/enlace y ejecucion funcional completa de code_012 siguen pendientes.

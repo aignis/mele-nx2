@@ -1,0 +1,156 @@
+{
+  "source_revision": "af66f15ba4e3385f2a0061f795557c3d90a09428",
+  "command": [
+    "C:\\Users\\halco\\miniconda3\\python.exe",
+    "V:\\masseffect\\me1-sw2\\out\\e2-f32-review\\base\\scripts\\validate_f32_fixtures.py",
+    "--exe",
+    "V:\\masseffect\\me1-sw2\\out\\e2-f32-review\\f32-offscreen.exe",
+    "--fixtures",
+    "V:\\masseffect\\me1-sw2\\out\\f32-fixtures-final",
+    "--out",
+    "V:\\masseffect\\me1-sw2\\out\\e2-f32-review\\run-fixed"
+  ],
+  "exit_code": 0,
+  "inputs_before_and_after_identical": true,
+  "inputs": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\e2-f32-review\\f32-offscreen.exe",
+      "bytes": 58415104,
+      "sha256": "2a166997b4d23d1623270de2d6d0bbe9df4d55a97b6e3071a36f5b96f4e0d631"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\e2-f32-review\\base\\scripts\\validate_f32_fixtures.py",
+      "bytes": 3554,
+      "sha256": "f1c19547084fbfb38b2c5f775e1fd003813661aedd02fcfa7525c25b43dcf733"
+    },
+    {
+      "path": "C:\\Users\\halco\\miniconda3\\python.exe",
+      "bytes": 104264,
+      "sha256": "388fe2cffda8a134e7d7dc4e978f7c478857ece6b69694daecbed25e51ec633a"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\shader-package-corrected\\requests\\request-55.me1req",
+      "bytes": 213579,
+      "sha256": "113fa3a6c60e344b293c847388549f36fa50170088d79554a35eee7c474556bb"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-fixtures-final\\chain.json",
+      "bytes": 751,
+      "sha256": "b09e2733a730d70c4dc8dde68bf0060643784574cbc49a8a2cf77c22ac8cbb98"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-fixtures-final\\copy-constant.bin",
+      "bytes": 1152,
+      "sha256": "0eb963b854f06697fb20ed02a29d8165f1839452c9c8d6ba4e1869840dd12e42"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-fixtures-final\\copy-mutated.me1req",
+      "bytes": 213579,
+      "sha256": "f73b0ab76db85a75e6b2ed72fc983ccdf132afa9edbaa4ace0fc3b1226126126"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-fixtures-final\\fill-constant.bin",
+      "bytes": 1152,
+      "sha256": "554d771628b07f4c72afd9e10eb3ace857201e2897d9aa50050bb993067abe23"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-fixtures-final\\provenance.json",
+      "bytes": 1993,
+      "sha256": "8958296fac752a42b589548e910981754bd7073ffd871d94fa6fdd248bf92b8d"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-fixtures-final\\scene.json",
+      "bytes": 1231,
+      "sha256": "2d2604e615b1a721c786a6e7e6fdf69a875d3cca59c81ef3a867cb3a0e4465ba"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-fixtures-final\\second.json",
+      "bytes": 466,
+      "sha256": "bf442f7b1df4ae6289f6e6fd893cd82e255eaa800b7c8c70af2144f658d18ab6"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-fixtures-final\\uniform-expected.bin",
+      "bytes": 196608,
+      "sha256": "e136d6d0cbe653797837c87c5d2d9df15f390b223518c2d4ee76489fdc320d8e"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-source-export\\export-provenance.json",
+      "bytes": 2289,
+      "sha256": "f951f97efbb5307c30e65e2d724822f7174e6602ca24ef8de3b7d595e113b28b"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-source-export\\export.txt",
+      "bytes": 171176,
+      "sha256": "f8456d42486b391723dba58f12bc1af40a37b25624ab873389556b011f7ae517"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-source-export\\seq96-dispatch.json",
+      "bytes": 211,
+      "sha256": "79b938054fdff08ea0e1111ebad8ce8ac7f77fd0ca9a81fb7db9629cc391a3c8"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-source-export\\seq96-guest-1338970240.bin",
+      "bytes": 1152,
+      "sha256": "136403572fd008b1012eb2211c2b3e602931ed875cddbb61e9a0cc06d05ae7f6"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-source-export\\seq96-image.json",
+      "bytes": 334,
+      "sha256": "90abfd07357e33dba7df3174337e4e6dbfffa058ec59fcc63906a54f173ef4d3"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-source-export\\seq96-reference-linear.bin",
+      "bytes": 8355840,
+      "sha256": "472a56134cefa45121c3dc93dbe8afa101ca73556f3b95485318551a629be512"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-source-export\\seq96-request-0.me1req",
+      "bytes": 213579,
+      "sha256": "7a9bca98b2e096dc4a65fd576d7d2e1c08f04ac0b00156344ba894825d10e60a"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-source-export\\seq96-source-linear.bin",
+      "bytes": 8355840,
+      "sha256": "472a56134cefa45121c3dc93dbe8afa101ca73556f3b95485318551a629be512"
+    }
+  ],
+  "result": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\e2-f32-review\\run-fixed\\results.json",
+    "bytes": 3718,
+    "sha256": "bdf7156f58bd5fa02f3d97058a01ec525f0156bbdf9d999babd0ff7b83167800"
+  },
+  "log": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\e2-f32-review\\run-fixed.log",
+    "bytes": 183,
+    "sha256": "591e4966686d833fac70a0b5a7487dbd535aa1237afc6b1a7e16d98f20934f33"
+  },
+  "historical_run_executable_identity": "not recorded; current hash alone does not identify executable of earlier run",
+  "replay_export_identity": "export-provenance.json recorded replay hash at export time; offscreen executable is separately fixed by this rerun",
+  "limitations": "rerun uses retained executable; exact compiler/source linkage is not proven solely by its hash; driver and DLL environment not fully captured",
+  "other_retained_artifacts_measured_now": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-scene-bank\\f32-offscreen.exe",
+      "bytes": 58415104,
+      "sha256": "2a166997b4d23d1623270de2d6d0bbe9df4d55a97b6e3071a36f5b96f4e0d631"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-scene-bank\\provenance.json",
+      "bytes": 84421,
+      "sha256": "7ca792e37c2d715518f279149ca89e2b665d5494095312277d63cdb2bd99bd70"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\f32-validation-final\\results.json",
+      "bytes": 3726,
+      "sha256": "5320295224fb2ae14ae655879cb6da2946f0d79d68243473e099a5071f274473"
+    },
+    {
+      "path": "C:\\VulkanSDK\\1.4.363.0\\Bin\\spirv-val.exe",
+      "bytes": 2737592,
+      "sha256": "ea84bd4b277f344d57fd05971603189df00b33184010d968bfd648bb46b61a82"
+    }
+  ],
+  "other_artifact_scope": "Measured now only. Original validation log records executable path but not hash; cannot infer historical executable identity or spirv-val binary from current hashes.",
+  "canonical_export": "out/f32-source-export; export-provenance.json records capture/replay identities and command; no need to substitute f32-frontier-final or its preliminary exports.",
+  "scene_oracle": "Vulkan image copy fallback readbacks, source and copied destination: correlated reference, not independent original GCN execution or independent tile oracle. TileManager tiles both input and expected with the same implementation; the detiler reconstructs linear bytes.",
+  "second_cs": "Original GCN, controlled synthetic backing and constant float 0.25; dims 768x1x1 and 196608 bytes in fixture, not observed original dispatch/resources. Constant uniform dataset and clear->copy graph are limited tests."
+}

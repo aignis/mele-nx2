@@ -3,3 +3,4 @@
 docs/patches/*.patch text eol=lf -whitespace
 dist/runtime-lift-c42-fiosdir.nro filter=lfs diff=lfs merge=lfs -text
 dist/runtime-lift-c42-fiosdir*.nro filter=lfs diff=lfs merge=lfs -text
+tools/progress/*.json text eol=lf

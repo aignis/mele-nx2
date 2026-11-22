@@ -332,7 +332,7 @@ Corte del 22 de noviembre de 2026. Los cambios de implementación citados perten
 | F2.2b | Persistir con identidad, integridad, limites y recuperacion | Validado PC: 19 controles, reemplazo y archivo caliente; consola pendiente | E1 | docs/pipeline-cache.md; faults-final.txt; ram-counters.txt | bbd8e41 | Comprobar carga/guardado real en SD y UUIDs OunceVK |
 | F2.1a | Producir blobs con la ABI del destino | 112 variantes AArch64 producidas y resueltas sin traducir al verificar | E1 | native-package/sdmc/producer.txt; manifest.json | bbd8e41 | Validacion grafica en consola, sin exigir el mismo paquete PC |
 | F3.1 | Consultar capacidades reales e importar un rango pequeno | Pendiente | E1 | Decision 232, OunceVK 20261117.1 | — | Coherencia CPU/GPU y coste con presupuesto de uploads |
-| F3.2 | Integrar Liverpool, Rasterizer, Scheduler/Runtime y caches | Regresiones PC guardadas; contratos genericos en curso; revision independiente pendiente | E1 | Auditoria, fase 3 y decision 232 | — | Backend persistente, invalidacion y tiempo total |
+| F3.2 | Integrar Liverpool, Rasterizer, Scheduler/Runtime y caches | Revision independiente: regresiones PC acotadas; contratos genericos pendientes | E1 | Auditoria, fase 3 y decision 232 | — | Backend persistente, invalidacion y tiempo total |
 | DRV1 | Medir reservas host y Vulkan en el heap compartido | Parcial local | E1 | 4d5d56d, decision 228 | 4d5d56d | Pendiente del juego, evitar sumar respaldos compartidos |
 | DRV2 | Sondear limites por tipo y revisar topes con evidencia | Pendiente | E1 | Auditoria actualizada, decision 232 | — | Banco en consola, mantener presupuesto hasta medir |
 | DRV3 | Exponer importacion guest y verificar coherencia cpu_cached | Pendiente | E1 | Decision 232 | — | Capacidades reales y prueba de rango pequeno antes del driver |
@@ -567,3 +567,34 @@ y docs/shader-contract-results.json. Cierre: resolver esa dependencia, validar e
 par requerido y repetir 995 sin deduplicar con el contrato final, seguido de revision.
 M1/texturas y tiempos CPU/pared por WorkScope permanecen pendientes; no se avanzan
 antes del cierre solicitado. L1, M2 y submits sin draws siguen abiertos. F22 intacto.
+
+### F3.2: revision independiente limitada, 22-nov
+
+La revision acepta los casos como regresiones acotadas, no como cierre de F3.2.
+La referencia de escena deriva de una copia Vulkan del replay y usa el mismo tiler
+para fuente y esperado; no es un oraculo independiente de CS o de layout. El segundo
+CS y la cadena usan backing, constante y dimensiones controladas; no acreditan un
+dispatch real de escena. La constante uniforme puede ocultar errores de indice.
+La repeticion aislada fija hashes del ejecutable, fixtures, herramientas y resultados;
+no acredita retroactivamente el hash del binario historico. Fuente canonica
+`out/f32-source-export`; detalle en `docs/f32-evidence-provenance.json`.
+Siguiente accion E1: ampliar fixtures no uniformes, contratos de memoria/alias y
+dependencias, y validar integracion y consola; cierre sujeto a esas evidencias.
+
+### Integracion MMX y progreso revisado, 22-nov
+
+Responsable E1. Aplicado .8h por prepare_lifter_cpu.py con copia de fuentes y
+manifiesto regenerado, sin modificar checkout externo. Siete bloques emitidos
+pasan, control antiguo siete fallos; extension AArch64/Linux de 56 casos incluye
+16 accesos no alineados y ocho guardas vectoriales. go test/vet y SSE/VEX pasan.
+No acredita x87/MMX, enlace del candidato ni ejecucion completa de code_012;
+estas dependencias de decision 277 siguen abiertas. Revision del codigo nuevo y
+de la extension de pruebas solicitada al Investigador. F22 no cambia.
+
+README/generador y manifiesto historico de 465 fuentes se integran con sus
+limites, idempotencia y hashes comprobados. No se toma presencia/porcentaje como
+semantica. F3.2 conserva tres positivos/cinco negativos y sus limites documentales.
+El bloque de shaders anterior queda cerrado a revision segun respuesta del
+orquestador; 0498 es negativo de captura fallida y pgm_hash/OpString son diagnosticos.
+No se amplian shaders ni M1/WorkScope en este bloque. Detalles y evidencia en
+docs/mmx-integration-20261122.md y docs/mmx-integration-results.json.

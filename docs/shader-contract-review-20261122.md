@@ -133,3 +133,19 @@ Cierre pendiente: validar 0463/0498 con evidencia completa, repetir las 995 sin
 deduplicacion con el contrato final, revision independiente y consola. Solo
 despues continuar M1/texturas y WorkScope. L1, M2, ComputeImageCache general,
 submits sin draws, tours y corpus/preconstruccion de pipelines siguen abiertos.
+
+## Resolucion recibida del orquestador, 22-nov 19:46
+
+El Investigador confirma que 0498 procede de la captura 022 fallida, con SRT a
+ceros. Queda conservada como regresion negativa; no se le exige validacion visual
+ni se sustituye su referencia para dar un positivo. Para 0175/0179, direccion tras
+Rebind, especializacion y recursos efectivos coinciden; pgm_hash y OpString son
+metadatos diagnosticos. Fuente: out/e2-shader-corpus/recheck-8df/ps-diagnostics/result.json.
+Esa distincion se mantiene sin relajar la comparacion semantica.
+
+Esta entrega de codigo queda cerrada a revision, sin mas cambios de shaders en
+el bloque de integracion MMX/documentacion. Solicito al Investigador revisar
+86e8e00/2a65043: seleccion exacta compartida, reconstruccion de recursos y
+ME1REQ03, motivos, limites, invalidacion de negativos y modos. La cobertura de
+995, la normalizacion diagnostica del verificador y la validacion grafica no se
+consideran acreditadas por el cierre de esta entrega. F22 permanece intacto.

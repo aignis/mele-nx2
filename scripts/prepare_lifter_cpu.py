@@ -32,7 +32,7 @@ for name in ('go.mod', 'go.sum', 'LICENSE', 'AGENTS.md', 'hello_world.elf'):
 originals = {}
 def edit(rel, replacements):
     p = stage / rel
-    before = p.read_text()
+    before = p.read_text(encoding="utf8")
     originals[rel] = before
     after = before
     for old, new in replacements:
@@ -58,6 +58,13 @@ edit('pkg/lifter/arm64_lifter_ext.go', [
      '\t\t\tfmt.Sprintf("    smull2 v21.4s, %s.8h, %s.8h", s1Lane, s2Lane),',
      'fmt.Sprintf(mulLow, s1Lane, s2Lane),\n'
      '\t\t\tfmt.Sprintf(mulHigh, s1Lane, s2Lane),')])
+# Decision 279: the MMX multiply produces four 32-bit words. Extract the
+# high half of each word across all eight halfwords, not just the low four.
+edit('pkg/lifter/arm64_lifter_mmx.go', [
+    ('"    smull v18.4s, v16.4h, v17.4h",\n\t\t\t"    uzp2 v16.4h, v18.4h, v18.4h",',
+     '"    smull v18.4s, v16.4h, v17.4h",\n\t\t\t"    uzp2 v16.8h, v18.8h, v18.8h",'),
+    ('"    umull v18.4s, v16.4h, v17.4h",\n\t\t\t"    uzp2 v16.4h, v18.4h, v18.4h",',
+     '"    umull v18.4s, v16.4h, v17.4h",\n\t\t\t"    uzp2 v16.8h, v18.8h, v18.8h",')])
 edit('pkg/lifter/opcodes.go', [
     ('x86asm.PMULLW, x86asm.PMULHW, x86asm.PMADDWD,',
      'x86asm.PMULLW, x86asm.PMULHW, x86asm.PMULHUW, x86asm.VPMULHUW, x86asm.PMADDWD,')])
@@ -75,11 +82,13 @@ edit('cmd/lifter-difftest-me1/main.go', [
 
 root = Path(__file__).resolve().parents[1]
 shutil.copytree(root / 'tools/lifter-cpu', stage / 'cmd/me1-cpu-check', dirs_exist_ok=True)
+for test in (root/'tools/lifter-cpu-tests').glob('*.go'):
+    shutil.copyfile(test,stage/'pkg/lifter'/test.name)
 subprocess.run(['gofmt', '-w', 'pkg/lifter/arm64_lifter.go', 'pkg/lifter/arm64_lifter_ext.go',
-                'pkg/lifter/opcodes.go', 'cmd/lifter-difftest-me1', 'cmd/me1-cpu-check'], cwd=stage, check=True)
+                'pkg/lifter/opcodes.go', 'pkg/lifter/arm64_lifter_mmx.go', 'pkg/lifter/probe_mmx_test.go', 'cmd/lifter-difftest-me1', 'cmd/me1-cpu-check'], cwd=stage, check=True)
 patch = []
 for rel, before in originals.items():
-    patch.extend(difflib.unified_diff(before.splitlines(True), (stage/rel).read_text().splitlines(True),
+    patch.extend(difflib.unified_diff(before.splitlines(True), (stage/rel).read_text(encoding='utf8').splitlines(True),
                                       fromfile='a/'+rel, tofile='b/'+rel))
 (stage.parent / 'pmulhuw.patch').write_bytes(''.join(patch).encode())
 (stage.parent / 'lifter-source-manifest.json').write_text(json.dumps({
@@ -88,6 +97,6 @@ for rel, before in originals.items():
     'files_after': {rel: hashlib.sha256((stage / rel).read_bytes()).hexdigest()
                     for rel in manifest if rel.startswith(('pkg/lifter/', 'cmd/'))},
     'added_files': {p.relative_to(stage).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                    for p in (stage/'cmd/me1-cpu-check').glob('*.go')},
+                    for p in [*(stage/'cmd/me1-cpu-check').glob('*.go'),stage/'pkg/lifter/probe_mmx_test.go']},
 }, indent=2))
 print(f'LIFTER_STAGE_READY {stage} files={len(manifest)}')

@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-22",
+  "source_revision": "7108b615f2a54b358c7d0db2e2e8ddcf2839d846",
+  "method": "Los inventarios estaticos identifican candidatos, no soporte; una rama, simbolo o handler no acredita semantica.",
+  "categories": [
+    {
+      "name": "Imports del sistema",
+      "status": "parcial",
+      "static": "Historico: 697 imports, 344 clasificados por heuristica como handler; rows.json conservado en el worktree 1bf1f275, productor no acreditado.",
+      "tests": "La clasificacion no demuestra comportamiento completo.",
+      "integration": "HLE parcial; faltan validaciones funcionales.",
+      "sources": [
+        "tools/audit_imports.py",
+        "docs/investigator-cpu-20261122-1815.md"
+      ]
+    },
+    {
+      "name": "CPU x86-64",
+      "status": "parcial",
+      "static": "Corpus historico fijado: 6.584.913 comentarios de instrucciones y 2 marcas UNSUPPORTED; no se acredita identidad exacta con F22.",
+      "tests": "5.134 casos y 274 opcodes muestreados, con exclusiones; MMX .8h validado en 7 casos de bloques emitidos y contexto guest, alcance limitado.",
+      "integration": "Correcciones CPU, MMX y code_012 pendientes de enlace y ejecucion conjunta; F22 conserva codigo anterior.",
+      "sources": [
+        "docs/investigator-cpu-20261122-1815.md",
+        "docs/cpu-policy-results.json"
+      ]
+    },
+    {
+      "name": "GCN y shaders",
+      "status": "parcial",
+      "static": "Corpus historico: 62.283 de 62.483 compilados (99,68 %); 200 fallos. Presencia de opcode no demuestra semantica.",
+      "tests": "Compilar no acredita ejecucion ni imagen correcta; existen bancos y capturas con alcance limitado.",
+      "integration": "Seleccion, cobertura y ejecucion general en consola pendientes.",
+      "sources": [
+        "docs/shader_audit.md",
+        "docs/me1-ui-review-audit.md"
+      ]
+    },
+    {
+      "name": "Etapas de shader",
+      "status": "parcial",
+      "static": "Rutas de traduccion VS, PS y CS; GS, ES, HS y LS sin acreditar.",
+      "tests": "Ejecucion de casos concretos; no equivale a cobertura general.",
+      "integration": "Compute general, recursos y dependencias GPU siguen parciales.",
+      "sources": [
+        "docs/me1-ui-review-audit.md"
+      ]
+    },
+    {
+      "name": "PM4, texturas y vertices",
+      "status": "parcial",
+      "static": "Inventario de paquetes y formatos basado en casos y tablas; no acredita soporte.",
+      "tests": "Replays y bancos especificos con limites documentados.",
+      "integration": "Orden, sincronizacion y validacion general en hardware pendientes.",
+      "sources": [
+        "docs/me1-ui-review-audit.md"
+      ]
+    }
+  ],
+  "weight_explanation": "El porcentaje ponderado anterior dividia el peso clasificado automaticamente como implementado por el peso total: imports usaban raiz cuadrada de sitios de llamada; x86 apariciones estaticas; GCN un peso por opcode mas raices cuadradas de shaders. El 100,0 % x86 redondea 6.584.913/6.584.915 (99,99997 %): no mide correccion, frecuencia dinamica ni integracion. Los pesos entre categorias no son comparables.",
+  "provenance": "Los imports proceden de datos historicos del worktree 1bf1f275, no de una auditoria nueva; esa revision no identifica por si sola el productor. Inventarios y entradas fijados en tools/progress/inventories-20261122.json; no acreditan identidad con F22.",
+  "input_provenance": {
+    "imports": {
+      "revision": "worktree HEAD 1bf1f2751e1c5d143045e74560e8eb9566792e3e; producer unknown",
+      "sha256": "f5fcbd488d9e52793bba72a0c800ba50cbcbab58e1c03cbf902b04febd4100f5",
+      "status": "historical, not regenerated",
+      "name": "out/wt-imports/out/audit/rows.json"
+    },
+    "shader_summary": {
+      "revision": "worktree HEAD 1bf1f2751e1c5d143045e74560e8eb9566792e3e; producer unknown",
+      "sha256": "b36b457af28eedd1f31a7c40af6cefff800f6812d9dcdb513992e6db6945d0f0",
+      "status": "historical compile-only",
+      "name": "out/wt-imports/out/progress/gcn_shaders.json"
+    },
+    "lift_corpus": {
+      "files": 465,
+      "status": "historical; F22 identity not established",
+      "manifest_path": "tools/progress/inventories-20261122.json"
+    },
+    "manifest": {
+      "path": "tools/progress/inventories-20261122.json",
+      "sha256": "f04e18a0a1a707ffeff022e5c6f8c5e9be55bf69e6e6e512e46f68929e88c300"
+    },
+    "inventory_outputs": {
+      "imports": {
+        "name": "out/progress/imports.json",
+        "sha256": "3601d7ba96959a5512c050e9b43fca8ba508c9ceafa077228cb52507b187787b",
+        "classification": "historical heuristic inventory, not evidence of support"
+      },
+      "x86": {
+        "name": "out/progress/x86.json",
+        "sha256": "ce0cfe05600346c997cb4ed5d26206f065c759ef9a5ba7907fc14df4ddfc6d76",
+        "classification": "historical heuristic inventory, not evidence of support"
+      },
+      "gcn": {
+        "name": "out/progress/gcn.json",
+        "sha256": "3f0618729c06710ad2cff4e3a056cfb59a0139c2cf47e6cf5672ee57723bbe7b",
+        "classification": "historical heuristic inventory, not evidence of support"
+      },
+      "stages": {
+        "name": "out/progress/stages.json",
+        "sha256": "61fff3755ada729b0deecfd67fb4d8f7d2577914f3970b5e78ed09fd84eef2bf",
+        "classification": "historical heuristic inventory, not evidence of support"
+      },
+      "gfx": {
+        "name": "out/progress/gfx.json",
+        "sha256": "107ed52d1295b0b451a5fb3456f3a60b3c92b0051bea71ca367ad78c103793b2",
+        "classification": "historical heuristic inventory, not evidence of support"
+      }
+    }
+  }
+}

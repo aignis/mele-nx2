@@ -17,14 +17,16 @@ tracks what is actually implemented.
 
 ## Status
 
-| Phase | Scope | Status |
-|---|---|---|
-| E0 | Devkit + Vulkan triangle on hardware | not started (needs devkitPro + ounce-devkit + console) |
-| E1 | Reference build in shadPS4 on Windows (does ME1 boot at all?) | not started |
-| **E2** | **PS4 binary analysis + lifter coverage** | **done**: 99,61 % of ME1 liftable ([`docs/05`](docs/05-e2-coverage.md)) |
-| **ARM64** | **first ARM64 execution off-console (QEMU)** | **done** ([`docs/06`](docs/06-arm64-bringup.md)) |
-| E3 | OunceVK capability probe | not started |
-| E4–E8 | Renderer, host layer, bring-up, 60 fps tuning | not started |
+Status as of 2026-11-22; evidence and limits are recorded in the progress table below.
+
+| Area | Status |
+|---|---|
+| Hardware bring-up | Switch candidate F22 ran on hardware; visuals and performance remain incomplete. |
+| CPU translation | Partial: sampled differential tests pass within their stated scope. CPU fixes, MMX and code_012 still need full linkage and execution; F22 predates them. |
+| ARM64 execution | QEMU and hardware execution demonstrated for selected paths; neither establishes full CPU equivalence. |
+| Shaders and renderer | Partial: compilation, replay and pipeline tests cover specific corpora; correct general compute, resource synchronization and graphics on Switch remain open. |
+| HLE and runtime | Partial: imports and selected paths have been tested; functional completeness remains open. |
+| 60 fps and campaigns | Not established. |
 
 ## What the analysis phase produced
 
@@ -132,21 +134,17 @@ kaiHEN (GPL-2.0-only with exemption), libnx/libkaihen (ISC), ounce-devkit (MIT).
 <!-- PROGRESS:BEGIN -->
 ## Progreso
 
-Generado por `python tools/progress/render.py` (datos de `tools/progress/collect_*.py`). Peso: imports = raíz cuadrada de los sitios de llamada, x86 = apariciones del mnemónico, GCN = 1 por opcode. Colores: verde implementado, azul sin verificar, amarillo parcial, naranja stub, gris ausente.
+Evidencia revisada: 2026-11-22; revision de inventario `7108b615f2a54b358c7d0db2e2e8ddcf2839d846`. Los inventarios estaticos identifican candidatos, no soporte; una rama, simbolo o handler no acredita semantica.
 
-| Categoría | Implementado (por peso) | Elementos | Mapa |
-|---|---|---|---|
-| Imports del sistema | 77.9% | 344/697 | [docs/progress/imports.svg](docs/progress/imports.svg) |
-| Instrucciones x86-64 liftadas | 100.0% | 329/330 | [docs/progress/x86.svg](docs/progress/x86.svg) |
-| Opcodes GCN (shaders) | 67.1% | 540/933 | [docs/progress/gcn.svg](docs/progress/gcn.svg) |
-| Etapas de shader | 42.9% | 3/7 | [docs/progress/stages.svg](docs/progress/stages.svg) |
-| PM4, texturas y vértices (replay) | 37.5% | 33/88 | [docs/progress/gfx.svg](docs/progress/gfx.svg) |
+| Categoria | Estado | Cobertura estatica | Pruebas | Integracion | Fuentes |
+|---|---|---|---|---|---|
+| Imports del sistema | parcial | Historico: 697 imports, 344 clasificados por heuristica como handler; rows.json conservado en el worktree 1bf1f275, productor no acreditado. | La clasificacion no demuestra comportamiento completo. | HLE parcial; faltan validaciones funcionales. | [tools/audit_imports.py](tools/audit_imports.py), [docs/investigator-cpu-20261122-1815.md](docs/investigator-cpu-20261122-1815.md) |
+| CPU x86-64 | parcial | Corpus historico fijado: 6.584.913 comentarios de instrucciones y 2 marcas UNSUPPORTED; no se acredita identidad exacta con F22. | 5.134 casos y 274 opcodes muestreados, con exclusiones; MMX .8h validado en 7 casos de bloques emitidos y contexto guest, alcance limitado. | Correcciones CPU, MMX y code_012 pendientes de enlace y ejecucion conjunta; F22 conserva codigo anterior. | [docs/investigator-cpu-20261122-1815.md](docs/investigator-cpu-20261122-1815.md), [docs/cpu-policy-results.json](docs/cpu-policy-results.json) |
+| GCN y shaders | parcial | Corpus historico: 62.283 de 62.483 compilados (99,68 %); 200 fallos. Presencia de opcode no demuestra semantica. | Compilar no acredita ejecucion ni imagen correcta; existen bancos y capturas con alcance limitado. | Seleccion, cobertura y ejecucion general en consola pendientes. | [docs/shader_audit.md](docs/shader_audit.md), [docs/me1-ui-review-audit.md](docs/me1-ui-review-audit.md) |
+| Etapas de shader | parcial | Rutas de traduccion VS, PS y CS; GS, ES, HS y LS sin acreditar. | Ejecucion de casos concretos; no equivale a cobertura general. | Compute general, recursos y dependencias GPU siguen parciales. | [docs/me1-ui-review-audit.md](docs/me1-ui-review-audit.md) |
+| PM4, texturas y vertices | parcial | Inventario de paquetes y formatos basado en casos y tablas; no acredita soporte. | Replays y bancos especificos con limites documentados. | Orden, sincronizacion y validacion general en hardware pendientes. | [docs/me1-ui-review-audit.md](docs/me1-ui-review-audit.md) |
 
-Shaders del juego traducidos (compilar-solo, `docs/shader_audit.md`): 62283/62483 (99.68%). En la categoría GCN los elementos de shaders pesan raíz cuadrada del recuento.
+Los imports proceden de datos historicos del worktree 1bf1f275, no de una auditoria nueva; esa revision no identifica por si sola el productor. Inventarios y entradas fijados en tools/progress/inventories-20261122.json; no acreditan identidad con F22.
 
-![Imports del sistema](docs/progress/imports.svg)
-![Instrucciones x86-64 liftadas](docs/progress/x86.svg)
-![Opcodes GCN (shaders)](docs/progress/gcn.svg)
-![Etapas de shader](docs/progress/stages.svg)
-![PM4, texturas y vértices (replay)](docs/progress/gfx.svg)
+El porcentaje ponderado anterior dividia el peso clasificado automaticamente como implementado por el peso total: imports usaban raiz cuadrada de sitios de llamada; x86 apariciones estaticas; GCN un peso por opcode mas raices cuadradas de shaders. El 100,0 % x86 redondea 6.584.913/6.584.915 (99,99997 %): no mide correccion, frecuencia dinamica ni integracion. Los pesos entre categorias no son comparables.
 <!-- PROGRESS:END -->

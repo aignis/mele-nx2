@@ -182,7 +182,7 @@ el writeback final sincroniza todos los slots con el adaptador guest.
 | --- | --- | --- |
 | CS copia real de seq96 | 8355840 B tiled + 8355840 B lineales | Omitir dispatch: rechazo |
 | Contorno Shepard, rect 1250,496,128,24 | 12288 B packed; 24 filas con borde entre x1310 y x1313 | Incluido en la comparacion completa de escena |
-| Segundo CS 0x4b804100 | 196608 B, relleno float 0.25 con constante conocida | Omitir dispatch: rechazo |
+| Segundo CS 0x4b804100 | Fixture sintetica: 196608 B, relleno float 0.25 con constante uniforme | Omitir dispatch: rechazo |
 | Clear -> copy, dos CS distintos | 196608 B del consumidor; sin espera CPU intermedia | Omitir productor, omitir consumidor o invertir orden: rechazos |
 
 El GCN de copia tiene SHA-256 79c8da4b17e864dce55e1e842e51aca77e65af6bb384a1642515717d898e1c60;
@@ -241,3 +241,27 @@ generica. El trabajo siguiente se mide por contratos de memoria guest, comandos 
 especializacion de shaders, recursos/alias, sincronizacion y vida util, con entradas distintas
 y rechazos explicitos. La visibilidad de Shepard y las cifras FPS pasan a regresiones.
 Los dos CS, el grafo controlado y el tiler no equivalen a Liverpool ni caches completas.
+
+## Revision independiente y repeticion acotada, 22-nov
+
+El oraculo de escena exporta la fuente y el destino de una copia Vulkan de respaldo del
+replay: no es una ejecucion independiente del CS original. Source y reference comparten
+la fuente de escena, y TileManager aplica el mismo retile a entrada y referencia; por
+tanto la comparacion tiled no es un oraculo independiente de layout. La igualdad de
+bytes y el contorno describen esta fixture y no prueban semantica general ni imagen final.
+
+El segundo CS ejecuta el GCN original con backing sintetico, 768 grupos y una constante
+uniforme 0,25: no acredita las dimensiones ni los recursos de un dispatch capturado.
+La uniformidad puede ocultar errores de indice o direccion. La cadena es un grafo
+controlado, no evidencia de PM4 original. Imagen storage, alias, indirectos, integracion
+de caches y hardware siguen pendientes. La revision independiente acepta estos resultados
+como regresiones limitadas; F3.2 no esta cerrada.
+
+La exportacion canonica es `out/f32-source-export`, identificada por su
+`export-provenance.json`; `out/f32-frontier-final` y los pilotos no sustituyen esa
+procedencia. El log historico del banco no fijaba hash del ejecutable offscreen; un
+hash calculado ahora no identifica retroactivamente ese binario. Una repeticion aislada
+registro comando, hashes antes y despues de ejecutable y entradas, y resultado: tres
+positivos y cinco negativos. Ver `docs/f32-evidence-provenance.json` y
+`out/e2-f32-review/run-provenance.json`; la identidad de las dependencias de runtime y
+la correspondencia del ejecutable conservado con el build original no quedan acreditadas.

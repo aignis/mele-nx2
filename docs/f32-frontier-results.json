@@ -139,12 +139,15 @@
       "expected_rejection": true
     }
   ],
-  "input_provenance": "out/f32-source-export/export-provenance.json; out/f32-fixtures-final/provenance.json",
+  "input_provenance": "out/f32-source-export/export-provenance.json; out/f32-fixtures-final/provenance.json; docs/f32-evidence-provenance.json",
   "limitations": [
     "CPU backing for constants; source GPU exported at checkpoint",
     "two-CS chain is a controlled graph with modified descriptors, not captured scene PM4",
     "inline descriptors only; no Core::Memory/PageManager or complete cache integration",
-    "contour preserved; full scene appearance and console pending"
+    "contour preserved; full scene appearance and console pending",
+    "scene copy reference derives from Vulkan copy fallback and shares TileManager tiling, not independent GCN or tiled-layout oracle",
+    "second CS uses synthetic constant backing and controlled dimensions; captured dispatch equivalence not established",
+    "historical offscreen binary hash not bound to prior run; separate repeated run binds binary and input hashes"
   ],
   "replay_executable": {
     "bytes": 2685440,
@@ -159,6 +162,24 @@
     "layers": 1,
     "implementation": "upstream TileManager, one-level 32-bit colour"
   },
-  "independent_review": "pending; decision 266",
-  "delivery_criterion": "generic component contracts and semantic coverage, decision 267"
+  "independent_review": {
+    "status": "reviewed; limited regression evidence only",
+    "date": "2026-11-22",
+    "scope": "Original CS executions, captured checkpoint and controlled chain; neither complete GPU behavior nor general F3.2 capability.",
+    "limitations": [
+      "Scene reference comes from Vulkan image-copy fallback, not independent original-CS oracle; input and reference share TileManager tiling.",
+      "Second CS uses synthetic constant backing and controlled dispatch, not a validated captured dispatch.",
+      "Historical offscreen executable identity not recorded; independent rerun fixes executable, inputs and result."
+    ],
+    "follow_up": "Keep F3.2 open for generic memory, compute, graphics and hardware contracts."
+  },
+  "delivery_criterion": "generic component contracts and semantic coverage, decision 267",
+  "independent_rerun": {
+    "evidence": "out/e2-f32-review/run-provenance.json",
+    "exe_sha256": "2a166997b4d23d1623270de2d6d0bbe9df4d55a97b6e3071a36f5b96f4e0d631",
+    "result_sha256": "bdf7156f58bd5fa02f3d97058a01ec525f0156bbdf9d999babd0ff7b83167800",
+    "exit": 0,
+    "positive_cases": 3,
+    "negative_controls": 5
+  }
 }
