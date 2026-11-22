@@ -1,0 +1,58 @@
+{
+  "base": "773007b845938b98fb78c17697d8f669c93bf5c9",
+  "handoff": "433e4c5",
+  "switch_executed": false,
+  "video_core_submit_executed": false,
+  "files": [
+    {
+      "path": "renderer/offscreen/guest_memory.h",
+      "size": 3773,
+      "sha256": "cbc3a6153563fb6b3c11fd3518e2a4618f5efe7f83d2b65836d8435c047c4b6d"
+    },
+    {
+      "path": "tests/upstream/guest_memory.cpp",
+      "size": 1901,
+      "sha256": "85d15d61e6dbb7020c31f66e4acef655dce9bb10d9b46ff1524533e2237b2c2d"
+    },
+    {
+      "path": "scripts/test_upstream_guest_memory.py",
+      "size": 1820,
+      "sha256": "1aa17273aa9245e788d15aaeee9c5a8f03e0fed5c47229989d6ff9a013dba54a"
+    },
+    {
+      "path": "scripts/build_upstream_memory.sh",
+      "size": 1294,
+      "sha256": "7d844d70da1813d0ff6c5485245583f930c11f5ac9eea19c5cb5ed5bac5f73b0"
+    },
+    {
+      "path": "docs/upstream-memory-first-cut.md",
+      "size": 5648,
+      "sha256": "eb04f0551efd1eaf33179ae77640dc975df646448fa3d19f44b143856b43f2f9"
+    },
+    {
+      "path": "out/e3-memory/results.json",
+      "size": 1968,
+      "sha256": "9916f3c2d1f1f4de36ec4cba35f5bb3965a16ff0006324ea18fb684b950f0ad1"
+    },
+    {
+      "path": "out/e3-memory/nro/ME1-UPSTREAM-MEMORY.nro",
+      "size": 327736,
+      "sha256": "eb59b00affb0b46e0ca7b92a581ddd63841a82cdc6c3e46ff955412b7cfe4c6f"
+    },
+    {
+      "path": "out/e3-memory/nro/ME1-UPSTREAM-MEMORY-patched.elf",
+      "size": 4170896,
+      "sha256": "e77f73ca7b1c777d8800c6499704d457257568eade81541580dcc80b10ca4b35"
+    },
+    {
+      "path": "out/e3-memory/nro/static.txt",
+      "size": 1239,
+      "sha256": "6266794f48d7fb20773f7b22870eb7e343c543a0ca61a2bc198fa1a48339a123"
+    },
+    {
+      "path": "out/e3-memory/guest_memory-a78c.o",
+      "size": 25384,
+      "sha256": "dd33f80adbdc0021dc689033264c5949bc87741135f699875499a2f926a20e49"
+    }
+  ]
+}
