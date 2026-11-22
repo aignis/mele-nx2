@@ -186,6 +186,7 @@ int64_t nro_sh_call(uint64_t op, uint64_t *block) {
         FILE *f = path ? lift_fopen_rb_nodir(path, &is_dir) : NULL;
         int64_t fd = f ? alloc_fd(f) : -1;
         if (f && fd < 0) { fclose(f); }
+        { extern void lift_perf_note_open(const char *); if (f) lift_perf_note_open(path); }
         if (g_selfcheck) { if (fd > 0) { fclose(g_files[fd]); g_files[fd] = NULL; } return is_dir ? -1 : (fd >= 0 ? 0 : -2); }
         if (g_open_logged < 400 || is_dir) {
             g_open_logged++;

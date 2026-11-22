@@ -220,6 +220,7 @@ int main(void) {
     *(volatile int *)0 = 1;
     mark("LIFT_FAULT_TEST NOT REACHED");
 #endif
+    { extern void lift_perf_boost_start(void); lift_perf_boost_start(); }
     /* ---- step 4: runtime thread (32 MiB host stack), and in the full build the jump to the guest */
     {
         static Thread t;
