@@ -8,6 +8,7 @@
 #include <switch.h>
 #include "lift_diag.h"
 #include "lift_job_memory.h"
+#include "lift_guest_timing.h"
 
 static constexpr auto partial = "sdmc:/job-memory-test.partial";
 static constexpr uint64_t cache_bytes = (UINT64_C(1) << 32) + 128;
@@ -92,6 +93,12 @@ int main() {
     lift_job_failure_note(&later, "replay.chain", "later failure");
     for (uint64_t attempt = 4; attempt <= 22; ++attempt)
         lift_job_memory_close(attempt, 100 + attempt, LIFT_JOB_FAILED, false, &released, &later);
+    LiftRenderJob job{};
+    job.flip_id = 123;
+    job.buffer_addr = 0x56420000;
+    const uint64_t begin = lift_guest_timing_begin();
+    lift_guest_ceiling_sink(&job, nullptr);
+    lift_guest_timing_end(&job, begin);
     FILE *f = std::fopen(partial, "r");
     assert(!f);
     lift_incident_backoff(122, later.phase, later.cause);
@@ -100,10 +107,12 @@ int main() {
 
     f = std::fopen(partial, "r");
     assert(f);
-    static char log[LIFT_JOB_MEMORY_DUMP_SIZE];
+    static char log[LIFT_JOB_MEMORY_DUMP_SIZE + LIFT_GUEST_TIMING_DUMP_SIZE];
     std::fread(log, 1, sizeof log - 1, f);
     std::fclose(f);
     assert(std::strstr(log, "first_backoff flip=122 phase=replay.chain"));
+    assert(std::strstr(log, "GUEST_TIMING mode=immediate total=1 retained=1"));
+    assert(std::strstr(log, "GUEST_FLIP flip=123"));
     assert(std::strstr(log, "JOB_FIRST_EXCEPTION flip=103 phase=replay.draw_shaders cause="));
     assert(std::strstr(log, "JOB_STREAK_EXCEPTION flip=103 phase=replay.draw_shaders cause="));
     assert(!std::strstr(log, "JOB_STREAK_EXCEPTION flip=104"));

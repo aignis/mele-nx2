@@ -54,6 +54,8 @@ endif
 # so every other target of this file is byte-for-byte what it was.
 .DEFAULT_GOAL := all
 GFX ?= 0
+GUEST_CEILING ?= 0
+export GUEST_CEILING
 GFX_TARGET ?= runtime-lift-gfx
 override GCNLIB_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/build-gcnlib)
 export GCNLIB_DIR
@@ -162,11 +164,13 @@ VPATH += $(ROOT)/renderer/replay
 INCLUDE += -I$(ROOT)/renderer/replay -I$(ROOT)/third_party/shadps4_shader/include
 LIBS := $(GCNLIB_DIR)/libgcn_recompiler.a -lkaihen -lvulkan -lnx
 $(OUTPUT).elf: $(GCNLIB_DIR)/libgcn_recompiler.a
+OFILES += lift_guest_timing.o
+MEMTRACE_FLAGS := -DLIFT_GUEST_TIMING -DLIFT_GUEST_CEILING=$(GUEST_CEILING)
 LDFLAGS += -Wl,--wrap=nvIoctl
 LD := $(CXX)
 ifeq ($(MEMTRACE),1)
 OFILES += lift_job_memory.o
-MEMTRACE_FLAGS := -DLIFT_JOB_MEMORY
+MEMTRACE_FLAGS += -DLIFT_JOB_MEMORY
 MEMTRACE_HEAP_SYMBOLS := malloc calloc aligned_alloc memalign valloc pvalloc posix_memalign realloc reallocarray free _malloc_r _calloc_r _memalign_r _realloc_r _free_r
 LDFLAGS += $(foreach sym,$(MEMTRACE_HEAP_SYMBOLS),-Wl,--wrap=$(sym))
 endif

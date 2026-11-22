@@ -23,6 +23,9 @@
 #include "lift_trace_ring.h"
 #include "lift_trace_stats.h"
 #include "lift_diag.h"
+#ifdef LIFT_GUEST_TIMING
+#include "lift_guest_timing.h"
+#endif
 #ifdef LIFT_JOB_MEMORY
 #include "lift_job_memory.h"
 #endif
@@ -501,6 +504,14 @@ void lift_perf_dump(void) {
     if (bytes) {
         memory[bytes - 1] = 0;
         write_partial(memory, 1);
+    }
+#endif
+#ifdef LIFT_GUEST_TIMING
+    static char timing[LIFT_GUEST_TIMING_DUMP_SIZE];
+    const size_t timing_bytes = lift_guest_timing_format(timing, sizeof timing);
+    if (timing_bytes) {
+        timing[timing_bytes - 1] = 0;
+        write_partial(timing, 1);
     }
 #endif
 }

@@ -80,6 +80,7 @@ extern "C" {
 #endif
 #include <vulkan/vulkan.h>
 #include "../../runtime/switch/source/lift_job_memory.h"
+#include "../../runtime/switch/source/lift_guest_timing.h"
 #include "shadps4_formats.h"   // shadPS4 liverpool_to_vk tables (GPL-2.0-or-later), see shadps4_formats.h
 #include "shadps4_rt.h"        // shadPS4 register layout decode + render-target registry
 #include "shadps4_tiling.h"    // shadPS4 tiling configuration + tiling.comp (GPL-2.0-or-later), see shadps4_tiling.h
@@ -5604,6 +5605,11 @@ extern "C" void lift_gfx_log_config() {
 }
 
 extern "C" void lift_gfx_install(const uint8_t* guest, uint64_t guest_size, uint32_t present_frames) {
+#if LIFT_GUEST_CEILING
+    lift_render_set_guest(guest, guest_size);
+    lift_render_set_sink(&lift_guest_ceiling_sink, nullptr);
+    return;
+#endif
     static GfxState state;
     g_gfx = &state;
     g_present_frames = present_frames;

@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: MIT -- see lift_render_job.h. Valid C and C++. */
 #include "lift_render_job.h"
 #include "lift_diag.h"
+#ifdef LIFT_GUEST_TIMING
+#include "lift_guest_timing.h"
+#endif
 #include <stdio.h>
 #if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
 #include <stdlib.h>
@@ -248,7 +251,15 @@ void lift_render_flip(int32_t buffer_index, int64_t flip_arg) {
     job.spans = g_spans;
     job.guest = g_guest;
     job.guest_size = g_guest_size;
-    if (g_sink && g_guest) g_sink(&job, g_sink_user);
+    if (g_sink && g_guest) {
+#ifdef LIFT_GUEST_TIMING
+        const uint64_t begin = lift_guest_timing_begin();
+#endif
+        g_sink(&job, g_sink_user);
+#ifdef LIFT_GUEST_TIMING
+        lift_guest_timing_end(&job, begin);
+#endif
+    }
     else if (job.incident_dialog)
         lift_incident_note(LIFT_IME_SINK, job.incident_dialog, job.flip_id, LIFT_SINK_NONE, 0);
     g_span_count = 0;                       /* the next job starts empty, with or without a sink */
