@@ -10,7 +10,8 @@
  *   consumer side:            lift_render_set_sink(fn, user); fn(const LiftRenderJob *, user)
  *
  * Both producer hooks are weak calls: a build that does not link lift_render_job.c behaves
- * exactly as before. The job is only valid during the sink call (spans are reused).
+ * exactly as before. The job is only valid during the synchronous sink call; spans are a per-call snapshot.
+ * DCB/CCB contents and guest resources are still borrowed and can change across yields.
  * Written to be valid C and C++ (the PC replay includes it directly).
  */
 #ifndef LIFT_RENDER_JOB_H

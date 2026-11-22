@@ -5,6 +5,7 @@
 #include "lift_guest_timing.h"
 #endif
 #include <stdio.h>
+#include <string.h>   /* memcpy for the per-flip span snapshot */
 #if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
 #include <stdlib.h>
 #include <string.h>
@@ -240,6 +241,13 @@ void lift_render_flip(int32_t buffer_index, int64_t flip_arg) {
         printf("RENDER_FLIP id=%llu buf=%d spans=%u pkts=%u draws=%u dispatches=%u\n", (unsigned long long)(g_flips + 1),
                (int)buffer_index, g_span_count, pkts, draws, disp);
     }
+    /* Immutable snapshot for this job.  The sink may yield (GFX settle) or reenter this
+     * producer; submissions from here on belong to the next frame, and the job must not
+     * point at the mutable ring while the sink runs. */
+    LiftRenderSpan snapshot[LIFT_RENDER_MAX_SPANS];
+    const uint32_t span_count = g_span_count;
+    memcpy(snapshot, g_spans, (size_t)span_count * sizeof snapshot[0]);
+    g_span_count = 0;
     LiftRenderJob job;
     job.flip_id = ++g_flips;
     job.incident_dialog = me1_ime_note_flip ? me1_ime_note_flip(job.flip_id) : 0;
@@ -247,8 +255,8 @@ void lift_render_flip(int32_t buffer_index, int64_t flip_arg) {
     job.flip_arg = flip_arg;
     job.buffer_addr = g_flip_addr;
     g_flip_addr = 0;
-    job.span_count = g_span_count;
-    job.spans = g_spans;
+    job.span_count = span_count;
+    job.spans = snapshot;
     job.guest = g_guest;
     job.guest_size = g_guest_size;
     if (g_sink && g_guest) {
@@ -262,5 +270,4 @@ void lift_render_flip(int32_t buffer_index, int64_t flip_arg) {
     }
     else if (job.incident_dialog)
         lift_incident_note(LIFT_IME_SINK, job.incident_dialog, job.flip_id, LIFT_SINK_NONE, 0);
-    g_span_count = 0;                       /* the next job starts empty, with or without a sink */
 }

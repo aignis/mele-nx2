@@ -2046,3 +2046,18 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - Pico flip_2268: medicion, orden, pixeles, renderer y build Switch como tarea
   independiente pendiente. Fallo real flip_896 sin corroborar con la sonda.
 - F22 y checkout raiz intactos; sin FTP.
+
+### 22-nov: integrar correcciones runtime de shim_ret y spans
+- Aplicados los dos parches revisados del Investigador: retorno HLE guardado
+  durante yield de usleep y snapshot de 256 spans (4096 B de stack por flip).
+  El productor vacia la cola antes del sink, conservando submits posteriores.
+- Banco con fuentes integrados y fibras AArch64 reales: tres positivos y tres
+  reproducciones negativas sobre caaefc3. Ambos objetos compilan para Switch.
+  Comando: scripts/check_runtime_contracts.sh <directorio-salida> en WSL.
+- Evidencia: out/runtime-contract-integration.log y su directorio;
+  hashes en docs/functional-runtime-integration-results.json.
+- Corrige esos dos defectos locales; no cierra F1/F4, TLS/join, generaciones,
+  ownership de DCB/CCB/recursos guest, concurrencia nativa, WAIT ni atomicas.
+  Spans solo validos durante sink sincrono. F22 conserva su codigo anterior.
+- README/generador y correcciones F3.2 ya integrados en caaefc3; no reaplicados.
+  Solicitada validacion independiente del bloque integrado.

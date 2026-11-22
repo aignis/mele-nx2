@@ -312,8 +312,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         extern void lift_usleep_pause(void) __attribute__((weak));
         if (lift_usleep_pause && (fl & F_USLEEP) && A[5] <= 1000u) {
             extern void me1_yield(void);
+            const uint64_t resume_result = shim_ret;  /* global: another fiber overwrites it during the yield */
             me1_yield();            /* usleep(0) has a zero-tick deadline in bare and never yielded */
             lift_usleep_pause();
+            shim_ret = resume_result;
         }
     }
     lift_trace_hle(name, site, A, shim_ret);
