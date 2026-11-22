@@ -58,3 +58,14 @@ no pudo verificarla. Se corrigio flush solo en la salida PC y se repitio en dire
 Estado: implementado y comprobado localmente, pendiente revision independiente y consola.
 No cierra F1/F4 ni memoria/alias/compute generales. Fallo real flip896 aun sin corroborar;
 no se atribuye a las listas de flip2268 ni a este presupuesto.
+
+PNG sin perdida, convertidas de los readbacks existentes (sin ejecucion grafica
+adicional). Manifiesto m1-png-manifest.json fija PPM/PNG, RGB identico, revisiones
+431b475/0deedb7 y prueba origen. Dos escenas, capturas1686/2268:
+
+| MiB | Escena1686 | Escena2268 |
+| --- | --- | --- |
+| 0 | [PNG](../../m1-budget-final-v2/budget-0-0-presented.png) | [PNG](../../m1-budget-final-v2/budget-0-1-presented.png) |
+| 16 | [PNG](../../m1-budget-final-v2/budget-16-0-presented.png) | [PNG](../../m1-budget-final-v2/budget-16-1-presented.png) |
+| 64 | [PNG](../../m1-budget-final-v2/budget-64-0-presented.png) | [PNG](../../m1-budget-final-v2/budget-64-1-presented.png) |
+| 256 | [PNG](../../m1-budget-final-v2/budget-256-0-presented.png) | [PNG](../../m1-budget-final-v2/budget-256-1-presented.png) |

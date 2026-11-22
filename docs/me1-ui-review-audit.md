@@ -654,3 +654,13 @@ vivo y exacto, mismo SPIR-V/recursos; ausencia exacta sigue siendo error.
 hosrun conservan seleccion8, misses2 y negativos12. 0498 conserva referencias y
 cada byte de sus tres rangos procede de su transcript autoritativo, no de022.
 Hashes y alcance en shader-frozen-policy-results.json. No acredita GPU/Horizon.
+
+### Candidato CPU/M1/FP local para revision
+ME1-CPU-M1-FP reemplaza solo el candidato local CPU prearreglo, preserva F22.
+Enlace535/575 y postlink PASS; dos negativos NRO rechazados. Corpus466 objetos
+con sustitucion unica code_012; no regeneracion ni equivalencia completas.
+Funcion32 casos y shim/callback actuales pasan Linux y hosrun; FP36/36 con
+objeto cuyo hash consta pre/post enlace. Ver cpu-m1-fp-candidate.md/manifiesto.
+Ocho PNG M1 existentes convertidas sin perdida y enlazadas con su prueba/revision.
+Pendientes revision independiente, Horizon, cruces completos/politica FP inicial,
+MXCSR, TLS/join/atomicidad y grafica real. No hubo FTP. Flip896 aun no corroborado.

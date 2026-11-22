@@ -3,6 +3,9 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 stage=$(realpath "$1");hosrun=$(realpath "$2");image=$(realpath "$3")
+runtime_build="$root/runtime/switch/build-${4:-ME1-CPU-M1}"
+test -f "$runtime_build/sw_trampoline.o"
+test -f "$runtime_build/bare_guest_call.o"
 source /opt/devkitpro/devkita64.sh
 export DEVKITPRO=/opt/devkitpro
 out="$stage/functional-hosrun";mkdir -p "$out/sdmc/switch"
@@ -11,7 +14,7 @@ flags=(-O2 -g -D__SWITCH__ -DLIFT_NOLOG -mcpu=cortex-a78c+crypto -mtp=soft -fPIE
 "$cc" "${flags[@]}" -c "$root/tools/difftest/chunk/whole_function.c" -o "$out/harness.o"
 "$cc" "${flags[@]}" -c "$root/tools/difftest/chunk/callback_probe.S" -o "$out/probe.o"
 "$cc" "${flags[@]}" -c "$stage/functional-final/unexecuted_dependencies.S" -o "$out/dependencies.o"
-"$cc" -specs="$DEVKITPRO/libnx/switch.specs" -mcpu=cortex-a78c+crypto -mtp=soft -fPIE "$stage/corpus/code_012.o" "$root/runtime/switch/build-ME1-CPU-M1/sw_trampoline.o" "$root/runtime/switch/build-ME1-CPU-M1/bare_guest_call.o" "$out/harness.o" "$out/probe.o" "$out/dependencies.o" -L$DEVKITPRO/portlibs/switch2/lib -L$DEVKITPRO/libounce/lib -L$DEVKITPRO/libnx/lib -lkaihen -lnx -o "$out/probe.elf"
+"$cc" -specs="$DEVKITPRO/libnx/switch.specs" -mcpu=cortex-a78c+crypto -mtp=soft -fPIE "$stage/corpus/code_012.o" "$runtime_build/sw_trampoline.o" "$runtime_build/bare_guest_call.o" "$out/harness.o" "$out/probe.o" "$out/dependencies.o" -L$DEVKITPRO/portlibs/switch2/lib -L$DEVKITPRO/libounce/lib -L$DEVKITPRO/libnx/lib -lkaihen -lnx -o "$out/probe.elf"
 $DEVKITPRO/devkitA64/bin/aarch64-none-elf-nm "$out/probe.elf" > "$out/symbols.txt"
 if grep -q ' __arm_tpidr2_save$' "$out/symbols.txt";then
  python3 "$root/scripts/patch_replay_libgcc.py" "$out/probe.elf" "$out/probe-patched.elf"

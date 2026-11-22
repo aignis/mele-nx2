@@ -1,0 +1,114 @@
+[
+  {
+    "source": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-0-0-presented.ppm",
+    "source_sha256": "6b96e0f45a551a3e97ee53e9924f9c44ef2db44111ed1f3d00cd2b4d9ff7b1e5",
+    "png": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-0-0-presented.png",
+    "png_sha256": "a2ae5b7158ae428c3c0576bbf184dd431915693e74a21855bae70e42c40e2af5",
+    "size": [
+      1920,
+      1080
+    ],
+    "pixels_sha256": "b2cf9b3c4fa5d4f743514e6f24fa1c3c75da807e7ec9a8204e86b0171e3e7e34",
+    "source_revision": "431b475 + PC stdout flush in 0deedb7",
+    "run": "out/m1-budget-final-v2/results.json",
+    "lossless_rgb_match": true
+  },
+  {
+    "source": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-0-1-presented.ppm",
+    "source_sha256": "aae0f7f1260b4234b00012348fea91ae3422046a197bbb763d9ff743d65c5399",
+    "png": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-0-1-presented.png",
+    "png_sha256": "0643543877928c20717e450e5be7a383a65df6f657b001118b43927679364a72",
+    "size": [
+      1920,
+      1080
+    ],
+    "pixels_sha256": "0945e2df8a9793efd7bb9bc9ec1d39c3065a0406f34ca9e7e9e060e7aad130e7",
+    "source_revision": "431b475 + PC stdout flush in 0deedb7",
+    "run": "out/m1-budget-final-v2/results.json",
+    "lossless_rgb_match": true
+  },
+  {
+    "source": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-16-0-presented.ppm",
+    "source_sha256": "6b96e0f45a551a3e97ee53e9924f9c44ef2db44111ed1f3d00cd2b4d9ff7b1e5",
+    "png": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-16-0-presented.png",
+    "png_sha256": "a2ae5b7158ae428c3c0576bbf184dd431915693e74a21855bae70e42c40e2af5",
+    "size": [
+      1920,
+      1080
+    ],
+    "pixels_sha256": "b2cf9b3c4fa5d4f743514e6f24fa1c3c75da807e7ec9a8204e86b0171e3e7e34",
+    "source_revision": "431b475 + PC stdout flush in 0deedb7",
+    "run": "out/m1-budget-final-v2/results.json",
+    "lossless_rgb_match": true
+  },
+  {
+    "source": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-16-1-presented.ppm",
+    "source_sha256": "aae0f7f1260b4234b00012348fea91ae3422046a197bbb763d9ff743d65c5399",
+    "png": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-16-1-presented.png",
+    "png_sha256": "0643543877928c20717e450e5be7a383a65df6f657b001118b43927679364a72",
+    "size": [
+      1920,
+      1080
+    ],
+    "pixels_sha256": "0945e2df8a9793efd7bb9bc9ec1d39c3065a0406f34ca9e7e9e060e7aad130e7",
+    "source_revision": "431b475 + PC stdout flush in 0deedb7",
+    "run": "out/m1-budget-final-v2/results.json",
+    "lossless_rgb_match": true
+  },
+  {
+    "source": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-256-0-presented.ppm",
+    "source_sha256": "6b96e0f45a551a3e97ee53e9924f9c44ef2db44111ed1f3d00cd2b4d9ff7b1e5",
+    "png": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-256-0-presented.png",
+    "png_sha256": "a2ae5b7158ae428c3c0576bbf184dd431915693e74a21855bae70e42c40e2af5",
+    "size": [
+      1920,
+      1080
+    ],
+    "pixels_sha256": "b2cf9b3c4fa5d4f743514e6f24fa1c3c75da807e7ec9a8204e86b0171e3e7e34",
+    "source_revision": "431b475 + PC stdout flush in 0deedb7",
+    "run": "out/m1-budget-final-v2/results.json",
+    "lossless_rgb_match": true
+  },
+  {
+    "source": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-256-1-presented.ppm",
+    "source_sha256": "aae0f7f1260b4234b00012348fea91ae3422046a197bbb763d9ff743d65c5399",
+    "png": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-256-1-presented.png",
+    "png_sha256": "0643543877928c20717e450e5be7a383a65df6f657b001118b43927679364a72",
+    "size": [
+      1920,
+      1080
+    ],
+    "pixels_sha256": "0945e2df8a9793efd7bb9bc9ec1d39c3065a0406f34ca9e7e9e060e7aad130e7",
+    "source_revision": "431b475 + PC stdout flush in 0deedb7",
+    "run": "out/m1-budget-final-v2/results.json",
+    "lossless_rgb_match": true
+  },
+  {
+    "source": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-64-0-presented.ppm",
+    "source_sha256": "6b96e0f45a551a3e97ee53e9924f9c44ef2db44111ed1f3d00cd2b4d9ff7b1e5",
+    "png": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-64-0-presented.png",
+    "png_sha256": "a2ae5b7158ae428c3c0576bbf184dd431915693e74a21855bae70e42c40e2af5",
+    "size": [
+      1920,
+      1080
+    ],
+    "pixels_sha256": "b2cf9b3c4fa5d4f743514e6f24fa1c3c75da807e7ec9a8204e86b0171e3e7e34",
+    "source_revision": "431b475 + PC stdout flush in 0deedb7",
+    "run": "out/m1-budget-final-v2/results.json",
+    "lossless_rgb_match": true
+  },
+  {
+    "source": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-64-1-presented.ppm",
+    "source_sha256": "aae0f7f1260b4234b00012348fea91ae3422046a197bbb763d9ff743d65c5399",
+    "png": "V:\\masseffect\\me1-sw2\\out\\m1-budget-final-v2\\budget-64-1-presented.png",
+    "png_sha256": "0643543877928c20717e450e5be7a383a65df6f657b001118b43927679364a72",
+    "size": [
+      1920,
+      1080
+    ],
+    "pixels_sha256": "0945e2df8a9793efd7bb9bc9ec1d39c3065a0406f34ca9e7e9e060e7aad130e7",
+    "source_revision": "431b475 + PC stdout flush in 0deedb7",
+    "run": "out/m1-budget-final-v2/results.json",
+    "lossless_rgb_match": true
+  }
+]

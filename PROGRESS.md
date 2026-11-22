@@ -2199,3 +2199,18 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   0x4bcf4600+4; no se completa memoria ni se sustituye referencia funcional.
 - docs/shader-frozen-policy-results.json fija fuentes,995 SHA, salida y procedencia
   exacta0498; evidencia out/shader-frozen-policy-final. Sin validacion GPU nueva.
+
+### 22-nov: candidato local CPU/M1/FP cerrado para revision, sin FTP
+- ME1-CPU-M1-FP nuevo enlazado y postlink PASS.535 archivos/575 miembros;
+  466 objetos corpus conservados salvo sustitucion declarada code_012.
+- NRO133472312B SHA8b8f812e3d4afc50c4df8190b5d6068041b3f11884a36ba956b225666e11b9c6.
+  Manifiesto docs/cpu-m1-fp-release-manifest.json; candidato aislado en
+  out/cpu-link-fp-integrated/candidate, paquete995 f5 y modo normal, sin strict.
+- Dos NRO adulterados (header/texto) se rechazan. Objeto FP nuevo cotejado por
+  hash antes/despues.32 casos de funcion code_012 pasan con los objetos actuales
+  Linux/QEMU y hosrun. Limites de corpus y FP conservados; no acredita juego.
+- M1 conservado:8 PNG convertidas sin perdida de PPM existentes, sin nuevo run;
+  hashes RGB/artefactos y enlaces en docs/m1-png-manifest.json y m1-texture-budget.md.
+- Tres archivos F22 vuelven a cotejarse completos, hashes originales intactos.
+  No se retira el backend ni toca E3. Revision independiente/hardware pendientes.
+  Incidente real flip896 sigue sin corroborarse; no se atribuye al pico flip2268.
