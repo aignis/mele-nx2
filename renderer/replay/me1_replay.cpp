@@ -40,6 +40,7 @@
 
 #include "../../runtime/switch/source/lift_diag.h"
 #include "pm4_alloc_probe.h"
+#include "work_profile.h"
 
 static bool replay_diagnostics() {
 #if defined(__SWITCH__)
@@ -54,7 +55,7 @@ static bool replay_diagnostics() {
 #if defined(__SWITCH__)
 #define REPLAY_SUMMARY REPLAY_LOG
 #else
-#define REPLAY_SUMMARY std::cout
+#define REPLAY_SUMMARY for (bool summary_once = !g_work_profile; summary_once; summary_once = false) std::cout
 #endif
 #if defined(__SWITCH__)
 // Switch 2 (libounce/OunceVK) build: see runtime/switch/Makefile.replay and PROGRESS.md.
@@ -163,6 +164,7 @@ struct Sha256 {
     }
 
     void update(const void* data, size_t len) {
+        WorkScope profile(WorkPhase::Hash);
         const uint8_t* p = static_cast<const uint8_t*>(data);
         bit_count += static_cast<uint64_t>(len) * 8;
         while (len != 0) {
@@ -989,6 +991,7 @@ struct ComputeShader {
 // Program identity follows the compute cache fix (00fc988). Graphics permutations also
 // pass the translator's StageSpecialization compatibility check for the current draw.
 uint64_t fnv1a(const void* data, size_t n, uint64_t h = 1469598103934665603ull) {
+    WorkScope profile(WorkPhase::Hash);
     const uint8_t* p = static_cast<const uint8_t*>(data);
     for (size_t i = 0; i < n; ++i) { h ^= p[i]; h *= 1099511628211ull; }
     return h;
@@ -1301,6 +1304,15 @@ void vk_check(VkResult result, const char* operation) {
         throw std::runtime_error(std::string(operation) + " failed with VkResult=" +
                                  std::to_string(static_cast<int>(result)));
     }
+}
+
+VkResult replay_queue_submit(VkQueue queue, uint32_t count, const VkSubmitInfo* submits, VkFence fence) {
+    WorkScope profile(WorkPhase::Submit);
+    return vkQueueSubmit(queue, count, submits, fence);
+}
+VkResult replay_queue_wait(VkQueue queue) {
+    WorkScope profile(WorkPhase::Wait);
+    return vkQueueWaitIdle(queue);
 }
 
 uint32_t find_memory_type(VkPhysicalDevice physical, uint32_t bits, VkMemoryPropertyFlags wanted) {
@@ -2010,23 +2022,28 @@ struct ComputeImageCache {
 
 // Upload pool (pattern of LostOdysseyRecomp's persistent upload ring, GPL-3.0, Jorsall1/LostOdysseyRecomp): host-visible
 // memory is allocated once in a few big persistently mapped chunks and every uploaded buffer is a VkBuffer bound at an
-// aligned offset inside a chunk, so a job does not make one vkAllocateMemory per V#/flatbuf (the Switch 2 driver has a
-// 64 MiB arena and answers -3 once it is exhausted, decision #103). VkBufferResource::memory stays null for pooled
+// aligned offset inside a chunk, reducing vkAllocateMemory calls for V#/flatbuf data.
+// VkBufferResource::memory stays null for pooled
 // buffers (the existing cleanup only frees non-null memory) and offset 0 of the VkBuffer is the data, so no call site
 // changes. upload_pool_reset() rewinds the chunks; call it when no earlier upload is still in use (start of a job).
 struct UploadChunk { VkDeviceMemory memory = VK_NULL_HANDLE; uint8_t* mapped = nullptr; VkDeviceSize size = 0, cursor = 0; uint32_t type = 0; };
-struct UploadPool {
+struct UploadPool : LiftUploadCounters {
     VkDevice device = VK_NULL_HANDLE;
     std::vector<UploadChunk> chunks;
     unsigned long long allocs = 0;
 };
+struct UploadFailure : std::runtime_error { using std::runtime_error::runtime_error; };
+struct UploadPoolExhausted : UploadFailure { using UploadFailure::UploadFailure; };
 UploadPool g_upload_pool;
 constexpr uint64_t kFixtureFingerprint = 0xeaee99d877017cf3ull;   // DRAWS_FP of frame.me1cap
 #if defined(__SWITCH__)
-// The console driver's arena is 64 MiB shared with images and readbacks (decision #103): the upload pool gets 96 MiB in total (as LostOdysseyRecomp, decision #99) (ME1_UPLOAD_CAP_MB overrides); a buffer that does not fit is refused (the chain skips that draw).
+// This is the application's upload budget. The installed driver has 64 MiB primary
+// segments, which do not establish the total amount of memory available to Vulkan.
 constexpr VkDeviceSize kUploadChunkSize = 24ull * 1024 * 1024;
 VkDeviceSize upload_pool_cap() {
     static VkDeviceSize cap = [] {
+        const char* bytes = std::getenv("ME1_UPLOAD_CAP_BYTES");
+        if (bytes) return static_cast<VkDeviceSize>(std::strtoull(bytes, nullptr, 10));
         const char* e = std::getenv("ME1_UPLOAD_CAP_MB");
         const unsigned long long mb = e ? std::strtoull(e, nullptr, 10) : 96;
         return static_cast<VkDeviceSize>(mb) * 1024 * 1024;
@@ -2037,6 +2054,8 @@ VkDeviceSize upload_pool_cap() {
 constexpr VkDeviceSize kUploadChunkSize = 32ull * 1024 * 1024;
 VkDeviceSize upload_pool_cap() {   // PC: unlimited unless ME1_UPLOAD_CAP_MB is set (to reproduce the console's limit)
     static VkDeviceSize cap = [] {
+        const char* bytes = std::getenv("ME1_UPLOAD_CAP_BYTES");
+        if (bytes) return static_cast<VkDeviceSize>(std::strtoull(bytes, nullptr, 10));
         const char* e = std::getenv("ME1_UPLOAD_CAP_MB");
         return e ? static_cast<VkDeviceSize>(std::strtoull(e, nullptr, 10)) * 1024 * 1024 : ~0ull;
     }();
@@ -2057,6 +2076,16 @@ void upload_pool_reset(VkDevice device) {
     for (UploadChunk& c : g_upload_pool.chunks) c.cursor = 0;
 }
 
+void upload_pool_release(VkDevice device) {
+    WorkScope profile(WorkPhase::Cleanup);
+    if (g_upload_pool.device != device) return;
+    for (const UploadChunk& chunk : g_upload_pool.chunks) {
+        if (chunk.mapped) vkUnmapMemory(device, chunk.memory);
+        replay_free_memory(device, chunk.memory);
+    }
+    g_upload_pool.chunks.clear();
+}
+
 VkBufferResource make_uploaded_buffer(VkDevice device, VkPhysicalDevice physical,
                                       const void* data, VkDeviceSize size,
                                       VkBufferUsageFlags usage) {
@@ -2066,59 +2095,79 @@ VkBufferResource make_uploaded_buffer(VkDevice device, VkPhysicalDevice physical
     info.size = std::max<VkDeviceSize>(size, 4);
     info.usage = usage;
     info.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
-    vk_check(vkCreateBuffer(device, &info, nullptr, &out.buffer), "vkCreateBuffer(upload)");
-    VkMemoryRequirements req{};
-    vkGetBufferMemoryRequirements(device, out.buffer, &req);
-    const uint32_t type = find_memory_type(physical, req.memoryTypeBits,
-        VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
-    const VkDeviceSize align = std::max<VkDeviceSize>(req.alignment, 256);
-    UploadChunk* chunk = nullptr;
-    for (UploadChunk& c : g_upload_pool.chunks) {
-        if (c.type != type) continue;
-        const VkDeviceSize at = (c.cursor + align - 1) / align * align;
-        if (at + req.size <= c.size) { chunk = &c; break; }
+    try {
+        vk_check(vkCreateBuffer(device, &info, nullptr, &out.buffer), "vkCreateBuffer(upload)");
+        VkMemoryRequirements req{};
+        vkGetBufferMemoryRequirements(device, out.buffer, &req);
+        const uint32_t type = find_memory_type(physical, req.memoryTypeBits,
+            VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+        const VkDeviceSize align = std::max<VkDeviceSize>(req.alignment, 256);
+        UploadChunk* chunk = nullptr;
+        for (UploadChunk& c : g_upload_pool.chunks) {
+            if (c.type != type) continue;
+            const VkDeviceSize at = (c.cursor + align - 1) / align * align;
+            if (at + req.size <= c.size) { chunk = &c; break; }
+        }
+        if (!chunk) {
+            VkDeviceSize total = 0;
+            for (const UploadChunk& c0 : g_upload_pool.chunks) total += c0.size;
+            const VkDeviceSize min_need = (req.size + align - 1) / align * align;
+            // Shrink a new chunk to the space remaining in the application budget.
+            const VkDeviceSize need = std::max<VkDeviceSize>(min_need,
+                std::min<VkDeviceSize>(kUploadChunkSize, upload_pool_cap() > total ? upload_pool_cap() - total : 0));
+            if (total + need > upload_pool_cap()) {
+                ++g_upload_pool.exhausted;
+                throw UploadPoolExhausted("upload pool exhausted (" + std::to_string(req.size) + " bytes requested, cap " +
+                                         std::to_string(upload_pool_cap()) + ")");
+            }
+            UploadChunk c;
+            c.type = type;
+            c.size = need;
+            VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
+            alloc.allocationSize = c.size;
+            alloc.memoryTypeIndex = type;
+            VkResult ar = replay_allocate_memory(device, &alloc, &c.memory, LIFT_VK_UPLOAD_POOL);
+            if (ar == VK_SUCCESS) {
+                void* mapped = nullptr;
+                ar = vkMapMemory(device, c.memory, 0, c.size, 0, &mapped);
+                c.mapped = static_cast<uint8_t*>(mapped);
+                if (ar != VK_SUCCESS) { replay_free_memory(device, c.memory); c.memory = VK_NULL_HANDLE; }
+            }
+            if (ar != VK_SUCCESS) {
+                std::fprintf(stderr, "ME1_UPLOAD_POOL_FAIL rc=%d chunk=%llu chunks=%zu\n", (int)ar,
+                             (unsigned long long)c.size, g_upload_pool.chunks.size());
+                vk_check(ar, "vkAllocateMemory(upload pool)");
+            }
+            ++g_upload_pool.allocs;
+            try { g_upload_pool.chunks.push_back(c); }
+            catch (...) {
+                vkUnmapMemory(device, c.memory);
+                replay_free_memory(device, c.memory);
+                throw;
+            }
+            chunk = &g_upload_pool.chunks.back();
+        }
+        const VkDeviceSize at = (chunk->cursor + align - 1) / align * align;
+        VkResult br = vkBindBufferMemory(device, out.buffer, chunk->memory, at);
+        vk_check(br, "vkBindBufferMemory(upload)");
+        chunk->cursor = at + req.size;
+        if (size != 0) std::memcpy(chunk->mapped + at, data, static_cast<size_t>(size));
+        ++g_upload_pool.calls;
+        g_upload_pool.bytes += size;
+    #if !defined(__SWITCH__)
+        const char* inject = std::getenv("ME1_TEST_UPLOAD_PREP_FAIL");
+        if (inject && g_upload_pool.calls == std::strtoull(inject, nullptr, 10))
+            throw std::runtime_error("injected upload preparation exception");
+    #endif
+        return out;   // memory stays null: owned by the pool
+    } catch (const UploadPoolExhausted&) {
+        vkDestroyBuffer(device, out.buffer, nullptr);
+        throw;
+    } catch (const std::exception& error) {
+        vkDestroyBuffer(device, out.buffer, nullptr);
+        ++g_upload_pool.prep_failures;
+        throw UploadFailure(error.what());
     }
-    if (!chunk) {
-        VkDeviceSize total = 0;
-        for (const UploadChunk& c0 : g_upload_pool.chunks) total += c0.size;
-        const VkDeviceSize min_need = (req.size + align - 1) / align * align;
-        // Chunks are 24 MiB but shrink to what is left under the cap, so the cap is usable without fragmentation.
-        const VkDeviceSize need = std::max<VkDeviceSize>(min_need,
-            std::min<VkDeviceSize>(kUploadChunkSize, upload_pool_cap() > total ? upload_pool_cap() - total : 0));
-        if (total + need > upload_pool_cap()) {
-            vkDestroyBuffer(device, out.buffer, nullptr);
-            throw std::runtime_error("upload pool exhausted (" + std::to_string(req.size) + " bytes requested, cap " +
-                                     std::to_string(upload_pool_cap()) + ")");
-        }
-        UploadChunk c;
-        c.type = type;
-        c.size = need;
-        VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
-        alloc.allocationSize = c.size;
-        alloc.memoryTypeIndex = type;
-        VkResult ar = replay_allocate_memory(device, &alloc, &c.memory, LIFT_VK_UPLOAD_POOL);
-        if (ar == VK_SUCCESS) {
-            void* mapped = nullptr;
-            ar = vkMapMemory(device, c.memory, 0, c.size, 0, &mapped);
-            c.mapped = static_cast<uint8_t*>(mapped);
-            if (ar != VK_SUCCESS) { replay_free_memory(device, c.memory); c.memory = VK_NULL_HANDLE; }
-        }
-        if (ar != VK_SUCCESS) {
-            vkDestroyBuffer(device, out.buffer, nullptr);
-            std::fprintf(stderr, "ME1_UPLOAD_POOL_FAIL rc=%d chunk=%llu chunks=%zu\n", (int)ar,
-                         (unsigned long long)c.size, g_upload_pool.chunks.size());
-            vk_check(ar, "vkAllocateMemory(upload pool)");
-        }
-        ++g_upload_pool.allocs;
-        g_upload_pool.chunks.push_back(c);
-        chunk = &g_upload_pool.chunks.back();
-    }
-    const VkDeviceSize at = (chunk->cursor + align - 1) / align * align;
-    VkResult br = vkBindBufferMemory(device, out.buffer, chunk->memory, at);
-    if (br != VK_SUCCESS) { vkDestroyBuffer(device, out.buffer, nullptr); vk_check(br, "vkBindBufferMemory(upload)"); }
-    chunk->cursor = at + req.size;
-    if (size != 0) std::memcpy(chunk->mapped + at, data, static_cast<size_t>(size));
-    return out;   // memory stays null: owned by the pool
 }
 
 bool try_read_guest(const Capture& cap, uint64_t addr, uint64_t size, std::vector<uint8_t>& out) {
@@ -2725,9 +2774,9 @@ std::vector<uint32_t> read_compute_uint_image(VkDevice device, VkPhysicalDevice 
         VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
         submit.commandBufferCount = 1;
         submit.pCommandBuffers = &command;
-        vk_check(vkQueueSubmit(queue, 1, &submit, VK_NULL_HANDLE),
-                 "vkQueueSubmit(PS plane readback)");
-        vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle(PS plane readback)");
+        vk_check(replay_queue_submit(queue, 1, &submit, VK_NULL_HANDLE),
+                 "replay_queue_submit(PS plane readback)");
+        vk_check(replay_queue_wait(queue), "replay_queue_wait(PS plane readback)");
         void* mapped = nullptr;
         vk_check(vkMapMemory(device, staging.memory, 0, byte_count, 0, &mapped),
                  "vkMapMemory(PS plane readback)");
@@ -2982,7 +3031,7 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
         submit.pCommandBuffers = &cmd;
         submit.signalSemaphoreCount = 1;
         submit.pSignalSemaphores = &rendered;
-        vk_check(vkQueueSubmit(queue, 1, &submit, fence), "present submit");
+        vk_check(replay_queue_submit(queue, 1, &submit, fence), "present submit");
         VkPresentInfoKHR present{VK_STRUCTURE_TYPE_PRESENT_INFO_KHR};
         present.waitSemaphoreCount = 1;
         present.pWaitSemaphores = &rendered;
@@ -2996,7 +3045,7 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
             REPLAY_MARK("REPLAY_FIRST_PRESENT_OK");
         }
     }
-    vkQueueWaitIdle(queue);   // swapchain, pool and sync objects stay alive for the next job
+    replay_queue_wait(queue);   // swapchain, pool and sync objects stay alive for the next job
 }
 #endif
 
@@ -3039,6 +3088,7 @@ struct VkContext {
         detile_layout = VK_NULL_HANDLE; detile_dsl = VK_NULL_HANDLE; gpu_detile_ok = false;
         if (command_pool) vkDestroyCommandPool(device, command_pool, nullptr);
         if (device) {
+            upload_pool_release(device);
             vkDestroyDevice(device, nullptr);
 #ifdef LIFT_JOB_MEMORY
             lift_memory_vk_destroy(reinterpret_cast<uintptr_t>(device));
@@ -3411,8 +3461,8 @@ bool gpu_tiling_run(VkContext& c, const DetileGeometry& g, bool tile, std::vecto
         vk_check(vkEndCommandBuffer(cmd), "vkEndCommandBuffer(detile)");
         VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
         submit.commandBufferCount = 1; submit.pCommandBuffers = &cmd;
-        vk_check(vkQueueSubmit(c.queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit(detile)");
-        vk_check(vkQueueWaitIdle(c.queue), "vkQueueWaitIdle(detile)");
+        vk_check(replay_queue_submit(c.queue, 1, &submit, VK_NULL_HANDLE), "replay_queue_submit(detile)");
+        vk_check(replay_queue_wait(c.queue), "replay_queue_wait(detile)");
         void* p = nullptr;
         VkBufferResource& result = tile ? tiled : linear;
         vk_check(vkMapMemory(c.device, result.memory, 0, g.in_bytes, 0, &p), "vkMapMemory(detile readback)");
@@ -3428,6 +3478,7 @@ bool gpu_tiling_run(VkContext& c, const DetileGeometry& g, bool tile, std::vecto
 
 // Decode a captured surface: GPU first, CPU routines when the GPU path is off/unavailable/fails.
 void detile_image(VkContext* ctx, const gcn_image_desc& image, std::vector<uint8_t>& bytes) {
+    WorkScope profile(WorkPhase::Detile);
     static const bool cpu_only = std::getenv("ME1_CPU_DETILE") != nullptr;
     if (ctx && !cpu_only) {
         try {
@@ -3592,8 +3643,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         VkSubmitInfo cs_submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
         cs_submit.commandBufferCount = 1;
         cs_submit.pCommandBuffers = &cs_command;
-        vk_check(vkQueueSubmit(ctx.queue, 1, &cs_submit, VK_NULL_HANDLE), "vkQueueSubmit(CS)");
-        vk_check(vkQueueWaitIdle(ctx.queue), "vkQueueWaitIdle(CS)");
+        vk_check(replay_queue_submit(ctx.queue, 1, &cs_submit, VK_NULL_HANDLE), "replay_queue_submit(CS)");
+        vk_check(replay_queue_wait(ctx.queue), "replay_queue_wait(CS)");
         vkFreeCommandBuffers(ctx.device, ctx.command_pool, 1, &cs_command);
         throw ComputeOnlyDone{};   // the planes stay in the compute cache for the next job
     }
@@ -4120,8 +4171,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             VkSubmitInfo cs_submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
             cs_submit.commandBufferCount = 1;
             cs_submit.pCommandBuffers = &cs_command;
-            vk_check(vkQueueSubmit(queue, 1, &cs_submit, VK_NULL_HANDLE), "vkQueueSubmit(CS)");
-            vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle(CS)");
+            vk_check(replay_queue_submit(queue, 1, &cs_submit, VK_NULL_HANDLE), "replay_queue_submit(CS)");
+            vk_check(replay_queue_wait(queue), "replay_queue_wait(CS)");
             if (cs_readback.buffer && cs_w && cs_h) {
                 void* cs_mapped = nullptr;
                 vk_check(vkMapMemory(device, cs_readback.memory, 0,
@@ -4637,8 +4688,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         submit.commandBufferCount = 1;
         submit.pCommandBuffers = &command;
         REPLAY_MARK("REPLAY_SUBMIT_BEGIN");
-        vk_check(vkQueueSubmit(queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit");
-        vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle");
+        vk_check(replay_queue_submit(queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit");
+        vk_check(replay_queue_wait(queue), "vkQueueWaitIdle");
         REPLAY_MARK("REPLAY_SUBMIT_DONE");
 #if defined(__SWITCH__) && defined(LIFT_GFX)
         const uint64_t final_begin_ns = (movie_flip && replay_diagnostics()) ? gfx_timing_ns() : 0;
@@ -4650,8 +4701,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             vk_check(vkBeginCommandBuffer(command, &begin), "vkBeginCommandBuffer(verify direct)");
             copy_frame(command);
             vk_check(vkEndCommandBuffer(command), "vkEndCommandBuffer(verify direct)");
-            vk_check(vkQueueSubmit(queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit(verify direct)");
-            vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle(verify direct)");
+            vk_check(replay_queue_submit(queue, 1, &submit, VK_NULL_HANDLE), "replay_queue_submit(verify direct)");
+            vk_check(replay_queue_wait(queue), "replay_queue_wait(verify direct)");
         }
         std::string frame_hash = "direct";
         if (output != FrameOutput::Direct) {
@@ -4893,6 +4944,8 @@ void show_live_pm4_window(const char*) { throw std::runtime_error("live mode req
 } // namespace
 
 struct ReplayOptions {
+    bool chain_readback = true;
+    ChainStats* chain_stats = nullptr;
     bool no_compute = false;
     bool inventory_images = false;
     bool rt_chain = false;           // run the render-target chain executor instead of render_vulkan_frame
@@ -4915,7 +4968,7 @@ struct ReplayOptions {
     const char** failure_phase = nullptr;
     Pm4Probe* pm4 = nullptr;
 
-    void phase(const char* name) const { if (failure_phase) *failure_phase = name; }
+    void phase(const char* name) const { if (failure_phase) *failure_phase = name; work_phase_mark(name); }
 };
 
 void print_unresolved_ps_diagnostics(const Capture& cap,
@@ -5239,7 +5292,8 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
         }
         opt.phase("replay.chain");
         frame_hash = render_rt_chain(opt.vk ? *opt.vk : own_ctx, pipelines, replay_state.dispatches, cap, regs,
-                                     opt.rt_dump_prefix, &chain_stats, opt.present_base, &cs_info, opt.chain_cache);
+                                     opt.rt_dump_prefix, &chain_stats, opt.present_base, &cs_info, opt.chain_cache, opt.chain_readback);
+        if (opt.chain_stats) *opt.chain_stats = chain_stats;
         REPLAY_LOG << "  frame_hash=" << frame_hash << "\n";
         for (ComputeShader& cs : compute_shaders)
             if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
@@ -5273,7 +5327,29 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
 // The runtime side (lift_render_job.c) collects the PM4 streams enqueued since the last flip
 // and calls the sink with pointers into guest memory. This renderer wraps that memory in an
 // in-memory Capture, replays the streams with the shader cache, and returns the frame hash.
+bool classify_movie_job(const LiftRenderJob& job, const char** phase = nullptr, Pm4Probe* pm4 = nullptr) {
+    WorkScope profile(WorkPhase::Parse);
+    std::vector<Submit> submits;
+    for (uint32_t i = 0; i < job.span_count; ++i)
+        submits.push_back({job.spans[i].addr, uint64_t(job.spans[i].dwords) * 4, 0, 0});
+    const Capture cap(job.guest, size_t(job.guest_size), submits, {{0, job.guest_size, 0}});
+    if (phase) *phase = "probe.state";
+    ReplayState state(pm4); state.max_draws = 3; state.write_reg(0xa202, 0x10);
+    Stats stats(pm4);
+    for (const Submit& sub : cap.submits) {
+        if (!sub.dcb || !sub.dcb_bytes) continue;
+        if (phase) *phase = "probe.dwords";
+        const auto words = cap.dwords(sub.dcb, sub.dcb_bytes, pm4);
+        if (phase) *phase = "probe.process_dcb";
+        process_dcb(words, stats, state, pm4);
+    }
+    return !state.dispatches.empty() && state.draws.size() <= 2;
+}
+
 struct JobRenderer {
+    bool chain_readback = true;
+    ChainStats last_chain_stats;
+    std::string verification_prefix;
     ShaderCache cache;
     VkContext vk;   // instance/device/queue/pool/pipeline cache: created by the first job, destroyed with the renderer
     ChainImageCache chain_cache;       // declared after vk so it is destroyed before the device goes away
@@ -5335,6 +5411,11 @@ struct JobRenderer {
         ranges.push_back({0, job.guest_size, 0});   // the whole guest image is addressable
         const Capture cap(job.guest, static_cast<size_t>(job.guest_size), submits, ranges);
         ReplayOptions opt;
+        opt.chain_readback = chain_readback;
+#if !defined(__SWITCH__)
+        opt.chain_stats = &last_chain_stats;
+#endif
+        opt.rt_dump_prefix = verification_prefix;
         opt.failure_phase = failure_phase;
         opt.pm4 = pm4;
         opt.no_compute = false;
@@ -5364,6 +5445,8 @@ struct JobRenderer {
         if (opt.rt_chain) {
             try {
                 return replay_capture(cap, opt);
+            } catch (const UploadFailure&) {
+                throw;
             } catch (const std::exception& e) {
 #ifdef LIFT_JOB_MEMORY
                 if (failure_phase) lift_job_failure_note(failure, *failure_phase, e.what());
@@ -5442,6 +5525,89 @@ int run_job_seq(const std::vector<std::string>& paths) {
     }
     return renderer.error.empty() ? 0 : 1;
 }
+int run_work_bench(const char* path, bool recovery = false, bool oversized = false) {
+    if (replay_diagnostics()) throw std::runtime_error("work bench requires ME1_REPLAY_DIAG=0");
+    const Capture source(path);
+    GuestImage image;
+    image.load(source);
+    std::vector<LiftRenderSpan> spans;
+    for (const auto& submit : source.submits)
+        if (submit.dcb && submit.dcb_bytes) spans.push_back({submit.dcb, uint32_t(submit.dcb_bytes / 4)});
+    LiftRenderJob job{};
+    job.spans = spans.data(); job.span_count = uint32_t(spans.size());
+    job.guest = image.base; job.guest_size = image.size; job.buffer_addr = 0x56420000;
+    JobRenderer renderer;
+    const auto render = [&] { classify_movie_job(job); return renderer.render(job); };
+    const char* prefix = std::getenv("ME1_BENCH_VERIFY_PREFIX");
+    renderer.verification_prefix = prefix ? std::string(prefix) + "before-" : "";
+    if (recovery || oversized) {
+        bool failed = false;
+        try { render(); }
+        catch (const UploadFailure& error) { failed = true; std::cout << "UPLOAD_EXPECTED_FAILURE " << error.what() << "\n"; }
+        if (!failed || (oversized ? g_upload_pool.oversized != 1 : g_upload_pool.prep_failures != 1))
+            throw std::runtime_error("upload failure control did not exercise the expected path");
+        if (!oversized) {
+            const auto hash = render();
+            std::cout << "UPLOAD_RECOVERED hash=" << hash << " drawn=" << renderer.last_chain_stats.drawn << "\n";
+        }
+        std::cout << "UPLOAD_CONTROL cuts=" << g_upload_pool.cuts << " retries=" << g_upload_pool.retries
+                  << " exhausted=" << g_upload_pool.exhausted << " oversized=" << g_upload_pool.oversized
+                  << " preparation_failures=" << g_upload_pool.prep_failures << "\n";
+        return 0;
+    }
+    const auto before_hash = render();
+    const uint32_t expected_drawn = renderer.last_chain_stats.drawn, expected_skipped = renderer.last_chain_stats.skipped;
+    renderer.chain_readback = false;
+    renderer.verification_prefix.clear();
+    for (unsigned i = 0; i < 4; ++i) render();
+    struct Result {
+        WorkProfile profile;
+        WorkClock elapsed;
+        uint64_t cuts, retries, exhausted, calls, bytes;
+        uint32_t drawn, skipped;
+    };
+    std::vector<Result> results;
+    results.reserve(24);
+    for (unsigned i = 0; i < 24; ++i) {
+        const uint64_t cuts = g_upload_pool.cuts, retries = g_upload_pool.retries, exhausted = g_upload_pool.exhausted;
+        const uint64_t calls = g_upload_pool.calls, bytes = g_upload_pool.bytes;
+        WorkProfile profile;
+        const WorkClock begin = work_clock();
+        profile.previous = begin;
+        g_work_profile = &profile;
+        try { render(); }
+        catch (...) { g_work_profile = nullptr; throw; }
+        profile.change(WorkPhase::Other);
+        const WorkClock end = work_clock();
+        g_work_profile = nullptr;
+        results.push_back({profile, {end.wall - begin.wall, end.cpu - begin.cpu},
+                           g_upload_pool.cuts - cuts, g_upload_pool.retries - retries,
+                           g_upload_pool.exhausted - exhausted, g_upload_pool.calls - calls,
+                           g_upload_pool.bytes - bytes, renderer.last_chain_stats.drawn, renderer.last_chain_stats.skipped});
+        if (renderer.last_chain_stats.drawn != expected_drawn || renderer.last_chain_stats.skipped != expected_skipped)
+            throw std::runtime_error("timed job changed draw coverage");
+    }
+    renderer.chain_readback = true;
+    renderer.verification_prefix = prefix ? std::string(prefix) + "after-" : "";
+    const auto after_hash = render();
+    if (before_hash != after_hash) throw std::runtime_error("verification changed across measured jobs");
+    std::cout << "WORK_VERIFY before=" << before_hash << " after=" << after_hash
+              << " drawn=" << expected_drawn << " skipped=" << expected_skipped << "\n";
+    static const char* names[] = {"other", "pm4_parse", "shaders", "hash", "detile", "resources",
+                                  "pipelines", "commands", "submit", "wait", "cleanup"};
+    for (size_t i = 0; i < results.size(); ++i) {
+        const auto& r = results[i];
+        std::cout << "WORK_JOB index=" << i << " wall_ns=" << r.elapsed.wall << " cpu_ns=" << r.elapsed.cpu
+                  << " drawn=" << r.drawn << " skipped=" << r.skipped << " cuts=" << r.cuts
+                  << " retries=" << r.retries << " exhausted=" << r.exhausted
+                  << " upload_calls=" << r.calls << " upload_bytes=" << r.bytes << "\n";
+        for (size_t k = 0; k < static_cast<size_t>(WorkPhase::Count); ++k)
+            std::cout << "WORK_PHASE index=" << i << " phase=" << names[k]
+                      << " wall_ns=" << r.profile.phases[k].wall << " cpu_ns=" << r.profile.phases[k].cpu << "\n";
+    }
+    return 0;
+}
+
 #endif
 
 #if defined(__SWITCH__) && defined(LIFT_GFX)
@@ -5503,21 +5669,7 @@ void gfx_thread(void* arg) {
     g_first_acquire_measured = false;
     lift_perf_worker_mark(g_timing_flip, LIFT_WORKER_BEGIN, 0);
     try {
-        std::vector<Submit> submits;
-        for (uint32_t i = 0; i < c->job->span_count; ++i)
-            submits.push_back({c->job->spans[i].addr, uint64_t(c->job->spans[i].dwords) * 4, 0, 0});
-        const Capture cap(c->job->guest, size_t(c->job->guest_size), submits, {{0, c->job->guest_size, 0}});
-        c->phase = "probe.state";
-        ReplayState state(&c->pm4); state.max_draws = 3; state.write_reg(0xa202, 0x10);
-        Stats stats(&c->pm4);
-        for (const Submit& sub : cap.submits) {
-            if (!sub.dcb || !sub.dcb_bytes) continue;
-            c->phase = "probe.dwords";
-            const auto words = cap.dwords(sub.dcb, sub.dcb_bytes, &c->pm4);
-            c->phase = "probe.process_dcb";
-            process_dcb(words, stats, state, &c->pm4);
-        }
-        const bool movie = !state.dispatches.empty() && state.draws.size() <= 2;
+        const bool movie = classify_movie_job(*c->job, &c->phase, &c->pm4);
         const uint64_t now = gfx_now_ns();
         const uint64_t gap = movie ? kGfxMovieGapMs : kGfxUiGapMs;
         if (g_gfx->last_done_ns && now - g_gfx->last_done_ns < gap * 1000000ull) {
@@ -5544,6 +5696,7 @@ void gfx_thread(void* arg) {
     }
 #endif
     lift_perf_worker_mark(g_timing_flip, LIFT_WORKER_END, c->failed);
+    lift_perf_upload_counters(&g_upload_pool);
     g_timing_flip = 0;
     if (!c->skipped) LIFT_DIAG_PRINTF("GFX_TIMING worker_end flip=%llu ns=%llu\n", (unsigned long long)c->job->flip_id, (unsigned long long)gfx_timing_ns());
 }
@@ -5733,6 +5886,10 @@ int main(int argc, char** argv) {
     const char* capture_path = nullptr;
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
+#if !defined(__SWITCH__)
+        if ((arg == "--work-bench" || arg == "--test-upload-recovery" || arg == "--test-upload-oversize") && i + 1 < argc)
+            return run_work_bench(argv[++i], arg == "--test-upload-recovery", arg == "--test-upload-oversize");
+#endif
         if (arg == "--headless") {
             headless = true;
         } else if (arg == "--test-vertex-formats") {

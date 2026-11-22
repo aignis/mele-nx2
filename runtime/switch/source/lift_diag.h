@@ -47,6 +47,10 @@ enum LiftWorkerMark {
     LIFT_WORKER_BEGIN, LIFT_ACQUIRE_BEGIN, LIFT_ACQUIRE_END, LIFT_WORKER_END
 };
 
+typedef struct {
+    uint64_t cuts, retries, exhausted, oversized, prep_failures, calls, bytes;
+} LiftUploadCounters;
+
 #if defined(__SWITCH__) && defined(LIFT_GFX)
 #ifdef __cplusplus
 extern "C" {
@@ -65,6 +69,7 @@ void lift_perf_movie_route(uint64_t flip, int gpu);
 void lift_perf_movie_reason(uint64_t flip, enum LiftMovieReason reason, uint64_t detail, int32_t result);
 void lift_perf_movie_ps_hash(uint64_t flip, const LiftMoviePsFingerprint *ps);
 void lift_perf_dump(void);
+void lift_perf_upload_counters(const LiftUploadCounters *counters);
 #ifdef __cplusplus
 }
 #endif

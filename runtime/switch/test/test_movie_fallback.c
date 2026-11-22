@@ -22,6 +22,7 @@ int __wrap_fclose(FILE *f) {
     rewind(f);
     size_t n = fread(snapshot, 1, sizeof snapshot - 1, f);
     snapshot[n] = 0;
+    assert(strstr(snapshot, "UPLOAD_BATCH cuts=2 retries=2 exhausted=3 oversized=1 preparation_failures=1 calls=100 bytes=4294967297\n"));
     assert(strstr(snapshot, "MOVIE_ROUTE_SUMMARY gpu=30 fallback=10 last_flip=40\n"));
     assert(strstr(snapshot, "MOVIE_FIRST reason=ps_hash flip=42 detail=0xe90a49c88bc6e473 result=0x0\n"));
     assert(strstr(snapshot, "MOVIE_REASON name=disabled count=5\n"));
@@ -55,6 +56,9 @@ int main(void) {
     shader.gcn_sha256[0] = '0';
     lift_perf_movie_reason(43, LIFT_MOVIE_PS_HASH, 0, 0);
     lift_perf_movie_ps_hash(43, &shader);
+    assert(!open_count && !notices);
+    LiftUploadCounters uploads = {2, 2, 3, 1, 1, 100, UINT64_C(4294967297)};
+    lift_perf_upload_counters(&uploads);
     assert(!open_count && !notices);
     lift_perf_dump();
     assert(open_count == 1 && !partial);

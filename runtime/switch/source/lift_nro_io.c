@@ -410,7 +410,16 @@ void lift_incident_dump(void) {
     if (used) write_partial(snapshot, 1);
 }
 
+static LiftUploadCounters g_upload_counters;
+
+void lift_perf_upload_counters(const LiftUploadCounters *counters) {
+    ring_lock();
+    g_upload_counters = *counters;
+    ring_unlock();
+}
+
 void lift_perf_dump(void) {
+    LiftUploadCounters uploads;
     static const char *const marks[] = {"worker_begin", "acquire_begin", "acquire_end", "worker_end"};
     WorkerMark worker[PERF_WORKER_RECORDS];
     LiftPm4Fault allocations[PERF_PM4_RECORDS];
@@ -421,6 +430,7 @@ void lift_perf_dump(void) {
     uint64_t ps_flip;
     LiftMoviePsFingerprint ps;
     ring_lock();
+    uploads = g_upload_counters;
     uint64_t worker_end = g_worker_marks_written, pm4_end = g_pm4_reservations_written;
     uint64_t movie_end = g_movie_routes_written, movie_gpu = g_movie_gpu;
     memcpy(movie_reasons, g_movie_reasons, sizeof movie_reasons);
@@ -438,8 +448,17 @@ void lift_perf_dump(void) {
     for (unsigned i = 0; i < movie_count; ++i)
         movie[i] = g_movie_routes[(movie_end - movie_count + i) % PERF_MOVIE_RECORDS];
     ring_unlock();
-    static char snapshot[2304 + PERF_MOVIE_RECORDS * 96 + PERF_WORKER_RECORDS * 180 + PERF_PM4_RECORDS * PM4_LINE_SIZE + 1];
+    static char snapshot[2688 + PERF_MOVIE_RECORDS * 96 + PERF_WORKER_RECORDS * 180 + PERF_PM4_RECORDS * PM4_LINE_SIZE + 1];
     char *out = snapshot;
+    out = pm4_text(out, "LIFT_PERF UPLOAD_BATCH");
+    out = pm4_number(out, " cuts=", uploads.cuts, 10);
+    out = pm4_number(out, " retries=", uploads.retries, 10);
+    out = pm4_number(out, " exhausted=", uploads.exhausted, 10);
+    out = pm4_number(out, " oversized=", uploads.oversized, 10);
+    out = pm4_number(out, " preparation_failures=", uploads.prep_failures, 10);
+    out = pm4_number(out, " calls=", uploads.calls, 10);
+    out = pm4_number(out, " bytes=", uploads.bytes, 10);
+    *out++ = '\n';
     if (movie_count) {
         out = pm4_text(out, "LIFT_PERF MOVIE_ROUTE_SUMMARY");
         out = pm4_number(out, " gpu=", movie_gpu, 10);
