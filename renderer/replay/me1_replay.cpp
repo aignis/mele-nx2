@@ -5377,8 +5377,19 @@ int run_job_seq(const std::vector<std::string>& paths) {
             if (s.dcb && s.dcb_bytes) lift_render_note_pm4(s.dcb, static_cast<uint32_t>(s.dcb_bytes / 4));
         const size_t previous_hits = renderer.cache.hits, previous_misses = renderer.cache.misses;
         const uint64_t pipeline_calls=renderer.vk.pipeline_objects.calls,pipeline_hits=renderer.vk.pipeline_objects.hits,pipeline_ns=renderer.vk.pipeline_objects.create_ns;
+        WorkProfile profile;g_work_profile=&profile;
         const auto started = std::chrono::steady_clock::now();
         lift_render_flip(0, 1 + n++);
+        profile.change(WorkPhase::Other);g_work_profile=nullptr;
+        uint64_t wall=0,cpu=0;
+        for(const auto& phase:profile.phases){wall+=phase.wall;cpu+=phase.cpu;}
+        const auto& tm=renderer.chain_cache.texture_metrics;const auto& tc=renderer.chain_cache.guest_textures;
+        std::cout<<"TEXTURE_JOB index="<<n<<" budget="<<tc.budget<<" resident="<<tc.resident<<" peak="<<tm.peak
+                 <<" hits="<<tm.hits<<" local_hits="<<tm.local_hits<<" uploads="<<tm.uploads<<" upload_bytes="<<tm.upload_bytes
+                 <<" waits="<<tm.waits<<" evictions="<<tc.evictions<<" jobs="<<tm.jobs<<"\n";
+        std::cout<<"WORK_TOTAL index="<<n<<" wall_ns="<<wall<<" cpu_ns="<<cpu<<" cpu_valid="<<profile.cpu_valid<<"\n";
+        for(size_t k=0;k<static_cast<size_t>(WorkPhase::Count);++k)
+            std::cout<<"WORK_PHASE index="<<n<<" phase="<<k<<" wall_ns="<<profile.phases[k].wall<<" cpu_ns="<<profile.phases[k].cpu<<"\n";
         const auto elapsed = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - started).count();
         std::cout << "JOB_CACHE job=" << n << " ms=" << elapsed
                   << " hits=" << renderer.cache.hits - previous_hits
@@ -5636,10 +5647,15 @@ struct GfxCall {
     LiftJobFailure failure{};
 };
 
+LiftCacheCounters g_render_metrics{};
 void snapshot_cache_counters() {
     if(!g_gfx)return;
     auto& objects=g_gfx->renderer.vk.pipeline_objects;auto& disk=g_gfx->renderer.vk.pipeline_disk;
-    LiftCacheCounters c{};
+    LiftCacheCounters c=g_render_metrics;
+    auto& tex=g_gfx->renderer.chain_cache.guest_textures;auto& tm=g_gfx->renderer.chain_cache.texture_metrics;
+    c.texture_budget=tex.budget;c.texture_resident=tex.resident;c.texture_peak=tm.peak;
+    c.texture_hits=tm.hits;c.texture_local_hits=tm.local_hits;c.texture_uploads=tm.uploads;
+    c.texture_upload_bytes=tm.upload_bytes;c.texture_waits=tm.waits;c.texture_evictions=tex.evictions;c.texture_jobs=tm.jobs;
     c.shader_compiles=g_shader_package.compiles;c.shader_hits=g_shader_package.hits;c.shader_misses=g_shader_package.misses;c.package_entries=g_shader_package.entries.size();c.strict=g_shader_package.no_compile||std::getenv("ME1_SHADER_NO_COMPILE");
     c.pipeline_calls=objects.calls;c.pipeline_hits=objects.hits;c.pipeline_entries=objects.entries.size();c.host_live=objects.memory.live.load();c.host_peak=objects.memory.peak.load();c.pipeline_ns=objects.create_ns;
     c.disk_loaded=disk.loaded_bytes;c.disk_saved=disk.saved_bytes;c.disk_rejected=disk.rejected;c.disk_io=disk.io_failures;c.disk_retry=disk.driver_retries;
@@ -5661,6 +5677,7 @@ void gfx_thread(void* arg) {
     g_timing_flip = c->job->flip_id;
     g_shader_package.request_flip=c->job->flip_id;
     g_first_acquire_measured = false;
+    WorkProfile profile;WorkProfile* previous_profile=g_work_profile;g_work_profile=&profile;
     lift_perf_worker_mark(g_timing_flip, LIFT_WORKER_BEGIN, 0);
     try {
         const bool movie = classify_movie_job(*c->job, &c->phase, &c->pm4);
@@ -5689,6 +5706,15 @@ void gfx_thread(void* arg) {
         c->failed = true;
     }
 #endif
+    profile.change(WorkPhase::Other);g_work_profile=previous_profile;
+    auto& metrics=g_render_metrics;
+    ++metrics.work_jobs;metrics.work_failed+=c->failed;metrics.work_last_flip=c->job->flip_id;
+    static_assert(static_cast<size_t>(WorkPhase::Count)==11,"RAM work phase ABI");
+    metrics.work_cpu_invalid+=!profile.cpu_valid;
+    for(size_t i=0;i<11;++i) {
+        metrics.work_phase_wall[i]+=profile.phases[i].wall;metrics.work_phase_cpu[i]+=profile.phases[i].cpu;
+        metrics.work_wall_ns+=profile.phases[i].wall;metrics.work_cpu_ns+=profile.phases[i].cpu;
+    }
     lift_perf_worker_mark(g_timing_flip, LIFT_WORKER_END, c->failed);
     lift_perf_upload_counters(&g_upload_pool);
     snapshot_cache_counters();

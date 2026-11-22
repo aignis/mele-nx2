@@ -55,6 +55,10 @@ typedef struct {
     uint64_t shader_compiles, shader_hits, shader_misses, package_entries, strict;
     uint64_t pipeline_calls, pipeline_hits, pipeline_entries, host_live, host_peak, pipeline_ns;
     uint64_t disk_loaded, disk_saved, disk_rejected, disk_io, disk_retry;
+    uint64_t texture_budget,texture_resident,texture_peak,texture_hits,texture_local_hits;
+    uint64_t texture_uploads,texture_upload_bytes,texture_waits,texture_evictions,texture_jobs;
+    uint64_t work_jobs,work_failed,work_last_flip,work_wall_ns,work_cpu_ns,work_cpu_invalid;
+    uint64_t work_phase_wall[11],work_phase_cpu[11];
     char target[32], load_state[24], save_state[24];
     uint64_t shader_reasons[6], shader_negative_hits, shader_negative_invalidations;
     uint64_t shader_request_bytes, shader_request_limit_rejections, shader_request_dump_errors;

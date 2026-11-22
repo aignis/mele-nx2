@@ -490,6 +490,32 @@ void lift_perf_dump(void) {
         out=pm4_number(out," reads_failed=",caches.shader_request_reads_failed[i],10);
         out=pm4_text(out," path=");out=pm4_text(out,caches.shader_request_path[i][0]?caches.shader_request_path[i]:"pending");*out++='\n';
     }
+    out=pm4_text(out,"LIFT_PERF TEXTURE_CACHE");
+    out=pm4_number(out," budget=",caches.texture_budget,10);
+    out=pm4_number(out," resident=",caches.texture_resident,10);
+    out=pm4_number(out," peak=",caches.texture_peak,10);
+    out=pm4_number(out," hits=",caches.texture_hits,10);
+    out=pm4_number(out," local_hits=",caches.texture_local_hits,10);
+    out=pm4_number(out," uploads=",caches.texture_uploads,10);
+    out=pm4_number(out," upload_bytes=",caches.texture_upload_bytes,10);
+    out=pm4_number(out," waits=",caches.texture_waits,10);
+    out=pm4_number(out," evictions=",caches.texture_evictions,10);
+    out=pm4_number(out," jobs=",caches.texture_jobs,10);
+    *out++='\n';
+    out=pm4_text(out,"LIFT_PERF WORK_TOTAL");
+    out=pm4_number(out," jobs=",caches.work_jobs,10);
+    out=pm4_number(out," failed=",caches.work_failed,10);
+    out=pm4_number(out," last_flip=",caches.work_last_flip,10);
+    out=pm4_number(out," wall_ns=",caches.work_wall_ns,10);
+    out=pm4_number(out," cpu_ns=",caches.work_cpu_ns,10);
+    out=pm4_number(out," cpu_invalid=",caches.work_cpu_invalid,10);
+    *out++='\n';
+    static const char* const phases[11]={"other","parse","shaders","hash","detile","resources","pipeline","commands","submit","wait","cleanup"};
+    for(unsigned i=0;i<11;++i) {
+        out=pm4_text(out,"LIFT_PERF WORK_PHASE name=");out=pm4_text(out,phases[i]);
+        out=pm4_number(out," wall_ns=",caches.work_phase_wall[i],10);
+        out=pm4_number(out," cpu_ns=",caches.work_phase_cpu[i],10);*out++='\n';
+    }
     out = pm4_text(out, "LIFT_PERF PIPELINE_CACHE");
     out = pm4_number(out, " calls=", caches.pipeline_calls, 10);
     out = pm4_number(out, " hits=", caches.pipeline_hits, 10);

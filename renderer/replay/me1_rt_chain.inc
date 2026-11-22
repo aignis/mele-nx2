@@ -48,13 +48,31 @@ struct GuestTextureCache {
         uint64_t bytes() const { return texture->allocation_bytes + source.capacity(); }
     };
 
-    static constexpr uint64_t budget = 16u << 20;  // host source snapshots plus Vulkan image allocations
+    // Retention budget: snapshots plus Vulkan images. Transients are measured separately.
+    uint64_t budget = configured_budget();
+    static uint64_t configured_budget() {
+        std::string setting;
+        if(const char* e=std::getenv("ME1_TEXTURE_CACHE_MIB")) setting=e;
+#if defined(__SWITCH__)
+        else {std::ifstream f("sdmc:/me1/texture-cache-mib.txt");if(f)std::getline(f,setting);}
+#endif
+        if(setting.empty())return 16ull<<20;
+        uint64_t mib=0;bool digit=false,ended=false;
+        for(char c:setting) {
+            if(c==' '||c=='\r'||c=='\t'){if(digit)ended=true;continue;}
+            if(c<'0'||c>'9'||ended||mib>4096)throw std::runtime_error("invalid texture cache MiB (0..4096)");
+            digit=true;mib=mib*10+unsigned(c-'0');
+        }
+        if(!digit||mib>4096)throw std::runtime_error("invalid texture cache MiB (0..4096)");
+        return mib<<20;
+    }
     std::map<Key, Entry> entries;
-    uint64_t resident = 0;
+    uint64_t resident = 0, evictions = 0;
 
     void erase(std::map<Key, Entry>::iterator it) {
         resident -= it->second.bytes();
         entries.erase(it);
+        ++evictions;
     }
 
     bool reserve(uint64_t bytes, uint64_t job) {
@@ -98,12 +116,14 @@ struct GuestTextureSource {
 // Colour render targets that persist across live jobs (one job per flip), like the GPU's own memory: a target that
 // a pass does not clear keeps the previous frame's contents. Keyed by guest base + size + format; images idle for
 // more than kIdleJobs jobs are destroyed. Used only by the job path (the PC CLI renders every capture from scratch).
+struct TextureMetrics {uint64_t jobs=0,hits=0,local_hits=0,uploads=0,upload_bytes=0,waits=0,peak=0;};
 struct ChainImageCache {
     using Key = std::tuple<uint64_t, uint32_t, uint32_t, uint32_t>;   // base, width, height, VkFormat
     struct Entry { ChainImage im; uint64_t last_job = 0; };
     static constexpr uint64_t kIdleJobs = 12;
     std::map<Key, Entry> entries;
     GuestTextureCache guest_textures;
+    TextureMetrics texture_metrics;
     std::set<uint64_t> flip_bases;   // every VideoOut buffer address seen so far (the game double-buffers them)
     uint64_t job = 0;
     VkDevice device = VK_NULL_HANDLE;
@@ -206,6 +226,16 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                             const std::vector<DispatchImageInfo>* cs_info = nullptr, ChainImageCache* cache = nullptr,
                             bool readback = true) {
     ChainStats stats;
+    struct MetricsCommit {
+        ChainImageCache* cache;ChainStats& stats;
+        ~MetricsCommit() {
+            if(!cache)return;
+            auto& m=cache->texture_metrics;++m.jobs;
+            m.hits+=stats.texture_cache_hits;m.local_hits+=stats.tex_reused-stats.texture_cache_hits;
+            m.uploads+=stats.texture_uploads;m.upload_bytes+=stats.texture_upload_bytes;m.waits+=stats.texture_waits;
+            m.peak=std::max(m.peak,stats.texture_peak);
+        }
+    } metrics_commit{cache,stats};
     std::set<uint32_t> persisted;      // image ids owned by `cache` (not destroyed by this job's cleanup)
     std::set<uint32_t> touched_in_job;  // colour targets already bound by a pass in this job
     std::map<uint64_t, uint32_t> cs_written;   // guest base -> seq of the first dispatch writing it as a storage image
@@ -529,17 +559,19 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     guest_textures->erase(old);
                 }
             }
-            bool retain = guest_textures && src.face_bytes * src.layers <= GuestTextureCache::budget;
+            bool retain = guest_textures && src.face_bytes * src.layers <= guest_textures->budget;
             std::vector<uint8_t> snapshot, bytes, face;
             if (retain && src.layers > 1) snapshot.reserve(src.face_bytes * src.layers);
             for (uint32_t i = 0; i < src.layers; ++i) {
                 if (!try_read_guest(src.capture, src.base + src.stride * i, src.face_bytes, face))
                     return VkImageView(VK_NULL_HANDLE);
+                note_texture_peak(snapshot.capacity()+bytes.capacity()+face.capacity());
                 if (retain) {
                     if (src.layers == 1) snapshot = face;
                     else snapshot.insert(snapshot.end(), face.begin(), face.end());
                 }
                 detile_image(&ctx, im, face);
+                note_texture_peak(snapshot.capacity()+bytes.capacity()+face.capacity());
                 if (src.layers == 1) bytes = std::move(face);
                 else {
                     if (i && face.size() * i != bytes.size()) throw std::runtime_error("face size mismatch");
@@ -554,6 +586,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     std::move(image), std::move(snapshot), cache->job}).first;
                 guest_textures->resident += it->second.bytes();
             } else keep_transient(std::move(image));
+            note_texture_peak(snapshot.capacity()+bytes.capacity()+face.capacity());
             queue_texture(handle, im.width, im.height, im.pitch, src.layers, bytes);
             tex_cache.emplace(key, view);
             if (trace) REPLAY_LOG << "CHAIN_GUEST_TEXTURE upload base=0x" << std::hex << src.base << std::dec

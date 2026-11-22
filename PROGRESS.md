@@ -2061,3 +2061,15 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
   Spans solo validos durante sink sincrono. F22 conserva su codigo anterior.
 - README/generador y correcciones F3.2 ya integrados en caaefc3; no reaplicados.
   Solicitada validacion independiente del bloque integrado.
+
+### 22-nov: M1 interrumpido por prioridad upstream
+- Guardado avance parcial, sin acreditar entrega: presupuesto configurable de
+  retencion de texturas, acumuladores RAM y reloj CPU/pared por fase.
+- Cambios del replay conservados solo como trabajo aparcado de regresion;
+  no continuar ampliando caches propias. Sin pruebas nuevas de pixeles.
+- Build PC anterior a los ultimos ajustes pasa; build Switch de objetos iniciado
+  en out/m1-texture-phase. Sus resultados no acreditan backend integrado.
+- Prioridad nueva: integrar Liverpool/Rasterizer/Scheduler/Runtime y caches
+  upstream como conjunto con adaptadores guest/plataforma explicitos.
+- Preservados commits 1f1d0bb/8deff2c, candidato F22 y FTP. La lectura ausente
+  exacta se conserva; 971 solicitudes f5 son evidencia separada de E2 (#293).
