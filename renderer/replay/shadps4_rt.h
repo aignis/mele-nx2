@@ -48,6 +48,7 @@ struct RtDraw {
     uint32_t depth_func = 7;           // CompareFunc: 0 Never .. 7 Always
     // viewport 0 (PA_CL_VPORT_*) and the intersected scissor (generic ∩ window ∩ viewport-scissor 0), in pixels
     bool has_viewport = false;
+    bool clip_disable = false;         // Regs::IsClipDisabled(): clipper off or RectList; the VS converts screen -> NDC itself
     float vp_xscale = 0, vp_xoffset = 0, vp_yscale = 0, vp_yoffset = 0, vp_zscale = 1, vp_zoffset = 0;
     int32_t scissor_x0 = 0, scissor_y0 = 0, scissor_x1 = 0, scissor_y1 = 0;
     float blend_constants[4] = {0, 0, 0, 0};

@@ -252,6 +252,8 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
             if (t.max_slot == 0 && t.depth < 0) { ++stats.skipped; stats.failures.push_back("draw " + std::to_string(i) + ": no render target"); continue; }
             try {
                 // shaders and layout (same preparation as render_vulkan_frame)
+                check_push_slots(*d.vs, push_size, "VS");
+                check_push_slots(*d.ps, push_size, "PS");
                 std::vector<uint32_t> vs_spv = fit_push_block(d.vs->spirv, push_size);
                 std::vector<uint32_t> ps_spv = fit_push_block(d.ps->spirv, push_size);
                 const auto relocated = conflicting_vertex_bindings(shader_binding_types(vs_spv), shader_binding_types(ps_spv));
@@ -558,6 +560,11 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                     viewport.y = r.vp_yoffset - r.vp_yscale; viewport.height = r.vp_yscale * 2.0f;
                     viewport.minDepth = std::clamp(r.vp_zoffset, 0.0f, 1.0f);
                     viewport.maxDepth = std::clamp(r.vp_zoffset + r.vp_zscale, 0.0f, 1.0f);
+                }
+                if (r.clip_disable) {   // VS does screen -> NDC with the push header: Vulkan viewport = whole screen
+                    viewport.x = 0; viewport.y = 0;
+                    viewport.width = static_cast<float>(std::min(props.limits.maxViewportDimensions[0], 16384u));
+                    viewport.height = static_cast<float>(std::min(props.limits.maxViewportDimensions[1], 16384u));
                 }
                 VkRect2D scissor{{0, 0}, {rw, rh}};
                 if (r.scissor_x1 > r.scissor_x0 && r.scissor_y1 > r.scissor_y0) {

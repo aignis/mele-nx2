@@ -81,6 +81,7 @@ void shadps4_rt_decode(const uint32_t* raw, RtDraw* out) {
     out->scissor_x0 = x0; out->scissor_y0 = y0; out->scissor_x1 = std::max(x0, x1); out->scissor_y1 = std::max(y0, y1);
     for (int i = 0; i < 4; ++i) out->blend_constants[i] = r.blend_constants[i];
     out->primitive_type = static_cast<uint32_t>(r.primitive_type);
+    out->clip_disable = r.IsClipDisabled();
     out->color_control_mode = static_cast<uint32_t>(r.color_control.mode);
     out->rop3 = static_cast<uint32_t>(r.color_control.rop3);
 }

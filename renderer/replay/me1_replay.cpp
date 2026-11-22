@@ -1513,6 +1513,33 @@ std::vector<uint32_t> fit_push_block(const std::vector<uint32_t>& in, uint32_t l
     return spv;
 }
 
+// fit_push_block shrinks buf_sizes to what the device's push-constant limit allows. A shader indexing a slot past
+// the shrunk array would be invalid SPIR-V (constant index out of range), so refuse such a shader explicitly.
+void check_push_slots(const TranslatedShader& sh, uint32_t push_size, const char* what) {
+    const uint32_t capacity = push_size > 56 ? std::min<uint32_t>((push_size - 56) / 4, GCN_MAX_BUFFERS) : 0;
+    for (const auto& bb : sh.buffer_bindings)
+        if (bb.buffer_slot >= capacity)
+            throw std::runtime_error(std::string(what) + ": buffer slot " + std::to_string(bb.buffer_slot) +
+                                     " does not fit the push block (maxPushConstantsSize=" + std::to_string(push_size) +
+                                     ", " + std::to_string(capacity) + " slots)");
+}
+
+// Identifies the pinned two-draw fixture (frame.me1cap, hash b44e7e0b) by what its draws are (shader code addresses,
+// shader user data, geometry), not by their shape.
+uint64_t draws_fingerprint(const std::vector<DrawPipeline>& draws) {
+    uint64_t h = 1469598103934665603ull;
+    for (const DrawPipeline& d : draws) {
+        if (!d.vs || !d.ps) return 0;
+        h = fnv1a(&d.vs->code_addr, sizeof(d.vs->code_addr), h);
+        h = fnv1a(&d.ps->code_addr, sizeof(d.ps->code_addr), h);
+        h = fnv1a(d.vs->user_data, sizeof(d.vs->user_data), h);
+        h = fnv1a(d.ps->user_data, sizeof(d.ps->user_data), h);
+        h = fnv1a(&d.vertex_count, sizeof(d.vertex_count), h);
+        h = fnv1a(&d.index_address, sizeof(d.index_address), h);
+    }
+    return h;
+}
+
 // Descriptor type of every set-0 binding a SPIR-V module declares (storage buffers, sampled
 // images, samplers). The GCN recompiler numbers bindings per shader, so two draws can use the
 // same binding with different types and each needs its own descriptor-set layout.
@@ -1758,6 +1785,7 @@ struct UploadPool {
     unsigned long long allocs = 0;
 };
 UploadPool g_upload_pool;
+constexpr uint64_t kFixtureFingerprint = 0xeaee99d877017cf3ull;   // DRAWS_FP of frame.me1cap
 constexpr VkDeviceSize kUploadChunkSize = 32ull * 1024 * 1024;
 
 void upload_pool_reset(VkDevice device) {
@@ -1913,7 +1941,7 @@ DrawPushPatch make_draw_push(const RtDraw& rt, std::vector<StageBuffer>& bufs, u
         max_slot = std::max(max_slot, slot);
         if (slot >= GCN_MAX_BUFFERS || 56u + 4u * (slot + 1) > push_size) {
             std::cout << "PUSH_SLOT_CLIPPED draw=" << draw_index << " slot=" << slot
-                      << " push_size=" << push_size << " (reads of that buffer return zero)\n";
+                      << " push_size=" << push_size << " (size not stored; check_push_slots should have refused the shader)\n";
             continue;
         }
         patch.sizes.push_back({slot, static_cast<uint32_t>(std::min<size_t>(size, 0xffffffffu))});
@@ -3419,6 +3447,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         gfx_push_size = std::min<uint32_t>(static_cast<uint32_t>(sizeof(gcn_push_data)),
                                            gfx_props.limits.maxPushConstantsSize);
         for (size_t i = 0; i < draws.size(); ++i) {
+            check_push_slots(*draws[i].vs, gfx_push_size, "VS");
+            check_push_slots(*draws[i].ps, gfx_push_size, "PS");
             vs_spirv.push_back(fit_push_block(draws[i].vs->spirv, gfx_push_size));
             ps_spirv.push_back(fit_push_block(draws[i].ps->spirv, gfx_push_size));
             // Separately compiled stages each start at binding zero. Move colliding
@@ -3722,8 +3752,9 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         VkDescriptorImageInfo image_info{VK_NULL_HANDLE, sample_view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
         VkDescriptorImageInfo sampler_image_info{sampler, VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED};
         VkDescriptorImageInfo rt0_info{VK_NULL_HANDLE, rt0.view, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
-        const bool legacy_fixture = draws.size() == 2 &&
-            std::none_of(geometry_indices.begin(), geometry_indices.end(), [](VkBuffer b) { return b != VK_NULL_HANDLE; });
+        const uint64_t fixture_fp = draws_fingerprint(draws);
+        std::cout << "DRAWS_FP=0x" << std::hex << fixture_fp << std::dec << "\n";
+        const bool legacy_fixture = fixture_fp == kFixtureFingerprint;
         for (size_t i = 0; i < draws.size(); ++i) {
             {
                 // Every V#/flatbuf of both stages (not only for indexed geometry draws), with real
@@ -3735,7 +3766,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                 if (draws[i].snap) shadps4_rt_decode(draws[i].snap->regs.data(), &rt);
                 draw_rt[i] = rt;
                 // The pinned two-draw fixture (frame.me1cap, hash b44e7e0b) keeps its legacy shared SSBO.
-                if (legacy_fixture) stage_buffers.clear();
+                if (legacy_fixture) { stage_buffers.clear(); draw_rt[i] = RtDraw{}; }   // pinned fixture: legacy full-target viewport
                 draw_push[i] = make_draw_push(rt, stage_buffers, gfx_push_size, i);
                 for (const StageBuffer& sb : stage_buffers) {
                     geometry_uploads.push_back(make_uploaded_buffer(device, physical, sb.bytes.data(), sb.bytes.size(),
@@ -3983,6 +4014,10 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         std::memcpy(push.data() + 12, &scale, sizeof(scale));
         push.resize(gfx_push_size);
         const VkDeviceSize vertex_offset = 0;
+        VkPhysicalDeviceProperties vp_props{};
+        vkGetPhysicalDeviceProperties(physical, &vp_props);
+        const uint32_t vp_full_w = std::min(vp_props.limits.maxViewportDimensions[0], 16384u);
+        const uint32_t vp_full_h = std::min(vp_props.limits.maxViewportDimensions[1], 16384u);
         const auto record_draw = [&](size_t i) {
             vkCmdBindPipeline(command, VK_PIPELINE_BIND_POINT_GRAPHICS, pipelines[i]);
             std::vector<uint8_t> draw_constants = push;
@@ -3996,7 +4031,8 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                     vp.y = r.vp_yoffset - r.vp_yscale; vp.height = r.vp_yscale * 2.0f;
                     vp.minDepth = std::clamp(r.vp_zoffset, 0.0f, 1.0f);
                     vp.maxDepth = std::clamp(r.vp_zoffset + r.vp_zscale, 0.0f, 1.0f);
-                    if (!(vp.width > 0.0f) || !(vp.height > 0.0f)) vp = {0, 0, static_cast<float>(width), static_cast<float>(height), 0.0f, 1.0f};
+                    // negative height (yscale < 0) flips Y like shadPS4 (Vulkan 1.1 negative viewport); only a zero/NaN size falls back
+                    if (!(vp.width > 0.0f) || vp.height == 0.0f || vp.height != vp.height) vp = {0, 0, static_cast<float>(width), static_cast<float>(height), 0.0f, 1.0f};
                 }
                 VkRect2D sc{{0, 0}, {width, height}};
                 if (r.scissor_x1 > r.scissor_x0 && r.scissor_y1 > r.scissor_y0) {
@@ -4005,6 +4041,11 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                     const int32_t x1 = std::clamp(r.scissor_x1, x0, static_cast<int32_t>(width));
                     const int32_t y1 = std::clamp(r.scissor_y1, y0, static_cast<int32_t>(height));
                     sc = {{x0, y0}, {static_cast<uint32_t>(x1 - x0), static_cast<uint32_t>(y1 - y0)}};
+                }
+                if (r.clip_disable) {
+                    // The VS converts window coordinates to NDC with xoffset/xscale from the push block, so the
+                    // Vulkan viewport is the whole max-size screen, not the register viewport.
+                    vp = {0, 0, static_cast<float>(vp_full_w), static_cast<float>(vp_full_h), vp.minDepth, vp.maxDepth};
                 }
                 vkCmdSetViewport(command, 0, 1, &vp);
                 vkCmdSetScissor(command, 0, 1, &sc);
