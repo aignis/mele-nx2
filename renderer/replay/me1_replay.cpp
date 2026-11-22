@@ -3232,6 +3232,7 @@ void detile_image(VkContext* ctx, const gcn_image_desc& image, std::vector<uint8
 
 // Thrown by render_vulkan_frame(compute_only) right after the compute pre-pass: the usual cleanup of its catch block runs.
 struct ComputeOnlyDone {};
+enum class FrameOutput { Readback, Direct, VerifyDirect };
 
 void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          const std::vector<ComputeShader>& compute,
@@ -3243,7 +3244,9 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                          std::string* hash_out = nullptr,
                          VkContext* shared = nullptr,
                          ComputeImageCache* compute_cache = nullptr,
-                         bool compute_only = false) {
+                         bool compute_only = false,
+                         FrameOutput output = FrameOutput::Readback,
+                         [[maybe_unused]] uint64_t movie_flip = 0) {
     if (draws.empty()) throw std::runtime_error("no translated draw pipelines");
     VkContext own;
     VkContext& ctx = shared ? *shared : own;
@@ -3665,13 +3668,24 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         vk_check(vkMapMemory(device, vertex.memory, 0, sizeof(chain_vertices), 0, &mapped), "vkMapMemory(vertex)");
         std::memcpy(mapped, vertices, sizeof(chain_vertices));
         vkUnmapMemory(device, vertex.memory);
-        readback = make_buffer(device, physical, static_cast<VkDeviceSize>(width) * height * 4,
-                               VK_BUFFER_USAGE_TRANSFER_DST_BIT,
-                               VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+        const auto copy_frame = [&](VkCommandBuffer command) {
+            const auto size = static_cast<VkDeviceSize>(width) * height * 4;
+            readback = make_buffer(device, physical, size, VK_BUFFER_USAGE_TRANSFER_DST_BIT,
+                                   VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+            VkBufferImageCopy copy{};
+            copy.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+            copy.imageSubresource.layerCount = 1;
+            copy.imageExtent = {width, height, 1};
+            vkCmdCopyImageToBuffer(command, color.image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, readback.buffer, 1, &copy);
+        };
         // --- compute pre-pass ---
         // Run the dispatches in their own command buffer, read the written storage
         // image back to the host and use it as the draw's sampled texture, so the
         // PPM reflects the compute output instead of the (zeroed) capture bytes.
+#if defined(__SWITCH__) && defined(LIFT_GFX)
+        const uint64_t compute_begin_ns = (movie_flip && replay_diagnostics()) ? gfx_timing_ns() : 0;
+        uint64_t planes_begin_ns = 0;
+#endif
         if (!no_compute && !compute.empty() && !dispatches.empty()) {
             VkCommandBufferAllocateInfo cs_alloc{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
             cs_alloc.commandPool = command_pool;
@@ -3743,6 +3757,9 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             }
             if (cs_readback.buffer) vkDestroyBuffer(device, cs_readback.buffer, nullptr);
             if (cs_readback.memory) vkFreeMemory(device, cs_readback.memory, nullptr);
+#if defined(__SWITCH__) && defined(LIFT_GFX)
+            if (compute_begin_ns) planes_begin_ns = gfx_timing_ns();
+#endif
             if (multi_plane_ps && !draws[0].ps->images.empty()) {
                 const auto copy_compute_plane = [&](const gcn_image_desc& desc,
                                                     std::vector<uint8_t>& bytes,
@@ -3785,6 +3802,12 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             }
             vkFreeCommandBuffers(device, command_pool, 1, &cs_command);
         }
+#if defined(__SWITCH__) && defined(LIFT_GFX)
+        if (compute_begin_ns)
+            LIFT_DIAG_PRINTF("GFX_TIMING movie_planes flip=%llu compute_ns=%llu planes_ns=%llu\n",
+                   (unsigned long long)movie_flip, (unsigned long long)(planes_begin_ns ? planes_begin_ns - compute_begin_ns : 0),
+                   (unsigned long long)(planes_begin_ns ? gfx_timing_ns() - planes_begin_ns : 0));
+#endif
         sample_upload = make_buffer(device, physical, texture_data.size(),
                                     VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
                                     VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
@@ -4208,12 +4231,18 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         vkCmdBeginRenderPass(command, &render_begin, VK_SUBPASS_CONTENTS_INLINE);
         for (size_t i = first_final; i < draws.size(); ++i) record_draw(i);
         vkCmdEndRenderPass(command);
-        VkBufferImageCopy copy{};
-        copy.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
-        copy.imageSubresource.layerCount = 1;
-        copy.imageExtent = {width, height, 1};
-        vkCmdCopyImageToBuffer(command, color.image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
-                               readback.buffer, 1, &copy);
+        // Make the final target visible to the following transfer, including the
+        // separate present submission when there is no CPU readback.
+        VkImageMemoryBarrier final_color{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+        final_color.srcAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+        final_color.dstAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
+        final_color.oldLayout = final_color.newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+        final_color.srcQueueFamilyIndex = final_color.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+        final_color.image = color.image;
+        final_color.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+        vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+                             VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, nullptr, 0, nullptr, 1, &final_color);
+        if (output == FrameOutput::Readback) copy_frame(command);
         vk_check(vkEndCommandBuffer(command), "vkEndCommandBuffer");
         VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
         submit.commandBufferCount = 1;
@@ -4222,39 +4251,61 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         vk_check(vkQueueSubmit(queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit");
         vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle");
         REPLAY_MARK("REPLAY_SUBMIT_DONE");
-        void* pixels = nullptr;
-        vk_check(vkMapMemory(device, readback.memory, 0,
-                             static_cast<VkDeviceSize>(width) * height * 4, 0, &pixels),
-                 "vkMapMemory(readback)");
-        const auto* rgba = static_cast<const uint8_t*>(pixels);
-        if (live_pixels) live_pixels->assign(rgba, rgba + static_cast<size_t>(width) * height * 4);
-        std::string ppm_bytes;
-        ppm_bytes.reserve(32 + static_cast<size_t>(width) * height * 3);
-        ppm_bytes += "P6\n";
-        ppm_bytes += std::to_string(width);
-        ppm_bytes += " ";
-        ppm_bytes += std::to_string(height);
-        ppm_bytes += "\n255\n";
-        for (size_t i = 0; i < static_cast<size_t>(width) * height; ++i)
-            ppm_bytes.append(reinterpret_cast<const char*>(rgba + i * 4), 3);
-        const std::string frame_hash = sha256_hex(ppm_bytes);
-        if (hash_out) *hash_out = frame_hash;
-        if (!output_path.empty()) {   // empty path = in-memory job: the hash is the result
-            std::ofstream ppm(out_path(output_path), std::ios::binary);
-            if (!ppm) throw std::runtime_error("cannot open framebuffer output: " + output_path);
-            ppm.write(ppm_bytes.data(), static_cast<std::streamsize>(ppm_bytes.size()));
+#if defined(__SWITCH__) && defined(LIFT_GFX)
+        const uint64_t final_begin_ns = (movie_flip && replay_diagnostics()) ? gfx_timing_ns() : 0;
+#endif
+        if (output == FrameOutput::VerifyDirect) {
+            // Test/diagnostic only: read the actual presentation source, using
+            // a different submission so the render itself is the direct path.
+            vk_check(vkResetCommandBuffer(command, 0), "vkResetCommandBuffer(verify direct)");
+            vk_check(vkBeginCommandBuffer(command, &begin), "vkBeginCommandBuffer(verify direct)");
+            copy_frame(command);
+            vk_check(vkEndCommandBuffer(command), "vkEndCommandBuffer(verify direct)");
+            vk_check(vkQueueSubmit(queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit(verify direct)");
+            vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle(verify direct)");
         }
+        std::string frame_hash = "direct";
+        if (output != FrameOutput::Direct) {
+            void* pixels = nullptr;
+            vk_check(vkMapMemory(device, readback.memory, 0,
+                                 static_cast<VkDeviceSize>(width) * height * 4, 0, &pixels),
+                     "vkMapMemory(readback)");
+            const auto* rgba = static_cast<const uint8_t*>(pixels);
+            if (live_pixels) live_pixels->assign(rgba, rgba + static_cast<size_t>(width) * height * 4);
+            std::string ppm_bytes;
+            ppm_bytes.reserve(32 + static_cast<size_t>(width) * height * 3);
+            ppm_bytes = "P6\n" + std::to_string(width) + " " + std::to_string(height) + "\n255\n";
+            for (size_t i = 0; i < static_cast<size_t>(width) * height; ++i)
+                ppm_bytes.append(reinterpret_cast<const char*>(rgba + i * 4), 3);
+            frame_hash = sha256_hex(ppm_bytes);
+            if (output == FrameOutput::VerifyDirect)
+                REPLAY_LOG << "MOVIE_DIRECT_VERIFY hash=" << frame_hash << "\n";
+            if (!output_path.empty()) {
+                std::ofstream ppm(out_path(output_path), std::ios::binary);
+                if (!ppm) throw std::runtime_error("cannot open framebuffer output: " + output_path);
+                ppm.write(ppm_bytes.data(), static_cast<std::streamsize>(ppm_bytes.size()));
+            }
+#if !defined(__SWITCH__)
+            if (show_window) show_frame_window(rgba, width, height);
+#endif
+            vkUnmapMemory(device, readback.memory);
+        }
+        if (hash_out) *hash_out = frame_hash;
 #if defined(__SWITCH__)
         (void)show_window;
+#if defined(LIFT_GFX)
+        if (final_begin_ns)
+            LIFT_DIAG_PRINTF("GFX_TIMING movie_final flip=%llu ns=%llu readback=%d\n",
+                   (unsigned long long)movie_flip,
+                   (unsigned long long)(output == FrameOutput::Direct ? 0 : gfx_timing_ns() - final_begin_ns),
+                   output != FrameOutput::Direct);
+#endif
         REPLAY_MARK("REPLAY_PRESENT_BEGIN");
         static constexpr char overlay_demo[] = "OVERLAY TEST: Vulkan bitmap ASCII 0123456789\n";
         if (replay_diagnostics()) overlay_log_append(overlay_demo, sizeof(overlay_demo) - 1);
         switch_present_loop(physical, device, queue, queue_family, vi_surface, color.image, width, height);
         REPLAY_MARK("REPLAY_PRESENT_END");
-#else
-        if (show_window) show_frame_window(rgba, width, height);
 #endif
-        vkUnmapMemory(device, readback.memory);
         REPLAY_LOG << "  Vulkan framebuffer " << width << "x" << height
                   << (output_path.empty() ? std::string(" (in memory)") : " -> " + output_path) << "\n";
         REPLAY_LOG << "  frame_hash=" << frame_hash << "\n";
@@ -4466,6 +4517,7 @@ struct ReplayOptions {
     uint64_t job_id = 0;             // nonzero only for a live GFX job
     bool route_by_compute = false;   // live job: compute dispatches present (Bink movie) -> simple path, draws only (UI) -> chain
     bool compute_only = false;   // movie job dropped by the sink: run the compute only (no draw, no present); other jobs return ""
+    FrameOutput movie_output = FrameOutput::Readback;
     ChainImageCache* chain_cache = nullptr;   // optional cross-job colour render-target cache (job path)
     uint64_t present_base = 0;       // guest address of the flip buffer (the chain presents the target with this base)
     const char** failure_phase = nullptr;
@@ -4798,9 +4850,12 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     }
     opt.phase("replay.simple");
     try {
+        const bool live_movie = movie_job && opt.job_id && output_path.empty() && !opt.show_window;
         render_vulkan_frame(pipelines, compute_shaders, replay_state.dispatches, cap, opt.no_compute,
                             output_path, opt.show_window, nullptr, &frame_hash, opt.vk,
-                            opt.compute_cache, opt.compute_only);
+                            opt.compute_cache, opt.compute_only,
+                            live_movie ? opt.movie_output : FrameOutput::Readback,
+                            live_movie ? opt.job_id : 0);
     } catch (const ComputeOnlyDone&) {
         for (ComputeShader& cs : compute_shaders)
             if (cs.handle && !cs.cached) gcn_shader_destroy(cs.handle);
@@ -4898,8 +4953,11 @@ struct JobRenderer {
         const char* env = std::getenv("ME1_LIVE_CHAIN");
 #if defined(__SWITCH__)
         opt.rt_chain = !(env && env[0] == '0');
+        const char* movie_hash = std::getenv("ME1_GFX_MOVIE_HASH");
+        opt.movie_output = movie_hash && movie_hash[0] == '1' ? FrameOutput::VerifyDirect : FrameOutput::Direct;
 #else
         opt.rt_chain = env && env[0] == '1';
+        if (std::getenv("ME1_VERIFY_MOVIE_DIRECT")) opt.movie_output = FrameOutput::VerifyDirect;
 #endif
         opt.present_base = job.buffer_addr;
         opt.route_by_compute = true;
