@@ -190,8 +190,8 @@
   "implementation_files": [
     {
       "path": "out\\wt-job-memory\\renderer\\replay\\capture.h",
-      "bytes": 7133,
-      "sha256": "6007de4498b94d26502e985a842f6a54846b4fb65bf707d913042e097b40e179"
+      "bytes": 7132,
+      "sha256": "682636dbdb5b41a2e38d1a91969f3d7bc23d8c57d58a73fcced57a4f368d9525"
     },
     {
       "path": "out\\wt-job-memory\\renderer\\replay\\me1_replay.cpp",

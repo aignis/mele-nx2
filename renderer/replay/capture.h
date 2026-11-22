@@ -154,4 +154,3 @@ inline bool capture_read_guest(void* context, uint64_t address, void* dst, uint6
         return false;
     }
 }
-
