@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,shutil,hashlib,subprocess
-p=Path(__file__).resolve().parents[2];h=Path.home();r=h/'e3-t8b-native-20261123';out=Path('/mnt/v/masseffect/me1-sw2/out/e3-t8b-color-20261123');out.mkdir(exist_ok=True)
+p=Path(__file__).resolve().parents[2];h=Path.home();r=h/'e3-t8b-nodrain-native-20261123';out=Path('/mnt/v/masseffect/me1-sw2/out/e3-t8b-nodrain-color-20261123');out.mkdir(exist_ok=True)
 for frame in ['2268','1686']:
  src=r/('color-'+frame);dst=out/frame;dst.mkdir(exist_ok=True)
  for f in src.iterdir():

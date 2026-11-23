@@ -1,7 +1,7 @@
 """Compile only backend and native adapter TUs, relink the untouched f952 T5 inventory."""
 from pathlib import Path
 import subprocess,json,shutil,sys,os
-project=Path(__file__).resolve().parents[2];base=Path.home()/'e3-t5-f952-20261123';root=Path.home()/'e3-t8b-native-20261123';root.mkdir(exist_ok=True);src=root/'src';src.mkdir(exist_ok=True)
+project=Path(__file__).resolve().parents[2];base=Path.home()/'e3-t5-f952-20261123';root=Path.home()/'e3-t8b-nodrain-native-20261123';root.mkdir(exist_ok=True);src=root/'src';src.mkdir(exist_ok=True)
 for original in [project/'renderer/switch_videocore/abi/backend.cpp',project/'renderer/switch_videocore/abi/lift_videocore_abi.h',project/'tests/t8b_native/main.cpp',project/'tests/t8b_native/readback.cpp',project/'renderer/replay/capture.h',project/'renderer/switch_videocore/include/t8_guest_memory.h']:shutil.copy2(original,src/original.name)
 for rel in ['renderer/replay/pm4_alloc_probe.h','renderer/replay/capture.h','runtime/switch/source/lift_diag.h']:
  dest=src/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(project/rel,dest)

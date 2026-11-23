@@ -1,7 +1,7 @@
 """Record archive closure/provenance without rebuilding or executing anything."""
 from pathlib import Path
 import json,hashlib,subprocess
-root=Path.home()/'e3-t8b-library-20261123';base=Path.home()/'e3-t8-videocore-20261123';u=Path.home()/'e3-t5-f952-20261123/upstream';s=json.loads((root/'summary.json').read_text())
+root=Path.home()/'e3-t8b-nodrain-library-20261123';base=Path.home()/'e3-t8-videocore-20261123';u=Path.home()/'e3-t5-f952-20261123/upstream';s=json.loads((root/'summary.json').read_text())
 def symbols(path):
  result=set()
  for line in path.read_text().splitlines():

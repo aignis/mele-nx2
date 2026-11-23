@@ -1,6 +1,6 @@
 from pathlib import Path
 import shutil,json,hashlib
-project=Path('/mnt/v/masseffect/me1-sw2/out/wt-e3-t8-videocore');root=Path.home()/'e3-t8b-library-20261123';out=Path('/mnt/v/masseffect/me1-sw2/out/e3-t8b-library-20261123');out.mkdir(exist_ok=True);(project/'dist').mkdir(exist_ok=True)
+project=Path('/mnt/v/masseffect/me1-sw2/out/wt-e3-t8b-nodrain');root=Path.home()/'e3-t8b-nodrain-library-20261123';out=Path('/mnt/v/masseffect/me1-sw2/out/e3-t8b-nodrain-library-20261123');out.mkdir(exist_ok=True);(project/'dist').mkdir(exist_ok=True)
 for name in ['summary.json','commands.json','archive-pending-symbols.json','bank-undefined.log','link-bank.log','defined-symbols.log','undefined-member-symbols.log']:shutil.copy2(root/name,out/name)
 shutil.copy2(root/'libshadps4_videocore_sw2.a',project/'dist/libshadps4_videocore_sw2.a')
 s=json.loads((root/'summary.json').read_text());assert hashlib.sha256((project/'dist/libshadps4_videocore_sw2.a').read_bytes()).hexdigest()==s['archive_sha256']; print('exported',out)

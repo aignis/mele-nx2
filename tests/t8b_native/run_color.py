@@ -1,7 +1,7 @@
 """Real-GPU color, post-submit poisoning and explicit-invalidation trials."""
 from pathlib import Path
 import subprocess,json,os,resource,hashlib,sys
-h=Path.home();root=h/'e3-t8b-native-20261123';frame=sys.argv[1];assert frame in ['2268','1686'];out=root/('color-'+frame);out.mkdir(exist_ok=False);(out/'user-data').mkdir()
+h=Path.home();root=h/'e3-t8b-nodrain-native-20261123';frame=sys.argv[1];assert frame in ['2268','1686'];out=root/('color-'+frame);out.mkdir(exist_ok=False);(out/'user-data').mkdir()
 manifest=h/'e3-t5-f952-20261123'/('capture/manifest-ext4.json' if frame=='2268' else 'generic-1686-v1/manifest.json')
 env=os.environ.copy();env.update(XDG_DATA_HOME=str(out/'user-data'),SDL_AUDIO_DRIVER='dummy',SDL_VIDEODRIVER='x11',LP_NUM_THREADS='1',T8B_SUBMIT_PROBE='0')
 command=['xvfb-run','-a','-e',str(out/'xvfb.log'),'-s','-screen 0 1280x720x24 -extension GLX',str(root/'native-replay'),str(manifest),'0x56420000']
@@ -29,3 +29,10 @@ assert any('T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE' in l for l in traces[register
 result['checks']=dict(gpu_idle_before_diagnostic_probe=True,poison_after_return_before_first_present=True,poison_bit_exact=True,unrelated_invalidate_bit_exact=True,target_invalidate_observable=True)
 (out/'result.json').write_text(json.dumps(result,indent=2))
 print('REAL_GPU_COLOR_DRAIN_INVALIDATE_PASS',frame)
+
+# init + submit + three presents + shutdown; invalidation adds no device drain.
+assert result['gpu_drain_count']==6
+for control in ['negative','positive']:
+ end=next(i for i,l in enumerate(traces) if 'T8B_INVALIDATE '+control in l)
+ start=max(i for i,l in enumerate(traces[:end]) if 'T8B_ABI present result=0' in l)
+ assert not any('T8B_DRAIN' in l for l in traces[start+1:end])

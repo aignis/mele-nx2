@@ -76,7 +76,7 @@ struct Context {
  bool faulted=false;
  void drain(){
   if(gpu){gpu->SubmitDone();gpu->WaitGpuIdle();}if(rasterizer)rasterizer->Finish();
-  if(instance){std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(instance->GetDevice().waitIdle()==vk::Result::eSuccess,"GPU device drain failed");}
+  if(instance){std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};try { const auto result=instance->GetDevice().waitIdle(); if(result!=vk::Result::eSuccess){faulted=true;throw std::runtime_error("GPU device drain failed");} } catch(...){faulted=true;throw;}}
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
@@ -218,7 +218,7 @@ extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
  if(!size)return;
  std::scoped_lock lock(api_mutex);
  if(!context)return; // Before init/after shutdown there are no GPU cache entries.
- try {require(range(address,size),"invalidation outside arena backing");context->drain();context->rasterizer->InvalidateMemory(address,size);}
+ try {require(range(address,size),"invalidation outside arena backing");context->rasterizer->InvalidateMemory(address,size);}
  catch(const std::exception& error){context->faulted=true;log_error("invalidate_memory",error.what());}
 }
 extern "C" void lift_vc_shutdown(){
