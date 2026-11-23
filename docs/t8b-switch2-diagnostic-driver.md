@@ -1,6 +1,57 @@
 # Switch2 diagnostic driver from13433aad
 
-Artifact: dist/me1-t8b-backend-replay-diag.nro (17539128 bytes).
+## Member probes revision (2026-11-23, from fd5ca9e9)
+
+Current dist/me1-t8b-backend-replay-diag.nro:17592376 bytes,
+SHA25683aecbe7c5ca402792799e64e1c4b3dc31558990ca74eea67576e7f65d38254f.
+Previous accepted binary is preserved as dist/me1-t8b-backend-replay-diag.fd5ca9e9.nro
+(SHA256f72b6f86...). No release archive/backend source or upstream video_core edited.
+Only switch_diag.cpp/.h and the diagnostic build script change executable behavior.
+
+Compiler probes now cover buffer_cache.cpp,fault_manager.cpp,buffer.cpp,
+vk_shader_util.cpp,texture_cache.cpp,vk_pipeline_cache.cpp plus the existing
+Instance adapter. f952 has NO stream_buffer.cpp:StreamBuffer is defined in buffer.cpp.
+Generated diag_probes.inc selects19 symbols (constructor aliases included), covering
+BufferCache,FaultManager,Buffer,UniqueBuffer::Create,StreamBuffer,Vulkan::Compile,
+TextureCache,PipelineCache and the existing Instance probes. nm -u confirms compiler
+entry/exit hook references in7/7 instrumented object files. Existing accepted overlay
+or stock source bytes are used without modification; only compiler probes are added.
+
+The private ext4 backend copy adds t8b_diag_stack immediately at BEGIN Rasterizer;
+the versioned backend.cpp is unchanged from fd5ca9e9. The same stack query runs
+at initial main logging. Both log SP,LR,svcQueryMemory result,region base/size/state/
+permission and SP minus region base. This reports the containing mapped region,
+not a promise that all bytes in it are unused stack headroom.
+
+Link wraps abort,raise,_exit,diagAbortWithResult. Each writes its symbol,arg/result,
+caller LR and queried stack metadata directly through write+fsync,without log_mutex,
+FILE,allocation or libc formatting. Original functions are called afterward;raise
+also logs its return if it returns. ELF disassembly confirms abort->wrapped raise/
+_exit and all four wrappers->real functions. These hooks do not cover direct SVC
+process exits or process termination by the OS. Existing crash_report is retained.
+
+Gates:check_nro PASS,nm -u empty,6 strong ABI functions,consoleInit0,
+axflag/xaflag/cntvct_el0/gcspr_el0/tpidr2_el0 all0. Heap gate is stated precisely:
+zero PROJECT calls to svcSetHeapSize. The SDK svc.o stub and one call inside the
+stock __libnx_initheap fallback EXIST in both this ELF and fd5ca9e9. Disassembly
+shows envHasHeapOverride bypassing the fallback; hardware log override=1 confirms
+the relevant loader contract. No custom initheap/heap resize was introduced. Do not
+claim that the ELF contains zero svcSetHeapSize symbols or zero total SDK references.
+An overly strict initial symbol/reference gate was corrected after inspecting the
+SDK caller; no code/binary patch was used to hide it.
+
+Build:~/e3-t8b-driver-diag-members-20261123; evidence:
+out/e3-t8b-driver-diag-members-20261123 (summary,commands,probes,wrapper audit/
+disassembly,probe-object audit,compile/link/check logs). Diagnostic script defaults
+to that fresh ext4 path;select a fresh T8B_DIAG_BUILD_DIR for reproduction.
+Both final gates and exported SHA were checked. No console execution or FTP yet.
+Read the same t8b-replay-diag.log and t8-upstream.log after hardware run.
+
+The following section describes the PREVIOUS accepted revision and its historical
+hash/build directory, not the current dist artifact.
+
+
+Historical artifact: dist/me1-t8b-backend-replay-diag.fd5ca9e9.nro (17539128 bytes).
 SHA256 f72b6f8641169c4f6d4187e03d323866e5e37d98afba3468696f647d90583fe3.
 Reproduce in WSL ext4 with scripts/t8b_build_driver_diag.py. It refuses an existing
 build root; T8B_DIAG_BUILD_DIR can select a fresh ~/ path. Uses the accepted nodrain
