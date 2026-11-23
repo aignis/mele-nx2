@@ -9,8 +9,7 @@
 #include <errno.h>
 #include <stdlib.h>
 #ifdef __SWITCH__
-#include <switch/kernel/mutex.h>
-#include <switch/kernel/condvar.h>
+#include <switch.h> /* libnx also supplies extern C linkage for C++ callers. */
 typedef struct { Mutex native; unsigned rank; } LiftMutex;
 typedef struct { CondVar native; } LiftCond;
 #define LIFT_MUTEX_INITIALIZER(r) {0, (r)}
