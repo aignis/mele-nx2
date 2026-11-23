@@ -1884,3 +1884,82 @@ Los resultados medidos y sus logs est?n en `/tmp/e2-ext4-t7a/{scale-r3-1,scale-r
 En la copia aislada sobre `046a027a` se fusionaron FPCR/FPSR por fibra, sirit determinista, techos T4, fast-path libc T7a y caché Vulkan/GCN T7b-c. Las pruebas AArch64 `e2_fast_libc` y `e2_t4` pasaron; `check_fp_fibers.py` pasó dos positivos, tres negativos esperados y 61 instrucciones idénticas entre objeto y ELF host. El replay de PC pasó dos trabajos con el hash `b44e7e0b76cbf4493494ebbc9b7ea5226bfc90217df46c05c0cd7f139f71c86b`, guardó y recargó 56906 bytes de caché, y rechazó las cuatro mutaciones de cabecera; build ID `8665148d728cc9b16278e335f6317376f2789d8e04789bca0b93efbcb09c51c2`. La biblioteca PC de prueba reutiliza miembros históricos y reemplaza el objeto del API, por lo que no demuestra procedencia completa del traductor ni prueba sirit integrado. No se enlazó NRO.
 
 Puerta QEMU integrada: PASS `IME_NAME opened backend=internal` en 217,973 s y flip 1946, con `ME1_FAST_HLE=1`, cuota 4096, CROSS periódico (10 pulsaciones) y 59.097.243 llamadas rápidas; cero `UNMAPPED`, `BAD_FREE` y `STACK_CHK`, sin QEMU concurrente. ELF SHA-256 `408fa63447702664640d957a08e14c9a7dbf2dc55273b94fcc6a05ab096285da`; evidencia local `/tmp/e2-integration-me1-20261123/ab-gate2-on/0`, fuentes integradas `fc10d61`. El primer intento se interrumpió al detectar un QEMU ajeno y está excluido. Es un gate del host, no una prueba de Horizon. Reproducción: `python3 scripts/e2_ext4_bench.py --dir /tmp/e2-integration-me1-20261123 --series <nombre-nuevo> --wait-free --seconds 900 on`, tras el `setup` documentado en T7a usando esta revisión integrada y un directorio ext4 nuevo.
+## E1 ? T1 unidad ABI2/PF-OF/runtime (preparaci?n autorizada)
+
+Variante compatible desde147c32d: n?cleos CPU/contexto de sources selladas STALL (hashes verificados), Makefile host9ad92c7 con las mismas reglas de observador T1, corpusPC JumpTables22786c6/on (466 objetos, SHA contra linked-manifest). Conserva main host, entradasIO, heap y parches timer/HLE del baseline; usa sus equivalentes generados del paquete sellado. Se inicia4096 y solo tras PASS se ejecutar?1000. Guard CPU_ABI sobre corpus y ambos objetos guest_context. La unidad incluye PF/OF y el corpus nuevo SPIN0 frente al code135 instrumentado de run26; no se atribuye causalidad individual a ABI/PF/TLS. Sin runtime_thread libnx ni renderer GPU en este banco.
+
+El primer intento ABI2 no enlaz?: libc tras corpus grande provoc? CALL26/JUMP26 fuera de rango. Se reutiliza el orden ya probado en jump-table-recovery/corpus-evaluation/on/link-ordered/linked-manifest.json: runtime, grupo gcc/gcc_eh/libc, corpus. No es resultado de juego ni se modifican instrucciones/objetos sellados.
+
+
+## E1 ? T1: reproducci?n local ABI2/4096 y control de cesi?n
+
+Unidad compatible1248cb3: STALL en668,035s/SubmitFlip3237, cuota ELF/efectiva4096, CPU_ABI468 PASS. ?ltimo avance de bloques607,844s y de flip606,338s; muestras frescas hasta667,784s, suma146.350.937 (main143.039.793+workers3.311.144). Sin IME. No se ejecuta1000, condicionada al PASS4096.
+
+PCs repetidos0x26e4090/0x26e40d8 resueltos por ELF a code135, bucle guest0x6a29b8; muestras en0x401250 pertenecen al getter de contexto llamado desde ese bucle. El baseline ten?a la instrumentaci?n tools/instrument_spin_yield.py que falta en el corpus nuevo SPIN0. Antes de atribuir aABI2/PF se prueba un control que restaura solo esa inserci?n existente. prepare_t1_spin_control.py reproduce primero el objeto original byte a byte con el mismo clang Windows (hash validado) y luego recompila solo code135 con el instrumento hist?rico. El resto de465 objetos y runtime se conservan. Es control diagn?stico; no soluci?n de producci?n ni parche por pantalla. Evidencia out/t1-abi2-spin-control-20261123/manifest.json.
+
+
+## E1 ? T1: control de una cesi?n supera el bloqueo local
+
+UnidadABI2/PF/runtime4096 SPIN0: STALL668,035s/flip3237. Misma unidad4096 restaurando solo la instrumentaci?n hist?rica code135: PASS IME interno655,596s/flip3492; CPU_ABI468 y cuota ELF/efectiva4096 en ambos. Los465 otros objetos, fuentes runtime nativas, seis copias generadas, filelist y argumentos QEMU/entradas son id?nticos. El objeto135 original se reproduce byte a byte antes de aplicar tools/instrument_spin_yield.py; el ELF control contiene la llamada en el punto correcto. Pruebas en one-object-proof.json y manifest.json; resumen docs/t1-abi2-unit-results-20261123.json.
+
+La meseta local se explica por perder la cesi?n cooperativa del bucle directo0x6a29b8: las llamadas a getter de contexto del bucle no cruzan me1_diag_block, por lo que la cuota por dispatch no obliga a ejecutar al consumidor. Restaurar esa cesi?n basta para llegar a IME conservando ABI2 y PF/OF; no se justifica revertirlos por esta meseta. Esto no prueba todos sus caminos ni que sea la ?nica causa Horizon. No se ejecuta1000 de la unidad SPIN0 al fallar4096; queda una soluci?n gen?rica revisada de presupuesto/cesi?n en retrocesos directos. El control por direcci?n queda diagn?stico, sin integrar como parche de producci?n/pantalla. Sin NRO ni transferencias, banco QEMU liberado tras los ensayos.
+
+
+## E1 generic cooperative read-loop policy ? 2026-11-23 (validation underway)
+
+T1 follow-up on e1/t1-abi2-unit-20261123: added deterministic CFG/SCC rewrite,
+explicit ABI2 bookkeeping exceptions, quota tick through existing guarded runtime,
+and hash-checked changed-object staging in the QEMU launcher (`--cross-period 5`).
+Detector controls PASS. AArch64/QEMU register preservation + cooperative worker
+PASS at 4096/1000; SIMD/FPCR/FPSR restoration negatives fail as required.
+Evidence: out/t1-generic-spin-contract-v2-20261123/results.json. Corpus count,
+full-game runs and final delivery are recorded below when complete.
+No NRO, integration/me1 change or modification of M1/F22 historical artifacts.
+Horizon, complete guest/HLE crossing coverage and initial FP policy pending;
+this bank does not establish complete MXCSR equivalence.
+
+
+### E1 generic read-loop policy ? final gates PASS
+
+4277 sites / 174 chunks; 292 original corpus objects unchanged. Two-pass output
+hashes identical. code_135 has 6 sites; the SCC containing guest read 0x6a29b8
+is instrumented at its backedge target by the general rule, without an address
+exception. AArch64 preservation + cooperative worker PASS 4096/1000; three
+SIMD/FPCR/FPSR negative controls fail as required.
+
+| Quota ELF/effective | CROSS | Result | Seconds | Flip |
+| --- | --- | --- | --- | --- |
+| 4096/4096 | every 5 s | IME_NAME opened | 624.071 | 3251 |
+| 1000/1000 | every 5 s | IME_NAME opened | 823.194 | 5988 |
+
+Both full unit runs: ABI2 468 PASS, no STALL/fault, explicit IME gate; rc124 is
+monitor SIGINT after PASS. Verified all replacement object hashes and actual
+linked bodies/branch targets in both ELFs. Source tested: 02874a89; evidence
+under out/t1-generic-spin-{v3,q4096,q1000}-20261123 and contract-v2 output.
+Delivery details/counts/hashes: docs/t1-generic-spin-results-20261123.md/.json.
+Ready for Investigator review before integration; no NRO/FTP/integration change.
+M1/F22 retained. Horizon, complete guest/HLE crossings and initial FP policy
+remain pending; not full MXCSR equivalence or a controlled performance result.
+
+
+### E1 Switch ISA readiness ? 2026-11-23
+
+Binary aligned-word scan: 466 effective ABI2 objects (40,674,692 executable
+words), preservation stub (71) and lift_spin_yield_c helper (1): AXFLAG=0,
+XAFLAG=0, CNTVCT_EL0=0 after console-only counter staging. LDAXR/STLXR=0
+throughout; none can be split by instrumentation. Corpus uses LSE rather than
+these exclusive instructions. This targeted scan is not a full ISA audit.
+
+The original QEMU corpus has two CNTVCT reads in code006. Added reproducible
+scripts/prepare_switch_spin_corpus.py using the existing macho_asm_to_elf
+counter conversion, preserving QEMU inputs. Unmodified code006 reproduces its
+sealed hash; console variant changes exactly 2 bytes to CNTPCT and nothing else.
+Console object SHA b162233c868a74ab79b917a82ecea60fcf5a317819483d7683ceb15c6f361b3c.
+Prepared 466-object response: out/t1-generic-spin-switch-corpus-20261123/switch-corpus.rsp.
+Scan evidence: out/t1-generic-spin-switch-readiness-20261123/isa-object-scan.json;
+compact report: docs/t1-spin-switch-readiness-20261123.json.
+
+CPU inputs ready for both CEILING_SINK=1 / GFX=1 variants once merged. Remaining
+build wiring must select this generic response and disable the historical
+code135 SPIN_YIELD path still in Makefile.runtime-lift; rebuild the full Horizon
+runtime from merged sources. No NRO link, QEMU run or integration/me1 changes.

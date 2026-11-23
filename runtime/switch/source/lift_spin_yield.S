@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-/* Register-preserving stub called from the lifted guest loop at 0x6a29b8 (see tools/instrument_spin_yield.py). */
+/* ABI2 register-preserving quota tick for generic read-loop backedges. */
 .text
 .macro PROBE name, target, argreg, tag=0
 .global \name
@@ -77,4 +77,4 @@
     ret
 .endm
 
-PROBE lift_spin_yield_asm, lift_spin_yield_c, x26, 0x6a29b8
+PROBE lift_spin_yield_asm, lift_spin_yield_c, x26, 0

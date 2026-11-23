@@ -4,7 +4,10 @@ import sys
 s=sys.stdin.read()
 needle='_recomp_call_shim:\n'
 assert s.count(needle)==1
-body='''    adrp x2, lift_fast_hle_enabled
+body='''    sub sp, sp, #16
+    mrs x16, nzcv
+    str x16, [sp]
+    adrp x2, lift_fast_hle_enabled
     ldr w2, [x2, :lo12:lift_fast_hle_enabled]
     cbz w2, .Lfast_slow
     adrp x2, lift_hle_limit
@@ -76,7 +79,13 @@ body='''    adrp x2, lift_fast_hle_enabled
     ldp x10, x11, [sp, #16]
     ldp x8, x9, [sp], #80
     add x26, x26, #8
+    ldr x16, [sp]
+    msr nzcv, x16
+    add sp, sp, #16
     ret
 .Lfast_slow:
+    ldr x16, [sp]
+    msr nzcv, x16
+    add sp, sp, #16
 '''
 sys.stdout.write(s.replace(needle,needle+body))
