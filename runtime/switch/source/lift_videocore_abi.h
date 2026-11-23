@@ -6,7 +6,10 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* Data is immutable and valid only until submit returns. guest_addr is an arena offset. */
+/* Data is immutable and valid only until submit returns. guest_addr is an arena offset.
+ * Submit vectors have equal counts and matching indices: dcb[i] pairs with ccb[i].
+ * Every DCB is nonempty; an absent CCB is {0, NULL, 0}. Zero pairs is valid.
+ * Reject an invalid pair; never compact vectors independently. */
 typedef struct { uint64_t guest_addr; const uint32_t *words; uint32_t dwords; } LiftVcSpan;
 typedef struct { uint32_t pixel_format, tiling_mode, width, height, pitch; } LiftVcBufferAttr;
 /* register_buffers and invalidate_memory can be called by the guest while the

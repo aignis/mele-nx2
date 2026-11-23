@@ -9,3 +9,5 @@ Los hooks solo se compilan con `LIFT_VIDEOCORE`; validan rangos antes de avisar.
 En WSL: `bash tests/e2_videocore_bridge/run.sh "$HOME/e2-t8-bridge/videocore-tests"`. Requiere gcc AArch64 y `qemu-aarch64-static`; aborta si detecta otra instancia QEMU. La prueba completa con video_core de E3 y Vulkan real queda pendiente de esa biblioteca.
 
 Con un banco host construido en un directorio persistente: `bash tests/e2_videocore_bridge/run_real_fios.sh "$HOME/e2-t8-bridge"`. El test recompila la copia generada del HLE con ese directorio como raíz y conserva los artefactos en él.
+
+Paired DCB/CCB ordering, empty spans, rejection rules, and backend ownership requirements are specified in `docs/t8b-paired-submit-contract.md`; `test_pairs.c` exercises these cases.

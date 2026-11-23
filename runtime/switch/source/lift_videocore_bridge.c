@@ -95,6 +95,17 @@ int lift_vc_bridge_start(void *window, uint32_t width, uint32_t height, void *gu
 }
 int lift_vc_bridge_submit(const LiftVcSpan *dcb, uint32_t nd, const LiftVcSpan *ccb, uint32_t nc, uint32_t index, uint64_t arg) {
     if (!__atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE)) return -1;
+    if (nd > MAX_SPANS || nd != nc || (nd && (!dcb || !ccb))) {
+        fprintf(stderr,"LIFT_VC_SUBMIT_INVALID counts=%u/%u\n",nd,nc); return -1;
+    }
+    for (uint32_t i=0;i<nd;i++) {
+        if (!dcb[i].guest_addr || !dcb[i].words || !dcb[i].dwords || dcb[i].dwords > 0xfffffu ||
+            ccb[i].dwords > 0xfffffu ||
+            ((!ccb[i].dwords) && (ccb[i].guest_addr || ccb[i].words)) ||
+            (ccb[i].dwords && (!ccb[i].guest_addr || !ccb[i].words))) {
+            fprintf(stderr,"LIFT_VC_SUBMIT_INVALID index=%u\n",i); return -1;
+        }
+    }
     Frame f={0}; size_t total=0; f.nd=nd; f.nc=nc; f.index=index; f.arg=arg;
     if (copy_spans(dcb,nd,&f.dcb,&total) || copy_spans(ccb,nc,&f.ccb,&total)) { free_frame(&f); return -1; }
     LOCK(&bridge.mutex);
@@ -125,27 +136,51 @@ static void stage_clear(void) {
     memset(&stage,0,sizeof(stage));
 }
 static int in_guest(size_t size,uint64_t off,uint64_t n) { return off<=size && n<=size-off; }
-static int capture_list(const uint8_t *guest,size_t size,uint64_t addresses,uint64_t lengths,
-                        uint32_t count,LiftVcSpan *out,uint32_t *num) {
-    if (!addresses && !lengths) return 0;
-    if (!in_guest(size,addresses,(uint64_t)count*8) || !in_guest(size,lengths,(uint64_t)count*4)) return -1;
+/* Capture complete pairs: index i in each array always denotes the same submit. */
+static int capture_pairs(const uint8_t *guest, size_t size, uint64_t da, uint64_t ds,
+                         uint64_t ca, uint64_t cs, uint32_t count) {
+    if (!da || !ds || !in_guest(size,da,(uint64_t)count*8) ||
+        !in_guest(size,ds,(uint64_t)count*4) ||
+        (ca && !in_guest(size,ca,(uint64_t)count*8)) ||
+        (cs && !in_guest(size,cs,(uint64_t)count*4)) ||
+        count > MAX_SPANS-stage.nd || stage.nd != stage.nc) return -1;
     for (uint32_t i=0;i<count;i++) {
-        uint64_t addr; uint32_t bytes;
-        memcpy(&addr,guest+addresses+8*i,8); memcpy(&bytes,guest+lengths+4*i,4);
-        if (!addr && !bytes) continue;
-        if (!addr || !bytes || (bytes&3) || !in_guest(size,addr,bytes) || *num>=MAX_SPANS || bytes>MAX_FRAME_BYTES-stage.bytes) return -1;
-        void *copy=malloc(bytes); if (!copy) return -1; memcpy(copy,guest+addr,bytes);
-        out[*num]=(LiftVcSpan){addr,copy,bytes/4}; ++*num; stage.bytes+=bytes;
+        uint64_t daddr, caddr=0; uint32_t dbytes, cbytes=0;
+        memcpy(&daddr,guest+da+8u*i,8); memcpy(&dbytes,guest+ds+4u*i,4);
+        if (ca) memcpy(&caddr,guest+ca+8u*i,8);
+        if (cs) memcpy(&cbytes,guest+cs+4u*i,4);
+        /* f952 requires a DCB at every index. A CCB of zero size is empty. */
+        if (!daddr || !dbytes || (dbytes&3) || dbytes>0x3ffffcu ||
+            !in_guest(size,daddr,dbytes) || (cbytes && (!caddr || (cbytes&3) ||
+            cbytes>0x3ffffcu || !in_guest(size,caddr,cbytes))) ||
+            (uint64_t)dbytes+cbytes>MAX_FRAME_BYTES-stage.bytes) return -1;
+        void *dcopy=malloc(dbytes); if (!dcopy) return -1;
+        memcpy(dcopy,guest+daddr,dbytes);
+        uint32_t slot=stage.nd++;
+        stage.d[slot]=(LiftVcSpan){daddr,dcopy,dbytes/4};
+        stage.c[slot]=(LiftVcSpan){0,NULL,0};
+        stage.nc++;
+        stage.bytes+=dbytes;
+        if (cbytes) {
+            void *ccopy=malloc(cbytes); if (!ccopy) return -1;
+            memcpy(ccopy,guest+caddr,cbytes);
+            stage.c[slot]=(LiftVcSpan){caddr,ccopy,cbytes/4};
+            stage.bytes+=cbytes;
+        }
     }
     return 0;
 }
 int lift_vc_bridge_capture_submit(const char *name,const uint64_t *a,const uint8_t *guest,size_t guest_size) {
     if (!__atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE)) return 0;
+    if (!name || !a) { stage.bad=1; fprintf(stderr,"LIFT_VC_CAPTURE_INVALID arguments\n"); return -1; }
     int work=!strcmp(name,"sceGnmSubmitCommandBuffersForWorkload") || !strcmp(name,"sceGnmSubmitAndFlipCommandBuffersForWorkload");
     if (!work && strcmp(name,"sceGnmSubmitCommandBuffers") && strcmp(name,"sceGnmSubmitAndFlipCommandBuffers")) return 0;
     uint64_t count=work?a[4]:a[5], da=work?a[3]:a[4], ds=work?a[2]:a[3], ca=work?a[10]:a[2], cs=work?a[11]:a[10];
-    if (!guest || count>16 || stage.bad || capture_list(guest,guest_size,da,ds,(uint32_t)count,stage.d,&stage.nd) ||
-        capture_list(guest,guest_size,ca,cs,(uint32_t)count,stage.c,&stage.nc)) { stage.bad=1; return -1; }
+    if (!guest || count>16 || stage.bad || capture_pairs(guest,guest_size,da,ds,ca,cs,(uint32_t)count)) {
+        stage.bad=1;
+        fprintf(stderr,"LIFT_VC_CAPTURE_INVALID count=%llu\n",(unsigned long long)count);
+        return -1;
+    }
     return 1;
 }
 void lift_vc_bridge_submit_failed(void) { stage.bad=1; }
