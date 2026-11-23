@@ -140,3 +140,305 @@ x=x.replace('    const u32* code;\n    std::memcpy(&code, &info.user_data[sgpr_b
 x=x.replace('    GcnCodeSlice code_slice(code, code + std::numeric_limits<u32>::max());', '    const auto address = T8::GuestOffset(code);\n    u64 end = address;\n    for (const auto range : T8::mapped)\n        if (range.begin <= address && address < range.end) end = std::max(end, range.end);\n    end = std::min(end, T8::guest_size);\n    GcnCodeSlice code_slice(code, code + (end - address) / sizeof(u32));')
 switch(rel,x)
 (root/'switch-host-bridges.patch').write_text(''.join(patch))
+
+def switch_or_pc_cache(rel,text):
+ save(rel,'#if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)\n'+text+'\n#else\n'+(u/'src'/rel).read_text()+'\n#endif\n')
+
+# Resilient deserialization: throw std::runtime_error instead of ASSERT/OOM on truncated/corrupted cache blobs.
+rel='common/serdes.h';x=(u/'src'/rel).read_text()
+x=x.replace('#include <vector>','#include <stdexcept>\n#include <vector>')
+x=x.replace('''        ASSERT_MSG(offset + size <= container.size(),
+                   "Invalid or corrupted deserialization container/shader cache");''',
+'''        if (size > container.size() - offset) {
+            throw std::runtime_error("Invalid or corrupted deserialization container/shader cache");
+        }''')
+x=x.replace('''        ASSERT_MSG(ar.offset + size <= ar.container.size(),
+                   "Invalid or corrupted deserialization container/shader cache");''',
+'''        if (size > ar.container.size() - ar.offset) {
+            throw std::runtime_error("Invalid or corrupted deserialization container/shader cache");
+        }''')
+x=x.replace('''        size_t num_elements{};
+        Read(num_elements);
+        for (int i = 0; i < num_elements; ++i) {''',
+'''        size_t num_elements{};
+        Read(num_elements);
+        if (num_elements > ar.container.size() - ar.offset) {
+            throw std::runtime_error("Corrupted vector length in shader cache");
+        }
+        for (size_t i = 0; i < num_elements; ++i) {''')
+x=x.replace('''        size_t length{};
+        Read(length);
+        s.resize(length);''',
+'''        size_t length{};
+        Read(length);
+        if (length > ar.container.size() - ar.offset) {
+            throw std::runtime_error("Corrupted string length in shader cache");
+        }
+        s.resize(length);''')
+switch_or_pc_cache(rel,x)
+
+# cache_storage.cpp: atomic num_requests, drain queue in Close(), atomic WriteVector, resilient LoadVector/ForEachBlob.
+rel='video_core/cache_storage.cpp';x=(u/'src'/rel).read_text()
+x=x.replace('#include <condition_variable>','#include <atomic>\n#include <chrono>\n#include <condition_variable>\n#include <cstdlib>\n#include <thread>')
+x=x.replace('u32 num_requests{};','std::atomic<u32> num_requests{};\nbool t8_use_archive() {\n#ifndef __SWITCH__\n    if (const char* env = std::getenv("ME1_T8_CACHE_DIR"); env && *env) return false;\n#endif\n    return EmulatorSettings.IsPipelineCacheArchived();\n}')
+x=x.replace('EmulatorSettings.IsPipelineCacheArchived()','t8_use_archive()')
+x=x.replace('return t8_use_archive();','return EmulatorSettings.IsPipelineCacheArchived();')
+assert 'return t8_use_archive();' not in x
+x=x.replace('Common::CondvarWait(request_cv, lk, stoken, [&] { return num_requests; });','Common::CondvarWait(request_cv, lk, stoken, [&] { return num_requests.load() != 0; });')
+x=x.replace('while (num_requests) {','while (num_requests.load() != 0) {')
+x=x.replace('''        cache_path = GetUserPath(PathType::CacheDir) / game_info.GameSerial();''',
+'''        std::filesystem::path base_dir = GetUserPath(PathType::CacheDir);
+#ifndef __SWITCH__
+        if (const char* env = std::getenv("ME1_T8_CACHE_DIR"); env && *env) {
+            base_dir = std::filesystem::path(env);
+        }
+#endif
+        cache_path = base_dir / game_info.GameSerial();''')
+x=x.replace('''    io_worker.request_stop();
+    io_worker.join();''',
+'''    for (;;) {
+        bool drained = false;
+        {
+            std::scoped_lock lock{m_request};
+            drained = req_queue.empty() && (num_requests.load() == 0);
+        }
+        if (drained) {
+            break;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    io_worker.request_stop();
+    io_worker.join();''')
+x=x.replace('''                using namespace Common::FS;
+                const auto file = IOFile{path, FileAccessMode::Create};
+                file.Write(v);''',
+'''                using namespace Common::FS;
+                auto tmp = path;
+                tmp += ".tmp";
+                {
+                    const auto file = IOFile{tmp, FileAccessMode::Create};
+                    file.Write(v);
+                }
+                std::error_code ec;
+                std::filesystem::remove(path, ec);
+                std::filesystem::rename(tmp, path, ec);''')
+x=x.replace('''        const auto file = IOFile{path, FileAccessMode::Read};
+        v.resize(file.GetSize() / sizeof(T));
+        file.Read(v);''',
+'''        const auto file = IOFile{path, FileAccessMode::Read};
+        if (!file.IsOpen()) {
+            v.clear();
+            return;
+        }
+        const size_t sz = file.GetSize();
+        if (!sz || (sz % sizeof(T)) != 0) {
+            LOG_WARNING(Render, "Discarding truncated cache blob {} (size={})", path.string(), sz);
+            v.clear();
+            return;
+        }
+        v.resize(sz / sizeof(T));
+        if (file.Read(v) != v.size()) {
+            LOG_WARNING(Render, "Short read on cache blob {}", path.string());
+            v.clear();
+            return;
+        }
+        if constexpr (sizeof(T) == 4) {
+            if (type == BlobType::ShaderBinary && (v.size() < 5 || v[0] != 0x07230203u)) {
+                LOG_WARNING(Render, "Discarding invalid SPIR-V cache blob {}", path.string());
+                v.clear();
+                return;
+            }
+        }''')
+x=x.replace('''        for (const auto& file_name : std::filesystem::directory_iterator{cache_path}) {
+            if (file_name.path().extension().string().ends_with(ext)) {
+                using namespace Common::FS;
+                const auto& file = IOFile{file_name, FileAccessMode::Read};
+                if (file.IsOpen()) {
+                    std::vector<u8> data(file.GetSize());
+                    file.Read(data);
+                    func(std::move(data));
+                }
+            }
+        }''',
+'''        const std::string dot_ext = "." + ext;
+        for (const auto& file_name : std::filesystem::directory_iterator{cache_path}) {
+            if (file_name.path().extension().string() == dot_ext) {
+                using namespace Common::FS;
+                const auto& file = IOFile{file_name, FileAccessMode::Read};
+                if (file.IsOpen()) {
+                    const size_t sz = file.GetSize();
+                    if (!sz) {
+                        LOG_WARNING(Render, "Skipping empty cache file {}", file_name.path().string());
+                        continue;
+                    }
+                    std::vector<u8> data(sz);
+                    if (file.Read(data) != sz) {
+                        LOG_WARNING(Render, "Skipping short-read cache file {}", file_name.path().string());
+                        continue;
+                    }
+                    func(std::move(data));
+                }
+            }
+        }''')
+switch_or_pc_cache(rel,x)
+
+# vk_pipeline_cache.h: expose Handle() for shutdown VkPipelineCache persistence.
+rel='video_core/renderer_vulkan/vk_pipeline_cache.h';x=(u/'src'/rel).read_text()
+old_h='''    [[nodiscard]] bool IsPipelineCacheDirty() const {
+        return num_new_pipelines > 0;
+    }'''
+new_h='''    [[nodiscard]] bool IsPipelineCacheDirty() const {
+        return num_new_pipelines > 0;
+    }
+
+public:
+    [[nodiscard]] vk::PipelineCache Handle() const {
+        return *pipeline_cache;
+    }'''
+assert x.count(old_h)==1
+x=x.replace(old_h,new_h)
+switch_or_pc_cache(rel,x)
+
+# vk_pipeline_cache.cpp: create VkPipelineCache BEFORE WarmUp() and validate vkpc.bin header/UUID.
+rel='video_core/renderer_vulkan/vk_pipeline_cache.cpp';x=(u/'src'/rel).read_text()
+x='#include <cstdio>\n#include <cstdlib>\n#include <cstring>\n#include "common/path_util.h"\n'+x
+old_pc='''    WarmUp();
+
+    auto [cache_result, cache] = instance.GetDevice().createPipelineCacheUnique({});
+    ASSERT_MSG(cache_result == vk::Result::eSuccess, "Failed to create pipeline cache: {}",
+               vk::to_string(cache_result));
+    pipeline_cache = std::move(cache);'''
+new_pc='''    std::vector<u8> vkpc_blob{};
+    {
+        std::filesystem::path base_dir = Common::FS::GetUserPath(Common::FS::PathType::CacheDir);
+#ifndef __SWITCH__
+        if (const char* env = std::getenv("ME1_T8_CACHE_DIR"); env && *env) {
+            base_dir = std::filesystem::path(env);
+        }
+#endif
+        const auto vkpc_path = base_dir / "vkpc.bin";
+        if (FILE* f = std::fopen(vkpc_path.string().c_str(), "rb")) {
+            std::fseek(f, 0, SEEK_END);
+            const long sz = std::ftell(f);
+            std::fseek(f, 0, SEEK_SET);
+            if (sz >= 32) {
+                std::vector<u8> raw(static_cast<size_t>(sz));
+                if (std::fread(raw.data(), 1, raw.size(), f) == raw.size()) {
+                    u32 hdr_size{}, hdr_ver{}, vendor{}, dev{};
+                    std::memcpy(&hdr_size, raw.data() + 0, 4);
+                    std::memcpy(&hdr_ver, raw.data() + 4, 4);
+                    std::memcpy(&vendor, raw.data() + 8, 4);
+                    std::memcpy(&dev, raw.data() + 12, 4);
+                    const auto props = instance.GetPhysicalDevice().getProperties();
+                    if (hdr_size == 32 && hdr_ver == 1 && vendor == props.vendorID &&
+                        dev == props.deviceID &&
+                        std::memcmp(raw.data() + 16, props.pipelineCacheUUID.data(), 16) == 0) {
+                        vkpc_blob = std::move(raw);
+                        LOG_INFO(Render_Vulkan, "Loaded VkPipelineCache blob ({} bytes)", vkpc_blob.size());
+                    } else {
+                        LOG_WARNING(Render_Vulkan, "Ignoring incompatible/corrupted vkpc.bin (hdr={}, ver={}, vendor={:#x}, dev={:#x})",
+                                    hdr_size, hdr_ver, vendor, dev);
+                    }
+                }
+            } else {
+                LOG_WARNING(Render_Vulkan, "Ignoring truncated vkpc.bin (size={})", sz);
+            }
+            std::fclose(f);
+        }
+    }
+    vk::PipelineCacheCreateInfo pc_ci{};
+    if (!vkpc_blob.empty()) {
+        pc_ci.initialDataSize = vkpc_blob.size();
+        pc_ci.pInitialData = vkpc_blob.data();
+    }
+    auto [cache_result, cache] = instance.GetDevice().createPipelineCacheUnique(pc_ci);
+    if (cache_result != vk::Result::eSuccess && !vkpc_blob.empty()) {
+        LOG_WARNING(Render_Vulkan, "createPipelineCacheUnique failed with vkpc.bin ({}), falling back to empty cache",
+                    vk::to_string(cache_result));
+        auto [fallback_rc, fallback_cache] = instance.GetDevice().createPipelineCacheUnique({});
+        cache_result = fallback_rc;
+        cache = std::move(fallback_cache);
+    }
+    ASSERT_MSG(cache_result == vk::Result::eSuccess, "Failed to create pipeline cache: {}",
+               vk::to_string(cache_result));
+    pipeline_cache = std::move(cache);
+
+    WarmUp();'''
+assert x.count(old_pc)==1
+x=x.replace(old_pc,new_pc)
+switch_or_pc_cache(rel,x)
+
+# vk_pipeline_serialization.cpp: guard WarmUp against truncated/corrupted blobs without ASSERT/crash.
+# Preserve portable SRT Serialize/Deserialize from t8_srt_overlay.py on __SWITCH__.
+rel='video_core/renderer_vulkan/vk_pipeline_serialization.cpp'
+x_sw=(src/rel).read_text()
+x_pc=(u/'src'/rel).read_text()
+old_wu_en='''void PipelineCache::WarmUp() {
+    if (!EmulatorSettings.IsPipelineCacheEnabled()) {
+        return;
+    }'''
+new_wu_en='''void PipelineCache::WarmUp() {
+#ifdef __SWITCH__
+    if (!EmulatorSettings.IsPipelineCacheEnabled()) {
+        return;
+    }
+#else
+    const char* pc_cache_env = std::getenv("ME1_T8_CACHE_DIR");
+    if (!EmulatorSettings.IsPipelineCacheEnabled() && !(pc_cache_env && *pc_cache_env)) {
+        return;
+    }
+#endif'''
+old_wu_cb='''            Serialization::Archive ar{std::move(data)};
+            Serialization::Reader pldata{ar};
+
+            u32 version{};
+            pldata.Read(version);
+            if (version != Serialization::PipelineKeyVersion) {
+                return;
+            }
+
+            u32 is_compute{};
+            pldata.Read(is_compute);
+
+            bool result{};
+            if (is_compute) {
+                result = LoadComputePipeline(ar);
+            } else {
+                result = LoadGraphicsPipeline(ar);
+            }
+
+            if (result) {
+                ++num_pipelines;
+            }'''
+new_wu_cb='''            try {
+                Serialization::Archive ar{std::move(data)};
+                Serialization::Reader pldata{ar};
+
+                u32 version{};
+                pldata.Read(version);
+                if (version != Serialization::PipelineKeyVersion) {
+                    return;
+                }
+
+                u32 is_compute{};
+                pldata.Read(is_compute);
+
+                bool result{};
+                if (is_compute) {
+                    result = LoadComputePipeline(ar);
+                } else {
+                    result = LoadGraphicsPipeline(ar);
+                }
+
+                if (result) {
+                    ++num_pipelines;
+                }
+            } catch (const std::exception& e) {
+                LOG_WARNING(Render, "Discarding corrupted/truncated pipeline cache entry: {}", e.what());
+            }'''
+def patch_vkser(txt):
+ txt='#include <cstdlib>\n#include <exception>\n'+txt
+ assert txt.count(old_wu_en)==1 and txt.count(old_wu_cb)==1
+ return txt.replace(old_wu_en,new_wu_en).replace(old_wu_cb,new_wu_cb)
+save(rel,'#ifdef __SWITCH__\n'+patch_vkser(x_sw)+'\n#elif defined(ME1_PC_PIPELINE_CACHE_OVERLAY)\n'+patch_vkser(x_pc)+'\n#else\n'+x_pc+'\n#endif\n')
+(root/'switch-host-bridges.patch').write_text(''.join(patch))

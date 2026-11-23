@@ -35,7 +35,20 @@ std::string GetCurrentThreadName(){return t8_thread_name;}
 u64 EstimateRDTSCFrequency(){u64 f;asm volatile("mrs %0, cntfrq_el0":"=r"(f));return f;}
 }
 namespace Common::FS {
-const std::filesystem::path& GetUserPath(PathType){static const std::filesystem::path p("sdmc:/me1/t8-cache");return p;}
+const std::filesystem::path& GetUserPath(PathType){
+#ifdef __SWITCH__
+ static const std::filesystem::path p("sdmc:/me1/t8-cache");
+ return p;
+#else
+ static std::filesystem::path p;
+ if(const char* env=std::getenv("ME1_T8_CACHE_DIR"); env && *env){
+  p=std::filesystem::path(env);
+ }else if(p.empty()){
+  p=std::filesystem::temp_directory_path()/"me1-t8-cache";
+ }
+ return p;
+#endif
+}
 std::string GetUserPathString(PathType p){return GetUserPath(p).string();}
 std::string PathToUTF8String(const std::filesystem::path& p){return p.string();}
 bool ValidatePath(const std::filesystem::path& p){return !p.empty();}
