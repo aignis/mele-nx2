@@ -15,6 +15,9 @@
 #include <vector>
 
 #include "gcn_recompiler.h"
+#include "gcn_build_id.h"
+
+extern "C" const char *gcn_recompiler_build_id(void) { return GCN_BUILD_ID; }
 
 #include <fmt/format.h>
 
