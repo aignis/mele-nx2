@@ -2303,3 +2303,11 @@ Frozen v2 packages, instrumented driver only. Eleven two-producer blocks and JP/
 ## 2026-11-23 E1: frozen v2 full corpus PC evaluation (not promoted)
 
 Branch e1/pfof-pc-evaluation: cfe8461 runtime-thread activation, ce1c6ad real SkipFlags on/off gate. Final evidence out/pfof-pc-evaluation; docs/pfof-corpus-pc-evaluation.md. 399 frozen source files unchanged; driver-only instrumentation. Both variants466 ABI-v2 objects,6584913 x86 instructions,75320 functions including5713 flag-neutral wrappers, unsupported0. On244949 SkipFlags sites all reduce actual ARM instruction segments; off0;463 chunks change. Each real full link passes explicit cpu_abi+link_guard (508 LOAD/382 archive members/34 fresh runtime objects), with3 ABI negatives rejected per variant. Default late-libc IFUNC range failure preserved; existing GNU library order fixes the isolated links. Negative section-stripping adapter needed debug stripping, only on negative copies. Actual full ELF accessor and x16-only long veneer checks pass. Native game function0xb9c30 passes32 cases per variant; CRT both stop at configured HLE invocation2001 (only48 initial names logged), block0xb3ded0 both return0 after19 HLE. No complete CRT/menu claim or native oracle for whole entry. v2 artifacts282, prior222, historical v3 objects465, historical candidate3 and directed NRO preserved. Runtime/corpus review together; no promotion/FTP/Horizon/performance campaign.
+
+## E1 2026-11-23 runtime_thread Horizon preparation
+
+New directed package runtime-thread-sd-25c6e1c4af423d15, prepared without transfer.
+Hosrun fixed/quota each22/22; omitted activation6 failures. Quota returns via real
+scheduler; full SD closure and eight comparator negatives pass. Static NRO/accessor
+checks pass. Details docs/runtime-thread-horizon-review.md. Historical PC corpus
+and NRO intact. Independent review and Horizon pending; no promotion.
