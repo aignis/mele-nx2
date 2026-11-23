@@ -2198,3 +2198,22 @@ Puerta AArch64/QEMU ext4 con backend mock: IME en 623,067 s, flip 3297, 3297 sub
 Candidato oficial local pendiente de subir: `dist/ME1-integration-videocore.nro`, 182411320 bytes, SHA-256 `042c73fdb68cdaa97cd127d5df67c52380bfdc91eafd00583ef5161e398d7837`; copia idéntica en `V:/masseffect/me1-sw2/dist/ME1-integration-videocore.nro`. Construido por `git archive` desde `origin/integration/me1` commit `746208a4230b71a25dda3bc6853c0853db18a6cb` y backend nodrain `c1a5eb18d01b7c2f58b963b1a59083c9b2249d96e76b39b4addd2d84414b630e`. `check_nro.py` PASS; 6 símbolos fuertes, 75320 funciones guest, 0 axflag/xaflag/cntvct_el0/gcspr_el0/tpidr2_el0. Evidencia y comando en `/home/icasula/e2-unified-videocore-official-746208a`; sin FTP ni ejecución en consola.
 
 - 2026-11-23: ME1-integration-videocore.nro TLS software: dist/ME1-integration-videocore.nro, 182407224 bytes, SHA-256 0104cfc68764a18f5447514da47e228f3d3fb53f91b9d6a3bfc41f21d2afe7a2. Built from 48a3a8387a38f4285cab16dcb2ce99e980cd0a4e with backend library SHA-256 26fa1bee477746d2351034051f23dfe7f06f588ddf592d59211e869f2a5e8af3; check_nro PASS, six strong lift_vc symbols, 75320 guest functions, no undefined symbols or consoleInit.
+
+## Multicore step2a - subsystem state locks (validation)
+
+Isolated ext4 branch e1/t8-step2a-subsystem-locks from598bd3a6. Added native
+LiftMutex/LiftCond wrappers (host condition clock=CLOCK_MONOTONIC, libnx on
+Switch), optional shared TLS rank checks and Makefile/header dependencies.
+Heap/equeue/VideoOut/render_job/PM4 state serialized in strict rank order.
+VO drops its lock before PM4/render/equeue/GNM calls and vblank yields; equeue
+wait drops/reacquires with generation validation. PM4 pins one pumping owner
+and drops its mutex before execution or scheduler yield. Render jobs own a
+stack span snapshot; signal-sampled counters remain lock-free atomic reads.
+
+Host + AArch64 contracts-v2 PASS: monotonic cond timeout/signal/broadcast,
+three-thread heap/PM4/flip/event stress, nested callbacks, queue delete/reuse,
+old VideoOut/equeue/PM4/render regressions and four explicit abort negatives.
+Six devkitA64 objects compile with0 prohibited instructions (switch-objects-v1);
+final checks after atomic label publication and full game gate still pending.
+Details/Step2b+Step3 limits: tests/lift_sync/README.md. Evidence under
+/home/icasula/e1-step2a-evidence/. No integration/videocore edits, NRO or FTP.
