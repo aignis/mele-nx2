@@ -1,0 +1,15 @@
+# B1/B2 architectural stop before prototype
+
+Base: ab282fd5. No implementation or validation claims.
+
+SynchronizeBuffer calls MemoryTracker::ForEachUploadRange, which consumes CPU dirty bits with RegionManager::ForEachModifiedRange<Type::CPU,true>. For GPU writers it also marks whole tracker pages GPU dirty. Both mutations round to TRACKER_BYTES_PER_PAGE. Therefore merely clipping copy callbacks to exact intervals consumes dirty state for untouched neighbours. Merely leaving GPU bits set does not prevent future CPU upload enumeration from including GPU-owned neighbours. This is a contradiction with retaining RegionManager as authoritative ownership state at sub-page granularity.
+
+Existing exact structure: BufferCache::gpu_modified_ranges (Add/Subtract/ForEachInRange). Proposed semantics: it remains authoritative GPU ownership; CPU changes subtract only byte intervals proven changed against a CPU snapshot. Uploads are restricted to the requested interval minus remaining GPU-owned intervals. GPU writes preserve the current CPU baseline, never snapshot GPU bytes as though guest RAM changed. Snapshot advances only after accepted CPU upload or actual readback, and only for transferred bytes. Repeated reads must preserve GPU ownership without upload. Partial overlaps split intervals; no whole-page invalidation.
+
+But CPU dirty state must also retain unconsumed neighbour intervals after ForEachUploadRange clears a tracker page. That requires either altering RegionManager consumption to clear only when every byte is accounted for, or adding an exact pending-CPU interval authority alongside it. The latter risks becoming the prohibited second coherence manager. A page hash alone cannot identify which byte of a mixed CPU/GPU page changed: exact CPU shadow comparisons or a reliable write observer are necessary.
+
+Producer coverage required: ObtainBuffer writable bindings, CopyBuffer GPU destination, WriteDataBuffer/fill paths, SynchronizeBufferFromImage/TileImage, buffer creation/merge and readback completion. CopyBuffer CPU memcpy fast path must notify exact destination changes. GPU readers: common SynchronizeBuffer including ObtainBufferForImage and SynchronizeBuffersInRange. Snapshot/ownership reset on resource destruction and reallocation must be specified.
+
+Review decision requested: approve a single upstream interval authority for pending CPU ranges plus CPU byte snapshots, relegating RegionManager to conservative page summary, with all upload/download consumers audited; or retain page authority and require a merge/readback-before-upload design. Neither is safe as a small callback-only fix.
+
+Required future overlay tests: cached-buffer texture after direct CPU mutation; CPU/GPU neighbours sharing one tracker page; partial CPU mutation overlapping GPU ownership; repeated reads and two requests in one epoch; CopyBuffer producer and image-to-buffer producer. Rebuild actual modified buffer_cache.cpp/texture_cache.cpp with fresh PC caches; helper-only tests and previous replay binaries do not validate this change.
