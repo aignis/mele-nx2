@@ -22,7 +22,8 @@ def sha(path):
 
 class Progress:
     """Conservative gates: require live block samples for STALL, successful opens for assets."""
-    def __init__(self, now):
+    def __init__(self, now, require_ime=False):
+        self.require_ime = require_ime
         self.blocks = self.flip = 0
         self.last_block = self.last_flip = now
         self.last_sample = None
@@ -55,7 +56,7 @@ class Progress:
                 self.fault = line[:500]
         combined = self.tail + text
         match = re.search(r"\[fios\]\s+FHOpenSync\s+OK\s+(\S*BIOG_HMM_[^\s]+)", combined, re.I)
-        if self.marker is None and match:
+        if self.marker is None and match and not self.require_ime:
             self.marker = dict(kind="CHARACTER_ASSET_OPEN_OK_NOT_VISUAL", line=match.group(0).replace("\n", " | ")[:500], seconds=now, flip=self.flip)
         self.tail = combined[-2048:] + "\n"
 
@@ -70,9 +71,9 @@ class Progress:
         return None
 
 
-def monitor(proc, logfile, seconds):
+def monitor(proc, logfile, seconds, require_ime=False):
     start = time.monotonic()
-    progress = Progress(0)
+    progress = Progress(0, require_ime)
     pending = ""
     status = None
     with logfile.open(errors="replace") as reader:
@@ -191,7 +192,7 @@ def main():
         start = time.monotonic()
         with (args.out / "qemu.log").open("w") as log:
             proc = subprocess.Popen(command, cwd=root, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-            result.update(monitor(proc, args.out / "qemu.log", args.seconds))
+            result.update(monitor(proc, args.out / "qemu.log", args.seconds, require_ime=bool(args.spin_policy_dir)))
         result["qemu_seconds"] = time.monotonic()-start
         text = (args.out / "qemu.log").read_text(errors="replace")
         result["effective_quota_logged"] = re.findall(r"LIFT_YIELD_QUOTA (\d+)", text)
