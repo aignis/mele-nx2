@@ -1789,3 +1789,33 @@ Compilado runtime Linux/AArch64 de9ca95d7 con OODLE=1,HEAP=1,IO_HLE=1,RENDER_STA
 No hay evidencia de cuelgue en513: termina por presupuesto; ?ltimo HLE publicado memcpy al interrumpir no identifica causa. Sin ME1_PAD_SCRIPT ni presentaci?n real no se acredita navegaci?n o selector por inspecci?n de flips. El resultado limita este banco/ventana; no demuestra que el baseline sea incapaz de alcanzar el hito con otro presupuesto/entradas. Se cumple la orden de detener variantes si el baseline no acredita selector/teclado; no se ha aislado cambio culpable.
 
 Reproducci?n: `python3 scripts/run_t1_baseline_qemu.py --revision 9ca95d7c9f5d4d0e7688b082d151c139ff378251 --out DIRECTORIO_NUEVO --seconds 120` desde WSL. El script llama expl?citamente make all y crea el directorio antes de generar lift_threads.c; usa QEMU max, imagen hist?rica y cuota4096 expl?cita. Resultado resumido docs/t1-run26-qemu-results-20261123.json; comandos ?ntegros, hashes466, build.log y qemu.log en out/t1-run26-baseline-20261123-attempt6. Build rc0,99,399s; QEMU120,037s. Se reutilizaron los objetos compilados en attempt4, declarados en result.json. Intentos1..5 conservados: Git Windows desde WSL, target impl?cito Oodle, directorio previo, stub sin enlazar y edici?n del retorno de carro literal del Makefile (restaurada byte a byte antes de aplicar el delta m?nimo). No se promovi? ning?n intento fallido. Ning?n NRO construido o transferido.
+
+
+### T7a: banco ext4 y A/B QEMU (23-nov)
+
+Banco aislado en `/tmp/e2-ext4-t7a` sobre ext4 (`/dev/sdc`), QEMU AArch64 8.2.2, `aarch64-linux-gnu-ld.bfd` 2.42; compilaci?n y enlace locales 31,87 s, 466 objetos de corpus copiados a ext4. ELF com?n SHA-256 `e226c67ecf83acfba834a349c5d3d2332bcefdd5dc830aceb988ad89bc77c2d8`; imagen guest com?n SHA-256 `f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a`. El directorio ME1 se consulta con open O_RDONLY en `/mnt/v`; cada QEMU usa su propia copia ext4 de ELF, imagen y log. Fuente T7a `a9f24b27c0cc6e1373c0fd52eaede7fa87f4271b`, cuota 4096, `ME1_HLE_LIMIT=0` (el fast-path se desactiva si el l?mite HLE es distinto de cero). `RENDER_STATS=1` enlaza el contador de flips, pero `ME1_RENDER_STATS=0` evita el log por flip; el adaptador de banco tambi?n suprime el log repetitivo del flip.
+
+| Serie | Instancia | flips/s | bloques/s | IME interno | flip al IME | llamadas r?pidas |
+|---|---:|---:|---:|---:|---:|---:|
+| 1?, 60 s | 1 | 6,220 | 823.833 | ? | ? | 0 |
+| 2?, 60 s | 1 | 5,678 | 760.913 | ? | ? | 0 |
+| 2?, 60 s | 2 | 5,695 | 763.498 | ? | ? | 0 |
+| A/B, FAST=0 | 1 | 7,389 | 600.399 | 248,344 s | 1827 | 0 |
+| A/B, FAST=1 | 1 | 8,724 | 705.817 | 211,369 s | 1835 | 59.047.084 |
+
+Con dos instancias se obtiene 0,914? por instancia y 1,828? agregado respecto de una; en esta ventana no aparece una ca?da de 8?. Hasta IME, FAST=1 tarda un 14,89 % menos (1,175? por raz?n de tiempos). Es una ejecuci?n por variante, con recorridos no id?nticos en n?mero de flips: no establece distribuci?n, causa aislada ni rendimiento Horizon. Los bloques son entradas al despachador indirecto, no instrucciones ni todos los bloques guest; el contador at?mico y la muestra de un segundo a?aden coste igual a ambas variantes. Tasas calculadas entre las primeras y ?ltimas muestras monot?nicas.
+
+CROSS se ofrece 0,5 s cada 5 s desde la primera lectura de pad; el guest solo observa las pulsaciones cuando lee el pad. Cada variante A/B registr? 10 pulsaciones y 9 liberaciones antes del IME. No hubo lecturas de pad durante los 60 s de escalado. Se comprobaron los logs completos: cero `UNMAPPED`, `BAD_FREE` y `STACK_CHK`; ambos llegan a IME interno, sin acreditar teclado nativo ni frame. Un primer 1? y un primer FAST=1 coincidieron con QEMU de E1, se interrumpieron y excluyeron. El monitor comprueba QEMU antes y durante las series y no detiene procesos ajenos.
+
+Reproducci?n desde WSL (el directorio de salida debe ser nuevo; el corpus y la captura permanecen locales):
+
+```sh
+root=/mnt/v/masseffect/me1-sw2/out/wt-e2-t7-fast-libc
+art=/mnt/v/masseffect/me1-sw2/out/wt-e1-integrated-ui-movie
+map="$art/runtime/switch/build-runtime-lift-c42-toc-yield-integrated-ui-movie-gfx/runtime-lift-c42-toc-yield-integrated-ui-movie-gfx.map"
+python3 "$root/scripts/e2_ext4_bench.py" --artifacts "$art" --map "$map" --image /mnt/v/masseffect/me1-sw2/out/lift/guest_image.bin --dir /tmp/e2-ext4-new --revision a9f24b27c0cc6e1373c0fd52eaede7fa87f4271b setup
+python3 "$root/scripts/e2_ext4_bench.py" --dir /tmp/e2-ext4-new --series run1 --wait-free --seconds 900 all
+python3 "$root/scripts/e2_ext4_bench.py" --dir /tmp/e2-ext4-new --series run1 report
+```
+
+Los resultados medidos y sus logs est?n en `/tmp/e2-ext4-t7a/{scale-r3-1,scale-r3-2,ab-r3-off,ab-r4-on}`; `report --series r3 --off-series r3 --on-series r4` recalcula tasas, compara hashes de ELF/imagen, exige IME y actividad fast, y revisa errores. No se ejecut? en consola.
