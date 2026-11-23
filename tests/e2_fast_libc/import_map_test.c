@@ -1,4 +1,8 @@
 #include <stdint.h>
+int me1_current_slot(void){return -1;}
+void me1_time_yield(unsigned long long v){(void)v;}
+void lift_hle_enter(void){}
+void lift_hle_leave(void){}
 #include <stdlib.h>
 #include <stdio.h>
 #include <stddef.h>

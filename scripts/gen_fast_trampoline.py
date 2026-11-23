@@ -42,11 +42,15 @@ body='''    sub sp, sp, #16
     cbz x16, .Lfast_slow
     and x17, x16, #1
     bic x16, x16, #3
-    stp x8, x9, [sp, #-80]!
+    stp x8, x9, [sp, #-208]!
     stp x10, x11, [sp, #16]
     stp x12, x13, [sp, #32]
     stp x14, x15, [sp, #48]
     stp x29, x30, [sp, #64]
+    stp q0, q1, [sp, #80]
+    stp q2, q3, [sp, #112]
+    stp q4, q5, [sp, #144]
+    stp q6, q7, [sp, #176]
     orr x29, x1, x17, lsl #63
     mov x0, x28
     mov x1, x24
@@ -58,11 +62,15 @@ body='''    sub sp, sp, #16
     b.ne .Lfast_success
     and x1, x29, #0x7fffffffffffffff
     mov x0, xzr
+    ldp q0, q1, [sp, #80]
+    ldp q2, q3, [sp, #112]
+    ldp q4, q5, [sp, #144]
+    ldp q6, q7, [sp, #176]
     ldp x29, x30, [sp, #64]
     ldp x14, x15, [sp, #48]
     ldp x12, x13, [sp, #32]
     ldp x10, x11, [sp, #16]
-    ldp x8, x9, [sp], #80
+    ldp x8, x9, [sp], #208
     b .Lfast_slow
 .Lfast_success:
     mov x19, x0
@@ -73,11 +81,15 @@ body='''    sub sp, sp, #16
     add w3, w3, #1
     stxr w4, w3, [x2]
     cbnz w4, .Lfast_count
+    ldp q0, q1, [sp, #80]
+    ldp q2, q3, [sp, #112]
+    ldp q4, q5, [sp, #144]
+    ldp q6, q7, [sp, #176]
     ldp x29, x30, [sp, #64]
     ldp x14, x15, [sp, #48]
     ldp x12, x13, [sp, #32]
     ldp x10, x11, [sp, #16]
-    ldp x8, x9, [sp], #80
+    ldp x8, x9, [sp], #208
     add x26, x26, #8
     ldr x16, [sp]
     msr nzcv, x16

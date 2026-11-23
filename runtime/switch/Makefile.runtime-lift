@@ -53,6 +53,13 @@ endif
 # renderer/replay renderer (me1_replay.cpp, __SWITCH__ + LIFT_GFX) and installs the render-job sink; off by default,
 # so every other target of this file is byte-for-byte what it was.
 GFX ?= 0
+GFX_BACKEND ?= replay
+VIDEOCORE_LIB ?=
+export VIDEOCORE_LIB
+ifneq ($(filter $(GFX_BACKEND),replay videocore),$(GFX_BACKEND))
+$(error unsupported GFX_BACKEND=$(GFX_BACKEND))
+endif
+export GFX_BACKEND
 GFX_TARGET ?= runtime-lift-gfx
 GCNLIB_DIR ?= $(CURDIR)/build-gcnlib
 export GCNLIB_DIR
@@ -84,7 +91,11 @@ endif
 ifeq ($(GFX),1)
 TARGET := $(GFX_TARGET)
 BUILD := build-$(TARGET)
+ifeq ($(GFX_BACKEND),videocore)
+GFX_O := lift_render_job.o lift_videocore_bridge.o lift_videocore_stubs.o
+else
 GFX_O := lift_render_job.o lift_gfx.o overlay.o me1_replay.o ouncevk_channel_tap.o shadps4_formats.o liverpool_to_vk.o number_utils.o shadps4_tiling.o amdgpu_tiling.o shadps4_rt.o
+endif
 endif
 APP_TITLE := me1-sw2 full lifted corpus
 APP_AUTHOR := me1-sw2
@@ -128,6 +139,12 @@ SWITCH_CORPUS_RSP ?= $(ROOT)/out/t1-generic-spin-switch-corpus-20261123/switch-c
 $(CORPUS_RSP): $(SWITCH_CORPUS_RSP)
 	@mkdir -p $(dir $@)
 	@cp $< $@
+ifeq ($(GFX):$(GFX_BACKEND),1:replay)
+.PHONY: gcnlib
+gcnlib:
+	@$(MAKE) --no-print-directory -f $(CURDIR)/Makefile.gcnlib
+$(BUILD): gcnlib
+endif
 $(BUILD): $(CORPUS_RSP)
 	@[ -d $@ ] || mkdir -p $@
 	@$(MAKE) --no-print-directory -C $@ -f $(CURDIR)/Makefile.runtime-lift
@@ -160,8 +177,14 @@ ifeq ($(GFX),1)
 VPATH += $(ROOT)/renderer/replay
 INCLUDE += -I$(ROOT)/renderer/replay -I$(ROOT)/third_party/shadps4_shader/include
 LIBPATHS += -L$(GCNLIB_DIR)
+ifeq ($(GFX_BACKEND),replay)
 LIBS := -lgcn_recompiler -lkaihen -lvulkan -lnx
 LDFLAGS += -Wl,--wrap=nvIoctl
+else
+ifneq ($(strip $(VIDEOCORE_LIB)),)
+LIBS := -Wl,--whole-archive $(VIDEOCORE_LIB) -Wl,--no-whole-archive $(LIBS)
+endif
+endif
 LD := $(CXX)
 ifeq ($(MEMTRACE),1)
 OFILES += lift_job_memory.o
@@ -173,6 +196,9 @@ endif
 CFLAGS += -DLIFT_YIELD_QUOTA=4096 $(INCLUDE) $(MEMTRACE_FLAGS) -I$(ROOT)/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=$(STOP) -DLIFT_FAULT=$(FAULT) -DLIFT_NAME=$(TARGET) -DLIFT_TRACE_FULL=$(TRACE_FULL) -DLIFT_TRACE_RING=$(if $(filter 1,$(NORING)),0,1)
 ifeq ($(GFX),1)
 CFLAGS += -DLIFT_GFX=1
+ifeq ($(GFX_BACKEND),videocore)
+CFLAGS += -DLIFT_VIDEOCORE
+endif
 endif
 include $(DEVKITPRO)/libounce/switch2_rules
 DEPENDS := $(OFILES:.o=.d)
@@ -211,8 +237,11 @@ me1_replay.o: me1_replay.cpp me1_rt_chain.inc me1_quad_vert_spv.h me1_movie_conv
 	@echo me1_replay.cpp
 	@$(CXX) -std=gnu++23 -O2 -g -w -ffunction-sections $(ARCH) -I$(PORTLIBS_SWITCH2)/include $(INCLUDE) $(MEMTRACE_FLAGS) -D__SWITCH__ -DLIFT_GFX=1 -c $< -o $@
 endif
-ifeq ($(GFX),1)
+ifeq ($(GFX):$(GFX_BACKEND),1:replay)
 $(OUTPUT).elf: $(GCNLIB_DIR)/libgcn_recompiler.a
+endif
+ifeq ($(GFX):$(GFX_BACKEND),1:videocore)
+$(OUTPUT).elf: $(VIDEOCORE_LIB)
 endif
 $(OUTPUT).elf: $(OFILES)
 shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c $(TOPDIR)/Makefile.runtime-lift

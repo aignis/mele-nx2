@@ -5,6 +5,8 @@
 #include <sys/mman.h>
 uint8_t *guest;
 unsigned me1_trace_budget;
+void lift_hle_enter(void) {}
+void lift_hle_leave(void) {}
 const uint8_t toc_blob_start[1]={0},toc_blob_end[1]={0};
 const char filelist_start[1]={0},filelist_end[1]={0};
 void me1_memcpy_note(uint64_t n) {(void)n;}
