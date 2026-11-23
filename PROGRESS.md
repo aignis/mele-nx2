@@ -1828,8 +1828,17 @@ Restan (b),(c),(e): el corpusABI2 disponible ya incorporaPF/OF y exige contexto 
 |---|---|---|---|---|
 | ABI2+PF/OF+runtime compatibles | 1248cb3; corpusPC22786c6/on, SPIN0 | 4096 /4096 | 668,035s /3237 | STALL, sin IME; ?ltimos60s sin bloques/flip y muestras frescas |
 | Unidad anterior + cuota1000 | no ejecutada | ? | ? | Condicionada al PASS4096, que no se cumple |
-| Unidad4096 + cesi?n hist?rica code135 | bd3d587; solo un objeto reconstruido | pendiente | en curso | Control diagn?stico, sin resultado a?n |
+| Unidad4096 + cesi?n hist?rica code135 | bd3d587; solo un objeto reconstruido | 4096 /4096 | 655,596s /3492 | PASS: IME interno; diagn?stico de cesi?n ausente |
 
 CPU_ABI468 PASS; bloques main143.039.793+workers3.311.144 constantes, ?ltimo avance607,844s; ?ltimo flip606,338s y muestra667,784s. La salida124 es SIGINT del monitor al declarar STALL, no fault del programa. PCs0x26e4090/0x26e40d8 corresponden al bucle guest0x6a29b8 de code135;0x401250 es su getter de contexto. El ?ltimo HLE scePthreadMutexUnlock es previo, no causa acreditada. Se localiza CPU ocupada en un retroceso directo que no cruza el contador de dispatch.
 
 Antes de imputar a ABI/PF se controla la ausencia de la cesi?n que s? ten?a run26: tools/instrument_spin_yield.py existente, mismo clang Windows y flags; el fuente sin editar reproduce byte a byte code135 sellado, despu?s se recompila con solo esa inserci?n. No se parchean ELF/NRO ni se cambian los otros465 objetos, runtime, cuota o inputs. Originales preservados. El control no se propone como parche de producci?n por direcci?n/pantalla; se usar? para localizar la regresi?n de planificaci?n. Evidencias out/t1-abi2-unit-20261123-q4096-ordered y out/t1-abi2-spin-control-20261123. Primer intento fall? solo el enlace por bibliotecas tras corpus grande; orden runtime/bibliotecas/corpus reutiliza enlacePC validado.
+
+
+## E1 ? T1: corte final de unidad y control (23-nov)
+
+UnidadABI2/PF/runtime4096 sin SPIN: STALL668,035s/3237flips, bucle code135 guest0x6a29b8 con retrocesos directos. Misma unidad4096 restaurando ?nicamente la llamada hist?rica lift_spin_yield_asm: PASS IME655,596s/3492flips. CPU_ABI468 PASS y cuota ELF/getenv4096/4096 en ambos. Prueba de inputs: exactamente code135.o cambia entre466; fuentes runtime, seis copias generadas, filelist y argumentosQEMU/entradas id?nticos. Objeto original reproducido byte a byte antes de instrumentar; llamada confirmada en ELF.
+
+La ausencia del checkpoint cooperativo explica esta meseta local: el bucle ocupado no cruza me1_diag_block, y la cuota por dispatch no cede al consumidor RUNNABLE. Getter TLS0x401250 aparece porque el bucle calcula flags, no demuestra defectoTLS. ABI2 y PF/OF permanecen activos en el control que alcanzaIME; no hace falta desactivarlos para superar esta reproducci?n. No se atribuye por ello toda la aver?a Horizon al mismo sitio ni se acredita renderer/frame.
+
+Resultado completo y herramientas en origin/e1/t1-abi2-unit-20261123=586eee768294afb005de90a0c349774fbb98f0d0; fuentes compiladas1248cb3 (STALL) y bd3d587 (control). Tabla y pruebas agregadas en docs/t1-cross-results-20261123.json; evidencias out/t1-abi2-unit-20261123-q4096-ordered y q4096-spin, m?s manifest del control. No ejecutado1000 de unidadSPIN0: requer?aPASS4096. No se integra parche por direcci?n/pantalla; siguiente trabajo gen?rico requiere revisar c?mo presupuestar/ceder en retrocesos directos. Sin NRO ni transferencias; banco QEMU libre.
