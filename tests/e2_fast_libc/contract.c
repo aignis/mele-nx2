@@ -26,6 +26,15 @@ static uint64_t slow(const char *n,uint64_t x,uint64_t y,uint64_t z){uint64_t a[
 static int heap_call(const char *n,uint64_t x,uint64_t *r){uint64_t a[38]={0};a[5]=x;return lift_heap_dispatch(n,a,r);}
 int main(void){
  guest=mmap(NULL,0xe0000000ULL,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);CHECK(guest!=MAP_FAILED);
+ if(getenv("E2_TEST_HEAP_ZERO")) {
+  CHECK(setenv("ME1_HEAP_ZERO","1",1)==0);uint64_t p,r;
+  CHECK(heap_call("malloc",16,&p) && p);memset(guest+p,0xa5,16);CHECK(heap_call("free",p,&r));
+  CHECK(lift_fast_heap_malloc(guest,16,0,0)==UINT64_MAX);CHECK(heap_call("malloc",16,&p));
+  for(unsigned i=0;i<16;i++)CHECK(guest[p+i]==0);
+  CHECK(setenv("ME1_HEAP_ZERO","0",1)==0);CHECK(lift_fast_heap_malloc(guest,16,0,0)==UINT64_MAX);
+  puts("E2_FAST_HEAP_ZERO_PASS");return 0;
+ }
+
  memcpy(guest+0x100,"abcdef",7); CHECK(slow("memcpy",0x200,0x100,7)==0x200); CHECK(lift_fast_memcpy(guest,0x300,0x100,7)==0x300); CHECK(!memcmp(guest+0x200,guest+0x300,7));
  memcpy(guest+0x200,"abcdef",7); memcpy(guest+0x300,"abcdef",7);
  CHECK(slow("memmove",0x201,0x200,5)==0x201); CHECK(lift_fast_memmove(guest,0x301,0x300,5)==0x301); CHECK(!memcmp(guest+0x200,guest+0x300,7));
@@ -38,6 +47,8 @@ int main(void){
  uint16_t cases[][4]={{0,0,0,0},{0x8000,0,0,0},{0xffff,0x8001,0,0},{0x8001,1,0,0}};
  for(unsigned i=0;i<4;i++)for(unsigned j=0;j<4;j++){memcpy(guest+0x100,cases[i],8);memcpy(guest+0x200,cases[j],8);CHECK(slow("wcscmp",0x100,0x200,0)==lift_fast_wcscmp(guest,0x100,0x200,0));}
  unsigned hits=hle_guard_hits; CHECK(lift_fast_wcscmp(guest,0xdfffffff,0x200,0)==0); CHECK(hle_guard_hits==hits+1);
+ uint16_t one=1; memcpy(guest+0xdffffffe,&one,2);memcpy(guest+0x200,&one,2);hits=hle_guard_hits;
+ CHECK(lift_fast_wcscmp(guest,0xdffffffe,0x200,0)==0);CHECK(hle_guard_hits==hits+1);
  CHECK(lift_fast_heap_malloc(guest,0,0,0)==UINT64_MAX);
  uint64_t p,q,r; CHECK(heap_call("malloc",0,&p) && p); CHECK(heap_call("free",p,&r) && !r);
  q=lift_fast_heap_malloc(guest,0,0,0); CHECK(q==p); CHECK(lift_fast_heap_free(guest,q,0,0)==0);

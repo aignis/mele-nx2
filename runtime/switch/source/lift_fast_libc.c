@@ -25,15 +25,18 @@ uint64_t lift_fast_memset(uint8_t *guest, uint64_t dst, uint64_t byte, uint64_t 
 }
 uint64_t lift_fast_wcscmp(uint8_t *guest, uint64_t a, uint64_t b, uint64_t unused) {
     (void)unused;
-    for (uint64_t i=0; i<UINT64_C(0x100000); ++i) {
-        uint64_t step=i*2;
-        if (a > UINT64_MAX-step || b > UINT64_MAX-step) {
-            __atomic_fetch_add(&hle_guard_hits,1,__ATOMIC_RELAXED); return 0;
-        }
-        if (!fast_gok(a+step,2) || !fast_gok(b+step,2)) return 0;
-        uint16_t x,y; memcpy(&x,guest+a+step,2); memcpy(&y,guest+b+step,2);
+    if (!fast_gok(a,2) || !fast_gok(b,2)) return 0;
+    uint64_t limit_a = (FAST_GUEST_SIZE - a) / 2;
+    uint64_t limit_b = (FAST_GUEST_SIZE - b) / 2;
+    uint64_t limit = limit_a < limit_b ? limit_a : limit_b;
+    if (limit > UINT64_C(0x100000)) limit = UINT64_C(0x100000);
+    for (uint64_t i=0; i<limit; ++i) {
+        uint16_t x,y; memcpy(&x,guest+a+i*2,2); memcpy(&y,guest+b+i*2,2);
         if (x!=y) return (uint64_t)((int)x-(int)y);
         if (!x) return 0;
+    }
+    if (limit < UINT64_C(0x100000)) {
+        if (!fast_gok(a+limit*2,2) || !fast_gok(b+limit*2,2)) return 0;
     }
     return 0;
 }
