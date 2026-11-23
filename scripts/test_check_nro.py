@@ -180,7 +180,7 @@ def _detail(findings, name):
 class SyntheticNroTest(unittest.TestCase):
     def test_system_registers_allowlist_and_directions(self):
         allowed = [0xd53be020, 0xd53be000, 0xd53b4200, 0xd53b4400,
-                   0xd53b4420, 0xd53bd040, 0xd53bd060]
+                   0xd53b4420, 0xd53bd060]
         for base in allowed:
             for direction in (0, 0x200000):
                 for rt in (0, 7, 31):
@@ -189,6 +189,11 @@ class SyntheticNroTest(unittest.TestCase):
                         struct.pack('<I', word), 4, (0, 4)).verdict, 'PASS')
         for word in (0xd53b00e5, 0xd53b0028):
             self.assertEqual(check_nro._check_nro_sysregs(struct.pack('<I', word), 4, (0, 4)).verdict, 'PASS')
+        for rt in range(32):
+            result = check_nro._check_nro_sysregs(struct.pack('<I', 0xd53bd040 | rt), 4, (0, 4))
+            self.assertEqual(result.verdict, 'FAIL')
+            self.assertIn('mrs tpidr_el0', result.detail)
+            self.assertEqual(check_nro._check_nro_sysregs(struct.pack('<I', 0xd51bd040 | rt), 4, (0, 4)).verdict, 'PASS')
         for word, name in ((0xd53be040, 'cntvct_el0'), (0xd51be047, 'cntvct_el0'),
                            (0xd51b00e5, 'dczid_el0'), (0xd5380000, 'midr_el1'),
                            (0xd51b0028, 'ctr_el0'), (0xd5381000, 'sysreg=')):
@@ -204,6 +209,17 @@ class SyntheticNroTest(unittest.TestCase):
         self.assertEqual(check_nro._check_nro_sysregs(data, len(data), (0, 16)).verdict, 'FAIL')
         self.assertEqual(check_nro._check_nro_sysregs(data, len(data), (1, 16)).verdict, 'FAIL')
         self.assertEqual(check_nro._check_nro_sysregs(data, len(data), (0, 24)).verdict, 'FAIL')
+
+    def test_tpidr_el0_in_nro_text_is_rejected(self):
+        image = bytearray(build_nro())
+        struct.pack_into('<I', image, 0x40, 0xd53bd043)  # mrs x3, tpidr_el0
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'hardware-tls.nro')
+            with open(path, 'wb') as f:
+                f.write(image)
+            result = check_nro.check_nro(path)
+        self.assertEqual(_verdicts(result)['sysregs'], 'FAIL')
+        self.assertIn('mrs tpidr_el0', _detail(result, 'sysregs'))
 
     def test_valid_switch2_nro_passes(self):
         with tempfile.TemporaryDirectory() as d:
@@ -372,12 +388,13 @@ class CliTest(unittest.TestCase):
         self.assertIn("me1-sw2 smoke", r2.stdout)
 
 
-@unittest.skipUnless(os.path.exists(PROBE_NRO), "dist/probe.nro not present")
 class RealArtifactTest(unittest.TestCase):
+    @unittest.skipUnless(os.path.exists(PROBE_NRO), "dist/probe.nro not present")
     def test_probe_nro_passes(self):
         findings = check_nro.check_nro(PROBE_NRO)
         self.assertTrue(all(f.ok() for f in findings), findings)
 
+    @unittest.skipUnless(os.path.exists(RUNTIME_IO_NRO), "dist/runtime-io.nro not present")
     def test_runtime_io_nro_passes_switch2(self):
         """dist/runtime-io.nro is a real Switch 2 (libounce) build, not a libnx one.
 

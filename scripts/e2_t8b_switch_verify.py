@@ -7,13 +7,14 @@ def option(name,default):
  return sys.argv[sys.argv.index(name)+1] if name in sys.argv else default
 target=option('--target','ME1-t8b-verification-only')
 commit=option('--commit',None)
-lib=Path('/mnt/v/masseffect/me1-sw2/out/wt-e3-t8b-nodrain/dist/libshadps4_videocore_sw2.a')
+lib=Path(option('--library','/mnt/v/masseffect/me1-sw2/out/wt-e3-t8b-nodrain/dist/libshadps4_videocore_sw2.a'))
+expected_lib_sha=option('--library-sha','c1a5eb18d01b7c2f58b963b1a59083c9b2249d96e76b39b4addd2d84414b630e')
 def sha(p):
  h=hashlib.sha256()
  with p.open('rb') as f:
   for b in iter(lambda:f.read(1048576),b''):h.update(b)
  return h.hexdigest()
-if sha(lib)!='c1a5eb18d01b7c2f58b963b1a59083c9b2249d96e76b39b4addd2d84414b630e':raise SystemExit('backend library hash mismatch')
+if sha(lib)!=expected_lib_sha:raise SystemExit('backend library hash mismatch')
 src=base/'src'
 if '--recheck' not in sys.argv[2:]:
  if base.exists():raise SystemExit('output directory exists')

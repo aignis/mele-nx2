@@ -1,0 +1,27 @@
+{
+  "nro": "/mnt/v/masseffect/me1-sw2/dist/ME1-integration-videocore.nro",
+  "nro_sha256": "042c73fdb68cdaa97cd127d5df67c52380bfdc91eafd00583ef5161e398d7837",
+  "elf": "/home/icasula/e2-unified-videocore-official-746208a/src/runtime/switch/build-ME1-integration-videocore/ME1-integration-videocore-nx2.elf",
+  "elf_sha256": "3f696d655956cd65607b2098ce3bdd67c12aed79105d9eefad19e9c86b96ae72",
+  "map": "/home/icasula/e2-unified-videocore-official-746208a/src/runtime/switch/build-ME1-integration-videocore/ME1-integration-videocore.map",
+  "text_offset": 0,
+  "text_size": 173887488,
+  "elf_executable_bytes_match": true,
+  "count": 2,
+  "hits": [
+    {
+      "address": "0x9cae1bc",
+      "word": "0xd53bd041",
+      "symbol": "_ZN7glslang22SetThreadPoolAllocatorEPNS_14TPoolAllocatorE",
+      "object": "/mnt/v/masseffect/me1-sw2/out/wt-e3-t8b-nodrain/dist/libshadps4_videocore_sw2.a(PoolAlloc.o)",
+      "objdump": "/home/icasula/e2-unified-videocore-official-746208a/src/runtime/switch/build-ME1-integration-videocore/ME1-integration-videocore-nx2.elf:     file format elf64-littleaarch64\n\n\nDisassembly of section .text:\n\n0000000009cae1bc <_ZN7glslang22SetThreadPoolAllocatorEPNS_14TPoolAllocatorE+0x1c>:\n 9cae1bc:\td53bd041 \tmrs\tx1, tpidr_el0"
+    },
+    {
+      "address": "0x9cae380",
+      "word": "0xd53bd043",
+      "symbol": "_ZN7glslang22GetThreadPoolAllocatorEv",
+      "object": "/mnt/v/masseffect/me1-sw2/out/wt-e3-t8b-nodrain/dist/libshadps4_videocore_sw2.a(PoolAlloc.o)",
+      "objdump": "/home/icasula/e2-unified-videocore-official-746208a/src/runtime/switch/build-ME1-integration-videocore/ME1-integration-videocore-nx2.elf:     file format elf64-littleaarch64\n\n\nDisassembly of section .text:\n\n0000000009cae380 <_ZN7glslang22GetThreadPoolAllocatorEv>:\n 9cae380:\td53bd043 \tmrs\tx3, tpidr_el0"
+    }
+  ]
+}
