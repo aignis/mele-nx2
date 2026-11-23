@@ -1,0 +1,43 @@
+{
+  "started": "2026-11-23T11:12:31.298202",
+  "target": "/switch/ME1-THREADCTX-9c584d1168e5415b.nro",
+  "source_sha256": "0a449823dedaf57963bfe98437ec9561036e7a407a98671405b048bbbc955920",
+  "before_switch": [
+    "ounceshell",
+    "ctr-native",
+    "ME1-GDS-AB-A3",
+    "brewstore.nro",
+    "ME1-BDA-F952",
+    "ME1-GCN-F952",
+    "ME1-PFOF-ABI-SD-8393645b243dd74b",
+    "ME1-F22.nro",
+    "old",
+    "ME1-CACHE-F952",
+    "ME1-COMBINED-a869cb44d9001109.nro",
+    "ME1-COMBINED-a869cb44d9001109.log",
+    "ME1-STALL-959b44bcf4c5905b.nro",
+    "ME1-STALL-959b44bcf4c5905b.log"
+  ],
+  "status": "PASS",
+  "readback_sha256": "0a449823dedaf57963bfe98437ec9561036e7a407a98671405b048bbbc955920",
+  "bytes": 364600,
+  "expected_bytes": 364600,
+  "after_switch": [
+    "ounceshell",
+    "ctr-native",
+    "ME1-GDS-AB-A3",
+    "brewstore.nro",
+    "ME1-BDA-F952",
+    "ME1-GCN-F952",
+    "ME1-PFOF-ABI-SD-8393645b243dd74b",
+    "ME1-F22.nro",
+    "old",
+    "ME1-CACHE-F952",
+    "ME1-COMBINED-a869cb44d9001109.nro",
+    "ME1-COMBINED-a869cb44d9001109.log",
+    "ME1-STALL-959b44bcf4c5905b.nro",
+    "ME1-STALL-959b44bcf4c5905b.log",
+    "ME1-THREADCTX-9c584d1168e5415b.nro"
+  ],
+  "ended": "2026-11-23T11:12:31.518966"
+}
