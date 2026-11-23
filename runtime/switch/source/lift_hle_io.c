@@ -3,6 +3,9 @@
 #include "lift_hle_io.h"
 #include "overlay.h"
 #include "lift_diag.h"
+#ifdef ME1_AUDIO
+#include "lift_audio_sw2.h"
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -78,7 +81,11 @@ int me1_lift_exit_update(int plus_held, int plus_pressed, int connected) {
 /* user service */
 static int us_inited, us_login_pending;
 /* audio */
-typedef struct { int used; uint32_t type, index, len, freq, param; } AudioPort;
+typedef struct { int used; uint32_t type, index, len, freq, param;
+#ifdef ME1_AUDIO
+    int32_t volume[8];
+#endif
+} AudioPort;
 static int audio_inited;
 static AudioPort audio_ports[AUDIO_MAX_PORTS];
 
@@ -560,7 +567,11 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
         }
         for (int i = 0; i < AUDIO_MAX_PORTS; i++) {
             if (audio_ports[i].used) continue;
-            audio_ports[i] = (AudioPort){1, type, index, len, freq, param};
+            audio_ports[i] = (AudioPort){.used=1,.type=type,.index=index,.len=len,.freq=freq,.param=param};
+#ifdef ME1_AUDIO
+            for (unsigned ch=0;ch<8;ch++) audio_ports[i].volume[ch]=32768;
+            (void)lift_audio_open();
+#endif
             return AUDIO_HANDLE_FLAG | ((uint64_t)type << 16) | (uint64_t)i;
         }
         return ME1_AUDIO_ERROR_PORT_FULL;
@@ -577,6 +588,15 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
             if (hs < 0) return ME1_AUDIO_ERROR_INVALID_PORT;
             if (!audio_ports[hs].used) return ME1_AUDIO_ERROR_NOT_OPENED;
             if (i == 0) first = audio_ports[hs].len;
+#ifdef ME1_AUDIO
+            AudioPort *port=&audio_ports[hs]; uint64_t ptr; memcpy(&ptr,guest+rdi+16ull*i+8,8);
+            unsigned fmt=port->param&0xffu, channels=fmt==1?2:(fmt==2 || fmt==6?8:0);
+            if (!ptr) lift_audio_drain();
+            else if (channels && port->freq==48000 && audio_valid_len(port->len)) {
+                if (!gok(gsize,ptr,(uint64_t)port->len*channels*2)) return ME1_AUDIO_ERROR_INVALID_POINTER;
+                lift_audio_submit((const int16_t *)(const void *)(guest+ptr),port->len,channels,port->volume);
+            }
+#endif
         }
         return first;
     }
@@ -595,12 +615,31 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
         return 0;
     }
     if (is(name, "sceAudioOutOutput")) {           /* (port, samples): silent, returns at once */
-        if (rsi == 0) return 0;                    /* NULL = just wait for the port to drain */
+        if (rsi == 0) {
+#ifdef ME1_AUDIO
+            lift_audio_drain();
+#endif
+            return 0;
+        }
         if (g_strict && !gok(gsize, rsi, 1)) return ME1_AUDIO_ERROR_INVALID_POINTER;
+#ifdef ME1_AUDIO
+        unsigned fmt=p->param&0xffu, channels=fmt==1?2:(fmt==2 || fmt==6?8:0);
+        if (channels && p->freq==48000 && audio_valid_len(p->len)) {
+            if (!gok(gsize,rsi,(uint64_t)p->len*channels*2)) return ME1_AUDIO_ERROR_INVALID_POINTER;
+            lift_audio_submit((const int16_t *)(const void *)(guest+rsi),p->len,channels,p->volume);
+        }
+#endif
         return p->len;                             /* samples consumed (never negative) */
     }
     if (is(name, "sceAudioOutClose")) { p->used = 0; return 0; }
-    if (is(name, "sceAudioOutSetVolume")) return 0;   /* (port, flag, int *vol) */
+    if (is(name, "sceAudioOutSetVolume")) {       /* (port, flag, int *vol) */
+#ifdef ME1_AUDIO
+        if (!gok(gsize,rdx,4)) return ME1_AUDIO_ERROR_INVALID_POINTER;
+        int32_t vol; memcpy(&vol,guest+rdx,4); if(vol<0)vol=0;if(vol>32768)vol=32768;
+        for(unsigned ch=0;ch<8;ch++) if(rsi & (1u<<ch)) p->volume[ch]=vol;
+#endif
+        return 0;
+    }
     if (is(name, "sceAudioOutGetPortState")) {     /* OrbisAudioOutPortState, 32 bytes */
         if (!gok(gsize, rsi, 32)) return ME1_AUDIO_ERROR_INVALID_POINTER;
         uint8_t *s = guest + rsi;
