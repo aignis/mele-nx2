@@ -1878,3 +1878,26 @@ Delivery details/counts/hashes: docs/t1-generic-spin-results-20261123.md/.json.
 Ready for Investigator review before integration; no NRO/FTP/integration change.
 M1/F22 retained. Horizon, complete guest/HLE crossings and initial FP policy
 remain pending; not full MXCSR equivalence or a controlled performance result.
+
+
+### E1 Switch ISA readiness ? 2026-11-23
+
+Binary aligned-word scan: 466 effective ABI2 objects (40,674,692 executable
+words), preservation stub (71) and lift_spin_yield_c helper (1): AXFLAG=0,
+XAFLAG=0, CNTVCT_EL0=0 after console-only counter staging. LDAXR/STLXR=0
+throughout; none can be split by instrumentation. Corpus uses LSE rather than
+these exclusive instructions. This targeted scan is not a full ISA audit.
+
+The original QEMU corpus has two CNTVCT reads in code006. Added reproducible
+scripts/prepare_switch_spin_corpus.py using the existing macho_asm_to_elf
+counter conversion, preserving QEMU inputs. Unmodified code006 reproduces its
+sealed hash; console variant changes exactly 2 bytes to CNTPCT and nothing else.
+Console object SHA b162233c868a74ab79b917a82ecea60fcf5a317819483d7683ceb15c6f361b3c.
+Prepared 466-object response: out/t1-generic-spin-switch-corpus-20261123/switch-corpus.rsp.
+Scan evidence: out/t1-generic-spin-switch-readiness-20261123/isa-object-scan.json;
+compact report: docs/t1-spin-switch-readiness-20261123.json.
+
+CPU inputs ready for both CEILING_SINK=1 / GFX=1 variants once merged. Remaining
+build wiring must select this generic response and disable the historical
+code135 SPIN_YIELD path still in Makefile.runtime-lift; rebuild the full Horizon
+runtime from merged sources. No NRO link, QEMU run or integration/me1 changes.
