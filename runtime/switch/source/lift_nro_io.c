@@ -25,6 +25,7 @@
 #include "lift_diag.h"
 #include "lift_hle_observer.h"
 #include "lift_yield_probe.h"
+#include "lift_yield_persist.h"
 #ifdef LIFT_YIELD_PROBE
 const volatile unsigned lift_yp_io_v2=2;
 #endif
@@ -122,12 +123,7 @@ static ssize_t tee_error(struct _reent *r, void *fd, const char *p, size_t n) {
 /* Append one tag to sdmc:/runtime-lift.partial, open+close per mark (same technique as the probe's
  * probe_mark, which works in userAppInit: libounce already has sdmc: mounted before main), and
  * mirror it to svcOutputDebugString.  Returns 1 if the SD write worked. */
-static int write_partial(const char *tag, int error) {
-    if (!error && !lift_diag_enabled()) return 0;
-#ifdef LIFT_GFX
-    flush_lock();
-    if (!error && !lift_diag_enabled()) { flush_unlock(); return 0; }
-#endif
+static int write_partial_sink(const char *tag, int error) {
     if (error) fprintf(stderr, "%s\n", tag);
     else svcOutputDebugString(tag, strlen(tag));
     FILE *f = fopen("sdmc:/" LIFT_STR(LIFT_NAME) ".partial", "a");
@@ -137,6 +133,16 @@ static int write_partial(const char *tag, int error) {
         if (fflush(f) != 0) ok = 0;
         if (fclose(f) != 0) ok = 0;
     }
+    return ok;
+}
+
+static int write_partial(const char *tag, int error) {
+    if (!error && !lift_diag_enabled()) return 0;
+#ifdef LIFT_GFX
+    flush_lock();
+    if (!error && !lift_diag_enabled()) { flush_unlock(); return 0; }
+#endif
+    int ok = write_partial_sink(tag, error);
 #ifdef LIFT_GFX
     flush_unlock();
 #endif
@@ -144,6 +150,23 @@ static int write_partial(const char *tag, int error) {
 }
 
 int lift_early_mark(const char *tag) { return write_partial(tag, 0); }
+#ifdef LIFT_YIELD_PROBE
+/* Existing partial/debug sink, one lock attempt; never wait for a writer. */
+static int lift_early_mark_try(const char *tag,void *context) {
+    (void)context;
+    if (!lift_diag_enabled()) return 0;
+#ifdef LIFT_GFX
+    if (__atomic_test_and_set(&g_flush_lock, __ATOMIC_ACQUIRE)) return 0;
+    if (!lift_diag_enabled()) { flush_unlock(); return 0; }
+#endif
+    int ok = write_partial_sink(tag, 0);
+#ifdef LIFT_GFX
+    flush_unlock();
+#endif
+    return ok;
+}
+#endif
+
 
 #ifdef LIFT_GFX
 /* The recent IME events rotate. The first backoff has its own slot for the
@@ -901,6 +924,9 @@ static unsigned g_trace_hle_seen;
  * Enabled builds add bounded diagnostic work/IO; no zero-overhead claim. */
 void lift_stall_observer_sample(uint32_t handle, const char *build) {
     static uint64_t seq;
+#ifdef LIFT_YIELD_PROBE
+    static uint64_t run; /* first sampled tick, not a kernel UUID */
+#endif
     static unsigned previous_hle, previous_switches, previous_flips, flat;
     extern unsigned lift_review_submitflips(void);
     const unsigned hle = __atomic_load_n(&lift_hle_calls, __ATOMIC_RELAXED);
@@ -931,6 +957,12 @@ void lift_stall_observer_sample(uint32_t handle, const char *build) {
         if (written) worker = g_worker_marks[(written - 1) % PERF_WORKER_RECORDS];
         ring_unlock();
     }
+#ifdef LIFT_YIELD_PROBE
+    LiftYieldSnapshot yield_live,yield_fiber;
+    LiftHleSnapshot yield_hle;
+    const int yield_status=lift_yp_capture(&yield_live,&yield_fiber,&yield_hle);
+    if (!seq) run=begin;
+#endif
     const uint64_t end = armGetSystemTick();
     const uint64_t sample = ++seq;
     snprintf(line, sizeof line,
@@ -942,14 +974,23 @@ void lift_stall_observer_sample(uint32_t handle, const char *build) {
              (unsigned)worker.mark, (unsigned long long)worker.wall_ns, worker.result);
     /* Snapshot completion and sink completion are different events. IO status is
      * included in a debug-string trailer; missing trailers are not a PASS. */
-    int io_ok = lift_early_mark(line);
+#ifdef LIFT_YIELD_PROBE
+#define STALL_MARK(line) lift_early_mark_try(line,NULL)
+#else
+#define STALL_MARK(line) lift_early_mark(line)
+#endif
+    int io_ok = STALL_MARK(line);
+#ifdef LIFT_YIELD_PROBE
+    if (!lift_yp_persist_emit(build,run,sample,begin,end,yield_status,
+            &yield_live,&yield_fiber,&yield_hle,lift_early_mark_try,NULL)) io_ok=0;
+#endif
     for (unsigned i = 0; i < DIAG_SLOTS; ++i) {
         if (!blocks[i]) continue;
         snprintf(line, sizeof line,
                  "STALL_SLOT build=%s seq=%llu slot=%d blocks=%llu last_indirect=0x%llx",
                  build, (unsigned long long)sample, (int)i - 1,
                  (unsigned long long)blocks[i], (unsigned long long)last[i]);
-        if (!lift_early_mark(line)) io_ok = 0;
+        if (!STALL_MARK(line)) io_ok = 0;
     }
 #ifdef LIFT_HLE_OBSERVER
     /* Different prefix: original STALL schemas and historical UNKNOWN remain intact.
@@ -966,14 +1007,15 @@ void lift_stall_observer_sample(uint32_t handle, const char *build) {
             (unsigned long long)h.value.event, (unsigned long long)h.value.event_identity,
             (unsigned long long)h.value.event_site, (unsigned long long)h.value.event_depth,
             (unsigned long long)h.value.event_route);
-        if (!lift_early_mark(line)) io_ok = 0;
+        if (!STALL_MARK(line)) io_ok = 0;
     }
 #endif
     snprintf(line, sizeof line, "STALL_END build=%s seq=%llu io_ok=%u tick=%llu",
              build, (unsigned long long)sample, io_ok != 0,
              (unsigned long long)armGetSystemTick());
     /* The trailer's own write can fail: its absence means incomplete capture. */
-    if (!lift_early_mark(line)) svcOutputDebugString(line, strlen(line));
+    if (!STALL_MARK(line)) svcOutputDebugString(line, strlen(line));
+#undef STALL_MARK
 }
 #endif
 #ifdef LIFT_NOLOG

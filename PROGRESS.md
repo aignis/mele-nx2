@@ -2443,3 +2443,12 @@ Corregido yp_token con incremento secuenciado; ARRIVE exige frame vivo (slot/lif
 ARM/QEMU: CORRELATED_YIELD_DIRECTED_PASS en out/e1-hle-yield-correlated-v6 (11 modos, 13 negativos, 4 enlaces mixtos rechazados y guard de HLE macro). Controles de PM4/cuerpo/prefijo/ep?logo/IO largos, reentrada, reset/reanudaci?n real, switch directo, HLE anidada y lector pthread. Ensamblado desactivado id?ntico a 38451cd, tambi?n con observador HLE anterior activo; regresiones PM4 y HLE existentes PASS. Informe reproducible y hashes: docs/hle-yield-correlated-local-20261123.md.
 
 Sigue siendo sonda local sint?tica, no defecto del renderer ni candidato NRO. Pendiente contraste del Investigador e integrador/persistencia Horizon con escritor OS ?nico acreditado, esquema/build/run, muestreo/IO independiente acotado y controles de cierre. No se cambia scheduler/cuotas ni se toca candidato FTP.
+
+
+## E1 23-nov-2026: persistencia aditiva del discriminador, solo cierre local
+
+Reutilizado observador STALL UI y mismo partial/debug: una captura correlacionada antes de tick_end y 11 l?neas YIELD posteriores al intervalo (50 valores, chunks acotados, checksum, build/run/seq). Token run = primer tick STALL, unido al boot/contexto existente; no UUID. Sink del grupo ampliado con un solo intento de lock, sin espera ni reintentos; IO del backend existente permanece fuera de la captura y su latencia SD no est? acreditada. Busy/unknown persisten con payload cero y conservan indisponibilidad.
+
+YIELD_STALL_PERSISTENCE_LOCAL_PASS en out/e1-yield-stall-persistence-v5: diez modos m?s control completamente disponible, roundtrip exacto de cada campo, distinciones PM4/cuerpo/prefijo/ep?logo/IO/unknown/busy y 22 negativos. Se reutilizan gates STALL y 49 HLE_STATE; controles anteriores normal/HLE 5/5 cada uno, CLI completo/indisponible/inv?lido sale 0/2/1. Prueba ARM/QEMU con backend stdio/debug simulado en RAM; no acredita SD/Horizon. Informe y delta m?nimo: docs/yield-stall-persistence-local-20261123.md.
+
+Solo seis archivos propios del worktree E1; root/master compartido y sus diez cambios no incorporados. Sin nuevo NRO, cambio de scheduler/cuota ni transferencia; candidato FTP intacto. Pendiente revisi?n independiente antes de construir y luego acreditar escritor OS, sink/cierre/cadencia reales e identidad completa del candidato.
