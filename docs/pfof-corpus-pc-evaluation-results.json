@@ -1,0 +1,527 @@
+{
+  "status": "PC_EVALUATION_FOR_INDEPENDENT_REVIEW_NOT_PROMOTED",
+  "source_base": "ce1c6ad",
+  "runtime_thread_fix_commit": "cfe8461",
+  "runtime_source_base": "cfe8461",
+  "reviewed_emitter_base": "f4350bd",
+  "source_snapshot_scope": "current seal-time sources; actual build/linked input identities in the nested manifests",
+  "driver": {
+    "pkg_source": "frozen f4350bd v2 stage; exact hashes in frozen-source.json",
+    "driver_source_sha256": "258d16a7ed8e0180f547dad9a21f23d9effd30be09f6022093276566e192fa23",
+    "driver_exe_sha256": "b5f3898c4da811df486f2a29cb2826ee598a8694bb8b019951c8c1ec9b1c7925",
+    "build_command": [
+      "go",
+      "build",
+      "-o",
+      "../relift.exe",
+      "./cmd/me1-cpu-check"
+    ],
+    "cwd": "V:\\masseffect\\me1-sw2\\out\\pfof-pc-evaluation\\lifter",
+    "go_version": "go version go1.27.4 windows/amd64\n",
+    "go_binary_metadata": "V:\\masseffect\\me1-sw2\\out\\pfof-pc-evaluation\\relift.exe: go1.27.4\n\tpath\tps4-recomp/cmd/me1-cpu-check\n\tmod\tps4-recomp\t(devel)\t\n\tdep\tgolang.org/x/arch\tv0.31.0\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=windows\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=2b1a2a0dcd4adc8737cb707ff6305c2265896788\n\tbuild\tvcs.time=2026-11-22T06:13:04Z\n\tbuild\tvcs.modified=true\n",
+    "go_test": "go test ./pkg/disasm ./pkg/lifter ./cmd/me1-cpu-check: PASS",
+    "go_vet": "go vet ./pkg/disasm ./pkg/lifter ./cmd/me1-cpu-check: PASS"
+  },
+  "corpus": {
+    "on": {
+      "chunks": 466,
+      "instructions": 6584913,
+      "functions": 75320,
+      "skip_flags_count": 244949,
+      "unsupported_references": 0,
+      "emit_commands": [
+        [
+          "V:\\masseffect\\me1-sw2\\out\\pfof-pc-evaluation\\relift.exe",
+          "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_image.bin",
+          "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift",
+          "V:\\masseffect\\me1-sw2\\out\\pfof-pc-evaluation\\corpus-evaluation\\on\\emitted"
+        ],
+        [
+          "V:\\masseffect\\me1-sw2\\out\\pfof-pc-evaluation\\relift.exe",
+          "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_image.bin",
+          "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_modules_synth.s",
+          "V:\\masseffect\\me1-sw2\\out\\pfof-pc-evaluation\\corpus-evaluation\\on\\module"
+        ]
+      ]
+    },
+    "off": {
+      "chunks": 466,
+      "instructions": 6584913,
+      "functions": 75320,
+      "skip_flags_count": 0,
+      "unsupported_references": 0,
+      "emit_commands": [
+        [
+          "V:\\masseffect\\me1-sw2\\out\\pfof-pc-evaluation\\relift.exe",
+          "--no-liveness",
+          "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_image.bin",
+          "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift",
+          "V:\\masseffect\\me1-sw2\\out\\pfof-pc-evaluation\\corpus-evaluation\\off\\emitted"
+        ],
+        [
+          "V:\\masseffect\\me1-sw2\\out\\pfof-pc-evaluation\\relift.exe",
+          "--no-liveness",
+          "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_image.bin",
+          "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_modules_synth.s",
+          "V:\\masseffect\\me1-sw2\\out\\pfof-pc-evaluation\\corpus-evaluation\\off\\module"
+        ]
+      ]
+    }
+  },
+  "actual_omissions": {
+    "scope": "static omission verification at every marked first-producer instruction segment; execution coverage reported separately",
+    "chunks": 465,
+    "unique_skip_sites": 244949,
+    "reduced_sites": 244949,
+    "not_reduced": []
+  },
+  "skipflags_execution": {
+    "on": {
+      "records": 2816,
+      "mismatching_records": 0,
+      "first_mismatch": [],
+      "elf_sha256": "123ae7f9518886ea62fc16ec1b7cf3b533f15ad3303e10bda4ba51ca2833906a"
+    },
+    "off": {
+      "records": 2816,
+      "mismatching_records": 0,
+      "first_mismatch": [],
+      "elf_sha256": "3011633d0db076d526dfb4446755ba72db6b92e7c74745adc859b31a37afcc5b"
+    },
+    "stale-pf": {
+      "records": 2816,
+      "mismatching_records": 1419,
+      "first_mismatch": [
+        0
+      ],
+      "elf_sha256": "408807845a3282397ee6553103e5a2ff87c80115e49b5dc5cc8217b8fe77d975"
+    },
+    "wrong-branch": {
+      "records": 2816,
+      "mismatching_records": 2816,
+      "first_mismatch": [
+        0
+      ],
+      "elf_sha256": "f83ce702e2a8e41f53c4df149cf54a8eda0ddd58edaa051aed6353e88a21a4c9"
+    }
+  },
+  "links": {
+    "on": {
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/pfof-pc-evaluation/corpus-evaluation/on/link-ordered/lift-host",
+        "bytes": 300597680,
+        "sha256": "c3ef5fdc049e551e6294f5af69fdee32e4ac9abcb0bb3bb28cdcdb9067341c63"
+      },
+      "manifest_sha256": "05e02dbd04a74b25c796014b0401f73a4f25054c0c557dca5b086b13bee6a96d",
+      "policy_sha256": "28e544948bfa0b754c9592d1768e2006154824005e7d4996b223f79fe9a6517a",
+      "LOAD_files": 508,
+      "archive_members": 382,
+      "negative_controls": [
+        {
+          "case": "historical-corpus",
+          "substitution_hash_explicitly_allowed": true,
+          "ABI_rejected_before_link": true,
+          "reused_completed_negative": true,
+          "object_sha256": "9bfc9bdea6d51831f3159bc72e7af99d350cf1188017d12018871ca6c4527b78"
+        },
+        {
+          "case": "untagged-runtime",
+          "substitution_hash_explicitly_allowed": true,
+          "ABI_rejected_before_link": true,
+          "object_sha256": "b1306160776961e845491093c1a4ea7a81ea9813259ba808d815941df7d59a66"
+        },
+        {
+          "case": "wrong-ABI-corpus",
+          "substitution_hash_explicitly_allowed": true,
+          "ABI_rejected_before_link": true,
+          "object_sha256": "b7b02b2b3626dea473816ddc65542293bb2d10602869f2cfe266c27e0dc96af2"
+        }
+      ]
+    },
+    "off": {
+      "elf": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/pfof-pc-evaluation/corpus-evaluation/off/link-ordered/lift-host",
+        "bytes": 313841728,
+        "sha256": "f701a76e46620dce19df6b057cf6e47f8e1034066bcdd9df9170b23bc23607c8"
+      },
+      "manifest_sha256": "86b72ea8ee71e20deb618d2ec8f3cac4864aae00403aa985bba023a0e4d585c0",
+      "policy_sha256": "97d513395e8f6c3257d07c81e69acf0705168495f171581a9de0f7d1ceeef35e",
+      "LOAD_files": 508,
+      "archive_members": 382,
+      "negative_controls": [
+        {
+          "case": "historical-corpus",
+          "substitution_hash_explicitly_allowed": true,
+          "ABI_rejected_before_link": true,
+          "reused_completed_negative": true,
+          "object_sha256": "9bfc9bdea6d51831f3159bc72e7af99d350cf1188017d12018871ca6c4527b78"
+        },
+        {
+          "case": "untagged-runtime",
+          "substitution_hash_explicitly_allowed": true,
+          "ABI_rejected_before_link": true,
+          "object_sha256": "b1306160776961e845491093c1a4ea7a81ea9813259ba808d815941df7d59a66"
+        },
+        {
+          "case": "wrong-ABI-corpus",
+          "substitution_hash_explicitly_allowed": true,
+          "ABI_rejected_before_link": true,
+          "object_sha256": "72b35b8b7b179e2fcc31121433a0f5a6dfd64108823f28793e61fa434407427f"
+        }
+      ]
+    }
+  },
+  "game_entry": {
+    "status": "BOUNDED_ENDPOINTS_MATCH",
+    "comparison": {
+      "crt": {
+        "same_exit": true,
+        "same_logged_HLE_names": true,
+        "same_boundary": true
+      },
+      "block": {
+        "same_exit": true,
+        "same_logged_HLE_names": true,
+        "same_boundary": true
+      }
+    },
+    "scope": "bounded full-game CPU entry smoke; no menu or visual correctness claim",
+    "modes": {
+      "crt-on": {
+        "exit": 41,
+        "HLE_records": 48,
+        "logged_HLE_names": [
+          "_init_env",
+          "atexit",
+          "atexit",
+          "scePthreadMutexattrInit",
+          "scePthreadMutexattrSettype",
+          "scePthreadMutexattrSettype",
+          "strncpy",
+          "scePthreadMutexInit",
+          "scePthreadMutexattrDestroy",
+          "__cxa_atexit",
+          "sceKernelGetProcessTimeCounterFrequency",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "scePthreadMutexInit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "scePthreadMutexInit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "wcslen",
+          "malloc",
+          "malloc",
+          "scePthreadMutexInit",
+          "wcslen",
+          "wcslen",
+          "strncpy",
+          "scePthreadGetthreadid",
+          "scePthreadMutexLock",
+          "scePthreadMutexUnlock",
+          "scePthreadGetthreadid",
+          "scePthreadMutexLock",
+          "strlen",
+          "malloc",
+          "strcpy",
+          "scePthreadMutexUnlock",
+          "wcslen",
+          "wcslen",
+          "wcslen"
+        ],
+        "boundary": [
+          "HOST_HLE_LIMIT calls=2001 last_shim=scePthreadMutexUnlock"
+        ],
+        "binary_sha256": "c3ef5fdc049e551e6294f5af69fdee32e4ac9abcb0bb3bb28cdcdb9067341c63",
+        "commands": [
+          "qemu-aarch64-static",
+          "-cpu",
+          "max",
+          "/mnt/v/masseffect/me1-sw2/out/pfof-pc-evaluation/corpus-evaluation/on/link-ordered/lift-host"
+        ],
+        "env": {
+          "ME1_ENTRY": "0x80",
+          "ME1_HLE_LIMIT": "2000",
+          "ME1_STOP_AT_PLACEHOLDER": "1",
+          "ME1_GUEST_IMAGE": "/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin"
+        },
+        "raw_log_sha256": "078258e593670202de90310041e08a90b55d6bae8b241a21e09b7b9ec990eabe",
+        "tail": [
+          "HOST_SYNC_HLE n=54 slot=-1 name=scePthreadGetthreadid ret=0xff",
+          "HOST_SYNC_HLE n=55 slot=-1 name=scePthreadMutexLock ret=0x0",
+          "HOST_SYNC_HLE n=56 slot=-1 name=scePthreadMutexUnlock ret=0x0",
+          "HOST_SYNC_HLE n=57 slot=-1 name=scePthreadGetthreadid ret=0xff",
+          "HOST_SYNC_HLE n=58 slot=-1 name=scePthreadMutexLock ret=0x0",
+          "HOST_SYNC_HLE n=59 slot=-1 name=scePthreadMutexUnlock ret=0x0",
+          "HOST_SYNC_HLE n=60 slot=-1 name=scePthreadGetthreadid ret=0xff",
+          "HOST_SYNC_HLE n=61 slot=-1 name=scePthreadMutexLock ret=0x0",
+          "HOST_SYNC_HLE n=62 slot=-1 name=scePthreadMutexUnlock ret=0x0",
+          "HOST_SYNC_HLE n=63 slot=-1 name=scePthreadGetthreadid ret=0xff",
+          "HOST_SYNC_HLE n=64 slot=-1 name=scePthreadMutexLock ret=0x0",
+          "HOST_HLE_LIMIT calls=2001 last_shim=scePthreadMutexUnlock"
+        ],
+        "bounded_endpoint_reached": true
+      },
+      "crt-off": {
+        "exit": 41,
+        "HLE_records": 48,
+        "logged_HLE_names": [
+          "_init_env",
+          "atexit",
+          "atexit",
+          "scePthreadMutexattrInit",
+          "scePthreadMutexattrSettype",
+          "scePthreadMutexattrSettype",
+          "strncpy",
+          "scePthreadMutexInit",
+          "scePthreadMutexattrDestroy",
+          "__cxa_atexit",
+          "sceKernelGetProcessTimeCounterFrequency",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "scePthreadMutexInit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "scePthreadMutexInit",
+          "__cxa_atexit",
+          "__cxa_atexit",
+          "wcslen",
+          "malloc",
+          "malloc",
+          "scePthreadMutexInit",
+          "wcslen",
+          "wcslen",
+          "strncpy",
+          "scePthreadGetthreadid",
+          "scePthreadMutexLock",
+          "scePthreadMutexUnlock",
+          "scePthreadGetthreadid",
+          "scePthreadMutexLock",
+          "strlen",
+          "malloc",
+          "strcpy",
+          "scePthreadMutexUnlock",
+          "wcslen",
+          "wcslen",
+          "wcslen"
+        ],
+        "boundary": [
+          "HOST_HLE_LIMIT calls=2001 last_shim=scePthreadMutexUnlock"
+        ],
+        "binary_sha256": "f701a76e46620dce19df6b057cf6e47f8e1034066bcdd9df9170b23bc23607c8",
+        "commands": [
+          "qemu-aarch64-static",
+          "-cpu",
+          "max",
+          "/mnt/v/masseffect/me1-sw2/out/pfof-pc-evaluation/corpus-evaluation/off/link-ordered/lift-host"
+        ],
+        "env": {
+          "ME1_ENTRY": "0x80",
+          "ME1_HLE_LIMIT": "2000",
+          "ME1_STOP_AT_PLACEHOLDER": "1",
+          "ME1_GUEST_IMAGE": "/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin"
+        },
+        "raw_log_sha256": "078258e593670202de90310041e08a90b55d6bae8b241a21e09b7b9ec990eabe",
+        "tail": [
+          "HOST_SYNC_HLE n=54 slot=-1 name=scePthreadGetthreadid ret=0xff",
+          "HOST_SYNC_HLE n=55 slot=-1 name=scePthreadMutexLock ret=0x0",
+          "HOST_SYNC_HLE n=56 slot=-1 name=scePthreadMutexUnlock ret=0x0",
+          "HOST_SYNC_HLE n=57 slot=-1 name=scePthreadGetthreadid ret=0xff",
+          "HOST_SYNC_HLE n=58 slot=-1 name=scePthreadMutexLock ret=0x0",
+          "HOST_SYNC_HLE n=59 slot=-1 name=scePthreadMutexUnlock ret=0x0",
+          "HOST_SYNC_HLE n=60 slot=-1 name=scePthreadGetthreadid ret=0xff",
+          "HOST_SYNC_HLE n=61 slot=-1 name=scePthreadMutexLock ret=0x0",
+          "HOST_SYNC_HLE n=62 slot=-1 name=scePthreadMutexUnlock ret=0x0",
+          "HOST_SYNC_HLE n=63 slot=-1 name=scePthreadGetthreadid ret=0xff",
+          "HOST_SYNC_HLE n=64 slot=-1 name=scePthreadMutexLock ret=0x0",
+          "HOST_HLE_LIMIT calls=2001 last_shim=scePthreadMutexUnlock"
+        ],
+        "bounded_endpoint_reached": true
+      },
+      "block-on": {
+        "exit": 0,
+        "HLE_records": 19,
+        "logged_HLE_names": [
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp"
+        ],
+        "boundary": [
+          "HOST_BLOCK_DONE rax=0x0",
+          "HOST_SUMMARY hle_calls=19 last_shim=wcscmp"
+        ],
+        "binary_sha256": "c3ef5fdc049e551e6294f5af69fdee32e4ac9abcb0bb3bb28cdcdb9067341c63",
+        "commands": [
+          "qemu-aarch64-static",
+          "-cpu",
+          "max",
+          "/mnt/v/masseffect/me1-sw2/out/pfof-pc-evaluation/corpus-evaluation/on/link-ordered/lift-host"
+        ],
+        "env": {
+          "ME1_ENTRY": null,
+          "ME1_HLE_LIMIT": "2000",
+          "ME1_STOP_AT_PLACEHOLDER": "1",
+          "ME1_GUEST_IMAGE": "/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin"
+        },
+        "raw_log_sha256": "35e909e1461d65791a4a3fb84e78d5f65efb907018b32d24be9962e27714861b",
+        "tail": [
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7d16 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7d82 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7df0 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7e62 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7eb0 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7efe rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7f52 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7fac rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da8000 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da804e rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_BLOCK_DONE rax=0x0",
+          "HOST_SUMMARY hle_calls=19 last_shim=wcscmp"
+        ],
+        "bounded_endpoint_reached": true
+      },
+      "block-off": {
+        "exit": 0,
+        "HLE_records": 19,
+        "logged_HLE_names": [
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp",
+          "wcscmp"
+        ],
+        "boundary": [
+          "HOST_BLOCK_DONE rax=0x0",
+          "HOST_SUMMARY hle_calls=19 last_shim=wcscmp"
+        ],
+        "binary_sha256": "f701a76e46620dce19df6b057cf6e47f8e1034066bcdd9df9170b23bc23607c8",
+        "commands": [
+          "qemu-aarch64-static",
+          "-cpu",
+          "max",
+          "/mnt/v/masseffect/me1-sw2/out/pfof-pc-evaluation/corpus-evaluation/off/link-ordered/lift-host"
+        ],
+        "env": {
+          "ME1_ENTRY": null,
+          "ME1_HLE_LIMIT": "2000",
+          "ME1_STOP_AT_PLACEHOLDER": "1",
+          "ME1_GUEST_IMAGE": "/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin"
+        },
+        "raw_log_sha256": "162de76b050076512c2ff2e47f758ffae3019bf6baf6f22089401e58f6c962b2",
+        "tail": [
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7d16 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7d82 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7df0 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7e62 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7eb0 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7efe rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7f52 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da7fac rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da8000 rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00 rdi=0x2f00000 rsi=0x1da804e rdx=0x0 -> 0xffffffffffffff98",
+          "HOST_BLOCK_DONE rax=0x0",
+          "HOST_SUMMARY hle_calls=19 last_shim=wcscmp"
+        ],
+        "bounded_endpoint_reached": true
+      }
+    }
+  },
+  "game_function_cases_per_variant": 32,
+  "external_evidence": {
+    "out/pfof-runtime-thread-v4/results.json": {
+      "sha256": "600a9ab9f3d048f55b8968c7859e668cdf2ef236365cca95ce9ef234da5b7804",
+      "bytes": 14325
+    },
+    "out/pfof-runtime-thread-v4/provenance.json": {
+      "sha256": "46320964089c088393ab0798c863466b43683699027d642c6bb7c6312859fc3b",
+      "bytes": 5680
+    },
+    "out/pfof-directed-sd-review/build-manifest.json": {
+      "sha256": "cf349ca0b1aa5a0d6368acfcdff5f1db4e818596029b10e6e1d7653dba1fc134",
+      "bytes": 21257
+    },
+    "out/pfof-directed-sd-review/delivery/switch/ME1-PFOF-ABI-SD-8393645b243dd74b.nro": {
+      "sha256": "1a91b093e7d9f1442c2b6dd988495dc90de0805b6e89d139f5d7d7c2c56839d2",
+      "bytes": 331832
+    }
+  },
+  "preservation": {
+    "v2_artifacts_verified": 282,
+    "historical_candidate_files_verified": 3,
+    "experimental_v3_chunks_verified": 465,
+    "directed_nro_sha256": "1a91b093e7d9f1442c2b6dd988495dc90de0805b6e89d139f5d7d7c2c56839d2",
+    "blocked_markers": {
+      "..\\pfof-game-candidate\\REVIEW_BLOCKED.txt": "eaaf3abeea7ceb09afc0f8207a169d3b0ef108cc29d83889f29ad3cf41bded7c",
+      "..\\pfof-game-candidate-v2\\REVIEW_BLOCKED.txt": "eaaf3abeea7ceb09afc0f8207a169d3b0ef108cc29d83889f29ad3cf41bded7c",
+      "..\\pfof-game-candidate-v3\\REVIEW_BLOCKED.txt": "eaaf3abeea7ceb09afc0f8207a169d3b0ef108cc29d83889f29ad3cf41bded7c"
+    },
+    "prior_integration_artifacts_verified": 222
+  },
+  "pending": [
+    "independent review before promotion",
+    "integrate compatible runtime and corpus together",
+    "Horizon",
+    "CRT completion and representative menu/game execution",
+    "native oracle for whole game entry",
+    "LOCK alignment/concurrency",
+    "full x87/MMX/MXCSR semantics",
+    "dynamic coverage of remaining functions",
+    "cycles separately"
+  ],
+  "evidence_root": "V:\\masseffect\\me1-sw2\\out\\pfof-pc-evaluation",
+  "manifest_sha256": "211bfbd48b7f1acff70e2b06e87bfda9efe52ea4083ddb638cf6c930c9b9f20f",
+  "source_snapshots": 183,
+  "frozen_unchanged_files": 399,
+  "artifact_count": 8253
+}

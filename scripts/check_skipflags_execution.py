@@ -82,7 +82,7 @@ run([clang,'-O2','-w',out/'harness.c','-o',out/'native.exe'],out/'native-build.t
 text=(out/'on/cpu.s').read_text();bad,n=re.subn(r'(?m)^(\s*)strb\s+w[0-9]+,\s*\[x[0-9]+,\s*#(?:0x9c|156)\]$',r'\1nop // negative: drop PF store',text)
 assert n>0, 'PF store not identified'
 (out/'stale-pf').mkdir();(out/'stale-pf/cpu.s').write_text(bad)
-# Second executable negative: invert each emitted parity branch, retaining all producers.
+# Second executable negative: invert emitted b.eq branch consumers (JP and JE), retaining all producers.
 bad2,n2=re.subn(r'(?m)^(\s*)b\.eq(\s+L_fn_[^\n]+)$',r'\1b.ne\2',text)
 assert n2>0,'parity branches not identified'
 (out/'wrong-branch').mkdir();(out/'wrong-branch/cpu.s').write_text(bad2)
@@ -104,4 +104,4 @@ for site in sites:
  on,off=segment('on'),segment('off');assert on!=off,hex(site)
  assert 'parity' not in on.lower() or len(on)<len(off)
  changed.append({'site':hex(site),'on_bytes':len(on),'off_bytes':len(off)})
-(out/'results.json').write_text(json.dumps({'status':'PASS','scope':'11 emitted two-producer blocks, native x86 vs AArch64 real callback/context; JP/SETP/JO/SETO/JE','results':results,'dead_producers_changed_assembly':changed,'negative_edits':{'dropped_PF_stores':n,'inverted_parity_branches':n2},'commands':commands},indent=2)+'\n');print('SKIPFLAGS_EXECUTION_PASS',results)
+(out/'results.json').write_text(json.dumps({'status':'PASS','scope':'11 emitted two-producer blocks, native x86 vs AArch64 real callback/context; JP/SETP/JO/SETO/JE','results':results,'dead_producers_changed_assembly':changed,'negative_edits':{'dropped_PF_stores':n,'inverted_eq_branch_consumers':n2},'commands':commands},indent=2)+'\n');print('SKIPFLAGS_EXECUTION_PASS',results)

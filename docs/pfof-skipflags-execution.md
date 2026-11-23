@@ -16,7 +16,7 @@ first-producer flag computations are actually omitted: their emitted instruction
 segments differ, not only SkipFlags metadata. Arithmetic effects remain.
 
 Executable negatives: dropping actual PF stores yields1419 mismatching records;
-inverting emitted parity branches yields2816. Both run and finish; the comparator
+inverting emitted b.eq branches (JP/JE consumers) yields2816. Both run and finish; the comparator
 rejects their results. Reports retain binaries, raw records, sources and commands.
 This is a focused execution gate, not a whole-corpus or Horizon result.
 
