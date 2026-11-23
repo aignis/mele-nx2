@@ -2296,3 +2296,21 @@ explicitly unmapped with GPU non-use unproven; Vulkan validation is disabled.
 Do not infer that the original game frame2268 was black. Further correctness
 work needs state/resource coverage and capture/presentation timing analysis,
 not a per-screen patch or silently reading a different output buffer.
+
+
+T5 target-1 follow-up (2026-11-23): PM4 top-level audit finds 140 draws,
+48 final draws with CB_COLOR0_BASE=0x56420000, including final DrawIndexAuto.
+No draws target 0x55c20000. Historical flip metadata still records buffer 0;
+this adapter now explicitly selects the captured draw target, buffer 1.
+Audit source: scripts/audit_t5_dcb_targets.py; local evidence:
+out/e3-t5-target1-20261123/dcb-target-audit.json.
+Adapter TU v9 and link v7 pass (same ext4 clang19/libc++ build).
+Liverpool reset before Presenter teardown is PROPOSED, NOT EXECUTED/VALIDATED:
+run9 blocks in SDL window initialization (poll), before renderer/maps/submit.
+run10 with SDL_VIDEODRIVER=wayland reports wayland not available then blocks
+in pipe_write. Neither produced a new PNG. SIGTERM did not reap either.
+Original run8 PID106930 remains CPU-active with SIGKILL pending; new PIDs
+108271/108361 also persist. No WSL restart issued because E2 shares Ubuntu.
+Recovery must be coordinated before retry; target1 PNG and exit0 unachieved.
+Existing target0 black PNG remains the only completed readback evidence.
+No upstream/video_core changes and no production runtime changes.

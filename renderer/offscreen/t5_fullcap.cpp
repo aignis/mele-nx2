@@ -149,7 +149,9 @@ int main(int argc,char** argv) {
         group.attrib.tiling_mode=Libraries::VideoOut::TilingMode::Tile;
         group.attrib.width=m.at("presentation").at("width").get<u32>();group.attrib.height=m.at("presentation").at("height").get<u32>();
         group.attrib.pitch_in_pixel=m.at("presentation").at("pitch").get<u32>();
-        const auto address=m.at("presentation").at("address").get<u64>();
+        const auto recorded_address=m.at("presentation").at("address").get<u64>();
+        const u64 address=0x56420000;
+        std::printf("PRESENT_SELECTION recorded_flip=%llx replay_draw_target=%llx\n",(unsigned long long)recorded_address,(unsigned long long)address);
         presenter.RegisterVideoOutSurface(group,address);
         size_t n=0;
         for(const auto& sub:cap.submits) {
@@ -193,6 +195,10 @@ int main(int argc,char** argv) {
         Common::Log::Flush();
         std::printf("FULL_CAPTURE_SUBMITTED target=%llx png=%s host_callback_complete=1 ui_jobs_drained=1\n",
             (unsigned long long)address,new_pngs.front().string().c_str());
+        ui_barrier = {};
+        std::printf("TEARDOWN_LIVERPOOL_BEGIN\n");
+        liverpool.reset();
+        std::printf("TEARDOWN_LIVERPOOL_END\n");
         // Preserve module mappings before teardown in case a dependency faults.
         {std::ifstream in("/proc/self/maps");std::ofstream out("shutdown.maps");out<<in.rdbuf();}
         struct sigaction observer{};observer.sa_sigaction=exit_fault;
