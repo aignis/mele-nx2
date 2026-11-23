@@ -2215,3 +2215,36 @@ Candidato oficial local pendiente de subir: `dist/ME1-integration-videocore.nro`
 | 01 | `/switch/01-ME1-videocore-1080p.nro` | 182411320 | `ec73be10f4ec7c44a8dc578f6471785753dceea26122464f781d781b766187fd` | Preparado en `V:\masseffect\me1-sw2\dist\01-ME1-videocore-1080p.nro`; pendientes doble revisión independiente y FTP |
 
 El NRO 01 se construyó desde 0e4a093252ef5765b2b3c8eaefd68c71a0e19b4b con biblioteca 7da6c676a3b282416aa297b882e76045984cc6eb19c54db6e5a73f3b889c7b93; check_nro PASS en la ruta final, seis símbolos fuertes lift_vc, wrapper pthread, 75320 funciones guest y cero indefinidos. Ventana/acorde/fallback, vo_flip y filtro PASS; backend OFF enlaza sin indefinidos. Puerta QEMU larga omitida según #497. Para salir se pulsa Plus+Minus; Plus solo llega al juego como Start/Options.
+
+
+## Integration02: accepted O2 only, local candidate for closure review (24-nov-2026)
+
+Applied only32039a12 as b2d1d0f on integration/me1 base81575e60. No runtime,
+renderer or trampoline source changes:1080p/GetExtent/Plus+Minus retained.
+No Step3b,indirect/persistent cache,audio or dirty-check changes included.
+
+Pinned link library:/home/icasula/e1-o2-integration-evidence/library/libshadps4_videocore_sw2.a
+154733112 bytes,SHA2569bf40f05cabf0ba042785d38c14688000f1c505892921e511850ae9eeff8427f.
+Reviewed original:/home/icasula/e3-t8b-o2-v2-20261123/libshadps4_videocore_sw2.a;
+review2 6db4610,acceptance508. Pre-link reconciliation with01's259841458B library
+7da6c676a3b282416aa297b882e76045984cc6eb19c54db6e5a73f3b889c7b93:
+same185 member names,139 changed only within143 accepted rebuilds,46 unchanged
+(including42 glslang);normalized backend source identical. Verified before link;
+library hash checked after link;link map identifies the exact pinned path.
+
+Local candidate:V:/masseffect/me1-sw2/dist/02-ME1-videocore-O2.nro
+179494968 bytes,SHA256c8a1004a63421b78e59eac3f590e68315fd64ba04dbc863195bdd4a8009f3339.
+Built from b2d1d0f;later closure changes only docs. Final-path NRO and matching
+patched ELF check_nro PASS;0 disallowed sysregs including MRS TPIDR_EL0,6 strong
+lift_vc symbols,pthread wrapper,75320 guest functions,0 undefined/consoleInit.
+Existing libgcc patch changed5 guarded SME/GCS instructions as on01.
+Window/chord/fallback,pthread wrapper/link modes,filter/synchronous bridge,
+VideoOut47/47 legacy+52/52 videocore,and relocated fetch-O2 PASS. check_nro
+unit18 run:15 PASS,3 optional old fixture skips. No long QEMU per497:runtime/
+guest unchanged,short AArch64 unit checks passed. No FPS/hardware claims.
+
+Exact command:/home/icasula/e1-o2-integration-evidence/build-command.json.
+Raw build/tests/checks:/home/icasula/e1-o2-integration-evidence. Full manifest:
+docs/integration-02-videocore-o2-20261124.json and local dist/02-ME1-videocore-O2.manifest.json.
+01 remains intact SHA256ec73be10f4ec7c44a8dc578f6471785753dceea26122464f781d781b766187fd.
+02 awaits TWO independent closure reviews before FTP;no FTP performed.
