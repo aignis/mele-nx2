@@ -1,0 +1,27 @@
+{
+  "source": "V:/masseffect/me1-sw2/out/e2-fastclear/cmake-target",
+  "files": [
+    {
+      "path": "main.cpp",
+      "sha256": "9a87facc1af0a3502f9718021f90bca9b0e132d4c3e0791d583fe9e4926db10e"
+    },
+    {
+      "path": "main-mapping-previous.cpp",
+      "sha256": "c3fe6c4628aeddfb6e948d6d5348a756f63967e0dc2a0cb9719544843aa9661b"
+    },
+    {
+      "path": "build-vma-diagnostic.cmd",
+      "sha256": "a456f340294901e93265be6713cd68947ceb93d02935bbfa17022a24e7974122"
+    },
+    {
+      "path": "VMA-DIAGNOSTIC.md",
+      "sha256": "4d9abbff6e79b0c8912779fb481d28841b84807bffc8f44b0e81023e7aa65cb6"
+    },
+    {
+      "path": "evidence-mapping.json",
+      "sha256": "8315fb9d9e8eff129834900ad1d84193f2c316778b381ea1fe07f3f7ba9cffde"
+    }
+  ],
+  "excluded": "local logs and binaries",
+  "checkout_status_note": "run-mapping.py disk and HEAD blob are byte-identical to original; one CRLF is converted by Git text eol=lf, causing status difference"
+}

@@ -1,5 +1,5 @@
 {
-  "status": "blocked: two identical RT fixed-map ENOMEM failures; investigate before retry",
+  "status": "RT fixed mapping rejected due uncovered managed interval in diagnostic process; no map repeated; resolution pending",
   "source_revision": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa",
   "shim": "FW_450 solely CompiledSdkVer; full ElfInfo class retained",
   "renderer": "f952 upstream, no hooks",
@@ -37,6 +37,9 @@
     "build-resumed.cmd": "b2cc354dabf82c69b56576284ca92d3a44337483f23800efb2c4249fc478749e",
     "build-resumed.log": "2e2b82bfbdfe9aede066e204e37adca02b8bc8d3d2656533cbb9ebb9717d85b2",
     "build-upstream-pass.log": "867c892414fd085aa360f7ff957f1657783370fc78d195dec2ca8516a6f56e5b",
+    "build-vma-diagnostic-exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "build-vma-diagnostic.cmd": "a456f340294901e93265be6713cd68947ceb93d02935bbfa17022a24e7974122",
+    "build-vma-diagnostic.log": "895ff179d4708ab6a8d9dec57f08a4584fc1f50246ac103244fe0b431d66728b",
     "build.cmd": "ee2249d1e38274106f9ca6b840561fee2c40aca572f0317a99f5292acdf034ef",
     "build.log": "a585016dcc98c9e7e976194f01f452fe07a4665223fcf227550e327611329fbe",
     "configure-first-fail.log": "cd61d88ab32285fa524b9f9378b4123d6a2ad6f5ed3304f3fdb74400125d4a6b",
@@ -49,9 +52,10 @@
     "guest_memory_access.cpp": "6e8ad35b9659f9aa5874724dbaf59b4d4fec765191ac98a6b9b41aabb5e160dd",
     "include\\core\\memory.h": "33305f6aed7632308cd893f192d71f191cf385eaf762ffee9471d9d5b2269318",
     "inject.cmake": "ed3865c021dd9201aec20292baa76b8da0c4058b6efa13e4fc1029c3e791d8d7",
+    "main-mapping-previous.cpp": "c3fe6c4628aeddfb6e948d6d5348a756f63967e0dc2a0cb9719544843aa9661b",
     "main-preflight.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "main-preflight.obj": "b36bed3cff2e4e48111850d34a024a97e00efc2a931a7bbf19a1698b9131e788",
-    "main.cpp": "c3fe6c4628aeddfb6e948d6d5348a756f63967e0dc2a0cb9719544843aa9661b",
+    "main.cpp": "9a87facc1af0a3502f9718021f90bca9b0e132d4c3e0791d583fe9e4926db10e",
     "mapping-run-first-result.json": "24d8192ac382c78bb84fa160f97f71cec5caf3f314d95bc65ee7b556d9665626",
     "mapping-run-first.stderr.log": "1cf1e1818d7448b3435955534c85c4ba91686e38e07a998efba9d4615e08cd65",
     "mapping-run-first.stdout.log": "cc51547b02d790b9768cd7cf5c258c3bfd3619a15a4a85e65471d29bdec690e0",
@@ -66,7 +70,10 @@
     "preflight.cmd": "5e729f45c4bf0d4a4153c93450e8b8afd9e990761c5ebda10e14df80123156eb",
     "run-mapping.py": "dad6aa60621ebf7d9be2002da55824496b7dea8283cbd65a68b39c918ffcf88c",
     "vk-instance-headless.patch": "9321a9a1c7accf709a0372b59664410356e25cf5bed02a25e4ddb6987ff149c8",
-    "vk_instance_headless.cpp": "f1affc8d7e25388645e727c08c06df07bdbb12863d83de9364dd083b6ca91c66"
+    "vk_instance_headless.cpp": "f1affc8d7e25388645e727c08c06df07bdbb12863d83de9364dd083b6ca91c66",
+    "vma-diagnostic-result.json": "83a83324289bb086818146a888ea4e56aab7329eee57b26d69ca45a4bae04e37",
+    "vma-diagnostic.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vma-diagnostic.stdout.log": "1131430dfe2b39ca9b3ecea80d9374a80cdd1138ea9f4ba9986eb19ca6a20801"
   },
   "last_recorded_step": "106/376",
   "build_log_sha256": "a585016dcc98c9e7e976194f01f452fe07a4665223fcf227550e327611329fbe",
@@ -116,5 +123,16 @@
   "git_backup": {
     "status": "blocked; worktree missing HEAD and commondir; local and remote refs/heads/relevo/f2c060 absent; no verified base",
     "no_push": true
+  },
+  "vma_diagnostic": {
+    "result": "vma-diagnostic-result.json",
+    "stdout": "vma-diagnostic.stdout.log",
+    "stderr": "vma-diagnostic.stderr.log",
+    "build": "build-vma-diagnostic.log",
+    "sha256": "cdd20395f79e2f2ce6afa81cc71e05b75e8ec421fed0b22ab892ff51853daf6c",
+    "exit": 0,
+    "closure": "not tested; process intentionally _Exit(0)",
+    "findings": "after MemoryManager and after Rasterizer usable regions end at 0x7ffe0000 and resume at 0x7fff0000; combined and RT IsValidMapping false, CMASK true; committed pages at 0x7ffe0000 and 0x7ffe8000 preexist MemoryManager; do not infer owner; no map attempted",
+    "limitations": "GetUsableRegions and IsValidMapping inspected, not complete private vma_map; no proof of free VMA; previous failures were separate processes"
   }
 }
