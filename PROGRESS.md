@@ -2314,3 +2314,14 @@ Original run8 PID106930 remains CPU-active with SIGKILL pending; new PIDs
 Recovery must be coordinated before retry; target1 PNG and exit0 unachieved.
 Existing target0 black PNG remains the only completed readback evidence.
 No upstream/video_core changes and no production runtime changes.
+
+T5 Xvfb preparation: adapter-tu-v10 and metadata-fullcap-link-v8 PASS.
+Binary: ~/e3-t5-f952-20261123/t5_fullcap_metadata_v8 (ext4).
+Removed premature Liverpool reset, Present, UI decode barrier and fault observer.
+After upstream screenshot callback completion: open PNG, fsync, close, Log::Flush,
+fflush and _exit(0). This deliberately bypasses C++/static teardown; upstream
+teardown correctness is not claimed. No video_core changes. Execution pending.
+apt-get -s install xvfb PASS: 14 new packages, 0 upgrades, 0 removals.
+No installation or graphical launch performed; awaiting authorization.
+Local results/hash: out/e3-t5-target1-20261123/{compile-v10.json,link-v8.json,
+binary-v8-sha256.txt,xvfb-simulation-summary.json}.
