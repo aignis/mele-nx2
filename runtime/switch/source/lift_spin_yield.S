@@ -2,8 +2,38 @@
 /* ABI2 register-preserving quota tick for generic read-loop backedges. */
 .text
 .macro PROBE name, target, argreg, tag=0
+.hidden lift_quota_left
 .global \name
 \name:
+    /* Fast ticks consume exactly the C helper's >1 case. No C/SIMD/FP access. */
+    stp x16,x17,[sp,#-32]!
+    mrs x16,nzcv
+    str x16,[sp,#16]
+    adrp x16,lift_quota_left
+    ldr w17,[x16,:lo12:lift_quota_left]
+    cmp w17,#1
+    b.ls .Lspin_slow\@
+    sub w17,w17,#1
+    str w17,[x16,:lo12:lift_quota_left]
+#ifdef LIFT_SPIN_BENCH_COUNTERS
+    adrp x16,lift_spin_fast_hits
+    ldr x17,[x16,:lo12:lift_spin_fast_hits]
+    add x17,x17,#1
+    str x17,[x16,:lo12:lift_spin_fast_hits]
+#endif
+    ldr x16,[sp,#16]
+    msr nzcv,x16
+    ldp x16,x17,[sp]
+    add sp,sp,#32
+    ret
+.Lspin_slow\@:
+    /* Restore entry state before the existing full preservation frame. The
+     * helper sees the unchanged 0/1 counter, resets it once, then applies the
+     * disabled/start/HLE/runnable guards and yields exactly as before. */
+    ldr x16,[sp,#16]
+    msr nzcv,x16
+    ldp x16,x17,[sp]
+    add sp,sp,#32
     sub sp, sp, #704
     stp x0,x1,[sp,#0]
     stp x2,x3,[sp,#16]

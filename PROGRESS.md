@@ -2059,3 +2059,21 @@ this is not full MXCSR equivalence. No FTP performed.
   name and check continued execution/presentation beyond the historical stall.
 Both also exist under out/wt-e1-integration/dist/ with identical hashes.
 Wait for Investigator review; E4 alone transfers and verifies read-back SHA256.
+
+
+## E1 spin-yield assembly fast path ? in validation, 2026-11-23
+
+Branch e1/t1-spin-yield-fastpath from4aee65cf; all work under
+/home/icasula/e1-spin-fastpath on ext4, no /tmp or integration branch edits.
+Fast tick uses32B for x16/x17/NZCV and shares the exact C quota counter:
+left>1 decrements once and returns without C/SIMD/FP accesses. Left0/1 is left
+unchanged for the existing full704B slow path and C quota/reset/guard logic.
+Counter is hidden global in the current cooperative scheduler (as before),
+not TLS/per-fiber; this does not add support for a native-thread scheduler.
+AArch64 contracts PASS at4096/1000 for bytewise x0-x30,q0-q31,NZCV,FPCR,FPSR,SP
+on fast and actual worker-yield slow branches. Uses production lift_quota_tick
+body; C/asm shared-quota and disabled/start/HLE/no-runnable guards PASS.
+Five negatives (fast NZCV/GPR,slow SIMD/FPCR/FPSR) fail as required.
+Evidence: ~/e1-spin-fastpath/contract-v2/results.json. Paired game gates pending.
+Optional LIFT_SPIN_BENCH_COUNTERS records fast hits and exhausted slow calls;
+slow calls are not necessarily yields. Production fast path omits counters.

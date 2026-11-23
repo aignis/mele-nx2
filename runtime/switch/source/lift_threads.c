@@ -91,13 +91,22 @@ void lift_stack_report(void) {
 }
 #endif
 unsigned long long lift_quota_yields, lift_quota_skipped_hle;
-static unsigned g_quota_left = 0xffffffffu;
+/* Same cooperative-scheduler counter consumed by indirect dispatch and spin ticks.
+ * Hidden for direct PIE addressing on Linux/Horizon; not a new per-fiber quota.
+ * A native-thread scheduler must migrate this counter together with its C users. */
+unsigned lift_quota_left __attribute__((visibility("hidden"))) = 0xffffffffu;
+#ifdef LIFT_SPIN_BENCH_COUNTERS
+/* Diagnostic only; no stores on the production fast path. Slow calls count
+ * quota exhaustion, not necessarily an actual yield (guards still apply). */
+unsigned long long lift_spin_fast_hits __attribute__((visibility("hidden")));
+unsigned long long lift_spin_slow_calls __attribute__((visibility("hidden")));
+#endif
 static unsigned g_hle_depth[THREAD_MAX + 1];
 void lift_hle_enter(void) { int s = g_current_idx + 1; if (s >= 0 && s <= THREAD_MAX) g_hle_depth[s]++; }
 void lift_hle_leave(void) { int s = g_current_idx + 1; if (s >= 0 && s <= THREAD_MAX && g_hle_depth[s]) g_hle_depth[s]--; }
 void lift_quota_tick(void) {
-    if (__builtin_expect(g_quota_left > 1u, 1)) { g_quota_left--; return; }
-    g_quota_left = lift_yield_quota ? lift_yield_quota : 0xffffffffu;
+    if (__builtin_expect(lift_quota_left > 1u, 1)) { lift_quota_left--; return; }
+    lift_quota_left = lift_yield_quota ? lift_yield_quota : 0xffffffffu;
     if (!lift_yield_quota || !g_started) return;
     int s = g_current_idx + 1;
     if (s < 0 || s > THREAD_MAX) return;
@@ -143,7 +152,7 @@ void me1_threads_init(uint64_t tls_base) {
     {
         const char *q = getenv("ME1_YIELD_QUOTA");
         if (q && *q) lift_yield_quota = (unsigned)strtoul(q, NULL, 0);
-        g_quota_left = lift_yield_quota ? lift_yield_quota : 0xffffffffu;
+        lift_quota_left = lift_yield_quota ? lift_yield_quota : 0xffffffffu;
         LIFT_DIAG_PRINTF("LIFT_YIELD_QUOTA %u\n", lift_yield_quota);
     }
     for (int i = 0; i < THREAD_MAX; i++) g_threads[i].state = TH_FREE;
@@ -316,6 +325,10 @@ int me1_sema_wait(int id, int tries) {
 /* Generic read-loop backedges share the indirect-dispatch quota and HLE guard. */
 void lift_spin_yield_c(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi) {
     (void)g; (void)rsp; (void)site; (void)rdi;
+#ifdef LIFT_SPIN_BENCH_COUNTERS
+    if (lift_quota_left > 1u) lift_spin_fast_hits++;
+    else lift_spin_slow_calls++;
+#endif
     lift_quota_tick();
 }
 

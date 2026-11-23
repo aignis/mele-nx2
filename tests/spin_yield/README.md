@@ -35,3 +35,15 @@ The historical address-specific instrumenter and F22 artifacts are retained as
 comparison evidence. No console/NRO pipeline is built by these commands.
 Horizon, full guest/HLE crossing coverage and initial FP policy remain pending;
 this is not complete MXCSR equivalence or a multicore scheduler claim.
+
+
+The assembly fast path shares hidden `lift_quota_left` with the existing C
+scheduler. `left>1` is consumed in32B of aligned stack using only x16/x17/NZCV;
+left0/1 goes unchanged to the original full state-saving path and helper.
+The quota remains scheduler-global under the existing cooperative contract.
+A native-thread backend must migrate the C and assembly accesses together.
+The register fixture compares an initialized800B snapshot (including SP and
+zero padding) byte for byte on both fast and slow-with-worker-yield paths.
+It embeds the production C quota body and tests C/asm sharing plus existing
+guards. Diagnostic-only `LIFT_SPIN_BENCH_COUNTERS` adds optional fast-hit stores;
+`slow_calls` counts quota exhaustion, while actual yields can be suppressed.
