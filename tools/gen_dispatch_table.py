@@ -77,9 +77,9 @@ unsigned long recomp_lookup_calls;
 int recomp_sample_enabled;  /* 0: no per-sample UART traffic (it throttles execution) */
 void recomp_note_target(uint64_t rip, unsigned long calls);
 void *recomp_lookup_guest(uint64_t rip) {
-    recomp_lookup_calls++;
-    if (recomp_sample_enabled && (recomp_lookup_calls & 0xFFFFul) == 0)
-        recomp_note_target(rip, recomp_lookup_calls);
+    unsigned long calls = __atomic_add_fetch(&recomp_lookup_calls, 1, __ATOMIC_RELAXED);
+    if (__atomic_load_n(&recomp_sample_enabled, __ATOMIC_RELAXED) && (calls & 0xFFFFul) == 0)
+        recomp_note_target(rip, calls);
     size_t lo = 0, hi = recomp_dispatch_count;
     while (lo < hi) {
         size_t mid = (lo + hi) / 2;

@@ -261,9 +261,10 @@ $(OUTPUT).elf: $(OFILES)
 shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c $(TOPDIR)/Makefile.runtime-lift
 	@grep -q '^void _shim_' $<
 	@$(CC) $(CFLAGS) -w -c $< -o $(CURDIR)/$@
-dispatch_gen.o: $(ROOT)/out/lift-gen/dispatch_gen.c $(TOPDIR)/Makefile.runtime-lift
+dispatch_gen.o: $(ROOT)/out/lift-gen/dispatch_gen.c $(TOPDIR)/Makefile.runtime-lift $(ROOT)/scripts/patch_dispatch_counter.py
 	@test -s $<
-	@$(CC) $(CFLAGS) -w -c $< -o $(CURDIR)/$@
+	@python3 $(ROOT)/scripts/patch_dispatch_counter.py < $< > $(CURDIR)/dispatch_gen_patched.c
+	@$(CC) $(CFLAGS) -w -c $(CURDIR)/dispatch_gen_patched.c -o $(CURDIR)/$@
 
 # --- Switch platform copies of the bare HLE (runtime/bare is not edited) ---
 # libc_shims: `hlt #0xf000` semihosting -> nro_sh_call (stdio on sdmc:/me1/ME1/), plus the host-bench patch
@@ -302,7 +303,7 @@ sw_trampoline.o: sw_trampoline.S
   bare_dispatch_guest.S: $(ROOT)/runtime/bare/dispatch_guest.S $(TOPDIR)/Makefile.runtime-lift
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< | awk '{ if ($$0 == "    bl   me1_diag_block") { print "    bl   lift_diag_block"; print "    ldr  x0, [sp, #16]" } else print }' > $@
 bare_dispatch_guest.o: bare_dispatch_guest.S
-	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
+	@$(CC) $(CFLAGS) $(INCLUDE) -DLIFT_INDIRECT_CACHE -c $< -o $@
 bare_guest_call.o: $(ROOT)/runtime/bare/guest_call.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 -include $(DEPENDS)
