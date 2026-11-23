@@ -2169,3 +2169,34 @@ scripts/patches/t5-replay-metadata-api-PROPOSED.patch; NOT applied. It requires
 actual ELF/SFO metadata and changes no renderer behavior. Authorization question
 is pending because T5 explicitly asks for upstream without patches. Compilation
 of pristine upstream proceeds independently. No SubmitGfx replay or PNG yet.
+
+### T5 terminal checkpoint: Linux build/link complete; replay API decision needed
+
+Stock shadps4 f952 build V3 completed exit 0 with clang19/libc++19 experimental
+library support/mold on ext4. No tracked upstream source diff. Full logs and
+binary hashes exported to out/e3-t5-terminal-v1/manifest.json; binaries remain
+only under /home/icasula/e3-t5-f952-20261123. No historical objects mixed.
+
+Own t5_fullcap.cpp compiles (adapter-tu-v2, source+includes copied to ext4),
+and links by replacing only the stock main object in the recorded stock linker
+command. It parses the complete capture, maps through real MemoryManager,
+submits every original DCB/CCB, and uses Presenter::PrepareFrame with public
+RequestScreenshot(GameOnly), upstream GPU readback/PNG and format conversion.
+Those downstream actions have NOT executed: the metadata gate rejects startup
+against pristine ElfInfo. The compiler may eliminate paths beyond that gate;
+compilation/linkage does not validate mapping, GPU commands or screenshot logic.
+
+First runtime aborted before main because default ~/.local/share/shadPS4's
+parent did not exist (the CI has an explicit mkdir step). Second run sets
+XDG_DATA_HOME to a new isolated ext4 profile with parents created; it exits 1
+at REPLAY_METADATA_API_UNAVAILABLE, no crash. Original ELF ReadCompiledSdkVersion
+returns 0x08008011; original SFO SYSTEM_VER is 0x08008000. This replaces the old
+bank's explicitly synthetic FW450 for any future real game replay.
+
+No SubmitGfx execution, GPU mapping, presented readback or PNG is claimed.
+No synthetic subtests or further package installs. No own background processes
+left. Await explicit interpretation of no-upstream-patches for the proposed
+metadata-only API (patch remains unapplied). Once authorized, apply exactly that
+reviewable integration delta, rebuild the affected objects and run the fullcap
+adapter, inspect/hash the actual upstream PNG. Keep the half-day T5 deadline;
+Linux now builds, so no build-failure pivot to Windows has been triggered yet.
