@@ -2218,3 +2218,18 @@ Step2b FIOS/scePthread, remaining service locks, scheduler/quota TLS/native
 guest threads and Horizon checks remain pending. Inherited Step1 timing
 equivalence vs96be21b4 is unresolved; this task does not claim to close it.
 No integration branch modification, lift_vc_* edits, NRO build or FTP.
+
+
+## Multicore step2b - FIOS and synchronization locks (validation)
+
+New isolated ext4 branch e1/t8-step2b-fios-pthread-locks from5f72c605.
+Native per-domain locks cover FIOS tables/buffers, libc sync/event flags/RNG,
+bare allocation/direct-memory state and scheduler/thread/key/semaphore metadata.
+FIOS50 -> native FD table51 -> thread60/heap70/logging80 obeys the global
+order; sibling service locks are not nested. HLE service activation ownership
+is explicit on the stack. Wait loops release the active lock before yielding
+and validate handle generations on return. Scheduler metadata is unlocked
+before ctx_switch/call_guest_thread; sampler getters and HLE depth use atomics.
+Native guest threads, quota TLS migration and integration with bridge_lock
+remain later gates. Unit/SDK/game validation is in progress.
+No integration/me1, lift_vc_*, NRO or FTP changes.

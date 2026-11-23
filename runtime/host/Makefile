@@ -17,7 +17,7 @@ HOST_ROOT := /mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/
 CFLAGS := -pthread -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I$(BARE) -Iinclude -I$(SRC) -I$(IMP) -I$(PD3)
 # The bare benchmark path is built at -O2.  The HLE dispatcher is hot while
 # UE3 enumerates localization keys, so retain the same optimization level.
-GENCFLAGS := -I$(BARE) -O2 -g -w -fshort-wchar -DME1_HOST_BENCH -DME1_HOST_ROOT='"$(HOST_ROOT)/"' -I$(SRC) -I$(IMP) -I$(PD3) -I$(GEN)
+GENCFLAGS := -pthread -I$(BARE) -O2 -g -w -fshort-wchar -DME1_HOST_BENCH -DME1_HOST_ROOT='"$(HOST_ROOT)/"' -I$(SRC) -I$(IMP) -I$(PD3) -I$(GEN)
 LDFLAGS := -pthread -static -no-pie -Wl,--no-gc-sections
 # The shared .sed patches move the timer to CNTPCT_EL0 for the console (cntvct_el0 kills the
 # NRO, decision #30); qemu-user traps CNTPCT_EL0 (SIGILL), so the bench copies read CNTVCT_EL0.
@@ -176,3 +176,6 @@ clean:
 	rm -rf $(BUILD)
 
 $(addprefix $(BUILD)/,lift_heap.o lift_equeue.o lift_videoout.o lift_render_job.o lift_pm4_queue.o lift_sync.o): $(SRC)/lift_sync.h
+
+$(BUILD)/sw_libc_shims.o: $(BARE)/hle_service_locks.h $(SRC)/lift_sync.h
+$(BUILD)/lift_threads.o: $(SRC)/lift_sync.h

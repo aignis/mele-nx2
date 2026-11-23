@@ -43,6 +43,7 @@ extern uint8_t guest[];
 
 /* Cooperative threads (runtime/bare/threads.c, threads.S). */
 void me1_yield(void);
+#include "hle_service_locks.h"
 int me1_current_slot(void);
 void me1_log(const char *s, uint64_t v);
 void me1_puts(const char *s);
@@ -82,9 +83,16 @@ int me1_sema_create(int initial) { (void)initial; return 0; }
 int me1_sema_signal(int id) { (void)id; return 0; }
 int me1_sema_wait(int id, int tries) { (void)id; (void)tries; return 0; }
 #endif
+static LiftMutex fios_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
+static LiftMutex sync_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
+static LiftMutex evf_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
+static LiftMutex rng_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
+static LiftMutex format_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
+static LiftMutex bare_eq_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_EQ);
+static LiftMutex alloc_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_HEAP);
 static heap_blk *free_list;
-static uint64_t direct_next = DIRECT_OFF; /* direct-memory arena inside the guest window */
-static uint64_t heap_next = HEAP_OFF + 0x1000;
+static _Atomic uint64_t direct_next = DIRECT_OFF; /* direct-memory arena inside the guest window */
+static _Atomic uint64_t heap_next = HEAP_OFF + 0x1000;
 uint64_t me1_heap_top(void) { return heap_next; }
 uint64_t me1_direct_top(void) { return direct_next; }
 
@@ -94,6 +102,15 @@ static int str_eq(const char *a, const char *b) {
         b++;
     }
     return *a == *b;
+}
+
+static int cached_import_name(const char *name,const char **slot,const char *literal) {
+ const char *cached=__atomic_load_n(slot,__ATOMIC_ACQUIRE);
+ if(name==cached)return 1;
+ if(!cached && str_eq(name,literal)) {
+  __atomic_compare_exchange_n(slot,&cached,name,0,__ATOMIC_RELEASE,__ATOMIC_RELAXED);return 1;
+ }
+ return 0;
 }
 
 static int str_pref(const char *a, const char *b) {
@@ -110,7 +127,7 @@ unsigned hle_guard_hits;
  * me1_unimpl_count / me1_unimpl_last let the host harness (tools/audit_imports.py) see the fall-through. */
 unsigned me1_unimpl_count;
 const char *me1_unimpl_last;
-static uint64_t unimpl_import(const char *name) {
+static uint64_t unimpl_import_locked(const char *name) {
     static const char *seen[1024];
     static unsigned nseen;
     uint64_t ret = 0;
@@ -143,11 +160,16 @@ static uint64_t unimpl_import(const char *name) {
 }
 
 
+static LiftMutex unimpl_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_LOG);
+static uint64_t unimpl_import(const char *name) {
+ lift_mutex_lock(&unimpl_lock);uint64_t value=unimpl_import_locked(name);lift_mutex_unlock(&unimpl_lock);return value;
+}
+
 /* Every guest access goes through this check: the guest can (and does) hand us pointers
  * that are not guest offsets, e.g. when a data import has no valid storage yet. */
 static int gok(uint64_t off, uint64_t len) {
     if (off >= GUEST_SIZE || len > GUEST_SIZE - off) {
-        hle_guard_hits++;
+        __atomic_fetch_add(&hle_guard_hits,1,__ATOMIC_RELAXED);
         return 0;
     }
     return 1;
@@ -166,7 +188,7 @@ static uint64_t cnt_value(void) {
 #if defined(__aarch64__)
     uint64_t c; __asm__ volatile("mrs %0, cntvct_el0" : "=r"(c)); return c;
 #else
-    static uint64_t fake; return fake += 1000;
+    static uint64_t fake; return __atomic_add_fetch(&fake,1000,__ATOMIC_RELAXED);
 #endif
 }
 
@@ -176,6 +198,7 @@ static uint64_t cnt_value(void) {
  * read, so the wait is measured in reads there, not wall time. */
 #define ME1_SLEEP_MAX_NS 10000000000ull
 static void me1_sleep_ns(uint64_t ns) {
+    lift_sync_assert_unlocked();
     if (ns > ME1_SLEEP_MAX_NS) ns = ME1_SLEEP_MAX_NS;
     uint64_t f = cnt_freq();
     /* ns * f overflows above ~2^64 / f; split into whole seconds and the rest */
@@ -219,17 +242,17 @@ static int eq_slot(uint64_t h) {
 }
 
 /* Mark the queue `eq` as having a pending event. */
-void me1_equeue_signal(uint64_t eq) {
+static void equeue_signal_locked(uint64_t eq) {
     int i = eq_slot(eq);
     if (i >= 0) eq_tab[i].pending++;
 }
 
 /* A flip was submitted on VideoOut `handle` (flip_arg as passed to SubmitFlip). */
-void me1_equeue_signal_flip(int32_t handle, uint64_t flip_arg) {
+static void equeue_signal_flip_locked(int32_t handle, uint64_t flip_arg) {
     for (int i = 0; i < EQ_SLOTS; i++)
         if (eq_tab[i].used && eq_tab[i].flip_reg && eq_tab[i].vo_handle == handle) {
             eq_tab[i].flip_arg = flip_arg;
-            me1_equeue_signal(EQ_BASE + (uint64_t)i);
+            equeue_signal_locked(EQ_BASE + (uint64_t)i);
         }
 }
 
@@ -352,6 +375,7 @@ static uint64_t net_fail(uint32_t err) {
 
 static uint64_t evf_bits[64];
 static int evf_used[64];
+static uint64_t evf_generation[64],evf_epoch;
 #define EVF_MAX_YIELDS 500u   /* cap for sceKernelWaitEventFlag, P-D45 */
 static uint32_t rand_state = 1;
 
@@ -361,12 +385,14 @@ static uint32_t rand_state = 1;
 #define SYNC_FREE (-100)
 static int sync_used[SYNC_MAX], sync_owner[SYNC_MAX], sync_count[SYNC_MAX];
 static int sync_next;
+static uint64_t sync_generation[SYNC_MAX],sync_epoch;
 static int sync_alloc(int is_cond) {
     (void)is_cond;
     for (int k = 0; k < SYNC_MAX; k++) {
         int h = (sync_next + k) % SYNC_MAX;
         if (h == 0 || sync_used[h]) continue;
         sync_used[h] = 1;
+        sync_generation[h]=++sync_epoch;
         sync_owner[h] = SYNC_FREE;
         sync_count[h] = 0;
         sync_next = h + 1;
@@ -713,7 +739,7 @@ static unsigned cond_log_lines;
 static int cond_log_on(void) {
     if (cond_log_state >= 0) return cond_log_state;
     cond_log_state = 0;
-    static char cmd[512];
+    char cmd[512];
     static const char key[] = "ME1_CONDLOG=";
     uint64_t cb[2] = {(uint64_t)(uintptr_t)cmd, sizeof cmd - 1};
     if (sh_call(0x15, cb) != 0) return 0;                 /* SYS_GET_CMDLINE */
@@ -816,18 +842,13 @@ static fios_handle fios_handles[64];
 #define fios_open_diag(stage, value) ((void)0)
 /* FIOS is called from guest workers. Protect the shared handle table even when the
  * platform scheduler preempts between two HLE calls. */
-static volatile int fios_handles_lock;
-static void fios_handles_acquire(void) {
-    while (__sync_lock_test_and_set(&fios_handles_lock, 1)) { }
-}
-static void fios_handles_release(void) { __sync_lock_release(&fios_handles_lock); }
+/* Entire FIOS activation owns fios_lock, including helper table access. */
 
 static uint64_t fios_path_error;
 static uint64_t fios_path_length;
 
 static void fios_init_table(void) {
-    fios_handles_acquire();
-    if (fios_nfiles) { fios_handles_release(); return; }
+    if (fios_nfiles) { return; }
     fios_files[0].name = "OrbisTOC.bin";  /* matched as a path suffix */
     fios_files[0].data = toc_blob_start;
 #if defined(ME1_FIOS_TEST)
@@ -836,7 +857,6 @@ static void fios_init_table(void) {
     fios_files[0].size = (uint64_t)(toc_blob_end - toc_blob_start);
 #endif
     fios_nfiles = 1;
-    fios_handles_release();
 }
 static const char *fios_path(uint64_t off) {
     fios_path_error = 0;
@@ -898,7 +918,6 @@ static int fios_open_path(const char *p) {
         fios_open_diag("sh_flen", (uint64_t)size);
         if (size < 0) { sh_close(fd); return -1; }
     }
-    fios_handles_acquire();
     for (int h = 1; h < FIOS_MAXH; h++)
         if (!fios_handles[h].used) {
             fios_handles[h].used = 1;
@@ -913,11 +932,9 @@ static int fios_open_path(const char *p) {
                 for (; st + k < n; k++) fios_handles[h].tail[k] = p[st + k];
                 fios_handles[h].tail[k] = 0;
             }
-            fios_handles_release();
-            fios_open_diag("handle reserved", (uint64_t)h);
+                    fios_open_diag("handle reserved", (uint64_t)h);
             return h;
         }
-    fios_handles_release();
     if (fd >= 0) sh_close(fd);
     return -2;
 }
@@ -937,11 +954,9 @@ static uint64_t fios_hread(int h, uint64_t pos, uint64_t buf, uint64_t len) {
     return sh_read(fh->shfd, dst, len);
 }
 static void fios_hclose(int h) {
-    fios_handles_acquire();
-    if (!fios_handle_ok(h)) { fios_handles_release(); return; }
+    if (!fios_handle_ok(h)) { return; }
     int64_t fd = fios_handles[h].shfd;
     fios_handles[h].used = 0;
-    fios_handles_release();
     if (fd >= 0) sh_close(fd);
 }
 static uint64_t fios_cur_gret;  /* guest return address of the current Fios call */
@@ -1162,7 +1177,9 @@ static int fios_op_new(uint64_t result, uint64_t count) {
 
 /* Register snapshot order from trampoline.S: x19..x26 at [0..7]:
  *   [0]=RAX [1]=RBX [2]=RCX [3]=RDX [4]=RSI [5]=RDI [6]=RBP [7]=RSP */
-uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *result) {
+static uint64_t hle_dispatch_body(const char*,const uint64_t*,LiftHleResult*,HleServiceActivation*);
+static uint64_t hle_dispatch_same(HleServiceActivation*,const char*,const uint64_t*);
+static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResult *result,HleServiceActivation *activation) {
     uint64_t rdi = a[5], rsi = a[4], rdx = a[3], rcx = a[2];
 
     if (!name) return 0;
@@ -1171,22 +1188,22 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
      * per-site cache, so the pointer is stable: compare it before any str_eq chain. */
     {
         static const char *p_tow, *p_wlen, *p_sncase, *p_scase, *p_srchr;
-        if (name == p_tow || (!p_tow && str_eq(name, "_Towctrans") && (p_tow = name))) {
+        if (cached_import_name(name,&p_tow,"_Towctrans")) {
             uint32_t c = (uint32_t)rdi & 0xffff;
             if (rsi == 2) {
                 if ((c >= 'a' && c <= 'z') || (c >= 0xe0 && c <= 0xfe && c != 0xf7)) return c - 32;
             } else if ((c >= 'A' && c <= 'Z') || (c >= 0xc0 && c <= 0xde && c != 0xd7)) return c + 32;
             return c;
         }
-        if (name == p_wlen || (!p_wlen && str_eq(name, "wcslen") && (p_wlen = name))) {
+        if (cached_import_name(name,&p_wlen,"wcslen")) {
             if (!gok(rdi, 2)) return 0;
             const uint16_t *q = (const uint16_t *)(void *)(guest + rdi);
             uint64_t n = 0, max = wmax(rdi);
             while (n < 0x100000 && n < max && q[n]) n++;
             return n;
         }
-        int sn = name == p_sncase || (!p_sncase && str_eq(name, "strncasecmp") && (p_sncase = name));
-        if (sn || name == p_scase || (!p_scase && str_eq(name, "strcasecmp") && (p_scase = name))) {
+        int sn = cached_import_name(name,&p_sncase,"strncasecmp");
+        if (sn || cached_import_name(name,&p_scase,"strcasecmp")) {
             if (!gok(rdi, 1) || !gok(rsi, 1)) return 0;
             const uint8_t *x = gmem(rdi), *y = gmem(rsi);
             uint64_t lim = sn ? rdx : 0x1000000;
@@ -1198,7 +1215,7 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
             }
             return 0;
         }
-        if (name == p_srchr || (!p_srchr && str_eq(name, "strrchr") && (p_srchr = name))) {
+        if (cached_import_name(name,&p_srchr,"strrchr")) {
             uint8_t ch = (uint8_t)rsi;
             uint64_t hit = 0;
             for (uint64_t i = 0; gok(rdi + i, 1) && i < 0x1000000; i++) {
@@ -1326,13 +1343,13 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
     if (str_eq(name, "__cxa_guard_acquire")) {
         if (!rdi || !gok(rdi, 8)) return 0;
         volatile uint8_t *g = gmem(rdi);
-        if (g[0]) return 0;                     /* already constructed */
-        while (g[1]) { me1_yield(); if (g[0]) return 0; }   /* another thread is building it */
+        if (__atomic_load_n(&g[0],__ATOMIC_ACQUIRE)) return 0;                     /* already constructed */
+        while (g[1]) { hle_service_yield(activation); if (__atomic_load_n(&g[0],__ATOMIC_ACQUIRE)) return 0; }   /* another thread is building it */
         g[1] = 1;
         return 1;
     }
     if (str_eq(name, "__cxa_guard_release")) {
-        if (rdi && gok(rdi, 8)) { volatile uint8_t *g = gmem(rdi); g[0] = 1; g[1] = 0; }
+        if (rdi && gok(rdi, 8)) { volatile uint8_t *g = gmem(rdi); __atomic_store_n(&g[0],1,__ATOMIC_RELEASE); g[1] = 0; }
         return 0;
     }
     if (str_eq(name, "__cxa_guard_abort")) {
@@ -1767,22 +1784,22 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
         return 0;
     }
     if (str_eq(name, "realloc")) {
-        /* P-D35: this used to call hle_dispatch("malloc", a) with the caller's registers,
+        /* P-D35: this used to call hle_dispatch_same(activation,"malloc", a) with the caller's registers,
          * and malloc reads its size from RDI - i.e. from the OLD POINTER. realloc(NULL, n)
          * became malloc(0) and every growing realloc asked for ~0x24930000 bytes, failed and
          * returned NULL. FString then wrote and read at guest 0 (the image header,
          * "/libexec/ld-elf.so"): the corrupted "??????%lsGame\" formats, "BIOeGame",
          * "(null)" paths and finally the NULL vtable call in _fn_0x6b6490. */
-        uint64_t m[21];
+        uint64_t m[38]={0};
         for (int i = 0; i < 21; i++) m[i] = a[i];
         m[5] = rsi;                                /* malloc(size) */
-        if (!rdi) return hle_dispatch("malloc", m);
+        if (!rdi) return hle_dispatch_same(activation,"malloc", m);
         if (rdi < HEAP_OFF + 16u || rdi >= heap_next) return 0;
         heap_blk *b = (heap_blk *)(void *)(guest + rdi - 16u);
         uint64_t old = b->size;
         uint64_t need = (rsi + 15) & ~15ull;
         if (need <= old) return rdi;              /* fits in place */
-        uint64_t np = hle_dispatch("malloc", m);
+        uint64_t np = hle_dispatch_same(activation,"malloc", m);
         if (!np) return 0;
         uint8_t *src = gmem(rdi), *dst = gmem(np);
         for (uint64_t i = 0; i < old && i < rsi; i++) dst[i] = src[i];
@@ -1844,7 +1861,7 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
     if (str_eq(name, "printf") || str_eq(name, "puts") || str_eq(name, "fprintf") ||
         str_eq(name, "fputs") || str_eq(name, "perror") || str_eq(name, "wprintf")) {
         /* console output: format into a scratch buffer and send it to the UART log */
-        static uint8_t line[512];
+        uint8_t line[512];
         if (str_eq(name, "puts") || str_eq(name, "perror")) { me1_puts("[guest] "); if (gok(rdi, 1)) me1_puts((const char *)gmem(rdi)); me1_puts("\n"); return 0; }
         if (str_eq(name, "fputs")) { me1_puts("[guest] "); if (gok(rdi, 1)) me1_puts((const char *)gmem(rdi)); return 0; }
         wpf_args ap = {0};
@@ -2163,7 +2180,7 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
         return 0;
     }
     if (str_eq(name, "scePthreadYield") || str_eq(name, "sched_yield")) {
-        me1_yield();
+        hle_service_yield(activation);
         return 0;
     }
     /* Sleeps wait until a deadline on the HLE clock, yielding to the other cooperative
@@ -2306,11 +2323,11 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
              * flip cannot hang the runtime (yields stand in for time). */
             if (i < 0 || !eq_tab[i].flip_reg || cnt_value() - t0 >= limit || spin > 20000u ||
                 (tmo && us == 0)) {
-                if (i < 0 || !eq_tab[i].flip_reg) me1_yield();
+                if (i < 0 || !eq_tab[i].flip_reg) hle_service_yield(activation);
                 if (rcx && gok(rcx, 4)) *(uint32_t *)(void *)(guest + rcx) = 0;   /* 0 events */
                 return 0x8002003cull;                     /* SCE_KERNEL_ERROR_ETIMEDOUT */
             }
-            me1_yield();
+            hle_service_yield(activation);
         }
     }
     if (str_eq(name, "scePthreadSelf") || str_eq(name, "pthread_self")) {
@@ -2339,6 +2356,7 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
         for (int i = 0; i < 64; i++)
             if (!evf_used[i]) {
                 evf_used[i] = 1;
+                evf_generation[i]=++evf_epoch;
                 evf_bits[i] = rcx;
                 if (rdi && gok(rdi, 8)) *(uint64_t *)(void *)(guest + rdi) = (uint64_t)(i + 1);
                 return 0;
@@ -2354,6 +2372,7 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
         if (str_eq(name, "sceKernelSetEventFlag")) { evf_bits[i] |= rsi; return 0; }
         if (str_eq(name, "sceKernelClearEventFlag")) { evf_bits[i] &= rsi; return 0; }
         if (str_eq(name, "sceKernelCancelEventFlag")) { evf_bits[i] = rsi; return 0; }
+        uint64_t generation=evf_generation[i];
         /* Poll/Wait(ef, pattern, mode, uint64 *result, [timeout]) - AND=1 OR=2, CLEAR_ALL=0x10, CLEAR_PAT=0x20 */
         uint64_t pat = rsi, mode = rdx, res = rcx;
         int wait = str_eq(name, "sceKernelWaitEventFlag");
@@ -2365,6 +2384,7 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
         uint64_t f = cnt_freq(), t0 = cnt_value();
         uint64_t limit = us == ~0ull ? ~0ull : (us * f) / 1000000u;   /* us < 2^32 */
         for (unsigned spin = 0;; spin++) {
+            if(!evf_used[i] || evf_generation[i]!=generation) return 0x80020003ull;
             uint64_t cur = evf_bits[i];
             int ok = (mode & 1) ? ((cur & pat) == pat) : ((cur & pat) != 0);
             if (ok) {
@@ -2378,7 +2398,7 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
                 if (res && gok(res, 8)) *(uint64_t *)(void *)(guest + res) = cur;
                 return 0x8002003cull;                         /* ETIMEDOUT */
             }
-            me1_yield();
+            hle_service_yield(activation);
         }
     }
     if (str_eq(name, "sceKernelGetTscFrequency")) return cnt_freq();
@@ -2472,16 +2492,16 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
         for (int i = 0; i < 40; i++) m[i] = a[i];
         if (str_eq(name, "sceLibcMspaceCreate")) return 0x4d535031ull;   /* opaque, non-zero */
         if (str_eq(name, "sceLibcMspaceDestroy")) return 0;
-        if (str_eq(name, "sceLibcMspaceMalloc")) { m[5] = rsi; return hle_dispatch("malloc", m); }
-        if (str_eq(name, "sceLibcMspaceFree")) { m[5] = rsi; return hle_dispatch("free", m); }
-        if (str_eq(name, "sceLibcMspaceCalloc")) { m[5] = rsi; m[4] = rdx; return hle_dispatch("calloc", m); }
-        if (str_eq(name, "sceLibcMspaceRealloc")) { m[5] = rsi; m[4] = rdx; return hle_dispatch("realloc", m); }
+        if (str_eq(name, "sceLibcMspaceMalloc")) { m[5] = rsi; return hle_dispatch_same(activation,"malloc", m); }
+        if (str_eq(name, "sceLibcMspaceFree")) { m[5] = rsi; return hle_dispatch_same(activation,"free", m); }
+        if (str_eq(name, "sceLibcMspaceCalloc")) { m[5] = rsi; m[4] = rdx; return hle_dispatch_same(activation,"calloc", m); }
+        if (str_eq(name, "sceLibcMspaceRealloc")) { m[5] = rsi; m[4] = rdx; return hle_dispatch_same(activation,"realloc", m); }
         if (str_eq(name, "sceLibcMspaceMemalign") || str_eq(name, "sceLibcMspaceReallocalign")) {
-            m[5] = rsi; m[4] = rdx; return hle_dispatch("memalign", m);
+            m[5] = rsi; m[4] = rdx; return hle_dispatch_same(activation,"memalign", m);
         }
         if (str_eq(name, "sceLibcMspacePosixMemalign")) {   /* (msp, void **out, align, size) */
             m[5] = rdx; m[4] = rcx;
-            uint64_t p = hle_dispatch("memalign", m);
+            uint64_t p = hle_dispatch_same(activation,"memalign", m);
             if (rsi && gok(rsi, 8)) *(uint64_t *)(void *)(guest + rsi) = p;
             return p ? 0 : 12;   /* ENOMEM */
         }
@@ -3045,6 +3065,7 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
         }
         int h = sync_handle(slot, is_cond, 1);
         if (h < 0) return 0x8002000cull;
+        uint64_t generation=sync_generation[h];
         if (!is_cond) {
             if (str_eq(op, "MutexLock") || str_eq(op, "mutex_lock") ||
                 str_eq(op, "MutexTimedlock") || str_eq(op, "mutex_timedlock")) {
@@ -3055,7 +3076,8 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
                         me1_log("[sync] lock held too long, owner=", (uint64_t)(int64_t)sync_owner[h]);
                         me1_log("[sync]   waiter=", (uint64_t)(int64_t)me);
                     }
-                    me1_yield();
+                    hle_service_yield(activation);
+                    if(!sync_used[h] || sync_generation[h]!=generation) return 0x80020016ull;
                 }
                 sync_owner[h] = me;
                 sync_count[h]++;
@@ -3092,6 +3114,7 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
             uint64_t *mslot = (uint64_t *)(void *)(guest + rsi);
             int m = sync_handle(mslot, 0, 1);
             if (m < 0) return 0x80020016ull;
+            uint64_t mutex_generation=sync_generation[m];
             int saved = sync_owner[m] == me ? sync_count[m] : 0;
             if (saved) { sync_count[m] = 0; sync_owner[m] = SYNC_FREE; }   /* release fully */
             int seq = sync_count[h];
@@ -3101,11 +3124,16 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
             for (unsigned spin = 0; sync_count[h] == seq; spin++) {
                 /* timed waits: the timeout in usec is RDX (sce) - yields stand in for time */
                 if (timed && spin > 32) { res = posix ? 60u : 0x8002003cull; break; }
-                me1_yield();
+                hle_service_yield(activation);
+                if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;
             }
+            if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;
             if (res) cond_timeouts++; else cond_wakes++;
             cond_log(res ? "timeout" : "wake", rdi, me, rsi);
-            while (sync_owner[m] != SYNC_FREE && sync_owner[m] != me) me1_yield();
+            while (sync_owner[m] != SYNC_FREE && sync_owner[m] != me) {
+                hle_service_yield(activation);
+                if(!sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;
+            }
             if (saved) { sync_owner[m] = me; sync_count[m] = saved; }
             return res;
         }
@@ -3172,6 +3200,43 @@ uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *
      * instead of leaving RAX to whatever the caller had in it. */
     return unimpl_import(name);
 }
+
+static int has_printf(const char *n) {
+ for(;*n;n++) if(str_pref(n,"printf")) return 1;
+ return 0;
+}
+static LiftMutex *service_lock(const char *name) {
+ if(!name) return 0;
+ if(str_pref(name,"sceFios")) return &fios_lock;
+ if(str_pref(name,"scePthreadMutex") || str_pref(name,"pthread_mutex_") ||
+    str_pref(name,"scePthreadCond") || str_pref(name,"pthread_cond_") || str_pref(name,"__cxa_guard_")) return &sync_lock;
+ if(str_pref(name,"sceKernel") && (str_eq(name,"sceKernelCreateEventFlag") || str_eq(name,"sceKernelDeleteEventFlag") || str_eq(name,"sceKernelSetEventFlag") || str_eq(name,"sceKernelClearEventFlag") || str_eq(name,"sceKernelPollEventFlag") || str_eq(name,"sceKernelWaitEventFlag") || str_eq(name,"sceKernelCancelEventFlag"))) return &evf_lock;
+ if(str_eq(name,"rand") || str_eq(name,"srand") || str_eq(name,"sceRandomGetRandomNumber")) return &rng_lock;
+ if(str_eq(name,"malloc") || str_eq(name,"calloc") || str_eq(name,"realloc") || str_eq(name,"free") || str_eq(name,"memalign") || str_eq(name,"aligned_alloc") || str_pref(name,"sceLibcMspace") || str_pref(name,"sceKernelAllocateDirect") || str_pref(name,"sceKernelMapDirect") || str_pref(name,"sceKernelMapNamedDirect") || str_eq(name,"sceKernelMapFlexibleMemory")) return &alloc_lock;
+ if(has_printf(name) || str_eq(name,"puts") || str_eq(name,"fputs") || str_eq(name,"perror")) return &format_lock;
+ if(str_eq(name,"_Getpctype") || str_eq(name,"_Getptolower") || str_eq(name,"_Getptoupper")) return &format_lock;
+ if(str_eq(name,"sceKernelCreateEqueue") || str_eq(name,"sceKernelDeleteEqueue") || str_eq(name,"sceKernelWaitEqueue") || str_eq(name,"sceVideoOutAddFlipEvent") || str_eq(name,"sceVideoOutSetFlipRate")) return &bare_eq_lock;
+ return 0;
+}
+static int service_can_block(const char *n) {
+ return n && (str_eq(n,"__cxa_guard_acquire") || str_eq(n,"scePthreadJoin") || str_eq(n,"pthread_join") || str_eq(n,"sceKernelWaitSema") || str_eq(n,"sceKernelWaitEventFlag") || str_eq(n,"scePthreadMutexLock") || str_eq(n,"pthread_mutex_lock") || str_eq(n,"scePthreadMutexTimedlock") || str_eq(n,"pthread_mutex_timedlock") || str_eq(n,"scePthreadCondWait") || str_eq(n,"pthread_cond_wait") || str_eq(n,"scePthreadCondTimedwait") || str_eq(n,"pthread_cond_timedwait") || str_eq(n,"sceKernelUsleep") || str_eq(n,"usleep") || str_eq(n,"sceKernelSleep") || str_eq(n,"sleep") || str_eq(n,"sceKernelNanosleep") || str_eq(n,"nanosleep"));
+}
+uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult *result) {
+ if(service_can_block(name)) lift_sync_assert_unlocked();
+ HleServiceActivation activation={service_lock(name)};
+ if(activation.lock) lift_mutex_lock(activation.lock);
+ uint64_t value=hle_dispatch_body(name,args,result,&activation);
+ if(activation.lock) lift_mutex_unlock(activation.lock);
+ return value;
+}
+static uint64_t hle_dispatch_same(HleServiceActivation *activation,const char *name,const uint64_t *args) {
+ LiftHleResult result={0};
+ if(activation->lock && service_lock(name)==activation->lock)
+  return hle_dispatch_body(name,args,&result,activation);
+ return hle_dispatch_frame(name,args,&result);
+}
+void me1_equeue_signal(uint64_t eq) { lift_mutex_lock(&bare_eq_lock);equeue_signal_locked(eq);lift_mutex_unlock(&bare_eq_lock); }
+void me1_equeue_signal_flip(int32_t handle,uint64_t arg) { lift_mutex_lock(&bare_eq_lock);equeue_signal_flip_locked(handle,arg);lift_mutex_unlock(&bare_eq_lock); }
 
 uint64_t hle_dispatch(const char *name,const uint64_t *a) {
     LiftHleResult local={0};return hle_dispatch_frame(name,a,&local);
