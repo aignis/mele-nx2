@@ -1827,3 +1827,10 @@ Restan (b),(c),(e): el corpusABI2 disponible ya incorporaPF/OF y exige contexto 
 Variante compatible desde147c32d: n?cleos CPU/contexto de sources selladas STALL (hashes verificados), Makefile host9ad92c7 con las mismas reglas de observador T1, corpusPC JumpTables22786c6/on (466 objetos, SHA contra linked-manifest). Conserva main host, entradasIO, heap y parches timer/HLE del baseline; usa sus equivalentes generados del paquete sellado. Se inicia4096 y solo tras PASS se ejecutar?1000. Guard CPU_ABI sobre corpus y ambos objetos guest_context. La unidad incluye PF/OF y el corpus nuevo SPIN0 frente al code135 instrumentado de run26; no se atribuye causalidad individual a ABI/PF/TLS. Sin runtime_thread libnx ni renderer GPU en este banco.
 
 El primer intento ABI2 no enlaz?: libc tras corpus grande provoc? CALL26/JUMP26 fuera de rango. Se reutiliza el orden ya probado en jump-table-recovery/corpus-evaluation/on/link-ordered/linked-manifest.json: runtime, grupo gcc/gcc_eh/libc, corpus. No es resultado de juego ni se modifican instrucciones/objetos sellados.
+
+
+## E1 ? T1: reproducci?n local ABI2/4096 y control de cesi?n
+
+Unidad compatible1248cb3: STALL en668,035s/SubmitFlip3237, cuota ELF/efectiva4096, CPU_ABI468 PASS. ?ltimo avance de bloques607,844s y de flip606,338s; muestras frescas hasta667,784s, suma146.350.937 (main143.039.793+workers3.311.144). Sin IME. No se ejecuta1000, condicionada al PASS4096.
+
+PCs repetidos0x26e4090/0x26e40d8 resueltos por ELF a code135, bucle guest0x6a29b8; muestras en0x401250 pertenecen al getter de contexto llamado desde ese bucle. El baseline ten?a la instrumentaci?n tools/instrument_spin_yield.py que falta en el corpus nuevo SPIN0. Antes de atribuir aABI2/PF se prueba un control que restaura solo esa inserci?n existente. prepare_t1_spin_control.py reproduce primero el objeto original byte a byte con el mismo clang Windows (hash validado) y luego recompila solo code135 con el instrumento hist?rico. El resto de465 objetos y runtime se conservan. Es control diagn?stico; no soluci?n de producci?n ni parche por pantalla. Evidencia out/t1-abi2-spin-control-20261123/manifest.json.
