@@ -45,7 +45,7 @@ typedef struct {
     uint64_t generation;
     int state, detached;
     char host_stack[HOST_STACK_SIZE] __attribute__((aligned(16)));
-} Thread;
+} LiftGuestThread;
 
 void me1_yield(void);
 static int has_runnable_other(int cur);
@@ -60,7 +60,7 @@ static uint64_t thread_epoch;
 #define KEY_MAX 64
 static uint64_t g_tls_values[THREAD_MAX + 1][KEY_MAX];
 static int g_key_next = 1;
-static Thread g_threads[THREAD_MAX];
+static LiftGuestThread g_threads[THREAD_MAX];
 static ThreadCtx g_main_ctx;
 static LiftGuestContext g_main_cpu;
 static uint64_t g_tls_base;
@@ -153,7 +153,7 @@ static int has_runnable_locked(int cur) {
 static int has_runnable_other(int cur) {
  lift_mutex_lock(&thread_lock);int yes=has_runnable_locked(cur);lift_mutex_unlock(&thread_lock);return yes;
 }
-static void state_set(Thread *t,int state) { __atomic_store_n(&t->state,state,__ATOMIC_RELEASE); }
+static void state_set(LiftGuestThread *t,int state) { __atomic_store_n(&t->state,state,__ATOMIC_RELEASE); }
 /* lift_equeue.c: an infinite wait with no other runnable fiber can never be released. */
 int me1_has_runnable_other(void) {
  return __atomic_load_n(&g_started,__ATOMIC_ACQUIRE) && has_runnable_other(__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED));
@@ -186,7 +186,7 @@ void me1_threads_init(uint64_t tls_base) {
 static ThreadCtx *slot_ctx(int idx) { return idx < 0 ? &g_main_ctx : &g_threads[idx].ctx; }
 
 static void thread_start(void) {
- lift_mutex_lock(&thread_lock);int slot=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED);Thread *t=&g_threads[slot];
+ lift_mutex_lock(&thread_lock);int slot=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED);LiftGuestThread *t=&g_threads[slot];
  t->run_count++;state_set(t,TH_RUNNING);
  uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,tls=t->tls_off;
  LIFT_DIAG_PRINTF("LIFT_THREAD start slot=%d run=%u fn=0x%llx arg=0x%llx\n",slot,t->run_count,(unsigned long long)fn,(unsigned long long)arg);
@@ -237,7 +237,7 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
     lift_mutex_lock(&thread_lock);
     if(!g_started){lift_mutex_unlock(&thread_lock);return -1;}
     for (int i = 0; i < THREAD_MAX; i++) {
-        Thread *t = &g_threads[i];
+        LiftGuestThread *t = &g_threads[i];
         if (t->state != TH_FREE) continue;
         uint64_t gsp = GUEST_STACK_BASE + (uint64_t)i * GUEST_STACK_SIZE + GUEST_STACK_SIZE - 0x200;
         uint64_t tls = g_tls_base + (uint64_t)(i + 1) * TLS_BLOCK;
@@ -274,7 +274,7 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
 
 int me1_thread_join(int idx) {
  lift_sync_assert_unlocked();if(idx<0 || idx>=THREAD_MAX)return -1;
- lift_mutex_lock(&thread_lock);Thread *t=&g_threads[idx];uint64_t gen=t->generation;
+ lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[idx];uint64_t gen=t->generation;
  if(t->state==TH_FREE){lift_mutex_unlock(&thread_lock);return -1;}
  for(int guard=0;t->state!=TH_DONE && guard<100000;guard++) {
   lift_mutex_unlock(&thread_lock);me1_yield();lift_mutex_lock(&thread_lock);
@@ -355,7 +355,7 @@ void lift_spin_yield_c(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t r
 void me1_thread_exit(uint64_t result) {
  lift_sync_assert_unlocked();lift_mutex_lock(&thread_lock);int slot=me1_current_slot();
  if(slot<0 || !g_started){lift_mutex_unlock(&thread_lock);return;}
- Thread *t=&g_threads[slot];t->result=result;state_set(t,t->detached?TH_FREE:TH_DONE);
+ LiftGuestThread *t=&g_threads[slot];t->result=result;state_set(t,t->detached?TH_FREE:TH_DONE);
  LIFT_DIAG_PRINTF("LIFT_THREAD exit slot=%d result=0x%llx\n",slot,(unsigned long long)result);
  lift_mutex_unlock(&thread_lock);
 #ifdef LIFT_HLE_OBSERVER
