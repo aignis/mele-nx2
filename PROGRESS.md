@@ -2325,3 +2325,16 @@ apt-get -s install xvfb PASS: 14 new packages, 0 upgrades, 0 removals.
 No installation or graphical launch performed; awaiting authorization.
 Local results/hash: out/e3-t5-target1-20261123/{compile-v10.json,link-v8.json,
 binary-v8-sha256.txt,xvfb-simulation-summary.json}.
+
+T5 authorized Xvfb execution (2026-11-23): xvfb installed, 14 new packages,
+0 upgrades/removals. sudo stalled before apt; installation completed using
+wsl -d Ubuntu -u root -- apt-get install -y xvfb; pending sudo was terminated.
+Run11 exact xvfb-run screen arguments: Xvfb PID109243 stalls before readiness.
+Run12 adds -extension GLX -extension DRI3 and LP_NUM_THREADS=2: Xvfb starts
+(DRI3 cannot be disabled warning); adapter reaches Vulkan instance creation,
+then PID109438 stalls. Both kernel stacks show affine_move_task ->
+__sched_setaffinity -> sched_setaffinity. No new PNG, no exit0 demonstrated.
+SIGTERM requested for run11/run12 processes. Old run8 remains residual.
+No WSL restart or E2 process manipulation. Two attempts; stop pending review
+of kernel affinity blockage. Exact root cause unproven; not a video_core failure.
+Evidence including kernel stacks, commands and logs: out/e3-t5-target1-20261123.
