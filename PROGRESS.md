@@ -2534,3 +2534,11 @@ no FTP. Single-descriptor early logging, two-writer scratch probe, heap override
 accounting, init boundary probes and existing libnx crash reporter. Details:
 docs/t8b-switch2-diagnostic-driver.md. Old0B log fits second freopen failure before
 START; exact old errno unrecorded. No claim of fixing the later Vulkan crash.
+
+E3 member-probes diagnostic (2026-11-23), Pending upload by E4:
+out/wt-e3-t8b-diag/dist/me1-t8b-backend-replay-diag.nro,17592376 bytes,
+SHA25683aecbe7c5ca402792799e64e1c4b3dc31558990ca74eea67576e7f65d38254f.
+check_nro PASS;0 undefined/forbidden instructions/consoleInit;no project heap-resize
+calls (stock SDK fallback guarded by heap override). Rasterizer member probes,
+fatal-exit wrappers and stack queries. Evidence:out/e3-t8b-driver-diag-members-20261123;
+retrieve t8b-replay-diag.log and t8-upstream.log after hardware run.
