@@ -25,6 +25,7 @@
 #include <unistd.h>
 #include "lift_guest_arena.h"
 #include "lift_hle_io.h"
+#include "lift_exit_chord.h"
 #include "lift_diag.h"
 
 /* AppletDisplay launch order follows switchbrew/switch-examples,
@@ -361,7 +362,7 @@ int main(void) {
     }
 
 idle:
-    mark("LIFT_READY (press + to exit)");
+    mark("LIFT_READY (press + and - to exit)");
     mark("LIFT_IDLE_LOOP_BEGIN");
     int reported = 0;
 #ifdef LIFT_SHEPARD_TRACE
@@ -373,9 +374,9 @@ idle:
     for (;;) {
         padUpdate(&pad);
         uint64_t hid = padGetButtons(&pad);
-        if (me1_lift_exit_update((hid & HidNpadButton_Plus) != 0,
-                                 (padGetButtonsDown(&pad) & HidNpadButton_Plus) != 0,
-                                 padIsConnected(&pad))) break;
+        if (lift_exit_chord_update(hid, padGetButtonsDown(&pad),
+                                   HidNpadButton_Plus, HidNpadButton_Minus,
+                                   padIsConnected(&pad))) break;
         {
             HidAnalogStickState l = padGetStickPos(&pad, 0), r = padGetStickPos(&pad, 1);
             g_hid_lx = l.x; g_hid_ly = l.y; g_hid_rx = r.x; g_hid_ry = r.y;
