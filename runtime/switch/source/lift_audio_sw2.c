@@ -17,6 +17,8 @@ static AudioOutBuffer device[DEVICE_BUFFERS];
 static uint32_t ticket[DEVICE_BUFFERS], played;
 static unsigned char ticket_valid[DEVICE_BUFFERS];
 static Thread worker;
+static Mutex producer_mutex;
+static int worker_live;
 /* state: 0 not attempted; 1 running; -1 unavailable; 2 starting */
 static int state, stop_requested;
 static uint64_t underruns;
@@ -42,6 +44,7 @@ static void audio_worker(void *arg) {
             if(rc==KERNELRESULT(TimedOut)) continue;
             report_rc("wait",rc);goto failed;
         }
+        if(!count) continue;
         if(count!=1 || !released) {fprintf(stderr,"LIFT_AUDIO invalid_release count=%u\n",count);goto failed;}
         unsigned idx=DEVICE_BUFFERS;
         for(unsigned i=0;i<DEVICE_BUFFERS;i++) if(released==&device[i]) {idx=i;break;}
@@ -66,8 +69,8 @@ failed:
     __atomic_store_n(&state,-1,__ATOMIC_RELEASE);
 }
 static void audio_cleanup(void) {
-    int previous=__atomic_exchange_n(&state,-1,__ATOMIC_ACQ_REL);
-    if(previous!=1 && previous!=-1) return;
+    __atomic_store_n(&state,-1,__ATOMIC_RELEASE);
+    if (!__atomic_exchange_n(&worker_live,0,__ATOMIC_ACQ_REL)) return;
     __atomic_store_n(&stop_requested,1,__ATOMIC_RELEASE);
     threadWaitForExit(&worker);threadClose(&worker);
     Result rc=audoutStopAudioOut();report_rc("stop",rc);audoutExit();
@@ -93,6 +96,7 @@ int lift_audio_open(void) {
     __atomic_store_n(&state,1,__ATOMIC_RELEASE);
     rc=threadStart(&worker);report_rc("thread_start",rc);
     if(R_FAILED(rc)) {threadClose(&worker);goto stop_service;}
+    __atomic_store_n(&worker_live,1,__ATOMIC_RELEASE);
     atexit(audio_cleanup);return 1;
 stop_service:
     __atomic_store_n(&state,-1,__ATOMIC_RELEASE);audoutStopAudioOut();
@@ -108,7 +112,14 @@ void lift_audio_submit(const int16_t *samples,unsigned frames,unsigned channels,
     while(frames && active()) {
         int16_t grain[LIFT_AUDIO_SAMPLES]={0};unsigned n=frames<LIFT_AUDIO_FRAMES?frames:LIFT_AUDIO_FRAMES;
         lift_audio_convert(grain,samples,n,channels,volume);
-        while(active() && !lift_audio_ring_push(&ring,grain)) pause_producer();
+        while(active()) {
+            if (mutexTryLock(&producer_mutex)) {
+                int queued=active() && lift_audio_ring_push(&ring,grain);
+                mutexUnlock(&producer_mutex);
+                if (queued) break;
+            }
+            if (active()) pause_producer();
+        }
         samples+=n*channels;frames-=n;
     }
 }
@@ -116,3 +127,7 @@ void lift_audio_drain(void) {
     uint32_t target=lift_audio_ring_produced(&ring);
     while(active() && (int32_t)(__atomic_load_n(&played,__ATOMIC_ACQUIRE)-target)<0) pause_producer();
 }
+
+#ifdef LIFT_AUDIO_TEST
+void lift_audio_test_shutdown(void) { audio_cleanup(); }
+#endif
