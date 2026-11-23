@@ -2125,3 +2125,15 @@ E3 23-nov: seq96 PC cerrado en ab0c5e2 y auditado desde 4a027f2 sin repetir GPU:
 
 
 E3 23-nov: candidato estatico ARM seq96 listo para revision, sin FTP ni ejecucion Switch. Build fuente042daf7, ID E3-F952-CACHE-ARM-v1-5062232f19a261f6, NRO14503992 B SHA936f16098b32ef877985dee2b46da971e05e45e7e6b799fd94eda8894f8b51f1. 176 unidades/191 entradas de enlace; ELF original/parcheado, cinco palabras libgcc comprobadas, check_nro y positivo/tres negativos estaticos PASS. Generacion: sustituciones exactas,194 negativos y20 mutaciones de diez inserciones efectivas rechazados;18 archivos del overlay comun identicos al generador anterior, sin repetir GPU PC d08f452. Paquete/instrucciones/hashes: out/e3-compute-cache-nro-v3/package-manifest.json y SWITCH-TRIAL.md. Procedencia versionada docs/upstream-compute-cache-arm.md/.json, diff ARM efectivo y logs conservados. SET_SH_REG/DISPATCH_DIRECT reconstruidos; negativos funcionales de desvios HLE/copia/clear aun pendientes. Capacidades/subgrupo efectivo, GuestMemory readback, CACHE_PASS y cierre requieren consola; no backend completo, GC, presion, imagenes ni draws.
+
+### E3 2026-11-23: UUID Linux instalado; enlace pendiente
+
+En rama e3/f952-image-readback y build privado f952: simulacion repetida de
+apt-get install uuid-dev confirma solo uuid-dev 2.39.3-9ubuntu6.6, 0 upgrades y
+0 removals. sudo solicito contraseña y se cancelo sin instalar; instalacion
+completada via wsl -d Ubuntu -u root -- apt-get install uuid-dev, mismo alcance.
+dpkg confirma install ok installed. Logs/comandos/hashes locales en
+out/e3-f952-linux/uuid-install-v1. Sin apt update, shim ni paquetes adicionales.
+Build incremental V8 activo sin limpiar; kernel.cpp ya compilo, superando UUID.
+No equivale a enlace ni ejecucion: consultar resultado terminal V8. Sin mapas,
+readback ni PNG en este checkpoint. Renderer y archivos ajenos intactos.
