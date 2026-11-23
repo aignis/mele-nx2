@@ -561,7 +561,6 @@ void lift_gnm_submit_hook(uint64_t n) {
 extern FILE *lift_fopen_rb_nodir(const char *path, int *is_dir);
 static _Thread_local int g_selfcheck;
 #define NRO_MAXF 64
-static LiftMutex fd_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_FD);
 static FILE *g_files[NRO_MAXF];
 static LiftMutex fd_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_FD);
 static unsigned g_open_logged;

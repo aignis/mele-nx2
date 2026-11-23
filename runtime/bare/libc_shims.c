@@ -9,6 +9,7 @@
  */
 
 #include <stdint.h>
+#include <string.h>
 #include "hle_call.h"
 
 #if defined(ME1_FIOS_TEST)
@@ -43,6 +44,7 @@ extern uint8_t guest[];
 
 /* Cooperative threads (runtime/bare/threads.c, threads.S). */
 void me1_yield(void);
+void me1_time_yield(uint64_t value);
 #include "hle_service_locks.h"
 int me1_current_slot(void);
 void me1_log(const char *s, uint64_t v);
@@ -62,7 +64,7 @@ int me1_sema_wait(int id, int tries);
 typedef struct heap_blk { uint64_t size; struct heap_blk *next; } heap_blk;
 extern const uint8_t toc_blob_start[];
 extern const uint8_t toc_blob_end[];
-#if !defined(__aarch64__)
+#if !defined(__aarch64__) && !defined(ME1_SERVICE_TEST)
 /* Host build (tools/check_hle_libc.py): the runtime-side symbols do not exist there. */
 const uint8_t toc_blob_start[1], toc_blob_end[1];
 const char filelist_start[1], filelist_end[1];

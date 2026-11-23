@@ -2272,3 +2272,13 @@ before ctx_switch/call_guest_thread; sampler getters and HLE depth use atomics.
 Native guest threads, quota TLS migration and integration with bridge_lock
 remain later gates. Unit/SDK/game validation is in progress.
 No integration/me1, lift_vc_*, NRO or FTP changes.
+
+Step2b contracts-v5 PASS:30 host/AArch64 checks including FIOS+real FD
+operations, close/read lifetime, directories/ops, recursive guest mutex/cond,
+guard, event deletion/reuse, RNG serialization, native metadata/key/semaphore
+stress and sampler getters invoked by signal while thread_lock is held.
+Adversarial retained service locks, unlocked FD lifetime, blocking entries
+and locking sampler getters all fail as intended. SDK-v2 compiles the4
+changed production objects with0 prohibited instructions; private Thread type
+renamed LiftGuestThread to avoid the libnx native Thread typedef. Final
+repeat after tightening the closed-FD assertion and full game gate pending.
