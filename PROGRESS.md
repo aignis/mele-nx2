@@ -2217,3 +2217,12 @@ Six devkitA64 objects compile with0 prohibited instructions (switch-objects-v1);
 final checks after atomic label publication and full game gate still pending.
 Details/Step2b+Step3 limits: tests/lift_sync/README.md. Evidence under
 /home/icasula/e1-step2a-evidence/. No integration/videocore edits, NRO or FTP.
+
+Step2a first production build4c14cd5 reached blocks165/flip0 and then held
+flat for92.999956s. Linked PC resolves to __lll_lock_wait. Existing host_libc
+adapter redirects me1_heap_top -> lift_heap_top; initialization was querying
+that getter while holding its own new mutex. Controlled fix changes only
+lift_heap.c production code: publish top under the heap lock, read its atomic
+snapshot without locking. The unit mock now reproduces the real adapter;
+retaining the getter lock is an explicit expected-failing negative. Final
+contracts-top-fix PASS results and corrected game gate to follow.

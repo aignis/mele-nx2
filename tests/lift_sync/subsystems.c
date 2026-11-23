@@ -28,7 +28,8 @@ static uint64_t call(const char *n,uint64_t d,uint64_t s,uint64_t x,uint64_t c,u
  uint64_t a[38]={0},out=~0ull;a[5]=d;a[4]=s;a[3]=x;a[2]=c;a[10]=r8;
  CHECK(lift_videoout_dispatch(n,a,&out)||lift_equeue_dispatch(n,a,&out));return out;
 }
-uint64_t me1_heap_top(void){return 0x10001000;}
+extern uint64_t lift_heap_top(void);
+uint64_t me1_heap_top(void){uint64_t p=lift_heap_top();return p ? p : 0x10001000;}
 uint64_t hle_dispatch(const char*n,const uint64_t*a){(void)n;(void)a;abort();}
 int me1_has_runnable_other(void){return 1;}
 void me1_yield(void){
