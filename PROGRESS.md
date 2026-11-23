@@ -2358,3 +2358,13 @@ No corpus/runtime promotion, FTP or Horizon execution. Independent review pendin
 - Paquete y 189 snapshots comprobados independientemente. Ver docs/combined-game-nro-review.md y HORIZON.md; pendientes revision y ejecucion Horizon conjunta, frame/menu y contrato CPU/ABI/HLE completo.
 
 - review-manifest final SHA256 3028570352018e3d311ab2bfa27a378f04802a745ca4f08d87f46d5742ec2683; 896 artefactos verificados, guia UTF-8; manifiesto inicial conservado.
+
+
+## E1 - Endurecimiento aislado del comparador combinado (23-nov)
+- Rama e1/combined-log-hardening: solo comparador, controles y documentacion; sin recompilar ni tocar NRO/renderer/runtime.
+- Rechaza NUL, UTF-8 invalido, ultima linea sin LF, registros COMBINED incompletos/desconocidos/identidad mixta, contexto nulo y *_UNMAPPED.
+- Positivo E3 conserva su JSON; 13 negativos anteriores conservados y 3 nuevos rechazados (16/16). CLI sobre cuatro fixtures E3 y siete variantes: 11/11.
+- Evidencia separada out/combined-log-hardening-review; preservation.json verifica los 896 artefactos originales y NRO SHA665fcb9757ff2555d418f2b8932e7269846e1253b669c6d96f113b67eaf1d534 sin cambios.
+- docs/combined-log-hardening.md explica limites: sin marcador completo no se detecta todo corte en frontera de linea valida ni perdida de muestras opcionales; CPU_PROGRESS_ONLY no acredita Horizon/frames/cierre.
+- No ejecucion Horizon, transferencia ni promocion. El FAIL dirigido de #372 permanece independiente.
+- Manifiesto del comparador: 6ead3dc1e704eb57a759bea67a572966433f7c7bff39420ed004c66600a2e104; 32 artefactos sellados y verificados.
