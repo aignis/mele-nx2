@@ -19,7 +19,7 @@ if '--resume' not in sys.argv:
  link=[replacements.get(x,str(root/'t5_fullcap.o') if '/adapter-tu-' in x and x.endswith('t5_fullcap.o') else x) for x in link]
  link[link.index('-o')+1]=str(root/'t5_srt_parity')
  r=subprocess.run(link,cwd=build,capture_output=True,text=True);(root/'final-link.log').write_text(r.stdout+r.stderr);assert r.returncode==0
- 
+
 results=json.loads((root/'capture-results.json').read_text()) if '--resume' in sys.argv else []
 for frame,manifest,expected in [('1686',base/'generic-1686-v1/manifest.json','ca4db6451f369b0a3ae77b18b5d2d6b893775b23c7dc06f6e9b1b979cd4ada99'),('2268',base/'capture/manifest-ext4.json','faf4ab8437bc1e2263ce9319f45f159857d2c5d5f3504537005ca30f67dd5a93')]:
  for mode in ['compare','portable']:
@@ -36,6 +36,3 @@ for frame,manifest,expected in [('1686',base/'generic-1686-v1/manifest.json','ca
   record=dict(frame=frame,mode=mode,exit=r.returncode,command=command,hashes=hashes,expected=expected,stats=stats[-1:] )
   results.append(record);(root/'capture-results.json').write_text(json.dumps(results,indent=2));print(record,flush=True)
   assert r.returncode==0 and stats and stats[-1][1]=='0' and (mode=='compare' or expected in hashes.values())
-
-
-

@@ -12,4 +12,3 @@ for file in ['results.json','instruction-counts.json','check-nro.log','patch-lib
 shutil.copy2(r/'capture-results.json',out/'capture-results.json')
 (out/'summary.json').write_text(json.dumps(summary,indent=2));(project/'dist').mkdir(exist_ok=True);shutil.copy2(t/'nro/me1-t8-videocore-replay.nro',project/'dist/me1-t8-videocore-replay.nro')
 print(json.dumps(summary,indent=2))
-

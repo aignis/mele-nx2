@@ -73,4 +73,3 @@ bool PersistentSrtInfo::Deserialize(Serialization::Archive& ar) {
 '''+x[b:]
  save(rel,x)
  runtime=Path(__file__).with_name('t8_srt_runtime.h').read_text();save('shader_recompiler/ir/passes/srt_runtime.h',runtime)
-
