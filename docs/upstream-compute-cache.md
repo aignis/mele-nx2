@@ -4,7 +4,7 @@ Actualizacion vigente: out/e3-compute-cache-original-metadata-v6 y gate-original
 
 Base documental reconciliada 5744f4e, worktree V:/masseffect/me1-sw2/out/wt-e3-vcore. Fuente inmutable f952ac205b8b31f52e47c37a15e0b22b9558f2aa. Switch v4 y originales conservados; firmware/OunceVK siguen desconocidos en docs/switch-gpu-trial-report.md. El plan draw->compute->draw queda posterior; no se amplia a draw82.
 
-## Evidencia vigente
+## Detalle historico del primer checkpoint (v3; vigente: v6 al final)
 
 Gate out/e3-compute-cache-gate-headless-v3/results.json: positivo y cinco negativos PASS. Ejecucion PC de la misma seq96 y fixture SHAKE: Liverpool consume SET_SH_REG+DISPATCH_DIRECT propios del banco, Rasterizer::DispatchDirect obtiene el pipeline de PipelineCache, BindBuffers hace tres ObtainBuffer del BufferCache no sparse y emite un vkCmdDispatch real. Contadores observados: dispatch1/binds1/obtains3/compiles1, tres writebacks; grid32640x1x1/workgroup64x1x1. Traduccion de 64 B GCN en el CPU donde se ejecuta el banco, no carga el SPIR-V v4 ni hace copia HLE.
 
@@ -38,7 +38,7 @@ Desde este worktree, prerequisitos congelados del corte anterior:
 
 El build vigente se cerro incrementalmente agregando spin_lock/recursive_lock/tiling/regs y glslang externos al primer enlace: comandos individuales exactos en compile-results.json/link.rsp; el script incorpora ya esa clausura para reconstruccion limpia. Antes de acreditar otro build exigir el mismo gate y hashes.
 
-Pendiente ARM64/NRO: el pass SRT historico contiene implementacion x86 y un aborto ARM aun con roots vacias. Hay que portar la porcion inline independiente de arquitectura manteniendo rechazo de SRT dinamico, compilar los mismos componentes en ARM64 y sus dependencias portables, adaptar el loader/headless sin SDL, registrar subgrupo real y cierre. Todavia no hay NRO de esta ruta ni transferencia ni resultado Switch. Este checkpoint no sustituye runtime/F22/CAPS y no acredita renderer completo. No contiene imagenes: no corresponde PNG de la fixture de datos.
+Pendiente ARM64/NRO en este primer checkpoint (resuelto despues el pass, build ARM aun pendiente): el pass SRT historico contiene implementacion x86 y un aborto ARM aun con roots vacias. Hay que portar la porcion inline independiente de arquitectura manteniendo rechazo de SRT dinamico, compilar los mismos componentes en ARM64 y sus dependencias portables, adaptar el loader/headless sin SDL, registrar subgrupo real y cierre. Todavia no hay NRO de esta ruta ni transferencia ni resultado Switch. Este checkpoint no sustituye runtime/F22/CAPS y no acredita renderer completo. No contiene imagenes: no corresponde PNG de la fixture de datos.
 
 ## Identidad original y pass portable (23-nov)
 
@@ -53,3 +53,14 @@ Una comprobacion independiente de los seis eventos Protect valida4080 paginas4Ki
 Comandos vigentes: python scripts/export_f952_cache_inputs.py --out out/e3-cache-inputs-original-metadata; python scripts/build_f952_compute_cache.py --adapt --link --out out/e3-compute-cache-original-metadata-v6; python scripts/verify_f952_compute_cache.py --exe out/e3-compute-cache-original-metadata-v6/compute-cache.exe --out out/e3-compute-cache-gate-original-metadata-v6; python scripts/test_f952_compute_memory.py --out out/e3-compute-memory-contract-original-metadata-v6.
 
 La clausura ARM64 esta en preparacion independiente. No hay resultado Switch de esta ruta ni NRO aceptado aun. El contrato PM4 de este banco solo cubre los dos paquetes construidos SET_SH_REG/DISPATCH_DIRECT: otros accesos directos Liverpool, seguimiento CPU vivo, coherencia general, repeticion, presion, GC, imagenes y draws siguen pendientes.
+
+
+## Cierre de revision PC sin repetir ejecuciones (23-nov)
+
+Revision de partida 4a027f2; implementacion PC cerrada ab0c5e2. `python scripts/audit_f952_compute_checkpoint.py` vuelve a comprobar 461 hashes de archivos, fuentes, objetos y respuestas del manifiesto vigente, los seis resultados/markers del gate v6 y la cobertura exacta Protect: seis eventos Read, 4.080 paginas distintas, cero duplicados. Resultado: `out/e3-compute-cache-review-resume/audit.json`. No ejecuta GPU ni recompila el banco PC.
+
+Los controles solicitados quedan acotados al fixture congelado: backing host separado fuera del dominio guest32; predicados originales HLE/copia/clear conservados y seleccion abortada; permisos y cobertura verificados antes del dispatch y tras fence; mutacion/alias rechazados; unica escritura secuencial al destino por GuestMemory tras fence dispatch y transferencia. El resultado se obtiene de GuestMemory mediante Rasterizer::ReadMemory con Liverpool activo. Tres escrituras cubren los 8.355.840 bytes y conservan el SHA-256 esperado y A/B v4. Los once controles host y cinco negativos GPU/preflight estan conservados, sin atribuir GPU a los fences simulados host.
+
+La proteccion es auditoria de rangos/permisos sobre memoria inmutable, no proteccion OS ni coherencia CPU viva. Los negativos de predicados no ejecutan shaders alternativos: la conservacion/aborto se revisa en el overlay generado; solo seq96 se ejecuta por GPU. No hay prueba de recuperacion tras rechazo, GC, presion, otros PM4, imagenes/draws o backend completo.
+
+Al retomar, no habia proceso compilador activo ni results.json/ELF/NRO ARM v3. La compilacion anterior quedo interrumpida despues de emit_spirv_select.cpp; se reanuda con objetos cacheados mediante `wsl -d Ubuntu --cd /mnt/v/masseffect/me1-sw2/out/wt-e3-vcore python3 scripts/build_f952_compute_nro.py --out out/e3-compute-cache-nro-v3`. No se acepta ni transfiere un NRO hasta terminar enlace, parche libgcc, check_nro y paquete/procedencia. Scripts de preparacion versionados en 4a027f2; ninguna ejecucion Switch de esta ruta acreditada.

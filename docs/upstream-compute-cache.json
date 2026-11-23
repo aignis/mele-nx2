@@ -1918,5 +1918,20 @@
       "equal": true,
       "sha256_lf": "772cae89323509aeca4aa571518ad3a6b8b7f73381c9688fbad855919fcc611f"
     }
+  },
+  "resume_review": {
+    "base_revision": "4a027f2",
+    "PC_implementation_revision": "ab0c5e2",
+    "audit_command": [
+      "python",
+      "scripts/audit_f952_compute_checkpoint.py"
+    ],
+    "audit_path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-review-resume\\audit.json",
+    "checked_hashes": 461,
+    "protect_pages": 4080,
+    "gpu_reexecuted": false,
+    "nro_accepted": false,
+    "nro_build_resumed": true,
+    "nro_transferred": false
   }
 }

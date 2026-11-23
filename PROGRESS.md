@@ -2119,3 +2119,6 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - BinaryInfo original32 B restaurado como identidad PipelineCache/HLE: shader_hash0xd0b46c74. Codigo64 B y metadata extraidos sin huecos inventados, procedencia exacta en docs/upstream-compute-cache.json.
 - PassInfo/FlattenExtendedUserdataPass conservados por bytes; andamiaje JIT x86 retirado, SRT dinamico sigue rechazado.
 - Confirmadas4080 paginas4KiB Read exactas, fuente/destino; counters sin wrap. ARM64/NRO aun en preparacion; sin nuevas ejecuciones Switch ni cambios de runtime.
+
+
+E3 23-nov: seq96 PC cerrado en ab0c5e2 y auditado desde 4a027f2 sin repetir GPU: 461 hashes concordantes, positivo/cinco negativos v6, once controles host; Protect exacto de4.080 paginas Read. Reproduccion: scripts/audit_f952_compute_checkpoint.py; detalle/limites docs/upstream-compute-cache.md/.json y resultado out/e3-compute-cache-review-resume/audit.json. Readback GuestMemory completo8.355.840 B SHA06884e7b2adcd5db6c8a6f7f9ebb2a66e10e5e59f116dc70800b72e511917253, A/B v4. No CPU vivo, GC, presion, draws ni backend completo. Build ARM v3 hallado interrumpido sin NRO; reanudado usando objetos cacheados, pendiente enlace/estaticos/procedencia antes de revision y transferencia. Ningun resultado Switch nuevo.
