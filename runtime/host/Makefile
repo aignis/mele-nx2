@@ -26,7 +26,7 @@ HOST_COUNTER_SED := 's/cntpct_el0/cntvct_el0/g'
 # name -> source; compiled with CFLAGS unless listed in GENSRC (generated, warnings off)
 OBJS := main lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatch_support lift_placeholders lift_guest_arena lift_hle_platform \
         guest_call dispatch_guest sw_trampoline bink_yield oodle_hle \
-        sw_libc_shims sw_libm_shims sw_heapwatch lift_threads sw_threads_asm sw_gnm_driver filelist_blob \
+        sw_libc_shims sw_libm_shims sw_heapwatch lift_threads lift_spin_yield sw_threads_asm sw_gnm_driver filelist_blob \
         shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
 # Use the bounded platform HLE for pad/audio/user service by default.  The inline
 # bare pad shim clears 128 bytes although OrbisPadData is 120 bytes.
@@ -84,6 +84,9 @@ $(BUILD)/lift_%.o: $(BUILD)/lift_%.c | $(BUILD)
 $(BUILD)/lift_%.o: $(SRC)/lift_%.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/lift_dispatch_support.o: $(SRC)/lift_dispatch_support.S | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+# run26 code_135 uses the preserving yield stub also linked by the NRO.
+$(BUILD)/lift_spin_yield.o: $(SRC)/lift_spin_yield.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/guest_call.o: $(BARE)/guest_call.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@

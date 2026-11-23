@@ -1,0 +1,59 @@
+{
+  "source_revision": "9ca95d7c9f5d4d0e7688b082d151c139ff378251",
+  "build_quota": 4096,
+  "reused_build": "/mnt/v/masseffect/me1-sw2/out/t1-run26-baseline-20261123-attempt4/build",
+  "host_adapter": "runtime/host at 9ca95d7; no Horizon renderer or native keyboard",
+  "map": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/wt-e1-integrated-ui-movie/runtime/switch/build-runtime-lift-c42-toc-yield-integrated-ui-movie-gfx/runtime-lift-c42-toc-yield-integrated-ui-movie-gfx.map",
+    "sha256": "ac082dd5111c18d8bdce7208be7639d55e0050bd2b7b45ae3c598f26e119dd13"
+  },
+  "build_rc": 0,
+  "build_seconds": 99.39871899399441,
+  "elf_sha256": "199385e4de981fdb91a792223f6bc31d0ebe13b43e7ceac3ea3aa373131459bb",
+  "elf_quota": 4096,
+  "qemu_command": [
+    "qemu-aarch64-static",
+    "-cpu",
+    "max",
+    "-E",
+    "ME1_ENTRY=0x80",
+    "-E",
+    "ME1_YIELD_QUOTA=4096",
+    "-E",
+    "ME1_HLE_LIMIT=200000000",
+    "-E",
+    "ME1_STOP_AT_PLACEHOLDER=0",
+    "-E",
+    "ME1_GUEST_IMAGE=/mnt/v/masseffect/me1-sw2/out/lift/guest_image.bin",
+    "-E",
+    "ME1_HEAP_ALLOC=1",
+    "-E",
+    "ME1_RENDER_STATS=1",
+    "/mnt/v/masseffect/me1-sw2/out/t1-run26-baseline-20261123-attempt4/build/lift-host"
+  ],
+  "timeout_seconds": 120,
+  "timeout": true,
+  "qemu_rc": 124,
+  "qemu_seconds": 120.03737712299335,
+  "effective_quota_logged": [
+    "4096"
+  ],
+  "status": "BASELINE_GATE_NOT_PASSED_NO_VARIANTS",
+  "build.log": {
+    "sha256": "1c460b4bf7deb95dfd68cb9b3a53e23c97d7122c3cd5d063ea305507746a5357",
+    "bytes": 3097
+  },
+  "qemu.log": {
+    "sha256": "64376a6b074c8f5eaabfa4c9247bd671fd2fe257110b4359dd4872df5b799d8a",
+    "bytes": 373963
+  },
+  "last_submit_flip": 513,
+  "selector_or_keyboard": "NOT_ATTESTED_WITHIN_120S_NEUTRAL_INPUT",
+  "input": "neutral; ME1_PAD_SCRIPT unset",
+  "terminal_fault_observed": false,
+  "stop_reason": "harness sends SIGINT at 120s; host_stop exits124",
+  "cpu_input_count": 466,
+  "evidence_path": "V:\\masseffect\\me1-sw2\\out\\t1-run26-baseline-20261123-attempt6",
+  "host_adapter_delta": "Link existing run26 lift_spin_yield.S in host Makefile; CPU/runtime sources unchanged; no Horizon renderer/native keyboard",
+  "cpu_inventory_sha256": "497c7469e57e57f3cd7a2e3ff719824c4d0997cd25ca87897625f5c0f9ea25d2"
+}

@@ -1769,3 +1769,23 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - Se integró el diagnóstico de E2 `38cff94` como `8c94c8e`. El banco AArch64 del árbol combinado reprodujo 30 rutas GPU y 10 respaldos simulados, la rotación y el primer motivo en RAM, y una sola apertura al volcar con DIAG OFF. Evidencia en `out/integrated-ui-movie-check/qemu-movie.txt`.
 - En el renderer final de PC, la secuencia 001, 002, 003 descartado y 004 conserva tres conversiones GPU, compute-only en 003 y el hash `75ed7482…` en 004. Los rechazos forzados por configuración e inicialización conservan `36defbd1…` y registran razones distintas. Tras integrar el diagnóstico vuelven a coincidir los 12 targets y el presentado de ambos menús. Evidencia en `out/integrated-ui-movie-check/final-movie-check.txt`.
 - NRO combinado local `out/integrated-ui-movie-check/runtime-lift-c42-toc-yield-integrated-ui-movie-gfx.nro` (133.316.664 B, SHA-256 `ed6acef93daf8c2b44087e16694f818d66c1d08dd020b60bc79df08bfae0aa26`). Pasó `check_nro.py` y el escaneo de instrucciones dio cero coincidencias. Copia cotejada por SHA-256. FTP y SD intactos.
+
+
+## E1 ? T1 baseline compilado y ejecutado, 23-nov-2026
+
+Creada y publicada integration/me1 desde9ca95d7c9f5d4d0e7688b082d151c139ff378251, en out/wt-e1-integration. Sin tocar los cambios ajenos de la ra?z. Preparaci?n anterior cerrada en e1/stall-quota-input-recipe-20261123,9f7222c99d6347029709875709a7e30b2ed19d94; borrador STALL sustituido, no ejecutado.
+
+Compilado runtime Linux/AArch64 de9ca95d7 con OODLE=1,HEAP=1,IO_HLE=1,RENDER_STATS=1,cuota4096 y reenlazados los466 objetos CPU del mapa hist?rico run26 (incluye guest_modules_synth y code_135 spin). No se reemiti? ni reensambl? el corpus. El banco host no enlazaba lift_spin_yield_asm requerido por code_135: runtime/host/Makefile a?ade el stub existente que ya enlazaba el NRO, sin alterar fuentes CPU/runtime. No es un NRO Horizon ni usa renderer/teclado nativos; RENDER_FLIP acredita an?lisis de paquetes, no imagen visible.
+
+| Variante | SHA/par?metro | Cuota ELF / efectiva al arrancar | Selector/teclado y ?ltimo hito |
+|---|---|---|---|
+| Baseline run26, adaptador host | fuente9ca95d7; ELF199385e4de981fdb91a792223f6bc31d0ebe13b43e7ceac3ea3aa373131459bb; define4096 | 4096 /4096, getenv ME1_YIELD_QUOTA=4096 y log LIFT_YIELD_QUOTA4096 | No acreditado en120s con entrada neutra; imagen41.426.944B, imports rc0, entry0x80,18 workers y SubmitFlip513/0x201. SIGINT del harness al agotar presupuesto, salida124; sin fault terminal registrado. |
+| (a) cuota1000 | No compilada/aplicada | No medida | Detenida por gate baseline no superado |
+| (b) corpus ABI2 | No compilada/aplicada | No medida | Detenida por gate baseline no superado |
+| (c) PF/OF | No compilada/aplicada | No medida | Detenida por gate baseline no superado |
+| (d) FPCR/FPSR | No compilada/aplicada | No medida | Detenida por gate baseline no superado |
+| (e) TLS runtime_thread | No compilada/aplicada | No medida | Detenida por gate baseline no superado |
+
+No hay evidencia de cuelgue en513: termina por presupuesto; ?ltimo HLE publicado memcpy al interrumpir no identifica causa. Sin ME1_PAD_SCRIPT ni presentaci?n real no se acredita navegaci?n o selector por inspecci?n de flips. El resultado limita este banco/ventana; no demuestra que el baseline sea incapaz de alcanzar el hito con otro presupuesto/entradas. Se cumple la orden de detener variantes si el baseline no acredita selector/teclado; no se ha aislado cambio culpable.
+
+Reproducci?n: `python3 scripts/run_t1_baseline_qemu.py --revision 9ca95d7c9f5d4d0e7688b082d151c139ff378251 --out DIRECTORIO_NUEVO --seconds 120` desde WSL. El script llama expl?citamente make all y crea el directorio antes de generar lift_threads.c; usa QEMU max, imagen hist?rica y cuota4096 expl?cita. Resultado resumido docs/t1-run26-qemu-results-20261123.json; comandos ?ntegros, hashes466, build.log y qemu.log en out/t1-run26-baseline-20261123-attempt6. Build rc0,99,399s; QEMU120,037s. Se reutilizaron los objetos compilados en attempt4, declarados en result.json. Intentos1..5 conservados: Git Windows desde WSL, target impl?cito Oodle, directorio previo, stub sin enlazar y edici?n del retorno de carro literal del Makefile (restaurada byte a byte antes de aplicar el delta m?nimo). No se promovi? ning?n intento fallido. Ning?n NRO construido o transferido.
