@@ -62,6 +62,12 @@ OBJS += lift_heap lift_heap_core
 endif
 # EXTRA_CFLAGS: e.g. -DHOST_STACK_SIZE=1048576 -DLIFT_STACK_PROBE
 CFLAGS += $(EXTRA_CFLAGS)
+# T1 host-only liveness counters; all variants use the same observer.
+T1_PROGRESS ?= 0
+ifeq ($(T1_PROGRESS),1)
+OBJS += t1_progress
+LDFLAGS += -Wl,--wrap=me1_diag_block
+endif
 OFILES := $(addprefix $(BUILD)/,$(addsuffix .o,$(OBJS)))
 
 .PHONY: all clean run
@@ -69,6 +75,9 @@ all: $(TARGET)
 
 $(BUILD):
 	@mkdir -p $@
+
+$(BUILD)/t1_progress.o: t1_progress.c | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(BUILD)/main.o: main.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@

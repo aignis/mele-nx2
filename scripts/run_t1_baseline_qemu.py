@@ -1,4 +1,4 @@
-"""Build and run the unchanged 9ca95d7 host bench with run26 CPU objects."""
+"""Build run26 CPU/runtime with periodic CROSS and bounded QEMU milestone/liveness gates."""
 import argparse
 import hashlib
 import json
@@ -19,13 +19,98 @@ def sha(path):
     return h.hexdigest()
 
 
+class Progress:
+    """Conservative gates: require live block samples for STALL, successful opens for assets."""
+    def __init__(self, now):
+        self.blocks = self.flip = 0
+        self.last_block = self.last_flip = now
+        self.last_sample = None
+        self.sample_seq = -1
+        self.marker = None
+        self.tail = ""
+        self.fault = None
+        self.pad_edges = []
+
+    def consume(self, text, now):
+        for sample, main, workers in re.findall(r"HOST_SAMPLE n=(\d+) slot=-?\d+ blocks_main=(\d+) blocks_workers=(\d+)", text):
+            if int(sample) <= self.sample_seq:
+                continue
+            self.sample_seq = int(sample)
+            self.last_sample = now
+            total = int(main) + int(workers)
+            if total > self.blocks:
+                self.blocks, self.last_block = total, now
+        for flip in re.findall(r"(?:SubmitFlip n=0x([0-9a-f]+)|RENDER_FLIP id=(\d+))", text):
+            value = int(flip[0], 16) if flip[0] else int(flip[1])
+            if value > self.flip:
+                self.flip, self.last_flip = value, now
+        for line in text.splitlines():
+            if "PAD_SCRIPT t=" in line and "mask=0x4000" in line and line not in self.pad_edges:
+                self.pad_edges.append(line)
+            if self.marker is None:
+                if "IME_NAME opened" in line:
+                    self.marker = dict(kind="IME_OPEN", line=line[:500], seconds=now, flip=self.flip)
+            if any(token in line for token in ("HOST_BLOCK_FAULT", "HOST_INDIRECT_UNMAPPED", "qemu: uncaught target signal")):
+                self.fault = line[:500]
+        combined = self.tail + text
+        match = re.search(r"\[fios\]\s+FHOpenSync\s+OK\s+(\S*BIOG_HMM_[^\s]+)", combined, re.I)
+        if self.marker is None and match:
+            self.marker = dict(kind="CHARACTER_ASSET_OPEN_OK_NOT_VISUAL", line=match.group(0).replace("\n", " | ")[:500], seconds=now, flip=self.flip)
+        self.tail = combined[-2048:] + "\n"
+
+    def decision(self, now, stall_seconds=60):
+        if self.fault:
+            return "FAULT"
+        if self.marker:
+            return "PASS"
+        # Missing/stale samples must never turn zero block counters into a fake stall.
+        if self.last_sample is not None and now-self.last_sample <= 5 and now-max(self.last_block, self.last_flip) >= stall_seconds:
+            return "STALL"
+        return None
+
+
+def monitor(proc, logfile, seconds):
+    start = time.monotonic()
+    progress = Progress(0)
+    pending = ""
+    status = None
+    with logfile.open(errors="replace") as reader:
+        while True:
+            now = time.monotonic()-start
+            pending += reader.read()
+            lines = pending.split("\n")
+            pending = lines.pop()
+            progress.consume("\n".join(lines), now)
+            status = progress.decision(now)
+            if status or proc.poll() is not None or now >= seconds:
+                break
+            time.sleep(0.25)
+    if status is None:
+        status = "TIMEOUT" if now >= seconds else "EXIT_WITHOUT_MILESTONE"
+    if proc.poll() is None:
+        os.killpg(proc.pid, signal.SIGINT)
+        try:
+            proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGKILL)
+            proc.wait()
+    return dict(status=status, last_flip=progress.flip, last_blocks=progress.blocks,
+        last_block_seconds=progress.last_block, last_flip_seconds=progress.last_flip,
+        last_sample_seconds=progress.last_sample, milestone=progress.marker, fault=progress.fault,
+        pad_cross_edges=progress.pad_edges, observed_seconds=now, qemu_rc=proc.returncode)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--reuse-build", type=Path, help="Reuse only this baseline build; never use variant objects")
-    parser.add_argument("--seconds", type=int, default=120)
+    parser.add_argument("--seconds", type=int, default=900)
     parser.add_argument("--revision", required=True, help="Git Windows rev-parse HEAD; WSL cannot read Windows worktree gitdir")
+    parser.add_argument("--quota", type=int, choices=(1000,4096), default=4096)
     args = parser.parse_args()
+    assert 0 < args.seconds <= 900
+    if args.reuse_build and args.quota != 4096:
+        parser.error("quota variants require a fresh build directory")
     root = Path(__file__).resolve().parents[1]
     shared = root.parent.parent
     historical = shared / "out/wt-e1-integrated-ui-movie"
@@ -36,10 +121,10 @@ def main():
     build = args.reuse_build or args.out / "build"
     build.mkdir(exist_ok=bool(args.reuse_build))
     result = dict(source_revision=args.revision,
-        build_quota=4096, reused_build=str(args.reuse_build) if args.reuse_build else None, host_adapter="runtime/host at 9ca95d7; no Horizon renderer or native keyboard",
+        build_quota=args.quota, reused_build=str(args.reuse_build) if args.reuse_build else None, host_adapter="runtime/host at 9ca95d7; no Horizon renderer or native keyboard",
         cpu_inputs=[dict(path=p, sha256=sha(p)) for p in cpu], map=dict(path=str(mapfile), sha256=sha(mapfile)))
     command = ["make", "-j4", "all", "BUILD="+str(build), "ARTIFACT_ROOT="+str(historical), "CORPUS="+" ".join(cpu),
-        "OODLE=1", "HEAP=1", "RENDER_STATS=1", "IO_HLE=1", "EXTRA_CFLAGS=-DLIFT_YIELD_QUOTA=4096"]
+        "OODLE=1", "HEAP=1", "RENDER_STATS=1", "IO_HLE=1", "T1_PROGRESS=1", "EXTRA_CFLAGS=-DLIFT_YIELD_QUOTA="+str(args.quota)]
     result["build_command"] = command
     start = time.monotonic()
     with (args.out / "build.log").open("w") as log:
@@ -62,9 +147,10 @@ def main():
             if ptype == 1 and va <= address < va+filesz:
                 result["elf_quota"] = struct.unpack_from("<I", raw, off+address-va)[0]
                 break
-        assert result["elf_quota"] == 4096
-        envs = dict(ME1_ENTRY="0x80", ME1_YIELD_QUOTA="4096", ME1_HLE_LIMIT="200000000", ME1_STOP_AT_PLACEHOLDER="0",
-            ME1_GUEST_IMAGE=str(shared / "out/lift/guest_image.bin"), ME1_HEAP_ALLOC="1", ME1_RENDER_STATS="1")
+        assert result["elf_quota"] == args.quota
+        envs = dict(ME1_ENTRY="0x80", ME1_YIELD_QUOTA=str(args.quota), ME1_HLE_LIMIT="200000000", ME1_STOP_AT_PLACEHOLDER="0",
+            ME1_GUEST_IMAGE=str(shared / "out/lift/guest_image.bin"), ME1_HEAP_ALLOC="1", ME1_RENDER_STATS="1", ME1_SAMPLE_MS="1000",
+            ME1_PAD_SCRIPT="+".join(f"{t}-{t+1}:0x4000" for t in range(30, 901, 40)))
         command = ["qemu-aarch64-static", "-cpu", "max"]
         for key, val in envs.items():
             command += ["-E", key+"="+val]
@@ -74,20 +160,12 @@ def main():
         start = time.monotonic()
         with (args.out / "qemu.log").open("w") as log:
             proc = subprocess.Popen(command, cwd=root, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-            try:
-                result["qemu_rc"] = proc.wait(timeout=args.seconds)
-            except subprocess.TimeoutExpired:
-                result["timeout"] = True
-                os.killpg(proc.pid, signal.SIGINT)
-                try:
-                    result["qemu_rc"] = proc.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                    result["qemu_rc"] = proc.wait()
+            result.update(monitor(proc, args.out / "qemu.log", args.seconds))
         result["qemu_seconds"] = time.monotonic()-start
         text = (args.out / "qemu.log").read_text(errors="replace")
         result["effective_quota_logged"] = re.findall(r"LIFT_YIELD_QUOTA (\d+)", text)
-        result["status"] = "BASELINE_EXECUTED_REVIEW_LOG_NO_VARIANTS"
+        if result["effective_quota_logged"] != [str(args.quota)]:
+            result["status"] = "INVALID_EFFECTIVE_QUOTA"
     for file in ("build.log", "qemu.log"):
         if (args.out / file).exists():
             result[file] = dict(sha256=sha(args.out/file), bytes=(args.out/file).stat().st_size)
