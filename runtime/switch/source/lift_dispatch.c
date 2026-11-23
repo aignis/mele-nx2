@@ -295,7 +295,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     }
 #ifdef LIFT_VIDEOCORE
     int vc_capture = lift_vc_bridge_capture_submit(name, A, guest, LIFT_GUEST_SIZE);
-    if (vc_capture < 0) { fprintf(stderr, "LIFT_VC_CAPTURE_FAILED %s\n", name); shim_ret = (uint64_t)-1; return; }
+    if (vc_capture < 0) { fprintf(stderr, "LIFT_VC_CAPTURE_FAILED %s\n", name); call->result.value = (uint64_t)-1; return; }
 #endif
     if (fl & (F_MEMCPY | F_MEMSET | F_MEMMOVE)) {
         /* same semantics as the bare shims (range check on both sides, then the native ARM64 routine) without
@@ -323,12 +323,12 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         else call->result.value = hle_dispatch_frame(name, A, &call->result);
     }
 #ifdef LIFT_VIDEOCORE
-    if (vc_capture && shim_ret) lift_vc_bridge_submit_failed();
-    if ((fl & (F_MEMCPY | F_MEMMOVE | F_MEMSET)) && shim_ret == A[5] &&
+    if (vc_capture && call->result.value) lift_vc_bridge_submit_failed();
+    if ((fl & (F_MEMCPY | F_MEMMOVE | F_MEMSET)) && call->result.value == A[5] &&
         A[5] < LIFT_GUEST_SIZE && A[3] <= LIFT_GUEST_SIZE - A[5] &&
         ((fl & F_MEMSET) || (A[4] < LIFT_GUEST_SIZE && A[3] <= LIFT_GUEST_SIZE - A[4])))
         lift_vc_invalidate_checked(A[5], A[3]);
-    lift_vc_note_hle_result(name, A, shim_ret);
+    lift_vc_note_hle_result(name, A, call->result.value);
 #endif
 #ifdef LIFT_SHEPARD_TRACE
     if ((fl & F_PAD_READ) && lift_diag_enabled()) shepard_pad_note(name, A, call->result.value);
