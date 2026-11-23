@@ -167,7 +167,7 @@ cpu-abi-check: $(CORPUS) $(BUILD)/guest_context.o
 
 $(TARGET): $(OFILES) $(CORPUS) | cpu-abi-check
 	@echo LINK $@
-	@$(CC) $(LDFLAGS) -o $@ $^
+	@$(CC) $(LDFLAGS) -o $@ $(sort $(OFILES)) -Wl,--start-group -lgcc -lgcc_eh -lc -Wl,--end-group $(CORPUS)
 
 run: $(TARGET)
 	qemu-aarch64-static -L /usr/aarch64-linux-gnu -E ME1_GUEST_IMAGE=$(IMAGE) $(TARGET)

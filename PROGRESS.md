@@ -1825,3 +1825,5 @@ Restan (b),(c),(e): el corpusABI2 disponible ya incorporaPF/OF y exige contexto 
 ## E1 ? T1 unidad ABI2/PF-OF/runtime (preparaci?n autorizada)
 
 Variante compatible desde147c32d: n?cleos CPU/contexto de sources selladas STALL (hashes verificados), Makefile host9ad92c7 con las mismas reglas de observador T1, corpusPC JumpTables22786c6/on (466 objetos, SHA contra linked-manifest). Conserva main host, entradasIO, heap y parches timer/HLE del baseline; usa sus equivalentes generados del paquete sellado. Se inicia4096 y solo tras PASS se ejecutar?1000. Guard CPU_ABI sobre corpus y ambos objetos guest_context. La unidad incluye PF/OF y el corpus nuevo SPIN0 frente al code135 instrumentado de run26; no se atribuye causalidad individual a ABI/PF/TLS. Sin runtime_thread libnx ni renderer GPU en este banco.
+
+El primer intento ABI2 no enlaz?: libc tras corpus grande provoc? CALL26/JUMP26 fuera de rango. Se reutiliza el orden ya probado en jump-table-recovery/corpus-evaluation/on/link-ordered/linked-manifest.json: runtime, grupo gcc/gcc_eh/libc, corpus. No es resultado de juego ni se modifican instrucciones/objetos sellados.
