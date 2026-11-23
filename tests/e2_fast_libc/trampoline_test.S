@@ -22,7 +22,13 @@
  mov x14,#14
  mov x15,#15
  mov x0,#42
+ mov x16,#0xa0000000
+ msr nzcv,x16
  bl _recomp_call_shim
+ mrs x16,nzcv
+ mov x17,#0xa0000000
+ cmp x16,x17
+ b.ne 1f
  cmp x8,#8
  b.ne 1f
  cmp x9,#9

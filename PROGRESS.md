@@ -1963,3 +1963,22 @@ CPU inputs ready for both CEILING_SINK=1 / GFX=1 variants once merged. Remaining
 build wiring must select this generic response and disable the historical
 code135 SPIN_YIELD path still in Makefile.runtime-lift; rebuild the full Horizon
 runtime from merged sources. No NRO link, QEMU run or integration/me1 changes.
+
+
+## Unified integration gate ? ABI2/PF/OF + generic yields ? 2026-11-23
+
+Merged accepted E1 1b8b3f32 into E2 integration 6f361b29; merge 9cd6ce41.
+Retained FPCR/FPSR, deterministic sirit, T4, T7a and T7b/T7c. Default quota4096;
+Switch generic response selected, historical address-specific patch disabled.
+Necessary T7a/ABI2 adaptation saves entry NZCV across fast-path selection/native
+call and restores it on fast, fallback and slow paths; dedicated test passes.
+Spin contract (including three negatives), fast-libc, T4 and exclusive-loop
+negative PASS. FP ThreadCtx offsets/size assertions remain intact.
+
+Full ext4 /tmp gate: IME_NAME opened in540.950604s, flip3222,59902828 fast calls;
+ME1_FAST_HLE=1,quota4096,CROSS every5s. Zero UNMAPPED/BAD_FREE/STACK_CHK,
+no concurrent QEMU and no60s flat execution interval. rc124 is monitor SIGINT.
+Evidence persisted: out/e1-unified-gate-20261123; compact result:
+docs/integration-unified-gate-20261123.json. Initial ext4 setup lost its /tmp
+before testing and was discarded; successful setup/tests/gate ran continuously.
+No Horizon equivalence claim. NROs will be built from the published source SHA.
