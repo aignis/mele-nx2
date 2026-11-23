@@ -2,11 +2,11 @@
 from pathlib import Path
 import argparse,json,subprocess,shutil
 
-def run(out):
+def run(out, hle_observer=False):
     root=Path(__file__).resolve().parents[3]
     text=(root/'runtime/switch/source/lift_nro_io.c').read_text()
     start=text.index('void lift_stall_observer_sample(')
-    function=text[start:text.index('\n#endif',start)]
+    function=text[start:text.index('\n}\n#endif',start)+2]
     harness=r"""
 #include <stdint.h>
 #include <stdio.h>
@@ -51,6 +51,12 @@ int main(int argc,char **argv) {
  puts("PASS");return 0;
 }
 """
+    if hle_observer:
+        harness = '#include "lift_hle_observer_impl.h"\n' + harness
+        harness = harness.replace('lines[64][640]', 'lines[256][640]').replace('nlines<64', 'nlines<256')
+        main = main.replace('g_blocks[2]=91;', 'lift_hle_observer_reset(-1); hle_published[1].generation=1; hle_published[1].value.identity=0xbeef; g_blocks[2]=91;')
+        main = main.replace('nlines==3', 'nlines==52').replace('nlines==6', 'nlines==104').replace('nlines==9', 'nlines==156').replace('lines[2]', 'lines[51]')
+        main = main.replace('assert(nlines==52);assert', 'assert(nlines==52); assert(strstr(lines[3],"slot=0 valid=0 busy=1 generation=0 lifetime=0 identity=0x0")); assert(strstr(lines[2],"slot=-1 valid=1 busy=0")); assert')
     out.mkdir(parents=True,exist_ok=True)
     source=out/'observer-harness.c';source.write_text(harness+function+main)
     binary=out/'observer-harness'
@@ -58,7 +64,7 @@ int main(int argc,char **argv) {
     compiler=native or shutil.which('aarch64-linux-gnu-gcc')
     assert compiler,'C compiler unavailable'
     runner=[] if native else ['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu']
-    command=[compiler,'-std=c11','-Wall','-Wextra','-Werror','-Wno-misleading-indentation',str(source),'-o',str(binary)]
+    command=[compiler,*(['-DLIFT_HLE_OBSERVER','-I'+str(root/'runtime/switch/source')] if hle_observer else []),'-std=c11','-Wall','-Wextra','-Werror','-Wno-misleading-indentation',str(source),'-o',str(binary)]
     c=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);(out/'compile.txt').write_bytes(c.stdout)
     assert c.returncode==0,c.stdout.decode()
     results=[]
@@ -68,4 +74,4 @@ int main(int argc,char **argv) {
     (out/'results.json').write_text(json.dumps(results,indent=2));print('OBSERVER_CONTROLS_PASS 5/5')
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args();run(a.out)
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--hle-observer',action='store_true');a=p.parse_args();run(a.out,a.hle_observer)

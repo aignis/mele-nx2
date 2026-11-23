@@ -23,6 +23,7 @@
 #include "lift_trace_ring.h"
 #include "lift_trace_stats.h"
 #include "lift_diag.h"
+#include "lift_hle_observer.h"
 #ifdef LIFT_GUEST_TIMING
 #include "lift_guest_timing.h"
 #endif
@@ -944,6 +945,24 @@ void lift_stall_observer_sample(uint32_t handle, const char *build) {
                  (unsigned long long)blocks[i], (unsigned long long)last[i]);
         if (!lift_early_mark(line)) io_ok = 0;
     }
+#ifdef LIFT_HLE_OBSERVER
+    /* Different prefix: original STALL schemas and historical UNKNOWN remain intact.
+     * Per-slot observations, not a globally atomic snapshot or current-PC claim. */
+    for (int slot = -1; slot < LIFT_HLE_OBSERVER_SLOTS - 1; ++slot) {
+        LiftHleSnapshot h;
+        int status = lift_hle_observer_read(slot, &h);
+        snprintf(line, sizeof line,
+            "HLE_STATE build=%s seq=%llu slot=%d valid=%u busy=%u generation=%llu lifetime=%llu identity=0x%llx site=0x%llx depth=%llu route=%llu event=%llu event_identity=0x%llx event_site=0x%llx event_depth=%llu event_route=%llu",
+            build, (unsigned long long)sample, slot, status == LIFT_HLE_VALID, status == LIFT_HLE_BUSY,
+            (unsigned long long)h.generation, (unsigned long long)h.value.lifetime,
+            (unsigned long long)h.value.identity, (unsigned long long)h.value.site,
+            (unsigned long long)h.value.depth, (unsigned long long)h.value.route,
+            (unsigned long long)h.value.event, (unsigned long long)h.value.event_identity,
+            (unsigned long long)h.value.event_site, (unsigned long long)h.value.event_depth,
+            (unsigned long long)h.value.event_route);
+        if (!lift_early_mark(line)) io_ok = 0;
+    }
+#endif
     snprintf(line, sizeof line, "STALL_END build=%s seq=%llu io_ok=%u tick=%llu",
              build, (unsigned long long)sample, io_ok != 0,
              (unsigned long long)armGetSystemTick());

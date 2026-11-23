@@ -2,7 +2,8 @@
 import argparse,hashlib,json,os,shutil,subprocess,sys,re
 from pathlib import Path
 import cpu_abi,link_guard,check_nro
-p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--stall-observer',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--stall-observer',action='store_true');p.add_argument('--hle-observer',action='store_true');a=p.parse_args()
+if a.hle_observer and not a.stall_observer:p.error('--hle-observer requires --stall-observer')
 root=Path(__file__).resolve().parents[1];out=a.out.resolve();out.mkdir(exist_ok=False,parents=True)
 h=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def git_head():
@@ -24,6 +25,7 @@ for folder in ['runtime/switch/source','runtime/bare','runtime/host','scripts','
 inputs['runtime/switch/Makefile.runtime-lift']=h(root/'runtime/switch/Makefile.runtime-lift')
 identity={'sources':inputs,'corpus_manifest':h(jt/'review-manifest.json'),'quota':1000}
 if a.stall_observer:identity['diagnostic']='LIFT_STALL_OBSERVER-v1'
+if a.hle_observer:identity['hle_observer']='LIFT_HLE_OBSERVER-v1'
 build_id=('ME1-STALL-' if a.stall_observer else 'ME1-COMBINED-')+hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()[:16]
 (out/'build-id.txt').write_text(build_id+'\n');build=out/'objects';build.mkdir();logs=out/'logs';logs.mkdir();commands=[]
 def run(cmd,name,cwd=build,expect=0):
@@ -52,6 +54,7 @@ for name in keep:
 defines='-DLIFT_NOLOG -DLIFT_YIELD_QUOTA=1000 -DLIFT_COMBINED_REVIEW -DLIFT_BUILD_HASH="'+build_id+'"'
 # Make passes CFLAGS through a shell, retain quotes at that boundary.
 if a.stall_observer:defines+=' -DLIFT_STALL_OBSERVER'
+if a.hle_observer:defines+=' -DLIFT_HLE_OBSERVER'
 defines=defines.replace('"','\\"')
 run(['make','-j8','-f',root/'runtime/switch/Makefile.runtime-lift','TOPDIR='+str(root/'runtime/switch'),'DEPSDIR='+str(build),'BUILD='+build.name,'GFX=1','GFX_TARGET='+build_id,'HEAP=1','NORING=1','SPIN_YIELD=0','CORPUS_RSP='+str(rsp),'DEFINES='+defines,'DUMP_ME1=/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1']+rebuild,'compile')
 abi=cpu_abi.require(objects+[build/'bare_guest_context.o',build/'bare_guest_context_asm.o']);(out/'cpu-abi.json').write_text(json.dumps(abi,indent=2))

@@ -1,4 +1,5 @@
 #include "lift_diag.h"
+#include "lift_hle_observer_impl.h"
 /* Dispatch layer for the lifted corpus, shared by the NRO and the host bench.
  * Replaces what runtime/bare/pd3_entry.c does around trampoline.S (not edited):
  *   host_shim_hit  : name resolution + hle_dispatch + visible HOST_HLE_CALL trace
@@ -192,9 +193,17 @@ static void host_shim_hit_inner(const void *shim, uint64_t site);
 /* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site.  The depth counter tells the dispatch
  * quota (lift_threads.c) that this fiber is inside an HLE and must not be preempted by it. */
 void host_shim_hit(const void *shim, uint64_t site) {
+#ifdef LIFT_HLE_OBSERVER
+    LiftHleFrame observed;
+    lift_hle_observer_enter(me1_current_slot(), (uint64_t)(uintptr_t)shim, site, &observed);
+#endif
     lift_hle_enter();
     host_shim_hit_inner(shim, site);
     lift_hle_leave();
+#ifdef LIFT_HLE_OBSERVER
+    /* Captured slot + stack-local previous frame survive yields and callbacks. */
+    lift_hle_observer_leave(&observed);
+#endif
 }
 static void host_shim_hit_inner(const void *shim, uint64_t site) {
     uint64_t A[38];
@@ -234,6 +243,11 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         }
         nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid; nc_flags[h] = (unsigned short)fl;
     }
+#ifdef LIFT_HLE_OBSERVER
+    lift_hle_observer_resolve(me1_current_slot(), !name ? LIFT_HLE_UNRESOLVED :
+        (fl & F_MEMCPY) ? LIFT_HLE_MEMCPY : (fl & F_MEMMOVE) ? LIFT_HLE_MEMMOVE :
+        (fl & F_MEMSET) ? LIFT_HLE_MEMSET : LIFT_HLE_GENERIC);
+#endif
     unsigned calls = __atomic_add_fetch(&lift_hle_calls, 1, __ATOMIC_RELAXED);
     __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);
     lift_last_site = site;

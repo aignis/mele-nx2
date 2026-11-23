@@ -1,5 +1,6 @@
 #include "guest_context.h"
 #include "lift_diag.h"
+#include "lift_hle_observer.h"
 /* Cooperative guest threads (fibers) for the lifted corpus: NRO + host bench.
  * Replaces runtime/bare/threads.c (not edited). Same model: every guest thread owns a host
  * stack and a guest stack, and blocking HLE calls hand the CPU to the next runnable one.
@@ -17,6 +18,9 @@
 #include "lift_guest_arena.h"
 
 #define THREAD_MAX 48
+#ifdef LIFT_HLE_OBSERVER
+_Static_assert(THREAD_MAX + 1 == LIFT_HLE_OBSERVER_SLOTS, "observer slot coverage");
+#endif
 #ifndef HOST_STACK_SIZE
 #define HOST_STACK_SIZE (256u * 1024u)
 #endif
@@ -132,6 +136,9 @@ void me1_threads_activate_main(void) {
 void me1_threads_init(uint64_t tls_base) {
     lift_guest_context_reset(&g_main_cpu);
     me1_threads_activate_main();
+#ifdef LIFT_HLE_OBSERVER
+    for (int slot = -1; slot < THREAD_MAX; ++slot) lift_hle_observer_reset(slot);
+#endif
     g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;
     {
         const char *q = getenv("ME1_YIELD_QUOTA");
@@ -152,6 +159,9 @@ static void thread_start(void) {
     uint64_t host_fn = (uint64_t)(uintptr_t)recomp_lookup_guest(t->guest_fn);
     if (host_fn) t->result = call_guest_thread(host_fn, (uint64_t)(uintptr_t)guest, t->guest_sp, t->tls_off, t->guest_arg);
     else fprintf(stderr, "LIFT_THREAD no_lifted_code fn=0x%llx\n", (unsigned long long)t->guest_fn);
+#ifdef LIFT_HLE_OBSERVER
+    lift_hle_observer_retire(g_current_idx);
+#endif
     t->state = t->detached ? TH_FREE : TH_DONE;
     LIFT_DIAG_PRINTF("LIFT_THREAD done slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)t->result);
     for (;;) me1_yield();
@@ -220,6 +230,9 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
         t->ctx.sp = (uint64_t)(uintptr_t)(t->host_stack + HOST_STACK_SIZE - 16);
         t->ctx.gpr[8] = tls;
         t->ctx.gpr[9] = (uint64_t)(uintptr_t)guest;
+#ifdef LIFT_HLE_OBSERVER
+        lift_hle_observer_reset(i);
+#endif
         t->state = TH_RUNNABLE;
         LIFT_DIAG_PRINTF("LIFT_THREAD created slot=%d fn=0x%llx\n", i, (unsigned long long)fn);
         thread_event("created", i, (int)(fn & 0x7fffffff));
@@ -314,6 +327,9 @@ void me1_thread_exit(uint64_t result) {
     if (g_current_idx < 0 || !g_started) return;
     Thread *t = &g_threads[g_current_idx];
     t->result = result;
+#ifdef LIFT_HLE_OBSERVER
+    lift_hle_observer_retire(g_current_idx);
+#endif
     t->state = t->detached ? TH_FREE : TH_DONE;
     LIFT_DIAG_PRINTF("LIFT_THREAD exit slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)result);
     for (;;) me1_yield();
