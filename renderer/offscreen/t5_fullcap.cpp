@@ -21,6 +21,8 @@
 #include <string>
 #include <vector>
 #include <nlohmann/json.hpp>
+#include "video_core/renderer_vulkan/vk_instance.h"
+#include <vk_mem_alloc.h>
 #include "common/elf_info.h"
 #include "common/logging/log.h"
 #include "common/path_util.h"
@@ -63,6 +65,44 @@ template<class T> static void metadata(T& info, u32 sdk, const nlohmann::json& f
     } else {
         throw std::runtime_error("REPLAY_METADATA_API_UNAVAILABLE: pristine ElfInfo has no standalone initialization API; proposed integration change is not applied");
     }
+}
+static nlohmann::json describe(const VideoCore::ImageInfo& i) {
+    return {{"address",i.guest_address},{"guest_size",i.guest_size},{"width",i.size.width},
+        {"height",i.size.height},{"pitch",i.pitch},{"format",int(i.pixel_format)},
+        {"tile_mode",int(i.tile_mode)},{"bits",i.num_bits},{"samples",i.num_samples}};
+}
+// Diagnostic readback of existing GPU image, without FindImage/UpdateImage or RAM upload.
+static nlohmann::json inspect_image(VideoCore::ImageId id, VideoCore::Image& image, const char* phase) {
+    auto j=describe(image.info);j["id"]=id.index;j["flags"]=u32(image.flags);j["phase"]=phase;
+    if(image.info.num_bits!=32 || image.info.num_samples!=1 || image.aspect_mask!=vk::ImageAspectFlagBits::eColor) {
+        j["readback_skipped"]="only single-sample 32-bit color";return j;
+    }
+    auto& scheduler=*image.scheduler; scheduler.EndRendering();
+    const auto width=image.info.size.width,height=image.info.size.height;
+    const size_t bytes=size_t(width)*height*4;
+    const VkBufferCreateInfo bi{.sType=VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,.size=bytes,
+        .usage=VK_BUFFER_USAGE_TRANSFER_DST_BIT,.sharingMode=VK_SHARING_MODE_EXCLUSIVE};
+    const VmaAllocationCreateInfo ai{.flags=VMA_ALLOCATION_CREATE_HOST_ACCESS_RANDOM_BIT|VMA_ALLOCATION_CREATE_MAPPED_BIT,
+        .usage=VMA_MEMORY_USAGE_AUTO_PREFER_HOST};
+    VkBuffer buffer{};VmaAllocation allocation{};VmaAllocationInfo mapped{};
+    const auto allocator=image.instance->GetAllocator();
+    require(vmaCreateBuffer(allocator,&bi,&ai,&buffer,&allocation,&mapped)==VK_SUCCESS,"diagnostic readback allocation failed");
+    auto cmd=scheduler.CommandBuffer();
+    image.Transit(vk::ImageLayout::eTransferSrcOptimal,vk::AccessFlagBits2::eTransferRead,{},cmd);
+    const vk::BufferImageCopy copy{.imageSubresource={vk::ImageAspectFlagBits::eColor,0,0,1},.imageExtent={width,height,1}};
+    cmd.copyImageToBuffer(image.GetImage(),vk::ImageLayout::eTransferSrcOptimal,vk::Buffer(buffer),copy);
+    const vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eTransfer,
+        .srcAccessMask=vk::AccessFlagBits2::eTransferWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,
+        .dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer(buffer),.offset=0,.size=bytes};
+    cmd.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
+    scheduler.Finish();require(vmaInvalidateAllocation(allocator,allocation,0,bytes)==VK_SUCCESS,"readback invalidate failed");
+    auto* data=static_cast<const u8*>(mapped.pMappedData);size_t nonzero=0,nonblack=0;
+    for(size_t n=0;n<bytes;++n)nonzero+=data[n]!=0;
+    for(size_t n=0;n<bytes;n+=4)nonblack+=(data[n]||data[n+1]||data[n+2]);
+    j["nonzero_bytes"]=nonzero;j["nonblack_rgb_pixels"]=nonblack;
+    const auto filename=std::string(phase)+"-image-"+std::to_string(id.index)+".rgba";
+    {std::ofstream raw(filename,std::ios::binary);raw.write(reinterpret_cast<const char*>(data),bytes);}
+    j["raw_file"]=filename;vmaDestroyBuffer(allocator,buffer,allocation);return j;
 }
 int main(int argc,char** argv) {
     std::setvbuf(stdout,nullptr,_IONBF,0);
@@ -144,6 +184,24 @@ int main(int argc,char** argv) {
             liverpool->SubmitGfx(dcb,ccb);liverpool->SubmitDone();liverpool->WaitGpuIdle();presenter.GetRasterizer().Finish();
             std::printf("SUBMIT_COMPLETE index=%zu\n",n++);
         }
+        auto& cache=presenter.GetRasterizer().GetTextureCache();
+        nlohmann::json diagnosis;diagnosis["images_before_lookup"]=nlohmann::json::array();
+        for(u64 base : {address,u64(0x7cb68000),u64(0x7d9b0000)})
+            cache.ForEachImageInRegion(base,1,[&](VideoCore::ImageId id,VideoCore::Image& image){
+                diagnosis["images_before_lookup"].push_back(inspect_image(id,image,"before_lookup"));
+            });
+        const auto& cb=liverpool->regs.color_buffers[0];
+        diagnosis["final_cb"]=describe(VideoCore::ImageInfo(cb,liverpool->last_cb_extent[0]));
+        auto probe_desc=VideoCore::TextureCache::ImageDesc(group,address);
+        diagnosis["videoout_desc"]=describe(probe_desc.info);
+        diagnosis["videoout_attribute"]={{"pixel_format",u32(group.attrib.pixel_format)},
+            {"tiling_mode",u32(group.attrib.tiling_mode)},{"width",group.attrib.width},
+            {"height",group.attrib.height},{"pitch",group.attrib.pitch_in_pixel}};
+        const auto probe_id=cache.FindImage(probe_desc);
+        diagnosis["selected_before_update"]=inspect_image(probe_id,cache.GetImage(probe_id),"selected_before_update");
+        cache.UpdateImage(probe_id);
+        diagnosis["selected_after_update"]=inspect_image(probe_id,cache.GetImage(probe_id),"selected_after_update");
+        {std::ofstream log("texture-diagnosis.json");log<<diagnosis.dump(2);}
         const auto screenshot_dir=Common::FS::GetUserPath(Common::FS::PathType::ScreenshotsDir);
         std::set<std::filesystem::path> previous_pngs;
         for(const auto& f:std::filesystem::directory_iterator(screenshot_dir))

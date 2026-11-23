@@ -2355,3 +2355,28 @@ claimed. Prefix below 4MiB remains unmapped. Upstream libunwind FDE warnings
 persist; validation layers disabled. Exit0 uses explicit process exit and does
 not validate upstream C++ teardown. Local logs, result, pixel statistics and
 missing-resource audit: out/e3-t5-target1-20261123/v13-*.
+
+T5 run14 discriminator: adapter-only public TextureCache inspection and direct
+Vulkan image->host-buffer readback BEFORE FindImage/UpdateImage. Each readback
+ends rendering, transitions image to transfer-src, copies optimal image to
+mapped VMA buffer, barriers transfer->host, finishes and invalidates allocation.
+No RAM upload, no synthetic input, no video_core changes. First compile failed
+because VMA preceded vk_common's beta Vulkan definitions; adapter include order
+fixed; second TU and link PASS (adapter-tu-v12 / metadata-fullcap-link-v9).
+Final CB vs VideoOut: address 0x56420000, 1920x1080, pitch1920,
+guest_size8355840, samples1, tile_mode10 Display2DThin all agree; CB format37
+RGBA8 UNORM vs VideoOut format43 RGBA8 SRGB are compatible upstream.
+VideoOut pixel_format=0x80000000, tiling_mode=0 (Tile).
+Before lookup target image ID0 is opaque black (0/2073600 RGB nonblack).
+FindImage selects ID0; raw hashes before lookup, before UpdateImage and after
+UpdateImage are identical. Thus black predates PrepareFrame; this run rules
+out lookup/descriptor mismatch or UpdateImage erasing visible target pixels.
+GPU intermediates: 0x7cb68000 (R11G11B10 format122) all zero; 0x7d9b0000
+RGBA8 all opaque white, not recognizable content. Actual draw/resource/initial
+state cause remains unresolved; missing resources alone do not prove cause.
+Run14 exit0, no adapter/Xvfb residual. Presenter PNG remains opaque black:
+out/e3-t5-target1-20261123/flip_2268_target_56420000_run14.png
+SHA256 68df24be45cb4159f38e61d74f0325b1c5a1e4d7d334c391d6c4cf98586559cb.
+Detailed descriptors, raw image evidence, PNGs, hashes and verdict in v14-*
+under out/e3-t5-target1-20261123. Readbacks for non-RGBA formats report raw byte
+counts only; RGB interpretation applies to formats37/43. No visible menu yet.
