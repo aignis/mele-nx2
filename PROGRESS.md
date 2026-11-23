@@ -2417,3 +2417,35 @@ Replay is ONE captured frame, no guest CPU or preceding/following frames.
 Missing-resource warnings and unmapped prefix below4MiB remain; no invented
 backing for uncaptured bytes. Exit bypasses static/C++ teardown, not a validation
 of emulator shutdown. No game data, PNG or large local dumps committed.
+
+T5 generic captures (2026-11-23): run16 already committed/pushed as51f24366.
+Adapter now accepts optional explicit presentation address, falling back to
+manifest address; no hardcoded frame target or intermediate target list.
+Same newly linked binary t5_fullcap_metadata_v12 used for BOTH following runs,
+with original full capture DCBs, InitSequence350, Xvfb no GLX, LP_NUM_THREADS1.
+Runner parses final draw CB_COLOR0_BASE without altering packets. No indirect
+buffers present; target selected from draw state, not asserted game flip index.
+flip1686: 15364 DCB dwords, 85 draws; final target0x56420000. PNG1920x1080,
+2072198/2073600 RGB nonblack, 65366 distinct RGBA colors. Exit0, no residual.
+PNG out/e3-t5-generic-20261123/1686/flip_1686_presented.png
+SHA256 ca4db6451f369b0a3ae77b18b5d2d6b893775b23c7dc06f6e9b1b979cd4ada99
+Visual: planet and PRESS ANY BUTTON, no claim of visible logo in this frame.
+flip001 from run-20261122-movie: 2293 DCB dwords, 1 draw, 18 dispatches;
+final target0x55c20000. PNG1920x1080,2073218/2073600 RGB nonblack,
+77635 colors, exit0, no residual. PNG DOES NOT VALIDATE MOVIE CORRECTNESS:
+image has green blocks/color noise; no recognizable clean ship movie frame.
+PNG out/e3-t5-generic-20261123/001/flip_001_presented.png
+SHA256 ec6bab1b87d694cb9ac6468a1fb19b945aa0dfe687ca3b308d0ed9103fc56d1d
+Diagnostic: movie CB and VideoOut agree address/1920x1080/pitch1920/tile10;
+RGBA8 UNORM vs compatible SRGB. GPU targetID6 already has identical raw bytes
+before FindImage and before/after UpdateImage; lookup retainsID6. Thus corruption
+predates presentation, not a new RAM image caused by mismatch. Exact source
+within decode/compute/resources remains UNRESOLVED; no screen-specific fix.
+Both capture copies/hash manifests, exact commands, same binary hash, raw GPU
+readbacks, PNG stats, logs and exit0 evidence under out/e3-t5-generic-20261123.
+Executed manifests inherited presentation.source_sha256/attribute_guest from
+flip2268; these are NOT per-capture measurements. provenance-note.json supplies
+actual corresponding log hash and documents that independent VideoOut attribute
+checks match; future runner drops stale provenance fields. Executed inputs kept.
+One frame replay each; no prior CPU/frame execution. Prefix below4MiB and
+previous replay limitations remain. No binaries/captures/images committed.

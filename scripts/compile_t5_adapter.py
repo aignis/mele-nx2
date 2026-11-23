@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,subprocess,shlex
-root=Path.home()/'e3-t5-f952-20261123';out=root/'adapter-tu-v14';out.mkdir(exist_ok=False)
+root=Path.home()/'e3-t5-f952-20261123';out=root/'adapter-tu-v15';out.mkdir(exist_ok=False)
 adapter=root/'adapter'
 original=Path('/mnt/v/masseffect/me1-sw2/out/wt-e3-f952-images')
 for rel in ['renderer/offscreen/t5_fullcap.cpp','renderer/replay/capture.h','renderer/replay/pm4_alloc_probe.h','runtime/switch/source/lift_diag.h']:

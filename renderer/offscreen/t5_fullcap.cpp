@@ -150,7 +150,7 @@ static nlohmann::json trace_draw_state(const std::vector<u32>& input, bool defau
 int main(int argc,char** argv) {
     std::setvbuf(stdout,nullptr,_IONBF,0);
     try {
-        require(argc==3,"usage: t5_fullcap capture-manifest.json original-eboot.bin");
+        require(argc==3 || argc==4,"usage: t5_fullcap capture-manifest.json original-eboot.bin [present-address]");
         Dl_info module{};
         require(dladdr(reinterpret_cast<void*>(&maps),&module)!=0,"cannot inspect replay module base");
         std::printf("REPLAY_MODULE base=%p file=%s\n",module.dli_fbase,module.dli_fname);
@@ -216,7 +216,9 @@ int main(int argc,char** argv) {
         group.attrib.width=m.at("presentation").at("width").get<u32>();group.attrib.height=m.at("presentation").at("height").get<u32>();
         group.attrib.pitch_in_pixel=m.at("presentation").at("pitch").get<u32>();
         const auto recorded_address=m.at("presentation").at("address").get<u64>();
-        const u64 address=0x56420000;
+        size_t parsed=0;
+        const u64 address=argc==4?std::stoull(argv[3],&parsed,0):recorded_address;
+        require(argc!=4 || parsed==std::strlen(argv[3]),"invalid presentation address");
         std::printf("PRESENT_SELECTION recorded_flip=%llx replay_draw_target=%llx\n",(unsigned long long)recorded_address,(unsigned long long)address);
         presenter.RegisterVideoOutSurface(group,address);
         const auto init=replay_init_sequence();
@@ -234,7 +236,7 @@ int main(int argc,char** argv) {
         }
         auto& cache=presenter.GetRasterizer().GetTextureCache();
         nlohmann::json diagnosis;diagnosis["images_before_lookup"]=nlohmann::json::array();
-        for(u64 base : {address,u64(0x7cb68000),u64(0x7d9b0000)})
+        for(u64 base : {address})
             cache.ForEachImageInRegion(base,1,[&](VideoCore::ImageId id,VideoCore::Image& image){
                 diagnosis["images_before_lookup"].push_back(inspect_image(id,image,"before_lookup"));
             });
