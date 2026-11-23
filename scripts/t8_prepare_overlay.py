@@ -139,4 +139,103 @@ rel='shader_recompiler/frontend/fetch_shader.cpp';x=(u/'src'/rel).read_text()
 x=x.replace('    const u32* code;\n    std::memcpy(&code, &info.user_data[sgpr_base], sizeof(code));\n    return code;', '    if (sgpr_base >= info.user_data.size() || info.user_data.size() - sgpr_base < 2)\n        throw std::runtime_error("fetch shader SGPR pair outside user data");\n    u64 address{};\n    std::memcpy(&address, &info.user_data[sgpr_base], sizeof(address));\n    if (!address || (address & 3) || !T8::Mapped(address, sizeof(u32)))\n        throw std::runtime_error("fetch shader address is null, unaligned or unmapped");\n    return reinterpret_cast<const u32*>(T8::GuestToHost(address, sizeof(u32)));')
 x=x.replace('    GcnCodeSlice code_slice(code, code + std::numeric_limits<u32>::max());', '    const auto address = T8::GuestOffset(code);\n    u64 end = address;\n    for (const auto range : T8::mapped)\n        if (range.begin <= address && address < range.end) end = std::max(end, range.end);\n    end = std::min(end, T8::guest_size);\n    GcnCodeSlice code_slice(code, code + (end - address) / sizeof(u32));')
 switch(rel,x)
+
+# Epoch + XXH3 dirty-check for >16 KiB buffers and UAV/SSBO coherence without page-fault traps.
+rel='video_core/buffer_cache/buffer_cache.cpp';x=(u/'src'/rel).read_text()
+for old,new in changes[rel]:
+ assert old in x,(rel,old);x=x.replace(old,new)
+x='#include "t8_dirty_check.h"\nnamespace { T8::BufferDirtyTracker g_t8_buffer_dirty; }\n'+x
+old_obtain='''    Buffer& buffer = slot_buffers[buffer_id];
+    SynchronizeBuffer(buffer, device_addr, size, is_written, is_texel_buffer);
+    if (is_written) {
+        gpu_modified_ranges.Add(device_addr, size);
+    }'''
+new_obtain='''    Buffer& buffer = slot_buffers[buffer_id];
+    auto t8_guest_span = [](std::uint64_t paddr, std::uint64_t plen) -> std::pair<const void*, std::size_t> {
+        if (!T8::guest_base || paddr >= T8::guest_size) return {nullptr, 0};
+        const std::uint64_t avail = std::min(plen, T8::guest_size - paddr);
+        if (!avail || !T8::Mapped(paddr, avail)) return {nullptr, 0};
+        return {T8::GuestToHost(paddr, avail), static_cast<std::size_t>(avail)};
+    };
+    const u32 t8_epoch = T8::SubmitEpoch();
+    if (size > CACHING_PAGESIZE || IsRegionGpuModified(device_addr, size)) {
+        g_t8_buffer_dirty.CheckRange(
+            device_addr, size, t8_epoch,
+            [&](std::uint64_t a, std::size_t n) { return IsRegionGpuModified(a, n); },
+            [&](std::uint64_t a, std::size_t n) { memory_tracker->MarkRegionAsCpuModified(a, n); },
+            [&](std::uint64_t a, std::size_t n) { memory_tracker->UnmarkRegionAsGpuModified(a, n); },
+            t8_guest_span);
+    }
+    SynchronizeBuffer(buffer, device_addr, size, is_written, is_texel_buffer);
+    if (is_written) {
+        gpu_modified_ranges.Add(device_addr, size);
+        g_t8_buffer_dirty.SnapshotGpuModified(device_addr, size, t8_epoch, t8_guest_span);
+    }'''
+assert x.count(old_obtain)==1,'ObtainBuffer pattern missing in buffer_cache.cpp'
+x=x.replace(old_obtain,new_obtain)
+switch(rel,x)
+
+# TextureCache: always save mip_hashes on upload and XXH3-validate <=1 MiB non-GpuModified images per epoch.
+rel='video_core/texture_cache/texture_cache.cpp';x=(u/'src'/rel).read_text()
+for old,new in changes[rel]:
+ assert old in x,(rel,old);x=x.replace(old,new)
+x='#include "t8_dirty_check.h"\nnamespace { T8::ImageDirtyTracker g_t8_image_dirty; }\n'+x
+old_refresh='''void TextureCache::RefreshImage(Image& image) {
+    if (False(image.flags & ImageFlagBits::Dirty) || image.info.num_samples > 1) {
+        return;
+    }'''
+new_refresh='''void TextureCache::RefreshImage(Image& image) {
+    const u32 t8_epoch = T8::SubmitEpoch();
+    if (False(image.flags & ImageFlagBits::Dirty) &&
+        False(image.flags & ImageFlagBits::GpuModified) &&
+        image.info.num_samples <= 1 &&
+        image.info.guest_size > 0 &&
+        image.info.guest_size <= T8::ImageDirtyTracker::MAX_CHECK_BYTES &&
+        T8::Mapped(image.info.guest_address, image.info.guest_size)) {
+        if (g_t8_image_dirty.ShouldRecheck(image.image_uid, t8_epoch)) {
+            const u8* ptr = T8::GuestToHost(image.info.guest_address, image.info.guest_size);
+            const u64 h = XXH3_64bits(ptr, image.info.guest_size);
+            if (image.hash != 0 && h != image.hash) {
+                image.flags |= ImageFlagBits::CpuDirty;
+            }
+            image.hash = h;
+        }
+    }
+    if (False(image.flags & ImageFlagBits::Dirty) || image.info.num_samples > 1) {
+        return;
+    }'''
+assert x.count(old_refresh)==1,'RefreshImage entry pattern missing in texture_cache.cpp'
+x=x.replace(old_refresh,new_refresh)
+old_mip='''        // Protect GPU modified resources from accidental CPU reuploads.
+        if (is_gpu_modified && !is_gpu_dirty) {
+            const u8* addr = T8::GuestCast<u8*>(image.info.guest_address);
+            const u64 hash = XXH3_64bits(addr + mip_offset, mip_size);
+            if (image.mip_hashes[m] == hash) {
+                continue;
+            }
+            image.mip_hashes[m] = hash;
+        }'''
+new_mip='''        // Always record mip_hashes on upload; skip upload when GpuModified matches snapshot.
+        if (T8::Mapped(image.info.guest_address + mip_offset, mip_size)) {
+            const u8* addr = T8::GuestToHost(image.info.guest_address + mip_offset, mip_size);
+            const u64 hash = XXH3_64bits(addr, mip_size);
+            if (is_gpu_modified && !is_gpu_dirty && image.mip_hashes[m] == hash) {
+                continue;
+            }
+            image.mip_hashes[m] = hash;
+        }'''
+assert x.count(old_mip)==1,'mip_hashes pattern missing in texture_cache.cpp'
+x=x.replace(old_mip,new_mip)
+old_upload='    image.Upload(image_copies, buffer, offset);'
+new_upload='''    image.Upload(image_copies, buffer, offset);
+    if (image.info.guest_size > 0 &&
+        image.info.guest_size <= T8::ImageDirtyTracker::MAX_CHECK_BYTES &&
+        T8::Mapped(image.info.guest_address, image.info.guest_size)) {
+        image.hash = XXH3_64bits(T8::GuestToHost(image.info.guest_address, image.info.guest_size),
+                                 image.info.guest_size);
+        g_t8_image_dirty.MarkChecked(image.image_uid, t8_epoch);
+    }'''
+assert x.count(old_upload)==1,'image.Upload pattern missing in texture_cache.cpp'
+x=x.replace(old_upload,new_upload)
+switch(rel,x)
 (root/'switch-host-bridges.patch').write_text(''.join(patch))

@@ -19,6 +19,7 @@
 #include <unistd.h>
 #include "lift_videocore_abi.h"
 #include "t8_guest_memory.h"
+#include "t8_dirty_check.h"
 #include "common/elf_info.h"
 #include "common/logging/log.h"
 #include "core/memory.h"
@@ -171,6 +172,7 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
 #ifdef __SWITCH__
   next->rasterizer->MapMemory(Core::MemoryManager::ManagedMinimum,guest_size-Core::MemoryManager::ManagedMinimum);
 #endif
+  T8::NextSubmitEpoch();
   next->gpu->SubmitGfx(Libraries::GnmDriver::InitSequence350,{});next->drain();
   context=std::move(next);std::fprintf(stderr,"T8B_INIT arena_backing=%zu synchronous=1 InitSequence350=complete\n",guest_size);return 0;
  }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
@@ -202,7 +204,12 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
   };
   // Validate and own EVERY index before the first SubmitGfx: errors cannot partially submit.
   for(u32 i=0;i<nd;++i){copy(dcbs[i],dcb[i],i,false);if(nc)copy(ccbs[i],ccb[i],i,true);}
-  for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});c.drain();}
+  for(u32 i=0;i<nd;++i){
+#ifndef T8B_SUBMIT_TEST
+   T8::NextSubmitEpoch();
+#endif
+   c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});c.drain();
+  }
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   if(const char* probe=std::getenv("T8B_SUBMIT_PROBE"))output_buffer(c,u32(std::stoul(probe)),"submit",false);
 #endif
