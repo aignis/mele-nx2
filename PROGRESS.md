@@ -2131,3 +2131,22 @@ Full before/after SHA256 proof: out/e1-spin-integration-20261123/nros-*.json.
 No NRO pair built, no FTP, no Tier2/T8b merge. The retained NROs still contain
 the previously released runtime; this source integration is not deployed.
 Raw build/tests/logs: /home/icasula/e1-spin-fastpath/integration-gate/.
+
+
+## Multicore step1 ? stack-owned guest/HLE activation (in validation)
+
+New isolated ext4 branch e1/t8-step1-stack-trampoline from96be21b4; integration
+worktree untouched. Removed mutable shim_args/shim_ret/shim_fret_set/shim_fret_bits
+and unused _recomp_guest transport storage. Explicit Call/Result pointers join
+ASM?dispatcher?libm; no TLS current-frame mailbox. C helper integer wrappers
+retain local result objects. Full guest SIMD + FP control/status snapshot,
+per-activation ABI2 flags and single guest return-word pop are stack owned.
+
+Fresh host build-v2 compiles/links. Spin contracts + quota/guards/negatives,
+fast-libc and libm accuracy/API tests PASS. New real-dispatcher depth3/six-crossing
+AArch64 test PASS for integer/FP results,all GPR/SIMD/flags/FP environment; quota
+blocks nested yields as expected. Compiled old96be21b bridge reproduces frame/
+argument/FP-return aliases (expected negative). Bare consumer syntax check PASS.
+Raw evidence: /home/icasula/e1-stack-trampoline-evidence/reentry-v3/.
+Step2 pending inventory: tests/hle_reentry/README.md. No heap/videocore edits,
+NRO build or transfer. Full production-config QEMU game gate still pending.

@@ -9,6 +9,7 @@
  */
 
 #include <stdint.h>
+#include "hle_call.h"
 
 #if defined(ME1_FIOS_TEST)
 #define GUEST_SIZE 4096u
@@ -1161,7 +1162,7 @@ static int fios_op_new(uint64_t result, uint64_t count) {
 
 /* Register snapshot order from trampoline.S: x19..x26 at [0..7]:
  *   [0]=RAX [1]=RBX [2]=RCX [3]=RDX [4]=RSI [5]=RDI [6]=RBP [7]=RSP */
-uint64_t hle_dispatch(const char *name, const uint64_t *a) {
+uint64_t hle_dispatch_frame(const char *name, const uint64_t *a, LiftHleResult *result) {
     uint64_t rdi = a[5], rsi = a[4], rdx = a[3], rcx = a[2];
 
     if (!name) return 0;
@@ -1216,9 +1217,9 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
     }
 #endif
     {   /* P-D36: math imports (sin, pow, atan2, strtod, ...) - libm_shims.c */
-        extern int me1_math_dispatch(const char *, const uint64_t *, uint64_t *, uint64_t);
+        extern int me1_math_dispatch_frame(const char *, const uint64_t *, uint64_t *, uint64_t, LiftHleResult *);
         uint64_t mret;
-        if (me1_math_dispatch(name, a, &mret, GUEST_SIZE)) return mret;
+        if (me1_math_dispatch_frame(name, a, &mret, GUEST_SIZE, result)) return mret;
     }
 
     /* --- string / memory primitives (honest implementations) --- */
@@ -3170,4 +3171,8 @@ uint64_t hle_dispatch(const char *name, const uint64_t *a) {
      * (success for pthread attr/sched no-ops, ENOSYS for other sce* imports, 0/NULL for libc symbols)
      * instead of leaving RAX to whatever the caller had in it. */
     return unimpl_import(name);
+}
+
+uint64_t hle_dispatch(const char *name,const uint64_t *a) {
+    LiftHleResult local={0};return hle_dispatch_frame(name,a,&local);
 }

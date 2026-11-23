@@ -26,7 +26,7 @@ void me1_puts(const char *s) { LIFT_DIAG_PUTS(s); }
 unsigned me1_trace_budget;
 void me1_memcpy_note(uint64_t n) { (void)n; }   /* pd3_entry.c diagnostic hook */
 
-/* shim_fret_bits/shim_fret_set, shim_args/shim_ret live in trampoline.S (linked). */
+/* HLE arguments and integer/FP results live in activation-local stack frames. */
 
 /* Data blobs bare embeds with .incbin (OrbisTOC.bin, filelist.txt): empty for
  * Switch until its asset index is wired.  The host bench links filelist_blob.S,

@@ -2,16 +2,16 @@
  *
  * The math imports (sin, cos, pow, atan2, ...) used to fall through to `return 0` in
  * hle_dispatch. They return in XMM0, which the shim never wrote, so sin(x) returned x.
- * The trampoline now captures XMM0-XMM7 (shim_args[22 + 2*i] = low 64 bits of XMMi) and
- * loads d0 from shim_fret_bits when shim_fret_set is non-zero.
+ * The trampoline now captures XMM0-XMM7 (call.args[22 + 2*i] = low 64 bits of XMMi) and
+ * loads d0 from the activation-local result when result.fp_set is non-zero.
  *
  * Accuracy target: ~1 ulp-class double results on the reduced ranges (Taylor/atanh series
  * with argument reduction), more than enough for float callers. No errno, no exceptions.
  * Tested on the host against the system libm: tests/hle/libm_test.c. */
 #include <stdint.h>
+#include "hle_call.h"
 
 extern uint8_t guest[];
-extern uint64_t shim_fret_bits, shim_fret_set;
 
 static double bits2d(uint64_t b) { double d; __builtin_memcpy(&d, &b, 8); return d; }
 static uint64_t d2bits(double d) { uint64_t b; __builtin_memcpy(&b, &d, 8); return b; }
@@ -244,7 +244,7 @@ static int m_streq(const char *a, const char *b) {
 }
 
 /* Returns 1 when `name` is a math import it handled; *ret is the integer return (RAX). */
-int me1_math_dispatch(const char *name, const uint64_t *a, uint64_t *ret, uint64_t gsize) {
+int me1_math_dispatch_frame(const char *name, const uint64_t *a, uint64_t *ret, uint64_t gsize, LiftHleResult *result) {
     const uint64_t rdi = a[5], rsi = a[4];
     double x0 = bits2d(a[22]), x1 = bits2d(a[24]);
     float f0 = bits2f((uint32_t)a[22]), f1 = bits2f((uint32_t)a[24]);
@@ -318,7 +318,12 @@ int me1_math_dispatch(const char *name, const uint64_t *a, uint64_t *ret, uint64
 #undef D1
 #undef EQ
 out_d:
-    shim_fret_bits = is_f ? (uint64_t)f2bits((float)r) : d2bits(r);
-    shim_fret_set = 1;
+    result->fp_bits = is_f ? (uint64_t)f2bits((float)r) : d2bits(r);
+    result->fp_set = 1;
     return 1;
+}
+
+/* Integer-only legacy C callers still have an activation-local result object. */
+int me1_math_dispatch(const char *name,const uint64_t *a,uint64_t *ret,uint64_t size) {
+    LiftHleResult local={0};return me1_math_dispatch_frame(name,a,ret,size,&local);
 }
