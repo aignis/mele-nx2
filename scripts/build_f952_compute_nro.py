@@ -85,7 +85,15 @@ source_units=[next((y for y in generated if y.name==x.name),x) for x in source_u
 source_units += [o/'f952_compute_cache_probe.cpp',o/'f952_compute_platform.cpp',r/'out/e3-gcn-f952-full/compiler_platform.cpp']
 srt=s/'src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp';source_units += [x for x in sorted((s/'src/shader_recompiler').rglob('*.cpp')) if x!=srt]
 source_units += [o/'srt_inline_portable.cpp',s/'src/video_core/amdgpu/pixel_format.cpp',s/'src/video_core/amdgpu/tiling.cpp',s/'src/video_core/amdgpu/regs.cpp',s/'src/common/number_utils.cpp',s/'src/common/spin_lock.cpp',s/'src/common/recursive_lock.cpp']
-source_units += [u/'externals/sirit/src/sirit.cpp',u/'externals/sirit/src/stream.cpp',*gls]
+# Follow the actual dependency CMake closures, not a guessed two-file Sirit subset.
+sirit=u/'externals/sirit';sirit_cmake=(sirit/'src/CMakeLists.txt').read_text()
+sirit_block=re.search(r'add_library\(sirit\s+(.*?)\)',sirit_cmake,re.S).group(1)
+sirit_units=[sirit/'src'/v for v in sirit_block.split() if v.endswith('.cpp')]
+spdlog=u/'externals/spdlog';spd_cmake=(spdlog/'CMakeLists.txt').read_text()
+spd_block=re.search(r'set\(SPDLOG_SRCS\s+(.*?)\)',spd_cmake,re.S).group(1)
+spd_units=[spdlog/v.strip('"') for v in spd_block.split() if v.strip('"').endswith('.cpp')]
+spd_units += [spdlog/'src/details/os_unix.cpp',spdlog/'src/sinks/ansicolor_sink.cpp']
+source_units += [*sirit_units,*spd_units,*gls]
 if a.only:
  assert a.compile_only,'a source subset cannot produce an accepted NRO'
  selected=set(a.only.split(','));source_units=[x for x in source_units if x.name in selected];assert len(source_units)==len(selected)
