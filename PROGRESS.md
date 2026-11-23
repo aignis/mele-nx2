@@ -2309,11 +2309,50 @@ recorded593.356814s. Both passed IME; these are different compiled revisions
 and no fresh controlled baseline comparison was performed.
 
 
-## E1 Step2a/2b integration on c005d38b (validation)
+## E1 Step2a/2b integration on c005d38b (PASS)
 
 Isolated ext4 branch e1/t8-step2-on-integration imports accepted651f3687.
 VO backend calls use unlocked local snapshots; all fast heap wrappers lock and
 publish top, with stack-owned invalidations flushed after unlocking. Bridge5
 precedes render10 and render releases before sink entry. No native guest threads.
-Lock-order detail: docs/t8-step2-integration-lock-order.md. Validation in progress;
+Lock-order detail: docs/t8-step2-integration-lock-order.md. Validation complete;
 no NRO/FTP, integration/me1 and gen_fast_trampoline.py unchanged.
+
+
+Final gate: IME555.195880s/flip3234,3234 submits/presents,499094 forwarded
+invalidations,43768974 filtered,max1 pair,0 violations/errors/terminal faults.
+Max unchanged blocks+flips interval0s;0 competing QEMU. Monitor SIGINT/rc124
+after IME is the expected stop,not a timeout. Single gate,no performance A/B.
+Compiled C/H/ASM revision d48d413c665323fdd4fdba64ceb7785c44db74a4;
+e61842b only adds Makefile dependencies. Final documentation/prototype declaration
+do not alter production bytes. ELF SHA/commands/source hashes in
+/home/icasula/e1-step2-integration-evidence/game-gate/compiled-identity.json.
+
+24 host/AArch64 lock checks PASS,including retained-PM4/heap-top/heap-notification
+negatives;30 service/FD/sampler checks PASS. Reentry depth3/six crossings and
+ABI2 register/FP/SIMD/quota4096/1000 contracts PASS;negative controls reject their
+intended mutations. GPU filter/sync bridge+shutdown and VideoOut49/49 PASS.
+18 devkitA64 objects (including videocore variants and C++ wrapper checks) PASS
+with0 MRS TPIDR_EL0 and0 prohibited instructions,soft TLS,cortex-a78c+crypto.
+No Vulkan or Horizon execution is claimed;guest scheduler remains cooperative.
+
+Commands from /home/icasula/e1-step2-integration (outputs must be fresh paths):
+python3 tests/lift_sync/run.py /home/icasula/e1-step2-integration-evidence/locks-v3 --wait-free
+python3 tests/service_locks/run.py /home/icasula/e1-step2-integration-evidence/services --wait-free
+python3 tests/hle_reentry/run.py /home/icasula/e1-step2-integration-evidence/reentry /home/icasula/e1-step2-integration-evidence/game-gate/artifacts/out/codex-imports/final
+python3 tests/spin_yield/run_contract.py /home/icasula/e1-step2-integration-evidence/spin
+bash tests/e2_videocore_bridge/run_requirements.sh /home/icasula/e1-step2-integration-evidence/vc-requirements
+python3 tests/lift_sync/compile_switch.py /home/icasula/e1-step2-integration-evidence/sdk-subsystems
+python3 tests/service_locks/compile_switch.py /home/icasula/e1-step2-integration-evidence/sdk-services
+python3 scripts/e2_t8b_gate_prepare.py /home/icasula/e1-step2b-evidence/game-gate /home/icasula/e1-step2-integration-evidence/game-gate
+Final post-setup sources were recopied/rebuilt;exact make command in
+/home/icasula/e1-step2-integration-evidence/rebuild-command.json (VC_MOCK=1).
+python3 scripts/e2_t8b_gate_run.py /home/icasula/e1-step2-integration-evidence/game-gate validated-run
+
+Machine-readable report: docs/t8-step2-integration-20261123.json. Raw data:
+/home/icasula/e1-step2-integration-evidence;game log/result under
+game-gate/validated-run/gate/0/. Existing lock-gated VO label allocation remains
+valid with empty notification batches;real callback batches require unlocked
+entry. Tests caught and corrected that initial overstrict empty-batch assertion.
+E2's generator/backend fixes are not imported:the protected generator,backend,
+Step1 ASM/header and spin source match c005d38b byte for byte.

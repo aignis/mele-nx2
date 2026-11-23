@@ -1,6 +1,7 @@
 #include "lift_videocore_bridge.h"
 #include "lift_render_job.h"
 #include "lift_sync.h"
+extern void lift_render_enable_stats(int);
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
