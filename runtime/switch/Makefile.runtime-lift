@@ -304,7 +304,7 @@ guest_context.o: $(ROOT)/runtime/bare/guest_context.c $(ROOT)/runtime/bare/guest
 guest_context_asm.o: $(ROOT)/runtime/bare/guest_context.S $(ROOT)/runtime/bare/guest_context_abi.h
 	@$(CC) $(CFLAGS) $(INCLUDE) -I$(ROOT)/runtime/bare -c $< -o $@
 
-lift_heap.o lift_equeue.o lift_videoout.o lift_render_job.o lift_pm4_queue.o lift_sync.o: $(TOPDIR)/source/lift_sync.h
+lift_heap.o lift_equeue.o lift_videoout.o lift_render_job.o lift_pm4_queue.o lift_sync.o lift_videocore_bridge.o: $(TOPDIR)/source/lift_sync.h
 
 lift_threads.o lift_nro_io.o sw_libc_shims.o: $(TOPDIR)/source/lift_sync.h
 sw_libc_shims.o: $(ROOT)/runtime/bare/hle_service_locks.h
