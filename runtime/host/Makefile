@@ -25,7 +25,7 @@ HOST_COUNTER_SED := 's/cntpct_el0/cntvct_el0/g'
 
 # name -> source; compiled with CFLAGS unless listed in GENSRC (generated, warnings off)
 OBJS := main lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatch_support lift_placeholders lift_guest_arena lift_hle_platform \
-        guest_call dispatch_guest sw_trampoline bink_yield oodle_hle \
+        guest_call dispatch_guest sw_trampoline lift_fast_libc bink_yield oodle_hle \
         sw_libc_shims sw_libm_shims sw_heapwatch lift_threads lift_spin_yield sw_threads_asm sw_gnm_driver filelist_blob \
         shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
 # Use the bounded platform HLE for pad/audio/user service by default.  The inline
@@ -108,8 +108,8 @@ $(BUILD)/sw_dispatch_guest.S: $(BARE)/dispatch_guest.S Makefile | $(BUILD)
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< | awk '{ print; if ($$0 == "    bl   me1_diag_block") print "    ldr  x0, [sp, #16]" }' > $@
 $(BUILD)/dispatch_guest.o: $(BUILD)/sw_dispatch_guest.S
 	$(CC) $(CFLAGS) -c $< -o $@
-$(BUILD)/sw_trampoline.S: $(BARE)/trampoline.S | $(BUILD)
-	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' -e '/^\name:/{n;s/.*/    adr x16, 9f\n    b lift_stub_common\n9: .asciz "\name"/}' $< > $@
+$(BUILD)/sw_trampoline.S: $(BARE)/trampoline.S $(ROOT)/scripts/gen_fast_trampoline.py | $(BUILD)
+	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' -e '/^\name:/{n;s/.*/    adr x16, 9f\n    b lift_stub_common\n9: .asciz "\name"/}' $< | python3 $(ROOT)/scripts/gen_fast_trampoline.py > $@
 $(BUILD)/sw_trampoline.o: $(BUILD)/sw_trampoline.S
 	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/sw_threads_asm.S: $(BARE)/threads.S | $(BUILD)

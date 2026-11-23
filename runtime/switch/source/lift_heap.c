@@ -31,6 +31,7 @@ extern uint64_t me1_heap_top(void);
 
 static LiftHeap g_heap;
 static int g_ready;
+static int g_heap_zero;
 
 #ifdef ME1_HEAP_BAD_TRACE
 static unsigned g_bad_trace_count;
@@ -57,11 +58,28 @@ static LiftHeap *heap(void) {
         if (b < HEAP_START) b = HEAP_START;
         uint64_t end = HEAP_LIMIT < LIFT_GUEST_SIZE ? HEAP_LIMIT : LIFT_GUEST_SIZE;
         lift_heap_init(&g_heap, guest, b, end);
+        const char *zero = getenv("ME1_HEAP_ZERO");
+        g_heap_zero = zero && *zero && *zero != '0';
         g_ready = 1;
         printf("LIFT_HEAP_INIT base=0x%llx end=0x%llx size=%llu\n", (unsigned long long)g_heap.base,
                (unsigned long long)g_heap.end, (unsigned long long)(g_heap.end - g_heap.base));
     }
     return &g_heap;
+}
+
+/* Return the sentinel before making changes whenever the normal HLE must run. */
+uint64_t lift_fast_heap_malloc(uint8_t *base, uint64_t n, uint64_t unused1, uint64_t unused2) {
+    (void)unused1; (void)unused2;
+    if (base != guest || !g_ready || !lift_heap_enabled || lift_heap_stats_on) return UINT64_MAX;
+    if (g_heap_zero) return UINT64_MAX;
+    return lift_heap_malloc(&g_heap, n);
+}
+uint64_t lift_fast_heap_free(uint8_t *base, uint64_t p, uint64_t unused1, uint64_t unused2) {
+    (void)unused1; (void)unused2;
+    if (base != guest || !g_ready || !lift_heap_enabled || lift_heap_stats_on) return UINT64_MAX;
+    if (p && !lift_heap_usable_size(&g_heap, p)) return UINT64_MAX;
+    if (p && !lift_heap_free(&g_heap, p)) return UINT64_MAX;
+    return 0;
 }
 
 /* a[5]=rdi a[4]=rsi a[3]=rdx a[2]=rcx (shim_args order of host_shim_hit). Returns 1 if the call was served. */
@@ -74,9 +92,7 @@ int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     if (ms ? (!strcmp(op, "Malloc")) : (!strcmp(op, "malloc"))) {
         *ret = lift_heap_malloc(heap(), p0);
         /* ME1_HEAP_ZERO=1: hand out zeroed blocks like the old bump allocator did (fresh arena = zero); the guest may rely on it. */
-        static int zero = -1;
-        if (zero < 0) { const char *e = getenv("ME1_HEAP_ZERO"); zero = e && *e && *e != '0'; }
-        if (zero && *ret && p0 && *ret + p0 <= LIFT_GUEST_SIZE) memset(guest + *ret, 0, (size_t)p0);
+        if (g_heap_zero && *ret && p0 && *ret + p0 <= LIFT_GUEST_SIZE) memset(guest + *ret, 0, (size_t)p0);
         return 1;
     }
     if (ms ? (!strcmp(op, "Free")) : (!strcmp(op, "free"))) {

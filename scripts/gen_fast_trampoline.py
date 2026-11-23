@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Inject the optional fast path into the generated copy, never the bare source."""
+import sys
+s=sys.stdin.read()
+needle='_recomp_call_shim:\n'
+assert s.count(needle)==1
+body='''    adrp x2, lift_fast_hle_enabled
+    ldr w2, [x2, :lo12:lift_fast_hle_enabled]
+    cbz w2, .Lfast_slow
+    adrp x2, lift_hle_limit
+    ldr w2, [x2, :lo12:lift_hle_limit]
+    cbnz w2, .Lfast_slow
+    adrp x2, lift_fast_trace_left
+    ldr w2, [x2, :lo12:lift_fast_trace_left]
+    cbnz w2, .Lfast_slow
+    adrp x2, lift_fast_diag_block
+    ldr w2, [x2, :lo12:lift_fast_diag_block]
+    cbnz w2, .Lfast_slow
+    adrp x2, lift_fast_heap_stats_ptr
+    ldr x2, [x2, :lo12:lift_fast_heap_stats_ptr]
+    cbz x2, .Lfast_stats_ok
+    ldr w2, [x2]
+    cbnz w2, .Lfast_slow
+.Lfast_stats_ok:
+    adrp x2, lift_fast_plt_base
+    ldr x2, [x2, :lo12:lift_fast_plt_base]
+    subs x3, x1, x2
+    b.lo .Lfast_slow
+    tst x3, #15
+    b.ne .Lfast_slow
+    lsr x3, x3, #4
+    adrp x2, lift_fast_tbl_count
+    ldr x2, [x2, :lo12:lift_fast_tbl_count]
+    cmp x3, x2
+    b.hs .Lfast_slow
+    adrp x2, lift_fast_tbl
+    add x2, x2, :lo12:lift_fast_tbl
+    ldr x16, [x2, x3, lsl #3]
+    cbz x16, .Lfast_slow
+    and x17, x16, #1
+    bic x16, x16, #3
+    stp x8, x9, [sp, #-80]!
+    stp x10, x11, [sp, #16]
+    stp x12, x13, [sp, #32]
+    stp x14, x15, [sp, #48]
+    stp x29, x30, [sp, #64]
+    orr x29, x1, x17, lsl #63
+    mov x0, x28
+    mov x1, x24
+    mov x2, x23
+    mov x3, x22
+    blr x16
+    tbz x29, #63, .Lfast_success
+    cmn x0, #1
+    b.ne .Lfast_success
+    and x1, x29, #0x7fffffffffffffff
+    mov x0, xzr
+    ldp x29, x30, [sp, #64]
+    ldp x14, x15, [sp, #48]
+    ldp x12, x13, [sp, #32]
+    ldp x10, x11, [sp, #16]
+    ldp x8, x9, [sp], #80
+    b .Lfast_slow
+.Lfast_success:
+    mov x19, x0
+    adrp x2, lift_fast_hle_calls
+    add x2, x2, :lo12:lift_fast_hle_calls
+.Lfast_count:
+    ldxr w3, [x2]
+    add w3, w3, #1
+    stxr w4, w3, [x2]
+    cbnz w4, .Lfast_count
+    ldp x29, x30, [sp, #64]
+    ldp x14, x15, [sp, #48]
+    ldp x12, x13, [sp, #32]
+    ldp x10, x11, [sp, #16]
+    ldp x8, x9, [sp], #80
+    add x26, x26, #8
+    ret
+.Lfast_slow:
+'''
+sys.stdout.write(s.replace(needle,needle+body))
