@@ -241,3 +241,19 @@ No es una nueva ejecucion del original ranges::to en GCC14; reutiliza la revisio
 y el oraculo entregados. La compilacion aislada de log.cpp usa compile_commands
 real con -o separado, sin incorporar manualmente objetos al build. Consultar su
 result.json terminal antes de afirmar exito de la TU o reanudar el build.
+
+## Resultado terminal V7 y bloqueo UUID
+
+log-compat-gate-v1: probe-build/probe-run/compile-tu salidas 0; log.o separado.
+Comparacion exacta por lineas con run3.log del Investigador sin diferencias.
+V7 compilo log.cpp en el target completo, superando el antiguo ranges::to.
+V7 termino salida 1 tras 95 acciones: kernel/kernel.cpp:35 no encuentra
+uuid/uuid.h. Un intento por esta causa, sin repetir. uuid-blocker-v1 registra
+consultas dpkg y rutas: uuid-dev ausente; faltan cabecera y libuuid.so; existe
+libuuid.so.1. f952 llama uuid_generate en sceKernelUuidCreate y enlaza uuid.
+No se sustituyo esa funcion, no se instalo nada y no se modifico el renderer.
+Build incremental y todos los logs anteriores conservados. Sin procesos de build
+activos al cerrar; sin ejecutable enlazado, mapas ejecutados, readbacks ni PNG.
+Manifest local: out/e3-f952-linux/uuid-blocker-v1/manifest.json.
+Se requiere resolver la dependencia de desarrollo UUID antes de continuar;
+no se afirma que sea la ultima dependencia pendiente del cierre completo.
