@@ -222,3 +222,22 @@ Propuesta pendiente de revision: adaptar exclusivamente esas conversiones de
 logging a construccion explicita de strings/vector en la copia, con comprobacion
 del parser frente al original; alternativamente toolchain con ranges::to, que
 requeriria evaluar alcance de instalacion. No aplicada ninguna de esas vias.
+
+## Compatibilidad logging validada, 23-nov
+
+Aplicado solo en copia privada source/src/common/logging/log.cpp el cambio
+indicado por el orquestador tras revision del Investigador: vector<string> y
+emplace_back(part.begin(),part.end()) para materializar views::split; se eliminan
+las tres conversiones de elementos ya string. Conserva views::split y size!=2;
+no usa Common::SplitString. Patch reproducible en scripts/patches/f952-log-ranges-compat.patch.
+Original y hashes: bank/log-ranges-before.cpp y bank/log-ranges-compat.json.
+No cambia toolchain ni semantica del renderer.
+
+log-compat-gate-v1 contiene copia byte a byte del probe3.cpp del Investigador,
+compilado con g++-13 -std=c++23 y ejecutado con salida 0. La salida coincide
+linea por linea con out/inv-ranges-to-probe-20261123/run3.log: filtro vacio,
+delimitadores, tokens validos/rechazados y claves/valores vacios conservados.
+No es una nueva ejecucion del original ranges::to en GCC14; reutiliza la revision
+y el oraculo entregados. La compilacion aislada de log.cpp usa compile_commands
+real con -o separado, sin incorporar manualmente objetos al build. Consultar su
+result.json terminal antes de afirmar exito de la TU o reanudar el build.
