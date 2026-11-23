@@ -2187,3 +2187,12 @@ lift_heap.c production code: publish top under the heap lock, read its atomic
 snapshot without locking. The unit mock now reproduces the real adapter;
 retaining the getter lock is an explicit expected-failing negative. Final
 contracts-top-fix PASS results and corrected game gate to follow.
+
+Corrected heap adapter contract now PASS on host/AArch64, including the new
+retained-top-lock negative. one-object-top-fix-proof.json confirms only
+lift_heap.o changed; all other runtime objects and466 corpus objects match.
+Corrected game has passed the original early deadlock (full gate running).
+Switch C++ SDK probe also exposed mangled native Mutex/CondVar imports from
+individual libnx headers. Using central switch.h corrects C linkage; six
+Linux preprocessed sources are byte-identical, so the running host gate is
+unaffected. switch-final-c-cpp compiles9 objects/probes, all ISA scans clean.

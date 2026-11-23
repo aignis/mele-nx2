@@ -49,3 +49,12 @@ ranks, yield with a lock, or wait on a cond while retaining an outer lock.
 This is state protection and cooperative compatibility, not end-to-end SMP
 validation. Guest FIOS/sync state, cross-subsystem submission transaction order,
 config/binding lifetime and scheduler/TLS must be completed before step3.
+
+Run `python3 tests/lift_sync/run.py NEW_OUTPUT --wait-free` for host+AArch64
+contracts (five expected-abort negatives per architecture, no core files).
+Run `python3 tests/lift_sync/compile_switch.py NEW_OUTPUT` for six subsystem
+objects plus emitted Mutex/CondVar C/C++ SDK probes and C++ render compilation.
+No SDK execution or NRO link is performed. Native C linkage of libnx imports
+is checked: the central switch.h supplies the required extern C declarations.
+The linkage-only include correction leaves all six Linux preprocessed sources
+byte-identical; proof in cpp-linkage-control/host-preprocessor-proof.json.
