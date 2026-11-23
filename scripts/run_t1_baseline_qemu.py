@@ -5,6 +5,7 @@ import json
 import os
 import re
 import signal
+import shlex
 import struct
 import subprocess
 import time
@@ -106,6 +107,7 @@ def main():
     parser.add_argument("--reuse-build", type=Path, help="Reuse only this baseline build; never use variant objects")
     parser.add_argument("--seconds", type=int, default=900)
     parser.add_argument("--revision", required=True, help="Git Windows rev-parse HEAD; WSL cannot read Windows worktree gitdir")
+    parser.add_argument("--unit", choices=("run26", "abi2"), default="run26")
     parser.add_argument("--quota", type=int, choices=(1000,4096), default=4096)
     args = parser.parse_args()
     assert 0 < args.seconds <= 900
@@ -116,11 +118,19 @@ def main():
     historical = shared / "out/wt-e1-integrated-ui-movie"
     mapfile = historical / "runtime/switch/build-runtime-lift-c42-toc-yield-integrated-ui-movie-gfx/runtime-lift-c42-toc-yield-integrated-ui-movie-gfx.map"
     cpu = [x for x in re.findall(r"^LOAD (.+)$", mapfile.read_text(), re.M) if re.search(r"code_\d+\.o$|guest_modules_synth.o$", x)]
+    if args.unit == "abi2":
+        historical = shared / "out/combined-hle-stall-review-v1/sources"
+        pc_stage = shared / "out/jump-table-recovery/corpus-evaluation/on/link-ordered"
+        mapfile = pc_stage / "final.map"
+        cpu = shlex.split((pc_stage / "corpus.rsp").read_text())
+        pc_manifest = json.loads((pc_stage / "linked-manifest.json").read_text())
+        for obj in cpu:
+            assert sha(obj) == pc_manifest["before"]["files"][obj]["sha256"], obj
     assert len(cpu) == 466 and len(set(cpu)) == 466
     args.out.mkdir(parents=True, exist_ok=False)
     build = args.reuse_build or args.out / "build"
     build.mkdir(exist_ok=bool(args.reuse_build))
-    result = dict(source_revision=args.revision,
+    result = dict(source_revision=args.revision, unit=args.unit,
         build_quota=args.quota, reused_build=str(args.reuse_build) if args.reuse_build else None, host_adapter="runtime/host at 9ca95d7; no Horizon renderer or native keyboard",
         cpu_inputs=[dict(path=p, sha256=sha(p)) for p in cpu], map=dict(path=str(mapfile), sha256=sha(mapfile)))
     command = ["make", "-j4", "all", "BUILD="+str(build), "ARTIFACT_ROOT="+str(historical), "CORPUS="+" ".join(cpu),
@@ -134,6 +144,10 @@ def main():
     if done.returncode:
         result["status"] = "BASELINE_BUILD_FAILED_NO_VARIANTS"
     else:
+        if args.unit == "abi2":
+            import cpu_abi
+            tags = cpu_abi.require(cpu + [build / "guest_context.o", build / "guest_context_asm.o"])
+            result["cpu_abi"] = dict(status="PASS", objects=len(tags), tag=cpu_abi.ABI_ID.decode())
         elf = build / "lift-host"
         result["elf_sha256"] = sha(elf)
         nm = subprocess.check_output(["aarch64-linux-gnu-nm", "-S", "--defined-only", str(elf)], text=True)

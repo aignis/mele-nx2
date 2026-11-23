@@ -31,7 +31,19 @@ call_guest_cb:
     mov  x22, x6                  // RDX
     sub  x26, x26, #8             // guest CALL: push a return address
     str  xzr, [x28, x26]
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+    ldr x17, [x4, #0x330]
+    msr nzcv, x17
     blr  x16
+    mrs x17, nzcv
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+    str x17, [x4, #0x330]
     mov  x0, x19                  // RAX
     ldp  d14, d15, [sp, #144]
     ldp  d12, d13, [sp, #128]

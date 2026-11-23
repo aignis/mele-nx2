@@ -1,4 +1,5 @@
-﻿// ARM64 bridge between the host runtime and the lifted guest code.
+#include "guest_context_asm.h"
+// ARM64 bridge between the host runtime and the lifted guest code.
 //
 // Guest-state contract (PS4Recomp recomp_context.h):
 //   x19..x28 = guest GPRs (x28 base, x27 FS, x26 guest RSP), x8-x15 = guest r8-r15,
@@ -24,6 +25,15 @@ _recomp_call_shim:
     stp  x0,  x1,  [sp, #64]
     stp  x29, x30, [sp, #80]
     mov  x29, sp
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+    mrs x3, nzcv
+    str x3, [sp, #96]
+    LIFT_MATERIALIZE_GUEST_FLAGS x4, x3
+    ldr x3, [x4, #0x98]
+    str x3, [sp, #104]
     adrp x2, shim_args
     add  x2, x2, :lo12:shim_args
     stp  x19, x20, [x2, #0]
@@ -51,6 +61,15 @@ _recomp_call_shim:
     str  xzr, [x2]
     ldr  d0, [x2, #8]              // shim_fret_bits follows shim_fret_set
 1:
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+    ldr x3, [sp, #104]
+    str x3, [x4, #0x98]
+    ldr x3, [sp, #96]
+    LIFT_MATERIALIZE_GUEST_FLAGS x4, x3
+    msr nzcv, x3
     ldp  x29, x30, [sp, #80]
     ldp  x0,  x1,  [sp, #64]
     ldp  x14, x15, [sp, #48]
@@ -64,7 +83,7 @@ _recomp_call_shim:
     .globl _recomp_dispatch_external
     .p2align 2
 _recomp_dispatch_external:
-    sub  sp, sp, #208
+    sub  sp, sp, #224
     stp  q0,  q1,  [sp, #0]
     stp  q2,  q3,  [sp, #32]
     stp  q4,  q5,  [sp, #64]
@@ -75,11 +94,29 @@ _recomp_dispatch_external:
     stp  x14, x15, [sp, #176]
     stp  x29, x30, [sp, #192]
     mov  x29, sp
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+    mrs x3, nzcv
+    str x3, [sp, #208]
+    LIFT_MATERIALIZE_GUEST_FLAGS x4, x3
+    ldr x3, [x4, #0x98]
+    str x3, [sp, #216]
     mov  x1, x26                   // guest RSP: [x28+x26] = caller return address
     bl   me1_dispatch_external_c
     adrp x2, shim_ret
     add  x2, x2, :lo12:shim_ret
     ldr  x19, [x2]
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+    ldr x3, [sp, #216]
+    str x3, [x4, #0x98]
+    ldr x3, [sp, #208]
+    LIFT_MATERIALIZE_GUEST_FLAGS x4, x3
+    msr nzcv, x3
     ldp  x29, x30, [sp, #192]
     ldp  x14, x15, [sp, #176]
     ldp  x12, x13, [sp, #160]
@@ -89,7 +126,7 @@ _recomp_dispatch_external:
     ldp  q4,  q5,  [sp, #64]
     ldp  q2,  q3,  [sp, #32]
     ldp  q0,  q1,  [sp, #0]
-    add  sp, sp, #208
+    add  sp, sp, #224
     add  x26, x26, #8              // SHIM_RETURN on the fallback path as well
     ret
 
@@ -116,7 +153,19 @@ call_guest_prologue:
     mov  x21, xzr
     mov  x22, xzr
     mov  x25, xzr
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+    ldr x17, [x4, #0x330]
+    msr nzcv, x17
     blr  x9
+    mrs x17, nzcv
+    stp x16, x30, [sp, #-16]!
+    bl _recomp_guest_context_v2
+    mov x4, x16
+    ldp x16, x30, [sp], #16
+    str x17, [x4, #0x330]
     mov  x9, x19
     ldp  x29, x30, [sp, #80]
     ldp  x27, x28, [sp, #64]

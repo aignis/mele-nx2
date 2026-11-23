@@ -1,4 +1,6 @@
+#include "guest_context.h"
 #include "lift_diag.h"
+#include "lift_hle_observer.h"
 /* Cooperative guest threads (fibers) for the lifted corpus: NRO + host bench.
  * Replaces runtime/bare/threads.c (not edited). Same model: every guest thread owns a host
  * stack and a guest stack, and blocking HLE calls hand the CPU to the next runnable one.
@@ -9,12 +11,16 @@
  * (LIFT_THREAD ...). ctx_switch / call_guest_thread come from bare/threads.S (assembled
  * from a sed copy). Guest memory is `guest` (arena pointer). */
 #include <stdint.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "lift_guest_arena.h"
 
 #define THREAD_MAX 48
+#ifdef LIFT_HLE_OBSERVER
+_Static_assert(THREAD_MAX + 1 == LIFT_HLE_OBSERVER_SLOTS, "observer slot coverage");
+#endif
 #ifndef HOST_STACK_SIZE
 #define HOST_STACK_SIZE (256u * 1024u)
 #endif
@@ -23,9 +29,16 @@
 #define TLS_BLOCK 0x200u
 enum { TH_FREE, TH_RUNNABLE, TH_RUNNING, TH_DONE };
 
-typedef struct { uint64_t gpr[12], sp, nzcv, vec[64]; } ThreadCtx;
+typedef struct { uint64_t gpr[12], sp, nzcv, vec[64], fpcr, fpsr; } ThreadCtx;
+_Static_assert(offsetof(ThreadCtx, sp)==96, "stack ABI");
+_Static_assert(offsetof(ThreadCtx, nzcv)==104, "nzcv ABI");
+_Static_assert(offsetof(ThreadCtx, vec)==112, "vector ABI");
+_Static_assert(offsetof(ThreadCtx, fpcr)==624, "fpcr ABI");
+_Static_assert(offsetof(ThreadCtx, fpsr)==632, "fpsr ABI");
+_Static_assert(sizeof(ThreadCtx)==640, "context ABI");
 typedef struct {
     ThreadCtx ctx;
+    LiftGuestContext cpu;
     uint64_t guest_fn, guest_arg, guest_sp, tls_off, result;
     unsigned run_count;
     int state, detached;
@@ -40,6 +53,7 @@ extern void *recomp_lookup_guest(uint64_t rip);
 
 static Thread g_threads[THREAD_MAX];
 static ThreadCtx g_main_ctx;
+static LiftGuestContext g_main_cpu;
 static uint64_t g_tls_base;
 static int g_started, g_current_idx = -1, g_main_state = TH_RUNNING;
 unsigned lift_thread_switches;
@@ -113,7 +127,18 @@ static int has_runnable_other(int cur) {
 /* lift_equeue.c: an infinite wait with no other runnable fiber can never be released. */
 int me1_has_runnable_other(void) { return g_started && has_runnable_other(g_current_idx); }
 
+/* Bind the scheduler main CPU on the OS thread which actually runs guest code.
+ * Initialization may happen on the UI thread; TLS activation does not migrate. */
+void me1_threads_activate_main(void) {
+    lift_guest_context_activate(&g_main_cpu);
+}
+
 void me1_threads_init(uint64_t tls_base) {
+    lift_guest_context_reset(&g_main_cpu);
+    me1_threads_activate_main();
+#ifdef LIFT_HLE_OBSERVER
+    for (int slot = -1; slot < THREAD_MAX; ++slot) lift_hle_observer_reset(slot);
+#endif
     g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;
     {
         const char *q = getenv("ME1_YIELD_QUOTA");
@@ -134,6 +159,9 @@ static void thread_start(void) {
     uint64_t host_fn = (uint64_t)(uintptr_t)recomp_lookup_guest(t->guest_fn);
     if (host_fn) t->result = call_guest_thread(host_fn, (uint64_t)(uintptr_t)guest, t->guest_sp, t->tls_off, t->guest_arg);
     else fprintf(stderr, "LIFT_THREAD no_lifted_code fn=0x%llx\n", (unsigned long long)t->guest_fn);
+#ifdef LIFT_HLE_OBSERVER
+    lift_hle_observer_retire(g_current_idx);
+#endif
     t->state = t->detached ? TH_FREE : TH_DONE;
     LIFT_DIAG_PRINTF("LIFT_THREAD done slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)t->result);
     for (;;) me1_yield();
@@ -160,6 +188,7 @@ void me1_yield(void) {
     g_current_idx = next;
     __atomic_add_fetch(&lift_thread_switches, 1, __ATOMIC_RELAXED);
     thread_event("yield", cur, next);
+    lift_guest_context_activate(next < 0 ? &g_main_cpu : &g_threads[next].cpu);
     ctx_switch(slot_ctx(cur), slot_ctx(next));
 }
 
@@ -175,6 +204,7 @@ void me1_switch_to(int idx) {
     g_current_idx = idx;
     thread_event("switch_to", cur, idx);
     __atomic_add_fetch(&lift_thread_switches, 1, __ATOMIC_RELAXED);
+    lift_guest_context_activate(&g_threads[idx].cpu);
     ctx_switch(slot_ctx(cur), &g_threads[idx].ctx);
 }
 
@@ -190,6 +220,7 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
         *(uint64_t *)(void *)(guest + tls) = tls;             /* FS:[0] TCB self pointer */
         *(uint64_t *)(void *)(guest + tls + 0x70) = tls;
         memset(&t->ctx, 0, sizeof t->ctx);
+        lift_guest_context_reset(&t->cpu);
 #ifdef LIFT_STACK_PROBE
         memset(t->host_stack, 0xA5, sizeof t->host_stack);
 #endif
@@ -199,6 +230,9 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
         t->ctx.sp = (uint64_t)(uintptr_t)(t->host_stack + HOST_STACK_SIZE - 16);
         t->ctx.gpr[8] = tls;
         t->ctx.gpr[9] = (uint64_t)(uintptr_t)guest;
+#ifdef LIFT_HLE_OBSERVER
+        lift_hle_observer_reset(i);
+#endif
         t->state = TH_RUNNABLE;
         LIFT_DIAG_PRINTF("LIFT_THREAD created slot=%d fn=0x%llx\n", i, (unsigned long long)fn);
         thread_event("created", i, (int)(fn & 0x7fffffff));
@@ -293,6 +327,9 @@ void me1_thread_exit(uint64_t result) {
     if (g_current_idx < 0 || !g_started) return;
     Thread *t = &g_threads[g_current_idx];
     t->result = result;
+#ifdef LIFT_HLE_OBSERVER
+    lift_hle_observer_retire(g_current_idx);
+#endif
     t->state = t->detached ? TH_FREE : TH_DONE;
     LIFT_DIAG_PRINTF("LIFT_THREAD exit slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)result);
     for (;;) me1_yield();

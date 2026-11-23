@@ -1,10 +1,11 @@
 #include "lift_diag.h"
+#include "lift_hle_observer_impl.h"
 /* Dispatch layer for the lifted corpus, shared by the NRO and the host bench.
  * Replaces what runtime/bare/pd3_entry.c does around trampoline.S (not edited):
  *   host_shim_hit  : name resolution + hle_dispatch + visible HOST_HLE_CALL trace
  *   me1_dispatch_external_c : indirect call to an address with no lifted code (visible)
  *   lift_patch_imports      : GOT slots -> PLT identity / shim, object cells, stack guard
- *   lift_stub_hit           : the _recomp_* helpers bare leaves as silent `ret` (decision #11)
+ *   Incomplete CPU helpers terminate through lift_cpu_fault.c (independent of DIAG).
  * recomp_lookup_guest (binary search over the sorted corpus table) comes from the
  * generated dispatch_gen.c. */
 #include <stdint.h>
@@ -36,7 +37,9 @@ extern int me1_current_slot(void);
 extern void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b);
 extern void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret);
 #define LIFT_DATA_CELLS_OFF 0x03000000u
+#ifndef LIFT_TRACE_MAX
 #define LIFT_TRACE_MAX 48u
+#endif
 
 unsigned lift_hle_calls;           /* crossings through hle_dispatch */
 const char *lift_last_shim;        /* last shim name (diagnostics) */
@@ -171,20 +174,6 @@ void lift_placeholder_hit(const char *what) {
     if (lift_stop_on_placeholder) { printf("HOST_STOP_AT_PLACEHOLDER %s\n", what); fflush(stdout); _exit(40); }
 }
 
-void lift_stub_hit(const char *name) {
-    static const char *seen[32];
-    static unsigned n;
-    static volatile int seen_lock;
-    while (__atomic_test_and_set(&seen_lock, __ATOMIC_ACQUIRE)) { __asm__ volatile("" ::: "memory"); }
-    for (unsigned i = 0; i < n; i++) {
-        if (seen[i] == name) { __atomic_clear(&seen_lock, __ATOMIC_RELEASE); return; }
-    }
-    if (n < 32) seen[n++] = name;
-    __atomic_clear(&seen_lock, __ATOMIC_RELEASE);
-    LIFT_DIAG_PRINTF("LIFT_RECOMP_STUB %s (no-op, first hit)\n", name);
-    fflush(stdout);
-}
-
 static const char *resolve_name(const void *shim, uint64_t site, const char **nid) {
     const char *name = NULL;
     for (unsigned i = 0; i < import_slots_len; i++)
@@ -204,9 +193,17 @@ static void host_shim_hit_inner(const void *shim, uint64_t site);
 /* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site.  The depth counter tells the dispatch
  * quota (lift_threads.c) that this fiber is inside an HLE and must not be preempted by it. */
 void host_shim_hit(const void *shim, uint64_t site) {
+#ifdef LIFT_HLE_OBSERVER
+    LiftHleFrame observed;
+    lift_hle_observer_enter(me1_current_slot(), (uint64_t)(uintptr_t)shim, site, &observed);
+#endif
     lift_hle_enter();
     host_shim_hit_inner(shim, site);
     lift_hle_leave();
+#ifdef LIFT_HLE_OBSERVER
+    /* Captured slot + stack-local previous frame survive yields and callbacks. */
+    lift_hle_observer_leave(&observed);
+#endif
 }
 static void host_shim_hit_inner(const void *shim, uint64_t site) {
     uint64_t A[38];
@@ -246,6 +243,11 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         }
         nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid; nc_flags[h] = (unsigned short)fl;
     }
+#ifdef LIFT_HLE_OBSERVER
+    lift_hle_observer_resolve(me1_current_slot(), !name ? LIFT_HLE_UNRESOLVED :
+        (fl & F_MEMCPY) ? LIFT_HLE_MEMCPY : (fl & F_MEMMOVE) ? LIFT_HLE_MEMMOVE :
+        (fl & F_MEMSET) ? LIFT_HLE_MEMSET : LIFT_HLE_GENERIC);
+#endif
     unsigned calls = __atomic_add_fetch(&lift_hle_calls, 1, __ATOMIC_RELAXED);
     __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);
     lift_last_site = site;
@@ -279,6 +281,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         return;
     }
     if (lift_hle_limit && calls > lift_hle_limit) {
+#ifdef ME1_HLE_HISTORY
+        lift_host_hle_history_dump();
+#endif
         printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", calls, name); fflush(stdout); _exit(41);
     }
     if (fl & F_PEXIT) {
@@ -326,8 +331,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         extern void lift_usleep_pause(void) __attribute__((weak));
         if (lift_usleep_pause && (fl & F_USLEEP) && A[5] <= 1000u) {
             extern void me1_yield(void);
+            const uint64_t resume_result = shim_ret;  /* global: another fiber overwrites it during the yield */
             me1_yield();            /* usleep(0) has a zero-tick deadline in bare and never yielded */
             lift_usleep_pause();
+            shim_ret = resume_result;
         }
     }
     lift_trace_hle(name, site, A, shim_ret);
@@ -367,6 +374,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
 
 /* Indirect branch to a guest RIP that has no lifted function (trampoline.S). */
 void me1_dispatch_external_c(uint64_t rip, uint64_t gsp) {
+#ifdef ME1_HLE_HISTORY
+    lift_host_hle_history_dump();
+#endif
     uint64_t from = (gsp + 8 <= LIFT_GUEST_SIZE) ? *(uint64_t *)(void *)(guest + gsp) : 0;
     const char *last = last_shim_load();
     fprintf(stderr, "HOST_INDIRECT_UNMAPPED rip=0x%llx from=0x%llx last_shim=%s\n", (unsigned long long)rip,
