@@ -37,3 +37,25 @@ cmake/ninja/cc1plus. Original build and logs preserved; do not resume it.
 New ext4 checkout/build must start from pristine upstream, not copy the prior
 logging/include/libpng/protoc compatibility edits. No new upstream compiler
 workarounds allowed. Dependency audit evidence is out/e3-t5-ci-audit.
+
+### T5 installation and clean ext4 build started
+
+The authorized 25-package command completed with exit 0; all 25 explicit
+packages show install ok installed. Logs in out/e3-t5-ci-audit/install*. sudo -n
+required a password, so the same approved package list was installed through
+WSL root, as earlier. No repository/key change or apt update was performed.
+
+Fresh canonical clone in /home/icasula/e3-t5-f952-20261123/upstream at f952ac20.
+The old shared clone failed because its alternates contained a CR; preserved.
+The initial all-platform submodule recursion was stopped while fetching Apple
+Mesa. Linux submodules were then checked out at their fixed revisions; no
+compiler compatibility patches copied. Apple-only directories are excluded
+from the build and may retain interrupted checkout status. Top-level sources
+and the required Linux submodules are pristine. Logs are under that ext4 root.
+
+Configure exited 0 in 124.4 seconds using clang-19/clang++-19, -stdlib=libc++,
+mold and ccache. Stock shadps4 build active, parallel 6, all sources/objects on
+ext4. This is not a completed replay or screenshot. Goal remains full .me1cap.
+Presented target for flip_2268 is buffer0=0x55c20000, 1920x1080 pitch1920,
+VideoOut format0x80000000, as recorded in the source qemu.log (RegisterBuffers
+and SubmitFlip 2268), not inferred from the final PM4 color-buffer register.
