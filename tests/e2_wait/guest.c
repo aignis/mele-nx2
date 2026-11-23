@@ -3,8 +3,11 @@ extern void mini_mark(const char *); extern void mini_exit(int);
 extern int mini_thread_create(u64 *,void *,void *(*)(void *),void *),mini_thread_join(u64,void **);
 extern int mini_screate(unsigned *,const char *,int,int,int,void *),mini_swait(int,int,void *),mini_ssignal(int,int);
 extern int ev_create(u64 *,const char *,int,u64,void *),ev_wait(u64,u64,int,u64 *,void *),ev_set(u64,u64);
-static unsigned sem; static u64 ev,th,result; static volatile int negative,which,ran;
-static void *worker(void *x) { (void)x; ran=1; if (!negative) { if (which==1) mini_ssignal(sem,1); else ev_set(ev,4); } return 0; }
+#ifndef BROKEN_SIGNAL
+#define BROKEN_SIGNAL 0
+#endif
+static unsigned sem; static u64 ev,th,result; static volatile int which,ran;
+static void *worker(void *x) { (void)x; ran=1; if (which==1 && BROKEN_SIGNAL != 1) mini_ssignal(sem,1); if (which==2 && BROKEN_SIGNAL != 2) ev_set(ev,4); return 0; }
 static void check(int p,int n) { if(!p) { mini_mark("FAIL wait-contract"); mini_exit(n); } }
 void _start(void) {
  check(mini_screate(&sem,0,0,0,1,0)==0,1); check(ev_create(&ev,0,0,0,0)==0,2);

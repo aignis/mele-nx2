@@ -2,7 +2,7 @@
 set -eu
 root=$(cd "$(dirname "$0")/../.." && pwd)
 pkg=${1:-/mnt/v/masseffect/me1-sw2/out/combined-hle-stall-review-v1}
-out="$root/out/e2-wait-contract/rendezvous"
+out="$root/out/e2-wait-contract/${2:-rendezvous}"
 src="$pkg/sources/runtime/switch/source"
 bare="$pkg/sources/runtime/bare"
 sha256sum -c <<END

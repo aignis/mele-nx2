@@ -24,16 +24,15 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("name", choices=("rendezvous",))
+    parser.add_argument("name", choices=("rendezvous", "broken-sema", "broken-event"))
     name = parser.parse_args().name
     out = ROOT / "out" / "e2-wait-contract" / name
     lift = out / "lift"
     out.mkdir(parents=True, exist_ok=True)
     elf = out / "guest.elf"
-    guest_source = "atomic" if name == "atomic-unaligned" else name
-    variant = ["-DMINI_ATOMIC_FAULT_UNALIGNED16"] if name == "atomic-unaligned" else []
+    variant = ["-DBROKEN_SIGNAL=" + str({"broken-sema": 1, "broken-event": 2}.get(name, 0))]
     sync_names = ("mini_thread_create", "mini_thread_join", "mini_mutex_lock", "mini_mutex_unlock",
-                  "mini_cond_wait", "mini_cond_signal", "mini_screate", "mini_swait", "mini_ssignal", "ev_create", "ev_wait", "ev_set") if name == "rendezvous" else ()
+                  "mini_cond_wait", "mini_cond_signal", "mini_screate", "mini_swait", "mini_ssignal", "ev_create", "ev_wait", "ev_set")
     sync_source = [HERE / "stubs.c"] if sync_names else []
     run([CLANG, "--target=x86_64-unknown-linux-gnu", "-fuse-ld=lld", "-nostdlib", "-static",
          "-fno-stack-protector", "-fno-builtin", "-mno-red-zone", "-mstackrealign", "-mcx16", "-O1",
