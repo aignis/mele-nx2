@@ -2380,3 +2380,40 @@ SHA256 68df24be45cb4159f38e61d74f0325b1c5a1e4d7d334c391d6c4cf98586559cb.
 Detailed descriptors, raw image evidence, PNGs, hashes and verdict in v14-*
 under out/e3-t5-target1-20261123. Readbacks for non-RGBA formats report raw byte
 counts only; RGB interpretation applies to formats37/43. No visible menu yet.
+
+T5 visible image delivered, run16 (2026-11-23). Missing upstream frame-init
+preamble isolated: gnmdriver.cpp:2236-2261 sends InitSequence350 for SDK>=4.00
+(or Neo variant), before the first game's submit. Direct Liverpool replay had
+bypassed it. Adapter now submits the real header sequence as a separate preamble;
+original flip_2268 DCB remains complete and unchanged (16523 dwords, 140 draws).
+InitSequence350 includes CLEAR_STATE -> Regs::SetDefaults plus HW init register
+writes, including viewport_control0x43f and NUM_INSTANCES1. No video_core edits.
+State walk over original type3/type2 PM4 finds 48 final target draws. Zero-initial
+WINDOW_SCISSOR/GENERIC_SCISSOR remain 0,0 throughout, while SCREEN/VPORT bounds
+are explicitly 1920x1080; target/shader masks are nonzero. Rasterizer intersects
+these scissors, so omitted defaults supply an empty clip rectangle. This trace
+is a static packet state walk, not an instrumented callback within Draw.
+Run15 with SetDefaults ONLY still produces black (exit0), demonstrating that
+SetDefaults alone is insufficient; do not attribute the complete fix to scissors
+alone. Run16 with full real InitSequence350 recovers visible content. The A/B
+isolates missing HW initialization as the adapter defect, without claiming a
+single register is the sole cause. Neo=false observed; SDK0x08008011 unchanged.
+Run16: full SubmitGfx, GPU readbacks before lookup, upstream Presenter GameOnly
+PNG, fsync + explicit _exit(0), runner exit0 and no Xvfb/adapter residual.
+PNG: out/e3-t5-target1-20261123/flip_2268_target_56420000_run16.png
+SHA256 faf4ab8437bc1e2263ce9319f45f159857d2c5d5f3504537005ca30f67dd5a93
+1920x1080; RGB nonblack1823224/2073600; 14609 distinct RGBA colors.
+Visual inspection: Profile Reconstruction / Confirm your first name, John,
+Shepard, Accept/Back, character at right (dark). No claim of complete visual
+fidelity or explanation of remaining dark character shading. Image GPU ID54
+already contains1823224 RGB nonblack pixels before presentation; same ID/count
+survives UpdateImage. Draw formatRGBA8 UNORM, compatible VideoOutRGBA8 SRGB.
+Recipe: xvfb-run -a -s '-screen 0 1280x720x24 -extension GLX', SDL x11/audio
+dummy, LP_NUM_THREADS=1, canonical ext4 clang19/libc++19/mold build.
+Binary ~/e3-t5-f952-20261123/t5_fullcap_metadata_v11; commands/provenance,
+raw descriptor traces, PNG statistics and exit evidence in local v16-* under
+out/e3-t5-target1-20261123. v15-* retains negative SetDefaults-only comparison.
+Replay is ONE captured frame, no guest CPU or preceding/following frames.
+Missing-resource warnings and unmapped prefix below4MiB remain; no invented
+backing for uncaptured bytes. Exit bypasses static/C++ teardown, not a validation
+of emulator shutdown. No game data, PNG or large local dumps committed.

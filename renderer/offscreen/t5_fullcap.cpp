@@ -28,6 +28,8 @@
 #include "common/path_util.h"
 #include "core/emulator_settings.h"
 #include "core/memory.h"
+#include "core/libraries/gnmdriver/gnmdriver_init.h"
+#include "core/libraries/kernel/process.h"
 #include "core/libraries/kernel/time.h"
 #include "core/loader/symbols_resolver.h"
 #include "input/controller.h"
@@ -104,6 +106,47 @@ static nlohmann::json inspect_image(VideoCore::ImageId id, VideoCore::Image& ima
     {std::ofstream raw(filename,std::ios::binary);raw.write(reinterpret_cast<const char*>(data),bytes);}
     j["raw_file"]=filename;vmaDestroyBuffer(allocator,buffer,allocation);return j;
 }
+// Offline state walk over the exact DCB; original submission remains whole.
+static std::span<const u32> replay_init_sequence() {
+    using namespace Libraries::GnmDriver;
+    if(Libraries::Kernel::sceKernelIsNeoMode())return InitSequence350Neo;
+    return InitSequence350;
+}
+static nlohmann::json trace_draw_state(const std::vector<u32>& input, bool defaults) {
+    auto words=input;
+    if(defaults){const auto init=replay_init_sequence();words.insert(words.begin(),init.begin(),init.end());}
+    AmdGpu::Regs regs{};if(defaults)regs.SetDefaults();
+    nlohmann::json result;result["defaults"]=defaults;result["draws"]=nlohmann::json::array();
+    for(size_t i=0;i<words.size();) {
+        const u32 header=words[i];if((header>>30)==2){++i;continue;}
+        require((header>>30)==3,"trace requires type3/type2 packets");
+        const u32 count=((header>>16)&0x3fff)+1,op=(header>>8)&255;
+        require(i+count<words.size(),"trace truncated packet");
+        const auto* data=words.data()+i+1;
+        if(op==0x12)regs.SetDefaults();
+        u32 base=0;
+        if(op==0x69)base=0xa000;
+        if(op==0x68)base=0x2000;
+        if(op==0x76)base=0x2c00;
+        if(op==0x79)base=0xc000;
+        if(base)for(u32 k=1;k<count;++k)regs.reg_array.at(base+(data[0]&0xffff)+k-1)=data[k];
+        if(op==0x3f || op==0x33)throw std::runtime_error("trace indirect buffer requires expansion");
+        if(op==0x24 || op==0x25 || op==0x27 || op==0x2c || op==0x2d || op==0x30 || op==0x35 || op==0x38 || op==0x9d) {
+            nlohmann::json row{{"dword",i},{"target",regs.color_buffers[0].Address()}};
+            for(auto [name,offset,n] : std::initializer_list<std::tuple<const char*,u32,u32>>{
+                {"DB_RENDER_CONTROL",0xa000,1},{"PA_SC_SCREEN_SCISSOR",0xa00c,2},
+                {"PA_SC_WINDOW_SCISSOR",0xa081,2},{"CB_TARGET_MASK",0xa08e,1},
+                {"CB_SHADER_MASK",0xa08f,1},{"PA_SC_GENERIC_SCISSOR",0xa090,2},
+                {"PA_SC_VPORT_SCISSOR",0xa094,2},{"PA_CL_CLIP_CNTL",0xa204,1},
+                {"PA_SU_SC_MODE_CNTL",0xa205,1},{"PA_SC_MODE_CNTL_0",0xa292,1}}) {
+                auto values=nlohmann::json::array();for(u32 k=0;k<n;++k)values.push_back(regs.reg_array[offset+k]);row[name]=values;
+            }
+            result["draws"].push_back(row);
+        }
+        i+=count+1;
+    }
+    return result;
+}
 int main(int argc,char** argv) {
     std::setvbuf(stdout,nullptr,_IONBF,0);
     try {
@@ -130,6 +173,7 @@ int main(int argc,char** argv) {
         maps("before_memory",true);
         auto* memory=Core::Memory::Instance();
         auto liverpool=std::make_unique<AmdGpu::Liverpool>();
+
         liverpool->ReserveCopyBufferSpace();
         Vulkan::Presenter presenter(window,liverpool.get());
         maps("after_renderer",false);
@@ -175,12 +219,16 @@ int main(int argc,char** argv) {
         const u64 address=0x56420000;
         std::printf("PRESENT_SELECTION recorded_flip=%llx replay_draw_target=%llx\n",(unsigned long long)recorded_address,(unsigned long long)address);
         presenter.RegisterVideoOutSurface(group,address);
+        const auto init=replay_init_sequence();
+        liverpool->SubmitGfx(init,{});liverpool->SubmitDone();liverpool->WaitGpuIdle();presenter.GetRasterizer().Finish();
+        std::printf("UPSTREAM_FRAME_INIT sdk=%x neo=%d dwords=%zu\n",sdk,int(Libraries::Kernel::sceKernelIsNeoMode()),init.size());
         size_t n=0;
         for(const auto& sub:cap.submits) {
             require(sub.dcb_bytes && !(sub.dcb_bytes&3) && !(sub.ccb_bytes&3),"invalid command span");
             const auto dcb=cap.dwords(sub.dcb,sub.dcb_bytes);
             const auto ccb=sub.ccb_bytes?cap.dwords(sub.ccb,sub.ccb_bytes):std::vector<u32>{};
             std::printf("SUBMIT_BEGIN index=%zu dcb_dw=%zu ccb_dw=%zu\n",n,dcb.size(),ccb.size());
+            {std::ofstream trace("draw-state-trace.json");trace<<nlohmann::json{{"zero_initial",trace_draw_state(dcb,false)},{"upstream_defaults",trace_draw_state(dcb,true)}}.dump(2);}
             liverpool->SubmitGfx(dcb,ccb);liverpool->SubmitDone();liverpool->WaitGpuIdle();presenter.GetRasterizer().Finish();
             std::printf("SUBMIT_COMPLETE index=%zu\n",n++);
         }
