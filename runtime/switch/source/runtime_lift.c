@@ -152,6 +152,7 @@ extern void _fn_0x80(void);
 extern int lift_patch_imports(void);
 extern uint64_t call_guest_prologue(void *fn, uint64_t base, uint64_t sp, uint64_t fs, uint64_t rdi, uint64_t rsi);
 extern unsigned lift_hle_calls, lift_thread_switches;
+extern void me1_threads_activate_main(void);
 extern const char *lift_last_shim;
 extern void lift_log_early(const char *s);
 extern int lift_early_mark(const char *tag);
@@ -232,6 +233,9 @@ static void runtime_thread(void *arg) {
     mark("LIFT_TRACE_JUMP_END");
     mark("LIFT_JUMP_FN80 (call_guest_prologue)");
     mark("LIFT_CALL_PROLOGUE_BEGIN");
+    /* lift_arena_init_state initialized the scheduler on the UI OS thread.
+     * Rebind its existing main CPU here before the prologue reads TLS v2. */
+    me1_threads_activate_main();
     g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                       LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
     g_entry_done = 1;

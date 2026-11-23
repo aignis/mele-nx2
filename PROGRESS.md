@@ -2288,3 +2288,8 @@ Rama e1/pfof-directed-nro desde f4350bd. Entrega y comandos en docs/pfof-directe
 ## 2026-11-23 E1: entrega dirigida reconfirmada al orquestador
 
 Checkpoint b1a4e10, rama e1/pfof-directed-nro limpia al retomar, sin bancos propios en marcha. Cotejados los148 archivos de evidencia y SHA del NRO sin diferencias; no se repitieron bancos. linked-manifest.json PASS con cpu_abi explicito en politica, fixture y runtime. Auditoria en out/pfof-directed-sd-review/checkpoint-recheck-20261123.json. Entrega/comandos/criterios en docs/pfof-directed-sd.md. Sin transferencia ni Horizon. Se reenvia el cierre anterior terminado; sin bloqueo activo de esta sonda. Decision350 pendiente para corpus completo: productores realmente eliminados, cuentas por chunk, comparacion sin liveness y enlace guardado con ABI explicito; integrar runtime/corpus compatible juntos, sin promover experimentos.
+
+
+## 2026-11-23 E1: runtime-thread context v2 handoff
+
+Added me1_threads_activate_main, reused by init and production runtime_thread immediately before call_guest_prologue; binds existing g_main_cpu without reset. Real libnx threadCreate regression invokes production runtime_thread under hosrun:22 checks/0 failures, one fiber roundtrip. Omission negative22 checks/6 failures. Both NRO/ELF static PASS, Horizon pending. Evidence out/pfof-runtime-thread-v4, docs/runtime-thread-context-v2.md. Directed NRO unchanged; no result attributed from it to this path. Corpus/SkipFlags work remains separate WIP.

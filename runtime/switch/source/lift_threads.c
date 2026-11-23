@@ -123,9 +123,15 @@ static int has_runnable_other(int cur) {
 /* lift_equeue.c: an infinite wait with no other runnable fiber can never be released. */
 int me1_has_runnable_other(void) { return g_started && has_runnable_other(g_current_idx); }
 
+/* Bind the scheduler main CPU on the OS thread which actually runs guest code.
+ * Initialization may happen on the UI thread; TLS activation does not migrate. */
+void me1_threads_activate_main(void) {
+    lift_guest_context_activate(&g_main_cpu);
+}
+
 void me1_threads_init(uint64_t tls_base) {
     lift_guest_context_reset(&g_main_cpu);
-    lift_guest_context_activate(&g_main_cpu);
+    me1_threads_activate_main();
     g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;
     {
         const char *q = getenv("ME1_YIELD_QUOTA");
