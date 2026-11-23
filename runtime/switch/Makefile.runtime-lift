@@ -215,8 +215,12 @@ ifeq ($(GFX),1)
 $(OUTPUT).elf: $(GCNLIB_DIR)/libgcn_recompiler.a
 endif
 $(OUTPUT).elf: $(OFILES)
-shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c
-dispatch_gen.o: $(ROOT)/out/lift-gen/dispatch_gen.c
+shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c $(TOPDIR)/Makefile.runtime-lift
+	@grep -q '^void _shim_' $<
+	@$(CC) $(CFLAGS) -w -c $< -o $(CURDIR)/$@
+dispatch_gen.o: $(ROOT)/out/lift-gen/dispatch_gen.c $(TOPDIR)/Makefile.runtime-lift
+	@test -s $<
+	@$(CC) $(CFLAGS) -w -c $< -o $(CURDIR)/$@
 
 # --- Switch platform copies of the bare HLE (runtime/bare is not edited) ---
 # libc_shims: `hlt #0xf000` semihosting -> nro_sh_call (stdio on sdmc:/me1/ME1/), plus the host-bench patch

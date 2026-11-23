@@ -2013,3 +2013,10 @@ under shared root and integration worktree),179769400B,SHA above. Validates
 CPU ceiling build, ABI2/generic-yield input ISA, Switch2 container and forbidden
 instruction absence; Horizon untested. Hold for Investigator review and paired
 GFX completion. GFX NRO unavailable; link/dependency review pending.
+
+
+Investigator review resolves the retry: explicit shims_gen.o/dispatch_gen.o
+recipes, local absolute outputs and Makefile prerequisites now prevent VPATH
+reuse of stale generated objects. Nonempty-source guards retained. The exact
+contaminated GFX shims_gen.o is removed before rebuilding; CEILING b9118d54
+remains accepted and unchanged. This is a build dependency fix, not runtime.
