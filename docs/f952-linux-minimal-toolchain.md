@@ -112,3 +112,25 @@ El estado terminal del build debe consultarse en result.json, no inferirse de
 este checkpoint. El hook requiere E3_BANK_ROOT, E3_HEADLESS_INSTANCE y
 E3_FW450_INCLUDE, con rutas exactas registradas en configure-native-v3/result.json.
 No se ha solicitado ni instalado ningún paquete adicional a los 42 aprobados.
+
+## Primer fallo del build y reanudación
+
+build-mapping-v1 terminó con salida 1 tras unas 515 acciones del plan de 2336:
+libpng no pudo generar pnglibconf.tf7 (`options.awk: bad line (11): com`). Sus
+entradas copiadas del checkout Windows tenían CRLF. Se normalizaron a LF solo
+scripts/pnglibconf.dfa, scripts/options.awk, pngconf.h y png.h, en la copia
+privada. bank/libpng-lf-inputs.json registra hashes y cantidad de CRLF removidos;
+no se alteró ningún otro byte en esos cuatro archivos. El awk existente es
+/usr/bin/gawk: no se diagnostica una falta de ese paquete.
+
+Build reanudado con el mismo target/build y salida nueva build-mapping-v2.
+Al reanudar, Ninja regenera CMake por los cambios de infraestructura. Los
+warnings PkgConfig y ALSA no encontrados se mantienen como tales: no justifican
+por sí solos instalar paquetes. Consultar el result.json terminal de v2 antes
+de afirmar enlace. Sigue sin ejecutarse ningún diagnóstico gráfico.
+
+En paralelo, mapping-api-v1 compila únicamente el TU del main con el comando
+de compile_commands.json, cambiando solo -o hacia un objeto local separado.
+No modifica el objeto del build ni ejecuta el resultado. Su result.json y
+compile.log registran el resultado cuando el proceso termina; este checkpoint
+no presupone éxito de esa comprobación.
