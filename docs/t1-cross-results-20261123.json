@@ -1,0 +1,302 @@
+{
+  "status": "PARTIAL_TWO_COMPLETED_FP_RUNNING",
+  "cases": [
+    {
+      "source_revision": "d3d7ea2d6fdd12606b198c19a56a5ff77589fb5d",
+      "build_quota": 4096,
+      "reused_build": "/mnt/v/masseffect/me1-sw2/out/t1-run26-cross-20261123-baseline/build",
+      "host_adapter": "runtime/host at 9ca95d7; no Horizon renderer or native keyboard",
+      "map": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/wt-e1-integrated-ui-movie/runtime/switch/build-runtime-lift-c42-toc-yield-integrated-ui-movie-gfx/runtime-lift-c42-toc-yield-integrated-ui-movie-gfx.map",
+        "sha256": "ac082dd5111c18d8bdce7208be7639d55e0050bd2b7b45ae3c598f26e119dd13"
+      },
+      "build_rc": 0,
+      "build_seconds": 1.8743761079967953,
+      "elf_sha256": "b363174ef8d5fe63858c6feb67974cbd50bbed942355c7ea4ed47bbb59d8bc20",
+      "elf_quota": 4096,
+      "qemu_command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "-E",
+        "ME1_ENTRY=0x80",
+        "-E",
+        "ME1_YIELD_QUOTA=4096",
+        "-E",
+        "ME1_HLE_LIMIT=200000000",
+        "-E",
+        "ME1_STOP_AT_PLACEHOLDER=0",
+        "-E",
+        "ME1_GUEST_IMAGE=/mnt/v/masseffect/me1-sw2/out/lift/guest_image.bin",
+        "-E",
+        "ME1_HEAP_ALLOC=1",
+        "-E",
+        "ME1_RENDER_STATS=1",
+        "-E",
+        "ME1_SAMPLE_MS=1000",
+        "-E",
+        "ME1_PAD_SCRIPT=30-31:0x4000+70-71:0x4000+110-111:0x4000+150-151:0x4000+190-191:0x4000+230-231:0x4000+270-271:0x4000+310-311:0x4000+350-351:0x4000+390-391:0x4000+430-431:0x4000+470-471:0x4000+510-511:0x4000+550-551:0x4000+590-591:0x4000+630-631:0x4000+670-671:0x4000+710-711:0x4000+750-751:0x4000+790-791:0x4000+830-831:0x4000+870-871:0x4000",
+        "/mnt/v/masseffect/me1-sw2/out/t1-run26-cross-20261123-baseline/build/lift-host"
+      ],
+      "timeout_seconds": 900,
+      "status": "PASS",
+      "last_flip": 2583,
+      "last_blocks": 156072922,
+      "last_block_seconds": 361.7704855990014,
+      "last_flip_seconds": 362.0217565220082,
+      "last_sample_seconds": 361.7704855990014,
+      "milestone": {
+        "kind": "IME_OPEN",
+        "line": "IME_NAME opened backend=internal",
+        "seconds": 362.0217565220082,
+        "flip": 2583
+      },
+      "fault": null,
+      "pad_cross_edges": [
+        "PAD_SCRIPT t=30.10 mask=0x4000 reads=208",
+        "PAD_SCRIPT t=70.06 mask=0x4000 reads=531",
+        "PAD_SCRIPT t=110.03 mask=0x4000 reads=787"
+      ],
+      "observed_seconds": 362.0217565220082,
+      "qemu_rc": 124,
+      "qemu_seconds": 362.14122937701177,
+      "effective_quota_logged": [
+        "4096"
+      ],
+      "build.log": {
+        "sha256": "68c5f548009ee20966e380682cc0b78f39bea9c8895af0403577a7204fef2e99",
+        "bytes": 36
+      },
+      "qemu.log": {
+        "sha256": "3ae40f35f84bc8c86fff9904a15f20ee73350aa6d6d6a87703cbffc281c407d6",
+        "bytes": 930492
+      },
+      "case": "baseline4096",
+      "evidence": "V:\\masseffect\\me1-sw2\\out\\t1-run26-cross-20261123-baseline-v2",
+      "result_sha256": "9c1e786ab6009b4fd52526065188441d6a60794879eea1a0f2dde97685500979",
+      "cpu_inputs_sha256": "497c7469e57e57f3cd7a2e3ff719824c4d0997cd25ca87897625f5c0f9ea25d2",
+      "observer_commit": "965bc91b2e451d1971063e0360866ea8f82fee27"
+    },
+    {
+      "source_revision": "965bc91b2e451d1971063e0360866ea8f82fee27",
+      "build_quota": 1000,
+      "reused_build": null,
+      "host_adapter": "runtime/host at 9ca95d7; no Horizon renderer or native keyboard",
+      "map": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/wt-e1-integrated-ui-movie/runtime/switch/build-runtime-lift-c42-toc-yield-integrated-ui-movie-gfx/runtime-lift-c42-toc-yield-integrated-ui-movie-gfx.map",
+        "sha256": "ac082dd5111c18d8bdce7208be7639d55e0050bd2b7b45ae3c598f26e119dd13"
+      },
+      "build_rc": 0,
+      "build_seconds": 65.2771274090046,
+      "elf_sha256": "4a7b0fda9a328103a64462c06cea68f0c7b79f2d47776b8caba4a32836c3c654",
+      "elf_quota": 1000,
+      "qemu_command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "-E",
+        "ME1_ENTRY=0x80",
+        "-E",
+        "ME1_YIELD_QUOTA=1000",
+        "-E",
+        "ME1_HLE_LIMIT=200000000",
+        "-E",
+        "ME1_STOP_AT_PLACEHOLDER=0",
+        "-E",
+        "ME1_GUEST_IMAGE=/mnt/v/masseffect/me1-sw2/out/lift/guest_image.bin",
+        "-E",
+        "ME1_HEAP_ALLOC=1",
+        "-E",
+        "ME1_RENDER_STATS=1",
+        "-E",
+        "ME1_SAMPLE_MS=1000",
+        "-E",
+        "ME1_PAD_SCRIPT=30-31:0x4000+70-71:0x4000+110-111:0x4000+150-151:0x4000+190-191:0x4000+230-231:0x4000+270-271:0x4000+310-311:0x4000+350-351:0x4000+390-391:0x4000+430-431:0x4000+470-471:0x4000+510-511:0x4000+550-551:0x4000+590-591:0x4000+630-631:0x4000+670-671:0x4000+710-711:0x4000+750-751:0x4000+790-791:0x4000+830-831:0x4000+870-871:0x4000",
+        "/mnt/v/masseffect/me1-sw2/out/t1-run26-cross-20261123-quota1000/build/lift-host"
+      ],
+      "timeout_seconds": 900,
+      "status": "PASS",
+      "last_flip": 5146,
+      "last_blocks": 155113328,
+      "last_block_seconds": 428.72002830100246,
+      "last_flip_seconds": 429.2232023980032,
+      "last_sample_seconds": 428.72002830100246,
+      "milestone": {
+        "kind": "IME_OPEN",
+        "line": "IME_NAME opened backend=internal",
+        "seconds": 429.47459383300156,
+        "flip": 5146
+      },
+      "fault": null,
+      "pad_cross_edges": [
+        "PAD_SCRIPT t=30.01 mask=0x4000 reads=195",
+        "PAD_SCRIPT t=70.12 mask=0x4000 reads=530",
+        "PAD_SCRIPT t=110.06 mask=0x4000 reads=745"
+      ],
+      "observed_seconds": 429.47459383300156,
+      "qemu_rc": 124,
+      "qemu_seconds": 429.59432072499476,
+      "effective_quota_logged": [
+        "1000"
+      ],
+      "build.log": {
+        "sha256": "b9c3223fdfc8d80591e71bc31e14f096f26cc37aab504fdb6f480c54fbdeedd6",
+        "bytes": 21472
+      },
+      "qemu.log": {
+        "sha256": "c88a9fa88ae2b2d961508a53344544c661ca001eb4f8b233aaceb6e7d81e6c1c",
+        "bytes": 1435613
+      },
+      "case": "quota1000",
+      "evidence": "V:\\masseffect\\me1-sw2\\out\\t1-run26-cross-20261123-quota1000",
+      "result_sha256": "285e9955a8ddecd4bc8ea920d52124a65bfeecd9475a050c76a0c7cb5cbbe342",
+      "cpu_inputs_sha256": "497c7469e57e57f3cd7a2e3ff719824c4d0997cd25ca87897625f5c0f9ea25d2",
+      "observer_commit": "965bc91b2e451d1971063e0360866ea8f82fee27"
+    }
+  ],
+  "quota_elf_comparison": {
+    "status": "PASS_ALLOC_SECTIONS_ONLY_QUOTA_AND_BUILD_ID",
+    "quota_a": 4096,
+    "quota_b": 1000,
+    "a": "/mnt/v/masseffect/me1-sw2/out/t1-run26-cross-20261123-baseline/build/lift-host",
+    "b": "/mnt/v/masseffect/me1-sw2/out/t1-run26-cross-20261123-quota1000/build/lift-host",
+    "sections": [
+      {
+        "section": ".bss",
+        "status": "SAME_NOBITS",
+        "bytes": 17167456
+      },
+      {
+        "section": ".data",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 6884,
+        "sha256_a": "1d8e137e236a8bb2197f2e3ecda60ad4a23bd44c0b68a0085d9942b7379cc18c",
+        "sha256_b": "4583570c2d075346e756326f1f1cb72de25a5692e4afd23a1f0a597528b836e3"
+      },
+      {
+        "section": ".data.rel.ro",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 1412008,
+        "sha256_a": "595f7825b2ac7d8eb59ee4f6b5f990dd156cea45973d766e1273523560c65d99",
+        "sha256_b": "595f7825b2ac7d8eb59ee4f6b5f990dd156cea45973d766e1273523560c65d99"
+      },
+      {
+        "section": ".eh_frame",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 113584,
+        "sha256_a": "39813b6480c98f1b63f861f742beb552fb5363de9e126cabec0af96bad6412ec",
+        "sha256_b": "39813b6480c98f1b63f861f742beb552fb5363de9e126cabec0af96bad6412ec"
+      },
+      {
+        "section": ".fini",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 20,
+        "sha256_a": "7d39706b791b17f4e655c8b38aef56b5aede4b5bb0623dcb65a38d2f90ad64cf",
+        "sha256_b": "7d39706b791b17f4e655c8b38aef56b5aede4b5bb0623dcb65a38d2f90ad64cf"
+      },
+      {
+        "section": ".fini_array",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 16,
+        "sha256_a": "74632d0d37dd16ad073ab49211255bd526b7da2590e2bf138d732b82273c334c",
+        "sha256_b": "74632d0d37dd16ad073ab49211255bd526b7da2590e2bf138d732b82273c334c"
+      },
+      {
+        "section": ".gcc_except_table",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 400,
+        "sha256_a": "12ccea3f166737d5ebdc208a18cdcd76e1ab82129fbd98824b6242bbc334b966",
+        "sha256_b": "12ccea3f166737d5ebdc208a18cdcd76e1ab82129fbd98824b6242bbc334b966"
+      },
+      {
+        "section": ".got",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 1312,
+        "sha256_a": "35b61df7bf5149b903017677826726606a0c88127e815843a4f9289ec142b026",
+        "sha256_b": "35b61df7bf5149b903017677826726606a0c88127e815843a4f9289ec142b026"
+      },
+      {
+        "section": ".got.plt",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 64,
+        "sha256_a": "f9f413b349a03c88d14e2e7e601a93fd45b5efa935f24b3ca9b867eb2dd470c8",
+        "sha256_b": "f9f413b349a03c88d14e2e7e601a93fd45b5efa935f24b3ca9b867eb2dd470c8"
+      },
+      {
+        "section": ".init",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 24,
+        "sha256_a": "df68e0c4882495a4b2007489ffab3f8e3962473451b34dfafd7ec6bbec7e44ac",
+        "sha256_b": "df68e0c4882495a4b2007489ffab3f8e3962473451b34dfafd7ec6bbec7e44ac"
+      },
+      {
+        "section": ".init_array",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 16,
+        "sha256_a": "4d26558a1b699bc9708e6f9124f35ba8a94a8668bfa6c97dc5c9108c71574048",
+        "sha256_b": "4d26558a1b699bc9708e6f9124f35ba8a94a8668bfa6c97dc5c9108c71574048"
+      },
+      {
+        "section": ".note.ABI-tag",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 32,
+        "sha256_a": "247e0b50371ed3e46c7fec01f820b663267fd74f6fbb72222f09b1a5e34bb24b",
+        "sha256_b": "247e0b50371ed3e46c7fec01f820b663267fd74f6fbb72222f09b1a5e34bb24b"
+      },
+      {
+        "section": ".note.gnu.build-id",
+        "status": "BUILD_ID_METADATA",
+        "bytes": 36,
+        "sha256_a": "6fe6660157d78a9695b087668ef758e9c3f6823a80cb2939e11e1c7cfa04ae4a",
+        "sha256_b": "243f8f0b687dde88360419fc624ae1fd5f55f713a41fc809a349cbbda1d5bcaa"
+      },
+      {
+        "section": ".plt",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 80,
+        "sha256_a": "b940a35c3d56a245946aee39374e381b6c31f7edfa5ed9d245670d3885d22adb",
+        "sha256_b": "b940a35c3d56a245946aee39374e381b6c31f7edfa5ed9d245670d3885d22adb"
+      },
+      {
+        "section": ".rela.plt",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 120,
+        "sha256_a": "0459ce2b41db8ebec7e751a195d3afac0c0f05fc75cf0fefb7cc5f0f017dcbc5",
+        "sha256_b": "0459ce2b41db8ebec7e751a195d3afac0c0f05fc75cf0fefb7cc5f0f017dcbc5"
+      },
+      {
+        "section": ".rodata",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 618360,
+        "sha256_a": "1b7f2bfe7b75f25066f243764a171d4bdb3e3f92c75c35004811443b72d2b71f",
+        "sha256_b": "1b7f2bfe7b75f25066f243764a171d4bdb3e3f92c75c35004811443b72d2b71f"
+      },
+      {
+        "section": ".tbss",
+        "status": "SAME_NOBITS",
+        "bytes": 64
+      },
+      {
+        "section": ".tdata",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 24,
+        "sha256_a": "009d9ea6c1c792ad2d6863a15aaf1f605da580d48070fbf38deb9f6773f3bb27",
+        "sha256_b": "009d9ea6c1c792ad2d6863a15aaf1f605da580d48070fbf38deb9f6773f3bb27"
+      },
+      {
+        "section": ".text",
+        "status": "SAME_EXCEPT_QUOTA",
+        "bytes": 116824716,
+        "sha256_a": "bb855b2efe1f4611d18adcd87afaece9a2d0db3261457409181ca3c3fb1cba06",
+        "sha256_b": "bb855b2efe1f4611d18adcd87afaece9a2d0db3261457409181ca3c3fb1cba06"
+      }
+    ],
+    "scope": "All SHF_ALLOC section payloads/addresses/sizes/alignment; debug/file headers excluded, GNU build-id metadata declared."
+  },
+  "remaining": {
+    "fpcr_fpsr": "running isolated f4be119 native delta, branch e1/t1-fp-isolated-20261123 commit67306df",
+    "TLS_runtime_thread": "not represented in current same-OS-thread host entry; correction cfe8461 requires ABI2 context",
+    "ABI2_and_PFOF": "preserved ABI2 corpus already includes PF/OF lowering; cannot relabel independent changes without compatible runtime and separate producers"
+  },
+  "scope": "QEMU internal IME milestone; no Horizon keyboard, image or NRO; times are individual runs, no causal performance conclusion"
+}
