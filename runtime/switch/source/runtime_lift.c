@@ -238,6 +238,17 @@ static void runtime_thread(void *arg) {
 #endif
 }
 
+#ifdef LIFT_CEILING_SINK
+#include <fcntl.h>
+#include <errno.h>
+#include "lift_ceiling.h"
+#include "lift_render_job.h"
+static void ceiling_noop_sink(const LiftRenderJob *job, void *user) {
+    (void)job; (void)user;
+    lift_ceiling_record(armTicksToNs(armGetSystemTick()));
+}
+#endif
+
 static int stop_here(int n) {
     if (LIFT_STOP != n) return 0;
     markf("LIFT_STOP_%ld clean exit (build s%ld)", n, n);
@@ -314,8 +325,14 @@ int main(void) {
     if (stop_here(3)) return 0;
 #ifdef LIFT_GFX
     /* GFX variant: every VideoOut flip becomes a render job replayed and shown by renderer/replay (opt-in, GFX=1) */
+#ifdef LIFT_CEILING_SINK
+    lift_render_set_guest(guest, LIFT_GUEST_SIZE);
+    lift_render_set_sink(ceiling_noop_sink, NULL);
+    mark("LIFT_CEILING_NOOP_SINK_ON");
+#else
     lift_gfx_install(guest, LIFT_GUEST_SIZE, LIFT_GFX_PRESENT_FRAMES);
     mark("LIFT_GFX_SINK_ON");
+#endif
 #endif
 
 #if LIFT_FAULT == 2
@@ -400,6 +417,17 @@ idle:
         }
         svcSleepThread(8000000ll);
     }
+#ifdef LIFT_CEILING_SINK
+    {
+        char result[256]; size_t n=lift_ceiling_format(result,sizeof result);
+        for(unsigned run=0;run<10000;run++) {
+            char path[80]; snprintf(path,sizeof path,"sdmc:/e2-t4-cpu-ceiling-%04u.txt",run);
+            int fd=open(path,O_WRONLY|O_CREAT|O_EXCL,0666);
+            if(fd>=0) { FILE *f=fdopen(fd,"w"); if(f) { if(n) fwrite(result,1,n,f); fflush(f); fclose(f); } else close(fd); break; }
+            if(errno!=EEXIST) break;
+        }
+    }
+#endif
 #ifdef LIFT_GFX
     lift_incident_dump();
     lift_perf_dump();
