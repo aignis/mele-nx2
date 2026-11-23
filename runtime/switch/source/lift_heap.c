@@ -19,6 +19,8 @@
 #include <stdlib.h>
 #include "lift_guest_arena.h"
 #include "lift_heap_core.h"
+#include "lift_sync.h"
+static LiftMutex g_heap_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_HEAP);
 #ifdef __SWITCH__
 #include <switch.h>
 #else
@@ -50,7 +52,7 @@ static void trace_bad_heap_call(const char *op, uint64_t p, uint64_t n, const Li
 #define HEAP_START 0x10001000ull
 #define HEAP_LIMIT 0x40000000ull     /* start of the direct-memory arena */
 
-uint64_t lift_heap_top(void) { return g_ready ? g_heap.top : 0; }
+static uint64_t lift_heap_top_locked(void) { return g_ready ? g_heap.top : 0; }
 
 static LiftHeap *heap(void) {
     if (!g_ready) {
@@ -68,13 +70,13 @@ static LiftHeap *heap(void) {
 }
 
 /* Return the sentinel before making changes whenever the normal HLE must run. */
-uint64_t lift_fast_heap_malloc(uint8_t *base, uint64_t n, uint64_t unused1, uint64_t unused2) {
+static uint64_t lift_fast_heap_malloc_locked(uint8_t *base, uint64_t n, uint64_t unused1, uint64_t unused2) {
     (void)unused1; (void)unused2;
     if (base != guest || !g_ready || !lift_heap_enabled || lift_heap_stats_on) return UINT64_MAX;
     if (g_heap_zero) return UINT64_MAX;
     return lift_heap_malloc(&g_heap, n);
 }
-uint64_t lift_fast_heap_free(uint8_t *base, uint64_t p, uint64_t unused1, uint64_t unused2) {
+static uint64_t lift_fast_heap_free_locked(uint8_t *base, uint64_t p, uint64_t unused1, uint64_t unused2) {
     (void)unused1; (void)unused2;
     if (base != guest || !g_ready || !lift_heap_enabled || lift_heap_stats_on) return UINT64_MAX;
     if (p && !lift_heap_usable_size(&g_heap, p)) return UINT64_MAX;
@@ -83,7 +85,7 @@ uint64_t lift_fast_heap_free(uint8_t *base, uint64_t p, uint64_t unused1, uint64
 }
 
 /* a[5]=rdi a[4]=rsi a[3]=rdx a[2]=rcx (shim_args order of host_shim_hit). Returns 1 if the call was served. */
-int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
+static int lift_heap_dispatch_locked(const char *name, const uint64_t *a, uint64_t *ret) {
     if (!lift_heap_enabled || !name) return 0;
     const char *op = name;
     uint64_t p0 = a[5], p1 = a[4], p2 = a[3];
@@ -167,6 +169,7 @@ int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
 #define SH_SIZE (1u << SH_BITS)
 typedef struct { uint64_t ptr, size; } ShEntry;       /* ptr 0 = empty, ~0 = tombstone */
 static ShEntry *g_sh;
+static int g_shadow_failed;
 static uint64_t g_live_bytes, g_live_blocks, g_total_req, g_peak_live, g_calls_alloc, g_calls_free, g_calls_realloc;
 static uint64_t g_fail, g_unknown_free, g_largest;
 static uint64_t g_last_sec;
@@ -215,11 +218,11 @@ static void report(void) {
     printf("%s", "\n");
 }
 
-void lift_heap_observe(const char *name, const uint64_t *a, uint64_t ret) {
-    if (!lift_heap_stats_on || !name) return;
+static void lift_heap_observe_locked(const char *name, const uint64_t *a, uint64_t ret) {
+    if (!lift_heap_stats_on || !name || g_shadow_failed) return;
     if (!g_sh) {
         g_sh = (ShEntry *)calloc(SH_SIZE, sizeof(ShEntry));
-        if (!g_sh) { lift_heap_stats_on = 0; return; }
+        if (!g_sh) { g_shadow_failed = 1; return; }
         g_last_sec = now_sec();
     }
     const char *op = name;
@@ -254,4 +257,39 @@ void lift_heap_observe(const char *name, const uint64_t *a, uint64_t ret) {
     if (g_live_bytes > g_peak_live) g_peak_live = g_live_bytes;
     uint64_t s = now_sec();
     if (s != g_last_sec) { g_last_sec = s; report(); }
+}
+
+uint64_t lift_heap_top(void) {
+ lift_mutex_lock(&g_heap_lock);
+ uint64_t result=lift_heap_top_locked();
+ lift_mutex_unlock(&g_heap_lock);
+ return result;
+}
+
+uint64_t lift_fast_heap_malloc(uint8_t *base, uint64_t n, uint64_t unused1, uint64_t unused2) {
+ lift_mutex_lock(&g_heap_lock);
+ uint64_t result=lift_fast_heap_malloc_locked(base,n,unused1,unused2);
+ lift_mutex_unlock(&g_heap_lock);
+ return result;
+}
+
+uint64_t lift_fast_heap_free(uint8_t *base, uint64_t p, uint64_t unused1, uint64_t unused2) {
+ lift_mutex_lock(&g_heap_lock);
+ uint64_t result=lift_fast_heap_free_locked(base,p,unused1,unused2);
+ lift_mutex_unlock(&g_heap_lock);
+ return result;
+}
+
+int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
+ lift_mutex_lock(&g_heap_lock);
+ int result=lift_heap_dispatch_locked(name,a,ret);
+ lift_mutex_unlock(&g_heap_lock);
+ return result;
+}
+
+void lift_heap_observe(const char *name, const uint64_t *a, uint64_t ret) {
+ lift_mutex_lock(&g_heap_lock);
+ lift_heap_observe_locked(name,a,ret);
+ lift_mutex_unlock(&g_heap_lock);
+
 }

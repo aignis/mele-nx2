@@ -1,4 +1,6 @@
 #include "lift_diag.h"
+#include "lift_sync.h"
+static LiftMutex g_equeue_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_EQ);
 /* Kernel event queues (kqueue) for the lifted runtime (NRO and AArch64 host bench), outside
  * runtime/bare.
  *
@@ -13,8 +15,8 @@
  * every wait until deleted; an edge User event (AddUserEventEdge) is cleared on delivery.
  * EV_ONESHOT events are removed on delivery.  A wait returns up to `num` triggered events.
  *
- * Guest threads are cooperative fibers on one host thread (lift_threads.c), so there is no
- * lock: a wait yields until an event is triggered or the timeout expires.  Vblank events are
+ * Guest threads remain cooperative fibers (lift_threads.c). There is no
+ * host wait primitive: a wait drops its state lock and yields until an event or timeout. Vblank events are
  * produced lazily from the 59.94 Hz clock of lift_videoout.c at every wait/poll.  Flip events
  * are triggered by lift_videoout.c on every completed flip (SubmitFlip/SubmitEopFlip).
  * Deviations from shadPS4:
@@ -91,10 +93,12 @@ typedef struct {
 
 static struct {
     uint8_t used;
+    uint64_t generation;
     int n;
     char name[33];
     Ev ev[EV_MAX];
 } q[EQ_MAX];
+static uint64_t q_generation;
 
 unsigned lift_equeue_deliveries, lift_equeue_deadlocks;
 
@@ -152,7 +156,7 @@ static void trigger_display(Ev *e, uint64_t hint) {
 }
 
 /* Completed flip on VideoOut `handle` (driver.cpp Flip): Flip | flip_arg << 16. */
-void lift_equeue_trigger_flip(int32_t handle, uint64_t flip_arg) {
+static void trigger_flip_locked(int32_t handle, uint64_t flip_arg) {
     for (int i = 0; i < EQ_MAX; i++) {
         if (!q[i].used) continue;
         for (int k = 0; k < q[i].n; k++) {
@@ -210,6 +214,7 @@ static int collect(int qi, uint64_t out, int num) {
 static uint64_t wait_equeue(const uint64_t *a) {
     int qi = qidx(RDI);
     uint64_t ev = RSI, outp = RCX, timo = R8;
+    uint64_t generation = qi >= 0 ? q[qi].generation : 0;
     int num = (int32_t)RDX;
     if (qi < 0) return K_EBADF;
     if (!ev) return K_EFAULT;
@@ -230,7 +235,14 @@ static uint64_t wait_equeue(const uint64_t *a) {
                        (unsigned long long)RDI, q[qi].name, q[qi].n);
             break;
         }
+        lift_mutex_unlock(&g_equeue_lock);
+        lift_sync_assert_unlocked();
         me1_yield();
+        lift_mutex_lock(&g_equeue_lock);
+        if (qidx(RDI)!=qi || q[qi].generation!=generation) {
+            if (gok(outp,4)) put32(outp,0);
+            return K_EBADF;
+        }
     }
     if (gok(outp, 4)) put32(outp, (uint32_t)count);
     return count ? K_OK : K_ETIMEDOUT;
@@ -245,6 +257,7 @@ static uint64_t create_equeue(const uint64_t *a) {
         if (q[i].used) continue;
         memset(&q[i], 0, sizeof q[i]);
         q[i].used = 1;
+        q[i].generation=++q_generation;
         memcpy(q[i].name, guest + name, len);
         put64(eqp, EQ_BASE + (uint64_t)i);
         LIFT_DIAG_PRINTF("[eq2] create h=0x%llx name=%s\n", (unsigned long long)(EQ_BASE + (uint64_t)i), q[i].name);
@@ -256,7 +269,7 @@ static uint64_t create_equeue(const uint64_t *a) {
 static int seq(const char *n, const char *s) { return strcmp(n, s) == 0; }
 
 /* Returns 1 if `name` was handled (*ret = RAX). a[] as in hle_dispatch. */
-int lift_equeue_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
+static int equeue_dispatch_locked(const char *name, const uint64_t *a, uint64_t *ret) {
     if (name[0] != 's' || name[1] != 'c' || name[2] != 'e') return 0;
     uint64_t r;
     int qi;
@@ -343,4 +356,13 @@ int lift_equeue_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     } else return 0;
     *ret = r;
     return 1;
+}
+
+void lift_equeue_trigger_flip(int32_t handle,uint64_t arg) {
+ lift_mutex_lock(&g_equeue_lock); trigger_flip_locked(handle,arg); lift_mutex_unlock(&g_equeue_lock);
+}
+int lift_equeue_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {
+ lift_mutex_lock(&g_equeue_lock);
+ int result=equeue_dispatch_locked(name,a,ret);
+ lift_mutex_unlock(&g_equeue_lock); return result;
 }

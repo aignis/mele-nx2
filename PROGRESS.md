@@ -2158,3 +2158,23 @@ Return now queries the active context as before; reentry-v5 passes and both
 legacy-mailbox and saved-entry-context negatives fail their intended assertions.
 A fresh game gate is required for this corrected source. Raw rebind evidence:
 /home/icasula/e1-stack-trampoline-evidence/reentry-{rebind-before,v5}/.
+
+
+## Multicore step2a - subsystem state locks (validation)
+
+Isolated ext4 branch e1/t8-step2a-subsystem-locks from598bd3a6. Added native
+LiftMutex/LiftCond wrappers (host condition clock=CLOCK_MONOTONIC, libnx on
+Switch), optional shared TLS rank checks and Makefile/header dependencies.
+Heap/equeue/VideoOut/render_job/PM4 state serialized in strict rank order.
+VO drops its lock before PM4/render/equeue/GNM calls and vblank yields; equeue
+wait drops/reacquires with generation validation. PM4 pins one pumping owner
+and drops its mutex before execution or scheduler yield. Render jobs own a
+stack span snapshot; signal-sampled counters remain lock-free atomic reads.
+
+Host + AArch64 contracts-v2 PASS: monotonic cond timeout/signal/broadcast,
+three-thread heap/PM4/flip/event stress, nested callbacks, queue delete/reuse,
+old VideoOut/equeue/PM4/render regressions and four explicit abort negatives.
+Six devkitA64 objects compile with0 prohibited instructions (switch-objects-v1);
+final checks after atomic label publication and full game gate still pending.
+Details/Step2b+Step3 limits: tests/lift_sync/README.md. Evidence under
+/home/icasula/e1-step2a-evidence/. No integration/videocore edits, NRO or FTP.

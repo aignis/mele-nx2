@@ -14,17 +14,17 @@ CORPUS := $(wildcard $(ARTIFACT_ROOT)/out/lift-elf/code_*.o) $(ARTIFACT_ROOT)/ou
 IMAGE ?= $(ARTIFACT_ROOT)/out/lift/guest_image.bin
 HOST_ROOT := /mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1
 
-CFLAGS := -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I$(BARE) -Iinclude -I$(SRC) -I$(IMP) -I$(PD3)
+CFLAGS := -pthread -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I$(BARE) -Iinclude -I$(SRC) -I$(IMP) -I$(PD3)
 # The bare benchmark path is built at -O2.  The HLE dispatcher is hot while
 # UE3 enumerates localization keys, so retain the same optimization level.
 GENCFLAGS := -I$(BARE) -O2 -g -w -fshort-wchar -DME1_HOST_BENCH -DME1_HOST_ROOT='"$(HOST_ROOT)/"' -I$(SRC) -I$(IMP) -I$(PD3) -I$(GEN)
-LDFLAGS := -static -no-pie -Wl,--no-gc-sections
+LDFLAGS := -pthread -static -no-pie -Wl,--no-gc-sections
 # The shared .sed patches move the timer to CNTPCT_EL0 for the console (cntvct_el0 kills the
 # NRO, decision #30); qemu-user traps CNTPCT_EL0 (SIGILL), so the bench copies read CNTVCT_EL0.
 HOST_COUNTER_SED := 's/cntpct_el0/cntvct_el0/g'
 
 # name -> source; compiled with CFLAGS unless listed in GENSRC (generated, warnings off)
-OBJS := main lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatch_support lift_cpu_fault lift_placeholders lift_guest_arena lift_hle_platform \
+OBJS := main lift_sync lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatch_support lift_cpu_fault lift_placeholders lift_guest_arena lift_hle_platform \
         guest_call guest_context guest_context_asm dispatch_guest sw_trampoline lift_fast_libc bink_yield oodle_hle \
         sw_libc_shims sw_libm_shims sw_heapwatch lift_threads lift_spin_yield sw_threads_asm sw_gnm_driver filelist_blob \
         shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
@@ -174,3 +174,5 @@ run: $(TARGET)
 
 clean:
 	rm -rf $(BUILD)
+
+$(addprefix $(BUILD)/,lift_heap.o lift_equeue.o lift_videoout.o lift_render_job.o lift_pm4_queue.o lift_sync.o): $(SRC)/lift_sync.h
