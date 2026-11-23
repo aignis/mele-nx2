@@ -27,5 +27,5 @@ run(['/opt/devkitpro/tools/bin/elf2nro',str(target)+'-patched.elf',str(target)+'
 run(['python3',project/'scripts/check_nro.py',str(target)+'.nro',str(target)+'-patched.elf'],'check-nro')
 # Fail closed on the two explicitly forbidden CPU instructions.
 dis=subprocess.run(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump','-d',str(target)+'-patched.elf'],capture_output=True,text=True,check=True)
-counts={word:dis.stdout.count(word) for word in ['axflag','cntvct_el0']};(out/'instruction-counts.json').write_text(json.dumps(counts,indent=2));assert all(n==0 for n in counts.values()),counts
+counts={word:dis.stdout.count(word) for word in ['axflag','xaflag','cntvct_el0','gcspr_el0','tpidr2_el0']};(out/'instruction-counts.json').write_text(json.dumps(counts,indent=2));assert all(n==0 for n in counts.values()),counts
 (out/'nro-sha256.txt').write_text(hashlib.sha256(Path(str(target)+'.nro').read_bytes()).hexdigest())

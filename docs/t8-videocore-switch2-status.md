@@ -100,3 +100,55 @@ out/e3-t8-videocore-20261123/independent-bridges.
 Final t8_link_nro.py is PREPARED, NOT EXECUTED: it checks renderer object hashes,
 links, applies patch_replay_libgcc, creates NACP/NRO, runs check_nro and checks
 zero axflag/cntvct. NRO/check_nro/ISA gates remain unrun. No FTP candidate.
+
+## SRT portable and NRO checkpoint (2026-11-23 18:03)
+
+NOT RELEASED: historical PNG hash gate failed twice; stopped for Investigator.
+Full C++ SRT DFS/interpreter now compiles in the generated overlay. Analysis IR
+is preserved; roots/children use ordered maps, stack depth is bounded at64, guest
+reads validate mappings and zero invalid ranges. ReadUdReg/ReadTessConstantBuffer
+also translate and validate guest reads. Serialization writes size + opcode vector
+instead of copying a struct containing a vector. This format is intentionally
+incompatible with stock persisted SRT entries; these runs use fresh cache dirs.
+PC retains Xbyak for per-refresh byte comparison; T8_SRT_PORTABLE_ONLY nulls the
+persistent walker_func at generation. Counters are diagnostic, not console output.
+
+Switch:117/117 renderer/recompiler/sirit objects PASS, adapter5/5 PASS and support
+21/21 PASS; existing cross glslang libraries reused (not rebuilt this checkpoint).
+First link lacked common/number_utils.cpp; adding that stock source closes symbols.
+Second link PASS, nm -u empty, check_nro PASS and ISA counts all zero:
+axflag, xaflag, cntvct_el0, gcspr_el0, tpidr2_el0. patch_replay_libgcc applied.
+No Switch execution or nonidentity-address runtime validation is claimed.
+
+Candidate only, NOT ready for FTP:
+V:\masseffect\me1-sw2\out\wt-e3-t8-videocore\dist\me1-t8-videocore-replay.nro
+17,473,592 bytes
+SHA256 eb31624024471fb87f42b947194be419326d8f20df44e51b241ba560948fbc0f
+Build original: ~/e3-t8-videocore-20261123/nro/me1-t8-videocore-replay.nro
+Input default sdmc:/me1/flip_1686.me1cap; fallback sdmc:/me1/flip_2268.me1cap.
+argv[1] overrides it. Capture1686 manifest SHA256:
+6062401fa89d769a09d56f332316de177ad32f2fe70891d933de286bc6636809
+Capture1686 size1,557,078,040 B; local ~/e3-t5-f952-20261123/capture/generic-flip_1686.me1cap.
+SD reports: /me1/t8-videocore.log, /me1/t8-upstream.log,
+/me1/t8-readback.txt and /me1/t8-readback.rgba. Plus exit is implemented, untested.
+
+PC diagnostic build recompiled61 consumers of changed SRT layout plus final T5
+adapter main, using the final T5 v12 link inventory (not the old v8 executable).
+All build operations remain in ~/e3-t8-srt-parity-20261123; canonical T5 unchanged.
+First launch stopped before replay because fresh XDG_DATA_HOME parent was absent;
+fixed directory setup, preserving failed evidence. No data parity failure there.
+1686 compare: exit0,172 SRT calls, max depth1,0 byte differences against Xbyak.
+1686 portable-only: walker_func=nullptr, exit0,172 calls,max depth1.
+PNG compare SHA c00b28369b3072636d249525179c13a5932e3377194a6ca7c6642dc91f9a5dfe
+PNG portable SHA4467e4b6077ec7ac6ea37803ae36cc4f38fda056da449b50720fc2e17e8582c0
+Neither equals historical ca4db645...: compare differs in8 pixels, portable in28;
+compare vs portable differs in26 pixels within [0,0,13,4). Differences against the
+historical image are confined to [0,0,17,7). No cause is established. No masking,
+normalization, tolerated comparison, or replacement of the historical gate applied.
+No third attempt;2268 remains unrun. Depth>1 is not covered by these frame results.
+
+Evidence: V:\masseffect\me1-sw2\out\e3-t8-srt-20261123\summary.json,
+1686-{compare,portable}/{stdout.log,stderr.log,presented.png}, check-nro.log,
+instruction-counts.json, patch-libgcc.log. Full build commands/results in ext4.
+Independent review should explain the tiny corner differences before permitting
+another replay; then finish2268 and both exact historical hashes. No FTP performed.

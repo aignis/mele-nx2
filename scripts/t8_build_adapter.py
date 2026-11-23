@@ -6,7 +6,7 @@ adapter=root/'adapter';sources=[]
 for rel in ['renderer/switch_videocore/main.cpp','renderer/switch_videocore/platform.cpp','renderer/replay/capture.h','renderer/replay/sha256.h','renderer/replay/work_profile.h','renderer/replay/pm4_alloc_probe.h','runtime/switch/source/lift_diag.h']:
  dest=adapter/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(project/rel,dest)
  if dest.suffix=='.cpp':sources.append(dest)
-sources+=[u/'src/common'/s for s in ['io_file.cpp','recursive_lock.cpp','serdes.cpp'] if (u/'src/common'/s).exists()]
+sources+=[u/'src/common'/s for s in ['io_file.cpp','recursive_lock.cpp','serdes.cpp','number_utils.cpp'] if (u/'src/common'/s).exists()]
 out=root/'adapter-build';out.mkdir(exist_ok=True);results=[]
 for source in sources:
  cmd=[config['cc'],*flags,'-MMD','-MP','-c',str(source),'-o',str(out/(source.stem+'.o'))]

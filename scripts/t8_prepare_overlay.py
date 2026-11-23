@@ -128,3 +128,8 @@ assert x.count(old)==1
 x=x.replace(old,'    if(!VULKAN_HPP_DEFAULT_DISPATCHER.vkSetDebugUtilsObjectNameEXT)return;\n'+old)
 switch(rel,x)
 (root/'switch-host-bridges.patch').write_text(''.join(patch));print('overlay generated',len(patch),'diff lines')
+
+# Full SRT analysis and interpreter shared with diagnostic PC builds.
+from t8_srt_overlay import generate
+generate(u,save)
+(root/'switch-host-bridges.patch').write_text(''.join(patch))

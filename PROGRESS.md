@@ -2477,3 +2477,9 @@ default, no further retry pending design. No NRO, no check_nro/ISA gate and no
 Pending upload/FTP candidate. Logs/patch/commands in
 out/e3-t8-videocore-20261123/independent-bridges; status and trial instructions
 in docs/t8-videocore-switch2-status.md and renderer/switch_videocore/README.md.
+
+E3 T8a 23-Nov checkpoint: full portable SRT compiles (117/117), standalone NRO
+links/check_nro/5-instruction ISA scan PASS; not approved for FTP. PC1686 byte
+parity172 calls/depth1/0 differences, but compare and portable PNG historical hashes
+fail (8/28 pixels in corner); stopped after two mismatches,2268 pending Investigator.
+Details: docs/t8-videocore-switch2-status.md; evidence out/e3-t8-srt-20261123.
