@@ -2481,3 +2481,36 @@ rc124 at 1200.32 s, flips 43 (was 2), 0 WAIT_REG_MEM timeouts, 0 errors/faults/d
 starved, not deadlocked. N-core withheld. Raw: /home/icasula/e1-step3b-pump-evidence/
 {gate-results.json,game-gate/core1-policy/gate/0/qemu.log} (log SHA-256 1014a8e6...).
 Step3b still NOT approved for integration; cooperative default unchanged.
+
+
+## E1 Step3b pending diagnostic collected (24-nov-2026)
+
+Resumed after the per-thread-sampled background gate finished. Runtime remains
+337368cf;no additional production edits or QEMU runs in this followup.
+Result table (native T8b mock, Tier2 OFF):
+
+| Run | Cores | Seconds | Flips | IME | PM4 timeout |
+| --- | --- | --- | --- | --- | --- |
+| pump | 1 | 1200.32 | 43 | no | 0 |
+| exploratory | 4 | 360.44 | 4711 | no | 0 |
+| per-thread sampled | 1 | 600.27 | 3 | no | 0 |
+
+Sampled run:123567941 blocks,53512991 fast calls,20 worker starts,0 competing
+QEMU,0 reported CPU faults/equeue deadlocks/mock violations;no final mock summary.
+In rounds80..119 (5s sample period),slots0..3 each have40/40 samples in futex
+wait;most other workers also wait on futex/locks,slot16 mostly nanosleep,slot17
+continues guest execution and unlock/wake paths. Symbolization used the exact
+3f95ba1e... ELF recorded by compiled-identity.json;final source copies of
+lift_threads.c/lift_pm4_queue.c match337368cf. Only diagnostic main.o rebuilt.
+Correction to prior paragraph: aggregate progress and absent deadlock logs do
+NOT prove starvation or exclude an application-level deadlock. Root cause is
+not established. Four-core exploratory run is not a formal gate pass.
+The wrapper's EXIT=0 is not test success:gate-results.json says pass_gate=false.
+Reproduce (fresh output paths required): saved rebuild-cmd.txt then
+python3 /home/icasula/e1-step3b-diag/driver.py
+Raw:/home/icasula/e1-step3b-diag/game-gate/core1-tsample/gate/0/{result.json,qemu.log};
+symbolized samples:/home/icasula/e1-step3b-diag/sample-analysis.json.
+Complete three-run results,commands,hashes and limits:
+docs/t8-step3b-pump-diagnostic-20261124.json. Repeated no-IME failures require
+independent investigation before another full attempt. Step3b remains blocked;
+no own background processes,no integration/generator/backend/NRO/FTP changes.

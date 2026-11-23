@@ -1,0 +1,1018 @@
+{
+  "status": "blocked_native_game_gate",
+  "runtime_revision": "337368cf1afe26484ab64b34cce76af5f57efccd",
+  "production_code_changed_by_this_followup": false,
+  "results": [
+    {
+      "label": "native-one-core-pump",
+      "result": {
+        "contaminated_pids": [],
+        "mode": 1,
+        "returncode": 124,
+        "ime_seconds": null,
+        "ime_data": null,
+        "samples": 1199,
+        "blocks": 127761218,
+        "flips": 43,
+        "fast_calls": 54585165,
+        "sample_span_s": 1197.999950515,
+        "blocks_per_s": 106614.18136544472,
+        "flips_per_s": 0.03589315674137969,
+        "seconds": 1200.3184462450004,
+        "failures": {
+          "UNMAPPED": 0,
+          "BAD_FREE": 0,
+          "STACK_CHK": 0
+        },
+        "command": [
+          "taskset",
+          "-c",
+          "0",
+          "qemu-aarch64-static",
+          "-cpu",
+          "max",
+          "-E",
+          "ME1_NATIVE_THREADS=1",
+          "-E",
+          "ME1_ENTRY=0x80",
+          "-E",
+          "ME1_YIELD_QUOTA=4096",
+          "-E",
+          "ME1_HLE_LIMIT=0",
+          "-E",
+          "ME1_STOP_AT_PLACEHOLDER=0",
+          "-E",
+          "ME1_HEAP_ALLOC=1",
+          "-E",
+          "ME1_RENDER_STATS=0",
+          "-E",
+          "ME1_SAMPLE_MS=1000",
+          "-E",
+          "ME1_CROSS_PERIODIC=1",
+          "-E",
+          "ME1_FAST_HLE=1",
+          "-E",
+          "ME1_FAST_TIER2=0",
+          "-E",
+          "ME1_GUEST_IMAGE=/home/icasula/e1-step3b-pump-evidence/game-gate/core1-policy/gate/0/guest_image.bin",
+          "/home/icasula/e1-step3b-pump-evidence/game-gate/core1-policy/gate/0/lift-host"
+        ],
+        "log_sha256": "1014a8e6b7deb3c9bf1014acba4f3a413b6ea67a0f74430ccc27376d0a9db737"
+      },
+      "log_sha256": "1014a8e6b7deb3c9bf1014acba4f3a413b6ea67a0f74430ccc27376d0a9db737",
+      "log_path": "/home/icasula/e1-step3b-pump-evidence/game-gate/core1-policy/gate/0/qemu.log",
+      "observed_errors": {
+        "UNMAPPED": 0,
+        "BAD_FREE": 0,
+        "STACK_CHK": 0,
+        "HOST_FAULT": 0,
+        "HOST_CRASH": 0,
+        "GUEST_FAULT": 0,
+        "HOST_HLE_UNRESOLVED": 0,
+        "LIFT_EQUEUE_DEADLOCK": 0,
+        "WAIT_REG_MEM timeout": 0,
+        "VC_MOCK_VIOLATION": 0
+      },
+      "ime_seen": false,
+      "mock_completion_summary_seen": false
+    },
+    {
+      "label": "native-four-core-exploratory",
+      "result": {
+        "contaminated_pids": [],
+        "mode": 1,
+        "returncode": 124,
+        "ime_seconds": null,
+        "ime_data": null,
+        "samples": 360,
+        "blocks": 141696435,
+        "flips": 4711,
+        "fast_calls": 58393113,
+        "sample_span_s": 358.999960511,
+        "blocks_per_s": 394593.6868582454,
+        "flips_per_s": 13.122564117540207,
+        "seconds": 360.4423756390006,
+        "failures": {
+          "UNMAPPED": 0,
+          "BAD_FREE": 0,
+          "STACK_CHK": 0
+        },
+        "command": [
+          "taskset",
+          "-c",
+          "0,1,2,3",
+          "qemu-aarch64-static",
+          "-cpu",
+          "max",
+          "-E",
+          "ME1_NATIVE_THREADS=1",
+          "-E",
+          "ME1_ENTRY=0x80",
+          "-E",
+          "ME1_YIELD_QUOTA=4096",
+          "-E",
+          "ME1_HLE_LIMIT=0",
+          "-E",
+          "ME1_STOP_AT_PLACEHOLDER=0",
+          "-E",
+          "ME1_HEAP_ALLOC=1",
+          "-E",
+          "ME1_RENDER_STATS=0",
+          "-E",
+          "ME1_SAMPLE_MS=1000",
+          "-E",
+          "ME1_CROSS_PERIODIC=1",
+          "-E",
+          "ME1_FAST_HLE=1",
+          "-E",
+          "ME1_FAST_TIER2=0",
+          "-E",
+          "ME1_GUEST_IMAGE=/home/icasula/e1-step3b-pump-evidence/game-gate/coreN-360/gate/0/guest_image.bin",
+          "/home/icasula/e1-step3b-pump-evidence/game-gate/coreN-360/gate/0/lift-host"
+        ],
+        "log_sha256": "75507993aef8e75a16405bf3a4bfe038401d10313ff650be20280b63482696e3"
+      },
+      "log_sha256": "75507993aef8e75a16405bf3a4bfe038401d10313ff650be20280b63482696e3",
+      "log_path": "/home/icasula/e1-step3b-pump-evidence/game-gate/coreN-360/gate/0/qemu.log",
+      "observed_errors": {
+        "UNMAPPED": 0,
+        "BAD_FREE": 0,
+        "STACK_CHK": 0,
+        "HOST_FAULT": 0,
+        "HOST_CRASH": 0,
+        "GUEST_FAULT": 0,
+        "HOST_HLE_UNRESOLVED": 0,
+        "LIFT_EQUEUE_DEADLOCK": 0,
+        "WAIT_REG_MEM timeout": 0,
+        "VC_MOCK_VIOLATION": 0
+      },
+      "ime_seen": false,
+      "mock_completion_summary_seen": false
+    },
+    {
+      "label": "native-one-core-sampled",
+      "result": {
+        "contaminated_pids": [],
+        "mode": 1,
+        "returncode": 124,
+        "ime_seconds": null,
+        "ime_data": null,
+        "samples": 599,
+        "blocks": 123567941,
+        "flips": 3,
+        "fast_calls": 53512991,
+        "sample_span_s": 597.999956732,
+        "blocks_per_s": 206572.76912707454,
+        "flips_per_s": 0.005016722771009299,
+        "seconds": 600.2659604139999,
+        "failures": {
+          "UNMAPPED": 0,
+          "BAD_FREE": 0,
+          "STACK_CHK": 0
+        },
+        "command": [
+          "taskset",
+          "-c",
+          "0",
+          "qemu-aarch64-static",
+          "-cpu",
+          "max",
+          "-E",
+          "ME1_TSAMPLE_EVERY=5",
+          "-E",
+          "ME1_NATIVE_THREADS=1",
+          "-E",
+          "ME1_ENTRY=0x80",
+          "-E",
+          "ME1_YIELD_QUOTA=4096",
+          "-E",
+          "ME1_HLE_LIMIT=0",
+          "-E",
+          "ME1_STOP_AT_PLACEHOLDER=0",
+          "-E",
+          "ME1_HEAP_ALLOC=1",
+          "-E",
+          "ME1_RENDER_STATS=0",
+          "-E",
+          "ME1_SAMPLE_MS=1000",
+          "-E",
+          "ME1_CROSS_PERIODIC=1",
+          "-E",
+          "ME1_FAST_HLE=1",
+          "-E",
+          "ME1_FAST_TIER2=0",
+          "-E",
+          "ME1_GUEST_IMAGE=/home/icasula/e1-step3b-diag/game-gate/core1-tsample/gate/0/guest_image.bin",
+          "/home/icasula/e1-step3b-diag/game-gate/core1-tsample/gate/0/lift-host"
+        ],
+        "log_sha256": "78bab0d7f3fc4d30b1e1956e4b976c24b222509a45b3068333dc80569d134a17"
+      },
+      "log_sha256": "78bab0d7f3fc4d30b1e1956e4b976c24b222509a45b3068333dc80569d134a17",
+      "log_path": "/home/icasula/e1-step3b-diag/game-gate/core1-tsample/gate/0/qemu.log",
+      "observed_errors": {
+        "UNMAPPED": 0,
+        "BAD_FREE": 0,
+        "STACK_CHK": 0,
+        "HOST_FAULT": 0,
+        "HOST_CRASH": 0,
+        "GUEST_FAULT": 0,
+        "HOST_HLE_UNRESOLVED": 0,
+        "LIFT_EQUEUE_DEADLOCK": 0,
+        "WAIT_REG_MEM timeout": 0,
+        "VC_MOCK_VIOLATION": 0
+      },
+      "ime_seen": false,
+      "mock_completion_summary_seen": false
+    }
+  ],
+  "per_thread_samples": {
+    "minimum_round": 80,
+    "sampling_period_seconds": 5,
+    "late_slots": [
+      {
+        "slot": 0,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 40,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 1,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 40,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 2,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 40,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 3,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 40,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 4,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 26,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x473290",
+            "count": 7,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x44584c",
+            "count": 3,
+            "function": "__lll_lock_wait",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x445850",
+            "count": 2,
+            "function": "__lll_lock_wait",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x425c00",
+            "count": 1,
+            "function": "hle_dispatch_frame",
+            "location": "/home/icasula/e1-step3b-evidence/game-gate/mock-build/sw_libc_shims.c:3304 (discriminator 1)"
+          }
+        ]
+      },
+      {
+        "slot": 5,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 26,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x473290",
+            "count": 7,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x44584c",
+            "count": 3,
+            "function": "__lll_lock_wait",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x4458c8",
+            "count": 2,
+            "function": "__lll_lock_wake",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x868158",
+            "count": 1,
+            "function": "L_fn_0xb4500_loc_0xb5db0",
+            "location": "code_012.o:?"
+          }
+        ]
+      },
+      {
+        "slot": 6,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 26,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x473290",
+            "count": 7,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x44584c",
+            "count": 4,
+            "function": "__lll_lock_wait",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x401370",
+            "count": 2,
+            "function": "_recomp_guest_context_v2",
+            "location": "/home/icasula/e1-step3b-evidence/game-gate/src/runtime/bare/guest_context.S:18"
+          },
+          {
+            "pc": "0x445850",
+            "count": 1,
+            "function": "__lll_lock_wait",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 7,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x47620c",
+            "count": 40,
+            "function": "__clock_nanosleep",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 8,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 26,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x473290",
+            "count": 10,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x44584c",
+            "count": 4,
+            "function": "__lll_lock_wait",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 9,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 28,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x473290",
+            "count": 9,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x44584c",
+            "count": 3,
+            "function": "__lll_lock_wait",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 10,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473290",
+            "count": 40,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 11,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 26,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x473290",
+            "count": 11,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x44584c",
+            "count": 3,
+            "function": "__lll_lock_wait",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 12,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 26,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x473290",
+            "count": 11,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x44584c",
+            "count": 3,
+            "function": "__lll_lock_wait",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 13,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 26,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x473290",
+            "count": 11,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x44584c",
+            "count": 3,
+            "function": "__lll_lock_wait",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 14,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 26,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x473290",
+            "count": 11,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x44584c",
+            "count": 3,
+            "function": "__lll_lock_wait",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 15,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x473294",
+            "count": 26,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x473290",
+            "count": 11,
+            "function": "__futex_abstimed_wait_cancelable64",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x44584c",
+            "count": 3,
+            "function": "__lll_lock_wait",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 16,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x47620c",
+            "count": 38,
+            "function": "__clock_nanosleep",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x454f0c",
+            "count": 1,
+            "function": "sched_yield",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x44584c",
+            "count": 1,
+            "function": "__lll_lock_wait",
+            "location": "??:?"
+          }
+        ]
+      },
+      {
+        "slot": 17,
+        "late_samples": 40,
+        "top": [
+          {
+            "pc": "0x401370",
+            "count": 13,
+            "function": "_recomp_guest_context_v2",
+            "location": "/home/icasula/e1-step3b-evidence/game-gate/src/runtime/bare/guest_context.S:18"
+          },
+          {
+            "pc": "0x22f25c8",
+            "count": 10,
+            "function": "L_tso_done_2665",
+            "location": "code_123.o:?"
+          },
+          {
+            "pc": "0x4458c8",
+            "count": 7,
+            "function": "__lll_lock_wake",
+            "location": "??:?"
+          },
+          {
+            "pc": "0x22f2660",
+            "count": 3,
+            "function": "L_tso_ok_2666",
+            "location": "code_123.o:?"
+          },
+          {
+            "pc": "0x445d6c",
+            "count": 2,
+            "function": "___pthread_cond_broadcast",
+            "location": "??:?"
+          }
+        ]
+      }
+    ],
+    "all_pc_symbols": {
+      "0x22f2564": {
+        "function": "L_fn_0x5ead10_loc_0x5eb3e0",
+        "location": "code_123.o:?"
+      },
+      "0x22f25c8": {
+        "function": "L_tso_done_2665",
+        "location": "code_123.o:?"
+      },
+      "0x22f25dc": {
+        "function": "L_fn_0x5ead10_loc_0x5eb3ef",
+        "location": "code_123.o:?"
+      },
+      "0x22f2620": {
+        "function": "L_fn_0x5ead10_loc_0x5eb3ef",
+        "location": "code_123.o:?"
+      },
+      "0x22f2660": {
+        "function": "L_tso_ok_2666",
+        "location": "code_123.o:?"
+      },
+      "0x22f26c0": {
+        "function": "L_tso_done_2666",
+        "location": "code_123.o:?"
+      },
+      "0x236e294": {
+        "function": "L_fn_0x604f60_loc_0x6051d6",
+        "location": "code_125.o:?"
+      },
+      "0x401370": {
+        "function": "_recomp_guest_context_v2",
+        "location": "/home/icasula/e1-step3b-evidence/game-gate/src/runtime/bare/guest_context.S:18"
+      },
+      "0x401390": {
+        "function": "_recomp_guest_context_v2",
+        "location": "/home/icasula/e1-step3b-evidence/game-gate/src/runtime/bare/guest_context.S:34"
+      },
+      "0x406778": {
+        "function": "lift_heap_dispatch_locked",
+        "location": "/home/icasula/e1-step3b-evidence/game-gate/src/runtime/switch/source/lift_heap.c:203 (discriminator 1)"
+      },
+      "0x41015c": {
+        "function": "videoout_dispatch_locked",
+        "location": "/home/icasula/e1-step3b-evidence/game-gate/src/runtime/switch/source/lift_videoout.c:401"
+      },
+      "0x425c00": {
+        "function": "hle_dispatch_frame",
+        "location": "/home/icasula/e1-step3b-evidence/game-gate/mock-build/sw_libc_shims.c:3304 (discriminator 1)"
+      },
+      "0x42678c": {
+        "function": "str_eq",
+        "location": "/home/icasula/e1-step3b-evidence/game-gate/mock-build/sw_libc_shims.c:109 (discriminator 1)"
+      },
+      "0x426af0": {
+        "function": "hle_dispatch_body",
+        "location": "/home/icasula/e1-step3b-evidence/game-gate/mock-build/sw_libc_shims.c:1506 (discriminator 1)"
+      },
+      "0x426c40": {
+        "function": "hle_dispatch_body",
+        "location": "/home/icasula/e1-step3b-evidence/game-gate/mock-build/sw_libc_shims.c:1542 (discriminator 1)"
+      },
+      "0x42be4c": {
+        "function": "str_eq",
+        "location": "/home/icasula/e1-step3b-evidence/game-gate/mock-build/sw_libc_shims.c:109 (discriminator 1)"
+      },
+      "0x42c958": {
+        "function": "str_eq",
+        "location": "/home/icasula/e1-step3b-evidence/game-gate/mock-build/sw_libc_shims.c:110"
+      },
+      "0x42cb14": {
+        "function": "str_eq",
+        "location": "/home/icasula/e1-step3b-evidence/game-gate/mock-build/sw_libc_shims.c:110"
+      },
+      "0x42f120": {
+        "function": "str_pref",
+        "location": "/home/icasula/e1-step3b-evidence/game-gate/mock-build/sw_libc_shims.c:126"
+      },
+      "0x436f94": {
+        "function": "_recomp_call_shim",
+        "location": "/home/icasula/e1-step3b-evidence/game-gate/mock-build/sw_trampoline.S:159"
+      },
+      "0x44584c": {
+        "function": "__lll_lock_wait",
+        "location": "??:?"
+      },
+      "0x445850": {
+        "function": "__lll_lock_wait",
+        "location": "??:?"
+      },
+      "0x4458c8": {
+        "function": "__lll_lock_wake",
+        "location": "??:?"
+      },
+      "0x445c74": {
+        "function": "___pthread_cond_broadcast",
+        "location": "??:?"
+      },
+      "0x445d6c": {
+        "function": "___pthread_cond_broadcast",
+        "location": "??:?"
+      },
+      "0x451ec0": {
+        "function": "strcmp",
+        "location": "??:?"
+      },
+      "0x451ee0": {
+        "function": "strcmp",
+        "location": "??:?"
+      },
+      "0x4542c0": {
+        "function": "__memset_mops",
+        "location": "??:?"
+      },
+      "0x454f0c": {
+        "function": "sched_yield",
+        "location": "??:?"
+      },
+      "0x455250": {
+        "function": "__read",
+        "location": "??:?"
+      },
+      "0x473290": {
+        "function": "__futex_abstimed_wait_cancelable64",
+        "location": "??:?"
+      },
+      "0x473294": {
+        "function": "__futex_abstimed_wait_cancelable64",
+        "location": "??:?"
+      },
+      "0x47620c": {
+        "function": "__clock_nanosleep",
+        "location": "??:?"
+      },
+      "0x72a49c": {
+        "function": "L_fn_0x76920_loc_0x76cf1",
+        "location": "code_008.o:?"
+      },
+      "0x7677f8": {
+        "function": "L_tso_done_1390",
+        "location": "code_008.o:?"
+      },
+      "0x76a000": {
+        "function": "L_fn_0x82ee0_loc_0x83166",
+        "location": "code_008.o:?"
+      },
+      "0x76a20c": {
+        "function": "L_fn_0x82ee0_loc_0x831d9",
+        "location": "code_008.o:?"
+      },
+      "0x76bd68": {
+        "function": "L_tso_done_1479",
+        "location": "code_008.o:?"
+      },
+      "0x76c594": {
+        "function": "L_fn_0x83670_loc_0x83905",
+        "location": "code_008.o:?"
+      },
+      "0x76ca5c": {
+        "function": "L_tso_done_1491",
+        "location": "code_008.o:?"
+      },
+      "0x868158": {
+        "function": "L_fn_0xb4500_loc_0xb5db0",
+        "location": "code_012.o:?"
+      },
+      "0x879c80": {
+        "function": "L_fn_0xb9100_loc_0xb9198",
+        "location": "code_012.o:?"
+      },
+      "0x882000": {
+        "function": "L_fn_0xb9e90_loc_0xbaaf3",
+        "location": "code_012.o:?"
+      },
+      "0x8c0000": {
+        "function": "L_fn_0xc7510_loc_0xc75cd",
+        "location": "code_013.o:?"
+      },
+      "0xa4f000": {
+        "function": "L_tso_done_1979",
+        "location": "code_018.o:?"
+      },
+      "0xa4f220": {
+        "function": "L_tso_done_1979",
+        "location": "code_018.o:?"
+      },
+      "0xa510bc": {
+        "function": "L_fn_0x110e30_loc_0x110ee0",
+        "location": "code_018.o:?"
+      }
+    }
+  },
+  "identity": {
+    "source_root": "/home/icasula/e1-step3b-native-threads",
+    "source_revision": "337368cf1afe26484ab64b34cce76af5f57efccd",
+    "overlays": {
+      "runtime/switch/source/lift_dispatch.c": "e5f29c0cec94d2f689e1ce3d451b8b7aab830458aee9365b0abaaf3c97804b3d",
+      "runtime/host/main.c": "0e8338770da57a5fac6bf8852aed67f21d7fc6979325e59db9dcd6e6a62af7d8",
+      "runtime/switch/source/lift_hle_io.c": "6f2317cbb7836c9af69b09195d46535f2b4c5491656cafc1f51d6332ca7c1da1",
+      "runtime/bare/gnm/gnm_driver.c": "cd31826ccb003d4d47be2b73ee208c799ff6de2bc2540528f111c6461512c97e"
+    },
+    "command": [
+      "make",
+      "-j2",
+      "all",
+      "BUILD=/home/icasula/e1-step3b-evidence/game-gate/build",
+      "ARTIFACT_ROOT=/home/icasula/e1-step3b-evidence/game-gate/artifacts",
+      "CORPUS=/home/icasula/e1-step3b-evidence/game-gate/corpus/code_000.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_001.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_002.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_003.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_004.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_005.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_006.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_007.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_008.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_009.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_010.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_011.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_012.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_013.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_014.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_015.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_016.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_017.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_018.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_019.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_020.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_021.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_022.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_023.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_024.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_025.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_026.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_027.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_028.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_029.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_030.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_031.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_032.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_033.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_034.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_035.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_036.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_037.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_038.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_039.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_040.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_041.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_042.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_043.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_044.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_045.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_046.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_047.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_048.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_049.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_050.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_051.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_052.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_053.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_054.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_055.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_056.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_057.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_058.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_059.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_060.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_061.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_062.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_063.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_064.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_065.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_066.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_067.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_068.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_069.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_070.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_071.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_072.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_073.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_074.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_075.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_076.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_077.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_078.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_079.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_080.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_081.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_082.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_083.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_084.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_085.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_086.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_087.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_088.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_089.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_090.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_091.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_092.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_093.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_094.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_095.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_096.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_097.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_098.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_099.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_100.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_101.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_102.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_103.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_104.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_105.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_106.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_107.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_108.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_109.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_110.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_111.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_112.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_113.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_114.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_115.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_116.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_117.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_118.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_119.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_120.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_121.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_122.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_123.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_124.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_125.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_126.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_127.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_128.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_129.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_130.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_131.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_132.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_133.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_134.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_135.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_136.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_137.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_138.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_139.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_140.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_141.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_142.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_143.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_144.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_145.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_146.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_147.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_148.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_149.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_150.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_151.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_152.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_153.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_154.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_155.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_156.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_157.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_158.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_159.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_160.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_161.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_162.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_163.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_164.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_165.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_166.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_167.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_168.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_169.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_170.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_171.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_172.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_173.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_174.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_175.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_176.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_177.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_178.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_179.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_180.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_181.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_182.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_183.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_184.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_185.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_186.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_187.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_188.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_189.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_190.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_191.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_192.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_193.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_194.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_195.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_196.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_197.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_198.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_199.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_200.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_201.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_202.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_203.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_204.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_205.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_206.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_207.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_208.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_209.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_210.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_211.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_212.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_213.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_214.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_215.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_216.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_217.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_218.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_219.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_220.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_221.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_222.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_223.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_224.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_225.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_226.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_227.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_228.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_229.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_230.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_231.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_232.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_233.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_234.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_235.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_236.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_237.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_238.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_239.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_240.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_241.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_242.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_243.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_244.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_245.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_246.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_247.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_248.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_249.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_250.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_251.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_252.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_253.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_254.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_255.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_256.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_257.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_258.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_259.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_260.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_261.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_262.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_263.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_264.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_265.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_266.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_267.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_268.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_269.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_270.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_271.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_272.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_273.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_274.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_275.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_276.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_277.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_278.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_279.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_280.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_281.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_282.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_283.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_284.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_285.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_286.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_287.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_288.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_289.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_290.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_291.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_292.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_293.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_294.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_295.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_296.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_297.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_298.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_299.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_300.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_301.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_302.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_303.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_304.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_305.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_306.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_307.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_308.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_309.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_310.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_311.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_312.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_313.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_314.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_315.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_316.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_317.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_318.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_319.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_320.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_321.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_322.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_323.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_324.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_325.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_326.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_327.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_328.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_329.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_330.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_331.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_332.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_333.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_334.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_335.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_336.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_337.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_338.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_339.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_340.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_341.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_342.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_343.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_344.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_345.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_346.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_347.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_348.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_349.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_350.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_351.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_352.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_353.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_354.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_355.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_356.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_357.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_358.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_359.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_360.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_361.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_362.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_363.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_364.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_365.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_366.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_367.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_368.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_369.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_370.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_371.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_372.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_373.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_374.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_375.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_376.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_377.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_378.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_379.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_380.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_381.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_382.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_383.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_384.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_385.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_386.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_387.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_388.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_389.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_390.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_391.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_392.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_393.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_394.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_395.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_396.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_397.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_398.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_399.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_400.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_401.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_402.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_403.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_404.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_405.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_406.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_407.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_408.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_409.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_410.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_411.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_412.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_413.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_414.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_415.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_416.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_417.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_418.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_419.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_420.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_421.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_422.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_423.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_424.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_425.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_426.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_427.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_428.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_429.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_430.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_431.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_432.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_433.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_434.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_435.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_436.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_437.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_438.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_439.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_440.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_441.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_442.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_443.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_444.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_445.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_446.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_447.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_448.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_449.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_450.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_451.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_452.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_453.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_454.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_455.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_456.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_457.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_458.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_459.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_460.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_461.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_462.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_463.o /home/icasula/e1-step3b-evidence/game-gate/corpus/code_464.o /home/icasula/e1-step3b-evidence/game-gate/corpus/guest_modules_synth.o",
+      "OODLE=1",
+      "HEAP=1",
+      "RENDER_STATS=1",
+      "IO_HLE=1",
+      "EXTRA_CFLAGS=-DLIFT_YIELD_QUOTA=4096",
+      "HOST_ROOT=/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1"
+    ],
+    "rc": 0,
+    "elapsed_s": 23.256614796999997,
+    "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+    "linker": "aarch64-linux-gnu-ld.bfd",
+    "corpus_count": 466,
+    "map_sha256": "782ccbe16d39941f380c00c246aecc70502257bc224c051566feaf1274edcadd",
+    "exe_sha256": "75885bb671e36044cc12f7248ebb1053502f633ddbfa258c3c6475da60ee7344",
+    "mock_exe_sha256": "3f95ba1efa07d7ceaacd77b724962d1679abeb745a67c5ada55fd5e63dd21373",
+    "runtime_sha256": {
+      "runtime/host/vc_dispatch_test.c": "44273ac31bfca2b9d3058f8051141d78e5e9a9081c30171cb1c24cc39228bcd7",
+      "runtime/host/loop_probe.c": "3515743d0e407357901b2a47d87140e1fa534ae9fbee5ba9690cbba26ef886aa",
+      "runtime/host/thread_probe.c": "2a365ef91eb3854b7520672583c364f8cff6ad94d89abc06501d9e474c793602",
+      "runtime/host/host_libc_patch.sed": "da1332608b164c9a585bf855e6f03baa4245a27daa87a723611ed0911a1e7c4e",
+      "runtime/host/core_probe.c": "ea2657a98359532f15987e7c95a0a5ee7bd5b685d53d867c748d8881eeea74e6",
+      "runtime/host/t1_progress.c": "577b5306fcac39f4b056808f76fa82ae2acc47210f9b86e8793d79429d74a737",
+      "runtime/host/sync_flag_probe.c": "afffde4daf05b53e61954284387743360166578d179f57366df51d2f34221956",
+      "runtime/host/sync_flag_probe.S": "3c07a8d0dc1c502781f3dd0eaf898f7dcaede04cedbeb4e1e76135c651b658bf",
+      "runtime/host/filelist_blob.S": "def39e9daeea775c5fcd33ff01dfb69cda6d8f0f014233af310dd5faae2dfe6f",
+      "runtime/host/test_heap.c": "fa0be8a90ad078484925b7fb6f33543633fa229a6a6a3b5d409f69a7972394b0",
+      "runtime/host/main.c": "16a39d99b78c5c88b2cfecca0380133d27b193ba6d7b7fd3efa2a7a4f527a36a",
+      "runtime/host/core_probe.S": "5c2bb334ae0cdc93e0c000808fb22578544de81ad983637264b8d42301db6b1d",
+      "runtime/host/host_timer_patch.sed": "98c21d9ff7be33ca90a5145656b4da479c18a9485c22e9bfb14fd3270e29e05c",
+      "runtime/host/test_io_hle.c": "185e2dc898f78e0804b3c32939d246e05dea11430acd7927952f784a67945d84",
+      "runtime/host/vc_dispatch_trampoline.S": "8acc77a1736a902c0227953af76d9a76844f1694b79d26ff891af1637f7747b3",
+      "runtime/host/loop_probe.S": "841ea63ae97f88ac9ae1da36c961e0db0383775761d07874b1bc46927fa065e5",
+      "runtime/host/core_probe_switch.c": "eec7d59ae93d66c3652dfb1b4d99da413d1796c772c74b17421bea490ac1d174",
+      "runtime/host/host_io_patch.sed": "907f3a3da7393ebb401589d6bf57df71ef1968b8664be33a26dc65ded10e477a",
+      "runtime/bare/threads.c": "4106f2a54fb8d30e89f2185920bd82fda20238a237fb06af0920f8723c92feda",
+      "runtime/bare/oodle_hle.S": "155acf36e0cf2227acbc56093f22224fa99fd0f89e65dc61c06e8bc19c51eb5e",
+      "runtime/bare/guest_bridge.S": "c8c09f7a54445119be856754e03ad6d672d680cf451de518393e40ff3c1e9c96",
+      "runtime/bare/probe.S": "5eed6bc46b807549abbc2820427f5758a33d0c04845820b7db8d6f64176bebb2",
+      "runtime/bare/guest_context.c": "30f46fb21400660dd54f8a381abe975da86bebff7f34897e7c13fbb024f4871f",
+      "runtime/bare/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+      "runtime/bare/guest_context_asm.h": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "runtime/bare/hle_call.h": "7dd123f9e75f2830a53a43ec0cd1415922b46399e2624ca54718eaa06e173a6d",
+      "runtime/bare/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+      "runtime/bare/oodle_selftest.S": "fd1918bbe2acd122b1457477884f089e3cf2453607da7ec0f6a130c10a7d11bb",
+      "runtime/bare/bink_yield.S": "ffa9a279427e67031b6fe357d30611cff00b11a88f65bc2aa66f725644f924ee",
+      "runtime/bare/lift_begin.S": "22cb6c54074d20dcb227cb974659784ec4a030bc3d93525f4943c62b9d2e4422",
+      "runtime/bare/libm_shims.c": "1c65b7b495c0f4fd5c5c649054cca2ede55f5f43030461f5e6ee72283cb9144a",
+      "runtime/bare/exceptions.S": "ee8079bed7e8f2b9718e02c01dc9fcce1a2c2a8359f0a441807e4769fa87b4eb",
+      "runtime/bare/guest_call.S": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+      "runtime/bare/trampoline.S": "c11edbbda6158d591751ef62acc8ad47e06b0d3f0cc8d00c9e36ccd89bd430a7",
+      "runtime/bare/runtime.c": "e1795d80a469cf3b2af07ee4ace85a4e19d44f3990b50a96445b698ad3a1565b",
+      "runtime/bare/pd3_entry.c": "e57e3c4146f021186229626bf32531c596bf185f5c12ede09f2e393daca6a6a4",
+      "runtime/bare/lift_end.S": "ac97cba857a8588e43c6f25b9ad23d59259ac582a6ffdf39082f79e3625cb93b",
+      "runtime/bare/guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+      "runtime/bare/filelist_blob.S": "cc04a5054b24875153323f2f531f0426b26d20ada99b2848dff84688f9aab6bb",
+      "runtime/bare/heapwatch.c": "7f666275eb8d40e0b76bb7331398529b0c6e9901d0ae020029043e24cceaa283",
+      "runtime/bare/dispatch_guest.S": "87ce9151dbf037d6c942dfa3236f574532a4d768c25af906b50df9035685a3ea",
+      "runtime/bare/toc_blob.S": "7038eecc6aab81a3aab6364769d2e326365a3e769bffdb0933ce528f264a765b",
+      "runtime/bare/test_isolated.c": "4c026ef7c0e3cad75cee139f5de7a683c668a4ce7239ea2b8f089642e1a35239",
+      "runtime/bare/oodle_hle.c": "8e156911ae1fe7b32354fff6152d4fd78ff4ffef273facf470ea22a52a637044",
+      "runtime/bare/libc_shims.c": "2280ee7e2c82419769adf339ff085b44da390e8324112d62b70a61d11622a2a7",
+      "runtime/bare/image_blob.S": "8456e3f13c47219223b1d14dfb12ae5ca78beb6e43a604d8455c84b7f56ded03",
+      "runtime/bare/hle_service_locks.h": "b371533d0df71e3e14025202dc330ccedb32c66c980bdae5f5b6056fc3f237b5",
+      "runtime/bare/threads.S": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da",
+      "runtime/vfs/me1_guest_files.h": "7dd40f33d70c0f5f2b2d986bcdf957676ae37ac0af354a255ea41b68ed08d48e",
+      "runtime/vfs/me1_vfs.h": "fc2065ddd13853ce7d81db882301434540b787683f4c909b4fa69aa656b1e16f",
+      "runtime/vfs/me1_io_host.c": "b8a29f294fa2c7e845d9f803577574d2718178ea2c84e6a92d44f33e66846b7f",
+      "runtime/vfs/me1_io.h": "14c4c7144a5d3402dfe397e7d55e148cb20fad4802a457fe31a3822ad9bdc3c9",
+      "runtime/vfs/me1_guest_files.c": "b35a64bc70f84f2b11309ae38d2dae2d4e62b4d4978a1eb3e4e829aa19f0f47f",
+      "runtime/vfs/me1_vfs.c": "2bb5a4137553275e67ef4e3bcbffb6d5ff75c1279a929aa2207033b5be363f1e",
+      "runtime/vfs/me1_io_switch.c": "a14b89676df7a27449a87938bc6ac35cc7b10c0eea8fba4224475b8671890195",
+      "runtime/switch/test/test_movie_fallback.c": "1661483046f5b63248afc8f85f96daef1e7ff611bbf2745862bc2d108764fce7",
+      "runtime/switch/test/test_gnm_submit_flip.c": "3420787927a0191fb7256772703751141a3622009ba54b2b0ffbbbabc1d480af",
+      "runtime/switch/test/test_equeue.c": "70be8f79ddb94efd67b949d1ffc7f0d3784667e8679feba368d48092a04e078a",
+      "runtime/switch/test/test_pm4_queue.c": "a97b1274e6c4fdca84a6f6bffadb2caa9e702e86a49ca4f6a578ecc144613850",
+      "runtime/switch/test/test_render_job.c": "aea96ff379bfe20e1016710f5c1b2d785b08403d270a97b3d0af85d8a653d912",
+      "runtime/switch/test/test_videoout.c": "4d4a9427b6e067b086d427cf4a80b0fe10b7138455d10d3d6f7b712a85adf285",
+      "runtime/switch/test/test_pm4_videoout.c": "1c844347b1738f756bac24fb4816073fb9c043afd2514453258a903c86fff769",
+      "runtime/switch/test/win_compat.h": "427c87c109bc3fb4980ea4ae22cd2e56123118dcd8331347244a8c3c6e40355c",
+      "runtime/switch/test/test_pm4_submit_oom.c": "31ea0cc1a3ea9f5420b625e89d3db989058c1116d00e970688aa340f966cb1fc",
+      "runtime/switch/test/test_fs_guard.c": "727bdea4e0c1696ad7af58d9ec45853e4725d3b005a91945acc650654d70a012",
+      "runtime/switch/build-runtime-lift/lift_table_meta.h": "3c90bdf6e1a75fbb1b22de606e126fc381b20ac88d4cebd63cf5fbb85fe227b4",
+      "runtime/switch/build-runtime-lift/lift_table.c": "81e271d05e90cd018c69bb4449d05c1f83472c0bc79e0bfd604d0a5348aaa014",
+      "runtime/switch/source/lift_videocore_invalidate.h": "7b69a42b3fc9a4cd926f7c1cbc37f43dc68cd12e52e5e06b53888fe663d2bc45",
+      "runtime/switch/source/lift_fast_libc.c": "8c401aca06973b7f87dda4cffbf2f0891d2786c86dec401f4c342ae8b1168ca1",
+      "runtime/switch/source/lift_videocore_bridge.h": "62ce067e55e4ec67a1bfb412220933dd120f8ef2bc3cc74e09ea1cdd2f780293",
+      "runtime/switch/source/lift_pm4_queue.c": "650ddec2d90adb558614adbf40dc8d87e8dce2116b641cb437902421538eb8a2",
+      "runtime/switch/source/lift_heap_core.c": "aae75017d716715d91bf63952c02ed8401b7d05a6190bd4197391f13691e00dd",
+      "runtime/switch/source/ouncevk_channel_tap.h": "875119d3346bc0ea0031ca2458ae4a3b7e61f67c979939e86dc3aef89f7dc80f",
+      "runtime/switch/source/ouncevk_channel_tap.c": "a8ffee349c453f259dfd5baea6a009ddc7f819033cb9c01166460bd67148e336",
+      "runtime/switch/source/lift_render_job.c": "67b2cc45e5154f8619b18710794c4ca46372e062ba793a2f2077d3cdb18e858f",
+      "runtime/switch/source/lift_sync.c": "e7eb883e1175d9358239853cad58d97d839e4f37ace69cfb273753c069b21807",
+      "runtime/switch/source/lift_threads.c": "9e1700dcab8d30ff3ee1a3cec13dc26f0d153bae9ee2cad695f048c46515ffd8",
+      "runtime/switch/source/lift_videocore_bridge.c": "94e12e0cd23fb2b69702dc657817ca5d114be17c793bab3f852585eb7316edfb",
+      "runtime/switch/source/lift_trace_ring.h": "d764fe3468d53c794aacc9c9e2630809eae17fc4ca72820d788fbd671309df30",
+      "runtime/switch/source/lift_ceiling.h": "cd2a697a7942d3920309e759efd6de628dd820911f0c4cfa58221ce42dcdf4e7",
+      "runtime/switch/source/overlay.c": "90136c41f4bf5d8f8633ee723d0cb8477e94e7f347b0596029f0d39612c89f39",
+      "runtime/switch/source/lift_trace_stats.h": "515d1dcc4cea923cf331c0d255cafcb058844ce28634bc4834f92111add659df",
+      "runtime/switch/source/lift_diag.h": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+      "runtime/switch/source/lift_videocore_stubs.c": "95a2710161001d7fb1530ce40318e1c54a420aba0bb36e32db65702876e6664f",
+      "runtime/switch/source/lift_probe.c": "891d682ba7bcf5bb851d99b0b9a8297b4e841dcb95035760bf34e83ab6b95795",
+      "runtime/switch/source/lift_sync.h": "bcefbb2103f05c18622ab4a1f5abb50ccc9274a17248d136e8a1494858d9072a",
+      "runtime/switch/source/lift_hle_platform.c": "908c158d9a6dac4a59d9221b29a766b6d769a630e02d57b82783cbe0c462e7a9",
+      "runtime/switch/source/lift_heap_core.h": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c",
+      "runtime/switch/source/io_probe.c": "944cc6b66fb654bdee84b4661fdb75a5b62c3223865ebc6cf60e26253997be60",
+      "runtime/switch/source/lift_hle_observer_impl.h": "181cafbcdf8135234b28f740658afd5fed7200a8deeca3f3bcffa661b9fe884a",
+      "runtime/switch/source/replay_nro.c": "71b4072e9d3b08d55768ee4467aab3ee1673c6e25f73a0835b69f11f36404297",
+      "runtime/switch/source/lift_helper.S": "2f34686c401b46181576ad2728cd7ea94f76976dab22212ece5ec5fbac2a5f9e",
+      "runtime/switch/source/lift_job_memory.c": "dfc0c41a1316a6f23cd895358b9a9c0cf95c54b51057b322905b46f2119853c9",
+      "runtime/switch/source/lift_gfx.c": "bd8757ca7563d74c5e841a16e376f0e30d238c3037233487272b940769068317",
+      "runtime/switch/source/lift_fs_guard.c": "21a963280534688a05f31f785448c215f922e358e00fc73cfd1a313e50a5fc53",
+      "runtime/switch/source/lift_vc_mock.c": "c939686f398a09df1358c9735e71239910e6899e967ca365a28e099120d5c540",
+      "runtime/switch/source/lift_hle_io.h": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f",
+      "runtime/switch/source/lift_ceiling.c": "9160ece65ea338c790f233747834b33177e9ad245ec564fbd5d21c92a9a7ab26",
+      "runtime/switch/source/lift_guest_arena.c": "6246c8d33472d50ff5f0a77b8e7ceba435eb2302f949d324f8ccd7c779f81c67",
+      "runtime/switch/source/lift_cpu_fault.h": "9f04a97adae53a4ee350343a6486673147660e3aac84ad052a66156a4333a5be",
+      "runtime/switch/source/lift_placeholders.c": "1e0412c73158d569f1f75bd0eed0ef9fa871c94c6380550963664c05d768e28c",
+      "runtime/switch/source/pad.c": "ebd636bece8ee85582189aef0f80950fec5143dfa1bd93046f921f8c8b9171d9",
+      "runtime/switch/source/runtime.c": "75250ffb6193f2a6b10778dc1ea108c66753adc58bb8c99d8cd988edc9510d34",
+      "runtime/switch/source/lift_hle_observer.h": "0e164bbc40d99f41e0092f3a6d1e5e3f6d63eeac7d6902cea9f6b04ac3e2e56e",
+      "runtime/switch/source/crash_report.c": "3218d1190831fe474331ee39723fe211860baac83b40c37dc5086e5a139e6050",
+      "runtime/switch/source/lift_videoout.c": "1723d363c6cde4e1738d4ad8c845c275beeec1dcf27adbfcb212ed8ccbad560a",
+      "runtime/switch/source/lift_render_job.h": "6cb3087ed61cd308dd613044a8c89e6683203198470d850a326e6c5155f70883",
+      "runtime/switch/source/lift_equeue.c": "6d89aae4fa5f1a137b8613212604d13630c9f27f1141943698c274fbeccfda89",
+      "runtime/switch/source/lift_call.S": "8ff547acbf6d4f19e8613d1288b6653d38b505a6f77c402840b19a9e818c4f40",
+      "runtime/switch/source/lift_perf.c": "8a2823470e6a09557a83175aa58a6829a8105aeddddb55f38193bb58b0417fa6",
+      "runtime/switch/source/overlay.h": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19",
+      "runtime/switch/source/lift_guest_arena.h": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac",
+      "runtime/switch/source/lift_cpu_fault.c": "613e93bfe2d7adc44c82467e8f885437c352234221d0770d0f7b6116a42166d8",
+      "runtime/switch/source/jit.c": "bc6bd4563467e4bb13e12d96614db8bd33f94677802f384cb502ef1eb146c80b",
+      "runtime/switch/source/lift_videocore_abi.h": "64b5fbbb055062e69029dfd34af8e6608749430afb34a5634ef8d5f9c67465a2",
+      "runtime/switch/source/nro_filelist.S": "5954d0f82b600ac0983ff66f28ab105b6f064e6f2bae1de145683388df7628cd",
+      "runtime/switch/source/main.c": "29ea13d3e26faabdec5232245cf9d052782a718dc2384ee77fb98bc02b0c24c8",
+      "runtime/switch/source/lift_spin_yield.S": "eb98bb271e8ca699dd9e28ca58aa661d68f0a14bae451d93728fb249aaa27fa4",
+      "runtime/switch/source/runtime_lift_min3.c": "7f76a61a4be2c7804b53ab9793b56745f067d0e7817f5967232c1d38265954d5",
+      "runtime/switch/source/lift_dispatch.c": "2598a682d34a1a01c5577072b3cf6af585769f8d9d0eb0b7ca75624c9e39f1e3",
+      "runtime/switch/source/overlay_font8x8.h": "49d8df366296b203ca3211bc0672cf2a762135bf12710735b6292756b19dffd5",
+      "runtime/switch/source/lift_hle_io.c": "6e21f415282fabad079716091075c87aefe4e0f2cf42fe0b81007dd57495fdb2",
+      "runtime/switch/source/lift_nro_io.c": "a70db9061ab2b0a85a75cd4f3d011b5518954218f14964187fdf67dcd9cb99e7",
+      "runtime/switch/source/lift_job_memory.h": "d52358ae573c042c43c2a8a88bc15d68a478b13f5a0056af52ec9e6c590f0e6b",
+      "runtime/switch/source/lift_pm4_queue.h": "1aa68bc7e8c09612570cb48c22ee67a120369fe11f95b7338097186c4c160160",
+      "runtime/switch/source/lift_thread_state.h": "0e4cada7173da416ac96958dfbbbe04a2cb52ce6a5d2c4afb4acf29749b90a2c",
+      "runtime/switch/source/runtime_lift.c": "822e8a65bbde7b1c8faf95347eabf2964b6a22e58db02341afbf9141431cd39d",
+      "runtime/switch/source/runtime_lift_min.c": "7a6bf2ffd6dee246f76879a7f5bc118ae236e6dca14e27889c8c3b4404a3f8b8",
+      "runtime/switch/source/lift_dispatch_support.S": "2f8600d66973a89cf9fc162728d33f327b879b3f762887a320f26eae3c0c1959",
+      "runtime/switch/source/lift_hle_oodle.c": "c84036c13b85ff35779d6fa981bf85b654d1fb2f8733d5dd3432aed021c986c3",
+      "runtime/switch/source/present.c": "341c818fd33af060d2077201ef04ad58b213c28b4dc9d77f47149501fb575247",
+      "runtime/switch/source/lift_heap.c": "037168a9749e6e7d9811538332d44bd44020fcfb5e2c8f15010f3a34bf9b6de0",
+      "runtime/switch/source/vkdiag.c": "bc8e682ffc1f5716e50a5fb7cdc9983a8ca41272927f485924d5c1b5cf28c6ae",
+      "runtime/switch/test/fp_fibers/probe.c": "1b325af1eaa96e1cf80a67aeb004dab933728acc12aa1ae9cdb13e5cfe624220",
+      "runtime/switch/test/fp_fibers/caller.S": "242fe8aa1a5f95b1ca513c355f9cfd42d2cc635ef6cea9c455161dc1b5423d49",
+      "runtime/host/include/switch.h": "bee9d19a891f6064673d1584241c2101279e3c6bfa2cedc5b66209b4f026e6cc",
+      "runtime/bare/ooz/stdafx.h": "93de1ef89d5e22c241a80ae5e988ac06e580b2c5667fd06aa95a4baef496338f",
+      "runtime/bare/gnm/gnm_init_seq.h": "f2716dd299884f2091fd5ecd7961e81d19a2340c7642516e16b516388ed5c221",
+      "runtime/bare/gnm/gnm_driver.c": "f17e77f9a4f0cfb1503a8ad1721430a557025372c21ea07138cf12375e844816"
+    }
+  },
+  "reproduce_diagnostic": [
+    "Rebuild command saved at /home/icasula/e1-step3b-diag/rebuild-cmd.txt",
+    "python3 /home/icasula/e1-step3b-diag/driver.py"
+  ],
+  "limitations": [
+    "No IME in any of these three runs; no acceptance or integration approval",
+    "Four-core run is exploratory and does not satisfy clean one-core prerequisite",
+    "No observed faults/deadlock diagnostics is not proof of no application deadlock or starvation",
+    "No final mock completion summary",
+    "driver.log EXIT=0 is shell-wrapper status; gate-results.json pass_gate=false is authoritative",
+    "Previous PROGRESS conclusion starved/not-deadlocked exceeded evidence; treat it as a hypothesis"
+  ],
+  "next_action": "Independent investigation of repeated no-IME failure before further production edits or full-game attempts"
+}
