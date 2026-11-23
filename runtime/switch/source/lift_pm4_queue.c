@@ -8,6 +8,9 @@
 #include <time.h>
 #include "lift_pm4_queue.h"
 #include "lift_yield_probe.h"
+#ifdef LIFT_YIELD_PROBE
+const volatile unsigned lift_yp_pm4_v2=2;
+#endif
 extern void lift_render_note_pm4(uint64_t addr, uint32_t dwords) __attribute__((weak));   /* lift_render_job.c */
 #ifdef LIFT_PM4_TEST
 extern uint8_t *guest;

@@ -5,8 +5,13 @@
  * Slots -1..47 are fibers, NOT OS threads or proof of which fiber is executing.
  * No wait/retry in the reader; output is cleared on busy/unknown. */
 #define LIFT_HLE_OBSERVER_SLOTS 49
+#ifdef LIFT_YIELD_PROBE
+#define LIFT_HLE_PROBE_FIELDS(X) X(probe_token) X(probe_epoch)
+#else
+#define LIFT_HLE_PROBE_FIELDS(X)
+#endif
 #define LIFT_HLE_FIELDS(X) \
-    X(lifetime) X(identity) X(site) X(depth) X(route) \
+    LIFT_HLE_PROBE_FIELDS(X) X(lifetime) X(identity) X(site) X(depth) X(route) \
     X(event) X(event_identity) X(event_site) X(event_depth) X(event_route)
 enum { LIFT_HLE_RESOLVING, LIFT_HLE_GENERIC, LIFT_HLE_MEMCPY,
        LIFT_HLE_MEMMOVE, LIFT_HLE_MEMSET, LIFT_HLE_UNRESOLVED };

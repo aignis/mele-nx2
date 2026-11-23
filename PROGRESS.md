@@ -2434,3 +2434,12 @@ Banco ARM/QEMU con dispatch y scheduler/ctx_switch reales:23 checks,858 lecturas
 Instrumentaci?n directa optativa LIFT_YIELD_PROBE en PM4/callback y selecci?n/switch/retorno de me1_yield, con token, profundidad y restauraci?n del padre por fibra; sin --wrap ni cambios de scheduler/cuota. ARM/QEMU PASS: retorno normal (2 llegadas), callback sint?tico prolongado con runnable y HLE/switches congelados (30 ms CPU, 2 llegadas posteriores), reentrada con retorno al padre (60 ms CPU, 4 llegadas). Cuatro negativos detectados por assertions/replay. Regresi?n PM4 existente PASS y ensamblado desactivado id?ntico a 1c5ace3.
 
 Evidencia final out/e1-pm4-yield-probe-v6/results.json; informe docs/pm4-yield-local-probe-20261123.md incluye reproducci?n, hashes y criterio para aplicar el corte al juego. Prueba sint?tica con marcos HLE de control: no ejecuta cuerpo libc/corpus/renderer ni acredita causa del cuelgue o PASS Horizon. Antes de otro NRO queda contraste con Investigador y completar integrador con slot ejecutante global/coherente, switches directos y persistencia independiente acotada; candidato FTP intacto.
+
+
+## E1 23-nov-2026: discriminador local HLE/yield correlacionado (revisi?n #388)
+
+Corregido yp_token con incremento secuenciado; ARRIVE exige frame vivo (slot/lifetime/token/depth) y rechaza retorno tras reset. Correlaci?n HLE/yield expl?cita token/epoch, contadores globales/slot, observaci?n de me1_switch_to y arranque efectivo. Dispatch distingue PREFIX/BODY/EPILOGUE y IO; crumb NOLOG real con frames CRUMB/IO. Lector at?mico acotado global/fibra/HLE/global, ceros ante busy/moved/epoch incompatible y rechazo de RESET/SWITCH/REJECT como ejecuci?n estable. Activaci?n parcial entre TU impide compilar/enlazar.
+
+ARM/QEMU: CORRELATED_YIELD_DIRECTED_PASS en out/e1-hle-yield-correlated-v6 (11 modos, 13 negativos, 4 enlaces mixtos rechazados y guard de HLE macro). Controles de PM4/cuerpo/prefijo/ep?logo/IO largos, reentrada, reset/reanudaci?n real, switch directo, HLE anidada y lector pthread. Ensamblado desactivado id?ntico a 38451cd, tambi?n con observador HLE anterior activo; regresiones PM4 y HLE existentes PASS. Informe reproducible y hashes: docs/hle-yield-correlated-local-20261123.md.
+
+Sigue siendo sonda local sint?tica, no defecto del renderer ni candidato NRO. Pendiente contraste del Investigador e integrador/persistencia Horizon con escritor OS ?nico acreditado, esquema/build/run, muestreo/IO independiente acotado y controles de cierre. No se cambia scheduler/cuotas ni se toca candidato FTP.

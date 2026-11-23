@@ -1,5 +1,6 @@
 #include "lift_diag.h"
 #include "lift_hle_observer_impl.h"
+#include "lift_yield_probe.h"
 /* Dispatch layer for the lifted corpus, shared by the NRO and the host bench.
  * Replaces what runtime/bare/pd3_entry.c does around trampoline.S (not edited):
  *   host_shim_hit  : name resolution + hle_dispatch + visible HOST_HLE_CALL trace
@@ -16,6 +17,13 @@
 #include "import_map.h"
 #ifdef LIFT_SHEPARD_TRACE
 #include "lift_hle_io.h"
+#endif
+
+#ifdef LIFT_YIELD_PROBE
+const volatile unsigned lift_yp_dispatch_v2=2;
+#define printf(...) YP_IO_EXPR(printf(__VA_ARGS__))
+#define fprintf(...) YP_IO_EXPR(fprintf(__VA_ARGS__))
+#define fflush(...) YP_IO_EXPR(fflush(__VA_ARGS__))
 #endif
 
 typedef struct { uint64_t vaddr; uint32_t type; void (*fn)(void); const char *name; } import_slot;
@@ -193,6 +201,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site);
 /* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site.  The depth counter tells the dispatch
  * quota (lift_threads.c) that this fiber is inside an HLE and must not be preempted by it. */
 void host_shim_hit(const void *shim, uint64_t site) {
+    YP_SHIM_FRAME(yield_shim,(uint64_t)(uintptr_t)shim,site);
 #ifdef LIFT_HLE_OBSERVER
     LiftHleFrame observed;
     lift_hle_observer_enter(me1_current_slot(), (uint64_t)(uintptr_t)shim, site, &observed);
@@ -204,6 +213,7 @@ void host_shim_hit(const void *shim, uint64_t site) {
     /* Captured slot + stack-local previous frame survive yields and callbacks. */
     lift_hle_observer_leave(&observed);
 #endif
+    YP_LEAVE_FRAME(yield_shim);
 }
 static void host_shim_hit_inner(const void *shim, uint64_t site) {
     uint64_t A[38];
@@ -286,6 +296,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
 #endif
         printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", calls, name); fflush(stdout); _exit(41);
     }
+    YP_MARK(YP_BODY,-2);
     if (fl & F_PEXIT) {
         extern void me1_thread_exit(uint64_t);
         me1_thread_exit(A[5]);   /* returns only on the main thread */
@@ -315,6 +326,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
         else shim_ret = hle_dispatch(name, A);
     }
+    YP_MARK(YP_EPILOGUE,-2);
 #ifdef LIFT_SHEPARD_TRACE
     if ((fl & F_PAD_READ) && lift_diag_enabled()) shepard_pad_note(name, A, shim_ret);
     if (fl & F_IME)

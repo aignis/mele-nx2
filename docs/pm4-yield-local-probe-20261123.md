@@ -1,5 +1,7 @@
 # Probe local PM4 ? yield, 23-nov-2026
 
+Nota de versi?n: este informe describe 38451cd. El runner actual y el contrato extendido est?n en docs/hle-yield-correlated-local-20261123.md; para reproducir esta primera versi?n usar el script del commit 38451cd.
+
 Resultado: mecanismo reproducido en ARM64/QEMU con PM4 queue, scheduler cooperativo y ctx_switch reales. Un callback host sint?tico puede consumir CPU antes de la selecci?n runnable, con otra fibra RUNNABLE, HLE estable y switches estables. El retorno normal del callback permite seleccionar y ejecutar esa fibra. Esto NO demuestra defecto del renderer, causa Horizon ni identidad de la fibra que ejecutaba en el juego.
 
 ## Implementaci?n y contrato

@@ -135,6 +135,9 @@ void me1_threads_activate_main(void) {
 }
 
 void me1_threads_init(uint64_t tls_base) {
+#ifdef LIFT_YIELD_PROBE
+    lift_yp_require_units();
+#endif
     lift_guest_context_reset(&g_main_cpu);
     me1_threads_activate_main();
 #ifdef LIFT_HLE_OBSERVER
@@ -155,7 +158,9 @@ void me1_threads_init(uint64_t tls_base) {
 static ThreadCtx *slot_ctx(int idx) { return idx < 0 ? &g_main_ctx : &g_threads[idx].ctx; }
 
 static void thread_start(void) {
-    YP_ARRIVAL();
+    YP_ENTER_FRAME(start_probe, YP_START);
+    YP_ARRIVAL(start_probe);
+    YP_LEAVE_FRAME(start_probe);
     Thread *t = &g_threads[g_current_idx];
     t->run_count++;
     LIFT_DIAG_PRINTF("LIFT_THREAD start slot=%d run=%u fn=0x%llx arg=0x%llx\n", g_current_idx, t->run_count,
@@ -203,7 +208,7 @@ void me1_yield(void) {
     thread_event("yield", cur, next);
     lift_guest_context_activate(next < 0 ? &g_main_cpu : &g_threads[next].cpu);
     ctx_switch(slot_ctx(cur), slot_ctx(next));
-    YP_ARRIVAL();
+    YP_ARRIVAL(probe);
     YP_MARK(YP_RESUME, cur);
     YP_LEAVE_FRAME(probe);
 }
@@ -211,17 +216,23 @@ void me1_yield(void) {
 /* The worker is fully published by me1_thread_create before this call.  Switch now, as bare
  * does, but never expose a partially initialized context to the worker. */
 void me1_switch_to(int idx) {
+    YP_ENTER_FRAME(probe, YP_DIRECT);
     int cur = g_current_idx;
-    if (!g_started || idx < 0 || idx >= THREAD_MAX) return;
-    if (g_threads[idx].state != TH_RUNNABLE) return;
+    if (!g_started || idx < 0 || idx >= THREAD_MAX) { YP_MARK(YP_DECISION,-2); YP_LEAVE_FRAME(probe); return; }
+    if (g_threads[idx].state != TH_RUNNABLE) { YP_MARK(YP_DECISION,-2); YP_LEAVE_FRAME(probe); return; }
     if (cur == -1) g_main_state = TH_RUNNABLE;
     else if (g_threads[cur].state == TH_RUNNING) g_threads[cur].state = TH_RUNNABLE;
     g_threads[idx].state = TH_RUNNING;
+    YP_MARK(YP_DECISION,idx);
+    YP_MARK(YP_SWITCH,idx);
     g_current_idx = idx;
     thread_event("switch_to", cur, idx);
     __atomic_add_fetch(&lift_thread_switches, 1, __ATOMIC_RELAXED);
     lift_guest_context_activate(&g_threads[idx].cpu);
     ctx_switch(slot_ctx(cur), &g_threads[idx].ctx);
+    YP_ARRIVAL(probe);
+    YP_MARK(YP_RESUME,cur);
+    YP_LEAVE_FRAME(probe);
 }
 
 int me1_thread_create(uint64_t fn, uint64_t arg) {

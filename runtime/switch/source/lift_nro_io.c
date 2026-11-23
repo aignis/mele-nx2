@@ -24,6 +24,10 @@
 #include "lift_trace_stats.h"
 #include "lift_diag.h"
 #include "lift_hle_observer.h"
+#include "lift_yield_probe.h"
+#ifdef LIFT_YIELD_PROBE
+const volatile unsigned lift_yp_io_v2=2;
+#endif
 #ifdef LIFT_GUEST_TIMING
 #include "lift_guest_timing.h"
 #endif
@@ -813,7 +817,7 @@ void lift_trace_open(void) {
 static void trace_write_full(uint64_t seq, const char *line, size_t len, void *context) {
     (void)context;
 #if LIFT_TRACE_FULL
-    if (g_trace_fd >= 0) { ssize_t w = write(g_trace_fd, line, len); (void)w; if ((seq & 63u) == 63u) fsync(g_trace_fd); }
+    if (g_trace_fd >= 0) { YP_ENTER_FRAME(trace_io,YP_IO); ssize_t w = write(g_trace_fd, line, len); (void)w; if ((seq & 63u) == 63u) fsync(g_trace_fd); YP_LEAVE_FRAME(trace_io); }
 #else
     (void)seq; (void)line; (void)len;
 #endif
@@ -836,9 +840,11 @@ void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
     /* Guest termination imports have no HLE of their own: record them at once. */
     if (kind && name && kind[0] == 'H' && (name[0] == 'a' || name[0] == 'e' || name[0] == '_') && strcmp(kind, "HLE") == 0 &&
         (!strcmp(name, "abort") || !strcmp(name, "exit") || !strcmp(name, "__stack_chk_fail"))) {
+        YP_ENTER_FRAME(terminate_io,YP_IO);
         fprintf(stderr, "LIFT_GUEST_TERMINATE %s site=0x%llx arg0=0x%llx\n", name, (unsigned long long)a,
                (unsigned long long)b);
         lift_log_flush();
+        YP_LEAVE_FRAME(terminate_io);
     }
 #endif
 #if defined(LIFT_NOLOG) && !LIFT_TRACE_RING
@@ -983,12 +989,16 @@ void lift_stall_observer_sample(uint32_t handle, const char *build) {
 static uint64_t g_nolog_blocks;
 static unsigned g_nolog_hle, g_nolog_n;
 static void nolog_crumb(const char *why, uint64_t block) {
+    YP_ENTER_FRAME(crumb_probe,YP_CRUMB);
     g_nolog_hle = lift_hle_calls;
+    YP_ENTER_FRAME(io_probe,YP_IO);
     printf("LIFT_CRUMB n=%u why=%s blocks=%llu hle=%u last=0x%llx shim=%s slot=%d sp=0x%llx tick=%llu\n",
            ++g_nolog_n, why, (unsigned long long)g_nolog_blocks, lift_hle_calls, (unsigned long long)block,
            lift_last_shim ? lift_last_shim : "-", me1_current_slot(),
            (unsigned long long)(uintptr_t)__builtin_frame_address(0), (unsigned long long)armGetSystemTick());
     lift_log_flush();
+    YP_LEAVE_FRAME(io_probe);
+    YP_LEAVE_FRAME(crumb_probe);
 }
 static void nolog_hle_check(void) {
     if (lift_hle_calls - g_nolog_hle >= LIFT_NOLOG_HLE) nolog_crumb("hle", 0);

@@ -1,5 +1,6 @@
 #pragma once
 #include "lift_hle_observer.h"
+#include "lift_yield_probe.h"
 /* Included once by lift_dispatch.c: no new link input for existing builders.
  * Owner values are touched only on the runtime OS thread. Publication uses
  * seq_cst atomic scalar accesses INCLUDING payload, avoiding C data races and
@@ -59,6 +60,9 @@ void lift_hle_observer_enter(int slot, uint64_t identity, uint64_t site, LiftHle
     f->previous = hle_owner[i];
     LiftHleValue v = { .lifetime = hle_owner[i].lifetime, .identity = identity,
         .site = site, .depth = hle_owner[i].depth + 1, .route = LIFT_HLE_RESOLVING };
+#ifdef LIFT_YIELD_PROBE
+    lift_yp_hle_identity(&v.probe_token,&v.probe_epoch);
+#endif
     hle_event(&v, LIFT_HLE_ENTER, &v);
     f->entered = v; hle_owner[i] = v; hle_publish(slot);
 }
