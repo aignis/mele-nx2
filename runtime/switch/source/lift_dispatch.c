@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+#include <stdlib.h>
 #include "lift_guest_arena.h"
 #include "import_map.h"
 #ifdef LIFT_SHEPARD_TRACE
@@ -41,7 +42,7 @@ extern void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, u
 unsigned lift_hle_calls;           /* crossings through hle_dispatch */
 const char *lift_last_shim;        /* last shim name (diagnostics) */
 uint64_t lift_last_site;
-static unsigned g_trace_left = LIFT_TRACE_MAX;
+unsigned lift_fast_trace_left = LIFT_TRACE_MAX;
 static unsigned g_sync_trace_count;
 static unsigned g_wait_trace_count;
 
@@ -354,8 +355,8 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
             fflush(stdout);
         }
     }
-    unsigned remaining = __atomic_load_n(&g_trace_left, __ATOMIC_RELAXED);
-    while (remaining && !__atomic_compare_exchange_n(&g_trace_left, &remaining, remaining - 1,
+    unsigned remaining = __atomic_load_n(&lift_fast_trace_left, __ATOMIC_RELAXED);
+    while (remaining && !__atomic_compare_exchange_n(&lift_fast_trace_left, &remaining, remaining - 1,
                                                       0, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) { }
     if (remaining && lift_diag_enabled()) {
         LIFT_DIAG_PRINTF("HOST_HLE_CALL %s nid=%s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx -> 0x%llx\n",
@@ -376,8 +377,59 @@ void me1_dispatch_external_c(uint64_t rip, uint64_t gsp) {
     shim_ret = 0;
 }
 
+typedef uint64_t (*FastHleFn)(uint8_t *, uint64_t, uint64_t, uint64_t);
+extern uint64_t lift_fast_memcpy(uint8_t *,uint64_t,uint64_t,uint64_t);
+extern uint64_t lift_fast_memmove(uint8_t *,uint64_t,uint64_t,uint64_t);
+extern uint64_t lift_fast_memset(uint8_t *,uint64_t,uint64_t,uint64_t);
+extern uint64_t lift_fast_wcscmp(uint8_t *,uint64_t,uint64_t,uint64_t);
+extern uint64_t lift_fast_heap_malloc(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern uint64_t lift_fast_heap_free(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern int lift_heap_stats_on __attribute__((weak));
+#define FAST_TABLE_SIZE 8192u
+uintptr_t lift_fast_tbl[FAST_TABLE_SIZE];
+uint64_t lift_fast_plt_base, lift_fast_tbl_count;
+unsigned lift_fast_hle_enabled, lift_fast_hle_calls, lift_fast_diag_block;
+int *lift_fast_heap_stats_ptr;
+static void lift_fast_init(void) {
+    memset(lift_fast_tbl,0,sizeof lift_fast_tbl);
+    lift_fast_tbl_count=0; lift_fast_plt_base=UINT64_MAX;
+    for (size_t i=0;i<me1_import_map_count;i++)
+        if (me1_import_map[i].guest_entry < lift_fast_plt_base)
+            lift_fast_plt_base=me1_import_map[i].guest_entry;
+    if (lift_fast_plt_base == UINT64_MAX || (lift_fast_plt_base & 15)) return;
+    for (size_t i=0;i<me1_import_map_count;i++) {
+        const Me1Import *m=&me1_import_map[i];
+        if (m->guest_entry < lift_fast_plt_base || ((m->guest_entry-lift_fast_plt_base)&15)) continue;
+        uint64_t index=(m->guest_entry-lift_fast_plt_base)>>4;
+        if(index>=FAST_TABLE_SIZE || !m->resolved_name) continue;
+        FastHleFn f=0; uintptr_t heap=0;
+        if (!strcmp(m->resolved_name,"memcpy")) f=lift_fast_memcpy;
+        else if (!strcmp(m->resolved_name,"memmove")) f=lift_fast_memmove;
+        else if (!strcmp(m->resolved_name,"memset")) f=lift_fast_memset;
+        else if (!strcmp(m->resolved_name,"wcscmp")) f=lift_fast_wcscmp;
+        else if (!strcmp(m->resolved_name,"malloc")) {f=lift_fast_heap_malloc; heap=1;}
+        else if (!strcmp(m->resolved_name,"free")) {f=lift_fast_heap_free; heap=1;}
+        if (f && !((uintptr_t)f & 3)) lift_fast_tbl[index]=(uintptr_t)f|heap;
+        if (index+1>lift_fast_tbl_count) lift_fast_tbl_count=index+1;
+    }
+    const char *enabled=getenv("ME1_FAST_HLE");
+    lift_fast_hle_enabled=enabled && *enabled=='1' && !enabled[1];
+#if defined(ME1_HLE_HISTORY) || (defined(__SWITCH__) && (!defined(LIFT_NOLOG) || !defined(LIFT_TRACE_RING) || LIFT_TRACE_RING))
+    /* The Switch return trace writes the ring even while the diagnostic UI is off. */
+    lift_fast_hle_enabled=0;
+#endif
+    lift_fast_heap_stats_ptr = &lift_heap_stats_on;
+    if (lift_fast_heap_stats_ptr && *lift_fast_heap_stats_ptr) lift_fast_hle_enabled=0;
+#if defined(__SWITCH__)
+    lift_fast_diag_block=lift_diag_enabled();
+#else
+    lift_fast_diag_block=0;
+#endif
+}
+
 /* GOT/slot patching, same policy as pd3_entry.c patch_imports(). */
 int lift_patch_imports(void) {
+    lift_fast_init();
     for (unsigned i = 0; i < import_slots_len; i++) {
         if (import_slots[i].type != 7) continue;
         uint64_t v = import_slots[i].vaddr;

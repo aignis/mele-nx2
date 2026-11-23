@@ -64,6 +64,22 @@ static LiftHeap *heap(void) {
     return &g_heap;
 }
 
+/* Return the sentinel before making changes whenever the normal HLE must run. */
+uint64_t lift_fast_heap_malloc(uint8_t *base, uint64_t n, uint64_t unused1, uint64_t unused2) {
+    (void)unused1; (void)unused2;
+    if (base != guest || !g_ready || !lift_heap_enabled || lift_heap_stats_on) return UINT64_MAX;
+    const char *zero = getenv("ME1_HEAP_ZERO");
+    if (zero && *zero && *zero != '0') return UINT64_MAX;
+    return lift_heap_malloc(&g_heap, n);
+}
+uint64_t lift_fast_heap_free(uint8_t *base, uint64_t p, uint64_t unused1, uint64_t unused2) {
+    (void)unused1; (void)unused2;
+    if (base != guest || !g_ready || !lift_heap_enabled || lift_heap_stats_on) return UINT64_MAX;
+    if (p && !lift_heap_usable_size(&g_heap, p)) return UINT64_MAX;
+    if (p && !lift_heap_free(&g_heap, p)) return UINT64_MAX;
+    return 0;
+}
+
 /* a[5]=rdi a[4]=rsi a[3]=rdx a[2]=rcx (shim_args order of host_shim_hit). Returns 1 if the call was served. */
 int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     if (!lift_heap_enabled || !name) return 0;

@@ -490,17 +490,20 @@ void lift_log_open_sd(const char *path) {
 
 #ifdef LIFT_GFX
 void lift_diag_toggle(void) {
+    extern unsigned lift_fast_diag_block __attribute__((weak));
     if (lift_diag_enabled()) {
         printf("GFX_DIAG disabled\n");
         lift_log_flush();
         flush_lock();
         __atomic_store_n(&g_diag_on, 0, __ATOMIC_RELAXED);
+        if (&lift_fast_diag_block) __atomic_store_n(&lift_fast_diag_block, 0, __ATOMIC_RELEASE);
         ring_lock();
         g_ring_len = 0;
         ring_unlock();
         flush_unlock();
         return;
     }
+    if (&lift_fast_diag_block) __atomic_store_n(&lift_fast_diag_block, 1, __ATOMIC_RELEASE);
     __atomic_store_n(&g_diag_on, 1, __ATOMIC_RELAXED);
     if (g_sd_fd < 0) lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log");
     printf("GFX_DIAG enabled\n");
