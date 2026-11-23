@@ -107,6 +107,7 @@ switch(rel,x)
 
 # Explicit CPU-write invalidation replaces page-fault notifications for PM4 writes.
 rel='video_core/amdgpu/liverpool.cpp';x=(u/'src'/rel).read_text()
+x='extern "C" void t8b_stage_trace(const char* fmt, ...);\n'+x
 old='                    std::memcpy(address, write_data->data, data_size);'
 assert old in x
 x=x.replace(old,old+'\n                    if(rasterizer)rasterizer->InvalidateMemory(write_data->Address<VAddr>(),data_size);')
@@ -119,6 +120,57 @@ x=x.replace(old,old+'\n                    if(rasterizer)rasterizer->InvalidateM
 old='                            memcpy(address, &data, num_bytes);\n                        }'
 assert x.count(old)==1
 x=x.replace(old,old+'\n                        if(rasterizer)rasterizer->InvalidateMemory(T8::GuestOffset(address),num_bytes);')
+old_wrm='''                const u64* wait_addr = wait_reg_mem->Address<u64*>();
+                if (vo_port->IsVoLabel(wait_addr) &&
+                    num_submits == mapped_queues[GfxQueueId].submits.size()) {
+                    vo_port->WaitVoLabel([&] { return wait_reg_mem->Test(regs.reg_array); });
+                    break;
+                }
+                while (!wait_reg_mem->Test(regs.reg_array)) {
+                    YIELD_GFX();
+                }'''
+new_wrm='''                const u64* wait_addr = wait_reg_mem->Address<u64*>();
+                const u64 wait_guest = (u64(wait_reg_mem->poll_addr_hi) << 32) | (u64(wait_reg_mem->poll_addr_lo) << 2);
+                const bool is_vo = vo_port->IsVoLabel(wait_addr);
+                auto read_wrm = [&]() -> u32 {
+                    return wait_reg_mem->mem_space.Value() == PM4CmdWaitRegMem::MemSpace::Memory
+                               ? *wait_reg_mem->Address()
+                               : regs.reg_array[wait_reg_mem->Reg()];
+                };
+                t8b_stage_trace("BEGIN WaitRegMem addr=0x%llx val=0x%x ref=0x%x mask=0x%x fn=%u ms=%u is_vo=%d",
+                                (unsigned long long)wait_guest, read_wrm(), wait_reg_mem->ref, wait_reg_mem->mask,
+                                u32(wait_reg_mem->function.Value()), u32(wait_reg_mem->mem_space.Value()), is_vo ? 1 : 0);
+                if (is_vo &&
+                    num_submits == mapped_queues[GfxQueueId].submits.size()) {
+                    vo_port->WaitVoLabel([&] { return wait_reg_mem->Test(regs.reg_array); });
+                    t8b_stage_trace("END WaitRegMem vo_wait addr=0x%llx val=0x%x", (unsigned long long)wait_guest, read_wrm());
+                    break;
+                }
+                u64 wrm_iter = 0;
+                while (!wait_reg_mem->Test(regs.reg_array)) {
+                    ++wrm_iter;
+                    if (wrm_iter == 1 || wrm_iter == 1000 || wrm_iter == 10000) {
+                        t8b_stage_trace("LOOP WaitRegMem iter=%llu addr=0x%llx val=0x%x ref=0x%x mask=0x%x is_vo=%d",
+                                        (unsigned long long)wrm_iter, (unsigned long long)wait_guest, read_wrm(),
+                                        wait_reg_mem->ref, wait_reg_mem->mask, is_vo ? 1 : 0);
+                    }
+                    YIELD_GFX();
+                }
+                t8b_stage_trace("END WaitRegMem iters=%llu addr=0x%llx val=0x%x", (unsigned long long)wrm_iter, (unsigned long long)wait_guest, read_wrm());'''
+assert x.count(old_wrm)==1,'WaitRegMem pattern missing in liverpool.cpp'
+x=x.replace(old_wrm,new_wrm)
+switch(rel,x)
+
+# Trace end of GetTilingPipeline after createComputePipelineUnique.
+rel='video_core/texture_cache/tile_manager.cpp';x=(u/'src'/rel).read_text()
+x='extern "C" void t8b_stage_trace(const char* fmt, ...);\n'+x
+old_tile='''    auto [result, pipeline] =
+        device.createComputePipelineUnique(VK_NULL_HANDLE, compute_pipeline_ci);'''
+new_tile='''    auto [result, pipeline] =
+        device.createComputePipelineUnique(VK_NULL_HANDLE, compute_pipeline_ci);
+    t8b_stage_trace("END GetTilingPipeline %s rc=%d", module_name.c_str(), int(result));'''
+assert x.count(old_tile)==1,'createComputePipelineUnique pattern missing in tile_manager.cpp'
+x=x.replace(old_tile,new_tile)
 switch(rel,x)
 
 # Optional debug naming must not call a null device dispatch entry on OunceVK.

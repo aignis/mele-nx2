@@ -8,9 +8,12 @@
 #include <switch.h>
 #undef u128
 #endif
+#include <atomic>
 #include <cerrno>
+#include <cstdarg>
 #include <cstdlib>
 #include <cstdio>
+#include <fcntl.h>
 #include <filesystem>
 #include <memory>
 #include <mutex>
@@ -34,7 +37,42 @@
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
 #endif
+extern "C" void t8b_stage_trace(const char* fmt, ...){
+#ifdef __SWITCH__
+ static std::mutex stage_mutex;
+ static int stage_fd = -1;
+ static bool stage_open_tried = false;
+ static uint64_t stage_line = 0;
+ std::scoped_lock lock(stage_mutex);
+ if(!stage_open_tried){
+  stage_open_tried = true;
+  stage_fd = ::open("sdmc:/me1/t8b-stage.log", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+ }
+ if(stage_fd < 0)return;
+ char msg[320];
+ va_list ap;
+ va_start(ap, fmt);
+ int n = std::vsnprintf(msg, sizeof(msg), fmt, ap);
+ va_end(ap);
+ if(n < 0)return;
+ char line[384];
+ int len = std::snprintf(line, sizeof(line), "[%llu] %s\n", (unsigned long long)(++stage_line), msg);
+ if(len <= 0)return;
+ size_t total = static_cast<size_t>(len < int(sizeof(line)) ? len : int(sizeof(line) - 1));
+ size_t off = 0;
+ while(off < total){
+  ssize_t w = ::write(stage_fd, line + off, total - off);
+  if(w <= 0)break;
+  off += static_cast<size_t>(w);
+ }
+ (void)::fsync(stage_fd);
+#else
+ (void)fmt;
+#endif
+}
 namespace {
+std::atomic<uint64_t> g_submit_seq{0};
+std::atomic<uint64_t> g_present_seq{0};
 void require(bool ok,const char* text){if(!ok)throw std::runtime_error(text);}
 struct Registration {u64 address;Libraries::VideoOut::BufferAttributeGroup group;};
 // Reinterpret VideoOut bytes on GPU by raw-copying into an image of the declared format.
@@ -74,9 +112,31 @@ struct Context {
  std::array<std::optional<Registration>,Libraries::VideoOut::MaxDisplayBuffers> buffers;
  std::unique_ptr<PresentImage> output;
  bool faulted=false;
- void drain(){
-  if(gpu){gpu->SubmitDone();gpu->WaitGpuIdle();}if(rasterizer)rasterizer->Finish();
-  if(instance){std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};try { const auto result=instance->GetDevice().waitIdle(); if(result!=vk::Result::eSuccess){faulted=true;throw std::runtime_error("GPU device drain failed");} } catch(...){faulted=true;throw;}}
+ void drain(const char* tag="drain",uint64_t seq=0){
+  t8b_stage_trace("BEGIN drain tag=%s seq=%llu",tag,(unsigned long long)seq);
+  if(gpu){
+   t8b_stage_trace("BEGIN SubmitDone tag=%s seq=%llu",tag,(unsigned long long)seq);
+   gpu->SubmitDone();
+   t8b_stage_trace("END SubmitDone tag=%s seq=%llu",tag,(unsigned long long)seq);
+   t8b_stage_trace("BEGIN WaitGpuIdle tag=%s seq=%llu",tag,(unsigned long long)seq);
+   gpu->WaitGpuIdle();
+   t8b_stage_trace("END WaitGpuIdle tag=%s seq=%llu",tag,(unsigned long long)seq);
+  }
+  if(rasterizer){
+   t8b_stage_trace("BEGIN Rasterizer::Finish tag=%s seq=%llu",tag,(unsigned long long)seq);
+   rasterizer->Finish();
+   t8b_stage_trace("END Rasterizer::Finish tag=%s seq=%llu",tag,(unsigned long long)seq);
+  }
+  if(instance){
+   std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};
+   t8b_stage_trace("BEGIN device.waitIdle tag=%s seq=%llu",tag,(unsigned long long)seq);
+   try {
+    const auto result=instance->GetDevice().waitIdle();
+    t8b_stage_trace("END device.waitIdle tag=%s seq=%llu rc=%d",tag,(unsigned long long)seq,int(result));
+    if(result!=vk::Result::eSuccess){faulted=true;throw std::runtime_error("GPU device drain failed");}
+   } catch(...){faulted=true;throw;}
+  }
+  t8b_stage_trace("END drain tag=%s seq=%llu",tag,(unsigned long long)seq);
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
@@ -119,15 +179,22 @@ static PresentImage& prepare_output(Context& c,VideoCore::Image& image,vk::Forma
  barrier.srcStageMask=vk::PipelineStageFlagBits2::eTransfer;barrier.srcAccessMask=vk::AccessFlagBits2::eTransferWrite;barrier.dstAccessMask=vk::AccessFlagBits2::eTransferRead;barrier.oldLayout=vk::ImageLayout::eTransferDstOptimal;barrier.newLayout=vk::ImageLayout::eTransferSrcOptimal;
  cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});return output;
 }
-static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display){
+static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display,uint64_t seq=0){
+ t8b_stage_trace("BEGIN output_buffer seq=%llu index=%u display=%d",(unsigned long long)seq,index,display?1:0);
  require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
  const auto& r=*c.buffers[index];VideoCore::TextureCache::ImageDesc desc(r.group,r.address);auto& cache=c.rasterizer->GetTextureCache();auto id=cache.FindImage(desc);cache.UpdateImage(id);auto& image=cache.GetImage(id);
+ t8b_stage_trace("BEGIN prepare_output seq=%llu index=%u",(unsigned long long)seq,index);
  auto& out=prepare_output(c,image,videoout_format(r.group.attrib.pixel_format));auto& scheduler=*c.scheduler;
+ t8b_stage_trace("END prepare_output seq=%llu index=%u w=%u h=%u",(unsigned long long)seq,index,out.width,out.height);
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
  native_readback(*c.instance,scheduler,vk::Image(out.image),out.format,out.width,out.height,r.address,image.info.guest_size,diagnostic);
 #endif
- if(!display)return;
- auto& swapchain=*c.swapchain;require(swapchain.AcquireNextImage(),"swapchain acquisition failed");scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
+ if(!display){t8b_stage_trace("END output_buffer seq=%llu index=%u display=0",(unsigned long long)seq,index);return;}
+ auto& swapchain=*c.swapchain;
+ t8b_stage_trace("BEGIN AcquireNextImage seq=%llu",(unsigned long long)seq);
+ const bool acquired=swapchain.AcquireNextImage();
+ t8b_stage_trace("END AcquireNextImage seq=%llu ok=%d",(unsigned long long)seq,acquired?1:0);
+ require(acquired,"swapchain acquisition failed");scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
  const vk::ImageSubresourceRange range{vk::ImageAspectFlagBits::eColor,0,1,0,1};
  vk::ImageMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eNone,.dstStageMask=vk::PipelineStageFlagBits2::eTransfer,.dstAccessMask=vk::AccessFlagBits2::eTransferWrite,.oldLayout=vk::ImageLayout::eUndefined,.newLayout=vk::ImageLayout::eTransferDstOptimal,.image=swapchain.Image(),.subresourceRange=range};
  cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
@@ -135,7 +202,19 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
  cmd.blitImage(vk::Image(out.image),vk::ImageLayout::eTransferSrcOptimal,swapchain.Image(),vk::ImageLayout::eTransferDstOptimal,blit,vk::Filter::eNearest);
  barrier.srcStageMask=vk::PipelineStageFlagBits2::eTransfer;barrier.srcAccessMask=vk::AccessFlagBits2::eTransferWrite;barrier.dstStageMask=vk::PipelineStageFlagBits2::eNone;barrier.dstAccessMask={};barrier.oldLayout=vk::ImageLayout::eTransferDstOptimal;barrier.newLayout=vk::ImageLayout::ePresentSrcKHR;
  cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
- Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);scheduler.Flush(submit);scheduler.Finish();{std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
+ Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);
+ t8b_stage_trace("BEGIN PresentFlush seq=%llu",(unsigned long long)seq);
+ scheduler.Flush(submit);
+ t8b_stage_trace("END PresentFlush seq=%llu",(unsigned long long)seq);
+ t8b_stage_trace("BEGIN PresentFinish seq=%llu",(unsigned long long)seq);
+ scheduler.Finish();
+ t8b_stage_trace("END PresentFinish seq=%llu",(unsigned long long)seq);
+ {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};
+  t8b_stage_trace("BEGIN Present seq=%llu",(unsigned long long)seq);
+  const bool presented=swapchain.Present();
+  t8b_stage_trace("END Present seq=%llu ok=%d",(unsigned long long)seq,presented?1:0);
+  require(presented,"swapchain presentation failed");}
+ t8b_stage_trace("END output_buffer seq=%llu index=%u display=1",(unsigned long long)seq,index);
 }
 } // namespace
 extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,void* guest_base,size_t guest_size){
@@ -170,7 +249,10 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
 #ifdef __SWITCH__
   next->rasterizer->MapMemory(Core::MemoryManager::ManagedMinimum,guest_size-Core::MemoryManager::ManagedMinimum);
 #endif
-  next->gpu->SubmitGfx(Libraries::GnmDriver::InitSequence350,{});next->drain();
+  t8b_stage_trace("BEGIN SubmitGfx tag=init seq=0");
+  next->gpu->SubmitGfx(Libraries::GnmDriver::InitSequence350,{});
+  t8b_stage_trace("END SubmitGfx tag=init seq=0");
+  next->drain("init",0);
   context=std::move(next);std::fprintf(stderr,"T8B_INIT arena_backing=%zu synchronous=1 InitSequence350=complete\n",guest_size);return 0;
  }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
 }
@@ -201,7 +283,13 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
   };
   // Validate and own EVERY index before the first SubmitGfx: errors cannot partially submit.
   for(u32 i=0;i<nd;++i){copy(dcbs[i],dcb[i],i,false);if(nc)copy(ccbs[i],ccb[i],i,true);}
-  for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});c.drain();}
+  const uint64_t sseq = g_submit_seq.fetch_add(1) + 1;
+  for(u32 i=0;i<nd;++i){
+   t8b_stage_trace("BEGIN SubmitGfx seq=%llu idx=%u/%u dcb=%zu ccb=%zu",(unsigned long long)sseq,i,nd,dcb[i].size(),nc?ccb[i].size():size_t(0));
+   c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});
+   t8b_stage_trace("END SubmitGfx seq=%llu idx=%u/%u",(unsigned long long)sseq,i,nd);
+   c.drain("submit",sseq);
+  }
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   if(const char* probe=std::getenv("T8B_SUBMIT_PROBE"))output_buffer(c,u32(std::stoul(probe)),"submit",false);
 #endif
@@ -209,8 +297,13 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 }
 #ifndef T8B_SUBMIT_TEST
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
- return invoke("present",[&]{auto& c=active();require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.drain();
-  output_buffer(c,index,"present",true);
+ return invoke("present",[&]{
+  const uint64_t pseq = g_present_seq.fetch_add(1) + 1;
+  t8b_stage_trace("BEGIN lift_vc_present seq=%llu index=%u flip_arg=%llu",(unsigned long long)pseq,index,(unsigned long long)flip_arg);
+  auto& c=active();require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
+  c.drain("present",pseq);
+  output_buffer(c,index,"present",true,pseq);
+  t8b_stage_trace("END lift_vc_present seq=%llu index=%u",(unsigned long long)pseq,index);
   std::fprintf(stderr,"T8B_PRESENT index=%u flip_arg=%llu\n",index,(unsigned long long)flip_arg);
  });
 }
@@ -223,7 +316,7 @@ extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
 }
 extern "C" void lift_vc_shutdown(){
  std::scoped_lock lock(api_mutex);
- if(context){try{context->drain();require(context->instance->GetDevice().waitIdle()==vk::Result::eSuccess,"shutdown device idle failed");}
+ if(context){try{context->drain("shutdown",0);require(context->instance->GetDevice().waitIdle()==vk::Result::eSuccess,"shutdown device idle failed");}
  catch(const std::exception& error){log_error("shutdown",error.what());}context.reset();}
  clear_arena();Common::Log::Flush();std::fflush(nullptr);
  #ifdef __SWITCH__
