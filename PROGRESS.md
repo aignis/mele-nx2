@@ -2104,3 +2104,30 @@ Details: docs/spin-yield-fastpath-results-20261123.md/.json. Raw evidence:
 /home/icasula/e1-spin-fastpath/{ab,contract-final,switch-object}. No /tmp
 workspace,integration/me1 changes,NRO build or FTP. Ready for independent review;
 Horizon/full guest-HLE/initial FP policy and native-thread migration remain pending.
+
+
+## Integration/me1 ? accepted spin fast path, production gate PASS ? 2026-11-23
+
+E1 is the sole integration owner for this step. Fast-forward4aee65cf?cc08692
+integrates exactly accepted commits3f77e66/3fb2647/cc08692. Runtime diff is
+only lift_spin_yield.S + lift_threads.c; T8b/Tier2 are not included.
+Fresh ext4 build under /home/icasula/e1-spin-fastpath/integration-gate rebuilt
+both objects together. EXTRA_CFLAGS only sets quota4096; no
+LIFT_SPIN_BENCH_COUNTERS. Actual ELF has no fast/slow benchmark symbols and
+its fast prefix is14 instructions/32B with no C call. Coupled object hashes
+and linked words recorded in docs/integration-spin-fastpath-gate-20261123.json.
+
+Detection, full bytewise fast/slow register+worker contracts4096/1000 and
+negatives, fast-libc (including NZCV) and T4 contracts all PASS.
+Production-config QEMU gate: IME_NAME opened in521.459636s,
+flip3217,59986333 fast HLE calls; quota4096,FAST_HLE=1,CROSS5s.
+Zero UNMAPPED/BAD_FREE/STACK_CHK and terminal fault markers; no competing QEMU
+observed; max unchanged block/flip sample interval0.000000s (<60s STALL gate).
+rc124 is monitor SIGINT after IME. This is a gate, not a fresh controlled A/B.
+
+Existing uploaded CEILING/GFX remain byte-identical in shared dist/ and this
+worktree's dist/:179769400B/b9118d54? and179777592B/00e8866d? respectively.
+Full before/after SHA256 proof: out/e1-spin-integration-20261123/nros-*.json.
+No NRO pair built, no FTP, no Tier2/T8b merge. The retained NROs still contain
+the previously released runtime; this source integration is not deployed.
+Raw build/tests/logs: /home/icasula/e1-spin-fastpath/integration-gate/.

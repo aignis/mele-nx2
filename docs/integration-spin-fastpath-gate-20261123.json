@@ -1,0 +1,166 @@
+{
+  "status": "PASS",
+  "integrated_runtime_revision": "cc08692b94775af3365ab0701a71d59cc6c43072",
+  "parent": "4aee65cfdaccd14a425e5a3d6409210d70e89039",
+  "only_runtime_changes": [
+    "runtime/switch/source/lift_spin_yield.S",
+    "runtime/switch/source/lift_threads.c"
+  ],
+  "production_objects": {
+    "counter_instrumentation": "ABSENT",
+    "flags": "EXTRA_CFLAGS=-DLIFT_YIELD_QUOTA=4096",
+    "objects": {
+      "lift_spin_yield.o": "74080dea9617befc2c1f5e1626934ca5ebbc454d7defa382b19323942b4680e0",
+      "lift_threads.o": "1b10ffe8f6c7088bc861bfe481a3c87eb4996c5dab3f4aa2a61028f0022b48cf"
+    }
+  },
+  "linked_prefix": {
+    "status": "PASS",
+    "instructions": 14,
+    "stack_bytes": 32,
+    "calls_to_c": 0,
+    "counter_symbols": "ABSENT",
+    "words": [
+      "0xa9be47f0",
+      "0xd53b4210",
+      "0xf9000bf0",
+      "0xf004ee30",
+      "0xb9406211",
+      "0x7100063f",
+      "0x54000109",
+      "0x51000631",
+      "0xb9006211",
+      "0xf9400bf0",
+      "0xd51b4210",
+      "0xa94047f0",
+      "0x910083ff",
+      "0xd65f03c0"
+    ]
+  },
+  "short_contracts": [
+    {
+      "command": [
+        "python3",
+        "/home/icasula/e1-spin-fastpath/integration-gate/source/tests/spin_yield/test_detection.py"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "python3",
+        "/home/icasula/e1-spin-fastpath/integration-gate/source/tests/spin_yield/run_contract.py",
+        "/home/icasula/e1-spin-fastpath/integration-gate/spin-contract"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "bash",
+        "/home/icasula/e1-spin-fastpath/integration-gate/source/tests/e2_fast_libc/run.sh",
+        "/home/icasula/e1-spin-fastpath/integration-gate/bank/build",
+        "/home/icasula/e1-spin-fastpath/integration-gate/bank/artifacts/out/codex-imports/final",
+        "/home/icasula/e1-spin-fastpath/integration-gate/fast-contract"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "bash",
+        "/home/icasula/e1-spin-fastpath/integration-gate/source/tests/e2_t4/run_tests.sh",
+        "/home/icasula/e1-spin-fastpath/integration-gate/t4-contract"
+      ],
+      "rc": 0
+    }
+  ],
+  "gate": {
+    "contaminated_pids": [],
+    "mode": 1,
+    "returncode": 124,
+    "ime_seconds": 521.459636,
+    "ime_data": {
+      "blocks": 147461344,
+      "flips": 3217,
+      "fast_calls": 59986333
+    },
+    "samples": 521,
+    "blocks": 147382393,
+    "flips": 3215,
+    "fast_calls": 59975225,
+    "sample_span_s": 519.999800327,
+    "blocks_per_s": 283353.3203423222,
+    "flips_per_s": 6.182694681763837,
+    "seconds": 521.7895810160007,
+    "failures": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0
+    },
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "-E",
+      "ME1_ENTRY=0x80",
+      "-E",
+      "ME1_YIELD_QUOTA=4096",
+      "-E",
+      "ME1_HLE_LIMIT=0",
+      "-E",
+      "ME1_STOP_AT_PLACEHOLDER=0",
+      "-E",
+      "ME1_HEAP_ALLOC=1",
+      "-E",
+      "ME1_RENDER_STATS=0",
+      "-E",
+      "ME1_SAMPLE_MS=1000",
+      "-E",
+      "ME1_CROSS_PERIODIC=1",
+      "-E",
+      "ME1_FAST_HLE=1",
+      "-E",
+      "ME1_GUEST_IMAGE=/home/icasula/e1-spin-fastpath/integration-gate/bank/ab-production-on/0/guest_image.bin",
+      "/home/icasula/e1-spin-fastpath/integration-gate/bank/ab-production-on/0/lift-host"
+    ],
+    "log_sha256": "59d116445fbc23a8afeae1f532f53d51eea8b63f53e9c59325c38239c99a52ae"
+  },
+  "max_flat_seconds": 0,
+  "nro_pair_unchanged": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/dist/ME1-integration-ceiling.nro",
+      "bytes": 179769400,
+      "sha256": "b9118d54e632a60cc05e87201929f3f4636f4eadabd02c92ee1c2e0c088d3194"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/wt-e1-integration/dist/ME1-integration-ceiling.nro",
+      "bytes": 179769400,
+      "sha256": "b9118d54e632a60cc05e87201929f3f4636f4eadabd02c92ee1c2e0c088d3194"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/dist/ME1-integration-gfx.nro",
+      "bytes": 179777592,
+      "sha256": "00e8866daaae26f0332527961a7d62bdd6b1aa37d2af5b2c01dc0ca27a94402f"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/wt-e1-integration/dist/ME1-integration-gfx.nro",
+      "bytes": 179777592,
+      "sha256": "00e8866daaae26f0332527961a7d62bdd6b1aa37d2af5b2c01dc0ca27a94402f"
+    }
+  ],
+  "raw_evidence": "/home/icasula/e1-spin-fastpath/integration-gate",
+  "raw_hashes": {
+    "bank/ab-production-on/0/result.json": "20b184ef7322202f68a390b605fa810ba0c4b392bb78965ea9fc50808c3a4a90",
+    "bank/ab-production-on/0/qemu.log": "59d116445fbc23a8afeae1f532f53d51eea8b63f53e9c59325c38239c99a52ae",
+    "tests.json": "b8781a1b46789a8d6e3569e82767f370cd5692640ec901adc9864274957ab801",
+    "production-objects.json": "23017aec1cfc68ca80979858827b5c4836a8a5325ec7194f68d2d7b6e7941922",
+    "linked-production-prefix.json": "c10a39397e2ccf6afbfa8c99b9d2cb7a7f0a77cce8df75e4bebda5648e0f721b"
+  },
+  "excluded": [
+    "T8b",
+    "Tier2"
+  ],
+  "limits": [
+    "Host validation only; no new NRO/FTP",
+    "This production gate is not another controlled A/B performance measurement",
+    "Existing cooperative scheduler-global quota contract retained"
+  ]
+}
