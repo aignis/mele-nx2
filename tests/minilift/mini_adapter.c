@@ -1,5 +1,6 @@
 /* Mini ELF imports on the existing lifted guest arena and call/dispatch bridges. */
 #include <stdint.h>
+#include "hle_call.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -16,7 +17,6 @@
 #endif
 extern void MINI_ENTRY(void);
 extern uint64_t call_guest_prologue(void *, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-extern uint64_t shim_args[38], shim_ret;
 uint8_t *guest;
 #ifdef MINI_SYNC
 extern uint64_t hle_dispatch(const char *name, const uint64_t *args);
@@ -35,28 +35,29 @@ int lift_early_mark(const char *tag) {
 /* The unmodified bare dispatcher passes this return value straight to lookup. */
 uint64_t me1_diag_block(uint64_t block) { return block; }
 void recomp_note_target(uint64_t rip, unsigned long calls) { (void)rip; (void)calls; }
-void me1_dispatch_external_c(uint64_t rip, uint64_t sp) {
+void me1_dispatch_external_c(uint64_t rip, uint64_t sp, LiftHleCall *call) {
+    (void)call;
     fprintf(stderr, "MINI_UNMAPPED rip=%llx sp=%llx\n", (unsigned long long)rip, (unsigned long long)sp);
     exit(90);
 }
-void host_shim_hit(const void *shim, uint64_t site) {
+void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
     (void)site;
     uintptr_t id = (uintptr_t)shim;
-    if (id == 2) { fflush(stdout); exit((int)shim_args[5]); }
+    if (id == 2) { fflush(stdout); exit((int)call->args[5]); }
 #ifdef MINI_SYNC
     static const char *const sync_names[] = { "scePthreadCreate", "scePthreadJoin", "scePthreadMutexLock",
         "scePthreadMutexUnlock", "scePthreadCondWait", "scePthreadCondSignal" };
     if (id >= 3 && id < 3 + sizeof(sync_names) / sizeof(sync_names[0])) {
         uint64_t args[38];
-        memcpy(args, shim_args, sizeof args);
-        shim_ret = hle_dispatch(sync_names[id - 3], args);
+        memcpy(args, call->args, sizeof args);
+        call->result.value = hle_dispatch(sync_names[id - 3], args);
         return;
     }
 #endif
-    if (id != 1 || shim_args[5] >= LIFT_GUEST_SIZE) {
+    if (id != 1 || call->args[5] >= LIFT_GUEST_SIZE) {
         fprintf(stderr, "MINI_BAD_IMPORT id=%llu\n", (unsigned long long)id); exit(91);
     }
-    uint64_t off = shim_args[5], max = LIFT_GUEST_SIZE - off;
+    uint64_t off = call->args[5], max = LIFT_GUEST_SIZE - off;
     size_t n = 0;
     while (n < max && n < 1024 && guest[off + n]) n++;
     if (n == max || n == 1024) { fprintf(stderr, "MINI_BAD_STRING\n"); exit(92); }
@@ -67,7 +68,7 @@ void host_shim_hit(const void *shim, uint64_t site) {
 #else
     if (fwrite(guest + off, 1, n, stdout) != n || fputc('\n', stdout) == EOF || fflush(stdout)) exit(94);
 #endif
-    shim_ret = 0;
+    call->result.value = 0;
 }
 
 int main(int argc, char **argv) {

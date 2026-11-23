@@ -3,15 +3,15 @@ int me1_current_slot(void){return -1;}
 void me1_time_yield(unsigned long long v){(void)v;}
 void lift_hle_enter(void){}
 void lift_hle_leave(void){}
+#include "hle_call.h"
 #include <stdio.h>
 #include <string.h>
 uintptr_t lift_fast_tbl[4]; uint64_t lift_fast_plt_base=0x1000,lift_fast_tbl_count=4;
 unsigned lift_fast_hle_enabled=1,lift_fast_hle_calls,lift_fast_diag_block,lift_fast_trace_left,lift_hle_limit;
 int *lift_fast_heap_stats_ptr;
-extern uint64_t shim_ret;
 static unsigned slow_count; static uint64_t seen_site;
-void host_shim_hit(void *shim,uint64_t site){(void)shim;seen_site=site;slow_count++;shim_ret=0x123;}
-void me1_dispatch_external_c(void){}
+void host_shim_hit(void *shim,uint64_t site,LiftHleCall *call){(void)shim;seen_site=site;slow_count++;call->result.value=0x123;}
+void me1_dispatch_external_c(uint64_t rip,uint64_t sp,LiftHleCall *call){(void)rip;(void)sp;call->result.value=0x123;}
 void lift_stub_hit(const char *name){(void)name;}
 uint64_t test_enter_trampoline(uint8_t *,uint64_t,uint64_t,uint64_t,uint64_t);
 uint64_t lift_fast_memset(uint8_t *,uint64_t,uint64_t,uint64_t);

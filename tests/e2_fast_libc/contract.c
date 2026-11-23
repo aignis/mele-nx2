@@ -1,3 +1,4 @@
+#include "../../runtime/bare/hle_call.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -11,7 +12,7 @@ const uint8_t toc_blob_start[1]={0},toc_blob_end[1]={0};
 const char filelist_start[1]={0},filelist_end[1]={0};
 void me1_memcpy_note(uint64_t n) {(void)n;}
 void me1_heapwatch_memcpy(uint64_t a,uint64_t b,uint64_t c) {(void)a;(void)b;(void)c;}
-int me1_math_dispatch(void) {return 0;}
+int me1_math_dispatch_frame(const char *n,const uint64_t *a,uint64_t *r,uint64_t size,LiftHleResult *out) {(void)n;(void)a;(void)r;(void)size;(void)out;return 0;}
 int me1_io_hle(void) {return 0;}
 #define STUB(n) uint64_t n(void) {fprintf(stderr,"unexpected " #n "\n");abort();}
 STUB(call_guest_cb) STUB(host_sh_call) STUB(me1_current_slot) STUB(me1_gnm_dispatch)

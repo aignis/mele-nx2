@@ -3,6 +3,7 @@
 #include "lift_videocore_bridge.h"
 #endif
 #include "lift_diag.h"
+#include "hle_call.h"
 #include "lift_hle_observer_impl.h"
 /* Dispatch layer for the lifted corpus, shared by the NRO and the host bench.
  * Replaces what runtime/bare/pd3_entry.c does around trampoline.S (not edited):
@@ -35,8 +36,6 @@ extern const unsigned me1_object_slot_count;
 extern const char *me1_name_for(uint64_t site);
 extern uint64_t me1_identity_for(uint64_t slot_vaddr);
 extern uint64_t hle_dispatch(const char *name, const uint64_t *a);
-extern uint64_t shim_args[38];
-extern uint64_t shim_ret;
 extern int me1_current_slot(void);
 
 extern void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b);
@@ -194,25 +193,24 @@ static const char *resolve_name(const void *shim, uint64_t site, const char **ni
 
 extern void lift_hle_enter(void);
 extern void lift_hle_leave(void);
-static void host_shim_hit_inner(const void *shim, uint64_t site);
+static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *call);
 /* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site.  The depth counter tells the dispatch
  * quota (lift_threads.c) that this fiber is inside an HLE and must not be preempted by it. */
-void host_shim_hit(const void *shim, uint64_t site) {
+void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
 #ifdef LIFT_HLE_OBSERVER
     LiftHleFrame observed;
     lift_hle_observer_enter(me1_current_slot(), (uint64_t)(uintptr_t)shim, site, &observed);
 #endif
     lift_hle_enter();
-    host_shim_hit_inner(shim, site);
+    host_shim_hit_inner(shim, site, call);
     lift_hle_leave();
 #ifdef LIFT_HLE_OBSERVER
     /* Captured slot + stack-local previous frame survive yields and callbacks. */
     lift_hle_observer_leave(&observed);
 #endif
 }
-static void host_shim_hit_inner(const void *shim, uint64_t site) {
-    uint64_t A[38];
-    for (int i = 0; i < 38; i++) A[i] = shim_args[i];
+static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *call) {
+    const uint64_t *A = call->args;
     const char *nid = "?";
     static uint64_t nc_site[4096];
     static const void *nc_shim[4096];
@@ -282,7 +280,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         fprintf(stderr, "HOST_HLE_UNRESOLVED site=0x%llx shim=%p\n", (unsigned long long)site, shim);
         fflush(stdout);
         lift_placeholder_hit("HLE_UNRESOLVED");
-        shim_ret = 0;
+        call->result.value = 0;
         return;
     }
     if (lift_hle_limit && calls > lift_hle_limit) {
@@ -303,12 +301,12 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         /* same semantics as the bare shims (range check on both sides, then the native ARM64 routine) without
          * walking the name chains of heap/videoout/equeue/libm/libc first */
         uint64_t d = A[5], n = A[3];
-        if (d >= LIFT_GUEST_SIZE || n > LIFT_GUEST_SIZE - d) shim_ret = 0;
-        else if (fl & F_MEMSET) { memset(guest + d, (int)(uint8_t)A[4], (size_t)n); shim_ret = d; }
+        if (d >= LIFT_GUEST_SIZE || n > LIFT_GUEST_SIZE - d) call->result.value = 0;
+        else if (fl & F_MEMSET) { memset(guest + d, (int)(uint8_t)A[4], (size_t)n); call->result.value = d; }
         else {
             uint64_t sr = A[4];
-            if (sr >= LIFT_GUEST_SIZE || n > LIFT_GUEST_SIZE - sr) shim_ret = 0;
-            else { memmove(guest + d, guest + sr, (size_t)n); shim_ret = d; }
+            if (sr >= LIFT_GUEST_SIZE || n > LIFT_GUEST_SIZE - sr) call->result.value = 0;
+            else { memmove(guest + d, guest + sr, (size_t)n); call->result.value = d; }
         }
     } else
     {   /* libSceVideoOut + sceGnmInsertWaitFlipDone (lift_videoout.c) and the kernel equeues /
@@ -319,10 +317,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         uint64_t vo_ret;
         /* malloc family: lift_heap.c (split/coalescing allocator) in front of bare's bump+first-fit heap */
         extern int me1_sema_delete(int);
-        if (fl & F_SEMADEL) shim_ret = me1_sema_delete((int)A[5]) ? 0x80020003u : 0;
-        else if (lift_heap_dispatch && lift_heap_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
-        else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
-        else shim_ret = hle_dispatch(name, A);
+        if (fl & F_SEMADEL) call->result.value = me1_sema_delete((int)A[5]) ? 0x80020003u : 0;
+        else if (lift_heap_dispatch && lift_heap_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;
+        else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;
+        else call->result.value = hle_dispatch_frame(name, A, &call->result);
     }
 #ifdef LIFT_VIDEOCORE
     if (vc_capture && shim_ret) lift_vc_bridge_submit_failed();
@@ -333,30 +331,29 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
     lift_vc_note_hle_result(name, A, shim_ret);
 #endif
 #ifdef LIFT_SHEPARD_TRACE
-    if ((fl & F_PAD_READ) && lift_diag_enabled()) shepard_pad_note(name, A, shim_ret);
+    if ((fl & F_PAD_READ) && lift_diag_enabled()) shepard_pad_note(name, A, call->result.value);
     if (fl & F_IME)
         LIFT_DIAG_PRINTF("SHEPARD_IME edge=%u poll=%u flip=%llu slot=%d api=%s caller=0x%llx ret=0x%llx\n",
                shepard_edge, shepard_poll, (unsigned long long)shepard_flip(), me1_current_slot(), name,
-               (unsigned long long)shepard_guest_return(A[7]), (unsigned long long)shim_ret);
+               (unsigned long long)shepard_guest_return(A[7]), (unsigned long long)call->result.value);
 #endif
     {   /* malloc-family diagnostics (lift_heap.c, weak: absent unless linked) */
         extern int lift_heap_stats_on __attribute__((weak));
         extern void lift_heap_observe(const char *, const uint64_t *, uint64_t) __attribute__((weak));
-        if (&lift_heap_stats_on && lift_heap_observe && lift_heap_stats_on) lift_heap_observe(name, A, shim_ret);
+        if (&lift_heap_stats_on && lift_heap_observe && lift_heap_stats_on) lift_heap_observe(name, A, call->result.value);
     }
     {   /* polling sleeps: after yielding to the other fibers, really sleep 100 us (NRO only) */
         extern void lift_usleep_pause(void) __attribute__((weak));
         if (lift_usleep_pause && (fl & F_USLEEP) && A[5] <= 1000u) {
             extern void me1_yield(void);
-            const uint64_t resume_result = shim_ret;  /* global: another fiber overwrites it during the yield */
+            /* Return state belongs to this activation even across a yield. */
             me1_yield();            /* usleep(0) has a zero-tick deadline in bare and never yielded */
             lift_usleep_pause();
-            shim_ret = resume_result;
         }
     }
-    lift_trace_hle(name, site, A, shim_ret);
+    lift_trace_hle(name, site, A, call->result.value);
 #ifdef ME1_HLE_HISTORY
-    host_hle_history_record(name, site, A, shim_ret);
+    host_hle_history_record(name, site, A, call->result.value);
 #endif
     if ((fl & F_WAIT) && lift_diag_enabled()) {
         unsigned n = __atomic_add_fetch(&g_wait_trace_count, 1, __ATOMIC_RELAXED);
@@ -366,7 +363,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
             LIFT_DIAG_PRINTF("HOST_WAIT_TRACE n=%u name=%s site=0x%llx slot=%d guest_sp=0x%llx guest_ret=0x%llx arg0=0x%llx ret=0x%llx\n",
                    n, name, (unsigned long long)site, me1_current_slot(),
                    (unsigned long long)sp, (unsigned long long)ret,
-                   (unsigned long long)A[5], (unsigned long long)shim_ret);
+                   (unsigned long long)A[5], (unsigned long long)call->result.value);
             fflush(stdout);
         }
     }
@@ -374,7 +371,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         unsigned n = __atomic_add_fetch(&g_sync_trace_count, 1, __ATOMIC_RELAXED);
         if (n <= 64u || (n & 4095u) == 0) {
             LIFT_DIAG_PRINTF("HOST_SYNC_HLE n=%u slot=%d name=%s ret=0x%llx\n", n, me1_current_slot(), name,
-                   (unsigned long long)shim_ret);
+                   (unsigned long long)call->result.value);
             fflush(stdout);
         }
     }
@@ -384,13 +381,13 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
     if (remaining && lift_diag_enabled()) {
         LIFT_DIAG_PRINTF("HOST_HLE_CALL %s nid=%s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx -> 0x%llx\n",
                name, nid, (unsigned long long)site, (unsigned long long)A[5], (unsigned long long)A[4],
-               (unsigned long long)A[3], (unsigned long long)shim_ret);
+               (unsigned long long)A[3], (unsigned long long)call->result.value);
         fflush(stdout);
     }
 }
 
 /* Indirect branch to a guest RIP that has no lifted function (trampoline.S). */
-void me1_dispatch_external_c(uint64_t rip, uint64_t gsp) {
+void me1_dispatch_external_c(uint64_t rip, uint64_t gsp, LiftHleCall *call) {
 #ifdef ME1_HLE_HISTORY
     lift_host_hle_history_dump();
 #endif
@@ -400,7 +397,7 @@ void me1_dispatch_external_c(uint64_t rip, uint64_t gsp) {
            (unsigned long long)from, last ? last : "-");
     fflush(stdout);
     lift_placeholder_hit("INDIRECT_UNMAPPED");
-    shim_ret = 0;
+    call->result.value = 0;
 }
 
 typedef uint64_t (*FastHleFn)(uint8_t *, uint64_t, uint64_t, uint64_t);

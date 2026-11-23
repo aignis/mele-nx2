@@ -21,6 +21,10 @@ call_guest_cb:
     stp  d10, d11, [sp, #112]
     stp  d12, d13, [sp, #128]
     stp  d14, d15, [sp, #144]
+    mrs x17,fpcr
+    str x17,[sp,#160]
+    mrs x17,fpsr
+    str x17,[sp,#168]
     mov  x29, sp
     mov  x16, x0
     mov  x28, x1
@@ -45,6 +49,10 @@ call_guest_cb:
     ldp x16, x30, [sp], #16
     str x17, [x4, #0x330]
     mov  x0, x19                  // RAX
+    ldr x17,[sp,#160]
+    msr fpcr,x17
+    ldr x17,[sp,#168]
+    msr fpsr,x17
     ldp  d14, d15, [sp, #144]
     ldp  d12, d13, [sp, #128]
     ldp  d10, d11, [sp, #112]

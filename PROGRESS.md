@@ -2161,3 +2161,30 @@ Compiladas las seis unidades Switch del backend y las cuatro unidades de replay 
 La captura conserva indices y cantidades iguales: cada DCB lleva el CCB correspondiente, o `{0,NULL,0}` si falta. Se rechazan DCB vacios y arrays DCB ausentes conforme a la validacion f952; se aceptan arrays CCB ausentes cuando el tamano efectivo es cero. Las parejas invalidas y los limites de rango/tamano se rechazan con diagnostico y se descarta el frame sin compactar. El contrato completo para el adaptador E3, incluidos el frame vacio y la propiedad de los buffers hasta que el backend termine de consumirlos, esta en `docs/t8b-paired-submit-contract.md`.
 
 Suite `tests/e2_videocore_bridge/run.sh` PASS en AArch64/QEMU; `VC_PAIRED_SPANS_PASS` cubre huecos CCB distintos, DCB sin CCB, submits sucesivos y ForWorkload, pares validos, arrays ausentes, DCB/ambos vacios invalidos, limites y rangos invalidos. Objeto del puente compilado con devkitA64. No se ha enlazado ni ejecutado un candidato con E3; su adaptador debe respetar el contrato y demostrar la duracion de los buffers antes de integrar.
+
+
+## Multicore step1 ? stack-owned guest/HLE activation (in validation)
+
+New isolated ext4 branch e1/t8-step1-stack-trampoline from96be21b4; integration
+worktree untouched. Removed mutable shim_args/shim_ret/shim_fret_set/shim_fret_bits
+and unused _recomp_guest transport storage. Explicit Call/Result pointers join
+ASM?dispatcher?libm; no TLS current-frame mailbox. C helper integer wrappers
+retain local result objects. Full guest SIMD + FP control/status snapshot,
+per-activation ABI2 flags and single guest return-word pop are stack owned.
+
+Fresh host build-v2 compiles/links. Spin contracts + quota/guards/negatives,
+fast-libc and libm accuracy/API tests PASS. New real-dispatcher depth3/six-crossing
+AArch64 test PASS for integer/FP results,all GPR/SIMD/flags/FP environment; quota
+blocks nested yields as expected. Compiled old96be21b bridge reproduces frame/
+argument/FP-return aliases (expected negative). Bare consumer syntax check PASS.
+Raw evidence: /home/icasula/e1-stack-trampoline-evidence/reentry-v3/.
+Step2 pending inventory: tests/hle_reentry/README.md. No heap/videocore edits,
+NRO build or transfer. Full production-config QEMU game gate still pending.
+
+Step1 binding control: the first game gate reached IME in530.134850s/flip3245
+with zero monitored errors. An additional rebind-during-callback contract then
+exposed an entry-context-pointer assumption (PF/AF/DF restored into stale context).
+Return now queries the active context as before; reentry-v5 passes and both
+legacy-mailbox and saved-entry-context negatives fail their intended assertions.
+A fresh game gate is required for this corrected source. Raw rebind evidence:
+/home/icasula/e1-stack-trampoline-evidence/reentry-{rebind-before,v5}/.

@@ -68,7 +68,7 @@ static unsigned g_time_calls, g_time_same, g_time_yields;
  * yields if another one is RUNNABLE.  Off (0) unless -DLIFT_YIELD_QUOTA=N or ME1_YIELD_QUOTA=N (host).  It never
  * yields while the fiber is inside an HLE (lift_hle_enter/leave around host_shim_hit: a guest callback made by
  * an HLE may sit under runtime locks); after resuming nothing carries over from before the yield: the dispatch
- * SAVE frame (x8-x15, v0-v31, NZCV, RIP) lives on the fiber's own host stack, and shim_args/shim_ret are only
+ * SAVE frame (x8-x15, v0-v31, NZCV, RIP) lives on the fiber's own host stack, and HLE activation frames are only
  * read between the trampoline and its HLE, never across a dispatch. */
 #ifndef LIFT_YIELD_QUOTA
 #define LIFT_YIELD_QUOTA 4096u
