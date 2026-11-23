@@ -134,3 +134,26 @@ de compile_commands.json, cambiando solo -o hacia un objeto local separado.
 No modifica el objeto del build ni ejecuta el resultado. Su result.json y
 compile.log registran el resultado cuando el proceso termina; este checkpoint
 no presupone éxito de esa comprobación.
+
+## Reanudacion 23-nov: libusb y sonda funcional
+
+Antes de relanzar se comprobaron procesos WSL: no habia cmake/ninja/cc1plus activos.
+Build-mapping-v2 termino con salida 1: libusb/os/linux_udev.c no encuentra libudev.h.
+No produjo ejecutable. Se reconfiguro el MISMO build (sin limpiar) mediante
+configure_f952_linux.py, configure-native-v4, argumento -DLIBUSB_ENABLE_UDEV=OFF.
+Es una opcion existente de libusb: compila linux_netlink.c en lugar de linux_udev.c.
+Configure salida 0; no se instalo ningun paquete. Build-mapping-v3 registra la
+reanudacion incremental y su resultado terminal cuando finalice.
+
+La sonda E2 revisada es linux-f952-probe-final.log, SHA256
+78cc3a51d7619e837e00a93cfbc5af1da737626f2cf3b2f3d895e5f88d51276d.
+Su informe es LINUX-F952-PROBE-REPORT.md en el worktree de recuperacion E2.
+Acredita llvmpipe, creacion de dispositivo, robustez habilitada, copia 4096 bytes,
+fence, cero diferencias y salida 0. La reserva ocurre antes de crear dispositivo;
+no sustituye el mapa del proceso real. run_f952_linux_mapping.py fija ese hash,
+registra stdout/stderr y hashes del ejecutable y nunca declara PASS visual.
+
+Mapping-api-v1 quedo sin salida terminal: no cuenta como evidencia.
+Mapping-api-v2 compilo el TU del main con flags reales, salida 0, compile.log vacio.
+Su objeto separado no se incorpora manualmente al build. Este checkpoint no
+acredita enlace, mapas ejecutados, P0/N1/P1, readbacks ni PNG.
