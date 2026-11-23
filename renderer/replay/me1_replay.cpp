@@ -79,6 +79,7 @@ extern "C" {
 }
 #endif
 #include <vulkan/vulkan.h>
+#include "../../runtime/switch/source/lift_job_memory.h"
 #include "shadps4_formats.h"   // shadPS4 liverpool_to_vk tables (GPL-2.0-or-later), see shadps4_formats.h
 #include "shadps4_rt.h"        // shadPS4 register layout decode + render-target registry
 #include "shadps4_tiling.h"    // shadPS4 tiling configuration + tiling.comp (GPL-2.0-or-later), see shadps4_tiling.h
@@ -1209,8 +1210,30 @@ struct VkImageResource {
     VkImageView view = VK_NULL_HANDLE;
 };
 
+VkResult replay_allocate_memory(VkDevice device, const VkMemoryAllocateInfo* info, VkDeviceMemory* memory,
+                                [[maybe_unused]] LiftVkOwner owner = LIFT_VK_TRANSIENT) {
+    VkDeviceMemory allocated = VK_NULL_HANDLE;
+    const VkResult result = vkAllocateMemory(device, info, nullptr, &allocated);
+    if (result == VK_SUCCESS) *memory = allocated;
+#ifdef LIFT_JOB_MEMORY
+    lift_memory_vk_attempt(result == VK_SUCCESS);
+    if (result == VK_SUCCESS)
+        lift_memory_vk_alloc(reinterpret_cast<uintptr_t>(device), (uint64_t)allocated, info->allocationSize, owner);
+#endif
+    return result;
+}
+
+void replay_free_memory(VkDevice device, VkDeviceMemory memory) {
+    if (!memory) return;
+    vkFreeMemory(device, memory, nullptr);
+#ifdef LIFT_JOB_MEMORY
+    lift_memory_vk_free(reinterpret_cast<uintptr_t>(device), (uint64_t)memory);
+#endif
+}
+
 VkBufferResource make_buffer(VkDevice device, VkPhysicalDevice physical, VkDeviceSize size,
-                             VkBufferUsageFlags usage, VkMemoryPropertyFlags properties) {
+                             VkBufferUsageFlags usage, VkMemoryPropertyFlags properties,
+                             LiftVkOwner owner = LIFT_VK_TRANSIENT) {
     VkBufferResource out;
     VkBufferCreateInfo info{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};
     info.size = size;
@@ -1224,7 +1247,7 @@ VkBufferResource make_buffer(VkDevice device, VkPhysicalDevice physical, VkDevic
     alloc.memoryTypeIndex = find_memory_type(physical, req.memoryTypeBits, properties);
     static unsigned long long s_allocs = 0, s_bytes = 0;
     try {
-        const VkResult ar = vkAllocateMemory(device, &alloc, nullptr, &out.memory);
+        const VkResult ar = replay_allocate_memory(device, &alloc, &out.memory, owner);
         if (ar != VK_SUCCESS) {
             std::fprintf(stderr, "ME1_VK_ALLOC_FAIL rc=%d size=%llu usage=0x%x props=0x%x type=%u req_bits=0x%x prior_allocs=%llu prior_bytes=%llu\n",
                          (int)ar, (unsigned long long)alloc.allocationSize, (unsigned)usage, (unsigned)properties,
@@ -1235,6 +1258,7 @@ VkBufferResource make_buffer(VkDevice device, VkPhysicalDevice physical, VkDevic
         vk_check(vkBindBufferMemory(device, out.buffer, out.memory, 0), "vkBindBufferMemory");
     } catch (...) {
         vkDestroyBuffer(device, out.buffer, nullptr);
+        if (out.memory) replay_free_memory(device, out.memory);
         throw;
     }
     return out;
@@ -1242,7 +1266,7 @@ VkBufferResource make_buffer(VkDevice device, VkPhysicalDevice physical, VkDevic
 
 VkImageResource make_image(VkDevice device, VkPhysicalDevice physical, uint32_t width,
                           uint32_t height, VkFormat format, VkImageUsageFlags usage,
-                          VkComponentMapping components = {}) {
+                          VkComponentMapping components = {}, LiftVkOwner owner = LIFT_VK_TRANSIENT) {
     VkImageResource out;
     VkImageCreateInfo info{VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO};
     info.imageType = VK_IMAGE_TYPE_2D;
@@ -1262,7 +1286,7 @@ VkImageResource make_image(VkDevice device, VkPhysicalDevice physical, uint32_t 
     alloc.memoryTypeIndex = find_memory_type(physical, req.memoryTypeBits,
                                              VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
     try {
-        vk_check(vkAllocateMemory(device, &alloc, nullptr, &out.memory), "vkAllocateMemory(image)");
+        vk_check(replay_allocate_memory(device, &alloc, &out.memory, owner), "vkAllocateMemory(image)");
         vk_check(vkBindImageMemory(device, out.image, out.memory, 0), "vkBindImageMemory");
         VkImageViewCreateInfo view{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
         view.image = out.image;
@@ -1275,7 +1299,7 @@ VkImageResource make_image(VkDevice device, VkPhysicalDevice physical, uint32_t 
         vk_check(vkCreateImageView(device, &view, nullptr, &out.view), "vkCreateImageView");
     } catch (...) {
         if (out.view) vkDestroyImageView(device, out.view, nullptr);
-        if (out.memory) vkFreeMemory(device, out.memory, nullptr);
+        if (out.memory) replay_free_memory(device, out.memory);
         vkDestroyImage(device, out.image, nullptr);
         throw;
     }
@@ -1812,11 +1836,11 @@ struct ComputePassResources {
         for (const auto& img : images) {
             if (img.view) vkDestroyImageView(device, img.view, nullptr);
             if (img.image) vkDestroyImage(device, img.image, nullptr);
-            if (img.memory) vkFreeMemory(device, img.memory, nullptr);
+            if (img.memory) replay_free_memory(device, img.memory);
         }
         for (const auto& buf : buffers) {
             if (buf.buffer) vkDestroyBuffer(device, buf.buffer, nullptr);
-            if (buf.memory) vkFreeMemory(device, buf.memory, nullptr);
+            if (buf.memory) replay_free_memory(device, buf.memory);
         }
         modules.clear(); set_layouts.clear(); pipeline_layouts.clear(); pipelines.clear();
         buffers.clear(); images.clear(); samplers.clear(); storage_outputs.clear();
@@ -1856,7 +1880,7 @@ struct ComputeImageCache {
             VkImageResource& img = kv.second;
             if (img.view) vkDestroyImageView(device, img.view, nullptr);
             if (img.image) vkDestroyImage(device, img.image, nullptr);
-            if (img.memory) vkFreeMemory(device, img.memory, nullptr);
+            if (img.memory) replay_free_memory(device, img.memory);
         }
         images.clear();
         device = VK_NULL_HANDLE;
@@ -1951,12 +1975,12 @@ VkBufferResource make_uploaded_buffer(VkDevice device, VkPhysicalDevice physical
         VkMemoryAllocateInfo alloc{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};
         alloc.allocationSize = c.size;
         alloc.memoryTypeIndex = type;
-        VkResult ar = vkAllocateMemory(device, &alloc, nullptr, &c.memory);
+        VkResult ar = replay_allocate_memory(device, &alloc, &c.memory, LIFT_VK_UPLOAD_POOL);
         if (ar == VK_SUCCESS) {
             void* mapped = nullptr;
             ar = vkMapMemory(device, c.memory, 0, c.size, 0, &mapped);
             c.mapped = static_cast<uint8_t*>(mapped);
-            if (ar != VK_SUCCESS) { vkFreeMemory(device, c.memory, nullptr); c.memory = VK_NULL_HANDLE; }
+            if (ar != VK_SUCCESS) { replay_free_memory(device, c.memory); c.memory = VK_NULL_HANDLE; }
         }
         if (ar != VK_SUCCESS) {
             vkDestroyBuffer(device, out.buffer, nullptr);
@@ -2432,7 +2456,8 @@ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t 
                     } else {
                         img = make_image(device, physical, w, h, fmt,
                                          VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT |
-                                             VK_IMAGE_USAGE_TRANSFER_SRC_BIT);
+                                             VK_IMAGE_USAGE_TRANSFER_SRC_BIT, {},
+                                         image_cache ? LIFT_VK_COMPUTE_CACHE : LIFT_VK_TRANSIENT);
                     }
                     res.shared_images[key] = img;
                     if (image_cache) {
@@ -2533,7 +2558,7 @@ std::vector<uint32_t> read_compute_uint_image(VkDevice device, VkPhysicalDevice 
     const VkDeviceSize byte_count = static_cast<VkDeviceSize>(output.width) * output.height * 16;
     VkBufferResource staging = make_buffer(device, physical, byte_count,
         VK_BUFFER_USAGE_TRANSFER_DST_BIT,
-        VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+        VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, LIFT_VK_READBACK);
     VkCommandBuffer command = VK_NULL_HANDLE;
     try {
         VkCommandBufferAllocateInfo ai{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
@@ -2590,12 +2615,12 @@ std::vector<uint32_t> read_compute_uint_image(VkDevice device, VkPhysicalDevice 
         vkUnmapMemory(device, staging.memory);
         vkFreeCommandBuffers(device, command_pool, 1, &command);
         vkDestroyBuffer(device, staging.buffer, nullptr);
-        vkFreeMemory(device, staging.memory, nullptr);
+        replay_free_memory(device, staging.memory);
         return pixels;
     } catch (...) {
         if (command) vkFreeCommandBuffers(device, command_pool, 1, &command);
         if (staging.buffer) vkDestroyBuffer(device, staging.buffer, nullptr);
-        if (staging.memory) vkFreeMemory(device, staging.memory, nullptr);
+        if (staging.memory) replay_free_memory(device, staging.memory);
         throw;
     }
 }
@@ -2709,7 +2734,7 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
     ov_h = std::min(extent.height, uint32_t(OVERLAY_LINES * 8 * OVERLAY_SCALE));
     ov_buf = make_buffer(device, physical, static_cast<VkDeviceSize>(ov_w) * ov_h * 4,
                                           VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
-                                          VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+                                          VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, LIFT_VK_OVERLAY);
     ov_map = nullptr;
     vk_check(vkMapMemory(device, ov_buf.memory, 0, VK_WHOLE_SIZE, 0, &ov_map), "overlay map");
     cached_dev = device;
@@ -2892,7 +2917,12 @@ struct VkContext {
         if (detile_dsl) vkDestroyDescriptorSetLayout(device, detile_dsl, nullptr);
         detile_layout = VK_NULL_HANDLE; detile_dsl = VK_NULL_HANDLE; gpu_detile_ok = false;
         if (command_pool) vkDestroyCommandPool(device, command_pool, nullptr);
-        if (device) vkDestroyDevice(device, nullptr);
+        if (device) {
+            vkDestroyDevice(device, nullptr);
+#ifdef LIFT_JOB_MEMORY
+            lift_memory_vk_destroy(reinterpret_cast<uintptr_t>(device));
+#endif
+        }
 #if defined(__SWITCH__)
         if (vi_surface) vkDestroySurfaceKHR(instance, vi_surface, nullptr);
         vi_surface = VK_NULL_HANDLE;
@@ -3214,7 +3244,7 @@ bool gpu_tiling_run(VkContext& c, const DetileGeometry& g, bool tile, std::vecto
         if (pool) vkDestroyDescriptorPool(c.device, pool, nullptr);
         for (VkBufferResource* b : {&tiled, &linear, &ubo}) {
             if (b->buffer) vkDestroyBuffer(c.device, b->buffer, nullptr);
-            if (b->memory) vkFreeMemory(c.device, b->memory, nullptr);
+            if (b->memory) replay_free_memory(c.device, b->memory);
         }
     };
     try {
@@ -3870,7 +3900,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
         const auto copy_frame = [&](VkCommandBuffer command) {
             const auto size = static_cast<VkDeviceSize>(width) * height * 4;
             readback = make_buffer(device, physical, size, VK_BUFFER_USAGE_TRANSFER_DST_BIT,
-                                   VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+                                   VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, LIFT_VK_READBACK);
             VkBufferImageCopy copy{};
             copy.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
             copy.imageSubresource.layerCount = 1;
@@ -3920,7 +3950,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                 const VkDeviceSize cs_bytes = static_cast<VkDeviceSize>(cs_w) * cs_h * 16;
                 cs_readback = make_buffer(device, physical, cs_bytes, VK_BUFFER_USAGE_TRANSFER_DST_BIT,
                                           VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT |
-                                              VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+                                              VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, LIFT_VK_READBACK);
                 VkBufferImageCopy c{};
                 c.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
                 c.imageSubresource.layerCount = 1;
@@ -3953,7 +3983,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
                 vkUnmapMemory(device, cs_readback.memory);
             }
             if (cs_readback.buffer) vkDestroyBuffer(device, cs_readback.buffer, nullptr);
-            if (cs_readback.memory) vkFreeMemory(device, cs_readback.memory, nullptr);
+            if (cs_readback.memory) replay_free_memory(device, cs_readback.memory);
 #if defined(__SWITCH__) && defined(LIFT_GFX)
             if (compute_begin_ns) planes_begin_ns = gfx_timing_ns();
 #endif
@@ -4537,30 +4567,30 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     if (render_pass0) vkDestroyRenderPass(device, render_pass0, nullptr);
     if (rt0.view) vkDestroyImageView(device, rt0.view, nullptr);
     if (rt0.image) vkDestroyImage(device, rt0.image, nullptr);
-    if (rt0.memory) vkFreeMemory(device, rt0.memory, nullptr);
+    if (rt0.memory) replay_free_memory(device, rt0.memory);
         if (render_pass) vkDestroyRenderPass(device, render_pass, nullptr);
         if (color.view) vkDestroyImageView(device, color.view, nullptr);
         if (color.image) vkDestroyImage(device, color.image, nullptr);
-        if (color.memory) vkFreeMemory(device, color.memory, nullptr);
+        if (color.memory) replay_free_memory(device, color.memory);
         if (sample.view) vkDestroyImageView(device, sample.view, nullptr);
         if (sample.image) vkDestroyImage(device, sample.image, nullptr);
-        if (sample.memory) vkFreeMemory(device, sample.memory, nullptr);
+        if (sample.memory) replay_free_memory(device, sample.memory);
         for (const VkImageResource& image : extra_sample_images) {
             if (image.view) vkDestroyImageView(device, image.view, nullptr);
             if (image.image) vkDestroyImage(device, image.image, nullptr);
-            if (image.memory) vkFreeMemory(device, image.memory, nullptr);
+            if (image.memory) replay_free_memory(device, image.memory);
         }
         for (const auto& resource : {storage, vertex, readback, sample_upload}) {
             if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
-            if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+            if (resource.memory) replay_free_memory(device, resource.memory);
         }
         for (const VkBufferResource& resource : geometry_uploads) {
             if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
-            if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+            if (resource.memory) replay_free_memory(device, resource.memory);
         }
         for (const VkBufferResource& resource : extra_sample_uploads) {
             if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
-            if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+            if (resource.memory) replay_free_memory(device, resource.memory);
         }
         if (!shared || !ctx.ready) ctx.destroy();   // a shared context survives a failed job
         throw;
@@ -4585,30 +4615,30 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
     if (render_pass0) vkDestroyRenderPass(device, render_pass0, nullptr);
     if (rt0.view) vkDestroyImageView(device, rt0.view, nullptr);
     if (rt0.image) vkDestroyImage(device, rt0.image, nullptr);
-    if (rt0.memory) vkFreeMemory(device, rt0.memory, nullptr);
+    if (rt0.memory) replay_free_memory(device, rt0.memory);
     if (render_pass) vkDestroyRenderPass(device, render_pass, nullptr);
     if (color.view) vkDestroyImageView(device, color.view, nullptr);
     if (color.image) vkDestroyImage(device, color.image, nullptr);
-    if (color.memory) vkFreeMemory(device, color.memory, nullptr);
+    if (color.memory) replay_free_memory(device, color.memory);
     if (sample.view) vkDestroyImageView(device, sample.view, nullptr);
     if (sample.image) vkDestroyImage(device, sample.image, nullptr);
-    if (sample.memory) vkFreeMemory(device, sample.memory, nullptr);
+    if (sample.memory) replay_free_memory(device, sample.memory);
     for (const VkImageResource& image : extra_sample_images) {
         if (image.view) vkDestroyImageView(device, image.view, nullptr);
         if (image.image) vkDestroyImage(device, image.image, nullptr);
-        if (image.memory) vkFreeMemory(device, image.memory, nullptr);
+        if (image.memory) replay_free_memory(device, image.memory);
     }
     for (const auto& resource : {storage, vertex, readback, sample_upload}) {
         if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
-        if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+        if (resource.memory) replay_free_memory(device, resource.memory);
     }
     for (const VkBufferResource& resource : geometry_uploads) {
         if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
-        if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+        if (resource.memory) replay_free_memory(device, resource.memory);
     }
     for (const VkBufferResource& resource : extra_sample_uploads) {
         if (resource.buffer) vkDestroyBuffer(device, resource.buffer, nullptr);
-        if (resource.memory) vkFreeMemory(device, resource.memory, nullptr);
+        if (resource.memory) replay_free_memory(device, resource.memory);
     }
     if (!shared) ctx.destroy();
 }
@@ -5139,7 +5169,8 @@ struct JobRenderer {
     uint64_t movie_cs_runs = 0, movie_cs_ms_total = 0, movie_cs_ms_max = 0, movie_cs_probed = 0, movie_cs_errors = 0;
 
     std::string render(const LiftRenderJob& job, bool compute_only_mode = false,
-                       const char** failure_phase = nullptr, Pm4Probe* pm4 = nullptr) {
+                       const char** failure_phase = nullptr, Pm4Probe* pm4 = nullptr,
+                       [[maybe_unused]] LiftJobFailure* failure = nullptr) {
         if (failure_phase) *failure_phase = "replay.capture";
         if (pm4) pm4->site.path = LIFT_PM4_PRIMARY;
         std::vector<Submit> submits;
@@ -5179,6 +5210,9 @@ struct JobRenderer {
             try {
                 return replay_capture(cap, opt);
             } catch (const std::exception& e) {
+#ifdef LIFT_JOB_MEMORY
+                if (failure_phase) lift_job_failure_note(failure, *failure_phase, e.what());
+#endif
                 if (std::strstr(e.what(), "VkResult=-4")) throw;   // device lost: the simple path would die too
                 std::fprintf(stderr, "render chain failed (%s), using the simple path\n", e.what());
                 opt.rt_chain = false;
@@ -5296,6 +5330,7 @@ struct GfxCall {
     bool ran = false;
     bool skipped = false;
     Pm4Probe pm4;
+    LiftJobFailure failure{};
 };
 
 void gfx_thread(void* arg) {
@@ -5327,13 +5362,23 @@ void gfx_thread(void* arg) {
             LIFT_DIAG_PRINTF("GFX_TIMING drop flip=%llu ns=%llu movie=1\n", (unsigned long long)c->job->flip_id, (unsigned long long)now);
         } else {
             LIFT_DIAG_PRINTF("GFX_TIMING admit flip=%llu ns=%llu movie=%d skipped=%u\n", (unsigned long long)c->job->flip_id, (unsigned long long)now, movie, g_gfx->skipped);
-            c->hash = g_gfx->renderer.render(*c->job, false, &c->phase, &c->pm4);
+            c->hash = g_gfx->renderer.render(*c->job, false, &c->phase, &c->pm4, &c->failure);
         }
     } catch (const std::exception& e) {
+#ifdef LIFT_JOB_MEMORY
+        lift_job_failure_note(&c->failure, c->phase, e.what());
+#endif
         c->failed = true;
         c->device_lost = std::strstr(e.what(), "VkResult=-4") != nullptr;
         std::strncpy(c->error, e.what(), sizeof c->error - 1);
     }
+#ifdef LIFT_JOB_MEMORY
+    catch (...) {
+        lift_job_failure_note(&c->failure, c->phase, "non-standard exception");
+        std::strcpy(c->error, "non-standard exception");
+        c->failed = true;
+    }
+#endif
     lift_perf_worker_mark(g_timing_flip, LIFT_WORKER_END, c->failed);
     g_timing_flip = 0;
     if (!c->skipped) LIFT_DIAG_PRINTF("GFX_TIMING worker_end flip=%llu ns=%llu\n", (unsigned long long)c->job->flip_id, (unsigned long long)gfx_timing_ns());
@@ -5402,6 +5447,10 @@ void gfx_sink(const LiftRenderJob* job, void*) {
         for (int i = 0; i < LIFT_GFX_SETTLE; ++i) me1_yield();
         if (g.attempts <= 3) LIFT_DIAG_PRINTF("GFX_SETTLE flip=%llu yields=%d\n", (unsigned long long)job->flip_id, LIFT_GFX_SETTLE);
     }
+#ifdef LIFT_JOB_MEMORY
+    LiftMemorySample memory_before;
+    lift_memory_sample(&memory_before);
+#endif
     GfxCall call{job};
     call.pm4.site.flip = job->flip_id;
     call.pm4.site.path = LIFT_PM4_CLASSIFY;
@@ -5418,6 +5467,12 @@ void gfx_sink(const LiftRenderJob* job, void*) {
         }
         free(stack);
     }
+#ifdef LIFT_JOB_MEMORY
+    const LiftJobResult result = !ran ? LIFT_JOB_THREAD_FAILED : call.skipped ? LIFT_JOB_DROPPED :
+                                 call.failed ? LIFT_JOB_FAILED : LIFT_JOB_OK;
+    lift_job_memory_close(g.attempts, job->flip_id, result, result == LIFT_JOB_FAILED && !g.fail_streak,
+                          &memory_before, &call.failure);
+#endif
     if (!ran) {
         note_incident_sink(job, LIFT_SINK_THREAD_ERROR);
         fprintf(stderr, "GFX_JOB flip=%llu thread create failed\n", (unsigned long long)job->flip_id);
