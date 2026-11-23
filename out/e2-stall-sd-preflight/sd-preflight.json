@@ -1,0 +1,81 @@
+{
+  "time": "2026-11-23T10:47:35.371412",
+  "files": {
+    "/me1/guest_image.bin": {
+      "size": 41426944,
+      "sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+    },
+    "/me1/shaders.me1spk": {
+      "size": 16490560,
+      "sha256": "db75234195898d59a5ace8ed4d600da73e9fb9b0ff12f275116e6561b5899ff0"
+    },
+    "/me1/shader-mode.txt": {
+      "size": 7,
+      "sha256": "83d7d4df18591f6a966c7999355338c625e5a2f7c9cb0c35f11d3ed9f725e022"
+    },
+    "/me1/pipelines.vkcache": {
+      "size": 1545260,
+      "sha256": "66a31f6d1a07fc537488a46237de0fdac1329dbddb9fccce29b2a9a22b06c065"
+    },
+    "/me1/ME1/LTCG-BioGame.elf": {
+      "size": 47985713,
+      "sha256": "e6e610e7d4497e9b7867e9ca8288394499fba9cf7a9aed3c7bbeeca06bfa978b"
+    },
+    "/me1/ME1/BioGame/OrbisTOC.bin": {
+      "size": 458840,
+      "sha256": "9cf890a49b91e51b731ee9af999fad174802015e1825f39030a806395775e57f"
+    },
+    "/me1/ME1/BioGame/OrbisTOC.txt": {
+      "size": 38,
+      "sha256": "aed8afa74a6b81d5251b0439ef5a2f93a8b30d3d92633e679d67a31e819138b9"
+    }
+  },
+  "listings": {
+    "/me1/ME1": [
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 BioGame",
+      "-rw-r--r-- 1 owner group 47985713 Jan  1 00:00 LTCG-BioGame.elf"
+    ],
+    "/me1/ME1/BioGame": [
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 Content",
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 CookedOrbis",
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 Movies",
+      "-rw-r--r-- 1 owner group 458840 Jan  1 00:00 OrbisTOC.bin",
+      "-rw-r--r-- 1 owner group 38 Jan  1 00:00 OrbisTOC.txt"
+    ],
+    "/config": [
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 nx-hbmenu",
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 ouncevk"
+    ],
+    "/switch": [
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 ounceshell",
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 ctr-native",
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 ME1-GDS-AB-A3",
+      "-rw-r--r-- 1 owner group 836646 Jan  1 00:00 brewstore.nro",
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 ME1-BDA-F952",
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 ME1-GCN-F952",
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 ME1-PFOF-ABI-SD-8393645b243dd74b",
+      "-rw-r--r-- 1 owner group 133419064 Jan  1 00:00 ME1-F22.nro",
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 old",
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 ME1-CACHE-F952",
+      "-rw-r--r-- 1 owner group 179847224 Jan  1 00:00 ME1-COMBINED-a869cb44d9001109.nro",
+      "-rw-r--r-- 1 owner group 38510214 Jan  1 00:00 ME1-COMBINED-a869cb44d9001109.log"
+    ],
+    "/config/ouncevk": [
+      "drwxr-xr-x 1 owner group 0 Jan  1 00:00 shader-cache"
+    ],
+    "/config/ouncevk/shader-cache": [
+      "-rw-r--r-- 1 owner group 1269 Jan  1 00:00 502b4fe166ae7fa3.bin",
+      "-rw-r--r-- 1 owner group 224 Jan  1 00:00 502b4fe166ae7fa3.idx",
+      "-rw-r--r-- 1 owner group 289204 Jan  1 00:00 2511eedb0cc87f5f.bin",
+      "-rw-r--r-- 1 owner group 1760 Jan  1 00:00 2511eedb0cc87f5f.idx",
+      "-rw-r--r-- 1 owner group 844407 Jan  1 00:00 8c432839c4d12a87.bin",
+      "-rw-r--r-- 1 owner group 4352 Jan  1 00:00 8c432839c4d12a87.idx",
+      "-rw-r--r-- 1 owner group 19523 Jan  1 00:00 7ce8df1377f3864e.bin",
+      "-rw-r--r-- 1 owner group 560 Jan  1 00:00 7ce8df1377f3864e.idx",
+      "-rw-r--r-- 1 owner group 1270 Jan  1 00:00 366c64c21b18fe08.bin",
+      "-rw-r--r-- 1 owner group 224 Jan  1 00:00 366c64c21b18fe08.idx",
+      "-rw-r--r-- 1 owner group 1091511 Jan  1 00:00 fee4e54c797ef833.bin",
+      "-rw-r--r-- 1 owner group 16208 Jan  1 00:00 fee4e54c797ef833.idx"
+    ]
+  }
+}
