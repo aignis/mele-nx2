@@ -14,6 +14,12 @@ os.environ['DEVKITPRO']=str(dev)
 os.environ['DEVKITA64']=str(dev/'devkitA64')
 def save(path,text):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(str(text))
 def winpath(x):x=x.replace('\\','/');return '/mnt/'+x[0].lower()+x[2:] if len(x)>2 and x[1]==':' else x
+# Resolve a Windows-created worktree gitdir before asking native WSL Git.
+gitdir=r/'.git'
+if gitdir.is_file():
+ gitdir=Path(winpath(gitdir.read_text().split('gitdir: ',1)[1].strip()))
+ if not gitdir.is_absolute():gitdir=r/gitdir
+source_revision=subprocess.check_output(['git','--git-dir='+str(gitdir),'--work-tree='+str(r),'rev-parse','HEAD'],text=True).strip()
 # The source snapshots and historical flag records contain absolute Windows paths;
 # convert only include roots. Internal includes always come from the frozen f952 tree.
 oldflags=CheckedSource((r/'out/e3-nonsparse-domain32/buffer.rsp').read_text(encoding='utf-8-sig'));externals=[Path(winpath(x)) for x in re.findall(r'-imsvc([^ ]+)',oldflags)]
@@ -125,4 +131,4 @@ for cmd in [[sys.executable,str(r/'scripts/patch_replay_libgcc.py'),str(o/'ME1-C
  with (o/'post-link.txt').open('a') as log:log.write(json.dumps(cmd)+'\n'+proc.stdout+proc.stderr)
  proc.check_returncode()
 cmd=[sys.executable,str(r/'scripts/check_nro.py'),str(o/'ME1-CACHE-F952.nro'),str(o/'ME1-CACHE-F952-patched.elf')];proc=subprocess.run(cmd,capture_output=True,text=True);save(o/'static.txt',proc.stdout+proc.stderr);proc.check_returncode()
-manifest=dict(build_id=identity,upstream_revision='f952ac205b8b31f52e47c37a15e0b22b9558f2aa',switch_executed=False,guest_translation_on_ARM64=True,compile_units=rows,compiler_version=compiler_version,source_revision=subprocess.check_output(['git','-C',str(r),'rev-parse','HEAD'],text=True).strip(),link_command=link_command,files=[dict(path=str(x),sha256=hashlib.sha256(x.read_bytes()).hexdigest()) for x in [*inputs,o/'ME1-CACHE-F952.nro',o/'ME1-CACHE-F952.elf',o/'ME1-CACHE-F952-patched.elf',o/'static.txt',o/'post-link.txt',o/'link-command.json',o/'build-environment.json',dev/'portlibs/switch2/lib/libouncevk.a']]);save(o/'results.json',json.dumps(manifest,indent=2));print('NRO_STATIC_PASS',identity,flush=True)
+manifest=dict(build_id=identity,upstream_revision='f952ac205b8b31f52e47c37a15e0b22b9558f2aa',switch_executed=False,guest_translation_on_ARM64=True,compile_units=rows,compiler_version=compiler_version,source_revision=source_revision,link_command=link_command,files=[dict(path=str(x),sha256=hashlib.sha256(x.read_bytes()).hexdigest()) for x in [*inputs,o/'ME1-CACHE-F952.nro',o/'ME1-CACHE-F952.elf',o/'ME1-CACHE-F952-patched.elf',o/'static.txt',o/'post-link.txt',o/'link-command.json',o/'build-environment.json',dev/'portlibs/switch2/lib/libouncevk.a']]);save(o/'results.json',json.dumps(manifest,indent=2));print('NRO_STATIC_PASS',identity,flush=True)
