@@ -104,14 +104,14 @@ extern "C" int lift_vc_register_buffers(uint32_t start,uint32_t count,const uint
 extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftVcSpan* ccbs,uint32_t nc){
  // Arrays retain original indices, including empty CCB descriptors. Never zip compacted lists.
  return invoke("submit_gfx",[&]{
-  if(!dcbs || (nc && !ccbs) || (nc && nc!=nd))throw std::invalid_argument("DCB array required; optional CCB array must retain every DCB index");
+  if((nd && !dcbs) || (nc && !ccbs) || (nc && nc!=nd))throw std::invalid_argument("DCB array required; optional CCB array must retain every DCB index");
   auto& c=active();std::vector<std::vector<u32>> dcb(nd),ccb(nc);
   auto copy=[&](const LiftVcSpan& span,std::vector<u32>& dst,u32 index,bool constant){
    auto fail=[&](const char* message){throw std::invalid_argument(std::string(constant?"CCB[":"DCB[")+std::to_string(index)+"] "+message);};
    // f952 gnmdriver.cpp rejects every zero-length DCB, but permits zero-length CCBs.
    if(!span.dwords){if(constant)return;fail("Submitting a null DCB");}
    if(span.dwords>0xfffff)fail("size exceeds upstream 0x3ffffc-byte limit");
-   if(!span.words || (reinterpret_cast<uintptr_t>(span.words)&3) || (span.guest_addr&3) || !range(span.guest_addr,u64(span.dwords)*4))fail("invalid PM4 span");
+   if(!span.words || (reinterpret_cast<uintptr_t>(span.words)&3) || !range(span.guest_addr,u64(span.dwords)*4))fail("invalid PM4 span");
    dst.assign(span.words,span.words+span.dwords);
   };
   // Validate and own EVERY index before the first SubmitGfx: errors cannot partially submit.

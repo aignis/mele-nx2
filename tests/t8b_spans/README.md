@@ -4,8 +4,9 @@ Only backend.cpp and these tests change. ABI types/signatures are unchanged.
 Upstream basis: f952 gnmdriver.cpp2207-2230 and2263-2300.
 
 `lift_vc_submit_gfx(dcbs,nd,ccbs,nc)` consumes original-index arrays:
-- dcbs is required, even if nd=0 (upstream requires the DCB arrays). nd=0 with a
-  non-null DCB array and nc=0 succeeds without SubmitGfx calls on an active backend.
+- dcbs is required when nd>0. nd=nc=0 permits null ABI arrays and succeeds
+  without SubmitGfx calls on an active backend. Required GNM guest arrays are
+  validated by the bridge before it emits this distinct empty-frame ABI call.
 - For every i<nd, dcbs[i] is the DCB at original index i. A zero-length DCB is an
   error even when the corresponding CCB is nonempty. Never compact either array.
 - Either nc=0 (CCB array absent for the whole batch) or nc=nd with ccbs non-null.
@@ -18,7 +19,7 @@ Upstream basis: f952 gnmdriver.cpp2207-2230 and2263-2300.
   alongside nd=3. Across staged submit calls, append matching placeholders to both
   indexed lists, including batches with no CCB array, so association is retained.
 - Nonempty spans require a 4-byte-aligned valid host words pointer (caller contract)
-  and 4-byte-aligned guest_addr within the existing arena backing model. guest_addr
+  and guest_addr within the existing arena backing model. guest_addr
   is an offset; words is already a host pointer. Size limit is0xfffff dwords, matching
   upstream's0x3ffffc-byte limit. No guest-to-host retranslating words.
 - ALL indices are checked/deep-copied before the first SubmitGfx. An invalid later

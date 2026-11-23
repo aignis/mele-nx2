@@ -31,6 +31,8 @@ int main(){
  c[2]=span(cw+2,0x100000);reset();check(lift_vc_submit_gfx(d,3,c,3)!=0,"oversized CCB accepted");invalid("CCB[2]");c[2]=span(cw+2);
  d[1].guest_addr=0x800000;reset();check(lift_vc_submit_gfx(d,3,nullptr,0)!=0,"out-of-range DCB accepted");invalid("DCB[1]");d[1]=span(dw+1);
  reset();check(lift_vc_submit_gfx(d,0,nullptr,0)==0 && records.empty(),"zero count with DCB array differs from upstream");
+ reset();check(lift_vc_submit_gfx(nullptr,0,nullptr,0)==0 && events.empty(),"bridge zero-frame ABI rejected");
+ d[1].guest_addr=0x500001;reset();check(lift_vc_submit_gfx(d,3,nullptr,0)==0,"unaligned guest metadata rejected despite owned aligned words");d[1]=span(dw+1);
  reset();fail_drain=true;check(lift_vc_submit_gfx(d,3,nullptr,0)!=0,"drain error hidden");check(events==std::vector<std::string>{"submit","drain"} && errors.size()==1,"continued after failed drain");
  std::cout<<"PASS original-index spans, mixed three-index ordering, upstream empties, ownership, visible errors and synchronous drain\n";
 }
