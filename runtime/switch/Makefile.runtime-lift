@@ -117,9 +117,11 @@ export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
 export NROFLAGS += --nacp=$(CURDIR)/$(TARGET).nacp
 .PHONY: all $(BUILD) dist corpus-rsp shims
 all: shims corpus-rsp $(BUILD) dist
+# The accepted ABI2 corpus uses the sealed generated tables validated in QEMU.
+# Never regenerate them from an optional/partial assembly directory during -j.
 shims:
-	@python3 $(ROOT)/tools/gen_shims.py $(ROOT)/out/lift $(ROOT)/out/lift-gen
-	@python3 $(ROOT)/tools/gen_dispatch_table.py $(ROOT)/out/lift $(ROOT)/out/lift-gen >/dev/null
+	@test -s $(ROOT)/out/lift-gen/dispatch_gen.c
+	@grep -q '^void _shim_' $(ROOT)/out/lift-gen/shims_gen.c
 # Integration uses a validated generic ABI2 response; never reinstrument one address.
 SPIN_YIELD := 0
 SWITCH_CORPUS_RSP ?= $(ROOT)/out/t1-generic-spin-switch-corpus-20261123/switch-corpus.rsp

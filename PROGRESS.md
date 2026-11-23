@@ -1982,3 +1982,11 @@ Evidence persisted: out/e1-unified-gate-20261123; compact result:
 docs/integration-unified-gate-20261123.json. Initial ext4 setup lost its /tmp
 before testing and was discarded; successful setup/tests/gate ran continuously.
 No Horizon equivalence claim. NROs will be built from the published source SHA.
+
+
+NRO build correction: the first GFX link exposed parallel regeneration of an
+empty shim table from an incomplete optional assembly directory. The first
+CEILING linked before that write; it is superseded. Both variants now consume
+only the sealed generated tables used by the successful QEMU gate, with
+nonempty-table guards and no regeneration during make -j. No runtime change.
+Both NROs are rebuilt from the newly published build-rule revision below.
