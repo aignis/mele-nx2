@@ -55,7 +55,16 @@ def setup(a):
         return mask;
     }''')
  sub(io,'    LIFT_DIAG_PUTS("IME_NAME opened backend=internal");', '    { extern volatile uint64_t e2_guest_blocks; extern uint64_t lift_render_flips(void); extern unsigned lift_fast_hle_calls; printf("E2_IME mono_us=%llu blocks=%llu flips=%llu fast=%u\\n",(unsigned long long)now_us(),(unsigned long long)__atomic_load_n(&e2_guest_blocks,__ATOMIC_RELAXED),(unsigned long long)lift_render_flips(),__atomic_load_n(&lift_fast_hle_calls,__ATOMIC_RELAXED)); }\n    LIFT_DIAG_PUTS("IME_NAME opened backend=internal");')
- cmd=['make','-j'+str(a.jobs),'all','BUILD='+str(base/'build'),'ARTIFACT_ROOT='+str(art),'CORPUS='+' '.join(names),'OODLE=1','HEAP=1','RENDER_STATS=1','IO_HLE=1','EXTRA_CFLAGS=-DLIFT_YIELD_QUOTA=4096','HOST_ROOT='+str(a.game_root)]
+ if a.spin_stats:
+  hs=h.read_text()
+  hs=hs.replace('extern volatile uint64_t e2_guest_blocks;', 'extern unsigned long long lift_spin_fast_hits,lift_spin_slow_calls;\nextern volatile uint64_t e2_guest_blocks;',1)
+  marker='    struct timespec e2_now;'
+  stats='    dprintf(STDOUT_FILENO,"E1_SPIN fast_hits=%llu slow_calls=%llu\\n",__atomic_load_n(&lift_spin_fast_hits,__ATOMIC_RELAXED),__atomic_load_n(&lift_spin_slow_calls,__ATOMIC_RELAXED));\n'
+  assert marker in hs;h.write_text(hs.replace(marker,stats+marker,1))
+  ios=io.read_text();marker='    LIFT_DIAG_PUTS("IME_NAME opened backend=internal");'
+  stats='    { extern unsigned long long lift_spin_fast_hits,lift_spin_slow_calls; printf("E1_SPIN_FINAL fast_hits=%llu slow_calls=%llu\\n",__atomic_load_n(&lift_spin_fast_hits,__ATOMIC_RELAXED),__atomic_load_n(&lift_spin_slow_calls,__ATOMIC_RELAXED)); }\n'
+  assert marker in ios;io.write_text(ios.replace(marker,stats+marker,1))
+ cmd=['make','-j'+str(a.jobs),'all','BUILD='+str(base/'build'),'ARTIFACT_ROOT='+str(art),'CORPUS='+' '.join(names),'OODLE=1','HEAP=1','RENDER_STATS=1','IO_HLE=1','EXTRA_CFLAGS=-DLIFT_YIELD_QUOTA=4096'+(' -DLIFT_SPIN_BENCH_COUNTERS' if a.spin_stats else ''),'HOST_ROOT='+str(a.game_root)]
  (base/'build').mkdir();t=time.monotonic()
  with (base/'build.log').open('w') as log:r=subprocess.run(cmd,cwd=src/'runtime/host',stdout=log,stderr=subprocess.STDOUT)
  result={'source_root':str(a.root.resolve()),'source_revision':a.revision,'overlays':{str(x.relative_to(src)):sha(x) for x in (d,h,io,g)},'command':cmd,'rc':r.returncode,'elapsed_s':time.monotonic()-t,'image_sha256':sha(base/'guest_image.bin'),'linker':'aarch64-linux-gnu-ld.bfd','corpus_count':len(names),'map_sha256':sha(a.map)}
@@ -146,7 +155,7 @@ def report(base, series, off_series, on_series):
  (base/'verified-results.json').write_text(json.dumps(rows,indent=2));print('REPORT_PASS')
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=ROOT);p.add_argument('--artifacts',type=Path);p.add_argument('--map',type=Path);p.add_argument('--image',type=Path);p.add_argument('--game-root',type=Path,default=Path('/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1'));p.add_argument('--dir',type=Path,required=True);p.add_argument('--jobs',type=int,default=4);p.add_argument('--revision',default='unrecorded');p.add_argument('--seconds',type=int,default=900);p.add_argument('--series',default='r2');p.add_argument('--off-series');p.add_argument('--on-series');p.add_argument('--wait-free',action='store_true');p.add_argument('action',choices=['setup','scale','ab','all','on','off','report']);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=ROOT);p.add_argument('--artifacts',type=Path);p.add_argument('--map',type=Path);p.add_argument('--image',type=Path);p.add_argument('--game-root',type=Path,default=Path('/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1'));p.add_argument('--dir',type=Path,required=True);p.add_argument('--jobs',type=int,default=4);p.add_argument('--revision',default='unrecorded');p.add_argument('--seconds',type=int,default=900);p.add_argument('--series',default='r2');p.add_argument('--off-series');p.add_argument('--on-series');p.add_argument('--wait-free',action='store_true');p.add_argument('--spin-stats',action='store_true');p.add_argument('action',choices=['setup','scale','ab','all','on','off','report']);a=p.parse_args()
  if a.action=='report':
   report(a.dir,a.series,a.off_series or a.series,a.on_series or a.series)
  elif a.action=='setup':
