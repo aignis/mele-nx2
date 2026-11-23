@@ -2325,3 +2325,21 @@ requires metadata recovery plus frame/flags and negative validation. Commands,
 watchdog and advance criterion: docs/crt-bounded-investigation.md; complete evidence
 out/crt-bounded-traced-v2. Runtime SD package still awaiting review, not transferred.
 Its final review-manifest SHA256 b81f47c429bd0efda0a794bd39e226c8ac8b171f6a419e045f12a8c2c0d4e63c.
+
+## E1 2026-11-23 JumpTables preservation and CRT progression
+
+New isolated out/jump-table-recovery; preserved71566a6 Horizon package279 hashes.
+Adapter recovers existing saved local-dispatch metadata into Function.JumpTables:
+8298 sites across395 chunks, independently checked on/off. No lifter/fallback512
+change. Go tests/vet pass; real0xfb10 gate272 checks per variant pass, historical
+negative224 mismatches. 790 chunk/mode emissions preserve semantic counts;
+237 objects newly compiled plus229 hash-identical ABI-v2 objects per variant.
+Both full link_guard links PASS508 LOAD/382 archive members, explicit CPU ABI.
+CRT on/off preserve all26235 prior HLE names, exceed40000, pass0xfe52?0xffad.
+Quota0 then waits in0x73ffe0 with18 RUNNABLE workers (45s watchdog, exit124).
+Existing quota1000 advances: extended90s on/off produce577/347 CPU SubmitFlip
+records, then watchdog124; last actual HLE memcpy/memset. No renderer/image/menu
+or normal return claimed. No new logical failure observed within that bound.
+Commands, last sampled guest blocks, stopping criteria, hashes and evidence:
+docs/jump-table-metadata-recovery.md; out/jump-table-recovery/review-manifest.json.
+No corpus/runtime promotion, FTP or Horizon execution. Independent review pending.
