@@ -9,6 +9,7 @@
  * (LIFT_THREAD ...). ctx_switch / call_guest_thread come from bare/threads.S (assembled
  * from a sed copy). Guest memory is `guest` (arena pointer). */
 #include <stdint.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -23,7 +24,13 @@
 #define TLS_BLOCK 0x200u
 enum { TH_FREE, TH_RUNNABLE, TH_RUNNING, TH_DONE };
 
-typedef struct { uint64_t gpr[12], sp, nzcv, vec[64]; } ThreadCtx;
+typedef struct { uint64_t gpr[12], sp, nzcv, vec[64], fpcr, fpsr; } ThreadCtx;
+_Static_assert(offsetof(ThreadCtx, sp)==96, "stack ABI");
+_Static_assert(offsetof(ThreadCtx, nzcv)==104, "nzcv ABI");
+_Static_assert(offsetof(ThreadCtx, vec)==112, "vector ABI");
+_Static_assert(offsetof(ThreadCtx, fpcr)==624, "fpcr ABI");
+_Static_assert(offsetof(ThreadCtx, fpsr)==632, "fpsr ABI");
+_Static_assert(sizeof(ThreadCtx)==640, "context ABI");
 typedef struct {
     ThreadCtx ctx;
     uint64_t guest_fn, guest_arg, guest_sp, tls_off, result;
