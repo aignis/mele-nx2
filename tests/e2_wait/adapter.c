@@ -49,7 +49,13 @@ void host_shim_hit(const void *shim, uint64_t site) {
     if (id >= 3 && id < 3 + sizeof(sync_names) / sizeof(sync_names[0])) {
         uint64_t args[38];
         memcpy(args, shim_args, sizeof args);
+        extern unsigned long long e2_yields;
+        unsigned long long before = e2_yields;
         shim_ret = hle_dispatch(sync_names[id - 3], args);
+        if (id == 10 || id == 13) {
+            printf("WAIT_OBS %s ret=%08x yields=%llu\n", sync_names[id - 3], (unsigned)shim_ret, e2_yields - before);
+            fflush(stdout);
+        }
         return;
     }
 #endif
