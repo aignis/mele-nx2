@@ -47,7 +47,7 @@ x=x.replace('return std::filesystem::current_path().string();','return "sdmc:/";
 compiler_version=subprocess.check_output([str(cc),'--version'],text=True)
 save(o/'compiler-version.txt',compiler_version)
 save(o/'build-environment.json',json.dumps({name:os.environ[name] for name in ['DEVKITPRO','DEVKITA64']},indent=2))
-inputs=[*sorted((r/'renderer/offscreen').glob('f952_compute*')),r/'renderer/offscreen/guest_memory.h',r/'renderer/replay/sha256.h',Path(__file__),r/'scripts/f952_compute_cache_overlay.py',r/'scripts/f952_checked_source.py',r/'scripts/f952_compute_overlay_checks.py',r/'scripts/f952_inline_srt_portable.py',r/'out/e3-nonsparse-source/source-manifest.json']
+inputs=[*sorted((r/'renderer/offscreen').glob('f952_compute*')),r/'renderer/offscreen/guest_memory.h',r/'renderer/replay/sha256.h',Path(__file__),r/'scripts/f952_compute_cache_overlay.py',r/'scripts/f952_checked_source.py',r/'scripts/f952_compute_overlay_checks.py',r/'scripts/f952_inline_srt_portable.py',r/'out/e3-nonsparse-source/source-manifest.json',u/'externals/sirit/src/CMakeLists.txt',u/'externals/spdlog/CMakeLists.txt',u/'externals/glslang/glslang/CMakeLists.txt',u/'externals/glslang/SPIRV/CMakeLists.txt']
 h=hashlib.sha256(json.dumps(flags).encode())
 for item in inputs:h.update(str(item.relative_to(r)).encode()+b'\0'+hashlib.sha256(item.read_bytes()).digest())
 identity='E3-F952-CACHE-ARM-v1-'+h.hexdigest()[:16];save(inc/'e3_cache_build_id.h','#define E3_CACHE_BUILD_ID "'+identity+'"\n')
@@ -101,7 +101,7 @@ common=hashlib.sha256(json.dumps(flags).encode())
 for header in [*[x for x in sorted(inc.rglob('*.h')) if x.name!='e3_cache_build_id.h'],*sorted((r/'renderer/offscreen').glob('f952_compute*.h')),r/'renderer/offscreen/guest_memory.h',r/'renderer/replay/sha256.h']:common.update(header.read_bytes())
 common=common.digest();before={str(path):hashlib.sha256(path.read_bytes()).hexdigest() for path in source_units}
 def one(src):
- name=hashlib.sha256(str(src).encode()).hexdigest()[:12]+'-'+src.stem;obj=o/(name+'.o');rsp=o/(name+'.rsp');key=hashlib.sha256(src.read_bytes()+common+((inc/'e3_cache_build_id.h').read_bytes() if src.name=='f952_compute_cache_probe.cpp' else b'')).hexdigest();stamp=o/(name+'.sha256');cached=obj.exists() and stamp.exists() and CheckedSource(stamp.read_text(encoding='utf-8-sig'))==key;cmd=[str(cc),*flags,'-c',str(src),'-o',str(obj)]
+ name=hashlib.sha256(str(src).encode()).hexdigest()[:12]+'-'+src.stem;obj=o/(name+'.o');rsp=o/(name+'.rsp');key=hashlib.sha256(src.read_bytes()+common+((inc/'e3_cache_build_id.h').read_bytes() if src.name=='f952_compute_cache_probe.cpp' else b'')).hexdigest();key=hashlib.sha256(key.encode()+b'sirit-private-src-v1').hexdigest() if src.parent==u/'externals/sirit/src/instructions' else key;stamp=o/(name+'.sha256');cached=obj.exists() and stamp.exists() and CheckedSource(stamp.read_text(encoding='utf-8-sig'))==key;unit_flags=flags+(['-I'+str(u/'externals/sirit/src')] if src.parent==u/'externals/sirit/src/instructions' else []);cmd=[str(cc),*unit_flags,'-c',str(src),'-o',str(obj)]
  if not cached:
   proc=subprocess.run(cmd,capture_output=True,text=True);save(o/(name+'.txt'),proc.stdout+proc.stderr)
   if proc.returncode:return dict(source=str(src),exit=proc.returncode,command=cmd,error=(proc.stdout+proc.stderr)[-1600:])
