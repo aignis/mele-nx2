@@ -1,0 +1,28 @@
+--- coherent/src/video_core/texture_cache/texture_cache.cpp
++++ overlay/texture_cache.cpp
+@@ -116,6 +116,7 @@
+ void TextureCache::MarkAsMaybeDirty(ImageId image_id, Image& image) {
+     if (image.hash == 0) {
+         // Initialize hash
++        throw std::runtime_error("direct texture guest hash forbidden");
+         const u8* addr = std::bit_cast<u8*>(image.info.guest_address);
+         image.hash = XXH3_64bits(addr, image.info.guest_size);
+     }
+@@ -711,6 +712,7 @@
+         // The image size should be less than page size to be considered MaybeCpuDirty
+         // So this calculation should be very uncommon and reasonably fast
+         // For now we'll just check up to 64 first pixels
++        throw std::runtime_error("direct texture guest hash forbidden");
+         const auto addr = std::bit_cast<u8*>(image.info.guest_address);
+         const u32 w = std::min(image.info.size.width, u32(8));
+         const u32 h = std::min(image.info.size.height, u32(8));
+@@ -741,7 +743,8 @@
+ 
+         // Protect GPU modified resources from accidental CPU reuploads.
+         if (is_gpu_modified && !is_gpu_dirty) {
+-            const u8* addr = std::bit_cast<u8*>(image.info.guest_address);
++            throw std::runtime_error("direct texture guest hash forbidden");
++        const u8* addr = std::bit_cast<u8*>(image.info.guest_address);
+             const u64 hash = XXH3_64bits(addr + mip_offset, mip_size);
+             if (image.mip_hashes[m] == hash) {
+                 continue;

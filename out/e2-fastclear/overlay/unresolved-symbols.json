@@ -1,0 +1,170 @@
+[
+  {
+    "log": "V:\\masseffect\\me1-sw2\\out\\e2-fastclear\\overlay\\bridge-core-link.log",
+    "sha256": "db79be1857e20eeb1d73f837892aab2146571a52f025dd63d9dafec9d343ea8a",
+    "symbols": [
+      {
+        "symbol": "public: __cdecl Core::AddressSpace::AddressSpace(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/address_space.cpp"
+      },
+      {
+        "symbol": "class std::unordered_map<class std::basic_string_view<char, struct std::char_traits<char>>, class std::shared_ptr<class spdlog::logger>, struct std::hash<class std::basic_string_view<char, struct std::char_traits<char>>>, struct std::equal_to<class std::basic_string_view<char, struct std::char_traits<char>>>, class std::allocator<struct std::pair<class std::basic_string_view<char, struct std::char_traits<char>> const, class std::shared_ptr<class spdlog::logger>>>> Common::Log::ALL_LOGGERS",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/common/logging/log.cpp"
+      },
+      {
+        "symbol": "class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> __cdecl Common::GetCurrentThreadName(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/common/thread.cpp"
+      },
+      {
+        "symbol": "public: class boost::icl::interval_set<unsigned __int64, struct std::less, class boost::icl::discrete_interval<unsigned __int64, struct std::less>, class std::allocator> __cdecl Core::AddressSpace::GetUsableRegions(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/address_space.cpp"
+      },
+      {
+        "symbol": "int __cdecl Libraries::Kernel::sceKernelGetCompiledSdkVersion(int *)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/libraries/kernel/process.cpp"
+      },
+      {
+        "symbol": "void __cdecl assert_fail_impl(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/common/assert.cpp"
+      },
+      {
+        "symbol": "public: __cdecl Core::AddressSpace::~AddressSpace(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/address_space.cpp"
+      },
+      {
+        "symbol": "int __cdecl Libraries::Kernel::sceKernelIsNeoMode(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/libraries/kernel/process.cpp"
+      },
+      {
+        "symbol": "public: void __cdecl Vulkan::Rasterizer::UnmapMemory(unsigned __int64, unsigned __int64)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/video_core/renderer_vulkan/vk_rasterizer.cpp"
+      },
+      {
+        "symbol": "public: void __cdecl Vulkan::Rasterizer::MapMemory(unsigned __int64, unsigned __int64)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/video_core/renderer_vulkan/vk_rasterizer.cpp"
+      },
+      {
+        "symbol": "public: void * __cdecl Core::AddressSpace::Map(unsigned __int64, unsigned __int64, unsigned __int64, bool)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/address_space.cpp"
+      },
+      {
+        "symbol": "public: void __cdecl Core::AddressSpace::Unmap(unsigned __int64, unsigned __int64)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/address_space.cpp"
+      },
+      {
+        "symbol": "public: struct Core::FileSys::File * __cdecl Core::FileSys::HandleTable::GetFile(int)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/file_sys/fs.cpp"
+      },
+      {
+        "symbol": "public: unsigned __int64 __cdecl Common::FS::IOFile::GetFileMapping(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/common/io_file.cpp"
+      },
+      {
+        "symbol": "public: void __cdecl Core::AddressSpace::Protect(unsigned __int64, unsigned __int64, enum Core::MemoryPermission)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/address_space.cpp"
+      },
+      {
+        "symbol": "public: bool __cdecl Vulkan::Rasterizer::InvalidateMemory(unsigned __int64, unsigned __int64)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/video_core/renderer_vulkan/vk_rasterizer.cpp"
+      },
+      {
+        "symbol": "void __cdecl fmt::v12::detail::vformat_to(class fmt::v12::detail::buffer<char> &, class fmt::v12::basic_string_view<char>, class fmt::v12::basic_format_args<class fmt::v12::context>, class fmt::v12::locale_ref)",
+        "source_candidate": "C:/src/shadPS4/build/_deps/fmt-src/src/format.cc"
+      },
+      {
+        "symbol": "public: __cdecl spdlog::details::log_msg::log_msg(struct spdlog::source_loc const &, class std::basic_string_view<char, struct std::char_traits<char>>, enum spdlog::level, class std::basic_string_view<char, struct std::char_traits<char>>)",
+        "source_candidate": "C:/src/shadPS4/externals/spdlog/src/spdlog.cpp"
+      },
+      {
+        "symbol": "public: void __cdecl spdlog::details::err_helper::handle_ex(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &, struct spdlog::source_loc const &, class std::exception const &)",
+        "source_candidate": "C:/src/shadPS4/externals/spdlog/src/spdlog.cpp"
+      },
+      {
+        "symbol": "public: void __cdecl spdlog::details::err_helper::handle_unknown_ex(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &, struct spdlog::source_loc const &)",
+        "source_candidate": "C:/src/shadPS4/externals/spdlog/src/spdlog.cpp"
+      }
+    ],
+    "truncated": true,
+    "note": "provider candidates from source definitions, not proof of a sufficient link closure"
+  },
+  {
+    "log": "V:\\masseffect\\me1-sw2\\out\\e2-fastclear\\overlay\\bridge-core-link-v2.log",
+    "sha256": "06753384423a54dec1e40f3ef167b1290ed8560b3c55f632f543190e51f51ba9",
+    "symbols": [
+      {
+        "symbol": "public: __cdecl Core::AddressSpace::AddressSpace(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/address_space.cpp"
+      },
+      {
+        "symbol": "class std::unordered_map<class std::basic_string_view<char, struct std::char_traits<char>>, class std::shared_ptr<class spdlog::logger>, struct std::hash<class std::basic_string_view<char, struct std::char_traits<char>>>, struct std::equal_to<class std::basic_string_view<char, struct std::char_traits<char>>>, class std::allocator<struct std::pair<class std::basic_string_view<char, struct std::char_traits<char>> const, class std::shared_ptr<class spdlog::logger>>>> Common::Log::ALL_LOGGERS",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/common/logging/log.cpp"
+      },
+      {
+        "symbol": "class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> __cdecl Common::GetCurrentThreadName(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/common/thread.cpp"
+      },
+      {
+        "symbol": "public: class boost::icl::interval_set<unsigned __int64, struct std::less, class boost::icl::discrete_interval<unsigned __int64, struct std::less>, class std::allocator> __cdecl Core::AddressSpace::GetUsableRegions(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/address_space.cpp"
+      },
+      {
+        "symbol": "int __cdecl Libraries::Kernel::sceKernelGetCompiledSdkVersion(int *)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/libraries/kernel/process.cpp"
+      },
+      {
+        "symbol": "void __cdecl assert_fail_impl(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/common/assert.cpp"
+      },
+      {
+        "symbol": "public: __cdecl Core::AddressSpace::~AddressSpace(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/address_space.cpp"
+      },
+      {
+        "symbol": "int __cdecl Libraries::Kernel::sceKernelIsNeoMode(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/libraries/kernel/process.cpp"
+      },
+      {
+        "symbol": "public: void __cdecl Vulkan::Rasterizer::UnmapMemory(unsigned __int64, unsigned __int64)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/video_core/renderer_vulkan/vk_rasterizer.cpp"
+      },
+      {
+        "symbol": "public: void __cdecl Vulkan::Rasterizer::MapMemory(unsigned __int64, unsigned __int64)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/video_core/renderer_vulkan/vk_rasterizer.cpp"
+      },
+      {
+        "symbol": "public: void * __cdecl Core::AddressSpace::Map(unsigned __int64, unsigned __int64, unsigned __int64, bool)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/address_space.cpp"
+      },
+      {
+        "symbol": "public: void __cdecl Core::AddressSpace::Unmap(unsigned __int64, unsigned __int64)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/address_space.cpp"
+      },
+      {
+        "symbol": "public: struct Core::FileSys::File * __cdecl Core::FileSys::HandleTable::GetFile(int)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/file_sys/fs.cpp"
+      },
+      {
+        "symbol": "public: unsigned __int64 __cdecl Common::FS::IOFile::GetFileMapping(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/common/io_file.cpp"
+      },
+      {
+        "symbol": "public: void __cdecl Core::AddressSpace::Protect(unsigned __int64, unsigned __int64, enum Core::MemoryPermission)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/address_space.cpp"
+      },
+      {
+        "symbol": "public: bool __cdecl Vulkan::Rasterizer::InvalidateMemory(unsigned __int64, unsigned __int64)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/video_core/renderer_vulkan/vk_rasterizer.cpp"
+      },
+      {
+        "symbol": "public: void * __cdecl Core::AddressSpace::MapFile(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/core/address_space.cpp"
+      },
+      {
+        "symbol": "void __cdecl unreachable_impl(void)",
+        "source_candidate": "out/wt-e3-vcore/out/e3-nonsparse-source/coherent/src/common/assert.cpp"
+      }
+    ],
+    "truncated": false,
+    "note": "provider candidates from source definitions, not proof of a sufficient link closure"
+  }
+]

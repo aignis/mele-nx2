@@ -1,0 +1,43 @@
+--- coherent/src/video_core/amdgpu/liverpool.cpp
++++ overlay/liverpool.cpp
+@@ -1,3 +1,4 @@
++#include "fastclear_memory.h"
+ // SPDX-FileCopyrightText: Copyright 2024-2026 shadPS4 Emulator Project
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+@@ -718,7 +719,10 @@
+                 event_eop->SignalFence(
+                     [](void* address, u64 data, u32 num_bytes) {
+                         auto* memory = Core::Memory::Instance();
+-                        if (!memory->TryWriteBacking(address, &data, num_bytes)) {
++                        if (Core::HasGuestMemoryAccess()) {
++                            FastClearBridge::Scope scope(FastClearBridge::Operation::Eop);
++                            if (!memory->TryWriteBacking(address, &data, num_bytes)) throw std::runtime_error("EOP rejected");
++                        } else if (!memory->TryWriteBacking(address, &data, num_bytes)) {
+                             memcpy(address, &data, num_bytes);
+                         }
+                     },
+@@ -816,13 +820,21 @@
+                 // will write to the label when presentation is finished. So if
+                 // there are no other submits to yield to we can sleep the thread
+                 // instead and allow other tasks to run.
++                const auto test_wait = [&] {
++                    if (!Core::HasGuestMemoryAccess()) return wait_reg_mem->Test(regs.reg_array);
++                    u32 value{};
++                    if (wait_reg_mem->mem_space.Value() == PM4CmdWaitRegMem::MemSpace::Memory)
++                        Core::Memory::Instance()->CopySparseMemory(wait_reg_mem->Address<VAddr>(), reinterpret_cast<u8*>(&value), sizeof(value));
++                    else { if(wait_reg_mem->Reg() >= regs.reg_array.size()) throw std::runtime_error("invalid wait register"); value=regs.reg_array[wait_reg_mem->Reg()]; }
++                    return wait_reg_mem->TestValue(value);
++                };
+                 const u64* wait_addr = wait_reg_mem->Address<u64*>();
+-                if (vo_port->IsVoLabel(wait_addr) &&
++                if (!Core::HasGuestMemoryAccess() && vo_port && vo_port->IsVoLabel(wait_addr) &&
+                     num_submits == mapped_queues[GfxQueueId].submits.size()) {
+                     vo_port->WaitVoLabel([&] { return wait_reg_mem->Test(regs.reg_array); });
+                     break;
+                 }
+-                while (!wait_reg_mem->Test(regs.reg_array)) {
++                while (!test_wait()) {
+                     YIELD_GFX();
+                 }
+                 break;

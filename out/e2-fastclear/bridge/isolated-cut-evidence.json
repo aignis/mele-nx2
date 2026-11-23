@@ -1,0 +1,19 @@
+{
+  "sha256": {
+    "overlay/memory_bridge.cpp": "9ab0c8882b89fd1ae0c9518015bf4c8b53998e728b821646935447c77b8f8168",
+    "overlay/guest_memory_access.cpp": "6e8ad35b9659f9aa5874724dbaf59b4d4fec765191ac98a6b9b41aabb5e160dd",
+    "overlay/include/core/memory.h": "33305f6aed7632308cd893f192d71f191cf385eaf762ffee9471d9d5b2269318",
+    "overlay/bridge-core-test.cpp": "1bf1e5877b1e973d2656daa5b4115c997831cbbbb9c4c59fc7bbe729c0e2eb55",
+    "overlay/guest-memory-access.rsp": "24685bca93a2c2f73c174d038f66e94be9360155d157f934fabc03fe1f8bd539",
+    "overlay/build-isolated.cmd": "07e6ad8ec282c08e80041fed5aad13c2f7bdd872d0ad1eff103d76ab622c0734",
+    "overlay/bridge-core-isolated.exe": "e852ae17cc2ab5856302eb740a4e6287378a77fcc9eaa8a9d25a03586f10547c"
+  },
+  "ndebug": true,
+  "positive_exit": 0,
+  "negative_exit": 1,
+  "limitations": [
+    "full bank not linked or run",
+    "no PNG",
+    "generator and main manifest need reconciliation"
+  ]
+}

@@ -1,0 +1,5 @@
+# Clausura comunicada por Investigador
+
+Compilar con -local.rsp memory_bridge.cpp, guest_memory_access.cpp, coherent core/address_space.cpp, common/error.cpp y renderer_vulkan/vk_rasterizer.cpp, y e3-gcn-f952-full/compiler_platform.cpp. Las dos ?ltimas fuentes tienen SHA-256 8545277273232bd31b154c190e78f69d78902912078b849ba4f3e92bbd9f0e7f y a8b727edadc5a9a6201c774ba52def5951067b5c214e69ce783fd15a949c9cdb. bank_kernel.cpp implementa SDK y Neo y rechaza GetFile/GetFileMapping; MapFile rechaza expl?citamente. Enlazar mincore.lib y spdlog/fmt del build. Excluir assert.cpp, log.cpp, thread.cpp, process.cpp, fs.cpp, io_file.cpp, FrozenGuest, rasterizer-adapted y objetos seq96. Todo retorno no cero es FAIL; falta de commit del AddressSpace real debe distinguirse como bloqueo de entorno.
+
+Todas las unidades compilan. El enlace del test con MemoryManager falla: vk_rasterizer referencia m?ltiples s?mbolos del renderer; lista completa en closure-link.log. No se ha ejecutado el constructor ni el banco visual. El generador create_overlay.py a?n no incorpora estas adaptaciones: no regenerar ciegamente.

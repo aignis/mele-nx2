@@ -1,0 +1,11 @@
+--- coherent/src/video_core/buffer_cache/buffer.h
++++ overlay/include/video_core/buffer_cache/buffer.h
+@@ -188,6 +188,8 @@
+         if (memory->IsValidMapping(src_vaddr)) {
+             memory->CopySparseMemory(src_vaddr, data, size);
+         } else {
++            if (Core::HasGuestMemoryAccess() && src_vaddr <= UINT32_MAX)
++                throw std::runtime_error("unmapped guest memcpy forbidden");
+             std::memcpy(data, reinterpret_cast<const void*>(src), size);
+         }
+         Commit();

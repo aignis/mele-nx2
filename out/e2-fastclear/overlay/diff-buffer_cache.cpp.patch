@@ -1,0 +1,78 @@
+--- coherent/src/video_core/buffer_cache/buffer_cache.cpp
++++ overlay/buffer_cache.cpp
+@@ -1,3 +1,4 @@
++#include "fastclear_memory.h"
+ // SPDX-FileCopyrightText: Copyright 2024 shadPS4 Emulator Project
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+@@ -14,14 +15,15 @@
+ #include "video_core/renderer_vulkan/vk_instance.h"
+ #include "video_core/renderer_vulkan/vk_scheduler.h"
+ #include "video_core/texture_cache/texture_cache.h"
++#include <vk_mem_alloc.h>
+ 
+ namespace VideoCore {
+ 
+ static constexpr size_t DataShareBufferSize = 64_KB;
+-static constexpr size_t StagingBufferSize = 512_MB;
+-static constexpr size_t DownloadBufferSize = 32_MB;
+-static constexpr size_t UboStreamBufferSize = 64_MB;
+-static constexpr size_t DeviceBufferSize = 128_MB;
++static constexpr size_t StagingBufferSize = 32_MB;
++static constexpr size_t DownloadBufferSize = 16_MB;
++static constexpr size_t UboStreamBufferSize = 4_MB;
++static constexpr size_t DeviceBufferSize = 16_MB;
+ 
+ BufferCache::BufferCache(const Vulkan::Instance& instance_, Vulkan::Scheduler& scheduler_,
+                          AmdGpu::Liverpool* liverpool_, TextureCache& texture_cache_,
+@@ -144,20 +146,26 @@
+         .pBufferMemoryBarriers = &pre_barrier,
+     });
+     cmdbuf.copyBuffer(buffer.buffer, download_buffer.Handle(), copies);
++    const vk::MemoryBarrier2 host_barrier{.srcStageMask=vk::PipelineStageFlagBits2::eTransfer,.srcAccessMask=vk::AccessFlagBits2::eTransferWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead};
++    cmdbuf.pipelineBarrier2(vk::DependencyInfo{.memoryBarrierCount=1,.pMemoryBarriers=&host_barrier});
+     const auto write_data = [&]() {
+         auto* memory = Core::Memory::Instance();
+         for (const auto& copy : copies) {
+             const VAddr copy_device_addr = buffer.CpuAddr() + copy.srcOffset;
+             const u64 dst_offset = copy.dstOffset - offset;
+-            memory->TryWriteBacking(std::bit_cast<u8*>(copy_device_addr), download + dst_offset,
+-                                    copy.size);
++            if(copy.dstOffset<offset||dst_offset>total_size_bytes||copy.size>total_size_bytes-dst_offset)
++                throw std::runtime_error("download host span outside mapped extent");
++            throw std::runtime_error("guest download forbidden in fast clear bench");
+         }
+         memory_tracker->UnmarkRegionAsGpuModified(device_addr, size);
+     };
+     if constexpr (async) {
+-        scheduler.DeferOperation(write_data);
++        throw std::runtime_error("async download outside retained compute cut");
+     } else {
+         scheduler.Finish();
++        if(vmaInvalidateAllocation(instance.GetAllocator(),download_buffer.buffer.allocation,offset,total_size_bytes)!=VK_SUCCESS)
++            throw std::runtime_error("post-fence download invalidate");
++
+         write_data();
+     }
+ }
+@@ -298,8 +306,10 @@
+     if (!is_gds) {
+         texture_cache.ClearMeta(address);
+         if (!IsRegionGpuModified(address, num_bytes)) {
+-            u32* buffer = std::bit_cast<u32*>(address);
+-            std::fill(buffer, buffer + num_bytes / sizeof(u32), value);
++            FastClearBridge::Scope scope(FastClearBridge::Operation::Fill);
++            std::vector<u32> words(num_bytes / sizeof(u32), value);
++            if (!memory->TryWriteBacking(std::bit_cast<void*>(address), words.data(), num_bytes)) throw std::runtime_error("fill rejected");
++            ++FastClearBridge::cpu_fills;
+             return;
+         }
+     }
+@@ -406,6 +416,7 @@
+ 
+ std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, bool is_written,
+                                                   bool is_texel_buffer, BufferId buffer_id) {
++    ++FastClearBridge::obtains;
+     // For read-only buffers use device local stream buffer to reduce renderpass breaks.
+     if (!is_written && size <= CACHING_PAGESIZE && !IsRegionGpuModified(device_addr, size)) {
+         const u64 offset = stream_buffer.Copy(device_addr, size, instance.UniformMinAlignment());

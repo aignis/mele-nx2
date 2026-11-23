@@ -1,0 +1,120 @@
+{
+  "status": "blocked: two identical RT fixed-map ENOMEM failures; investigate before retry",
+  "source_revision": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa",
+  "shim": "FW_450 solely CompiledSdkVer; full ElfInfo class retained",
+  "renderer": "f952 upstream, no hooks",
+  "ranges": {
+    "rt": [
+      "0x7fd50000",
+      "0x7f8000"
+    ],
+    "cmask": [
+      "0x80548000",
+      "0x5000"
+    ],
+    "eop": [
+      "0x40d50000",
+      "0x10000"
+    ],
+    "decoy": [
+      "0x90000000",
+      "0x10000"
+    ]
+  },
+  "note": "padding eop and decoy; CMASK exact; overlap and actual host mapping require runtime verification; fault handler path and visual remain pending",
+  "files": {
+    "build-diagnostic-exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "build-diagnostic.cmd": "f784ff24d0a267aabc762bdf6f86b3d46a14aa3603cbb54e96789d693fae1c20",
+    "build-diagnostic.log": "895ff179d4708ab6a8d9dec57f08a4584fc1f50246ac103244fe0b431d66728b",
+    "build-first-fail.log": "74ee08a3d9145a06b673e2b76f5ae30d60423ecd1a3ae6b1eb798840fdd3bcf9",
+    "build-fw450-first-fail.log": "890f7c622b8d48c7b021aa526bbb10e4d2746f5d0dff1c22e964d1c3ff927caa",
+    "build-guest-pass.log": "2abc0967efb9db8bd2f93af411ed09635b54113204bcc0330e01b82b1b954eac",
+    "build-headless-exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "build-headless.cmd": "ba59e4e242b536a8a7bb1e00681f29eb777ca4654f55554adc500def5e5d95c0",
+    "build-headless.log": "c11c83835c43193bba8174d6ce01c25c805893c7cb8d74bc0d2bfb93cf2e94fb",
+    "build-interrupted-106.log": "a585016dcc98c9e7e976194f01f452fe07a4665223fcf227550e327611329fbe",
+    "build-resumed-exit.txt": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+    "build-resumed.cmd": "b2cc354dabf82c69b56576284ca92d3a44337483f23800efb2c4249fc478749e",
+    "build-resumed.log": "2e2b82bfbdfe9aede066e204e37adca02b8bc8d3d2656533cbb9ebb9717d85b2",
+    "build-upstream-pass.log": "867c892414fd085aa360f7ff957f1657783370fc78d195dec2ca8516a6f56e5b",
+    "build.cmd": "ee2249d1e38274106f9ca6b840561fee2c40aca572f0317a99f5292acdf034ef",
+    "build.log": "a585016dcc98c9e7e976194f01f452fe07a4665223fcf227550e327611329fbe",
+    "configure-first-fail.log": "cd61d88ab32285fa524b9f9378b4123d6a2ad6f5ed3304f3fdb74400125d4a6b",
+    "configure.cmd": "9ea26f561e5419af600f3bd68b81fa668d66b793a9fb641b8df336512a4fddeb",
+    "configure.log": "f8e90038d89e925371d38165b37523aa5a3eda3e71a06283c7446d12778bb965",
+    "evidence.json": "17716a351b6d80ddbd624e50991c829860b2b974b58be13bcb79a6b6bcef5f8c",
+    "fw450\\include\\common\\elf_info.h": "84b06e3bc4c3609e638d5ef31e3d853afe83fb8ce6394d9a0e57555e84b9db53",
+    "fw450-shim.patch": "de3519272f58ddc3ea11f1be24537841ec1d175a2892a1d72a5a3df84e53a59c",
+    "guest-integration-run.log": "8b8749609229d8f6aa57d966076fec3ffca891b12d61b88b7085b5fa69dbe967",
+    "guest_memory_access.cpp": "6e8ad35b9659f9aa5874724dbaf59b4d4fec765191ac98a6b9b41aabb5e160dd",
+    "include\\core\\memory.h": "33305f6aed7632308cd893f192d71f191cf385eaf762ffee9471d9d5b2269318",
+    "inject.cmake": "ed3865c021dd9201aec20292baa76b8da0c4058b6efa13e4fc1029c3e791d8d7",
+    "main-preflight.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "main-preflight.obj": "b36bed3cff2e4e48111850d34a024a97e00efc2a931a7bbf19a1698b9131e788",
+    "main.cpp": "c3fe6c4628aeddfb6e948d6d5348a756f63967e0dc2a0cb9719544843aa9661b",
+    "mapping-run-first-result.json": "24d8192ac382c78bb84fa160f97f71cec5caf3f314d95bc65ee7b556d9665626",
+    "mapping-run-first.stderr.log": "1cf1e1818d7448b3435955534c85c4ba91686e38e07a998efba9d4615e08cd65",
+    "mapping-run-first.stdout.log": "cc51547b02d790b9768cd7cf5c258c3bfd3619a15a4a85e65471d29bdec690e0",
+    "mapping-run-result.json": "8cff3af9f9226bea6fad80786f12664b77eb89fe0c55646f82a5eb7dc30c461e",
+    "mapping-run-second-result.json": "e59c0b6ee69e3a49450633783bfcfa7c5c62128f92d9b4c9996aa1ccc3302c56",
+    "mapping-run-second.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mapping-run-second.stdout.log": "e9a5e60e2e6a288fb817464a7ab818e81e6cc72f9643f0ec6a07d28e1003ee15",
+    "mapping-run.stderr.log": "6b7d36bf37219df4ee4d81619715ea50a686677d90a5dcffe944eab17b88a3cc",
+    "mapping-run.stdout.log": "45e33b619941a14fb70e788542f857eb01b988aeb3123c765bfd1a269d2e414d",
+    "memory_bridge.cpp": "259b6b220daa2362771c8d73a8abec5172d9e0d75d052384457298e722cc37ff",
+    "NEXT-BLOCKER.md": "68e32766ebe3a0c1c80848eac826d90a1ffc937a76400d00f10862a6c37c34df",
+    "preflight.cmd": "5e729f45c4bf0d4a4153c93450e8b8afd9e990761c5ebda10e14df80123156eb",
+    "run-mapping.py": "dad6aa60621ebf7d9be2002da55824496b7dea8283cbd65a68b39c918ffcf88c",
+    "vk-instance-headless.patch": "9321a9a1c7accf709a0372b59664410356e25cf5bed02a25e4ddb6987ff149c8",
+    "vk_instance_headless.cpp": "f1affc8d7e25388645e727c08c06df07bdbb12863d83de9364dd083b6ca91c66"
+  },
+  "last_recorded_step": "106/376",
+  "build_log_sha256": "a585016dcc98c9e7e976194f01f452fe07a4665223fcf227550e327611329fbe",
+  "last_log_timestamp": "2026-11-23 10:12:16 local",
+  "observation": "no ninja, cmake, or clang-cl processes at 10:13; executable predates this build",
+  "attempts": "first failed missing shim relative include; second has no recorded completion",
+  "build_resumed_exit": 0,
+  "build_resumed_exe_sha256": "af465d76c5d96d3b9177435bf7dfe6f8cace5dceca860b9d54a759696cfbf836",
+  "headless_build_exit": 0,
+  "diagnostic_build_exit": 0,
+  "attempts_map": 2,
+  "map_error": "0x8002000c ORBIS_KERNEL_ERROR_ENOMEM; IsValidMapping(rt,size)=false; VirtualQuery reports MEM_RESERVE region size 0x290000 from rt",
+  "first_map_attempt_exit": "0xc0000005 during unwinding; unproven cause",
+  "second_map_attempt_exit": 1,
+  "headless_adaptation": "local vk_instance_headless.cpp initializes device and uses first enumerated physical device; diff vk-instance-headless.patch",
+  "no_alias_or_protect_test": true,
+  "no_visual_execution": true,
+  "rt_map_attempts": [
+    {
+      "attempt": 1,
+      "stdout": "mapping-run-second.stdout.log",
+      "stderr": "mapping-run-second.stderr.log",
+      "result": "mapping-run-second-result.json",
+      "build_log": "build-headless.log",
+      "exe_sha256": "e4790818435e6ba5bb67e7ba6c28d9dc71c879519bf5e820cdaafb4ed22a6551",
+      "failure": "MapMemory returned 0x8002000c; then exit 0xc0000005 during unwinding, no stack or diagnostic output",
+      "region_map": "not captured in this attempt"
+    },
+    {
+      "attempt": 2,
+      "stdout": "mapping-run.stdout.log",
+      "stderr": "mapping-run.stderr.log",
+      "result": "mapping-run-result.json",
+      "build_log": "build-diagnostic.log",
+      "exe_sha256": "04a5ab8b436e9475e2beb86cf9d5876a5597424d0cb65eab28ceb0d21dd418e9",
+      "failure": "MapMemory returned 0x8002000c; explicitly exited 1",
+      "region_map": "mapping-run.stdout.log: single VirtualQuery at RT, not full address-space map; IsValidMapping=false"
+    }
+  ],
+  "rt_arguments": {
+    "allocate_expression": "Allocate(0, memory->GetTotalDirectSize(), 0x7f8000, 0x4000, 0)",
+    "allocate_result": "0x0; total direct size not printed",
+    "map_expression": "MapMemory(&out, 0x7fd50000, 0x7f8000, CpuReadWrite | GpuReadWrite, Fixed | NoOverwrite, Direct, \"rt\", false, 0, 0x4000)",
+    "map_result": "0x8002000c, out=null"
+  },
+  "region_interpretation": "Observed MEM_RESERVE alone does not establish an improper overlap; it may be a placeholder of AddressSpace. No full map was captured.",
+  "git_backup": {
+    "status": "blocked; worktree missing HEAD and commondir; local and remote refs/heads/relevo/f2c060 absent; no verified base",
+    "no_push": true
+  }
+}

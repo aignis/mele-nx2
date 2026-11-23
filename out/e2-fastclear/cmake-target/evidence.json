@@ -1,0 +1,36 @@
+{
+  "status": "guest integration linked; visual case not executed",
+  "source_revision": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa",
+  "cmake_project_include": "inject.cmake",
+  "cache_change": "CMAKE_PROJECT_INCLUDE and HAVE_ENDIAN_H:INTERNAL empty; separate target shares E3 build directory",
+  "first_build": "FAIL LibreSSL endian detection; preserved log",
+  "warning": "E3 build tree was reconfigured; E3 sealed manifests were not edited, historical artifact manifest not a claim of current build identity",
+  "files": {
+    "build-first-fail.log": "74ee08a3d9145a06b673e2b76f5ae30d60423ecd1a3ae6b1eb798840fdd3bcf9",
+    "build-upstream-pass.log": "867c892414fd085aa360f7ff957f1657783370fc78d195dec2ca8516a6f56e5b",
+    "build.cmd": "ee2249d1e38274106f9ca6b840561fee2c40aca572f0317a99f5292acdf034ef",
+    "build.log": "2abc0967efb9db8bd2f93af411ed09635b54113204bcc0330e01b82b1b954eac",
+    "configure-first-fail.log": "cd61d88ab32285fa524b9f9378b4123d6a2ad6f5ed3304f3fdb74400125d4a6b",
+    "configure.cmd": "9ea26f561e5419af600f3bd68b81fa668d66b793a9fb641b8df336512a4fddeb",
+    "configure.log": "f34aa64fa1d0aa6482d6a273ed3ea036172ca84a963dacac76778e8c1219b2cf",
+    "guest-integration-run.log": "8b8749609229d8f6aa57d966076fec3ffca891b12d61b88b7085b5fa69dbe967",
+    "guest_memory_access.cpp": "6e8ad35b9659f9aa5874724dbaf59b4d4fec765191ac98a6b9b41aabb5e160dd",
+    "include\\core\\memory.h": "33305f6aed7632308cd893f192d71f191cf385eaf762ffee9471d9d5b2269318",
+    "inject.cmake": "36fff26e8eec62d55af412edd88027facd67c150ced7afcebe6fd6cf13e4d660",
+    "main.cpp": "924f3097fe8b3a110a18cdd3912e5e222d6ca06a4fdef52f86b8db4acbb15267",
+    "memory_bridge.cpp": "259b6b220daa2362771c8d73a8abec5172d9e0d75d052384457298e722cc37ff"
+  },
+  "e3_manifests_sha256": {
+    "source-manifest.json": "bb7eb676910953d110a497d5ccb8232d534c9a7ccefd75474968b5ef1a7f5f17",
+    "artifact-manifest.json": "90b6b8b6800085fe14bdc6808fb7d43a09c4a556005986d8015e8ddfba6836d7",
+    "final-verification.json": "1553375ca4c3bdb135d6c9cd771af3a73b240b6c8e04d5df21a6e100888ced0d"
+  },
+  "first_full_target_build_exit": 0,
+  "first_full_target_sha256": "d60d48c06772722868b4ab15c94bfa0b1fe8be8245d424ed66d848d67b1790a6",
+  "pending": "real Protect coherence, initialization, RT prep, PM4, readback, PNG",
+  "guest_integration_build_exit": 0,
+  "guest_integration_exe_sha256": "bf984bed2757c21315f1c5accc6c7ef4d3b4182fb75a2d1fa0c654f89d801bbf",
+  "guest_integration_run_exit": 1,
+  "run_note": "callback checks followed by deliberate FAIL marker; no GPU run",
+  "blocking_finding": "non-identity vector backing is incompatible with unmodified f952 direct guest pointer paths and PageManager AddressSpace::Protect; CopySparseMemory/TryWriteBacking callbacks alone do not cover these paths"
+}

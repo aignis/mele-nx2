@@ -1,0 +1,19 @@
+# Fast clear seq84: especificaci?n para target CMake f952ac20
+
+Estado: especificaci?n; no existe todav?a target visual ejecutable, ejecuci?n GPU, readback ni PNG. E3 prepara el ?rbol CMake completo con dependencias de f952ac20 fijadas; no mezclar objetos ni externals de 9ac8b23. Integrar en ese ?rbol con Instance, Scheduler, Liverpool, Rasterizer, PageManager, BufferCache, TextureCache, PipelineCache y EliminateFastClear reales, adem?s de ElfInfo inicializado con procedencia real. No usar hooks inertes para mapear, Protect o renderer; no ejecutar m?todos con this nulo. No usar frozen/rasterizer-adapted ni objetos seq96. Los overlays son prototipos modificados: revisar y portar sus diferencias de forma expl?cita, no sustituirlos ciegamente por upstream.
+
+## Entradas y secuencia
+
+Usar captura flip_1686 seq84 y registrar sus hashes, registros, PM4 y orden temporal. RT tiled [0x7fd50000,0x80548000), 8.355.840 bytes, pitch 1920 y altura almacenada 1088, visible 1920?1080; CMASK [0x80548000,0x8054d000), 0x5000 bytes; etiqueta EOP 0x40d5c258. Contrastar tama?os, formato y rangos con ImageInfo real. El se?uelo 0x90000000 es provisional: acreditar su rango y guardas frente a todos los recursos y metadatos antes de usarlo.
+
+Una sola TextureCache y recursos vivos durante P0?N1?P1. Inicializar y demostrar X=0x0000ff00 mediante secuencia upstream y readback previo tras fence; P0 es informativo y no punt?a. N1 omite fill y debe conservar X con cero diferencias en el ?rea visible. P1 ejecuta DMA fill cero de CMASK por Liverpool?BufferCache, FAST_CLEAR activo y EliminateFastClear real; el resultado debe coincidir con clear word 0x00ff0000 interpretada por formato real, con comparaci?n por p?xel y contador de diferencias. Obtener cada imagen mediante copia GPU a buffer lineal tras fence; generar PNG P0/N1/P1 y registrar formato, pitch, dimensiones, hash y revisi?n visual. No usar DownloadImageMemory para leer el RT tiled. Registrar trazas y contadores que demuestren ejecuci?n de las rutas y ausencia de escrituras CPU al RT. Un error o salida no cero es FAIL; distinguir falta de commit del sistema de fallo funcional y preservar logs.
+
+Despu?s del corte: restablecer X por secuencia upstream comprobada antes de N2 (base incorrecta) y N3 (FAST_CLEAR=0), acreditar la imagen inicial de cada negativo y exigir cero diferencias. El resultado fr?o no acredita contenido heredado ni frame del juego.
+
+## Contrato de memoria a integrar
+
+Mapear antes de los hilos; callbacks Core::SetGuestMemoryAccess completos, rechazar rangos no mapeados, autorizar escrituras solo bajo scopes Fill para CMASK/se?uelo o EOP para etiqueta, sin escritura CPU al RT. Acreditar acceso concurrente, l?mites y Protect real con pruebas que ejerciten el PageManager real y su sem?ntica de permisos: el prototipo actual solo comprueba rangos y descarta el permiso. MapFile queda expl?citamente no soportado. Identificar y resolver las rutas de hash/direct pointers de TextureCache; los rechazos actuales no prueban que el recorrido visual funcione. Validar que el accessor y ciclo de vida del contexto no dejen punteros colgantes.
+
+## Procedencia y diferencias
+
+`overlay/adaptation-evidence.json` y sus parches guardan hashes y diferencias contra coherent. memory_bridge a?ade acceso guest y rechazo MapFile; PageManager sustituye mecanismos de protecci?n por comprobaci?n de rango (no es Protect real); BufferCache adapta fill y restringe descargas; Liverpool adapta EOP y WAIT; TextureCache rechaza hashes directos inseguros. Son cambios locales y controles parciales, no upstream intacto ni adaptaciones validadas visualmente. `bridge/create_overlay.py` est? desfasado: no regenerar sobre el overlay. Antes de integrar, revisar cada diff, reconciliar generador, contrato y procedencia, y volver a probar.

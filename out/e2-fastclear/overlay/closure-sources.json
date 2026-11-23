@@ -1,0 +1,9 @@
+{
+  "address_space": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\core\\address_space.cpp",
+  "error": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\common\\error.cpp",
+  "vk_rasterizer": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-nonsparse-source\\coherent\\src\\video_core\\renderer_vulkan\\vk_rasterizer.cpp",
+  "compiler_platform": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-gcn-f952-full\\compiler_platform.cpp",
+  "bank_kernel": "V:\\masseffect\\me1-sw2\\out\\e2-fastclear\\overlay\\bank_kernel.cpp",
+  "guest_memory_access": "V:\\masseffect\\me1-sw2\\out\\e2-fastclear\\overlay\\guest_memory_access.cpp",
+  "memory_bridge": "V:\\masseffect\\me1-sw2\\out\\e2-fastclear\\overlay\\memory_bridge.cpp"
+}

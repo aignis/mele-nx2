@@ -1,0 +1,35 @@
+--- coherent/src/core/memory.cpp
++++ overlay/memory_bridge.cpp
+@@ -15,6 +15,8 @@
+ 
+ namespace Core {
+ 
++
++
+ MemoryManager::MemoryManager() {
+     LOG_INFO(Kernel_Vmm, "Virtual memory space initialized with regions:");
+ 
+@@ -145,6 +147,7 @@
+ }
+ 
+ void MemoryManager::CopySparseMemory(VAddr virtual_addr, u8* dest, u64 size) {
++ if(const auto& external_access = GetGuestMemoryAccess(); external_access.read){if(!external_access.read(external_access.context,virtual_addr,dest,size)) throw std::runtime_error("guest read rejected");return;}
+     std::shared_lock lk{mutex};
+     ASSERT_MSG(IsValidMapping(virtual_addr), "Attempted to access invalid address {:#x}",
+                virtual_addr);
+@@ -165,6 +168,7 @@
+ }
+ 
+ bool MemoryManager::TryWriteBacking(void* address, const void* data, u64 size) {
++ if(const auto& external_access = GetGuestMemoryAccess(); external_access.write) return external_access.write(external_access.context,reinterpret_cast<VAddr>(address),data,size);
+     const VAddr virtual_addr = std::bit_cast<VAddr>(address);
+     std::shared_lock lk{mutex};
+     ASSERT_MSG(IsValidMapping(virtual_addr, size), "Attempted to access invalid address {:#x}",
+@@ -695,6 +699,7 @@
+ 
+ s32 MemoryManager::MapFile(void** out_addr, VAddr virtual_addr, u64 size, MemoryProt prot,
+                            MemoryMapFlags flags, s32 fd, s64 phys_addr) {
++    throw std::runtime_error("MapFile unsupported by fast clear bank");
+     uintptr_t handle = 0;
+     std::scoped_lock lk{unmap_mutex};
+     // Get the file to map

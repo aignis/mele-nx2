@@ -1,0 +1,30 @@
+--- coherent/src/core/memory.h
++++ overlay/include/core/memory.h
+@@ -27,6 +27,12 @@
+ }
+ 
+ namespace Core {
++struct GuestMemoryAccess { void* context{}; bool (*read)(void*,u64,void*,u64){}; bool (*write)(void*,u64,const void*,u64){}; bool (*valid)(void*,u64,u64){}; };
++void SetGuestMemoryAccess(GuestMemoryAccess);
++bool HasGuestMemoryAccess();
++const GuestMemoryAccess& GetGuestMemoryAccess();
++bool IsExternalGuestMapping(u64,u64);
++
+ 
+ constexpr u64 DEFAULT_MAPPING_BASE = 0x200000000;
+ 
+@@ -192,12 +198,14 @@
+     }
+ 
+     bool IsValidGpuMapping(VAddr virtual_addr, u64 size) {
++        if (HasGuestMemoryAccess()) return IsExternalGuestMapping(virtual_addr,size);
+         // The PS4's GPU can only handle 40 bit addresses.
+         const VAddr max_gpu_address{0x10000000000};
+         return virtual_addr + size < max_gpu_address;
+     }
+ 
+     bool IsValidMapping(const VAddr virtual_addr, const u64 size = 0) {
++        if (HasGuestMemoryAccess()) return IsExternalGuestMapping(virtual_addr,size);
+         const auto end_it = std::prev(vma_map.end());
+         const VAddr end_addr = end_it->first + end_it->second.size;
+ 

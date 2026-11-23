@@ -1,0 +1,29 @@
+--- f952/common/elf_info.h
++++ fw450/common/elf_info.h
+@@ -9,10 +9,10 @@
+ #include <vector>
+ 
+ #include <map>
+-#include "assert.h"
+-#include "bit_field.h"
+-#include "singleton.h"
+-#include "types.h"
++#include "common/assert.h"
++#include "common/bit_field.h"
++#include "common/singleton.h"
++#include "common/types.h"
+ 
+ namespace Core {
+ class Emulator;
+@@ -128,9 +128,9 @@
+         return raw_firmware_ver;
+     }
+ 
++    // Standalone fixture only: SDK not loaded from an executable.
+     [[nodiscard]] u32 CompiledSdkVer() const {
+-        ASSERT(initialized);
+-        return sdk_ver;
++        return FW_450;
+     }
+ 
+     [[nodiscard]] const PSFAttributes& GetPSFAttributes() const {

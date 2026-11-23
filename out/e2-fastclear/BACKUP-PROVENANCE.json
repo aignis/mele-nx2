@@ -1,0 +1,254 @@
+{
+  "purpose": "Explicit backup, not recovery of lost branch",
+  "base": "f3e3c999ea4224b833bfa7b9e9fa208689d8f0a8",
+  "source": "V:/masseffect/me1-sw2/out/e2-fastclear",
+  "status": "incomplete; no visual result, mapping and Protect not validated",
+  "excluded": "binaries, libraries, dumps, captures, game resources, logs, generated shader headers and third-party frozen materials; existing manifests reference files that remain local",
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "a7d8cc6f3b7ea64bbc0a2bae70be31f05bbf4c36e6f0494d595e15ac5629ca49",
+      "bytes": 4721
+    },
+    {
+      "path": "VISUAL-TARGET-SPEC.md",
+      "sha256": "edc87df6cbdd005afb14993e508df327812abc94c6a4b5456dd5416ef0a0b8e4",
+      "bytes": 3816
+    },
+    {
+      "path": "CUT-REPORT.md",
+      "sha256": "e6186ab05f54b497ae166a16b9b13753db8b2cf9c54e22c6761dfe3e77d1ceac",
+      "bytes": 1434
+    },
+    {
+      "path": "bridge/guest_memory.h",
+      "sha256": "cbc3a6153563fb6b3c11fd3518e2a4618f5efe7f83d2b65836d8435c047c4b6d",
+      "bytes": 3773
+    },
+    {
+      "path": "bridge/fastclear_memory.h",
+      "sha256": "dc7ee843d523b5b4064b0051d7faf0bfebeefe5a25808e328c53eed093eb901b",
+      "bytes": 2325
+    },
+    {
+      "path": "bridge/test.cpp",
+      "sha256": "cb79b0a3d607d91b077095f66eaf4d4f02c5420561b0303e7f21f6206c723bdd",
+      "bytes": 1423
+    },
+    {
+      "path": "bridge/manifest.json",
+      "sha256": "64c2ba20dd623c675a1911cf515393829644467fcb35cf01704896aabdb14626",
+      "bytes": 18876
+    },
+    {
+      "path": "bridge/create_overlay.py",
+      "sha256": "b394b2fff0ef5ce9472c179071f36d74cf0fb4da04f9b866ba51c81baa6ab192",
+      "bytes": 5776
+    },
+    {
+      "path": "bridge/isolated-cut-evidence.json",
+      "sha256": "a37803c590409882581a3e08a344fff387d9e1c63adc038ffabd96a9e68e445f",
+      "bytes": 961
+    },
+    {
+      "path": "overlay/memory_bridge.cpp",
+      "sha256": "259b6b220daa2362771c8d73a8abec5172d9e0d75d052384457298e722cc37ff",
+      "bytes": 67839
+    },
+    {
+      "path": "overlay/buffer_cache.cpp",
+      "sha256": "6b9cc129d1c26b897fed4e2458fa8d3ec852c8b5784314f14568cc46352ca0cf",
+      "bytes": 40408
+    },
+    {
+      "path": "overlay/texture_cache.cpp",
+      "sha256": "534b79dccc7020755845edd27d4bd799c73e6faaf13f6e9c9b7f7e012f39b920",
+      "bytes": 46195
+    },
+    {
+      "path": "overlay/liverpool.cpp",
+      "sha256": "a8db8ad7b12bb6d8980b0b1350059891a3c27a2978a4646b56e4b070d79b495e",
+      "bytes": 58568
+    },
+    {
+      "path": "overlay/page_manager.cpp",
+      "sha256": "5f065a7c24a0290f8f2c8be5249e427a651f0d9993afc222fecbd9bf91f5ab66",
+      "bytes": 10473
+    },
+    {
+      "path": "overlay/bridge-core-test.cpp",
+      "sha256": "1bf1e5877b1e973d2656daa5b4115c997831cbbbb9c4c59fc7bbe729c0e2eb55",
+      "bytes": 1249
+    },
+    {
+      "path": "overlay/guest_memory_access.cpp",
+      "sha256": "6e8ad35b9659f9aa5874724dbaf59b4d4fec765191ac98a6b9b41aabb5e160dd",
+      "bytes": 602
+    },
+    {
+      "path": "overlay/bank_kernel.cpp",
+      "sha256": "010b79fbb23dc32cbacd3ba5a4420932265bea9567aa1f8d46982f4c82585190",
+      "bytes": 727
+    },
+    {
+      "path": "overlay/closure-test.cpp",
+      "sha256": "3a47202bbc323fffa8bcf6ec7a6f26189503043668294f6ba5437ec90772c67c",
+      "bytes": 270
+    },
+    {
+      "path": "overlay/CLOSURE.md",
+      "sha256": "0e0407e6356505a04b441f51925198b63c7692094dc7e429ae1cd07c72c305a3",
+      "bytes": 1111
+    },
+    {
+      "path": "overlay/adaptation-evidence.json",
+      "sha256": "9aa23d6e82a3f1b868c464605bf1244251f8641d68f93200fabcbf38584610bb",
+      "bytes": 2905
+    },
+    {
+      "path": "overlay/unresolved-symbols.json",
+      "sha256": "3c3792518a7aa8e62f15d2b4bd989fb7bf272c7115685e2db7be10f73d602873",
+      "bytes": 11071
+    },
+    {
+      "path": "overlay/closure-sources.json",
+      "sha256": "f9f0c0e34a13ecaa0b95bf1ddfef5761275656efac8fb7c3a36a44b9387a9c32",
+      "bytes": 810
+    },
+    {
+      "path": "overlay/include/core/memory.h",
+      "sha256": "33305f6aed7632308cd893f192d71f191cf385eaf762ffee9471d9d5b2269318",
+      "bytes": 11375
+    },
+    {
+      "path": "overlay/include/video_core/buffer_cache/buffer.h",
+      "sha256": "b96b82cf99aa6e4f4de6ab0fff5a7a285491dd7ac4dbc77bba8b70d168e374b3",
+      "bytes": 7099
+    },
+    {
+      "path": "cmake-target/inject.cmake",
+      "sha256": "ed3865c021dd9201aec20292baa76b8da0c4058b6efa13e4fc1029c3e791d8d7",
+      "bytes": 1354
+    },
+    {
+      "path": "cmake-target/main.cpp",
+      "sha256": "c3fe6c4628aeddfb6e948d6d5348a756f63967e0dc2a0cb9719544843aa9661b",
+      "bytes": 3933
+    },
+    {
+      "path": "cmake-target/configure.cmd",
+      "sha256": "9ea26f561e5419af600f3bd68b81fa668d66b793a9fb641b8df336512a4fddeb",
+      "bytes": 575
+    },
+    {
+      "path": "cmake-target/build.cmd",
+      "sha256": "ee2249d1e38274106f9ca6b840561fee2c40aca572f0317a99f5292acdf034ef",
+      "bytes": 442
+    },
+    {
+      "path": "cmake-target/build-resumed.cmd",
+      "sha256": "b2cc354dabf82c69b56576284ca92d3a44337483f23800efb2c4249fc478749e",
+      "bytes": 571
+    },
+    {
+      "path": "cmake-target/build-headless.cmd",
+      "sha256": "ba59e4e242b536a8a7bb1e00681f29eb777ca4654f55554adc500def5e5d95c0",
+      "bytes": 579
+    },
+    {
+      "path": "cmake-target/build-diagnostic.cmd",
+      "sha256": "f784ff24d0a267aabc762bdf6f86b3d46a14aa3603cbb54e96789d693fae1c20",
+      "bytes": 583
+    },
+    {
+      "path": "cmake-target/run-mapping.py",
+      "sha256": "dad6aa60621ebf7d9be2002da55824496b7dea8283cbd65a68b39c918ffcf88c",
+      "bytes": 774
+    },
+    {
+      "path": "cmake-target/evidence.json",
+      "sha256": "17716a351b6d80ddbd624e50991c829860b2b974b58be13bcb79a6b6bcef5f8c",
+      "bytes": 2799
+    },
+    {
+      "path": "cmake-target/evidence-mapping.json",
+      "sha256": "dae0910bec3e56cfae27873d4d1c8a9d9ea3742f0a87a329a2a6a760328d2484",
+      "bytes": 7803
+    },
+    {
+      "path": "cmake-target/NEXT-BLOCKER.md",
+      "sha256": "68e32766ebe3a0c1c80848eac826d90a1ffc937a76400d00f10862a6c37c34df",
+      "bytes": 1302
+    },
+    {
+      "path": "cmake-target/fw450-shim.patch",
+      "sha256": "de3519272f58ddc3ea11f1be24537841ec1d175a2892a1d72a5a3df84e53a59c",
+      "bytes": 716
+    },
+    {
+      "path": "cmake-target/vk-instance-headless.patch",
+      "sha256": "9321a9a1c7accf709a0372b59664410356e25cf5bed02a25e4ddb6987ff149c8",
+      "bytes": 1366
+    },
+    {
+      "path": "cmake-target/vk_instance_headless.cpp",
+      "sha256": "f1affc8d7e25388645e727c08c06df07bdbb12863d83de9364dd083b6ca91c66",
+      "bytes": 39049
+    },
+    {
+      "path": "cmake-target/memory_bridge.cpp",
+      "sha256": "259b6b220daa2362771c8d73a8abec5172d9e0d75d052384457298e722cc37ff",
+      "bytes": 67839
+    },
+    {
+      "path": "cmake-target/guest_memory_access.cpp",
+      "sha256": "6e8ad35b9659f9aa5874724dbaf59b4d4fec765191ac98a6b9b41aabb5e160dd",
+      "bytes": 602
+    },
+    {
+      "path": "cmake-target/include/core/memory.h",
+      "sha256": "33305f6aed7632308cd893f192d71f191cf385eaf762ffee9471d9d5b2269318",
+      "bytes": 11375
+    },
+    {
+      "path": "cmake-target/fw450/include/common/elf_info.h",
+      "sha256": "84b06e3bc4c3609e638d5ef31e3d853afe83fb8ce6394d9a0e57555e84b9db53",
+      "bytes": 4874
+    },
+    {
+      "path": "overlay/diff-memory_bridge.cpp.patch",
+      "sha256": "a0b4f1d3c30d37fda060c2a959d698acb4d9e2e86be2f63598d8eef09e012dbf",
+      "bytes": 1563
+    },
+    {
+      "path": "overlay/diff-page_manager.cpp.patch",
+      "sha256": "ffc2ec5ef91e53f78e80b4abc95e04fc6fbf39753766237a5e74f984dcff56a3",
+      "bytes": 7845
+    },
+    {
+      "path": "overlay/diff-texture_cache.cpp.patch",
+      "sha256": "fbef0e76464794233dff4c07db9646f2c84d8f9b834644405d6065245032c0df",
+      "bytes": 1519
+    },
+    {
+      "path": "overlay/diff-buffer_cache.cpp.patch",
+      "sha256": "cdb1fecc67bc62b944601b6fc0c8a6d9a9271a968c8398f90481f557aaf3c70f",
+      "bytes": 4116
+    },
+    {
+      "path": "overlay/diff-include_core_memory.h.patch",
+      "sha256": "44aa70d06eed448628c421419b94171c3b963b40a15e812a6b4c89d3f5dccc3b",
+      "bytes": 1162
+    },
+    {
+      "path": "overlay/diff-include_video_core_buffer_cache_buffer.h.patch",
+      "sha256": "a46775ccd5987ff0d8d0cb2c6eb765cf38097b14492f57c551b1b4806ceb1b8c",
+      "bytes": 520
+    },
+    {
+      "path": "overlay/diff-liverpool.cpp.patch",
+      "sha256": "2c049beac7c96be83dc1984604c3e8068c674078d4cc3e356406b3f7cd1a7a3a",
+      "bytes": 2595
+    }
+  ]
+}

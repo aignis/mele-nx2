@@ -1,0 +1,7 @@
+# Corte aislado y construcci?n
+
+El test aislado `overlay/bridge-core-isolated.exe` se compil? con NDEBUG y enlaz? ?nicamente guest_memory_access y su test. Positivo salida 0; control negativo salida 1; comprobaciones expl?citas de callbacks incompletos y reset. Evidencia e identidades en `bridge/isolated-cut-evidence.json`. No ejercita MemoryManager ni Protect real.
+
+El Investigador informa construcci?n de MemoryManager con salida 0 en `out/inv-fastclear-link/REPORT.md`, mediante `closure-test4.exe`, un ?nico AddressSpace, shim ElfInfo FW_450 y tres hooks de rasterizer inertes. Es evidencia de construcci?n bajo ese entorno simulado, no de SDK real, coherencia GPU, mapeos o Protect. No se ha vuelto a ejecutar ni invocado m?todos con this nulo. El diagn?stico previo de ElfInfo sin inicializar es distinto de la reserva fallida en una segunda construcci?n; no se atribuye autom?ticamente a falta de commit.
+
+El enlace local con vk_rasterizer real fall? con 70 s?mbolos sin resolver; `overlay/closure-link.log` conserva el diagn?stico completo. Las fuentes individuales compilan; no acreditan enlace conjunto ni comportamiento. No hay banco visual ejecutado, readback ni PNG. Los cambios de overlay son prototipos no upstream; hashes y diffs en `overlay/adaptation-evidence.json`, y plan de integraci?n en `VISUAL-TARGET-SPEC.md`. Los artefactos del Investigador y su informe mantienen sus propios hashes y procedencia.

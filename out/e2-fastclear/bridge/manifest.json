@@ -1,0 +1,481 @@
+{
+  "status": "isolated test PASS; investigator constructor-only PASS with shims; visual target pending",
+  "worktree": "branch ref and reflog absent; historical worktree list already showed zero HEAD; packed-refs absent",
+  "compile": "memory_bridge-local.obj, page_manager-local.obj and bridge-core-test.obj compile",
+  "link_attempts": [
+    "overlay/bridge-core-link.log",
+    "overlay/bridge-core-link-v2.log"
+  ],
+  "note": "No Protect or GPU validation; see CUT-REPORT.md and VISUAL-TARGET-SPEC.md",
+  "files": [
+    {
+      "path": "bridge\\bridge-test.exe",
+      "sha256": "a76ef0a7e874a929f84b171c4efe6cf601e23cf203374b5f0e95702363a5c9d3"
+    },
+    {
+      "path": "bridge\\create_overlay.py",
+      "sha256": "b394b2fff0ef5ce9472c179071f36d74cf0fb4da04f9b866ba51c81baa6ab192"
+    },
+    {
+      "path": "bridge\\fastclear_memory.h",
+      "sha256": "dc7ee843d523b5b4064b0051d7faf0bfebeefe5a25808e328c53eed093eb901b"
+    },
+    {
+      "path": "bridge\\guest_memory.h",
+      "sha256": "cbc3a6153563fb6b3c11fd3518e2a4618f5efe7f83d2b65836d8435c047c4b6d"
+    },
+    {
+      "path": "bridge\\isolated-cut-evidence.json",
+      "sha256": "a37803c590409882581a3e08a344fff387d9e1c63adc038ffabd96a9e68e445f"
+    },
+    {
+      "path": "bridge\\test.cpp",
+      "sha256": "cb79b0a3d607d91b077095f66eaf4d4f02c5420561b0303e7f21f6206c723bdd"
+    },
+    {
+      "path": "overlay\\adaptation-evidence.json",
+      "sha256": "9aa23d6e82a3f1b868c464605bf1244251f8641d68f93200fabcbf38584610bb"
+    },
+    {
+      "path": "overlay\\address_space-local-build.log",
+      "sha256": "605bb06c3e00935b417786f4adf584f6b44b0fc2d9c595e4271fafb122766b5b"
+    },
+    {
+      "path": "overlay\\address_space-local.obj",
+      "sha256": "9b0f01024f951838267277024b7de8d87ab958538c41b252798c2a549be182ba"
+    },
+    {
+      "path": "overlay\\address_space-local.rsp",
+      "sha256": "5181f7194ed54a0edfdc5c1c39af64565bc6ef55e85570d84242017b9562fb24"
+    },
+    {
+      "path": "overlay\\audit.json",
+      "sha256": "2bc4b3f4e8d05ddab0471494022c241f4bb849815c73953b037bc5bb30d3deb9"
+    },
+    {
+      "path": "overlay\\bank_kernel-local-build.log",
+      "sha256": "698397182ce2399160fea714ffd234127844678e7877e0c52611caf019c5fbe8"
+    },
+    {
+      "path": "overlay\\bank_kernel-local.obj",
+      "sha256": "dbc416cdfe315c5ba42baa80da7967effd534bea409751c3ce86a7c6b6437109"
+    },
+    {
+      "path": "overlay\\bank_kernel-local.rsp",
+      "sha256": "c48d78540648d44a3eaa64b56baf59f3932e67548150bf2aee4af933a85a11aa"
+    },
+    {
+      "path": "overlay\\bank_kernel.cpp",
+      "sha256": "010b79fbb23dc32cbacd3ba5a4420932265bea9567aa1f8d46982f4c82585190"
+    },
+    {
+      "path": "overlay\\bridge-core-isolated.exe",
+      "sha256": "e852ae17cc2ab5856302eb740a4e6287378a77fcc9eaa8a9d25a03586f10547c"
+    },
+    {
+      "path": "overlay\\bridge-core-link-v2.log",
+      "sha256": "06753384423a54dec1e40f3ef167b1290ed8560b3c55f632f543190e51f51ba9"
+    },
+    {
+      "path": "overlay\\bridge-core-link.log",
+      "sha256": "db79be1857e20eeb1d73f837892aab2146571a52f025dd63d9dafec9d343ea8a"
+    },
+    {
+      "path": "overlay\\bridge-core-link.rsp",
+      "sha256": "418f133b720c149591a5d447b717a35013c3ac2e8940ddf9906bdeec34862d92"
+    },
+    {
+      "path": "overlay\\bridge-core-test-build.log",
+      "sha256": "9c5a4d7747028822a993254dd702655ed2da753a76072eebd0c1a0871505a533"
+    },
+    {
+      "path": "overlay\\bridge-core-test.cpp",
+      "sha256": "1bf1e5877b1e973d2656daa5b4115c997831cbbbb9c4c59fc7bbe729c0e2eb55"
+    },
+    {
+      "path": "overlay\\bridge-core-test.obj",
+      "sha256": "e2eff0c22e77c51f4c380162e2dcc29727d7d07c38187ff4e28a7408a7323c1d"
+    },
+    {
+      "path": "overlay\\bridge-core-test.rsp",
+      "sha256": "a4f4f687230abe31bf38ed26e2a8f78fe1ff9bb966d8f41540d34d1e31b93ec0"
+    },
+    {
+      "path": "overlay\\buffer_cache-build.log",
+      "sha256": "879499c069163eda012e9cfd341dd05696b223d837c42df8222468961395528d"
+    },
+    {
+      "path": "overlay\\buffer_cache-local-build.log",
+      "sha256": "383f8339b8d86c0ea81e8631276768ac892e3c0671cdce50e3016585b70359fe"
+    },
+    {
+      "path": "overlay\\buffer_cache-local.obj",
+      "sha256": "9e2942f00453dfb5c0a7d1d6a1c3d4ae67c932201673491e1c6fd46dbf139864"
+    },
+    {
+      "path": "overlay\\buffer_cache-local.rsp",
+      "sha256": "60bc783baa1ab2ceda24d838a86a0d4c948272bab22a474c14015fc58327e80f"
+    },
+    {
+      "path": "overlay\\buffer_cache.cpp",
+      "sha256": "6b9cc129d1c26b897fed4e2458fa8d3ec852c8b5784314f14568cc46352ca0cf"
+    },
+    {
+      "path": "overlay\\buffer_cache.obj",
+      "sha256": "b7663e03afd724181f933394eb23f223554226cc26e6d1e67a1ee68938e8d7a0"
+    },
+    {
+      "path": "overlay\\buffer_cache.rsp",
+      "sha256": "72ecb7968348e6ffb1704c202b70921f3fc039ec733e91c3769860075e03da0b"
+    },
+    {
+      "path": "overlay\\build-closure.cmd",
+      "sha256": "8129a77e1bea634f49387aa7803d51ef9dbea4dd790fa880ef405b1eada089b2"
+    },
+    {
+      "path": "overlay\\build-isolated.cmd",
+      "sha256": "07e6ad8ec282c08e80041fed5aad13c2f7bdd872d0ad1eff103d76ab622c0734"
+    },
+    {
+      "path": "overlay\\closure-link.log",
+      "sha256": "bba36d389846195aaf2fe314ba043c64b496d760b424a2f79a8f665739b385ca"
+    },
+    {
+      "path": "overlay\\closure-sources.json",
+      "sha256": "f9f0c0e34a13ecaa0b95bf1ddfef5761275656efac8fb7c3a36a44b9387a9c32"
+    },
+    {
+      "path": "overlay\\closure-test-local-build.log",
+      "sha256": "2476c8f29d97dfda95c08525abbd64fd2f14f74c5bc3b405034bcf484d15ae9d"
+    },
+    {
+      "path": "overlay\\closure-test-local.obj",
+      "sha256": "8b059f3f70cc16579f4530453b18b6548a39e6a8fafbcb2cc1db39890aecc8f8"
+    },
+    {
+      "path": "overlay\\closure-test-local.rsp",
+      "sha256": "e63e03952c3abfcf5f64573a8317268423f89d8c1324f5abed64e8d4497ead6e"
+    },
+    {
+      "path": "overlay\\closure-test.cpp",
+      "sha256": "3a47202bbc323fffa8bcf6ec7a6f26189503043668294f6ba5437ec90772c67c"
+    },
+    {
+      "path": "overlay\\CLOSURE.md",
+      "sha256": "0e0407e6356505a04b441f51925198b63c7692094dc7e429ae1cd07c72c305a3"
+    },
+    {
+      "path": "overlay\\compiler_platform-local-build.log",
+      "sha256": "2d807e103184ac64d5f9b88f587d79fa47fe2dcd9f796c204fd37b03c93b8520"
+    },
+    {
+      "path": "overlay\\compiler_platform-local.obj",
+      "sha256": "08aafe83c202016dd0cc36ded87271b24ac665bf22e0f4476dff7715b1d75777"
+    },
+    {
+      "path": "overlay\\compiler_platform-local.rsp",
+      "sha256": "c3ff6494a1f9b9eaee9eab1693f8d71db94fc05152d96961d6a342243c6d4491"
+    },
+    {
+      "path": "overlay\\diff-buffer_cache.cpp.patch",
+      "sha256": "cdb1fecc67bc62b944601b6fc0c8a6d9a9271a968c8398f90481f557aaf3c70f"
+    },
+    {
+      "path": "overlay\\diff-include_core_memory.h.patch",
+      "sha256": "44aa70d06eed448628c421419b94171c3b963b40a15e812a6b4c89d3f5dccc3b"
+    },
+    {
+      "path": "overlay\\diff-include_video_core_buffer_cache_buffer.h.patch",
+      "sha256": "a46775ccd5987ff0d8d0cb2c6eb765cf38097b14492f57c551b1b4806ceb1b8c"
+    },
+    {
+      "path": "overlay\\diff-liverpool.cpp.patch",
+      "sha256": "2c049beac7c96be83dc1984604c3e8068c674078d4cc3e356406b3f7cd1a7a3a"
+    },
+    {
+      "path": "overlay\\diff-memory_bridge.cpp.patch",
+      "sha256": "a0b4f1d3c30d37fda060c2a959d698acb4d9e2e86be2f63598d8eef09e012dbf"
+    },
+    {
+      "path": "overlay\\diff-page_manager.cpp.patch",
+      "sha256": "ffc2ec5ef91e53f78e80b4abc95e04fc6fbf39753766237a5e74f984dcff56a3"
+    },
+    {
+      "path": "overlay\\diff-texture_cache.cpp.patch",
+      "sha256": "fbef0e76464794233dff4c07db9646f2c84d8f9b834644405d6065245032c0df"
+    },
+    {
+      "path": "overlay\\error-local-build.log",
+      "sha256": "62aa850dfd370252751c501f88b2e630731bff7c362e4edfa1329d411319ef6d"
+    },
+    {
+      "path": "overlay\\error-local.obj",
+      "sha256": "f8bdf5db627500bacfe95702f30f1f58faf12cf7d3fdc4cf257c2db1808f73b1"
+    },
+    {
+      "path": "overlay\\error-local.rsp",
+      "sha256": "1d4484ed30d21f81a71934fe9f3a6b00025ef3442af83042cb5b2497bae15a9d"
+    },
+    {
+      "path": "overlay\\frozen-include-provenance.json",
+      "sha256": "c5f09ba156a3e8c15c0789f44d3a131a2416efa7cd2655c20198d7dd391e0f0f"
+    },
+    {
+      "path": "overlay\\guest-memory-access-build.log",
+      "sha256": "2476c8f29d97dfda95c08525abbd64fd2f14f74c5bc3b405034bcf484d15ae9d"
+    },
+    {
+      "path": "overlay\\guest-memory-access.rsp",
+      "sha256": "24685bca93a2c2f73c174d038f66e94be9360155d157f934fabc03fe1f8bd539"
+    },
+    {
+      "path": "overlay\\guest_memory_access-local-build.log",
+      "sha256": "2476c8f29d97dfda95c08525abbd64fd2f14f74c5bc3b405034bcf484d15ae9d"
+    },
+    {
+      "path": "overlay\\guest_memory_access-local.obj",
+      "sha256": "44784e7d3f04fd41aa3120ca10564bd176a4e4730a6c38f82790355fbbc30854"
+    },
+    {
+      "path": "overlay\\guest_memory_access-local.rsp",
+      "sha256": "74e069d18da1b0c13ae7956226e2e6487063130421639f6ef7e73f71354284af"
+    },
+    {
+      "path": "overlay\\guest_memory_access.cpp",
+      "sha256": "6e8ad35b9659f9aa5874724dbaf59b4d4fec765191ac98a6b9b41aabb5e160dd"
+    },
+    {
+      "path": "overlay\\guest_memory_access.obj",
+      "sha256": "e3122d000886d8726c019f3046ddd382ee396af472290428b838484ccdc51245"
+    },
+    {
+      "path": "overlay\\include\\core\\debug_state.h",
+      "sha256": "fc065d0d3d46ed11462840bacbaeb294afa114981c6c1a91bacd5867cdcd79d7"
+    },
+    {
+      "path": "overlay\\include\\core\\emulator_settings.h",
+      "sha256": "a04023ffc915aa3bfc80381aee62cec22e6a9ed1970114a0a8cf7ce8ac7c3692"
+    },
+    {
+      "path": "overlay\\include\\core\\memory.h",
+      "sha256": "33305f6aed7632308cd893f192d71f191cf385eaf762ffee9471d9d5b2269318"
+    },
+    {
+      "path": "overlay\\include\\shader_recompiler\\info.h",
+      "sha256": "d2a9cf4b977e9bfd289daeaff1a24651e46c2cd46858b627ccc91c673fbd85b1"
+    },
+    {
+      "path": "overlay\\include\\video_core\\amdgpu\\pm4_cmds.h",
+      "sha256": "40b7d99c53dc1ac8ea0e4aaa5b5ce5c9c597699b9bd34c9406815cf0a404ec25"
+    },
+    {
+      "path": "overlay\\include\\video_core\\amdgpu\\regs_shader.h",
+      "sha256": "043204aa3fdb178e2ac5aab466b53bab848d865ff090df76a843ad17a251a227"
+    },
+    {
+      "path": "overlay\\include\\video_core\\buffer_cache\\buffer.h",
+      "sha256": "b96b82cf99aa6e4f4de6ab0fff5a7a285491dd7ac4dbc77bba8b70d168e374b3"
+    },
+    {
+      "path": "overlay\\include\\video_core\\buffer_cache\\buffer_cache.h",
+      "sha256": "852a8cd0fc6db2f649ef4f7e93de2fdf03e72608ea5cc28c216f93eab9fe3065"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\color_to_ms_depth_frag.h",
+      "sha256": "d34a81547222c7398b96626c7eb0ae12664e60e226aa565484ba40881b9cacb5"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\detilers\\display_micro_64bpp_comp.h",
+      "sha256": "390c78b7e5f382b29e78ec07b26e40bc039322166c7d7f7e081197bbb184dc0f"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\detilers\\macro_32bpp_comp.h",
+      "sha256": "f3f97a203f4af58a82840232f34f9154cf22b819f224d36d6ed06ad2b4c4151b"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\detilers\\macro_64bpp_comp.h",
+      "sha256": "b3129444e2e7602af282f9fb476bf372091d633de1abbd813f78dc2e538d7f8d"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\detilers\\macro_8bpp_comp.h",
+      "sha256": "bcf3b6b539c1d50f4b94889abb659661b53931cb3e71be0175a18a79c1c67e38"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\detilers\\micro_128bpp_comp.h",
+      "sha256": "7265d5787a09a54f7525e5c8b5b142c5e1b27ce81f6bfba50aec904df8e532c3"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\detilers\\micro_16bpp_comp.h",
+      "sha256": "20ba72324045e4c9b53489e71c95a5288b054d97e938595e857849f1d392e881"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\detilers\\micro_32bpp_comp.h",
+      "sha256": "c13c67bac130d5e6986cfbf86ff5d7093cb4371db395d4c42f2d461d350e7641"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\detilers\\micro_64bpp_comp.h",
+      "sha256": "a57cd8f3560e89c43a674c63e02f2c1eee216984470b61bfdcb14844ed942786"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\detilers\\micro_8bpp_comp.h",
+      "sha256": "cd7efe93e7153a88b40ee0774faf4bad28084815cbef65855d271505cc2b0f57"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\fault_buffer_process_comp.h",
+      "sha256": "8cf499006550c62beb498ff1f5f8ba452b64c512c40bb7a387fda011dc4cc55e"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\fs_tri_vert.h",
+      "sha256": "27daabd22cc787b1dd92b3f2d80cfe8fc2543808a80973bb33b68d7e2404a193"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\fsr_comp.h",
+      "sha256": "466cd1a7db9b95fbffeaad1e25de187bea5562bddfddf94b971d1822a5ab74fb"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\ms_image_blit_frag.h",
+      "sha256": "1ff8426909e86863df7682ebbf2c81ed6c0f59333aad120ebe7fb639d296a5a4"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\post_process_frag.h",
+      "sha256": "12c501679515cbff2188a2efbdfcf31dd64162814c71fd32038a9989cfae4d02"
+    },
+    {
+      "path": "overlay\\include\\video_core\\host_shaders\\tiling_comp.h",
+      "sha256": "f51d299c05ce32bfa93626b458ec6da200f2803e3c391c535bf37b9054d3ea84"
+    },
+    {
+      "path": "overlay\\link-closure.cmd",
+      "sha256": "8d8332533eb1d6a0d834bddf082ab75fc6fef5949d75209ae616e2c439dbd122"
+    },
+    {
+      "path": "overlay\\liverpool-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "overlay\\liverpool-local-build.log",
+      "sha256": "9bcdb7bc8e792e79f932983d5eef8d2dba458af88ce0d3552c77e7e9e612dd5b"
+    },
+    {
+      "path": "overlay\\liverpool-local.obj",
+      "sha256": "0c043af277790e0c4dfee9889d5673ac8fe8c969ffec8a3c634d01d570e80a62"
+    },
+    {
+      "path": "overlay\\liverpool-local.rsp",
+      "sha256": "5ca7097e12d1058ad266e47d9f284d6e13e0c25a70bfd493818b2dbd5d4285ea"
+    },
+    {
+      "path": "overlay\\liverpool.cpp",
+      "sha256": "a8db8ad7b12bb6d8980b0b1350059891a3c27a2978a4646b56e4b070d79b495e"
+    },
+    {
+      "path": "overlay\\liverpool.obj",
+      "sha256": "d969f238b4eafca927900a2299c8527ae1d78fc3e18c9bf075c562ea33b43f4f"
+    },
+    {
+      "path": "overlay\\liverpool.rsp",
+      "sha256": "26000851e88f8caca077563a5ec6eb87d7b2dae2956914a5502c54221fad15ea"
+    },
+    {
+      "path": "overlay\\memory_bridge-build.log",
+      "sha256": "61aba2ff78a65a3a4e0fa8175c61ac4be7aba0ac5155624b222835757b866205"
+    },
+    {
+      "path": "overlay\\memory_bridge-local-build.log",
+      "sha256": "8df54de1961e830aa7a276e59513c41724589e0e307727e578608e685ee2c1a6"
+    },
+    {
+      "path": "overlay\\memory_bridge-local.obj",
+      "sha256": "c19d48d44a0619ee6f1e94ffcdace70bb3bb3411219c6574f917a841bcd16680"
+    },
+    {
+      "path": "overlay\\memory_bridge-local.rsp",
+      "sha256": "351d9815323ec81eb8834c17d1933a91b33be7db1a48f0146fcc8e9cd55e0d43"
+    },
+    {
+      "path": "overlay\\memory_bridge.cpp",
+      "sha256": "259b6b220daa2362771c8d73a8abec5172d9e0d75d052384457298e722cc37ff"
+    },
+    {
+      "path": "overlay\\memory_bridge.rsp",
+      "sha256": "6d14cf841af3668682e78ac95085869542a9f649cf13a3ddbc3f5a4b7979a7de"
+    },
+    {
+      "path": "overlay\\page_manager-local-build.log",
+      "sha256": "c4de67356f710947cc94d9d247188884f357c75c37dfb691d18f6e5e5a861cd8"
+    },
+    {
+      "path": "overlay\\page_manager-local.obj",
+      "sha256": "48b6a33992f2de273da4929af795f329c43f31d21f248127e617afc9370d99a1"
+    },
+    {
+      "path": "overlay\\page_manager-local.rsp",
+      "sha256": "d5a2444b79387911e36d9b1e2cd332e1a53824c1d411c71a60194a2f16726d3d"
+    },
+    {
+      "path": "overlay\\page_manager.cpp",
+      "sha256": "5f065a7c24a0290f8f2c8be5249e427a651f0d9993afc222fecbd9bf91f5ab66"
+    },
+    {
+      "path": "overlay\\texture_cache-build.log",
+      "sha256": "0b0125a4625d4fe079e820e24940921db9586c2e5cd08caed83fbc8744366f70"
+    },
+    {
+      "path": "overlay\\texture_cache-local-build.log",
+      "sha256": "5c8405982cfa7601cbb002e0a1e4cd0295e09e0accf076da81ad3cbbf6ac8291"
+    },
+    {
+      "path": "overlay\\texture_cache-local.obj",
+      "sha256": "a1d16662f7bf5626735adca5b71647f5fffc9d210f3e3e3c46326550de76e9cb"
+    },
+    {
+      "path": "overlay\\texture_cache-local.rsp",
+      "sha256": "9f49dacc1afbd086fa9925ae98b1ea312065eb222a98c22df26e98fe1b06aaea"
+    },
+    {
+      "path": "overlay\\texture_cache.cpp",
+      "sha256": "534b79dccc7020755845edd27d4bd799c73e6faaf13f6e9c9b7f7e012f39b920"
+    },
+    {
+      "path": "overlay\\texture_cache.rsp",
+      "sha256": "6ccd5b273a907b0f4b103e1ee2a913b3b092aeff249e487599bd1996b88597e2"
+    },
+    {
+      "path": "overlay\\unresolved-symbols.json",
+      "sha256": "3c3792518a7aa8e62f15d2b4bd989fb7bf272c7115685e2db7be10f73d602873"
+    },
+    {
+      "path": "overlay\\vk_rasterizer-local-build.log",
+      "sha256": "dae24502c85127befecdd7f1dd6fb440d34c3154103e522369a26b2b5be0be6e"
+    },
+    {
+      "path": "overlay\\vk_rasterizer-local.obj",
+      "sha256": "0b8b7018270d7c88cd26f41f9570eaca1ae5a447777680a111eee99035dbfe04"
+    },
+    {
+      "path": "overlay\\vk_rasterizer-local.rsp",
+      "sha256": "36bd741ace66867212297146df01dcb17155aa6f370ea29fdd79acb769e56e3a"
+    },
+    {
+      "path": "CUT-REPORT.md",
+      "sha256": "e6186ab05f54b497ae166a16b9b13753db8b2cf9c54e22c6761dfe3e77d1ceac"
+    },
+    {
+      "path": "VISUAL-TARGET-SPEC.md",
+      "sha256": "edc87df6cbdd005afb14993e508df327812abc94c6a4b5456dd5416ef0a0b8e4"
+    }
+  ],
+  "ndebug_test": {
+    "command": "clang++ -DNDEBUG -std=c++20 bridge/test.cpp -o bridge/bridge-test.exe",
+    "positive": "BRIDGE_PASS reads=2 writes=3 rejected=12, exit 0",
+    "negative": "bridge-test.exe negative: FAIL case=negative_control condition=argc==1, exit 1"
+  },
+  "unresolved": "overlay/unresolved-symbols.json; first log truncated by linker; second captures 18; providers are source candidates, not full closure",
+  "core_test": "checks explicit under NDEBUG, compiled only; no third link attempt",
+  "closure": "overlay/CLOSURE.md",
+  "documentation": [
+    "CUT-REPORT.md",
+    "VISUAL-TARGET-SPEC.md",
+    "overlay/adaptation-evidence.json"
+  ]
+}

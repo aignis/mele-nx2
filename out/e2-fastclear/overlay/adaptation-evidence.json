@@ -1,0 +1,58 @@
+[
+  {
+    "local": "memory_bridge.cpp",
+    "local_sha256": "259b6b220daa2362771c8d73a8abec5172d9e0d75d052384457298e722cc37ff",
+    "upstream": "core/memory.cpp",
+    "upstream_sha256": "cda7f9aa2d48a7ec4fec69c3c2e49b196f91382bda3743f74c5c3aaeb6d3ab3e",
+    "diff": "diff-memory_bridge.cpp.patch",
+    "diff_sha256": "a0b4f1d3c30d37fda060c2a959d698acb4d9e2e86be2f63598d8eef09e012dbf"
+  },
+  {
+    "local": "page_manager.cpp",
+    "local_sha256": "5f065a7c24a0290f8f2c8be5249e427a651f0d9993afc222fecbd9bf91f5ab66",
+    "upstream": "video_core/page_manager.cpp",
+    "upstream_sha256": "7a7a11ad5c8eeb3722c290a38184849d0e1a97fc40a0c2f1cb83742f8af84647",
+    "diff": "diff-page_manager.cpp.patch",
+    "diff_sha256": "ffc2ec5ef91e53f78e80b4abc95e04fc6fbf39753766237a5e74f984dcff56a3"
+  },
+  {
+    "local": "texture_cache.cpp",
+    "local_sha256": "534b79dccc7020755845edd27d4bd799c73e6faaf13f6e9c9b7f7e012f39b920",
+    "upstream": "video_core/texture_cache/texture_cache.cpp",
+    "upstream_sha256": "9e026b88912f4ec0f31ba3db2b9bb9e73878716378ada90ce7ea447dc662819d",
+    "diff": "diff-texture_cache.cpp.patch",
+    "diff_sha256": "fbef0e76464794233dff4c07db9646f2c84d8f9b834644405d6065245032c0df"
+  },
+  {
+    "local": "buffer_cache.cpp",
+    "local_sha256": "6b9cc129d1c26b897fed4e2458fa8d3ec852c8b5784314f14568cc46352ca0cf",
+    "upstream": "video_core/buffer_cache/buffer_cache.cpp",
+    "upstream_sha256": "46a497bb52ad5cadb8959520831f9b61e0a0a0dd0330241e654914d79ab0d43b",
+    "diff": "diff-buffer_cache.cpp.patch",
+    "diff_sha256": "cdb1fecc67bc62b944601b6fc0c8a6d9a9271a968c8398f90481f557aaf3c70f"
+  },
+  {
+    "local": "include/core/memory.h",
+    "local_sha256": "33305f6aed7632308cd893f192d71f191cf385eaf762ffee9471d9d5b2269318",
+    "upstream": "core/memory.h",
+    "upstream_sha256": "6fb01c2c1c19c99df35ba2ca657b26de869228aa2e9544f11cb1b07bc7f46169",
+    "diff": "diff-include_core_memory.h.patch",
+    "diff_sha256": "44aa70d06eed448628c421419b94171c3b963b40a15e812a6b4c89d3f5dccc3b"
+  },
+  {
+    "local": "include/video_core/buffer_cache/buffer.h",
+    "local_sha256": "b96b82cf99aa6e4f4de6ab0fff5a7a285491dd7ac4dbc77bba8b70d168e374b3",
+    "upstream": "video_core/buffer_cache/buffer.h",
+    "upstream_sha256": "056a9848da7b6837eea1612958a0c95b4d89937e6b9ebdff41adfffae07d003b",
+    "diff": "diff-include_video_core_buffer_cache_buffer.h.patch",
+    "diff_sha256": "a46775ccd5987ff0d8d0cb2c6eb765cf38097b14492f57c551b1b4806ceb1b8c"
+  },
+  {
+    "local": "liverpool.cpp",
+    "local_sha256": "a8db8ad7b12bb6d8980b0b1350059891a3c27a2978a4646b56e4b070d79b495e",
+    "upstream": "video_core/amdgpu/liverpool.cpp",
+    "upstream_sha256": "a9aaca4c8ce2313c98882b087759d13b1d7777d700479ef8f95b83ccb1654673",
+    "diff": "diff-liverpool.cpp.patch",
+    "diff_sha256": "2c049beac7c96be83dc1984604c3e8068c674078d4cc3e356406b3f7cd1a7a3a"
+  }
+]
