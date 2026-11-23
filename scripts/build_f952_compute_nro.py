@@ -2,7 +2,7 @@
 Run in WSL. Guest GCN and host GLSL translate on ARM64; no precompiled guest SPIR-V input.
 """
 from pathlib import Path
-import argparse,concurrent.futures,difflib,hashlib,json,re,shutil,subprocess,sys,time
+import argparse,concurrent.futures,difflib,hashlib,json,os,re,shutil,subprocess,sys,time
 from f952_compute_cache_overlay import generate
 from f952_checked_source import CheckedSource, AUDIT
 from f952_compute_overlay_checks import verify_effective
@@ -10,6 +10,8 @@ from f952_inline_srt_portable import body
 p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--jobs',type=int,default=3);p.add_argument('--compile-only',action='store_true');p.add_argument('--only');p.add_argument('--generate-only',action='store_true');a=p.parse_args()
 r=Path(__file__).resolve().parents[1];s=r/'out/e3-nonsparse-source/coherent';o=a.out.resolve();assert r/'out' in o.parents;o.mkdir(parents=True,exist_ok=True);inc,generated=generate(r,s,o)
 u=Path('/mnt/c/src/shadPS4');dev=Path('/opt/devkitpro');cc=dev/'devkitA64/bin/aarch64-none-elf-g++'
+os.environ['DEVKITPRO']=str(dev)
+os.environ['DEVKITA64']=str(dev/'devkitA64')
 def save(path,text):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(str(text))
 def winpath(x):x=x.replace('\\','/');return '/mnt/'+x[0].lower()+x[2:] if len(x)>2 and x[1]==':' else x
 # The source snapshots and historical flag records contain absolute Windows paths;
@@ -44,6 +46,7 @@ x=x.replace('return std::filesystem::current_path().string();','return "sdmc:/";
 # A dedicated target build identity, tied to source inputs and compile settings.
 compiler_version=subprocess.check_output([str(cc),'--version'],text=True)
 save(o/'compiler-version.txt',compiler_version)
+save(o/'build-environment.json',json.dumps({name:os.environ[name] for name in ['DEVKITPRO','DEVKITA64']},indent=2))
 inputs=[*sorted((r/'renderer/offscreen').glob('f952_compute*')),r/'renderer/offscreen/guest_memory.h',r/'renderer/replay/sha256.h',Path(__file__),r/'scripts/f952_compute_cache_overlay.py',r/'scripts/f952_checked_source.py',r/'scripts/f952_compute_overlay_checks.py',r/'scripts/f952_inline_srt_portable.py',r/'out/e3-nonsparse-source/source-manifest.json']
 h=hashlib.sha256(json.dumps(flags).encode())
 for item in inputs:h.update(str(item.relative_to(r)).encode()+b'\0'+hashlib.sha256(item.read_bytes()).digest())
@@ -114,4 +117,4 @@ for cmd in [[sys.executable,str(r/'scripts/patch_replay_libgcc.py'),str(o/'ME1-C
  with (o/'post-link.txt').open('a') as log:log.write(json.dumps(cmd)+'\n'+proc.stdout+proc.stderr)
  proc.check_returncode()
 cmd=[sys.executable,str(r/'scripts/check_nro.py'),str(o/'ME1-CACHE-F952.nro'),str(o/'ME1-CACHE-F952-patched.elf')];proc=subprocess.run(cmd,capture_output=True,text=True);save(o/'static.txt',proc.stdout+proc.stderr);proc.check_returncode()
-manifest=dict(build_id=identity,upstream_revision='f952ac205b8b31f52e47c37a15e0b22b9558f2aa',switch_executed=False,guest_translation_on_ARM64=True,compile_units=rows,compiler_version=compiler_version,source_revision=subprocess.check_output(['git','-C',str(r),'rev-parse','HEAD'],text=True).strip(),link_command=link_command,files=[dict(path=str(x),sha256=hashlib.sha256(x.read_bytes()).hexdigest()) for x in [*inputs,o/'ME1-CACHE-F952.nro',o/'ME1-CACHE-F952.elf',o/'ME1-CACHE-F952-patched.elf',o/'static.txt',o/'post-link.txt',o/'link-command.json',dev/'portlibs/switch2/lib/libouncevk.a']]);save(o/'results.json',json.dumps(manifest,indent=2));print('NRO_STATIC_PASS',identity,flush=True)
+manifest=dict(build_id=identity,upstream_revision='f952ac205b8b31f52e47c37a15e0b22b9558f2aa',switch_executed=False,guest_translation_on_ARM64=True,compile_units=rows,compiler_version=compiler_version,source_revision=subprocess.check_output(['git','-C',str(r),'rev-parse','HEAD'],text=True).strip(),link_command=link_command,files=[dict(path=str(x),sha256=hashlib.sha256(x.read_bytes()).hexdigest()) for x in [*inputs,o/'ME1-CACHE-F952.nro',o/'ME1-CACHE-F952.elf',o/'ME1-CACHE-F952-patched.elf',o/'static.txt',o/'post-link.txt',o/'link-command.json',o/'build-environment.json',dev/'portlibs/switch2/lib/libouncevk.a']]);save(o/'results.json',json.dumps(manifest,indent=2));print('NRO_STATIC_PASS',identity,flush=True)
