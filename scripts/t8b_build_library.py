@@ -1,7 +1,7 @@
 """Package validated f952 objects plus real ABI adapter, compile and link a nonexecuted bank."""
 from pathlib import Path
 import subprocess,json,hashlib,os,shutil
-project=Path(__file__).resolve().parents[1];base=Path.home()/'e3-t8-videocore-20261123';up=Path.home()/'e3-t5-f952-20261123/upstream';root=Path.home()/'e3-t8b-nodrain-library-20261123';root.mkdir(exist_ok=True)
+project=Path(__file__).resolve().parents[1];base=Path.home()/'e3-t8-videocore-20261123';up=Path.home()/'e3-t5-f952-20261123/upstream';root=Path.home()/'e3-t8b-tlsfix-library-20261123';root.mkdir(exist_ok=True)
 config=json.loads((base/'toolchain-flags.json').read_text());cc=config['cc'];prefix='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-';env=os.environ.copy();env.update(DEVKITPRO='/opt/devkitpro',DEVKITA64='/opt/devkitpro/devkitA64')
 commands=[]
 def run(cmd,label,input=None):
@@ -24,7 +24,7 @@ for name in ['backend.cpp','link_bank.cpp','lift_videocore_abi.h']:shutil.copy2(
 abi_flags=config['flags']+['-D__SWITCH2__','-include',str(base/'include/t8_guest_memory.h'),'-I'+str(abi)]
 for source in ['backend.cpp','link_bank.cpp']:run([cc,*abi_flags,'-c',abi/source,'-o',root/(source+'.o')],source+'-compile')
 objects.append(root/'backend.cpp.o');libs=[];excluded_libraries=[]
-for lib in sorted((base/'glslang').rglob('*.a')):
+for lib in sorted((Path.home()/'e3-t8b-tlsfix-20261123/glslang').rglob('*.a')):
  members=run([prefix+'ar','t',lib],'members-'+lib.name).splitlines()
  if members==['stub.o']:excluded_libraries.append(str(lib))
  else:libs.append(lib)
@@ -43,4 +43,5 @@ undefined=run([prefix+'nm','-u',elf],'bank-undefined');assert not undefined.stri
 defs=(root/'defined-symbols.log').read_text();required=['lift_vc_init','lift_vc_register_buffers','lift_vc_submit_gfx','lift_vc_present','lift_vc_invalidate_memory','lift_vc_shutdown']
 for symbol in required:assert any(line.startswith(symbol+' T ') for line in defs.splitlines()),symbol
 summary=dict(upstream='f952ac205b8b31f52e47c37a15e0b22b9558f2aa',abi_source='74fafc6096b9fe0b304e1869709409d149c2f727',objects117=inventory,auxiliary_objects=[str(p) for p in objects[117:]],glslang_libraries=[str(p) for p in libs],excluded_stub_only_libraries=excluded_libraries,toolchain=config,abi_flags=abi_flags,archive=str(archive),archive_bytes=archive.stat().st_size,archive_sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),six_abi_defined=required,bank_undefined=[],executed=False,accepted_nro_sha256_before=accepted_hash,accepted_nro_sha256_after=hashlib.sha256(accepted.read_bytes()).hexdigest())
+run(['python3',project/'scripts/t8b_audit_switch_tls.py',archive,root/'tls-audit.json','--require-clean'],'tls-audit')
 assert summary['accepted_nro_sha256_before']==summary['accepted_nro_sha256_after'];(root/'summary.json').write_text(json.dumps(summary,indent=2));print('ARCHIVE_READY',summary['archive_bytes'],summary['archive_sha256'],flush=True)

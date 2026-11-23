@@ -1,7 +1,7 @@
 """Record archive closure/provenance without rebuilding or executing anything."""
 from pathlib import Path
 import json,hashlib,subprocess
-root=Path.home()/'e3-t8b-nodrain-library-20261123';base=Path.home()/'e3-t8-videocore-20261123';u=Path.home()/'e3-t5-f952-20261123/upstream';s=json.loads((root/'summary.json').read_text())
+root=Path.home()/'e3-t8b-tlsfix-library-20261123';base=Path.home()/'e3-t8-videocore-20261123';u=Path.home()/'e3-t5-f952-20261123/upstream';s=json.loads((root/'summary.json').read_text())
 def symbols(path):
  result=set()
  for line in path.read_text().splitlines():
@@ -16,5 +16,5 @@ s['auxiliary_inputs']=[dict(path=p,sha256=hashlib.sha256(Path(p).read_bytes()).h
 s['glslang_inputs']=[dict(path=p,sha256=hashlib.sha256(Path(p).read_bytes()).hexdigest()) for p in s['glslang_libraries']]
 s['source_revisions']={str(path):subprocess.run(['git','-C',str(path),'rev-parse','HEAD'],capture_output=True,text=True,check=True).stdout.strip() for path in [u,u/'externals/glslang',u/'externals/sirit']}
 s['compiler_version']=subprocess.run([s['toolchain']['cc'],'--version'],capture_output=True,text=True,check=True).stdout
-s['prior_build_commands']={name:json.loads(path.read_text()) for name,path in [('adapter',base/'adapter-build/results.json'),('support',base/'support/results.json'),('glslang',base/'glslang/results.json')]}
+s['prior_build_commands']={name:json.loads(path.read_text()) for name,path in [('adapter',base/'adapter-build/results.json'),('support',base/'support/results.json'),('glslang',Path.home()/'e3-t8b-tlsfix-20261123/glslang/results.json')]}
 assert s['no_main_in_archive'] and s['no_heap_override_in_archive'];(root/'summary.json').write_text(json.dumps(s,indent=2));print('defined',len(defined),'external_pending',len(pending),'bank_pending',s['bank_undefined']);print('archive',s['archive_bytes'],s['archive_sha256'])
