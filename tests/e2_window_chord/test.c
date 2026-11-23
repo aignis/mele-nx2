@@ -21,6 +21,6 @@ int main(void){uint8_t data[123]={0};
  assert(!lift_exit_chord_update(3,0,1,2,1) && held_arg && !pressed_arg);
  assert(!lift_exit_chord_update(3,3,1,2,0) && !connected_arg);
  lift_gfx_install(data,sizeof data,0);assert(initialized==1 && step==4);lift_vc_bridge_stop();
- step=0;dim_result=9;lift_gfx_install(data,sizeof data,0);assert(step==3 && initialized==1);
- step=0;dim_result=0;crop_result=7;lift_gfx_install(data,sizeof data,0);assert(step==3 && initialized==1);
+ step=0;dim_result=9;lift_gfx_install(data,sizeof data,0);assert(step==4 && initialized==2);lift_vc_bridge_stop();
+ step=0;dim_result=0;crop_result=7;lift_gfx_install(data,sizeof data,0);assert(step==4 && initialized==3);lift_vc_bridge_stop();
  puts("WINDOW_CHORD_PASS");return 0;}

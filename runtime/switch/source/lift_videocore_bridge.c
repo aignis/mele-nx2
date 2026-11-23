@@ -133,7 +133,8 @@ void lift_gfx_install(const uint8_t *guest,uint64_t size,uint32_t present_frames
     Result dimensions_rc = nwindowSetDimensions(nw,1920,1080);
     Result crop_rc = nwindowSetCrop(nw,0,0,0,0);
     fprintf(stderr,"LIFT_VC_WINDOW dimensions_rc=0x%x crop_rc=0x%x\n",(unsigned)dimensions_rc,(unsigned)crop_rc);
-    if (R_FAILED(dimensions_rc) || R_FAILED(crop_rc)) return;
+    if (R_FAILED(dimensions_rc) || R_FAILED(crop_rc))
+        fprintf(stderr,"LIFT_VC_WINDOW_WARNING using swapchain extent fallback\n");
     if (lift_vc_bridge_start(nw,1920,1080,(void *)guest,(size_t)size)) {
         fprintf(stderr,"LIFT_VC_INIT_FAILED\n"); return;
     }
