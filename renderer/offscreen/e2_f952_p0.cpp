@@ -10,6 +10,7 @@
 #include <vk_mem_alloc.h>
 #include <png.h>
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
 #include <stdexcept>
 #include <vector>
@@ -35,7 +36,9 @@ int main(int argc, char** argv) {
   struct Release { VmaAllocator a; VkBuffer b; VmaAllocation m; ~Release(){vmaDestroyBuffer(a,b,m);} } release{instance.GetAllocator(),b,allocation};
   VkMemoryPropertyFlags mem{}; vmaGetAllocationMemoryProperties(instance.GetAllocator(),allocation,&mem);
   printf("STAGING memory_flags=0x%x mapped=%u\n",mem,unsigned(ai.pMappedData!=nullptr));
+  std::memset(ai.pMappedData, 0xA5, 16384);
   vk::ClearValue clear{}; clear.color=vk::ClearColorValue(std::array<float,4>{1.0f,0.0f,0.0f,1.0f});
+  if (std::getenv("E2_P0_GPU_NEGATIVE")) clear.color=vk::ClearColorValue(std::array<float,4>{0.0f,1.0f,0.0f,1.0f});
   image.Clear(clear,{});
   auto result=E3::ReadLinearRgba8(scheduler,image,{vk::Buffer(b),std::span<u8>((u8*)ai.pMappedData,16384),vk::MemoryPropertyFlags(mem)});
   if (std::getenv("E2_P0_NEGATIVE")) result[0]^=1;
