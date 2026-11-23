@@ -2358,7 +2358,7 @@ E2's generator/backend fixes are not imported:the protected generator,backend,
 Step1 ASM/header and spin source match c005d38b byte for byte.
 
 
-## E1 Step3a - TLS scheduler state and native waits (validation)
+## E1 Step3a - TLS scheduler state and native waits (PASS)
 
 Isolated e1/t8-step3a-tls-condvar from5f5dfbf0. Current slot,HLE depth and
 shared-owner quota now use OS-thread TLS;cooperative fibers retain per-slot HLE
@@ -2373,7 +2373,46 @@ exit publishes and wakes joiners before terminating its OS thread. Cooperative
 iteration/yield semantics remain the default. POSIX deadlines use the existing
 guest realtime epoch;Sce timed pthread operations use relative microseconds.
 
-Real pthread contracts and CPU reentry/spin contracts pass initial controls.
-Final SDK/contracts and game gate pending. Reproduction/limits:
+Real pthread contracts,CPU reentry/spin,SDK/contracts and game gate PASS.
+Reproduction/limits:
 tests/native_waits/README.md. No integration/me1,generator/backend,NRO or FTP
 changes.442 hardware unaligned-access validation remains pending before3b.
+
+
+Final code revision: 3648822fd2923bed1a0a356ff8d4efcbd2798a55; later closure changes only documentation.
+Default cooperative QEMU gate: IME600.552792s/flip3217,59866876 fast calls.
+3217 submits/presents,492647 forwarded invalidations,43748175 filtered,
+max1 pair,0 errors/violations,0s unchanged block+flip interval,0 competing QEMU.
+Monitor SIGINT/rc124 after IME is expected. Single gate,no controlled A/B or
+performance conclusion. Native guest launch remains disabled.
+
+Native host pthread tests pass3/3 final processes: TLS slot/depth/quota isolation,
+init-to-entry OS-thread crossing,real wake/timeout and delete/reuse in sema,
+mutex/cond (signal+broadcast+reacquisition),eventflags,equeue and join. Four
+contenders perform1200 protected increments per process;native thread exit
+publishes result7 and wakes its joiner. POSIX timed calls use the actual guest
+clock_gettime HLE epoch. No synthetic timeout iteration cap in native mode.
+30 service/FD/sampler controls and24 ordered-lock/subsystem controls PASS.
+Spin4096/1000 and full architectural native-bypass snapshots PASS;reentry
+depth3/six crossings and expected mutation negatives PASS.19 devkitA64 objects
+PASS with0 MRS TPIDR_EL0 and0 prohibited instructions. SDK readelf confirms
+g_current_idx,g_hle_depth,lift_quota_left,lift_preemptive_mode are TLS symbols.
+
+Commands from /home/icasula/e1-step3a-tls-condvar (use fresh output paths):
+python3 tests/native_waits/run.py /home/icasula/e1-step3a-evidence/native-release
+python3 tests/service_locks/run.py /home/icasula/e1-step3a-evidence/services-final --wait-free
+python3 tests/lift_sync/run.py /home/icasula/e1-step3a-evidence/locks-final --wait-free
+python3 tests/spin_yield/run_contract.py /home/icasula/e1-step3a-evidence/spin-v1
+python3 tests/hle_reentry/run.py /home/icasula/e1-step3a-evidence/reentry-v1 /home/icasula/e1-step2-integration-evidence/game-gate/artifacts/out/codex-imports/final
+python3 tests/lift_sync/compile_switch.py /home/icasula/e1-step3a-evidence/sdk-subsystems
+python3 tests/service_locks/compile_switch.py /home/icasula/e1-step3a-evidence/sdk-services-release
+python3 scripts/e2_t8b_gate_prepare.py /home/icasula/e1-step2-integration-evidence/game-gate /home/icasula/e1-step3a-evidence/game-gate
+python3 scripts/e2_t8b_gate_run.py /home/icasula/e1-step3a-evidence/game-gate validated-run
+
+Reports: docs/t8-step3a-tls-condvar.md and docs/t8-step3a-tls-condvar-20261123.json.
+Raw commands,objects,hashes and logs: /home/icasula/e1-step3a-evidence;game result
+and log under game-gate/validated-run/gate/0. Compiled identity and instrumentation
+map: game-gate/compiled-identity.json. SDK TLS symbols: sdk-tls-symbols.txt.
+Horizon/native guest CPU+Vulkan execution is not claimed;442 unaligned hardware
+smoke test remains required before3b enablement. No edits to integration/me1,
+gen_fast_trampoline.py or backend.cpp;no NRO or FTP.
