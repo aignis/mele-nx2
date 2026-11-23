@@ -2461,3 +2461,8 @@ Solo seis archivos propios del worktree E1; root/master compartido y sus diez ca
 Corregido docs/run26-candidate-forensics-20261123.md: acquire hasta1039, worker_failed desde1040, backoff1059; sink/acquire/worker no certifican presentaci?n visible. Tabla run25/26,F22,a869,STALL con rutas CPU/GPU, ventanas expl?citas, s/flip, ticks por trabajo, incidentes y proxies de presentaci?n; datos ausentes declarados. F22 conserva acquire posterior al primer backoff.
 
 Extractor scripts/analyze_candidate_offline.py y docs/run26-offline-windows-20261123.json: cinco parciales locales, SHA256, deduplicaci?n y chequeo de ventanas sin fallos; sin ejecutar juego. Propuesta A/B4096/1000 sobre el mismo paquete STALL sellado, controles de inputs/renderer/cache/logs/entradas y gate de diferencias ELF/NRO; distingue ritmo, pel?cula y meseta. No se construye, parchea, transfiere ni consulta FTP. Revisi?n independiente pendiente del documento y extractor; no es ensayo Horizon ni diagn?stico causal.
+
+
+## E1 23-nov: cierre de preparaci?n STALL, sustituida por T1
+
+Inventario de solo lectura scripts/inventory_stall_quota_inputs.py y docs/stall-quota-inputs-20261123.json: 201 fuentes,537 inputs de enlace,18 herramientas y229 dependencias comprobadas, sin ausencias ni discrepancias. El primer pase resolv?a mal54 rutas relativas; corregido contra cwd del manifiesto y repetido con ?xito. docs/stall-quota-commands-20261123.json conserva un borrador NO EJECUTADO/NO APROBADO, sustituido por la orden T1 de integraci?n desde9ca95d7. No se compil? ni transfiri? nada; ninguna receta queda autorizada por esta entrega. Los cambios ajenos de la ra?z no se tocan.
