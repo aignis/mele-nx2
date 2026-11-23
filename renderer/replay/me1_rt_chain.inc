@@ -1031,6 +1031,7 @@ std::string render_rt_chain(VkContext& ctx, const std::vector<DrawPipeline>& dra
                 if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T2 ", stderr); std::fflush(stderr); }
                 VkPipeline pipeline = VK_NULL_HANDLE;
                 vk_check(vkCreateGraphicsPipelines(device, ctx.pipeline_cache, 1, &gp, nullptr, &pipeline), "vkCreateGraphicsPipelines(chain)");
+                ++ctx.gfx_pipelines_created;
                 cleanup.push_back([&, pipeline] { vkDestroyPipeline(device, pipeline, nullptr); });
 
                 if (replay_diagnostics() && std::getenv("ME1_CHAIN_TRACE")) { std::fputs("T3 ", stderr); std::fflush(stderr); }

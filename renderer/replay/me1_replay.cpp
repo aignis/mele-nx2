@@ -36,6 +36,7 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#include <io.h>
 #endif
 
 #include "../../runtime/switch/source/lift_diag.h"
@@ -68,6 +69,9 @@ extern "C" void lift_log_flush(void);              // runtime/switch/source/lift
 #define REPLAY_MARK(s) ((void)0)
 #endif
 
+#if !defined(_WIN32)
+#include <unistd.h>
+#endif
 #include <gcn_recompiler.h>
 #if !defined(__SWITCH__)
 extern "C" {
@@ -2854,6 +2858,56 @@ void switch_present_loop(VkPhysicalDevice physical, VkDevice device, VkQueue que
 }
 #endif
 
+struct ReplayCacheHeader { char magic[4]; uint32_t vendor, device, driver; uint8_t uuid[16]; char build[64]; };
+static_assert(sizeof(ReplayCacheHeader) == 96);
+static std::string cache_path() {
+    const char* p = std::getenv("ME1_PIPELINE_CACHE_PATH");
+    if (p && *p) return p;
+#if defined(__SWITCH__)
+    return "sdmc:/me1/pipeline_cache.bin";
+#else
+    return "pipeline_cache.bin";
+#endif
+}
+static ReplayCacheHeader cache_header(const VkPhysicalDeviceProperties& p) {
+    ReplayCacheHeader h{}; std::memcpy(h.magic, "MPC1", 4); h.vendor=p.vendorID; h.device=p.deviceID; h.driver=p.driverVersion;
+    std::memcpy(h.uuid,p.pipelineCacheUUID,16); const char* id=gcn_recompiler_build_id();
+    if (id && std::strlen(id)==64) std::memcpy(h.build,id,64); return h;
+}
+static bool cache_valid(const std::vector<uint8_t>& b, const VkPhysicalDeviceProperties& p) {
+    if (b.size()<sizeof(VkPipelineCacheHeaderVersionOne)) return false;
+    VkPipelineCacheHeaderVersionOne h{}; std::memcpy(&h,b.data(),sizeof(h));
+    return h.headerSize>=sizeof(h) && h.headerSize<=b.size() && h.headerVersion==VK_PIPELINE_CACHE_HEADER_VERSION_ONE && h.vendorID==p.vendorID && h.deviceID==p.deviceID && !std::memcmp(h.pipelineCacheUUID,p.pipelineCacheUUID,16);
+}
+static std::vector<uint8_t> cache_load(const VkPhysicalDeviceProperties& p) {
+    std::ifstream f(cache_path(),std::ios::binary|std::ios::ate); if (!f) return {};
+    auto n=f.tellg(); if (n<static_cast<std::streamoff>(sizeof(ReplayCacheHeader)) || n>64*1024*1024) return {};
+    f.seekg(0); ReplayCacheHeader h{}; f.read(reinterpret_cast<char*>(&h),sizeof(h)); auto expected=cache_header(p);
+    if (!f || !expected.build[0] || std::memcmp(&h,&expected,sizeof(h))) return {};
+    std::vector<uint8_t> b(static_cast<size_t>(n)-sizeof(h)); f.read(reinterpret_cast<char*>(b.data()),b.size());
+    if (!f || !cache_valid(b,p)) return {}; return b;
+}
+static void cache_save(VkDevice d,VkPipelineCache c,const VkPhysicalDeviceProperties& p,size_t loaded) {
+    size_t n=0; if (vkGetPipelineCacheData(d,c,&n,nullptr)!=VK_SUCCESS || n<=loaded || n>64*1024*1024) return;
+    std::vector<uint8_t> b(n); if (vkGetPipelineCacheData(d,c,&n,b.data())!=VK_SUCCESS) return;
+    b.resize(n); if (n<=loaded || !cache_valid(b,p)) return;
+    auto h=cache_header(p); if (!h.build[0]) return;
+    auto path=cache_path(), tmp=path+".tmp"; FILE* f=std::fopen(tmp.c_str(),"wb"); if (!f) return;
+    bool ok=std::fwrite(&h,1,sizeof(h),f)==sizeof(h) && std::fwrite(b.data(),1,n,f)==n && std::fflush(f)==0;
+#if defined(_WIN32)
+    if (ok) ok=_commit(_fileno(f))==0;
+#else
+    if (ok) ok=fsync(fileno(f))==0;
+#endif
+    if (std::fclose(f)!=0) ok=false;
+#if defined(_WIN32)
+    if (ok) ok=MoveFileExA(tmp.c_str(),path.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH)!=0;
+#else
+    if (ok) ok=std::rename(tmp.c_str(),path.c_str())==0;
+#endif
+    if (!ok) std::remove(tmp.c_str());
+}
+
 // Vulkan instance + (Switch: VI surface) + device + queue + command pool + pipeline cache. render_vulkan_frame
 // builds one per call unless the caller passes a shared one (render jobs: created by the first job, reused by the
 // next ones, destroyed with the owner). Everything per frame (images, buffers, pipelines) is still per call, but the
@@ -2866,6 +2920,9 @@ struct VkContext {
     uint32_t queue_family = UINT32_MAX;
     VkCommandPool command_pool = VK_NULL_HANDLE;
     VkPipelineCache pipeline_cache = VK_NULL_HANDLE;
+    VkPhysicalDeviceProperties cache_properties{};
+    size_t cache_loaded = 0;
+    uint64_t gfx_pipelines_created = 0;
 #if defined(__SWITCH__)
     VkSurfaceKHR vi_surface = VK_NULL_HANDLE;
 #endif
@@ -2885,7 +2942,7 @@ struct VkContext {
     ~VkContext() { destroy(); }
     void destroy() {
         if (device) vkDeviceWaitIdle(device);
-        if (pipeline_cache) vkDestroyPipelineCache(device, pipeline_cache, nullptr);
+        if (pipeline_cache) { cache_save(device,pipeline_cache,cache_properties,cache_loaded); vkDestroyPipelineCache(device,pipeline_cache,nullptr); }
         for (auto& kv : detile_pipelines) vkDestroyPipeline(device, kv.second, nullptr);
         detile_pipelines.clear();
         if (detile_layout) vkDestroyPipelineLayout(device, detile_layout, nullptr);
@@ -3097,7 +3154,18 @@ void create_vk_context(VkContext& c) {
         pool_info.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
         vk_check(vkCreateCommandPool(device, &pool_info, nullptr, &command_pool),
                  "vkCreateCommandPool");
+    vkGetPhysicalDeviceProperties(physical, &c.cache_properties);
+    auto cache_data=cache_load(c.cache_properties); c.cache_loaded=cache_data.size();
+    REPLAY_LOG << "PIPELINE_CACHE loaded=" << c.cache_loaded << "\n";
+#if defined(__SWITCH__)
+    { std::string marker = std::string("REPLAY_GCN_BUILD_ID=") + gcn_recompiler_build_id();
+      if (lift_diag_enabled()) lift_early_mark(marker.c_str());
+      else { marker += "\n"; svcOutputDebugString(marker.c_str(), marker.size()); } }
+#else
+    std::cout << "REPLAY_GCN_BUILD_ID=" << gcn_recompiler_build_id() << "\n";
+#endif
     VkPipelineCacheCreateInfo cache_info{VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO};
+    cache_info.initialDataSize=cache_data.size(); cache_info.pInitialData=cache_data.empty()?nullptr:cache_data.data();
     if (vkCreatePipelineCache(device, &cache_info, nullptr, &c.pipeline_cache) != VK_SUCCESS)
         c.pipeline_cache = VK_NULL_HANDLE;   // optional: pipelines are then simply not cached
     c.ready = true;
@@ -4247,6 +4315,7 @@ void render_vulkan_frame(const std::vector<DrawPipeline>& draws,
             vk_check(vkCreateGraphicsPipelines(device, ctx.pipeline_cache, 1, &pipeline_info,
                                                nullptr, &pipeline),
                      "vkCreateGraphicsPipelines");
+            ++ctx.gfx_pipelines_created;
             pipelines.push_back(pipeline);
         }
 
@@ -5140,6 +5209,10 @@ struct JobRenderer {
 
     std::string render(const LiftRenderJob& job, bool compute_only_mode = false,
                        const char** failure_phase = nullptr, Pm4Probe* pm4 = nullptr) {
+        struct PipelineJobReport {
+            VkContext& ctx; uint64_t start, job;
+            ~PipelineJobReport() { REPLAY_LOG << "GFX_PIPELINES job=" << job << " gfx_pipelines_created=" << (ctx.gfx_pipelines_created - start) << "\n"; }
+        } pipeline_report{vk, vk.gfx_pipelines_created, job.flip_id};
         if (failure_phase) *failure_phase = "replay.capture";
         if (pm4) pm4->site.path = LIFT_PM4_PRIMARY;
         std::vector<Submit> submits;

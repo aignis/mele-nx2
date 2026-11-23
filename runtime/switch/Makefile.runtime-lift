@@ -124,6 +124,12 @@ ifneq ($(SPIN_YIELD),0)
 	@$(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-gcc -march=armv8.5-a -c $(SPIN_DIR)/code_135.s -o $(SPIN_DIR)/code_135.o
 	@sed -i 's#/out/$(LIFT_OBJ_DIR)/code_135\.o#/out/$(LIFT_OBJ_DIR)-spin/code_135.o#' $@
 endif
+ifeq ($(GFX),1)
+.PHONY: gcnlib
+gcnlib:
+	@$(MAKE) --no-print-directory -f $(CURDIR)/Makefile.gcnlib
+$(BUILD): gcnlib
+endif
 $(BUILD): $(CORPUS_RSP)
 	@[ -d $@ ] || mkdir -p $@
 	@$(MAKE) --no-print-directory -C $@ -f $(CURDIR)/Makefile.runtime-lift
@@ -196,6 +202,9 @@ shadps4_rt.o: $(ROOT)/renderer/replay/shadps4_rt.cpp
 me1_replay.o: me1_replay.cpp me1_quad_vert_spv.h me1_movie_convert_spv.h pm4_alloc_probe.h $(TOPDIR)/source/lift_diag.h
 	@echo me1_replay.cpp
 	@$(CXX) -std=gnu++23 -O2 -g -w -ffunction-sections $(ARCH) -I$(PORTLIBS_SWITCH2)/include $(INCLUDE) -D__SWITCH__ -DLIFT_GFX=1 -c $< -o $@
+endif
+ifeq ($(GFX),1)
+$(OUTPUT).elf: $(GCNLIB_DIR)/libgcn_recompiler.a
 endif
 $(OUTPUT).elf: $(OFILES)
 shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c
