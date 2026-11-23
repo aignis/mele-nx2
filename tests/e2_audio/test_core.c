@@ -1,0 +1,20 @@
+#define _POSIX_C_SOURCE 200809L
+#include "lift_audio_core.h"
+#include <assert.h>
+#include <pthread.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <time.h>
+#define COUNT 240
+static LiftAudioRing ring;
+static void pause_ns(long n){struct timespec t={0,n};nanosleep(&t,0);}
+static void *producer(void *unused){(void)unused;for(int i=0;i<COUNT;i++){int16_t b[LIFT_AUDIO_SAMPLES];for(unsigned j=0;j<LIFT_AUDIO_SAMPLES;j++)b[j]=(int16_t)i;while(!lift_audio_ring_push(&ring,b))pause_ns(100000);}return 0;}
+static void *consumer(void *unused){(void)unused;for(int i=0;i<COUNT;i++){int16_t b[LIFT_AUDIO_SAMPLES];while(!lift_audio_ring_pop(&ring,b))pause_ns(100000);for(unsigned j=0;j<LIFT_AUDIO_SAMPLES;j++)assert(b[j]==i);pause_ns(5333333);}return 0;}
+static double now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+t.tv_nsec/1e9;}
+int main(void){int32_t v[8]={32768,32768,32768,32768,32768,32768,32768,32768};int16_t in[8]={1000,2000,10000,32000,1000,2000,3000,4000},out[2];
+ lift_audio_convert(out,in,1,8,v);assert(out[0]==10899 && out[1]==13313);
+ for(int i=0;i<8;i++){in[i]=32767;}lift_audio_convert(out,in,1,8,v);assert(out[0]==32767 && out[1]==32767);
+ for(int i=0;i<8;i++){in[i]=-32768;}lift_audio_convert(out,in,1,8,v);assert(out[0]==-32768 && out[1]==-32768);
+ int16_t stereo[2]={20000,-30000};v[0]=16384;v[1]=40000;lift_audio_convert(out,stereo,1,2,v);assert(out[0]==10000 && out[1]==-30000);
+ v[0]=-1;v[1]=0;lift_audio_convert(out,stereo,1,2,v);assert(out[0]==0 && out[1]==0);
+ pthread_t p,c;double start=now();assert(!pthread_create(&p,0,producer,0));assert(!pthread_create(&c,0,consumer,0));assert(!pthread_join(p,0));assert(!pthread_join(c,0));double ms=(now()-start)*1000.0/COUNT;assert(ms>=4.8 && ms<=5.8667);assert(lift_audio_ring_produced(&ring)==COUNT);printf("AUDIO_CORE_PASS grain_ms=%.3f\n",ms);return 0;}
