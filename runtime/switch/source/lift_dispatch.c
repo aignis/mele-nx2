@@ -1,3 +1,7 @@
+#include "lift_videocore_invalidate.h"
+#ifdef LIFT_VIDEOCORE
+#include "lift_videocore_bridge.h"
+#endif
 #include "lift_diag.h"
 #include "lift_hle_observer_impl.h"
 /* Dispatch layer for the lifted corpus, shared by the NRO and the host bench.
@@ -291,6 +295,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         extern void me1_thread_exit(uint64_t);
         me1_thread_exit(A[5]);   /* returns only on the main thread */
     }
+#ifdef LIFT_VIDEOCORE
+    int vc_capture = lift_vc_bridge_capture_submit(name, A, guest, LIFT_GUEST_SIZE);
+    if (vc_capture < 0) { fprintf(stderr, "LIFT_VC_CAPTURE_FAILED %s\n", name); shim_ret = (uint64_t)-1; return; }
+#endif
     if (fl & (F_MEMCPY | F_MEMSET | F_MEMMOVE)) {
         /* same semantics as the bare shims (range check on both sides, then the native ARM64 routine) without
          * walking the name chains of heap/videoout/equeue/libm/libc first */
@@ -316,6 +324,14 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
         else shim_ret = hle_dispatch(name, A);
     }
+#ifdef LIFT_VIDEOCORE
+    if (vc_capture && shim_ret) lift_vc_bridge_submit_failed();
+    if ((fl & (F_MEMCPY | F_MEMMOVE | F_MEMSET)) && shim_ret == A[5] &&
+        A[5] < LIFT_GUEST_SIZE && A[3] <= LIFT_GUEST_SIZE - A[5] &&
+        ((fl & F_MEMSET) || (A[4] < LIFT_GUEST_SIZE && A[3] <= LIFT_GUEST_SIZE - A[4])))
+        lift_vc_invalidate_checked(A[5], A[3]);
+    lift_vc_note_hle_result(name, A, shim_ret);
+#endif
 #ifdef LIFT_SHEPARD_TRACE
     if ((fl & F_PAD_READ) && lift_diag_enabled()) shepard_pad_note(name, A, shim_ret);
     if (fl & F_IME)

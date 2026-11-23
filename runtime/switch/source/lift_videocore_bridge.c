@@ -1,0 +1,136 @@
+/* SPDX-License-Identifier: MIT */
+#include "lift_videocore_bridge.h"
+#include "lift_render_job.h"
+static void stage_clear(void);
+#include <stdlib.h>
+#include <malloc.h>
+#include <string.h>
+#include <stdio.h>
+#ifdef __SWITCH__
+#include <switch.h>
+static Mutex bridge_lock;
+#define LOCK() mutexLock(&bridge_lock)
+#define UNLOCK() mutexUnlock(&bridge_lock)
+#else
+#include <pthread.h>
+static pthread_mutex_t bridge_lock = PTHREAD_MUTEX_INITIALIZER;
+#define LOCK() pthread_mutex_lock(&bridge_lock)
+#define UNLOCK() pthread_mutex_unlock(&bridge_lock)
+#endif
+#define MAX_SPANS 256u
+#define MAX_FRAME_BYTES (16u*1024u*1024u)
+static int started;
+int lift_vc_active;
+int lift_vc_bridge_start(void *window, uint32_t width, uint32_t height, void *guest, size_t guest_size) {
+    LOCK();
+    if (started || lift_vc_init(window,width,height,guest,guest_size)) { UNLOCK(); return -1; }
+    started=1; __atomic_store_n(&lift_vc_active,1,__ATOMIC_RELEASE); UNLOCK(); return 0;
+}
+static int submit_locked(const LiftVcSpan *dcb, uint32_t nd, const LiftVcSpan *ccb, uint32_t nc) {
+    if (!__atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE)) return -1;
+    if (nd > MAX_SPANS || nd != nc || (nd && (!dcb || !ccb))) return -1;
+    size_t total=0;
+    for (uint32_t i=0;i<nd;i++) {
+        if (!dcb[i].guest_addr || !dcb[i].words || !dcb[i].dwords || dcb[i].dwords>0xfffffu ||
+            ccb[i].dwords>0xfffffu || (!ccb[i].dwords && (ccb[i].guest_addr || ccb[i].words)) ||
+            (ccb[i].dwords && (!ccb[i].guest_addr || !ccb[i].words))) return -1;
+        size_t bytes=((size_t)dcb[i].dwords+ccb[i].dwords)*4;
+        if (bytes>MAX_FRAME_BYTES-total) return -1;
+        total+=bytes;
+    }
+    /* The ABI requires the backend to drain all referenced work before returning. */
+    return lift_vc_submit_gfx(dcb,nd,ccb,nc);
+}
+int lift_vc_bridge_submit(const LiftVcSpan *dcb, uint32_t nd, const LiftVcSpan *ccb, uint32_t nc, uint32_t index, uint64_t arg) {
+    (void)index; (void)arg;
+    LOCK(); int result=submit_locked(dcb,nd,ccb,nc); UNLOCK(); return result;
+}
+void lift_vc_bridge_stop(void) {
+    LOCK();
+    if (!started) { UNLOCK(); return; }
+    __atomic_store_n(&lift_vc_active,0,__ATOMIC_RELEASE);
+    lift_render_set_sink(NULL,NULL); stage_clear(); lift_vc_shutdown(); started=0; UNLOCK();
+}
+
+/* The existing render-job ring has flattened DCB/CCB, so take typed snapshots from
+ * the public GNM call before the original handler consumes either stream. */
+typedef struct { LiftVcSpan d[MAX_SPANS], c[MAX_SPANS]; uint32_t nd,nc; size_t bytes; int bad; } Staging;
+static Staging stage;
+static void stage_clear(void) {
+    for (uint32_t i=0;i<stage.nd;i++) free((void *)stage.d[i].words);
+    for (uint32_t i=0;i<stage.nc;i++) free((void *)stage.c[i].words);
+    memset(&stage,0,sizeof(stage));
+}
+static int in_guest(size_t size,uint64_t off,uint64_t n) { return off<=size && n<=size-off; }
+/* Capture complete pairs: index i in each array always denotes the same submit. */
+static int capture_pairs(const uint8_t *guest, size_t size, uint64_t da, uint64_t ds,
+                         uint64_t ca, uint64_t cs, uint32_t count) {
+    if (!da || !ds || !in_guest(size,da,(uint64_t)count*8) ||
+        !in_guest(size,ds,(uint64_t)count*4) ||
+        (ca && !in_guest(size,ca,(uint64_t)count*8)) ||
+        (cs && !in_guest(size,cs,(uint64_t)count*4)) ||
+        count > MAX_SPANS-stage.nd || stage.nd != stage.nc) return -1;
+    for (uint32_t i=0;i<count;i++) {
+        uint64_t daddr, caddr=0; uint32_t dbytes, cbytes=0;
+        memcpy(&daddr,guest+da+8u*i,8); memcpy(&dbytes,guest+ds+4u*i,4);
+        if (ca) memcpy(&caddr,guest+ca+8u*i,8);
+        if (cs) memcpy(&cbytes,guest+cs+4u*i,4);
+        /* f952 requires a DCB at every index. A CCB of zero size is empty. */
+        if (!daddr || !dbytes || (dbytes&3) || dbytes>0x3ffffcu ||
+            !in_guest(size,daddr,dbytes) || (cbytes && (!caddr || (cbytes&3) ||
+            cbytes>0x3ffffcu || !in_guest(size,caddr,cbytes))) ||
+            (uint64_t)dbytes+cbytes>MAX_FRAME_BYTES-stage.bytes) return -1;
+        void *dcopy=malloc(dbytes); if (!dcopy) return -1;
+        memcpy(dcopy,guest+daddr,dbytes);
+        uint32_t slot=stage.nd++;
+        stage.d[slot]=(LiftVcSpan){daddr,dcopy,dbytes/4};
+        stage.c[slot]=(LiftVcSpan){0,NULL,0};
+        stage.nc++;
+        stage.bytes+=dbytes;
+        if (cbytes) {
+            void *ccopy=malloc(cbytes); if (!ccopy) return -1;
+            memcpy(ccopy,guest+caddr,cbytes);
+            stage.c[slot]=(LiftVcSpan){caddr,ccopy,cbytes/4};
+            stage.bytes+=cbytes;
+        }
+    }
+    return 0;
+}
+int lift_vc_bridge_capture_submit(const char *name,const uint64_t *a,const uint8_t *guest,size_t guest_size) {
+    LOCK();
+    if (!__atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE)) { UNLOCK(); return 0; }
+    if (!name || !a) { fprintf(stderr,"LIFT_VC_CAPTURE_INVALID arguments\n"); UNLOCK(); return -1; }
+    int work=!strcmp(name,"sceGnmSubmitCommandBuffersForWorkload") || !strcmp(name,"sceGnmSubmitAndFlipCommandBuffersForWorkload");
+    if (!work && strcmp(name,"sceGnmSubmitCommandBuffers") && strcmp(name,"sceGnmSubmitAndFlipCommandBuffers")) { UNLOCK(); return 0; }
+    uint64_t count=work?a[4]:a[5], da=work?a[3]:a[4], ds=work?a[2]:a[3], ca=work?a[10]:a[2], cs=work?a[11]:a[10];
+    stage_clear();
+    if (!guest || count>16 || capture_pairs(guest,guest_size,da,ds,ca,cs,(uint32_t)count)) {
+        stage_clear(); fprintf(stderr,"LIFT_VC_CAPTURE_INVALID count=%llu\n",(unsigned long long)count); UNLOCK(); return -1;
+    }
+    int result=submit_locked(stage.d,stage.nd,stage.c,stage.nc);
+    stage_clear(); UNLOCK();
+    return result ? -1 : 1;
+}
+void lift_vc_bridge_submit_failed(void) { fprintf(stderr,"LIFT_VC_HLE_FAILED_AFTER_SUBMIT\n"); }
+static void bridge_sink(const LiftRenderJob *job,void *unused) {
+    (void)unused;
+    LOCK();
+    if (started && (job->buffer_index<0 || lift_vc_present((uint32_t)job->buffer_index,(uint64_t)job->flip_arg)))
+        fprintf(stderr,"LIFT_VC_PRESENT_FAILED flip=%llu\n",(unsigned long long)job->flip_id);
+    UNLOCK();
+}
+
+void lift_vc_bridge_attach(const uint8_t *guest, uint64_t size) {
+    lift_render_set_guest(guest,size); lift_render_set_sink(bridge_sink,NULL);
+}
+#ifdef __SWITCH__
+void lift_gfx_log_config(void) { fprintf(stderr,"LIFT_GFX_BACKEND=videocore\n"); }
+void lift_gfx_install(const uint8_t *guest,uint64_t size,uint32_t present_frames) {
+    (void)present_frames;
+    if (lift_vc_bridge_start(nwindowGetDefault(),1920,1080,(void *)guest,(size_t)size)) {
+        fprintf(stderr,"LIFT_VC_INIT_FAILED\n"); return;
+    }
+    lift_vc_bridge_attach(guest,size);
+    atexit(lift_vc_bridge_stop);
+}
+#endif
