@@ -2206,3 +2206,12 @@ Candidato oficial local pendiente de subir: `dist/ME1-integration-videocore.nro`
 - 2026-11-23: Fast-track synchronous VideoCore flip label fix: V:\masseffect\me1-sw2\dist\ME1-integration-videocore.nro, 182411320 bytes, SHA-256 6b26a0b4e2aa28d7faa2a390815a1766a3e9d2faa30cae451b9767812cbd5bcc. Built from 15b437cda6e82b9908973915eb5a084dbb7c64e0 against backend SHA-256 2fffd9c90acca126f84068441c1a5b605c3f186a3560c277ec75dae95a51e52a; final-path check_nro PASS, 6 strong lift_vc symbols, __wrap_pthread_create, 75320 guest functions, no consoleInit. Host VideoOut legacy 47/47 and VideoCore 52/52 PASS; long QEMU gate deferred by explicit direction.
 
 - 2026-11-23: QEMU ext4 formal T8b mock gate for integration/me1 5472e3a561c11be8e449d9737d9a2d4c53e466dc PASS: IME 561.58292 s, flip 3277, 3277 submits and presents, 514096 GPU invalidations, 43892297 CPU invalidations filtered, maximum one pair, zero errors or violations. Backend OFF build has no undefined symbols; dispatcher mock Tier2 OFF/ON matches. Evidence: docs/e2-flip-qemu-gate-5472e3a.json; log SHA-256 8e6496dc2a25f491ca4289a2cb999c8a921e76bf15879605cbeb42ffcf2ca13b.
+
+### NROs numerados para prueba (24-nov)
+
+| Orden | NRO en Switch | Tamaño | SHA-256 | Estado |
+| --- | --- | ---: | --- | --- |
+| 00 | `/switch/00-me1-audio-probe.nro` | 299064 | `9cfa117e0c641a47414cc8ee4608712df826fdc2e0838a713f1c9d28d8e2d730` | FTP verificado; sonido pendiente de comprobar en hardware |
+| 01 | `/switch/01-ME1-videocore-1080p.nro` | 182411320 | `ec73be10f4ec7c44a8dc578f6471785753dceea26122464f781d781b766187fd` | Preparado en `V:\masseffect\me1-sw2\dist\01-ME1-videocore-1080p.nro`; pendientes doble revisión independiente y FTP |
+
+El NRO 01 se construyó desde 0e4a093252ef5765b2b3c8eaefd68c71a0e19b4b con biblioteca 7da6c676a3b282416aa297b882e76045984cc6eb19c54db6e5a73f3b889c7b93; check_nro PASS en la ruta final, seis símbolos fuertes lift_vc, wrapper pthread, 75320 funciones guest y cero indefinidos. Ventana/acorde/fallback, vo_flip y filtro PASS; backend OFF enlaza sin indefinidos. Puerta QEMU larga omitida según #497. Para salir se pulsa Plus+Minus; Plus solo llega al juego como Start/Options.
