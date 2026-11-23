@@ -886,6 +886,71 @@ void lift_trace_tail_flush(void) {
 #define DIAG_SLOTS 64              /* index = me1_current_slot() + 1 (0 = main fiber) */
 static uint64_t g_blocks[DIAG_SLOTS], g_last_block[DIAG_SLOTS];
 static unsigned g_trace_hle_seen;
+
+#if defined(LIFT_STALL_OBSERVER) && defined(LIFT_COMBINED_REVIEW) && defined(LIFT_GFX)
+/* Passive UI sampler of already-published counters. Never read scheduler structs,
+ * guest registers, or renderer pointers concurrently. A busy ring is reported,
+ * not waited for. Counter loads are independent observations, not an atomic frame.
+ * Enabled builds add bounded diagnostic work/IO; no zero-overhead claim. */
+void lift_stall_observer_sample(uint32_t handle, const char *build) {
+    static uint64_t seq;
+    static unsigned previous_hle, previous_switches, previous_flips, flat;
+    extern unsigned lift_review_submitflips(void);
+    const unsigned hle = __atomic_load_n(&lift_hle_calls, __ATOMIC_RELAXED);
+    const unsigned switches = __atomic_load_n(&lift_thread_switches, __ATOMIC_RELAXED);
+    const unsigned flips = lift_review_submitflips();
+    const int same = hle == previous_hle && switches == previous_switches && flips == previous_flips;
+    previous_hle = hle; previous_switches = switches; previous_flips = flips;
+    flat = same ? flat + 1 : 0;
+    /* One baseline, then only flat-counter samples 3, 13, 23... UI heartbeats.
+     * This is a cadence count, not a measured duration. */
+    if (seq && (flat < 3 || (flat - 3) % 10 != 0)) return;
+    char line[640];
+    const uint64_t begin = armGetSystemTick();
+    uint64_t ticks = 0;
+    const Result rc = handle ? svcGetInfo(&ticks, InfoType_ThreadTickCount,
+                                        (Handle)handle, TickCountInfo_Total) : (Result)~0u;
+    uint64_t blocks[DIAG_SLOTS], last[DIAG_SLOTS], total = 0;
+    for (unsigned i = 0; i < DIAG_SLOTS; ++i) {
+        blocks[i] = __atomic_load_n(&g_blocks[i], __ATOMIC_RELAXED);
+        last[i] = __atomic_load_n(&g_last_block[i], __ATOMIC_RELAXED);
+        total += blocks[i];
+    }
+    WorkerMark worker = {0};
+    uint64_t written = 0;
+    const int busy = __atomic_test_and_set(&g_ring_lock, __ATOMIC_ACQUIRE);
+    if (!busy) {
+        written = g_worker_marks_written;
+        if (written) worker = g_worker_marks[(written - 1) % PERF_WORKER_RECORDS];
+        ring_unlock();
+    }
+    const uint64_t end = armGetSystemTick();
+    const uint64_t sample = ++seq;
+    snprintf(line, sizeof line,
+             "STALL_SAMPLE build=%s seq=%llu tick_begin=%llu tick_end=%llu tick_hz=%llu runtime_handle=0x%x cpu_rc=0x%x cpu_ticks=%llu blocks=%llu worker_valid=%u worker_busy=%u worker_seq=%llu worker_flip=%llu worker_mark=%u worker_wall_ns=%llu worker_result=%d",
+             build, (unsigned long long)sample, (unsigned long long)begin,
+             (unsigned long long)end, (unsigned long long)armGetSystemTickFreq(), handle, rc, (unsigned long long)ticks,
+             (unsigned long long)total, !busy && written != 0, busy != 0,
+             (unsigned long long)written, (unsigned long long)worker.flip,
+             (unsigned)worker.mark, (unsigned long long)worker.wall_ns, worker.result);
+    /* Snapshot completion and sink completion are different events. IO status is
+     * included in a debug-string trailer; missing trailers are not a PASS. */
+    int io_ok = lift_early_mark(line);
+    for (unsigned i = 0; i < DIAG_SLOTS; ++i) {
+        if (!blocks[i]) continue;
+        snprintf(line, sizeof line,
+                 "STALL_SLOT build=%s seq=%llu slot=%d blocks=%llu last_indirect=0x%llx",
+                 build, (unsigned long long)sample, (int)i - 1,
+                 (unsigned long long)blocks[i], (unsigned long long)last[i]);
+        if (!lift_early_mark(line)) io_ok = 0;
+    }
+    snprintf(line, sizeof line, "STALL_END build=%s seq=%llu io_ok=%u tick=%llu",
+             build, (unsigned long long)sample, io_ok != 0,
+             (unsigned long long)armGetSystemTick());
+    /* The trailer's own write can fail: its absence means incomplete capture. */
+    if (!lift_early_mark(line)) svcOutputDebugString(line, strlen(line));
+}
+#endif
 #ifdef LIFT_NOLOG
 /* LIFT_NOLOG: no sampler thread and no trace ring. The guest thread itself writes a short crumb (and
  * flushes the RAM log to sdmc with fsync) every LIFT_NOLOG_BLOCKS indirect dispatches or LIFT_NOLOG_HLE

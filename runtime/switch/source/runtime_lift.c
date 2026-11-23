@@ -27,6 +27,12 @@
 #include "lift_hle_io.h"
 #include "lift_diag.h"
 
+#if defined(LIFT_STALL_OBSERVER) && defined(LIFT_COMBINED_REVIEW) && defined(LIFT_GFX)
+/* UI-owned observer; no scheduler, quota or wait-policy changes. Opt-in only. */
+static Handle review_runtime_handle;
+extern void lift_stall_observer_sample(uint32_t handle, const char *build);
+#endif
+
 /* AppletDisplay launch order follows switchbrew/switch-examples,
  * applet/libapplets/software-keyboard. libounce supplies the same API. */
 static SwkbdInline g_name_keyboard;
@@ -371,6 +377,9 @@ int main(void) {
         if (R_SUCCEEDED(tr)) {
             tr = threadStart(&t);
             markf("LIFT_THREAD_START rc=0x%lx", (long)tr, 0);
+#if defined(LIFT_STALL_OBSERVER) && defined(LIFT_COMBINED_REVIEW) && defined(LIFT_GFX)
+            if (R_SUCCEEDED(tr)) review_runtime_handle = t.handle;
+#endif
         }
         if (LIFT_STOP == 4) {
             for (int i = 0; i < 100 && !g_entry_done; i++) svcSleepThread(50000000ll);
@@ -436,6 +445,9 @@ idle:
                      LIFT_BUILD_HASH, __atomic_load_n(&lift_hle_calls, __ATOMIC_RELAXED),
                      __atomic_load_n(&lift_thread_switches, __ATOMIC_RELAXED), lift_review_submitflips());
             review_mark(m);
+#if defined(LIFT_STALL_OBSERVER) && defined(LIFT_GFX)
+            lift_stall_observer_sample(review_runtime_handle, LIFT_BUILD_HASH);
+#endif
         }
 #endif
         if (g_entry_done && !reported) {
