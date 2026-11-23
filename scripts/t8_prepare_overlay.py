@@ -1,7 +1,7 @@
 """Generate explicit Switch-only host bridges from pristine f952; do not edit T5."""
 from pathlib import Path
-import difflib,json,shutil,re
-root=Path.home()/'e3-t8-videocore-20261123';u=Path.home()/'e3-t5-f952-20261123/upstream';inc=root/'include';src=root/'src';patch=[]
+import difflib,json,shutil,re,os
+root=Path(os.environ.get('T8_OVERLAY_ROOT', str(Path.home()/'e3-t8-videocore-20261123')));u=Path.home()/'e3-t5-f952-20261123/upstream';inc=root/'include';src=root/'src';patch=[]
 def save(rel,text):
  dest=(src/rel if rel.endswith('.cpp') else inc/rel);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(text)
  original=u/'src'/rel
@@ -132,4 +132,11 @@ switch(rel,x)
 # Full SRT analysis and interpreter shared with diagnostic PC builds.
 from t8_srt_overlay import generate
 generate(u,save)
+(root/'switch-host-bridges.patch').write_text(''.join(patch))
+
+# Fetch shader pointers are guest offsets, including when the arena is relocated.
+rel='shader_recompiler/frontend/fetch_shader.cpp';x=(u/'src'/rel).read_text()
+x=x.replace('    const u32* code;\n    std::memcpy(&code, &info.user_data[sgpr_base], sizeof(code));\n    return code;', '    if (sgpr_base >= info.user_data.size() || info.user_data.size() - sgpr_base < 2)\n        throw std::runtime_error("fetch shader SGPR pair outside user data");\n    u64 address{};\n    std::memcpy(&address, &info.user_data[sgpr_base], sizeof(address));\n    if (!address || (address & 3) || !T8::Mapped(address, sizeof(u32)))\n        throw std::runtime_error("fetch shader address is null, unaligned or unmapped");\n    return reinterpret_cast<const u32*>(T8::GuestToHost(address, sizeof(u32)));')
+x=x.replace('    GcnCodeSlice code_slice(code, code + std::numeric_limits<u32>::max());', '    const auto address = T8::GuestOffset(code);\n    u64 end = address;\n    for (const auto range : T8::mapped)\n        if (range.begin <= address && address < range.end) end = std::max(end, range.end);\n    end = std::min(end, T8::guest_size);\n    GcnCodeSlice code_slice(code, code + (end - address) / sizeof(u32));')
+switch(rel,x)
 (root/'switch-host-bridges.patch').write_text(''.join(patch))

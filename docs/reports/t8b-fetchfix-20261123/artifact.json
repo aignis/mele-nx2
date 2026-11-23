@@ -1,0 +1,7 @@
+{
+  "bytes": 259841896,
+  "sha256": "2fffd9c90acca126f84068441c1a5b605c3f186a3560c277ec75dae95a51e52a",
+  "changed_members": [
+    "src__shader_recompiler__frontend__fetch_shader.cpp.o"
+  ]
+}

@@ -1,0 +1,2 @@
+0
+PASS actual GetFetchShaderCode + ParseFetchShader at guest_base + 0x5aeec000; invalid addresses/SGPR rejected

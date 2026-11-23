@@ -1,0 +1,6 @@
+shader_recompiler/info.h:169:             base = reinterpret_cast<const u32*>(VAddr(base) & 0xFFFFFFFFFFFFULL);
+video_core/amdgpu/liverpool.cpp:166:         const auto* it_body = reinterpret_cast<const u32*>(header) + 1;
+video_core/amdgpu/liverpool.cpp:285:                         const u32 color = *reinterpret_cast<const u32*>(
+video_core/amdgpu/liverpool.cpp:312:                 const auto* payload = reinterpret_cast<const u32*>(header + 2);
+video_core/amdgpu/liverpool.cpp:319:                 const auto* payload = reinterpret_cast<const u32*>(header + 2);
+video_core/amdgpu/liverpool.cpp:962:         const auto* it_body = reinterpret_cast<const u32*>(header) + 1;
