@@ -2027,3 +2027,6 @@ El replay de composición Y/CbCr usa los atributos del fetch del VS guest para l
 - Comandos, hashes y limites en docs/mmx-integration-20261122.md y su resumen JSON.
   No se prepara NRO ni se hace FTP. Publicacion en rama de desarrollo, no en la rama
   historica de revision; comprobacion remota se registra en out/cpu-mmx-integration.
+
+
+23-nov-2026 E1: respaldo remoto de 27 ramas e1, incluida combined-stall-observability 89272a7; push sin force y 27/27 SHA contrastados con git ls-remote. Registro docs/e1-backup-20261123.md y out/e1-remote-backup-20261123. Rama documental e1/readme-translation-status-20261123 creada desde caaefc3; README actualizado con PF/OF PC, JumpTables, runtime_thread Horizon, GDS A3, compute f952 y avance observado del conjunto. Fuentes/limites en docs/translation-status-20261123.md. No se declara menu completo, equivalencia general ni integracion en master. Solo documentacion; sin binarios, cambios de runtime, NRO ni nueva prueba de consola. Verificacion: diff --check, enlaces locales y contraste con informes existentes; cierre con commit y push cuyo SHA se contrasta contra servidor.

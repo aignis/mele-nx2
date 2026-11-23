@@ -17,15 +17,17 @@ tracks what is actually implemented.
 
 ## Status
 
-Status as of 2026-11-22; evidence and limits are recorded in the progress table below.
+Status as of 2026-11-23; evidence and limits are recorded in the progress table below.
+This documentation branch records reviewed results from separate branches and console probes;
+it does not establish integration in `master`.
 
 | Area | Status |
 |---|---|
-| Hardware bring-up | Switch candidate F22 ran on hardware; visuals and performance remain incomplete. |
-| CPU translation | Partial: sampled differential tests pass within their stated scope. CPU fixes, MMX and code_012 still need full linkage and execution; F22 predates them. |
+| Hardware bring-up | F22 ran on hardware. Later combined candidate reached Press any button and Start New Career, then stalled during the video before character selection; blue/red glitches observed. Full menu and navigation remain unverified. |
+| CPU translation | Partial: PF/OF v2 corpus has guarded PC links and sampled execution tests; JumpTables recovery passes the real 0xfb10/0xfe52 dispatch regression. A separate compatible runtime/corpus NRO ran on Switch. This does not establish full CPU equivalence or master integration. |
 | ARM64 execution | QEMU and hardware execution demonstrated for selected paths; neither establishes full CPU equivalence. |
-| Shaders and renderer | Partial: compilation, replay and pipeline tests cover specific corpora; correct general compute, resource synchronization and graphics on Switch remain open. |
-| HLE and runtime | Partial: imports and selected paths have been tested; functional completeness remains open. |
+| Shaders and renderer | Partial: GDS A3 synthetic tests and one f952 compute copy pass on Switch within stated limits. General compute, image correctness, resource synchronization and full game graphics remain open. |
+| HLE and runtime | Partial: directed runtime_thread FIXED/QUOTA probes pass 22/22 checks on Horizon; the fixture does not link the game corpus or validate complete HLE and scheduling. |
 | 60 fps and campaigns | Not established. |
 
 ## What the analysis phase produced
@@ -134,15 +136,18 @@ kaiHEN (GPL-2.0-only with exemption), libnx/libkaihen (ISC), ounce-devkit (MIT).
 <!-- PROGRESS:BEGIN -->
 ## Progreso
 
-Evidencia revisada: 2026-11-22; revision de inventario `7108b615f2a54b358c7d0db2e2e8ddcf2839d846`. Los inventarios estaticos identifican candidatos, no soporte; una rama, simbolo o handler no acredita semantica.
+Evidencia revisada: 2026-11-23. Base documental: `caaefc3853e74d13b527cee87c74f16885dfb788`; inventario historico `7108b615f2a54b358c7d0db2e2e8ddcf2839d846`. Los inventarios estaticos identifican candidatos, no soporte; una rama, simbolo o handler no acredita semantica. Los avances siguientes pertenecen a ramas y ensayos separados, sin declarar integracion en `master`. Procedencia y limites: [corte de evidencias](docs/translation-status-20261123.md).
 
 | Categoria | Estado | Cobertura estatica | Pruebas | Integracion | Fuentes |
 |---|---|---|---|---|---|
-| Imports del sistema | parcial | Historico: 697 imports, 344 clasificados por heuristica como handler; rows.json conservado en el worktree 1bf1f275, productor no acreditado. | La clasificacion no demuestra comportamiento completo. | HLE parcial; faltan validaciones funcionales. | [tools/audit_imports.py](tools/audit_imports.py), [docs/investigator-cpu-20261122-1815.md](docs/investigator-cpu-20261122-1815.md) |
-| CPU x86-64 | parcial | Corpus historico fijado: 6.584.913 comentarios de instrucciones y 2 marcas UNSUPPORTED; no se acredita identidad exacta con F22. | 5.134 casos y 274 opcodes muestreados, con exclusiones; MMX .8h validado en 7 casos de bloques emitidos y contexto guest, alcance limitado. | Correcciones CPU, MMX y code_012 pendientes de enlace y ejecucion conjunta; F22 conserva codigo anterior. | [docs/investigator-cpu-20261122-1815.md](docs/investigator-cpu-20261122-1815.md), [docs/cpu-policy-results.json](docs/cpu-policy-results.json) |
-| GCN y shaders | parcial | Corpus historico: 62.283 de 62.483 compilados (99,68 %); 200 fallos. Presencia de opcode no demuestra semantica. | Compilar no acredita ejecucion ni imagen correcta; existen bancos y capturas con alcance limitado. | Seleccion, cobertura y ejecucion general en consola pendientes. | [docs/shader_audit.md](docs/shader_audit.md), [docs/me1-ui-review-audit.md](docs/me1-ui-review-audit.md) |
-| Etapas de shader | parcial | Rutas de traduccion VS, PS y CS; GS, ES, HS y LS sin acreditar. | Ejecucion de casos concretos; no equivale a cobertura general. | Compute general, recursos y dependencias GPU siguen parciales. | [docs/me1-ui-review-audit.md](docs/me1-ui-review-audit.md) |
-| PM4, texturas y vertices | parcial | Inventario de paquetes y formatos basado en casos y tablas; no acredita soporte. | Replays y bancos especificos con limites documentados. | Orden, sincronizacion y validacion general en hardware pendientes. | [docs/me1-ui-review-audit.md](docs/me1-ui-review-audit.md) |
+| Imports del sistema | parcial | Historico: 697 imports, 344 clasificados por heuristica como handler; rows.json conservado en el worktree 1bf1f275, productor no acreditado. | La clasificacion no demuestra comportamiento completo. | HLE parcial; faltan validaciones funcionales. | [auditoria de imports](tools/audit_imports.py), [revision CPU](docs/investigator-cpu-20261122-1815.md) |
+| CPU x86-64 / PF y OF | parcial | Corpus ABI v2: 466 objetos; 244.949 reducciones reales de calculo de flags con liveness, no operaciones aritmeticas eliminadas. Inventario historico: 6.584.913 comentarios de instrucciones y 2 marcas UNSUPPORTED, sin identidad acreditada con F22. | PC: liveness on/off coincide con x86 en 2.816 registros por variante y rechaza negativos; enlaces con cpu_abi explicito y rechazo de mezclas. Regresion historica: 5.134 casos/274 opcodes muestreados con exclusiones; MMX: 7 casos emitidos/contexto, alcance limitado. | Runtime y corpus compatibles evaluados juntos en PC y candidato conjunto separado. Sin equivalencia CPU completa, validacion de todos los sitios ni integracion en master. | [PF/OF PC](docs/translation-status-20261123.md#pfof-pc) |
+| JumpTables | parcial | 8.298 gates locales preservados; 0xfb10 conserva 705 bloques y 14 destinos de 0xfe52, incluido 0xffad. Fallback512 sin elevar. | QEMU on/off: 272 comprobaciones por variante sin diferencias; negativo sin metadata: 224 fallos. CRT supera el salto invalido anterior. | Correccion 22786c6 incluida en candidato conjunto; no valida toda la funcion, scheduler ni juego. | [JumpTables](docs/translation-status-20261123.md#jumptables) |
+| Hilos y ABI | parcial | runtime_thread, contexto guest y fibras del banco dirigido libnx. | Horizon FIXED/QUOTA serializados: 22/22 cada uno, CHECK2 presente, cero NUL; cuota yields=1 returned=1. | No enlaza corpus del juego ni acredita HLE completo, preempcion o hilos ajenos a libnx. No resuelve causa de NUL historicos. | [runtime_thread](docs/translation-status-20261123.md#runtime_thread-horizon) |
+| GCN y GDS | parcial | Historico: 62.283/62.483 compilados; 200 fallos. Presencia de opcode o compilacion no demuestra semantica. | Switch GDS A3: 16 casos, subgrupo32, contadores, multiconjuntos, guardas, inactivos y negativos correctos. | SPIR-V precompilado; orden lane a indice variable. No acredita traduccion ARM64, equivalencia de orden GCN ni frame; validacion Vulkan desactivada. | [GDS A3](docs/translation-status-20261123.md#gds-a3) |
+| Etapas y compute f952 | parcial | Rutas VS, PS y CS; GS, ES, HS y LS sin acreditar. | Traduccion GCN en dispositivo y copia compute upstream f952: 8.355.840 bytes identicos a v4. PASS funcional; gate textual estricto FAIL por GetInstanceLayers con VK_SUCCESS y lista vacia. | Un caso compute sin imagen ni frame; validacion Vulkan desactivada. No acredita renderer general ni aplicacion de estas rutas al juego. | [compute f952](docs/translation-status-20261123.md#compute-f952) |
+| PM4, texturas y vertices | parcial | Inventario de paquetes y formatos basado en casos y tablas; no acredita soporte. | Replays y bancos especificos con limites documentados. | Orden, coherencia, fast clear y validacion general en hardware pendientes. | [auditoria grafica](docs/me1-ui-review-audit.md) |
+| Ejecucion del juego | parcial | Candidato separado ME1-COMBINED-a869cb44d9001109 con runtime y corpus ABI compatibles. | Usuario: Press any button y Start New Career; bloqueo en video anterior al selector, glitches azules/rojos y cierre manual. Logs: CPU_PROGRESS_ONLY, SubmitFlip1731 y meseta de 239 muestras con heartbeat vivo. | No acredita menu completo, selector, navegacion completa, frame correcto, 60 fps ni fase 1 terminada. Causa CPU/GPU/video/HLE indeterminada; SubmitFlip no prueba imagen correcta. | [juego y limites](docs/translation-status-20261123.md#juego) |
 
 Los imports proceden de datos historicos del worktree 1bf1f275, no de una auditoria nueva; esa revision no identifica por si sola el productor. Inventarios y entradas fijados en tools/progress/inventories-20261122.json; no acreditan identidad con F22.
 
