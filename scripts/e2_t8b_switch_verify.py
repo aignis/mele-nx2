@@ -3,13 +3,13 @@
 import hashlib,json,os,re,shutil,subprocess,sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1];base=Path(sys.argv[1]).resolve();old=Path('/var/tmp/e1-unified-nro-20261123/src')
-lib=Path('/mnt/v/masseffect/me1-sw2/out/wt-e3-t8-videocore/dist/libshadps4_videocore_sw2.a')
+lib=Path('/mnt/v/masseffect/me1-sw2/out/wt-e3-t8b-nodrain/dist/libshadps4_videocore_sw2.a')
 def sha(p):
  h=hashlib.sha256()
  with p.open('rb') as f:
   for b in iter(lambda:f.read(1048576),b''):h.update(b)
  return h.hexdigest()
-if sha(lib)!='20693095f1ebafa265c2b83dd8a79ad9a869e28f8a8d892e06dd4ee7c54e397e':raise SystemExit('backend library hash mismatch')
+if sha(lib)!='c1a5eb18d01b7c2f58b963b1a59083c9b2249d96e76b39b4addd2d84414b630e':raise SystemExit('backend library hash mismatch')
 src=base/'src'
 if '--recheck' not in sys.argv[2:]:
  if base.exists():raise SystemExit('output directory exists')
