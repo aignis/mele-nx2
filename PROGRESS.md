@@ -1841,3 +1841,17 @@ PCs repetidos0x26e4090/0x26e40d8 resueltos por ELF a code135, bucle guest0x6a29b
 UnidadABI2/PF/runtime4096 SPIN0: STALL668,035s/flip3237. Misma unidad4096 restaurando solo la instrumentaci?n hist?rica code135: PASS IME interno655,596s/flip3492; CPU_ABI468 y cuota ELF/efectiva4096 en ambos. Los465 otros objetos, fuentes runtime nativas, seis copias generadas, filelist y argumentos QEMU/entradas son id?nticos. El objeto135 original se reproduce byte a byte antes de aplicar tools/instrument_spin_yield.py; el ELF control contiene la llamada en el punto correcto. Pruebas en one-object-proof.json y manifest.json; resumen docs/t1-abi2-unit-results-20261123.json.
 
 La meseta local se explica por perder la cesi?n cooperativa del bucle directo0x6a29b8: las llamadas a getter de contexto del bucle no cruzan me1_diag_block, por lo que la cuota por dispatch no obliga a ejecutar al consumidor. Restaurar esa cesi?n basta para llegar a IME conservando ABI2 y PF/OF; no se justifica revertirlos por esta meseta. Esto no prueba todos sus caminos ni que sea la ?nica causa Horizon. No se ejecuta1000 de la unidad SPIN0 al fallar4096; queda una soluci?n gen?rica revisada de presupuesto/cesi?n en retrocesos directos. El control por direcci?n queda diagn?stico, sin integrar como parche de producci?n/pantalla. Sin NRO ni transferencias, banco QEMU liberado tras los ensayos.
+
+
+## E1 generic cooperative read-loop policy ? 2026-11-23 (validation underway)
+
+T1 follow-up on e1/t1-abi2-unit-20261123: added deterministic CFG/SCC rewrite,
+explicit ABI2 bookkeeping exceptions, quota tick through existing guarded runtime,
+and hash-checked changed-object staging in the QEMU launcher (`--cross-period 5`).
+Detector controls PASS. AArch64/QEMU register preservation + cooperative worker
+PASS at 4096/1000; SIMD/FPCR/FPSR restoration negatives fail as required.
+Evidence: out/t1-generic-spin-contract-v2-20261123/results.json. Corpus count,
+full-game runs and final delivery are recorded below when complete.
+No NRO, integration/me1 change or modification of M1/F22 historical artifacts.
+Horizon, complete guest/HLE crossing coverage and initial FP policy pending;
+this bank does not establish complete MXCSR equivalence.

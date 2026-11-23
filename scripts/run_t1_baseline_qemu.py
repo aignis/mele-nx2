@@ -108,9 +108,12 @@ def main():
     parser.add_argument("--seconds", type=int, default=900)
     parser.add_argument("--revision", required=True, help="Git Windows rev-parse HEAD; WSL cannot read Windows worktree gitdir")
     parser.add_argument("--spin-control-object", type=Path, help="Diagnostic ABI2 code_135 object from prepare_t1_spin_control.py")
+    parser.add_argument("--spin-policy-dir", type=Path)
+    parser.add_argument("--cross-period", type=int, default=40)
     parser.add_argument("--unit", choices=("run26", "abi2"), default="run26")
     parser.add_argument("--quota", type=int, choices=(1000,4096), default=4096)
     args = parser.parse_args()
+    assert args.cross_period > 1
     assert 0 < args.seconds <= 900
     if args.reuse_build and args.quota != 4096:
         parser.error("quota variants require a fresh build directory")
@@ -132,12 +135,20 @@ def main():
         selected = [i for i, name in enumerate(cpu) if Path(name).name == "code_135.o"]
         assert len(selected) == 1
         cpu[selected[0]] = str(args.spin_control_object.resolve(strict=True))
+    if args.spin_policy_dir:
+        assert args.unit == "abi2" and not args.spin_control_object
+        policy = json.loads((args.spin_policy_dir / "manifest.json").read_text())
+        replacements = {r["chunk"]+".o": args.spin_policy_dir/(r["chunk"]+".o") for r in policy["files"]}
+        assert all(p.exists() for p in replacements.values())
+        for row in policy["files"]:
+            assert sha(replacements[row["chunk"]+".o"]) == row["object_sha256"]
+        cpu = [str(replacements.get(Path(p).name, p)) for p in cpu]
     assert len(cpu) == 466 and len(set(cpu)) == 466
     args.out.mkdir(parents=True, exist_ok=False)
     build = args.reuse_build or args.out / "build"
     build.mkdir(exist_ok=bool(args.reuse_build))
     result = dict(source_revision=args.revision, unit=args.unit, spin_control_object=str(args.spin_control_object) if args.spin_control_object else None,
-        build_quota=args.quota, reused_build=str(args.reuse_build) if args.reuse_build else None, host_adapter="runtime/host at 9ca95d7; no Horizon renderer or native keyboard",
+        spin_policy_dir=str(args.spin_policy_dir), cross_period=args.cross_period, build_quota=args.quota, reused_build=str(args.reuse_build) if args.reuse_build else None, host_adapter="runtime/host at 9ca95d7; no Horizon renderer or native keyboard",
         cpu_inputs=[dict(path=p, sha256=sha(p)) for p in cpu], map=dict(path=str(mapfile), sha256=sha(mapfile)))
     command = ["make", "-j4", "all", "BUILD="+str(build), "ARTIFACT_ROOT="+str(historical), "CORPUS="+" ".join(cpu),
         "OODLE=1", "HEAP=1", "RENDER_STATS=1", "IO_HLE=1", "T1_PROGRESS=1", "EXTRA_CFLAGS=-DLIFT_YIELD_QUOTA="+str(args.quota)]
@@ -170,7 +181,7 @@ def main():
         assert result["elf_quota"] == args.quota
         envs = dict(ME1_ENTRY="0x80", ME1_YIELD_QUOTA=str(args.quota), ME1_HLE_LIMIT="200000000", ME1_STOP_AT_PLACEHOLDER="0",
             ME1_GUEST_IMAGE=str(shared / "out/lift/guest_image.bin"), ME1_HEAP_ALLOC="1", ME1_RENDER_STATS="1", ME1_SAMPLE_MS="1000",
-            ME1_PAD_SCRIPT="+".join(f"{t}-{t+1}:0x4000" for t in range(30, 901, 40)))
+            ME1_PAD_SCRIPT="+".join(f"{t}-{t+1}:0x4000" for t in range(5 if args.cross_period == 5 else 30, 901, args.cross_period)))
         command = ["qemu-aarch64-static", "-cpu", "max"]
         for key, val in envs.items():
             command += ["-E", key+"="+val]
