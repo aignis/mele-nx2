@@ -2338,3 +2338,20 @@ SIGTERM requested for run11/run12 processes. Old run8 remains residual.
 No WSL restart or E2 process manipulation. Two attempts; stop pending review
 of kernel affinity blockage. Exact root cause unproven; not a video_core failure.
 Evidence including kernel stacks, commands and logs: out/e3-t5-target1-20261123.
+
+T5 run13 after authorized WSL shutdown: no QEMU/make active before shutdown.
+Exact Xvfb screen: -screen 0 1280x720x24 -extension GLX; SDL x11/audio dummy,
+LP_NUM_THREADS=1. Full 16523-dword SubmitGfx, PrepareFrame target 0x56420000,
+upstream screenshot callback, fsync and _exit all complete. Runner exit=0,
+no timeout; ps confirms no Xvfb/adapter processes (including old stuck PIDs).
+PNG: out/e3-t5-target1-20261123/flip_2268_target_56420000_run13.png
+SHA256: 68df24be45cb4159f38e61d74f0325b1c5a1e4d7d334c391d6c4cf98586559cb
+1920x1080 RGBA: 0/2073600 nonblack RGB pixels, one color (black opaque).
+Thus buffer1 does not resolve black output. Draw target is inside GPU mapping
+0x4f000000..0x5b000000; warnings identify resources outside captured mappings
+at 0x5b...,0x62...,0x69...,0x89...,0xa8...,0xa9.... Causality not established;
+actual TextureCache selection/content still needs tracing, no image correctness
+claimed. Prefix below 4MiB remains unmapped. Upstream libunwind FDE warnings
+persist; validation layers disabled. Exit0 uses explicit process exit and does
+not validate upstream C++ teardown. Local logs, result, pixel statistics and
+missing-resource audit: out/e3-t5-target1-20261123/v13-*.
