@@ -1820,3 +1820,16 @@ Baseline4096, cuota1000 aislada y FPCR/FPSR aislado alcanzan IME interno. Tabla 
 FP compilado67306df y publicado con resultados en origin/e1/t1-fp-isolated-20261123=f3bbcd67c75dd4205ae0b298ac4ba119032e6bd7. Banco FP existente sobre objeto enlazado: fixed y linked36/36, tres negativos35 fallos/36 y salida1 esperada;61 instrucciones ctx_switch coincidentes objeto/ELF. Sin promoci?n del delta FP a runtime de integraci?n.
 
 Restan (b),(c),(e): el corpusABI2 disponible ya incorporaPF/OF y exige contexto compatible; no existe aqu? un par productorABI2 sinPF/OF/pf-of aislado para etiquetar esos cambios por separado. cfe8461 activa contexto en runtime_thread nativo, que este hostmain no ejecuta. Solicitado concretar si el siguiente corte eval?a la migraci?n ABI2+runtime como unidad, o si Investigador define productores independientes y cobertura de cruceOS. No se ha construido un h?brido ABI incompatible ni se ha dado PASS a TLS sin ejecutar su ruta. Sin NRO, transferencias ni parches por pantalla; se conservan todos los logs e intentos.
+
+
+## E1 ? T1: unidad compatible reproduce STALL local (23-nov)
+
+| Variante | Fuente/par?metro | Cuota ELF / efectiva | Tiempo / flip | Resultado |
+|---|---|---|---|---|
+| ABI2+PF/OF+runtime compatibles | 1248cb3; corpusPC22786c6/on, SPIN0 | 4096 /4096 | 668,035s /3237 | STALL, sin IME; ?ltimos60s sin bloques/flip y muestras frescas |
+| Unidad anterior + cuota1000 | no ejecutada | ? | ? | Condicionada al PASS4096, que no se cumple |
+| Unidad4096 + cesi?n hist?rica code135 | bd3d587; solo un objeto reconstruido | pendiente | en curso | Control diagn?stico, sin resultado a?n |
+
+CPU_ABI468 PASS; bloques main143.039.793+workers3.311.144 constantes, ?ltimo avance607,844s; ?ltimo flip606,338s y muestra667,784s. La salida124 es SIGINT del monitor al declarar STALL, no fault del programa. PCs0x26e4090/0x26e40d8 corresponden al bucle guest0x6a29b8 de code135;0x401250 es su getter de contexto. El ?ltimo HLE scePthreadMutexUnlock es previo, no causa acreditada. Se localiza CPU ocupada en un retroceso directo que no cruza el contador de dispatch.
+
+Antes de imputar a ABI/PF se controla la ausencia de la cesi?n que s? ten?a run26: tools/instrument_spin_yield.py existente, mismo clang Windows y flags; el fuente sin editar reproduce byte a byte code135 sellado, despu?s se recompila con solo esa inserci?n. No se parchean ELF/NRO ni se cambian los otros465 objetos, runtime, cuota o inputs. Originales preservados. El control no se propone como parche de producci?n por direcci?n/pantalla; se usar? para localizar la regresi?n de planificaci?n. Evidencias out/t1-abi2-unit-20261123-q4096-ordered y out/t1-abi2-spin-control-20261123. Primer intento fall? solo el enlace por bibliotecas tras corpus grande; orden runtime/bibliotecas/corpus reutiliza enlacePC validado.

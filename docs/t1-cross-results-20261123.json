@@ -1,5 +1,5 @@
 {
-  "status": "PARTIAL_THREE_PASS_ABI2_TLS_PFOF_NOT_YET_SEPARATED",
+  "status": "ABI2_UNIT_LOCAL_STALL_REPRODUCED_SPIN_CONTROL_RUNNING",
   "cases": [
     {
       "source_revision": "d3d7ea2d6fdd12606b198c19a56a5ff77589fb5d",
@@ -295,6 +295,93 @@
           "full MXCSR equivalence"
         ]
       }
+    },
+    {
+      "source_revision": "1248cb31316ed7af383306d7970e6a907096b4ca",
+      "unit": "abi2",
+      "build_quota": 4096,
+      "reused_build": "/mnt/v/masseffect/me1-sw2/out/t1-abi2-unit-20261123-q4096/build",
+      "host_adapter": "runtime/host at 9ca95d7; no Horizon renderer or native keyboard",
+      "map": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/jump-table-recovery/corpus-evaluation/on/link-ordered/final.map",
+        "sha256": "7d640cb88712c4adb0100f1ef6258f4c0cdc36448ea955899dd92992ae76c00c"
+      },
+      "build_rc": 0,
+      "build_seconds": 48.5615414030035,
+      "cpu_abi": {
+        "status": "PASS",
+        "objects": 468,
+        "tag": "ME1CPU2:NZCV_OF:PF_AF_DF_HOST:X87_F64:MMX_SEPARATE:MXCSR_RC_FTZ:CTX832"
+      },
+      "elf_sha256": "7762c3f9912b8babfb5eadc46ab921ab75238497fd38b7575104a68c8872f751",
+      "elf_quota": 4096,
+      "qemu_command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "-E",
+        "ME1_ENTRY=0x80",
+        "-E",
+        "ME1_YIELD_QUOTA=4096",
+        "-E",
+        "ME1_HLE_LIMIT=200000000",
+        "-E",
+        "ME1_STOP_AT_PLACEHOLDER=0",
+        "-E",
+        "ME1_GUEST_IMAGE=/mnt/v/masseffect/me1-sw2/out/lift/guest_image.bin",
+        "-E",
+        "ME1_HEAP_ALLOC=1",
+        "-E",
+        "ME1_RENDER_STATS=1",
+        "-E",
+        "ME1_SAMPLE_MS=1000",
+        "-E",
+        "ME1_PAD_SCRIPT=30-31:0x4000+70-71:0x4000+110-111:0x4000+150-151:0x4000+190-191:0x4000+230-231:0x4000+270-271:0x4000+310-311:0x4000+350-351:0x4000+390-391:0x4000+430-431:0x4000+470-471:0x4000+510-511:0x4000+550-551:0x4000+590-591:0x4000+630-631:0x4000+670-671:0x4000+710-711:0x4000+750-751:0x4000+790-791:0x4000+830-831:0x4000+870-871:0x4000",
+        "/mnt/v/masseffect/me1-sw2/out/t1-abi2-unit-20261123-q4096/build/lift-host"
+      ],
+      "timeout_seconds": 900,
+      "status": "STALL",
+      "last_flip": 3237,
+      "last_blocks": 146350937,
+      "last_block_seconds": 607.8441523719957,
+      "last_flip_seconds": 606.3384223129979,
+      "last_sample_seconds": 667.7837673449976,
+      "milestone": null,
+      "fault": null,
+      "pad_cross_edges": [
+        "PAD_SCRIPT t=30.08 mask=0x4000 reads=58",
+        "PAD_SCRIPT t=70.04 mask=0x4000 reads=255"
+      ],
+      "observed_seconds": 668.0347130890004,
+      "qemu_rc": 124,
+      "qemu_seconds": 668.2176466859964,
+      "effective_quota_logged": [
+        "4096"
+      ],
+      "build.log": {
+        "sha256": "6bd5dfb5cc630b3f1751abcd8c867dcf6905756a5570d1571f910efbbbb9595a",
+        "bytes": 3317
+      },
+      "qemu.log": {
+        "sha256": "27b50eed9011f047b03a3924b68ab3b1a56aee4a5040c4d7473a0c05af0d71c2",
+        "bytes": 1119555
+      },
+      "case": "abi2_pf_runtime4096",
+      "evidence": "V:\\masseffect\\me1-sw2\\out\\t1-abi2-unit-20261123-q4096-ordered",
+      "cpu_inputs_sha256": "900b78da1654ce716ab34776a556bc9b11b3174e68a1ca3eeb4cd57ae04ca1b0",
+      "result_sha256": "d192539d75b13a46564935a50666716d2b9eef7d810bec8435b446a69eac6fa8",
+      "native_source_manifest": "e1/t1-abi2-unit-20261123:docs/t1-abi2-source-inputs-20261123.json",
+      "localization": {
+        "guest_site": "0x6a29b8",
+        "object": "code_135.o",
+        "sampled_pcs": [
+          "0x26e4090",
+          "0x26e40d8"
+        ],
+        "callee_pc": "0x401250 _recomp_guest_context_v2",
+        "tool": "tools/instrument_spin_yield.py existing baseline instrumentation",
+        "control": "pending; original code135 exact reassembly verified"
+      }
     }
   ],
   "quota_elf_comparison": {
@@ -437,9 +524,48 @@
     "scope": "All SHF_ALLOC section payloads/addresses/sizes/alignment; debug/file headers excluded, GNU build-id metadata declared."
   },
   "remaining": {
-    "TLS_runtime_thread": "not represented in current same-OS-thread host entry; correction cfe8461 requires ABI2 context",
-    "ABI2_and_PFOF": "preserved ABI2 corpus already includes PF/OF lowering; cannot relabel independent changes without compatible runtime and separate producers"
+    "abi2_unit1000": "not run: original unit4096 did not pass IME",
+    "spin_control": "running same unit4096 with one code135 object rebuilt using existing historical spin-yield tool; original object exact reassembly verified"
   },
   "scope": "QEMU internal IME milestone; no Horizon keyboard, image or NRO; times are individual runs, no causal performance conclusion",
-  "conclusion": "Three isolated runs reach internal IME. No culprit isolated; does not prove the combined runtime/corpus or Horizon renderer. ABI2/PF-OF/TLS require compatible unit definition and OS-thread coverage."
+  "conclusion": "Local STALL reproduced with ABI2/PF-OF/runtime4096 before IME; sampled PCs resolve to guest ring-buffer loop0x6a29b8 where run26 had a yield. Causal control pending; not assigned to ABI2/PF/TLS.",
+  "spin_control_preparation": {
+    "status": "ONE_OBJECT_SPIN_CONTROL_PREPARED_NOT_PRODUCTION_FIX",
+    "source": "V:\\masseffect\\me1-sw2\\out\\jump-table-recovery\\corpus-evaluation\\on\\objects\\code_135.s",
+    "source_sha256": "3aca4569cceba81dda4efa45d7833194c71bd96b92cf306040724f33a7eb277b",
+    "original_sha256": "e1ce7890dee4a64739f6733ccff68b1dc9874d28088ea732b8f50405c27380e9",
+    "reproduced_sha256": "e1ce7890dee4a64739f6733ccff68b1dc9874d28088ea732b8f50405c27380e9",
+    "compiler_sha256": "b25538bfa8868ca51d99b0a6b90e21c2052bd14f42cc374d47ad2c10038b83e8",
+    "tool_sha256": "9960de565158bf0df7d3b4e7b690d5569755addf0609e4329abfe34e6f047369",
+    "patched_source_sha256": "654247aae3afd5fff00e8d2f7e8464f5a4738714f1d49ead1f8d899b136f0617",
+    "object": "V:\\masseffect\\me1-sw2\\out\\t1-abi2-spin-control-20261123\\code_135.o",
+    "object_sha256": "327ba4992662e911e78f54bd474fbad9289d5634ae88750d2513a05eec2ff3a2",
+    "marker": "// 0x6a29b8: MOV RAX, [R15+0x60]",
+    "commands": [
+      [
+        "C:\\Program Files\\LLVM\\bin\\clang.exe",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "V:\\masseffect\\me1-sw2\\out\\jump-table-recovery\\corpus-evaluation\\on\\objects\\code_135.s",
+        "-o",
+        "V:\\masseffect\\me1-sw2\\out\\t1-abi2-spin-control-20261123\\unmodified.o"
+      ],
+      [
+        "C:\\Users\\halco\\miniconda3\\python.exe",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e1-t1-abi2\\tools\\instrument_spin_yield.py",
+        "V:\\masseffect\\me1-sw2\\out\\jump-table-recovery\\corpus-evaluation\\on\\objects\\code_135.s",
+        "V:\\masseffect\\me1-sw2\\out\\t1-abi2-spin-control-20261123\\code_135.s"
+      ],
+      [
+        "C:\\Program Files\\LLVM\\bin\\clang.exe",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "V:\\masseffect\\me1-sw2\\out\\t1-abi2-spin-control-20261123\\code_135.s",
+        "-o",
+        "V:\\masseffect\\me1-sw2\\out\\t1-abi2-spin-control-20261123\\code_135.o"
+      ]
+    ]
+  }
 }
