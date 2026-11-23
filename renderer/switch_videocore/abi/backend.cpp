@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Initial synchronous backend: callers retain FIFO ownership; no hidden frame queue.
+#ifdef T8B_SUBMIT_TEST
+#include "backend_fixture.h"
+#else
 #define u128 nx_u128
 #include <switch.h>
 #undef u128
@@ -97,14 +100,26 @@ extern "C" int lift_vc_register_buffers(uint32_t start,uint32_t count,const uint
   for(u32 i=0;i<count;++i)c.buffers[start+i]=pending[i];
  });
 }
+#endif // T8B_SUBMIT_TEST: the real entry point below is shared with the host fixture.
 extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftVcSpan* ccbs,uint32_t nc){
- if(!nd || !dcbs || (nc && !ccbs) || (nc && nc!=nd))return -EINVAL;
- return invoke("submit_gfx",[&]{auto& c=active();std::vector<std::vector<u32>> dcb(nd),ccb(nc);
-  auto copy=[&](const LiftVcSpan& span,std::vector<u32>& dst){require(span.words && span.dwords && range(span.guest_addr,u64(span.dwords)*4),"invalid PM4 span");dst.assign(span.words,span.words+span.dwords);};
-  for(u32 i=0;i<nd;++i)copy(dcbs[i],dcb[i]);for(u32 i=0;i<nc;++i)if(ccbs[i].dwords)copy(ccbs[i],ccb[i]);
+ // Arrays retain original indices, including empty CCB descriptors. Never zip compacted lists.
+ return invoke("submit_gfx",[&]{
+  if(!dcbs || (nc && !ccbs) || (nc && nc!=nd))throw std::invalid_argument("DCB array required; optional CCB array must retain every DCB index");
+  auto& c=active();std::vector<std::vector<u32>> dcb(nd),ccb(nc);
+  auto copy=[&](const LiftVcSpan& span,std::vector<u32>& dst,u32 index,bool constant){
+   auto fail=[&](const char* message){throw std::invalid_argument(std::string(constant?"CCB[":"DCB[")+std::to_string(index)+"] "+message);};
+   // f952 gnmdriver.cpp rejects every zero-length DCB, but permits zero-length CCBs.
+   if(!span.dwords){if(constant)return;fail("Submitting a null DCB");}
+   if(span.dwords>0xfffff)fail("size exceeds upstream 0x3ffffc-byte limit");
+   if(!span.words || (reinterpret_cast<uintptr_t>(span.words)&3) || (span.guest_addr&3) || !range(span.guest_addr,u64(span.dwords)*4))fail("invalid PM4 span");
+   dst.assign(span.words,span.words+span.dwords);
+  };
+  // Validate and own EVERY index before the first SubmitGfx: errors cannot partially submit.
+  for(u32 i=0;i<nd;++i){copy(dcbs[i],dcb[i],i,false);if(nc)copy(ccbs[i],ccb[i],i,true);}
   for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});c.drain();}
  });
 }
+#ifndef T8B_SUBMIT_TEST
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  return invoke("present",[&]{auto& c=active();require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.drain();
   const auto& r=*c.buffers[index];VideoCore::TextureCache::ImageDesc desc(r.group,r.address);
@@ -127,3 +142,5 @@ extern "C" void lift_vc_shutdown(){
  clear_arena();Common::Log::Flush();std::fflush(nullptr);
  if(FILE* log=std::fopen("sdmc:/me1/t8-upstream.log","a")){if(::fsync(fileno(log))!=0)std::fprintf(stderr,"T8B_ERROR shutdown log fsync failed\n");std::fclose(log);}
 }
+
+#endif // !T8B_SUBMIT_TEST
