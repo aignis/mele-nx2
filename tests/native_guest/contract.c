@@ -92,6 +92,9 @@ int main(void) {
   while(__atomic_load_n(&g_threads[idx].state,__ATOMIC_ACQUIRE)!=TH_DONE){CHECK(lift_wait_clock_ns(0)<until);me1_yield();}
   CHECK(g_threads[idx].detached);native_reap_detached();
  }
+ unsigned long long before_sleep=lift_native_sleeps;
+ for(unsigned i=0;i<32;i++){lift_hle_enter();me1_yield();lift_hle_leave();}
+ CHECK(lift_native_sleeps>before_sleep); /* HLE entry must not erase persistent-yield streaks. */
  CHECK(lift_native_yields>0 && lift_native_sleeps>0);
  CHECK(!me1_thread_count());CHECK(!call("scePthreadAttrDestroy",attr,0,0,0,0));
  CHECK(!munmap(guest,LIFT_GUEST_SIZE));puts("NATIVE_LAUNCH_FS_CONTEXT_NESTED_CALLBACK_JOIN64_PASS");return 0;

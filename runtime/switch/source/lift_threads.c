@@ -91,7 +91,8 @@ static int native_enabled;
 #ifdef __SWITCH__
 static uint32_t native_core_mask,native_core_next;
 #endif
-static _Thread_local unsigned native_backoff_rounds;
+static _Thread_local unsigned native_backoff_rounds,native_yield_rounds,native_time_ticks;
+static _Thread_local uint64_t native_last_yield_ns;
 _Thread_local unsigned lift_native_spin_left __attribute__((visibility("hidden")))=64;
 unsigned long long lift_native_yields,lift_native_sleeps;
 int me1_thread_launch(int idx);
@@ -106,9 +107,7 @@ static unsigned g_time_calls, g_time_same, g_time_yields;
 /* Step3a attachment API for an already reserved slot. No native guest launcher. */
 int me1_wait_concurrent(void) { return lift_preemptive_mode!=0; }
 int me1_native_threads_enabled(void) { return native_enabled; }
-static void native_backoff(void) {
- unsigned round=++native_backoff_rounds;
- lift_native_spin_left=64;
+static void native_pause(unsigned round) {
  if(round<4) {
   __atomic_fetch_add(&lift_native_yields,1,__ATOMIC_RELAXED);
 #ifdef __SWITCH__
@@ -124,6 +123,14 @@ static void native_backoff(void) {
   struct timespec pause={0,round<64?50000:100000};nanosleep(&pause,NULL);
 #endif
  }
+}
+/* HLE entry resets only short-spin streaks. Explicit yields keep an independent
+ * streak across HLE calls, decaying after a2ms gap of useful/nonpolling work. */
+static void native_backoff(void) {lift_native_spin_left=64;native_pause(++native_backoff_rounds);}
+static void native_owner_yield(void) {
+ uint64_t now=wait_now_ns();
+ if(now-native_last_yield_ns>2000000ull)native_yield_rounds=0;
+ native_last_yield_ns=now;native_pause(++native_yield_rounds);
 }
 /* Dispatch quota (cooperative scheduler fairness).  The guest scheduler is cooperative: a guest thread that
  * spins on a condition another fiber must change (UE3 FlushAsyncLoading: _fn_0x73ffe0 polls [R12+0x78] while
@@ -332,7 +339,7 @@ static void thread_start(void) {
 
 void me1_yield(void) {
  lift_sync_assert_unlocked();
- if (lift_preemptive_mode) {native_backoff();return;}
+ if (lift_preemptive_mode) {native_owner_yield();return;}
  extern void lift_pm4_resume(void) __attribute__((weak));if(lift_pm4_resume) lift_pm4_resume();
  lift_mutex_lock(&thread_lock);
  if(!g_started) {lift_mutex_unlock(&thread_lock);return;}
@@ -429,7 +436,13 @@ int me1_thread_count(void) { int n=0;for(int i=0;i<THREAD_MAX;i++)n+=__atomic_lo
  * tight time-poll loops.  Yield periodically even when CNTVCT advances, and
  * immediately after a few unchanged reads. */
 void me1_time_yield(uint64_t value) {
- if (lift_preemptive_mode) return;
+ if (lift_preemptive_mode) {
+  if((++native_time_ticks&63u)==0)native_owner_yield();
+#if defined(__aarch64__)
+  else __asm__ volatile("isb" ::: "memory");
+#endif
+  return;
+ }
  lift_mutex_lock(&thread_lock);int yield=0;
  if(has_runnable_locked(g_current_idx)) {
   if(value==g_last_time_value)g_time_same++;else g_time_same=0;
