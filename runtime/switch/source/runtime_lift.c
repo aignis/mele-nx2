@@ -141,7 +141,17 @@ static int nro_pad_sampler(Me1PadSample *s) {
 #endif
 #define LIFT_STR2(x) #x
 #define LIFT_STR(x) LIFT_STR2(x)
+#ifndef LIFT_BUILD_HASH
 #define LIFT_BUILD_HASH "8594597"
+#endif
+#ifdef LIFT_COMBINED_REVIEW
+#include "guest_context.h"
+extern unsigned lift_yield_quota;
+extern unsigned lift_review_submitflips(void);
+static LiftGuestContext *review_main_cpu;
+extern int lift_early_mark(const char *tag);
+static void review_mark(const char *s) { lift_early_mark(s); }
+#endif
 #if LIFT_TRACE_RING
 #define LIFT_TRACE_MODE "trace_ring"
 #else
@@ -204,6 +214,9 @@ void userAppInit(void) { lift_log_early("LIFT_APPINIT_OK"); }
  * guest threads are fibers on this OS thread, switched by lift_threads.c). */
 static void runtime_thread(void *arg) {
     (void)arg;
+#ifdef LIFT_COMBINED_REVIEW
+    review_mark("COMBINED_RUNTIME_THREAD build=" LIFT_BUILD_HASH);
+#endif
     g_thread_ran = 1;
     mark("LIFT_RUNTIME_THREAD_RUNNING");
 #if LIFT_STOP == 4
@@ -236,6 +249,16 @@ static void runtime_thread(void *arg) {
     /* lift_arena_init_state initialized the scheduler on the UI OS thread.
      * Rebind its existing main CPU here before the prologue reads TLS v2. */
     me1_threads_activate_main();
+#ifdef LIFT_COMBINED_REVIEW
+    {
+        char m[240];
+        LiftGuestContext *cpu = lift_guest_context_current();
+        snprintf(m, sizeof m, "COMBINED_CONTEXT build=%s same_main=%u cpu=%p quota=%u", LIFT_BUILD_HASH,
+                 cpu == review_main_cpu, (void *)cpu, lift_yield_quota);
+        review_mark(m);
+        if (cpu != review_main_cpu) { review_mark("COMBINED_CONTEXT_FAIL"); return; }
+    }
+#endif
     g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                       LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
     g_entry_done = 1;
@@ -254,10 +277,17 @@ static int stop_here(int n) {
 }
 
 int main(void) {
+#ifdef LIFT_COMBINED_REVIEW
+    /* Directed review enables existing diagnostic output before the first boot mark. */
+    if (!lift_diag_enabled()) lift_diag_toggle();
+#endif
     lift_early_mark("LIFT_MAIN");                         /* first line of main, straight to the SD */
     lift_log_early("LIFT_MAIN");
     lift_trace_open();
     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* libounce already mounts sdmc:; mount only on failure */
+#ifdef LIFT_COMBINED_REVIEW
+    review_mark("COMBINED_BOOT build=" LIFT_BUILD_HASH " entry=0x80 visual=unverified");
+#endif
     mark("LIFT_BUILD " LIFT_BUILD_HASH " " LIFT_TRACE_MODE " time_yield");
     int nx = lift_log_attach_nxlink();
     mark(nx ? "LIFT_NXLINK_OK (stdio -> PC, TCP 28771)" : "LIFT_NXLINK_FAIL (SD log only)");
@@ -312,6 +342,10 @@ int main(void) {
     /* ---- step 3: init state + import patching */
     mark("LIFT_INIT_STATE_BEGIN");
     lift_arena_init_state();
+#ifdef LIFT_COMBINED_REVIEW
+    review_main_cpu = lift_guest_context_current();
+    review_mark("COMBINED_INIT_MAIN build=" LIFT_BUILD_HASH);
+#endif
     mark("LIFT_INIT_STATE_END");
     mark("LIFT_PATCH_IMPORTS_BEGIN");
     markf("LIFT_PATCH_IMPORTS rc=%ld", lift_patch_imports(), 0);
@@ -351,6 +385,9 @@ idle:
     mark("LIFT_READY (press + to exit)");
     mark("LIFT_IDLE_LOOP_BEGIN");
     int reported = 0;
+#ifdef LIFT_COMBINED_REVIEW
+    uint64_t review_tick = 0;
+#endif
 #ifdef LIFT_SHEPARD_TRACE
     uint64_t last_hid = 0;
 #endif
@@ -390,6 +427,17 @@ idle:
 #endif
             g_hid_buttons = hid;
         }
+#ifdef LIFT_COMBINED_REVIEW
+        uint64_t review_now = armGetSystemTick();
+        if (!review_tick || armTicksToNs(review_now - review_tick) >= 1000000000ull) {
+            char m[240];
+            review_tick = review_now;
+            snprintf(m, sizeof m, "COMBINED_PROGRESS build=%s hle=%u switches=%u submitflip=%u visual=unverified",
+                     LIFT_BUILD_HASH, __atomic_load_n(&lift_hle_calls, __ATOMIC_RELAXED),
+                     __atomic_load_n(&lift_thread_switches, __ATOMIC_RELAXED), lift_review_submitflips());
+            review_mark(m);
+        }
+#endif
         if (g_entry_done && !reported) {
             reported = 1;
             mark("LIFT_ENTRY_DONE_MARK_BEGIN");

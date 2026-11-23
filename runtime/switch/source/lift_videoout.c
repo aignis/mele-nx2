@@ -215,12 +215,19 @@ static uint64_t vo_change_attr(const uint64_t *a) {
 }
 
 /* Synchronous flip (driver.cpp SubmitFlip + Flip): status, then release the previous label. */
+#ifdef LIFT_COMBINED_REVIEW
+static unsigned review_submitflips;
+unsigned lift_review_submitflips(void) { return __atomic_load_n(&review_submitflips, __ATOMIC_RELAXED); }
+#endif
 static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     if (!port_ok((uint64_t)(uint32_t)handle)) return VO_E_INVALID_HANDLE;
     if (index < -1 || index >= VO_BUFFERS) return VO_E_INVALID_INDEX;
     if (index != -1 && vo.slot_group[index] < 0) return VO_E_INVALID_INDEX;
     vo.submit_tsc = vo_tsc();
     vo.flip_count++;
+#ifdef LIFT_COMBINED_REVIEW
+    __atomic_add_fetch(&review_submitflips, 1, __ATOMIC_RELAXED);
+#endif
     vo.flip_process_time = vo_now_ns() / 1000u;
     vo.flip_tsc = vo_tsc();
     vo.flip_arg = arg;

@@ -2343,3 +2343,18 @@ or normal return claimed. No new logical failure observed within that bound.
 Commands, last sampled guest blocks, stopping criteria, hashes and evidence:
 docs/jump-table-metadata-recovery.md; out/jump-table-recovery/review-manifest.json.
 No corpus/runtime promotion, FTP or Horizon execution. Independent review pending.
+
+
+## E1 - Candidato conjunto runtime/corpus Horizon para revision (23-nov)
+- Rama e1/combined-runtime-corpus-nro sobre 22786c6; sin transferencia ni promocion.
+- Entrega out/combined-game-nro-review-v3/delivery; ID ME1-COMBINED-a869cb44d9001109.
+- NRO 179847224 bytes; SHA256 665fcb9757ff2555d418f2b8932e7269846e1253b669c6d96f113b67eaf1d534.
+- runtime_thread real del juego y activacion antes de prologue confirmados en ELF; accessor ASM PASS.
+- 466 objetos ABI2: 465 identicos al corpus PC; code_006 con dos CNTVCT a CNTPCT por politica existente, y ninguna otra diferencia en .text. Emisor/fallback512 intactos.
+- Cuota 1000 por evidencia PC previa, SPIN_YIELD=0; telemetria opt-in separa arranque, fibras y SubmitFlip CPU de resultados visuales.
+- Link_guard cpu_abi explicito: 537 LOAD/575 miembros/468 objetos CPU. check_nro y postlink PASS; 13 negativos correctos, banco ABI positivo/dos negativos y contratos de enlace PASS.
+- Renderer conservado: 13 objetos y archivo GCN por hash. 71566a6 conserva 279 hashes. Herramientas y 227 dependencias registradas.
+- Fuentes, binarios, logs y recuperacion de informes archivados. v1/v2 descartados por CNTVCT; v3 recupera serializacion/gitdir sin repetir enlace ni alterar NRO. tooling-final contiene scripts corregidos.
+- Paquete y 189 snapshots comprobados independientemente. Ver docs/combined-game-nro-review.md y HORIZON.md; pendientes revision y ejecucion Horizon conjunta, frame/menu y contrato CPU/ABI/HLE completo.
+
+- review-manifest final SHA256 3028570352018e3d311ab2bfa27a378f04802a745ca4f08d87f46d5742ec2683; 896 artefactos verificados, guia UTF-8; manifiesto inicial conservado.
