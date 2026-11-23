@@ -20,7 +20,86 @@
 //   [sp+0] x29,x30   [sp+16] guest RIP   [sp+24] NZCV        [sp+32..87] x8..x15
 //   [sp+96..607] v0..v31 (v<i> at 96 + 16*i; 128-bit STP/LDP reach +1008)
 
+#ifdef LIFT_INDIRECT_CACHE
+    .bss
+    .balign 16
+    .global recomp_indirect_cache
+    .hidden recomp_indirect_cache
+    .type recomp_indirect_cache, %object
+recomp_indirect_cache:
+    .zero 65536
+    .size recomp_indirect_cache, .-recomp_indirect_cache
+#ifdef LIFT_INDIRECT_STATS
+    .balign 8
+    .global recomp_indirect_hits
+    .hidden recomp_indirect_hits
+recomp_indirect_hits:
+    .xword 0
+#endif
     .text
+    .hidden lift_quota_left
+    .macro CACHE_FAST slow
+#if !defined(LIFT_SHEPARD_TRACE) && !defined(LIFT_INDIRECT_DIAGNOSTIC)
+    stp x1,x2,[sp,#-32]!
+    stp x3,x17,[sp,#16]
+    adrp x1,lift_fast_diag_block
+    add x1,x1,:lo12:lift_fast_diag_block
+    ldar w2,[x1]
+    cbnz w2,.Lcache_miss\@
+    adrp x1,recomp_sample_enabled
+    add x1,x1,:lo12:recomp_sample_enabled
+    ldar w2,[x1]
+    cbnz w2,.Lcache_miss\@
+    eor x17,x0,x0,lsr #12
+    and x17,x17,#4095
+    adrp x1,recomp_indirect_cache
+    add x1,x1,:lo12:recomp_indirect_cache
+    add x17,x1,x17,lsl #4
+    ldp x2,x16,[x17]
+    eor x2,x2,x0
+    cbnz x2,.Lcache_miss\@
+    cbz x16,.Lcache_miss\@
+    adrp x1,lift_quota_left
+    add x1,x1,:lo12:lift_quota_left
+    ldr w2,[x1]
+    cbz w2,.Lcache_miss\@
+    sub w2,w2,#1
+    cbz w2,.Lcache_miss\@
+    str w2,[x1]
+#ifdef LIFT_INDIRECT_STATS
+    adrp x1,recomp_indirect_hits
+    add x1,x1,:lo12:recomp_indirect_hits
+1:  ldxr x2,[x1]
+    add x2,x2,#1
+    stxr w3,x2,[x1]
+    cbnz w3,1b
+#endif
+    ldp x3,x17,[sp,#16]
+    ldp x1,x2,[sp],#32
+    br x16
+.Lcache_miss\@:
+    ldp x3,x17,[sp,#16]
+    ldp x1,x2,[sp],#32
+#endif
+    .endm
+    .macro CACHE_STORE
+    cbz x16,.Lcache_skip_store\@
+    ldr x3,[sp,#16]
+    eor x5,x3,x3,lsr #12
+    and x5,x5,#4095
+    adrp x4,recomp_indirect_cache
+    add x4,x4,:lo12:recomp_indirect_cache
+    add x4,x4,x5,lsl #4
+    stp x3,x16,[x4]
+.Lcache_skip_store\@:
+    .endm
+#else
+    .text
+    .macro CACHE_FAST slow
+    .endm
+    .macro CACHE_STORE
+    .endm
+#endif
 
     .macro SAVE
     sub  sp, sp, #608
@@ -88,11 +167,13 @@
     .globl _recomp_indirect_call
     .p2align 2
 _recomp_indirect_call:
+    CACHE_FAST 0
     SAVE
     ldr  x0, [sp, #16]
     bl   me1_diag_block
     bl   recomp_lookup_guest
     mov  x16, x0
+    CACHE_STORE
     ldr  x3, [sp, #16]
     movz x17, #0x4000, lsl #16
     cmp  x3, x17
@@ -116,11 +197,13 @@ _recomp_indirect_call:
     .globl _recomp_indirect_jump
     .p2align 2
 _recomp_indirect_jump:
+    CACHE_FAST 0
     SAVE
     ldr  x0, [sp, #16]
     bl   me1_diag_block
     bl   recomp_lookup_guest
     mov  x16, x0
+    CACHE_STORE
     ldr  x3, [sp, #16]
     movz x17, #0x4000, lsl #16
     cmp  x3, x17

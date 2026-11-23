@@ -70,6 +70,7 @@ endif
 CFLAGS += $(EXTRA_CFLAGS)
 T1_PROGRESS ?= 0
 ifeq ($(T1_PROGRESS),1)
+CFLAGS += -DLIFT_INDIRECT_DIAGNOSTIC
 OBJS += t1_progress
 LDFLAGS += -Wl,--wrap=me1_diag_block
 endif
@@ -119,7 +120,7 @@ $(BUILD)/oodle_hle.o: $(BARE)/oodle_hle.S | $(BUILD)
 $(BUILD)/sw_dispatch_guest.S: $(BARE)/dispatch_guest.S $(BARE)/guest_context_asm.h Makefile | $(BUILD)
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< | awk '{ print; if ($$0 == "    bl   me1_diag_block") print "    ldr  x0, [sp, #16]" }' > $@
 $(BUILD)/dispatch_guest.o: $(BUILD)/sw_dispatch_guest.S
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -DLIFT_INDIRECT_CACHE -c $< -o $@
 $(BUILD)/sw_trampoline.S: $(BARE)/trampoline.S $(BARE)/guest_context_asm.h $(ROOT)/scripts/gen_fast_trampoline.py Makefile | $(BUILD)
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' -e '/^    RECOMP_STUB _recomp_spin_pause$$/d' -e '/^    RECOMP_STUB _recomp_unsupported_instruction$$/d' -e '/^\\name:/{n;s/.*/    adr x16, 9f\n    b lift_stub_common\n9: .asciz "\\name"/}' $< | python3 $(ROOT)/scripts/gen_fast_trampoline.py > $@
 $(BUILD)/sw_trampoline.o: $(BUILD)/sw_trampoline.S
@@ -164,8 +165,9 @@ $(BUILD)/sw_%.o: $(BUILD)/sw_%.c
 	$(CC) $(GENCFLAGS) -c $< -o $@
 $(BUILD)/shims_gen.o: $(GEN)/shims_gen.c | $(BUILD)
 	$(CC) $(GENCFLAGS) -c $< -o $@
-$(BUILD)/dispatch_gen.o: $(GEN)/dispatch_gen.c | $(BUILD)
-	$(CC) $(GENCFLAGS) -c $< -o $@
+$(BUILD)/dispatch_gen.o: $(GEN)/dispatch_gen.c $(ROOT)/scripts/patch_dispatch_counter.py | $(BUILD)
+	python3 $(ROOT)/scripts/patch_dispatch_counter.py < $< > $(BUILD)/dispatch_gen_patched.c
+	$(CC) $(GENCFLAGS) -c $(BUILD)/dispatch_gen_patched.c -o $@
 $(BUILD)/%.o: $(PD3)/%.c | $(BUILD)
 	$(CC) $(GENCFLAGS) -c $< -o $@
 $(BUILD)/import_map.o: $(IMP)/import_map.c | $(BUILD)

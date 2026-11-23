@@ -422,6 +422,11 @@ unsigned lift_fast_hle_enabled, lift_fast_hle_calls, lift_fast_diag_block;
 int *lift_fast_heap_stats_ptr;
 static void lift_fast_init(void) {
     memset(lift_fast_tbl,0,sizeof lift_fast_tbl);
+#if defined(__SWITCH__)
+    lift_fast_diag_block=lift_diag_enabled();
+#else
+    lift_fast_diag_block=0;
+#endif
     lift_fast_tbl_count=0; lift_fast_plt_base=UINT64_MAX;
     for (size_t i=0;i<me1_import_map_count;i++)
         if (me1_import_map[i].guest_entry < lift_fast_plt_base)
