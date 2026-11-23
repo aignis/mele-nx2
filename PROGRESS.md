@@ -2293,3 +2293,8 @@ Checkpoint b1a4e10, rama e1/pfof-directed-nro limpia al retomar, sin bancos prop
 ## 2026-11-23 E1: runtime-thread context v2 handoff
 
 Added me1_threads_activate_main, reused by init and production runtime_thread immediately before call_guest_prologue; binds existing g_main_cpu without reset. Real libnx threadCreate regression invokes production runtime_thread under hosrun:22 checks/0 failures, one fiber roundtrip. Omission negative22 checks/6 failures. Both NRO/ELF static PASS, Horizon pending. Evidence out/pfof-runtime-thread-v4, docs/runtime-thread-context-v2.md. Directed NRO unchanged; no result attributed from it to this path. Corpus/SkipFlags work remains separate WIP.
+
+
+## 2026-11-23 E1: executed SkipFlags gate
+
+Frozen v2 packages, instrumented driver only. Eleven two-producer blocks and JP/SETP/JE/JO/SETO consumers execute2816 records with liveness on and2816 off: both match native x86, zero differences,11 dead flag computations demonstrably omitted in assembly. Executed negatives stale PF1419 mismatches, inverted parity branch2816. Evidence out/pfof-pc-evaluation/skipflags; docs/pfof-skipflags-execution.md. Corpus regeneration/enlace still pending; no promotion.
