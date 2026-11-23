@@ -2259,7 +2259,7 @@ equivalence vs96be21b4 is unresolved; this task does not claim to close it.
 No integration branch modification, lift_vc_* edits, NRO build or FTP.
 
 
-## Multicore step2b - FIOS and synchronization locks (validation)
+## Multicore step2b - FIOS and synchronization locks (host/AArch64 PASS)
 
 New isolated ext4 branch e1/t8-step2b-fios-pthread-locks from5f72c605.
 Native per-domain locks cover FIOS tables/buffers, libc sync/event flags/RNG,
@@ -2282,3 +2282,28 @@ and locking sampler getters all fail as intended. SDK-v2 compiles the4
 changed production objects with0 prohibited instructions; private Thread type
 renamed LiftGuestThread to avoid the libnx native Thread typedef. Final
 repeat after tightening the closed-FD assertion and full game gate pending.
+
+Step2b final:30 host/AArch64 checks PASS (4 positive scenarios and26 intended
+SIGABRT negatives), plus spin4096/1000 register/SIMD/FPCR/FPSR/quota controls
+and depth3 reentry controls PASS. Fast-libc/trampoline and T4 contracts PASS.
+SDK-v2:4 affected production objects compile,0 axflag/xaflag/cntvct_el0/
+gcspr_el0/tpidr2_el0. No NRO link or transfer.
+
+Fresh production-config ext4 gate from749839d2 reaches IME_NAME opened in
+540.953174s/flip3185,59853346 fast calls. Quota4096,FAST_HLE=1,CROSS5s,
+no competing QEMU,0 UNMAPPED/BAD_FREE/STACK_CHK/faults/PM4 timeouts/equeue
+deadlocks. Max unchanged block+flip interval0.000000s (<60s STALL gate). rc124
+is the monitor SIGINT after IME. Source bytes match the executed bank; this
+is a functionality gate, not a controlled performance A/B.
+
+Report: docs/t8-step2b-locks-20261123.json. Raw logs, commands and SDK scans:
+/home/icasula/e1-step2b-evidence/. No integration/me1 or lift_vc_* edits.
+Step3 still needs execution-owner/TLS/quota migration and the unlisted
+service/diagnostic ownership audit. Rebase onto T8b must review bridge_lock
+ordering (#460); this branch contains no T8b bridge and proves no combined gate.
+Horizon functional validation remains pending.
+
+Timing identity clarification for455: local530.134850s first-gate build
+used a243a52 before the active-context return correction; corrected598bd3a6
+recorded593.356814s. Both passed IME; these are different compiled revisions
+and no fresh controlled baseline comparison was performed.

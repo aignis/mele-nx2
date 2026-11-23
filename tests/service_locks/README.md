@@ -35,3 +35,20 @@ quota TLS/assembly migration (#442), guest errno and unrelated service state
 still need the Step3 audit. Existing resolver/logging/IO caches not listed in
 this task are not claimed SMP-safe. Integration/rebase with bridge_lock awaits
 the integration owner; integration/me1, lift_vc_* and NROs are untouched.
+
+Validation uses the real libc body and an exact extracted production FD-table
+block, plus real thread metadata code with a mock execution handoff. Native
+pthread stress tests do not execute guest CPU code concurrently; the full
+AArch64 game gate exercises the real cooperative context switch separately.
+Before native guest execution, current-slot/CPU ownership and quota TLS must
+be migrated together. Rebase on T8b must review bridge_lock/callback ordering
+(460); this base has no T8b bridge. Resolver/fast-table initialization in
+lift_dispatch and unlisted dialog/audio/sysmodule state still need a native
+ownership audit. This task does not claim whole-runtime SMP readiness.
+
+Run `python3 tests/service_locks/run.py NEW_OUTPUT --wait-free` on Linux for
+30 host/AArch64 positive and expected-abort checks.
+Run `python3 tests/service_locks/compile_switch.py NEW_OUTPUT` for SDK objects
+and ISA scan. Neither command generates an NRO. Raw proof of the game gate,
+reg/state contracts and SDK objects is indexed in
+docs/t8-step2b-locks-20261123.json.
