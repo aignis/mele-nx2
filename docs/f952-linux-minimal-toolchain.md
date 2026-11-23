@@ -199,3 +199,7 @@ Se agrego solo esa cabecera en source privado. bank/notifications-optional.json
 registra hashes antes/despues; notifications-optional-before.cpp conserva entrada.
 El build aun debe terminar los trabajos que ya tenia en curso y reanudarse para
 comprobar la correccion. No se acredita enlace ni ejecucion grafica en este punto.
+
+Build-mapping-v5 termino salida 1 por la cabecera ausente. V6 reanuda el mismo
+build (381 acciones); notifications_layer.cpp ya compilo correctamente.
+El proceso sigue activo: no es un resultado terminal ni PASS de renderer.
