@@ -55,14 +55,15 @@
     stp q28,q29,[sp,#656]
     stp q30,q31,[sp,#688]
     bl _recomp_guest_context_v2
-    str x16,[sp,#848]
     ldr x3,[sp,#832]
     LIFT_MATERIALIZE_GUEST_FLAGS x16,x3
     ldr x3,[x16,#0x98]
     str x3,[sp,#840]
 .endm
 .macro HLE_RETURN
-    ldr x16,[sp,#848]
+    // Callbacks/scheduler initialization may rebind the active CPU context.
+    // Restore this activation's flag prefix into the context active on return.
+    bl _recomp_guest_context_v2
     ldr x3,[sp,#840]
     str x3,[x16,#0x98]
     ldr x3,[sp,#832]

@@ -18,7 +18,7 @@ a+=' movz x16,#0xdef0\n movk x16,#0x9abc,lsl #16\n movk x16,#0x5678,lsl #32\n mo
 a+=' adrp x16,outer_mode\n ldr w16,[x16,:lo12:outer_mode]\n cbz w16,1f\n movz x16,#0x400a,lsl #48\n str x16,[sp,#256]\n str xzr,[sp,#264]\n1:\n'
 a+=' mov x0,#0\n add x1,sp,#800\n mov x2,#0\n2:\n ldr x3,[sp,x2]\n ldr x4,[x1,x2]\n cmp x3,x4\n b.ne 3f\n add x2,x2,#8\n cmp x2,#800\n b.lo 2b\n b 4f\n3:\n mov x0,#1\n4:\n str x0,[sp,#1592]\n'+snapshot(1600,True)+' ldr x0,[sp,#1592]\n add sp,sp,#2400\n ret\n'
 for name,shim,site in [('inner_guest','inner_shim',0x10001000),('leaf_guest','leaf_shim',0x20001000)]:
- a+=f'.global {name}\n{name}:\n stp x29,x30,[sp,#-16]!\n bl lift_spin_yield_asm\n mov x16,#0xc00000\n msr fpcr,x16\n msr fpsr,xzr\n movz x16,#0x4022,lsl #48\n fmov d0,x16\n adrp x0,{shim}\n add x0,x0,:lo12:{shim}\n mov x1,#{site&65535}\n movk x1,#{site>>16},lsl #16\n sub x26,x26,#8\n str xzr,[x28,x26]\n bl _recomp_call_shim\n add x26,x26,#8\n ldp x29,x30,[sp],#16\n ret\n'
+ a+=f'.global {name}\n{name}:\n stp x29,x30,[sp,#-16]!\n bl lift_spin_yield_asm\n mov x16,#0xc00000\n msr fpcr,x16\n msr fpsr,xzr\n movz x16,#0x4022,lsl #48\n fmov d0,x16\n adrp x0,{shim}\n add x0,x0,:lo12:{shim}\n mov x1,#{site&65535}\n movk x1,#{site>>16},lsl #16\n sub x26,x26,#8\n str xzr,[x28,x26]\n bl _recomp_call_shim\n bl _recomp_guest_context_v2\n strb wzr,[x16,#0x9c]\n strb wzr,[x16,#0x9d]\n strb wzr,[x16,#0x9e]\n add x26,x26,#8\n ldp x29,x30,[sp],#16\n ret\n'
 a+='.section .rodata\n.p2align 4\n.Lpatterns:\n'+''.join(' .byte '+','.join(str((i*17+j*7+1)&255) for j in range(16))+'\n' for i in range(32))
 (out/'probe.S').write_text(a)
 c=(root/'tests/hle_reentry/contract.c').read_text().replace('static unsigned failures,depth,max_depth,outer_mode,crossings;','static unsigned failures,depth,max_depth,crossings;\nunsigned outer_mode;')
@@ -36,13 +36,21 @@ regs=','.join(json.dumps(x) for x in ([f'x{i}' for i in range(19)]+[f'v{i}' for 
 c=c.replace('/* AGGRESSIVE_CLOBBER */','__asm__ volatile('+json.dumps('\n'.join(clobber))+' ::: '+regs+');');(out/'fixture.c').write_text(c)
 legacy=subprocess.check_output(['git','show','96be21b4fa5daaf885247faf28ca0fa99d805fd1:runtime/bare/trampoline.S'],cwd=root,text=True);(out/'legacy.S').write_text(legacy)
 math=(root/'runtime/bare/libm_shims.c').read_text();assert 'extern uint8_t guest[];' in math;(out/'libm.c').write_text(math.replace('extern uint8_t guest[];','extern uint8_t *guest;'))
+# Targeted negative: a per-entry context pointer misses a binding change.
+saved_context=(root/'runtime/bare/trampoline.S').read_text()
+saved_context=saved_context.replace('    bl _recomp_guest_context_v2\n    ldr x3,[sp,#832]', '    bl _recomp_guest_context_v2\n    str x16,[sp,#848]\n    ldr x3,[sp,#832]',1)
+start=saved_context.index('.macro HLE_RETURN'); head,tail=saved_context[:start],saved_context[start:]
+assert tail[:tail.index('.endm')].count('    bl _recomp_guest_context_v2')==1
+saved_context=head+tail.replace('    bl _recomp_guest_context_v2','    ldr x16,[sp,#848]',1)
+(out/'saved-entry-context.S').write_text(saved_context)
 reports=[]
-for name,bridge,expected in [('positive',root/'runtime/bare/trampoline.S',0),('negative-legacy-mailbox',out/'legacy.S',1)]:
+for name,bridge,expected in [('positive',root/'runtime/bare/trampoline.S',0),('negative-legacy-mailbox',out/'legacy.S',1),('negative-saved-entry-context',out/'saved-entry-context.S',1)]:
  exe=out/name;cmd=['aarch64-linux-gnu-gcc','-static','-no-pie','-O2','-ffunction-sections','-fdata-sections','-DME1_HOST_BENCH','-I'+str(root/'runtime/bare'),'-I'+str(root/'runtime/switch/source'),'-I'+str(imports),str(out/'fixture.c'),str(out/'libm.c'),str(out/'probe.S'),str(bridge),str(root/'runtime/bare/guest_call.S'),str(root/'runtime/bare/guest_context.c'),str(root/'runtime/bare/guest_context.S'),str(root/'runtime/switch/source/lift_dispatch.c'),str(root/'runtime/switch/source/lift_spin_yield.S'),'-Wl,--gc-sections','-o',str(exe)]
  with (out/(name+'-build.log')).open('w') as log:r=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT)
  if r.returncode:raise RuntimeError('build failed: '+str(out/(name+'-build.log')))
  r=subprocess.run(['qemu-aarch64-static','-cpu','max',str(exe)],capture_output=True,text=True,timeout=20);(out/(name+'.log')).write_text(r.stdout+r.stderr);print(name,r.returncode,r.stdout[-1800:],flush=True)
  assert r.returncode==expected
- if expected:assert 'FAIL_FRAME_ALIAS' in r.stdout
+ if name=='negative-legacy-mailbox':assert 'FAIL_FRAME_ALIAS' in r.stdout
+ if name=='negative-saved-entry-context':assert 'FAIL_ABI2_PF_AF_DF' in r.stdout
  reports.append(dict(name=name,rc=r.returncode,expected=expected,exe_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),stdout=r.stdout))
 (out/'results.json').write_text(json.dumps(reports,indent=2)+'\n')

@@ -19,14 +19,17 @@ existing16B padding; the bootstrap entry preserves d8-d15 and FP environment.
 Run on AArch64/QEMU:
 `python3 tests/hle_reentry/run.py NEW_OUTPUT GENERATED_IMPORT_DIR`.
 It compiles the real dispatcher, bridge, guest callback, CPU context getter,
-math implementation and production quota/depth bodies. Guest?HLE?guest?HLE
+math implementation and production quota/depth bodies. Guest/HLE/guest/HLE
 nesting reaches depth3 with six crossings; deliberate name-cache collisions
 check that captured activation metadata stays local. Integer and FP returns,
 all full-width GPR/SIMD patterns, NZCV, PF/AF/DF, FPCR/FPSR, SP and exactly-one
 return-word pop are checked. Callback ticks exercise the actual enclosing-HLE
 quota guard. The previous96be21b trampoline is compiled as a negative; it
 must report FRAME_ALIAS/ARGUMENT_OVERWRITE/FP_RETURN_ALIAS rather than merely
-crash or fail to link. No NRO is built.
+crash or fail to link. A callback also rebinds the active CPU context and
+changes PF/AF/DF. Return restores the activation flags into the active context,
+matching the previous bridge; a saved-entry-pointer negative must specifically
+fail PF/AF/DF. No NRO is built.
 
 Step2 remains necessary: scheduler globals/current slot/quota and HLE-depth
 ownership; native-thread initialization/binding of the existing CPU-context

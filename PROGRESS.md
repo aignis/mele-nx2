@@ -2150,3 +2150,11 @@ argument/FP-return aliases (expected negative). Bare consumer syntax check PASS.
 Raw evidence: /home/icasula/e1-stack-trampoline-evidence/reentry-v3/.
 Step2 pending inventory: tests/hle_reentry/README.md. No heap/videocore edits,
 NRO build or transfer. Full production-config QEMU game gate still pending.
+
+Step1 binding control: the first game gate reached IME in530.134850s/flip3245
+with zero monitored errors. An additional rebind-during-callback contract then
+exposed an entry-context-pointer assumption (PF/AF/DF restored into stale context).
+Return now queries the active context as before; reentry-v5 passes and both
+legacy-mailbox and saved-entry-context negatives fail their intended assertions.
+A fresh game gate is required for this corrected source. Raw rebind evidence:
+/home/icasula/e1-stack-trampoline-evidence/reentry-{rebind-before,v5}/.

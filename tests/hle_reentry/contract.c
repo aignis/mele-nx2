@@ -13,6 +13,8 @@ static unsigned char arena[1<<20] __attribute__((aligned(16)));
 uint8_t *guest=arena;
 static unsigned failures,depth,max_depth,outer_mode,crossings;
 static const uint64_t *live_args[4];
+static LiftGuestContext rebound;
+static unsigned rebound_once;
 unsigned lift_yield_quota=4096,lift_quota_left __attribute__((visibility("hidden")))=4096;
 unsigned long long lift_quota_yields,lift_quota_skipped_hle;
 static int g_started=1,g_current_idx=-1;
@@ -49,6 +51,10 @@ uint64_t hle_dispatch_frame(const char *name,const uint64_t *a,LiftHleResult *ou
  uint64_t result=0;
  if(!strcmp(name,"outer") || !strcmp(name,"inner")){
   int outer=!strcmp(name,"outer");
+  if(outer && !rebound_once++){
+   rebound=*lift_guest_context_current();
+   lift_guest_context_activate(&rebound);
+  }
   uint64_t bits=outer?UINT64_C(0x400a000000000000):UINT64_C(0x4023000000000000);
   out->fp_set=outer?outer_mode:1;out->fp_bits=bits;
   unsigned selector=(unsigned)out->fp_set;
@@ -73,6 +79,8 @@ int main(void){
  for(outer_mode=0;outer_mode<2;outer_mode++){
   unsigned char *ctx=(unsigned char*)lift_guest_context_current();ctx[0x9c]=ctx[0x9d]=ctx[0x9e]=1;
   int bad=bridge_probe(guest,0x80000);check(!bad,"ABI2_REGISTERS");
+  ctx=(unsigned char*)lift_guest_context_current();
+  check(ctx==(unsigned char*)&rebound,"ACTIVE_CONTEXT");
   check(ctx[0x9c]==1 && ctx[0x9d]==1 && ctx[0x9e]==1,"ABI2_PF_AF_DF");
   check(lift_guest_context_current()->arm_nzcv==UINT64_C(0xa0000000),"ABI2_NZCV");
   check(!depth && !g_hle_depth[0],"BALANCED_DEPTH");
