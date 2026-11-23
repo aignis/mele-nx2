@@ -64,7 +64,7 @@ $(error CEILING_SINK=1 requires GFX=1)
 endif
 endif
 export CEILING_SINK
-MEMTRACE ?= $(GFX)
+MEMTRACE ?= $(if $(filter 1,$(CEILING_SINK)),0,$(GFX))
 export MEMTRACE
 # HEAP=1: the guest heap of lift_heap.c (split/coalescing allocator in front of bare's bump+first-fit one, see
 # PROGRESS.md "Heap del guest"). Off by default: a plain build is unchanged.
