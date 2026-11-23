@@ -339,8 +339,10 @@ static void thread_start(void) {
 
 void me1_yield(void) {
  lift_sync_assert_unlocked();
- if (lift_preemptive_mode) {native_owner_yield();return;}
- extern void lift_pm4_resume(void) __attribute__((weak));if(lift_pm4_resume) lift_pm4_resume();
+ extern void lift_pm4_resume(void) __attribute__((weak));
+ /* Native mode: no scheduler pumps PM4 on yield; guest spin-waits on EOP labels must still drain the queue. */
+ if (lift_preemptive_mode) {if(lift_pm4_resume) lift_pm4_resume();native_owner_yield();return;}
+ if(lift_pm4_resume) lift_pm4_resume();
  lift_mutex_lock(&thread_lock);
  if(!g_started) {lift_mutex_unlock(&thread_lock);return;}
  int cur=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED),next=-2;

@@ -92,7 +92,7 @@ void lift_pm4_resume(void) {
                 if (!job->waiting) { job->started = now; job->waiting = 1; }
                 uint64_t limit = (flip ? 2000ull : 50ull) * NS_MS;
                 if (now - job->started < limit) {
-                    if (flip && me1_has_runnable_other()) break;
+                    if (flip && (lift_wait_concurrent() || me1_has_runnable_other())) break;
                     lift_mutex_unlock(&g_pm4_lock); lift_sync_assert_unlocked();
                     me1_yield();
                     lift_mutex_lock(&g_pm4_lock);
