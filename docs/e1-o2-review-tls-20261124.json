@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e3-t8b-o2-v2-20261123/libshadps4_videocore_sw2.a",
+  "bytes": 154733112,
+  "sha256": "9bf40f05cabf0ba042785d38c14688000f1c505892921e511850ae9eeff8427f",
+  "member_count": 185,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

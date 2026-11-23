@@ -2532,3 +2532,19 @@ E3 Switch2 glslang TLS fix (2026-11-23):out/wt-e3-t8b-tlsfix/dist/libshadps4_vid
 0 forbidden instructions;whole-archive link bank nm -u empty. All46 glslang commands
 retain Switch2 soft/local-exec TLS flags. Ready for E2 official relink,no FTP.
 Details:docs/t8b-switch2-tls-fix.md;evidence:out/e3-t8b-tlsfix-library-20261123.
+
+
+## E1 independent review2 O2 and preserved dirty-check rejection (24-nov-2026)
+
+O2 base32039a12 ACCEPTED separately from dirty-check ab282fd5 NOT ACCEPTED.
+Review-only branch e1/review-o2-dirty-20261124;no implementation edits.
+O2 archive154733112B SHA2569bf40f05cabf0ba042785d38c14688000f1c505892921e511850ae9eeff8427f:
+185 members independently matched (143 rebuilt+42 accepted glslang). Effective
+flags reconstructed from manifests/build script;overlays/fetch/GetExtent/nodrain
+retained. Fresh185-member TLS/ISA audit:0 hardware TPIDR_EL0/forbidden;nm-u
+link bank empty;fetch-test-o2 rerun PASS. Existing two replay artifacts verified,
+without rerunning banks. PC replays cover O2 backend,not full O2 Switch core.
+B1/B2 paths and minimal real-cache/ownership/boundary regression cases preserved
+in docs/e1-dirty-check-review-20261124.md. O2 acceptance/limits and provenance:
+docs/e1-o2-review-20261124.md plus evidence/tls JSON reports. No long bank,
+QEMU,NRO,FTP or changes to isolated Step3b.
