@@ -1,0 +1,445 @@
+{
+  "status": "PASS",
+  "branch": "e1/t8-step2b-fios-pthread-locks",
+  "parent": "5f72c605e7c3971ad61b361ab24166351396688b",
+  "compiled_revision": "749839d2e04deb2ca3038234019bce05c647921d",
+  "source_hashes": {
+    "runtime/bare/libc_shims.c": "9c0b6a21279cb72c4ec4518233275e595432c04dee92ca8ddef13b578c54ec53",
+    "runtime/bare/hle_service_locks.h": "241de629492dbe1cc176d54bf8140282366299d2b6141edea5ad7767019f5268",
+    "runtime/switch/source/lift_threads.c": "8afa16af0afa6d0718b5803eaab61fe88c8d438e64d335f40f731e177a8d370c",
+    "runtime/switch/source/lift_sync.h": "5b6af945d81a266407a06bbfd93785490a323d51816e67d6005167055665d37f",
+    "runtime/switch/source/lift_sync.c": "b0d0f1a920f4a71af3237225d2549b743b3293ef3153f95ae58f84f935912e50"
+  },
+  "locks": {
+    "FIOS": 50,
+    "native_FD_table": 51,
+    "sync_and_guard": 50,
+    "event_flags": 50,
+    "RNG": 50,
+    "format_and_ctype": 50,
+    "bare_equeue": 30,
+    "thread_metadata_and_keys": 60,
+    "semaphores": 50,
+    "bare_heap_and_direct": 70,
+    "unimplemented_import_log": 80
+  },
+  "protected": {
+    "FIOS": [
+      "fios_files/fios_nfiles",
+      "fios_handles and positions",
+      "fios_dirs/dir_reads",
+      "fios_ops",
+      "path and trace buffers/counters"
+    ],
+    "NRO": [
+      "g_files complete FILE lifetime operations",
+      "g_open_logged",
+      "g_selfcheck is OS-thread-local"
+    ],
+    "thread": [
+      "g_threads metadata/setup/publication/generations",
+      "g_main_state/g_started/g_tls_base",
+      "g_tls_values/g_key_next",
+      "g_semas/generations",
+      "time polling counters",
+      "atomic current-slot/state/function sampler getters",
+      "atomic g_hle_depth and event/quota diagnostics"
+    ],
+    "libc": [
+      "sync_used/owner/count/next/generations and cond diagnostics",
+      "C++ guard bytes",
+      "evf_used/bits/generations",
+      "rand_state and random-number generator state",
+      "bare allocation/direct counters",
+      "formatter/ctype scratch",
+      "atomic hot-name cache publication"
+    ]
+  },
+  "boundaries": [
+    "No active service lock at me1_yield (activation-local unlock/relock)",
+    "No thread mutex at ctx_switch/call_guest_thread",
+    "Public blocking HLE entries assert empty inherited ledger",
+    "Join/semaphore waits release and revalidate before retry",
+    "Mutex/cond/event waits release service lock and revalidate generations",
+    "Sleep helper requires empty ledger",
+    "Signal handler invokes getters successfully while thread mutex is held"
+  ],
+  "unit_checks": [
+    {
+      "arch": "host",
+      "name": "services",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "arch": "host",
+      "name": "held-scePthreadJoin",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "host",
+      "name": "held-sceKernelWaitSema",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "host",
+      "name": "held-scePthreadMutexLock",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "host",
+      "name": "held-scePthreadCondWait",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "host",
+      "name": "held-sceKernelWaitEventFlag",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "host",
+      "name": "held-sceKernelUsleep",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "host",
+      "name": "held-__cxa_guard_acquire",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "host",
+      "name": "retained-service",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "host",
+      "name": "unlocked-fd-lifetime",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "host",
+      "name": "threads",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "arch": "host",
+      "name": "threads-held-join",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "host",
+      "name": "threads-held-wait",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "host",
+      "name": "threads-held-yield",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "host",
+      "name": "locking-sampler",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "aarch64",
+      "name": "services",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-scePthreadJoin",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-sceKernelWaitSema",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-scePthreadMutexLock",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-scePthreadCondWait",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-sceKernelWaitEventFlag",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-sceKernelUsleep",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-__cxa_guard_acquire",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "aarch64",
+      "name": "retained-service",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "aarch64",
+      "name": "unlocked-fd-lifetime",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "aarch64",
+      "name": "threads",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "arch": "aarch64",
+      "name": "threads-held-join",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "aarch64",
+      "name": "threads-held-wait",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "aarch64",
+      "name": "threads-held-yield",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "arch": "aarch64",
+      "name": "locking-sampler",
+      "rc": -6,
+      "expected": "SIGABRT"
+    }
+  ],
+  "cpu_contracts": [
+    {
+      "command": [
+        "python3",
+        "/home/icasula/e1-step2b-locks/tests/service_locks/run.py",
+        "/home/icasula/e1-step2b-evidence/contracts-final",
+        "--wait-free"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "python3",
+        "/home/icasula/e1-step2b-locks/tests/spin_yield/run_contract.py",
+        "/home/icasula/e1-step2b-evidence/spin-final"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "python3",
+        "/home/icasula/e1-step2b-locks/tests/hle_reentry/run.py",
+        "/home/icasula/e1-step2b-evidence/reentry-final",
+        "/home/icasula/e1-step2b-evidence/build-v1/artifacts/out/codex-imports/final"
+      ],
+      "rc": 0
+    }
+  ],
+  "compat": [
+    {
+      "command": [
+        "bash",
+        "/home/icasula/e1-step2b-locks/tests/e2_fast_libc/run.sh",
+        "/home/icasula/e1-step2b-evidence/game-gate/build",
+        "/home/icasula/e1-step2b-evidence/game-gate/artifacts/out/codex-imports/final",
+        "/home/icasula/e1-step2b-evidence/fast-final"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "bash",
+        "/home/icasula/e1-step2b-locks/tests/e2_t4/run_tests.sh",
+        "/home/icasula/e1-step2b-evidence/t4-final"
+      ],
+      "rc": 0
+    }
+  ],
+  "sdk": [
+    {
+      "name": "sw_libc_shims",
+      "source_sha256": "14d1b50fdfd7f607de925b25e8b34e6b9aa68e3ea8e0ee894826781b0a3929bd",
+      "object_sha256": "7cafb33834c68ae6c4cc6782b3b90f28cb814890c1d9eda12b288ae338d28aed",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      }
+    },
+    {
+      "name": "lift_threads",
+      "source_sha256": "8afa16af0afa6d0718b5803eaab61fe88c8d438e64d335f40f731e177a8d370c",
+      "object_sha256": "ff0061cf61fc75fb5b78d22a44232676b54206d0636cacf65943f356a45c9f50",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      }
+    },
+    {
+      "name": "lift_nro_io",
+      "source_sha256": "a70db9061ab2b0a85a75cd4f3d011b5518954218f14964187fdf67dcd9cb99e7",
+      "object_sha256": "582dca59dc152b5f227b39007a84a5c12e0baa0cb60c6a00de9a280ef551a02f",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      }
+    },
+    {
+      "name": "lift_sync",
+      "source_sha256": "b0d0f1a920f4a71af3237225d2549b743b3293ef3153f95ae58f84f935912e50",
+      "object_sha256": "cb03891f2152b5367ec4d6b00c34430c3af090d0f9d98098d18d4761a8262d9a",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      }
+    }
+  ],
+  "gate": {
+    "contaminated_pids": [],
+    "mode": 1,
+    "returncode": 124,
+    "ime_seconds": 540.953174,
+    "ime_data": {
+      "blocks": 146952469,
+      "flips": 3185,
+      "fast_calls": 59853346
+    },
+    "samples": 541,
+    "blocks": 146969955,
+    "flips": 3185,
+    "fast_calls": 59857676,
+    "sample_span_s": 539.9999184,
+    "blocks_per_s": 272096.45222790836,
+    "flips_per_s": 5.898149039424004,
+    "seconds": 541.393506751,
+    "failures": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0
+    },
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "-E",
+      "ME1_ENTRY=0x80",
+      "-E",
+      "ME1_YIELD_QUOTA=4096",
+      "-E",
+      "ME1_HLE_LIMIT=0",
+      "-E",
+      "ME1_STOP_AT_PLACEHOLDER=0",
+      "-E",
+      "ME1_HEAP_ALLOC=1",
+      "-E",
+      "ME1_RENDER_STATS=0",
+      "-E",
+      "ME1_SAMPLE_MS=1000",
+      "-E",
+      "ME1_CROSS_PERIODIC=1",
+      "-E",
+      "ME1_FAST_HLE=1",
+      "-E",
+      "ME1_GUEST_IMAGE=/home/icasula/e1-step2b-evidence/game-gate/ab-services-on/0/guest_image.bin",
+      "/home/icasula/e1-step2b-evidence/game-gate/ab-services-on/0/lift-host"
+    ],
+    "log_sha256": "48d83d588b8e009ce80e5c83f331ddbddeca67416a24cde70c61ccf2bfe20f64"
+  },
+  "max_flat_seconds": 0,
+  "terminal_faults": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0,
+    "HOST_FAULT": 0,
+    "HOST_CRASH": 0,
+    "GUEST_FAULT": 0,
+    "SIGILL": 0,
+    "SIGSEGV": 0,
+    "LIFT_EQUEUE_DEADLOCK": 0,
+    "WAIT_REG_MEM timeout": 0,
+    "HOST_HLE_UNRESOLVED": 0,
+    "INDIRECT_UNMAPPED": 0
+  },
+  "configuration": {
+    "quota": 4096,
+    "FAST_HLE": 1,
+    "CROSS_seconds": 5,
+    "production_lock_checks": "OFF; contracts ON",
+    "spin_bench_counters": "OFF"
+  },
+  "raw_evidence": "/home/icasula/e1-step2b-evidence",
+  "raw_hashes": {
+    "contracts-final/results.json": "d24a1808897527fe540d2a3df356bf84f67ac9811d8bb431fc31770af0625dc4",
+    "final-unit-results.json": "d8938ef3c1c50c45e3dadbeaf950f849f3b8caeb8ca290e3929bc6cbfab1827b",
+    "spin-final/results.json": "aba2d3397f9a3522303a8d530502611fe0a243a4d4acd56c7fd8f1eb14c512b3",
+    "reentry-final/results.json": "e646372a852cc8ee986017d851663934979d185d39fc49f5ee2297ae9a4e50b3",
+    "compat-results.json": "4da2acf79944a5c16e1fc56e5e9ef72dd1c17a3706d35e07bd0586bb81763790",
+    "sdk-v2/manifest.json": "6e215950195b61a100b0dcf11930e222e54e98c3593f5ef1efe42201b9315f5f",
+    "game-gate/build.json": "50a62b1dd002b3135b8b3465657bce485ed29f5c08fd3b1029ba520ec29de9bf",
+    "game-gate/ab-services-on/0/result.json": "b200db0eea87d0864e6ee25e15e485b077867069e1a6eb250ea6dc1b13036fd8",
+    "game-gate/ab-services-on/0/qemu.log": "48d83d588b8e009ce80e5c83f331ddbddeca67416a24cde70c61ccf2bfe20f64"
+  },
+  "limits": [
+    "Guest scheduler remains cooperative on one execution-owner OS thread",
+    "Native guest scheduler/current-slot ownership and quota TLS migration remain prerequisites for Step3",
+    "T8b/bridge_lock integration is absent from this base; rebase must review callback lock ordering per460",
+    "lift_dispatch resolver/fast-table initialization and unlisted dialog/audio/sysmodule state still need native-guest ownership audit",
+    "Horizon execution pending; NRO/FTP deliberately not performed"
+  ],
+  "step1_timing_identity_note": "Decision455 assigns530.13s to598bd3a6; local first-gate build is a243a52 and corrected598bd3a6 gate is593.356814s. No controlled performance A/B claim.",
+  "not_changed": [
+    "integration/me1",
+    "lift_vc_*",
+    "NRO/FTP"
+  ]
+}
