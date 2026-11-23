@@ -20,10 +20,11 @@ if '--resume' not in sys.argv:
  link[link.index('-o')+1]=str(root/'t5_srt_parity')
  r=subprocess.run(link,cwd=build,capture_output=True,text=True);(root/'final-link.log').write_text(r.stdout+r.stderr);assert r.returncode==0
 
-results=json.loads((root/'capture-results.json').read_text()) if '--resume' in sys.argv else []
+result_path=root/('native-output-results.json' if '--native-output' in sys.argv else 'capture-results.json')
+results=json.loads(result_path.read_text()) if '--resume' in sys.argv and result_path.exists() else []
 for frame,manifest,expected in [('1686',base/'generic-1686-v1/manifest.json','ca4db6451f369b0a3ae77b18b5d2d6b893775b23c7dc06f6e9b1b979cd4ada99'),('2268',base/'capture/manifest-ext4.json','faf4ab8437bc1e2263ce9319f45f159857d2c5d5f3504537005ca30f67dd5a93')]:
  for mode in ['compare','portable']:
-  out=root/(frame+'-'+mode)
+  out=root/(('native-output-' if '--native-output' in sys.argv else '')+frame+'-'+mode)
   if out.exists():continue
   out.mkdir(exist_ok=False);(out/'user-data').mkdir()
   env=os.environ.copy();env.update(XDG_DATA_HOME=str(out/'user-data'),SDL_AUDIO_DRIVER='dummy',SDL_VIDEODRIVER='x11',LP_NUM_THREADS='1')
@@ -33,6 +34,7 @@ for frame,manifest,expected in [('1686',base/'generic-1686-v1/manifest.json','ca
    r=subprocess.run(command,cwd=out,env=env,stdout=stdout,stderr=stderr,timeout=240,preexec_fn=lambda:resource.setrlimit(resource.RLIMIT_CORE,(0,0)))
   pngs=list(out.rglob('*.png')); hashes={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in pngs}
   stats=re.findall(r'SRT_PARITY calls=(\d+) differences=(\d+) depth=(\d+)',(out/'stderr.log').read_text()+(out/'stdout.log').read_text())
-  record=dict(frame=frame,mode=mode,exit=r.returncode,command=command,hashes=hashes,expected=expected,stats=stats[-1:] )
-  results.append(record);(root/'capture-results.json').write_text(json.dumps(results,indent=2));print(record,flush=True)
-  assert r.returncode==0 and stats and stats[-1][1]=='0' and (mode=='compare' or expected in hashes.values())
+  record=dict(frame=frame,mode=mode,exit=r.returncode,command=command,hashes=hashes,expected=expected,stats=stats[-1:],native_result_output=('--native-output' in sys.argv and mode=='compare'),historical_gate_checked=('--skip-historical' not in sys.argv) )
+  results.append(record);result_path.write_text(json.dumps(results,indent=2));print(record,flush=True)
+  assert r.returncode==0 and stats and stats[-1][1]=='0'
+  if '--skip-historical' not in sys.argv:assert mode=='compare' or expected in hashes.values()

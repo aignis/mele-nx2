@@ -2483,3 +2483,10 @@ links/check_nro/5-instruction ISA scan PASS; not approved for FTP. PC1686 byte
 parity172 calls/depth1/0 differences, but compare and portable PNG historical hashes
 fail (8/28 pixels in corner); stopped after two mismatches,2268 pending Investigator.
 Details: docs/t8-videocore-switch2-status.md; evidence out/e3-t8-srt-20261123.
+
+E3 T8a follow-up: flip2268 SRT275 calls/depth1/0 byte mismatches,1686 SRT172/1/0.
+Explicit Xbyak-result vs portable-result renders of both frames use one Linux
+binary; all exit0. PNGs differ in3 pixels(1686) and132(2268), not image-identical.
+Historical gate not repeated; reviewer evidence: out/e3-t8-srt-20261123/native-vs-portable.json.
+T8b six-symbol ABI roadmap in docs/t8b-videocore-abi-roadmap.md; no implementation
+or integration/me1/FTP changes. Existing standalone NRO candidate is unchanged.

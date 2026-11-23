@@ -58,6 +58,8 @@ inline void RefreshSrt(const PersistentSrtInfo& info,const u32* ud,u32* dst) {
         std::vector<u32> native(dst,dst+info.flattened_bufsize_dw);
         info.walker_func(ud,native.data());
         if(memcmp(dst,native.data(),native.size()*4)) {++srt_mismatches; std::fprintf(stderr,"SRT_PARITY_MISMATCH\n");std::abort();}
+        // Default diagnostic output consumes the byte-checked native walker result.
+        std::memcpy(dst,native.data(),native.size()*sizeof(u32));
     }
     std::fprintf(stderr,"SRT_PARITY calls=%llu differences=%llu depth=%llu\n",(unsigned long long)srt_calls.load(),(unsigned long long)srt_mismatches.load(),(unsigned long long)srt_max_depth.load());
 #endif

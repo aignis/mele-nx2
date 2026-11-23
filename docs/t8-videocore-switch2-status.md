@@ -152,3 +152,43 @@ Evidence: V:\masseffect\me1-sw2\out\e3-t8-srt-20261123\summary.json,
 instruction-counts.json, patch-libgcc.log. Full build commands/results in ext4.
 Independent review should explain the tiny corner differences before permitting
 another replay; then finish2268 and both exact historical hashes. No FTP performed.
+
+## Follow-up authorized by orchestrator (18:04)
+
+flip2268 byte-parity replay completed with the same initial diagnostic binary:
+275 RefreshFlatBuf calls,0 differing bytes vs Xbyak,max depth1,exit0. Portable-only
+also exit0/275 calls/depth1. All447 comparisons across1686+2268 match SRT bytes.
+Initial dual output consumed the portable buffer after checking native equality;
+it was not a native-only renderer. Dual-vs-portable2268 PNG differs in167 pixels,
+max channel delta10, full-frame bounding box.1686 differs in26 pixels,delta1,
+box[0,0,13,4). Raw evidence: out/e3-t8-srt-20261123/both-frames-parity.json.
+This measures observed rendering differences but does not establish their cause.
+
+Added explicit memcpy of the verified Xbyak result into the consumed output in
+the PC-only diagnostic branch, to measure native-result vs portable-result renders
+with a single rebuilt binary. No Switch-path behavior changes in this follow-up.
+Historical PNG gate is not repeated or relaxed; --skip-historical records that it
+was not checked. T8b ABI roadmap: docs/t8b-videocore-abi-roadmap.md.
+
+## Explicit native-result vs portable-result follow-up (18:11)
+
+Rebuilt all61 affected Linux units and main, linked one diagnostic binary:
+SHA25685f42c97c3841b46759a77c6aaa347df4355656f547736da069512d53be3a09b.
+Default path checks every flattened byte against Xbyak, then explicitly copies
+native output into the consumed buffer. Portable-only sets walker_func=nullptr.
+All four renders use that exact binary; all exit0. No historical hash gate run.
+1686:172 calls,0 byte differences,max depth1. Native vs portable images differ
+in3 pixels, bbox[4,4,7,6),max channel delta1.
+2268:275 calls,0 byte differences,max depth1. Native vs portable images differ
+in132 pixels,bbox[0,0,1920,1080),max channel delta10.
+This supports SRT byte parity for these frames, NOT full image identity or proof
+of the cause of remaining rendering variability. No depth>1 coverage established.
+No further render attempts after completing the four authorized measurements.
+
+Exact PNG hashes and per-run commands/stats:
+V:\masseffect\me1-sw2\out\e3-t8-srt-20261123\native-vs-portable.json
+V:\masseffect\me1-sw2\out\e3-t8-srt-20261123\native-output-results.json
+Logs/images: native-output-{1686,2268}-{compare,portable}/ beneath that directory.
+Raw ext4 outputs: ~/e3-t8-srt-parity-20261123/native-output-*.
+NRO candidate/hash is unchanged: follow-up change is inside !__SWITCH__ only.
+Historical PNG gate remains unresolved pending the Investigator's active review.
