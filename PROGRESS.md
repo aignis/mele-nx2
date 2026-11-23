@@ -2525,3 +2525,10 @@ sdmc:/me1/t8-upstream.log. Static frame,+ or viewer timeout30s;per-operation ret
 timing/fsync. Readback unavailable through frozen release six-symbol ABI,logged
 honestly. backend.cpp,video_core,integration and accepted standalone NRO untouched.
 Recipe/limits: docs/t8b-switch2-validation-driver.md;out/e3-t8b-driver-nro-20261123.
+
+E3 Switch2 glslang TLS fix (2026-11-23):out/wt-e3-t8b-tlsfix/dist/libshadps4_videocore_sw2.a
+259834500 bytes,SHA25626fa1bee477746d2351034051f23dfe7f06f588ddf592d59211e869f2a5e8af3.
+185-member objdump audit:old2 hardware TLS reads only in glslang PoolAlloc.o,new0;
+0 forbidden instructions;whole-archive link bank nm -u empty. All46 glslang commands
+retain Switch2 soft/local-exec TLS flags. Ready for E2 official relink,no FTP.
+Details:docs/t8b-switch2-tls-fix.md;evidence:out/e3-t8b-tlsfix-library-20261123.
