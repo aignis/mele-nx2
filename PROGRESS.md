@@ -2427,3 +2427,10 @@ Banco ARM/QEMU con dispatch y scheduler/ctx_switch reales:23 checks,858 lecturas
 - Comparadores revisados sin cambios: ambos UNKNOWN/salida1 por baseline grupo1 movil; suplemento SELECTED_WINDOW_COMPLETE con offsets originales, no PASS global. Raw/errores550/lecturas del build anterior separados, sin atribucion cruzada.
 - CPU+2198269437 ticks; bloques/HLE/switches/flips/worker estables.49 snapshots HLE validos, lifetime/generacion/payload estables,24 marcos activos en cinco APIs; ejecutante desconocido y fibras suspendidas no prueban causa. COMBINED CPU_PROGRESS_ONLY.
 - Propuesto siguiente corte cooperativo: fases de yield antes/despues de PM4, decision runnable/context switch y cuerpo/epilogo HLE; sin pausa/contexto ni cambios semanticos. Ningun recurso remoto movido; solo documentacion a Git y push verificado al cierre.
+
+
+## E1 23-nov-2026: probe local PM4 antes de yield
+
+Instrumentaci?n directa optativa LIFT_YIELD_PROBE en PM4/callback y selecci?n/switch/retorno de me1_yield, con token, profundidad y restauraci?n del padre por fibra; sin --wrap ni cambios de scheduler/cuota. ARM/QEMU PASS: retorno normal (2 llegadas), callback sint?tico prolongado con runnable y HLE/switches congelados (30 ms CPU, 2 llegadas posteriores), reentrada con retorno al padre (60 ms CPU, 4 llegadas). Cuatro negativos detectados por assertions/replay. Regresi?n PM4 existente PASS y ensamblado desactivado id?ntico a 1c5ace3.
+
+Evidencia final out/e1-pm4-yield-probe-v6/results.json; informe docs/pm4-yield-local-probe-20261123.md incluye reproducci?n, hashes y criterio para aplicar el corte al juego. Prueba sint?tica con marcos HLE de control: no ejecuta cuerpo libc/corpus/renderer ni acredita causa del cuelgue o PASS Horizon. Antes de otro NRO queda contraste con Investigador y completar integrador con slot ejecutante global/coherente, switches directos y persistencia independiente acotada; candidato FTP intacto.

@@ -1,6 +1,7 @@
 #include "guest_context.h"
 #include "lift_diag.h"
 #include "lift_hle_observer.h"
+#include "lift_yield_probe_impl.h"
 /* Cooperative guest threads (fibers) for the lifted corpus: NRO + host bench.
  * Replaces runtime/bare/threads.c (not edited). Same model: every guest thread owns a host
  * stack and a guest stack, and blocking HLE calls hand the CPU to the next runnable one.
@@ -139,6 +140,9 @@ void me1_threads_init(uint64_t tls_base) {
 #ifdef LIFT_HLE_OBSERVER
     for (int slot = -1; slot < THREAD_MAX; ++slot) lift_hle_observer_reset(slot);
 #endif
+#ifdef LIFT_YIELD_PROBE
+    for (int slot=-1; slot<THREAD_MAX; ++slot) lift_yp_reset(slot);
+#endif
     g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;
     {
         const char *q = getenv("ME1_YIELD_QUOTA");
@@ -151,6 +155,7 @@ void me1_threads_init(uint64_t tls_base) {
 static ThreadCtx *slot_ctx(int idx) { return idx < 0 ? &g_main_ctx : &g_threads[idx].ctx; }
 
 static void thread_start(void) {
+    YP_ARRIVAL();
     Thread *t = &g_threads[g_current_idx];
     t->run_count++;
     LIFT_DIAG_PRINTF("LIFT_THREAD start slot=%d run=%u fn=0x%llx arg=0x%llx\n", g_current_idx, t->run_count,
@@ -162,6 +167,9 @@ static void thread_start(void) {
 #ifdef LIFT_HLE_OBSERVER
     lift_hle_observer_retire(g_current_idx);
 #endif
+#ifdef LIFT_YIELD_PROBE
+    lift_yp_reset(g_current_idx);
+#endif
     t->state = t->detached ? TH_FREE : TH_DONE;
     LIFT_DIAG_PRINTF("LIFT_THREAD done slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)t->result);
     for (;;) me1_yield();
@@ -169,27 +177,35 @@ static void thread_start(void) {
 
 void me1_yield(void) {
     extern void lift_pm4_resume(void) __attribute__((weak));
+    YP_ENTER_FRAME(probe, YP_YIELD);
     if (lift_pm4_resume) lift_pm4_resume();
-    if (!g_started) return;
+    YP_MARK(YP_PM4_RETURN, -2);
+    if (!g_started) { YP_LEAVE_FRAME(probe); return; }
     int cur = g_current_idx, next = -2;
     if (!has_runnable_other(cur)) {
+        YP_MARK(YP_DECISION, -2);
         thread_event("yield_no_runnable", cur, -1);
-        return;
+        YP_LEAVE_FRAME(probe); return;
     }
     for (int k = 1; k <= THREAD_MAX + 1; k++) {
         int c = ((cur + 1 + k) % (THREAD_MAX + 1)) - 1;
         if (c == cur) continue;
         if (c == -1 ? g_main_state == TH_RUNNABLE : g_threads[c].state == TH_RUNNABLE) { next = c; break; }
     }
-    if (next == -2) { thread_event("yield_no_runnable", cur, -1); return; }
+    YP_MARK(YP_DECISION, next);
+    if (next == -2) { thread_event("yield_no_runnable", cur, -1); YP_LEAVE_FRAME(probe); return; }
     if (cur == -1) g_main_state = TH_RUNNABLE;
     else if (g_threads[cur].state == TH_RUNNING) g_threads[cur].state = TH_RUNNABLE;
     if (next == -1) g_main_state = TH_RUNNING; else g_threads[next].state = TH_RUNNING;
+    YP_MARK(YP_SWITCH, next);
     g_current_idx = next;
     __atomic_add_fetch(&lift_thread_switches, 1, __ATOMIC_RELAXED);
     thread_event("yield", cur, next);
     lift_guest_context_activate(next < 0 ? &g_main_cpu : &g_threads[next].cpu);
     ctx_switch(slot_ctx(cur), slot_ctx(next));
+    YP_ARRIVAL();
+    YP_MARK(YP_RESUME, cur);
+    YP_LEAVE_FRAME(probe);
 }
 
 /* The worker is fully published by me1_thread_create before this call.  Switch now, as bare
@@ -232,6 +248,9 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
         t->ctx.gpr[9] = (uint64_t)(uintptr_t)guest;
 #ifdef LIFT_HLE_OBSERVER
         lift_hle_observer_reset(i);
+#endif
+#ifdef LIFT_YIELD_PROBE
+        lift_yp_reset(i);
 #endif
         t->state = TH_RUNNABLE;
         LIFT_DIAG_PRINTF("LIFT_THREAD created slot=%d fn=0x%llx\n", i, (unsigned long long)fn);
@@ -329,6 +348,9 @@ void me1_thread_exit(uint64_t result) {
     t->result = result;
 #ifdef LIFT_HLE_OBSERVER
     lift_hle_observer_retire(g_current_idx);
+#endif
+#ifdef LIFT_YIELD_PROBE
+    lift_yp_reset(g_current_idx);
 #endif
     t->state = t->detached ? TH_FREE : TH_DONE;
     LIFT_DIAG_PRINTF("LIFT_THREAD exit slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)result);

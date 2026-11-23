@@ -7,6 +7,7 @@
 #include <string.h>
 #include <time.h>
 #include "lift_pm4_queue.h"
+#include "lift_yield_probe.h"
 extern void lift_render_note_pm4(uint64_t addr, uint32_t dwords) __attribute__((weak));   /* lift_render_job.c */
 #ifdef LIFT_PM4_TEST
 extern uint8_t *guest;
@@ -62,7 +63,8 @@ static int wait_ready(uint64_t packet, uint32_t n, uint64_t *poll) {
 }
 /* Called by Submit, a released flip label, and the cooperative scheduler. */
 void lift_pm4_resume(void) {
-    if (pumping) return;
+    YP_ENTER_FRAME(probe, YP_PM4);
+    if (pumping) { YP_MARK(YP_REENTRY, -2); YP_LEAVE_FRAME(probe); return; }
     pumping = 1;
     while (head) {
         Job *job = head;
@@ -73,7 +75,12 @@ void lift_pm4_resume(void) {
         if (!valid(p, 4)) { job->depth = 0; continue; }
         uint32_t header = word(p), type = header >> 30;
         if (type == 2) { f->pc++; continue; }
-        if (type != 3) { lift_pm4_execute_packet(p, 1); job->depth = 0; continue; }
+        if (type != 3) {
+            YP_ENTER_FRAME(callback, YP_CALLBACK);
+            lift_pm4_execute_packet(p, 1);
+            YP_LEAVE_FRAME(callback);
+            job->depth = 0; continue;
+        }
         uint32_t n = ((header >> 16) & 0x3fff) + 1, op = (header >> 8) & 0xff;
         if (n + 1 > f->count - f->pc || !valid(p, 4ull * (n + 1))) { job->depth = 0; continue; }
         if (op == PM4_WAIT) {
@@ -99,11 +106,14 @@ void lift_pm4_resume(void) {
             if (job->depth < FRAME_MAX && valid(child, 4ull * words))
                 job->frames[job->depth++] = (Frame){child, words, 0};
         } else {
+            YP_ENTER_FRAME(callback, YP_CALLBACK);
             lift_pm4_execute_packet(p, n + 1);
+            YP_LEAVE_FRAME(callback);
             f->pc += n + 1;
         }
     }
     pumping = 0;
+    YP_LEAVE_FRAME(probe);
 }
 int lift_pm4_batch_prepare(LiftPm4Batch *batch, uint64_t addr, uint32_t dwords) {
     if (!valid(addr, 4ull * dwords)) return -1;
