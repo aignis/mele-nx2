@@ -18,10 +18,6 @@ if '--recheck' not in sys.argv[2:]:
   shutil.copytree(root/d,src/d,ignore=shutil.ignore_patterns('build*','__pycache__'))
  for d in ('out/lift-gen','out/pd3-gen','out/codex-imports/final'):
   shutil.copytree(old/d,src/d)
- if '--gc' in sys.argv[2:]:
-  makefile=src/'runtime/switch/Makefile.runtime-lift';data=makefile.read_bytes()
-  if data.count(b'--no-gc-sections')!=2:raise SystemExit('unexpected link flags')
-  makefile.write_bytes(data.replace(b'--no-gc-sections',b'--gc-sections'))
  env=dict(os.environ,DEVKITPRO='/opt/devkitpro',DEVKITA64='/opt/devkitpro/devkitA64',TMPDIR=str(base))
  env['PATH']='/opt/devkitpro/devkitA64/bin:'+env['PATH']
  cmd=['make','-f','Makefile.runtime-lift','-j2','GFX=1','GFX_BACKEND=videocore','GFX_TARGET=ME1-t8b-verification-only','HEAP=1','NORING=1','DEFINES=-DLIFT_NOLOG -DME1_FAST_HLE=1',f'VIDEOCORE_LIB={lib}','SWITCH_CORPUS_RSP=/mnt/v/masseffect/me1-sw2/out/t1-generic-spin-switch-corpus-20261123/switch-corpus.rsp','DUMP_ME1=/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1']
