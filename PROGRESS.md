@@ -1855,3 +1855,26 @@ full-game runs and final delivery are recorded below when complete.
 No NRO, integration/me1 change or modification of M1/F22 historical artifacts.
 Horizon, complete guest/HLE crossing coverage and initial FP policy pending;
 this bank does not establish complete MXCSR equivalence.
+
+
+### E1 generic read-loop policy ? final gates PASS
+
+4277 sites / 174 chunks; 292 original corpus objects unchanged. Two-pass output
+hashes identical. code_135 has 6 sites; the SCC containing guest read 0x6a29b8
+is instrumented at its backedge target by the general rule, without an address
+exception. AArch64 preservation + cooperative worker PASS 4096/1000; three
+SIMD/FPCR/FPSR negative controls fail as required.
+
+| Quota ELF/effective | CROSS | Result | Seconds | Flip |
+| --- | --- | --- | --- | --- |
+| 4096/4096 | every 5 s | IME_NAME opened | 624.071 | 3251 |
+| 1000/1000 | every 5 s | IME_NAME opened | 823.194 | 5988 |
+
+Both full unit runs: ABI2 468 PASS, no STALL/fault, explicit IME gate; rc124 is
+monitor SIGINT after PASS. Verified all replacement object hashes and actual
+linked bodies/branch targets in both ELFs. Source tested: 02874a89; evidence
+under out/t1-generic-spin-{v3,q4096,q1000}-20261123 and contract-v2 output.
+Delivery details/counts/hashes: docs/t1-generic-spin-results-20261123.md/.json.
+Ready for Investigator review before integration; no NRO/FTP/integration change.
+M1/F22 retained. Horizon, complete guest/HLE crossings and initial FP policy
+remain pending; not full MXCSR equivalence or a controlled performance result.
