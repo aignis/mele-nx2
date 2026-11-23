@@ -2449,3 +2449,15 @@ actual corresponding log hash and documents that independent VideoOut attribute
 checks match; future runner drops stale provenance fields. Executed inputs kept.
 One frame replay each; no prior CPU/frame execution. Prefix below4MiB and
 previous replay limitations remain. No binaries/captures/images committed.
+
+T8a checkpoint: isolated e3/t8-videocore-switch2-nro from T5; devkitA64 GCC15.2
+cross-compiles116/117 objects in ~/e3-t8-videocore-20261123 (33video_core,
+64shader_recompiler,20sirit). VI/ImGui/PageManager/CNTPCT guarded bridge generator
+and scripts versioned; no integration changes or FTP. Architecture blocker:
+stock FlattenExtendedUserdataPass imports Xbyak/sys/mman and its ARM64 branch
+is UNREACHABLE even if includes are guarded; one compile attempt, not repeated.
+Prior inline-only walker rejects indirect roots; not a generic solution. Needs
+portable SRT walker review. Arena/address conversion and platform symbol closure
+also pending; no NRO or check_nro gate yet, no Pending upload candidate.
+Details docs/t8-videocore-switch2-status.md; local commands/logs/pointer inventory
+out/e3-t8-videocore-20261123. Object success is NOT a functional replay claim.
