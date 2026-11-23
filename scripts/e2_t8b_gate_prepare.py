@@ -15,6 +15,7 @@ print('SETUP',json.dumps(args),flush=True); subprocess.run(args,check=True)
 result=json.loads((base/'build.json').read_text()); command=result['command'][:]
 command=[x.replace(str(base/'build'),str(base/'mock-build')) if x.startswith('BUILD=') else x for x in command]
 command.append('VC_MOCK=1')
+(base/'mock-build').mkdir(exist_ok=True)
 print('MOCK_BUILD',json.dumps(command),flush=True)
 with (base/'mock-build.log').open('w') as f: subprocess.run(command,cwd=base/'src/runtime/host',stdout=f,stderr=subprocess.STDOUT,check=True)
 print('PREPARE_PASS',flush=True)
