@@ -14,7 +14,10 @@ Scheduler ownership, HLE depth/quota TLS and native guest threads remain pending
 No integration branch, lift_vc_* code, NRO or FTP changes.
 
 - Heap adapter serializes initialization, fast malloc/free, full dispatch,
-  usable-size/top and shadow accounting; heap core remains caller-serialized.
+  usable-size and shadow accounting; heap core remains caller-serialized.
+  The top getter reads a published atomic snapshot: the existing platform
+  me1_heap_top adapter calls back into it during heap initialization. Taking
+  the heap mutex there self-deadlocks; a dedicated negative covers that cycle.
   Exported enable/stats configuration is set during startup before workers.
 - Equeue serializes queue/event state. Wait drops the lock before yielding,
   reacquires and checks generation to reject deletion/reuse of the handle.

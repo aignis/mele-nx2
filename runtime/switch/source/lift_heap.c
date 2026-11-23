@@ -34,6 +34,9 @@ extern uint64_t me1_heap_top(void);
 static LiftHeap g_heap;
 static int g_ready;
 static int g_heap_zero;
+/* Reentrant diagnostic query: me1_heap_top is redirected back here by the
+ * existing platform adapter, including during initialization under g_heap_lock. */
+static uint64_t g_published_top;
 
 #ifdef ME1_HEAP_BAD_TRACE
 static unsigned g_bad_trace_count;
@@ -52,7 +55,7 @@ static void trace_bad_heap_call(const char *op, uint64_t p, uint64_t n, const Li
 #define HEAP_START 0x10001000ull
 #define HEAP_LIMIT 0x40000000ull     /* start of the direct-memory arena */
 
-static uint64_t lift_heap_top_locked(void) { return g_ready ? g_heap.top : 0; }
+
 
 static LiftHeap *heap(void) {
     if (!g_ready) {
@@ -260,15 +263,13 @@ static void lift_heap_observe_locked(const char *name, const uint64_t *a, uint64
 }
 
 uint64_t lift_heap_top(void) {
- lift_mutex_lock(&g_heap_lock);
- uint64_t result=lift_heap_top_locked();
- lift_mutex_unlock(&g_heap_lock);
- return result;
+ return __atomic_load_n(&g_published_top,__ATOMIC_ACQUIRE);
 }
 
 uint64_t lift_fast_heap_malloc(uint8_t *base, uint64_t n, uint64_t unused1, uint64_t unused2) {
  lift_mutex_lock(&g_heap_lock);
  uint64_t result=lift_fast_heap_malloc_locked(base,n,unused1,unused2);
+ __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
  lift_mutex_unlock(&g_heap_lock);
  return result;
 }
@@ -276,6 +277,7 @@ uint64_t lift_fast_heap_malloc(uint8_t *base, uint64_t n, uint64_t unused1, uint
 uint64_t lift_fast_heap_free(uint8_t *base, uint64_t p, uint64_t unused1, uint64_t unused2) {
  lift_mutex_lock(&g_heap_lock);
  uint64_t result=lift_fast_heap_free_locked(base,p,unused1,unused2);
+ __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
  lift_mutex_unlock(&g_heap_lock);
  return result;
 }
@@ -283,6 +285,7 @@ uint64_t lift_fast_heap_free(uint8_t *base, uint64_t p, uint64_t unused1, uint64
 int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
  lift_mutex_lock(&g_heap_lock);
  int result=lift_heap_dispatch_locked(name,a,ret);
+ __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
  lift_mutex_unlock(&g_heap_lock);
  return result;
 }

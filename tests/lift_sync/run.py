@@ -17,6 +17,10 @@ legacy=(s/'lift_pm4_queue.c').read_text();old='lift_mutex_unlock(&g_pm4_lock); l
 assert legacy.count(old)==1
 (out/'retained-pm4.c').write_text(legacy.replace(old,'lift_sync_assert_unlocked();\n                    me1_yield();'))
 variants['negative-retained-pm4']=[r/'tests/lift_sync/subsystems.c',out/'retained-pm4.c']+[s/(n+'.c') for n in base+['lift_heap','lift_heap_core','lift_equeue','lift_videoout','lift_render_job']]
+heap=(s/'lift_heap.c').read_text();old='return __atomic_load_n(&g_published_top,__ATOMIC_ACQUIRE);'
+assert heap.count(old)==1
+(out/'retained-heap-top.c').write_text(heap.replace(old,'lift_mutex_lock(&g_heap_lock); uint64_t top=g_ready ? g_heap.top : 0; lift_mutex_unlock(&g_heap_lock); return top;'))
+variants['negative-retained-heap-top']=[r/'tests/lift_sync/subsystems.c',out/'retained-heap-top.c']+[s/(n+'.c') for n in base+['lift_heap_core','lift_equeue','lift_videoout','lift_render_job','lift_pm4_queue']]
 reports=[]
 for arch in (['host','aarch64'] if a.arch=='all' else [a.arch]):
  if arch=='aarch64':
@@ -31,11 +35,11 @@ for arch in (['host','aarch64'] if a.arch=='all' else [a.arch]):
   if name in ('videoout','equeue'):cmd+=['-DLIFT_VIDEOOUT_TEST']
   if name=='pm4':cmd+=['-DLIFT_PM4_TEST']
   cmd+=list(map(str,files))+['-o',str(exe)]
-  p=subprocess.run(cmd,capture_output=True,text=True);(out/(exe.name+'-build.log')).write_text(p.stdout+p.stderr)
+  p=subprocess.run(cmd,cwd=out,capture_output=True,text=True);(out/(exe.name+'-build.log')).write_text(p.stdout+p.stderr)
   if p.returncode:raise RuntimeError('BUILD '+exe.name)
   for arg in ([None,'rank','yield','cond'] if name=='mutex_cond' else [None]):
    run=(['qemu-aarch64-static','-cpu','max'] if arch=='aarch64' else [])+[str(exe)]+([arg] if arg else [])
-   p=subprocess.run(run,capture_output=True,text=True,timeout=30)
+   p=subprocess.run(run,cwd=out,capture_output=True,text=True,timeout=30)
    tag=exe.name+('-'+arg if arg else '');(out/(tag+'.log')).write_text(p.stdout+p.stderr)
    negative=arg is not None or name.startswith('negative-')
    assert p.returncode in ((-6,134) if negative else (0,)),(tag,p.returncode,p.stdout,p.stderr)
