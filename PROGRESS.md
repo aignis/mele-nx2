@@ -2311,3 +2311,17 @@ Hosrun fixed/quota each22/22; omitted activation6 failures. Quota returns via re
 scheduler; full SD closure and eight comparator negatives pass. Static NRO/accessor
 checks pass. Details docs/runtime-thread-horizon-review.md. Historical PC corpus
 and NRO intact. Independent review and Horizon pending; no promotion.
+
+## E1 2026-11-23 bounded CRT investigation (separate cut)
+
+HLE2001 was diagnostic. Unchanged on ELF reaches20001/sinf and then actual
+INDIRECT_UNMAPPED0xffad after expansion. Diagnostic-only rebuilt dispatcher with
+existing history and guarded on/off links: six runs, no watchdog trigger; both
+modes26235 HLE then0xffad, last memcpy site0x1cf6700. Two real fibers execute.
+Cause: adapter loses JumpTables for function0xfb10 (705 blocks exceeds fallback512),
+removing historical14-target local gate at0xfe52 including0xffad. Existing emitter
+already supports per-site metadata. No fix/relift/promotion performed; next gate
+requires metadata recovery plus frame/flags and negative validation. Commands,
+watchdog and advance criterion: docs/crt-bounded-investigation.md; complete evidence
+out/crt-bounded-traced-v2. Runtime SD package still awaiting review, not transferred.
+Its final review-manifest SHA256 b81f47c429bd0efda0a794bd39e226c8ac8b171f6a419e045f12a8c2c0d4e63c.

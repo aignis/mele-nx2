@@ -36,7 +36,9 @@ extern int me1_current_slot(void);
 extern void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b);
 extern void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret);
 #define LIFT_DATA_CELLS_OFF 0x03000000u
+#ifndef LIFT_TRACE_MAX
 #define LIFT_TRACE_MAX 48u
+#endif
 
 unsigned lift_hle_calls;           /* crossings through hle_dispatch */
 const char *lift_last_shim;        /* last shim name (diagnostics) */
@@ -265,6 +267,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
         return;
     }
     if (lift_hle_limit && calls > lift_hle_limit) {
+#ifdef ME1_HLE_HISTORY
+        lift_host_hle_history_dump();
+#endif
         printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", calls, name); fflush(stdout); _exit(41);
     }
     if (fl & F_PEXIT) {
@@ -355,6 +360,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site) {
 
 /* Indirect branch to a guest RIP that has no lifted function (trampoline.S). */
 void me1_dispatch_external_c(uint64_t rip, uint64_t gsp) {
+#ifdef ME1_HLE_HISTORY
+    lift_host_hle_history_dump();
+#endif
     uint64_t from = (gsp + 8 <= LIFT_GUEST_SIZE) ? *(uint64_t *)(void *)(guest + gsp) : 0;
     const char *last = last_shim_load();
     fprintf(stderr, "HOST_INDIRECT_UNMAPPED rip=0x%llx from=0x%llx last_shim=%s\n", (unsigned long long)rip,
