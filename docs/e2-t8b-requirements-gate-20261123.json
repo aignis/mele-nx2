@@ -1,0 +1,20 @@
+{
+  "ime_seconds": 566.693978,
+  "flips": 3225,
+  "submits": 3225,
+  "presents": 3225,
+  "invalidates": 498049,
+  "filtered_outside_gpu": 43805476,
+  "max_pairs": 1,
+  "violations": 0,
+  "errors": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0,
+    "STALL": 0,
+    "VC_MOCK_VIOLATION": 0,
+    "LIFT_VC_CAPTURE_FAILED": 0,
+    "LIFT_VC_PRESENT_FAILED": 0
+  },
+  "log_sha256": "c0b5c6e6ba966d93fb0af10774288aa06a8fe563915ddb4d12de21a9f6a19c1b"
+}

@@ -65,6 +65,13 @@ int main(void) {
     s64(ADDRS, FB0); s64(ADDRS + 8, FB1);
     CHECK(call("sceVideoOutRegisterBuffers", h, 0, ADDRS, 2, ATTR) == 0, "RegisterBuffers -> group 0");
     CHECK(gnm_calls == 1, "RegisterBuffers forwarded to the gnm observer");
+#ifdef LIFT_VIDEOCORE
+    extern unsigned vc_register_calls;
+    CHECK(vc_register_calls==1, "backend registration attempted even on error");
+    s32(ATTR+12,1280); s32(ATTR+16,720);
+    CHECK(call("sceVideoOutSubmitChangeBufferAttribute",h,0,ATTR,0,0)==0, "change attribute");
+    CHECK(vc_register_calls==3, "changed attributes forwarded to both slots");
+#endif
     CHECK(call("sceVideoOutRegisterBuffers", h, 1, ADDRS, 1, ATTR) == 0x80290010u, "slot occupied");
 
     CHECK(call("sceVideoOutGetBufferLabelAddress", h, OUT, 0, 0, 0) == 16, "GetBufferLabelAddress = 16");

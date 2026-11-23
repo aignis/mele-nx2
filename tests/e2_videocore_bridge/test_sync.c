@@ -7,6 +7,7 @@
 #include <pthread.h>
 static unsigned submits,presents,shutdowns,done;
 static int fail;
+static unsigned empty_submits;
 static unsigned char *memory;
 static pthread_mutex_t mu=PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t cv=PTHREAD_COND_INITIALIZER;
@@ -14,6 +15,7 @@ static int blocking,entered,released;
 int lift_vc_init(void *w,uint32_t x,uint32_t y,void *g,size_t n) {(void)w;(void)x;(void)y;(void)n;memory=g;return 0;}
 int lift_vc_register_buffers(uint32_t s,uint32_t n,const uint64_t *a,const LiftVcBufferAttr *b){(void)s;(void)n;(void)a;(void)b;return 0;}
 int lift_vc_submit_gfx(const LiftVcSpan *d,uint32_t nd,const LiftVcSpan *c,uint32_t nc){
+ if(!nd && !nc){empty_submits++;return 0;}
  assert(nd==1 && nc==1 && d[0].words[0]==0x12345678 && c[0].dwords==0);
  assert(memory[900]==42); submits++; if(fail)return -1;
  pthread_mutex_lock(&mu); if(blocking){entered=1;pthread_cond_broadcast(&cv);while(!released)pthread_cond_wait(&cv,&mu);} pthread_mutex_unlock(&mu);
@@ -29,10 +31,11 @@ int main(void){
  memcpy(guest+256,&da,8);memcpy(guest+512,&len,4);memcpy(guest+128,&word,4);guest[900]=42;
  args[5]=1;args[4]=256;args[3]=512;
  assert(!lift_vc_bridge_start(NULL,1,1,guest,sizeof guest));lift_vc_bridge_attach(guest,sizeof guest);
+ uint64_t empty[16]={0};assert(lift_vc_bridge_capture_submit("sceGnmSubmitCommandBuffers",empty,guest,sizeof guest)==1 && empty_submits==1);
  assert(lift_vc_bridge_capture_submit("sceGnmSubmitCommandBuffers",args,guest,sizeof guest)==1);
  assert(submits==1 && done==1 && !presents);guest[900]=7;guest[900]=42;
  assert(lift_vc_bridge_capture_submit("sceGnmSubmitCommandBuffers",args,guest,sizeof guest)==1);
- assert(submits==2 && done==2 && !presents);lift_render_flip(2,9);assert(presents==1);
+ assert(submits==2 && done==2 && !presents);lift_render_flip(-1,9);assert(!presents);lift_render_flip(2,9);assert(presents==1);
  uint32_t zero=0;memcpy(guest+512,&zero,4);
  assert(lift_vc_bridge_capture_submit("sceGnmSubmitCommandBuffers",args,guest,sizeof guest)==-1 && submits==2);
  memcpy(guest+512,&len,4);fail=1;assert(lift_vc_bridge_capture_submit("sceGnmSubmitCommandBuffers",args,guest,sizeof guest)==-1 && submits==3);

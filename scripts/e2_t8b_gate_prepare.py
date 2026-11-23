@@ -10,7 +10,7 @@ manifest=base.parent/(base.name+'-corpus.map')
 paths=sorted((source/'corpus').glob('code_*.o'))+[source/'corpus/guest_modules_synth.o']
 if len(paths)!=466: raise SystemExit('expected 466 corpus objects')
 manifest.write_text(''.join('LOAD '+str(p)+'\n' for p in paths))
-args=[sys.executable,str(root/'scripts/e2_ext4_bench.py'),'--root',str(root),'--artifacts',str(source/'artifacts'),'--map',str(manifest),'--image',str(source/'guest_image.bin'),'--dir',str(base),'--jobs','2','--revision','df527a9+working','setup']
+args=[sys.executable,str(root/'scripts/e2_ext4_bench.py'),'--root',str(root),'--artifacts',str(source/'artifacts'),'--map',str(manifest),'--image',str(source/'guest_image.bin'),'--dir',str(base),'--jobs','2','--revision','e2-t8b-switch2-requirements+working','setup']
 print('SETUP',json.dumps(args),flush=True); subprocess.run(args,check=True)
 result=json.loads((base/'build.json').read_text()); command=result['command'][:]
 command=[x.replace(str(base/'build'),str(base/'mock-build')) if x.startswith('BUILD=') else x for x in command]

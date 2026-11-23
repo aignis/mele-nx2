@@ -17,7 +17,7 @@ done
 for tier in 0 1; do
   if pgrep -x qemu-aarch64-st >/dev/null; then echo QEMU_BUSY >&2; exit 2; fi
   ME1_FAST_TIER2="$tier" timeout 30s qemu-aarch64-static "$out/heap" | tee "$out/heap-$tier.log"
-  grep '^NOTIFY ' "$out/heap-$tier.log" > "$out/heap-$tier.notifications"
+  grep '^NOTIFY ' "$out/heap-$tier.log" > "$out/heap-$tier.notifications" || true
 done
 cmp "$out/heap-0.notifications" "$out/heap-1.notifications"
 echo VC_SYNC_HEAP_MATCH

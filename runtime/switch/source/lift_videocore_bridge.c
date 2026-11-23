@@ -65,6 +65,7 @@ static int in_guest(size_t size,uint64_t off,uint64_t n) { return off<=size && n
 /* Capture complete pairs: index i in each array always denotes the same submit. */
 static int capture_pairs(const uint8_t *guest, size_t size, uint64_t da, uint64_t ds,
                          uint64_t ca, uint64_t cs, uint32_t count) {
+    if (!count) return 0;
     if (!da || !ds || !in_guest(size,da,(uint64_t)count*8) ||
         !in_guest(size,ds,(uint64_t)count*4) ||
         (ca && !in_guest(size,ca,(uint64_t)count*8)) ||
@@ -115,7 +116,7 @@ void lift_vc_bridge_submit_failed(void) { fprintf(stderr,"LIFT_VC_HLE_FAILED_AFT
 static void bridge_sink(const LiftRenderJob *job,void *unused) {
     (void)unused;
     LOCK();
-    if (started && (job->buffer_index<0 || lift_vc_present((uint32_t)job->buffer_index,(uint64_t)job->flip_arg)))
+    if (started && job->buffer_index!=-1 && (job->buffer_index<0 || lift_vc_present((uint32_t)job->buffer_index,(uint64_t)job->flip_arg)))
         fprintf(stderr,"LIFT_VC_PRESENT_FAILED flip=%llu\n",(unsigned long long)job->flip_id);
     UNLOCK();
 }

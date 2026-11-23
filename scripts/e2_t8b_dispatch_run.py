@@ -14,7 +14,7 @@ for tier in (0,1):
  (out/f'tier{tier}.log').write_text(p.stdout)
  if p.returncode or 'VC_DISPATCH_PASS' not in p.stdout:raise SystemExit(f'tier {tier} failed rc={p.returncode}; see {out}/tier{tier}.log')
  lines=[x for x in p.stdout.splitlines() if x.startswith('VC_MOCK_INVALIDATE ')]
- if len(lines)!=5:raise SystemExit(f'tier {tier}: expected 5 invalidations, got {len(lines)}')
+ if lines or 'VC_MOCK_FILTERED 5' not in p.stdout:raise SystemExit(f'tier {tier}: heap invalidations were not all filtered')
  (out/f'tier{tier}.trace').write_text('\n'.join(lines)+'\n')
 if (out/'tier0.trace').read_bytes()!=(out/'tier1.trace').read_bytes():raise SystemExit('invalidation mismatch')
 print('VC_DISPATCH_BOTH_MATCH')

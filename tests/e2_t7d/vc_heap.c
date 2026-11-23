@@ -17,15 +17,15 @@ static uint64_t alloc(uint64_t n) { uint64_t a[16]={0},r; a[5]=n; assert(lift_he
 int main(void) {
  guest=mmap(0,0xe0000000ULL,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,-1,0); assert(guest!=MAP_FAILED);
  alloc(8); lift_vc_active=1;
- uint64_t p=lift_fast_heap_calloc(guest,5,9,0); assert(p && calls==1 && addresses[0]==p && sizes[0]==45);
+ uint64_t p=lift_fast_heap_calloc(guest,5,9,0); assert(p && !calls);
  calls=0; assert(!lift_fast_heap_calloc(guest,UINT64_MAX,2,0) && !calls);
  assert(lift_fast_heap_realloc(guest,0x1234,8,0)==UINT64_MAX && !calls);
  assert(!lift_fast_heap_realloc(guest,p,UINT64_MAX,0) && !calls);
  assert(lift_fast_heap_realloc(guest,p,0,0)==p && !calls);
  alloc(32); uint64_t q=lift_fast_heap_realloc(guest,p,4096,0);
- assert(q && q!=p && calls==2 && addresses[0]==p && sizes[0]==48 && addresses[1]==q && sizes[1]==48);
- calls=0; assert(lift_fast_heap_realloc(guest,q,16,0)==q && calls==1 && addresses[0]==q+16 && sizes[0]==4080);
- calls=0; assert(lift_fast_heap_calloc(guest,0,4,0) && calls==1 && sizes[0]==1);
+ assert(q && q!=p && !calls);
+ assert(lift_fast_heap_realloc(guest,q,16,0)==q && !calls);
+ assert(lift_fast_heap_calloc(guest,0,4,0) && !calls);
  calls=0; lift_vc_active=0; assert(lift_fast_heap_calloc(guest,2,4,0) && !calls);
  assert(lift_fast_heap_realloc(guest,q,8192,0) && !calls);
  puts("VC_TIER2_HEAP_PASS");

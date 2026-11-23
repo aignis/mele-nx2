@@ -5,6 +5,7 @@
 #include <stdlib.h>
 static size_t arena_size;
 static unsigned active,busy,submits,presents,invalidates,max_pairs,violations;
+unsigned long long lift_vc_mock_filtered;
 static uint64_t last_present_flip;
 extern uint64_t lift_render_flips(void);
 static void bad(const char *s){++violations;fprintf(stderr,"VC_MOCK_VIOLATION %s\n",s);}
@@ -22,5 +23,5 @@ int lift_vc_submit_gfx(const LiftVcSpan *d,uint32_t nd,const LiftVcSpan *c,uint3
  submits++;if(nd>max_pairs)max_pairs=nd;busy=0;return 0; /* no asynchronous work: drain complete */
 }
 int lift_vc_present(uint32_t index,uint64_t arg){(void)arg;uint64_t flip=lift_render_flips();if(!active||busy||index>=16||flip<=last_present_flip){bad("present");return -1;}last_present_flip=flip;presents++;return 0;}
-void lift_vc_invalidate_memory(uint64_t a,size_t n){if(!active||busy||!n||a>=arena_size||n>arena_size-a){bad("invalidate");return;}invalidates++;if(getenv("ME1_VC_DISPATCH_TEST"))printf("VC_MOCK_INVALIDATE %llx %zu\n",(unsigned long long)a,n);}
-void lift_vc_shutdown(void){if(!active||busy)bad("shutdown");active=0;printf("VC_MOCK_SUMMARY submits=%u presents=%u invalidates=%u max_pairs=%u violations=%u\n",submits,presents,invalidates,max_pairs,violations);fflush(stdout);}
+void lift_vc_invalidate_memory(uint64_t a,size_t n){if(!active||busy||!n||a<0x40000000ull||a>=arena_size||n>arena_size-a){bad("invalidate");return;}invalidates++;if(getenv("ME1_VC_DISPATCH_TEST"))printf("VC_MOCK_INVALIDATE %llx %zu\n",(unsigned long long)a,n);}
+void lift_vc_shutdown(void){if(!active||busy)bad("shutdown");active=0;printf("VC_MOCK_FILTERED %llu\n",lift_vc_mock_filtered);printf("VC_MOCK_SUMMARY submits=%u presents=%u invalidates=%u max_pairs=%u violations=%u\n",submits,presents,invalidates,max_pairs,violations);fflush(stdout);}

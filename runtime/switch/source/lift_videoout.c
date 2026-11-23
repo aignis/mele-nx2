@@ -198,8 +198,9 @@ static uint64_t vo_register(const uint64_t *a) {
 #ifdef LIFT_VIDEOCORE
     if (__atomic_load_n(&lift_vc_active, __ATOMIC_ACQUIRE)) {
         LiftVcBufferAttr vc_attr = {get32(attr), tiling, width, get32(attr + 16), pitch};
-        (void)lift_vc_register_buffers((uint32_t)start, (uint32_t)num,
+        int rc=lift_vc_register_buffers((uint32_t)start, (uint32_t)num,
                                        &vo.slot_addr[start], &vc_attr);
+        fprintf(stderr,"LIFT_VC_REGISTER start=%d count=%d rc=%d\n",start,num,rc);
     }
 #endif
     return (uint64_t)g;
@@ -222,6 +223,15 @@ static uint64_t vo_change_attr(const uint64_t *a) {
     uint64_t attr = RDX;
     if (g < 0 || g >= VO_GROUPS || !vo.group_used[g] || !gok(attr, VO_ATTR_SIZE)) return VO_E_INVALID_VALUE;
     memcpy(vo.group_attr[g], guest + attr, VO_ATTR_SIZE);
+#ifdef LIFT_VIDEOCORE
+    if (__atomic_load_n(&lift_vc_active, __ATOMIC_ACQUIRE)) {
+        LiftVcBufferAttr vc_attr = {get32(attr), get32(attr+4), get32(attr+12), get32(attr+16), get32(attr+20)};
+        for (int i=0; i<VO_BUFFERS; i++) if (vo.slot_group[i]==g) {
+            int rc=lift_vc_register_buffers((uint32_t)i,1,&vo.slot_addr[i],&vc_attr);
+            fprintf(stderr,"LIFT_VC_REGISTER start=%d count=1 rc=%d\n",i,rc);
+        }
+    }
+#endif
     return VO_OK;
 }
 

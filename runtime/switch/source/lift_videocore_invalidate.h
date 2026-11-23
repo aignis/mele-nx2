@@ -8,9 +8,18 @@
 #include "lift_videocore_abi.h"
 extern int lift_vc_active;
 static inline void lift_vc_invalidate_checked(uint64_t addr, uint64_t size) {
-    if (__atomic_load_n(&lift_vc_active, __ATOMIC_ACQUIRE) && size &&
-        addr < UINT64_C(0xe0000000) && size <= UINT64_C(0xe0000000) - addr)
-        lift_vc_invalidate_memory(addr, (size_t)size);
+    if (!__atomic_load_n(&lift_vc_active, __ATOMIC_ACQUIRE) || !size) return;
+    const uint64_t low=UINT64_C(0x40000000), high=UINT64_C(0xe0000000);
+    uint64_t end = addr < high ? (size <= high - addr ? addr + size : high) : high;
+    if (addr >= high || end <= low) {
+#ifdef ME1_HOST_VC_MOCK
+        extern unsigned long long lift_vc_mock_filtered;
+        __atomic_fetch_add(&lift_vc_mock_filtered, 1, __ATOMIC_RELAXED);
+#endif
+        return;
+    }
+    uint64_t start = addr < low ? low : addr;
+    lift_vc_invalidate_memory(start, (size_t)(end-start));
 }
 static inline void lift_vc_note_hle_result(const char *name, const uint64_t *a, uint64_t ret) {
     if ((!strcmp(name, "sceFiosFHReadSync") || !strcmp(name, "sceFiosFHPreadSync")) &&
