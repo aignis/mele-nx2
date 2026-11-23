@@ -1,16 +1,17 @@
 """Bounded immutable-fixture adaptations; upstream algorithms stay in generated copies."""
 from pathlib import Path
 import difflib,re
+from f952_checked_source import CheckedSource, sub_once
 
 def generate(r,s,o):
  inc=o/'include';generated=[];patch=[]
  def save(rel,body,original=None):
-  p=(inc/rel if rel.endswith('.h') else o/rel);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(body,encoding='utf-8')
+  p=(inc/rel if rel.endswith('.h') else o/rel);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(str(body),encoding='utf-8')
   if original:
    patch.extend(difflib.unified_diff(original.read_text(encoding='utf-8').splitlines(True),body.splitlines(True),fromfile='a/'+str(original.relative_to(s)).replace('\\','/'),tofile='b/'+str(original.relative_to(s)).replace('\\','/')))
   if p.suffix=='.cpp':generated.append(p)
   return p
- def source(rel):return (s/'src'/rel).read_text(encoding='utf-8')
+ def source(rel):return CheckedSource((s/'src'/rel).read_text(encoding='utf-8'),rel)
  def adapt(rel,transform):return save(Path(rel).name,transform(source(rel)),s/'src'/rel)
  # Retain the tested domain and frozen inline-descriptor compiler boundary.
  save('video_core/buffer_cache/buffer_cache.h',(r/'out/e3-nonsparse-domain32/include/video_core/buffer_cache/buffer_cache.h').read_text())
@@ -102,9 +103,9 @@ public:
 
  def cache(x):
   x=x.replace('#include "video_core/texture_cache/texture_cache.h"','#include "video_core/texture_cache/texture_cache.h"\n#include <vk_mem_alloc.h>')
-  for name,val in [('StagingBufferSize','32_MB'),('DownloadBufferSize','16_MB'),('UboStreamBufferSize','4_MB'),('DeviceBufferSize','16_MB')]:x=re.sub(r'('+name+r' = )[^;]+;',r'\g<1>'+val+';',x)
+  for name,val in [('StagingBufferSize','32_MB'),('DownloadBufferSize','16_MB'),('UboStreamBufferSize','4_MB'),('DeviceBufferSize','16_MB')]:x=sub_once(r'('+name+r' = )[^;]+;',r'\g<1>'+val+';',x)
   # Instrument original ObtainBuffer and retain its implementation.
-  pattern=r'(BufferCache::ObtainBuffer\([^\{]+\{)';x,count=re.subn(pattern,r'\1\n    E3::guest->CountObtain();',x,count=1);assert count==1
+  pattern=r'(BufferCache::ObtainBuffer\([^\{]+\{)';x=sub_once(pattern,r'\1\n    E3::guest->CountObtain();',x)
   # Keep the original synchronous download algorithm but make its writeback explicit,
   # checked, destination-only and ordered after transfer completion/invalidation.
   old='''            memory->TryWriteBacking(std::bit_cast<u8*>(copy_device_addr), download + dst_offset,
