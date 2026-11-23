@@ -49,7 +49,7 @@ save(o/'compiler-version.txt',compiler_version)
 save(o/'build-environment.json',json.dumps({name:os.environ[name] for name in ['DEVKITPRO','DEVKITA64']},indent=2))
 inputs=[*sorted((r/'renderer/offscreen').glob('f952_compute*')),r/'renderer/offscreen/guest_memory.h',r/'renderer/replay/sha256.h',Path(__file__),r/'scripts/f952_compute_cache_overlay.py',r/'scripts/f952_checked_source.py',r/'scripts/f952_compute_overlay_checks.py',r/'scripts/f952_inline_srt_portable.py',r/'out/e3-nonsparse-source/source-manifest.json',u/'externals/sirit/src/CMakeLists.txt',u/'externals/spdlog/CMakeLists.txt',u/'externals/glslang/glslang/CMakeLists.txt',u/'externals/glslang/SPIRV/CMakeLists.txt']
 h=hashlib.sha256(json.dumps(flags).encode())
-for item in inputs:h.update(str(item.relative_to(r)).encode()+b'\0'+hashlib.sha256(item.read_bytes()).digest())
+for item in inputs:h.update((str(item.relative_to(r)) if item.is_relative_to(r) else 'external/'+str(item.relative_to(u))).encode()+b'\0'+hashlib.sha256(item.read_bytes()).digest())
 identity='E3-F952-CACHE-ARM-v1-'+h.hexdigest()[:16];save(inc/'e3_cache_build_id.h','#define E3_CACHE_BUILD_ID "'+identity+'"\n')
 x=CheckedSource((r/'renderer/offscreen/f952_compute_cache_probe.cpp').read_text(encoding='utf-8-sig'));x='#include "e3_cache_build_id.h"\n'+x;x=x.replace('build=E3-F952-CACHE-WIP-v1','build='+'%s').replace('GC=0 live_CPU_mutation=0\\n");','GC=0 live_CPU_mutation=0 host_arch=ARM64\\n",E3_CACHE_BUILD_ID);');
 # A nonce binds the close record to this execution; an old marker cannot prove closure.
