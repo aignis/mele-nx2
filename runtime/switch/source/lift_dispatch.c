@@ -212,14 +212,14 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
 static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *call) {
     const uint64_t *A = call->args;
     const char *nid = "?";
-    static uint64_t nc_site[4096];
-    static const void *nc_shim[4096];
-    static const char *nc_name[4096], *nc_nid[4096];
+    static _Thread_local uint64_t nc_site[4096];
+    static _Thread_local const void *nc_shim[4096];
+    static _Thread_local const char *nc_name[4096], *nc_nid[4096];
     /* perf1: everything that depends only on the name is decided once per call site (cache miss) instead of
      * strcmp/strstr chains on every HLE crossing. */
     enum { F_STK = 1, F_PEXIT = 2, F_SEMADEL = 4, F_USLEEP = 8, F_WAIT = 16, F_SYNC = 32,
            F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024 };
-    static unsigned short nc_flags[4096];
+    static _Thread_local unsigned short nc_flags[4096];
     unsigned h = (unsigned)((site >> 4) ^ (site >> 16)) & 4095u;
     const char *name;
     unsigned fl;
@@ -253,7 +253,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
 #endif
     unsigned calls = __atomic_add_fetch(&lift_hle_calls, 1, __ATOMIC_RELAXED);
     __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);
-    lift_last_site = site;
+    __atomic_store_n(&lift_last_site,site,__ATOMIC_RELAXED);
     lift_trace("HLE", name ? name : "(unresolved)", site, A[5]);   /* before the call: last line = culprit */
     if (fl & F_STK) {
         /* The corpus uses an imported global guard, not FS:0x28.  Capture

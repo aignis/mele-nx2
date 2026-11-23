@@ -50,6 +50,11 @@ int me1_current_slot(void);
 void me1_log(const char *s, uint64_t v);
 void me1_puts(const char *s);
 int me1_thread_create(uint64_t fn, uint64_t arg);
+int me1_thread_launch(int idx) __attribute__((weak));
+int me1_native_threads_enabled(void) __attribute__((weak));
+int me1_thread_join_value(int idx,uint64_t *result) __attribute__((weak));
+void me1_thread_apply_attr(int idx,uint64_t attr) __attribute__((weak));
+int me1_thread_metadata(const char*,const uint64_t*,uint64_t*) __attribute__((weak));
 int me1_thread_join(int idx);
 int me1_thread_detach(int idx);
 void me1_switch_to(int idx);
@@ -2236,6 +2241,8 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         return 0;
     }
 
+    /* Native scheduling fields remain guest metadata, never OS priority/affinity. */
+    if(me1_thread_metadata){uint64_t r;if(me1_thread_metadata(name,a,&r))return r;}
     /* --- threads: return a guest TCB pointer rather than a null id --- */
     if (str_eq(name, "scePthreadCreate") || str_eq(name, "pthread_create")) {
         /* rdi = &thread handle, rsi = attr, rdx = entry, rcx = arg, r8 = name.
@@ -2245,6 +2252,11 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         int idx = me1_thread_create(entry, arg);
         if (idx < 0) return 11;                    /* EAGAIN */
         if (out && gok(out, 8)) *(uint64_t *)(void *)(guest + out) = (uint64_t)(idx + 1);
+        if(me1_thread_apply_attr)me1_thread_apply_attr(idx,rsi);
+        if(me1_thread_launch && me1_thread_launch(idx)) {
+            if(out && gok(out,8))*(uint64_t *)(void *)(guest+out)=0;
+            return 11;
+        }
         /* Publish the handle and return to the creator before scheduling the worker.
          * Bink publishes its queue state after pthread_create returns. */
         return 0;
@@ -2252,6 +2264,12 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
     if (str_eq(name, "scePthreadJoin") || str_eq(name, "pthread_join")) {
         uint64_t h = a[5], outp = a[4];
         int idx = (int)h - 1;
+        if(me1_native_threads_enabled && me1_native_threads_enabled() && me1_thread_join_value) {
+            uint64_t value=0;int status=me1_thread_join_value(idx,&value);
+            if(status)return 0x80020003u;
+            if(outp && gok(outp,8))*(uint64_t *)(void *)(guest+outp)=value;
+            return 0;
+        }
         int rc = me1_thread_join(idx);
         if (outp && gok(outp, 8)) *(uint64_t *)(void *)(guest + outp) = (uint64_t)(int64_t)rc;
         return 0;

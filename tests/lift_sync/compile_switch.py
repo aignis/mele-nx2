@@ -6,7 +6,7 @@ r=Path(__file__).resolve().parents[2];s=r/'runtime/switch/source';out=Path(sys.a
 prefix='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-';reports=[]
 variants=[(n,s/(n+'.c'),'gcc') for n in ['lift_sync','lift_heap','lift_equeue','lift_videoout','lift_render_job','lift_pm4_queue']]
 variants += [('sdk-probe-c',r/'tests/lift_sync/switch_probe.c','gcc'),('sdk-probe-cpp',r/'tests/lift_sync/switch_probe.c','g++'),('render-cpp',s/'lift_render_job.c','g++')]
-variants += [('spin-asm',s/'lift_spin_yield.S','gcc')]
+variants += [('spin-asm',s/'lift_spin_yield.S','gcc'),('thread-entry-asm',r/'runtime/bare/threads.S','gcc')]
 variants += [('vc-'+n,s/(n+'.c'),'gcc') for n in ['lift_heap','lift_videoout','lift_videocore_bridge','lift_fast_libc','lift_render_job']]
 for name,src,cc in variants:
  obj=out/(name+'.o');cmd=[prefix+cc,'-O2','-g','-ffunction-sections','-mcpu=cortex-a78c+crypto','-mtp=soft','-fPIE','-D__SWITCH__','-I/opt/devkitpro/libnx/include','-I'+str(s),'-I'+str(r/'runtime/bare')]

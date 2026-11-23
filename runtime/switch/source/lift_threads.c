@@ -24,6 +24,7 @@
 #include "lift_guest_arena.h"
 
 #define THREAD_MAX 48
+#define NATIVE_STACK_SIZE (4u*1024u*1024u)
 #ifdef LIFT_HLE_OBSERVER
 _Static_assert(THREAD_MAX + 1 == LIFT_HLE_OBSERVER_SLOTS, "observer slot coverage");
 #endif
@@ -49,6 +50,14 @@ typedef struct {
     unsigned run_count;
     uint64_t generation;
     int state, detached, native_bound;
+    int native_created,native_ready,native_launching,native_joining;
+    int ps4_priority;
+    uint64_t ps4_affinity,ps4_attr;
+#ifdef __SWITCH__
+    Thread os_thread;
+#else
+    pthread_t os_thread;
+#endif
     char host_stack[HOST_STACK_SIZE] __attribute__((aligned(16)));
 } LiftGuestThread;
 
@@ -78,6 +87,15 @@ static ThreadCtx g_main_ctx;
 static LiftGuestContext g_main_cpu;
 static uint64_t g_tls_base;
 static int g_started, g_main_state = TH_RUNNING;
+static int native_enabled;
+#ifdef __SWITCH__
+static uint32_t native_core_mask,native_core_next;
+#endif
+static _Thread_local unsigned native_backoff_rounds;
+_Thread_local unsigned lift_native_spin_left __attribute__((visibility("hidden")))=64;
+unsigned long long lift_native_yields,lift_native_sleeps;
+int me1_thread_launch(int idx);
+static void native_reap_detached(void);
 static _Thread_local int g_current_idx = -1;
 _Thread_local unsigned lift_preemptive_mode __attribute__((visibility("hidden")));
 unsigned lift_thread_switches;
@@ -87,6 +105,26 @@ static unsigned g_time_calls, g_time_same, g_time_yields;
 
 /* Step3a attachment API for an already reserved slot. No native guest launcher. */
 int me1_wait_concurrent(void) { return lift_preemptive_mode!=0; }
+int me1_native_threads_enabled(void) { return native_enabled; }
+static void native_backoff(void) {
+ unsigned round=++native_backoff_rounds;
+ lift_native_spin_left=64;
+ if(round<4) {
+  __atomic_fetch_add(&lift_native_yields,1,__ATOMIC_RELAXED);
+#ifdef __SWITCH__
+  svcSleepThread(YieldType_WithCoreMigration);
+#else
+  sched_yield();
+#endif
+ } else {
+  __atomic_fetch_add(&lift_native_sleeps,1,__ATOMIC_RELAXED);
+#ifdef __SWITCH__
+  svcSleepThread(round<64?50000:100000);
+#else
+  struct timespec pause={0,round<64?50000:100000};nanosleep(&pause,NULL);
+#endif
+ }
+}
 /* Dispatch quota (cooperative scheduler fairness).  The guest scheduler is cooperative: a guest thread that
  * spins on a condition another fiber must change (UE3 FlushAsyncLoading: _fn_0x73ffe0 polls [R12+0x78] while
  * the loader workers are RUNNABLE) never gives the CPU away, because it calls no blocking HLE.  Every
@@ -129,7 +167,7 @@ unsigned long long lift_spin_fast_hits __attribute__((visibility("hidden")));
 unsigned long long lift_spin_slow_calls __attribute__((visibility("hidden")));
 #endif
 static _Thread_local unsigned g_hle_depth[THREAD_MAX + 1];
-void lift_hle_enter(void) { int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }
+void lift_hle_enter(void) { if(lift_preemptive_mode){native_backoff_rounds=0;lift_native_spin_left=64;} int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }
 void lift_hle_leave(void) {
  int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1;
  if(s>=0 && s<=THREAD_MAX) {
@@ -163,7 +201,7 @@ int me1_threads_bind_current(int idx) {
  if(t->state!=TH_RUNNABLE || t->native_bound){lift_mutex_unlock(&thread_lock);return -1;}
  t->native_bound=1;__atomic_store_n(&t->state,TH_RUNNING,__ATOMIC_RELEASE);
  lift_mutex_unlock(&thread_lock);
- g_current_idx=idx;lift_preemptive_mode=1;lift_quota_left=0xffffffffu;
+ g_current_idx=idx;lift_preemptive_mode=1;lift_quota_left=0xffffffffu;native_backoff_rounds=0;lift_native_spin_left=64;
  lift_guest_context_activate(&t->cpu);
  return 0;
 }
@@ -174,17 +212,17 @@ void me1_threads_complete_current(uint64_t result) {
 #endif
  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[g_current_idx];
  t->result=result;t->native_bound=0;
- __atomic_store_n(&t->state,t->detached?TH_FREE:TH_DONE,__ATOMIC_RELEASE);
+ __atomic_store_n(&t->state,t->detached && !t->native_created?TH_FREE:TH_DONE,__ATOMIC_RELEASE);
  if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
  lift_mutex_unlock(&thread_lock);
  g_current_idx=-1;lift_preemptive_mode=0;lift_quota_left=0xffffffffu;
  memset(g_hle_depth,0,sizeof(g_hle_depth));lift_guest_context_activate(NULL);
 }
-int me1_thread_join_ns(int idx,uint64_t ns) {
+static int native_join_result(int idx,uint64_t ns,uint64_t *value) {
  lift_sync_assert_unlocked();if(idx<0 || idx>=THREAD_MAX || idx==g_current_idx)return -1;
  uint64_t until=wait_deadline(ns);
  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[idx];uint64_t gen=t->generation;
- if(t->state==TH_FREE || t->detached){lift_mutex_unlock(&thread_lock);return -1;}
+ if(t->state==TH_FREE || t->detached || t->native_joining){lift_mutex_unlock(&thread_lock);return -1;}
  LiftCond *cond=lift_cond_ensure(&thread_changed,&thread_cond_ready);
  while(t->state!=TH_DONE) {
   uint64_t left=wait_left(until);
@@ -193,9 +231,23 @@ int me1_thread_join_ns(int idx,uint64_t ns) {
   if(t->generation!=gen || t->state==TH_FREE || t->detached){lift_mutex_unlock(&thread_lock);return -1;}
   if(rc && rc!=ETIMEDOUT){lift_mutex_unlock(&thread_lock);return -1;}
  }
- int result=(int)t->result;__atomic_store_n(&t->state,TH_FREE,__ATOMIC_RELEASE);
- lift_mutex_unlock(&thread_lock);return result;
+ uint64_t result=t->result;
+ if(t->native_created) {
+  t->native_joining=1;lift_mutex_unlock(&thread_lock);
+#ifdef __SWITCH__
+  Result rc=threadWaitForExit(&t->os_thread);if(!rc)rc=threadClose(&t->os_thread);
+#else
+  int rc=pthread_join(t->os_thread,NULL);
+#endif
+  lift_mutex_lock(&thread_lock);
+  if(rc){t->native_joining=0;lift_mutex_unlock(&thread_lock);return -1;}
+  t->native_created=t->native_ready=t->native_joining=0;
+ }
+ __atomic_store_n(&t->state,TH_FREE,__ATOMIC_RELEASE);
+ lift_mutex_unlock(&thread_lock);*value=result;return 0;
 }
+int me1_thread_join_ns(int idx,uint64_t ns) {uint64_t value=0;int rc=native_join_result(idx,ns,&value);return rc?rc:(int)value;}
+int me1_thread_join_value(int idx,uint64_t *value) {return native_join_result(idx,UINT64_MAX,value);}
 
 static void thread_event(const char *kind,int slot,int aux) {
  unsigned n=__atomic_add_fetch(&g_thread_events,1,__ATOMIC_RELAXED);
@@ -222,7 +274,7 @@ int me1_has_runnable_other(void) {
  * Initialization may happen on the UI thread; TLS activation does not migrate. */
 void me1_threads_activate_main(void) {
     /* UI init and guest entry can run on different OS threads (Horizon). */
-    g_current_idx=-1;lift_preemptive_mode=0;
+    g_current_idx=-1;lift_preemptive_mode=native_enabled;native_backoff_rounds=0;lift_native_spin_left=64;
     memset(g_hle_depth,0,sizeof(g_hle_depth));
     lift_quota_left=lift_yield_quota?lift_yield_quota:0xffffffffu;
     lift_guest_context_activate(&g_main_cpu);
@@ -230,6 +282,18 @@ void me1_threads_activate_main(void) {
 
 void me1_threads_init(uint64_t tls_base) {
     lift_mutex_lock(&thread_lock);
+    const char *native=getenv("ME1_NATIVE_THREADS");
+    native_enabled=native && native[0]=='1' && !native[1];
+#ifdef __SWITCH__
+    if(native_enabled) {
+        u64 mask=0;Result rc=svcGetInfo(&mask,InfoType_CoreMask,CUR_PROCESS_HANDLE,0);
+        native_core_mask=(!rc && mask && mask<=UINT32_MAX)?(uint32_t)mask:0;
+        native_core_next=0;
+        fprintf(stderr,"LIFT_NATIVE_POLICY enabled=1 priority=0x2c mask=0x%x query=0x%x\n",native_core_mask,rc);
+    }
+#else
+    if(native_enabled)fprintf(stderr,"LIFT_NATIVE_POLICY enabled=1 stack=%u affinity=inherit\n",NATIVE_STACK_SIZE);
+#endif
     lift_guest_context_reset(&g_main_cpu);
     me1_threads_activate_main();
 #ifdef LIFT_HLE_OBSERVER
@@ -268,14 +332,7 @@ static void thread_start(void) {
 
 void me1_yield(void) {
  lift_sync_assert_unlocked();
- if (lift_preemptive_mode) {
-#ifdef __SWITCH__
- svcSleepThread(0);
-#else
- sched_yield();
-#endif
- return;
- }
+ if (lift_preemptive_mode) {native_backoff();return;}
  extern void lift_pm4_resume(void) __attribute__((weak));if(lift_pm4_resume) lift_pm4_resume();
  lift_mutex_lock(&thread_lock);
  if(!g_started) {lift_mutex_unlock(&thread_lock);return;}
@@ -307,6 +364,7 @@ void me1_switch_to(int idx) {
 }
 
 int me1_thread_create(uint64_t fn, uint64_t arg) {
+    if(native_enabled)native_reap_detached();
     lift_mutex_lock(&thread_lock);
     if(!g_started){lift_mutex_unlock(&thread_lock);return -1;}
     for (int i = 0; i < THREAD_MAX; i++) {
@@ -325,6 +383,8 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
         memset(t->host_stack, 0xA5, sizeof t->host_stack);
 #endif
         __atomic_store_n(&t->guest_fn,fn,__ATOMIC_RELEASE); t->generation=++thread_epoch; t->guest_arg = arg; t->guest_sp = gsp; t->tls_off = tls; t->result = 0; t->detached = 0; t->native_bound=0;
+        t->native_created=t->native_ready=t->native_launching=t->native_joining=0;
+        t->ps4_priority=700;t->ps4_affinity=UINT64_MAX;t->ps4_attr=0;
         t->run_count = 0;
         t->ctx.gpr[11] = (uint64_t)(uintptr_t)thread_start;
         t->ctx.sp = (uint64_t)(uintptr_t)(t->host_stack + HOST_STACK_SIZE - 16);
@@ -357,7 +417,7 @@ int me1_thread_join(int idx) {
 }
 int me1_thread_detach(int idx) {
  if(idx<0 || idx>=THREAD_MAX)return -1;lift_mutex_lock(&thread_lock);
- if(g_threads[idx].state==TH_DONE)state_set(&g_threads[idx],TH_FREE);else g_threads[idx].detached=1;
+ if(g_threads[idx].state==TH_DONE && !g_threads[idx].native_created)state_set(&g_threads[idx],TH_FREE);else g_threads[idx].detached=1;
  if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
  lift_mutex_unlock(&thread_lock);return 0;
 }
@@ -416,6 +476,7 @@ int me1_sema_wait(int id,int tries) {
 
 /* Generic read-loop backedges share the indirect-dispatch quota and HLE guard. */
 void lift_spin_yield_c(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t rdi) {
+    if(lift_preemptive_mode){native_backoff();return;}
     (void)g; (void)rsp; (void)site; (void)rdi;
 #ifdef LIFT_SPIN_BENCH_COUNTERS
     if (lift_quota_left > 1u) lift_spin_fast_hits++;
@@ -429,7 +490,7 @@ void lift_spin_yield_c(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t r
  * does when the entry function returns.  Main (slot -1) cannot exit this way: ignore. */
 void me1_thread_exit(uint64_t result) {
  lift_sync_assert_unlocked();
- if(lift_preemptive_mode) {
+ if(lift_preemptive_mode && g_current_idx>=0) {
   me1_threads_complete_current(result);
 #ifdef __SWITCH__
   threadExit();
@@ -467,4 +528,140 @@ int me1_sema_wait_ns(int id,uint64_t ns) {
   int rc=lift_cond_wait_ns(cond,&sema_lock,left);
   if(rc && rc!=ETIMEDOUT){lift_mutex_unlock(&sema_lock);return -1;}
  }
+}
+
+/* Native platform launch, derived from the existing cooperative entry contract. */
+static void native_entry_body(void *opaque) {
+ LiftGuestThread *t=opaque;int slot=(int)(t-g_threads);
+ lift_mutex_lock(&thread_lock);
+ while(!t->native_ready) {
+  LiftCond *ready=lift_cond_ensure(&thread_changed,&thread_cond_ready);
+  if(lift_cond_wait_ns(ready,&thread_lock,UINT64_MAX))abort();
+ }
+ lift_mutex_unlock(&thread_lock);
+ if(me1_threads_bind_current(slot))abort();
+ uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,fs=t->tls_off;
+ fprintf(stderr,"LIFT_NATIVE_START slot=%d fn=0x%llx fs=0x%llx\n",slot,(unsigned long long)fn,(unsigned long long)fs);
+ uint64_t result=0;void *entry=recomp_lookup_guest(fn);
+ if(entry)result=call_guest_thread((uint64_t)(uintptr_t)entry,(uint64_t)(uintptr_t)guest,gsp,fs,arg);
+ else {fprintf(stderr,"LIFT_NATIVE_NO_ENTRY slot=%d fn=0x%llx\n",slot,(unsigned long long)fn);abort();}
+ me1_threads_complete_current(result);
+}
+#ifndef __SWITCH__
+static void *native_pthread_entry(void *opaque){native_entry_body(opaque);return NULL;}
+#endif
+int me1_thread_launch(int idx) {
+ if(!native_enabled)return 0;
+ lift_sync_assert_unlocked();if(idx<0 || idx>=THREAD_MAX)return -1;
+ lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[idx];
+ if(t->state!=TH_RUNNABLE || t->native_created || t->native_launching){lift_mutex_unlock(&thread_lock);return -1;}
+ t->native_launching=1;
+#ifdef __SWITCH__
+ uint32_t mask=native_core_mask;int pref=-1;
+ for(unsigned k=0;k<32;k++){unsigned core=(native_core_next+k)%32;if(mask&(1u<<core)){pref=(int)core;native_core_next=(core+1)%32;break;}}
+#endif
+ lift_mutex_unlock(&thread_lock);
+#ifdef __SWITCH__
+ Result rc=pref<0?1:threadCreate(&t->os_thread,native_entry_body,t,NULL,NATIVE_STACK_SIZE,0x2c,pref);
+ int created=!rc;
+ if(!rc)rc=svcSetThreadCoreMask(t->os_thread.handle,pref,mask);
+ if(!rc)rc=threadStart(&t->os_thread);
+ if(rc && created)threadClose(&t->os_thread);
+#else
+ pthread_attr_t attr;int rc=pthread_attr_init(&attr);
+ if(!rc){rc=pthread_attr_setstacksize(&attr,NATIVE_STACK_SIZE);if(!rc)rc=pthread_create(&t->os_thread,&attr,native_pthread_entry,t);pthread_attr_destroy(&attr);}
+#endif
+ lift_mutex_lock(&thread_lock);t->native_launching=0;
+ if(rc){__atomic_store_n(&t->state,TH_FREE,__ATOMIC_RELEASE);if(thread_cond_ready)lift_cond_broadcast(&thread_changed);lift_mutex_unlock(&thread_lock);return -1;}
+ t->native_created=1;t->native_ready=1;
+ if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
+ lift_mutex_unlock(&thread_lock);return 0;
+}
+static void native_reap_detached(void) {
+ for(int i=0;i<THREAD_MAX;i++) {
+  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[i];
+  if(t->state!=TH_DONE || !t->detached || !t->native_created || t->native_joining){lift_mutex_unlock(&thread_lock);continue;}
+  t->native_joining=1;lift_mutex_unlock(&thread_lock);
+#ifdef __SWITCH__
+  Result rc=threadWaitForExit(&t->os_thread);if(!rc)rc=threadClose(&t->os_thread);
+#else
+  int rc=pthread_join(t->os_thread,NULL);
+#endif
+  lift_mutex_lock(&thread_lock);t->native_joining=0;
+  if(!rc){t->native_created=t->native_ready=0;__atomic_store_n(&t->state,TH_FREE,__ATOMIC_RELEASE);}
+  lift_mutex_unlock(&thread_lock);
+ }
+}
+
+/* Metadata-only PS4 scheduling policy. Default700 matches shadPS4's FIFO default
+ * (kernel/threads/pthread_attr.cpp); OS launch policy is deliberately independent. */
+typedef struct { uint64_t address,affinity;int priority,detached; } GuestThreadAttr;
+static GuestThreadAttr native_attrs[64];
+static int main_ps4_priority=700;
+static uint64_t main_ps4_affinity=UINT64_MAX;
+static int meta_range(uint64_t p,uint64_t n){return p && p<LIFT_GUEST_SIZE && n<=LIFT_GUEST_SIZE-p;}
+void me1_thread_apply_attr(int idx,uint64_t attr) {
+ if(!native_enabled || idx<0 || idx>=THREAD_MAX)return;
+ lift_mutex_lock(&thread_lock);g_threads[idx].ps4_attr=attr;
+ for(unsigned i=0;i<64;i++)if(native_attrs[i].address==attr && attr){g_threads[idx].ps4_priority=native_attrs[i].priority;g_threads[idx].ps4_affinity=native_attrs[i].affinity;g_threads[idx].detached=native_attrs[i].detached;break;}
+ lift_mutex_unlock(&thread_lock);
+}
+int me1_thread_metadata(const char *name,const uint64_t *a,uint64_t *out) {
+ if(!native_enabled || !name)return 0;
+ if(strncmp(name,"scePthread",10) && strncmp(name,"pthread_",8))return 0;
+ int attr=!strncmp(name,"scePthreadAttr",14) || !strncmp(name,"pthread_attr_",13);
+ const char *op=attr?name+(!strncmp(name,"sce",3)?14:13):NULL;
+ int init=op && (!strcmp(op,"Init") || !strcmp(op,"init"));
+ int destroy=op && (!strcmp(op,"Destroy") || !strcmp(op,"destroy"));
+ int setdetach=op && (!strcmp(op,"Setdetachstate") || !strcmp(op,"setdetachstate"));
+ int getdetach=op && (!strcmp(op,"Getdetachstate") || !strcmp(op,"getdetachstate"));
+ int setparam=op && (!strcmp(op,"Setschedparam") || !strcmp(op,"setschedparam"));
+ int getparam=op && (!strcmp(op,"Getschedparam") || !strcmp(op,"getschedparam"));
+ int setaff=op && !strcmp(op,"Setaffinity"),getaff=op && !strcmp(op,"Getaffinity");
+ int setprio=!strcmp(name,"scePthreadSetprio"),getprio=!strcmp(name,"scePthreadGetprio");
+ if(!attr){setaff=!strcmp(name,"scePthreadSetaffinity");getaff=!strcmp(name,"scePthreadGetaffinity");}
+ int setsched=!strcmp(name,"scePthreadSetschedparam") || !strcmp(name,"pthread_setschedparam");
+ int getsched=!strcmp(name,"scePthreadGetschedparam") || !strcmp(name,"pthread_getschedparam");
+ if(!(init||destroy||setdetach||getdetach||setparam||getparam||setaff||getaff||setprio||getprio||setsched||getsched))return 0;
+ uint64_t rdi=a[5],rsi=a[4],rdx=a[3],error=name[0]=='p'?22u:0x80020016u;
+ lift_mutex_lock(&thread_lock);int *priority=NULL;uint64_t *affinity=NULL;
+ if(attr) {
+  if(!meta_range(rdi,8)){*out=error;goto done;}
+  GuestThreadAttr *slot=NULL,*free_slot=NULL;
+  for(unsigned i=0;i<64;i++){if(native_attrs[i].address==rdi)slot=&native_attrs[i];if(!native_attrs[i].address)free_slot=&native_attrs[i];}
+  if(init){if(!slot)slot=free_slot;if(!slot){*out=error;goto done;}*slot=(GuestThreadAttr){rdi,UINT64_MAX,700,0};*out=0;goto done;}
+  if(!slot){*out=error;goto done;}
+  if(destroy){slot->address=0;*out=0;goto done;}
+  if(setdetach){if(rsi>1){*out=error;goto done;}slot->detached=(int)rsi;*out=0;goto done;}
+  if(getdetach){if(!meta_range(rsi,4)){*out=error;goto done;}memcpy(guest+rsi,&slot->detached,4);*out=0;goto done;}
+  priority=&slot->priority;affinity=&slot->affinity;
+ } else if(rdi==0x100){priority=&main_ps4_priority;affinity=&main_ps4_affinity;}
+ else {
+  int idx=(int)rdi-1;if(idx<0 || idx>=THREAD_MAX || g_threads[idx].state==TH_FREE){*out=error;goto done;}
+  priority=&g_threads[idx].ps4_priority;affinity=&g_threads[idx].ps4_affinity;
+ }
+ if(setprio)*priority=(int)rsi;
+ if(setaff)*affinity=rsi;
+ if(setparam || setsched){uint64_t ptr=setsched?rdx:rsi;if(!meta_range(ptr,4)){*out=error;goto done;}memcpy(priority,guest+ptr,4);}
+ if(getparam || getsched || getprio){uint64_t ptr=getsched?rdx:rsi;if(!meta_range(ptr,4)){*out=error;goto done;}memcpy(guest+ptr,priority,4);}
+ if(getsched && meta_range(rsi,4)){uint32_t policy=1;memcpy(guest+rsi,&policy,4);}
+ if(getaff){if(!meta_range(rsi,8)){*out=error;goto done;}memcpy(guest+rsi,affinity,8);}
+ *out=0;
+done:
+ lift_mutex_unlock(&thread_lock);return 1;
+}
+
+int me1_native_main_start(void) {
+ me1_threads_activate_main();
+ if(!native_enabled)return 0;
+#ifdef __SWITCH__
+ lift_mutex_lock(&thread_lock);uint32_t mask=native_core_mask;int pref=-1;
+ for(unsigned k=0;k<32;k++){unsigned core=(native_core_next+k)%32;if(mask&(1u<<core)){pref=(int)core;native_core_next=(core+1)%32;break;}}
+ lift_mutex_unlock(&thread_lock);
+ if(pref<0)return -1;
+ Result rc=svcSetThreadPriority(CUR_THREAD_HANDLE,0x2c);
+ if(!rc)rc=svcSetThreadCoreMask(CUR_THREAD_HANDLE,pref,mask);
+ if(rc)return -1;
+#endif
+ return 0;
 }

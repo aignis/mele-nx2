@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * See lift_hle_io.h for provenance (shadPS4 semantics) and the verification caveat. */
 #include "lift_hle_io.h"
+#include "lift_sync.h"
+/* IO state can call the bridge (5); render releases its lock before IME notes. */
+static LiftMutex io_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_IO);
 #include "overlay.h"
 #include "lift_diag.h"
 
@@ -82,10 +85,10 @@ typedef struct { int used; uint32_t type, index, len, freq, param; } AudioPort;
 static int audio_inited;
 static AudioPort audio_ports[AUDIO_MAX_PORTS];
 
-void me1_io_set_pad_sampler(Me1PadSampler f) { g_sampler = f; }
-void me1_io_set_time_us(uint64_t (*f)(void)) { g_time_us = f; }
-void me1_io_set_strict(int strict) { g_strict = strict; }
-void me1_io_reset(void) {
+void me1_io_set_pad_sampler(Me1PadSampler f) { lift_mutex_lock(&io_lock);g_sampler = f;lift_mutex_unlock(&io_lock); }
+void me1_io_set_time_us(uint64_t (*f)(void)) { lift_mutex_lock(&io_lock);g_time_us = f;lift_mutex_unlock(&io_lock); }
+void me1_io_set_strict(int strict) { lift_mutex_lock(&io_lock);g_strict = strict;lift_mutex_unlock(&io_lock); }
+static void io_reset_locked(void) {
     pad_inited = pad_opened = 0;
     if (ime.native) me1_swkbd_close();
     memset(&ime, 0, sizeof ime);
@@ -213,7 +216,7 @@ static void ime_finish(uint32_t endstatus) {
     LIFT_DIAG_PRINTF("IME_NAME finished endstatus=%u backend=%s\n", endstatus, ime.native ? "swkbd" : "internal");
 }
 
-uint32_t me1_ime_note_flip(uint64_t flip) {
+static uint32_t ime_note_flip_locked(uint64_t flip) {
     if (!ime.flip_pending) return 0;
     lift_incident_note(LIFT_IME_FLIP, ime.dialog, flip, ime.flip_pending, 0);
     if (ime.flip_pending & IME_AFTER_CLOSE)
@@ -635,7 +638,7 @@ static uint64_t localeconv_call(uint8_t *guest, uint64_t guest_size) {
     return LOCALECONV_OFF;
 }
 
-int me1_io_hle(const char *name, const uint64_t *a, uint8_t *guest, uint64_t guest_size,
+static int io_hle_locked(const char *name, const uint64_t *a, uint8_t *guest, uint64_t guest_size,
                uint64_t *ret) {
     if (is(name, "localeconv")) { *ret = localeconv_call(guest, guest_size); return 1; }
     if (starts_with(name, "scePad")) { *ret = pad_call(name, a, guest, guest_size); return 1; }
@@ -643,4 +646,12 @@ int me1_io_hle(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gue
     if (starts_with(name, "sceAudioOut")) { *ret = audio_call(name, a, guest, guest_size); return 1; }
     if (starts_with(name, "sceIme")) return ime_call(name, a, guest, guest_size, ret);
     return 0;
+}
+
+void me1_io_reset(void){lift_mutex_lock(&io_lock);io_reset_locked();lift_mutex_unlock(&io_lock);}
+uint32_t me1_ime_note_flip(uint64_t flip){lift_mutex_lock(&io_lock);uint32_t r=ime_note_flip_locked(flip);lift_mutex_unlock(&io_lock);return r;}
+int me1_io_hle(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,uint64_t *ret){
+ /* Unknown HLE names may already hold a service mutex; never take IO4 for them. */
+ if(!is(name,"localeconv") && !starts_with(name,"scePad") && !starts_with(name,"sceUserService") && !starts_with(name,"sceAudioOut") && !starts_with(name,"sceIme"))return 0;
+ lift_mutex_lock(&io_lock);int r=io_hle_locked(name,a,guest,size,ret);lift_mutex_unlock(&io_lock);return r;
 }

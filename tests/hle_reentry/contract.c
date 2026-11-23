@@ -1,9 +1,13 @@
 _Thread_local unsigned lift_preemptive_mode;
+_Thread_local unsigned lift_native_spin_left=64;
+static _Thread_local unsigned native_backoff_rounds;
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+/* This contract exercises cooperative reentry; native backoff has its own real-thread contract. */
+static void native_backoff(void){abort();}
 #include "hle_call.h"
 #include "guest_context.h"
 #include "import_map.h"

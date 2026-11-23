@@ -2427,3 +2427,22 @@ out/console/run-20261123-2236/lse2-probe.log. The hardware prerequisite is close
 OS priority0x2C,PS4 priority/affinity metadata only,round-robin preferred core
 with the full allowed affinity mask,migration yield(-1),then50-100us sleep
 for persistent waits,and ISB for short spins. Native mode remains opt-in.
+
+
+## E1 Step3b native threads opt-in (validation)
+
+Branch e1/t8-step3b-native-threads from52df22bb. ME1_NATIVE_THREADS=1 launches
+real OS workers after publishing guest handles;default0 remains cooperative.
+Host pthreads and Switch threadCreate own4MiB host stacks,existing guest
+stacks/FS and separate CPU contexts. Native joins wait OS termination before
+recycling;detached workers are reaped on later creates. PS4 priority/affinity
+remain metadata;Horizon priority0x2C and dynamic full CoreMask are independent.
+ISB short spins escalate through migration yield to50-100us sleep.
+
+Added actual entry-owner activation in host/main.c and runtime_thread:base
+52df22bb had the TLS initialization helper but did not call it in runtime_thread.
+Dispatcher name cache is per-OS-thread;IO4 owns pad/audio/IME state before
+bridge5;render releases before IO callback. Mock ABI now matches backend
+api_mutex serialization;backend.cpp and gen_fast_trampoline.py unchanged.
+Native launch/FS/callback/join64 and primitive controls pass initial tests;
+SDK/contracts and full1-core thenN-core game gates are pending.

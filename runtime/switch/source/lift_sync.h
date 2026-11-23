@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT
- * Lock order: bridge/render -> pm4 -> equeue -> videoout -> services
+ * Lock order: IO -> bridge/render -> pm4 -> equeue -> videoout -> services
  * -> thread -> heap -> logging. Nonrecursive. Never yield/call guest with locks.
  * Conditions must be initialized before publication, destroyed after all waiters.
  */
@@ -20,7 +20,7 @@ typedef struct { pthread_mutex_t native; unsigned rank; } LiftMutex;
 typedef struct { pthread_cond_t native; } LiftCond;
 #define LIFT_MUTEX_INITIALIZER(r) {PTHREAD_MUTEX_INITIALIZER, (r)}
 #endif
-enum { LIFT_LOCK_BRIDGE=5, LIFT_LOCK_RENDER=10, LIFT_LOCK_PM4=20, LIFT_LOCK_EQ=30,
+enum { LIFT_LOCK_IO=4, LIFT_LOCK_BRIDGE=5, LIFT_LOCK_RENDER=10, LIFT_LOCK_PM4=20, LIFT_LOCK_EQ=30,
        LIFT_LOCK_VO=40, LIFT_LOCK_SERVICE=50, LIFT_LOCK_FD=51, LIFT_LOCK_THREAD=60,
        LIFT_LOCK_HEAP=70, LIFT_LOCK_LOG=80 };
 #ifdef __cplusplus

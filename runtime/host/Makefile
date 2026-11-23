@@ -185,7 +185,7 @@ run: $(TARGET)
 clean:
 	rm -rf $(BUILD)
 
-$(addprefix $(BUILD)/,lift_heap.o lift_equeue.o lift_videoout.o lift_render_job.o lift_pm4_queue.o lift_sync.o lift_videocore_bridge.o): $(SRC)/lift_sync.h
+$(addprefix $(BUILD)/,lift_heap.o lift_equeue.o lift_videoout.o lift_render_job.o lift_pm4_queue.o lift_sync.o lift_videocore_bridge.o lift_hle_io.o): $(SRC)/lift_sync.h
 
 $(BUILD)/sw_libc_shims.o: $(BARE)/hle_service_locks.h $(SRC)/lift_sync.h
 $(BUILD)/lift_threads.o: $(SRC)/lift_sync.h
