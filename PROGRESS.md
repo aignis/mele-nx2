@@ -2160,7 +2160,7 @@ A fresh game gate is required for this corrected source. Raw rebind evidence:
 /home/icasula/e1-stack-trampoline-evidence/reentry-{rebind-before,v5}/.
 
 
-## Multicore step2a - subsystem state locks (validation)
+## Multicore step2a - subsystem state locks (host/QEMU PASS)
 
 Isolated ext4 branch e1/t8-step2a-subsystem-locks from598bd3a6. Added native
 LiftMutex/LiftCond wrappers (host condition clock=CLOCK_MONOTONIC, libnx on
@@ -2196,3 +2196,25 @@ Switch C++ SDK probe also exposed mangled native Mutex/CondVar imports from
 individual libnx headers. Using central switch.h corrects C linkage; six
 Linux preprocessed sources are byte-identical, so the running host gate is
 unaffected. switch-final-c-cpp compiles9 objects/probes, all ISA scans clean.
+
+Step2a final gate PASS: IME_NAME opened in564.694087s/flip3262,60040315 fast
+HLE calls; quota4096, FAST_HLE=1, CROSS5s, production lock-check instrumentation
+OFF. No competing QEMU;0 UNMAPPED/BAD_FREE/STACK_CHK/faults; max unchanged
+block+flip sample interval0.000000s (<60s STALL criterion). rc124 is intentional
+monitor SIGINT after IME. No performance claim from this single gate.
+
+Final contracts-top-fix:22 host/AArch64 executions PASS, including5 intended
+SIGABRT negatives per architecture. New heap locks also PASS the existing
+fast-libc/trampoline/heap contracts and T4 checks. Final devkitA64 C/C++ objects
+and explicit Mutex/CondVar probes:9/9 compile,0 axflag/xaflag/cntvct_el0/
+gcspr_el0/tpidr2_el0; native libnx imports have C linkage. The final Linux
+preprocessed sources match the executed bank byte-for-byte (token proof).
+
+Reviewable report: docs/t8-step2a-locks-20261123.json; raw results, logs and
+controlled object hashes: /home/icasula/e1-step2a-evidence/. Only lift_heap.o
+changed from the failed game build to the corrected one;39 other runtime
+objects plus466 corpus objects stayed identical (exact count in proof).
+Step2b FIOS/scePthread, remaining service locks, scheduler/quota TLS/native
+guest threads and Horizon checks remain pending. Inherited Step1 timing
+equivalence vs96be21b4 is unresolved; this task does not claim to close it.
+No integration branch modification, lift_vc_* edits, NRO build or FTP.

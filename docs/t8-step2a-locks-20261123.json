@@ -1,0 +1,389 @@
+{
+  "status": "PASS",
+  "branch": "e1/t8-step2a-subsystem-locks",
+  "parent": "598bd3a66671543a0c267d0504358210a235c1ca",
+  "compiled_runtime_revision": "0b84ac25fa0666528838b57a4dbdeea9ebf75071",
+  "sdk_header_revision": "a6879a4128019d6b6a924cb0c982801df4000afa",
+  "host_token_equivalence": true,
+  "configuration": {
+    "quota": 4096,
+    "fast_hle": 1,
+    "cross_period_s": 5,
+    "spin_bench_counters": "ABSENT",
+    "lock_rank_checks": "Unit tests ON; production game OFF"
+  },
+  "locks": {
+    "render": 10,
+    "pm4": 20,
+    "equeue": 30,
+    "videoout": 40,
+    "services": 50,
+    "thread": 60,
+    "heap": 70,
+    "logging": 80
+  },
+  "implementation": [
+    "Nonrecursive libnx Mutex/CondVar; pthread native mutex/monotonic condition",
+    "All subsystem state mutations serialized; explicit initialization-only exported heap configuration",
+    "No subsystem lock held at guest yield, packet execution, GNM observer or render sink callbacks",
+    "Per-activation render span snapshot and explicit flip address",
+    "Queue generation revalidated after every yield",
+    "Single PM4 pump owner pins active job while its state mutex is released",
+    "Atomic heap-top publication avoids platform me1_heap_top callback recursion",
+    "Atomic render counter reads remain safe for the existing signal sampler"
+  ],
+  "contracts": [
+    {
+      "name": "host-mutex_cond",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "name": "host-mutex_cond-rank",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "name": "host-mutex_cond-yield",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "name": "host-mutex_cond-cond",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "name": "host-subsystems",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "name": "host-videoout",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "name": "host-equeue",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "name": "host-pm4",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "name": "host-render_job",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "name": "host-negative-retained-pm4",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "name": "host-negative-retained-heap-top",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "name": "aarch64-mutex_cond",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "name": "aarch64-mutex_cond-rank",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "name": "aarch64-mutex_cond-yield",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "name": "aarch64-mutex_cond-cond",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "name": "aarch64-subsystems",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "name": "aarch64-videoout",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "name": "aarch64-equeue",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "name": "aarch64-pm4",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "name": "aarch64-render_job",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "name": "aarch64-negative-retained-pm4",
+      "rc": -6,
+      "expected": "SIGABRT"
+    },
+    {
+      "name": "aarch64-negative-retained-heap-top",
+      "rc": -6,
+      "expected": "SIGABRT"
+    }
+  ],
+  "compat": [
+    {
+      "command": [
+        "bash",
+        "/home/icasula/e1-step2a-locks/tests/e2_fast_libc/run.sh",
+        "/home/icasula/e1-step2a-evidence/game-gate/build",
+        "/home/icasula/e1-step2a-evidence/game-gate/artifacts/out/codex-imports/final",
+        "/home/icasula/e1-step2a-evidence/fast-libc-final"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "bash",
+        "/home/icasula/e1-step2a-locks/tests/e2_t4/run_tests.sh",
+        "/home/icasula/e1-step2a-evidence/t4-final"
+      ],
+      "rc": 0
+    }
+  ],
+  "gate": {
+    "contaminated_pids": [],
+    "mode": 1,
+    "returncode": 124,
+    "ime_seconds": 564.694087,
+    "ime_data": {
+      "blocks": 147774592,
+      "flips": 3262,
+      "fast_calls": 60040315
+    },
+    "samples": 564,
+    "blocks": 147712735,
+    "flips": 3260,
+    "fast_calls": 60027726,
+    "sample_span_s": 562.999912254,
+    "blocks_per_s": 262299.93786104856,
+    "flips_per_s": 5.7904094282153915,
+    "seconds": 565.0549835759998,
+    "failures": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0
+    },
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "-E",
+      "ME1_ENTRY=0x80",
+      "-E",
+      "ME1_YIELD_QUOTA=4096",
+      "-E",
+      "ME1_HLE_LIMIT=0",
+      "-E",
+      "ME1_STOP_AT_PLACEHOLDER=0",
+      "-E",
+      "ME1_HEAP_ALLOC=1",
+      "-E",
+      "ME1_RENDER_STATS=0",
+      "-E",
+      "ME1_SAMPLE_MS=1000",
+      "-E",
+      "ME1_CROSS_PERIODIC=1",
+      "-E",
+      "ME1_FAST_HLE=1",
+      "-E",
+      "ME1_GUEST_IMAGE=/home/icasula/e1-step2a-evidence/game-gate/ab-corrected-on/0/guest_image.bin",
+      "/home/icasula/e1-step2a-evidence/game-gate/ab-corrected-on/0/lift-host"
+    ],
+    "log_sha256": "027b15fe1da2663aa3a993f4205a48fb0c88d3c3b1b2e0c8ed490b4ab96a52ec"
+  },
+  "max_flat_seconds": 0,
+  "terminal_faults": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0,
+    "HOST_FAULT": 0,
+    "HOST_CRASH": 0,
+    "GUEST_FAULT": 0,
+    "SIGSEGV": 0,
+    "SIGILL": 0
+  },
+  "switch": [
+    {
+      "name": "lift_sync",
+      "source_sha256": "b0d0f1a920f4a71af3237225d2549b743b3293ef3153f95ae58f84f935912e50",
+      "object_sha256": "fa402105fa4dd670c447df63a2b4e9382eeeba9f93ffbe2549483136a487d0fd",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      }
+    },
+    {
+      "name": "lift_heap",
+      "source_sha256": "79364dc9d5f6270036c96ada59687eb947669c10c4e3a44ff27e4218b62bc9ca",
+      "object_sha256": "8caef6aa9d0a3faee665507344b69089263728fec6e2dd5ce2cb096f1aff1686",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      }
+    },
+    {
+      "name": "lift_equeue",
+      "source_sha256": "57f6b403bf1c043b65913c94101903f356f0fb3769d7b1c1fd1c5f25f1a7e42e",
+      "object_sha256": "223374a6805841d908a5faa36d2ab488beb0ab671c15053ad52941827d77b940",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      }
+    },
+    {
+      "name": "lift_videoout",
+      "source_sha256": "cf277a5f2db5d245955347f422020df511755696a22d6d3421da949b61f5ff16",
+      "object_sha256": "72dca3c39dfbd12aed649496c7409e0bc04f2da2c7bee72949f7285fd290a912",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      }
+    },
+    {
+      "name": "lift_render_job",
+      "source_sha256": "67b2cc45e5154f8619b18710794c4ca46372e062ba793a2f2077d3cdb18e858f",
+      "object_sha256": "f94aa90ba0086408f82849226149515ea252f36cb96c8654da9567726f9caec8",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      }
+    },
+    {
+      "name": "lift_pm4_queue",
+      "source_sha256": "f30136781b03db9e1841b9f1af924f4c5e799359e37beadc90f096fecdfc9cf9",
+      "object_sha256": "b6cef9f180930a5f8906c81682c22b617a3f99728ccf2afa5ddafddb11b55a3a",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      }
+    },
+    {
+      "name": "sdk-probe-c",
+      "source_sha256": "1e809cb970a4fbe6d3a683b18378044e1379394acee55e8a47605e9bc1988ec7",
+      "object_sha256": "5a3bd283ecb89683dd4dbcc79e22ccb77641b8d5abe3a3b3a51eec2bd1f5132e",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      }
+    },
+    {
+      "name": "sdk-probe-cpp",
+      "source_sha256": "1e809cb970a4fbe6d3a683b18378044e1379394acee55e8a47605e9bc1988ec7",
+      "object_sha256": "79e92ca2738a6a2233f40753b6ebb3b9c2a52d03c0f8e8f1b54035f920382579",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      }
+    },
+    {
+      "name": "render-cpp",
+      "source_sha256": "67b2cc45e5154f8619b18710794c4ca46372e062ba793a2f2077d3cdb18e858f",
+      "object_sha256": "34cd6d9cbcdf948d36b47d61997254372e6899e4213b167e4208d885c4a9343c",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0
+      }
+    }
+  ],
+  "initial_game": {
+    "status": "STALL",
+    "blocks": 165,
+    "flips": 0,
+    "flat_seconds": 92.999955552,
+    "pc": "__lll_lock_wait",
+    "cause": "me1_heap_top adapter -> lift_heap_top lock recursion under heap initialization",
+    "fixed_by_single_object": "lift_heap.o"
+  },
+  "one_object_control": {
+    "runtime_objects": 40,
+    "changed": [
+      "lift_heap.o"
+    ],
+    "corpus_count": 466,
+    "corpus_unchanged": true
+  },
+  "raw_evidence": "/home/icasula/e1-step2a-evidence",
+  "raw_hashes": {
+    "contracts-top-fix/results.json": "b3380987cc80a20c5080bb52264577ba5db4344403b918dea1b378adfd4626cb",
+    "compat-results.json": "95130305da840498b063a56b7e5d3b5a355402ed697ba2767cb6b35b1eec9e17",
+    "switch-final-c-cpp/manifest.json": "973567ab1c262b5509bc46bd5372b9e038928f6a1f4f54cadf86933484e98668",
+    "cpp-linkage-control/host-preprocessor-proof.json": "bb8814f4a62648a76a33aff435bdcc82d40e9e2e0888c2fbdaf6ceb90e843aa9",
+    "final-host-token-proof.json": "fee347dead7e28f7ae1bcc9790df1a1f87c6470c930a5035638d621c98caa37a",
+    "one-object-top-fix-proof.json": "e51be363b48a46f2762e93f6037675d29b99e6d3b549da6eb6a983c8d7b6d6b4",
+    "game-gate/ab-locks-on/0/result.json": "53dcfecf7d778e8bc05ec59c90a46b7b490d2ab920a93db38fa5763ffda24606",
+    "game-gate/ab-locks-on/0/qemu.log": "00e1718577f801f7ca112733dddc4c25d3def78e568fcd127ec5d7f2fca97629",
+    "game-gate/ab-corrected-on/0/result.json": "75523fe8ea98504513511dceb5ca08c69542f49f92dc0e7c1d54f4265280a356",
+    "game-gate/ab-corrected-on/0/qemu.log": "027b15fe1da2663aa3a993f4205a48fb0c88d3c3b1b2e0c8ed490b4ab96a52ec"
+  },
+  "pending": [
+    "Step2b FIOS/scePthread and remaining service ownership/synchronization",
+    "Native-thread scheduler/current-slot/HLE-depth ownership and quota TLS before Step3",
+    "Horizon functional validation of native primitives",
+    "Sink/guest binding lifetime requires caller quiescence; no SMP guest execution claim",
+    "Inherited Step1 historical timing comparison with96be21b4 remains unresolved; this is not a performance A/B"
+  ],
+  "not_changed": [
+    "integration/me1",
+    "lift_vc_*",
+    "NROs/FTP"
+  ],
+  "additional_log_scan": {
+    "LIFT_EQUEUE_DEADLOCK": 0,
+    "WAIT_REG_MEM timeout": 0,
+    "HOST_HLE_UNRESOLVED": 0,
+    "INDIRECT_UNMAPPED": 0,
+    "PANIC": 0,
+    "Assertion": 0
+  }
+}
