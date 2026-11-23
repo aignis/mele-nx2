@@ -1,0 +1,167 @@
+{
+  "status": "OFFLINE_WINDOWS_ONLY_NOT_PRESENTATION_OR_MOVIE_FPS",
+  "cases": [
+    {
+      "name": "run25",
+      "path": "out/console/run25/closed.partial",
+      "bytes": 35263,
+      "sha256": "d7c7f6e14fac43b77b236aa298cddfaedcb36526a40827f7e3880d8fd678cb7d",
+      "windows": [
+        {
+          "first": 883,
+          "last": 904,
+          "records": 22,
+          "intervals": 21,
+          "elapsed_s": 7.464184224,
+          "seconds_per_flip": 0.355437344,
+          "worker_ticks_sum": 178931781,
+          "worker_ticks_min": 3842325,
+          "worker_ticks_max": 11881992
+        }
+      ],
+      "last_acquire_success": 904,
+      "first_worker_failure_in_retained_marks": 905,
+      "last_worker_end": 924,
+      "movie_summaries": [
+        "LIFT_PERF MOVIE_ROUTE_SUMMARY gpu=0 fallback=380 last_flip=380"
+      ],
+      "backoff": [
+        "LIFT_INCIDENT first_backoff flip=924 phase=replay.process_dcb cause=std::bad_alloc"
+      ],
+      "first_failed_job_memory": null,
+      "last_guest_flip": null
+    },
+    {
+      "name": "run26",
+      "path": "out/console/run26-me1-ui-125208/runtime-lift-c42-toc-yield-integrated-ui-movie-gfx.partial",
+      "bytes": 49648,
+      "sha256": "a2cb393b2f54fb0b073385b3d6d1dc866cf70916d3b62b1537846260ba5f0fb0",
+      "windows": [
+        {
+          "first": 91,
+          "last": 122,
+          "records": 32,
+          "intervals": 31,
+          "elapsed_s": 10.183261344,
+          "seconds_per_flip": 0.3284923014193548,
+          "worker_ticks_sum": 137014867,
+          "worker_ticks_min": 4204267,
+          "worker_ticks_max": 4318870
+        },
+        {
+          "first": 1018,
+          "last": 1039,
+          "records": 22,
+          "intervals": 21,
+          "elapsed_s": 9.464055552,
+          "seconds_per_flip": 0.450669312,
+          "worker_ticks_sum": 239812680,
+          "worker_ticks_min": 7681656,
+          "worker_ticks_max": 11428594
+        }
+      ],
+      "last_acquire_success": 1039,
+      "first_worker_failure_in_retained_marks": 1040,
+      "last_worker_end": 1059,
+      "movie_summaries": [
+        "LIFT_PERF MOVIE_ROUTE_SUMMARY gpu=0 fallback=122 last_flip=122",
+        "LIFT_PERF MOVIE_ROUTE_SUMMARY gpu=0 fallback=380 last_flip=380"
+      ],
+      "backoff": [
+        "LIFT_INCIDENT first_backoff flip=1059 phase=replay.draw_shaders cause=VS[0]: GCN compilation failed at 0x56c26800: recompiler: std::bad_alloc"
+      ],
+      "first_failed_job_memory": null,
+      "last_guest_flip": null
+    },
+    {
+      "name": "F22",
+      "path": "out/console/f22-read-20261122-171337/runtime-lift-c42-toc-yield-local-translator-gfx.partial",
+      "bytes": 186247,
+      "sha256": "cb9d67827a4b4c375a7882cc130caee46e4cf04e69b7372bb430adf4ec212901",
+      "windows": [
+        {
+          "first": 2389,
+          "last": 2408,
+          "records": 20,
+          "intervals": 19,
+          "elapsed_s": 2.082839392,
+          "seconds_per_flip": 0.10962312589473684,
+          "worker_ticks_sum": 36308700,
+          "worker_ticks_min": 1782647,
+          "worker_ticks_max": 1902359
+        }
+      ],
+      "last_acquire_success": 2408,
+      "first_worker_failure_in_retained_marks": 2409,
+      "last_worker_end": 5512,
+      "movie_summaries": [
+        "LIFT_PERF MOVIE_ROUTE_SUMMARY gpu=375 fallback=2 last_flip=377"
+      ],
+      "backoff": [
+        "LIFT_INCIDENT first_backoff flip=467 phase=replay.draw_shaders cause=shader package missing compatible variant: 0:0:55417000:7b49961199bfb8e10f31dc8cf1c9f9827726dd127fe97ac7f26c0701635b218e:77b924f571040073e7845c56d9330c3683cd3619ffe549c0af4461fa90a8b04c:03718"
+      ],
+      "first_failed_job_memory": "LIFT_PERF JOB_MEMORY attempt=378 flip=378 result=failed edge=before heap_alloc=23147061344 heap_free=18788197912 heap_fail=0 vk_untracked=0 vk_unknown_free=0 vk_device_release=0 transient=6133781632/6133781632 chain_rt=0/0 chain_cache=0/0 scene_copy=0/0 compute_cache=291962880/0 guest_cache=0/0 texture=0/0 staging=0/0 upload_pool=50331648/0 readback=0/0 overlay=1638400/0",
+      "last_guest_flip": 6658
+    },
+    {
+      "name": "a869",
+      "path": "out/console/combined-final-read-20261123-100016/second/ME1-COMBINED-a869cb44d9001109.partial",
+      "bytes": 1131453,
+      "sha256": "4f7e90f3499cf23df6b537afe428a762e3275aba6565d03aa3599410fac5ac2f",
+      "windows": [
+        {
+          "first": 1700,
+          "last": 1731,
+          "records": 32,
+          "intervals": 31,
+          "elapsed_s": 13.47084512,
+          "seconds_per_flip": 0.4345433909677419,
+          "worker_ticks_sum": 244708033,
+          "worker_ticks_min": 2086227,
+          "worker_ticks_max": 12276321
+        }
+      ],
+      "last_acquire_success": 1731,
+      "first_worker_failure_in_retained_marks": null,
+      "last_worker_end": 1731,
+      "movie_summaries": [
+        "LIFT_PERF MOVIE_ROUTE_SUMMARY gpu=432 fallback=0 last_flip=432",
+        "LIFT_PERF MOVIE_ROUTE_SUMMARY gpu=829 fallback=0 last_flip=829",
+        "LIFT_PERF MOVIE_ROUTE_SUMMARY gpu=1488 fallback=3 last_flip=1491"
+      ],
+      "backoff": [],
+      "first_failed_job_memory": "LIFT_PERF JOB_MEMORY attempt=1492 flip=1492 result=failed edge=before heap_alloc=73207168424 heap_free=68740703776 heap_fail=0 vk_untracked=0 vk_unknown_free=0 vk_device_release=0 transient=24223921536/24223921536 chain_rt=0/0 chain_cache=0/0 scene_copy=0/0 compute_cache=291962880/0 guest_cache=0/0 texture=0/0 staging=0/0 upload_pool=50331648/0 readback=0/0 overlay=1638400/0",
+      "last_guest_flip": 1731
+    },
+    {
+      "name": "STALL",
+      "path": "out/console/hle-stall-active-read-20261123-115339/reread-115529-root-ME1-STALL-276b82de35b6b6dc.partial",
+      "bytes": 1083874,
+      "sha256": "a2ab81ecc626acb554b6ae3b0b05fb407f27853264b32a5e73513d588772b9d4",
+      "windows": [
+        {
+          "first": 1666,
+          "last": 1697,
+          "records": 32,
+          "intervals": 31,
+          "elapsed_s": 15.79929088,
+          "seconds_per_flip": 0.509654544516129,
+          "worker_ticks_sum": 302121991,
+          "worker_ticks_min": 4421476,
+          "worker_ticks_max": 12342803
+        }
+      ],
+      "last_acquire_success": 1697,
+      "first_worker_failure_in_retained_marks": null,
+      "last_worker_end": 1697,
+      "movie_summaries": [
+        "LIFT_PERF MOVIE_ROUTE_SUMMARY gpu=984 fallback=0 last_flip=984",
+        "LIFT_PERF MOVIE_ROUTE_SUMMARY gpu=1464 fallback=3 last_flip=1467",
+        "LIFT_PERF MOVIE_ROUTE_SUMMARY gpu=1475 fallback=3 last_flip=1478"
+      ],
+      "backoff": [],
+      "first_failed_job_memory": "LIFT_PERF JOB_MEMORY attempt=1479 flip=1479 result=failed edge=before heap_alloc=72840631144 heap_free=68374384320 heap_fail=0 vk_untracked=0 vk_unknown_free=0 vk_device_release=0 transient=24012898048/24012898048 chain_rt=0/0 chain_cache=0/0 scene_copy=0/0 compute_cache=291962880/0 guest_cache=0/0 texture=0/0 staging=0/0 upload_pool=50331648/0 readback=0/0 overlay=1638400/0",
+      "last_guest_flip": 1697
+    }
+  ]
+}
