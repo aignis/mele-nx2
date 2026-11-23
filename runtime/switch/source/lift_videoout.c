@@ -29,6 +29,10 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+#ifdef LIFT_VIDEOCORE
+#include "lift_videocore_abi.h"
+extern int lift_vc_active;
+#endif
 
 #ifdef LIFT_VIDEOOUT_TEST
 extern uint8_t *guest;
@@ -191,6 +195,13 @@ static uint64_t vo_register(const uint64_t *a) {
         LIFT_DIAG_PRINTF("[vo2] RegisterBuffers slot=%d addr=0x%llx group=%d %ux%u pitch=%u\n", start + i,
                (unsigned long long)vo.slot_addr[start + i], g, width, get32(attr + 16), pitch);
     }
+#ifdef LIFT_VIDEOCORE
+    if (__atomic_load_n(&lift_vc_active, __ATOMIC_ACQUIRE)) {
+        LiftVcBufferAttr vc_attr = {get32(attr), tiling, width, get32(attr + 16), pitch};
+        (void)lift_vc_register_buffers((uint32_t)start, (uint32_t)num,
+                                       &vo.slot_addr[start], &vc_attr);
+    }
+#endif
     return (uint64_t)g;
 }
 

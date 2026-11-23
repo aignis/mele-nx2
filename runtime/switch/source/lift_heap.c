@@ -19,6 +19,7 @@
 #include <stdlib.h>
 #include "lift_guest_arena.h"
 #include "lift_heap_core.h"
+#include "lift_videocore_invalidate.h"
 #ifdef __SWITCH__
 #include <switch.h>
 #else
@@ -77,8 +78,10 @@ uint64_t lift_fast_heap_malloc(uint8_t *base, uint64_t n, uint64_t unused1, uint
 uint64_t lift_fast_heap_free(uint8_t *base, uint64_t p, uint64_t unused1, uint64_t unused2) {
     (void)unused1; (void)unused2;
     if (base != guest || !g_ready || !lift_heap_enabled || lift_heap_stats_on) return UINT64_MAX;
-    if (p && !lift_heap_usable_size(&g_heap, p)) return UINT64_MAX;
+    uint64_t old_size = p ? lift_heap_usable_size(&g_heap, p) : 0;
+    if (p && !old_size) return UINT64_MAX;
     if (p && !lift_heap_free(&g_heap, p)) return UINT64_MAX;
+    lift_vc_invalidate_checked(p, old_size);
     return 0;
 }
 
@@ -97,6 +100,9 @@ int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     }
     if (ms ? (!strcmp(op, "Free")) : (!strcmp(op, "free"))) {
         LiftHeap *h = heap();
+#ifdef LIFT_VIDEOCORE
+        uint64_t old_size = p0 ? lift_heap_usable_size(h, p0) : 0;
+#endif
         if (p0 && !lift_heap_free(h, p0)) {            /* not a live block of this heap: ignored, but say so (first 24) */
 #ifdef ME1_HEAP_BAD_TRACE
             trace_bad_heap_call(name, p0, 0, h, a);
@@ -109,6 +115,7 @@ int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
             }
 #endif
         }
+        lift_vc_invalidate_checked(p0, old_size);
         *ret = 0;
         return 1;
     }
@@ -116,7 +123,14 @@ int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     if (ms ? (!strcmp(op, "Realloc")) : (!strcmp(op, "realloc"))) {
         LiftHeap *h = heap();
         uint64_t bad0 = h->n_bad_free;
+#ifdef LIFT_VIDEOCORE
+        uint64_t old_size = p0 ? lift_heap_usable_size(h, p0) : 0;
+#endif
         *ret = lift_heap_realloc(h, p0, p1);
+        if (*ret) {
+            lift_vc_invalidate_checked(p0, old_size);
+            if (*ret != p0) lift_vc_invalidate_checked(*ret, old_size < p1 ? old_size : p1);
+        }
         if (h->n_bad_free != bad0) {                    /* realloc of a pointer that is not a live block here */
 #ifdef ME1_HEAP_BAD_TRACE
             trace_bad_heap_call(name, p0, p1, h, a);
@@ -145,6 +159,8 @@ int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
             memcpy(guest + np, guest + p0, old < p1 ? old : p1);
             uint64_t bad0 = h->n_bad_free;
             lift_heap_free(h, p0);
+            lift_vc_invalidate_checked(p0, old);
+            lift_vc_invalidate_checked(np, old < p1 ? old : p1);
 #ifdef ME1_HEAP_BAD_TRACE
             if (h->n_bad_free != bad0) trace_bad_heap_call(name, p0, p1, h, a);
 #endif
