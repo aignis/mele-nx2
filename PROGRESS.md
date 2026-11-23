@@ -2250,3 +2250,49 @@ processes left running. PNG remains the sole goal; this delivery reports its
 first concrete SubmitGfx failure as authorized. No Windows pivot triggered yet.
 New adapter source is GPL-3.0-or-later per #405; upstream remains attributed to
 shadPS4 and retains its own notices; no game binary/capture/artifact is committed.
+
+### T5 RegisterTime applied: complete submit and real presented-target PNG
+
+Applied the authorized adapter-only RegisterTime call with a real SymbolsResolver;
+UPSTREAM_TIME_READY logs native frequency. No additional upstream changes: only
+ElfInfo hook is changed, video_core intact. Compile/link pass. Original capture
+flip_2268 is replayed once, one submit16523 DCB words/0 CCB words, no rewriting.
+This is the first/only frame of a fresh standalone replay, not the first frame of
+the game and not CPU game execution. No preceding frames are replayed afterward
+or before it. Retain this distinction when answering whether it has advanced.
+
+Runs6/7/8 all reach SUBMIT_COMPLETE and the upstream Presenter PrepareFrame
+GameOnly screenshot path writes a1920x1080 PNG of the recorded presented buffer
+0x55c20000. All three PNGs are byte-identical, SHA256
+68df24be45cb4159f38e61d74f0325b1c5a1e4d7d334c391d6c4cf98586559cb,
+10580 bytes. Viewed locally and measured with Pillow: exactly2073600 opaque
+black pixels RGBA(0,0,0,255). This is not a visual menu/frame equivalence PASS.
+Images, logs, source/object/link provenance and hashes:
+out/e3-t5-fullcap-png-20261123 (PNG files stay local, not committed).
+
+Run6 exits-5 after PNG with an ImGui texture-worker no-context assertion. ImGui
+was initialized by upstream Swapchain, so the initial missing-context diagnosis
+was too broad. Adapter now waits for the screenshot host priority callback via
+public Scheduler DeferPriorityOperation/future after GPU Finish, then uses the
+actual screenshot as a FIFO UI decode/upload barrier through public APIs. No
+synthetic pixels or image conversion implementation added. This also verifies
+exactly one new upstream PNG before returning from main. Run7 saves PNG and
+passes both barriers but subsequently exits-11 during teardown. No clean exit
+claimed. Added exit-only SA_RESETHAND observer and shutdown.maps without
+suppressing fatal signals; SDL_AUDIO_DRIVER=dummy in run8 (graphics-only host).
+Run8 also completes submit/readback/PNG/barriers; at export time child106930 is
+still in teardown with SIGKILL pending after the runner's180-second timeout,
+parent106929 waiting to reap it. No terminal result.json yet. CPU activity
+persists. Do not reset/restart WSL while E2's independent work is active; notify
+orchestrator and coordinate any later environment recovery. Existing libunwind
+bad-FDE warnings remain, their causal relation to teardown is unproven.
+
+Original captured storage for both registered video buffers55c20000/56420000 is
+all zero across8355840 bytes, same raw SHA256 c6ed892c9cfbd8fd776442f94f729f7bd8c43be19e6c75cfdfdc4c57271ce7d7.
+This does not reconstruct earlier GPU contents or prove the cause of the black
+output. There are also upstream warnings for resources outside the mapped
+capture ranges and unsupported min/max blend-factor usage. Prefix0..4MiB is
+explicitly unmapped with GPU non-use unproven; Vulkan validation is disabled.
+Do not infer that the original game frame2268 was black. Further correctness
+work needs state/resource coverage and capture/presentation timing analysis,
+not a per-screen patch or silently reading a different output buffer.
