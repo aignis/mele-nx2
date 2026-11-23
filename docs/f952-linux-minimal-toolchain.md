@@ -203,3 +203,22 @@ comprobar la correccion. No se acredita enlace ni ejecucion grafica en este punt
 Build-mapping-v5 termino salida 1 por la cabecera ausente. V6 reanuda el mismo
 build (381 acciones); notifications_layer.cpp ya compilo correctamente.
 El proceso sigue activo: no es un resultado terminal ni PASS de renderer.
+
+## V6 terminal: bloqueo std::ranges::to
+
+Revisados procesos y logs antes de repetir: V6 termino salida 1; no hay
+cmake/ninja/cc1plus activos. notifications_layer.cpp compilo correctamente.
+Nuevo fallo en src/common/logging/log.cpp:292,301,303,305: std::ranges::to no
+existe con el toolchain g++-13/libstdc++ instalado. Un intento de build completo
+por esta causa; no se relanzo. La prueba minima aislada ranges-to-gate-v1 incluye
+<ranges>, <string> y <vector> y reproduce la misma carencia, salida 1.
+El PASS previo expected/span/format solo cubria esas capacidades, no toda C++23.
+La busqueda literal en source/src localizo las cuatro apariciones en log.cpp.
+No se modifico log.cpp ni se instalo o reinstalo software. Se conserva el build.
+
+ranges-to-blocker-manifest.json fija revision, logs, comandos, hashes y limites.
+No hay ejecutable del banco enlazado; no se ejecutaron mapas, P0/N1/P1 ni PNG.
+Propuesta pendiente de revision: adaptar exclusivamente esas conversiones de
+logging a construccion explicita de strings/vector en la copia, con comprobacion
+del parser frente al original; alternativamente toolchain con ranges::to, que
+requeriria evaluar alcance de instalacion. No aplicada ninguna de esas vias.
