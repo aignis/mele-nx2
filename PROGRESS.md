@@ -2490,3 +2490,10 @@ binary; all exit0. PNGs differ in3 pixels(1686) and132(2268), not image-identica
 Historical gate not repeated; reviewer evidence: out/e3-t8-srt-20261123/native-vs-portable.json.
 T8b six-symbol ABI roadmap in docs/t8b-videocore-abi-roadmap.md; no implementation
 or integration/me1/FTP changes. Existing standalone NRO candidate is unchanged.
+
+E3 T8b first cut: libshadps4_videocore_sw2.a259,728,166 B, SHA256426f9765a68cbbd60120febeccc44026f9325306b2336c768df0222c80046ca0,
+117 validated objects plus actual six-symbol C backend/support/glslang. Link-only
+bank PASS,nm -u empty; archive32,959 defined/312 SDK externals. No execution/game
+NRO/FTP or integration changes; accepted standalone SHA unchanged. Pairing of
+independently compacted DCB/CCB arrays and live arena mapping contract need review
+before integration. Details: docs/t8b-library-firstcut.md, evidence out/e3-t8b-library-20261123.

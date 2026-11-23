@@ -55,3 +55,7 @@ First validation after architecture review: link ABI symbols without duplicate
 Vulkan owners, check_nro+five-instruction scan, then the required runtime/QEMU gate
 before console. Standalone T8a's PNG historical mismatch is still unresolved and
 must remain visible rather than being treated as a passed graphics gate.
+
+First archive/backend and link-only checkpoint now exists; see
+[t8b-library-firstcut.md](t8b-library-firstcut.md) for implemented behavior, evidence,
+and unresolved pairing/mapping contracts. This does not claim live-game acceptance.
