@@ -243,9 +243,10 @@ void EmitContext::DefineBufferProperties() {
             if (buffer.buffer_type != BufferType::Guest || buffer.binding >= NUM_BUFFERS) {
                 continue;
             }
-            const Id ptr{OpAccessChain(TypePointer(spv::StorageClass::PushConstant, U32[1]),
-                                       push_data_block, ConstU32(PushData::BufSizeIndex),
-                                       ConstU32(buffer.binding))};
+            const Id ptr_type{TypePointer(spv::StorageClass::PushConstant, U32[1])};
+            const Id size_index{ConstU32(PushData::BufSizeIndex)};
+            const Id binding_index{ConstU32(buffer.binding)};
+            const Id ptr{OpAccessChain(ptr_type, push_data_block, size_index, binding_index)};
             const Id size_bytes{OpLoad(U32[1], ptr)};
             Name(size_bytes, fmt::format("buf{}_size", buffer.binding));
             if (True(desc.used_types & IR::Type::U8) ||
@@ -289,8 +290,10 @@ void EmitContext::DefineBufferProperties() {
         const u32 half = PushData::BufOffsetIndex + (binding >> 4);
         const u32 comp = (binding & 0xf) >> 2;
         const u32 offset = (binding & 0x3) << 3;
-        const Id ptr{OpAccessChain(TypePointer(spv::StorageClass::PushConstant, U32[1]),
-                                   push_data_block, ConstU32(half), ConstU32(comp))};
+        const Id ptr_type{TypePointer(spv::StorageClass::PushConstant, U32[1])};
+        const Id half_index{ConstU32(half)};
+        const Id comp_index{ConstU32(comp)};
+        const Id ptr{OpAccessChain(ptr_type, push_data_block, half_index, comp_index)};
         const Id value{OpLoad(U32[1], ptr)};
 
         const Id buf_offset{OpBitFieldUExtract(U32[1], value, ConstU32(offset), ConstU32(8U))};

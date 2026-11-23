@@ -15,7 +15,7 @@
 #include <string>
 #include <string_view>
 #include <type_traits>
-#include <unordered_set>
+#include <set>
 #include <variant>
 #include <vector>
 
@@ -1515,8 +1515,8 @@ private:
     std::uint32_t version{};
     std::uint32_t bound{};
 
-    std::unordered_set<std::string> extensions;
-    std::unordered_set<spv::Capability> capabilities;
+    std::set<std::string> extensions;
+    std::set<spv::Capability> capabilities;
     std::optional<Id> glsl_std_450;
     std::optional<Id> non_semantic_debug_printf;
     std::optional<Id> amd_gcn_shader;
