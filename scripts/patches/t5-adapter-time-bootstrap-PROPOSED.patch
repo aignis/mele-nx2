@@ -1,0 +1,22 @@
+--- a/renderer/offscreen/t5_fullcap.cpp
++++ b/renderer/offscreen/t5_fullcap.cpp
+@@ -19,6 +19,8 @@
+ #include "common/logging/log.h"
+ #include "core/emulator_settings.h"
+ #include "core/memory.h"
++#include "core/libraries/kernel/time.h"
++#include "core/loader/symbols_resolver.h"
+ #include "input/controller.h"
+ #include "sdl_window.h"
+ #include "video_core/amdgpu/liverpool.h"
+@@ -71,6 +73,10 @@
+         std::printf("ELF_METADATA sdk=%08x source=%s\n",sdk,argv[2]);
+         require(sdk!=0,"original ELF compiled SDK unavailable");
+         metadata(Common::ElfInfo::Instance(),sdk,m.at("sfo").at("fields"));
++        Core::Loader::SymbolsResolver time_symbols;
++        Libraries::Kernel::RegisterTime(&time_symbols);
++        std::printf("UPSTREAM_TIME_READY frequency=%llu\n",
++            (unsigned long long)Libraries::Kernel::sceKernelGetTscFrequency());
+         Input::GameControllers controllers;
+         Frontend::WindowSDL window(1920,1080,&controllers,"ME1 T5 full capture");
+         g_window=&window;

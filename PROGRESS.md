@@ -2200,3 +2200,53 @@ metadata-only API (patch remains unapplied). Once authorized, apply exactly that
 reviewable integration delta, rebuild the affected objects and run the fullcap
 adapter, inspect/hash the actual upstream PNG. Keep the half-day T5 deadline;
 Linux now builds, so no build-failure pivot to Windows has been triggered yet.
+
+### T5 #408: metadata hook applied; first full SubmitGfx failure reproduced
+
+Applied the exact authorized ElfInfo::InitializeForReplay patch in the private
+ext4 checkout. Incremental stock rebuild: exit 0 (41 actions); adapter TU/link
+also exit 0. git diff --ignore-submodules=all names only src/common/elf_info.h;
+video_core is intact. Initialization uses original ELF SDK0x08008011 and SFO
+SYSTEM_VER0x08008000/attributes/title/serial/app version, with recorded hashes.
+
+First post-hook run stopped at the adapter's invented all-zero-prefix gate:
+all 1024 pages below upstream's managed minimum0x400000 contain nonzero data,
+3751000 nonzero bytes, including x86 code. Removed only that adapter condition;
+kept full source capture on disk and explicit UNMAPPED_CAPTURE_PREFIX warning.
+Snapshot addresses below0x400000 remain unmapped: GPU non-use is NOT proven.
+This limitation must be retained in any later PNG/equivalence claim.
+
+Actual process created upstream Presenter/device and all six managed identity
+maps with MemoryManager direct backing, rc0; /proc/self/maps records shared
+memfd:BackingDmem mappings and physical offsets after loading. All16523 DCB
+words and empty CCB passed unchanged to Liverpool::SubmitGfx, one full submit.
+No command trimming, skipped draw or replacement shader was introduced.
+
+Run-v4 (original capture on DrvFS) and run-v5 (byte-identical ext4 copy) both
+fail in shadPS4:GpuComm reading0x0, then terminate SIGTRAP (exit-5), not timeout.
+No SUBMIT_COMPLETE, screenshot/readback reached or PNG. The ext4 copy SHA256
+7b4606d16b69bd4a373c315dc0589c0376ab0d28aef786b84ad00432adb312db matches
+original capture; copy/verification13.14 seconds, source remains untouched.
+
+Second run records dladdr module base0x55f20fcc4000 and fault PC0x55f21272d6a7;
+ELF offset0x2a696a7 symbolizes to Libraries::Kernel::sceKernelGetTscFrequency.
+Static source evidence: time.cpp's clock unique_ptr is initially null;
+RegisterTime(sym) constructs NativeClock and initial_ptc; pm4_cmds.h's timestamp
+helper calls sceKernelGetTscFrequency. The standalone adapter omitted that
+bootstrap. This is not evidence of GCN translation or shader failure.
+libunwind also reports invalid dynamic FDE warnings; they are retained, not
+asserted as the cause of the null read. Vulkan validation was not enabled.
+
+Two submit failures: no third execution. Proposed adapter-only bootstrap in
+scripts/patches/t5-adapter-time-bootstrap-PROPOSED.patch calls the actual public
+RegisterTime with an actual SymbolsResolver before Liverpool, no fake frequency
+or time implementation. NOT applied pending the team's two-attempt rule.
+Metadata hook file retains its historical PROPOSED filename but is authorized
+and applied (#408); distinguish it from the still-unapplied timer proposal.
+
+Complete exported evidence and hashes: out/e3-t5-submit-fault-20261123/manifest.json.
+Originals, prior logs/binaries, and the full ext4 capture are preserved. No own
+processes left running. PNG remains the sole goal; this delivery reports its
+first concrete SubmitGfx failure as authorized. No Windows pivot triggered yet.
+New adapter source is GPL-3.0-or-later per #405; upstream remains attributed to
+shadPS4 and retains its own notices; no game binary/capture/artifact is committed.
