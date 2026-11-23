@@ -1,0 +1,7 @@
+﻿# Transferencia del candidato diagnóstico
+
+Transferido únicamente `/switch/ME1-STALL-959b44bcf4c5905b.nro`; destino ausente en listado previo. Lectura íntegra desde SD: 179847224 bytes, SHA256 `72fcd3e7b4b969dbacd637f37c534ffdf368e4df497f4e27e79b539d4090903c`, igual al local. Registro completo transfer.json. F22, NRO combinado anterior, informes y recursos existentes se conservaron; no hubo ejecución Horizon.
+
+Los tres recursos de entrega y pipelines.vkcache coinciden con las referencias anteriores, según REPORT.md. El dump completo y la caché global no tienen identidad histórica acreditada; FTP 550 durante una lectura de caché no demuestra ausencia. El entorno completo no está sellado y posibles diferencias no deben atribuirse solo al observador.
+
+Ensayo: usar title takeover (no applet), arrancar el NRO con diagnóstico activado y conservar sin sobrescribir logs previos de este ID. Grabar tiempos al entrar, iniciar nueva carrera y llegar a la meseta. Sin cerrar ni reiniciar, recuperar first.partial con un grupo STALL_SAMPLE/STALL_SLOT/STALL_END completo y progreso anterior y posterior; esperar 25–30 s y recuperar second.partial con otro grupo completo. El comparador de scripts/check_stall_pair.py debe acreditar prefijo, mismo arranque y al menos 15 s entre el final del primer grupo y comienzo del segundo. Si la captura es incompleta, conservarla y volver a leer con nombre nuevo. Recuperar logs y evidencias antes de repetir; consultar la guía completa out/combined-stall-nro-review-v1/HORIZON.md.
