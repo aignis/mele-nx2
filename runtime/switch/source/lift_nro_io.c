@@ -13,6 +13,7 @@
  *  lift_sampler_*  : an OS thread that every second prints blocks/HLE/switch deltas per guest
  *                    thread so a freeze is visible (blocks_delta=0) without a debugger. */
 #include <switch.h>
+#include "lift_sync.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -23,6 +24,7 @@
 #include "lift_trace_ring.h"
 #include "lift_trace_stats.h"
 #include "lift_diag.h"
+#include "lift_sync.h"
 #ifdef LIFT_JOB_MEMORY
 #include "lift_job_memory.h"
 #endif
@@ -557,9 +559,11 @@ void lift_gnm_submit_hook(uint64_t n) {
 
 /* ------------------------------------------------------- semihosting -> stdio */
 extern FILE *lift_fopen_rb_nodir(const char *path, int *is_dir);
-static int g_selfcheck;
+static _Thread_local int g_selfcheck;
 #define NRO_MAXF 64
+static LiftMutex fd_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_FD);
 static FILE *g_files[NRO_MAXF];
+static LiftMutex fd_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_FD);
 static unsigned g_open_logged;
 
 static int64_t alloc_fd(FILE *f) {
@@ -570,7 +574,7 @@ static FILE *get_fd(uint64_t fd) { return (fd > 0 && fd < NRO_MAXF) ? g_files[fd
 
 /* Same contract as the QEMU/host path: op 1 open, 2 close, 6 read (returns bytes NOT read),
  * 0x0a seek, 0x0c length, anything else fails (0x15 command line: no debug switches). */
-int64_t nro_sh_call(uint64_t op, uint64_t *block) {
+static int64_t nro_sh_call_locked(uint64_t op,uint64_t *block) {
     switch (op) {
     case 0x01: {
         const char *path = (const char *)(uintptr_t)block[0];
@@ -616,6 +620,11 @@ int64_t nro_sh_call(uint64_t op, uint64_t *block) {
     }
 }
 
+
+int64_t nro_sh_call(uint64_t op,uint64_t *block) {
+ if(op!=1 && op!=2 && op!=6 && op!=0x0a && op!=0x0c) return -1;
+ lift_mutex_lock(&fd_lock);int64_t ret=nro_sh_call_locked(op,block);lift_mutex_unlock(&fd_lock);return ret;
+}
 
 /* ---------------------------------------------------------------- guest trace (crash breadcrumbs)
  * The default path keeps only the newest 4096 records in RAM and snapshots them every two seconds.
