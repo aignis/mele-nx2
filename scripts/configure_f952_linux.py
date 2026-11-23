@@ -21,6 +21,8 @@ def main():
     parser.add_argument('--ninja', type=Path, required=True)
     parser.add_argument('--tool-library-dir', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--build', type=Path, help='Explicit private build to reconfigure; logs remain in fresh --out')
+    parser.add_argument('--cmake-arg', action='append', default=[])
     args = parser.parse_args()
     output = args.out.resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -37,14 +39,15 @@ def main():
              ['cc', 'gcc', 'clang', 'c++', 'g++', 'clang++',
               'aarch64-linux-gnu-gcc', 'aarch64-linux-gnu-g++']}
     command = [str(args.cmake.resolve()), '-S', str(args.source.resolve()),
-               '-B', str(output/'build'), '-G', 'Ninja',
+               '-B', str(args.build.resolve() if args.build else output/'build'), '-G', 'Ninja',
                '-DCMAKE_MAKE_PROGRAM=' + str(args.ninja.resolve()),
-               '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON']
+               '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON', *args.cmake_arg]
     result = subprocess.run(command, env=env, capture_output=True, text=True)
     (output/'configure.stdout.log').write_text(result.stdout)
     (output/'configure.stderr.log').write_text(result.stderr)
     inputs = [Path(__file__).resolve(), args.source/'CMakeLists.txt', args.cmake, args.ninja]
     evidence = dict(source_revision=revision, command=command,
+                    compiler_environment={name: env.get(name) for name in ['CC', 'CXX', 'ASM']},
                     loader_path=env['LD_LIBRARY_PATH'], tools_on_path=tools,
                     exit=result.returncode, scope='configure only; no compilation or GPU execution',
                     files=[dict(path=str(p.resolve()), size=p.stat().st_size,

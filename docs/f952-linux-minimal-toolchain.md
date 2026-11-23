@@ -1,0 +1,114 @@
+# Toolchain mínimo autorizado en Ubuntu WSL
+
+La simulación autorizada se repitió el 23-nov-2026 mediante:
+
+    apt-get -s install g++-13 libc6-dev cmake ninja-build
+
+Salida 0: 0 upgraded, 42 newly installed, 0 to remove, 96 not upgraded.
+Las 42 líneas Inst (nombres y versiones) coinciden exactamente con
+out/inv-f952-apt-simulation/base-simulation.txt. comparison.json conserva ambos
+listados. No se actualizaron índices ni se instaló el conjunto ampliado de CI.
+
+Se ejecutó el mismo install sin -y, confirmando Y. sudo -n no pudo autenticar;
+el intento salió 1 sin instalar. Se ejecutó después como root mediante WSL,
+con la misma lista aprobada, sin cambiar configuración de sudo ni credenciales.
+APT volvió a anunciar 0/42/0, 82,6 MB de descarga y 285 MB adicionales, y terminó
+con salida 0. dpkg-query --status acredita los 42 como install ok installed.
+La primera consulta de formato dpkg produjo campos vacíos por el paso de
+argumentos Windows/WSL; se conserva y no se utiliza como evidencia de estado.
+
+Logs y manifiestos locales, sin paquetes publicados:
+out/e3-f952-linux/apt-minimal/{comparison.json,install-root-result.json,
+install-root.stdout.log,install-root.stderr.log,installed-packages-status.log,
+evidence-manifest-v2.json}. No se borraron ni actualizaron paquetes existentes
+según el plan y el resumen de la operación; no se afirma una auditoría global
+de todos los efectos de los scripts de mantenimiento de los paquetes.
+
+## Verificación hosted
+
+g++-13 13.3.0 compila con -std=c++23 y ejecuta un programa que combina
+std::expected, std::span y std::format; el texto esperado coincide y la salida
+es 0. CMake instalado: 3.28.3; Ninja: 1.11.1. Evidencia reproducible:
+out/e3-f952-linux/hosted-cpp23-v2/result.json.
+
+    python3 scripts/verify_hosted_cpp23.py --cxx g++-13 --out /ruta/nueva
+
+Este resultado resuelve el gate de toolchain mínimo de los informes previos;
+no implica que todo C++23, todos los TU f952 o sus dependencias compilen.
+
+## Configure retomado
+
+Se mantiene f952ac205b8b31f52e47c37a15e0b22b9558f2aa en
+out/e3-f952-linux/source y un build nuevo configure-native-v1/build. Se usan
+CC=gcc-13 y CXX=g++-13 explícitos; el script registra esas variables. El
+configure anterior sin compiladores permanece intacto en configure-v1.
+
+Los archivos fuente de dependencias proceden del árbol local f952 ya fijado,
+no de objetos Windows. La copia final recorre fuentes omitiendo tests/docs,
+ejemplos y binarios; excluye mesa-kosmickrisp/vulkan-loader, usados por el caso
+Apple del upstream. Los intentos de inventario recursivo completo fueron
+interrumpidos por su coste; puede haber documentos adicionales ya copiados.
+source-copy-scope.json delimita la copia, no certifica una compilación completa.
+Si CMake necesita algún archivo omitido se recuperará del original, sin stubs.
+El original de E2 no se modifica.
+
+Para conservar la identidad FFmpeg de CMake se copió metadata de un clon local
+--shared --no-checkout de su submódulo, fijado en 94dde08. El object store del
+checkout raíz y esa metadata usan alternates POSIX hacia el repositorio local
+original; conservarlo. Esto no es un paquete autocontenido. Los artefactos de
+FFmpeg Linux que obtiene la receta upstream quedan en el build local, sin
+mezclarlos con los prebuilt Windows ni publicarlos en el proyecto.
+
+Comando (rutas WSL):
+
+    env CC=gcc-13 CXX=g++-13 python3 scripts/configure_f952_linux.py --source /mnt/v/masseffect/me1-sw2/out/e3-f952-linux/source --cmake /usr/bin/cmake --ninja /usr/bin/ninja --tool-library-dir /usr/lib/x86_64-linux-gnu --out /mnt/v/masseffect/me1-sw2/out/e3-f952-linux/configure-native-v1
+
+El comando ya se ejecutó: usar otro --out para repetirlo. La salida y resultado
+terminal se guardan allí. No se invoca ejecución gráfica como parte del script.
+Antes del banco siguen siendo obligatorios sonda final E2, mapa comprobado en
+el proceso real e integración del target headless. Un configure o build exitoso
+no sustituye P0/N1/P1, PNG ni comparación de píxeles.
+
+## Target separado y estado del build
+
+configure-native-v1 terminó con salida 1 por ausencia de X11/Wayland en SDL.
+Se conserva ese resultado y una copia del CMakeConfigureLog de ese punto.
+La opción documentada de SDL_UNIX_CONSOLE_BUILD=ON permitió terminar
+configure-native-v2 con salida 0, sin instalar dependencias de escritorio.
+stderr v2 conserva dos errores auxiliares al crear symlinks libpng en NTFS:
+no se ocultan ni se interpretan como validación limpia.
+
+Se cambió únicamente el CMake de libpng de la copia privada: sus dos llamadas
+`cmake -E create_symlink` pasan a `copy_if_different`. No cambian fuentes C ni
+formato de imagen. bank/libpng-copy-links.patch y adaptations.json conservan
+el diff e identidad de los archivos. configure-native-v3 incorpora esta
+adaptación y el hook scripts/f952_linux_target.cmake: salida 0, sin los errores
+de symlinks. Permanecen warnings ALSA no disponible y opción OpenAL obsoleta;
+no se reclama audio ni ventana.
+
+e3_f952_linux_mapping hereda todos los sources y dependencias del shadps4 f952
+excepto main y la sustitución headless de Instance documentada por E2. Usa
+copias privadas byte a byte de ese headless y su shim completo FW450. Su main
+Linux nuevo conserva MemoryManager/AddressSpace, PageManager y renderer reales,
+agrupa RT+CMASK en 8 MiB y mapea EOP/decoy aparte antes de construir Liverpool.
+El helper queda compilado mediante referencia de función. El programa pide un
+token de revisión E2 y comprueba /proc/self/maps en el propio proceso, pero el
+token no sustituye la revisión externa de la sonda ni prueba que esta sea válida.
+No se ha ejecutado.
+
+El main solo prepara el gate de mapa/construcción: escribe sus comprobaciones
+de alias en CMASK y mapas auxiliares, no inicializa RT desde CPU. Aún no prueba
+padding extremo, Protect, negativos de solape ni imágenes. Termina con salida 2
+incluso si completa esa etapa, para que no pueda clasificarse como PASS visual.
+P0/N1/P1 y readback ejecutado todavía no están implementados en este main.
+
+Build iniciado con cuatro procesos, logs streaming en
+out/e3-f952-linux/build-mapping-v1/build.log; result.json se escribe al terminar:
+
+    python3 scripts/build_f952_linux.py --source /mnt/v/masseffect/me1-sw2/out/e3-f952-linux/source --build /mnt/v/masseffect/me1-sw2/out/e3-f952-linux/configure-native-v1/build --out /mnt/v/masseffect/me1-sw2/out/e3-f952-linux/build-mapping-v1 --parallel 4
+
+El script solo construye y registra identidad; nunca ejecuta el resultado.
+El estado terminal del build debe consultarse en result.json, no inferirse de
+este checkpoint. El hook requiere E3_BANK_ROOT, E3_HEADLESS_INSTANCE y
+E3_FW450_INCLUDE, con rutas exactas registradas en configure-native-v3/result.json.
+No se ha solicitado ni instalado ningún paquete adicional a los 42 aprobados.
