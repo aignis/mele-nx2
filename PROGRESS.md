@@ -2368,3 +2368,17 @@ No corpus/runtime promotion, FTP or Horizon execution. Independent review pendin
 - docs/combined-log-hardening.md explica limites: sin marcador completo no se detecta todo corte en frontera de linea valida ni perdida de muestras opcionales; CPU_PROGRESS_ONLY no acredita Horizon/frames/cierre.
 - No ejecucion Horizon, transferencia ni promocion. El FAIL dirigido de #372 permanece independiente.
 - Manifiesto del comparador: 6ead3dc1e704eb57a759bea67a572966433f7c7bff39420ed004c66600a2e104; 32 artefactos sellados y verificados.
+
+
+## E1 - Registro serializado del banco dirigido runtime_thread (23-nov)
+- Rama e1/runtime-thread-report-serialized. Solo fixtures, comparador y pipeline del banco; runtime_thread, renderer y corpus sin cambios. No transferencia ni nueva ejecucion Horizon.
+- Entrega out/runtime-thread-serialized-review-v3/delivery/switch; ID runtime-thread-sd-1bc0e384edb72f24.
+- FIXED SHA256 978000c432b10366a83cd4b328f1b5f2624cf60a93d272d467d5fd6f1ab5bcf7; QUOTA c8370422fb744044a241eeddd89b278d3e8fd19be3082d1b362d726ba14903e0; ambos 327736 bytes.
+- Report FILE privado y mutex unico para apertura/setvbuf/escritura/flush/cierre. Linker wraps printf/puts incluyen MARK, hooks y objetos separados; no freopen(stdout).
+- CHECK capturado bajo bloqueo antes de IO del report; UI unico propietario materializa checks.log con descriptor/offset independiente tras join. Todos los retornos IO comprobados; complete.partial se renombra solo tras cierre valido.
+- Hosrun fixed/quota: 22/22 concordantes en ambos registros; mismas condiciones/labels/resultados que los PC originales; quota yields1/returned1. Nueve objetos runtime conservan secciones de codigo exactamente iguales a 71566a6.
+- Negativo omitir activacion mantiene seis fallos. Diez fallos de retorno IO inyectados impiden complete.txt. Report write fallido conserva22 CHECK, incluido CHECK2, en journal.
+- Comparador version2 rechaza NUL con offset y exige concordancia exacta de los22 registros/build/modo/owner/cierre. Controles: dos positivos y34 negativos (36/36). Los dos reports Horizon antiguos siguen fallando por NUL en byte169.
+- check_nro/no-consoleInit y orden activacion-prologue PASS; no objetos corpus. Original71566a6 conserva279 hashes y manifiesto b81f47c429bd0efda0a794bd39e226c8ac8b171f6a419e045f12a8c2c0d4e63c.
+- review-manifest SHA256 f51d7bbc66ba2614161b0d03c68d5e9e3059c09bdc24bc4712d289c4b146ff3b; artefactos/fuentes/build ID verificados independientemente. Guia docs/runtime-thread-serialized-review.md y HORIZON.md.
+- v1 fallo de Makefile antes de compilar y v2 preliminar conservados; solo v3 es entrega. Pendientes revision y ensayo Horizon fixed/quota; no se declara corregida la causa raiz ni PASS completo de #372.

@@ -1,5 +1,8 @@
 // Exercise the production runtime_thread entry using real libnx threadCreate.
 // Only the guest entry and telemetry are fixtures; scheduler/prologue/TLS are real.
+#ifdef RUNTIME_SD_WRAPPED
+#include "runtime_thread_report.h"
+#endif
 #define main production_runtime_main
 #include "../source/runtime_lift.c"
 #undef main
@@ -16,13 +19,23 @@ void me1_threads_init(uint64_t);int me1_thread_create(uint64_t,uint64_t);
 void me1_switch_to(int);int me1_thread_join(int);void me1_yield(void);
 extern void runtime_test_fiber(void);
 static void check(int ok,const char *what) {
+#ifdef RUNTIME_SD_WRAPPED
+ runtime_report_check(&checks,&failures,ok,what);
+#else
  checks++;printf("CHECK %u %s %s\n",checks,ok?"PASS":"FAIL",what);
  if(!ok){failures++;printf("RUNTIME_THREAD_FAIL %s\n",what);}
+#endif
 }
 // Telemetry sinks used by production runtime_thread (no guest/CPU substitutions).
 void lift_log_early(const char *s){printf("EARLY %s\n",s);}
 int lift_early_mark(const char *s){printf("MARK %s\n",s);return 0;}
-void lift_log_flush(void){fflush(stdout);}
+void lift_log_flush(void){
+#ifdef RUNTIME_SD_WRAPPED
+ runtime_report_flush();
+#else
+ fflush(stdout);
+#endif
+}
 void lift_trace(const char *kind,const char *name,uint64_t a,uint64_t b){
  printf("TRACE %s %s %llx %llx\n",kind,name,(unsigned long long)a,(unsigned long long)b);
 }
@@ -65,7 +78,9 @@ int main(void) {
  if(!fsdevGetDeviceFileSystem("sdmc")&&R_FAILED(fsdevMountSdmc()))return 90;
  if(!freopen("sdmc:/runtime-thread-context.txt","w",stdout))return 91;
 #endif
- setvbuf(stdout,NULL,_IONBF,0);
+ #ifndef RUNTIME_SD_WRAPPED
+ if(setvbuf(stdout,NULL,_IONBF,0))return 93;
+ #endif
  guest=calloc(1,0x8000000);if(!guest)return 92;
 #ifdef RUNTIME_TEST_QUOTA
  extern unsigned lift_yield_quota;lift_yield_quota=1;
@@ -89,5 +104,5 @@ int main(void) {
  printf("QUOTA yields=%llu returned=%d\n",lift_quota_yields,g_entry_done);
  if(lift_quota_yields!=1)failures++;
 #endif
- free(guest);fflush(stdout);return failures?1:0;
+ free(guest);lift_log_flush();return failures?1:0;
 }
