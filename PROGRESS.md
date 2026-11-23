@@ -2356,3 +2356,24 @@ valid with empty notification batches;real callback batches require unlocked
 entry. Tests caught and corrected that initial overstrict empty-batch assertion.
 E2's generator/backend fixes are not imported:the protected generator,backend,
 Step1 ASM/header and spin source match c005d38b byte for byte.
+
+
+## E1 Step3a - TLS scheduler state and native waits (validation)
+
+Isolated e1/t8-step3a-tls-condvar from5f5dfbf0. Current slot,HLE depth and
+shared-owner quota now use OS-thread TLS;cooperative fibers retain per-slot HLE
+depth on that owner. activate_main initializes TLS on the actual guest-entry OS
+thread (UI init may be elsewhere). Spin uses guest_context.S's existing soft-TLS
+ABI on Switch and native TP on Linux;attached native owners take yield/ret.
+
+Explicit slot bind/complete prepares Step3b,no native guest launcher/env toggle.
+Native sema/mutex/cond/eventflag/equeue/join waits atomically sleep via LiftCond
+and recheck predicates,generations and monotonic deadlines after wakes. Native
+exit publishes and wakes joiners before terminating its OS thread. Cooperative
+iteration/yield semantics remain the default. POSIX deadlines use the existing
+guest realtime epoch;Sce timed pthread operations use relative microseconds.
+
+Real pthread contracts and CPU reentry/spin contracts pass initial controls.
+Final SDK/contracts and game gate pending. Reproduction/limits:
+tests/native_waits/README.md. No integration/me1,generator/backend,NRO or FTP
+changes.442 hardware unaligned-access validation remains pending before3b.

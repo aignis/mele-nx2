@@ -3,18 +3,35 @@
 .text
 .macro PROBE name, target, argreg, tag=0
 .hidden lift_quota_left
+.hidden lift_preemptive_mode
 .global \name
 \name:
     /* Fast ticks consume exactly the C helper's >1 case. No C/SIMD/FP access. */
     stp x16,x17,[sp,#-32]!
     mrs x16,nzcv
     str x16,[sp,#16]
-    adrp x16,lift_quota_left
-    ldr w17,[x16,:lo12:lift_quota_left]
+#ifdef __SWITCH__
+    mrs x16,tpidrro_el0
+    ldr x16,[x16,#504]
+#else
+    mrs x16,tpidr_el0
+#endif
+    add x16,x16,#:tprel_hi12:lift_preemptive_mode
+    ldr w17,[x16,#:tprel_lo12_nc:lift_preemptive_mode]
+    cbnz w17,.Lspin_native\@
+#ifdef __SWITCH__
+    mrs x16,tpidrro_el0
+    ldr x16,[x16,#504]
+#else
+    mrs x16,tpidr_el0
+#endif
+    add x16,x16,#:tprel_hi12:lift_quota_left
+    add x16,x16,#:tprel_lo12_nc:lift_quota_left
+    ldr w17,[x16]
     cmp w17,#1
     b.ls .Lspin_slow\@
     sub w17,w17,#1
-    str w17,[x16,:lo12:lift_quota_left]
+    str w17,[x16]
 #ifdef LIFT_SPIN_BENCH_COUNTERS
     adrp x16,lift_spin_fast_hits
     ldr x17,[x16,:lo12:lift_spin_fast_hits]
@@ -25,6 +42,13 @@
     msr nzcv,x16
     ldp x16,x17,[sp]
     add sp,sp,#32
+    ret
+ .Lspin_native\@:
+    ldr x16,[sp,#16]
+    msr nzcv,x16
+    ldp x16,x17,[sp]
+    add sp,sp,#32
+    yield
     ret
 .Lspin_slow\@:
     /* Restore entry state before the existing full preservation frame. The

@@ -49,6 +49,11 @@ static inline void lift_sync_assert_unlocked(void) { if (lift_sync_depth) abort(
 #define lift_sync_released(m) ((void)0)
 #define lift_sync_assert_unlocked() ((void)0)
 #endif
+/* Optional native-wait capability; bare/cooperative-only consumers need no provider. */
+int me1_wait_concurrent(void) __attribute__((weak));
+uint64_t lift_wait_clock_ns(int realtime) __attribute__((weak));
+static inline int lift_wait_concurrent(void) { return me1_wait_concurrent && me1_wait_concurrent(); }
+/* Initialize stable condition storage once while its domain lock is held. */
 static inline int lift_mutex_init(LiftMutex *m,unsigned rank) {
     m->rank=rank;
 #ifdef __SWITCH__
@@ -103,6 +108,10 @@ static inline int lift_cond_init(LiftCond *c) {
     if(!rc) rc=pthread_cond_init(&c->native,&attr);
     pthread_condattr_destroy(&attr); return rc;
 #endif
+}
+static inline LiftCond *lift_cond_ensure(LiftCond *c,int *ready) {
+    if (!*ready) { if (lift_cond_init(c)) abort(); *ready=1; }
+    return c;
 }
 /* Relative monotonic timeout; UINT64_MAX = infinite. Returns ETIMEDOUT or 0. */
 static inline int lift_cond_wait_ns(LiftCond *c,LiftMutex *m,uint64_t ns) {

@@ -60,6 +60,7 @@ uint64_t me1_key_get(int key);
 int me1_sema_create(int initial);
 int me1_sema_signal(int id);
 int me1_sema_wait(int id, int tries);
+int me1_sema_wait_ns(int id,uint64_t timeout_ns) __attribute__((weak));
 
 typedef struct heap_blk { uint64_t size; struct heap_blk *next; } heap_blk;
 extern const uint8_t toc_blob_start[];
@@ -413,6 +414,31 @@ static int sync_handle(uint64_t *slot, int is_cond, int create) {
     int h = sync_alloc(is_cond);
     if (h > 0) *slot = SYNC_TAG | (uint64_t)h;
     return h;
+}
+
+/* Stable wake domains survive guest handle deletion/reuse; generations validate wakeups. */
+static LiftCond sync_changed,evf_changed;
+static int sync_cond_ready,evf_cond_ready;
+static void sync_notify(void) { if(sync_cond_ready)lift_cond_broadcast(&sync_changed); }
+static void evf_notify(void) { if(evf_cond_ready)lift_cond_broadcast(&evf_changed); }
+static uint64_t native_until(uint64_t ns) {
+ uint64_t now=lift_wait_clock_ns(0);return ns>UINT64_MAX-now?UINT64_MAX:now+ns;
+}
+static uint64_t native_left(uint64_t until) {
+ uint64_t now=lift_wait_clock_ns(0);return until==UINT64_MAX?UINT64_MAX:until>now?until-now:0;
+}
+/* Sce timed pthread calls use relative microseconds; POSIX calls use absolute realtime timespecs. */
+static uint64_t native_timeout_ns(int posix,uint64_t value,int *bad) {
+ if(!posix)return value>UINT64_MAX/1000?UINT64_MAX:value*1000;
+ if(!gok(value,16)){*bad=1;return 0;}
+ int64_t sec,nsec;__builtin_memcpy(&sec,guest+value,8);__builtin_memcpy(&nsec,guest+value+8,8);
+ if(sec<0 || nsec<0 || nsec>=1000000000){*bad=1;return 0;}
+ uint64_t whole=(uint64_t)sec>UINT64_MAX/1000000000?UINT64_MAX:(uint64_t)sec*1000000000ull;
+ uint64_t until=(uint64_t)nsec>UINT64_MAX-whole?UINT64_MAX:whole+(uint64_t)nsec;
+ /* Match the guest clock_gettime(CLOCK_REALTIME) epoch, not host wall time. */
+ uint64_t counter=cnt_value(),freq=cnt_freq();if(!freq)freq=1;
+ uint64_t now=(1767225600ull+counter/freq)*1000000000ull+(counter%freq)*1000000000ull/freq;
+ return until>now?until-now:0;
 }
 
 /* ---- wide printf for the guest (P-D35) -------------------------------------------
@@ -2254,7 +2280,14 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         return id > 0 ? 0 : 11;
     }
     if (str_eq(name, "sceKernelSignalSema")) return me1_sema_signal((int)a[5]) ? 0 : 0;
-    if (str_eq(name, "sceKernelWaitSema")) return me1_sema_wait((int)a[5], 64);
+    if (str_eq(name, "sceKernelWaitSema")) {
+        if(lift_wait_concurrent() && me1_sema_wait_ns) {
+            uint64_t ns=UINT64_MAX;
+            if(rdx){if(!gok(rdx,4))return 0x8002000eull;uint32_t us;__builtin_memcpy(&us,guest+rdx,4);ns=(uint64_t)us*1000;}
+            return (uint32_t)me1_sema_wait_ns((int)rdi,ns);
+        }
+        return me1_sema_wait((int)a[5],64);
+    }
     if (str_eq(name, "sceKernelCreateEqueue")) {
         /* (SceKernelEqueue *eq, const char *name): slot i -> handle 0xE000 + i. When the
          * table is full the caller still gets a valid-looking handle (EQ_NONE) that
@@ -2370,10 +2403,10 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         str_eq(name, "sceKernelWaitEventFlag") || str_eq(name, "sceKernelCancelEventFlag")) {
         int i = (int)rdi - 1;
         if (i < 0 || i >= 64 || !evf_used[i]) return 0x80020003ull;   /* ESRCH */
-        if (str_eq(name, "sceKernelDeleteEventFlag")) { evf_used[i] = 0; return 0; }
-        if (str_eq(name, "sceKernelSetEventFlag")) { evf_bits[i] |= rsi; return 0; }
+        if (str_eq(name, "sceKernelDeleteEventFlag")) { evf_used[i] = 0; evf_notify(); return 0; }
+        if (str_eq(name, "sceKernelSetEventFlag")) { evf_bits[i] |= rsi; evf_notify(); return 0; }
         if (str_eq(name, "sceKernelClearEventFlag")) { evf_bits[i] &= rsi; return 0; }
-        if (str_eq(name, "sceKernelCancelEventFlag")) { evf_bits[i] = rsi; return 0; }
+        if (str_eq(name, "sceKernelCancelEventFlag")) { evf_bits[i] = rsi; evf_notify(); return 0; }
         uint64_t generation=evf_generation[i];
         /* Poll/Wait(ef, pattern, mode, uint64 *result, [timeout]) - AND=1 OR=2, CLEAR_ALL=0x10, CLEAR_PAT=0x20 */
         uint64_t pat = rsi, mode = rdx, res = rcx;
@@ -2385,6 +2418,8 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         uint64_t us = (tmo && gok(tmo, 4)) ? *(uint32_t *)(void *)(guest + tmo) : ~0ull;
         uint64_t f = cnt_freq(), t0 = cnt_value();
         uint64_t limit = us == ~0ull ? ~0ull : (us * f) / 1000000u;   /* us < 2^32 */
+        uint64_t native_deadline=UINT64_MAX;
+        if(lift_wait_concurrent() && us!=~0ull)native_deadline=native_until(us*1000ull);
         for (unsigned spin = 0;; spin++) {
             if(!evf_used[i] || evf_generation[i]!=generation) return 0x80020003ull;
             uint64_t cur = evf_bits[i];
@@ -2396,11 +2431,14 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                 return 0;
             }
             if (!wait) return 0x80020010ull;                  /* EBUSY */
-            if (us == 0 || spin >= EVF_MAX_YIELDS || cnt_value() - t0 >= limit) {
+            if (us == 0 || (lift_wait_concurrent()?native_left(native_deadline)==0:(spin >= EVF_MAX_YIELDS || cnt_value() - t0 >= limit))) {
                 if (res && gok(res, 8)) *(uint64_t *)(void *)(guest + res) = cur;
                 return 0x8002003cull;                         /* ETIMEDOUT */
             }
-            hle_service_yield(activation);
+            if(lift_wait_concurrent()) {
+                int rc=hle_service_wait(activation,lift_cond_ensure(&evf_changed,&evf_cond_ready),native_left(native_deadline));
+                if(rc && rc!=ETIMEDOUT)return 0x80020016ull;
+            } else hle_service_yield(activation);
         }
     }
     if (str_eq(name, "sceKernelGetTscFrequency")) return cnt_freq();
@@ -3061,7 +3099,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (str_eq(op, "MutexDestroy") || str_eq(op, "mutex_destroy") ||
             str_eq(op, "CondDestroy") || str_eq(op, "cond_destroy")) {
             int h = sync_handle(slot, is_cond, 0);
-            if (h >= 0) sync_used[h] = 0;
+            if (h >= 0) { sync_used[h] = 0; sync_notify(); }
             *slot = 0;
             return 0;
         }
@@ -3072,13 +3110,19 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             if (str_eq(op, "MutexLock") || str_eq(op, "mutex_lock") ||
                 str_eq(op, "MutexTimedlock") || str_eq(op, "mutex_timedlock")) {
                 int timed = str_eq(op, "MutexTimedlock") || str_eq(op, "mutex_timedlock");
+                uint64_t until=UINT64_MAX;
+                if(lift_wait_concurrent() && timed) { int bad=0;until=native_until(native_timeout_ns(posix,rsi,&bad));if(bad)return posix?22u:0x80020016ull; }
                 for (unsigned spin = 0; sync_owner[h] != SYNC_FREE && sync_owner[h] != me; spin++) {
-                    if (timed && spin > 256) return 0x8002003cull;    /* ETIMEDOUT */
+                    if (!lift_wait_concurrent() && timed && spin > 256) return 0x8002003cull;    /* ETIMEDOUT */
                     if (spin == 4000000u) {
                         me1_log("[sync] lock held too long, owner=", (uint64_t)(int64_t)sync_owner[h]);
                         me1_log("[sync]   waiter=", (uint64_t)(int64_t)me);
                     }
-                    hle_service_yield(activation);
+                    if(lift_wait_concurrent()) {
+                        uint64_t left=native_left(until);if(!left)return posix?60u:0x8002003cull;
+                        int rc=hle_service_wait(activation,lift_cond_ensure(&sync_changed,&sync_cond_ready),left);
+                        if(rc && rc!=ETIMEDOUT)return posix?22u:0x80020016ull;
+                    } else hle_service_yield(activation);
                     if(!sync_used[h] || sync_generation[h]!=generation) return 0x80020016ull;
                 }
                 sync_owner[h] = me;
@@ -3093,7 +3137,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             }
             if (str_eq(op, "MutexUnlock") || str_eq(op, "mutex_unlock")) {
                 if (sync_owner[h] != me) return posix ? 1u : 0x80020001ull;   /* EPERM */
-                if (--sync_count[h] <= 0) { sync_count[h] = 0; sync_owner[h] = SYNC_FREE; }
+                if (--sync_count[h] <= 0) { sync_count[h] = 0; sync_owner[h] = SYNC_FREE; sync_notify(); }
                 return 0;
             }
             return 0;
@@ -3104,6 +3148,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             str_eq(op, "CondBroadcast") || str_eq(op, "cond_broadcast") ||
             str_eq(op, "CondSignalto")) {
             sync_count[h]++;
+            sync_notify();
             cond_signals++;
             cond_log(str_pref(op, "CondB") || str_pref(op, "cond_b") ? "broadcast" : "signal",
                      rdi, me, ~0ull);
@@ -3118,22 +3163,32 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             if (m < 0) return 0x80020016ull;
             uint64_t mutex_generation=sync_generation[m];
             int saved = sync_owner[m] == me ? sync_count[m] : 0;
-            if (saved) { sync_count[m] = 0; sync_owner[m] = SYNC_FREE; }   /* release fully */
+            if(lift_wait_concurrent() && !saved)return posix?1u:0x80020001ull;
+            uint64_t until=UINT64_MAX;
+            if(lift_wait_concurrent() && timed){int bad=0;until=native_until(native_timeout_ns(posix,rdx,&bad));if(bad)return posix?22u:0x80020016ull;}
+            if (saved) { sync_count[m] = 0; sync_owner[m] = SYNC_FREE; sync_notify(); }   /* release fully */
             int seq = sync_count[h];
             uint64_t res = 0;
             cond_waits++;
             cond_log(timed ? "timedwait" : "wait", rdi, me, rsi);
             for (unsigned spin = 0; sync_count[h] == seq; spin++) {
                 /* timed waits: the timeout in usec is RDX (sce) - yields stand in for time */
-                if (timed && spin > 32) { res = posix ? 60u : 0x8002003cull; break; }
-                hle_service_yield(activation);
+                if (!lift_wait_concurrent() && timed && spin > 32) { res = posix ? 60u : 0x8002003cull; break; }
+                if(lift_wait_concurrent()) {
+                    uint64_t left=native_left(until);if(!left){res=posix?60u:0x8002003cull;break;}
+                    int rc=hle_service_wait(activation,lift_cond_ensure(&sync_changed,&sync_cond_ready),left);
+                    if(rc && rc!=ETIMEDOUT){res=posix?22u:0x80020016ull;break;}
+                } else hle_service_yield(activation);
                 if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;
             }
             if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;
             if (res) cond_timeouts++; else cond_wakes++;
             cond_log(res ? "timeout" : "wake", rdi, me, rsi);
             while (sync_owner[m] != SYNC_FREE && sync_owner[m] != me) {
-                hle_service_yield(activation);
+                if(lift_wait_concurrent()) {
+                    int rc=hle_service_wait(activation,lift_cond_ensure(&sync_changed,&sync_cond_ready),UINT64_MAX);
+                    if(rc)return posix?22u:0x80020016ull;
+                } else hle_service_yield(activation);
                 if(!sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;
             }
             if (saved) { sync_owner[m] = me; sync_count[m] = saved; }

@@ -50,10 +50,11 @@ static unsigned calls,switches;
 unsigned lift_yield_quota;
 #define quota lift_yield_quota
 static int g_started=1,g_current_idx=-1,runnable=1;
+_Thread_local unsigned lift_preemptive_mode;
 static unsigned g_hle_depth[THREAD_MAX+1];
 unsigned long long lift_quota_yields,lift_quota_skipped_hle;
 static int has_runnable_other(int current) {(void)current;return runnable;}
-unsigned lift_quota_left __attribute__((visibility("hidden")))=0xffffffffu;
+_Thread_local unsigned lift_quota_left __attribute__((visibility("hidden")))=0xffffffffu;
 static volatile unsigned flag;
 static int active;
 static void me1_yield(void) {++switches;if(active) swapcontext(&mainctx,&worker);}
@@ -91,6 +92,10 @@ int main(int argc,char **argv) {
  if(register_probe() || switches!=before || lift_quota_left!=0xfffffffeu) return 7;
  quota=saved;
  puts("PRODUCTION quota C/asm sharing + zero/start/HLE/runnable guards PASS");
+ lift_preemptive_mode=1;lift_quota_left=17;unsigned before_calls=calls;
+ if(register_probe() || lift_quota_left!=17 || calls!=before_calls || switches!=before)return 8;
+ lift_preemptive_mode=0;
+ puts("NATIVE bypass yield/ret preserves all guest state and leaves TLS quota unchanged");
  puts("SLOW bytewise x0-x30/q0-q31/NZCV/FPCR/FPSR/SP PASS; worker yield=1");
  prepare_worker();active=1;calls=switches=0;lift_quota_left=quota;
  unsigned long iterations=spin_wait(&flag);active=0;

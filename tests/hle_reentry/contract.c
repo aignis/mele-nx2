@@ -1,3 +1,4 @@
+_Thread_local unsigned lift_preemptive_mode;
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 #include <stdint.h>
 #include <stdio.h>
@@ -15,10 +16,11 @@ static unsigned failures,depth,max_depth,outer_mode,crossings;
 static const uint64_t *live_args[4];
 static LiftGuestContext rebound;
 static unsigned rebound_once;
-unsigned lift_yield_quota=4096,lift_quota_left __attribute__((visibility("hidden")))=4096;
+unsigned lift_yield_quota=4096;
+_Thread_local unsigned lift_quota_left __attribute__((visibility("hidden")))=4096;
 unsigned long long lift_quota_yields,lift_quota_skipped_hle;
 static int g_started=1,g_current_idx=-1;
-static unsigned g_hle_depth[THREAD_MAX+1];
+static _Thread_local unsigned g_hle_depth[THREAD_MAX+1];
 static int has_runnable_other(int slot){(void)slot;return 1;}
 void me1_yield(void){failures++;puts("UNEXPECTED_QUOTA_YIELD");}
 /* PRODUCTION_QUOTA_AND_DEPTH */

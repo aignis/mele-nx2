@@ -189,3 +189,5 @@ $(addprefix $(BUILD)/,lift_heap.o lift_equeue.o lift_videoout.o lift_render_job.
 
 $(BUILD)/sw_libc_shims.o: $(BARE)/hle_service_locks.h $(SRC)/lift_sync.h
 $(BUILD)/lift_threads.o: $(SRC)/lift_sync.h
+
+$(BUILD)/lift_threads.o $(BUILD)/lift_spin_yield.o: $(SRC)/lift_thread_state.h

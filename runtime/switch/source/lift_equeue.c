@@ -1,6 +1,8 @@
 #include "lift_diag.h"
 #include "lift_sync.h"
 static LiftMutex g_equeue_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_EQ);
+static LiftCond equeue_changed;
+static int equeue_cond_ready;
 /* Kernel event queues (kqueue) for the lifted runtime (NRO and AArch64 host bench), outside
  * runtime/bare.
  *
@@ -229,16 +231,25 @@ static uint64_t wait_equeue(const uint64_t *a) {
         count = collect(qi, ev, num);
         if (count || (has_timo && us == 0)) break;                 /* event, or poll */
         if (deadline && now_ns() >= deadline) break;               /* timeout */
-        if (!deadline && !me1_has_runnable_other() && !has_vblank_source(qi)) {
+        if (!lift_wait_concurrent() && !deadline && !me1_has_runnable_other() && !has_vblank_source(qi)) {
             if (lift_equeue_deadlocks++ < 16)
                 fprintf(stderr, "LIFT_EQUEUE_DEADLOCK eq=0x%llx name=%s events=%d: infinite wait, nothing can trigger\n",
                        (unsigned long long)RDI, q[qi].name, q[qi].n);
             break;
         }
-        lift_mutex_unlock(&g_equeue_lock);
-        lift_sync_assert_unlocked();
-        me1_yield();
-        lift_mutex_lock(&g_equeue_lock);
+        if (lift_wait_concurrent()) {
+            uint64_t now=now_ns(),ns=deadline?(deadline>now?deadline-now:0):UINT64_MAX;
+            /* Vblank remains clock-produced; wake to sample it even without a producer thread. */
+            if(has_vblank_source(qi) && ns>16683334ull)ns=16683334ull;
+            LiftCond *cond=lift_cond_ensure(&equeue_changed,&equeue_cond_ready);
+            int rc=lift_cond_wait_ns(cond,&g_equeue_lock,ns);
+            if(rc && rc!=ETIMEDOUT)return K_EINVAL;
+        } else {
+            lift_mutex_unlock(&g_equeue_lock);
+            lift_sync_assert_unlocked();
+            me1_yield();
+            lift_mutex_lock(&g_equeue_lock);
+        }
         if (qidx(RDI)!=qi || q[qi].generation!=generation) {
             if (gok(outp,4)) put32(outp,0);
             return K_EBADF;
@@ -359,10 +370,11 @@ static int equeue_dispatch_locked(const char *name, const uint64_t *a, uint64_t 
 }
 
 void lift_equeue_trigger_flip(int32_t handle,uint64_t arg) {
- lift_mutex_lock(&g_equeue_lock); trigger_flip_locked(handle,arg); lift_mutex_unlock(&g_equeue_lock);
+ lift_mutex_lock(&g_equeue_lock); trigger_flip_locked(handle,arg); if(equeue_cond_ready)lift_cond_broadcast(&equeue_changed); lift_mutex_unlock(&g_equeue_lock);
 }
 int lift_equeue_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {
  lift_mutex_lock(&g_equeue_lock);
  int result=equeue_dispatch_locked(name,a,ret);
+ if(equeue_cond_ready)lift_cond_broadcast(&equeue_changed);
  lift_mutex_unlock(&g_equeue_lock); return result;
 }

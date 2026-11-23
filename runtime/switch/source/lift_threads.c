@@ -1,4 +1,5 @@
 #include "guest_context.h"
+#include "lift_thread_state.h"
 #include "lift_sync.h"
 #include "lift_diag.h"
 #include "lift_hle_observer.h"
@@ -16,6 +17,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
+#ifndef __SWITCH__
+#include <sched.h>
+#endif
 #include "lift_guest_arena.h"
 
 #define THREAD_MAX 48
@@ -43,7 +48,7 @@ typedef struct {
     uint64_t guest_fn, guest_arg, guest_sp, tls_off, result;
     unsigned run_count;
     uint64_t generation;
-    int state, detached;
+    int state, detached, native_bound;
     char host_stack[HOST_STACK_SIZE] __attribute__((aligned(16)));
 } LiftGuestThread;
 
@@ -57,6 +62,14 @@ extern void *recomp_lookup_guest(uint64_t rip);
 static LiftMutex thread_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_THREAD);
 static LiftMutex sema_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
 static uint64_t thread_epoch;
+static LiftCond thread_changed,sema_changed;
+static int thread_cond_ready,sema_cond_ready;
+static uint64_t wait_now_ns(void) { struct timespec ts;clock_gettime(CLOCK_MONOTONIC,&ts);return (uint64_t)ts.tv_sec*1000000000ull+ts.tv_nsec; }
+static uint64_t wait_deadline(uint64_t ns) { uint64_t now=wait_now_ns();return ns>UINT64_MAX-now ? UINT64_MAX : now+ns; }
+static uint64_t wait_left(uint64_t until) { uint64_t now=wait_now_ns();return until==UINT64_MAX ? UINT64_MAX : now<until?until-now:0; }
+int me1_wait_concurrent(void);
+int me1_sema_wait_ns(int id,uint64_t timeout_ns);
+int me1_thread_join_ns(int idx,uint64_t timeout_ns);
 #define KEY_MAX 64
 static uint64_t g_tls_values[THREAD_MAX + 1][KEY_MAX];
 static int g_key_next = 1;
@@ -64,12 +77,16 @@ static LiftGuestThread g_threads[THREAD_MAX];
 static ThreadCtx g_main_ctx;
 static LiftGuestContext g_main_cpu;
 static uint64_t g_tls_base;
-static int g_started, g_current_idx = -1, g_main_state = TH_RUNNING;
+static int g_started, g_main_state = TH_RUNNING;
+static _Thread_local int g_current_idx = -1;
+_Thread_local unsigned lift_preemptive_mode __attribute__((visibility("hidden")));
 unsigned lift_thread_switches;
 static unsigned g_thread_events;
 static uint64_t g_last_time_value;
 static unsigned g_time_calls, g_time_same, g_time_yields;
 
+/* Step3a attachment API for an already reserved slot. No native guest launcher. */
+int me1_wait_concurrent(void) { return lift_preemptive_mode!=0; }
 /* Dispatch quota (cooperative scheduler fairness).  The guest scheduler is cooperative: a guest thread that
  * spins on a condition another fiber must change (UE3 FlushAsyncLoading: _fn_0x73ffe0 polls [R12+0x78] while
  * the loader workers are RUNNABLE) never gives the CPU away, because it calls no blocking HLE.  Every
@@ -102,17 +119,16 @@ void lift_stack_report(void) {
 }
 #endif
 unsigned long long lift_quota_yields, lift_quota_skipped_hle;
-/* Same cooperative-scheduler counter consumed by indirect dispatch and spin ticks.
- * Hidden for direct PIE addressing on Linux/Horizon; not a new per-fiber quota.
- * A native-thread scheduler must migrate this counter together with its C users. */
-unsigned lift_quota_left __attribute__((visibility("hidden"))) = 0xffffffffu;
+/* OS-thread TLS: cooperative fibers still share one owner's quota; native owners
+ * have separate counters. Assembly uses the same local-exec TLS ABI as guest_context.S. */
+_Thread_local unsigned lift_quota_left __attribute__((visibility("hidden"))) = 0xffffffffu;
 #ifdef LIFT_SPIN_BENCH_COUNTERS
 /* Diagnostic only; no stores on the production fast path. Slow calls count
  * quota exhaustion, not necessarily an actual yield (guards still apply). */
 unsigned long long lift_spin_fast_hits __attribute__((visibility("hidden")));
 unsigned long long lift_spin_slow_calls __attribute__((visibility("hidden")));
 #endif
-static unsigned g_hle_depth[THREAD_MAX + 1];
+static _Thread_local unsigned g_hle_depth[THREAD_MAX + 1];
 void lift_hle_enter(void) { int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }
 void lift_hle_leave(void) {
  int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1;
@@ -122,6 +138,7 @@ void lift_hle_leave(void) {
  }
 }
 void lift_quota_tick(void) {
+    if (lift_preemptive_mode) return;
     if (__builtin_expect(lift_quota_left > 1u, 1)) { lift_quota_left--; return; }
     lift_quota_left = lift_yield_quota ? lift_yield_quota : 0xffffffffu;
     if (!lift_yield_quota || !__atomic_load_n(&g_started,__ATOMIC_ACQUIRE)) return;
@@ -136,6 +153,48 @@ void lift_quota_tick(void) {
     if (lift_quota_yields <= 16u || (lift_quota_yields & 0xffffu) == 0)
         LIFT_DIAG_PRINTF("LIFT_QUOTA_YIELD n=%llu slot=%d\n", lift_quota_yields, g_current_idx);
     me1_yield();
+}
+
+int me1_threads_bind_current(int idx) {
+ lift_sync_assert_unlocked();
+ if (lift_preemptive_mode || g_current_idx!=-1 || idx<0 || idx>=THREAD_MAX) return -1;
+ for(unsigned i=0;i<=THREAD_MAX;i++)if(g_hle_depth[i])return -1;
+ lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[idx];
+ if(t->state!=TH_RUNNABLE || t->native_bound){lift_mutex_unlock(&thread_lock);return -1;}
+ t->native_bound=1;__atomic_store_n(&t->state,TH_RUNNING,__ATOMIC_RELEASE);
+ lift_mutex_unlock(&thread_lock);
+ g_current_idx=idx;lift_preemptive_mode=1;lift_quota_left=0xffffffffu;
+ lift_guest_context_activate(&t->cpu);
+ return 0;
+}
+void me1_threads_complete_current(uint64_t result) {
+ lift_sync_assert_unlocked();if(!lift_preemptive_mode || g_current_idx<0)return;
+#ifdef LIFT_HLE_OBSERVER
+ lift_hle_observer_retire(g_current_idx);
+#endif
+ lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[g_current_idx];
+ t->result=result;t->native_bound=0;
+ __atomic_store_n(&t->state,t->detached?TH_FREE:TH_DONE,__ATOMIC_RELEASE);
+ if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
+ lift_mutex_unlock(&thread_lock);
+ g_current_idx=-1;lift_preemptive_mode=0;lift_quota_left=0xffffffffu;
+ memset(g_hle_depth,0,sizeof(g_hle_depth));lift_guest_context_activate(NULL);
+}
+int me1_thread_join_ns(int idx,uint64_t ns) {
+ lift_sync_assert_unlocked();if(idx<0 || idx>=THREAD_MAX || idx==g_current_idx)return -1;
+ uint64_t until=wait_deadline(ns);
+ lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[idx];uint64_t gen=t->generation;
+ if(t->state==TH_FREE || t->detached){lift_mutex_unlock(&thread_lock);return -1;}
+ LiftCond *cond=lift_cond_ensure(&thread_changed,&thread_cond_ready);
+ while(t->state!=TH_DONE) {
+  uint64_t left=wait_left(until);
+  if(!left){lift_mutex_unlock(&thread_lock);return (int)0x8002003c;}
+  int rc=lift_cond_wait_ns(cond,&thread_lock,left);
+  if(t->generation!=gen || t->state==TH_FREE || t->detached){lift_mutex_unlock(&thread_lock);return -1;}
+  if(rc && rc!=ETIMEDOUT){lift_mutex_unlock(&thread_lock);return -1;}
+ }
+ int result=(int)t->result;__atomic_store_n(&t->state,TH_FREE,__ATOMIC_RELEASE);
+ lift_mutex_unlock(&thread_lock);return result;
 }
 
 static void thread_event(const char *kind,int slot,int aux) {
@@ -162,6 +221,10 @@ int me1_has_runnable_other(void) {
 /* Bind the scheduler main CPU on the OS thread which actually runs guest code.
  * Initialization may happen on the UI thread; TLS activation does not migrate. */
 void me1_threads_activate_main(void) {
+    /* UI init and guest entry can run on different OS threads (Horizon). */
+    g_current_idx=-1;lift_preemptive_mode=0;
+    memset(g_hle_depth,0,sizeof(g_hle_depth));
+    lift_quota_left=lift_yield_quota?lift_yield_quota:0xffffffffu;
     lift_guest_context_activate(&g_main_cpu);
 }
 
@@ -199,11 +262,20 @@ static void thread_start(void) {
 #endif
  lift_mutex_lock(&thread_lock);t->result=result;state_set(t,t->detached?TH_FREE:TH_DONE);
  LIFT_DIAG_PRINTF("LIFT_THREAD done slot=%d result=0x%llx\n",slot,(unsigned long long)result);
+ if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
  lift_mutex_unlock(&thread_lock);for(;;) me1_yield();
 }
 
 void me1_yield(void) {
  lift_sync_assert_unlocked();
+ if (lift_preemptive_mode) {
+#ifdef __SWITCH__
+ svcSleepThread(0);
+#else
+ sched_yield();
+#endif
+ return;
+ }
  extern void lift_pm4_resume(void) __attribute__((weak));if(lift_pm4_resume) lift_pm4_resume();
  lift_mutex_lock(&thread_lock);
  if(!g_started) {lift_mutex_unlock(&thread_lock);return;}
@@ -224,6 +296,7 @@ void me1_yield(void) {
 /* The worker is fully published by me1_thread_create before this call.  Switch now, as bare
  * does, but never expose a partially initialized context to the worker. */
 void me1_switch_to(int idx) {
+ if (lift_preemptive_mode) return;
  lift_sync_assert_unlocked();lift_mutex_lock(&thread_lock);int cur=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED);
  if(!g_started || idx<0 || idx>=THREAD_MAX || g_threads[idx].state!=TH_RUNNABLE){lift_mutex_unlock(&thread_lock);return;}
  if(cur==-1)g_main_state=TH_RUNNABLE;else if(g_threads[cur].state==TH_RUNNING)state_set(&g_threads[cur],TH_RUNNABLE);
@@ -251,7 +324,7 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
 #ifdef LIFT_STACK_PROBE
         memset(t->host_stack, 0xA5, sizeof t->host_stack);
 #endif
-        __atomic_store_n(&t->guest_fn,fn,__ATOMIC_RELEASE); t->generation=++thread_epoch; t->guest_arg = arg; t->guest_sp = gsp; t->tls_off = tls; t->result = 0; t->detached = 0;
+        __atomic_store_n(&t->guest_fn,fn,__ATOMIC_RELEASE); t->generation=++thread_epoch; t->guest_arg = arg; t->guest_sp = gsp; t->tls_off = tls; t->result = 0; t->detached = 0; t->native_bound=0;
         t->run_count = 0;
         t->ctx.gpr[11] = (uint64_t)(uintptr_t)thread_start;
         t->ctx.sp = (uint64_t)(uintptr_t)(t->host_stack + HOST_STACK_SIZE - 16);
@@ -273,7 +346,7 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
 }
 
 int me1_thread_join(int idx) {
- lift_sync_assert_unlocked();if(idx<0 || idx>=THREAD_MAX)return -1;
+ lift_sync_assert_unlocked();if(lift_preemptive_mode)return me1_thread_join_ns(idx,UINT64_MAX);if(idx<0 || idx>=THREAD_MAX)return -1;
  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[idx];uint64_t gen=t->generation;
  if(t->state==TH_FREE){lift_mutex_unlock(&thread_lock);return -1;}
  for(int guard=0;t->state!=TH_DONE && guard<100000;guard++) {
@@ -285,6 +358,7 @@ int me1_thread_join(int idx) {
 int me1_thread_detach(int idx) {
  if(idx<0 || idx>=THREAD_MAX)return -1;lift_mutex_lock(&thread_lock);
  if(g_threads[idx].state==TH_DONE)state_set(&g_threads[idx],TH_FREE);else g_threads[idx].detached=1;
+ if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
  lift_mutex_unlock(&thread_lock);return 0;
 }
 int me1_current_slot(void) { return __atomic_load_n(&g_current_idx,__ATOMIC_RELAXED); }
@@ -295,6 +369,7 @@ int me1_thread_count(void) { int n=0;for(int i=0;i<THREAD_MAX;i++)n+=__atomic_lo
  * tight time-poll loops.  Yield periodically even when CNTVCT advances, and
  * immediately after a few unchanged reads. */
 void me1_time_yield(uint64_t value) {
+ if (lift_preemptive_mode) return;
  lift_mutex_lock(&thread_lock);int yield=0;
  if(has_runnable_locked(g_current_idx)) {
   if(value==g_last_time_value)g_time_same++;else g_time_same=0;
@@ -325,10 +400,10 @@ int me1_sema_create(int initial) {
 }
 int me1_sema_signal(int id) {
  lift_mutex_lock(&sema_lock);if(id<=0 || id>=SEMA_MAX || !g_semas[id].used){lift_mutex_unlock(&sema_lock);return -1;}
- g_semas[id].count++;thread_event("sema_signal",me1_current_slot(),id);lift_mutex_unlock(&sema_lock);return 0;
+ g_semas[id].count++;if(sema_cond_ready)lift_cond_broadcast(&sema_changed);thread_event("sema_signal",me1_current_slot(),id);lift_mutex_unlock(&sema_lock);return 0;
 }
 int me1_sema_wait(int id,int tries) {
- lift_sync_assert_unlocked();lift_mutex_lock(&sema_lock);
+ lift_sync_assert_unlocked();if(lift_preemptive_mode)return me1_sema_wait_ns(id,tries>0?(uint64_t)tries*1000000ull:0);lift_mutex_lock(&sema_lock);
  if(id<=0 || id>=SEMA_MAX || !g_semas[id].used){lift_mutex_unlock(&sema_lock);return -1;}
  uint64_t gen=g_semas[id].generation;
  for(int k=0;k<tries;k++) {
@@ -353,10 +428,20 @@ void lift_spin_yield_c(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t r
  * thread function into garbage (HOST_INDIRECT_UNMAPPED ... last_shim=scePthreadExit).  Finish the fiber like thread_start
  * does when the entry function returns.  Main (slot -1) cannot exit this way: ignore. */
 void me1_thread_exit(uint64_t result) {
- lift_sync_assert_unlocked();lift_mutex_lock(&thread_lock);int slot=me1_current_slot();
+ lift_sync_assert_unlocked();
+ if(lift_preemptive_mode) {
+  me1_threads_complete_current(result);
+#ifdef __SWITCH__
+  threadExit();
+#else
+  pthread_exit(NULL);
+#endif
+ }
+ lift_mutex_lock(&thread_lock);int slot=me1_current_slot();
  if(slot<0 || !g_started){lift_mutex_unlock(&thread_lock);return;}
  LiftGuestThread *t=&g_threads[slot];t->result=result;state_set(t,t->detached?TH_FREE:TH_DONE);
  LIFT_DIAG_PRINTF("LIFT_THREAD exit slot=%d result=0x%llx\n",slot,(unsigned long long)result);
+ if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
  lift_mutex_unlock(&thread_lock);
 #ifdef LIFT_HLE_OBSERVER
  lift_hle_observer_retire(slot);
@@ -368,5 +453,18 @@ void me1_thread_exit(uint64_t result) {
  * the guest spun on sceKernelWaitSema(-1) without ever yielding (long2: slot 29, all other fibers RUNNABLE but starved). */
 int me1_sema_delete(int id) {
  lift_mutex_lock(&sema_lock);if(id<=0 || id>=SEMA_MAX || !g_semas[id].used){lift_mutex_unlock(&sema_lock);return -1;}
- g_semas[id].used=0;g_semas[id].count=0;lift_mutex_unlock(&sema_lock);return 0;
+ g_semas[id].used=0;g_semas[id].count=0;if(sema_cond_ready)lift_cond_broadcast(&sema_changed);lift_mutex_unlock(&sema_lock);return 0;
+}
+
+int me1_sema_wait_ns(int id,uint64_t ns) {
+ lift_sync_assert_unlocked();uint64_t until=wait_deadline(ns);lift_mutex_lock(&sema_lock);
+ if(id<=0 || id>=SEMA_MAX || !g_semas[id].used){lift_mutex_unlock(&sema_lock);return -1;}
+ uint64_t gen=g_semas[id].generation;LiftCond *cond=lift_cond_ensure(&sema_changed,&sema_cond_ready);
+ for(;;) {
+  if(!g_semas[id].used || g_semas[id].generation!=gen){lift_mutex_unlock(&sema_lock);return -1;}
+  if(g_semas[id].count>0){g_semas[id].count--;lift_mutex_unlock(&sema_lock);return 0;}
+  uint64_t left=wait_left(until);if(!left){lift_mutex_unlock(&sema_lock);return (int)0x8002003c;}
+  int rc=lift_cond_wait_ns(cond,&sema_lock,left);
+  if(rc && rc!=ETIMEDOUT){lift_mutex_unlock(&sema_lock);return -1;}
+ }
 }
