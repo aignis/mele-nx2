@@ -64,3 +64,8 @@ Los controles solicitados quedan acotados al fixture congelado: backing host sep
 La proteccion es auditoria de rangos/permisos sobre memoria inmutable, no proteccion OS ni coherencia CPU viva. Los negativos de predicados no ejecutan shaders alternativos: la conservacion/aborto se revisa en el overlay generado; solo seq96 se ejecuta por GPU. No hay prueba de recuperacion tras rechazo, GC, presion, otros PM4, imagenes/draws o backend completo.
 
 Al retomar, no habia proceso compilador activo ni results.json/ELF/NRO ARM v3. La compilacion anterior quedo interrumpida despues de emit_spirv_select.cpp; se reanuda con objetos cacheados mediante `wsl -d Ubuntu --cd /mnt/v/masseffect/me1-sw2/out/wt-e3-vcore python3 scripts/build_f952_compute_nro.py --out out/e3-compute-cache-nro-v3`. No se acepta ni transfiere un NRO hasta terminar enlace, parche libgcc, check_nro y paquete/procedencia. Scripts de preparacion versionados en 4a027f2; ninguna ejecucion Switch de esta ruta acreditada.
+
+
+## Candidato ARM final para revision
+
+Cierre estatico de fuentes042daf7: E3-F952-CACHE-ARM-v1-5062232f19a261f6;176 unidades, enlace/libgcc/check_nro y positivo/tres negativos de contenedor PASS. NRO14503992 B SHA936f16098b32ef877985dee2b46da971e05e45e7e6b799fd94eda8894f8b51f1. Paquete local out/e3-compute-cache-nro-v3; sin transferencia ni ejecucion Switch. Procedencia completa, generacion fail-closed y limites: docs/upstream-compute-cache-arm.md/.json. Las frases anteriores de NRO pendiente conservan el estado historico de esos checkpoints; no convierten los resultados PC en resultados ARM.

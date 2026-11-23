@@ -1933,5 +1933,20 @@
     "nro_accepted": false,
     "nro_build_resumed": true,
     "nro_transferred": false
+  },
+  "arm_candidate": {
+    "build_id": "E3-F952-CACHE-ARM-v1-5062232f19a261f6",
+    "source_revision": "042daf7a72b7ca3f2c0a48ddadf35bf1d0258d29",
+    "nro_built": true,
+    "switch_executed": false,
+    "transferred": false,
+    "nro": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\wt-e3-vcore\\out\\e3-compute-cache-nro-v3\\ME1-CACHE-F952.nro",
+      "destination": "sdmc:/switch/ME1-CACHE-F952/ME1-CACHE-F952.nro",
+      "bytes": 14503992,
+      "sha256": "936f16098b32ef877985dee2b46da971e05e45e7e6b799fd94eda8894f8b51f1"
+    },
+    "provenance": "docs/upstream-compute-cache-arm.json",
+    "scope": "static native ARM64 candidate only; all existing tests in this PC manifest remain PC evidence"
   }
 }
