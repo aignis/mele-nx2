@@ -28,6 +28,12 @@ OBJS := main lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatc
         guest_call guest_context guest_context_asm dispatch_guest sw_trampoline lift_fast_libc bink_yield oodle_hle \
         sw_libc_shims sw_libm_shims sw_heapwatch lift_threads lift_spin_yield sw_threads_asm sw_gnm_driver filelist_blob \
         shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
+VC_MOCK ?= 0
+ifeq ($(VC_MOCK),1)
+CFLAGS += -DLIFT_VIDEOCORE -DME1_HOST_VC_MOCK
+OBJS += lift_videocore_bridge lift_vc_mock vc_dispatch_test vc_dispatch_trampoline
+RENDER_STATS := 1
+endif
 # Use the bounded platform HLE for pad/audio/user service by default.  The inline
 # bare pad shim clears 128 bytes although OrbisPadData is 120 bytes.
 IO_HLE ?= 1
@@ -81,6 +87,10 @@ $(BUILD)/lift_spin_yield.o: $(SRC)/lift_spin_yield.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(BUILD)/main.o: main.c | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+$(BUILD)/vc_dispatch_test.o: vc_dispatch_test.c | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+$(BUILD)/vc_dispatch_trampoline.o: vc_dispatch_trampoline.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # Host-only dynamic diagnostics.  Keep the Switch source untouched: compile a

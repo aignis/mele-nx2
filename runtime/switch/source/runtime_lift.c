@@ -436,6 +436,9 @@ idle:
     mark("LIFT_TRACE_TAIL_BEGIN");
     lift_trace_tail_flush();
     mark("LIFT_TRACE_TAIL_END");
+#ifdef LIFT_VIDEOCORE
+    { extern void lift_vc_bridge_stop(void); lift_vc_bridge_stop(); }
+#endif
     lift_log_flush();
     return 0;
 }

@@ -1,0 +1,24 @@
+{
+  "nro": "/home/icasula/e2-t8b-direct-gc-20261123/src/dist/ME1-t8b-verification-only.nro",
+  "bytes": 182411320,
+  "sha256": "0bd97ea70a3f7219b42efbf880c5e82f36d4787655bde60a51bc99cdf05a8c91",
+  "elf_sha256": "b1cf04c7a809117e1306fa332e51b6947789f9aeb608c38b5bfc0ac44e14400f",
+  "library_sha256": "c1a5eb18d01b7c2f58b963b1a59083c9b2249d96e76b39b4addd2d84414b630e",
+  "check_nro": "PASS",
+  "strong_symbols": [
+    "0000000009d7431c T lift_vc_init",
+    "0000000009d75350 T lift_vc_invalidate_memory",
+    "0000000009d75314 T lift_vc_present",
+    "0000000009d74ab8 T lift_vc_register_buffers",
+    "0000000009d75494 T lift_vc_shutdown",
+    "0000000009d751c4 T lift_vc_submit_gfx"
+  ],
+  "dispatch_functions": 75320,
+  "forbidden_counts": {
+    "axflag": 0,
+    "xaflag": 0,
+    "cntvct_el0": 0,
+    "gcspr_el0": 0,
+    "tpidr2_el0": 0
+  }
+}

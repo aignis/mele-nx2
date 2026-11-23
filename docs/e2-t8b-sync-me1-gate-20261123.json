@@ -1,0 +1,19 @@
+{
+  "ime_seconds": 555.828108,
+  "flips": 3239,
+  "submits": 3239,
+  "presents": 3239,
+  "invalidates": 44295491,
+  "max_pairs": 1,
+  "violations": 0,
+  "errors": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0,
+    "STALL": 0,
+    "VC_MOCK_VIOLATION": 0,
+    "LIFT_VC_CAPTURE_FAILED": 0,
+    "LIFT_VC_PRESENT_FAILED": 0
+  },
+  "log_sha256": "c6da58a06b81e12162c5c3b5f648c3e5caa0c6637f9b28b22c28e9d2154dbce6"
+}

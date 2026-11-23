@@ -1,4 +1,8 @@
 #include <stdint.h>
+int me1_current_slot(void){return -1;}
+void me1_time_yield(unsigned long long v){(void)v;}
+void lift_hle_enter(void){}
+void lift_hle_leave(void){}
 #include <stdio.h>
 #include <string.h>
 uintptr_t lift_fast_tbl[4]; uint64_t lift_fast_plt_base=0x1000,lift_fast_tbl_count=4;
