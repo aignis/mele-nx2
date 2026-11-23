@@ -364,6 +364,9 @@ static void ime_internal_open(void) {
     ime.armed = !(initial & IME_BUTTONS);
     ime.suppressed = (ime.suppressed | IME_BUTTONS) & initial;
     if (overlay_ime_name) overlay_ime_name(label);
+#ifdef ME1_HOST_VC_MOCK
+    { extern void lift_vc_bridge_stop(void); lift_vc_bridge_stop(); }
+#endif
     LIFT_DIAG_PUTS("IME_NAME opened backend=internal");
 }
 
