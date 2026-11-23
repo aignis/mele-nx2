@@ -1801,3 +1801,8 @@ Cuatro controles del monitor pasan: MISS/lookup no son PASS, apertura correcta i
 ## E1 T1 ? variante FPCR/FPSR aislada (preparaci?n)
 
 Esta rama parte de965bc91 (baseline run26+observador T1). Aplica ?nicamente el delta funcional de f4be119 a runtime/bare/threads.S, runtime/bare/threads.c y runtime/switch/source/lift_threads.c: contexto624?640, guarda/restaura FPCR/FPSR y asserts de offsets. Copia adem?s el banco/checker existente de ese commit. Conserva corpus run26 y cuota4096; no integra ABI2, PF/OF o TLS. Baseline4096 y variante1000 ya alcanzaron IME_OPEN en362,022s/2583flips y429,475s/5146flips respectivamente. Ejecuci?n del delta FP pendiente; no candidato NRO ni promoci?n a integration/me1.
+
+
+## E1 T1 ? FPCR/FPSR aislado ejecutado
+
+Fuente compilada67306df: build0; cuota ELF/getenv4096/4096; PASS IME_NAME opened backend=internal en320,958s y SubmitFlip2553. SIGINT del monitor tras hito, rc124; sin fallo terminal. ELF b312fa982cb30372b6a316cf29e3d12fa4a4da937a123ace4902e5d5a6b1ec06. Banco check_fp_fibers existente de f4be119: fixed y linked36/36 cada uno, tres negativos35 fallos/36 cada uno y salida1 esperada; ctx_switch61 instrucciones del objeto enlazado coinciden con ELF. Evidencias out/t1-run26-cross-20261123-fp, resumen docs/t1-fp-isolated-results-20261123.json. No prueba todos los cruces guest/HLE, pol?tica FP inicial, equivalencia MXCSR ni Horizon. Variante conservada en rama de ensayo, sin promover runtime a integration/me1 ni construir NRO.
