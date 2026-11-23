@@ -7,6 +7,7 @@
 // A ThreadCtx holds everything the guest sees plus the host stack pointer:
 //   0   x19,x20   16  x21,x22   32  x23,x24   48  x25,x26   64  x27,x28   80  x29,x30
 //   96  host sp   104 nzcv      112..623 q0..q31 (v0-v31: guest xmm and ymm halves)
+//   624 fpcr     632 fpsr      sizeof(ThreadCtx)=640
 // x19-x28 are the guest GPRs (x26 = guest RSP, x28 = guest base, x27 = FS), and x8-x15 /
 // v0-v31 are live guest state across a switch, so they travel with the context too.
 
@@ -43,6 +44,11 @@ ctx_switch:
     stp  q28, q29, [x0, #560]
     stp  q30, q31, [x0, #592]
 
+    mrs x2, fpcr
+    str x2, [x0, #624]
+    mrs x2, fpsr
+    str x2, [x0, #632]
+
     ldp  q0,  q1,  [x1, #112]
     ldp  q2,  q3,  [x1, #144]
     ldp  q4,  q5,  [x1, #176]
@@ -59,6 +65,11 @@ ctx_switch:
     ldp  q26, q27, [x1, #528]
     ldp  q28, q29, [x1, #560]
     ldp  q30, q31, [x1, #592]
+    ldr x2, [x1, #624]
+    msr fpcr, x2
+    ldr x2, [x1, #632]
+    msr fpsr, x2
+
     ldp  x19, x20, [x1, #0]
     ldp  x21, x22, [x1, #16]
     ldp  x23, x24, [x1, #32]

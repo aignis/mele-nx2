@@ -1796,3 +1796,8 @@ Reproducci?n: `python3 scripts/run_t1_baseline_qemu.py --revision 9ca95d7c9f5d4d
 Lanzador ampliado a900s, CROSS1s cada40s desde30s tras primera lectura de mando, muestreo HOST_SAMPLE1s y corte por hito/FAULT/60s sin bloques ni flips. T1_PROGRESS=1 enlaza observador host --wrap=me1_diag_block, con contadores por slot que reutilizan HOST_SAMPLE; no modifica runtime/corpus/NRO. No usar los ceros del weak sin observador para declarar STALL. Cuota CLI4096/1000 verificada en ELF y log de arranque; variantes requieren build fresco.
 
 Cuatro controles del monitor pasan: MISS/lookup no son PASS, apertura correcta incluso FIOS multil?nea entre polls, IME/FAULT y STALL solo con telemetr?a fresca y ambos progresos planos. PASS de recurso se etiqueta CHARACTER_ASSET_OPEN_OK_NOT_VISUAL, no selector visible. TIMEOUT con progreso queda separado de STALL. Primera captura cross interrumpida325,117s/flip2536 para corregir el parser de FIOS (puts por campo); no es fallo del juego. Captura v?lida en curso out/t1-run26-cross-20261123-baseline-v2, mismo ELF de out/t1-run26-cross-20261123-baseline/build. Sin variantes a?n.
+
+
+## E1 T1 ? variante FPCR/FPSR aislada (preparaci?n)
+
+Esta rama parte de965bc91 (baseline run26+observador T1). Aplica ?nicamente el delta funcional de f4be119 a runtime/bare/threads.S, runtime/bare/threads.c y runtime/switch/source/lift_threads.c: contexto624?640, guarda/restaura FPCR/FPSR y asserts de offsets. Copia adem?s el banco/checker existente de ese commit. Conserva corpus run26 y cuota4096; no integra ABI2, PF/OF o TLS. Baseline4096 y variante1000 ya alcanzaron IME_OPEN en362,022s/2583flips y429,475s/5146flips respectivamente. Ejecuci?n del delta FP pendiente; no candidato NRO ni promoci?n a integration/me1.
