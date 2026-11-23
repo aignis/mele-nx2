@@ -2461,3 +2461,19 @@ portable SRT walker review. Arena/address conversion and platform symbol closure
 also pending; no NRO or check_nro gate yet, no Pending upload candidate.
 Details docs/t8-videocore-switch2-status.md; local commands/logs/pointer inventory
 out/e3-t8-videocore-20261123. Object success is NOT a functional replay claim.
+
+T8 independent pieces prepared while awaiting Investigador's full SRT design:
+renderer/switch_videocore adds bounded arena/mapped ranges and Memory shim,
+nonidentity guest access + reverse shader-base fixup, conservative settings,
+clock/non-Neo platform hooks, real verified ElfInfo metadata, SD capabilities,
+full-capture SubmitGfx, VI presentation/Plus and raw readback SHA/stats/fsync.
+#407 sirit ordering adopted to f952's existing code paths; byte parity pending.
+Last full non-SRT gate116/116 PASS; main/platform/IO/recursive_lock PASS with
+final mapping/base headers; glslang and21 support units PASS. Final header
+adjustments force another full rebuild with the future SRT implementation.
+Only2 project namespace symbols remained unresolved in inventory (SRT); final
+link not attempted. Two known SRT import failures total; unit now excluded by
+default, no further retry pending design. No NRO, no check_nro/ISA gate and no
+Pending upload/FTP candidate. Logs/patch/commands in
+out/e3-t8-videocore-20261123/independent-bridges; status and trial instructions
+in docs/t8-videocore-switch2-status.md and renderer/switch_videocore/README.md.

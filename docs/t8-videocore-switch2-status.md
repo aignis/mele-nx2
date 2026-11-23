@@ -52,3 +52,51 @@ all casts globally would corrupt host pointers and cannot be used as a shortcut.
 No console or QEMU result, no check_nro PASS, and no Pending upload candidate.
 Local evidence out/e3-t8-videocore-20261123, summary.json, source-manifest.json,
 object-results/retry-results, generated Switch patch and SRT compiler log.
+
+
+## Independent host bridges checkpoint
+
+Implemented versioned renderer/switch_videocore sources: arena helper and minimal
+MemoryManager (including reverse host->guest translation for ShaderParams::Base
+and inline constant-buffer fixups), conservative settings, debug sink, real
+ElfInfo replay hook initialized with original T5 metadata, non-Neo/kernel clock
+stubs (CNTPCT counter/CNTFRQ frequency), standalone main and SD readback path.
+Map ranges match T5/f952:64KiB rounding and4MiB managed minimum; the captured
+prefix is preserved in arena but excluded from Core mapping queries. Sparse
+reads zero unmapped regions, page padding starts at zero, null pointer casts
+remain null. Captured raw ranges and GPU-visible mapped ranges are distinct.
+Direct PM4 WRITE_DATA and EOS/EOP CPU writes explicitly invalidate caches;
+this is frozen replay, not proof of live CPU cache coherence or all PM4 paths.
+Other guest pointers were classified separately from host command/mapped pointers.
+This remains a static adaptation, not an executed nonidentity GPU replay.
+
+#407 adaptation: ordered sirit sets and sequenced SPIR-V buffer-offset ID
+allocation. f952 lacks the later buffer-size expression in E2's vendored tree;
+that nonexistent path is not added. Byte parity of this T8 snapshot remains
+unmeasured, pending the full portable SRT design and parity gate.
+
+116 non-SRT renderer/recompiler/sirit units passed with __SWITCH2__ after the
+bridge interfaces were fixed. A final ShaderParams::Base/mapping-bounds update
+requires a fresh full build before linking; the final main/platform/IO/recursive
+lock adapter gate passes with that header. glslang target build PASS;21 support
+units (spdlog/miniz/spin_lock) pass after excluding Windows-only implementation
+files. The project namespace symbol inventory had only FlattenExtendedUserdataPass
+and RegisterWalkerCode unresolved, before any real linker invocation. This is
+not proof of C/runtime/library closure in a final ELF.
+
+The second broad rebuild accidentally retried the known SRT sys/mman failure;
+there were TWO failed attempts of that unit, and no third. SRT is now excluded
+by default and requires explicit --with-srt after the Investigador's design.
+No abort-only fallback is accepted. No repeated SRT attempt while waiting.
+
+main.cpp compiles: physical device extensions/robustness2 SD log before load,
+contiguous capture loading, real InitSequence350 + whole SubmitGfx, TextureCache
+readback, SHA256/RGB stats/fsync, VI swapchain blit until Plus, queue serialization
+and device-idle/flush/_exit completion. No hardware execution is claimed.
+
+Support and adapter outputs: ~/e3-t8-videocore-20261123/{support,adapter-build,
+glslang}; exported command/result/patch evidence:
+out/e3-t8-videocore-20261123/independent-bridges.
+Final t8_link_nro.py is PREPARED, NOT EXECUTED: it checks renderer object hashes,
+links, applies patch_replay_libgcc, creates NACP/NRO, runs check_nro and checks
+zero axflag/cntvct. NRO/check_nro/ISA gates remain unrun. No FTP candidate.
