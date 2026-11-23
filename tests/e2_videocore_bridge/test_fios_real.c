@@ -11,9 +11,10 @@
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include "import_map.h"
+#include "hle_call.h"
 #include "lift_videocore_abi.h"
 uint8_t *guest;
-uint64_t shim_args[38], shim_ret;
+
 int lift_vc_active;
 static unsigned invalidations;
 static uint64_t invalid_addr;
@@ -38,7 +39,7 @@ int lift_equeue_dispatch(const char *n,const uint64_t *a,uint64_t *r){(void)n;(v
 void lift_trace(const char *k,const char *n,uint64_t a,uint64_t b){(void)k;(void)n;(void)a;(void)b;}
 void lift_trace_hle(const char *n,uint64_t s,const uint64_t *a,uint64_t r){(void)n;(void)s;(void)a;(void)r;}
 void me1_memcpy_note(uint64_t n){(void)n;} void me1_heapwatch_memcpy(uint64_t a,uint64_t b,uint64_t c){(void)a;(void)b;(void)c;}
-int me1_math_dispatch(void){return 0;} int me1_io_hle(void){return 0;}
+int me1_io_hle(void){return 0;}
 void me1_log(const char *s,uint64_t v){(void)s;(void)v;} void me1_puts(const char *s){(void)s;}
 int me1_current_slot(void){return 0;} void me1_yield(void){} void me1_time_yield(uint64_t n){(void)n;}
 int me1_sema_delete(int n){(void)n;return 0;} void me1_thread_exit(uint64_t n){(void)n;abort();}
@@ -56,18 +57,19 @@ int64_t host_sh_call(uint64_t op,uint64_t *b){
  default:return -1;
  }
 }
-void host_shim_hit(const void *,uint64_t);
+void host_shim_hit(const void *,uint64_t,LiftHleCall *);
 static uint64_t call(uint64_t site,uint64_t rdi,uint64_t rsi,uint64_t rdx,uint64_t rcx,uint64_t r8){
- memset(shim_args,0,sizeof shim_args);shim_args[5]=rdi;shim_args[4]=rsi;shim_args[3]=rdx;shim_args[2]=rcx;shim_args[10]=r8;
- host_shim_hit((void *)(uintptr_t)0x1000,site);return shim_ret;
+ LiftHleCall call={0};call.args[5]=rdi;call.args[4]=rsi;call.args[3]=rdx;call.args[2]=rcx;call.args[10]=r8;
+ host_shim_hit((void *)(uintptr_t)0x1000,site,&call);return call.result.value;
 }
 int main(void){
  const char *path="e2-fios-real-input.bin"; FILE *f=fopen(path,"wb");assert(f);assert(fwrite("abcdefghi",1,9,f)==9);assert(!fclose(f));
  guest=mmap(NULL,0xe0000000ULL,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);assert(guest!=MAP_FAILED);
  strcpy((char *)guest+0x1000,path);assert(call(1,0,0x1100,0x1000,0,0)==0);
  uint32_t h;memcpy(&h,guest+0x1100,4);assert(h);
- lift_vc_active=1;assert(call(2,0,h,0x2000,4,0)==4);assert(!memcmp(guest+0x2000,"abcd",4));assert(invalidations==1 && invalid_addr==0x2000 && invalid_size==4);
- assert(call(3,0,h,0x2100,8,6)==3);assert(!memcmp(guest+0x2100,"ghi",3));assert(invalidations==2 && invalid_addr==0x2100 && invalid_size==3);
+ lift_vc_active=1;assert(call(2,0,h,0x40002000,4,0)==4);assert(!memcmp(guest+0x40002000,"abcd",4));assert(invalidations==1 && invalid_addr==0x40002000 && invalid_size==4);
+ assert(call(3,0,h,0x40002100,8,6)==3);assert(!memcmp(guest+0x40002100,"ghi",3));assert(invalidations==2 && invalid_addr==0x40002100 && invalid_size==3);
+ assert(call(3,0,h,0x2200,2,0)==2);assert(invalidations==2);
  lift_vc_active=0;assert(call(3,0,h,0x2200,2,0)==2);assert(!memcmp(guest+0x2200,"ab",2));assert(invalidations==2);
  assert(call(4,0,h,0,0,0)==0);assert(!unlink(path));puts("VC_REAL_FIOS_INVALIDATION_PASS");
 }

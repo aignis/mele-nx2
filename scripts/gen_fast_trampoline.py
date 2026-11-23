@@ -42,7 +42,8 @@ body='''    sub sp, sp, #16
     cbz x16, .Lfast_slow
     and x17, x16, #1
     bic x16, x16, #3
-    stp x8, x9, [sp, #-208]!
+    sub sp, sp, #608
+    stp x8, x9, [sp]
     stp x10, x11, [sp, #16]
     stp x12, x13, [sp, #32]
     stp x14, x15, [sp, #48]
@@ -51,6 +52,22 @@ body='''    sub sp, sp, #16
     stp q2, q3, [sp, #112]
     stp q4, q5, [sp, #144]
     stp q6, q7, [sp, #176]
+    stp q8, q9, [sp, #208]
+    stp q10, q11, [sp, #240]
+    stp q12, q13, [sp, #272]
+    stp q14, q15, [sp, #304]
+    stp q16, q17, [sp, #336]
+    stp q18, q19, [sp, #368]
+    stp q20, q21, [sp, #400]
+    stp q22, q23, [sp, #432]
+    stp q24, q25, [sp, #464]
+    stp q26, q27, [sp, #496]
+    stp q28, q29, [sp, #528]
+    stp q30, q31, [sp, #560]
+    mrs x2, fpcr
+    mrs x3, fpsr
+    str x2, [sp, #592]
+    str x3, [sp, #600]
     orr x29, x1, x17, lsl #63
     mov x0, x28
     mov x1, x24
@@ -62,6 +79,22 @@ body='''    sub sp, sp, #16
     b.ne .Lfast_success
     and x1, x29, #0x7fffffffffffffff
     mov x0, xzr
+    ldr x2, [sp, #592]
+    ldr x3, [sp, #600]
+    msr fpcr, x2
+    msr fpsr, x3
+    ldp q8, q9, [sp, #208]
+    ldp q10, q11, [sp, #240]
+    ldp q12, q13, [sp, #272]
+    ldp q14, q15, [sp, #304]
+    ldp q16, q17, [sp, #336]
+    ldp q18, q19, [sp, #368]
+    ldp q20, q21, [sp, #400]
+    ldp q22, q23, [sp, #432]
+    ldp q24, q25, [sp, #464]
+    ldp q26, q27, [sp, #496]
+    ldp q28, q29, [sp, #528]
+    ldp q30, q31, [sp, #560]
     ldp q0, q1, [sp, #80]
     ldp q2, q3, [sp, #112]
     ldp q4, q5, [sp, #144]
@@ -70,7 +103,8 @@ body='''    sub sp, sp, #16
     ldp x14, x15, [sp, #48]
     ldp x12, x13, [sp, #32]
     ldp x10, x11, [sp, #16]
-    ldp x8, x9, [sp], #208
+    ldp x8, x9, [sp]
+    add sp, sp, #608
     b .Lfast_slow
 .Lfast_success:
     mov x19, x0
@@ -81,6 +115,22 @@ body='''    sub sp, sp, #16
     add w3, w3, #1
     stxr w4, w3, [x2]
     cbnz w4, .Lfast_count
+    ldr x2, [sp, #592]
+    ldr x3, [sp, #600]
+    msr fpcr, x2
+    msr fpsr, x3
+    ldp q8, q9, [sp, #208]
+    ldp q10, q11, [sp, #240]
+    ldp q12, q13, [sp, #272]
+    ldp q14, q15, [sp, #304]
+    ldp q16, q17, [sp, #336]
+    ldp q18, q19, [sp, #368]
+    ldp q20, q21, [sp, #400]
+    ldp q22, q23, [sp, #432]
+    ldp q24, q25, [sp, #464]
+    ldp q26, q27, [sp, #496]
+    ldp q28, q29, [sp, #528]
+    ldp q30, q31, [sp, #560]
     ldp q0, q1, [sp, #80]
     ldp q2, q3, [sp, #112]
     ldp q4, q5, [sp, #144]
@@ -89,7 +139,8 @@ body='''    sub sp, sp, #16
     ldp x14, x15, [sp, #48]
     ldp x12, x13, [sp, #32]
     ldp x10, x11, [sp, #16]
-    ldp x8, x9, [sp], #208
+    ldp x8, x9, [sp]
+    add sp, sp, #608
     add x26, x26, #8
     ldr x16, [sp]
     msr nzcv, x16
