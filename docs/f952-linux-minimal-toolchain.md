@@ -180,3 +180,22 @@ No hay procesos cmake/ninja/cc1plus propios activos al cerrar. No existe
  ejecutable e3_f952_linux_mapping enlazado, ni ejecucion del corte real de mapas,
 P0/N1/P1, readback o PNG. resume-terminal-manifest.json en out/e3-f952-linux
 registra revision, hashes, salidas y limites. Logs originales conservados.
+
+## Correccion protoc validada (23-nov)
+
+Por instruccion del orquestador tras revision del Investigador, el hook diferido
+(privado, ejecutado despues de incorporar protobuf) elimina VERSION mediante
+set_property(TARGET protoc PROPERTY VERSION), sin valor. Configure-native-v5
+salida 0 e imprime E3 protoc VERSION SET=0. protoc-gate-v1 registra comandos,
+logs y hashes: reglas de enlace sin cmake_symlink_executable; build protoc salida
+0; protoc --version salida 0; generacion real de shadnet.pb.cc/.h en directorio
+nuevo salida 0 y regla Ninja ShadNet original salida 0. No se borraron ni movieron
+los ejecutables versionados ni logs de intentos previos. Adaptacion exclusiva de
+build; no modifica semantica del renderer.
+
+Build-mapping-v5 reanudo 388 acciones restantes. Aparecio un fallo nuevo:
+src/imgui/notifications_layer.cpp usa std::optional sin incluir <optional>.
+Se agrego solo esa cabecera en source privado. bank/notifications-optional.json
+registra hashes antes/despues; notifications-optional-before.cpp conserva entrada.
+El build aun debe terminar los trabajos que ya tenia en curso y reanudarse para
+comprobar la correccion. No se acredita enlace ni ejecucion grafica en este punto.

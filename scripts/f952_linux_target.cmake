@@ -1,6 +1,13 @@
 # Include through CMAKE_PROJECT_INCLUDE. Caller supplies private copies of E2
 # headless Instance and FW450 shim, with their provenance in the build evidence.
 function(e3_linux_mapping_target)
+  # Build-only DrvFS adaptation: remove the property, do not assign empty VERSION.
+  set_property(TARGET protoc PROPERTY VERSION)
+  get_property(e3_protoc_version_set TARGET protoc PROPERTY VERSION SET)
+  message(STATUS "E3 protoc VERSION SET=${e3_protoc_version_set}")
+  if(e3_protoc_version_set)
+    message(FATAL_ERROR "protoc VERSION still set")
+  endif()
   foreach(required E3_BANK_ROOT E3_HEADLESS_INSTANCE E3_FW450_INCLUDE)
     if(NOT DEFINED ${required})
       message(FATAL_ERROR "Missing ${required}")
@@ -36,3 +43,4 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR AND
    EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/video_core/renderer_vulkan/vk_rasterizer.cpp")
   cmake_language(DEFER CALL e3_linux_mapping_target)
 endif()
+
