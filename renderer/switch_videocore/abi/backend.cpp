@@ -3,9 +3,11 @@
 #ifdef T8B_SUBMIT_TEST
 #include "backend_fixture.h"
 #else
+#ifdef __SWITCH__
 #define u128 nx_u128
 #include <switch.h>
 #undef u128
+#endif
 #include <cerrno>
 #include <cstdio>
 #include <filesystem>
@@ -27,11 +29,19 @@
 #include "video_core/renderer_vulkan/vk_rasterizer.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/renderer_vulkan/vk_swapchain.h"
+#if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
+void native_readback(VideoCore::Image&);
+#endif
 namespace {
 void require(bool ok,const char* text){if(!ok)throw std::runtime_error(text);}
 struct Registration {u64 address;Libraries::VideoOut::BufferAttributeGroup group;};
 struct Context {
+#ifdef __SWITCH__
  Frontend::WindowSDL window;
+#else
+ Frontend::WindowSDL& window;
+ explicit Context(Frontend::WindowSDL& w):window(w){}
+#endif
  Libraries::VideoOut::VideoOutPort port{};
  std::unique_ptr<Vulkan::Instance> instance;
  std::unique_ptr<Vulkan::Scheduler> scheduler;
@@ -46,13 +56,24 @@ struct Context {
 std::mutex api_mutex;
 std::unique_ptr<Context> context;
 void log_error(const char* op,const char* error){std::fprintf(stderr,"T8B_ERROR %s: %s\n",op,error);Common::Log::Flush();std::fflush(stderr);}
-bool range(u64 addr,u64 size){return addr>=Core::MemoryManager::ManagedMinimum && addr<=T8::guest_size && size<=T8::guest_size-addr;}
+bool range(u64 addr,u64 size){
+#ifdef __SWITCH__
+ return addr>=Core::MemoryManager::ManagedMinimum && addr<=T8::guest_size && size<=T8::guest_size-addr;
+#else
+ return Core::Memory::Instance()->IsValidMapping(addr,size);
+#endif
+}
 Context& active(){require(context && !context->faulted,"backend absent or faulted");return *context;}
 template<class F> int invoke(const char* operation,F&& function){
  std::scoped_lock lock(api_mutex);
  try {function();return 0;}catch(const std::exception& error){log_error(operation,error.what());return -EIO;}
 }
-void clear_arena(){T8::mapped.clear();T8::captured.clear();T8::guest_base=nullptr;T8::guest_size=0;Core::Memory::Instance()->SetRasterizer(nullptr);}
+void clear_arena(){
+#ifdef __SWITCH__
+ T8::mapped.clear();T8::captured.clear();T8::guest_base=nullptr;T8::guest_size=0;
+#endif
+ Core::Memory::Instance()->SetRasterizer(nullptr);
+}
 // VI transfer/presentation path is shared verbatim with the accepted standalone.
 static void present(VideoCore::Image& image,Vulkan::Scheduler& scheduler,Vulkan::Swapchain& swapchain){
  require(swapchain.AcquireNextImage(),"swapchain acquisition failed");scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
@@ -71,21 +92,35 @@ static void present(VideoCore::Image& image,Vulkan::Scheduler& scheduler,Vulkan:
 extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,void* guest_base,size_t guest_size){
  std::scoped_lock lock(api_mutex);
  if(context)return -EBUSY;
- if(!native_window || !width || !height || !guest_base || guest_size<=Core::MemoryManager::ManagedMinimum || guest_size>0x100000000ULL || (reinterpret_cast<uintptr_t>(guest_base)&0xffff) || (guest_size&0xffff))return -EINVAL;
+ if(!native_window || !width || !height || guest_size<=0x400000 || guest_size>0x100000000ULL || (reinterpret_cast<uintptr_t>(guest_base)&0xffff) || (guest_size&0xffff))return -EINVAL;
+#ifdef __SWITCH__
+ if(!guest_base)return -EINVAL;
+#endif
  try {
+#ifdef __SWITCH__
   std::filesystem::create_directories("sdmc:/me1/t8-cache");Common::Log::Setup("t8b");
   T8::guest_base=static_cast<u8*>(guest_base);T8::guest_size=guest_size;
   // Initial ABI exposes contiguous arena BACKING, not a live guest mapping table.
   T8::mapped={{Core::MemoryManager::ManagedMinimum,guest_size}};T8::captured.clear();
+#else
+  // PC replay uses T5's real identity-mapped MemoryManager, already created by caller.
+  require(!guest_base,"native replay requires identity guest addresses");
+#endif
+#ifdef __SWITCH__
   Common::PSFAttributes attributes{};attributes.raw=545259552;
   Common::ElfInfo::Instance().InitializeForReplay(0x08008011,0x08008000,attributes,"CUSA19500","Mass Effect","01.00");
   auto next=std::make_unique<Context>();next->window.width=width;next->window.height=height;next->window.nwindow=static_cast<NWindow*>(native_window);
+#else
+  auto next=std::make_unique<Context>(*static_cast<Frontend::WindowSDL*>(native_window));
+#endif
   next->gpu=std::make_unique<AmdGpu::Liverpool>();next->gpu->ReserveCopyBufferSpace();next->gpu->SetVoPort(&next->port);
   next->instance=std::make_unique<Vulkan::Instance>(next->window,0,false,false);
   next->scheduler=std::make_unique<Vulkan::Scheduler>(*next->instance);
   next->rasterizer=std::make_unique<Vulkan::Rasterizer>(*next->instance,*next->scheduler,next->gpu.get());
   next->swapchain=std::make_unique<Vulkan::Swapchain>(*next->instance,next->window);
+#ifdef __SWITCH__
   next->rasterizer->MapMemory(Core::MemoryManager::ManagedMinimum,guest_size-Core::MemoryManager::ManagedMinimum);
+#endif
   next->gpu->SubmitGfx(Libraries::GnmDriver::InitSequence350,{});next->drain();
   context=std::move(next);std::fprintf(stderr,"T8B_INIT arena_backing=%zu synchronous=1 InitSequence350=complete\n",guest_size);return 0;
  }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
@@ -124,6 +159,10 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  return invoke("present",[&]{auto& c=active();require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.drain();
   const auto& r=*c.buffers[index];VideoCore::TextureCache::ImageDesc desc(r.group,r.address);
   auto& cache=c.rasterizer->GetTextureCache();auto id=cache.FindImage(desc);cache.UpdateImage(id);
+#if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
+  // Optional diagnostic readback is defined by the native T5 replay adapter, not video_core.
+  native_readback(cache.GetImage(id));
+#endif
   present(cache.GetImage(id),*c.scheduler,*c.swapchain);
   std::fprintf(stderr,"T8B_PRESENT index=%u flip_arg=%llu\n",index,(unsigned long long)flip_arg);
  });
@@ -140,7 +179,9 @@ extern "C" void lift_vc_shutdown(){
  if(context){try{context->drain();require(context->instance->GetDevice().waitIdle()==vk::Result::eSuccess,"shutdown device idle failed");}
  catch(const std::exception& error){log_error("shutdown",error.what());}context.reset();}
  clear_arena();Common::Log::Flush();std::fflush(nullptr);
+ #ifdef __SWITCH__
  if(FILE* log=std::fopen("sdmc:/me1/t8-upstream.log","a")){if(::fsync(fileno(log))!=0)std::fprintf(stderr,"T8B_ERROR shutdown log fsync failed\n");std::fclose(log);}
+ #endif
 }
 
 #endif // !T8B_SUBMIT_TEST

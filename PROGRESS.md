@@ -2497,3 +2497,11 @@ bank PASS,nm -u empty; archive32,959 defined/312 SDK externals. No execution/gam
 NRO/FTP or integration changes; accepted standalone SHA unchanged. Pairing of
 independently compacted DCB/CCB arrays and live arena mapping contract need review
 before integration. Details: docs/t8b-library-firstcut.md, evidence out/e3-t8b-library-20261123.
+
+E3 native T8b execution: tests/t8b_native/README.md documents real six-operation
+flip2268 replay exit0 against existing f952/T5 native objects (no libounce/FIFO).
+PNG and traces in out/e3-t8b-native-20261123. Native backend compiles alongside
+unchanged Switch branch (ARM TU PASS). Discovered VideoOut format reinterpretation
+gap in direct blit: primary storage PNG swaps R/B relative to T5; separate diagnostic
+VideoOut decode differs in111 pixels,max7. Execution PASS is not color-equivalence
+acceptance; no video_core patch,NRO or integration/me1 changes.
