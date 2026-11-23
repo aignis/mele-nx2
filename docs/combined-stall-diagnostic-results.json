@@ -1,0 +1,43 @@
+{
+  "status": "REVIEW_ONLY_NOT_TRANSFERRED",
+  "build_id": "ME1-STALL-959b44bcf4c5905b",
+  "package": "out/combined-stall-nro-review-v1",
+  "base_observer_commit": "89272a7",
+  "nro_sha256": "72fcd3e7b4b969dbacd637f37c534ffdf368e4df497f4e27e79b539d4090903c",
+  "nro_bytes": 179847224,
+  "review_manifest_sha256": "35c7e5ebfd2b0701cff162c18a3c4a4bbe47e039c5db2d079139cb2c8283aeca",
+  "sealed_artifacts": 920,
+  "guide_sha256": "9a521105a0cfb5e7119b34d5bbe4449dc62d004bc2fc61f915108e23b8294fbf",
+  "link_guard": {
+    "status": "PASS",
+    "explicit_cpu_abi": true,
+    "load_files": 537,
+    "archive_members": 575,
+    "cpu_objects": 468
+  },
+  "preservation": {
+    "corpus_identical_objects": 466,
+    "renderer_identical_objects": 13,
+    "gcn_archive_identical": true,
+    "original_sealed_artifacts_unchanged": 896,
+    "delivery_resource_files_identical": 3
+  },
+  "controls": {
+    "observer_arm64_qemu": 5,
+    "candidate_negative": 16,
+    "pair_positive": 3,
+    "pair_negative": 21,
+    "static_postlink_accessor_and_timer": "PASS"
+  },
+  "quota": 1000,
+  "spin_yield": 0,
+  "renderer": "historical local replay, not upstream f952",
+  "limits": [
+    "No Horizon execution or transfer",
+    "CPU rc failure and worker busy/invalid are unknown, never scoring",
+    "Sequential non-atomic observations; SD IO can perturb",
+    "No current PC, active HLE, OS worker state or proof of GPU idle",
+    "No full menu, frame, 60 fps or complete-game PASS"
+  ],
+  "local_evidence": "out/combined-stall-nro-preflight-20261123"
+}

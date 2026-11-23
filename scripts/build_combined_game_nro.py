@@ -2,13 +2,17 @@
 import argparse,hashlib,json,os,shutil,subprocess,sys,re
 from pathlib import Path
 import cpu_abi,link_guard,check_nro
-p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--stall-observer',action='store_true');a=p.parse_args()
 root=Path(__file__).resolve().parents[1];out=a.out.resolve();out.mkdir(exist_ok=False,parents=True)
 h=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def git_head():
  dotgit=root/'.git'
  gitdir=dotgit.read_text().strip().removeprefix('gitdir: ') if dotgit.is_file() else str(dotgit)
- if re.match(r'^[A-Za-z]:/',gitdir):gitdir='/mnt/'+gitdir[0].lower()+gitdir[2:]
+ if re.match(r'^[A-Za-z]:/',gitdir):
+  # Windows worktrees have Windows commondir paths; use their native Git.
+  native=shutil.which('git.exe') or '/mnt/c/Program Files/Git/cmd/git.exe'
+  winroot=subprocess.check_output(['wslpath','-w',str(root)],text=True).strip()
+  return subprocess.check_output([native,'-C',winroot,'rev-parse','HEAD'],text=True).strip()
  return subprocess.check_output(['git','--git-dir='+gitdir,'rev-parse','HEAD'],cwd=root,text=True).strip()
 base=root.parent/'cpu-link-fp-integrated';jt=root.parent/'jump-table-recovery';directed=root.parent/'runtime-thread-sd-review-v3'
 old=json.loads((base/'guard-v2/link-manifest.json').read_text());oldwd=Path(old['cwd'])
@@ -18,7 +22,9 @@ for folder in ['runtime/switch/source','runtime/bare','runtime/host','scripts','
   if f.is_file() and f.suffix in ('.c','.cpp','.h','.S','.sed','.py'):
    inputs[str(f.relative_to(root))]=h(f)
 inputs['runtime/switch/Makefile.runtime-lift']=h(root/'runtime/switch/Makefile.runtime-lift')
-build_id='ME1-COMBINED-'+hashlib.sha256(json.dumps({'sources':inputs,'corpus_manifest':h(jt/'review-manifest.json'),'quota':1000},sort_keys=True).encode()).hexdigest()[:16]
+identity={'sources':inputs,'corpus_manifest':h(jt/'review-manifest.json'),'quota':1000}
+if a.stall_observer:identity['diagnostic']='LIFT_STALL_OBSERVER-v1'
+build_id=('ME1-STALL-' if a.stall_observer else 'ME1-COMBINED-')+hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()[:16]
 (out/'build-id.txt').write_text(build_id+'\n');build=out/'objects';build.mkdir();logs=out/'logs';logs.mkdir();commands=[]
 def run(cmd,name,cwd=build,expect=0):
  cmd=list(map(str,cmd));commands.append({'cmd':cmd,'cwd':str(cwd),'log':name});r=subprocess.run(cmd,cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);(logs/(name+'.txt')).write_bytes(r.stdout)
@@ -45,6 +51,7 @@ for name in keep:
  src=oldwd/name;assert h(src)==old['after']['files'][name]['sha256'];shutil.copyfile(src,build/name)
 defines='-DLIFT_NOLOG -DLIFT_YIELD_QUOTA=1000 -DLIFT_COMBINED_REVIEW -DLIFT_BUILD_HASH="'+build_id+'"'
 # Make passes CFLAGS through a shell, retain quotes at that boundary.
+if a.stall_observer:defines+=' -DLIFT_STALL_OBSERVER'
 defines=defines.replace('"','\\"')
 run(['make','-j8','-f',root/'runtime/switch/Makefile.runtime-lift','TOPDIR='+str(root/'runtime/switch'),'DEPSDIR='+str(build),'BUILD='+build.name,'GFX=1','GFX_TARGET='+build_id,'HEAP=1','NORING=1','SPIN_YIELD=0','CORPUS_RSP='+str(rsp),'DEFINES='+defines,'DUMP_ME1=/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1']+rebuild,'compile')
 abi=cpu_abi.require(objects+[build/'bare_guest_context.o',build/'bare_guest_context_asm.o']);(out/'cpu-abi.json').write_text(json.dumps(abi,indent=2))
@@ -82,5 +89,5 @@ for rel,digest in inputs.items():
  src=root/rel;assert h(src)==digest;dst=sources/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst)
 for f in build.iterdir():
  if f.suffix in ('.c','.S','.d','.txt'):shutil.copyfile(f,sources/f.name)
-manifest={'build_id':build_id,'git':git_head(),'sources':inputs,'commands':commands,'quota':1000,'spin_yield':0,'liveness':'on','renderer':'historical linked objects unchanged','nro':{'path':str(nro),'sha256':h(nro)},'jump_tables_commit':'22786c64418cfda61c44bbfc6aea6abd336e2d7f','prerequisites':{str(f):h(f) for f in [jt/'review-manifest.json',directed/'review-manifest.json',base/'guard-v2/link-manifest.json']},'transferred':False,'promoted':False}
+manifest={'build_id':build_id,'git':git_head(),'sources':inputs,'commands':commands,'quota':1000,'spin_yield':0,'liveness':'on','renderer':'historical linked objects unchanged','nro':{'path':str(nro),'sha256':h(nro)},'jump_tables_commit':'22786c64418cfda61c44bbfc6aea6abd336e2d7f','prerequisites':{str(f):h(f) for f in [jt/'review-manifest.json',directed/'review-manifest.json',base/'guard-v2/link-manifest.json']},'transferred':False,'promoted':False,'stall_observer':a.stall_observer}
 (out/'build-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');print('COMBINED_BUILD_PASS',build_id,h(nro),flush=True)
