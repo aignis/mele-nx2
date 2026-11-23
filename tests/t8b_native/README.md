@@ -1,3 +1,7 @@
+Current recipe and corrected backend validation: [COLOR_DRAIN.md](COLOR_DRAIN.md).
+The following is the historical ab070088 run3 checkpoint; its reported format gap
+is now fixed and its old helper PNGs are not used for current acceptance.
+
 # Native execution of the six real T8b ABI functions
 
 PASS for execution, with an observed presentation-format defect (below). This

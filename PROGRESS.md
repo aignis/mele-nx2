@@ -2505,3 +2505,13 @@ unchanged Switch branch (ARM TU PASS). Discovered VideoOut format reinterpretati
 gap in direct blit: primary storage PNG swaps R/B relative to T5; separate diagnostic
 VideoOut decode differs in111 pixels,max7. Execution PASS is not color-equivalence
 acceptance; no video_core patch,NRO or integration/me1 changes.
+
+E3 backend VideoOut color/drain closure: GPU format reinterpretation/copy replaces
+raw-storage blit; unconditional per-submit device wait implements #440. Real PC
+six-function trials flip2268/1686 exit0, direct C++ PNGs visually match T5 palette;
+RGB diffs164(max10)/21(max1),no normalization. Post-return guest DCB poisoning leaves
+same-render PNG bit-identical; physical-alias target rewrite stays cached after
+unrelated invalidate and becomes uniform gray after target invalidate,both fixtures.
+ARM compile/archive/six-symbol link PASS,zero undefined. Recipe/evidence/limits:
+tests/t8b_native/COLOR_DRAIN.md,out/e3-t8b-color-20261123. No video_core,integration,
+NRO or FTP changes; accepted standalone intact.
