@@ -1,0 +1,135 @@
+"""Generate explicit Switch-only host bridges from pristine f952; do not edit T5."""
+from pathlib import Path
+import difflib,json,shutil,re
+root=Path.home()/'e3-t8-videocore-20261123';u=Path.home()/'e3-t5-f952-20261123/upstream';inc=root/'include';src=root/'src';patch=[]
+def save(rel,text):
+ dest=(src/rel if rel.endswith('.cpp') else inc/rel);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(text)
+ original=u/'src'/rel
+ if original.exists():patch.extend(difflib.unified_diff(original.read_text().splitlines(True),text.splitlines(True),fromfile='a/src/'+rel,tofile='b/src/'+rel))
+def switch(rel,text):save(rel,'#ifdef __SWITCH__\n'+text+'\n#else\n'+(u/'src'/rel).read_text()+'\n#endif\n')
+# Plain captured VideoOut ABI declarations; no PC Asio event-loop backend.
+x=(u/'src/core/libraries/kernel/equeue.h').read_text();a=x.index('namespace Libraries::Kernel {');b=x.index('struct EqueueEvent {',a)
+switch('core/libraries/kernel/equeue.h','#pragma once\n#include "common/types.h"\n'+x[a:b]+'\n}\n')
+x=(u/'src/common/rdtsc.h').read_text();x=x.replace('mrs %0, cntvct_el0','mrs %0, cntpct_el0');switch('common/rdtsc.h',x)
+switch('sdl_window.h','''#pragma once
+#include "common/types.h"
+struct NWindow;
+extern "C" NWindow* nwindowGetDefault(void);
+namespace Frontend {
+enum class WindowSystemType:u8 {Headless,Switch,Windows,X11,Wayland,Metal};
+// Compatibility spelling only: no SDL implementation or ImGui dependency.
+struct WindowSDL {
+ u32 width=1920,height=1080;NWindow* nwindow=nwindowGetDefault();
+ struct Info {WindowSystemType type=WindowSystemType::Switch;};
+ Info GetWindowInfo()const{return {};}
+ u32 GetWidth()const{return width;}u32 GetHeight()const{return height;}
+};
+}
+''')
+switch('video_core/page_manager.cpp','''#include <cstdio>
+#include "video_core/page_manager.h"
+namespace VideoCore {
+struct PageManager::Impl{};
+static void explicit_tracking(){static const bool once=[]{std::fprintf(stderr,"T8 PageManager explicit tracking: no recoverable traps\\n");return true;}();(void)once;}
+PageManager::PageManager(Vulkan::Rasterizer*):impl(std::make_unique<Impl>()){explicit_tracking();}
+PageManager::~PageManager()=default;
+void PageManager::OnGpuMap(VAddr,size_t){}
+void PageManager::OnGpuUnmap(VAddr,size_t){}
+template<bool track>void PageManager::UpdatePageWatchers(VAddr,u64)const{}
+template<bool track,bool read>void PageManager::UpdatePageWatchersForRegion(VAddr,RegionBits&)const{}
+template void PageManager::UpdatePageWatchers<true>(VAddr,u64)const;
+template void PageManager::UpdatePageWatchers<false>(VAddr,u64)const;
+template void PageManager::UpdatePageWatchersForRegion<true,true>(VAddr,RegionBits&)const;
+template void PageManager::UpdatePageWatchersForRegion<true,false>(VAddr,RegionBits&)const;
+template void PageManager::UpdatePageWatchersForRegion<false,true>(VAddr,RegionBits&)const;
+template void PageManager::UpdatePageWatchersForRegion<false,false>(VAddr,RegionBits&)const;
+}
+''')
+for rel in ['video_core/renderer_vulkan/vk_instance.cpp','video_core/renderer_vulkan/vk_scheduler.cpp','video_core/renderer_vulkan/vk_swapchain.cpp']:
+ x=(u/'src'/rel).read_text();x=re.sub(r'#include "imgui/[^"\n]+"','',x)
+ # Remove only standalone frontend lifecycle callbacks; no GCN/render state changes.
+ x=x.replace('    ImGui::Core::Shutdown(GetDevice());','').replace('    ImGui::Core::TextureManager::Submit();','').replace('    ImGui::Core::Initialize(instance, window, image_count, surface_format.format);','')
+ x=re.sub(r'    ImGui::Core::OnSurfaceFormatChange\([^;]+;','',x,flags=re.S)
+ switch(rel,x)
+rel='video_core/renderer_vulkan/vk_platform.cpp';x=(u/'src'/rel).read_text();a=x.index('// Include the vulkan platform specific header');b=x.index('#include <vector>',a);x=x[:a]+'#define VK_USE_PLATFORM_VI_NN\n'+x[b:]
+a=x.index('    const auto& window_info =');b=x.index('\n}',a);x=x[:a]+'''    const VkViSurfaceCreateInfoNN info{VK_STRUCTURE_TYPE_VI_SURFACE_CREATE_INFO_NN,nullptr,0,emu_window.nwindow};
+    const auto create=reinterpret_cast<PFN_vkCreateViSurfaceNN>(vkGetInstanceProcAddr(VkInstance(instance),"vkCreateViSurfaceNN"));
+    ASSERT_MSG(create,"VK_NN_vi_surface unavailable");VkSurfaceKHR surface{};
+    const auto rc=create(VkInstance(instance),&info,nullptr,&surface);
+    ASSERT_MSG(rc==VK_SUCCESS,"VI surface failed {}",int(rc));return vk::SurfaceKHR(surface);'''+x[b:]
+x=x.replace('    switch (window_type) {','    switch (window_type) {\n    case Frontend::WindowSystemType::Switch: extensions.push_back(VK_NN_VI_SURFACE_EXTENSION_NAME);break;',1)
+x=x.replace('namespace Vulkan {','extern \"C\" VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL vkGetInstanceProcAddr(VkInstance,const char*);\nnamespace Vulkan {',1)
+x=x.replace('    static vk::detail::DynamicLoader dl;\n    VULKAN_HPP_DEFAULT_DISPATCHER.init(\n        dl.getProcAddress<PFN_vkGetInstanceProcAddr>("vkGetInstanceProcAddr"));','    VULKAN_HPP_DEFAULT_DISPATCHER.init(&vkGetInstanceProcAddr);')
+switch(rel,x)
+
+project=Path(__file__).resolve().parents[1]
+for f in (project/'renderer/switch_videocore/include').rglob('*.h'):
+ dest=inc/f.relative_to(project/'renderer/switch_videocore/include');dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,dest)
+# Only guest address APIs, never command-header/mapped GPU host pointer casts.
+for rel in ['video_core/amdgpu/pm4_cmds.h','video_core/amdgpu/regs_shader.h']:
+ x=(u/'src'/rel).read_text()
+ if rel.endswith('pm4_cmds.h'):
+  x=x.replace('std::bit_cast<T>(', 'T8::GuestCast<T>(').replace('reinterpret_cast<T>(', 'T8::GuestCast<T>(').replace('reinterpret_cast<T*>(', 'T8::GuestCast<T*>(').replace('std::bit_cast<bool*>(', 'T8::GuestCast<bool*>(')
+ else:x=x.replace('std::bit_cast<T>(address << 8)','T8::GuestCast<T>(address << 8)')
+ switch(rel,x)
+changes={
+ 'shader_recompiler/params.h': [('return reinterpret_cast<VAddr>(code.data());','return T8::GuestOffset(code.data());')],
+ 'video_core/buffer_cache/buffer_cache.cpp': [('std::bit_cast<u32*>(address)','T8::GuestCast<u32*>(address)'),('std::bit_cast<void*>(dst)','T8::GuestCast<void*>(dst)'),('std::bit_cast<void*>(src)','T8::GuestCast<void*>(src)')],
+ 'video_core/texture_cache/texture_cache.cpp': [('std::bit_cast<u8*>(image.info.guest_address)','T8::GuestCast<u8*>(image.info.guest_address)')],
+ 'video_core/renderer_vulkan/vk_rasterizer.cpp': [('reinterpret_cast<float*>(buf0.base_address)','T8::GuestCast<float*>(buf0.base_address)')],
+ 'video_core/renderer_vulkan/vk_shader_hle.cpp': [('reinterpret_cast<const CopyShaderControl*>(ctl_buf_sharp.base_address)','T8::GuestCast<const CopyShaderControl*>(ctl_buf_sharp.base_address)')],
+ 'shader_recompiler/info.h': [('reinterpret_cast<const u32*>(VAddr(base) & 0xFFFFFFFFFFFFULL)','T8::GuestCast<const u32*>(VAddr(base) & 0xFFFFFFFFFFFFULL)'),('reinterpret_cast<TessellationDataConstantBuffer*>(tess_constants_addr)','T8::GuestCast<TessellationDataConstantBuffer*>(tess_constants_addr)')],
+}
+for rel,pairs in changes.items():
+ x=(u/'src'/rel).read_text()
+ for old,new in pairs:
+  assert old in x,(rel,old);x=x.replace(old,new)
+ switch(rel,x)
+x=(u/'externals/sirit/include/sirit/sirit.h').read_text().replace('#include <unordered_set>','#include <set>').replace('std::unordered_set<std::string> extensions;','std::set<std::string> extensions;').replace('std::unordered_set<spv::Capability> capabilities;','std::set<spv::Capability> capabilities;')
+dest=inc/'sirit/sirit.h';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(x)
+rel='shader_recompiler/backend/spirv/spirv_emit_context.cpp';x=(u/'src'/rel).read_text()
+pairs=[('''            const Id ptr{OpAccessChain(TypePointer(spv::StorageClass::PushConstant, U32[1]),
+                                       push_data_block, ConstU32(PushData::BufSizeIndex),
+                                       ConstU32(buffer.binding))};''','''            const Id ptr_type{TypePointer(spv::StorageClass::PushConstant, U32[1])};
+            const Id size_index{ConstU32(PushData::BufSizeIndex)};
+            const Id binding_index{ConstU32(buffer.binding)};
+            const Id ptr{OpAccessChain(ptr_type, push_data_block, size_index, binding_index)};'''),('''        const Id ptr{OpAccessChain(TypePointer(spv::StorageClass::PushConstant, U32[1]),
+                                   push_data_block, ConstU32(half), ConstU32(comp))};''','''        const Id ptr_type{TypePointer(spv::StorageClass::PushConstant, U32[1])};
+        const Id half_index{ConstU32(half)};
+        const Id comp_index{ConstU32(comp)};
+        const Id ptr{OpAccessChain(ptr_type, push_data_block, half_index, comp_index)};''')]
+for index,(old,new) in enumerate(pairs):
+ if index==0 and old not in x:
+  assert 'ConstU32(PushData::BufSizeIndex)' not in x  # f952 has no later buffer-size path
+  continue
+ assert old in x,'deterministic expression missing';x=x.replace(old,new)
+switch(rel,x)
+
+# Explicit CPU-write invalidation replaces page-fault notifications for PM4 writes.
+rel='video_core/amdgpu/liverpool.cpp';x=(u/'src'/rel).read_text()
+old='                    std::memcpy(address, write_data->data, data_size);'
+assert old in x
+x=x.replace(old,old+'\n                    if(rasterizer)rasterizer->InvalidateMemory(write_data->Address<VAddr>(),data_size);')
+old='[](void* address, u64 data, u32 num_bytes) {'
+assert x.count(old)==2
+x=x.replace(old,'[this](void* address, u64 data, u32 num_bytes) {')
+old='                        memcpy(address, &data, num_bytes);\n                    }'
+assert x.count(old)==1
+x=x.replace(old,old+'\n                    if(rasterizer)rasterizer->InvalidateMemory(T8::GuestOffset(address),num_bytes);')
+old='                            memcpy(address, &data, num_bytes);\n                        }'
+assert x.count(old)==1
+x=x.replace(old,old+'\n                        if(rasterizer)rasterizer->InvalidateMemory(T8::GuestOffset(address),num_bytes);')
+switch(rel,x)
+
+# Optional debug naming must not call a null device dispatch entry on OunceVK.
+rel='video_core/renderer_vulkan/vk_platform.h';x=(u/'src'/rel).read_text()
+old='    const vk::DebugUtilsObjectNameInfoEXT name_info = {'
+assert x.count(old)==1
+x=x.replace(old,'    if(!VULKAN_HPP_DEFAULT_DISPATCHER.vkSetDebugUtilsObjectNameEXT)return;\n'+old)
+switch(rel,x)
+(root/'switch-host-bridges.patch').write_text(''.join(patch));print('overlay generated',len(patch),'diff lines')
+
+# Full SRT analysis and interpreter shared with diagnostic PC builds.
+from t8_srt_overlay import generate
+generate(u,save)
+(root/'switch-host-bridges.patch').write_text(''.join(patch))
