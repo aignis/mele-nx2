@@ -40,3 +40,47 @@ uint64_t lift_fast_wcscmp(uint8_t *guest, uint64_t a, uint64_t b, uint64_t unuse
     }
     return 0;
 }
+
+/* Tier 2 counts only calls actually served by a native wrapper. */
+unsigned long long lift_tier2_counts[7];
+#define TIER2_COUNT(i) __atomic_fetch_add(&lift_tier2_counts[(i)], 1, __ATOMIC_RELAXED)
+extern int me1_current_slot(void) __attribute__((weak));
+extern void me1_time_yield(uint64_t) __attribute__((weak));
+extern void lift_hle_enter(void) __attribute__((weak));
+extern void lift_hle_leave(void) __attribute__((weak));
+uint64_t lift_fast_threadid(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
+    (void)g;(void)a;(void)b;(void)c;
+    if (!me1_current_slot) return UINT64_MAX;
+    uint64_t id=(uint64_t)(0x100+me1_current_slot()); TIER2_COUNT(0); return id;
+}
+uint64_t lift_fast_timecounter(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
+    (void)g;(void)a;(void)b;(void)c;
+    if (!me1_time_yield || !lift_hle_enter || !lift_hle_leave) return UINT64_MAX;
+    lift_hle_enter();
+    uint64_t value;
+#if defined(__SWITCH__)
+    __asm__ volatile("mrs %0, cntpct_el0" : "=r"(value));
+#else
+    __asm__ volatile("mrs %0, cntvct_el0" : "=r"(value));
+#endif
+    me1_time_yield(value); lift_hle_leave(); TIER2_COUNT(1); return value;
+}
+uint64_t lift_fast_memcmp(uint8_t *g,uint64_t a,uint64_t b,uint64_t n) {
+    TIER2_COUNT(4);
+    if (!fast_gok(a,n) || !fast_gok(b,n)) return 0;
+    for (uint64_t i=0;i<n;i++) if (g[a+i]!=g[b+i]) return (uint64_t)((int)g[a+i]-(int)g[b+i]);
+    return 0;
+}
+uint64_t lift_fast_strlen(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
+    (void)b;(void)c; if (!fast_gok(a,1)) { TIER2_COUNT(5); return 0; }
+    uint64_t limit=FAST_GUEST_SIZE-a; if (limit>0x100000) limit=0x100000;
+    for (uint64_t i=0;i<limit;i++) if (!g[a+i]) { TIER2_COUNT(5); return i; }
+    if (limit<0x100000) return UINT64_MAX;
+    TIER2_COUNT(5); return limit;
+}
+uint64_t lift_fast_wcslen(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
+    (void)b;(void)c; if (!fast_gok(a,2)) { TIER2_COUNT(6); return 0; }
+    uint64_t limit=(FAST_GUEST_SIZE-a)/2; if (limit>0x100000) limit=0x100000;
+    for (uint64_t i=0;i<limit;i++) { uint16_t ch; memcpy(&ch,g+a+i*2,2); if (!ch) { TIER2_COUNT(6); return i; } }
+    TIER2_COUNT(6); return limit;
+}

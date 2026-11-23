@@ -395,6 +395,13 @@ extern uint64_t lift_fast_wcscmp(uint8_t *,uint64_t,uint64_t,uint64_t);
 extern uint64_t lift_fast_heap_malloc(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
 extern uint64_t lift_fast_heap_free(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
 extern int lift_heap_stats_on __attribute__((weak));
+extern uint64_t lift_fast_threadid(uint8_t *,uint64_t,uint64_t,uint64_t);
+extern uint64_t lift_fast_timecounter(uint8_t *,uint64_t,uint64_t,uint64_t);
+extern uint64_t lift_fast_memcmp(uint8_t *,uint64_t,uint64_t,uint64_t);
+extern uint64_t lift_fast_strlen(uint8_t *,uint64_t,uint64_t,uint64_t);
+extern uint64_t lift_fast_wcslen(uint8_t *,uint64_t,uint64_t,uint64_t);
+extern uint64_t lift_fast_heap_realloc(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+extern uint64_t lift_fast_heap_calloc(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
 #define FAST_TABLE_SIZE 8192u
 uintptr_t lift_fast_tbl[FAST_TABLE_SIZE];
 uint64_t lift_fast_plt_base, lift_fast_tbl_count;
@@ -407,6 +414,8 @@ static void lift_fast_init(void) {
         if (me1_import_map[i].guest_entry < lift_fast_plt_base)
             lift_fast_plt_base=me1_import_map[i].guest_entry;
     if (lift_fast_plt_base == UINT64_MAX || (lift_fast_plt_base & 15)) return;
+    const char *tier2_env=getenv("ME1_FAST_TIER2");
+    int tier2=tier2_env && tier2_env[0]=='1' && !tier2_env[1];
     for (size_t i=0;i<me1_import_map_count;i++) {
         const Me1Import *m=&me1_import_map[i];
         if (m->guest_entry < lift_fast_plt_base || ((m->guest_entry-lift_fast_plt_base)&15)) continue;
@@ -419,6 +428,13 @@ static void lift_fast_init(void) {
         else if (!strcmp(m->resolved_name,"wcscmp")) f=lift_fast_wcscmp;
         else if (!strcmp(m->resolved_name,"malloc")) {f=lift_fast_heap_malloc; heap=1;}
         else if (!strcmp(m->resolved_name,"free")) {f=lift_fast_heap_free; heap=1;}
+        else if (tier2 && (!strcmp(m->resolved_name,"scePthreadGetthreadid") || !strcmp(m->resolved_name,"pthread_getthreadid_np"))) {f=lift_fast_threadid; heap=1;}
+        else if (tier2 && !strcmp(m->resolved_name,"sceKernelGetProcessTimeCounter")) {f=lift_fast_timecounter; heap=1;}
+        else if (tier2 && !strcmp(m->resolved_name,"realloc")) {f=lift_fast_heap_realloc; heap=1;}
+        else if (tier2 && !strcmp(m->resolved_name,"calloc")) {f=lift_fast_heap_calloc; heap=1;}
+        else if (tier2 && !strcmp(m->resolved_name,"memcmp")) f=lift_fast_memcmp;
+        else if (tier2 && !strcmp(m->resolved_name,"strlen")) {f=lift_fast_strlen; heap=1;}
+        else if (tier2 && !strcmp(m->resolved_name,"wcslen")) f=lift_fast_wcslen;
         if (f && !((uintptr_t)f & 3)) lift_fast_tbl[index]=(uintptr_t)f|heap;
         if (index+1>lift_fast_tbl_count) lift_fast_tbl_count=index+1;
     }

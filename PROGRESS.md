@@ -2013,3 +2013,15 @@ under shared root and integration worktree),179769400B,SHA above. Validates
 CPU ceiling build, ABI2/generic-yield input ISA, Switch2 container and forbidden
 instruction absence; Horizon untested. Hold for Investigator review and paired
 GFX completion. GFX NRO unavailable; link/dependency review pending.
+
+## T7d: Tier 2 HLE fast-path (23-nov-2026)
+
+Rama desde `6851d2395d687a4de26fae7b2f3333cd0cb35766`. `ME1_FAST_TIER2=1` habilita threadid, contador de tiempo, realloc, calloc, memcmp, strlen y wcslen sobre las mismas guardas de Tier 1. Se preservan la cesion del contador de tiempo, el ID de la fibra activa, el resultado unsigned de memcmp y `realloc(p,0)`; las peticiones de heap no admitidas vuelven al camino lento. El trampolin generado conserva q0-q7, NZCV y la alineacion de pila. Mutex queda fuera.
+
+A/B ext4 aislado en `~/e2-t7d`: base 558,360 s / flip 3259; Tier 2 551,179 s / flip 3300. Una muestra por variante: 1,013x en razon de tiempos (1,29 % menos), con recorridos no identicos; no es una medida de consola. Ambas variantes usaron FAST de Tier 1, CROSS cada 5 s (14 pulsaciones), misma imagen y los mismos 466 objetos de corpus, sin otro QEMU observado. Cero UNMAPPED/BAD_FREE/STACK_CHK y ningun intervalo de 60 s con bloques y flips planos. El perfilador de HLE lentos y los contadores anaden coste a ambas variantes.
+
+Tier 2: threadid 588800; timecounter 1079111; realloc 152189; calloc 79504; memcmp 242674; strlen 335338; wcslen 890875. El contador global fast incluye ambas tiers. Los 10 HLE lentos restantes, por numero de retornos: `_Towctrans` 3370170; `abs` 3002612; `cos` 783360; `sin` 783360; `scePthreadMutexUnlock` 728582; `scePthreadMutexLock` 725677; `wcsstr` 695213; `pthread_mutex_lock` 442375; `pthread_mutex_unlock` 442375; `strncasecmp` 189686.
+
+Comandos, semantica y limites en `tests/e2_t7d/README.md`; resultados, hashes y perfil completos en `docs/e2-t7d-gate-20261123.json` y `~/e2-t7d/verified-tier2-results.json`. Los datos y el ELF de los ensayos permanecen en `~/e2-t7d/{base-clean,tier2-final}`. El backend T8b aun no esta en esta base: sus hooks de invalidacion deben cubrir estos nuevos caminos de heap antes de combinar ambas entregas. No se enlazo NRO.
+
+Validacion posterior: `tests/e2_t7d/run.sh` PASS para contratos y bordes, tabla on/off, trampolin con q0/q7 forzados a cambiar, NZCV y x26/x27/x28, y dos fibras reales que llaman al contador y al ID a traves del trampolin. Regresion `tests/e2_fast_libc/run.sh` PASS. `tests/e2_t7d/check_switch.sh` compilo las unidades y el trampolin con devkitA64, `cortex-a78c+crypto`, `-mtp=soft -fPIE`; barrido de instrucciones y registros de sistema PASS, con CNTPCT y sin CNTVCT ni las otras instrucciones prohibidas. La prueba de fibras no acredita comportamiento Horizon.

@@ -82,6 +82,21 @@ uint64_t lift_fast_heap_free(uint8_t *base, uint64_t p, uint64_t unused1, uint64
     return 0;
 }
 
+extern unsigned long long lift_tier2_counts[7];
+uint64_t lift_fast_heap_realloc(uint8_t *base, uint64_t p, uint64_t n, uint64_t unused) {
+    (void)unused;
+    if (base != guest || !g_ready || !lift_heap_enabled || lift_heap_stats_on) return UINT64_MAX;
+    if (p && !lift_heap_usable_size(&g_heap,p)) return UINT64_MAX;
+    uint64_t result = lift_heap_realloc(&g_heap,p,n);
+    __atomic_fetch_add(&lift_tier2_counts[2],1,__ATOMIC_RELAXED); return result;
+}
+uint64_t lift_fast_heap_calloc(uint8_t *base, uint64_t n, uint64_t size, uint64_t unused) {
+    (void)unused;
+    if (base != guest || !g_ready || !lift_heap_enabled || lift_heap_stats_on) return UINT64_MAX;
+    uint64_t result = lift_heap_calloc(&g_heap,n,size);
+    __atomic_fetch_add(&lift_tier2_counts[3],1,__ATOMIC_RELAXED); return result;
+}
+
 /* a[5]=rdi a[4]=rsi a[3]=rdx a[2]=rcx (shim_args order of host_shim_hit). Returns 1 if the call was served. */
 int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     if (!lift_heap_enabled || !name) return 0;
