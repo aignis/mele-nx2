@@ -1,0 +1,5 @@
+# Switch 2 unaligned acquire/release probe
+
+Build with `DEVKITPRO=/opt/devkitpro DEVKITA64=/opt/devkitpro/devkitA64 make -C probe/lse2`. The output is `dist/me1-lse2-probe.nro`. The probe uses the stock libounce heap initialization and the loader-provided heap override, as required by #19; it does not call `svcSetHeapSize` itself. The library's unused fallback contains that call if there is no loader override. It does not initialize a console or read EL1 registers.
+
+The aligned 16/32/64-bit LDAPRH/LDAPr/STLRH/STLR cases run first. Then each operation runs at every odd offset that fits wholly in the aligned 16-byte buffer (40 cases total). The same SD descriptor writes and fsyncs `BEFORE` and `AFTER` for each case. A lone durable `BEFORE` identifies the instruction being attempted when execution stopped, but does not alone prove the cause was an alignment fault. After a crash, launch the NRO again: it skips all cases with a complete `BEFORE` and continues to the next; repeat until `DONE`. Move or delete `sdmc:/me1/lse2-probe.log` before a new series. Keep the log for diagnosis; a partial line causes a safe stop.
