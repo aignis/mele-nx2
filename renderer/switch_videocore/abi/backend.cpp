@@ -22,6 +22,7 @@
 #include "t8_dirty_check.h"
 #include "common/elf_info.h"
 #include "common/logging/log.h"
+#include "common/path_util.h"
 #include "core/memory.h"
 #include "core/libraries/gnmdriver/gnmdriver_init.h"
 #include "core/libraries/videoout/driver.h"
@@ -231,12 +232,48 @@ extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
 }
 extern "C" void lift_vc_shutdown(){
  std::scoped_lock lock(api_mutex);
- if(context){try{context->drain();require(context->instance->GetDevice().waitIdle()==vk::Result::eSuccess,"shutdown device idle failed");}
- catch(const std::exception& error){log_error("shutdown",error.what());}context.reset();}
+ if(context){
+  try{
+   context->drain();
+   require(context->instance->GetDevice().waitIdle()==vk::Result::eSuccess,"shutdown device idle failed");
+   if(context->rasterizer){
+    auto& pcache=context->rasterizer->GetPipelineCache();
+    pcache.Sync();
+#if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
+    const auto vk_handle=pcache.Handle();
+    if(vk_handle){
+     auto [rc,blob]=context->instance->GetDevice().getPipelineCacheData(vk_handle);
+     if(rc==vk::Result::eSuccess && blob.size()>=32){
+      std::filesystem::path cache_dir;
+#ifdef __SWITCH__
+      cache_dir=Common::FS::GetUserPath(Common::FS::PathType::CacheDir);
+#else
+      if(const char* env=std::getenv("ME1_T8_CACHE_DIR"); env && *env)cache_dir=std::filesystem::path(env);
+      else cache_dir=Common::FS::GetUserPath(Common::FS::PathType::CacheDir);
+#endif
+      std::error_code ec;
+      std::filesystem::create_directories(cache_dir,ec);
+      const auto dst=cache_dir/"vkpc.bin";
+      const auto tmp=cache_dir/"vkpc.bin.tmp";
+      if(FILE* f=std::fopen(tmp.string().c_str(),"wb")){
+       const bool ok=(std::fwrite(blob.data(),1,blob.size(),f)==blob.size()) && (std::fflush(f)==0) && (::fsync(fileno(f))==0);
+       std::fclose(f);
+       if(ok){
+        std::filesystem::remove(dst,ec);
+        std::filesystem::rename(tmp,dst,ec);
+       }else{
+        std::filesystem::remove(tmp,ec);
+       }
+      }
+     }
+    }
+#endif
+   }
+  }
+  catch(const std::exception& error){log_error("shutdown",error.what());}
+  context.reset();
+ }
  clear_arena();Common::Log::Flush();std::fflush(nullptr);
- #ifdef __SWITCH__
- if(FILE* log=std::fopen("sdmc:/me1/t8-upstream.log","a")){if(::fsync(fileno(log))!=0)std::fprintf(stderr,"T8B_ERROR shutdown log fsync failed\n");std::fclose(log);}
- #endif
 }
 
 #endif // !T8B_SUBMIT_TEST
