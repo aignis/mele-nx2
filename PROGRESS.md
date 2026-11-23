@@ -1990,3 +1990,26 @@ CEILING linked before that write; it is superseded. Both variants now consume
 only the sealed generated tables used by the successful QEMU gate, with
 nonempty-table guards and no regeneration during make -j. No runtime change.
 Both NROs are rebuilt from the newly published build-rule revision below.
+
+
+### Unified NRO delivery paused for review after two GFX link attempts
+
+Published build source0980e89ea47afb96f5e53668c395a5ccffcec01e. Unified QEMU
+ext4 gate and all short tests PASS as above. gcnlib freshly rebuilt with T3/T7c.
+CEILING links and its NRO remains byte-identical to the checked artifact:
+179769400 bytes; SHA b9118d54e632a60cc05e87201929f3f4636f4eadabd02c92ee1c2e0c088d3194;
+check_nro PASS and all five forbidden instruction counts zero.
+GFX has failed twice with missing _shim_* symbols: current sealed shims_gen.c
+has definitions but the GFX shims_gen.o has only shim_table/shim_table_len;
+CEILING object has the definitions. No third retry pending team review, per
+standing instruction after two failures. Evidence and both failure logs:
+out/e1-unified-nro-20261123/{attempt1,attempt2-gfx.log,shim-stale-object-evidence.txt}.
+Both deliverables are NOT ready for transfer; no FTP performed.
+
+### Pendiente de subir ? integration candidates (not yet released)
+
+Local preliminary CEILING: dist/ME1-integration-ceiling.nro (same relative path
+under shared root and integration worktree),179769400B,SHA above. Validates
+CPU ceiling build, ABI2/generic-yield input ISA, Switch2 container and forbidden
+instruction absence; Horizon untested. Hold for Investigator review and paired
+GFX completion. GFX NRO unavailable; link/dependency review pending.
