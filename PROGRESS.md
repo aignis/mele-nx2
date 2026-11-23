@@ -2419,3 +2419,11 @@ Banco ARM/QEMU con dispatch y scheduler/ctx_switch reales:23 checks,858 lecturas
 - Comparador aditivo check_hle_stall_pair.py; comparadores originales intactos. Guia docs/combined-hle-stall-diagnostic-nro.md; mapa guest y simbolos ELF con base de carga necesaria para punteros nativos. Banco ARM/QEMU9ad preservado sin repeticion.
 - Limite: executing_slot=null;9ad no publica ejecutante. HLE se lee despues de tick_end y antes del trailer; activa puede estar suspendida. Crumb/last_indirect historicos, no PC ni causa. No GPU idle, frame, selector ni fase1; COMBINED CPU_PROGRESS_ONLY y ventana8/13 UNKNOWN conservados.
 - Sellado final verificado998 artefactos: review-manifest SHA256 `584b83a8232f9e5b7c8def5db20f939a85fe9d00bfa86138b91032055825a057`. Auditoria PASS contra896 artefactos combinados y candidato STALL inmutables; runtime de9ad exacto, mapa2257 simbolos shim. Revision antes de transferencia pendiente. Commit/push normal y SHA remoto registrados fuera del sello en out/combined-hle-stall-push-verified.json; artefactos pesados fuera de Git.
+
+
+### E1 2026-11-23: ventana Horizon STALL+HLE recuperada
+
+- Dos lecturas del build276b82de35b6b6dc, mismo BOOT/contexto y prefijo exacto; grupos10/17 completos separados69.956428192s. Muestras suficientes para cerrar, comunicado antes del diagnostico. Evidencia out/console/hle-stall-active-read-20261123-115339; REPORT.txt y docs/hle-stall-horizon-active-20261123.md.
+- Comparadores revisados sin cambios: ambos UNKNOWN/salida1 por baseline grupo1 movil; suplemento SELECTED_WINDOW_COMPLETE con offsets originales, no PASS global. Raw/errores550/lecturas del build anterior separados, sin atribucion cruzada.
+- CPU+2198269437 ticks; bloques/HLE/switches/flips/worker estables.49 snapshots HLE validos, lifetime/generacion/payload estables,24 marcos activos en cinco APIs; ejecutante desconocido y fibras suspendidas no prueban causa. COMBINED CPU_PROGRESS_ONLY.
+- Propuesto siguiente corte cooperativo: fases de yield antes/despues de PM4, decision runnable/context switch y cuerpo/epilogo HLE; sin pausa/contexto ni cambios semanticos. Ningun recurso remoto movido; solo documentacion a Git y push verificado al cierre.
