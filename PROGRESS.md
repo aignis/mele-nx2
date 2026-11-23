@@ -2466,3 +2466,18 @@ Machine results/identities:docs/t8-step3b-native-threads-20261123.json;raw logs:
 /home/icasula/e1-step3b-evidence/game-gate/core1-policy/gate/0/{result.json,qemu.log}.
 Generator/backend unchanged;default cooperative remains0;no NRO/FTP/integration
 edits. Step3b is NOT complete or approved for integration.
+
+## E1 Step3b native PM4 pump (24-nov-2026)
+
+Applied Investigator fixes on edf8b0ce (commit 3c93e662): lift_pm4_queue.c parks flip
+WAIT_REG_MEM when lift_wait_concurrent() (native threads never report TH_RUNNABLE), and
+native me1_yield pumps lift_pm4_resume before native_owner_yield. Host lift_sync 12/12 PASS
+(pm4 + negative retained-pm4); aarch64 variant not run (QEMU busy by E2 at the time).
+QEMU ext4 native taskset-c0 gate (ME1_NATIVE_THREADS=1, watchdog 1200 s): FAIL no IME,
+rc124 at 1200.32 s, flips 43 (was 2), 0 WAIT_REG_MEM timeouts, 0 errors/faults/deadlocks,
+127.76M blocks, 54.59M fast calls, 23 native workers. Guest blocks rate collapses after
+~420 s (120.8M -> 127.8M in 780 s) while flips trickle 11->43: root polls usleep(0) at
+0xa47df4 (306) and 0x8fd5f4 (228), slot16 audio usleep(500). Native mode on 1 core is
+starved, not deadlocked. N-core withheld. Raw: /home/icasula/e1-step3b-pump-evidence/
+{gate-results.json,game-gate/core1-policy/gate/0/qemu.log} (log SHA-256 1014a8e6...).
+Step3b still NOT approved for integration; cooperative default unchanged.
