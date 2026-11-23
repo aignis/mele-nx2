@@ -2515,3 +2515,13 @@ unrelated invalidate and becomes uniform gray after target invalidate,both fixtu
 ARM compile/archive/six-symbol link PASS,zero undefined. Recipe/evidence/limits:
 tests/t8b_native/COLOR_DRAIN.md,out/e3-t8b-color-20261123. No video_core,integration,
 NRO or FTP changes; accepted standalone intact.
+
+E3 T8b Switch2 validation driver ready for review,NOT transferred/executed:
+dist/me1-t8b-backend-replay.nro17,526,840 B,SHA256478ee9489a347a4993b9f48ecda8d817887c9ebb697f74d2cfbdfcbf69d8d142;
+fresh c5daa079 library259,785,228 B,SHA25620693095f1ebafa265c2b83dd8a79ad9a869e28f8a8d892e06dd4ee7c54e397e.
+Actual six-symbol ELF link has0 undefined;check_nro PASS,all5 forbidden instructions0.
+Defaults sdmc:/me1/flip_1686.me1cap;driver log sdmc:/me1/t8b-replay.log,core log
+sdmc:/me1/t8-upstream.log. Static frame,+ or viewer timeout30s;per-operation return/
+timing/fsync. Readback unavailable through frozen release six-symbol ABI,logged
+honestly. backend.cpp,video_core,integration and accepted standalone NRO untouched.
+Recipe/limits: docs/t8b-switch2-validation-driver.md;out/e3-t8b-driver-nro-20261123.
