@@ -18,10 +18,5 @@ int64_t mini_sh_call(uint64_t op, uint64_t *block) {
     unsupported("semihosting"); return -1;
 }
 int me1_gnm_dispatch(const char *n, const uint64_t *a, uint64_t *r) { (void)n; (void)a; (void)r; unsupported("gnm"); return 0; }
-int me1_math_dispatch(const char *n, const uint64_t *a, uint64_t *r, uint64_t size) {
-    (void)a; (void)r; (void)size;
-    if (strncmp(n, "scePthread", 10) == 0) return 0; /* not a math import */
-    unsupported("math"); return 0;
-}
 void me1_heapwatch_memcpy(uint64_t dst, uint64_t len, uint64_t site) { (void)dst; (void)len; (void)site; unsupported("heapwatch"); }
 int me1_io_hle(const char *n,const uint64_t *a,uint8_t *g,uint64_t s,uint64_t *r) { (void)a;(void)g;(void)s;(void)r; unsupported(n); return 0; }
