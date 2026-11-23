@@ -2446,3 +2446,23 @@ bridge5;render releases before IO callback. Mock ABI now matches backend
 api_mutex serialization;backend.cpp and gen_fast_trampoline.py unchanged.
 Native launch/FS/callback/join64 and primitive controls pass initial tests;
 SDK/contracts and full1-core thenN-core game gates are pending.
+
+
+## E1 Step3b native gate blocked (23-nov-2026)
+
+Implemented opt-in OS guest launch in cd3b1a0;single backoff correction a1f22d9.
+Contracts:real AArch64 guest threads3/3,host primitives3/3,spin/reentry,30 service,
+24 lock and IO402 checks PASS.23 devkitA64 compilations PASS with0 forbidden
+instructions/0 MRS TPIDR_EL0;source hashes match final runtime.
+Full QEMU/mock T8b native taskset-c0 gate FAIL:no IME at1200.289428s,flip2,
+130072818 blocks,54032483 fast calls,20 worker starts,0 competing QEMU.
+One PM4 WAIT_REG_MEM timeout(addr0x129e8438,packet0x40d51234);no CPU faults.
+No final mock summary;observed0 mock violations is not a clean completion claim.
+Earlier151.034s control intentionally stopped for backoff correction;not A/B.
+N-core run withheld because1-core failed. Root polls usleep0/return0xa47df4.
+No further speculative source changes:independent investigation requested.
+Reproduction commands and limitations:docs/t8-step3b-native-threads.md.
+Machine results/identities:docs/t8-step3b-native-threads-20261123.json;raw logs:
+/home/icasula/e1-step3b-evidence/game-gate/core1-policy/gate/0/{result.json,qemu.log}.
+Generator/backend unchanged;default cooperative remains0;no NRO/FTP/integration
+edits. Step3b is NOT complete or approved for integration.

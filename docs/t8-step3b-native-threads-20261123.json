@@ -1,0 +1,176 @@
+{
+  "status": "BLOCKED_NOT_ACCEPTED",
+  "source_revision": "a1f22d9b814c62fbf9a159b189ca39891935b359",
+  "base": "52df22bb",
+  "branch": "e1/t8-step3b-native-threads",
+  "native_default": 0,
+  "hardware_prerequisites": {
+    "lse2": "40/40 real Switch 2 PASS, decision479",
+    "policy": "decision477, dynamic CoreMask / priority0x2C / migration-yield / 50-100us / ISB"
+  },
+  "evidence_root": "/home/icasula/e1-step3b-evidence",
+  "artifacts": {
+    "gate-results.json": {
+      "sha256": "84810d2ab9d446031db0b72dcec3c6a3c6b92ae7aa5a11acbe37452e8c8f24ef",
+      "path": "/home/icasula/e1-step3b-evidence/gate-results.json"
+    },
+    "gate-results-control.json": {
+      "sha256": "82ff88fd4ba3b872ce7338d7b2638771e1be30cbe0d73af13ee7d595b4ca4bdb",
+      "path": "/home/icasula/e1-step3b-evidence/gate-results-control.json"
+    },
+    "control-stop.json": {
+      "sha256": "bc1566dcf52190bf9607c2c8d64cc7a4997b7159e59b579714beb99430b92973",
+      "path": "/home/icasula/e1-step3b-evidence/control-stop.json"
+    },
+    "game-gate/compiled-identity.json": {
+      "sha256": "8dbb2c263541fb4041a140cbacf812d8885285a83b8cc52640d06d6173c22554",
+      "path": "/home/icasula/e1-step3b-evidence/game-gate/compiled-identity.json"
+    },
+    "policy-rebuild-command.json": {
+      "sha256": "ba23d2b962eb5323f95689ce2871051c6d82aaf02274cac4491431bf51545c1a",
+      "path": "/home/icasula/e1-step3b-evidence/policy-rebuild-command.json"
+    },
+    "protected-files.json": {
+      "sha256": "c5da59305e9e9488a2750736d04b64a2e0d6d677c8d33b24114aac71510e2949",
+      "path": "/home/icasula/e1-step3b-evidence/protected-files.json"
+    },
+    "native-policy/results.json": {
+      "sha256": "56c1feaf8e6d903397a20245e24c42c6d0d7ef85b6ee647ef52d06aad476d243",
+      "path": "/home/icasula/e1-step3b-evidence/native-policy/results.json"
+    },
+    "native-primitives/results.json": {
+      "sha256": "27b38fd2544ee63c272510458979761d7192ce2b8d18ba412c9b01dbf251fb24",
+      "path": "/home/icasula/e1-step3b-evidence/native-primitives/results.json"
+    },
+    "spin/results.json": {
+      "sha256": "ffe0fc5860c8fd1b532fb7cf3b5986c147574380e5c870165aa8c9aa3ce6ddb4",
+      "path": "/home/icasula/e1-step3b-evidence/spin/results.json"
+    },
+    "reentry-final/results.json": {
+      "sha256": "f0df1d0a40b3d5cfe9882cdec5312b41ac9aea9ebb4f390cac04564608a2849c",
+      "path": "/home/icasula/e1-step3b-evidence/reentry-final/results.json"
+    },
+    "services/results.json": {
+      "sha256": "83145075a9178959bfb587195122f6fce4dd830203935b092a895f7af842b1f9",
+      "path": "/home/icasula/e1-step3b-evidence/services/results.json"
+    },
+    "locks/results.json": {
+      "sha256": "b27f2078653e9fe07227005af1d3b0cfaa1cd02b84ffc04833176e3dfa252307",
+      "path": "/home/icasula/e1-step3b-evidence/locks/results.json"
+    },
+    "sdk-subsystems/manifest.json": {
+      "sha256": "6aff57e6781c8e4161501076c9fc6efe8f4f08b48afd2e1d7f25a6c9dd43ea13",
+      "path": "/home/icasula/e1-step3b-evidence/sdk-subsystems/manifest.json"
+    },
+    "sdk-policy/manifest.json": {
+      "sha256": "70ebafcc7fe5816cff72c6cf355f9c59502d4798aed330744f78b8331203dd61",
+      "path": "/home/icasula/e1-step3b-evidence/sdk-policy/manifest.json"
+    },
+    "sdk-native/manifest.json": {
+      "sha256": "e1312d70401a6aae26b3a571bcc8cb4c00c65037a663175fbf72086e0426272d",
+      "path": "/home/icasula/e1-step3b-evidence/sdk-native/manifest.json"
+    }
+  },
+  "gate": [
+    {
+      "label": "core1-policy",
+      "cpus": "0",
+      "pass_gate": false,
+      "gate": {
+        "contaminated_pids": [],
+        "mode": 1,
+        "returncode": 124,
+        "ime_seconds": null,
+        "ime_data": null,
+        "samples": 1199,
+        "blocks": 130072818,
+        "flips": 2,
+        "fast_calls": 54032483,
+        "sample_span_s": 1197.999938692,
+        "blocks_per_s": 108543.69336777693,
+        "flips_per_s": 0.001669449167237554,
+        "seconds": 1200.2894281990002,
+        "failures": {
+          "UNMAPPED": 0,
+          "BAD_FREE": 0,
+          "STACK_CHK": 0
+        },
+        "command": [
+          "taskset",
+          "-c",
+          "0",
+          "qemu-aarch64-static",
+          "-cpu",
+          "max",
+          "-E",
+          "ME1_NATIVE_THREADS=1",
+          "-E",
+          "ME1_ENTRY=0x80",
+          "-E",
+          "ME1_YIELD_QUOTA=4096",
+          "-E",
+          "ME1_HLE_LIMIT=0",
+          "-E",
+          "ME1_STOP_AT_PLACEHOLDER=0",
+          "-E",
+          "ME1_HEAP_ALLOC=1",
+          "-E",
+          "ME1_RENDER_STATS=0",
+          "-E",
+          "ME1_SAMPLE_MS=1000",
+          "-E",
+          "ME1_CROSS_PERIODIC=1",
+          "-E",
+          "ME1_FAST_HLE=1",
+          "-E",
+          "ME1_FAST_TIER2=0",
+          "-E",
+          "ME1_GUEST_IMAGE=/home/icasula/e1-step3b-evidence/game-gate/core1-policy/gate/0/guest_image.bin",
+          "/home/icasula/e1-step3b-evidence/game-gate/core1-policy/gate/0/lift-host"
+        ],
+        "log_sha256": "76de59c9e93d2fb9b9cd0d4a7f2cbf7a27c7448aea4601df7a7571b439049346"
+      },
+      "errors": {
+        "UNMAPPED": 0,
+        "BAD_FREE": 0,
+        "STACK_CHK": 0,
+        "HOST_FAULT": 0,
+        "HOST_CRASH": 0,
+        "GUEST_FAULT": 0,
+        "HOST_HLE_UNRESOLVED": 0,
+        "SIGILL": 0,
+        "SIGSEGV": 0,
+        "LIFT_EQUEUE_DEADLOCK": 0,
+        "WAIT_REG_MEM timeout": 1,
+        "VC_MOCK_VIOLATION": 0,
+        "LIFT_VC_CAPTURE_FAILED": 0,
+        "LIFT_VC_PRESENT_FAILED": 0,
+        "LIFT_NATIVE_NO_ENTRY": 0,
+        "LIFT_NATIVE_MAIN_FAILED": 0
+      },
+      "mock": [],
+      "max_flat_seconds": 0,
+      "native_workers": 20
+    }
+  ],
+  "limitations": [
+    "No native full-game IME pass: one-core watchdog1200.289s,flip2,one PM4 WAIT_REG_MEM timeout",
+    "N-core deliberately not run because one-core prerequisite failed",
+    "No Horizon runtime execution,NRO generation,FTP or integration edits",
+    "Earlier control stopped intentionally at151.034s; not a complete gate or controlled performance A/B",
+    "Live aggregate blocks increasing does not prove lack of application-level deadlock",
+    "Shared sync CV wake-all and ignored semaphore token counts are observations,not established root cause"
+  ],
+  "sdk": {
+    "compilations": 23,
+    "forbidden": {
+      "axflag": 0,
+      "xaflag": 0,
+      "cntvct_el0": 0,
+      "gcspr_el0": 0,
+      "tpidr2_el0": 0,
+      "mrs_tpidr_el0": 0
+    },
+    "source_hashes_checked": true
+  }
+}
