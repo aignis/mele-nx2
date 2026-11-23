@@ -18,6 +18,12 @@
 #include <vector>
 #include <unistd.h>
 #include "lift_videocore_abi.h"
+#ifdef T8B_SWITCH_DIAGNOSTICS
+#include "switch_diag.h"
+#define DIAG_MARK(text) t8b_diag_mark("T8B_DIAG " text)
+#else
+#define DIAG_MARK(text) ((void)0)
+#endif
 #include "t8_guest_memory.h"
 #include "common/elf_info.h"
 #include "common/logging/log.h"
@@ -163,14 +169,24 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
   auto next=std::make_unique<Context>(*static_cast<Frontend::WindowSDL*>(native_window));
 #endif
   next->gpu=std::make_unique<AmdGpu::Liverpool>();next->gpu->ReserveCopyBufferSpace();next->gpu->SetVoPort(&next->port);
+  DIAG_MARK("BEGIN Instance");
   next->instance=std::make_unique<Vulkan::Instance>(next->window,0,false,false);
+  DIAG_MARK("END Instance");
+  DIAG_MARK("BEGIN Scheduler");
   next->scheduler=std::make_unique<Vulkan::Scheduler>(*next->instance);
+  DIAG_MARK("END Scheduler");
+  DIAG_MARK("BEGIN Rasterizer");
   next->rasterizer=std::make_unique<Vulkan::Rasterizer>(*next->instance,*next->scheduler,next->gpu.get());
+  DIAG_MARK("END Rasterizer");
+  DIAG_MARK("BEGIN Swapchain");
   next->swapchain=std::make_unique<Vulkan::Swapchain>(*next->instance,next->window);
+  DIAG_MARK("END Swapchain");
 #ifdef __SWITCH__
   next->rasterizer->MapMemory(Core::MemoryManager::ManagedMinimum,guest_size-Core::MemoryManager::ManagedMinimum);
 #endif
+  DIAG_MARK("BEGIN InitSequence350");
   next->gpu->SubmitGfx(Libraries::GnmDriver::InitSequence350,{});next->drain();
+  DIAG_MARK("END InitSequence350");
   context=std::move(next);std::fprintf(stderr,"T8B_INIT arena_backing=%zu synchronous=1 InitSequence350=complete\n",guest_size);return 0;
  }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
 }

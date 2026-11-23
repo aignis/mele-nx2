@@ -2525,3 +2525,12 @@ sdmc:/me1/t8-upstream.log. Static frame,+ or viewer timeout30s;per-operation ret
 timing/fsync. Readback unavailable through frozen release six-symbol ABI,logged
 honestly. backend.cpp,video_core,integration and accepted standalone NRO untouched.
 Recipe/limits: docs/t8b-switch2-validation-driver.md;out/e3-t8b-driver-nro-20261123.
+
+E3 T8b diagnostic driver from13433aad (2026-11-23): standalone
+out/wt-e3-t8b-diag/dist/me1-t8b-backend-replay-diag.nro,17539128 bytes,
+SHA256 f72b6f8641169c4f6d4187e03d323866e5e37d98afba3468696f647d90583fe3;
+check_nro PASS,0 undefined/forbidden instructions/consoleInit. Pending console run;
+no FTP. Single-descriptor early logging, two-writer scratch probe, heap override
+accounting, init boundary probes and existing libnx crash reporter. Details:
+docs/t8b-switch2-diagnostic-driver.md. Old0B log fits second freopen failure before
+START; exact old errno unrecorded. No claim of fixing the later Vulkan crash.
