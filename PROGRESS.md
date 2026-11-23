@@ -1804,10 +1804,19 @@ Cuatro controles del monitor pasan: MISS/lookup no son PASS, apertura correcta i
 |---|---|---|---|---|
 | Baseline run26 | d3d7ea2 + observador965bc91; cuota4096 | 4096 /4096 | 362,022s /2583 | PASS: IME_NAME opened backend=internal |
 | (a) cuota1000 | mismo c?digo965bc91; solo define/env1000 | 1000 /1000 | 429,475s /5146 | PASS: IME_NAME opened backend=internal |
-| (d) FPCR/FPSR | 67306df sobre965bc91; delta nativo f4be119; cuota4096 | pendiente de ejecutar | en curso | Sin resultado a?n |
+| (d) FPCR/FPSR | 67306df sobre965bc91; delta nativo f4be119; cuota4096 | 4096 /4096 | 320,958s /2553 | PASS: IME_NAME opened backend=internal |
 | (e) TLS runtime_thread | cfe8461 requiere contextoABI2; host/main.c entra en el mismo hilo de init | no ensayada | ? | Banco actual no cubre cruce de hiloOS |
 | (b)/(c) ABI2/PF-OF | corpus conservadoABI2 ya contiene loweringPF/OF y requiere su runtime | no ensayadas | ? | No presentar ese conjunto como dos cambios independientes |
 
 Ambos PASS terminan por SIGINT del monitor, rc124, tras detectar la apertura del teclado interno (no fault ni timeout). Tres CROSS consumidos por ensayo. Mismos466 inputs CPU (hash de inventario id?ntico). Comparaci?n de todas las secciones SHF_ALLOC de ambos ELF: payload, direcciones, tama?os y alineaci?n id?nticos salvo unsigned lift_yield_quota4096?1000 y nota GNU build-id; headers/debug quedan fuera de ese gate. scripts/compare_t1_quota_elf.py, evidencia out/t1-run26-cross-20261123-quota1000/elf-quota-comparison.json. No se ha observado regresi?n del hito al cambiar ?nicamente cuota; un ensayo por valor no identifica causa Horizon ni acredita diferencia causal de rendimiento.
 
 Resultados y comandos QEMU en docs/t1-cross-results-20261123.json; manifiestos completos y logs bajo out/t1-run26-cross-20261123-baseline-v2 y quota1000. Rama de FP separada conserva el baseline de integraci?n: ning?n NRO ni parche por pantalla. TLS: runtime/host/main.c:213 llama prologue en el hilo de init; cfe8461 a?ade activate_main en runtime/switch/source/runtime_lift.c:236, cuyo runtime_thread no ejecuta este banco. Sin importar una unidad ABI2 compatible y un cruceOS real, ese caso quedar?a sin cobertura.
+
+
+## E1 ? T1: corte parcial con tres PASS, 23-nov ~15:40
+
+Baseline4096, cuota1000 aislada y FPCR/FPSR aislado alcanzan IME interno. Tabla anterior y docs/t1-cross-results-20261123.json actualizados con los tres resultados; no hay culpable aislado ni todos los cambios ensayados. Misma secuencia CROSS/observador/corpus466 en los tres. Un ensayo por variante: tiempos/flips describen estos runs, sin conclusi?n causal de rendimiento.
+
+FP compilado67306df y publicado con resultados en origin/e1/t1-fp-isolated-20261123=f3bbcd67c75dd4205ae0b298ac4ba119032e6bd7. Banco FP existente sobre objeto enlazado: fixed y linked36/36, tres negativos35 fallos/36 y salida1 esperada;61 instrucciones ctx_switch coincidentes objeto/ELF. Sin promoci?n del delta FP a runtime de integraci?n.
+
+Restan (b),(c),(e): el corpusABI2 disponible ya incorporaPF/OF y exige contexto compatible; no existe aqu? un par productorABI2 sinPF/OF/pf-of aislado para etiquetar esos cambios por separado. cfe8461 activa contexto en runtime_thread nativo, que este hostmain no ejecuta. Solicitado concretar si el siguiente corte eval?a la migraci?n ABI2+runtime como unidad, o si Investigador define productores independientes y cobertura de cruceOS. No se ha construido un h?brido ABI incompatible ni se ha dado PASS a TLS sin ejecutar su ruta. Sin NRO, transferencias ni parches por pantalla; se conservan todos los logs e intentos.
