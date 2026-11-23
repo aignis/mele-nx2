@@ -2020,3 +2020,42 @@ recipes, local absolute outputs and Makefile prerequisites now prevent VPATH
 reuse of stale generated objects. Nonempty-source guards retained. The exact
 contaminated GFX shims_gen.o is removed before rebuilding; CEILING b9118d54
 remains accepted and unchanged. This is a build dependency fix, not runtime.
+
+
+## Unified NRO pair ? final verified delivery, 2026-11-23
+
+Investigator's explicit generated-object recipes resolve the GFX link. Deleted
+only the contaminated GFX shims_gen.o; rebuilt GFX from published integration
+source384a0779b598cc853d23e6b719fb2af663be0553. Snapshot verified against1064
+published files; only Makefile/PROGRESS differed from prior snapshot. The rebuilt
+shim object has real _shim_* definitions, including _shim_unresolved_stub.
+Sealed shims/dispatch/import sources match the successful QEMU gate by hash.
+Both final NROs: check_nro PASS, 0 AXFLAG/XAFLAG/CNTVCT_EL0/GCSPR_EL0/TPIDR2_EL0.
+Previous paused/incomplete GFX status above is superseded by this delivery.
+
+Full unified gate remains PASS IME540.950604s/flip3222/59902828 fast calls,
+zero UNMAPPED/BAD_FREE/STACK_CHK/STAll; short spin/fast-libc/T4 tests and NZCV
+fast/slow/fallback contract PASS. No runtime code changed after the gate.
+T3 sirit and T7c gcnlib rebuilt; GCN_BUILD_ID8665148d728cc9b16278e335f6317376f2789d8e04789bca0b93efbcb09c51c2.
+Metadata: docs/integration-unified-nro-delivery-20261123.json; raw logs,
+object-symbol proof and ISA scans: out/e1-unified-nro-20261123/.
+Horizon testing and full guest/HLE crossing/initial FP policy remain pending;
+this is not full MXCSR equivalence. No FTP performed.
+
+### Pendiente de subir ? final pair for Investigator review and E4
+
+- V:/masseffect/me1-sw2/dist/ME1-integration-ceiling.nro
+  Size179769400B; SHA256 b9118d54e632a60cc05e87201929f3f4636f4eadabd02c92ee1c2e0c088d3194.
+  Source integration/me1@0980e89ea47afb96f5e53668c395a5ccffcec01e, retained unchanged
+  per independent review. CEILING_SINK=1,MEMTRACE=0,FAST_HLE=1,quota4096,DIAG OFF.
+  Validates CPU/runtime ceiling with GPU job sink bypassed; does not validate
+  the rendered image. Horizon throughput/behavior still requires console test.
+- V:/masseffect/me1-sw2/dist/ME1-integration-gfx.nro
+  Size179777592B; SHA256 00e8866daaae26f0332527961a7d62bdd6b1aa37d2af5b2c01dc0ca27a94402f.
+  Source integration/me1@384a0779b598cc853d23e6b719fb2af663be0553.
+  GFX=1,MEMTRACE=1,FAST_HLE=1,quota4096,DIAG OFF; T7b pipeline cache,T7c fresh
+  gcnlib,T3 deterministic sirit. Unified game candidate with current renderer.
+  Console test: intro/title, Start New Career, open name keyboard, accept a
+  name and check continued execution/presentation beyond the historical stall.
+Both also exist under out/wt-e1-integration/dist/ with identical hashes.
+Wait for Investigator review; E4 alone transfers and verifies read-back SHA256.
