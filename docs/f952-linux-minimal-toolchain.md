@@ -157,3 +157,26 @@ Mapping-api-v1 quedo sin salida terminal: no cuenta como evidencia.
 Mapping-api-v2 compilo el TU del main con flags reales, salida 0, compile.log vacio.
 Su objeto separado no se incorpora manualmente al build. Este checkpoint no
 acredita enlace, mapas ejecutados, P0/N1/P1, readbacks ni PNG.
+
+## Bloqueo terminal de reanudacion
+
+Build-mapping-v3 termino con salida 1 en 1383/1784: CMake intento crear el
+symlink externals/protobuf/protoc -> protoc-36.0.0; DrvFS/NTFS devolvio
+Operation not permitted. Libusb netlink compilo y enlazo correctamente.
+Se intento en el hook privado set_target_properties(protoc PROPERTIES VERSION "").
+Build-mapping-v4 regenero y compilo incrementalmente (402 acciones restantes),
+pero termino salida 1: VERSION vacia produce protoc- y aun exige symlink.
+Ese ajuste ineficaz fue retirado del hook; el cache/build fallido queda preservado
+sin limpiar. Se necesita regenerar antes de reanudar con una correccion revisada.
+
+Dos intentos fallidos del mismo problema: se solicita revision del Investigador
+segun instruccion del equipo. Propuesta para revisar, NO aplicada ni comprobada:
+eliminar por completo la propiedad VERSION del target protoc (no asignar cadena
+vacia), por ejemplo set_property(TARGET protoc PROPERTY VERSION), y comprobar
+las reglas Ninja antes de reanudar. Alternativa: salida de protoc fuera de DrvFS,
+con ruta y procedencia registradas; no requiere instalar paquetes.
+
+No hay procesos cmake/ninja/cc1plus propios activos al cerrar. No existe
+ ejecutable e3_f952_linux_mapping enlazado, ni ejecucion del corte real de mapas,
+P0/N1/P1, readback o PNG. resume-terminal-manifest.json en out/e3-f952-linux
+registra revision, hashes, salidas y limites. Logs originales conservados.
