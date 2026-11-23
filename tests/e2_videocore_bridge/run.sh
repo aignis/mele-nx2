@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
-out=${1:-/tmp/e2-videocore-bridge}
+out=${1:-"$HOME/e2-t8-bridge/videocore-tests"}
 mkdir -p "$out"
 cd "$root"
 if pgrep -x qemu-aarch64-st >/dev/null; then echo QEMU_BUSY >&2; exit 2; fi

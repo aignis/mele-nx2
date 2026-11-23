@@ -78,8 +78,12 @@ uint64_t lift_fast_heap_malloc(uint8_t *base, uint64_t n, uint64_t unused1, uint
 uint64_t lift_fast_heap_free(uint8_t *base, uint64_t p, uint64_t unused1, uint64_t unused2) {
     (void)unused1; (void)unused2;
     if (base != guest || !g_ready || !lift_heap_enabled || lift_heap_stats_on) return UINT64_MAX;
+#ifdef LIFT_VIDEOCORE
     uint64_t old_size = p ? lift_heap_usable_size(&g_heap, p) : 0;
     if (p && !old_size) return UINT64_MAX;
+#else
+    if (p && !lift_heap_usable_size(&g_heap, p)) return UINT64_MAX;
+#endif
     if (p && !lift_heap_free(&g_heap, p)) return UINT64_MAX;
     lift_vc_invalidate_checked(p, old_size);
     return 0;
