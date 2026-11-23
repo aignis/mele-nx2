@@ -19,9 +19,13 @@ def snapshot(base, restore=False):
  a.append(f' ldr x16,[sp,#{base+128}]')
  return '\n'.join(a)+'\n'
 a='.text\n.global register_probe\nregister_probe:\n sub sp,sp,#2400\n'+snapshot(1600)
-a+=''.join(f' mov x{i},#{100+i}\n' for i in range(30))
-a+=''.join(f' movi v{i}.16b,#{i+1}\n' for i in range(32))
+def seed_gpr(i):
+ return ''.join(f' {"movz" if lane==0 else "movk"} x{i},#{part+i},lsl #{lane*16}\n' for lane,part in enumerate((0x1100,0x2200,0x3300,0x4400)))
+a+=''.join(seed_gpr(i) for i in range(31))
+a+=' adrp x16,.Lregister_patterns\n add x16,x16,:lo12:.Lregister_patterns\n'
+a+=''.join(f' ldr q{i},[x16,#{i*16}]\n' for i in range(32))
 a+=' mov x16,#0xa0000000\n msr nzcv,x16\n mov x16,#0x400000\n msr fpcr,x16\n mov x16,#0x9f\n msr fpsr,x16\n'
+a+=seed_gpr(16)  # restore a full 64-bit scratch pattern after system-register setup
 a+=snapshot(0)+' stp x30,xzr,[sp,#-16]!\n bl lift_spin_yield_asm\n ldr x30,[sp],#16\n'+snapshot(800)
 a+=' mov x0,#0\n add x1,sp,#800\n mov x2,#0\n1:\n ldr x3,[sp,x2]\n ldr x4,[x1,x2]\n cmp x3,x4\n b.ne 2f\n add x2,x2,#8\n cmp x2,#800\n b.lo 1b\n b 3f\n2:\n mov x0,#1\n3:\n str x0,[sp,#1592]\n'+snapshot(1600,True)+' ldr x0,[sp,#1592]\n add sp,sp,#2400\n ret\n'
 # Real rewritten spin, exited by another cooperative context after quota expires.
@@ -29,6 +33,8 @@ spin='spin_loop:\n add x1,x1,#1\n ldr w0,[x28]\n cbz w0,spin_loop\n'
 spin,sites=rewrite(spin); assert sites
 # Cut fallthrough with ret outside loop.
 a+=' .global spin_wait\nspin_wait:\n stp x28,x30,[sp,#-16]!\n mov x28,x0\n mov x1,#0\n'+spin+' mov x0,x1\n ldp x28,x30,[sp],#16\n ret\n'
+a+='.section .rodata\n.p2align 4\n.Lregister_patterns:\n'
+a+=''.join(' .byte '+','.join(str((reg*17+lane*7+1)&255) for lane in range(16))+'\n' for reg in range(32))
 (out/'probe.S').write_text(a)
 c=r'''
 #define _XOPEN_SOURCE 700
@@ -56,7 +62,7 @@ void lift_spin_yield_c(void *g,uint64_t a,uint64_t b,uint64_t c) {
  (void)g;(void)a;(void)b;(void)c;
  ++calls;
  lift_quota_tick();
- __asm__ volatile("movi v31.16b,#0\n msr fpcr,xzr\n msr fpsr,xzr\n msr nzcv,xzr" ::: "v31","cc");
+ /* AGGRESSIVE_CLOBBER */
 }
 static void work(void) {flag=1;}
 static void prepare_worker(void) {
@@ -94,6 +100,14 @@ int main(int argc,char **argv) {
 }
 
 '''
+# Exercise every vector lane and every caller-saved integer register, not just
+# the one register used by the historical negative-control fixture.
+clobber=[f'movi v{i}.16b,#0xa5' for i in range(32)]
+clobber += [f'mov x{i},#{0xab00+i}' for i in range(19)]
+clobber += ['msr fpcr,xzr','msr fpsr,xzr','msr nzcv,xzr']
+asm=json.dumps('\n'.join(clobber))
+registers=','.join(json.dumps(x) for x in ([f'x{i}' for i in range(19)]+[f'v{i}' for i in range(32)]+['cc','memory']))
+c=c.replace('/* AGGRESSIVE_CLOBBER */','__asm__ volatile('+asm+' ::: '+registers+');')
 runtime=(root/'runtime/switch/source/lift_threads.c').read_text()
 begin=runtime.index('void lift_quota_tick(void) {');pos=begin;depth=0;started=False
 for pos in range(begin,len(runtime)):

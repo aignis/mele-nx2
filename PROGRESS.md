@@ -2077,3 +2077,30 @@ Five negatives (fast NZCV/GPR,slow SIMD/FPCR/FPSR) fail as required.
 Evidence: ~/e1-spin-fastpath/contract-v2/results.json. Paired game gates pending.
 Optional LIFT_SPIN_BENCH_COUNTERS records fast hits and exhausted slow calls;
 slow calls are not necessarily yields. Production fast path omits counters.
+
+
+### E1 spin fast path ? final A/B and object gates PASS
+
+Fresh control4aee65cf+counters: IME530.701801s/flip3225;
+fast path3fb2647+counters: IME512.600700s/flip3198.
+Observed paired reduction3.411% (18.101101s),speedup1.0353x.
+Historical reference540.950604s: new run5.241% lower. Single paired
+instrumented measurement, not60fps or an explanation of the full218?541s gap.
+Fast spin hits11778984,exhausted slow calls2936;
+slow calls may be suppressed by unchanged guards and are not a yield count.
+Both gates quota4096,FAST_HLE=1,CROSS5s,zero UNMAPPED/BAD_FREE/STACK_CHK,
+zero60s flat interval and no competing QEMU detected. E2 bank wait excluded.
+
+Final strengthened AArch64 contracts PASS4096/1000: initialized bytewise
+x0-x30/q0-q31/NZCV/FPCR/FPSR/SP,fast no-C and slow actual-worker-yield branches.
+Nonzero64-bit GPR patterns,distinct SIMD lane bytes,aggressive caller register
+clobbers,production C quota body and all five negatives verified.
+Switch devkitA64 stub+C object PASS; all five forbidden instruction counts0.
+Production fast path14 instructions/32B,0 C/SIMD/FP accesses; slow704B unchanged.
+Actual linked prefixes and466 identical corpus inputs verified. Hidden quota
+symbol is4-byte OBJECT,not TLS; existing cooperative contract retained.
+
+Details: docs/spin-yield-fastpath-results-20261123.md/.json. Raw evidence:
+/home/icasula/e1-spin-fastpath/{ab,contract-final,switch-object}. No /tmp
+workspace,integration/me1 changes,NRO build or FTP. Ready for independent review;
+Horizon/full guest-HLE/initial FP policy and native-thread migration remain pending.
