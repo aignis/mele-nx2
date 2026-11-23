@@ -21,6 +21,10 @@ heap=(s/'lift_heap.c').read_text();old='return __atomic_load_n(&g_published_top,
 assert heap.count(old)==1
 (out/'retained-heap-top.c').write_text(heap.replace(old,'lift_mutex_lock(&g_heap_lock); uint64_t top=g_ready ? g_heap.top : 0; lift_mutex_unlock(&g_heap_lock); return top;'))
 variants['negative-retained-heap-top']=[r/'tests/lift_sync/subsystems.c',out/'retained-heap-top.c']+[s/(n+'.c') for n in base+['lift_heap_core','lift_equeue','lift_videoout','lift_render_job','lift_pm4_queue']]
+old=' lift_mutex_unlock(&g_heap_lock);\n heap_notify_flush(&notes);'
+assert heap.count(old)==4
+(out/'retained-heap-notify.c').write_text(heap.replace(old,' heap_notify_flush(&notes);\n lift_mutex_unlock(&g_heap_lock);'))
+variants['negative-retained-heap-notify']=[r/'tests/lift_sync/subsystems.c',out/'retained-heap-notify.c']+[s/(n+'.c') for n in base+['lift_heap_core','lift_equeue','lift_videoout','lift_render_job','lift_pm4_queue']]
 reports=[]
 for arch in (['host','aarch64'] if a.arch=='all' else [a.arch]):
  if arch=='aarch64':

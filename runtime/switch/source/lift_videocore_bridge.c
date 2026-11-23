@@ -6,17 +6,13 @@ static void stage_clear(void);
 #include <malloc.h>
 #include <string.h>
 #include <stdio.h>
+#include "lift_sync.h"
 #ifdef __SWITCH__
 #include <switch.h>
-static Mutex bridge_lock;
-#define LOCK() mutexLock(&bridge_lock)
-#define UNLOCK() mutexUnlock(&bridge_lock)
-#else
-#include <pthread.h>
-static pthread_mutex_t bridge_lock = PTHREAD_MUTEX_INITIALIZER;
-#define LOCK() pthread_mutex_lock(&bridge_lock)
-#define UNLOCK() pthread_mutex_unlock(&bridge_lock)
 #endif
+static LiftMutex bridge_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_BRIDGE);
+#define LOCK() lift_mutex_lock(&bridge_lock)
+#define UNLOCK() lift_mutex_unlock(&bridge_lock)
 #define MAX_SPANS 256u
 #define MAX_FRAME_BYTES (16u*1024u*1024u)
 static int started;

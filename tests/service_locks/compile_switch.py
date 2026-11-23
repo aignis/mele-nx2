@@ -13,10 +13,10 @@ raw=subprocess.run(['sed','-f',str(r/'runtime/host/host_libc_patch.sed'),'-f',st
 raw='#include <stdint.h>\n#include <string.h>\n#define ME1_HOST_ROOT "sdmc:/me1/ME1/"\n'+raw;(out/'sw_libc_shims.c').write_text(raw)
 reports=[]
 for name,source in [('sw_libc_shims',out/'sw_libc_shims.c'),('lift_threads',s/'lift_threads.c'),('lift_nro_io',s/'lift_nro_io.c'),('lift_sync',s/'lift_sync.c')]:
- obj=out/(name+'.o');cmd=['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc','-O2','-g','-ffunction-sections','-march=armv8-a','-mtp=soft','-fPIE','-fshort-wchar','-D__SWITCH__','-I/opt/devkitpro/libnx/include','-I/opt/devkitpro/libounce/include','-I'+str(s),'-I'+str(r/'runtime/bare'),'-c',str(source),'-o',str(obj)]
+ obj=out/(name+'.o');cmd=['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc','-O2','-g','-ffunction-sections','-mcpu=cortex-a78c+crypto','-mtp=soft','-fPIE','-fshort-wchar','-D__SWITCH__','-I/opt/devkitpro/libnx/include','-I/opt/devkitpro/libounce/include','-I'+str(s),'-I'+str(r/'runtime/bare'),'-c',str(source),'-o',str(obj)]
  p=subprocess.run(cmd,capture_output=True,text=True);(out/(name+'.log')).write_text(p.stdout+p.stderr)
  if p.returncode:raise RuntimeError('BUILD '+name)
  dis=subprocess.check_output(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump','-d',str(obj)],text=True);(out/(name+'.dis')).write_text(dis)
- forbidden={n:len(re.findall(r'\b'+n+r'\b',dis,re.I)) for n in ['axflag','xaflag','cntvct_el0','gcspr_el0','tpidr2_el0']};assert not any(forbidden.values())
+ forbidden={n:len(re.findall(r'\b'+n+r'\b',dis,re.I)) for n in ['axflag','xaflag','cntvct_el0','gcspr_el0','tpidr2_el0']};forbidden['mrs_tpidr_el0']=len(re.findall(r'\bmrs\s+[^,]+,\s*tpidr_el0\b',dis,re.I));assert not any(forbidden.values())
  reports.append(dict(name=name,source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),object_sha256=hashlib.sha256(obj.read_bytes()).hexdigest(),command=cmd,forbidden=forbidden));print(name,'PASS',flush=True)
 (out/'manifest.json').write_text(json.dumps(reports,indent=2)+'\n')

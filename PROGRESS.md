@@ -2307,3 +2307,13 @@ Timing identity clarification for455: local530.134850s first-gate build
 used a243a52 before the active-context return correction; corrected598bd3a6
 recorded593.356814s. Both passed IME; these are different compiled revisions
 and no fresh controlled baseline comparison was performed.
+
+
+## E1 Step2a/2b integration on c005d38b (validation)
+
+Isolated ext4 branch e1/t8-step2-on-integration imports accepted651f3687.
+VO backend calls use unlocked local snapshots; all fast heap wrappers lock and
+publish top, with stack-owned invalidations flushed after unlocking. Bridge5
+precedes render10 and render releases before sink entry. No native guest threads.
+Lock-order detail: docs/t8-step2-integration-lock-order.md. Validation in progress;
+no NRO/FTP, integration/me1 and gen_fast_trampoline.py unchanged.

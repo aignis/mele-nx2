@@ -11,6 +11,9 @@
 #include <sched.h>
 #define CHECK(x) do { if(!(x)) { fprintf(stderr,"FAIL line%d: %s\n",__LINE__,#x); abort(); } } while(0)
 uint8_t *guest;
+unsigned long long lift_tier2_counts[7];
+extern uint64_t lift_fast_heap_calloc(uint8_t*,uint64_t,uint64_t,uint64_t);
+extern uint64_t lift_fast_heap_realloc(uint8_t*,uint64_t,uint64_t,uint64_t);
 extern int lift_heap_dispatch(const char*,const uint64_t*,uint64_t*);
 extern uint64_t lift_fast_heap_malloc(uint8_t*,uint64_t,uint64_t,uint64_t);
 extern uint64_t lift_fast_heap_free(uint8_t*,uint64_t,uint64_t,uint64_t);
@@ -72,6 +75,11 @@ static void *stress(void *opaque){
   CHECK(!call("sceKernelTriggerUserEvent",eq,42,i,0,0));
   CHECK(!call("sceKernelWaitEqueue",eq,0x5000+id*0x1000,1,0x5040+id*0x1000,0x1800));
   for(unsigned k=0;k<size;k++)CHECK(guest[p+k]==id+1);
+  uint64_t q=lift_fast_heap_calloc(guest,2,size,0);CHECK(q && q!=UINT64_MAX);
+  for(unsigned k=0;k<2*size;k++)CHECK(!guest[q+k]);
+  q=lift_fast_heap_realloc(guest,q,4*size,0);CHECK(q && q!=UINT64_MAX);
+  CHECK(lift_heap_top()>q);
+  CHECK(!lift_fast_heap_free(guest,q,0,0));
   CHECK(!lift_fast_heap_free(guest,p,0,0));
  }
  return NULL;
