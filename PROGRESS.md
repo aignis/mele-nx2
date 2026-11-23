@@ -2137,3 +2137,35 @@ out/e3-f952-linux/uuid-install-v1. Sin apt update, shim ni paquetes adicionales.
 Build incremental V8 activo sin limpiar; kernel.cpp ya compilo, superando UUID.
 No equivale a enlace ni ejecucion: consultar resultado terminal V8. Sin mapas,
 readback ni PNG en este checkpoint. Renderer y archivos ajenos intactos.
+
+### T5: ext4 clang/libc++ build controls and replay bootstrap limit
+
+Stock configure passed. First build stopped because clang-scan-deps is not in
+the authorized CI package union. The affected targets do not declare modules;
+CMAKE_CXX_SCAN_FOR_MODULES=OFF avoids unneeded scanning, with no source change.
+V2 configure passed, Protobuf/ShadNet and notifications_layer.cpp compiled
+unchanged; build stopped on libc++19 hiding std::stop_token/std::jthread.
+Installed __config gates these behind _LIBCPP_ENABLE_EXPERIMENTAL and
+libc++experimental.a exists. V3 uses clang's -fexperimental-library, no source
+patches, same compiler/library and mold. Configure passed; build in progress.
+Original logs/results retained as build/configure[-v2/-v3] under the ext4 root.
+
+The initial dpkg audit queried virtual libfuse2; the resolved-package audit
+installed-packages-resolved.log correctly verifies all 25 through libfuse2t64.
+Use installed-packages-result.json, not the first incomplete dpkg query.
+
+capture/manifest.json in ext4 records full flip_2268: 1 submit, 6 ranges,
+1557093940 file bytes, full SHA256, original SFO fields and the VideoOut target
+provenance. Presented buffer0 is 0x55c20000; PM4 color_targets alone do not
+identify the presented buffer. SDK must come from original ELF, not fixed450.
+
+API blocker for standalone replay: MemoryManager construction asks ElfInfo for
+CompiledSdkVer, whose ASSERT(initialized) is unconditional even in Release.
+All metadata fields are private and only Emulator::Run initializes them; Run
+also loads/executes the game. There is no public replay initialization API.
+Do not bypass ASSERT, use private-member hacks or fixed-SDK replacements.
+A minimal integration-only API is proposed in
+scripts/patches/t5-replay-metadata-api-PROPOSED.patch; NOT applied. It requires
+actual ELF/SFO metadata and changes no renderer behavior. Authorization question
+is pending because T5 explicitly asks for upstream without patches. Compilation
+of pristine upstream proceeds independently. No SubmitGfx replay or PNG yet.

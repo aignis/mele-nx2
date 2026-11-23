@@ -9,9 +9,9 @@ paths=[l.split(None,1)[1] for l in paths.splitlines() if not l.endswith(('extern
 status=subprocess.check_output(['git','-C',str(src),'submodule','status','--recursive','--',*paths],text=True)
 (root/'linux-submodule-status.log').write_text(status)
 assert all(line.startswith(' ') for line in status.splitlines())
-commands=[('configure',['cmake','-S',str(src),'-B',str(build),'-G','Ninja','-DCMAKE_BUILD_TYPE=Release','-DCMAKE_C_COMPILER=clang-19','-DCMAKE_CXX_COMPILER=clang++-19','-DCMAKE_CXX_FLAGS=-stdlib=libc++','-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=mold','-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=mold','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON','-DCMAKE_C_COMPILER_LAUNCHER=ccache','-DCMAKE_CXX_COMPILER_LAUNCHER=ccache']),('build',['cmake','--build',str(build),'--target','shadps4','--parallel','6'])]
+commands=[('configure',['cmake','-S',str(src),'-B',str(build),'-G','Ninja','-DCMAKE_BUILD_TYPE=Release','-DCMAKE_CXX_SCAN_FOR_MODULES=OFF','-DCMAKE_C_COMPILER=clang-19','-DCMAKE_CXX_COMPILER=clang++-19','-DCMAKE_CXX_FLAGS=-stdlib=libc++ -fexperimental-library','-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=mold','-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=mold','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON','-DCMAKE_C_COMPILER_LAUNCHER=ccache','-DCMAKE_CXX_COMPILER_LAUNCHER=ccache']),('build',['cmake','--build',str(build),'--target','shadps4','--parallel','6'])]
 results=[]
 for name,cmd in commands:
- with (root/(name+'.log')).open('w') as log:r=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT)
- results.append(dict(stage=name,command=cmd,exit=r.returncode));(root/'build-result.json').write_text(json.dumps(results,indent=2));print(name,r.returncode,flush=True)
+ with (root/(name+'-v3.log')).open('w') as log:r=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT)
+ results.append(dict(stage=name,command=cmd,exit=r.returncode));(root/'build-result-v3.json').write_text(json.dumps(results,indent=2));print(name,r.returncode,flush=True)
  if r.returncode:raise SystemExit(r.returncode)

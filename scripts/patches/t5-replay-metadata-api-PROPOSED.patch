@@ -1,0 +1,26 @@
+--- a/src/common/elf_info.h
++++ b/src/common/elf_info.h
+@@ -99,6 +99,23 @@
+     static constexpr u32 FW_1000 = 0x10000000;
+     static constexpr u32 FW_1150 = 0x11500000;
+ 
++    // Standalone replay adapter: values must come from the original ELF/SFO.
++    // Does not load or execute guest code; caller records metadata provenance.
++    void InitializeForReplay(u32 compiled_sdk, u32 firmware, PSFAttributes attributes,
++                             std::string_view serial, std::string_view replay_title,
++                             std::string_view version) {
++        ASSERT(!initialized);
++        ASSERT(compiled_sdk != 0);
++        sdk_ver = compiled_sdk;
++        raw_firmware_ver = firmware;
++        firmware_ver = firmware & 0xFFF00000;
++        psf_attributes = attributes;
++        game_serial = serial;
++        title = replay_title;
++        app_ver = version;
++        initialized = true;
++    }
++
+     static ElfInfo& Instance() {
+         return *Singleton<ElfInfo>::Instance();
+     }
