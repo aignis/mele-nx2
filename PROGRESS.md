@@ -2188,3 +2188,9 @@ Return now queries the active context as before; reentry-v5 passes and both
 legacy-mailbox and saved-entry-context negatives fail their intended assertions.
 A fresh game gate is required for this corrected source. Raw rebind evidence:
 /home/icasula/e1-stack-trampoline-evidence/reentry-{rebind-before,v5}/.
+
+## Integración Paso 1 y T8b síncrono (23-nov-2026)
+
+Integradas las ramas aceptadas 598bd3a6 y 65638054; las fuentes y scripts del backend se importaron de 13433aad sin binarios. `lift_spin_yield.S`, guardas de generación y Tier2 OFF se conservan. La resolución de integración adapta los hooks videocore al resultado `LiftHleCall` en pila.
+
+Puerta AArch64/QEMU ext4 con backend mock: IME en 623,067 s, flip 3297, 3297 submits/presents, 521444 invalidaciones reenviadas, 43890486 filtradas y 0 violaciones/UNMAPPED/BAD_FREE/STACK_CHK/STALL. Backend OFF enlazó sin indefinidos. Reentrada profundidad 3, spin 4096/1000, fast-libc, T4 y filtro PASS. Detalles en `docs/integration-step1-videocore-gate-20261123.json`; evidencia en `/home/icasula/e2-unified-step1-evidence-r3`.
