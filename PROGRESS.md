@@ -2416,3 +2416,14 @@ map: game-gate/compiled-identity.json. SDK TLS symbols: sdk-tls-symbols.txt.
 Horizon/native guest CPU+Vulkan execution is not claimed;442 unaligned hardware
 smoke test remains required before3b enablement. No edits to integration/me1,
 gen_fast_trampoline.py or backend.cpp;no NRO or FTP.
+
+
+## E1 Step3b prerequisites closed (23-nov-2026)
+
+442/478/479: Switch2 hardware FEAT_LSE2 probe completed40/40 ldapr/stlr
+16/32/64-bit aligned/odd offsets within16B,without Alignment Fault. Evidence:
+out/console/run-20261123-2236/lse2-probe.log. The hardware prerequisite is closed.
+477: Horizon/FEX/Box64 guidance fixes native-thread policy: dynamic CoreMask,
+OS priority0x2C,PS4 priority/affinity metadata only,round-robin preferred core
+with the full allowed affinity mask,migration yield(-1),then50-100us sleep
+for persistent waits,and ISB for short spins. Native mode remains opt-in.
