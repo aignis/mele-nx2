@@ -1,0 +1,1 @@
+PASS lost/corrupt profile generations stay isolated over repeated opens; valid profile change separates namespace; failed profile publication stays unpopulated

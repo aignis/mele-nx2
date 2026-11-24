@@ -16,7 +16,7 @@ struct T8Settings {
  bool IsNullGPU()const{return false;}
  bool IsPatchShaders()const{return false;}
  bool IsPipelineCacheArchived()const{return false;}
- bool IsPipelineCacheEnabled()const{return false;}
+ bool IsPipelineCacheEnabled()const{return true;}
  bool IsRcasEnabled()const{return false;}
  bool IsReadbackLinearImagesEnabled()const{return false;}
  bool IsRenderdocEnabled()const{return false;}

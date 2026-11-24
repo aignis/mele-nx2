@@ -1,0 +1,5 @@
+{
+  "renderer/switch_videocore/abi/backend.cpp": "18d3ff023ca683f8efa707d9eec78fed185b0216803b7ea8975443f74ebf0d6d",
+  "scripts/t8_prepare_overlay.py": "19c705c95eb1358f7a470f6060ef8e0b567f21f7620f456e93d5ea3032059cab",
+  "scripts/t8_drain_overlay.py": "7fa948cd212118e22cae2ba8d4d5a5a8cd3e2b90b56abe23d4120837a28157d0"
+}

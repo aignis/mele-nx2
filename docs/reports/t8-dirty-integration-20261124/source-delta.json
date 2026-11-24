@@ -1,0 +1,242 @@
+[
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/README.md",
+    "base_sha256": null,
+    "accepted_sha256": "076215276704c5619b5731e1853cbb94b52b2dec53a9a16d4aa73a2c8c54cc2a"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/bank-undefined.log",
+    "base_sha256": null,
+    "accepted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/cache-boot-1.log",
+    "base_sha256": null,
+    "accepted_sha256": "c2ebc88dbcf18bf09644fd477bef6c036eb7c4c4c50e503f4d23e33341e57298"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/cache-boot-10.log",
+    "base_sha256": null,
+    "accepted_sha256": "39db5a6601e385fdabc07567e8812ce143e5201580ebdbf7290d8c463ab00392"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/cache-boot-2.log",
+    "base_sha256": null,
+    "accepted_sha256": "aaf9acb8755d1f129537795cb918365f42a9ef4df0e7092e6020f0f4ec004cf6"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/cache-negative.log",
+    "base_sha256": null,
+    "accepted_sha256": "6b871f24fea3296568bb1cf2f05480a85de88f47871e820c8b933b22904a1bd8"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/combined-cache-boots.json",
+    "base_sha256": null,
+    "accepted_sha256": "a0d1ddb76191d405e72251eba74f3158e6dd3b35d5e5b94207e4261303fe6347"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/commands.json",
+    "base_sha256": null,
+    "accepted_sha256": "9c5c4a9f6ba130173de66b4cb90cc4d307b92e4f6349bb8613157aed3314b0be"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/profile-negative.log",
+    "base_sha256": null,
+    "accepted_sha256": "66f1647d0f0f1a94e585766a0d5c00dfede836943ad2a494c4d0b6d0b69503f1"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/run-bink-multiframe.log",
+    "base_sha256": null,
+    "accepted_sha256": "7550fccbf377277dfe88cad3b15c7b03d614905bcb2acfa7b89690b5bc2caed7"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/run-regressions.log",
+    "base_sha256": null,
+    "accepted_sha256": "787011f5c54f37b7088cdd4125317b6316bc1be721f20ae43b0c77e9e9c7d129"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/serdes-negative.log",
+    "base_sha256": null,
+    "accepted_sha256": "f5b2e1d75f2ff8975ee5676816ca0cd381f4d8ea57383c8b710c471ea6071ae3"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/source-hashes.json",
+    "base_sha256": null,
+    "accepted_sha256": "dcd60209f25320bac25aec2f74efc19b72195305dc2e8431952e31b5a2c5a320"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/summary.json",
+    "base_sha256": null,
+    "accepted_sha256": "161523645213491893986c93022e0d39eca0920d6e0b5af4cf2c3acbd8989561"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/tls-audit.json",
+    "base_sha256": null,
+    "accepted_sha256": "335cb8c08376ddcef7057f70d60f2ae179b5bfbe749ab081d4ff9ef718f29087"
+  },
+  {
+    "path": "docs/reports/t8b-cache-plus-dirty-20261124/whole-archive.log",
+    "base_sha256": null,
+    "accepted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/reports/t8b-dirty-scanner-20261124/README.md",
+    "base_sha256": null,
+    "accepted_sha256": "708bcd18e8167c7424527b0b1d7c00570e1ad16be8a314fea6fb5aac11e0ad5b"
+  },
+  {
+    "path": "docs/reports/t8b-dirty-scanner-20261124/bank-undefined.log",
+    "base_sha256": null,
+    "accepted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/reports/t8b-dirty-scanner-20261124/commands.json",
+    "base_sha256": null,
+    "accepted_sha256": "15dc72a2e8100f2dd14aed7e7b7aaf790cc400540af47da3079f997f5622aec3"
+  },
+  {
+    "path": "docs/reports/t8b-dirty-scanner-20261124/run-bink-multiframe.log",
+    "base_sha256": null,
+    "accepted_sha256": "2a977ca6a2effa3547f16d41b0b592e7a1a3277c1c4209a4cfe5c675e8621bbe"
+  },
+  {
+    "path": "docs/reports/t8b-dirty-scanner-20261124/run-regressions.log",
+    "base_sha256": null,
+    "accepted_sha256": "76250ff2029c7dc8475ee2ce45c355d62d50e6eea128d138f19bfa8f20b86e1e"
+  },
+  {
+    "path": "docs/reports/t8b-dirty-scanner-20261124/summary.json",
+    "base_sha256": null,
+    "accepted_sha256": "49b7b165f5708ddc1ffaec7d1b089458edf135f94ab17a532ede0945b9dc7711"
+  },
+  {
+    "path": "docs/reports/t8b-dirty-scanner-20261124/tls-audit.json",
+    "base_sha256": null,
+    "accepted_sha256": "5de6f0ccd4ce949b766b1137e1845abbdf9f702523713b1c3d178e93bf18594c"
+  },
+  {
+    "path": "docs/reports/t8b-drain-20261124/README.md",
+    "base_sha256": null,
+    "accepted_sha256": "b84bb0fc95ddfb3648e2d146ace854f457e0937ccaa79807214dc6b91a33e3ff"
+  },
+  {
+    "path": "docs/reports/t8b-drain-20261124/atomic-layout.log",
+    "base_sha256": null,
+    "accepted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/reports/t8b-drain-20261124/bank-undefined.log",
+    "base_sha256": null,
+    "accepted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/reports/t8b-drain-20261124/completion-overlay.patch",
+    "base_sha256": null,
+    "accepted_sha256": "e0674287bb203b5a216b9ff9197fa46189cb19d8bf5a6cb6b6d3ad4a8b662a35"
+  },
+  {
+    "path": "docs/reports/t8b-drain-20261124/source-hashes.json",
+    "base_sha256": null,
+    "accepted_sha256": "587a02855a38fe3a299dc1c8619a070a82484a4d9935a2bc84b43f10869d765f"
+  },
+  {
+    "path": "docs/reports/t8b-drain-20261124/summary.json",
+    "base_sha256": null,
+    "accepted_sha256": "d4274a35324b2ad5d65b865c9125d8c7a15cc2b6facce6a6348919757b4f0b9f"
+  },
+  {
+    "path": "docs/reports/t8b-drain-20261124/tls-audit.json",
+    "base_sha256": null,
+    "accepted_sha256": "635fcd28acb7baa3f7626f5f6e1cbeb6c2ba7dca5f7b838f33dcb3f0d6773bfa"
+  },
+  {
+    "path": "renderer/switch_videocore/abi/backend.cpp",
+    "base_sha256": "b2f68f6d471a62205c705e5b671916cdab49f8f2c6284b5e690b4cb01dcabbba",
+    "accepted_sha256": "53239b63b64b0179d3d36593f1eeb712f6b6f058755615782d8c482dc5d9b10f"
+  },
+  {
+    "path": "renderer/switch_videocore/include/core/emulator_settings.h",
+    "base_sha256": "b1f1e5206cec8cb80641614f0beaca65448b7bbc93580ef7c8d0a59ff178843c",
+    "accepted_sha256": "bf10f9f688541227be4bf71662136159dddfee91e0cec18fc2bc26091e8c628f"
+  },
+  {
+    "path": "renderer/switch_videocore/include/t8_cache_io.h",
+    "base_sha256": null,
+    "accepted_sha256": "120470cb876ad31044f0ebdbeaa00b25a5be80e39aa3937f5d62c65f65bb84b1"
+  },
+  {
+    "path": "renderer/switch_videocore/include/t8_dirty_scanner.h",
+    "base_sha256": null,
+    "accepted_sha256": "a0746cdbb65cde9e4ea91b12c4eef8e5b57df0d6d43e55ae934ccd354c15c058"
+  },
+  {
+    "path": "renderer/switch_videocore/platform.cpp",
+    "base_sha256": "d1b2010359e009b2e7bb780d5f772517f0455f9c895849daa1f0d03ae3378e90",
+    "accepted_sha256": "b809315634216ab40be87e68aed49b3939c2a1bb05eaca48f20a3d2f129d1908"
+  },
+  {
+    "path": "renderer/switch_videocore/tests/bink_multiframe_replay.cpp",
+    "base_sha256": null,
+    "accepted_sha256": "c08e744f6ce349d864adba377f7c2ec5d9c8f133726c21ee5475948a28c78514"
+  },
+  {
+    "path": "renderer/switch_videocore/tests/cache_io_negative.cpp",
+    "base_sha256": null,
+    "accepted_sha256": "a6a746454148f1592a13c89a20943bb5cc1029a26ec263b6d40e4447668a2646"
+  },
+  {
+    "path": "renderer/switch_videocore/tests/cache_profile_negative.cpp",
+    "base_sha256": null,
+    "accepted_sha256": "cdd8c6c30ba22e1e7d29a4887f94aecd431540afb903d4df1c50392c00c0543a"
+  },
+  {
+    "path": "renderer/switch_videocore/tests/cache_serdes_negative.cpp",
+    "base_sha256": null,
+    "accepted_sha256": "f7704511e1d807f797672ea2b4f69e55e95311771812403c4693678b25e0232d"
+  },
+  {
+    "path": "renderer/switch_videocore/tests/dirty_scanner_regressions.cpp",
+    "base_sha256": null,
+    "accepted_sha256": "9446ff9a8fb529f11fb177387aa6f7caf4a9f83324afad2d26c89b8841d6d18b"
+  },
+  {
+    "path": "renderer/switch_videocore/tests/drain_atomic_layout.cpp",
+    "base_sha256": null,
+    "accepted_sha256": "c840354eb6f7dd240dfaf74279fb5e24c6b03692ee6de1be330dd98960602ae5"
+  },
+  {
+    "path": "scripts/t8_cache_harden.py",
+    "base_sha256": null,
+    "accepted_sha256": "f8ef6d696e2e6a65a43453888b69a81063e46c8b427689d03d2a3c46531bb0b5"
+  },
+  {
+    "path": "scripts/t8_dirty_overlay.py",
+    "base_sha256": null,
+    "accepted_sha256": "a22c788c8a70a92da28f853b17980a3481886dbedd7acd93ea6f57673352e4b7"
+  },
+  {
+    "path": "scripts/t8_drain_overlay.py",
+    "base_sha256": null,
+    "accepted_sha256": "7fa948cd212118e22cae2ba8d4d5a5a8cd3e2b90b56abe23d4120837a28157d0"
+  },
+  {
+    "path": "scripts/t8_prepare_overlay.py",
+    "base_sha256": "f4a585354164ffdb713817cdee0f4554ef600ec2b50d995398f885a7a3e61ac3",
+    "accepted_sha256": "a887092720fed37b27183406c9610e2ad911d1eaf6bb0a4a8058631d1d475675"
+  },
+  {
+    "path": "scripts/t8b_build_dirty_scanner.py",
+    "base_sha256": null,
+    "accepted_sha256": "53e576dadb537eedcc8672fb541884abd726e37bbbbedc4e5201f54219ec6d8f"
+  },
+  {
+    "path": "scripts/t8b_build_drain.py",
+    "base_sha256": null,
+    "accepted_sha256": "d1cc9299ca8871f8444ff6be6674597b4b5f0306e197d710aa66b50828e3e58f"
+  },
+  {
+    "path": "scripts/t8b_cache_dirty_boots.py",
+    "base_sha256": null,
+    "accepted_sha256": "c7a88c976c67ad42344a40eff564956d8301dd1990ebb51428b4431975c5b44d"
+  }
+]

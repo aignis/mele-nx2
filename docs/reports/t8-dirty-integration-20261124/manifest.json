@@ -1,0 +1,73 @@
+{
+  "base": "7a302dff797fd661b46d570f18dc1a74825ff49c",
+  "accepted_graphics": "4c3aa21da8a6e1c14695864861d2788e175a3769",
+  "artifacts": {
+    "library": {
+      "path": "/home/icasula/e2-cache-plus-dirty/dist/libshadps4_videocore_sw2.a",
+      "bytes": 155076460,
+      "sha256": "2db51a9f57fc1b7d034204c097570b445649a136d223e883e070fbdb5ba40deb"
+    },
+    "elf": {
+      "path": "/home/icasula/e1-dirty-integration/runtime/switch/build-06-ME1-videocore-dirty/06-ME1-videocore-dirty-nx2.elf",
+      "bytes": 362312144,
+      "sha256": "e08eb8b702fdfcc69eb6c8c1944f1c4ef7900dfee834163504d91f71d8e3b991"
+    },
+    "map": {
+      "path": "/home/icasula/e1-dirty-integration/runtime/switch/build-06-ME1-videocore-dirty/06-ME1-videocore-dirty.map",
+      "bytes": 26199922,
+      "sha256": "1fde4ad16cdcf46e32aff3240c6d9196fff66c0b57470a2e9e700bb6fff53840"
+    },
+    "nro": {
+      "path": "/mnt/v/masseffect/me1-sw2/dist/06-ME1-videocore-dirty.nro",
+      "bytes": 179589176,
+      "sha256": "4ec94f9ccc3a1a210d64ddec35a98941a37a6589cfc98945fc02118f413354ef"
+    },
+    "preserved05": {
+      "path": "/mnt/v/masseffect/me1-sw2/dist/05-ME1-videocore-icache.nro",
+      "bytes": 179572792,
+      "sha256": "8d5c20b11ab21fd3ca8d5a16bc12accde86edf0b83f5572206bc387df6e328e8"
+    }
+  },
+  "cpu_runtime": "byte-identical to 05",
+  "platform_gate": "QEMU indirect contracts OFF/ON PASS (15s limit each); PC graphics limits 120s/240s PASS; no long guest run per #497",
+  "ftp": "not performed; two independent closing reviews pending",
+  "linked_archive_members": 185,
+  "generated_inputs": {
+    "lift-gen": "/home/icasula/e2-1080p-official-0e4a093/src/out/lift-gen",
+    "pd3-gen": "/home/icasula/e2-1080p-official-0e4a093/src/out/pd3-gen",
+    "codex-imports": "/home/icasula/e2-1080p-official-0e4a093/src/out/codex-imports"
+  },
+  "isa": {
+    "tool": "llvm-objdump-19 -d",
+    "rc": 0,
+    "lines": 50899519,
+    "counts": {
+      "mrs_tpidr_el0": 0,
+      "tpidr2_el0": 0,
+      "gcspr_el0": 0,
+      "cntvct_el0": 0,
+      "axflag": 0,
+      "xaflag": 0,
+      "smstop": 2
+    },
+    "smstop": [
+      "a38e074: d503447f     \tsmstop\tza",
+      "a38e188: d503467f     \tsmstop"
+    ],
+    "stderr": ""
+  },
+  "tests": {
+    "check_nro": "PASS NRO+ELF",
+    "undefined": 0,
+    "audio_stack_window": "PASS",
+    "qemu_icache_off_on": "PASS",
+    "pc_dirty_regressions": "PASS accepted prebuilt backend",
+    "pc_bink_four_frames": "PASS accepted prebuilt backend, zero anomaly counters",
+    "cache_negatives": "PASS accepted prebuilt fixtures"
+  },
+  "sme_guard": {
+    "address": "0xa8a2358",
+    "value": 0,
+    "segment_flags": 4
+  }
+}

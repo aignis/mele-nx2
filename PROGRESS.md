@@ -2293,3 +2293,6 @@ TWO independent closure reviews.
 ### 05 indirect dispatch cache candidate (24-nov)
 
 Integrated accepted cooperative indirect-cache branch 6a53c210 on 04 base 6c096415; `dist/05-ME1-videocore-icache.nro` 179,572,792 B SHA-256 `8d5c20b11ab21fd3ca8d5a16bc12accde86edf0b83f5572206bc387df6e328e8`. Formal QEMU ext4 IME gate already PASS 598.311892 s / flip 3221 (0 errors); OFF/ON dispatch, audio, stack and window/chord contracts PASS. check_nro ELF+NRO PASS, full ISA audit 0 forbidden/MRS TPIDR_EL0 (two inherited guarded SMSTOP hints), nm -u empty. Archive and 01?04 unchanged. Evidence `docs/reports/t8-icache-integration-20261124`; pending two independent reviews and FTP.
+
+
+06 dirty integration (2026-11-24): base 7a302dff; accepted graphics 4c3aa21d, library 155076460 B SHA256 2db51a9f57fc1b7d034204c097570b445649a136d223e883e070fbdb5ba40deb. CPU/runtime unchanged. NRO 179589176 B SHA256 4ec94f9ccc3a1a210d64ddec35a98941a37a6589cfc98945fc02118f413354ef. check_nro ELF/NRO, ISA, audio/stack/window, bounded QEMU icache OFF/ON, accepted PC dirty/Bink/cache tests PASS. 05 preserved. Details docs/reports/t8-dirty-integration-20261124; local only, two closing reviews pending before FTP.

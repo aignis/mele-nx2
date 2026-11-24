@@ -1,0 +1,13 @@
+# Combined cache D1 and dirty scanner, 24 November 2026
+
+Parents: cache D1 6f0e7a95 and dirty scanner 90f6e6f8; common drain 6e3ed8d2. Build and raw evidence: `/home/icasula/e2-cache-dirty-build13`. Final archive is also `dist/libshadps4_videocore_sw2.a` in this worktree; binary is not committed. Size 155076460; SHA-256 2db51a9f57fc1b7d034204c097570b445649a136d223e883e070fbdb5ba40deb.
+
+Generator order: base/SRT, cache hardening, hash-validated drain, dirty. Cache identity additionally hashes dirty overlay and scanner header; all cache objects are rebuilt for this identity. Backend combines GPU-thread synchronous output and diagnostics with cache shutdown and drain diagnostics.
+
+Image provenance is bit 4 in the existing flags word (no Image ABI size change). Fresh images have no bit. Binding alone does not set it: recorded draw/dispatch marks previously GpuModified bound images in ResetBindings. Image copy, mip, buffered copy, resolve, clear, depth/stencil copy, and multisample depth reinterpretation set it when GPU work is recorded; CopyImage propagates GpuModified from source so ExpandImage and depth-overlap recreation retain provenance. InvalidateMemory adds CpuDirty without clearing the bit. Region probe requires both GpuModified and provenance plus overlap. SetBackingSamples retains the image flags while copying between backings.
+
+PC real overlay: 12 dirty regressions plus provenance regression PASS, no-op PageManager and clean cache. Test-only hook verifies fresh storage and RT during initial RefreshImage; regression also covers real GPU clear, concurrent CpuDirty/GpuModified, non-overlap, GPU copy and ExpandImage. Positive anomaly counters are zero. Four-frame Bink replay passes, anomaly counters 0/0/0 each frame, changed pixels 952722/938073/863464; first frame matches upstream bit for bit. This does not claim the separate upstream Bink green-block defect is fixed.
+
+Generated cache header tests PASS: three rewrites each of vkpc and blob, simulated EEXIST, foreign tmp preservation, failed second rename with byte-identical rollback, and read/write/profile negatives. Ten actual overlay Bink starts PASS; boot 2 through 10 exercised EEXIST. Test hooks used for PC evidence are absent in Switch compilation.
+
+Switch archive: 185 members, -O2 -mno-outline-atomics -mtp=soft, no test defines, whole-archive link PASS with `nm -u` empty, TLS/ISA audit PASS. Source hashes and full build commands are included. Generated pipeline serialization SHA-256 bb77b9d4bb90c80ed0068fb94761815c3fde8ea58fbcc8c8df6faec4eecb6b71 matches accepted D1 SRT source exactly. No NRO, hardware run, integration promotion or FTP.

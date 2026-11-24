@@ -1,0 +1,9 @@
+{
+  "scripts/t8_prepare_overlay.py": "a887092720fed37b27183406c9610e2ad911d1eaf6bb0a4a8058631d1d475675",
+  "scripts/t8_dirty_overlay.py": "a22c788c8a70a92da28f853b17980a3481886dbedd7acd93ea6f57673352e4b7",
+  "scripts/t8_cache_harden.py": "f8ef6d696e2e6a65a43453888b69a81063e46c8b427689d03d2a3c46531bb0b5",
+  "scripts/t8_drain_overlay.py": "7fa948cd212118e22cae2ba8d4d5a5a8cd3e2b90b56abe23d4120837a28157d0",
+  "renderer/switch_videocore/abi/backend.cpp": "53239b63b64b0179d3d36593f1eeb712f6b6f058755615782d8c482dc5d9b10f",
+  "renderer/switch_videocore/include/t8_dirty_scanner.h": "a0746cdbb65cde9e4ea91b12c4eef8e5b57df0d6d43e55ae934ccd354c15c058",
+  "renderer/switch_videocore/tests/dirty_scanner_regressions.cpp": "9446ff9a8fb529f11fb177387aa6f7caf4a9f83324afad2d26c89b8841d6d18b"
+}

@@ -1,0 +1,6 @@
+LIFT_VC_WINDOW dimensions_rc=0x0 crop_rc=0x0
+LIFT_VC_WINDOW dimensions_rc=0x9 crop_rc=0x0
+LIFT_VC_WINDOW_WARNING using swapchain extent fallback
+LIFT_VC_WINDOW dimensions_rc=0x0 crop_rc=0x7
+LIFT_VC_WINDOW_WARNING using swapchain extent fallback
+WINDOW_CHORD_PASS

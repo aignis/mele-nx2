@@ -1,0 +1,17 @@
+[
+  {
+    "segment": 0,
+    "bytes": 171708416,
+    "compared_from": 128
+  },
+  {
+    "segment": 1,
+    "bytes": 5914624,
+    "compared_from": 0
+  },
+  {
+    "segment": 2,
+    "bytes": 1949696,
+    "compared_from": 0
+  }
+]

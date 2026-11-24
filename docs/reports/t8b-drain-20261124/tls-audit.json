@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e3-t8b-drain-v3-20261124/libshadps4_videocore_sw2.a",
+  "bytes": 154734644,
+  "sha256": "6f46e5fddfe79931ada4d74a9c0e0caa755b2da96753918dbea2d155b87c1ada",
+  "member_count": 185,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}
