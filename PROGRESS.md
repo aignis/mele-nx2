@@ -2301,3 +2301,8 @@ Integrated accepted cooperative indirect-cache branch 6a53c210 on 04 base 6c0964
 ## Revision documental E1 del diseno GC R2/R3 (20261124)
 
 Nota: docs/reviews/20261124-e1-gc-r2-r3-design.md. Dos contraejemplos estaticos: movimiento temporal pierde BDA y recursos CPU preparados sobreviven a la seleccion GC. Requisitos RAII/picked y condicion minima de expulsion documentados. Sin implementacion, builds ni pruebas; rama nativa pausada intacta. Estado oficial: docs/estado-actual.md.
+
+
+## Audio07 CPU/HLE y contraste GCv2 (20261124)
+
+Informe docs/reports/audio07-hle-20261124/README.md y audit.json: receta07 con audio enlazado; 18 descargas verificadas, cero marcadores de audio en16 logs/trazas y ocho artefactos historicos identicos. Causa por fase no acreditada; instrumentacion minima HLE/conversion/cola/backend/Audio3d especificada sin tocar volumen/headroom. Nota GC contrastada con8fe8553: compatible como contrato de punto seguro, pendiente de implementacion/pruebas. Sin builds ni rama nativa pausada. Estado oficial: docs/estado-actual.md.

@@ -1,0 +1,388 @@
+{
+  "utc": "2026-11-24T10:07:27.139480+00:00",
+  "logs": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-07",
+  "source_head": "bbceac06162b74d53a2adcdde35a024abaef86ed",
+  "verified_downloads": [
+    {
+      "manifest": "download-manifest.json",
+      "file": "runtime-lift-crash.log",
+      "bytes": 33277,
+      "sha256": "cab3c87d12e3919f723c9a13d6f24ad03fd9a5d02cedb6a43de5548b26f1654d"
+    },
+    {
+      "manifest": "download-manifest.json",
+      "file": "runtime-lift-crash.partial",
+      "bytes": 3078,
+      "sha256": "01b198023ce8d944d76b6260a12fa50ba456c525d546566f369d784b1328d682"
+    },
+    {
+      "manifest": "download-manifest.json",
+      "file": "runtime-lift-crash.trace",
+      "bytes": 4278113,
+      "sha256": "d160f7c2f2637e3c26787bf60ed5dd7867629c4d4af3c9ab38758280d95c7fa9"
+    },
+    {
+      "manifest": "download-manifest.json",
+      "file": "runtime-lift.crumbs.bin",
+      "bytes": 672,
+      "sha256": "dfa9179affeb2628b2c48cc5838d8bb29e398428d78b1d33e6e8edf584ef8c36"
+    },
+    {
+      "manifest": "download-manifest.json",
+      "file": "runtime-lift.previous.crumbs.txt",
+      "bytes": 821,
+      "sha256": "348d582a18de5f985e5bc789d5ffd1019744438aea15d638a443cacad6061967"
+    },
+    {
+      "manifest": "download-manifest.json",
+      "file": "runtime-lift.log",
+      "bytes": 2219,
+      "sha256": "47ab791aefd6a7c1da2f94925d260eadd4d72e8c796f69522b2129fd09c90d97"
+    },
+    {
+      "manifest": "download-manifest.json",
+      "file": "runtime-lift.partial",
+      "bytes": 8602,
+      "sha256": "ed1b539b63480cee2d20089d93306baedd4a3f4b4864d364f77f91b948aadb6c"
+    },
+    {
+      "manifest": "download-manifest.json",
+      "file": "ME1-integration-gfx.log",
+      "bytes": 72721818,
+      "sha256": "72769b19016936c9dd805563776b8f45c9c3438de85bc29153cdbd8d68c4b4e2"
+    },
+    {
+      "manifest": "download-manifest.json",
+      "file": "ME1-integration-gfx.partial",
+      "bytes": 187696,
+      "sha256": "ebb9d5a3ad693dd1b630e88809b7a724f3a13d87aff48af40a99a982592c7232"
+    },
+    {
+      "manifest": "download-manifest.json",
+      "file": "ME1-integration-videocore.log",
+      "bytes": 96,
+      "sha256": "853c2d7b4fa6dbe830e19855397453f4b2368874590c7c431c07dc7227644cea"
+    },
+    {
+      "manifest": "download-manifest.json",
+      "file": "ME1-integration-videocore.partial",
+      "bytes": 401,
+      "sha256": "67c65cfb1d3418d85b49d3f29f769cd9f58ef937e05935732f213115a9819b98"
+    },
+    {
+      "manifest": "download-manifest.json",
+      "file": "ME1-integration-videocore-diag.log",
+      "bytes": 158,
+      "sha256": "fa5f3540cb4dd31577100be753a17f1a6ed773962dc06002045e475d31873ff9"
+    },
+    {
+      "manifest": "download-manifest.json",
+      "file": "ME1-integration-videocore-diag.partial",
+      "bytes": 69,
+      "sha256": "0ec1257d052dabf601e46aafd0ca3f67f5ae6307173320e05ddf498b212eadb0"
+    },
+    {
+      "manifest": "download-manifest.json",
+      "file": "probe_stderr.log",
+      "bytes": 247,
+      "sha256": "dda8d283aaff6839e1142b7c03ebfe9f2c2d1a28ac7d931b8dde4a2cda5ab435"
+    },
+    {
+      "manifest": "additional-manifest.json",
+      "file": "audio-probe.log",
+      "bytes": 8822,
+      "sha256": "3be55f153fb1df01073d91363dfa9db298f90039d554fa7357c6d465f45f743d"
+    },
+    {
+      "manifest": "additional-manifest.json",
+      "file": "t8-videocore.log",
+      "bytes": 5580,
+      "sha256": "23bd0f6416091430025394b0459768d889921870707bb9724ed3079dbe02f7f8"
+    },
+    {
+      "manifest": "additional-manifest.json",
+      "file": "t8-upstream.log",
+      "bytes": 365969,
+      "sha256": "b005d12874ffff58c479f9c10faa939af24f6b16a96ca125f436ff1f5762b8c1"
+    },
+    {
+      "manifest": "additional-manifest.json",
+      "file": "t8b-replay-diag.log",
+      "bytes": 5811,
+      "sha256": "97f7082139966d9e5ec978d601ada0d05e799ebd8d42f819027a4ea43c5ea551"
+    }
+  ],
+  "failed_download_entries": [
+    {
+      "Remote": "audio-probe.log",
+      "Downloaded": false,
+      "Bytes": 0,
+      "SHA256": null,
+      "Error": "curl exit 78"
+    },
+    {
+      "Remote": "t8-videocore.log",
+      "Downloaded": false,
+      "Bytes": 0,
+      "SHA256": null,
+      "Error": "curl exit 78"
+    },
+    {
+      "Remote": "t8-upstream.log",
+      "Downloaded": false,
+      "Bytes": 0,
+      "SHA256": null,
+      "Error": "curl exit 78"
+    },
+    {
+      "Remote": "t8b-replay-diag.log",
+      "Downloaded": false,
+      "Bytes": 0,
+      "SHA256": null,
+      "Error": "curl exit 78"
+    }
+  ],
+  "audio_log_hits": [],
+  "scanned_files": [
+    {
+      "file": "ME1-integration-gfx.log",
+      "bytes": 72721818,
+      "sha256": "72769b19016936c9dd805563776b8f45c9c3438de85bc29153cdbd8d68c4b4e2"
+    },
+    {
+      "file": "ME1-integration-gfx.partial",
+      "bytes": 187696,
+      "sha256": "ebb9d5a3ad693dd1b630e88809b7a724f3a13d87aff48af40a99a982592c7232"
+    },
+    {
+      "file": "ME1-integration-videocore-diag.log",
+      "bytes": 158,
+      "sha256": "fa5f3540cb4dd31577100be753a17f1a6ed773962dc06002045e475d31873ff9"
+    },
+    {
+      "file": "ME1-integration-videocore-diag.partial",
+      "bytes": 69,
+      "sha256": "0ec1257d052dabf601e46aafd0ca3f67f5ae6307173320e05ddf498b212eadb0"
+    },
+    {
+      "file": "ME1-integration-videocore.log",
+      "bytes": 96,
+      "sha256": "853c2d7b4fa6dbe830e19855397453f4b2368874590c7c431c07dc7227644cea"
+    },
+    {
+      "file": "ME1-integration-videocore.partial",
+      "bytes": 401,
+      "sha256": "67c65cfb1d3418d85b49d3f29f769cd9f58ef937e05935732f213115a9819b98"
+    },
+    {
+      "file": "audio-probe.log",
+      "bytes": 8822,
+      "sha256": "3be55f153fb1df01073d91363dfa9db298f90039d554fa7357c6d465f45f743d"
+    },
+    {
+      "file": "probe_stderr.log",
+      "bytes": 247,
+      "sha256": "dda8d283aaff6839e1142b7c03ebfe9f2c2d1a28ac7d931b8dde4a2cda5ab435"
+    },
+    {
+      "file": "runtime-lift-crash.log",
+      "bytes": 33277,
+      "sha256": "cab3c87d12e3919f723c9a13d6f24ad03fd9a5d02cedb6a43de5548b26f1654d"
+    },
+    {
+      "file": "runtime-lift-crash.partial",
+      "bytes": 3078,
+      "sha256": "01b198023ce8d944d76b6260a12fa50ba456c525d546566f369d784b1328d682"
+    },
+    {
+      "file": "runtime-lift-crash.trace",
+      "bytes": 4278113,
+      "sha256": "d160f7c2f2637e3c26787bf60ed5dd7867629c4d4af3c9ab38758280d95c7fa9"
+    },
+    {
+      "file": "runtime-lift.log",
+      "bytes": 2219,
+      "sha256": "47ab791aefd6a7c1da2f94925d260eadd4d72e8c796f69522b2129fd09c90d97"
+    },
+    {
+      "file": "runtime-lift.partial",
+      "bytes": 8602,
+      "sha256": "ed1b539b63480cee2d20089d93306baedd4a3f4b4864d364f77f91b948aadb6c"
+    },
+    {
+      "file": "t8-upstream.log",
+      "bytes": 365969,
+      "sha256": "b005d12874ffff58c479f9c10faa939af24f6b16a96ca125f436ff1f5762b8c1"
+    },
+    {
+      "file": "t8-videocore.log",
+      "bytes": 5580,
+      "sha256": "23bd0f6416091430025394b0459768d889921870707bb9724ed3079dbe02f7f8"
+    },
+    {
+      "file": "t8b-replay-diag.log",
+      "bytes": 5811,
+      "sha256": "97f7082139966d9e5ec978d601ada0d05e799ebd8d42f819027a4ea43c5ea551"
+    }
+  ],
+  "unchanged_vs_0930": [
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-0930/runtime-lift.crumbs.bin",
+      "new": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-07/runtime-lift.crumbs.bin",
+      "sha256": "dfa9179affeb2628b2c48cc5838d8bb29e398428d78b1d33e6e8edf584ef8c36"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-0930/runtime-lift.previous.crumbs.txt",
+      "new": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-07/runtime-lift.previous.crumbs.txt",
+      "sha256": "348d582a18de5f985e5bc789d5ffd1019744438aea15d638a443cacad6061967"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-0930/ME1-integration-videocore.log",
+      "new": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-07/ME1-integration-videocore.log",
+      "sha256": "853c2d7b4fa6dbe830e19855397453f4b2368874590c7c431c07dc7227644cea"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-0930/ME1-integration-videocore.partial",
+      "new": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-07/ME1-integration-videocore.partial",
+      "sha256": "67c65cfb1d3418d85b49d3f29f769cd9f58ef937e05935732f213115a9819b98"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-0930/ME1-integration-videocore-diag.log",
+      "new": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-07/ME1-integration-videocore-diag.log",
+      "sha256": "fa5f3540cb4dd31577100be753a17f1a6ed773962dc06002045e475d31873ff9"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-0930/ME1-integration-videocore-diag.partial",
+      "new": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-07/ME1-integration-videocore-diag.partial",
+      "sha256": "0ec1257d052dabf601e46aafd0ca3f67f5ae6307173320e05ddf498b212eadb0"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-0930/me1_t8-videocore.log",
+      "new": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-07/t8-videocore.log",
+      "sha256": "23bd0f6416091430025394b0459768d889921870707bb9724ed3079dbe02f7f8"
+    },
+    {
+      "old": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-0930/me1_audio-probe.log",
+      "new": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-07/audio-probe.log",
+      "sha256": "3be55f153fb1df01073d91363dfa9db298f90039d554fa7357c6d465f45f743d"
+    }
+  ],
+  "latest_upstream_session": {
+    "first_timestamp": "2026-11-24 10:53:22.295",
+    "last_timestamp": "2026-11-24 11:02:12.479",
+    "audio_markers": 0
+  },
+  "recipe_manifest": {
+    "base_library": {
+      "path": "/home/icasula/e2-cache-plus-dirty/dist/libshadps4_videocore_sw2.a",
+      "bytes": 155076460,
+      "sha256": "2db51a9f57fc1b7d034204c097570b445649a136d223e883e070fbdb5ba40deb"
+    },
+    "linked_library": {
+      "path": "/home/icasula/e2-integration-07-hud-audio/build-07-aux/libshadps4_videocore_sw2.a",
+      "bytes": 155086402,
+      "sha256": "b95588b3ffcdd8a85c671568493d4c92bf4fc21a6451d14e4163d304068b5d70"
+    },
+    "backend_object": {
+      "path": "/home/icasula/e2-integration-07-hud-audio/build-07-aux/backend.cpp.o",
+      "bytes": 311144,
+      "sha256": "12c46026ba4f39a031b4e54f4f729cee8d49b826a1ecb463628d1ec905afc628"
+    },
+    "elf": {
+      "path": "/home/icasula/e2-integration-07-hud-audio/runtime/switch/build-07-ME1-videocore-hud-audio/07-ME1-videocore-hud-audio-nx2.elf",
+      "bytes": 362320792,
+      "sha256": "2fc3d76857d4d939ecfd8e66a5d7b704aa86372dcb8b7e732be009dbd9fc2ca4"
+    },
+    "map": {
+      "path": "/home/icasula/e2-integration-07-hud-audio/runtime/switch/build-07-ME1-videocore-hud-audio/07-ME1-videocore-hud-audio.map",
+      "bytes": 26984123,
+      "sha256": "cafec4fe196be625a446d6a88ca519efdc9d7dfaecb15eda8513709c9f56c064"
+    },
+    "nro": {
+      "path": "/home/icasula/e2-integration-07-hud-audio/dist/07-ME1-videocore-hud-audio.nro",
+      "bytes": 179593272,
+      "sha256": "f80ff3c75184a51f2ebd2c9d738c322b778f46efa3cc4b15b3289f8fc2e170a0",
+      "destination": "/mnt/v/masseffect/me1-sw2/dist/07-ME1-videocore-hud-audio.nro"
+    },
+    "commits": {
+      "base": "1227c8e790a847cee439e9d31a9dfeacd9105892",
+      "hud": "5cee2930360ff22775dd69d9f8d023ed661d0846",
+      "audio": "50cb9f168b5cb320cf14501e4be9443cbbbe356c",
+      "merge": "89c3fc5e20622cc24c996f6d268563ba9ac47b16"
+    }
+  },
+  "source_sha256": {
+    "runtime/switch/source/lift_hle_io.c": "610a9e9e40a4c94bc5a8c50d37d9c02eb1777c9ff790e0f70c796f25b9f43d53",
+    "runtime/switch/source/lift_audio_sw2.c": "5675ae4fc0e953b60593784ff34ebe63f37c8ab25e9b02dbef81d1aceced1ca5",
+    "runtime/switch/source/lift_audio_core.c": "7b36eb824c380ba48283d84ec13797ac9f4f57e69526b74f2dac85a12c579e82",
+    "runtime/switch/source/lift_nro_io.c": "295506ac389d41826038e1d507831b0d4bbea736816839e7dc0335cb43312c7e",
+    "runtime/switch/build-07-ME1-videocore-hud-audio/sw_libc_shims.c": "0d4d684a3936a57513a633eb2f60c41fec67779b21584415f9346b5bc05fd558",
+    "out/pd3-gen/import_names.c": "e4d66146fbb15256f8e7f27b913776b17cfff8c3ca6618fb0589f98c493d7b47"
+  },
+  "audio_imports": [
+    {
+      "line": 54,
+      "text": "{ 0x1cf4b90ull, \"sceAudio3dPortGetQueueLevel\" },"
+    },
+    {
+      "line": 55,
+      "text": "{ 0x1cf4ba0ull, \"sceAudio3dPortPush\" },"
+    },
+    {
+      "line": 57,
+      "text": "{ 0x1cf4bc0ull, \"sceAudio3dTerminate\" },"
+    },
+    {
+      "line": 58,
+      "text": "{ 0x1cf4bd0ull, \"sceAudio3dObjectSetAttributes\" },"
+    },
+    {
+      "line": 59,
+      "text": "{ 0x1cf4be0ull, \"sceAudio3dInitialize\" },"
+    },
+    {
+      "line": 60,
+      "text": "{ 0x1cf4bf0ull, \"sceAudio3dObjectUnreserve\" },"
+    },
+    {
+      "line": 61,
+      "text": "{ 0x1cf4c00ull, \"sceAudio3dPortOpen\" },"
+    },
+    {
+      "line": 62,
+      "text": "{ 0x1cf4c10ull, \"sceAudio3dPortAdvance\" },"
+    },
+    {
+      "line": 67,
+      "text": "{ 0x1cf4c60ull, \"sceAudio3dObjectReserve\" },"
+    },
+    {
+      "line": 68,
+      "text": "{ 0x1cf4c70ull, \"sceAudio3dBedWrite\" },"
+    },
+    {
+      "line": 69,
+      "text": "{ 0x1cf4c80ull, \"sceAudio3dPortClose\" },"
+    },
+    {
+      "line": 104,
+      "text": "{ 0x1cf4eb0ull, \"sceAudioOutInit\" },"
+    },
+    {
+      "line": 137,
+      "text": "{ 0x1cf50c0ull, \"sceAudioOutSetVolume\" },"
+    },
+    {
+      "line": 138,
+      "text": "{ 0x1cf50d0ull, \"sceAudioOutOutput\" },"
+    },
+    {
+      "line": 174,
+      "text": "{ 0x1cf5310ull, \"sceAudioOutClose\" },"
+    },
+    {
+      "line": 210,
+      "text": "{ 0x1cf5550ull, \"sceAudioOutOpen\" },"
+    }
+  ]
+}
