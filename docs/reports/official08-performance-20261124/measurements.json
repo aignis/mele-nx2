@@ -1,0 +1,139 @@
+{
+  "official": "b7c80611",
+  "nro_sha256": "085d51664b84d5f83ce440089281e32b2bfeb67865035ff08341e9086d7023bf",
+  "log": "/mnt/v/masseffect/me1-sw2/out/console/crash-20261124-08/08-ME1-videocore-force-general.log",
+  "log_sha256": "fde37e96a553cfde8ef54f5fe7488718df1af63d88e43aa6ff6f2c7f8a49d182",
+  "dirty_rows": [
+    {
+      "line": 3670,
+      "flip_arg": 0,
+      "bytes_hashed": 577249280,
+      "invalidations": 20,
+      "gen_skips": 2957834,
+      "t8_scan_unmapped": 0,
+      "t8_never_gpu_modified": 0,
+      "t8_upload_unscanned": 0
+    },
+    {
+      "line": 4232,
+      "flip_arg": 0,
+      "bytes_hashed": 576897024,
+      "invalidations": 0,
+      "gen_skips": 2968302,
+      "t8_scan_unmapped": 0,
+      "t8_never_gpu_modified": 0,
+      "t8_upload_unscanned": 0
+    },
+    {
+      "line": 4263,
+      "flip_arg": 0,
+      "bytes_hashed": 576897024,
+      "invalidations": 0,
+      "gen_skips": 3908296,
+      "t8_scan_unmapped": 0,
+      "t8_never_gpu_modified": 0,
+      "t8_upload_unscanned": 0
+    },
+    {
+      "line": 4293,
+      "flip_arg": 0,
+      "bytes_hashed": 576897024,
+      "invalidations": 0,
+      "gen_skips": 3920016,
+      "t8_scan_unmapped": 0,
+      "t8_never_gpu_modified": 0,
+      "t8_upload_unscanned": 0
+    },
+    {
+      "line": 4325,
+      "flip_arg": 0,
+      "bytes_hashed": 576897024,
+      "invalidations": 2,
+      "gen_skips": 3939048,
+      "t8_scan_unmapped": 0,
+      "t8_never_gpu_modified": 0,
+      "t8_upload_unscanned": 0
+    },
+    {
+      "line": 4341,
+      "flip_arg": 0,
+      "bytes_hashed": 576897024,
+      "invalidations": 4,
+      "gen_skips": 3027225,
+      "t8_scan_unmapped": 0,
+      "t8_never_gpu_modified": 0,
+      "t8_upload_unscanned": 0
+    },
+    {
+      "line": 4357,
+      "flip_arg": 0,
+      "bytes_hashed": 576897024,
+      "invalidations": 0,
+      "gen_skips": 3044079,
+      "t8_scan_unmapped": 0,
+      "t8_never_gpu_modified": 0,
+      "t8_upload_unscanned": 0
+    },
+    {
+      "line": 4374,
+      "flip_arg": 0,
+      "bytes_hashed": 576897024,
+      "invalidations": 0,
+      "gen_skips": 3073702,
+      "t8_scan_unmapped": 0,
+      "t8_never_gpu_modified": 0,
+      "t8_upload_unscanned": 0
+    }
+  ],
+  "present_ms": [
+    350643010,
+    350643301,
+    350643617,
+    350643934,
+    350644252,
+    350644530,
+    350644817,
+    350645102
+  ],
+  "present_intervals_ms": [
+    291,
+    316,
+    317,
+    318,
+    278,
+    287,
+    285
+  ],
+  "sample_window_note": "diagnostic-enabled partial window; not complete run or benchmark of normal 08",
+  "present_intervals_fps": 3.3460803059273423,
+  "hash_bytes_modes": {
+    "577249280": 1,
+    "576897024": 7
+  },
+  "hash_bytes_total": 4615528448,
+  "gen_skips_total": 26838502,
+  "invalidations_total": 26,
+  "page_hashes_steady": 140844,
+  "miB_steady": 550.171875,
+  "hash_traffic_over_seven_present_intervals_Bps": 1930343770.5544932,
+  "crumb_first": {
+    "line": 1,
+    "n": 1,
+    "blocks": 1,
+    "hle": 14968284,
+    "tick": 10957577950431
+  },
+  "crumb_last": {
+    "line": 4373,
+    "n": 59,
+    "blocks": 580000,
+    "hle": 15285663,
+    "tick": 10957653900308
+  },
+  "crumb_delta_blocks": 579999,
+  "crumb_delta_hle": 317379,
+  "crumb_delta_ticks": 75949877,
+  "host_event_lines": 4096,
+  "wait_trace_lines": 64,
+  "sample_lines": 0
+}

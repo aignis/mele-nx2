@@ -2316,3 +2316,8 @@ Prerrequisitos audio07 separados en5c70c534/cab99c23. Contadores HLE por puerto,
 ## Lector audio para conexion de E2 (20261124, sobre2775df19)
 
 AudioDiagReader/lift_audio_diag_poll entregan snapshots acotados, versionados y agrupados, sin duplicar sink. API, campos, identidad compartida, cadencia1000ms y consumo normal fuera de locks/excepciones: docs/reports/audio07-reader-20261124/README.md. Tests lector/concurrencia/reentrada/C++ ABI/snapshot e ISA PASS; OFF402checks del cierre lector PASS. Dos fallos heredados test_core.c42 conservados, sin repetir ni relajar. Conexion/persistencia pertenecen a E2; no se declaran validadas. Sin integracion/NRO ni cambios en rama nativa pausada. Estado oficial docs/estado-actual.md.
+
+
+## Rendimiento oficial08 b7c80611: analisis offline (20261124)
+
+Informe docs/reports/official08-performance-20261124/README.md y measurements.json. bytes_hashed mezcla Scan y staging; 8 intervalos, 7x576897024B y26.8Mgen_skips, sin temporizacion exclusiva. Separados guest/CPU, CP, GPU, esperas y logging; no benchmark entre arneses. Candidato generico condicionado a perfil: amortizar rangos ya acreditados dentro de la misma gen/epoch sin reducir frescura. Experimento corto por etapas descrito, no ejecutado. Sin codigo, rama nativa, build, QEMU ni NRO. Estado oficial docs/estado-actual.md.
