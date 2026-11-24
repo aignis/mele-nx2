@@ -1,0 +1,130 @@
+{
+  "status": "PASS",
+  "hypothesis": "RefreshImage MaybeCpuDirty hash dereferences a guest offset as a host pointer in 10b",
+  "scope": "Actual generated DispatchDirect and RefreshImage prefix, real XXH3 and lift_session, AArch64 QEMU; Vulkan/descriptor lookup/GuestCast use explicit seams, no recorded console image state reproduced",
+  "sources": {
+    "09-vk_rasterizer": {
+      "path": "/home/icasula/e1-b5-finalclose-build-20261124/src/video_core/renderer_vulkan/vk_rasterizer.cpp",
+      "sha256": "f9a66ace6a317eadd77d36dafc24a80407029bfb6ad9f252753d484bde1808d4"
+    },
+    "09-vk_shader_hle": {
+      "path": "/home/icasula/e1-b5-finalclose-build-20261124/src/video_core/renderer_vulkan/vk_shader_hle.cpp",
+      "sha256": "fccb0c14a6df4f109fa7235b90e0821378a74ab708cfbd1263bbb1572a4e141b"
+    },
+    "09-texture": {
+      "path": "/home/icasula/e1-b5-finalclose-build-20261124/src/video_core/texture_cache/texture_cache.cpp",
+      "sha256": "57fa454c93b10e7e0ae1f986d1a916e881e766b5584bcd9af892dd528aa4ad2b"
+    },
+    "10b-vk_rasterizer": {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t7/overlay/src/video_core/renderer_vulkan/vk_rasterizer.cpp",
+      "sha256": "604f8dd7e6b45b13b2f1636f7180d7b3cfb14810d5e81548e05100103c358c55"
+    },
+    "10b-vk_shader_hle": {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t7/overlay/src/video_core/renderer_vulkan/vk_shader_hle.cpp",
+      "sha256": "813bae599507b7796c9ef66338228c075589029faade6107a58434919576abd0"
+    },
+    "10b-texture": {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t7/overlay/src/video_core/texture_cache/texture_cache.cpp",
+      "sha256": "82aae75013b768ad1f05745872870419211b43da151f7ab56cd99b670a587e24"
+    }
+  },
+  "cases": [
+    {
+      "version": "09",
+      "mode": "bind",
+      "returncode": 0,
+      "phases": [
+        "caller_return",
+        "hle_return",
+        "bind_enter",
+        "bind_return"
+      ],
+      "status": "PASS"
+    },
+    {
+      "version": "09",
+      "mode": "hle",
+      "returncode": 0,
+      "phases": [
+        "caller_return",
+        "hle_return"
+      ],
+      "status": "PASS"
+    },
+    {
+      "version": "10b",
+      "mode": "bind",
+      "returncode": -11,
+      "phases": [
+        "caller_return",
+        "hle_return",
+        "bind_enter"
+      ],
+      "status": "PASS"
+    },
+    {
+      "version": "10b",
+      "mode": "hle",
+      "returncode": 0,
+      "phases": [
+        "caller_return",
+        "hle_return"
+      ],
+      "status": "PASS"
+    },
+    {
+      "version": "10b-one-line-control",
+      "mode": "bind",
+      "returncode": 0,
+      "phases": [
+        "caller_return",
+        "hle_return",
+        "bind_enter",
+        "bind_return"
+      ],
+      "status": "PASS"
+    },
+    {
+      "version": "10b-one-line-control",
+      "mode": "hle",
+      "returncode": 0,
+      "phases": [
+        "caller_return",
+        "hle_return"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "base_09": "5a78fcad",
+  "base_10b": "ed660b39",
+  "switch": [
+    {
+      "source": "vk_pipeline_cache.cpp",
+      "status": "PASS",
+      "sha256": "9c8182e59bcadc16b8103274f8269e66e73517dc2c09cb5b104bbf961152e10e"
+    },
+    {
+      "source": "vk_rasterizer.cpp",
+      "status": "PASS",
+      "sha256": "c6a82e2beca3c77a973a829ac1f086d65f229061396f0d6587328aeae8b6b5af"
+    }
+  ],
+  "switch_shared_handoff_partial_link": "PASS one merged symbol",
+  "overlay_delta": {
+    "changed": [
+      "include/t12_caller_checkpoint.h",
+      "src/video_core/renderer_vulkan/vk_pipeline_cache.cpp",
+      "src/video_core/renderer_vulkan/vk_rasterizer.cpp"
+    ],
+    "cache_identity_unchanged": true
+  },
+  "baseline09_generated_from_commit_matches": true,
+  "baseline10b_source_receipts_match": true,
+  "command": "python3 -B tests/t12_caller/run.py --output /home/icasula/e1-t12-caller/out/t12-final --switch-results /home/icasula/e2-integration-09-b5-2c0-oom/out/t7/library/results.json",
+  "inputs": {
+    "renderer/switch_videocore/diagnostics/t12_caller_checkpoint.h": "d1016a636a06cbdfe82cacfe71f5e8266c90394c8babf5764c8dc1c5ba15261e",
+    "scripts/t12_caller_checkpoint_overlay.py": "53ac2dafd4f119dfaaf84adcc9859732c051626176879057d3ff334f35cadbf7",
+    "tests/t12_caller/fixture.cpp": "456c5ca00641052c7d9c7204a0f8ad0539a3d41c6452b818d1707c11bbdbd1a9",
+    "tests/t12_caller/run.py": "ae548018ef5b8c86b896a6b8dbf058ba0437bb34fa260d01a6e0c0a8560ae365"
+  }
+}
