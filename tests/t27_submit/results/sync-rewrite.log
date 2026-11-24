@@ -1,0 +1,19 @@
+T8B_ABI init result=0
+T27_SUBMIT sync=1 guest_dependency=0
+T27_SUBMIT sync=1 guest_dependency=0
+T27_SUBMIT sync=1 guest_dependency=0
+T27_TEST resource_bytes_while_blocked=PASS bytes=64
+T27_TEST backpressure=PASS callbacks=1,2
+T27_SUBMIT sync=1 guest_dependency=1
+T27_TEST write_data_eop=PASS bytes=4433221188776655
+T8B_ABI register_buffers result=0
+T27_SUBMIT sync=1 guest_dependency=1
+T8B_ABI submit_gfx result=0
+T8B_POISON after_submit_before_first_present DCB=61456 CCB=0
+T27_TEST guest_rewrite_bytes=470962800
+T8B_ABI present result=0
+T8B_INVALIDATE negative unrelated=40d51000 target_unchanged_expected=1
+T8B_ABI present result=0
+T8B_INVALIDATE positive target=56420000 bytes=8355840 expected_rgb=64,64,64
+T8B_ABI present result=0
+T8B_ABI shutdown returned
