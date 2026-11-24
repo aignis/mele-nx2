@@ -2548,3 +2548,18 @@ B1/B2 paths and minimal real-cache/ownership/boundary regression cases preserved
 in docs/e1-dirty-check-review-20261124.md. O2 acceptance/limits and provenance:
 docs/e1-o2-review-20261124.md plus evidence/tls JSON reports. No long bank,
 QEMU,NRO,FTP or changes to isolated Step3b.
+
+
+## E1 cache review notes and cooperative indirect-cache acceptance (24-nov-2026)
+
+Persistent GPU cache dcf8cb5b remains NOT ACCEPTED:B1 unbounded allocations,
+B2 unsafe replacement, B3 missing compiler-build identity. Versioned note:
+docs/e1-pipeline-cache-review-20261124.md,commit9151818,with paths/minimum cases.
+CPU indirect cache2afc539b ACCEPTED for current cooperative base81575e60 only.
+run_cache counters OFF/ON PASS;existing reference indirect/HLE/memory runners
+PASS (expected historical negatives included);2 devkitA64 ASM variants clean.
+Sealed generated table patch exact/idempotent/fail-closed. Future Step3a TLS
+requires replacing global-quota accesses and preserving preemptive semantics;
+real native cache concurrency is not certified. No rebase/integration or long
+benchmark. Details/evidence:docs/e1-indirect-cache-review-20261124.{md,json}.
+Step3b isolated;no implementation edits,NRO or FTP.

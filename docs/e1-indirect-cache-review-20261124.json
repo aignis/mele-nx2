@@ -1,0 +1,100 @@
+{
+  "reviewed_commit": "2afc539b9aceba0d7d2cc82ff0ac9ccbf1e02aa1",
+  "base": "81575e604c40558178c1f7ef52dd61b8a2e51861",
+  "verdict": "ACCEPTED for current cooperative runtime only",
+  "cache_contract": {
+    "stats_off": "PASS",
+    "stats_on": "PASS",
+    "log": "/home/icasula/e1-indirect-review-20261124/cache-contract.log",
+    "sha256": "90b1e944a6651b63f3c0a03e5a596e412d7caa69f8190c2819e9ed620e0aa8d1"
+  },
+  "devkit_and_sealed_table_patch": {
+    "devkit": [
+      {
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-DLIFT_INDIRECT_CACHE",
+          "-D__SWITCH__",
+          "-I/home/icasula/e1-indirect-review-20261124/src/runtime/bare",
+          "-c",
+          "/home/icasula/e1-indirect-review-20261124/src/runtime/bare/dispatch_guest.S",
+          "-o",
+          "/home/icasula/e1-indirect-review-20261124/cache-switch.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "tpidr_el0": 0
+        }
+      },
+      {
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-DLIFT_INDIRECT_STATS",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-DLIFT_INDIRECT_CACHE",
+          "-D__SWITCH__",
+          "-I/home/icasula/e1-indirect-review-20261124/src/runtime/bare",
+          "-c",
+          "/home/icasula/e1-indirect-review-20261124/src/runtime/bare/dispatch_guest.S",
+          "-o",
+          "/home/icasula/e1-indirect-review-20261124/cache-switch-stats.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "tpidr_el0": 0
+        }
+      }
+    ],
+    "patch_exact_and_idempotent": true,
+    "unrecognized_input_rejected": true
+  },
+  "existing_reference_contracts": [
+    {
+      "command": [
+        "C:\\Users\\halco\\miniconda3\\python.exe",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e2-indirect-cache\\tests\\arm64\\indirect\\run.py",
+        "--out",
+        "V:\\masseffect\\me1-sw2\\out\\e1-indirect-review-20261124\\run"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\halco\\miniconda3\\python.exe",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e2-indirect-cache\\tests\\arm64\\indirect\\run_shim.py",
+        "--out",
+        "V:\\masseffect\\me1-sw2\\out\\e1-indirect-review-20261124\\run_shim"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\halco\\miniconda3\\python.exe",
+        "V:\\masseffect\\me1-sw2\\out\\wt-e2-indirect-cache\\tests\\arm64\\indirect\\run_memory.py",
+        "--out",
+        "V:\\masseffect\\me1-sw2\\out\\e1-indirect-review-20261124\\run_memory"
+      ],
+      "rc": 0
+    }
+  ],
+  "notes": [
+    "No long benchmark rerun; existing150s results are not an IME gate or controlled stable speedup",
+    "No native concurrency certification; aligned pair publication relies on the documented memory/LSE2 assumptions",
+    "Global quota ADRP/ADD access cannot be reused against Step3a TLS; no rebase/integration performed",
+    "FP/GPR/SIMD/NZCV contract inspects hit state; miss/external bridge behavior covered by existing reference regressions and unchanged slow path",
+    "Current integration adds only O2 graphics library/script/docs beyond the cooperative base; no CPU semantic delta"
+  ]
+}
