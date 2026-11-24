@@ -21,6 +21,8 @@ void lift_vc_shutdown_set_fatal_sink(LiftVcShutdownFatalSink sink,void *context)
 int lift_vc_shutdown_snapshot(LiftVcShutdownStatus *out);
 int lift_vc_profile_error_snapshot(LiftVcProfileError *out);
 int lift_vc_profile_snapshot(LiftVcProfile *out);
+/* Returns -2 immediately if busy; copies all three records under one try-lock. */
+int lift_vc_telemetry_snapshot(LiftVcProfile*,LiftVcProfileError*,LiftVcShutdownStatus*);
 void lift_vc_bridge_profile_snapshot(LiftVcBridgeProfile *out);
 #ifdef __cplusplus
 }

@@ -496,8 +496,8 @@ void lift_log_open_sd(const char *path) {
                 svcOutputDebugString("LIFT_SESSION_BEGIN_FAILED",25);
         }
 #ifdef LIFT_VIDEOCORE
-        if (!lift_session_attach_path("sdmc:/me1/t8-upstream.log"))
-            svcOutputDebugString("LIFT_SESSION_UPSTREAM_FAILED",28);
+        if (!lift_session_attach_path("sdmc:/me1/t8-telemetry.log"))
+            svcOutputDebugString("LIFT_SESSION_TELEMETRY_FAILED",sizeof("LIFT_SESSION_TELEMETRY_FAILED")-1);
 #endif
     }
     if (!lift_diag_enabled()) return;
@@ -826,8 +826,24 @@ static Thread g_sampler;
 static volatile int g_sampler_run;
 static uint64_t g_prev[DIAG_SLOTS];
 
+static void sampler_affinity_record(void) {
+    u64 allowed=0,before=0,after=0;s32 ideal=-1,priority=-1;
+    Result info=svcGetInfo(&allowed,InfoType_CoreMask,CUR_PROCESS_HANDLE,0);
+    Result br=svcGetThreadCoreMask(&ideal,&before,CUR_THREAD_HANDLE);
+    u64 guest=allowed&(0-allowed),other=allowed&~guest,chosen=other&(0-other);
+    int pinned=R_SUCCEEDED(info)&&chosen!=0;
+    Result set=pinned?svcSetThreadCoreMask(CUR_THREAD_HANDLE,__builtin_ctzll(chosen),chosen):0;
+    Result ar=svcGetThreadCoreMask(&ideal,&after,CUR_THREAD_HANDLE);
+    Result pr=svcGetThreadPriority(&priority,CUR_THREAD_HANDLE);
+    const char *build=lift_session_build(),*run=lift_session_run();
+    if(build&&run) {
+        char line[512];int n=snprintf(line,sizeof line,"build=%s run=%s tick=%llu SAMPLER_START core=%d ideal=%d priority=%d process=%llx before=%llx after=%llx chosen=%llx pin_attempted=%d rc=%x,%x,%x,%x,%x\n",build,run,(unsigned long long)(armTicksToNs(armGetSystemTick())/1000000u),svcGetCurrentProcessorNumber(),ideal,priority,(unsigned long long)allowed,(unsigned long long)before,(unsigned long long)after,(unsigned long long)chosen,pinned,info,br,set,ar,pr);
+        if(n>0&&(size_t)n<sizeof line)(void)lift_session_append_profile(line,(unsigned long)n,0);
+    }
+}
 static void sampler_main(void *arg) {
     (void)arg;
+    sampler_affinity_record();
     unsigned sec = 0, same = 0, profile_sec = 0;
     unsigned prev_hle = 0;
     while (__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) {

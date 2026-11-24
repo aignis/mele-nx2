@@ -1,0 +1,18 @@
+{
+  "renderer/switch_videocore/abi/backend.cpp": "7e02adb18c5516a6ea7a8d9590bd6b4bbd89bfe9bb35214a8815efbf3d3afc14",
+  "renderer/switch_videocore/include/t8_frame_profile.h": "ec51b4480195f1f24cf78b1d27d3cb54dadf4e1255423825e9ea9a96e2cdb582",
+  "runtime/switch/source/lift_2c0.c": "fbf33bf4ac0e39879bcba438460022d6cfe9277e0ba407c7c96acb52118b6e0e",
+  "runtime/switch/source/lift_2c0.h": "bb27e516e64481932965f742480773e63915ee6800112dc7acc7eeba0b364df2",
+  "runtime/switch/source/lift_nro_io.c": "8fdfe60b4cd9a222927047ec7814be888bbd3f72951ccfd08633cbeacdbab54a",
+  "runtime/switch/source/lift_profile_integration.c": "3dbb599e7306a8716463aca0c08192675e4a40affaf75929a585f5a6e47c8bed",
+  "runtime/switch/source/lift_session.c": "2c6017d6503e0b50a6167213c859453f57eb235c9b4c74f4e7ca98643da670c1",
+  "runtime/switch/source/lift_session.h": "d019cee052c27c74f570252e8a24858f1ea4f8fe81d77fa1a9e530d106566ded",
+  "runtime/switch/source/lift_vc_profile.h": "26db9ba3031e153bcfc850de95e3d17a6c99076d7b89c7440c4f2f78d1bcdebb",
+  "runtime/switch/test/test_profile_integration.c": "a4a92f4afd7cc894497c3abd82df02a15c2d829d29c7c5674e7cba5384b08f8c",
+  "runtime/switch/test/test_profile_session.c": "9fbc33922b3148fc491db0ea4e93e1866e3cb7067b5d1bdf42ba7a209a8eba58",
+  "scripts/test_profile_session.sh": "75de5c54131c6313bf21d10fc6deca48b83a5a5e7b6ed4dbe21a1a4711670f96",
+  "scripts/test_telemetry_persistence.py": "47ecf27d9e9b7b92547f4538ab1226ad0d2fd9d79d1dcdc9aa8fed8085ce729b",
+  "runtime/switch/test/test_telemetry_io.c": "040c1c760c17cb09ba5d9287f269deeaa61808049dee0ad6c0ae70b6d8328288",
+  "runtime/switch/test/test_telemetry_snapshot_busy.cpp": "2246d4a24a7c3695b8c59cc5da44df5f0dd6513a75564963574e55ef0e0f4b78",
+  "runtime/switch/test/test_affinity_snapshot_busy.c": "ef84f0101a62994d25f612bebeb1f5554badc44cdca14b2e5acc9d7e8dc45465"
+}

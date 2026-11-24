@@ -368,6 +368,9 @@ extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
  return out && T8::Profile::snapshots.Read(*out);
 }
 
+extern "C" int lift_vc_telemetry_snapshot(LiftVcProfile* p,LiftVcProfileError* e,LiftVcShutdownStatus* s){
+ return p&&e&&s?T8::Profile::snapshots.TryRead(*p,*e,*s):0;
+}
 extern "C" void lift_vc_shutdown_set_fatal_sink(LiftVcShutdownFatalSink sink,void* ctx){T8::Profile::snapshots.SetFatalSink(sink,ctx);}
 extern "C" int lift_vc_shutdown_snapshot(LiftVcShutdownStatus* out){return out&&T8::Profile::snapshots.ReadShutdown(*out);}
 extern "C" void lift_vc_shutdown(){

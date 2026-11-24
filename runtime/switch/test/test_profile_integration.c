@@ -16,6 +16,8 @@ int lift_vc_profile_snapshot(LiftVcProfile *p){memset(p,0,sizeof *p);p->frames=2
 int lift_vc_profile_error_snapshot(LiftVcProfileError *e){memset(e,0,sizeof *e);strcpy(e->message,"bad\nline");e->count=1;return 1;}
 void lift_vc_bridge_profile_snapshot(LiftVcBridgeProfile *p){memset(p,0,sizeof *p);p->errors=3;}
 int lift_vc_shutdown_snapshot(LiftVcShutdownStatus *s){memset(s,0,sizeof *s);s->drain_attempted=stopped;s->drain_completed=stopped;return stopped;}
+int lift_2c0_try_snapshot(Lift2c0Snapshot *s){lift_2c0_snapshot(s);return 1;}
+int lift_vc_telemetry_snapshot(LiftVcProfile *p,LiftVcProfileError *e,LiftVcShutdownStatus *s){lift_vc_profile_snapshot(p);lift_vc_profile_error_snapshot(e);lift_vc_shutdown_snapshot(s);return 1;}
 extern void lift_profile_integration_register(void);
 int main(void){
  char a[]="/tmp/p-main-XXXXXX", b[]="/tmp/p-extra-XXXXXX";int x=mkstemp(a),y=mkstemp(b);assert(x>=0&&y>=0);close(x);close(y);
@@ -25,7 +27,7 @@ int main(void){
  FILE *f=fopen(b,"a");assert(f);fputs("BRIDGE_STOP\n",f);fclose(f);stopped=1;assert(lift_profile_sample(9,1));lift_session_end();
  f=fopen(b,"r");assert(f);fseek(f,0,SEEK_END);long n=ftell(f);rewind(f);char *text=calloc(1,n+1);assert(text);assert(fread(text,1,n,f)==(size_t)n);fclose(f);
  assert(strstr(text,"FATAL_AFFINITY")&&strstr(text,"FATAL_SHUTDOWN")&&strstr(text,"fatal error"));
- assert(strstr(text,"tick=5 PROFILE valid=1 frames=22"));assert(strstr(text,"message=bad line"));assert(strstr(text,"guest_valid=1")&&strstr(text,"cp_valid=1")&&strstr(text,"pending_ops_valid=1")&&strstr(text,"audio_valid=1"));
- char *stop=strstr(text,"BRIDGE_STOP"),*final=strstr(text,"tick=9 PROFILE"),*end=strstr(text,"RUN_END");assert(stop&&final&&end&&stop<final&&final<end);assert(strstr(final,"drain_completed=1"));
+ assert(strstr(text,"PROFILE valid=1 frames=22"));assert(strstr(text,"message=bad line"));assert(strstr(text,"guest_valid=1")&&strstr(text,"cp_valid=1")&&strstr(text,"pending_ops_valid=1")&&strstr(text,"audio_valid=1"));
+ char *stop=strstr(text,"BRIDGE_STOP"),*final=strstr(text,"tick=9 SAMPLER"),*end=strstr(text,"RUN_END");assert(stop&&final&&end&&stop<final&&final<end);assert(strstr(final,"drain_completed=1"));
  unlink(a);unlink(b);free(text);puts("PROFILE_INTEGRATION_PASS");
 }
