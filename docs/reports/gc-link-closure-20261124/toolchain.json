@@ -1,0 +1,6 @@
+{
+  "clang": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)",
+  "mold": "mold 2.30.0 (compatible with GNU ld)",
+  "ar": "GNU ar (GNU Binutils for Ubuntu) 2.42",
+  "llvm-readobj": "Ubuntu LLVM version 19.1.1"
+}

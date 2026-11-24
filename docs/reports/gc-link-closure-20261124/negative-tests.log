@@ -1,0 +1,9 @@
+test_dependency_aliases_are_canonicalized (tests.test_t8_link_inventory.LinkInventoryTests.test_dependency_aliases_are_canonicalized) ... ok
+test_duplicate_named_real_members_need_unique_provenance (tests.test_t8_link_inventory.LinkInventoryTests.test_duplicate_named_real_members_need_unique_provenance) ... ok
+test_json_keeps_long_names_and_allocation_flags (tests.test_t8_link_inventory.LinkInventoryTests.test_json_keeps_long_names_and_allocation_flags) ... ok
+test_unknown_real_object_rejected_before_link (tests.test_t8_link_inventory.LinkInventoryTests.test_unknown_real_object_rejected_before_link) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.078s
+
+OK

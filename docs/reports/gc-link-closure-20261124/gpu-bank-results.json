@@ -1,0 +1,19 @@
+{
+  "gpu_bank_pass": true,
+  "returncode": 0,
+  "vuids": [
+    "VUID-VkDeviceCreateInfo-pNext-pNext"
+  ],
+  "new_vuids": [],
+  "elf_sha256": "f95e90ffbe07147a04d38e1ec4fc01a4ffddba85759325837a031614c2f3a013",
+  "command": [
+    "xvfb-run",
+    "-a",
+    "-e",
+    "/home/icasula/e1-gc-link-closed-final-20261124/run/xvfb.log",
+    "-s",
+    "-screen 0 1280x720x24 -extension GLX",
+    "/home/icasula/e1-gc-link-closed-final-20261124/native/t8-gc-g3-unique-buffer"
+  ],
+  "scope": "Host real VMA/G3 GPU/SlotVector test only. Link-inventory verification is separate."
+}

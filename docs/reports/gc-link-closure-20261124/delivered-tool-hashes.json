@@ -1,0 +1,8 @@
+{
+  "scripts/t8_gc_link_closed_test.py": "1f5984cbf304cc4c329e86ef663438f735ce512e99f97b61a4c0cd1350c9490e",
+  "scripts/t8_link_inventory.py": "1512c2a9b8157ae08c55cb1cfbe7b9af0811c9669ec053153be33f3de006a627",
+  "scripts/t8_finish_link_bank.py": "b9a6e098392ff7b90a169b86b497ae34f0627fd5d537aa8ed4147149026a5afc",
+  "scripts/t8_verify_link_bank.py": "840e881eeee8eb2584afd24dbe820e34035eca31c58fe2229683d3fed87f6720",
+  "scripts/t8_run_link_bank.py": "e3e426295ae26afe8ef3eec0d854779538e62829618425005e88d4a41b80f757",
+  "tests/test_t8_link_inventory.py": "352da8efcdae3a66f50669133873303ae8bcb53a0150144824726331173d62b0"
+}

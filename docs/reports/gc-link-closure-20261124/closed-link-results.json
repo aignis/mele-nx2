@@ -1,0 +1,19 @@
+{
+  "effective_inputs": 2041,
+  "effective_archive_members": 1646,
+  "effective_direct_objects": 395,
+  "potential_archive_members": 2092,
+  "sources_checked": 1990,
+  "layout_headers": 31,
+  "layout_consumers_scanned": 2009,
+  "unrebuilt_layout_consumers": [],
+  "provider_symbols_verified": 298,
+  "forced_rebuilt_ambiguous_originals": 18,
+  "elf_sha256": "f95e90ffbe07147a04d38e1ec4fc01a4ffddba85759325837a031614c2f3a013",
+  "map_sha256": "56946180d4503d198fd0d715352263519c38426da827c8b818b888c97b84ba02",
+  "switch_scope": "Host GPU bank only; E2 must independently close Switch final link map/ELF, ABI, diagnostics/session bindings and ISA.",
+  "pass": true,
+  "explicit_archives_in_command": 121,
+  "effective_archives_total": 84,
+  "effective_implicit_system_archives": 2
+}

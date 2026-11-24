@@ -1,0 +1,52 @@
+{
+  "g3-link.map": {
+    "path": "/home/icasula/e1-gc-link-closed-final-20261124/g3-link.map",
+    "bytes": 21439003,
+    "sha256": "56946180d4503d198fd0d715352263519c38426da827c8b818b888c97b84ba02"
+  },
+  "native/t8-gc-g3-unique-buffer": {
+    "path": "/home/icasula/e1-gc-link-closed-final-20261124/native/t8-gc-g3-unique-buffer",
+    "bytes": 102229312,
+    "sha256": "f95e90ffbe07147a04d38e1ec4fc01a4ffddba85759325837a031614c2f3a013"
+  },
+  "archive-provenance-before.json": {
+    "path": "/home/icasula/e1-gc-link-closed-final-20261124/archive-provenance-before.json",
+    "bytes": 4770188,
+    "sha256": "e1af2c56cf86d10bc013699ba231fd4481d5808d13e499733e8267a477fdb20c"
+  },
+  "archive-provenance-final.json": {
+    "path": "/home/icasula/e1-gc-link-closed-final-20261124/archive-provenance-final.json",
+    "bytes": 4790975,
+    "sha256": "61fb30d6a994b8d3edb3e6e98ae2d674f466befb66259fc66b637fdd4469d975"
+  },
+  "all-link-inputs.json": {
+    "path": "/home/icasula/e1-gc-link-closed-final-20261124/all-link-inputs.json",
+    "bytes": 8317231,
+    "sha256": "5e0c57cae08594f1c36255e3062b746600003ff5cf9ce5d7e8381cc9277103da"
+  },
+  "dependency-closure.json": {
+    "path": "/home/icasula/e1-gc-link-closed-final-20261124/dependency-closure.json",
+    "bytes": 6796170,
+    "sha256": "e788dc4580243a9741b504335163a097072ec74d556940d7c2d5d472c53749ef"
+  },
+  "dependency-closure-normalized.json": {
+    "path": "/home/icasula/e1-gc-link-closed-final-20261124/dependency-closure-normalized.json",
+    "bytes": 6796170,
+    "sha256": "e788dc4580243a9741b504335163a097072ec74d556940d7c2d5d472c53749ef"
+  },
+  "compiler-expanded-link.log": {
+    "path": "/home/icasula/e1-gc-link-closed-final-20261124/compiler-expanded-link.log",
+    "bytes": 49579,
+    "sha256": "8981def8587c20240de7f60fee5f4b363e92c106714086cd06f3e02b0ef4814b"
+  },
+  "final-link.d": {
+    "path": "/home/icasula/e1-gc-link-closed-final-20261124/final-link.d",
+    "bytes": 97344,
+    "sha256": "57c0169f813047a84d520a907fa1cc0779e70e354301b9aae5981eb78ed32b93"
+  },
+  "run.log": {
+    "path": "/home/icasula/e1-gc-link-closed-final-20261124/run.log",
+    "bytes": 67543,
+    "sha256": "767f4a94c561ebd56a960be7af7aade84b4d8110cf6ce4c0dfdd7cc5b70a2fff"
+  }
+}

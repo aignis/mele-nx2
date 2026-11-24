@@ -1,0 +1,2412 @@
+[
+  {
+    "symbol": "Shader::Info::RefreshFlatBuf()",
+    "address": "0x3111510",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/objects/shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/core/emulator_settings.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/core/memory.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/shader_recompiler/info.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/shader_recompiler/ir/passes/srt.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/shader_recompiler/ir/passes/srt_runtime.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/shader_recompiler/params.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/video_core/amdgpu/regs_shader.h"
+    ]
+  },
+  {
+    "symbol": "t8_oom_report",
+    "address": "0x3167e90",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/objects/video_core__buffer_cache__buffer.cpp.o",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/core/memory.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/t8_buffer_fatal_diag.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/t8_oom_diag.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/video_core/buffer_cache/buffer.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/video_core/renderer_vulkan/vk_platform.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/video_core/renderer_vulkan/vk_scheduler.h"
+    ]
+  },
+  {
+    "symbol": "t8_buffer_diag_init",
+    "address": "0x316f2c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/objects/video_core__buffer_cache__buffer.cpp.o",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/core/memory.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/t8_buffer_fatal_diag.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/t8_oom_diag.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/video_core/buffer_cache/buffer.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/video_core/renderer_vulkan/vk_platform.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/video_core/renderer_vulkan/vk_scheduler.h"
+    ]
+  },
+  {
+    "symbol": "t8_buffer_fatal(VmaAllocator_T*, VkBufferCreateInfo const*, VmaAllocationCreateInfo const*, T8BufferFailure, VkResult)",
+    "address": "0x316f4b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/objects/video_core__buffer_cache__buffer.cpp.o",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/core/memory.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/t8_buffer_fatal_diag.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/t8_oom_diag.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/video_core/buffer_cache/buffer.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/video_core/renderer_vulkan/vk_platform.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/video_core/renderer_vulkan/vk_scheduler.h"
+    ]
+  },
+  {
+    "symbol": "VideoCore::UniqueBuffer::Create(vk::BufferCreateInfo const&, VideoCore::MemoryUsage, VmaAllocationInfo*)",
+    "address": "0x31707e0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/objects/video_core__buffer_cache__buffer.cpp.o",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/core/memory.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/t8_buffer_fatal_diag.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/t8_oom_diag.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/video_core/buffer_cache/buffer.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/video_core/renderer_vulkan/vk_platform.h",
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/video_core/renderer_vulkan/vk_scheduler.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::Module(unsigned int)",
+    "address": "0x3441620",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::Module(unsigned int)",
+    "address": "0x3441620",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::~Module()",
+    "address": "0x3441900",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::~Module()",
+    "address": "0x3441900",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::Assemble() const",
+    "address": "0x3441b50",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::PatchDeferredPhi(std::__1::function<std::__1::pair<Sirit::Id, Sirit::Id> (unsigned long, Sirit::Id)> const&)",
+    "address": "0x34420d0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::AddExtension(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >)",
+    "address": "0x34421c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::AddCapability(spv::Capability)",
+    "address": "0x34421d0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::SetMemoryModel(spv::AddressingModel, spv::MemoryModel)",
+    "address": "0x3442260",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::AddEntryPoint(spv::ExecutionModel, Sirit::Id, std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x3442270",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::AddExecutionMode(Sirit::Id, spv::ExecutionMode, std::__1::span<std::__1::variant<unsigned int, unsigned long, int, long, float, double> const, 18446744073709551615ul>)",
+    "address": "0x3442410",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::AddLabel(Sirit::Id)",
+    "address": "0x3442520",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::AddLocalVariable(Sirit::Id, spv::StorageClass, std::__1::optional<Sirit::Id>)",
+    "address": "0x3442590",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::AddGlobalVariable(Sirit::Id, spv::StorageClass, std::__1::optional<Sirit::Id>)",
+    "address": "0x3442650",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::GetGLSLstd450()",
+    "address": "0x3442710",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::GetNonSemanticDebugPrintf()",
+    "address": "0x34427b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::GetAmdGcnShader()",
+    "address": "0x3442860",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::GetAmdShaderTrinaryMinMax()",
+    "address": "0x3442900",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::GetAmdExplicitVertexParameter()",
+    "address": "0x34429a0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00000__sirit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeVoid()",
+    "address": "0x3442f60",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeBool()",
+    "address": "0x3442fe0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeInt(int, bool)",
+    "address": "0x3443060",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeSInt(int)",
+    "address": "0x34430f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeUInt(int)",
+    "address": "0x3443180",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeFloat(int)",
+    "address": "0x3443210",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeVector(Sirit::Id, int)",
+    "address": "0x34432a0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeMatrix(Sirit::Id, int)",
+    "address": "0x3443330",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeImage(Sirit::Id, spv::Dim, int, bool, bool, int, spv::ImageFormat, std::__1::optional<spv::AccessQualifier>)",
+    "address": "0x34433c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeSampler()",
+    "address": "0x34434e0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeSampledImage(Sirit::Id)",
+    "address": "0x3443560",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeArray(Sirit::Id, Sirit::Id)",
+    "address": "0x34435f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeRuntimeArray(Sirit::Id)",
+    "address": "0x3443690",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeStruct(std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x3443720",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeOpaque(std::__1::basic_string_view<char, std::__1::char_traits<char> >)",
+    "address": "0x34437e0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypePointer(spv::StorageClass, Sirit::Id)",
+    "address": "0x3443920",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeFunction(Sirit::Id, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x34439b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeEvent()",
+    "address": "0x3443a90",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeDeviceEvent()",
+    "address": "0x3443b10",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeReserveId()",
+    "address": "0x3443b90",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypeQueue()",
+    "address": "0x3443c10",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::TypePipe(spv::AccessQualifier)",
+    "address": "0x3443c90",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00001__type.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::ConstantTrue(Sirit::Id)",
+    "address": "0x3444750",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00002__constant.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::ConstantFalse(Sirit::Id)",
+    "address": "0x34447e0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00002__constant.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::Constant(Sirit::Id, std::__1::variant<unsigned int, unsigned long, int, long, float, double> const&)",
+    "address": "0x3444870",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00002__constant.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::ConstantComposite(Sirit::Id, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x3444950",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00002__constant.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::ConstantSampler(Sirit::Id, spv::SamplerAddressingMode, bool, spv::SamplerFilterMode)",
+    "address": "0x3444a30",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00002__constant.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::ConstantNull(Sirit::Id)",
+    "address": "0x3444af0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00002__constant.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFunction(Sirit::Id, spv::FunctionControlMask, Sirit::Id)",
+    "address": "0x3444b80",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00003__function.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFunctionEnd()",
+    "address": "0x3444c40",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00003__function.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFunctionCall(Sirit::Id, Sirit::Id, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x3444ca0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00003__function.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFunctionParameter(Sirit::Id)",
+    "address": "0x3444da0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00003__function.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpPhi(Sirit::Id, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x3444e30",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00004__flow.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::DeferredOpPhi(Sirit::Id, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x3444f20",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00004__flow.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpLoopMerge(Sirit::Id, Sirit::Id, spv::LoopControlMask, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x3445180",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00004__flow.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSelectionMerge(Sirit::Id, spv::SelectionControlMask)",
+    "address": "0x3445290",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00004__flow.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpLabel()",
+    "address": "0x3445320",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00004__flow.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpBranch(Sirit::Id)",
+    "address": "0x3445330",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00004__flow.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpBranchConditional(Sirit::Id, Sirit::Id, Sirit::Id, unsigned int, unsigned int)",
+    "address": "0x34453b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00004__flow.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSwitch(Sirit::Id, Sirit::Id, std::__1::span<std::__1::variant<unsigned int, unsigned long, int, long, float, double> const, 18446744073709551615ul>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x3445490",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00004__flow.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpReturn()",
+    "address": "0x34455f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00004__flow.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUnreachable()",
+    "address": "0x3445650",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00004__flow.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpReturnValue(Sirit::Id)",
+    "address": "0x34456b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00004__flow.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpKill()",
+    "address": "0x3445730",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00004__flow.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpDemoteToHelperInvocationEXT()",
+    "address": "0x3445790",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00004__flow.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::Name(Sirit::Id, std::__1::basic_string_view<char, std::__1::char_traits<char> >)",
+    "address": "0x34457f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00005__debug.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::MemberName(Sirit::Id, unsigned int, std::__1::basic_string_view<char, std::__1::char_traits<char> >)",
+    "address": "0x3445930",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00005__debug.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::String(std::__1::basic_string_view<char, std::__1::char_traits<char> >)",
+    "address": "0x3445a70",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00005__debug.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpLine(Sirit::Id, std::__1::variant<unsigned int, unsigned long, int, long, float, double>, std::__1::variant<unsigned int, unsigned long, int, long, float, double>)",
+    "address": "0x3445ba0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00005__debug.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageTexelPointer(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3445cb0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00007__memory.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpLoad(Sirit::Id, Sirit::Id, std::__1::span<std::__1::variant<spv::MemoryAccessMask, unsigned int> const, 18446744073709551615ul>)",
+    "address": "0x3445d90",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00007__memory.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpStore(Sirit::Id, Sirit::Id, std::__1::span<std::__1::variant<spv::MemoryAccessMask, unsigned int> const, 18446744073709551615ul>)",
+    "address": "0x3445eb0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00007__memory.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAccessChain(Sirit::Id, Sirit::Id, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x3445fe0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00007__memory.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpVectorExtractDynamic(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x34460e0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00007__memory.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpVectorInsertDynamic(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x34461a0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00007__memory.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpVectorShuffle(Sirit::Id, Sirit::Id, Sirit::Id, std::__1::span<std::__1::variant<unsigned int, unsigned long, int, long, float, double> const, 18446744073709551615ul>)",
+    "address": "0x3446280",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00007__memory.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpCompositeInsert(Sirit::Id, Sirit::Id, Sirit::Id, std::__1::span<std::__1::variant<unsigned int, unsigned long, int, long, float, double> const, 18446744073709551615ul>)",
+    "address": "0x34463c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00007__memory.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpCompositeExtract(Sirit::Id, Sirit::Id, std::__1::span<std::__1::variant<unsigned int, unsigned long, int, long, float, double> const, 18446744073709551615ul>)",
+    "address": "0x3446500",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00007__memory.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpCompositeConstruct(Sirit::Id, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x3446620",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00007__memory.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::Decorate(Sirit::Id, spv::Decoration, std::__1::span<std::__1::variant<unsigned int, unsigned long, int, long, float, double> const, 18446744073709551615ul>)",
+    "address": "0x3446750",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00008__annotation.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::MemberDecorate(Sirit::Id, std::__1::variant<unsigned int, unsigned long, int, long, float, double>, spv::Decoration, std::__1::span<std::__1::variant<unsigned int, unsigned long, int, long, float, double> const, 18446744073709551615ul>)",
+    "address": "0x3446870",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00008__annotation.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUndef(Sirit::Id)",
+    "address": "0x34469d0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00009__misc.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpEmitVertex()",
+    "address": "0x3446a60",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00009__misc.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpEndPrimitive()",
+    "address": "0x3446ac0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00009__misc.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpEmitStreamVertex(Sirit::Id)",
+    "address": "0x3446b20",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00009__misc.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpEndStreamPrimitive(Sirit::Id)",
+    "address": "0x3446ba0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00009__misc.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAny(Sirit::Id, Sirit::Id)",
+    "address": "0x3446c20",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAll(Sirit::Id, Sirit::Id)",
+    "address": "0x3446cd0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpIsNan(Sirit::Id, Sirit::Id)",
+    "address": "0x3446d80",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpIsInf(Sirit::Id, Sirit::Id)",
+    "address": "0x3446e30",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpLogicalEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3446ee0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpLogicalNotEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3446fa0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpLogicalOr(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447060",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpLogicalAnd(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447120",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpLogicalNot(Sirit::Id, Sirit::Id)",
+    "address": "0x34471e0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSelect(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447290",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpIEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447370",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpINotEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447430",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUGreaterThan(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x34474f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSGreaterThan(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x34475b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUGreaterThanEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447670",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSGreaterThanEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447730",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpULessThan(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x34477f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSLessThan(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x34478b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpULessThanEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447970",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSLessThanEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447a30",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFOrdEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447af0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFUnordEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447bb0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFOrdNotEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447c70",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFUnordNotEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447d30",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFOrdLessThan(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447df0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFUnordLessThan(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447eb0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFOrdGreaterThan(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3447f70",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFUnordGreaterThan(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3448030",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFOrdLessThanEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x34480f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFUnordLessThanEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x34481b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFOrdGreaterThanEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3448270",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFUnordGreaterThanEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3448330",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00010__logical.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpConvertFToU(Sirit::Id, Sirit::Id)",
+    "address": "0x34483f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00011__conversion.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpConvertFToS(Sirit::Id, Sirit::Id)",
+    "address": "0x34484a0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00011__conversion.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpConvertSToF(Sirit::Id, Sirit::Id)",
+    "address": "0x3448550",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00011__conversion.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpConvertUToF(Sirit::Id, Sirit::Id)",
+    "address": "0x3448600",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00011__conversion.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpConvertUToPtr(Sirit::Id, Sirit::Id)",
+    "address": "0x34486b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00011__conversion.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpConvertPtrToU(Sirit::Id, Sirit::Id)",
+    "address": "0x3448760",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00011__conversion.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUConvert(Sirit::Id, Sirit::Id)",
+    "address": "0x3448810",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00011__conversion.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSConvert(Sirit::Id, Sirit::Id)",
+    "address": "0x34488c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00011__conversion.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFConvert(Sirit::Id, Sirit::Id)",
+    "address": "0x3448970",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00011__conversion.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpQuantizeToF16(Sirit::Id, Sirit::Id)",
+    "address": "0x3448a20",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00011__conversion.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpBitcast(Sirit::Id, Sirit::Id)",
+    "address": "0x3448ad0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00011__conversion.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpShiftRightLogical(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3448b80",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00012__bit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpShiftRightArithmetic(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3448c40",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00012__bit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpShiftLeftLogical(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3448d00",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00012__bit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpBitwiseOr(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3448dc0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00012__bit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpBitwiseXor(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3448e80",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00012__bit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpBitwiseAnd(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3448f40",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00012__bit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpNot(Sirit::Id, Sirit::Id)",
+    "address": "0x3449000",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00012__bit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpBitFieldInsert(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x34490b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00012__bit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpBitFieldSExtract(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x34491b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00012__bit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpBitFieldUExtract(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3449290",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00012__bit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpBitReverse(Sirit::Id, Sirit::Id)",
+    "address": "0x3449370",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00012__bit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpBitCount(Sirit::Id, Sirit::Id)",
+    "address": "0x3449420",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00012__bit.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSNegate(Sirit::Id, Sirit::Id)",
+    "address": "0x34494d0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFNegate(Sirit::Id, Sirit::Id)",
+    "address": "0x3449580",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpIAdd(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3449630",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFAdd(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x34496f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpISub(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x34497b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFSub(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3449870",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpIMul(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3449930",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUMulExtended(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x34499f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSMulExtended(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3449ab0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFMul(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3449b70",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUDiv(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3449c30",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSDiv(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3449cf0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFDiv(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3449db0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUMod(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3449e70",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSMod(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3449f30",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFMod(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x3449ff0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSRem(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344a0b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFRem(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344a170",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpIAddCarry(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344a230",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpVectorTimesScalar(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344a2f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpDot(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344a3b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00013__arithmetic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpExtInst(Sirit::Id, Sirit::Id, unsigned int, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344a470",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFAbs(Sirit::Id, Sirit::Id)",
+    "address": "0x344a580",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSAbs(Sirit::Id, Sirit::Id)",
+    "address": "0x344a5c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpRound(Sirit::Id, Sirit::Id)",
+    "address": "0x344a600",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpRoundEven(Sirit::Id, Sirit::Id)",
+    "address": "0x344a640",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpTrunc(Sirit::Id, Sirit::Id)",
+    "address": "0x344a680",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFSign(Sirit::Id, Sirit::Id)",
+    "address": "0x344a6c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSSign(Sirit::Id, Sirit::Id)",
+    "address": "0x344a700",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFloor(Sirit::Id, Sirit::Id)",
+    "address": "0x344a740",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpCeil(Sirit::Id, Sirit::Id)",
+    "address": "0x344a780",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFract(Sirit::Id, Sirit::Id)",
+    "address": "0x344a7c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSin(Sirit::Id, Sirit::Id)",
+    "address": "0x344a800",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpCos(Sirit::Id, Sirit::Id)",
+    "address": "0x344a840",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAsin(Sirit::Id, Sirit::Id)",
+    "address": "0x344a880",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAcos(Sirit::Id, Sirit::Id)",
+    "address": "0x344a8c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpPow(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344a900",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpExp(Sirit::Id, Sirit::Id)",
+    "address": "0x344a950",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpLog(Sirit::Id, Sirit::Id)",
+    "address": "0x344a990",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpExp2(Sirit::Id, Sirit::Id)",
+    "address": "0x344a9d0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpLog2(Sirit::Id, Sirit::Id)",
+    "address": "0x344aa10",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSqrt(Sirit::Id, Sirit::Id)",
+    "address": "0x344aa50",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpInverseSqrt(Sirit::Id, Sirit::Id)",
+    "address": "0x344aa90",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpLdexp(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344aad0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFMin(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ab20",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUMin(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ab70",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSMin(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344abc0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpNMin(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ac10",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFMax(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ac60",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUMax(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344acb0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSMax(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ad00",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpNMax(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ad50",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFClamp(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ada0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUClamp(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ae00",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSClamp(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ae60",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFma(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344aec0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFrexpStruct(Sirit::Id, Sirit::Id)",
+    "address": "0x344af20",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpPackHalf2x16(Sirit::Id, Sirit::Id)",
+    "address": "0x344af60",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUnpackHalf2x16(Sirit::Id, Sirit::Id)",
+    "address": "0x344afa0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpPackUnorm2x16(Sirit::Id, Sirit::Id)",
+    "address": "0x344afe0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUnpackUnorm2x16(Sirit::Id, Sirit::Id)",
+    "address": "0x344b020",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpPackSnorm2x16(Sirit::Id, Sirit::Id)",
+    "address": "0x344b060",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUnpackSnorm2x16(Sirit::Id, Sirit::Id)",
+    "address": "0x344b0a0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpPackUnorm4x8(Sirit::Id, Sirit::Id)",
+    "address": "0x344b0e0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUnpackUnorm4x8(Sirit::Id, Sirit::Id)",
+    "address": "0x344b120",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpPackSnorm4x8(Sirit::Id, Sirit::Id)",
+    "address": "0x344b160",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUnpackSnorm4x8(Sirit::Id, Sirit::Id)",
+    "address": "0x344b1a0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFindILsb(Sirit::Id, Sirit::Id)",
+    "address": "0x344b1e0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFindSMsb(Sirit::Id, Sirit::Id)",
+    "address": "0x344b220",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFindUMsb(Sirit::Id, Sirit::Id)",
+    "address": "0x344b260",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpInterpolateAtCentroid(Sirit::Id, Sirit::Id)",
+    "address": "0x344b2a0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpInterpolateAtSample(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344b2e0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpInterpolateAtOffset(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344b330",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpNormalize(Sirit::Id, Sirit::Id)",
+    "address": "0x344b380",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpCross(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344b3c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpLength(Sirit::Id, Sirit::Id)",
+    "address": "0x344b410",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFMix(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344b450",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpDebugPrintf(Sirit::Id, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344b4b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpCubeFaceCoordAMD(Sirit::Id, Sirit::Id)",
+    "address": "0x344b5b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpCubeFaceIndexAMD(Sirit::Id, Sirit::Id)",
+    "address": "0x344b5f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpTimeAMD(Sirit::Id)",
+    "address": "0x344b630",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpInterpolateAtVertexAMD(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344b6e0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFMin3AMD(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344b730",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUMin3AMD(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344b790",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSMin3AMD(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344b7f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFMax3AMD(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344b850",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUMax3AMD(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344b8b0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSMax3AMD(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344b910",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpFMid3AMD(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344b970",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpUMid3AMD(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344b9d0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSMid3AMD(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ba30",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00014__extension.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSampleImplicitLod(Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344bbc0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSampleExplicitLod(Sirit::Id, Sirit::Id, Sirit::Id, spv::ImageOperandsMask, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344bd00",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSampleDrefImplicitLod(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344be30",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSampleDrefExplicitLod(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, spv::ImageOperandsMask, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344bfa0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSampleProjImplicitLod(Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344c0f0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSampleProjExplicitLod(Sirit::Id, Sirit::Id, Sirit::Id, spv::ImageOperandsMask, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344c230",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSampleProjDrefImplicitLod(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344c360",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSampleProjDrefExplicitLod(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, spv::ImageOperandsMask, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344c4d0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageFetch(Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344c620",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageGather(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344c760",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageDrefGather(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344c8d0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageRead(Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344ca40",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageQuerySizeLod(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344cb80",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageQuerySize(Sirit::Id, Sirit::Id)",
+    "address": "0x344cc40",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageQueryLod(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ccf0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageQueryLevels(Sirit::Id, Sirit::Id)",
+    "address": "0x344cdb0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageQuerySamples(Sirit::Id, Sirit::Id)",
+    "address": "0x344ce60",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSampledImage(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344cf10",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageWrite(Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344cfd0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImage(Sirit::Id, Sirit::Id)",
+    "address": "0x344d120",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSparseSampleImplicitLod(Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344d1d0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSparseSampleExplicitLod(Sirit::Id, Sirit::Id, Sirit::Id, spv::ImageOperandsMask, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344d320",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSparseSampleDrefImplicitLod(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344d450",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSparseSampleDrefExplicitLod(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, spv::ImageOperandsMask, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344d5c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSparseFetch(Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344d710",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSparseGather(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344d860",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSparseDrefGather(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344d9d0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSparseTexelsResident(Sirit::Id, Sirit::Id)",
+    "address": "0x344db40",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpImageSparseRead(Sirit::Id, Sirit::Id, Sirit::Id, std::__1::optional<spv::ImageOperandsMask>, std::__1::span<Sirit::Id const, 18446744073709551615ul>)",
+    "address": "0x344dbf0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00015__image.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSubgroupBallotKHR(Sirit::Id, Sirit::Id)",
+    "address": "0x344dd40",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSubgroupReadInvocationKHR(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ddf0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSubgroupAllKHR(Sirit::Id, Sirit::Id)",
+    "address": "0x344deb0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSubgroupAnyKHR(Sirit::Id, Sirit::Id)",
+    "address": "0x344df60",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpSubgroupAllEqualKHR(Sirit::Id, Sirit::Id)",
+    "address": "0x344e010",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpGroupNonUniformBroadcast(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344e0c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpGroupNonUniformBroadcastFirst(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344e1a0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpGroupNonUniformShuffleXor(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344e260",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpGroupNonUniformAll(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344e340",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpGroupNonUniformAny(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344e400",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpGroupNonUniformAllEqual(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344e4c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpGroupNonUniformBallot(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344e580",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpGroupNonUniformQuadBroadcast(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344e640",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpGroupNonUniformBallotFindLSB(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344e720",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00016__group.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpControlBarrier(Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344e7e0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00017__barrier.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpMemoryBarrier(Sirit::Id, Sirit::Id)",
+    "address": "0x344e890",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00017__barrier.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicLoad(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344e920",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicStore(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ea00",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicExchange(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ead0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicCompareExchange(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ebd0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicIIncrement(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ed00",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicIDecrement(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344ede0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicIAdd(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344eec0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicISub(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344efc0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicSMin(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344f0c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicUMin(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344f1c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicSMax(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344f2c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicUMax(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344f3c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicFMax(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344f4c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicFMin(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344f5c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicAnd(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344f6c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicOr(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344f7c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  },
+  {
+    "symbol": "Sirit::Module::OpAtomicXor(Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id, Sirit::Id)",
+    "address": "0x344f8c0",
+    "input": "/home/icasula/e1-gc-link-closed-final-20261124/native/archives/externals/sirit/src/libsirit.a(00018__atomic.cpp.o)",
+    "layout_headers": [
+      "/home/icasula/e1-gc-link-closed-final-20261124/include/sirit/sirit.h"
+    ]
+  }
+]

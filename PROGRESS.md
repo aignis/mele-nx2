@@ -2539,3 +2539,9 @@ Details:docs/t8b-switch2-tls-fix.md;evidence:out/e3-t8b-tlsfix-library-20261123.
 - Separate injected processes: VMA -1 attempts=1/destroy=0/fsync=2, BDA attempts=1/query=1/destroy=1/fsync=1; SIGABRT, no return/post-call publication/use, ownership empty, live=0. Short writes/EINTR included; journals readable by parent after death. Original G3 negative returns in both cases.
 - Actual buffer.cpp/vk_instance.cpp host compilation PASS; devkitA64 O2 2-object ISA PASS (0 MRS TPIDR_EL0). Evidence docs/reports/buffer-fatal-stop-20261124; bank /home/icasula/e1-buffer-fatal-final-20261124.
 - Component injection uses real generated methods and mock VMA/BDA, synthetic bank session IDs; no global GPU SlotId claim. Full bank provenance/map/ELF #426/#574 is next separate deliverable; E2 must verify Switch composition/persistence. No GC-policy, NRO, integration or Windows edits.
+
+
+2026-11-24 E1 urgent cut: point 2 delivered separately as 02cb824069019e112eeb34f2a28d73f02d9c7fda (origin/e1/unique-buffer-fatal-close).
+- VMA and BDA independent injected processes PASS, readable persisted journals after SIGABRT, one allocation attempt/no retry/no return/post-call publication/use. VMA actual injected -1 and 2 completed fsync; BDA own cause, one fresh destroy and 1 completed fsync. Real generated Create with mocked VMA/BDA; host+SDK complete TUs compile/2-member ISA PASS.
+- Point 3 transferred to E2 by orchestrator; preserve WIP e1/gc-bank-link-closure and docs/reports/gc-link-closure-20261124/HANDOFF-E2.md. Full host bank already built/GPU PASS/map-ELF provenance PASS; no jobs active. Bank /home/icasula/e1-gc-link-closed-final-20261124; ELF native/t8-gc-g3-unique-buffer, closed-link-results.json.
+- Do not claim Switch closure or integration from host result. No NRO/integration changes. Simulator not started; waits for E3 schema.

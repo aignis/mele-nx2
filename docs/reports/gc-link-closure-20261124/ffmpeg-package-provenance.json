@@ -1,0 +1,33 @@
+{
+  "module_commit": "94dde08c8a9e4271a93a2a7e4159e9fb05d30c0a",
+  "zip": "/home/icasula/e3-t5-f952-20261123/build/externals/ffmpeg-94dde08.zip",
+  "zip_sha256": "aacbbfb8e622b684bc5d3b4cd6c9f9f77f5def64ae8d83c0c5b3ebe657aa33dd",
+  "cmake_sha256": "297462b9e60603f44ffa238172979d9afc5db419791e63b4bc236a63eca934b3",
+  "archives": [
+    {
+      "archive": "externals/ffmpeg-94dde08/lib/libavcodec.a",
+      "sha256": "793ef52bf468f4b67e2f98f57a5b952047f7bb558cfb0c961df97f024fb62345"
+    },
+    {
+      "archive": "externals/ffmpeg-94dde08/lib/libavfilter.a",
+      "sha256": "722ee9f1eb3bc05a368bf26a22060c1bf75f124019c825eb683ea4c6241289e5"
+    },
+    {
+      "archive": "externals/ffmpeg-94dde08/lib/libavformat.a",
+      "sha256": "2dd114249590926bde34aa22f78173db008abf45b821e3823be2f8199056b842"
+    },
+    {
+      "archive": "externals/ffmpeg-94dde08/lib/libavutil.a",
+      "sha256": "9d3aa4ac6b974492a0fe93abfa74f1de36ffde95c0773ee733cd6571ea70db79"
+    },
+    {
+      "archive": "externals/ffmpeg-94dde08/lib/libswresample.a",
+      "sha256": "7caa84e33ce97501b6829532ae4d9366d42d39cf8d2a15d298e6a8411d329109"
+    },
+    {
+      "archive": "externals/ffmpeg-94dde08/lib/libswscale.a",
+      "sha256": "1e6f3e2c83930670e8925974bbfe2f9a98b36585971dfc5f8d0dac49f84868de"
+    }
+  ],
+  "scope": "Pinned binary package; no claim of per-TU compiler/header reconstruction inside FFmpeg."
+}
