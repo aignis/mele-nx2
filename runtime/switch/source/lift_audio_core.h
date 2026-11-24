@@ -11,7 +11,10 @@ typedef struct {
 } LiftAudioRing;
 int lift_audio_ring_push(LiftAudioRing *, const int16_t *);
 int lift_audio_ring_pop(LiftAudioRing *, int16_t *);
+uint32_t lift_audio_ring_count(const LiftAudioRing *);
 uint32_t lift_audio_ring_produced(const LiftAudioRing *);
-void lift_audio_convert(int16_t *out, const int16_t *in, unsigned frames,
-                        unsigned channels, const int32_t volume[8]);
+void lift_audio_convert(int16_t *out, const void *in, unsigned frames,
+                        unsigned format, const int32_t volume[8]);
+unsigned lift_audio_channels(unsigned format);
+unsigned lift_audio_sample_bytes(unsigned format);
 #endif

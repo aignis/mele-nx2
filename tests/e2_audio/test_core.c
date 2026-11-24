@@ -12,9 +12,16 @@ static void *producer(void *unused){(void)unused;for(int i=0;i<COUNT;i++){int16_
 static void *consumer(void *unused){(void)unused;for(int i=0;i<COUNT;i++){int16_t b[LIFT_AUDIO_SAMPLES];while(!lift_audio_ring_pop(&ring,b))pause_ns(100000);for(unsigned j=0;j<LIFT_AUDIO_SAMPLES;j++)assert(b[j]==i);pause_ns(5333333);}return 0;}
 static double now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+t.tv_nsec/1e9;}
 int main(void){int32_t v[8]={32768,32768,32768,32768,32768,32768,32768,32768};int16_t in[8]={1000,2000,10000,32000,1000,2000,3000,4000},out[2];
- lift_audio_convert(out,in,1,8,v);assert(out[0]==10899 && out[1]==13313);
- for(int i=0;i<8;i++){in[i]=32767;}lift_audio_convert(out,in,1,8,v);assert(out[0]==32767 && out[1]==32767);
- for(int i=0;i<8;i++){in[i]=-32768;}lift_audio_convert(out,in,1,8,v);assert(out[0]==-32768 && out[1]==-32768);
- int16_t stereo[2]={20000,-30000};v[0]=16384;v[1]=40000;lift_audio_convert(out,stereo,1,2,v);assert(out[0]==10000 && out[1]==-30000);
- v[0]=-1;v[1]=0;lift_audio_convert(out,stereo,1,2,v);assert(out[0]==0 && out[1]==0);
+ lift_audio_convert(out,in,1,2,v);assert(out[0]==3491 && out[1]==4265);
+ for(int i=0;i<8;i++){in[i]=32767;}lift_audio_convert(out,in,1,2,v);assert(out[0]==32767 && out[1]==32767);
+ for(int i=0;i<8;i++){in[i]=-32768;}lift_audio_convert(out,in,1,2,v);assert(out[0]==-32768 && out[1]==-32768);
+ int16_t stereo[2]={20000,-30000};v[0]=16384;v[1]=40000;lift_audio_convert(out,stereo,1,1,v);assert(out[0]==10000 && out[1]==-30000);
+ v[0]=-1;v[1]=0;lift_audio_convert(out,stereo,1,1,v);assert(out[0]==0 && out[1]==0);
+ for(int i=0;i<8;i++)v[i]=32768;
+ int16_t mono16=12345; lift_audio_convert(out,&mono16,1,0,v); assert(out[0]==12345 && out[1]==12345);
+ for(int i=0;i<8;i++) { in[i]=0; } in[2]=32767; lift_audio_convert(out,in,1,6,v); assert(out[0]==7423 && out[1]==7423);
+ float f[8]; for(int i=0;i<8;i++) f[i]=0.5f; lift_audio_convert(out,f,1,5,v); assert(out[0]>16000 && out[0]<=16384 && out[1]==out[0]);
+ for(int i=0;i<8;i++) { f[i]=0; } f[2]=1; lift_audio_convert(out,f,1,7,v); assert(out[0]==7423 && out[1]==7423);
+ float mono=-0.5f; lift_audio_convert(out,&mono,1,3,v); assert(out[0]==-16384 && out[1]==-16384);
+ float special[2]={0.0f/0.0f,2.0f}; lift_audio_convert(out,special,1,4,v); assert(out[0]==0 && out[1]==32767);
  pthread_t p,c;double start=now();assert(!pthread_create(&p,0,producer,0));assert(!pthread_create(&c,0,consumer,0));assert(!pthread_join(p,0));assert(!pthread_join(c,0));double ms=(now()-start)*1000.0/COUNT;assert(ms>=4.8 && ms<=5.8667);assert(lift_audio_ring_produced(&ring)==COUNT);printf("AUDIO_CORE_PASS grain_ms=%.3f\n",ms);return 0;}
