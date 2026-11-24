@@ -1,6 +1,6 @@
 """Harden generated cache overlays without changing upstream or portable SRT."""
 from pathlib import Path
-import hashlib,json
+import hashlib,json,re
 
 def harden(root,u,project):
  # Same content-addressed identity method as gcn_switch_build_id.py, scoped to this recompilation path.
@@ -66,3 +66,43 @@ void LoadVector(BlobType type,std::filesystem::path& path,std::vector<T>& v) {
  s='#include "t8_cache_io.h"\n'+s;p.write_text(s)
  # Strong bounds for nested deserialization before allocating strings/containers.
  p=root/'include/common/serdes.h';s=p.read_text().replace('if (size > container.size() - offset)','if (offset > container.size() || size > container.size() - offset)').replace('if (size > ar.container.size() - ar.offset)','if (ar.offset > ar.container.size() || size > ar.container.size() - ar.offset)').replace('if (num_elements > ar.container.size() - ar.offset)','if (num_elements > 1048576 || ar.offset > ar.container.size() || num_elements > ar.container.size() - ar.offset)').replace('if (length > ar.container.size() - ar.offset)','if (length > 1048576 || ar.offset > ar.container.size() || length > ar.container.size() - ar.offset)');p.write_text(s)
+
+ # Profile generation isolation. Old incomplete/corrupt generations are never adopted.
+ p=root/'include/video_core/cache_storage.h';s=(u/'src/video_core/cache_storage.h').read_text()
+ s=s.replace('void Open();','void Open(const void* profile=nullptr, size_t profile_size=0);\n    const std::filesystem::path& Directory() const { return cache_path; }')
+ p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s)
+ p=root/'src/video_core/cache_storage.cpp';s=p.read_text()
+ s=s.replace('void DataBase::Open() {','void DataBase::Open(const void* expected_profile, size_t profile_size) {',1)
+ old='        cache_path = base_dir / game_info.GameSerial();'
+ new='''        cache_path = T8::Cache::SelectProfile(base_dir / game_info.GameSerial(),expected_profile,profile_size);
+        if(cache_path.empty()){LOG_WARNING(Render,"Profile generation unavailable; cache disabled");return;}
+        std::fprintf(stderr,"T8_CACHE_DIR %s\\n",cache_path.string().c_str());'''
+ assert s.count(old)==1;s=s.replace(old,new,1);p.write_text(s)
+ p=root/'src/video_core/renderer_vulkan/vk_pipeline_cache.cpp';s=p.read_text()
+ old='    std::vector<u8> vkpc_blob{};'
+ new='''#ifdef ME1_PC_PIPELINE_CACHE_OVERLAY
+    if(const char* variant=std::getenv("T8_TEST_PROFILE_VARIANT");variant && *variant=='1') --profile.max_viewport_width;
+#endif
+    Storage::DataBase::Instance().Open(&profile,sizeof(profile));
+    std::vector<u8> vkpc_blob{};'''
+ assert old in s;s=s.replace(old,new,1)
+ s=s.replace('const auto vkpc_path = base_dir / "vkpc.bin";','const auto vkpc_path = Storage::DataBase::Instance().Directory() / "vkpc.bin";',1)
+ s=s.replace('if(T8::Cache::Read(vkpc_path,raw) && raw.size()>=32)','if(Storage::DataBase::Instance().IsOpened() && T8::Cache::Read(vkpc_path,raw) && raw.size()>=32)',1)
+ p.write_text(s)
+ p=root/'src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp';s=p.read_text()
+ s=s.replace('Storage::DataBase::Instance().Open();','Storage::DataBase::Instance().Open(&profile,sizeof(profile));')
+ a=s.index('    if (profile_data.empty()) {');b=s.index('    if (profile_data.size() != sizeof(Shader::Profile))',a)
+ s=s[:a]+'''    if (profile_data.empty()) {
+        // Never publish a replacement profile over unverified existing keys.
+        Storage::DataBase::Instance().Close();
+        return;
+    }
+'''+s[b:]
+ p.write_text(s)
+
+ # Apply the same fail-closed rule to PC diagnostic and Switch SRT branches.
+ p=root/'src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp';s=p.read_text()
+ s=re.sub(r'    if \(profile_data.empty\(\)\) \{.*?    \}\n(?=    if \(profile_data.size)', '    if (profile_data.empty()) {\n        Storage::DataBase::Instance().Close();\n        return;\n    }\n',s,flags=re.S)
+ p.write_text(s)
+
+ p=root/'src/video_core/renderer_vulkan/vk_pipeline_cache.cpp';p.write_text('#include "video_core/cache_storage.h"\n'+p.read_text())

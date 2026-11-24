@@ -5,6 +5,8 @@
 #include <cstring>
 #include <filesystem>
 #include <vector>
+#define XXH_INLINE_ALL
+#include <xxhash.h>
 #include <unistd.h>
 #include "t8_cache_identity.h"
 namespace T8::Cache {
@@ -39,12 +41,33 @@ inline bool Write(const std::filesystem::path& dst,const void* data,size_t bytes
  const auto h=MakeHeader(bytes);
  bool ok=std::fwrite(&h,1,sizeof(h),f)==sizeof(h);
  if(ok)ok=!Fail("write") && std::fwrite(data,1,bytes,f)==bytes;
- if(std::fflush(f))ok=false;
- if(::fsync(fileno(f)))ok=false;
+ if(std::fflush(f) || Fail("flush"))ok=false;
+ if(::fsync(fileno(f)) || Fail("sync"))ok=false;
  if(std::fclose(f))ok=false;
  if(Fail("close"))ok=false;
  if(ok)ok=!Fail("replace") && std::rename(tmp.string().c_str(),dst.string().c_str())==0;
  if(!ok){std::error_code ec;std::filesystem::remove(tmp,ec);}
  return ok;
+}
+
+// Each generation must prove its profile before any shader blob can be read.
+inline std::filesystem::path SelectProfile(const std::filesystem::path& root,const void* profile,size_t bytes) {
+ if(!profile || !bytes || bytes>MaxBlob)return {};
+ const auto hash=XXH3_128bits(profile,bytes);char name[48];
+ std::snprintf(name,sizeof(name),"profile-%016llx%016llx",(unsigned long long)hash.high64,(unsigned long long)hash.low64);
+ const auto family=root/T8_CACHE_ID/name;std::error_code ec;
+ std::filesystem::create_directories(family,ec);if(ec)return {};
+ for(unsigned generation=0;generation<4096;generation++) {
+  const auto dir=family/("generation-"+std::to_string(generation));
+  const bool fresh=std::filesystem::create_directory(dir,ec);if(ec)return {};
+  const auto file=dir/"profile.bin";
+  if(fresh) {
+   if(Write(file,profile,bytes))return dir;
+   return {}; // Leave this failed generation quarantined; never populate it.
+  }
+  std::vector<unsigned char> previous;
+  if(Read(file,previous) && previous.size()==bytes && !std::memcmp(previous.data(),profile,bytes))return dir;
+ }
+ return {}; // Bounded enumeration, never adopt unverified entries.
 }
 }

@@ -9,7 +9,7 @@ int main(int argc,char** argv){
  assert(argc==2);std::filesystem::path dir=argv[1];std::filesystem::create_directories(dir);
  auto file=dir/"valid.key";const unsigned char data[]={1,2,3,4};std::vector<unsigned char> out;
  assert(T8::Cache::Write(file,data,sizeof(data)));assert(T8::Cache::Read(file,out));assert(out==std::vector<unsigned char>({1,2,3,4}));
- for(auto failure:{"write","close","replace"}){
+ for(auto failure:{"write","flush","sync","close","replace"}){
   T8::Cache::failure=failure;assert(!T8::Cache::Write(file,"BAD!",4));T8::Cache::failure="";
   assert(T8::Cache::Read(file,out) && out==std::vector<unsigned char>({1,2,3,4}));
  }

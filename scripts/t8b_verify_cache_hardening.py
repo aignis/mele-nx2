@@ -10,7 +10,7 @@ def run(cmd,label):
  (root/(label+'.log')).write_text(p.stdout+p.stderr)
  assert p.returncode==0,(label,p.stderr)
  print(p.stdout.strip())
-run(['g++','-std=c++23','-O2','-I'+str(root/'include'),project/'renderer/switch_videocore/tests/cache_io_negative.cpp','-o',root/'cache-negative'],'negative-compile')
+run(['g++','-std=c++23','-O2','-I'+str(root/'include'), '-I'+str(up/'externals/xxhash'),project/'renderer/switch_videocore/tests/cache_io_negative.cpp','-o',root/'cache-negative'],'negative-compile')
 run([root/'cache-negative',root/'negative-fixtures'],'cache-negative')
 f=json.loads((base/'toolchain-flags.json').read_text())['flags']
 f=[x.replace(str(base/'include'),str(root/'include')) for x in f if not x.startswith(('-mcpu=','-mtp=','-fPIE','-fmax-errors='))]
@@ -22,3 +22,6 @@ for rel in ['video_core/cache_storage.cpp','video_core/renderer_vulkan/vk_pipeli
  generated=root/('src' if rel.endswith('.cpp') else 'include')/rel
  patch.extend(difflib.unified_diff((up/'src'/rel).read_text().splitlines(True),generated.read_text().splitlines(True),fromfile='a/src/'+rel,tofile='b/src/'+rel))
 (root/'cache-hardened.patch').write_text(''.join(patch))
+
+run(['g++','-std=c++23','-O2','-I'+str(root/'include'),'-I'+str(up/'externals/xxhash'),project/'renderer/switch_videocore/tests/cache_profile_negative.cpp','-o',root/'profile-negative'],'profile-negative-compile')
+run([root/'profile-negative',root/'profile-fixtures-replay'],'profile-negative')

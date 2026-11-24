@@ -28,6 +28,7 @@
 #include "core/libraries/videoout/driver.h"
 #include "sdl_window.h"
 #include "video_core/amdgpu/liverpool.h"
+#include "video_core/cache_storage.h"
 #include "video_core/renderer_vulkan/vk_instance.h"
 #include "video_core/renderer_vulkan/vk_rasterizer.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
@@ -238,17 +239,11 @@ extern "C" void lift_vc_shutdown(){
     if(vk_handle){
      auto [rc,blob]=context->instance->GetDevice().getPipelineCacheData(vk_handle);
      if(rc==vk::Result::eSuccess && blob.size()>=32){
-      std::filesystem::path cache_dir;
-#ifdef __SWITCH__
-      cache_dir=Common::FS::GetUserPath(Common::FS::PathType::CacheDir);
-#else
-      if(const char* env=std::getenv("ME1_T8_CACHE_DIR"); env && *env)cache_dir=std::filesystem::path(env);
-      else cache_dir=Common::FS::GetUserPath(Common::FS::PathType::CacheDir);
-#endif
+      auto cache_dir=Storage::DataBase::Instance().Directory();
       std::error_code ec;
       std::filesystem::create_directories(cache_dir,ec);
       const auto dst=cache_dir/"vkpc.bin";
-      if(!T8::Cache::Write(dst,blob.data(),blob.size()))
+      if(cache_dir.empty() || !T8::Cache::Write(dst,blob.data(),blob.size()))
        log_error("cache_write","vkpc replacement failed; previous cache retained");
      }
     }
