@@ -140,3 +140,6 @@ x=x.replace('    const u32* code;\n    std::memcpy(&code, &info.user_data[sgpr_b
 x=x.replace('    GcnCodeSlice code_slice(code, code + std::numeric_limits<u32>::max());', '    const auto address = T8::GuestOffset(code);\n    u64 end = address;\n    for (const auto range : T8::mapped)\n        if (range.begin <= address && address < range.end) end = std::max(end, range.end);\n    end = std::min(end, T8::guest_size);\n    GcnCodeSlice code_slice(code, code + (end - address) / sizeof(u32));')
 switch(rel,x)
 (root/'switch-host-bridges.patch').write_text(''.join(patch))
+
+from t8_drain_overlay import generate as generate_drain
+generate_drain(root,u)

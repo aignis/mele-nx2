@@ -8,6 +8,11 @@
 #include <switch.h>
 #undef u128
 #endif
+#include <bit>
+#ifdef T8_DRAIN_TEST
+#include <thread>
+#include <chrono>
+#endif
 #include <cerrno>
 #include <cstdlib>
 #include <cstdio>
@@ -75,7 +80,17 @@ struct Context {
  std::unique_ptr<PresentImage> output;
  bool faulted=false;
  void drain(){
-  if(gpu){gpu->SubmitDone();gpu->WaitGpuIdle();}if(rasterizer)rasterizer->Finish();
+  if(gpu){gpu->SubmitDone();
+#ifdef T8_DRAIN_TEST
+   std::optional<std::jthread> concurrent_done;
+   if(std::getenv("T8_CONCURRENT_SUBMIT_DONE")) concurrent_done.emplace([p=gpu.get()]{std::this_thread::sleep_for(std::chrono::milliseconds(5));p->SubmitDone();});
+#endif
+   gpu->WaitGpuIdle();
+#ifdef T8_DRAIN_TEST
+   if(concurrent_done) concurrent_done->join();
+   if(gpu->DrainEarlyForTest()){std::fprintf(stderr,"T8_DRAIN_EARLY_RETURN\n");throw std::runtime_error("CP tail still active after WaitGpuIdle");}
+#endif
+  }if(rasterizer)rasterizer->Finish();
   if(instance){std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};try { const auto result=instance->GetDevice().waitIdle(); if(result!=vk::Result::eSuccess){faulted=true;throw std::runtime_error("GPU device drain failed");} } catch(...){faulted=true;throw;}}
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
@@ -123,6 +138,9 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
  require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
  const auto& r=*c.buffers[index];VideoCore::TextureCache::ImageDesc desc(r.group,r.address);auto& cache=c.rasterizer->GetTextureCache();auto id=cache.FindImage(desc);cache.UpdateImage(id);auto& image=cache.GetImage(id);
  auto& out=prepare_output(c,image,videoout_format(r.group.attrib.pixel_format));auto& scheduler=*c.scheduler;
+#ifdef T8B_NATIVE_DIAGNOSTICS
+ std::fprintf(stderr,"T8_DRAIN_IMAGE op=%s image_id=%u uid=%llu guest=%llx src_fmt=%u out_fmt=%u image=%llx cmdbuf=%llx\n",diagnostic,id.index,(unsigned long long)image.image_uid,(unsigned long long)r.address,unsigned(image.info.pixel_format),unsigned(out.format),(unsigned long long)std::bit_cast<uint64_t>(VkImage(image.GetImage())),(unsigned long long)std::bit_cast<uint64_t>(VkCommandBuffer(scheduler.CommandBuffer())));
+#endif
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
  native_readback(*c.instance,scheduler,vk::Image(out.image),out.format,out.width,out.height,r.address,image.info.guest_size,diagnostic);
 #endif
@@ -224,7 +242,11 @@ extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
 }
 extern "C" void lift_vc_shutdown(){
  std::scoped_lock lock(api_mutex);
- if(context){try{context->drain();require(context->instance->GetDevice().waitIdle()==vk::Result::eSuccess,"shutdown device idle failed");}
+ if(context){try{context->drain();require(context->instance->GetDevice().waitIdle()==vk::Result::eSuccess,"shutdown device idle failed");
+#ifdef T8_DRAIN_TEST
+ if(std::getenv("T8_SHUTDOWN_WAIT_TEST")){context->gpu->CancelAndWaitForTest();std::fprintf(stderr,"T8_DRAIN_STOP_WAIT_OK\n");}
+#endif
+}
  catch(const std::exception& error){log_error("shutdown",error.what());}context.reset();}
  clear_arena();Common::Log::Flush();std::fflush(nullptr);
  #ifdef __SWITCH__
