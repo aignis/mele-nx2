@@ -1,0 +1,32 @@
+Corte real d00 f952 frente a oraculo y A/A de f952 sobre Windows/RTX2080Ti/subgrupo32 (base 31113d79).
+Resultado: 0 diferencias byte a byte entre oracle-d00, f952-A-d00 y f952-B-d00 en todos los buffers escritos y el plano Y completo antes de RGB.
+
+1. Identidad del paquete E2 (solo lectura, verificado antes y despues):
+   - d00_f952.spv SHA-256: 54fa48bc37bda024534ecf5679660b917ef9ad0091a27559209e2ea6b36a0c62 (spirv-val --target-env vulkan1.3 PASS).
+   - OpTypeImage declarado en SPIR-V: binding 7 (%cs_img0, sampled_image, 0x56e3ae00) y binding 8 (%cs_img16, storage_image, 0x583a0700) ambos 2D, SampledType=u32, ImageFormat=Unknown -> vista ensanchada RGBA32_UINT compatible con layout UINT4 del banco y VUID-07753.
+   - PushData nativo f952 120B (resource.h:132, ud_mask=0x3004, buf_offsets en 80..119); 10 bindings emparejados estrictamente por (guest_va, size_bytes, access, format) sin ordinal (6 SSBO guest, 1 flatbuf 192B, 2 imagenes R8_UINT 2880x1632, 1 sampler).
+   - Habilitada extension VK_KHR_workgroup_memory_explicit_layout (+ features 8/16-bit/scalar) en create_vk_context_f952 para satisfacer SPV_KHR_workgroup_memory_explicit_layout con 0 errores Vulkan.
+
+2. Tabla SHA-256 exacta (oracle-d00 vs f952-A-d00 vs f952-B-d00):
+   - buffer-b5.bin (base=1487248128/0x58a59b00, 146880 B):
+     oracle: 167ada34a16740f16c477235563f263fbd93536e14633af43cf949cd6d6af78e
+     f952-A: 167ada34a16740f16c477235563f263fbd93536e14633af43cf949cd6d6af78e
+     f952-B: 167ada34a16740f16c477235563f263fbd93536e14633af43cf949cd6d6af78e
+     diff_bytes=0, primera_diferencia=ninguna
+   - plane-1480197888.bin (base=1480197888/0x583a0700, 4700160 B, 2880x1632, pitch=2880, extent=2880x1632, channels=1, R8_UINT):
+     oracle: 2095ce1ccb2466dbfc11800544beea7aa85f00e76eb0f346d8a5aeac06878906
+     f952-A: 2095ce1ccb2466dbfc11800544beea7aa85f00e76eb0f346d8a5aeac06878906
+     f952-B: 2095ce1ccb2466dbfc11800544beea7aa85f00e76eb0f346d8a5aeac06878906
+     diff_bytes=0, primera_diferencia=ninguna
+   - plane32-1480197888.bin (base=1480197888/0x583a0700, 18800640 B, 2880x1632, pitch=2880, extent=2880x1632, channels=1, U32 logico):
+     oracle: 3d95a0e4c98e7a7be08d0ea9c1e77ee7a4abe9e9ca598b9cfa6629d729f55b2c
+     f952-A: 3d95a0e4c98e7a7be08d0ea9c1e77ee7a4abe9e9ca598b9cfa6629d729f55b2c
+     f952-B: 3d95a0e4c98e7a7be08d0ea9c1e77ee7a4abe9e9ca598b9cfa6629d729f55b2c
+     diff_bytes=0, primera_diferencia=ninguna
+
+3. Validacion y tiempos:
+   - oracle-d00: 2.79s, 12/12 spirv-val PASS, 0 errores Vulkan.
+   - f952-A-d00: 2.10s, 13/13 spirv-val PASS, 0 errores Vulkan.
+   - f952-B-d00: 2.07s, 13/13 spirv-val PASS, 0 errores Vulkan.
+   - Unitarias/negativas test_f952_loader.exe: 17/17 PASS.
+   - Intactos: C:\Users\halco\e2-f952-bink-20261124\d00\, gcn_recompiler.lib (447bbe92...42beae4d), bank_control.exe normal-only (93010940...b42f8b359), integration/me1 y los 10 ficheros sin commit de la raiz.

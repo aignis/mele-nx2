@@ -344,9 +344,9 @@ inline std::string canonicalize_format(const std::string& raw) {
     const std::string s = to_lower_ascii(raw);
     if (s == "raw" || s == "unformatted" || s == "ssbo" || s == "bytes" || s == "u32_raw" || s == "buffer")
         return "RAW";
-    if (s == "r8_uint" || s == "r8ui" || s == "vk_format_r8_uint" || s == "dfmt1_nfmt4")
+    if (s == "r8_uint" || s == "r8ui" || s == "r8uint" || s == "vk_format_r8_uint" || s == "dfmt1_nfmt4")
         return "R8_UINT";
-    if (s == "rg8_uint" || s == "r8g8_uint" || s == "rg8ui" || s == "vk_format_r8g8_uint" || s == "dfmt3_nfmt4")
+    if (s == "rg8_uint" || s == "r8g8_uint" || s == "rg8ui" || s == "r8g8uint" || s == "rg8uint" || s == "vk_format_r8g8_uint" || s == "dfmt3_nfmt4")
         return "RG8_UINT";
     if (s == "r8_unorm" || s == "r8" || s == "vk_format_r8_unorm" || s == "dfmt1_nfmt0")
         return "R8_UNORM";
@@ -656,6 +656,7 @@ struct F952BindingSpec {
     AccessMode access = AccessMode::Read;
     std::string format; // canonicalized
     std::optional<uint32_t> buffer_slot; // index into PushData::buf_offsets (0..39)
+    std::optional<uint32_t> expected_alignment_offset;
     bool prefer_native_view = false;
     std::optional<uint32_t> width;
     std::optional<uint32_t> height;
@@ -669,6 +670,7 @@ struct F952Metadata {
     std::optional<std::array<uint32_t, 3>> workgroup_size;
     std::optional<uint32_t> subgroup_size;
     std::optional<std::array<uint32_t, kNumUserDataRegs>> expected_user_data;
+    std::optional<std::string> expected_payload_hex;
     std::vector<F952BindingSpec> bindings;
 };
 
@@ -700,19 +702,41 @@ inline F952Metadata parse_f952_metadata(const std::string& json_text) {
             throw std::runtime_error("f952 push_data.buf_offsets_offset != 80 (resource.h:132)");
         }
     }
+    if (const JsonValue* lay = pd->find("layout")) {
+        const auto& lobj = lay->as_object("push_data.layout");
+        auto check_off = [&](const char* k, size_t expect) {
+            auto it = lobj.find(k);
+            if (it == lobj.end()) return;
+            uint32_t v = it->second.is_object() ? it->second.find("offset")->as_u32(k) : it->second.as_u32(k);
+            if (v != expect) throw std::runtime_error(std::string("f952 push_data.layout.") + k + " offset mismatch");
+        };
+        check_off("xoffset", offsetof(PushData, xoffset));
+        check_off("yoffset", offsetof(PushData, yoffset));
+        check_off("xscale", offsetof(PushData, xscale));
+        check_off("yscale", offsetof(PushData, yscale));
+        check_off("ud_regs", offsetof(PushData, ud_regs));
+        check_off("buf_offsets", offsetof(PushData, buf_offsets));
+    }
+    if (const JsonValue* ph = pd->find("payload_hex")) {
+        meta.expected_payload_hex = ph->as_string("push_data.payload_hex");
+    }
 
     // 2. runtime_info section (required)
     const JsonValue* ri = root.find("runtime_info");
     if (!ri || !ri->is_object()) {
         throw std::runtime_error("f952 metadata missing required 'runtime_info' object");
     }
-    if (const JsonValue* ca = ri->find("code_addr")) {
+    if (const JsonValue* ca = ri->find("code_addr") ? ri->find("code_addr") : ri->find("code_address")) {
         meta.code_addr = ca->as_u64("runtime_info.code_addr");
     }
     if (const JsonValue* sg = ri->find("subgroup_size")) {
         meta.subgroup_size = sg->as_u32("runtime_info.subgroup_size");
+    } else if (const JsonValue* prof = root.find("profile")) {
+        if (const JsonValue* psg = prof->find("subgroup_size")) {
+            meta.subgroup_size = psg->as_u32("profile.subgroup_size");
+        }
     }
-    if (const JsonValue* wg = ri->find("workgroup_size")) {
+    if (const JsonValue* wg = ri->find("workgroup_size") ? ri->find("workgroup_size") : ri->find("workgroup")) {
         const auto& arr = wg->as_array("runtime_info.workgroup_size");
         if (arr.size() != 3) throw std::runtime_error("f952 runtime_info.workgroup_size must have 3 elements");
         meta.workgroup_size = std::array<uint32_t, 3>{
@@ -728,8 +752,9 @@ inline F952Metadata parse_f952_metadata(const std::string& json_text) {
         meta.expected_user_data = u;
     }
 
-    // ud_mask can be in push_data or runtime_info (must be present in at least one)
-    const JsonValue* udm = pd->find("ud_mask") ? pd->find("ud_mask") : ri->find("ud_mask");
+    // ud_mask / user_data_mask can be in push_data or runtime_info (must be present in at least one)
+    const JsonValue* udm = pd->find("ud_mask") ? pd->find("ud_mask")
+                         : (ri->find("ud_mask") ? ri->find("ud_mask") : ri->find("user_data_mask"));
     if (!udm) {
         throw std::runtime_error("f952 metadata missing required 'ud_mask' in push_data/runtime_info");
     }
@@ -758,19 +783,51 @@ inline F952Metadata parse_f952_metadata(const std::string& json_text) {
                             : (item.find("descriptor_type") ? item.find("descriptor_type") : item.find("type"));
         if (!jk) throw std::runtime_error("f952 binding missing 'kind'");
         spec.kind = parse_resource_kind(jk->as_string("binding.kind"));
+        if (spec.kind == ResourceKind::StorageBuffer) {
+            if (const JsonValue* jbt = item.find("buffer_type")) {
+                const uint32_t bt = jbt->as_u32("binding.buffer_type");
+                if (bt == 1u) spec.kind = ResourceKind::Flatbuf;
+                else if (bt != 0u) throw std::runtime_error("f952 unsupported buffer_type: " + std::to_string(bt));
+            }
+        }
 
         const JsonValue* ja = item.find("access");
         if (!ja) throw std::runtime_error("f952 binding missing 'access'");
         spec.access = parse_access_mode(ja->as_string("binding.access"));
 
-        const JsonValue* jf = item.find("format");
-        if (!jf) throw std::runtime_error("f952 binding missing 'format'");
-        spec.format = canonicalize_format(jf->as_string("binding.format"));
+        if (const JsonValue* jf = item.find("format")) {
+            spec.format = canonicalize_format(jf->as_string("binding.format"));
+        } else if (spec.kind == ResourceKind::StorageBuffer || spec.kind == ResourceKind::Flatbuf) {
+            if (item.find("buffer_type") == nullptr) {
+                throw std::runtime_error("f952 binding missing 'format'");
+            }
+            spec.format = "RAW";
+        } else if (spec.kind == ResourceKind::SampledImage || spec.kind == ResourceKind::StorageImage) {
+            const JsonValue* jdf = item.find("guest_data_format");
+            const JsonValue* jnf = item.find("guest_number_format");
+            if (jdf && jnf) {
+                spec.format = canonical_image_format_from_gcn(
+                    static_cast<uint8_t>(jdf->as_u32("guest_data_format")),
+                    static_cast<uint8_t>(jnf->as_u32("guest_number_format")));
+                if (const JsonValue* jvkf = item.find("vk_format")) {
+                    if (const JsonValue* jnm = jvkf->find("name")) {
+                        const std::string vk_canon = canonicalize_format(jnm->as_string("vk_format.name"));
+                        if (vk_canon != spec.format) {
+                            throw std::runtime_error("f952 image guest format disagrees with vk_format.name");
+                        }
+                    }
+                }
+            } else {
+                throw std::runtime_error("f952 image binding missing 'format' and guest_data_format/guest_number_format");
+            }
+        } else if (spec.kind == ResourceKind::Sampler) {
+            spec.format = "SAMPLER";
+        }
 
         const JsonValue* jva = item.find("guest_va");
         const JsonValue* jsz = item.find("size_bytes");
         if (spec.kind != ResourceKind::Sampler && spec.kind != ResourceKind::Flatbuf) {
-            if (!jva || !jsz) {
+            if (!jva || jva->is_null() || !jsz || jsz->is_null()) {
                 throw std::runtime_error("f952 non-sampler binding missing 'guest_va' or 'size_bytes'");
             }
             spec.guest_va = jva->as_u64("binding.guest_va");
@@ -779,17 +836,24 @@ inline F952Metadata parse_f952_metadata(const std::string& json_text) {
                 throw std::runtime_error("f952 binding has zero guest_va or size_bytes");
             }
         } else {
-            spec.guest_va = jva ? jva->as_u64("binding.guest_va") : 0;
-            spec.size_bytes = jsz ? jsz->as_u64("binding.size_bytes") : 0;
+            spec.guest_va = (jva && !jva->is_null()) ? jva->as_u64("binding.guest_va") : 0;
+            spec.size_bytes = (jsz && !jsz->is_null()) ? jsz->as_u64("binding.size_bytes") : 0;
         }
 
         if (spec.kind == ResourceKind::StorageBuffer || spec.kind == ResourceKind::Flatbuf) {
             const JsonValue* js = item.find("buffer_slot") ? item.find("buffer_slot") : item.find("buf_offset_slot");
-            if (!js) {
+            const JsonValue* jao = item.find("alignment_offset_bytes");
+            uint32_t slot = 0;
+            if (js) {
+                slot = js->as_u32("binding.buffer_slot");
+            } else if (jao && item.find("buffer_type")) {
+                // E2 f952 exporter encodes buffer_slot via explicit Vulkan binding index + alignment_offset_bytes.
+                slot = spec.spirv_binding;
+                spec.expected_alignment_offset = jao->as_u32("binding.alignment_offset_bytes");
+            } else {
                 throw std::runtime_error("f952 buffer binding " + std::to_string(spec.spirv_binding) +
                                          " missing required explicit 'buffer_slot'");
             }
-            const uint32_t slot = js->as_u32("binding.buffer_slot");
             if (slot >= kNumBuffers) {
                 throw std::runtime_error("f952 buffer_slot >= 40");
             }
@@ -803,6 +867,13 @@ inline F952Metadata parse_f952_metadata(const std::string& json_text) {
         }
         if (const JsonValue* jw = item.find("width")) spec.width = jw->as_u32("binding.width");
         if (const JsonValue* jh = item.find("height")) spec.height = jh->as_u32("binding.height");
+        if (const JsonValue* jdims = item.find("dimensions")) {
+            const auto& darr = jdims->as_array("binding.dimensions");
+            if (darr.size() >= 2) {
+                spec.width = darr[0].as_u32("dimensions[0]");
+                spec.height = darr[1].as_u32("dimensions[1]");
+            }
+        }
         if (const JsonValue* jp = item.find("pitch")) spec.pitch = jp->as_u32("binding.pitch");
 
         // Sanity: sampled_image must be Read; storage_image must be Write or ReadWrite
@@ -996,6 +1067,11 @@ inline std::vector<MatchedBinding> match_f952_bindings(const F952Metadata& meta,
                    << " (" << hits.size() << " distinct candidates) for guest_va=0x"
                    << std::hex << spec.guest_va << std::dec;
                 throw std::runtime_error(os.str());
+            }
+            if (spec.expected_alignment_offset && hits.front().residual != *spec.expected_alignment_offset) {
+                throw std::runtime_error("f952 buffer binding " + std::to_string(spec.spirv_binding) +
+                                         " residual mismatch: bank=" + std::to_string(hits.front().residual) +
+                                         " metadata=" + std::to_string(*spec.expected_alignment_offset));
             }
             mb.buffer = hits.front();
             out.push_back(std::move(mb));

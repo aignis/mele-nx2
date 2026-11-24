@@ -161,6 +161,155 @@ VkCommandBuffer e3_begin_cmd(VkContext& ctx) {
     return cmd;
 }
 
+// Vulkan 1.3 device creation identical to create_vk_context(), plus f952 profile features
+// supported by RTX 2080 Ti (notably VK_KHR_workgroup_memory_explicit_layout for SPV_KHR_workgroup_memory_explicit_layout).
+void create_vk_context_f952(VkContext& c) {
+    VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
+    app.pApplicationName = "me1_replay_f952";
+    app.pEngineName = "me1-sw2";
+    app.apiVersion = VK_API_VERSION_1_3;
+    VkInstanceCreateInfo instance_info{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
+    instance_info.pApplicationInfo = &app;
+    vk_check(vkCreateInstance(&instance_info, nullptr, &c.instance), "vkCreateInstance");
+
+    uint32_t physical_count = 0;
+    vk_check(vkEnumeratePhysicalDevices(c.instance, &physical_count, nullptr), "vkEnumeratePhysicalDevices(count)");
+    if (physical_count == 0) throw std::runtime_error("no Vulkan physical device");
+    std::vector<VkPhysicalDevice> physical_devices(physical_count);
+    vk_check(vkEnumeratePhysicalDevices(c.instance, &physical_count, physical_devices.data()), "vkEnumeratePhysicalDevices");
+    for (VkPhysicalDevice candidate : physical_devices) {
+        uint32_t family_count = 0;
+        vkGetPhysicalDeviceQueueFamilyProperties(candidate, &family_count, nullptr);
+        std::vector<VkQueueFamilyProperties> families(family_count);
+        vkGetPhysicalDeviceQueueFamilyProperties(candidate, &family_count, families.data());
+        for (uint32_t i = 0; i < family_count; ++i) {
+            if (families[i].queueCount && (families[i].queueFlags & VK_QUEUE_GRAPHICS_BIT)) {
+                c.physical = candidate;
+                c.queue_family = i;
+                break;
+            }
+        }
+        if (c.physical) break;
+    }
+    if (!c.physical) throw std::runtime_error("no Vulkan graphics queue");
+
+    const float priority = 1.0f;
+    VkDeviceQueueCreateInfo queue_info{VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO};
+    queue_info.queueFamilyIndex = c.queue_family;
+    queue_info.queueCount = 1;
+    queue_info.pQueuePriorities = &priority;
+
+    VkPhysicalDeviceVulkan11Features supported11{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES};
+    VkPhysicalDeviceVulkan12Features supported12{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES};
+    VkPhysicalDeviceVulkan13Features supported13{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES};
+    VkPhysicalDeviceFeatures2 supported2{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
+    supported2.pNext = &supported11;
+    supported11.pNext = &supported12;
+    supported12.pNext = &supported13;
+    vkGetPhysicalDeviceFeatures2(c.physical, &supported2);
+
+    VkPhysicalDeviceFeatures enabled_features{};
+    enabled_features.robustBufferAccess = supported2.features.robustBufferAccess;
+    enabled_features.shaderInt16 = supported2.features.shaderInt16;
+    enabled_features.shaderInt64 = supported2.features.shaderInt64;
+    enabled_features.shaderFloat64 = supported2.features.shaderFloat64;
+    enabled_features.textureCompressionBC = supported2.features.textureCompressionBC;
+    enabled_features.shaderImageGatherExtended = supported2.features.shaderImageGatherExtended;
+    enabled_features.sampleRateShading = supported2.features.sampleRateShading;
+    enabled_features.shaderStorageImageReadWithoutFormat = supported2.features.shaderStorageImageReadWithoutFormat;
+    enabled_features.shaderStorageImageWriteWithoutFormat = supported2.features.shaderStorageImageWriteWithoutFormat;
+
+    VkPhysicalDeviceVulkan11Features enabled11{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES};
+    enabled11.storageBuffer16BitAccess = supported11.storageBuffer16BitAccess;
+    enabled11.shaderDrawParameters = supported11.shaderDrawParameters;
+
+    VkPhysicalDeviceVulkan12Features enabled12{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES};
+    enabled12.shaderInt8 = supported12.shaderInt8;
+    enabled12.shaderFloat16 = supported12.shaderFloat16;
+    enabled12.storageBuffer8BitAccess = supported12.storageBuffer8BitAccess;
+    enabled12.scalarBlockLayout = supported12.scalarBlockLayout;
+    enabled12.shaderBufferInt64Atomics = supported12.shaderBufferInt64Atomics;
+    enabled12.shaderSharedInt64Atomics = supported12.shaderSharedInt64Atomics;
+    c.gpu_detile_ok = supported12.scalarBlockLayout == VK_TRUE;
+    c.sbuf8 = supported12.storageBuffer8BitAccess == VK_TRUE;
+    c.sbuf16 = supported11.storageBuffer16BitAccess == VK_TRUE;
+
+    VkPhysicalDeviceVulkan13Features enabled13{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES};
+    enabled13.dynamicRendering = supported13.dynamicRendering;
+    enabled13.robustImageAccess = supported13.robustImageAccess;
+    c.dynamic_rendering = supported13.dynamicRendering == VK_TRUE;
+
+    uint32_t ext_count = 0;
+    vkEnumerateDeviceExtensionProperties(c.physical, nullptr, &ext_count, nullptr);
+    std::vector<VkExtensionProperties> exts(ext_count);
+    vkEnumerateDeviceExtensionProperties(c.physical, nullptr, &ext_count, exts.data());
+    bool image_robust = false, barycentric = false, wg_explicit = false;
+    for (const auto& e : exts) {
+        if (std::strcmp(e.extensionName, VK_EXT_IMAGE_ROBUSTNESS_EXTENSION_NAME) == 0) image_robust = true;
+        if (std::strcmp(e.extensionName, VK_KHR_FRAGMENT_SHADER_BARYCENTRIC_EXTENSION_NAME) == 0) barycentric = true;
+        if (std::strcmp(e.extensionName, VK_KHR_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_EXTENSION_NAME) == 0) wg_explicit = true;
+    }
+
+    std::vector<const char*> device_extensions;
+    if (image_robust) device_extensions.push_back(VK_EXT_IMAGE_ROBUSTNESS_EXTENSION_NAME);
+
+    VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR enabled_bary{
+        VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR};
+    if (barycentric) {
+        VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR sb{
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR};
+        VkPhysicalDeviceFeatures2 q{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
+        q.pNext = &sb;
+        vkGetPhysicalDeviceFeatures2(c.physical, &q);
+        enabled_bary.fragmentShaderBarycentric = sb.fragmentShaderBarycentric;
+        barycentric = sb.fragmentShaderBarycentric == VK_TRUE;
+        if (barycentric) device_extensions.push_back(VK_KHR_FRAGMENT_SHADER_BARYCENTRIC_EXTENSION_NAME);
+    }
+
+    VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR enabled_wg{
+        VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_FEATURES_KHR};
+    if (wg_explicit) {
+        VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR swg{
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_FEATURES_KHR};
+        VkPhysicalDeviceFeatures2 q{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
+        q.pNext = &swg;
+        vkGetPhysicalDeviceFeatures2(c.physical, &q);
+        enabled_wg.workgroupMemoryExplicitLayout = swg.workgroupMemoryExplicitLayout;
+        enabled_wg.workgroupMemoryExplicitLayoutScalarBlockLayout = swg.workgroupMemoryExplicitLayoutScalarBlockLayout;
+        enabled_wg.workgroupMemoryExplicitLayout8BitAccess = swg.workgroupMemoryExplicitLayout8BitAccess;
+        enabled_wg.workgroupMemoryExplicitLayout16BitAccess = swg.workgroupMemoryExplicitLayout16BitAccess;
+        wg_explicit = swg.workgroupMemoryExplicitLayout == VK_TRUE;
+        if (wg_explicit) device_extensions.push_back(VK_KHR_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_EXTENSION_NAME);
+    }
+
+    VkDeviceCreateInfo device_info{VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO};
+    device_info.queueCreateInfoCount = 1;
+    device_info.pQueueCreateInfos = &queue_info;
+    device_info.pEnabledFeatures = &enabled_features;
+    device_info.pNext = &enabled11;
+    enabled11.pNext = &enabled12;
+    enabled12.pNext = &enabled13;
+    void** chain_tail = &enabled13.pNext;
+    if (barycentric) { *chain_tail = &enabled_bary; chain_tail = &enabled_bary.pNext; }
+    if (wg_explicit) { *chain_tail = &enabled_wg; chain_tail = &enabled_wg.pNext; }
+    device_info.enabledExtensionCount = static_cast<uint32_t>(device_extensions.size());
+    device_info.ppEnabledExtensionNames = device_extensions.empty() ? nullptr : device_extensions.data();
+    vk_check(vkCreateDevice(c.physical, &device_info, nullptr, &c.device), "vkCreateDevice");
+    vkGetDeviceQueue(c.device, c.queue_family, 0, &c.queue);
+
+    VkCommandPoolCreateInfo pool_info{VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO};
+    pool_info.queueFamilyIndex = c.queue_family;
+    pool_info.flags = VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT;
+    vk_check(vkCreateCommandPool(c.device, &pool_info, nullptr, &c.command_pool), "vkCreateCommandPool");
+    c.pipeline_cache = VK_NULL_HANDLE;
+    c.ready = true;
+    ++c.creations;
+    std::cout << "  wg_explicit_layout=" << (wg_explicit ? 1 : 0)
+              << " wg16=" << static_cast<int>(enabled_wg.workgroupMemoryExplicitLayout16BitAccess)
+              << " wg8=" << static_cast<int>(enabled_wg.workgroupMemoryExplicitLayout8BitAccess) << "\n";
+    std::cout << "VK_DEVICE_CREATED #" << c.creations << std::endl;
+}
+
 // Upload pre-expanded RGBA32_UINT raw texels into a newly created VkImage and transition to GENERAL.
 void e3_upload_raw_image_snapshot(VkDevice device, VkPhysicalDevice physical, VkCommandBuffer command,
                                   const VkImageResource& img, uint32_t width, uint32_t height,
@@ -880,7 +1029,7 @@ int main(int argc, char** argv) {
         state.dispatches.resize(12);
 
         VkContext ctx;
-        create_vk_context(ctx);
+        create_vk_context_f952(ctx);
         e3_active_ctx = &ctx;
         VkPhysicalDeviceSubgroupProperties sg{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBGROUP_PROPERTIES};
         VkPhysicalDeviceProperties2 props{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2};

@@ -1,0 +1,5 @@
+# Rebuild bank_f952_d00.exe and test_f952_loader.exe
+powershell -ExecutionPolicy Bypass -File V:\masseffect\me1-sw2\out\e3-windows-f952-d00-20261124\build_f952_d00.ps1
+
+# Execute oracle-d00 vs f952-A-d00 vs f952-B-d00 (VK_LAYER_KHRONOS_validation + spirv-val + full SHA-256/byte diff)
+python V:\masseffect\me1-sw2\out\e3-windows-f952-d00-20261124\run_d00_f952_vs_oracle.py
