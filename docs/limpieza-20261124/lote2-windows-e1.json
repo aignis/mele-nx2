@@ -1,0 +1,44 @@
+{
+  "limitation": "openfiles local object tracking disabled; command-line visibility does not prove absence of open Windows handles",
+  "installed_handle_tools": [],
+  "openfiles": "\r\nINFORMACIÓN: la marca global del sistema \"mantener lista de objetos\"\r\n      necesita estar habilitada para ver archivos locales abiertos.\r\n      Consulte Openfiles /? para obtener más información.\r\n\r\n\r\nArchivos abiertos remotamente a través de puntos locales compartidos:\r\n---------------------------------------------------------------------\r\n\r\nInformación: no se encontraron archivos compartidos abiertos.\r\n",
+  "processes": [
+    {
+      "ProcessId": 5460,
+      "Name": "wslservice.exe",
+      "CommandLine": "\"C:\\Program Files\\WSL\\wslservice.exe\""
+    },
+    {
+      "ProcessId": 25548,
+      "Name": "msrdc.exe",
+      "CommandLine": "msrdc.exe /wslg /silent /v:EF0B0E3A-4EEA-4F68-85EF-6F5B7C477CCB /hvsocketserviceid:00000001-FACB-11E6-BD58-64006A7986D3 /plugin:WSLDVC_PACKAGE /wslgsharedmemorypath:WSL\\EF0B0E3A-4EEA-4F68-85EF-6F5B7C477CCB\\wslg \"C:\\Program Files\\WSL\\wslg.rdp\""
+    },
+    {
+      "ProcessId": 32920,
+      "Name": "powershell.exe",
+      "CommandLine": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -Command \"try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}\nwsl -e bash -lc \\\"for d in /home/icasula/e4-*; do echo ===$d; du -sh $d 2>/dev/null | cut -f1; if [ -f $d/.git ]; then git -C $d status --short --branch | head -8; fi; done; echo BUILDS; for d in /home/icasula/e4-vc-5047-build/build-5047e /home/icasula/e4-vc-5047-build/build-5047f /home/icasula/e4-vc-5047-build/build-5047g /home/icasula/e4-gc-build; do echo ===$d; du -sh $d 2>/dev/null; find $d -maxdepth 1 -type f -printf '%f %s bytes\\n' 2>/dev/null | grep -E 'libshad|archive|summary|results|run.log|native-run|overlay' | head -20; done\\\"\""
+    },
+    {
+      "ProcessId": 37192,
+      "Name": "wsl.exe",
+      "CommandLine": "\"C:\\WINDOWS\\system32\\wsl.exe\" -e bash -lc \"for d in /home/icasula/e4-*; do echo ===; du -sh  2>/dev/null | cut -f1; if [ -f /.git ]; then git -C  status --short --branch | head -8; fi; done; echo BUILDS; for d in /home/icasula/e4-vc-5047-build/build-5047e /home/icasula/e4-vc-5047-build/build-5047f /home/icasula/e4-vc-5047-build/build-5047g /home/icasula/e4-gc-build; do echo ===; du -sh  2>/dev/null; find  -maxdepth 1 -type f -printf '%f %s bytes\\n' 2>/dev/null | grep -E 'libshad|archive|summary|results|run.log|native-run|overlay' | head -20; done\""
+    },
+    {
+      "ProcessId": 35000,
+      "Name": "wsl.exe",
+      "CommandLine": "\"C:\\WINDOWS\\system32\\wsl.exe\" -e bash -lc \"for d in /home/icasula/e4-*; do echo ===; du -sh  2>/dev/null | cut -f1; if [ -f /.git ]; then git -C  status --short --branch | head -8; fi; done; echo BUILDS; for d in /home/icasula/e4-vc-5047-build/build-5047e /home/icasula/e4-vc-5047-build/build-5047f /home/icasula/e4-vc-5047-build/build-5047g /home/icasula/e4-gc-build; do echo ===; du -sh  2>/dev/null; find  -maxdepth 1 -type f -printf '%f %s bytes\\n' 2>/dev/null | grep -E 'libshad|archive|summary|results|run.log|native-run|overlay' | head -20; done\""
+    },
+    {
+      "ProcessId": 13776,
+      "Name": "powershell.exe",
+      "CommandLine": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -Command \"try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}\nwsl -e git -C /home/icasula/e2-cleanup-inventory show a1b567c4:docs/limpieza-20261124/lote2-propuesta.md\nGet-Command handle,handle64,openfiles,rg -ErrorAction SilentlyContinue | Select-Object Name,Source\nGet-ChildItem C:/Sysinternals,C:/Tools -Filter '*handle*' -Recurse -ErrorAction SilentlyContinue | Select-Object FullName\""
+    },
+    {
+      "ProcessId": 36920,
+      "Name": "powershell.exe",
+      "CommandLine": "\"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -Command \"try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}\n$OutputEncoding = [System.Text.UTF8Encoding]::new($false)\n$hits = (& rg -n -uuu -F -e 'e2-audio-float-headroom' -e 'e2-gcn-windows-recipe' -e 'e2-f952-bink-source' --max-filesize 4M -g '!**/.git/**' -g '!**/third_party/**' -g '*.json' -g '*.sh' -g '*.py' -g '*.ps1' -g '*.cmd' -g '*.bat' -g '*.cmake' -g '*Makefile*' -g '*.ninja' -g '*.rsp' -g '*.d' -g '*.log' . 2>&1 | Out-String)\n$processes = @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'e2-audio-float-headroom|e2-gcn-windows-recipe|e2-f952-bink-source|qemu|wsl' } | Select-Object ProcessId,Name,CommandLine)\n$open = (openfiles /query /fo csv 2>&1 | Out-String)\n$evidence = @{ utc=[DateTime]::UtcNow.ToString('o'); processes=$processes; installed_handle_tools=@(Get-Command handle.exe,handle64.exe -ErrorAction SilentlyContinue | Select-Object Name,Source); openfiles=$open; recipe_references=$hits; limitation='openfiles local object tracking disabled; command-line visibility does not prove absence of open Windows handles'; }\n$b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(($evidence | ConvertTo-Json -Depth 6)))\n$code = \\\"from pathlib import Path; import base64,sys; p=Path('/home/icasula/e1-native-wake/docs/limpieza-20261124/lote2-windows-e1.json'); p.write_bytes(base64.b64decode(sys.argv[1])); print(p)\\\"\nwsl -e python3 -c $code $b64\""
+    }
+  ],
+  "utc": "2026-11-24T09:38:13.3069809Z",
+  "recipe_references": "rg.exe : rg: .\\out\\wt-imports\\out\\runtime-lift-c42-toc-yield-sinkfix-gfx-objects-..: El sistema no puede encontrar el \r\narchivo especificado. (os error 2)\r\nEn línea: 3 Carácter: 10\r\n+ $hits = (& rg -n -uuu -F -e 'e2-audio-float-headroom' -e 'e2-gcn-wind ...\r\n+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (rg: .\\out\\wt-im...o. (os error 2):String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nrg: .\\out\\wt-imports\\out\\runtime-lift-c42-toc-yield-combo-gfx-objects-..: El sistema no puede encontrar el archivo \r\nespecificado. (os error 2)\r\nrg: .\\out\\wt-imports\\out\\runtime-lift-c42-toc-yield-combo2-gfx-objects-..: El sistema no puede encontrar el archivo \r\nespecificado. (os error 2)\r\nrg: .\\out\\wt-imports\\out\\runtime-lift-c42-toc-yield-combo3-gfx-objects-..: El sistema no puede encontrar el archivo \r\nespecificado. (os error 2)\r\nrg: .\\out\\wt-imports\\out\\runtime-lift-c42-toc-yield-combo4-gfx-objects-..: El sistema no puede encontrar el archivo \r\nespecificado. (os error 2)\r\nrg: .\\out\\wt-imports\\out\\runtime-lift-c42-toc-yield-e2persist-gfx-objects-..: El sistema no puede encontrar el archivo \r\nespecificado. (os error 2)\r\nrg: .\\out\\wt-imports\\out\\runtime-lift-c42-toc-yield-combo5-gfx-objects-..: El sistema no puede encontrar el archivo \r\nespecificado. (os error 2)\r\nrg: .\\out\\wt-imports\\out\\runtime-lift-c42-toc-yield-combo6-gfx-objects-..: El sistema no puede encontrar el archivo \r\nespecificado. (os error 2)\r\nrg: .\\out\\wt-imports\\out\\runtime-lift-c42-toc-yield-combo7-gfx-objects-..: El sistema no puede encontrar el archivo \r\nespecificado. (os error 2)\r\nrg: .\\out\\wt-imports\\out\\runtime-lift-c42-toc-yield-moviecs-gfx-objects-..: El sistema no puede encontrar el archivo \r\nespecificado. (os error 2)\r\nrg: .\\out\\wt-gaptest\\out\\runtime-lift-c42-toc-yield-gap0timing-gfx-objects-..: El sistema no puede encontrar el \r\narchivo especificado. (os error 2)\r\nrg: .\\out\\wt-gaptest\\out\\runtime-lift-c42-toc-yield-uigap0-gfx-objects-..: El sistema no puede encontrar el archivo \r\nespecificado. (os error 2)\r\nrg: .\\out\\wt-gaptest\\out\\runtime-lift-c42-toc-yield-fpscheck-gfx-objects-..: El sistema no puede encontrar el archivo \r\nespecificado. (os error 2)\r\n"
+}

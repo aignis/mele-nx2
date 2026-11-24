@@ -1,0 +1,276 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lightweight top-left FPS and frame-time (ms) HUD overlay for Switch 2 presentation.
+// Zero extra Vulkan pipelines: renders a compact 5x7 bitmap font into a small host-visible
+// staging buffer every ~250 ms and copies it onto the swapchain image via vkCmdCopyBufferToImage.
+
+#pragma once
+
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <vulkan/vulkan.h>
+
+namespace T8::FpsHud {
+
+static constexpr uint32_t kMaxChars = 22;     // e.g. "FPS 12.3  81.2ms" (16 chars)
+static constexpr uint32_t kGlyphW = 5;
+static constexpr uint32_t kGlyphH = 7;
+static constexpr uint32_t kGlyphAdvance = 6;  // 5px glyph + 1px spacing
+static constexpr uint32_t kScaleDefault = 3;  // 15x21 px glyphs: crisp at 1080p and 720p
+static constexpr uint32_t kPadX = 8;
+static constexpr uint32_t kPadY = 6;
+static constexpr uint32_t kMarginX = 16;
+static constexpr uint32_t kMarginY = 16;
+static constexpr uint32_t kMaxHudW = kMaxChars * kGlyphAdvance * kScaleDefault + 2 * kPadX; // 412 px
+static constexpr uint32_t kMaxHudH = kGlyphH * kScaleDefault + 2 * kPadY;                   // 33 px
+static constexpr size_t kStagingBytes = static_cast<size_t>(kMaxHudW) * kMaxHudH * 4u;      // ~54 KiB
+static constexpr uint64_t kUpdatePeriodNs = 250'000'000ull;                                 // 250 ms
+
+struct HudRect {
+    uint32_t x = 0;
+    uint32_t y = 0;
+    uint32_t w = 0;
+    uint32_t h = 0;
+    uint32_t scale = kScaleDefault;
+    bool valid = false;
+};
+
+inline bool IsEnabledByEnv() {
+    const char* env = std::getenv("ME1_FPS_HUD");
+    if (!env || !*env) {
+#ifdef __SWITCH__
+        return true;  // Active by default on Switch 2
+#else
+        return false; // Opt-in on PC unless explicitly enabled
+#endif
+    }
+    return !(std::strcmp(env, "0") == 0 || std::strcmp(env, "false") == 0 ||
+             std::strcmp(env, "off") == 0 || std::strcmp(env, "OFF") == 0);
+}
+
+inline bool FormatSupportsCopy(VkFormat fmt, bool& is_bgra) {
+    switch (fmt) {
+    case VK_FORMAT_R8G8B8A8_UNORM:
+    case VK_FORMAT_R8G8B8A8_SRGB:
+        is_bgra = false;
+        return true;
+    case VK_FORMAT_B8G8R8A8_UNORM:
+    case VK_FORMAT_B8G8R8A8_SRGB:
+        is_bgra = true;
+        return true;
+    default:
+        return false;
+    }
+}
+
+// 5x7 bitmap font (MSB bit 4 = left column, bit 0 = right column).
+inline const uint8_t* GlyphRows(char ch) {
+    static constexpr uint8_t kSpace[7] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+    static constexpr uint8_t kDash[7]  = {0x00, 0x00, 0x00, 0x1F, 0x00, 0x00, 0x00};
+    static constexpr uint8_t kDot[7]   = {0x00, 0x00, 0x00, 0x00, 0x00, 0x0C, 0x0C};
+    static constexpr uint8_t kColon[7] = {0x00, 0x0C, 0x0C, 0x00, 0x0C, 0x0C, 0x00};
+    static constexpr uint8_t kDigits[10][7] = {
+        {0x0E, 0x11, 0x13, 0x15, 0x19, 0x11, 0x0E}, // 0
+        {0x04, 0x0C, 0x04, 0x04, 0x04, 0x04, 0x0E}, // 1
+        {0x0E, 0x11, 0x01, 0x02, 0x04, 0x08, 0x1F}, // 2
+        {0x1F, 0x02, 0x04, 0x02, 0x01, 0x11, 0x0E}, // 3
+        {0x02, 0x06, 0x0A, 0x12, 0x1F, 0x02, 0x02}, // 4
+        {0x1F, 0x10, 0x1E, 0x01, 0x01, 0x11, 0x0E}, // 5
+        {0x06, 0x08, 0x10, 0x1E, 0x11, 0x11, 0x0E}, // 6
+        {0x1F, 0x01, 0x02, 0x04, 0x08, 0x08, 0x08}, // 7
+        {0x0E, 0x11, 0x11, 0x0E, 0x11, 0x11, 0x0E}, // 8
+        {0x0E, 0x11, 0x11, 0x0F, 0x01, 0x02, 0x0C}, // 9
+    };
+    static constexpr uint8_t kF[7] = {0x1F, 0x10, 0x10, 0x1E, 0x10, 0x10, 0x10};
+    static constexpr uint8_t kP[7] = {0x1E, 0x11, 0x11, 0x1E, 0x10, 0x10, 0x10};
+    static constexpr uint8_t kS[7] = {0x0F, 0x10, 0x10, 0x0E, 0x01, 0x01, 0x1E};
+    static constexpr uint8_t km[7] = {0x00, 0x00, 0x1A, 0x15, 0x15, 0x11, 0x11};
+    static constexpr uint8_t ks[7] = {0x00, 0x00, 0x0F, 0x10, 0x0E, 0x01, 0x1E};
+
+    if (ch >= '0' && ch <= '9') return kDigits[ch - '0'];
+    switch (ch) {
+    case 'F': return kF;
+    case 'P': return kP;
+    case 'S': return kS;
+    case 'm': case 'M': return km;
+    case 's': return ks;
+    case '.': return kDot;
+    case ':': return kColon;
+    case '-': return kDash;
+    default:  return kSpace;
+    }
+}
+
+inline HudRect ComputeRect(VkExtent2D extent, uint32_t char_count) {
+    const uint32_t chars = std::min(std::max(char_count, 1u), kMaxChars);
+    for (uint32_t scale = kScaleDefault; scale >= 1; --scale) {
+        const uint32_t w = chars * kGlyphAdvance * scale + 2 * kPadX;
+        const uint32_t h = kGlyphH * scale + 2 * kPadY;
+        const uint32_t mx = (extent.width >= w + kMarginX * 2) ? kMarginX : 0u;
+        const uint32_t my = (extent.height >= h + kMarginY * 2) ? kMarginY : 0u;
+        if (mx + w <= extent.width && my + h <= extent.height && w <= kMaxHudW && h <= kMaxHudH) {
+            return HudRect{mx, my, w, h, scale, true};
+        }
+    }
+    return HudRect{};
+}
+
+inline void PackPixel(uint8_t* dst, uint8_t r, uint8_t g, uint8_t b, uint8_t a, bool is_bgra) {
+    if (is_bgra) {
+        dst[0] = b; dst[1] = g; dst[2] = r; dst[3] = a;
+    } else {
+        dst[0] = r; dst[1] = g; dst[2] = b; dst[3] = a;
+    }
+}
+
+inline void RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text, bool is_bgra) {
+    if (!dst || !rect.valid || !text) return;
+    // Fill solid dark background with subtle 1px border for legibility over dark or bright frames.
+    for (uint32_t y = 0; y < rect.h; ++y) {
+        const bool border_y = (y == 0 || y + 1 == rect.h);
+        for (uint32_t x = 0; x < rect.w; ++x) {
+            const bool border = border_y || (x == 0 || x + 1 == rect.w);
+            uint8_t* p = dst + (static_cast<size_t>(y) * rect.w + x) * 4u;
+            if (border) {
+                PackPixel(p, 72, 84, 98, 255, is_bgra);
+            } else {
+                PackPixel(p, 12, 14, 18, 255, is_bgra);
+            }
+        }
+    }
+
+    const size_t len = std::min<size_t>(std::strlen(text), kMaxChars);
+    for (size_t ci = 0; ci < len; ++ci) {
+        const uint8_t* rows = GlyphRows(text[ci]);
+        const uint32_t base_x = kPadX + static_cast<uint32_t>(ci) * kGlyphAdvance * rect.scale;
+        for (uint32_t gy = 0; gy < kGlyphH; ++gy) {
+            const uint8_t bits = rows[gy];
+            for (uint32_t gx = 0; gx < kGlyphW; ++gx) {
+                if (((bits >> (kGlyphW - 1 - gx)) & 1u) == 0) continue;
+                for (uint32_t sy = 0; sy < rect.scale; ++sy) {
+                    const uint32_t py = kPadY + gy * rect.scale + sy;
+                    if (py >= rect.h) continue;
+                    for (uint32_t sx = 0; sx < rect.scale; ++sx) {
+                        const uint32_t px = base_x + gx * rect.scale + sx;
+                        if (px >= rect.w) continue;
+                        uint8_t* p = dst + (static_cast<size_t>(py) * rect.w + px) * 4u;
+                        PackPixel(p, 140, 255, 150, 255, is_bgra);
+                    }
+                }
+            }
+        }
+    }
+}
+
+struct State {
+    uint64_t window_start_ns = 0;
+    uint32_t frames_in_window = 0;
+    double smooth_fps = 0.0;
+    double smooth_ms = 0.0;
+    bool has_sample = false;
+    bool dirty = true;
+    VkExtent2D last_extent{0, 0};
+    VkFormat last_format = VK_FORMAT_UNDEFINED;
+    HudRect cached_rect{};
+    char text[32] = "FPS --.-  --.-ms";
+
+    static uint64_t NowNs() {
+        const auto now = std::chrono::steady_clock::now().time_since_epoch();
+        return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(now).count());
+    }
+
+    // Updates smoothed FPS/ms every >= 250 ms and rasterizes into `mapped_staging` only when dirty.
+    // Returns true if `cached_rect` is valid and ready to copy onto the swapchain image.
+    bool UpdateAndRasterize(uint64_t now_ns, VkExtent2D extent, VkFormat format, uint8_t* mapped_staging) {
+        bool is_bgra = false;
+        if (!mapped_staging || !FormatSupportsCopy(format, is_bgra)) return false;
+
+        if (window_start_ns == 0) {
+            window_start_ns = now_ns;
+            frames_in_window = 0;
+            dirty = true;
+        } else {
+            ++frames_in_window;
+            const uint64_t elapsed_ns = (now_ns > window_start_ns) ? (now_ns - window_start_ns) : 0;
+            if (elapsed_ns >= kUpdatePeriodNs && frames_in_window > 0) {
+                const double inst_fps = static_cast<double>(frames_in_window) * 1e9 / static_cast<double>(elapsed_ns);
+                const double inst_ms = static_cast<double>(elapsed_ns) / (static_cast<double>(frames_in_window) * 1e6);
+                if (!has_sample) {
+                    smooth_fps = inst_fps;
+                    smooth_ms = inst_ms;
+                    has_sample = true;
+                } else {
+                    smooth_fps = 0.35 * inst_fps + 0.65 * smooth_fps;
+                    smooth_ms = 0.35 * inst_ms + 0.65 * smooth_ms;
+                }
+                const double clamped_fps = std::clamp(smooth_fps, 0.0, 999.9);
+                const double clamped_ms = std::clamp(smooth_ms, 0.0, 9999.9);
+                std::snprintf(text, sizeof(text), "FPS %4.1f %5.1fms", clamped_fps, clamped_ms);
+                window_start_ns = now_ns;
+                frames_in_window = 0;
+                dirty = true;
+            }
+        }
+
+        if (extent.width != last_extent.width || extent.height != last_extent.height || format != last_format) {
+            last_extent = extent;
+            last_format = format;
+            dirty = true;
+        }
+
+        if (dirty) {
+            cached_rect = ComputeRect(extent, static_cast<uint32_t>(std::strlen(text)));
+            if (cached_rect.valid) {
+                RasterizeBanner(mapped_staging, cached_rect, text, is_bgra);
+            }
+            dirty = false;
+        }
+        return cached_rect.valid;
+    }
+};
+
+#ifndef VK_NO_PROTOTYPES
+// Records the WAW transfer barrier + vkCmdCopyBufferToImage onto `swapchain_image`
+// (which must already be in VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL after the main vkCmdBlitImage).
+inline void RecordOverlay(VkCommandBuffer cmd, VkBuffer staging_buf, VkImage swapchain_image,
+                          const HudRect& rect, PFN_vkCmdPipelineBarrier2 fn_barrier2 = nullptr) {
+    if (!rect.valid || staging_buf == VK_NULL_HANDLE || swapchain_image == VK_NULL_HANDLE) return;
+
+    VkImageMemoryBarrier2 waw{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2};
+    waw.srcStageMask = VK_PIPELINE_STAGE_2_TRANSFER_BIT;
+    waw.srcAccessMask = VK_ACCESS_2_TRANSFER_WRITE_BIT;
+    waw.dstStageMask = VK_PIPELINE_STAGE_2_TRANSFER_BIT;
+    waw.dstAccessMask = VK_ACCESS_2_TRANSFER_WRITE_BIT;
+    waw.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+    waw.newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+    waw.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+    waw.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+    waw.image = swapchain_image;
+    waw.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+
+    VkDependencyInfo dep{VK_STRUCTURE_TYPE_DEPENDENCY_INFO};
+    dep.imageMemoryBarrierCount = 1;
+    dep.pImageMemoryBarriers = &waw;
+    if (fn_barrier2) {
+        fn_barrier2(cmd, &dep);
+    } else {
+        vkCmdPipelineBarrier2(cmd, &dep);
+    }
+
+    VkBufferImageCopy region{};
+    region.bufferOffset = 0;
+    region.bufferRowLength = rect.w;
+    region.bufferImageHeight = rect.h;
+    region.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+    region.imageOffset = {static_cast<int32_t>(rect.x), static_cast<int32_t>(rect.y), 0};
+    region.imageExtent = {rect.w, rect.h, 1};
+    vkCmdCopyBufferToImage(cmd, staging_buf, swapchain_image,
+                           VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+}
+#endif
+
+} // namespace T8::FpsHud

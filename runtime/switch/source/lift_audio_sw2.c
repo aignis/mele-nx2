@@ -22,6 +22,7 @@ static int worker_live;
 /* state: 0 not attempted; 1 running; -1 unavailable; 2 starting */
 static int state, stop_requested;
 static uint64_t underruns;
+static uint32_t drain_requests;
 extern void me1_yield(void);
 extern int me1_wait_concurrent(void) __attribute__((weak));
 static void pause_producer(void) {
@@ -37,6 +38,7 @@ static void audio_worker(void *arg) {
         Result rc=audoutAppendAudioOutBuffer(&device[i]);
         if(R_FAILED(rc)){report_rc("initial_append",rc);goto failed;}
     }
+    int buffering=1;
     while(!__atomic_load_n(&stop_requested,__ATOMIC_ACQUIRE)) {
         AudioOutBuffer *released=NULL; u32 count=0;
         Result rc=audoutWaitPlayFinish(&released,&count,AUDIO_WAIT_NS);
@@ -54,9 +56,10 @@ static void audio_worker(void *arg) {
         AudioOutBuffer *next=&device[(idx+2)%DEVICE_BUFFERS];
         int16_t *dst=next->buffer; uint32_t last=0; int filled=0;
         uint64_t before=underruns;
+        if (buffering && (lift_audio_ring_count(&ring)>=GRAINS_PER_BUFFER || __atomic_load_n(&drain_requests,__ATOMIC_ACQUIRE))) buffering=0;
         for(unsigned i=0;i<GRAINS_PER_BUFFER;i++,dst+=LIFT_AUDIO_SAMPLES) {
-            if(lift_audio_ring_pop(&ring,dst)) { last=__atomic_load_n(&ring.read_pos,__ATOMIC_RELAXED); filled=1; }
-            else {memset(dst,0,LIFT_AUDIO_SAMPLES*sizeof(*dst));++underruns;}
+            if(!buffering && lift_audio_ring_pop(&ring,dst)) { last=__atomic_load_n(&ring.read_pos,__ATOMIC_RELAXED); filled=1; }
+            else {memset(dst,0,LIFT_AUDIO_SAMPLES*sizeof(*dst)); if(!buffering) { ++underruns; buffering=1; }}
         }
         if ((before==0 && underruns!=0) || before/256 != underruns/256)
             fprintf(stderr,"LIFT_AUDIO underruns=%llu\n",(unsigned long long)underruns);
@@ -107,11 +110,13 @@ exit_service:
 unavailable:
     __atomic_store_n(&state,-1,__ATOMIC_RELEASE);return 0;
 }
-void lift_audio_submit(const int16_t *samples,unsigned frames,unsigned channels,const int32_t volume[8]) {
-    if(!active() || !samples || (channels!=2 && channels!=8)) return;
+void lift_audio_submit(const void *input,unsigned frames,unsigned format,const int32_t volume[8]) {
+    unsigned channels=lift_audio_channels(format), bytes=lift_audio_sample_bytes(format);
+    const unsigned char *samples=input;
+    if(!active() || !samples || !channels) return;
     while(frames && active()) {
         int16_t grain[LIFT_AUDIO_SAMPLES]={0};unsigned n=frames<LIFT_AUDIO_FRAMES?frames:LIFT_AUDIO_FRAMES;
-        lift_audio_convert(grain,samples,n,channels,volume);
+        lift_audio_convert(grain,samples,n,format,volume);
         while(active()) {
             if (mutexTryLock(&producer_mutex)) {
                 int queued=active() && lift_audio_ring_push(&ring,grain);
@@ -120,12 +125,14 @@ void lift_audio_submit(const int16_t *samples,unsigned frames,unsigned channels,
             }
             if (active()) pause_producer();
         }
-        samples+=n*channels;frames-=n;
+        samples+=n*channels*bytes;frames-=n;
     }
 }
 void lift_audio_drain(void) {
+    __atomic_add_fetch(&drain_requests,1,__ATOMIC_ACQ_REL);
     uint32_t target=lift_audio_ring_produced(&ring);
     while(active() && (int32_t)(__atomic_load_n(&played,__ATOMIC_ACQUIRE)-target)<0) pause_producer();
+    __atomic_sub_fetch(&drain_requests,1,__ATOMIC_ACQ_REL);
 }
 
 #ifdef LIFT_AUDIO_TEST
