@@ -1,0 +1,37 @@
+{
+  "bank": "88f51d41",
+  "reference_manifest_sha256": "8b60e9019dcaf6ee3bc00a8500028dff89d06e14187a967fd1751116d7f7b25e",
+  "fixed_entries": 511,
+  "fixed_mismatches": 0,
+  "all_source_files": 574,
+  "all_source_hashes": "input-hashes.json",
+  "all_sources_unchanged_after_build": true,
+  "windows_archive": {
+    "path": "C:\\Users\\halco\\e2-gcn-windows-20261124\\build\\gcn_recompiler.lib",
+    "bytes": 7845038,
+    "sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
+    "members": 100
+  },
+  "historical_linux_archive_sha256": "1e06935a20fe7bf42ea9b204e24e5c97fffb202664406fd06a27d6b2fd848015",
+  "smoke_executable_sha256": "b8c27b366e902bd8c9083c51f059edb0b114de546564effbef826a3f39fe3731",
+  "compile_commands_sha256": "37663c7a7140e7e510e1efaadcbd7f1a7019f409984fb9e83dd303b8fc76642f",
+  "compile_command_count": 100,
+  "target": "x86_64-pc-windows-msvc",
+  "compiler": "clang 23.1.5",
+  "msvc_toolset": "14.44.35207",
+  "windows_sdk": "10.0.26100.0",
+  "cmake": "4.4.5",
+  "ninja": "1.13.0.git.kitware.jobserver-pipe-1",
+  "effective_flags": [
+    "-O2",
+    "-DNDEBUG",
+    "-std=c++23",
+    "-D_DLL",
+    "-D_MT",
+    "-Xclang --dependent-lib=msvcrt",
+    "-fvisibility=hidden"
+  ],
+  "GCN_BUILD_MSL": "OFF",
+  "GCN_BUILD_TOOLS": "OFF",
+  "gpu_test_run": false
+}
