@@ -2301,3 +2301,6 @@ Integrated accepted cooperative indirect-cache branch 6a53c210 on 04 base 6c0964
 
 
 2026-11-24 E1: B2/B3 on b7c80611, branch e1/b2-b3-publication. Shared bounded writer-exclusive sequence cache (no new TLS); scalar release labels and every WRITE_DATA dword release. Host stress, real ARM macros under user-QEMU, devkitA64 O2 and ISA checks PASS (0 MRS TPIDR_EL0); cache OFF .text identical. Implemented/component PASS; review/integration/NRO/deployment/hardware validation pending. Evidence + TLS decision + hardware litmus: docs/reports/b2-b3-publication-20261124/README.md.
+
+
+2026-11-24 E1: B3 contract correction over 3b940ae0 on e1/b2-b3-publication. Shared ARMv8 label helpers + targeted -fno-strict-aliasing for GNM/PM4; 4-mod-8 high-relaxed/low-release fallback and st_label_split. Mixed low/high MP and split/counter host + ASan/UBSan + ARM64 QEMU PASS; actual host/Switch Makefile leaf builds and O2/ISA PASS (0 MRS TPIDR_EL0). B2 source/three objects and WRITE_DATA byte-identical. No NRO. Component checks complete; rereview/hardware validation pending. Evidence: docs/reports/b3-contract-20261124/README.md.

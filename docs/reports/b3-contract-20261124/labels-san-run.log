@@ -1,0 +1,1 @@
+B3 PASS 2M nontearing; 200k each MP64/MP32/WRITE_DATA/mixed-low/mixed-high/split-low; split dwords+counter; clock3/4+alignment

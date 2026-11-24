@@ -274,8 +274,11 @@ sw_libc_shims.c: $(BARE_ROOT)/runtime/bare/libc_shims.c $(ROOT)/runtime/host/hos
 sw_gnm_driver.c: $(ROOT)/runtime/bare/gnm/gnm_driver.c $(ROOT)/runtime/host/host_timer_patch.sed $(TOPDIR)/source/lift_pm4_queue.h $(ROOT)/scripts/patch_pm4_driver.py $(TOPDIR)/Makefile.runtime-lift
 	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' -e 's/^    st_submits++;/    st_submits++; lift_gnm_submit_hook(st_submits);/' -e '1i extern void lift_gnm_submit_hook(unsigned long long);' $< | sed -f $(ROOT)/runtime/host/host_timer_patch.sed | sed -e 's/if (ca \&\& cs) process(ca, cs \/ 4, 0);/if (ca \&\& cs) lift_pm4_enqueue(ca, cs \/ 4);/' -e 's/if (da \&\& ds) process(da, ds \/ 4, 0);/if (da \&\& ds) lift_pm4_enqueue(da, ds \/ 4);/' -e '1i #include "lift_pm4_queue.h"' | python3 $(ROOT)/scripts/patch_pm4_driver.py > $@
 	@printf "\nvoid lift_pm4_execute_packet(uint64_t addr, uint64_t dwords) { process(addr, dwords, 0); }\n" >> $@
-sw_gnm_driver.o: sw_gnm_driver.c
-	@$(CC) $(CFLAGS) -w -I$(TOPDIR)/source -I$(ROOT)/runtime/bare/gnm -c $< -o $@
+# Explicit leaf rule: mixed-width label accesses must not use strict aliasing.
+lift_pm4_queue.o: $(TOPDIR)/source/lift_pm4_queue.c $(ROOT)/runtime/bare/label_access.h $(TOPDIR)/Makefile.runtime-lift
+	@$(CC) $(CFLAGS) $(INCLUDE) -fno-strict-aliasing -c $< -o $@
+sw_gnm_driver.o: sw_gnm_driver.c $(ROOT)/runtime/bare/label_access.h $(TOPDIR)/Makefile.runtime-lift
+	@$(CC) $(CFLAGS) -fno-strict-aliasing -w -I$(TOPDIR)/source -I$(ROOT)/runtime/bare/gnm -c $< -o $@
 sw_threads_asm.S: $(ROOT)/runtime/bare/threads.S
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< > $@
 sw_threads_asm.o: sw_threads_asm.S

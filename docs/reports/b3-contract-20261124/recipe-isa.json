@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-b3-contract-evidence-20261124/recipe.a",
+  "bytes": 181224,
+  "sha256": "9ab61c26924a8ad12ca4dc73762ad55b314951a51d1a9a61a8cd95958ca08d9e",
+  "member_count": 2,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

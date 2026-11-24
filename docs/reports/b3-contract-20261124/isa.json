@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-b3-contract-evidence-20261124/audit.a",
+  "bytes": 56244,
+  "sha256": "64731d044df103c7b21e522929d36a9747f66b232d0b6947639c119c22d84923",
+  "member_count": 7,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

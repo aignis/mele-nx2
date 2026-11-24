@@ -1,0 +1,57 @@
+[
+  {
+    "label": "make-host-leaves",
+    "command": [
+      "make",
+      "BUILD=/home/icasula/e1-b3-contract-evidence-20261124/make-host",
+      "/home/icasula/e1-b3-contract-evidence-20261124/make-host/sw_gnm_driver.o",
+      "/home/icasula/e1-b3-contract-evidence-20261124/make-host/lift_pm4_queue.o"
+    ],
+    "cwd": "/home/icasula/e1-console-crash/runtime/host",
+    "rc": 0
+  },
+  {
+    "label": "make-switch-leaves",
+    "command": [
+      "make",
+      "-f",
+      "/home/icasula/e1-console-crash/runtime/switch/Makefile.runtime-lift",
+      "BUILD=make-switch",
+      "TOPDIR=/home/icasula/e1-console-crash/runtime/switch",
+      "ROOT=/home/icasula/e1-console-crash",
+      "SWITCH2_CPU=-mcpu=cortex-a78c+crypto",
+      "sw_gnm_driver.o",
+      "lift_pm4_queue.o"
+    ],
+    "cwd": "/home/icasula/e1-b3-contract-evidence-20261124/make-switch",
+    "rc": 0
+  },
+  {
+    "label": "labels-arm-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-pthread",
+      "-fno-strict-aliasing",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "-I/home/icasula/e1-b3-contract-evidence-20261124",
+      "/home/icasula/e1-console-crash/tests/e1_b2_b3/labels.c",
+      "-o",
+      "/home/icasula/e1-b3-contract-evidence-20261124/labels-arm"
+    ],
+    "cwd": "None",
+    "rc": 0
+  },
+  {
+    "label": "labels-arm-run",
+    "command": [
+      "timeout",
+      "120",
+      "qemu-aarch64-static",
+      "/home/icasula/e1-b3-contract-evidence-20261124/labels-arm"
+    ],
+    "cwd": "None",
+    "rc": 0
+  }
+]

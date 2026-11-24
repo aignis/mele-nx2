@@ -1,0 +1,15 @@
+{
+  "dispatch_source_unchanged": true,
+  "write_data_unchanged": true,
+  "dispatch_sha256": "7d7c0677c28bb822b286816a047684a039a289c7d0d7b88a49605a1864b0da3a",
+  "WRITE_DATA_sha256": "2f78eb30bc20481e19be2e14aaaa1ad37cbc4cc2057ffe27b08de8fade7c8f48",
+  "recipe_objects": {
+    "/home/icasula/e1-b3-contract-evidence-20261124/make-switch/sw_gnm_driver.o": "ea9974033961a35299f2af4526437fb39e90e38188458871939e21097406cd07",
+    "/home/icasula/e1-b3-contract-evidence-20261124/make-switch/lift_pm4_queue.o": "c72c352834edda9ddfcd454655ed8c0fb425c20fd6d0242e66d90dbdfdc294a1"
+  },
+  "accepted_B2_objects_identical": {
+    "dispatch-cache.o": true,
+    "dispatch-stats.o": true,
+    "dispatch-off.o": true
+  }
+}

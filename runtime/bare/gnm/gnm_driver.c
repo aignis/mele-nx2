@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "gnm_init_seq.h"
+#include "label_access.h"
 
 extern uint8_t guest[];
 void me1_log(const char *s, uint64_t v);
@@ -71,6 +72,7 @@ static uint32_t *nop_upd(uint32_t *c, uint32_t magic, const uint32_t *v, int n) 
 
 /* ---- statistics / capture ---- */
 static uint64_t st_submits, st_draws, st_dispatches, st_labels, st_bad;
+static uint64_t st_label_split; /* 8-byte label at address 4 mod 8; low-half publication only */
 uint64_t me1_gnm_flips;
 static unsigned captured;
 #define CAPTURE_MAX 12
@@ -234,15 +236,16 @@ static void cap_name(char *b, const char *pre, unsigned idx, unsigned sub, const
 }
 
 /* ---- minimal command processor: memory side effects + counting ---- */
-/* PM4 labels are scalar publication locations, not two independent dwords.
- * Invalid/unaligned destinations are rejected rather than issuing a faulting STLR.
- * Callers/consumers must use matching 32/64-bit accesses, naturally aligned. */
+/* Aligned labels use label_access.h; 4-mod-8 labels preserve the legacy dwords
+ * with high relaxed then low release. The fallback is NOT atomic at 64 bits. */
 static void put_label(uint64_t addr, uint32_t data_sel, uint32_t lo, uint32_t hi) {
     if (data_sel == 1) {
-        if (!gok(addr,4) || (addr & 3)) { st_bad++; return; }
+        if (addr & 3) { st_bad++; return; }
+        if (!gok(addr,4)) return;
         __atomic_store_n(gp32(addr),lo,__ATOMIC_RELEASE);
     } else if (data_sel == 2 || data_sel == 3 || data_sel == 4) {
-        if (!gok(addr,8) || (addr & 7)) { st_bad++; return; }
+        if (addr & 3) { st_bad++; return; }
+        if (!gok(addr,8)) return;
         uint64_t value = (uint64_t)lo | ((uint64_t)hi << 32);
         if (data_sel != 2) {
 #ifdef GNM_HOST_TEST_CLOCK
@@ -252,7 +255,13 @@ static void put_label(uint64_t addr, uint32_t data_sel, uint32_t lo, uint32_t hi
             __asm__ volatile("mrs %0, cntpct_el0" : "=r"(value));
 #endif
         }
-        __atomic_store_n((uint64_t *)(void *)(guest+addr),value,__ATOMIC_RELEASE);
+        if (!(addr & 7)) {
+            label_store64_release(guest+addr,value);
+        } else {
+            __atomic_store_n(&gp32(addr)[1],(uint32_t)(value>>32),__ATOMIC_RELAXED);
+            __atomic_store_n(&gp32(addr)[0],(uint32_t)value,__ATOMIC_RELEASE);
+            st_label_split++;
+        }
     } else return;
     st_labels++;
 }
@@ -408,6 +417,7 @@ static void submit(uint32_t count, uint64_t dcb_addrs, uint64_t dcb_sizes, uint6
         me1_log("      draws=", st_draws);
         me1_log("      dispatches=", st_dispatches);
         me1_log("      labels=", st_labels);
+        me1_log("      label_split=", st_label_split);
         me1_log("      bad=", st_bad);
     }
 }

@@ -1,3 +1,5 @@
+> B3 alignment/mixed-width contract superseded by [contract correction](../b3-contract-20261124/README.md). B2 remains unchanged and accepted at component level.
+
 # B2 / B3 publication, fixed cooperative official 08 base
 
 Base b7c80611, branch e1/b2-b3-publication. This is an isolated delta, not a multicore

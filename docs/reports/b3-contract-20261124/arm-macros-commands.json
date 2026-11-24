@@ -1,0 +1,25 @@
+[
+  {
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-pthread",
+      "-DLIFT_INDIRECT_CACHE",
+      "/home/icasula/e1-b3-contract-arm-20261124/macros.S",
+      "/home/icasula/e1-console-crash/tests/e1_b2_b3/arm_pairs.c",
+      "-o",
+      "/home/icasula/e1-b3-contract-arm-20261124/pairs-arm"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "qemu-aarch64-static",
+      "/home/icasula/e1-b3-contract-arm-20261124/pairs-arm"
+    ],
+    "rc": 0
+  }
+]

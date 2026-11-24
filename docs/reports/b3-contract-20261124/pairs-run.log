@@ -1,0 +1,1 @@
+B2 PASS writers=2 readers=4 same_bucket=1 fills=1530461 reads=60491904 hits=20691178 broken=0
