@@ -1,0 +1,16 @@
+{
+  "base": "b7c80611",
+  "compile": [
+    "gcc",
+    "-O2",
+    "-pthread",
+    "-I/home/icasula/e1-console-crash/runtime/switch/source",
+    "/home/icasula/e1-b5-2c0-evidence-20261124-r5/control-test.c",
+    "/home/icasula/e1-console-crash/runtime/switch/source/lift_render_job.c",
+    "-o",
+    "/home/icasula/e1-b5-2c0-evidence-20261124-r5/bridge-control"
+  ],
+  "expected_rc": 124,
+  "rc": 124,
+  "reason": "Old bridge waits on held bridge_lock even while inactive"
+}

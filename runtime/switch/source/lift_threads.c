@@ -1,3 +1,6 @@
+#define Thread LiftNxThread
+#include "lift_2c0.h"
+#undef Thread
 #include "guest_context.h"
 #include "lift_diag.h"
 #include "lift_hle_observer.h"
@@ -139,6 +142,8 @@ int me1_has_runnable_other(void) { return g_started && has_runnable_other(g_curr
 /* Bind the scheduler main CPU on the OS thread which actually runs guest code.
  * Initialization may happen on the UI thread; TLS activation does not migrate. */
 void me1_threads_activate_main(void) {
+    static __thread int bound;
+    if(!bound) { lift_2c0_bind("guest-cooperative",1); bound=1; }
     lift_guest_context_activate(&g_main_cpu);
 }
 

@@ -1,3 +1,4 @@
+#include "lift_2c0.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * Downmix matrix adapted from shadPS4 sdl_audio_out.cpp:402-420 (GPL-2.0-or-later). */
 #include "lift_audio_sw2.h"
@@ -37,6 +38,7 @@ static void report_rc(const char *what,Result rc){
  lift_audio_diag_error(site+1,rc);
 }
 static void audio_worker(void *arg) {
+    lift_2c0_bind("audio",0);
     (void)arg;
     for(unsigned i=0;i<2;i++) {
         memset(device[i].buffer,0,DEVICE_BYTES); ticket[i]=0;

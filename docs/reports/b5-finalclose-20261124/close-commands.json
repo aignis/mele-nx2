@@ -1,0 +1,189 @@
+[
+  {
+    "command": [
+      "clang++-19",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-I/home/icasula/e1-console-crash/renderer/switch_videocore/include",
+      "-I/home/icasula/e1-console-crash/runtime/switch/source",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/before.cpp",
+      "-o",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/before"
+    ],
+    "label": "before-build",
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/before",
+      "0"
+    ],
+    "label": "before-0",
+    "rc": -6,
+    "negative": true
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/before",
+      "1"
+    ],
+    "label": "before-1",
+    "rc": -6,
+    "negative": true
+  },
+  {
+    "command": [
+      "clang++-19",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-I/home/icasula/e1-console-crash/renderer/switch_videocore/include",
+      "-I/home/icasula/e1-console-crash/runtime/switch/source",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/after.cpp",
+      "-o",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/after"
+    ],
+    "label": "after-build",
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/after",
+      "0"
+    ],
+    "label": "after-0",
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/after",
+      "1"
+    ],
+    "label": "after-1",
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/after",
+      "2"
+    ],
+    "label": "after-2",
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/after",
+      "3"
+    ],
+    "label": "after-3",
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/after",
+      "4"
+    ],
+    "label": "after-4",
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/after",
+      "5"
+    ],
+    "label": "after-5",
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/after",
+      "6"
+    ],
+    "label": "after-6",
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/after",
+      "7"
+    ],
+    "label": "after-7",
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/after",
+      "8"
+    ],
+    "label": "after-8",
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "clang-19",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-DLIFT_2C0_TEST",
+      "-I/home/icasula/e1-console-crash/tests/e1_b5/affinity_mock",
+      "-I/home/icasula/e1-console-crash/runtime/switch/source",
+      "/home/icasula/e1-console-crash/tests/e1_b5/affinity.c",
+      "/home/icasula/e1-console-crash/runtime/switch/source/lift_2c0.c",
+      "-Wl,--wrap=abort",
+      "-o",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/affinity"
+    ],
+    "label": "affinity-build",
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "30",
+      "/home/icasula/e1-b5-finalclose-tests-20261124-r6/affinity"
+    ],
+    "label": "affinity-run",
+    "rc": 0,
+    "negative": false
+  }
+]

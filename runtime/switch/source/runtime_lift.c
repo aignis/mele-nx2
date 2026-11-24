@@ -202,7 +202,9 @@ void userAppInit(void) { lift_log_early("LIFT_APPINIT_OK"); }
 
 /* The lifted code recurses on the host stack: run it on its own big thread (the cooperative
  * guest threads are fibers on this OS thread, switched by lift_threads.c). */
+extern void me1_threads_activate_main(void);
 static void runtime_thread(void *arg) {
+    me1_threads_activate_main();
     (void)arg;
     g_thread_ran = 1;
     mark("LIFT_RUNTIME_THREAD_RUNNING");
@@ -285,6 +287,9 @@ int main(void) {
     mark("LIFT_PAD_SAMPLER");
 #ifdef LIFT_SHEPARD_TRACE
     mark("SHEPARD_TRACE active");
+#endif
+#ifdef LIFT_VIDEOCORE
+    { extern void lift_profile_integration_register(void); lift_profile_integration_register(); }
 #endif
     int sr = lift_sampler_start();
     markf("LIFT_SAMPLER rc=%ld", sr, 0);

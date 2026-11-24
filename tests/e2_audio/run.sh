@@ -15,7 +15,7 @@ for enabled in 0 1; do
  else [[ $output != *lift_audio_sw2.o* && $output != *lift_audio_core.o* && $output != *-DME1_AUDIO* ]]; fi
 done
 echo AUDIO_CONFIG_PASS
-cc -std=gnu11 -O2 -Wall -Wextra -Werror -pthread -DLIFT_AUDIO_TEST -I"$root/tests/e2_audio/include" -I"$root/runtime/switch/source" "$root/tests/e2_audio/test_worker.c" "$root/runtime/switch/source/lift_audio_sw2.c" "$root/runtime/switch/source/lift_audio_core.c" "$root/runtime/switch/source/lift_audio_diag.c" -o "$tmp/worker"
+cc -std=gnu11 -O2 -Wall -Wextra -Werror -pthread -DLIFT_AUDIO_TEST -I"$root/tests/e2_audio/include" -I"$root/runtime/switch/source" "$root/tests/e2_audio/test_worker.c" "$root/runtime/switch/source/lift_2c0.c" "$root/runtime/switch/source/lift_audio_sw2.c" "$root/runtime/switch/source/lift_audio_core.c" "$root/runtime/switch/source/lift_audio_diag.c" -o "$tmp/worker"
 timeout 10s "$tmp/worker"
 AUDIO_BURST=1 timeout 10s "$tmp/worker"
 AUDIO_FAIL=1 timeout 10s "$tmp/worker"

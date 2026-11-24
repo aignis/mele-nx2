@@ -1,0 +1,10 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-b5-finalclose-build-20261124/touched.a",
+  "bytes": 2915560,
+  "sha256": "ff48b567cc15d2897d10fdd12e770616429821f8f146365febf6a406cb4f267d",
+  "member_count": 12,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "forbidden_count": 0
+}

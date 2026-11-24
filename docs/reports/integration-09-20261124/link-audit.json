@@ -1,0 +1,21 @@
+{
+  "map_sha256": "bca73f52ce3cfde1857fa7e873d7c0e182dc2b170a983191cbe213f3602b219c",
+  "map_members": [
+    "lift_session.o",
+    "lift_2c0.o",
+    "lift_profile_integration.o",
+    "lift_audio_sw2.o",
+    "lift_audio_diag.o",
+    "lift_audio_session.o",
+    "lift_videocore_bridge.o",
+    "backend.cpp.o",
+    "platform.o",
+    "src__video_core__buffer_cache__buffer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "src__video_core__page_manager.cpp.o",
+    "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o"
+  ],
+  "symbol_single_definition": "PASS",
+  "four_makefile_lists": "PASS"
+}

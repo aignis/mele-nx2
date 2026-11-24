@@ -1,0 +1,3 @@
+BRIDGE_FILTER PASS: inactive/unrelated bypass held lock; matched still validates
+LIFT_VC_CAPTURE_INVALID arguments
+LIFT_VC_CAPTURE_INVALID count=0

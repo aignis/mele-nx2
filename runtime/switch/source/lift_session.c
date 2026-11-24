@@ -76,7 +76,7 @@ void lift_profile_register(lift_profile_source source, void *context) {
     unlock(&sample_lock);
 }
 int lift_profile_sample(uint64_t tick, int final) {
-    char payload[2048], line[2304];
+    char payload[4096], line[4352];
     int ok = 0;
     lock(&sample_lock);
     if (profile_final) { unlock(&sample_lock); return 0; }

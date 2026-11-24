@@ -1,0 +1,100 @@
+{
+  "runtime/switch/source/runtime_lift.c": {
+    "c88b77cc": [
+      {
+        "line": 205,
+        "text": "static void runtime_thread(void *arg) {"
+      }
+    ],
+    "corrected": [
+      {
+        "line": 206,
+        "text": "static void runtime_thread(void *arg) {"
+      },
+      {
+        "line": 207,
+        "text": "    me1_threads_activate_main();"
+      }
+    ]
+  },
+  "runtime/switch/source/lift_threads.c": {
+    "c88b77cc": [
+      {
+        "line": 152,
+        "text": "    me1_threads_activate_main();"
+      }
+    ],
+    "corrected": [
+      {
+        "line": 152,
+        "text": "    me1_threads_activate_main();"
+      }
+    ]
+  },
+  "runtime/switch/source/lift_videocore_bridge.c": {
+    "c88b77cc": [
+      {
+        "line": 142,
+        "text": "    if(job->buffer_index!=-1) fprintf(stderr,\"LIFT_BRIDGE_FRAME try_fail=%llu wait_ns=%llu\\n\","
+      }
+    ],
+    "corrected": [
+      {
+        "line": 146,
+        "text": "void lift_vc_bridge_profile_snapshot(LiftVcBridgeProfile *out) {"
+      }
+    ]
+  },
+  "renderer/switch_videocore/abi/backend.cpp": {
+    "c88b77cc": [
+      {
+        "line": 199,
+        "text": "static void apply_invalidations(Context& c,bool close=false){"
+      },
+      {
+        "line": 201,
+        "text": " if(invalid_range.exchange(false)){c.faulted=true;throw std::runtime_error(\"invalidation outside arena backing\");}"
+      },
+      {
+        "line": 337,
+        "text": "  std::fprintf(stderr,\"T8B_FRAME schema=1 F_ns=%llu R_cp_wall_ns=%llu S_scan_hash_ns=%llu S_upload_hash_ns=%llu W_drain_inclusive_ns=%llu W_finish_inclusive_ns=%llu api_try_fail=%llu api_wait_ns=%llu\\n\","
+      },
+      {
+        "line": 346,
+        "text": " if(!invalidations.Push(address,size)) invalid_range.store(true,std::memory_order_release);"
+      }
+    ],
+    "corrected": [
+      {
+        "line": 201,
+        "text": "static void apply_invalidations(Context& c,bool close=false){"
+      },
+      {
+        "line": 337,
+        "text": "  T8::Profile::snapshots.Publish(LiftVcProfile{1,f,T8::Profile::cp.exchange(0),"
+      },
+      {
+        "line": 346,
+        "text": " const auto result=invalidations.Push(address,size);"
+      },
+      {
+        "line": 364,
+        "text": "extern \"C\" int lift_vc_profile_snapshot(LiftVcProfile* out){"
+      }
+    ]
+  },
+  "renderer/switch_videocore/include/t8_invalidation_queue.h": {
+    "c88b77cc": [
+      {
+        "line": 22,
+        "text": "  if(pending.count==pending.ranges.size()) {"
+      }
+    ],
+    "corrected": [
+      {
+        "line": 26,
+        "text": "  if(pending.count==pending.ranges.size())return {State::Full,session};"
+      }
+    ]
+  }
+}
