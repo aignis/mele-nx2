@@ -1,0 +1,11 @@
+/home/icasula/e3-bink-diag-20261124/experiment-20261124-0519/vk_rasterizer.cpp:269:74: warning: format specifies type 'unsigned int' but the argument has type 'u64' (aka 'unsigned long') [-Wformat]
+  269 |     std::fprintf(stderr, "BINK_DRAW idx=%d fs=0x%08x imgs=%zu\n", dridx, fs_info.pgm_hash, fs_info.images.size());
+      |                                                 ~~~~                     ^~~~~~~~~~~~~~~~
+      |                                                 %08lx
+/home/icasula/e3-bink-diag-20261124/experiment-20261124-0519/vk_rasterizer.cpp:426:24: warning: format specifies type 'unsigned int' but the argument has type 'u64' (aka 'unsigned long') [-Wformat]
+  425 |     std::fprintf(stderr, "BINK_DISPATCH idx=%d hash=0x%08x groups=(%u,%u,%u) bufs=%zu imgs=%zu\n",
+      |                                                       ~~~~
+      |                                                       %08lx
+  426 |                  didx, cs.pgm_hash, cs_program.dim_x, cs_program.dim_y, cs_program.dim_z,
+      |                        ^~~~~~~~~~~
+2 warnings generated.
