@@ -1,0 +1,308 @@
+[Render.Vulkan] <Info> (replay-positive) vk_instance.cpp:635 CollectDeviceParameters: GPU_Vendor: llvmpipe
+[Render.Vulkan] <Info> (replay-positive) vk_instance.cpp:636 CollectDeviceParameters: GPU_Model: llvmpipe (LLVM 20.1.2, 256 bits)
+[Render.Vulkan] <Info> (replay-positive) vk_instance.cpp:638 CollectDeviceParameters: GPU_Vulkan_Driver: llvmpipe 25.2.8
+T8B_ABI init result=0
+T8B_ABI register_buffers result=0
+T32_PACKET offset=234 opcode=3c control=13 dst=129e7c38 observed=0 pairs=8
+T32_PACKET offset=250 opcode=47 control=504 dst=40131028 observed=0 pairs=8
+T32_PACKET offset=3c0 opcode=46 control=72c dst=0 observed=0 pairs=8
+T32_PACKET offset=3d8 opcode=48 control=630 dst=40d513d0 observed=0 pairs=8
+T32_PACKET offset=3ec opcode=3c control=13 dst=40d513d0 observed=1 pairs=8
+T32_PACKET offset=408 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=510 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=528 opcode=48 control=62f dst=40d51520 observed=0 pairs=8
+T32_PACKET offset=53c opcode=3c control=13 dst=40d51520 observed=1 pairs=8
+T32_PACKET offset=590 opcode=48 control=630 dst=40d51588 observed=0 pairs=8
+T32_PACKET offset=5a4 opcode=3c control=13 dst=40d51588 observed=1 pairs=8
+T32_PACKET offset=5c0 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=648 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=660 opcode=48 control=62f dst=40d51658 observed=0 pairs=8
+T32_PACKET offset=674 opcode=3c control=13 dst=40d51658 observed=1 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=aac opcode=46 control=138 dst=7fc00 observed=0 pairs=8
+T32_PACKET offset=abc opcode=46 control=139 dst=49b03e10 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=bd8 opcode=46 control=138 dst=7fc00 observed=0 pairs=8
+T32_PACKET offset=be8 opcode=46 control=139 dst=49b03e18 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=1598 opcode=48 control=630 dst=40d52590 observed=0 pairs=8
+T32_PACKET offset=15ac opcode=3c control=13 dst=40d52590 observed=1 pairs=8
+T32_PACKET offset=15c8 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=16f0 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=1708 opcode=48 control=62f dst=40d52700 observed=0 pairs=8
+T32_PACKET offset=171c opcode=3c control=13 dst=40d52700 observed=1 pairs=8
+T32_PACKET offset=1788 opcode=46 control=72c dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=1970 opcode=48 control=630 dst=40d52968 observed=0 pairs=8
+T32_PACKET offset=1984 opcode=3c control=13 dst=40d52968 observed=1 pairs=8
+T32_PACKET offset=19a0 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=1a48 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=1a60 opcode=48 control=62f dst=40d52a58 observed=0 pairs=8
+T32_PACKET offset=1a74 opcode=3c control=13 dst=40d52a58 observed=1 pairs=8
+T32_PACKET offset=1b04 opcode=47 control=504 dst=40d52b00 observed=0 pairs=8
+T32_PACKET offset=1b1c opcode=3c control=13 dst=40d52b00 observed=1 pairs=8
+T32_PACKET offset=1b38 opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_PACKET offset=1ba4 opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=21d4 opcode=46 control=72c dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=2b18 opcode=48 control=630 dst=40d53b10 observed=0 pairs=8
+T32_PACKET offset=2b2c opcode=3c control=13 dst=40d53b10 observed=1 pairs=8
+T32_PACKET offset=2b48 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=2c50 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=2c68 opcode=48 control=62f dst=40d53c60 observed=0 pairs=8
+T32_PACKET offset=2c7c opcode=3c control=13 dst=40d53c60 observed=1 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=303c opcode=46 control=72c dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=37b8 opcode=48 control=630 dst=40d547b0 observed=0 pairs=8
+T32_PACKET offset=37cc opcode=3c control=13 dst=40d547b0 observed=1 pairs=8
+T32_PACKET offset=37e8 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=3870 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=3888 opcode=48 control=62f dst=40d54880 observed=0 pairs=8
+T32_PACKET offset=389c opcode=3c control=13 dst=40d54880 observed=1 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=3c5c opcode=46 control=72c dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=43d8 opcode=48 control=630 dst=40d553d0 observed=0 pairs=8
+T32_PACKET offset=43ec opcode=3c control=13 dst=40d553d0 observed=1 pairs=8
+T32_PACKET offset=4408 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=4490 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=44a8 opcode=48 control=62f dst=40d554a0 observed=0 pairs=8
+T32_PACKET offset=44bc opcode=3c control=13 dst=40d554a0 observed=1 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=4ad4 opcode=47 control=504 dst=40d55ad0 observed=0 pairs=8
+T32_PACKET offset=4aec opcode=3c control=13 dst=40d55ad0 observed=1 pairs=8
+T32_PACKET offset=4b08 opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_PACKET offset=4b74 opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=52f8 opcode=46 control=72c dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=5c28 opcode=48 control=630 dst=40d56c20 observed=0 pairs=8
+T32_PACKET offset=5c3c opcode=3c control=13 dst=40d56c20 observed=1 pairs=8
+T32_PACKET offset=5c58 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=5ce0 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=5cf8 opcode=48 control=62f dst=40d56cf0 observed=0 pairs=8
+T32_PACKET offset=5d0c opcode=3c control=13 dst=40d56cf0 observed=1 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=60cc opcode=46 control=72c dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=6848 opcode=48 control=630 dst=40d57840 observed=0 pairs=8
+T32_PACKET offset=685c opcode=3c control=13 dst=40d57840 observed=1 pairs=8
+T32_PACKET offset=6878 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=6900 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=6918 opcode=48 control=62f dst=40d57910 observed=0 pairs=8
+T32_PACKET offset=692c opcode=3c control=13 dst=40d57910 observed=1 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=6cec opcode=46 control=72c dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=7468 opcode=48 control=630 dst=40d58460 observed=0 pairs=8
+T32_PACKET offset=747c opcode=3c control=13 dst=40d58460 observed=1 pairs=8
+T32_PACKET offset=7498 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=7520 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=7538 opcode=48 control=62f dst=40d58530 observed=0 pairs=8
+T32_PACKET offset=754c opcode=3c control=13 dst=40d58530 observed=1 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=8afc opcode=46 control=138 dst=7fc00 observed=0 pairs=8
+T32_PACKET offset=8b0c opcode=46 control=139 dst=49b81210 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=8cc0 opcode=46 control=138 dst=7fc00 observed=0 pairs=8
+T32_PACKET offset=8cd0 opcode=46 control=139 dst=49b81218 observed=0 pairs=8
+T32_PACKET offset=8ce0 opcode=46 control=138 dst=7fc00 observed=0 pairs=8
+T32_PACKET offset=8cf0 opcode=46 control=139 dst=49b81410 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=8d48 opcode=46 control=138 dst=7fc00 observed=0 pairs=8
+T32_PACKET offset=8d58 opcode=46 control=139 dst=49b81418 observed=0 pairs=8
+T32_PACKET offset=8d68 opcode=46 control=138 dst=7fc00 observed=0 pairs=8
+T32_PACKET offset=8d78 opcode=46 control=139 dst=49b81610 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=8dd0 opcode=46 control=138 dst=7fc00 observed=0 pairs=8
+T32_PACKET offset=8de0 opcode=46 control=139 dst=49b81618 observed=0 pairs=8
+T32_PACKET offset=8df0 opcode=46 control=138 dst=7fc00 observed=0 pairs=8
+T32_PACKET offset=8e00 opcode=46 control=139 dst=49b81810 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=8e58 opcode=46 control=138 dst=7fc00 observed=0 pairs=8
+T32_PACKET offset=8e68 opcode=46 control=139 dst=49b81818 observed=0 pairs=8
+T32_PACKET offset=8e90 opcode=46 control=138 dst=7fc00 observed=0 pairs=8
+T32_PACKET offset=8ea0 opcode=46 control=139 dst=49b81010 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=8ef8 opcode=46 control=138 dst=7fc00 observed=0 pairs=8
+T32_PACKET offset=8f08 opcode=46 control=139 dst=49b81018 observed=0 pairs=8
+T32_PACKET offset=8f40 opcode=48 control=630 dst=40d59f38 observed=0 pairs=8
+T32_PACKET offset=8f54 opcode=3c control=13 dst=40d59f38 observed=1 pairs=8
+T32_PACKET offset=8f70 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=9098 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=9124 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=9140 opcode=48 control=62f dst=40d5a138 observed=0 pairs=8
+T32_PACKET offset=9154 opcode=3c control=13 dst=40d5a138 observed=1 pairs=8
+T32_PACKET offset=9290 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=931c opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=9338 opcode=48 control=62f dst=40d5a330 observed=0 pairs=8
+T32_PACKET offset=934c opcode=3c control=13 dst=40d5a330 observed=1 pairs=8
+T32_PACKET offset=9398 opcode=48 control=630 dst=40d5a390 observed=0 pairs=8
+T32_PACKET offset=93ac opcode=3c control=13 dst=40d5a390 observed=1 pairs=8
+T32_PACKET offset=93c8 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=94f0 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=9508 opcode=48 control=62f dst=40d5a500 observed=0 pairs=8
+T32_PACKET offset=951c opcode=3c control=13 dst=40d5a500 observed=1 pairs=8
+T32_PACKET offset=9538 opcode=46 control=407 dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=a228 opcode=48 control=630 dst=40d5b220 observed=0 pairs=8
+T32_PACKET offset=a23c opcode=3c control=13 dst=40d5b220 observed=1 pairs=8
+T32_PACKET offset=a258 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=a380 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=a398 opcode=48 control=62f dst=40d5b390 observed=0 pairs=8
+T32_PACKET offset=a3ac opcode=3c control=13 dst=40d5b390 observed=1 pairs=8
+T32_PACKET offset=a4a4 opcode=47 control=504 dst=40d5b4a0 observed=0 pairs=8
+T32_PACKET offset=a4bc opcode=3c control=13 dst=40d5b4a0 observed=1 pairs=8
+T32_PACKET offset=a4d8 opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=a7cc opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_PACKET offset=aa40 opcode=48 control=630 dst=40d5ba38 observed=0 pairs=8
+T32_PACKET offset=aa54 opcode=3c control=13 dst=40d5ba38 observed=1 pairs=8
+T32_PACKET offset=aa70 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=ab18 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=ab30 opcode=48 control=62f dst=40d5bb28 observed=0 pairs=8
+T32_PACKET offset=ab44 opcode=3c control=13 dst=40d5bb28 observed=1 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=ad88 opcode=48 control=630 dst=40d5bd80 observed=0 pairs=8
+T32_PACKET offset=ad9c opcode=3c control=13 dst=40d5bd80 observed=1 pairs=8
+T32_PACKET offset=adb8 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=ae60 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=ae78 opcode=48 control=62f dst=40d5be70 observed=0 pairs=8
+T32_PACKET offset=ae8c opcode=3c control=13 dst=40d5be70 observed=1 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=b25c opcode=47 control=504 dst=40d5c258 observed=0 pairs=8
+T32_PACKET offset=b274 opcode=3c control=13 dst=40d5c258 observed=1 pairs=8
+T32_PACKET offset=b290 opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_PACKET offset=b32c opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_PACKET offset=b60c opcode=46 control=72c dst=0 observed=0 pairs=8
+T32_PACKET offset=b628 opcode=48 control=630 dst=40d5c620 observed=0 pairs=8
+T32_PACKET offset=b63c opcode=3c control=13 dst=40d5c620 observed=1 pairs=8
+T32_PACKET offset=b658 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=b760 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=b778 opcode=48 control=62f dst=40d5c770 observed=0 pairs=8
+T32_PACKET offset=b78c opcode=3c control=13 dst=40d5c770 observed=1 pairs=8
+T32_PACKET offset=b7e0 opcode=48 control=630 dst=40d5c7d8 observed=0 pairs=8
+T32_PACKET offset=b7f4 opcode=3c control=13 dst=40d5c7d8 observed=1 pairs=8
+T32_PACKET offset=b810 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=b898 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=b8b0 opcode=48 control=62f dst=40d5c8a8 observed=0 pairs=8
+T32_PACKET offset=b8c4 opcode=3c control=13 dst=40d5c8a8 observed=1 pairs=8
+T32_PACKET offset=ba28 opcode=48 control=630 dst=40d5ca20 observed=0 pairs=8
+T32_PACKET offset=ba3c opcode=3c control=13 dst=40d5ca20 observed=1 pairs=8
+T32_PACKET offset=ba58 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=bb80 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=bb98 opcode=48 control=62f dst=40d5cb90 observed=0 pairs=8
+T32_PACKET offset=bbac opcode=3c control=13 dst=40d5cb90 observed=1 pairs=8
+T32_PACKET offset=bcdc opcode=47 control=504 dst=40d5ccd8 observed=0 pairs=8
+T32_PACKET offset=bcf4 opcode=3c control=13 dst=40d5ccd8 observed=1 pairs=8
+T32_PACKET offset=bd10 opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_PACKET offset=bdd4 opcode=47 control=504 dst=40d5cdd0 observed=0 pairs=8
+T32_PACKET offset=bdec opcode=3c control=13 dst=40d5cdd0 observed=1 pairs=8
+T32_PACKET offset=be08 opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=c148 opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_PACKET offset=c35c opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=d494 opcode=47 control=504 dst=40d5e490 observed=0 pairs=8
+T32_PACKET offset=d4ac opcode=3c control=13 dst=40d5e490 observed=1 pairs=8
+T32_PACKET offset=d4c8 opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=d718 opcode=46 control=72e dst=0 observed=0 pairs=8
+T32_PACKET offset=d940 opcode=48 control=630 dst=40d5e938 observed=0 pairs=8
+T32_PACKET offset=d954 opcode=3c control=13 dst=40d5e938 observed=1 pairs=8
+T32_PACKET offset=d970 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=da18 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=da30 opcode=48 control=62f dst=40d5ea28 observed=0 pairs=8
+T32_PACKET offset=da44 opcode=3c control=13 dst=40d5ea28 observed=1 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=dce8 opcode=48 control=630 dst=40d5ece0 observed=0 pairs=8
+T32_PACKET offset=dcfc opcode=3c control=13 dst=40d5ece0 observed=1 pairs=8
+T32_PACKET offset=dd18 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=ddc0 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=ddd8 opcode=48 control=62f dst=40d5edd0 observed=0 pairs=8
+T32_PACKET offset=ddec opcode=3c control=13 dst=40d5edd0 observed=1 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=df28 opcode=48 control=630 dst=40d5ef20 observed=0 pairs=8
+T32_PACKET offset=df3c opcode=3c control=13 dst=40d5ef20 observed=1 pairs=8
+T32_PACKET offset=df58 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=e000 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=e018 opcode=48 control=62f dst=40d5f010 observed=0 pairs=8
+T32_PACKET offset=e02c opcode=3c control=13 dst=40d5f010 observed=1 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=e3c8 opcode=48 control=630 dst=40d5f3c0 observed=0 pairs=8
+T32_PACKET offset=e3dc opcode=3c control=13 dst=40d5f3c0 observed=1 pairs=8
+T32_PACKET offset=e3f8 opcode=46 control=72a dst=0 observed=0 pairs=8
+T32_PACKET offset=e56c opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=e588 opcode=48 control=62f dst=40d5f580 observed=0 pairs=8
+T32_PACKET offset=e59c opcode=3c control=13 dst=40d5f580 observed=1 pairs=8
+T32_PACKET offset=e5b8 opcode=46 control=407 dst=0 observed=0 pairs=8
+T32_PACKET offset=e6f4 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=e710 opcode=48 control=62f dst=40d5f708 observed=0 pairs=8
+T32_PACKET offset=e724 opcode=3c control=13 dst=40d5f708 observed=1 pairs=8
+T32_PACKET offset=e740 opcode=46 control=407 dst=0 observed=0 pairs=8
+T32_PACKET offset=e870 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=e888 opcode=48 control=62f dst=40d5f880 observed=0 pairs=8
+T32_PACKET offset=e89c opcode=3c control=13 dst=40d5f880 observed=1 pairs=8
+T32_PACKET offset=e9e0 opcode=46 control=716 dst=0 observed=0 pairs=8
+T32_PACKET offset=e9f8 opcode=48 control=62f dst=40d5f9f0 observed=0 pairs=8
+T32_PACKET offset=ea0c opcode=3c control=13 dst=40d5f9f0 observed=1 pairs=8
+T32_PACKET offset=ea28 opcode=46 control=407 dst=0 observed=0 pairs=8
+T32_DRAW tick=4 cb=565277758270
+T32_DRAW tick=4 cb=565277758270
+T32_PACKET offset=efbc opcode=47 control=504 dst=40131030 observed=0 pairs=8
+T32_PACKET offset=efd4 opcode=47 control=504 dst=40131020 observed=0 pairs=8
+T32_GATE tick=4 cb=565277758270
+T32_GATE armed before actual frame-label EOP, GPU marker pending
+T32_PACKET offset=efec opcode=46 control=72a dst=0 observed=0 pairs=8
+T27_SUBMIT sync=1 guest_dependency=1
+T8B_ABI submit_gfx result=0
+T32_POSITIVE producer_blocked=1 after_return_label=695 marker=11223344
+T8B_ABI present result=0
+T8B_ABI present result=0
+T8B_ABI present result=0
+T8B_ABI shutdown returned

@@ -1,0 +1,54 @@
+{
+  "positive": {
+    "exit_code": 0,
+    "last_real_draw_and_gate": {
+      "tick": 4,
+      "command_buffer": "565277758270"
+    },
+    "packets": 216,
+    "shader_dma": 0,
+    "readbacks": 0,
+    "fault_cache_updates": 0,
+    "binary_sha256": "13348137129e78f11e48ddf7e61371363b746bdb109ca4f48c5ea812aee0497f",
+    "first_cp_readers_validated": 55,
+    "occlusion_counter_pairs": [
+      8
+    ]
+  },
+  "negative": {
+    "exit_code": 42,
+    "last_real_draw_and_gate": {
+      "tick": 4,
+      "command_buffer": "564ffd75d280"
+    },
+    "packets": 216,
+    "shader_dma": 0,
+    "readbacks": 0,
+    "fault_cache_updates": 0,
+    "binary_sha256": "9d0fcb1082d6639cc749e958fdbd20f44428e99e9666d334f1151f7165ea1e4f",
+    "first_cp_readers_validated": 55,
+    "occlusion_counter_pairs": [
+      8
+    ]
+  },
+  "candidate_base": "d69cd5b38ac11ad4b2aeb70020bcdecd21c9da38",
+  "production_source_changed": false,
+  "scope": "Diagnostic real-1686 replay and a synthetic earliest ABI-caller reader; actual first lifted-guest reader remains unknown.",
+  "outcome": "No safe shortening implemented; no new NRO. Naive early return rejected by negative; a future deferred-fence design is not ruled out.",
+  "first_present_comparison": {
+    "reference": "/home/icasula/e3-t30-menu-20261125a/1686/present-0.rgba",
+    "changed_pixels": 19,
+    "max_channel_delta": 1,
+    "sha256": "bf0ae57ff570a1d08c7c0d6adad817ef48bdeae644caa40ae248b41974be6e7d"
+  },
+  "dependency_counts": {
+    "total_policy_marking_packets": 160,
+    "event_write": 102,
+    "occlusion_dumps": 12,
+    "no_guest_write_events": 90,
+    "eos": 48,
+    "eop": 10,
+    "internal_first_cp_readers": 55,
+    "external_or_uncaptured_first_reader": 15
+  }
+}
