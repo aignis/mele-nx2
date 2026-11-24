@@ -1,0 +1,21 @@
+{
+  "objects": {
+    "src__video_core__renderer_vulkan__vk_instance.cpp.o": {
+      "isa": "pass",
+      "t8_symbols": [
+        "                 U t8_oom_init"
+      ]
+    },
+    "src__video_core__buffer_cache__buffer.cpp.o": {
+      "isa": "pass",
+      "t8_symbols": [
+        "0000000000000000 t _GLOBAL__sub_D_t8_oom_init",
+        "0000000000000000 t _GLOBAL__sub_I_t8_oom_init",
+        "0000000000000000 T t8_oom_init",
+        "0000000000000000 T t8_oom_report"
+      ]
+    }
+  },
+  "bank_undefined_symbols": 0,
+  "bank_link": "PASS"
+}

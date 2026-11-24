@@ -1,0 +1,19 @@
+[
+  "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+  "-specs=/opt/devkitpro/libounce/switch.specs",
+  "-mcpu=cortex-a78c+crypto",
+  "-mtp=soft",
+  "-fPIE",
+  "-o",
+  "/home/icasula/e2-oom-library-20261124/bank.elf",
+  "/home/icasula/e3-t8b-o2-v2-20261123/link_bank.cpp.o",
+  "-Wl,--whole-archive",
+  "/home/icasula/e2-oom-library-20261124/libshadps4_videocore_sw2.a",
+  "-Wl,--no-whole-archive",
+  "-L/opt/devkitpro/portlibs/switch2/lib",
+  "-L/opt/devkitpro/libounce/lib",
+  "-lkaihen",
+  "-lvulkan",
+  "-lnx",
+  "-lm"
+]
