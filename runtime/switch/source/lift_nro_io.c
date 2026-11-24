@@ -496,8 +496,8 @@ void lift_log_open_sd(const char *path) {
                 svcOutputDebugString("LIFT_SESSION_BEGIN_FAILED",25);
         }
 #ifdef LIFT_VIDEOCORE
-        if (!lift_session_attach_path("sdmc:/me1/t8-upstream.log"))
-            svcOutputDebugString("LIFT_SESSION_UPSTREAM_FAILED",28);
+        if (!lift_session_attach_path("sdmc:/me1/t8-telemetry.log"))
+            svcOutputDebugString("LIFT_SESSION_TELEMETRY_FAILED",sizeof("LIFT_SESSION_TELEMETRY_FAILED")-1);
 #endif
     }
     if (!lift_diag_enabled()) return;

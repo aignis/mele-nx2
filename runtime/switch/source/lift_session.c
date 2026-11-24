@@ -9,6 +9,9 @@
 
 static char session_path[256], session_extra_path[256], session_build[33], session_run[33];
 static int session_active, session_log_fd = -1;
+static int telemetry_fd = -1, telemetry_errno;
+static uint64_t telemetry_seq, telemetry_tick;
+static unsigned error_reports, writer_busy;
 static unsigned session_ending;
 /* Per-session budget; reserve 64 KiB for the final batch. Markers are separate. */
 enum { AUDIO_LIMIT = 1024 * 1024, AUDIO_FINAL_RESERVE = 64 * 1024 };
@@ -22,53 +25,62 @@ static void *profile_context;
 static void lock(unsigned *p) { while (__atomic_exchange_n(p, 1, __ATOMIC_ACQUIRE)) {} }
 static void unlock(unsigned *p) { __atomic_store_n(p, 0, __ATOMIC_RELEASE); }
 static int session_write_all(int fd, const char *p, size_t n);
+static int session_line(const char *kind, int fd);
+/* Caller owns profile_lock. Errors are sticky and independent of the failed write. */
+static void telemetry_error(const char *stage, int code) {
+    if (!code) code = EIO;
+    __atomic_store_n(&telemetry_errno, code, __ATOMIC_RELEASE);
+    __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE);
+    if (error_reports++ >= 16) return;
+    fprintf(stderr, "TELEMETRY_ERROR build=%s run=%s tick=%llu stage=%s errno=%d\n", session_build, session_run,
+            (unsigned long long)__atomic_load_n(&telemetry_tick, __ATOMIC_RELAXED), stage, code);
+}
+static int telemetry_write(const char *data, size_t size) {
+    if (__atomic_exchange_n(&writer_busy, 0, __ATOMIC_RELAXED)) telemetry_error("writer_busy", EBUSY);
+    if (telemetry_fd < 0) { telemetry_error("destination", ENOENT); return 0; }
+    if (!session_write_all(telemetry_fd, data, size)) { telemetry_error("write", errno); return 0; }
+    if (fsync(telemetry_fd) != 0) { telemetry_error("fsync", errno); return 0; }
+    return 1;
+}
+int lift_telemetry_errno(void) { return __atomic_load_n(&telemetry_errno, __ATOMIC_ACQUIRE); }
 const char *lift_session_build(void) { return session_active ? session_build : NULL; }
 const char *lift_session_run(void) { return session_active ? session_run : NULL; }
 int lift_session_append_audio(const char *data, unsigned long size, int final) {
     unsigned long limit = final ? AUDIO_LIMIT : AUDIO_LIMIT - AUDIO_FINAL_RESERVE;
-    if (!session_active || !session_extra_path[0] || size > limit || audio_bytes > limit - size) return 0;
-    int fd = open(session_extra_path, O_WRONLY | O_APPEND);
-    if (fd < 0) return 0;
-    /* Count attempted bytes even on failure, bounding volume across retries. */
-    audio_bytes += size;
-    int ok = session_write_all(fd, data, size);
-    if (close(fd) != 0) ok = 0;
-    return ok;
+    if (__atomic_exchange_n(&profile_lock, 1, __ATOMIC_ACQUIRE)) {
+        __atomic_store_n(&writer_busy, 1, __ATOMIC_RELAXED);
+        __atomic_store_n(&telemetry_errno, EBUSY, __ATOMIC_RELEASE);
+        __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE); return 0;
+    }
+    int ok = 0;
+    if (session_active && data && size <= limit && audio_bytes <= limit - size) {
+        audio_bytes += size; ok = telemetry_write(data, size);
+    }
+    unlock(&profile_lock); return ok;
 }
 int lift_session_append_profile(const char *data, unsigned long size, int final) {
-    /* Keep room for a single bounded truncation marker in either phase. */
     enum { MARKER_RESERVE = 160 };
     unsigned long limit = (final ? PROFILE_LIMIT : PROFILE_LIMIT - PROFILE_FINAL_RESERVE) - MARKER_RESERVE;
+    if (__atomic_exchange_n(&profile_lock, 1, __ATOMIC_ACQUIRE)) {
+        __atomic_store_n(&writer_busy, 1, __ATOMIC_RELAXED);
+        __atomic_store_n(&telemetry_errno, EBUSY, __ATOMIC_RELEASE);
+        __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE); return 0;
+    }
     int ok = 0;
-    lock(&profile_lock);
-    if (session_active && !session_extra_path[0]) {
-        __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE);
-    } else if (data && session_active && session_extra_path[0]) {
+    if (session_active && telemetry_fd < 0) telemetry_error("destination", ENOENT);
+    else if (session_active && data) {
         if (size <= limit && profile_bytes <= limit - size) {
-            int fd = open(session_extra_path, O_WRONLY | O_APPEND);
-            if (fd >= 0) {
-                profile_bytes += size;
-                ok = session_write_all(fd, data, size);
-                if (close(fd) != 0) ok = 0;
-            }
-            if (!ok) __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE);
+            profile_bytes += size; ok = telemetry_write(data, size);
         } else if (!profile_truncated) {
             char marker[MARKER_RESERVE];
-            int n = snprintf(marker, sizeof marker, "build=%s run=%s tick=0 PROFILE_TRUNCATED\n", session_build, session_run);
+            int n = snprintf(marker, sizeof marker, "build=%s run=%s tick=%llu PROFILE_TRUNCATED\n", session_build, session_run, (unsigned long long)__atomic_load_n(&telemetry_tick, __ATOMIC_RELAXED));
             profile_truncated = 1;
             if (n > 0 && (size_t)n < sizeof marker && profile_bytes <= PROFILE_LIMIT - (unsigned)n) {
-                int fd = open(session_extra_path, O_WRONLY | O_APPEND);
-                if (fd >= 0) {
-                    profile_bytes += (unsigned)n;
-                    int wrote = session_write_all(fd, marker, (size_t)n);
-                    if (close(fd) != 0) wrote = 0;
-                    if (!wrote) __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE);
-                } else __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE);
-            } else __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE);
+                profile_bytes += (unsigned)n; (void)telemetry_write(marker, (size_t)n);
+            }
         }
     }
-    unlock(&profile_lock);
-    return ok;
+    unlock(&profile_lock); return ok;
 }
 void lift_profile_register(lift_profile_source source, void *context) {
     lock(&sample_lock);
@@ -76,27 +88,29 @@ void lift_profile_register(lift_profile_source source, void *context) {
     unlock(&sample_lock);
 }
 int lift_profile_sample(uint64_t tick, int final) {
-    char payload[4096], line[4352];
-    int ok = 0;
-    lock(&sample_lock);
-    if (profile_final) { unlock(&sample_lock); return 0; }
+    char payload[4096] = {0}, line[4608];
+    if (__atomic_exchange_n(&sample_lock, 1, __ATOMIC_ACQUIRE)) return 0;
+    if (profile_final || !session_active) { unlock(&sample_lock); return 0; }
     if (final) profile_final = 1;
-    if (profile_source && session_active) {
-        int n = profile_source(payload, sizeof payload, profile_context);
-        if (n >= 0 && (size_t)n < sizeof payload) {
-            for (int i = 0; i < n; i++) if (payload[i] == '\r' || payload[i] == '\n' || !payload[i]) payload[i] = ' ';
-            payload[n] = 0;
-            int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu %s\n", session_build, session_run, (unsigned long long)tick, payload);
-            if (len > 0 && (size_t)len < sizeof line) ok = lift_session_append_profile(line, (unsigned long)len, final);
-            else (void)lift_session_append_profile("", PROFILE_LIMIT, final);
-        } else if (n >= 0) (void)lift_session_append_profile("", PROFILE_LIMIT, final);
+    __atomic_store_n(&telemetry_tick, tick, __ATOMIC_RELAXED);
+    uint64_t seq = ++telemetry_seq;
+    int n = profile_source ? profile_source(payload, sizeof payload, profile_context) : 0;
+    int ok = 0;
+    if (n < 0) payload[0] = 0;
+    if (n >= 0 && (size_t)n >= sizeof payload) (void)lift_session_append_profile("", PROFILE_LIMIT, final);
+    else {
+        for (int i = 0; i < n; i++) if (payload[i] == '\r' || payload[i] == '\n' || !payload[i]) payload[i] = ' ';
+        if (n > 0) payload[n] = 0;
+        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s\n",
+                           session_build, session_run, (unsigned long long)tick, (unsigned long long)seq,
+                           lift_telemetry_errno(), 0, n < 0, final, payload);
+        if (len > 0 && (size_t)len < sizeof line) ok = lift_session_append_profile(line, (unsigned long)len, final);
     }
-    unlock(&sample_lock);
-    return ok;
+    unlock(&sample_lock); return ok;
 }
 int lift_profile_write_failed(void) { return __atomic_load_n(&profile_io_error, __ATOMIC_ACQUIRE); }
 static int session_write_all(int fd, const char *p, size_t n) {
-    while (n) { ssize_t w=write(fd,p,n); if (w<0 && errno==EINTR) continue; if (w<=0) return 0; p+=w; n-=(size_t)w; }
+    while (n) { ssize_t w=write(fd,p,n); if (w<0 && errno==EINTR) continue; if (w<=0) { if(!w) errno=EIO; return 0; } p+=w; n-=(size_t)w; }
     return 1;
 }
 static int session_line(const char *kind, int fd) {
@@ -116,11 +130,17 @@ void lift_session_end(void) {
     if (lift_profile_final) lift_profile_final();
     lock(&sample_lock);
     lock(&profile_lock);
+    if(__atomic_exchange_n(&writer_busy,0,__ATOMIC_RELAXED))telemetry_error("writer_busy",EBUSY);
+    if(telemetry_fd>=0) {
+        if(!session_line("RUN_END",telemetry_fd))telemetry_error("write_end",errno);
+        if(fsync(telemetry_fd)!=0)telemetry_error("fsync_end",errno);
+        if(close(telemetry_fd)!=0)telemetry_error("close",errno);
+        telemetry_fd=-1;
+    }
     session_active=0;
     unlock(&profile_lock);
     unlock(&sample_lock);
     (void)session_path_line(session_path,"RUN_END");
-    if(session_extra_path[0]) (void)session_path_line(session_extra_path,"RUN_END");
     if(session_log_fd>=0) { (void)session_line("RUN_END",session_log_fd); (void)fsync(session_log_fd); }
 }
 int lift_session_start(const char *path,const char *build,uint64_t a,uint64_t b) {
@@ -134,9 +154,20 @@ int lift_session_start(const char *path,const char *build,uint64_t a,uint64_t b)
     session_active=1; return 1;
 }
 int lift_session_attach_path(const char *path) {
-    if(!session_active || !path || strlen(path)>=sizeof session_extra_path || !strcmp(path,session_path)) return 0;
-    if(!session_path_line(path,"RUN_BEGIN")) return 0;
-    strcpy(session_extra_path,path); return 1;
+    lock(&profile_lock);
+    int ok=0;
+    if(telemetry_fd>=0) {unlock(&profile_lock);return 0;}
+    if(session_active && path && strlen(path)<sizeof session_extra_path && strcmp(path,session_path)) {
+        telemetry_fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
+        if(telemetry_fd<0)telemetry_error("open",errno);
+        else {
+            strcpy(session_extra_path,path);
+            ok=session_line("RUN_BEGIN",telemetry_fd);
+            if(!ok)telemetry_error("write_begin",errno);
+            if(fsync(telemetry_fd)!=0){telemetry_error("fsync_begin",errno);ok=0;}
+        }
+    } else if(session_active)telemetry_error("attach",EINVAL);
+    unlock(&profile_lock);return ok;
 }
 void lift_session_attach_log(int fd) {
     if(!session_active || fd<0) return;
