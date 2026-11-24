@@ -71,8 +71,9 @@ extern void *recomp_lookup_guest(uint64_t rip);
 static LiftMutex thread_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_THREAD);
 static LiftMutex sema_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
 static uint64_t thread_epoch;
-static LiftCond thread_changed,sema_changed;
-static int thread_cond_ready,sema_cond_ready;
+/* Wake domains: thread lifecycle keyed by slot, semaphores keyed by id. */
+static LiftWakeDomain thread_wake,sema_wake;
+
 static uint64_t wait_now_ns(void) { struct timespec ts;clock_gettime(CLOCK_MONOTONIC,&ts);return (uint64_t)ts.tv_sec*1000000000ull+ts.tv_nsec; }
 static uint64_t wait_deadline(uint64_t ns) { uint64_t now=wait_now_ns();return ns>UINT64_MAX-now ? UINT64_MAX : now+ns; }
 static uint64_t wait_left(uint64_t until) { uint64_t now=wait_now_ns();return until==UINT64_MAX ? UINT64_MAX : now<until?until-now:0; }
@@ -107,8 +108,21 @@ static unsigned g_time_calls, g_time_same, g_time_yields;
 /* Step3a attachment API for an already reserved slot. No native guest launcher. */
 int me1_wait_concurrent(void) { return lift_preemptive_mode!=0; }
 int me1_native_threads_enabled(void) { return native_enabled; }
+static int native_other_runnable(void) {
+ unsigned live=__atomic_load_n(&lift_guest_live,__ATOMIC_RELAXED),blocked=__atomic_load_n(&lift_guest_blocked,__ATOMIC_RELAXED);
+ return live>blocked+1u;
+}
 static void native_pause(unsigned round) {
  if(round<4) {
+  __atomic_fetch_add(&lift_native_yields,1,__ATOMIC_RELAXED);
+#ifdef __SWITCH__
+  svcSleepThread(YieldType_WithCoreMigration);
+#else
+  sched_yield();
+#endif
+ } else if((round&31u) && native_other_runnable()) {
+  /* One core: another guest thread can run, so hand it the core now instead of a
+   * timed sleep; every 32nd round still sleeps to bound pure yield spinning. */
   __atomic_fetch_add(&lift_native_yields,1,__ATOMIC_RELAXED);
 #ifdef __SWITCH__
   svcSleepThread(YieldType_WithCoreMigration);
@@ -209,6 +223,7 @@ int me1_threads_bind_current(int idx) {
  t->native_bound=1;__atomic_store_n(&t->state,TH_RUNNING,__ATOMIC_RELEASE);
  lift_mutex_unlock(&thread_lock);
  g_current_idx=idx;lift_preemptive_mode=1;lift_quota_left=0xffffffffu;native_backoff_rounds=0;lift_native_spin_left=64;
+ __atomic_fetch_add(&lift_guest_live,1,__ATOMIC_RELAXED);
  lift_guest_context_activate(&t->cpu);
  return 0;
 }
@@ -220,8 +235,9 @@ void me1_threads_complete_current(uint64_t result) {
  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[g_current_idx];
  t->result=result;t->native_bound=0;
  __atomic_store_n(&t->state,t->detached && !t->native_created?TH_FREE:TH_DONE,__ATOMIC_RELEASE);
- if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
+ lift_wake_key(&thread_wake,(uint64_t)g_current_idx);
  lift_mutex_unlock(&thread_lock);
+ __atomic_fetch_sub(&lift_guest_live,1,__ATOMIC_RELAXED);
  g_current_idx=-1;lift_preemptive_mode=0;lift_quota_left=0xffffffffu;
  memset(g_hle_depth,0,sizeof(g_hle_depth));lift_guest_context_activate(NULL);
 }
@@ -234,7 +250,7 @@ static int native_join_result(int idx,uint64_t ns,uint64_t *value) {
   * and only the reserving joiner can wait for/close the OS thread. Released on every
   * early exit of this generation; a reused slot (new generation) resets it on create. */
  t->native_joining=1;
- LiftCond *cond=lift_cond_ensure(&thread_changed,&thread_cond_ready);
+ LiftCond *cond=lift_wake_cond(&thread_wake,(uint64_t)idx);
  while(t->state!=TH_DONE) {
   uint64_t left=wait_left(until);
   if(!left){t->native_joining=0;lift_mutex_unlock(&thread_lock);return (int)0x8002003c;}
@@ -355,7 +371,7 @@ static void thread_start(void) {
 #endif
  lift_mutex_lock(&thread_lock);t->result=result;state_set(t,t->detached?TH_FREE:TH_DONE);
  LIFT_DIAG_PRINTF("LIFT_THREAD done slot=%d result=0x%llx\n",slot,(unsigned long long)result);
- if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
+ lift_wake_key(&thread_wake,(uint64_t)slot);
  lift_mutex_unlock(&thread_lock);for(;;) me1_yield();
 }
 
@@ -449,7 +465,7 @@ int me1_thread_join(int idx) {
 int me1_thread_detach(int idx) {
  if(idx<0 || idx>=THREAD_MAX)return -1;lift_mutex_lock(&thread_lock);
  if(g_threads[idx].state==TH_DONE && !g_threads[idx].native_created)state_set(&g_threads[idx],TH_FREE);else g_threads[idx].detached=1;
- if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
+ lift_wake_key(&thread_wake,(uint64_t)idx);
  lift_mutex_unlock(&thread_lock);return 0;
 }
 int me1_current_slot(void) { return __atomic_load_n(&g_current_idx,__ATOMIC_RELAXED); }
@@ -513,7 +529,8 @@ static struct { int count, used, max, init, fifo; uint64_t generation; SemaWaite
 static uint64_t sema_epoch;
 static int main_ps4_priority = 700;
 static int sema_valid(int id) { return id>0 && id<SEMA_MAX && g_semas[id].used; }
-static void sema_wake_all(void) { if(sema_cond_ready)lift_cond_broadcast(&sema_changed); }
+/* Wake only the waiters of semaphore `id` (its shard); grant order is decided under sema_lock. */
+static void sema_wake_all(int id) { lift_wake_key(&sema_wake,(uint64_t)id); }
 /* Snapshot at entry, before sema_lock: setters own thread_lock. Never nest
  * the thread/service locks or re-sort an already queued waiter on Setprio. */
 static int sema_snapshot_priority(void) {
@@ -536,7 +553,7 @@ static void sema_remove_waiter(int id,SemaWaiter *w) {
 /* Resolve every waiter of a slot with `result` (Cancel/Delete). Returns how many there were. */
 static int sema_release_all(int id,int result) {
  int n=0;for(SemaWaiter *w=g_semas[id].waiters,*next;w;w=next){next=w->next;w->next=NULL;w->result=result;n++;}
- g_semas[id].waiters=NULL;if(n)sema_wake_all();return n;
+ g_semas[id].waiters=NULL;if(n)sema_wake_all(id);return n;
 }
 int me1_sema_create_ex(int initial,int max,int fifo) {
  lift_mutex_lock(&sema_lock);for(int i=1;i<SEMA_MAX;i++)if(!g_semas[i].used) {
@@ -556,7 +573,7 @@ int me1_sema_signal_n(int id,int n) {
   SemaWaiter *w=*p;if(w->need>g_semas[id].count){p=&w->next;continue;}
   *p=w->next;w->next=NULL;g_semas[id].count-=w->need;w->result=SCE_SEMA_OK;granted++;
  }
- if(granted)sema_wake_all();
+ if(granted)sema_wake_all(id);
  thread_event("sema_signal",me1_current_slot(),id);lift_mutex_unlock(&sema_lock);return SCE_SEMA_OK;
 }
 int me1_sema_signal(int id) { return me1_sema_signal_n(id,1)==SCE_SEMA_OK?0:-1; }
@@ -572,7 +589,7 @@ int me1_sema_cancel(int id,int set_count,int *num_waiters) {
 int me1_sema_delete(int id) {
  lift_mutex_lock(&sema_lock);if(!sema_valid(id)){lift_mutex_unlock(&sema_lock);return -1;}
  sema_release_all(id,SCE_SEMA_EACCES);g_semas[id].used=0;g_semas[id].count=0;g_semas[id].generation=++sema_epoch;
- sema_wake_all();lift_mutex_unlock(&sema_lock);return 0;
+ sema_wake_all(id);lift_mutex_unlock(&sema_lock);return 0;
 }
 /* Core wait. ns: native relative timeout (UINT64_MAX infinite, 0 immediate). coop_tries: cooperative yield
  * bound. *elapsed_ns (optional) receives the native wait time for the timeout write-back. */
@@ -592,7 +609,7 @@ static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tri
 #endif
  sema_add_waiter(id,&w);
  if(lift_preemptive_mode) {
-  LiftCond *cond=lift_cond_ensure(&sema_changed,&sema_cond_ready);
+  LiftCond *cond=lift_wake_cond(&sema_wake,(uint64_t)id);
   while(w.result==SEMA_PENDING) {
    uint64_t left=wait_left(until);if(!left)break;
    int rc=lift_cond_wait_ns(cond,&sema_lock,left);
@@ -660,7 +677,7 @@ void me1_thread_exit(uint64_t result) {
  if(slot<0 || !g_started){lift_mutex_unlock(&thread_lock);return;}
  LiftGuestThread *t=&g_threads[slot];t->result=result;state_set(t,t->detached?TH_FREE:TH_DONE);
  LIFT_DIAG_PRINTF("LIFT_THREAD exit slot=%d result=0x%llx\n",slot,(unsigned long long)result);
- if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
+ lift_wake_key(&thread_wake,(uint64_t)slot);
  lift_mutex_unlock(&thread_lock);
 #ifdef LIFT_HLE_OBSERVER
  lift_hle_observer_retire(slot);
@@ -673,7 +690,7 @@ static void native_entry_body(void *opaque) {
  LiftGuestThread *t=opaque;int slot=(int)(t-g_threads);
  lift_mutex_lock(&thread_lock);
  while(!t->native_ready) {
-  LiftCond *ready=lift_cond_ensure(&thread_changed,&thread_cond_ready);
+  LiftCond *ready=lift_wake_cond(&thread_wake,(uint64_t)slot);
   if(lift_cond_wait_ns(ready,&thread_lock,UINT64_MAX))abort();
  }
  lift_mutex_unlock(&thread_lock);
@@ -710,9 +727,9 @@ int me1_thread_launch(int idx) {
  if(!rc){rc=pthread_attr_setstacksize(&attr,NATIVE_STACK_SIZE);if(!rc)rc=pthread_create(&t->os_thread,&attr,native_pthread_entry,t);pthread_attr_destroy(&attr);}
 #endif
  lift_mutex_lock(&thread_lock);t->native_launching=0;
- if(rc){__atomic_store_n(&t->state,TH_FREE,__ATOMIC_RELEASE);if(thread_cond_ready)lift_cond_broadcast(&thread_changed);lift_mutex_unlock(&thread_lock);return -1;}
+ if(rc){__atomic_store_n(&t->state,TH_FREE,__ATOMIC_RELEASE);lift_wake_key(&thread_wake,(uint64_t)idx);lift_mutex_unlock(&thread_lock);return -1;}
  t->native_created=1;t->native_ready=1;
- if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
+ lift_wake_key(&thread_wake,(uint64_t)idx);
  lift_mutex_unlock(&thread_lock);return 0;
 }
 static void native_reap_detached(void) {
@@ -800,6 +817,7 @@ int me1_native_main_start(void) {
  if(!rc)rc=svcSetThreadCoreMask(CUR_THREAD_HANDLE,pref,mask);
  if(rc)return -1;
 #endif
+ __atomic_fetch_add(&lift_guest_live,1,__ATOMIC_RELAXED);
  return 0;
 }
 

@@ -1,0 +1,120 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O2",
+    "-g",
+    "-pthread",
+    "-fshort-wchar",
+    "-DLIFT_SYNC_CHECKS",
+    "-DME1_HOST_BENCH",
+    "-DME1_SERVICE_TEST",
+    "-Wl,--wrap=pthread_cond_wait",
+    "-Wl,--wrap=pthread_cond_timedwait",
+    "-I/home/icasula/e1-native-wake-evidence/sema-old/source",
+    "-I/home/icasula/e1-native-wake/runtime/switch/source",
+    "-I/home/icasula/e1-native-wake/runtime/bare",
+    "/home/icasula/e1-native-wake/tests/native_guest/sema_contract.c",
+    "/home/icasula/e1-native-wake-evidence/sema-old/libc.c",
+    "/home/icasula/e1-native-wake/runtime/switch/source/lift_equeue.c",
+    "/home/icasula/e1-native-wake/runtime/switch/source/lift_sync.c",
+    "/home/icasula/e1-native-wake/runtime/bare/guest_context.c",
+    "-static",
+    "-no-pie",
+    "/home/icasula/e1-native-wake-evidence/sema-old/threads.o",
+    "/home/icasula/e1-native-wake/runtime/bare/guest_context.S",
+    "/home/icasula/e1-native-wake/runtime/bare/guest_call.S",
+    "/home/icasula/e1-native-wake/runtime/switch/source/lift_spin_yield.S",
+    "-DWAKE_OLD_GLOBAL",
+    "-o",
+    "/home/icasula/e1-native-wake-evidence/sema-old/sema_contract"
+  ],
+  "source_ref": "591a7b98",
+  "sources": {
+    "tests/native_guest/sema_contract.c": "666888a2eec98299f30ad53cd5346a12e4dd9dbb3cf3bb676dab43f6cb806033",
+    "tests/native_guest/run_sema.py": "da87a8647f4a841611584aaf1fcf9defc4b7cce0c4ab7b40e3f7ddd28d92e049",
+    "runtime/bare/libc_shims.c": "ac1ece2e389e871d95ea1f170006db82528f2dd4ba557d09d15c21cb2120ed4c",
+    "runtime/switch/source/lift_threads.c": "1349e1615fe26fd574780c5fc58b5211463a686199d225e0f0a6c4cfba8495a6"
+  },
+  "runtime_input_sha256": "4ed3e51cf498381a37a90572dd83f193bb8666268301aec41b8ac1e0b0de3181",
+  "shim_input_sha256": "993c8a39413d114137c76631f3f64a039c724e5914468f315ccbf68def01eb97",
+  "binary_sha256": "c8b77253ff69ef3f4160e81530288c660d7a093f385459cad4d3e3ba60faf973",
+  "tsan": false,
+  "expect_race": false,
+  "results": [
+    {
+      "case": "storm",
+      "run": 0,
+      "rc": 0,
+      "checks": [
+        "CHECK storm.all_waiters_finished got=0x1 upstream=0x1 PASS",
+        "CHECK storm.all_grants_delivered got=0x2ee0 upstream=0x2ee0 PASS"
+      ],
+      "failed": [],
+      "tsan_races": 0,
+      "expected": true,
+      "setup": []
+    },
+    {
+      "case": "storm",
+      "run": 1,
+      "rc": 0,
+      "checks": [
+        "CHECK storm.all_waiters_finished got=0x1 upstream=0x1 PASS",
+        "CHECK storm.all_grants_delivered got=0x2ee0 upstream=0x2ee0 PASS"
+      ],
+      "failed": [],
+      "tsan_races": 0,
+      "expected": true,
+      "setup": []
+    },
+    {
+      "case": "storm",
+      "run": 2,
+      "rc": 0,
+      "checks": [
+        "CHECK storm.all_waiters_finished got=0x1 upstream=0x1 PASS",
+        "CHECK storm.all_grants_delivered got=0x2ee0 upstream=0x2ee0 PASS"
+      ],
+      "failed": [],
+      "tsan_races": 0,
+      "expected": true,
+      "setup": []
+    },
+    {
+      "case": "backoff",
+      "run": 0,
+      "rc": 0,
+      "checks": [
+        "CHECK backoff.idle_still_sleeps got=0x1 upstream=0x1 PASS"
+      ],
+      "failed": [],
+      "tsan_races": 0,
+      "expected": true,
+      "setup": []
+    },
+    {
+      "case": "backoff",
+      "run": 1,
+      "rc": 0,
+      "checks": [
+        "CHECK backoff.idle_still_sleeps got=0x1 upstream=0x1 PASS"
+      ],
+      "failed": [],
+      "tsan_races": 0,
+      "expected": true,
+      "setup": []
+    },
+    {
+      "case": "backoff",
+      "run": 2,
+      "rc": 0,
+      "checks": [
+        "CHECK backoff.idle_still_sleeps got=0x1 upstream=0x1 PASS"
+      ],
+      "failed": [],
+      "tsan_races": 0,
+      "expected": true,
+      "setup": []
+    }
+  ]
+}

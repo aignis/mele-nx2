@@ -41,13 +41,14 @@ if opts.tsan:
     cmd += ['-fsanitize=thread','-fno-omit-frame-pointer','-DSEMA_TSAN_HOST']
 else:
     cmd += ['-static','-no-pie',str(out/'threads.o'),str(r/'runtime/bare/guest_context.S'),str(r/'runtime/bare/guest_call.S'),str(s/'lift_spin_yield.S')]
+if 'sema_changed' in (out/'source/lift_threads.c').read_text(): cmd += ['-DWAKE_OLD_GLOBAL']
 cmd += ['-o',str(out/'sema_contract')]
 b = subprocess.run(cmd, capture_output=True, text=True); (out / 'build.log').write_text(b.stdout + b.stderr)
 assert b.returncode == 0, b.stderr
 if not opts.tsan:
     while subprocess.run(['pgrep','-x','qemu-aarch64-st'],stdout=subprocess.DEVNULL).returncode == 0: time.sleep(2)
 res = []
-cases = opts.cases.split(',') if opts.cases else (['race'] if opts.tsan else ['cancel','signal2','need2','regress','snapshot','esrch','coop'])
+cases = opts.cases.split(',') if opts.cases else (['race','storm'] if opts.tsan else ['cancel','signal2','need2','regress','snapshot','esrch','storm','backoff','coop'])
 for case in cases:
     for i in range(3):
         env = os.environ.copy()

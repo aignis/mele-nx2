@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lift_sync.h"
+unsigned lift_guest_live,lift_guest_blocked;
 #include <time.h>
 uint64_t lift_wait_clock_ns(int realtime) {
  struct timespec t;if(clock_gettime(realtime?CLOCK_REALTIME:CLOCK_MONOTONIC,&t))abort();

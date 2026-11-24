@@ -1,0 +1,3 @@
+WAKE_STORM waiters=8 grants=12000 parks=11860 parks_per_grant=0.988 ms=879.0
+WAKE_STORM waiters=8 grants=12000 parks=11792 parks_per_grant=0.983 ms=865.7
+WAKE_STORM waiters=8 grants=12000 parks=11872 parks_per_grant=0.989 ms=845.8

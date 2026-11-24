@@ -429,10 +429,12 @@ static int sync_handle(uint64_t *slot, int is_cond, int create) {
 }
 
 /* Stable wake domains survive guest handle deletion/reuse; generations validate wakeups. */
-static LiftCond sync_changed,evf_changed;
-static int sync_cond_ready,evf_cond_ready;
-static void sync_notify(void) { if(sync_cond_ready)lift_cond_broadcast(&sync_changed); }
-static void evf_notify(void) { if(evf_cond_ready)lift_cond_broadcast(&evf_changed); }
+/* Sharded by guest handle / event flag index (lift_sync.h LiftWakeDomain). Deletion wakes every
+ * shard because a cond waiter also watches its mutex's generation. */
+static LiftWakeDomain sync_wake,evf_wake;
+static void sync_notify(int h) { lift_wake_key(&sync_wake,(uint64_t)h); }
+static void sync_notify_all(void) { lift_wake_all(&sync_wake); }
+static void evf_notify(int i) { lift_wake_key(&evf_wake,(uint64_t)i); }
 static uint64_t native_until(uint64_t ns) {
  uint64_t now=lift_wait_clock_ns(0);return ns>UINT64_MAX-now?UINT64_MAX:now+ns;
 }
@@ -2448,10 +2450,10 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         str_eq(name, "sceKernelWaitEventFlag") || str_eq(name, "sceKernelCancelEventFlag")) {
         int i = (int)rdi - 1;
         if (i < 0 || i >= 64 || !evf_used[i]) return 0x80020003ull;   /* ESRCH */
-        if (str_eq(name, "sceKernelDeleteEventFlag")) { evf_used[i] = 0; evf_notify(); return 0; }
-        if (str_eq(name, "sceKernelSetEventFlag")) { evf_bits[i] |= rsi; evf_notify(); return 0; }
+        if (str_eq(name, "sceKernelDeleteEventFlag")) { evf_used[i] = 0; evf_notify(i); return 0; }
+        if (str_eq(name, "sceKernelSetEventFlag")) { evf_bits[i] |= rsi; evf_notify(i); return 0; }
         if (str_eq(name, "sceKernelClearEventFlag")) { evf_bits[i] &= rsi; return 0; }
-        if (str_eq(name, "sceKernelCancelEventFlag")) { evf_bits[i] = rsi; evf_notify(); return 0; }
+        if (str_eq(name, "sceKernelCancelEventFlag")) { evf_bits[i] = rsi; evf_notify(i); return 0; }
         uint64_t generation=evf_generation[i];
         /* Poll/Wait(ef, pattern, mode, uint64 *result, [timeout]) - AND=1 OR=2, CLEAR_ALL=0x10, CLEAR_PAT=0x20 */
         uint64_t pat = rsi, mode = rdx, res = rcx;
@@ -2481,7 +2483,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                 return 0x8002003cull;                         /* ETIMEDOUT */
             }
             if(lift_wait_concurrent()) {
-                int rc=hle_service_wait(activation,lift_cond_ensure(&evf_changed,&evf_cond_ready),native_left(native_deadline));
+                int rc=hle_service_wait(activation,lift_wake_cond(&evf_wake,(uint64_t)i),native_left(native_deadline));
                 if(rc && rc!=ETIMEDOUT)return 0x80020016ull;
             } else hle_service_yield(activation);
         }
@@ -3144,7 +3146,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (str_eq(op, "MutexDestroy") || str_eq(op, "mutex_destroy") ||
             str_eq(op, "CondDestroy") || str_eq(op, "cond_destroy")) {
             int h = sync_handle(slot, is_cond, 0);
-            if (h >= 0) { sync_used[h] = 0; sync_notify(); }
+            if (h >= 0) { sync_used[h] = 0; sync_notify_all(); }
             *slot = 0;
             return 0;
         }
@@ -3165,7 +3167,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                     }
                     if(lift_wait_concurrent()) {
                         uint64_t left=native_left(until);if(!left)return posix?60u:0x8002003cull;
-                        int rc=hle_service_wait(activation,lift_cond_ensure(&sync_changed,&sync_cond_ready),left);
+                        int rc=hle_service_wait(activation,lift_wake_cond(&sync_wake,(uint64_t)h),left);
                         if(rc && rc!=ETIMEDOUT)return posix?22u:0x80020016ull;
                     } else hle_service_yield(activation);
                     if(!sync_used[h] || sync_generation[h]!=generation) return 0x80020016ull;
@@ -3182,7 +3184,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             }
             if (str_eq(op, "MutexUnlock") || str_eq(op, "mutex_unlock")) {
                 if (sync_owner[h] != me) return posix ? 1u : 0x80020001ull;   /* EPERM */
-                if (--sync_count[h] <= 0) { sync_count[h] = 0; sync_owner[h] = SYNC_FREE; sync_notify(); }
+                if (--sync_count[h] <= 0) { sync_count[h] = 0; sync_owner[h] = SYNC_FREE; sync_notify(h); }
                 return 0;
             }
             return 0;
@@ -3193,7 +3195,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             str_eq(op, "CondBroadcast") || str_eq(op, "cond_broadcast") ||
             str_eq(op, "CondSignalto")) {
             sync_count[h]++;
-            sync_notify();
+            sync_notify(h);
             cond_signals++;
             cond_log(str_pref(op, "CondB") || str_pref(op, "cond_b") ? "broadcast" : "signal",
                      rdi, me, ~0ull);
@@ -3211,7 +3213,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             if(lift_wait_concurrent() && !saved)return posix?1u:0x80020001ull;
             uint64_t until=UINT64_MAX;
             if(lift_wait_concurrent() && timed){int bad=0;until=native_until(native_timeout_ns(posix,rdx,&bad));if(bad)return posix?22u:0x80020016ull;}
-            if (saved) { sync_count[m] = 0; sync_owner[m] = SYNC_FREE; sync_notify(); }   /* release fully */
+            if (saved) { sync_count[m] = 0; sync_owner[m] = SYNC_FREE; sync_notify(m); }   /* release fully */
             int seq = sync_count[h];
 #ifdef LIFT_WG_ENABLED
             lift_wg_predicate((uint64_t)seq);
@@ -3224,7 +3226,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                 if (!lift_wait_concurrent() && timed && spin > 32) { res = posix ? 60u : 0x8002003cull; break; }
                 if(lift_wait_concurrent()) {
                     uint64_t left=native_left(until);if(!left){res=posix?60u:0x8002003cull;break;}
-                    int rc=hle_service_wait(activation,lift_cond_ensure(&sync_changed,&sync_cond_ready),left);
+                    int rc=hle_service_wait(activation,lift_wake_cond(&sync_wake,(uint64_t)h),left);
                     if(rc && rc!=ETIMEDOUT){res=posix?22u:0x80020016ull;break;}
                 } else hle_service_yield(activation);
                 if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;
@@ -3234,7 +3236,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             cond_log(res ? "timeout" : "wake", rdi, me, rsi);
             while (sync_owner[m] != SYNC_FREE && sync_owner[m] != me) {
                 if(lift_wait_concurrent()) {
-                    int rc=hle_service_wait(activation,lift_cond_ensure(&sync_changed,&sync_cond_ready),UINT64_MAX);
+                    int rc=hle_service_wait(activation,lift_wake_cond(&sync_wake,(uint64_t)m),UINT64_MAX);
                     if(rc)return posix?22u:0x80020016ull;
                 } else hle_service_yield(activation);
                 if(!sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;

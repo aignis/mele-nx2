@@ -55,6 +55,11 @@ static uint64_t call(const char*n,uint64_t d,uint64_t s,uint64_t x,uint64_t c,ui
 static void p32(uint64_t p,uint32_t v){memcpy(guest+p,&v,4);}
 static uint32_t g32(uint64_t p){uint32_t v;memcpy(&v,guest+p,4);return v;}
 
+#ifdef WAKE_OLD_GLOBAL
+static int is_sema_cond(pthread_cond_t *c){return c==&sema_changed.native;}
+#else
+static int is_sema_cond(pthread_cond_t *c){return lift_wake_owns(&sema_wake,c);}
+#endif
 int __real_pthread_cond_wait(pthread_cond_t*,pthread_mutex_t*);
 static atomic_uint parked;
 static _Thread_local int hold_after_wake;
@@ -62,7 +67,7 @@ static atomic_int old_suspended,old_resume;
 /* Delay the old waiter before returning with its mutex owned. This models a
  * scheduling gap while allowing Delete/Create/Signal on the reused slot. */
 static int after_wait(pthread_cond_t *c,pthread_mutex_t *m,int rc){
- if(c==&sema_changed.native && hold_after_wake){
+ if(is_sema_cond(c) && hold_after_wake){
   hold_after_wake=0;
   if(pthread_mutex_unlock(m))abort();
   atomic_store(&old_suspended,1);
@@ -73,12 +78,12 @@ static int after_wait(pthread_cond_t *c,pthread_mutex_t *m,int rc){
  return rc;
 }
 int __wrap_pthread_cond_wait(pthread_cond_t *c,pthread_mutex_t *m){
- if(c==&sema_changed.native)atomic_fetch_add(&parked,1); /* still under sema_lock */
+ if(is_sema_cond(c))atomic_fetch_add(&parked,1); /* still under sema_lock */
  return after_wait(c,m,__real_pthread_cond_wait(c,m));
 }
 int __real_pthread_cond_timedwait(pthread_cond_t*,pthread_mutex_t*,const struct timespec*);
 int __wrap_pthread_cond_timedwait(pthread_cond_t *c,pthread_mutex_t *m,const struct timespec *t){
- if(c==&sema_changed.native)atomic_fetch_add(&parked,1); /* timed waiters, same rule */
+ if(is_sema_cond(c))atomic_fetch_add(&parked,1); /* timed waiters, same rule */
  return after_wait(c,m,__real_pthread_cond_timedwait(c,m,t));
 }
 
@@ -87,6 +92,7 @@ static void expect(const char *what,uint64_t got,uint64_t want){
  int ok=got==want;if(!ok)fails++;
  printf("CHECK %s got=0x%llx upstream=0x%llx %s\n",what,(unsigned long long)got,(unsigned long long)want,ok?"PASS":"FAIL");
 }
+static void expect_quiet(int ok){if(!ok){fails++;puts("CHECK quiet FAIL");}}
 typedef struct { uint32_t id,need; uint64_t rc; atomic_int done; pthread_t th; } Waiter;
 static void *waiter_main(void *p){
  Waiter *w=p;lift_preemptive_mode=1;                    /* native waiter, as a bound guest owner */
@@ -106,11 +112,12 @@ static void await_parked(unsigned n){
  lift_mutex_lock(&sema_lock);lift_mutex_unlock(&sema_lock);
 }
 /* 1 if the waiter returned within the safety bound; a blocked waiter is left behind. */
-static int finished(Waiter *w){
+static int flag_done(atomic_int *d){
  uint64_t until=lift_wait_clock_ns(0)+SAFETY_NS;
- while(!atomic_load(&w->done)){if(lift_wait_clock_ns(0)>until)return 0;struct timespec t={0,1000000};nanosleep(&t,NULL);}
- pthread_join(w->th,NULL);return 1;
+ while(!atomic_load(d)){if(lift_wait_clock_ns(0)>until)return 0;struct timespec t={0,1000000};nanosleep(&t,NULL);}
+ return 1;
 }
+static int finished(Waiter *w){if(!flag_done(&w->done))return 0;pthread_join(w->th,NULL);return 1;}
 static uint32_t make_sema(int init,int max){
  uint64_t rc=call("sceKernelCreateSema",0x3000,0x3100,0,(uint64_t)init,(uint64_t)max);
  if(rc){printf("SETUP_FAIL create rc=0x%llx\n",(unsigned long long)rc);fflush(stdout);_exit(3);}
@@ -351,6 +358,55 @@ static void case_race(void){
  expect("race.setter_iterations_ge_10000",atomic_load(&race_set_ops)>=RACE_ITERATIONS,1);
  printf("RACE_ITERATIONS poll=%d block=%d setter=%u\n",RACE_ITERATIONS,RACE_ITERATIONS,atomic_load(&race_set_ops));
 }
+/* Wake storm: STORM_N waiters, each looping STORM_ITER infinite waits on its own semaphore while
+ * the main thread signals them round-robin. Every grant must arrive (no lost wakeup, no deadlock);
+ * `parked` counts every condition-wait entry on the semaphore domain, so parks/grant measures
+ * how many waiters each signal wakes (old global cond: all parked waiters; sharded: its own). */
+#define STORM_N 8
+#define STORM_ITER 1500
+typedef struct { uint32_t id; atomic_int done; unsigned ok; pthread_t th; } StormWaiter;
+static void *storm_main(void *p){StormWaiter *w=p;lift_preemptive_mode=1;
+ for(unsigned i=0;i<STORM_ITER;i++)if(call("sceKernelWaitSema",w->id,1,0,0,0)==SCE_OK)w->ok++;
+ atomic_store(&w->done,1);return NULL;}
+static void case_storm(void){
+ StormWaiter w[STORM_N];
+ for(int i=0;i<STORM_N;i++){w[i].id=make_sema(0,1<<20);w[i].ok=0;atomic_store(&w[i].done,0);}
+ for(int i=0;i<STORM_N;i++)if(pthread_create(&w[i].th,NULL,storm_main,&w[i]))abort();
+ await_parked(STORM_N);unsigned base=atomic_load(&parked);
+ uint64_t t0=lift_wait_clock_ns(0);
+ for(unsigned r=0;r<STORM_ITER;r++)for(int i=0;i<STORM_N;i++){
+  expect_quiet(call("sceKernelSignalSema",w[i].id,1,0,0,0)==SCE_OK);
+  if(!(r&15))sched_yield();
+ }
+ int all=1;for(int i=0;i<STORM_N;i++){int f=flag_done(&w[i].done);all&=f;if(f)pthread_join(w[i].th,NULL);}
+ unsigned grants=0;for(int i=0;i<STORM_N;i++)grants+=w[i].ok;
+ uint64_t ns=lift_wait_clock_ns(0)-t0;unsigned parks=atomic_load(&parked)-base;
+ expect("storm.all_waiters_finished",(uint64_t)all,1);
+ expect("storm.all_grants_delivered",grants,STORM_N*STORM_ITER);
+ printf("WAKE_STORM waiters=%d grants=%u parks=%u parks_per_grant=%.3f ms=%.1f\n",STORM_N,grants,parks,(double)parks/grants,ns/1e6);
+}
+/* Backoff on one core: while another bound guest thread is runnable (busy, not blocked),
+ * native_backoff must yield instead of sleeping; once it has completed, sleeps resume. */
+static atomic_int busy_stop,busy_bound;
+static void *busy_main(void *p){int idx=(int)(intptr_t)p;if(me1_threads_bind_current(idx))abort();atomic_store(&busy_bound,1);
+ while(!atomic_load(&busy_stop))sched_yield();me1_threads_complete_current(0);return NULL;}
+static void case_backoff(void){
+ int idx=me1_thread_create(0x1100,0);if(idx<0)abort();
+ pthread_t b;if(pthread_create(&b,NULL,busy_main,(void*)(intptr_t)idx))abort();
+ while(!atomic_load(&busy_bound))sched_yield();
+ unsigned long long s0=lift_native_sleeps,y0=lift_native_yields;native_backoff_rounds=0;
+ for(int i=0;i<2048;i++)native_backoff();
+ unsigned long long busy_sleeps=lift_native_sleeps-s0,busy_yields=lift_native_yields-y0;
+ atomic_store(&busy_stop,1);pthread_join(b,NULL);
+ unsigned long long s1=lift_native_sleeps;native_backoff_rounds=0;
+ for(int i=0;i<256;i++)native_backoff();
+ unsigned long long idle_sleeps=lift_native_sleeps-s1;
+ printf("WAKE_BACKOFF busy_rounds=2048 busy_sleeps=%llu busy_yields=%llu idle_rounds=256 idle_sleeps=%llu\n",busy_sleeps,busy_yields,idle_sleeps);
+ expect("backoff.idle_still_sleeps",idle_sleeps>=200,1);
+#ifndef WAKE_OLD_GLOBAL
+ expect("backoff.busy_sleeps_bounded",busy_sleeps<=2048/32+1,1);
+#endif
+}
 /* Cooperative mode (ME1_NATIVE_THREADS unset): same counts/errors, retained 64-yield deviation. */
 static void case_coop(void){
  expect("coop.mode",(uint64_t)lift_preemptive_mode,0);
@@ -383,6 +439,8 @@ int main(int argc,char **argv){
  else if(!strcmp(c,"snapshot"))case_snapshot();
  else if(!strcmp(c,"esrch"))case_esrch();
  else if(!strcmp(c,"race"))case_race();
+ else if(!strcmp(c,"storm"))case_storm();
+ else if(!strcmp(c,"backoff"))case_backoff();
  else if(coop)case_coop();
  else{puts("usage: cancel|signal2|need2|regress|snapshot|esrch|race|coop");return 2;}
  printf("CASE %s %s fails=%d\n",c,fails?"FAIL":"PASS",fails);fflush(stdout);

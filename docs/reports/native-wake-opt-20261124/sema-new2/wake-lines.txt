@@ -1,0 +1,6 @@
+WAKE_BACKOFF busy_rounds=2048 busy_sleeps=64 busy_yields=1984 idle_rounds=256 idle_sleeps=253
+WAKE_BACKOFF busy_rounds=2048 busy_sleeps=64 busy_yields=1984 idle_rounds=256 idle_sleeps=253
+WAKE_BACKOFF busy_rounds=2048 busy_sleeps=64 busy_yields=1984 idle_rounds=256 idle_sleeps=253
+WAKE_STORM waiters=8 grants=12000 parks=11755 parks_per_grant=0.980 ms=809.8
+WAKE_STORM waiters=8 grants=12000 parks=11792 parks_per_grant=0.983 ms=846.4
+WAKE_STORM waiters=8 grants=12000 parks=11789 parks_per_grant=0.982 ms=827.6

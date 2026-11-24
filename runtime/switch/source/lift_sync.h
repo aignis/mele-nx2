@@ -54,6 +54,8 @@ static inline void lift_sync_assert_unlocked(void) { if (lift_sync_depth) abort(
 int me1_wait_concurrent(void) __attribute__((weak));
 uint64_t lift_wait_clock_ns(int realtime) __attribute__((weak));
 static inline int lift_wait_concurrent(void) { return me1_wait_concurrent && me1_wait_concurrent(); }
+/* Native guest threads alive / currently blocked in lift_cond_wait_ns (lift_sync.c). */
+extern unsigned lift_guest_live,lift_guest_blocked;
 /* Initialize stable condition storage once while its domain lock is held. */
 static inline int lift_mutex_init(LiftMutex *m,unsigned rank) {
     m->rank=rank;
@@ -121,6 +123,10 @@ static inline int lift_cond_wait_ns(LiftCond *c,LiftMutex *m,uint64_t ns) {
     lift_sync_released(m);
     lift_sync_assert_unlocked();
     LIFT_WG_WAIT(1); LIFT_WG_LOCK(m,0);
+    /* Native guest threads blocked in a condition wait: lets 1-core backoff yield
+     * instead of sleeping while another guest thread is still runnable. */
+    const int lift_guest_wait=lift_wait_concurrent();
+    if(lift_guest_wait) __atomic_fetch_add(&lift_guest_blocked,1,__ATOMIC_RELAXED);
     int rc;
 #ifdef __SWITCH__
     Result res=condvarWaitTimeout(&c->native,&m->native,ns);
@@ -135,6 +141,7 @@ static inline int lift_cond_wait_ns(LiftCond *c,LiftMutex *m,uint64_t ns) {
         rc=pthread_cond_timedwait(&c->native,&m->native,&until);
     }
 #endif
+    if(lift_guest_wait) __atomic_fetch_sub(&lift_guest_blocked,1,__ATOMIC_RELAXED);
     lift_sync_acquired(m);
     LIFT_WG_LOCK(m,1); LIFT_WG_WAIT(0);
     return rc;
@@ -152,6 +159,28 @@ static inline void lift_cond_broadcast(LiftCond *c) {
 #else
     if(pthread_cond_broadcast(&c->native)) abort();
 #endif
+}
+/* Sharded wake domain (one per subsystem). Waiters for object `key` wait on
+ * cond[key % LIFT_WAKE_SHARDS]; notifiers wake only that shard instead of every
+ * waiter of the subsystem. Waiters keep re-checking their predicate/generation, so
+ * two objects sharing a shard only cost a spurious wakeup. Same rule as
+ * lift_cond_ensure: lazy init and ready flags under the domain lock. */
+#define LIFT_WAKE_SHARDS 64u
+typedef struct { LiftCond cond[LIFT_WAKE_SHARDS]; int ready[LIFT_WAKE_SHARDS]; } LiftWakeDomain;
+static inline unsigned lift_wake_shard(uint64_t key) { return (unsigned)(key % LIFT_WAKE_SHARDS); }
+static inline LiftCond *lift_wake_cond(LiftWakeDomain *d,uint64_t key) {
+    unsigned i=lift_wake_shard(key); return lift_cond_ensure(&d->cond[i],&d->ready[i]);
+}
+static inline void lift_wake_key(LiftWakeDomain *d,uint64_t key) {
+    unsigned i=lift_wake_shard(key); if(d->ready[i]) lift_cond_broadcast(&d->cond[i]);
+}
+/* Rare events whose waiters may sit on any shard (deletion of a referenced object). */
+static inline void lift_wake_all(LiftWakeDomain *d) {
+    for(unsigned i=0;i<LIFT_WAKE_SHARDS;i++) if(d->ready[i]) lift_cond_broadcast(&d->cond[i]);
+}
+static inline int lift_wake_owns(const LiftWakeDomain *d,const void *native) {
+    const char *p=(const char *)native,*b=(const char *)(const void *)d->cond;
+    return p>=b && p<(const char *)(const void *)(d->cond+LIFT_WAKE_SHARDS);
 }
 static inline int lift_cond_destroy(LiftCond *c) {
 #ifdef __SWITCH__
