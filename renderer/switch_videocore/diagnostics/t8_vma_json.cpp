@@ -42,8 +42,18 @@ uint64_t now() {
 #endif
 }
 bool identity(char *out,const char *in){if(!in)return false;for(unsigned i=0;i<32;i++){char c=in[i];if(!((c>='0'&&c<='9')||(c>='a'&&c<='f')))return false;out[i]=c;}out[32]=0;return in[32]==0;}
+ssize_t positioned_write(int fd,const char *data,size_t size,size_t offset) {
+#if defined(__SWITCH__) || defined(T8_VMA_TEST_SEEK_WRITE)
+ // Each preopened JSON fd has one serialized writer; libounce has no pwrite.
+ const off_t position=lseek(fd,off_t(offset),SEEK_SET);
+ if(position!=off_t(offset)){if(position>=0)errno=EIO;return -1;}
+ return write(fd,data,size);
+#else
+ return pwrite(fd,data,size,off_t(offset));
+#endif
+}
 bool write_all(int fd,const char *data,size_t size,bool positioned,size_t offset=0){
- unsigned interrupted=0;while(size){ssize_t n=positioned?pwrite(fd,data,size,off_t(offset)):write(fd,data,size);if(n<0&&errno==EINTR&&interrupted++<16)continue;if(n<=0){if(!n)errno=EIO;return false;}data+=n;size-=size_t(n);offset+=size_t(n);}return true;
+ unsigned interrupted=0;while(size){ssize_t n=positioned?positioned_write(fd,data,size,offset):write(fd,data,size);if(n<0&&errno==EINTR&&interrupted++<16)continue;if(n<=0){if(!n)errno=EIO;return false;}data+=n;size-=size_t(n);offset+=size_t(n);}return true;
 }
 bool sync(int fd){for(unsigned i=0;i<16;i++){if(!fsync(fd))return true;if(errno!=EINTR)return false;}return false;}
 void note(const char *phase,const char *event,uint64_t tick,int code,uint64_t bytes=0,uint64_t build_ns=0,uint64_t io_ns=0){

@@ -167,8 +167,13 @@ def dependencies(command,cwd):
  if Path(source).suffix=='.S':
   # Preprocessing does not report assembler .include/.incbin inputs.
   with tempfile.TemporaryDirectory(prefix='abi-cpp-as-deps-') as temporary:
-   dep=Path(temporary)/'input.d';probe=list(command);probe[probe.index('-o')+1]='/dev/null';probe+=['-Wa,--MD,'+str(dep)]
-   invoke(probe,cwd);result=sorted(set(result)|set(dep_paths(dep.read_text(),cwd)))
+   dep=Path(temporary)/'input.d';preprocessed=Path(temporary)/'input.s'
+   # Keep the known intermediate: GCC otherwise reports a deleted /tmp/cc*.s.
+   pp=[x for x in args if x not in ['-M','-MT','ABI']]+['-E','-o',str(preprocessed)]
+   invoke(pp,cwd)
+   probe=list(command);probe[probe.index('-c')+1]=str(preprocessed);probe[probe.index('-c')+1:probe.index('-c')+1]=['-x','assembler'];probe[probe.index('-o')+1]='/dev/null';probe+=['-Wa,--MD,'+str(dep)]
+   invoke(probe,cwd);assembly=set(dep_paths(dep.read_text(),cwd));assembly.discard(str(preprocessed.resolve()))
+   result=sorted(set(result)|assembly)
  return result
 def capture(command,cwd,receipt):
  source,output=source_output(command,cwd);before={p:sha(p) for p in dependencies(command,cwd)}

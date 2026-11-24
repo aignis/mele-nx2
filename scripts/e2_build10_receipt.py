@@ -7,7 +7,7 @@ kind,compiler,*args=sys.argv[1:];cwd=str(Path.cwd());root=r/'out/candidate10-abi
 command=[compiler,*args]
 if kind=='compile':
  if '-c' not in args:raise SystemExit(subprocess.run(command).returncode)
- source,obj=abi.source_output(command,cwd);abi.capture(command,cwd,root/'runtime'/(Path(obj).name+'.json'))
+ source,obj=abi.source_output(command,cwd);(root/'runtime'/(Path(obj).name+'.recipe.json')).write_text(json.dumps({'command':command,'cwd':cwd},indent=2)+'\n');abi.capture(command,cwd,root/'runtime'/(Path(obj).name+'.json'))
 else:
  for i,a in enumerate(command):
   if a.startswith('-Wl,-Map,'):command[i]='-Wl,-Map,'+str((Path(cwd)/a[len('-Wl,-Map,'):]).resolve())
