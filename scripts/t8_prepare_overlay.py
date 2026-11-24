@@ -38,7 +38,11 @@ inline vk::AccessFlags2 SelectForceGeneralAccessMask(bool is_target) {
   access_new='''SelectForceGeneralAccessMask(image.binding.is_target)'''
   assert original.count(access_old)==1
   original=original.replace(access_old,access_new)
- save(rel,'#ifdef __SWITCH__\n'+text+'\n#else\n'+original+'\n#endif\n')
+ condition = 'defined(__SWITCH__)'
+ if rel in ('video_core/buffer_cache/buffer_cache.cpp',
+            'video_core/buffer_cache/buffer.cpp'):
+  condition += ' || defined(T8_BUFFER_GC_HOST_TEST)'
+ save(rel,'#if '+condition+'\n'+text+'\n#else\n'+original+'\n#endif\n')
 # Plain captured VideoOut ABI declarations; no PC Asio event-loop backend.
 x=(u/'src/core/libraries/kernel/equeue.h').read_text();a=x.index('namespace Libraries::Kernel {');b=x.index('struct EqueueEvent {',a)
 switch('core/libraries/kernel/equeue.h','#pragma once\n#include "common/types.h"\n'+x[a:b]+'\n}\n')

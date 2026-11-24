@@ -3,7 +3,38 @@ from pathlib import Path
 def apply(upstream: Path, switch):
     rel = 'video_core/buffer_cache/buffer_cache.cpp'
     text = (upstream / 'src' / rel).read_text()
-    text = text.replace('#include <algorithm>', '#include <algorithm>\n#include <new>\n#include <stdexcept>\n#include <vk_mem_alloc.h>', 1)
+    text = text.replace('#include <algorithm>', '#include <algorithm>\n#include <cstdlib>', 1)
+    old_callback = '''    const auto write_data = [&]() {
+        auto* memory = Core::Memory::Instance();
+        for (const auto& copy : copies) {
+            const VAddr copy_device_addr = buffer.CpuAddr() + copy.srcOffset;
+            const u64 dst_offset = copy.dstOffset - offset;
+            memory->TryWriteBacking(std::bit_cast<u8*>(copy_device_addr), download + dst_offset,
+                                    copy.size);
+        }
+        memory_tracker->UnmarkRegionAsGpuModified(device_addr, size);
+    };'''
+    new_callback = '''    const VAddr buffer_addr = buffer.CpuAddr();
+    auto write_data = [copies = std::move(copies), offset, download, buffer_addr, device_addr, size,
+                       memory_tracker_ptr = memory_tracker.get()]() {
+        auto* memory = Core::Memory::Instance();
+        u64 copied_bytes = 0;
+        for (const auto& copy : copies) {
+            const VAddr copy_device_addr = buffer_addr + copy.srcOffset;
+            const u64 dst_offset = copy.dstOffset - offset;
+            memory->TryWriteBacking(std::bit_cast<u8*>(copy_device_addr), download + dst_offset,
+                                    copy.size);
+            copied_bytes += copy.size;
+        }
+        memory_tracker_ptr->UnmarkRegionAsGpuModified(device_addr, size);
+#ifdef T8_BUFFER_GC_HOST_TEST
+        LOG_INFO(Render, "T8_GC_R1_CALLBACK bytes={} ranges={}", copied_bytes, copies.size());
+#endif
+    };'''
+    assert old_callback in text
+    text = text.replace(old_callback, new_callback, 1)
+    text = text.replace('scheduler.DeferOperation(write_data);',
+                        'scheduler.DeferOperation(std::move(write_data));', 1)
     old = '''        DeleteBuffer(buffer_id);
     };
 }
@@ -27,28 +58,30 @@ def apply(upstream: Path, switch):
     gc_new = new
 
     rel = 'video_core/buffer_cache/buffer_cache.cpp'
-    text = (upstream / 'src' / rel).read_text()
-    text = text.replace('#include <algorithm>', '#include <algorithm>\n#include <new>\n#include <stdexcept>\n#include <vk_mem_alloc.h>', 1)
     gc_old = '''        DeleteBuffer(buffer_id);
     };
 }
 '''
     assert gc_old in text
     text = text.replace(gc_old, gc_new, 1)
-    marker = '''    if (instance.CanReportMemoryUsage()) {
-        total_used_memory = instance.GetDeviceMemoryUsage();
-    }'''
-    replacement = '''    if ((gc_tick & 63) == 0) {
-        VmaBudget budgets[VK_MAX_MEMORY_HEAPS]{};
-        vmaGetHeapBudgets(instance.GetAllocator(), budgets);
-        LOG_INFO(VideoCore, "Buffer GC: requested/live buffer bytes={}, device bytes={}, heap0 usage/budget={}/{}",
-                 total_used_memory, instance.GetDeviceMemoryUsage(), budgets[0].usage, budgets[0].budget);
+    text = text.replace(
+        '''    if (total_used_memory < trigger_gc_memory) {
+        return;
     }
-    if (instance.CanReportMemoryUsage()) {
-        total_used_memory = instance.GetDeviceMemoryUsage();
-    }'''
-    assert marker in text
-    text = text.replace(marker, replacement, 1)
+    const bool aggressive = total_used_memory >= critical_gc_memory;
+    const u64 ticks_to_destroy = std::min<u64>(aggressive ? 80 : 160, gc_tick);
+    int max_deletions = aggressive ? 64 : 32;''',
+        '''#ifdef T8_BUFFER_GC_HOST_TEST
+    const bool force_test_gc = std::getenv("T8_FORCE_BUFFER_GC") != nullptr;
+#else
+    constexpr bool force_test_gc = false;
+#endif
+    if (!force_test_gc && total_used_memory < trigger_gc_memory) {
+        return;
+    }
+    const bool aggressive = force_test_gc || total_used_memory >= critical_gc_memory;
+    const u64 ticks_to_destroy = force_test_gc ? 0 : std::min<u64>(aggressive ? 80 : 160, gc_tick);
+    int max_deletions = force_test_gc ? 64 : (aggressive ? 64 : 32);''', 1)
     text = text.replace('''        if (max_deletions == 0) {
             return;
         }
@@ -56,43 +89,6 @@ def apply(upstream: Path, switch):
             return true;
         }
         --max_deletions;''', 1)
-    old = '''    const BufferId new_buffer_id =
-        slot_buffers.insert(instance, scheduler, MemoryUsage::DeviceLocal, overlap.begin,
-                            AllFlags | vk::BufferUsageFlagBits::eShaderDeviceAddress, size);'''
-    new = '''    BufferId new_buffer_id{};
-    try {
-        new_buffer_id = slot_buffers.insert(
-            instance, scheduler, MemoryUsage::DeviceLocal, overlap.begin,
-            AllFlags | vk::BufferUsageFlagBits::eShaderDeviceAddress, size);
-    } catch (const std::bad_alloc&) {
-        scheduler.Finish();
-        const u64 saved_trigger_gc_memory = trigger_gc_memory;
-        trigger_gc_memory = 0;
-        RunGarbageCollector();
-        trigger_gc_memory = saved_trigger_gc_memory;
-        try {
-            new_buffer_id = slot_buffers.insert(
-                instance, scheduler, MemoryUsage::DeviceLocal, overlap.begin,
-                AllFlags | vk::BufferUsageFlagBits::eShaderDeviceAddress, size);
-        } catch (const std::bad_alloc&) {
-            LOG_ERROR(VideoCore, "Vulkan buffer allocation exhausted after GC (requested {} bytes, live buffers {} bytes)", size, total_used_memory);
-            throw std::runtime_error("Vulkan buffer allocation failed after garbage collection");
-        }
-    }'''
-    assert old in text
-    switch(rel, text.replace(old, new, 1))
-
-    rel = 'video_core/buffer_cache/buffer.cpp'
-    text = (upstream / 'src' / rel).read_text()
-    text = text.replace('#include <algorithm>', '#include <algorithm>\n#include <new>\n#include <stdexcept>', 1)
-    old = '''    ASSERT_MSG(result == VK_SUCCESS, "Failed allocating buffer with error {}",
-               vk::to_string(vk::Result{result}));'''
-    new = '''    if (result != VK_SUCCESS) {
-        if (result == VK_ERROR_OUT_OF_DEVICE_MEMORY || result == VK_ERROR_OUT_OF_HOST_MEMORY) {
-            throw std::bad_alloc{};
-        }
-        throw std::runtime_error("Failed allocating Vulkan buffer: " +
-                                 vk::to_string(vk::Result{result}));
-    }'''
-    assert old in text
-    switch(rel, text.replace(old, new, 1))
+    # R2/R3 remain intentionally disabled: allocation keeps upstream ASSERT behavior and
+    # CreateBuffer performs no emergency GC/retry until ownership/safe-point work lands.
+    switch(rel, text)
