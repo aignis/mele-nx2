@@ -1,0 +1,8 @@
+{
+  "function": "0xa39720",
+  "guest_pc": "0xa3978e",
+  "guest": "MOV [RBP+0xffffff18], RDI",
+  "arm": "str x24, [x28, x16]",
+  "fence": "dmb ish",
+  "offset": 4093
+}

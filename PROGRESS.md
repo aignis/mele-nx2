@@ -2711,3 +2711,13 @@ Native compose review #1 fixes (2026-11-24): join right reserved before waiting 
 - tests/b1_mp_switch: separate MP weak/STLR-LDAPR/fenced component, data=[RBP-128], verified distinct-core affinity setup and machine ABI, O2/relocatable-link/ISA PASS (0 MRS TPIDR_EL0). Hardware execution pending.
 - Original 466 out/ object SHA and original switch-corpus.rsp reverified intact; no integration, GPU, QEMU or NRO changes.
 - Evidence/recipe/Go-equivalent documentation: docs/reports/b1-tso-rbp-fix-20261124/README.md; final bank /home/icasula/e1-b1-fix-negative-20261124.
+
+
+2026-11-24 E1 B1 review #425 delta (on b6a66407, e1/b1-tso-rbp-fix):
+- Conservative unknown entry at every published local block label; fixed numeric branch operands symbolized before DMB insertion; unsupported base-RBP expressions/memory lowerings rejected, indexed and LD1R real forms covered.
+- Real sealed corpus: 466 files, 460 changed / 6 byte-identical; 581203 DMB (+2324812 text bytes), intentionally conservative, no guest performance claim.
+- Machine proof PASS: 40577792 original instructions in changed objects; 3778643 branch targets plus all text relocations preserved. devkitA64 O2 / 460-member ISA PASS, 0 MRS TPIDR_EL0, 0 forbidden.
+- 11 unit tests PASS; QEMU taken/not-taken CBZ dot/bare and TBZ PASS; old b6a66407 negative produces expected rc=1. Numeric devkitA64 objects ISA PASS.
+- Separate full reaudit: 0 unordered base-RBP sites; 199 unordered index-only RBP accesses explicitly outside B1. All 466 staged original sources/objects retain sealed hashes after verification.
+- Evidence: docs/reports/b1-review425-20261124/; bank /home/icasula/e1-b1-review425-final3-20261124. No original corpus, integration, runtime defaults, Windows tree or NRO changed.
+- NOT full review closure: complete #425 report unavailable; only 3-blocker summary recovered from ffaaf945. Requested report path/text; pending exact individual cross-check and independent acceptance.

@@ -1,0 +1,30 @@
+{
+  "cfg": true,
+  "files": 466,
+  "counts": {
+    "functions": 75320,
+    "all_rbp_guest_sites": 624229,
+    "all_rbp_arm_plain": 117144,
+    "unproven_cfg_guest_sites": 509783,
+    "nonframe_guest_sites": 510944,
+    "nonframe_functions": 20162,
+    "written_guest_sites": 887,
+    "unordered_gpr": 73,
+    "unordered_arm_sites": 199,
+    "unordered_vector": 126,
+    "inherited_guest_sites": 273,
+    "reassigned_guest_sites": 1
+  },
+  "seconds": 116.08925765000458,
+  "unordered_summary": {
+    "guest_sites": 146,
+    "functions": 29,
+    "files": 22
+  },
+  "unordered_rbp_base": {
+    "guest_sites": 0,
+    "functions": 0,
+    "files": 0,
+    "arm_sites": 0
+  }
+}

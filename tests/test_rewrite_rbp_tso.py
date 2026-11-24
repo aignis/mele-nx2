@@ -118,6 +118,39 @@ L_fn_0x10_loc_0x30:
         eof = function(' // 0x10: MOV RAX, [RBP]\n ldr x19, [x28, x25]')
         self.assertTrue(rewrite(eof)[0].endswith('\n dmb ishld\n'))
 
+    def test_indirect_entry_cannot_inherit_layout_frame(self):
+        src = function(' // 0x10: MOV RBP, RSP\n mov x25, x26\n'
+                       ' // 0x13: JMP RAX\n b _recomp_indirect_jump\n'
+                       'L_fn_0x10_loc_0x20:\n // 0x20: MOV RAX, [RBP-8]\n ldr x19, [x28, x16]\n')
+        self.assertEqual(len(rewrite(src)[1]), 1)
+        # Even an apparently direct predecessor cannot prove all dispatch entries.
+        self.assertEqual(len(rewrite(src.replace('JMP RAX', 'JMP .+13').replace(
+            'b _recomp_indirect_jump', 'b L_fn_0x10_loc_0x20'))[1]), 1)
+
+    def test_numeric_branch_retarget_and_closed_rejection(self):
+        src = function(' // 0x10: MOV RAX, [RBP]\n cbz x0, .+8\n'
+                       ' str x19, [x28, x16]\n nop\n')
+        out, sites = rewrite(src)
+        self.assertEqual(len(sites), 1)
+        self.assertIn('cbz x0, .Lb1_numeric_', out)
+        self.assertRegex(out, r'\.Lb1_numeric_\d+:\n nop')
+        self.assertEqual(rewrite(out), (out, []))
+        for branch in ['b 8', 'b #8', 'b .+8']:
+            test = src.replace('cbz x0, .+8', branch)
+            self.assertIn('.Lb1_numeric_', rewrite(test)[0])
+        for branch in ['b .+6', 'b .+800']:
+            with self.assertRaises(ValueError):
+                rewrite(src.replace('cbz x0, .+8', branch))
+
+    def test_unsupported_base_is_rejected_even_in_frame(self):
+        src = function(' // 0x10: MOV RBP, RSP\n mov x25, x26\n'
+                       ' // 0x13: MOV RAX, [RBP+UNKNOWN]\n ldr x19, [x28, x16]\n')
+        with self.assertRaises(ValueError): rewrite(src)
+        with self.assertRaises(ValueError):
+            rewrite(src.replace('[RBP+UNKNOWN]', '[RBP]').replace('ldr x19, [x28, x16]', 'mystery x19, [x28, x16]'))
+        good = src.replace('MOV RBP, RSP', 'MOV RBP, RDI').replace('[RBP+UNKNOWN]', '[RBP+4*RDX-0x430]')
+        self.assertEqual(len(rewrite(good)[1]), 1)
+
     def test_cli_hash_failure_and_disjoint_output(self):
         script = Path(__file__).resolve().parents[1] / 'tools/rewrite_rbp_tso.py'
         with tempfile.TemporaryDirectory() as folder:

@@ -92,3 +92,9 @@ contrato de timeout, errores y resultados. No se ha construido NRO oficial ni pr
 GO_EQUIVALENT.md documenta el diff y contratos equivalentes en el emisor Go sin
 modificar repos externos. Pendiente revisión independiente y litmus hardware para
 aceptar/promover B1; esta entrega cierra implementación y verificación estática.
+
+## Delta posterior de revisión #425
+
+Ver ../b1-review425-20261124/README.md. Los recuentos anteriores son históricos;
+la nueva política de entradas locales es más conservadora. Cierre integral de
+#425 pendiente de recuperar su informe completo; no inferir aceptación por el litmus.

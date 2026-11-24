@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Add B1 TSO fences to non-frame base-RBP accesses in annotated ARM64 ELF asm.
 
-Only DMB ISHLD (after load) / DMB ISH (before store) are inserted. No scratch
-registers, flags or existing instructions are changed. Frame exclusion requires
+DMB ISHLD follows loads; DMB ISH precedes stores. Fixed branch displacements
+are symbolized before insertion to preserve their original targets. No scratch
+registers, flags or memory operations are changed. Frame exclusion requires
 both the whole-function MOV RBP,RSP/no-reassignment signature and a CFG proof at
 the access. Unknown/unreachable entry states are ordered conservatively.
 Input is the annotated PS4Recomp corpus, not arbitrary ARM assembly. No in-place
@@ -19,11 +20,11 @@ import time
 
 FUNCTION = re.compile(r'^_fn_(0x[0-9a-f]+):[ \t]*\r?$', re.M)
 GUEST = re.compile(r'^[ \t]*// (0x[0-9a-f]+): ([^\r\n]+)', re.M)
-BASE_RBP = re.compile(r'\[(?:RBP|EBP)(?:[+\-\]])')
+BASE_RBP = re.compile(r'\[\s*(?:RBP|EBP)\b')
 ANY_RBP = re.compile(r'\[[^\]\r\n]*\b(?:RBP|EBP)\b[^\]\r\n]*\]')
 PREFIX = re.compile(r'^(?:(?:Prefix\([^)]*\)|LOCK|REP\w*)\s+)+')
-PLAIN = re.compile(r'^(?P<indent>[ \t]*)(?P<op>(?:ldr|str|ldur|stur|ldp|stp|ldnp|stnp)\w*)'
-                   r'\s+(?P<operands>[^\r\n]*\[x28,\s*x\d+[^\r\n]*)(?P<end>\r?\n|$)', re.M)
+PLAIN = re.compile(r'^(?P<indent>[ \t]*)(?P<op>(?:ldr|str|ldur|stur|ldp|stp|ldnp|stnp|ld[1-4]r?|st[1-4]|ldxr|stxr|ldxp|stxp)\w*)'
+                   r'\s+(?P<operands>[^\r\n]*\[x\d+(?:,|\])[^\r\n]*)(?P<end>\r?\n|$)', re.M)
 LOCAL_BRANCH = re.compile(r'\b(?:b(?:\.[a-z]+)?|cbn?z|tbn?z)\s+[^\r\n]*?L_fn_0x[0-9a-f]+_loc_(0x[0-9a-f]+)')
 READ_ONLY = {'CMP', 'TEST', 'PUSH', 'CALL', 'JMP', 'BT', 'PREFETCHT0',
              'PREFETCHT1', 'PREFETCHT2', 'PREFETCHNTA', 'NOP'}
@@ -50,8 +51,17 @@ def frame_proof(comments, body):
     pcs = {c[1]: n for n, c in enumerate(comments)}
     if len(pcs) != len(comments):
         raise ValueError('duplicate guest PC within function')
-    pending = deque([(0, False)])
-    states[0].add(False)
+    # All published local block labels can be reached by dispatch, including
+    # indirect transfers whose guard edges are absent from the linear layout.
+    # Never inherit the frame of a neighbouring layout block at these entries.
+    entries = {0}
+    for i, c in enumerate(comments):
+        start = comments[i - 1].end() if i else 0
+        if re.search(r'^L_fn_0x[0-9a-f]+_loc_0x[0-9a-f]+:', body[start:c.start()], re.M):
+            entries.add(i)
+    pending = deque((i, False) for i in sorted(entries))
+    for i in entries:
+        states[i].add(False)
     while pending:
         i, state = pending.popleft()
         c = comments[i]
@@ -73,8 +83,56 @@ def frame_proof(comments, body):
     return states
 
 
+def symbolize_numeric_branches(text):
+    """Resolve fixed byte displacements inside fixed-width ARM instruction runs.
+
+    Directives/macro syntax end a run. Unknown targets fail closed; no guessed
+    instruction sizes, alignment, or numeric offsets survive a changed source.
+    The inserted label precedes any store fence at the destination.
+    """
+    branch = re.compile(r'^(?P<head>[ \t]*(?:b(?:\.[a-z]+)?|bl|cbn?z|tbn?z)\s+)(?P<args>[^/\n]*?)(?P<tail>[ \t]*(?://[^\n]*)?)(?P<nl>\r?\n|$)')
+    immediate = re.compile(r'(?P<expr>\.\s*(?P<sign>[+-])\s*(?P<num>0x[0-9a-fA-F]+|[0-9]+)|#?(?:0x[0-9a-fA-F]+|[+-]?[0-9]+))$')
+    lines = text.splitlines(keepends=True)
+    runs, run = [], []
+    for i, line in enumerate(lines):
+        code = line.split('//')[0].strip()
+        if not code or re.fullmatch(r'[\w.$]+:', code):
+            continue
+        if code.startswith('.') or ':' in code or ';' in code or not re.match(r'^[a-z][a-z0-9.]*\s*', code):
+            if run: runs.append(run)
+            run = []
+        else:
+            run.append(i)
+    if run: runs.append(run)
+    labels = {}
+    replacements = {}
+    for run in runs:
+        for index, lineno in enumerate(run):
+            m = branch.match(lines[lineno])
+            if not m: continue
+            args = m['args'].rstrip()
+            operand_start = args.rfind(',') + 1
+            operand_start += len(args[operand_start:]) - len(args[operand_start:].lstrip())
+            target = immediate.fullmatch(args[operand_start:])
+            if not target: continue
+            expr = target[0]
+            delta = (int(target['num'], 0) * (-1 if target['sign'] == '-' else 1)
+                     if expr.startswith('.') else int(expr.lstrip('#'), 0))
+            dest = index + delta // 4
+            if delta % 4 or not 0 <= dest < len(run):
+                raise ValueError('numeric branch outside fixed-width run: ' + lines[lineno].strip())
+            targetline = run[dest]
+            label = f'.Lb1_numeric_{targetline}'
+            if label in text:
+                raise ValueError('reserved B1 numeric label already present')
+            labels[targetline] = label
+            replacements[lineno] = m['head'] + args[:operand_start] + label + m['tail'] + m['nl']
+    return ''.join((labels[i] + ':\n' if i in labels else '') + replacements.get(i, line)
+                   for i, line in enumerate(lines))
+
+
 def rewrite(text):
-    """Return exact original text plus fence insertions, and a reviewable site list."""
+    """Return fenced assembly with preserved branch targets and a site list."""
     edits, sites = [], []
     functions = list(FUNCTION.finditer(text))
     if '_fn_' in text and not functions:
@@ -85,6 +143,23 @@ def rewrite(text):
         if not ANY_RBP.search(body):
             continue
         comments = list(GUEST.finditer(body))
+        for ci, c in enumerate(comments):
+            if BASE_RBP.search(c[2]):
+                address = re.search(r'\[\s*(?:RBP|EBP)\s*([^\]]*)\]', c[2])
+                if not address or not re.fullmatch(r'(?:\s*[+-]\s*(?:0x[0-9a-fA-F]+|[0-9]+|(?:[1248]\*)?(?:R(?:AX|BX|CX|DX|SI|DI|BP|SP|[89]|1[0-5])|E(?:AX|BX|CX|DX|SI|DI|BP|SP))))*', address[1]):
+                    raise ValueError('unsupported RBP base expression at ' + c[1] + ': ' + c[2])
+                end = comments[ci + 1].start() if ci + 1 < len(comments) else len(body)
+                lowered = body[c.end():end]
+                for armline in lowered.splitlines():
+                    arm = re.match(r'\s*([a-z0-9]+)\s+[^/]*\[(?:x[0-9]+|sp)\b', armline)
+                    if arm and not re.fullmatch(r'(?:ldr|str|ldur|stur|ldp|stp|ldnp|stnp|ld[1-4]r?|st[1-4]|ldxr|stxr|ldxp|stxp|ldapr|ldar|stlr|ldaxr|stlxr|ldaxp|stlxp|ld\w*al|casal|swpal)(?:s?[bhw])?', arm[1]):
+                        raise ValueError('unsupported ARM memory lowering at ' + c[1] + ': ' + armline.strip())
+                # LEA/prefetch/NOP are address-only. All other base accesses must
+                # have a supported emitted memory instruction, or fail closed.
+                _, op, _ = instruction(c[2])
+                if op not in {'LEA', 'NOP', 'PREFETCHT0', 'PREFETCHT1', 'PREFETCHT2', 'PREFETCHNTA'}:
+                    if not re.search(r'\b(?:ldr\w*|str\w*|ldur\w*|stur\w*|ldp|stp|ldnp|stnp|ld[1-4]r?|st[1-4]|ldapr\w*|ldar\w*|stlr\w*|ld\w*al\w*|cas\w*|swp\w*)\s', lowered):
+                        raise ValueError('unsupported RBP lowering at ' + c[1])
         decoded = [instruction(c[2]) for c in comments]
         has_frame = any(t == 'MOV RBP, RSP' for t, _, _ in decoded)
         reassigned = any(writes_rbp(*ins) for ins in decoded)
@@ -116,9 +191,16 @@ def rewrite(text):
                                   fence='dmb ishld' if load else 'dmb ish',offset=at))
     if len({at for at, _ in edits}) != len(edits):
         raise ValueError('overlapping fence insertions')
-    for at, addition in sorted(edits, reverse=True):
-        text = text[:at] + addition + text[at:]
-    return text, sites
+    if edits:
+        symbolic = symbolize_numeric_branches(text)
+        if symbolic != text:
+            return rewrite(symbolic)
+    chunks, previous = [], 0
+    for at, addition in sorted(edits):
+        chunks.extend((text[previous:at], addition))
+        previous = at
+    chunks.append(text[previous:])
+    return ''.join(chunks), sites
 
 
 def digest(data):

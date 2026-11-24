@@ -1,0 +1,22 @@
+[
+  {
+    "case": "dot",
+    "barriers": 2,
+    "qemu_rc": 0
+  },
+  {
+    "case": "bare",
+    "barriers": 2,
+    "qemu_rc": 0
+  },
+  {
+    "case": "tbz",
+    "barriers": 2,
+    "qemu_rc": 0
+  },
+  {
+    "case": "old_rewriter_negative",
+    "qemu_rc": 1,
+    "expected": 1
+  }
+]

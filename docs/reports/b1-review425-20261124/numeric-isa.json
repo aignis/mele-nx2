@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-b1-numeric-qemu-20261124-final/numeric.a",
+  "bytes": 2644,
+  "sha256": "fe64ecc7fea311e0a8f4a6c9d1905796b50fdde1a8dea2c9c35dfd09e6c7a26e",
+  "member_count": 3,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}
