@@ -1,0 +1,1 @@
+python3 /home/icasula/e2-audio-diagnostic-source/tests/e2_oom/run.py --upstream /home/icasula/e3-t5-f952-20261123/upstream --instance-overlay /home/icasula/e4-vc-5047-build/build-5047g/src/video_core/renderer_vulkan/vk_instance.cpp --commands /home/icasula/e4-vc-5047-build/build-5047g/commands.json

@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-b5-reviewfix-20261124/touched.a",
+  "bytes": 2909950,
+  "sha256": "418e7e46fc640677e75fc5f223c969d0b39c7750e68764953901eb6f5be110c4",
+  "member_count": 11,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

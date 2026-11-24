@@ -1,0 +1,26 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIFT_2C0_H
+#define LIFT_2C0_H
+#include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef enum {LIFT_2C0_GUEST,LIFT_2C0_CP,LIFT_2C0_PENDING_OPS,LIFT_2C0_AUDIO,LIFT_2C0_ROLES} Lift2c0Role;
+typedef struct {
+ uint64_t updates,process,chosen,before,after;
+ int32_t core_now,ideal,priority;
+ uint32_t valid,info_rc,before_rc,priority_rc,set_rc,after_rc;
+} Lift2c0Record;
+typedef struct {uint64_t generation;Lift2c0Record roles[LIFT_2C0_ROLES];} Lift2c0Snapshot;
+/* Register before worker start; context must remain valid until callbacks quiesce.
+ * Callback runs outside the record mutex, may read snapshots, and must return.
+ * It is an optional fatal persistence path, NOT a hot-path logger. */
+typedef void (*Lift2c0FatalSink)(const Lift2c0Snapshot*,void*);
+void lift_2c0_set_fatal_sink(Lift2c0FatalSink sink,void *context);
+void lift_2c0_snapshot(Lift2c0Snapshot *out);
+void lift_2c0_bind_role(Lift2c0Role role);
+void lift_2c0_bind(const char *name,int guest);
+#ifdef __cplusplus
+}
+#endif
+#endif

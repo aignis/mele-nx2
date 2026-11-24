@@ -1,0 +1,14 @@
+{
+  "/home/icasula/e1-b5-finalclose-build-20261124/backend.cpp.o": "de1571abe3b6a9b3de889f8235313d912ea33f3946c48864f7e1f089ab4e9ca8",
+  "/home/icasula/e1-b5-finalclose-build-20261124/buffer_cache.cpp.o": "f5de37fef6e016d4ba571088fe7487790f766b530e383df2a355a8722103bde8",
+  "/home/icasula/e1-b5-finalclose-build-20261124/lift_2c0.o": "764cbc23a74624459bff69d0b83daf2b651911b13a4714c9dd1976209f10d880",
+  "/home/icasula/e1-b5-finalclose-build-20261124/lift_audio_sw2.o": "cd8f7db50c43dff3774805b95c18af08f65567e1ebd9ec5eae59111a7b6feab7",
+  "/home/icasula/e1-b5-finalclose-build-20261124/lift_threads.o": "08679d29a5833b950af0670892293e8c5cf7f2759d13685766f9e73835517405",
+  "/home/icasula/e1-b5-finalclose-build-20261124/lift_videocore_bridge.o": "a682d3c85e078b31618c500315ac5b515bf41679d0d967e38076e37fb4f35cb5",
+  "/home/icasula/e1-b5-finalclose-build-20261124/liverpool.cpp.o": "986cb57fe2424ec524ec7b05df1501fca0c082d11f6058a1a3cc3ea1266905b8",
+  "/home/icasula/e1-b5-finalclose-build-20261124/platform.cpp.o": "ec47969ca67d8ca68b864c8901cdf426d5129a1243ed3b6a89abe89f110cec25",
+  "/home/icasula/e1-b5-finalclose-build-20261124/runtime_lift.o": "e0b55c5b9016df10cafa9c884deb767fe0b5283f82051b3759c2d57c8ea14f60",
+  "/home/icasula/e1-b5-finalclose-build-20261124/texture_cache.cpp.o": "5c77bb4077a4866dec2ba4318e32b40ff613bf3d078adb7e861568f41da4ebb9",
+  "/home/icasula/e1-b5-finalclose-build-20261124/vk_rasterizer.cpp.o": "51213647637b8ef67154cb2fcddffcd7b3a6b214cb3e9bd65f49a00144e41ad9",
+  "/home/icasula/e1-b5-finalclose-build-20261124/vk_scheduler.cpp.o": "974c5c03fa76049e53ebafd8e1930648d508a9d1af309492e337f4c252db22fd"
+}

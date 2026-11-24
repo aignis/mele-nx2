@@ -1,0 +1,9 @@
+make: Entering directory '/home/icasula/e2-integration-08-force-general/runtime/switch/build-me1-session-probe'
+lift_nro_io.c
+make: 'lift_session.o' is up to date.
+make: Leaving directory '/home/icasula/e2-integration-08-force-general/runtime/switch/build-me1-session-probe'
+
+make: Entering directory '/home/icasula/e2-integration-08-force-general/runtime/switch/build-me1-session-probe'
+lift_nro_io.c
+make: 'lift_session.o' is up to date.
+make: Leaving directory '/home/icasula/e2-integration-08-force-general/runtime/switch/build-me1-session-probe'

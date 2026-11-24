@@ -1,0 +1,18 @@
+{
+  "renderer/switch_videocore/abi/backend.cpp": "41806450a27ef29ec45f783a01d5f9006051bd0307e17cb52bef4009ff8f87f2",
+  "renderer/switch_videocore/include/t8_frame_profile.h": "4ecf8a9e5ddca7c8780649e4a677f90cbbd7330bfcc60b87cb7c088f4caaf9f7",
+  "renderer/switch_videocore/include/t8_shutdown_guard.h": "a1ce8696cafb6b0789a98a47b32c76c50e62a48e711f7a49e6b6978153a6b4bd",
+  "runtime/switch/source/lift_2c0.h": "e887b9238d94338f2cdd67cf1a52c4361291e943aa5fe96dd739ec1068dc0055",
+  "runtime/switch/source/lift_2c0.c": "cef065f6beefab934d6d7588feadeba6ec25f37e3e89ada1b61790574e37986e",
+  "runtime/switch/source/lift_vc_profile.h": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7",
+  "runtime/host/Makefile": "d95144b597a718f5eb90ad83d993872d2246f9320f35d261b5bd61da0d4250be",
+  "runtime/switch/Makefile.runtime-lift": "5ac18a2ba6255282bc894cbb6c7685a1fd16a5ec47fbcaa98f9934038b4d2555",
+  "scripts/t8_prepare_overlay.py": "12e07e6bf9647b9457ec13b833aa4e2c86ca6e517900dece27dd69654c07406e",
+  "tests/e1_b5/close_regressions.py": "da13e57dcb61d1d79da19776160edd3e22b247b0c4970f7625001f713048cc6a",
+  "tests/e1_b5/queue.cpp": "129fe3187ca6894ae52e2f84bddfbc3c454ac493f8f3b9427d18309aeaf1b41e",
+  "tests/e1_b5/bridge_filter.c": "03144d758027e107996cdd33c453709348c479f617da0507254d8217efbf80de",
+  "tests/e1_b5/run.py": "eb2be515eebee74a00b9a94431c07dc21ee26404966e000d754ebc61ab19821a",
+  "tests/e1_b5/affinity.c": "99db46e9a8b02ed3ca8e7216a664cd06bf4835c65bbc0615a3cd59b177e09731",
+  "tests/e1_b5/review_regressions.py": "5c39d7e8b12904ffce65608c32bb900a00cfe1220caa424f5f9f07705e69681b",
+  "tests/e1_b5/affinity_mock/switch.h": "9ff75272f4f087e463ef39f99906c1c35ba8d984ad781bb94738a537beee6247"
+}

@@ -1,0 +1,10 @@
+lift_nro_io.c
+/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_nro_io.c:753:13: warning: 'trace_write_tail' defined but not used [-Wunused-function]
+  753 | static void trace_write_tail(const LiftTraceRecord *record, void *context) {
+      |             ^~~~~~~~~~~~~~~~
+/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_nro_io.c:696:13: warning: 'trace_write_full' defined but not used [-Wunused-function]
+  696 | static void trace_write_full(uint64_t seq, const char *line, size_t len, void *context) {
+      |             ^~~~~~~~~~~~~~~~
+linking 09-ME1-videocore-2c0-profile-oom.elf
+libgcc: patched 5 guarded SME/GCS instructions
+built ... 09-ME1-videocore-2c0-profile-oom.nro

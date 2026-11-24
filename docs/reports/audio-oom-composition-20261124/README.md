@@ -1,0 +1,9 @@
+# Composicion audio + diagnostico OOM sobre 08
+
+Fuentes 513567a10bc36a10954e9a24e1750cf39105bba3, que contiene d8226128 y tiene por base b7c80611. Sin GC ni runtime nativo experimental. No se ha construido ni publicado NRO.
+
+Biblioteca: `/home/icasula/e2-oom-library-20261124/libshadps4_videocore_sw2.a`, 155096468 bytes, SHA-256 `6d48bc27344446e640311d14283800ad228327671154293ce739647fe4f62ca9`. Composicion reproducible con `scripts/e2_compose_oom_library.py` y los argumentos reflejados en el manifiesto. Base exacta de 08 `8d418b9ac20c68afa22caec9e26a2946556a2756e23da93a68ed3a8212ce1a2b`; dos objetos recompilados con los flags O2 de 5047, los demas 183 identicos, incluidos backend HUD y rasterizer #5047. `library-manifest.json` contiene SHA de cada miembro de antes y despues, hashes de las fuentes y comandos completos. No hay cambios de headers/layouts en la composicion.
+
+Whole-archive enlazado como bank ELF SHA-256 `a31591ea7e4b6cdcdc0d96e7c165f02f669ea72f35ab02a33817983e3ef6a3ef`, cero simbolos indefinidos; objetos nuevos sin instrucciones ISA prohibidas. Siete objetos runtime ME1_AUDIO=1 compilados devkitA64 e inspeccionados; el build ID usado ahi es una fixture, no un identificador de artefacto.
+
+La puerta QEMU ejecuta CPU/runtime host con VC_MOCK=1 y ME1_AUDIO desactivado: no ejecuta renderer Switch, diagnostico OOM Vulkan ni backend audio Switch. Usa corpus 466 e imagen de 08; las cuatro diferencias del arnes estan inventariadas en `source-copy-audit.json`. PID, comando, log y criterio estan en `composition.json`; el arnes monitoriza procesos ajenos y termina cuando abre IME o tras 1200 segundos. Resultado PASS: IME abierto a 503,713 s, 3196 flips, sin procesos QEMU ajenos ni UNMAPPED/BAD_FREE/STACK_CHK. El arnes detuvo la ejecucion deliberadamente al IME (codigo 124). Log ext4 y hash en `qemu-audit.json`; comando y resultado completos en `qemu-result.json`.

@@ -1,0 +1,10 @@
+{
+  "identical_files": 293,
+  "harness_overlays": [
+    "runtime/host/main.c",
+    "runtime/switch/source/lift_dispatch.c",
+    "runtime/switch/source/lift_hle_io.c",
+    "runtime/bare/gnm/gnm_driver.c"
+  ],
+  "extra_files": []
+}

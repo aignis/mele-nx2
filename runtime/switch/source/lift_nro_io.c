@@ -23,6 +23,14 @@
 #include "lift_trace_ring.h"
 #include "lift_trace_stats.h"
 #include "lift_diag.h"
+#include "lift_session.h"
+#ifdef ME1_AUDIO
+extern void lift_audio_session_sample(uint64_t ms, int final);
+#endif
+#ifdef LIFT_BUILD_ID
+#error LIFT_BUILD_ID must come from the generated header
+#endif
+#include <lift_build_identity.h>
 #ifdef LIFT_JOB_MEMORY
 #include "lift_job_memory.h"
 #endif
@@ -479,23 +487,36 @@ void lift_perf_dump(void) {
  * fsdevMountSdmc must NOT be treated as fatal: open first, mount only if the open fails, and fall
  * back to /switch/ in case the root is the problem.  Failures are reported with errno / Result. */
 void lift_log_open_sd(const char *path) {
+    static int session_attempted;
+    if (!__atomic_exchange_n(&session_attempted,1,__ATOMIC_ACQ_REL)) {
+        uint64_t a=randomGet64(), b=randomGet64();
+        if (!lift_session_start("sdmc:/" LIFT_STR(LIFT_NAME) ".partial",LIFT_BUILD_ID,a,b)) {
+            (void)fsdevMountSdmc();
+            if (!lift_session_start("sdmc:/" LIFT_STR(LIFT_NAME) ".partial",LIFT_BUILD_ID,a,b))
+                svcOutputDebugString("LIFT_SESSION_BEGIN_FAILED",25);
+        }
+#ifdef LIFT_VIDEOCORE
+        if (!lift_session_attach_path("sdmc:/me1/t8-upstream.log"))
+            svcOutputDebugString("LIFT_SESSION_UPSTREAM_FAILED",28);
+#endif
+    }
     if (!lift_diag_enabled()) return;
     char m[96];
-    int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_APPEND, 0666);
     if (fd < 0) {
         int e = errno;
         Result rc = fsdevMountSdmc();
         snprintf(m, sizeof m, "LIFT_SD_OPEN_FAIL errno=%d mount_rc=0x%x", e, (unsigned)rc);
         lift_early_mark(m);
-        fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+        fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_APPEND, 0666);
     }
     if (fd < 0) {
         int e = errno;
         snprintf(m, sizeof m, "LIFT_SD_OPEN_FAIL2 errno=%d, trying sdmc:/switch/", e);
         lift_early_mark(m);
-        fd = open("sdmc:/switch/" LIFT_STR(LIFT_NAME) ".log", O_WRONLY | O_CREAT | O_TRUNC, 0666);
+        fd = open("sdmc:/switch/" LIFT_STR(LIFT_NAME) ".log", O_WRONLY | O_CREAT | O_TRUNC | O_APPEND, 0666);
     }
-    if (fd >= 0) { ring_lock(); g_sd_fd = fd; ring_unlock(); lift_log_flush(); lift_early_mark("LIFT_SD_LOG_OPEN"); }
+    if (fd >= 0) { ring_lock(); g_sd_fd = fd; ring_unlock(); lift_session_attach_log(fd); lift_log_flush(); lift_early_mark("LIFT_SD_LOG_OPEN"); }
     else lift_early_mark("LIFT_SD_LOG_FAIL (only .partial + debug string)");
 }
 
@@ -807,10 +828,16 @@ static uint64_t g_prev[DIAG_SLOTS];
 
 static void sampler_main(void *arg) {
     (void)arg;
-    unsigned sec = 0, same = 0;
+    unsigned sec = 0, same = 0, profile_sec = 0;
     unsigned prev_hle = 0;
     while (__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) {
+        if ((profile_sec++ % 5u) == 0)
+            (void)lift_profile_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
+#ifdef ME1_AUDIO
+        lift_audio_session_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
+#endif
         svcSleepThread(1000000000ll);
+        if (!__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) break;
         if (!lift_diag_enabled()) continue;
         sec++;
         uint64_t blocks[DIAG_SLOTS], last_blocks[DIAG_SLOTS], total = 0;
@@ -862,6 +889,13 @@ static void sampler_main(void *arg) {
         fflush(stdout);
         lift_log_flush();
     }
+#ifdef ME1_AUDIO
+    lift_audio_session_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 1);
+#endif
+}
+
+void lift_profile_final(void) {
+    (void)lift_profile_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 1);
 }
 
 void lift_sampler_stop(void) {
@@ -872,15 +906,20 @@ void lift_sampler_stop(void) {
 }
 
 int lift_sampler_start(void) {
-#ifdef LIFT_NOLOG
+#if defined(LIFT_NOLOG) && !defined(ME1_AUDIO) && !defined(LIFT_VIDEOCORE)
     LIFT_DIAG_PRINTF("LIFT_NOLOG no sampler, no trace ring; crumbs every %u dispatches / %u HLE\n",
            LIFT_NOLOG_BLOCKS, LIFT_NOLOG_HLE);
     lift_log_flush();
     return 0;
 #endif
     __atomic_store_n(&g_sampler_run, 1, __ATOMIC_RELAXED);
-    if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x200000, 0x2C, -2))) return -1;
-    return R_SUCCEEDED(threadStart(&g_sampler)) ? 0 : -2;
+    if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x200000, 0x2C, -2))) {
+        __atomic_store_n(&g_sampler_run, 0, __ATOMIC_RELAXED); return -1;
+    }
+    if (R_FAILED(threadStart(&g_sampler))) {
+        __atomic_store_n(&g_sampler_run, 0, __ATOMIC_RELAXED); threadClose(&g_sampler); return -2;
+    }
+    return 0;
 }
 
 /* Demonstrates the directory rejection on the real SD (one LIFT_FIOS_SELFCHECK line each): the /app0/ root

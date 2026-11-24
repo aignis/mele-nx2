@@ -5,6 +5,7 @@
 #include "lift_diag.h"
 #ifdef ME1_AUDIO
 #include "lift_audio_sw2.h"
+#include "lift_audio_diag.h"
 #include "lift_audio_core.h"
 #endif
 
@@ -553,7 +554,21 @@ static int audio_slot(uint64_t h) {
 static int audio_valid_len(uint32_t n) { return n >= 256 && n <= 2048 && n % 256 == 0; }
 static int audio_valid_type(uint32_t t) { return t <= 8 || t == 14 || t == 126 || t == 127; }
 
-static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize) {
+#ifdef ME1_AUDIO
+static uint64_t audio_send(unsigned slot,uint64_t ptr,uint8_t *guest,uint64_t size) {
+ AudioPort *p=&audio_ports[slot];
+ if(!ptr){lift_audio_diag_add(slot,AD_DRAIN,1);lift_audio_drain();return 0;}
+ unsigned fmt=p->param&0xffu,channels=lift_audio_channels(fmt),bytes=lift_audio_sample_bytes(fmt);
+ lift_audio_diag_add(slot,AD_OFFERED,p->len);
+ if(!channels){lift_audio_diag_add(slot,AD_DROP_FORMAT,p->len);return 0;}
+ if(p->freq!=48000){lift_audio_diag_add(slot,AD_DROP_FREQ,p->len);return 0;}
+ if(!audio_valid_len(p->len)){lift_audio_diag_add(slot,AD_DROP_LEN,p->len);return 0;}
+ if(!gok(size,ptr,(uint64_t)p->len*channels*bytes)){lift_audio_diag_add(slot,AD_DROP_PTR,p->len);return ME1_AUDIO_ERROR_INVALID_POINTER;}
+ lift_audio_submit_port(slot,guest+ptr,p->len,fmt,p->volume);return 0;
+}
+#endif
+
+static uint64_t audio_call_impl(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize) {
     const uint64_t rdi = a[5], rsi = a[4], rdx = a[3], rcx = a[2];
     if (is(name, "sceAudioOutInit")) { audio_inited = 1; return 0; }
     if (is(name, "sceAudioOutOpen")) {             /* (userId, type, index, len, freq, param) */
@@ -571,9 +586,12 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
             audio_ports[i] = (AudioPort){.used=1,.type=type,.index=index,.len=len,.freq=freq,.param=param};
 #ifdef ME1_AUDIO
             for (unsigned ch=0;ch<8;ch++) audio_ports[i].volume[ch]=32768;
-            (void)lift_audio_open();
+            int ready=lift_audio_open();
+            lift_audio_diag_open((unsigned)i,param&0xffu,freq,len,ready);
 #endif
+#ifndef ME1_AUDIO
             fprintf(stderr,"LIFT_AUDIO open handle=%llu param=0x%x fmt=%u len=%u\n",(unsigned long long)(AUDIO_HANDLE_FLAG | ((uint64_t)type << 16) | (uint64_t)i),param,param&0xffu,len);
+#endif
             return AUDIO_HANDLE_FLAG | ((uint64_t)type << 16) | (uint64_t)i;
         }
         return ME1_AUDIO_ERROR_PORT_FULL;
@@ -588,16 +606,16 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
             memcpy(&h, guest + rdi + 16ull * i, 8);
             const int hs = audio_slot(h);
             if (hs < 0) return ME1_AUDIO_ERROR_INVALID_PORT;
+#ifdef ME1_AUDIO
+            lift_audio_diag_add((unsigned)hs,AD_OUTPUTS,1);
+            if(!audio_ports[hs].used)lift_audio_diag_add((unsigned)hs,AD_ERRORS,1);
+#endif
             if (!audio_ports[hs].used) return ME1_AUDIO_ERROR_NOT_OPENED;
             if (i == 0) first = audio_ports[hs].len;
 #ifdef ME1_AUDIO
             AudioPort *port=&audio_ports[hs]; uint64_t ptr; memcpy(&ptr,guest+rdi+16ull*i+8,8);
-            unsigned fmt=port->param&0xffu, channels=lift_audio_channels(fmt), bytes=lift_audio_sample_bytes(fmt);
-            if (!ptr) lift_audio_drain();
-            else if (channels && port->freq==48000 && audio_valid_len(port->len)) {
-                if (!gok(gsize,ptr,(uint64_t)port->len*channels*bytes)) return ME1_AUDIO_ERROR_INVALID_POINTER;
-                lift_audio_submit((const int16_t *)(const void *)(guest+ptr),port->len,fmt,port->volume);
-            }
+            (void)port;
+            uint64_t rc=audio_send((unsigned)hs,ptr,guest,gsize);if(rc){lift_audio_diag_add((unsigned)hs,AD_ERRORS,1);return rc;}
 #endif
         }
         return first;
@@ -619,17 +637,18 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
     if (is(name, "sceAudioOutOutput")) {           /* (port, samples): silent, returns at once */
         if (rsi == 0) {
 #ifdef ME1_AUDIO
-            lift_audio_drain();
+            lift_audio_diag_add((unsigned)slot,AD_DRAIN,1);lift_audio_drain();
 #endif
             return 0;
         }
-        if (g_strict && !gok(gsize, rsi, 1)) return ME1_AUDIO_ERROR_INVALID_POINTER;
+        if (g_strict && !gok(gsize, rsi, 1)) {
 #ifdef ME1_AUDIO
-        unsigned fmt=p->param&0xffu, channels=lift_audio_channels(fmt), bytes=lift_audio_sample_bytes(fmt);
-        if (channels && p->freq==48000 && audio_valid_len(p->len)) {
-            if (!gok(gsize,rsi,(uint64_t)p->len*channels*bytes)) return ME1_AUDIO_ERROR_INVALID_POINTER;
-            lift_audio_submit((const int16_t *)(const void *)(guest+rsi),p->len,fmt,p->volume);
+            lift_audio_diag_add((unsigned)slot,AD_OFFERED,p->len);lift_audio_diag_add((unsigned)slot,AD_DROP_PTR,p->len);
+#endif
+            return ME1_AUDIO_ERROR_INVALID_POINTER;
         }
+#ifdef ME1_AUDIO
+        uint64_t rc=audio_send((unsigned)slot,rsi,guest,gsize);if(rc)return rc;
 #endif
         return p->len;                             /* samples consumed (never negative) */
     }
@@ -661,6 +680,23 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
     return 0;   /* SetMixLevel / SetHeadphoneOutMode / ... */
 }
 
+static uint64_t audio_call(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size) {
+#ifdef ME1_AUDIO
+ int p=audio_slot(a[5]);unsigned slot=p<0?AUDIO_DIAG_OTHER:(unsigned)p;
+ if(is(name,"sceAudioOutOutputs"))slot=AUDIO_DIAG_OTHER;
+ if(is(name,"sceAudioOutOutput"))lift_audio_diag_add(slot,AD_OUTPUT,1);
+ if(is(name,"sceAudioOutOutputs"))lift_audio_diag_add(AUDIO_DIAG_OTHER,AD_OUTPUTS,1);
+#endif
+ uint64_t rc=audio_call_impl(name,a,guest,size);
+#ifdef ME1_AUDIO
+ if((uint32_t)rc&0x80000000u) {
+   if(is(name,"sceAudioOutOpen")){slot=AUDIO_DIAG_OTHER;lift_audio_diag_open(slot,(unsigned)a[11]&255u,(unsigned)a[10],(unsigned)a[2],-1);}
+   lift_audio_diag_add(slot,AD_ERRORS,1);
+ }
+#endif
+ return rc;
+}
+
 /* localeconv(): C-locale struct lconv (FreeBSD/Orbis layout: ten char* then the char fields at CHAR_MAX) in the
  * libc scratch area of the guest (LIBC_TABLES_OFF 0x0C000000 + 0x3800, unused by the bare shims). Without it the
  * import returned a stale register (code bytes as a pointer) and _fn_0x43b060 crashed after the character-creation
@@ -682,7 +718,11 @@ int me1_io_hle(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gue
     if (starts_with(name, "scePad")) { *ret = pad_call(name, a, guest, guest_size); return 1; }
     if (starts_with(name, "sceUserService")) { *ret = user_call(name, a, guest, guest_size); return 1; }
     if (starts_with(name, "sceAudioOut")) { *ret = audio_call(name, a, guest, guest_size); return 1; }
+    #ifdef ME1_AUDIO
+    if (starts_with(name, "sceAudio3d")) lift_audio_diag_3d(name);
+#else
     if (starts_with(name, "sceAudio3d")) { static unsigned seen; if (!__atomic_exchange_n(&seen,1,__ATOMIC_RELAXED)) fprintf(stderr,"LIFT_AUDIO Audio3d first=%s\n",name); }
+#endif
     if (starts_with(name, "sceIme")) return ime_call(name, a, guest, guest_size, ret);
     return 0;
 }

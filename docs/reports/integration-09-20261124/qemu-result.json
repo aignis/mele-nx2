@@ -1,0 +1,53 @@
+{
+  "contaminated_pids": [],
+  "mode": 1,
+  "returncode": 124,
+  "ime_seconds": 622.746786,
+  "ime_data": {
+    "blocks": 485016,
+    "flips": 3095,
+    "fast_calls": 59796046
+  },
+  "samples": 622,
+  "blocks": 483994,
+  "flips": 3093,
+  "fast_calls": 59774109,
+  "sample_span_s": 620.999921192,
+  "blocks_per_s": 778.7939796702028,
+  "flips_per_s": 4.9806769605751855,
+  "seconds": 623.0970523340002,
+  "failures": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0
+  },
+  "command": [
+    "qemu-aarch64-static",
+    "-cpu",
+    "max",
+    "-E",
+    "ME1_ENTRY=0x80",
+    "-E",
+    "ME1_YIELD_QUOTA=4096",
+    "-E",
+    "ME1_HLE_LIMIT=0",
+    "-E",
+    "ME1_STOP_AT_PLACEHOLDER=0",
+    "-E",
+    "ME1_HEAP_ALLOC=1",
+    "-E",
+    "ME1_RENDER_STATS=0",
+    "-E",
+    "ME1_SAMPLE_MS=1000",
+    "-E",
+    "ME1_CROSS_PERIODIC=1",
+    "-E",
+    "ME1_FAST_HLE=1",
+    "-E",
+    "ME1_FAST_TIER2=0",
+    "-E",
+    "ME1_GUEST_IMAGE=/home/icasula/e2-09-qemu-gate-20261124/formal-run/gate/0/guest_image.bin",
+    "/home/icasula/e2-09-qemu-gate-20261124/formal-run/gate/0/lift-host"
+  ],
+  "log_sha256": "b289bd44156251e78b7667b880589057ca0adda4b6f3fec0177a6087cb02e9de"
+}

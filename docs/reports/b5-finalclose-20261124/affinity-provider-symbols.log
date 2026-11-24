@@ -1,0 +1,4 @@
+0000000000000300 T lift_2c0_bind
+00000000000002e8 T lift_2c0_bind_role
+0000000000000260 T lift_2c0_set_fatal_sink
+00000000000002a0 T lift_2c0_snapshot

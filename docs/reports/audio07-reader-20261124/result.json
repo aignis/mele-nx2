@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-24T10:33:34.984610+00:00",
+  "reader_checks_log": "reader-checks.log",
+  "reader_checks_exit_code": 0,
+  "prior_component_suite": "tests/e1_audio_diag/run.sh PASS after initial reader implementation: diagnostic HLE/backend; OFF 402 checks; ISA; no inherited cadence test",
+  "latest_scope": "subsequent schema records field checked by reader/snapshot/C++ ABI tests and devkitA64 ISA",
+  "timing_test": "test_core.c:42 not run; two earlier failures retained for independent investigation",
+  "integration_owner": "E2 connects reader to existing sink; no duplicate sink, no NRO or integration"
+}

@@ -1,0 +1,8 @@
+TOTAL 117
+USES
+['src/video_core/page_manager.cpp', 'USES']
+['src/video_core/texture_cache/texture_cache.cpp', 'USES']
+['src/video_core/renderer_vulkan/vk_shader_hle.cpp', 'USES']
+['src/video_core/renderer_vulkan/vk_rasterizer.cpp', 'USES']
+['src/video_core/amdgpu/liverpool.cpp', 'USES']
+['src/video_core/buffer_cache/buffer_cache.cpp', 'USES']

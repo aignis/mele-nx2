@@ -1,0 +1,19 @@
+{
+  "source_commit": "513567a10bc36a10954e9a24e1750cf39105bba3",
+  "audio_source": "d82261283b8f2c72aa7a573b33726e04549eb7d5",
+  "renderer_base_08": "8d418b9ac20c68afa22caec9e26a2946556a2756e23da93a68ed3a8212ce1a2b",
+  "archive_sha256": "6d48bc27344446e640311d14283800ad228327671154293ce739647fe4f62ca9",
+  "archive_bytes": 155096468,
+  "whole_archive_bank_sha256": "a31591ea7e4b6cdcdc0d96e7c165f02f669ea72f35ab02a33817983e3ef6a3ef",
+  "qemu_pid": 100494,
+  "qemu_log": "/home/icasula/e2-oom-composition-20261124/formal-run/gate/0/qemu.log",
+  "qemu_run_command": [
+    "python3",
+    "/home/icasula/e2-audio-diagnostic-source/scripts/e2_t8b_gate_run.py",
+    "/home/icasula/e2-oom-composition-20261124",
+    "formal-run"
+  ],
+  "host_gate_build_json": "/home/icasula/e2-oom-composition-20261124/build.json",
+  "qemu_scope": "host CPU/runtime; VC_MOCK=1; ME1_AUDIO disabled; not Switch renderer and not audio backend",
+  "qemu_end_condition": "IME opened or 1200 seconds, with exclusivity and no UNMAPPED/BAD_FREE/STACK_CHK"
+}

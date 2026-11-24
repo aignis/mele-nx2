@@ -98,7 +98,7 @@ ifeq ($(GFX),1)
 TARGET := $(GFX_TARGET)
 BUILD := build-$(TARGET)
 ifeq ($(GFX_BACKEND),videocore)
-GFX_O := lift_render_job.o lift_videocore_bridge.o lift_videocore_stubs.o
+GFX_O := lift_render_job.o lift_videocore_bridge.o lift_videocore_stubs.o lift_profile_integration.o
 else
 GFX_O := lift_render_job.o lift_gfx.o overlay.o me1_replay.o ouncevk_channel_tap.o shadps4_formats.o liverpool_to_vk.o number_utils.o shadps4_tiling.o amdgpu_tiling.o shadps4_rt.o
 endif
@@ -122,10 +122,10 @@ export OUTPUT := $(CURDIR)/$(TARGET)
 export TOPDIR := $(CURDIR)
 export VPATH := $(CURDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
 export DEPSDIR := $(CURDIR)/$(BUILD)
-export OFILES_SRC := $(MAIN_O) guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o $(IO_HLE_O) sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_spin_yield.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+export OFILES_SRC := $(MAIN_O) guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o $(IO_HLE_O) sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_2c0.o lift_spin_yield.o lift_nro_io.o lift_session.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
 export GFX
 export GFX_TARGET
-export OFILES := $(MAIN_O) guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o $(IO_HLE_O) sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_spin_yield.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+export OFILES := $(MAIN_O) guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o $(IO_HLE_O) sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_2c0.o lift_spin_yield.o lift_nro_io.o lift_session.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
 export CFLAGS := $(CFLAGS) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
 export LDFLAGS := $(LDFLAGS)
 export LIBS := $(LIBS)
@@ -153,10 +153,12 @@ $(BUILD): gcnlib
 endif
 $(BUILD): $(CORPUS_RSP)
 	@[ -d $@ ] || mkdir -p $@
+	@python3 $(ROOT)/scripts/lift_session_build.py prepare --header $(CURDIR)/$(BUILD)/lift_build_identity.h
 	@$(MAKE) --no-print-directory -C $@ -f $(CURDIR)/Makefile.runtime-lift
 dist: $(BUILD)
 	@mkdir -p $(ROOT)/dist
 	@cp $(TARGET).nro $(ROOT)/dist/$(TARGET).nro
+	@python3 $(ROOT)/scripts/lift_session_build.py manifest --header $(CURDIR)/$(BUILD)/lift_build_identity.h --nro $(ROOT)/dist/$(TARGET).nro --elf $(if $(filter 1,$(GFX)),$(CURDIR)/$(BUILD)/$(TARGET)-nx2.elf,$(CURDIR)/$(TARGET).elf) --output $(ROOT)/dist/$(TARGET).build.json
 else
 TOPDIR := $(abspath $(CURDIR)/..)
 ROOT := $(abspath $(TOPDIR)/../..)
@@ -164,11 +166,11 @@ OUTPUT := $(TOPDIR)/$(TARGET)
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
 LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs $(LINK_GC_FLAG) -g $(ARCH) -Wl,-Map,$(TARGET).map
 VPATH := $(TOPDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/runtime/bare/ooz $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
-OFILES_SRC := $(MAIN_O) guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o $(IO_HLE_O) sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_spin_yield.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
-OFILES := $(MAIN_O) guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o $(IO_HLE_O) sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_spin_yield.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+OFILES_SRC := $(MAIN_O) guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o $(IO_HLE_O) sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_2c0.o lift_spin_yield.o lift_nro_io.o lift_session.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+OFILES := $(MAIN_O) guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o $(IO_HLE_O) sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_2c0.o lift_spin_yield.o lift_nro_io.o lift_session.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
 OFILES += $(GFX_O) $(HEAP_O)
 ifeq ($(ME1_AUDIO),1)
-OFILES += lift_audio_sw2.o lift_audio_core.o
+OFILES += lift_audio_sw2.o lift_audio_core.o lift_audio_diag.o lift_audio_session.o
 CFLAGS += -DME1_AUDIO
 endif
 ifeq ($(GFX):$(GFX_BACKEND):$(CEILING_SINK),1:videocore:0)
@@ -180,7 +182,7 @@ OFILES += lift_ceiling.o
 CFLAGS += -DLIFT_CEILING_SINK
 endif
 OFILES := $(filter-out $(DROP_O),$(OFILES))
-INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
+INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(CURDIR) -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
 LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
 LIBS := -lkaihen -lvulkan -lnx
 LDFLAGS += @$(CORPUS_RSP)
@@ -258,6 +260,7 @@ ifeq ($(GFX):$(GFX_BACKEND),1:videocore)
 $(OUTPUT).elf: $(VIDEOCORE_LIB)
 endif
 $(OUTPUT).elf: $(OFILES)
+lift_nro_io.o: $(CURDIR)/lift_build_identity.h
 shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c $(TOPDIR)/Makefile.runtime-lift
 	@grep -q '^void _shim_' $<
 	@$(CC) $(CFLAGS) -w -c $< -o $(CURDIR)/$@

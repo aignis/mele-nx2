@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-24T10:25:34.798784+00:00",
+  "command": [
+    "bash",
+    "/home/icasula/e1-console-crash/tests/e1_audio_diag/run.sh"
+  ],
+  "exit_code": 0,
+  "timing_suite": "tests/e2_audio/run.sh failed twice earlier at test_core.c:42 (wall-time window); not rerun or relaxed",
+  "sink": "reader/sink binding pending Investigator design; callback formatter tested, no persistent output claimed"
+}
