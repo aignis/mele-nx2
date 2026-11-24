@@ -190,6 +190,8 @@ import t8_gc_g1g2_overlay; t8_gc_g1g2_overlay.apply(u, root, save, switch)
 import t8_gc_g3_overlay; t8_gc_g3_overlay.apply(u, root, save, switch)
 import t8_gc_g4_overlay; t8_gc_g4_overlay.apply(u, root, save, switch)
 import t8_gc_preventive_overlay; t8_gc_preventive_overlay.apply(u, root, save, switch)
+import t8_gc_trace_overlay; t8_gc_trace_overlay.apply(u, root, save, switch)
+shutil.copy2(project/"runtime/switch/source/lift_trace_sink.h",inc/"lift_trace_sink.h")
 generate(u,save)
 (root/'switch-host-bridges.patch').write_text(''.join(patch))
 

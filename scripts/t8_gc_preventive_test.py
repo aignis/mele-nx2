@@ -293,9 +293,12 @@ compared_bytes = sum(compared_rows)
 assert evicted_bytes >= 0x18000, f"evicted bytes {evicted_bytes}"
 assert omitted_bytes >= 0x260000, f"omitted bytes {omitted_bytes}"
 assert compared_bytes == 0x10000, f"compared bytes {compared_bytes}"
+run([sys.executable, project / "scripts/t8_gc_trace_verify.py", str(run_dir)], "trace-verify")
+trace_result = json.loads((run_dir / "trace-verify.json").read_text())
 
 result = {
     "pass": True,
+    "trace": trace_result,
     "evicted_bytes": evicted_bytes,
     "omitted_bytes": omitted_bytes,
     "compared_bytes": compared_bytes,

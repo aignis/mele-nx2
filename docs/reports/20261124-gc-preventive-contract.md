@@ -3,7 +3,7 @@
 Contrato de contadores que el GC preventivo publica por submit (por `OnSubmit`, un tick).
 Unidad de tick: `gc_tick` se incrementa una vez por `OnSubmit`. Commit de la implementación
 del filtro: f8588dd9 (+ el commit de propagación de `dma_exposed` en JoinOverlap); la
-telemetría que lo transporta es la traza 5b (esquema versionado aparte).
+telemetría que lo transporta es la traza 5b (esquema v3 aparte: docs/reports/20261124-gc-5b-schema.md).
 
 ## 1. Antigüedad (age)
 
@@ -42,10 +42,9 @@ Las omisiones se descuentan antes de `--max_deletions`: no gastan cuota.
 
 - Unidad: número y bytes de buffers marcados `dma_exposed` por submit (buffer absorbido por
   `JoinOverlap` hereda la marca). Un buffer `dma_exposed` se trata como sucio siempre.
-- La contabilidad de cada fusión (bytes absorbidos por buffer, tamaño final y orden de
-  creación/liberación para observar el pico) está en el esquema 5b v2
-  (`docs/reports/20261124-gc-5b-schema.md`, sección "JoinOverlap: bytes absorbidos, tamaño
-  final y pico de fusión").
+- La contabilidad de cada fusión (absorción lógica JOIN_OVERLAP y liberación física
+  BUFFER_DESTROY diferida, suma absorbida, cobertura final y orden para observar el pico)
+  está en el esquema 5b v3 (docs/reports/20261124-gc-5b-schema.md).
 
 ## 6. Reconstrucción de un limpio
 
