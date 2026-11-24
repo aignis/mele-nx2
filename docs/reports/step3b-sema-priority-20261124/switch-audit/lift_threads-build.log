@@ -1,0 +1,7 @@
+/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_threads.c: In function 'me1_thread_detach':
+/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_threads.c:428:2: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  428 |  if(idx<0 || idx>=THREAD_MAX)return -1;lift_mutex_lock(&thread_lock);
+      |  ^~
+/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_threads.c:428:40: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  428 |  if(idx<0 || idx>=THREAD_MAX)return -1;lift_mutex_lock(&thread_lock);
+      |                                        ^~~~~~~~~~~~~~~

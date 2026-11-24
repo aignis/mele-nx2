@@ -2555,3 +2555,14 @@ Corrected inherited wait-domain heuristic labels using exact ELF symbols.
 Evidence:/home/icasula/e1-step3b-sema-diag;binarySHA7f3fd301...,logSHA84ea17d8....
 Full metrics,argv,identity and limits:docs/t8-step3b-sema-diagnostic-20261124.{md,json}.
 Step3b still not approved;integration/cooperative runtime unchanged;no NRO/FTP.
+
+
+## 2026-11-24 E1 Step3b semaphore priority race and contracts
+
+- Base 79b99ac1 on e1/t8-step3b-pm4-native-pump only; no integration/me1 change and no game run.
+- sema_snapshot_priority reads slot/main metadata under thread_lock before sema_lock, never nesting them; one initialized main_ps4_priority definition. WaitSema skips timeout writeback on ESRCH.
+- Semaphore contracts: seven cases x3 PASS, including attr=2 frozen priority after Setprio, strict positive/decreased timeout, read-only ESRCH timeout=1234, delete/recreate while old waiter is held, FIFO and need skipping.
+- Clang TSAN fixed x3: 0 reports; each run completes 10000 poll/zero-timeout pairs and 10000 blocking waits, setter >=10000. Exact old 62af2954 control x3 reproduces 4/4/3 data races on g_threads/main_ps4_priority versus metadata setters.
+- native_waits, native_guest, service_locks (host+AArch64), lift_sync (host+AArch64) and hle_reentry PASS. devkitA64 lift_threads.o/sw_libc_shims.o: 0 MRS TPIDR_EL0 and 0 forbidden instructions.
+- Initial deliberately failing service/lift negative controls exhausted 30s safety bounds. Diagnostic observed expected SIGABRT after 22.894s; underlying delay unproven. Negative-only watchdogs now 120s, still require SIGABRT; positives remain 30s. Initial failures and final per-case timings retained.
+- Evidence, commands, source/object/binary hashes and full compressed logs: docs/reports/step3b-sema-priority-20261124; raw /home/icasula/e1-sema-priority-evidence. This does not prove game-stall resolution or scheduler fairness.

@@ -2322,7 +2322,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             uint32_t us = 0, *tp = NULL;
             if (rdx) { if (!gok(rdx, 4)) return 0x8002000eull; __builtin_memcpy(&us, guest + rdx, 4); tp = &us; }
             int rc = me1_sema_wait_full((int)rdi, (int)(int32_t)rsi, tp, 64);
-            if (tp && lift_wait_concurrent()) __builtin_memcpy(guest + rdx, &us, 4);
+            if (tp && lift_wait_concurrent() && (uint32_t)rc != 0x80020003u) __builtin_memcpy(guest + rdx, &us, 4);
             return (uint32_t)rc;
         }
         if(lift_wait_concurrent() && me1_sema_wait_ns) {

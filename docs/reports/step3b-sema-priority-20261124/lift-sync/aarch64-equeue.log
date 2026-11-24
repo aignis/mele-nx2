@@ -1,0 +1,11 @@
+[eq2] create h=0xea00 name=flipQueue
+[eq2] create h=0xea01 name=flipQueue
+[vo2] Open handle=1 labels=0x100000
+[eq2] AddFlipEvent eq=0xea00 handle=1 udata=0xabc
+[eq2] AddFlipEvent eq=0xea01 handle=1 udata=0xdef
+[vo2] RegisterBuffers slot=0 addr=0xb520000 group=0 1920x1080 pitch=1920
+[vo2] RegisterBuffers slot=1 addr=0xbd09000 group=0 1920x1080 pitch=1920
+[eq2] AddVblankEvent eq=0xea00 handle=1 udata=0x55
+equeue: 73/73 checks passed, timeout 3.1 ms, vblank wait 15.1 ms, yields 27301
+PASSED
+LIFT_EQUEUE_DEADLOCK eq=0xea00 name=flipQueue events=0: infinite wait, nothing can trigger

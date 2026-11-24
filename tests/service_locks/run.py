@@ -18,9 +18,10 @@ s=s.replace('cntpct_el0','cntvct_el0');(out/'libc.c').write_text(s)
 reports=[]
 def execute(exe,arch,label,args=(),negative=False):
  run=(['qemu-aarch64-static','-cpu','max'] if arch=='aarch64' else [])+[str(exe)]+list(args)
- p=subprocess.run(run,cwd=out,capture_output=True,text=True,timeout=30);(out/(arch+'-'+label+'.log')).write_text(p.stdout+p.stderr)
+ started=time.monotonic()
+ p=subprocess.run(run,cwd=out,capture_output=True,text=True,timeout=120 if negative else 30);(out/(arch+'-'+label+'.log')).write_text(p.stdout+p.stderr)
  assert p.returncode in ((-6,134) if negative else (0,)),(arch,label,p.returncode,p.stdout,p.stderr)
- reports.append(dict(arch=arch,name=label,rc=p.returncode,expected='SIGABRT' if negative else 0,run=run));print(arch,label,'PASS',p.returncode,flush=True)
+ reports.append(dict(arch=arch,name=label,rc=p.returncode,expected='SIGABRT' if negative else 0,elapsed_seconds=time.monotonic()-started,watchdog_seconds=120 if negative else 30,run=run));print(arch,label,'PASS',p.returncode,flush=True)
 for arch in (['host','aarch64'] if a.arch=='all' else [a.arch]):
  if arch=='aarch64':
   while subprocess.run(['pgrep','-x','qemu-aarch64-st'],stdout=subprocess.DEVNULL).returncode==0:

@@ -1,0 +1,397 @@
+[
+  {
+    "arch": "host",
+    "name": "services",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.020029170000270824,
+    "watchdog_seconds": 30,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-services"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-scePthreadJoin",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.007416514999931678,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-services",
+      "scePthreadJoin"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-sceKernelWaitSema",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.006406925000192132,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-services",
+      "sceKernelWaitSema"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-scePthreadMutexLock",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.01367323500016937,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-services",
+      "scePthreadMutexLock"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-scePthreadCondWait",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.006811921000917209,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-services",
+      "scePthreadCondWait"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-sceKernelWaitEventFlag",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.3570325180007785,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-services",
+      "sceKernelWaitEventFlag"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-sceKernelUsleep",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.027209938001760747,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-services",
+      "sceKernelUsleep"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-__cxa_guard_acquire",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.03277328799958923,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-services",
+      "__cxa_guard_acquire"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "retained-service",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 21.098919369000214,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-retained-service"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "unlocked-fd-lifetime",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 20.942770407000353,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-unlocked-fd"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "threads",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.007851398999264347,
+    "watchdog_seconds": 30,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-threads"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "threads-held-join",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.21219122000002244,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-threads",
+      "join"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "threads-held-wait",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.0743931410015648,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-threads",
+      "wait"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "threads-held-yield",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.10969557699900179,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-threads",
+      "yield"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "locking-sampler",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.1251805850006349,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/host-locking-sampler"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "services",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.12932415599971137,
+    "watchdog_seconds": 30,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-services"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "held-scePthreadJoin",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.8044447140000557,
+    "watchdog_seconds": 120,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-services",
+      "scePthreadJoin"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "held-sceKernelWaitSema",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 1.2093721470009768,
+    "watchdog_seconds": 120,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-services",
+      "sceKernelWaitSema"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "held-scePthreadMutexLock",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 1.0177347579992784,
+    "watchdog_seconds": 120,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-services",
+      "scePthreadMutexLock"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "held-scePthreadCondWait",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 1.2951381519997085,
+    "watchdog_seconds": 120,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-services",
+      "scePthreadCondWait"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "held-sceKernelWaitEventFlag",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 1.6154711359995417,
+    "watchdog_seconds": 120,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-services",
+      "sceKernelWaitEventFlag"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "held-sceKernelUsleep",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 1.2065848270012793,
+    "watchdog_seconds": 120,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-services",
+      "sceKernelUsleep"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "held-__cxa_guard_acquire",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.8667652390013245,
+    "watchdog_seconds": 120,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-services",
+      "__cxa_guard_acquire"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "retained-service",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 22.088635612999497,
+    "watchdog_seconds": 120,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-retained-service"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "unlocked-fd-lifetime",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 20.328463301999363,
+    "watchdog_seconds": 120,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-unlocked-fd"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "threads",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.060749460999431903,
+    "watchdog_seconds": 30,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-threads"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "threads-held-join",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.7101674350014946,
+    "watchdog_seconds": 120,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-threads",
+      "join"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "threads-held-wait",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.6912699000004068,
+    "watchdog_seconds": 120,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-threads",
+      "wait"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "threads-held-yield",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.6536804080005822,
+    "watchdog_seconds": 120,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-threads",
+      "yield"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "name": "locking-sampler",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 1.5392723540007864,
+    "watchdog_seconds": 120,
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/service-locks-v2/aarch64-locking-sampler"
+    ]
+  }
+]

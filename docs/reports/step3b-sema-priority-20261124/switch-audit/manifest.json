@@ -1,0 +1,68 @@
+[
+  {
+    "name": "lift_threads",
+    "source_sha256": "5510765fced89c85040de884f6b997e14f9b009859a89a2f4a955f89a543c559",
+    "object_sha256": "3ff54d5311e8b0f5510ce8edebaba81bfa69a2c1586ac8534fdbc75b5fb58109",
+    "forbidden": {
+      "axflag": 0,
+      "xaflag": 0,
+      "cntvct_el0": 0,
+      "gcspr_el0": 0,
+      "tpidr2_el0": 0,
+      "mrs_tpidr_el0": 0
+    },
+    "warnings": 1,
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-ffunction-sections",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-D__SWITCH__",
+      "-DLIFT_NOLOG",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/bare",
+      "-c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_threads.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/switch-audit/lift_threads.o"
+    ]
+  },
+  {
+    "name": "sw_libc_shims",
+    "source_sha256": "a671cd3f75c47909341d4f8d8fbafe6ce19ea74afa46e5163084033a547e8861",
+    "object_sha256": "1e245839f9c75b370c2924f272f4f5aa3bcbd86380fd6797049e71f10e1e17df",
+    "forbidden": {
+      "axflag": 0,
+      "xaflag": 0,
+      "cntvct_el0": 0,
+      "gcspr_el0": 0,
+      "tpidr2_el0": 0,
+      "mrs_tpidr_el0": 0
+    },
+    "warnings": 0,
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-ffunction-sections",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-D__SWITCH__",
+      "-DLIFT_NOLOG",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/bare",
+      "-c",
+      "/home/icasula/e1-sema-priority-evidence/switch-audit/sw_libc_shims.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/switch-audit/sw_libc_shims.o"
+    ]
+  }
+]

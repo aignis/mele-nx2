@@ -1,0 +1,5 @@
+LIFT_YIELD_QUOTA 4096
+CHECK esrch.readonly_timeout_rc got=0x80020003 upstream=0x80020003 PASS
+CHECK esrch.timeout_intact got=0x4d2 upstream=0x4d2 PASS
+CASE esrch PASS fails=0
+LIFT_NATIVE_POLICY enabled=1 stack=4194304 affinity=inherit

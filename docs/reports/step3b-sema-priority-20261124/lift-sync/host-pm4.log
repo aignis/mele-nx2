@@ -1,0 +1,4 @@
+PM4 wait: satisfied, suspended/resumed in order, nested IB, timeouts: PASS
+[pm4] WAIT_REG_MEM timeout addr=0x2200 pc=0x1200
+[pm4] WAIT_REG_MEM timeout addr=0x2600 pc=0x1600
+[pm4] WAIT_REG_MEM timeout addr=0x2700 pc=0x1700

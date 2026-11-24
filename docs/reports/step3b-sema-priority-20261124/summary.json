@@ -1,0 +1,148 @@
+{
+  "base": "79b99ac1bb6f038dc62d36656752c0b7199592d6",
+  "negative_runtime_ref": "62af2954",
+  "all_requested_checks_pass": true,
+  "suites": [
+    {
+      "suite": "sema",
+      "cases": 21,
+      "pass": true,
+      "raw": "/home/icasula/e1-sema-priority-evidence/sema-fixed-v2"
+    },
+    {
+      "suite": "tsan-fixed",
+      "cases": 3,
+      "pass": true,
+      "raw": "/home/icasula/e1-sema-priority-evidence/tsan-fixed-v2"
+    },
+    {
+      "suite": "tsan-base-62af2954",
+      "cases": 3,
+      "pass": true,
+      "raw": "/home/icasula/e1-sema-priority-evidence/tsan-base"
+    },
+    {
+      "suite": "native-waits",
+      "cases": 3,
+      "pass": true,
+      "raw": "/home/icasula/e1-sema-priority-evidence/native-waits"
+    },
+    {
+      "suite": "native-guest",
+      "cases": 3,
+      "pass": true,
+      "raw": "/home/icasula/e1-sema-priority-evidence/native-guest"
+    },
+    {
+      "suite": "service-locks",
+      "cases": 30,
+      "pass": true,
+      "raw": "/home/icasula/e1-sema-priority-evidence/service-locks-v2"
+    },
+    {
+      "suite": "lift-sync",
+      "cases": 24,
+      "pass": true,
+      "raw": "/home/icasula/e1-sema-priority-evidence/lift-sync-v2"
+    },
+    {
+      "suite": "hle-reentry",
+      "cases": 3,
+      "pass": true,
+      "raw": "/home/icasula/e1-sema-priority-evidence/hle-reentry"
+    }
+  ],
+  "tsan_fixed_reports": [
+    0,
+    0,
+    0
+  ],
+  "tsan_base_reports": [
+    4,
+    4,
+    3
+  ],
+  "switch_audit": [
+    {
+      "name": "lift_threads",
+      "source_sha256": "5510765fced89c85040de884f6b997e14f9b009859a89a2f4a955f89a543c559",
+      "object_sha256": "3ff54d5311e8b0f5510ce8edebaba81bfa69a2c1586ac8534fdbc75b5fb58109",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0,
+        "mrs_tpidr_el0": 0
+      },
+      "warnings": 1,
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-DLIFT_NOLOG",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+        "-I/home/icasula/e1-step3b-native-threads/runtime/bare",
+        "-c",
+        "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_threads.c",
+        "-o",
+        "/home/icasula/e1-sema-priority-evidence/switch-audit/lift_threads.o"
+      ]
+    },
+    {
+      "name": "sw_libc_shims",
+      "source_sha256": "a671cd3f75c47909341d4f8d8fbafe6ce19ea74afa46e5163084033a547e8861",
+      "object_sha256": "1e245839f9c75b370c2924f272f4f5aa3bcbd86380fd6797049e71f10e1e17df",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0,
+        "mrs_tpidr_el0": 0
+      },
+      "warnings": 0,
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-DLIFT_NOLOG",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+        "-I/home/icasula/e1-step3b-native-threads/runtime/bare",
+        "-c",
+        "/home/icasula/e1-sema-priority-evidence/switch-audit/sw_libc_shims.c",
+        "-o",
+        "/home/icasula/e1-sema-priority-evidence/switch-audit/sw_libc_shims.o"
+      ]
+    }
+  ],
+  "game_run": false,
+  "integration_modified": false,
+  "raw_evidence": "/home/icasula/e1-sema-priority-evidence",
+  "tested_sources": {
+    "tests/native_guest/sema_contract.c": "d09ea5eb98ff0c8adefca42a93f9a81e50a27148034d55ed799fc13fafe884b2",
+    "tests/native_guest/run_sema.py": "6386b1366cd93862c090c30f4ddee5508c99428b836b1e24b567ae833f5f136d",
+    "runtime/bare/libc_shims.c": "39b755e9dfe317d41bc651c733e660069a6d5a9593cd0315192a21915f03093c",
+    "runtime/switch/source/lift_threads.c": "5510765fced89c85040de884f6b997e14f9b009859a89a2f4a955f89a543c559"
+  },
+  "source_hashes": {
+    "runtime/switch/source/lift_threads.c": "5510765fced89c85040de884f6b997e14f9b009859a89a2f4a955f89a543c559",
+    "runtime/bare/libc_shims.c": "39b755e9dfe317d41bc651c733e660069a6d5a9593cd0315192a21915f03093c",
+    "tests/service_locks/run.py": "ef5d3283f3e03216ab1427de016108defa528f8e42812a0dd3600fcda77773e7",
+    "tests/lift_sync/run.py": "daac091838ca3416dc3e5de011e771b13fc8ad0fef52923856ab998292ccd8f3"
+  }
+}

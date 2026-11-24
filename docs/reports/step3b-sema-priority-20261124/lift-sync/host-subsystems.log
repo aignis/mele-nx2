@@ -1,0 +1,7 @@
+LIFT_HEAP_INIT base=0x10001000 end=0x40000000 size=805302272
+[vo2] Open handle=1 labels=0x10001010
+[vo2] RegisterBuffers slot=0 addr=0x40000000 group=0 1920x1080 pitch=1920
+[vo2] RegisterBuffers slot=1 addr=0x40001000 group=0 1920x1080 pitch=1920
+[eq2] create h=0xea00 name=lock-contract
+[eq2] create h=0xea00 name=lock-contract
+SUBSYSTEM_LOCKS threads=3 loops=300 PM4=902 sinks=904 yields=42437 PASS

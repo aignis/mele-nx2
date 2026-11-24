@@ -485,11 +485,17 @@ uint64_t me1_key_get(int key) {lift_mutex_lock(&thread_lock);int s=me1_current_s
 typedef struct SemaWaiter { struct SemaWaiter *next; int need, priority, result; } SemaWaiter;
 static struct { int count, used, max, init, fifo; uint64_t generation; SemaWaiter *waiters; } g_semas[SEMA_MAX];
 static uint64_t sema_epoch;
-static int main_ps4_priority;
+static int main_ps4_priority = 700;
 static int sema_valid(int id) { return id>0 && id<SEMA_MAX && g_semas[id].used; }
 static void sema_wake_all(void) { if(sema_cond_ready)lift_cond_broadcast(&sema_changed); }
-static int sema_current_priority(void) {
- int s=me1_current_slot();return s>=0 && s<THREAD_MAX ? g_threads[s].ps4_priority : main_ps4_priority;
+/* Snapshot at entry, before sema_lock: setters own thread_lock. Never nest
+ * the thread/service locks or re-sort an already queued waiter on Setprio. */
+static int sema_snapshot_priority(void) {
+ lift_mutex_lock(&thread_lock);
+ int s=me1_current_slot();
+ int priority=s>=0 && s<THREAD_MAX ? g_threads[s].ps4_priority : main_ps4_priority;
+ lift_mutex_unlock(&thread_lock);
+ return priority;
 }
 /* AddWaiter: FIFO appends; priority inserts before the first lower-priority (greater number) waiter. */
 static void sema_add_waiter(int id,SemaWaiter *w) {
@@ -545,14 +551,16 @@ int me1_sema_delete(int id) {
 /* Core wait. ns: native relative timeout (UINT64_MAX infinite, 0 immediate). coop_tries: cooperative yield
  * bound. *elapsed_ns (optional) receives the native wait time for the timeout write-back. */
 static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tries,uint64_t *elapsed_ns) {
- lift_sync_assert_unlocked();uint64_t start=wait_now_ns(),until=wait_deadline(ns);
+ lift_sync_assert_unlocked();
+ int priority=sema_snapshot_priority();
+ uint64_t start=wait_now_ns(),until=wait_deadline(ns);
  if(elapsed_ns)*elapsed_ns=0;
  lift_mutex_lock(&sema_lock);
  if(!sema_valid(id)){lift_mutex_unlock(&sema_lock);return SCE_SEMA_ESRCH;}
  if(g_semas[id].count>=need){g_semas[id].count-=need;thread_event("sema_wait_ok",me1_current_slot(),id);lift_mutex_unlock(&sema_lock);return SCE_SEMA_OK;}
  if(!can_block){lift_mutex_unlock(&sema_lock);return SCE_SEMA_EBUSY;}
  if(lift_preemptive_mode && ns==0){lift_mutex_unlock(&sema_lock);return SCE_SEMA_ETIMEDOUT;}
- SemaWaiter w={NULL,need,g_semas[id].fifo?0:sema_current_priority(),SEMA_PENDING};
+ SemaWaiter w={NULL,need,g_semas[id].fifo?0:priority,SEMA_PENDING};
  sema_add_waiter(id,&w);
  if(lift_preemptive_mode) {
   LiftCond *cond=lift_cond_ensure(&sema_changed,&sema_cond_ready);
@@ -698,7 +706,6 @@ static void native_reap_detached(void) {
  * (kernel/threads/pthread_attr.cpp); OS launch policy is deliberately independent. */
 typedef struct { uint64_t address,affinity;int priority,detached; } GuestThreadAttr;
 static GuestThreadAttr native_attrs[64];
-static int main_ps4_priority=700;
 static uint64_t main_ps4_affinity=UINT64_MAX;
 static int meta_range(uint64_t p,uint64_t n){return p && p<LIFT_GUEST_SIZE && n<=LIFT_GUEST_SIZE-p;}
 void me1_thread_apply_attr(int idx,uint64_t attr) {

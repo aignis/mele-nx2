@@ -1,0 +1,15 @@
+LIFT_YIELD_QUOTA 4096
+HOST_THREAD_EVENT n=1 kind=sema_create slot=-1 aux=1
+CHECK cancel.rc got=0x0 upstream=0x0 PASS
+CHECK cancel.waiter_released got=0x1 upstream=0x1 PASS
+CHECK cancel.waiter_rc got=0x80020055 upstream=0x80020055 PASS
+CHECK cancel.num_waiters got=0x1 upstream=0x1 PASS
+HOST_THREAD_EVENT n=2 kind=sema_wait_ok slot=-1 aux=1
+CHECK cancel.token_from_setcount got=0x0 upstream=0x0 PASS
+HOST_THREAD_EVENT n=3 kind=sema_wait_ok slot=-1 aux=1
+CHECK cancel.token_from_setcount got=0x0 upstream=0x0 PASS
+HOST_THREAD_EVENT n=4 kind=sema_wait_ok slot=-1 aux=1
+CHECK cancel.token_from_setcount got=0x0 upstream=0x0 PASS
+CHECK cancel.no_fourth_token got=0x8002003c upstream=0x8002003c PASS
+CASE cancel PASS fails=0
+LIFT_NATIVE_POLICY enabled=1 stack=4194304 affinity=inherit

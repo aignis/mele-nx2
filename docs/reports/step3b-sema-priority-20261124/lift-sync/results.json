@@ -1,0 +1,708 @@
+[
+  {
+    "name": "host-mutex_cond",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.003638436000983347,
+    "watchdog_seconds": 30,
+    "exe_sha256": "4230b2e1365124a052f5fd8b1ab580a802a8a4a4c932734035a88f500c398247",
+    "compile": [
+      "gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/mutex_cond.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-mutex_cond"
+    ],
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-mutex_cond"
+    ]
+  },
+  {
+    "name": "host-mutex_cond-rank",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.04427529900021909,
+    "watchdog_seconds": 120,
+    "exe_sha256": "4230b2e1365124a052f5fd8b1ab580a802a8a4a4c932734035a88f500c398247",
+    "compile": [
+      "gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/mutex_cond.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-mutex_cond"
+    ],
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-mutex_cond",
+      "rank"
+    ]
+  },
+  {
+    "name": "host-mutex_cond-yield",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.09255783000116935,
+    "watchdog_seconds": 120,
+    "exe_sha256": "4230b2e1365124a052f5fd8b1ab580a802a8a4a4c932734035a88f500c398247",
+    "compile": [
+      "gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/mutex_cond.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-mutex_cond"
+    ],
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-mutex_cond",
+      "yield"
+    ]
+  },
+  {
+    "name": "host-mutex_cond-cond",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.019243544000346446,
+    "watchdog_seconds": 120,
+    "exe_sha256": "4230b2e1365124a052f5fd8b1ab580a802a8a4a4c932734035a88f500c398247",
+    "compile": [
+      "gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/mutex_cond.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-mutex_cond"
+    ],
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-mutex_cond",
+      "cond"
+    ]
+  },
+  {
+    "name": "host-subsystems",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.01924313100062136,
+    "watchdog_seconds": 30,
+    "exe_sha256": "690b8796ddf85da074bd98ad3f505fadc9dc20dfd6c1b42fbcd33bb656bfd502",
+    "compile": [
+      "gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/subsystems.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_heap.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_heap_core.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_render_job.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_pm4_queue.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-subsystems"
+    ],
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-subsystems"
+    ]
+  },
+  {
+    "name": "host-videoout",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.017428065999411047,
+    "watchdog_seconds": 30,
+    "exe_sha256": "ec6e936b74529257cb90a17d0de9b161b6408bdbb0e22a92f4cf827f8e7a9c90",
+    "compile": [
+      "gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-DLIFT_VIDEOOUT_TEST",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/test/test_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-videoout"
+    ],
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-videoout"
+    ]
+  },
+  {
+    "name": "host-equeue",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.02158418500039261,
+    "watchdog_seconds": 30,
+    "exe_sha256": "1a3ab5f3d7457f395cbb90c0f632f34adc6813c19f0dab63043eedd936606f1e",
+    "compile": [
+      "gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-DLIFT_VIDEOOUT_TEST",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/test/test_equeue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-equeue"
+    ],
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-equeue"
+    ]
+  },
+  {
+    "name": "host-pm4",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.0011743899995053653,
+    "watchdog_seconds": 30,
+    "exe_sha256": "1ce112073027be96297f76f55b3891226aaa7dac8e5535fe8889854de39ddd77",
+    "compile": [
+      "gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-DLIFT_PM4_TEST",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/test/test_pm4_queue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_pm4_queue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-pm4"
+    ],
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-pm4"
+    ]
+  },
+  {
+    "name": "host-render_job",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.0008017109994398197,
+    "watchdog_seconds": 30,
+    "exe_sha256": "381a2bb41612588cbc59017abf27acd7a841006c6412ec5196501d529342bce5",
+    "compile": [
+      "gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/test/test_render_job.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_render_job.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-render_job"
+    ],
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-render_job"
+    ]
+  },
+  {
+    "name": "host-negative-retained-pm4",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 23.42377255899919,
+    "watchdog_seconds": 120,
+    "exe_sha256": "af281b3a5c6e1413c807464b8d1a93f784d0aa6882a0cfcc67b5fe392024b3c7",
+    "compile": [
+      "gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/subsystems.c",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/retained-pm4.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_heap.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_heap_core.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_render_job.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-negative-retained-pm4"
+    ],
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-negative-retained-pm4"
+    ]
+  },
+  {
+    "name": "host-negative-retained-heap-top",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.3055606229991099,
+    "watchdog_seconds": 120,
+    "exe_sha256": "139f9ef14eb4bcd1baccc197a1f920dded41fdcdc6eaa3cda2e9d61532c0df63",
+    "compile": [
+      "gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/subsystems.c",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/retained-heap-top.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_heap_core.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_render_job.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_pm4_queue.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-negative-retained-heap-top"
+    ],
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-negative-retained-heap-top"
+    ]
+  },
+  {
+    "name": "host-negative-retained-heap-notify",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 24.72918682800082,
+    "watchdog_seconds": 120,
+    "exe_sha256": "15135d3777b0c1c13b195065ffed1207bd2d928cf6c472ac644fdd363019cfab",
+    "compile": [
+      "gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/subsystems.c",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/retained-heap-notify.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_heap_core.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_render_job.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_pm4_queue.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-negative-retained-heap-notify"
+    ],
+    "run": [
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/host-negative-retained-heap-notify"
+    ]
+  },
+  {
+    "name": "aarch64-mutex_cond",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.038724279998859856,
+    "watchdog_seconds": 30,
+    "exe_sha256": "29b7629cd064bd5f248b1ef44ea018e58cc37e989feb79a225606d7c109c7ff3",
+    "compile": [
+      "aarch64-linux-gnu-gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-static",
+      "-no-pie",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/mutex_cond.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-mutex_cond"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-mutex_cond"
+    ]
+  },
+  {
+    "name": "aarch64-mutex_cond-rank",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 1.0810464400001365,
+    "watchdog_seconds": 120,
+    "exe_sha256": "29b7629cd064bd5f248b1ef44ea018e58cc37e989feb79a225606d7c109c7ff3",
+    "compile": [
+      "aarch64-linux-gnu-gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-static",
+      "-no-pie",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/mutex_cond.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-mutex_cond"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-mutex_cond",
+      "rank"
+    ]
+  },
+  {
+    "name": "aarch64-mutex_cond-yield",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.8839840239998011,
+    "watchdog_seconds": 120,
+    "exe_sha256": "29b7629cd064bd5f248b1ef44ea018e58cc37e989feb79a225606d7c109c7ff3",
+    "compile": [
+      "aarch64-linux-gnu-gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-static",
+      "-no-pie",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/mutex_cond.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-mutex_cond"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-mutex_cond",
+      "yield"
+    ]
+  },
+  {
+    "name": "aarch64-mutex_cond-cond",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.9057338290003827,
+    "watchdog_seconds": 120,
+    "exe_sha256": "29b7629cd064bd5f248b1ef44ea018e58cc37e989feb79a225606d7c109c7ff3",
+    "compile": [
+      "aarch64-linux-gnu-gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-static",
+      "-no-pie",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/mutex_cond.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-mutex_cond"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-mutex_cond",
+      "cond"
+    ]
+  },
+  {
+    "name": "aarch64-subsystems",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.07690629399985482,
+    "watchdog_seconds": 30,
+    "exe_sha256": "f8f12fa165a644f757f9e81c4d07a2b8a09e6748a4670a549d03575ab2e89a7e",
+    "compile": [
+      "aarch64-linux-gnu-gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-static",
+      "-no-pie",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/subsystems.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_heap.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_heap_core.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_render_job.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_pm4_queue.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-subsystems"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-subsystems"
+    ]
+  },
+  {
+    "name": "aarch64-videoout",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.031562437001412036,
+    "watchdog_seconds": 30,
+    "exe_sha256": "95263dcf00f46fabe99e2edcbda2073512db1e9baea1ab44f745a242d2344e02",
+    "compile": [
+      "aarch64-linux-gnu-gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-static",
+      "-no-pie",
+      "-DLIFT_VIDEOOUT_TEST",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/test/test_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-videoout"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-videoout"
+    ]
+  },
+  {
+    "name": "aarch64-equeue",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.03736349899918423,
+    "watchdog_seconds": 30,
+    "exe_sha256": "e825ab0c85b1decf375390b4976b6a349d9a7b74a334c4754e1356d535c2598e",
+    "compile": [
+      "aarch64-linux-gnu-gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-static",
+      "-no-pie",
+      "-DLIFT_VIDEOOUT_TEST",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/test/test_equeue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-equeue"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-equeue"
+    ]
+  },
+  {
+    "name": "aarch64-pm4",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.013804999998683343,
+    "watchdog_seconds": 30,
+    "exe_sha256": "2e5e63c5c916d220909e5005a4bd59aa3649bb7561b5d35072313365bec26fd4",
+    "compile": [
+      "aarch64-linux-gnu-gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-static",
+      "-no-pie",
+      "-DLIFT_PM4_TEST",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/test/test_pm4_queue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_pm4_queue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-pm4"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-pm4"
+    ]
+  },
+  {
+    "name": "aarch64-render_job",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.013928918000601698,
+    "watchdog_seconds": 30,
+    "exe_sha256": "459633a5a92026974e5d71db15c8842db9e9acfbbc42e5da43436b92de85f7e4",
+    "compile": [
+      "aarch64-linux-gnu-gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-static",
+      "-no-pie",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/test/test_render_job.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_render_job.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-render_job"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-render_job"
+    ]
+  },
+  {
+    "name": "aarch64-negative-retained-pm4",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 24.12257719199988,
+    "watchdog_seconds": 120,
+    "exe_sha256": "dc72d496037e40608d21802eb3596d0a586a1992cd2683bb4065c4ed3ca310fc",
+    "compile": [
+      "aarch64-linux-gnu-gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-static",
+      "-no-pie",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/subsystems.c",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/retained-pm4.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_heap.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_heap_core.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_render_job.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-negative-retained-pm4"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-negative-retained-pm4"
+    ]
+  },
+  {
+    "name": "aarch64-negative-retained-heap-top",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 1.0034121440003219,
+    "watchdog_seconds": 120,
+    "exe_sha256": "27bca3c6d23c79f344e4d5c3c9d685b1e633081db3e310a17a14c2b8f9a5295e",
+    "compile": [
+      "aarch64-linux-gnu-gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-static",
+      "-no-pie",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/subsystems.c",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/retained-heap-top.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_heap_core.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_render_job.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_pm4_queue.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-negative-retained-heap-top"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-negative-retained-heap-top"
+    ]
+  },
+  {
+    "name": "aarch64-negative-retained-heap-notify",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 21.619380097999965,
+    "watchdog_seconds": 120,
+    "exe_sha256": "b3894b01ad185885c1b41817a6f7f2913bd0164e7a9cbf5e902df3dfdd3fbc58",
+    "compile": [
+      "aarch64-linux-gnu-gcc",
+      "-pthread",
+      "-O2",
+      "-g",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-static",
+      "-no-pie",
+      "/home/icasula/e1-step3b-native-threads/tests/lift_sync/subsystems.c",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/retained-heap-notify.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_heap_core.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_videoout.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_render_job.c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_pm4_queue.c",
+      "-o",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-negative-retained-heap-notify"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-sema-priority-evidence/lift-sync-v2/aarch64-negative-retained-heap-notify"
+    ]
+  }
+]

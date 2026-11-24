@@ -1,0 +1,12 @@
+LIFT_YIELD_QUOTA 4096
+HOST_THREAD_EVENT n=1 kind=sema_create slot=-1 aux=1
+HOST_THREAD_EVENT n=2 kind=sema_signal slot=-1 aux=1
+CHECK need2.signal1_rc got=0x0 upstream=0x0 PASS
+CHECK need2.not_released_by_one_token got=0x0 upstream=0x0 PASS
+HOST_THREAD_EVENT n=3 kind=sema_signal slot=-1 aux=1
+CHECK need2.signal2_rc got=0x0 upstream=0x0 PASS
+CHECK need2.released_after_two_tokens got=0x1 upstream=0x1 PASS
+CHECK need2.waiter_rc got=0x0 upstream=0x0 PASS
+CHECK need2.no_leftover_token got=0x8002003c upstream=0x8002003c PASS
+CASE need2 PASS fails=0
+LIFT_NATIVE_POLICY enabled=1 stack=4194304 affinity=inherit

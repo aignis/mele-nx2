@@ -22,21 +22,50 @@ releases render10 before IME callbacks. The mock now serializes its ABI like
 backend.cpp api_mutex,including shutdown/invalidation races;the real backend
 source is unchanged. No NRO/FTP or integration branch changes.
 
-## C1/C2 semaphore contracts (sema_contract.c, run_sema.py)
+## Semaphore contracts (sema_contract.c, run_sema.py)
 
-`python3 tests/native_guest/run_sema.py <fresh-output>` builds the real libc_shims
-HLE + lift_threads native sema path and runs three cases x3 under qemu-aarch64:
-cancel (CancelSema releases a parked NULL-timeout waiter with 0x80020055, writes
-waiter count, sets count=setCount), signal2 (SignalSema(S,2) releases two need-1
-waiters), need2 (one token must not release a need-2 waiter). Expected values are
-shadPS4 f952 OrbisSem::Wait/Signal/Cancel, pending Investigador confirmation.
-Waiter entry is synchronized by counting pthread_cond_wait on sema_changed
-(--wrap) under sema_lock; 3 s bounds are safety only. Against the current runtime
-the run is expected to FAIL (exit 1): that is the reproduction, not a regression.
+`python3 tests/native_guest/run_sema.py <fresh-output>` builds the real
+libc_shims HLE and lift_threads semaphore implementation, then runs seven cases
+three times under qemu-aarch64: cancel, signal2, need2, regress, snapshot,
+esrch and coop. Values follow the accepted shadPS4 f952 OrbisSem contract.
+The original C1/C2 reproduction and fix are retained in the branch history.
 
-With the semaphore fix (shadPS4 f952 OrbisSem semantics in lift_threads.c) the
-same runner also has `regress` (timeouts and write-back, delete/recreate with
-EACCES isolation, FIFO and priority grant order, need skipping, max, error codes)
-and `coop` (cooperative mode: counts/errors plus the retained 64-yield bound).
-All five cases must pass (exit 0). audit_sema_switch.py <repo> <out> compiles
-lift_threads.c and the Switch libc_shims copy with devkitA64 and scans the ISA.
+Waiter entry is synchronized by wrapping pthread_cond_wait/timedwait while
+sema_lock is held, then taking sema_lock in the checker. Bounds are watchdogs,
+not performance requirements. Contracts cover counts/max/errors, cancellation,
+timeouts, FIFO arrival order, skipping an unsatisfied need-3 head for need-1,
+and priority attr=2. The snapshot case queues B=900 before A=100; A wins even
+when Setprio(B,50) occurs after B is parked. Already queued priority remains
+captured. The timed attr=2 case requires `0 < remaining < initial`.
+
+The reuse test delays the old waiter at the condition-return boundary, releasing
+the native mutex while held at a test gate and reacquiring it before returning.
+Delete, Create in the same slot, and Signal complete before that old waiter can
+return. It must still get EACCES, and the new token must remain available.
+This gate does not change semaphore results, predicates or the runtime.
+The ESRCH case passes an initial timeout of 1234 on a read-only guest page:
+it checks both value preservation and absence of a write of identical bytes.
+
+Native Clang ThreadSanitizer (no QEMU or guest instruction execution):
+
+```
+python3 tests/native_guest/run_sema.py <fresh-output> --tsan
+python3 tests/native_guest/run_sema.py <fresh-output> --tsan --source-ref 62af2954 --expect-race
+```
+
+The same real runtime and HLE are instrumented with `clang-19 -fsanitize=thread`.
+Only unused architectural guest entry bridges are aborting stubs in host mode.
+A setter alternates 256/767 through scePthreadSetprio and
+scePthreadSetschedparam on guest handle 31 and main handle 0x100. A polling
+worker performs 10,000 Wait(timeout=0)/Poll pairs; another performs 10,000
+blocking Wait/Signal cycles, alternating between slot 30 and main. A controller
+signals only when the blocking waiter is actually enqueued. Each setter runs
+at least 10,000 iterations; all start through an explicit atomic gate. No TSAN
+suppressions are used. Three fixed runs require exit 0 and zero races; the old
+source control requires actual sema_current_priority TSAN reports and completed
+10,000-iteration contracts (exit 66). Per-run logs and source/binary hashes are
+saved in the chosen output directory.
+
+`python3 tests/native_guest/audit_sema_switch.py <repo> <fresh-output>` compiles
+lift_threads.c and sw_libc_shims.c with devkitA64/software TLS and scans for
+MRS TPIDR_EL0, AXFLAG/XAFLAG, CNTVCT_EL0, GCSPR_EL0 and TPIDR2_EL0.
