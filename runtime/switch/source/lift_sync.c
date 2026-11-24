@@ -72,14 +72,22 @@ void lift_wg_flip(uint64_t f,int index,int complete){
 }
 void me1_wg_dump_threads(void) __attribute__((weak));
 void me1_wg_dump_hle(void) __attribute__((weak));
-static unsigned wg_budget(void){const char *e=getenv("ME1_WAIT_GRAPH_SECONDS");unsigned n=e?(unsigned)atoi(e):210;return n>=1 && n<=240?n:210;}
+/* Limits are configurable; defaults keep budget 210 s and stall 30 s. Out-of-range or
+ * malformed values abort instead of silently falling back to a default. */
+static unsigned wg_limit(const char *name,unsigned def,unsigned lo,unsigned hi){
+ const char *e=getenv(name);if(!e||!*e)return def;char *end=NULL;unsigned long n=strtoul(e,&end,10);
+ if(*end||n<lo||n>hi){dprintf(2,"WG_LIMIT_INVALID %s=%s range=%u..%u\n",name,e,lo,hi);abort();}
+ return (unsigned)n;
+}
+static unsigned wg_budget(void){return wg_limit("ME1_WAIT_GRAPH_SECONDS",210,1,1200);}
+static unsigned wg_stall(void){return wg_limit("ME1_WAIT_GRAPH_STALL_SECONDS",30,1,1200);}
 static void *wg_monitor(void *unused){
- (void)unused;uint64_t last_report=0;unsigned seconds=wg_budget();
+ (void)unused;uint64_t last_report=0;unsigned seconds=wg_budget();uint64_t stall_ns=(uint64_t)wg_stall()*1000000000ull;
  for(;;){
   struct timespec nap={0,100000000};nanosleep(&nap,NULL);uint64_t now=lift_wait_clock_ns(0),last=__atomic_load_n(&wg_last_flip,__ATOMIC_ACQUIRE),flips=__atomic_load_n(&wg_flips,__ATOMIC_RELAXED);
   if(now-last_report>=1000000000ull){uint64_t calls=0;for(int s=-1;s<48;s++){LiftWgSnapshot x;if(lift_wg_read(s,&x))calls+=x.calls;}dprintf(STDOUT_FILENO,"WG_PROGRESS elapsed_s=%.3f flips=%llu hle_calls=%llu\n",(double)(now-wg_start_ns)/1e9,(unsigned long long)flips,(unsigned long long)calls);last_report=now;}
-  if((last && now-last>=30000000000ull) || now-wg_start_ns>=(uint64_t)seconds*1000000000ull){
-   dprintf(STDOUT_FILENO,"WG_BEGIN reason=%s elapsed_s=%.6f flips=%llu submits=%llu since_flip_s=%.6f snapshot=per-domain-not-global\n",last && now-last>=30000000000ull?"FLIP_STALL_30S":"BUDGET",(double)(now-wg_start_ns)/1e9,(unsigned long long)flips,(unsigned long long)__atomic_load_n(&wg_submits,__ATOMIC_RELAXED),last?(double)(now-last)/1e9:-1.0);
+  if((last && now-last>=stall_ns) || now-wg_start_ns>=(uint64_t)seconds*1000000000ull){
+   dprintf(STDOUT_FILENO,"WG_BEGIN reason=%s elapsed_s=%.6f flips=%llu submits=%llu since_flip_s=%.6f snapshot=per-domain-not-global\n",last && now-last>=stall_ns?(stall_ns==30000000000ull?"FLIP_STALL_30S":"FLIP_STALL"):"BUDGET",(double)(now-wg_start_ns)/1e9,(unsigned long long)flips,(unsigned long long)__atomic_load_n(&wg_submits,__ATOMIC_RELAXED),last?(double)(now-last)/1e9:-1.0);
    for(int s=-1;s<48;s++){LiftWgSnapshot x;if(!lift_wg_read(s,&x)){dprintf(1,"WG_THREAD slot=%d snapshot=busy\n",s);continue;}if(!x.tid)continue;dprintf(1,"WG_THREAD slot=%d tid=%llu phase=%s active=%llu hle=%s calls=%llu since_s=%.6f rdi=0x%llx rsi=0x%llx rdx=0x%llx rcx=0x%llx r8=0x%llx rsp=0x%llx rbx=0x%llx ret=0x%llx predicate=%llu\n",s,(unsigned long long)x.tid,x.phase==2?"COND_WAIT_CALL":x.phase==1?"HLE":"GUEST_OR_BETWEEN_HLE",(unsigned long long)x.active,x.name?(const char*)(uintptr_t)x.name:"none",(unsigned long long)x.calls,(now>=x.since?(double)(now-x.since)/1e9:0.0),(unsigned long long)x.args[0],(unsigned long long)x.args[1],(unsigned long long)x.args[2],(unsigned long long)x.args[3],(unsigned long long)x.args[4],(unsigned long long)x.args[5],(unsigned long long)x.args[6],(unsigned long long)x.args[7],(unsigned long long)x.predicate);}
    if(me1_wg_dump_threads)me1_wg_dump_threads();if(me1_wg_dump_hle)me1_wg_dump_hle();dprintf(1,"WG_END\n");_exit(124);
   }
@@ -87,6 +95,6 @@ static void *wg_monitor(void *unused){
 }
 void lift_wg_start(void){
  if(__atomic_exchange_n(&wg_started,1,__ATOMIC_RELAXED))return;
- wg_start_ns=lift_wait_clock_ns(0);dprintf(1,"WG_START mono_ns=%llu budget_s=%u stall_s=30\n",(unsigned long long)wg_start_ns,wg_budget());pthread_t t;if(pthread_create(&t,NULL,wg_monitor,NULL))abort();pthread_detach(t);
+ wg_start_ns=lift_wait_clock_ns(0);dprintf(1,"WG_START mono_ns=%llu budget_s=%u stall_s=%u\n",(unsigned long long)wg_start_ns,wg_budget(),wg_stall());pthread_t t;if(pthread_create(&t,NULL,wg_monitor,NULL))abort();pthread_detach(t);
 }
 #endif

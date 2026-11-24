@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """One bounded Step3b diagnostic run. Requires an ELF built with LIFT_WAIT_GRAPH.
 The guest monitor emits one per-domain graph and exits on 30s without completed
-flips, or its budget. This driver supplies an independent <180s hard watchdog.
+flips, or its budget (both configurable; defaults 30s stall). This driver supplies
+an independent hard watchdog (default budget+4s, at most 1210s).
 """
 from pathlib import Path
 import argparse,subprocess,os,time,signal,json,re,hashlib
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--binary',type=Path,required=True);p.add_argument('--image',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--cpu',type=int,default=0);p.add_argument('--seconds',type=int,default=175)
 for name,default in [('owner-word','0x2675e20'),('owner-depth','0x2675e28'),('stack-lo','0x2f00000'),('stack-hi','0x9000000'),('code-lo','0x80'),('code-hi','0x1d00000')]:p.add_argument('--'+name,default=default)
+p.add_argument('--stall-seconds',type=int);p.add_argument('--watchdog-seconds',type=int)
 p.add_argument('--audio-backpressure',choices=['0','1']);p.add_argument('--ring-base');p.add_argument('--ring-channels');p.add_argument('--callback-return');p.add_argument('--threshold-back')
 a=p.parse_args()
-if not 30<=a.seconds<=175:p.error('budget must be 30..175 seconds (hard limit <180)')
+if not 30<=a.seconds<=1200:p.error('budget must be 30..1200 seconds')
+if a.stall_seconds is not None and not 1<=a.stall_seconds<=1200:p.error('stall must be 1..1200 seconds')
+watchdog=a.seconds+4 if a.watchdog_seconds is None else a.watchdog_seconds
+if not a.seconds<watchdog<=1210:p.error('watchdog must be > budget and <= 1210 seconds')
 if a.cpu not in os.sched_getaffinity(0):p.error('CPU not available')
 def qemu_pids():
  # Full argv0 from /proc/<pid>/cmdline (ps comm is truncated to 15 chars); any qemu-* binary counts.
@@ -39,17 +44,18 @@ if a.ring_channels is not None:env['ME1_OWNER_RING_CHANNELS']=a.ring_channels
 if a.callback_return is not None:env['ME1_OWNER_CALLBACK_RETURN']=a.callback_return
 if a.threshold_back is not None:env['ME1_OWNER_THRESHOLD_BACK']=a.threshold_back
 if a.audio_backpressure is not None:env['ME1_HOST_AUDIO_BACKPRESSURE']=a.audio_backpressure
+if a.stall_seconds is not None:env['ME1_WAIT_GRAPH_STALL_SECONDS']=str(a.stall_seconds)
 cmd=['taskset','-c',str(a.cpu),'qemu-aarch64-static','-cpu','max']
 for k,v in env.items():cmd+=['-E',k+'='+v]
 cmd+=[str(a.binary.resolve())]
-manifest={'command':cmd,'binary':str(a.binary.resolve()),'binary_sha256':hashlib.sha256(a.binary.read_bytes()).hexdigest(),'image_sha256':hashlib.sha256(a.image.read_bytes()).hexdigest(),'cpu':a.cpu,'budget_seconds':a.seconds,'hard_watchdog_seconds':a.seconds+4}
+manifest={'command':cmd,'binary':str(a.binary.resolve()),'binary_sha256':hashlib.sha256(a.binary.read_bytes()).hexdigest(),'image_sha256':hashlib.sha256(a.image.read_bytes()).hexdigest(),'cpu':a.cpu,'budget_seconds':a.seconds,'hard_watchdog_seconds':watchdog,'stall_seconds':30 if a.stall_seconds is None else a.stall_seconds}
 (out/'command.json').write_text(json.dumps(manifest,indent=2)+'\n')
 start=time.monotonic();conflict=[];forced=False
 with (out/'qemu.log').open('w') as log:
  proc=subprocess.Popen(cmd,cwd=out,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
  while proc.poll() is None:
   other=qemu_pids()-{proc.pid}
-  if other or time.monotonic()-start>=a.seconds+4:
+  if other or time.monotonic()-start>=watchdog:
    conflict=sorted(other);forced=True;os.killpg(proc.pid,signal.SIGKILL);break
   time.sleep(.25)
  rc=proc.wait()
