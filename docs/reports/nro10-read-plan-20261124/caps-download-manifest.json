@@ -1,0 +1,23 @@
+{
+  "time_utc": "2026-11-22T19:58:07.229367+00:00",
+  "files": [
+    {
+      "remote": "/ME1-UPSTREAM-CAPS-E2.txt",
+      "local": "V:\\masseffect\\me1-sw2\\out\\console\\caps-e2-read-20261122-205806-940581\\ME1-UPSTREAM-CAPS-E2.txt",
+      "remote_bytes_before": 12428,
+      "remote_bytes_after": 12428,
+      "bytes": 12428,
+      "sha256": "aa3dda67ffed834c2f23555d727bb05d5783b6a9e10e028aa52084e28cbb3b05",
+      "stable": true
+    },
+    {
+      "remote": "/ME1-UPSTREAM-CAPS-E2-driver.txt",
+      "local": "V:\\masseffect\\me1-sw2\\out\\console\\caps-e2-read-20261122-205806-940581\\ME1-UPSTREAM-CAPS-E2-driver.txt",
+      "remote_bytes_before": 251,
+      "remote_bytes_after": 251,
+      "bytes": 251,
+      "sha256": "d69f128f3c61aa971b9eea2af581b7b1d8b1e70561206e1c07bc1b2748ec1041",
+      "stable": true
+    }
+  ]
+}

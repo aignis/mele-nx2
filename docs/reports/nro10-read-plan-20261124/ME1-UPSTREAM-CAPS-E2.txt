@@ -1,0 +1,178 @@
+UPSTREAM_CAPS_BEGIN schema=2 submit_executed=0 queries_only=1
+DEVICE index=0 name=Switch 2 GPU (NVK model 0x808) api=4210688 driver=109060098 vendor=4318 device=0
+EXT name=VK_KHR_8bit_storage version=1
+EXT name=VK_KHR_16bit_storage version=1
+EXT name=VK_KHR_bind_memory2 version=1
+EXT name=VK_KHR_buffer_device_address version=1
+EXT name=VK_KHR_calibrated_timestamps version=1
+EXT name=VK_KHR_copy_commands2 version=1
+EXT name=VK_KHR_create_renderpass2 version=1
+EXT name=VK_KHR_dedicated_allocation version=3
+EXT name=VK_KHR_depth_stencil_resolve version=1
+EXT name=VK_KHR_descriptor_update_template version=1
+EXT name=VK_KHR_draw_indirect_count version=1
+EXT name=VK_KHR_driver_properties version=1
+EXT name=VK_KHR_dynamic_rendering version=1
+EXT name=VK_KHR_dynamic_rendering_local_read version=1
+EXT name=VK_KHR_format_feature_flags2 version=2
+EXT name=VK_KHR_get_memory_requirements2 version=1
+EXT name=VK_KHR_global_priority version=1
+EXT name=VK_KHR_image_format_list version=1
+EXT name=VK_KHR_imageless_framebuffer version=1
+EXT name=VK_KHR_index_type_uint8 version=1
+EXT name=VK_KHR_line_rasterization version=1
+EXT name=VK_KHR_load_store_op_none version=1
+EXT name=VK_KHR_maintenance1 version=2
+EXT name=VK_KHR_maintenance2 version=1
+EXT name=VK_KHR_maintenance3 version=1
+EXT name=VK_KHR_maintenance4 version=2
+EXT name=VK_KHR_maintenance5 version=1
+EXT name=VK_KHR_maintenance6 version=1
+EXT name=VK_KHR_maintenance7 version=1
+EXT name=VK_KHR_map_memory2 version=1
+EXT name=VK_KHR_multiview version=1
+EXT name=VK_KHR_pipeline_executable_properties version=1
+EXT name=VK_KHR_pipeline_library version=1
+EXT name=VK_KHR_push_descriptor version=2
+EXT name=VK_KHR_sampler_mirror_clamp_to_edge version=3
+EXT name=VK_KHR_sampler_ycbcr_conversion version=14
+EXT name=VK_KHR_separate_depth_stencil_layouts version=1
+EXT name=VK_KHR_shader_atomic_int64 version=1
+EXT name=VK_KHR_shader_draw_parameters version=1
+EXT name=VK_KHR_shader_expect_assume version=1
+EXT name=VK_KHR_shader_float16_int8 version=1
+EXT name=VK_KHR_shader_float_controls version=4
+EXT name=VK_KHR_shader_float_controls2 version=1
+EXT name=VK_KHR_shader_integer_dot_product version=1
+EXT name=VK_KHR_shader_non_semantic_info version=1
+EXT name=VK_KHR_shader_subgroup_extended_types version=1
+EXT name=VK_KHR_shader_subgroup_rotate version=2
+EXT name=VK_KHR_shader_subgroup_uniform_control_flow version=1
+EXT name=VK_KHR_shader_terminate_invocation version=1
+EXT name=VK_KHR_spirv_1_4 version=1
+EXT name=VK_KHR_storage_buffer_storage_class version=1
+EXT name=VK_KHR_swapchain version=70
+EXT name=VK_KHR_synchronization2 version=1
+EXT name=VK_KHR_timeline_semaphore version=2
+EXT name=VK_KHR_uniform_buffer_standard_layout version=1
+EXT name=VK_KHR_variable_pointers version=1
+EXT name=VK_KHR_vertex_attribute_divisor version=1
+EXT name=VK_KHR_vulkan_memory_model version=3
+EXT name=VK_KHR_zero_initialize_workgroup_memory version=1
+EXT name=VK_EXT_attachment_feedback_loop_layout version=2
+EXT name=VK_EXT_border_color_swizzle version=1
+EXT name=VK_EXT_calibrated_timestamps version=2
+EXT name=VK_EXT_color_write_enable version=1
+EXT name=VK_EXT_conditional_rendering version=2
+EXT name=VK_EXT_conservative_rasterization version=1
+EXT name=VK_EXT_custom_border_color version=12
+EXT name=VK_EXT_depth_bias_control version=1
+EXT name=VK_EXT_depth_clip_enable version=1
+EXT name=VK_EXT_descriptor_indexing version=2
+EXT name=VK_EXT_dynamic_rendering_unused_attachments version=1
+EXT name=VK_EXT_extended_dynamic_state version=1
+EXT name=VK_EXT_extended_dynamic_state2 version=1
+EXT name=VK_EXT_extended_dynamic_state3 version=2
+EXT name=VK_EXT_external_memory_host version=1
+EXT name=VK_EXT_global_priority version=2
+EXT name=VK_EXT_global_priority_query version=1
+EXT name=VK_EXT_graphics_pipeline_library version=1
+EXT name=VK_EXT_host_image_copy version=1
+EXT name=VK_EXT_host_query_reset version=1
+EXT name=VK_EXT_image_robustness version=1
+EXT name=VK_EXT_index_type_uint8 version=1
+EXT name=VK_EXT_inline_uniform_block version=1
+EXT name=VK_EXT_line_rasterization version=1
+EXT name=VK_EXT_multi_draw version=1
+EXT name=VK_EXT_non_seamless_cube_map version=1
+EXT name=VK_EXT_pipeline_creation_cache_control version=3
+EXT name=VK_EXT_pipeline_robustness version=1
+EXT name=VK_EXT_private_data version=1
+EXT name=VK_EXT_provoking_vertex version=1
+EXT name=VK_EXT_robustness2 version=1
+EXT name=VK_EXT_sample_locations version=1
+EXT name=VK_EXT_sampler_filter_minmax version=2
+EXT name=VK_EXT_scalar_block_layout version=1
+EXT name=VK_EXT_separate_stencil_usage version=1
+EXT name=VK_EXT_shader_atomic_float version=1
+EXT name=VK_EXT_shader_demote_to_helper_invocation version=1
+EXT name=VK_EXT_shader_image_atomic_int64 version=1
+EXT name=VK_EXT_shader_module_identifier version=1
+EXT name=VK_EXT_shader_viewport_index_layer version=1
+EXT name=VK_EXT_subgroup_size_control version=2
+EXT name=VK_EXT_texel_buffer_alignment version=1
+EXT name=VK_EXT_tooling_info version=1
+EXT name=VK_EXT_transform_feedback version=1
+EXT name=VK_EXT_vertex_attribute_divisor version=3
+EXT name=VK_EXT_vertex_input_dynamic_state version=2
+UPSTREAM_ASSERT name=VK_KHR_swapchain supported=1 source=vk_instance_CreateDevice
+UPSTREAM_ASSERT name=VK_KHR_push_descriptor supported=1 source=vk_instance_CreateDevice
+UPSTREAM_ASSERT name=VK_EXT_vertex_attribute_divisor supported=1 source=vk_instance_CreateDevice
+UPSTREAM_ASSERT name=VK_EXT_robustness2 supported=1 source=vk_instance_CreateDevice
+UPSTREAM_ASSERT name=robustBufferAccess2 supported=1 source=vk_instance_CreateDevice
+UPSTREAM_ASSERT name=robustImageAccess2 supported=1 source=vk_instance_CreateDevice
+UPSTREAM_ASSERT name=nullDescriptor supported=1 source=vk_instance_CreateDevice
+BACKEND_CONDITIONAL name=sparseBinding supported=1 scope=path_dependent
+BACKEND_CONDITIONAL name=sparseResidencyBuffer supported=0 scope=path_dependent
+BACKEND_CONDITIONAL name=bufferDeviceAddress supported=1 scope=path_dependent
+BACKEND_CONDITIONAL name=timelineSemaphore supported=1 scope=path_dependent
+BACKEND_CONDITIONAL name=dynamicRendering supported=1 scope=path_dependent
+BACKEND_CONDITIONAL name=synchronization2 supported=1 scope=path_dependent
+BACKEND_CONDITIONAL name=scalarBlockLayout supported=1 scope=path_dependent
+INFO sparseResidencyImage2D=0 sparseResidencyImage3D=0 sparseResidency2Samples=0 sparseResidency4Samples=0 sparseResidency8Samples=0 sparseResidency16Samples=0 sparseResidencyAliased=0
+INFO shaderStorageImageExtendedFormats=1 shaderStorageImageMultisample=1 shaderStorageImageReadWithoutFormat=1 shaderStorageImageWriteWithoutFormat=1
+INFO shaderInt64=1 shaderInt16=1 shaderFloat64=1 storageBuffer16BitAccess=1 storageBuffer8BitAccess=1 shaderFloat16=1 shaderInt8=1 maintenance4=1
+DESCRIPTOR_INDEX field=descriptorIndexing supported=1 class=informational
+DESCRIPTOR_INDEX field=shaderUniformBufferArrayNonUniformIndexing supported=1 class=informational
+DESCRIPTOR_INDEX field=shaderSampledImageArrayNonUniformIndexing supported=1 class=informational
+DESCRIPTOR_INDEX field=shaderStorageBufferArrayNonUniformIndexing supported=1 class=informational
+DESCRIPTOR_INDEX field=shaderStorageImageArrayNonUniformIndexing supported=1 class=informational
+DESCRIPTOR_INDEX field=descriptorBindingUniformBufferUpdateAfterBind supported=1 class=informational
+DESCRIPTOR_INDEX field=descriptorBindingSampledImageUpdateAfterBind supported=1 class=informational
+DESCRIPTOR_INDEX field=descriptorBindingStorageImageUpdateAfterBind supported=1 class=informational
+DESCRIPTOR_INDEX field=descriptorBindingStorageBufferUpdateAfterBind supported=1 class=informational
+DESCRIPTOR_INDEX field=descriptorBindingUniformTexelBufferUpdateAfterBind supported=1 class=informational
+DESCRIPTOR_INDEX field=descriptorBindingStorageTexelBufferUpdateAfterBind supported=1 class=informational
+DESCRIPTOR_INDEX field=descriptorBindingUpdateUnusedWhilePending supported=1 class=informational
+DESCRIPTOR_INDEX field=descriptorBindingPartiallyBound supported=1 class=informational
+DESCRIPTOR_INDEX field=descriptorBindingVariableDescriptorCount supported=1 class=informational
+DESCRIPTOR_INDEX field=runtimeDescriptorArray supported=1 class=informational
+QUEUE index=0 flags=0xf count=1 timestamp_bits=64
+QUEUE index=1 flags=0xc count=2 timestamp_bits=64
+BACKEND_CONDITIONAL name=graphics_compute_queue supported=1 scope=path_dependent
+BACKEND_CONDITIONAL name=any_sparse_queue supported=1 scope=path_dependent
+BACKEND_CONDITIONAL name=graphics_queue_sparse_binding supported=1 scope=path_dependent
+HEAP index=0 bytes=9496166400 flags=0x1
+LIMIT maxStorageBufferRange=4294967295 maxPushConstantsSize=256 maxImageDimension2D=32768 maxMemoryAllocationCount=4096 maxBoundDescriptorSets=32 maxPerStageResources=4294967295
+LIMIT maxPerStageDescriptorStorageBuffers=1048576 maxPerStageDescriptorStorageImages=1048576 maxDescriptorSetStorageBuffers=1048576 maxDescriptorSetStorageImages=1048576 maxDescriptorSetStorageBuffersDynamic=32
+LIMIT maxComputeSharedMemorySize=49152 maxComputeWorkGroupInvocations=1024 maxComputeWorkGroupCount=2147483647,65535,65535 maxComputeWorkGroupSize=1024,1024,64 minStorageBufferOffsetAlignment=16
+FORMAT id=37 class=informational optimal=0x1dd83 linear=0x1d403 buffer=0x58 sampled=1 storage=1 storage_atomic=0 color_attachment=1 depth_stencil=0
+STORAGE_IMAGE format=37 result=0 max_extent=32768,32768,1 max_mips=16 max_layers=2048 samples=0xf class=informational
+SPARSE_IMAGE format=37 properties=0 class=informational
+FORMAT id=122 class=informational optimal=0x1dd83 linear=0x1d403 buffer=0x58 sampled=1 storage=1 storage_atomic=0 color_attachment=1 depth_stencil=0
+STORAGE_IMAGE format=122 result=0 max_extent=32768,32768,1 max_mips=16 max_layers=2048 samples=0xf class=informational
+SPARSE_IMAGE format=122 properties=0 class=informational
+FORMAT id=98 class=informational optimal=0xcc87 linear=0xc407 buffer=0x78 sampled=1 storage=1 storage_atomic=1 color_attachment=1 depth_stencil=0
+STORAGE_IMAGE format=98 result=0 max_extent=32768,32768,1 max_mips=16 max_layers=2048 samples=0xf class=informational
+SPARSE_IMAGE format=98 properties=0 class=informational
+FORMAT id=100 class=informational optimal=0x1dd87 linear=0x1d407 buffer=0x78 sampled=1 storage=1 storage_atomic=1 color_attachment=1 depth_stencil=0
+STORAGE_IMAGE format=100 result=0 max_extent=32768,32768,1 max_mips=16 max_layers=2048 samples=0xf class=informational
+SPARSE_IMAGE format=100 properties=0 class=informational
+FORMAT id=109 class=informational optimal=0x1dd83 linear=0x1d403 buffer=0x58 sampled=1 storage=1 storage_atomic=0 color_attachment=1 depth_stencil=0
+STORAGE_IMAGE format=109 result=0 max_extent=32768,32768,1 max_mips=16 max_layers=2048 samples=0xf class=informational
+SPARSE_IMAGE format=109 properties=0 class=informational
+FORMAT id=124 class=informational optimal=0x1d601 linear=0x0 buffer=0x0 sampled=1 storage=0 storage_atomic=0 color_attachment=0 depth_stencil=1
+STORAGE_IMAGE format=124 result=-11 max_extent=0,0,0 max_mips=0 max_layers=0 samples=0x0 class=informational
+FORMAT id=129 class=informational optimal=0x1d601 linear=0x0 buffer=0x0 sampled=1 storage=0 storage_atomic=0 color_attachment=0 depth_stencil=1
+STORAGE_IMAGE format=129 result=-11 max_extent=0,0,0 max_mips=0 max_layers=0 samples=0x0 class=informational
+FORMAT id=126 class=informational optimal=0x1d601 linear=0x0 buffer=0x0 sampled=1 storage=0 storage_atomic=0 color_attachment=0 depth_stencil=1
+STORAGE_IMAGE format=126 result=-11 max_extent=0,0,0 max_mips=0 max_layers=0 samples=0x0 class=informational
+FORMAT id=133 class=informational optimal=0x1d401 linear=0x1d401 buffer=0x0 sampled=1 storage=0 storage_atomic=0 color_attachment=0 depth_stencil=0
+STORAGE_IMAGE format=133 result=-11 max_extent=0,0,0 max_mips=0 max_layers=0 samples=0x0 class=informational
+FORMAT id=137 class=informational optimal=0x1d401 linear=0x1d401 buffer=0x0 sampled=1 storage=0 storage_atomic=0 color_attachment=0 depth_stencil=0
+STORAGE_IMAGE format=137 result=-11 max_extent=0,0,0 max_mips=0 max_layers=0 samples=0x0 class=informational
+FORMAT id=145 class=informational optimal=0x1d401 linear=0x1d401 buffer=0x0 sampled=1 storage=0 storage_atomic=0 color_attachment=0 depth_stencil=0
+STORAGE_IMAGE format=145 result=-11 max_extent=0,0,0 max_mips=0 max_layers=0 samples=0x0 class=informational
+CAPABILITY_GATE device=0 missing=0 scope=upstream_asserts_only_not_sufficient
+QUERY_TIME wall_ns=541504480
+UPSTREAM_CAPS_PASS submit_executed=0 hardware_result_required=1
