@@ -6,6 +6,8 @@ from pathlib import Path
 import hashlib, json, os, re, shutil, subprocess, sys
 
 project = Path(__file__).resolve().parents[1]
+drain_script = project.parent/'wt-e3-t8b-drain-completion/scripts/t8_drain_overlay.py'
+drain_library = Path.home()/'e3-t8b-drain-v3-20261124/libshadps4_videocore_sw2.a'
 base = Path.home() / 'e3-t8-videocore-20261123'
 up = Path.home() / 'e3-t5-f952-20261123/upstream'
 t5_build = Path.home() / 'e3-t5-f952-20261123/build'
@@ -21,6 +23,8 @@ root.mkdir(parents=True)
 env = dict(
     os.environ,
     T8_OVERLAY_ROOT=str(root),
+    T8_DRAIN_OVERLAY_INPUT=str(drain_script),
+    T8_DRAIN_LIBRARY=str(drain_library),
     TMPDIR=str(root),
     DEVKITPRO='/opt/devkitpro',
     DEVKITA64='/opt/devkitpro/devkitA64',
@@ -34,7 +38,7 @@ def run(cmd, label, cwd=None, extra_env=None):
     e = dict(env)
     if extra_env:
         e.update(extra_env)
-    p = subprocess.run(cmd, env=e, cwd=cwd, capture_output=True, text=True)
+    p = subprocess.run(cmd, env=e, cwd=cwd, capture_output=True, text=True, timeout=120 if label.startswith(('pc-cache-boot','native-run')) else 900)
     (root / (label + '.log')).write_text(p.stdout + p.stderr)
     if p.returncode != 0:
         sys.stderr.write(f'FAILED {label} rc={p.returncode}\n{(p.stdout + p.stderr)[-2500:]}\n')
@@ -56,10 +60,10 @@ def compare_rgba(cur_path: Path, ref_path: Path):
     return diff_pixels, max_delta
 
 # 1. Verify accepted O2 base archive integrity.
-src_archive = o2_base / 'libshadps4_videocore_sw2.a'
+src_archive = drain_library
 src_sha = sha256(src_archive)
 assert not (project/'renderer/switch_videocore/include/t8_dirty_check.h').exists()
-assert src_sha == '9bf40f05cabf0ba042785d38c14688000f1c505892921e511850ae9eeff8427f', src_sha
+assert src_sha == '6f46e5fddfe79931ada4d74a9c0e0caa755b2da96753918dbea2d155b87c1ada', src_sha
 
 # 2. Generate Switch/PC-cache overlay in root.
 run(['python3', project / 'scripts/t8_prepare_overlay.py'], 'overlay')
@@ -117,7 +121,7 @@ pc_base_cmd.insert(1, '-I' + str(up / 'externals/xxhash'))
 
 # Also need only the 2 PC-compatible headers in a clean pc_inc dir (NOT Switch-only emulator_settings.h/memory.h!)
 pc_inc = root / 'pc_inc'
-for rel_h in ['common/serdes.h', 'video_core/renderer_vulkan/vk_pipeline_cache.h', 't8_cache_io.h', 't8_cache_identity.h', 'video_core/cache_storage.h']:
+for rel_h in ['common/serdes.h', 'video_core/renderer_vulkan/vk_pipeline_cache.h', 't8_cache_io.h', 't8_cache_identity.h', 'video_core/cache_storage.h', 'video_core/amdgpu/liverpool.h']:
     dst_h = pc_inc / rel_h
     dst_h.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(root / 'include' / rel_h, dst_h)
@@ -127,9 +131,15 @@ run([*pc_base_cmd, '-c', native / 'src/backend.cpp', '-o', native / 'backend.o']
 run([*pc_base_cmd, '-c', root / 'src/video_core/cache_storage.cpp', '-o', native / 'cache_storage.o'], 'pc-compile-cache-storage')
 run([*pc_base_cmd, '-c', root / 'src/video_core/renderer_vulkan/vk_pipeline_cache.cpp', '-o', native / 'vk_pipeline_cache.o'], 'pc-compile-vkpc')
 run([*pc_base_cmd, '-c', root / 'src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp', '-o', native / 'vk_pipeline_serialization.o'], 'pc-compile-vkser')
+run([*pc_base_cmd, '-c', root/'src/video_core/amdgpu/liverpool.cpp', '-o', native/'liverpool.o'], 'pc-compile-drain')
+run([*pc_base_cmd, '-c', up/'src/video_core/buffer_cache/buffer_cache.cpp', '-o', native/'buffer_cache.o'], 'pc-compile-drain-buffer')
+run([*pc_base_cmd, '-c', up/'src/core/libraries/videoout/driver.cpp', '-o', native/'videoout.o'], 'pc-compile-drain-videoout')
 
 # Replace the 3 CMakeFiles objects in the link command with our freshly compiled PC overlay objects!
 replacements = {
+    'CMakeFiles/shadps4.dir/src/video_core/amdgpu/liverpool.cpp.o':str(native/'liverpool.o'),
+    'CMakeFiles/shadps4.dir/src/video_core/buffer_cache/buffer_cache.cpp.o':str(native/'buffer_cache.o'),
+    'CMakeFiles/shadps4.dir/src/core/libraries/videoout/driver.cpp.o':str(native/'videoout.o'),
     'CMakeFiles/shadps4.dir/src/video_core/cache_storage.cpp.o': str(native / 'cache_storage.o'),
     'CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_pipeline_cache.cpp.o': str(native / 'vk_pipeline_cache.o'),
     'CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp.o': str(native / 'vk_pipeline_serialization.o'),
@@ -147,7 +157,7 @@ for tok in native_cmds[3]['command']:
             break
     if not matched:
         link_native.append(tok2)
-assert len(replaced) == 3, f'Expected 3 replaced objects, got {replaced}'
+assert len(replaced) == 6, f'Expected 6 replaced objects, got {replaced}'
 run(link_native, 'pc-link-native', cwd=t5_build)
 
 # 5. PC 3-boot persistent pipeline cache validation on flip_1686 in a clean ME1_T8_CACHE_DIR!
@@ -207,6 +217,7 @@ for boot_idx in range(1, 11):
     assert match, 'Missing selected cache generation'
     previous_dir=selected_dir
     selected_dir=Path(match.group(1).strip())
+    assert (rdir/'submit-0.rgba').read_bytes()==(rdir/'present-1.rgba').read_bytes()==(rdir/'present-2.rgba').read_bytes(), ('within-run parity',boot_idx)
     dp, md = compare_rgba(rdir / 'present-1.rgba', ref_1686_rgba)
     assert dp <= 40 and md <= 1, (boot_idx, dp, md)
     vkpc_file = selected_dir / 'vkpc.bin'
@@ -370,6 +381,8 @@ assert ext4_bytes == dist_bytes and ext4_sha == dist_sha
 
 summary = dict(
     base_archive_sha256=src_sha,
+    drain_commit='6e3ed8d2fc7bc2f74eb3f1a661353d37661b4d89',
+    drain_overlay_sha256=sha256(drain_script),
     archive_ext4=str(archive),
     archive_dist=str(dist_archive),
     bytes=dist_bytes,

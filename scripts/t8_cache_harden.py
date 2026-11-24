@@ -1,6 +1,6 @@
 """Harden generated cache overlays without changing upstream or portable SRT."""
 from pathlib import Path
-import hashlib,json,re
+import hashlib,json,re,os
 
 def harden(root,u,project):
  # Same content-addressed identity method as gcn_switch_build_id.py, scoped to this recompilation path.
@@ -15,6 +15,8 @@ def harden(root,u,project):
  # Also pin the accepted linked compiler objects and build flags.
  for name in ['summary.json']:
   data=(Path.home()/'e3-t8b-o2-v2-20261123'/name).read_bytes();digest.update(data)
+ digest.update(Path(os.environ['T8_DRAIN_OVERLAY_INPUT']).read_bytes().replace(b'\r\n',b'\n'))
+ digest.update(Path(os.environ['T8_DRAIN_LIBRARY']).read_bytes())
  identity=digest.hexdigest()
  pc_id=hashlib.sha256((identity+'PC-native-SRT-clang-libc++').encode()).hexdigest()
  sw_id=hashlib.sha256((identity+'Switch-portable-SRT-devkitA64-softTLS-O2').encode()).hexdigest()
