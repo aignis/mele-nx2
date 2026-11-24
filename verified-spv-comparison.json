@@ -1,0 +1,210 @@
+[
+  {
+    "shader": "53f1d333",
+    "kind": "f952-lds",
+    "path": "/home/icasula/e3-bink-diag-20261124/experiment-20261124-0519/run-lds/xdg/shadPS4/shader/dumps/cs_0x0000000053f1d333_0.spv",
+    "sha256": "54fa48bc37bda024534ecf5679660b917ef9ad0091a27559209e2ea6b36a0c62",
+    "op_counts": {
+      "OpSelectionMerge": 75,
+      "OpControlBarrier": 73,
+      "OpLoopMerge": 1,
+      "OpImageGather": 19,
+      "OpAtomicAnd": 1,
+      "OpAtomicIAdd": 1
+    },
+    "image_types": [
+      [
+        100,
+        10,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        104,
+        10,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    ],
+    "invalid_bfe": [
+      {
+        "word": 14504,
+        "offset": 14,
+        "count": 64
+      },
+      {
+        "word": 14510,
+        "offset": 14,
+        "count": 78
+      },
+      {
+        "word": 15605,
+        "offset": 14,
+        "count": 64
+      },
+      {
+        "word": 15611,
+        "offset": 14,
+        "count": 78
+      },
+      {
+        "word": 17667,
+        "offset": 14,
+        "count": 64
+      },
+      {
+        "word": 17673,
+        "offset": 14,
+        "count": 78
+      }
+    ]
+  },
+  {
+    "shader": "53f1d333",
+    "kind": "oracle-current",
+    "path": "/mnt/v/masseffect/me1-sw2/out/e3-bink-handoff-20261124/report-20261124-0505/out/gnm/frame20-shaders/me1_replay_cs_56e34800.spv",
+    "sha256": "f53c7ba0bd5dca906f1eb86030b86ee23a04a4c67fddcbb24d17557882c64f07",
+    "op_counts": {
+      "OpControlBarrier": 296,
+      "OpSelectionMerge": 256,
+      "OpLoopMerge": 1,
+      "OpImageGather": 19,
+      "OpAtomicAnd": 2,
+      "OpAtomicIAdd": 2
+    },
+    "image_types": [
+      [
+        97,
+        10,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        101,
+        10,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    ],
+    "invalid_bfe": [
+      {
+        "word": 27868,
+        "offset": 14,
+        "count": 64
+      },
+      {
+        "word": 27874,
+        "offset": 14,
+        "count": 78
+      },
+      {
+        "word": 29101,
+        "offset": 14,
+        "count": 64
+      },
+      {
+        "word": 29107,
+        "offset": 14,
+        "count": 78
+      },
+      {
+        "word": 32072,
+        "offset": 14,
+        "count": 64
+      },
+      {
+        "word": 32078,
+        "offset": 14,
+        "count": 78
+      }
+    ]
+  },
+  {
+    "shader": "931fd64a",
+    "kind": "f952-lds",
+    "path": "/home/icasula/e3-bink-diag-20261124/experiment-20261124-0519/run-lds/xdg/shadPS4/shader/dumps/cs_0x00000000931fd64a_0.spv",
+    "sha256": "d18aa9757a1a9b8d169d7315bf72abdbc90ee3b01ef2cf0794b9e5ebba7b9a42",
+    "op_counts": {
+      "OpSelectionMerge": 45,
+      "OpControlBarrier": 29,
+      "OpImageFetch": 9,
+      "OpAtomicAnd": 1,
+      "OpAtomicIAdd": 1
+    },
+    "image_types": [
+      [
+        100,
+        10,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        104,
+        10,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    ],
+    "invalid_bfe": []
+  },
+  {
+    "shader": "931fd64a",
+    "kind": "oracle-current",
+    "path": "/mnt/v/masseffect/me1-sw2/out/e3-bink-handoff-20261124/report-20261124-0505/out/gnm/frame20-shaders/me1_replay_cs_56e37d00.spv",
+    "sha256": "edfc6a6e291986de15fdc03d8bbb83a850b348f707b11a1c6128c918015380d1",
+    "op_counts": {
+      "OpControlBarrier": 167,
+      "OpSelectionMerge": 156,
+      "OpImageFetch": 9,
+      "OpAtomicAnd": 2,
+      "OpAtomicIAdd": 2
+    },
+    "image_types": [
+      [
+        97,
+        10,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        101,
+        10,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    ],
+    "invalid_bfe": []
+  }
+]
