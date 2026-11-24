@@ -163,7 +163,13 @@ def dependencies(command,cwd):
   if item in ['-c','-MD','-MMD','-MP']:continue
   args.append(item)
  args+=['-M','-MT','ABI']
- return dep_paths(invoke(args,cwd),cwd)
+ result=dep_paths(invoke(args,cwd),cwd)
+ if Path(source).suffix=='.S':
+  # Preprocessing does not report assembler .include/.incbin inputs.
+  with tempfile.TemporaryDirectory(prefix='abi-cpp-as-deps-') as temporary:
+   dep=Path(temporary)/'input.d';probe=list(command);probe[probe.index('-o')+1]='/dev/null';probe+=['-Wa,--MD,'+str(dep)]
+   invoke(probe,cwd);result=sorted(set(result)|set(dep_paths(dep.read_text(),cwd)))
+ return result
 def capture(command,cwd,receipt):
  source,output=source_output(command,cwd);before={p:sha(p) for p in dependencies(command,cwd)}
  compiler=invoke(['which',command[0]],cwd).strip() if not Path(command[0]).is_absolute() else command[0]

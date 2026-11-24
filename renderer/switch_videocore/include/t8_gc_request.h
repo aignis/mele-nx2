@@ -5,7 +5,9 @@
 #include "lift_trace_sink.h"
 #ifdef __SWITCH__
 #include <atomic>
+#define u128 nx_u128
 #include <switch/kernel/svc.h>
+#undef u128
 #endif
 namespace T8::GcTrace {
 #pragma pack(push, 1)

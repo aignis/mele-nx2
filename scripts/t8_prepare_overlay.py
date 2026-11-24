@@ -38,7 +38,10 @@ inline vk::AccessFlags2 SelectForceGeneralAccessMask(bool is_target) {
   access_new='''SelectForceGeneralAccessMask(image.binding.is_target)'''
   assert original.count(access_old)==1
   original=original.replace(access_old,access_new)
- save(rel,'#ifdef __SWITCH__\n'+text+'\n#else\n'+original+'\n#endif\n')
+ condition = 'defined(__SWITCH__)'
+ if rel in ('video_core/buffer_cache/buffer_cache.cpp','video_core/buffer_cache/buffer.cpp','video_core/buffer_cache/buffer.h','video_core/buffer_cache/memory_tracker.h','video_core/renderer_vulkan/vk_scheduler.cpp','video_core/renderer_vulkan/vk_scheduler.h','video_core/texture_cache/texture_cache.cpp'):
+  condition += ' || defined(T8_BUFFER_GC_HOST_TEST)'
+ save(rel,'#if '+condition+'\n'+text+'\n#else\n'+original+'\n#endif\n')
 # Plain captured VideoOut ABI declarations; no PC Asio event-loop backend.
 x=(u/'src/core/libraries/kernel/equeue.h').read_text();a=x.index('namespace Libraries::Kernel {');b=x.index('struct EqueueEvent {',a)
 switch('core/libraries/kernel/equeue.h','#pragma once\n#include "common/types.h"\n'+x[a:b]+'\n}\n')
@@ -176,6 +179,12 @@ switch(rel,x)
 
 # Full SRT analysis and interpreter shared with diagnostic PC builds.
 from t8_srt_overlay import generate
+import t8_buffer_gc_overlay; t8_buffer_gc_overlay.apply(u, switch)
+import t8_gc_g1g2_overlay; t8_gc_g1g2_overlay.apply(u, root, save, switch)
+import t8_gc_g3_overlay; t8_gc_g3_overlay.apply(u, root, save, switch)
+import t8_gc_g4_overlay; t8_gc_g4_overlay.apply(u, root, save, switch)
+import t8_gc_preventive_overlay; t8_gc_preventive_overlay.apply(u, root, save, switch)
+import t8_gc_trace_overlay; t8_gc_trace_overlay.apply(u, root, save, switch)
 generate(u,save)
 (root/'switch-host-bridges.patch').write_text(''.join(patch))
 
@@ -534,3 +543,18 @@ shutil.copy2(project/"runtime/switch/source/lift_trace_sink.h",inc/"lift_trace_s
 # Detailed JSON support is staged here; fatal/lifetime hooks apply after point 2.
 from t8_vma_dump_overlay import support as prepare_vma_json
 prepare_vma_json(project,u,root)
+
+# Frozen NRO 10: terminal failure before invalid ownership, then JSON/context.
+from t8_unique_buffer_fatal_overlay import apply as apply_point2_fatal
+apply_point2_fatal(u,root,save,switch)
+from t8_gc_series_binding_overlay import apply as apply_gc_series
+apply_gc_series(project,u,root)
+
+# SD switch keeps dry statistics and GC clock alive when victim selection is off.
+shutil.copy2(project/'runtime/switch/source/lift_gc_mode.h',inc/'lift_gc_mode.h')
+p=src/'video_core/buffer_cache/buffer_cache.cpp';text=p.read_text()
+text='#include "lift_gc_mode.h"\n'+text
+anchor='    if (!force_test_gc && total_used_memory < trigger_gc_memory) {'
+assert text.count(anchor)==1
+text=text.replace(anchor,'    if (!lift_gc_preventive_enabled()) return; // SD mode: preserve dry sampling, skip victims\n'+anchor)
+p.write_text(text)

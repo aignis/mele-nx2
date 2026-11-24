@@ -5,6 +5,7 @@
 #include "lift_memory_metrics.h"
 #include "lift_vma_json.h"
 #include "lift_gc_submit.h"
+#include "lift_gc_mode.h"
 #include <stddef.h>
 _Static_assert(sizeof(LiftGcSubmitSample)==192,"GC submit ABI v1 size");
 _Static_assert(offsetof(LiftGcSubmitSample,dma_marked_bytes)==184,"GC submit ABI v1 layout");
@@ -58,6 +59,8 @@ static int snapshot(char *out,size_t cap,void *unused) {
     if(!append(out,cap,&n,"PROFILE valid=%d frames=%llu F_ns=%llu R_ns=%llu scan_ns=%llu upload_ns=%llu drain_ns=%llu finish_ns=%llu api_fail=%llu api_wait_ns=%llu bytes_hashed=%llu invalidations=%llu gen_skips=%llu scan_unmapped=%llu never_gpu_modified=%llu upload_unscanned=%llu error_valid=%d error_count=%llu operation=%.48s message=%.192s bridge_try_fail=%llu bridge_wait_ns=%llu bridge_errors=%llu shutdown_valid=%d apply_attempted=%u apply_failed=%u drain_attempted=%u drain_completed=%u drain_failed=%u abandoned=%u apply_error=%.192s drain_error=%.192s",pv,(unsigned long long)p.frames,(unsigned long long)p.F_ns,(unsigned long long)p.R_cp_ns,(unsigned long long)p.S_scan_ns,(unsigned long long)p.S_upload_ns,(unsigned long long)p.W_drain_ns,(unsigned long long)p.W_finish_ns,(unsigned long long)p.api_fail,(unsigned long long)p.api_wait_ns,(unsigned long long)p.bytes_hashed,(unsigned long long)p.invalidations,(unsigned long long)p.gen_skips,(unsigned long long)p.scan_unmapped,(unsigned long long)p.never_gpu_modified,(unsigned long long)p.upload_unscanned,ev,(unsigned long long)e.count,e.operation,e.message,(unsigned long long)b.try_fail,(unsigned long long)b.wait_ns,(unsigned long long)b.errors,sv,s.apply_attempted,s.apply_failed,s.drain_attempted,s.drain_completed,s.drain_failed,s.resources_abandoned,s.apply_error,s.drain_error) || !roles(out,cap,&n,&a) || !memory_metrics(out,cap,&n)) return (int)cap;
     LiftVmaJsonStatus j={0};lift_vma_json_snapshot(&j);
     if(!append(out,cap,&n," VMA_JSON owner=%llu attempted=%llu completed=%llu failed=%llu busy=%llu quota_skips=%llu periodic_bytes=%llu oom_bytes=%llu build_ns=%llu io_ns=%llu total_ns=%llu max_total_ns=%llu bytes=%llu errno=%llu status_drops=%llu driver_budget_valid=%llu",(unsigned long long)j.owner_available,(unsigned long long)j.attempted,(unsigned long long)j.completed,(unsigned long long)j.failed,(unsigned long long)j.busy,(unsigned long long)j.quota_skips,(unsigned long long)j.periodic_bytes,(unsigned long long)j.oom_bytes,(unsigned long long)j.last_build_ns,(unsigned long long)j.last_io_ns,(unsigned long long)j.last_total_ns,(unsigned long long)j.max_total_ns,(unsigned long long)j.last_bytes,(unsigned long long)j.last_errno,(unsigned long long)j.status_drops,(unsigned long long)j.driver_budget_valid))return (int)cap;
+    LiftGcMode mode;lift_gc_mode_snapshot(&mode);
+    if(!append(out,cap,&n," GC_MODE enabled=%d source=%d errno=%d initialized=%d",mode.enabled,mode.source,mode.error,mode.initialized))return (int)cap;
     if(!gc_submit_metrics(out,cap,&n))return (int)cap;
     return (int)n;
 }
@@ -76,6 +79,13 @@ static void shutdown_fatal(const LiftVcShutdownStatus *s,void *unused) {
     if(append(data,sizeof data,&n,"FATAL_SHUTDOWN apply_attempted=%u apply_failed=%u drain_attempted=%u drain_completed=%u drain_failed=%u abandoned=%u apply_error=%.192s drain_error=%.192s",s->apply_attempted,s->apply_failed,s->drain_attempted,s->drain_completed,s->drain_failed,s->resources_abandoned,s->apply_error,s->drain_error))fatal_write(data);
 }
 void lift_profile_integration_register(void) {
+    lift_gc_mode_init("sdmc:/me1/gc-preventive.txt");
+    LiftGcMode mode;lift_gc_mode_snapshot(&mode);
+    const char *build=lift_session_build(),*run=lift_session_run();
+    if(build && run) {
+        char line[256];int n=snprintf(line,sizeof line,"build=%s run=%s tick=%llu GC_MODE enabled=%d source=%d errno=%d initialized=%d\n",build,run,(unsigned long long)tick_ms(),mode.enabled,mode.source,mode.error,mode.initialized);
+        if(n>0 && (size_t)n<sizeof line)(void)lift_session_append_profile(line,(unsigned long)n,0);
+    }
     lift_profile_register(snapshot,NULL);
     lift_2c0_set_fatal_sink(affinity_fatal,NULL);
     lift_vc_shutdown_set_fatal_sink(shutdown_fatal,NULL);

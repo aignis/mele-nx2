@@ -257,3 +257,35 @@ void lift_session_attach_log(int fd) {
     if(!session_active || fd<0) return;
     session_log_fd=fd; (void)session_line("RUN_BEGIN",fd); (void)fsync(fd);
 }
+
+/* Runtime toggle for the frozen clean-only collector. No per-submit file I/O. */
+#include "lift_gc_mode.h"
+static unsigned gc_mode_once;
+static int gc_mode_enabled=1,gc_mode_source,gc_mode_error;
+void lift_gc_mode_init(const char *path) {
+ unsigned expected=0;if(!__atomic_compare_exchange_n(&gc_mode_once,&expected,1,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE))return;
+ int enabled=1,source=0,error=0;
+ if(path) {
+  FILE *file=fopen(path,"rb");
+  if(!file){source=2;error=errno;}
+  else {
+   char text[17];size_t n=fread(text,1,sizeof text,file);error=ferror(file)?(errno?errno:EIO):0;
+   if(fclose(file)!=0 && !error)error=errno?errno:EIO;
+   size_t first=0,last=n;
+   while(first<last&&(text[first]==' '||text[first]=='\t'||text[first]=='\r'||text[first]=='\n'))first++;
+   while(last>first&&(text[last-1]==' '||text[last-1]=='\t'||text[last-1]=='\r'||text[last-1]=='\n'))last--;
+   if(!error && n<sizeof text && last==first+1 && (text[first]=='0'||text[first]=='1')){enabled=text[first]-'0';source=1;}
+   else {source=3;if(!error)error=EINVAL;}
+  }
+ }
+ gc_mode_enabled=enabled;gc_mode_source=source;gc_mode_error=error;
+ __atomic_store_n(&gc_mode_once,2,__ATOMIC_RELEASE);
+}
+int lift_gc_preventive_enabled(void) {
+ return __atomic_load_n(&gc_mode_once,__ATOMIC_ACQUIRE)==2?gc_mode_enabled:1;
+}
+void lift_gc_mode_snapshot(LiftGcMode *out) {
+ if(!out)return;
+ if(__atomic_load_n(&gc_mode_once,__ATOMIC_ACQUIRE)!=2){*out=(LiftGcMode){1,0,0,0};return;}
+ *out=(LiftGcMode){gc_mode_enabled,gc_mode_source,gc_mode_error,1};
+}

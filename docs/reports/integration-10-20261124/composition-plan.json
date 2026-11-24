@@ -1,0 +1,1354 @@
+{
+  "schema": 1,
+  "status": "PREPARING_NOT_AN_ARTIFACT_MANIFEST",
+  "official_base": "9eefede4cea680f2fbaf02416d29f1f0487cea5c",
+  "accepted_series": "bc4217888348602681bc43aab39470e832bee4e3",
+  "accepted_gc": "f50dad5545336608e761b49140c3c434e4ef58d8",
+  "accepted_oom": "02cb824069019e112eeb34f2a28d73f02d9c7fda",
+  "abi_tool": "24a374e4f3a0f5e69b02f3cd5ca8b2c49ab9d12c",
+  "internal_acceptance": "decision 622; 621 frozen scope, no external audit",
+  "preserve": [
+    "audio ME1_AUDIO=1",
+    "HUD",
+    "force_general #5047",
+    "1080p/GetExtent",
+    "Plus+Minus",
+    "cooperative runtime",
+    "O2",
+    "07/08/09 artifacts"
+  ],
+  "excluded": [
+    "native experimental runtime",
+    "B1/B2/B3/B4/B6 experimental branches",
+    "859a21ba dedicated probe production changes (test only)",
+    "E3 expanded coverage after f50dad55",
+    "optional counters / remainder of COVERAGE.md"
+  ],
+  "gc_runtime_switch": {
+    "path": "sdmc:/me1/gc-preventive.txt",
+    "default": 1,
+    "accepted_values": [
+      "0",
+      "1"
+    ],
+    "scope": "buffer preventive GC only; keep texture GC and dry sampling",
+    "record": "per session GC_MODE effective value/source/errno"
+  },
+  "overlay_order": [
+    "official09/base + G1G2/G3/G4/f50 preventive+trace",
+    "dirty scanner and accepted callback drain",
+    "02cb8240 fatal",
+    "VMA JSON",
+    "t8_gc_trace_fatal_overlay.apply",
+    "runtime SD gate before victim selection, after dry snapshot/counter scope"
+  ],
+  "imports": [
+    {
+      "path": "scripts/t8_buffer_gc_overlay.py",
+      "commit": "f50dad5545336608e761b49140c3c434e4ef58d8",
+      "sha256": "baf41671e66c3b4efa1730f9c7c813dd359dcb2348333af16920838017732bd6"
+    },
+    {
+      "path": "scripts/t8_gc_g1g2_overlay.py",
+      "commit": "f50dad5545336608e761b49140c3c434e4ef58d8",
+      "sha256": "f266ebd42982b03755e11c6162c1c92eef56c5d3611ea46e220c96f8332aa8ff"
+    },
+    {
+      "path": "scripts/t8_gc_g3_overlay.py",
+      "commit": "f50dad5545336608e761b49140c3c434e4ef58d8",
+      "sha256": "0fe3d617164b17c1fa714834505b3b2644ada82066c3266b131c6eaff6b2701d"
+    },
+    {
+      "path": "scripts/t8_gc_g4_overlay.py",
+      "commit": "f50dad5545336608e761b49140c3c434e4ef58d8",
+      "sha256": "d926143e2bfd59b02ae6beeae5804b91485976c9cef7af85703dc961c056c0e5"
+    },
+    {
+      "path": "scripts/t8_gc_preventive_overlay.py",
+      "commit": "f50dad5545336608e761b49140c3c434e4ef58d8",
+      "sha256": "cef27e206b8d4795af383c54acf0046fd01edb713ecae898809f231f584ff2a2"
+    },
+    {
+      "path": "scripts/t8_gc_trace_overlay.py",
+      "commit": "f50dad5545336608e761b49140c3c434e4ef58d8",
+      "sha256": "ca93a797d11c67b53ad2810e3231544029ca6a649a7f762bef8d26eebb7caf3e"
+    },
+    {
+      "path": "renderer/switch_videocore/include/video_core/buffer_cache/t8_gc_readback_callback.h",
+      "commit": "f50dad5545336608e761b49140c3c434e4ef58d8",
+      "sha256": "dfcd23c9bd7fdeb9c928c74f922489ccef4af3d9a9017d1620bb91de80f53d49"
+    },
+    {
+      "path": "scripts/t8_unique_buffer_fatal_overlay.py",
+      "commit": "02cb824069019e112eeb34f2a28d73f02d9c7fda",
+      "sha256": "aca88856523d66da1ca9c6b6a1fda133015e2354f3b21d793b3d377cc1176fbc"
+    },
+    {
+      "path": "renderer/switch_videocore/diagnostics/t8_buffer_fatal_diag.cpp",
+      "commit": "02cb824069019e112eeb34f2a28d73f02d9c7fda",
+      "sha256": "6bb6baf70b28eb44af7437647644fd56ad7452f34d1d837c9b37a73f3b5057ae"
+    },
+    {
+      "path": "renderer/switch_videocore/diagnostics/t8_buffer_fatal_diag.h",
+      "commit": "02cb824069019e112eeb34f2a28d73f02d9c7fda",
+      "sha256": "f52618f886e9736d3da9b40cfbde4a4e750f4ca78e9c5a22058d737fd941942f"
+    }
+  ],
+  "output": {
+    "planned_nro": "dist/10-ME1-videocore-gc-profile-oom.nro",
+    "build_id": null,
+    "size": null,
+    "sha256": null
+  },
+  "gates": [
+    "host composition and GC toggle",
+    "component include closure and compile receipts",
+    "exact linked map/raw ELF catalog + post-link transform receipt + final ELF manifest",
+    "check_nro",
+    "ISA 0 MRS TPIDR_EL0; inherited exceptions byte-compared against09",
+    "QEMU formal CPU/runtime in parallel",
+    "E4 FTP SIZE/SHA readback"
+  ],
+  "eta_cet": {
+    "nro": "21:30-21:45",
+    "ftp": "21:35-21:55",
+    "basis": "09 first runtime build 62.97s; final incremental link 37.37s; extra budget for GC consumer rebuild + exact ABI closure"
+  },
+  "private_archive": {
+    "archive": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/libshadps4_videocore_sw2.a",
+    "sha256": "e9e7fb291fa601d1a22ee07419f9b4e3f6663dd6eeb57568af9fc0b56051ac60",
+    "bytes": 155224698,
+    "members": [
+      {
+        "name": "spirv_c_interface.o",
+        "sha256": "c331cb6f27ae21c4245322293e7743e1e5159e59f4c2ae4193bb76a81fef5288",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "disassemble.o",
+        "sha256": "a78a574c45340469bbd79a454e90a426b81822c95aaca8206fb305f9d80378c0",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "SpvTools.o",
+        "sha256": "f7e5e4e4119f1fd36b0dd61ba597cacb2e340e3f7ee063cf3b02976796627fb0",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "doc.o",
+        "sha256": "228003a89b896dbc9f49a59ff44b97efe33aaf32407cd4724ff470c0c8b60d82",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "SpvPostProcess.o",
+        "sha256": "c6db83a807c388ecdd6095328a12ddfde5a6ee6e20923b235332b4533468719f",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "SpvBuilder.o",
+        "sha256": "6ddfbec1e594a57fe0db0d395de76eefdeed1d33140c17d975cc637ca195145a",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "Logger.o",
+        "sha256": "b952861485dc120f65bdfd84292706d25e7e40dd7238e275c3d0331146d6519d",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "InReadableOrder.o",
+        "sha256": "82790e0063ba2a6ea7fff380b0ccc183512976a0f98e4dd32f7a9d1c7b6a74e0",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "GlslangToSpv.o",
+        "sha256": "7596b40ad4b1f331b615834f64d287fa71fe19da062897669c177e107ee3b9b3",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "propagateNoContraction.o",
+        "sha256": "3aa19d0baed5c74c30d755bc5fc675c3efe0f94770629b8b44bf0ed95005a41b",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "PpTokens.o",
+        "sha256": "66237c61ea09deef6e0c1c650cdbe3f46a8db0a3906a40ae2e6ef2a151be2c5f",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "PpScanner.o",
+        "sha256": "b0f9136f45e5ac0200668415f78dce084d0d16ed564dd56817dbc4241b32945b",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "PpContext.o",
+        "sha256": "8f5324f82855c29023b7bc18a76ca9a0c833972da651971963c876cebe6329a5",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "PpAtom.o",
+        "sha256": "7c5765804dd77f8a59057fe5d56ce3730c7f545e2fb9cbb438a10953be84f26c",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "Pp.o",
+        "sha256": "7da604a9361c4c237c09069a5e5eea3d907d6d6329f8b8d21704e240b93ed0ad",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "reflection.o",
+        "sha256": "c4ed84524914c6cea418e4be10be2259e7ea7f20bcfc0cf7d179f3d86ea1230c",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "parseConst.o",
+        "sha256": "569dea7cb6a432bae4f83a186d70a3b8361067573c6a09b42e5c1d6e3f2c6012",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "linkValidate.o",
+        "sha256": "ce6e4e8050eeee9dba9b7afd32fc768ef5f97853db330f2f819decad69a3dfa9",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "limits.o",
+        "sha256": "2f8897869f425c8840067d8aab7fb1e2162f98608281f93b476c41e59f586f8c",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "intermOut.o",
+        "sha256": "8508598810aa5add3638cc8ff2ca428ffee31fcd54bbd33d9fc9402d52e8c8aa",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "Versions.o",
+        "sha256": "dbe1ca7f3abf9e579ba6421ff567ce3e57f88d624d7d3df3805cb983ecb73b19",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "SymbolTable.o",
+        "sha256": "caa885b0ac72b40278a5d5de2de323dcff7ff53b35d6f1f4f88b04a92d745636",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "SpirvIntrinsics.o",
+        "sha256": "1eda3b7a61eaf7f8aa5ab52cc809899d2860b9ba056b6160ed6d492ac33939f2",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "ShaderLang.o",
+        "sha256": "028f5fc03d4f0af161b8f95073cff54f29c8636d3be9f8f8fc4f0cd3627d00b4",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "Scan.o",
+        "sha256": "4dc18e2a78c15c504b13bb42b819d835d061cf3734c3139419d9bda99bd45e75",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "RemoveTree.o",
+        "sha256": "e4ea21f1d6f7f483d238c136f0cda907c5236bddc37c57c914fbe04bf3192a7d",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "PoolAlloc.o",
+        "sha256": "f051905b965c790ca0503415d74fbc5d1e343182c3dc605a0b7122d953965579",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "ParseHelper.o",
+        "sha256": "6a10d563efabba7600b0614eb7b43b901244f4ec825e3cae051ff27c5a1dccc0",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "ParseContextBase.o",
+        "sha256": "cd5436edc28c7c0ffd10d28e555db15f2e3647c10a21db57b5273459cc528b04",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "Intermediate.o",
+        "sha256": "7a4d02a48c1013ab26bb8137f9e23b6c40c54271d5db1273438be4a11e94c352",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "IntermTraverse.o",
+        "sha256": "adf0803af158591ed3f084b3ced68c6ed16c2265ac5118451a6b11149ae0f640",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "Initialize.o",
+        "sha256": "e09e166e481915f47a170f57f0d2a23c1de625a04bdda0cfa212b64887b02bc5",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "InfoSink.o",
+        "sha256": "c74d811b7beea41c9dcbdc915530c3da9adc785a605374e35797dd77929e4d68",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "iomapper.o",
+        "sha256": "e783c905ddc617c4f92ce115db611cdbfc270992bec7cdabad5588700434e8ea",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "Constant.o",
+        "sha256": "efa4ae498d2e59e30764f08ec5e0366a937eac00bba759871f90d50271f2247c",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "attribute.o",
+        "sha256": "2e67fa51ad67ac408743470c95b949040e6e8f3d19be4a189255ea880172a3e4",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "glslang_tab.o",
+        "sha256": "e9e6c023abb0a12491598aeef82b26712ab33ad80f81ee2cd9268a87a9949bc0",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "Link.o",
+        "sha256": "f196d4af02e3335a36e453b7b3fc1fff921783cd3e22073d5546917efad8596d",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "CodeGen.o",
+        "sha256": "e11bd48ccb902738cc9a612b31fa6aa50542eb9a4ef142b4b56652ef05f0c00a",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "glslang_c_interface.o",
+        "sha256": "5beb725940ed8c95eade7c5a7dee31cbdc3acd0b37184d3c039ec8b671916a1b",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "resource_limits_c.o",
+        "sha256": "afd966861a762acd6dbb2d2f68a1e02f4b01927ba119509b355c9a7e7f3adeb9",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "ResourceLimits.o",
+        "sha256": "f3442e5f817a73a5ef06434ff7cd3f159157f6ed0754559fcec37089e1cd35dc",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "backend.cpp.o",
+        "sha256": "cac8d3b9b01a84e3b624793863c46a4efe78a1e6b93e513d1b6dc6fafe168247",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/abi/backend.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/backend.cpp.o.json"
+      },
+      {
+        "name": "miniz_zip.c.o",
+        "sha256": "f84d8de4962c23fb55b4a2b5a9d6b7ed5c634105e294c3b9b6cd9991b6624328",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "miniz.c.o",
+        "sha256": "4d2a4be99475edc994e6a14ecdc3f13cd3c9b4d03e5cb06fbf4d8f166b92f09b",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "miniz_tinfl.c.o",
+        "sha256": "55ac61ce74d45dd6c879d82dd4c226234591bad93f33f37f6ae45d8166924be2",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "miniz_tdef.c.o",
+        "sha256": "610ff8082436c9e2d4023ecc89012509c380be141b4ec0ddfeda42b53470b5a5",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__sinks__base_sink.cpp.o",
+        "sha256": "e27d135ff6cef4f9805c2a64b8953d69f5a51b9f5cd264ee9af3456aaa09baff",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__sinks__rotating_file_sink.cpp.o",
+        "sha256": "6b0038c31d1d1c13640cc822477fe0b5bbdd766e985bf9fccc8cbe3d217a1363",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__sinks__ansicolor_sink.cpp.o",
+        "sha256": "53146bbdd1d5ee32c2d57b543436b17d94bc6c61ef937ecd804d324a1cae4591",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__sinks__async_sink.cpp.o",
+        "sha256": "deab63b5941243712853e8bd97e18194b1aa840004ce645e34607df7908c6391",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__sinks__stdout_sinks.cpp.o",
+        "sha256": "5c97561102e38f7d1cdb0996da3b7ba2b9ec5c3c1515cf868aeb27b8a343af1c",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__sinks__basic_file_sink.cpp.o",
+        "sha256": "fd9fbe58f378796b6e57d1b98b207288a4e26c27f96bc9ff7865f2dd93366ebb",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__details__os_filesystem.cpp.o",
+        "sha256": "f606951755e1790f1f495fcf27f38a7a399e0674d019ae668e158115bfd6e063",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__details__log_msg.cpp.o",
+        "sha256": "d21c3ace662c8c41d24f02cd152b0eab4ebc6aa1847ea2de307b8ba0d6cfc673",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__details__err_helper.cpp.o",
+        "sha256": "6fad6728fb23c0e7a99f6eb5432f522c7c7169b5c2a6132fe75943be4eb87665",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__details__os_unix.cpp.o",
+        "sha256": "72b925252405ec8e7b189c716e26993e25261321c9e34df102bc8f6767965734",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__details__async_log_msg.cpp.o",
+        "sha256": "ccae2905efac8c69cf4c98f4b7e7f3e351f299232c12adc7b55ff36ae6ce1a10",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__details__file_helper.cpp.o",
+        "sha256": "65d08ae8241a5b745c89c83fed1e015b8adc15f13d2fdf7810cdccfc4063b432",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__logger.cpp.o",
+        "sha256": "75c6cb1e9a9166abecdcf938740d98873c0daf71c617e81ebb9e9d7270fed319",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__common.cpp.o",
+        "sha256": "05356145184f720faf63f2ab479bb5dae0fa643b8302db468b6bf912596efd45",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__pattern_formatter.cpp.o",
+        "sha256": "90cbb842fea71dd9472bc91c4f03d45337959d1760e3c402d2224c2d927efecf",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "externals__spdlog__src__spdlog.cpp.o",
+        "sha256": "bbd06e565f15e39658b7dbf31b031878237a4a23bc9c9f97310c422b1ad1a8ee",
+        "external_package": "accepted09 third-party glslang/miniz/spdlog, named member unchanged",
+        "base_archive_sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+      },
+      {
+        "name": "src__common__spin_lock.cpp.o",
+        "sha256": "a3b2062a33e77a5a3556df381332f31e67e67de2f3e74b7aad1cf1fcaf3193a6",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/spin_lock.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__common__spin_lock.cpp.o.json"
+      },
+      {
+        "name": "number_utils.o",
+        "sha256": "bd541ecc9caaba2e2531c29f78fd34659d4181d2ae9ad5c2d84743a2646ae719",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/number_utils.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/number_utils.o.json"
+      },
+      {
+        "name": "recursive_lock.o",
+        "sha256": "b44e867607bb2e65214b609e8e5dd1ecdef6b7bd9b5bc9aef45e32c0dfd3f2d8",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/recursive_lock.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/recursive_lock.o.json"
+      },
+      {
+        "name": "io_file.o",
+        "sha256": "2b574bae76dc4e3fa87e9b83cdd5c3f0a8b8bd80777608bcdeaf5162924d6b12",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/io_file.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/io_file.o.json"
+      },
+      {
+        "name": "platform.o",
+        "sha256": "ec47969ca67d8ca68b864c8901cdf426d5129a1243ed3b6a89abe89f110cec25",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/platform.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/platform.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__barrier.cpp.o",
+        "sha256": "d52fac90a1dedc3f6df41e48e0c9532e888beb6653efec5d57b0c0fdcecedace",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/barrier.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__barrier.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__flow.cpp.o",
+        "sha256": "ddc11cbcfe9c479a230ae16645c36f3ae4ae07934a2f66343f1ec9c9d8dd0999",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/flow.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__flow.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__type.cpp.o",
+        "sha256": "2112da8007931a7065d0966d19cba5e72d2308f53c721bd9f5e4a218f4294883",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/type.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__type.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__misc.cpp.o",
+        "sha256": "ad0fc45061195a5af77aa59afdf6592eaf8c504c9236d22d738f5e6d47fb5514",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/misc.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__misc.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__group.cpp.o",
+        "sha256": "296214a5c71c445550c6f8a52dbf3937b36299fe0eb28ba535ce5d2c1b8e2b5f",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/group.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__group.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__function.cpp.o",
+        "sha256": "e10cfc39158eadae6c1ab493783d7ae52c247997c15eaca44adbacf65ba39131",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/function.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__function.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__annotation.cpp.o",
+        "sha256": "4a67f6a1900bb4e989843d139728cbc18a44baea45cea3acf2266b172c52ba67",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/annotation.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__annotation.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__memory.cpp.o",
+        "sha256": "2134f0bb4990aaa19582c59edcd9acd385d99ff4b54c43e2a50eb2728cbe574f",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/memory.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__memory.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__constant.cpp.o",
+        "sha256": "3dbc733a236c8675f6ca30ee3ff6c90f31eb93469daad361cac9aa5697f412ab",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/constant.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__constant.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__atomic.cpp.o",
+        "sha256": "dbeeeb06963552a9353f0dbfe6a7cd59720279540da049f49d993e73e8934676",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/atomic.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__atomic.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__derivatives.cpp.o",
+        "sha256": "317144e04ae37114181bd12978dd92497b531ddce011d1b4515133513485da42",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/derivatives.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__derivatives.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__bit.cpp.o",
+        "sha256": "2ad21cc3833e4d94e94e9ad0396dc9bb85313e4a2a6a9ee64eeab9589903e1f6",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/bit.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__bit.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__debug.cpp.o",
+        "sha256": "7cf4f134f1f30628f6db925b723e860484520b8aa74ee422ddd1a44c8589e9a1",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/debug.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__debug.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__extension.cpp.o",
+        "sha256": "48c0fbaaced5cd60704e75786be3ba28c1a086c671351aafb46c881afccfc4cb",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/extension.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__extension.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__logical.cpp.o",
+        "sha256": "eecd76efd5782e860f3d702a291214dc28d25995b241763fd80f2a5f081d0406",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/logical.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__logical.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__arithmetic.cpp.o",
+        "sha256": "0e4d4b34d2354a5e17804630c5867dfa119992e472e31c4ed93149bd4193e693",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/arithmetic.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__arithmetic.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__conversion.cpp.o",
+        "sha256": "67c9a33289e931f892e7ae2896b2079411a2035961dde677f890b6c6ea71c152",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/conversion.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__conversion.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__instructions__image.cpp.o",
+        "sha256": "0a2add703891b59cc55a2aaa37f5b13433ec4045dbb374351e547fc661932fa7",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/instructions/image.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__instructions__image.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__stream.cpp.o",
+        "sha256": "1fa48ff2c66f53f1cf9981024562943653c742c463ac260ad31a65ee19dd6f6e",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/stream.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__stream.cpp.o.json"
+      },
+      {
+        "name": "externals__sirit__src__sirit.cpp.o",
+        "sha256": "537b05fa3f9bb11ab8bb18ecc5dcc9c639e9d86c1732c3bc3a9411cb8cc036ca",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/sirit.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/externals__sirit__src__sirit.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o",
+        "sha256": "aaf34a520405235e5e8c2e8971f9a41ef5b19e4069f1cc2e9c47d1ce7265981f",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_integer.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o",
+        "sha256": "9618ba2b9dc3376af3ab07dbb52f2821d369c1af0fbaee60c77678c35c386621",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_special.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o",
+        "sha256": "c0a6541c9bf02dc9bc3b18dbe338e7bc7a3126f8948b5401134f585a57ddb1a0",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_select.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o",
+        "sha256": "ae299b071e175f741677519309a7988284e641be56166bcbe14cb8f525464987",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_bitwise_conversion.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o",
+        "sha256": "68ebe5d258a1b24ffa9a7c637afd19c6844cc824d364e7387d12c7029e5881c8",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_shared_memory.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o",
+        "sha256": "00a20669125b3bdc1076d7498e9c299db7ad724ecf6dd648965d7708d0352379",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o",
+        "sha256": "0dcc850e5155837dda334e8cbaa7b2ffc7f6c065c0cc2e6ed81cd4667c1627f9",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_barriers.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o",
+        "sha256": "0f45bed4970757c8e156b4d563fbc1ed41f479c2fc9455cdcce0a6b37dea471e",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_floating_point.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o",
+        "sha256": "be2781883ffb137c6c5e235869e5c1152c47814ab8d4d780ff46067d8aec7f17",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_quad_rect.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o",
+        "sha256": "ee329185c747e517cfd6050ed009cc2f83b25d7a075d99f5b25c1090944e16d0",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o",
+        "sha256": "6e9a89c3396a9cdee77433125e6cb7d4c684080606501fd248ba7212e009c6d6",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_logical.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv.cpp.o",
+        "sha256": "0b5e17a4c780cd1429605ccc7ad1bfb3e1cf9cdef0317c750376923ef1bfa1ac",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o",
+        "sha256": "c1763565da15f49ac8e64d2c0ae83a245703523ec29eee989c609725549a20ae",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_convert.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o",
+        "sha256": "5d3a0559cb58d0d4d7616998d5b9d8cb501b4eb5662c40a2b7a32e84fc990661",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_undefined.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o",
+        "sha256": "55ffb7c0a4c2622e630a4486173f6468382c2aff19f49743825114889410c5ae",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_atomic.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o",
+        "sha256": "c71eee76b4115c8788dc43cca32d896695d6d29600949520bf5f5b5ea9e47478",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_image.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o",
+        "sha256": "66f561630e336acdc83a39fa8f4f3f6ac1ee9d753fd1059e77305794d2a63367",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_composite.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o",
+        "sha256": "5fd421a0d9b4a13364a9ef8b591e73fbbde24683b9daefd346cb4b88756c8256",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_warp.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o",
+        "sha256": "6af20c9a520bb48754555a61c5767031df4f2dd61f53141c9f63030a011b87a4",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_discard_frag.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o",
+        "sha256": "7f18c3ed7ffd4e068b2bf4d53c2bc718e2bb82ad33593cac78ee469786ec1a63",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o",
+        "sha256": "943815cc6a136870ee74df82c5f1ddeabd049c8346e792abe9d7a35b329328eb",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o",
+        "sha256": "2180da917a2a2f1c4f74b3218045cf679af779e7c5d7a70c7dac9fe13bc7ece5",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__inject_clip_distance_attributes.cpp.o",
+        "sha256": "be1169c86c5afdf97f6ebd4aa114f2dfe74e622acf7b80166852f93db37e22d0",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/inject_clip_distance_attributes.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__inject_clip_distance_attributes.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o",
+        "sha256": "77bc64cca81c606d8bd4c7be448a0c7b4aa5aefc4c2df9854233e500e82e8e7f",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/lower_buffer_format_to_raw.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o",
+        "sha256": "d454018c48960240e73bb2a98d68faf67c257a9dfe80d9896ee451d10b2ed84c",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/readlane_elimination_pass.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__identity_removal_pass.cpp.o",
+        "sha256": "141be02bf6d2e275ca9c309394532d3a1724c30f68dc0e44c9753c27e4ffe73c",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/identity_removal_pass.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__identity_removal_pass.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o",
+        "sha256": "3a88a504b6dc4f9752f6e86799c8ddaf5721cbb3b7b44b55acbcb7a7a74d8d9b",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/lower_fp64_to_fp32.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o",
+        "sha256": "a20abbc11be6bc8b291d83db57817acaed8f97cacc39bb23122fe1802473f83e",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__ring_access_elimination.cpp.o",
+        "sha256": "4ffa94ab7afc8acda1fea3fcdfd56941d18c950b070ad11572b1f8b32dd3328a",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/ring_access_elimination.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__ring_access_elimination.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o",
+        "sha256": "6cc1a156395bda8bc10728caae4b235248d030818e81781daabc646691f8ea91",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/shared_memory_barrier_pass.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__shader_info_collection_pass.cpp.o",
+        "sha256": "6d4eed82af435f0cdbfbfc929ccc46fdf1c05cae95f5e3d87863c5edad3fd2d5",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__shader_info_collection_pass.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__hull_shader_transform.cpp.o",
+        "sha256": "d69c22585605008b99d8091e7cf562349341ecdf08009e9762ccd7544525b884",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/hull_shader_transform.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__hull_shader_transform.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__constant_propagation_pass.cpp.o",
+        "sha256": "f216e2f272b4439fdb7bc40dad430575ac59ccc605df079e1d44589ba6d58eba",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/constant_propagation_pass.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__constant_propagation_pass.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o",
+        "sha256": "e48ba6416828b49c34eee6f2030d2f19da510004ba3916581069d1367a1bdde5",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/shared_memory_simplify_pass.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__dead_code_elimination_pass.cpp.o",
+        "sha256": "6f0378f5da69cd34b6145114bcb0a7a035ba7e37390a5caee86fb40bfbb16f8d",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/dead_code_elimination_pass.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__dead_code_elimination_pass.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o",
+        "sha256": "7202c47a7c5f957bfb74daa16d15ce66245b5cc59ff9c5f7d28de5bbc6d12da3",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/ssa_rewrite_pass.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o",
+        "sha256": "cb5b7d51a85f97909e49ebfe203daa11991d91aad374f5037172e4a32e69e6d6",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/vector_interpolation.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__translate__export.cpp.o",
+        "sha256": "8e8a7fc5dcc25a49375e738ac50b6f8b57e66078bf0e76f59be160f36ce626af",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/export.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__translate__export.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__translate__scalar_alu.cpp.o",
+        "sha256": "d27f11918f3d13574f0830aa0fe18b058a2c7a2c3b1efd37a15194e56ff5d547",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/scalar_alu.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__translate__scalar_alu.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__translate__scalar_flow.cpp.o",
+        "sha256": "fe71a8d4a5e0b1cb2730977af461a115cdfa1a830d0e7f4c877d62b7e1d0c281",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/scalar_flow.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__translate__scalar_flow.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__translate__translate.cpp.o",
+        "sha256": "ba093a87c37ef4d2f09bcd4935bdfa442b23d6c742c96aa82f441ccb0800aecd",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/translate.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__translate__translate.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__translate__vector_memory.cpp.o",
+        "sha256": "16b0d9b305d974b9f78a49d7951ea31683618b46c1f1ab771e4dcdb92d90de73",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/vector_memory.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__translate__vector_memory.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__translate__scalar_memory.cpp.o",
+        "sha256": "77434d9bc2699a793fee63ed2f1fbe0386906a73cf48825850330769500eb433",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/scalar_memory.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__translate__scalar_memory.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__translate__vector_alu.cpp.o",
+        "sha256": "e3ec7a053dc3477cf1b0881a1896a47b5dcc318b0aad92779d07d2ffacd0602c",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/vector_alu.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__translate__vector_alu.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__translate__data_share.cpp.o",
+        "sha256": "e5eee2f7788f0cc0c40fc33707e27d18b5c7461443ba56b031456a6c4ca948ed",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/data_share.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__translate__data_share.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__microinstruction.cpp.o",
+        "sha256": "521b25e16ce8ec6877a381bc9283fd95fae489f946e7a387029fa5e25932b24e",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/microinstruction.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__microinstruction.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__post_order.cpp.o",
+        "sha256": "7f5d6460c77eafa0970d331423d704de19ba7d6a16aad551550b8c920e99e499",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/post_order.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__post_order.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__type.cpp.o",
+        "sha256": "09d9d46e1258314c1d03e9472d007ee4414f115075a914b71c18236d6aacba01",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/type.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__type.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__program.cpp.o",
+        "sha256": "7df8377b53bab0539097a38769b701deff220be13ecb741413117fe032bb79d7",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/program.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__program.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__ir_emitter.cpp.o",
+        "sha256": "f4b465c964f7dfdd2db76bfb94c602e7b0e7dd6ffc00ec287cd101cd80ba1366",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/ir_emitter.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__ir_emitter.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__patch.cpp.o",
+        "sha256": "e09b53462d76ff13191bc9ad2fd5045bf6794c3d5f3f927cdc25c61b2172cd7e",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/patch.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__patch.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__abstract_syntax_list.cpp.o",
+        "sha256": "66a0a992e95178ac40f1a453c67fb3354667db160b33c9fab0779f9ba07d3d99",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/abstract_syntax_list.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__abstract_syntax_list.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__basic_block.cpp.o",
+        "sha256": "146266ea3405088fa01d8fb41e949873c3cac1b3ac83950fb07ce647fd28b202",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/basic_block.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__basic_block.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__value.cpp.o",
+        "sha256": "2077e36c2386d1f6965af3c60142869ecff1efe761421225bbb5d09f5a5ceac5",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/value.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__value.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__opcodes.cpp.o",
+        "sha256": "d4d230550dd9ee7ed236fa937cf88ce36c7d27e88001f4806c3bdf1855986e7d",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/opcodes.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__opcodes.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__ir__attribute.cpp.o",
+        "sha256": "89e42e6b71a012f8edc5351bce968fa972104868801652416b8bbeb55861e310",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/attribute.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__ir__attribute.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__format.cpp.o",
+        "sha256": "0178e25225502f27a2b1c9b808e40059b902e584bd93745881eb10ef9f6cc4a1",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/format.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__format.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__copy_shader.cpp.o",
+        "sha256": "ab44c11d3c7db5d65a4988f1e3a02f4e6606ab1489baa266c598d6058950e490",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/copy_shader.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__copy_shader.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__instruction.cpp.o",
+        "sha256": "3a64b98da1a24e536f291a9c3048f5ebf478dd04c64658dcf8412ef50d57d423",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/instruction.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__instruction.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__structured_control_flow.cpp.o",
+        "sha256": "0176694f97009ba793a929a4216bf3300efdc1a843dac47bd88cc4f6929fe831",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/structured_control_flow.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__structured_control_flow.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__fetch_shader.cpp.o",
+        "sha256": "0f86496261e550e321ef29903590bb97120d58bdf6b9b389f4bbf9f6ffdf0955",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/shader_recompiler/frontend/fetch_shader.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__fetch_shader.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__control_flow_graph.cpp.o",
+        "sha256": "7cc3d75bd5ac40b7183cbe12f927ab5543ef884f5032b18d3c22b5183290423f",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/control_flow_graph.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__control_flow_graph.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__frontend__decode.cpp.o",
+        "sha256": "f5768b06c05bfcb06e13c66f838429b1e8ea898c8b5b50d25e36c179116cf224",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/decode.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__frontend__decode.cpp.o.json"
+      },
+      {
+        "name": "src__shader_recompiler__recompiler.cpp.o",
+        "sha256": "f6b8d8fecc015ebd275f43b593b21b60d5f8f8c384dd6a590b93c81090c02f33",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/recompiler.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__shader_recompiler__recompiler.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+        "sha256": "aab92fd7c1cb45c78eb37bf4f329e8f93c8aa4e8e52e18dd36b6dd6e6e6f7a70",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/buffer_cache/buffer_cache.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__buffer_cache__buffer_cache.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__buffer_cache__fault_manager.cpp.o",
+        "sha256": "7223f259ed59444735154467d0af10b253e50205fb8bd501e307f9529b387392",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/buffer_cache/fault_manager.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__buffer_cache__fault_manager.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__buffer_cache__buffer.cpp.o",
+        "sha256": "fb622a339aae1d990d2be9c1557ba1b313bd4a4f843445b1b20435ad35ee1641",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/buffer_cache/buffer.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__buffer_cache__buffer.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__amdgpu__regs.cpp.o",
+        "sha256": "d6ef35f52bf9ae970b38a667cf1642a7b581110692f57faf9caf22c19e239b65",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/amdgpu/regs.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__amdgpu__regs.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__amdgpu__liverpool.cpp.o",
+        "sha256": "cd2864fcb88a07f048605814c4360275e5cca95ba44b3528aae809fcf07faeac",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/amdgpu/liverpool.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__amdgpu__liverpool.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__amdgpu__tiling.cpp.o",
+        "sha256": "3c2ac6012a0bd0a75a3beff3fd8effa255f85a9710e2cfd3d166b39a9640e8e9",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/amdgpu/tiling.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__amdgpu__tiling.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__amdgpu__pixel_format.cpp.o",
+        "sha256": "a9093b13afec2a220a41e4076d39229c3e9626ad9a5dee8a9e20c45e265b3c22",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/amdgpu/pixel_format.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__amdgpu__pixel_format.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o",
+        "sha256": "a9705f143757c9dd63a3e348622fb07ba05df7b8a495bf3169d460f5c5893334",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_compute_pipeline.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_platform.cpp.o",
+        "sha256": "bdead3f5581b579506ce36204a1b93ba7480043d67dbfe4b447bb6100a94a963",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/renderer_vulkan/vk_platform.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_platform.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_swapchain.cpp.o",
+        "sha256": "a5dca5596ee2cabd2f5ca122cd861af35dad1b3d2479ec6b05bd3586362b59f1",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/renderer_vulkan/vk_swapchain.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_swapchain.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_shader_util.cpp.o",
+        "sha256": "cafa5fcc220307eba6404385b2efcdea370cea132b2778469167aa352d5bd6c7",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_shader_util.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_shader_util.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+        "sha256": "9ec32c82d59931f326ea5a7906eb172a85bc1af57dae71ef00e9d1ef2c17b85b",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_master_semaphore.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+        "sha256": "d9819c4f52aac6f5b7021c1fa54752ed01131b36e6477b8571bf263186430065",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/renderer_vulkan/vk_scheduler.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__liverpool_to_vk.cpp.o",
+        "sha256": "3bae09fa92948a7be02b0b4bf35f45dce75789835f545ccf18bdea1e3b90e0a4",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/liverpool_to_vk.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__liverpool_to_vk.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o",
+        "sha256": "d8f4f0fb073fc96decda3702a0757c26511280869b4a66081652ddaafdde1a03",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_graphics_pipeline.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_common.cpp.o",
+        "sha256": "45ecbfa16b90bbacb4edc5654b98a2bbeddd112e59260ec364b2e0f422c42490",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_common.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_common.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_resource_pool.cpp.o",
+        "sha256": "caefe6fd574a7d7b714285c52e9e1feefb5ebf41b3adae03f457dbe248a6b0c6",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_resource_pool.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_resource_pool.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+        "sha256": "1f5f72da30f904970094e988f853843909873b15c4dd71ca2d99ac9581b2e647",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/renderer_vulkan/vk_rasterizer.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+        "sha256": "6c0de5a96d18abf0bae21824bd38ed711b36c85d90f62ee7d75aaf9a32870d0b",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/renderer_vulkan/vk_instance.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_instance.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+        "sha256": "9fb84204c7e6be3e770d88072c0cf36ca5953b1355985795b8cc858e1358eb17",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+        "sha256": "3305ce0bd7ed5dd52cfd099edd09bf6b8d718252b3d9dfa4fb48e30080125450",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/renderer_vulkan/vk_shader_hle.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+        "sha256": "68a0c0eb63a9486765e6c7cb3d1e3f6115904370a9fd5e019afb4824b18a0cd5",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_pipeline_common.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+        "sha256": "8042fa3d618ccd34654d528aeb255268670d6e3b90f10c9a1dc6144d6979becc",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/renderer_vulkan/vk_pipeline_cache.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__texture_cache__tile_manager.cpp.o",
+        "sha256": "8673579348e0da378946958caea262a22badf142be3ecfed81ead68f34ff8515",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/tile_manager.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__texture_cache__tile_manager.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__texture_cache__texture_cache.cpp.o",
+        "sha256": "71cd00da59ee56b2a995536b3bd08d8d0b6fa0c9e040a7b2c5a9c55ce0360c27",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/texture_cache/texture_cache.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__texture_cache__texture_cache.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__texture_cache__blit_helper.cpp.o",
+        "sha256": "0ad6785feb3c9ca5ba247574a58a49a9b5c3e5ca03e4c949a3720b9bd938e348",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/blit_helper.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__texture_cache__blit_helper.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__texture_cache__image_view.cpp.o",
+        "sha256": "7a8426e85788e5ccb6514312b7aacbd1db5e90fd3e29ecc685825c397d9d3367",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/image_view.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__texture_cache__image_view.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__texture_cache__image_info.cpp.o",
+        "sha256": "d98b0f8cc044cc9353cde38f36c02a53381d16dba22627536f2a9573c32dc9be",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/image_info.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__texture_cache__image_info.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__texture_cache__host_compatibility.cpp.o",
+        "sha256": "7e63626bf3c6fcc29fee40700a47c33a382195411b62c8c3b43dd77f32d7c626",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/host_compatibility.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__texture_cache__host_compatibility.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__texture_cache__sampler.cpp.o",
+        "sha256": "ac3f9a770db880fd2a832e5636f004786b3c61d69c85461ccaa2f779b6d3056d",
+        "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/sampler.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__texture_cache__sampler.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__texture_cache__image.cpp.o",
+        "sha256": "26fede23d10448dfa9b3f106f0cd6b49feefb4b7056984a4851c38e12d2cc8cd",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/texture_cache/image.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__texture_cache__image.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__page_manager.cpp.o",
+        "sha256": "f0b8c3143d35246fb1f0a594371029ab5eba6143a8702044167c7c23b204978a",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/page_manager.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__page_manager.cpp.o.json"
+      },
+      {
+        "name": "src__video_core__cache_storage.cpp.o",
+        "sha256": "47871fca82e71e36ce048d2b461f6375efc079c64d1e769b9818fd9dcf636215",
+        "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src/video_core/cache_storage.cpp",
+        "receipt": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-library/receipts/src__video_core__cache_storage.cpp.o.json"
+      }
+    ],
+    "rebuilt": 123,
+    "unchanged_named_third_party_members": 62,
+    "elapsed_seconds": 34.86942776599608,
+    "flags": [
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/src",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/abi",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src",
+      "-DT8_GC_PREVENTIVE",
+      "-std=gnu++23",
+      "-O2",
+      "-DNDEBUG",
+      "-D__SWITCH__",
+      "-DFMT_HEADER_ONLY",
+      "-DSPDLOG_HEADER_ONLY",
+      "-DVULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL=0",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-fmax-errors=3",
+      "-Wno-attributes",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/src",
+      "-I/home/icasula/e3-t5-f952-20261123/build/shadnet_proto_gen",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream",
+      "-I/home/icasula/e3-t5-f952-20261123/build/src/video_core/host_shaders/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/src/imgui/renderer/generated_fonts",
+      "-I/home/icasula/e3-t5-f952-20261123/build/_cmrc/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/_deps/fmt-src/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/magic_enum/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/toml11/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/robin-map/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xbyak",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/tracy/public",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/./renderdoc",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ffmpeg-core/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/dear_imgui",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ImGuiFileDialog",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/gcn/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/half/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/_deps/zlib-build",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zlib-ng",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/libpng",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/libpng",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/minimp3",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/LibAtrac9/C/src",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/../include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/externals/SPIRV-Headers/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/zydis",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/dependencies/zycore/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/zydis/zycore",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/..",
+      "-I/home/icasula/e3-t5-f952-20261123/build/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/glslang",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/sdl3/include-revision",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sdl3/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/pugixml/src",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/stb",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/hwinfo/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/json/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/miniz",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libAACdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libFDK/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSYS/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libArithCoding/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libMpegTPDec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSBRdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libPCMutils/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libDRCdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSACdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/CLI11/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include/AL",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/cpp-httplib",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/miniupnp/miniupnpc/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/freetype/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/freetype/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/src",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/abseil-cpp",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/third_party/utf8_range",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zarchive/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/libusb/libusb",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/discord-rpc/include",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/portlibs/switch2/include",
+      "-mno-outline-atomics",
+      "-D__SWITCH2__",
+      "-include",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate10-overlay/include/t8_guest_memory.h",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include"
+    ]
+  },
+  "compatibility_changes": [
+    {
+      "path": "renderer/switch_videocore/include/t8_gc_request.h",
+      "change": "wrap Horizon types include with existing u128 -> nx_u128 spelling",
+      "reason": "avoid common/types.h std::array alias collision; no event ABI change"
+    },
+    {
+      "path": "scripts/e2_abi_inventory.py",
+      "change": "include assembler .include/.incbin dependencies for preprocessed .S too",
+      "reason": "nro_filelist.S embeds filelist.txt; exact input closure"
+    }
+  ]
+}
