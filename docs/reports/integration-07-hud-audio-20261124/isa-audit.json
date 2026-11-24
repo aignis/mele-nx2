@@ -1,0 +1,9 @@
+{
+  "tool": "llvm-objdump-19 -d",
+  "return_code": 0,
+  "counts": {
+    "mrs_tpidr_el0": 0,
+    "other": 0,
+    "smstop": 2
+  }
+}
