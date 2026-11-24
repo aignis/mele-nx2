@@ -42,6 +42,10 @@ Las omisiones se descuentan antes de `--max_deletions`: no gastan cuota.
 
 - Unidad: número y bytes de buffers marcados `dma_exposed` por submit (buffer absorbido por
   `JoinOverlap` hereda la marca). Un buffer `dma_exposed` se trata como sucio siempre.
+- La contabilidad de cada fusión (bytes absorbidos por buffer, tamaño final y orden de
+  creación/liberación para observar el pico) está en el esquema 5b v2
+  (`docs/reports/20261124-gc-5b-schema.md`, sección "JoinOverlap: bytes absorbidos, tamaño
+  final y pico de fusión").
 
 ## 6. Reconstrucción de un limpio
 
