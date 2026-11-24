@@ -2697,3 +2697,5 @@ Native compose review #1 fixes (2026-11-24): join right reserved before waiting 
 Native wake optimization (2026-11-24, branch e1/t8-native-wake-opt from 591a7b98): sharded wake domains (semaphores by id, guest mutex/cond by handle, event flags by index, thread lifecycle by slot) replace global broadcasts; 1-core backoff yields while another guest thread is runnable. Storm contract: 2.5-2.8 -> 0.98 cond-wait entries per grant, 1.3-1.4 s -> 0.83 s; backoff sleeps 2045 -> 64 with a runnable peer, unchanged when idle; TSAN 0 races; all suites and devkitA64 audits PASS. Indirect cache confirmed compiled and active in gate2 ELF. No QEMU gate yet. docs/reports/native-wake-opt-20261124.
 
 - 2026-11-24 E1: puerta nativa 1 nucleo paced sobre 348aa34a (wake-opt): FALLA, sin IME en 1200 s (5437 flips, ultimo a 1136.6 s). Hitos 80-100 s por detras de gate2 desde 300 s (PAD 987 vs 888 s, music_bank 1137 vs 1048 s). Evidencia en docs/reports/native-wake-opt-20261124/gate.
+
+2026-11-24: B PID 50452 aborted for E2 candidate 08; partial logs, ELFs, counters and process state preserved in /home/icasula/e1-wake-ab-20261124 (B/abort-state.json); no automatic A/B restart.
