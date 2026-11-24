@@ -1,3 +1,5 @@
+
+Estado operativo actual: [docs/estado-actual.md](docs/estado-actual.md).
 # Progreso del Proyecto Mass Effect 1 (PS4 → Switch 2)
 
 ## Directriz del proyecto

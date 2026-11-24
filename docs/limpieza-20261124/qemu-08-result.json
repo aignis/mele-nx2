@@ -1,0 +1,53 @@
+{
+  "contaminated_pids": [],
+  "mode": 1,
+  "returncode": 124,
+  "ime_seconds": 480.759861,
+  "ime_data": {
+    "blocks": 487890,
+    "flips": 3186,
+    "fast_calls": 59853463
+  },
+  "samples": 480,
+  "blocks": 487588,
+  "flips": 3186,
+  "fast_calls": 59839807,
+  "sample_span_s": 478.997717523,
+  "blocks_per_s": 1017.1760369121278,
+  "flips_per_s": 6.651388688187263,
+  "seconds": 481.0566350959998,
+  "failures": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0
+  },
+  "command": [
+    "qemu-aarch64-static",
+    "-cpu",
+    "max",
+    "-E",
+    "ME1_ENTRY=0x80",
+    "-E",
+    "ME1_YIELD_QUOTA=4096",
+    "-E",
+    "ME1_HLE_LIMIT=0",
+    "-E",
+    "ME1_STOP_AT_PLACEHOLDER=0",
+    "-E",
+    "ME1_HEAP_ALLOC=1",
+    "-E",
+    "ME1_RENDER_STATS=0",
+    "-E",
+    "ME1_SAMPLE_MS=1000",
+    "-E",
+    "ME1_CROSS_PERIODIC=1",
+    "-E",
+    "ME1_FAST_HLE=1",
+    "-E",
+    "ME1_FAST_TIER2=0",
+    "-E",
+    "ME1_GUEST_IMAGE=/home/icasula/e2-08-formal-20261124/formal-run/gate/0/guest_image.bin",
+    "/home/icasula/e2-08-formal-20261124/formal-run/gate/0/lift-host"
+  ],
+  "log_sha256": "2c0994a09a711670fb4b472f7a643f10966313ba32fddd606082951af617bcb0"
+}

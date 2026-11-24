@@ -1,0 +1,1688 @@
+[
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/master",
+    "path": "V:/masseffect/me1-sw2",
+    "head": "2b1a2a0dcd4adc8737cb707ff6305c2265896788",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      " M PROGRESS.md",
+      " M dist/probe.nro",
+      " M runtime/host/host_libc_patch.sed",
+      " M runtime/switch/source/lift_threads.c",
+      "?? .sentry-native/",
+      "?? compile.txt",
+      "?? docs/limpieza-20261124/",
+      "?? runtime/host/test_heap.c",
+      "?? runtime/switch/source/lift_heap.c",
+      "?? runtime/switch/source/lift_heap_core.c",
+      "?? runtime/switch/source/lift_heap_core.h"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar; gesti?n exclusiva por Relevo",
+    "branch": "refs/heads/relevo/60c93c",
+    "path": "C:/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-60c93c",
+    "head": "2b1a2a0dcd4adc8737cb707ff6305c2265896788",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar; gesti?n exclusiva por Relevo",
+    "branch": "refs/heads/relevo/cefa8e",
+    "path": "C:/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-cefa8e",
+    "head": "2b1a2a0dcd4adc8737cb707ff6305c2265896788",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar; gesti?n exclusiva por Relevo",
+    "branch": "",
+    "path": "C:/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060",
+    "head": "0000000000000000000000000000000000000000",
+    "exists": true,
+    "status_error": "git status fall?; ver detalle",
+    "status_raw": "git : fatal: not a git repository: V:/masseffect/me1-sw2/.git/worktrees/me1-sw2-f2c060\r\nEn línea: 2 Carácter: 726\r\n+ ... xists) { $s=git -C $entry.path status --porcelain=v1 --untracked-file ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (fatal: not a gi.../me1-sw2-f2c060:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError",
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (fatal: not a gi.../me1-sw2-f2c060:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar; gesti?n exclusiva por Relevo",
+    "branch": "refs/heads/relevo/f77adb",
+    "path": "C:/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f77adb",
+    "head": "2b1a2a0dcd4adc8737cb707ff6305c2265896788",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/e2-shader-corpus/recheck-8df/source",
+    "head": "8df7d14746629bad0431b7ea95af658d5c3ed388",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/gfx-ps-texture-diagnostic",
+    "path": "V:/masseffect/me1-sw2/out/render-diag-wt",
+    "head": "f3e3c999ea4224b833bfa7b9e9fa208689d8f0a8",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-bisect-e1",
+    "head": "b469dd918f80cf2f04130b655d3b56d3fb216da6",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      " M runtime/switch/source/lift_threads.c",
+      " M runtime/switch/source/runtime_lift.c"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-bisect-e2",
+    "head": "0f51137767227763e69856d13d8ac933f88b797e",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      " M runtime/switch/source/lift_threads.c",
+      " M runtime/switch/source/runtime_lift.c"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-c42",
+    "head": "b469dd918f80cf2f04130b655d3b56d3fb216da6",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      " M runtime/host/host_libc_patch.sed",
+      " A runtime/host/host_timer_patch.sed",
+      " M runtime/switch/Makefile.runtime-lift",
+      " M runtime/switch/source/crash_report.c",
+      " A runtime/switch/source/lift_crumb42.c",
+      " A runtime/switch/source/lift_crumb42_asm.S",
+      " M runtime/switch/source/lift_nro_io.c",
+      " M runtime/switch/source/lift_threads.c",
+      " M runtime/switch/source/runtime_lift.c",
+      "?? test.c42.txt"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-clean",
+    "head": "5aef2374619b53137604c47f616cec15098616a2",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-combined",
+    "head": "1267e7ee0cad47379846cff7f4a639fd51780c05",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/combined-candidate",
+    "path": "V:/masseffect/me1-sw2/out/wt-combined-candidate",
+    "head": "6ad10537706be40cb6738c32da77873e30f88b38",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/combined-diag",
+    "path": "V:/masseffect/me1-sw2/out/wt-combined-diag",
+    "head": "de0f002a2db144b8f5de2292c5a7c06542ef83d5",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/combined-shepard-movie",
+    "path": "V:/masseffect/me1-sw2/out/wt-combined-shepard-movie",
+    "head": "32148940cb7fec83a162c96fe50e1dabb1eda2cd",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      "UU PROGRESS.md",
+      "M  renderer/replay/me1_replay.cpp",
+      "UU runtime/switch/source/lift_diag.h",
+      "UU runtime/switch/source/lift_nro_io.c",
+      "UU runtime/switch/test/test_movie_fallback.c"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/integrated-ui-movie",
+    "path": "V:/masseffect/me1-sw2/out/wt-e1-integrated-ui-movie",
+    "head": "d01139b055b67ecbc6681e658f0d4123c0214ba2",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/t8-audio-sw2",
+    "path": "V:/masseffect/me1-sw2/out/wt-e1-integration",
+    "head": "181e9d8f9f1458ccd479e9e5ec6e2b57dd41ed37",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/readme-translation-status-20261123",
+    "path": "V:/masseffect/me1-sw2/out/wt-e1-readme-status",
+    "head": "0e0c72c57252d2f2321130cfecc5347adf1287ab",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/t1-abi2-unit-20261123",
+    "path": "V:/masseffect/me1-sw2/out/wt-e1-t1-abi2",
+    "head": "1b8b3f3235ec5566452742872f270d3fd867a8be",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/t1-fp-isolated-20261123",
+    "path": "V:/masseffect/me1-sw2/out/wt-e1-t1-fp",
+    "head": "f3bbcd67c75dd4205ae0b298ac4ba119032e6bd7",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/ui-texture-uploads",
+    "path": "V:/masseffect/me1-sw2/out/wt-e1-ui-texture-uploads",
+    "head": "51f1eb82f613c3320a86e6f53197936c4997b9c9",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/fastclear-recovery-20261123",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-fastclear-recovery",
+    "head": "e572c15c58c2b85cf2d36222895a610eedee6b8f",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      " M out/e2-fastclear/cmake-target/run-mapping.py"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/t8-indirect-cache",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-indirect-cache",
+    "head": "2afc539b9aceba0d7d2cc82ff0ac9ccbf1e02aa1",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/t8-indirect-cache-on-7caaa2fe",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-indirect-cache-on-7caaa2fe",
+    "head": "6a53c2109640a64e6373d816bc37988570ce08ed",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/integration-me1-20261123",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-integration-20261123",
+    "head": "6f361b29417369a296aaef43fc89bce0eb16d10d",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/tpidr-el0-nro-check",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-sync-gate",
+    "head": "d147762236f938166d469e47b93a94e68e30a98a",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/t3-sirit-deterministic-20261123",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-t2-scene-copy",
+    "head": "9a2acf8c9ab0abc347ca4b9860aad0b8fb2d4ca7",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/t4-ceilings-20261123",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-t4-ceilings",
+    "head": "95dbdfef1cf8ebf924381abf37187f0a2587f0fe",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/t7-fast-libc-20261123",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-t7-fast-libc",
+    "head": "3f270cac949f5a1563ec84a76bd47012847f3bb7",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/t7bc-cache-gcnlib-20261123",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-t7bc",
+    "head": "6dabd0bbf0a393b57012dc5d6ca90edbff82865a",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/t8b-sync-submit",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-t7d",
+    "head": "d7db31f1c9b1037430f6088c24c38fe2463ace05",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-t7d-base",
+    "head": "6851d2395d687a4de26fae7b2f3333cd0cb35766",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/t7d-videocore-invalidation",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-t8-runtime",
+    "head": "70ce88ae33ce38541333a3ecad8fb90a3f25184b",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      "UU PROGRESS.md",
+      "A  docs/e2-t7d-gate-20261123.json",
+      "A  docs/integration-unified-gate-20261123.json",
+      "A  docs/t1-abi2-source-inputs-20261123.json",
+      "A  docs/t1-abi2-unit-results-20261123.json",
+      "A  docs/t1-generic-spin-results-20261123.json",
+      "A  docs/t1-generic-spin-results-20261123.md",
+      "A  docs/t1-spin-switch-readiness-20261123.json",
+      "M  runtime/bare/dispatch_guest.S",
+      "M  runtime/bare/guest_call.S",
+      "A  runtime/bare/guest_context.S",
+      "A  runtime/bare/guest_context.c",
+      "A  runtime/bare/guest_context.h",
+      "A  runtime/bare/guest_context_abi.h",
+      "A  runtime/bare/guest_context_asm.h",
+      "M  runtime/bare/threads.S",
+      "M  runtime/bare/trampoline.S",
+      "M  runtime/host/Makefile",
+      "UU runtime/switch/Makefile.runtime-lift",
+      "A  runtime/switch/source/lift_cpu_fault.c",
+      "A  runtime/switch/source/lift_cpu_fault.h",
+      "M  runtime/switch/source/lift_dispatch.c",
+      "M  runtime/switch/source/lift_dispatch_support.S",
+      "M  runtime/switch/source/lift_fast_libc.c",
+      "M  runtime/switch/source/lift_heap.c",
+      "A  runtime/switch/source/lift_hle_observer.h",
+      "A  runtime/switch/source/lift_hle_observer_impl.h",
+      "M  runtime/switch/source/lift_spin_yield.S",
+      "M  runtime/switch/source/lift_threads.c",
+      "A  scripts/cpu_abi.py",
+      "A  scripts/e2_t7d_bench.py",
+      "A  scripts/e2_t7d_profile.h",
+      "A  scripts/e2_t7d_verify.py",
+      "M  scripts/gen_fast_trampoline.py",
+      "A  scripts/prepare_generic_spin_policy.py",
+      "A  scripts/prepare_switch_spin_corpus.py",
+      "A  scripts/prepare_t1_spin_control.py",
+      "M  scripts/run_t1_baseline_qemu.py",
+      "A  scripts/verify_spin_policy_link.py",
+      "M  tests/e2_fast_libc/contract.c",
+      "M  tests/e2_fast_libc/import_map_test.c",
+      "M  tests/e2_fast_libc/run.sh",
+      "M  tests/e2_fast_libc/trampoline_test.S",
+      "M  tests/e2_fast_libc/trampoline_test.c",
+      "A  tests/e2_t7d/.gitattributes",
+      "A  tests/e2_t7d/README.md",
+      "A  tests/e2_t7d/check_switch.sh",
+      "A  tests/e2_t7d/check_sysregs.py",
+      "A  tests/e2_t7d/contract.c",
+      "A  tests/e2_t7d/fibers.c",
+      "A  tests/e2_t7d/map.c",
+      "A  tests/e2_t7d/run.sh",
+      "A  tests/e2_t7d/trampoline_test.S",
+      "A  tests/e2_t7d/trampoline_test.c",
+      "A  tests/spin_yield/README.md",
+      "A  tests/spin_yield/run_contract.py",
+      "A  tests/spin_yield/test_detection.py",
+      "A  tools/rewrite_spin_yield.py"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e2/t8b-cache-rename-sw2",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-t8b-cache-rename-sw2",
+    "head": "6f0e7a951f9cb57a4b72b06bf7b505bacafb6833",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-e2-ui-cache",
+    "head": "6ad10537706be40cb6738c32da77873e30f88b38",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/f952-image-readback",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-f952-images",
+    "head": "5d5c640e649b0046cf996ae81a81f705cd897fcc",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-videocore-library",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8-videocore",
+    "head": "8b8deacfc4fd79e2f72aa2e0ba039093cd85cb5e",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-cache-after-drain",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8b-cache-after-drain",
+    "head": "2a9b88763a9f157c5a379bdad4a6a7d027eaebec",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-switch-diag",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8b-diag",
+    "head": "43951f20baae98ca7d09ca51fd7271a8c705d1e2",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-dirty-check",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8b-dirty-check",
+    "head": "ad6e62e9c571389ea930152e879dba2081e9605f",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-dirty-scanner-xxh3",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8b-dirty-scanner-xxh3",
+    "head": "90f6e6f8a448030e54d816a263187a00ed802062",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-drain-completion",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8b-drain-completion",
+    "head": "6e3ed8d2fc7bc2f74eb3f1a661353d37661b4d89",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-swapchain-extent-fix",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8b-extentfix",
+    "head": "096528e2e1b28d126ec86b91ce9e505f9117c4a0",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-fetch-shader-addr-fix",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8b-fetchfix",
+    "head": "1fa45bbec1b7a1e6e737521dd1866c00ebcbd56b",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-hang-trace",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8b-hangtrace",
+    "head": "c9b57c4c61d786cf18017e9c7e7fc1b4750c696f",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-invalidate-nodrain",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8b-nodrain",
+    "head": "13433aad73030e740a13d0170a7e182427e99505",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-videocore-o2",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8b-o2",
+    "head": "32039a128a9b0987f84409efa81901c72e84bf2d",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-pipeline-cache",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8b-pipeline-cache",
+    "head": "0007459eae4688a35b31db3b412db2d7f27ba528",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-pipeline-cache-o2",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8b-pipeline-cache-o2",
+    "head": "098097857eda810a0a7d938e396e2881bd676a2c",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/t8b-switch-tls-fix",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-t8b-tlsfix",
+    "head": "628346e30980fb4be54ebcebfe3fc99c0d1221c1",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/upstream-switch-experiment",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-vcore",
+    "head": "6e87364cd0a55882efdecd843089aee385561dad",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e3/video-plane-ab",
+    "path": "V:/masseffect/me1-sw2/out/wt-e3-video-plane-ab",
+    "head": "79ec64df8c6f25b9fe25ccefbd7f4a8a700813de",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/review/me1-ui-9ca95d7",
+    "path": "V:/masseffect/me1-sw2/out/wt-external-review",
+    "head": "38865076626b7e236bd04fc22266955473215b18",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      "?? docs/me1-decisiones-revision.md",
+      "?? docs/me1-orquestador-prompt.md",
+      "?? docs/me1-shepard-hipotesis.md",
+      "?? docs/me1-ui-review-audit.md"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-fios",
+    "head": "456371a0153c9d14098a13e42a31d4ce8885bb9e",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      " M runtime/switch/source/lift_nro_io.c",
+      "?? build64.log",
+      "?? build64b.log"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/relevo/fios",
+    "path": "V:/masseffect/me1-sw2/out/wt-fios-git",
+    "head": "5c3dfbca9e4a8b547364dd4386c812cd2dce48c8",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/relevo/e2-core-check",
+    "path": "V:/masseffect/me1-sw2/out/wt-fiosfix",
+    "head": "b3d11cd5c2f281cd58c419fea3c7b83f935eba62",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-gaptest",
+    "head": "8d75ae3250d5f3be52ba8d382f44f90603a86ea0",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-gfx",
+    "head": "0b504415832f1306ff96d2fab3ebc0a0649a9073",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/relevo/github-integration",
+    "path": "V:/masseffect/me1-sw2/out/wt-github-integration",
+    "head": "54080bdc096807cc8b010b1c7a3b3b854898a803",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-gptc",
+    "head": "b469dd918f80cf2f04130b655d3b56d3fb216da6",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      " M runtime/host/host_libc_patch.sed",
+      " M runtime/switch/source/lift_nro_io.c",
+      " M runtime/switch/source/runtime_lift.c"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-imports",
+    "head": "1bf1f2751e1c5d143045e74560e8eb9566792e3e",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-imports-base",
+    "head": "e7d2efb4c3441ede4cb553db2e5e656123707318",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/stall-quota-input-recipe-20261123",
+    "path": "V:/masseffect/me1-sw2/out/wt-job-memory",
+    "head": "9f7222c99d6347029709875709a7e30b2ed19d94",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-lite",
+    "head": "b469dd918f80cf2f04130b655d3b56d3fb216da6",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      " M runtime/host/host_libc_patch.sed",
+      " M runtime/switch/Makefile.runtime-lift",
+      " M runtime/switch/source/crash_report.c",
+      " M runtime/switch/source/lift_nro_io.c",
+      " M runtime/switch/source/lift_threads.c",
+      " M runtime/switch/source/runtime_lift.c",
+      "?? runtime/host/host_timer_patch.sed"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/live-pm4-single",
+    "path": "V:/masseffect/me1-sw2/out/wt-live-pm4-single",
+    "head": "db0b73fbecd8221123f1d46ec03daffdf67c2dbd",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/relevo/movie-arm-signature",
+    "path": "V:/masseffect/me1-sw2/out/wt-movie-arm-signature",
+    "head": "1e146e35fccafee6bacff44af307423a38e6568c",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-movie-bench",
+    "head": "f5f88fa673ba5bf2b462f67d5cd698d4c354a7d3",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/movie-direct",
+    "path": "V:/masseffect/me1-sw2/out/wt-movie-direct",
+    "head": "0714ea6a2fa3aef718064b06394bee4b9c6e51d5",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/relevo/movie-fallback-diagnostic",
+    "path": "V:/masseffect/me1-sw2/out/wt-movie-fallback-diagnostic",
+    "head": "38cff94b3d64cdf1ae95695c8b27242c41b5fe39",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/movie-ps-fingerprint",
+    "path": "V:/masseffect/me1-sw2/out/wt-movie-ps-fingerprint",
+    "head": "59361d54bed4cfbd5cca594a5f1705e4c3cf1cc6",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-nolog",
+    "head": "260ecd731c63f8f88a60eca317255746f04325ac",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      " M runtime/switch/source/lift_nro_io.c",
+      "?? build.log"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/perf-compact-gpu",
+    "path": "V:/masseffect/me1-sw2/out/wt-perf-compact-gpu",
+    "head": "038e1e6e54347ac339d85f351187951c94373a87",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-pipeline",
+    "head": "532103f770792b9bff3b27b21acae4a3a9d18529",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/pm4-sparse-state",
+    "path": "V:/masseffect/me1-sw2/out/wt-pm4-sparse-state",
+    "head": "6b7b70e8d1227cfb759197c6f64362243267f091",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-pm4-timing-after",
+    "head": "1efdb60bbcd977315ff0e0af56a332c90ffb58b2",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      " M renderer/replay/me1_replay.cpp",
+      " M renderer/replay/me1_rt_chain.inc"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-pm4-timing-before",
+    "head": "d2a819853ab3ef98d9fc80d957b295866ef93842",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      " M renderer/replay/me1_replay.cpp",
+      " M renderer/replay/me1_rt_chain.inc"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-scene-copy",
+    "head": "7d8ba2f7288a69bd6e7777d869bd087dba05a63f",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/shepard-cadence",
+    "path": "V:/masseffect/me1-sw2/out/wt-shepard",
+    "head": "23fa9f1d7538e8d6a36fb1a6f0ee59ef010c032c",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/shepard-contour-sample",
+    "path": "V:/masseffect/me1-sw2/out/wt-shepard-contour",
+    "head": "15dfe856c90a698d03c34953c9b312bedb026d2b",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/switch-flip-dumps",
+    "path": "V:/masseffect/me1-sw2/out/wt-switch-flip-dumps",
+    "head": "1627338dc891c012282a71b43869cdf18408fbeb",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-toc",
+    "head": "7e73de27714e511090b5b5c38cf581d11145cb5b",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      "MM runtime/switch/source/lift_nro_io.c"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/e1/upstream-switch-experiment",
+    "path": "V:/masseffect/me1-sw2/out/wt-upstream-experiment",
+    "head": "433e4c517ccf309616fa4ca1646b2ad2e465bed3",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-videoout",
+    "head": "9b085a78c861f9755c292d1b99a9bb6267c82613",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      " M runtime/host/main.c",
+      "?? Makefile.runtime-lift",
+      "?? bench-build.log",
+      "?? benchrun-eq.sh",
+      "?? benchtrace.sh",
+      "?? eqtest.sh",
+      "?? nrocc.sh",
+      "?? runtime/host/Makefile.head",
+      "?? runtime/host/bench-runs.txt",
+      "?? runtime/host/build-base/",
+      "?? runtime/host/build-eq/",
+      "?? runtime/host/build-head/",
+      "?? runtime/host/build-vo/",
+      "?? runtime/host/src-head/",
+      "?? votest.sh"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "refs/heads/padfix-build",
+    "path": "V:/masseffect/me1-sw2/out/wt-yield",
+    "head": "3efaa16740d8c675b58a3212507002657f58d3b1",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/me1-sw2/out/wt-yield-nro",
+    "head": "91f3286f72a52ab19a8d1499315240a492f9a1f2",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError",
+      " M runtime/host/host_libc_patch.sed",
+      " M runtime/switch/Makefile.runtime-lift",
+      " M runtime/switch/source/lift_dispatch.c",
+      "MM runtime/switch/source/lift_nro_io.c",
+      " M runtime/switch/source/lift_render_job.c",
+      " M runtime/switch/source/lift_threads.c",
+      " M runtime/switch/source/lift_videoout.c",
+      "?? runtime/switch/source/lift_heap.c",
+      "?? runtime/switch/source/lift_heap_core.c",
+      "?? runtime/switch/source/lift_heap_core.h"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  },
+  {
+    "classification": "conservar: respaldo y dependencias sin verificar",
+    "branch": "",
+    "path": "V:/masseffect/wt-e1-native-compose",
+    "head": "bcfac47040c104b4da18543395b9a0f0a2625685",
+    "exists": true,
+    "status_error": null,
+    "status_raw": null,
+    "changes": [
+      "    + CategoryInfo          : NotSpecified: (warning: safe.d...'' not absolute:String) [], RemoteException",
+      "    + FullyQualifiedErrorId : NativeCommandError"
+    ],
+    "owner": "sin confirmar",
+    "purpose": "sin confirmar",
+    "exclusive_commits": "sin verificar",
+    "backup": "sin verificar",
+    "dependencies": "sin verificar"
+  }
+]
