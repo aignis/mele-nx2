@@ -1,0 +1,2 @@
+LIFT_YIELD_QUOTA 4096
+BENCH threads=1 pairs=200000 wall_ns=7959015 locks=400000 busy=0 wait_ns=0

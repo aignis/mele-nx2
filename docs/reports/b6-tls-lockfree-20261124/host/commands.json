@@ -1,0 +1,208 @@
+[
+  {
+    "cmd": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_HOST_BENCH",
+      "-DME1_SERVICE_TEST",
+      "-I/home/icasula/e1-b6-host-20261124-delivery",
+      "-I/home/icasula/e1-console-crash/runtime/switch/source",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "-DLIFT_SYNC_CHECKS",
+      "/home/icasula/e1-b6-host-20261124-delivery/contract.c",
+      "/home/icasula/e1-b6-host-20261124-delivery/libc.c",
+      "/home/icasula/e1-console-crash/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-console-crash/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-console-crash/runtime/bare/guest_context.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-b6-host-20261124-delivery/host"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/host"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_HOST_BENCH",
+      "-DME1_SERVICE_TEST",
+      "-I/home/icasula/e1-b6-host-20261124-delivery",
+      "-I/home/icasula/e1-console-crash/runtime/switch/source",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "-DLIFT_SYNC_CHECKS",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-fno-omit-frame-pointer",
+      "-no-pie",
+      "/home/icasula/e1-b6-host-20261124-delivery/contract.c",
+      "/home/icasula/e1-b6-host-20261124-delivery/libc.c",
+      "/home/icasula/e1-console-crash/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-console-crash/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-console-crash/runtime/bare/guest_context.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-b6-host-20261124-delivery/san"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/san"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_HOST_BENCH",
+      "-DME1_SERVICE_TEST",
+      "-I/home/icasula/e1-b6-host-20261124-delivery",
+      "-I/home/icasula/e1-console-crash/runtime/switch/source",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "/home/icasula/e1-b6-host-20261124-delivery/contract.c",
+      "/home/icasula/e1-b6-host-20261124-delivery/libc.c",
+      "/home/icasula/e1-console-crash/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-console-crash/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-console-crash/runtime/bare/guest_context.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-b6-host-20261124-delivery/delta"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/delta",
+      "bench",
+      "1"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/delta",
+      "bench",
+      "1"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/delta",
+      "bench",
+      "1"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/delta",
+      "bench",
+      "8"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/delta",
+      "bench",
+      "8"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/delta",
+      "bench",
+      "8"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_HOST_BENCH",
+      "-DME1_SERVICE_TEST",
+      "-I/home/icasula/e1-b6-host-20261124-delivery",
+      "-I/home/icasula/e1-console-crash/runtime/switch/source",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "/home/icasula/e1-b6-host-20261124-delivery/parent_contract.c",
+      "/home/icasula/e1-b6-host-20261124-delivery/libc.c",
+      "/home/icasula/e1-console-crash/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-console-crash/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-console-crash/runtime/bare/guest_context.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-b6-host-20261124-delivery/parent"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/parent",
+      "bench",
+      "1"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/parent",
+      "bench",
+      "1"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/parent",
+      "bench",
+      "1"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/parent",
+      "bench",
+      "8"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/parent",
+      "bench",
+      "8"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-b6-host-20261124-delivery/parent",
+      "bench",
+      "8"
+    ],
+    "rc": 0
+  }
+]

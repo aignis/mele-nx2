@@ -1,0 +1,6 @@
+{
+  "runtime/switch/source/lift_threads.c": "64fe48feea1fc47d59e2bcfee2833516a016dd84889e2e623d2a77a8338bb692",
+  "tests/e1_b6/contract.c": "508733456f51a7553328f40e59dab5ab98f1ad3ede0beff7e1f9732882365146",
+  "tests/e1_b6/run.py": "2935b519ebf31e0568f0e0765c6f5428a346082d10e6c9063799858dd4d7d78c",
+  "tests/e1_b6/compile_switch.py": "2b77bb533dac1c4535349a0b3d2d8aba640ad4230b5c63cb1cd9bad390b45b85"
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "cmd": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-std=gnu11",
+      "-fshort-wchar",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fPIE",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_NATIVE_1CORE",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/home/icasula/e1-console-crash/runtime/switch/source",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "-c",
+      "/home/icasula/e1-console-crash/runtime/switch/source/lift_threads.c",
+      "-o",
+      "/home/icasula/e1-b6-switch-20261124/threads-off.o"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-std=gnu11",
+      "-fshort-wchar",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fPIE",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_NATIVE_1CORE",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/home/icasula/e1-console-crash/runtime/switch/source",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "-c",
+      "/home/icasula/e1-console-crash/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-b6-switch-20261124/sync-off.o"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-std=gnu11",
+      "-fshort-wchar",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fPIE",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_NATIVE_1CORE",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/home/icasula/e1-console-crash/runtime/switch/source",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "-DLIFT_SYNC_CHECKS",
+      "-c",
+      "/home/icasula/e1-console-crash/runtime/switch/source/lift_threads.c",
+      "-o",
+      "/home/icasula/e1-b6-switch-20261124/threads-on.o"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-std=gnu11",
+      "-fshort-wchar",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fPIE",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_NATIVE_1CORE",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/home/icasula/e1-console-crash/runtime/switch/source",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "-DLIFT_SYNC_CHECKS",
+      "-c",
+      "/home/icasula/e1-console-crash/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-b6-switch-20261124/sync-on.o"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar",
+      "rcs",
+      "/home/icasula/e1-b6-switch-20261124/b6.a",
+      "/home/icasula/e1-b6-switch-20261124/threads-off.o",
+      "/home/icasula/e1-b6-switch-20261124/sync-off.o",
+      "/home/icasula/e1-b6-switch-20261124/threads-on.o",
+      "/home/icasula/e1-b6-switch-20261124/sync-on.o",
+      "/home/icasula/e1-b6-switch-20261124/readtp.o"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "python3",
+      "/home/icasula/e1-console-crash/scripts/t8b_audit_switch_tls.py",
+      "/home/icasula/e1-b6-switch-20261124/b6.a",
+      "/home/icasula/e1-b6-switch-20261124/isa.json",
+      "--require-clean"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-dr",
+      "/home/icasula/e1-b6-switch-20261124/threads-off.o"
+    ],
+    "rc": 0
+  }
+]

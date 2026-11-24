@@ -1,0 +1,126 @@
+[
+  {
+    "mode": "parent",
+    "threads": 1,
+    "median_wall_ns": 6034458,
+    "samples": [
+      {
+        "threads": 1,
+        "pairs": 200000,
+        "wall_ns": 6034458,
+        "locks": 400000,
+        "busy": 0,
+        "wait_ns": 0
+      },
+      {
+        "threads": 1,
+        "pairs": 200000,
+        "wall_ns": 7959015,
+        "locks": 400000,
+        "busy": 0,
+        "wait_ns": 0
+      },
+      {
+        "threads": 1,
+        "pairs": 200000,
+        "wall_ns": 5406360,
+        "locks": 400000,
+        "busy": 0,
+        "wait_ns": 0
+      }
+    ]
+  },
+  {
+    "mode": "parent",
+    "threads": 8,
+    "median_wall_ns": 172676936,
+    "samples": [
+      {
+        "threads": 8,
+        "pairs": 1600000,
+        "wall_ns": 175671594,
+        "locks": 3200000,
+        "busy": 269019,
+        "wait_ns": 732071300
+      },
+      {
+        "threads": 8,
+        "pairs": 1600000,
+        "wall_ns": 172676936,
+        "locks": 3200000,
+        "busy": 269271,
+        "wait_ns": 718028718
+      },
+      {
+        "threads": 8,
+        "pairs": 1600000,
+        "wall_ns": 169538388,
+        "locks": 3200000,
+        "busy": 268776,
+        "wait_ns": 705510728
+      }
+    ]
+  },
+  {
+    "mode": "delta",
+    "threads": 1,
+    "median_wall_ns": 858809,
+    "samples": [
+      {
+        "threads": 1,
+        "pairs": 200000,
+        "wall_ns": 933436,
+        "locks": 0,
+        "busy": 0,
+        "wait_ns": 0
+      },
+      {
+        "threads": 1,
+        "pairs": 200000,
+        "wall_ns": 832170,
+        "locks": 0,
+        "busy": 0,
+        "wait_ns": 0
+      },
+      {
+        "threads": 1,
+        "pairs": 200000,
+        "wall_ns": 858809,
+        "locks": 0,
+        "busy": 0,
+        "wait_ns": 0
+      }
+    ]
+  },
+  {
+    "mode": "delta",
+    "threads": 8,
+    "median_wall_ns": 1151889,
+    "samples": [
+      {
+        "threads": 8,
+        "pairs": 1600000,
+        "wall_ns": 1151889,
+        "locks": 0,
+        "busy": 0,
+        "wait_ns": 0
+      },
+      {
+        "threads": 8,
+        "pairs": 1600000,
+        "wall_ns": 1169341,
+        "locks": 0,
+        "busy": 0,
+        "wait_ns": 0
+      },
+      {
+        "threads": 8,
+        "pairs": 1600000,
+        "wall_ns": 1127188,
+        "locks": 0,
+        "busy": 0,
+        "wait_ns": 0
+      }
+    ]
+  }
+]

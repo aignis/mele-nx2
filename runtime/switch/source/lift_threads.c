@@ -81,7 +81,11 @@ int me1_sema_wait_ns(int id,uint64_t timeout_ns);
 int me1_thread_join_ns(int idx,uint64_t timeout_ns);
 #define KEY_MAX 64
 static uint64_t g_tls_values[THREAD_MAX + 1][KEY_MAX];
+/* Keys are monotonic, never recycled (KeyDelete is an HLE no-op). All
+ * accesses to the frontier use atomics; rows start zero in static storage. */
 static int g_key_next = 1;
+_Static_assert(__atomic_always_lock_free(sizeof(uint64_t), 0), "TLS values need lock-free atomics");
+_Static_assert(__atomic_always_lock_free(sizeof(int), 0), "TLS keys need lock-free atomics");
 static LiftGuestThread g_threads[THREAD_MAX];
 static ThreadCtx g_main_ctx;
 static LiftGuestContext g_main_cpu;
@@ -408,7 +412,11 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
         *(uint64_t *)(void *)(guest + tls) = tls;             /* FS:[0] TCB self pointer */
         *(uint64_t *)(void *)(guest + tls + 0x70) = tls;
         memset(&t->ctx, 0, sizeof t->ctx);
-        memset(g_tls_values[i],0,sizeof g_tls_values[i]);
+        /* Previous owner has retired before TH_FREE. Clear the entire row
+         * before state_set(TH_RUNNABLE)'s release / thread_lock publication.
+         * Binding/launch takes thread_lock before installing this slot in TLS. */
+        for(int key=0;key<KEY_MAX;key++)
+            __atomic_store_n(&g_tls_values[i][key],0,__ATOMIC_RELAXED);
         lift_guest_context_reset(&t->cpu);
 #ifdef LIFT_STACK_PROBE
         memset(t->host_stack, 0xA5, sizeof t->host_stack);
@@ -480,9 +488,34 @@ void me1_time_yield(uint64_t value) {
 
 /* TLS keys */
 
-int me1_key_create(void) {lift_mutex_lock(&thread_lock);int key=g_key_next>=KEY_MAX?-1:g_key_next++;lift_mutex_unlock(&thread_lock);return key;}
-void me1_key_set(int key,uint64_t v) {lift_mutex_lock(&thread_lock);int s=me1_current_slot();if(key>0 && key<KEY_MAX)g_tls_values[s<0?THREAD_MAX:s][key]=v;lift_mutex_unlock(&thread_lock);}
-uint64_t me1_key_get(int key) {lift_mutex_lock(&thread_lock);int s=me1_current_slot();uint64_t v=key>0 && key<KEY_MAX?g_tls_values[s<0?THREAD_MAX:s][key]:0;lift_mutex_unlock(&thread_lock);return v;}
+/* Exactly one guest owner uses each row (main = THREAD_MAX). Native owners
+ * have OS TLS g_current_idx; cooperative fibers switch that index serially.
+ * Key creation never clears live rows: never-issued columns are already zero,
+ * and set/get reject unissued keys. A shared key must be passed by the caller's
+ * usual synchronization; TLS values are not a cross-thread publication channel.
+ * Relaxed value atomics also avoid C data races for accidental multiple main
+ * attachments, without promising isolation for that unsupported usage. */
+int me1_key_create(void) {
+    int key=__atomic_load_n(&g_key_next,__ATOMIC_RELAXED);
+    while(key<KEY_MAX) {
+        if(__atomic_compare_exchange_n(&g_key_next,&key,key+1,0,
+                                       __ATOMIC_RELAXED,__ATOMIC_RELAXED))return key;
+    }
+    return -1; /* Saturates: no overflow even after repeated exhaustion. */
+}
+static int key_row(int key) {
+    if(key<=0 || key>=KEY_MAX || key>=__atomic_load_n(&g_key_next,__ATOMIC_RELAXED))return -1;
+    int s=me1_current_slot();
+    return s==-1?THREAD_MAX:s>=0 && s<THREAD_MAX?s:-1;
+}
+void me1_key_set(int key,uint64_t v) {
+    int row=key_row(key);
+    if(row>=0)__atomic_store_n(&g_tls_values[row][key],v,__ATOMIC_RELAXED);
+}
+uint64_t me1_key_get(int key) {
+    int row=key_row(key);
+    return row>=0?__atomic_load_n(&g_tls_values[row][key],__ATOMIC_RELAXED):0;
+}
 
 /* Semaphores: PS4 kernel semantics adapted from shadPS4 f952
  * src/core/libraries/kernel/threads/semaphore.cpp (OrbisSem, GPL-2.0-or-later,

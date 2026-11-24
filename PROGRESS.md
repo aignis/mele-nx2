@@ -2693,3 +2693,11 @@ Paced native progress gate (2026-11-24, a3748ff3, ELF 20a4fa26; only wait-graph/
 Native 1-core composition first cut (2026-11-24, branch e1/t8-native-1core-compose from integration/me1 1227c8e7 + 5481c03d): cooperative default; opt-in ME1_NATIVE_THREADS=1 (host) or ME1_NATIVE_1CORE=1 (Switch). Adaptations: real Switch audio recorded under IO4 and run after unlock (Outputs chunked, contract + negative control), indirect-cache quota via TLS (dispatch_guest.S, two-thread contract), single core from InfoType_CoreMask with one-bit affinity, #491 label clear kept after flip. Contracts PASS except pre-existing bridge fast/queue/pairs (fail identically on 1227c8e7). devkitA64 audit 13 objects x2: 0 MRS TPIDR_EL0, only lift_threads.o differs default vs opt-in. Host link OK. No QEMU game run, no NRO, not on integration/me1. docs/reports/native-1core-compose-20261124.
 
 Native compose review #1 fixes (2026-11-24): join right reserved before waiting (double-join contract x24 + negative), concurrent audio open waits for final device state and publishes running after worker start (open-race contracts ok/fail + negative). LSE2 claim corrected: pair atomicity unproven; 1-core pinning avoids the dependency. Suites/audit re-run PASS.
+
+
+## 2026-11-24 E1 B6 guest TLS lock-free (separate 591a7b98 branch)
+- e1/b6-tls-lockfree: monotonic atomic saturated key allocation, bounded relaxed-atomic row access without thread_lock; row clearing precedes release publication. KeyDelete remains no-op; keys are never recycled.
+- Host TLS contracts + 6.4M pairs / 64 generations + concurrent creators PASS, ASan/UBSan PASS; native-waits suite 3/3 PASS.
+- Instrumented host 8-thread baseline 3.2M mutex acquisitions / ~269k collisions per run; B6 zero. Not console FPS evidence.
+- devkitA64 O2 checks ON/OFF + readtp: ISA PASS, 0 MRS TPIDR_EL0. No QEMU/NRO/GPU/sync_lock changes.
+- Evidence and memory invariant: docs/reports/b6-tls-lockfree-20261124/README.md; independent review pending.

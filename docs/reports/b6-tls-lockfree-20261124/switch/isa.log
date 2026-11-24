@@ -1,0 +1,10 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-b6-switch-20261124/b6.a",
+  "bytes": 539480,
+  "sha256": "8b93336312476e5abebf7b326e7323dd84021b9370dece968602ba750ff97d55",
+  "member_count": 5,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "forbidden_count": 0
+}
