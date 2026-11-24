@@ -1,0 +1,21 @@
+make: Entering directory '/home/icasula/e2-host-silent-audio/runtime/host'
+./build-iotest/test_io_hle_native
+IME_NAME swkbd failed, reverting to internal
+IME_NAME opened backend=internal
+IME_NAME finished endstatus=0 backend=internal
+IME_NAME opened backend=internal
+IME_NAME finished endstatus=1 backend=internal
+IME_NAME opened backend=internal
+IME_NAME finished endstatus=2 backend=internal
+IME_NAME opened backend=swkbd
+IME_NAME finished endstatus=0 backend=swkbd
+IME_NAME first_flip=100 endstatus=0
+IME_NAME opened backend=swkbd
+IME_NAME finished endstatus=1 backend=swkbd
+IME_NAME first_flip=101 endstatus=1
+IME_NAME opened backend=swkbd
+IME_NAME opened backend=internal
+IME_NAME finished endstatus=0 backend=internal
+io_hle: 402 checks, 0 failures
+PASS
+make: Leaving directory '/home/icasula/e2-host-silent-audio/runtime/host'

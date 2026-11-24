@@ -6,6 +6,13 @@
 static LiftMutex io_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_IO);
 #include "overlay.h"
 #include "lift_diag.h"
+#if defined(LIFT_OWNER_PROBE) && !defined(__SWITCH__)
+extern uint64_t me1_owner_audio_begin(const char*,const uint64_t*);
+extern void me1_owner_audio_end(const char*,const uint64_t*,uint64_t,uint64_t);
+#endif
+#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
+#include "lift_audio_silent.h"
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -97,6 +104,9 @@ static void io_reset_locked(void) {
     us_inited = us_login_pending = 0;
     audio_inited = 0;
     memset(audio_ports, 0, sizeof audio_ports);
+#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
+    me1_host_audio_reset();
+#endif
 }
 
 static uint64_t now_us(void) {
@@ -643,7 +653,20 @@ static int io_hle_locked(const char *name, const uint64_t *a, uint8_t *guest, ui
     if (is(name, "localeconv")) { *ret = localeconv_call(guest, guest_size); return 1; }
     if (starts_with(name, "scePad")) { *ret = pad_call(name, a, guest, guest_size); return 1; }
     if (starts_with(name, "sceUserService")) { *ret = user_call(name, a, guest, guest_size); return 1; }
-    if (starts_with(name, "sceAudioOut")) { *ret = audio_call(name, a, guest, guest_size); return 1; }
+    if (starts_with(name, "sceAudioOut")) {
+#if defined(LIFT_OWNER_PROBE) && !defined(__SWITCH__)
+        uint64_t diagnostic_begin=me1_owner_audio_begin(name,a);
+#endif
+#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
+        *ret = me1_host_audio_call(name, a, guest, guest_size, g_strict);
+#else
+        *ret = audio_call(name, a, guest, guest_size);
+#endif
+#if defined(LIFT_OWNER_PROBE) && !defined(__SWITCH__)
+        me1_owner_audio_end(name,a,*ret,diagnostic_begin);
+#endif
+        return 1;
+    }
     if (starts_with(name, "sceIme")) return ime_call(name, a, guest, guest_size, ret);
     return 0;
 }

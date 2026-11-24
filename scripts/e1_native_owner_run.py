@@ -8,6 +8,7 @@ import argparse,subprocess,os,time,signal,json,re,hashlib
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--binary',type=Path,required=True);p.add_argument('--image',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--cpu',type=int,default=0);p.add_argument('--seconds',type=int,default=175)
 for name,default in [('owner-word','0x2675e20'),('owner-depth','0x2675e28'),('stack-lo','0x2f00000'),('stack-hi','0x9000000'),('code-lo','0x80'),('code-hi','0x1d00000')]:p.add_argument('--'+name,default=default)
+p.add_argument('--ring-base');p.add_argument('--ring-channels');p.add_argument('--callback-return');p.add_argument('--threshold-back')
 a=p.parse_args()
 if not 30<=a.seconds<=175:p.error('budget must be 30..175 seconds (hard limit <180)')
 if a.cpu not in os.sched_getaffinity(0):p.error('CPU not available')
@@ -23,6 +24,10 @@ if not re.search(r' [bB] owner_cfg$',defined,re.M): raise SystemExit('OWNER_PROB
 out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
 env=dict(ME1_NATIVE_THREADS='1',ME1_ENTRY='0x80',ME1_YIELD_QUOTA='4096',ME1_HLE_LIMIT='0',ME1_STOP_AT_PLACEHOLDER='0',ME1_HEAP_ALLOC='1',ME1_RENDER_STATS='0',ME1_SAMPLE_MS='1000',ME1_TSAMPLE_EVERY='1',ME1_CROSS_PERIODIC='1',ME1_FAST_HLE='1',ME1_FAST_TIER2='0',ME1_GUEST_IMAGE=str(a.image.resolve()),ME1_WAIT_GRAPH_SECONDS=str(a.seconds))
 env.update(ME1_OWNER_WORD=a.owner_word,ME1_OWNER_DEPTH=a.owner_depth,ME1_OWNER_STACK_LO=a.stack_lo,ME1_OWNER_STACK_HI=a.stack_hi,ME1_OWNER_CODE_LO=a.code_lo,ME1_OWNER_CODE_HI=a.code_hi)
+if a.ring_base is not None:env['ME1_OWNER_RING_BASE']=a.ring_base
+if a.ring_channels is not None:env['ME1_OWNER_RING_CHANNELS']=a.ring_channels
+if a.callback_return is not None:env['ME1_OWNER_CALLBACK_RETURN']=a.callback_return
+if a.threshold_back is not None:env['ME1_OWNER_THRESHOLD_BACK']=a.threshold_back
 cmd=['taskset','-c',str(a.cpu),'qemu-aarch64-static','-cpu','max']
 for k,v in env.items():cmd+=['-E',k+'='+v]
 cmd+=[str(a.binary.resolve())]
@@ -44,7 +49,7 @@ reason=re.findall(r'WG_BEGIN reason=(\w+) elapsed_s=([\d.]+) flips=(\d+) submits
 graph='\n'.join(l for l in text.splitlines() if l.startswith(('WG_BEGIN','WG_THREAD ','WG_STATE','WG_SEMA','WG_MUTEX','WG_COND','WG_EVF','WG_DOMAIN','WG_GUEST_POLL','WG_END')))+'\n'
 (out/'wait-graph.log').write_text(graph)
 errors={term:text.count(term) for term in ['UNMAPPED','BAD_FREE','STACK_CHK','HOST_BLOCK_FAULT','HOST_CRASH','WAIT_REG_MEM timeout','VC_MOCK_VIOLATION','LIFT_NATIVE_NO_ENTRY']}
-result=dict(manifest,returncode=rc,elapsed_seconds=elapsed,forced_kill=forced,conflicting_pids=conflict,graph_count=len(reason),graph_complete='WG_END' in graph,owner_config_valid='OWNER_CONFIG enabled=1' in text,owner_memory_samples=text.count('OWNER_MEMORY '),stop=reason,flips=flips,progress=progress,errors=errors,native_workers=text.count('LIFT_NATIVE_START slot='),log_sha256=hashlib.sha256((out/'qemu.log').read_bytes()).hexdigest())
+result=dict(manifest,returncode=rc,elapsed_seconds=elapsed,forced_kill=forced,conflicting_pids=conflict,graph_count=len(reason),graph_complete='WG_END' in graph,owner_config_valid='OWNER_CONFIG enabled=1' in text,ring_config_valid='OWNER_RING_CONFIG enabled=1' in text,callback_config_valid='OWNER_CALLBACK_CONFIG enabled=1' in text,owner_memory_samples=text.count('OWNER_MEMORY '),stop=reason,flips=flips,progress=progress,errors=errors,native_workers=text.count('LIFT_NATIVE_START slot='),log_sha256=hashlib.sha256((out/'qemu.log').read_bytes()).hexdigest())
 (out/'results.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({k:result[k] for k in ['returncode','elapsed_seconds','forced_kill','conflicting_pids','graph_count','graph_complete','stop','native_workers','errors']},indent=2))
-raise SystemExit(0 if not forced and not conflict and len(reason)==1 and result['graph_complete'] and not any(errors.values()) else 1)
+raise SystemExit(0 if not forced and not conflict and len(reason)==1 and result['graph_complete'] and not any(errors.values()) and ('OWNER_RING_CONFIG enabled=1' in text if a.ring_base is not None else True) and ('OWNER_CALLBACK_CONFIG enabled=1' in text if a.callback_return is not None else True) else 1)

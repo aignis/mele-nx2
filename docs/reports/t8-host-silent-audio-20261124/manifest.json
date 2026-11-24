@@ -1,0 +1,11 @@
+{
+  "base": "1227c8e790a847cee439e9d31a9dfeacd9105892",
+  "host_binary": "/home/icasula/e2-host-silent-audio/runtime/host/build-paced/lift-host",
+  "bytes": 299768000,
+  "sha256": "16fc15229d6c8b9db342c29ba5c7d59de61750d78a0344f6a9ddde62ae247246",
+  "build": "make -C runtime/host -j2 HOST_AUDIO_PACED=1 ARTIFACT_ROOT=/mnt/v/masseffect/me1-sw2 CORPUS=/home/icasula/e2-indirect-formal-7caaa2fe/corpus/*.o",
+  "cpu_abi_objects": 467,
+  "game_run": false,
+  "switch_nro": false,
+  "switch_audio_changed": false
+}
