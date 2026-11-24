@@ -3,6 +3,7 @@
 #define LIFT_SESSION_H
 #include <stdint.h>
 #include <stddef.h>
+#include "lift_trace_sink.h"
 /* One session per process. Returns 1 only after durable RUN_BEGIN. */
 int lift_session_start(const char *partial_path, const char *build_id, uint64_t random_a, uint64_t random_b);
 /* Preopen the dedicated telemetry destination once, before sampler/guest start. */

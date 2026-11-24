@@ -1,0 +1,90 @@
+{
+  "headers": [
+    {
+      "header": true,
+      "build": "0123456789abcdef0123456789abcdef",
+      "run": "00000000000000010000000000000002",
+      "tick_ns": 100,
+      "budget": 67108864,
+      "max_payload": 4096,
+      "queue_slots": 256
+    }
+  ],
+  "event_counts": {
+    "1": 3
+  },
+  "statuses": [
+    {
+      "attempted": 1,
+      "accepted": 1,
+      "written": 1,
+      "dropped_busy": 0,
+      "dropped_queue": 0,
+      "dropped_budget": 0,
+      "dropped_invalid": 0,
+      "dropped_unavailable": 0,
+      "write_failed": 0,
+      "bytes_accepted": 80,
+      "bytes_written": 80,
+      "queued": 0,
+      "last_errno": 0,
+      "flushes": 1,
+      "fsync_errors": 0,
+      "final": 0
+    },
+    {
+      "attempted": 2,
+      "accepted": 2,
+      "written": 2,
+      "dropped_busy": 0,
+      "dropped_queue": 0,
+      "dropped_budget": 0,
+      "dropped_invalid": 0,
+      "dropped_unavailable": 0,
+      "write_failed": 0,
+      "bytes_accepted": 160,
+      "bytes_written": 160,
+      "queued": 0,
+      "last_errno": 0,
+      "flushes": 2,
+      "fsync_errors": 0,
+      "final": 0
+    },
+    {
+      "attempted": 3,
+      "accepted": 3,
+      "written": 3,
+      "dropped_busy": 0,
+      "dropped_queue": 0,
+      "dropped_budget": 0,
+      "dropped_invalid": 0,
+      "dropped_unavailable": 0,
+      "write_failed": 0,
+      "bytes_accepted": 240,
+      "bytes_written": 240,
+      "queued": 0,
+      "last_errno": 0,
+      "flushes": 3,
+      "fsync_errors": 0,
+      "final": 0
+    },
+    {
+      "attempted": 3,
+      "accepted": 3,
+      "written": 3,
+      "dropped_busy": 0,
+      "dropped_queue": 0,
+      "dropped_budget": 0,
+      "dropped_invalid": 0,
+      "dropped_unavailable": 0,
+      "write_failed": 0,
+      "bytes_accepted": 240,
+      "bytes_written": 240,
+      "queued": 0,
+      "last_errno": 0,
+      "flushes": 4,
+      "fsync_errors": 0,
+      "final": 1
+    }
+  ]
+}

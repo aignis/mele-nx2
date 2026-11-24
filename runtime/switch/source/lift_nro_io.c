@@ -484,6 +484,8 @@ void lift_log_open_sd(const char *path) {
             svcOutputDebugString("LIFT_SESSION_FATAL_FAILED",sizeof("LIFT_SESSION_FATAL_FAILED")-1);
         if (!lift_session_attach_path("sdmc:/me1/t8-telemetry.log"))
             svcOutputDebugString("LIFT_SESSION_TELEMETRY_FAILED",sizeof("LIFT_SESSION_TELEMETRY_FAILED")-1);
+        if (!lift_session_trace_attach("sdmc:/me1/t8-gc-trace.bin",armTicksToNs(armGetSystemTick())))
+            svcOutputDebugString("LIFT_SESSION_TRACE_FAILED",sizeof("LIFT_SESSION_TRACE_FAILED")-1);
 #endif
     }
     if (!lift_diag_enabled()) return;
@@ -833,8 +835,11 @@ static void sampler_main(void *arg) {
     unsigned sec = 0, same = 0, profile_sec = 0;
     unsigned prev_hle = 0;
     while (__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) {
-        if ((profile_sec++ % 5u) == 0)
-            (void)lift_profile_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
+        if ((profile_sec++ % 5u) == 0) {
+            uint64_t tick_ns=armTicksToNs(armGetSystemTick());
+            (void)lift_session_trace_flush(tick_ns,0);
+            (void)lift_profile_sample(tick_ns / 1000000u,0);
+        }
 #ifdef ME1_AUDIO
         lift_audio_session_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
 #endif
@@ -897,6 +902,7 @@ static void sampler_main(void *arg) {
 }
 
 void lift_profile_final(void) {
+    (void)lift_session_trace_flush(armTicksToNs(armGetSystemTick()),1);
     (void)lift_profile_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 1);
 }
 

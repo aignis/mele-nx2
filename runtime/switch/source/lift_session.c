@@ -47,6 +47,7 @@ static int partial_write_locked(const char *data,size_t size) {
     if(!ok)partial_failed(code);
     return ok;
 }
+#include "lift_trace_sink.inc"
 int lift_session_partial_mark(const char *path,const char *tag) {
     if(!tag)return 0;
     size_t n=strnlen(tag,65536);if(n>=65536){partial_failed(EFBIG);return 0;}
@@ -144,7 +145,7 @@ void lift_profile_register(lift_profile_source source, void *context) {
     unlock(&sample_lock);
 }
 int lift_profile_sample(uint64_t tick, int final) {
-    char payload[12288]={0},line[12800];
+    char payload[12288]={0},line[13568];
     if(__atomic_exchange_n(&sample_lock,1,__ATOMIC_ACQUIRE))return 0;
     if(profile_final || !session_active) {unlock(&sample_lock);return 0;}
     if(final)profile_final=1;
@@ -158,7 +159,9 @@ int lift_profile_sample(uint64_t tick, int final) {
     else {
         for(int i=0;i<n;i++)if(payload[i]=='\r'||payload[i]=='\n'||!payload[i])payload[i]=' ';
         if(n>=0)payload[n]=0;
-        int len=snprintf(line,sizeof line,"build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s\n",session_build,session_run,(unsigned long long)tick,(unsigned long long)seq,lift_telemetry_errno(),busy,n<0&&!busy,final,payload);
+        LiftTraceStatus trace;lift_session_trace_snapshot(&trace);
+        uint64_t trace_dropped=trace.dropped_busy+trace.dropped_queue+trace.dropped_budget+trace.dropped_invalid+trace.dropped_unavailable;
+        int len=snprintf(line,sizeof line,"build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d trace_attempted=%llu trace_accepted=%llu trace_written=%llu trace_dropped=%llu trace_write_failed=%llu trace_queued=%llu trace_errno=%llu trace_fsync_errors=%llu %s\n",session_build,session_run,(unsigned long long)tick,(unsigned long long)seq,lift_telemetry_errno(),busy,n<0&&!busy,final,(unsigned long long)trace.attempted,(unsigned long long)trace.accepted,(unsigned long long)trace.written,(unsigned long long)trace_dropped,(unsigned long long)trace.write_failed,(unsigned long long)trace.queued,(unsigned long long)trace.last_errno,(unsigned long long)trace.fsync_errors,payload);
         if(len>0 && (size_t)len<sizeof line)ok=lift_session_append_profile(line,(unsigned long)len,final);
     }
     unlock(&sample_lock);return ok;
@@ -179,6 +182,7 @@ void lift_session_end(void) {
     if (lift_sampler_stop) lift_sampler_stop();
     extern void lift_profile_final(void) __attribute__((weak));
     if (lift_profile_final) lift_profile_final();
+    (void)lift_session_trace_flush(__atomic_load_n(&trace_tick,__ATOMIC_RELAXED),1);
     lock(&sample_lock);
     lock(&profile_lock);
     if(__atomic_exchange_n(&writer_busy,0,__ATOMIC_RELAXED))telemetry_error("writer_busy",EBUSY);

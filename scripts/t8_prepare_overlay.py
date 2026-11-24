@@ -529,3 +529,4 @@ from t8_callback_drain_overlay import generate as generate_callback_drain
 generate_callback_drain(root,u)
 
 shutil.copy2(project/"runtime/switch/source/lift_memory_metrics.h",inc/"lift_memory_metrics.h")
+shutil.copy2(project/"runtime/switch/source/lift_trace_sink.h",inc/"lift_trace_sink.h")
