@@ -1,0 +1,91 @@
+[
+  {
+    "control": "ambiguous registry provenance",
+    "expected": "AMBIGUOUS_PROVENANCE",
+    "result": "AMBIGUOUS_PROVENANCE ('object', '/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/start.o', None)"
+  },
+  {
+    "control": "compile flags differ from plan",
+    "expected": "COMPILE_PLAN_MISMATCH",
+    "result": "COMPILE_PLAN_MISMATCH ('object', '/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/start.o', None)"
+  },
+  {
+    "control": "unknown object",
+    "expected": "UNKNOWN_OBJECT_OR_MEMBER",
+    "result": "UNKNOWN_OBJECT_OR_MEMBER ('object', '/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/start.o', None)"
+  },
+  {
+    "control": "linked object without receipt",
+    "expected": "UNKNOWN_OBJECT_OR_MEMBER",
+    "result": "UNKNOWN_OBJECT_OR_MEMBER ('object', '/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/unknown.o', None)"
+  },
+  {
+    "control": "duplicate archive member",
+    "expected": "AMBIGUOUS_ARCHIVE_MEMBER",
+    "result": "AMBIGUOUS_ARCHIVE_MEMBER /home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/libambiguous.a(foo.o)"
+  },
+  {
+    "control": "catalog omits map input",
+    "expected": "CATALOG_INPUT_SET_CHANGED",
+    "result": "CATALOG_INPUT_SET_CHANGED"
+  },
+  {
+    "control": "foreign ELF map",
+    "expected": "MAP_OUTPUT_ELF_MISMATCH",
+    "result": "MAP_OUTPUT_ELF_MISMATCH"
+  },
+  {
+    "control": "ELF changed after inventory",
+    "expected": "STALE_ELF",
+    "result": "STALE_ELF"
+  },
+  {
+    "control": "stale layout consumer",
+    "expected": "HEADER_CLOSURE_CHANGED",
+    "result": "HEADER_CLOSURE_CHANGED /home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/start.receipt.json"
+  },
+  {
+    "control": "omitted generated TU",
+    "expected": "MISSING_GENERATED_OVERLAY_SOURCE",
+    "result": "MISSING_GENERATED_OVERLAY_SOURCE {'missing.cpp'}"
+  },
+  {
+    "control": "assembler include closure",
+    "result": "PASS"
+  },
+  {
+    "control": "missing postlink proof",
+    "expected": "FINAL_ELF_NOT_BOUND_TO_RAW_LINK",
+    "result": "FINAL_ELF_NOT_BOUND_TO_RAW_LINK"
+  },
+  {
+    "control": "packaged artifact changed",
+    "expected": "FINAL_MANIFEST_ARTIFACT_MISMATCH",
+    "result": "FINAL_MANIFEST_ARTIFACT_MISMATCH"
+  },
+  {
+    "control": "TLS requires explicit script policy",
+    "expected": "TLS_POLICY_REQUIRED_WITHOUT_PT_TLS",
+    "result": "TLS_POLICY_REQUIRED_WITHOUT_PT_TLS"
+  },
+  {
+    "control": "wrong TLS base symbol",
+    "expected": "TLS_BASE_SYMBOL_NOT_UNIQUE",
+    "result": "TLS_BASE_SYMBOL_NOT_UNIQUE"
+  },
+  {
+    "control": "wrong TLS map address",
+    "expected": "MAP_ELF_SYMBOL_MISMATCH",
+    "result": "MAP_ELF_SYMBOL_MISMATCH fixture_tls"
+  },
+  {
+    "control": "changed TLS linker script",
+    "expected": "TLS_LINKER_SCRIPT_CHANGED",
+    "result": "TLS_LINKER_SCRIPT_CHANGED"
+  },
+  {
+    "control": "catalog is not a link receipt",
+    "expected": "MISSING_EXECUTED_LINK_RECEIPT",
+    "result": "MISSING_EXECUTED_LINK_RECEIPT"
+  }
+]

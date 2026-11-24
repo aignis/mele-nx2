@@ -1,0 +1,24 @@
+{
+  "backend.o": {
+    "sha256": "b8806d55775791b4d6c296f30823ef83dec1f90a7ca384f19679de59b5ce6cbd",
+    "forbidden": {
+      "tpidr_el0": 0,
+      "tpidr2_el0": 0,
+      "gcspr_el0": 0,
+      "cntvct_el0": 0,
+      "axflag": 0,
+      "xaflag": 0
+    }
+  },
+  "lift_session.o": {
+    "sha256": "8ea1beff12558beb32f894cccfcaa32b004ae5d402282dfb1838894f125e1c30",
+    "forbidden": {
+      "tpidr_el0": 0,
+      "tpidr2_el0": 0,
+      "gcspr_el0": 0,
+      "cntvct_el0": 0,
+      "axflag": 0,
+      "xaflag": 0
+    }
+  }
+}
