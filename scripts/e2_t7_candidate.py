@@ -4,7 +4,7 @@ import hashlib,json,os,shlex,subprocess,sys
 from pathlib import Path
 r=Path(__file__).resolve().parents[1];out=r/'out/t7';out.mkdir(exist_ok=True)
 name='10b-ME1-videocore-compute-diagnostic';overlay=out/'overlay';library=out/'library';abi=out/'abi'
-env={**os.environ,'T8_OVERLAY_ROOT':str(overlay),'T8_ABI_ROOT':str(abi),'T8_CANDIDATE_NAME':name,'T8_CANDIDATE_LIBRARY':str(library/'libshadps4_videocore_sw2.a'),'T8_DRAIN_OVERLAY_INPUT':str(r/'scripts/t8_drain_overlay.py'),'DEVKITPRO':'/opt/devkitpro','DEVKITA64':'/opt/devkitpro/devkitA64','PATH':'/opt/devkitpro/tools/bin:/opt/devkitpro/devkitA64/bin:'+os.environ['PATH']}
+env={**os.environ,'T8_OVERLAY_ROOT':str(overlay),'T8_ABI_ROOT':str(abi),'T8_CANDIDATE_NAME':name,'T8_CANDIDATE_LIBRARY':str(library/'libshadps4_videocore_sw2.a'),'T8_DRAIN_OVERLAY_INPUT':str(r/'scripts/t8_drain_overlay.py'),'T8_DRAIN_LIBRARY':'/home/icasula/e3-t8b-drain-v3-20261124/libshadps4_videocore_sw2.a','DEVKITPRO':'/opt/devkitpro','DEVKITA64':'/opt/devkitpro/devkitA64','PATH':'/opt/devkitpro/tools/bin:/opt/devkitpro/devkitA64/bin:'+os.environ['PATH']}
 commands=[]
 def run(cmd,**kw):
  commands.append({'command':[str(x) for x in cmd],'cwd':str(kw.get('cwd',r))})
