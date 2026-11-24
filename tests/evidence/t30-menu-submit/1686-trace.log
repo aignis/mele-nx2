@@ -1,0 +1,32 @@
+[Render.Vulkan] <Info> (native-replay) vk_instance.cpp:635 CollectDeviceParameters: GPU_Vendor: llvmpipe
+[Render.Vulkan] <Info> (native-replay) vk_instance.cpp:636 CollectDeviceParameters: GPU_Model: llvmpipe (LLVM 20.1.2, 256 bits)
+[Render.Vulkan] <Info> (native-replay) vk_instance.cpp:638 CollectDeviceParameters: GPU_Vulkan_Driver: llvmpipe 25.2.8
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T8B_ABI init result=0
+T27_SUBMIT sync=0 pending=1
+T27_SUBMIT sync=0 pending=2
+T27_TEST guest_progress_while_gpu_blocked=1 pending=2
+T27_BACKPRESSURE tick=6
+T27_SUBMIT sync=0 pending=2
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T27_TEST resource_bytes_while_blocked=PASS bytes=64
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T27_TEST backpressure=PASS callbacks=1,2
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T27_SUBMIT sync=1 guest_dependency=1
+T27_TEST write_data_eop=PASS bytes=4433221188776655
+T8B_ABI register_buffers result=0
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T27_SUBMIT sync=1 guest_dependency=1
+T8B_ABI submit_gfx result=0
+T8B_POISON after_submit_before_first_present DCB=61456 CCB=0
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T8B_ABI present result=0
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T8B_ABI present result=0
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T8B_ABI present result=0
+T27_SUBMIT sync=0 pending=1
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T27_TEST shutdown_pending=PASS
+T8B_ABI shutdown returned

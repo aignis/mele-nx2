@@ -1,0 +1,17 @@
+{
+  "included": [
+    "/home/icasula/e3-t5-f952-20261123/generic-1686-v1/manifest.json",
+    "/home/icasula/e3-t5-f952-20261123/capture/manifest-ext4.json"
+  ],
+  "excluded": [
+    {
+      "path": "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "reason": "Bink movie frame, not a menu scene"
+    },
+    {
+      "path": "/home/icasula/e3-t25-selector-2066-20261124/manifest.json",
+      "reason": "CLASSIFIED transition; capture itself is outside /home/icasula and not needed for the menu question"
+    }
+  ],
+  "scope": "Existing compatible menu snapshots accessible under /home/icasula; duplicate Bink copies excluded, no new guest capture produced."
+}

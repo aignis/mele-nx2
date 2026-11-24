@@ -1,0 +1,290 @@
+{
+  "candidate_commit": "d69cd5b38ac11ad4b2aeb70020bcdecd21c9da38",
+  "binary_sha256": "1db160089e75c0d12fcdb33013bddd5d0969a4002cc088de8a34cff39a25c73b",
+  "captures": [
+    {
+      "frame": "1686",
+      "scene": "main menu",
+      "candidate_commit": "d69cd5b38ac11ad4b2aeb70020bcdecd21c9da38",
+      "binary": "/home/icasula/e3-t27-submit-20261124f/native/native-replay",
+      "binary_sha256": "1db160089e75c0d12fcdb33013bddd5d0969a4002cc088de8a34cff39a25c73b",
+      "source_manifest": "/home/icasula/e3-t5-f952-20261123/generic-1686-v1/manifest.json",
+      "capture": "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_1686.me1cap",
+      "capture_sha256": "6062401fa89d769a09d56f332316de177ad32f2fe70891d933de286bc6636809",
+      "command": [
+        "/usr/bin/xvfb-run",
+        "-a",
+        "-e",
+        "/home/icasula/e3-t30-menu-20261125a/1686/xvfb.log",
+        "-s",
+        "-screen 0 1280x720x24 -extension GLX",
+        "/home/icasula/e3-t27-submit-20261124f/native/native-replay",
+        "/home/icasula/e3-t30-menu-20261125a/1686/manifest.json",
+        "0x56420000"
+      ],
+      "working_directory": "/home/icasula/e3-t30-menu-20261125a/1686",
+      "environment": {
+        "SDL_AUDIO_DRIVER": "dummy",
+        "SDL_VIDEODRIVER": "x11",
+        "LP_NUM_THREADS": "1",
+        "T27_ASYNC_SUBMIT": "1",
+        "XDG_DATA_HOME": "/home/icasula/e3-t30-menu-20261125a/1686/user-data"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 13.541217911995773,
+      "packets": [
+        {
+          "dcb": 1087705088,
+          "dcb_bytes": 61456,
+          "ccb": 0,
+          "ccb_bytes": 0,
+          "opcodes": {
+            "58": 85,
+            "69": 1130,
+            "79": 25,
+            "2a": 3,
+            "68": 1,
+            "2f": 1,
+            "3c": 56,
+            "47": 10,
+            "10": 759,
+            "46": 102,
+            "48": 48,
+            "76": 763,
+            "50": 131,
+            "15": 26,
+            "27": 70,
+            "2d": 15,
+            "11": 2,
+            "16": 2
+          },
+          "policy_marking_packets": {
+            "EventWrite": 102,
+            "EventWriteEop": 10,
+            "EventWriteEos": 48,
+            "ReleaseMem": 0,
+            "WriteData": 0
+          },
+          "final_color0_base": "0x56420000"
+        }
+      ],
+      "real": {
+        "total": 1,
+        "asynchronous": 0,
+        "drained": 1,
+        "guest_dependency": 1
+      },
+      "injected": {
+        "total": 5,
+        "asynchronous": 4,
+        "drained": 1,
+        "guest_dependency": 1
+      },
+      "events": [
+        {
+          "log_line": 436,
+          "stage": "injected_before_registration",
+          "async_": true,
+          "guest_dependency": false,
+          "raw": "T27_SUBMIT sync=0 pending=1"
+        },
+        {
+          "log_line": 437,
+          "stage": "injected_before_registration",
+          "async_": true,
+          "guest_dependency": false,
+          "raw": "T27_SUBMIT sync=0 pending=2"
+        },
+        {
+          "log_line": 440,
+          "stage": "injected_before_registration",
+          "async_": true,
+          "guest_dependency": false,
+          "raw": "T27_SUBMIT sync=0 pending=2"
+        },
+        {
+          "log_line": 446,
+          "stage": "injected_before_registration",
+          "async_": false,
+          "guest_dependency": true,
+          "raw": "T27_SUBMIT sync=1 guest_dependency=1"
+        },
+        {
+          "log_line": 994,
+          "stage": "captured",
+          "async_": false,
+          "guest_dependency": true,
+          "raw": "T27_SUBMIT sync=1 guest_dependency=1"
+        },
+        {
+          "log_line": 1014,
+          "stage": "injected_after_presents",
+          "async_": true,
+          "guest_dependency": false,
+          "raw": "T27_SUBMIT sync=0 pending=1"
+        }
+      ],
+      "scope": "InitSequence350, present drains and callback helper commands are not captured GNM submissions.",
+      "drain_reason": "guest_dependency; EventWrite/EOP/EOS packets independently mark the frozen policy. Shader DMA is not separately observable in this binary.",
+      "images": {
+        "present-0.rgba": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+        "present-1.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09",
+        "present-2.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09"
+      },
+      "context_drain_markers_total": 9,
+      "capture_original_guest_build": "not identified; historical run-20261121-menu2 snapshot, not a Switch 09 capture",
+      "driver": [
+        "[Render.Vulkan] <Info> (native-replay) vk_instance.cpp:635 CollectDeviceParameters: GPU_Vendor: llvmpipe",
+        "[Render.Vulkan] <Info> (native-replay) vk_instance.cpp:636 CollectDeviceParameters: GPU_Model: llvmpipe (LLVM 20.1.2, 256 bits)",
+        "[Render.Vulkan] <Info> (native-replay) vk_instance.cpp:638 CollectDeviceParameters: GPU_Vulkan_Driver: llvmpipe 25.2.8"
+      ]
+    },
+    {
+      "frame": "2268",
+      "scene": "Profile Reconstruction / Confirm your first name / John",
+      "candidate_commit": "d69cd5b38ac11ad4b2aeb70020bcdecd21c9da38",
+      "binary": "/home/icasula/e3-t27-submit-20261124f/native/native-replay",
+      "binary_sha256": "1db160089e75c0d12fcdb33013bddd5d0969a4002cc088de8a34cff39a25c73b",
+      "source_manifest": "/home/icasula/e3-t5-f952-20261123/capture/manifest-ext4.json",
+      "capture": "/home/icasula/e3-t5-f952-20261123/capture/flip_2268.me1cap",
+      "capture_sha256": "7b4606d16b69bd4a373c315dc0589c0376ab0d28aef786b84ad00432adb312db",
+      "command": [
+        "/usr/bin/xvfb-run",
+        "-a",
+        "-e",
+        "/home/icasula/e3-t30-menu-20261125a/2268/xvfb.log",
+        "-s",
+        "-screen 0 1280x720x24 -extension GLX",
+        "/home/icasula/e3-t27-submit-20261124f/native/native-replay",
+        "/home/icasula/e3-t30-menu-20261125a/2268/manifest.json",
+        "0x56420000"
+      ],
+      "working_directory": "/home/icasula/e3-t30-menu-20261125a/2268",
+      "environment": {
+        "SDL_AUDIO_DRIVER": "dummy",
+        "SDL_VIDEODRIVER": "x11",
+        "LP_NUM_THREADS": "1",
+        "T27_ASYNC_SUBMIT": "1",
+        "XDG_DATA_HOME": "/home/icasula/e3-t30-menu-20261125a/2268/user-data"
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 8.632770723997965,
+      "packets": [
+        {
+          "dcb": 1087705088,
+          "dcb_bytes": 66092,
+          "ccb": 0,
+          "ccb_bytes": 0,
+          "opcodes": {
+            "58": 58,
+            "69": 869,
+            "79": 17,
+            "2a": 1,
+            "68": 1,
+            "2f": 1,
+            "3c": 44,
+            "47": 10,
+            "10": 1026,
+            "46": 62,
+            "48": 36,
+            "76": 1110,
+            "50": 141,
+            "15": 20,
+            "27": 121,
+            "2d": 19,
+            "11": 2,
+            "16": 2
+          },
+          "policy_marking_packets": {
+            "EventWrite": 62,
+            "EventWriteEop": 10,
+            "EventWriteEos": 36,
+            "ReleaseMem": 0,
+            "WriteData": 0
+          },
+          "final_color0_base": "0x56420000"
+        }
+      ],
+      "real": {
+        "total": 1,
+        "asynchronous": 0,
+        "drained": 1,
+        "guest_dependency": 1
+      },
+      "injected": {
+        "total": 5,
+        "asynchronous": 4,
+        "drained": 1,
+        "guest_dependency": 1
+      },
+      "events": [
+        {
+          "log_line": 436,
+          "stage": "injected_before_registration",
+          "async_": true,
+          "guest_dependency": false,
+          "raw": "T27_SUBMIT sync=0 pending=1"
+        },
+        {
+          "log_line": 437,
+          "stage": "injected_before_registration",
+          "async_": true,
+          "guest_dependency": false,
+          "raw": "T27_SUBMIT sync=0 pending=2"
+        },
+        {
+          "log_line": 440,
+          "stage": "injected_before_registration",
+          "async_": true,
+          "guest_dependency": false,
+          "raw": "T27_SUBMIT sync=0 pending=2"
+        },
+        {
+          "log_line": 446,
+          "stage": "injected_before_registration",
+          "async_": false,
+          "guest_dependency": true,
+          "raw": "T27_SUBMIT sync=1 guest_dependency=1"
+        },
+        {
+          "log_line": 985,
+          "stage": "captured",
+          "async_": false,
+          "guest_dependency": true,
+          "raw": "T27_SUBMIT sync=1 guest_dependency=1"
+        },
+        {
+          "log_line": 1005,
+          "stage": "injected_after_presents",
+          "async_": true,
+          "guest_dependency": false,
+          "raw": "T27_SUBMIT sync=0 pending=1"
+        }
+      ],
+      "scope": "InitSequence350, present drains and callback helper commands are not captured GNM submissions.",
+      "drain_reason": "guest_dependency; EventWrite/EOP/EOS packets independently mark the frozen policy. Shader DMA is not separately observable in this binary.",
+      "images": {
+        "present-0.rgba": "479c42178314b7f44ddb330374b9b017577d93e4ea6b992951c9818dbd62df32",
+        "present-1.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09",
+        "present-2.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09"
+      },
+      "context_drain_markers_total": 9,
+      "capture_original_guest_build": "not identified; historical run-20261121-menu2 snapshot, not a Switch 09 capture",
+      "driver": [
+        "[Render.Vulkan] <Info> (native-replay) vk_instance.cpp:635 CollectDeviceParameters: GPU_Vendor: llvmpipe",
+        "[Render.Vulkan] <Info> (native-replay) vk_instance.cpp:636 CollectDeviceParameters: GPU_Model: llvmpipe (LLVM 20.1.2, 256 bits)",
+        "[Render.Vulkan] <Info> (native-replay) vk_instance.cpp:638 CollectDeviceParameters: GPU_Vulkan_Driver: llvmpipe 25.2.8"
+      ]
+    }
+  ],
+  "real_asynchronous": 0,
+  "real_drained": 2,
+  "limitations": [
+    "Single captured batch per scene, not a running-menu FPS benchmark.",
+    "GPU overlap in injected submissions must not be attributed to captured game work.",
+    "DMA and packet dependencies share one boolean; packet counts prove sufficient causes, not exclusive DMA attribution."
+  ],
+  "recommendation": "Use the shortest repeatable main-menu scene (1686) for correctness; neither available scene demonstrates a real asynchronous captured submit, so do not expect this frozen policy to improve its GPU overlap."
+}
