@@ -27,9 +27,23 @@ void lift_audio_diag_error(unsigned site,uint32_t rc);
 void lift_audio_diag_3d(const char *name);
 void lift_audio_diag_block(unsigned port,const void *input,unsigned frames,unsigned format,const int16_t *converted);
 void lift_audio_diag_snapshot(AudioDiagSnapshot *out);
-/* Reader owns pacing. At most one snapshot per second, no allocation; callback outside all audio locks.
- * First call emits immediately. Repeated/backward timestamps do not emit. */
+/* Consumer-owned, zero-initialized cursor. Do not copy/reset while in use.
+ * Only this reader's nonblocking gate is held during the sink callback; never
+ * invoke the reader with producer/backend/runtime locks held. No new I/O here. */
+typedef struct { uint64_t last_ms, batch; unsigned busy, started; } AudioDiagReader;
+#define AUDIO_DIAG_SCHEMA 1u
+#define AUDIO_DIAG_PERIOD_MS 1000u
+#define AUDIO_DIAG_LINE_BYTES 1024u
+#define AUDIO_DIAG_MAX_LINES (1u + AUDIO_DIAG_PORTS + AUDIO_DIAG_3D)
 typedef void (*AudioDiagSink)(void *context,const char *line);
+/* Returns 1 for one emitted batch, 0 for not due/busy/backward clock, -1 for
+ * invalid arguments. Null sink does not consume the cadence. Caller supplies
+ * monotonic session milliseconds and a synchronous, nonthrowing callback that
+ * copies/consumes the transient line; caller/sink owns build/session identity.
+ * Cumulative snapshots remain approximate across counter writers. */
+int lift_audio_diag_poll(AudioDiagReader *reader,uint64_t now_ms,
+                         AudioDiagSink sink,void *context);
+/* Compatibility single-reader cursor. Do not mix with poll for the same sink. */
 void lift_audio_diag_emit(uint64_t now_ms,AudioDiagSink sink,void *context);
 #ifdef __cplusplus
 }

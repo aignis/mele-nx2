@@ -1,0 +1,21 @@
+{
+  "provenance": "transcribed exact stderr excerpts from the two previously observed tool outputs; not new executions or recovered original log files",
+  "command": "bash /home/icasula/e1-console-crash/tests/e1_audio_diag/run.sh (then delegated to tests/e2_audio/run.sh before runner separation)",
+  "measured_ms": null,
+  "test_unchanged": true,
+  "repeated_in_this_delivery": false,
+  "attempts": [
+    {
+      "order": 1,
+      "pid_reported_in_shell": 65731,
+      "exit_code": 1,
+      "stderr_excerpt": "test: /home/icasula/e1-console-crash/tests/e2_audio/test_core.c:42: main: Assertion `ms>=4.8 && ms<=5.8667' failed.\ntimeout: the monitored command dumped core\n/home/icasula/e1-console-crash/tests/e2_audio/run.sh: line 6: 65731 Aborted                 timeout 10s \"$tmp/test\""
+    },
+    {
+      "order": 2,
+      "pid_reported_in_shell": 65773,
+      "exit_code": 1,
+      "stderr_excerpt": "test: /home/icasula/e1-console-crash/tests/e2_audio/test_core.c:42: main: Assertion `ms>=4.8 && ms<=5.8667' failed.\ntimeout: the monitored command dumped core\n/home/icasula/e1-console-crash/tests/e2_audio/run.sh: line 6: 65773 Aborted                 timeout 10s \"$tmp/test\""
+    }
+  ]
+}
