@@ -2,6 +2,8 @@
 
 Objetivo inmediato: cerrar la consolidación documental y preparar la siguiente tarea gráfica con base y pruebas acordadas. E2 es el único responsable de `integration/me1` y de los NRO oficiales: recetas, manifiestos, hashes y estado de despliegue.
 
+Detalle de propuestas y pruebas pendientes: [seguimiento multicore y GC](seguimiento-multicore-gc.md).
+
 ## Seis niveles de avance
 
 1. **Implementado:** GC de buffers `686e28b6`; sigue bloqueado en revisión por R1 y R2, con R3 como riesgo condicional. El detalle y las dependencias están en la [revisión gráfica 4f2f0c51](https://github.com/aignis/mele-nx2/commit/4f2f0c512623d49fc2df8b448cc2e180c93c4748). No está aceptado ni integrado en 08.
