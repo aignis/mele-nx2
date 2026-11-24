@@ -1,0 +1,39 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-I/home/icasula/e1-console-crash/runtime/bare",
+        "-c",
+        "/home/icasula/e1-b2-b3-evidence-20261124/dispatch-base.S",
+        "-o",
+        "/home/icasula/e1-b2-b3-evidence-20261124/dispatch-base-off.o"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objcopy",
+        "--dump-section",
+        ".text=/home/icasula/e1-b2-b3-evidence-20261124/dispatch-base-off.text",
+        "/home/icasula/e1-b2-b3-evidence-20261124/dispatch-base-off.o"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objcopy",
+        "--dump-section",
+        ".text=/home/icasula/e1-b2-b3-evidence-20261124/dispatch-off.text",
+        "/home/icasula/e1-b2-b3-evidence-20261124/dispatch-off.o"
+      ],
+      "rc": 0
+    }
+  ],
+  "text_bytes": 656,
+  "sha256": "68915680ef4a1955b2003bb2848dba096c7d5275c2a39abe37aa1c98aedd740d",
+  "identical": true
+}

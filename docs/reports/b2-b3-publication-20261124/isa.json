@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-b2-b3-evidence-20261124/audit.a",
+  "bytes": 47706,
+  "sha256": "425194cbe941545e709fdeae447251f07eaded387633f3537b15fe3033409500",
+  "member_count": 6,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

@@ -1,0 +1,201 @@
+[
+  {
+    "command": [
+      "g++",
+      "-O2",
+      "-std=c++20",
+      "-pthread",
+      "/home/icasula/e1-console-crash/tests/e1_b2_b3/pairs.cpp",
+      "-o",
+      "/home/icasula/e1-b2-b3-evidence-20261124/pairs"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "timeout",
+      "120",
+      "/home/icasula/e1-b2-b3-evidence-20261124/pairs"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "gcc",
+      "-O2",
+      "-std=gnu11",
+      "-pthread",
+      "-I/home/icasula/e1-b2-b3-evidence-20261124",
+      "/home/icasula/e1-console-crash/tests/e1_b2_b3/labels.c",
+      "-o",
+      "/home/icasula/e1-b2-b3-evidence-20261124/labels"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "timeout",
+      "120",
+      "/home/icasula/e1-b2-b3-evidence-20261124/labels"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-fPIE",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "-DLIFT_INDIRECT_CACHE",
+      "-c",
+      "/home/icasula/e1-console-crash/runtime/bare/dispatch_guest.S",
+      "-o",
+      "/home/icasula/e1-b2-b3-evidence-20261124/dispatch-cache.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-fPIE",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "-DLIFT_INDIRECT_CACHE",
+      "-DLIFT_INDIRECT_STATS",
+      "-c",
+      "/home/icasula/e1-console-crash/runtime/bare/dispatch_guest.S",
+      "-o",
+      "/home/icasula/e1-b2-b3-evidence-20261124/dispatch-stats.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-fPIE",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "-c",
+      "/home/icasula/e1-console-crash/runtime/bare/dispatch_guest.S",
+      "-o",
+      "/home/icasula/e1-b2-b3-evidence-20261124/dispatch-off.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-fPIE",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "-I/home/icasula/e1-console-crash/runtime/bare/gnm",
+      "-c",
+      "/home/icasula/e1-b2-b3-evidence-20261124/gnm_driver_switch.c",
+      "-o",
+      "/home/icasula/e1-b2-b3-evidence-20261124/gnm.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-fPIE",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e1-console-crash/runtime/bare",
+      "-c",
+      "/home/icasula/e1-b2-b3-evidence-20261124/tls_probe.c",
+      "-o",
+      "/home/icasula/e1-b2-b3-evidence-20261124/tls-probe.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-dr",
+      "/home/icasula/e1-b2-b3-evidence-20261124/readtp.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-dr",
+      "/home/icasula/e1-b2-b3-evidence-20261124/thread.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar",
+      "rcs",
+      "/home/icasula/e1-b2-b3-evidence-20261124/audit.a",
+      "/home/icasula/e1-b2-b3-evidence-20261124/dispatch-cache.o",
+      "/home/icasula/e1-b2-b3-evidence-20261124/dispatch-stats.o",
+      "/home/icasula/e1-b2-b3-evidence-20261124/dispatch-off.o",
+      "/home/icasula/e1-b2-b3-evidence-20261124/gnm.o",
+      "/home/icasula/e1-b2-b3-evidence-20261124/tls-probe.o",
+      "/home/icasula/e1-b2-b3-evidence-20261124/readtp.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "python3",
+      "/home/icasula/e1-console-crash/scripts/t8b_audit_switch_tls.py",
+      "/home/icasula/e1-b2-b3-evidence-20261124/audit.a",
+      "/home/icasula/e1-b2-b3-evidence-20261124/isa.json",
+      "--require-clean"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-dr",
+      "/home/icasula/e1-b2-b3-evidence-20261124/dispatch-cache.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-dr",
+      "/home/icasula/e1-b2-b3-evidence-20261124/gnm.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-dr",
+      "/home/icasula/e1-b2-b3-evidence-20261124/tls-probe.o"
+    ],
+    "rc": 0
+  }
+]

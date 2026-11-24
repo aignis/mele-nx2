@@ -1,0 +1,17 @@
+
+/home/icasula/e1-b2-b3-evidence-20261124/tls-probe.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text.probe:
+
+0000000000000000 <probe>:
+   0:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+   4:	94000000 	bl	0 <__aarch64_read_tp>
+			4: R_AARCH64_CALL26	__aarch64_read_tp
+   8:	910003fd 	mov	x29, sp
+   c:	91400000 	add	x0, x0, #0x0, lsl #12
+			c: R_AARCH64_TLSLE_ADD_TPREL_HI12	cache
+  10:	91000000 	add	x0, x0, #0x0
+			10: R_AARCH64_TLSLE_ADD_TPREL_LO12_NC	cache
+  14:	a8c17bfd 	ldp	x29, x30, [sp], #16
+  18:	d65f03c0 	ret

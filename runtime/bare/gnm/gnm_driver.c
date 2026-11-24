@@ -234,12 +234,25 @@ static void cap_name(char *b, const char *pre, unsigned idx, unsigned sub, const
 }
 
 /* ---- minimal command processor: memory side effects + counting ---- */
+/* PM4 labels are scalar publication locations, not two independent dwords.
+ * Invalid/unaligned destinations are rejected rather than issuing a faulting STLR.
+ * Callers/consumers must use matching 32/64-bit accesses, naturally aligned. */
 static void put_label(uint64_t addr, uint32_t data_sel, uint32_t lo, uint32_t hi) {
-    if (data_sel == 1) { if (gok(addr, 4)) *gp32(addr) = lo; }
-    else if (data_sel == 2) { if (gok(addr, 8)) { gp32(addr)[0] = lo; gp32(addr)[1] = hi; } }
-    else if (data_sel == 3 || data_sel == 4) {     /* GPU clock / perf counter: 64-bit time */
-        uint64_t t; __asm__ volatile("mrs %0, cntvct_el0" : "=r"(t));
-        if (gok(addr, 8)) { gp32(addr)[0] = (uint32_t)t; gp32(addr)[1] = (uint32_t)(t >> 32); }
+    if (data_sel == 1) {
+        if (!gok(addr,4) || (addr & 3)) { st_bad++; return; }
+        __atomic_store_n(gp32(addr),lo,__ATOMIC_RELEASE);
+    } else if (data_sel == 2 || data_sel == 3 || data_sel == 4) {
+        if (!gok(addr,8) || (addr & 7)) { st_bad++; return; }
+        uint64_t value = (uint64_t)lo | ((uint64_t)hi << 32);
+        if (data_sel != 2) {
+#ifdef GNM_HOST_TEST_CLOCK
+            value = GNM_HOST_TEST_CLOCK();
+#else
+            /* Existing Switch clock policy: CNTPCT, never forbidden CNTVCT. */
+            __asm__ volatile("mrs %0, cntpct_el0" : "=r"(value));
+#endif
+        }
+        __atomic_store_n((uint64_t *)(void *)(guest+addr),value,__ATOMIC_RELEASE);
     } else return;
     st_labels++;
 }
@@ -297,8 +310,13 @@ static void process(uint64_t addr, uint64_t dwords, int depth) {
         case IT_WRITE_DATA: {
             uint32_t dst_sel = (b[0] >> 8) & 0xf;
             uint64_t a = b[1] | ((uint64_t)b[2] << 32);
-            if ((dst_sel == 5 || dst_sel == 2) && n >= 3 && gok(a, (uint64_t)(n - 3) * 4)) {
-                for (uint32_t i = 0; i < n - 3; i++) gp32(a)[i] = b[3 + i];
+            if ((dst_sel == 5 || dst_sel == 2) && n >= 3 && !(a & 3) && gok(a, (uint64_t)(n - 3) * 4)) {
+                /* Any dword may be a polled publication flag (WAIT_REG_MEM is
+                 * 32-bit acquire); the packet does not identify a final flag.
+                 * Release each dword, preserving preceding data -> observed flag.
+                 * This does not promise an atomic multi-dword packet. */
+                for (uint32_t i = 0; i < n - 3; i++)
+                    __atomic_store_n(&gp32(a)[i],b[3+i],__ATOMIC_RELEASE);
                 st_labels++;
             }
             break;

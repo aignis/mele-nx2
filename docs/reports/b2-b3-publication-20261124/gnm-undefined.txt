@@ -1,0 +1,8 @@
+                 U guest
+                 U me1_direct_top
+                 U me1_equeue_signal_flip
+                 U me1_heap_top
+                 U me1_log
+                 U me1_puts
+                 U memcpy
+                 U strlen

@@ -1,0 +1,10 @@
+
+/home/icasula/e1-b2-b3-evidence-20261124/readtp.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text.__aarch64_read_tp:
+
+0000000000000000 <__aarch64_read_tp>:
+   0:	d53bd060 	mrs	x0, tpidrro_el0
+   4:	f940fc00 	ldr	x0, [x0, #504]
+   8:	d65f03c0 	ret

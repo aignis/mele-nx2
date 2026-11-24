@@ -2298,3 +2298,6 @@ Integrated accepted cooperative indirect-cache branch 6a53c210 on 04 base 6c0964
 
 
 06 dirty integration (2026-11-24): base 7a302dff; accepted graphics 4c3aa21d, library 155076460 B SHA256 2db51a9f57fc1b7d034204c097570b445649a136d223e883e070fbdb5ba40deb. CPU/runtime unchanged. NRO 179589176 B SHA256 4ec94f9ccc3a1a210d64ddec35a98941a37a6589cfc98945fc02118f413354ef. check_nro ELF/NRO, ISA, audio/stack/window, bounded QEMU icache OFF/ON, accepted PC dirty/Bink/cache tests PASS. 05 preserved. Details docs/reports/t8-dirty-integration-20261124; local only, two closing reviews pending before FTP.
+
+
+2026-11-24 E1: B2/B3 on b7c80611, branch e1/b2-b3-publication. Shared bounded writer-exclusive sequence cache (no new TLS); scalar release labels and every WRITE_DATA dword release. Host stress, real ARM macros under user-QEMU, devkitA64 O2 and ISA checks PASS (0 MRS TPIDR_EL0); cache OFF .text identical. Implemented/component PASS; review/integration/NRO/deployment/hardware validation pending. Evidence + TLS decision + hardware litmus: docs/reports/b2-b3-publication-20261124/README.md.
