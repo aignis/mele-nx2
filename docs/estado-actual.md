@@ -7,8 +7,8 @@ Objetivo inmediato: cerrar la consolidación documental y preparar la siguiente 
 1. **Implementado:** GC de buffers `686e28b6`; sigue bloqueado en revisión por R1 y R2, con R3 como riesgo condicional. El detalle y las dependencias están en la [revisión gráfica 4f2f0c51](https://github.com/aignis/mele-nx2/commit/4f2f0c512623d49fc2df8b448cc2e180c93c4748). No está aceptado ni integrado en 08.
 2. **Pruebas del componente superadas:** audio host y pruebas de HUD; la puerta QEMU cooperativa de la preparación de 08 llegó a IME en 480,76 s, con 3.186 submits/presents y cero violaciones. No prueba GPU real ni el GC.
 3. **Revisión aceptada:** HUD/audio 07 y barreras #5047; el GC no tiene revisión aceptada. La comparación PC del GC tiene un problema separado de compatibilidad ABI del arnés; control y GC fallaron, por lo que no se atribuye el fallo al GC ni se da por ejercitado.
-4. **Integrado y construido:** codigo 07 promovido en `integration/me1` sobre `867fcd2e`, con HUD/audio revisados y NRO 07 existente SHA-256 `f80ff3c75184a51f2ebd2c9d738c322b778f46efa3cc4b15b3289f8fc2e170a0`. Transferencia solicitada a E4: pendiente de confirmacion FTP_VERIFY; no se considera desplegado. 08 sin GC sigue preparado localmente en `e2/integration-08-force-general` `c4e3bc2c80dd90fa82fe462cac30b766a4153a52`, sin construir ni desplegar, con riesgo OOM.
-5. **Desplegado:** 06 es el último candidato desplegado en Switch 2, `1227c8e7`, SHA-256 `4ec94f9ccc3a1a210d64ddec35a98941a37a6589cfc98945fc02118f413354ef`.
+4. **Integrado y construido:** codigo 07 promovido en `integration/me1` sobre `867fcd2e`, con HUD/audio revisados y NRO 07 existente SHA-256 `f80ff3c75184a51f2ebd2c9d738c322b778f46efa3cc4b15b3289f8fc2e170a0`. Transferencia 07 completada y verificada por E4: FTP_VERIFY=PASS; validacion en consola pendiente. 08 sin GC sigue preparado localmente en `e2/integration-08-force-general` `c4e3bc2c80dd90fa82fe462cac30b766a4153a52`, sin construir ni desplegar, con riesgo OOM.
+5. **Desplegado:** 07 en `/switch/07-ME1-videocore-hud-audio.nro`, FTP_VERIFY=PASS, 179593272 bytes, SHA-256 `f80ff3c75184a51f2ebd2c9d738c322b778f46efa3cc4b15b3289f8fc2e170a0`; validacion en consola pendiente. 06 se conserva en Switch 2.
 6. **Validado en consola:** 06 alcanzó la cinemática a 1080p y conserva Plus+Minus; no es estable. Se observaron nave verde, audio distorsionado o ausente en partes, silueta negra, FPS bajos y OOM. Ningún GC está validado en consola.
 
 ## Pausas, dependencias y siguiente acción
@@ -25,4 +25,4 @@ La limpieza del lote 1 retiro dos ramas locales autorizadas; lote 2 retenido sin
 |---|---|---|---|
 | QEMU | Sin reserva confirmada; puerta 08 terminada | PID 53418 terminado; resultado en la ruta indicada | E1 solicita reserva antes de reanudar A/B |
 | GPU | Sin reserva confirmada | Inicio, límite y PID no comunicados; Xvfb PID 413 no acredita reserva | Por coordinar |
-| FTP | E4: transferencia 07 solicitada | Inicio, limite y PID no comunicados; pendiente FTP_VERIFY | Registrar despliegue solo tras confirmacion |
+| FTP | E4: transferencia 07 completada | FTP_VERIFY=PASS; inicio, limite y PID no comunicados | Sin reserva confirmada |
