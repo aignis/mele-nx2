@@ -20,7 +20,7 @@ for mode in ('normal','incomplete','limit'):
 header=out/'lift_build_identity.h';header.write_text('#define LIFT_BUILD_ID "0123456789abcdef0123456789abcdef"\n')
 exe=out/'io_audio_session'; testdir=root/'tests/e2_session'
 subprocess.run(['cc','-std=gnu11','-O1','-Wall','-Wextra','-Werror','-pthread','-ffunction-sections','-fdata-sections','-D__SWITCH__','-DLIFT_GFX=1','-DLIFT_VIDEOCORE','-DME1_AUDIO','-DLIFT_NOLOG','-DLIFT_NAME=test-session','-I'+str(testdir/'include'),'-I'+str(src),'-I'+str(out),str(testdir/'io_audio_driver.c'),*[str(src/x) for x in ('lift_nro_io.c','lift_session.c','lift_audio_session.c','lift_audio_diag.c','lift_audio_core.c')],'-Wl,--gc-sections','-o',str(exe)],check=True)
-sd=out/'sdmc:'; (sd/'me1').mkdir(parents=True,exist_ok=True); log=sd/'me1/t8-upstream.log';log.unlink(missing_ok=True)
+sd=out/'sdmc:'; (sd/'me1').mkdir(parents=True,exist_ok=True); log=sd/'me1/t8-telemetry.log';log.unlink(missing_ok=True)
 subprocess.run([str(exe)],cwd=out,check=True,timeout=5)
 lines=log.read_text().splitlines(); stats=[x for x in lines if 'LIFT_AUDIO_STATS' in x]; ports=[x for x in lines if 'LIFT_AUDIO_PORT' in x]
 assert len(stats)==2 and len(ports)==2 and all(identity in line for line in lines) and all('out=7' in x for x in ports)

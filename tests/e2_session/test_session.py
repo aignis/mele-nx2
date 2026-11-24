@@ -21,11 +21,14 @@ build2=re.fullmatch(r'#define LIFT_BUILD_ID "([0-9a-f]{32})"\n',header.read_text
 io_exe=out/'io-driver'
 run('cc','-std=gnu11','-O1','-Wall','-Wextra','-Werror','-ffunction-sections','-fdata-sections','-D__SWITCH__','-DLIFT_GFX=1','-DLIFT_VIDEOCORE','-DLIFT_NAME=test-session','-I'+str(root/'tests/e2_session/include'),'-I'+str(source),'-I'+str(out),str(root/'tests/e2_session/io_driver.c'),str(source/'lift_nro_io.c'),str(source/'lift_session.c'),'-Wl,--gc-sections','-o',str(io_exe))
 sd=out/'sdmc:'; (sd/'me1').mkdir(parents=True,exist_ok=True)
-io_partial=sd/'test-session.partial';io_upstream=sd/'me1/t8-upstream.log';io_partial.write_text('PARTIAL_OLD\n');io_upstream.write_text('UPSTREAM_OLD\n')
+io_partial=sd/'test-session.partial';io_telemetry=sd/'me1/t8-telemetry.log';io_partial.write_text('PARTIAL_OLD\n');io_telemetry.write_text('TELEMETRY_OLD\n')
 run(str(io_exe),'11','12','normal',cwd=out);run(str(io_exe),'13','14','incomplete',cwd=out)
 expected_marks=[f'RUN_BEGIN build={build2} run={0x11:016x}{0x12:016x}',f'RUN_END build={build2} run={0x11:016x}{0x12:016x}',f'RUN_BEGIN build={build2} run={0x13:016x}{0x14:016x}']
 assert io_partial.read_text().splitlines()==['PARTIAL_OLD',*expected_marks]
-assert io_upstream.read_text().splitlines()==['UPSTREAM_OLD',*expected_marks]
+telemetry=io_telemetry.read_text().splitlines()
+assert telemetry[0]=='TELEMETRY_OLD' and telemetry[1]==expected_marks[0]
+assert telemetry[3]==expected_marks[1] and telemetry[4]==expected_marks[2] and len(telemetry)==5,telemetry
+assert telemetry[2].startswith(f'build={build2} run={0x11:016x}{0x12:016x} tick=') and ' SAMPLER seq=1 ' in telemetry[2]
 assert not (sd/'test-session.log').exists()
 print('REAL_IO_DIAG_OFF_TWO_RUNS_NORMAL_AND_INCOMPLETE_PASS')
 print('SESSION_DIAG_OFF_TWO_RUNS_NORMAL_AND_INCOMPLETE_PASS')

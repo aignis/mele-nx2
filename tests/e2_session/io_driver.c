@@ -2,10 +2,15 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 #include "switch.h"
 static uint64_t numbers[2];static unsigned index_number;
 uint64_t randomGet64(void) { return numbers[index_number++]; }
+uint64_t armGetSystemTick(void) {struct timespec t; clock_gettime(CLOCK_MONOTONIC,&t);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
+uint64_t armTicksToNs(uint64_t x) {return x;}
+Result threadWaitForExit(Thread *t) {(void)t;return 0;}
+void threadClose(Thread *t) {(void)t;}
 Result fsdevMountSdmc(void) { return 0; }
 void svcSleepThread(int64_t ns) { (void)ns; }
 void svcOutputDebugString(const char *s,size_t n) { (void)s;(void)n; }
