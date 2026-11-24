@@ -1,0 +1,90 @@
+{
+  "structural": {
+    "cfg": false,
+    "files": 466,
+    "counts": {
+      "functions": 75320,
+      "all_rbp_guest_sites": 623875,
+      "all_rbp_arm_plain": 629512,
+      "nonframe_functions": 158,
+      "written_guest_sites": 884,
+      "nonframe_guest_sites": 1158,
+      "unordered_gpr": 731,
+      "unordered_arm_sites": 1062,
+      "unordered_vector": 331,
+      "inherited_guest_sites": 273,
+      "reassigned_guest_sites": 1
+    },
+    "seconds": 28.844400846995995,
+    "unordered_summary": {
+      "guest_sites": 957,
+      "functions": 139,
+      "files": 55
+    },
+    "unordered_rbp_base": {
+      "guest_sites": 689,
+      "functions": 115,
+      "files": 50,
+      "arm_sites": 734
+    },
+    "base_kind_counts": {
+      "gpr": 642,
+      "vector": 92
+    }
+  },
+  "cfg-conservative": {
+    "cfg": true,
+    "files": 466,
+    "counts": {
+      "functions": 75320,
+      "all_rbp_guest_sites": 623875,
+      "all_rbp_arm_plain": 629512,
+      "nonframe_functions": 617,
+      "unproven_cfg_guest_sites": 7423,
+      "nonframe_guest_sites": 8581,
+      "unordered_gpr": 6381,
+      "unordered_arm_sites": 8620,
+      "written_guest_sites": 884,
+      "unordered_vector": 2239,
+      "inherited_guest_sites": 273,
+      "reassigned_guest_sites": 1
+    },
+    "seconds": 58.01656071499747,
+    "unordered_summary": {
+      "guest_sites": 8380,
+      "functions": 598,
+      "files": 222
+    },
+    "unordered_rbp_base": {
+      "guest_sites": 2062,
+      "functions": 165,
+      "files": 86,
+      "arm_sites": 2119
+    },
+    "base_kind_counts": {
+      "gpr": 2016,
+      "vector": 103
+    }
+  },
+  "reassemble": {
+    "seconds": 154.09068977800052,
+    "files": 466,
+    "passes": 466
+  },
+  "minimal-trial": {
+    "files": 50,
+    "barriers": 734,
+    "patch_and_reaudit_seconds": 7.553583246997732,
+    "compile_seconds": 21.46446665399708,
+    "remaining_unordered_base_rbp": 0,
+    "text_bytes_added": 2936
+  },
+  "conservative-trial": {
+    "files": 86,
+    "barriers": 2119,
+    "patch_and_reaudit_seconds": 19.059320569998818,
+    "compile_seconds": 35.92797353499918,
+    "remaining_unordered_base_rbp": 0,
+    "text_bytes_added": 8476
+  }
+}

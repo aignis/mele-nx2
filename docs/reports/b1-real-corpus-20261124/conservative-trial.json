@@ -1,0 +1,1646 @@
+{
+  "files": 86,
+  "barriers": 2119,
+  "patch_and_reaudit_seconds": 19.059320569998818,
+  "compile_seconds": 35.92797353499918,
+  "remaining_unordered_base_rbp": 0,
+  "changes": [
+    {
+      "file": "code_005.s",
+      "barriers": 4,
+      "bytes_before": 2355629,
+      "bytes_after": 2355685
+    },
+    {
+      "file": "code_007.s",
+      "barriers": 28,
+      "bytes_before": 2350804,
+      "bytes_after": 2351180
+    },
+    {
+      "file": "code_009.s",
+      "barriers": 34,
+      "bytes_before": 1655392,
+      "bytes_after": 1655858
+    },
+    {
+      "file": "code_011.s",
+      "barriers": 5,
+      "bytes_before": 2321763,
+      "bytes_after": 2321833
+    },
+    {
+      "file": "code_013.s",
+      "barriers": 8,
+      "bytes_before": 2390772,
+      "bytes_after": 2390880
+    },
+    {
+      "file": "code_018.s",
+      "barriers": 84,
+      "bytes_before": 2573411,
+      "bytes_after": 2574533
+    },
+    {
+      "file": "code_019.s",
+      "barriers": 14,
+      "bytes_before": 2625260,
+      "bytes_after": 2625448
+    },
+    {
+      "file": "code_020.s",
+      "barriers": 6,
+      "bytes_before": 2677175,
+      "bytes_after": 2677255
+    },
+    {
+      "file": "code_088.s",
+      "barriers": 18,
+      "bytes_before": 1952363,
+      "bytes_after": 1952609
+    },
+    {
+      "file": "code_090.s",
+      "barriers": 1,
+      "bytes_before": 2657533,
+      "bytes_after": 2657547
+    },
+    {
+      "file": "code_098.s",
+      "barriers": 4,
+      "bytes_before": 2917391,
+      "bytes_after": 2917443
+    },
+    {
+      "file": "code_104.s",
+      "barriers": 3,
+      "bytes_before": 2877736,
+      "bytes_after": 2877778
+    },
+    {
+      "file": "code_106.s",
+      "barriers": 1,
+      "bytes_before": 2771363,
+      "bytes_after": 2771377
+    },
+    {
+      "file": "code_107.s",
+      "barriers": 5,
+      "bytes_before": 2746513,
+      "bytes_after": 2746573
+    },
+    {
+      "file": "code_110.s",
+      "barriers": 1,
+      "bytes_before": 2802205,
+      "bytes_after": 2802219
+    },
+    {
+      "file": "code_125.s",
+      "barriers": 8,
+      "bytes_before": 2260118,
+      "bytes_after": 2260228
+    },
+    {
+      "file": "code_126.s",
+      "barriers": 1,
+      "bytes_before": 2555412,
+      "bytes_after": 2555426
+    },
+    {
+      "file": "code_132.s",
+      "barriers": 85,
+      "bytes_before": 3186466,
+      "bytes_after": 3187572
+    },
+    {
+      "file": "code_133.s",
+      "barriers": 105,
+      "bytes_before": 3201084,
+      "bytes_after": 3202486
+    },
+    {
+      "file": "code_134.s",
+      "barriers": 1,
+      "bytes_before": 3019270,
+      "bytes_after": 3019284
+    },
+    {
+      "file": "code_141.s",
+      "barriers": 13,
+      "bytes_before": 2921459,
+      "bytes_after": 2921617
+    },
+    {
+      "file": "code_145.s",
+      "barriers": 5,
+      "bytes_before": 2765485,
+      "bytes_after": 2765551
+    },
+    {
+      "file": "code_147.s",
+      "barriers": 140,
+      "bytes_before": 2422249,
+      "bytes_after": 2424153
+    },
+    {
+      "file": "code_154.s",
+      "barriers": 22,
+      "bytes_before": 2869595,
+      "bytes_after": 2869893
+    },
+    {
+      "file": "code_157.s",
+      "barriers": 4,
+      "bytes_before": 2777443,
+      "bytes_after": 2777499
+    },
+    {
+      "file": "code_169.s",
+      "barriers": 3,
+      "bytes_before": 2699397,
+      "bytes_after": 2699439
+    },
+    {
+      "file": "code_171.s",
+      "barriers": 4,
+      "bytes_before": 2749607,
+      "bytes_after": 2749663
+    },
+    {
+      "file": "code_175.s",
+      "barriers": 9,
+      "bytes_before": 3050337,
+      "bytes_after": 3050455
+    },
+    {
+      "file": "code_176.s",
+      "barriers": 4,
+      "bytes_before": 2761958,
+      "bytes_after": 2762014
+    },
+    {
+      "file": "code_191.s",
+      "barriers": 103,
+      "bytes_before": 2875245,
+      "bytes_after": 2876607
+    },
+    {
+      "file": "code_194.s",
+      "barriers": 2,
+      "bytes_before": 3121762,
+      "bytes_after": 3121790
+    },
+    {
+      "file": "code_197.s",
+      "barriers": 26,
+      "bytes_before": 2839435,
+      "bytes_after": 2839775
+    },
+    {
+      "file": "code_217.s",
+      "barriers": 5,
+      "bytes_before": 2976391,
+      "bytes_after": 2976457
+    },
+    {
+      "file": "code_218.s",
+      "barriers": 2,
+      "bytes_before": 2862971,
+      "bytes_after": 2862999
+    },
+    {
+      "file": "code_221.s",
+      "barriers": 1,
+      "bytes_before": 2804694,
+      "bytes_after": 2804708
+    },
+    {
+      "file": "code_227.s",
+      "barriers": 1,
+      "bytes_before": 2628746,
+      "bytes_after": 2628760
+    },
+    {
+      "file": "code_230.s",
+      "barriers": 19,
+      "bytes_before": 2900566,
+      "bytes_after": 2900820
+    },
+    {
+      "file": "code_233.s",
+      "barriers": 1,
+      "bytes_before": 2761628,
+      "bytes_after": 2761642
+    },
+    {
+      "file": "code_236.s",
+      "barriers": 25,
+      "bytes_before": 2619391,
+      "bytes_after": 2619741
+    },
+    {
+      "file": "code_237.s",
+      "barriers": 20,
+      "bytes_before": 2877927,
+      "bytes_after": 2878185
+    },
+    {
+      "file": "code_243.s",
+      "barriers": 4,
+      "bytes_before": 2773029,
+      "bytes_after": 2773081
+    },
+    {
+      "file": "code_254.s",
+      "barriers": 55,
+      "bytes_before": 2840594,
+      "bytes_after": 2841318
+    },
+    {
+      "file": "code_258.s",
+      "barriers": 5,
+      "bytes_before": 2921283,
+      "bytes_after": 2921343
+    },
+    {
+      "file": "code_260.s",
+      "barriers": 30,
+      "bytes_before": 3046732,
+      "bytes_after": 3047126
+    },
+    {
+      "file": "code_262.s",
+      "barriers": 15,
+      "bytes_before": 2837500,
+      "bytes_after": 2837698
+    },
+    {
+      "file": "code_265.s",
+      "barriers": 5,
+      "bytes_before": 2582137,
+      "bytes_after": 2582207
+    },
+    {
+      "file": "code_272.s",
+      "barriers": 3,
+      "bytes_before": 2766929,
+      "bytes_after": 2766971
+    },
+    {
+      "file": "code_274.s",
+      "barriers": 76,
+      "bytes_before": 2966564,
+      "bytes_after": 2967586
+    },
+    {
+      "file": "code_276.s",
+      "barriers": 13,
+      "bytes_before": 2658309,
+      "bytes_after": 2658491
+    },
+    {
+      "file": "code_279.s",
+      "barriers": 4,
+      "bytes_before": 2846404,
+      "bytes_after": 2846460
+    },
+    {
+      "file": "code_294.s",
+      "barriers": 5,
+      "bytes_before": 2813218,
+      "bytes_after": 2813286
+    },
+    {
+      "file": "code_295.s",
+      "barriers": 2,
+      "bytes_before": 2898355,
+      "bytes_after": 2898381
+    },
+    {
+      "file": "code_296.s",
+      "barriers": 31,
+      "bytes_before": 3089365,
+      "bytes_after": 3089775
+    },
+    {
+      "file": "code_299.s",
+      "barriers": 1,
+      "bytes_before": 2994007,
+      "bytes_after": 2994021
+    },
+    {
+      "file": "code_305.s",
+      "barriers": 120,
+      "bytes_before": 3169108,
+      "bytes_after": 3170746
+    },
+    {
+      "file": "code_307.s",
+      "barriers": 36,
+      "bytes_before": 2916613,
+      "bytes_after": 2917059
+    },
+    {
+      "file": "code_308.s",
+      "barriers": 70,
+      "bytes_before": 2920238,
+      "bytes_after": 2921122
+    },
+    {
+      "file": "code_313.s",
+      "barriers": 4,
+      "bytes_before": 3009741,
+      "bytes_after": 3009797
+    },
+    {
+      "file": "code_314.s",
+      "barriers": 8,
+      "bytes_before": 2903951,
+      "bytes_after": 2904063
+    },
+    {
+      "file": "code_319.s",
+      "barriers": 11,
+      "bytes_before": 2583342,
+      "bytes_after": 2583496
+    },
+    {
+      "file": "code_320.s",
+      "barriers": 15,
+      "bytes_before": 2444162,
+      "bytes_after": 2444372
+    },
+    {
+      "file": "code_321.s",
+      "barriers": 6,
+      "bytes_before": 2746158,
+      "bytes_after": 2746242
+    },
+    {
+      "file": "code_323.s",
+      "barriers": 1,
+      "bytes_before": 2851568,
+      "bytes_after": 2851582
+    },
+    {
+      "file": "code_324.s",
+      "barriers": 6,
+      "bytes_before": 2930001,
+      "bytes_after": 2930079
+    },
+    {
+      "file": "code_332.s",
+      "barriers": 48,
+      "bytes_before": 2900351,
+      "bytes_after": 2900989
+    },
+    {
+      "file": "code_336.s",
+      "barriers": 13,
+      "bytes_before": 2783426,
+      "bytes_after": 2783598
+    },
+    {
+      "file": "code_339.s",
+      "barriers": 4,
+      "bytes_before": 2683039,
+      "bytes_after": 2683095
+    },
+    {
+      "file": "code_342.s",
+      "barriers": 4,
+      "bytes_before": 3015934,
+      "bytes_after": 3015986
+    },
+    {
+      "file": "code_354.s",
+      "barriers": 48,
+      "bytes_before": 2732642,
+      "bytes_after": 2733314
+    },
+    {
+      "file": "code_357.s",
+      "barriers": 2,
+      "bytes_before": 3283839,
+      "bytes_after": 3283865
+    },
+    {
+      "file": "code_359.s",
+      "barriers": 2,
+      "bytes_before": 2467369,
+      "bytes_after": 2467397
+    },
+    {
+      "file": "code_366.s",
+      "barriers": 36,
+      "bytes_before": 2894662,
+      "bytes_after": 2895134
+    },
+    {
+      "file": "code_371.s",
+      "barriers": 1,
+      "bytes_before": 3024219,
+      "bytes_after": 3024233
+    },
+    {
+      "file": "code_377.s",
+      "barriers": 21,
+      "bytes_before": 2809160,
+      "bytes_after": 2809416
+    },
+    {
+      "file": "code_386.s",
+      "barriers": 2,
+      "bytes_before": 2900049,
+      "bytes_after": 2900075
+    },
+    {
+      "file": "code_389.s",
+      "barriers": 17,
+      "bytes_before": 2805857,
+      "bytes_after": 2806083
+    },
+    {
+      "file": "code_390.s",
+      "barriers": 1,
+      "bytes_before": 2878848,
+      "bytes_after": 2878862
+    },
+    {
+      "file": "code_393.s",
+      "barriers": 11,
+      "bytes_before": 2909419,
+      "bytes_after": 2909551
+    },
+    {
+      "file": "code_411.s",
+      "barriers": 7,
+      "bytes_before": 2894615,
+      "bytes_after": 2894705
+    },
+    {
+      "file": "code_418.s",
+      "barriers": 3,
+      "bytes_before": 2912527,
+      "bytes_after": 2912569
+    },
+    {
+      "file": "code_435.s",
+      "barriers": 1,
+      "bytes_before": 2933776,
+      "bytes_after": 2933790
+    },
+    {
+      "file": "code_443.s",
+      "barriers": 64,
+      "bytes_before": 2935109,
+      "bytes_after": 2935983
+    },
+    {
+      "file": "code_455.s",
+      "barriers": 201,
+      "bytes_before": 3006888,
+      "bytes_after": 3009542
+    },
+    {
+      "file": "code_456.s",
+      "barriers": 1,
+      "bytes_before": 3185226,
+      "bytes_after": 3185238
+    },
+    {
+      "file": "code_457.s",
+      "barriers": 268,
+      "bytes_before": 2982763,
+      "bytes_after": 2986403
+    },
+    {
+      "file": "code_459.s",
+      "barriers": 13,
+      "bytes_before": 2797300,
+      "bytes_after": 2797478
+    }
+  ],
+  "commands": [
+    {
+      "file": "code_005.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_005.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_005.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_007.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_007.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_007.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_009.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_009.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_009.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_011.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_011.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_011.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_013.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_013.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_013.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_018.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_018.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_018.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_019.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_019.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_019.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_020.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_020.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_020.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_088.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_088.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_088.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_090.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_090.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_090.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_098.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_098.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_098.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_104.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_104.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_104.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_106.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_106.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_106.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_107.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_107.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_107.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_110.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_110.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_110.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_125.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_125.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_125.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_126.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_126.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_126.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_132.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_132.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_132.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_133.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_133.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_133.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_134.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_134.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_134.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_141.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_141.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_141.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_145.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_145.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_145.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_147.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_147.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_147.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_154.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_154.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_154.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_157.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_157.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_157.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_169.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_169.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_169.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_171.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_171.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_171.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_175.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_175.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_175.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_176.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_176.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_176.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_191.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_191.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_191.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_194.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_194.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_194.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_197.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_197.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_197.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_217.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_217.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_217.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_218.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_218.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_218.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_221.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_221.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_221.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_227.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_227.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_227.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_230.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_230.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_230.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_233.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_233.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_233.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_236.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_236.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_236.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_237.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_237.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_237.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_243.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_243.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_243.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_254.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_254.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_254.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_258.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_258.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_258.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_260.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_260.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_260.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_262.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_262.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_262.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_265.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_265.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_265.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_272.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_272.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_272.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_274.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_274.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_274.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_276.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_276.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_276.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_279.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_279.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_279.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_294.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_294.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_294.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_295.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_295.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_295.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_296.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_296.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_296.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_299.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_299.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_299.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_305.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_305.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_305.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_307.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_307.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_307.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_308.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_308.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_308.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_313.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_313.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_313.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_314.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_314.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_314.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_319.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_319.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_319.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_320.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_320.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_320.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_321.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_321.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_321.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_323.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_323.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_323.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_324.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_324.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_324.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_332.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_332.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_332.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_336.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_336.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_336.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_339.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_339.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_339.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_342.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_342.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_342.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_354.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_354.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_354.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_357.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_357.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_357.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_359.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_359.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_359.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_366.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_366.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_366.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_371.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_371.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_371.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_377.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_377.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_377.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_386.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_386.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_386.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_389.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_389.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_389.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_390.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_390.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_390.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_393.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_393.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_393.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_411.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_411.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_411.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_418.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_418.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_418.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_435.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_435.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_435.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_443.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_443.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_443.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_455.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_455.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_455.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_456.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_456.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_456.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_457.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_457.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_457.o"
+      ],
+      "rc": 0
+    },
+    {
+      "file": "code_459.s",
+      "cmd": [
+        "clang-19",
+        "--target=aarch64-none-elf",
+        "-mcpu=cortex-a78c+crypto",
+        "-c",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/sources/code_459.s",
+        "-o",
+        "/home/icasula/e1-b1-real-corpus-20261124/trial-conservative/objects/code_459.o"
+      ],
+      "rc": 0
+    }
+  ],
+  "text_bytes_added": 8476
+}

@@ -1,0 +1,6 @@
+prefix_rbp PASS
+frame PASS
+data_rmw PASS
+already_ordered PASS
+conditional_frame PASS
+recovered_indirect PASS
