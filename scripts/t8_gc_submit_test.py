@@ -10,6 +10,7 @@ root=Path(sys.argv[1]).resolve();root.mkdir(exist_ok=False)
 u=Path.home()/"e3-t5-f952-20261123/upstream"
 build=u.parent/"build"
 e2=Path.home()/"e2-integration-09-b5-2c0-oom"
+coverage_test = bool(os.environ.get("T8_COVERAGE_TEST"))
 lru_test = bool(os.environ.get("T8_LRU_STOP_TEST"))
 command_log=[]
 def run(cmd,name,cwd=build,env=None,expect=0):
@@ -48,11 +49,15 @@ b="""    const bool fail_join = std::getenv("T8_INJECT_JOIN_VMA") && T8::GcTrace
 assert text.count(a)==1
 text='#include "t8_gc_request.h"\n'+text.replace(a,b)
 f.write_text(text)
+if coverage_test:
+ from t8_gc_coverage_test import stage_test_hooks
+ stage_test_hooks(root)
 # All inherited ABI headers and unchanged generated sources must match the closed bank.
 for old in (base/"include").rglob("*.h"):
  new=root/"include"/old.relative_to(base/"include")
  if new.exists() and old.read_bytes()!=new.read_bytes():
   if old.relative_to(base/"include").as_posix()=="common/lru_cache.h" and new.read_text()==old.read_text().replace("std::invoke_result<Func, ObjectType>","std::invoke_result_t<Func&, ObjectType&>"):continue
+  if coverage_test and old.relative_to(base/"include").as_posix() in ["video_core/renderer_vulkan/vk_presenter.h","video_core/renderer_vulkan/vk_rasterizer.h","video_core/texture_cache/texture_cache.h","t8_cache_identity.h"]:continue
   # Request/submit are new headers; previous sink API is byte-identical.
   raise RuntimeError("Inherited ABI header changed: "+str(old))
 # Test removes previous fake immediate writer and links E2 production queued sink.
@@ -92,6 +97,9 @@ text=text.replace('        buffer_cache.ReadMemory(addr_clean, kBuf);', """     
 if lru_test:
  from t8_gc_lru_stop_test import augment_test
  text=augment_test(text)
+if coverage_test:
+ from t8_gc_coverage_test import augment_coverage
+ text=augment_coverage(text)
 (root/"test.cpp").write_text(text)
 # Wrapper delegates to the byte-identical production queue. Normal bank flushes
 # every 64 admitted events to avoid a deliberate 5-second sampler gap. Injection
@@ -115,13 +123,19 @@ flags=[x.replace(str(Path.home()/"e3-t8b-nodrain-native-20261123"),str(base/"nat
 flags[:0]=["-I"+str(root/"include"),"-I"+str(root/"src"),"-I"+str(e2/"runtime/switch/source"),"-DT8_BUFFER_GC_HOST_TEST","-DME1_PC_PIPELINE_CACHE_OVERLAY","-DT8_GC_PREVENTIVE"]
 run([common[0],*flags,"-c",root/"test.cpp","-o",root/"test.o"],"compile-test")
 db=json.loads((build/"compile_commands.json").read_text());replacements={}
-for rel in ["video_core/buffer_cache/buffer_cache.cpp","video_core/buffer_cache/buffer.cpp","video_core/renderer_vulkan/vk_instance.cpp","video_core/texture_cache/texture_cache.cpp"]:
+if coverage_test:
+ run([common[0],*flags,"-c",base/"native/src/backend.cpp","-o",root/"backend.o"],"compile-backend")
+ replacements[str(base/"native/backend.o")]=str(root/"backend.o")
+extra_coverage=["video_core/cache_storage.cpp","video_core/renderer_vulkan/vk_pipeline_cache.cpp","video_core/texture_cache/image.cpp","video_core/renderer_vulkan/vk_rasterizer.cpp","video_core/renderer_vulkan/vk_compute_pipeline.cpp","video_core/renderer_vulkan/vk_graphics_pipeline.cpp","video_core/renderer_vulkan/vk_pipeline_common.cpp","video_core/renderer_vulkan/vk_presenter.cpp"] if coverage_test else []
+for rel in ["video_core/buffer_cache/buffer_cache.cpp","video_core/buffer_cache/buffer.cpp","video_core/renderer_vulkan/vk_instance.cpp","video_core/texture_cache/texture_cache.cpp"]+extra_coverage:
  entry=next(e for e in db if e["file"]==str(u/"src"/rel))
  cmd=shlex.split(entry["command"]);cmd[1:1]=flags[:6]
- cmd[cmd.index(str(u/"src"/rel))]=str(root/"src"/rel)
+ selected_source=root/"src"/rel
+ cmd[cmd.index(str(u/"src"/rel))]=str(selected_source if selected_source.exists() else u/"src"/rel)
  obj=root/(Path(rel).name+".o");cmd[cmd.index('-o')+1]=str(obj)
  run(cmd,"compile-"+Path(rel).stem)
  replacements[str(base/"native/objects"/(rel.replace('/','__')+".o"))]=str(obj)
+ replacements[entry["output"]]=str(obj)
 raw=commands[3]["command"]
 link=[]
 for x in raw:

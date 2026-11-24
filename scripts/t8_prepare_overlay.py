@@ -520,3 +520,8 @@ ht=hp.read_text()
 if 'SelectForceGeneralAccessMask' not in ht:
  ht=ht.replace('namespace Vulkan {','namespace Vulkan {\ninline vk::AccessFlags2 SelectForceGeneralAccessMask(bool is_target) {\n    return vk::AccessFlagBits2::eShaderRead | (is_target ? vk::AccessFlagBits2::eColorAttachmentWrite | vk::AccessFlagBits2::eColorAttachmentRead : vk::AccessFlagBits2::eShaderWrite);\n}\n',1)
  hp.write_text(ht)
+
+# Observer producers run last, after all renderer rewrites.
+import t8_gc_coverage_overlay
+t8_gc_coverage_overlay.apply(u, root, save, switch)
+(root/"switch-host-bridges.patch").write_text("".join(patch))

@@ -10,6 +10,8 @@ module_file=root/'e1-replay-92cce005.py';module_file.write_bytes(source)
 spec=importlib.util.spec_from_file_location('e1_gc_replay',module_file);sim=importlib.util.module_from_spec(spec);sys.modules[spec.name]=sim;spec.loader.exec_module(sim)
 sim.LAYOUTS.update({11:struct.Struct('<5Q2I'),12:struct.Struct('<QIIQQQ'),13:struct.Struct('<QIQi'),14:struct.Struct('<II23Q')})
 sim.NAMES.update({11:'ALLOCATION_REQUEST',12:'ALLOCATION_SOURCE',13:'ALLOCATION_RESULT',14:'SUBMIT_SAMPLE'})
+sim.LAYOUTS.update({16:struct.Struct('<IQQQIQQQI'),17:struct.Struct('<5Q9I'),18:struct.Struct('<5Q9I'),19:struct.Struct('<4Q4I'),20:struct.Struct('<Q4I'),21:struct.Struct('<4Q2I'),22:struct.Struct('<12Q'),23:struct.Struct('<QQIQQI')})
+sim.NAMES.update({16:'BUFFER_ALLOCATION_RELEASE',17:'IMAGE_ALLOCATE',18:'IMAGE_RELEASE',19:'TEXTURE_STATE',20:'PIPELINE_STATE',21:'PIPELINE_EXPOSURE',22:'CLEAN_RECENT_AGE',23:'DMA_BUFFER_EXPOSURE'})
 results={}
 for case in ['normal','quota','allomit']:
  trace=root/case/'trace.bin';rows=list(iter_trace(trace));status=[r['status'] for r in rows if 'status'in r][-1]
