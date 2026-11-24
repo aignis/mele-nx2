@@ -1,0 +1,1 @@
+test3: /home/icasula/e1-b5-finalclose-prior-20261124/before/test3.cpp:6: int main(): Assertion `outside_flag.load()' failed.

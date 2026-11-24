@@ -1,0 +1,260 @@
+[
+  {
+    "label": "before-2-build",
+    "command": [
+      "clang++-19",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/before/test2.cpp",
+      "-o",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/before/test2"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "before-2-run",
+    "command": [
+      "timeout",
+      "30",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/before/test2"
+    ],
+    "rc": -6,
+    "expected": "assert failure"
+  },
+  {
+    "label": "before-3-build",
+    "command": [
+      "clang++-19",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/before/test3.cpp",
+      "-o",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/before/test3"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "before-3-run",
+    "command": [
+      "timeout",
+      "30",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/before/test3"
+    ],
+    "rc": -6,
+    "expected": "assert failure"
+  },
+  {
+    "label": "before-1-build",
+    "command": [
+      "clang++-19",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/before/entry.cpp",
+      "-o",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/before/entry"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "before-1-run",
+    "command": [
+      "/home/icasula/e1-b5-finalclose-prior-20261124/before/entry"
+    ],
+    "rc": -6,
+    "expected": "assert failure"
+  },
+  {
+    "label": "before-4-build",
+    "command": [
+      "clang++-19",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-I/home/icasula/e1-console-crash/renderer/switch_videocore/include",
+      "-I/home/icasula/e1-console-crash/runtime/switch/source",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/before/profile.cpp",
+      "-o",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/before/profile"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "before-4-run",
+    "command": [
+      "/home/icasula/e1-b5-finalclose-prior-20261124/before/profile"
+    ],
+    "rc": -6,
+    "expected": "assert failure"
+  },
+  {
+    "label": "after-2-build",
+    "command": [
+      "clang++-19",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/after/test2.cpp",
+      "-o",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/after/test2"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "after-2-run",
+    "command": [
+      "timeout",
+      "30",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/after/test2"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "after-3-build",
+    "command": [
+      "clang++-19",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/after/test3.cpp",
+      "-o",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/after/test3"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "after-3-run",
+    "command": [
+      "timeout",
+      "30",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/after/test3"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "after-1-build",
+    "command": [
+      "clang++-19",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/after/entry.cpp",
+      "-o",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/after/entry"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "after-1-run",
+    "command": [
+      "/home/icasula/e1-b5-finalclose-prior-20261124/after/entry"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "after-4-build",
+    "command": [
+      "clang++-19",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-I/home/icasula/e1-console-crash/renderer/switch_videocore/include",
+      "-I/home/icasula/e1-console-crash/runtime/switch/source",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/after/profile.cpp",
+      "-o",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/after/profile"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "after-4-run",
+    "command": [
+      "/home/icasula/e1-b5-finalclose-prior-20261124/after/profile"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "stress-build",
+    "command": [
+      "clang++-19",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-I/home/icasula/e1-console-crash/renderer/switch_videocore/include",
+      "/home/icasula/e1-console-crash/tests/e1_b5/queue.cpp",
+      "-o",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/stress"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "stress-run",
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/stress"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "overflow-build",
+    "command": [
+      "clang++-19",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-I/home/icasula/e1-console-crash/renderer/switch_videocore/include",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/overflow.cpp",
+      "-o",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/overflow"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "overflow-run",
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e1-b5-finalclose-prior-20261124/overflow"
+    ],
+    "rc": 0,
+    "expected": 0
+  }
+]

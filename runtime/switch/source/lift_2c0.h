@@ -1,30 +1,26 @@
 /* SPDX-License-Identifier: MIT */
-#pragma once
-#ifdef __SWITCH__
-#define u128 nx_u128
-#include <switch.h>
-#undef u128
-#include <stdio.h>
-#include <stdlib.h>
-static inline void lift_2c0_bind(const char *name, int guest) {
-    u64 allowed=0, before=0, after=0; s32 ideal=-1, priority=-1;
-    Result info=svcGetInfo(&allowed,InfoType_CoreMask,CUR_PROCESS_HANDLE,0);
-    Result b=svcGetThreadCoreMask(&ideal,&before,CUR_THREAD_HANDLE);
-    Result pr=svcGetThreadPriority(&priority,CUR_THREAD_HANDLE);
-    u64 g=allowed & (0-allowed), rest=allowed & ~g;
-    u64 chosen=guest?g:(rest?(rest & (0-rest)):g);
-    Result set=0;
-    if(R_SUCCEEDED(info) && chosen) {
-        int core=__builtin_ctzll(chosen);
-        set=svcSetThreadCoreMask(CUR_THREAD_HANDLE,core,chosen);
-    } else {set=info?info:1;}
-    Result a=svcGetThreadCoreMask(&ideal,&after,CUR_THREAD_HANDLE);
-    fprintf(stderr,"LIFT_2C0 name=%s core_now=%d ideal=%d priority=%d process=%llx before=%llx after=%llx info_rc=%x before_rc=%x priority_rc=%x set_rc=%x after_rc=%x\n",
-        name,svcGetCurrentProcessorNumber(),ideal,priority,(unsigned long long)allowed,
-        (unsigned long long)before,(unsigned long long)after,info,b,pr,set,a);
-    /* Never silently widen the guest executor. Render/audio may retain OS affinity on error. */
-    if(guest && (R_FAILED(set)||R_FAILED(a)||after!=chosen)) abort();
+#ifndef LIFT_2C0_H
+#define LIFT_2C0_H
+#include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef enum {LIFT_2C0_GUEST,LIFT_2C0_CP,LIFT_2C0_PENDING_OPS,LIFT_2C0_AUDIO,LIFT_2C0_ROLES} Lift2c0Role;
+typedef struct {
+ uint64_t updates,process,chosen,before,after;
+ int32_t core_now,ideal,priority;
+ uint32_t valid,info_rc,before_rc,priority_rc,set_rc,after_rc;
+} Lift2c0Record;
+typedef struct {uint64_t generation;Lift2c0Record roles[LIFT_2C0_ROLES];} Lift2c0Snapshot;
+/* Register before worker start; context must remain valid until callbacks quiesce.
+ * Callback runs outside the record mutex, may read snapshots, and must return.
+ * It is an optional fatal persistence path, NOT a hot-path logger. */
+typedef void (*Lift2c0FatalSink)(const Lift2c0Snapshot*,void*);
+void lift_2c0_set_fatal_sink(Lift2c0FatalSink sink,void *context);
+void lift_2c0_snapshot(Lift2c0Snapshot *out);
+void lift_2c0_bind_role(Lift2c0Role role);
+void lift_2c0_bind(const char *name,int guest);
+#ifdef __cplusplus
 }
-#else
-static inline void lift_2c0_bind(const char *name,int guest){(void)name;(void)guest;}
+#endif
 #endif

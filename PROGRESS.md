@@ -2304,3 +2304,6 @@ Integrated accepted cooperative indirect-cache branch 6a53c210 on 04 base 6c0964
 
 
 2026-11-24 E1: all four independent B5/2C-0 review-1 findings confirmed and corrected over c88b77cc. Actual runtime guest activation; exact-range overflow backpressure; sticky fault under queue lock; bounded memory profile/error snapshots, no success-flip profiling I/O. Four before-fail/after-PASS regressions plus concurrency/real overflow ASan+UBSan PASS; 11 devkitA64 O2 objects + ISA PASS (0 MRS TPIDR_EL0). No new audio delta, no NRO. Implemented/component PASS; rereview/integration/console pending. See docs/reports/b5-review1-fixes-20261124/README.md.
+
+
+2026-11-24 E1: final B5/2C-0 closure over c0a15465. Independent apply/drain error capture; drain-before-reset, fatal ownership abandonment on drain failure with optional outside-API persistence. Inherited CP allocation retained/documented; apply/overflow bad_alloc fault/lock/teardown tests PASS. Shared lift_2c0.c fixed role registry + getter + outside-mutex fatal hook (no binder I/O); link lift_2c0.o once. New + previous host ASan/UBSan regressions and 12 devkitA64 O2 objects/ISA PASS (0 MRS TPIDR_EL0). No NRO; independent acceptance/integration/console pending. Evidence: docs/reports/b5-finalclose-20261124/README.md.

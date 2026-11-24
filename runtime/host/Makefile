@@ -26,7 +26,7 @@ HOST_COUNTER_SED := 's/cntpct_el0/cntvct_el0/g'
 # name -> source; compiled with CFLAGS unless listed in GENSRC (generated, warnings off)
 OBJS := main lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatch_support lift_cpu_fault lift_placeholders lift_guest_arena lift_hle_platform \
         guest_call guest_context guest_context_asm dispatch_guest sw_trampoline lift_fast_libc bink_yield oodle_hle \
-        sw_libc_shims sw_libm_shims sw_heapwatch lift_threads lift_spin_yield sw_threads_asm sw_gnm_driver filelist_blob \
+        sw_libc_shims sw_libm_shims sw_heapwatch lift_threads lift_2c0 lift_spin_yield sw_threads_asm sw_gnm_driver filelist_blob \
         shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
 VC_MOCK ?= 0
 ifeq ($(VC_MOCK),1)

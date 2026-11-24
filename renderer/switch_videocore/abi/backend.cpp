@@ -42,6 +42,7 @@
 #include "t8_fps_hud.h"
 #include "t8_invalidation_queue.h"
 #include "t8_frame_profile.h"
+#include "t8_shutdown_guard.h"
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
 #endif
@@ -193,6 +194,8 @@ static PresentImage& prepare_output(Context& c,VideoCore::Image& image,vk::Forma
  barrier.srcStageMask=vk::PipelineStageFlagBits2::eTransfer;barrier.srcAccessMask=vk::AccessFlagBits2::eTransferWrite;barrier.dstAccessMask=vk::AccessFlagBits2::eTransferRead;barrier.oldLayout=vk::ImageLayout::eTransferDstOptimal;barrier.newLayout=vk::ImageLayout::eTransferSrcOptimal;
  cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});return output;
 }
+// Inherited SendCommand<true> may allocate a command queue node. Do not claim
+// this channel is allocation-free: exceptions fault the context and teardown drains.
 static void run_on_gpu(Context& c,auto&& fn){
  std::exception_ptr ep;
  c.gpu->SendCommand<true>([&]{try{fn();}catch(...){ep=std::current_exception();}});
@@ -365,13 +368,22 @@ extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
  return out && T8::Profile::snapshots.Read(*out);
 }
 
+extern "C" void lift_vc_shutdown_set_fatal_sink(LiftVcShutdownFatalSink sink,void* ctx){T8::Profile::snapshots.SetFatalSink(sink,ctx);}
+extern "C" int lift_vc_shutdown_snapshot(LiftVcShutdownStatus* out){return out&&T8::Profile::snapshots.ReadShutdown(*out);}
 extern "C" void lift_vc_shutdown(){
- ApiLock lock(api_mutex);
+ LiftVcShutdownStatus shutdown{};
+ {ApiLock lock(api_mutex);
  if(context){
-  try{
-   apply_invalidations(*context,true);
+  shutdown=T8::PrepareShutdown([&]{apply_invalidations(*context,true);},[&]{
    context->drain();
    require(context->instance->GetDevice().waitIdle()==vk::Result::eSuccess,"shutdown device idle failed");
+  });
+  if(!shutdown.drain_completed){
+   // No idle guarantee: never run destructors over possibly live CP/GPU resources.
+   shutdown.resources_abandoned=1;(void)context.release();
+  }
+  T8::Profile::snapshots.SetShutdown(shutdown);
+  if(shutdown.drain_completed) try{
 #ifdef T8_DRAIN_TEST
    if(std::getenv("T8_SHUTDOWN_WAIT_TEST")){context->gpu->CancelAndWaitForTest();std::fprintf(stderr,"T8_DRAIN_STOP_WAIT_OK\n");}
 #endif
@@ -395,9 +407,15 @@ extern "C" void lift_vc_shutdown(){
    }
   }
   catch(const std::exception& error){log_error("shutdown",error.what());}
-  context.reset();
+  if(shutdown.drain_completed) context.reset();
  }
- clear_arena();Common::Log::Flush();std::fflush(nullptr);
+ if(!shutdown.resources_abandoned) clear_arena();
+ } // release API before persistence/fatal exit
+ if(shutdown.resources_abandoned){
+  try{T8::Profile::snapshots.PersistFatal(shutdown);}catch(...){/* persistence failure cannot cancel fatal exit */}
+  std::abort(); // process exit, no C++ teardown; OS reclaims abandoned resources
+ }
+ Common::Log::Flush();std::fflush(nullptr);
 #ifdef __SWITCH__
  if(FILE* log=std::fopen("sdmc:/me1/t8-upstream.log","a")){if(::fsync(fileno(log))!=0)std::fprintf(stderr,"T8B_ERROR shutdown log fsync failed\n");std::fclose(log);}
 #endif

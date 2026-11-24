@@ -23,6 +23,8 @@ class Snapshots {
  std::mutex mutex;
  LiftVcProfile total{};
  LiftVcProfileError error{};
+ LiftVcShutdownStatus shutdown{};
+ LiftVcShutdownFatalSink fatal_sink=nullptr;void* fatal_context=nullptr;
 public:
  void Publish(const LiftVcProfile& f) {std::lock_guard lock(mutex);
   total.frames+=f.frames;total.F_ns+=f.F_ns;total.R_cp_ns+=f.R_cp_ns;
@@ -38,7 +40,13 @@ public:
   std::snprintf(error.message,sizeof(error.message),"%s",msg);
  }
  bool ReadError(LiftVcProfileError& out){std::lock_guard lock(mutex);out=error;return error.count!=0;}
- void Reset(){std::lock_guard lock(mutex);total={};error={};}
+ void SetShutdown(const LiftVcShutdownStatus& s){std::lock_guard lock(mutex);shutdown=s;}
+ bool ReadShutdown(LiftVcShutdownStatus& s){std::lock_guard lock(mutex);s=shutdown;return s.drain_attempted!=0;}
+ void SetFatalSink(LiftVcShutdownFatalSink fn,void* ctx){std::lock_guard lock(mutex);fatal_sink=fn;fatal_context=ctx;}
+ void PersistFatal(const LiftVcShutdownStatus& s){LiftVcShutdownFatalSink fn;void* ctx;
+  {std::lock_guard lock(mutex);fn=fatal_sink;ctx=fatal_context;}if(fn)fn(&s,ctx);
+ }
+ void Reset(){std::lock_guard lock(mutex);total={};error={};shutdown={};}
 };
 inline Snapshots snapshots;
 struct Scope {std::atomic<uint64_t>& sum;uint64_t start=Now();~Scope(){sum.fetch_add(Now()-start,std::memory_order_relaxed);}};

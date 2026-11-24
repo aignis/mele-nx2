@@ -1,3 +1,5 @@
+> Teardown-failure policy and shared affinity getter extended by [final closure](../b5-finalclose-20261124/README.md).
+
 # E1 response to independent review #1: four confirmed findings
 
 Parent c88b77cc on e1/b5-2c0-frame-profile. All four findings confirmed, corrected and
