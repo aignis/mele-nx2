@@ -1,0 +1,99 @@
+{
+  "base_commit": "5dba0ea000c33d2ef673555f1005b5adf94401cf",
+  "diagnostic_game_attempts": 1,
+  "changed_objects": [
+    "lift_dispatch.o",
+    "lift_sync.o",
+    "lift_threads.o",
+    "main.o",
+    "sw_libc_shims.o"
+  ],
+  "identical_reused_objects": [
+    "bink_yield.o",
+    "dispatch_gen.o",
+    "dispatch_guest.o",
+    "filelist_blob.o",
+    "guest_call.o",
+    "guest_context.o",
+    "guest_context_asm.o",
+    "import_ids.o",
+    "import_map.o",
+    "import_names.o",
+    "imports_gen.o",
+    "lift_cpu_fault.o",
+    "lift_dispatch_support.o",
+    "lift_equeue.o",
+    "lift_fast_libc.o",
+    "lift_guest_arena.o",
+    "lift_heap.o",
+    "lift_heap_core.o",
+    "lift_hle_io.o",
+    "lift_hle_oodle.o",
+    "lift_hle_platform.o",
+    "lift_placeholders.o",
+    "lift_pm4_queue.o",
+    "lift_render_job.o",
+    "lift_spin_yield.o",
+    "lift_vc_mock.o",
+    "lift_videocore_bridge.o",
+    "lift_videoout.o",
+    "objects_gen.o",
+    "oodle_hle.o",
+    "ooz_glue.o",
+    "shims_gen.o",
+    "sw_gnm_driver.o",
+    "sw_heapwatch.o",
+    "sw_libm_shims.o",
+    "sw_threads_asm.o",
+    "sw_trampoline.o",
+    "vc_dispatch_test.o",
+    "vc_dispatch_trampoline.o"
+  ],
+  "guest_corpus_count": 466,
+  "files": [
+    {
+      "path": "/home/icasula/e1-step3b-owner-20261124/build/lift-host",
+      "bytes": 300267456,
+      "sha256": "a18d892dd7c9c9869d5685e689f033f3513ec9044e2e8c4a6fefc011cf085dee"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-waitgraph/guest_image.bin",
+      "bytes": 41426944,
+      "sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-owner-20261124/src/runtime/host/main.c",
+      "bytes": 14638,
+      "sha256": "9ec8c3fa50f05c11d939c4b547120c27eb23af0ddef367351c3c0c6b4d0186d2"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+      "bytes": 7550,
+      "sha256": "e0a17897e2fe31992664100fa7f2ac6a9dbfff3962a648ad1d84b57da4881150"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_wait_graph.h",
+      "bytes": 971,
+      "sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-native-threads/runtime/host/owner_probe.h",
+      "bytes": 6649,
+      "sha256": "cbd79bf83a94b960181bd81cdda98861c544cb0541bd4f8fded9c8bda073149d"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-native-threads/scripts/e1_native_owner_run.py",
+      "bytes": 5052,
+      "sha256": "b761e49e6bed75cf9c21bd8ee84b5b1a691d78264bc12abb124e19df849d1569"
+    }
+  ],
+  "integration_unchanged": "1227c8e790a847cee439e9d31a9dfeacd9105892",
+  "nro06_unchanged": {
+    "path": "/mnt/v/masseffect/me1-sw2/dist/06-ME1-videocore-dirty.nro",
+    "bytes": 179589176,
+    "sha256": "4ec94f9ccc3a1a210d64ddec35a98941a37a6589cfc98945fc02118f413354ef"
+  },
+  "raw_evidence": "/home/icasula/e1-step3b-owner-20261124",
+  "checks": "bounds/chain and nested RBP PASS; native waits 3/3 PASS; default-disabled main+lift_sync allocated sections identical",
+  "synchronization": "no guest writes or synchronization algorithm edits"
+}

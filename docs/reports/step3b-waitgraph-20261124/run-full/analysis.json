@@ -1,0 +1,52 @@
+{
+  "frames": 15,
+  "first_s": 21.113891,
+  "last_s": 65.597196,
+  "run_s": 95.9590862590012,
+  "rate_wall": 0.15631661976765607,
+  "rate_between_first_last": 0.3147248164227006,
+  "max_interflip_gap_s": 25.125268,
+  "blocks_near_last_flip": 2999504,
+  "blocks_final_sample": 6135657,
+  "blocks_after_last_flip_approx": 3136153,
+  "window_seconds": 29.000204549,
+  "last_flips": [
+    {
+      "phase": "complete",
+      "mono_ns": 16744293262527,
+      "elapsed_s": 65.020051,
+      "flip": 13,
+      "index": 1,
+      "slot": 15
+    },
+    {
+      "phase": "complete",
+      "mono_ns": 16744381237321,
+      "elapsed_s": 65.108026,
+      "flip": 14,
+      "index": 0,
+      "slot": 15
+    },
+    {
+      "phase": "complete",
+      "mono_ns": 16744870407613,
+      "elapsed_s": 65.597196,
+      "flip": 15,
+      "index": 1,
+      "slot": 15
+    }
+  ],
+  "stop": [
+    [
+      "FLIP_STALL_30S",
+      "95.681321",
+      "15",
+      "15",
+      "30.084125"
+    ]
+  ],
+  "hle_entries_final": [
+    94.685,
+    5247885
+  ]
+}

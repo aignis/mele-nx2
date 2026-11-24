@@ -1,0 +1,402 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "qemu-aarch64-static",
+    "-cpu",
+    "max",
+    "-E",
+    "ME1_NATIVE_THREADS=1",
+    "-E",
+    "ME1_ENTRY=0x80",
+    "-E",
+    "ME1_YIELD_QUOTA=4096",
+    "-E",
+    "ME1_HLE_LIMIT=0",
+    "-E",
+    "ME1_STOP_AT_PLACEHOLDER=0",
+    "-E",
+    "ME1_HEAP_ALLOC=1",
+    "-E",
+    "ME1_RENDER_STATS=0",
+    "-E",
+    "ME1_SAMPLE_MS=1000",
+    "-E",
+    "ME1_TSAMPLE_EVERY=1",
+    "-E",
+    "ME1_CROSS_PERIODIC=1",
+    "-E",
+    "ME1_FAST_HLE=1",
+    "-E",
+    "ME1_FAST_TIER2=0",
+    "-E",
+    "ME1_GUEST_IMAGE=/home/icasula/e1-step3b-sema-diag/game-gate/guest_image.bin",
+    "-E",
+    "ME1_WAIT_GRAPH_SECONDS=90",
+    "-E",
+    "ME1_OWNER_WORD=0x2675e20",
+    "-E",
+    "ME1_OWNER_DEPTH=0x2675e28",
+    "-E",
+    "ME1_OWNER_STACK_LO=0x2f00000",
+    "-E",
+    "ME1_OWNER_STACK_HI=0x9000000",
+    "-E",
+    "ME1_OWNER_CODE_LO=0x80",
+    "-E",
+    "ME1_OWNER_CODE_HI=0x1d00000",
+    "-E",
+    "ME1_OWNER_RING_BASE=0x2675aa8",
+    "-E",
+    "ME1_OWNER_RING_CHANNELS=0x2675a98",
+    "-E",
+    "ME1_OWNER_CALLBACK_RETURN=0x5f0cd8",
+    "-E",
+    "ME1_OWNER_THRESHOLD_BACK=0x40",
+    "-E",
+    "ME1_HOST_AUDIO_BACKPRESSURE=0",
+    "/home/icasula/e1-step3b-audio-control-20261124/build-sink/lift-host"
+  ],
+  "binary": "/home/icasula/e1-step3b-audio-control-20261124/build-sink/lift-host",
+  "binary_sha256": "0554ee32646096415ae19814e91d10497327f5db0bf67c75d2fede71e61b65e3",
+  "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "cpu": 0,
+  "budget_seconds": 90,
+  "hard_watchdog_seconds": 94,
+  "returncode": 124,
+  "elapsed_seconds": 43.13062765700033,
+  "forced_kill": false,
+  "conflicting_pids": [],
+  "graph_count": 1,
+  "graph_complete": true,
+  "owner_config_valid": true,
+  "ring_config_valid": true,
+  "callback_config_valid": true,
+  "owner_memory_samples": 42,
+  "stop": [
+    [
+      "FLIP_STALL_30S",
+      "42.885488",
+      "3",
+      "3",
+      "30.011298"
+    ]
+  ],
+  "flips": [
+    {
+      "phase": "submit",
+      "mono_ns": 4353233920008,
+      "elapsed_s": 12.514558,
+      "flip": 1,
+      "index": 1,
+      "slot": 15
+    },
+    {
+      "phase": "complete",
+      "mono_ns": 4353239885373,
+      "elapsed_s": 12.520524,
+      "flip": 1,
+      "index": 1,
+      "slot": 15
+    },
+    {
+      "phase": "submit",
+      "mono_ns": 4353431920495,
+      "elapsed_s": 12.712559,
+      "flip": 2,
+      "index": 0,
+      "slot": 15
+    },
+    {
+      "phase": "complete",
+      "mono_ns": 4353433149469,
+      "elapsed_s": 12.713788,
+      "flip": 2,
+      "index": 0,
+      "slot": 15
+    },
+    {
+      "phase": "submit",
+      "mono_ns": 4353593442758,
+      "elapsed_s": 12.874081,
+      "flip": 3,
+      "index": 1,
+      "slot": 15
+    },
+    {
+      "phase": "complete",
+      "mono_ns": 4353593551915,
+      "elapsed_s": 12.87419,
+      "flip": 3,
+      "index": 1,
+      "slot": 15
+    }
+  ],
+  "progress": [
+    {
+      "mono_ns": 4341703605331,
+      "blocks": 37314,
+      "flips": 0,
+      "fast": 36514
+    },
+    {
+      "mono_ns": 4342703579501,
+      "blocks": 38287,
+      "flips": 0,
+      "fast": 37790
+    },
+    {
+      "mono_ns": 4343703579798,
+      "blocks": 42641,
+      "flips": 0,
+      "fast": 44055
+    },
+    {
+      "mono_ns": 4344703582791,
+      "blocks": 52814,
+      "flips": 0,
+      "fast": 59201
+    },
+    {
+      "mono_ns": 4345703581350,
+      "blocks": 63307,
+      "flips": 0,
+      "fast": 74805
+    },
+    {
+      "mono_ns": 4346703640668,
+      "blocks": 72622,
+      "flips": 0,
+      "fast": 86098
+    },
+    {
+      "mono_ns": 4347703582828,
+      "blocks": 82996,
+      "flips": 0,
+      "fast": 99658
+    },
+    {
+      "mono_ns": 4348703581026,
+      "blocks": 92952,
+      "flips": 0,
+      "fast": 112483
+    },
+    {
+      "mono_ns": 4349703583456,
+      "blocks": 103238,
+      "flips": 0,
+      "fast": 125773
+    },
+    {
+      "mono_ns": 4350703589142,
+      "blocks": 114581,
+      "flips": 0,
+      "fast": 137982
+    },
+    {
+      "mono_ns": 4351703657478,
+      "blocks": 160651,
+      "flips": 0,
+      "fast": 162025
+    },
+    {
+      "mono_ns": 4352703764275,
+      "blocks": 172051,
+      "flips": 0,
+      "fast": 169115
+    },
+    {
+      "mono_ns": 4353704206225,
+      "blocks": 243516,
+      "flips": 3,
+      "fast": 172239
+    },
+    {
+      "mono_ns": 4354703591608,
+      "blocks": 374141,
+      "flips": 3,
+      "fast": 207670
+    },
+    {
+      "mono_ns": 4355704608763,
+      "blocks": 525148,
+      "flips": 3,
+      "fast": 249092
+    },
+    {
+      "mono_ns": 4356703716005,
+      "blocks": 553103,
+      "flips": 3,
+      "fast": 260550
+    },
+    {
+      "mono_ns": 4357703602911,
+      "blocks": 570142,
+      "flips": 3,
+      "fast": 272466
+    },
+    {
+      "mono_ns": 4358703591560,
+      "blocks": 587477,
+      "flips": 3,
+      "fast": 284580
+    },
+    {
+      "mono_ns": 4359703600537,
+      "blocks": 605676,
+      "flips": 3,
+      "fast": 297328
+    },
+    {
+      "mono_ns": 4360703651770,
+      "blocks": 623867,
+      "flips": 3,
+      "fast": 310068
+    },
+    {
+      "mono_ns": 4361703590964,
+      "blocks": 639858,
+      "flips": 3,
+      "fast": 321174
+    },
+    {
+      "mono_ns": 4362703598789,
+      "blocks": 654659,
+      "flips": 3,
+      "fast": 331400
+    },
+    {
+      "mono_ns": 4363703693787,
+      "blocks": 669453,
+      "flips": 3,
+      "fast": 341618
+    },
+    {
+      "mono_ns": 4364703588379,
+      "blocks": 687511,
+      "flips": 3,
+      "fast": 354263
+    },
+    {
+      "mono_ns": 4365703645805,
+      "blocks": 703963,
+      "flips": 3,
+      "fast": 365722
+    },
+    {
+      "mono_ns": 4366703648765,
+      "blocks": 722061,
+      "flips": 3,
+      "fast": 378398
+    },
+    {
+      "mono_ns": 4367703719861,
+      "blocks": 740134,
+      "flips": 3,
+      "fast": 391051
+    },
+    {
+      "mono_ns": 4368703585882,
+      "blocks": 757254,
+      "flips": 3,
+      "fast": 402998
+    },
+    {
+      "mono_ns": 4369703586341,
+      "blocks": 774741,
+      "flips": 3,
+      "fast": 415219
+    },
+    {
+      "mono_ns": 4370703580737,
+      "blocks": 1054434,
+      "flips": 3,
+      "fast": 548165
+    },
+    {
+      "mono_ns": 4371703965253,
+      "blocks": 1545722,
+      "flips": 3,
+      "fast": 778994
+    },
+    {
+      "mono_ns": 4372706283414,
+      "blocks": 1943126,
+      "flips": 3,
+      "fast": 957524
+    },
+    {
+      "mono_ns": 4373703925986,
+      "blocks": 2144121,
+      "flips": 3,
+      "fast": 1010101
+    },
+    {
+      "mono_ns": 4374703585401,
+      "blocks": 2152206,
+      "flips": 3,
+      "fast": 1021143
+    },
+    {
+      "mono_ns": 4375703587252,
+      "blocks": 2160339,
+      "flips": 3,
+      "fast": 1030954
+    },
+    {
+      "mono_ns": 4376703764975,
+      "blocks": 2179924,
+      "flips": 3,
+      "fast": 1043937
+    },
+    {
+      "mono_ns": 4377703591469,
+      "blocks": 2288970,
+      "flips": 3,
+      "fast": 1079038
+    },
+    {
+      "mono_ns": 4378703661254,
+      "blocks": 2543448,
+      "flips": 3,
+      "fast": 1145213
+    },
+    {
+      "mono_ns": 4379703590250,
+      "blocks": 2689726,
+      "flips": 3,
+      "fast": 1186209
+    },
+    {
+      "mono_ns": 4380703590075,
+      "blocks": 2708123,
+      "flips": 3,
+      "fast": 1199714
+    },
+    {
+      "mono_ns": 4381703582881,
+      "blocks": 2792190,
+      "flips": 3,
+      "fast": 1227740
+    },
+    {
+      "mono_ns": 4382703583946,
+      "blocks": 2906364,
+      "flips": 3,
+      "fast": 1258462
+    }
+  ],
+  "errors": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0,
+    "HOST_BLOCK_FAULT": 0,
+    "HOST_CRASH": 0,
+    "WAIT_REG_MEM timeout": 0,
+    "VC_MOCK_VIOLATION": 0,
+    "LIFT_NATIVE_NO_ENTRY": 0
+  },
+  "native_workers": 20,
+  "log_sha256": "3f5c0b363f34f67239010e195f28204ce94ecfbd155e3068a1c43eb2b5a3f569"
+}

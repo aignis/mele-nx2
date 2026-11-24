@@ -1,0 +1,59 @@
+{
+  "base_commit": "bfe548cca6da0bacce962aa054dc87134111f7af",
+  "upstream": "shadPS4 f952ac20 src/core/libraries/kernel/threads/semaphore.cpp",
+  "sema_contract": {
+    "cases": "cancel,signal2,need2,regress,coop x3",
+    "result": "15/15 PASS",
+    "reproduced_before": "docs/reports/t8-step3b-sema-c1c2-20261124 (9/9 FAIL at bfe548cc)"
+  },
+  "existing_suites": {
+    "native_waits": {
+      "rc": 0,
+      "tail": [
+        "HOST_THREAD_EVENT n=27 kind=created slot=1 aux=128",
+        "NATIVE_TLS_SEMA_MUTEX_COND_EVF_EQ_JOIN_PASS"
+      ]
+    },
+    "native_guest": {
+      "rc": 0,
+      "tail": [
+        "LIFT_NATIVE_START slot=0 fn=0x1100 fs=0x5000200",
+        "LIFT_NATIVE_START slot=0 fn=0x1100 fs=0x5000200"
+      ]
+    },
+    "service_locks": {
+      "rc": 0,
+      "tail": [
+        "aarch64 threads-held-yield PASS -6",
+        "aarch64 locking-sampler PASS -6"
+      ]
+    },
+    "lift_sync": {
+      "rc": 0,
+      "tail": [
+        "aarch64-negative-retained-heap-top PASS -6",
+        "aarch64-negative-retained-heap-notify PASS -6"
+      ]
+    },
+    "hle_reentry": {
+      "rc": 0,
+      "tail": [
+        "HOST_HLE_CALL outer nid=? site=0x1000 rdi=0x4418331822181118 rsi=0x4417331722171117 rdx=0x4416331622161116 -> 0x123456789abcdef0",
+        "REENTRY crossings=6 depth=3 skipped_hle=4 failures=1"
+      ]
+    }
+  },
+  "legacy_clang_tests": "test_fios_contract/pad_input/sleep_shims/thread_time_yield/wcs_bounds fail to compile identically at base and fix (hle_call.h include); pre-existing, not run",
+  "devkita64": "lift_threads.o + sw_libc_shims.o: 0 forbidden, 0 mrs tpidr_el0; same single pre-existing -Wmisleading-indentation warning as base",
+  "kept_cooperative_deviations": [
+    "cooperative waits poll <=64 yields then ETIMEDOUT even with NULL timeout",
+    "cooperative ignores timeout value and does not write remaining time back",
+    "handles stay slot integers 1..511; table-full create returns 11 as before",
+    "legacy me1_sema_wait/me1_sema_wait_ns map ESRCH/EACCES to -1",
+    "runtime/bare/threads.c untouched: weak symbols fall back to the old HLE path"
+  ],
+  "not_done": [
+    "no game run",
+    "no integration"
+  ]
+}

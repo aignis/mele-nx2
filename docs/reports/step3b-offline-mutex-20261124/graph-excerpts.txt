@@ -1,0 +1,39 @@
+INPUT /home/icasula/e1-step3b-waitgraph/run-full/qemu.log
+4475: WG_FLIP phase=complete mono_ns=16700387102964 elapsed_s=21.113891 flip=1 index=1 slot=15
+4575: WG_FLIP phase=complete mono_ns=16700759591825 elapsed_s=21.486380 flip=2 index=0 slot=15
+4652: WG_FLIP phase=complete mono_ns=16701082093153 elapsed_s=21.808882 flip=3 index=1 slot=15
+4708: WG_FLIP phase=complete mono_ns=16701454233635 elapsed_s=22.181022 flip=4 index=0 slot=15
+4736: WG_FLIP phase=complete mono_ns=16701653329198 elapsed_s=22.380118 flip=5 index=1 slot=15
+5236: WG_FLIP phase=complete mono_ns=16705081645813 elapsed_s=25.808434 flip=6 index=0 slot=15
+5287: WG_FLIP phase=complete mono_ns=16705460706240 elapsed_s=26.187495 flip=7 index=1 slot=15
+5349: WG_FLIP phase=complete mono_ns=16705933983460 elapsed_s=26.660772 flip=8 index=0 slot=15
+6576: WG_FLIP phase=complete mono_ns=16731059251720 elapsed_s=51.786040 flip=9 index=1 slot=15
+6580: WG_FLIP phase=complete mono_ns=16731168309557 elapsed_s=51.895098 flip=10 index=0 slot=15
+6587: WG_FLIP phase=complete mono_ns=16731382284910 elapsed_s=52.109073 flip=11 index=1 slot=15
+6593: WG_FLIP phase=complete mono_ns=16731838528612 elapsed_s=52.565317 flip=12 index=0 slot=15
+6742: WG_FLIP phase=complete mono_ns=16744293262527 elapsed_s=65.020051 flip=13 index=1 slot=15
+6744: WG_FLIP phase=complete mono_ns=16744381237321 elapsed_s=65.108026 flip=14 index=0 slot=15
+6748: WG_FLIP phase=complete mono_ns=16744870407613 elapsed_s=65.597196 flip=15 index=1 slot=15
+7198: WG_BEGIN reason=FLIP_STALL_30S elapsed_s=95.681321 flips=15 submits=15 since_flip_s=30.084125 snapshot=per-domain-not-global
+7215: WG_THREAD slot=15 tid=6270 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=134372 since_s=0.000021 rdi=0x2675e18 rsi=0x2675e10 rdx=0x8000000000000001 rcx=0x1 r8=0x10 rsp=0x6fffbb0 rbx=0x2675e10 ret=0x60ba6d predicate=3
+7218: WG_STATE slot=-1 state=2 native_main=1
+7219: WG_STATE slot=0 state=2 generation=3 native_created=1 fn=0x2d4b0
+7220: WG_STATE slot=1 state=2 generation=4 native_created=1 fn=0x2d4b0
+7221: WG_STATE slot=2 state=2 generation=5 native_created=1 fn=0x2d4b0
+7222: WG_STATE slot=3 state=2 generation=6 native_created=1 fn=0x2d4b0
+7223: WG_STATE slot=4 state=2 generation=7 native_created=1 fn=0x163f490
+7224: WG_STATE slot=5 state=2 generation=8 native_created=1 fn=0x163f490
+7225: WG_STATE slot=6 state=2 generation=9 native_created=1 fn=0x163f490
+7226: WG_STATE slot=7 state=2 generation=10 native_created=1 fn=0x163f490
+7227: WG_STATE slot=8 state=2 generation=11 native_created=1 fn=0x16446c0
+7228: WG_STATE slot=9 state=2 generation=12 native_created=1 fn=0x16446c0
+7229: WG_STATE slot=10 state=2 generation=13 native_created=1 fn=0x11c960
+7230: WG_STATE slot=11 state=2 generation=14 native_created=1 fn=0x60b6d0
+7231: WG_STATE slot=12 state=2 generation=15 native_created=1 fn=0x60b6d0
+7232: WG_STATE slot=13 state=2 generation=16 native_created=1 fn=0x60b6d0
+7233: WG_STATE slot=14 state=2 generation=17 native_created=1 fn=0x60b6d0
+7234: WG_STATE slot=15 state=2 generation=18 native_created=1 fn=0x16446c0
+7235: WG_STATE slot=16 state=2 generation=19 native_created=1 fn=0x5eba90
+7236: WG_STATE slot=17 state=2 generation=20 native_created=1 fn=0x60b6d0
+7265: WG_COND slot=15 address=0x2675e18 handle=133 used=1 generation=133 expected_seq=3 current_seq=3 predicate_seq_changed=0 owner=none
+7266: WG_MUTEX slot=15 address=0x2675e10 handle=132 used=1 generation=132 owner_slot=-100 recursive_count=0 predicate_free_or_self=1

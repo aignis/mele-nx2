@@ -1,0 +1,25 @@
+{
+  "base": "f8dce65117c778a3e423282e2d08cc4c8f7c4ae1",
+  "sources": {
+    "runtime/switch/source/lift_sync.c": "abb6d96fc06b7a28585d42255ac8cdd02d1c385f27b1e5b061619f3f7141be91",
+    "runtime/switch/source/lift_sync.h": "b1977ef823a9c9ec56b9f9e209faab7d614acecc11f15834e1f3566957444560",
+    "runtime/switch/source/lift_wait_graph.h": "510f59b5a8f01aa75aee9f5d94b55294053558a75e183cec3fab73661820a20e",
+    "runtime/switch/source/lift_threads.c": "43b2628a4e90aa9332d42506ae69081630ca888be32b84fc7b6eada80ee7a30d",
+    "runtime/switch/source/lift_videoout.c": "f1a617610746d8840c2d1cb27ca66674174762930cd76a662d867e0bfad02e9b",
+    "runtime/bare/libc_shims.c": "ce963de9787a7dbf0e719ee5fd5e1eabe9dd8445d3389ae44295bc02af873003",
+    "runtime/host/Makefile": "2b3c85ee769dfeac087dae85e8f6d1c591f4060d1bddbda2a1cb036b991ca8ed",
+    "runtime/switch/source/lift_dispatch.c": "c61fe6b77cb8ac4f6608cebd6415886cdd41bb4b8db2f8edff397334055c3df8"
+  },
+  "overlays_reused_from": "/home/icasula/e1-step3b-sema-diag/game-gate/src",
+  "overlays": {
+    "runtime/host/main.c": "90f4672b1caf794db2b367b245025328a54e8328eecb2844f1a6a2323a724ce0",
+    "runtime/switch/source/lift_hle_io.c": "6f2317cbb7836c9af69b09195d46535f2b4c5491656cafc1f51d6332ca7c1da1",
+    "runtime/bare/gnm/gnm_driver.c": "cd31826ccb003d4d47be2b73ee208c799ff6de2bc2540528f111c6461512c97e",
+    "runtime/switch/source/lift_dispatch.c": "3301ce1c7b522c212f6a6c34eac4e5d025fb79e7f97acd9a2c5527cb4e978c30"
+  },
+  "corpus": "same 466 compiled objects in build-full-command.json; unchanged from prior Step3b diagnostic",
+  "raw_evidence": "/home/icasula/e1-step3b-waitgraph",
+  "first_probe_warning": "GENCFLAGS omitted LIFT_WAIT_GRAPH in generated libc_shims: flip timing is valid, mutex/condvar graph is incomplete and phase ages can wrap. Not used as a full wait-graph result.",
+  "final_probe": "fresh build-full compiles every runtime/generated HLE object with the diagnostic flag; runner checks both graph callback symbols are actually defined before launch.",
+  "runner_sha256": "18d5cc961372fa60e32a082f00b09e0fc06f7cc1ed663ebcc67c406421316a4b"
+}

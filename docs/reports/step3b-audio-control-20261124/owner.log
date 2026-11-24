@@ -1,0 +1,30 @@
+OWNER_CONFIG enabled=1 word=0x10 depth=0x18 stack_lo=0x80 stack_hi=0x400 code_lo=0x1 code_hi=0x40 coherence=endpoint_checks_not_atomic
+OWNER_CONFIG rejected=1 reason=range_or_parse
+OWNER_CONFIG rejected=1 reason=range_or_parse
+OWNER_CONFIG rejected=1 reason=range_or_parse
+OWNER_CONFIG rejected=1 reason=range_or_parse
+OWNER_CONFIG rejected=1 reason=range_or_parse
+OWNER_CONFIG rejected=1 reason=range_or_parse
+OWNER_CONFIG enabled=1 word=0x10 depth=0x18 stack_lo=0x80 stack_hi=0x400 code_lo=0x1 code_hi=0x40 coherence=endpoint_checks_not_atomic
+OWNER_CHAIN capture_ns=1 slot=0 index=0 fp=0xa0 next=0xc0 ret=0x20 pair_equal=1 code_range=1 atomic_snapshot=0
+OWNER_CHAIN capture_ns=1 slot=0 index=1 fp=0xc0 next=0x0 ret=0x21 pair_equal=1 code_range=1 atomic_snapshot=0
+OWNER_CHAIN_STOP capture_ns=1 slot=0 index=1 reason=end_or_nonmonotonic
+OWNER_CHAIN_STOP capture_ns=2 slot=0 index=0 fp=0xffffffffffffffff reason=invalid_stack_range
+OWNER_CHAIN_STOP capture_ns=3 slot=0 index=0 fp=0x78 reason=invalid_stack_range
+OWNER_AUDIO_DROPPED mono_ns=1 count=0
+OWNER_MEMORY begin_ns=1 end_ns=1 word0=0x8000000000000012 word1=0x8000000000000012 depth0=2 depth1=2 owner_slot=17 endpoints_equal=1 coherent=1 atomic_snapshot=0
+OWNER_RING_CONFIG enabled=1 base=0x100 channels_address=0x20 widths=32_32_32_32_32_8_8_32
+OWNER_RING_CONFIG rejected=1 reason=range_or_parse
+OWNER_RING_CONFIG rejected=1 reason=range_or_parse
+OWNER_RING_CONFIG rejected=1 reason=range_or_parse
+OWNER_AUDIO_DROPPED mono_ns=10666768 count=0
+OWNER_AUDIO mono_ns=10666768 port_index=0 coherent=1 seq=10 handle=0x20000000 opens=1 valid=1 frames=256 rate=48000 channels=8 sample_bytes=2 started=2 completed=2 errors=0 drains=0 batches=0 inflight=0 submitted_frames=512 first_begin_ns=100 last_begin_ns=5333500 first_end_ns=5333434 last_end_ns=10666768 service_sum_ns=10666602 service_max_ns=5333334 gap_min_ns=5333334 gap_max_ns=5333334 gaps_lt1_lt4_lt8_lt16_lt32_lt100_ge100_ms=0,0,1,0,0,0,0 last_result=0x100 atomic_snapshot=0
+OWNER_CALLBACK_CONFIG enabled=1 callback_return=0x20 threshold_back=0x20
+OWNER_CALLBACK_STATE capture_ns=4 slot=0 fp=0xa0 address=0x80 threshold0=0x1e240 threshold1=0x1e240 pair_equal=1 frame_pair_equal=1 atomic_snapshot=0
+OWNER_CHAIN capture_ns=4 slot=0 index=0 fp=0xa0 next=0xc0 ret=0x20 pair_equal=1 code_range=1 atomic_snapshot=0
+OWNER_CHAIN capture_ns=4 slot=0 index=1 fp=0xc0 next=0x0 ret=0x21 pair_equal=1 code_range=1 atomic_snapshot=0
+OWNER_CHAIN_STOP capture_ns=4 slot=0 index=1 reason=end_or_nonmonotonic
+OWNER_CALLBACK_CONFIG rejected=1 reason=range_or_parse
+OWNER_CALLBACK_CONFIG rejected=1 reason=range_or_parse
+OWNER_RING_AND_CADENCE_CONTRACT_PASS
+OWNER_RANGE_AND_CHAIN_CONTRACT_PASS

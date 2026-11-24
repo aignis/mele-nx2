@@ -1,0 +1,25 @@
+host services PASS 0
+host held-scePthreadJoin PASS -6
+host held-sceKernelWaitSema PASS -6
+host held-scePthreadMutexLock PASS -6
+host held-scePthreadCondWait PASS -6
+host held-sceKernelWaitEventFlag PASS -6
+host held-sceKernelUsleep PASS -6
+host held-__cxa_guard_acquire PASS -6
+Traceback (most recent call last):
+  File "/home/icasula/e1-step3b-native-threads/tests/service_locks/run.py", line 41, in <module>
+    execute(neg,arch,'retained-service',negative=True)
+  File "/home/icasula/e1-step3b-native-threads/tests/service_locks/run.py", line 21, in execute
+    p=subprocess.run(run,cwd=out,capture_output=True,text=True,timeout=30);(out/(arch+'-'+label+'.log')).write_text(p.stdout+p.stderr)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/home/icasula/e1-sema-priority-evidence/service-locks/host-retained-service']' timed out after 30 seconds

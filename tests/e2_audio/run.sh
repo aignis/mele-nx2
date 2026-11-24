@@ -6,6 +6,8 @@ cc -std=c11 -O2 -Wall -Wextra -pthread -I"$root/runtime/switch/source" "$root/te
 timeout 10s "$tmp/test"
 cc -std=gnu11 -O2 -DME1_AUDIO -DME1_IO_NO_MAILBOX -ffunction-sections -fdata-sections -I"$root/runtime/switch/source" "$root/tests/e2_audio/test_hle.c" "$root/runtime/switch/source/lift_hle_io.c" -Wl,--gc-sections -o "$tmp/hle"
 "$tmp/hle"
+cc -std=gnu11 -O2 -Wall -Wextra -pthread -DME1_AUDIO -DME1_IO_NO_MAILBOX -DLIFT_SYNC_CHECKS -ffunction-sections -fdata-sections -I"$root/runtime/switch/source" "$root/tests/e2_audio/test_hle_unlocked.c" "$root/runtime/switch/source/lift_hle_io.c" -Wl,--gc-sections -o "$tmp/hle-unlocked"
+timeout 10s "$tmp/hle-unlocked"
 export DEVKITPRO=/opt/devkitpro
 mkdir -p "$tmp/build-runtime-lift-gfx"
 rule=$'print_audio_config:\n\t@printf "%s\\n%s\\n" "$(OFILES)" "$(CFLAGS)"'

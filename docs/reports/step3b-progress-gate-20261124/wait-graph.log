@@ -1,0 +1,104 @@
+WG_BEGIN reason=BUDGET elapsed_s=1200.002113 flips=5865 submits=5865 since_flip_s=0.165074 snapshot=per-domain-not-global
+WG_THREAD slot=-1 tid=13338 phase=HLE active=2 hle=scePthreadMutexUnlock calls=18903755 since_s=0.049651 rdi=0x129d1c80 rsi=0x129d1c80 rdx=0x5a5a5a5a rcx=0x5a5a5a5a r8=0x1d1b401 rsp=0x2fad788 rbx=0x16452c00 ret=0x20425c predicate=0
+WG_THREAD slot=0 tid=13343 phase=COND_WAIT_CALL active=2 hle=sceKernelWaitSema calls=1773624 since_s=0.000000 rdi=0x7 rsi=0x1 rdx=0x60ffd68 rcx=0x1221c6e8 r8=0x1d63f64 rsp=0x60ffce0 rbx=0x1221c680 ret=0x2f786 predicate=0
+WG_THREAD slot=1 tid=13344 phase=COND_WAIT_CALL active=2 hle=sceKernelWaitSema calls=1472374 since_s=0.000000 rdi=0x9 rsi=0x1 rdx=0x61ffd68 rcx=0x1221c668 r8=0x1d63f64 rsp=0x61ffce0 rbx=0x1221c600 ret=0x2f786 predicate=0
+WG_THREAD slot=2 tid=13345 phase=COND_WAIT_CALL active=2 hle=sceKernelWaitSema calls=1483342 since_s=0.000000 rdi=0x8 rsi=0x1 rdx=0x62ffd68 rcx=0x1221c5e8 r8=0x1cfd160 rsp=0x62ffce0 rbx=0x1221c580 ret=0x2f786 predicate=0
+WG_THREAD slot=3 tid=13346 phase=COND_WAIT_CALL active=2 hle=sceKernelWaitSema calls=1472846 since_s=0.018824 rdi=0xa rsi=0x1 rdx=0x63ffd68 rcx=0x1221c568 r8=0x1d63f64 rsp=0x63ffce0 rbx=0x1221c500 ret=0x2f786 predicate=0
+WG_THREAD slot=4 tid=13347 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=56966 since_s=0.000314 rdi=0x12227520 rsi=0x12227518 rdx=0x0 rcx=0x2ab5ae14 r8=0x8 rsp=0x64ffd90 rbx=0x0 ret=0x163feec predicate=2156
+WG_THREAD slot=5 tid=13348 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=58621 since_s=0.000278 rdi=0x12227610 rsi=0x12227608 rdx=0x20 rcx=0x8 r8=0x0 rsp=0x65ffd90 rbx=0x0 ret=0x163feec predicate=2214
+WG_THREAD slot=6 tid=13349 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=61148 since_s=0.000286 rdi=0x122276e0 rsi=0x122276d8 rdx=0x0 rcx=0x5a5a5a5a r8=0x8 rsp=0x66ffd90 rbx=0x0 ret=0x163feec predicate=2317
+WG_THREAD slot=7 tid=13350 phase=HLE active=2 hle=sceKernelUsleep calls=70152 since_s=0.029026 rdi=0x8214 rsi=0x0 rdx=0x3000080 rcx=0x0 r8=0x40 rsp=0x67ffdb0 rbx=0x122280f0 ret=0x15ade9a predicate=0
+WG_THREAD slot=8 tid=13354 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=236 since_s=0.000324 rdi=0x1295ea90 rsi=0x1295ea88 rdx=0x0 rcx=0x0 r8=0x0 rsp=0x68ffd30 rbx=0x0 ret=0x163feec predicate=3
+WG_THREAD slot=9 tid=13355 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=611887 since_s=0.000319 rdi=0x129c9ae0 rsi=0x129c9ad8 rdx=0x0 rcx=0x4 r8=0x14 rsp=0x69ffcc0 rbx=0x0 ret=0x163feec predicate=2805
+WG_THREAD slot=10 tid=13356 phase=COND_WAIT_CALL active=2 hle=sceKernelWaitSema calls=13653 since_s=0.706572 rdi=0xb rsi=0x1 rdx=0x0 rcx=0x0 r8=0xc0 rsp=0x6afebb8 rbx=0x6aff520 ret=0x122510 predicate=0
+WG_THREAD slot=11 tid=13357 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=197774 since_s=0.000262 rdi=0x26764e8 rsi=0x26764e0 rdx=0xffffffff rcx=0x2676201 r8=0x8 rsp=0x6bffd10 rbx=0x26764e0 ret=0x60bc4b predicate=8495
+WG_THREAD slot=12 tid=13358 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=204602 since_s=0.000251 rdi=0x2676778 rsi=0x2676770 rdx=0xffffffff rcx=0x2676201 r8=0x8 rsp=0x6cffd10 rbx=0x2676770 ret=0x60bc4b predicate=8495
+WG_THREAD slot=13 tid=13359 phase=GUEST_OR_BETWEEN_HLE active=0 hle=sceKernelGetProcessTimeCounter calls=199644 since_s=0.024651 rdi=0x2a5d9800 rsi=0x3117ba28 rdx=0x31182e20 rcx=0x3b0 r8=0x8 rsp=0x6dffcc0 rbx=0x3117ba28 ret=0x135a989 predicate=0
+WG_THREAD slot=14 tid=13360 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=189266 since_s=0.000257 rdi=0x2676ca8 rsi=0x2676ca0 rdx=0xffffffff rcx=0x2676201 r8=0x8 rsp=0x6effd10 rbx=0x2676ca0 ret=0x60bc4b predicate=8495
+WG_THREAD slot=15 tid=13736 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=5934454 since_s=0.000273 rdi=0x2677c48 rsi=0x2677c40 rdx=0xffffffff rcx=0x2676201 r8=0x10 rsp=0x6fffbe0 rbx=0x2677c40 ret=0x60bc4b predicate=8494
+WG_THREAD slot=16 tid=14506 phase=HLE active=2 hle=sceAudioOutOutput calls=1503514 since_s=0.000340 rdi=0x20000000 rsi=0x2fad4260 rdx=0x0 rcx=0x0 r8=0x40 rsp=0x70ffdc0 rbx=0x2675aa8 ret=0x5ebb23 predicate=0
+WG_THREAD slot=17 tid=14507 phase=COND_WAIT_CALL active=2 hle=scePthreadCondTimedwait calls=3283826 since_s=0.000268 rdi=0x2675fa8 rsi=0x2675fa0 rdx=0x1388 rcx=0x1 r8=0x3000 rsp=0x71ffd60 rbx=0x2675fa0 ret=0x60bca5 predicate=1
+WG_THREAD slot=18 tid=13734 phase=HLE active=2 hle=sceKernelUsleep calls=1408898 since_s=0.008325 rdi=0x4e20 rsi=0x4e20 rdx=0x14 rcx=0x5a5a5a5a r8=0x306d0470 rsp=0x72ffde0 rbx=0x660ff3e6b2dca ret=0x64d352 predicate=0
+WG_THREAD slot=19 tid=13735 phase=HLE active=2 hle=sceKernelUsleep calls=9432374 since_s=0.016200 rdi=0x186a0 rsi=0x1642dec0 rdx=0x0 rcx=0x73ff9d8 r8=0xbb80 rsp=0x73ffdc0 rbx=0x158231e0 ret=0x669f2b predicate=0
+WG_THREAD slot=20 tid=13848 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=10284 since_s=0.000301 rdi=0x164a9570 rsi=0x164a9568 rdx=0x6a2420 rcx=0x1 r8=0x2ff7fec8 rsp=0x74ffd90 rbx=0x0 ret=0x163feec predicate=326
+WG_THREAD slot=21 tid=13849 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=12436 since_s=0.000310 rdi=0x164a9660 rsi=0x164a9658 rdx=0x6a2420 rcx=0xf r8=0x2ea8d2e8 rsp=0x75ffd90 rbx=0x0 ret=0x163feec predicate=173
+WG_THREAD slot=22 tid=13850 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=2208 since_s=0.000290 rdi=0x164a9730 rsi=0x164a9728 rdx=0x20 rcx=0x8 r8=0x0 rsp=0x76ffd90 rbx=0x0 ret=0x163feec predicate=29
+WG_THREAD slot=23 tid=13851 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=12366 since_s=0.000282 rdi=0x18bda3d0 rsi=0x18bda3c8 rdx=0x0 rcx=0x2583 r8=0x343cc038 rsp=0x77ffd90 rbx=0x0 ret=0x163feec predicate=37
+WG_THREAD slot=24 tid=14525 phase=COND_WAIT_CALL active=3 hle=sceKernelWaitEventFlag calls=25669 since_s=6.626398 rdi=0x1d rsi=0x1 rdx=0x1 rcx=0x0 r8=0x0 rsp=0x78ffd60 rbx=0x0 ret=0x2049dc predicate=0
+WG_THREAD slot=25 tid=14526 phase=COND_WAIT_CALL active=3 hle=sceKernelWaitEventFlag calls=7687 since_s=6.626404 rdi=0x20 rsi=0x1 rdx=0x1 rcx=0x0 r8=0x0 rsp=0x79ffd60 rbx=0x0 ret=0x2049dc predicate=0
+WG_THREAD slot=26 tid=14527 phase=COND_WAIT_CALL active=3 hle=sceKernelWaitEventFlag calls=1945 since_s=6.626410 rdi=0x1e rsi=0x1 rdx=0x1 rcx=0x0 r8=0x0 rsp=0x7affd60 rbx=0x0 ret=0x2049dc predicate=0
+WG_THREAD slot=27 tid=14537 phase=COND_WAIT_CALL active=2 hle=sceKernelWaitSema calls=1960 since_s=0.707058 rdi=0x1b rsi=0x1 rdx=0x0 rcx=0x0 r8=0x7bff948 rsp=0x7bff500 rbx=0x7bff538 ret=0x122510 predicate=0
+WG_STATE slot=-1 state=2 native_main=1
+WG_STATE slot=0 state=2 generation=3 native_created=1 fn=0x2d4b0
+WG_STATE slot=1 state=2 generation=4 native_created=1 fn=0x2d4b0
+WG_STATE slot=2 state=2 generation=5 native_created=1 fn=0x2d4b0
+WG_STATE slot=3 state=2 generation=6 native_created=1 fn=0x2d4b0
+WG_STATE slot=4 state=2 generation=7 native_created=1 fn=0x163f490
+WG_STATE slot=5 state=2 generation=8 native_created=1 fn=0x163f490
+WG_STATE slot=6 state=2 generation=9 native_created=1 fn=0x163f490
+WG_STATE slot=7 state=2 generation=10 native_created=1 fn=0x163f490
+WG_STATE slot=8 state=2 generation=11 native_created=1 fn=0x16446c0
+WG_STATE slot=9 state=2 generation=12 native_created=1 fn=0x16446c0
+WG_STATE slot=10 state=2 generation=13 native_created=1 fn=0x11c960
+WG_STATE slot=11 state=2 generation=14 native_created=1 fn=0x60b6d0
+WG_STATE slot=12 state=2 generation=15 native_created=1 fn=0x60b6d0
+WG_STATE slot=13 state=2 generation=16 native_created=1 fn=0x60b6d0
+WG_STATE slot=14 state=2 generation=17 native_created=1 fn=0x60b6d0
+WG_STATE slot=15 state=2 generation=23 native_created=1 fn=0x16446c0
+WG_STATE slot=16 state=2 generation=32 native_created=1 fn=0x5eba90
+WG_STATE slot=17 state=2 generation=33 native_created=1 fn=0x60b6d0
+WG_STATE slot=18 state=2 generation=21 native_created=1 fn=0x64d2a0
+WG_STATE slot=19 state=2 generation=22 native_created=1 fn=0x669e20
+WG_STATE slot=20 state=2 generation=24 native_created=1 fn=0x163f490
+WG_STATE slot=21 state=2 generation=25 native_created=1 fn=0x163f490
+WG_STATE slot=22 state=2 generation=26 native_created=1 fn=0x163f490
+WG_STATE slot=23 state=2 generation=27 native_created=1 fn=0x163f490
+WG_STATE slot=24 state=2 generation=34 native_created=1 fn=0x205010
+WG_STATE slot=25 state=2 generation=35 native_created=1 fn=0x205010
+WG_STATE slot=26 state=2 generation=36 native_created=1 fn=0x205010
+WG_STATE slot=27 state=2 generation=37 native_created=1 fn=0x11c970
+WG_SEMA id=7 count=0 max=1 generation=11 fifo=1 owner=none
+WG_SEMA_WAIT slot=0 id=7 need=1 count=0 predicate_count_ge_need=0 priority_snapshot=0 result=1 deadline_ns=6009407190530
+WG_SEMA id=8 count=0 max=1 generation=12 fifo=1 owner=none
+WG_SEMA_WAIT slot=2 id=8 need=1 count=0 predicate_count_ge_need=0 priority_snapshot=0 result=1 deadline_ns=6009407510362
+WG_SEMA id=9 count=0 max=1 generation=13 fifo=1 owner=none
+WG_SEMA_WAIT slot=1 id=9 need=1 count=0 predicate_count_ge_need=0 priority_snapshot=0 result=1 deadline_ns=6009406863332
+WG_SEMA id=10 count=0 max=1 generation=14 fifo=1 owner=none
+WG_SEMA_WAIT slot=3 id=10 need=1 count=0 predicate_count_ge_need=0 priority_snapshot=0 result=1 deadline_ns=6009385021280
+WG_SEMA id=11 count=0 max=2147483647 generation=31 fifo=1 owner=none
+WG_SEMA_WAIT slot=10 id=11 need=1 count=0 predicate_count_ge_need=0 priority_snapshot=0 result=1 deadline_ns=18446744073709551615
+WG_SEMA id=27 count=0 max=2147483647 generation=133 fifo=1 owner=none
+WG_SEMA_WAIT slot=27 id=27 need=1 count=0 predicate_count_ge_need=0 priority_snapshot=0 result=1 deadline_ns=18446744073709551615
+WG_MUTEX slot=-1 address=0x129d1c80 handle=116 used=1 generation=116 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=4 address=0x12227520 handle=94 used=1 generation=94 expected_seq=2156 current_seq=2156 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=4 address=0x12227518 handle=93 used=1 generation=93 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=5 address=0x12227610 handle=97 used=1 generation=97 expected_seq=2214 current_seq=2214 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=5 address=0x12227608 handle=96 used=1 generation=96 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=6 address=0x122276e0 handle=100 used=1 generation=100 expected_seq=2317 current_seq=2317 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=6 address=0x122276d8 handle=99 used=1 generation=99 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=8 address=0x1295ea90 handle=111 used=1 generation=111 expected_seq=3 current_seq=3 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=8 address=0x1295ea88 handle=110 used=1 generation=110 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=9 address=0x129c9ae0 handle=114 used=1 generation=114 expected_seq=2805 current_seq=2805 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=9 address=0x129c9ad8 handle=113 used=1 generation=113 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=11 address=0x26764e8 handle=141 used=1 generation=141 expected_seq=8495 current_seq=8495 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=11 address=0x26764e0 handle=140 used=1 generation=140 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=12 address=0x2676778 handle=153 used=1 generation=153 expected_seq=8495 current_seq=8495 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=12 address=0x2676770 handle=152 used=1 generation=152 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=14 address=0x2676ca8 handle=177 used=1 generation=177 expected_seq=8495 current_seq=8495 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=14 address=0x2676ca0 handle=176 used=1 generation=176 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=15 address=0x2677c48 handle=171 used=1 generation=171 expected_seq=8494 current_seq=8494 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=15 address=0x2677c40 handle=170 used=1 generation=170 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=17 address=0x2675fa8 handle=4464 used=1 generation=4464 expected_seq=1 current_seq=1 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=17 address=0x2675fa0 handle=4463 used=1 generation=4463 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=20 address=0x164a9570 handle=2244 used=1 generation=2244 expected_seq=326 current_seq=326 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=20 address=0x164a9568 handle=2243 used=1 generation=2243 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=21 address=0x164a9660 handle=2247 used=1 generation=2247 expected_seq=173 current_seq=173 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=21 address=0x164a9658 handle=2246 used=1 generation=2246 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=22 address=0x164a9730 handle=2250 used=1 generation=2250 expected_seq=29 current_seq=29 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=22 address=0x164a9728 handle=2249 used=1 generation=2249 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_COND slot=23 address=0x18bda3d0 handle=2253 used=1 generation=2253 expected_seq=37 current_seq=37 predicate_seq_changed=0 owner=none
+WG_MUTEX slot=23 address=0x18bda3c8 handle=2252 used=1 generation=2252 owner_slot=-100 recursive_count=0 predicate_free_or_self=1
+WG_EVF slot=24 handle=29 used=1 generation=29 bits=0x0 pattern=0x1 mode=0x1 predicate=0 owner=none
+WG_EVF slot=25 handle=32 used=1 generation=32 bits=0x0 pattern=0x1 mode=0x1 predicate=0 owner=none
+WG_EVF slot=26 handle=30 used=1 generation=30 bits=0x0 pattern=0x1 mode=0x1 predicate=0 owner=none
+WG_END

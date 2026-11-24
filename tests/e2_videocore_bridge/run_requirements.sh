@@ -1,10 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd); out=${1:?output directory};mkdir -p "$out";cd "$root"
-flags=(-static -O2 -pthread -DLIFT_VIDEOCORE -I runtime/switch/source)
+flags=(-static -O2 -pthread -DLIFT_SYNC_CHECKS -DLIFT_VIDEOCORE -I runtime/switch/source)
 aarch64-linux-gnu-gcc "${flags[@]}" tests/e2_videocore_bridge/test_filter.c -o "$out/filter"
-aarch64-linux-gnu-gcc "${flags[@]}" tests/e2_videocore_bridge/test_sync.c runtime/switch/source/lift_videocore_bridge.c runtime/switch/source/lift_render_job.c -o "$out/sync"
-aarch64-linux-gnu-gcc "${flags[@]}" -DLIFT_VIDEOOUT_TEST runtime/switch/test/test_videoout.c runtime/switch/source/lift_videoout.c tests/e2_videocore_bridge/test_videoout_mock.c -o "$out/videoout"
+aarch64-linux-gnu-gcc "${flags[@]}" tests/e2_videocore_bridge/test_sync.c runtime/switch/source/lift_videocore_bridge.c runtime/switch/source/lift_render_job.c runtime/switch/source/lift_sync.c -o "$out/sync"
+aarch64-linux-gnu-gcc "${flags[@]}" -DLIFT_VIDEOOUT_TEST runtime/switch/test/test_videoout.c runtime/switch/source/lift_videoout.c tests/e2_videocore_bridge/test_videoout_mock.c runtime/switch/source/lift_sync.c -o "$out/videoout"
 for test in filter sync videoout;do
  if pgrep -x qemu-aarch64-st >/dev/null;then echo QEMU_BUSY >&2;exit 2;fi
  timeout 30s qemu-aarch64-static "$out/$test" >"$out/$test.log" 2>&1

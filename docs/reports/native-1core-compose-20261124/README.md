@@ -1,0 +1,95 @@
+# Native 1-core composition (opt-in) on integration/me1 — first cut, 2026-11-24
+
+STATUS: PREPARED FOR TWO REVIEWS. Not published on integration/me1; no NRO built; no ME1 game run.
+
+Branch `e1/t8-native-1core-compose`, base `origin/integration/me1` 1227c8e7 (06 candidate), merge of
+`origin/e1/t8-step3b-audio-ab-prep` 5481c03d (Steps 1-2 ordered locks, Step 3a TLS scheduler state and
+predicate waits, Step 3b native workers/PM4 pump, shadPS4 f952 semaphore semantics f8dce651 #523,
+same-sink audio control, wait-graph diagnostics with configurable limits, paced progress gate #532).
+
+## Default and opt-in
+
+- Default stays cooperative fibers: native mode only with `ME1_NATIVE_THREADS=1` (host/QEMU) or a Switch
+  build with `ME1_NATIVE_1CORE=1` (Makefile.runtime-lift -> `-DLIFT_NATIVE_1CORE`), since an NRO has no
+  launch environment. `tests/e2_audio/native_1core_config.sh`: default/0 -> no flag, 1 -> flag (PASS).
+- devkitA64 objects default vs opt-in (strip-debug identity): only `lift_threads.o` differs; the other
+  12 audited objects are identical.
+
+## Adaptations made in this composition (beyond the merge)
+
+1. Merge conflicts: `lift_videoout.c` keeps the native unlocked flip sequence (frame address captured
+   under the VO lock, now bounded by `VO_BUFFERS` as on integration) and the #491 VideoCore label clear
+   `label_set(index,0)` right after the render flip, done under a short VO lock (vo.labels read) and
+   released before equeue. `lift_hle_io.c` includes both ME1_AUDIO (Switch) and host owner-probe/sink.
+   PROGRESS.md: union of both sides.
+2. Real Switch audio outside IO4: with `ME1_AUDIO`, `audio_call` only validates and records device work
+   (open/submit/drain, with a copy of len/channels/volume) while io_lock is held; `me1_io_hle` releases
+   io_lock, asserts no runtime lock (`lift_sync_assert_unlocked`) and then runs the sink, which may wait
+   for ring space/playback. Outputs is processed in 16-entry chunks (lock/record/unlock/run), preserving
+   entry order, first-entry length, NULL=drain, and "earlier entries keep effect before an error".
+   The locked dispatcher aborts if an AudioOut call ever reaches it in ME1_AUDIO builds.
+   New contract `tests/e2_audio/test_hle_unlocked.c` (in run.sh): sink asserts depth 0 and re-enters
+   `me1_io_set_strict` (takes io_lock) from inside the sink; 40-entry Outputs, error at entry 20, NULL
+   drain, close. PASS. Negative control (sink moved inside io_lock): aborts (rc 134).
+3. Indirect dispatch cache quota to TLS: `runtime/bare/dispatch_guest.S` CACHE_FAST read
+   `lift_quota_left` with adrp/lo12 (non-TLS); in the native tree it is `_Thread_local`, so the link
+   failed (TLS reference mismatch). Now the same local-exec sequence as `lift_spin_yield.S`
+   (Switch: `tpidrro_el0` -> [x+0x1f8]; host: `tpidr_el0`) + `tprel_hi12/lo12_nc`. Contract
+   `tests/arm64/indirect/cache_contract.c` now defines the quota TLS and checks that a hit on a second
+   (joined) thread consumes only that thread's quota: INDIRECT_CACHE_TLS_QUOTA_PASS (stats 0/1).
+4. One core via InfoType_CoreMask: Switch native init reads the process CoreMask, chooses the main
+   thread's current processor if allowed (else lowest allowed core), and sets the native mask to that
+   single bit. Existing launch/main code (priority 0x2C, `threadCreate(pref)` +
+   `svcSetThreadCoreMask(pref,mask)`) therefore pins every guest OS thread and the native main thread
+   to one core; multicore is not enabled. Log: `LIFT_NATIVE_POLICY enabled=1 cores=1 core=N ...`.
+
+## Attribution
+
+Semaphore semantics adapted from shadPS4 f952 (GPL-2.0-or-later), already credited in
+`lift_threads.c` (~l.481) and `libc_shims.c` (~l.2302). Audio downmix from shadPS4 sdl_audio_out.cpp
+(credited in lift_audio_sw2.c). Native scheduling policy per #477 (Horizon/FEX/Box64 guidance).
+
+## Verification (all host/QEMU contract binaries or devkitA64 objects; no ME1 run)
+
+| Suite | Result |
+|---|---|
+| tests/e2_audio/run.sh (core, HLE, unlocked sink, config, worker x3) | PASS |
+| tests/e2_audio/native_1core_config.sh | PASS |
+| tests/arm64/indirect/run_cache.sh (stats 0/1, TLS quota) | PASS |
+| tests/lift_sync/run.py --wait-free ; compile_switch.py | PASS ; PASS |
+| tests/native_guest/run.py ; run_sema.py (TSAN 0 races) ; audit_sema_switch.py | PASS ; PASS ; PASS |
+| tests/native_waits/run.py | NATIVE_TLS_SEMA_MUTEX_COND_EVF_EQ_JOIN_PASS |
+| tests/service_locks/run.py --wait-free ; compile_switch.py | PASS ; PASS |
+| tests/spin_yield/run_contract.py | PASS (negative cases FAIL as designed) |
+| tests/hle_reentry/run.py | PASS (positive failures=0; negatives fail as designed) |
+| tests/e2_videocore_bridge run_requirements / test_link_flags / videoout | PASS |
+| tests/e2_videocore_bridge fast, queue, pairs | FAIL, PRE-EXISTING: same abort on integration/me1 1227c8e7 and on 5481c03d |
+| tests/arm64/indirect run.py, run_memory.py, run_shim.py | N/A in WSL (need Windows clang.exe) |
+| devkitA64 audit, 13 objects x 2 configs (ME1_AUDIO, videocore, -mtp=soft) | PASS: 0 MRS TPIDR_EL0, 0 forbidden ISA, 0 non-TLS quota refs |
+| Host lift-host link (composed tree, IO_HLE/HEAP/OODLE/VC_MOCK/paced sink, LIFT_SYNC_CHECKS) | links, `nm -u` empty, SHA256 b25a7bf4... |
+
+Raw evidence: /home/icasula/e1-native-compose-evidence (logs, o-* outputs, o-devkita64-audit2/manifest.json).
+
+## Review checklist (two independent reviews requested)
+
+- Creation: `me1_thread_create` (lift_threads.c ~391), `me1_thread_launch` (~685: reserve -> publish
+  handle -> OS thread, pref core, one-bit mask, start; cleanup on failure).
+- Entry: `native_entry_body` (~666), `me1_threads_bind_current` (~203), TLS init of quota/preemptive
+  mode/spin budget per OS thread; `me1_native_main_start` (~785) for the main thread.
+- TLS: `lift_thread_state.h`; asm users `lift_spin_yield.S`, `dispatch_guest.S` (new); C users
+  through `__aarch64_read_tp` with -mtp=soft (140 TLSLE relocs in lift_threads.o, 0 MRS TPIDR_EL0).
+- Callbacks: C->guest callbacks and HLE reentry (tests/hle_reentry), audio sink outside IO4 (above).
+- Join/detach: `native_join_result` (~232-257, generation check, threadWaitForExit+threadClose),
+  `me1_thread_detach` (~443), `native_reap_detached` (~712) on create.
+- Stacks: OS stack `NATIVE_STACK_SIZE` 4 MiB per guest thread; guest stack from the guest allocator.
+
+## Open points / blockers
+
+- Audio worker thread (`lift_audio_sw2.c`, core -2 = process default) and other host service threads
+  are not pinned; on one guest core they may share it. Decide whether to pin them elsewhere.
+- Indirect cache table is shared across threads; entries are written with one 16-byte aligned `stp`
+  and read with one `ldp`. Atomicity relies on FEAT_LSE2 (closed on Switch 2, #442); on one core a
+  single instruction is not split by preemption. Reviewers should confirm.
+- No QEMU gate of the composed tree yet (first cut excludes it); a paced 1-core gate to IME is the next
+  step before any NRO. Native mode was ~2x slower to IME than cooperative (#532).
+- Pre-existing failing bridge tests (fast/queue/pairs) should be updated separately.

@@ -1,0 +1,11 @@
+# Host silent audio with finite backpressure
+
+Based on integration 1227c8e7. `HOST_AUDIO_PACED=1` builds into `build-paced`; default 0 retains the old instant host HLE in `build`, so either variant can be built without mixing objects. The shared dispatcher uses the new sink only under `ME1_HOST_AUDIO_PACED && !__SWITCH__`. Switch audout code and its build flags are unchanged.
+
+Each port has one pending grain. A monotonic deadline represents its consumption without a worker thread. A second output or NULL drain waits on a monotonic pthread condition; the table mutex is released by the wait, and close/reset broadcasts and advances a generation so a waiter cannot submit into a reused slot. Distinct ports progress independently. Frames, channels and rate are explicit; bytes validated are frames * channels * sample size. Single output returns frames * channels like shadPS4 f952, NULL returns zero, and multi-output returns frames; old host mode continues returning frames immediately.
+
+Timing follows the upstream one-block producer/consumer cadence, but is an approximation: the deadline starts at submission rather than on a continuously running worker tick. Duration is rounded up in nanoseconds; 256 frames at 48000 Hz gives 5333334 ns. There is no audio playback, resampling or live-console claim. Existing host handle allocation supports 16 slots and retains its existing port-type conventions rather than claiming full upstream per-type allocation fidelity.
+
+`runtime/host/test_audio_silent.sh` runs the HLE end-to-end with a simulated clock. It covers two outputs, mono/stereo/8-channel units, 16-bit/float bounds, independent ports, finite capacity and duplicate batch rejection, drain, close and immediate reopen while waiting, plus an actual CLOCK_MONOTONIC wait. Existing legacy I/O suite 402 checks PASS; existing audio core/HLE/config and mocked audout tests PASS. Full static AArch64 host link with 467 ABI-checked objects PASS, using accepted ext4 corpus; this was a build only, with no ME1 run. Initial full build against `/mnt/v/.../out/lift-elf` was correctly rejected as untagged; the accepted ABI-tagged corpus was then selected explicitly.
+
+Evidence logs and manifest are in this directory; full build product is untracked on ext4. No integration branch, NRO, FTP, or game execution.

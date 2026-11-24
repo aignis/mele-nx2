@@ -1,0 +1,60 @@
+{
+  "start_mono_ns": 262328721175,
+  "last_flip": {
+    "phase": "complete",
+    "mono_ns": "275480189952",
+    "elapsed_s": "13.151469",
+    "flip": "3",
+    "index": "1",
+    "slot": "15"
+  },
+  "run_seconds": 43.380471489,
+  "stop": [
+    [
+      "FLIP_STALL_30S",
+      "43.184785",
+      "3",
+      "3",
+      "30.033316"
+    ]
+  ],
+  "native_workers": 20,
+  "errors": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0,
+    "HOST_BLOCK_FAULT": 0,
+    "HOST_CRASH": 0,
+    "WAIT_REG_MEM timeout": 0,
+    "VC_MOCK_VIOLATION": 0,
+    "LIFT_NATIVE_NO_ENTRY": 0
+  },
+  "conflicting_pids": [],
+  "memory_samples": 43,
+  "postflip_memory_samples": 30,
+  "postflip_ownership": {
+    "0x8000000000000012/1/17": 30
+  },
+  "postflip_memory_endpoints_equal": 30,
+  "postflip_memory_consistent": 30,
+  "postflip_captures": 30,
+  "postflip_usable_hle_chains": 14,
+  "postflip_capture_sources": {
+    "guest_register_candidate": 16,
+    "hle_entry": 14
+  },
+  "postflip_hle_returns": {
+    "0x5eb9a9": 5,
+    "0x5eb9e2": 6,
+    "0x5eb872": 3
+  },
+  "postflip_frame_returns": {
+    "0x5eb41c": 11,
+    "0x5f0cd8": 14,
+    "0x60b73d": 14,
+    "0x5eb425": 3
+  },
+  "slot_record_busy": 2,
+  "slot_record_inconsistencies": 0,
+  "sampling_note": "individual seqlocks and equal memory endpoints; ABA and changes between samples remain possible; no globally atomic snapshot"
+}

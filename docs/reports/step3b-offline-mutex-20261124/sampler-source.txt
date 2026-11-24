@@ -1,0 +1,35 @@
+INPUT /home/icasula/e1-step3b-waitgraph/src/runtime/host/main.c
+114:     if (sp >= LIFT_GUEST_SIZE || sp + 8u > LIFT_GUEST_SIZE) return;
+115:     dprintf(STDOUT_FILENO, "HOST_GUEST_STACK");
+116:     for (unsigned i = 0; i < 8; i++) {
+117:         uint64_t off = sp + (uint64_t)i * 8u;
+118:         if (off + 8u > LIFT_GUEST_SIZE) break;
+119:         dprintf(STDOUT_FILENO, " [%u]=0x%llx", i,
+120:                 (unsigned long long)*(uint64_t *)(uintptr_t)(base + off));
+121:     }
+122:     dprintf(STDOUT_FILENO, "\n");
+123: }
+124:
+125: /* E1 diag: per-OS-thread sample. Every ME1_TSAMPLE_EVERY host samples, tgkill SIGUSR2 to every task. */
+126: static int host_tsample_every, host_tsample_round;
+127: static void host_tsample(int sig, siginfo_t *info, void *context) {
+128:     (void)sig; (void)info; ucontext_t *uc = (ucontext_t *)context; if (!uc) return;
+129:     dprintf(STDOUT_FILENO, "HOST_TSAMPLE r=%d tid=%ld slot=%d pc=0x%llx lr=0x%llx fp=0x%llx x0=0x%llx x1=0x%llx x19=0x%llx x20=0x%llx x26=0x%llx x27=0x%llx x28=0x%llx\n",
+130:         host_tsample_round, (long)syscall(SYS_gettid), me1_current_slot(),
+131:         (unsigned long long)uc->uc_mcontext.pc, (unsigned long long)uc->uc_mcontext.regs[30], (unsigned long long)uc->uc_mcontext.regs[29],
+132:         (unsigned long long)uc->uc_mcontext.regs[0], (unsigned long long)uc->uc_mcontext.regs[1],
+133:         (unsigned long long)uc->uc_mcontext.regs[19], (unsigned long long)uc->uc_mcontext.regs[20],
+134:         (unsigned long long)uc->uc_mcontext.regs[26], (unsigned long long)uc->uc_mcontext.regs[27], (unsigned long long)uc->uc_mcontext.regs[28]);
+135: }
+136: static void host_tsample_all(void) {
+137:     int fd = open("/proc/self/task", O_RDONLY | O_DIRECTORY); if (fd < 0) return;
+138:     char buf[4096]; long n; long pid = syscall(SYS_getpid), self = syscall(SYS_gettid);
+139:     host_tsample_round++;
+140:     while ((n = syscall(SYS_getdents64, fd, buf, sizeof buf)) > 0) {
+171:     (void)host_sample_guest_stack;
+172:     if (host_tsample_every && host_sample_count % host_tsample_every == 0) host_tsample_all();
+173: }
+174:
+175: static void host_enable_samples(void) {
+176:     const char *e = getenv("ME1_SAMPLE_MS");
+177:     if (!e || !*e) return;

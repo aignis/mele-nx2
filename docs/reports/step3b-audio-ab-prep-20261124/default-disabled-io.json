@@ -1,0 +1,23 @@
+{
+  "allocated_sections_identical": true,
+  "old": {
+    ".text": "f3a5a95865ccb928935bf2dc8c93ec45ae6070cbebf1629db8ee4f5cc5c715a1",
+    ".data": "aded8435d7f8c0da1b68f88edc0bc3303d4ea50ecdfe07f0309dca24bbdaf9c8",
+    ".rodata.str1.8": "cfa00defb0a4013e37454275097686b81029b589e86bab8b7389ec8aa5e3ec52",
+    ".rodata.cst8": "8dd589bd9a12244220db83e84c9a30957bcdaf1ab30d514705ec4ee5fb706ccc",
+    ".eh_frame": "3d0a9d5fa250f29a3962d5fc6b0feaacc84f4ba3663cdecfd08f9715c38de42c"
+  },
+  "new": {
+    ".text": "f3a5a95865ccb928935bf2dc8c93ec45ae6070cbebf1629db8ee4f5cc5c715a1",
+    ".data": "aded8435d7f8c0da1b68f88edc0bc3303d4ea50ecdfe07f0309dca24bbdaf9c8",
+    ".rodata.str1.8": "cfa00defb0a4013e37454275097686b81029b589e86bab8b7389ec8aa5e3ec52",
+    ".rodata.cst8": "8dd589bd9a12244220db83e84c9a30957bcdaf1ab30d514705ec4ee5fb706ccc",
+    ".eh_frame": "3d0a9d5fa250f29a3962d5fc6b0feaacc84f4ba3663cdecfd08f9715c38de42c"
+  },
+  "old_nobits_bytes": {
+    ".bss": 4624
+  },
+  "new_nobits_bytes": {
+    ".bss": 4624
+  }
+}

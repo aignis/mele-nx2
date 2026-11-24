@@ -1,0 +1,50 @@
+[
+  {
+    "slot": 0,
+    "round": "19",
+    "tid": "6155",
+    "pc": "0x477054",
+    "lr": "0x477030",
+    "symbols": "__futex_abstimed_wait_cancelable64\n??:?\n__futex_abstimed_wait_cancelable64\n??:?"
+  },
+  {
+    "slot": 4,
+    "round": "19",
+    "tid": "6160",
+    "pc": "0x4486ac",
+    "lr": "0x44bc08",
+    "symbols": "__lll_lock_wait\n??:?\n__pthread_mutex_cond_lock\n??:?"
+  },
+  {
+    "slot": 7,
+    "round": "19",
+    "tid": "6163",
+    "pc": "0x479fcc",
+    "lr": "0x479fb0",
+    "symbols": "__clock_nanosleep\n??:?\n__clock_nanosleep\n??:?"
+  },
+  {
+    "slot": 15,
+    "round": "19",
+    "tid": "6270",
+    "pc": "0x4486ac",
+    "lr": "0x44bc08",
+    "symbols": "__lll_lock_wait\n??:?\n__pthread_mutex_cond_lock\n??:?"
+  },
+  {
+    "slot": 16,
+    "round": "19",
+    "tid": "6293",
+    "pc": "0x479fcc",
+    "lr": "0x479fb0",
+    "symbols": "__clock_nanosleep\n??:?\n__clock_nanosleep\n??:?"
+  },
+  {
+    "slot": 17,
+    "round": "19",
+    "tid": "6294",
+    "pc": "0x448bcc",
+    "lr": "0x448ba0",
+    "symbols": "___pthread_cond_broadcast\n??:?\n___pthread_cond_broadcast\n??:?"
+  }
+]

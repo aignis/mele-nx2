@@ -1,0 +1,396 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "qemu-aarch64-static",
+    "-cpu",
+    "max",
+    "-E",
+    "ME1_NATIVE_THREADS=1",
+    "-E",
+    "ME1_ENTRY=0x80",
+    "-E",
+    "ME1_YIELD_QUOTA=4096",
+    "-E",
+    "ME1_HLE_LIMIT=0",
+    "-E",
+    "ME1_STOP_AT_PLACEHOLDER=0",
+    "-E",
+    "ME1_HEAP_ALLOC=1",
+    "-E",
+    "ME1_RENDER_STATS=0",
+    "-E",
+    "ME1_SAMPLE_MS=1000",
+    "-E",
+    "ME1_TSAMPLE_EVERY=1",
+    "-E",
+    "ME1_CROSS_PERIODIC=1",
+    "-E",
+    "ME1_FAST_HLE=1",
+    "-E",
+    "ME1_FAST_TIER2=0",
+    "-E",
+    "ME1_GUEST_IMAGE=/home/icasula/e1-step3b-sema-diag/game-gate/guest_image.bin",
+    "-E",
+    "ME1_WAIT_GRAPH_SECONDS=175",
+    "-E",
+    "ME1_OWNER_WORD=0x2675e20",
+    "-E",
+    "ME1_OWNER_DEPTH=0x2675e28",
+    "-E",
+    "ME1_OWNER_STACK_LO=0x2f00000",
+    "-E",
+    "ME1_OWNER_STACK_HI=0x9000000",
+    "-E",
+    "ME1_OWNER_CODE_LO=0x80",
+    "-E",
+    "ME1_OWNER_CODE_HI=0x1d00000",
+    "/home/icasula/e1-step3b-owner-20261124/build/lift-host"
+  ],
+  "binary": "/home/icasula/e1-step3b-owner-20261124/build/lift-host",
+  "binary_sha256": "a18d892dd7c9c9869d5685e689f033f3513ec9044e2e8c4a6fefc011cf085dee",
+  "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "cpu": 0,
+  "budget_seconds": 175,
+  "hard_watchdog_seconds": 179,
+  "returncode": 124,
+  "elapsed_seconds": 43.380471489,
+  "forced_kill": false,
+  "conflicting_pids": [],
+  "graph_count": 1,
+  "graph_complete": true,
+  "owner_config_valid": true,
+  "owner_memory_samples": 43,
+  "stop": [
+    [
+      "FLIP_STALL_30S",
+      "43.184785",
+      "3",
+      "3",
+      "30.033316"
+    ]
+  ],
+  "flips": [
+    {
+      "phase": "submit",
+      "mono_ns": 275122085960,
+      "elapsed_s": 12.793365,
+      "flip": 1,
+      "index": 1,
+      "slot": 15
+    },
+    {
+      "phase": "complete",
+      "mono_ns": 275125764314,
+      "elapsed_s": 12.797043,
+      "flip": 1,
+      "index": 1,
+      "slot": 15
+    },
+    {
+      "phase": "submit",
+      "mono_ns": 275321251647,
+      "elapsed_s": 12.99253,
+      "flip": 2,
+      "index": 0,
+      "slot": 15
+    },
+    {
+      "phase": "complete",
+      "mono_ns": 275322091176,
+      "elapsed_s": 12.99337,
+      "flip": 2,
+      "index": 0,
+      "slot": 15
+    },
+    {
+      "phase": "submit",
+      "mono_ns": 275480062225,
+      "elapsed_s": 13.151341,
+      "flip": 3,
+      "index": 1,
+      "slot": 15
+    },
+    {
+      "phase": "complete",
+      "mono_ns": 275480189952,
+      "elapsed_s": 13.151469,
+      "flip": 3,
+      "index": 1,
+      "slot": 15
+    }
+  ],
+  "progress": [
+    {
+      "mono_ns": 263313061458,
+      "blocks": 37297,
+      "flips": 0,
+      "fast": 36494
+    },
+    {
+      "mono_ns": 264313002243,
+      "blocks": 38254,
+      "flips": 0,
+      "fast": 37746
+    },
+    {
+      "mono_ns": 265313006158,
+      "blocks": 42557,
+      "flips": 0,
+      "fast": 43929
+    },
+    {
+      "mono_ns": 266313002475,
+      "blocks": 52890,
+      "flips": 0,
+      "fast": 59315
+    },
+    {
+      "mono_ns": 267313003314,
+      "blocks": 63410,
+      "flips": 0,
+      "fast": 74959
+    },
+    {
+      "mono_ns": 268313014332,
+      "blocks": 72792,
+      "flips": 0,
+      "fast": 86433
+    },
+    {
+      "mono_ns": 269313018833,
+      "blocks": 82325,
+      "flips": 0,
+      "fast": 98792
+    },
+    {
+      "mono_ns": 270313011305,
+      "blocks": 91908,
+      "flips": 0,
+      "fast": 111196
+    },
+    {
+      "mono_ns": 271313151814,
+      "blocks": 101687,
+      "flips": 0,
+      "fast": 123763
+    },
+    {
+      "mono_ns": 272313011907,
+      "blocks": 111829,
+      "flips": 0,
+      "fast": 135832
+    },
+    {
+      "mono_ns": 273313183456,
+      "blocks": 150760,
+      "flips": 0,
+      "fast": 156700
+    },
+    {
+      "mono_ns": 274313042892,
+      "blocks": 171078,
+      "flips": 0,
+      "fast": 168398
+    },
+    {
+      "mono_ns": 275318454202,
+      "blocks": 185041,
+      "flips": 1,
+      "fast": 171999
+    },
+    {
+      "mono_ns": 276313121443,
+      "blocks": 303888,
+      "flips": 3,
+      "fast": 178001
+    },
+    {
+      "mono_ns": 277313016125,
+      "blocks": 479879,
+      "flips": 3,
+      "fast": 245727
+    },
+    {
+      "mono_ns": 278313001382,
+      "blocks": 544892,
+      "flips": 3,
+      "fast": 257184
+    },
+    {
+      "mono_ns": 279313010657,
+      "blocks": 562059,
+      "flips": 3,
+      "fast": 269179
+    },
+    {
+      "mono_ns": 280313194928,
+      "blocks": 580134,
+      "flips": 3,
+      "fast": 281843
+    },
+    {
+      "mono_ns": 281313004763,
+      "blocks": 597496,
+      "flips": 3,
+      "fast": 293954
+    },
+    {
+      "mono_ns": 282313100000,
+      "blocks": 616191,
+      "flips": 3,
+      "fast": 307034
+    },
+    {
+      "mono_ns": 283313103900,
+      "blocks": 633935,
+      "flips": 3,
+      "fast": 319404
+    },
+    {
+      "mono_ns": 284313247137,
+      "blocks": 648467,
+      "flips": 3,
+      "fast": 329392
+    },
+    {
+      "mono_ns": 285313616652,
+      "blocks": 663582,
+      "flips": 3,
+      "fast": 339827
+    },
+    {
+      "mono_ns": 286313279237,
+      "blocks": 680938,
+      "flips": 3,
+      "fast": 351956
+    },
+    {
+      "mono_ns": 287313352008,
+      "blocks": 697232,
+      "flips": 3,
+      "fast": 363298
+    },
+    {
+      "mono_ns": 288313013681,
+      "blocks": 714708,
+      "flips": 3,
+      "fast": 375515
+    },
+    {
+      "mono_ns": 289313041608,
+      "blocks": 732954,
+      "flips": 3,
+      "fast": 388283
+    },
+    {
+      "mono_ns": 290313193684,
+      "blocks": 750518,
+      "flips": 3,
+      "fast": 400539
+    },
+    {
+      "mono_ns": 291313010083,
+      "blocks": 767688,
+      "flips": 3,
+      "fast": 412509
+    },
+    {
+      "mono_ns": 292313050262,
+      "blocks": 927480,
+      "flips": 3,
+      "fast": 490053
+    },
+    {
+      "mono_ns": 293313018480,
+      "blocks": 1372589,
+      "flips": 3,
+      "fast": 699172
+    },
+    {
+      "mono_ns": 294313208713,
+      "blocks": 1822319,
+      "flips": 3,
+      "fast": 910462
+    },
+    {
+      "mono_ns": 295313109412,
+      "blocks": 2058347,
+      "flips": 3,
+      "fast": 989178
+    },
+    {
+      "mono_ns": 296313004082,
+      "blocks": 2145849,
+      "flips": 3,
+      "fast": 1016497
+    },
+    {
+      "mono_ns": 297313003608,
+      "blocks": 2153945,
+      "flips": 3,
+      "fast": 1026644
+    },
+    {
+      "mono_ns": 298313001844,
+      "blocks": 2172426,
+      "flips": 3,
+      "fast": 1040449
+    },
+    {
+      "mono_ns": 299313002855,
+      "blocks": 2204475,
+      "flips": 3,
+      "fast": 1056077
+    },
+    {
+      "mono_ns": 300314868263,
+      "blocks": 2467787,
+      "flips": 3,
+      "fast": 1130599
+    },
+    {
+      "mono_ns": 301313018106,
+      "blocks": 2678174,
+      "flips": 3,
+      "fast": 1182184
+    },
+    {
+      "mono_ns": 302319811197,
+      "blocks": 2702677,
+      "flips": 3,
+      "fast": 1197187
+    },
+    {
+      "mono_ns": 303313103246,
+      "blocks": 2735993,
+      "flips": 3,
+      "fast": 1213236
+    },
+    {
+      "mono_ns": 304318559306,
+      "blocks": 2900506,
+      "flips": 3,
+      "fast": 1256041
+    },
+    {
+      "mono_ns": 305313002857,
+      "blocks": 2909500,
+      "flips": 3,
+      "fast": 1263843
+    }
+  ],
+  "errors": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0,
+    "HOST_BLOCK_FAULT": 0,
+    "HOST_CRASH": 0,
+    "WAIT_REG_MEM timeout": 0,
+    "VC_MOCK_VIOLATION": 0,
+    "LIFT_NATIVE_NO_ENTRY": 0
+  },
+  "native_workers": 20,
+  "log_sha256": "4569f2a4d28b112a85ad905f0750a1551b78ca3fc10508766742ede777c7db1c"
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "path": "/home/icasula/e1-step3b-waitgraph/guest_image.bin",
+    "resolved": "/home/icasula/e1-step3b-sema-diag/game-gate/guest_image.bin",
+    "bytes": 41426944,
+    "sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+  },
+  {
+    "path": "/home/icasula/e1-step3b-waitgraph/build-full/lift-host",
+    "resolved": "/home/icasula/e1-step3b-waitgraph/build-full/lift-host",
+    "bytes": 300255304,
+    "sha256": "42bdd679d5d889a85f4cece7cffbeef0037f7c8592d8dc12c6f275c7ab8a31e7"
+  },
+  {
+    "path": "/home/icasula/e1-step3b-waitgraph/run-full/qemu.log",
+    "resolved": "/home/icasula/e1-step3b-waitgraph/run-full/qemu.log",
+    "bytes": 404634,
+    "sha256": "d08d74d1cb1b393cf5bba120efab8d9035639bd364440a8fe7d3df0e379abc74"
+  },
+  {
+    "path": "/home/icasula/e1-step3b-waitgraph/run-full/wait-graph.log",
+    "resolved": "/home/icasula/e1-step3b-waitgraph/run-full/wait-graph.log",
+    "bytes": 9018,
+    "sha256": "aff82e7d89bd4b8fc25a7747dc5cf3afbb529b34b759be41c667198bb7ade892"
+  },
+  {
+    "path": "/home/icasula/e1-step3b-waitgraph/build-full/sw_libc_shims.c",
+    "resolved": "/home/icasula/e1-step3b-waitgraph/build-full/sw_libc_shims.c",
+    "bytes": 172899,
+    "sha256": "3d5b24f3fa5136301373087635a47ce9a81b6d88dc368b464d91ff3f28bf9396"
+  },
+  {
+    "path": "/home/icasula/e1-step3b-waitgraph/src/runtime/host/main.c",
+    "resolved": "/home/icasula/e1-step3b-waitgraph/src/runtime/host/main.c",
+    "bytes": 14509,
+    "sha256": "90f4672b1caf794db2b367b245025328a54e8328eecb2844f1a6a2323a724ce0"
+  },
+  {
+    "path": "/home/icasula/e1-step3b-waitgraph/src/runtime/switch/source/lift_sync.c",
+    "resolved": "/home/icasula/e1-step3b-waitgraph/src/runtime/switch/source/lift_sync.c",
+    "bytes": 7412,
+    "sha256": "abb6d96fc06b7a28585d42255ac8cdd02d1c385f27b1e5b061619f3f7141be91"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "command": [
+    "gcc",
+    "-O2",
+    "-g",
+    "-pthread",
+    "-fshort-wchar",
+    "-DLIFT_SYNC_CHECKS",
+    "-DLIFT_WAIT_GRAPH",
+    "-DME1_HOST_BENCH",
+    "-DME1_SERVICE_TEST",
+    "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+    "-I/home/icasula/e1-step3b-native-threads/runtime/bare",
+    "/home/icasula/e1-step3b-native-threads/tests/native_waits/contract.c",
+    "/home/icasula/e1-step3b-owner-tests/native-contract/libc.c",
+    "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_equeue.c",
+    "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+    "/home/icasula/e1-step3b-native-threads/runtime/bare/guest_context.c",
+    "-o",
+    "/home/icasula/e1-step3b-owner-tests/native-contract/contract"
+  ],
+  "results": [
+    {
+      "run": 0,
+      "rc": 0
+    },
+    {
+      "run": 1,
+      "rc": 0
+    },
+    {
+      "run": 2,
+      "rc": 0
+    }
+  ]
+}

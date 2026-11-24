@@ -1,0 +1,1930 @@
+{
+  "status": "PASS",
+  "base": "c005d38bc05019e8b0fd8e2d8d590b90c4c24ec8",
+  "accepted_steps": "651f3687a66b0ad2aae1500aeab264b389f1ff37",
+  "branch": "e1/t8-step2-on-integration",
+  "compiled_identity": {
+    "source_root": "/home/icasula/e1-step2-integration",
+    "source_revision": "d48d413c665323fdd4fdba64ceb7785c44db74a4",
+    "overlays": {
+      "runtime/switch/source/lift_dispatch.c": "7686a4e523d2fa9d9a38c01fe5dea90791f28357701bc92b81ce5745c5722611",
+      "runtime/host/main.c": "ea5faa3f0aabf440efbbf9a6ccbd3ab45a6099e77cf907d19e1c57d63e5633a3",
+      "runtime/switch/source/lift_hle_io.c": "71e6e7033d82c6e334b2167ec2bdfee8d0228222c287f95dfbf968e4b46d4720",
+      "runtime/bare/gnm/gnm_driver.c": "cd31826ccb003d4d47be2b73ee208c799ff6de2bc2540528f111c6461512c97e"
+    },
+    "command": [
+      "make",
+      "-j2",
+      "all",
+      "BUILD=/home/icasula/e1-step2-integration-evidence/game-gate/build",
+      "ARTIFACT_ROOT=/home/icasula/e1-step2-integration-evidence/game-gate/artifacts",
+      "CORPUS=/home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_000.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_001.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_002.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_003.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_004.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_005.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_006.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_007.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_008.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_009.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_010.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_011.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_012.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_013.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_014.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_015.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_016.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_017.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_018.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_019.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_020.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_021.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_022.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_023.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_024.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_025.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_026.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_027.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_028.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_029.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_030.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_031.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_032.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_033.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_034.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_035.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_036.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_037.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_038.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_039.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_040.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_041.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_042.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_043.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_044.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_045.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_046.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_047.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_048.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_049.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_050.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_051.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_052.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_053.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_054.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_055.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_056.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_057.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_058.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_059.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_060.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_061.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_062.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_063.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_064.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_065.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_066.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_067.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_068.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_069.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_070.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_071.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_072.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_073.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_074.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_075.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_076.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_077.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_078.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_079.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_080.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_081.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_082.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_083.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_084.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_085.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_086.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_087.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_088.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_089.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_090.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_091.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_092.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_093.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_094.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_095.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_096.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_097.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_098.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_099.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_100.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_101.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_102.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_103.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_104.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_105.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_106.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_107.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_108.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_109.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_110.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_111.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_112.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_113.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_114.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_115.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_116.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_117.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_118.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_119.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_120.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_121.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_122.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_123.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_124.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_125.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_126.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_127.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_128.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_129.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_130.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_131.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_132.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_133.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_134.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_135.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_136.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_137.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_138.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_139.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_140.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_141.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_142.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_143.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_144.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_145.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_146.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_147.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_148.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_149.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_150.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_151.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_152.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_153.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_154.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_155.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_156.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_157.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_158.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_159.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_160.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_161.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_162.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_163.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_164.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_165.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_166.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_167.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_168.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_169.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_170.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_171.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_172.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_173.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_174.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_175.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_176.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_177.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_178.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_179.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_180.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_181.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_182.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_183.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_184.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_185.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_186.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_187.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_188.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_189.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_190.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_191.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_192.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_193.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_194.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_195.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_196.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_197.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_198.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_199.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_200.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_201.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_202.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_203.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_204.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_205.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_206.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_207.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_208.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_209.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_210.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_211.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_212.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_213.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_214.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_215.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_216.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_217.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_218.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_219.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_220.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_221.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_222.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_223.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_224.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_225.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_226.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_227.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_228.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_229.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_230.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_231.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_232.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_233.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_234.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_235.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_236.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_237.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_238.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_239.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_240.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_241.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_242.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_243.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_244.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_245.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_246.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_247.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_248.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_249.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_250.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_251.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_252.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_253.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_254.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_255.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_256.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_257.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_258.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_259.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_260.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_261.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_262.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_263.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_264.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_265.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_266.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_267.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_268.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_269.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_270.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_271.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_272.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_273.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_274.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_275.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_276.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_277.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_278.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_279.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_280.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_281.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_282.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_283.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_284.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_285.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_286.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_287.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_288.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_289.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_290.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_291.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_292.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_293.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_294.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_295.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_296.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_297.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_298.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_299.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_300.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_301.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_302.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_303.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_304.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_305.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_306.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_307.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_308.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_309.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_310.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_311.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_312.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_313.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_314.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_315.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_316.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_317.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_318.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_319.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_320.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_321.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_322.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_323.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_324.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_325.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_326.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_327.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_328.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_329.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_330.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_331.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_332.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_333.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_334.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_335.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_336.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_337.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_338.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_339.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_340.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_341.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_342.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_343.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_344.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_345.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_346.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_347.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_348.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_349.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_350.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_351.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_352.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_353.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_354.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_355.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_356.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_357.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_358.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_359.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_360.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_361.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_362.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_363.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_364.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_365.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_366.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_367.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_368.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_369.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_370.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_371.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_372.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_373.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_374.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_375.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_376.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_377.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_378.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_379.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_380.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_381.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_382.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_383.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_384.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_385.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_386.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_387.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_388.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_389.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_390.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_391.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_392.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_393.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_394.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_395.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_396.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_397.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_398.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_399.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_400.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_401.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_402.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_403.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_404.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_405.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_406.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_407.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_408.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_409.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_410.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_411.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_412.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_413.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_414.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_415.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_416.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_417.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_418.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_419.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_420.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_421.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_422.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_423.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_424.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_425.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_426.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_427.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_428.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_429.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_430.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_431.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_432.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_433.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_434.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_435.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_436.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_437.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_438.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_439.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_440.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_441.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_442.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_443.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_444.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_445.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_446.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_447.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_448.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_449.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_450.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_451.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_452.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_453.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_454.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_455.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_456.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_457.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_458.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_459.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_460.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_461.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_462.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_463.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_464.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/guest_modules_synth.o",
+      "OODLE=1",
+      "HEAP=1",
+      "RENDER_STATS=1",
+      "IO_HLE=1",
+      "EXTRA_CFLAGS=-DLIFT_YIELD_QUOTA=4096",
+      "HOST_ROOT=/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1"
+    ],
+    "rc": 0,
+    "elapsed_s": 19.913481602999923,
+    "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+    "linker": "aarch64-linux-gnu-ld.bfd",
+    "corpus_count": 466,
+    "map_sha256": "b56f6a6f99d943f652a1d9d3ad34f628436ce5313cdaa119e26c8e4e999c9df9",
+    "exe_sha256": "2f973dfca088e43926e186fec352010904d915eba5f057b9d409725f88f25716",
+    "mock_rebuild_command": [
+      "make",
+      "-j2",
+      "all",
+      "BUILD=/home/icasula/e1-step2-integration-evidence/game-gate/mock-build",
+      "ARTIFACT_ROOT=/home/icasula/e1-step2-integration-evidence/game-gate/artifacts",
+      "CORPUS=/home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_000.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_001.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_002.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_003.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_004.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_005.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_006.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_007.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_008.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_009.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_010.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_011.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_012.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_013.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_014.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_015.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_016.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_017.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_018.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_019.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_020.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_021.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_022.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_023.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_024.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_025.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_026.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_027.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_028.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_029.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_030.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_031.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_032.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_033.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_034.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_035.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_036.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_037.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_038.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_039.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_040.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_041.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_042.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_043.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_044.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_045.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_046.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_047.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_048.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_049.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_050.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_051.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_052.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_053.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_054.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_055.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_056.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_057.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_058.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_059.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_060.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_061.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_062.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_063.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_064.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_065.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_066.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_067.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_068.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_069.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_070.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_071.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_072.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_073.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_074.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_075.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_076.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_077.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_078.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_079.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_080.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_081.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_082.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_083.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_084.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_085.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_086.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_087.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_088.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_089.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_090.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_091.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_092.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_093.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_094.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_095.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_096.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_097.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_098.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_099.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_100.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_101.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_102.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_103.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_104.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_105.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_106.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_107.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_108.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_109.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_110.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_111.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_112.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_113.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_114.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_115.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_116.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_117.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_118.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_119.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_120.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_121.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_122.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_123.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_124.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_125.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_126.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_127.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_128.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_129.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_130.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_131.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_132.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_133.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_134.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_135.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_136.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_137.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_138.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_139.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_140.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_141.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_142.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_143.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_144.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_145.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_146.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_147.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_148.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_149.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_150.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_151.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_152.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_153.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_154.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_155.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_156.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_157.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_158.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_159.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_160.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_161.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_162.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_163.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_164.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_165.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_166.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_167.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_168.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_169.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_170.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_171.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_172.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_173.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_174.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_175.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_176.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_177.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_178.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_179.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_180.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_181.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_182.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_183.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_184.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_185.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_186.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_187.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_188.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_189.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_190.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_191.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_192.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_193.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_194.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_195.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_196.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_197.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_198.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_199.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_200.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_201.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_202.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_203.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_204.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_205.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_206.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_207.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_208.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_209.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_210.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_211.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_212.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_213.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_214.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_215.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_216.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_217.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_218.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_219.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_220.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_221.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_222.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_223.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_224.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_225.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_226.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_227.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_228.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_229.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_230.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_231.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_232.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_233.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_234.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_235.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_236.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_237.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_238.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_239.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_240.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_241.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_242.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_243.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_244.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_245.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_246.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_247.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_248.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_249.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_250.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_251.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_252.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_253.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_254.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_255.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_256.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_257.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_258.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_259.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_260.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_261.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_262.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_263.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_264.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_265.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_266.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_267.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_268.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_269.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_270.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_271.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_272.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_273.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_274.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_275.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_276.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_277.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_278.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_279.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_280.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_281.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_282.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_283.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_284.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_285.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_286.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_287.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_288.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_289.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_290.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_291.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_292.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_293.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_294.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_295.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_296.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_297.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_298.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_299.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_300.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_301.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_302.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_303.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_304.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_305.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_306.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_307.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_308.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_309.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_310.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_311.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_312.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_313.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_314.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_315.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_316.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_317.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_318.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_319.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_320.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_321.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_322.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_323.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_324.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_325.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_326.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_327.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_328.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_329.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_330.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_331.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_332.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_333.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_334.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_335.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_336.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_337.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_338.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_339.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_340.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_341.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_342.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_343.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_344.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_345.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_346.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_347.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_348.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_349.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_350.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_351.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_352.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_353.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_354.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_355.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_356.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_357.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_358.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_359.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_360.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_361.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_362.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_363.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_364.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_365.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_366.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_367.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_368.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_369.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_370.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_371.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_372.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_373.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_374.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_375.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_376.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_377.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_378.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_379.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_380.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_381.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_382.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_383.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_384.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_385.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_386.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_387.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_388.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_389.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_390.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_391.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_392.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_393.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_394.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_395.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_396.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_397.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_398.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_399.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_400.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_401.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_402.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_403.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_404.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_405.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_406.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_407.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_408.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_409.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_410.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_411.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_412.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_413.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_414.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_415.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_416.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_417.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_418.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_419.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_420.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_421.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_422.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_423.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_424.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_425.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_426.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_427.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_428.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_429.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_430.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_431.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_432.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_433.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_434.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_435.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_436.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_437.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_438.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_439.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_440.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_441.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_442.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_443.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_444.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_445.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_446.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_447.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_448.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_449.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_450.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_451.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_452.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_453.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_454.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_455.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_456.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_457.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_458.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_459.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_460.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_461.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_462.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_463.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/code_464.o /home/icasula/e1-step2-integration-evidence/game-gate/corpus/guest_modules_synth.o",
+      "OODLE=1",
+      "HEAP=1",
+      "RENDER_STATS=1",
+      "IO_HLE=1",
+      "EXTRA_CFLAGS=-DLIFT_YIELD_QUOTA=4096",
+      "HOST_ROOT=/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1",
+      "VC_MOCK=1"
+    ],
+    "mock_rebuild_rc": 0,
+    "mock_exe_sha256": "a9cfb80f87628e34d6b6a7d4fe721a7ec8d4819ad90ef00ff35b45c0655584ef",
+    "final_runtime_sha256": {
+      "runtime/host/vc_dispatch_test.c": "44273ac31bfca2b9d3058f8051141d78e5e9a9081c30171cb1c24cc39228bcd7",
+      "runtime/host/loop_probe.c": "3515743d0e407357901b2a47d87140e1fa534ae9fbee5ba9690cbba26ef886aa",
+      "runtime/host/thread_probe.c": "2a365ef91eb3854b7520672583c364f8cff6ad94d89abc06501d9e474c793602",
+      "runtime/host/host_libc_patch.sed": "da1332608b164c9a585bf855e6f03baa4245a27daa87a723611ed0911a1e7c4e",
+      "runtime/host/core_probe.c": "ea2657a98359532f15987e7c95a0a5ee7bd5b685d53d867c748d8881eeea74e6",
+      "runtime/host/t1_progress.c": "577b5306fcac39f4b056808f76fa82ae2acc47210f9b86e8793d79429d74a737",
+      "runtime/host/sync_flag_probe.c": "afffde4daf05b53e61954284387743360166578d179f57366df51d2f34221956",
+      "runtime/host/sync_flag_probe.S": "3c07a8d0dc1c502781f3dd0eaf898f7dcaede04cedbeb4e1e76135c651b658bf",
+      "runtime/host/filelist_blob.S": "def39e9daeea775c5fcd33ff01dfb69cda6d8f0f014233af310dd5faae2dfe6f",
+      "runtime/host/test_heap.c": "fa0be8a90ad078484925b7fb6f33543633fa229a6a6a3b5d409f69a7972394b0",
+      "runtime/host/main.c": "dce326409e022d7ed588e91fc4c2dbafeb8c55da1cd40fd7639055a8b202319d",
+      "runtime/host/core_probe.S": "5c2bb334ae0cdc93e0c000808fb22578544de81ad983637264b8d42301db6b1d",
+      "runtime/host/host_timer_patch.sed": "98c21d9ff7be33ca90a5145656b4da479c18a9485c22e9bfb14fd3270e29e05c",
+      "runtime/host/test_io_hle.c": "185e2dc898f78e0804b3c32939d246e05dea11430acd7927952f784a67945d84",
+      "runtime/host/vc_dispatch_trampoline.S": "8acc77a1736a902c0227953af76d9a76844f1694b79d26ff891af1637f7747b3",
+      "runtime/host/loop_probe.S": "841ea63ae97f88ac9ae1da36c961e0db0383775761d07874b1bc46927fa065e5",
+      "runtime/host/core_probe_switch.c": "eec7d59ae93d66c3652dfb1b4d99da413d1796c772c74b17421bea490ac1d174",
+      "runtime/host/host_io_patch.sed": "907f3a3da7393ebb401589d6bf57df71ef1968b8664be33a26dc65ded10e477a",
+      "runtime/bare/threads.c": "4106f2a54fb8d30e89f2185920bd82fda20238a237fb06af0920f8723c92feda",
+      "runtime/bare/oodle_hle.S": "155acf36e0cf2227acbc56093f22224fa99fd0f89e65dc61c06e8bc19c51eb5e",
+      "runtime/bare/guest_bridge.S": "c8c09f7a54445119be856754e03ad6d672d680cf451de518393e40ff3c1e9c96",
+      "runtime/bare/probe.S": "5eed6bc46b807549abbc2820427f5758a33d0c04845820b7db8d6f64176bebb2",
+      "runtime/bare/guest_context.c": "30f46fb21400660dd54f8a381abe975da86bebff7f34897e7c13fbb024f4871f",
+      "runtime/bare/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+      "runtime/bare/guest_context_asm.h": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "runtime/bare/hle_call.h": "7dd123f9e75f2830a53a43ec0cd1415922b46399e2624ca54718eaa06e173a6d",
+      "runtime/bare/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+      "runtime/bare/oodle_selftest.S": "fd1918bbe2acd122b1457477884f089e3cf2453607da7ec0f6a130c10a7d11bb",
+      "runtime/bare/bink_yield.S": "ffa9a279427e67031b6fe357d30611cff00b11a88f65bc2aa66f725644f924ee",
+      "runtime/bare/lift_begin.S": "22cb6c54074d20dcb227cb974659784ec4a030bc3d93525f4943c62b9d2e4422",
+      "runtime/bare/libm_shims.c": "1c65b7b495c0f4fd5c5c649054cca2ede55f5f43030461f5e6ee72283cb9144a",
+      "runtime/bare/exceptions.S": "ee8079bed7e8f2b9718e02c01dc9fcce1a2c2a8359f0a441807e4769fa87b4eb",
+      "runtime/bare/guest_call.S": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+      "runtime/bare/trampoline.S": "c11edbbda6158d591751ef62acc8ad47e06b0d3f0cc8d00c9e36ccd89bd430a7",
+      "runtime/bare/runtime.c": "e1795d80a469cf3b2af07ee4ace85a4e19d44f3990b50a96445b698ad3a1565b",
+      "runtime/bare/pd3_entry.c": "e57e3c4146f021186229626bf32531c596bf185f5c12ede09f2e393daca6a6a4",
+      "runtime/bare/lift_end.S": "ac97cba857a8588e43c6f25b9ad23d59259ac582a6ffdf39082f79e3625cb93b",
+      "runtime/bare/guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+      "runtime/bare/filelist_blob.S": "cc04a5054b24875153323f2f531f0426b26d20ada99b2848dff84688f9aab6bb",
+      "runtime/bare/heapwatch.c": "7f666275eb8d40e0b76bb7331398529b0c6e9901d0ae020029043e24cceaa283",
+      "runtime/bare/dispatch_guest.S": "87ce9151dbf037d6c942dfa3236f574532a4d768c25af906b50df9035685a3ea",
+      "runtime/bare/toc_blob.S": "7038eecc6aab81a3aab6364769d2e326365a3e769bffdb0933ce528f264a765b",
+      "runtime/bare/test_isolated.c": "4c026ef7c0e3cad75cee139f5de7a683c668a4ce7239ea2b8f089642e1a35239",
+      "runtime/bare/oodle_hle.c": "8e156911ae1fe7b32354fff6152d4fd78ff4ffef273facf470ea22a52a637044",
+      "runtime/bare/libc_shims.c": "9c0b6a21279cb72c4ec4518233275e595432c04dee92ca8ddef13b578c54ec53",
+      "runtime/bare/image_blob.S": "8456e3f13c47219223b1d14dfb12ae5ca78beb6e43a604d8455c84b7f56ded03",
+      "runtime/bare/hle_service_locks.h": "241de629492dbe1cc176d54bf8140282366299d2b6141edea5ad7767019f5268",
+      "runtime/bare/threads.S": "461e28551cbe4538fa37adcef69f4f03e58f2500288e0439f5dbe34f9104daf5",
+      "runtime/vfs/me1_guest_files.h": "7dd40f33d70c0f5f2b2d986bcdf957676ae37ac0af354a255ea41b68ed08d48e",
+      "runtime/vfs/me1_vfs.h": "fc2065ddd13853ce7d81db882301434540b787683f4c909b4fa69aa656b1e16f",
+      "runtime/vfs/me1_io_host.c": "b8a29f294fa2c7e845d9f803577574d2718178ea2c84e6a92d44f33e66846b7f",
+      "runtime/vfs/me1_io.h": "14c4c7144a5d3402dfe397e7d55e148cb20fad4802a457fe31a3822ad9bdc3c9",
+      "runtime/vfs/me1_guest_files.c": "b35a64bc70f84f2b11309ae38d2dae2d4e62b4d4978a1eb3e4e829aa19f0f47f",
+      "runtime/vfs/me1_vfs.c": "2bb5a4137553275e67ef4e3bcbffb6d5ff75c1279a929aa2207033b5be363f1e",
+      "runtime/vfs/me1_io_switch.c": "a14b89676df7a27449a87938bc6ac35cc7b10c0eea8fba4224475b8671890195",
+      "runtime/switch/test/test_movie_fallback.c": "1661483046f5b63248afc8f85f96daef1e7ff611bbf2745862bc2d108764fce7",
+      "runtime/switch/test/test_gnm_submit_flip.c": "3420787927a0191fb7256772703751141a3622009ba54b2b0ffbbbabc1d480af",
+      "runtime/switch/test/test_equeue.c": "70be8f79ddb94efd67b949d1ffc7f0d3784667e8679feba368d48092a04e078a",
+      "runtime/switch/test/test_pm4_queue.c": "a97b1274e6c4fdca84a6f6bffadb2caa9e702e86a49ca4f6a578ecc144613850",
+      "runtime/switch/test/test_render_job.c": "aea96ff379bfe20e1016710f5c1b2d785b08403d270a97b3d0af85d8a653d912",
+      "runtime/switch/test/test_videoout.c": "4d4a9427b6e067b086d427cf4a80b0fe10b7138455d10d3d6f7b712a85adf285",
+      "runtime/switch/test/test_pm4_videoout.c": "1c844347b1738f756bac24fb4816073fb9c043afd2514453258a903c86fff769",
+      "runtime/switch/test/win_compat.h": "427c87c109bc3fb4980ea4ae22cd2e56123118dcd8331347244a8c3c6e40355c",
+      "runtime/switch/test/test_pm4_submit_oom.c": "31ea0cc1a3ea9f5420b625e89d3db989058c1116d00e970688aa340f966cb1fc",
+      "runtime/switch/test/test_fs_guard.c": "727bdea4e0c1696ad7af58d9ec45853e4725d3b005a91945acc650654d70a012",
+      "runtime/switch/build-runtime-lift/lift_table_meta.h": "3c90bdf6e1a75fbb1b22de606e126fc381b20ac88d4cebd63cf5fbb85fe227b4",
+      "runtime/switch/build-runtime-lift/lift_table.c": "81e271d05e90cd018c69bb4449d05c1f83472c0bc79e0bfd604d0a5348aaa014",
+      "runtime/switch/source/lift_videocore_invalidate.h": "7b69a42b3fc9a4cd926f7c1cbc37f43dc68cd12e52e5e06b53888fe663d2bc45",
+      "runtime/switch/source/lift_fast_libc.c": "8c401aca06973b7f87dda4cffbf2f0891d2786c86dec401f4c342ae8b1168ca1",
+      "runtime/switch/source/lift_videocore_bridge.h": "62ce067e55e4ec67a1bfb412220933dd120f8ef2bc3cc74e09ea1cdd2f780293",
+      "runtime/switch/source/lift_pm4_queue.c": "f30136781b03db9e1841b9f1af924f4c5e799359e37beadc90f096fecdfc9cf9",
+      "runtime/switch/source/lift_heap_core.c": "aae75017d716715d91bf63952c02ed8401b7d05a6190bd4197391f13691e00dd",
+      "runtime/switch/source/ouncevk_channel_tap.h": "875119d3346bc0ea0031ca2458ae4a3b7e61f67c979939e86dc3aef89f7dc80f",
+      "runtime/switch/source/ouncevk_channel_tap.c": "a8ffee349c453f259dfd5baea6a009ddc7f819033cb9c01166460bd67148e336",
+      "runtime/switch/source/lift_render_job.c": "67b2cc45e5154f8619b18710794c4ca46372e062ba793a2f2077d3cdb18e858f",
+      "runtime/switch/source/lift_sync.c": "b0d0f1a920f4a71af3237225d2549b743b3293ef3153f95ae58f84f935912e50",
+      "runtime/switch/source/lift_threads.c": "8afa16af0afa6d0718b5803eaab61fe88c8d438e64d335f40f731e177a8d370c",
+      "runtime/switch/source/lift_videocore_bridge.c": "94e12e0cd23fb2b69702dc657817ca5d114be17c793bab3f852585eb7316edfb",
+      "runtime/switch/source/lift_trace_ring.h": "d764fe3468d53c794aacc9c9e2630809eae17fc4ca72820d788fbd671309df30",
+      "runtime/switch/source/lift_ceiling.h": "cd2a697a7942d3920309e759efd6de628dd820911f0c4cfa58221ce42dcdf4e7",
+      "runtime/switch/source/overlay.c": "90136c41f4bf5d8f8633ee723d0cb8477e94e7f347b0596029f0d39612c89f39",
+      "runtime/switch/source/lift_trace_stats.h": "515d1dcc4cea923cf331c0d255cafcb058844ce28634bc4834f92111add659df",
+      "runtime/switch/source/lift_diag.h": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+      "runtime/switch/source/lift_videocore_stubs.c": "95a2710161001d7fb1530ce40318e1c54a420aba0bb36e32db65702876e6664f",
+      "runtime/switch/source/lift_probe.c": "891d682ba7bcf5bb851d99b0b9a8297b4e841dcb95035760bf34e83ab6b95795",
+      "runtime/switch/source/lift_sync.h": "00fdc041e74b9b0d814785980d8adcb5a97a96c85a0c31d9c025a081f3aed4b4",
+      "runtime/switch/source/lift_hle_platform.c": "908c158d9a6dac4a59d9221b29a766b6d769a630e02d57b82783cbe0c462e7a9",
+      "runtime/switch/source/lift_heap_core.h": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c",
+      "runtime/switch/source/io_probe.c": "944cc6b66fb654bdee84b4661fdb75a5b62c3223865ebc6cf60e26253997be60",
+      "runtime/switch/source/lift_hle_observer_impl.h": "181cafbcdf8135234b28f740658afd5fed7200a8deeca3f3bcffa661b9fe884a",
+      "runtime/switch/source/replay_nro.c": "71b4072e9d3b08d55768ee4467aab3ee1673c6e25f73a0835b69f11f36404297",
+      "runtime/switch/source/lift_helper.S": "2f34686c401b46181576ad2728cd7ea94f76976dab22212ece5ec5fbac2a5f9e",
+      "runtime/switch/source/lift_job_memory.c": "dfc0c41a1316a6f23cd895358b9a9c0cf95c54b51057b322905b46f2119853c9",
+      "runtime/switch/source/lift_gfx.c": "bd8757ca7563d74c5e841a16e376f0e30d238c3037233487272b940769068317",
+      "runtime/switch/source/lift_fs_guard.c": "21a963280534688a05f31f785448c215f922e358e00fc73cfd1a313e50a5fc53",
+      "runtime/switch/source/lift_vc_mock.c": "5025e0139c2c8147334bbd297881b9c7f4e8e9ce06cbbf765debfa6a4e74006f",
+      "runtime/switch/source/lift_hle_io.h": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f",
+      "runtime/switch/source/lift_ceiling.c": "9160ece65ea338c790f233747834b33177e9ad245ec564fbd5d21c92a9a7ab26",
+      "runtime/switch/source/lift_guest_arena.c": "6246c8d33472d50ff5f0a77b8e7ceba435eb2302f949d324f8ccd7c779f81c67",
+      "runtime/switch/source/lift_cpu_fault.h": "9f04a97adae53a4ee350343a6486673147660e3aac84ad052a66156a4333a5be",
+      "runtime/switch/source/lift_placeholders.c": "1e0412c73158d569f1f75bd0eed0ef9fa871c94c6380550963664c05d768e28c",
+      "runtime/switch/source/pad.c": "ebd636bece8ee85582189aef0f80950fec5143dfa1bd93046f921f8c8b9171d9",
+      "runtime/switch/source/runtime.c": "75250ffb6193f2a6b10778dc1ea108c66753adc58bb8c99d8cd988edc9510d34",
+      "runtime/switch/source/lift_hle_observer.h": "0e164bbc40d99f41e0092f3a6d1e5e3f6d63eeac7d6902cea9f6b04ac3e2e56e",
+      "runtime/switch/source/crash_report.c": "3218d1190831fe474331ee39723fe211860baac83b40c37dc5086e5a139e6050",
+      "runtime/switch/source/lift_videoout.c": "1723d363c6cde4e1738d4ad8c845c275beeec1dcf27adbfcb212ed8ccbad560a",
+      "runtime/switch/source/lift_render_job.h": "6cb3087ed61cd308dd613044a8c89e6683203198470d850a326e6c5155f70883",
+      "runtime/switch/source/lift_equeue.c": "57f6b403bf1c043b65913c94101903f356f0fb3769d7b1c1fd1c5f25f1a7e42e",
+      "runtime/switch/source/lift_call.S": "8ff547acbf6d4f19e8613d1288b6653d38b505a6f77c402840b19a9e818c4f40",
+      "runtime/switch/source/lift_perf.c": "8a2823470e6a09557a83175aa58a6829a8105aeddddb55f38193bb58b0417fa6",
+      "runtime/switch/source/overlay.h": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19",
+      "runtime/switch/source/lift_guest_arena.h": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac",
+      "runtime/switch/source/lift_cpu_fault.c": "613e93bfe2d7adc44c82467e8f885437c352234221d0770d0f7b6116a42166d8",
+      "runtime/switch/source/jit.c": "bc6bd4563467e4bb13e12d96614db8bd33f94677802f384cb502ef1eb146c80b",
+      "runtime/switch/source/lift_videocore_abi.h": "64b5fbbb055062e69029dfd34af8e6608749430afb34a5634ef8d5f9c67465a2",
+      "runtime/switch/source/nro_filelist.S": "5954d0f82b600ac0983ff66f28ab105b6f064e6f2bae1de145683388df7628cd",
+      "runtime/switch/source/main.c": "29ea13d3e26faabdec5232245cf9d052782a718dc2384ee77fb98bc02b0c24c8",
+      "runtime/switch/source/lift_spin_yield.S": "584e7fa3b83e97e27803aee1af9ae8b834d1d5deebd9b1ca952b9f5f01171ac2",
+      "runtime/switch/source/runtime_lift_min3.c": "7f76a61a4be2c7804b53ab9793b56745f067d0e7817f5967232c1d38265954d5",
+      "runtime/switch/source/lift_dispatch.c": "3bbd671eb067c3ba494f12516ad6b96ac45ae2d8222e6d1e00d790aadf254ae1",
+      "runtime/switch/source/overlay_font8x8.h": "49d8df366296b203ca3211bc0672cf2a762135bf12710735b6292756b19dffd5",
+      "runtime/switch/source/lift_hle_io.c": "334efd506bbe7745a40fa9abed1b0efd97abbe7fbc0c4f4514c8cf75b71f8d95",
+      "runtime/switch/source/lift_nro_io.c": "a70db9061ab2b0a85a75cd4f3d011b5518954218f14964187fdf67dcd9cb99e7",
+      "runtime/switch/source/lift_job_memory.h": "d52358ae573c042c43c2a8a88bc15d68a478b13f5a0056af52ec9e6c590f0e6b",
+      "runtime/switch/source/lift_pm4_queue.h": "1aa68bc7e8c09612570cb48c22ee67a120369fe11f95b7338097186c4c160160",
+      "runtime/switch/source/runtime_lift.c": "7ce56f2e47dff2d7699da32aaee9811980faae48675287ab315ead5fd1ee3b3d",
+      "runtime/switch/source/runtime_lift_min.c": "7a6bf2ffd6dee246f76879a7f5bc118ae236e6dca14e27889c8c3b4404a3f8b8",
+      "runtime/switch/source/lift_dispatch_support.S": "2f8600d66973a89cf9fc162728d33f327b879b3f762887a320f26eae3c0c1959",
+      "runtime/switch/source/lift_hle_oodle.c": "c84036c13b85ff35779d6fa981bf85b654d1fb2f8733d5dd3432aed021c986c3",
+      "runtime/switch/source/present.c": "341c818fd33af060d2077201ef04ad58b213c28b4dc9d77f47149501fb575247",
+      "runtime/switch/source/lift_heap.c": "037168a9749e6e7d9811538332d44bd44020fcfb5e2c8f15010f3a34bf9b6de0",
+      "runtime/switch/source/vkdiag.c": "bc8e682ffc1f5716e50a5fb7cdc9983a8ca41272927f485924d5c1b5cf28c6ae",
+      "runtime/switch/test/fp_fibers/probe.c": "1b325af1eaa96e1cf80a67aeb004dab933728acc12aa1ae9cdb13e5cfe624220",
+      "runtime/switch/test/fp_fibers/caller.S": "242fe8aa1a5f95b1ca513c355f9cfd42d2cc635ef6cea9c455161dc1b5423d49",
+      "runtime/host/include/switch.h": "bee9d19a891f6064673d1584241c2101279e3c6bfa2cedc5b66209b4f026e6cc",
+      "runtime/bare/ooz/stdafx.h": "93de1ef89d5e22c241a80ae5e988ac06e580b2c5667fd06aa95a4baef496338f",
+      "runtime/bare/gnm/gnm_init_seq.h": "f2716dd299884f2091fd5ecd7961e81d19a2340c7642516e16b516388ed5c221",
+      "runtime/bare/gnm/gnm_driver.c": "f17e77f9a4f0cfb1503a8ad1721430a557025372c21ea07138cf12375e844816"
+    },
+    "dependency_only_revision": "e61842b61eb2ddd36e7ccf2dba7002deb9ca3011"
+  },
+  "runtime_source_sha256": {
+    "runtime/bare/hle_service_locks.h": "241de629492dbe1cc176d54bf8140282366299d2b6141edea5ad7767019f5268",
+    "runtime/bare/libc_shims.c": "9c0b6a21279cb72c4ec4518233275e595432c04dee92ca8ddef13b578c54ec53",
+    "runtime/host/Makefile": "8d59663bca55448f95f8c5f262eecd8d42e425f115ee6441ae88dd77813ab8d3",
+    "runtime/switch/Makefile.runtime-lift": "d9afec399a2625879495942d7423a46a6932845e05ad7b7453262e18568ae8ba",
+    "runtime/switch/source/lift_equeue.c": "57f6b403bf1c043b65913c94101903f356f0fb3769d7b1c1fd1c5f25f1a7e42e",
+    "runtime/switch/source/lift_heap.c": "037168a9749e6e7d9811538332d44bd44020fcfb5e2c8f15010f3a34bf9b6de0",
+    "runtime/switch/source/lift_heap_core.h": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c",
+    "runtime/switch/source/lift_nro_io.c": "a70db9061ab2b0a85a75cd4f3d011b5518954218f14964187fdf67dcd9cb99e7",
+    "runtime/switch/source/lift_pm4_queue.c": "f30136781b03db9e1841b9f1af924f4c5e799359e37beadc90f096fecdfc9cf9",
+    "runtime/switch/source/lift_render_job.c": "67b2cc45e5154f8619b18710794c4ca46372e062ba793a2f2077d3cdb18e858f",
+    "runtime/switch/source/lift_render_job.h": "6cb3087ed61cd308dd613044a8c89e6683203198470d850a326e6c5155f70883",
+    "runtime/switch/source/lift_sync.c": "b0d0f1a920f4a71af3237225d2549b743b3293ef3153f95ae58f84f935912e50",
+    "runtime/switch/source/lift_sync.h": "00fdc041e74b9b0d814785980d8adcb5a97a96c85a0c31d9c025a081f3aed4b4",
+    "runtime/switch/source/lift_threads.c": "8afa16af0afa6d0718b5803eaab61fe88c8d438e64d335f40f731e177a8d370c",
+    "runtime/switch/source/lift_videocore_bridge.c": "94e12e0cd23fb2b69702dc657817ca5d114be17c793bab3f852585eb7316edfb",
+    "runtime/switch/source/lift_videoout.c": "1723d363c6cde4e1738d4ad8c845c275beeec1dcf27adbfcb212ed8ccbad560a"
+  },
+  "lock_contracts": [
+    {
+      "name": "host-mutex_cond",
+      "rc": 0,
+      "expected": 0,
+      "exe_sha256": "cd89b39a154015e54d1ef497c2caf5a02e0913ad6a7b53b4c6fcb7dcd146fd0f",
+      "compile": [
+        "gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/mutex_cond.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-mutex_cond"
+      ],
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-mutex_cond"
+      ]
+    },
+    {
+      "name": "host-mutex_cond-rank",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "exe_sha256": "cd89b39a154015e54d1ef497c2caf5a02e0913ad6a7b53b4c6fcb7dcd146fd0f",
+      "compile": [
+        "gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/mutex_cond.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-mutex_cond"
+      ],
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-mutex_cond",
+        "rank"
+      ]
+    },
+    {
+      "name": "host-mutex_cond-yield",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "exe_sha256": "cd89b39a154015e54d1ef497c2caf5a02e0913ad6a7b53b4c6fcb7dcd146fd0f",
+      "compile": [
+        "gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/mutex_cond.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-mutex_cond"
+      ],
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-mutex_cond",
+        "yield"
+      ]
+    },
+    {
+      "name": "host-mutex_cond-cond",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "exe_sha256": "cd89b39a154015e54d1ef497c2caf5a02e0913ad6a7b53b4c6fcb7dcd146fd0f",
+      "compile": [
+        "gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/mutex_cond.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-mutex_cond"
+      ],
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-mutex_cond",
+        "cond"
+      ]
+    },
+    {
+      "name": "host-subsystems",
+      "rc": 0,
+      "expected": 0,
+      "exe_sha256": "ae3eaf2324457824177c11d1bc658552a6180df52881d6aa628829b475643a70",
+      "compile": [
+        "gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/subsystems.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap_core.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_equeue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_render_job.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_pm4_queue.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-subsystems"
+      ],
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-subsystems"
+      ]
+    },
+    {
+      "name": "host-videoout",
+      "rc": 0,
+      "expected": 0,
+      "exe_sha256": "eb8638b6d14900e3df4571ca9b5aa9e61d514f06440b2e5d605a978e7e50336c",
+      "compile": [
+        "gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-DLIFT_VIDEOOUT_TEST",
+        "/home/icasula/e1-step2-integration/runtime/switch/test/test_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-videoout"
+      ],
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-videoout"
+      ]
+    },
+    {
+      "name": "host-equeue",
+      "rc": 0,
+      "expected": 0,
+      "exe_sha256": "67e7b23a96b22ae8f33c96c99a56722df653ba298d08234def7ff9ac632de35a",
+      "compile": [
+        "gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-DLIFT_VIDEOOUT_TEST",
+        "/home/icasula/e1-step2-integration/runtime/switch/test/test_equeue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_equeue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-equeue"
+      ],
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-equeue"
+      ]
+    },
+    {
+      "name": "host-pm4",
+      "rc": 0,
+      "expected": 0,
+      "exe_sha256": "d27b2677feaa4bc1df79f8debf353ddffe78ee21f4d60ae300458a263adfb7af",
+      "compile": [
+        "gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-DLIFT_PM4_TEST",
+        "/home/icasula/e1-step2-integration/runtime/switch/test/test_pm4_queue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_pm4_queue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-pm4"
+      ],
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-pm4"
+      ]
+    },
+    {
+      "name": "host-render_job",
+      "rc": 0,
+      "expected": 0,
+      "exe_sha256": "feb1bfac3f577a1f72d246015a15d1ce3dba2a3a28384851135910433add7a49",
+      "compile": [
+        "gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "/home/icasula/e1-step2-integration/runtime/switch/test/test_render_job.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_render_job.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-render_job"
+      ],
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-render_job"
+      ]
+    },
+    {
+      "name": "host-negative-retained-pm4",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "exe_sha256": "955deded07033310d7549d3655faf551ba947cf55df653663dd989054e7d691a",
+      "compile": [
+        "gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/subsystems.c",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/retained-pm4.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap_core.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_equeue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_render_job.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-negative-retained-pm4"
+      ],
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-negative-retained-pm4"
+      ]
+    },
+    {
+      "name": "host-negative-retained-heap-top",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "exe_sha256": "f28b80ac105bfe453b7661bb04567beff2e1a670f642aebbc41eede71b45e29f",
+      "compile": [
+        "gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/subsystems.c",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/retained-heap-top.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap_core.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_equeue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_render_job.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_pm4_queue.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-negative-retained-heap-top"
+      ],
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-negative-retained-heap-top"
+      ]
+    },
+    {
+      "name": "host-negative-retained-heap-notify",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "exe_sha256": "b97094d943dd17a51fa3b2adf374d416469d82035061024417caacd421f53717",
+      "compile": [
+        "gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/subsystems.c",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/retained-heap-notify.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap_core.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_equeue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_render_job.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_pm4_queue.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-negative-retained-heap-notify"
+      ],
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/host-negative-retained-heap-notify"
+      ]
+    },
+    {
+      "name": "aarch64-mutex_cond",
+      "rc": 0,
+      "expected": 0,
+      "exe_sha256": "e7156f4e693e7d284f4c4cb85f97dfe035dffee5d595d1e21537733e5f9d073c",
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-static",
+        "-no-pie",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/mutex_cond.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-mutex_cond"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-mutex_cond"
+      ]
+    },
+    {
+      "name": "aarch64-mutex_cond-rank",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "exe_sha256": "e7156f4e693e7d284f4c4cb85f97dfe035dffee5d595d1e21537733e5f9d073c",
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-static",
+        "-no-pie",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/mutex_cond.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-mutex_cond"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-mutex_cond",
+        "rank"
+      ]
+    },
+    {
+      "name": "aarch64-mutex_cond-yield",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "exe_sha256": "e7156f4e693e7d284f4c4cb85f97dfe035dffee5d595d1e21537733e5f9d073c",
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-static",
+        "-no-pie",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/mutex_cond.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-mutex_cond"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-mutex_cond",
+        "yield"
+      ]
+    },
+    {
+      "name": "aarch64-mutex_cond-cond",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "exe_sha256": "e7156f4e693e7d284f4c4cb85f97dfe035dffee5d595d1e21537733e5f9d073c",
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-static",
+        "-no-pie",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/mutex_cond.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-mutex_cond"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-mutex_cond",
+        "cond"
+      ]
+    },
+    {
+      "name": "aarch64-subsystems",
+      "rc": 0,
+      "expected": 0,
+      "exe_sha256": "8694a02fc8985016ccc9a46d29f6e9909e58679eb90ab232241b112d58b0cfcd",
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-static",
+        "-no-pie",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/subsystems.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap_core.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_equeue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_render_job.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_pm4_queue.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-subsystems"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-subsystems"
+      ]
+    },
+    {
+      "name": "aarch64-videoout",
+      "rc": 0,
+      "expected": 0,
+      "exe_sha256": "22f199e4badae2ea5a96c6137ae521649708549a1b669571e7105a460d216083",
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-static",
+        "-no-pie",
+        "-DLIFT_VIDEOOUT_TEST",
+        "/home/icasula/e1-step2-integration/runtime/switch/test/test_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-videoout"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-videoout"
+      ]
+    },
+    {
+      "name": "aarch64-equeue",
+      "rc": 0,
+      "expected": 0,
+      "exe_sha256": "54441794a73fbc237ade25d474f3420a396231d726ed37925571bb0e37e27162",
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-static",
+        "-no-pie",
+        "-DLIFT_VIDEOOUT_TEST",
+        "/home/icasula/e1-step2-integration/runtime/switch/test/test_equeue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_equeue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-equeue"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-equeue"
+      ]
+    },
+    {
+      "name": "aarch64-pm4",
+      "rc": 0,
+      "expected": 0,
+      "exe_sha256": "b40038a041445d626490fb21a7fcbef68778eae565af19275e014fe49d623555",
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-static",
+        "-no-pie",
+        "-DLIFT_PM4_TEST",
+        "/home/icasula/e1-step2-integration/runtime/switch/test/test_pm4_queue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_pm4_queue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-pm4"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-pm4"
+      ]
+    },
+    {
+      "name": "aarch64-render_job",
+      "rc": 0,
+      "expected": 0,
+      "exe_sha256": "dcbcce8627b806750f7d33baefe2d0ae70f7cbfe049a80718a96229ba78788ca",
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-static",
+        "-no-pie",
+        "/home/icasula/e1-step2-integration/runtime/switch/test/test_render_job.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_render_job.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-render_job"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-render_job"
+      ]
+    },
+    {
+      "name": "aarch64-negative-retained-pm4",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "exe_sha256": "522169251036f907c4bf02aa8dad0ce95d2e0f096375c0ab895104221e66a94f",
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-static",
+        "-no-pie",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/subsystems.c",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/retained-pm4.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap_core.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_equeue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_render_job.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-negative-retained-pm4"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-negative-retained-pm4"
+      ]
+    },
+    {
+      "name": "aarch64-negative-retained-heap-top",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "exe_sha256": "a48d8bdfebce097aaab4cd93435c80b6b2bb3f581f9eb4b037c9d771a442f0a9",
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-static",
+        "-no-pie",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/subsystems.c",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/retained-heap-top.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap_core.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_equeue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_render_job.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_pm4_queue.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-negative-retained-heap-top"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-negative-retained-heap-top"
+      ]
+    },
+    {
+      "name": "aarch64-negative-retained-heap-notify",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "exe_sha256": "0fab1816da26ec39886b9de4138a1e5085d0308ae7a1822f75c30cd42c9f1609",
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "-O2",
+        "-g",
+        "-DLIFT_SYNC_CHECKS",
+        "-DME1_HOST_BENCH",
+        "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+        "-static",
+        "-no-pie",
+        "/home/icasula/e1-step2-integration/tests/lift_sync/subsystems.c",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/retained-heap-notify.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap_core.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_equeue.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_render_job.c",
+        "/home/icasula/e1-step2-integration/runtime/switch/source/lift_pm4_queue.c",
+        "-o",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-negative-retained-heap-notify"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/locks-v3/aarch64-negative-retained-heap-notify"
+      ]
+    }
+  ],
+  "service_contracts": [
+    {
+      "arch": "host",
+      "name": "services",
+      "rc": 0,
+      "expected": 0,
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-services"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "held-scePthreadJoin",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-services",
+        "scePthreadJoin"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "held-sceKernelWaitSema",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-services",
+        "sceKernelWaitSema"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "held-scePthreadMutexLock",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-services",
+        "scePthreadMutexLock"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "held-scePthreadCondWait",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-services",
+        "scePthreadCondWait"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "held-sceKernelWaitEventFlag",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-services",
+        "sceKernelWaitEventFlag"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "held-sceKernelUsleep",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-services",
+        "sceKernelUsleep"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "held-__cxa_guard_acquire",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-services",
+        "__cxa_guard_acquire"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "retained-service",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-retained-service"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "unlocked-fd-lifetime",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-unlocked-fd"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "threads",
+      "rc": 0,
+      "expected": 0,
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-threads"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "threads-held-join",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-threads",
+        "join"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "threads-held-wait",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-threads",
+        "wait"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "threads-held-yield",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-threads",
+        "yield"
+      ]
+    },
+    {
+      "arch": "host",
+      "name": "locking-sampler",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "/home/icasula/e1-step2-integration-evidence/services/host-locking-sampler"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "services",
+      "rc": 0,
+      "expected": 0,
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-services"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-scePthreadJoin",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-services",
+        "scePthreadJoin"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-sceKernelWaitSema",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-services",
+        "sceKernelWaitSema"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-scePthreadMutexLock",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-services",
+        "scePthreadMutexLock"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-scePthreadCondWait",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-services",
+        "scePthreadCondWait"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-sceKernelWaitEventFlag",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-services",
+        "sceKernelWaitEventFlag"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-sceKernelUsleep",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-services",
+        "sceKernelUsleep"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "held-__cxa_guard_acquire",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-services",
+        "__cxa_guard_acquire"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "retained-service",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-retained-service"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "unlocked-fd-lifetime",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-unlocked-fd"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "threads",
+      "rc": 0,
+      "expected": 0,
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-threads"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "threads-held-join",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-threads",
+        "join"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "threads-held-wait",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-threads",
+        "wait"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "threads-held-yield",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-threads",
+        "yield"
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "name": "locking-sampler",
+      "rc": -6,
+      "expected": "SIGABRT",
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-step2-integration-evidence/services/aarch64-locking-sampler"
+      ]
+    }
+  ],
+  "unit_commands": [
+    {
+      "command": [
+        "python3",
+        "tests/service_locks/run.py",
+        "/home/icasula/e1-step2-integration-evidence/services",
+        "--wait-free"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/hle_reentry/run.py",
+        "/home/icasula/e1-step2-integration-evidence/reentry",
+        "/home/icasula/e1-step2-integration-evidence/game-gate/artifacts/out/codex-imports/final"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/spin_yield/run_contract.py",
+        "/home/icasula/e1-step2-integration-evidence/spin"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "bash",
+        "tests/e2_videocore_bridge/run_requirements.sh",
+        "/home/icasula/e1-step2-integration-evidence/vc-requirements"
+      ],
+      "rc": 0
+    }
+  ],
+  "sdk": {
+    "sdk-subsystems": [
+      {
+        "name": "lift_sync",
+        "source_sha256": "b0d0f1a920f4a71af3237225d2549b743b3293ef3153f95ae58f84f935912e50",
+        "object_sha256": "278e5b72b5b8eb13a2241cfea3c72b140597935dcd3895198955dab459a98669",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/lift_sync.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": ""
+      },
+      {
+        "name": "lift_heap",
+        "source_sha256": "037168a9749e6e7d9811538332d44bd44020fcfb5e2c8f15010f3a34bf9b6de0",
+        "object_sha256": "93139926501076397e4d27d694799a7d4d9fa08e3cf972d832539e0880343caa",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/lift_heap.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": "                 U calloc\n                 U getenv\n                 U guest\n                 U lift_heap_calloc\n                 U lift_heap_free\n                 U lift_heap_init\n                 U lift_heap_malloc\n                 U lift_heap_memalign\n                 U lift_heap_realloc\n                 U lift_heap_usable_size\n                 U lift_tier2_counts\n                 U me1_heap_top\n                 U memcpy\n                 U memset\n                 U mutexLock\n                 U mutexUnlock\n                 U printf\n                 U putchar\n                 U strcmp\n                 U strncmp\n"
+      },
+      {
+        "name": "lift_equeue",
+        "source_sha256": "57f6b403bf1c043b65913c94101903f356f0fb3769d7b1c1fd1c5f25f1a7e42e",
+        "object_sha256": "fa88de597d224628482ba518de4099c81fce9197bc9f4692ef882c2a0c65385a",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_equeue.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/lift_equeue.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": "                 U __getreent\n                 U clock_gettime\n                 U fprintf\n                 U guest\n                 U lift_videoout_port_ok\n                 U lift_videoout_tsc\n                 U lift_videoout_vblank_count\n                 U me1_has_runnable_other\n                 U me1_yield\n                 U memcpy\n                 U memmove\n                 U memset\n                 U mutexLock\n                 U mutexUnlock\n                 U printf\n                 U strcmp\n                 U strncmp\n                 U strnlen\n"
+      },
+      {
+        "name": "lift_videoout",
+        "source_sha256": "1723d363c6cde4e1738d4ad8c845c275beeec1dcf27adbfcb212ed8ccbad560a",
+        "object_sha256": "834eb663f4de1f57ccfdafcd48ea0624e1ffe1e429b6854f45e53aa3de5548b6",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/lift_videoout.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": "                 U clock_gettime\n                 U guest\n                 U hle_dispatch\n                 U lift_equeue_trigger_flip\n                 w lift_heap_dispatch\n                 w lift_pm4_resume\n                 w lift_render_flip\n                 w lift_render_flip_at\n                 w lift_render_set_flip_addr\n                 U me1_gnm_dispatch\n                 U me1_yield\n                 U memset\n                 U mutexLock\n                 U mutexUnlock\n                 U printf\n                 U strcmp\n                 U strncmp\n"
+      },
+      {
+        "name": "lift_render_job",
+        "source_sha256": "67b2cc45e5154f8619b18710794c4ca46372e062ba793a2f2077d3cdb18e858f",
+        "object_sha256": "9a885d5db499e50576321272df884e52c85b052739764b04f9c8d08a7a0cb2b4",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_render_job.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/lift_render_job.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": "                 w me1_ime_note_flip\n                 U memcpy\n                 U mutexLock\n                 U mutexUnlock\n                 U printf\n"
+      },
+      {
+        "name": "lift_pm4_queue",
+        "source_sha256": "f30136781b03db9e1841b9f1af924f4c5e799359e37beadc90f096fecdfc9cf9",
+        "object_sha256": "095022454cd3a597f93acdac16c8460879b24a32a3679695a858443231a79f17",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_pm4_queue.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/lift_pm4_queue.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": "                 U __getreent\n                 U calloc\n                 U clock_gettime\n                 U fprintf\n                 U free\n                 U fwrite\n                 U guest\n                 U lift_pm4_execute_packet\n                 w lift_render_note_pm4\n                 U lift_videoout_label_pending\n                 U me1_has_runnable_other\n                 U me1_yield\n                 U mutexLock\n                 U mutexUnlock\n"
+      },
+      {
+        "name": "sdk-probe-c",
+        "source_sha256": "1e809cb970a4fbe6d3a683b18378044e1379394acee55e8a47605e9bc1988ec7",
+        "object_sha256": "20b9958e46171e0b7d139c91b31adb806dc16bc346f5426485bab2aedb9481ed",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-c",
+          "/home/icasula/e1-step2-integration/tests/lift_sync/switch_probe.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/sdk-probe-c.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": "                 U condvarWaitTimeout\n                 U mutexLock\n                 U mutexTryLock\n                 U mutexUnlock\n                 U svcSignalProcessWideKey\n"
+      },
+      {
+        "name": "sdk-probe-cpp",
+        "source_sha256": "1e809cb970a4fbe6d3a683b18378044e1379394acee55e8a47605e9bc1988ec7",
+        "object_sha256": "547f1fd659ddeb3b254f3b261ed1a1d453456f179b0d65ea26120069259e5d12",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-std=gnu++17",
+          "-x",
+          "c++",
+          "-c",
+          "/home/icasula/e1-step2-integration/tests/lift_sync/switch_probe.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/sdk-probe-cpp.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": "                 U condvarWaitTimeout\n                 U mutexLock\n                 U mutexTryLock\n                 U mutexUnlock\n                 U svcSignalProcessWideKey\n"
+      },
+      {
+        "name": "render-cpp",
+        "source_sha256": "67b2cc45e5154f8619b18710794c4ca46372e062ba793a2f2077d3cdb18e858f",
+        "object_sha256": "ba07d0d982c4c7848c8070ef4aa2d913a7207da910487c4cfdf70e0312c6be63",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-std=gnu++17",
+          "-x",
+          "c++",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_render_job.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/render-cpp.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": "                 w _Z17me1_ime_note_flipm\n                 U memcpy\n                 U mutexLock\n                 U mutexUnlock\n                 U printf\n"
+      },
+      {
+        "name": "vc-lift_heap",
+        "source_sha256": "037168a9749e6e7d9811538332d44bd44020fcfb5e2c8f15010f3a34bf9b6de0",
+        "object_sha256": "c4c661a8a681fb78b66edc63a0bb003943cb760f067217705c193b4cd1c4e2a1",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-DLIFT_VIDEOCORE",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_heap.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/vc-lift_heap.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": "                 U abort\n                 U calloc\n                 U getenv\n                 U guest\n                 U lift_heap_calloc\n                 U lift_heap_free\n                 U lift_heap_init\n                 U lift_heap_malloc\n                 U lift_heap_memalign\n                 U lift_heap_realloc\n                 U lift_heap_usable_size\n                 U lift_tier2_counts\n                 U lift_vc_active\n                 U lift_vc_invalidate_memory\n                 U me1_heap_top\n                 U memcpy\n                 U memset\n                 U mutexLock\n                 U mutexUnlock\n                 U printf\n                 U putchar\n                 U strcmp\n                 U strncmp\n"
+      },
+      {
+        "name": "vc-lift_videoout",
+        "source_sha256": "1723d363c6cde4e1738d4ad8c845c275beeec1dcf27adbfcb212ed8ccbad560a",
+        "object_sha256": "3879d2cd8e8ec27c0805f2bbdf4bbc20ffab103239e5a912db5ae92fe0aa1047",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-DLIFT_VIDEOCORE",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videoout.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/vc-lift_videoout.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": "                 U __getreent\n                 U clock_gettime\n                 U fprintf\n                 U guest\n                 U hle_dispatch\n                 U lift_equeue_trigger_flip\n                 w lift_heap_dispatch\n                 w lift_pm4_resume\n                 w lift_render_flip\n                 w lift_render_flip_at\n                 w lift_render_set_flip_addr\n                 U lift_vc_active\n                 U lift_vc_register_buffers\n                 U me1_gnm_dispatch\n                 U me1_yield\n                 U memcpy\n                 U memset\n                 U mutexLock\n                 U mutexUnlock\n                 U printf\n                 U strcmp\n                 U strncmp\n"
+      },
+      {
+        "name": "vc-lift_videocore_bridge",
+        "source_sha256": "94e12e0cd23fb2b69702dc657817ca5d114be17c793bab3f852585eb7316edfb",
+        "object_sha256": "e51eaa7c2b2ea752ab6359fd7c8dbb35ebb29694dbae8ce1b87800652a78dadb",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-DLIFT_VIDEOCORE",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_videocore_bridge.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/vc-lift_videocore_bridge.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": "                 U __getreent\n                 U atexit\n                 U fprintf\n                 U free\n                 U fwrite\n                 U lift_render_set_guest\n                 U lift_render_set_sink\n                 U lift_vc_init\n                 U lift_vc_present\n                 U lift_vc_shutdown\n                 U lift_vc_submit_gfx\n                 U malloc\n                 U memcpy\n                 U memset\n                 U mutexLock\n                 U mutexUnlock\n                 U nwindowGetDefault\n                 U strcmp\n"
+      },
+      {
+        "name": "vc-lift_fast_libc",
+        "source_sha256": "8c401aca06973b7f87dda4cffbf2f0891d2786c86dec401f4c342ae8b1168ca1",
+        "object_sha256": "55015b100880607ea330bb0dd45d3518449081244aba82e3a323d57c39a5860a",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-DLIFT_VIDEOCORE",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_fast_libc.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/vc-lift_fast_libc.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": "                 U hle_guard_hits\n                 w lift_hle_enter\n                 w lift_hle_leave\n                 U lift_vc_active\n                 U lift_vc_invalidate_memory\n                 w me1_current_slot\n                 w me1_time_yield\n                 U memmove\n                 U memset\n"
+      },
+      {
+        "name": "vc-lift_render_job",
+        "source_sha256": "67b2cc45e5154f8619b18710794c4ca46372e062ba793a2f2077d3cdb18e858f",
+        "object_sha256": "9a885d5db499e50576321272df884e52c85b052739764b04f9c8d08a7a0cb2b4",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-DLIFT_VIDEOCORE",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_render_job.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-subsystems/vc-lift_render_job.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        },
+        "undefined": "                 w me1_ime_note_flip\n                 U memcpy\n                 U mutexLock\n                 U mutexUnlock\n                 U printf\n"
+      }
+    ],
+    "sdk-services": [
+      {
+        "name": "sw_libc_shims",
+        "source_sha256": "14d1b50fdfd7f607de925b25e8b34e6b9aa68e3ea8e0ee894826781b0a3929bd",
+        "object_sha256": "d2757edd9e28effd5e07ae90e32c83d0b3f5cfb808b5db05a21528dbd7344db0",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-fshort-wchar",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/opt/devkitpro/libounce/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-c",
+          "/home/icasula/e1-step2-integration-evidence/sdk-services/sw_libc_shims.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-services/sw_libc_shims.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        }
+      },
+      {
+        "name": "lift_threads",
+        "source_sha256": "8afa16af0afa6d0718b5803eaab61fe88c8d438e64d335f40f731e177a8d370c",
+        "object_sha256": "f311b4c5fe9bcaf9ae672e8a904a44db21c30845f3ee5c1518227af6f32d6637",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-fshort-wchar",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/opt/devkitpro/libounce/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_threads.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-services/lift_threads.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        }
+      },
+      {
+        "name": "lift_nro_io",
+        "source_sha256": "a70db9061ab2b0a85a75cd4f3d011b5518954218f14964187fdf67dcd9cb99e7",
+        "object_sha256": "561aa1a6fd0a39366930ae7985a718ebb0779f30937e5ed0a0910affc2a9922f",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-fshort-wchar",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/opt/devkitpro/libounce/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_nro_io.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-services/lift_nro_io.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        }
+      },
+      {
+        "name": "lift_sync",
+        "source_sha256": "b0d0f1a920f4a71af3237225d2549b743b3293ef3153f95ae58f84f935912e50",
+        "object_sha256": "acd780e3fe449278a88fece999c241ef3766f5154ab5dfc1b83e94872bde3de0",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-ffunction-sections",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-fPIE",
+          "-fshort-wchar",
+          "-D__SWITCH__",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/opt/devkitpro/libounce/include",
+          "-I/home/icasula/e1-step2-integration/runtime/switch/source",
+          "-I/home/icasula/e1-step2-integration/runtime/bare",
+          "-c",
+          "/home/icasula/e1-step2-integration/runtime/switch/source/lift_sync.c",
+          "-o",
+          "/home/icasula/e1-step2-integration-evidence/sdk-services/lift_sync.o"
+        ],
+        "forbidden": {
+          "axflag": 0,
+          "xaflag": 0,
+          "cntvct_el0": 0,
+          "gcspr_el0": 0,
+          "tpidr2_el0": 0,
+          "mrs_tpidr_el0": 0
+        }
+      }
+    ]
+  },
+  "gate": {
+    "contaminated_pids": [],
+    "mode": 1,
+    "returncode": 124,
+    "ime_seconds": 555.19588,
+    "ime_data": {
+      "blocks": 147166558,
+      "flips": 3234,
+      "fast_calls": 59901184
+    },
+    "samples": 555,
+    "blocks": 147152088,
+    "flips": 3234,
+    "fast_calls": 59898752,
+    "sample_span_s": 553.999894241,
+    "blocks_per_s": 265549.3882386963,
+    "flips_per_s": 5.837546240745583,
+    "seconds": 555.6153217840001,
+    "failures": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0
+    },
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "-E",
+      "ME1_ENTRY=0x80",
+      "-E",
+      "ME1_YIELD_QUOTA=4096",
+      "-E",
+      "ME1_HLE_LIMIT=0",
+      "-E",
+      "ME1_STOP_AT_PLACEHOLDER=0",
+      "-E",
+      "ME1_HEAP_ALLOC=1",
+      "-E",
+      "ME1_RENDER_STATS=0",
+      "-E",
+      "ME1_SAMPLE_MS=1000",
+      "-E",
+      "ME1_CROSS_PERIODIC=1",
+      "-E",
+      "ME1_FAST_HLE=1",
+      "-E",
+      "ME1_FAST_TIER2=0",
+      "-E",
+      "ME1_GUEST_IMAGE=/home/icasula/e1-step2-integration-evidence/game-gate/validated-run/gate/0/guest_image.bin",
+      "/home/icasula/e1-step2-integration-evidence/game-gate/validated-run/gate/0/lift-host"
+    ],
+    "log_sha256": "3b4e5a66bc711884ee1d8fb6445bf51f2bddb3443b3f4d23fe9e7ebb800dc352"
+  },
+  "mock": {
+    "submits": 3234,
+    "presents": 3234,
+    "invalidates": 499094,
+    "filtered": 43768974,
+    "max_pairs": 1,
+    "violations": 0
+  },
+  "errors": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0,
+    "HOST_FAULT": 0,
+    "HOST_CRASH": 0,
+    "GUEST_FAULT": 0,
+    "SIGILL": 0,
+    "SIGSEGV": 0,
+    "LIFT_EQUEUE_DEADLOCK": 0,
+    "WAIT_REG_MEM timeout": 0,
+    "HOST_HLE_UNRESOLVED": 0,
+    "VC_MOCK_VIOLATION": 0,
+    "LIFT_VC_CAPTURE_FAILED": 0,
+    "LIFT_VC_CAPTURE_INVALID": 0,
+    "LIFT_VC_PRESENT_FAILED": 0,
+    "LIFT_VC_HLE_FAILED_AFTER_SUBMIT": 0
+  },
+  "max_flat_seconds": 0,
+  "protected": {
+    "scripts/gen_fast_trampoline.py": "ed53fcea031b8150ca9277193e4e5d1192b2c3c67aeb89e6a82c08263b596c2d",
+    "renderer/switch_videocore/abi/backend.cpp": "9956e86369699f3c7abc41c068294a19606dfb0ea39d34d2ea43695f87dfed93",
+    "runtime/bare/trampoline.S": "c11edbbda6158d591751ef62acc8ad47e06b0d3f0cc8d00c9e36ccd89bd430a7",
+    "runtime/bare/guest_call.S": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+    "runtime/bare/hle_call.h": "7dd123f9e75f2830a53a43ec0cd1415922b46399e2624ca54718eaa06e173a6d",
+    "runtime/switch/source/lift_spin_yield.S": "584e7fa3b83e97e27803aee1af9ae8b834d1d5deebd9b1ca952b9f5f01171ac2"
+  },
+  "raw_evidence": "/home/icasula/e1-step2-integration-evidence",
+  "raw_hashes": {
+    "locks-v3/results.json": "caa00dfa8735615bc86a10e332538acddd374f8d58e1c68fb7f5060212991c7e",
+    "services/results.json": "bda35ff0acb5489260817e8a42fa6b3de9c61d11510aa1cc2bb515e00007800c",
+    "unit-results.json": "db2cdba6dc4a3f79c0a0b1df15fbc56ca536fd7dc96d2d0df0250cb808725cc5",
+    "reentry/results.json": "0aad6aafd500ab3df693ded64f67e13dac34e03c08e447861667efb7b1423ae0",
+    "spin/results.json": "aba2d3397f9a3522303a8d530502611fe0a243a4d4acd56c7fd8f1eb14c512b3",
+    "game-gate/validated-run/gate/0/result.json": "0e0c0b9a6d31520e63ba9ee2353e83da2c95a86eb7427048c4fd7b5b5280a8da",
+    "game-gate/validated-run/gate/0/qemu.log": "3b4e5a66bc711884ee1d8fb6445bf51f2bddb3443b3f4d23fe9e7ebb800dc352"
+  },
+  "limits": [
+    "Cooperative single guest-owner scheduler; native guest execution remains disabled",
+    "Mock does not execute Vulkan or validate console rendering",
+    "Unmodified c005d38b fast trampoline; SIMD fix belongs to E2",
+    "One gate, no controlled performance comparison",
+    "No NRO/FTP or edits to integration/me1"
+  ]
+}

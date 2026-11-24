@@ -1,0 +1,50 @@
+[
+  {
+    "slot": 0,
+    "round": "42",
+    "tid": "2621",
+    "pc": "0x4757d4",
+    "lr": "0x4757b0",
+    "symbols": "__futex_abstimed_wait_cancelable64\n??:?\n__futex_abstimed_wait_cancelable64\n??:?"
+  },
+  {
+    "slot": 4,
+    "round": "42",
+    "tid": "2625",
+    "pc": "0x4757d0",
+    "lr": "0x4757b0",
+    "symbols": "__futex_abstimed_wait_cancelable64\n??:?\n__futex_abstimed_wait_cancelable64\n??:?"
+  },
+  {
+    "slot": 7,
+    "round": "42",
+    "tid": "2628",
+    "pc": "0x47874c",
+    "lr": "0x478730",
+    "symbols": "__clock_nanosleep\n??:?\n__clock_nanosleep\n??:?"
+  },
+  {
+    "slot": 15,
+    "round": "42",
+    "tid": "2724",
+    "pc": "0x4757d0",
+    "lr": "0x4757b0",
+    "symbols": "__futex_abstimed_wait_cancelable64\n??:?\n__futex_abstimed_wait_cancelable64\n??:?"
+  },
+  {
+    "slot": 16,
+    "round": "42",
+    "tid": "2754",
+    "pc": "0x47874c",
+    "lr": "0x478730",
+    "symbols": "__clock_nanosleep\n??:?\n__clock_nanosleep\n??:?"
+  },
+  {
+    "slot": 17,
+    "round": "42",
+    "tid": "2755",
+    "pc": "0x401370",
+    "lr": "0x22f4b60",
+    "symbols": "_recomp_guest_context_v2\n/home/icasula/e1-step3b-waitgraph/src/runtime/bare/guest_context.S:18\nL_fn_0x5ead10_loc_0x5eb3ef\ncode_123.o:?"
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "status": "PREPARED_NOT_EXECUTED_PENDING_SINK_REVIEW",
+  "sink_commit": "a09e720f06f0e9ca8011ebcb34114483ba9d557e",
+  "base": "db39412a5dfde5578976b2657480deee935710f0",
+  "common": {
+    "seconds": 90,
+    "hard_watchdog_seconds": 94,
+    "stall_after_first_flip_seconds": 30,
+    "cpu": 0,
+    "native_threads": 1,
+    "quota": 4096,
+    "tier2": 0,
+    "sampling_ms": 1000,
+    "worker_sampling_every": 1,
+    "owner_word": "0x2675e20",
+    "owner_depth": "0x2675e28",
+    "ring_base": "0x2675aa8",
+    "ring_channels": "0x2675a98"
+  },
+  "artifacts": {
+    "off": {
+      "path": "/home/icasula/e1-step3b-audio-ab-20261124/build-off/lift-host",
+      "bytes": 300281808,
+      "sha256": "9e86baed9634b1d48284171d62c7a18887f0748e8fe792d94d18f5a4b2ac6704"
+    },
+    "on": {
+      "path": "/home/icasula/e1-step3b-audio-ab-20261124/build-on/lift-host",
+      "bytes": 300286104,
+      "sha256": "88849dbf1eea3067de498255b8d712af3a7df5081d9421eb968d892b89fbd02c"
+    }
+  },
+  "future_commands": {
+    "off": [
+      "python3",
+      "/home/icasula/e1-step3b-audio-ab/scripts/e1_native_owner_run.py",
+      "--binary",
+      "/home/icasula/e1-step3b-audio-ab-20261124/build-off/lift-host",
+      "--image",
+      "/home/icasula/e1-step3b-sema-diag/game-gate/guest_image.bin",
+      "--output",
+      "/home/icasula/e1-step3b-audio-ab-20261124/run-off",
+      "--seconds",
+      "90",
+      "--ring-base",
+      "0x2675aa8",
+      "--ring-channels",
+      "0x2675a98",
+      "--callback-return",
+      "0x5f0cd8",
+      "--threshold-back",
+      "0x40"
+    ],
+    "on": [
+      "python3",
+      "/home/icasula/e1-step3b-audio-ab/scripts/e1_native_owner_run.py",
+      "--binary",
+      "/home/icasula/e1-step3b-audio-ab-20261124/build-on/lift-host",
+      "--image",
+      "/home/icasula/e1-step3b-sema-diag/game-gate/guest_image.bin",
+      "--output",
+      "/home/icasula/e1-step3b-audio-ab-20261124/run-on",
+      "--seconds",
+      "90",
+      "--ring-base",
+      "0x2675aa8",
+      "--ring-channels",
+      "0x2675a98",
+      "--callback-return",
+      "0x5f0cd8",
+      "--threshold-back",
+      "0x40"
+    ]
+  },
+  "execution_order": [
+    "off",
+    "on"
+  ],
+  "parallel_guest_execution": false,
+  "primary_comparison_window": "first 30 seconds after each first completed flip, censored if cut short",
+  "metrics": [
+    "completed flips/timestamps/gaps",
+    "owner word/depth paired endpoints and per-slot phase/guest chain",
+    "ring paired fields with signed availability/threshold derived offline",
+    "audio scalar call counts, configured frames/channels/rate, service time and completion-gap histogram"
+  ],
+  "review_points": [
+    "sink review pending",
+    "Step3b io_lock retained identically in both variants; paced wait holds it",
+    "cadence is submitted frames and call timing, not proof of physical playback",
+    "HOST_AUDIO_PACED includes a09 return-unit/validation semantics, not timing alone"
+  ]
+}

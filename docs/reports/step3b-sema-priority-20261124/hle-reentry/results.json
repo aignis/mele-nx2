@@ -1,0 +1,23 @@
+[
+  {
+    "name": "positive",
+    "rc": 0,
+    "expected": 0,
+    "exe_sha256": "a78f95ca4a59404cdcb7f1497a6522ba430c403b2112401176ca6b54dacc3080",
+    "stdout": "HOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0\nHOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x2222 rsi=0x0 rdx=0x0 -> 0x6543\nHOST_HLE_CALL outer nid=? site=0x1000 rdi=0x4418331822181118 rsi=0x4417331722171117 rdx=0x4416331622161116 -> 0x123456789abcdef0\nHOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0\nHOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x2222 rsi=0x0 rdx=0x0 -> 0x6543\nHOST_HLE_CALL outer nid=? site=0x1000 rdi=0x4418331822181118 rsi=0x4417331722171117 rdx=0x4416331622161116 -> 0x123456789abcdef0\nREENTRY crossings=6 depth=3 skipped_hle=4 failures=0\n"
+  },
+  {
+    "name": "negative-legacy-mailbox",
+    "rc": 1,
+    "expected": 1,
+    "exe_sha256": "30d7e741be2ea7188fc08286ca987e281061b593c4e1ef04df3f987d05926932",
+    "stdout": "FAIL_FRAME_ALIAS depth=2\nFAIL_FRAME_ALIAS depth=3\nFAIL_FRAME_ALIAS depth=3\nHOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0\nFAIL_ARGUMENT_OVERWRITE depth=2\nFAIL_FP_RETURN_ALIAS depth=2\nHOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x6543\nFAIL_ARGUMENT_OVERWRITE depth=1\nFAIL_FP_RETURN_ALIAS depth=1\nHOST_HLE_CALL outer nid=? site=0x1000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x123456789abcdef0\nFAIL_ABI2_REGISTERS depth=0\nFAIL_FRAME_ALIAS depth=2\nFAIL_FRAME_ALIAS depth=3\nFAIL_FRAME_ALIAS depth=3\nHOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0\nFAIL_ARGUMENT_OVERWRITE depth=2\nFAIL_FP_RETURN_ALIAS depth=2\nHOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x6543\nFAIL_ARGUMENT_OVERWRITE depth=1\nFAIL_FP_RETURN_ALIAS depth=1\nHOST_HLE_CALL outer nid=? site=0x1000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x123456789abcdef0\nFAIL_ABI2_REGISTERS depth=0\nREENTRY crossings=6 depth=3 skipped_hle=4 failures=16\n"
+  },
+  {
+    "name": "negative-saved-entry-context",
+    "rc": 1,
+    "expected": 1,
+    "exe_sha256": "413a3bb239d146ba891884a55b0c7333db8cb194afe91192eb2e132b0f3cef67",
+    "stdout": "HOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0\nHOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x2222 rsi=0x0 rdx=0x0 -> 0x6543\nHOST_HLE_CALL outer nid=? site=0x1000 rdi=0x4418331822181118 rsi=0x4417331722171117 rdx=0x4416331622161116 -> 0x123456789abcdef0\nFAIL_ABI2_PF_AF_DF depth=0\nHOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0\nHOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x2222 rsi=0x0 rdx=0x0 -> 0x6543\nHOST_HLE_CALL outer nid=? site=0x1000 rdi=0x4418331822181118 rsi=0x4417331722171117 rdx=0x4416331622161116 -> 0x123456789abcdef0\nREENTRY crossings=6 depth=3 skipped_hle=4 failures=1\n"
+  }
+]

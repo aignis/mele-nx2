@@ -1,0 +1,11 @@
+--- baseline/runtime/host/main.c
++++ owner/runtime/host/main.c
+@@ -35,0 +36,2 @@
++#include "lift_sync.h"
++#include "owner_probe.h"
+@@ -128,0 +131 @@
++    owner_capture(uc);
+@@ -158,0 +162 @@
++    owner_observe(); owner_capture(uc);
+@@ -219,0 +224 @@
++    owner_init();

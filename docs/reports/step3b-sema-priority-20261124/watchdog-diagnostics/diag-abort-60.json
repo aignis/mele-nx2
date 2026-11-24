@@ -1,0 +1,5 @@
+{
+  "rc": -6,
+  "elapsed": 22.894562784998925,
+  "stderr": "CALL scePthreadMutexLock depth=0\nCALL scePthreadMutexLock depth=0\nCALL scePthreadCondWait depth=0\nYIELD depth=1\n"
+}

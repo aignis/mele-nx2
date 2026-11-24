@@ -1,0 +1,6 @@
+[vo2] Open handle=1 labels=0x100000
+[vo2] RegisterBuffers slot=0 addr=0xb520000 group=0 1920x1080 pitch=1920
+[vo2] RegisterBuffers slot=1 addr=0xbd09000 group=0 1920x1080 pitch=1920
+[vo2] Open handle=1 labels=0x100000
+videoout: 46/46 checks passed, WaitVblank 13.8 ms, yields 82380
+PASSED

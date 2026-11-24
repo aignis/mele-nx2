@@ -1,0 +1,52 @@
+WG_BEGIN reason=FLIP_STALL_30S elapsed_s=42.885488 flips=3 submits=3 since_flip_s=30.011298 snapshot=per-domain-not-global
+WG_THREAD slot=-1 tid=11096 phase=HLE active=2 hle=sceKernelUsleep calls=2909037 since_s=0.000296 rdi=0x0 rsi=0x36b6bb rdx=0x8 rcx=0x1 r8=0x0 rsp=0x2fad958 rbx=0x12a6a740 ret=0x6da477 predicate=0
+WG_THREAD slot=0 tid=11104 phase=COND_WAIT_CALL active=2 hle=sceKernelWaitSema calls=54892 since_s=0.019009 rdi=0x7 rsi=0x1 rdx=0x60ffd68 rcx=0x1221c6e8 r8=0x122237b0 rsp=0x60ffce0 rbx=0x1221c680 ret=0x2f786 predicate=0
+WG_THREAD slot=1 tid=11105 phase=COND_WAIT_CALL active=2 hle=sceKernelWaitSema calls=55534 since_s=0.019400 rdi=0x9 rsi=0x1 rdx=0x61ffd68 rcx=0x1221c668 r8=0x12223890 rsp=0x61ffce0 rbx=0x1221c600 ret=0x2f786 predicate=0
+WG_THREAD slot=2 tid=11106 phase=COND_WAIT_CALL active=2 hle=sceKernelWaitSema calls=55230 since_s=0.018316 rdi=0x8 rsi=0x1 rdx=0x62ffd68 rcx=0x1221c5e8 r8=0x12223970 rsp=0x62ffce0 rbx=0x1221c580 ret=0x2f786 predicate=0
+WG_THREAD slot=3 tid=11107 phase=COND_WAIT_CALL active=2 hle=sceKernelWaitSema calls=55552 since_s=0.000012 rdi=0xa rsi=0x1 rdx=0x63ffd68 rcx=0x1221c568 r8=0x12223a50 rsp=0x63ffce0 rbx=0x1221c500 ret=0x2f786 predicate=0
+WG_THREAD slot=4 tid=11108 phase=GUEST_OR_BETWEEN_HLE active=0 hle=memalign calls=2525 since_s=0.018644 rdi=0x10 rsi=0x6d0c8 rdx=0x20000 rcx=0x2601320 r8=0x3 rsp=0x64bfc00 rbx=0x40000 ret=0x441f8 predicate=0
+WG_THREAD slot=5 tid=11109 phase=GUEST_OR_BETWEEN_HLE active=0 hle=memalign calls=2515 since_s=0.021926 rdi=0x10 rsi=0x6d0c8 rdx=0x20000 rcx=0x2601320 r8=0x3 rsp=0x65bfc00 rbx=0x40000 ret=0x441f8 predicate=0
+WG_THREAD slot=6 tid=11110 phase=GUEST_OR_BETWEEN_HLE active=0 hle=memalign calls=2596 since_s=0.017358 rdi=0x10 rsi=0x6d0c8 rdx=0x20000 rcx=0x2601320 r8=0x3 rsp=0x66bfc00 rbx=0x40000 ret=0x441f8 predicate=0
+WG_THREAD slot=7 tid=11111 phase=HLE active=2 hle=sceKernelUsleep calls=2538 since_s=0.033003 rdi=0x8214 rsi=0x0 rdx=0x3000080 rcx=0x0 r8=0x40 rsp=0x67ffdb0 rbx=0x122280f0 ret=0x15ade9a predicate=0
+WG_THREAD slot=8 tid=11146 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=6 since_s=0.000826 rdi=0x1295ea90 rsi=0x1295ea88 rdx=0x0 rcx=0x0 r8=0x40 rsp=0x68ffd30 rbx=0x0 ret=0x163feec predicate=0
+WG_THREAD slot=9 tid=11149 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=21294 since_s=0.000813 rdi=0x129c9ae0 rsi=0x129c9ad8 rdx=0x60 rcx=0x8 r8=0x0 rsp=0x69ffcc0 rbx=0x0 ret=0x163feec predicate=108
+WG_THREAD slot=10 tid=11150 phase=COND_WAIT_CALL active=2 hle=sceKernelWaitSema calls=10 since_s=33.171762 rdi=0xb rsi=0x1 rdx=0x0 rcx=0x0 r8=0x40 rsp=0x6afebb8 rbx=0x6aff520 ret=0x122510 predicate=0
+WG_THREAD slot=11 tid=11151 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=156 since_s=0.000858 rdi=0x26764e8 rsi=0x26764e0 rdx=0xffffffff rcx=0x2676201 r8=0x8 rsp=0x6bffd10 rbx=0x26764e0 ret=0x60bc4b predicate=6
+WG_THREAD slot=12 tid=11152 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=168 since_s=0.000850 rdi=0x2676778 rsi=0x2676770 rdx=0xffffffff rcx=0x2676201 r8=0x8 rsp=0x6cffd10 rbx=0x2676770 ret=0x60bc4b predicate=6
+WG_THREAD slot=13 tid=11153 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=172 since_s=0.000816 rdi=0x2676a18 rsi=0x2676a10 rdx=0xffffffff rcx=0x2676201 r8=0x8 rsp=0x6dffd10 rbx=0x2676a10 ret=0x60bc4b predicate=6
+WG_THREAD slot=14 tid=11154 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=162 since_s=0.000820 rdi=0x2676ca8 rsi=0x2676ca0 rdx=0xffffffff rcx=0x2676201 r8=0x8 rsp=0x6effd10 rbx=0x2676ca0 ret=0x60bc4b predicate=6
+WG_THREAD slot=15 tid=11156 phase=COND_WAIT_CALL active=2 hle=scePthreadCondWait calls=129606 since_s=0.000854 rdi=0x2675e18 rsi=0x2675e10 rdx=0x8000000000000001 rcx=0x1 r8=0x10 rsp=0x6fffbb0 rbx=0x2675e10 ret=0x60ba6d predicate=0
+WG_THREAD slot=16 tid=11163 phase=HLE active=2 hle=sceKernelUsleep calls=551980 since_s=0.000872 rdi=0x1f4 rsi=0x1000 rdx=0x0 rcx=0x0 r8=0x40 rsp=0x70ffdc0 rbx=0x2675aa8 ret=0x5ebb05 predicate=0
+WG_THREAD slot=17 tid=11164 phase=HLE active=2 hle=scePthreadMutexUnlock calls=167748 since_s=0.000641 rdi=0x2675b48 rsi=0xffff8001 rdx=0xfffb2000 rcx=0x0 r8=0x3000 rsp=0x71fcd10 rbx=0x2675aa8 ret=0x5eb9e2 predicate=0
+WG_STATE slot=-1 state=2 native_main=1
+WG_STATE slot=0 state=2 generation=3 native_created=1 fn=0x2d4b0
+WG_STATE slot=1 state=2 generation=4 native_created=1 fn=0x2d4b0
+WG_STATE slot=2 state=2 generation=5 native_created=1 fn=0x2d4b0
+WG_STATE slot=3 state=2 generation=6 native_created=1 fn=0x2d4b0
+WG_STATE slot=4 state=2 generation=7 native_created=1 fn=0x163f490
+WG_STATE slot=5 state=2 generation=8 native_created=1 fn=0x163f490
+WG_STATE slot=6 state=2 generation=9 native_created=1 fn=0x163f490
+WG_STATE slot=7 state=2 generation=10 native_created=1 fn=0x163f490
+WG_STATE slot=8 state=2 generation=11 native_created=1 fn=0x16446c0
+WG_STATE slot=9 state=2 generation=12 native_created=1 fn=0x16446c0
+WG_STATE slot=10 state=2 generation=13 native_created=1 fn=0x11c960
+WG_STATE slot=11 state=2 generation=14 native_created=1 fn=0x60b6d0
+WG_STATE slot=12 state=2 generation=15 native_created=1 fn=0x60b6d0
+WG_STATE slot=13 state=2 generation=16 native_created=1 fn=0x60b6d0
+WG_STATE slot=14 state=2 generation=17 native_created=1 fn=0x60b6d0
+WG_STATE slot=15 state=2 generation=18 native_created=1 fn=0x16446c0
+WG_STATE slot=16 state=2 generation=19 native_created=1 fn=0x5eba90
+WG_STATE slot=17 state=2 generation=20 native_created=1 fn=0x60b6d0
+WG_SEMA id=7 count=0 max=1 generation=11 fifo=1 owner=none
+WG_SEMA_WAIT slot=0 id=7 need=1 count=0 predicate_count_ge_need=0 priority_snapshot=0 result=1 deadline_ns=4383618839677
+WG_SEMA id=8 count=0 max=1 generation=12 fifo=1 owner=none
+WG_SEMA_WAIT slot=2 id=8 need=1 count=0 predicate_count_ge_need=0 priority_snapshot=0 result=1 deadline_ns=4383619532290
+WG_SEMA id=9 count=0 max=1 generation=13 fifo=1 owner=none
+WG_SEMA_WAIT slot=1 id=9 need=1 count=0 predicate_count_ge_need=0 priority_snapshot=0 result=1 deadline_ns=4383618448350
+WG_SEMA id=10 count=0 max=1 generation=14 fifo=1 owner=none
+WG_SEMA_WAIT slot=3 id=10 need=1 count=0 predicate_count_ge_need=0 priority_snapshot=0 result=1 deadline_ns=4383637835964
+WG_SEMA id=11 count=0 max=2147483647 generation=31 fifo=1 owner=none
+WG_SEMA_WAIT slot=10 id=11 need=1 count=0 predicate_count_ge_need=0 priority_snapshot=0 result=1 deadline_ns=18446744073709551615
+WG_DOMAIN name=sync snapshot=busy native_owner_tid=11164
+WG_GUEST_POLL slot=-1 object=0x12a6a740 vtable=0x2237c30 predicate_fn=0x6da570 a8=3585715 ac=2960940 b4=4009509 sampled_without_guest_lock=1
+WG_END

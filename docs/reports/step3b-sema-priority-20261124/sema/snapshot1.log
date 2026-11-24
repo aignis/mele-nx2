@@ -1,0 +1,36 @@
+LIFT_YIELD_QUOTA 4096
+HOST_THREAD_EVENT n=1 kind=sema_create slot=-1 aux=1
+HOST_THREAD_EVENT n=2 kind=sema_signal slot=-1 aux=1
+CHECK snapshot.signal_A got=0x0 upstream=0x0 PASS
+CHECK snapshot.A_first got=0x1 upstream=0x1 PASS
+CHECK snapshot.B_still_parked got=0x0 upstream=0x0 PASS
+CHECK snapshot.A_rc got=0x0 upstream=0x0 PASS
+CHECK snapshot.A_order got=0x0 upstream=0x0 PASS
+HOST_THREAD_EVENT n=3 kind=sema_signal slot=-1 aux=1
+CHECK snapshot.signal_B got=0x0 upstream=0x0 PASS
+CHECK snapshot.B_released got=0x1 upstream=0x1 PASS
+CHECK snapshot.B_rc got=0x0 upstream=0x0 PASS
+CHECK snapshot.B_order got=0x1 upstream=0x1 PASS
+CHECK snapshot.delete got=0x0 upstream=0x0 PASS
+HOST_THREAD_EVENT n=4 kind=sema_create slot=-1 aux=1
+CHECK snapshot.setprio_B50 got=0x0 upstream=0x0 PASS
+HOST_THREAD_EVENT n=5 kind=sema_signal slot=-1 aux=1
+CHECK snapshot.signal_A got=0x0 upstream=0x0 PASS
+CHECK snapshot.A_first got=0x1 upstream=0x1 PASS
+CHECK snapshot.B_still_parked got=0x0 upstream=0x0 PASS
+CHECK snapshot.A_rc got=0x0 upstream=0x0 PASS
+CHECK snapshot.A_order got=0x0 upstream=0x0 PASS
+HOST_THREAD_EVENT n=6 kind=sema_signal slot=-1 aux=1
+CHECK snapshot.signal_B got=0x0 upstream=0x0 PASS
+CHECK snapshot.B_released got=0x1 upstream=0x1 PASS
+CHECK snapshot.B_rc got=0x0 upstream=0x0 PASS
+CHECK snapshot.B_order got=0x1 upstream=0x1 PASS
+CHECK snapshot.delete got=0x0 upstream=0x0 PASS
+HOST_THREAD_EVENT n=7 kind=sema_create slot=-1 aux=1
+HOST_THREAD_EVENT n=8 kind=sema_signal slot=-1 aux=1
+CHECK prio_timeout.signal got=0x0 upstream=0x0 PASS
+CHECK prio_timeout.released got=0x1 upstream=0x1 PASS
+CHECK prio_timeout.rc got=0x0 upstream=0x0 PASS
+CHECK prio_timeout.remaining_strict got=0x1 upstream=0x1 PASS
+CASE snapshot PASS fails=0
+LIFT_NATIVE_POLICY enabled=1 stack=4194304 affinity=inherit

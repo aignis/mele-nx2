@@ -1,10 +1,20 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * See lift_hle_io.h for provenance (shadPS4 semantics) and the verification caveat. */
 #include "lift_hle_io.h"
+#include "lift_sync.h"
+/* IO state can call the bridge (5); render releases its lock before IME notes. */
+static LiftMutex io_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_IO);
 #include "overlay.h"
 #include "lift_diag.h"
 #ifdef ME1_AUDIO
 #include "lift_audio_sw2.h"
+#endif
+#if defined(LIFT_OWNER_PROBE) && !defined(__SWITCH__)
+extern uint64_t me1_owner_audio_begin(const char*,const uint64_t*);
+extern void me1_owner_audio_end(const char*,const uint64_t*,uint64_t,uint64_t);
+#endif
+#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
+#include "lift_audio_silent.h"
 #endif
 
 #include <stdio.h>
@@ -88,11 +98,41 @@ typedef struct { int used; uint32_t type, index, len, freq, param;
 } AudioPort;
 static int audio_inited;
 static AudioPort audio_ports[AUDIO_MAX_PORTS];
+#ifdef ME1_AUDIO
+/* Device work recorded under io_lock and performed after releasing it: the sink may
+ * wait for ring space or playback (lift_audio_submit/drain) and must never do so while
+ * IO4 or any other runtime lock is held. */
+enum { AUDIO_ACT_NONE, AUDIO_ACT_OPEN, AUDIO_ACT_SUBMIT, AUDIO_ACT_DRAIN };
+#define AUDIO_ACT_MAX 16u
+typedef struct { int kind; uint64_t ptr; uint32_t len; unsigned channels; int32_t volume[8]; } AudioAction;
+typedef struct { AudioAction a[AUDIO_ACT_MAX]; unsigned n; } AudioActions;
+static void audio_act_push(AudioActions *q, int kind, uint64_t ptr, const AudioPort *p, unsigned channels) {
+    if (!q || q->n >= AUDIO_ACT_MAX) abort();   /* bounded by construction (one per Outputs entry) */
+    AudioAction *x = &q->a[q->n++]; x->kind = kind; x->ptr = ptr; x->channels = channels;
+    x->len = p ? p->len : 0;
+    for (unsigned ch = 0; ch < 8; ch++) x->volume[ch] = p ? p->volume[ch] : 0;
+}
+static void audio_act_run(const AudioActions *q, uint8_t *guest) {
+    lift_sync_assert_unlocked();
+    for (unsigned i = 0; i < q->n; i++) {
+        const AudioAction *x = &q->a[i];
+        if (x->kind == AUDIO_ACT_OPEN) (void)lift_audio_open();
+        else if (x->kind == AUDIO_ACT_DRAIN) lift_audio_drain();
+        else if (x->kind == AUDIO_ACT_SUBMIT)
+            lift_audio_submit((const int16_t *)(const void *)(guest + x->ptr), x->len, x->channels, x->volume);
+    }
+}
+#define AUDIO_ACTS_PARAM , AudioActions *acts
+#define AUDIO_ACTS_ARG , acts
+#else
+#define AUDIO_ACTS_PARAM
+#define AUDIO_ACTS_ARG
+#endif
 
-void me1_io_set_pad_sampler(Me1PadSampler f) { g_sampler = f; }
-void me1_io_set_time_us(uint64_t (*f)(void)) { g_time_us = f; }
-void me1_io_set_strict(int strict) { g_strict = strict; }
-void me1_io_reset(void) {
+void me1_io_set_pad_sampler(Me1PadSampler f) { lift_mutex_lock(&io_lock);g_sampler = f;lift_mutex_unlock(&io_lock); }
+void me1_io_set_time_us(uint64_t (*f)(void)) { lift_mutex_lock(&io_lock);g_time_us = f;lift_mutex_unlock(&io_lock); }
+void me1_io_set_strict(int strict) { lift_mutex_lock(&io_lock);g_strict = strict;lift_mutex_unlock(&io_lock); }
+static void io_reset_locked(void) {
     pad_inited = pad_opened = 0;
     if (ime.native) me1_swkbd_close();
     memset(&ime, 0, sizeof ime);
@@ -220,7 +260,7 @@ static void ime_finish(uint32_t endstatus) {
     LIFT_DIAG_PRINTF("IME_NAME finished endstatus=%u backend=%s\n", endstatus, ime.native ? "swkbd" : "internal");
 }
 
-uint32_t me1_ime_note_flip(uint64_t flip) {
+static uint32_t ime_note_flip_locked(uint64_t flip) {
     if (!ime.flip_pending) return 0;
     lift_incident_note(LIFT_IME_FLIP, ime.dialog, flip, ime.flip_pending, 0);
     if (ime.flip_pending & IME_AFTER_CLOSE)
@@ -552,7 +592,33 @@ static int audio_slot(uint64_t h) {
 static int audio_valid_len(uint32_t n) { return n >= 256 && n <= 2048 && n % 256 == 0; }
 static int audio_valid_type(uint32_t t) { return t <= 8 || t == 14 || t == 126 || t == 127; }
 
-static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize) {
+/* Validates/records Outputs entries [begin,end) of the array at rdi. Returns 0 or an error;
+ * *first receives the len of entry 0. Entries before an error keep their effect, as before. */
+static uint64_t audio_outputs_range(uint8_t *guest, uint64_t gsize, uint64_t rdi, uint32_t begin, uint32_t end,
+                                    uint64_t *first AUDIO_ACTS_PARAM) {
+    for (uint32_t i = begin; i < end; i++) {
+        uint64_t h;
+        memcpy(&h, guest + rdi + 16ull * i, 8);
+        const int hs = audio_slot(h);
+        if (hs < 0) return ME1_AUDIO_ERROR_INVALID_PORT;
+        if (!audio_ports[hs].used) return ME1_AUDIO_ERROR_NOT_OPENED;
+        if (i == 0) *first = audio_ports[hs].len;
+#ifdef ME1_AUDIO
+        AudioPort *port=&audio_ports[hs]; uint64_t ptr; memcpy(&ptr,guest+rdi+16ull*i+8,8);
+        unsigned fmt=port->param&0xffu, channels=fmt==1?2:(fmt==2 || fmt==6?8:0);
+        if (!ptr) audio_act_push(acts, AUDIO_ACT_DRAIN, 0, NULL, 0);
+        else if (channels && port->freq==48000 && audio_valid_len(port->len)) {
+            if (!gok(gsize,ptr,(uint64_t)port->len*channels*2)) return ME1_AUDIO_ERROR_INVALID_POINTER;
+            audio_act_push(acts, AUDIO_ACT_SUBMIT, ptr, port, channels);
+        }
+#else
+        (void)guest; (void)gsize;
+#endif
+    }
+    return 0;
+}
+
+static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize AUDIO_ACTS_PARAM) {
     const uint64_t rdi = a[5], rsi = a[4], rdx = a[3], rcx = a[2];
     if (is(name, "sceAudioOutInit")) { audio_inited = 1; return 0; }
     if (is(name, "sceAudioOutOpen")) {             /* (userId, type, index, len, freq, param) */
@@ -570,7 +636,7 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
             audio_ports[i] = (AudioPort){.used=1,.type=type,.index=index,.len=len,.freq=freq,.param=param};
 #ifdef ME1_AUDIO
             for (unsigned ch=0;ch<8;ch++) audio_ports[i].volume[ch]=32768;
-            (void)lift_audio_open();
+            audio_act_push(acts, AUDIO_ACT_OPEN, 0, NULL, 0);
 #endif
             return AUDIO_HANDLE_FLAG | ((uint64_t)type << 16) | (uint64_t)i;
         }
@@ -581,24 +647,11 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
         const uint32_t n = (uint32_t)rsi;
         if (!gok(gsize, rdi, 16ull * (n ? n : 1)) || n == 0) return ME1_AUDIO_ERROR_INVALID_POINTER;
         uint64_t first = 0;
-        for (uint32_t i = 0; i < n; i++) {
-            uint64_t h;
-            memcpy(&h, guest + rdi + 16ull * i, 8);
-            const int hs = audio_slot(h);
-            if (hs < 0) return ME1_AUDIO_ERROR_INVALID_PORT;
-            if (!audio_ports[hs].used) return ME1_AUDIO_ERROR_NOT_OPENED;
-            if (i == 0) first = audio_ports[hs].len;
 #ifdef ME1_AUDIO
-            AudioPort *port=&audio_ports[hs]; uint64_t ptr; memcpy(&ptr,guest+rdi+16ull*i+8,8);
-            unsigned fmt=port->param&0xffu, channels=fmt==1?2:(fmt==2 || fmt==6?8:0);
-            if (!ptr) lift_audio_drain();
-            else if (channels && port->freq==48000 && audio_valid_len(port->len)) {
-                if (!gok(gsize,ptr,(uint64_t)port->len*channels*2)) return ME1_AUDIO_ERROR_INVALID_POINTER;
-                lift_audio_submit((const int16_t *)(const void *)(guest+ptr),port->len,channels,port->volume);
-            }
+        if (n > AUDIO_ACT_MAX) abort();   /* chunked by me1_io_hle before reaching here */
 #endif
-        }
-        return first;
+        const uint64_t r = audio_outputs_range(guest, gsize, rdi, 0, n, &first AUDIO_ACTS_ARG);
+        return r ? r : first;
     }
     const int slot = audio_slot(rdi);
     if (slot < 0) {
@@ -617,7 +670,7 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
     if (is(name, "sceAudioOutOutput")) {           /* (port, samples): silent, returns at once */
         if (rsi == 0) {
 #ifdef ME1_AUDIO
-            lift_audio_drain();
+            audio_act_push(acts, AUDIO_ACT_DRAIN, 0, NULL, 0);
 #endif
             return 0;
         }
@@ -626,7 +679,7 @@ static uint64_t audio_call(const char *name, const uint64_t *a, uint8_t *guest, 
         unsigned fmt=p->param&0xffu, channels=fmt==1?2:(fmt==2 || fmt==6?8:0);
         if (channels && p->freq==48000 && audio_valid_len(p->len)) {
             if (!gok(gsize,rsi,(uint64_t)p->len*channels*2)) return ME1_AUDIO_ERROR_INVALID_POINTER;
-            lift_audio_submit((const int16_t *)(const void *)(guest+rsi),p->len,channels,p->volume);
+            audio_act_push(acts, AUDIO_ACT_SUBMIT, rsi, p, channels);
         }
 #endif
         return p->len;                             /* samples consumed (never negative) */
@@ -674,12 +727,69 @@ static uint64_t localeconv_call(uint8_t *guest, uint64_t guest_size) {
     return LOCALECONV_OFF;
 }
 
-int me1_io_hle(const char *name, const uint64_t *a, uint8_t *guest, uint64_t guest_size,
+static int io_hle_locked(const char *name, const uint64_t *a, uint8_t *guest, uint64_t guest_size,
                uint64_t *ret) {
     if (is(name, "localeconv")) { *ret = localeconv_call(guest, guest_size); return 1; }
     if (starts_with(name, "scePad")) { *ret = pad_call(name, a, guest, guest_size); return 1; }
     if (starts_with(name, "sceUserService")) { *ret = user_call(name, a, guest, guest_size); return 1; }
-    if (starts_with(name, "sceAudioOut")) { *ret = audio_call(name, a, guest, guest_size); return 1; }
+    if (starts_with(name, "sceAudioOut")) {
+#if defined(LIFT_OWNER_PROBE) && !defined(__SWITCH__)
+        uint64_t diagnostic_begin=me1_owner_audio_begin(name,a);
+#endif
+#ifdef ME1_AUDIO
+        abort();   /* routed by me1_io_hle so device work runs outside io_lock */
+#else
+        *ret = audio_call(name, a, guest, guest_size);
+#endif
+#if defined(LIFT_OWNER_PROBE) && !defined(__SWITCH__)
+        me1_owner_audio_end(name,a,*ret,diagnostic_begin);
+#endif
+        return 1;
+    }
     if (starts_with(name, "sceIme")) return ime_call(name, a, guest, guest_size, ret);
     return 0;
+}
+
+void me1_io_reset(void){lift_mutex_lock(&io_lock);io_reset_locked();lift_mutex_unlock(&io_lock);
+#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
+ me1_host_audio_reset();
+#endif
+}
+uint32_t me1_ime_note_flip(uint64_t flip){lift_mutex_lock(&io_lock);uint32_t r=ime_note_flip_locked(flip);lift_mutex_unlock(&io_lock);return r;}
+int me1_io_hle(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,uint64_t *ret){
+#ifdef ME1_AUDIO
+ if(starts_with(name,"sceAudioOut")){
+  AudioActions acts; acts.n=0;
+  if(is(name,"sceAudioOutOutputs")){
+   const uint64_t rdi=a[5]; const uint32_t n=(uint32_t)a[4];
+   if(!gok(size,rdi,16ull*(n?n:1)) || n==0){*ret=ME1_AUDIO_ERROR_INVALID_POINTER;return 1;}
+   uint64_t first=0;
+   for(uint32_t begin=0;begin<n;begin+=AUDIO_ACT_MAX){
+    const uint32_t end=n-begin>AUDIO_ACT_MAX?begin+AUDIO_ACT_MAX:n; acts.n=0;
+    lift_mutex_lock(&io_lock);uint64_t r=audio_outputs_range(guest,size,rdi,begin,end,&first,&acts);lift_mutex_unlock(&io_lock);
+    audio_act_run(&acts,guest);
+    if(r){*ret=r;return 1;}
+   }
+   *ret=first;return 1;
+  }
+  lift_mutex_lock(&io_lock);*ret=audio_call(name,a,guest,size,&acts);lift_mutex_unlock(&io_lock);
+  audio_act_run(&acts,guest);return 1;
+ }
+#endif
+#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
+ if(starts_with(name,"sceAudioOut")){
+  lift_mutex_lock(&io_lock);int strict=g_strict;lift_mutex_unlock(&io_lock);
+#ifdef LIFT_OWNER_PROBE
+  uint64_t diagnostic_begin=me1_owner_audio_begin(name,a);
+#endif
+  *ret=me1_host_audio_call(name,a,guest,size,strict);
+#ifdef LIFT_OWNER_PROBE
+  me1_owner_audio_end(name,a,*ret,diagnostic_begin);
+#endif
+  return 1;
+ }
+#endif
+ /* Unknown HLE names may already hold a service mutex; never take IO4 for them. */
+ if(!is(name,"localeconv") && !starts_with(name,"scePad") && !starts_with(name,"sceUserService") && !starts_with(name,"sceAudioOut") && !starts_with(name,"sceIme"))return 0;
+ lift_mutex_lock(&io_lock);int r=io_hle_locked(name,a,guest,size,ret);lift_mutex_unlock(&io_lock);return r;
 }

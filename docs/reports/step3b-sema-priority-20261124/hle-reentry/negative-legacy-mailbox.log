@@ -1,0 +1,23 @@
+FAIL_FRAME_ALIAS depth=2
+FAIL_FRAME_ALIAS depth=3
+FAIL_FRAME_ALIAS depth=3
+HOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0
+FAIL_ARGUMENT_OVERWRITE depth=2
+FAIL_FP_RETURN_ALIAS depth=2
+HOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x6543
+FAIL_ARGUMENT_OVERWRITE depth=1
+FAIL_FP_RETURN_ALIAS depth=1
+HOST_HLE_CALL outer nid=? site=0x1000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x123456789abcdef0
+FAIL_ABI2_REGISTERS depth=0
+FAIL_FRAME_ALIAS depth=2
+FAIL_FRAME_ALIAS depth=3
+FAIL_FRAME_ALIAS depth=3
+HOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0
+FAIL_ARGUMENT_OVERWRITE depth=2
+FAIL_FP_RETURN_ALIAS depth=2
+HOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x6543
+FAIL_ARGUMENT_OVERWRITE depth=1
+FAIL_FP_RETURN_ALIAS depth=1
+HOST_HLE_CALL outer nid=? site=0x1000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x123456789abcdef0
+FAIL_ABI2_REGISTERS depth=0
+REENTRY crossings=6 depth=3 skipped_hle=4 failures=16

@@ -1,0 +1,39 @@
+{
+  "status": "SUPERSEDED_REFERENCE_ONLY",
+  "base": "db39412a5dfde5578976b2657480deee935710f0",
+  "sink_commit": "a09e720f06f0e9ca8011ebcb34114483ba9d557e",
+  "sink_sources_exact": {
+    "runtime/host/lift_audio_silent.c": "60ed39d64245013f7cb3f75a50701fed2b9b4d05371d01c94437ccafbb1564ba",
+    "runtime/host/lift_audio_silent.h": "98f3045d1841f898efa94f7a56bdc8bfa3d52ccdfc0a0a695c7d5ee769193e24"
+  },
+  "runtime_objects_common": 44,
+  "runtime_objects_identical_allocated_sections": 43,
+  "different_common_object": "lift_hle_io.o",
+  "on_only_object": "lift_audio_silent.o",
+  "corpus_count": 466,
+  "guest_executions": 0,
+  "io_lock": "retained identically in both branches; paced wait holds it",
+  "nro06_sha256": "4ec94f9ccc3a1a210d64ddec35a98941a37a6589cfc98945fc02118f413354ef",
+  "raw": "/home/icasula/e1-step3b-audio-ab-20261124",
+  "artifacts": {
+    "off": {
+      "path": "/home/icasula/e1-step3b-audio-ab-20261124/build-off/lift-host",
+      "bytes": 300281808,
+      "sha256": "9e86baed9634b1d48284171d62c7a18887f0748e8fe792d94d18f5a4b2ac6704"
+    },
+    "on": {
+      "path": "/home/icasula/e1-step3b-audio-ab-20261124/build-on/lift-host",
+      "bytes": 300286104,
+      "sha256": "88849dbf1eea3067de498255b8d712af3a7df5081d9421eb968d892b89fbd02c"
+    }
+  },
+  "preparation_sources": {
+    "runtime/host/owner_probe.h": "b9335309192182076d2e08edab4090364fbfdc75ac69e35c250df746187ffa28",
+    "runtime/host/owner_audio_metrics.h": "864962072c3ac194d38d43fc0653f48ef127523aaee9728ee1c13786e77b879a",
+    "runtime/switch/source/lift_hle_io.c": "694039bb75c7749652a32417fe3252a76662c63275ad26b228245664b72a4afa",
+    "scripts/e1_native_owner_run.py": "b1a8cbcbc9bd151725c285cf3df740544e7d7a5be64e2e1ca23b6226536216ab",
+    "scripts/e1_native_audio_ab_prepare.py": "69dcd62b0335d3d948e40aece6b09a0f0eb12f49e1e8ecba2711f5b78cce7cd8",
+    "scripts/e1_native_audio_ab_analyze.py": "c4a203ddb9191e4978a34859e18eee34865bdc56010ed8f8f197369fd5082799"
+  },
+  "superseded_by": "../step3b-audio-control-20261124"
+}

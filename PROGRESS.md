@@ -2296,3 +2296,398 @@ Integrated accepted cooperative indirect-cache branch 6a53c210 on 04 base 6c0964
 
 
 06 dirty integration (2026-11-24): base 7a302dff; accepted graphics 4c3aa21d, library 155076460 B SHA256 2db51a9f57fc1b7d034204c097570b445649a136d223e883e070fbdb5ba40deb. CPU/runtime unchanged. NRO 179589176 B SHA256 4ec94f9ccc3a1a210d64ddec35a98941a37a6589cfc98945fc02118f413354ef. check_nro ELF/NRO, ISA, audio/stack/window, bounded QEMU icache OFF/ON, accepted PC dirty/Bink/cache tests PASS. 05 preserved. Details docs/reports/t8-dirty-integration-20261124; local only, two closing reviews pending before FTP.
+## Multicore step2a - subsystem state locks (host/QEMU PASS)
+
+Isolated ext4 branch e1/t8-step2a-subsystem-locks from598bd3a6. Added native
+LiftMutex/LiftCond wrappers (host condition clock=CLOCK_MONOTONIC, libnx on
+Switch), optional shared TLS rank checks and Makefile/header dependencies.
+Heap/equeue/VideoOut/render_job/PM4 state serialized in strict rank order.
+VO drops its lock before PM4/render/equeue/GNM calls and vblank yields; equeue
+wait drops/reacquires with generation validation. PM4 pins one pumping owner
+and drops its mutex before execution or scheduler yield. Render jobs own a
+stack span snapshot; signal-sampled counters remain lock-free atomic reads.
+
+Host + AArch64 contracts-v2 PASS: monotonic cond timeout/signal/broadcast,
+three-thread heap/PM4/flip/event stress, nested callbacks, queue delete/reuse,
+old VideoOut/equeue/PM4/render regressions and four explicit abort negatives.
+Six devkitA64 objects compile with0 prohibited instructions (switch-objects-v1);
+final checks after atomic label publication and full game gate still pending.
+Details/Step2b+Step3 limits: tests/lift_sync/README.md. Evidence under
+/home/icasula/e1-step2a-evidence/. No integration/videocore edits, NRO or FTP.
+
+Step2a first production build4c14cd5 reached blocks165/flip0 and then held
+flat for92.999956s. Linked PC resolves to __lll_lock_wait. Existing host_libc
+adapter redirects me1_heap_top -> lift_heap_top; initialization was querying
+that getter while holding its own new mutex. Controlled fix changes only
+lift_heap.c production code: publish top under the heap lock, read its atomic
+snapshot without locking. The unit mock now reproduces the real adapter;
+retaining the getter lock is an explicit expected-failing negative. Final
+contracts-top-fix PASS results and corrected game gate to follow.
+
+Corrected heap adapter contract now PASS on host/AArch64, including the new
+retained-top-lock negative. one-object-top-fix-proof.json confirms only
+lift_heap.o changed; all other runtime objects and466 corpus objects match.
+Corrected game has passed the original early deadlock (full gate running).
+Switch C++ SDK probe also exposed mangled native Mutex/CondVar imports from
+individual libnx headers. Using central switch.h corrects C linkage; six
+Linux preprocessed sources are byte-identical, so the running host gate is
+unaffected. switch-final-c-cpp compiles9 objects/probes, all ISA scans clean.
+
+Step2a final gate PASS: IME_NAME opened in564.694087s/flip3262,60040315 fast
+HLE calls; quota4096, FAST_HLE=1, CROSS5s, production lock-check instrumentation
+OFF. No competing QEMU;0 UNMAPPED/BAD_FREE/STACK_CHK/faults; max unchanged
+block+flip sample interval0.000000s (<60s STALL criterion). rc124 is intentional
+monitor SIGINT after IME. No performance claim from this single gate.
+
+Final contracts-top-fix:22 host/AArch64 executions PASS, including5 intended
+SIGABRT negatives per architecture. New heap locks also PASS the existing
+fast-libc/trampoline/heap contracts and T4 checks. Final devkitA64 C/C++ objects
+and explicit Mutex/CondVar probes:9/9 compile,0 axflag/xaflag/cntvct_el0/
+gcspr_el0/tpidr2_el0; native libnx imports have C linkage. The final Linux
+preprocessed sources match the executed bank byte-for-byte (token proof).
+
+Reviewable report: docs/t8-step2a-locks-20261123.json; raw results, logs and
+controlled object hashes: /home/icasula/e1-step2a-evidence/. Only lift_heap.o
+changed from the failed game build to the corrected one;39 other runtime
+objects plus466 corpus objects stayed identical (exact count in proof).
+Step2b FIOS/scePthread, remaining service locks, scheduler/quota TLS/native
+guest threads and Horizon checks remain pending. Inherited Step1 timing
+equivalence vs96be21b4 is unresolved; this task does not claim to close it.
+No integration branch modification, lift_vc_* edits, NRO build or FTP.
+
+
+## Multicore step2b - FIOS and synchronization locks (host/AArch64 PASS)
+
+New isolated ext4 branch e1/t8-step2b-fios-pthread-locks from5f72c605.
+Native per-domain locks cover FIOS tables/buffers, libc sync/event flags/RNG,
+bare allocation/direct-memory state and scheduler/thread/key/semaphore metadata.
+FIOS50 -> native FD table51 -> thread60/heap70/logging80 obeys the global
+order; sibling service locks are not nested. HLE service activation ownership
+is explicit on the stack. Wait loops release the active lock before yielding
+and validate handle generations on return. Scheduler metadata is unlocked
+before ctx_switch/call_guest_thread; sampler getters and HLE depth use atomics.
+Native guest threads, quota TLS migration and integration with bridge_lock
+remain later gates. Unit/SDK/game validation is in progress.
+No integration/me1, lift_vc_*, NRO or FTP changes.
+
+Step2b contracts-v5 PASS:30 host/AArch64 checks including FIOS+real FD
+operations, close/read lifetime, directories/ops, recursive guest mutex/cond,
+guard, event deletion/reuse, RNG serialization, native metadata/key/semaphore
+stress and sampler getters invoked by signal while thread_lock is held.
+Adversarial retained service locks, unlocked FD lifetime, blocking entries
+and locking sampler getters all fail as intended. SDK-v2 compiles the4
+changed production objects with0 prohibited instructions; private Thread type
+renamed LiftGuestThread to avoid the libnx native Thread typedef. Final
+repeat after tightening the closed-FD assertion and full game gate pending.
+
+Step2b final:30 host/AArch64 checks PASS (4 positive scenarios and26 intended
+SIGABRT negatives), plus spin4096/1000 register/SIMD/FPCR/FPSR/quota controls
+and depth3 reentry controls PASS. Fast-libc/trampoline and T4 contracts PASS.
+SDK-v2:4 affected production objects compile,0 axflag/xaflag/cntvct_el0/
+gcspr_el0/tpidr2_el0. No NRO link or transfer.
+
+Fresh production-config ext4 gate from749839d2 reaches IME_NAME opened in
+540.953174s/flip3185,59853346 fast calls. Quota4096,FAST_HLE=1,CROSS5s,
+no competing QEMU,0 UNMAPPED/BAD_FREE/STACK_CHK/faults/PM4 timeouts/equeue
+deadlocks. Max unchanged block+flip interval0.000000s (<60s STALL gate). rc124
+is the monitor SIGINT after IME. Source bytes match the executed bank; this
+is a functionality gate, not a controlled performance A/B.
+
+Report: docs/t8-step2b-locks-20261123.json. Raw logs, commands and SDK scans:
+/home/icasula/e1-step2b-evidence/. No integration/me1 or lift_vc_* edits.
+Step3 still needs execution-owner/TLS/quota migration and the unlisted
+service/diagnostic ownership audit. Rebase onto T8b must review bridge_lock
+ordering (#460); this branch contains no T8b bridge and proves no combined gate.
+Horizon functional validation remains pending.
+
+Timing identity clarification for455: local530.134850s first-gate build
+used a243a52 before the active-context return correction; corrected598bd3a6
+recorded593.356814s. Both passed IME; these are different compiled revisions
+and no fresh controlled baseline comparison was performed.
+
+
+## E1 Step2a/2b integration on c005d38b (PASS)
+
+Isolated ext4 branch e1/t8-step2-on-integration imports accepted651f3687.
+VO backend calls use unlocked local snapshots; all fast heap wrappers lock and
+publish top, with stack-owned invalidations flushed after unlocking. Bridge5
+precedes render10 and render releases before sink entry. No native guest threads.
+Lock-order detail: docs/t8-step2-integration-lock-order.md. Validation complete;
+no NRO/FTP, integration/me1 and gen_fast_trampoline.py unchanged.
+
+
+Final gate: IME555.195880s/flip3234,3234 submits/presents,499094 forwarded
+invalidations,43768974 filtered,max1 pair,0 violations/errors/terminal faults.
+Max unchanged blocks+flips interval0s;0 competing QEMU. Monitor SIGINT/rc124
+after IME is the expected stop,not a timeout. Single gate,no performance A/B.
+Compiled C/H/ASM revision d48d413c665323fdd4fdba64ceb7785c44db74a4;
+e61842b only adds Makefile dependencies. Final documentation/prototype declaration
+do not alter production bytes. ELF SHA/commands/source hashes in
+/home/icasula/e1-step2-integration-evidence/game-gate/compiled-identity.json.
+
+24 host/AArch64 lock checks PASS,including retained-PM4/heap-top/heap-notification
+negatives;30 service/FD/sampler checks PASS. Reentry depth3/six crossings and
+ABI2 register/FP/SIMD/quota4096/1000 contracts PASS;negative controls reject their
+intended mutations. GPU filter/sync bridge+shutdown and VideoOut49/49 PASS.
+18 devkitA64 objects (including videocore variants and C++ wrapper checks) PASS
+with0 MRS TPIDR_EL0 and0 prohibited instructions,soft TLS,cortex-a78c+crypto.
+No Vulkan or Horizon execution is claimed;guest scheduler remains cooperative.
+
+Commands from /home/icasula/e1-step2-integration (outputs must be fresh paths):
+python3 tests/lift_sync/run.py /home/icasula/e1-step2-integration-evidence/locks-v3 --wait-free
+python3 tests/service_locks/run.py /home/icasula/e1-step2-integration-evidence/services --wait-free
+python3 tests/hle_reentry/run.py /home/icasula/e1-step2-integration-evidence/reentry /home/icasula/e1-step2-integration-evidence/game-gate/artifacts/out/codex-imports/final
+python3 tests/spin_yield/run_contract.py /home/icasula/e1-step2-integration-evidence/spin
+bash tests/e2_videocore_bridge/run_requirements.sh /home/icasula/e1-step2-integration-evidence/vc-requirements
+python3 tests/lift_sync/compile_switch.py /home/icasula/e1-step2-integration-evidence/sdk-subsystems
+python3 tests/service_locks/compile_switch.py /home/icasula/e1-step2-integration-evidence/sdk-services
+python3 scripts/e2_t8b_gate_prepare.py /home/icasula/e1-step2b-evidence/game-gate /home/icasula/e1-step2-integration-evidence/game-gate
+Final post-setup sources were recopied/rebuilt;exact make command in
+/home/icasula/e1-step2-integration-evidence/rebuild-command.json (VC_MOCK=1).
+python3 scripts/e2_t8b_gate_run.py /home/icasula/e1-step2-integration-evidence/game-gate validated-run
+
+Machine-readable report: docs/t8-step2-integration-20261123.json. Raw data:
+/home/icasula/e1-step2-integration-evidence;game log/result under
+game-gate/validated-run/gate/0/. Existing lock-gated VO label allocation remains
+valid with empty notification batches;real callback batches require unlocked
+entry. Tests caught and corrected that initial overstrict empty-batch assertion.
+E2's generator/backend fixes are not imported:the protected generator,backend,
+Step1 ASM/header and spin source match c005d38b byte for byte.
+
+
+## E1 Step3a - TLS scheduler state and native waits (PASS)
+
+Isolated e1/t8-step3a-tls-condvar from5f5dfbf0. Current slot,HLE depth and
+shared-owner quota now use OS-thread TLS;cooperative fibers retain per-slot HLE
+depth on that owner. activate_main initializes TLS on the actual guest-entry OS
+thread (UI init may be elsewhere). Spin uses guest_context.S's existing soft-TLS
+ABI on Switch and native TP on Linux;attached native owners take yield/ret.
+
+Explicit slot bind/complete prepares Step3b,no native guest launcher/env toggle.
+Native sema/mutex/cond/eventflag/equeue/join waits atomically sleep via LiftCond
+and recheck predicates,generations and monotonic deadlines after wakes. Native
+exit publishes and wakes joiners before terminating its OS thread. Cooperative
+iteration/yield semantics remain the default. POSIX deadlines use the existing
+guest realtime epoch;Sce timed pthread operations use relative microseconds.
+
+Real pthread contracts,CPU reentry/spin,SDK/contracts and game gate PASS.
+Reproduction/limits:
+tests/native_waits/README.md. No integration/me1,generator/backend,NRO or FTP
+changes.442 hardware unaligned-access validation remains pending before3b.
+
+
+Final code revision: 3648822fd2923bed1a0a356ff8d4efcbd2798a55; later closure changes only documentation.
+Default cooperative QEMU gate: IME600.552792s/flip3217,59866876 fast calls.
+3217 submits/presents,492647 forwarded invalidations,43748175 filtered,
+max1 pair,0 errors/violations,0s unchanged block+flip interval,0 competing QEMU.
+Monitor SIGINT/rc124 after IME is expected. Single gate,no controlled A/B or
+performance conclusion. Native guest launch remains disabled.
+
+Native host pthread tests pass3/3 final processes: TLS slot/depth/quota isolation,
+init-to-entry OS-thread crossing,real wake/timeout and delete/reuse in sema,
+mutex/cond (signal+broadcast+reacquisition),eventflags,equeue and join. Four
+contenders perform1200 protected increments per process;native thread exit
+publishes result7 and wakes its joiner. POSIX timed calls use the actual guest
+clock_gettime HLE epoch. No synthetic timeout iteration cap in native mode.
+30 service/FD/sampler controls and24 ordered-lock/subsystem controls PASS.
+Spin4096/1000 and full architectural native-bypass snapshots PASS;reentry
+depth3/six crossings and expected mutation negatives PASS.19 devkitA64 objects
+PASS with0 MRS TPIDR_EL0 and0 prohibited instructions. SDK readelf confirms
+g_current_idx,g_hle_depth,lift_quota_left,lift_preemptive_mode are TLS symbols.
+
+Commands from /home/icasula/e1-step3a-tls-condvar (use fresh output paths):
+python3 tests/native_waits/run.py /home/icasula/e1-step3a-evidence/native-release
+python3 tests/service_locks/run.py /home/icasula/e1-step3a-evidence/services-final --wait-free
+python3 tests/lift_sync/run.py /home/icasula/e1-step3a-evidence/locks-final --wait-free
+python3 tests/spin_yield/run_contract.py /home/icasula/e1-step3a-evidence/spin-v1
+python3 tests/hle_reentry/run.py /home/icasula/e1-step3a-evidence/reentry-v1 /home/icasula/e1-step2-integration-evidence/game-gate/artifacts/out/codex-imports/final
+python3 tests/lift_sync/compile_switch.py /home/icasula/e1-step3a-evidence/sdk-subsystems
+python3 tests/service_locks/compile_switch.py /home/icasula/e1-step3a-evidence/sdk-services-release
+python3 scripts/e2_t8b_gate_prepare.py /home/icasula/e1-step2-integration-evidence/game-gate /home/icasula/e1-step3a-evidence/game-gate
+python3 scripts/e2_t8b_gate_run.py /home/icasula/e1-step3a-evidence/game-gate validated-run
+
+Reports: docs/t8-step3a-tls-condvar.md and docs/t8-step3a-tls-condvar-20261123.json.
+Raw commands,objects,hashes and logs: /home/icasula/e1-step3a-evidence;game result
+and log under game-gate/validated-run/gate/0. Compiled identity and instrumentation
+map: game-gate/compiled-identity.json. SDK TLS symbols: sdk-tls-symbols.txt.
+Horizon/native guest CPU+Vulkan execution is not claimed;442 unaligned hardware
+smoke test remains required before3b enablement. No edits to integration/me1,
+gen_fast_trampoline.py or backend.cpp;no NRO or FTP.
+
+
+## E1 Step3b prerequisites closed (23-nov-2026)
+
+442/478/479: Switch2 hardware FEAT_LSE2 probe completed40/40 ldapr/stlr
+16/32/64-bit aligned/odd offsets within16B,without Alignment Fault. Evidence:
+out/console/run-20261123-2236/lse2-probe.log. The hardware prerequisite is closed.
+477: Horizon/FEX/Box64 guidance fixes native-thread policy: dynamic CoreMask,
+OS priority0x2C,PS4 priority/affinity metadata only,round-robin preferred core
+with the full allowed affinity mask,migration yield(-1),then50-100us sleep
+for persistent waits,and ISB for short spins. Native mode remains opt-in.
+
+
+## E1 Step3b native threads opt-in (validation)
+
+Branch e1/t8-step3b-native-threads from52df22bb. ME1_NATIVE_THREADS=1 launches
+real OS workers after publishing guest handles;default0 remains cooperative.
+Host pthreads and Switch threadCreate own4MiB host stacks,existing guest
+stacks/FS and separate CPU contexts. Native joins wait OS termination before
+recycling;detached workers are reaped on later creates. PS4 priority/affinity
+remain metadata;Horizon priority0x2C and dynamic full CoreMask are independent.
+ISB short spins escalate through migration yield to50-100us sleep.
+
+Added actual entry-owner activation in host/main.c and runtime_thread:base
+52df22bb had the TLS initialization helper but did not call it in runtime_thread.
+Dispatcher name cache is per-OS-thread;IO4 owns pad/audio/IME state before
+bridge5;render releases before IO callback. Mock ABI now matches backend
+api_mutex serialization;backend.cpp and gen_fast_trampoline.py unchanged.
+Native launch/FS/callback/join64 and primitive controls pass initial tests;
+SDK/contracts and full1-core thenN-core game gates are pending.
+
+
+## E1 Step3b native gate blocked (23-nov-2026)
+
+Implemented opt-in OS guest launch in cd3b1a0;single backoff correction a1f22d9.
+Contracts:real AArch64 guest threads3/3,host primitives3/3,spin/reentry,30 service,
+24 lock and IO402 checks PASS.23 devkitA64 compilations PASS with0 forbidden
+instructions/0 MRS TPIDR_EL0;source hashes match final runtime.
+Full QEMU/mock T8b native taskset-c0 gate FAIL:no IME at1200.289428s,flip2,
+130072818 blocks,54032483 fast calls,20 worker starts,0 competing QEMU.
+One PM4 WAIT_REG_MEM timeout(addr0x129e8438,packet0x40d51234);no CPU faults.
+No final mock summary;observed0 mock violations is not a clean completion claim.
+Earlier151.034s control intentionally stopped for backoff correction;not A/B.
+N-core run withheld because1-core failed. Root polls usleep0/return0xa47df4.
+No further speculative source changes:independent investigation requested.
+Reproduction commands and limitations:docs/t8-step3b-native-threads.md.
+Machine results/identities:docs/t8-step3b-native-threads-20261123.json;raw logs:
+/home/icasula/e1-step3b-evidence/game-gate/core1-policy/gate/0/{result.json,qemu.log}.
+Generator/backend unchanged;default cooperative remains0;no NRO/FTP/integration
+edits. Step3b is NOT complete or approved for integration.
+
+## E1 Step3b native PM4 pump (24-nov-2026)
+
+Applied Investigator fixes on edf8b0ce (commit 3c93e662): lift_pm4_queue.c parks flip
+WAIT_REG_MEM when lift_wait_concurrent() (native threads never report TH_RUNNABLE), and
+native me1_yield pumps lift_pm4_resume before native_owner_yield. Host lift_sync 12/12 PASS
+(pm4 + negative retained-pm4); aarch64 variant not run (QEMU busy by E2 at the time).
+QEMU ext4 native taskset-c0 gate (ME1_NATIVE_THREADS=1, watchdog 1200 s): FAIL no IME,
+rc124 at 1200.32 s, flips 43 (was 2), 0 WAIT_REG_MEM timeouts, 0 errors/faults/deadlocks,
+127.76M blocks, 54.59M fast calls, 23 native workers. Guest blocks rate collapses after
+~420 s (120.8M -> 127.8M in 780 s) while flips trickle 11->43: root polls usleep(0) at
+0xa47df4 (306) and 0x8fd5f4 (228), slot16 audio usleep(500). Native mode on 1 core is
+starved, not deadlocked. N-core withheld. Raw: /home/icasula/e1-step3b-pump-evidence/
+{gate-results.json,game-gate/core1-policy/gate/0/qemu.log} (log SHA-256 1014a8e6...).
+Step3b still NOT approved for integration; cooperative default unchanged.
+
+
+## E1 Step3b pending diagnostic collected (24-nov-2026)
+
+Resumed after the per-thread-sampled background gate finished. Runtime remains
+337368cf;no additional production edits or QEMU runs in this followup.
+Result table (native T8b mock, Tier2 OFF):
+
+| Run | Cores | Seconds | Flips | IME | PM4 timeout |
+| --- | --- | --- | --- | --- | --- |
+| pump | 1 | 1200.32 | 43 | no | 0 |
+| exploratory | 4 | 360.44 | 4711 | no | 0 |
+| per-thread sampled | 1 | 600.27 | 3 | no | 0 |
+
+Sampled run:123567941 blocks,53512991 fast calls,20 worker starts,0 competing
+QEMU,0 reported CPU faults/equeue deadlocks/mock violations;no final mock summary.
+In rounds80..119 (5s sample period),slots0..3 each have40/40 samples in futex
+wait;most other workers also wait on futex/locks,slot16 mostly nanosleep,slot17
+continues guest execution and unlock/wake paths. Symbolization used the exact
+3f95ba1e... ELF recorded by compiled-identity.json;final source copies of
+lift_threads.c/lift_pm4_queue.c match337368cf. Only diagnostic main.o rebuilt.
+Correction to prior paragraph: aggregate progress and absent deadlock logs do
+NOT prove starvation or exclude an application-level deadlock. Root cause is
+not established. Four-core exploratory run is not a formal gate pass.
+The wrapper's EXIT=0 is not test success:gate-results.json says pass_gate=false.
+Reproduce (fresh output paths required): saved rebuild-cmd.txt then
+python3 /home/icasula/e1-step3b-diag/driver.py
+Raw:/home/icasula/e1-step3b-diag/game-gate/core1-tsample/gate/0/{result.json,qemu.log};
+symbolized samples:/home/icasula/e1-step3b-diag/sample-analysis.json.
+Complete three-run results,commands,hashes and limits:
+docs/t8-step3b-pump-diagnostic-20261124.json. Repeated no-IME failures require
+independent investigation before another full attempt. Step3b remains blocked;
+no own background processes,no integration/generator/backend/NRO/FTP changes.
+
+## E1 Step3b C1/C2 semaphore contracts (24-nov-2026)
+Host-only (qemu-aarch64 user mode, no game run). tests/native_guest/run_sema.py,
+3 cases x3 runs, all reproduce the expected failure of the current runtime:
+cancel: CancelSema leaves the NULL-timeout waiter parked, num_waiters unwritten.
+signal2: SignalSema(S,2) releases only 1 of 2 waiters. need2: one token releases a
+need-2 waiter. Expected values = shadPS4 f952 semaphore.cpp, pending Investigador.
+Evidence: docs/reports/t8-step3b-sema-c1c2-20261124/. No fix implemented; Step3b
+stays isolated from integration/me1; cooperative runtime untouched.
+
+## E1 Step3b semaphore fix (24-nov-2026)
+lift_threads.c now follows shadPS4 f952 OrbisSem (attributed): need/signalCount,
+max (EINVAL), Poll (EBUSY), Cancel (ECANCELED, setCount or init), Delete (EACCES),
+FIFO (attr 1) or priority grant order with need skipping, per-waiter results so a
+deleted/reused slot never hands tokens to stale waiters; same g_semas/sema_lock/
+sema_changed and handles. libc_shims routes Create/Signal/Wait/Poll/Cancel/Delete
+through weak symbols (bare build keeps the old path). Kept cooperative deviations:
+64-yield bounded waits, timeout value ignored, no write-back.
+Checks: run_sema.py 15/15 PASS (C1/C2/C2b were 9/9 FAIL before); native_waits,
+native_guest, service_locks, lift_sync, hle_reentry PASS; devkitA64 audit clean.
+Legacy clang unittests fail to build identically at base (pre-existing).
+No game run, no integration: docs/reports/t8-step3b-sema-fix-20261124/.
+
+
+## E1 Step3b C1/C2 diagnostic collected (24-nov-2026)
+
+Collected the already-completed62af2954 run after session renewal;no second
+run or production edit. Same1-core/native/mock/5s-sampling knobs as baseline
+report2d5f4f8a(runtime337368cf);only libc_shims.c/lift_threads.c differ.
+Result:24flips vs3 baseline,97911952blocks,45582630fast calls,20native starts,
+no IME;menu entry not established. No monitored faults/PM4 timeout/violations;
+no final mock completion summary. Watchdog600s nominal,recorded600.501205s
+including polling/teardown:strict600s wall cap exceeded by0.501205s,disclosed.
+Final samples:slots0-3/10 sema futex;4-6/8/11-15 sync condvar;9 sync mutex;
+7/16 nanosleep;17 me1_math_dispatch_frame. Root usleep0 returns0x6da477
+(retries virtual method+0x88),different from baseline0xa47df4. Guest wait
+predicate/owners/counts not captured;no starvation/deadlock conclusion.
+Corrected inherited wait-domain heuristic labels using exact ELF symbols.
+Evidence:/home/icasula/e1-step3b-sema-diag;binarySHA7f3fd301...,logSHA84ea17d8....
+Full metrics,argv,identity and limits:docs/t8-step3b-sema-diagnostic-20261124.{md,json}.
+Step3b still not approved;integration/cooperative runtime unchanged;no NRO/FTP.
+
+
+## 2026-11-24 E1 Step3b semaphore priority race and contracts
+
+- Base 79b99ac1 on e1/t8-step3b-pm4-native-pump only; no integration/me1 change and no game run.
+- sema_snapshot_priority reads slot/main metadata under thread_lock before sema_lock, never nesting them; one initialized main_ps4_priority definition. WaitSema skips timeout writeback on ESRCH.
+- Semaphore contracts: seven cases x3 PASS, including attr=2 frozen priority after Setprio, strict positive/decreased timeout, read-only ESRCH timeout=1234, delete/recreate while old waiter is held, FIFO and need skipping.
+- Clang TSAN fixed x3: 0 reports; each run completes 10000 poll/zero-timeout pairs and 10000 blocking waits, setter >=10000. Exact old 62af2954 control x3 reproduces 4/4/3 data races on g_threads/main_ps4_priority versus metadata setters.
+- native_waits, native_guest, service_locks (host+AArch64), lift_sync (host+AArch64) and hle_reentry PASS. devkitA64 lift_threads.o/sw_libc_shims.o: 0 MRS TPIDR_EL0 and 0 forbidden instructions.
+- Initial deliberately failing service/lift negative controls exhausted 30s safety bounds. Diagnostic observed expected SIGABRT after 22.894s; underlying delay unproven. Negative-only watchdogs now 120s, still require SIGABRT; positives remain 30s. Initial failures and final per-case timings retained.
+- Evidence, commands, source/object/binary hashes and full compressed logs: docs/reports/step3b-sema-priority-20261124; raw /home/icasula/e1-sema-priority-evidence. This does not prove game-stall resolution or scheduler fairness.
+
+
+## 2026-11-24 E1 Step3b bounded wait graph on f8dce651
+
+- Host-only LIFT_WAIT_GRAPH opt-in: flip submit/complete timestamps, per-slot atomic HLE/wait records, live semaphore/cond/mutex/EVF predicates and owners via per-domain try-locks. Default-disabled allocated sections match f8dce651 in five compiled modules; flagged native_waits x3 and final graph smoke PASS.
+- One-core initial probe: 129 flips / 210.272610s (0.613489 flips/s), longest inter-flip pause28.152500s followed by recovery. Observer was incomplete in generated libc_shims; evidence explicitly marked.
+- Corrected GENCFLAGS propagation and fresh complete observer: 15 flips / 95.959086s, early cut after30.084125s without flips. During the sampled29.000205s gap, guest blocks increase by3136153 and observed HLE entries by1051575 (nested entries included). No competing QEMU or recorded faults/PM4 timeouts; one complete graph.
+- Slot15 (flip producer) waits on cond0x2675e18/seq3 with associated mutex free; all sampled cond-associated mutexes free, no owner cycle. Main continues guest/dispatch code; slot17 sampled in cond broadcast and several waiters reacquire. This shows intermittent progress and contention, not a reproduced global lock deadlock. It does not prove the old600s stall cause or exclude guest-level livelock/missed event.
+- Full timestamps, rates, raw logs, graph, hashes, build recipes and limitations: docs/reports/step3b-waitgraph-20261124; raw /home/icasula/e1-step3b-waitgraph. Only two bounded runs; no integration/cooperative-branch change, NRO or FTP.
+
+
+Step3b offline discriminator (2026-11-24, base 28bff63e): cond 0x2675e18 belongs to Bink recursive mutex wrapper 0x2675e08; r14=0x2675e20 is guest ownership, distinct from free HLE mutex 0x2675e10. Final-depth release 0x60b830 exchanges ownership to zero then broadcasts via 0x60b862. Residual RDX low byte is overwritten by SETE and cannot identify owner1. Existing post-flip samples omit ownership word/owner call chain, so producer slot and next dynamic dependency remain unresolvable offline. Tables, disassembly, input hashes and concrete evidence boundary: docs/reports/step3b-offline-mutex-20261124. No new runs/builds or production changes.
+
+
+Step3b single owner probe (2026-11-24, base 5dba0ea): exactly one native diagnostic run, 43.380471489 s, 3 flips, stop after 30.033316 s pause; 0 faults/PM4 violations, no competing QEMU. Thirty post-flip paired reads identify guest owner word 0x8000000000000012/depth1 -> slot17. Fourteen HLE-based guest chains identify audio callback 0x5ead10 under worker 0x5f0b20 (return 0x5f0cd8); next dependency is callback availability loop < saved 0xd500*channels before release 0x5f0ce8. Ring values not captured, so numerical cause unresolved. Endpoint checks are not atomic/continuous ownership proof; 2 busy slot records flagged. Opt-in observer only, ranges/stack bounds tested; nested RBP and native contracts PASS, default-disabled objects identical. Report docs/reports/step3b-owner-probe-20261124. integration/me1 and06 untouched; no second game run.
+
+
+Native audio A/B preparation (2026-11-24, db39412a + a09e720f): OFF/ON linked in /home/icasula/e1-step3b-audio-ab-20261124 from shared sources and identical 466-object corpus. 43/44 common runtime allocated sections identical; only IO selector differs, ON adds silent sink. Owner observer extended with paired ring fields, saved callback threshold and scalar cadence metrics. Range/normalization/synthetic checks PASS. Future cut90s/internal,94s/watchdog,30s flip pause; primary comparison first30s after first flip. No game runs: pending sink review, including retained Step3b io_lock during paced wait. Full flag includes return/validation semantics as well as pacing. Report docs/reports/step3b-audio-ab-prep-20261124. integration/me1 and06 unchanged.
+
+
+Corrected native audio control (2026-11-24, supersedes 13ec2d0): audio captures g_strict under IO lock, calls sink outside it; sink reset also outside IO4. Effective LIFT_SYNC_CHECKS assert at sink entry and before wait. Instant/paced now use SAME ELF 0554ee32646096415ae19814e91d10497327f5db0bf67c75d2fede71e61b65e3, only ME1_HOST_AUDIO_BACKPRESSURE=0/1 changes. Legacy OFF preserved separately, not causal control. Common validation/return transcripts identical; bootstrap, released-wait strict reentry, close/reset generation and expected held-lock abort PASS; legacy402 and native3/3 PASS. 466 corpus hashes; 43/44 legacy/sink common runtime objects identical, plus sink object; causal modes share all objects. Report docs/reports/step3b-audio-control-20261124. No ME1 run until closing review; integration/me1 and06 untouched.
+
+Native audio pair EXECUTED (2026-11-24, 56107488, same ELF 0554ee32, image f0ebd726): instant (backpressure 0) FLIP_STALL_30S at 42.9 s, 3 flips; paced (1) BUDGET 90.1 s, 547 flips. Common 30 s window from first flip complete in both, 3 vs 193 flips, 0 sample drops, 0 errors, no concurrent QEMU. Instant: owner 0x2675e20 held by slot 17 depth 1 for all 31 samples, callback frame (threshold 0x6a800) live throughout, ring availability >= threshold 16/16, completion gap 0.99 ms vs 5.33 ms grain. Paced: owner free 90/90, no callback captures, availability >= threshold 5/27, gap 6.05 ms. One pair only; consistent with instant consumption keeping callback loop holding Bink mutex. Details docs/reports/step3b-audio-control-20261124/RESULTS.md.
+
+Paced native progress gate (2026-11-24, a3748ff3, ELF 20a4fa26; only wait-graph/runner limits made configurable, 44/45 objects identical, only lift_sync.o differs): budget 1200 s/stall 120 s/watchdog 1210 s, single run. IME_NAME opened ~1065 s (flip ~5362), endstatus 0; BUDGET 1200 s, 5865 flips, 0 errors, no concurrent QEMU. Longest pauses 39.6/38.4 s; HLE calls kept rising during them, which does not by itself identify their cause. Owner free 1200/1200, 0 callback captures, audio gap 6.08 ms. Slower than cooperative IME (561-623 s). docs/reports/step3b-progress-gate-20261124. Not integrated; no NRO.
+
+
+Native 1-core composition first cut (2026-11-24, branch e1/t8-native-1core-compose from integration/me1 1227c8e7 + 5481c03d): cooperative default; opt-in ME1_NATIVE_THREADS=1 (host) or ME1_NATIVE_1CORE=1 (Switch). Adaptations: real Switch audio recorded under IO4 and run after unlock (Outputs chunked, contract + negative control), indirect-cache quota via TLS (dispatch_guest.S, two-thread contract), single core from InfoType_CoreMask with one-bit affinity, #491 label clear kept after flip. Contracts PASS except pre-existing bridge fast/queue/pairs (fail identically on 1227c8e7). devkitA64 audit 13 objects x2: 0 MRS TPIDR_EL0, only lift_threads.o differs default vs opt-in. Host link OK. No QEMU game run, no NRO, not on integration/me1. docs/reports/native-1core-compose-20261124.

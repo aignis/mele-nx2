@@ -1,0 +1,54 @@
+WG_START mono_ns=529221473918 budget_s=210 stall_s=30
+WG_PROGRESS elapsed_s=0.100 flips=0 hle_calls=4
+LIFT_YIELD_QUOTA 4096
+LIFT_THREAD created slot=0 fn=0x80
+HOST_THREAD_EVENT n=1 kind=created slot=0 aux=128
+[eq2] create h=0xea00 name=native-wait
+HOST_THREAD_EVENT n=2 kind=sema_create slot=0 aux=1
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=3 kind=created slot=1 aux=128
+HOST_THREAD_EVENT n=4 kind=sema_signal slot=0 aux=1
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=5 kind=created slot=1 aux=128
+LIFT_THREAD created slot=2 fn=0x80
+HOST_THREAD_EVENT n=6 kind=created slot=2 aux=128
+HOST_THREAD_EVENT n=7 kind=sema_signal slot=0 aux=1
+HOST_THREAD_EVENT n=8 kind=sema_signal slot=0 aux=1
+HOST_THREAD_EVENT n=9 kind=sema_wait_ok slot=2 aux=1
+HOST_THREAD_EVENT n=10 kind=sema_wait_timeout slot=0 aux=1
+HOST_THREAD_EVENT n=11 kind=sema_wait_timeout slot=0 aux=1
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=12 kind=created slot=1 aux=128
+HOST_THREAD_EVENT n=13 kind=sema_create slot=0 aux=1
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=14 kind=created slot=1 aux=128
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=15 kind=created slot=1 aux=128
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=16 kind=created slot=1 aux=128
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=17 kind=created slot=1 aux=128
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=18 kind=created slot=1 aux=128
+LIFT_THREAD created slot=2 fn=0x80
+HOST_THREAD_EVENT n=19 kind=created slot=2 aux=128
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=20 kind=created slot=1 aux=128
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=21 kind=created slot=1 aux=128
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=22 kind=created slot=1 aux=128
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=23 kind=created slot=1 aux=128
+[eq2] create h=0xea00 name=native-wait
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=24 kind=created slot=1 aux=128
+LIFT_THREAD created slot=2 fn=0x80
+HOST_THREAD_EVENT n=25 kind=created slot=2 aux=128
+LIFT_THREAD created slot=3 fn=0x80
+HOST_THREAD_EVENT n=26 kind=created slot=3 aux=128
+LIFT_THREAD created slot=4 fn=0x80
+HOST_THREAD_EVENT n=27 kind=created slot=4 aux=128
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=28 kind=created slot=1 aux=128
+NATIVE_TLS_SEMA_MUTEX_COND_EVF_EQ_JOIN_PASS
