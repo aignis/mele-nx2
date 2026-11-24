@@ -1,0 +1,22 @@
+{
+  "run": "/home/icasula/e3-t27-submit-20261124f",
+  "base": "4d323e0501fa5985a08333b0a0f3d15590f04826",
+  "binary": {
+    "path": "/home/icasula/e3-t27-submit-20261124f/native/native-replay",
+    "sha256": "1db160089e75c0d12fcdb33013bddd5d0969a4002cc088de8a34cff39a25c73b"
+  },
+  "capture": {
+    "path": "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_1686.me1cap",
+    "sha256": "6062401fa89d769a09d56f332316de177ad32f2fe70891d933de286bc6636809"
+  },
+  "sources": {
+    "renderer/switch_videocore/abi/backend.cpp": "a665a9b8b724a51405844b1839fa94e18a9ddc4da12a5f3e261a12159acf768c",
+    "renderer/switch_videocore/include/t27_submit.h": "b265b987ce920c8527353ab22720b9d8d5eb1c0ffacc77dc903abda7f671a16f",
+    "scripts/t27_submit_overlay.py": "7d62d8f7f3065f11e1103facb029b36919e8a5960fb5311a62aa571305f273ee",
+    "tests/t27_submit/backend_probe.inc": "8303d5a233944368489367fe8693bb431c4be69963c606823f58ad0fe6a9c2df"
+  },
+  "compiler": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)",
+  "resource_rewrite_bytes": 470962800,
+  "render_differences": "11 pixels, max channel delta 1; identical difference on synchronous repeat; rewritten sync/async frames bit exact",
+  "actual_captured_submit": "synchronous fallback due guest dependency; asynchronous submissions in the proof are the controlled bank"
+}

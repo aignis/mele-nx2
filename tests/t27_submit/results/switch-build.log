@@ -1,0 +1,12 @@
+backend.cpp.o
+src__video_core__amdgpu__liverpool.cpp.o
+src__video_core__renderer_vulkan__vk_rasterizer.cpp.o
+src__video_core__renderer_vulkan__vk_shader_hle.cpp.o
+src__video_core__page_manager.cpp.o
+src__video_core__buffer_cache__buffer_cache.cpp.o
+src__video_core__texture_cache__texture_cache.cpp.o
+archive
+members-before
+members-after
+tls-audit
+T27_SWITCH_READY cda071cc4b069f50836aca319b31ca4792ea67400518d0f9f821e5f35fc01402
