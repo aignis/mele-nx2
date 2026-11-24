@@ -1,8 +1,8 @@
 """Frozen candidate 10 private archive with executed compile/dependency receipts."""
 from pathlib import Path
-import concurrent.futures,hashlib,json,shutil,subprocess,sys,time
+import concurrent.futures,hashlib,json,os,shutil,subprocess,sys,time
 r=Path(__file__).resolve().parents[1];sys.path.insert(0,str(r/'scripts'));import e2_abi_inventory as abi
-out=Path(sys.argv[1]).resolve();out.mkdir(exist_ok=True);overlay=r/'out/candidate10-overlay';u=Path('/home/icasula/e3-t5-f952-20261123/upstream');base=r/'out/candidate09-library-closure/libshadps4_videocore_sw2.a'
+out=Path(sys.argv[1]).resolve();out.mkdir(exist_ok=True);overlay=Path(os.environ.get('T8_OVERLAY_ROOT',str(r/'out/candidate10-overlay'))).resolve();u=Path('/home/icasula/e3-t5-f952-20261123/upstream');base=r/'out/candidate09-library-closure/libshadps4_videocore_sw2.a'
 assert abi.sha(base)=='95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168'
 old=Path('/home/icasula/e1-b5-finalclose-build-20261124');records=json.loads((old/'commands.json').read_text());command=next(x['command'] for x in records if '-c'in x['command'] and x['command'][0].endswith('aarch64-none-elf-g++'));cc=command[0];flags=[x.replace(str(old),str(overlay)).replace('/home/icasula/e1-console-crash/renderer/switch_videocore/include',str(r/'renderer/switch_videocore/include')) for x in command[1:command.index('-c')]]
 flags[:0]=['-I'+str(overlay/'include'),'-I'+str(overlay/'src'),'-I'+str(r/'renderer/switch_videocore/include'),'-I'+str(r/'renderer/switch_videocore/abi'),'-I'+str(u/'externals/sirit/src'),'-DT8_GC_PREVENTIVE']

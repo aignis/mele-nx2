@@ -1,8 +1,8 @@
 """Finalize exact raw-link ABI closure, preserving named SDK/corpus identities."""
 from pathlib import Path
-import hashlib,json,shlex,subprocess,sys,re
+import hashlib,json,os,shlex,subprocess,sys,re
 r=Path(__file__).resolve().parents[1];sys.path.insert(0,str(r/'scripts'));import e2_abi_inventory as abi
-out=r/'out/candidate10-abi';cat=json.loads((out/'link-catalog.json').read_text());prior=json.loads((r/'docs/reports/abi-preflight-20261124/baseline09-catalog.json').read_text());known={abi.identity(x):x for x in prior['providers']};lib=json.loads((r/'out/candidate10-library/manifest.json').read_text());private={x['name']:x for x in lib['members']};oldlib=str(r/'out/candidate09-library-closure/libshadps4_videocore_sw2.a');sealed={str(Path(p).resolve()) for p in shlex.split((r/'out/10-ME1-videocore-gc-profile-oom-objects-lift-elf.rsp').read_text())};runtime=r/'runtime/switch/build-10-ME1-videocore-gc-profile-oom'
+name=os.environ.get('T8_CANDIDATE_NAME','10-ME1-videocore-gc-profile-oom');out=Path(os.environ.get('T8_ABI_ROOT',str(r/'out/candidate10-abi'))).resolve();cat=json.loads((out/'link-catalog.json').read_text());prior=json.loads((r/'docs/reports/abi-preflight-20261124/baseline09-catalog.json').read_text());known={abi.identity(x):x for x in prior['providers']};lib=json.loads((Path(os.environ.get('T8_CANDIDATE_LIBRARY',str(r/'out/candidate10-library/libshadps4_videocore_sw2.a'))).resolve().parent/'manifest.json').read_text());private={x['name']:x for x in lib['members']};oldlib=str(r/'out/candidate09-library-closure/libshadps4_videocore_sw2.a');sealed={str(Path(p).resolve()) for p in shlex.split((r/'out'/(name+'-objects-lift-elf.rsp')).read_text())};runtime=r/'runtime/switch'/('build-'+name)
 sdk_objects={x['path'] for x in prior['providers']if x['kind']=='object' and x['path'].startswith('/opt/devkitpro/')};rows=[];exceptions=[]
 for row in cat['providers']:
  entry={k:row[k] for k in ['kind','path','sha256']};receipt=None;reason=None;package=None
@@ -36,7 +36,7 @@ for row in cat['providers']:
  rows.append(entry)
 registry={'providers':rows};(out/'registry.json').write_text(json.dumps(registry,indent=2)+'\n');(out/'named-external-provenance.json').write_text(json.dumps(exceptions,indent=2)+'\n')
 # Final project layout headers: generated overrides plus unchanged original headers.
-overlay=r/'out/candidate10-overlay';u=Path('/home/icasula/e3-t5-f952-20261123/upstream')
+overlay=Path(os.environ.get('T8_OVERLAY_ROOT',str(r/'out/candidate10-overlay'))).resolve();u=Path('/home/icasula/e3-t5-f952-20261123/upstream')
 layout=abi.layout_snapshot([str(overlay/'include'),str(r/'runtime/switch/source')],[str(overlay/'src')],[])
 logical={x['logical'] for x in layout['headers']}
 for base in [u/'src',u/'externals/sirit/include']:
@@ -64,7 +64,7 @@ layout['headers'].append({'logical':'renderer/switch_videocore/abi/lift_videocor
 (out/'c-abi-comment-equivalence.json').write_text(json.dumps({'runtime':{'path':str(left),'sha256':abi.sha(left)},'backend':{'path':str(right),'sha256':abi.sha(right)},'declarations_identical':True,'declaration_token_sha256':hashlib.sha256(declaration_tokens(left).encode()).hexdigest()},indent=2)+'\n')
 (out/'final-layouts.json').write_text(json.dumps(layout,indent=2)+'\n');print('VERIFYING',len(rows),'providers',len(layout['headers']),'headers',flush=True)
 verified=abi.verify(cat,registry,layout);(out/'raw-verification.json').write_text(json.dumps(verified,indent=2)+'\n');print(verified['status'],flush=True)
-name='10-ME1-videocore-gc-profile-oom';raw=Path(cat['elf']['path']);final=runtime/(name+'-nx2.elf');before=abi.sha(final)
+raw=Path(cat['elf']['path']);final=runtime/(name+'-nx2.elf');before=abi.sha(final)
 recipe={'command':['python3',str(r/'scripts/patch_replay_libgcc.py'),str(raw),str(final)],'cwd':str(r)}
 transform=abi.transform(recipe,raw,final,out/'postlink-transform.json');assert abi.sha(final)==before,'REPLAY_TRANSFORM_CHANGED_ALREADY_PACKAGED_ELF'
 manifest=json.loads((r/'dist'/(name+'.build.json')).read_text());result=abi.finalize(cat,registry,layout,manifest,[transform]);(out/'final-verification.json').write_text(json.dumps(result,indent=2)+'\n');print('FINAL_ABI_INPUTS_VERIFIED',manifest['build_id'],manifest['nro']['sha256'],flush=True)
