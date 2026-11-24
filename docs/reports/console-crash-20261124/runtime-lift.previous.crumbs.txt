@@ -1,0 +1,42 @@
+seq=1 tag=MAIN
+seq=2 tag=MAIN
+seq=3 tag=SD_LOG_O
+seq=4 tag=BUILD cr
+seq=5 tag=NXLINK_F
+seq=6 tag=NO_CONSO
+seq=7 tag=PAD_BEGI
+seq=8 tag=PAD_OK
+seq=9 tag=SAMPLER 
+seq=10 tag=ARENA_BE
+seq=11 tag=ARENA OK
+seq=12 tag=ARENA_ZE
+seq=13 tag=ARENA_ZE
+seq=14 tag=ARENA_ZE
+seq=15 tag=ARENA_ZE
+seq=16 tag=ARENA_ZE
+seq=17 tag=ARENA_ZE
+seq=18 tag=ARENA_ZE
+seq=19 tag=ARENA_ZE
+seq=20 tag=ARENA_ZE
+seq=21 tag=ARENA_ZE
+seq=22 tag=ARENA_ZE
+seq=23 tag=ARENA_ZE
+seq=24 tag=ARENA_ZE
+seq=25 tag=ARENA_ZE
+seq=26 tag=IMAGE_BE
+seq=27 tag=IMAGE_FO
+seq=28 tag=IMAGE_FR
+seq=29 tag=IMAGE_FR
+seq=30 tag=IMAGE by
+seq=31 tag=IMAGE OK
+seq=32 tag=INIT_STA
+seq=33 tag=INIT_STA
+seq=34 tag=PATCH_IM
+seq=35 tag=PATCH_IM
+seq=36 tag=THREAD_C
+seq=37 tag=THREAD_C
+seq=38 tag=THREAD_S
+seq=39 tag=RUNTIME_
+seq=40 tag=READY (p
+seq=41 tag=REGS x28
+seq=42 tag=JUMP_FN8

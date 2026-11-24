@@ -1,0 +1,199 @@
+AUDIO_PROBE start
+audoutInitialize rc=0x00000000
+format rate=48000 channels=2 pcm=2
+allocate index=0 success=1
+allocate index=1 success=1
+allocate index=2 success=1
+allocate index=3 success=1
+audoutStartAudioOut rc=0x00000000
+append n=0 buffer=0 rc=0x00000000
+wait n=0 rc=0x00000000 released=1 expected=1 played=1
+append n=1 buffer=1 rc=0x00000000
+wait n=1 rc=0x00000000 released=1 expected=1 played=2
+append n=2 buffer=2 rc=0x00000000
+wait n=2 rc=0x00000000 released=1 expected=1 played=3
+append n=3 buffer=3 rc=0x00000000
+wait n=3 rc=0x00000000 released=1 expected=1 played=4
+append n=4 buffer=0 rc=0x00000000
+wait n=4 rc=0x00000000 released=1 expected=1 played=5
+append n=5 buffer=1 rc=0x00000000
+wait n=5 rc=0x00000000 released=1 expected=1 played=6
+append n=6 buffer=2 rc=0x00000000
+wait n=6 rc=0x00000000 released=1 expected=1 played=7
+append n=7 buffer=3 rc=0x00000000
+wait n=7 rc=0x00000000 released=1 expected=1 played=8
+append n=8 buffer=0 rc=0x00000000
+wait n=8 rc=0x00000000 released=1 expected=1 played=9
+append n=9 buffer=1 rc=0x00000000
+wait n=9 rc=0x00000000 released=1 expected=1 played=10
+append n=10 buffer=2 rc=0x00000000
+wait n=10 rc=0x00000000 released=1 expected=1 played=11
+append n=11 buffer=3 rc=0x00000000
+wait n=11 rc=0x00000000 released=1 expected=1 played=12
+append n=12 buffer=0 rc=0x00000000
+wait n=12 rc=0x00000000 released=1 expected=1 played=13
+append n=13 buffer=1 rc=0x00000000
+wait n=13 rc=0x00000000 released=1 expected=1 played=14
+append n=14 buffer=2 rc=0x00000000
+wait n=14 rc=0x00000000 released=1 expected=1 played=15
+append n=15 buffer=3 rc=0x00000000
+wait n=15 rc=0x00000000 released=1 expected=1 played=16
+append n=16 buffer=0 rc=0x00000000
+wait n=16 rc=0x00000000 released=1 expected=1 played=17
+append n=17 buffer=1 rc=0x00000000
+wait n=17 rc=0x00000000 released=1 expected=1 played=18
+append n=18 buffer=2 rc=0x00000000
+wait n=18 rc=0x00000000 released=1 expected=1 played=19
+append n=19 buffer=3 rc=0x00000000
+wait n=19 rc=0x00000000 released=1 expected=1 played=20
+append n=20 buffer=0 rc=0x00000000
+wait n=20 rc=0x00000000 released=1 expected=1 played=21
+append n=21 buffer=1 rc=0x00000000
+wait n=21 rc=0x00000000 released=1 expected=1 played=22
+append n=22 buffer=2 rc=0x00000000
+wait n=22 rc=0x00000000 released=1 expected=1 played=23
+append n=23 buffer=3 rc=0x00000000
+wait n=23 rc=0x00000000 released=1 expected=1 played=24
+append n=24 buffer=0 rc=0x00000000
+wait n=24 rc=0x00000000 released=1 expected=1 played=25
+append n=25 buffer=1 rc=0x00000000
+wait n=25 rc=0x00000000 released=1 expected=1 played=26
+append n=26 buffer=2 rc=0x00000000
+wait n=26 rc=0x00000000 released=1 expected=1 played=27
+append n=27 buffer=3 rc=0x00000000
+wait n=27 rc=0x00000000 released=1 expected=1 played=28
+append n=28 buffer=0 rc=0x00000000
+wait n=28 rc=0x00000000 released=1 expected=1 played=29
+append n=29 buffer=1 rc=0x00000000
+wait n=29 rc=0x00000000 released=1 expected=1 played=30
+append n=30 buffer=2 rc=0x00000000
+wait n=30 rc=0x00000000 released=1 expected=1 played=31
+append n=31 buffer=3 rc=0x00000000
+wait n=31 rc=0x00000000 released=1 expected=1 played=32
+append n=32 buffer=0 rc=0x00000000
+wait n=32 rc=0x00000000 released=1 expected=1 played=33
+append n=33 buffer=1 rc=0x00000000
+wait n=33 rc=0x00000000 released=1 expected=1 played=34
+append n=34 buffer=2 rc=0x00000000
+wait n=34 rc=0x00000000 released=1 expected=1 played=35
+append n=35 buffer=3 rc=0x00000000
+wait n=35 rc=0x00000000 released=1 expected=1 played=36
+append n=36 buffer=0 rc=0x00000000
+wait n=36 rc=0x00000000 released=1 expected=1 played=37
+append n=37 buffer=1 rc=0x00000000
+wait n=37 rc=0x00000000 released=1 expected=1 played=38
+append n=38 buffer=2 rc=0x00000000
+wait n=38 rc=0x00000000 released=1 expected=1 played=39
+append n=39 buffer=3 rc=0x00000000
+wait n=39 rc=0x00000000 released=1 expected=1 played=40
+append n=40 buffer=0 rc=0x00000000
+wait n=40 rc=0x00000000 released=1 expected=1 played=41
+append n=41 buffer=1 rc=0x00000000
+wait n=41 rc=0x00000000 released=1 expected=1 played=42
+append n=42 buffer=2 rc=0x00000000
+wait n=42 rc=0x00000000 released=1 expected=1 played=43
+append n=43 buffer=3 rc=0x00000000
+wait n=43 rc=0x00000000 released=1 expected=1 played=44
+append n=44 buffer=0 rc=0x00000000
+wait n=44 rc=0x00000000 released=1 expected=1 played=45
+append n=45 buffer=1 rc=0x00000000
+wait n=45 rc=0x00000000 released=1 expected=1 played=46
+append n=46 buffer=2 rc=0x00000000
+wait n=46 rc=0x00000000 released=1 expected=1 played=47
+append n=47 buffer=3 rc=0x00000000
+wait n=47 rc=0x00000000 released=1 expected=1 played=48
+append n=48 buffer=0 rc=0x00000000
+wait n=48 rc=0x00000000 released=1 expected=1 played=49
+append n=49 buffer=1 rc=0x00000000
+wait n=49 rc=0x00000000 released=1 expected=1 played=50
+append n=50 buffer=2 rc=0x00000000
+wait n=50 rc=0x00000000 released=1 expected=1 played=51
+append n=51 buffer=3 rc=0x00000000
+wait n=51 rc=0x00000000 released=1 expected=1 played=52
+append n=52 buffer=0 rc=0x00000000
+wait n=52 rc=0x00000000 released=1 expected=1 played=53
+append n=53 buffer=1 rc=0x00000000
+wait n=53 rc=0x00000000 released=1 expected=1 played=54
+append n=54 buffer=2 rc=0x00000000
+wait n=54 rc=0x00000000 released=1 expected=1 played=55
+append n=55 buffer=3 rc=0x00000000
+wait n=55 rc=0x00000000 released=1 expected=1 played=56
+append n=56 buffer=0 rc=0x00000000
+wait n=56 rc=0x00000000 released=1 expected=1 played=57
+append n=57 buffer=1 rc=0x00000000
+wait n=57 rc=0x00000000 released=1 expected=1 played=58
+append n=58 buffer=2 rc=0x00000000
+wait n=58 rc=0x00000000 released=1 expected=1 played=59
+append n=59 buffer=3 rc=0x00000000
+wait n=59 rc=0x00000000 released=1 expected=1 played=60
+append n=60 buffer=0 rc=0x00000000
+wait n=60 rc=0x00000000 released=1 expected=1 played=61
+append n=61 buffer=1 rc=0x00000000
+wait n=61 rc=0x00000000 released=1 expected=1 played=62
+append n=62 buffer=2 rc=0x00000000
+wait n=62 rc=0x00000000 released=1 expected=1 played=63
+append n=63 buffer=3 rc=0x00000000
+wait n=63 rc=0x00000000 released=1 expected=1 played=64
+append n=64 buffer=0 rc=0x00000000
+wait n=64 rc=0x00000000 released=1 expected=1 played=65
+append n=65 buffer=1 rc=0x00000000
+wait n=65 rc=0x00000000 released=1 expected=1 played=66
+append n=66 buffer=2 rc=0x00000000
+wait n=66 rc=0x00000000 released=1 expected=1 played=67
+append n=67 buffer=3 rc=0x00000000
+wait n=67 rc=0x00000000 released=1 expected=1 played=68
+append n=68 buffer=0 rc=0x00000000
+wait n=68 rc=0x00000000 released=1 expected=1 played=69
+append n=69 buffer=1 rc=0x00000000
+wait n=69 rc=0x00000000 released=1 expected=1 played=70
+append n=70 buffer=2 rc=0x00000000
+wait n=70 rc=0x00000000 released=1 expected=1 played=71
+append n=71 buffer=3 rc=0x00000000
+wait n=71 rc=0x00000000 released=1 expected=1 played=72
+append n=72 buffer=0 rc=0x00000000
+wait n=72 rc=0x00000000 released=1 expected=1 played=73
+append n=73 buffer=1 rc=0x00000000
+wait n=73 rc=0x00000000 released=1 expected=1 played=74
+append n=74 buffer=2 rc=0x00000000
+wait n=74 rc=0x00000000 released=1 expected=1 played=75
+append n=75 buffer=3 rc=0x00000000
+wait n=75 rc=0x00000000 released=1 expected=1 played=76
+append n=76 buffer=0 rc=0x00000000
+wait n=76 rc=0x00000000 released=1 expected=1 played=77
+append n=77 buffer=1 rc=0x00000000
+wait n=77 rc=0x00000000 released=1 expected=1 played=78
+append n=78 buffer=2 rc=0x00000000
+wait n=78 rc=0x00000000 released=1 expected=1 played=79
+append n=79 buffer=3 rc=0x00000000
+wait n=79 rc=0x00000000 released=1 expected=1 played=80
+append n=80 buffer=0 rc=0x00000000
+wait n=80 rc=0x00000000 released=1 expected=1 played=81
+append n=81 buffer=1 rc=0x00000000
+wait n=81 rc=0x00000000 released=1 expected=1 played=82
+append n=82 buffer=2 rc=0x00000000
+wait n=82 rc=0x00000000 released=1 expected=1 played=83
+append n=83 buffer=3 rc=0x00000000
+wait n=83 rc=0x00000000 released=1 expected=1 played=84
+append n=84 buffer=0 rc=0x00000000
+wait n=84 rc=0x00000000 released=1 expected=1 played=85
+append n=85 buffer=1 rc=0x00000000
+wait n=85 rc=0x00000000 released=1 expected=1 played=86
+append n=86 buffer=2 rc=0x00000000
+wait n=86 rc=0x00000000 released=1 expected=1 played=87
+append n=87 buffer=3 rc=0x00000000
+wait n=87 rc=0x00000000 released=1 expected=1 played=88
+append n=88 buffer=0 rc=0x00000000
+wait n=88 rc=0x00000000 released=1 expected=1 played=89
+append n=89 buffer=1 rc=0x00000000
+wait n=89 rc=0x00000000 released=1 expected=1 played=90
+append n=90 buffer=2 rc=0x00000000
+wait n=90 rc=0x00000000 released=1 expected=1 played=91
+append n=91 buffer=3 rc=0x00000000
+wait n=91 rc=0x00000000 released=1 expected=1 played=92
+append n=92 buffer=0 rc=0x00000000
+wait n=92 rc=0x00000000 released=1 expected=1 played=93
+append n=93 buffer=1 rc=0x00000000
+wait n=93 rc=0x00000000 released=1 expected=1 played=94
+audoutStopAudioOut rc=0x00000000
+audoutExit
+AUDIO_PROBE PASS played=94

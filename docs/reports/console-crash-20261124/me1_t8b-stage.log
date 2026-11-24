@@ -1,0 +1,81 @@
+[1] BEGIN SubmitGfx tag=init seq=0
+[2] END SubmitGfx tag=init seq=0
+[3] BEGIN drain tag=init seq=0
+[4] BEGIN SubmitDone tag=init seq=0
+[5] END SubmitDone tag=init seq=0
+[6] BEGIN WaitGpuIdle tag=init seq=0
+[7] END WaitGpuIdle tag=init seq=0
+[8] BEGIN Rasterizer::Finish tag=init seq=0
+[9] END Rasterizer::Finish tag=init seq=0
+[10] BEGIN device.waitIdle tag=init seq=0
+[11] END device.waitIdle tag=init seq=0 rc=0
+[12] END drain tag=init seq=0
+[13] BEGIN SubmitGfx seq=1 idx=0/1 dcb=1475 ccb=0
+[14] END SubmitGfx seq=1 idx=0/1
+[15] BEGIN drain tag=submit seq=1
+[16] BEGIN SubmitDone tag=submit seq=1
+[17] END SubmitDone tag=submit seq=1
+[18] BEGIN WaitGpuIdle tag=submit seq=1
+[19] END GetTilingPipeline Thin1DThin_8 detiler rc=0
+[20] BEGIN WaitRegMem addr=0x40151868 val=0x1 ref=0x1 mask=0xffffffff fn=3 ms=1 is_vo=0
+[21] END WaitRegMem iters=0 addr=0x40151868 val=0x1
+[22] END GetTilingPipeline Thin1DThin_16 detiler rc=0
+[23] BEGIN WaitRegMem addr=0x401519d0 val=0x1 ref=0x1 mask=0xffffffff fn=3 ms=1 is_vo=0
+[24] END WaitRegMem iters=0 addr=0x401519d0 val=0x1
+[25] BEGIN WaitRegMem addr=0x40151b18 val=0x1 ref=0x1 mask=0xffffffff fn=3 ms=1 is_vo=0
+[26] END WaitRegMem iters=0 addr=0x40151b18 val=0x1
+[27] BEGIN WaitRegMem addr=0x40151c88 val=0x1 ref=0x1 mask=0xffffffff fn=3 ms=1 is_vo=0
+[28] END WaitRegMem iters=0 addr=0x40151c88 val=0x1
+[29] BEGIN WaitRegMem addr=0x40151df0 val=0x1 ref=0x1 mask=0xffffffff fn=3 ms=1 is_vo=0
+[30] END WaitRegMem iters=0 addr=0x40151df0 val=0x1
+[31] BEGIN WaitRegMem addr=0x40151f58 val=0x1 ref=0x1 mask=0xffffffff fn=3 ms=1 is_vo=0
+[32] END WaitRegMem iters=0 addr=0x40151f58 val=0x1
+[33] BEGIN WaitRegMem addr=0x401520c0 val=0x1 ref=0x1 mask=0xffffffff fn=3 ms=1 is_vo=0
+[34] END WaitRegMem iters=0 addr=0x401520c0 val=0x1
+[35] BEGIN WaitRegMem addr=0x40152228 val=0x1 ref=0x1 mask=0xffffffff fn=3 ms=1 is_vo=0
+[36] END WaitRegMem iters=0 addr=0x40152228 val=0x1
+[37] BEGIN WaitRegMem addr=0x40152390 val=0x1 ref=0x1 mask=0xffffffff fn=3 ms=1 is_vo=0
+[38] END WaitRegMem iters=0 addr=0x40152390 val=0x1
+[39] BEGIN WaitRegMem addr=0x40152408 val=0x1 ref=0x1 mask=0xffffffff fn=3 ms=1 is_vo=0
+[40] END WaitRegMem iters=0 addr=0x40152408 val=0x1
+[41] END GetTilingPipeline Display2DThin_32 detiler rc=0
+[42] END WaitGpuIdle tag=submit seq=1
+[43] BEGIN Rasterizer::Finish tag=submit seq=1
+[44] END Rasterizer::Finish tag=submit seq=1
+[45] BEGIN device.waitIdle tag=submit seq=1
+[46] END device.waitIdle tag=submit seq=1 rc=0
+[47] END drain tag=submit seq=1
+[48] BEGIN lift_vc_present seq=1 index=1 flip_arg=0
+[49] BEGIN drain tag=present seq=1
+[50] BEGIN SubmitDone tag=present seq=1
+[51] END SubmitDone tag=present seq=1
+[52] BEGIN WaitGpuIdle tag=present seq=1
+[53] END WaitGpuIdle tag=present seq=1
+[54] BEGIN Rasterizer::Finish tag=present seq=1
+[55] END Rasterizer::Finish tag=present seq=1
+[56] BEGIN device.waitIdle tag=present seq=1
+[57] END device.waitIdle tag=present seq=1 rc=0
+[58] END drain tag=present seq=1
+[59] BEGIN output_buffer seq=1 index=1 display=1
+[60] BEGIN prepare_output seq=1 index=1
+[61] END prepare_output seq=1 index=1 w=1920 h=1080
+[62] BEGIN AcquireNextImage seq=1
+[63] END AcquireNextImage seq=1 ok=1
+[64] BEGIN PresentFlush seq=1
+[65] END PresentFlush seq=1
+[66] BEGIN PresentFinish seq=1
+[67] END PresentFinish seq=1
+[68] BEGIN Present seq=1
+[69] END Present seq=1 ok=1
+[70] END output_buffer seq=1 index=1 display=1
+[71] END lift_vc_present seq=1 index=1
+[72] BEGIN SubmitGfx seq=2 idx=0/1 dcb=2023 ccb=0
+[73] END SubmitGfx seq=2 idx=0/1
+[74] BEGIN WaitRegMem addr=0x129e8438 val=0x1 ref=0x0 mask=0xffffffff fn=3 ms=1 is_vo=0
+[75] BEGIN drain tag=submit seq=2
+[76] LOOP WaitRegMem iter=1 addr=0x129e8438 val=0x1 ref=0x0 mask=0xffffffff is_vo=0
+[77] BEGIN SubmitDone tag=submit seq=2
+[78] LOOP WaitRegMem iter=1000 addr=0x129e8438 val=0x1 ref=0x0 mask=0xffffffff is_vo=0
+[79] END SubmitDone tag=submit seq=2
+[80] LOOP WaitRegMem iter=10000 addr=0x129e8438 val=0x1 ref=0x0 mask=0xffffffff is_vo=0
+[81] BEGIN WaitGpuIdle tag=submit seq=2

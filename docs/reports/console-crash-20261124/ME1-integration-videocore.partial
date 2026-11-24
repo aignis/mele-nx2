@@ -1,0 +1,10 @@
+LIFT_SD_LOG_OPEN
+LIFT_EXIT
+LIFT_TRACE_TAIL_BEGIN
+LIFT_TRACE_TAIL_END
+LIFT_INCIDENT IME dialog=1 close_begin decision=0
+LIFT_INCIDENT IME dialog=1 close_end decision=0 rc=0x0
+LIFT_INCIDENT IME dialog=1 finish endstatus=0 native=1
+LIFT_INCIDENT IME dialog=1 term rc=0x0
+LIFT_INCIDENT IME dialog=1 pad after=3 raw=0x0 delivered=0x0 connected=1 focus_cached=1
+LIFT_INCIDENT IME dialog=1 flip=1970 after=3

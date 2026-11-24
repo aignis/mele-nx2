@@ -1,0 +1,5 @@
+program: sdmc:/hbmenu.nro
+result: left resources behind
+threads still in use: 1
+memory still in use: 0 bytes
+changed memory map blocks: 0
