@@ -56,7 +56,7 @@ Cada binding declarado en set 0 del SPIR-V debe existir en `bindings`, y cada en
 | `size_bytes` | — | `uint64` | Sí (excepto `sampler` y `flatbuf`) | Tamaño lógico en bytes (`!= 0`). Para imágenes coincide con `pitch * padded_h * channels` o `width * height * channels`. |
 | `access` | — | `string` | Sí | `"read"` (`"ro"`, `"readonly"`, `"read_only"`, `"sample"`, `"gather"`), `"write"` (`"wo"`, `"writeonly"`, `"write_only"`), `"read_write"` (`"rw"`, `"readwrite"`, `"storage"`). `sampled_image` exige `read`; `storage_image` prohíbe `read`. |
 | `format` | — | `string` | Sí | Normalizado: `"raw"` (`"unformatted"`, `"ssbo"`, `"bytes"`, `"buffer"`), `"R8_UINT"` (`"r8ui"`, `"dfmt1_nfmt4"`), `"RG8_UINT"` (`"r8g8_uint"`, `"rg8ui"`, `"dfmt3_nfmt4"`), `"RGBA32_UINT"`, `"R32_UINT"`, `"R8_UNORM"`, `"RG8_UNORM"`, `"R32_SFLOAT"`, `"RGBA8_UNORM"`, `"RGBA8_UINT"`, `"sampler"` (`"none"`). |
-| `buffer_slot` | `buf_offset_slot` | `uint32` | No (solo buffers) | Índice en `PushData::buf_offsets[0..39]`. Si se omite, se asigna secuencialmente entre los bindings de buffer (`< 40`). |
+| `buffer_slot` | `buf_offset_slot` | `uint32` | Sí (solo buffers y flatbuf) | Índice explícito y único en `PushData::buf_offsets[0..39]` (`< 40`). Sin fallback al orden del JSON; se rechaza si falta o está duplicado. |
 | `prefer_native_view` | — | `bool` | No (defecto `false`) | Solo imágenes. Si es `true` con `ImageFormat=Unknown`, solicita vista nativa en lugar de ensanchada `RGBA32_UINT`. |
 | `width` | — | `uint32` | No (imágenes) | Si aparece, se verifica contra el ancho de la imagen del banco. |
 | `height` | — | `uint32` | No (imágenes) | Si aparece, se verifica contra el alto de la imagen del banco. |
@@ -74,9 +74,9 @@ Cada binding declarado en set 0 del SPIR-V debe existir en `bindings`, y cada en
    - Exige `Dim=2D`, `Depth=0`, `Arrayed=0`, `MS=0` y concordancia `Sampled` (`1`=sampled, `2`=storage).
    - Exige `SampledType=u32` para imágenes `*_UINT` (previene `VUID-vkCmdDispatch-format-07753`).
    - `ImageFormat=Unknown (0)` + `u32` -> selecciona vista ensanchada `VK_FORMAT_R32G32B32A32_UINT` compatible con el banco (salvo `prefer_native_view=true`).
-   - `ImageFormat=Rgba32ui (14)` -> exige vista ensanchada `VK_FORMAT_R32G32B32A32_UINT`.
+   - `ImageFormat=Rgba32ui (30)` -> exige vista ensanchada `VK_FORMAT_R32G32B32A32_UINT`.
    - `ImageFormat=R8ui (39)` / `Rg8ui (37)` -> exige vista nativa `VK_FORMAT_R8_UINT` / `VK_FORMAT_R8G8_UINT` (y rechaza si no coincide con el formato de la imagen del banco).
-   - Cualquier otro formato explícito incompatible -> error fatal.
+   - Cualquier otro formato explícito incompatible (p. ej. `R16 (14)`, `Rgba16Snorm (16)`, `Rg16Snorm (17)`) -> error fatal.
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "identities": {
-    "bank_f952_d00_exe_sha256": "8e8c56da68c442d89812b499660375288a4a3e62b9368a2b583353061b70986a",
-    "test_f952_loader_exe_sha256": "d0b989db3e941d34b8aacdf45490146e3c90977bc34dc347d9a8fa677e58081f",
+    "bank_f952_d00_exe_sha256": "0e8368d5a53365824e70e340e43a602be0c023ad1ff59588c76ea460a66909b4",
+    "test_f952_loader_exe_sha256": "4df78724c058dc664bfe1726115553c3057fe398cc884c93792daeaa785c6e54",
     "gcn_recompiler_lib_sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
     "bank_control_exe_original_sha256": "93010940f0ae48c192c1ff52b63fa62970c70ebf14b3cedb73d2873b42f8b359"
   },
@@ -14,14 +14,21 @@
     "PASS_UNIT push_data_native_layout_120B",
     "PASS_UNIT non_ordinal_guest_va_match_and_widened_view",
     "PASS_UNIT explicit_spirv_r8ui_selects_native_view",
+    "PASS_UNIT explicit_spirv_rgba32ui_30_selects_widened_view",
     "PASS_NEGATIVE reject_missing_guest_va -> f952 missing buffer binding 0 for (guest_va=0x4f200010, size_bytes=1152, access=read, format=RAW)",
     "PASS_NEGATIVE reject_ambiguous_buffer -> f952 ambiguous buffer binding 0 (2 distinct candidates) for guest_va=0x4f200000",
     "PASS_NEGATIVE reject_incompatible_access -> f952 missing buffer binding 0 for (guest_va=0x4f200000, size_bytes=1152, access=write, format=RAW)",
     "PASS_NEGATIVE reject_incompatible_metadata_format -> f952 missing image binding 2 for (guest_va=0x56e3ae00, size_bytes=4700160, access=read, format=RG8_UINT)",
     "PASS_NEGATIVE reject_incompatible_spirv_sampled_type -> f952 SPIR-V SampledType mismatch at binding 2: shader declares f32 but bank image is R8_UINT (VUID-vkCmdDispatch-format-07753)",
-    "PASS_NEGATIVE reject_incompatible_spirv_image_format -> f952 SPIR-V declares Rg8ui but bank image is R8_UINT",
+    "PASS_NEGATIVE reject_incompatible_spirv_image_format -> f952 SPIR-V declares Rg8ui (37) but bank image is R8_UINT",
     "PASS_NEGATIVE reject_push_offset_overflow -> f952 PushData::AddOffset residual >= 256: 256",
-    "ALL_F952_LOADER_TESTS_PASS (10/10)"
+    "PASS_NEGATIVE reject_spirv_image_format_14_r16 -> f952 SPIR-V declares incompatible explicit ImageFormat=R16 (14) for bank image R8_UINT",
+    "PASS_NEGATIVE reject_spirv_image_format_16_rgba16snorm -> f952 SPIR-V declares incompatible explicit ImageFormat=Rgba16Snorm (16) for bank image R8_UINT",
+    "PASS_NEGATIVE reject_spirv_image_format_17_rg16snorm -> f952 SPIR-V declares incompatible explicit ImageFormat=Rg16Snorm (17) for bank image R8_UINT",
+    "PASS_NEGATIVE reject_missing_buffer_slot -> f952 buffer binding 0 missing required explicit 'buffer_slot'",
+    "PASS_NEGATIVE reject_duplicate_metadata_buffer_slot -> f952 duplicate buffer_slot: 0",
+    "PASS_NEGATIVE reject_duplicate_push_buffer_slot_distinct_residuals -> f952 build_f952_push_data: duplicate buffer_slot 2",
+    "ALL_F952_LOADER_TESTS_PASS (17/17)"
   ],
   "snapshot_manifest_summary": {
     "dispatch": "d00",
@@ -38,7 +45,7 @@
         "--stop-after",
         "d00"
       ],
-      "seconds": 3.762,
+      "seconds": 3.711,
       "exit_code": 0,
       "spirv_validations": 12,
       "vulkan_errors": 0,
@@ -110,7 +117,7 @@
         "--dump-input-snapshot",
         "V:\\masseffect\\me1-sw2\\out\\e3-windows-f952-d00-20261124\\d00-input-snapshot"
       ],
-      "seconds": 5.111,
+      "seconds": 5.092,
       "exit_code": 0,
       "spirv_validations": 12,
       "vulkan_errors": 0,
@@ -184,7 +191,7 @@
         "--load-input-snapshot",
         "V:\\masseffect\\me1-sw2\\out\\e3-windows-f952-d00-20261124\\d00-input-snapshot"
       ],
-      "seconds": 2.706,
+      "seconds": 2.694,
       "exit_code": 0,
       "spirv_validations": 12,
       "vulkan_errors": 0,

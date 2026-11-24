@@ -183,10 +183,10 @@ int main() {
             std::cout << "PASS_UNIT non_ordinal_guest_va_match_and_widened_view\n";
         }
 
-        // Test 3: Explicit SPIR-V R8ui image format selects NativeFormat R8_UINT
+        // Test 3: Explicit SPIR-V R8ui (39) image format selects NativeFormat R8_UINT
         {
             const auto meta = f952::parse_f952_metadata(kValidMetadata);
-            const auto spv = make_synthetic_spv(false, 39u); // u32 + R8ui
+            const auto spv = make_synthetic_spv(false, f952::kSpvImageFormatR8ui); // u32 + R8ui (39)
             const auto spv_info = f952::inspect_spirv_module(spv);
             const auto cat = make_d00_like_catalog();
             const auto matched = f952::match_f952_bindings(meta, spv_info, cat);
@@ -195,6 +195,20 @@ int main() {
                 throw std::runtime_error("expected NativeFormat R8_UINT for explicit R8ui SPIR-V");
             }
             std::cout << "PASS_UNIT explicit_spirv_r8ui_selects_native_view\n";
+        }
+
+        // Test 4: Explicit SPIR-V Rgba32ui (30) image format selects WidenedRgba32Uint
+        {
+            const auto meta = f952::parse_f952_metadata(kValidMetadata);
+            const auto spv = make_synthetic_spv(false, f952::kSpvImageFormatRgba32ui); // u32 + Rgba32ui (30)
+            const auto spv_info = f952::inspect_spirv_module(spv);
+            const auto cat = make_d00_like_catalog();
+            const auto matched = f952::match_f952_bindings(meta, spv_info, cat);
+            if (matched[3].image_decision->strategy != f952::ImageViewStrategy::WidenedRgba32Uint ||
+                matched[3].image_decision->vk_format != VK_FORMAT_R32G32B32A32_UINT) {
+                throw std::runtime_error("expected WidenedRgba32Uint for explicit Rgba32ui (30) SPIR-V");
+            }
+            std::cout << "PASS_UNIT explicit_spirv_rgba32ui_30_selects_widened_view\n";
         }
 
         // Negative 1: Wrong guest_va rejected (never falls back to ordinal)
@@ -255,7 +269,54 @@ int main() {
             (void)f952::build_f952_push_data(ud, 0x1u, {{0u, 256u}});
         }, "residual >= 256");
 
-        std::cout << "ALL_F952_LOADER_TESTS_PASS (10/10)\n";
+        // Negative 8: Official SPIR-V ImageFormat 14 (R16, NOT Rgba32ui) rejected
+        expect_throws("reject_spirv_image_format_14_r16", [&]() {
+            const auto meta = f952::parse_f952_metadata(kValidMetadata);
+            const auto spv_info = f952::inspect_spirv_module(make_synthetic_spv(false, 14u));
+            (void)f952::match_f952_bindings(meta, spv_info, make_d00_like_catalog());
+        }, "ImageFormat=R16 (14)");
+
+        // Negative 9: Official SPIR-V ImageFormat 16 (Rgba16Snorm, NOT Rgba8ui) rejected
+        expect_throws("reject_spirv_image_format_16_rgba16snorm", [&]() {
+            const auto meta = f952::parse_f952_metadata(kValidMetadata);
+            const auto spv_info = f952::inspect_spirv_module(make_synthetic_spv(false, 16u));
+            (void)f952::match_f952_bindings(meta, spv_info, make_d00_like_catalog());
+        }, "ImageFormat=Rgba16Snorm (16)");
+
+        // Negative 10: Official SPIR-V ImageFormat 17 (Rg16Snorm, NOT R32ui) rejected
+        expect_throws("reject_spirv_image_format_17_rg16snorm", [&]() {
+            const auto meta = f952::parse_f952_metadata(kValidMetadata);
+            const auto spv_info = f952::inspect_spirv_module(make_synthetic_spv(false, 17u));
+            (void)f952::match_f952_bindings(meta, spv_info, make_d00_like_catalog());
+        }, "ImageFormat=Rg16Snorm (17)");
+
+        // Negative 11: Missing explicit buffer_slot rejected (no JSON-order fallback)
+        expect_throws("reject_missing_buffer_slot", [&]() {
+            std::string bad = kValidMetadata;
+            const std::string needle = R"(,     "buffer_slot": 0)";
+            const size_t pos = bad.find(needle);
+            if (pos == std::string::npos) throw std::runtime_error("test fixture error");
+            bad.erase(pos, needle.size());
+            (void)f952::parse_f952_metadata(bad);
+        }, "missing required explicit 'buffer_slot'");
+
+        // Negative 12: Duplicate buffer_slot in metadata rejected
+        expect_throws("reject_duplicate_metadata_buffer_slot", [&]() {
+            std::string bad = kValidMetadata;
+            const std::string needle = R"("buffer_slot": 1)";
+            const size_t pos = bad.find(needle);
+            if (pos == std::string::npos) throw std::runtime_error("test fixture error");
+            bad.replace(pos, needle.size(), R"("buffer_slot": 0)");
+            (void)f952::parse_f952_metadata(bad);
+        }, "duplicate buffer_slot: 0");
+
+        // Negative 13: Duplicate buffer_slot with distinct residuals in build_f952_push_data rejected
+        expect_throws("reject_duplicate_push_buffer_slot_distinct_residuals", [&]() {
+            std::array<uint32_t, f952::kNumUserDataRegs> ud{};
+            (void)f952::build_f952_push_data(ud, 0x1u, {{2u, 4u}, {2u, 12u}});
+        }, "duplicate buffer_slot 2");
+
+        std::cout << "ALL_F952_LOADER_TESTS_PASS (17/17)\n";
         return 0;
     } catch (const std::exception& e) {
         std::cerr << "TEST_FAIL: " << e.what() << "\n";

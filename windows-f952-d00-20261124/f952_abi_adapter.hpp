@@ -424,17 +424,36 @@ inline const char* spv_sampled_type_name(SpirvSampledType t) {
     }
 }
 
+// Official SPIR-V ImageFormat enum values (SPIRV-Headers unified1/spirv.hpp).
+static constexpr uint32_t kSpvImageFormatUnknown = 0;
+static constexpr uint32_t kSpvImageFormatRgba32f = 1;
+static constexpr uint32_t kSpvImageFormatR32f = 3;
+static constexpr uint32_t kSpvImageFormatRgba8 = 4;
+static constexpr uint32_t kSpvImageFormatR16 = 14;
+static constexpr uint32_t kSpvImageFormatRgba16Snorm = 16;
+static constexpr uint32_t kSpvImageFormatRg16Snorm = 17;
+static constexpr uint32_t kSpvImageFormatRgba32ui = 30;
+static constexpr uint32_t kSpvImageFormatRgba16ui = 31;
+static constexpr uint32_t kSpvImageFormatRgba8ui = 32;
+static constexpr uint32_t kSpvImageFormatR32ui = 33;
+static constexpr uint32_t kSpvImageFormatRg8ui = 37;
+static constexpr uint32_t kSpvImageFormatR8ui = 39;
+
 inline std::string spv_image_format_name(uint32_t fmt) {
     switch (fmt) {
-    case 0: return "Unknown";
-    case 1: return "Rgba32f";
-    case 3: return "R32f";
-    case 4: return "Rgba8";
-    case 14: return "Rgba32ui";
-    case 16: return "Rgba8ui";
-    case 17: return "R32ui";
-    case 37: return "Rg8ui";
-    case 39: return "R8ui";
+    case kSpvImageFormatUnknown: return "Unknown";
+    case kSpvImageFormatRgba32f: return "Rgba32f";
+    case kSpvImageFormatR32f: return "R32f";
+    case kSpvImageFormatRgba8: return "Rgba8";
+    case kSpvImageFormatR16: return "R16";
+    case kSpvImageFormatRgba16Snorm: return "Rgba16Snorm";
+    case kSpvImageFormatRg16Snorm: return "Rg16Snorm";
+    case kSpvImageFormatRgba32ui: return "Rgba32ui";
+    case kSpvImageFormatRgba16ui: return "Rgba16ui";
+    case kSpvImageFormatRgba8ui: return "Rgba8ui";
+    case kSpvImageFormatR32ui: return "R32ui";
+    case kSpvImageFormatRg8ui: return "Rg8ui";
+    case kSpvImageFormatR8ui: return "R8ui";
     default: return "SpvFmt_" + std::to_string(fmt);
     }
 }
@@ -591,28 +610,29 @@ inline ImageViewDecision verify_spirv_image_view(const SpirvImageDecl& spv_img,
     else if (bank_format == "RGBA8_UINT") native_vk = VK_FORMAT_R8G8B8A8_UINT;
     else if (bank_format == "RGBA32_UINT") native_vk = VK_FORMAT_R32G32B32A32_UINT;
 
-    // Explicit SPIR-V ImageFormat must match strictly.
-    if (spv_img.image_format == 14) { // Rgba32ui
+    // Explicit SPIR-V ImageFormat must match strictly (official unified1/spirv.hpp values).
+    if (spv_img.image_format == kSpvImageFormatRgba32ui) { // 30
         return {ImageViewStrategy::WidenedRgba32Uint, VK_FORMAT_R32G32B32A32_UINT,
-                "SPIR-V declares explicit ImageFormat=Rgba32ui with SampledType=u32; requires widened RGBA32_UINT view"};
+                "SPIR-V declares explicit ImageFormat=Rgba32ui (30) with SampledType=u32; requires widened RGBA32_UINT view"};
     }
-    if (spv_img.image_format == 39) { // R8ui
+    if (spv_img.image_format == kSpvImageFormatR8ui) { // 39
         if (bank_format != "R8_UINT") {
-            throw std::runtime_error("f952 SPIR-V declares R8ui but bank image is " + bank_format);
+            throw std::runtime_error("f952 SPIR-V declares R8ui (39) but bank image is " + bank_format);
         }
         return {ImageViewStrategy::NativeFormat, VK_FORMAT_R8_UINT,
-                "SPIR-V declares explicit ImageFormat=R8ui; requires native R8_UINT view"};
+                "SPIR-V declares explicit ImageFormat=R8ui (39); requires native R8_UINT view"};
     }
-    if (spv_img.image_format == 37) { // Rg8ui
+    if (spv_img.image_format == kSpvImageFormatRg8ui) { // 37
         if (bank_format != "RG8_UINT") {
-            throw std::runtime_error("f952 SPIR-V declares Rg8ui but bank image is " + bank_format);
+            throw std::runtime_error("f952 SPIR-V declares Rg8ui (37) but bank image is " + bank_format);
         }
         return {ImageViewStrategy::NativeFormat, VK_FORMAT_R8G8_UINT,
-                "SPIR-V declares explicit ImageFormat=Rg8ui; requires native R8G8_UINT view"};
+                "SPIR-V declares explicit ImageFormat=Rg8ui (37); requires native R8G8_UINT view"};
     }
-    if (spv_img.image_format != 0) { // Any other non-Unknown explicit format is incompatible
+    if (spv_img.image_format != kSpvImageFormatUnknown) { // Any other non-Unknown explicit format is incompatible
         throw std::runtime_error("f952 SPIR-V declares incompatible explicit ImageFormat=" +
-                                 spv_image_format_name(spv_img.image_format) + " for bank image " + bank_format);
+                                 spv_image_format_name(spv_img.image_format) + " (" +
+                                 std::to_string(spv_img.image_format) + ") for bank image " + bank_format);
     }
 
     // ImageFormat == Unknown (0), SampledType == Uint32 (standard for f952 non-atomic UINT images).
@@ -724,7 +744,7 @@ inline F952Metadata parse_f952_metadata(const std::string& json_text) {
         throw std::runtime_error("f952 metadata missing required 'bindings' array");
     }
     std::set<uint32_t> seen_bindings;
-    uint32_t next_buf_slot = 0;
+    std::set<uint32_t> seen_buffer_slots;
     for (const JsonValue& item : bnds->as_array("bindings")) {
         if (!item.is_object()) throw std::runtime_error("f952 binding entry must be object");
         F952BindingSpec spec{};
@@ -764,15 +784,19 @@ inline F952Metadata parse_f952_metadata(const std::string& json_text) {
         }
 
         if (spec.kind == ResourceKind::StorageBuffer || spec.kind == ResourceKind::Flatbuf) {
-            if (const JsonValue* js = item.find("buffer_slot") ? item.find("buffer_slot") : item.find("buf_offset_slot")) {
-                spec.buffer_slot = js->as_u32("binding.buffer_slot");
-            } else {
-                spec.buffer_slot = next_buf_slot;
+            const JsonValue* js = item.find("buffer_slot") ? item.find("buffer_slot") : item.find("buf_offset_slot");
+            if (!js) {
+                throw std::runtime_error("f952 buffer binding " + std::to_string(spec.spirv_binding) +
+                                         " missing required explicit 'buffer_slot'");
             }
-            ++next_buf_slot;
-            if (*spec.buffer_slot >= kNumBuffers) {
+            const uint32_t slot = js->as_u32("binding.buffer_slot");
+            if (slot >= kNumBuffers) {
                 throw std::runtime_error("f952 buffer_slot >= 40");
             }
+            if (!seen_buffer_slots.insert(slot).second) {
+                throw std::runtime_error("f952 duplicate buffer_slot: " + std::to_string(slot));
+            }
+            spec.buffer_slot = slot;
         }
         if (const JsonValue* jn = item.find("prefer_native_view")) {
             spec.prefer_native_view = jn->as_bool("binding.prefer_native_view");
@@ -883,7 +907,11 @@ inline PushData build_f952_push_data(const std::array<uint32_t, kNumUserDataRegs
         push.ud_regs[out_idx++] = user_data[bit];
     }
 
+    std::set<uint32_t> seen_slots;
     for (const auto& [slot, residual] : buf_slot_residuals) {
+        if (!seen_slots.insert(slot).second) {
+            throw std::runtime_error("f952 build_f952_push_data: duplicate buffer_slot " + std::to_string(slot));
+        }
         push.AddOffset(slot, residual);
     }
     return push;

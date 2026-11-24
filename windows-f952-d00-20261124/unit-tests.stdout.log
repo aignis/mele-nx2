@@ -1,11 +1,18 @@
 PASS_UNIT push_data_native_layout_120B
 PASS_UNIT non_ordinal_guest_va_match_and_widened_view
 PASS_UNIT explicit_spirv_r8ui_selects_native_view
+PASS_UNIT explicit_spirv_rgba32ui_30_selects_widened_view
 PASS_NEGATIVE reject_missing_guest_va -> f952 missing buffer binding 0 for (guest_va=0x4f200010, size_bytes=1152, access=read, format=RAW)
 PASS_NEGATIVE reject_ambiguous_buffer -> f952 ambiguous buffer binding 0 (2 distinct candidates) for guest_va=0x4f200000
 PASS_NEGATIVE reject_incompatible_access -> f952 missing buffer binding 0 for (guest_va=0x4f200000, size_bytes=1152, access=write, format=RAW)
 PASS_NEGATIVE reject_incompatible_metadata_format -> f952 missing image binding 2 for (guest_va=0x56e3ae00, size_bytes=4700160, access=read, format=RG8_UINT)
 PASS_NEGATIVE reject_incompatible_spirv_sampled_type -> f952 SPIR-V SampledType mismatch at binding 2: shader declares f32 but bank image is R8_UINT (VUID-vkCmdDispatch-format-07753)
-PASS_NEGATIVE reject_incompatible_spirv_image_format -> f952 SPIR-V declares Rg8ui but bank image is R8_UINT
+PASS_NEGATIVE reject_incompatible_spirv_image_format -> f952 SPIR-V declares Rg8ui (37) but bank image is R8_UINT
 PASS_NEGATIVE reject_push_offset_overflow -> f952 PushData::AddOffset residual >= 256: 256
-ALL_F952_LOADER_TESTS_PASS (10/10)
+PASS_NEGATIVE reject_spirv_image_format_14_r16 -> f952 SPIR-V declares incompatible explicit ImageFormat=R16 (14) for bank image R8_UINT
+PASS_NEGATIVE reject_spirv_image_format_16_rgba16snorm -> f952 SPIR-V declares incompatible explicit ImageFormat=Rgba16Snorm (16) for bank image R8_UINT
+PASS_NEGATIVE reject_spirv_image_format_17_rg16snorm -> f952 SPIR-V declares incompatible explicit ImageFormat=Rg16Snorm (17) for bank image R8_UINT
+PASS_NEGATIVE reject_missing_buffer_slot -> f952 buffer binding 0 missing required explicit 'buffer_slot'
+PASS_NEGATIVE reject_duplicate_metadata_buffer_slot -> f952 duplicate buffer_slot: 0
+PASS_NEGATIVE reject_duplicate_push_buffer_slot_distinct_residuals -> f952 build_f952_push_data: duplicate buffer_slot 2
+ALL_F952_LOADER_TESTS_PASS (17/17)

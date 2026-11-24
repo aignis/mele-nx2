@@ -95,8 +95,8 @@ def main() -> None:
     tr = subprocess.run([str(TEST_EXE)], cwd=ROOT, capture_output=True, text=True, timeout=30)
     (ROOT / "unit-tests.stdout.log").write_text(tr.stdout, encoding="utf-8")
     (ROOT / "unit-tests.stderr.log").write_text(tr.stderr, encoding="utf-8")
-    assert tr.returncode == 0 and "ALL_F952_LOADER_TESTS_PASS (10/10)" in tr.stdout
-    print("UNIT_TESTS_PASS 10/10", flush=True)
+    assert tr.returncode == 0 and "ALL_F952_LOADER_TESTS_PASS (17/17)" in tr.stdout
+    print("UNIT_TESTS_PASS 17/17", flush=True)
 
     # 2. Default mode check (unaltered)
     default_run = run_bank("oracle-default-d00", [])
