@@ -9,6 +9,7 @@
 unsigned e3_subgroup = 32;
 bool e3_force_fallback = false;
 unsigned e3_stop = 0;
+bool e3_native_r8_views = false;
 
 #define main e3_original_replay_main
 #include "../e3-windows-bank-20261124-0645/renderer/replay/me1_replay_ablation.cpp"
@@ -341,6 +342,151 @@ void e3_upload_raw_image_snapshot(VkDevice device, VkPhysicalDevice physical, Vk
     after.dstAccessMask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
     vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
                          0, 0, nullptr, 0, nullptr, 1, &after);
+}
+
+// Initialize a native VK_FORMAT_R8_UINT or VK_FORMAT_R8G8_UINT image from captured guest bytes
+// using the exact same GPU detiler stripes as e3_initialize_image(), without widening to RGBA32_UINT.
+void e3_initialize_image_native(VkDevice device, VkPhysicalDevice physical, VkCommandBuffer command,
+                                const Capture& cap, const gcn_image_desc& desc,
+                                const VkImageResource& img, ComputePassResources& res) {
+    if (!e3_active_ctx || desc.type != 9 || desc.num_format != 4 ||
+        (desc.data_format != 1 && desc.data_format != 3) || !desc.width || !desc.height || desc.pitch < desc.width) {
+        throw std::runtime_error("native captured image shape/format unsupported");
+    }
+    const uint32_t channels = desc.data_format == 1 ? 1u : 2u;
+    DetileGeometry g{};
+    g.tile_mode = desc.tiling_index;
+    g.bpp = channels;
+    g.pitch = desc.pitch;
+    g.padded_h = (desc.height + 7u) & ~7u;
+    g.out_bytes = size_t(desc.pitch) * desc.height * channels;
+    g.in_bytes = size_t(desc.pitch) * g.padded_h * channels;
+    if (desc.tiling_index == 8 || desc.tiling_index == 31) {
+        g.padded_h = desc.height;
+        g.in_bytes = g.out_bytes;
+    } else if (desc.tiling_index == 13) {
+        g.needed = true;
+    } else {
+        throw std::runtime_error("native captured image tile mode unsupported");
+    }
+    auto bytes = cap.read(desc.base_address, g.in_bytes);
+    if (bytes.size() != g.in_bytes) throw std::runtime_error("native captured tiled image incomplete");
+    const auto captured_hash = e3_fips_sha256_hex(bytes.data(), bytes.size());
+    if (g.needed) {
+        VkPhysicalDeviceProperties props{};
+        vkGetPhysicalDeviceProperties(physical, &props);
+        const uint64_t max_rows = (uint64_t(props.limits.maxComputeWorkGroupCount[0]) * 64 / g.pitch) & ~7ull;
+        if (!max_rows) throw std::runtime_error("native detiler stripe cannot fit dispatch limit");
+        for (uint64_t row = 0; row < g.padded_h;) {
+            const uint32_t rows = uint32_t(std::min<uint64_t>(max_rows, g.padded_h - row));
+            DetileGeometry stripe = g;
+            stripe.padded_h = rows;
+            stripe.in_bytes = size_t(g.pitch) * rows * g.bpp;
+            stripe.out_bytes = stripe.in_bytes;
+            const size_t offset = size_t(row) * g.pitch * g.bpp;
+            std::vector<uint8_t> part(bytes.begin() + offset, bytes.begin() + offset + stripe.in_bytes);
+            if (!gpu_tiling_run(*e3_active_ctx, stripe, false, part))
+                throw std::runtime_error("existing GPU detiler rejected native stripe");
+            std::copy(part.begin(), part.end(), bytes.begin() + offset);
+            row += rows;
+        }
+    }
+    std::vector<uint8_t> packed(size_t(desc.width) * desc.height * channels);
+    for (uint32_t y = 0; y < desc.height; ++y) {
+        std::memcpy(packed.data() + size_t(y) * desc.width * channels,
+                    bytes.data() + size_t(y) * desc.pitch * channels,
+                    size_t(desc.width) * channels);
+    }
+    auto staging = make_uploaded_buffer(device, physical, packed.data(), packed.size(),
+                                        VK_BUFFER_USAGE_TRANSFER_SRC_BIT);
+    res.buffers.push_back(staging);
+    VkImageMemoryBarrier before{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+    before.oldLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+    before.newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+    before.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+    before.image = img.image;
+    before.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+    vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT,
+                         0, 0, nullptr, 0, nullptr, 1, &before);
+    VkBufferImageCopy copy{};
+    copy.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+    copy.imageSubresource.layerCount = 1;
+    copy.imageExtent = {desc.width, desc.height, 1};
+    vkCmdCopyBufferToImage(command, staging.buffer, img.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
+    VkImageMemoryBarrier after = before;
+    after.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+    after.newLayout = VK_IMAGE_LAYOUT_GENERAL;
+    after.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+    after.dstAccessMask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
+    vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                         0, 0, nullptr, 0, nullptr, 1, &after);
+    std::cout << "E3_IMAGE_INIT_NATIVE base=" << desc.base_address << " width=" << desc.width
+              << " height=" << desc.height << " pitch=" << desc.pitch << " channels=" << channels
+              << " captured_bytes=" << g.in_bytes << " sha256=" << captured_hash << "\n";
+}
+
+std::vector<uint8_t> e3_read_native_uint_image(VkDevice device, VkPhysicalDevice physical,
+                                               VkQueue queue, VkCommandPool command_pool,
+                                               const CsStorageOutput& output, uint32_t channels) {
+    const VkDeviceSize byte_count = static_cast<VkDeviceSize>(output.width) * output.height * channels;
+    VkBufferResource staging = make_buffer(device, physical, byte_count,
+                                           VK_BUFFER_USAGE_TRANSFER_DST_BIT,
+                                           VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+    VkCommandBuffer command = VK_NULL_HANDLE;
+    try {
+        VkCommandBufferAllocateInfo ai{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+        ai.commandPool = command_pool;
+        ai.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+        ai.commandBufferCount = 1;
+        vk_check(vkAllocateCommandBuffers(device, &ai, &command), "vkAllocateCommandBuffers(native readback)");
+        VkCommandBufferBeginInfo bi{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+        bi.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+        vk_check(vkBeginCommandBuffer(command, &bi), "vkBeginCommandBuffer(native readback)");
+        VkImageMemoryBarrier before{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+        before.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
+        before.dstAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
+        before.oldLayout = VK_IMAGE_LAYOUT_GENERAL;
+        before.newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+        before.image = output.image.image;
+        before.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+        vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT,
+                             0, 0, nullptr, 0, nullptr, 1, &before);
+        VkBufferImageCopy copy{};
+        copy.bufferRowLength = output.width;
+        copy.bufferImageHeight = output.height;
+        copy.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+        copy.imageSubresource.layerCount = 1;
+        copy.imageExtent = {output.width, output.height, 1};
+        vkCmdCopyImageToBuffer(command, output.image.image, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+                               staging.buffer, 1, &copy);
+        VkImageMemoryBarrier after = before;
+        after.srcAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
+        after.dstAccessMask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
+        after.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+        after.newLayout = VK_IMAGE_LAYOUT_GENERAL;
+        vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                             0, 0, nullptr, 0, nullptr, 1, &after);
+        vk_check(vkEndCommandBuffer(command), "vkEndCommandBuffer(native readback)");
+        VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+        submit.commandBufferCount = 1;
+        submit.pCommandBuffers = &command;
+        vk_check(vkQueueSubmit(queue, 1, &submit, VK_NULL_HANDLE), "vkQueueSubmit(native readback)");
+        vk_check(vkQueueWaitIdle(queue), "vkQueueWaitIdle(native readback)");
+        void* mapped = nullptr;
+        vk_check(vkMapMemory(device, staging.memory, 0, byte_count, 0, &mapped), "vkMapMemory(native readback)");
+        std::vector<uint8_t> out(static_cast<size_t>(byte_count));
+        std::memcpy(out.data(), mapped, static_cast<size_t>(byte_count));
+        vkUnmapMemory(device, staging.memory);
+        vkFreeCommandBuffers(device, command_pool, 1, &command);
+        vkDestroyBuffer(device, staging.buffer, nullptr);
+        vkFreeMemory(device, staging.memory, nullptr);
+        return out;
+    } catch (...) {
+        if (command) vkFreeCommandBuffers(device, command_pool, 1, &command);
+        if (staging.buffer) vkDestroyBuffer(device, staging.buffer, nullptr);
+        if (staging.memory) vkFreeMemory(device, staging.memory, nullptr);
+        throw;
+    }
 }
 
 // Pre-scan all 12 dispatches and upload merged guest buffer unions from capture.
@@ -789,7 +935,12 @@ void e3_record_single_dispatch(VkDevice device, VkPhysicalDevice physical, VkCom
             gcn_decode_image(tsharp, &desc);
             const uint32_t w = std::clamp(desc.width, 1u, 16384u);
             const uint32_t h = std::clamp(desc.height, 1u, 16384u);
-            const VkFormat fmt = ib.is_integer ? VK_FORMAT_R32G32B32A32_UINT : VK_FORMAT_R32G32B32A32_SFLOAT;
+            VkFormat fmt = ib.is_integer ? VK_FORMAT_R32G32B32A32_UINT : VK_FORMAT_R32G32B32A32_SFLOAT;
+            if (e3_native_r8_views && ib.is_integer) {
+                if (desc.data_format == 1 && desc.num_format == 4) fmt = VK_FORMAT_R8_UINT;
+                else if (desc.data_format == 3 && desc.num_format == 4) fmt = VK_FORMAT_R8G8_UINT;
+                else throw std::runtime_error("native-r8-views unsupported image format");
+            }
             const auto key = std::make_tuple(desc.base_address, w, h, static_cast<int>(fmt));
             auto si = res.shared_images.find(key);
             VkImageResource img{};
@@ -799,7 +950,11 @@ void e3_record_single_dispatch(VkDevice device, VkPhysicalDevice physical, VkCom
                                      VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT);
                 res.shared_images[key] = img;
                 res.images.push_back(img);
-                e3_initialize_image(device, physical, command, cap, desc, img, res);
+                if (e3_native_r8_views && (fmt == VK_FORMAT_R8_UINT || fmt == VK_FORMAT_R8G8_UINT)) {
+                    e3_initialize_image_native(device, physical, command, cap, desc, img, res);
+                } else {
+                    e3_initialize_image(device, physical, command, cap, desc, img, res);
+                }
             } else {
                 img = si->second;
             }
@@ -911,15 +1066,21 @@ void e3_record_single_dispatch(VkDevice device, VkPhysicalDevice physical, VkCom
                           << " access=" << f952::access_mode_name(m.spec.access)
                           << " offset=" << m.buffer->descriptor_offset << " residual=" << m.buffer->residual << "\n";
             } else if (m.image) {
-                if (m.image_decision->strategy != f952::ImageViewStrategy::WidenedRgba32Uint) {
+                if (!e3_native_r8_views && m.image_decision->strategy != f952::ImageViewStrategy::WidenedRgba32Uint) {
                     throw std::runtime_error("f952 native non-widened view requested for binding " +
                                              std::to_string(m.spec.spirv_binding) + ": " +
                                              m.image_decision->justification +
-                                             " (requires dedicated native-format image backing)");
+                                             " (requires --native-r8-views)");
                 }
+                if (m.image->vk_format != m.image_decision->vk_format) {
+                    throw std::runtime_error("f952 image backing VkFormat mismatch at binding " +
+                                             std::to_string(m.spec.spirv_binding));
+                }
+                const char* view_name = (m.image->vk_format == VK_FORMAT_R8_UINT) ? "R8_UINT"
+                                      : (m.image->vk_format == VK_FORMAT_R8G8_UINT ? "R8G8_UINT" : "RGBA32_UINT");
                 std::cout << "E3_F952_BIND_IMAGE dispatch=" << d << " spv_binding=" << m.spec.spirv_binding
                           << " guest=" << m.image->guest_va << " format=" << m.image->format
-                          << " view=RGBA32_UINT justification=\"" << m.image_decision->justification << "\"\n";
+                          << " view=" << view_name << " justification=\"" << m.image_decision->justification << "\"\n";
                 image_infos.push_back({VK_NULL_HANDLE, m.image->vk_view, VK_IMAGE_LAYOUT_GENERAL});
                 writes.push_back({VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, VK_NULL_HANDLE,
                                   m.spec.spirv_binding, 0, 1,
@@ -993,6 +1154,8 @@ int main(int argc, char** argv) {
                 dump_snapshot_dir = argv[++i];
             } else if (arg == "--load-input-snapshot" && i + 1 < argc) {
                 load_snapshot_dir = argv[++i];
+            } else if (arg == "--native-r8-views") {
+                e3_native_r8_views = true;
             } else if (arg == "--spirv-val" && i + 1 < argc) {
                 spirv_val = argv[++i];
             } else if (!arg.empty() && arg[0] != '-' && capture_path.empty()) {
@@ -1043,6 +1206,20 @@ int main(int argc, char** argv) {
         vkGetPhysicalDeviceProperties2(ctx.physical, &props);
         e3_subgroup = sg.subgroupSize;
 
+        if (e3_native_r8_views) {
+            VkPhysicalDeviceFeatures2 f2{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
+            vkGetPhysicalDeviceFeatures2(ctx.physical, &f2);
+            VkFormatProperties fp8{}, fp88{};
+            vkGetPhysicalDeviceFormatProperties(ctx.physical, VK_FORMAT_R8_UINT, &fp8);
+            vkGetPhysicalDeviceFormatProperties(ctx.physical, VK_FORMAT_R8G8_UINT, &fp88);
+            std::cout << "E3_NATIVE_R8_CAPS readWithoutFormat=" << f2.features.shaderStorageImageReadWithoutFormat
+                      << " writeWithoutFormat=" << f2.features.shaderStorageImageWriteWithoutFormat
+                      << " R8_UINT_storage=" << ((fp8.optimalTilingFeatures & VK_FORMAT_FEATURE_STORAGE_IMAGE_BIT) ? 1 : 0)
+                      << " R8_UINT_sampled=" << ((fp8.optimalTilingFeatures & VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT) ? 1 : 0)
+                      << " R8G8_UINT_storage=" << ((fp88.optimalTilingFeatures & VK_FORMAT_FEATURE_STORAGE_IMAGE_BIT) ? 1 : 0)
+                      << " R8G8_UINT_sampled=" << ((fp88.optimalTilingFeatures & VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT) ? 1 : 0)
+                      << "\n";
+        }
         std::cout << "E3_DEVICE " << props.properties.deviceName
                   << " vendor=" << props.properties.vendorID
                   << " device=" << props.properties.deviceID
@@ -1050,6 +1227,7 @@ int main(int argc, char** argv) {
                   << " subgroup=" << e3_subgroup
                   << " stop=" << dispatch_tag_2d(stop)
                   << " mode=" << (!external_root.empty() ? "external-f952-chain" : (!external_dir.empty() ? "external-f952" : "oracle"))
+                  << " views=" << (e3_native_r8_views ? "native-r8" : "widened-rgba32ui")
                   << " snapshot=" << (!dump_snapshot_dir.empty() ? "dump" : (!load_snapshot_dir.empty() ? "load" : "none"))
                   << " cache=NONE\n";
 
@@ -1089,6 +1267,13 @@ int main(int argc, char** argv) {
             auto& slot = ext_slots[d_idx];
             slot.spv = e3_read_spirv(spv_path);
             slot.meta = f952::parse_f952_metadata(e3_read_text(meta_path));
+            if (e3_native_r8_views) {
+                for (auto& b : slot.meta.bindings) {
+                    if (b.kind == f952::ResourceKind::SampledImage || b.kind == f952::ResourceKind::StorageImage) {
+                        b.prefer_native_view = true;
+                    }
+                }
+            }
             slot.spv_info = f952::inspect_spirv_module(slot.spv);
             const std::string copy_spv = "external-" + tag + "_f952.spv";
             e3_write(copy_spv, slot.spv.data(), slot.spv.size() * 4);
@@ -1242,20 +1427,34 @@ int main(int argc, char** argv) {
         for (auto& kv : res.storage_outputs) {
             const auto& desc = image_meta.at(kv.first);
             const auto& out = kv.second;
-            const auto pixels = read_compute_uint_image(ctx.device, ctx.physical, ctx.queue, ctx.command_pool, out);
             const unsigned channels = desc.data_format == 1 ? 1u : (desc.data_format == 3 ? 2u : 0u);
             if (!channels || out.width < desc.width || out.height < desc.height || desc.pitch < desc.width) {
                 throw std::runtime_error("uncovered plane shape/format");
             }
             std::vector<uint8_t> bytes(size_t(desc.width) * desc.height * channels);
             std::vector<uint32_t> raw(size_t(desc.width) * desc.height * channels);
-            for (unsigned y = 0; y < desc.height; ++y) {
-                for (unsigned x = 0; x < desc.width; ++x) {
-                    for (unsigned c = 0; c < channels; ++c) {
-                        const auto v = pixels[(size_t(y) * out.width + x) * 4 + c];
-                        const auto at = (size_t(y) * desc.width + x) * channels + c;
-                        raw[at] = v;
-                        bytes[at] = uint8_t(std::min(v, 255u));
+            if (out.format == VK_FORMAT_R8_UINT || out.format == VK_FORMAT_R8G8_UINT) {
+                const auto native_bytes = e3_read_native_uint_image(ctx.device, ctx.physical, ctx.queue, ctx.command_pool, out, channels);
+                for (unsigned y = 0; y < desc.height; ++y) {
+                    for (unsigned x = 0; x < desc.width; ++x) {
+                        for (unsigned c = 0; c < channels; ++c) {
+                            const uint8_t v = native_bytes[(size_t(y) * out.width + x) * channels + c];
+                            const auto at = (size_t(y) * desc.width + x) * channels + c;
+                            bytes[at] = v;
+                            raw[at] = uint32_t(v);
+                        }
+                    }
+                }
+            } else {
+                const auto pixels = read_compute_uint_image(ctx.device, ctx.physical, ctx.queue, ctx.command_pool, out);
+                for (unsigned y = 0; y < desc.height; ++y) {
+                    for (unsigned x = 0; x < desc.width; ++x) {
+                        for (unsigned c = 0; c < channels; ++c) {
+                            const auto v = pixels[(size_t(y) * out.width + x) * 4 + c];
+                            const auto at = (size_t(y) * desc.width + x) * channels + c;
+                            raw[at] = v;
+                            bytes[at] = uint8_t(std::min(v, 255u));
+                        }
                     }
                 }
             }

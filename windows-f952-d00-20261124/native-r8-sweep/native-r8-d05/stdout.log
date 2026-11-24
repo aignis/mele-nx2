@@ -1,0 +1,87 @@
+  wg_explicit_layout=1 wg16=1 wg8=1
+VK_DEVICE_CREATED #1
+E3_NATIVE_R8_CAPS readWithoutFormat=1 writeWithoutFormat=1 R8_UINT_storage=1 R8_UINT_sampled=1 R8G8_UINT_storage=1 R8G8_UINT_sampled=1
+E3_DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32 stop=d05 mode=external-f952-chain views=native-r8 snapshot=none cache=NONE
+  d0: code=0x56e34800 SPIR-V words=35020 wg=64x1x1 shared=4616 buffers=7 images=2 samplers=1 flatbuf_dw=48 guest_mem=no
+  d1: code=0x56e37d00 SPIR-V words=19737 wg=64x1x1 shared=3592 buffers=7 images=2 samplers=0 flatbuf_dw=44 guest_mem=no
+  d2: code=0x56e39500 SPIR-V words=9680 wg=512x1x1 shared=8256 buffers=2 images=0 samplers=0 flatbuf_dw=16 guest_mem=no
+  d3: code=0x56e33900 SPIR-V words=15038 wg=64x1x1 shared=2568 buffers=4 images=1 samplers=0 flatbuf_dw=28 guest_mem=no
+  d4: code=0x56e36e00 SPIR-V words=12292 wg=64x1x1 shared=2568 buffers=4 images=1 samplers=0 flatbuf_dw=28 guest_mem=no
+  d5: code=0x56e39e00 SPIR-V words=8096 wg=64x1x1 shared=512 buffers=4 images=2 samplers=0 flatbuf_dw=36 guest_mem=no
+  d6: code=0x55433000 SPIR-V words=5052 wg=64x1x1 shared=520 buffers=4 images=2 samplers=0 flatbuf_dw=36 guest_mem=no
+  d7: code=0x56e39e00 SPIR-V words=8096 wg=64x1x1 shared=512 buffers=4 images=2 samplers=0 flatbuf_dw=36 guest_mem=no
+  d8: code=0x55433000 SPIR-V words=5052 wg=64x1x1 shared=520 buffers=4 images=2 samplers=0 flatbuf_dw=36 guest_mem=no
+  d9: code=0x56e34800 SPIR-V words=35020 wg=64x1x1 shared=4616 buffers=7 images=2 samplers=1 flatbuf_dw=48 guest_mem=no
+  d10: code=0x56e37d00 SPIR-V words=19737 wg=64x1x1 shared=3592 buffers=7 images=2 samplers=0 flatbuf_dw=44 guest_mem=no
+  d11: code=0x56e39500 SPIR-V words=9680 wg=512x1x1 shared=8256 buffers=2 images=0 samplers=0 flatbuf_dw=16 guest_mem=no
+E3_UNION base=1327497216 bytes=1152 alignment=16 sha256=4e1b23f6b3f6a98c4b5abacb89f4cc5d3fc2b934e1eeeaec781fb2a32a5fc8d0
+E3_UNION base=1327498432 bytes=1152 alignment=16 sha256=4e1b23f6b3f6a98c4b5abacb89f4cc5d3fc2b934e1eeeaec781fb2a32a5fc8d0
+E3_UNION base=1327499648 bytes=1152 alignment=16 sha256=4e1b23f6b3f6a98c4b5abacb89f4cc5d3fc2b934e1eeeaec781fb2a32a5fc8d0
+E3_UNION base=1327500800 bytes=1152 alignment=16 sha256=4e1b23f6b3f6a98c4b5abacb89f4cc5d3fc2b934e1eeeaec781fb2a32a5fc8d0
+E3_UNION base=1327501952 bytes=1152 alignment=16 sha256=4e1b23f6b3f6a98c4b5abacb89f4cc5d3fc2b934e1eeeaec781fb2a32a5fc8d0
+E3_UNION base=1327503104 bytes=1152 alignment=16 sha256=4e1b23f6b3f6a98c4b5abacb89f4cc5d3fc2b934e1eeeaec781fb2a32a5fc8d0
+E3_UNION base=1327504256 bytes=16 alignment=16 sha256=231f5cecc61699ca90f5e9acdbc4c47552f66daeb7ef55327cb7574cda9f29e5
+E3_UNION base=1327504320 bytes=1152 alignment=16 sha256=4e1b23f6b3f6a98c4b5abacb89f4cc5d3fc2b934e1eeeaec781fb2a32a5fc8d0
+E3_UNION base=1327505472 bytes=16 alignment=16 sha256=231f5cecc61699ca90f5e9acdbc4c47552f66daeb7ef55327cb7574cda9f29e5
+E3_UNION base=1327505536 bytes=1152 alignment=16 sha256=4e1b23f6b3f6a98c4b5abacb89f4cc5d3fc2b934e1eeeaec781fb2a32a5fc8d0
+E3_UNION base=1327506688 bytes=16 alignment=16 sha256=986f2a67938cdf1ccc36c09797d8918fb71760b743906ac46fb7924728021033
+E3_UNION base=1327506752 bytes=1152 alignment=16 sha256=4e1b23f6b3f6a98c4b5abacb89f4cc5d3fc2b934e1eeeaec781fb2a32a5fc8d0
+E3_UNION base=1327507904 bytes=16 alignment=16 sha256=986f2a67938cdf1ccc36c09797d8918fb71760b743906ac46fb7924728021033
+E3_UNION base=1327507968 bytes=1152 alignment=16 sha256=82633ecdaab5576b66aa7cc697635e6902bc47395949b2a4f25d9d1236fcd62b
+E3_UNION base=1327509184 bytes=1152 alignment=16 sha256=82633ecdaab5576b66aa7cc697635e6902bc47395949b2a4f25d9d1236fcd62b
+E3_UNION base=1327510400 bytes=1152 alignment=16 sha256=82633ecdaab5576b66aa7cc697635e6902bc47395949b2a4f25d9d1236fcd62b
+E3_UNION base=1487248128 bytes=220320 alignment=16 sha256=6af7e8d10c36b0809aae2d1bf90a2c26d8c294fe26f6ce75cb145acc50c0ed96
+E3_UNION base=1487468480 bytes=10024560 alignment=16 sha256=e38bb1b4682d71e69a2ae542c54a807427986235f69c4011a3232c92d0e85e2d
+E3_UNION base=1497493040 bytes=5067360 alignment=16 sha256=fad949b6a9ba8d09c0d6ea541fe29c2f08239ce5ddb23dce646bdaf557129872
+E3_UNION base=1502560448 bytes=73440 alignment=16 sha256=df6b0c6bf974fefdb24cb7b4c1fab6e3aa67c1452a6085750a5e49cad897c8be
+E3_UNION base=1509684224 bytes=220320 alignment=16 sha256=2d82d666dcbc5f9271d92dd88bc397228b5642b6e6e21696d28e6a265198c72f
+E3_UNION base=1509904576 bytes=10024560 alignment=16 sha256=710cbb808a1684f15785e15c5fa5dd5143d8047905b3a131586ef1236b54be5a
+E3_UNION base=1519929136 bytes=5067360 alignment=16 sha256=221fe654bfc370db1f8cf3758a748ec5c662efde5e45ac291765e96a6f215552
+E3_UNION base=1524996544 bytes=73440 alignment=16 sha256=a6b528ccd8873efbd36f94487fca4795bb7ee2d16ee297ce86cac6ae8c92f566
+E3_UNION base=1525071872 bytes=128 alignment=16 sha256=df23a8fd8dc71d5bd6a1d7d1b7baafdb2a27804ceb24d6070f243126549608b2
+E3_IMAGE_INIT_NATIVE base=1457761792 width=2880 height=1632 pitch=2880 channels=1 captured_bytes=4700160 sha256=2095ce1ccb2466dbfc11800544beea7aa85f00e76eb0f346d8a5aeac06878906
+E3_IMAGE_INIT_NATIVE base=1480197888 width=2880 height=1632 pitch=2880 channels=1 captured_bytes=4700160 sha256=2095ce1ccb2466dbfc11800544beea7aa85f00e76eb0f346d8a5aeac06878906
+E3_F952_BIND_BUFFER dispatch=0 spv_binding=0 guest=1327497216 bytes=1152 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=0 spv_binding=1 guest=1487248128 bytes=146880 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=0 spv_binding=2 guest=1502560448 bytes=73440 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=0 spv_binding=3 guest=1487468480 bytes=10024560 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=0 spv_binding=4 guest=1525071872 bytes=128 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=0 spv_binding=5 guest=1487248128 bytes=146880 access=read_write offset=0 residual=0
+E3_F952_BIND_IMAGE dispatch=0 spv_binding=7 guest=1457761792 format=R8_UINT view=R8_UINT justification="SPIR-V declares ImageFormat=Unknown + SampledType=u32; native view explicitly requested"
+E3_F952_BIND_IMAGE dispatch=0 spv_binding=8 guest=1480197888 format=R8_UINT view=R8_UINT justification="SPIR-V declares ImageFormat=Unknown + SampledType=u32; native view explicitly requested"
+E3_F952_DISPATCH dispatch=0 push_bytes=120 ud_mask=0x3004 dims=(90,51,1)
+E3_IMAGE_INIT_NATIVE base=1462461952 width=1440 height=816 pitch=1440 channels=2 captured_bytes=2350080 sha256=f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222
+E3_IMAGE_INIT_NATIVE base=1484898048 width=1440 height=816 pitch=1440 channels=2 captured_bytes=2350080 sha256=f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222
+E3_F952_BIND_BUFFER dispatch=1 spv_binding=0 guest=1327498432 bytes=1152 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=1 spv_binding=1 guest=1487395008 bytes=73440 access=read offset=146880 residual=0
+E3_F952_BIND_BUFFER dispatch=1 spv_binding=2 guest=1502560448 bytes=73440 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=1 spv_binding=3 guest=1497493040 bytes=5067360 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=1 spv_binding=4 guest=1525071872 bytes=128 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=1 spv_binding=5 guest=1487395008 bytes=73440 access=read_write offset=146880 residual=0
+E3_F952_BIND_IMAGE dispatch=1 spv_binding=7 guest=1462461952 format=RG8_UINT view=R8G8_UINT justification="SPIR-V declares ImageFormat=Unknown + SampledType=u32; native view explicitly requested"
+E3_F952_BIND_IMAGE dispatch=1 spv_binding=8 guest=1484898048 format=RG8_UINT view=R8G8_UINT justification="SPIR-V declares ImageFormat=Unknown + SampledType=u32; native view explicitly requested"
+E3_F952_DISPATCH dispatch=1 push_bytes=120 ud_mask=0x3000 dims=(90,51,1)
+E3_F952_BIND_BUFFER dispatch=2 spv_binding=0 guest=1327499648 bytes=1152 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=2 spv_binding=1 guest=1487248128 bytes=220320 access=read_write offset=0 residual=0
+E3_F952_DISPATCH dispatch=2 push_bytes=120 ud_mask=0x0 dims=(3,1,1)
+E3_F952_BIND_BUFFER dispatch=3 spv_binding=0 guest=1327500800 bytes=1152 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=3 spv_binding=1 guest=1487248128 bytes=146880 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=3 spv_binding=2 guest=1487468480 bytes=10024560 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=3 spv_binding=3 guest=1525071872 bytes=128 access=read offset=0 residual=0
+E3_F952_BIND_IMAGE dispatch=3 spv_binding=4 guest=1480197888 format=R8_UINT view=R8_UINT justification="SPIR-V declares ImageFormat=Unknown + SampledType=u32; native view explicitly requested"
+E3_F952_DISPATCH dispatch=3 push_bytes=120 ud_mask=0x0 dims=(90,51,1)
+E3_F952_BIND_BUFFER dispatch=4 spv_binding=0 guest=1327501952 bytes=1152 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=4 spv_binding=1 guest=1487395008 bytes=73440 access=read offset=146880 residual=0
+E3_F952_BIND_BUFFER dispatch=4 spv_binding=2 guest=1497493040 bytes=5067360 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=4 spv_binding=3 guest=1525071872 bytes=128 access=read offset=0 residual=0
+E3_F952_BIND_IMAGE dispatch=4 spv_binding=4 guest=1484898048 format=RG8_UINT view=R8G8_UINT justification="SPIR-V declares ImageFormat=Unknown + SampledType=u32; native view explicitly requested"
+E3_F952_DISPATCH dispatch=4 push_bytes=120 ud_mask=0x0 dims=(90,51,1)
+E3_F952_BIND_BUFFER dispatch=5 spv_binding=0 guest=1327503104 bytes=1152 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=5 spv_binding=1 guest=1327504256 bytes=16 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=5 spv_binding=2 guest=1487248128 bytes=146880 access=read offset=0 residual=0
+E3_F952_BIND_BUFFER dispatch=5 spv_binding=3 guest=1502560448 bytes=73440 access=read offset=0 residual=0
+E3_F952_BIND_IMAGE dispatch=5 spv_binding=4 guest=1480197888 format=R8_UINT view=R8_UINT justification="SPIR-V declares ImageFormat=Unknown + SampledType=u32; native view explicitly requested"
+E3_F952_BIND_IMAGE dispatch=5 spv_binding=5 guest=1480197888 format=R8_UINT view=R8_UINT justification="SPIR-V declares ImageFormat=Unknown + SampledType=u32; native view explicitly requested"
+E3_F952_DISPATCH dispatch=5 push_bytes=120 ud_mask=0x0 dims=(45,26,1)
+E3_GPU_DONE
+E3_COMPLETE

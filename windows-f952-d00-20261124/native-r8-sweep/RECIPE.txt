@@ -1,0 +1,5 @@
+# Build bank_f952_d00.exe
+powershell -ExecutionPolicy Bypass -File V:\masseffect\me1-sw2\out\e3-windows-f952-d00-20261124\build_f952_d00.ps1
+
+# Run d00..d11 f952 chain with --native-r8-views vs 63267d1f widened RGBA32_UINT reference
+python V:\masseffect\me1-sw2\out\e3-windows-f952-d00-20261124\run_native_r8_sweep.py
