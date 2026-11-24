@@ -1,0 +1,34 @@
+[
+  {
+    "kind": "workgroup",
+    "pass_all": true,
+    "cases": 9,
+    "lane_results": 576,
+    "subgroup_size": 32,
+    "num_subgroups": 2,
+    "read_lane40": 1040,
+    "positive_lanes": [
+      -1,
+      8,
+      40
+    ],
+    "spirv_val": 0,
+    "vulkan_errors": 0
+  },
+  {
+    "kind": "wave",
+    "pass_all": true,
+    "cases": 9,
+    "lane_results": 576,
+    "subgroup_size": 32,
+    "num_subgroups": 2,
+    "read_lane40": 1040,
+    "positive_lanes": [
+      -1,
+      8,
+      40
+    ],
+    "spirv_val": 0,
+    "vulkan_errors": 0
+  }
+]

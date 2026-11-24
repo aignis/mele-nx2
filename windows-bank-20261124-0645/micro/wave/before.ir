@@ -1,0 +1,13 @@
+Block predecessors []
+[00007fbf7eb21018] %1     = GetAttributeU32 LocalInvocationIndex, #0 (uses: 4)
+[00007fbf7eb210d0] %2     = LoadBufferU32 #0, %1 (uses: 1)
+[00007fbf7eb21188] %3     = SGreaterThan32 %2, #0 (uses: 1)
+[00007fbf7eb21240] %4     = WaveAny %3 (uses: 1)
+[00007fbf7eb212f8] %5     = IAdd32 %1, #128 (uses: 1)
+[00007fbf7eb213b0] %6     = SelectU32 %4, #1, #0 (uses: 1)
+[00007fbf7eb21468]          StoreBufferU32 #0, %5, %6
+[00007fbf7eb21520] %7     = IAdd32 %1, #512 (uses: 1)
+[00007fbf7eb215d8] %8     = LoadBufferU32 #0, %7 (uses: 1)
+[00007fbf7eb21690] %9     = ReadLane %8, #40 (uses: 1)
+[00007fbf7eb21748] %10    = IAdd32 %1, #448 (uses: 1)
+[00007fbf7eb21800]          StoreBufferU32 #0, %10, %9

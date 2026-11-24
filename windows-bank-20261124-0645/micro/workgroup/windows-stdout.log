@@ -1,0 +1,5 @@
+  fragment barycentric: enabled drawParams=1 sampleRate=1
+  device: NVIDIA GeForce RTX 2080 Ti api=1.4.341 dynRendering=1 int8=1 int16=1 int64=1 sbuf8=1 sbuf16=1 imgWriteNoFmt=1 robustBuffer=1 imageRobust=1 maxPush=256 sizeofPush=280
+VK_DEVICE_CREATED #1
+DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32
+COMPLETE 9 cases

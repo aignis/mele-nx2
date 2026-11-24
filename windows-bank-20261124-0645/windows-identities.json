@@ -1,0 +1,40 @@
+{
+  "accepted_bank": "88f51d41d4e9e23967427969cc604324f95a4507",
+  "micro_base": "ad9383df2c231990fc1504117efb70aff089872c",
+  "capture_sha256": "72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90",
+  "bank_source_sha256": "e5c599b3a8a729d410e9a9f1174fe2c17098d17531694d50d02b9de5a8710e41",
+  "run_micro_exe_sha256": "d394fb19459e6a312e3b94596c59416ea88129c71c78166cc2abae73f46b0789",
+  "bank_preflight_exe_sha256": "6500a3175607ba5ba98048e098707843966a2182c377989467c9beb6e89f1cfc",
+  "bank_preflight_only_library": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\shadps4_shader-build\\gcn_recompiler.lib",
+    "sha256": "542e866566aaa7b7cbc76e0ee7f52edf0b8d2a02d4c06aa50898aa26ff2c747d"
+  },
+  "micro_spirv_generator_library": "immutable Linux oracle511 archive 1e06935a20fe7bf42ea9b204e24e5c97fffb202664406fd06a27d6b2fd848015; no Windows recompiler invoked by run_micro",
+  "renderer_files": {
+    "renderer\\replay\\shadps4_tiling.h": "b1ca2a65690859fd0d4432be4774db9ab7c73ad5158f6ef55fccf262bd3d1ded",
+    "renderer\\replay\\tiling_spv.h": "02c53f10473452aa097cfc2a70fa486977a54f38ace697c5afbcda2411714458",
+    "renderer\\replay\\shadps4_rt.h": "76d28db2a9cb6b435ac518b4cf39071a2e5d5dde9351ac23348cffa6d9b886dd",
+    "renderer\\replay\\me1_replay_ablation.cpp": "f7c72e5efb7e6ea3c9757ef6b0b31d584d321d20f4490644d18f177f96929b44",
+    "renderer\\replay\\shadps4_formats.cpp": "1b37317d61ed684d1512323d29f52af3d8bc4b8abe0f698f6177b1d288cb427d",
+    "renderer\\replay\\me1_replay.cpp": "5f6bffb8938f708f0f4ea8e4c5b65495a1008cbedb2dd36b5513964606358367",
+    "renderer\\replay\\me1_quad_vert_spv.h": "7d2fcbb46ae25bf20848c14f469ca1ad1407ab599e2e5994e60c2a9d97f700f8",
+    "renderer\\replay\\shadps4_rt.cpp": "c2012e2cd79455cab188fa4e41112a5bc744b00cc655f6a6d7bae7cf73abf2fd",
+    "renderer\\replay\\me1_replay_bank_v2.cpp": "d86d756a726692f2bde8c015e51a52ea8373dd79abe5821d0443bd2f74f5a7a0",
+    "renderer\\replay\\me1_rt_chain.inc": "16acf04e677cca0474fa97e7ea003196cb988c9692729114d8596b9657468d20",
+    "renderer\\replay\\shadps4_formats.h": "f3cb2e461760b215774c116c602c303ee7a8a4e3fb7eb607a154302376407181",
+    "renderer\\replay\\shadps4_tiling.cpp": "a8b7e3b0598d273dc3d6635cfa6bc662d762981852a538559ff06298d26b801b",
+    "renderer\\replay\\shadps4\\README.md": "9f97647f209ad31982ea1aba421c164e77480a69b9ae564f11523f7e55929e69",
+    "renderer\\replay\\shadps4\\common\\number_utils.h": "81b37cb6441c53cbe733c580624877b1310360a9949cea759699a7de71d40bdb",
+    "renderer\\replay\\shadps4\\common\\half.hpp": "d659163a391183c877d8ea91e8bb683cd9b7286429f2fb31fd24ce4e4cace730",
+    "renderer\\replay\\shadps4\\common\\number_utils.cpp": "f2d1d8055d15d78cd205dc96a464c48958ec6f1f497bfb96f05db2221a9248a5",
+    "renderer\\replay\\shadps4\\video_core\\host_shaders\\tiling.comp": "91a9d4f6ecc047e24a28ef9b379ee9799dfa9148e36abbe9715bfbad20b97d81",
+    "renderer\\replay\\shadps4\\video_core\\renderer_vulkan\\vk_common.h": "d8c3d58ebcfb6ad5ec0f77b0a9ae7dfaf7dd6ad74c46e3d4503e745a077058b7",
+    "renderer\\replay\\shadps4\\video_core\\renderer_vulkan\\liverpool_to_vk.cpp": "3c03b92678d0f3496839af8337b8ffb200279a0acb2679123d4d77bb81e8d5f4",
+    "renderer\\replay\\shadps4\\video_core\\renderer_vulkan\\liverpool_to_vk.h": "ffb19f9162c386b93f73b1475a8de4092b69d910a0cc6b8ddc6ce22638161fe6",
+    "renderer\\replay\\shadps4\\video_core\\amdgpu\\tiling.cpp": "ff1d42d035b44caab3d28cbff79e3767fcf413e6e3b0aae26f84f88d003982f3"
+  },
+  "micro_modules": {
+    "micro\\wave\\micro32.spv": "238e906ace54bc53fc3a264d64b504c7b92e7cd1ef0c8daa7a1f4c6b413cbf25",
+    "micro\\workgroup\\micro32.spv": "3473b45020f9121d6fa81839144f99e0ecf9676e1f7558b1bb7c2499cc05494d"
+  }
+}

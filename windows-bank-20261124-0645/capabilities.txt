@@ -1,0 +1,16 @@
+device=NVIDIA GeForce RTX 2080 Ti
+vendor=4318
+deviceID=7687
+driver=2559967232
+api=4211029
+subgroupSize=32
+supportedStages=16383
+supportedOperations=2047
+VK_EXT_subgroup_size_control=1
+subgroupSizeControl=1
+computeFullSubgroups=1
+minSubgroupSize=32
+maxSubgroupSize=32
+maxComputeWorkgroupSubgroups=32
+requiredSubgroupSizeStages=16383
+computeRequiredSize32Supported=1

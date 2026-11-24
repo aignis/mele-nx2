@@ -1,0 +1,303 @@
+--- a/renderer/replay/me1_replay_ablation.cpp
++++ b/renderer/replay/me1_replay_ablation.cpp
+@@ -1609,6 +1609,7 @@
+     gcn_shader* shader = nullptr;
+     gcn_profile_default_metal(&profile);
+     profile.subgroup_size = e3_subgroup;
++    profile.needs_buffer_offsets = true;
+     profile.supports_fragment_shader_barycentric = true;
+     uint64_t code_addr = 0;
+     uint32_t user_data[16]{};
+@@ -2067,6 +2068,9 @@
+ // into `command`. Every descriptor that resolves against a captured guest range
+ // is bound to a buffer/image backed by that range; unresolvable ones are logged
+ // as CS_DESC_UNRESOLVED and bound to a zeroed dummy so the dispatch still runs.
++struct VkContext;
++VkContext* e3_active_ctx=nullptr;
++void e3_initialize_image(VkDevice,VkPhysicalDevice,VkCommandBuffer,const Capture&,const gcn_image_desc&,const VkImageResource&,ComputePassResources&);
+ void record_compute_passes(VkDevice device, VkPhysicalDevice physical, uint32_t /*queue_family*/,
+                            VkCommandBuffer command,
+                            const std::vector<ComputeShader>& compute,
+@@ -2168,84 +2172,40 @@
+     dpi.pPoolSizes = pool_sizes;
+     vk_check(vkCreateDescriptorPool(device, &dpi, nullptr, &res.pool), "vkCreateDescriptorPool(CS)");
+ 
+-    // Shared dummy resources for descriptors that cannot be resolved.
+-    std::vector<uint8_t> dummy_bytes(kDummyBytes, 0);
+-    VkBufferResource dummy_buffer = make_uploaded_buffer(device, physical, dummy_bytes.data(),
+-                                                         dummy_bytes.size(),
+-                                                         VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
+-    res.buffers.push_back(dummy_buffer);
+-    VkImageResource dummy_image = make_image(device, physical, 1, 1, VK_FORMAT_R32G32B32A32_UINT,
+-                                             VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT);
+-    res.images.push_back(dummy_image);
+-    VkImageResource dummy_float = make_image(device, physical, 1, 1, VK_FORMAT_R32G32B32A32_SFLOAT,
+-                                             VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT);
+-    res.images.push_back(dummy_float);
+-    VkSampler nearest = VK_NULL_HANDLE;
++    // Strict pre-scan: merge physical guest spans; every byte comes from the capture.
+     {
+-        VkSamplerCreateInfo si{VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};
+-        si.magFilter = VK_FILTER_NEAREST;
+-        si.minFilter = VK_FILTER_NEAREST;
+-        si.mipmapMode = VK_SAMPLER_MIPMAP_MODE_NEAREST;
+-        si.addressModeU = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+-        si.addressModeV = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+-        si.addressModeW = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+-        si.maxLod = 1.0f;
+-        vk_check(vkCreateSampler(device, &si, nullptr, &nearest), "vkCreateSampler(CS)");
+-        res.samplers.push_back(nearest);
+-    }
+-    {
+-        VkImageMemoryBarrier b{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+-        b.srcAccessMask = 0;
+-        b.dstAccessMask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
+-        b.oldLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+-        b.newLayout = VK_IMAGE_LAYOUT_GENERAL;
+-        b.image = dummy_image.image;
+-        b.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+-        b.subresourceRange.levelCount = 1;
+-        b.subresourceRange.layerCount = 1;
+-        vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+-                             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 0, nullptr, 0, nullptr, 1, &b);
+-    }
+-
+-    // Pre-scan: resolve every V# through the ud12 descriptor tables (flatbuf) and allocate one
+-    // buffer per guest base address, sized to the largest V# that references it and
+-    // initialised from the captured memory.
+-    {
+-        std::map<uint64_t, uint64_t> max_size;
+-        for (uint32_t d = 0; d < n; ++d) {
+-            const auto it = by_addr.find(dispatches[d].code_addr);
+-            if (it == by_addr.end()) continue;
+-            const ComputeShader& cs = compute[d];
+-            std::vector<uint32_t> fb(std::max<size_t>(cs.info.flatbuf_size_dw, 16), 0);
+-            if (!gcn_shader_build_flatbuf(cs.handle, dispatches[d].user_data, capture_read_guest,
+-                                          const_cast<Capture*>(&cap), fb.data(), fb.size()))
+-                continue;
+-            for (size_t b = 0; b < cs.buffers.size(); ++b) {
+-                if (cs.buffers[b].type != GCN_BUFFER_GUEST) continue;
+-                uint32_t vs[4]{};
+-                gcn_buffer_desc bd{};
+-                if (!gcn_shader_fetch_buffer_sharp(cs.handle, static_cast<uint32_t>(b), fb.data(),
+-                                                   cs.code_addr, vs))
+-                    continue;
+-                gcn_decode_buffer(vs, &bd);
+-                if (!bd.valid || bd.base_address == 0 || bd.size_bytes == 0) continue;
+-                uint64_t& m = max_size[bd.base_address];
+-                m = std::max<uint64_t>(m, std::min<uint64_t>(bd.size_bytes, kMaxComputeBuffer));
++        std::vector<std::pair<uint64_t,uint64_t>> intervals;
++        const uint64_t align=push_props.limits.minStorageBufferOffsetAlignment;
++        if(!align || (align & (align-1)))throw std::runtime_error("invalid SSBO alignment");
++        for(uint32_t d=0;d<n;++d){
++            const auto& cs=compute.at(d);
++            std::vector<uint32_t> fb(std::max<size_t>(cs.info.flatbuf_size_dw,16),0);
++            if(!gcn_shader_build_flatbuf(cs.handle,dispatches[d].user_data,capture_read_guest,const_cast<Capture*>(&cap),fb.data(),fb.size()))throw std::runtime_error("pre-scan flatbuf unresolved");
++            for(size_t b=0;b<cs.buffers.size();++b){
++                if(cs.buffers[b].type==GCN_BUFFER_FLATBUF)continue;
++                if(cs.buffers[b].type!=GCN_BUFFER_GUEST)throw std::runtime_error("unsupported compute buffer kind");
++                uint32_t sharp[4]{};gcn_buffer_desc bd{};
++                if(!gcn_shader_fetch_buffer_sharp(cs.handle,uint32_t(b),fb.data(),cs.code_addr,sharp))throw std::runtime_error("pre-scan buffer sharp unresolved");
++                gcn_decode_buffer(sharp,&bd);
++                if(!bd.valid||!bd.base_address||!bd.size_bytes||bd.size_bytes>kMaxComputeBuffer||bd.base_address>UINT64_MAX-bd.size_bytes)throw std::runtime_error("invalid/incomplete buffer descriptor");
++                intervals.emplace_back(bd.base_address & ~(align-1),bd.base_address+bd.size_bytes);
+             }
+         }
+-        for (const auto& [base, size] : max_size) {
+-            std::vector<uint8_t> guest;
+-            if (!try_read_guest(cap, base, size, guest)) continue;
+-            VkBufferResource buf = make_uploaded_buffer(device, physical, guest.data(), guest.size(),
+-                                                        VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
+-            res.buffers.push_back(buf);
+-            res.shared_buffers[base] = {buf, guest.size()};
+-            std::cout << "  cs shared buffer: base=0x" << std::hex << base << std::dec
+-                      << " bytes=" << guest.size() << "\n";
++        std::sort(intervals.begin(),intervals.end());
++        std::vector<std::pair<uint64_t,uint64_t>> merged;
++        for(auto v:intervals){if(!merged.empty()&&v.first<merged.back().second)merged.back().second=std::max(merged.back().second,v.second);else merged.push_back(v);}
++        for(auto [begin,end]:merged){
++            if(end<=begin||end-begin>kMaxComputeBuffer)throw std::runtime_error("merged buffer range unsupported");
++            const auto guest=cap.read(begin,end-begin);
++            if(guest.size()!=end-begin)throw std::runtime_error("merged capture range incomplete");
++            auto buf=make_uploaded_buffer(device,physical,guest.data(),guest.size(),VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
++            res.buffers.push_back(buf);res.shared_buffers[begin]={buf,guest.size()};
++            std::cout<<"E3_UNION base="<<begin<<" bytes="<<guest.size()<<" alignment="<<align<<" sha256="<<sha256_hex(std::string(reinterpret_cast<const char*>(guest.data()),guest.size()))<<"\n";
+         }
+     }
+ 
+     for (uint32_t d = 0; d < n; ++d) {
++        if(d>e3_stop)break;
+         const DispatchSnapshot& snap = dispatches[d];
+         const auto it = by_addr.find(snap.code_addr);
+         if (it == by_addr.end()) {
+@@ -2261,6 +2221,7 @@
+             cs.handle, snap.user_data, capture_read_guest, const_cast<Capture*>(&cap),
+             flatbuf.data(), flatbuf.size());
+ 
++        if(!flatbuf_ok)throw std::runtime_error("dispatch flatbuf unresolved");
+         gcn_push_data push{};
+         std::vector<VkWriteDescriptorSet> writes;
+         std::vector<VkDescriptorBufferInfo> buffer_infos;
+@@ -2276,36 +2237,30 @@
+             const bool fetched = gcn_shader_fetch_buffer_sharp(
+                 cs.handle, static_cast<uint32_t>(b), flatbuf.data(), cs.code_addr, vsharp);
+             if (fetched) gcn_decode_buffer(vsharp, &desc);
+-            VkBufferResource buf = dummy_buffer;
+-            VkDeviceSize bound_size = dummy_bytes.size();
++            VkBufferResource buf{};
++            VkDeviceSize bound_size = 0;
++            VkDeviceSize descriptor_offset=0,residual=0;
+             if (binding.type == GCN_BUFFER_FLATBUF) {
+                 bound_size = flatbuf.size() * sizeof(uint32_t);
+                 buf = make_uploaded_buffer(device, physical, flatbuf.data(), bound_size,
+                                            VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
+                 res.buffers.push_back(buf);
+             } else if (binding.type == GCN_BUFFER_GUEST) {
+-                if (fetched && desc.valid && desc.base_address != 0 && desc.size_bytes != 0) {
+-                    const uint64_t size = std::min<uint64_t>(desc.size_bytes, kMaxComputeBuffer);
+-                    const auto sb = res.shared_buffers.find(desc.base_address);
+-                    if (sb != res.shared_buffers.end() && size <= sb->second.second) {
+-                        buf = sb->second.first;
+-                        bound_size = size;
+-                    } else {
+-                        std::cout << "CS_DESC_UNRESOLVED dispatch=" << d << " arg=buf" << b
+-                                  << " addr=0x" << std::hex << desc.base_address << std::dec << "\n";
+-                    }
+-                } else {
+-                    std::cout << "CS_DESC_UNRESOLVED dispatch=" << d << " arg=buf" << b
+-                              << " addr=0x" << std::hex << desc.base_address << std::dec << "\n";
+-                }
+-            } else {
+-                std::cout << "CS_BUFFER_SKIP dispatch=" << d << " arg=buf" << b
+-                          << " type=" << binding.type << "\n";
+-            }
+-            if (bound_size > static_cast<VkDeviceSize>(std::numeric_limits<uint32_t>::max()))
+-                bound_size = std::numeric_limits<uint32_t>::max();
+-            push.buf_sizes[binding.buffer_slot] = static_cast<uint32_t>(bound_size);
+-            buffer_infos.push_back({buf.buffer, 0, VK_WHOLE_SIZE});
++                if(!fetched||!desc.valid||!desc.base_address||!desc.size_bytes||desc.size_bytes>kMaxComputeBuffer)throw std::runtime_error("dispatch buffer unresolved");
++                auto sb=res.shared_buffers.upper_bound(desc.base_address);
++                if(sb==res.shared_buffers.begin())throw std::runtime_error("guest buffer outside unions");--sb;
++                const uint64_t logical_offset=desc.base_address-sb->first;
++                if(logical_offset>sb->second.second||desc.size_bytes>sb->second.second-logical_offset)throw std::runtime_error("logical buffer outside union");
++                const uint64_t align=push_props.limits.minStorageBufferOffsetAlignment;
++                descriptor_offset=logical_offset & ~(align-1);residual=logical_offset-descriptor_offset;
++                if(residual>255||binding.buffer_slot>=40)throw std::runtime_error("buffer residual not representable");
++                buf=sb->second.first;bound_size=desc.size_bytes;
++                push.buf_offsets[binding.buffer_slot]=uint8_t(residual);
++                std::cout<<"E3_BIND dispatch="<<d<<" binding="<<b<<" guest="<<desc.base_address<<" logical_bytes="<<bound_size<<" union="<<sb->first<<" descriptor_offset="<<descriptor_offset<<" residual="<<residual<<"\n";
++            } else {throw std::runtime_error("unsupported dispatch buffer kind");}
++            if(bound_size>UINT32_MAX||bound_size+residual>push_props.limits.maxStorageBufferRange)throw std::runtime_error("buffer exceeds device logical range");
++            push.buf_sizes[binding.buffer_slot]=uint32_t(bound_size);
++            buffer_infos.push_back({buf.buffer,descriptor_offset,bound_size+residual});
+             writes.push_back({VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, VK_NULL_HANDLE,
+                               binding.spirv_binding, 0, 1, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+                               nullptr, &buffer_infos.back(), nullptr});
+@@ -2318,7 +2273,7 @@
+             const bool fetched = gcn_shader_fetch_image_sharp(
+                 cs.handle, static_cast<uint32_t>(im), flatbuf.data(), tsharp);
+             if (fetched) gcn_decode_image(tsharp, &desc);
+-            VkImageResource img = binding.is_integer ? dummy_image : dummy_float;
++            VkImageResource img{};
+             if (fetched && desc.valid && desc.base_address != 0) {
+                 const uint32_t w = std::clamp(desc.width, 1u, 16384u);
+                 const uint32_t h = std::clamp(desc.height, 1u, 16384u);
+@@ -2348,7 +2303,7 @@
+                     } else {
+                         img = make_image(device, physical, w, h, fmt,
+                                          VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT |
+-                                             VK_IMAGE_USAGE_TRANSFER_SRC_BIT);
++                                             VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT);
+                     }
+                     res.shared_images[key] = img;
+                     if (image_cache) {
+@@ -2370,24 +2325,8 @@
+                           << " storage=" << binding.is_storage
+                           << " int=" << static_cast<int>(binding.is_integer)
+                           << (reused_cached ? " cached=1" : "") << "\n";
+-                if (created && !reused_cached) {
+-                    VkImageMemoryBarrier b{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};
+-                    b.srcAccessMask = 0;
+-                    b.dstAccessMask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
+-                    b.oldLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+-                    b.newLayout = VK_IMAGE_LAYOUT_GENERAL;
+-                    b.image = img.image;
+-                    b.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+-                    b.subresourceRange.levelCount = 1;
+-                    b.subresourceRange.layerCount = 1;
+-                    vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+-                                         VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 0, nullptr,
+-                                         0, nullptr, 1, &b);
+-                }
+-            } else {
+-                std::cout << "CS_DESC_UNRESOLVED dispatch=" << d << " arg=img" << im
+-                          << " addr=0x" << std::hex << desc.base_address << std::dec << "\n";
+-            }
++                if(created&&!reused_cached)e3_initialize_image(device,physical,command,cap,desc,img,res);
++            } else {throw std::runtime_error("compute image descriptor unresolved");}
+             image_infos.push_back({VK_NULL_HANDLE, img.view, VK_IMAGE_LAYOUT_GENERAL});
+             writes.push_back({VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, VK_NULL_HANDLE,
+                               binding.spirv_binding, 0, 1,
+@@ -2398,7 +2337,15 @@
+ 
+         for (size_t sm = 0; sm < cs.samplers.size(); ++sm) {
+             const gcn_sampler_binding& binding = cs.samplers[sm];
+-            image_infos.push_back({nearest, VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED});
++            uint32_t ssharp[4]{};gcn_sampler_desc sd{};
++            if(!gcn_shader_fetch_sampler_sharp(cs.handle,uint32_t(sm),flatbuf.data(),ssharp))throw std::runtime_error("compute sampler unresolved");
++            gcn_decode_sampler(ssharp,&sd);
++            if(sd.clamp_x!=2||sd.clamp_y!=2||sd.clamp_z!=2||sd.xy_mag_filter>1||sd.xy_min_filter>1||sd.mip_filter>2||sd.filter_mode!=0)throw std::runtime_error("captured sampler configuration unsupported by bank");
++            VkSamplerCreateInfo si{VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};// Gather ignores filtering; the widened UINT view must use a legal point sampler.
++            for(size_t at=5;at<cs.spirv.size();){const uint32_t op=cs.spirv[at]&0xffffu;const uint32_t words=cs.spirv[at]>>16;if(!words||(op>=87&&op<=94)||op==97)throw std::runtime_error("bank sampler requires gather-only non-depth shader");at+=words;}
++            std::cout<<"E3_SAMPLER_GATHER_ONLY dispatch="<<d<<" captured_mag="<<unsigned(sd.xy_mag_filter)<<" captured_min="<<unsigned(sd.xy_min_filter)<<" captured_mip="<<unsigned(sd.mip_filter)<<"\n";
++            si.magFilter=VK_FILTER_NEAREST;si.minFilter=VK_FILTER_NEAREST;si.mipmapMode=VK_SAMPLER_MIPMAP_MODE_NEAREST;si.addressModeU=si.addressModeV=si.addressModeW=VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;si.minLod=sd.min_lod;si.maxLod=sd.max_lod;si.mipLodBias=sd.lod_bias;VkSampler sampler{};vk_check(vkCreateSampler(device,&si,nullptr,&sampler),"captured sampler");res.samplers.push_back(sampler);
++            image_infos.push_back({sampler,VK_NULL_HANDLE,VK_IMAGE_LAYOUT_UNDEFINED});
+             writes.push_back({VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, VK_NULL_HANDLE,
+                               binding.spirv_binding, 0, 1, VK_DESCRIPTOR_TYPE_SAMPLER,
+                               &image_infos.back(), nullptr, nullptr});
+@@ -2938,10 +2885,11 @@
+         enabled11.pNext = &enabled12;
+         VkPhysicalDeviceVulkan13Features enabled13{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES};
+         enabled13.dynamicRendering = supported13.dynamicRendering;
++        enabled13.robustImageAccess = supported13.robustImageAccess;
+         c.dynamic_rendering = supported13.dynamicRendering == VK_TRUE;
+         enabled12.pNext = &enabled13;
+         void** chain_tail = &enabled13.pNext;
+-        if (image_robust) { *chain_tail = &enabled_image_robust; chain_tail = &enabled_image_robust.pNext; }
++        // Robust image access is enabled through Vulkan13Features, never duplicated in pNext.
+         if (barycentric) { *chain_tail = &enabled_bary; chain_tail = &enabled_bary.pNext; }
+         device_info.enabledExtensionCount = static_cast<uint32_t>(device_extensions.size());
+         device_info.ppEnabledExtensionNames = device_extensions.empty() ? nullptr : device_extensions.data();
+@@ -3166,6 +3114,32 @@
+     }
+     detile_bc13(image, bytes);
+     detile_new_uncompressed(image, bytes);
++}
++
++void e3_initialize_image(VkDevice device,VkPhysicalDevice physical,VkCommandBuffer command,const Capture&cap,const gcn_image_desc&desc,const VkImageResource&img,ComputePassResources&res){
++ if(!e3_active_ctx||desc.type!=9||desc.num_format!=4||(desc.data_format!=1&&desc.data_format!=3)||!desc.width||!desc.height||desc.pitch<desc.width)throw std::runtime_error("captured image shape/format unsupported");
++ const uint32_t channels=desc.data_format==1?1:2;
++ DetileGeometry g{};g.tile_mode=desc.tiling_index;g.bpp=channels;g.pitch=desc.pitch;g.padded_h=(desc.height+7u)&~7u;g.out_bytes=size_t(desc.pitch)*desc.height*channels;g.in_bytes=size_t(desc.pitch)*g.padded_h*channels;
++ if(desc.tiling_index==8||desc.tiling_index==31){g.padded_h=desc.height;g.in_bytes=g.out_bytes;}
++ else if(desc.tiling_index==13)g.needed=true;
++ else throw std::runtime_error("captured image tile mode unsupported");
++ auto bytes=cap.read(desc.base_address,g.in_bytes);if(bytes.size()!=g.in_bytes)throw std::runtime_error("captured tiled image incomplete");
++ const auto captured_hash=sha256_hex(std::string(reinterpret_cast<const char*>(bytes.data()),bytes.size()));
++ if(g.needed){
++  VkPhysicalDeviceProperties props{};vkGetPhysicalDeviceProperties(physical,&props);
++  const uint64_t max_rows=(uint64_t(props.limits.maxComputeWorkGroupCount[0])*64/g.pitch)&~7ull;
++  if(!max_rows)throw std::runtime_error("detiler stripe cannot fit dispatch limit");
++  for(uint64_t row=0;row<g.padded_h;){const uint32_t rows=uint32_t(std::min<uint64_t>(max_rows,g.padded_h-row));DetileGeometry stripe=g;stripe.padded_h=rows;stripe.in_bytes=size_t(g.pitch)*rows*g.bpp;stripe.out_bytes=stripe.in_bytes;const size_t offset=size_t(row)*g.pitch*g.bpp;std::vector<uint8_t> part(bytes.begin()+offset,bytes.begin()+offset+stripe.in_bytes);if(!gpu_tiling_run(*e3_active_ctx,stripe,false,part))throw std::runtime_error("existing GPU detiler rejected stripe");std::copy(part.begin(),part.end(),bytes.begin()+offset);std::cout<<"E3_DETILE_STRIPE base="<<desc.base_address<<" row="<<row<<" rows="<<rows<<" groups="<<(stripe.in_bytes/stripe.bpp+63)/64<<" max_groups="<<props.limits.maxComputeWorkGroupCount[0]<<"\n";row+=rows;}
++ }
++ if(bytes.size()<g.out_bytes)throw std::runtime_error("detiled image incomplete");
++ std::vector<uint32_t> expanded(size_t(desc.width)*desc.height*4);
++ for(uint32_t y=0;y<desc.height;++y)for(uint32_t x=0;x<desc.width;++x){const auto pixel=size_t(y)*desc.width+x;expanded[pixel*4+3]=1;for(uint32_t c=0;c<channels;++c)expanded[pixel*4+c]=bytes[(size_t(y)*desc.pitch+x)*channels+c];}
++ auto staging=make_uploaded_buffer(device,physical,expanded.data(),expanded.size()*4,VK_BUFFER_USAGE_TRANSFER_SRC_BIT);res.buffers.push_back(staging);
++ VkImageMemoryBarrier before{VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER};before.oldLayout=VK_IMAGE_LAYOUT_UNDEFINED;before.newLayout=VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;before.dstAccessMask=VK_ACCESS_TRANSFER_WRITE_BIT;before.image=img.image;before.subresourceRange.aspectMask=VK_IMAGE_ASPECT_COLOR_BIT;before.subresourceRange.levelCount=1;before.subresourceRange.layerCount=1;
++ vkCmdPipelineBarrier(command,VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT,0,0,nullptr,0,nullptr,1,&before);
++ VkBufferImageCopy copy{};copy.imageSubresource.aspectMask=VK_IMAGE_ASPECT_COLOR_BIT;copy.imageSubresource.layerCount=1;copy.imageExtent={desc.width,desc.height,1};vkCmdCopyBufferToImage(command,staging.buffer,img.image,VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,1,&copy);
++ VkImageMemoryBarrier after=before;after.oldLayout=VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;after.newLayout=VK_IMAGE_LAYOUT_GENERAL;after.srcAccessMask=VK_ACCESS_TRANSFER_WRITE_BIT;after.dstAccessMask=VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT;vkCmdPipelineBarrier(command,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,0,0,nullptr,0,nullptr,1,&after);
++ std::cout<<"E3_IMAGE_INIT base="<<desc.base_address<<" width="<<desc.width<<" height="<<desc.height<<" pitch="<<desc.pitch<<" dfmt="<<unsigned(desc.data_format)<<" nfmt="<<unsigned(desc.num_format)<<" tile="<<unsigned(desc.tiling_index)<<" captured_bytes="<<g.in_bytes<<" sha256="<<captured_hash<<"\n";
+ }
+ 
+ #include "me1_rt_chain.inc"   // multi-pass render-target chain executor (--rt-chain)

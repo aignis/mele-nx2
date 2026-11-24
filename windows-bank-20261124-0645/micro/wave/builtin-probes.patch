@@ -1,0 +1,42 @@
+--- original.spvasm
++++ instrumented.spvasm
+@@ -17,7 +17,7 @@
+                OpCapability Shader
+                OpExtension "SPV_KHR_float_controls"
+                OpMemoryModel Logical GLSL450
+-               OpEntryPoint GLCompute %63 "main" %push_data %SubgroupLocalInvocationId %gl_LocalInvocationIndex %shared_mem_u32 %ssbo_1
++               OpEntryPoint GLCompute %63 "main" %push_data %SubgroupLocalInvocationId %gl_LocalInvocationIndex %shared_mem_u32 %ssbo_1 %probe_size %probe_count
+                OpExecutionMode %63 LocalSize 64 1 1
+           %1 = OpString "0x0"
+                OpName %void_id "void_id"
+@@ -82,6 +82,8 @@
+                OpMemberDecorate %_struct_58 0 Offset 0
+                OpDecorate %ssbo_1 Binding 0
+                OpDecorate %ssbo_1 DescriptorSet 0
++               OpDecorate %probe_size BuiltIn SubgroupSize
++               OpDecorate %probe_count BuiltIn NumSubgroups
+     %void_id = OpTypeVoid
+     %bool_id = OpTypeBool
+       %u8_id = OpTypeInt 8 0
+@@ -159,8 +161,21 @@
+ %gl_LocalInvocationIndex = OpVariable %input_u32 Input
+ %shared_mem_u32 = OpVariable %_ptr_Workgroup__arr_u32_id_u32_id_2 Workgroup
+      %ssbo_1 = OpVariable %_ptr_StorageBuffer__struct_58 StorageBuffer
++%probe_size = OpVariable %input_u32 Input
++%probe_count = OpVariable %input_u32 Input
++%probe_base_size = OpConstant %u32_id 576
++%probe_base_count = OpConstant %u32_id 640
+          %63 = OpFunction %void_id None %62
+          %64 = OpLabel
++%probe_lane = OpLoad %u32_id %gl_LocalInvocationIndex
++%probe_sz = OpLoad %u32_id %probe_size
++%probe_ct = OpLoad %u32_id %probe_count
++%probe_idx_sz = OpIAdd %u32_id %probe_lane %probe_base_size
++%probe_idx_ct = OpIAdd %u32_id %probe_lane %probe_base_count
++%probe_ptr_sz = OpAccessChain %_ptr_StorageBuffer_u32_id %ssbo_1 %u32_id_0 %probe_idx_sz
++%probe_ptr_ct = OpAccessChain %_ptr_StorageBuffer_u32_id %ssbo_1 %u32_id_0 %probe_idx_ct
++OpStore %probe_ptr_sz %probe_sz
++OpStore %probe_ptr_ct %probe_ct
+          %65 = OpLoad %u32_id %gl_LocalInvocationIndex
+          %66 = OpULessThan %bool_id %65 %u32_id_2
+                OpSelectionMerge %68 None
