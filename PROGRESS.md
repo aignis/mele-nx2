@@ -2248,3 +2248,32 @@ Raw build/tests/checks:/home/icasula/e1-o2-integration-evidence. Full manifest:
 docs/integration-02-videocore-o2-20261124.json and local dist/02-ME1-videocore-O2.manifest.json.
 01 remains intact SHA256ec73be10f4ec7c44a8dc578f6471785753dceea26122464f781d781b766187fd.
 02 awaits TWO independent closure reviews before FTP;no FTP performed.
+
+
+## Integration03: accepted audio opt-in over O2, local closure candidate (24-nov-2026)
+
+On b8b38b4 integrated only accepted38d47b70+181e9d8f as19eee53+6a64c87.
+Source audio/HLE/Makefile match181e9d8f byte for byte. ME1_AUDIO?=0 remains;
+03 recipe explicitly sets ME1_AUDIO=1. No indirect/GPU cache,dirty-check or
+Step3b. 1080p/GetExtent/Plus+Minus retained. O2 library pinned at:
+/home/icasula/e1-audio-integration-evidence/library/libshadps4_videocore_sw2.a,
+154733112B SHA2569bf40f05cabf0ba042785d38c14688000f1c505892921e511850ae9eeff8427f.
+
+Local03:V:/masseffect/me1-sw2/dist/03-ME1-videocore-audio.nro,179507256B,
+SHA25604a7529e70efe31be3ce8881bcd8bfc88c0c364e2cb35b33cfebd7df59ff5705.
+Built from6a64c87;later closure changes docs only. check_nro PASS on final path
+and matching patched ELF:0 disallowed sysregs/MRS TPIDR_EL0,6 strong lift_vc,
+audio symbols+pthread wrapper,75320guest functions,0 undefined/consoleInit.
+Audio core/HLE/concurrent producers/empty retry/fallback/blocked shutdown PASS;
+devkitA64 ON/OFF audit PASS;audio-OFF IO402/402 host+AArch64 PASS.
+Window/chord/fallback and pthread wrapper/link modes PASS. No long QEMU per497.
+02 remains intact SHA256c8a1004a63421b78e59eac3f590e68315fd64ba04dbc863195bdd4a8009f3339.
+
+No audio hardware validation claimed. After two closure reviews,expected test:
+run00 tone440Hz/2s first,then03 for audible ME1/graphics/input/Plus+Minus exit,
+collect LIFT_AUDIO service/underrun/shutdown logs. Failure to initialize sound
+retains silent HLE fallback. Full sequence/limits:
+docs/integration-03-audio-test-20261124.md. Manifest:
+docs/integration-03-videocore-audio-20261124.json and local dist/03-ME1-videocore-audio.manifest.json.
+Raw command/logs:/home/icasula/e1-audio-integration-evidence. No FTP;03 pending
+TWO independent closure reviews.

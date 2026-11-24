@@ -1,0 +1,159 @@
+{
+  "source_commit": "6a64c879e955165e8cc34b688b5805d0188149cb",
+  "integration_base": "b8b38b4c63292e103d4f33d32954f1b13c1048a2",
+  "accepted_audio": "181e9d8f9f1458ccd479e9e5ec6e2b57dd41ed37",
+  "nro": "/mnt/v/masseffect/me1-sw2/dist/03-ME1-videocore-audio.nro",
+  "bytes": 179507256,
+  "sha256": "04a7529e70efe31be3ce8881bcd8bfc88c0c364e2cb35b33cfebd7df59ff5705",
+  "elf": "/home/icasula/e1-audio-integration/runtime/switch/build-03-ME1-videocore-audio/03-ME1-videocore-audio-nx2.elf",
+  "elf_sha256": "0a84b68a13b08edeb0264bdf59774a845afeff90374c9d5848318e189d55861f",
+  "library": {
+    "path": "/home/icasula/e1-audio-integration-evidence/library/libshadps4_videocore_sw2.a",
+    "bytes": 154733112,
+    "sha256": "9bf40f05cabf0ba042785d38c14688000f1c505892921e511850ae9eeff8427f"
+  },
+  "check_nro": "PASS NRO+patched ELF",
+  "strong_vc_symbols": [
+    "0000000009d89700 T lift_vc_init",
+    "0000000009d75bc0 T lift_vc_register_buffers",
+    "0000000009d79ca0 T lift_vc_submit_gfx",
+    "0000000009d79980 T lift_vc_present",
+    "0000000009d75ce0 T lift_vc_invalidate_memory",
+    "0000000009d79b00 T lift_vc_shutdown"
+  ],
+  "guest_functions": 75320,
+  "audio_symbols_present": true,
+  "pthread_wrapper": true,
+  "undefined": 0,
+  "consoleInit": false,
+  "build_command": [
+    "make",
+    "-f",
+    "Makefile.runtime-lift",
+    "-j2",
+    "GFX=1",
+    "GFX_BACKEND=videocore",
+    "GFX_TARGET=03-ME1-videocore-audio",
+    "ME1_AUDIO=1",
+    "HEAP=1",
+    "NORING=1",
+    "DEFINES=-DLIFT_NOLOG -DME1_FAST_HLE=1",
+    "VIDEOCORE_LIB=/home/icasula/e1-audio-integration-evidence/library/libshadps4_videocore_sw2.a",
+    "SWITCH_CORPUS_RSP=/mnt/v/masseffect/me1-sw2/out/t1-generic-spin-switch-corpus-20261123/switch-corpus.rsp",
+    "DUMP_ME1=/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1"
+  ],
+  "audio_default_in_code": 0,
+  "recipe_audio_explicit": 1,
+  "tests": [
+    {
+      "command": [
+        "bash",
+        "tests/e2_audio/run.sh"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "bash",
+        "tests/e2_audio/audit_switch.sh"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "bash",
+        "tests/e2_window_chord/run.sh"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "bash",
+        "tests/e2_pthread_stack/run.sh"
+      ],
+      "rc": 0
+    }
+  ],
+  "legacy_io": [
+    {
+      "compile": [
+        "gcc",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-DME1_IO_NO_MAILBOX",
+        "-Iruntime/switch/source",
+        "runtime/host/test_io_hle.c",
+        "runtime/switch/source/lift_hle_io.c",
+        "runtime/switch/source/overlay.c",
+        "-o",
+        "/home/icasula/e1-audio-integration-evidence/io-off-host"
+      ],
+      "run": [
+        "/home/icasula/e1-audio-integration-evidence/io-off-host"
+      ],
+      "rc": 0,
+      "result": "402 checks0 failures"
+    },
+    {
+      "compile": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-DME1_IO_NO_MAILBOX",
+        "-Iruntime/switch/source",
+        "runtime/host/test_io_hle.c",
+        "runtime/switch/source/lift_hle_io.c",
+        "runtime/switch/source/overlay.c",
+        "-o",
+        "/home/icasula/e1-audio-integration-evidence/io-off-aarch64"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "/home/icasula/e1-audio-integration-evidence/io-off-aarch64"
+      ],
+      "rc": 0,
+      "result": "402 checks0 failures"
+    }
+  ],
+  "backup02": {
+    "path": "/mnt/v/masseffect/me1-sw2/dist/02-ME1-videocore-O2.nro",
+    "bytes": 179494968,
+    "sha256": "c8a1004a63421b78e59eac3f590e68315fd64ba04dbc863195bdd4a8009f3339"
+  },
+  "hardware_audio_validated": false,
+  "closure_review": "Pending two independent reviews before FTP",
+  "excluded": [
+    "indirect CPU cache",
+    "persistent GPU cache",
+    "dirty-check",
+    "Step3b"
+  ],
+  "qemu_policy": "No long game gate per497; short audio/HLE/platform tests; actual audout hardware validation pending",
+  "evidence_root": "/home/icasula/e1-audio-integration-evidence",
+  "final_path_check_nro": "PASS",
+  "option_config": [
+    {
+      "ME1_AUDIO": null,
+      "audio_enabled": false,
+      "output": "runtime_lift.o guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o lift_hle_io.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_spin_yield.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o lift_render_job.o lift_videocore_bridge.o lift_videocore_stubs.o lift_vc_pthread_stack.o\n-g -Wall -Wextra -O2 -ffunction-sections -mcpu=cortex-a78c+crypto -mtp=soft -fPIE   -I/runtime/bare -I/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=03-ME1-videocore-audio -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_YIELD_QUOTA=4096 -I/opt/devkitpro/libounce/include -I/opt/devkitpro/libnx/include -I/opt/devkitpro/portlibs/switch/include -Ibuild-03-ME1-videocore-audio -I/home/icasula/e1-audio-integration/out/lift-gen -I/home/icasula/e1-audio-integration/runtime/bare -I/home/icasula/e1-audio-integration/out/codex-imports/final -I/home/icasula/e1-audio-integration/out/pd3-gen -I/home/icasula/e1-audio-integration/renderer/replay -I/home/icasula/e1-audio-integration/third_party/shadps4_shader/include  -I/home/icasula/e1-audio-integration/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=03-ME1-videocore-audio -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_GFX=1 -DLIFT_VIDEOCORE\n"
+    },
+    {
+      "ME1_AUDIO": 0,
+      "audio_enabled": false,
+      "output": "runtime_lift.o guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o lift_hle_io.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_spin_yield.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o lift_render_job.o lift_videocore_bridge.o lift_videocore_stubs.o lift_vc_pthread_stack.o\n-g -Wall -Wextra -O2 -ffunction-sections -mcpu=cortex-a78c+crypto -mtp=soft -fPIE   -I/runtime/bare -I/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=03-ME1-videocore-audio -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_YIELD_QUOTA=4096 -I/opt/devkitpro/libounce/include -I/opt/devkitpro/libnx/include -I/opt/devkitpro/portlibs/switch/include -Ibuild-03-ME1-videocore-audio -I/home/icasula/e1-audio-integration/out/lift-gen -I/home/icasula/e1-audio-integration/runtime/bare -I/home/icasula/e1-audio-integration/out/codex-imports/final -I/home/icasula/e1-audio-integration/out/pd3-gen -I/home/icasula/e1-audio-integration/renderer/replay -I/home/icasula/e1-audio-integration/third_party/shadps4_shader/include  -I/home/icasula/e1-audio-integration/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=03-ME1-videocore-audio -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_GFX=1 -DLIFT_VIDEOCORE\n"
+    },
+    {
+      "ME1_AUDIO": 1,
+      "audio_enabled": true,
+      "output": "runtime_lift.o guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o lift_hle_io.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_spin_yield.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o lift_render_job.o lift_videocore_bridge.o lift_videocore_stubs.o lift_audio_sw2.o lift_audio_core.o lift_vc_pthread_stack.o\n-g -Wall -Wextra -O2 -ffunction-sections -mcpu=cortex-a78c+crypto -mtp=soft -fPIE   -I/runtime/bare -I/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=03-ME1-videocore-audio -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DME1_AUDIO -DLIFT_YIELD_QUOTA=4096 -I/opt/devkitpro/libounce/include -I/opt/devkitpro/libnx/include -I/opt/devkitpro/portlibs/switch/include -Ibuild-03-ME1-videocore-audio -I/home/icasula/e1-audio-integration/out/lift-gen -I/home/icasula/e1-audio-integration/runtime/bare -I/home/icasula/e1-audio-integration/out/codex-imports/final -I/home/icasula/e1-audio-integration/out/pd3-gen -I/home/icasula/e1-audio-integration/renderer/replay -I/home/icasula/e1-audio-integration/third_party/shadps4_shader/include  -I/home/icasula/e1-audio-integration/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=03-ME1-videocore-audio -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_GFX=1 -DLIFT_VIDEOCORE\n"
+    }
+  ],
+  "audio_source_matches_accepted181e9d8f": true,
+  "expected_hardware_test": "docs/integration-03-audio-test-20261124.md",
+  "default_fallback": "Device initialization/failure or unsupported device format leaves silent nonblocking HLE path; unsupported guest formats/rates remain silent. No hardware validation claimed."
+}
