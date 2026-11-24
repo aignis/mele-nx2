@@ -1,0 +1,3 @@
+# Host owner observer contracts
+
+Compile contract.c on the native host with -DLIFT_WAIT_GRAPH -DLIFT_OWNER_PROBE and include paths runtime/host and runtime/switch/source. It exercises numeric/address/stack limits, owner ID decoding and bounded frame walking using a small arena fixture. Compile graph.c with -DLIFT_WAIT_GRAPH and runtime/switch/source/lift_sync.c, -pthread, to check nested RBP publication/restoration. native_contract.py OUTPUT reuses the existing native-waits runtime contract with graph instrumentation enabled; it runs three host unit checks, never the game. Actual results and disabled-object comparison are in docs/reports/step3b-owner-probe-20261124.

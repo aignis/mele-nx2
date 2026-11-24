@@ -1,0 +1,2838 @@
+[
+  {
+    "mono_ns": "274315127332",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x12",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x22f7de0",
+    "host_lr": "0x22f7c88",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 3397,
+    "chain": [
+      {
+        "capture_ns": "274315127332",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 3398
+      },
+      {
+        "capture_ns": "274315127332",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 3399
+      },
+      {
+        "capture_ns": "274315127332",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 3400
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "274315127332",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 3401
+      }
+    ],
+    "end": {
+      "mono_ns": "274316576998",
+      "slot": "17",
+      "word1": "0x12",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 3402
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "L_tso_ok_2666",
+        "source": "code_123.o:0"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2664",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": false,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "275322483763",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x12",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x430d20",
+    "host_lr": "0x42f1e4",
+    "rsp": "0x71fcd10",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb9e2",
+    "record_ready": "1",
+    "line": 3831,
+    "chain": [
+      {
+        "capture_ns": "275322483763",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb41c",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 3832
+      },
+      {
+        "capture_ns": "275322483763",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 3833
+      },
+      {
+        "capture_ns": "275322483763",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 3834
+      },
+      {
+        "capture_ns": "275322483763",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 3835
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "275322483763",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 3836
+      }
+    ],
+    "end": {
+      "mono_ns": "275322546642",
+      "slot": "17",
+      "word1": "0x12",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 3837
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "str_eq",
+        "source": "/home/icasula/e1-step3b-owner-20261124/build/sw_libc_shims.c:116"
+      },
+      "host_lr": {
+        "symbol": "hle_dispatch_body",
+        "source": "/home/icasula/e1-step3b-owner-20261124/build/sw_libc_shims.c:2254 (discriminator 1)"
+      }
+    },
+    "after_last_flip": false,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "276315330309",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x22f7de0",
+    "host_lr": "0x22f7c88",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 4045,
+    "chain": [
+      {
+        "capture_ns": "276315330309",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4046
+      },
+      {
+        "capture_ns": "276315330309",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4047
+      },
+      {
+        "capture_ns": "276315330309",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 4048
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "276315330309",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 4049
+      }
+    ],
+    "end": {
+      "mono_ns": "276315371484",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 4050
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "L_tso_ok_2666",
+        "source": "code_123.o:0"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2664",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "277317269022",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x22f7d48",
+    "host_lr": "0x22f7d48",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 4217,
+    "chain": [
+      {
+        "capture_ns": "277317269022",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4218
+      },
+      {
+        "capture_ns": "277317269022",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4219
+      },
+      {
+        "capture_ns": "277317269022",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 4220
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "277317269022",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 4221
+      }
+    ],
+    "end": {
+      "mono_ns": "277317310633",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 4222
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "L_tso_done_2665",
+        "source": "code_123.o:0"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2665",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "278314060615",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x44a0f0",
+    "host_lr": "0x44a0d0",
+    "rsp": "0x71fcd10",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb9a9",
+    "record_ready": "1",
+    "line": 4439,
+    "chain": [
+      {
+        "capture_ns": "278314060615",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb41c",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4440
+      },
+      {
+        "capture_ns": "278314060615",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4441
+      },
+      {
+        "capture_ns": "278314060615",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4442
+      },
+      {
+        "capture_ns": "278314060615",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 4443
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "278314060615",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 4444
+      }
+    ],
+    "end": {
+      "mono_ns": "278314109266",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 4445
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "__lll_lock_wait",
+        "source": "??:0"
+      },
+      "host_lr": {
+        "symbol": "__lll_lock_wait",
+        "source": "??:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "279313923425",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x44a0f0",
+    "host_lr": "0x44e180",
+    "rsp": "0x71fcd10",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb9a9",
+    "record_ready": "1",
+    "line": 4612,
+    "chain": [
+      {
+        "capture_ns": "279313923425",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb41c",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4613
+      },
+      {
+        "capture_ns": "279313923425",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4614
+      },
+      {
+        "capture_ns": "279313923425",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4615
+      },
+      {
+        "capture_ns": "279313923425",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 4616
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "279313923425",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 4617
+      }
+    ],
+    "end": {
+      "mono_ns": "279313976805",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 4618
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "__lll_lock_wait",
+        "source": "??:0"
+      },
+      "host_lr": {
+        "symbol": "___pthread_mutex_lock",
+        "source": "??:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "280315168773",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x4014f0",
+    "host_lr": "0x22f7e40",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 4787,
+    "chain": [
+      {
+        "capture_ns": "280315168773",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4788
+      },
+      {
+        "capture_ns": "280315168773",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4789
+      },
+      {
+        "capture_ns": "280315168773",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 4790
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "280315168773",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 4791
+      }
+    ],
+    "end": {
+      "mono_ns": "280315212084",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 4792
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "_recomp_guest_context_v2",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/bare/guest_context.S:18"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2666",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "281313805113",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x44a0f0",
+    "host_lr": "0x44a0d0",
+    "rsp": "0x71fcd10",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb9e2",
+    "record_ready": "1",
+    "line": 4958,
+    "chain": [
+      {
+        "capture_ns": "281313805113",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb41c",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4959
+      },
+      {
+        "capture_ns": "281313805113",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4960
+      },
+      {
+        "capture_ns": "281313805113",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 4961
+      },
+      {
+        "capture_ns": "281313805113",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 4962
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "281313805113",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 4963
+      }
+    ],
+    "end": {
+      "mono_ns": "281313861229",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 4964
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "__lll_lock_wait",
+        "source": "??:0"
+      },
+      "host_lr": {
+        "symbol": "__lll_lock_wait",
+        "source": "??:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "282314302033",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x44a60c",
+    "host_lr": "0x44a5e0",
+    "rsp": "0x71fcd00",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb872",
+    "record_ready": "1",
+    "line": 5132,
+    "chain": [
+      {
+        "capture_ns": "282314302033",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb425",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 5133
+      },
+      {
+        "capture_ns": "282314302033",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 5134
+      },
+      {
+        "capture_ns": "282314302033",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 5135
+      },
+      {
+        "capture_ns": "282314302033",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 5136
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "282314302033",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 5137
+      }
+    ],
+    "end": {
+      "mono_ns": "282314346288",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 5138
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      },
+      "host_lr": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "283314381559",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x44a60c",
+    "host_lr": "0x44a5e0",
+    "rsp": "0x71fcd00",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb872",
+    "record_ready": "1",
+    "line": 5307,
+    "chain": [
+      {
+        "capture_ns": "283314381559",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb425",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 5308
+      },
+      {
+        "capture_ns": "283314381559",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 5309
+      },
+      {
+        "capture_ns": "283314381559",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 5310
+      },
+      {
+        "capture_ns": "283314381559",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 5311
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "283314381559",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 5312
+      }
+    ],
+    "end": {
+      "mono_ns": "283314428751",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 5313
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      },
+      "host_lr": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "284314808882",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x401510",
+    "host_lr": "0x22f7d48",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 5481,
+    "chain": [
+      {
+        "capture_ns": "284314808882",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 5482
+      },
+      {
+        "capture_ns": "284314808882",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 5483
+      },
+      {
+        "capture_ns": "284314808882",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 5484
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "284314808882",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 5485
+      }
+    ],
+    "end": {
+      "mono_ns": "284314863954",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 5486
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "_recomp_guest_context_v2",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/bare/guest_context.S:34"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2665",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "285315197952",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x22f7ce4",
+    "host_lr": "0x22f7c88",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 5654,
+    "chain": [
+      {
+        "capture_ns": "285315197952",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 5655
+      },
+      {
+        "capture_ns": "285315197952",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 5656
+      },
+      {
+        "capture_ns": "285315197952",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 5657
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "285315197952",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 5658
+      }
+    ],
+    "end": {
+      "mono_ns": "285315245551",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 5659
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "L_fn_0x5ead10_loc_0x5eb3e0",
+        "source": "code_123.o:0"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2664",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "286314654952",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x44a60c",
+    "host_lr": "0x44a5e0",
+    "rsp": "0x71fcd10",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb9e2",
+    "record_ready": "1",
+    "line": 5827,
+    "chain": [
+      {
+        "capture_ns": "286314654952",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb41c",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 5828
+      },
+      {
+        "capture_ns": "286314654952",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 5829
+      },
+      {
+        "capture_ns": "286314654952",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 5830
+      },
+      {
+        "capture_ns": "286314654952",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 5831
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "286314654952",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 5832
+      }
+    ],
+    "end": {
+      "mono_ns": "286314715845",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 5833
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      },
+      "host_lr": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "287315035059",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x4014f0",
+    "host_lr": "0x22f7e40",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 6001,
+    "chain": [
+      {
+        "capture_ns": "287315035059",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6002
+      },
+      {
+        "capture_ns": "287315035059",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6003
+      },
+      {
+        "capture_ns": "287315035059",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 6004
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "287315035059",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 6005
+      }
+    ],
+    "end": {
+      "mono_ns": "287315077538",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 6006
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "_recomp_guest_context_v2",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/bare/guest_context.S:18"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2666",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "288314050562",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x44a0f0",
+    "host_lr": "0x44e180",
+    "rsp": "0x71fcd10",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb9a9",
+    "record_ready": "1",
+    "line": 6174,
+    "chain": [
+      {
+        "capture_ns": "288314050562",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb41c",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6175
+      },
+      {
+        "capture_ns": "288314050562",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6176
+      },
+      {
+        "capture_ns": "288314050562",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6177
+      },
+      {
+        "capture_ns": "288314050562",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 6178
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "288314050562",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 6179
+      }
+    ],
+    "end": {
+      "mono_ns": "288314108560",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 6180
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "__lll_lock_wait",
+        "source": "??:0"
+      },
+      "host_lr": {
+        "symbol": "___pthread_mutex_lock",
+        "source": "??:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "289314757983",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x4014f0",
+    "host_lr": "0x22f7da0",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 6348,
+    "chain": [
+      {
+        "capture_ns": "289314757983",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6349
+      },
+      {
+        "capture_ns": "289314757983",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6350
+      },
+      {
+        "capture_ns": "289314757983",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 6351
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "289314757983",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 6352
+      }
+    ],
+    "end": {
+      "mono_ns": "289314804782",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 6353
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "_recomp_guest_context_v2",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/bare/guest_context.S:18"
+      },
+      "host_lr": {
+        "symbol": "L_fn_0x5ead10_loc_0x5eb3ef",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "290314867526",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x4014f0",
+    "host_lr": "0x22f7d48",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 6521,
+    "chain": [
+      {
+        "capture_ns": "290314867526",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6522
+      },
+      {
+        "capture_ns": "290314867526",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6523
+      },
+      {
+        "capture_ns": "290314867526",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 6524
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "290314867526",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 6525
+      }
+    ],
+    "end": {
+      "mono_ns": "290314909465",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 6526
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "_recomp_guest_context_v2",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/bare/guest_context.S:18"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2665",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "291314463699",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x456800",
+    "host_lr": "0x4115f4",
+    "rsp": "0x71fcd10",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb9a9",
+    "record_ready": "1",
+    "line": 6694,
+    "chain": [
+      {
+        "capture_ns": "291314463699",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb41c",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6695
+      },
+      {
+        "capture_ns": "291314463699",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6696
+      },
+      {
+        "capture_ns": "291314463699",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6697
+      },
+      {
+        "capture_ns": "291314463699",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 6698
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "291314463699",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 6699
+      }
+    ],
+    "end": {
+      "mono_ns": "291314530663",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 6700
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "strcmp",
+        "source": "??:0"
+      },
+      "host_lr": {
+        "symbol": "lift_vc_bridge_capture_submit",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/switch/source/lift_videocore_bridge.c:100 (discriminator 1)"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "292314755925",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x406994",
+    "host_lr": "0x406994",
+    "rsp": "0x71fcd10",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb9a9",
+    "record_ready": "1",
+    "line": 6868,
+    "chain": [
+      {
+        "capture_ns": "292314755925",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb41c",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6869
+      },
+      {
+        "capture_ns": "292314755925",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6870
+      },
+      {
+        "capture_ns": "292314755925",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 6871
+      },
+      {
+        "capture_ns": "292314755925",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 6872
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "292314755925",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 6873
+      }
+    ],
+    "end": {
+      "mono_ns": "292314804045",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 6874
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "lift_heap_dispatch",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/switch/source/lift_heap.c:359"
+      },
+      "host_lr": {
+        "symbol": "lift_heap_dispatch",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/switch/source/lift_heap.c:359"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "293315010639",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x409048",
+    "host_lr": "0x408f4c",
+    "rsp": "0x71fcd00",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb872",
+    "record_ready": "1",
+    "line": 7040,
+    "chain": [
+      {
+        "capture_ns": "293315010639",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb425",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7041
+      },
+      {
+        "capture_ns": "293315010639",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7042
+      },
+      {
+        "capture_ns": "293315010639",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7043
+      },
+      {
+        "capture_ns": "293315010639",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 7044
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "293315010639",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 7045
+      }
+    ],
+    "end": {
+      "mono_ns": "293315061394",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 7046
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "starts_with",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/switch/source/lift_hle_io.c:113 (discriminator 1)"
+      },
+      "host_lr": {
+        "symbol": "me1_io_hle",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/switch/source/lift_hle_io.c:664 (discriminator 1)"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "294314798128",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x4014f0",
+    "host_lr": "0x22f7d48",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 7212,
+    "chain": [
+      {
+        "capture_ns": "294314798128",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7213
+      },
+      {
+        "capture_ns": "294314798128",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7214
+      },
+      {
+        "capture_ns": "294314798128",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 7215
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "294314798128",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 7216
+      }
+    ],
+    "end": {
+      "mono_ns": "294314845276",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 7217
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "_recomp_guest_context_v2",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/bare/guest_context.S:18"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2665",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "295317931598",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x4014f0",
+    "host_lr": "0x22f7e40",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 7383,
+    "chain": [
+      {
+        "capture_ns": "295317931598",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7384
+      },
+      {
+        "capture_ns": "295317931598",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7385
+      },
+      {
+        "capture_ns": "295317931598",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 7386
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "295317931598",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 7387
+      }
+    ],
+    "end": {
+      "mono_ns": "295317976422",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 7388
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "_recomp_guest_context_v2",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/bare/guest_context.S:18"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2666",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "296313829027",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x44a60c",
+    "host_lr": "0x44a5e0",
+    "rsp": "0x71fcd10",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb9e2",
+    "record_ready": "1",
+    "line": 7554,
+    "chain": [
+      {
+        "capture_ns": "296313829027",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb41c",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7555
+      },
+      {
+        "capture_ns": "296313829027",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7556
+      },
+      {
+        "capture_ns": "296313829027",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7557
+      },
+      {
+        "capture_ns": "296313829027",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 7558
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "296313829027",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 7559
+      }
+    ],
+    "end": {
+      "mono_ns": "296313875113",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 7560
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      },
+      "host_lr": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "297314393858",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x4014f0",
+    "host_lr": "0x22f7e40",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 7648,
+    "chain": [
+      {
+        "capture_ns": "297314393858",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7649
+      },
+      {
+        "capture_ns": "297314393858",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7650
+      },
+      {
+        "capture_ns": "297314393858",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 7651
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "297314393858",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 7652
+      }
+    ],
+    "end": {
+      "mono_ns": "297314452258",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 7653
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "_recomp_guest_context_v2",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/bare/guest_context.S:18"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2666",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "298313878420",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x4014f0",
+    "host_lr": "0x22f7da0",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 7701,
+    "chain": [
+      {
+        "capture_ns": "298313878420",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7702
+      },
+      {
+        "capture_ns": "298313878420",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7703
+      },
+      {
+        "capture_ns": "298313878420",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 7704
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "298313878420",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 7705
+      }
+    ],
+    "end": {
+      "mono_ns": "298313937729",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 7706
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "_recomp_guest_context_v2",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/bare/guest_context.S:18"
+      },
+      "host_lr": {
+        "symbol": "L_fn_0x5ead10_loc_0x5eb3ef",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "299315006026",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x44a60c",
+    "host_lr": "0x44a5e0",
+    "rsp": "0x71fcd10",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb9e2",
+    "record_ready": "1",
+    "line": 7753,
+    "chain": [
+      {
+        "capture_ns": "299315006026",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb41c",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7754
+      },
+      {
+        "capture_ns": "299315006026",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7755
+      },
+      {
+        "capture_ns": "299315006026",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7756
+      },
+      {
+        "capture_ns": "299315006026",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 7757
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "299315006026",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 7758
+      }
+    ],
+    "end": {
+      "mono_ns": "299315052845",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 7759
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      },
+      "host_lr": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "300315881599",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x44a60c",
+    "host_lr": "0x44a5e0",
+    "rsp": "0x71fcd10",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb9e2",
+    "record_ready": "1",
+    "line": 7807,
+    "chain": [
+      {
+        "capture_ns": "300315881599",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb41c",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7808
+      },
+      {
+        "capture_ns": "300315881599",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7809
+      },
+      {
+        "capture_ns": "300315881599",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7810
+      },
+      {
+        "capture_ns": "300315881599",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 7811
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "300315881599",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 7812
+      }
+    ],
+    "end": {
+      "mono_ns": "300315934198",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 7813
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      },
+      "host_lr": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  },
+  {
+    "mono_ns": "301314548662",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x22f7d48",
+    "host_lr": "0x22f7d48",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 7859,
+    "chain": [
+      {
+        "capture_ns": "301314548662",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7860
+      },
+      {
+        "capture_ns": "301314548662",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7861
+      },
+      {
+        "capture_ns": "301314548662",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 7862
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "301314548662",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 7863
+      }
+    ],
+    "end": {
+      "mono_ns": "301314591331",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 7864
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "L_tso_done_2665",
+        "source": "code_123.o:0"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2665",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "302321127101",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x22f7ce4",
+    "host_lr": "0x22f7c88",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 7911,
+    "chain": [
+      {
+        "capture_ns": "302321127101",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7912
+      },
+      {
+        "capture_ns": "302321127101",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7913
+      },
+      {
+        "capture_ns": "302321127101",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 7914
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "302321127101",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 7915
+      }
+    ],
+    "end": {
+      "mono_ns": "302321168157",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 7916
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "L_fn_0x5ead10_loc_0x5eb3e0",
+        "source": "code_123.o:0"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2664",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "303314092729",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x22f7da0",
+    "host_lr": "0x22f7da0",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 7962,
+    "chain": [
+      {
+        "capture_ns": "303314092729",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7963
+      },
+      {
+        "capture_ns": "303314092729",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 7964
+      },
+      {
+        "capture_ns": "303314092729",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 7965
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "303314092729",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 7966
+      }
+    ],
+    "end": {
+      "mono_ns": "303314142772",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 7967
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "L_fn_0x5ead10_loc_0x5eb3ef",
+        "source": "code_123.o:0"
+      },
+      "host_lr": {
+        "symbol": "L_fn_0x5ead10_loc_0x5eb3ef",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "304321239122",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "guest_register_candidate",
+    "host_pc": "0x4014f0",
+    "host_lr": "0x22f7e40",
+    "rsp": "0x71fcd38",
+    "rbp": "0x71ffd88",
+    "hle_ret": "0x0",
+    "record_ready": "1",
+    "line": 8015,
+    "chain": [
+      {
+        "capture_ns": "304321239122",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 8016
+      },
+      {
+        "capture_ns": "304321239122",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 8017
+      },
+      {
+        "capture_ns": "304321239122",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 8018
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "304321239122",
+        "slot": "17",
+        "index": "2",
+        "reason": "noncode_return",
+        "line": 8019
+      }
+    ],
+    "end": {
+      "mono_ns": "304321295909",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 8020
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "_recomp_guest_context_v2",
+        "source": "/home/icasula/e1-step3b-waitgraph/src/runtime/bare/guest_context.S:18"
+      },
+      "host_lr": {
+        "symbol": "L_tso_done_2666",
+        "source": "code_123.o:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": false
+  },
+  {
+    "mono_ns": "305313882758",
+    "slot": "17",
+    "tid": "520",
+    "word0": "0x8000000000000012",
+    "depth0": "1",
+    "source": "hle_entry",
+    "host_pc": "0x44a60c",
+    "host_lr": "0x44a5e0",
+    "rsp": "0x71fcd10",
+    "rbp": "0x71fcd28",
+    "hle_ret": "0x5eb9e2",
+    "record_ready": "1",
+    "line": 8068,
+    "chain": [
+      {
+        "capture_ns": "305313882758",
+        "slot": "17",
+        "index": "0",
+        "fp": "0x71fcd28",
+        "next": "0x71ffd88",
+        "ret": "0x5eb41c",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 8069
+      },
+      {
+        "capture_ns": "305313882758",
+        "slot": "17",
+        "index": "1",
+        "fp": "0x71ffd88",
+        "next": "0x71ffdc8",
+        "ret": "0x5f0cd8",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 8070
+      },
+      {
+        "capture_ns": "305313882758",
+        "slot": "17",
+        "index": "2",
+        "fp": "0x71ffdc8",
+        "next": "0x71ffdf8",
+        "ret": "0x60b73d",
+        "pair_equal": "1",
+        "code_range": "1",
+        "atomic_snapshot": "0",
+        "line": 8071
+      },
+      {
+        "capture_ns": "305313882758",
+        "slot": "17",
+        "index": "3",
+        "fp": "0x71ffdf8",
+        "next": "0x0",
+        "ret": "0x0",
+        "pair_equal": "1",
+        "code_range": "0",
+        "atomic_snapshot": "0",
+        "line": 8072
+      }
+    ],
+    "stops": [
+      {
+        "capture_ns": "305313882758",
+        "slot": "17",
+        "index": "3",
+        "reason": "noncode_return",
+        "line": 8073
+      }
+    ],
+    "end": {
+      "mono_ns": "305313928907",
+      "slot": "17",
+      "word1": "0x8000000000000012",
+      "depth1": "1",
+      "endpoints_equal": "1",
+      "atomic_snapshot": "0",
+      "line": 8074
+    },
+    "host_symbols": {
+      "host_pc": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      },
+      "host_lr": {
+        "symbol": "pthread_cond_broadcast",
+        "source": "??:0"
+      }
+    },
+    "after_last_flip": true,
+    "usable_hle_chain": true
+  }
+]

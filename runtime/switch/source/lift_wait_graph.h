@@ -4,8 +4,8 @@
 #include <stdint.h>
 #if defined(LIFT_WAIT_GRAPH) && !defined(__SWITCH__)
 #define LIFT_WG_ENABLED 1
-typedef struct { uint64_t name,args[8],phase,since,predicate,active; } LiftWgFrame;
-typedef struct { uint64_t tid,name,args[8],phase,since,predicate,active,calls,seq; } LiftWgSnapshot;
+typedef struct { uint64_t name,args[8],phase,since,predicate,active,rbp; } LiftWgFrame;
+typedef struct { uint64_t tid,name,args[8],phase,since,predicate,active,calls,seq,rbp; } LiftWgSnapshot;
 void lift_wg_enter(const char*,const uint64_t*,uint64_t,LiftWgFrame*);
 void lift_wg_name(const char*);
 void lift_wg_leave(const LiftWgFrame*);

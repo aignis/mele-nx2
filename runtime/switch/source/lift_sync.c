@@ -31,16 +31,16 @@ int lift_wg_read(int s,LiftWgSnapshot *o){
  if(s< -1 || s>=48)return 0;LiftWgSnapshot *p=&wg[s+1];
  for(int n=0;n<3;n++){
   uint64_t a=__atomic_load_n(&p->seq,__ATOMIC_ACQUIRE);if(a&1)continue;
-  o->tid=WG_LOAD(p,tid);o->name=WG_LOAD(p,name);o->phase=WG_LOAD(p,phase);o->since=WG_LOAD(p,since);o->predicate=WG_LOAD(p,predicate);o->active=WG_LOAD(p,active);o->calls=WG_LOAD(p,calls);
+  o->rbp=WG_LOAD(p,rbp);o->tid=WG_LOAD(p,tid);o->name=WG_LOAD(p,name);o->phase=WG_LOAD(p,phase);o->since=WG_LOAD(p,since);o->predicate=WG_LOAD(p,predicate);o->active=WG_LOAD(p,active);o->calls=WG_LOAD(p,calls);
   for(int i=0;i<8;i++)o->args[i]=__atomic_load_n(&p->args[i],__ATOMIC_RELAXED);
   if(a==__atomic_load_n(&p->seq,__ATOMIC_ACQUIRE)){o->seq=a;return 1;}
  }return 0;
 }
 void lift_wg_enter(const char *name,const uint64_t *a,uint64_t ret,LiftWgFrame *f){
  LiftWgSnapshot *p=wg_current();memset(f,0,sizeof *f);if(!p)return;
- f->name=WG_LOAD(p,name);f->phase=WG_LOAD(p,phase);f->since=WG_LOAD(p,since);f->predicate=WG_LOAD(p,predicate);f->active=WG_LOAD(p,active);
+ f->rbp=WG_LOAD(p,rbp);f->name=WG_LOAD(p,name);f->phase=WG_LOAD(p,phase);f->since=WG_LOAD(p,since);f->predicate=WG_LOAD(p,predicate);f->active=WG_LOAD(p,active);
  for(int i=0;i<8;i++)f->args[i]=__atomic_load_n(&p->args[i],__ATOMIC_RELAXED);
- wg_begin(p);WG_STORE(p,tid,wg_tid_get());WG_STORE(p,name,(uintptr_t)name);WG_STORE(p,phase,1);WG_STORE(p,active,f->active+1);WG_STORE(p,since,lift_wait_clock_ns(0));WG_STORE(p,calls,WG_LOAD(p,calls)+1);WG_STORE(p,predicate,0);
+ wg_begin(p);WG_STORE(p,rbp,a[6]);WG_STORE(p,tid,wg_tid_get());WG_STORE(p,name,(uintptr_t)name);WG_STORE(p,phase,1);WG_STORE(p,active,f->active+1);WG_STORE(p,since,lift_wait_clock_ns(0));WG_STORE(p,calls,WG_LOAD(p,calls)+1);WG_STORE(p,predicate,0);
  uint64_t v[8]={a[5],a[4],a[3],a[2],a[10],a[7],a[1],ret};
  for(int i=0;i<8;i++)__atomic_store_n(&p->args[i],v[i],__ATOMIC_RELAXED);wg_end(p);
 }
@@ -48,7 +48,7 @@ void lift_wg_name(const char *n){LiftWgSnapshot *p=wg_current();if(p){wg_begin(p
 void lift_wg_leave(const LiftWgFrame *f){
  LiftWgSnapshot *p=wg_current();if(!p)return;wg_begin(p);
  WG_STORE(p,active,f->active);WG_STORE(p,phase,f->active?f->phase:0);
- if(f->active){WG_STORE(p,name,f->name);WG_STORE(p,since,f->since);WG_STORE(p,predicate,f->predicate);for(int i=0;i<8;i++)__atomic_store_n(&p->args[i],f->args[i],__ATOMIC_RELAXED);}
+ if(f->active){WG_STORE(p,rbp,f->rbp);WG_STORE(p,name,f->name);WG_STORE(p,since,f->since);WG_STORE(p,predicate,f->predicate);for(int i=0;i<8;i++)__atomic_store_n(&p->args[i],f->args[i],__ATOMIC_RELAXED);}
  wg_end(p);
 }
 void lift_wg_wait(int waiting){LiftWgSnapshot *p=wg_current();if(!p)return;wg_begin(p);WG_STORE(p,tid,wg_tid_get());WG_STORE(p,phase,waiting?2:WG_LOAD(p,active)?1:0);WG_STORE(p,since,lift_wait_clock_ns(0));wg_end(p);}
@@ -72,8 +72,9 @@ void lift_wg_flip(uint64_t f,int index,int complete){
 }
 void me1_wg_dump_threads(void) __attribute__((weak));
 void me1_wg_dump_hle(void) __attribute__((weak));
+static unsigned wg_budget(void){const char *e=getenv("ME1_WAIT_GRAPH_SECONDS");unsigned n=e?(unsigned)atoi(e):210;return n>=1 && n<=240?n:210;}
 static void *wg_monitor(void *unused){
- (void)unused;uint64_t last_report=0;unsigned seconds=210;const char *e=getenv("ME1_WAIT_GRAPH_SECONDS");if(e){unsigned n=(unsigned)atoi(e);if(n>=180 && n<=240)seconds=n;}
+ (void)unused;uint64_t last_report=0;unsigned seconds=wg_budget();
  for(;;){
   struct timespec nap={0,100000000};nanosleep(&nap,NULL);uint64_t now=lift_wait_clock_ns(0),last=__atomic_load_n(&wg_last_flip,__ATOMIC_ACQUIRE),flips=__atomic_load_n(&wg_flips,__ATOMIC_RELAXED);
   if(now-last_report>=1000000000ull){uint64_t calls=0;for(int s=-1;s<48;s++){LiftWgSnapshot x;if(lift_wg_read(s,&x))calls+=x.calls;}dprintf(STDOUT_FILENO,"WG_PROGRESS elapsed_s=%.3f flips=%llu hle_calls=%llu\n",(double)(now-wg_start_ns)/1e9,(unsigned long long)flips,(unsigned long long)calls);last_report=now;}
@@ -86,6 +87,6 @@ static void *wg_monitor(void *unused){
 }
 void lift_wg_start(void){
  if(__atomic_exchange_n(&wg_started,1,__ATOMIC_RELAXED))return;
- wg_start_ns=lift_wait_clock_ns(0);dprintf(1,"WG_START mono_ns=%llu budget_s=210 stall_s=30\n",(unsigned long long)wg_start_ns);pthread_t t;if(pthread_create(&t,NULL,wg_monitor,NULL))abort();pthread_detach(t);
+ wg_start_ns=lift_wait_clock_ns(0);dprintf(1,"WG_START mono_ns=%llu budget_s=%u stall_s=30\n",(unsigned long long)wg_start_ns,wg_budget());pthread_t t;if(pthread_create(&t,NULL,wg_monitor,NULL))abort();pthread_detach(t);
 }
 #endif
