@@ -18,7 +18,6 @@ typedef struct {uint64_t generation;Lift2c0Record roles[LIFT_2C0_ROLES];} Lift2c
 typedef void (*Lift2c0FatalSink)(const Lift2c0Snapshot*,void*);
 void lift_2c0_set_fatal_sink(Lift2c0FatalSink sink,void *context);
 void lift_2c0_snapshot(Lift2c0Snapshot *out);
-int lift_2c0_try_snapshot(Lift2c0Snapshot *out);
 void lift_2c0_bind_role(Lift2c0Role role);
 void lift_2c0_bind(const char *name,int guest);
 #ifdef __cplusplus

@@ -1,9 +1,0 @@
-{
-  "source_and_incbin_preserved": true,
-  "source": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/nro_filelist.S",
-  "no_compiler_temporary": true,
-  "dependencies": {
-    "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10-ME1-videocore-gc-profile-oom/filelist.txt": "c15afad4113e0af864e0ab886c5b527a2629e7505c7e8aeea2dda72a93a59765",
-    "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/nro_filelist.S": "5954d0f82b600ac0983ff66f28ab105b6f064e6f2bae1de145683388df7628cd"
-  }
-}

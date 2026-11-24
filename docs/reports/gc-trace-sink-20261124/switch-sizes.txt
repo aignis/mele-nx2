@@ -1,6 +1,0 @@
-   text	   data	    bss	    dec	    hex	filename
-   3866	     32	     16	   3914	    f4a	/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_profile_integration.o
-  18989	    492	2742544	2762025	 2a2529	/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_nro_io.o
-   5103	      0	   2656	   7759	   1e4f	/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/runtime_lift.o
-   1382	      0	    352	   1734	    6c6	/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_2c0.o
-  10996	     20	1062800	1073816	 106298	/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_session.o

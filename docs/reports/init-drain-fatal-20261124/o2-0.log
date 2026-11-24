@@ -1,2 +1,0 @@
-T8B_INIT arena_backing=8388608 synchronous=1 InitSequence350=complete
-INIT_DRAIN_SAFE_PASS mode=0

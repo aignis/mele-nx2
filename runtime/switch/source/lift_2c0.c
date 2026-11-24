@@ -6,13 +6,11 @@
 #include <switch.h>
 static Mutex records_mutex;
 #define LOCK() mutexLock(&records_mutex)
-#define TRY_LOCK() mutexTryLock(&records_mutex)
 #define UNLOCK() mutexUnlock(&records_mutex)
 #else
 #include <pthread.h>
 static pthread_mutex_t records_mutex=PTHREAD_MUTEX_INITIALIZER;
 #define LOCK() pthread_mutex_lock(&records_mutex)
-#define TRY_LOCK() (pthread_mutex_trylock(&records_mutex)==0)
 #define UNLOCK() pthread_mutex_unlock(&records_mutex)
 #endif
 static Lift2c0Snapshot records;
@@ -20,7 +18,6 @@ static Lift2c0FatalSink fatal_sink;
 static void *fatal_context;
 void lift_2c0_set_fatal_sink(Lift2c0FatalSink sink,void *context){LOCK();fatal_sink=sink;fatal_context=context;UNLOCK();}
 void lift_2c0_snapshot(Lift2c0Snapshot *out){if(!out)return;LOCK();*out=records;UNLOCK();}
-int lift_2c0_try_snapshot(Lift2c0Snapshot *out){if(!out)return 0;if(!TRY_LOCK())return -2;*out=records;UNLOCK();return 1;}
 void lift_2c0_bind_role(Lift2c0Role role){
  if((unsigned)role>=LIFT_2C0_ROLES)return;
 #if defined(__SWITCH__) || defined(LIFT_2C0_TEST)

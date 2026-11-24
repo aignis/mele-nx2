@@ -24,8 +24,7 @@ int main(int argc, char **argv) {
             assert(!unlink(extra)); assert(!mkdir(extra, 0700));
             assert(!lift_session_attach_path(extra));
         }
-        if (!strcmp(argv[1], "no-attach")) assert(!lift_profile_write_failed());
-        else assert(lift_profile_write_failed());
+        assert(!lift_profile_write_failed());
         lift_profile_register(snapshot, 0);
         assert(!lift_profile_sample(42, 0));
         assert(lift_profile_write_failed());
@@ -39,8 +38,8 @@ int main(int argc, char **argv) {
     assert(lift_session_attach_path(extra));
     if (argc > 1 && !strcmp(argv[1], "fault")) {
         assert(!unlink(extra)); assert(!mkdir(extra, 0700));
-        assert(lift_session_append_profile("x", 1, 0)); assert(!lift_profile_write_failed());
-        lift_session_end(); rmdir(extra); unlink(mainpath); puts("PROFILE_PREOPENED_DESTINATION_PASS"); return 0;
+        assert(!lift_session_append_profile("x", 1, 0)); assert(lift_profile_write_failed());
+        lift_session_end(); rmdir(extra); unlink(mainpath); puts("PROFILE_WRITE_FAILURE_PASS"); return 0;
     }
     if (argc > 1 && !strcmp(argv[1], "trunc")) {
         lift_profile_register(oversized, 0); assert(!lift_profile_sample(1, 0));
@@ -67,9 +66,9 @@ int main(int argc, char **argv) {
     assert(calls==2); assert(!lift_profile_write_failed());
     out=fopen(extra,"r"); assert(out); fseek(out,0,SEEK_END); long n=ftell(out); rewind(out);
     char *text=calloc(1,(size_t)n+1); assert(text && fread(text,1,(size_t)n,out)==(size_t)n); fclose(out);
-    assert(strstr(text,"profile forged line\n"));
+    assert(strstr(text,"tick=123 profile forged line\n"));
     assert(strstr(text,"PROFILE_TRUNCATED\n"));
-    char *stop=strstr(text,"BRIDGE_STOP\n"), *last=strstr(text,"tick=9 SAMPLER"), *end=strstr(text,"RUN_END");
+    char *stop=strstr(text,"BRIDGE_STOP\n"), *last=strstr(text,"tick=9 profile forged line\n"), *end=strstr(text,"RUN_END");
     assert(stop && last && end && stop<last && last<end); assert(!strstr(end+1,"RUN_END"));
     unlink(mainpath); unlink(extra); free(text); free(chunk); puts("PROFILE_SESSION_PASS"); return 0;
 }

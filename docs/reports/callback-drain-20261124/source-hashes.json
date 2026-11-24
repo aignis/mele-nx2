@@ -1,7 +1,0 @@
-{
-  "renderer/switch_videocore/abi/backend.cpp": "7b8f20e666fa450eee7544b3e233dfa67f9bec6914d9dd10ccb49f93bfb2a220",
-  "scripts/t8_prepare_overlay.py": "c2f226dba759e663846217e34060db7f80e7037af7201e203ee0f42467b939f8",
-  "scripts/t8_callback_drain_overlay.py": "6cd3afd0aff77f826a8b5d5d33e045321b5523a60e5f10617687bf9e22720466",
-  "scripts/test_callback_drain_switch.py": "9f968142293697fed5258cc429d3a2bd1121995342c995b555fa7fb55b077f03",
-  "tests/e2_callback_drain/run.py": "272aec30b6e438a8d3a278d7a83473b2f4dca3c4df71effcfea1249032a3799e"
-}

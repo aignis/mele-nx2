@@ -46,10 +46,6 @@ public:
  void PersistFatal(const LiftVcShutdownStatus& s){LiftVcShutdownFatalSink fn;void* ctx;
   {std::lock_guard lock(mutex);fn=fatal_sink;ctx=fatal_context;}if(fn)fn(&s,ctx);
  }
- int TryRead(LiftVcProfile& p,LiftVcProfileError& e,LiftVcShutdownStatus& s) {
-  std::unique_lock lock(mutex,std::try_to_lock);if(!lock.owns_lock())return -2;
-  p=total;e=error;s=shutdown;return 1;
- }
  void Reset(){std::lock_guard lock(mutex);total={};error={};shutdown={};}
 };
 inline Snapshots snapshots;

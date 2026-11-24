@@ -15,7 +15,7 @@ python3 scripts/lift_session_build.py prepare --header "$tmp/lift_build_identity
 cc=/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc
 objdump=/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump
 flags=(-O2 -mcpu=cortex-a78c+crypto -mtp=soft -fPIE -D__SWITCH__ -DLIFT_VIDEOCORE -DLIFT_GFX=1 -DME1_NRO_FILELIST -DME1_AUDIO -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -I/opt/devkitpro/libnx/include -I/opt/devkitpro/libounce/include -Iruntime/switch/source -Iruntime/bare -I"$tmp")
-for name in lift_session lift_nro_io runtime_lift lift_profile_integration lift_2c0; do
+for name in lift_session lift_nro_io runtime_lift lift_profile_integration; do
     "$cc" "${flags[@]}" -c "runtime/switch/source/$name.c" -o "$tmp/$name.o"
     sha256sum "$tmp/$name.o" | sed "s|$tmp/||"
 done

@@ -1,3 +1,0 @@
-T8_VMA_JSON build=0123456789abcdef0123456789abcdef run=00000000000000010000000000000002 tick_ns=50158360240216 phase=init event=ready errno=0 bytes=0 build_ns=0 io_ns=0 driver_budget_valid=0
-T8_VMA_JSON build=0123456789abcdef0123456789abcdef run=00000000000000010000000000000002 tick_ns=50158366408214 phase=oom event=begin errno=0 bytes=0 build_ns=0 io_ns=0 driver_budget_valid=0
-T8_VMA_JSON build=0123456789abcdef0123456789abcdef run=00000000000000010000000000000002 tick_ns=50158366408214 phase=oom event=write_or_sync_failed errno=5 bytes=3774 build_ns=37433 io_ns=267692 driver_budget_valid=0

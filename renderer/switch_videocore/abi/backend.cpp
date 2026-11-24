@@ -42,8 +42,6 @@
 #include "t8_fps_hud.h"
 #include "t8_invalidation_queue.h"
 #include "t8_frame_profile.h"
-#include "t8_memory_metrics.h"
-#include "t8_vma_json.cpp"
 #include "t8_shutdown_guard.h"
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
@@ -126,27 +124,20 @@ struct Context {
  std::unique_ptr<PresentImage> output;
  std::unique_ptr<HudStaging> hud;
  bool faulted=false;
- uint64_t memory_submit_id{};
- T8::MemoryMetrics::Sampler memory_sampler;
- void sample_memory(bool force=false) noexcept {if(instance)memory_sampler.Sample(instance->GetAllocator(),memory_submit_id,force);}
  void drain(){
   T8::Profile::Scope drain_timer{drain_ns};
-  try {
   if(gpu){gpu->SubmitDone();
 #ifdef T8_DRAIN_TEST
    std::optional<std::jthread> concurrent_done;
    if(std::getenv("T8_CONCURRENT_SUBMIT_DONE")) concurrent_done.emplace([p=gpu.get()]{std::this_thread::sleep_for(std::chrono::milliseconds(5));p->SubmitDone();});
 #endif
    gpu->WaitGpuIdle();
-   if(!gpu->IsGpuIdle())throw std::runtime_error("CP stopped with incomplete work");
 #ifdef T8_DRAIN_TEST
    if(concurrent_done) concurrent_done->join();
    if(gpu->DrainEarlyForTest()){std::fprintf(stderr,"T8_DRAIN_EARLY_RETURN\n");throw std::runtime_error("CP tail still active after WaitGpuIdle");}
 #endif
   }if(rasterizer)rasterizer->Finish();
   if(instance){std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};try { const auto result=instance->GetDevice().waitIdle(); if(result!=vk::Result::eSuccess){faulted=true;throw std::runtime_error("GPU device drain failed");} } catch(...){faulted=true;throw;}}
-  if(scheduler)scheduler->DrainCompletedDownloadOperations();
-  }catch(...){faulted=true;throw;}
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
@@ -265,32 +256,6 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
 #ifdef __SWITCH__
  if(!guest_base)return -EINVAL;
 #endif
- std::unique_ptr<Context> next;
- auto failed_init=[&](const char* message)->int {
-  LiftVcShutdownStatus failure{};
-  if(next){
-   failure.drain_attempted=1;
-   // A failed initial drain already disproved quiescence; do not retry and
-   // block on the very callback whose destination must survive this error.
-   if(next->faulted){
-    failure.drain_failed=1;
-    std::snprintf(failure.drain_error,sizeof(failure.drain_error),"init: %s",message);
-   }else try{next->drain();failure.drain_completed=1;}
-   catch(const std::exception& error){failure.drain_failed=1;std::snprintf(failure.drain_error,sizeof(failure.drain_error),"init cleanup: %s",error.what());}
-   catch(...){failure.drain_failed=1;std::snprintf(failure.drain_error,sizeof(failure.drain_error),"init cleanup: unknown exception");}
-   if(!failure.drain_completed){
-    failure.resources_abandoned=1;(void)next.release();
-   }
-   T8::Profile::snapshots.SetShutdown(failure);
-   if(failure.resources_abandoned){
-    lock.lock.unlock(); // fatal sink must run outside api_mutex, as in shutdown
-    try{T8::Profile::snapshots.PersistFatal(failure);}catch(...){/* fatal exit remains mandatory */}
-    std::abort(); // no context destructors or arena cleanup without quiescence
-   }
-   next.reset();
-  }
-  clear_arena();log_error("init",message);return -EIO;
- };
  try {
 #ifdef __SWITCH__
   std::filesystem::create_directories("sdmc:/me1/t8-cache");Common::Log::Setup("t8b");
@@ -304,9 +269,9 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
 #ifdef __SWITCH__
   Common::PSFAttributes attributes{};attributes.raw=545259552;
   Common::ElfInfo::Instance().InitializeForReplay(0x08008011,0x08008000,attributes,"CUSA19500","Mass Effect","01.00");
-  next=std::make_unique<Context>();next->window.width=width;next->window.height=height;next->window.nwindow=static_cast<NWindow*>(native_window);
+  auto next=std::make_unique<Context>();next->window.width=width;next->window.height=height;next->window.nwindow=static_cast<NWindow*>(native_window);
 #else
-  next=std::make_unique<Context>(*static_cast<Frontend::WindowSDL*>(native_window));
+  auto next=std::make_unique<Context>(*static_cast<Frontend::WindowSDL*>(native_window));
 #endif
   next->gpu=std::make_unique<AmdGpu::Liverpool>();next->gpu->ReserveCopyBufferSpace();next->gpu->SetVoPort(&next->port);
   next->instance=std::make_unique<Vulkan::Instance>(next->window,0,false,false);
@@ -317,18 +282,15 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
   next->rasterizer->MapMemory(Core::MemoryManager::ManagedMinimum,guest_size-Core::MemoryManager::ManagedMinimum);
 #endif
   next->gpu->SubmitGfx(Libraries::GnmDriver::InitSequence350,{});next->drain();
+  context=std::move(next);
 #ifdef __SWITCH__
   invalidations.Open(Core::MemoryManager::ManagedMinimum,guest_size);
 #else
   invalidations.Open(0,UINT64_MAX);
 #endif
   T8::Profile::snapshots.Reset();
-  T8::MemoryMetrics::snapshots.Reset();
-  next->sample_memory(true);
-  context=std::move(next); // publish only after all fallible initialization
   last_flip_ns=0;std::fprintf(stderr,"T8B_INIT arena_backing=%zu synchronous=1 InitSequence350=complete\n",guest_size);return 0;
- }catch(const std::exception& error){return failed_init(error.what());}
- catch(...){return failed_init("unknown exception");}
+ }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
 }
 extern "C" int lift_vc_register_buffers(uint32_t start,uint32_t count,const uint64_t* addresses,const LiftVcBufferAttr* attr){
  if(!count || !addresses || !attr || start>=Libraries::VideoOut::MaxDisplayBuffers || count>Libraries::VideoOut::MaxDisplayBuffers-start || !attr->width || !attr->height || attr->pitch<attr->width)return -EINVAL;
@@ -361,11 +323,7 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
   };
   // Validate and own EVERY index before the first SubmitGfx: errors cannot partially submit.
   for(u32 i=0;i<nd;++i){copy(dcbs[i],dcb[i],i,false);if(nc)copy(ccbs[i],ccb[i],i,true);}
-  for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});c.drain();
-#ifndef T8B_SUBMIT_TEST
-   ++c.memory_submit_id;c.sample_memory();
-#endif
-  }
+  for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});c.drain();}
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   if(const char* probe=std::getenv("T8B_SUBMIT_PROBE"))output_buffer(c,u32(std::stoul(probe)),"submit",false);
 #endif
@@ -410,12 +368,6 @@ extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
  return out && T8::Profile::snapshots.Read(*out);
 }
 
-extern "C" int lift_vc_memory_snapshot(LiftVcMemorySample* out){
- try{return out?T8::MemoryMetrics::snapshots.Read(*out):0;}catch(...){return 0;}
-}
-extern "C" int lift_vc_telemetry_snapshot(LiftVcProfile* p,LiftVcProfileError* e,LiftVcShutdownStatus* s){
- return p&&e&&s?T8::Profile::snapshots.TryRead(*p,*e,*s):0;
-}
 extern "C" void lift_vc_shutdown_set_fatal_sink(LiftVcShutdownFatalSink sink,void* ctx){T8::Profile::snapshots.SetFatalSink(sink,ctx);}
 extern "C" int lift_vc_shutdown_snapshot(LiftVcShutdownStatus* out){return out&&T8::Profile::snapshots.ReadShutdown(*out);}
 extern "C" void lift_vc_shutdown(){
@@ -431,7 +383,6 @@ extern "C" void lift_vc_shutdown(){
    shutdown.resources_abandoned=1;(void)context.release();
   }
   T8::Profile::snapshots.SetShutdown(shutdown);
-  if(shutdown.drain_completed) context->sample_memory(true);
   if(shutdown.drain_completed) try{
 #ifdef T8_DRAIN_TEST
    if(std::getenv("T8_SHUTDOWN_WAIT_TEST")){context->gpu->CancelAndWaitForTest();std::fprintf(stderr,"T8_DRAIN_STOP_WAIT_OK\n");}

@@ -1,4 +1,0 @@
-VMA_JSON_PERIODIC bytes=3772 build_ns=379988 io_ns=1955936 total_ns=6456504
-VMA_JSON_PERIODIC_BYTE_BUDGET_EXHAUSTED_FATAL_RESERVE_AVAILABLE
-VMA_JSON_FATAL_MEASURE attempted=19 completed=18 failed=0 periodic_bytes=15792974 oom_bytes=1052365 build_ns=36371926 io_ns=4194894 total_ns=45111419 min_fsync=1
-timeout: the monitored command dumped core

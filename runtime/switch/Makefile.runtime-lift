@@ -294,7 +294,7 @@ sw_%.c: $(ROOT)/runtime/bare/%.c
 sw_%.o: sw_%.c
 	@$(CC) $(CFLAGS) -w -c $< -o $@
 ooz_glue.o: $(ROOT)/runtime/bare/ooz/ooz_glue.cpp
-	@$(CXX) $(CFLAGS) -std=gnu++14 -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-strict-aliasing -w -DOOZ_HOST -c $< -o $@
+	@$(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-g++ $(CFLAGS) -std=gnu++14 -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-strict-aliasing -w -DOOZ_HOST -c $< -o $@
 bare_bink_yield.o: $(ROOT)/runtime/bare/bink_yield.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 bare_oodle_hle.o: $(ROOT)/runtime/bare/oodle_hle.S

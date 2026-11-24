@@ -1,3 +1,0 @@
-T8_BUFFER_FATAL schema=1 build=0123456789abcdef0123456789abcdef run=00000000000000010000000000000002 tick=53328571718031 cause=vma_create vk_result_available=1 vk_result=-2 size=131072 fresh_allocation_released=0 ownership_published=0 allocation_retries=0 stop=abort
-T8_GC_REQUEST request=7 submit=0 origin=2 address=67436544 requested=131072 final_address=67436544 final_size=131072 sources=1
-T8_GC_SOURCE request=7 ordinal=0 id=5 generation=6 address=67436544 size=65536

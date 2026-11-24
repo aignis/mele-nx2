@@ -1,3 +1,0 @@
-HOST_SERIES_BENCH records=4 wall_ns=11418116 includes_collection_format_write_fsync_close=1 tmp_filesystem_not_sd=1 store_reads=64164
-MEMORY_METRICS_REAL_VMA_FAKE_VULKAN_PASS vk_memory=3 vma_objects=10 heaps=2
-COLLECTION_BENCH samples=10000 total_wall_ns=2689394 measured_collect_ns=2451771 max_collect_ns=18344 allocator=fake-vulkan-real-vma not_gpu=1
