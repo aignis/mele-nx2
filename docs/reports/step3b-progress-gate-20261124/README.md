@@ -11,7 +11,7 @@ Run: budget 1200 s, stall 120 s, independent watchdog 1210 s. No other QEMU (con
 - Stop reason BUDGET at 1200.0 s, 5865 flips. All error counters 0.
 - IME_NAME opened ~1065 s (flip ~5362); finished endstatus=0 ~1074 s; first post-IME flip 5383. Game continued to 1200 s.
 - First flip 13.0 s. Flips per 100 s: 586 751 698 746 708 542 494 500 139 92 154 455.
-- Long pauses (documented, none reached 120 s): 39.6 s from 889.7 s, 38.4 s from 931.0 s, 28.0 s from 855.2 s, then 9.8/6.7/6.5 s. Two exceed the old 30 s cut. During these pauses HLE call count keeps rising (~45k calls/s), i.e. guest active (loading), not a stall.
+- Long pauses (documented, none reached 120 s): 39.6 s from 889.7 s, 38.4 s from 931.0 s, 28.0 s from 855.2 s, then 9.8/6.7/6.5 s. Two exceed the old 30 s cut. During these pauses the HLE call counter keeps rising (~45k calls/s). This only shows that guest threads keep issuing HLE calls; it does not establish the cause of the pause (loading, a wait/poll loop or other) and does not rule out a livelock.
 - Owner 0x2675e20: free 1200/1200 samples, 0 incoherent; 0 callback captures.
 - Audio: 0 dropped metrics; port0 completion gap 6.08 ms, service 5.54 ms (grain 5.33 ms), errors 0.
 - Slower than cooperative gates (IME 561-623 s); native-thread throughput is the next item, not correctness.
