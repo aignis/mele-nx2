@@ -1,5 +1,12 @@
 # B1: auditoría del corpus real, 24-11-2026
 
+Corrección posterior: el filtro de base de esta entrega omitía la forma impresa
+`[RBP-...]`. El inventario y la reensamblación siguen siendo válidos, pero las
+cifras 734/2.119 NO cierran B1. El análisis corregido y el pase productizado están
+en [b1-tso-rbp-fix-20261124](../b1-tso-rbp-fix-20261124/README.md): 928 accesos
+estructurales y 8.486 conservadores, con ambos signos del desplazamiento. Las
+clasificaciones y datos históricos siguientes se conservan como evidencia.
+
 Resultado estático con el criterio B1 «frame MOV RBP,RSP sin otra reasignación»:
 **734 accesos ARM sin orden (642 GPR + 92 vectoriales), 689 instrucciones guest,
 115 funciones, 50 bloques**. No son 734 funciones ni una medición de carreras ejecutadas.

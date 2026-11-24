@@ -1,0 +1,77 @@
+
+/home/icasula/e1-b1-mp-switch-20261124-delivery/b1_mp-S.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000000 <b1_publish_weak>:
+   0:	a9bf73f9 	stp	x25, x28, [sp, #-16]!
+   4:	91020019 	add	x25, x0, #0x80
+   8:	aa1f03fc 	mov	x28, xzr
+   c:	d1020330 	sub	x16, x25, #0x80
+  10:	f8306b81 	str	x1, [x28, x16]
+  14:	aa1903f0 	mov	x16, x25
+  18:	f8306b81 	str	x1, [x28, x16]
+  1c:	a8c173f9 	ldp	x25, x28, [sp], #16
+  20:	d65f03c0 	ret
+
+0000000000000024 <b1_publish_release>:
+  24:	a9bf73f9 	stp	x25, x28, [sp, #-16]!
+  28:	91020019 	add	x25, x0, #0x80
+  2c:	aa1f03fc 	mov	x28, xzr
+  30:	d1020330 	sub	x16, x25, #0x80
+  34:	f8306b81 	str	x1, [x28, x16]
+  38:	aa1903f0 	mov	x16, x25
+  3c:	8b100387 	add	x7, x28, x16
+  40:	c89ffce1 	stlr	x1, [x7]
+  44:	a8c173f9 	ldp	x25, x28, [sp], #16
+  48:	d65f03c0 	ret
+
+000000000000004c <b1_publish_fenced>:
+  4c:	a9bf73f9 	stp	x25, x28, [sp, #-16]!
+  50:	91020019 	add	x25, x0, #0x80
+  54:	aa1f03fc 	mov	x28, xzr
+  58:	d1020330 	sub	x16, x25, #0x80
+  5c:	d5033bbf 	dmb	ish
+  60:	f8306b81 	str	x1, [x28, x16]
+  64:	aa1903f0 	mov	x16, x25
+  68:	d5033bbf 	dmb	ish
+  6c:	f8306b81 	str	x1, [x28, x16]
+  70:	a8c173f9 	ldp	x25, x28, [sp], #16
+  74:	d65f03c0 	ret
+
+0000000000000078 <b1_observe_weak>:
+  78:	a9bf73f9 	stp	x25, x28, [sp, #-16]!
+  7c:	91020019 	add	x25, x0, #0x80
+  80:	aa1f03fc 	mov	x28, xzr
+  84:	aa1903f0 	mov	x16, x25
+  88:	f8706b80 	ldr	x0, [x28, x16]
+  8c:	d1020330 	sub	x16, x25, #0x80
+  90:	f8706b81 	ldr	x1, [x28, x16]
+  94:	a8c173f9 	ldp	x25, x28, [sp], #16
+  98:	d65f03c0 	ret
+
+000000000000009c <b1_observe_acquire>:
+  9c:	a9bf73f9 	stp	x25, x28, [sp, #-16]!
+  a0:	91020019 	add	x25, x0, #0x80
+  a4:	aa1f03fc 	mov	x28, xzr
+  a8:	aa1903f0 	mov	x16, x25
+  ac:	8b100387 	add	x7, x28, x16
+  b0:	f8bfc0e0 	ldapr	x0, [x7]
+  b4:	d1020330 	sub	x16, x25, #0x80
+  b8:	f8706b81 	ldr	x1, [x28, x16]
+  bc:	a8c173f9 	ldp	x25, x28, [sp], #16
+  c0:	d65f03c0 	ret
+
+00000000000000c4 <b1_observe_fenced>:
+  c4:	a9bf73f9 	stp	x25, x28, [sp, #-16]!
+  c8:	91020019 	add	x25, x0, #0x80
+  cc:	aa1f03fc 	mov	x28, xzr
+  d0:	aa1903f0 	mov	x16, x25
+  d4:	f8706b80 	ldr	x0, [x28, x16]
+  d8:	d50339bf 	dmb	ishld
+  dc:	d1020330 	sub	x16, x25, #0x80
+  e0:	f8706b81 	ldr	x1, [x28, x16]
+  e4:	d50339bf 	dmb	ishld
+  e8:	a8c173f9 	ldp	x25, x28, [sp], #16
+  ec:	d65f03c0 	ret

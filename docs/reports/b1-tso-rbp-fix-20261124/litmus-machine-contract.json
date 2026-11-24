@@ -1,0 +1,7 @@
+{
+  "weak_unordered": true,
+  "release_acquire_present": true,
+  "fenced_matches_postprocessor": true,
+  "callee_saved_preserved": true,
+  "internal_symbols_resolved": true
+}

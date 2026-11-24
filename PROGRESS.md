@@ -2702,3 +2702,12 @@ Native compose review #1 fixes (2026-11-24): join right reserved before waiting 
 - Conservative emitted CFG adds unproven frame paths: union 2119 accesses / 165 functions / 86 blocks; not demonstrated additional reachable defects.
 - Disposable patch trials compile/re-audit PASS: 50 blocks ~29s +2936 text bytes; conservative 86 blocks ~55s +8476 text bytes. No link/QEMU/NRO/runtime changes.
 - Sources/emitter locations, executable recipe, limits and evidence: docs/reports/b1-real-corpus-20261124/README.md.
+
+
+## 2026-11-24 E1 B1 TSO RBP conservative fix (separate 72cbf0d0 branch)
+- CORRECTION: prior base-RBP predicate omitted negative displacements [RBP-...]. 734/2119 did not close B1; corrected structural=928 and CFG=8486 (6373 GPR+2113 vector), 588 functions/219 blocks.
+- tools/rewrite_rbp_tso.py inserts only register-free DMBs; pure proven frames intact, no scratch/NZCV changes; opt-in new-output-only with SHA inventory.
+- Unit tests 8/8 PASS; full ext4 devkitA64 O2/ISA PASS: 219 rebuilt, 247 byte-identical, 74732 functions untouched; independent corrected auditor finds zero unordered base-RBP accesses in BOTH modes. +33944 text bytes.
+- tests/b1_mp_switch: separate MP weak/STLR-LDAPR/fenced component, data=[RBP-128], verified distinct-core affinity setup and machine ABI, O2/relocatable-link/ISA PASS (0 MRS TPIDR_EL0). Hardware execution pending.
+- Original 466 out/ object SHA and original switch-corpus.rsp reverified intact; no integration, GPU, QEMU or NRO changes.
+- Evidence/recipe/Go-equivalent documentation: docs/reports/b1-tso-rbp-fix-20261124/README.md; final bank /home/icasula/e1-b1-fix-negative-20261124.

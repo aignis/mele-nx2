@@ -1,0 +1,101 @@
+[
+  {
+    "cmd": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-std=gnu11",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fPIE",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/home/icasula/e1-console-crash/tests/b1_mp_switch",
+      "-c",
+      "/home/icasula/e1-console-crash/tests/b1_mp_switch/b1_mp.c",
+      "-o",
+      "/home/icasula/e1-b1-mp-switch-20261124-delivery/b1_mp-c.o"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-std=gnu11",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fPIE",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/home/icasula/e1-console-crash/tests/b1_mp_switch",
+      "-c",
+      "/home/icasula/e1-console-crash/tests/b1_mp_switch/b1_mp.S",
+      "-o",
+      "/home/icasula/e1-b1-mp-switch-20261124-delivery/b1_mp-S.o"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-nostdlib",
+      "-r",
+      "/home/icasula/e1-b1-mp-switch-20261124-delivery/b1_mp-c.o",
+      "/home/icasula/e1-b1-mp-switch-20261124-delivery/b1_mp-S.o",
+      "-o",
+      "/home/icasula/e1-b1-mp-switch-20261124-delivery/b1-mp-combined.o"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm",
+      "--undefined-only",
+      "/home/icasula/e1-b1-mp-switch-20261124-delivery/b1-mp-combined.o"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar",
+      "rcs",
+      "/home/icasula/e1-b1-mp-switch-20261124-delivery/b1-mp-switch.a",
+      "/home/icasula/e1-b1-mp-switch-20261124-delivery/b1_mp-c.o",
+      "/home/icasula/e1-b1-mp-switch-20261124-delivery/b1_mp-S.o",
+      "/home/icasula/e1-b1-mp-switch-20261124-delivery/readtp.o"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "python3",
+      "/home/icasula/e1-console-crash/scripts/t8b_audit_switch_tls.py",
+      "/home/icasula/e1-b1-mp-switch-20261124-delivery/b1-mp-switch.a",
+      "/home/icasula/e1-b1-mp-switch-20261124-delivery/isa.json",
+      "--require-clean"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-dr",
+      "/home/icasula/e1-b1-mp-switch-20261124-delivery/b1_mp-S.o"
+    ],
+    "rc": 0
+  }
+]

@@ -1,0 +1,11 @@
+--- 72cbf0d0/audit.py
++++ independent_audit.py
+@@ -67,7 +67,7 @@
+    if not accesses:continue
+    counts['all_rbp_guest_sites']+=1;counts['all_rbp_arm_plain']+=len(un)
+    if localcat=='pure_frame':continue
+-   row=dict(rbp_base=bool(re.search(r'\[(?:RBP|EBP)(?:[+\]])',c[2])),file=path.name,function=m[1],guest_pc=c[1],guest=c[2],category=localcat,arm=accesses,
++   row=dict(rbp_base=bool(re.search(r'\[(?:RBP|EBP)(?:[+\-\]])',c[2])),file=path.name,function=m[1],guest_pc=c[1],guest=c[2],category=localcat,arm=accesses,
+             source_line=text.count('\n',0,m.end()+c.start())+1)
+    sites.append(row);selected.append(row)
+    counts[localcat+'_guest_sites']+=1;counts['nonframe_guest_sites']+=1

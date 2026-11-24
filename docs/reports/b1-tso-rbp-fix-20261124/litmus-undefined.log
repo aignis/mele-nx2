@@ -1,0 +1,13 @@
+                 U aligned_alloc
+                 U clock_gettime
+                 U free
+                 U memset
+                 U svcGetCurrentProcessorNumber
+                 U svcGetInfo
+                 U svcGetThreadCoreMask
+                 U svcSetThreadCoreMask
+                 U svcSleepThread
+                 U threadClose
+                 U threadCreate
+                 U threadStart
+                 U threadWaitForExit

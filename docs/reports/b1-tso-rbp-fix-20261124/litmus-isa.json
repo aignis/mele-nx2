@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-b1-mp-switch-20261124-delivery/b1-mp-switch.a",
+  "bytes": 46130,
+  "sha256": "11b204b479b0d2c6e884e8bd345c2cca990ba8aa8a737ef8d7b72fe5e704299f",
+  "member_count": 3,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

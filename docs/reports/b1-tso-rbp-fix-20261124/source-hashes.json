@@ -1,0 +1,11 @@
+{
+  "tools/rewrite_rbp_tso.py": "28e9cba598dd713ed7310984e75f2bba811051be2631ba657b71e6b03224dc7a",
+  "tests/test_rewrite_rbp_tso.py": "4963d5a1de13225c75df9079451b9cdf2927b2058ec2cf3d3b548c7660d6ea14",
+  "tests/b1_mp_switch/b1_mp.h": "508bea8073e41a2aedf10fae35443a50cb34807abbd895f70726d8d33be6acab",
+  "tests/b1_mp_switch/b1_mp.c": "da0d159ed6727bf8d6e0683b3d5483599cb01032f3b29e1071328302137cb57e",
+  "tests/b1_mp_switch/b1_mp.S": "9b5830af5943731e0899bf5df9ed5eb1eba5bde5e9620bd1f6d8c23ca37124b6",
+  "tests/b1_mp_switch/build.py": "03e878bb9353216b35e311fca28157f273d5d4af464138260f6d4a19fc540ef4",
+  "docs/reports/b1-real-corpus-20261124/audit.py": "f2250a400ba68e74ab151c14575c420e0cc0ccffc314a01a7df19e0d0e8602b4",
+  "docs/reports/b1-tso-rbp-fix-20261124/independent_audit.py": "0278e0d6f99e83227c4338b9036a424058a504e55b6061caa33402c3e0e52038",
+  "docs/reports/b1-tso-rbp-fix-20261124/verify_corpus.py": "12042ad2717f4803fe196900f09fa09b3712fa48cb6e4d2a8e7bf2c2d400cbdb"
+}

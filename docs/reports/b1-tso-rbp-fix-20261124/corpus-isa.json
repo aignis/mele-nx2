@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-b1-fix-negative-20261124/b1-219.a",
+  "bytes": 205431860,
+  "sha256": "042af2b891c0c785ab77484b0197f2ee26ca945e0f789a37aaef1b05cffa14a3",
+  "member_count": 219,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}
