@@ -1,0 +1,222 @@
+; SPIR-V
+; Version: 1.6
+; Generator: Khronos; 0
+; Bound: 126
+; Schema: 0
+               OpCapability GroupNonUniformVote
+               OpCapability StorageBuffer8BitAccess
+               OpCapability GroupNonUniform
+               OpCapability Int8
+               OpCapability ImageQuery
+               OpCapability Sampled1D
+               OpCapability StorageBuffer16BitAccess
+               OpCapability Int64
+               OpCapability Int16
+               OpCapability Image1D
+               OpCapability Shader
+               OpExtension "SPV_KHR_float_controls"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %63 "main" %push_data %SubgroupLocalInvocationId %gl_LocalInvocationIndex %shared_mem_u32 %ssbo_1
+               OpExecutionMode %63 LocalSize 64 1 1
+          %1 = OpString "0x0"
+               OpName %void_id "void_id"
+               OpName %bool_id "bool_id"
+               OpName %u8_id "u8_id"
+               OpName %i8_id "i8_id"
+               OpName %u16_id "u16_id"
+               OpName %i16_id "i16_id"
+               OpName %f32_id "f32_id"
+               OpName %i32_id "i32_id"
+               OpName %u32_id "u32_id"
+               OpName %u64_id "u64_id"
+               OpName %f32vec2_id "f32vec2_id"
+               OpName %i32vec2_id "i32vec2_id"
+               OpName %u32vec2_id "u32vec2_id"
+               OpName %bvec2_id "bvec2_id"
+               OpName %f32vec3_id "f32vec3_id"
+               OpName %i32vec3_id "i32vec3_id"
+               OpName %u32vec3_id "u32vec3_id"
+               OpName %bvec3_id "bvec3_id"
+               OpName %f32vec4_id "f32vec4_id"
+               OpName %i32vec4_id "i32vec4_id"
+               OpName %u32vec4_id "u32vec4_id"
+               OpName %bvec4_id "bvec4_id"
+               OpName %input_f32 "input_f32"
+               OpName %input_u32 "input_u32"
+               OpName %input_s32 "input_s32"
+               OpName %output_f32 "output_f32"
+               OpName %output_u32 "output_u32"
+               OpName %output_s32 "output_s32"
+               OpName %full_result_i32x2 "full_result_i32x2"
+               OpName %full_result_u32x2 "full_result_u32x2"
+               OpName %frexp_result_f32 "frexp_result_f32"
+               OpName %AuxData "AuxData"
+               OpMemberName %AuxData 0 "xoffset"
+               OpMemberName %AuxData 1 "yoffset"
+               OpMemberName %AuxData 2 "xscale"
+               OpMemberName %AuxData 3 "yscale"
+               OpMemberName %AuxData 4 "buf_offsets0"
+               OpMemberName %AuxData 5 "buf_offsets1"
+               OpMemberName %AuxData 6 "buf_offsets2"
+               OpMemberName %AuxData 7 "buf_sizes"
+               OpName %push_data "push_data"
+               OpName %shared_mem_u32 "shared_mem_u32"
+               OpMemberName %_struct_58 0 "data"
+               OpName %ssbo_1 "ssbo_1"
+               OpDecorate %_arr_u32_id_u32_id_56 ArrayStride 4
+               OpDecorate %AuxData Block
+               OpMemberDecorate %AuxData 0 Offset 0
+               OpMemberDecorate %AuxData 1 Offset 4
+               OpMemberDecorate %AuxData 2 Offset 8
+               OpMemberDecorate %AuxData 3 Offset 12
+               OpMemberDecorate %AuxData 4 Offset 16
+               OpMemberDecorate %AuxData 5 Offset 32
+               OpMemberDecorate %AuxData 6 Offset 48
+               OpMemberDecorate %AuxData 7 Offset 56
+               OpDecorate %SubgroupLocalInvocationId BuiltIn SubgroupLocalInvocationId
+               OpDecorate %SubgroupLocalInvocationId Flat
+               OpDecorate %gl_LocalInvocationIndex BuiltIn LocalInvocationIndex
+               OpDecorate %_runtimearr_u32_id ArrayStride 4
+               OpDecorate %_struct_58 Block
+               OpMemberDecorate %_struct_58 0 Offset 0
+               OpDecorate %ssbo_1 Binding 0
+               OpDecorate %ssbo_1 DescriptorSet 0
+    %void_id = OpTypeVoid
+    %bool_id = OpTypeBool
+      %u8_id = OpTypeInt 8 0
+      %i8_id = OpTypeInt 8 1
+     %u16_id = OpTypeInt 16 0
+     %i16_id = OpTypeInt 16 1
+     %f32_id = OpTypeFloat 32
+     %i32_id = OpTypeInt 32 1
+     %u32_id = OpTypeInt 32 0
+     %u64_id = OpTypeInt 64 0
+ %f32vec2_id = OpTypeVector %f32_id 2
+ %i32vec2_id = OpTypeVector %i32_id 2
+ %u32vec2_id = OpTypeVector %u32_id 2
+   %bvec2_id = OpTypeVector %bool_id 2
+ %f32vec3_id = OpTypeVector %f32_id 3
+ %i32vec3_id = OpTypeVector %i32_id 3
+ %u32vec3_id = OpTypeVector %u32_id 3
+   %bvec3_id = OpTypeVector %bool_id 3
+ %f32vec4_id = OpTypeVector %f32_id 4
+ %i32vec4_id = OpTypeVector %i32_id 4
+ %u32vec4_id = OpTypeVector %u32_id 4
+   %bvec4_id = OpTypeVector %bool_id 4
+       %true = OpConstantTrue %bool_id
+      %false = OpConstantFalse %bool_id
+    %u8_id_1 = OpConstant %u8_id 1
+    %u8_id_0 = OpConstant %u8_id 0
+   %u16_id_0 = OpConstant %u16_id 0
+   %u32_id_1 = OpConstant %u32_id 1
+   %u32_id_0 = OpConstant %u32_id 0
+   %f32_id_1 = OpConstant %f32_id 1
+   %f32_id_0 = OpConstant %f32_id 0
+   %u64_id_1 = OpConstant %u64_id 1
+   %u64_id_0 = OpConstant %u64_id 0
+%f32_id_6_28318548 = OpConstant %f32_id 6.28318548
+  %input_f32 = OpTypePointer Input %f32_id
+  %input_u32 = OpTypePointer Input %u32_id
+  %input_s32 = OpTypePointer Input %i32_id
+ %output_f32 = OpTypePointer Output %f32_id
+ %output_u32 = OpTypePointer Output %u32_id
+ %output_s32 = OpTypePointer Output %i32_id
+%full_result_i32x2 = OpTypeStruct %i32_id %i32_id
+%full_result_u32x2 = OpTypeStruct %u32_id %u32_id
+%frexp_result_f32 = OpTypeStruct %f32_id %i32_id
+  %u32_id_56 = OpConstant %u32_id 56
+%_arr_u32_id_u32_id_56 = OpTypeArray %u32_id %u32_id_56
+    %AuxData = OpTypeStruct %f32_id %f32_id %f32_id %f32_id %u32vec4_id %u32vec4_id %u32vec2_id %_arr_u32_id_u32_id_56
+%_ptr_PushConstant_AuxData = OpTypePointer PushConstant %AuxData
+   %u32_id_8 = OpConstant %u32_id 8
+%_arr_u32_id_u32_id_8 = OpTypeArray %u32_id %u32_id_8
+%_ptr_Workgroup__arr_u32_id_u32_id_8 = OpTypePointer Workgroup %_arr_u32_id_u32_id_8
+%_ptr_Workgroup_u32_id = OpTypePointer Workgroup %u32_id
+%_runtimearr_u32_id = OpTypeRuntimeArray %u32_id
+ %_struct_58 = OpTypeStruct %_runtimearr_u32_id
+%_ptr_StorageBuffer__struct_58 = OpTypePointer StorageBuffer %_struct_58
+%_ptr_StorageBuffer_u32_id = OpTypePointer StorageBuffer %u32_id
+         %62 = OpTypeFunction %void_id
+   %u32_id_2 = OpConstant %u32_id 2
+ %u32_id_264 = OpConstant %u32_id 264
+   %u32_id_5 = OpConstant %u32_id 5
+%u32_id_4294967288 = OpConstant %u32_id 4294967288
+   %u32_id_3 = OpConstant %u32_id 3
+ %u32_id_256 = OpConstant %u32_id 256
+ %u32_id_320 = OpConstant %u32_id 320
+ %u32_id_384 = OpConstant %u32_id 384
+   %u32_id_7 = OpConstant %u32_id 7
+ %u32_id_192 = OpConstant %u32_id 192
+   %u32_id_4 = OpConstant %u32_id 4
+ %u32_id_128 = OpConstant %u32_id 128
+  %push_data = OpVariable %_ptr_PushConstant_AuxData PushConstant
+%SubgroupLocalInvocationId = OpVariable %input_u32 Input
+%gl_LocalInvocationIndex = OpVariable %input_u32 Input
+%shared_mem_u32 = OpVariable %_ptr_Workgroup__arr_u32_id_u32_id_8 Workgroup
+     %ssbo_1 = OpVariable %_ptr_StorageBuffer__struct_58 StorageBuffer
+         %63 = OpFunction %void_id None %62
+         %64 = OpLabel
+         %65 = OpLoad %u32_id %gl_LocalInvocationIndex
+         %66 = OpULessThan %bool_id %65 %u32_id_8
+               OpSelectionMerge %68 None
+               OpBranchConditional %66 %67 %68
+         %67 = OpLabel
+         %70 = OpShiftLeftLogical %u32_id %65 %u32_id_2
+         %71 = OpShiftRightLogical %u32_id %70 %u32_id_2
+         %72 = OpAccessChain %_ptr_Workgroup_u32_id %shared_mem_u32 %71
+               OpStore %72 %u32_id_0
+               OpBranch %68
+         %68 = OpLabel
+               OpControlBarrier %u32_id_2 %u32_id_2 %u32_id_264
+         %74 = OpLoad %u32_id %gl_LocalInvocationIndex
+         %75 = OpAccessChain %_ptr_StorageBuffer_u32_id %ssbo_1 %u32_id_0 %74
+         %76 = OpLoad %u32_id %75
+         %77 = OpSGreaterThan %bool_id %76 %u32_id_0
+         %78 = OpLoad %u32_id %gl_LocalInvocationIndex
+         %80 = OpShiftRightLogical %u32_id %78 %u32_id_5
+         %81 = OpShiftLeftLogical %u32_id %80 %u32_id_2
+         %83 = OpBitwiseAnd %u32_id %81 %u32_id_4294967288
+         %84 = OpIAdd %u32_id %u32_id_0 %81
+         %86 = OpGroupNonUniformAny %bool_id %u32_id_3 %77
+         %87 = OpSelect %u32_id %86 %u32_id_1 %u32_id_0
+         %88 = OpLoad %u32_id %gl_LocalInvocationIndex
+         %90 = OpIAdd %u32_id %88 %u32_id_256
+         %91 = OpAccessChain %_ptr_StorageBuffer_u32_id %ssbo_1 %u32_id_0 %90
+               OpStore %91 %87
+         %93 = OpIAdd %u32_id %88 %u32_id_320
+         %94 = OpAccessChain %_ptr_StorageBuffer_u32_id %ssbo_1 %u32_id_0 %93
+               OpStore %94 %84
+         %95 = OpShiftRightLogical %u32_id %84 %u32_id_2
+         %96 = OpAccessChain %_ptr_Workgroup_u32_id %shared_mem_u32 %95
+               OpStore %96 %87
+               OpControlBarrier %u32_id_2 %u32_id_2 %u32_id_264
+         %97 = OpLoad %u32_id %gl_LocalInvocationIndex
+         %99 = OpIAdd %u32_id %97 %u32_id_384
+        %100 = OpLoad %u32_id %SubgroupLocalInvocationId
+        %101 = OpAccessChain %_ptr_StorageBuffer_u32_id %ssbo_1 %u32_id_0 %99
+               OpStore %101 %100
+        %103 = OpBitwiseAnd %u32_id %97 %u32_id_7
+        %104 = OpShiftLeftLogical %u32_id %103 %u32_id_2
+        %105 = OpShiftRightLogical %u32_id %104 %u32_id_2
+        %106 = OpAccessChain %_ptr_Workgroup_u32_id %shared_mem_u32 %105
+        %107 = OpLoad %u32_id %106
+        %109 = OpIAdd %u32_id %97 %u32_id_192
+        %110 = OpAccessChain %_ptr_StorageBuffer_u32_id %ssbo_1 %u32_id_0 %109
+               OpStore %110 %107
+        %111 = OpIAdd %u32_id %u32_id_0 %83
+        %112 = OpShiftRightLogical %u32_id %111 %u32_id_2
+        %113 = OpAccessChain %_ptr_Workgroup_u32_id %shared_mem_u32 %112
+        %114 = OpLoad %u32_id %113
+        %116 = OpIAdd %u32_id %u32_id_4 %83
+        %117 = OpShiftRightLogical %u32_id %116 %u32_id_2
+        %118 = OpAccessChain %_ptr_Workgroup_u32_id %shared_mem_u32 %117
+        %119 = OpLoad %u32_id %118
+        %120 = OpBitwiseOr %u32_id %114 %119
+        %121 = OpINotEqual %bool_id %120 %u32_id_0
+               OpControlBarrier %u32_id_2 %u32_id_2 %u32_id_264
+        %123 = OpIAdd %u32_id %74 %u32_id_128
+        %124 = OpSelect %u32_id %121 %u32_id_1 %u32_id_0
+        %125 = OpAccessChain %_ptr_StorageBuffer_u32_id %ssbo_1 %u32_id_0 %123
+               OpStore %125 %124
+               OpReturn
+               OpFunctionEnd

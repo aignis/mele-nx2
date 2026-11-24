@@ -1,0 +1,102 @@
+[
+  {
+    "kind": "workgroup",
+    "sentinel": "0x5a5a5a5a",
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/micro-any-20261124/run_gpu",
+      "/home/icasula/e3-bink-diag-20261124/micro-any-20261124/final-workgroup-sentinel-0x5a5a5a5a/micro.spv"
+    ],
+    "generator": [
+      "/home/icasula/e3-bink-diag-20261124/micro-any-20261124/generate",
+      "workgroup",
+      "0x5a5a5a5a"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256",
+      "VK_LAYER_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/share/vulkan/explicit_layer.d",
+      "LD_LIBRARY_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/lib/x86_64-linux-gnu",
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation"
+    },
+    "seconds": 0.18214194900065195,
+    "spirv_val": 0,
+    "vulkan_errors": 0,
+    "cases": 195
+  },
+  {
+    "kind": "workgroup",
+    "sentinel": "0",
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/micro-any-20261124/run_gpu",
+      "/home/icasula/e3-bink-diag-20261124/micro-any-20261124/final-workgroup-sentinel-0/micro.spv"
+    ],
+    "generator": [
+      "/home/icasula/e3-bink-diag-20261124/micro-any-20261124/generate",
+      "workgroup",
+      "0"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256",
+      "VK_LAYER_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/share/vulkan/explicit_layer.d",
+      "LD_LIBRARY_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/lib/x86_64-linux-gnu",
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation"
+    },
+    "seconds": 0.18158460700033174,
+    "spirv_val": 0,
+    "vulkan_errors": 0,
+    "cases": 195
+  },
+  {
+    "kind": "wave",
+    "sentinel": "0x5a5a5a5a",
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/micro-any-20261124/run_gpu",
+      "/home/icasula/e3-bink-diag-20261124/micro-any-20261124/final-wave-sentinel-0x5a5a5a5a/micro.spv"
+    ],
+    "generator": [
+      "/home/icasula/e3-bink-diag-20261124/micro-any-20261124/generate",
+      "wave",
+      "0x5a5a5a5a"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256",
+      "VK_LAYER_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/share/vulkan/explicit_layer.d",
+      "LD_LIBRARY_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/lib/x86_64-linux-gnu",
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation"
+    },
+    "seconds": 0.20580249699924025,
+    "spirv_val": 0,
+    "vulkan_errors": 0,
+    "cases": 195
+  },
+  {
+    "kind": "wave",
+    "sentinel": "0",
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/micro-any-20261124/run_gpu",
+      "/home/icasula/e3-bink-diag-20261124/micro-any-20261124/final-wave-sentinel-0/micro.spv"
+    ],
+    "generator": [
+      "/home/icasula/e3-bink-diag-20261124/micro-any-20261124/generate",
+      "wave",
+      "0"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256",
+      "VK_LAYER_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/share/vulkan/explicit_layer.d",
+      "LD_LIBRARY_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/lib/x86_64-linux-gnu",
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation"
+    },
+    "seconds": 0.18391609900027106,
+    "spirv_val": 0,
+    "vulkan_errors": 0,
+    "cases": 195
+  }
+]

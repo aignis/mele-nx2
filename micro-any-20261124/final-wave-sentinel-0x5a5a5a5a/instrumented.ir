@@ -1,0 +1,45 @@
+Block predecessors []
+[00007f2d1bb8a0a0] %1     = GetAttributeU32 LocalInvocationIndex, #0 (uses: 2)
+[00007f2d1bb8a158] %2     = ULessThan32 %1, #8 (uses: 1)
+[00007f2d1bb8a210]          PredicatedBegin %2
+[00007f2d1bb8a2c8] %3     = ShiftLeftLogical32 %1, #2 (uses: 1)
+[00007f2d1bb8a380]          WriteSharedU32 %3, #1515870810
+[00007f2d1bb8a438]          PredicatedEnd
+[00007f2d1bb8a4f0]          LdsBarrier
+[00007f2d1bb89018] %4     = GetAttributeU32 LocalInvocationIndex, #0 (uses: 2)
+[00007f2d1bb890d0] %5     = LoadBufferU32 #0, %4 (uses: 1)
+[00007f2d1bb89188] %6     = SGreaterThan32 %5, #0 (uses: 1)
+[00007f2d1bb89520] %7     = GetAttributeU32 LocalInvocationIndex, #0 (uses: 1)
+[00007f2d1bb895d8] %8     = ShiftRightLogical32 %7, #5 (uses: 1)
+[00007f2d1bb89690] %9     = ShiftLeftLogical32 %8, #2 (uses: 2)
+[00007f2d1bb89748] %10    = BitwiseAnd32 %9, #4294967288 (uses: 2)
+[00007f2d1bb89800] %11    = IAdd32 #0, %9 (uses: 2)
+[00007f2d1bb898b8] %12    = GroupAny %6 (uses: 1)
+[00007f2d1bb89970] %13    = SelectU32 %12, #1, #0 (uses: 2)
+[00007f2d1bb8a5a8] %14    = GetAttributeU32 LocalInvocationIndex, #0 (uses: 2)
+[00007f2d1bb8a660] %15    = IAdd32 %14, #256 (uses: 1)
+[00007f2d1bb8a718]          StoreBufferU32 #0, %15, %13
+[00007f2d1bb8a7d0] %16    = IAdd32 %14, #320 (uses: 1)
+[00007f2d1bb8a888]          StoreBufferU32 #0, %16, %11
+[00007f2d1bb89a28]          WriteSharedU32 %11, %13
+[00007f2d1bb89ae0]          LdsBarrier
+[00007f2d1bb8a940] %17    = GetAttributeU32 LocalInvocationIndex, #0 (uses: 3)
+[00007f2d1bb8a9f8] %18    = IAdd32 %17, #384 (uses: 1)
+[00007f2d1bb8aab0] %19    = LaneId (uses: 1)
+[00007f2d1bb8ab68]          StoreBufferU32 #0, %18, %19
+[00007f2d1bb8ac20] %20    = BitwiseAnd32 %17, #7 (uses: 1)
+[00007f2d1bb8acd8] %21    = ShiftLeftLogical32 %20, #2 (uses: 1)
+[00007f2d1bb8ad90] %22    = LoadSharedU32 %21 (uses: 1)
+[00007f2d1bb8ae48] %23    = IAdd32 %17, #192 (uses: 1)
+[00007f2d1bb8af00]          StoreBufferU32 #0, %23, %22
+[00007f2d1bb89b98] %24    = IAdd32 #0, %10 (uses: 1)
+[00007f2d1bb89c50] %25    = LoadSharedU32 %24 (uses: 1)
+[00007f2d1bb89d08] %26    = IAdd32 #4, %10 (uses: 1)
+[00007f2d1bb89dc0] %27    = LoadSharedU32 %26 (uses: 1)
+[00007f2d1bb89e78] %28    = BitwiseOr32 %25, %27 (uses: 1)
+[00007f2d1bb89f30] %29    = INotEqual32 %28, #0 (uses: 1)
+[00007f2d1bb89fe8]          LdsBarrier
+[00007f2d1bb89240]          Void
+[00007f2d1bb892f8] %30    = IAdd32 %4, #128 (uses: 1)
+[00007f2d1bb893b0] %31    = SelectU32 %29, #1, #0 (uses: 1)
+[00007f2d1bb89468]          StoreBufferU32 #0, %30, %31

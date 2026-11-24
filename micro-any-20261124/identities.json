@@ -1,0 +1,21 @@
+{
+  "base_commit": "93ebbb13c4f0f639e0528505e10f517296215898",
+  "oracle_archive": {
+    "path": "/home/icasula/e3-bink-diag-20261124/ablation-20261124-0530/build/libgcn_recompiler.a",
+    "sha256": "1e06935a20fe7bf42ea9b204e24e5c97fffb202664406fd06a27d6b2fd848015"
+  },
+  "real_lowering": {
+    "path": "/home/icasula/e3-bink-diag-20261124/ablation-20261124-0530/oracle-src/src/shader_recompiler/ir/passes/lower_wave64_pass.cpp",
+    "sha256": "f4201ff27206593b0efa45df96051b48d66b39f2d6a981a5a98a8dd60419794e"
+  },
+  "generator_sha256": "f77cf74c03d2b3ad0d4bec63d3e12f364cf35e9988066eaba4f717a842235bd4",
+  "runner_sha256": "239e21405cd8915d0c683eabcf0323d628f2f244565181d54fe4ccda7e8dfd9c",
+  "modules": {
+    "final-workgroup-sentinel-0x5a5a5a5a/micro.spv": "7e4b8ffedcb4227c314122659eb3062d0a6ea4b99fa124f3be12ae7618949c82",
+    "final-workgroup-sentinel-0/micro.spv": "bb8f61cd4097ebd570a4df46c575f63e4bac881b860dba2746172437bcdf35d6",
+    "final-wave-sentinel-0/micro.spv": "fb34af722ae3b7ea23b542c5b11de8fe40d43b94f053c8d01c4e349c79440867",
+    "final-wave-sentinel-0x5a5a5a5a/micro.spv": "60621ebf29cd7ccb206897db77027d6f6930807ec78b873a66bdb2f32e5abc7f"
+  },
+  "build_toolchain": "clang++-19 -stdlib=libc++ -fexperimental-library, WSL Ubuntu ext4",
+  "source_origin": "same immutable oracle archive as accepted88f51d41/ablation93ebbb13; source tree manifest retained in ancestor ablation-20261124-0530/oracle-source-tree.sha256"
+}

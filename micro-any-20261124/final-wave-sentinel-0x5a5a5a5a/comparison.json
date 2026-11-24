@@ -1,0 +1,5852 @@
+[
+  {
+    "repeat": 0,
+    "positive_lane": -1,
+    "positive_subgroup": null,
+    "cpu_or": 0,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 0,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 1,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 2,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 3,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 4,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 5,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 6,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 7,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 8,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 9,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 10,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 11,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 12,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 13,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 14,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 15,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 16,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 17,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 18,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 19,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 20,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 21,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 22,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 23,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 24,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 25,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 26,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 27,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 28,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 29,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 30,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 31,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 32,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 33,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 34,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 35,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 36,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 37,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 38,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 39,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 40,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 41,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 42,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 43,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 44,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 45,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 46,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 47,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 48,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 49,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 50,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 51,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 52,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 53,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 54,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 55,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 56,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 57,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 58,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 59,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 60,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 61,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 62,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 0,
+    "positive_lane": 63,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": -1,
+    "positive_subgroup": null,
+    "cpu_or": 0,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 0,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 1,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 2,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 3,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 4,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 5,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 6,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 7,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 8,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 9,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 10,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 11,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 12,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 13,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 14,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 15,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 16,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 17,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 18,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 19,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 20,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 21,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 22,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 23,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 24,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 25,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 26,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 27,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 28,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 29,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 30,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 31,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 32,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 33,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 34,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 35,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 36,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 37,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 38,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 39,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 40,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 41,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 42,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 43,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 44,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 45,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 46,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 47,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 48,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 49,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 50,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 51,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 52,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 53,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 54,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 55,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 56,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 57,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 58,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 59,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 60,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 61,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 62,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 1,
+    "positive_lane": 63,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": -1,
+    "positive_subgroup": null,
+    "cpu_or": 0,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 0,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 1,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 2,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 3,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 4,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 5,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 6,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 7,
+    "positive_subgroup": 0,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 8,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 9,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 10,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 11,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 12,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 13,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 14,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 15,
+    "positive_subgroup": 1,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 16,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 17,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 18,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 19,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 20,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 21,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 22,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 23,
+    "positive_subgroup": 2,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 24,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 25,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 26,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 27,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 28,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 29,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 30,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 31,
+    "positive_subgroup": 3,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      1,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 32,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 33,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 34,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 35,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 36,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 37,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 38,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 39,
+    "positive_subgroup": 4,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 40,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 41,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 42,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 43,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 44,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 45,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 46,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 47,
+    "positive_subgroup": 5,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 48,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 49,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 50,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 51,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 52,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 53,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 54,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 55,
+    "positive_subgroup": 6,
+    "cpu_or": 1,
+    "gpu_results": [
+      0
+    ],
+    "wrong_lanes": 64,
+    "slots": [
+      0,
+      0,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 56,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 57,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 58,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 59,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 60,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 61,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 62,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "repeat": 2,
+    "positive_lane": 63,
+    "positive_subgroup": 7,
+    "cpu_or": 1,
+    "gpu_results": [
+      1
+    ],
+    "wrong_lanes": 0,
+    "slots": [
+      0,
+      1,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810,
+      1515870810
+    ],
+    "subgroup_lane_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  }
+]

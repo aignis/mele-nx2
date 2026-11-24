@@ -1,0 +1,8 @@
+Block predecessors []
+[00007f31ed546018] %1     = GetAttributeU32 LocalInvocationIndex, #0 (uses: 2)
+[00007f31ed5460d0] %2     = LoadBufferU32 #0, %1 (uses: 1)
+[00007f31ed546188] %3     = SGreaterThan32 %2, #0 (uses: 1)
+[00007f31ed546240] %4     = WorkgroupAny %3 (uses: 1)
+[00007f31ed5462f8] %5     = IAdd32 %1, #128 (uses: 1)
+[00007f31ed5463b0] %6     = SelectU32 %4, #1, #0 (uses: 1)
+[00007f31ed546468]          StoreBufferU32 #0, %5, %6
