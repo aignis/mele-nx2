@@ -1,0 +1,35 @@
+Full source: C:\Users\halco\e2-f952-bink-20261124\rtx-vulkaninfo.txt
+SHA256 6c540cf45952d823096dddfac159424be5aca83f431a0a2049b040783c99a988
+maxViewportDimensions: 32768 x 32768
+	driverVersion     = 610.88.0.0 (2559967232)
+	vendorID          = 0x10de
+	deviceID          = 0x1e07
+	deviceName        = NVIDIA GeForce RTX 2080 Ti
+	maxComputeSharedMemorySize                      = 49152
+	minStorageBufferOffsetAlignment                 = 0x00000010
+	subgroupSize                      = 32
+	denormBehaviorIndependence                           = SHADER_FLOAT_CONTROLS_INDEPENDENCE_ALL
+	roundingModeIndependence                             = SHADER_FLOAT_CONTROLS_INDEPENDENCE_ALL
+	shaderSignedZeroInfNanPreserveFloat16                = true
+	shaderSignedZeroInfNanPreserveFloat32                = true
+	shaderSignedZeroInfNanPreserveFloat64                = true
+	shaderDenormPreserveFloat16                          = true
+	shaderDenormPreserveFloat32                          = false
+	shaderDenormPreserveFloat64                          = false
+	shaderDenormFlushToZeroFloat16                       = false
+	shaderDenormFlushToZeroFloat32                       = false
+	shaderDenormFlushToZeroFloat64                       = false
+	shaderRoundingModeRTZFloat16                         = false
+	shaderRoundingModeRTZFloat32                         = true
+	shaderRoundingModeRTZFloat64                         = true
+	VK_KHR_fragment_shader_barycentric            : extension revision 1
+	VK_KHR_workgroup_memory_explicit_layout       : extension revision 1
+	shaderFloat64                           = true
+	shaderInt64                             = true
+	shaderInt16                             = true
+	shaderBufferInt64Atomics                           = true
+	shaderSharedInt64Atomics                           = true
+	shaderFloat16                                      = true
+	shaderInt8                                         = true
+	subgroupSizeControl                                = true
+	workgroupMemoryExplicitLayout16BitAccess       = true

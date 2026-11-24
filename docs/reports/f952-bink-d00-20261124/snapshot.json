@@ -1,0 +1,40 @@
+{
+  "dispatch": "d00",
+  "dimensions": [
+    90,
+    51,
+    1
+  ],
+  "dispatches_found": 18,
+  "dcb": 1075122176,
+  "dword_offset": 525,
+  "capture": "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+  "capture_bytes": 1079496668,
+  "ranges": [
+    {
+      "guest": 0,
+      "size": 407298112,
+      "file_offset": 72
+    },
+    {
+      "guest": 1075122176,
+      "size": 9172,
+      "file_offset": 407298200
+    },
+    {
+      "guest": 1266694656,
+      "size": 1100608,
+      "file_offset": 407307388
+    },
+    {
+      "guest": 1325400064,
+      "size": 201326592,
+      "file_offset": 408408012
+    },
+    {
+      "guest": 1778384896,
+      "size": 469762048,
+      "file_offset": 609734620
+    }
+  ]
+}

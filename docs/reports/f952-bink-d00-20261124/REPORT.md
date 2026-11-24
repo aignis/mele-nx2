@@ -1,0 +1,17 @@
+# f952 Bink d00 export
+
+The binary package is `C:\Users\halco\e2-f952-bink-20261124\d00`. `d00_f952.spv` SHA-256 `54fa48bc37bda024534ecf5679660b917ef9ad0091a27559209e2ea6b36a0c62`; metadata SHA-256 `e61f445b0c5e719847b19ca4ea6fc54c0c91e69f59740d885468e86bf120a083`. No binary is committed. The ME1FRAME capture SHA-256 matches bank c7ffaabe: `72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90`.
+
+The PM4 parser follows the accepted bank's register initialization and direct DCB packet traversal. It found 18 direct dispatches; d00 is at DCB dword 525, shader 0x56e34800, dispatch grid 90x51x1. f952's `AmdGpu::GetParams`, `Info`, `TranslateProgram` and `EmitSPIRV` are used directly. The 64 linked f952 shader object paths and SHA-256 values, all compiler/link arguments and tool hashes are in `manifest.json`; they are read-only. The linked support objects follow the existing native f952 replay recipe. The upstream checkout's pre-existing `elf_info.h` and two external worktree modifications were not changed; object hashes are the provenance of the actual translator used.
+
+RTX profile values are in the metadata, with the complete difference against `gcn_profile_default_metal`, bank overrides, and fields without an equivalent. The recorded actual device query is summarized in `rtx-capability-excerpt.txt`; the full output and its hash remain in the package's parent directory. Storage alignment is 16 bytes, subgroup is 32, LDS barriers enabled, 64-bit integer buffer/shared atomics and supported FP/int types enabled. Runtime: workgroup 64x1x1, f952 register-derived LDS 4608 bytes, 14 user data registers and 28 allocated VGPRs. The oracle helper uses `(num_vgprs + 1) * 4` for this register, yielding 32; this is a difference to investigate, not a claim of visual causality. The oracle bank's reported 4640-byte shared value is measured after its own translation and must not be conflated with this raw register value.
+
+`spirv-val --target-env vulkan1.3` PASS. Reflection finds 10 unique bindings and 25 SPIR-V variables including aliases, with zero metadata-only or SPIR-V-only bindings; descriptor storage classes and sampled/storage image types are cross-checked. There are 7 storage-buffer bindings (one is the SRT flat buffer), 2 R8Uint images and 1 sampler. `reflection.txt` contains relevant SPIR-V disassembly. The 120-byte push payload, exact offsets and input-derived buffer alignment offsets are in the metadata. The two image types are `OpTypeImage` uint/2D/Unknown, sampled and storage respectively.
+
+Reproduction from this worktree, with the same local read-only f952 build, accepted replay support recipe, capture, SPIR-V Tools and recorded RTX query available:
+
+```
+python3 scripts/f952_bink_export.py --dispatch d00 --out /mnt/c/Users/halco/e2-f952-bink-20261124/d00-new
+```
+
+The work directory defaults to `/home/icasula/e2-f952-d00-20261124`; `--work`, `--capture` and `--out` are configurable. `--dispatch d00` through `d11` is accepted, but only d00 has been validated. Two independent d00 invocations produced identical SPIR-V. The exporter maps captured guest ranges at their guest addresses; the first 64 KiB is intentionally not mapped because of host security policy. d00 did not require that range; later dispatches must fail rather than be assumed correct if they need it. PM4 parsing mirrors the bank and does not simulate memory writes or indirect command buffers beyond its direct DCB handling. This is a compile/reflection result, not a GPU run or proof of the green-block cause.

@@ -1,0 +1,82 @@
+               OpMemberDecorate %AuxData 0 Offset 0
+               OpMemberDecorate %AuxData 1 Offset 4
+               OpMemberDecorate %AuxData 2 Offset 8
+               OpMemberDecorate %AuxData 3 Offset 12
+               OpMemberDecorate %AuxData 4 Offset 16
+               OpMemberDecorate %AuxData 5 Offset 32
+               OpMemberDecorate %AuxData 6 Offset 48
+               OpMemberDecorate %AuxData 7 Offset 64
+               OpMemberDecorate %AuxData 8 Offset 80
+               OpMemberDecorate %AuxData 9 Offset 96
+               OpMemberDecorate %AuxData 10 Offset 112
+               OpDecorate %ssbo_1 Binding 0
+               OpDecorate %ssbo_1 DescriptorSet 0
+               OpDecorate %ssbo_1 NonWritable
+               OpDecorate %ssbo_2 Binding 1
+               OpDecorate %ssbo_2 DescriptorSet 0
+               OpDecorate %ssbo_2 NonWritable
+               OpDecorate %ssbo_2_0 Binding 1
+               OpDecorate %ssbo_2_0 DescriptorSet 0
+               OpDecorate %ssbo_2_0 NonWritable
+               OpDecorate %ssbo_2_1 Binding 1
+               OpDecorate %ssbo_2_1 DescriptorSet 0
+               OpDecorate %ssbo_2_1 NonWritable
+               OpDecorate %ssbo_2_2 Binding 1
+               OpDecorate %ssbo_2_2 DescriptorSet 0
+               OpDecorate %ssbo_2_2 NonWritable
+               OpDecorate %ssbo_3 Binding 2
+               OpDecorate %ssbo_3 DescriptorSet 0
+               OpDecorate %ssbo_3 NonWritable
+               OpDecorate %ssbo_3_0 Binding 2
+               OpDecorate %ssbo_3_0 DescriptorSet 0
+               OpDecorate %ssbo_3_0 NonWritable
+               OpDecorate %ssbo_3_1 Binding 2
+               OpDecorate %ssbo_3_1 DescriptorSet 0
+               OpDecorate %ssbo_3_1 NonWritable
+               OpDecorate %ssbo_3_2 Binding 2
+               OpDecorate %ssbo_3_2 DescriptorSet 0
+               OpDecorate %ssbo_3_2 NonWritable
+               OpDecorate %ssbo_4 Binding 3
+               OpDecorate %ssbo_4 DescriptorSet 0
+               OpDecorate %ssbo_4 NonWritable
+               OpDecorate %ssbo_4_0 Binding 3
+               OpDecorate %ssbo_4_0 DescriptorSet 0
+               OpDecorate %ssbo_4_0 NonWritable
+               OpDecorate %ssbo_4_1 Binding 3
+               OpDecorate %ssbo_4_1 DescriptorSet 0
+               OpDecorate %ssbo_4_1 NonWritable
+               OpDecorate %ssbo_4_2 Binding 3
+               OpDecorate %ssbo_4_2 DescriptorSet 0
+               OpDecorate %ssbo_4_2 NonWritable
+               OpDecorate %ssbo_5 Binding 4
+               OpDecorate %ssbo_5 DescriptorSet 0
+               OpDecorate %ssbo_5 NonWritable
+               OpDecorate %ssbo_5_0 Binding 4
+               OpDecorate %ssbo_5_0 DescriptorSet 0
+               OpDecorate %ssbo_5_0 NonWritable
+               OpDecorate %ssbo_5_1 Binding 4
+               OpDecorate %ssbo_5_1 DescriptorSet 0
+               OpDecorate %ssbo_5_1 NonWritable
+               OpDecorate %ssbo_5_2 Binding 4
+               OpDecorate %ssbo_5_2 DescriptorSet 0
+               OpDecorate %ssbo_5_2 NonWritable
+               OpDecorate %ssbo_6 Binding 5
+               OpDecorate %ssbo_6 DescriptorSet 0
+               OpDecorate %ssbo_6_0 Binding 5
+               OpDecorate %ssbo_6_0 DescriptorSet 0
+               OpDecorate %ssbo_6_1 Binding 5
+               OpDecorate %ssbo_6_1 DescriptorSet 0
+               OpDecorate %ssbo_6_2 Binding 5
+               OpDecorate %ssbo_6_2 DescriptorSet 0
+               OpDecorate %srt_flatbuf Binding 6
+               OpDecorate %srt_flatbuf DescriptorSet 0
+               OpDecorate %srt_flatbuf NonWritable
+               OpDecorate %cs_img0 Binding 7
+               OpDecorate %cs_img0 DescriptorSet 0
+               OpDecorate %cs_img16 Binding 8
+               OpDecorate %cs_img16 DescriptorSet 0
+               OpDecorate %cs_sampsgpr_8 Binding 9
+               OpDecorate %cs_sampsgpr_8 DescriptorSet 0
+        %100 = OpTypeImage %u32_id 2D 0 0 0 1 Unknown
+        %104 = OpTypeImage %u32_id 2D 0 0 0 2 Unknown
+        %107 = OpTypeSampler
