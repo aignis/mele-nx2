@@ -1,0 +1,43 @@
+[
+  {
+    "command": [
+      "python3",
+      "-m",
+      "py_compile",
+      "tools/replay_gc_trace_v3.py",
+      "scripts/test_gc_replay_v3.py"
+    ],
+    "exit": 0,
+    "expected_exit": 0
+  },
+  {
+    "command": [
+      "python3",
+      "tools/replay_gc_trace_v3.py",
+      "docs/reports/gc-trace-20261124/trace.bin",
+      "--bank-fixture"
+    ],
+    "exit": 2,
+    "expected_exit": 2
+  },
+  {
+    "command": [
+      "python3",
+      "tools/replay_gc_trace_v3.py",
+      "/home/icasula/e1-gc-replay-v3-20261124/wrong-expected-victim-same-bytes.bin",
+      "--bank-fixture"
+    ],
+    "exit": 2,
+    "expected_exit": 2
+  },
+  {
+    "command": [
+      "python3",
+      "tools/replay_gc_trace_v3.py",
+      "/home/icasula/e1-gc-replay-v3-20261124/counter-only-diagnostic-control.bin",
+      "--bank-fixture"
+    ],
+    "exit": 0,
+    "expected_exit": 0
+  }
+]

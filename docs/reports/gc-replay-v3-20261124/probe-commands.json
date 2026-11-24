@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "clang++-19",
+      "-std=c++23",
+      "-O2",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/src",
+      "/home/icasula/e1-console-crash/tests/t8_gc_lru_stop_probe.cpp",
+      "-o",
+      "/home/icasula/e1-gc-replay-v3-20261124/lru-stop-probe"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "/home/icasula/e1-gc-replay-v3-20261124/lru-stop-probe"
+    ],
+    "exit": 1
+  }
+]

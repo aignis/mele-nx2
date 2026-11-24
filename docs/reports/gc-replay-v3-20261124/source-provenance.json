@@ -1,0 +1,7 @@
+{
+  "lru_header": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/lru_cache.h",
+  "lru_header_sha256": "487e9f8f4c6708e346f2393023382ddb19d75219b87fdd56c9c9170b33e19a57",
+  "lru_header_byte_identical_f952": true,
+  "e2_reader_sha256": "d8f30560fb6fbc614372ea4a8acfda444c7108806cd3bc593a479293cd3f0888",
+  "e2_reader_byte_identical_b818f2bf": true
+}

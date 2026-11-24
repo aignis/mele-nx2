@@ -1,0 +1,250 @@
+{
+  "trace_sha256": "4d0532f35473968b86abab6b77bc043ed2b32a5a374142f939f0b846c635f966",
+  "schema_version": 3,
+  "event_count": 2206,
+  "first_discrepancy": {
+    "category": "GC_END",
+    "seq": 2201,
+    "submit": 0,
+    "computed": {
+      "candidates": 513,
+      "stop_reason": 1,
+      "evicted_count": 2,
+      "evicted_bytes": 98304,
+      "omitted_count": 510,
+      "omitted_bytes": 16941056
+    },
+    "recorded": {
+      "candidates": 585,
+      "stop_reason": 1,
+      "evicted_count": 2,
+      "evicted_bytes": 98304,
+      "omitted_count": 510,
+      "omitted_bytes": 16941056
+    },
+    "gc_id": 1,
+    "processed_candidates": 512,
+    "eligible_lru_count": 585,
+    "note": "computed visits include the first scan-limit guard probe, which has no CANDIDATE_STATE"
+  },
+  "decision_comparisons": 512,
+  "all_decision_fields_match": true,
+  "gc": {
+    "gc_id": 1,
+    "submit": 0,
+    "begin_seq": 1176,
+    "end_seq": 2201,
+    "config": {
+      "flags": 3,
+      "total_used_memory": 1338421248,
+      "min_gc_memory": 6270450893,
+      "critical_gc_memory": 9706424730,
+      "ticks_to_destroy": 0,
+      "max_deletions": 64,
+      "scan_limit": 512
+    },
+    "processed": 512,
+    "computed_end": {
+      "candidates": 513,
+      "stop_reason": 1,
+      "evicted_count": 2,
+      "evicted_bytes": 98304,
+      "omitted_count": 510,
+      "omitted_bytes": 16941056
+    },
+    "recorded_end": {
+      "candidates": 585,
+      "stop_reason": 1,
+      "evicted_count": 2,
+      "evicted_bytes": 98304,
+      "omitted_count": 510,
+      "omitted_bytes": 16941056
+    },
+    "predicted_victims": [
+      [
+        2,
+        3,
+        65536
+      ],
+      [
+        71,
+        72,
+        32768
+      ]
+    ],
+    "recorded_victims": [
+      [
+        2,
+        3,
+        65536
+      ],
+      [
+        71,
+        72,
+        32768
+      ]
+    ],
+    "victims_match": true,
+    "live_bytes_at_begin": 19496960,
+    "live_bytes_at_end": 19496960
+  },
+  "eligible_lru_count": 585,
+  "memory_summary": {
+    "units": "BUFFER_CREATE.size requested cache-buffer bytes, not total VMA allocation/driver budget",
+    "peak": 19496960,
+    "final_live": 19398656,
+    "final_live_count": 584,
+    "retired_not_destroyed_count": 0
+  },
+  "fusion": [
+    {
+      "id": 6,
+      "gen": 7,
+      "new_size": 131072,
+      "create_seq": 15,
+      "absorbed": [
+        {
+          "id": 5,
+          "gen": 6,
+          "bytes": 65536,
+          "join_seq": 16
+        }
+      ],
+      "absorbed_bytes": 65536,
+      "local_peak_bytes": 196608
+    }
+  ],
+  "physical_checkpoints": [
+    {
+      "seq": 15,
+      "submit": 0,
+      "event": "BUFFER_CREATE",
+      "id": 6,
+      "gen": 7,
+      "delta": 131072,
+      "live_bytes": 524288,
+      "peak_bytes": 524288
+    },
+    {
+      "seq": 16,
+      "submit": 0,
+      "event": "JOIN_OVERLAP",
+      "id": 5,
+      "gen": 6,
+      "delta": 0,
+      "live_bytes": 524288,
+      "peak_bytes": 524288
+    },
+    {
+      "seq": 1181,
+      "submit": 0,
+      "event": "PREDICTED_GC_EVICTION",
+      "id": 2,
+      "gen": 3,
+      "delta": 0,
+      "live_bytes": 19496960,
+      "peak_bytes": 19496960
+    },
+    {
+      "seq": 2202,
+      "submit": 0,
+      "event": "BUFFER_DESTROY",
+      "id": 5,
+      "gen": 6,
+      "delta": -65536,
+      "live_bytes": 19431424,
+      "peak_bytes": 19496960
+    },
+    {
+      "seq": 2203,
+      "submit": 0,
+      "event": "BUFFER_DESTROY",
+      "id": 2,
+      "gen": 3,
+      "delta": -65536,
+      "live_bytes": 19365888,
+      "peak_bytes": 19496960
+    },
+    {
+      "seq": 2204,
+      "submit": 0,
+      "event": "BUFFER_DESTROY",
+      "id": 71,
+      "gen": 72,
+      "delta": -32768,
+      "live_bytes": 19333120,
+      "peak_bytes": 19496960
+    },
+    {
+      "seq": 2205,
+      "submit": 1,
+      "event": "BUFFER_CREATE",
+      "id": 71,
+      "gen": 587,
+      "delta": 65536,
+      "live_bytes": 19398656,
+      "peak_bytes": 19496960
+    }
+  ],
+  "transport": {
+    "identity": {
+      "header": true,
+      "build": "t8-gc-preventive-host          \u0000",
+      "run": "t8-gc-trace-bank               \u0000",
+      "tick_ns": 0,
+      "budget": 67108864,
+      "max_payload": 4096,
+      "queue_slots": 256
+    },
+    "footer": {
+      "attempted": 2206,
+      "accepted": 2206,
+      "written": 2206,
+      "dropped_busy": 0,
+      "dropped_queue": 0,
+      "dropped_budget": 0,
+      "dropped_invalid": 0,
+      "dropped_unavailable": 0,
+      "write_failed": 0,
+      "bytes_accepted": 0,
+      "bytes_written": 0,
+      "queued": 0,
+      "last_errno": 0,
+      "flushes": 1,
+      "fsync_errors": 0,
+      "final": 1
+    },
+    "actual_data_frame_bytes": 160896,
+    "warnings": [
+      "E3 host fixture leaves byte counters zero and uses fflush, not the production E2 sink; no byte-counter/durability certification"
+    ]
+  },
+  "negative": {
+    "first_discrepancy": {
+      "category": "GC_DECISION",
+      "seq": 1182,
+      "submit": 0,
+      "computed": {
+        "gc_id": 1,
+        "id": 2,
+        "gen": 3,
+        "decision": 1,
+        "reason": 0,
+        "bytes": 65536
+      },
+      "recorded": {
+        "gc_id": 1,
+        "id": 4,
+        "gen": 5,
+        "decision": 1,
+        "reason": 0,
+        "bytes": 65536
+      },
+      "candidate_seq": 1181
+    },
+    "prediction_inputs_unchanged": true,
+    "all_predictions_unchanged": true,
+    "physical_ledger_unchanged": true
+  },
+  "scope": "bank comparison only; no console/OOM calibration, no production edits"
+}

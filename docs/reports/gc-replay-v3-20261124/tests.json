@@ -1,0 +1,77 @@
+{
+  "tests": 13,
+  "successful": true,
+  "errors": 0,
+  "failures": 0,
+  "evidence": {
+    "wrong_expected_id": {
+      "first_discrepancy": {
+        "category": "GC_DECISION",
+        "seq": 1182,
+        "submit": 0,
+        "computed": {
+          "gc_id": 1,
+          "id": 2,
+          "gen": 3,
+          "decision": 1,
+          "reason": 0,
+          "bytes": 65536
+        },
+        "recorded": {
+          "gc_id": 1,
+          "id": 4,
+          "gen": 5,
+          "decision": 1,
+          "reason": 0,
+          "bytes": 65536
+        },
+        "candidate_seq": 1181
+      },
+      "valid_e2_crc": true,
+      "all_predictions_unchanged": true,
+      "physical_series_unchanged": true
+    },
+    "original": {
+      "first_discrepancy": {
+        "category": "GC_END",
+        "seq": 2201,
+        "submit": 0,
+        "computed": {
+          "candidates": 513,
+          "stop_reason": 1,
+          "evicted_count": 2,
+          "evicted_bytes": 98304,
+          "omitted_count": 510,
+          "omitted_bytes": 16941056
+        },
+        "recorded": {
+          "candidates": 585,
+          "stop_reason": 1,
+          "evicted_count": 2,
+          "evicted_bytes": 98304,
+          "omitted_count": 510,
+          "omitted_bytes": 16941056
+        },
+        "gc_id": 1,
+        "processed_candidates": 512,
+        "eligible_lru_count": 585,
+        "note": "computed visits include the first scan-limit guard probe, which has no CANDIDATE_STATE"
+      },
+      "predicted_victims": [
+        [
+          2,
+          3,
+          65536
+        ],
+        [
+          71,
+          72,
+          32768
+        ]
+      ]
+    },
+    "counter_only_control": {
+      "result": "MATCH after changing ONLY oracle GC_END.candidates 585->513; original remains discrepant"
+    }
+  }
+}

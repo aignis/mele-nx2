@@ -1,0 +1,28 @@
+{
+  "schema_commit": "9cd7b308d25565965734a996daff307df9a10f03",
+  "trace_commit": "769f229ea28b963cc5127e26af59e2f70b29ae50",
+  "transport_commit": "b818f2bf5601a1baabea5d3cf4fc1689396ef0c7",
+  "original_trace_sha256": "4d0532f35473968b86abab6b77bc043ed2b32a5a374142f939f0b846c635f966",
+  "source_sha256": {
+    "tools/replay_gc_trace_v3.py": "1d1e55a986e6ec8c33a0bb42d6b5f652fdccf9020371786cc27a58e32e0cc59a",
+    "scripts/test_gc_replay_v3.py": "fd0df32c1ce0353c514c6099ea28ac5667c74844436b9e449cea206f1a43a3d5",
+    "tests/t8_gc_lru_stop_probe.cpp": "53969f32375ba1ba596ca458edda8d90f2710af007cbe6d74ba7c7ae0a5a3486",
+    "tools/read_gc_trace.py": "d8f30560fb6fbc614372ea4a8acfda444c7108806cd3bc593a479293cd3f0888"
+  },
+  "lru_probe_elf_sha256": "5b1175363e1c27c18ad05dd42e3549819b734d620361761a571b6834a00867ef",
+  "evidence_sha256": {
+    "README.md": "d1a8ae64d6b25d3edfb866cda937a1e87f745921fba50bae5ffc8ab0f0a9ac2e",
+    "cli-checks.json": "9c694e4267b8ff01a8864e8faeeeb79c9694a1143fbdda25cba39fd1d4dbcc22",
+    "comparison.json": "97661e515d6e44dc6581291171cb76911974ccf823325d1cc0e3194de675fe5c",
+    "counter-only-diagnostic-control.bin": "76e91caa4b291848829b3cfc6d1b2d4e275a5c884d1663b7801ee1932004861a",
+    "physical-ledger.json": "2af132756fd0538cd4214943e836ff37a53701b3b2607c8b1f378efe1131fde4",
+    "probe-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "probe-commands.json": "2110438b91ebfd6ae8017c54fe3fcb74b857a81d2acf402f7448ad43a7808572",
+    "probe-run.log": "a7215a53ec987b4ed8d8d6e30994bdf642b6c235427066c3e24544a6dd3e8bb1",
+    "source-provenance.json": "32588a91e62de5cad383b4bb29a5db38514bab4865040eaf1d59305d91f762c1",
+    "tests.json": "87f18894cc33db2d2c3638a98ed00f10079c49838c52153fda89160874fe0e1c",
+    "tests.log": "c7acce50822666ed7a4f21507a736fbea7e3ceecf7537c0ea53706d79dcad473",
+    "wrong-expected-victim-same-bytes.bin": "005c6aefc3df796c8deabd55ebea6e4c5ab8652bbed1a00f8d0a7d6fd689da8b"
+  },
+  "result": "first discrepancy GC_END seq2201 candidates585 vs513; all512decisionfields+victims/bytesmatch; not console/OOM calibration"
+}
