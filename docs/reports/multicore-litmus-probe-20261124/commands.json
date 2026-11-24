@@ -1,0 +1,254 @@
+[
+  {
+    "cmd": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-fno-strict-aliasing",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/include",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/vendor",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/engine.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/platform.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/host_test.c",
+      "-o",
+      "/home/icasula/e1-multicore-litmus-20261124/host"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-multicore-litmus-20261124/host"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-fno-strict-aliasing",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/include",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/vendor",
+      "-DMC_INJECT_B2",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/engine.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/platform.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/host_test.c",
+      "-o",
+      "/home/icasula/e1-multicore-litmus-20261124/negative"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-multicore-litmus-20261124/negative"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-fno-strict-aliasing",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/include",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/vendor",
+      "-DMC_INJECT_MP",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/engine.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/platform.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/host_test.c",
+      "-o",
+      "/home/icasula/e1-multicore-litmus-20261124/negative-mp"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-multicore-litmus-20261124/negative-mp"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-fno-strict-aliasing",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/include",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/vendor",
+      "-DMC_INJECT_AFFINITY",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/engine.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/platform.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/fault_test.c",
+      "-o",
+      "/home/icasula/e1-multicore-litmus-20261124/affinity"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-multicore-litmus-20261124/affinity"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-fno-strict-aliasing",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/include",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/vendor",
+      "-DMC_INJECT_START",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/engine.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/platform.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/fault_test.c",
+      "-o",
+      "/home/icasula/e1-multicore-litmus-20261124/start"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-multicore-litmus-20261124/start"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-fno-strict-aliasing",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/include",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/vendor",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/test_stub",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/engine.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/platform.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/persistence_test.c",
+      "-Wl,--wrap=write",
+      "-Wl,--wrap=fsync",
+      "-o",
+      "/home/icasula/e1-multicore-litmus-20261124/persistence"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-multicore-litmus-20261124/persistence"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-fno-strict-aliasing",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/include",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/vendor",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-fno-omit-frame-pointer",
+      "-no-pie",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/engine.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/platform.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/host_test.c",
+      "-o",
+      "/home/icasula/e1-multicore-litmus-20261124/san"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "/home/icasula/e1-multicore-litmus-20261124/san"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "-fno-strict-aliasing",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/include",
+      "-I/home/icasula/e1-console-crash/probe/multicore_litmus/vendor",
+      "-static",
+      "-mcpu=cortex-a78",
+      "-mno-outline-atomics",
+      "-DLIFT_INDIRECT_CACHE",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/engine.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/platform.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/host_test.c",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/b1_ops.S",
+      "/home/icasula/e1-console-crash/probe/multicore_litmus/source/b2_ops.S",
+      "-o",
+      "/home/icasula/e1-multicore-litmus-20261124/arm"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "qemu-aarch64-static",
+      "/home/icasula/e1-multicore-litmus-20261124/arm"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "make",
+      "-j4"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "python3",
+      "/home/icasula/e1-console-crash/scripts/check_nro.py",
+      "/home/icasula/e1-multicore-litmus-20261124/project/multicore-litmus.nro",
+      "/home/icasula/e1-multicore-litmus-20261124/project/multicore-litmus.elf"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "python3",
+      "/home/icasula/e1-console-crash/scripts/t8b_audit_switch_tls.py",
+      "/home/icasula/e1-multicore-litmus-20261124/project/multicore-litmus.elf",
+      "/home/icasula/e1-multicore-litmus-20261124/isa.json",
+      "--require-clean"
+    ],
+    "rc": 0
+  }
+]

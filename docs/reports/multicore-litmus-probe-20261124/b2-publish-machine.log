@@ -1,0 +1,38 @@
+
+/home/icasula/e1-multicore-litmus-20261124/project/multicore-litmus.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000001f74 <b2_publish>:
+    1f74:	d10083ff 	sub	sp, sp, #0x20
+    1f78:	f9000be0 	str	x0, [sp, #16]
+    1f7c:	aa0103f0 	mov	x16, x1
+    1f80:	b40002d0 	cbz	x16, 1fd8 <b2_publish+0x64>
+    1f84:	f9400be3 	ldr	x3, [sp, #16]
+    1f88:	ca433065 	eor	x5, x3, x3, lsr #12
+    1f8c:	92402ca5 	and	x5, x5, #0xfff
+    1f90:	b00002a4 	adrp	x4, 56000 <handles+0x1e20>
+    1f94:	91104084 	add	x4, x4, #0x410
+    1f98:	8b051484 	add	x4, x4, x5, lsl #5
+    1f9c:	91004085 	add	x5, x4, #0x10
+    1fa0:	c85ffca6 	ldaxr	x6, [x5]
+    1fa4:	37000186 	tbnz	w6, #0, 1fd4 <b2_publish+0x60>
+    1fa8:	b10008df 	cmn	x6, #0x2
+    1fac:	54000140 	b.eq	1fd4 <b2_publish+0x60>  // b.none
+    1fb0:	910004c7 	add	x7, x6, #0x1
+    1fb4:	c8017ca7 	stxr	w1, x7, [x5]
+    1fb8:	35000101 	cbnz	w1, 1fd8 <b2_publish+0x64>
+    1fbc:	d5033bbf 	dmb	ish
+    1fc0:	f9000083 	str	x3, [x4]
+    1fc4:	f9000490 	str	x16, [x4, #8]
+    1fc8:	910008c6 	add	x6, x6, #0x2
+    1fcc:	c89ffca6 	stlr	x6, [x5]
+    1fd0:	14000002 	b	1fd8 <b2_publish+0x64>
+    1fd4:	d5033f5f 	clrex
+    1fd8:	910083ff 	add	sp, sp, #0x20
+    1fdc:	d65f03c0 	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

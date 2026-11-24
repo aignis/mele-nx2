@@ -1,0 +1,1 @@
+PERSISTENCE_PASS real_fsync append short_write EINTR fsync_error write_error

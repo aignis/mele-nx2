@@ -1,0 +1,52 @@
+
+/home/icasula/e1-multicore-litmus-20261124/project/multicore-litmus.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000001fe0 <b2_read>:
+    1fe0:	a9be0be1 	stp	x1, x2, [sp, #-32]!
+    1fe4:	a90147e3 	stp	x3, x17, [sp, #16]
+    1fe8:	b00002a1 	adrp	x1, 56000 <handles+0x1e20>
+    1fec:	910f2021 	add	x1, x1, #0x3c8
+    1ff0:	88dffc22 	ldar	w2, [x1]
+    1ff4:	35000402 	cbnz	w2, 2074 <b2_read+0x94>
+    1ff8:	b00002a1 	adrp	x1, 56000 <handles+0x1e20>
+    1ffc:	910f1021 	add	x1, x1, #0x3c4
+    2000:	88dffc22 	ldar	w2, [x1]
+    2004:	35000382 	cbnz	w2, 2074 <b2_read+0x94>
+    2008:	ca403011 	eor	x17, x0, x0, lsr #12
+    200c:	92402e31 	and	x17, x17, #0xfff
+    2010:	900002a1 	adrp	x1, 56000 <handles+0x1e20>
+    2014:	91104021 	add	x1, x1, #0x410
+    2018:	8b111431 	add	x17, x1, x17, lsl #5
+    201c:	91004221 	add	x1, x17, #0x10
+    2020:	c8dffc22 	ldar	x2, [x1]
+    2024:	37000282 	tbnz	w2, #0, 2074 <b2_read+0x94>
+    2028:	f9400223 	ldr	x3, [x17]
+    202c:	ca000063 	eor	x3, x3, x0
+    2030:	b5000223 	cbnz	x3, 2074 <b2_read+0x94>
+    2034:	f9400630 	ldr	x16, [x17, #8]
+    2038:	d50339bf 	dmb	ishld
+    203c:	f9400023 	ldr	x3, [x1]
+    2040:	ca020063 	eor	x3, x3, x2
+    2044:	b5000183 	cbnz	x3, 2074 <b2_read+0x94>
+    2048:	b4000170 	cbz	x16, 2074 <b2_read+0x94>
+    204c:	b0000281 	adrp	x1, 53000 <lift_quota_left>
+    2050:	91000021 	add	x1, x1, #0x0
+    2054:	b9400022 	ldr	w2, [x1]
+    2058:	340000e2 	cbz	w2, 2074 <b2_read+0x94>
+    205c:	51000442 	sub	w2, w2, #0x1
+    2060:	340000a2 	cbz	w2, 2074 <b2_read+0x94>
+    2064:	b9000022 	str	w2, [x1]
+    2068:	a94147e3 	ldp	x3, x17, [sp, #16]
+    206c:	a8c20be1 	ldp	x1, x2, [sp], #32
+    2070:	d61f0200 	br	x16
+    2074:	a94147e3 	ldp	x3, x17, [sp, #16]
+    2078:	a8c20be1 	ldp	x1, x2, [sp], #32
+    207c:	d2800000 	mov	x0, #0x0                   	// #0
+    2080:	d65f03c0 	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

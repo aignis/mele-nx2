@@ -1,0 +1,70 @@
+
+/home/icasula/e1-multicore-litmus-20261124/project/multicore-litmus.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000001ee60 <__appInit>:
+   1ee60:	a9af7bfd 	stp	x29, x30, [sp, #-272]!
+   1ee64:	910003fd 	mov	x29, sp
+   1ee68:	94001356 	bl	23bc0 <smInitialize>
+   1ee6c:	350005c0 	cbnz	w0, 1ef24 <__appInit+0xc4>
+   1ee70:	94000ae4 	bl	21a00 <__libnx_hosversion_is_set>
+   1ee74:	36000380 	tbz	w0, #0, 1eee4 <__appInit+0x84>
+   1ee78:	97fff5c2 	bl	1c580 <appletInitialize>
+   1ee7c:	35000600 	cbnz	w0, 1ef3c <__appInit+0xdc>
+   1ee80:	900001a0 	adrp	x0, 52000 <_mi_theap_empty+0x1f80>
+   1ee84:	f9449c00 	ldr	x0, [x0, #2360]
+   1ee88:	b9400000 	ldr	w0, [x0]
+   1ee8c:	3100081f 	cmn	w0, #0x2
+   1ee90:	54000060 	b.eq	1ee9c <__appInit+0x3c>  // b.none
+   1ee94:	97ffeb73 	bl	19c60 <hidInitialize>
+   1ee98:	35000560 	cbnz	w0, 1ef44 <__appInit+0xe4>
+   1ee9c:	940010f9 	bl	23280 <timeInitialize>
+   1eea0:	350004a0 	cbnz	w0, 1ef34 <__appInit+0xd4>
+   1eea4:	94000a17 	bl	21700 <__libnx_init_time>
+   1eea8:	94001b66 	bl	25c40 <fsInitialize>
+   1eeac:	35000400 	cbnz	w0, 1ef2c <__appInit+0xcc>
+   1eeb0:	94000814 	bl	20f00 <fsdevMountSdmc>
+   1eeb4:	94000823 	bl	20f40 <__libnx_init_cwd>
+   1eeb8:	900001a0 	adrp	x0, 52000 <_mi_theap_empty+0x1f80>
+   1eebc:	f943dc00 	ldr	x0, [x0, #1976]
+   1eec0:	b4000040 	cbz	x0, 1eec8 <__appInit+0x68>
+   1eec4:	94000eb7 	bl	229a0 <__nx_win_init>
+   1eec8:	900001a0 	adrp	x0, 52000 <_mi_theap_empty+0x1f80>
+   1eecc:	f943d800 	ldr	x0, [x0, #1968]
+   1eed0:	b4000060 	cbz	x0, 1eedc <__appInit+0x7c>
+   1eed4:	a8d17bfd 	ldp	x29, x30, [sp], #272
+   1eed8:	d503201f 	nop
+   1eedc:	a8d17bfd 	ldp	x29, x30, [sp], #272
+   1eee0:	d65f03c0 	ret
+   1eee4:	940014d7 	bl	24240 <setsysInitialize>
+   1eee8:	35fffc80 	cbnz	w0, 1ee78 <__appInit+0x18>
+   1eeec:	910043e0 	add	x0, sp, #0x10
+   1eef0:	94001524 	bl	24380 <setsysGetFirmwareVersion>
+   1eef4:	34000060 	cbz	w0, 1ef00 <__appInit+0xa0>
+   1eef8:	9400150a 	bl	24320 <setsysExit>
+   1eefc:	17ffffdf 	b	1ee78 <__appInit+0x18>
+   1ef00:	394047e1 	ldrb	w1, [sp, #17]
+   1ef04:	394043e0 	ldrb	w0, [sp, #16]
+   1ef08:	53185c21 	lsl	w1, w1, #8
+   1ef0c:	2a004020 	orr	w0, w1, w0, lsl #16
+   1ef10:	39404be1 	ldrb	w1, [sp, #18]
+   1ef14:	2a010000 	orr	w0, w0, w1
+   1ef18:	94000ac2 	bl	21a20 <hosversionSet>
+   1ef1c:	94001501 	bl	24320 <setsysExit>
+   1ef20:	17ffffd6 	b	1ee78 <__appInit+0x18>
+   1ef24:	5287ab20 	mov	w0, #0x3d59                	// #15705
+   1ef28:	97ffe956 	bl	19480 <diagAbortWithResult>
+   1ef2c:	52886b20 	mov	w0, #0x4359                	// #17241
+   1ef30:	97ffe954 	bl	19480 <diagAbortWithResult>
+   1ef34:	5289ab20 	mov	w0, #0x4d59                	// #19801
+   1ef38:	97ffe952 	bl	19480 <diagAbortWithResult>
+   1ef3c:	5287eb20 	mov	w0, #0x3f59                	// #16217
+   1ef40:	97ffe950 	bl	19480 <diagAbortWithResult>
+   1ef44:	52882b20 	mov	w0, #0x4159                	// #16729
+   1ef48:	97ffe94e 	bl	19480 <diagAbortWithResult>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

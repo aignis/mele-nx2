@@ -1,0 +1,22 @@
+
+/home/icasula/e1-multicore-litmus-20261124/project/multicore-litmus.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000001ed0 <b1_publish_fenced>:
+    1ed0:	a9bf73f9 	stp	x25, x28, [sp, #-16]!
+    1ed4:	91020019 	add	x25, x0, #0x80
+    1ed8:	aa1f03fc 	mov	x28, xzr
+    1edc:	d1020330 	sub	x16, x25, #0x80
+    1ee0:	d5033bbf 	dmb	ish
+    1ee4:	f8306b81 	str	x1, [x28, x16]
+    1ee8:	aa1903f0 	mov	x16, x25
+    1eec:	d5033bbf 	dmb	ish
+    1ef0:	f8306b81 	str	x1, [x28, x16]
+    1ef4:	a8c173f9 	ldp	x25, x28, [sp], #16
+    1ef8:	d65f03c0 	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

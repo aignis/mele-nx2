@@ -1,0 +1,8 @@
+engine.c
+main.c
+platform.c
+b1_ops.S
+b2_ops.S
+built ... multicore-litmus.nacp
+linking multicore-litmus.elf
+built ... multicore-litmus.nro

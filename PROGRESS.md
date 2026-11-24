@@ -2298,3 +2298,12 @@ Integrated accepted cooperative indirect-cache branch 6a53c210 on 04 base 6c0964
 
 
 06 dirty integration (2026-11-24): base 7a302dff; accepted graphics 4c3aa21d, library 155076460 B SHA256 2db51a9f57fc1b7d034204c097570b445649a136d223e883e070fbdb5ba40deb. CPU/runtime unchanged. NRO 179589176 B SHA256 4ec94f9ccc3a1a210d64ddec35a98941a37a6589cfc98945fc02118f413354ef. check_nro ELF/NRO, ISA, audio/stack/window, bounded QEMU icache OFF/ON, accepted PC dirty/Bink/cache tests PASS. 05 preserved. Details docs/reports/t8-dirty-integration-20261124; local only, two closing reviews pending before FTP.
+
+
+## 2026-11-24 E1 multicore diagnostic micro-probe (branch from b7c80611)
+- probe/multicore_litmus: one isolated Switch 2 NRO, 7 windows / 4 tests (B1 weak+STLR-LDAPR+DMB; actual B2 cache macros; B3 aligned/split halves; equal-priority same-core Horizon).
+- 15s measurement budget + 2s summary; + cancels/joins; APPEND sdmc:/me1/multicore-litmus.log with fsync, build/run context and complete per-worker counters/first witness/SVC pre+post.
+- B2 writers and readers each span two cores. Split high reader acquires low commit before MP. B1 target 1e8, cap 1e9/time; below target is SMOKE, weak no-witness inconclusive.
+- Host + injected MP/B2/affinity/start failures + cancellation/persistence + ASan/UBSan PASS; short QEMU actual ARM primitives PASS (not hardware ordering/scheduling proof).
+- devkitA64 O2 NRO/check_nro/whole-linked-ELF ISA PASS: 0 MRS TPIDR_EL0. 379077 B, SHA256 941d5ddf0a90cd107515ba3ab2ca14e0511a4b3a8bd3d3f87f2ef9b6f7ddcc63, build_id mc-133d1bfcadde5840.
+- Final artifact /home/icasula/e1-multicore-litmus-20261124/project/multicore-litmus.nro; evidence docs/reports/multicore-litmus-probe-20261124/. Hardware run pending. No FTP, game NRO, dist/07..09, integration, original out/ or corpus changes.

@@ -1,0 +1,13 @@
+
+/home/icasula/e1-multicore-litmus-20261124/project/multicore-litmus.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000001be0 <p_ticks>:
+    1be0:	d53be020 	mrs	x0, cntpct_el0
+    1be4:	d65f03c0 	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

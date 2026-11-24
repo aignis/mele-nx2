@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-multicore-litmus-20261124/project/multicore-litmus.elf",
+  "bytes": 4525112,
+  "sha256": "e5016a9625bbb6169bb1bfbcd901a406e5864a7d85636376fab422ed5069cfcb",
+  "member_count": 1,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

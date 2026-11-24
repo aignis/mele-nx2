@@ -1,0 +1,23 @@
+[
+  {
+    "commit": "b6a66407e22ddf6f49fabdcfba536b7009a6c2c4",
+    "path": "tests/b1_mp_switch/b1_mp.S",
+    "copy": "source/b1_ops.S",
+    "sha256": "9b5830af5943731e0899bf5df9ed5eb1eba5bde5e9620bd1f6d8c23ca37124b6",
+    "url": "https://github.com/aignis/mele-nx2/commit/b6a66407e22ddf6f49fabdcfba536b7009a6c2c4"
+  },
+  {
+    "commit": "3b940ae07c2c102e1f03ac9a3d591aff8bd51250",
+    "path": "runtime/bare/dispatch_guest.S",
+    "copy": "vendor/dispatch_guest.original.S",
+    "sha256": "7d7c0677c28bb822b286816a047684a039a289c7d0d7b88a49605a1864b0da3a",
+    "url": "https://github.com/aignis/mele-nx2/commit/3b940ae07c2c102e1f03ac9a3d591aff8bd51250"
+  },
+  {
+    "commit": "460b51e1c1a4e1ffdf3fcafdd87c1d0734c399cf",
+    "path": "runtime/bare/label_access.h",
+    "copy": "vendor/label_access.h",
+    "sha256": "0549d76c01afb711136d2150655438e47bed05863e18f7496e5c225146191f4b",
+    "url": "https://github.com/aignis/mele-nx2/commit/460b51e1c1a4e1ffdf3fcafdd87c1d0734c399cf"
+  }
+]

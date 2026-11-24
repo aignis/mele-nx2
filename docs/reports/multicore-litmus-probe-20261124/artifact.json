@@ -1,0 +1,24 @@
+{
+  "build_id": "mc-133d1bfcadde5840",
+  "nro": "/home/icasula/e1-multicore-litmus-20261124/project/multicore-litmus.nro",
+  "bytes": 379077,
+  "sha256": "941d5ddf0a90cd107515ba3ab2ca14e0511a4b3a8bd3d3f87f2ef9b6f7ddcc63",
+  "elf_sha256": "e5016a9625bbb6169bb1bfbcd901a406e5864a7d85636376fab422ed5069cfcb",
+  "host": "PASS",
+  "qemu": "PASS",
+  "check_nro": "PASS",
+  "isa": "PASS",
+  "windows_read_path": "\\\\wsl.localhost\\Ubuntu\\home\\icasula\\e1-multicore-litmus-20261124\\project\\multicore-litmus.nro",
+  "hardware_run": "PENDING",
+  "phase_budget_ns": [
+    3000000000,
+    3000000000,
+    3000000000,
+    2000000000,
+    1500000000,
+    1500000000,
+    1000000000
+  ],
+  "measured_windows_ns": 15000000000,
+  "summary_seconds": 2
+}
