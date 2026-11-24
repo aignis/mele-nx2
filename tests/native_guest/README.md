@@ -33,3 +33,10 @@ shadPS4 f952 OrbisSem::Wait/Signal/Cancel, pending Investigador confirmation.
 Waiter entry is synchronized by counting pthread_cond_wait on sema_changed
 (--wrap) under sema_lock; 3 s bounds are safety only. Against the current runtime
 the run is expected to FAIL (exit 1): that is the reproduction, not a regression.
+
+With the semaphore fix (shadPS4 f952 OrbisSem semantics in lift_threads.c) the
+same runner also has `regress` (timeouts and write-back, delete/recreate with
+EACCES isolation, FIFO and priority grant order, need skipping, max, error codes)
+and `coop` (cooperative mode: counts/errors plus the retained 64-yield bound).
+All five cases must pass (exit 0). audit_sema_switch.py <repo> <out> compiles
+lift_threads.c and the Switch libc_shims copy with devkitA64 and scans the ISA.

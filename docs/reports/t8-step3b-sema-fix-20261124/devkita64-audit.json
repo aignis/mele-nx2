@@ -1,0 +1,68 @@
+[
+  {
+    "name": "lift_threads",
+    "source_sha256": "05b110d66415d4d538335e68f944d26ea5b21906ca37c206d1f8453fb7b4147a",
+    "object_sha256": "72fc88c780edaa6b2ad962e1f8289cfe2a9f55521442de319674549651a24d84",
+    "forbidden": {
+      "axflag": 0,
+      "xaflag": 0,
+      "cntvct_el0": 0,
+      "gcspr_el0": 0,
+      "tpidr2_el0": 0,
+      "mrs_tpidr_el0": 0
+    },
+    "warnings": 1,
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-ffunction-sections",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-D__SWITCH__",
+      "-DLIFT_NOLOG",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/bare",
+      "-c",
+      "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_threads.c",
+      "-o",
+      "/home/icasula/e1-step3b-evidence/sema-audit-v1/fix/lift_threads.o"
+    ]
+  },
+  {
+    "name": "sw_libc_shims",
+    "source_sha256": "8be6080df3a8ee872d3d9f4fe25acfa6432d5b85e87db58ec55eea9f67e222dc",
+    "object_sha256": "dd650dd57088f17696990eef74f993641dacab4277b8e5ae877ca193ea7813f5",
+    "forbidden": {
+      "axflag": 0,
+      "xaflag": 0,
+      "cntvct_el0": 0,
+      "gcspr_el0": 0,
+      "tpidr2_el0": 0,
+      "mrs_tpidr_el0": 0
+    },
+    "warnings": 0,
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-ffunction-sections",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-D__SWITCH__",
+      "-DLIFT_NOLOG",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+      "-I/home/icasula/e1-step3b-native-threads/runtime/bare",
+      "-c",
+      "/home/icasula/e1-step3b-evidence/sema-audit-v1/fix/sw_libc_shims.c",
+      "-o",
+      "/home/icasula/e1-step3b-evidence/sema-audit-v1/fix/sw_libc_shims.o"
+    ]
+  }
+]

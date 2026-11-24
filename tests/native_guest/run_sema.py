@@ -22,7 +22,7 @@ raw = raw.replace('cntpct_el0', 'cntvct_el0')
 p = 'aarch64-linux-gnu-'
 subprocess.run([p + 'gcc', '-c', '-I' + str(r / 'runtime/bare'), str(r / 'runtime/bare/threads.S'), '-o', str(out / 'threads.o')], check=True)
 cmd = [p + 'gcc', '-static', '-no-pie', '-O2', '-g', '-pthread', '-fshort-wchar', '-DLIFT_SYNC_CHECKS', '-DME1_HOST_BENCH', '-DME1_SERVICE_TEST',
-       '-Wl,--wrap=pthread_cond_wait', '-I' + str(s), '-I' + str(r / 'runtime/bare'),
+       '-Wl,--wrap=pthread_cond_wait','-Wl,--wrap=pthread_cond_timedwait', '-I' + str(s), '-I' + str(r / 'runtime/bare'),
        str(r / 'tests/native_guest/sema_contract.c'), str(out / 'libc.c'), str(out / 'threads.o'), str(s / 'lift_equeue.c'), str(s / 'lift_sync.c'),
        str(r / 'runtime/bare/guest_context.c'), str(r / 'runtime/bare/guest_context.S'), str(r / 'runtime/bare/guest_call.S'), str(s / 'lift_spin_yield.S'),
        '-o', str(out / 'sema_contract')]
@@ -30,9 +30,11 @@ b = subprocess.run(cmd, capture_output=True, text=True); (out / 'build.log').wri
 assert b.returncode == 0, b.stderr
 while subprocess.run(['pgrep', '-x', 'qemu-aarch64-st'], stdout=subprocess.DEVNULL).returncode == 0: time.sleep(2)
 res = []
-for case in ['cancel', 'signal2', 'need2']:
+cases = sys.argv[2].split(',') if len(sys.argv) > 2 else ['cancel', 'signal2', 'need2', 'regress', 'coop']
+for case in cases:
     for i in range(3):
-        run = ['qemu-aarch64-static', '-cpu', 'max', '-E', 'ME1_NATIVE_THREADS=1', str(out / 'sema_contract'), case]
+        env = [] if case == 'coop' else ['-E', 'ME1_NATIVE_THREADS=1']   # coop: cooperative runtime mode
+        run = ['qemu-aarch64-static', '-cpu', 'max'] + env + [str(out / 'sema_contract'), case]
         q = subprocess.run(run, capture_output=True, text=True, timeout=60)
         (out / f'{case}{i}.log').write_text(q.stdout + q.stderr)
         checks = [l for l in q.stdout.splitlines() if l.startswith('CHECK')]

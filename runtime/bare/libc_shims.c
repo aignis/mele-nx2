@@ -66,6 +66,13 @@ int me1_sema_create(int initial);
 int me1_sema_signal(int id);
 int me1_sema_wait(int id, int tries);
 int me1_sema_wait_ns(int id,uint64_t timeout_ns) __attribute__((weak));
+/* Full PS4 semaphore API (lift_threads.c); absent in bare builds -> legacy fallback. */
+int me1_sema_create_ex(int initial,int max,int fifo) __attribute__((weak));
+int me1_sema_signal_n(int id,int n) __attribute__((weak));
+int me1_sema_wait_full(int id,int need,uint32_t *timeout_us,int coop_tries) __attribute__((weak));
+int me1_sema_poll(int id,int need) __attribute__((weak));
+int me1_sema_cancel(int id,int set_count,int *num_waiters) __attribute__((weak));
+int me1_sema_delete(int id) __attribute__((weak));
 
 typedef struct heap_blk { uint64_t size; struct heap_blk *next; } heap_blk;
 extern const uint8_t toc_blob_start[];
@@ -2291,14 +2298,33 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         return me1_key_get((int)rdi);
     if (str_eq(name, "sceKernelCreateSema")) {
         /* int sceKernelCreateSema(SceKernelSema *sema, const char *name, uint32_t attr,
-         *                          int init, int max, const SceKernelSemaOptParam *opt) */
+         *                          int init, int max, const SceKernelSemaOptParam *opt)
+         * Validation and attr==1 FIFO follow shadPS4 f952 sceKernelCreateSema. */
         int init = (int)(int32_t)a[2];   /* rcx */
+        if (me1_sema_create_ex) {
+            int max = (int)(int32_t)a[10];   /* r8 */
+            if (!rsi || rdx > 2 || init < 0 || max <= 0 || init > max) return 0x80020016ull;
+            int id = me1_sema_create_ex(init, max, rdx == 1);
+            if (rdi && gok(rdi, 4)) *(uint32_t *)(void *)(guest + rdi) = (uint32_t)id;
+            return id > 0 ? 0 : 11;
+        }
         int id = me1_sema_create(init);
         if (rdi && gok(rdi, 4)) *(uint32_t *)(void *)(guest + rdi) = (uint32_t)id;
         return id > 0 ? 0 : 11;
     }
-    if (str_eq(name, "sceKernelSignalSema")) return me1_sema_signal((int)a[5]) ? 0 : 0;
+    if (str_eq(name, "sceKernelSignalSema")) {
+        if (me1_sema_signal_n) return (uint32_t)me1_sema_signal_n((int)rdi, (int)(int32_t)rsi);
+        return me1_sema_signal((int)a[5]) ? 0 : 0;
+    }
     if (str_eq(name, "sceKernelWaitSema")) {
+        /* (sema, needCount, SceKernelUseconds *timeout): NULL = infinite; remaining time written back. */
+        if (me1_sema_wait_full) {
+            uint32_t us = 0, *tp = NULL;
+            if (rdx) { if (!gok(rdx, 4)) return 0x8002000eull; __builtin_memcpy(&us, guest + rdx, 4); tp = &us; }
+            int rc = me1_sema_wait_full((int)rdi, (int)(int32_t)rsi, tp, 64);
+            if (tp && lift_wait_concurrent()) __builtin_memcpy(guest + rdx, &us, 4);
+            return (uint32_t)rc;
+        }
         if(lift_wait_concurrent() && me1_sema_wait_ns) {
             uint64_t ns=UINT64_MAX;
             if(rdx){if(!gok(rdx,4))return 0x8002000eull;uint32_t us;__builtin_memcpy(&us,guest+rdx,4);ns=(uint64_t)us*1000;}
@@ -2306,6 +2332,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return me1_sema_wait((int)a[5],64);
     }
+    if (str_eq(name, "sceKernelPollSema") && me1_sema_poll) return (uint32_t)me1_sema_poll((int)rdi, (int)(int32_t)rsi);
     if (str_eq(name, "sceKernelCreateEqueue")) {
         /* (SceKernelEqueue *eq, const char *name): slot i -> handle 0xE000 + i. When the
          * table is full the caller still gets a valid-looking handle (EQ_NONE) that
@@ -3266,9 +3293,15 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return 0;
     }
-    if (str_eq(name, "sceKernelCancelSema")) return 0;            /* waiters are never parked on a kernel object here */
+    if (str_eq(name, "sceKernelCancelSema")) {                    /* (sema, setCount, int *pNumWaitThreads) */
+        if (!me1_sema_cancel) return 0;
+        int n = 0, rc = me1_sema_cancel((int)rdi, (int)(int32_t)rsi, &n);
+        if (!rc && rdx && gok(rdx, 4)) __builtin_memcpy(guest + rdx, &n, 4);
+        return (uint32_t)rc;
+    }
     if (str_eq(name, "sceKernelIsProspero")) return 0;           /* bool, not an error code: this is a base PS4 */
-    if (str_eq(name, "sceKernelDeleteSema")) return 0;            /* the semaphore table slot is leaked, never reused */
+    /* lift_dispatch.c routes DeleteSema to me1_sema_delete first; direct callers get the same result. */
+    if (str_eq(name, "sceKernelDeleteSema")) return me1_sema_delete ? (me1_sema_delete((int)rdi) ? 0x80020003u : 0) : 0;
 
     /* No handler matched: the import has no implementation. Say so once and return something defined
      * (success for pthread attr/sched no-ops, ENOSYS for other sce* imports, 0/NULL for libc symbols)

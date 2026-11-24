@@ -2523,3 +2523,16 @@ signal2: SignalSema(S,2) releases only 1 of 2 waiters. need2: one token releases
 need-2 waiter. Expected values = shadPS4 f952 semaphore.cpp, pending Investigador.
 Evidence: docs/reports/t8-step3b-sema-c1c2-20261124/. No fix implemented; Step3b
 stays isolated from integration/me1; cooperative runtime untouched.
+
+## E1 Step3b semaphore fix (24-nov-2026)
+lift_threads.c now follows shadPS4 f952 OrbisSem (attributed): need/signalCount,
+max (EINVAL), Poll (EBUSY), Cancel (ECANCELED, setCount or init), Delete (EACCES),
+FIFO (attr 1) or priority grant order with need skipping, per-waiter results so a
+deleted/reused slot never hands tokens to stale waiters; same g_semas/sema_lock/
+sema_changed and handles. libc_shims routes Create/Signal/Wait/Poll/Cancel/Delete
+through weak symbols (bare build keeps the old path). Kept cooperative deviations:
+64-yield bounded waits, timeout value ignored, no write-back.
+Checks: run_sema.py 15/15 PASS (C1/C2/C2b were 9/9 FAIL before); native_waits,
+native_guest, service_locks, lift_sync, hle_reentry PASS; devkitA64 audit clean.
+Legacy clang unittests fail to build identically at base (pre-existing).
+No game run, no integration: docs/reports/t8-step3b-sema-fix-20261124/.
