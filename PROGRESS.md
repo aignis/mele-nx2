@@ -2722,3 +2722,8 @@ Inventario: [docs/limpieza-20261124/inventario-e1.md](docs/limpieza-20261124/inv
 ## Respaldo de pendientes de raiz para E2 (20261124)
 
 Snapshot sin atribucion ni cambios a originales: V:/masseffect/me1-sw2/out/cleanup-root-backup-20261124-102045. HEAD, estado, diffs binarios y 11 copias exactas; inventario E3 separado. manifest.json SHA256 011e2b3d58fa2b5d31f7ea88acfec34baa2621d766ed0bc517ccf548e74b30ed; SHA256SUMS contiene 23 entradas. Dos comprobaciones de hashes PASS. Repositorio comun WSL intacto. Sin QEMU, borrados ni nuevos worktrees. Estado oficial: docs/estado-actual.md.
+
+
+## Relevo E4 para consolidacion E2 (20261124)
+
+Verificado: inventario docs/limpieza-20261124/inventario-e4.md en origin/e4/t8b-buffer-gc, commit d9c01726. Worktree /home/icasula/e4-buffer-gc-base, rama e4/t8b-buffer-gc-base, HEAD ee2c3a280786e19a03ee4bd40fc8a1b35ae3c41e. Salidas conservadas /home/icasula/e4-base-build2 y /home/icasula/e4-gc-build2. ps no muestra builds GC activos; queda un proceso de inventario du de E4 (55141), que no es compilacion. Nada retirado ni worktrees nuevos; repositorio comun WSL intacto. Referencias para incorporar por E2; estado oficial en docs/estado-actual.md.
