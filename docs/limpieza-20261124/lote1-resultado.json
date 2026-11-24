@@ -1,0 +1,12 @@
+{
+  "removed_count": 2,
+  "removed_local_refs": {
+    "e3/wave64-reduction-micro-20261124": "ad9383df2c231990fc1504117efb70aff089872c",
+    "e3/windows-bank-aa-20261124": "d990a1d82c4776c682f4239c12541182052fd273"
+  },
+  "bundle": "/mnt/v/masseffect/me1-sw2/out/backups/limpieza-20261124/e3-local-refs-lote1.bundle",
+  "bundle_sha256": "767094122dc76decb8634cb5706e548a92e8c7fed7cbc351fe71a7cbe62444ab",
+  "preconditions": "local and live remote SHA equal bundle; no attached worktree",
+  "postconditions": "local refs absent; remote-tracking refs present; bundle digest unchanged",
+  "command": "git branch -D (explicitly authorized)"
+}

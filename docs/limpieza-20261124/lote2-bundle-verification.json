@@ -1,0 +1,15 @@
+{
+  "bundle": "/mnt/v/masseffect/me1-sw2/out/backups/limpieza-20261124/e2-worktrees-lote2.bundle",
+  "bytes": 9453725,
+  "sha256": "88649538761a659b4b4308141534f6cbc80c086655504e47e4474303db960d47",
+  "verify_exit": 0,
+  "refs": {
+    "refs/heads/e2/t8-audio-float-headroom": "50cb9f168b5cb320cf14501e4be9443cbbbe356c",
+    "refs/heads/e2/t8-gcn-windows-recipe": "837fcbf3b3114904aa6152c182951ec9c58434b9",
+    "refs/heads/e2/f952-bink-d00-export": "e1c18eb3cdcaba46152ad96cb096290d6030f5ba"
+  },
+  "isolated_object_directory": "/mnt/v/masseffect/me1-sw2/out/backups/limpieza-20261124/lote2-recovery-objects",
+  "unbundle_exit": 0,
+  "reachable_objects_checked": 4181,
+  "missing_objects": 0
+}

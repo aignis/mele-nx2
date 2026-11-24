@@ -1,0 +1,2561 @@
+{
+  "timestamp_utc": "2026-11-24T09:14:09.400697+00:00",
+  "entries": [
+    {
+      "path": "/home/icasula/e1-audio-integration",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "7caaa2fec77c11e1d0f71ad183cfb0ac5e9e17cf\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t8-audio-integration\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-audio-integration-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-cache-integration",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "6c096415bd7db4aa142b64d90590eeaecb09fd98\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t8-cache-integration\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-cache-integration-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-console-crash",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "3fd3ce2599d288feb64d89997b3c8c27c9dfc119\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/console-crash-20261124\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-dirty-integration",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "1227c8e790a847cee439e9d31a9dfeacd9105892\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t8-dirty-integration\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-dirty-integration-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-indirect-review-20261124",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-native-1core-gate-20261124",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-native-1core-gate2-20261124",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-native-compose",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "ac24d72ac15f78f105b1b438a46f49a2e23de2d6\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t8-native-1core-compose\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-native-compose-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-native-wake",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "26ba793f88f205f61b6cdb227e58dfd8d217a277\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t8-native-wake-opt\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": " M PROGRESS.md\n?? docs/limpieza-20261124/\n",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-native-wake-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-native-wake-gate-20261124",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-o2-integration",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "b8b38b4c63292e103d4f33d32954f1b13c1048a2\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t8-o2-integration\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-o2-integration-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-review-o2-dirty-20261124",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "463046925066fb026bdc34890e681b569db6c382\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/review-o2-dirty-20261124\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-review2-81575e60",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-sema-priority-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-spin-fastpath",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-stack-trampoline",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "598bd3a66671543a0c267d0504358210a235c1ca\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t8-step1-stack-trampoline\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-stack-trampoline-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step2-integration",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "5f5dfbf0d55826c32d07b679c57739d9c53b0270\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t8-step2-on-integration\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step2-integration-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step2a-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step2a-locks",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "5f72c605e7c3971ad61b361ab24166351396688b\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t8-step2a-subsystem-locks\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step2b-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step2b-locks",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "651f3687a66b0ad2aae1500aeab264b389f1ff37\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t8-step2b-fios-pthread-locks\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3a-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3a-tls-condvar",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "52df22bbd5d4d61d055faae022f2268c215b340c\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t8-step3a-tls-condvar\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-audio-ab",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "867b114a5a23a0ff6ecd36034ac47962f8899252\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t8-step3b-audio-ab-prep\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-audio-ab-20261124",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-audio-ab-tests",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-audio-control-20261124",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-audio-control-tests",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-diag",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-native-threads",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "db39412a5dfde5578976b2657480deee935710f0\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t8-step3b-pm4-native-pump\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-offline-20261124",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-owner-20261124",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-owner-tests",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-progress-gate-20261124",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-pump-evidence",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-sema-base",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-sema-diag",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-step3b-waitgraph",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-wake-ab-20261124",
+      "owner": "e1",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-08-formal-20261124",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-1080p-off-build-0e4a093",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-1080p-official-0e4a093",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-audio-float-headroom",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "50cb9f168b5cb320cf14501e4be9443cbbbe356c\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e2/t8-audio-float-headroom\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-dirty-build1",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-dirty-build10",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-dirty-build11",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-dirty-build12",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-dirty-build13",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-dirty-build2",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-dirty-build3",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-dirty-build4",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-dirty-build5",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-dirty-build6",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-dirty-build7",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-dirty-build8",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-dirty-build9",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-plus-dirty",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "4c3aa21da8a6e1c14695864861d2788e175a3769\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e2/t8b-cache-plus-dirty-sw2\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-rename-audit",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-rename-sw2-v1",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-rename-sw2-v2",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cache-rename-sw2-v3",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-cleanup-inventory",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "1227c8e790a847cee439e9d31a9dfeacd9105892\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e2/cleanup-inventory-20261124\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "?? docs/limpieza-20261124/\n",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "e1c18eb3cdcaba46152ad96cb096290d6030f5ba\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e2/f952-bink-d00-export\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-f952-d00-20261124",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-fetch-pthread-official-25356dc",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-flip-fasttrack-15b437c",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-flip-qemu-gate-5472e3a",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-gcn-windows-recipe",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "837fcbf3b3114904aa6152c182951ec9c58434b9\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e2/t8-gcn-windows-recipe\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-host-audio-validation",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-host-silent-audio",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "a09e720f06f0e9ca8011ebcb34114483ba9d557e\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e2/t8-host-silent-audio\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-icache-integration",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "7a302dff797fd661b46d570f18dc1a74825ff49c\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e2/t8-integration-icache\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-icache-integration-evidence",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-indirect-bench-v1",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-indirect-formal-7caaa2fe",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-integration-07-hud-audio",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "bbceac06162b74d53a2adcdde35a024abaef86ed\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e2/integration-07-hud-audio\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "?? build-07-aux/\n",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-integration-08-force-general",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "c4e3bc2c80dd90fa82fe462cac30b766a4153a52\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e2/integration-08-force-general\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "?? build-08-aux/\n",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-lse2-host-test",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-pthread-link-check",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-simd-gate-20261123",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-simd-gate-v2",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-simd-gate-v3",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-simd-official-dd48239",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-t7d",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-t8-bridge",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-t8b-direct-gc-20261123",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-t8b-gate-evidence-r2",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-t8b-nodrain-link-audit",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-t8b-nodrain-nogc-audit",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-t8b-other-links-20261123",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-t8b-requirements-evidence",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-t8b-requirements-evidence-r2",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-t8b-requirements-sync-r2",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-t8b-requirements-tests",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-t8b-switch2-verify-r2",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-t8b-switch2-verify-r3",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-tls-official-48a3a83",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-tls-official-48a3a83-v2",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-unified-fastlibc",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-unified-hle-reentry",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-unified-spin",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-unified-step1-evidence",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-unified-step1-evidence-r2",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-unified-step1-evidence-r3",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-unified-step1-switch-preflight",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-unified-t4",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-unified-vc",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-unified-videocore-official-746208a",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e2-videocore-hangtrace-90163a72",
+      "owner": "e2",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-bink-diag-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-review348aa34a-20261124-0905",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t5-f952-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8-fps-hud-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8-srt-parity-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8-videocore-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-cache-after-drain-v1-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-cache-harden-v1-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-cache-harden-v2-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-cache-harden-v3-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-cache-harden-v4-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-cache-harden-v5-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-cache-profile-v1-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-dirty-check-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-dirty-check-v2-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-dirty-scanner-v1-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-dirty-scanner-v10-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-dirty-scanner-v2-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-dirty-scanner-v3-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-dirty-scanner-v4-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-dirty-scanner-v5-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-dirty-scanner-v6-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-dirty-scanner-v7-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-dirty-scanner-v8-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-dirty-scanner-v9-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-drain-v1-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-drain-v2-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-drain-v3-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-driver-diag-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-driver-diag-members-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-driver-diag-v2-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-driver-nro-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-driver-nro-compile-attempt1-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-extentfix-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-extentfix-v2-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-extentfix-v3-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-extentfix-v4-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-fetchfix-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-flip001-diag-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-hangtrace-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-library-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-library-before-driver-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-library-before-indexfix-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-library-before-metadata-alignment-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-library-before-videoout-copy-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-library-before-zeroframe-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-library-link-attempt1-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-native-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-nodrain-library-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-nodrain-native-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-o2-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-o2-v2-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-pair-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-pipeline-cache-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-pipeline-cache-o2-v1-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-pipeline-cache-o2-v2-20261124",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-pipeline-cache-v2-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-pipeline-cache-v3-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-pipeline-cache-v4-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-spans-tests-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-tlsfix-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-tlsfix-audit-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e3-t8b-tlsfix-library-20261123",
+      "owner": "e3",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e4-buffer-gc",
+      "owner": "e4",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "ba0a517ffab865a5393d284ab63002c2c6ed6e92\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e4/t8b-buffer-gc\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e4-gc-build",
+      "owner": "e4",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e4-vc-5047-build",
+      "owner": "e4",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": true,
+      "head": {
+        "exit": 0,
+        "stdout": "ee2c3a280786e19a03ee4bd40fc8a1b35ae3c41e\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e4/t8b-force-general-shaderwrite\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "?? build-5047/\n?? build-5047c/\n?? build-5047d/\n?? build-5047e-run.log\n?? build-5047e/\n?? build-5047f-run.log\n?? build-5047f/\n?? build-5047g-run.log\n?? build-5047g/\n",
+        "stderr": ""
+      },
+      "remotes": {
+        "exit": 0,
+        "stdout": "origin\thttps://github.com/aignis/mele-nx2.git (fetch)\norigin\thttps://github.com/aignis/mele-nx2.git (push)\n",
+        "stderr": ""
+      },
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e4-vc-5047-overlay",
+      "owner": "e4",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e4-vc-5047-overlay2",
+      "owner": "e4",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e4-vc-5047-overlay3",
+      "owner": "e4",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e4-vc-5047-overlay4",
+      "owner": "e4",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e4-vc-5047-overlay5",
+      "owner": "e4",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e4-vc-5047-overlay6",
+      "owner": "e4",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e4-vc-5047-overlay7",
+      "owner": "e4",
+      "classification": "conservar: propiedad, respaldo o dependencias pendientes",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/.cache",
+      "owner": "sin confirmar",
+      "classification": "conservar: sin clasificar",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/.config",
+      "owner": "sin confirmar",
+      "classification": "conservar: sin clasificar",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/.landscape",
+      "owner": "sin confirmar",
+      "classification": "conservar: sin clasificar",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/e1-spin-fastpath/src",
+      "owner": "sin confirmar",
+      "classification": "conservar: respaldo y dependencias sin verificar",
+      "backup": "no verificado",
+      "git": true,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin confirmar",
+      "dependencies": "sin verificar",
+      "head": {
+        "exit": 0,
+        "stdout": "cc08692b94775af3365ab0701a71d59cc6c43072\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e1/t1-spin-yield-fastpath\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "/home/icasula/e3-bink-diag-20261124/experiment-20261124-0519",
+      "owner": "sin confirmar",
+      "classification": "conservar: respaldo y dependencias sin verificar",
+      "backup": "no verificado",
+      "git": true,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin confirmar",
+      "dependencies": "sin verificar",
+      "head": {
+        "exit": 0,
+        "stdout": "2d11909636086451ab56a971f7a39aae345a8d46\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "e3/windows-d09-fallback-20261124\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "/home/icasula/e3-t5-f952-20261123/upstream",
+      "owner": "sin confirmar",
+      "classification": "conservar: respaldo y dependencias sin verificar",
+      "backup": "no verificado",
+      "git": true,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin confirmar",
+      "dependencies": "sin verificar",
+      "head": {
+        "exit": 0,
+        "stdout": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa\n",
+        "stderr": ""
+      },
+      "branch": {
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "status": {
+        "exit": 0,
+        "stdout": " M externals/mesa-kosmickrisp\n M externals/vulkan-loader\n M src/common/elf_info.h\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "/home/icasula/lg",
+      "owner": "sin confirmar",
+      "classification": "conservar: sin clasificar",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/lgnp",
+      "owner": "sin confirmar",
+      "classification": "conservar: sin clasificar",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    },
+    {
+      "path": "/home/icasula/orbis",
+      "owner": "sin confirmar",
+      "classification": "conservar: sin clasificar",
+      "backup": "no verificado",
+      "git": false,
+      "exclusive_commits": "sin verificar",
+      "purpose": "sin verificar",
+      "dependencies": "sin verificar"
+    }
+  ],
+  "coverage": "directorios directos de /home/icasula y repositorios con .git hasta un nivel adicional; enlaces simb?licos no seguidos"
+}

@@ -1,0 +1,2 @@
+stash@{0}: On relevo/e2-filelist-core-index: E2 host FIOS index and Core assertion
+stash@{1}: On (no branch): E2 FIOS index and Core QEMU investigation

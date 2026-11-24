@@ -1,0 +1,26 @@
+[
+  {
+    "pid": 413,
+    "program": "Xvfb",
+    "cwd": "/home/icasula/e3-bink-diag-20261124/comparison-20261124-0505/width-2048-v2",
+    "path_arguments": []
+  },
+  {
+    "pid": 55141,
+    "program": "bash",
+    "cwd": "/mnt/v/masseffect/me1-sw2",
+    "path_arguments": []
+  },
+  {
+    "pid": 56263,
+    "program": "du",
+    "cwd": "/mnt/v/masseffect/me1-sw2",
+    "path_arguments": []
+  },
+  {
+    "pid": 56264,
+    "program": "cut",
+    "cwd": "/mnt/v/masseffect/me1-sw2",
+    "path_arguments": []
+  }
+]
