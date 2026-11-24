@@ -96,5 +96,6 @@ aceptar/promover B1; esta entrega cierra implementación y verificación estáti
 ## Delta posterior de revisión #425
 
 Ver ../b1-review425-20261124/README.md. Los recuentos anteriores son históricos;
-la nueva política de entradas locales es más conservadora. Cierre integral de
-#425 pendiente de recuperar su informe completo; no inferir aceptación por el litmus.
+la nueva política de entradas locales es más conservadora. Dictamen íntegro
+#425 recuperado en ../b1-review425-20261124/review425-original.md; aceptación pendiente
+de revisión independiente del alcance. No inferir aceptación por el litmus.

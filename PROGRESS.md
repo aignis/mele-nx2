@@ -2721,3 +2721,9 @@ Native compose review #1 fixes (2026-11-24): join right reserved before waiting 
 - Separate full reaudit: 0 unordered base-RBP sites; 199 unordered index-only RBP accesses explicitly outside B1. All 466 staged original sources/objects retain sealed hashes after verification.
 - Evidence: docs/reports/b1-review425-20261124/; bank /home/icasula/e1-b1-review425-final3-20261124. No original corpus, integration, runtime defaults, Windows tree or NRO changed.
 - NOT full review closure: complete #425 report unavailable; only 3-blocker summary recovered from ffaaf945. Requested report path/text; pending exact individual cross-check and independent acceptance.
+
+
+2026-11-24 E1 B1 #425 original recovered from Investigator history.
+- Full historical verdict and current independent-review scope preserved in docs/reports/b1-review425-20261124/review425-original.md; README and historical pointer updated.
+- 790422fb remains proposed closure for all three blockers, not accepted B1. Pending independent coverage of dispatcher entries, tables/expressions outside branch recognition, and memory/writeback forms.
+- No tests repeated, no runtime/tool changes, no integration/NRO. Existing 581203 DMB cost remains unmeasured; hardware SMOKE does not validate corpus transformation.

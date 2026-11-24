@@ -5,12 +5,14 @@ Rama e1/b1-tso-rbp-fix, árbol WSL existente. Pase opt-in; sin integración ni N
 
 ## Alcance de la respuesta
 
-El informe completo #425 no está en el árbol, en el histórico local B1 ni en las
-trazas disponibles. La fuente recuperada es el resumen de tres bloqueantes en
-[ffaaf945](https://github.com/aignis/mele-nx2/commit/ffaaf945eed3d46b5a0e15b2160bf75bb29a2365),
-`docs/seguimiento-multicore-gc.md`. Se ha solicitado el texto íntegro para contrastar
-sus ejemplos y requisitos. Esta entrega responde a esos tres puntos conocidos;
-NO declara cerrada la revisión completa ni aceptado B1 para composición.
+El Investigador ha facilitado el [dictamen íntegro #425](review425-original.md)
+desde su historial. El delta propuesto es
+[790422fb](https://github.com/aignis/mele-nx2/commit/790422fbf266d7d2b67b12ceaad118f7800c4bdf).
+El contraste del Investigador confirma que aporta correcciones y pruebas para los
+tres bloqueantes; la aceptación de B1 sigue pendiente de revisar independientemente
+el alcance del analizador. No falta ya el texto del dictamen y no se repiten pruebas.
+
+La respuesta individual y sus límites son:
 
 1. Entradas indirectas al CFG: cada etiqueta local `L_fn_*_loc_*` es una entrada
    adicional con RBP no demostrado. No se hereda el frame del bloque vecino por
@@ -33,6 +35,11 @@ NO declara cerrada la revisión completa ni aceptado B1 para composición.
    indexadas y LD1R de VBROADCASTSS, y las cargas con extensión de signo. El patrón ARM
    incluye bases ya materializadas en x16; no se limita a `[x28,xN]`. RBP usado solo
    como índice de otra base permanece fuera del alcance B1.
+
+Pendiente de revisión independiente: cobertura de todos los destinos publicados;
+tablas y expresiones fuera de las ramas reconocidas; inventario completo de formas
+reales de memoria y writeback. Los resultados siguientes no sustituyen esa revisión.
+El litmus hardware posterior (#595–598) tampoco valida la transformación del corpus.
 
 ## Evidencia y coste
 
