@@ -1,0 +1,12 @@
+{
+  "action": "create own Windows scratch directory, build and run Vulkan capability query using Windows f952 clang++/SDK toolchain",
+  "compiler": "C:\\Program Files\\LLVM\\bin\\clang++.exe",
+  "sdk": "C:\\VulkanSDK\\1.4.363.0",
+  "output_directory": "C:\\Users\\halco\\e1-gc-dma-content-20261124",
+  "tool_result": "CreateProcess rejected: rejected by user",
+  "additional_reason_supplied": false,
+  "executed": false,
+  "retried": false,
+  "prepared_reviewable_script": "scripts/t8_gc_dma_windows_preflight.ps1",
+  "no_windows_renderer_or_rtx_run_claimed": true
+}

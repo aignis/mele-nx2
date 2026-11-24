@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED",
+  "phase": "productive BDA descriptor preflight",
+  "required_descriptor_bytes": 536870912,
+  "maxStorageBufferRange": 134217728,
+  "gpu_content_write_executed": false,
+  "negative_sensitivity_verified": false,
+  "device": "name=llvmpipe (LLVM 20.1.2, 256 bits) driver=104865800 api=4211006 maxStorageBufferRange=134217728",
+  "binary": "/home/icasula/e1-gc-dma-content-20261124/native/positive",
+  "binary_sha256": "da615894ab1ecdbd552804d89d1b6eed1c8a5ce917b5a1381d1219a214ccd93a",
+  "program_exit": 1,
+  "recipe_exit": 2,
+  "validation_vuids": [
+    "VUID-VkDeviceCreateInfo-pNext-pNext"
+  ],
+  "scope": "No DMA content/JoinOverlap/OnSubmit regression result is claimed."
+}

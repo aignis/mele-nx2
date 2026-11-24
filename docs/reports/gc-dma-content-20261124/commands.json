@@ -1,0 +1,28 @@
+[
+  {
+    "command": [
+      "xvfb-run",
+      "-a",
+      "-e",
+      "/home/icasula/e1-gc-dma-content-20261124/run/positive/xvfb.log",
+      "-s",
+      "-screen 0 1280x720x24 -extension GLX",
+      "/home/icasula/e1-gc-dma-content-20261124/native/positive",
+      "dma"
+    ],
+    "cwd": "/home/icasula/e1-gc-dma-content-20261124/run/positive",
+    "environment": {
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation",
+      "VK_LAYER_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/share/vulkan/explicit_layer.d",
+      "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/lvp_icd.json",
+      "LD_LIBRARY_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/lib/x86_64-linux-gnu:",
+      "XDG_DATA_HOME": "/home/icasula/e1-gc-dma-content-20261124/run/positive/user-data",
+      "SDL_AUDIO_DRIVER": "dummy",
+      "SDL_VIDEODRIVER": "x11",
+      "LP_NUM_THREADS": "1",
+      "T8_FORCE_BUFFER_GC": "1"
+    },
+    "exit": 1,
+    "expected": 0
+  }
+]

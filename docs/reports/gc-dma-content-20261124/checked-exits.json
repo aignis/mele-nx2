@@ -1,0 +1,29 @@
+[
+  {
+    "command": [
+      "python3",
+      "-m",
+      "py_compile",
+      "scripts/t8_gc_dma_content.py"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/t8_gc_dma_content.py",
+      "/home/icasula/e1-gc-dma-content-20261124",
+      "--run-only"
+    ],
+    "exit": 2,
+    "expected": 2
+  },
+  {
+    "command": [
+      "/home/icasula/e1-gc-dma-content-20261124/query"
+    ],
+    "exit": 1,
+    "expected": 1
+  }
+]

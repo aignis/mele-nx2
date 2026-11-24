@@ -1,0 +1,10 @@
+--- positive-buffer-cache.cpp
++++ no-dma-propagation.cpp
+@@ -604,7 +604,6 @@
+     // The joined buffer inherits DMA/BDA exposure from every absorbed buffer: its
+     // copied bytes may have been written by a DMA shader via the BDA page table
+     // without marking either tracker, so the replacement must stay dirty.
+-    new_buffer.dma_exposed = new_buffer.dma_exposed || overlap.dma_exposed;
+     if (accumulate_stream_score) {
+         new_buffer.IncreaseStreamScore(overlap.StreamScore() + 1);
+     }

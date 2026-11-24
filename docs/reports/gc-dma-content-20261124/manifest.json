@@ -1,0 +1,31 @@
+{
+  "branch": "e1/gc-dma-content",
+  "base_commit": "b976be2a84376948954bc1b8dc90a342c0a1bed3",
+  "overlay_commit": "40e14f6dfeb5b61227a61fa3d56cd77cd5ce9a8f",
+  "source_sha256": {
+    "tests/t8_gc_dma_content.cpp": "da0586e04b593db7f10e7c8681948ba7069dd6502f4a69de4a2c519b2a4b4d19",
+    "tests/t8_gc_dma_entry.inc": "42211e8a00a6efd7daf33dafb31d3e62b03ef9f1ab1577f0776c0ed029de253b",
+    "tests/t8_gc_dma_write_glsl.inc": "791d0cb188c3db319959d8d09cd03627eacd485baf915a77c1c5d83133b374ea",
+    "tests/t8_gc_dma_vk_query.cpp": "cea01c4c4ee962cb9d1cc6b09fe63013b0c452004f097dd034678a3de6bcca0e",
+    "scripts/t8_gc_dma_content.py": "4770ef9046f8eca2cd633c843b0484c3f538c7f742330c7d6501a952fcb12999",
+    "scripts/t8_gc_dma_windows_preflight.ps1": "1234be227e9c3711f7ff3f09011b8f4b9a70e91118bea302f8ffc5c26910b792"
+  },
+  "binary_sha256": {
+    "positive": "da615894ab1ecdbd552804d89d1b6eed1c8a5ce917b5a1381d1219a214ccd93a",
+    "no-dma-propagation": "5a7c1458c1d8aefb6ac4665f1d2ff0cbf6af06fe96ce588bb6c16bd88192bd16"
+  },
+  "query_sha256": "a1e2f395f9963e2abb2e2be10c6da6874176a815dbceacf37311c80e61813a00",
+  "evidence_sha256": {
+    "README.md": "c20020189c8c49b26f24aafb6b1a0fafb7f51ea540fb84a55fa48078022c110e",
+    "checked-exits.json": "5124da5c4db6ee33fb15987474438a34ffbfea93fcbd155941695b765183a45b",
+    "commands.json": "77966c22d0891df7b5db7a39b1b217f3d88c4027055e27dc215f713ca8c20e98",
+    "compile-results.json": "e1b79031d80f9895bda195149ee170b62e76681696d26b2089b96e72bef2ab6c",
+    "first-block.json": "60ded261d51a8b0b011d7b9fd4ebe9fafaa921ac2d20c07aa83974897f4c3276",
+    "lavapipe-preflight.json": "c8213c9f3d015764dfeea49f09b7630c68e5b6e265716741d61ae11e2cec6b02",
+    "negative-source-delta.patch": "35379f1d6b6d44a2149e09b71c9e5f47761698b950ecca2677fb446cf199392d",
+    "positive-link-command.json": "45e7b7ce37e7db9bac16752f873862ea6573cf48ce1ac02f4a6c69555932c6e7",
+    "run-positive.log": "1097e1c884b856032a4f2ea4f4bd780f8c2442f3e98c32dda913f2a4d4e180bc",
+    "windows-approval-rejection.json": "4ec4cae88cfc839aefa1207131e4b3fb9f318f2375715be36df7f465d85fafd2"
+  },
+  "status": "BLOCKED; no DMA content sensitivity or RTX result claimed"
+}
