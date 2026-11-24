@@ -1,0 +1,8 @@
+{
+  "current_classifier_rechecks_original_lowerings": true,
+  "matched": {
+    "guest_arena": 337,
+    "internal_flags_context": 65
+  },
+  "note": "Call must be an actual anchored ARM instruction; comment-only helper spoof is rejected by unit regression."
+}

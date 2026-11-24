@@ -1,0 +1,17 @@
+test_cfg_bypass_and_post_assignment (tests.test_rewrite_rbp_tso.RbpTSOTest.test_cfg_bypass_and_post_assignment) ... ok
+test_cli_hash_failure_and_disjoint_output (tests.test_rewrite_rbp_tso.RbpTSOTest.test_cli_hash_failure_and_disjoint_output) ... ok
+test_conditional_prologue_proven_frame_unchanged (tests.test_rewrite_rbp_tso.RbpTSOTest.test_conditional_prologue_proven_frame_unchanged) ... ok
+test_gpr_vector_and_rmw (tests.test_rewrite_rbp_tso.RbpTSOTest.test_gpr_vector_and_rmw) ... ok
+test_index_materialized_arena_and_address_only (tests.test_rewrite_rbp_tso.RbpTSOTest.test_index_materialized_arena_and_address_only) ... ok
+test_indirect_entry_cannot_inherit_layout_frame (tests.test_rewrite_rbp_tso.RbpTSOTest.test_indirect_entry_cannot_inherit_layout_frame) ... ok
+test_no_scratch_or_flags_clobber_crlf_eof (tests.test_rewrite_rbp_tso.RbpTSOTest.test_no_scratch_or_flags_clobber_crlf_eof) ... ok
+test_numeric_branch_retarget_and_closed_rejection (tests.test_rewrite_rbp_tso.RbpTSOTest.test_numeric_branch_retarget_and_closed_rejection) ... ok
+test_pure_frame_unchanged_and_arena_index_ordered (tests.test_rewrite_rbp_tso.RbpTSOTest.test_pure_frame_unchanged_and_arena_index_ordered) ... ok
+test_restored_frame_and_existing_order (tests.test_rewrite_rbp_tso.RbpTSOTest.test_restored_frame_and_existing_order) ... ok
+test_unsupported_base_is_rejected_even_in_frame (tests.test_rewrite_rbp_tso.RbpTSOTest.test_unsupported_base_is_rejected_even_in_frame) ... ok
+test_order_width_comments_and_atomic_operations (tests.test_rewrite_acquire_release.RewriteTest.test_order_width_comments_and_atomic_operations) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.081s
+
+OK

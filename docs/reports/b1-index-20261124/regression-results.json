@@ -1,0 +1,106 @@
+[
+  {
+    "file": "code_018.s",
+    "guest_pc": "0x110912",
+    "arm": "str q0, [x28, x16]",
+    "fence": "dmb ish",
+    "old_missing": true,
+    "fixed_correct": true,
+    "diagnostics": [
+      {
+        "function": "0x10",
+        "guest_pc": "0x110912",
+        "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS [RDI+RBP+0x14], X0",
+        "arm": "str q0, [x28, x16]",
+        "origin": "guest_arena",
+        "ordered": false
+      }
+    ]
+  },
+  {
+    "file": "code_022.s",
+    "guest_pc": "0x14a041",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "old_missing": true,
+    "fixed_correct": true,
+    "diagnostics": [
+      {
+        "function": "0x10",
+        "guest_pc": "0x14a041",
+        "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RSI+RBP]",
+        "arm": "ldr q2, [x28, x16]",
+        "origin": "guest_arena",
+        "ordered": false
+      }
+    ]
+  },
+  {
+    "file": "code_012.s",
+    "guest_pc": "0xb92d5",
+    "arm": "strb w20, [x28, x16]",
+    "fence": "dmb ish",
+    "old_missing": true,
+    "fixed_correct": true,
+    "diagnostics": [
+      {
+        "function": "0x10",
+        "guest_pc": "0xb92d5",
+        "guest": "MOV [RSP+RBP-0x20], BL",
+        "arm": "strb w20, [x28, x16]",
+        "origin": "guest_arena",
+        "ordered": false
+      }
+    ]
+  },
+  {
+    "file": "code_013.s",
+    "guest_pc": "0xbfbb8",
+    "flags_unmodified": true,
+    "diagnostics": [
+      {
+        "function": "0x10",
+        "guest_pc": "0xbfbb8",
+        "guest": "INC [RAX+4*RBP]",
+        "arm": "strb w4, [x6, #0x9c]",
+        "origin": "internal_flags_context",
+        "ordered": false
+      },
+      {
+        "function": "0x10",
+        "guest_pc": "0xbfbb8",
+        "guest": "INC [RAX+4*RBP]",
+        "arm": "strb w5, [x6, #0x9d]",
+        "origin": "internal_flags_context",
+        "ordered": false
+      }
+    ]
+  },
+  {
+    "file": "code_013.s",
+    "guest_pc": "0xbfbbb",
+    "flags_unmodified": true,
+    "diagnostics": [
+      {
+        "function": "0x10",
+        "guest_pc": "0xbfbbb",
+        "guest": "DEC [RBX+4*RBP]",
+        "arm": "strb w4, [x6, #0x9c]",
+        "origin": "internal_flags_context",
+        "ordered": false
+      },
+      {
+        "function": "0x10",
+        "guest_pc": "0xbfbbb",
+        "guest": "DEC [RBX+4*RBP]",
+        "arm": "strb w5, [x6, #0x9d]",
+        "origin": "internal_flags_context",
+        "ordered": false
+      }
+    ]
+  },
+  {
+    "case": "real_lowerings_qemu",
+    "returncode": 0
+  }
+]

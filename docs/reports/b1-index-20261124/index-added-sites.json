@@ -1,0 +1,1342 @@
+[
+  {
+    "file": "code_012.s",
+    "kind": "store_gpr",
+    "function": "0xb9250",
+    "guest_pc": "0xb92d5",
+    "guest": "MOV [RSP+RBP-0x20], BL",
+    "arm": "strb w20, [x28, x16]",
+    "fence": "dmb ish",
+    "offset": 1779698
+  },
+  {
+    "file": "code_018.s",
+    "kind": "store_vector",
+    "function": "0x110810",
+    "guest_pc": "0x110912",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS [RDI+RBP+0x14], X0",
+    "arm": "str q0, [x28, x16]",
+    "fence": "dmb ish",
+    "offset": 2372449
+  },
+  {
+    "file": "code_018.s",
+    "kind": "load_gpr",
+    "function": "0x110e30",
+    "guest_pc": "0x110f2d",
+    "guest": "PINSRB X0, [RSI+8*RBP+0x5], 0x2",
+    "arm": "ldrb w16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 2452904
+  },
+  {
+    "file": "code_018.s",
+    "kind": "load_gpr",
+    "function": "0x110e30",
+    "guest_pc": "0x110fff",
+    "guest": "PINSRB X0, [RSI+8*RBP+0x5], 0x8",
+    "arm": "ldrb w16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 2465088
+  },
+  {
+    "file": "code_018.s",
+    "kind": "load_gpr",
+    "function": "0x110e30",
+    "guest_pc": "0x1110d4",
+    "guest": "PINSRB X0, [RSI+8*RBP+0x5], 0xe",
+    "arm": "ldrb w16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 2477352
+  },
+  {
+    "file": "code_018.s",
+    "kind": "load_gpr",
+    "function": "0x110e30",
+    "guest_pc": "0x1111c8",
+    "guest": "PINSRB X0, [RSI+8*RBP+0x5], 0x5",
+    "arm": "ldrb w16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 2491068
+  },
+  {
+    "file": "code_018.s",
+    "kind": "load_gpr",
+    "function": "0x110e30",
+    "guest_pc": "0x11129a",
+    "guest": "PINSRB X0, [RSI+8*RBP+0x5], 0xb",
+    "arm": "ldrb w16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 2503265
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x149b20",
+    "guest_pc": "0x149bb1",
+    "guest": "Prefix(0xc5) Prefix(0xfa) VMOVQ X5, [RSI+RBP]",
+    "arm": "ldr d5, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1667036
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x149ef0",
+    "guest_pc": "0x14a041",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RSI+RBP]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1696615
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x149ef0",
+    "guest_pc": "0x14a08a",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X3, [RSI+RBP+0x10]",
+    "arm": "ldr q3, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1698527
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a1f0",
+    "guest_pc": "0x14a2e4",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RSI+RBP]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1712995
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a1f0",
+    "guest_pc": "0x14a31b",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RSI+RBP+0x10]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1714258
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a1f0",
+    "guest_pc": "0x14a3db",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RSI+RBP+0x20]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1718437
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a1f0",
+    "guest_pc": "0x14a419",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RSI+RBP+0x30]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1719785
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a737",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R9+RBP]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1737922
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a742",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R9+RBP+0x10]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1738236
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a769",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R9+RBP+0x20]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1739180
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a778",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R9+RBP+0x30]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1739495
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a7fd",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R11+RBP]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1742274
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a80b",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R11+RBP+0x10]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1742592
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a81a",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R10+RBP]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1742883
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a828",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R10+RBP+0x10]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1743201
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a837",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R11+RBP+0x20]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1743519
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a846",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R11+RBP+0x30]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1743837
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a855",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R10+RBP+0x20]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1744155
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a864",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R10+RBP+0x30]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1744473
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a901",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R9+RBP+0x40]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1747812
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a910",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R9+RBP+0x50]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1748129
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a93d",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R9+RBP+0x60]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1749081
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a94c",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R9+RBP+0x70]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1749399
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a9d3",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R11+RBP+0x40]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1752272
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a9e2",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R11+RBP+0x50]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1752591
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14a9f1",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R10+RBP+0x40]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1752910
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14aa00",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R10+RBP+0x50]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1753229
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14aa0f",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R11+RBP+0x60]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1753548
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14aa1e",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R11+RBP+0x70]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1753868
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14aa2d",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R10+RBP+0x60]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1754187
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14aa3c",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R10+RBP+0x70]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1754507
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14aab9",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RDX+RBP]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1757180
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14aac6",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X1, [RDX+RBP+0x10]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1757486
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14aad4",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RBX+RBP]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1757765
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14aae1",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X1, [RBX+RBP+0x10]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1758071
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14aaef",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RDX+RBP+0x20]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1758377
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14aafd",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X1, [RDX+RBP+0x30]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1758683
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14ab0b",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RBX+RBP+0x20]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1758989
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14ab19",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X1, [RBX+RBP+0x30]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1759295
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14ab99",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RAX+RBP]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1762020
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14aba6",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X1, [RAX+RBP+0x10]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1762326
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14abb4",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R14+RBP]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1762618
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14abc2",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R14+RBP+0x10]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1762937
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14abd1",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RAX+RBP+0x20]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1763243
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14abdf",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X1, [RAX+RBP+0x30]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1763549
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14abed",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R14+RBP+0x20]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1763868
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14abfc",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R14+RBP+0x30]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1764187
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14ac7b",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RDX+RBP+0x40]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1766943
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14ac89",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X1, [RDX+RBP+0x50]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1767249
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14ac97",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RBX+RBP+0x40]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1767555
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14aca5",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X1, [RBX+RBP+0x50]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1767861
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14acb3",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RDX+RBP+0x60]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1768167
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14acc1",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X1, [RDX+RBP+0x70]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1768474
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14accf",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RBX+RBP+0x60]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1768780
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14acdd",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X1, [RBX+RBP+0x70]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1769087
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14ad5f",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RAX+RBP+0x40]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1771895
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14ad70",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X1, [RAX+RBP+0x50]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1772253
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14ad7e",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R14+RBP+0x40]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1772572
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14ad8d",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R14+RBP+0x50]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1772891
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14ad9c",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X2, [RAX+RBP+0x60]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1773197
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14adaa",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X1, [RAX+RBP+0x70]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1773504
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14adb8",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X2, [R14+RBP+0x60]",
+    "arm": "ldr q2, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1773823
+  },
+  {
+    "file": "code_022.s",
+    "kind": "load_vector",
+    "function": "0x14a680",
+    "guest_pc": "0x14adc7",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x78) VMOVUPS X1, [R14+RBP+0x70]",
+    "arm": "ldr q1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1774143
+  },
+  {
+    "file": "code_106.s",
+    "kind": "load_vector",
+    "function": "0x5344a0",
+    "guest_pc": "0x53451e",
+    "guest": "Prefix(0xc5) Prefix(0xfa) VMOVSS X0, [RDI+8*RBP]",
+    "arm": "ldr s0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 420633
+  },
+  {
+    "file": "code_106.s",
+    "kind": "load_vector",
+    "function": "0x5344a0",
+    "guest_pc": "0x534523",
+    "guest": "Prefix(0xc5) Prefix(0xfa) VMOVSS X1, [RDI+8*RBP+0x4]",
+    "arm": "ldr s1, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 420835
+  },
+  {
+    "file": "code_125.s",
+    "kind": "load_vector",
+    "function": "0x604f60",
+    "guest_pc": "0x605020",
+    "guest": "Prefix(0xc5) Prefix(0xfe) VMOVDQU Y4, [RAX+4*RBP]",
+    "arm": "ldr q4, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1483761
+  },
+  {
+    "file": "code_125.s",
+    "kind": "load_vector",
+    "function": "0x604f60",
+    "guest_pc": "0x605020",
+    "guest": "Prefix(0xc5) Prefix(0xfe) VMOVDQU Y4, [RAX+4*RBP]",
+    "arm": "ldr q20, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1483807
+  },
+  {
+    "file": "code_125.s",
+    "kind": "store_vector",
+    "function": "0x604f60",
+    "guest_pc": "0x605045",
+    "guest": "Prefix(0xc5) Prefix(0xfa) VMOVDQU [RBX+2*RBP], X4",
+    "arm": "str q4, [x28, x16]",
+    "fence": "dmb ish",
+    "offset": 1484987
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609b80",
+    "guest": "Prefix(0xc5) Prefix(0xfe) VMOVDQU Y0, [RSI+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 52848
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609b80",
+    "guest": "Prefix(0xc5) Prefix(0xfe) VMOVDQU Y0, [RSI+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 52894
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609bd0",
+    "guest": "Prefix(0xc5) Prefix(0xfe) VMOVDQU Y0, [RBX+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 56863
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609bd0",
+    "guest": "Prefix(0xc5) Prefix(0xfe) VMOVDQU Y0, [RBX+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 56909
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609c30",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 60993
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609c30",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 61039
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609d80",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R15+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 78542
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609d80",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R15+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 78588
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609de0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 82694
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609de0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 82740
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609f50",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R13+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 100787
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609f50",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R13+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 100833
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609fb0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 104900
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x609fb0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 104946
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a110",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R15+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 122764
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a110",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R15+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 122810
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a170",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 126887
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a170",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 126933
+  },
+  {
+    "file": "code_126.s",
+    "kind": "store_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a2f2",
+    "guest": "Prefix(0xc5) Prefix(0xfe) VMOVDQU [RDX+RBP+0x8], Y0",
+    "arm": "str q0, [x28, x16]",
+    "fence": "dmb ish",
+    "offset": 145720
+  },
+  {
+    "file": "code_126.s",
+    "kind": "store_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a2f2",
+    "guest": "Prefix(0xc5) Prefix(0xfe) VMOVDQU [RDX+RBP+0x8], Y0",
+    "arm": "str q16, [x28, x16]",
+    "fence": "dmb ish",
+    "offset": 145765
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a340",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 149099
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a340",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 149145
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a4a0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R15+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 166971
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a4a0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R15+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 167017
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a680",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R9+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 189356
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a680",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R9+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 189402
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a6e0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 193478
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a6e0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 193524
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a770",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R12+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 201004
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a770",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R12+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 201050
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a9d0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 230692
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60a9d0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 230738
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60aa30",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 234826
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60aa30",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 234872
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60aa8c",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R12+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 238961
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60aa8c",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R12+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 239007
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60abf0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R13+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 256710
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60abf0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R13+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 256756
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60ac4d",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R12+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 260863
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60ac4d",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R12+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 260909
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60adb0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R13+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 278786
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60adb0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R13+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 278832
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60ae0c",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R13+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 282860
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60ae0c",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R13+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 282906
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60ae8b",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R13+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 289659
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60ae8b",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R13+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 289705
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60aff0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 307372
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60aff0",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R14+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 307418
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60b039",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R12+RBP]",
+    "arm": "ldr q0, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 311441
+  },
+  {
+    "file": "code_126.s",
+    "kind": "load_vector",
+    "function": "0x609710",
+    "guest_pc": "0x60b039",
+    "guest": "Prefix(0xc4) Prefix(0xc1) Prefix(0x7e) VMOVDQU Y0, [R12+RBP]",
+    "arm": "ldr q16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 311487
+  },
+  {
+    "file": "code_126.s",
+    "kind": "store_gpr",
+    "function": "0x60e080",
+    "guest_pc": "0x60e354",
+    "guest": "MOV [RSP+RBP-0x70], CL",
+    "arm": "strb w21, [x28, x16]",
+    "fence": "dmb ish",
+    "offset": 848315
+  },
+  {
+    "file": "code_227.s",
+    "kind": "load_vector",
+    "function": "0xd64bc0",
+    "guest_pc": "0xd64db8",
+    "guest": "Prefix(0xc5) Prefix(0xfa) VMOVSS X4, [RDI+4*RBP]",
+    "arm": "ldr s4, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 2139052
+  },
+  {
+    "file": "code_227.s",
+    "kind": "load_vector",
+    "function": "0xd64bc0",
+    "guest_pc": "0xd64dbd",
+    "guest": "Prefix(0xc5) Prefix(0xfa) VMOVSS X5, [RDI+4*RBP+0x4]",
+    "arm": "ldr s5, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 2139254
+  },
+  {
+    "file": "code_227.s",
+    "kind": "load_vector",
+    "function": "0xd64bc0",
+    "guest_pc": "0xd64dc3",
+    "guest": "Prefix(0xc5) Prefix(0xfa) VMOVSS X6, [RDI+4*RBP+0x8]",
+    "arm": "ldr s6, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 2139456
+  },
+  {
+    "file": "code_233.s",
+    "kind": "load_vector",
+    "function": "0xdcb920",
+    "guest_pc": "0xdcb988",
+    "guest": "Prefix(0xc5) Prefix(0xfa) VMOVSS X4, [RDX+RBP+0x84]",
+    "arm": "ldr s4, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 2660943
+  },
+  {
+    "file": "code_236.s",
+    "kind": "load_vector",
+    "function": "0xdfc990",
+    "guest_pc": "0xdfde8a",
+    "guest": "Prefix(0xc4) REX.B Prefix(0x7a) VMOVSS X11, [R15+4*RBP+0x4]",
+    "arm": "ldr s11, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1507737
+  },
+  {
+    "file": "code_265.s",
+    "kind": "load_gpr",
+    "function": "0xfde0b0",
+    "guest_pc": "0xfde26b",
+    "guest": "Prefix(0xc5) Prefix(0xf1) VPINSRW X0, X1, [RCX+2*RBP], 0x3",
+    "arm": "ldrh w16, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1857616
+  },
+  {
+    "file": "code_320.s",
+    "kind": "load_vector",
+    "function": "0x1346ba0",
+    "guest_pc": "0x1346d2f",
+    "guest": "Prefix(0xc5) Prefix(0xf8) VMOVUPS X4, [RDX+RBP]",
+    "arm": "ldr q4, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 1738411
+  },
+  {
+    "file": "code_433.s",
+    "kind": "load_vector",
+    "function": "0x1b0a1d0",
+    "guest_pc": "0x1b0a352",
+    "guest": "Prefix(0xc5) Prefix(0xfa) VMOVSS X4, [RSI+RBP+0x70]",
+    "arm": "ldr s4, [x28, x16]",
+    "fence": "dmb ishld",
+    "offset": 861092
+  }
+]

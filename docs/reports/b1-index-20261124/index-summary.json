@@ -1,0 +1,34 @@
+{
+  "baseline": "790422fb",
+  "previous_barriers": 581203,
+  "total_barriers": 581337,
+  "added_barriers": 134,
+  "added_text_bytes": 536,
+  "types": {
+    "store_gpr": 2,
+    "store_vector": 4,
+    "load_gpr": 6,
+    "load_vector": 122
+  },
+  "delta_changed_files": [
+    "code_012.s",
+    "code_018.s",
+    "code_022.s",
+    "code_106.s",
+    "code_125.s",
+    "code_126.s",
+    "code_227.s",
+    "code_233.s",
+    "code_236.s",
+    "code_265.s",
+    "code_320.s",
+    "code_433.s"
+  ],
+  "diagnostic_origins": {
+    "guest_arena": 337,
+    "internal_flags_context": 65
+  },
+  "indeterminate": 0,
+  "prior_fences_preserved": true,
+  "no_new_x6_fences": true
+}

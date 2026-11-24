@@ -35,7 +35,7 @@ class RbpTSOTest(unittest.TestCase):
         self.assertIn(' dmb ish\n str q0, [x28, x16]', out)
         self.assertEqual(rewrite(out), (out, []))
 
-    def test_pure_frame_and_index_unchanged(self):
+    def test_pure_frame_unchanged_and_arena_index_ordered(self):
         src = function(''' // 0x10: MOV RBP, RSP
  mov x25, x26
  // 0x13: MOV RAX, [RBP+8]
@@ -49,7 +49,7 @@ class RbpTSOTest(unittest.TestCase):
 ''')
         self.assertEqual(rewrite(src), (src, []))
         src = function(' // 0x10: MOV RAX, [RAX+RBP]\n ldr x19, [x28, x16]\n')
-        self.assertEqual(rewrite(src), (src, []))
+        self.assertEqual(len(rewrite(src)[1]), 1)
 
     def test_conditional_prologue_proven_frame_unchanged(self):
         src = function(' // 0x10: JE .+30\n b.eq L_fn_0x10_loc_0x40\n'
@@ -150,6 +150,26 @@ L_fn_0x10_loc_0x30:
             rewrite(src.replace('[RBP+UNKNOWN]', '[RBP]').replace('ldr x19, [x28, x16]', 'mystery x19, [x28, x16]'))
         good = src.replace('MOV RBP, RSP', 'MOV RBP, RDI').replace('[RBP+UNKNOWN]', '[RBP+4*RDX-0x430]')
         self.assertEqual(len(rewrite(good)[1]), 1)
+
+    def test_index_materialized_arena_and_address_only(self):
+        src = function(' // 0x10: VBROADCASTSS X0, [RAX+RBP]\n'
+                       ' add x16, x28, x16\n ld1r {v0.4s}, [x16]\n')
+        diag = []
+        fixed, sites = rewrite(src, diag)
+        self.assertEqual(len(sites), 1)
+        self.assertIn('ld1r {v0.4s}, [x16]\n dmb ishld', fixed)
+        self.assertEqual(diag[0]['origin'], 'guest_arena_materialized')
+        for guest in ['LEA EAX, [8*RBP]', 'PREFETCHW [RAX+4*RBP]']:
+            src = function(' // 0x10: ' + guest + '\n nop\n')
+            self.assertEqual(rewrite(src), (src, []))
+        fake = function(' // 0x10: MOV [RAX+RBP], RDX\n'
+                        ' // bl _recomp_guest_context_v2\n mov x6, x16\n'
+                        ' ldp x16, x30, [sp], #16\n strb w4, [x6, #0x9c]\n')
+        diag = []
+        self.assertEqual(rewrite(fake, diag), (fake, []))
+        self.assertEqual(diag[0]['origin'], 'indeterminate')
+        with self.assertRaises(ValueError):
+            rewrite(function(' // 0x10: MOV [RAX+UNKNOWN*RBP], RDX\n str x22, [x28, x16]\n'))
 
     def test_cli_hash_failure_and_disjoint_output(self):
         script = Path(__file__).resolve().parents[1] / 'tools/rewrite_rbp_tso.py'

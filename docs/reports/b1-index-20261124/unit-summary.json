@@ -1,0 +1,6 @@
+{
+  "command": "python3 -m unittest tests.test_rewrite_rbp_tso tests.test_rewrite_acquire_release -v",
+  "tests": 12,
+  "result": "PASS",
+  "evidence": "executed in WSL during this delta; transcript contains individual results"
+}

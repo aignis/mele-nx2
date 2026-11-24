@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Reassemble sealed corpus and compare machine instructions and branch symbols."""
 from pathlib import Path
-import concurrent.futures, hashlib, json, re, shutil, subprocess, sys, struct
-ROOT = Path('/home/icasula/e1-b1-real-corpus-20261124')
+import concurrent.futures, hashlib, json, re, shutil, subprocess, sys, struct, os
+ROOT = Path(os.environ.get('B1_BASELINE', '/home/icasula/e1-b1-real-corpus-20261124'))
 REPO = Path(__file__).resolve().parents[1]
 OUT = Path(sys.argv[1])
 SRC = OUT/'sources'
 PRE = '/opt/devkitpro/devkitA64/bin/aarch64-none-elf-'
+base_manifest = ROOT/'sources/b1-manifest.json'
+base_rows = {r['file']:r for r in json.loads(base_manifest.read_text())['rows']} if base_manifest.exists() else {}
+base_proof = ROOT/'machine-results.json'
+base_objects = {r['file']:r['sha256'] for r in json.loads(base_proof.read_text()) if r.get('sha256')} if base_proof.exists() else {}
 def run(cmd):
     p = subprocess.run(list(map(str, cmd)), capture_output=True, text=True)
     if p.returncode: raise RuntimeError(str(cmd) + '\n' + p.stderr)
@@ -52,7 +56,13 @@ def source_labels(text):
 def build(row):
     name=row['file'];original=ROOT/'objects'/(Path(name).stem+'.o');obj=OUT/'objects'/original.name
     before=(ROOT/'sources'/name).read_text();after=(SRC/name).read_text()
-    if not row['changed']:
+    if name in base_rows:
+        assert hashlib.sha256((ROOT/'sources'/name).read_bytes()).hexdigest()==base_rows[name]['output_sha256']
+    if name in base_objects:
+        assert hashlib.sha256(original.read_bytes()).hexdigest()==base_objects[name]
+    added=row['barriers']-base_rows.get(name,{}).get('barriers',0)
+    assert added>=0
+    if before == after:
         shutil.copy2(original,obj)
         assert obj.read_bytes()==original.read_bytes()
         return dict(file=name,changed=False)
@@ -62,7 +72,7 @@ def build(row):
     for j,line in enumerate(new):
         if i<len(old) and line==old[i]:mapping[i*4]=j*4;i+=1
         else:assert line in {'dmb ish','dmb ishld'},(name,i,line)
-    assert i==len(old) and len(new)-len(old)==row['barriers']
+    assert i==len(old) and len(new)-len(old)==added
     a,sa,ra=disassemble(original);b,sb,rb=disassemble(obj)
     assert len(a)==len(old) and len(b)==len(new),(name,len(a),len(old),len(b),len(new))
     labels_before=source_labels(before);labels_after=source_labels(after)
@@ -92,7 +102,7 @@ def build(row):
         assert ndest in label_targets.get(dest,set()),(name,hex(pc),hex(dest),hex(ndest),sa.get(dest),sb.get(ndest))
         branches+=1
     assert {mapping[k]:v for k,v in ra.items()}==rb
-    return dict(file=name,changed=True,branches=branches,original_instructions=len(old),barriers=row['barriers'],sha256=hashlib.sha256(obj.read_bytes()).hexdigest())
+    return dict(file=name,changed=True,branches=branches,original_instructions=len(old),barriers=added,sha256=hashlib.sha256(obj.read_bytes()).hexdigest())
 
 manifest=json.loads((SRC/'b1-manifest.json').read_text())
 (OUT/'objects').mkdir(exist_ok=True)
@@ -103,6 +113,6 @@ changed=[OUT/'objects'/(Path(r['file']).stem+'.o') for r in results if r['change
 run([PRE+'ar','rcs',OUT/'b1-changed.a',*changed])
 isa=run(['python3',REPO/'scripts/t8b_audit_switch_tls.py',OUT/'b1-changed.a',OUT/'isa.json','--require-clean'])
 (OUT/'isa.log').write_text(isa)
-summary=dict(files=len(results),changed=len(changed),barriers=manifest['barriers'],branches_checked=sum(r.get('branches',0) for r in results),isa='PASS')
+summary=dict(files=len(results),changed=len(changed),baseline=str(ROOT),barriers=sum(r.get('barriers',0) for r in results),branches_checked=sum(r.get('branches',0) for r in results),isa='PASS')
 (OUT/'machine-summary.json').write_text(json.dumps(summary,indent=2))
 print(summary)

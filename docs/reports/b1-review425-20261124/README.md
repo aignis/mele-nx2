@@ -84,3 +84,10 @@ El verificador puede reutilizar objetos existentes del mismo banco: no los acept
 por su mera presencia, sino que compara todo el ensamblado real con el origen y el
 resultado fuente actual. Para reproducir la compilación completa usar banco nuevo.
 No modifica el corpus original ni switch-corpus.rsp. No escribe en Windows.
+
+## Alcance ampliado por decisión #602
+
+La exclusión histórica de RBP como índice queda superada por
+[el delta experimental de índices](../b1-index-20261124/README.md).
+Los resultados anteriores permanecen como evidencia histórica; no representan
+cobertura general ni aceptación de la transformación del corpus.

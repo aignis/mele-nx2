@@ -2727,3 +2727,12 @@ Native compose review #1 fixes (2026-11-24): join right reserved before waiting 
 - Full historical verdict and current independent-review scope preserved in docs/reports/b1-review425-20261124/review425-original.md; README and historical pointer updated.
 - 790422fb remains proposed closure for all three blockers, not accepted B1. Pending independent coverage of dispatcher entries, tables/expressions outside branch recognition, and memory/writeback forms.
 - No tests repeated, no runtime/tool changes, no integration/NRO. Existing 581203 DMB cost remains unmeasured; hardware SMOKE does not validate corpus transformation.
+
+
+2026-11-24 E1 B1 index delta on 749808a7 (decision #602), experimental only.
+- Added 134 barriers versus 790422fb: 128 ISHLD (6 GPR/122 vector loads), 6 ISH (2 GPR/4 vector stores), 12 changed objects, +536 text bytes; all prior 581203 fences preserved, new total 581337.
+- Real regressions 0x110912/0x14a041/0xb92d5: old 790422fb missing barrier, corrected positions verified and old/new lowerings assembled devkitA64 O2. QEMU executes corrected addressing/bytes PASS. code_013 0xbfbb8 and 0xbfbbb flags controls byte-identical. 12 unit tests PASS.
+- Delta machine proof: 996819 original instructions, 75024 branch targets and text relocations preserved against sealed 790422fb bank; 454 baseline objects byte-identical. ISA 12-member archive PASS, 0 MRS TPIDR_EL0, 0 forbidden.
+- Recognized index inventory: 337 x28 memory operations and 65 exact flags-helper patterns, 0 indeterminate in that recognized set. 63 x6 cases still pending independent provenance confirmation (not counted as independently proven context); no new x6 barriers.
+- Evidence docs/reports/b1-index-20261124/; bank /home/icasula/e1-b1-index-final2-20261124. Original staged 466 sources/objects hashes intact. No integration, NRO, runtime defaults, original corpus/RSP or Windows edits.
+- B1 remains experimental pending independent complete operand coverage, final ELF/table/expression checks and guest cost measurement; hardware SMOKE does not validate corpus transformation.

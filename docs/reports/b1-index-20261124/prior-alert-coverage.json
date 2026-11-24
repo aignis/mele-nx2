@@ -1,0 +1,8 @@
+{
+  "previous_alerts": 199,
+  "arena_alerts_exactly_matched_by_added_barriers": 134,
+  "x6_alerts_exactly_matched_by_preserved_helper_patterns": 65,
+  "missing_or_extra_known_arena_sites": 0,
+  "independent_confirmation_pending_x6": 63,
+  "scope": "Exact match to saved prior audit warnings, not an independent complete operand inventory."
+}

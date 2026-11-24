@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add B1 TSO fences to non-frame base-RBP accesses in annotated ARM64 ELF asm.
+"""Add B1 TSO fences to non-frame base-RBP and arena RBP-index accesses in annotated ARM64 ELF asm.
 
 DMB ISHLD follows loads; DMB ISH precedes stores. Fixed branch displacements
 are symbolized before insertion to preserve their original targets. No scratch
@@ -131,9 +131,40 @@ def symbolize_numeric_branches(text):
                    for i, line in enumerate(lines))
 
 
-def rewrite(text):
+def index_memory_origin(lower, mem):
+    """Prove only direct arena, adjacent arena ADD, or exact flags-helper tail.
+
+    This is deliberately not a general register-provenance analysis. Unproved
+    non-arena bases are exposed as indeterminate, never counted as guest/context.
+    """
+    base = re.search(r'\[(x\d+)\b', mem['operands'])[1]
+    if base == 'x28':
+        return 'guest_arena'
+    prefix = lower[:mem.start()]
+    if re.search(r'(?m)^\s*add\s+' + base + r',\s*x28,\s*x\d+\s*\Z', prefix):
+        return 'guest_arena_materialized'
+    if base == 'x6' and re.search(r'\[x6,\s*#0x9[cd]\]', mem['operands']):
+        tail = (r'(?m)^[ \t]*bl\s+_recomp_guest_context_v2\s*\n'
+                r'\s*mov\s+x6,\s*x16\s*\n'
+                r'\s*ldp\s+x16,\s*x30,\s*\[sp\],\s*#16\s*\n'
+                r'(?:\s*strb\s+w[45],\s*\[x6,\s*#0x9[cd]\]\s*\n)*\s*\Z')
+        if re.search(tail, prefix):
+            return 'internal_flags_context'
+    return 'indeterminate'
+
+
+def validate_index_expression(comment, pc):
+    expression = ANY_RBP.search(comment)[0][1:-1]
+    reg = r'(?:R(?:AX|BX|CX|DX|SI|DI|BP|SP|[89]|1[0-5])|E(?:AX|BX|CX|DX|SI|DI|BP|SP))'
+    term = r'(?:(?:[1248]\*)?' + reg + r'|0x[0-9a-fA-F]+|[0-9]+)'
+    if not re.fullmatch(term + r'(?:\s*[+-]\s*' + term + r')*', expression.strip()):
+        raise ValueError('unsupported RBP index expression at ' + pc + ': ' + comment)
+
+def rewrite(text, diagnostics=None):
     """Return fenced assembly with preserved branch targets and a site list."""
     edits, sites = [], []
+    diagnostics = [] if diagnostics is None else diagnostics
+    diagnostic_start = len(diagnostics)
     functions = list(FUNCTION.finditer(text))
     if '_fn_' in text and not functions:
         raise ValueError('unrecognized function annotation')
@@ -144,9 +175,11 @@ def rewrite(text):
             continue
         comments = list(GUEST.finditer(body))
         for ci, c in enumerate(comments):
-            if BASE_RBP.search(c[2]):
+            if ANY_RBP.search(c[2]) and not BASE_RBP.search(c[2]):
+                validate_index_expression(c[2], c[1])
+            if ANY_RBP.search(c[2]):
                 address = re.search(r'\[\s*(?:RBP|EBP)\s*([^\]]*)\]', c[2])
-                if not address or not re.fullmatch(r'(?:\s*[+-]\s*(?:0x[0-9a-fA-F]+|[0-9]+|(?:[1248]\*)?(?:R(?:AX|BX|CX|DX|SI|DI|BP|SP|[89]|1[0-5])|E(?:AX|BX|CX|DX|SI|DI|BP|SP))))*', address[1]):
+                if BASE_RBP.search(c[2]) and (not address or not re.fullmatch(r'(?:\s*[+-]\s*(?:0x[0-9a-fA-F]+|[0-9]+|(?:[1248]\*)?(?:R(?:AX|BX|CX|DX|SI|DI|BP|SP|[89]|1[0-5])|E(?:AX|BX|CX|DX|SI|DI|BP|SP))))*', address[1])):
                     raise ValueError('unsupported RBP base expression at ' + c[1] + ': ' + c[2])
                 end = comments[ci + 1].start() if ci + 1 < len(comments) else len(body)
                 lowered = body[c.end():end]
@@ -157,7 +190,7 @@ def rewrite(text):
                 # LEA/prefetch/NOP are address-only. All other base accesses must
                 # have a supported emitted memory instruction, or fail closed.
                 _, op, _ = instruction(c[2])
-                if op not in {'LEA', 'NOP', 'PREFETCHT0', 'PREFETCHT1', 'PREFETCHT2', 'PREFETCHNTA'}:
+                if op not in {'LEA', 'NOP', 'PREFETCHT0', 'PREFETCHT1', 'PREFETCHT2', 'PREFETCHNTA', 'PREFETCHW', 'PREFETCHWT1'}:
                     if not re.search(r'\b(?:ldr\w*|str\w*|ldur\w*|stur\w*|ldp|stp|ldnp|stnp|ld[1-4]r?|st[1-4]|ldapr\w*|ldar\w*|stlr\w*|ld\w*al\w*|cas\w*|swp\w*)\s', lowered):
                         raise ValueError('unsupported RBP lowering at ' + c[1])
         decoded = [instruction(c[2]) for c in comments]
@@ -165,9 +198,10 @@ def rewrite(text):
         reassigned = any(writes_rbp(*ins) for ins in decoded)
         proof = frame_proof(comments, body) if has_frame and not reassigned else None
         for i, c in enumerate(comments):
-            if not BASE_RBP.search(c[2]):
+            if not ANY_RBP.search(c[2]):
                 continue
-            if proof is not None and proof[i] == {True}:
+            indexed = not BASE_RBP.search(c[2])
+            if not indexed and proof is not None and proof[i] == {True}:
                 continue
             end = comments[i + 1].start() if i + 1 < len(comments) else len(body)
             lower = body[c.end():end]
@@ -178,6 +212,12 @@ def rewrite(text):
                 suffix = lower[mem.end():]
                 prefix = lower[:mem.start()]
                 fenced = bool(re.match(r'\s*dmb\s+ish(?:ld)?\b', suffix)) if load else bool(re.search(r'dmb\s+ish\s*$', prefix))
+                if indexed:
+                    origin = index_memory_origin(lower, mem)
+                    diagnostics.append(dict(function=fn[1], guest_pc=c[1], guest=c[2],
+                                            arm=mem[0].strip(), origin=origin, ordered=fenced))
+                    if origin not in {'guest_arena', 'guest_arena_materialized'}:
+                        continue
                 if fenced:
                     continue
                 newline = mem['end'] or ('\r\n' if '\r\n' in text else '\n')
@@ -194,7 +234,8 @@ def rewrite(text):
     if edits:
         symbolic = symbolize_numeric_branches(text)
         if symbolic != text:
-            return rewrite(symbolic)
+            del diagnostics[diagnostic_start:]
+            return rewrite(symbolic, diagnostics)
     chunks, previous = [], 0
     for at, addition in sorted(edits):
         chunks.extend((text[previous:at], addition))
@@ -235,11 +276,12 @@ def main():
         data = path.read_bytes()
         if expected and digest(data) != expected[path.name]:
             raise ValueError('input changed after validation: ' + path.name)
-        converted, sites = rewrite(data.decode('utf-8'))
+        diagnostics = []
+        converted, sites = rewrite(data.decode('utf-8'), diagnostics)
         output = converted.encode('utf-8')
         (dest / path.name).write_bytes(output)
         rows.append(dict(file=path.name,input_sha256=digest(data),output_sha256=digest(output),
-                         changed=data!=output,barriers=len(sites),sites=sites))
+                         changed=data!=output,barriers=len(sites),sites=sites,index_diagnostics=diagnostics))
     result = dict(files=len(rows),changed_files=sum(r['changed'] for r in rows),
                   barriers=sum(r['barriers'] for r in rows),seconds=time.monotonic()-started,rows=rows)
     (dest / 'b1-manifest.json').write_text(json.dumps(result, indent=2))

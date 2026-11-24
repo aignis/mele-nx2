@@ -99,3 +99,10 @@ Ver ../b1-review425-20261124/README.md. Los recuentos anteriores son históricos
 la nueva política de entradas locales es más conservadora. Dictamen íntegro
 #425 recuperado en ../b1-review425-20261124/review425-original.md; aceptación pendiente
 de revisión independiente del alcance. No inferir aceptación por el litmus.
+
+## Alcance ampliado por decisión #602
+
+La exclusión histórica de RBP como índice queda superada por
+[el delta experimental de índices](../b1-index-20261124/README.md).
+Los resultados anteriores permanecen como evidencia histórica; no representan
+cobertura general ni aceptación de la transformación del corpus.
