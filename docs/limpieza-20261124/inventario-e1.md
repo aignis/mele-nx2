@@ -547,12 +547,12 @@ branch refs/heads/e4/t8b-force-general-shaderwrite
 refs/heads/e1/console-crash-20261124 3fd3ce2599d288feb64d89997b3c8c27c9dfc119 origin/e1/console-crash-20261124
 refs/heads/e1/review-o2-dirty-20261124 463046925066fb026bdc34890e681b569db6c382 origin/e1/review-o2-dirty-20261124
 refs/heads/e1/t1-spin-yield-fastpath cc08692b94775af3365ab0701a71d59cc6c43072 origin/e1/t1-spin-yield-fastpath
-refs/heads/e1/t8-audio-integration 7caaa2fec77c11e1d0f71ad183cfb0ac5e9e17cf 
-refs/heads/e1/t8-cache-integration 6c096415bd7db4aa142b64d90590eeaecb09fd98 
+refs/heads/e1/t8-audio-integration 7caaa2fec77c11e1d0f71ad183cfb0ac5e9e17cf
+refs/heads/e1/t8-cache-integration 6c096415bd7db4aa142b64d90590eeaecb09fd98
 refs/heads/e1/t8-dirty-integration 1227c8e790a847cee439e9d31a9dfeacd9105892 origin/integration/me1
 refs/heads/e1/t8-native-1core-compose ac24d72ac15f78f105b1b438a46f49a2e23de2d6 origin/integration/me1
-refs/heads/e1/t8-native-wake-opt 26ba793f88f205f61b6cdb227e58dfd8d217a277 
-refs/heads/e1/t8-o2-integration b8b38b4c63292e103d4f33d32954f1b13c1048a2 
+refs/heads/e1/t8-native-wake-opt 26ba793f88f205f61b6cdb227e58dfd8d217a277
+refs/heads/e1/t8-o2-integration b8b38b4c63292e103d4f33d32954f1b13c1048a2
 refs/heads/e1/t8-step1-stack-trampoline 598bd3a66671543a0c267d0504358210a235c1ca origin/e1/t8-step1-stack-trampoline
 refs/heads/e1/t8-step2-on-integration 5f5dfbf0d55826c32d07b679c57739d9c53b0270 origin/e1/t8-step2-on-integration
 refs/heads/e1/t8-step2a-subsystem-locks 5f72c605e7c3971ad61b361ab24166351396688b origin/e1/t8-step2a-subsystem-locks
@@ -561,60 +561,60 @@ refs/heads/e1/t8-step3a-tls-condvar 52df22bbd5d4d61d055faae022f2268c215b340c ori
 refs/heads/e1/t8-step3b-audio-ab-prep 867b114a5a23a0ff6ecd36034ac47962f8899252 origin/e1/t8-step3b-audio-ab-prep
 refs/heads/e1/t8-step3b-native-threads edf8b0ce60566dff66a17b0a6ba364d3d5fc4462 origin/e1/t8-step3b-native-threads
 refs/heads/e1/t8-step3b-pm4-native-pump db39412a5dfde5578976b2657480deee935710f0 origin/e1/t8-step3b-pm4-native-pump
-refs/remotes/origin/e1/combined-candidate 6ad10537706be40cb6738c32da77873e30f88b38 
-refs/remotes/origin/e1/combined-diag de0f002a2db144b8f5de2292c5a7c06542ef83d5 
-refs/remotes/origin/e1/combined-hle-stall-nro-20261123 18e12c2cdbd2485daf598adece2c6c31ce1cd7cd 
-refs/remotes/origin/e1/combined-log-hardening f21e63723e1669332e60282b214473edb2485618 
-refs/remotes/origin/e1/combined-runtime-corpus-nro d50a0ea8c4c53c570682a7897c2248de4a3d2b5a 
-refs/remotes/origin/e1/combined-shepard-movie 32148940cb7fec83a162c96fe50e1dabb1eda2cd 
-refs/remotes/origin/e1/combined-stall-diagnostic-nro faa29a2a700f1b95555627bbd155c5a399b6eea9 
-refs/remotes/origin/e1/combined-stall-observability 89272a727746b0d96b12a3e567b75dca678c10f6 
-refs/remotes/origin/e1/console-crash-20261124 3fd3ce2599d288feb64d89997b3c8c27c9dfc119 
-refs/remotes/origin/e1/crt-bounded-investigation 4b06d00551dd247bc9c651bcc6a9258d75b43362 
-refs/remotes/origin/e1/hle-active-fiber-20261123 9ad92c78c162ee5caf4f3224e9e19bca68d8e4a2 
-refs/remotes/origin/e1/hle-stall-active-diagnosis-20261123 1c5ace3cec9d550687f4d1efa8b79839b2f62fc3 
-refs/remotes/origin/e1/hle-stall-local-discriminator-20261123 38451cd131dd541f6d5f4887fe927e582040f3ec 
-refs/remotes/origin/e1/hle-yield-correlated-discriminator-20261123 f11c974bc6e2a04971e2cb82ad5afa6845432563 
-refs/remotes/origin/e1/integrated-ui-movie d01139b055b67ecbc6681e658f0d4123c0214ba2 
-refs/remotes/origin/e1/job-memory 7f00399bee0138854fd3e0480e254b582d1cf329 
-refs/remotes/origin/e1/jump-table-metadata 22786c64418cfda61c44bbfc6aea6abd336e2d7f 
-refs/remotes/origin/e1/live-pm4-single db0b73fbecd8221123f1d46ec03daffdf67c2dbd 
-refs/remotes/origin/e1/movie-direct 0714ea6a2fa3aef718064b06394bee4b9c6e51d5 
-refs/remotes/origin/e1/movie-ps-fingerprint 59361d54bed4cfbd5cca594a5f1705e4c3cf1cc6 
-refs/remotes/origin/e1/name-entry-candidate-forensics-20261123 f0922815cc0b6a5e2a48ed5b6bc1354bea43bc44 
-refs/remotes/origin/e1/perf-compact-gpu 038e1e6e54347ac339d85f351187951c94373a87 
-refs/remotes/origin/e1/pfof-candidate 54a0ccb6d98f54e840bece9d368899baa8841329 
-refs/remotes/origin/e1/pfof-directed-nro 19a75179228a50472df76ee18dcb1f01a499b707 
-refs/remotes/origin/e1/pfof-pc-evaluation cc55cb61f34e71e4d3047b2b7d4b5dd4d20fe79c 
-refs/remotes/origin/e1/pfof-review-fix f4350bd70fdb6370678e77f63a242a003f947660 
-refs/remotes/origin/e1/pm4-sparse-state 6b7b70e8d1227cfb759197c6f64362243267f091 
-refs/remotes/origin/e1/readme-translation-status-20261123 0e0c72c57252d2f2321130cfecc5347adf1287ab 
-refs/remotes/origin/e1/review-o2-dirty-20261124 463046925066fb026bdc34890e681b569db6c382 
-refs/remotes/origin/e1/run26-offline-quota-plan-20261123 8ee5891692c3325c165174337e5fe4c5c5abda39 
-refs/remotes/origin/e1/runtime-thread-horizon 71566a687a501b27821906b491c85d93391958ff 
-refs/remotes/origin/e1/runtime-thread-report-serialized 457b5528001afa7d86e0b2142aa04130be1eed1d 
-refs/remotes/origin/e1/shepard-cadence 23fa9f1d7538e8d6a36fb1a6f0ee59ef010c032c 
-refs/remotes/origin/e1/shepard-contour-sample 15dfe856c90a698d03c34953c9b312bedb026d2b 
-refs/remotes/origin/e1/shepard-probe 7d3b9072a06faaf5d8ce99ab84e8a4719a386f6d 
-refs/remotes/origin/e1/stall-active-diagnosis-20261123 3c062e604d399431caef1ac7f23cbe5d69012707 
-refs/remotes/origin/e1/stall-host-static-20261123 e328f26d2e55e49213e2a984a4402eb8eac96310 
-refs/remotes/origin/e1/stall-quota-input-recipe-20261123 9f7222c99d6347029709875709a7e30b2ed19d94 
-refs/remotes/origin/e1/switch-flip-dumps 1627338dc891c012282a71b43869cdf18408fbeb 
-refs/remotes/origin/e1/t1-abi2-unit-20261123 1b8b3f3235ec5566452742872f270d3fd867a8be 
-refs/remotes/origin/e1/t1-fp-isolated-20261123 f3bbcd67c75dd4205ae0b298ac4ba119032e6bd7 
-refs/remotes/origin/e1/t1-spin-yield-fastpath cc08692b94775af3365ab0701a71d59cc6c43072 
-refs/remotes/origin/e1/t8-native-1core-compose ac24d72ac15f78f105b1b438a46f49a2e23de2d6 
-refs/remotes/origin/e1/t8-native-wake-opt dcee7f71e1de0c2eab40d4694c538cc9002570a6 
-refs/remotes/origin/e1/t8-step1-stack-trampoline 598bd3a66671543a0c267d0504358210a235c1ca 
-refs/remotes/origin/e1/t8-step2-on-integration 5f5dfbf0d55826c32d07b679c57739d9c53b0270 
-refs/remotes/origin/e1/t8-step2a-subsystem-locks 5f72c605e7c3971ad61b361ab24166351396688b 
-refs/remotes/origin/e1/t8-step2b-fios-pthread-locks 651f3687a66b0ad2aae1500aeab264b389f1ff37 
-refs/remotes/origin/e1/t8-step3a-tls-condvar 52df22bbd5d4d61d055faae022f2268c215b340c 
-refs/remotes/origin/e1/t8-step3b-audio-ab-prep 867b114a5a23a0ff6ecd36034ac47962f8899252 
-refs/remotes/origin/e1/t8-step3b-native-threads edf8b0ce60566dff66a17b0a6ba364d3d5fc4462 
-refs/remotes/origin/e1/t8-step3b-pm4-native-pump db39412a5dfde5578976b2657480deee935710f0 
-refs/remotes/origin/e1/ui-texture-uploads 51f1eb82f613c3320a86e6f53197936c4997b9c9 
-refs/remotes/origin/e1/upstream-switch-experiment 433e4c517ccf309616fa4ca1646b2ad2e465bed3 
+refs/remotes/origin/e1/combined-candidate 6ad10537706be40cb6738c32da77873e30f88b38
+refs/remotes/origin/e1/combined-diag de0f002a2db144b8f5de2292c5a7c06542ef83d5
+refs/remotes/origin/e1/combined-hle-stall-nro-20261123 18e12c2cdbd2485daf598adece2c6c31ce1cd7cd
+refs/remotes/origin/e1/combined-log-hardening f21e63723e1669332e60282b214473edb2485618
+refs/remotes/origin/e1/combined-runtime-corpus-nro d50a0ea8c4c53c570682a7897c2248de4a3d2b5a
+refs/remotes/origin/e1/combined-shepard-movie 32148940cb7fec83a162c96fe50e1dabb1eda2cd
+refs/remotes/origin/e1/combined-stall-diagnostic-nro faa29a2a700f1b95555627bbd155c5a399b6eea9
+refs/remotes/origin/e1/combined-stall-observability 89272a727746b0d96b12a3e567b75dca678c10f6
+refs/remotes/origin/e1/console-crash-20261124 3fd3ce2599d288feb64d89997b3c8c27c9dfc119
+refs/remotes/origin/e1/crt-bounded-investigation 4b06d00551dd247bc9c651bcc6a9258d75b43362
+refs/remotes/origin/e1/hle-active-fiber-20261123 9ad92c78c162ee5caf4f3224e9e19bca68d8e4a2
+refs/remotes/origin/e1/hle-stall-active-diagnosis-20261123 1c5ace3cec9d550687f4d1efa8b79839b2f62fc3
+refs/remotes/origin/e1/hle-stall-local-discriminator-20261123 38451cd131dd541f6d5f4887fe927e582040f3ec
+refs/remotes/origin/e1/hle-yield-correlated-discriminator-20261123 f11c974bc6e2a04971e2cb82ad5afa6845432563
+refs/remotes/origin/e1/integrated-ui-movie d01139b055b67ecbc6681e658f0d4123c0214ba2
+refs/remotes/origin/e1/job-memory 7f00399bee0138854fd3e0480e254b582d1cf329
+refs/remotes/origin/e1/jump-table-metadata 22786c64418cfda61c44bbfc6aea6abd336e2d7f
+refs/remotes/origin/e1/live-pm4-single db0b73fbecd8221123f1d46ec03daffdf67c2dbd
+refs/remotes/origin/e1/movie-direct 0714ea6a2fa3aef718064b06394bee4b9c6e51d5
+refs/remotes/origin/e1/movie-ps-fingerprint 59361d54bed4cfbd5cca594a5f1705e4c3cf1cc6
+refs/remotes/origin/e1/name-entry-candidate-forensics-20261123 f0922815cc0b6a5e2a48ed5b6bc1354bea43bc44
+refs/remotes/origin/e1/perf-compact-gpu 038e1e6e54347ac339d85f351187951c94373a87
+refs/remotes/origin/e1/pfof-candidate 54a0ccb6d98f54e840bece9d368899baa8841329
+refs/remotes/origin/e1/pfof-directed-nro 19a75179228a50472df76ee18dcb1f01a499b707
+refs/remotes/origin/e1/pfof-pc-evaluation cc55cb61f34e71e4d3047b2b7d4b5dd4d20fe79c
+refs/remotes/origin/e1/pfof-review-fix f4350bd70fdb6370678e77f63a242a003f947660
+refs/remotes/origin/e1/pm4-sparse-state 6b7b70e8d1227cfb759197c6f64362243267f091
+refs/remotes/origin/e1/readme-translation-status-20261123 0e0c72c57252d2f2321130cfecc5347adf1287ab
+refs/remotes/origin/e1/review-o2-dirty-20261124 463046925066fb026bdc34890e681b569db6c382
+refs/remotes/origin/e1/run26-offline-quota-plan-20261123 8ee5891692c3325c165174337e5fe4c5c5abda39
+refs/remotes/origin/e1/runtime-thread-horizon 71566a687a501b27821906b491c85d93391958ff
+refs/remotes/origin/e1/runtime-thread-report-serialized 457b5528001afa7d86e0b2142aa04130be1eed1d
+refs/remotes/origin/e1/shepard-cadence 23fa9f1d7538e8d6a36fb1a6f0ee59ef010c032c
+refs/remotes/origin/e1/shepard-contour-sample 15dfe856c90a698d03c34953c9b312bedb026d2b
+refs/remotes/origin/e1/shepard-probe 7d3b9072a06faaf5d8ce99ab84e8a4719a386f6d
+refs/remotes/origin/e1/stall-active-diagnosis-20261123 3c062e604d399431caef1ac7f23cbe5d69012707
+refs/remotes/origin/e1/stall-host-static-20261123 e328f26d2e55e49213e2a984a4402eb8eac96310
+refs/remotes/origin/e1/stall-quota-input-recipe-20261123 9f7222c99d6347029709875709a7e30b2ed19d94
+refs/remotes/origin/e1/switch-flip-dumps 1627338dc891c012282a71b43869cdf18408fbeb
+refs/remotes/origin/e1/t1-abi2-unit-20261123 1b8b3f3235ec5566452742872f270d3fd867a8be
+refs/remotes/origin/e1/t1-fp-isolated-20261123 f3bbcd67c75dd4205ae0b298ac4ba119032e6bd7
+refs/remotes/origin/e1/t1-spin-yield-fastpath cc08692b94775af3365ab0701a71d59cc6c43072
+refs/remotes/origin/e1/t8-native-1core-compose ac24d72ac15f78f105b1b438a46f49a2e23de2d6
+refs/remotes/origin/e1/t8-native-wake-opt dcee7f71e1de0c2eab40d4694c538cc9002570a6
+refs/remotes/origin/e1/t8-step1-stack-trampoline 598bd3a66671543a0c267d0504358210a235c1ca
+refs/remotes/origin/e1/t8-step2-on-integration 5f5dfbf0d55826c32d07b679c57739d9c53b0270
+refs/remotes/origin/e1/t8-step2a-subsystem-locks 5f72c605e7c3971ad61b361ab24166351396688b
+refs/remotes/origin/e1/t8-step2b-fios-pthread-locks 651f3687a66b0ad2aae1500aeab264b389f1ff37
+refs/remotes/origin/e1/t8-step3a-tls-condvar 52df22bbd5d4d61d055faae022f2268c215b340c
+refs/remotes/origin/e1/t8-step3b-audio-ab-prep 867b114a5a23a0ff6ecd36034ac47962f8899252
+refs/remotes/origin/e1/t8-step3b-native-threads edf8b0ce60566dff66a17b0a6ba364d3d5fc4462
+refs/remotes/origin/e1/t8-step3b-pm4-native-pump db39412a5dfde5578976b2657480deee935710f0
+refs/remotes/origin/e1/ui-texture-uploads 51f1eb82f613c3320a86e6f53197936c4997b9c9
+refs/remotes/origin/e1/upstream-switch-experiment 433e4c517ccf309616fa4ca1646b2ad2e465bed3
 refs/remotes/origin/e1/yield-stall-persistence-20261123 ef01485229a948fec4107d26e828125131863505
 ```
 
@@ -634,100 +634,100 @@ origin	https://github.com/aignis/mele-nx2.git (push)
 ## Ramas E1 locales y remotas Windows (referencias locales)
 
 ```text
-refs/heads/e1/combined-candidate 6ad10537706be40cb6738c32da77873e30f88b38 
-refs/heads/e1/combined-diag de0f002a2db144b8f5de2292c5a7c06542ef83d5 
+refs/heads/e1/combined-candidate 6ad10537706be40cb6738c32da77873e30f88b38
+refs/heads/e1/combined-diag de0f002a2db144b8f5de2292c5a7c06542ef83d5
 refs/heads/e1/combined-hle-stall-nro-20261123 18e12c2cdbd2485daf598adece2c6c31ce1cd7cd origin/e1/combined-hle-stall-nro-20261123
-refs/heads/e1/combined-log-hardening f21e63723e1669332e60282b214473edb2485618 
-refs/heads/e1/combined-runtime-corpus-nro d50a0ea8c4c53c570682a7897c2248de4a3d2b5a 
-refs/heads/e1/combined-shepard-movie 32148940cb7fec83a162c96fe50e1dabb1eda2cd 
+refs/heads/e1/combined-log-hardening f21e63723e1669332e60282b214473edb2485618
+refs/heads/e1/combined-runtime-corpus-nro d50a0ea8c4c53c570682a7897c2248de4a3d2b5a
+refs/heads/e1/combined-shepard-movie 32148940cb7fec83a162c96fe50e1dabb1eda2cd
 refs/heads/e1/combined-stall-diagnostic-nro faa29a2a700f1b95555627bbd155c5a399b6eea9 origin/e1/combined-stall-diagnostic-nro
-refs/heads/e1/combined-stall-observability 89272a727746b0d96b12a3e567b75dca678c10f6 
-refs/heads/e1/crt-bounded-investigation 4b06d00551dd247bc9c651bcc6a9258d75b43362 
+refs/heads/e1/combined-stall-observability 89272a727746b0d96b12a3e567b75dca678c10f6
+refs/heads/e1/crt-bounded-investigation 4b06d00551dd247bc9c651bcc6a9258d75b43362
 refs/heads/e1/hle-active-fiber-20261123 9ad92c78c162ee5caf4f3224e9e19bca68d8e4a2 origin/e1/hle-active-fiber-20261123
 refs/heads/e1/hle-stall-active-diagnosis-20261123 1c5ace3cec9d550687f4d1efa8b79839b2f62fc3 origin/e1/hle-stall-active-diagnosis-20261123
 refs/heads/e1/hle-stall-local-discriminator-20261123 38451cd131dd541f6d5f4887fe927e582040f3ec origin/e1/hle-stall-local-discriminator-20261123
 refs/heads/e1/hle-yield-correlated-discriminator-20261123 f11c974bc6e2a04971e2cb82ad5afa6845432563 origin/e1/hle-yield-correlated-discriminator-20261123
-refs/heads/e1/integrated-ui-movie d01139b055b67ecbc6681e658f0d4123c0214ba2 
-refs/heads/e1/job-memory 7f00399bee0138854fd3e0480e254b582d1cf329 
-refs/heads/e1/jump-table-metadata 22786c64418cfda61c44bbfc6aea6abd336e2d7f 
-refs/heads/e1/live-pm4-single db0b73fbecd8221123f1d46ec03daffdf67c2dbd 
-refs/heads/e1/movie-direct 0714ea6a2fa3aef718064b06394bee4b9c6e51d5 
-refs/heads/e1/movie-ps-fingerprint 59361d54bed4cfbd5cca594a5f1705e4c3cf1cc6 
+refs/heads/e1/integrated-ui-movie d01139b055b67ecbc6681e658f0d4123c0214ba2
+refs/heads/e1/job-memory 7f00399bee0138854fd3e0480e254b582d1cf329
+refs/heads/e1/jump-table-metadata 22786c64418cfda61c44bbfc6aea6abd336e2d7f
+refs/heads/e1/live-pm4-single db0b73fbecd8221123f1d46ec03daffdf67c2dbd
+refs/heads/e1/movie-direct 0714ea6a2fa3aef718064b06394bee4b9c6e51d5
+refs/heads/e1/movie-ps-fingerprint 59361d54bed4cfbd5cca594a5f1705e4c3cf1cc6
 refs/heads/e1/name-entry-candidate-forensics-20261123 f0922815cc0b6a5e2a48ed5b6bc1354bea43bc44 origin/e1/name-entry-candidate-forensics-20261123
-refs/heads/e1/perf-compact-gpu 038e1e6e54347ac339d85f351187951c94373a87 
-refs/heads/e1/pfof-candidate 54a0ccb6d98f54e840bece9d368899baa8841329 
-refs/heads/e1/pfof-directed-nro 19a75179228a50472df76ee18dcb1f01a499b707 
-refs/heads/e1/pfof-pc-evaluation cc55cb61f34e71e4d3047b2b7d4b5dd4d20fe79c 
-refs/heads/e1/pfof-review-fix f4350bd70fdb6370678e77f63a242a003f947660 
-refs/heads/e1/pm4-sparse-state 6b7b70e8d1227cfb759197c6f64362243267f091 
+refs/heads/e1/perf-compact-gpu 038e1e6e54347ac339d85f351187951c94373a87
+refs/heads/e1/pfof-candidate 54a0ccb6d98f54e840bece9d368899baa8841329
+refs/heads/e1/pfof-directed-nro 19a75179228a50472df76ee18dcb1f01a499b707
+refs/heads/e1/pfof-pc-evaluation cc55cb61f34e71e4d3047b2b7d4b5dd4d20fe79c
+refs/heads/e1/pfof-review-fix f4350bd70fdb6370678e77f63a242a003f947660
+refs/heads/e1/pm4-sparse-state 6b7b70e8d1227cfb759197c6f64362243267f091
 refs/heads/e1/readme-translation-status-20261123 0e0c72c57252d2f2321130cfecc5347adf1287ab origin/e1/readme-translation-status-20261123
 refs/heads/e1/run26-offline-quota-plan-20261123 8ee5891692c3325c165174337e5fe4c5c5abda39 origin/e1/run26-offline-quota-plan-20261123
-refs/heads/e1/runtime-thread-horizon 71566a687a501b27821906b491c85d93391958ff 
-refs/heads/e1/runtime-thread-report-serialized 457b5528001afa7d86e0b2142aa04130be1eed1d 
-refs/heads/e1/shepard-cadence 23fa9f1d7538e8d6a36fb1a6f0ee59ef010c032c 
-refs/heads/e1/shepard-contour-sample 15dfe856c90a698d03c34953c9b312bedb026d2b 
+refs/heads/e1/runtime-thread-horizon 71566a687a501b27821906b491c85d93391958ff
+refs/heads/e1/runtime-thread-report-serialized 457b5528001afa7d86e0b2142aa04130be1eed1d
+refs/heads/e1/shepard-cadence 23fa9f1d7538e8d6a36fb1a6f0ee59ef010c032c
+refs/heads/e1/shepard-contour-sample 15dfe856c90a698d03c34953c9b312bedb026d2b
 refs/heads/e1/shepard-probe 7d3b9072a06faaf5d8ce99ab84e8a4719a386f6d origin/master
 refs/heads/e1/stall-active-diagnosis-20261123 3c062e604d399431caef1ac7f23cbe5d69012707 origin/e1/stall-active-diagnosis-20261123
 refs/heads/e1/stall-host-static-20261123 e328f26d2e55e49213e2a984a4402eb8eac96310 origin/e1/stall-host-static-20261123
 refs/heads/e1/stall-quota-input-recipe-20261123 9f7222c99d6347029709875709a7e30b2ed19d94 origin/e1/stall-quota-input-recipe-20261123
-refs/heads/e1/switch-flip-dumps 1627338dc891c012282a71b43869cdf18408fbeb 
+refs/heads/e1/switch-flip-dumps 1627338dc891c012282a71b43869cdf18408fbeb
 refs/heads/e1/t1-abi2-unit-20261123 1b8b3f3235ec5566452742872f270d3fd867a8be origin/e1/t1-abi2-unit-20261123
 refs/heads/e1/t1-fp-isolated-20261123 f3bbcd67c75dd4205ae0b298ac4ba119032e6bd7 origin/e1/t1-fp-isolated-20261123
-refs/heads/e1/ui-texture-uploads 51f1eb82f613c3320a86e6f53197936c4997b9c9 
-refs/heads/e1/upstream-switch-experiment 433e4c517ccf309616fa4ca1646b2ad2e465bed3 
+refs/heads/e1/ui-texture-uploads 51f1eb82f613c3320a86e6f53197936c4997b9c9
+refs/heads/e1/upstream-switch-experiment 433e4c517ccf309616fa4ca1646b2ad2e465bed3
 refs/heads/e1/yield-stall-persistence-20261123 ef01485229a948fec4107d26e828125131863505 origin/e1/yield-stall-persistence-20261123
-refs/remotes/origin/e1/combined-candidate 6ad10537706be40cb6738c32da77873e30f88b38 
-refs/remotes/origin/e1/combined-diag de0f002a2db144b8f5de2292c5a7c06542ef83d5 
-refs/remotes/origin/e1/combined-hle-stall-nro-20261123 18e12c2cdbd2485daf598adece2c6c31ce1cd7cd 
-refs/remotes/origin/e1/combined-log-hardening f21e63723e1669332e60282b214473edb2485618 
-refs/remotes/origin/e1/combined-runtime-corpus-nro d50a0ea8c4c53c570682a7897c2248de4a3d2b5a 
-refs/remotes/origin/e1/combined-shepard-movie 32148940cb7fec83a162c96fe50e1dabb1eda2cd 
-refs/remotes/origin/e1/combined-stall-diagnostic-nro faa29a2a700f1b95555627bbd155c5a399b6eea9 
-refs/remotes/origin/e1/combined-stall-observability 89272a727746b0d96b12a3e567b75dca678c10f6 
-refs/remotes/origin/e1/crt-bounded-investigation 4b06d00551dd247bc9c651bcc6a9258d75b43362 
-refs/remotes/origin/e1/hle-active-fiber-20261123 9ad92c78c162ee5caf4f3224e9e19bca68d8e4a2 
-refs/remotes/origin/e1/hle-stall-active-diagnosis-20261123 1c5ace3cec9d550687f4d1efa8b79839b2f62fc3 
-refs/remotes/origin/e1/hle-stall-local-discriminator-20261123 38451cd131dd541f6d5f4887fe927e582040f3ec 
-refs/remotes/origin/e1/hle-yield-correlated-discriminator-20261123 f11c974bc6e2a04971e2cb82ad5afa6845432563 
-refs/remotes/origin/e1/integrated-ui-movie d01139b055b67ecbc6681e658f0d4123c0214ba2 
-refs/remotes/origin/e1/job-memory 7f00399bee0138854fd3e0480e254b582d1cf329 
-refs/remotes/origin/e1/jump-table-metadata 22786c64418cfda61c44bbfc6aea6abd336e2d7f 
-refs/remotes/origin/e1/live-pm4-single db0b73fbecd8221123f1d46ec03daffdf67c2dbd 
-refs/remotes/origin/e1/movie-direct 0714ea6a2fa3aef718064b06394bee4b9c6e51d5 
-refs/remotes/origin/e1/movie-ps-fingerprint 59361d54bed4cfbd5cca594a5f1705e4c3cf1cc6 
-refs/remotes/origin/e1/name-entry-candidate-forensics-20261123 f0922815cc0b6a5e2a48ed5b6bc1354bea43bc44 
-refs/remotes/origin/e1/perf-compact-gpu 038e1e6e54347ac339d85f351187951c94373a87 
-refs/remotes/origin/e1/pfof-candidate 54a0ccb6d98f54e840bece9d368899baa8841329 
-refs/remotes/origin/e1/pfof-directed-nro 19a75179228a50472df76ee18dcb1f01a499b707 
-refs/remotes/origin/e1/pfof-pc-evaluation cc55cb61f34e71e4d3047b2b7d4b5dd4d20fe79c 
-refs/remotes/origin/e1/pfof-review-fix f4350bd70fdb6370678e77f63a242a003f947660 
-refs/remotes/origin/e1/pm4-sparse-state 6b7b70e8d1227cfb759197c6f64362243267f091 
-refs/remotes/origin/e1/readme-translation-status-20261123 0e0c72c57252d2f2321130cfecc5347adf1287ab 
-refs/remotes/origin/e1/review-o2-dirty-20261124 463046925066fb026bdc34890e681b569db6c382 
-refs/remotes/origin/e1/run26-offline-quota-plan-20261123 8ee5891692c3325c165174337e5fe4c5c5abda39 
-refs/remotes/origin/e1/runtime-thread-horizon 71566a687a501b27821906b491c85d93391958ff 
-refs/remotes/origin/e1/runtime-thread-report-serialized 457b5528001afa7d86e0b2142aa04130be1eed1d 
-refs/remotes/origin/e1/shepard-cadence 23fa9f1d7538e8d6a36fb1a6f0ee59ef010c032c 
-refs/remotes/origin/e1/shepard-contour-sample 15dfe856c90a698d03c34953c9b312bedb026d2b 
-refs/remotes/origin/e1/shepard-probe 7d3b9072a06faaf5d8ce99ab84e8a4719a386f6d 
-refs/remotes/origin/e1/stall-active-diagnosis-20261123 3c062e604d399431caef1ac7f23cbe5d69012707 
-refs/remotes/origin/e1/stall-host-static-20261123 e328f26d2e55e49213e2a984a4402eb8eac96310 
-refs/remotes/origin/e1/stall-quota-input-recipe-20261123 9f7222c99d6347029709875709a7e30b2ed19d94 
-refs/remotes/origin/e1/switch-flip-dumps 1627338dc891c012282a71b43869cdf18408fbeb 
-refs/remotes/origin/e1/t1-abi2-unit-20261123 1b8b3f3235ec5566452742872f270d3fd867a8be 
-refs/remotes/origin/e1/t1-fp-isolated-20261123 f3bbcd67c75dd4205ae0b298ac4ba119032e6bd7 
-refs/remotes/origin/e1/t1-spin-yield-fastpath cc08692b94775af3365ab0701a71d59cc6c43072 
-refs/remotes/origin/e1/t8-native-1core-compose bcfac47040c104b4da18543395b9a0f0a2625685 
-refs/remotes/origin/e1/t8-native-wake-opt 348aa34a314a007261c3a51f2cd5626b4eaf0a8c 
-refs/remotes/origin/e1/t8-step1-stack-trampoline 598bd3a66671543a0c267d0504358210a235c1ca 
-refs/remotes/origin/e1/t8-step2-on-integration 5f5dfbf0d55826c32d07b679c57739d9c53b0270 
-refs/remotes/origin/e1/t8-step2a-subsystem-locks 5f72c605e7c3971ad61b361ab24166351396688b 
-refs/remotes/origin/e1/t8-step2b-fios-pthread-locks 651f3687a66b0ad2aae1500aeab264b389f1ff37 
-refs/remotes/origin/e1/t8-step3a-tls-condvar 52df22bbd5d4d61d055faae022f2268c215b340c 
-refs/remotes/origin/e1/t8-step3b-native-threads edf8b0ce60566dff66a17b0a6ba364d3d5fc4462 
-refs/remotes/origin/e1/t8-step3b-pm4-native-pump 62af29543d1dfe5f897a360df97fb699536bf150 
-refs/remotes/origin/e1/ui-texture-uploads 51f1eb82f613c3320a86e6f53197936c4997b9c9 
-refs/remotes/origin/e1/upstream-switch-experiment 433e4c517ccf309616fa4ca1646b2ad2e465bed3 
+refs/remotes/origin/e1/combined-candidate 6ad10537706be40cb6738c32da77873e30f88b38
+refs/remotes/origin/e1/combined-diag de0f002a2db144b8f5de2292c5a7c06542ef83d5
+refs/remotes/origin/e1/combined-hle-stall-nro-20261123 18e12c2cdbd2485daf598adece2c6c31ce1cd7cd
+refs/remotes/origin/e1/combined-log-hardening f21e63723e1669332e60282b214473edb2485618
+refs/remotes/origin/e1/combined-runtime-corpus-nro d50a0ea8c4c53c570682a7897c2248de4a3d2b5a
+refs/remotes/origin/e1/combined-shepard-movie 32148940cb7fec83a162c96fe50e1dabb1eda2cd
+refs/remotes/origin/e1/combined-stall-diagnostic-nro faa29a2a700f1b95555627bbd155c5a399b6eea9
+refs/remotes/origin/e1/combined-stall-observability 89272a727746b0d96b12a3e567b75dca678c10f6
+refs/remotes/origin/e1/crt-bounded-investigation 4b06d00551dd247bc9c651bcc6a9258d75b43362
+refs/remotes/origin/e1/hle-active-fiber-20261123 9ad92c78c162ee5caf4f3224e9e19bca68d8e4a2
+refs/remotes/origin/e1/hle-stall-active-diagnosis-20261123 1c5ace3cec9d550687f4d1efa8b79839b2f62fc3
+refs/remotes/origin/e1/hle-stall-local-discriminator-20261123 38451cd131dd541f6d5f4887fe927e582040f3ec
+refs/remotes/origin/e1/hle-yield-correlated-discriminator-20261123 f11c974bc6e2a04971e2cb82ad5afa6845432563
+refs/remotes/origin/e1/integrated-ui-movie d01139b055b67ecbc6681e658f0d4123c0214ba2
+refs/remotes/origin/e1/job-memory 7f00399bee0138854fd3e0480e254b582d1cf329
+refs/remotes/origin/e1/jump-table-metadata 22786c64418cfda61c44bbfc6aea6abd336e2d7f
+refs/remotes/origin/e1/live-pm4-single db0b73fbecd8221123f1d46ec03daffdf67c2dbd
+refs/remotes/origin/e1/movie-direct 0714ea6a2fa3aef718064b06394bee4b9c6e51d5
+refs/remotes/origin/e1/movie-ps-fingerprint 59361d54bed4cfbd5cca594a5f1705e4c3cf1cc6
+refs/remotes/origin/e1/name-entry-candidate-forensics-20261123 f0922815cc0b6a5e2a48ed5b6bc1354bea43bc44
+refs/remotes/origin/e1/perf-compact-gpu 038e1e6e54347ac339d85f351187951c94373a87
+refs/remotes/origin/e1/pfof-candidate 54a0ccb6d98f54e840bece9d368899baa8841329
+refs/remotes/origin/e1/pfof-directed-nro 19a75179228a50472df76ee18dcb1f01a499b707
+refs/remotes/origin/e1/pfof-pc-evaluation cc55cb61f34e71e4d3047b2b7d4b5dd4d20fe79c
+refs/remotes/origin/e1/pfof-review-fix f4350bd70fdb6370678e77f63a242a003f947660
+refs/remotes/origin/e1/pm4-sparse-state 6b7b70e8d1227cfb759197c6f64362243267f091
+refs/remotes/origin/e1/readme-translation-status-20261123 0e0c72c57252d2f2321130cfecc5347adf1287ab
+refs/remotes/origin/e1/review-o2-dirty-20261124 463046925066fb026bdc34890e681b569db6c382
+refs/remotes/origin/e1/run26-offline-quota-plan-20261123 8ee5891692c3325c165174337e5fe4c5c5abda39
+refs/remotes/origin/e1/runtime-thread-horizon 71566a687a501b27821906b491c85d93391958ff
+refs/remotes/origin/e1/runtime-thread-report-serialized 457b5528001afa7d86e0b2142aa04130be1eed1d
+refs/remotes/origin/e1/shepard-cadence 23fa9f1d7538e8d6a36fb1a6f0ee59ef010c032c
+refs/remotes/origin/e1/shepard-contour-sample 15dfe856c90a698d03c34953c9b312bedb026d2b
+refs/remotes/origin/e1/shepard-probe 7d3b9072a06faaf5d8ce99ab84e8a4719a386f6d
+refs/remotes/origin/e1/stall-active-diagnosis-20261123 3c062e604d399431caef1ac7f23cbe5d69012707
+refs/remotes/origin/e1/stall-host-static-20261123 e328f26d2e55e49213e2a984a4402eb8eac96310
+refs/remotes/origin/e1/stall-quota-input-recipe-20261123 9f7222c99d6347029709875709a7e30b2ed19d94
+refs/remotes/origin/e1/switch-flip-dumps 1627338dc891c012282a71b43869cdf18408fbeb
+refs/remotes/origin/e1/t1-abi2-unit-20261123 1b8b3f3235ec5566452742872f270d3fd867a8be
+refs/remotes/origin/e1/t1-fp-isolated-20261123 f3bbcd67c75dd4205ae0b298ac4ba119032e6bd7
+refs/remotes/origin/e1/t1-spin-yield-fastpath cc08692b94775af3365ab0701a71d59cc6c43072
+refs/remotes/origin/e1/t8-native-1core-compose bcfac47040c104b4da18543395b9a0f0a2625685
+refs/remotes/origin/e1/t8-native-wake-opt 348aa34a314a007261c3a51f2cd5626b4eaf0a8c
+refs/remotes/origin/e1/t8-step1-stack-trampoline 598bd3a66671543a0c267d0504358210a235c1ca
+refs/remotes/origin/e1/t8-step2-on-integration 5f5dfbf0d55826c32d07b679c57739d9c53b0270
+refs/remotes/origin/e1/t8-step2a-subsystem-locks 5f72c605e7c3971ad61b361ab24166351396688b
+refs/remotes/origin/e1/t8-step2b-fios-pthread-locks 651f3687a66b0ad2aae1500aeab264b389f1ff37
+refs/remotes/origin/e1/t8-step3a-tls-condvar 52df22bbd5d4d61d055faae022f2268c215b340c
+refs/remotes/origin/e1/t8-step3b-native-threads edf8b0ce60566dff66a17b0a6ba364d3d5fc4462
+refs/remotes/origin/e1/t8-step3b-pm4-native-pump 62af29543d1dfe5f897a360df97fb699536bf150
+refs/remotes/origin/e1/ui-texture-uploads 51f1eb82f613c3320a86e6f53197936c4997b9c9
+refs/remotes/origin/e1/upstream-switch-experiment 433e4c517ccf309616fa4ca1646b2ad2e465bed3
 refs/remotes/origin/e1/yield-stall-persistence-20261123 ef01485229a948fec4107d26e828125131863505
 ```
 
