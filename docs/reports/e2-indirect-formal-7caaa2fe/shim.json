@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "case": "observed",
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e2-indirect-cache-on-7caaa2fe\\tests\\arm64\\indirect\\observed_shim_bridge.S",
+      "captured_source": "V:\\masseffect\\me1-sw2\\out\\e2-indirect-formal-regress\\shim\\runs\\run-mdww5_0a\\observed-input.S",
+      "source_sha256": "54dcb6ceeaaee7044bb63c6e334fb574b2d0acd950b58c2b541a30b7d52b2bb3",
+      "expected": "both guest RSP routes fail and exit 1",
+      "timed_out": false,
+      "exit_code": 1,
+      "result": "PASS"
+    },
+    {
+      "case": "reference",
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e2-indirect-cache-on-7caaa2fe\\tests\\arm64\\indirect\\reference_shim_bridge.S",
+      "captured_source": "V:\\masseffect\\me1-sw2\\out\\e2-indirect-formal-regress\\shim\\runs\\run-mdww5_0a\\reference-input.S",
+      "source_sha256": "5d32b8444a691aedc26c03d9805e84476124a8b47e16669e50d9c606846c1136",
+      "expected": "two repeated HLE routes, snapshot layout and returns pass",
+      "timed_out": false,
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  ],
+  "strict_link": true,
+  "game_data_used": false,
+  "qemu_networking": false,
+  "artifact_directory": "V:\\masseffect\\me1-sw2\\out\\e2-indirect-formal-regress\\shim\\runs\\run-mdww5_0a"
+}

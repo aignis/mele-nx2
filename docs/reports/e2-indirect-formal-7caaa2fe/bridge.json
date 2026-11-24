@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "case": "observed",
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e2-indirect-cache-on-7caaa2fe\\tests\\arm64\\indirect\\observed_bridge.S",
+      "captured_source": "V:\\masseffect\\me1-sw2\\out\\e2-indirect-formal-regress\\bridge\\runs\\run-i5jkd8d9\\observed-input.S",
+      "source_sha256": "8c252ecd088c358ab890bba02efd494d16fbbae9a4b0b7edc51ceb5c9794c00a",
+      "expected": "timeout after first target returns",
+      "timed_out": true,
+      "exit_code": null,
+      "result": "PASS"
+    },
+    {
+      "case": "reference",
+      "source": "V:\\masseffect\\me1-sw2\\out\\wt-e2-indirect-cache-on-7caaa2fe\\tests\\arm64\\indirect\\reference_bridge.S",
+      "captured_source": "V:\\masseffect\\me1-sw2\\out\\e2-indirect-formal-regress\\bridge\\runs\\run-i5jkd8d9\\reference-input.S",
+      "source_sha256": "0521b1a439959bea2e2458ea5ab712ffe2beb4d116633b52389206f8ba203ce2",
+      "expected": "seven bridge cases pass and exit",
+      "timed_out": false,
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  ],
+  "strict_link": true,
+  "game_data_used": false,
+  "qemu_networking": false,
+  "artifact_directory": "V:\\masseffect\\me1-sw2\\out\\e2-indirect-formal-regress\\bridge\\runs\\run-i5jkd8d9"
+}
