@@ -1,0 +1,252 @@
+{
+  "identities": {
+    "bank_f952_d00_exe_sha256": "8e8c56da68c442d89812b499660375288a4a3e62b9368a2b583353061b70986a",
+    "test_f952_loader_exe_sha256": "d0b989db3e941d34b8aacdf45490146e3c90977bc34dc347d9a8fa677e58081f",
+    "gcn_recompiler_lib_sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
+    "bank_control_exe_original_sha256": "93010940f0ae48c192c1ff52b63fa62970c70ebf14b3cedb73d2873b42f8b359"
+  },
+  "expected_682b3a47_shas": {
+    "buffer-b5.bin": "167ada34a16740f16c477235563f263fbd93536e14633af43cf949cd6d6af78e",
+    "plane-1480197888.bin": "2095ce1ccb2466dbfc11800544beea7aa85f00e76eb0f346d8a5aeac06878906",
+    "plane32-1480197888.bin": "3d95a0e4c98e7a7be08d0ea9c1e77ee7a4abe9e9ca598b9cfa6629d729f55b2c"
+  },
+  "unit_tests_lines": [
+    "PASS_UNIT push_data_native_layout_120B",
+    "PASS_UNIT non_ordinal_guest_va_match_and_widened_view",
+    "PASS_UNIT explicit_spirv_r8ui_selects_native_view",
+    "PASS_NEGATIVE reject_missing_guest_va -> f952 missing buffer binding 0 for (guest_va=0x4f200010, size_bytes=1152, access=read, format=RAW)",
+    "PASS_NEGATIVE reject_ambiguous_buffer -> f952 ambiguous buffer binding 0 (2 distinct candidates) for guest_va=0x4f200000",
+    "PASS_NEGATIVE reject_incompatible_access -> f952 missing buffer binding 0 for (guest_va=0x4f200000, size_bytes=1152, access=write, format=RAW)",
+    "PASS_NEGATIVE reject_incompatible_metadata_format -> f952 missing image binding 2 for (guest_va=0x56e3ae00, size_bytes=4700160, access=read, format=RG8_UINT)",
+    "PASS_NEGATIVE reject_incompatible_spirv_sampled_type -> f952 SPIR-V SampledType mismatch at binding 2: shader declares f32 but bank image is R8_UINT (VUID-vkCmdDispatch-format-07753)",
+    "PASS_NEGATIVE reject_incompatible_spirv_image_format -> f952 SPIR-V declares Rg8ui but bank image is R8_UINT",
+    "PASS_NEGATIVE reject_push_offset_overflow -> f952 PushData::AddOffset residual >= 256: 256",
+    "ALL_F952_LOADER_TESTS_PASS (10/10)"
+  ],
+  "snapshot_manifest_summary": {
+    "dispatch": "d00",
+    "code_addr": "0x56e34800",
+    "buffer_count": 25,
+    "image_count": 2
+  },
+  "runs": [
+    {
+      "label": "oracle-default-d00",
+      "command": [
+        "V:\\masseffect\\me1-sw2\\out\\e3-windows-f952-d00-20261124\\bank_f952_d00.exe",
+        "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+        "--stop-after",
+        "d00"
+      ],
+      "seconds": 3.762,
+      "exit_code": 0,
+      "spirv_validations": 12,
+      "vulkan_errors": 0,
+      "device": [
+        "E3_DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32 stop=d00 mode=oracle snapshot=none cache=NONE"
+      ],
+      "snapshot_lines": [],
+      "resources": [
+        {
+          "kind": "buffer",
+          "file": "buffer-b5.bin",
+          "base": "1487248128",
+          "bytes": "146880",
+          "width": "0",
+          "height": "0",
+          "pitch": "0",
+          "extent_w": "0",
+          "extent_h": "0",
+          "channels": "0",
+          "dfmt": "2",
+          "nfmt": "5",
+          "stage": "0",
+          "binding": "5",
+          "sha256": "167ada34a16740f16c477235563f263fbd93536e14633af43cf949cd6d6af78e"
+        },
+        {
+          "kind": "plane",
+          "file": "plane-1480197888.bin",
+          "base": "1480197888",
+          "bytes": "4700160",
+          "width": "2880",
+          "height": "1632",
+          "pitch": "2880",
+          "extent_w": "2880",
+          "extent_h": "1632",
+          "channels": "1",
+          "dfmt": "1",
+          "nfmt": "4",
+          "stage": "0",
+          "binding": "0",
+          "sha256": "2095ce1ccb2466dbfc11800544beea7aa85f00e76eb0f346d8a5aeac06878906"
+        },
+        {
+          "kind": "plane32",
+          "file": "plane32-1480197888.bin",
+          "base": "1480197888",
+          "bytes": "18800640",
+          "width": "2880",
+          "height": "1632",
+          "pitch": "2880",
+          "extent_w": "2880",
+          "extent_h": "1632",
+          "channels": "1",
+          "dfmt": "1",
+          "nfmt": "4",
+          "stage": "0",
+          "binding": "0",
+          "sha256": "3d95a0e4c98e7a7be08d0ea9c1e77ee7a4abe9e9ca598b9cfa6629d729f55b2c"
+        }
+      ]
+    },
+    {
+      "label": "snapshot-dump-d00",
+      "command": [
+        "V:\\masseffect\\me1-sw2\\out\\e3-windows-f952-d00-20261124\\bank_f952_d00.exe",
+        "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+        "--stop-after",
+        "d00",
+        "--dump-input-snapshot",
+        "V:\\masseffect\\me1-sw2\\out\\e3-windows-f952-d00-20261124\\d00-input-snapshot"
+      ],
+      "seconds": 5.111,
+      "exit_code": 0,
+      "spirv_validations": 12,
+      "vulkan_errors": 0,
+      "device": [
+        "E3_DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32 stop=d00 mode=oracle snapshot=dump cache=NONE"
+      ],
+      "snapshot_lines": [
+        "E3_SNAPSHOT_DUMPED dir=V:\\masseffect\\me1-sw2\\out\\e3-windows-f952-d00-20261124\\d00-input-snapshot dispatch=d00 buffers=25 images=2"
+      ],
+      "resources": [
+        {
+          "kind": "buffer",
+          "file": "buffer-b5.bin",
+          "base": "1487248128",
+          "bytes": "146880",
+          "width": "0",
+          "height": "0",
+          "pitch": "0",
+          "extent_w": "0",
+          "extent_h": "0",
+          "channels": "0",
+          "dfmt": "2",
+          "nfmt": "5",
+          "stage": "0",
+          "binding": "5",
+          "sha256": "167ada34a16740f16c477235563f263fbd93536e14633af43cf949cd6d6af78e"
+        },
+        {
+          "kind": "plane",
+          "file": "plane-1480197888.bin",
+          "base": "1480197888",
+          "bytes": "4700160",
+          "width": "2880",
+          "height": "1632",
+          "pitch": "2880",
+          "extent_w": "2880",
+          "extent_h": "1632",
+          "channels": "1",
+          "dfmt": "1",
+          "nfmt": "4",
+          "stage": "0",
+          "binding": "0",
+          "sha256": "2095ce1ccb2466dbfc11800544beea7aa85f00e76eb0f346d8a5aeac06878906"
+        },
+        {
+          "kind": "plane32",
+          "file": "plane32-1480197888.bin",
+          "base": "1480197888",
+          "bytes": "18800640",
+          "width": "2880",
+          "height": "1632",
+          "pitch": "2880",
+          "extent_w": "2880",
+          "extent_h": "1632",
+          "channels": "1",
+          "dfmt": "1",
+          "nfmt": "4",
+          "stage": "0",
+          "binding": "0",
+          "sha256": "3d95a0e4c98e7a7be08d0ea9c1e77ee7a4abe9e9ca598b9cfa6629d729f55b2c"
+        }
+      ]
+    },
+    {
+      "label": "snapshot-load-d00",
+      "command": [
+        "V:\\masseffect\\me1-sw2\\out\\e3-windows-f952-d00-20261124\\bank_f952_d00.exe",
+        "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+        "--stop-after",
+        "d00",
+        "--load-input-snapshot",
+        "V:\\masseffect\\me1-sw2\\out\\e3-windows-f952-d00-20261124\\d00-input-snapshot"
+      ],
+      "seconds": 2.706,
+      "exit_code": 0,
+      "spirv_validations": 12,
+      "vulkan_errors": 0,
+      "device": [
+        "E3_DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32 stop=d00 mode=oracle snapshot=load cache=NONE"
+      ],
+      "snapshot_lines": [
+        "E3_SNAPSHOT_LOADED dir=V:\\masseffect\\me1-sw2\\out\\e3-windows-f952-d00-20261124\\d00-input-snapshot dispatch=d00 buffers=25 images=2"
+      ],
+      "resources": [
+        {
+          "kind": "buffer",
+          "file": "buffer-b5.bin",
+          "base": "1487248128",
+          "bytes": "146880",
+          "width": "0",
+          "height": "0",
+          "pitch": "0",
+          "extent_w": "0",
+          "extent_h": "0",
+          "channels": "0",
+          "dfmt": "2",
+          "nfmt": "5",
+          "stage": "0",
+          "binding": "5",
+          "sha256": "167ada34a16740f16c477235563f263fbd93536e14633af43cf949cd6d6af78e"
+        },
+        {
+          "kind": "plane",
+          "file": "plane-1480197888.bin",
+          "base": "1480197888",
+          "bytes": "4700160",
+          "width": "2880",
+          "height": "1632",
+          "pitch": "2880",
+          "extent_w": "2880",
+          "extent_h": "1632",
+          "channels": "1",
+          "dfmt": "1",
+          "nfmt": "4",
+          "stage": "0",
+          "binding": "0",
+          "sha256": "2095ce1ccb2466dbfc11800544beea7aa85f00e76eb0f346d8a5aeac06878906"
+        },
+        {
+          "kind": "plane32",
+          "file": "plane32-1480197888.bin",
+          "base": "1480197888",
+          "bytes": "18800640",
+          "width": "2880",
+          "height": "1632",
+          "pitch": "2880",
+          "extent_w": "2880",
+          "extent_h": "1632",
+          "channels": "1",
+          "dfmt": "1",
+          "nfmt": "4",
+          "stage": "0",
+          "binding": "0",
+          "sha256": "3d95a0e4c98e7a7be08d0ea9c1e77ee7a4abe9e9ca598b9cfa6629d729f55b2c"
+        }
+      ]
+    }
+  ]
+}
