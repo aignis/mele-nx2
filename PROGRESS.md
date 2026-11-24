@@ -2727,3 +2727,9 @@ Snapshot sin atribucion ni cambios a originales: V:/masseffect/me1-sw2/out/clean
 ## Relevo E4 para consolidacion E2 (20261124)
 
 Verificado: inventario docs/limpieza-20261124/inventario-e4.md en origin/e4/t8b-buffer-gc, commit d9c01726. Worktree /home/icasula/e4-buffer-gc-base, rama e4/t8b-buffer-gc-base, HEAD ee2c3a280786e19a03ee4bd40fc8a1b35ae3c41e. Salidas conservadas /home/icasula/e4-base-build2 y /home/icasula/e4-gc-build2. ps no muestra builds GC activos; queda un proceso de inventario du de E4 (55141), que no es compilacion. Nada retirado ni worktrees nuevos; repositorio comun WSL intacto. Referencias para incorporar por E2; estado oficial en docs/estado-actual.md.
+
+
+## Revision de limpieza lote 2 (E1, 20261124)
+
+Tres precandidatos retenidos; dependencia externa f952 y manejadores Windows no acreditados. Sin retiradas ni nuevos worktrees/ramas. Evidencia: docs/limpieza-20261124/lote2-revision-e1.md y JSON asociados. Estado oficial: docs/estado-actual.md.
+Inspeccion auxiliar Windows de herramientas handle aun activa al cierre: PowerShell PID 13776; no se ha matado. Su resultado no es necesario para la retencion conservadora.

@@ -1,0 +1,397 @@
+{
+  "utc": "2026-11-24T09:37:24.159901+00:00",
+  "candidates": {
+    "e2-audio-float-headroom": {
+      "head": {
+        "rc": 0,
+        "stdout": "50cb9f168b5cb320cf14501e4be9443cbbbe356c\n",
+        "stderr": ""
+      },
+      "status_ignored": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "ignored": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "untracked": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "common_dir": {
+        "rc": 0,
+        "stdout": "/home/icasula/e1-spin-fastpath/src/.git\n",
+        "stderr": ""
+      },
+      "worktree_metadata": {
+        "rc": 0,
+        "stdout": "/home/icasula/e1-spin-fastpath/src/.git/worktrees/e2-audio-float-headroom\n",
+        "stderr": ""
+      },
+      "submodules": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "empty_directories": []
+    },
+    "e2-gcn-windows-recipe": {
+      "head": {
+        "rc": 0,
+        "stdout": "837fcbf3b3114904aa6152c182951ec9c58434b9\n",
+        "stderr": ""
+      },
+      "status_ignored": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "ignored": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "untracked": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "common_dir": {
+        "rc": 0,
+        "stdout": "/home/icasula/e1-spin-fastpath/src/.git\n",
+        "stderr": ""
+      },
+      "worktree_metadata": {
+        "rc": 0,
+        "stdout": "/home/icasula/e1-spin-fastpath/src/.git/worktrees/e2-gcn-windows-recipe\n",
+        "stderr": ""
+      },
+      "submodules": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "empty_directories": []
+    },
+    "e2-f952-bink-source": {
+      "head": {
+        "rc": 0,
+        "stdout": "e1c18eb3cdcaba46152ad96cb096290d6030f5ba\n",
+        "stderr": ""
+      },
+      "status_ignored": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "ignored": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "untracked": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "common_dir": {
+        "rc": 0,
+        "stdout": "/home/icasula/e1-spin-fastpath/src/.git\n",
+        "stderr": ""
+      },
+      "worktree_metadata": {
+        "rc": 0,
+        "stdout": "/home/icasula/e1-spin-fastpath/src/.git/worktrees/e2-f952-bink-source\n",
+        "stderr": ""
+      },
+      "submodules": {
+        "rc": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "empty_directories": []
+    }
+  },
+  "references": [
+    {
+      "path": "/home/icasula/e2-cleanup-inventory/docs/limpieza-20261124/lote2-propuesta.md",
+      "hits": [
+        {
+          "line": 7,
+          "text": "| `/home/icasula/e2-audio-float-headroom` | `e2/t8-audio-float-headroom` | `50cb9f168b5cb320cf14501e4be9443cbbbe356c` | Ninguno segun status --ignored; sin submodulos. |"
+        },
+        {
+          "line": 8,
+          "text": "| `/home/icasula/e2-gcn-windows-recipe` | `e2/t8-gcn-windows-recipe` | `837fcbf3b3114904aa6152c182951ec9c58434b9` | Ninguno segun status --ignored; sin submodulos. |"
+        },
+        {
+          "line": 9,
+          "text": "| `/home/icasula/e2-f952-bink-source` | `e2/f952-bink-d00-export` | `e1c18eb3cdcaba46152ad96cb096290d6030f5ba` | Ninguno segun status --ignored; sin submodulos. |"
+        }
+      ],
+      "total_hits": 3
+    },
+    {
+      "path": "/home/icasula/e2-cleanup-inventory/docs/limpieza-20261124/lote2-candidatos.json",
+      "hits": [
+        {
+          "line": 5,
+          "text": "      \"path\": \"/home/icasula/e2-audio-float-headroom\","
+        },
+        {
+          "line": 15,
+          "text": "      \"path\": \"/home/icasula/e2-gcn-windows-recipe\","
+        },
+        {
+          "line": 25,
+          "text": "      \"path\": \"/home/icasula/e2-f952-bink-source\","
+        }
+      ],
+      "total_hits": 3
+    },
+    {
+      "path": "/home/icasula/e2-cleanup-inventory/docs/limpieza-20261124/inventario-ext4.json",
+      "hits": [
+        {
+          "line": 815,
+          "text": "      \"path\": \"/home/icasula/e2-audio-float-headroom\","
+        },
+        {
+          "line": 1075,
+          "text": "      \"path\": \"/home/icasula/e2-f952-bink-source\","
+        },
+        {
+          "line": 1145,
+          "text": "      \"path\": \"/home/icasula/e2-gcn-windows-recipe\","
+        }
+      ],
+      "total_hits": 3
+    },
+    {
+      "path": "/home/icasula/e2-cleanup-inventory/docs/limpieza-20261124/inventario-e1.md",
+      "hits": [
+        {
+          "line": 503,
+          "text": "worktree /home/icasula/e2-audio-float-headroom"
+        },
+        {
+          "line": 511,
+          "text": "worktree /home/icasula/e2-f952-bink-source"
+        },
+        {
+          "line": 515,
+          "text": "worktree /home/icasula/e2-gcn-windows-recipe"
+        }
+      ],
+      "total_hits": 3
+    },
+    {
+      "path": "/home/icasula/e2-f952-d00-20261124/compile-command.json",
+      "hits": [
+        {
+          "line": 176,
+          "text": "  \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-d00-20261124/verify-package3/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-d00-20261124/verify-package2/manifest.json",
+      "hits": [
+        {
+          "line": 447,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-d00-20261124/verify-package4/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-d00-20261124/verify-package/manifest.json",
+      "hits": [
+        {
+          "line": 447,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source/docs/reports/f952-bink-d00-20261124/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source/docs/reports/f952-bink-d01-d11-20261124/d00-aligned-manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source/docs/reports/f952-bink-d01-d11-20261124/dispatches/d06/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source/docs/reports/f952-bink-d01-d11-20261124/dispatches/d05/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source/docs/reports/f952-bink-d01-d11-20261124/dispatches/d04/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source/docs/reports/f952-bink-d01-d11-20261124/dispatches/d03/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source/docs/reports/f952-bink-d01-d11-20261124/dispatches/d07/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source/docs/reports/f952-bink-d01-d11-20261124/dispatches/d09/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source/docs/reports/f952-bink-d01-d11-20261124/dispatches/d11/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source/docs/reports/f952-bink-d01-d11-20261124/dispatches/d10/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source/docs/reports/f952-bink-d01-d11-20261124/dispatches/d08/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source/docs/reports/f952-bink-d01-d11-20261124/dispatches/d01/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source/docs/reports/f952-bink-d01-d11-20261124/dispatches/d02/manifest.json",
+      "hits": [
+        {
+          "line": 454,
+          "text": "    \"/home/icasula/e2-f952-bink-source/scripts/f952_bink_export.cpp\","
+        }
+      ],
+      "total_hits": 1
+    },
+    {
+      "path": "/home/icasula/e1-native-wake/docs/limpieza-20261124/inventario-e1.md",
+      "hits": [
+        {
+          "line": 503,
+          "text": "worktree /home/icasula/e2-audio-float-headroom"
+        },
+        {
+          "line": 511,
+          "text": "worktree /home/icasula/e2-f952-bink-source"
+        },
+        {
+          "line": 515,
+          "text": "worktree /home/icasula/e2-gcn-windows-recipe"
+        }
+      ],
+      "total_hits": 3
+    }
+  ],
+  "symlinks": [],
+  "process_matches": [],
+  "errors": [],
+  "scan_files": 34548,
+  "oversize": 19,
+  "common_git_metadata_entries": 27
+}
