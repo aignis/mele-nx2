@@ -15,6 +15,7 @@
 #endif
 
 #include <xxhash.h>
+#include "t8_frame_profile.h"
 #include "common/assert.h"
 #include "common/types.h"
 #include "core/memory.h"
@@ -113,6 +114,7 @@ public:
         if (!size || !rasterizer || !invalidate_fn) {
             return;
         }
+        T8::Profile::Scope timer{T8::Profile::scan};
         AssertGpuThread("Scan");
 
         const u64 ext = g_ext_epoch.load(std::memory_order_acquire);
@@ -200,6 +202,7 @@ public:
         if (!size || !staging_ptr) {
             return;
         }
+        T8::Profile::Scope timer{T8::Profile::upload};
         AssertGpuThread("OnUploadStaged");
         for (u64 off = 0; off + PageSize <= size; off += PageSize) {
             const VAddr p = device_addr + off;

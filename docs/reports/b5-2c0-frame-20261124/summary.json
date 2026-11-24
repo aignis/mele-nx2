@@ -1,0 +1,17 @@
+{
+  "base": "b7c80611",
+  "implemented": true,
+  "component_tests": "PASS",
+  "independent_review": "pending",
+  "integrated": false,
+  "nro_built": false,
+  "deployed": false,
+  "console_validated": false,
+  "objects": 10,
+  "isa": "PASS",
+  "queue": "PASS",
+  "queue_asan_ubsan": "PASS",
+  "held_lock_bypass": "PASS",
+  "base_negative_control": "expected timeout 124",
+  "local_evidence": "/home/icasula/e1-b5-2c0-evidence-20261124-r5"
+}

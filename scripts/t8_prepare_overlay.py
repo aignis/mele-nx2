@@ -504,3 +504,18 @@ ht=hp.read_text()
 if 'SelectForceGeneralAccessMask' not in ht:
  ht=ht.replace('namespace Vulkan {','namespace Vulkan {\ninline vk::AccessFlags2 SelectForceGeneralAccessMask(bool is_target) {\n    return vk::AccessFlagBits2::eShaderRead | (is_target ? vk::AccessFlagBits2::eColorAttachmentWrite | vk::AccessFlagBits2::eColorAttachmentRead : vk::AccessFlagBits2::eShaderWrite);\n}\n',1)
  hp.write_text(ht)
+
+# E1: batch timing only; no guest block or per-page clock reads.
+shutil.copy2(project/'renderer/switch_videocore/include/t8_frame_profile.h',inc/'t8_frame_profile.h')
+p=src/'video_core/renderer_vulkan/vk_scheduler.cpp'
+s=p.read_text()
+assert s.count('void Scheduler::Finish() {')==2
+s='#include "t8_frame_profile.h"\n'+s.replace('void Scheduler::Finish() {','void Scheduler::Finish() {\n    T8::Profile::Scope frame_finish{T8::Profile::finish};')
+p.write_text(s)
+p=src/'video_core/amdgpu/liverpool.cpp'
+s=p.read_text()
+assert s.count('        VideoCore::StartCapture();')==2
+s='#include "t8_frame_profile.h"\n'+s.replace('        VideoCore::StartCapture();','        T8::Profile::Scope frame_cp{T8::Profile::cp};\n        VideoCore::StartCapture();')
+p.write_text(s)
+shutil.copy2(project/'runtime/switch/source/lift_2c0.h',inc/'lift_2c0.h')
+shutil.copy2(project/'renderer/switch_videocore/include/t8_invalidation_queue.h',inc/'t8_invalidation_queue.h')

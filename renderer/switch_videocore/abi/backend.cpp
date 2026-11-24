@@ -40,6 +40,8 @@
 #include "video_core/renderer_vulkan/vk_swapchain.h"
 #include <vk_mem_alloc.h>
 #include "t8_fps_hud.h"
+#include "t8_invalidation_queue.h"
+#include "t8_frame_profile.h"
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
 #endif
@@ -103,6 +105,7 @@ static vk::Format videoout_format(Libraries::VideoOut::PixelFormat f){
  default:throw std::invalid_argument("unsupported VideoOut format (HDR/PQ needs a color transform)");
  }
 }
+std::atomic<uint64_t> drain_ns{};
 struct Context {
 #ifdef __SWITCH__
  Frontend::WindowSDL window;
@@ -121,6 +124,7 @@ struct Context {
  std::unique_ptr<HudStaging> hud;
  bool faulted=false;
  void drain(){
+  T8::Profile::Scope drain_timer{drain_ns};
   if(gpu){gpu->SubmitDone();
 #ifdef T8_DRAIN_TEST
    std::optional<std::jthread> concurrent_done;
@@ -139,6 +143,18 @@ struct Context {
  }
  ~Context(){gpu.reset();hud.reset();output.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
 };
+T8::InvalidationQueue invalidations;
+std::atomic<bool> invalid_range{false};
+std::atomic<uint64_t> api_fail{},api_wait{};
+uint64_t last_flip_ns=0;
+struct ApiLock {
+ std::unique_lock<std::mutex> lock;
+ explicit ApiLock(std::mutex& mutex):lock(mutex,std::defer_lock){
+  if(lock.try_lock())return;
+  const auto t=T8::Profile::Now();api_fail.fetch_add(1,std::memory_order_relaxed);
+  lock.lock();api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
+ }
+};
 std::mutex api_mutex;
 std::unique_ptr<Context> context;
 void log_error(const char* op,const char* error){std::fprintf(stderr,"T8B_ERROR %s: %s\n",op,error);Common::Log::Flush();std::fflush(stderr);}
@@ -151,7 +167,7 @@ bool range(u64 addr,u64 size){
 }
 Context& active(){require(context && !context->faulted,"backend absent or faulted");return *context;}
 template<class F> int invoke(const char* operation,F&& function){
- std::scoped_lock lock(api_mutex);
+ ApiLock lock(api_mutex);
  try {function();return 0;}catch(const std::exception& error){log_error(operation,error.what());return -EIO;}
 }
 void clear_arena(){
@@ -179,6 +195,19 @@ static void run_on_gpu(Context& c,auto&& fn){
  std::exception_ptr ep;
  c.gpu->SendCommand<true>([&]{try{fn();}catch(...){ep=std::current_exception();}});
  if(ep)std::rethrow_exception(ep);
+}
+static void apply_invalidations(Context& c,bool close=false){
+ auto batch=invalidations.Take(close);
+ if(invalid_range.exchange(false)){c.faulted=true;throw std::runtime_error("invalidation outside arena backing");}
+ if(!batch.count)return;
+ try { run_on_gpu(c,[&]{
+  for(size_t i=0;i<batch.count;i++){
+   const auto& r=batch.ranges[i];
+   if(!range(r.begin,r.end-r.begin)){c.faulted=true;throw std::runtime_error("queued invalidation outside arena backing");}
+   c.rasterizer->InvalidateMemory(r.begin,r.end-r.begin);
+  }
+  c.rasterizer->GetDirtyScanner().NotifyExternalChange();
+ }); } catch(...) { c.faulted=true; throw; }
 }
 static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display){
  require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
@@ -216,7 +245,7 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
 }
 } // namespace
 extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,void* guest_base,size_t guest_size){
- std::scoped_lock lock(api_mutex);
+ ApiLock lock(api_mutex);
  if(context)return -EBUSY;
  if(!native_window || !width || !height || guest_size<=0x400000 || guest_size>0x100000000ULL || (reinterpret_cast<uintptr_t>(guest_base)&0xffff) || (guest_size&0xffff))return -EINVAL;
 #ifdef __SWITCH__
@@ -248,7 +277,13 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
   next->rasterizer->MapMemory(Core::MemoryManager::ManagedMinimum,guest_size-Core::MemoryManager::ManagedMinimum);
 #endif
   next->gpu->SubmitGfx(Libraries::GnmDriver::InitSequence350,{});next->drain();
-  context=std::move(next);std::fprintf(stderr,"T8B_INIT arena_backing=%zu synchronous=1 InitSequence350=complete\n",guest_size);return 0;
+  context=std::move(next);
+#ifdef __SWITCH__
+  invalidations.Open(Core::MemoryManager::ManagedMinimum,guest_size);
+#else
+  invalidations.Open(0,UINT64_MAX);
+#endif
+  last_flip_ns=0;std::fprintf(stderr,"T8B_INIT arena_backing=%zu synchronous=1 InitSequence350=complete\n",guest_size);return 0;
  }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
 }
 extern "C" int lift_vc_register_buffers(uint32_t start,uint32_t count,const uint64_t* addresses,const LiftVcBufferAttr* attr){
@@ -267,7 +302,11 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
  // Arrays retain original indices, including empty CCB descriptors. Never zip compacted lists.
  return invoke("submit_gfx",[&]{
   if((nd && !dcbs) || (nc && !ccbs) || (nc && nc!=nd))throw std::invalid_argument("DCB array required; optional CCB array must retain every DCB index");
-  auto& c=active();std::vector<std::vector<u32>> dcb(nd),ccb(nc);
+  auto& c=active();
+#ifndef T8B_SUBMIT_TEST
+  apply_invalidations(c);
+#endif
+  std::vector<std::vector<u32>> dcb(nd),ccb(nc);
   auto copy=[&](const LiftVcSpan& span,std::vector<u32>& dst,u32 index,bool constant){
    auto fail=[&](const char* message){throw std::invalid_argument(std::string(constant?"CCB[":"DCB[")+std::to_string(index)+"] "+message);};
    // f952 gnmdriver.cpp rejects every zero-length DCB, but permits zero-length CCBs.
@@ -286,27 +325,31 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 }
 #ifndef T8B_SUBMIT_TEST
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
- return invoke("present",[&]{auto& c=active();require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.drain();
+ return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.drain();
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{dc=c.rasterizer->GetDirtyScanner().TakeFlipCounters();});
   std::fprintf(stderr,"T8B_DIRTY_FLIP flip_arg=%llu bytes_hashed=%llu invalidations=%llu gen_skips=%llu t8_scan_unmapped=%llu t8_never_gpu_modified=%llu t8_upload_unscanned=%llu\n",
                (unsigned long long)flip_arg,(unsigned long long)dc.bytes_hashed,(unsigned long long)dc.invalidations,(unsigned long long)dc.gen_skips,
                (unsigned long long)dc.t8_scan_unmapped,(unsigned long long)dc.t8_never_gpu_modified,(unsigned long long)dc.t8_upload_unscanned);
+  const auto now=T8::Profile::Now();
+  const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
+  std::fprintf(stderr,"T8B_FRAME schema=1 F_ns=%llu R_cp_wall_ns=%llu S_scan_hash_ns=%llu S_upload_hash_ns=%llu W_drain_inclusive_ns=%llu W_finish_inclusive_ns=%llu api_try_fail=%llu api_wait_ns=%llu\n",
+   (unsigned long long)f,(unsigned long long)T8::Profile::cp.exchange(0),
+   (unsigned long long)T8::Profile::scan.exchange(0),(unsigned long long)T8::Profile::upload.exchange(0),
+   (unsigned long long)drain_ns.exchange(0),(unsigned long long)T8::Profile::finish.exchange(0),
+   (unsigned long long)api_fail.exchange(0),(unsigned long long)api_wait.exchange(0));
   std::fprintf(stderr,"T8B_PRESENT index=%u flip_arg=%llu\n",index,(unsigned long long)flip_arg);
  });
 }
 extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
- if(!size)return;
- std::scoped_lock lock(api_mutex);
- if(!context)return; // Before init/after shutdown there are no GPU cache entries.
- try {require(range(address,size),"invalidation outside arena backing");context->rasterizer->InvalidateMemory(address,size);context->rasterizer->GetDirtyScanner().NotifyExternalChange();}
- catch(const std::exception& error){context->faulted=true;log_error("invalidate_memory",error.what());}
+ if(!invalidations.Push(address,size)) invalid_range.store(true,std::memory_order_release);
 }
 extern "C" void lift_vc_shutdown(){
- std::scoped_lock lock(api_mutex);
+ ApiLock lock(api_mutex);
  if(context){
   try{
+   apply_invalidations(*context,true);
    context->drain();
    require(context->instance->GetDevice().waitIdle()==vk::Result::eSuccess,"shutdown device idle failed");
 #ifdef T8_DRAIN_TEST

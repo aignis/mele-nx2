@@ -9,14 +9,34 @@ static void stage_clear(void);
 #ifdef __SWITCH__
 #include <switch.h>
 static Mutex bridge_lock;
-#define LOCK() mutexLock(&bridge_lock)
+#define TRY_LOCK() mutexTryLock(&bridge_lock)
+#define BLOCK_LOCK() mutexLock(&bridge_lock)
 #define UNLOCK() mutexUnlock(&bridge_lock)
 #else
 #include <pthread.h>
 static pthread_mutex_t bridge_lock = PTHREAD_MUTEX_INITIALIZER;
-#define LOCK() pthread_mutex_lock(&bridge_lock)
+#define TRY_LOCK() (pthread_mutex_trylock(&bridge_lock)==0)
+#define BLOCK_LOCK() pthread_mutex_lock(&bridge_lock)
 #define UNLOCK() pthread_mutex_unlock(&bridge_lock)
 #endif
+
+#include <time.h>
+static unsigned long long bridge_fail,bridge_wait_ns;
+static uint64_t bridge_now(void) {
+#ifdef __SWITCH__
+ return armTicksToNs(armGetSystemTick());
+#else
+ struct timespec t; clock_gettime(CLOCK_MONOTONIC,&t); return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;
+#endif
+}
+static void bridge_acquire(void) {
+ if(TRY_LOCK())return;
+ uint64_t t=bridge_now();
+ __atomic_fetch_add(&bridge_fail,1,__ATOMIC_RELAXED);
+ BLOCK_LOCK();
+ __atomic_fetch_add(&bridge_wait_ns,bridge_now()-t,__ATOMIC_RELAXED);
+}
+#define LOCK() bridge_acquire()
 #define MAX_SPANS 256u
 #define MAX_FRAME_BYTES (16u*1024u*1024u)
 static int started;
@@ -98,11 +118,12 @@ static int capture_pairs(const uint8_t *guest, size_t size, uint64_t da, uint64_
     return 0;
 }
 int lift_vc_bridge_capture_submit(const char *name,const uint64_t *a,const uint8_t *guest,size_t guest_size) {
+    if (!__atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE)) return 0;
+    if (!name || !a) { fprintf(stderr,"LIFT_VC_CAPTURE_INVALID arguments\n"); return -1; }
+    int work=!strcmp(name,"sceGnmSubmitCommandBuffersForWorkload") || !strcmp(name,"sceGnmSubmitAndFlipCommandBuffersForWorkload");
+    if (!work && strcmp(name,"sceGnmSubmitCommandBuffers") && strcmp(name,"sceGnmSubmitAndFlipCommandBuffers")) return 0;
     LOCK();
     if (!__atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE)) { UNLOCK(); return 0; }
-    if (!name || !a) { fprintf(stderr,"LIFT_VC_CAPTURE_INVALID arguments\n"); UNLOCK(); return -1; }
-    int work=!strcmp(name,"sceGnmSubmitCommandBuffersForWorkload") || !strcmp(name,"sceGnmSubmitAndFlipCommandBuffersForWorkload");
-    if (!work && strcmp(name,"sceGnmSubmitCommandBuffers") && strcmp(name,"sceGnmSubmitAndFlipCommandBuffers")) { UNLOCK(); return 0; }
     uint64_t count=work?a[4]:a[5], da=work?a[3]:a[4], ds=work?a[2]:a[3], ca=work?a[10]:a[2], cs=work?a[11]:a[10];
     stage_clear();
     if (!guest || count>16 || capture_pairs(guest,guest_size,da,ds,ca,cs,(uint32_t)count)) {
@@ -118,6 +139,8 @@ static void bridge_sink(const LiftRenderJob *job,void *unused) {
     LOCK();
     if (started && job->buffer_index!=-1 && (job->buffer_index<0 || lift_vc_present((uint32_t)job->buffer_index,(uint64_t)job->flip_arg)))
         fprintf(stderr,"LIFT_VC_PRESENT_FAILED flip=%llu\n",(unsigned long long)job->flip_id);
+    if(job->buffer_index!=-1) fprintf(stderr,"LIFT_BRIDGE_FRAME try_fail=%llu wait_ns=%llu\n",
+        __atomic_exchange_n(&bridge_fail,0,__ATOMIC_RELAXED),__atomic_exchange_n(&bridge_wait_ns,0,__ATOMIC_RELAXED));
     UNLOCK();
 }
 

@@ -2298,3 +2298,6 @@ Integrated accepted cooperative indirect-cache branch 6a53c210 on 04 base 6c0964
 
 
 06 dirty integration (2026-11-24): base 7a302dff; accepted graphics 4c3aa21d, library 155076460 B SHA256 2db51a9f57fc1b7d034204c097570b445649a136d223e883e070fbdb5ba40deb. CPU/runtime unchanged. NRO 179589176 B SHA256 4ec94f9ccc3a1a210d64ddec35a98941a37a6589cfc98945fc02118f413354ef. check_nro ELF/NRO, ISA, audio/stack/window, bounded QEMU icache OFF/ON, accepted PC dirty/Bink/cache tests PASS. 05 preserved. Details docs/reports/t8-dirty-integration-20261124; local only, two closing reviews pending before FTP.
+
+
+2026-11-24 E1: B5 + 2C-0 + lightweight frame profiling on b7c80611, branch e1/b5-2c0-frame-profile. Implemented; host queue/held-lock bypass and ASan/UBSan PASS; 10 devkitA64 O2 objects and ISA audit PASS. Pending independent review; no NRO/integration/deployment/console validation. Evidence and limits: docs/reports/b5-2c0-frame-20261124/README.md.
