@@ -523,3 +523,7 @@ shutil.copy2(project/'renderer/switch_videocore/include/t8_invalidation_queue.h'
 shutil.copy2(project/'runtime/switch/source/lift_vc_profile.h',inc/'lift_vc_profile.h')
 
 shutil.copy2(project/'renderer/switch_videocore/include/t8_shutdown_guard.h',inc/'t8_shutdown_guard.h')
+
+# Completion barrier is independent of victim selection; apply last after G1/G2 if present.
+from t8_callback_drain_overlay import generate as generate_callback_drain
+generate_callback_drain(root,u)

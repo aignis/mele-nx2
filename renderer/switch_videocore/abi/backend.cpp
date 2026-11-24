@@ -126,18 +126,22 @@ struct Context {
  bool faulted=false;
  void drain(){
   T8::Profile::Scope drain_timer{drain_ns};
+  try {
   if(gpu){gpu->SubmitDone();
 #ifdef T8_DRAIN_TEST
    std::optional<std::jthread> concurrent_done;
    if(std::getenv("T8_CONCURRENT_SUBMIT_DONE")) concurrent_done.emplace([p=gpu.get()]{std::this_thread::sleep_for(std::chrono::milliseconds(5));p->SubmitDone();});
 #endif
    gpu->WaitGpuIdle();
+   if(!gpu->IsGpuIdle())throw std::runtime_error("CP stopped with incomplete work");
 #ifdef T8_DRAIN_TEST
    if(concurrent_done) concurrent_done->join();
    if(gpu->DrainEarlyForTest()){std::fprintf(stderr,"T8_DRAIN_EARLY_RETURN\n");throw std::runtime_error("CP tail still active after WaitGpuIdle");}
 #endif
   }if(rasterizer)rasterizer->Finish();
   if(instance){std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};try { const auto result=instance->GetDevice().waitIdle(); if(result!=vk::Result::eSuccess){faulted=true;throw std::runtime_error("GPU device drain failed");} } catch(...){faulted=true;throw;}}
+  if(scheduler)scheduler->DrainCompletedDownloadOperations();
+  }catch(...){faulted=true;throw;}
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
