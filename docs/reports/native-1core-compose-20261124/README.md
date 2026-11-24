@@ -87,9 +87,14 @@ Raw evidence: /home/icasula/e1-native-compose-evidence (logs, o-* outputs, o-dev
 
 - Audio worker thread (`lift_audio_sw2.c`, core -2 = process default) and other host service threads
   are not pinned; on one guest core they may share it. Decide whether to pin them elsewhere.
-- Indirect cache table is shared across threads; entries are written with one 16-byte aligned `stp`
-  and read with one `ldp`. Atomicity relies on FEAT_LSE2 (closed on Switch 2, #442); on one core a
-  single instruction is not split by preemption. Reviewers should confirm.
+- Indirect cache table is shared across threads; each entry is written with one 16-byte aligned `stp`
+  and read with one `ldp`. Correction (review #1): #442/#478 only showed unaligned `ldapr/stlr`
+  executing without an alignment fault; they did NOT measure single-copy atomicity of 16-byte pairs,
+  and ID_AA64MMFR2_EL1.AT was not read. With FEAT_LSE2 and Normal cacheable memory Arm guarantees
+  the pair is single-copy atomic inside an aligned 16-byte block, but that is unproven on this
+  hardware. This composition does not depend on it: all guest executors are pinned to one core, so
+  no two guest writers run simultaneously on different cores, and the audio worker never touches the
+  cache. LSE2 pair atomicity must be established before enabling guest executors on more cores.
 - No QEMU gate of the composed tree yet (first cut excludes it); a paced 1-core gate to IME is the next
   step before any NRO. Native mode was ~2x slower to IME than cooperative (#532).
 - Pre-existing failing bridge tests (fast/queue/pairs) should be updated separately.
@@ -111,3 +116,27 @@ An extra `run.py --candidate runtime/bare/dispatch_guest.S` does not link in tha
 quota coverage remains `tests/arm64/indirect/run_cache.sh` (production dispatch_guest.S with
 LIFT_INDIRECT_CACHE, stats 0/1, two-thread TLS quota contract: PASS) plus the devkitA64 audit
 (dispatch_guest.o: 2 tpidrro_el0, 4 TLSLE relocs, 0 adrp to lift_quota_left).
+
+## Review #1 fixes (Investigador, 2026-11-24)
+
+1. Double join (`lift_threads.c` native_join_result): the join right is now reserved
+   (`native_joining=1`) under `thread_lock` before any wait, so a second joiner fails at entry and only
+   the reserving joiner waits for/closes the OS thread. Released on timeout, error, detach or FREE of
+   the same generation; a reused slot (new generation) is reset by create. Contract
+   `tests/native_guest/contract.c` double_join_round x24 (two host joiners on a gated guest thread,
+   release while both wait or racing, exactly one success with the right value, slot FREE and
+   reused for a new thread that joins normally): NATIVE_DOUBLE_JOIN_REUSE_PASS x3 runs. Negative
+   control (previous lift_threads.c): FAIL `ok==1`.
+2. Concurrent audio open (`lift_audio_sw2.c` lift_audio_open): an opener that finds `starting`
+   now waits (outside every runtime lock, the HLE runs device actions after releasing io_lock)
+   until the state is final and returns that outcome; `running` is published by CAS 2->1 only after
+   the worker thread started (a worker that already failed keeps -1). Contract `test_worker.c`
+   AUDIO_OPEN_RACE (first open stopped inside audoutInitialize, second open must not return before
+   release, both succeed, Output from the second reaches the device) and AUDIO_OPEN_RACE+AUDIO_FAIL
+   (both report unavailable): PASS. Negative control (previous lift_audio_sw2.c): both abort at the
+   "second open returned early" assertion.
+
+Re-run after the fixes: tests/e2_audio/run.sh (9 PASS markers incl. both new), native_guest
+run.py/run_sema.py (TSAN 0 races)/audit, native_waits, service_locks, lift_sync, run_cache.sh,
+devkitA64 audit (0 MRS TPIDR_EL0, only lift_threads.o differs default vs opt-in): all PASS.
+Host lift-host relinked, `nm -u` empty, SHA256 4021648c946a4e700c32b30a25cfc30f13a14d5e102dfad90a519f1358a6fa29.

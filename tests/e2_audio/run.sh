@@ -21,3 +21,5 @@ cc -std=gnu11 -O2 -Wall -Wextra -Werror -pthread -DLIFT_AUDIO_TEST -I"$root/test
 timeout 10s "$tmp/worker"
 AUDIO_FAIL=1 timeout 10s "$tmp/worker"
 AUDIO_STOP_BLOCKED=1 timeout 10s "$tmp/worker"
+AUDIO_OPEN_RACE=1 timeout 10s "$tmp/worker"
+AUDIO_OPEN_RACE=1 AUDIO_FAIL=1 timeout 10s "$tmp/worker"

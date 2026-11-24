@@ -17,8 +17,8 @@ uint8_t *guest;
 unsigned me1_trace_budget;
 const uint8_t toc_blob_start[1]={0},toc_blob_end[1]={0};
 const char filelist_start[1]={0},filelist_end[1]={0};
-extern void guest_entry(void),inner_guest(void),single_guest(void),exit_guest(void);
-void *recomp_lookup_guest(uint64_t x){return x==0x1000?(void*)guest_entry:x==0x1100?(void*)single_guest:x==0x1200?(void*)exit_guest:NULL;}
+extern void guest_entry(void),inner_guest(void),single_guest(void),exit_guest(void),gate_guest(void);
+void *recomp_lookup_guest(uint64_t x){return x==0x1000?(void*)guest_entry:x==0x1100?(void*)single_guest:x==0x1200?(void*)exit_guest:x==0x1300?(void*)gate_guest:NULL;}
 extern uint64_t call_guest_cb(void*,uint64_t,uint64_t,uint64_t,uint64_t,uint64_t,uint64_t);
 void me1_log(const char*a,uint64_t b){(void)a;(void)b;}
 void me1_puts(const char*a){(void)a;}
@@ -65,6 +65,27 @@ uint64_t native_body(uint64_t fs,uint64_t base,uint64_t sp,uint64_t arg) {
  for(unsigned i=0;i<512;i++)lift_spin_yield_asm();
  return UINT64_C(0x12345678abc00000)|arg;
 }
+/* Double join: two joiners on one thread, released while both may be waiting, then slot reuse. */
+static atomic_int gate_open;
+uint64_t gate_body(uint64_t arg){while(!atomic_load(&gate_open))me1_yield();return arg;}
+typedef struct { int idx,rc; uint64_t value; atomic_int *started; } Joiner;
+static void *joiner(void *p){Joiner *j=p;atomic_fetch_add(j->started,1);j->rc=me1_thread_join_value(j->idx,&j->value);return NULL;}
+static void double_join_round(unsigned round){
+ atomic_store(&gate_open,0);
+ CHECK(!call("scePthreadCreate",0x2100,0,0x1300,0x500+round,0));int idx=(int)g64(0x2100)-1;
+ atomic_int started=0;Joiner a={idx,99,0,&started},b={idx,99,0,&started};pthread_t ta,tb;
+ CHECK(!pthread_create(&ta,NULL,joiner,&a));CHECK(!pthread_create(&tb,NULL,joiner,&b));
+ while(atomic_load(&started)<2)sched_yield();
+ if(round%3)delay();             /* both usually blocked in the wait; round%3==0 races the release */
+ atomic_store(&gate_open,1);
+ CHECK(!pthread_join(ta,NULL));CHECK(!pthread_join(tb,NULL));
+ int ok=(a.rc==0)+(b.rc==0);CHECK(ok==1);
+ Joiner *w=a.rc==0?&a:&b,*l=a.rc==0?&b:&a;CHECK(w->value==0x500+round && l->rc==-1);
+ CHECK(__atomic_load_n(&g_threads[idx].state,__ATOMIC_ACQUIRE)==TH_FREE && !g_threads[idx].native_joining && !g_threads[idx].native_created);
+ /* reuse: next create may take the same slot and must join normally */
+ CHECK(!call("scePthreadCreate",0x2100,0,0x1200,0x900+round,0));
+ CHECK(!call("scePthreadJoin",g64(0x2100),0x2300,0,0,0));CHECK(g64(0x2300)==0x900+round);
+}
 int main(void) {
  guest=mmap(NULL,LIFT_GUEST_SIZE,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);CHECK(guest!=MAP_FAILED);
  me1_threads_init(0x5000000);CHECK(native_enabled && !me1_native_main_start());
@@ -92,6 +113,8 @@ int main(void) {
   while(__atomic_load_n(&g_threads[idx].state,__ATOMIC_ACQUIRE)!=TH_DONE){CHECK(lift_wait_clock_ns(0)<until);me1_yield();}
   CHECK(g_threads[idx].detached);native_reap_detached();
  }
+ for(unsigned r=0;r<24;r++)double_join_round(r);
+ puts("NATIVE_DOUBLE_JOIN_REUSE_PASS");
  unsigned long long before_sleep=lift_native_sleeps;
  for(unsigned i=0;i<32;i++){lift_hle_enter();me1_yield();lift_hle_leave();}
  CHECK(lift_native_sleeps>before_sleep); /* HLE entry must not erase persistent-yield streaks. */

@@ -31,6 +31,14 @@ inner_guest:
 single_guest:
  mov x19,x24
  ret
+.global gate_guest
+gate_guest:
+ stp x29,x30,[sp,#-16]!
+ mov x0,x24
+ bl gate_body
+ mov x19,x0
+ ldp x29,x30,[sp],#16
+ ret
 .global exit_guest
 exit_guest:
  mov x0,x24

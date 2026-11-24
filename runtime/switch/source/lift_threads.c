@@ -230,17 +230,23 @@ static int native_join_result(int idx,uint64_t ns,uint64_t *value) {
  uint64_t until=wait_deadline(ns);
  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[idx];uint64_t gen=t->generation;
  if(t->state==TH_FREE || t->detached || t->native_joining){lift_mutex_unlock(&thread_lock);return -1;}
+ /* One joiner per generation: reserve before any wait so a second joiner fails at entry
+  * and only the reserving joiner can wait for/close the OS thread. Released on every
+  * early exit of this generation; a reused slot (new generation) resets it on create. */
+ t->native_joining=1;
  LiftCond *cond=lift_cond_ensure(&thread_changed,&thread_cond_ready);
  while(t->state!=TH_DONE) {
   uint64_t left=wait_left(until);
-  if(!left){lift_mutex_unlock(&thread_lock);return (int)0x8002003c;}
+  if(!left){t->native_joining=0;lift_mutex_unlock(&thread_lock);return (int)0x8002003c;}
   int rc=lift_cond_wait_ns(cond,&thread_lock,left);
-  if(t->generation!=gen || t->state==TH_FREE || t->detached){lift_mutex_unlock(&thread_lock);return -1;}
-  if(rc && rc!=ETIMEDOUT){lift_mutex_unlock(&thread_lock);return -1;}
+  if(t->generation!=gen){lift_mutex_unlock(&thread_lock);return -1;}
+  if(t->state==TH_FREE || t->detached){t->native_joining=0;lift_mutex_unlock(&thread_lock);return -1;}
+  if(rc && rc!=ETIMEDOUT){t->native_joining=0;lift_mutex_unlock(&thread_lock);return -1;}
  }
  uint64_t result=t->result;
- if(t->native_created) {
-  t->native_joining=1;lift_mutex_unlock(&thread_lock);
+ if(!t->native_created)t->native_joining=0;
+ else {
+  lift_mutex_unlock(&thread_lock);
 #ifdef __SWITCH__
   Result rc=threadWaitForExit(&t->os_thread);if(!rc)rc=threadClose(&t->os_thread);
 #else
