@@ -66,6 +66,7 @@ struct Instance {Device d;Device& GetDevice(){return d;}};
 struct Pipeline {void Sync(){}};
 struct Rasterizer {Vulkan::Scheduler *scheduler;Pipeline pc;void Finish(){scheduler->Finish();}Pipeline& GetPipelineCache(){return pc;}};
 struct Context {
+ void sample_memory(bool=false){}
  bool faulted=false;
  std::unique_ptr<Gpu> gpu=std::make_unique<Gpu>();
  std::unique_ptr<Vulkan::Scheduler> scheduler=std::make_unique<Vulkan::Scheduler>();

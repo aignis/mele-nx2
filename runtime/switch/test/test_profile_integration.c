@@ -1,6 +1,7 @@
 #include "lift_session.h"
 #include "lift_vc_profile.h"
 #include "lift_2c0.h"
+#include "lift_memory_metrics.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -12,6 +13,7 @@ static unsigned fatal_syncs;
 int __real_fsync(int);
 int __wrap_fsync(int fd){if(fd==fatal_fd)fatal_syncs++;return __real_fsync(fd);}
 #endif
+int lift_vc_memory_snapshot(LiftVcMemorySample *out){(void)out;return 0;}
 static int stopped;
 static Lift2c0FatalSink affinity_sink;
 static LiftVcShutdownFatalSink shutdown_sink;

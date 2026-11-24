@@ -1,0 +1,7 @@
+{
+  "runtime/switch/source/lift_memory_metrics.h": "ef24a37b395e8eba3e0cc47104bacda18efe03c2dc99bfe592253fac4ab86162",
+  "renderer/switch_videocore/include/t8_memory_metrics.h": "7ca33793d301ff6f053eeb73db8d8ee5ce7c501704c1bd130ec8c63389bdc830",
+  "runtime/switch/source/lift_profile_integration.c": "4cf8e9ee2a1e98245ac2fc2999e8ab4db9b50060838355bcf26835a96afca208",
+  "renderer/switch_videocore/abi/backend.cpp": "a1a9381b965f8e92a754f80bc280fde4955c34bb9a2375519efb7ac55c845536",
+  "runtime/switch/source/lift_session.c": "9c3655243795743b97b461c07a7fa20980d77ab7c7233f340cf451d6f3966a34"
+}

@@ -144,7 +144,7 @@ void lift_profile_register(lift_profile_source source, void *context) {
     unlock(&sample_lock);
 }
 int lift_profile_sample(uint64_t tick, int final) {
-    char payload[4096]={0},line[4608];
+    char payload[12288]={0},line[12800];
     if(__atomic_exchange_n(&sample_lock,1,__ATOMIC_ACQUIRE))return 0;
     if(profile_final || !session_active) {unlock(&sample_lock);return 0;}
     if(final)profile_final=1;

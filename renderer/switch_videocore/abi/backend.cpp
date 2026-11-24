@@ -42,6 +42,7 @@
 #include "t8_fps_hud.h"
 #include "t8_invalidation_queue.h"
 #include "t8_frame_profile.h"
+#include "t8_memory_metrics.h"
 #include "t8_shutdown_guard.h"
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
@@ -124,6 +125,9 @@ struct Context {
  std::unique_ptr<PresentImage> output;
  std::unique_ptr<HudStaging> hud;
  bool faulted=false;
+ uint64_t memory_submit_id{};
+ T8::MemoryMetrics::Sampler memory_sampler;
+ void sample_memory(bool force=false) noexcept {if(instance)memory_sampler.Sample(instance->GetAllocator(),memory_submit_id,force);}
  void drain(){
   T8::Profile::Scope drain_timer{drain_ns};
   try {
@@ -293,6 +297,8 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
   invalidations.Open(0,UINT64_MAX);
 #endif
   T8::Profile::snapshots.Reset();
+  T8::MemoryMetrics::snapshots.Reset();
+  context->sample_memory(true);
   last_flip_ns=0;std::fprintf(stderr,"T8B_INIT arena_backing=%zu synchronous=1 InitSequence350=complete\n",guest_size);return 0;
  }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
 }
@@ -327,7 +333,11 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
   };
   // Validate and own EVERY index before the first SubmitGfx: errors cannot partially submit.
   for(u32 i=0;i<nd;++i){copy(dcbs[i],dcb[i],i,false);if(nc)copy(ccbs[i],ccb[i],i,true);}
-  for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});c.drain();}
+  for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});c.drain();
+#ifndef T8B_SUBMIT_TEST
+   ++c.memory_submit_id;c.sample_memory();
+#endif
+  }
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   if(const char* probe=std::getenv("T8B_SUBMIT_PROBE"))output_buffer(c,u32(std::stoul(probe)),"submit",false);
 #endif
@@ -372,6 +382,9 @@ extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
  return out && T8::Profile::snapshots.Read(*out);
 }
 
+extern "C" int lift_vc_memory_snapshot(LiftVcMemorySample* out){
+ try{return out?T8::MemoryMetrics::snapshots.Read(*out):0;}catch(...){return 0;}
+}
 extern "C" int lift_vc_telemetry_snapshot(LiftVcProfile* p,LiftVcProfileError* e,LiftVcShutdownStatus* s){
  return p&&e&&s?T8::Profile::snapshots.TryRead(*p,*e,*s):0;
 }
@@ -390,6 +403,7 @@ extern "C" void lift_vc_shutdown(){
    shutdown.resources_abandoned=1;(void)context.release();
   }
   T8::Profile::snapshots.SetShutdown(shutdown);
+  if(shutdown.drain_completed) context->sample_memory(true);
   if(shutdown.drain_completed) try{
 #ifdef T8_DRAIN_TEST
    if(std::getenv("T8_SHUTDOWN_WAIT_TEST")){context->gpu->CancelAndWaitForTest();std::fprintf(stderr,"T8_DRAIN_STOP_WAIT_OK\n");}
