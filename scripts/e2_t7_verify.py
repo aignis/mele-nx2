@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """T7 verify exact instrumented artifact; preserve 10 and prepare review delivery."""
-import hashlib,json,re,shutil,subprocess,sys
+import hashlib,json,re,shutil,struct,subprocess,sys
 from pathlib import Path
 r=Path(__file__).resolve().parents[1];out=r/'out/t7';name='10b-ME1-videocore-compute-diagnostic';abi=out/'abi';lib=out/'library'
 nro=r/'dist'/(name+'.nro');elf=r/'runtime/switch'/('build-'+name)/(name+'-nx2.elf')
@@ -32,12 +32,16 @@ raw=elf.read_bytes()
 for text in [b'post_announce\0',b'get_return\0',b'T8_COMPUTE schema=1 build=%s run=%s call=1 pipeline=0x932923548f1 ']:assert text in raw,text
 save('instrumented-link.json',{'status':'PASS','object':str(obj),'object_sha256':sha(obj),'receipt':str(lib/'receipts'/(member+'.json')),'source_sha256':receipt['source_sha256'],'mapped_provider':providers[0],'final_elf_sha256':sha(elf),'function':symbol,'synchronous_session_calls_per_callee':2,'probe_strings_in_exact_elf':True})
 # Inherited ISA caveat preserved; establish the SME guard is still zero/read-only.
-from elftools.elf.elffile import ELFFile
-with elf.open('rb') as f:
- e=ELFFile(f); symbols=e.get_section_by_name('.symtab').get_symbol_by_name('__aarch64_have_sme');assert len(symbols)==1
- address=symbols[0]['st_value'];sec=e.get_section(symbols[0]['st_shndx']);value=sec.data()[address-sec['sh_addr']];assert value==0
- seg=next(x for x in e.iter_segments() if x['p_type']=='PT_LOAD' and x['p_vaddr']<=address<x['p_vaddr']+x['p_memsz']);assert not seg['p_flags']&2
-save('isa-comparison.json',{'status':'PASS','prohibited':0,'MRS_TPIDR_EL0':0,'inherited_observations':len(current['observed_sme_sve']),'opcode_function_sequence_matches_10':True,'sme_guard':hex(address),'sme_guard_value':value,'segment_flags':seg['p_flags'],'caveat':'Same 25 inherited SME/SVE observations as 10/09/08; five unwinder CNTD have no proven guard or reachability.'})
+assert raw[:6]==b'\x7fELF\x02\x01'
+phoff,shoff=struct.unpack_from('<QQ',raw,32);phentsize,phnum,shentsize,shnum=struct.unpack_from('<HHHH',raw,54)
+sections=[struct.unpack_from('<IIQQQQIIQQ',raw,shoff+i*shentsize) for i in range(shnum)]
+symtab=next(x for x in sections if x[1]==2);strings=sections[symtab[6]];names=raw[strings[4]:strings[4]+strings[5]]
+needle=b'\0__aarch64_have_sme\0';assert names.count(needle)==1;name_offset=names.index(needle)+1
+symbols=[x for x in struct.iter_unpack('<IBBHQQ',raw[symtab[4]:symtab[4]+symtab[5]]) if x[0]==name_offset];assert len(symbols)==1
+address=symbols[0][4]
+segments=[struct.unpack_from('<IIQQQQQQ',raw,phoff+i*phentsize) for i in range(phnum)]
+seg=next(x for x in segments if x[0]==1 and x[3]<=address<x[3]+x[5]);value=raw[seg[2]+address-seg[3]];assert value==0 and not seg[1]&2
+save('isa-comparison.json',{'status':'PASS','prohibited':0,'MRS_TPIDR_EL0':0,'inherited_observations':len(current['observed_sme_sve']),'opcode_function_sequence_matches_10':True,'sme_guard':hex(address),'sme_guard_value':value,'segment_flags':seg[1],'caveat':'Same 25 inherited SME/SVE observations as 10/09/08; five unwinder CNTD have no proven guard or reachability.'})
 # Full formal QEMU gate is required, not merely the twelve probe tests.
 gate=Path('/home/icasula/e2-t7-10b-qemu-20261124/formal-run/gate/0');result=json.loads((gate/'result.json').read_text());summary=json.loads((gate.parent/'summary.json').read_text())
 log=(gate/'qemu.log').read_text();assert 'E2_IME' in log and 'IME_NAME opened backend=internal' in log
