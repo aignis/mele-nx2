@@ -1,0 +1,2 @@
+limit visits=513 examined=512 guard=1
+LRU_CALLBACK_CONTRACT_PASS bool void delete-current cutoff lvalue

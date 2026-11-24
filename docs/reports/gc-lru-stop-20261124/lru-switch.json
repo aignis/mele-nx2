@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+    "-std=c++23",
+    "-O2",
+    "-D__SWITCH__",
+    "-march=armv8-a+crc+crypto",
+    "-I/home/icasula/e3-gc-lru-stop-20261124/include",
+    "-I/home/icasula/e3-t5-f952-20261123/upstream/src",
+    "-c",
+    "/home/icasula/e4-buffer-gc/tests/t8_lru_stop_contract.cpp",
+    "-o",
+    "/home/icasula/e3-gc-lru-stop-20261124/lru-switch.o"
+  ],
+  "mrs_tpidr_el0": 0,
+  "object_sha256": "54c9d615440e489e2f572ed14464b57de9af047296ca977b3dc47e987ab47370"
+}

@@ -57,6 +57,12 @@ def _rewrap(preamble, cond, branch, original):
 
 
 def apply(upstream: Path, root: Path, save, switch):
+    # Fix bool callback stop detection in the generated shared LRU only.
+    lru = (upstream / "src/common/lru_cache.h").read_text()
+    lru = _once(lru, "std::invoke_result<Func, ObjectType>",
+                "std::invoke_result_t<Func&, ObjectType&>")
+    save("common/lru_cache.h", lru)
+
     def generated(rel):
         base = root / "src" if rel.endswith(".cpp") else root / "include"
         return (base / rel).read_text()
@@ -121,6 +127,9 @@ def apply(upstream: Path, root: Path, save, switch):
     u64 preventive_evicted_bytes = 0;
     u64 preventive_omitted_bytes = 0;
     int lru_scanned = 0;
+#ifdef T8_BUFFER_GC_HOST_TEST
+    u32 lru_visits = 0, lru_quota_guard = 0, lru_scan_guard = 0;
+#endif
 #endif
 """
     branch = _once(branch, old, new)
@@ -182,16 +191,29 @@ def apply(upstream: Path, root: Path, save, switch):
     });
 """
     new = """    lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, [&](BufferId buffer_id) {
+#if defined(T8_GC_PREVENTIVE) && defined(T8_BUFFER_GC_HOST_TEST)
+        ++lru_visits;
+        if (max_deletions == 0) { ++lru_quota_guard; return true; }
+#else
         if (max_deletions == 0) return true;
+#endif
 #ifdef T8_GC_PREVENTIVE
         // Bound the traversal: when the oldest victims are all ineligible, do not walk
         // the whole cache every OnSubmit.
-        if (++lru_scanned > 512) return true;
+        if (++lru_scanned > 512) {
+#ifdef T8_BUFFER_GC_HOST_TEST
+            ++lru_scan_guard;
+#endif
+            return true;
+        }
 #endif
         return clean_up(buffer_id);
     });
 #ifdef T8_GC_PREVENTIVE
 #ifdef T8_BUFFER_GC_HOST_TEST
+    std::fprintf(stderr, "T8_LRU_VISITS visits=%u examined=%u scan_guard=%u quota_guard=%u\\n",
+                 lru_visits, lru_visits-lru_scan_guard-lru_quota_guard,
+                 lru_scan_guard, lru_quota_guard);
     std::fprintf(stderr, "T8_GC_PREVENTIVE_EVICTED bytes=%llu\\n",
                  (unsigned long long)preventive_evicted_bytes);
     std::fprintf(stderr, "T8_GC_PREVENTIVE_OMITTED bytes=%llu\\n",

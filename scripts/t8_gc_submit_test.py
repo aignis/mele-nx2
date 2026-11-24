@@ -10,6 +10,7 @@ root=Path(sys.argv[1]).resolve();root.mkdir(exist_ok=False)
 u=Path.home()/"e3-t5-f952-20261123/upstream"
 build=u.parent/"build"
 e2=Path.home()/"e2-integration-09-b5-2c0-oom"
+lru_test = bool(os.environ.get("T8_LRU_STOP_TEST"))
 command_log=[]
 def run(cmd,name,cwd=build,env=None,expect=0):
  command_log.append(dict(name=name,command=[str(x) for x in cmd],cwd=str(cwd)))
@@ -51,6 +52,7 @@ f.write_text(text)
 for old in (base/"include").rglob("*.h"):
  new=root/"include"/old.relative_to(base/"include")
  if new.exists() and old.read_bytes()!=new.read_bytes():
+  if old.relative_to(base/"include").as_posix()=="common/lru_cache.h" and new.read_text()==old.read_text().replace("std::invoke_result<Func, ObjectType>","std::invoke_result_t<Func&, ObjectType&>"):continue
   # Request/submit are new headers; previous sink API is byte-identical.
   raise RuntimeError("Inherited ABI header changed: "+str(old))
 # Test removes previous fake immediate writer and links E2 production queued sink.
@@ -87,6 +89,9 @@ text=text.replace('        buffer_cache.ReadMemory(addr_clean, kBuf);', """     
                 check(later.age_bytes[0]==65536 && later.age_bytes[1]==19333120,"age boundary 32");
             }
         }""")
+if lru_test:
+ from t8_gc_lru_stop_test import augment_test
+ text=augment_test(text)
 (root/"test.cpp").write_text(text)
 # Wrapper delegates to the byte-identical production queue. Normal bank flushes
 # every 64 admitted events to avoid a deliberate 5-second sampler gap. Injection
@@ -110,7 +115,7 @@ flags=[x.replace(str(Path.home()/"e3-t8b-nodrain-native-20261123"),str(base/"nat
 flags[:0]=["-I"+str(root/"include"),"-I"+str(root/"src"),"-I"+str(e2/"runtime/switch/source"),"-DT8_BUFFER_GC_HOST_TEST","-DME1_PC_PIPELINE_CACHE_OVERLAY","-DT8_GC_PREVENTIVE"]
 run([common[0],*flags,"-c",root/"test.cpp","-o",root/"test.o"],"compile-test")
 db=json.loads((build/"compile_commands.json").read_text());replacements={}
-for rel in ["video_core/buffer_cache/buffer_cache.cpp","video_core/buffer_cache/buffer.cpp","video_core/renderer_vulkan/vk_instance.cpp"]:
+for rel in ["video_core/buffer_cache/buffer_cache.cpp","video_core/buffer_cache/buffer.cpp","video_core/renderer_vulkan/vk_instance.cpp","video_core/texture_cache/texture_cache.cpp"]:
  entry=next(e for e in db if e["file"]==str(u/"src"/rel))
  cmd=shlex.split(entry["command"]);cmd[1:1]=flags[:6]
  cmd[cmd.index(str(u/"src"/rel))]=str(root/"src"/rel)
@@ -133,12 +138,14 @@ link[link.index('-o')+1]=str(root/"bank")
 link += [str(root/"sink.o")]
 run(link,"link")
 layer=Path.home()/"e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr"
-for case in ['normal','abort','abort-full']:
+for case in (['normal','quota','allomit'] if lru_test else ['normal','abort','abort-full']):
  d=root/case;d.mkdir();(d/"user-data").mkdir()
  env=dict(os.environ,VK_INSTANCE_LAYERS='VK_LAYER_KHRONOS_validation',VK_LAYER_PATH=str(layer/"share/vulkan/explicit_layer.d"),LD_LIBRARY_PATH=str(layer/"lib/x86_64-linux-gnu"),XDG_DATA_HOME=str(d/"user-data"),SDL_AUDIO_DRIVER='dummy',SDL_VIDEODRIVER='x11',LP_NUM_THREADS='1',T8_FORCE_BUFFER_GC='1')
- if case!='normal':env['T8_INJECT_JOIN_VMA']='1'
+ if lru_test and case!='normal':env['T8_GC_LRU_MODE']=case
+ if not lru_test and case!='normal':env['T8_INJECT_JOIN_VMA']='1'
  if case=='abort-full':env['T8_TRACE_SATURATE']='1'
- result=run(['xvfb-run','-a',str(root/"bank")],case,cwd=d,env=env,expect=134 if case!='normal' else 0)
+ result=run(['xvfb-run','-a',str(root/"bank")],case,cwd=d,env=env,expect=134 if not lru_test and case!='normal' else 0)
 print(root)
 
-run([sys.executable,p/"scripts/t8_gc_submit_verify.py",root],"verify",cwd=p)
+if not lru_test:
+ run([sys.executable,p/"scripts/t8_gc_submit_verify.py",root],"verify",cwd=p)

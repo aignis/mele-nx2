@@ -1,0 +1,451 @@
+T8_PREV_STEP log-setup
+T8_PREV_STEP trace-attach
+T8_PREV_STEP symbols
+[0;37m[Kernel.Vmm] <Info> (bank) address_space.cpp:687 Impl: System managed virtual memory region: 0x400000 - 0x7ffffbfff[m
+[0;37m[Kernel.Vmm] <Info> (bank) address_space.cpp:690 Impl: System reserved virtual memory region: 0x7ffffc000 - 0xfffffffff[m
+[0;37m[Kernel.Vmm] <Info> (bank) address_space.cpp:692 Impl: User virtual memory region: 0x1000000000 - 0x54ffffffffff[m
+[0;37m[Kernel.Vmm] <Info> (bank) memory.cpp:19 MemoryManager: Virtual memory space initialized with regions:[m
+[0;37m[Kernel.Vmm] <Info> (bank) memory.cpp:27 MemoryManager: 0x400000 - 0x550000000000[m
+T8_PREV_STEP memory
+T8_PREV_STEP controls
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 4000003e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 3[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 40000045))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 4[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 4000003c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 5[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 40000044))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 6[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 40000042))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 7[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 4000004d), (1. KBM: 400000e0), (1. KBM: 400000e1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 8[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 40000041))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 9[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 4000003d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 10[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 40000045), (1. KBM: 400000e2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 11[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 40000043))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 12[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 4000003b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 13[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 4000003f))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 14[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 40000040))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 15[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 7f))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 16[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 40000056))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 17[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 40000057))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 18[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 40000060))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 5[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 4000005e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 6[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 4000005a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 7[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 4000005c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 8[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 63))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 10[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 62))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 11[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 6e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 12[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 76))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 13[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 71))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 15[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 75))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 16[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 65))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 17[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 6f))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 18[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 78))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 19[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 6d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 20[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 22[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 20))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 23[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 40000052))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 25[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 40000051))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 26[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 40000050))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 27[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 4000004f))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 28[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 61))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 30[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 64))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 31[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 77))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 32[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 73))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 33[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 6a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 35[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 6c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 36[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 69))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 37[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. KBM: 6b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 38[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 42[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 43[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 44[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 45[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: 9))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 47[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Axis: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 48[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: 7))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 49[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 50[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Axis: 5))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 51[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: 8))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 52[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: 6))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 54[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 55[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 57[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 58[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 59[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Controller: e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 60[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Axis: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 62[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Axis: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 63[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Axis: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 64[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:347 GetBindingFromString: Parsed line: ((1. Axis: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:603 lambda: Succesfully parsed line 65[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:522 lambda: Parsed deadzone: leftjoystick 5 127[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:522 lambda: Parsed deadzone: rightjoystick 5 127[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:552 lambda: Parsed color settings: no override 1 - 0 255 0[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435452, -1, 0) : ((1. KBM: 4000004d), (1. KBM: 400000e0), (1. KBM: 400000e1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435442, -1, 0) : ((1. KBM: 40000045), (1. KBM: 400000e2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (10, -1, 0) : ((6. Controller: a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (14, -1, 0) : ((1. Controller: e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435454, -1, 0) : ((1. KBM: 40000042))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435441, -1, 0) : ((1. KBM: 4000003c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435451, -1, 0) : ((1. KBM: 40000041))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435443, -1, 0) : ((1. KBM: 4000003d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435447, -1, 0) : ((1. KBM: 40000045))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435453, -1, 0) : ((1. KBM: 40000043))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435440, -1, 0) : ((1. KBM: 4000003b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435449, -1, 0) : ((1. KBM: 4000003f))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435450, -1, 0) : ((1. KBM: 40000040))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435448, -1, 0) : ((1. KBM: 7f))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435445, -1, 0) : ((1. KBM: 40000056))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435446, -1, 0) : ((1. KBM: 40000057))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (3, -1, 0) : ((1. KBM: 40000060))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (1, -1, 0) : ((1. KBM: 4000005e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (0, -1, 0) : ((1. KBM: 4000005a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (2, -1, 0) : ((1. KBM: 4000005c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (3, -1, 0) : ((1. KBM: 63))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (1, -1, 0) : ((1. KBM: 62))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (0, -1, 0) : ((1. KBM: 6e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (2, -1, 0) : ((1. KBM: 76))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (9, -1, 0) : ((1. KBM: 71))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (10, -1, 0) : ((1. KBM: 75))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 4, 0) : ((1. KBM: 65))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 5, 0) : ((1. KBM: 6f))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (7, -1, 0) : ((1. KBM: 78))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (8, -1, 0) : ((1. KBM: 6d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (6, -1, 0) : ((1. KBM: d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (28, -1, 0) : ((1. KBM: 20))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (11, -1, 0) : ((1. KBM: 40000052))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (12, -1, 0) : ((1. KBM: 40000051))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (13, -1, 0) : ((1. KBM: 40000050))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (14, -1, 0) : ((1. KBM: 4000004f))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (14, -1, 0) : ((9. Controller: e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (14, -1, 0) : ((8. Controller: e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (14, -1, 0) : ((7. Controller: e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (14, -1, 0) : ((6. Controller: e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (14, -1, 0) : ((5. Controller: e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (14, -1, 0) : ((4. Controller: e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (14, -1, 0) : ((3. Controller: e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (14, -1, 0) : ((2. Controller: e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (3, -1, 0) : ((1. Controller: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (3, -1, 0) : ((2. Controller: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (3, -1, 0) : ((3. Controller: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (3, -1, 0) : ((4. Controller: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (3, -1, 0) : ((5. Controller: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (3, -1, 0) : ((6. Controller: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (3, -1, 0) : ((7. Controller: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (3, -1, 0) : ((8. Controller: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (3, -1, 0) : ((9. Controller: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (0, -1, 0) : ((1. Controller: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (0, -1, 0) : ((2. Controller: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (0, -1, 0) : ((3. Controller: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (0, -1, 0) : ((4. Controller: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (0, -1, 0) : ((5. Controller: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (0, -1, 0) : ((6. Controller: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (0, -1, 0) : ((7. Controller: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (0, -1, 0) : ((8. Controller: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (0, -1, 0) : ((9. Controller: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (2, -1, 0) : ((1. Controller: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (2, -1, 0) : ((2. Controller: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (2, -1, 0) : ((3. Controller: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (2, -1, 0) : ((4. Controller: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (2, -1, 0) : ((5. Controller: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (2, -1, 0) : ((6. Controller: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (2, -1, 0) : ((7. Controller: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (2, -1, 0) : ((8. Controller: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (2, -1, 0) : ((9. Controller: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (1, -1, 0) : ((1. Controller: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (1, -1, 0) : ((2. Controller: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (1, -1, 0) : ((3. Controller: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (1, -1, 0) : ((4. Controller: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (1, -1, 0) : ((5. Controller: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (1, -1, 0) : ((6. Controller: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (1, -1, 0) : ((7. Controller: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (1, -1, 0) : ((8. Controller: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (1, -1, 0) : ((9. Controller: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (9, -1, 0) : ((1. Controller: 9))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (9, -1, 0) : ((2. Controller: 9))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (9, -1, 0) : ((3. Controller: 9))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (9, -1, 0) : ((4. Controller: 9))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (9, -1, 0) : ((5. Controller: 9))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (9, -1, 0) : ((6. Controller: 9))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (9, -1, 0) : ((7. Controller: 9))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (9, -1, 0) : ((8. Controller: 9))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (9, -1, 0) : ((9. Controller: 9))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 4, 0) : ((1. Axis: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 4, 0) : ((2. Axis: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 4, 0) : ((3. Axis: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 4, 0) : ((4. Axis: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 4, 0) : ((5. Axis: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 4, 0) : ((6. Axis: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 4, 0) : ((7. Axis: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 4, 0) : ((8. Axis: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 4, 0) : ((9. Axis: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (7, -1, 0) : ((1. Controller: 7))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (7, -1, 0) : ((2. Controller: 7))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (7, -1, 0) : ((3. Controller: 7))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (7, -1, 0) : ((4. Controller: 7))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (7, -1, 0) : ((5. Controller: 7))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (7, -1, 0) : ((6. Controller: 7))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (7, -1, 0) : ((7. Controller: 7))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (7, -1, 0) : ((8. Controller: 7))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (7, -1, 0) : ((9. Controller: 7))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (10, -1, 0) : ((1. Controller: a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (10, -1, 0) : ((2. Controller: a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (10, -1, 0) : ((3. Controller: a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (10, -1, 0) : ((4. Controller: a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (10, -1, 0) : ((5. Controller: a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435444, -1, 0) : ((1. KBM: 4000003e))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-268435455, -1, 0) : ((1. KBM: 40000044))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (10, -1, 0) : ((8. Controller: a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (10, -1, 0) : ((9. Controller: a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 5, 0) : ((1. Axis: 5))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 5, 0) : ((2. Axis: 5))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 5, 0) : ((3. Axis: 5))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 5, 0) : ((4. Axis: 5))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 5, 0) : ((5. Axis: 5))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 5, 0) : ((6. Axis: 5))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 5, 0) : ((7. Axis: 5))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 5, 0) : ((8. Axis: 5))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 5, 0) : ((9. Axis: 5))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (8, -1, 0) : ((1. Controller: 8))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (8, -1, 0) : ((2. Controller: 8))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (8, -1, 0) : ((3. Controller: 8))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (8, -1, 0) : ((4. Controller: 8))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (8, -1, 0) : ((5. Controller: 8))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (8, -1, 0) : ((6. Controller: 8))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (8, -1, 0) : ((7. Controller: 8))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (8, -1, 0) : ((8. Controller: 8))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (8, -1, 0) : ((9. Controller: 8))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (6, -1, 0) : ((1. Controller: 6))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (6, -1, 0) : ((2. Controller: 6))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (6, -1, 0) : ((3. Controller: 6))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (6, -1, 0) : ((4. Controller: 6))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (6, -1, 0) : ((5. Controller: 6))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (6, -1, 0) : ((6. Controller: 6))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (6, -1, 0) : ((7. Controller: 6))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (6, -1, 0) : ((8. Controller: 6))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (6, -1, 0) : ((9. Controller: 6))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (28, -1, 0) : ((1. Controller: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (28, -1, 0) : ((2. Controller: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (28, -1, 0) : ((3. Controller: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (28, -1, 0) : ((4. Controller: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (28, -1, 0) : ((5. Controller: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (28, -1, 0) : ((6. Controller: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (28, -1, 0) : ((7. Controller: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (28, -1, 0) : ((8. Controller: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (28, -1, 0) : ((9. Controller: 4))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (11, -1, 0) : ((1. Controller: b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (11, -1, 0) : ((2. Controller: b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (11, -1, 0) : ((3. Controller: b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (11, -1, 0) : ((4. Controller: b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (11, -1, 0) : ((5. Controller: b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (11, -1, 0) : ((6. Controller: b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (11, -1, 0) : ((7. Controller: b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (11, -1, 0) : ((8. Controller: b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (11, -1, 0) : ((9. Controller: b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (12, -1, 0) : ((1. Controller: c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (12, -1, 0) : ((2. Controller: c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (12, -1, 0) : ((3. Controller: c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (12, -1, 0) : ((4. Controller: c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (12, -1, 0) : ((5. Controller: c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (12, -1, 0) : ((6. Controller: c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (12, -1, 0) : ((7. Controller: c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (12, -1, 0) : ((8. Controller: c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (12, -1, 0) : ((9. Controller: c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (13, -1, 0) : ((1. Controller: d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (13, -1, 0) : ((2. Controller: d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (13, -1, 0) : ((3. Controller: d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (13, -1, 0) : ((4. Controller: d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (13, -1, 0) : ((5. Controller: d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (13, -1, 0) : ((6. Controller: d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (13, -1, 0) : ((7. Controller: d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (13, -1, 0) : ((8. Controller: d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (13, -1, 0) : ((9. Controller: d))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (10, -1, 0) : ((7. Controller: a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 3, 0) : ((1. KBM: 6b))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 3, 0) : ((1. KBM: 69))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 2, 0) : ((1. KBM: 6c))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 2, 0) : ((1. KBM: 6a))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 1, 0) : ((1. KBM: 73))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 1, 0) : ((1. KBM: 77))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 0, 0) : ((1. KBM: 64))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 0, 0) : ((1. KBM: 61))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 0, 0) : ((1. Axis: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 0, 0) : ((2. Axis: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 0, 0) : ((3. Axis: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 0, 0) : ((4. Axis: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 0, 0) : ((5. Axis: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 0, 0) : ((6. Axis: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 0, 0) : ((7. Axis: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 0, 0) : ((8. Axis: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 0, 0) : ((9. Axis: 0))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 1, 0) : ((1. Axis: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 1, 0) : ((2. Axis: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 1, 0) : ((3. Axis: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 1, 0) : ((4. Axis: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 1, 0) : ((5. Axis: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 1, 0) : ((6. Axis: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 1, 0) : ((7. Axis: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 1, 0) : ((8. Axis: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 1, 0) : ((9. Axis: 1))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 2, 0) : ((1. Axis: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 2, 0) : ((2. Axis: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 2, 0) : ((3. Axis: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 2, 0) : ((4. Axis: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 2, 0) : ((5. Axis: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 2, 0) : ((6. Axis: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 2, 0) : ((7. Axis: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 2, 0) : ((8. Axis: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 2, 0) : ((9. Axis: 2))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 3, 0) : ((1. Axis: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 3, 0) : ((2. Axis: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 3, 0) : ((3. Axis: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 3, 0) : ((4. Axis: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 3, 0) : ((5. Axis: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 3, 0) : ((6. Axis: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 3, 0) : ((7. Axis: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 3, 0) : ((8. Axis: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:615 ParseInputConfig: Binding: (-1, 3, 0) : ((9. Axis: 3))[m
+[0;36m[Input] <Debug> (bank) input_handler.cpp:617 ParseInputConfig: Done parsing the input config![m
+T8_PREV_STEP window
+T8_PREV_STEP liverpool
+[0;37m[Render.Vulkan] <Info> (bank) vk_platform.cpp:636 CreateInstance: Creating vulkan instance[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_platform.cpp:678 CreateInstance: Enabled instance extensions: VK_KHR_xlib_surface, VK_KHR_surface, VK_EXT_debug_utils[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_platform.cpp:679 CreateInstance: Enabled instance layers: [m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:920 Instance: Found 1 physical devices[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1456 CollectDeviceParameters: GPU_Vendor: llvmpipe[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1457 CollectDeviceParameters: GPU_Model: llvmpipe (LLVM 20.1.2, 256 bits)[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1458 CollectDeviceParameters: GPU_Integrated: No[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1459 CollectDeviceParameters: GPU_Vulkan_Driver: llvmpipe 25.2.8[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1460 CollectDeviceParameters: GPU_Vulkan_Version: 1.4.318[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1461 CollectDeviceParameters: GPU_Vulkan_Extensions: VK_KHR_8bit_storage, VK_KHR_16bit_storage, VK_KHR_acceleration_structure, VK_KHR_bind_memory2, VK_KHR_buffer_device_address, VK_KHR_compute_shader_derivatives, VK_KHR_copy_commands2, VK_KHR_create_renderpass2, VK_KHR_dedicated_allocation, VK_KHR_deferred_host_operations, VK_KHR_depth_stencil_resolve, VK_KHR_descriptor_update_template, VK_KHR_device_group, VK_KHR_draw_indirect_count, VK_KHR_driver_properties, VK_KHR_dynamic_rendering, VK_KHR_dynamic_rendering_local_read, VK_KHR_external_fence, VK_KHR_external_memory, VK_KHR_external_memory_fd, VK_KHR_external_semaphore, VK_KHR_format_feature_flags2, VK_KHR_get_memory_requirements2, VK_KHR_global_priority, VK_KHR_image_format_list, VK_KHR_imageless_framebuffer, VK_KHR_incremental_present, VK_KHR_index_type_uint8, VK_KHR_line_rasterization, VK_KHR_load_store_op_none, VK_KHR_maintenance1, VK_KHR_maintenance2, VK_KHR_maintenance3, VK_KHR_maintenance4, VK_KHR_maintenance5, VK_KHR_maintenance6, VK_KHR_maintenance7, VK_KHR_maintenance8, VK_KHR_map_memory2, VK_KHR_multiview, VK_KHR_pipeline_library, VK_KHR_push_descriptor, VK_KHR_ray_query, VK_KHR_ray_tracing_maintenance1, VK_KHR_ray_tracing_pipeline, VK_KHR_ray_tracing_position_fetch, VK_KHR_relaxed_block_layout, VK_KHR_sampler_mirror_clamp_to_edge, VK_KHR_sampler_ycbcr_conversion, VK_KHR_separate_depth_stencil_layouts, VK_KHR_shader_atomic_int64, VK_KHR_shader_clock, VK_KHR_shader_draw_parameters, VK_KHR_shader_expect_assume, VK_KHR_shader_float16_int8, VK_KHR_shader_float_controls, VK_KHR_shader_float_controls2, VK_KHR_shader_integer_dot_product, VK_KHR_shader_maximal_reconvergence, VK_KHR_shader_non_semantic_info, VK_KHR_shader_quad_control, VK_KHR_shader_relaxed_extended_instruction, VK_KHR_shader_subgroup_extended_types, VK_KHR_shader_subgroup_rotate, VK_KHR_shader_terminate_invocation, VK_KHR_spirv_1_4, VK_KHR_storage_buffer_storage_class, VK_KHR_swapchain, VK_KHR_swapchain_mutable_format, VK_KHR_synchronization2, VK_KHR_timeline_semaphore, VK_KHR_uniform_buffer_standard_layout, VK_KHR_variable_pointers, VK_KHR_vertex_attribute_divisor, VK_KHR_vulkan_memory_model, VK_KHR_workgroup_memory_explicit_layout, VK_KHR_zero_initialize_workgroup_memory, VK_EXT_4444_formats, VK_EXT_attachment_feedback_loop_dynamic_state, VK_EXT_attachment_feedback_loop_layout, VK_EXT_border_color_swizzle, VK_EXT_calibrated_timestamps, VK_EXT_color_write_enable, VK_EXT_conditional_rendering, VK_EXT_custom_border_color, VK_EXT_depth_bias_control, VK_EXT_depth_clip_control, VK_EXT_depth_clip_enable, VK_EXT_depth_range_unrestricted, VK_EXT_descriptor_buffer, VK_EXT_descriptor_indexing, VK_EXT_device_generated_commands, VK_EXT_dynamic_rendering_unused_attachments, VK_EXT_extended_dynamic_state, VK_EXT_extended_dynamic_state2, VK_EXT_extended_dynamic_state3, VK_EXT_external_memory_dma_buf, VK_EXT_external_memory_host, VK_EXT_fragment_shader_interlock, VK_EXT_graphics_pipeline_library, VK_EXT_hdr_metadata, VK_EXT_host_image_copy, VK_EXT_host_query_reset, VK_EXT_image_2d_view_of_3d, VK_EXT_image_robustness, VK_EXT_image_sliced_view_of_3d, VK_EXT_index_type_uint8, VK_EXT_inline_uniform_block, VK_EXT_legacy_vertex_attributes, VK_EXT_line_rasterization, VK_EXT_load_store_op_none, VK_EXT_memory_budget, VK_EXT_memory_priority, VK_EXT_mesh_shader, VK_EXT_multi_draw, VK_EXT_multisampled_render_to_single_sampled, VK_EXT_mutable_descriptor_type, VK_EXT_nested_command_buffer, VK_EXT_non_seamless_cube_map, VK_EXT_pageable_device_local_memory, VK_EXT_pipeline_creation_cache_control, VK_EXT_pipeline_creation_feedback, VK_EXT_pipeline_library_group_handles, VK_EXT_pipeline_protected_access, VK_EXT_pipeline_robustness, VK_EXT_post_depth_coverage, VK_EXT_primitive_topology_list_restart, VK_EXT_primitives_generated_query, VK_EXT_private_data, VK_EXT_provoking_vertex, VK_EXT_queue_family_foreign, VK_EXT_rasterization_order_attachment_access, VK_EXT_robustness2, VK_EXT_sampler_filter_minmax, VK_EXT_scalar_block_layout, VK_EXT_separate_stencil_usage, VK_EXT_shader_atomic_float, VK_EXT_shader_atomic_float2, VK_EXT_shader_demote_to_helper_invocation, VK_EXT_shader_image_atomic_int64, VK_EXT_shader_object, VK_EXT_shader_replicated_composites, VK_EXT_shader_stencil_export, VK_EXT_shader_subgroup_ballot, VK_EXT_shader_subgroup_vote, VK_EXT_shader_viewport_index_layer, VK_EXT_subgroup_size_control, VK_EXT_swapchain_maintenance1, VK_EXT_texel_buffer_alignment, VK_EXT_tooling_info, VK_EXT_transform_feedback, VK_EXT_vertex_attribute_divisor, VK_EXT_vertex_input_dynamic_state, VK_EXT_ycbcr_2plane_444_formats, VK_EXT_ycbcr_image_arrays, VK_EXT_zero_initialize_device_memory, VK_AMDX_shader_enqueue, VK_ANDROID_external_memory_android_hardware_buffer, VK_ARM_rasterization_order_attachment_access, VK_GOOGLE_decorate_string, VK_GOOGLE_hlsl_functionality1[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1031 CreateDevice: Physical device subgroup size 8[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_KHR_swapchain[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_KHR_push_descriptor[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_vertex_attribute_divisor[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_robustness2[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_KHR_maintenance8[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_attachment_feedback_loop_layout[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_attachment_feedback_loop_dynamic_state[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_depth_range_unrestricted[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_extended_dynamic_state3[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1090 CreateDevice: - extendedDynamicState3ColorWriteMask: 1[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_custom_border_color[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_depth_clip_control[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_depth_clip_enable[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_vertex_input_dynamic_state[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_primitive_topology_list_restart[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1101 CreateDevice: - primitiveTopologyListRestart: 1[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1103 CreateDevice: - primitiveTopologyPatchListRestart: 1[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1050 lambda: Extension VK_AMD_shader_explicit_vertex_parameter unavailable.[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1050 lambda: Extension VK_KHR_fragment_shader_barycentric unavailable.[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_provoking_vertex[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_shader_stencil_export[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1050 lambda: Extension VK_AMD_shader_image_load_store_lod unavailable.[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1050 lambda: Extension VK_AMD_gcn_shader unavailable.[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1050 lambda: Extension VK_AMD_shader_trinary_minmax unavailable.[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1050 lambda: Extension VK_NV_framebuffer_mixed_samples unavailable.[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1050 lambda: Extension VK_AMD_mixed_attachment_samples unavailable.[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_shader_atomic_float[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_shader_atomic_float2[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1124 CreateDevice: - shaderBufferFloat32AtomicMinMax: 1[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1126 CreateDevice: - shaderImageFloat32AtomicMinMax: 1[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_KHR_workgroup_memory_explicit_layout[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1134 CreateDevice: - workgroupMemoryExplicitLayout: 1[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1137 CreateDevice: - workgroupMemoryExplicitLayoutScalarBlockLayout: 1[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1140 CreateDevice: - workgroupMemoryExplicitLayout16BitAccess: 1[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_image_2d_view_of_3d[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1147 CreateDevice: - image2DViewOf3D: 1[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1149 CreateDevice: - sampler2DViewOf3D: 1[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1050 lambda: Extension VK_EXT_image_view_min_lod unavailable.[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1045 lambda: Enabling extension: VK_EXT_memory_budget[m
+VUID-VkDeviceCreateInfo-pNext-pNext(ERROR / SPEC): msgNum: -1876993556 - Validation Error: [ VUID-VkDeviceCreateInfo-pNext-pNext ] | MessageID = 0x901f59ec | vkCreateDevice(): pCreateInfo->pNext chain includes a structure with unknown VkStructureType (1000574000). This error is based on the Valid Usage documentation for version 275 of the Vulkan header.  It is possible that you are using a struct from a private extension or an extension that was added to a later version of the Vulkan header, in which case the use of pCreateInfo->pNext is undefined and may not work correctly with validation enabled. The Vulkan spec states: Each pNext member of any structure (including this one) in the pNext chain must be either NULL or a pointer to a valid instance of VkDeviceDeviceMemoryReportCreateInfoEXT, VkDeviceDiagnosticsConfigCreateInfoNV, VkDeviceGroupDeviceCreateInfo, VkDeviceMemoryOverallocationCreateInfoAMD, VkDevicePrivateDataCreateInfo, VkDeviceQueueShaderCoreControlCreateInfoARM, VkPhysicalDevice16BitStorageFeatures, VkPhysicalDevice4444FormatsFeaturesEXT, VkPhysicalDevice8BitStorageFeatures, VkPhysicalDeviceASTCDecodeFeaturesEXT, VkPhysicalDeviceAccelerationStructureFeaturesKHR, VkPhysicalDeviceAddressBindingReportFeaturesEXT, VkPhysicalDeviceAmigoProfilingFeaturesSEC, VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT, VkPhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT, VkPhysicalDeviceBlendOperationAdvancedFeaturesEXT, VkPhysicalDeviceBorderColorSwizzleFeaturesEXT, VkPhysicalDeviceBufferDeviceAddressFeatures, VkPhysicalDeviceBufferDeviceAddressFeaturesEXT, VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI, VkPhysicalDeviceCoherentMemoryFeaturesAMD, VkPhysicalDeviceColorWriteEnableFeaturesEXT, VkPhysicalDeviceComputeShaderDerivativesFeaturesNV, VkPhysicalDeviceConditionalRenderingFeaturesEXT, VkPhysicalDeviceCooperativeMatrixFeaturesKHR, VkPhysicalDeviceCooperativeMatrixFeaturesNV, VkPhysicalDeviceCopyMemoryIndirectFeaturesNV, VkPhysicalDeviceCornerSampledImageFeaturesNV, VkPhysicalDeviceCoverageReductionModeFeaturesNV, VkPhysicalDeviceCubicClampFeaturesQCOM, VkPhysicalDeviceCubicWeightsFeaturesQCOM, VkPhysicalDeviceCudaKernelLaunchFeaturesNV, VkPhysicalDeviceCustomBorderColorFeaturesEXT, VkPhysicalDeviceDedicatedAllocationImageAliasingFeaturesNV, VkPhysicalDeviceDepthBiasControlFeaturesEXT, VkPhysicalDeviceDepthClampZeroOneFeaturesEXT, VkPhysicalDeviceDepthClipControlFeaturesEXT, VkPhysicalDeviceDepthClipEnableFeaturesEXT, VkPhysicalDeviceDescriptorBufferFeaturesEXT, VkPhysicalDeviceDescriptorIndexingFeatures, VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV, VkPhysicalDeviceDescriptorSetHostMappingFeaturesVALVE, VkPhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV, VkPhysicalDeviceDeviceGeneratedCommandsFeaturesNV, VkPhysicalDeviceDeviceMemoryReportFeaturesEXT, VkPhysicalDeviceDiagnosticsConfigFeaturesNV, VkPhysicalDeviceDisplacementMicromapFeaturesNV, VkPhysicalDeviceDynamicRenderingFeatures, VkPhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT, VkPhysicalDeviceExclusiveScissorFeaturesNV, VkPhysicalDeviceExtendedDynamicState2FeaturesEXT, VkPhysicalDeviceExtendedDynamicState3FeaturesEXT, VkPhysicalDeviceExtendedDynamicStateFeaturesEXT, VkPhysicalDeviceExtendedSparseAddressSpaceFeaturesNV, VkPhysicalDeviceExternalFormatResolveFeaturesANDROID, VkPhysicalDeviceExternalMemoryRDMAFeaturesNV, VkPhysicalDeviceExternalMemoryScreenBufferFeaturesQNX, VkPhysicalDeviceFaultFeaturesEXT, VkPhysicalDeviceFeatures2, VkPhysicalDeviceFragmentDensityMap2FeaturesEXT, VkPhysicalDeviceFragmentDensityMapFeaturesEXT, VkPhysicalDeviceFragmentDensityMapOffsetFeaturesQCOM, VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR, VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT, VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV, VkPhysicalDeviceFragmentShadingRateFeaturesKHR, VkPhysicalDeviceFrameBoundaryFeaturesEXT, VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR, VkPhysicalDeviceGraphicsPipelineLibraryFeaturesEXT, VkPhysicalDeviceHostImageCopyFeaturesEXT, VkPhysicalDeviceHostQueryResetFeatures, VkPhysicalDeviceImage2DViewOf3DFeaturesEXT, VkPhysicalDeviceImageCompressionControlFeaturesEXT, VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT, VkPhysicalDeviceImageProcessing2FeaturesQCOM, VkPhysicalDeviceImageProcessingFeaturesQCOM, VkPhysicalDeviceImageRobustnessFeatures, VkPhysicalDeviceImageSlicedViewOf3DFeaturesEXT, VkPhysicalDeviceImageViewMinLodFeaturesEXT, VkPhysicalDeviceImagelessFramebufferFeatures, VkPhysicalDeviceIndexTypeUint8FeaturesEXT, VkPhysicalDeviceInheritedViewportScissorFeaturesNV, VkPhysicalDeviceInlineUniformBlockFeatures, VkPhysicalDeviceInvocationMaskFeaturesHUAWEI, VkPhysicalDeviceLegacyDitheringFeaturesEXT, VkPhysicalDeviceLineRasterizationFeaturesEXT, VkPhysicalDeviceLinearColorAttachmentFeaturesNV, VkPhysicalDeviceMaintenance4Features, VkPhysicalDeviceMaintenance5FeaturesKHR, VkPhysicalDeviceMaintenance6FeaturesKHR, VkPhysicalDeviceMemoryDecompressionFeaturesNV, VkPhysicalDeviceMemoryPriorityFeaturesEXT, VkPhysicalDeviceMeshShaderFeaturesEXT, VkPhysicalDeviceMeshShaderFeaturesNV, VkPhysicalDeviceMultiDrawFeaturesEXT, VkPhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT, VkPhysicalDeviceMultiviewFeatures, VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM, VkPhysicalDeviceMultiviewPerViewViewportsFeaturesQCOM, VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT, VkPhysicalDeviceNestedCommandBufferFeaturesEXT, VkPhysicalDeviceNonSeamlessCubeMapFeaturesEXT, VkPhysicalDeviceOpacityMicromapFeaturesEXT, VkPhysicalDeviceOpticalFlowFeaturesNV, VkPhysicalDevicePageableDeviceLocalMemoryFeaturesEXT, VkPhysicalDevicePerStageDescriptorSetFeaturesNV, VkPhysicalDevicePerformanceQueryFeaturesKHR, VkPhysicalDevicePipelineCreationCacheControlFeatures, VkPhysicalDevicePipelineExecutablePropertiesFeaturesKHR, VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT, VkPhysicalDevicePipelinePropertiesFeaturesEXT, VkPhysicalDevicePipelineProtectedAccessFeaturesEXT, VkPhysicalDevicePipelineRobustnessFeaturesEXT, VkPhysicalDevicePortabilitySubsetFeaturesKHR, VkPhysicalDevicePresentBarrierFeaturesNV, VkPhysicalDevicePresentIdFeaturesKHR, VkPhysicalDevicePresentWaitFeaturesKHR, VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT, VkPhysicalDevicePrimitivesGeneratedQueryFeaturesEXT, VkPhysicalDevicePrivateDataFeatures, VkPhysicalDeviceProtectedMemoryFeatures, VkPhysicalDeviceProvokingVertexFeaturesEXT, VkPhysicalDeviceRGBA10X6FormatsFeaturesEXT, VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT, VkPhysicalDeviceRayQueryFeaturesKHR, VkPhysicalDeviceRayTracingInvocationReorderFeaturesNV, VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR, VkPhysicalDeviceRayTracingMotionBlurFeaturesNV, VkPhysicalDeviceRayTracingPipelineFeaturesKHR, VkPhysicalDeviceRayTracingPositionFetchFeaturesKHR, VkPhysicalDeviceRelaxedLineRasterizationFeaturesIMG, VkPhysicalDeviceRenderPassStripedFeaturesARM, VkPhysicalDeviceRepresentativeFragmentTestFeaturesNV, VkPhysicalDeviceRobustness2FeaturesEXT, VkPhysicalDeviceSamplerYcbcrConversionFeatures, VkPhysicalDeviceScalarBlockLayoutFeatures, VkPhysicalDeviceSchedulingControlsFeaturesARM, VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures, VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT, VkPhysicalDeviceShaderAtomicFloatFeaturesEXT, VkPhysicalDeviceShaderAtomicInt64Features, VkPhysicalDeviceShaderClockFeaturesKHR, VkPhysicalDeviceShaderCoreBuiltinsFeaturesARM, VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures, VkPhysicalDeviceShaderDrawParametersFeatures, VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesAMD, VkPhysicalDeviceShaderEnqueueFeaturesAMDX, VkPhysicalDeviceShaderFloat16Int8Features, VkPhysicalDeviceShaderImageAtomicInt64FeaturesEXT, VkPhysicalDeviceShaderImageFootprintFeaturesNV, VkPhysicalDeviceShaderIntegerDotProductFeatures, VkPhysicalDeviceShaderIntegerFunctions2FeaturesINTEL, VkPhysicalDeviceShaderModuleIdentifierFeaturesEXT, VkPhysicalDeviceShaderObjectFeaturesEXT, VkPhysicalDeviceShaderSMBuiltinsFeaturesNV, VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures, VkPhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR, VkPhysicalDeviceShaderTerminateInvocationFeatures, VkPhysicalDeviceShaderTileImageFeaturesEXT, VkPhysicalDeviceShadingRateImageFeaturesNV, VkPhysicalDeviceSubgroupSizeControlFeatures, VkPhysicalDeviceSubpassMergeFeedbackFeaturesEXT, VkPhysicalDeviceSubpassShadingFeaturesHUAWEI, VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT, VkPhysicalDeviceSynchronization2Features, VkPhysicalDeviceTexelBufferAlignmentFeaturesEXT, VkPhysicalDeviceTextureCompressionASTCHDRFeatures, VkPhysicalDeviceTilePropertiesFeaturesQCOM, VkPhysicalDeviceTimelineSemaphoreFeatures, VkPhysicalDeviceTransformFeedbackFeaturesEXT, VkPhysicalDeviceUniformBufferStandardLayoutFeatures, VkPhysicalDeviceVariablePointersFeatures, VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR, VkPhysicalDeviceVertexInputDynamicStateFeaturesEXT, VkPhysicalDeviceVideoMaintenance1FeaturesKHR, VkPhysicalDeviceVulkan11Features, VkPhysicalDeviceVulkan12Features, VkPhysicalDeviceVulkan13Features, VkPhysicalDeviceVulkanMemoryModelFeatures, VkPhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR, VkPhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT, VkPhysicalDeviceYcbcrDegammaFeaturesQCOM, VkPhysicalDeviceYcbcrImageArraysFeaturesEXT, or VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures (https://www.khronos.org/registry/vulkan/specs/1.3-extensions/html/vkspec.html#VUID-VkDeviceCreateInfo-pNext-pNext)
+    Objects: 0
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1520 CollectImageFormatInfo: Block Texel View support: Yes[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1530 CollectImageFormatInfo: Surface format data_format=1, number_format=9 is not fully supported (vk_format=R8Srgb, missing features={ SampledImage | ColorAttachment | TransferSrc | TransferDst })[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1530 CollectImageFormatInfo: Surface format data_format=3, number_format=9 is not fully supported (vk_format=R8G8Srgb, missing features={ SampledImage | ColorAttachment | TransferSrc | TransferDst })[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1530 CollectImageFormatInfo: Surface format data_format=9, number_format=1 is not fully supported (vk_format=A2B10G10R10SnormPack32, missing features={ StorageImage | StorageReadWithoutFormat | StorageWriteWithoutFormat })[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1530 CollectImageFormatInfo: Surface format data_format=9, number_format=5 is not fully supported (vk_format=A2B10G10R10SintPack32, missing features={ SampledImage | StorageImage | VertexBuffer | ColorAttachment | TransferSrc | TransferDst | StorageReadWithoutFormat | StorageWriteWithoutFormat })[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1530 CollectImageFormatInfo: Surface format data_format=16, number_format=0 is not fully supported (vk_format=R5G6B5UnormPack16, missing features={ StorageImage | StorageReadWithoutFormat | StorageWriteWithoutFormat })[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1530 CollectImageFormatInfo: Surface format data_format=17, number_format=0 is not fully supported (vk_format=A1R5G5B5UnormPack16, missing features={ StorageImage | StorageReadWithoutFormat | StorageWriteWithoutFormat })[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1530 CollectImageFormatInfo: Surface format data_format=18, number_format=0 is not fully supported (vk_format=R5G5B5A1UnormPack16, missing features={ StorageImage | StorageReadWithoutFormat | StorageWriteWithoutFormat })[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1530 CollectImageFormatInfo: Surface format data_format=19, number_format=0 is not fully supported (vk_format=B4G4R4A4UnormPack16, missing features={ StorageImage | StorageReadWithoutFormat | StorageWriteWithoutFormat })[m
+[1;33m[Render.Vulkan] <Warning> (bank) vk_instance.cpp:1540 CollectImageFormatInfo: Depth format z_format=1, stencil_format=1 is not fully supported (vk_format=D16UnormS8Uint, missing features={ DepthStencilAttachment })[m
+[0;37m[Render.Vulkan] <Info> (bank) vk_instance.cpp:1560 CollectToolingInfo: Attached debugging tool: Khronos Validation Layer[m
+T8_PREV_STEP instance
+T8_PREV_STEP scheduler
+[0;37m[Render] <Info> (bank) buffer_cache.cpp:114 BufferCache: T8_GC_DOWNLOAD_COHERENT true[m
+T8_CACHE_DIR /home/icasula/e3-gc-lru-stop-20261124/quota/user-data/shadPS4/cache/CUSA19500/eb216b9e36e970a88b14671bb55b6db8f03eea638dbdc9df12c87b30ab8aa4bc/profile-e7222d2f901e3bf6da3896305f9d4601/generation-0
+[1;33m[Render.Vulkan] <Warning> (bank) vk_pipeline_cache.cpp:350 PipelineCache: Ignoring cache identity/size/read: vkpc.bin[m
+T8_PREV_STEP rasterizer
+T8_PREV_STEP arena-map
+T8_PREV_STEP map-memory
+T8_GC_BATCH_BEGIN tick=0
+T8_LRU_VISITS visits=129 examined=128 scan_guard=0 quota_guard=1
+T8_GC_PREVENTIVE_EVICTED bytes=2097152
+T8_GC_PREVENTIVE_OMITTED bytes=2097152
+T8_GC_BATCH_END tick=0 remaining=0
+T8_GC_DRAIN_FINISH
+T8_LRU_BANK_PASS mode=quota

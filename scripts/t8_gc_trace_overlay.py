@@ -367,12 +367,18 @@ def apply(upstream: Path, root: Path, save, switch):
     u64 preventive_evicted_bytes = 0;
     u64 preventive_omitted_bytes = 0;
     int lru_scanned = 0;
+#ifdef T8_BUFFER_GC_HOST_TEST
+    u32 lru_visits = 0, lru_quota_guard = 0, lru_scan_guard = 0;
+#endif
 #endif
 """
     new = """#ifdef T8_GC_PREVENTIVE
     u64 preventive_evicted_bytes = 0;
     u64 preventive_omitted_bytes = 0;
     int lru_scanned = 0;
+#ifdef T8_BUFFER_GC_HOST_TEST
+    u32 lru_visits = 0, lru_quota_guard = 0, lru_scan_guard = 0;
+#endif
     const u32 t8_gc_id = static_cast<u32>(++t8_trace_next_gc);
     u32 t8_evicted_count = 0;
     u32 t8_omitted_count = 0;
@@ -480,12 +486,22 @@ def apply(upstream: Path, root: Path, save, switch):
     branch = _once(branch, old, new)
 
     # --- RunGarbageCollector: GC_END after the traversal -------------------------
-    old = """        if (++lru_scanned > 512) return true;
+    old = """        if (++lru_scanned > 512) {
+#ifdef T8_BUFFER_GC_HOST_TEST
+            ++lru_scan_guard;
+#endif
+            return true;
+        }
 #endif
         return clean_up(buffer_id);
     });
 """
-    new = """        if (++lru_scanned > 512) return true;
+    new = """        if (++lru_scanned > 512) {
+#ifdef T8_BUFFER_GC_HOST_TEST
+            ++lru_scan_guard;
+#endif
+            return true;
+        }
 #endif
         return clean_up(buffer_id);
     });

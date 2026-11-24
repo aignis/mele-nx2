@@ -1,0 +1,30 @@
+{
+  "schema_version": 3,
+  "trace_sha256": "9788bc8173dde052aff34d1624dcfb3b850d2e9a7d675d5946868bcd0b14bb35",
+  "lru_mode": "schema-v3",
+  "all_comparisons_match": true,
+  "first_discrepancy": null,
+  "passes": [
+    {
+      "gc_id": 1,
+      "processed": 128,
+      "computed_end": {
+        "candidates": 128,
+        "stop_reason": 0,
+        "evicted_count": 64,
+        "evicted_bytes": 2097152,
+        "omitted_count": 64,
+        "omitted_bytes": 2097152
+      },
+      "recorded_end": {
+        "candidates": 128,
+        "stop_reason": 0,
+        "evicted_count": 64,
+        "evicted_bytes": 2097152,
+        "omitted_count": 64,
+        "omitted_bytes": 2097152
+      },
+      "victims_match": true
+    }
+  ]
+}

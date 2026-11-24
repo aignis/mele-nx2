@@ -1,0 +1,23 @@
+[
+  [
+    "clang++-19",
+    "-std=c++23",
+    "-stdlib=libc++",
+    "-O2",
+    "-I/home/icasula/e3-t5-f952-20261123/upstream/src",
+    "/home/icasula/e4-buffer-gc/tests/t8_lru_stop_contract.cpp",
+    "-o",
+    "/home/icasula/e3-gc-lru-stop-20261124/lru-pristine"
+  ],
+  [
+    "clang++-19",
+    "-std=c++23",
+    "-stdlib=libc++",
+    "-O2",
+    "-I/home/icasula/e3-gc-lru-stop-20261124/include",
+    "-I/home/icasula/e3-t5-f952-20261123/upstream/src",
+    "/home/icasula/e4-buffer-gc/tests/t8_lru_stop_contract.cpp",
+    "-o",
+    "/home/icasula/e3-gc-lru-stop-20261124/lru-fixed"
+  ]
+]
