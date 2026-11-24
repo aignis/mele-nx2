@@ -1,14 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Standalone PC Vulkan 1.3 harness for T8::FpsHud:
 //   - Verifies FPS/ms smoothing, 250ms cadence, BGRA/RGBA packing, extent bounds (1080p, 720p, tiny 32x16),
-//     and ME1_FPS_HUD=0 disable behavior.
-//   - Executes real Vulkan 1.3 blit + WAW pipelineBarrier2 + vkCmdCopyBufferToImage + PRESENT_SRC_KHR transition
-//     with VK_LAYER_KHRONOS_validation active (must produce 0 validation errors / 0 VUIDs).
-//   - Writes raw RGBA8 readback of 1920x1080 frame with HUD rendered in the top-left corner so Python can
-//     save PNGs and verify pixel legibility.
+//     and unsupported format rejection.
+//   - Explicitly enables VK_LAYER_KHRONOS_validation (verified via vkEnumerateInstanceLayerProperties)
+//     and installs a VK_EXT_debug_utils messenger with explicit error/warning counters (fails if layer
+//     is absent or validation_errors > 0).
+//   - Scope: validates real Vulkan 1.3 main vkCmdBlitImage + WAW pipelineBarrier2 + HUD
+//     vkCmdCopyBufferToImage + readback (TRANSFER_SRC_OPTIMAL) on a 1920x1080 RGBA8 target.
+//     PRESENT_SRC_KHR transition and WSI swapchain recreation are verified statically on
+//     renderer/switch_videocore/abi/backend.cpp:83-95,206-216.
 
 #include "t8_fps_hud.h"
 
+#include <atomic>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -21,10 +25,55 @@
 
 namespace {
 
+struct ValidationCounters {
+    std::atomic<uint32_t> errors{0};
+    std::atomic<uint32_t> warnings{0};
+};
+
+VKAPI_ATTR VkBool32 VKAPI_CALL debug_utils_callback(
+    VkDebugUtilsMessageSeverityFlagBitsEXT severity,
+    VkDebugUtilsMessageTypeFlagsEXT /*type*/,
+    const VkDebugUtilsMessengerCallbackDataEXT* data,
+    void* user_data) {
+    auto* counters = static_cast<ValidationCounters*>(user_data);
+    if (severity & VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT) {
+        if (counters) counters->errors.fetch_add(1, std::memory_order_relaxed);
+        std::cerr << "VK_VALIDATION_ERROR: " << (data && data->pMessage ? data->pMessage : "<null>") << "\n";
+    } else if (severity & VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT) {
+        if (counters) counters->warnings.fetch_add(1, std::memory_order_relaxed);
+        std::cerr << "VK_VALIDATION_WARNING: " << (data && data->pMessage ? data->pMessage : "<null>") << "\n";
+    }
+    return VK_FALSE;
+}
+
 void vk_check(VkResult r, const char* op) {
     if (r != VK_SUCCESS) {
         throw std::runtime_error(std::string(op) + " failed: VkResult=" + std::to_string(int(r)));
     }
+}
+
+bool has_instance_layer(const char* want) {
+    uint32_t count = 0;
+    vk_check(vkEnumerateInstanceLayerProperties(&count, nullptr), "vkEnumerateInstanceLayerProperties(count)");
+    std::vector<VkLayerProperties> layers(count);
+    vk_check(vkEnumerateInstanceLayerProperties(&count, layers.data()), "vkEnumerateInstanceLayerProperties");
+    for (const auto& l : layers) {
+        if (std::strcmp(l.layerName, want) == 0) return true;
+    }
+    return false;
+}
+
+bool has_instance_extension(const char* want) {
+    uint32_t count = 0;
+    vk_check(vkEnumerateInstanceExtensionProperties(nullptr, &count, nullptr),
+             "vkEnumerateInstanceExtensionProperties(count)");
+    std::vector<VkExtensionProperties> exts(count);
+    vk_check(vkEnumerateInstanceExtensionProperties(nullptr, &count, exts.data()),
+             "vkEnumerateInstanceExtensionProperties");
+    for (const auto& e : exts) {
+        if (std::strcmp(e.extensionName, want) == 0) return true;
+    }
+    return false;
 }
 
 uint32_t find_mem(VkPhysicalDevice phys, uint32_t bits, VkMemoryPropertyFlags want) {
@@ -142,14 +191,52 @@ int main(int argc, char** argv) {
         const std::string out_raw = (argc > 1) ? argv[1] : "fps_hud_1080p.rgba";
         run_unit_checks();
 
+        // Explicitly require VK_LAYER_KHRONOS_validation and VK_EXT_debug_utils
+        static constexpr const char* kValidationLayer = "VK_LAYER_KHRONOS_validation";
+        if (!has_instance_layer(kValidationLayer)) {
+            throw std::runtime_error("required Vulkan layer missing: VK_LAYER_KHRONOS_validation");
+        }
+        if (!has_instance_extension(VK_EXT_DEBUG_UTILS_EXTENSION_NAME)) {
+            throw std::runtime_error("required Vulkan extension missing: VK_EXT_debug_utils");
+        }
+
+        ValidationCounters val_counters{};
+        VkDebugUtilsMessengerCreateInfoEXT dbg_ci{VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT};
+        dbg_ci.messageSeverity = VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT |
+                                 VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT;
+        dbg_ci.messageType = VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT |
+                             VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT |
+                             VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT;
+        dbg_ci.pfnUserCallback = debug_utils_callback;
+        dbg_ci.pUserData = &val_counters;
+
+        const char* enabled_layers[] = {kValidationLayer};
+        const char* enabled_exts[] = {VK_EXT_DEBUG_UTILS_EXTENSION_NAME};
+
         // Create real Vulkan 1.3 context (synchronization2 enabled, matching backend.cpp)
         VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
         app.pApplicationName = "fps_hud_vulkan_test";
         app.apiVersion = VK_API_VERSION_1_3;
         VkInstanceCreateInfo ici{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
+        ici.pNext = &dbg_ci;
         ici.pApplicationInfo = &app;
+        ici.enabledLayerCount = 1;
+        ici.ppEnabledLayerNames = enabled_layers;
+        ici.enabledExtensionCount = 1;
+        ici.ppEnabledExtensionNames = enabled_exts;
         VkInstance inst = VK_NULL_HANDLE;
         vk_check(vkCreateInstance(&ici, nullptr, &inst), "vkCreateInstance");
+
+        auto fn_create_dbg = reinterpret_cast<PFN_vkCreateDebugUtilsMessengerEXT>(
+            vkGetInstanceProcAddr(inst, "vkCreateDebugUtilsMessengerEXT"));
+        auto fn_destroy_dbg = reinterpret_cast<PFN_vkDestroyDebugUtilsMessengerEXT>(
+            vkGetInstanceProcAddr(inst, "vkDestroyDebugUtilsMessengerEXT"));
+        if (!fn_create_dbg || !fn_destroy_dbg) {
+            vkDestroyInstance(inst, nullptr);
+            throw std::runtime_error("VK_EXT_debug_utils entry points unavailable");
+        }
+        VkDebugUtilsMessengerEXT dbg_messenger = VK_NULL_HANDLE;
+        vk_check(fn_create_dbg(inst, &dbg_ci, nullptr, &dbg_messenger), "vkCreateDebugUtilsMessengerEXT");
 
         uint32_t nphys = 0;
         vk_check(vkEnumeratePhysicalDevices(inst, &nphys, nullptr), "vkEnumeratePhysicalDevices");
@@ -259,11 +346,9 @@ int main(int argc, char** argv) {
                 VK_PIPELINE_STAGE_2_TRANSFER_BIT, VK_ACCESS_2_TRANSFER_WRITE_BIT,
                 VK_PIPELINE_STAGE_2_TRANSFER_BIT, VK_ACCESS_2_TRANSFER_READ_BIT);
 
-        // Exact backend.cpp presentation sequence:
-        // 1. UNDEFINED -> TRANSFER_DST_OPTIMAL
+        // Blit + HUD overlay + readback (PRESENT_SRC_KHR and WSI recreation are verified statically on backend.cpp:83-95,206-216)
         transit(swap_img.img, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                 VK_PIPELINE_STAGE_2_NONE, 0, VK_PIPELINE_STAGE_2_TRANSFER_BIT, VK_ACCESS_2_TRANSFER_WRITE_BIT);
-        // 2. Main vkCmdBlitImage
         VkImageBlit blit{};
         blit.srcSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
         blit.dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
@@ -271,9 +356,7 @@ int main(int argc, char** argv) {
         blit.dstOffsets[1] = {int32_t(W), int32_t(H), 1};
         vkCmdBlitImage(cmd, src_img.img, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
                        swap_img.img, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit, VK_FILTER_LINEAR);
-        // 3. HUD overlay (WAW transfer barrier + vkCmdCopyBufferToImage)
         T8::FpsHud::RecordOverlay(cmd, hud_buf.buf, swap_img.img, hud.cached_rect);
-        // 4. Transition to TRANSFER_SRC_OPTIMAL for readback (mirrors TRANSFER_DST_OPTIMAL -> PRESENT_SRC_KHR)
         transit(swap_img.img, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
                 VK_PIPELINE_STAGE_2_TRANSFER_BIT, VK_ACCESS_2_TRANSFER_WRITE_BIT,
                 VK_PIPELINE_STAGE_2_TRANSFER_BIT, VK_ACCESS_2_TRANSFER_READ_BIT);
@@ -323,9 +406,6 @@ int main(int argc, char** argv) {
         out.close();
         if (!out) throw std::runtime_error("failed to write " + out_raw);
 
-        std::cout << "HUD_VULKAN_PASS fg=" << hud_fg << " bg=" << hud_bg
-                  << " border=" << hud_border << " outside_diff=" << outside_diff << "\n";
-
         auto free_buf = [&](Buf& b) {
             if (b.mapped) vkUnmapMemory(dev, b.mem);
             if (b.buf) vkDestroyBuffer(dev, b.buf, nullptr);
@@ -340,7 +420,18 @@ int main(int argc, char** argv) {
         free_img(src_img); free_img(swap_img);
         vkDestroyCommandPool(dev, pool, nullptr);
         vkDestroyDevice(dev, nullptr);
+        fn_destroy_dbg(inst, dbg_messenger, nullptr);
         vkDestroyInstance(inst, nullptr);
+
+        const uint32_t errs = val_counters.errors.load(std::memory_order_relaxed);
+        const uint32_t warns = val_counters.warnings.load(std::memory_order_relaxed);
+        std::cout << "HUD_VALIDATION validation_layer_active=1 debug_utils_active=1 validation_errors="
+                  << errs << " validation_warnings=" << warns << "\n";
+        std::cout << "HUD_VULKAN_PASS fg=" << hud_fg << " bg=" << hud_bg
+                  << " border=" << hud_border << " outside_diff=" << outside_diff << "\n";
+        if (errs > 0) {
+            throw std::runtime_error("Vulkan validation reported errors: " + std::to_string(errs));
+        }
         return 0;
     } catch (const std::exception& e) {
         std::cerr << "HUD_TEST_FAIL: " << e.what() << "\n";
