@@ -828,9 +828,11 @@ static uint64_t g_prev[DIAG_SLOTS];
 
 static void sampler_main(void *arg) {
     (void)arg;
-    unsigned sec = 0, same = 0;
+    unsigned sec = 0, same = 0, profile_sec = 0;
     unsigned prev_hle = 0;
     while (__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) {
+        if ((profile_sec++ % 5u) == 0)
+            (void)lift_profile_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
 #ifdef ME1_AUDIO
         lift_audio_session_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
 #endif
@@ -892,6 +894,10 @@ static void sampler_main(void *arg) {
 #endif
 }
 
+void lift_profile_final(void) {
+    (void)lift_profile_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 1);
+}
+
 void lift_sampler_stop(void) {
     if (!__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) return;
     __atomic_store_n(&g_sampler_run, 0, __ATOMIC_RELAXED);
@@ -900,7 +906,7 @@ void lift_sampler_stop(void) {
 }
 
 int lift_sampler_start(void) {
-#if defined(LIFT_NOLOG) && !defined(ME1_AUDIO)
+#if defined(LIFT_NOLOG) && !defined(ME1_AUDIO) && !defined(LIFT_VIDEOCORE)
     LIFT_DIAG_PRINTF("LIFT_NOLOG no sampler, no trace ring; crumbs every %u dispatches / %u HLE\n",
            LIFT_NOLOG_BLOCKS, LIFT_NOLOG_HLE);
     lift_log_flush();

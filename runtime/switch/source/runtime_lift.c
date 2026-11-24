@@ -254,6 +254,11 @@ static int stop_here(int n) {
     if (LIFT_STOP != n) return 0;
     markf("LIFT_STOP_%ld clean exit (build s%ld)", n, n);
     lift_sampler_stop();
+#ifdef LIFT_VIDEOCORE
+    { extern void lift_vc_bridge_stop(void); lift_vc_bridge_stop(); }
+#endif
+    { extern void lift_profile_final(void); lift_profile_final(); }
+    { extern void lift_session_end(void); lift_session_end(); }
     lift_trace_tail_flush();
     mark("LIFT_EXIT");
     lift_trace_tail_flush();
@@ -437,9 +442,12 @@ idle:
     mark("LIFT_TRACE_TAIL_BEGIN");
     lift_trace_tail_flush();
     mark("LIFT_TRACE_TAIL_END");
+    lift_sampler_stop();
 #ifdef LIFT_VIDEOCORE
     { extern void lift_vc_bridge_stop(void); lift_vc_bridge_stop(); }
 #endif
+    { extern void lift_profile_final(void); lift_profile_final(); }
+    { extern void lift_session_end(void); lift_session_end(); }
     lift_log_flush();
     return 0;
 }
