@@ -1,0 +1,19 @@
+{
+  "tool": "llvm-objdump-19 -d",
+  "rc": 0,
+  "lines": 50896688,
+  "counts": {
+    "mrs_tpidr_el0": 0,
+    "tpidr2_el0": 0,
+    "gcspr_el0": 0,
+    "cntvct_el0": 0,
+    "axflag": 0,
+    "xaflag": 0,
+    "smstop": 2
+  },
+  "smstop": [
+    "a38b374: d503447f     \tsmstop\tza",
+    "a38b488: d503467f     \tsmstop"
+  ],
+  "stderr": ""
+}

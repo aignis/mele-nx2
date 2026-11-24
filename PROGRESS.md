@@ -2289,3 +2289,7 @@ TWO independent closure reviews.
 - Exact recipe, manifest, hashes, checks and linked symbols: docs/reports/t8-cache-integration-20261124. Raw: /home/icasula/e1-cache-integration-evidence.
 - No long QEMU under #497; no FTP. Pending two independent reviews and Switch 2 validation.
 - Full LLVM audit: 0 established forbidden instructions; two inherited libgcc SMSTOP hints remain behind the immutable zero SME flag, as in 03. Existing guard/patch reproduction PASS; detailed qualification in isa-audit.json.
+
+### 05 indirect dispatch cache candidate (24-nov)
+
+Integrated accepted cooperative indirect-cache branch 6a53c210 on 04 base 6c096415; `dist/05-ME1-videocore-icache.nro` 179,572,792 B SHA-256 `8d5c20b11ab21fd3ca8d5a16bc12accde86edf0b83f5572206bc387df6e328e8`. Formal QEMU ext4 IME gate already PASS 598.311892 s / flip 3221 (0 errors); OFF/ON dispatch, audio, stack and window/chord contracts PASS. check_nro ELF+NRO PASS, full ISA audit 0 forbidden/MRS TPIDR_EL0 (two inherited guarded SMSTOP hints), nm -u empty. Archive and 01?04 unchanged. Evidence `docs/reports/t8-icache-integration-20261124`; pending two independent reviews and FTP.
