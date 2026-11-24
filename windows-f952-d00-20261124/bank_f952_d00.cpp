@@ -971,6 +971,7 @@ int main(int argc, char** argv) {
         std::string capture_path;
         unsigned stop = 0;
         std::string external_dir;
+        std::string external_root;
         unsigned external_dispatch = 0;
         std::string dump_snapshot_dir;
         std::string load_snapshot_dir;
@@ -984,6 +985,8 @@ int main(int argc, char** argv) {
                 stop = parse_dispatch_tag(argv[++i]);
             } else if (arg == "--external-f952" && i + 1 < argc) {
                 external_dir = argv[++i];
+            } else if (arg == "--external-f952-root" && i + 1 < argc) {
+                external_root = argv[++i];
             } else if (arg == "--external-dispatch" && i + 1 < argc) {
                 external_dispatch = parse_dispatch_tag(argv[++i]);
             } else if (arg == "--dump-input-snapshot" && i + 1 < argc) {
@@ -1000,9 +1003,12 @@ int main(int argc, char** argv) {
         }
         if (capture_path.empty()) {
             std::cerr << "Usage: bank_f952_d00 <capture.me1cap> [--stop-after d00..d11] "
-                         "[--external-f952 <dir>] [--external-dispatch d00..d11] "
+                         "[--external-f952 <dir> | --external-f952-root <root>] [--external-dispatch d00..d11] "
                          "[--dump-input-snapshot <dir> | --load-input-snapshot <dir>]\n";
             return 2;
+        }
+        if (!external_dir.empty() && !external_root.empty()) {
+            throw std::runtime_error("--external-f952 and --external-f952-root are mutually exclusive");
         }
         if (!dump_snapshot_dir.empty() && !load_snapshot_dir.empty()) {
             throw std::runtime_error("--dump-input-snapshot and --load-input-snapshot are mutually exclusive");
@@ -1043,7 +1049,7 @@ int main(int argc, char** argv) {
                   << " driver=" << props.properties.driverVersion
                   << " subgroup=" << e3_subgroup
                   << " stop=" << dispatch_tag_2d(stop)
-                  << " mode=" << (external_dir.empty() ? "oracle" : "external-f952")
+                  << " mode=" << (!external_root.empty() ? "external-f952-chain" : (!external_dir.empty() ? "external-f952" : "oracle"))
                   << " snapshot=" << (!dump_snapshot_dir.empty() ? "dump" : (!load_snapshot_dir.empty() ? "load" : "none"))
                   << " cache=NONE\n";
 
@@ -1067,30 +1073,42 @@ int main(int argc, char** argv) {
             cs.push_back(std::move(m));
         }
 
-        // Optional external f952 package load + validation
-        std::vector<uint32_t> ext_spv;
-        f952::F952Metadata ext_meta;
-        f952::SpirvModuleInspection ext_spv_info;
-        int ext_idx = -1;
-        if (!external_dir.empty()) {
-            const std::string tag = dispatch_tag_2d(external_dispatch);
-            const std::filesystem::path dir(external_dir);
+        // Optional external f952 package(s) load + validation
+        struct ExternalSlot {
+            bool active = false;
+            std::vector<uint32_t> spv;
+            f952::F952Metadata meta;
+            f952::SpirvModuleInspection spv_info;
+        };
+        std::array<ExternalSlot, 12> ext_slots{};
+        bool any_external = false;
+        auto load_ext_slot = [&](unsigned d_idx, const std::filesystem::path& dir) {
+            const std::string tag = dispatch_tag_2d(d_idx);
             const std::filesystem::path spv_path = dir / (tag + "_f952.spv");
             const std::filesystem::path meta_path = dir / (tag + "_metadata.json");
-            ext_spv = e3_read_spirv(spv_path);
-            ext_meta = f952::parse_f952_metadata(e3_read_text(meta_path));
-            ext_spv_info = f952::inspect_spirv_module(ext_spv);
-
+            auto& slot = ext_slots[d_idx];
+            slot.spv = e3_read_spirv(spv_path);
+            slot.meta = f952::parse_f952_metadata(e3_read_text(meta_path));
+            slot.spv_info = f952::inspect_spirv_module(slot.spv);
             const std::string copy_spv = "external-" + tag + "_f952.spv";
-            e3_write(copy_spv, ext_spv.data(), ext_spv.size() * 4);
+            e3_write(copy_spv, slot.spv.data(), slot.spv.size() * 4);
             const std::string cmd_str = "\"" + spirv_val + "\" --target-env vulkan1.3 " + copy_spv +
                                         " > val-external-" + tag + ".log 2>&1";
             const int v = std::system(cmd_str.c_str());
             if (v != 0) {
                 std::cerr << "E3_EXTERNAL_VALIDATION_REJECT dispatch=" << tag << " status=" << v << "\n";
-                return 13;
+                std::exit(13);
             }
-            ext_idx = static_cast<int>(external_dispatch);
+            slot.active = true;
+            any_external = true;
+        };
+        if (!external_dir.empty()) {
+            load_ext_slot(external_dispatch, std::filesystem::path(external_dir));
+        } else if (!external_root.empty()) {
+            const unsigned start_d = load_snapshot_dir.empty() ? 0u : stop;
+            for (unsigned d_idx = start_d; d_idx <= stop; ++d_idx) {
+                load_ext_slot(d_idx, std::filesystem::path(external_root) / dispatch_tag_2d(d_idx));
+            }
         }
 
         ComputePassResources res;
@@ -1117,7 +1135,16 @@ int main(int argc, char** argv) {
         } cleanup{ctx.device, res, cs};
 
         std::vector<f952::MatchedBinding> ext_matches;
-        if (dump_snapshot_dir.empty() && load_snapshot_dir.empty() && ext_idx < 0) {
+        auto dispatch_one = [&](VkCommandBuffer cbuf, unsigned d_idx) {
+            const auto& slot = ext_slots[d_idx];
+            e3_record_single_dispatch(ctx.device, ctx.physical, cbuf, d_idx, cs[d_idx], state.dispatches[d_idx],
+                                      cap, res, slot.active,
+                                      slot.active ? &slot.spv : nullptr,
+                                      slot.active ? &slot.meta : nullptr,
+                                      slot.active ? &slot.spv_info : nullptr,
+                                      &ext_matches);
+        };
+        if (dump_snapshot_dir.empty() && load_snapshot_dir.empty() && !any_external) {
             // Default oracle mode: exact unaltered path via record_compute_passes
             VkCommandBuffer cmd = e3_begin_cmd(ctx);
             record_compute_passes(ctx.device, ctx.physical, ctx.queue_family, cmd, cs, state.dispatches, cap, res, nullptr);
@@ -1127,53 +1154,27 @@ int main(int argc, char** argv) {
             e3_ensure_descriptor_pool(ctx.device, static_cast<uint32_t>(state.dispatches.size()), res);
             VkCommandBuffer cmd = e3_begin_cmd(ctx);
             e3_load_input_snapshot(ctx, cmd, load_snapshot_dir, stop, state.dispatches[stop], res);
-            e3_record_single_dispatch(ctx.device, ctx.physical, cmd, stop, cs[stop], state.dispatches[stop],
-                                      cap, res, ext_idx == static_cast<int>(stop),
-                                      ext_idx >= 0 ? &ext_spv : nullptr,
-                                      ext_idx >= 0 ? &ext_meta : nullptr,
-                                      ext_idx >= 0 ? &ext_spv_info : nullptr,
-                                      &ext_matches);
+            dispatch_one(cmd, stop);
             e3_submit_and_wait(ctx, cmd);
         } else {
-            // Either --dump-input-snapshot or --external-f952 (or both)
+            // Either --dump-input-snapshot or --external-f952 / --external-f952-root
             e3_prescan_12_and_upload_unions(ctx.device, ctx.physical, cs, state.dispatches, cap, res);
             e3_ensure_descriptor_pool(ctx.device, static_cast<uint32_t>(state.dispatches.size()), res);
 
-            // Phase 1: run common prefix 0 .. stop-1 (and init stop's images if dumping snapshot)
             if (!dump_snapshot_dir.empty()) {
                 VkCommandBuffer pre_cmd = e3_begin_cmd(ctx);
-                for (unsigned d = 0; d < stop; ++d) {
-                    e3_record_single_dispatch(ctx.device, ctx.physical, pre_cmd, d, cs[d], state.dispatches[d],
-                                              cap, res, ext_idx == static_cast<int>(d),
-                                              ext_idx >= 0 ? &ext_spv : nullptr,
-                                              ext_idx >= 0 ? &ext_meta : nullptr,
-                                              ext_idx >= 0 ? &ext_spv_info : nullptr,
-                                              &ext_matches);
-                }
+                for (unsigned d = 0; d < stop; ++d) dispatch_one(pre_cmd, d);
                 e3_init_dispatch_images_from_capture(ctx.device, ctx.physical, pre_cmd,
                                                      cs[stop], state.dispatches[stop], cap, res);
                 e3_submit_and_wait(ctx, pre_cmd);
                 e3_dump_input_snapshot(ctx, dump_snapshot_dir, stop, state.dispatches[stop], res);
 
-                // Phase 2: execute target dispatch `stop`
                 VkCommandBuffer target_cmd = e3_begin_cmd(ctx);
-                e3_record_single_dispatch(ctx.device, ctx.physical, target_cmd, stop, cs[stop], state.dispatches[stop],
-                                          cap, res, ext_idx == static_cast<int>(stop),
-                                          ext_idx >= 0 ? &ext_spv : nullptr,
-                                          ext_idx >= 0 ? &ext_meta : nullptr,
-                                          ext_idx >= 0 ? &ext_spv_info : nullptr,
-                                          &ext_matches);
+                dispatch_one(target_cmd, stop);
                 e3_submit_and_wait(ctx, target_cmd);
             } else {
                 VkCommandBuffer cmd = e3_begin_cmd(ctx);
-                for (unsigned d = 0; d <= stop; ++d) {
-                    e3_record_single_dispatch(ctx.device, ctx.physical, cmd, d, cs[d], state.dispatches[d],
-                                              cap, res, ext_idx == static_cast<int>(d),
-                                              ext_idx >= 0 ? &ext_spv : nullptr,
-                                              ext_idx >= 0 ? &ext_meta : nullptr,
-                                              ext_idx >= 0 ? &ext_spv_info : nullptr,
-                                              &ext_matches);
-                }
+                for (unsigned d = 0; d <= stop; ++d) dispatch_one(cmd, d);
                 e3_submit_and_wait(ctx, cmd);
             }
         }
