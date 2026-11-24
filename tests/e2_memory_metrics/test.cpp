@@ -1,3 +1,4 @@
+#include "lift_gc_submit.h"
 /* Real VMA metadata/pooling over a fake Vulkan allocation driver; no GPU reservation. */
 #define VMA_IMPLEMENTATION
 #define VMA_STATIC_VULKAN_FUNCTIONS 0
@@ -80,3 +81,5 @@ int main(){
 }
 
 extern "C" void lift_vma_json_snapshot(LiftVmaJsonStatus *out){*out={};}
+
+extern "C" int lift_vc_gc_submit_snapshot(LiftGcSubmitSample *out){(void)out;return 0;}

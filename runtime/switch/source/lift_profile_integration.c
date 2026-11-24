@@ -4,16 +4,21 @@
 #include "lift_vc_profile.h"
 #include "lift_memory_metrics.h"
 #include "lift_vma_json.h"
+#include "lift_gc_submit.h"
+#include <stddef.h>
+_Static_assert(sizeof(LiftGcSubmitSample)==192,"GC submit ABI v1 size");
+_Static_assert(offsetof(LiftGcSubmitSample,dma_marked_bytes)==184,"GC submit ABI v1 layout");
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
 #ifdef __SWITCH__
 #include <switch.h>
-static uint64_t tick_ms(void) { return armTicksToNs(armGetSystemTick()) / 1000000u; }
+static uint64_t profile_now_ns(void) { return armTicksToNs(armGetSystemTick()); }
 #else
 #include <time.h>
-static uint64_t tick_ms(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC,&t); return (uint64_t)t.tv_sec*1000u+t.tv_nsec/1000000u; }
+static uint64_t profile_now_ns(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC,&t); return (uint64_t)t.tv_sec*1000000000u+(uint64_t)t.tv_nsec; }
 #endif
+static uint64_t tick_ms(void) { return profile_now_ns()/1000000u; }
 static int append(char *out,size_t cap,size_t *used,const char *fmt,...) {
     va_list ap; va_start(ap,fmt); int n=vsnprintf(out+*used,cap-*used,fmt,ap); va_end(ap);
     if(n<0 || (size_t)n>=cap-*used) return 0;
@@ -43,6 +48,7 @@ static int memory_metrics(char *out,size_t cap,size_t *used) {
     if(valid==1){previous_id=m.sample_id;previous_context=m.context_id;}
     return 1;
 }
+#include "lift_gc_series.inc"
 static int snapshot(char *out,size_t cap,void *unused) {
     (void)unused; LiftVcProfile p={0}; LiftVcProfileError e={0}; LiftVcBridgeProfile b={0}; LiftVcShutdownStatus s={0}; Lift2c0Snapshot a={0};
     if(lift_vc_telemetry_snapshot(&p,&e,&s)==LIFT_PROFILE_BUSY || lift_2c0_try_snapshot(&a)==LIFT_PROFILE_BUSY)return LIFT_PROFILE_BUSY;
@@ -52,6 +58,7 @@ static int snapshot(char *out,size_t cap,void *unused) {
     if(!append(out,cap,&n,"PROFILE valid=%d frames=%llu F_ns=%llu R_ns=%llu scan_ns=%llu upload_ns=%llu drain_ns=%llu finish_ns=%llu api_fail=%llu api_wait_ns=%llu bytes_hashed=%llu invalidations=%llu gen_skips=%llu scan_unmapped=%llu never_gpu_modified=%llu upload_unscanned=%llu error_valid=%d error_count=%llu operation=%.48s message=%.192s bridge_try_fail=%llu bridge_wait_ns=%llu bridge_errors=%llu shutdown_valid=%d apply_attempted=%u apply_failed=%u drain_attempted=%u drain_completed=%u drain_failed=%u abandoned=%u apply_error=%.192s drain_error=%.192s",pv,(unsigned long long)p.frames,(unsigned long long)p.F_ns,(unsigned long long)p.R_cp_ns,(unsigned long long)p.S_scan_ns,(unsigned long long)p.S_upload_ns,(unsigned long long)p.W_drain_ns,(unsigned long long)p.W_finish_ns,(unsigned long long)p.api_fail,(unsigned long long)p.api_wait_ns,(unsigned long long)p.bytes_hashed,(unsigned long long)p.invalidations,(unsigned long long)p.gen_skips,(unsigned long long)p.scan_unmapped,(unsigned long long)p.never_gpu_modified,(unsigned long long)p.upload_unscanned,ev,(unsigned long long)e.count,e.operation,e.message,(unsigned long long)b.try_fail,(unsigned long long)b.wait_ns,(unsigned long long)b.errors,sv,s.apply_attempted,s.apply_failed,s.drain_attempted,s.drain_completed,s.drain_failed,s.resources_abandoned,s.apply_error,s.drain_error) || !roles(out,cap,&n,&a) || !memory_metrics(out,cap,&n)) return (int)cap;
     LiftVmaJsonStatus j={0};lift_vma_json_snapshot(&j);
     if(!append(out,cap,&n," VMA_JSON owner=%llu attempted=%llu completed=%llu failed=%llu busy=%llu quota_skips=%llu periodic_bytes=%llu oom_bytes=%llu build_ns=%llu io_ns=%llu total_ns=%llu max_total_ns=%llu bytes=%llu errno=%llu status_drops=%llu driver_budget_valid=%llu",(unsigned long long)j.owner_available,(unsigned long long)j.attempted,(unsigned long long)j.completed,(unsigned long long)j.failed,(unsigned long long)j.busy,(unsigned long long)j.quota_skips,(unsigned long long)j.periodic_bytes,(unsigned long long)j.oom_bytes,(unsigned long long)j.last_build_ns,(unsigned long long)j.last_io_ns,(unsigned long long)j.last_total_ns,(unsigned long long)j.max_total_ns,(unsigned long long)j.last_bytes,(unsigned long long)j.last_errno,(unsigned long long)j.status_drops,(unsigned long long)j.driver_budget_valid))return (int)cap;
+    if(!gc_submit_metrics(out,cap,&n))return (int)cap;
     return (int)n;
 }
 static void fatal_write(char *payload) {

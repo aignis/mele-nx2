@@ -1,0 +1,19 @@
+{
+  "runtime/switch/source/lift_profile_integration.c": "76d0485c426779d53592a707a98da61a699e03cfe9c6aa775f9d9529ac8f0215",
+  "runtime/switch/source/lift_gc_series.inc": "8495d093652269befba56945800fc9f132288e47521befce23003a676abfd115",
+  "runtime/switch/source/lift_gc_submit.h": "d5ae66068e1ecb0501ca92b00e6d113462f915fc4b71b1f38eb0a3d64884d73b",
+  "renderer/switch_videocore/diagnostics/t8_vma_json.cpp": "63c5aa866919f32ea028df2f59828a77863c27fefea7e011eeeef8fbf744defd",
+  "renderer/switch_videocore/include/t8_memory_metrics.h": "fbe07f16366ad794a2c8546c9ec3d1b13317997e1e0553b86427130a288ebca6",
+  "renderer/switch_videocore/include/t8_gc_request.h": "b5c07268fc828655a0c90b93b5672c11fe52aed503d58c0e7e23a36d1b81d8d2",
+  "scripts/t8_gc_series_binding_overlay.py": "8ab63ad71238fb3e822088f258c08ba8eaeff1462e460f780d5a956583a5932a",
+  "scripts/t8_gc_trace_fatal_overlay.py": "2d8e3b73cb3e4e66b887b6d1b80a02fcdbd86723afb5d863e3c0d9d6a54787e4",
+  "scripts/t8_gc_trace_overlay.py": "694c3350d12cbc1b446b7d3e4c42b9c5c525b9b1ec565ef51cbc8074d40fe761",
+  "scripts/test_gc_series_binding.py": "a3668c4841a8392d12a83145d8c64052b25671b3b2af12fee89efe7763c43f8d",
+  "scripts/verify_gc_series_binding.py": "c969f7a5c4200cb1a5a4186c4f60e2f6e3e3c52f2ebc1b9de306c33cbc054f2d",
+  "scripts/test_gc_series_binding_switch.py": "a70e511460ba88c97235b27952591913f51dd2d303b671b33e29b1f41b3705c4",
+  "tools/decode_gc_submit.py": "bdb982888bb87c98b57183f11234852f512ab034aa3c43ea70c0f8a84747b959",
+  "runtime/switch/test/test_profile_integration.c": "c71ae8b21f91d3f275ebc9ae299a96d15b352746b2f7fc7c6e148f0b183566a2",
+  "tests/e2_memory_metrics/test.cpp": "d1a92554e2b236818e73118b73883abf8be87d64ae08fd1de3e5434c4cb428fe",
+  "tests/e2_callback_drain/init_fixture.cpp.in": "626d15a0644f81875d9909c27478470286fa27170053baf52f9cb9954ab24ad6",
+  "tests/vma_json/fixture.cpp.in": "dc21437e8c4946957303b814f851f870e3dc75906b64f4cdf42abff0f8485cd3"
+}

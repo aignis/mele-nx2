@@ -5,6 +5,8 @@
 #include <mutex>
 #include <vk_mem_alloc.h>
 #include "lift_memory_metrics.h"
+#include "lift_trace_sink.h"
+static_assert(sizeof(LiftVcMemorySample)==1144,"5b memory sample ABI v1");
 #include "t8_frame_profile.h"
 namespace T8::MemoryMetrics {
 static_assert(VK_MAX_MEMORY_HEAPS==LIFT_MEMORY_MAX_HEAPS);
@@ -64,6 +66,8 @@ struct Sampler {
    sample.collection_total_ns=total_ns;sample.collection_max_ns=max_ns;
    sample.publication_drops=drops;sample.collection_failures=failures;
    if(!snapshots.Publish(sample))++drops;
+   // Kind 15 uses the backend submit clock, distinct from E3 GC submit.
+   (void)lift_session_trace_emit(15,submit_id,sample.tick_ns,&sample,sizeof(sample));
   }catch(...){++failures;}
  }
 };

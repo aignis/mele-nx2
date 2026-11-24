@@ -1,0 +1,9 @@
+{
+  "point2_required": true,
+  "minimum_before_json_before_abort": true,
+  "sources": {
+    "include/t8_buffer_fatal_diag.cpp": "4ede590e6e0271d06821fd8d68d9ae52112bdb9529b134656b1e64a46423c306",
+    "src/video_core/renderer_vulkan/vk_instance.cpp": "75278bc950dd9b10a2f77eb78e421876970840e0cc6f9ce52a5b5140eb931eac",
+    "include/vk_mem_alloc.h": "6445a24007bfcc79b1b1dc8b775dbecaafc030886cf2b32fbf3bc0cac3ab7967"
+  }
+}

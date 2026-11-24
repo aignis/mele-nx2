@@ -1,0 +1,261 @@
+[
+  {
+    "kind": 14,
+    "seq": 3378,
+    "envelope_submit": 0,
+    "envelope_tick_ns": 0,
+    "decoded": {
+      "submit": 0,
+      "age_sample_submit": 0,
+      "age_period_submits": 32,
+      "age_threshold": 0,
+      "version": 1,
+      "size": 192,
+      "age_bytes": [
+        19431424,
+        0,
+        0,
+        0,
+        0
+      ],
+      "eligible_clean_bytes": 131072,
+      "eligible_clean_count": 3,
+      "evicted_bytes": 98304,
+      "evicted_count": 2,
+      "omitted_bytes": 16941056,
+      "omitted_count": 510,
+      "omitted_reason_bytes": [
+        16613376,
+        16613376,
+        65536,
+        196608,
+        0,
+        65536
+      ],
+      "dma_marked_count": 2,
+      "dma_marked_bytes": 131072
+    }
+  },
+  {
+    "kind": 15,
+    "seq": 3383,
+    "envelope_submit": 0,
+    "envelope_tick_ns": 53328034370895,
+    "decoded": {
+      "sample_id": 1,
+      "context_id": 1,
+      "gpu_submit_id": 0,
+      "tick_ns": 53328034370895,
+      "collection_ns": 10503,
+      "collection_total_ns": 10503,
+      "collection_max_ns": 10503,
+      "publication_drops": 0,
+      "collection_failures": 0,
+      "vk_device_memory_count_vma_owned": 589,
+      "vma_allocation_count": 592,
+      "block_bytes": 1529348096,
+      "allocation_bytes": 1336541184,
+      "max_memory_allocation_count": 4294967295,
+      "heap_count": 1,
+      "selection_counters_available": 0,
+      "submit_clock": "backend_gpu_submit",
+      "heaps": [
+        {
+          "size_bytes": 12498153472,
+          "flags": 1,
+          "vk_device_memory_count": 589,
+          "vma_allocation_count": 592,
+          "block_bytes": 1529348096,
+          "allocation_bytes": 1336541184,
+          "unused_range_count": 3,
+          "largest_unused_range_bytes": 134217728
+        }
+      ]
+    }
+  },
+  {
+    "kind": 14,
+    "seq": 3384,
+    "envelope_submit": 1,
+    "envelope_tick_ns": 0,
+    "decoded": {
+      "submit": 1,
+      "age_sample_submit": 0,
+      "age_period_submits": 32,
+      "age_threshold": 0,
+      "version": 1,
+      "size": 192,
+      "age_bytes": [
+        19431424,
+        0,
+        0,
+        0,
+        0
+      ],
+      "eligible_clean_bytes": 131072,
+      "eligible_clean_count": 3,
+      "evicted_bytes": 0,
+      "evicted_count": 0,
+      "omitted_bytes": 0,
+      "omitted_count": 0,
+      "omitted_reason_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dma_marked_count": 0,
+      "dma_marked_bytes": 0
+    }
+  },
+  {
+    "kind": 15,
+    "seq": 3400,
+    "envelope_submit": 16,
+    "envelope_tick_ns": 53328071642577,
+    "decoded": {
+      "sample_id": 2,
+      "context_id": 1,
+      "gpu_submit_id": 16,
+      "tick_ns": 53328071642577,
+      "collection_ns": 7993,
+      "collection_total_ns": 18496,
+      "collection_max_ns": 10503,
+      "publication_drops": 0,
+      "collection_failures": 0,
+      "vk_device_memory_count_vma_owned": 589,
+      "vma_allocation_count": 592,
+      "block_bytes": 1529348096,
+      "allocation_bytes": 1336541184,
+      "max_memory_allocation_count": 4294967295,
+      "heap_count": 1,
+      "selection_counters_available": 0,
+      "submit_clock": "backend_gpu_submit",
+      "heaps": [
+        {
+          "size_bytes": 12498153472,
+          "flags": 1,
+          "vk_device_memory_count": 589,
+          "vma_allocation_count": 592,
+          "block_bytes": 1529348096,
+          "allocation_bytes": 1336541184,
+          "unused_range_count": 3,
+          "largest_unused_range_bytes": 134217728
+        }
+      ]
+    }
+  },
+  {
+    "kind": 14,
+    "seq": 3415,
+    "envelope_submit": 31,
+    "envelope_tick_ns": 0,
+    "decoded": {
+      "submit": 31,
+      "age_sample_submit": 0,
+      "age_period_submits": 32,
+      "age_threshold": 0,
+      "version": 1,
+      "size": 192,
+      "age_bytes": [
+        19431424,
+        0,
+        0,
+        0,
+        0
+      ],
+      "eligible_clean_bytes": 131072,
+      "eligible_clean_count": 3,
+      "evicted_bytes": 0,
+      "evicted_count": 0,
+      "omitted_bytes": 0,
+      "omitted_count": 0,
+      "omitted_reason_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dma_marked_count": 0,
+      "dma_marked_bytes": 0
+    }
+  },
+  {
+    "kind": 14,
+    "seq": 3416,
+    "envelope_submit": 32,
+    "envelope_tick_ns": 0,
+    "decoded": {
+      "submit": 32,
+      "age_sample_submit": 32,
+      "age_period_submits": 32,
+      "age_threshold": 32,
+      "version": 1,
+      "size": 192,
+      "age_bytes": [
+        65536,
+        19333120,
+        0,
+        0,
+        0
+      ],
+      "eligible_clean_bytes": 32768,
+      "eligible_clean_count": 1,
+      "evicted_bytes": 0,
+      "evicted_count": 0,
+      "omitted_bytes": 0,
+      "omitted_count": 0,
+      "omitted_reason_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dma_marked_count": 0,
+      "dma_marked_bytes": 0
+    }
+  },
+  {
+    "kind": 15,
+    "seq": 3417,
+    "envelope_submit": 32,
+    "envelope_tick_ns": 53328104190657,
+    "decoded": {
+      "sample_id": 3,
+      "context_id": 1,
+      "gpu_submit_id": 32,
+      "tick_ns": 53328104190657,
+      "collection_ns": 7944,
+      "collection_total_ns": 26440,
+      "collection_max_ns": 10503,
+      "publication_drops": 0,
+      "collection_failures": 0,
+      "vk_device_memory_count_vma_owned": 589,
+      "vma_allocation_count": 592,
+      "block_bytes": 1529348096,
+      "allocation_bytes": 1336541184,
+      "max_memory_allocation_count": 4294967295,
+      "heap_count": 1,
+      "selection_counters_available": 0,
+      "submit_clock": "backend_gpu_submit",
+      "heaps": [
+        {
+          "size_bytes": 12498153472,
+          "flags": 1,
+          "vk_device_memory_count": 589,
+          "vma_allocation_count": 592,
+          "block_bytes": 1529348096,
+          "allocation_bytes": 1336541184,
+          "unused_range_count": 3,
+          "largest_unused_range_bytes": 134217728
+        }
+      ]
+    }
+  }
+]

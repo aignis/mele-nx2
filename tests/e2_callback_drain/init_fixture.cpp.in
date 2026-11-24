@@ -1,3 +1,4 @@
+#include "lift_gc_submit.h"
 // Host fixture: real init/drain and scheduler callbacks, simulated CP/GPU.
 #include <atomic>
 #include <cassert>
@@ -145,3 +146,5 @@ int main(int argc,char** argv){
 }
 
 extern "C" void lift_vma_json_snapshot(LiftVmaJsonStatus *out){*out={};}
+
+extern "C" int lift_vc_gc_submit_snapshot(LiftGcSubmitSample *out){(void)out;return 0;}

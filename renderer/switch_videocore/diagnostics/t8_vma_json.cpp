@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Embedded once in backend.cpp. File I/O follows vmaBuildStatsString's return.
 #include "t8_vma_json.h"
+#ifdef T8_GC_PREVENTIVE
+#include "t8_gc_request.h"
+#endif
 #include <atomic>
 #include <cerrno>
 #include <cstdio>
@@ -71,7 +74,19 @@ int dump(VmaAllocator allocator,bool fatal,uint64_t tick,uint64_t requested,VkRe
  if(!json){failed++;last_errno=ENOMEM;note(phase,"build_failed",tick,ENOMEM,0,built-build_start);return -1;}
  size_t size=strnlen(json,LIFT_VMA_JSON_MAX_BYTES);size_t brace=0;while(brace<size&&(json[brace]==' '||json[brace]=='\n'||json[brace]=='\r'||json[brace]=='\t'))brace++;
  if(size>=LIFT_VMA_JSON_MAX_BYTES||brace==size||json[brace]!='{'){failed++;last_errno=EFBIG;note(phase,"oversize_or_invalid",tick,EFBIG,size,built-build_start);return -1;}
- char prefix[1024];int n=snprintf(prefix,sizeof prefix,"{\n\"ME1Telemetry\":{\"schema\":1,\"build\":\"%s\",\"run\":\"%s\",\"tick_ns\":%llu,\"phase\":\"%s\",\"requested_bytes\":%llu,\"vk_result\":%d,\"driver_budget_valid\":%s,\"vma_owned_only\":true,\"build_ns\":%llu},",build,run,(unsigned long long)tick,phase,(unsigned long long)requested,int(result),driver_budget?"true":"false",(unsigned long long)(built-build_start));
+ uint64_t request_id=0,request_submit=0,request_bytes=0,request_sources=0,source_live_bytes=0;
+#ifdef T8_GC_PREVENTIVE
+ if(fatal)if(const auto *context=T8::GcTrace::current_context()) {
+  request_id=context->request.request;request_submit=context->submit;
+  request_bytes=context->request.requested;request_sources=context->request.sources;
+  for(uint32_t i=0;i<context->request.sources;i++) {
+   const auto source=context->source(context->data,i);
+   if(source_live_bytes>UINT64_MAX-source.size){source_live_bytes=UINT64_MAX;break;}
+   source_live_bytes+=source.size;
+  }
+ }
+#endif
+ char prefix[1024];int n=snprintf(prefix,sizeof prefix,"{\n\"ME1Telemetry\":{\"schema\":1,\"build\":\"%s\",\"run\":\"%s\",\"tick_ns\":%llu,\"phase\":\"%s\",\"requested_bytes\":%llu,\"vk_result\":%d,\"driver_budget_valid\":%s,\"vma_owned_only\":true,\"build_ns\":%llu,\"request_id\":%llu,\"request_submit\":%llu,\"request_original_bytes\":%llu,\"request_sources\":%llu,\"request_source_live_bytes\":%llu},",build,run,(unsigned long long)tick,phase,(unsigned long long)requested,int(result),driver_budget?"true":"false",(unsigned long long)(built-build_start),(unsigned long long)request_id,(unsigned long long)request_submit,(unsigned long long)request_bytes,(unsigned long long)request_sources,(unsigned long long)source_live_bytes);
  const size_t body=size-brace-1;const size_t total=n>0?size_t(n)+body:SIZE_MAX;
  if(n<=0||size_t(n)>=sizeof prefix||total>LIFT_VMA_JSON_MAX_BYTES||(!fatal&&periodic_bytes.load()+total>LIFT_VMA_JSON_PERIODIC_BUDGET)){
   quota_skips++;note(phase,"quota",tick,EFBIG,total,built-build_start);return -3;

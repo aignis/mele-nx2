@@ -1,3 +1,4 @@
+#include "lift_gc_submit.h"
 #include "lift_session.h"
 #include "lift_vc_profile.h"
 #include "lift_2c0.h"
@@ -52,3 +53,5 @@ int main(void){
 }
 
 void lift_vma_json_snapshot(LiftVmaJsonStatus *out){memset(out,0,sizeof(*out));}
+
+int lift_vc_gc_submit_snapshot(LiftGcSubmitSample *out){(void)out;return 0;}
