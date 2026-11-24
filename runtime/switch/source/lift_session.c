@@ -41,7 +41,9 @@ int lift_session_append_profile(const char *data, unsigned long size, int final)
     unsigned long limit = (final ? PROFILE_LIMIT : PROFILE_LIMIT - PROFILE_FINAL_RESERVE) - MARKER_RESERVE;
     int ok = 0;
     lock(&profile_lock);
-    if (data && session_active && session_extra_path[0]) {
+    if (session_active && !session_extra_path[0]) {
+        __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE);
+    } else if (data && session_active && session_extra_path[0]) {
         if (size <= limit && profile_bytes <= limit - size) {
             int fd = open(session_extra_path, O_WRONLY | O_APPEND);
             if (fd >= 0) {

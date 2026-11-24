@@ -19,6 +19,22 @@ int main(int argc, char **argv) {
     char mainpath[]="/tmp/me1-main-XXXXXX", extra[]="/tmp/me1-extra-XXXXXX";
     int f=mkstemp(mainpath), g=mkstemp(extra); assert(f>=0 && g>=0); close(f); close(g);
     assert(lift_session_start(mainpath,"0123456789abcdef0123456789abcdef",1,2));
+    if (argc > 1 && (!strcmp(argv[1], "no-attach") || !strcmp(argv[1], "attach-failure"))) {
+        if (!strcmp(argv[1], "attach-failure")) {
+            assert(!unlink(extra)); assert(!mkdir(extra, 0700));
+            assert(!lift_session_attach_path(extra));
+        }
+        assert(!lift_profile_write_failed());
+        lift_profile_register(snapshot, 0);
+        assert(!lift_profile_sample(42, 0));
+        assert(lift_profile_write_failed());
+        assert(!lift_session_append_profile("x", 1, 1));
+        assert(lift_profile_write_failed());
+        lift_session_end();
+        if (!strcmp(argv[1], "attach-failure")) assert(!rmdir(extra));
+        else assert(!unlink(extra));
+        assert(!unlink(mainpath)); puts("PROFILE_MISSING_DESTINATION_PASS"); return 0;
+    }
     assert(lift_session_attach_path(extra));
     if (argc > 1 && !strcmp(argv[1], "fault")) {
         assert(!unlink(extra)); assert(!mkdir(extra, 0700));

@@ -5,6 +5,8 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 gcc -std=gnu11 -O2 -Wall -Wextra -Werror -pthread -Iruntime/switch/source runtime/switch/test/test_profile_session.c runtime/switch/source/lift_session.c -o "$tmp/host-test"
 "$tmp/host-test"
+"$tmp/host-test" no-attach
+"$tmp/host-test" attach-failure
 "$tmp/host-test" fault
 "$tmp/host-test" trunc
 python3 scripts/lift_session_build.py prepare --header "$tmp/lift_build_identity.h"
