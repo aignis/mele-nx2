@@ -1,0 +1,2 @@
+$ /usr/bin/clang++-19 -stdlib=libc++ -fexperimental-library -Wl,--gc-sections /home/icasula/e2-unique-buffer-test-20261124/test.o /home/icasula/e2-unique-buffer-test-20261124/buffer.o -o /home/icasula/e2-unique-buffer-test-20261124/unique-buffer-test
+exit=0

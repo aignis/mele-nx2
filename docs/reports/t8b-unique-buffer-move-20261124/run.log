@@ -1,0 +1,7 @@
+$ /home/icasula/e2-unique-buffer-test-20261124/unique-buffer-test
+MOVE_CONSTRUCT_FAIL
+MOVE_ASSIGN_OCCUPIED_FAIL
+SELF_MOVE_PASS
+DESTROY_COUNTS source1=1 source2=1 previous3=0 self4=1
+BAD_DESTROY_TUPLES=0
+exit=1
