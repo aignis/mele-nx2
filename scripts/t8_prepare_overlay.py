@@ -519,3 +519,5 @@ s='#include "t8_frame_profile.h"\n'+s.replace('        VideoCore::StartCapture()
 p.write_text(s)
 shutil.copy2(project/'runtime/switch/source/lift_2c0.h',inc/'lift_2c0.h')
 shutil.copy2(project/'renderer/switch_videocore/include/t8_invalidation_queue.h',inc/'t8_invalidation_queue.h')
+
+shutil.copy2(project/'runtime/switch/source/lift_vc_profile.h',inc/'lift_vc_profile.h')

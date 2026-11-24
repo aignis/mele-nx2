@@ -1,3 +1,5 @@
+> Historical c88b77cc delivery: overflow/affinity/sink claims superseded by [review fixes](../b5-review1-fixes-20261124/README.md).
+
 # B5 + 2C-0 + frame budget, cooperative official 08
 
 Base: b7c80611 (fixed commit; origin/integration/me1 had advanced when work started).

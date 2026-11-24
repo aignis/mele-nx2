@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lift_videocore_bridge.h"
 #include "lift_render_job.h"
+#include "lift_vc_profile.h"
 static void stage_clear(void);
 #include <stdlib.h>
 #include <malloc.h>
@@ -21,7 +22,7 @@ static pthread_mutex_t bridge_lock = PTHREAD_MUTEX_INITIALIZER;
 #endif
 
 #include <time.h>
-static unsigned long long bridge_fail,bridge_wait_ns;
+static unsigned long long bridge_fail,bridge_wait_ns,bridge_errors;
 static uint64_t bridge_now(void) {
 #ifdef __SWITCH__
  return armTicksToNs(armGetSystemTick());
@@ -127,7 +128,7 @@ int lift_vc_bridge_capture_submit(const char *name,const uint64_t *a,const uint8
     uint64_t count=work?a[4]:a[5], da=work?a[3]:a[4], ds=work?a[2]:a[3], ca=work?a[10]:a[2], cs=work?a[11]:a[10];
     stage_clear();
     if (!guest || count>16 || capture_pairs(guest,guest_size,da,ds,ca,cs,(uint32_t)count)) {
-        stage_clear(); fprintf(stderr,"LIFT_VC_CAPTURE_INVALID count=%llu\n",(unsigned long long)count); UNLOCK(); return -1;
+        stage_clear(); UNLOCK(); fprintf(stderr,"LIFT_VC_CAPTURE_INVALID count=%llu\n",(unsigned long long)count); return -1;
     }
     int result=submit_locked(stage.d,stage.nd,stage.c,stage.nc);
     stage_clear(); UNLOCK();
@@ -137,11 +138,16 @@ void lift_vc_bridge_submit_failed(void) { fprintf(stderr,"LIFT_VC_HLE_FAILED_AFT
 static void bridge_sink(const LiftRenderJob *job,void *unused) {
     (void)unused;
     LOCK();
-    if (started && job->buffer_index!=-1 && (job->buffer_index<0 || lift_vc_present((uint32_t)job->buffer_index,(uint64_t)job->flip_arg)))
-        fprintf(stderr,"LIFT_VC_PRESENT_FAILED flip=%llu\n",(unsigned long long)job->flip_id);
-    if(job->buffer_index!=-1) fprintf(stderr,"LIFT_BRIDGE_FRAME try_fail=%llu wait_ns=%llu\n",
-        __atomic_exchange_n(&bridge_fail,0,__ATOMIC_RELAXED),__atomic_exchange_n(&bridge_wait_ns,0,__ATOMIC_RELAXED));
+    int failed=started && job->buffer_index!=-1 &&
+        (job->buffer_index<0 || lift_vc_present((uint32_t)job->buffer_index,(uint64_t)job->flip_arg));
     UNLOCK();
+    if(failed) __atomic_fetch_add(&bridge_errors,1,__ATOMIC_RELAXED);
+}
+void lift_vc_bridge_profile_snapshot(LiftVcBridgeProfile *out) {
+    if(!out)return;
+    out->try_fail=__atomic_load_n(&bridge_fail,__ATOMIC_RELAXED);
+    out->wait_ns=__atomic_load_n(&bridge_wait_ns,__ATOMIC_RELAXED);
+    out->errors=__atomic_load_n(&bridge_errors,__ATOMIC_RELAXED);
 }
 
 void lift_vc_bridge_attach(const uint8_t *guest, uint64_t size) {

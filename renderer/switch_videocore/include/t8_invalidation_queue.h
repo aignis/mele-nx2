@@ -7,26 +7,28 @@
 namespace T8 {
 class InvalidationQueue {
 public:
- struct Range { uint64_t begin,end; }; // half-open, validated before enqueue
- struct Batch { std::array<Range,64> ranges{}; size_t count=0; uint64_t collapsed=0; };
- void Open(uint64_t lo,uint64_t hi) { std::lock_guard lock(mutex); pending={}; lower=lo;upper=hi; accepting=true; }
- bool Push(uint64_t addr,uint64_t size) {
+ struct Range { uint64_t begin,end; };
+ struct Batch { std::array<Range,64> ranges{}; size_t count=0; bool failed=false; };
+ enum class State { Accepted, Full, Invalid, Closed };
+ struct Attempt {State state; uint64_t session;};
+ void Open(uint64_t lo,uint64_t hi) { std::lock_guard lock(mutex); pending={}; lower=lo;upper=hi; accepting=true;failed=false;++session; }
+ Attempt Push(uint64_t addr,uint64_t size) {
   std::lock_guard lock(mutex);
-  if(!accepting || !size)return true;
-  if(addr<lower || addr>upper || size>upper-addr)return false;
+  if(!accepting)return {State::Closed,session};
+  if(!size)return {State::Accepted,session};
+  if(addr<lower || addr>upper || size>upper-addr){failed=true;return {State::Invalid,session};}
   Range r{addr,addr+size};
   if(pending.count) {
    auto& tail=pending.ranges[pending.count-1];
-   if(r.begin<=tail.end && tail.begin<=r.end) {tail={std::min(tail.begin,r.begin),std::max(tail.end,r.end)};return true;}
+   // Only merge connected ranges: NEVER synthesize an unrequested gap.
+   if(r.begin<=tail.end && tail.begin<=r.end) {tail={std::min(tail.begin,r.begin),std::max(tail.end,r.end)};return {State::Accepted,session};}
   }
-  if(pending.count==pending.ranges.size()) {
-   for(size_t i=0;i<pending.count;i++){r.begin=std::min(r.begin,pending.ranges[i].begin);r.end=std::max(r.end,pending.ranges[i].end);}
-   pending.count=0;pending.collapsed++;
-  }
-  pending.ranges[pending.count++]=r;return true;
+  if(pending.count==pending.ranges.size())return {State::Full,session};
+  pending.ranges[pending.count++]=r;return {State::Accepted,session};
  }
- Batch Take(bool close=false) {std::lock_guard lock(mutex);auto out=pending;pending={};if(close)accepting=false;return out;}
+ Batch Take(bool close=false) {std::lock_guard lock(mutex);auto out=pending;out.failed=failed;pending={};if(close)accepting=false;return out;}
+ bool Current(uint64_t id) {std::lock_guard lock(mutex);return accepting && session==id;}
 private:
- std::mutex mutex; Batch pending{}; uint64_t lower=0,upper=0;bool accepting=false;
+ std::mutex mutex; Batch pending{}; uint64_t lower=0,upper=0,session=0;bool accepting=false,failed=false;
 };
 }

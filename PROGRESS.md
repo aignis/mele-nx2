@@ -2301,3 +2301,6 @@ Integrated accepted cooperative indirect-cache branch 6a53c210 on 04 base 6c0964
 
 
 2026-11-24 E1: B5 + 2C-0 + lightweight frame profiling on b7c80611, branch e1/b5-2c0-frame-profile. Implemented; host queue/held-lock bypass and ASan/UBSan PASS; 10 devkitA64 O2 objects and ISA audit PASS. Pending independent review; no NRO/integration/deployment/console validation. Evidence and limits: docs/reports/b5-2c0-frame-20261124/README.md.
+
+
+2026-11-24 E1: all four independent B5/2C-0 review-1 findings confirmed and corrected over c88b77cc. Actual runtime guest activation; exact-range overflow backpressure; sticky fault under queue lock; bounded memory profile/error snapshots, no success-flip profiling I/O. Four before-fail/after-PASS regressions plus concurrency/real overflow ASan+UBSan PASS; 11 devkitA64 O2 objects + ISA PASS (0 MRS TPIDR_EL0). No new audio delta, no NRO. Implemented/component PASS; rereview/integration/console pending. See docs/reports/b5-review1-fixes-20261124/README.md.

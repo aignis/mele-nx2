@@ -202,7 +202,9 @@ void userAppInit(void) { lift_log_early("LIFT_APPINIT_OK"); }
 
 /* The lifted code recurses on the host stack: run it on its own big thread (the cooperative
  * guest threads are fibers on this OS thread, switched by lift_threads.c). */
+extern void me1_threads_activate_main(void);
 static void runtime_thread(void *arg) {
+    me1_threads_activate_main();
     (void)arg;
     g_thread_ran = 1;
     mark("LIFT_RUNTIME_THREAD_RUNNING");

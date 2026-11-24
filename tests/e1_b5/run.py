@@ -23,7 +23,7 @@ objects=[]
 for src in cpp:
  obj=out/(src.name+'.o');run([cfg['cc'],*flags,'-c',src,'-o',obj],src.name);objects.append(obj)
 cc='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc'
-for name in ['lift_videocore_bridge','lift_audio_sw2','lift_threads']:
+for name in ['lift_videocore_bridge','lift_audio_sw2','lift_threads','runtime_lift']:
  obj=out/(name+'.o');run([cc,'-O2','-std=gnu11','-D__SWITCH__','-mcpu=cortex-a78c+crypto','-mtp=soft','-mno-outline-atomics','-fPIE','-I/opt/devkitpro/libounce/include','-I'+str(p/'runtime/switch/source'),'-I'+str(p/'runtime/bare'),'-c',p/('runtime/switch/source/'+name+'.c'),'-o',obj],name);objects.append(obj)
 run(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar','rcs',out/'touched.a',*objects],'archive-for-audit')
 run(['python3',p/'scripts/t8b_audit_switch_tls.py',out/'touched.a',out/'isa.json','--require-clean'],'isa')

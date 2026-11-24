@@ -2,6 +2,9 @@
 #pragma once
 #include <atomic>
 #include <chrono>
+#include <mutex>
+#include <cstdio>
+#include "lift_vc_profile.h"
 #ifdef __SWITCH__
 #define u128 nx_u128
 #include <switch.h>
@@ -16,5 +19,27 @@ inline uint64_t Now() {
 #endif
 }
 inline std::atomic<uint64_t> scan{},upload{},finish{},cp{};
+class Snapshots {
+ std::mutex mutex;
+ LiftVcProfile total{};
+ LiftVcProfileError error{};
+public:
+ void Publish(const LiftVcProfile& f) {std::lock_guard lock(mutex);
+  total.frames+=f.frames;total.F_ns+=f.F_ns;total.R_cp_ns+=f.R_cp_ns;
+  total.S_scan_ns+=f.S_scan_ns;total.S_upload_ns+=f.S_upload_ns;
+  total.W_drain_ns+=f.W_drain_ns;total.W_finish_ns+=f.W_finish_ns;
+  total.api_fail+=f.api_fail;total.api_wait_ns+=f.api_wait_ns;
+  total.bytes_hashed+=f.bytes_hashed;total.invalidations+=f.invalidations;total.gen_skips+=f.gen_skips;
+  total.scan_unmapped+=f.scan_unmapped;total.never_gpu_modified+=f.never_gpu_modified;total.upload_unscanned+=f.upload_unscanned;
+ }
+ bool Read(LiftVcProfile& out){std::lock_guard lock(mutex);out=total;return total.frames!=0;}
+ void Error(const char* op,const char* msg){std::lock_guard lock(mutex);++error.count;
+  std::snprintf(error.operation,sizeof(error.operation),"%s",op);
+  std::snprintf(error.message,sizeof(error.message),"%s",msg);
+ }
+ bool ReadError(LiftVcProfileError& out){std::lock_guard lock(mutex);out=error;return error.count!=0;}
+ void Reset(){std::lock_guard lock(mutex);total={};error={};}
+};
+inline Snapshots snapshots;
 struct Scope {std::atomic<uint64_t>& sum;uint64_t start=Now();~Scope(){sum.fetch_add(Now()-start,std::memory_order_relaxed);}};
 }

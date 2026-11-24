@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIFT_VC_PROFILE_H
+#define LIFT_VC_PROFILE_H
+#include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Cumulative completed intervals, no live estimates; R/S/W overlap (see report).
+ * Readers copy in bounded time; caller owns periodic logging outside hot locks. */
+typedef struct {uint64_t frames,F_ns,R_cp_ns,S_scan_ns,S_upload_ns,W_drain_ns,W_finish_ns,api_fail,api_wait_ns,bytes_hashed,invalidations,gen_skips,scan_unmapped,never_gpu_modified,upload_unscanned;} LiftVcProfile;
+typedef struct {uint64_t try_fail,wait_ns,errors;} LiftVcBridgeProfile;
+typedef struct {uint64_t count;char operation[48],message[192];} LiftVcProfileError;
+int lift_vc_profile_error_snapshot(LiftVcProfileError *out);
+int lift_vc_profile_snapshot(LiftVcProfile *out);
+void lift_vc_bridge_profile_snapshot(LiftVcBridgeProfile *out);
+#ifdef __cplusplus
+}
+#endif
+#endif

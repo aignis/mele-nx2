@@ -144,7 +144,6 @@ struct Context {
  ~Context(){gpu.reset();hud.reset();output.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
 };
 T8::InvalidationQueue invalidations;
-std::atomic<bool> invalid_range{false};
 std::atomic<uint64_t> api_fail{},api_wait{};
 uint64_t last_flip_ns=0;
 struct ApiLock {
@@ -167,8 +166,11 @@ bool range(u64 addr,u64 size){
 }
 Context& active(){require(context && !context->faulted,"backend absent or faulted");return *context;}
 template<class F> int invoke(const char* operation,F&& function){
- ApiLock lock(api_mutex);
- try {function();return 0;}catch(const std::exception& error){log_error(operation,error.what());return -EIO;}
+ char message[256]{};
+ {ApiLock lock(api_mutex);
+  try {function();return 0;}catch(const std::exception& error){std::snprintf(message,sizeof(message),"%s",error.what());}
+ }
+ T8::Profile::snapshots.Error(operation,message);return -EIO;
 }
 void clear_arena(){
 #ifdef __SWITCH__
@@ -198,7 +200,7 @@ static void run_on_gpu(Context& c,auto&& fn){
 }
 static void apply_invalidations(Context& c,bool close=false){
  auto batch=invalidations.Take(close);
- if(invalid_range.exchange(false)){c.faulted=true;throw std::runtime_error("invalidation outside arena backing");}
+ if(batch.failed){c.faulted=true;throw std::runtime_error("invalidation outside arena backing");}
  if(!batch.count)return;
  try { run_on_gpu(c,[&]{
   for(size_t i=0;i<batch.count;i++){
@@ -283,6 +285,7 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
 #else
   invalidations.Open(0,UINT64_MAX);
 #endif
+  T8::Profile::snapshots.Reset();
   last_flip_ns=0;std::fprintf(stderr,"T8B_INIT arena_backing=%zu synchronous=1 InitSequence350=complete\n",guest_size);return 0;
  }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
 }
@@ -329,22 +332,39 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{dc=c.rasterizer->GetDirtyScanner().TakeFlipCounters();});
-  std::fprintf(stderr,"T8B_DIRTY_FLIP flip_arg=%llu bytes_hashed=%llu invalidations=%llu gen_skips=%llu t8_scan_unmapped=%llu t8_never_gpu_modified=%llu t8_upload_unscanned=%llu\n",
-               (unsigned long long)flip_arg,(unsigned long long)dc.bytes_hashed,(unsigned long long)dc.invalidations,(unsigned long long)dc.gen_skips,
-               (unsigned long long)dc.t8_scan_unmapped,(unsigned long long)dc.t8_never_gpu_modified,(unsigned long long)dc.t8_upload_unscanned);
   const auto now=T8::Profile::Now();
   const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
-  std::fprintf(stderr,"T8B_FRAME schema=1 F_ns=%llu R_cp_wall_ns=%llu S_scan_hash_ns=%llu S_upload_hash_ns=%llu W_drain_inclusive_ns=%llu W_finish_inclusive_ns=%llu api_try_fail=%llu api_wait_ns=%llu\n",
-   (unsigned long long)f,(unsigned long long)T8::Profile::cp.exchange(0),
-   (unsigned long long)T8::Profile::scan.exchange(0),(unsigned long long)T8::Profile::upload.exchange(0),
-   (unsigned long long)drain_ns.exchange(0),(unsigned long long)T8::Profile::finish.exchange(0),
-   (unsigned long long)api_fail.exchange(0),(unsigned long long)api_wait.exchange(0));
-  std::fprintf(stderr,"T8B_PRESENT index=%u flip_arg=%llu\n",index,(unsigned long long)flip_arg);
+  T8::Profile::snapshots.Publish(LiftVcProfile{1,f,T8::Profile::cp.exchange(0),
+   T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),drain_ns.exchange(0),
+   T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),
+   dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned});
  });
 }
 extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
- if(!invalidations.Push(address,size)) invalid_range.store(true,std::memory_order_release);
+ // External guest/HLE producer only: renderer CP callbacks do not call this ABI.
+ // Full queue is backpressure. NEVER acquire api_mutex while holding queue.mutex.
+ const auto result=invalidations.Push(address,size);
+ if(result.state!=T8::InvalidationQueue::State::Full)return;
+ (void)invoke("invalidate_overflow",[&]{
+  if(!invalidations.Current(result.session))return; // old session already torn down
+  auto& c=active();
+  apply_invalidations(c);
+  // Incoming range was validated under the same session's queue lock, but not queued.
+  // Apply it directly so other producers cannot refill our freed slot first.
+  try {run_on_gpu(c,[&]{
+   require(range(address,size),"overflow invalidation outside arena backing");
+   c.rasterizer->InvalidateMemory(address,size);
+   c.rasterizer->GetDirtyScanner().NotifyExternalChange();
+  });}catch(...){c.faulted=true;throw;}
+ });
 }
+extern "C" int lift_vc_profile_error_snapshot(LiftVcProfileError* out){
+ return out && T8::Profile::snapshots.ReadError(*out);
+}
+extern "C" int lift_vc_profile_snapshot(LiftVcProfile* out){
+ return out && T8::Profile::snapshots.Read(*out);
+}
+
 extern "C" void lift_vc_shutdown(){
  ApiLock lock(api_mutex);
  if(context){
