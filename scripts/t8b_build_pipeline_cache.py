@@ -90,6 +90,9 @@ run([
 fetch_test_out = run([root / 'fetch-test-o2'], 'fetch-host-o2-run').strip()
 print('FETCH_HOST_O2_PASS:', fetch_test_out, flush=True)
 
+run(['g++', '-std=c++23', '-O2', '-I'+str(root/'include'), project/'renderer/switch_videocore/tests/cache_io_negative.cpp', '-o', root/'cache-negative'], 'negative-compile')
+run([root/'cache-negative', root/'negative-fixtures'], 'cache-negative')
+
 # 4. Build native PC replay (-O2) WITH our patched cache_storage, vk_pipeline_cache, vk_pipeline_serialization, backend.cpp!
 native = root / 'native'
 native.mkdir()
@@ -114,7 +117,7 @@ pc_base_cmd.insert(1, '-I' + str(up / 'externals/xxhash'))
 
 # Also need only the 2 PC-compatible headers in a clean pc_inc dir (NOT Switch-only emulator_settings.h/memory.h!)
 pc_inc = root / 'pc_inc'
-for rel_h in ['common/serdes.h', 'video_core/renderer_vulkan/vk_pipeline_cache.h']:
+for rel_h in ['common/serdes.h', 'video_core/renderer_vulkan/vk_pipeline_cache.h', 't8_cache_io.h', 't8_cache_identity.h']:
     dst_h = pc_inc / rel_h
     dst_h.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(root / 'include' / rel_h, dst_h)
@@ -154,7 +157,14 @@ manifest_1686 = Path.home() / 'e3-t5-f952-20261123/generic-1686-v1/manifest.json
 ref_1686_rgba = nodrain_native / 'color-1686/present-1.rgba'
 boot_results = {}
 
-for boot_idx in [1, 2, 3]:
+for boot_idx in [1, 2, 3, 4]:
+    if boot_idx == 4:
+        for cache_file in cache_dir.rglob("*"):
+            if cache_file.is_file():
+                blob=bytearray(cache_file.read_bytes())
+                if len(blob)>=80:
+                    blob[0]=ord("0") if blob[0]!=ord("0") else ord("1")
+                    cache_file.write_bytes(blob)
     if boot_idx == 3:
         # Corrupt vkpc.bin and truncate one .key file to verify resilience (no ASSERT, no crash).
         vkpc_file = cache_dir / 'vkpc.bin'
@@ -201,8 +211,11 @@ for boot_idx in [1, 2, 3]:
         assert preloaded > 0, f'Boot 2 did not preload pipelines! log snippet:\n{out[-1000:]}'
         assert loaded_vkpc, 'Boot 2 did not load vkpc.bin!'
     elif boot_idx == 3:
-        assert 'Ignoring incompatible/corrupted vkpc.bin' in out or 'Ignoring truncated vkpc.bin' in out
-        assert 'Discarding corrupted/truncated pipeline cache entry' in out
+        assert 'Ignoring cache identity/size/read: vkpc.bin' in out
+        assert 'Rejected cache identity/size/read:' in out
+    elif boot_idx == 4:
+        assert preloaded == 0 and not loaded_vkpc
+        assert 'Ignoring cache identity/size/read: vkpc.bin' in out
     boot_results[f'boot_{boot_idx}'] = dict(
         keys=len(keys), spvs=len(spvs), vkpc_bytes=vkpc_file.stat().st_size,
         preloaded=preloaded, loaded_vkpc=loaded_vkpc, diff_rgb_pixels=dp, max_channel_delta=md,
@@ -354,3 +367,5 @@ summary = dict(
 run(['python3', project / 'scripts/t8b_verify_cache_provenance.py', root], 'provenance')
 print('PIPELINE_CACHE_READY', dist_bytes, dist_sha, flush=True)
 print(json.dumps(dict(pc_3boot_cache=boot_results, native_pc=native_results, tls_audit=tls_audit), indent=2), flush=True)
+
+run(['python3', project / 'scripts/t8b_verify_cache_hardening.py', root], 'hardening-negatives')

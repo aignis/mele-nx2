@@ -1,0 +1,5 @@
+{
+  "file": "src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp",
+  "sha256": "7403f75dc3ef6e2ec32213a73311d7e83f5335581973efbcaa8432128675b274",
+  "identical_to_dcf8cb5_generated_source": true
+}

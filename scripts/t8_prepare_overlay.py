@@ -442,3 +442,6 @@ def patch_vkser(txt):
  return txt.replace(old_wu_en,new_wu_en).replace(old_wu_cb,new_wu_cb)
 save(rel,'#ifdef __SWITCH__\n'+patch_vkser(x_sw)+'\n#elif defined(ME1_PC_PIPELINE_CACHE_OVERLAY)\n'+patch_vkser(x_pc)+'\n#else\n'+x_pc+'\n#endif\n')
 (root/'switch-host-bridges.patch').write_text(''.join(patch))
+
+from t8_cache_harden import harden
+harden(root,u,project)

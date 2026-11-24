@@ -1,0 +1,101 @@
+{
+  "base_archive_sha256": "9bf40f05cabf0ba042785d38c14688000f1c505892921e511850ae9eeff8427f",
+  "archive_ext4": "/home/icasula/e3-t8b-cache-harden-v5-20261124/libshadps4_videocore_sw2.a",
+  "archive_dist": "/mnt/v/masseffect/me1-sw2/out/wt-e3-t8b-pipeline-cache-o2/dist/libshadps4_videocore_sw2.a",
+  "bytes": 154776352,
+  "sha256": "136a9cc40643bab06058c08373bfe3e32b006712a1f8a66604817733e60beddb",
+  "rebuilt_objects": [
+    "backend.cpp.o",
+    "platform.o",
+    "src__video_core__cache_storage.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o"
+  ],
+  "outline_atomic_refs": [],
+  "bank_undefined": [],
+  "required_symbols": [
+    "lift_vc_init",
+    "lift_vc_register_buffers",
+    "lift_vc_submit_gfx",
+    "lift_vc_present",
+    "lift_vc_invalidate_memory",
+    "lift_vc_shutdown"
+  ],
+  "fetch_host_o2": "PASS actual GetFetchShaderCode + ParseFetchShader at guest_base + 0x5aeec000; invalid addresses/SGPR rejected",
+  "pc_3boot_cache": {
+    "boot_1": {
+      "keys": 45,
+      "spvs": 71,
+      "vkpc_bytes": 112,
+      "preloaded": 0,
+      "loaded_vkpc": false,
+      "diff_rgb_pixels": 0,
+      "max_channel_delta": 0
+    },
+    "boot_2": {
+      "keys": 45,
+      "spvs": 71,
+      "vkpc_bytes": 112,
+      "preloaded": 45,
+      "loaded_vkpc": true,
+      "diff_rgb_pixels": 0,
+      "max_channel_delta": 0
+    },
+    "boot_3": {
+      "keys": 45,
+      "spvs": 71,
+      "vkpc_bytes": 112,
+      "preloaded": 44,
+      "loaded_vkpc": false,
+      "diff_rgb_pixels": 13,
+      "max_channel_delta": 1
+    },
+    "boot_4": {
+      "keys": 45,
+      "spvs": 71,
+      "vkpc_bytes": 112,
+      "preloaded": 0,
+      "loaded_vkpc": false,
+      "diff_rgb_pixels": 26,
+      "max_channel_delta": 1
+    }
+  },
+  "native_pc": {
+    "2268": {
+      "pngs": {
+        "submit-0.png": "8e4b1ead4a64116ec959475ea6bbe0f4cdaef1e56b340af068731383aa4401dd",
+        "present-1.png": "8e4b1ead4a64116ec959475ea6bbe0f4cdaef1e56b340af068731383aa4401dd",
+        "present-2.png": "8e4b1ead4a64116ec959475ea6bbe0f4cdaef1e56b340af068731383aa4401dd",
+        "present-3.png": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e"
+      },
+      "diff_rgb_pixels": 133,
+      "max_channel_delta": 10,
+      "gpu_drain_count": 6,
+      "pass_all": true
+    },
+    "1686": {
+      "pngs": {
+        "submit-0.png": "ca67ec705e347e385fa0c13c85f385cedbd40fcb0608a9dc2eddac2bb6b14a86",
+        "present-1.png": "ca67ec705e347e385fa0c13c85f385cedbd40fcb0608a9dc2eddac2bb6b14a86",
+        "present-2.png": "ca67ec705e347e385fa0c13c85f385cedbd40fcb0608a9dc2eddac2bb6b14a86",
+        "present-3.png": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e"
+      },
+      "diff_rgb_pixels": 0,
+      "max_channel_delta": 0,
+      "gpu_drain_count": 6,
+      "pass_all": true
+    }
+  },
+  "tls_audit": {
+    "disassembler": "/usr/bin/llvm-objdump-19",
+    "archive": "/home/icasula/e3-t8b-cache-harden-v5-20261124/libshadps4_videocore_sw2.a",
+    "bytes": 154776352,
+    "sha256": "136a9cc40643bab06058c08373bfe3e32b006712a1f8a66604817733e60beddb",
+    "member_count": 185,
+    "hardware_tls_count": 0,
+    "hardware_tls_by_member": {},
+    "hardware_tls": [],
+    "forbidden_count": 0,
+    "forbidden": []
+  }
+}

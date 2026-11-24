@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e3-t8b-cache-harden-v5-20261124/libshadps4_videocore_sw2.a",
+  "bytes": 154776352,
+  "sha256": "136a9cc40643bab06058c08373bfe3e32b006712a1f8a66604817733e60beddb",
+  "member_count": 185,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

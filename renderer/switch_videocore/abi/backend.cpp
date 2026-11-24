@@ -22,6 +22,7 @@
 #include "common/elf_info.h"
 #include "common/logging/log.h"
 #include "common/path_util.h"
+#include "t8_cache_io.h"
 #include "core/memory.h"
 #include "core/libraries/gnmdriver/gnmdriver_init.h"
 #include "core/libraries/videoout/driver.h"
@@ -247,17 +248,8 @@ extern "C" void lift_vc_shutdown(){
       std::error_code ec;
       std::filesystem::create_directories(cache_dir,ec);
       const auto dst=cache_dir/"vkpc.bin";
-      const auto tmp=cache_dir/"vkpc.bin.tmp";
-      if(FILE* f=std::fopen(tmp.string().c_str(),"wb")){
-       const bool ok=(std::fwrite(blob.data(),1,blob.size(),f)==blob.size()) && (std::fflush(f)==0) && (::fsync(fileno(f))==0);
-       std::fclose(f);
-       if(ok){
-        std::filesystem::remove(dst,ec);
-        std::filesystem::rename(tmp,dst,ec);
-       }else{
-        std::filesystem::remove(tmp,ec);
-       }
-      }
+      if(!T8::Cache::Write(dst,blob.data(),blob.size()))
+       log_error("cache_write","vkpc replacement failed; previous cache retained");
      }
     }
 #endif
