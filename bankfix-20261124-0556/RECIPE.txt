@@ -1,0 +1,7 @@
+Requisitos ya presentes: WSL Ubuntu24.04, clang++-19/libc++ y mold, Vulkan loader y cabeceras usadas por el banco anterior; biblioteca del oraculo de ba16d9de intacta. Las identidades de las fuentes/archivo y del binario final constan en identities.json.
+Reconstruccion aislada, sin compilar en /mnt/v:
+python3 reproduce.py --out /home/icasula/e3-bink-bank-repro-NUEVO --run
+El destino debe ser nuevo y estar dentro de HOME de WSL; no sobrescribe artefactos. --base permite indicar el banco anterior con oracle-src,build/libgcn_recompiler.a y validator. --project indica el worktree que contiene renderer/replay/shadps4 sin modificar. --validation-root apunta al paquete local Vulkan Validation Layers ya extraido, sin requerir root ni modificar el sistema.
+La receta copia solo fuentes del ejecutor, aplica bankfix.patch (aplicacion y resultado exacto comprobados), reutiliza el traductor intacto y compila banco/puentes con los comandos JSON publicados. --run ejecuta solo los seis prefijos normales con caches desactivadas y validacion activa. No activa GCN_COMPILE_WAVE64_FALLBACK.
+Para las negativas separadas, ejecutar bank-control-v3 CAPTURA -1 11 con E3_OMIT_GUEST_BYTE=0x59ff509f o0x572b65ff en directorios nuevos y la misma configuracion de run_final.py; se espera exit20, outside captured ranges y ningun volcado/dispatch. El fichero CAPTURA nunca se modifica.
+Resultados finales: normal-v3-results.json,final-comparison.json,final-binding-audit.json,negative-results.json. No usar las corridas v2 anteriores a la validacion Vulkan como entrega final.

@@ -1,0 +1,139 @@
+  fragment barycentric: unavailable drawParams=1 sampleRate=1
+  device: llvmpipe (LLVM 20.1.2, 256 bits) api=1.4.318 dynRendering=1 int8=1 int16=1 int64=1 sbuf8=1 sbuf16=1 imgWriteNoFmt=1 robustBuffer=1 imageRobust=1 maxPush=256 sizeofPush=280
+VK_DEVICE_CREATED #1
+E3_DEVICE llvmpipe (LLVM 20.1.2, 256 bits) vendor=65541 device=0 driver=104865800 subgroup=8 target=-1 stop=10 cache=NONE
+  d0: code=0x56e34800 SPIR-V words=38920 wg=64x1x1 shared=4640 buffers=7 images=2 samplers=1 flatbuf_dw=48 guest_mem=no
+  d1: code=0x56e37d00 SPIR-V words=22155 wg=64x1x1 shared=3616 buffers=7 images=2 samplers=0 flatbuf_dw=44 guest_mem=no
+  d2: code=0x56e39500 SPIR-V words=15344 wg=512x1x1 shared=8448 buffers=2 images=0 samplers=0 flatbuf_dw=16 guest_mem=no
+  d3: code=0x56e33900 SPIR-V words=16658 wg=64x1x1 shared=2592 buffers=4 images=1 samplers=0 flatbuf_dw=28 guest_mem=no
+  d4: code=0x56e36e00 SPIR-V words=13684 wg=64x1x1 shared=2592 buffers=4 images=1 samplers=0 flatbuf_dw=28 guest_mem=no
+  d5: code=0x56e39e00 SPIR-V words=8096 wg=64x1x1 shared=512 buffers=4 images=2 samplers=0 flatbuf_dw=36 guest_mem=no
+  d6: code=0x55433000 SPIR-V words=5190 wg=64x1x1 shared=544 buffers=4 images=2 samplers=0 flatbuf_dw=36 guest_mem=no
+  d7: code=0x56e39e00 SPIR-V words=8096 wg=64x1x1 shared=512 buffers=4 images=2 samplers=0 flatbuf_dw=36 guest_mem=no
+  d8: code=0x55433000 SPIR-V words=5190 wg=64x1x1 shared=544 buffers=4 images=2 samplers=0 flatbuf_dw=36 guest_mem=no
+  d9: code=0x56e34800 SPIR-V words=38920 wg=64x1x1 shared=4640 buffers=7 images=2 samplers=1 flatbuf_dw=48 guest_mem=no
+  d10: code=0x56e37d00 SPIR-V words=22155 wg=64x1x1 shared=3616 buffers=7 images=2 samplers=0 flatbuf_dw=44 guest_mem=no
+  d11: code=0x56e39500 SPIR-V words=15344 wg=512x1x1 shared=8448 buffers=2 images=0 samplers=0 flatbuf_dw=16 guest_mem=no
+E3_UNION base=1327497216 bytes=1152 alignment=16 sha256=4257d9ee37e52a6996bcaf30a145163c02c54e42f47aa93f64a6745ff9a80618
+E3_UNION base=1327498432 bytes=1152 alignment=16 sha256=4257d9ee37e52a6996bcaf30a145163c02c54e42f47aa93f64a6745ff9a80618
+E3_UNION base=1327499648 bytes=1152 alignment=16 sha256=4257d9ee37e52a6996bcaf30a145163c02c54e42f47aa93f64a6745ff9a80618
+E3_UNION base=1327500800 bytes=1152 alignment=16 sha256=4257d9ee37e52a6996bcaf30a145163c02c54e42f47aa93f64a6745ff9a80618
+E3_UNION base=1327501952 bytes=1152 alignment=16 sha256=4257d9ee37e52a6996bcaf30a145163c02c54e42f47aa93f64a6745ff9a80618
+E3_UNION base=1327503104 bytes=1152 alignment=16 sha256=4257d9ee37e52a6996bcaf30a145163c02c54e42f47aa93f64a6745ff9a80618
+E3_UNION base=1327504256 bytes=16 alignment=16 sha256=576d001d8492c8a66b23be607047e3eda6c719940612622a8dd03f219d32b7eb
+E3_UNION base=1327504320 bytes=1152 alignment=16 sha256=4257d9ee37e52a6996bcaf30a145163c02c54e42f47aa93f64a6745ff9a80618
+E3_UNION base=1327505472 bytes=16 alignment=16 sha256=576d001d8492c8a66b23be607047e3eda6c719940612622a8dd03f219d32b7eb
+E3_UNION base=1327505536 bytes=1152 alignment=16 sha256=4257d9ee37e52a6996bcaf30a145163c02c54e42f47aa93f64a6745ff9a80618
+E3_UNION base=1327506688 bytes=16 alignment=16 sha256=26776621df151fd83d5a0659387022ec15aff6812866a320c56706c987819d57
+E3_UNION base=1327506752 bytes=1152 alignment=16 sha256=4257d9ee37e52a6996bcaf30a145163c02c54e42f47aa93f64a6745ff9a80618
+E3_UNION base=1327507904 bytes=16 alignment=16 sha256=26776621df151fd83d5a0659387022ec15aff6812866a320c56706c987819d57
+E3_UNION base=1327507968 bytes=1152 alignment=16 sha256=0171b4fd06e0683e61a2edd352992b20160281e1af7eeba053fc0e387b003dc1
+E3_UNION base=1327509184 bytes=1152 alignment=16 sha256=0171b4fd06e0683e61a2edd352992b20160281e1af7eeba053fc0e387b003dc1
+E3_UNION base=1327510400 bytes=1152 alignment=16 sha256=0171b4fd06e0683e61a2edd352992b20160281e1af7eeba053fc0e387b003dc1
+E3_UNION base=1487248128 bytes=220320 alignment=16 sha256=59c25d6653b761863099a8f1b2aa1fc7bae010828b8495a6a0ae16568b5ba1c4
+E3_UNION base=1487468480 bytes=10024560 alignment=16 sha256=a00a41476b90025193dbc12d2aa69a958ea64829c62de10331f059c92080eec2
+E3_UNION base=1497493040 bytes=5067360 alignment=16 sha256=c60572e58d4e3c227d5c5bba9926cbf6c3cdea6d2cc9db5a48568cb3eef2a81f
+E3_UNION base=1502560448 bytes=73440 alignment=16 sha256=48b24e1f06fe3b7a6ae34843f275130dc85fb537d0b0a298f96bf68a4c7ea12a
+E3_UNION base=1509684224 bytes=220320 alignment=16 sha256=6631e53b343f8673a84ced7d71c591d8b3ddcc1c5320dc2f4aafaf2c078db330
+E3_UNION base=1509904576 bytes=10024560 alignment=16 sha256=96b8d8dce3da6e69c5551de8e9003187248c0e446b2ae341cbd6318cfb18159a
+E3_UNION base=1519929136 bytes=5067360 alignment=16 sha256=e1f60cd7f18906aa1910ee2aed351bc8773d8f19ed8e0d401a9fe91c19e9bd22
+E3_UNION base=1524996544 bytes=73440 alignment=16 sha256=67a5efac3956d22810aded2ef491d84d968762e4df132d6242fb8bd1763e8ef1
+E3_UNION base=1525071872 bytes=128 alignment=16 sha256=1a72f3bd7371b929178f8e53a13ff4a69123a8b55ffe0691695bc7c5872dafe6
+E3_BIND dispatch=0 binding=0 guest=1327497216 logical_bytes=1152 union=1327497216 descriptor_offset=0 residual=0
+E3_BIND dispatch=0 binding=1 guest=1487248128 logical_bytes=146880 union=1487248128 descriptor_offset=0 residual=0
+E3_BIND dispatch=0 binding=2 guest=1502560448 logical_bytes=73440 union=1502560448 descriptor_offset=0 residual=0
+E3_BIND dispatch=0 binding=3 guest=1487468480 logical_bytes=10024560 union=1487468480 descriptor_offset=0 residual=0
+E3_BIND dispatch=0 binding=4 guest=1525071872 logical_bytes=128 union=1525071872 descriptor_offset=0 residual=0
+E3_BIND dispatch=0 binding=5 guest=1487248128 logical_bytes=146880 union=1487248128 descriptor_offset=0 residual=0
+  cs image[0]: base=0x56e3ae00 2880x1632 fmt=1 tile=13 storage=0 int=1
+E3_DETILE_STRIPE base=1457761792 row=0 rows=1456 groups=65520 max_groups=65535
+E3_DETILE_STRIPE base=1457761792 row=1456 rows=176 groups=7920 max_groups=65535
+E3_IMAGE_INIT base=1457761792 width=2880 height=1632 pitch=2880 dfmt=1 nfmt=4 tile=13 captured_bytes=4700160 sha256=a602c22e14fc95fc16ca97c24deebdaa5238393b7235d1009363d80ec39134b5
+  cs image[1]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=1 int=1
+E3_DETILE_STRIPE base=1480197888 row=0 rows=1456 groups=65520 max_groups=65535
+E3_DETILE_STRIPE base=1480197888 row=1456 rows=176 groups=7920 max_groups=65535
+E3_IMAGE_INIT base=1480197888 width=2880 height=1632 pitch=2880 dfmt=1 nfmt=4 tile=13 captured_bytes=4700160 sha256=a602c22e14fc95fc16ca97c24deebdaa5238393b7235d1009363d80ec39134b5
+E3_SAMPLER_GATHER_ONLY dispatch=0 captured_mag=1 captured_min=1 captured_mip=2
+CS_DISPATCH dispatch=0 cs=0x56e34800 dims=(90,51,1) user0=0x56e3ae flatbuf=ok
+E3_BIND dispatch=1 binding=0 guest=1327498432 logical_bytes=1152 union=1327498432 descriptor_offset=0 residual=0
+E3_BIND dispatch=1 binding=1 guest=1487395008 logical_bytes=73440 union=1487248128 descriptor_offset=146880 residual=0
+E3_BIND dispatch=1 binding=2 guest=1502560448 logical_bytes=73440 union=1502560448 descriptor_offset=0 residual=0
+E3_BIND dispatch=1 binding=3 guest=1497493040 logical_bytes=5067360 union=1497493040 descriptor_offset=0 residual=0
+E3_BIND dispatch=1 binding=4 guest=1525071872 logical_bytes=128 union=1525071872 descriptor_offset=0 residual=0
+E3_BIND dispatch=1 binding=5 guest=1487395008 logical_bytes=73440 union=1487248128 descriptor_offset=146880 residual=0
+  cs image[0]: base=0x572b6600 1440x816 fmt=3 tile=13 storage=0 int=1
+E3_DETILE_STRIPE base=1462461952 row=0 rows=816 groups=18360 max_groups=65535
+E3_IMAGE_INIT base=1462461952 width=1440 height=816 pitch=1440 dfmt=3 nfmt=4 tile=13 captured_bytes=2350080 sha256=141e9d1ead423fd919ceef78f66a15df59557b076510f7a96c7e8545ccf169f2
+  cs image[1]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=1 int=1
+E3_DETILE_STRIPE base=1484898048 row=0 rows=816 groups=18360 max_groups=65535
+E3_IMAGE_INIT base=1484898048 width=1440 height=816 pitch=1440 dfmt=3 nfmt=4 tile=13 captured_bytes=2350080 sha256=141e9d1ead423fd919ceef78f66a15df59557b076510f7a96c7e8545ccf169f2
+CS_DISPATCH dispatch=1 cs=0x56e37d00 dims=(90,51,1) user0=0x572b66 flatbuf=ok
+E3_BIND dispatch=2 binding=0 guest=1327499648 logical_bytes=1152 union=1327499648 descriptor_offset=0 residual=0
+E3_BIND dispatch=2 binding=1 guest=1487248128 logical_bytes=220320 union=1487248128 descriptor_offset=0 residual=0
+CS_DISPATCH dispatch=2 cs=0x56e39500 dims=(3,1,1) user0=0x58a59b00 flatbuf=ok
+E3_BIND dispatch=3 binding=0 guest=1327500800 logical_bytes=1152 union=1327500800 descriptor_offset=0 residual=0
+E3_BIND dispatch=3 binding=1 guest=1487248128 logical_bytes=146880 union=1487248128 descriptor_offset=0 residual=0
+E3_BIND dispatch=3 binding=2 guest=1487468480 logical_bytes=10024560 union=1487468480 descriptor_offset=0 residual=0
+E3_BIND dispatch=3 binding=3 guest=1525071872 logical_bytes=128 union=1525071872 descriptor_offset=0 residual=0
+  cs image[0]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=3 cs=0x56e33900 dims=(90,51,1) user0=0x583a07 flatbuf=ok
+E3_BIND dispatch=4 binding=0 guest=1327501952 logical_bytes=1152 union=1327501952 descriptor_offset=0 residual=0
+E3_BIND dispatch=4 binding=1 guest=1487395008 logical_bytes=73440 union=1487248128 descriptor_offset=146880 residual=0
+E3_BIND dispatch=4 binding=2 guest=1497493040 logical_bytes=5067360 union=1497493040 descriptor_offset=0 residual=0
+E3_BIND dispatch=4 binding=3 guest=1525071872 logical_bytes=128 union=1525071872 descriptor_offset=0 residual=0
+  cs image[0]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=4 cs=0x56e36e00 dims=(90,51,1) user0=0x5881bf flatbuf=ok
+E3_BIND dispatch=5 binding=0 guest=1327503104 logical_bytes=1152 union=1327503104 descriptor_offset=0 residual=0
+E3_BIND dispatch=5 binding=1 guest=1327504256 logical_bytes=16 union=1327504256 descriptor_offset=0 residual=0
+E3_BIND dispatch=5 binding=2 guest=1487248128 logical_bytes=146880 union=1487248128 descriptor_offset=0 residual=0
+E3_BIND dispatch=5 binding=3 guest=1502560448 logical_bytes=73440 union=1502560448 descriptor_offset=0 residual=0
+  cs image[0]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=0 int=1
+  cs image[1]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=5 cs=0x56e39e00 dims=(45,26,1) user0=0x583a07 flatbuf=ok
+E3_BIND dispatch=6 binding=0 guest=1327504320 logical_bytes=1152 union=1327504320 descriptor_offset=0 residual=0
+E3_BIND dispatch=6 binding=1 guest=1327505472 logical_bytes=16 union=1327505472 descriptor_offset=0 residual=0
+E3_BIND dispatch=6 binding=2 guest=1487395008 logical_bytes=73440 union=1487248128 descriptor_offset=146880 residual=0
+E3_BIND dispatch=6 binding=3 guest=1502560448 logical_bytes=73440 union=1502560448 descriptor_offset=0 residual=0
+  cs image[0]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=0 int=1
+  cs image[1]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=6 cs=0x55433000 dims=(45,26,1) user0=0x5881bf flatbuf=ok
+E3_BIND dispatch=7 binding=0 guest=1327505536 logical_bytes=1152 union=1327505536 descriptor_offset=0 residual=0
+E3_BIND dispatch=7 binding=1 guest=1327506688 logical_bytes=16 union=1327506688 descriptor_offset=0 residual=0
+E3_BIND dispatch=7 binding=2 guest=1487248128 logical_bytes=146880 union=1487248128 descriptor_offset=0 residual=0
+E3_BIND dispatch=7 binding=3 guest=1502560448 logical_bytes=73440 union=1502560448 descriptor_offset=0 residual=0
+  cs image[0]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=0 int=1
+  cs image[1]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=7 cs=0x56e39e00 dims=(45,26,1) user0=0x583a07 flatbuf=ok
+E3_BIND dispatch=8 binding=0 guest=1327506752 logical_bytes=1152 union=1327506752 descriptor_offset=0 residual=0
+E3_BIND dispatch=8 binding=1 guest=1327507904 logical_bytes=16 union=1327507904 descriptor_offset=0 residual=0
+E3_BIND dispatch=8 binding=2 guest=1487395008 logical_bytes=73440 union=1487248128 descriptor_offset=146880 residual=0
+E3_BIND dispatch=8 binding=3 guest=1502560448 logical_bytes=73440 union=1502560448 descriptor_offset=0 residual=0
+  cs image[0]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=0 int=1
+  cs image[1]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=8 cs=0x55433000 dims=(45,26,1) user0=0x5881bf flatbuf=ok
+E3_BIND dispatch=9 binding=0 guest=1327507968 logical_bytes=1152 union=1327507968 descriptor_offset=0 residual=0
+E3_BIND dispatch=9 binding=1 guest=1509684224 logical_bytes=146880 union=1509684224 descriptor_offset=0 residual=0
+E3_BIND dispatch=9 binding=2 guest=1524996544 logical_bytes=73440 union=1524996544 descriptor_offset=0 residual=0
+E3_BIND dispatch=9 binding=3 guest=1509904576 logical_bytes=10024560 union=1509904576 descriptor_offset=0 residual=0
+E3_BIND dispatch=9 binding=4 guest=1525071872 logical_bytes=128 union=1525071872 descriptor_offset=0 residual=0
+E3_BIND dispatch=9 binding=5 guest=1509684224 logical_bytes=146880 union=1509684224 descriptor_offset=0 residual=0
+  cs image[0]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=0 int=1
+  cs image[1]: base=0x59906000 2880x1632 fmt=1 tile=13 storage=1 int=1
+E3_DETILE_STRIPE base=1502633984 row=0 rows=1456 groups=65520 max_groups=65535
+E3_DETILE_STRIPE base=1502633984 row=1456 rows=176 groups=7920 max_groups=65535
+E3_IMAGE_INIT base=1502633984 width=2880 height=1632 pitch=2880 dfmt=1 nfmt=4 tile=13 captured_bytes=4700160 sha256=a602c22e14fc95fc16ca97c24deebdaa5238393b7235d1009363d80ec39134b5
+E3_SAMPLER_GATHER_ONLY dispatch=9 captured_mag=1 captured_min=1 captured_mip=2
+CS_DISPATCH dispatch=9 cs=0x56e34800 dims=(90,51,1) user0=0x583a07 flatbuf=ok
+E3_BIND dispatch=10 binding=0 guest=1327509184 logical_bytes=1152 union=1327509184 descriptor_offset=0 residual=0
+E3_BIND dispatch=10 binding=1 guest=1509831104 logical_bytes=73440 union=1509684224 descriptor_offset=146880 residual=0
+E3_BIND dispatch=10 binding=2 guest=1524996544 logical_bytes=73440 union=1524996544 descriptor_offset=0 residual=0
+E3_BIND dispatch=10 binding=3 guest=1519929136 logical_bytes=5067360 union=1519929136 descriptor_offset=0 residual=0
+E3_BIND dispatch=10 binding=4 guest=1525071872 logical_bytes=128 union=1525071872 descriptor_offset=0 residual=0
+E3_BIND dispatch=10 binding=5 guest=1509831104 logical_bytes=73440 union=1509684224 descriptor_offset=146880 residual=0
+  cs image[0]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=0 int=1
+  cs image[1]: base=0x59d81800 1440x816 fmt=3 tile=13 storage=1 int=1
+E3_DETILE_STRIPE base=1507334144 row=0 rows=816 groups=18360 max_groups=65535
+E3_IMAGE_INIT base=1507334144 width=1440 height=816 pitch=1440 dfmt=3 nfmt=4 tile=13 captured_bytes=2350080 sha256=141e9d1ead423fd919ceef78f66a15df59557b076510f7a96c7e8545ccf169f2
+CS_DISPATCH dispatch=10 cs=0x56e37d00 dims=(90,51,1) user0=0x5881bf flatbuf=ok
+E3_GPU_DONE
+E3_COMPLETE

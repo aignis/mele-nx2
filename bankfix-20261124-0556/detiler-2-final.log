@@ -1,0 +1,27 @@
+In file included from /home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/renderer/replay/shadps4/common/number_utils.cpp:4:
+/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/renderer/replay/shadps4/common/half.hpp:2975:63: warning: 'denorm_present' is deprecated [-Wdeprecated-declarations]
+ 2975 |                 static HALF_CONSTEXPR_CONST float_denorm_style has_denorm = denorm_present;
+      |                                                                             ^
+/usr/lib/llvm-19/bin/../include/c++/v1/limits:128:6: note: 'float_denorm_style' has been explicitly marked deprecated here
+  128 | enum _LIBCPP_DEPRECATED_IN_CXX23 float_denorm_style {
+      |      ^
+/usr/lib/llvm-19/bin/../include/c++/v1/__config:735:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX23'
+  735 | #    define _LIBCPP_DEPRECATED_IN_CXX23 _LIBCPP_DEPRECATED
+      |                                         ^
+/usr/lib/llvm-19/bin/../include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+In file included from /home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/renderer/replay/shadps4/common/number_utils.cpp:4:
+/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/renderer/replay/shadps4/common/half.hpp:2975:31: warning: 'float_denorm_style' is deprecated [-Wdeprecated-declarations]
+ 2975 |                 static HALF_CONSTEXPR_CONST float_denorm_style has_denorm = denorm_present;
+      |                                             ^
+/usr/lib/llvm-19/bin/../include/c++/v1/limits:128:6: note: 'float_denorm_style' has been explicitly marked deprecated here
+  128 | enum _LIBCPP_DEPRECATED_IN_CXX23 float_denorm_style {
+      |      ^
+/usr/lib/llvm-19/bin/../include/c++/v1/__config:735:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX23'
+  735 | #    define _LIBCPP_DEPRECATED_IN_CXX23 _LIBCPP_DEPRECATED
+      |                                         ^
+/usr/lib/llvm-19/bin/../include/c++/v1/__config:688:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+  688 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+      |                                                 ^
+2 warnings generated.

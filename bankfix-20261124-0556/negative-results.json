@@ -1,0 +1,26 @@
+[
+  {
+    "case": "buffer",
+    "omitted_guest_byte": "0x59ff509f",
+    "exit_code": 20,
+    "validation_messages": [],
+    "diagnostics": [
+      "E3_EXCEPTION guest address is outside captured ranges: 0x59fbf400+0x35ca0"
+    ],
+    "gpu_dispatches_recorded": 0,
+    "outputs": 0,
+    "pass": true
+  },
+  {
+    "case": "image",
+    "omitted_guest_byte": "0x572b65ff",
+    "exit_code": 20,
+    "validation_messages": [],
+    "diagnostics": [
+      "E3_EXCEPTION guest address is outside captured ranges: 0x56e3ae00+0x47b800"
+    ],
+    "gpu_dispatches_recorded": 0,
+    "outputs": 0,
+    "pass": true
+  }
+]

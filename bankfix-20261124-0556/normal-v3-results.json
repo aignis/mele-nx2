@@ -1,0 +1,378 @@
+[
+  {
+    "validation_messages": [],
+    "repeat": "A",
+    "stop": 9,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 11.669789187000333,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "-1",
+      "9"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256"
+    },
+    "files": [
+      {
+        "name": "plane-1480197888.bin",
+        "bytes": 4700160,
+        "sha256": "63467618aa72330a67b94e4fc5e1819593f7e094234f09333fefa4e9c0c378da"
+      },
+      {
+        "name": "plane-1484898048.bin",
+        "bytes": 2350080,
+        "sha256": "b3878b6df48f2f2842691f591e058c6632568934f2d3a0210f172fe2661956c2"
+      },
+      {
+        "name": "plane-1502633984.bin",
+        "bytes": 4700160,
+        "sha256": "7e997626186f1365ffe6dbbbe99d78280b8c3f014ff39806a61afacce8b872e8"
+      },
+      {
+        "name": "plane32-1502633984.bin",
+        "bytes": 18800640,
+        "sha256": "822f69337b47e0a7e6de4459fd397c78767f0ff21835d345dbd92e4185dd5c83"
+      },
+      {
+        "name": "plane32-1484898048.bin",
+        "bytes": 9400320,
+        "sha256": "050a7f132e2b28fdfe5fe7e96d9bc074db7055ddd127187607256fd3839487a5"
+      },
+      {
+        "name": "buffer-b5.bin",
+        "bytes": 146880,
+        "sha256": "9316eb5398136757b899ea27fcef9368c1e5dea6d00eb65accb7e456ab59e585"
+      },
+      {
+        "name": "plane32-1480197888.bin",
+        "bytes": 18800640,
+        "sha256": "cf569a6a4536bfc9f89cf3e61781e20990e2f3ecc40db921a03251bd2fca07df"
+      }
+    ]
+  },
+  {
+    "validation_messages": [],
+    "repeat": "A",
+    "stop": 10,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 13.614455680999981,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "-1",
+      "10"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256"
+    },
+    "files": [
+      {
+        "name": "plane-1480197888.bin",
+        "bytes": 4700160,
+        "sha256": "63467618aa72330a67b94e4fc5e1819593f7e094234f09333fefa4e9c0c378da"
+      },
+      {
+        "name": "plane-1484898048.bin",
+        "bytes": 2350080,
+        "sha256": "b3878b6df48f2f2842691f591e058c6632568934f2d3a0210f172fe2661956c2"
+      },
+      {
+        "name": "plane-1502633984.bin",
+        "bytes": 4700160,
+        "sha256": "7e997626186f1365ffe6dbbbe99d78280b8c3f014ff39806a61afacce8b872e8"
+      },
+      {
+        "name": "plane-1507334144.bin",
+        "bytes": 2350080,
+        "sha256": "eb4da3999a677335ab28accd71c4f91875b56838b1f7b244c590e5711784d42f"
+      },
+      {
+        "name": "plane32-1502633984.bin",
+        "bytes": 18800640,
+        "sha256": "822f69337b47e0a7e6de4459fd397c78767f0ff21835d345dbd92e4185dd5c83"
+      },
+      {
+        "name": "plane32-1484898048.bin",
+        "bytes": 9400320,
+        "sha256": "050a7f132e2b28fdfe5fe7e96d9bc074db7055ddd127187607256fd3839487a5"
+      },
+      {
+        "name": "buffer-b5.bin",
+        "bytes": 73440,
+        "sha256": "607ce9031c6675fc03fa97725cce2011932a3c375d16d93def27653d137b552b"
+      },
+      {
+        "name": "plane32-1507334144.bin",
+        "bytes": 9400320,
+        "sha256": "ceb044af78494b25826c8b34d3d470c964905a1b3c165dddd7fb6dcd3705c5c7"
+      },
+      {
+        "name": "plane32-1480197888.bin",
+        "bytes": 18800640,
+        "sha256": "cf569a6a4536bfc9f89cf3e61781e20990e2f3ecc40db921a03251bd2fca07df"
+      }
+    ]
+  },
+  {
+    "validation_messages": [],
+    "repeat": "A",
+    "stop": 11,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 13.610174408999683,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "-1",
+      "11"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256"
+    },
+    "files": [
+      {
+        "name": "plane-1480197888.bin",
+        "bytes": 4700160,
+        "sha256": "63467618aa72330a67b94e4fc5e1819593f7e094234f09333fefa4e9c0c378da"
+      },
+      {
+        "name": "buffer-b1.bin",
+        "bytes": 220320,
+        "sha256": "ef644be551edb2b21404077bd3636272da463b81aa811a55e999f19b0a5e3852"
+      },
+      {
+        "name": "plane-1484898048.bin",
+        "bytes": 2350080,
+        "sha256": "b3878b6df48f2f2842691f591e058c6632568934f2d3a0210f172fe2661956c2"
+      },
+      {
+        "name": "plane-1502633984.bin",
+        "bytes": 4700160,
+        "sha256": "7e997626186f1365ffe6dbbbe99d78280b8c3f014ff39806a61afacce8b872e8"
+      },
+      {
+        "name": "plane-1507334144.bin",
+        "bytes": 2350080,
+        "sha256": "eb4da3999a677335ab28accd71c4f91875b56838b1f7b244c590e5711784d42f"
+      },
+      {
+        "name": "plane32-1502633984.bin",
+        "bytes": 18800640,
+        "sha256": "822f69337b47e0a7e6de4459fd397c78767f0ff21835d345dbd92e4185dd5c83"
+      },
+      {
+        "name": "plane32-1484898048.bin",
+        "bytes": 9400320,
+        "sha256": "050a7f132e2b28fdfe5fe7e96d9bc074db7055ddd127187607256fd3839487a5"
+      },
+      {
+        "name": "plane32-1507334144.bin",
+        "bytes": 9400320,
+        "sha256": "ceb044af78494b25826c8b34d3d470c964905a1b3c165dddd7fb6dcd3705c5c7"
+      },
+      {
+        "name": "plane32-1480197888.bin",
+        "bytes": 18800640,
+        "sha256": "cf569a6a4536bfc9f89cf3e61781e20990e2f3ecc40db921a03251bd2fca07df"
+      }
+    ]
+  },
+  {
+    "validation_messages": [],
+    "repeat": "B",
+    "stop": 9,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 11.297992786000123,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "-1",
+      "9"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256"
+    },
+    "files": [
+      {
+        "name": "plane-1480197888.bin",
+        "bytes": 4700160,
+        "sha256": "63467618aa72330a67b94e4fc5e1819593f7e094234f09333fefa4e9c0c378da"
+      },
+      {
+        "name": "plane-1484898048.bin",
+        "bytes": 2350080,
+        "sha256": "b3878b6df48f2f2842691f591e058c6632568934f2d3a0210f172fe2661956c2"
+      },
+      {
+        "name": "plane-1502633984.bin",
+        "bytes": 4700160,
+        "sha256": "7e997626186f1365ffe6dbbbe99d78280b8c3f014ff39806a61afacce8b872e8"
+      },
+      {
+        "name": "plane32-1502633984.bin",
+        "bytes": 18800640,
+        "sha256": "822f69337b47e0a7e6de4459fd397c78767f0ff21835d345dbd92e4185dd5c83"
+      },
+      {
+        "name": "plane32-1484898048.bin",
+        "bytes": 9400320,
+        "sha256": "050a7f132e2b28fdfe5fe7e96d9bc074db7055ddd127187607256fd3839487a5"
+      },
+      {
+        "name": "buffer-b5.bin",
+        "bytes": 146880,
+        "sha256": "9316eb5398136757b899ea27fcef9368c1e5dea6d00eb65accb7e456ab59e585"
+      },
+      {
+        "name": "plane32-1480197888.bin",
+        "bytes": 18800640,
+        "sha256": "cf569a6a4536bfc9f89cf3e61781e20990e2f3ecc40db921a03251bd2fca07df"
+      }
+    ]
+  },
+  {
+    "validation_messages": [],
+    "repeat": "B",
+    "stop": 10,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 13.365217251000104,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "-1",
+      "10"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256"
+    },
+    "files": [
+      {
+        "name": "plane-1480197888.bin",
+        "bytes": 4700160,
+        "sha256": "63467618aa72330a67b94e4fc5e1819593f7e094234f09333fefa4e9c0c378da"
+      },
+      {
+        "name": "plane-1484898048.bin",
+        "bytes": 2350080,
+        "sha256": "b3878b6df48f2f2842691f591e058c6632568934f2d3a0210f172fe2661956c2"
+      },
+      {
+        "name": "plane-1502633984.bin",
+        "bytes": 4700160,
+        "sha256": "7e997626186f1365ffe6dbbbe99d78280b8c3f014ff39806a61afacce8b872e8"
+      },
+      {
+        "name": "plane-1507334144.bin",
+        "bytes": 2350080,
+        "sha256": "eb4da3999a677335ab28accd71c4f91875b56838b1f7b244c590e5711784d42f"
+      },
+      {
+        "name": "plane32-1502633984.bin",
+        "bytes": 18800640,
+        "sha256": "822f69337b47e0a7e6de4459fd397c78767f0ff21835d345dbd92e4185dd5c83"
+      },
+      {
+        "name": "plane32-1484898048.bin",
+        "bytes": 9400320,
+        "sha256": "050a7f132e2b28fdfe5fe7e96d9bc074db7055ddd127187607256fd3839487a5"
+      },
+      {
+        "name": "buffer-b5.bin",
+        "bytes": 73440,
+        "sha256": "607ce9031c6675fc03fa97725cce2011932a3c375d16d93def27653d137b552b"
+      },
+      {
+        "name": "plane32-1507334144.bin",
+        "bytes": 9400320,
+        "sha256": "ceb044af78494b25826c8b34d3d470c964905a1b3c165dddd7fb6dcd3705c5c7"
+      },
+      {
+        "name": "plane32-1480197888.bin",
+        "bytes": 18800640,
+        "sha256": "cf569a6a4536bfc9f89cf3e61781e20990e2f3ecc40db921a03251bd2fca07df"
+      }
+    ]
+  },
+  {
+    "validation_messages": [],
+    "repeat": "B",
+    "stop": 11,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 14.265125496999644,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "-1",
+      "11"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256"
+    },
+    "files": [
+      {
+        "name": "plane-1480197888.bin",
+        "bytes": 4700160,
+        "sha256": "63467618aa72330a67b94e4fc5e1819593f7e094234f09333fefa4e9c0c378da"
+      },
+      {
+        "name": "buffer-b1.bin",
+        "bytes": 220320,
+        "sha256": "ef644be551edb2b21404077bd3636272da463b81aa811a55e999f19b0a5e3852"
+      },
+      {
+        "name": "plane-1484898048.bin",
+        "bytes": 2350080,
+        "sha256": "b3878b6df48f2f2842691f591e058c6632568934f2d3a0210f172fe2661956c2"
+      },
+      {
+        "name": "plane-1502633984.bin",
+        "bytes": 4700160,
+        "sha256": "7e997626186f1365ffe6dbbbe99d78280b8c3f014ff39806a61afacce8b872e8"
+      },
+      {
+        "name": "plane-1507334144.bin",
+        "bytes": 2350080,
+        "sha256": "eb4da3999a677335ab28accd71c4f91875b56838b1f7b244c590e5711784d42f"
+      },
+      {
+        "name": "plane32-1502633984.bin",
+        "bytes": 18800640,
+        "sha256": "822f69337b47e0a7e6de4459fd397c78767f0ff21835d345dbd92e4185dd5c83"
+      },
+      {
+        "name": "plane32-1484898048.bin",
+        "bytes": 9400320,
+        "sha256": "050a7f132e2b28fdfe5fe7e96d9bc074db7055ddd127187607256fd3839487a5"
+      },
+      {
+        "name": "plane32-1507334144.bin",
+        "bytes": 9400320,
+        "sha256": "ceb044af78494b25826c8b34d3d470c964905a1b3c165dddd7fb6dcd3705c5c7"
+      },
+      {
+        "name": "plane32-1480197888.bin",
+        "bytes": 18800640,
+        "sha256": "cf569a6a4536bfc9f89cf3e61781e20990e2f3ecc40db921a03251bd2fca07df"
+      }
+    ]
+  }
+]
