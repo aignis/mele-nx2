@@ -1,0 +1,1845 @@
+{
+  "instant": {
+    "primary_first30s_after_first_flip": {
+      "available": true,
+      "complete": true,
+      "seconds": 30,
+      "flips": 3,
+      "owner_distribution": {
+        "0x12/1/17": 1,
+        "0x8000000000000012/1/17": 29
+      }
+    },
+    "flips": 3,
+    "first_flip_s": 12.520524,
+    "last_flip_s": 12.87419,
+    "interflip_max_s": 0.19326399999999921,
+    "run_seconds": 43.13062765700033,
+    "stop": [
+      [
+        "FLIP_STALL_30S",
+        "42.885488",
+        "3",
+        "3",
+        "30.011298"
+      ]
+    ],
+    "owner_samples": 42,
+    "owner_distribution": {
+      "0x0/0/-2": 11,
+      "0x12/1/17": 2,
+      "0x8000000000000012/1/17": 29
+    },
+    "owner_incoherent": 0,
+    "ring_samples": 42,
+    "ring_candidates": [
+      {
+        "begin_ns": "4341703702743",
+        "end_ns": "4341704172449",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4342703630154",
+        "end_ns": "4342703745462",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4343703598515",
+        "end_ns": "4343703700440",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4344703602494",
+        "end_ns": "4344703706612",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4345703601178",
+        "end_ns": "4345703705229",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4346703661510",
+        "end_ns": "4346703763078",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4347703605710",
+        "end_ns": "4347703702281",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4348703601246",
+        "end_ns": "4348703686832",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4349703603695",
+        "end_ns": "4349703709578",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4350703607391",
+        "end_ns": "4350703953143",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4351703683775",
+        "end_ns": "4351704039613",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4352703861492",
+        "end_ns": "4352706134532",
+        "usable": true,
+        "availability_candidate_u32": 456704,
+        "availability_candidate_i32": 456704,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4353704227855",
+        "end_ns": "4353705253798",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4354703609558",
+        "end_ns": "4354704002368",
+        "usable": true,
+        "availability_candidate_u32": 458752,
+        "availability_candidate_i32": 458752,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4355704649802",
+        "end_ns": "4355706127128",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4356703765109",
+        "end_ns": "4356703964438",
+        "usable": true,
+        "availability_candidate_u32": 458752,
+        "availability_candidate_i32": 458752,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4357703618844",
+        "end_ns": "4357703968815",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4358703607677",
+        "end_ns": "4358703844599",
+        "usable": true,
+        "availability_candidate_u32": 456704,
+        "availability_candidate_i32": 456704,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4359703615581",
+        "end_ns": "4359704158103",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4360703666863",
+        "end_ns": "4360704458011",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4361703605564",
+        "end_ns": "4361704182975",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4362703624650",
+        "end_ns": "4362704240068",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4363703708667",
+        "end_ns": "4363704128020",
+        "usable": true,
+        "availability_candidate_u32": 456704,
+        "availability_candidate_i32": 456704,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4364703603661",
+        "end_ns": "4364704566565",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4365703660663",
+        "end_ns": "4365703843553",
+        "usable": true,
+        "availability_candidate_u32": 458752,
+        "availability_candidate_i32": 458752,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4366703664153",
+        "end_ns": "4366704462895",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4367703735037",
+        "end_ns": "4367704384020",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4368703600257",
+        "end_ns": "4368703801547",
+        "usable": true,
+        "availability_candidate_u32": 456704,
+        "availability_candidate_i32": 456704,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4369703601951",
+        "end_ns": "4369703970522",
+        "usable": true,
+        "availability_candidate_u32": 456704,
+        "availability_candidate_i32": 456704,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4370703597081",
+        "end_ns": "4370704374401",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4371703980757",
+        "end_ns": "4371704331208",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4372706298939",
+        "end_ns": "4372706519669",
+        "usable": true,
+        "availability_candidate_u32": 452608,
+        "availability_candidate_i32": 452608,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4373703939714",
+        "end_ns": "4373704116574",
+        "usable": true,
+        "availability_candidate_u32": 456704,
+        "availability_candidate_i32": 456704,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4374703625058",
+        "end_ns": "4374703803281",
+        "usable": true,
+        "availability_candidate_u32": 458752,
+        "availability_candidate_i32": 458752,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4375703626107",
+        "end_ns": "4375703808745",
+        "usable": true,
+        "availability_candidate_u32": 450560,
+        "availability_candidate_i32": 450560,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4376703781070",
+        "end_ns": "4376703958258",
+        "usable": true,
+        "availability_candidate_u32": 458752,
+        "availability_candidate_i32": 458752,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4377703628828",
+        "end_ns": "4377704082644",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4378703679290",
+        "end_ns": "4378704008463",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4379703624546",
+        "end_ns": "4379703808459",
+        "usable": true,
+        "availability_candidate_u32": 458752,
+        "availability_candidate_i32": 458752,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4380703622272",
+        "end_ns": "4380703799919",
+        "usable": true,
+        "availability_candidate_u32": 458752,
+        "availability_candidate_i32": 458752,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4381703614170",
+        "end_ns": "4381703948899",
+        "usable": true,
+        "availability_candidate_u32": 458752,
+        "availability_candidate_i32": 458752,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4382703620306",
+        "end_ns": "4382703796698",
+        "usable": true,
+        "availability_candidate_u32": 456704,
+        "availability_candidate_i32": 456704,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      }
+    ],
+    "saved_threshold_samples": [
+      {
+        "capture_ns": "4352715420596",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4353707573838",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4354706826588",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4355708520639",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4356704788341",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4357705251479",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4358704483377",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4359705356118",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4360705353044",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4361705475701",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4362705261292",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4363705308789",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4364705352275",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4365704515638",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4366705202411",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4367705380259",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4368704422737",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4369704645512",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4370705259757",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4371705605938",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4372710992322",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4373705034350",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4374706174371",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4375704764594",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4376704743981",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4377705700819",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4378705404430",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4379704787630",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4380704637114",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4381705218610",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      },
+      {
+        "capture_ns": "4382704600460",
+        "slot": "17",
+        "fp": "0x71ffd88",
+        "address": "0x71ffd48",
+        "threshold0": "0x6a800",
+        "threshold1": "0x6a800",
+        "pair_equal": "1",
+        "frame_pair_equal": "1",
+        "atomic_snapshot": "0"
+      }
+    ],
+    "cadence": {
+      "0": {
+        "snapshot": {
+          "mono_ns": "4382703796698",
+          "port_index": "0",
+          "coherent": "1",
+          "seq": "123270",
+          "handle": "0x20000000",
+          "opens": "1",
+          "valid": "1",
+          "frames": "256",
+          "rate": "48000",
+          "channels": "8",
+          "sample_bytes": "2",
+          "started": "30817",
+          "completed": "30817",
+          "errors": "0",
+          "drains": "0",
+          "batches": "0",
+          "inflight": "0",
+          "submitted_frames": "7889152",
+          "first_begin_ns": "4352302402853",
+          "last_begin_ns": "4382701982036",
+          "first_end_ns": "4352302546973",
+          "last_end_ns": "4382701983978",
+          "service_sum_ns": "64642561",
+          "service_max_ns": "144120",
+          "gap_min_ns": "49855",
+          "gap_max_ns": "45412179",
+          "gaps_lt1_lt4_lt8_lt16_lt32_lt100_ge100_ms": "16979,13621,155,22,30,9,0",
+          "last_result": "0x800",
+          "atomic_snapshot": "0"
+        },
+        "grain_comparable": true,
+        "completion_gap_mean_ns": 986482.2496430426,
+        "service_mean_ns": 2097.626667099328,
+        "expected_grain_ns": 5333334,
+        "submitted_frames": 7889152,
+        "note": "per-open epoch; submission/call timing, not physical playback; service excludes entry wait for existing io_lock"
+      }
+    },
+    "audio_metric_dropped": 0,
+    "audio_unusable": 0,
+    "scope": "sampled endpoints only; do not infer continuous ownership or cause from one sample"
+  },
+  "paced": {
+    "primary_first30s_after_first_flip": {
+      "available": true,
+      "complete": true,
+      "seconds": 30,
+      "flips": 193,
+      "owner_distribution": {
+        "0x0/0/-2": 30
+      }
+    },
+    "flips": 547,
+    "first_flip_s": 12.062203,
+    "last_flip_s": 90.093596,
+    "interflip_max_s": 0.5018830000000065,
+    "run_seconds": 90.32978984700003,
+    "stop": [
+      [
+        "BUDGET",
+        "90.098361",
+        "547",
+        "547",
+        "0.004765"
+      ]
+    ],
+    "owner_samples": 90,
+    "owner_distribution": {
+      "0x0/0/-2": 90
+    },
+    "owner_incoherent": 0,
+    "ring_samples": 90,
+    "ring_candidates": [
+      {
+        "begin_ns": "4390237102825",
+        "end_ns": "4390237377718",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4391237017521",
+        "end_ns": "4391237128297",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4392237165422",
+        "end_ns": "4392237248803",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4393236990220",
+        "end_ns": "4393237409387",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4394236988228",
+        "end_ns": "4394237093896",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4395237006692",
+        "end_ns": "4395237110853",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4396236989773",
+        "end_ns": "4396237081797",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4397236994482",
+        "end_ns": "4397237088576",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4398236998517",
+        "end_ns": "4398237091250",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 0,
+        "candidate_loop": true,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4399237028495",
+        "end_ns": "4399237195232",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4400239648130",
+        "end_ns": "4400239968234",
+        "usable": true,
+        "availability_candidate_u32": 0,
+        "availability_candidate_i32": 0,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": false,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4401238437257",
+        "end_ns": "4401242779152",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4402236990473",
+        "end_ns": "4402237482614",
+        "usable": true,
+        "availability_candidate_u32": 432128,
+        "availability_candidate_i32": 432128,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4403237070041",
+        "end_ns": "4403237392240",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4404236991299",
+        "end_ns": "4404237325844",
+        "usable": true,
+        "availability_candidate_u32": 438272,
+        "availability_candidate_i32": 438272,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4405252215063",
+        "end_ns": "4405252700806",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4406280253713",
+        "end_ns": "4406280758960",
+        "usable": true,
+        "availability_candidate_u32": 432128,
+        "availability_candidate_i32": 432128,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4407237009299",
+        "end_ns": "4407238498261",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4408236990940",
+        "end_ns": "4408237328209",
+        "usable": true,
+        "availability_candidate_u32": 436224,
+        "availability_candidate_i32": 436224,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4409236988279",
+        "end_ns": "4409237325838",
+        "usable": true,
+        "availability_candidate_u32": 430080,
+        "availability_candidate_i32": 430080,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4410237074634",
+        "end_ns": "4410237422635",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4411237022748",
+        "end_ns": "4411237416962",
+        "usable": true,
+        "availability_candidate_u32": 436224,
+        "availability_candidate_i32": 436224,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4412256763330",
+        "end_ns": "4412257433289",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4413237026253",
+        "end_ns": "4413237208298",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4414236994459",
+        "end_ns": "4414237333145",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4415248695366",
+        "end_ns": "4415249021041",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4416236996538",
+        "end_ns": "4416237324038",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4417259809395",
+        "end_ns": "4417260167401",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4418237071092",
+        "end_ns": "4418237410222",
+        "usable": true,
+        "availability_candidate_u32": 430080,
+        "availability_candidate_i32": 430080,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4419237125142",
+        "end_ns": "4419237625155",
+        "usable": true,
+        "availability_candidate_u32": 430080,
+        "availability_candidate_i32": 430080,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4420236992503",
+        "end_ns": "4420237172105",
+        "usable": true,
+        "availability_candidate_u32": 436224,
+        "availability_candidate_i32": 436224,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4421269579732",
+        "end_ns": "4421270265030",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4422237505063",
+        "end_ns": "4422237902527",
+        "usable": true,
+        "availability_candidate_u32": 432128,
+        "availability_candidate_i32": 432128,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4423240393405",
+        "end_ns": "4423240734760",
+        "usable": true,
+        "availability_candidate_u32": 430080,
+        "availability_candidate_i32": 430080,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4424237017595",
+        "end_ns": "4424237204480",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4425237076126",
+        "end_ns": "4425237252660",
+        "usable": true,
+        "availability_candidate_u32": 430080,
+        "availability_candidate_i32": 430080,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4426237000039",
+        "end_ns": "4426237164359",
+        "usable": true,
+        "availability_candidate_u32": 430080,
+        "availability_candidate_i32": 430080,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4427238015133",
+        "end_ns": "4427238196147",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4428237669228",
+        "end_ns": "4428238022923",
+        "usable": true,
+        "availability_candidate_u32": 432128,
+        "availability_candidate_i32": 432128,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4429237083742",
+        "end_ns": "4429237450526",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4430236999769",
+        "end_ns": "4430237175284",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4431237019764",
+        "end_ns": "4431237193348",
+        "usable": true,
+        "availability_candidate_u32": 438272,
+        "availability_candidate_i32": 438272,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4432237015425",
+        "end_ns": "4432237245449",
+        "usable": true,
+        "availability_candidate_u32": 432128,
+        "availability_candidate_i32": 432128,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4433237021174",
+        "end_ns": "4433237207818",
+        "usable": true,
+        "availability_candidate_u32": 430080,
+        "availability_candidate_i32": 430080,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4434237015368",
+        "end_ns": "4434237211703",
+        "usable": true,
+        "availability_candidate_u32": 438272,
+        "availability_candidate_i32": 438272,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4435236993161",
+        "end_ns": "4435237172451",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4436237016818",
+        "end_ns": "4436237185943",
+        "usable": true,
+        "availability_candidate_u32": 430080,
+        "availability_candidate_i32": 430080,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4437257526948",
+        "end_ns": "4437258256596",
+        "usable": true,
+        "availability_candidate_u32": 438272,
+        "availability_candidate_i32": 438272,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4438269726049",
+        "end_ns": "4438270145559",
+        "usable": true,
+        "availability_candidate_u32": 432128,
+        "availability_candidate_i32": 432128,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4439245104263",
+        "end_ns": "4439245449648",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4440237254557",
+        "end_ns": "4440237746057",
+        "usable": true,
+        "availability_candidate_u32": 438272,
+        "availability_candidate_i32": 438272,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4441239426484",
+        "end_ns": "4441240316534",
+        "usable": true,
+        "availability_candidate_u32": 432128,
+        "availability_candidate_i32": 432128,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4442253074623",
+        "end_ns": "4442253400564",
+        "usable": true,
+        "availability_candidate_u32": 438272,
+        "availability_candidate_i32": 438272,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4443261673818",
+        "end_ns": "4443262096564",
+        "usable": true,
+        "availability_candidate_u32": 438272,
+        "availability_candidate_i32": 438272,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4444237002593",
+        "end_ns": "4444237344800",
+        "usable": true,
+        "availability_candidate_u32": 430080,
+        "availability_candidate_i32": 430080,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4445247752680",
+        "end_ns": "4445247944341",
+        "usable": true,
+        "availability_candidate_u32": 432128,
+        "availability_candidate_i32": 432128,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4446237203708",
+        "end_ns": "4446238888830",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4447267951350",
+        "end_ns": "4447269363673",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4448265319135",
+        "end_ns": "4448265667557",
+        "usable": true,
+        "availability_candidate_u32": 436224,
+        "availability_candidate_i32": 436224,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4449237137184",
+        "end_ns": "4449237473436",
+        "usable": true,
+        "availability_candidate_u32": 436224,
+        "availability_candidate_i32": 436224,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4450237019248",
+        "end_ns": "4450237204080",
+        "usable": true,
+        "availability_candidate_u32": 432128,
+        "availability_candidate_i32": 432128,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4451237916526",
+        "end_ns": "4451238505399",
+        "usable": true,
+        "availability_candidate_u32": 432128,
+        "availability_candidate_i32": 432128,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4452237172624",
+        "end_ns": "4452237513329",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4453267061109",
+        "end_ns": "4453267390212",
+        "usable": true,
+        "availability_candidate_u32": 438272,
+        "availability_candidate_i32": 438272,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4454237124273",
+        "end_ns": "4454237498411",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4455238026411",
+        "end_ns": "4455238830292",
+        "usable": true,
+        "availability_candidate_u32": 430080,
+        "availability_candidate_i32": 430080,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4456237326958",
+        "end_ns": "4456237704832",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4457258165465",
+        "end_ns": "4457258677380",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4458237152398",
+        "end_ns": "4458237490007",
+        "usable": true,
+        "availability_candidate_u32": 432128,
+        "availability_candidate_i32": 432128,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4459237143270",
+        "end_ns": "4459237501431",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4460251124911",
+        "end_ns": "4460251950290",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4461237401691",
+        "end_ns": "4461238357616",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4462262038782",
+        "end_ns": "4462262376662",
+        "usable": true,
+        "availability_candidate_u32": 432128,
+        "availability_candidate_i32": 432128,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4463265216542",
+        "end_ns": "4463265705625",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4464239592806",
+        "end_ns": "4464240058248",
+        "usable": true,
+        "availability_candidate_u32": 438272,
+        "availability_candidate_i32": 438272,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4465247358054",
+        "end_ns": "4465247764545",
+        "usable": true,
+        "availability_candidate_u32": 432128,
+        "availability_candidate_i32": 432128,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4466237025588",
+        "end_ns": "4466237575881",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4467277738438",
+        "end_ns": "4467278381736",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4468237163656",
+        "end_ns": "4468237695614",
+        "usable": true,
+        "availability_candidate_u32": 436224,
+        "availability_candidate_i32": 436224,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4469237439148",
+        "end_ns": "4469237932115",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4470241230885",
+        "end_ns": "4470241885836",
+        "usable": true,
+        "availability_candidate_u32": 430080,
+        "availability_candidate_i32": 430080,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4471262987079",
+        "end_ns": "4471265604508",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4472237172299",
+        "end_ns": "4472237358596",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4473237226058",
+        "end_ns": "4473237662383",
+        "usable": true,
+        "availability_candidate_u32": 436224,
+        "availability_candidate_i32": 436224,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4474255908712",
+        "end_ns": "4474256442325",
+        "usable": false,
+        "reason": "changed_endpoints"
+      },
+      {
+        "begin_ns": "4475268842551",
+        "end_ns": "4475269493784",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4476247399661",
+        "end_ns": "4476248126506",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4477247231563",
+        "end_ns": "4477247561439",
+        "usable": true,
+        "availability_candidate_u32": 436224,
+        "availability_candidate_i32": 436224,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": true,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4478241746916",
+        "end_ns": "4478242088025",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      },
+      {
+        "begin_ns": "4479248477559",
+        "end_ns": "4479249356450",
+        "usable": true,
+        "availability_candidate_u32": 434176,
+        "availability_candidate_i32": 434176,
+        "threshold_from_current_channels_i32": 436224,
+        "candidate_loop": false,
+        "numeric_invariants": true,
+        "note": "x86 32-bit arithmetic; candidate from asynchronous fields, saved callback threshold is separate"
+      }
+    ],
+    "saved_threshold_samples": [],
+    "cadence": {
+      "0": {
+        "snapshot": {
+          "mono_ns": "4479249356450",
+          "port_index": "0",
+          "coherent": "1",
+          "seq": "51928",
+          "handle": "0x20000000",
+          "opens": "1",
+          "valid": "1",
+          "frames": "256",
+          "rate": "48000",
+          "channels": "8",
+          "sample_bytes": "2",
+          "started": "12982",
+          "completed": "12981",
+          "errors": "0",
+          "drains": "0",
+          "batches": "0",
+          "inflight": "1",
+          "submitted_frames": "3323136",
+          "first_begin_ns": "4400663759629",
+          "last_begin_ns": "4479247119817",
+          "first_end_ns": "4400663912320",
+          "last_end_ns": "4479247037868",
+          "service_sum_ns": "71943832704",
+          "service_max_ns": "27738411",
+          "gap_min_ns": "5330988",
+          "gap_max_ns": "47491862",
+          "gaps_lt1_lt4_lt8_lt16_lt32_lt100_ge100_ms": "0,0,11990,812,162,16,0",
+          "last_result": "0x800",
+          "atomic_snapshot": "0"
+        },
+        "grain_comparable": true,
+        "completion_gap_mean_ns": 6054169.918952234,
+        "service_mean_ns": 5542241.175872429,
+        "expected_grain_ns": 5333334,
+        "submitted_frames": 3323136,
+        "note": "per-open epoch; submission/call timing, not physical playback; service excludes entry wait for existing io_lock"
+      }
+    },
+    "audio_metric_dropped": 0,
+    "audio_unusable": 0,
+    "scope": "sampled endpoints only; do not infer continuous ownership or cause from one sample"
+  }
+}

@@ -1,0 +1,9 @@
+2026-11-24T05:18:21.600920714Z
+python3 /home/icasula/e1-step3b-audio-ab/scripts/e1_native_owner_run.py --binary /home/icasula/e1-step3b-audio-control-20261124/build-sink/lift-host --image /home/icasula/e1-step3b-sema-diag/game-gate/guest_image.bin --output /home/icasula/e1-step3b-audio-control-20261124/run-instant --seconds 90 --ring-base 0x2675aa8 --ring-channels 0x2675a98 --callback-return 0x5f0cd8 --threshold-back 0x40 --audio-backpressure 0
+instant_rc=0
+2026-11-24T05:19:12.586379663Z
+pgrep: pattern that searches for process name longer than 15 characters will result in zero matches
+Try `pgrep -f' option to match against the complete command line.
+python3 /home/icasula/e1-step3b-audio-ab/scripts/e1_native_owner_run.py --binary /home/icasula/e1-step3b-audio-control-20261124/build-sink/lift-host --image /home/icasula/e1-step3b-sema-diag/game-gate/guest_image.bin --output /home/icasula/e1-step3b-audio-control-20261124/run-paced --seconds 90 --ring-base 0x2675aa8 --ring-channels 0x2675a98 --callback-return 0x5f0cd8 --threshold-back 0x40 --audio-backpressure 1
+paced_rc=0
+2026-11-24T05:20:51.975172443Z
