@@ -1,0 +1,24 @@
+{
+  "t8_oom_diag.cpp": {
+    "source_commit": "053c7d1fe8da608de5ca8169c782d60561630d96",
+    "sha256": "3f4b8b0d75842965c902a7e066dad9b694b7576e2c262740e5cd70dda1dcd084",
+    "byte_identical": true
+  },
+  "t8_oom_diag.h": {
+    "source_commit": "053c7d1fe8da608de5ca8169c782d60561630d96",
+    "sha256": "25359f6f23730fab7a9d3a610d6a79f2aae6f66875fd06872b2cf19d4e0e8ca9",
+    "byte_identical": true
+  },
+  "switch-vk_instance.o": {
+    "sha256": "76ed821885e11ed0d1f4144d9f47f5edf176c2f66ea09dfce4cbca2e28dc1e02"
+  },
+  "switch-buffer.o": {
+    "sha256": "00bd318521d154ce27875a19fa13a9a82139385a2ba2833359cf3a431643907e"
+  },
+  "host-buffer.o": {
+    "sha256": "71fa57409f1adda16c55f6de21874aaf7bcaa84d7bbadffbb071eefa0a665a31"
+  },
+  "host-vk_instance.o": {
+    "sha256": "3fbcf7d70871a6430a976d577070fb297ecc4523fa3b89ea155f1f53e307a476"
+  }
+}

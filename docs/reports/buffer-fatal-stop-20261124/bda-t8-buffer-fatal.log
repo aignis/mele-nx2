@@ -1,0 +1,1 @@
+T8_BUFFER_FATAL schema=1 build=0123456789abcdef0123456789abcdef run=11111111111111112222222222222222 tick=42605563751480 cause=bda_zero vk_result_available=0 size=4096 fresh_allocation_released=1 ownership_published=0 allocation_retries=0 stop=abort

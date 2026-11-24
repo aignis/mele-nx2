@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-buffer-fatal-final-20261124/real-objects/fatal-switch.a",
+  "bytes": 1108134,
+  "sha256": "0ced33c56baca0e6d9494694f26c4e5e1df7b843e7326d1921b41a5b26f5a517",
+  "member_count": 2,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

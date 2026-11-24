@@ -1,0 +1,62 @@
+[
+  {
+    "attempts": 1,
+    "queries": 0,
+    "destroys": 0,
+    "returned": 0,
+    "published": 0,
+    "used": 0,
+    "sync_attempts": 3,
+    "sync_completed": 2,
+    "empty_at_stop": 1,
+    "live": 0,
+    "variant": "fixed",
+    "cause": "vma",
+    "rc": -6
+  },
+  {
+    "attempts": 1,
+    "queries": 1,
+    "destroys": 1,
+    "returned": 0,
+    "published": 0,
+    "used": 0,
+    "sync_attempts": 2,
+    "sync_completed": 1,
+    "empty_at_stop": 1,
+    "live": 0,
+    "variant": "fixed",
+    "cause": "bda",
+    "rc": -6
+  },
+  {
+    "attempts": 1,
+    "queries": 0,
+    "destroys": 0,
+    "returned": 1,
+    "published": 1,
+    "used": 1,
+    "sync_attempts": 0,
+    "sync_completed": 0,
+    "empty_at_stop": 0,
+    "live": 0,
+    "variant": "negative-a513",
+    "cause": "vma",
+    "rc": 0
+  },
+  {
+    "attempts": 1,
+    "queries": 1,
+    "destroys": 1,
+    "returned": 1,
+    "published": 1,
+    "used": 1,
+    "sync_attempts": 0,
+    "sync_completed": 0,
+    "empty_at_stop": 0,
+    "live": 0,
+    "variant": "negative-a513",
+    "cause": "bda",
+    "rc": 0
+  }
+]

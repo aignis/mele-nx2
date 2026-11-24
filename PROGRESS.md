@@ -2532,3 +2532,10 @@ E3 Switch2 glslang TLS fix (2026-11-23):out/wt-e3-t8b-tlsfix/dist/libshadps4_vid
 0 forbidden instructions;whole-archive link bank nm -u empty. All46 glslang commands
 retain Switch2 soft/local-exec TLS flags. Ready for E2 official relink,no FTP.
 Details:docs/t8b-switch2-tls-fix.md;evidence:out/e3-t8b-tlsfix-library-20261123.
+
+
+2026-11-24 E1 isolated UniqueBuffer fail-stop on a51363f2 (#604).
+- Separate t8_unique_buffer_fatal_overlay composes pristine 053c7d1f OOM sink; actual VMA result + fsync + abort; BDA zero releases fresh allocation once, own cause without fabricated VkResult, fsync + abort. Initialize allocation to null without layout change.
+- Separate injected processes: VMA -1 attempts=1/destroy=0/fsync=2, BDA attempts=1/query=1/destroy=1/fsync=1; SIGABRT, no return/post-call publication/use, ownership empty, live=0. Short writes/EINTR included; journals readable by parent after death. Original G3 negative returns in both cases.
+- Actual buffer.cpp/vk_instance.cpp host compilation PASS; devkitA64 O2 2-object ISA PASS (0 MRS TPIDR_EL0). Evidence docs/reports/buffer-fatal-stop-20261124; bank /home/icasula/e1-buffer-fatal-final-20261124.
+- Component injection uses real generated methods and mock VMA/BDA, synthetic bank session IDs; no global GPU SlotId claim. Full bank provenance/map/ELF #426/#574 is next separate deliverable; E2 must verify Switch composition/persistence. No GC-policy, NRO, integration or Windows edits.
