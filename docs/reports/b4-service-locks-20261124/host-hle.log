@@ -1,0 +1,68 @@
+LIFT_YIELD_QUOTA 4096
+LIFT_THREAD created slot=0 fn=0x80
+HOST_THREAD_EVENT n=1 kind=created slot=0 aux=128
+LIFT_THREAD created slot=1 fn=0x80
+HOST_THREAD_EVENT n=2 kind=created slot=1 aux=128
+LIFT_THREAD created slot=2 fn=0x80
+HOST_THREAD_EVENT n=3 kind=created slot=2 aux=128
+LIFT_THREAD created slot=3 fn=0x80
+HOST_THREAD_EVENT n=4 kind=created slot=3 aux=128
+LIFT_THREAD created slot=4 fn=0x80
+HOST_THREAD_EVENT n=5 kind=created slot=4 aux=128
+LIFT_THREAD created slot=5 fn=0x80
+HOST_THREAD_EVENT n=6 kind=created slot=5 aux=128
+LIFT_THREAD created slot=6 fn=0x80
+HOST_THREAD_EVENT n=7 kind=created slot=6 aux=128
+LIFT_THREAD created slot=7 fn=0x80
+HOST_THREAD_EVENT n=8 kind=created slot=7 aux=128
+LIFT_THREAD created slot=8 fn=0x80
+HOST_THREAD_EVENT n=9 kind=created slot=8 aux=128
+LIFT_THREAD created slot=9 fn=0x80
+HOST_THREAD_EVENT n=10 kind=created slot=9 aux=128
+LIFT_THREAD created slot=10 fn=0x80
+HOST_THREAD_EVENT n=11 kind=created slot=10 aux=128
+LIFT_THREAD created slot=11 fn=0x80
+HOST_THREAD_EVENT n=12 kind=created slot=11 aux=128
+LIFT_THREAD created slot=12 fn=0x80
+HOST_THREAD_EVENT n=13 kind=created slot=12 aux=128
+LIFT_THREAD created slot=13 fn=0x80
+HOST_THREAD_EVENT n=14 kind=created slot=13 aux=128
+LIFT_THREAD created slot=14 fn=0x80
+HOST_THREAD_EVENT n=15 kind=created slot=14 aux=128
+LIFT_THREAD created slot=15 fn=0x80
+HOST_THREAD_EVENT n=16 kind=created slot=15 aux=128
+LIFT_THREAD created slot=16 fn=0x80
+HOST_THREAD_EVENT n=17 kind=created slot=16 aux=128
+LIFT_THREAD created slot=17 fn=0x80
+HOST_THREAD_EVENT n=18 kind=created slot=17 aux=128
+LIFT_THREAD created slot=18 fn=0x80
+HOST_THREAD_EVENT n=19 kind=created slot=18 aux=128
+LIFT_THREAD created slot=19 fn=0x80
+HOST_THREAD_EVENT n=20 kind=created slot=19 aux=128
+LIFT_THREAD created slot=20 fn=0x80
+HOST_THREAD_EVENT n=21 kind=created slot=20 aux=128
+LIFT_THREAD created slot=21 fn=0x80
+HOST_THREAD_EVENT n=22 kind=created slot=21 aux=128
+LIFT_THREAD created slot=22 fn=0x80
+HOST_THREAD_EVENT n=23 kind=created slot=22 aux=128
+LIFT_THREAD created slot=23 fn=0x80
+HOST_THREAD_EVENT n=24 kind=created slot=23 aux=128
+LIFT_THREAD created slot=24 fn=0x80
+HOST_THREAD_EVENT n=25 kind=created slot=24 aux=128
+LIFT_THREAD created slot=25 fn=0x80
+HOST_THREAD_EVENT n=26 kind=created slot=25 aux=128
+LIFT_THREAD created slot=26 fn=0x80
+HOST_THREAD_EVENT n=27 kind=created slot=26 aux=128
+LIFT_THREAD created slot=27 fn=0x80
+HOST_THREAD_EVENT n=28 kind=created slot=27 aux=128
+LIFT_THREAD created slot=28 fn=0x80
+HOST_THREAD_EVENT n=29 kind=created slot=28 aux=128
+LIFT_THREAD created slot=29 fn=0x80
+HOST_THREAD_EVENT n=30 kind=created slot=29 aux=128
+LIFT_THREAD created slot=30 fn=0x80
+HOST_THREAD_EVENT n=31 kind=created slot=30 aux=128
+LIFT_THREAD created slot=31 fn=0x80
+HOST_THREAD_EVENT n=32 kind=created slot=31 aux=128
+LIFT_THREAD created slot=32 fn=0x80
+HOST_THREAD_EVENT n=33 kind=created slot=32 aux=128
+B4 HLE PASS once race + retry + unlocked reentrant callback + 8000 unique requests + atomic trace limit + classification

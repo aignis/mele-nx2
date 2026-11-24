@@ -10,6 +10,46 @@ _Thread_local unsigned lift_sync_depth;
 _Thread_local const LiftMutex *lift_sync_stack[16];
 #endif
 
+#ifdef LIFT_SYNC_CHECKS
+#include <stdio.h>
+#ifndef __SWITCH__
+#include <unistd.h>
+#include <sys/syscall.h>
+#endif
+uint64_t lift_service_tid(void){
+ static _Thread_local uint64_t tid;
+ if(!tid){
+#ifdef __SWITCH__
+  if(R_FAILED(svcGetThreadId(&tid,CUR_THREAD_HANDLE)))abort();
+#else
+  long id=syscall(SYS_gettid);if(id<=0)abort();tid=(uint64_t)id;
+#endif
+  if(!tid)abort();
+ }return tid;
+}
+static void owner_fail(const char* name,uint64_t owner,uint64_t actual){
+ fprintf(stderr,"LIFT_SERVICE_OWNER_CONFLICT service=%s owner=%llu actual=%llu\n",name?name:"unnamed",(unsigned long long)owner,(unsigned long long)actual);abort();
+}
+void lift_service_owner_enter(LiftServiceOwner* o,const char* name){
+ uint64_t tid=lift_service_tid(),seen=atomic_load_explicit(&o->owner,memory_order_acquire);
+ if(seen==tid){if(o->depth==UINT32_MAX)abort();++o->depth;return;}
+ if(seen || !atomic_compare_exchange_strong_explicit(&o->owner,&seen,tid,memory_order_acquire,memory_order_relaxed))owner_fail(name,seen,tid);
+ if(o->depth)abort();o->depth=1;
+}
+void lift_service_owner_leave(LiftServiceOwner* o,const char* name){
+ uint64_t tid=lift_service_tid(),owner=atomic_load_explicit(&o->owner,memory_order_relaxed);
+ if(owner!=tid || !o->depth)owner_fail(name,owner,tid);
+ if(!--o->depth)atomic_store_explicit(&o->owner,0,memory_order_release);
+}
+unsigned lift_service_owner_pause(LiftServiceOwner* o){
+ if(atomic_load_explicit(&o->owner,memory_order_relaxed)!=lift_service_tid() || !o->depth)abort();
+ unsigned saved=o->depth;o->depth=1;return saved;
+}
+void lift_service_owner_restore(LiftServiceOwner* o,unsigned depth){
+ if(!depth || o->depth!=1 || atomic_load_explicit(&o->owner,memory_order_relaxed)!=lift_service_tid())abort();o->depth=depth;
+}
+#endif
+
 #ifdef LIFT_WG_ENABLED
 #include <stdio.h>
 #include <string.h>

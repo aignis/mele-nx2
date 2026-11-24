@@ -11,7 +11,10 @@ def change(old, new, expected=1):
         raise SystemExit(f'Unexpected GNM driver layout: {old!r} occurs {count}, expected {expected}')
     source = source.replace(old, new)
 
+change('static void submit_locked(', 'static int submit_locked(')
 change('static void submit(', 'static int submit(')
+change('gnm_enter();submit_locked(count,da,ds,ca,cs);gnm_leave();',
+       'gnm_enter();int result=submit_locked(count,da,ds,ca,cs);gnm_leave();return result;')
 change("""    for (uint32_t i = 0; i < count && i < 16; i++) {
         uint64_t da = gok(dcb_addrs, 8 * (i + 1)) ? ((uint64_t *)(void *)(guest + dcb_addrs))[i] : 0;
         uint32_t ds = gok(dcb_sizes, 4 * (i + 1)) ? gp32(dcb_sizes)[i] : 0;
@@ -22,9 +25,9 @@ change("""    for (uint32_t i = 0; i < count && i < 16; i++) {
         uint32_t ds = entries[i].ds, cs = entries[i].cs;
         if (da && ds) live_append""")
 change('if (ca && cs) lift_pm4_enqueue(ca, cs / 4);',
-       'if (ca && cs) lift_pm4_batch_commit_next(&batch);')
+       'if (ca && cs) { gnm_leave(); lift_sync_assert_unlocked(); lift_pm4_batch_commit_next(&batch); gnm_enter(); }')
 change('if (da && ds) lift_pm4_enqueue(da, ds / 4);',
-       'if (da && ds) lift_pm4_batch_commit_next(&batch);')
+       'if (da && ds) { gnm_leave(); lift_sync_assert_unlocked(); lift_pm4_batch_commit_next(&batch); gnm_enter(); }')
 change('    if (st_submits == FULLCAP_AT) {', """    LiftPm4Batch batch = {0};
     struct { uint64_t da, ca; uint32_t ds, cs; } entries[16];
     for (uint32_t i = 0; i < count && i < 16; i++) {

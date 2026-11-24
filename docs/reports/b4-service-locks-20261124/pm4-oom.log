@@ -1,0 +1,7 @@
+GNM submit: forced calloc failure reaches guest, later submit succeeds: PASS
+[pm4] cannot allocate queued submit
+[pm4] cannot allocate queued submit
+[pm4] cannot allocate queued submit
+[pm4] cannot allocate queued submit
+[pm4] cannot allocate queued submit
+[pm4] cannot allocate queued submit

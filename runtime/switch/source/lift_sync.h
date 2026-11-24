@@ -1,27 +1,39 @@
 /* SPDX-License-Identifier: MIT
- * Lock order: IO -> bridge/render -> pm4 -> equeue -> videoout -> services
+ * Lock order: IO -> bridge/render -> gnm -> pm4 -> equeue -> videoout -> services
  * -> thread -> heap -> logging. Nonrecursive. Never yield/call guest with locks.
  * Conditions must be initialized before publication, destroyed after all waiters.
  */
 #ifndef LIFT_SYNC_H
 #define LIFT_SYNC_H
 #include <stdint.h>
+#include "lift_service_owner.h"
 #include "lift_wait_graph.h"
 #include <errno.h>
 #include <stdlib.h>
+#ifdef LIFT_SYNC_CHECKS
+#define LIFT_OWNER_FIELDS LiftServiceOwner service_owner; const char *service_name;
+#define LIFT_OWNER_INIT , {0,0}, "mutex"
+#define LIFT_NAMED_MUTEX_INITIALIZER(r,n) {LIFT_NATIVE_MUTEX_INIT,(r),{0,0},(n)}
+#else
+#define LIFT_OWNER_FIELDS
+#define LIFT_OWNER_INIT
+#define LIFT_NAMED_MUTEX_INITIALIZER(r,n) LIFT_MUTEX_INITIALIZER(r)
+#endif
 #ifdef __SWITCH__
 #include <switch.h> /* libnx also supplies extern C linkage for C++ callers. */
-typedef struct { Mutex native; unsigned rank; } LiftMutex;
+typedef struct { Mutex native; unsigned rank; LIFT_OWNER_FIELDS } LiftMutex;
 typedef struct { CondVar native; } LiftCond;
-#define LIFT_MUTEX_INITIALIZER(r) {0, (r)}
+#define LIFT_NATIVE_MUTEX_INIT 0
+#define LIFT_MUTEX_INITIALIZER(r) {0, (r) LIFT_OWNER_INIT}
 #else
 #include <pthread.h>
 #include <time.h>
-typedef struct { pthread_mutex_t native; unsigned rank; } LiftMutex;
+typedef struct { pthread_mutex_t native; unsigned rank; LIFT_OWNER_FIELDS } LiftMutex;
 typedef struct { pthread_cond_t native; } LiftCond;
-#define LIFT_MUTEX_INITIALIZER(r) {PTHREAD_MUTEX_INITIALIZER, (r)}
+#define LIFT_NATIVE_MUTEX_INIT PTHREAD_MUTEX_INITIALIZER
+#define LIFT_MUTEX_INITIALIZER(r) {PTHREAD_MUTEX_INITIALIZER, (r) LIFT_OWNER_INIT}
 #endif
-enum { LIFT_LOCK_IO=4, LIFT_LOCK_BRIDGE=5, LIFT_LOCK_RENDER=10, LIFT_LOCK_PM4=20, LIFT_LOCK_EQ=30,
+enum { LIFT_LOCK_IO=4, LIFT_LOCK_BRIDGE=5, LIFT_LOCK_RENDER=10, LIFT_LOCK_GNM=18, LIFT_LOCK_PM4=20, LIFT_LOCK_EQ=30,
        LIFT_LOCK_VO=40, LIFT_LOCK_SERVICE=50, LIFT_LOCK_FD=51, LIFT_LOCK_THREAD=60,
        LIFT_LOCK_HEAP=70, LIFT_LOCK_LOG=80 };
 #ifdef __cplusplus
@@ -50,6 +62,34 @@ static inline void lift_sync_assert_unlocked(void) { if (lift_sync_depth) abort(
 #define lift_sync_released(m) ((void)0)
 #define lift_sync_assert_unlocked() ((void)0)
 #endif
+static inline unsigned lift_mutex_pause_depth(LiftMutex *m) {
+#ifdef LIFT_SYNC_CHECKS
+ return lift_service_owner_pause(&m->service_owner);
+#else
+ (void)m;return 0;
+#endif
+}
+static inline void lift_mutex_restore_depth(LiftMutex *m,unsigned depth) {
+#ifdef LIFT_SYNC_CHECKS
+ lift_service_owner_restore(&m->service_owner,depth);
+#else
+ (void)m;(void)depth;
+#endif
+}
+static inline void lift_mutex_service_enter(LiftMutex *m) {
+#ifdef LIFT_SYNC_CHECKS
+ lift_service_owner_enter(&m->service_owner,m->service_name);
+#else
+ (void)m;
+#endif
+}
+static inline void lift_mutex_service_leave(LiftMutex *m) {
+#ifdef LIFT_SYNC_CHECKS
+ lift_service_owner_leave(&m->service_owner,m->service_name);
+#else
+ (void)m;
+#endif
+}
 /* Optional native-wait capability; bare/cooperative-only consumers need no provider. */
 int me1_wait_concurrent(void) __attribute__((weak));
 uint64_t lift_wait_clock_ns(int realtime) __attribute__((weak));
@@ -57,6 +97,9 @@ static inline int lift_wait_concurrent(void) { return me1_wait_concurrent && me1
 /* Initialize stable condition storage once while its domain lock is held. */
 static inline int lift_mutex_init(LiftMutex *m,unsigned rank) {
     m->rank=rank;
+#ifdef LIFT_SYNC_CHECKS
+    m->service_owner.owner=0;m->service_owner.depth=0;m->service_name="dynamic";
+#endif
 #ifdef __SWITCH__
     mutexInit(&m->native); return 0;
 #else
@@ -71,6 +114,7 @@ static inline void lift_mutex_lock(LiftMutex *m) {
     if (pthread_mutex_lock(&m->native)) abort();
 #endif
     lift_sync_acquired(m);
+    lift_mutex_service_enter(m);
     LIFT_WG_LOCK(m,1);
 }
 static inline int lift_mutex_try_lock(LiftMutex *m) {
@@ -82,10 +126,11 @@ static inline int lift_mutex_try_lock(LiftMutex *m) {
     if (rc && rc!=EBUSY) abort();
     int ok=rc==0;
 #endif
-    if(ok) { lift_sync_acquired(m); LIFT_WG_LOCK(m,1); }
+    if(ok) { lift_sync_acquired(m); lift_mutex_service_enter(m); LIFT_WG_LOCK(m,1); }
     return ok;
 }
 static inline void lift_mutex_unlock(LiftMutex *m) {
+    lift_mutex_service_leave(m);
     lift_sync_released(m);
     LIFT_WG_LOCK(m,0);
 #ifdef __SWITCH__
@@ -118,6 +163,8 @@ static inline LiftCond *lift_cond_ensure(LiftCond *c,int *ready) {
 }
 /* Relative monotonic timeout; UINT64_MAX = infinite. Returns ETIMEDOUT or 0. */
 static inline int lift_cond_wait_ns(LiftCond *c,LiftMutex *m,uint64_t ns) {
+    unsigned saved_depth=lift_mutex_pause_depth(m);
+    lift_mutex_service_leave(m);
     lift_sync_released(m);
     lift_sync_assert_unlocked();
     LIFT_WG_WAIT(1); LIFT_WG_LOCK(m,0);
@@ -136,6 +183,7 @@ static inline int lift_cond_wait_ns(LiftCond *c,LiftMutex *m,uint64_t ns) {
     }
 #endif
     lift_sync_acquired(m);
+    lift_mutex_service_enter(m);lift_mutex_restore_depth(m,saved_depth);
     LIFT_WG_LOCK(m,1); LIFT_WG_WAIT(0);
     return rc;
 }

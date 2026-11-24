@@ -14,6 +14,10 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "gnm_init_seq.h"
+#include "../hle_service_locks.h"
+static LiftMutex gnm_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_GNM,"gnm_driver");
+static void gnm_enter(void){lift_mutex_lock(&gnm_lock);}
+static void gnm_leave(void){lift_mutex_unlock(&gnm_lock);}
 
 extern uint8_t guest[];
 void me1_log(const char *s, uint64_t v);
@@ -244,7 +248,7 @@ static void put_label(uint64_t addr, uint32_t data_sel, uint32_t lo, uint32_t hi
     st_labels++;
 }
 
-static void process(uint64_t addr, uint64_t dwords, int depth) {
+static void process_locked(uint64_t addr, uint64_t dwords, int depth) {
     if (depth > 4 || !gok(addr, dwords * 4)) { st_bad++; return; }
     const uint32_t *c = gp32(addr), *end = c + dwords;
     while (c < end) {
@@ -304,12 +308,17 @@ static void process(uint64_t addr, uint64_t dwords, int depth) {
             break;
         }
         case IT_INDIRECT_BUFFER:
-            process(b[0] | ((uint64_t)(b[1] & 0xffff) << 32), b[2] & 0xfffff, depth + 1);
+            process_locked(b[0] | ((uint64_t)(b[1] & 0xffff) << 32), b[2] & 0xfffff, depth + 1);
             break;
         default: break;
         }
         c = b + n;
     }
+}
+
+/* Entry from platform queue; recursion stays in process_locked. */
+static void process(uint64_t addr,uint64_t dwords,int depth){
+    gnm_enter();process_locked(addr,dwords,depth);gnm_leave();
 }
 
 /* Full frame capture for the host PM4 player (P-D38): at submit FULLCAP_AT, before the command
@@ -352,7 +361,7 @@ static void full_capture(uint32_t count, const uint64_t *sub) {
     me1_log("      direct bytes=", ranges[2][1]);
 }
 
-static void submit(uint32_t count, uint64_t dcb_addrs, uint64_t dcb_sizes, uint64_t ccb_addrs, uint64_t ccb_sizes) {
+static void submit_locked(uint32_t count, uint64_t dcb_addrs, uint64_t dcb_sizes, uint64_t ccb_addrs, uint64_t ccb_sizes) {
     if (st_submits == FULLCAP_AT) {
         uint64_t sub[16 * 4];
         uint32_t k = 0;
@@ -372,8 +381,8 @@ static void submit(uint32_t count, uint64_t dcb_addrs, uint64_t dcb_sizes, uint6
         if (da && ds) live_append(da, ds);   /* frame stream for the live replay player */
         if (ca && cs) live_append(ca, cs);
         uint64_t d0 = st_draws;
-        if (ca && cs) process(ca, cs / 4, 0);
-        if (da && ds) process(da, ds / 4, 0);
+        if (ca && cs) process_locked(ca, cs / 4, 0);
+        if (da && ds) process_locked(da, ds / 4, 0);
         if (captured < CAPTURE_MAX && da && ds && gok(da, ds)) {
             char nm[64];
             cap_name(nm, "out/gnm/submit_", captured, i, "_dcb.pm4");
@@ -395,6 +404,10 @@ static void submit(uint32_t count, uint64_t dcb_addrs, uint64_t dcb_sizes, uint6
 }
 
 static uint64_t gstr_len(uint64_t a) { uint64_t n = 0; while (gok(a + n, 1) && guest[a + n] && n < 4096) n++; return n; }
+
+static void submit(uint32_t count,uint64_t da,uint64_t ds,uint64_t ca,uint64_t cs){
+    gnm_enter();submit_locked(count,da,ds,ca,cs);gnm_leave();
+}
 
 static int marker(uint32_t *c, uint32_t size, uint64_t str, uint32_t kind) {
     if (!c || !gok(str, 1)) return -1;
@@ -460,7 +473,7 @@ static void vram_dump_once(void) {
 }
 #endif
 
-static int me1_videoout_observe(const char *n, const uint64_t *a) {
+static int me1_videoout_observe_locked(const char *n, const uint64_t *a) {
     if (seq(n, "SetBufferAttribute")) {
         /* (attribute, pixelFormat, tilingMode, aspectRatio, width, height,
          *  pitchInPixel); x86 R8/R9 are saved in a[10]/a[11], and the
@@ -553,9 +566,17 @@ static int me1_videoout_observe(const char *n, const uint64_t *a) {
 #endif
         live_flush();           /* publish this frame's PM4 ring and reset it */
         /* P-D44: wake queues waiting on this handle's flip event (libc_shims.c) */
+        gnm_leave();lift_sync_assert_unlocked();
         me1_equeue_signal_flip((int32_t)a[5], a[2]);
+        gnm_enter();
     }
     return 0;
+}
+
+static int me1_videoout_observe(const char *n,const uint64_t *a){
+    /* Other VideoOut names route to their own EQ domain or no-op fallback. */
+    if(!seq(n,"SetBufferAttribute") && !seq(n,"RegisterBuffers") && !seq(n,"SubmitFlip"))return 0;
+    gnm_enter();int result=me1_videoout_observe_locked(n,a);gnm_leave();return result;
 }
 
 /* Returns 1 if `name` is a GnmDriver import handled here (*ret = RAX). a[] as in hle_dispatch. */
@@ -718,7 +739,9 @@ int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
         int wl = IS("SubmitAndFlipCommandBuffersForWorkload");
         if (wl) submit((uint32_t)rsi, rdx, rcx, r8, r9);
         else submit((uint32_t)rdi, rsi, rdx, rcx, r8);
+        gnm_enter();
         me1_gnm_flips++;
+        gnm_leave();
     } else if (IS("SubmitDone") || IS("AreSubmitsAllowed")) {
         r = IS("AreSubmitsAllowed") ? 1 : 0;
     } else if (IS("GetGpuCoreClockFrequency")) {

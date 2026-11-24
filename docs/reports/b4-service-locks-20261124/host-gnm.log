@@ -1,0 +1,2 @@
+GNM PASS generated submit/process/observe, concurrent counters, unlocked PM4 yield + EQ callback, pure writer under EQ
+[pm4] WAIT_REG_MEM timeout addr=0x9500 pc=0x9000

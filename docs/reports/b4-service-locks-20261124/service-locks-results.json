@@ -1,0 +1,177 @@
+[
+  {
+    "arch": "host",
+    "name": "services",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.021390909001638647,
+    "watchdog_seconds": 30,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-services"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-scePthreadJoin",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.009904320999339689,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-services",
+      "scePthreadJoin"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-sceKernelWaitSema",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.013184481002099346,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-services",
+      "sceKernelWaitSema"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-scePthreadMutexLock",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.008745360006287228,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-services",
+      "scePthreadMutexLock"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-scePthreadCondWait",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.019308661998366006,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-services",
+      "scePthreadCondWait"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-sceKernelWaitEventFlag",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.011080992000643164,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-services",
+      "sceKernelWaitEventFlag"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-sceKernelUsleep",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.009211725999193732,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-services",
+      "sceKernelUsleep"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "held-__cxa_guard_acquire",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.006820964001235552,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-services",
+      "__cxa_guard_acquire"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "retained-service",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 28.48805794800137,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-retained-service"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "unlocked-fd-lifetime",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 25.63399923399993,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-unlocked-fd"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "threads",
+    "rc": 0,
+    "expected": 0,
+    "elapsed_seconds": 0.0229727379992255,
+    "watchdog_seconds": 30,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-threads"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "threads-held-join",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.06134630199812818,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-threads",
+      "join"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "threads-held-wait",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.07659245900140377,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-threads",
+      "wait"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "threads-held-yield",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.11240479900152422,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-threads",
+      "yield"
+    ]
+  },
+  {
+    "arch": "host",
+    "name": "locking-sampler",
+    "rc": -6,
+    "expected": "SIGABRT",
+    "elapsed_seconds": 0.1520243249979103,
+    "watchdog_seconds": 120,
+    "run": [
+      "/home/icasula/e1-b4-services-host-final-20261124/host-locking-sampler"
+    ]
+  }
+]

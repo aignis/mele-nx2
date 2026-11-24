@@ -1,0 +1,1 @@
+[pm4] WAIT_REG_MEM timeout addr=0x9500 pc=0x9000

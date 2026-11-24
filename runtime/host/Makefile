@@ -148,7 +148,7 @@ $(BUILD)/sw_threads_asm.o: $(BUILD)/sw_threads_asm.S
 	$(CC) $(CFLAGS) -c $< -o $@
 # gnm driver: guest pointer + semihosting `sh` replaced by the platform's (see lift_hle_platform.c)
 $(BUILD)/sw_gnm_driver.c: $(BARE)/gnm/gnm_driver.c host_timer_patch.sed $(SRC)/lift_pm4_queue.h $(ROOT)/scripts/patch_pm4_driver.py Makefile | $(BUILD)
-	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' $< | sed -f host_timer_patch.sed | sed -e $(HOST_COUNTER_SED) -e 's/if (ca \&\& cs) process(ca, cs \/ 4, 0);/if (ca \&\& cs) lift_pm4_enqueue(ca, cs \/ 4);/' -e 's/if (da \&\& ds) process(da, ds \/ 4, 0);/if (da \&\& ds) lift_pm4_enqueue(da, ds \/ 4);/' -e '1i #include "lift_pm4_queue.h"' | python3 $(ROOT)/scripts/patch_pm4_driver.py > $@
+	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' $< | sed -f host_timer_patch.sed | sed -e $(HOST_COUNTER_SED) -e 's/if (ca \&\& cs) process_locked(ca, cs \/ 4, 0);/if (ca \&\& cs) lift_pm4_enqueue(ca, cs \/ 4);/' -e 's/if (da \&\& ds) process_locked(da, ds \/ 4, 0);/if (da \&\& ds) lift_pm4_enqueue(da, ds \/ 4);/' -e '1i #include "lift_pm4_queue.h"' | python3 $(ROOT)/scripts/patch_pm4_driver.py > $@
 	@printf "\nvoid lift_pm4_execute_packet(uint64_t addr, uint64_t dwords) { process(addr, dwords, 0); }\n" >> $@
 $(BUILD)/sw_gnm_driver.o: $(BUILD)/sw_gnm_driver.c
 	$(CC) $(GENCFLAGS) -I$(BARE)/gnm -c $< -o $@
@@ -204,9 +204,11 @@ run: $(TARGET)
 clean:
 	rm -rf $(BUILD)
 
-$(addprefix $(BUILD)/,lift_heap.o lift_equeue.o lift_videoout.o lift_render_job.o lift_pm4_queue.o lift_sync.o lift_videocore_bridge.o lift_hle_io.o): $(SRC)/lift_sync.h
+$(addprefix $(BUILD)/,lift_heap.o lift_equeue.o lift_videoout.o lift_render_job.o lift_pm4_queue.o lift_sync.o lift_videocore_bridge.o lift_hle_io.o): $(SRC)/lift_sync.h $(SRC)/lift_service_owner.h
 
-$(BUILD)/sw_libc_shims.o: $(BARE)/hle_service_locks.h $(SRC)/lift_sync.h
-$(BUILD)/lift_threads.o: $(SRC)/lift_sync.h
+$(BUILD)/sw_libc_shims.o: $(BARE)/hle_service_locks.h $(SRC)/lift_sync.h $(SRC)/lift_service_owner.h
+$(BUILD)/lift_threads.o: $(SRC)/lift_sync.h $(SRC)/lift_service_owner.h
 
 $(BUILD)/lift_threads.o $(BUILD)/lift_spin_yield.o: $(SRC)/lift_thread_state.h
+
+$(BUILD)/sw_gnm_driver.o: $(BARE)/hle_service_locks.h $(SRC)/lift_sync.h $(SRC)/lift_service_owner.h
