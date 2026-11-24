@@ -1,0 +1,400 @@
+{
+  "dispatch": "d03",
+  "source_snapshot": {
+    "path": "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+    "sha256": "72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90",
+    "registers_sha256": "8a4ac062732ee324d9b33b049d2335cd4bd7a158775f6b2d618d0d417bdde885",
+    "dcb": 1075122176,
+    "dword_offset": 789
+  },
+  "profile": {
+    "max_viewport_width": 32768,
+    "max_viewport_height": 32768,
+    "max_shared_memory_size": 49152,
+    "supported_spirv": "0x00010600",
+    "subgroup_size": 32,
+    "support_int8": true,
+    "support_int16": true,
+    "support_int64": true,
+    "support_float16": true,
+    "support_float64": true,
+    "supports_denorm_behavior_independence": true,
+    "supports_rounding_mode_independence": true,
+    "support_fp16_denorm_preserve": true,
+    "support_fp32_denorm_preserve": false,
+    "support_fp64_denorm_preserve": false,
+    "support_fp16_denorm_flush": false,
+    "support_fp32_denorm_flush": false,
+    "support_fp64_denorm_flush": false,
+    "support_fp16_round_to_zero": false,
+    "support_fp32_round_to_zero": true,
+    "support_fp64_round_to_zero": true,
+    "support_fp16_signed_zero_inf_nan_preserve": true,
+    "support_fp32_signed_zero_inf_nan_preserve": true,
+    "support_fp64_signed_zero_inf_nan_preserve": true,
+    "supports_image_load_store_lod": false,
+    "supports_native_cube_calc": false,
+    "supports_trinary_minmax": false,
+    "supports_buffer_fp32_atomic_min_max": false,
+    "supports_image_fp32_atomic_min_max": false,
+    "supports_buffer_int64_atomics": true,
+    "supports_shared_int64_atomics": true,
+    "supports_workgroup_explicit_memory_layout": true,
+    "supports_amd_shader_explicit_vertex_parameter": false,
+    "supports_fragment_shader_barycentric": true,
+    "has_broken_spirv_clamp": false,
+    "lower_left_origin_mode": false,
+    "needs_manual_interpolation": true,
+    "needs_lds_barriers": true,
+    "needs_buffer_offsets": true,
+    "needs_unorm_fixup": false,
+    "needs_clip_distance_emulation": true,
+    "supports_shader_stencil_export": false,
+    "storage_buffer_alignment": 16
+  },
+  "profile_device_evidence": {
+    "path": "/mnt/c/Users/halco/e2-f952-bink-20261124/rtx-vulkaninfo.txt",
+    "sha256": "6c540cf45952d823096dddfac159424be5aca83f431a0a2049b040783c99a988",
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "driver_version_raw": 2559967232
+  },
+  "profile_diff_vs_oracle": {
+    "oracle": "gcn_profile_default_metal, bank overrides subgroup=32, offsets=true, barycentric=true",
+    "changed": {
+      "max_viewport_width": [
+        16384,
+        32768
+      ],
+      "max_viewport_height": [
+        16384,
+        32768
+      ],
+      "max_shared_memory_size": [
+        32768,
+        49152
+      ],
+      "support_float64": [
+        false,
+        true
+      ],
+      "supports_buffer_int64_atomics": [
+        false,
+        true
+      ],
+      "supports_shared_int64_atomics": [
+        false,
+        true
+      ],
+      "supports_workgroup_explicit_memory_layout": [
+        false,
+        true
+      ],
+      "supports_shader_stencil_export": [
+        true,
+        false
+      ],
+      "needs_unorm_fixup": [
+        true,
+        false
+      ],
+      "needs_clip_distance_emulation": [
+        false,
+        true
+      ],
+      "needs_buffer_offsets": [
+        false,
+        true
+      ],
+      "supports_fragment_shader_barycentric": [
+        false,
+        true
+      ]
+    },
+    "f952_only": {
+      "supports_denorm_behavior_independence": true,
+      "supports_rounding_mode_independence": true,
+      "support_fp16_denorm_preserve": true,
+      "support_fp32_denorm_preserve": false,
+      "support_fp64_denorm_preserve": false,
+      "support_fp16_denorm_flush": false,
+      "support_fp32_denorm_flush": false,
+      "support_fp64_denorm_flush": false,
+      "support_fp16_round_to_zero": false,
+      "support_fp32_round_to_zero": true,
+      "support_fp64_round_to_zero": true,
+      "support_fp16_signed_zero_inf_nan_preserve": true,
+      "support_fp32_signed_zero_inf_nan_preserve": true,
+      "support_fp64_signed_zero_inf_nan_preserve": true,
+      "has_broken_spirv_clamp": false,
+      "needs_manual_interpolation": true
+    },
+    "oracle_only": {
+      "supports_depth_clip_control": false,
+      "needs_buffer_bounds_checks": true
+    },
+    "device_limits_without_profile_field": {
+      "storage_buffer_alignment": 16
+    },
+    "bank_overrides": {
+      "subgroup_size": 32,
+      "needs_buffer_offsets": true,
+      "supports_fragment_shader_barycentric": true
+    }
+  },
+  "runtime_info": {
+    "code_addr": "0x56e33900",
+    "code_address": "0x56e33900",
+    "subgroup_size": 32,
+    "workgroup_size": [
+      64,
+      1,
+      1
+    ],
+    "user_data": [
+      5782023,
+      3490709568,
+      1905773375,
+      2429550596,
+      23584768,
+      0,
+      0,
+      0,
+      1525071872,
+      131072,
+      64,
+      536956932,
+      1267728624,
+      0,
+      0,
+      0
+    ],
+    "code_size_bytes": 3708,
+    "num_user_data": 14,
+    "num_allocated_vgprs": 32,
+    "workgroup": [
+      64,
+      1,
+      1
+    ],
+    "lds_bytes": 2560,
+    "user_data_mask": 0,
+    "flattened_user_data_dwords": 28,
+    "dispatch_grid": [
+      90,
+      51,
+      1
+    ]
+  },
+  "push_data": {
+    "size_bytes": 120,
+    "ud_mask": 0,
+    "ud_regs_offset": 16,
+    "buf_offsets_offset": 80,
+    "layout": {
+      "xoffset": 0,
+      "yoffset": 4,
+      "xscale": 8,
+      "yscale": 12,
+      "ud_regs": {
+        "offset": 16,
+        "count": 16,
+        "type": "u32"
+      },
+      "buf_offsets": {
+        "offset": 80,
+        "count": 40,
+        "type": "u8"
+      }
+    },
+    "payload_hex": "000070440000074400007044000007c40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "buffer_alignment_bytes": 16,
+    "provenance": "Snapshot viewport registers, Info::PushUd and f952 page-aligned buffer offsets"
+  },
+  "bindings": [
+    {
+      "set": 0,
+      "binding": 0,
+      "descriptor_type": "storage_buffer",
+      "guest_va": "0x4f200e00",
+      "size_bytes": 1152,
+      "access": "read",
+      "format": "raw",
+      "buffer_slot": 0,
+      "buffer_type": 0,
+      "formatted": false,
+      "sharp_index": 24,
+      "alignment_offset_bytes": 0,
+      "spirv_variables": [
+        {
+          "id": "%ssbo_1",
+          "storage_class": "StorageBuffer",
+          "pointee": "%_struct_63"
+        }
+      ]
+    },
+    {
+      "set": 0,
+      "binding": 1,
+      "descriptor_type": "storage_buffer",
+      "guest_va": "0x58a59b00",
+      "size_bytes": 146880,
+      "access": "read",
+      "format": "raw",
+      "buffer_slot": 1,
+      "buffer_type": 0,
+      "formatted": true,
+      "sharp_index": 20,
+      "alignment_offset_bytes": 0,
+      "spirv_variables": [
+        {
+          "id": "%ssbo_2",
+          "storage_class": "StorageBuffer",
+          "pointee": "%_struct_63"
+        },
+        {
+          "id": "%ssbo_2_0",
+          "storage_class": "StorageBuffer",
+          "pointee": "%_struct_69"
+        },
+        {
+          "id": "%ssbo_2_1",
+          "storage_class": "StorageBuffer",
+          "pointee": "%_struct_74"
+        },
+        {
+          "id": "%ssbo_2_2",
+          "storage_class": "StorageBuffer",
+          "pointee": "%_struct_79"
+        }
+      ]
+    },
+    {
+      "set": 0,
+      "binding": 2,
+      "descriptor_type": "storage_buffer",
+      "guest_va": "0x58a8f7c0",
+      "size_bytes": 10024560,
+      "access": "read",
+      "format": "raw",
+      "buffer_slot": 2,
+      "buffer_type": 0,
+      "formatted": true,
+      "sharp_index": 16,
+      "alignment_offset_bytes": 0,
+      "spirv_variables": [
+        {
+          "id": "%ssbo_3",
+          "storage_class": "StorageBuffer",
+          "pointee": "%_struct_63"
+        },
+        {
+          "id": "%ssbo_3_0",
+          "storage_class": "StorageBuffer",
+          "pointee": "%_struct_69"
+        },
+        {
+          "id": "%ssbo_3_1",
+          "storage_class": "StorageBuffer",
+          "pointee": "%_struct_74"
+        },
+        {
+          "id": "%ssbo_3_2",
+          "storage_class": "StorageBuffer",
+          "pointee": "%_struct_79"
+        }
+      ]
+    },
+    {
+      "set": 0,
+      "binding": 3,
+      "descriptor_type": "storage_buffer",
+      "guest_va": "0x5ae6c000",
+      "size_bytes": 128,
+      "access": "read",
+      "format": "raw",
+      "buffer_slot": 3,
+      "buffer_type": 0,
+      "formatted": true,
+      "sharp_index": 8,
+      "alignment_offset_bytes": 0,
+      "spirv_variables": [
+        {
+          "id": "%ssbo_4",
+          "storage_class": "StorageBuffer",
+          "pointee": "%_struct_63"
+        },
+        {
+          "id": "%ssbo_4_0",
+          "storage_class": "StorageBuffer",
+          "pointee": "%_struct_69"
+        },
+        {
+          "id": "%ssbo_4_1",
+          "storage_class": "StorageBuffer",
+          "pointee": "%_struct_74"
+        },
+        {
+          "id": "%ssbo_4_2",
+          "storage_class": "StorageBuffer",
+          "pointee": "%_struct_79"
+        }
+      ]
+    },
+    {
+      "set": 0,
+      "binding": 4,
+      "descriptor_type": "storage_image",
+      "guest_va": "0x583a0700",
+      "size_bytes": 4700160,
+      "access": "read_write",
+      "format": "R8_UINT",
+      "width": 2880,
+      "height": 1632,
+      "sharp_index": 0,
+      "guest_data_format": 1,
+      "guest_number_format": 4,
+      "guest_image_type": 9,
+      "dimensions": [
+        2880,
+        1632,
+        1
+      ],
+      "pitch": 2880,
+      "extent": [
+        2880,
+        1632,
+        1
+      ],
+      "vk_format": {
+        "value": 13,
+        "name": "R8Uint"
+      },
+      "tiling_index": 13,
+      "descriptor_count": 1,
+      "spirv_variables": [
+        {
+          "id": "%cs_img0",
+          "storage_class": "UniformConstant",
+          "pointee": "%91",
+          "type_opcode": "TypeImage",
+          "type_operands": "%u32_id 2D 0 0 0 2 Unknown"
+        }
+      ],
+      "spirv_declared_image_type": {
+        "sampled_type": "%u32_id",
+        "dimension": "2D",
+        "depth": "0",
+        "arrayed": "0",
+        "multisampled": "0",
+        "sampled": "2",
+        "format": "Unknown"
+      }
+    }
+  ],
+  "reflection": {
+    "unique_bindings": 5,
+    "variables": 14,
+    "orphan_metadata": 0,
+    "orphan_spirv": 0
+  }
+}
