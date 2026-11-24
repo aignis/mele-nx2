@@ -1,6 +1,8 @@
 # Instrumentación audio E1: contadores y salida acotada para revisión
 
-Estado de este delta: contadores implementados y pruebas diagnósticas del componente superadas; conexión al sink persistente pendiente del diseño del Investigador solicitado al Orquestador. No se afirma persistencia ni cierre de la tarea completa. Estado oficial: docs/estado-actual.md. No integrado, sin NRO, despliegue ni validación en consola.
+Actualización posterior: recibido el contrato #392; el lector para E2 está entregado en [audio07-reader-20261124](../audio07-reader-20261124/README.md), con conexión al sink a cargo de E2. Las referencias a diseño pendiente siguientes describen el estado histórico de2775df19.
+
+Estado de2775df19:  contadores implementados y pruebas diagnósticas del componente superadas; conexión al sink persistente pendiente del diseño del Investigador solicitado al Orquestador. No se afirma persistencia ni cierre de la tarea completa. Estado oficial: docs/estado-actual.md. No integrado, sin NRO, despliegue ni validación en consola.
 
 ## Base y selección del delta
 

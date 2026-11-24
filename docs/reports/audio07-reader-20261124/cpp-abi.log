@@ -1,0 +1,5 @@
+COMMAND ["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-I/home/icasula/e1-console-crash/runtime/switch/source", "-c", "/home/icasula/e1-console-crash/runtime/switch/source/lift_audio_diag.c", "-o", "/tmp/e1-audio-reader-3kwu_ndn/diag.o"]
+COMMAND ["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-I/home/icasula/e1-console-crash/runtime/switch/source", "-c", "/home/icasula/e1-console-crash/runtime/switch/source/lift_audio_core.c", "-o", "/tmp/e1-audio-reader-3kwu_ndn/core.o"]
+COMMAND ["c++", "-std=c++17", "-O2", "-Wall", "-Wextra", "-Werror", "-I/home/icasula/e1-console-crash/runtime/switch/source", "/home/icasula/e1-console-crash/tests/e1_audio_diag/api_cpp.cpp", "/tmp/e1-audio-reader-3kwu_ndn/diag.o", "/tmp/e1-audio-reader-3kwu_ndn/core.o", "-o", "/tmp/e1-audio-reader-3kwu_ndn/cpp-reader"]
+COMMAND ["/tmp/e1-audio-reader-3kwu_ndn/cpp-reader"]
+AUDIO_DIAG_C_CPP_READER_SINK_ABI_PASS

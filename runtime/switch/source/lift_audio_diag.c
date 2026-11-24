@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <inttypes.h>
 static AudioDiagSnapshot stats;
-static uint64_t next_emit;
+static AudioDiagReader default_reader;
 static unsigned slot(unsigned p) { return p<16?p:AUDIO_DIAG_OTHER; }
 #define ADD(p,n) __atomic_add_fetch((p),(n),__ATOMIC_RELAXED)
 #define LOAD(p) __atomic_load_n((p),__ATOMIC_RELAXED)
@@ -33,14 +33,41 @@ void lift_audio_diag_snapshot(AudioDiagSnapshot *out) {
  for(unsigned k=0;k<AUDIO_DIAG_3D;k++)out->audio3d[k]=LOAD(&stats.audio3d[k]);
  out->state=LOAD(&stats.state);out->last_error=LOAD(&stats.last_error);out->last_error_site=LOAD(&stats.last_error_site);
 }
-void lift_audio_diag_emit(uint64_t now_ms,AudioDiagSink sink,void *context) {
- if(!sink)return;
- uint64_t next=LOAD(&next_emit);if(now_ms<next)return;
- if(!__atomic_compare_exchange_n(&next_emit,&next,now_ms+1000,0,__ATOMIC_RELAXED,__ATOMIC_RELAXED))return;
- AudioDiagSnapshot v;lift_audio_diag_snapshot(&v);char line[1024];
- snprintf(line,sizeof line,"LIFT_AUDIO_STATS ms=%"PRIu64" state=%d err=0x%x site=%u underrun=%"PRIu64" rebuffer=%"PRIu64" resume=%"PRIu64" pop_frames=%"PRIu64" zero_frames=%"PRIu64" initial_zero=%"PRIu64" append=%"PRIu64" append_nz=%"PRIu64" release=%"PRIu64" errors=%"PRIu64,now_ms,(int32_t)v.state,v.last_error,v.last_error_site,v.backend[AB_UNDERRUN],v.backend[AB_REBUFFER],v.backend[AB_RESUME],v.backend[AB_POP_FRAMES],v.backend[AB_ZERO_FRAMES],v.backend[AB_INITIAL_ZERO_FRAMES],v.backend[AB_APPEND],v.backend[AB_APPEND_NONZERO],v.backend[AB_RELEASE],v.backend[AB_ERRORS]);sink(context,line);
- for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++) {AudioDiagPort *a=&v.port[p];uint64_t *c=a->count;int used=0;for(unsigned k=0;k<AD_COUNT;k++)used|=c[k]!=0;if(!used)continue;
- snprintf(line,sizeof line,"LIFT_AUDIO_PORT ms=%"PRIu64" slot=%u fmt=%u hz=%u len=%u open=%"PRIu64" fallback=%"PRIu64" out=%"PRIu64" outs=%"PRIu64" drain=%"PRIu64" offered=%"PRIu64" accepted=%"PRIu64" drop_fmt=%"PRIu64" drop_hz=%"PRIu64" drop_len=%"PRIu64" drop_ptr=%"PRIu64" drop_backend=%"PRIu64" errors=%"PRIu64" blocks=%"PRIu64" input_nz=%"PRIu64" pcm_nz=%"PRIu64,now_ms,p,a->format,a->frequency,a->frames,c[AD_OPEN],c[AD_OPEN_FALLBACK],c[AD_OUTPUT],c[AD_OUTPUTS],c[AD_DRAIN],c[AD_OFFERED],c[AD_ACCEPTED],c[AD_DROP_FORMAT],c[AD_DROP_FREQ],c[AD_DROP_LEN],c[AD_DROP_PTR],c[AD_DROP_BACKEND],c[AD_ERRORS],c[AD_BLOCKS],c[AD_INPUT_NONZERO],c[AD_CONVERTED_NONZERO]);sink(context,line);
+static void emit_snapshot(uint64_t now_ms,uint64_t batch,AudioDiagSink sink,void *context) {
+ AudioDiagSnapshot v;lift_audio_diag_snapshot(&v);char line[AUDIO_DIAG_LINE_BYTES];
+ unsigned records = 1;
+ for (unsigned p = 0; p < AUDIO_DIAG_PORTS; ++p) {
+     int used = 0;
+     for (unsigned k = 0; k < AD_COUNT; ++k) used |= v.port[p].count[k] != 0;
+     records += used != 0;
  }
- for(unsigned k=0;k<AUDIO_DIAG_3D;k++)if(v.audio3d[k]){snprintf(line,sizeof line,"LIFT_AUDIO3D ms=%"PRIu64" import=%s hits=%"PRIu64" handled=0",now_ms,names[k],v.audio3d[k]);sink(context,line);}
+ for (unsigned k = 0; k < AUDIO_DIAG_3D; ++k) records += v.audio3d[k] != 0;
+ snprintf(line,sizeof line,"LIFT_AUDIO_STATS schema=1 batch=%"PRIu64" ms=%"PRIu64" records=%u state=%d err=0x%x site=%u underrun=%"PRIu64" rebuffer=%"PRIu64" resume=%"PRIu64" pop_frames=%"PRIu64" zero_frames=%"PRIu64" initial_zero=%"PRIu64" append=%"PRIu64" append_nz=%"PRIu64" release=%"PRIu64" errors=%"PRIu64,batch,now_ms,records,(int32_t)v.state,v.last_error,v.last_error_site,v.backend[AB_UNDERRUN],v.backend[AB_REBUFFER],v.backend[AB_RESUME],v.backend[AB_POP_FRAMES],v.backend[AB_ZERO_FRAMES],v.backend[AB_INITIAL_ZERO_FRAMES],v.backend[AB_APPEND],v.backend[AB_APPEND_NONZERO],v.backend[AB_RELEASE],v.backend[AB_ERRORS]);sink(context,line);
+ for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++) {AudioDiagPort *a=&v.port[p];uint64_t *c=a->count;int used=0;for(unsigned k=0;k<AD_COUNT;k++)used|=c[k]!=0;if(!used)continue;
+ snprintf(line,sizeof line,"LIFT_AUDIO_PORT schema=1 batch=%"PRIu64" ms=%"PRIu64" slot=%u fmt=%u hz=%u len=%u open=%"PRIu64" fallback=%"PRIu64" out=%"PRIu64" outs=%"PRIu64" drain=%"PRIu64" offered=%"PRIu64" accepted=%"PRIu64" drop_fmt=%"PRIu64" drop_hz=%"PRIu64" drop_len=%"PRIu64" drop_ptr=%"PRIu64" drop_backend=%"PRIu64" errors=%"PRIu64" blocks=%"PRIu64" input_nz=%"PRIu64" pcm_nz=%"PRIu64,batch,now_ms,p,a->format,a->frequency,a->frames,c[AD_OPEN],c[AD_OPEN_FALLBACK],c[AD_OUTPUT],c[AD_OUTPUTS],c[AD_DRAIN],c[AD_OFFERED],c[AD_ACCEPTED],c[AD_DROP_FORMAT],c[AD_DROP_FREQ],c[AD_DROP_LEN],c[AD_DROP_PTR],c[AD_DROP_BACKEND],c[AD_ERRORS],c[AD_BLOCKS],c[AD_INPUT_NONZERO],c[AD_CONVERTED_NONZERO]);sink(context,line);
+ }
+ for(unsigned k=0;k<AUDIO_DIAG_3D;k++)if(v.audio3d[k]){snprintf(line,sizeof line,"LIFT_AUDIO3D schema=1 batch=%"PRIu64" ms=%"PRIu64" import=%s hits=%"PRIu64" handled=0",batch,now_ms,names[k],v.audio3d[k]);sink(context,line);}
+}
+
+int lift_audio_diag_poll(AudioDiagReader *reader,uint64_t now_ms,
+                         AudioDiagSink sink,void *context) {
+    if (!reader || !sink) return -1;
+    unsigned expected = 0;
+    if (!__atomic_compare_exchange_n(&reader->busy, &expected, 1, 0,
+                                      __ATOMIC_ACQUIRE, __ATOMIC_RELAXED)) return 0;
+    int emit = !reader->started ||
+               (now_ms >= reader->last_ms &&
+                now_ms - reader->last_ms >= AUDIO_DIAG_PERIOD_MS);
+    if (emit) {
+        reader->started = 1;
+        reader->last_ms = now_ms;
+        ++reader->batch;
+        emit_snapshot(now_ms, reader->batch, sink, context);
+    }
+    __atomic_store_n(&reader->busy, 0, __ATOMIC_RELEASE);
+    return emit;
+}
+
+void lift_audio_diag_emit(uint64_t now_ms,AudioDiagSink sink,void *context) {
+    (void)lift_audio_diag_poll(&default_reader,now_ms,sink,context);
 }
