@@ -2277,3 +2277,15 @@ docs/integration-03-audio-test-20261124.md. Manifest:
 docs/integration-03-videocore-audio-20261124.json and local dist/03-ME1-videocore-audio.manifest.json.
 Raw command/logs:/home/icasula/e1-audio-integration-evidence. No FTP;03 pending
 TWO independent closure reviews.
+
+
+## 2026-11-24 E1: numbered 04 persistent cache integration
+
+- Based strictly on integration/me1 7caaa2fe; no CPU/runtime source delta, no 2afc539b or Step 3b.
+- Linked accepted 6f0e7a95 archive (154814172 bytes, SHA256 4b91fd7cc2f132f98b35c96255c4b5cb94296de12b528d2edcca0bc2a64e2976) using the 03 recipe with ME1_AUDIO=1 and whole-archive. Audio, O2, 1080p/GetExtent, Plus+Minus and 4 MiB pthread wrapper preserved.
+- dist/04-ME1-videocore-cache.nro: 179572792 bytes, SHA256 5ad746657dfdec84b5192290c8c9f3c5b703e833f083aff1a2a7cf46e79ff367; copied and hash-verified at V:/masseffect/me1-sw2/dist/. 01/02/03 preserved byte-for-byte.
+- Matching patched nx2 ELF: 362288640 bytes, SHA256 f24c0ffc7f08b7684bdfc05c846563d329bfce912681c89e9f4bc2215b258bbc. check_nro NRO+ELF PASS; 0 undefined; 0 MRS TPIDR_EL0 and disallowed sysregs. Full ISA audit in report.
+- Map confirms all 185 archive members and requested audio/NWindow/pthread/lift_vc/mkdir/cache symbols. Audio, pthread-stack and window-chord host contracts PASS.
+- Exact recipe, manifest, hashes, checks and linked symbols: docs/reports/t8-cache-integration-20261124. Raw: /home/icasula/e1-cache-integration-evidence.
+- No long QEMU under #497; no FTP. Pending two independent reviews and Switch 2 validation.
+- Full LLVM audit: 0 established forbidden instructions; two inherited libgcc SMSTOP hints remain behind the immutable zero SME flag, as in 03. Existing guard/patch reproduction PASS; detailed qualification in isa-audit.json.

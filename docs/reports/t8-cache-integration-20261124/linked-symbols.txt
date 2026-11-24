@@ -1,0 +1,32 @@
+000000000009c620 t _GLOBAL__sub_D_lift_vc_init
+00000000000a28a0 t _GLOBAL__sub_I_lift_vc_init
+0000000009f1f2e0 W T8::Cache::SelectProfile(std::filesystem::__cxx11::path const&, void const*, unsigned long)
+0000000009ee2960 W T8::Cache::Read(std::filesystem::__cxx11::path const&, std::vector<unsigned char, std::allocator<unsigned char> >&)
+0000000009d79520 W T8::Cache::Write(std::filesystem::__cxx11::path const&, void const*, unsigned long)
+0000000009eded20 T Vulkan::PipelineCache::LoadComputePipeline(Serialization::Archive&)
+0000000009ede060 T Vulkan::PipelineCache::LoadGraphicsPipeline(Serialization::Archive&)
+0000000009ed81a0 T Vulkan::PipelineCache::Sync()
+0000000009edd500 T Vulkan::PipelineCache::WarmUp()
+0000000009ed50a0 t std::_Function_handler<void (std::vector<unsigned char, std::allocator<unsigned char> >&&), Vulkan::PipelineCache::WarmUp()::{lambda(std::vector<unsigned char, std::allocator<unsigned char> >&&)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)
+0000000009edf860 t std::_Function_handler<void (std::vector<unsigned char, std::allocator<unsigned char> >&&), Vulkan::PipelineCache::WarmUp()::{lambda(std::vector<unsigned char, std::allocator<unsigned char> >&&)#1}>::_M_invoke(std::_Any_data const&, std::vector<unsigned char, std::allocator<unsigned char> >&&)
+000000000ab11050 d typeinfo for Vulkan::PipelineCache::WarmUp()::{lambda(std::vector<unsigned char, std::allocator<unsigned char> >&&)#1}
+000000000a56de10 r typeinfo name for Vulkan::PipelineCache::WarmUp()::{lambda(std::vector<unsigned char, std::allocator<unsigned char> >&&)#1}
+0000000009d74de0 t lift_vc_register_buffers::{lambda()#1}::operator()() const
+0000000009edf4a0 t Vulkan::PipelineCache::WarmUp()::{lambda(std::vector<unsigned char, std::allocator<unsigned char> >&&)#1}::operator()(std::vector<unsigned char, std::allocator<unsigned char> >&&) const
+0000000000000318 t lift_vc_submit_gfx::{lambda()#1}::operator()() const::{lambda(LiftVcSpan const&, std::vector<unsigned int, std::allocator<unsigned int> >&, unsigned int, bool)#1}::operator()(LiftVcSpan const&, std::vector<unsigned int, std::allocator<unsigned int> >&, unsigned int, bool) const::{lambda(char const*)#1}::operator()(char const*) const
+0000000009c0a3c0 T __wrap_pthread_create
+000000000a37dbe0 T audoutInitialize
+000000000a3730e0 t fsdev_mkdir
+0000000009c09fe0 T lift_audio_drain
+0000000009c09c20 T lift_audio_open
+0000000009c09e40 T lift_audio_submit
+0000000009d8ace0 T lift_vc_init
+0000000009d76100 T lift_vc_invalidate_memory
+0000000009d7ab20 T lift_vc_present
+0000000009d75fe0 T lift_vc_register_buffers
+0000000009d7b1a0 T lift_vc_shutdown
+0000000009d7aca0 T lift_vc_submit_gfx
+000000000a3bbf20 T mkdir
+000000000a376bc0 T nwindowSetCrop
+000000000a376b20 T nwindowSetDimensions
+000000000a39bd40 T rename

@@ -1,0 +1,50 @@
+runtime_lift.c
+lift_cpu_fault.c
+lift_dispatch_support.S
+lift_dispatch.c
+lift_fast_libc.c
+lift_videoout.c
+lift_equeue.c
+lift_pm4_queue.c
+imports_gen.c
+import_names.c
+import_ids.c
+objects_gen.c
+import_map.c
+lift_placeholders.c
+lift_hle_oodle.c
+lift_hle_platform.c
+lift_perf.c
+/home/icasula/e1-cache-integration/runtime/switch/source/lift_hle_platform.c:35:22: warning: array 'toc_blob_end' assumed to have one element
+   35 | extern const uint8_t toc_blob_end[] __attribute__((alias("toc_blob_start")));
+      |                      ^~~~~~~~~~~~
+lift_hle_io.c
+lift_guest_arena.c
+lift_threads.c
+lift_spin_yield.S
+lift_nro_io.c
+/home/icasula/e1-cache-integration/runtime/switch/source/lift_nro_io.c:732:13: warning: 'trace_write_tail' defined but not used [-Wunused-function]
+  732 | static void trace_write_tail(const LiftTraceRecord *record, void *context) {
+      |             ^~~~~~~~~~~~~~~~
+/home/icasula/e1-cache-integration/runtime/switch/source/lift_nro_io.c:675:13: warning: 'trace_write_full' defined but not used [-Wunused-function]
+  675 | static void trace_write_full(uint64_t seq, const char *line, size_t len, void *context) {
+      |             ^~~~~~~~~~~~~~~~
+crash_report.c
+lift_fs_guard.c
+lift_render_job.c
+lift_videocore_bridge.c
+lift_videocore_stubs.c
+lift_heap.c
+/home/icasula/e1-cache-integration/runtime/switch/source/lift_heap.c: In function 'lift_heap_dispatch':
+/home/icasula/e1-cache-integration/runtime/switch/source/lift_heap.c:189:22: warning: unused variable 'bad0' [-Wunused-variable]
+  189 |             uint64_t bad0 = h->n_bad_free;
+      |                      ^~~~
+lift_heap_core.c
+lift_audio_sw2.c
+lift_audio_core.c
+lift_vc_pthread_stack.c
+built ... 04-ME1-videocore-cache.nacp
+5568 files -> filelist.txt
+linking 04-ME1-videocore-cache.elf
+libgcc: patched 5 guarded SME/GCS instructions
+built ... 04-ME1-videocore-cache.nro

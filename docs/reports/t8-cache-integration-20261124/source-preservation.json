@@ -1,0 +1,30 @@
+{
+  "runtime/switch/Makefile.runtime-lift": {
+    "sha256": "d4d7b8b3980c95f78468d029683c42bf04b5c26e01ccb45747f03fdc3e084621",
+    "identical_to_03_base": true
+  },
+  "runtime/switch/source/lift_threads.c": {
+    "sha256": "d4ca731a3412c554390112a13f9a7614025eb2f24689e0b198f4ea01186dfd7f",
+    "identical_to_03_base": true
+  },
+  "runtime/switch/source/runtime_lift.c": {
+    "sha256": "474a765159a2859fe7370156472c16fc50a62e575520a8bd7673d4e36d4a8a57",
+    "identical_to_03_base": true
+  },
+  "runtime/switch/source/lift_videocore_bridge.c": {
+    "sha256": "71d5fb46df11941eb0312e43d836507d92ffa29df77f13cfa3415819c9f94def",
+    "identical_to_03_base": true
+  },
+  "runtime/switch/source/lift_hle_io.c": {
+    "sha256": "8263687c8b615f9d8cbbb899e7b8729ff81e0427bbfd484f5db3ad88740310c4",
+    "identical_to_03_base": true
+  },
+  "runtime/switch/source/lift_vc_pthread_stack.c": {
+    "sha256": "af0d28487cc1b23c2e98c5f2a0f9681741ad25c827669bff401d2c8a0ae17c73",
+    "identical_to_03_base": true
+  },
+  "runtime/switch/source/lift_audio_sw2.c": {
+    "sha256": "749942943de04a87f9a36ce9e10cc5c21edef4018e68314ec3b72aba8001f49a",
+    "identical_to_03_base": true
+  }
+}
