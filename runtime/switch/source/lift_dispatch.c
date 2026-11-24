@@ -4,6 +4,7 @@
 #endif
 #include "lift_diag.h"
 #include "hle_call.h"
+#include "lift_wait_graph.h"
 #include "lift_hle_observer_impl.h"
 /* Dispatch layer for the lifted corpus, shared by the NRO and the host bench.
  * Replaces what runtime/bare/pd3_entry.c does around trampoline.S (not edited):
@@ -197,6 +198,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
 /* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site.  The depth counter tells the dispatch
  * quota (lift_threads.c) that this fiber is inside an HLE and must not be preempted by it. */
 void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
+#ifdef LIFT_WG_ENABLED
+    LiftWgFrame wg_bridge;uint64_t wg_ret=0,sp=call->args[7];if(sp<LIFT_GUEST_SIZE-8)memcpy(&wg_ret,guest+sp,8);lift_wg_enter("bridge",call->args,wg_ret,&wg_bridge);
+#endif
 #ifdef LIFT_HLE_OBSERVER
     LiftHleFrame observed;
     lift_hle_observer_enter(me1_current_slot(), (uint64_t)(uintptr_t)shim, site, &observed);
@@ -204,6 +208,9 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
     lift_hle_enter();
     host_shim_hit_inner(shim, site, call);
     lift_hle_leave();
+#ifdef LIFT_WG_ENABLED
+    lift_wg_leave(&wg_bridge);
+#endif
 #ifdef LIFT_HLE_OBSERVER
     /* Captured slot + stack-local previous frame survive yields and callbacks. */
     lift_hle_observer_leave(&observed);
@@ -250,6 +257,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     lift_hle_observer_resolve(me1_current_slot(), !name ? LIFT_HLE_UNRESOLVED :
         (fl & F_MEMCPY) ? LIFT_HLE_MEMCPY : (fl & F_MEMMOVE) ? LIFT_HLE_MEMMOVE :
         (fl & F_MEMSET) ? LIFT_HLE_MEMSET : LIFT_HLE_GENERIC);
+#endif
+#ifdef LIFT_WG_ENABLED
+    lift_wg_name(name);
 #endif
     unsigned calls = __atomic_add_fetch(&lift_hle_calls, 1, __ATOMIC_RELAXED);
     __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);

@@ -265,6 +265,10 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     if (index != -1 && vo.slot_group[index] < 0) return VO_E_INVALID_INDEX;
     vo.submit_tsc = vo_tsc();
     vo.flip_count++;
+#ifdef LIFT_WG_ENABLED
+    uint64_t wg_flip_seq=vo.flip_count;
+    lift_wg_flip(wg_flip_seq,index,0);
+#endif
     vo.flip_process_time = vo_now_ns() / 1000u;
     vo.flip_tsc = vo_tsc();
     vo.flip_arg = arg;
@@ -286,6 +290,9 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     lift_equeue_trigger_flip(handle, (uint64_t)arg);   /* driver.cpp Flip: flip events of the port */
     lift_mutex_lock(&g_vo_lock);
     (void)eop;
+#ifdef LIFT_WG_ENABLED
+    lift_wg_flip(wg_flip_seq,index,1);
+#endif
     return VO_OK;
 }
 

@@ -316,6 +316,9 @@ void me1_threads_init(uint64_t tls_base) {
     for(int i=0;i<THREAD_MAX;i++) __atomic_store_n(&g_threads[i].state,TH_FREE,__ATOMIC_RELEASE);
     for(int i=0;i<=THREAD_MAX;i++) __atomic_store_n(&g_hle_depth[i],0,__ATOMIC_RELAXED);
     lift_mutex_unlock(&thread_lock);
+#ifdef LIFT_WG_ENABLED
+    lift_wg_start();
+#endif
 }
 static ThreadCtx *slot_ctx(int idx) { return idx < 0 ? &g_main_ctx : &g_threads[idx].ctx; }
 
@@ -482,7 +485,11 @@ uint64_t me1_key_get(int key) {lift_mutex_lock(&thread_lock);int s=me1_current_s
 #define SCE_SEMA_EINVAL ((int)0x80020016)
 #define SCE_SEMA_ETIMEDOUT ((int)0x8002003c)
 #define SCE_SEMA_ECANCELED ((int)0x80020055)
-typedef struct SemaWaiter { struct SemaWaiter *next; int need, priority, result; } SemaWaiter;
+typedef struct SemaWaiter { struct SemaWaiter *next; int need, priority, result;
+#ifdef LIFT_WG_ENABLED
+ int diag_slot; uint64_t diag_deadline;
+#endif
+} SemaWaiter;
 static struct { int count, used, max, init, fifo; uint64_t generation; SemaWaiter *waiters; } g_semas[SEMA_MAX];
 static uint64_t sema_epoch;
 static int main_ps4_priority = 700;
@@ -561,6 +568,9 @@ static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tri
  if(!can_block){lift_mutex_unlock(&sema_lock);return SCE_SEMA_EBUSY;}
  if(lift_preemptive_mode && ns==0){lift_mutex_unlock(&sema_lock);return SCE_SEMA_ETIMEDOUT;}
  SemaWaiter w={NULL,need,g_semas[id].fifo?0:priority,SEMA_PENDING};
+#ifdef LIFT_WG_ENABLED
+ w.diag_slot=me1_current_slot();w.diag_deadline=until;
+#endif
  sema_add_waiter(id,&w);
  if(lift_preemptive_mode) {
   LiftCond *cond=lift_cond_ensure(&sema_changed,&sema_cond_ready);
@@ -773,3 +783,20 @@ int me1_native_main_start(void) {
 #endif
  return 0;
 }
+
+#ifdef LIFT_WG_ENABLED
+#include <unistd.h>
+void me1_wg_dump_threads(void){
+ if(lift_mutex_try_lock(&thread_lock)){
+  dprintf(1,"WG_STATE slot=-1 state=%d native_main=1\n",g_main_state);
+  for(int i=0;i<THREAD_MAX;i++)if(g_threads[i].state!=TH_FREE)dprintf(1,"WG_STATE slot=%d state=%d generation=%llu native_created=%d fn=0x%llx\n",i,g_threads[i].state,(unsigned long long)g_threads[i].generation,g_threads[i].native_created,(unsigned long long)g_threads[i].guest_fn);
+  lift_mutex_unlock(&thread_lock);
+ }else dprintf(1,"WG_DOMAIN name=thread snapshot=busy native_owner_tid=%llu\n",(unsigned long long)lift_wg_owner(&thread_lock));
+ if(lift_mutex_try_lock(&sema_lock)){
+  for(int i=1;i<SEMA_MAX;i++)if(g_semas[i].used && g_semas[i].waiters){
+   dprintf(1,"WG_SEMA id=%d count=%d max=%d generation=%llu fifo=%d owner=none\n",i,g_semas[i].count,g_semas[i].max,(unsigned long long)g_semas[i].generation,g_semas[i].fifo);
+   for(SemaWaiter *q=g_semas[i].waiters;q;q=q->next)dprintf(1,"WG_SEMA_WAIT slot=%d id=%d need=%d count=%d predicate_count_ge_need=%d priority_snapshot=%d result=%d deadline_ns=%llu\n",q->diag_slot,i,q->need,g_semas[i].count,g_semas[i].count>=q->need,q->priority,q->result,(unsigned long long)q->diag_deadline);
+  }lift_mutex_unlock(&sema_lock);
+ }else dprintf(1,"WG_DOMAIN name=sema snapshot=busy native_owner_tid=%llu\n",(unsigned long long)lift_wg_owner(&sema_lock));
+}
+#endif

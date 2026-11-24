@@ -2566,3 +2566,12 @@ Step3b still not approved;integration/cooperative runtime unchanged;no NRO/FTP.
 - native_waits, native_guest, service_locks (host+AArch64), lift_sync (host+AArch64) and hle_reentry PASS. devkitA64 lift_threads.o/sw_libc_shims.o: 0 MRS TPIDR_EL0 and 0 forbidden instructions.
 - Initial deliberately failing service/lift negative controls exhausted 30s safety bounds. Diagnostic observed expected SIGABRT after 22.894s; underlying delay unproven. Negative-only watchdogs now 120s, still require SIGABRT; positives remain 30s. Initial failures and final per-case timings retained.
 - Evidence, commands, source/object/binary hashes and full compressed logs: docs/reports/step3b-sema-priority-20261124; raw /home/icasula/e1-sema-priority-evidence. This does not prove game-stall resolution or scheduler fairness.
+
+
+## 2026-11-24 E1 Step3b bounded wait graph on f8dce651
+
+- Host-only LIFT_WAIT_GRAPH opt-in: flip submit/complete timestamps, per-slot atomic HLE/wait records, live semaphore/cond/mutex/EVF predicates and owners via per-domain try-locks. Default-disabled allocated sections match f8dce651 in five compiled modules; flagged native_waits x3 and final graph smoke PASS.
+- One-core initial probe: 129 flips / 210.272610s (0.613489 flips/s), longest inter-flip pause28.152500s followed by recovery. Observer was incomplete in generated libc_shims; evidence explicitly marked.
+- Corrected GENCFLAGS propagation and fresh complete observer: 15 flips / 95.959086s, early cut after30.084125s without flips. During the sampled29.000205s gap, guest blocks increase by3136153 and observed HLE entries by1051575 (nested entries included). No competing QEMU or recorded faults/PM4 timeouts; one complete graph.
+- Slot15 (flip producer) waits on cond0x2675e18/seq3 with associated mutex free; all sampled cond-associated mutexes free, no owner cycle. Main continues guest/dispatch code; slot17 sampled in cond broadcast and several waiters reacquire. This shows intermittent progress and contention, not a reproduced global lock deadlock. It does not prove the old600s stall cause or exclude guest-level livelock/missed event.
+- Full timestamps, rates, raw logs, graph, hashes, build recipes and limitations: docs/reports/step3b-waitgraph-20261124; raw /home/icasula/e1-step3b-waitgraph. Only two bounded runs; no integration/cooperative-branch change, NRO or FTP.

@@ -31,3 +31,15 @@ Switch spin TLS addressing follows existing guest_context.S: TPIDRRO_EL0+504,
 then local-exec TLS relocations. Host AArch64 uses its native TPIDR_EL0 ABI.
 The hardware unaligned-memory smoke test from442 is not claimed or bypassed;
 it remains a prerequisite before enabling native guest execution.
+
+
+Step3b host-only wait graph: add `-DLIFT_WAIT_GRAPH` to EXTRA_CFLAGS when
+building the host runtime. Makefile propagates it to generated-HLE GENCFLAGS.
+Default binaries contain none of the instrumentation.
+`python3 scripts/e1_native_wait_graph.py --binary <diagnostic-ELF> --image <image> --output <fresh-dir> --cpu 0 --seconds 210` checks that both graph callbacks are defined,
+records per-flip timestamps, and stops after a30s output gap or the budget.
+The independent driver watchdog is225s for that invocation. Graph records
+are per native owner/slot and sampled per lock domain, not globally atomic;
+COND_WAIT_CALL includes mutex reacquisition and does not prove kernel sleep.
+See docs/reports/step3b-waitgraph-20261124 for the real one-core probes,
+flag-disabled object comparison and the semaphore/mutex graph smoke contract.

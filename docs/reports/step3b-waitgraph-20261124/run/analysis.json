@@ -1,0 +1,52 @@
+{
+  "frames": 129,
+  "first_s": 21.133516,
+  "last_s": 199.941292,
+  "run_s": 210.27260988700073,
+  "rate_wall": 0.6134893178399404,
+  "rate_between_first_last": 0.7158525365250334,
+  "max_interflip_gap_s": 28.152499999999996,
+  "blocks_near_last_flip": 12303206,
+  "blocks_final_sample": 14435771,
+  "blocks_after_last_flip_approx": 2132565,
+  "window_seconds": 9.998998924,
+  "last_flips": [
+    {
+      "phase": "complete",
+      "mono_ns": 16513973687622,
+      "elapsed_s": 199.116584,
+      "flip": 127,
+      "index": 1,
+      "slot": 15
+    },
+    {
+      "phase": "complete",
+      "mono_ns": 16514341743288,
+      "elapsed_s": 199.48464,
+      "flip": 128,
+      "index": 0,
+      "slot": 15
+    },
+    {
+      "phase": "complete",
+      "mono_ns": 16514798395434,
+      "elapsed_s": 199.941292,
+      "flip": 129,
+      "index": 1,
+      "slot": 15
+    }
+  ],
+  "stop": [
+    [
+      "BUDGET",
+      "210.077846",
+      "129",
+      "129",
+      "10.136554"
+    ]
+  ],
+  "hle_entries_final": [
+    209.882,
+    3618990
+  ]
+}

@@ -1,0 +1,4 @@
+/home/icasula/e1-step3b-waitgraph/native-waits-diag/libc.c: In function ‘wg_sync_handle’:
+/home/icasula/e1-step3b-waitgraph/native-waits-diag/libc.c:3366:35: warning: implicit declaration of function ‘dprintf’ [-Wimplicit-function-declaration]
+ 3366 |  uint64_t word=0;if(!gok(addr,8)){dprintf(1,"WG_SYNC slot=%d address=0x%llx invalid=1\n",slot,(unsigned long long)addr);return;}
+      |                                   ^~~~~~~

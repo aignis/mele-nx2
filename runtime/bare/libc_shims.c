@@ -3213,6 +3213,9 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             if(lift_wait_concurrent() && timed){int bad=0;until=native_until(native_timeout_ns(posix,rdx,&bad));if(bad)return posix?22u:0x80020016ull;}
             if (saved) { sync_count[m] = 0; sync_owner[m] = SYNC_FREE; sync_notify(); }   /* release fully */
             int seq = sync_count[h];
+#ifdef LIFT_WG_ENABLED
+            lift_wg_predicate((uint64_t)seq);
+#endif
             uint64_t res = 0;
             cond_waits++;
             cond_log(timed ? "timedwait" : "wait", rdi, me, rsi);
@@ -3331,10 +3334,16 @@ static int service_can_block(const char *n) {
 }
 uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult *result) {
  if(service_can_block(name)) lift_sync_assert_unlocked();
+#ifdef LIFT_WG_ENABLED
+ LiftWgFrame wg_frame;uint64_t wg_ret=0;if(gok(args[7],8))memcpy(&wg_ret,guest+args[7],8);lift_wg_enter(name,args,wg_ret,&wg_frame);
+#endif
  HleServiceActivation activation={service_lock(name)};
  if(activation.lock) lift_mutex_lock(activation.lock);
  uint64_t value=hle_dispatch_body(name,args,result,&activation);
  if(activation.lock) lift_mutex_unlock(activation.lock);
+#ifdef LIFT_WG_ENABLED
+ lift_wg_leave(&wg_frame);
+#endif
  return value;
 }
 static uint64_t hle_dispatch_same(HleServiceActivation *activation,const char *name,const uint64_t *args) {
@@ -3349,3 +3358,35 @@ void me1_equeue_signal_flip(int32_t handle,uint64_t arg) { lift_mutex_lock(&bare
 uint64_t hle_dispatch(const char *name,const uint64_t *a) {
     LiftHleResult local={0};return hle_dispatch_frame(name,a,&local);
 }
+
+#ifdef LIFT_WG_ENABLED
+#include <unistd.h>
+/* Each domain is sampled under its own try-lock. There is no global snapshot
+ * and no diagnostic acquisition waits on a potentially deadlocked owner. */
+static void wg_sync_handle(int slot,uint64_t addr,int cond,uint64_t expected){
+ uint64_t word=0;if(!gok(addr,8)){dprintf(1,"WG_SYNC slot=%d address=0x%llx invalid=1\n",slot,(unsigned long long)addr);return;}
+ memcpy(&word,guest+addr,8);int h=(int)(word&0xffff);
+ if((word&0xffff000000000000ull)!=SYNC_TAG || h<=0 || h>=SYNC_MAX){dprintf(1,"WG_SYNC slot=%d address=0x%llx unallocated=1 word=0x%llx\n",slot,(unsigned long long)addr,(unsigned long long)word);return;}
+ if(cond)dprintf(1,"WG_COND slot=%d address=0x%llx handle=%d used=%d generation=%llu expected_seq=%llu current_seq=%d predicate_seq_changed=%d owner=none\n",slot,(unsigned long long)addr,h,sync_used[h],(unsigned long long)sync_generation[h],(unsigned long long)expected,sync_count[h],sync_count[h]!=(int)expected);
+ else dprintf(1,"WG_MUTEX slot=%d address=0x%llx handle=%d used=%d generation=%llu owner_slot=%d recursive_count=%d predicate_free_or_self=%d\n",slot,(unsigned long long)addr,h,sync_used[h],(unsigned long long)sync_generation[h],sync_owner[h],sync_count[h],sync_owner[h]==SYNC_FREE || sync_owner[h]==slot);
+}
+void me1_wg_dump_hle(void){
+ if(lift_mutex_try_lock(&sync_lock)){
+  for(int slot=-1;slot<48;slot++){LiftWgSnapshot x;if(!lift_wg_read(slot,&x) || !x.active || !x.name)continue;const char *n=(const char*)(uintptr_t)x.name;
+   if(str_pref(n,"scePthreadMutex") || str_pref(n,"pthread_mutex_"))wg_sync_handle(slot,x.args[0],0,0);
+   if(str_pref(n,"scePthreadCond") || str_pref(n,"pthread_cond_")){wg_sync_handle(slot,x.args[0],1,x.predicate);wg_sync_handle(slot,x.args[1],0,0);}
+  }lift_mutex_unlock(&sync_lock);
+ }else dprintf(1,"WG_DOMAIN name=sync snapshot=busy native_owner_tid=%llu\n",(unsigned long long)lift_wg_owner(&sync_lock));
+ if(lift_mutex_try_lock(&evf_lock)){
+  for(int slot=-1;slot<48;slot++){LiftWgSnapshot x;if(!lift_wg_read(slot,&x) || !x.active || !x.name)continue;const char *n=(const char*)(uintptr_t)x.name;if(!str_eq(n,"sceKernelWaitEventFlag"))continue;
+   int h=(int)x.args[0]-1;if(h>=0 && h<64){uint64_t pat=x.args[1],mode=x.args[2],bits=evf_bits[h];dprintf(1,"WG_EVF slot=%d handle=%llu used=%d generation=%llu bits=0x%llx pattern=0x%llx mode=0x%llx predicate=%d owner=none\n",slot,(unsigned long long)x.args[0],evf_used[h],(unsigned long long)evf_generation[h],(unsigned long long)bits,(unsigned long long)pat,(unsigned long long)mode,(mode&1)?((bits&pat)==pat):((bits&pat)!=0));}
+  }lift_mutex_unlock(&evf_lock);
+ }else dprintf(1,"WG_DOMAIN name=evf snapshot=busy native_owner_tid=%llu\n",(unsigned long long)lift_wg_owner(&evf_lock));
+ /* Inspect the guest polling object identified in the previous diagnostic.
+  * Raw values only: the virtual predicate's implementation is resolved offline. */
+ for(int slot=-1;slot<48;slot++){LiftWgSnapshot x;if(!lift_wg_read(slot,&x) || x.args[7]!=0x6da477 || !gok(x.args[6],0xc8))continue;
+  uint64_t obj=x.args[6],vt=0,fn=0;uint32_t a8,ac,b4;memcpy(&vt,guest+obj,8);if(gok(vt+0x88,8))memcpy(&fn,guest+vt+0x88,8);memcpy(&a8,guest+obj+0xa8,4);memcpy(&ac,guest+obj+0xac,4);memcpy(&b4,guest+obj+0xb4,4);
+  dprintf(1,"WG_GUEST_POLL slot=%d object=0x%llx vtable=0x%llx predicate_fn=0x%llx a8=%u ac=%u b4=%u sampled_without_guest_lock=1\n",slot,(unsigned long long)obj,(unsigned long long)vt,(unsigned long long)fn,a8,ac,b4);
+ }
+}
+#endif

@@ -6,6 +6,7 @@
 #ifndef LIFT_SYNC_H
 #define LIFT_SYNC_H
 #include <stdint.h>
+#include "lift_wait_graph.h"
 #include <errno.h>
 #include <stdlib.h>
 #ifdef __SWITCH__
@@ -70,6 +71,7 @@ static inline void lift_mutex_lock(LiftMutex *m) {
     if (pthread_mutex_lock(&m->native)) abort();
 #endif
     lift_sync_acquired(m);
+    LIFT_WG_LOCK(m,1);
 }
 static inline int lift_mutex_try_lock(LiftMutex *m) {
     lift_sync_before_lock(m);
@@ -80,11 +82,12 @@ static inline int lift_mutex_try_lock(LiftMutex *m) {
     if (rc && rc!=EBUSY) abort();
     int ok=rc==0;
 #endif
-    if(ok) lift_sync_acquired(m);
+    if(ok) { lift_sync_acquired(m); LIFT_WG_LOCK(m,1); }
     return ok;
 }
 static inline void lift_mutex_unlock(LiftMutex *m) {
     lift_sync_released(m);
+    LIFT_WG_LOCK(m,0);
 #ifdef __SWITCH__
     mutexUnlock(&m->native);
 #else
@@ -117,6 +120,7 @@ static inline LiftCond *lift_cond_ensure(LiftCond *c,int *ready) {
 static inline int lift_cond_wait_ns(LiftCond *c,LiftMutex *m,uint64_t ns) {
     lift_sync_released(m);
     lift_sync_assert_unlocked();
+    LIFT_WG_WAIT(1); LIFT_WG_LOCK(m,0);
     int rc;
 #ifdef __SWITCH__
     Result res=condvarWaitTimeout(&c->native,&m->native,ns);
@@ -131,7 +135,9 @@ static inline int lift_cond_wait_ns(LiftCond *c,LiftMutex *m,uint64_t ns) {
         rc=pthread_cond_timedwait(&c->native,&m->native,&until);
     }
 #endif
-    lift_sync_acquired(m); return rc;
+    lift_sync_acquired(m);
+    LIFT_WG_LOCK(m,1); LIFT_WG_WAIT(0);
+    return rc;
 }
 static inline void lift_cond_signal(LiftCond *c) {
 #ifdef __SWITCH__
