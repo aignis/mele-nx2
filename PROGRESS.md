@@ -2717,3 +2717,8 @@ Datos: `out/console/run19/combo5.log`; migas `LIFT_CRUMB` (una cada 10.000 dispa
 - Medir en combo6/perf2: (1) ticks de host por shim y por hilo (tabla nombre + ciclos + cuenta) al salir; (2) histograma de tamanos de memcpy/memset/memmove (<16/<64/<256/<1K/<4K/>=64K + bytes totales); el hook `me1_memcpy_note` ya existe y es no-op en el NRO; (3) LR/return address del guest al entrar en los 8 shims mas frecuentes, para simbolizar el bucle caliente; (4) contadores por flip (draws, dispatches, memcpy) ya en el guest; (5) en el sink, por job: tiempo render/present y si produjo imagen fresca.
 
 Inventario: [docs/limpieza-20261124/inventario-e1.md](docs/limpieza-20261124/inventario-e1.md). Estado oficial: [docs/estado-actual.md](docs/estado-actual.md). No se ejecutaron pruebas ni limpieza.
+
+
+## Respaldo de pendientes de raiz para E2 (20261124)
+
+Snapshot sin atribucion ni cambios a originales: V:/masseffect/me1-sw2/out/cleanup-root-backup-20261124-102045. HEAD, estado, diffs binarios y 11 copias exactas; inventario E3 separado. manifest.json SHA256 011e2b3d58fa2b5d31f7ea88acfec34baa2621d766ed0bc517ccf548e74b30ed; SHA256SUMS contiene 23 entradas. Dos comprobaciones de hashes PASS. Repositorio comun WSL intacto. Sin QEMU, borrados ni nuevos worktrees. Estado oficial: docs/estado-actual.md.
