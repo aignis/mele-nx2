@@ -40,7 +40,7 @@ static void fatal_write(char *payload) {
     char line[2304]; const char *build=lift_session_build(),*run=lift_session_run(); if(!build||!run)return;
     for(char *p=payload;*p;p++)if(*p=='\r'||*p=='\n')*p=' ';
     int n=snprintf(line,sizeof line,"build=%s run=%s tick=%llu %s\n",build,run,(unsigned long long)tick_ms(),payload);
-    if(n>0&&(size_t)n<sizeof line)(void)lift_session_append_profile(line,(unsigned long)n,1);
+    if(n>0&&(size_t)n<sizeof line)(void)lift_session_append_fatal(line,(unsigned long)n);
 }
 static void affinity_fatal(const Lift2c0Snapshot *a,void *unused) {
     (void)unused; char data[2048]; size_t n=0;

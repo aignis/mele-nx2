@@ -1,0 +1,9 @@
+{
+  "runtime/switch/source/lift_nro_io.c": "73e686366a4a8e94c1a12ed9f16c6829b66b5c6d7a05b982e33bb24a34020d6c",
+  "runtime/switch/source/lift_profile_integration.c": "fd6fd74415da7d437cb9343c25e380c50abd4dc23619c01b821cf9864a4d03b9",
+  "runtime/switch/source/lift_session.c": "cef74a073dfa4aed2cf0d2a320a51e25a5c89917d36ea3a600af3d117488711c",
+  "runtime/switch/source/lift_session.h": "2f0f2d45d620928393dbfed534fc45e583877ae2f92fffd02895cc31895d8a0d",
+  "runtime/switch/test/test_profile_integration.c": "070d1b9010281035fd9ca11912d5d3e049f4191c95ff2e5e753f566f69a9c612",
+  "scripts/test_telemetry_persistence.py": "b11eb1bca072b08ed06800588d99a4c83994ffba67d44d3c680392a6f02c7632",
+  "runtime/switch/test/test_partial_ownership.c": "c178ea5aff8cd8f4037cc1d3f75d54db243a0629eb12d631ed5fefc8b641ef08"
+}

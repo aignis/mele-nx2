@@ -7,6 +7,10 @@ def run(cmd,label):
 run(['bash','scripts/test_profile_session.sh'],'profile-regressions')
 run(['gcc','-std=gnu11','-O2','-Wall','-Wextra','-Werror','-Iruntime/switch/source','runtime/switch/test/test_telemetry_io.c','runtime/switch/source/lift_session.c','-Wl,--wrap=open','-Wl,--wrap=write','-Wl,--wrap=fsync','-o',out/'io-test'],'io-build')
 for mode in ['', 'open','write','fsync']:run([out/'io-test',*([mode] if mode else [])],'io-'+(mode or 'normal'))
+run(['gcc','-std=gnu11','-O2','-Wall','-Wextra','-Werror','-pthread','-DLIFT_SESSION_COLLISION_TEST','-Iruntime/switch/source','runtime/switch/test/test_profile_integration.c','runtime/switch/source/lift_profile_integration.c','-Wl,--wrap=fsync','-o',out/'fatal-collision-test'],'fatal-collision-build')
+run([out/'fatal-collision-test'],'fatal-collision')
+run(['gcc','-std=gnu11','-O2','-Wall','-Wextra','-Werror','-pthread','-Iruntime/switch/source','runtime/switch/test/test_partial_ownership.c','-Wl,--wrap=open','-Wl,--wrap=write','-Wl,--wrap=close','-o',out/'partial-test'],'partial-build')
+run([out/'partial-test'],'partial-concurrent');run([out/'partial-test','endfail'],'partial-end-failure')
 # Only expose the existing mutex to the host test; method bodies remain verbatim.
 inc=out/'include';inc.mkdir();header=root/'renderer/switch_videocore/include/t8_frame_profile.h';(inc/header.name).write_text(header.read_text().replace('class Snapshots {','class Snapshots { public:'))
 run(['g++','-std=c++20','-O2','-pthread','-I'+str(inc),'-Iruntime/switch/source','runtime/switch/test/test_telemetry_snapshot_busy.cpp','-o',out/'snapshot-test'],'snapshot-build');run([out/'snapshot-test'],'snapshot-busy')

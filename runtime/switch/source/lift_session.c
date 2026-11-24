@@ -10,6 +10,9 @@
 static char session_path[256], session_extra_path[256], session_build[33], session_run[33];
 static int session_active, session_log_fd = -1;
 static int telemetry_fd = -1, partial_fd = -1, telemetry_errno;
+static int fatal_fd=-1,partial_closed,partial_errno,fatal_errno;
+static unsigned partial_lock,fatal_lock;
+static unsigned long fatal_bytes;
 static uint64_t telemetry_seq, telemetry_tick;
 static unsigned error_reports,writer_busy;
 static unsigned session_ending;
@@ -26,6 +29,55 @@ static void lock(unsigned *p) { while (__atomic_exchange_n(p, 1, __ATOMIC_ACQUIR
 static void unlock(unsigned *p) { __atomic_store_n(p, 0, __ATOMIC_RELEASE); }
 static int session_write_all(int fd, const char *p, size_t n);
 static int session_line(const char *kind, int fd);
+static int partial_open_locked(const char *path) {
+    if(partial_closed){errno=EBADF;return 0;}
+    if(!path || strlen(path)>=sizeof session_path){errno=EINVAL;return 0;}
+    if(partial_fd>=0){if(strcmp(path,session_path)){errno=EINVAL;return 0;}return 1;}
+    int fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
+    if(fd<0)return 0;
+    strcpy(session_path,path);partial_fd=fd;return 1;
+}
+static void partial_failed(int code){__atomic_store_n(&partial_errno,code?code:EIO,__ATOMIC_RELEASE);}
+int lift_session_partial_errno(void){return __atomic_load_n(&partial_errno,__ATOMIC_ACQUIRE);}
+int lift_session_fatal_errno(void){return __atomic_load_n(&fatal_errno,__ATOMIC_ACQUIRE);}
+static int partial_write_locked(const char *data,size_t size) {
+    int ok=partial_fd>=0 && session_write_all(partial_fd,data,size);
+    int code=ok?0:(partial_fd<0?EBADF:errno);
+    if(ok && fsync(partial_fd)!=0){ok=0;code=errno;}
+    if(!ok)partial_failed(code);
+    return ok;
+}
+int lift_session_partial_mark(const char *path,const char *tag) {
+    if(!tag)return 0;
+    size_t n=strnlen(tag,65536);if(n>=65536){partial_failed(EFBIG);return 0;}
+    lock(&partial_lock);
+    int ok=partial_open_locked(path);
+    if(ok)ok=session_write_all(partial_fd,tag,n) && session_write_all(partial_fd,"\n",1);
+    if(ok && fsync(partial_fd)!=0)ok=0;
+    if(!ok)partial_failed(errno);
+    unlock(&partial_lock);return ok;
+}
+int lift_session_append_fatal(const char *data,unsigned long size) {
+    lock(&fatal_lock);int ok=0,code=0;
+    if(!data || size>4096 || fatal_bytes>16384-size)code=EFBIG;
+    else if(fatal_fd<0)code=EBADF;
+    else {
+        fatal_bytes+=size;ok=session_write_all(fatal_fd,data,size);
+        if(!ok)code=errno;
+        if(fsync(fatal_fd)!=0){ok=0;code=errno;}
+    }
+    if(!ok)__atomic_store_n(&fatal_errno,code?code:EIO,__ATOMIC_RELEASE);
+    unlock(&fatal_lock);return ok;
+}
+int lift_session_attach_fatal(const char *path) {
+    lock(&fatal_lock);int ok=0;
+    if(session_active && path && fatal_fd<0) {
+        fatal_fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
+        if(fatal_fd>=0){ok=session_line("RUN_BEGIN",fatal_fd);if(fsync(fatal_fd)!=0)ok=0;}
+    }
+    if(!ok)__atomic_store_n(&fatal_errno,errno?errno:EIO,__ATOMIC_RELEASE);
+    unlock(&fatal_lock);return ok;
+}
 /* Caller owns profile_lock. Errors are sticky and persisted independently of the
  * failed telemetry fd. Failure of this best-effort state write never recurses. */
 static void telemetry_error(const char *stage, int code) {
@@ -35,8 +87,8 @@ static void telemetry_error(const char *stage, int code) {
     if(error_reports++>=16)return;
     char line[200];
     int n=snprintf(line,sizeof line,"TELEMETRY_ERROR build=%s run=%s tick=%llu stage=%s errno=%d\n",session_build,session_run,(unsigned long long)__atomic_load_n(&telemetry_tick,__ATOMIC_RELAXED),stage,code);
-    if(partial_fd>=0 && n>0 && (size_t)n<sizeof line) {
-        (void)session_write_all(partial_fd,line,(size_t)n); (void)fsync(partial_fd);
+    if(n>0 && (size_t)n<sizeof line) {
+        lock(&partial_lock);(void)partial_write_locked(line,(size_t)n);unlock(&partial_lock);
     }
 }
 static int telemetry_write(const char *data, size_t size) {
@@ -121,10 +173,6 @@ static int session_line(const char *kind, int fd) {
     int n=snprintf(line,sizeof line,"%s build=%s run=%s\n",kind,session_build,session_run);
     return n>0 && (size_t)n<sizeof line && session_write_all(fd,line,(size_t)n);
 }
-static int session_path_line(const char *path, const char *kind) {
-    int fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666); if(fd<0) return 0;
-    int ok=session_line(kind,fd); if(fsync(fd)!=0) ok=0; if(close(fd)!=0) ok=0; return ok;
-}
 void lift_session_end(void) {
     if (__atomic_exchange_n(&session_ending, 1, __ATOMIC_ACQ_REL) || !session_active) return;
     extern void lift_sampler_stop(void) __attribute__((weak));
@@ -143,21 +191,47 @@ void lift_session_end(void) {
     session_active=0;
     unlock(&profile_lock);
     unlock(&sample_lock);
-    (void)session_path_line(session_path,"RUN_END");
-    if(partial_fd>=0) {(void)fsync(partial_fd);(void)close(partial_fd);partial_fd=-1;}
+    lock(&partial_lock);
+    int end_ok=partial_fd>=0 && session_line("RUN_END",partial_fd);
+    if(!end_ok)partial_failed(partial_fd<0?EBADF:errno);
+    if(partial_fd>=0) {
+        if(fsync(partial_fd)!=0){partial_failed(errno);end_ok=0;}
+        if(close(partial_fd)!=0){partial_failed(errno);end_ok=0;}
+        partial_fd=-1;
+    }
+    partial_closed=1;
+    if(!end_ok) {
+        char error[180];int n=snprintf(error,sizeof error,"SESSION_ERROR build=%s run=%s tick=%llu stage=partial_end errno=%d\n",session_build,session_run,(unsigned long long)__atomic_load_n(&telemetry_tick,__ATOMIC_RELAXED),lift_session_partial_errno());
+        if(n>0&&(size_t)n<sizeof error)(void)lift_session_append_fatal(error,(unsigned long)n);
+    }
+    unlock(&partial_lock);
+    lock(&fatal_lock);
+    if(fatal_fd>=0) {
+        int ok=session_line("RUN_END",fatal_fd);
+        if(fsync(fatal_fd)!=0)ok=0;
+        if(close(fatal_fd)!=0)ok=0;
+        if(!ok)__atomic_store_n(&fatal_errno,errno?errno:EIO,__ATOMIC_RELEASE);
+        fatal_fd=-1;
+    }
+    unlock(&fatal_lock);
     if(session_log_fd>=0) { (void)session_line("RUN_END",session_log_fd); (void)fsync(session_log_fd); }
 }
 int lift_session_start(const char *path,const char *build,uint64_t a,uint64_t b) {
-    if(session_active) return 1;
-    if(!path || !build || strlen(path)>=sizeof session_path || strlen(build)!=32) return 0;
-    for(unsigned i=0;i<32;i++) if(!((build[i]>='0' && build[i]<='9') || (build[i]>='a' && build[i]<='f'))) return 0;
-    strcpy(session_path,path); strcpy(session_build,build);
+    lock(&partial_lock);
+    if(session_active){unlock(&partial_lock);return 1;}
+    int valid=path && build && strlen(path)<sizeof session_path && strlen(build)==32;
+    if(valid)for(unsigned i=0;i<32;i++)if(!((build[i]>='0'&&build[i]<='9')||(build[i]>='a'&&build[i]<='f')))valid=0;
+    if(!valid){unlock(&partial_lock);return 0;}
+    strcpy(session_build,build);
     snprintf(session_run,sizeof session_run,"%016llx%016llx",(unsigned long long)a,(unsigned long long)b);
-    if(atexit(lift_session_end)!=0) return 0;
-    if(!session_path_line(session_path,"RUN_BEGIN")) return 0;
-    partial_fd=open(session_path,O_WRONLY|O_APPEND);
-    if(partial_fd<0)return 0;
-    session_active=1; return 1;
+    static int registered;
+    if(!registered){if(atexit(lift_session_end)!=0){unlock(&partial_lock);return 0;}registered=1;}
+    int ok=partial_open_locked(path);
+    if(ok)ok=session_line("RUN_BEGIN",partial_fd);
+    if(ok && fsync(partial_fd)!=0)ok=0;
+    if(!ok)partial_failed(errno);
+    if(ok)session_active=1;
+    unlock(&partial_lock);return ok;
 }
 int lift_session_attach_path(const char *path) {
     lock(&profile_lock);

@@ -119,28 +119,12 @@ static ssize_t tee_error(struct _reent *r, void *fd, const char *p, size_t n) {
     return g_orig_err && g_orig_err->write_r ? g_orig_err->write_r(r, fd, p, n) : (ssize_t)n;
 }
 
-/* Append one tag to sdmc:/runtime-lift.partial, open+close per mark (same technique as the probe's
- * probe_mark, which works in userAppInit: libounce already has sdmc: mounted before main), and
- * mirror it to svcOutputDebugString.  Returns 1 if the SD write worked. */
+/* All partial writes use the one session-owned descriptor, including early marks. */
 static int write_partial(const char *tag, int error) {
     if (!error && !lift_diag_enabled()) return 0;
-#ifdef LIFT_GFX
-    flush_lock();
-    if (!error && !lift_diag_enabled()) { flush_unlock(); return 0; }
-#endif
-    if (error) fprintf(stderr, "%s\n", tag);
-    else svcOutputDebugString(tag, strlen(tag));
-    FILE *f = fopen("sdmc:/" LIFT_STR(LIFT_NAME) ".partial", "a");
-    int ok = 0;
-    if (f) {
-        ok = fprintf(f, "%s\n", tag) >= 0;
-        if (fflush(f) != 0) ok = 0;
-        if (fclose(f) != 0) ok = 0;
-    }
-#ifdef LIFT_GFX
-    flush_unlock();
-#endif
-    return ok;
+    if (error) fprintf(stderr,"%s\n",tag);
+    else svcOutputDebugString(tag,strlen(tag));
+    return lift_session_partial_mark("sdmc:/" LIFT_STR(LIFT_NAME) ".partial",tag);
 }
 
 int lift_early_mark(const char *tag) { return write_partial(tag, 0); }
@@ -496,6 +480,8 @@ void lift_log_open_sd(const char *path) {
                 svcOutputDebugString("LIFT_SESSION_BEGIN_FAILED",25);
         }
 #ifdef LIFT_VIDEOCORE
+        if (!lift_session_attach_fatal("sdmc:/me1/t8-fatal.log"))
+            svcOutputDebugString("LIFT_SESSION_FATAL_FAILED",sizeof("LIFT_SESSION_FATAL_FAILED")-1);
         if (!lift_session_attach_path("sdmc:/me1/t8-telemetry.log"))
             svcOutputDebugString("LIFT_SESSION_TELEMETRY_FAILED",sizeof("LIFT_SESSION_TELEMETRY_FAILED")-1);
 #endif
