@@ -9,7 +9,7 @@
       "-c",
       "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_session.c",
       "-o",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/lift_session-o2.o"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/lift_session-o2.o"
     ],
     "rc": 0,
     "expected": 0
@@ -24,7 +24,7 @@
       "-c",
       "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_profile_integration.c",
       "-o",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/lift_profile_integration-o2.o"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/lift_profile_integration-o2.o"
     ],
     "rc": 0,
     "expected": 0
@@ -39,13 +39,13 @@
       "-no-pie",
       "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
       "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2.cpp",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/lift_session-o2.o",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/lift_profile_integration-o2.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2.cpp",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/lift_session-o2.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/lift_profile_integration-o2.o",
       "-Wl,--wrap=fsync",
       "-Wl,--wrap=lift_session_append_fatal",
       "-o",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2"
     ],
     "rc": 0,
     "expected": 0
@@ -54,9 +54,9 @@
     "command": [
       "timeout",
       "20",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2",
       "0",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2-0"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2-0"
     ],
     "rc": 0,
     "expected": 0
@@ -65,9 +65,9 @@
     "command": [
       "timeout",
       "20",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2",
       "1",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2-1"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2-1"
     ],
     "rc": -6,
     "expected": -6
@@ -76,9 +76,9 @@
     "command": [
       "timeout",
       "20",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2",
       "2",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2-2"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2-2"
     ],
     "rc": -6,
     "expected": -6
@@ -87,9 +87,9 @@
     "command": [
       "timeout",
       "20",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2",
       "3",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2-3"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2-3"
     ],
     "rc": -6,
     "expected": -6
@@ -98,9 +98,9 @@
     "command": [
       "timeout",
       "20",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2",
       "4",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2-4"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2-4"
     ],
     "rc": 0,
     "expected": 0
@@ -109,9 +109,9 @@
     "command": [
       "timeout",
       "20",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2",
       "5",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/o2-5"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/o2-5"
     ],
     "rc": 0,
     "expected": 0
@@ -128,7 +128,7 @@
       "-c",
       "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_session.c",
       "-o",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/lift_session-san.o"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/lift_session-san.o"
     ],
     "rc": 0,
     "expected": 0
@@ -145,7 +145,7 @@
       "-c",
       "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_profile_integration.c",
       "-o",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/lift_profile_integration-san.o"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/lift_profile_integration-san.o"
     ],
     "rc": 0,
     "expected": 0
@@ -162,13 +162,13 @@
       "-no-pie",
       "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
       "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san.cpp",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/lift_session-san.o",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/lift_profile_integration-san.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san.cpp",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/lift_session-san.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/lift_profile_integration-san.o",
       "-Wl,--wrap=fsync",
       "-Wl,--wrap=lift_session_append_fatal",
       "-o",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san"
     ],
     "rc": 0,
     "expected": 0
@@ -177,9 +177,9 @@
     "command": [
       "timeout",
       "20",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san",
       "0",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san-0"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san-0"
     ],
     "rc": 0,
     "expected": 0
@@ -188,9 +188,9 @@
     "command": [
       "timeout",
       "20",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san",
       "1",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san-1"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san-1"
     ],
     "rc": -6,
     "expected": -6
@@ -199,9 +199,9 @@
     "command": [
       "timeout",
       "20",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san",
       "2",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san-2"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san-2"
     ],
     "rc": -6,
     "expected": -6
@@ -210,9 +210,9 @@
     "command": [
       "timeout",
       "20",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san",
       "3",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san-3"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san-3"
     ],
     "rc": -6,
     "expected": -6
@@ -221,9 +221,9 @@
     "command": [
       "timeout",
       "20",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san",
       "4",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san-4"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san-4"
     ],
     "rc": 0,
     "expected": 0
@@ -232,9 +232,9 @@
     "command": [
       "timeout",
       "20",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san",
       "5",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/san-5"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/san-5"
     ],
     "rc": 0,
     "expected": 0
@@ -251,13 +251,13 @@
       "-no-pie",
       "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
       "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/before.cpp",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/lift_session-san.o",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/lift_profile_integration-san.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/before.cpp",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/lift_session-san.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/lift_profile_integration-san.o",
       "-Wl,--wrap=fsync",
       "-Wl,--wrap=lift_session_append_fatal",
       "-o",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/before"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/before"
     ],
     "rc": 0,
     "expected": 0
@@ -266,9 +266,9 @@
     "command": [
       "timeout",
       "20",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/before",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/before",
       "1",
-      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124/before-1"
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/init-drain-fatal-20261124-final/before-1"
     ],
     "rc": -6,
     "expected": -6

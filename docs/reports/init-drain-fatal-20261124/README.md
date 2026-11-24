@@ -13,7 +13,7 @@ For an error before the initial drain, independently attempt Context::drain befo
 ## Host verification
 
 ```
-python3 tests/e2_callback_drain/init_run.py out/init-drain-fatal-20261124
+python3 tests/e2_callback_drain/init_run.py out/init-drain-fatal-20261124-final
 python3 tests/e2_callback_drain/run.py out/callback-drain-init-compat-20261124
 ```
 
@@ -39,3 +39,5 @@ Existing callback-drain modes 0..8 and both negative controls also PASS (normal 
 backend.cpp compiles with the recorded devkitA64 O2 flags against the composed callback/metrics headers. Switch compiler command, object/source SHA-256 and disassembly counts are archived. ISA PASS: zero MRS TPIDR_EL0 and zero TPIDR2_EL0, GCSPR_EL0, CNTVCT_EL0, AXFLAG, XAFLAG occurrences.
 
 No actual GPU/console run, library reconstruction or NRO link is claimed. No E3 overlay, selection policy, integration/me1 or Windows root file is changed. This focused init correction is delivered for independent review before further telemetry or documentation work.
+
+Evidence refresh: the Python driver was normalized to the LF representation stored by Git and the complete six-mode O2/ASan/UBSan suite plus negative control rerun in the final output directory. Production source and its audited Switch object are unchanged. source-hashes.json matches both worktree bytes and committed source blobs.
