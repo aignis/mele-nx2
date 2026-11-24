@@ -96,6 +96,25 @@ def apply(upstream: Path, root: Path, save, switch):
 """
     branch = _once(branch, old, new)
 
+    # --- JoinOverlap: propagate dma_exposed to the replacement -----------------
+    old = """    Buffer& new_buffer = slot_buffers[new_buffer_id];
+    Buffer& overlap = slot_buffers[overlap_id];
+    if (accumulate_stream_score) {
+        new_buffer.IncreaseStreamScore(overlap.StreamScore() + 1);
+    }
+"""
+    new = """    Buffer& new_buffer = slot_buffers[new_buffer_id];
+    Buffer& overlap = slot_buffers[overlap_id];
+    // The joined buffer inherits DMA/BDA exposure from every absorbed buffer: its
+    // copied bytes may have been written by a DMA shader via the BDA page table
+    // without marking either tracker, so the replacement must stay dirty.
+    new_buffer.dma_exposed = new_buffer.dma_exposed || overlap.dma_exposed;
+    if (accumulate_stream_score) {
+        new_buffer.IncreaseStreamScore(overlap.StreamScore() + 1);
+    }
+"""
+    branch = _once(branch, old, new)
+
     # --- counter declarations --------------------------------------------------
     old = "    int max_deletions = force_test_gc ? 64 : (aggressive ? 64 : 32);\n"
     new = old + """#ifdef T8_GC_PREVENTIVE
