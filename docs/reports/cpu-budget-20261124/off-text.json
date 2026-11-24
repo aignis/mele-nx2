@@ -1,0 +1,14 @@
+[
+  {
+    "source": "lift_dispatch.c",
+    "text_sha_before": "10c8cf85f2c6ffb1c9fd69b151255e2c48674c615ae0112560e644c32eb1752e",
+    "text_sha_after_off": "10c8cf85f2c6ffb1c9fd69b151255e2c48674c615ae0112560e644c32eb1752e",
+    "identical_text": true
+  },
+  {
+    "source": "lift_threads.c",
+    "text_sha_before": "68580d0372e79b2050520a09cfa3e5ba88ea43f3f9728c362551bcfbf302da7c",
+    "text_sha_after_off": "68580d0372e79b2050520a09cfa3e5ba88ea43f3f9728c362551bcfbf302da7c",
+    "identical_text": true
+  }
+]

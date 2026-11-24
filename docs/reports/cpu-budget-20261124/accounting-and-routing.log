@@ -1,0 +1,6 @@
+["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-pthread", "-I/home/icasula/e1-console-crash/runtime/switch/source", "/home/icasula/e1-console-crash/tests/e1_cpu_budget/accounting.c", "-o", "/home/icasula/e1-console-crash/out/e1-cpu-budget/accounting"]
+CPU_BUDGET_ACCOUNTING_SUSPENSION_NESTING_LIFETIME_PUBLICATION_PASS
+E2_FAST_IMPORT_MAP_PASS
+CPU_BUDGET_REAL_FAST_MAP_TARGET_AND_RETURN_PASS
+E2_FAST_IMPORT_MAP_PASS
+CPU_BUDGET_REAL_FAST_MAP_TARGET_AND_RETURN_PASS

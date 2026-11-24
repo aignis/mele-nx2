@@ -1,0 +1,82 @@
+{
+  "utc": "2026-11-24T11:00:19.946051+00:00",
+  "harness": "same bench.c, gcc -O2, 4M guest32/HLE8 arithmetic iterations, same affinity and inherited environment, alternating paired OFF/ON; not guest/game FPS",
+  "cpu": 0,
+  "runs": [
+    {
+      "ns": 154774579,
+      "checksum": 14600505557958539271,
+      "mode": "off",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/icasula/e1-console-crash/out/e1-cpu-budget/off"
+      ]
+    },
+    {
+      "ns": 178885502,
+      "checksum": 14600505557958539271,
+      "sampled_calls": 62528,
+      "clock_reads": 125056,
+      "mode": "on",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/icasula/e1-console-crash/out/e1-cpu-budget/on"
+      ]
+    },
+    {
+      "ns": 178287021,
+      "checksum": 14600505557958539271,
+      "sampled_calls": 62528,
+      "clock_reads": 125056,
+      "mode": "on",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/icasula/e1-console-crash/out/e1-cpu-budget/on"
+      ]
+    },
+    {
+      "ns": 155176227,
+      "checksum": 14600505557958539271,
+      "mode": "off",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/icasula/e1-console-crash/out/e1-cpu-budget/off"
+      ]
+    },
+    {
+      "ns": 154969829,
+      "checksum": 14600505557958539271,
+      "mode": "off",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/icasula/e1-console-crash/out/e1-cpu-budget/off"
+      ]
+    },
+    {
+      "ns": 185386560,
+      "checksum": 14600505557958539271,
+      "sampled_calls": 62528,
+      "clock_reads": 125056,
+      "mode": "on",
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/icasula/e1-console-crash/out/e1-cpu-budget/on"
+      ]
+    }
+  ],
+  "median_off_ns": 154969829,
+  "median_on_ns": 178885502,
+  "median_overhead_percent": 15.432470406868681
+}

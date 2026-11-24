@@ -1,3 +1,4 @@
+#include "lift_cpu_budget.h"
 #include "guest_context.h"
 #include "lift_diag.h"
 #include "lift_hle_observer.h"
@@ -18,6 +19,9 @@
 #include "lift_guest_arena.h"
 
 #define THREAD_MAX 48
+#ifdef LIFT_CPU_BUDGET
+_Static_assert(THREAD_MAX + 1 == LIFT_CPU_BUDGET_SLOTS, "budget slot coverage");
+#endif
 #ifdef LIFT_HLE_OBSERVER
 _Static_assert(THREAD_MAX + 1 == LIFT_HLE_OBSERVER_SLOTS, "observer slot coverage");
 #endif
@@ -148,6 +152,9 @@ void me1_threads_init(uint64_t tls_base) {
 #ifdef LIFT_HLE_OBSERVER
     for (int slot = -1; slot < THREAD_MAX; ++slot) lift_hle_observer_reset(slot);
 #endif
+#ifdef LIFT_CPU_BUDGET
+    for (int slot = -1; slot < THREAD_MAX; ++slot) lift_cpu_budget_reset(slot);
+#endif
     g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;
     {
         const char *q = getenv("ME1_YIELD_QUOTA");
@@ -170,6 +177,9 @@ static void thread_start(void) {
     else fprintf(stderr, "LIFT_THREAD no_lifted_code fn=0x%llx\n", (unsigned long long)t->guest_fn);
 #ifdef LIFT_HLE_OBSERVER
     lift_hle_observer_retire(g_current_idx);
+#endif
+#ifdef LIFT_CPU_BUDGET
+    lift_cpu_budget_reset(g_current_idx);
 #endif
     t->state = t->detached ? TH_FREE : TH_DONE;
     LIFT_DIAG_PRINTF("LIFT_THREAD done slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)t->result);
@@ -198,6 +208,9 @@ void me1_yield(void) {
     __atomic_add_fetch(&lift_thread_switches, 1, __ATOMIC_RELAXED);
     thread_event("yield", cur, next);
     lift_guest_context_activate(next < 0 ? &g_main_cpu : &g_threads[next].cpu);
+#ifdef LIFT_CPU_BUDGET
+    lift_cpu_budget_switch(cur, next);
+#endif
     ctx_switch(slot_ctx(cur), slot_ctx(next));
 }
 
@@ -214,6 +227,9 @@ void me1_switch_to(int idx) {
     thread_event("switch_to", cur, idx);
     __atomic_add_fetch(&lift_thread_switches, 1, __ATOMIC_RELAXED);
     lift_guest_context_activate(&g_threads[idx].cpu);
+#ifdef LIFT_CPU_BUDGET
+    lift_cpu_budget_switch(cur, idx);
+#endif
     ctx_switch(slot_ctx(cur), &g_threads[idx].ctx);
 }
 
@@ -241,6 +257,9 @@ int me1_thread_create(uint64_t fn, uint64_t arg) {
         t->ctx.gpr[9] = (uint64_t)(uintptr_t)guest;
 #ifdef LIFT_HLE_OBSERVER
         lift_hle_observer_reset(i);
+#endif
+#ifdef LIFT_CPU_BUDGET
+        lift_cpu_budget_reset(i);
 #endif
         t->state = TH_RUNNABLE;
         LIFT_DIAG_PRINTF("LIFT_THREAD created slot=%d fn=0x%llx\n", i, (unsigned long long)fn);
@@ -341,6 +360,9 @@ void me1_thread_exit(uint64_t result) {
     t->result = result;
 #ifdef LIFT_HLE_OBSERVER
     lift_hle_observer_retire(g_current_idx);
+#endif
+#ifdef LIFT_CPU_BUDGET
+    lift_cpu_budget_reset(g_current_idx);
 #endif
     t->state = t->detached ? TH_FREE : TH_DONE;
     LIFT_DIAG_PRINTF("LIFT_THREAD exit slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)result);

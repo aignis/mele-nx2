@@ -2321,3 +2321,8 @@ AudioDiagReader/lift_audio_diag_poll entregan snapshots acotados, versionados y 
 ## Rendimiento oficial08 b7c80611: analisis offline (20261124)
 
 Informe docs/reports/official08-performance-20261124/README.md y measurements.json. bytes_hashed mezcla Scan y staging; 8 intervalos, 7x576897024B y26.8Mgen_skips, sin temporizacion exclusiva. Separados guest/CPU, CP, GPU, esperas y logging; no benchmark entre arneses. Candidato generico condicionado a perfil: amortizar rangos ya acreditados dentro de la misma gen/epoch sin reducir frescura. Experimento corto por etapas descrito, no ejecutado. Sin codigo, rama nativa, build, QEMU ni NRO. Estado oficial docs/estado-actual.md.
+
+
+## CPU/runtime budget opt-in (20261124, sobre8726df27)
+
+Delta limitado a lift_dispatch/lift_threads y headers CPU. Ventanas64/4096 cruces, fast HLE cubierto, reloj solo en limites seleccionados/switches; snapshot sinIO para sink existente. Contabilidad sintetica/vida/anidamiento/publicacion PASS; devkitA64 ON/OFF ISA y .text OFF identica. AB corto mismo microarnes:154.97->178.89ms mediana,+15.43%, no extrapolable a FPS. Inclusividad, solapamientos, hooks graficos/callback pendientes y reproduccion en docs/reports/cpu-budget-20261124/README.md. Sin E2/nroIO/renderer/GC, NRO, QEMU ni rama nativa pausada. Estado oficial docs/estado-actual.md.

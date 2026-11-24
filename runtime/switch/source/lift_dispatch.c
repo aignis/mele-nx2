@@ -5,6 +5,7 @@
 #include "lift_diag.h"
 #include "hle_call.h"
 #include "lift_hle_observer_impl.h"
+#include "lift_cpu_budget_impl.h"
 /* Dispatch layer for the lifted corpus, shared by the NRO and the host bench.
  * Replaces what runtime/bare/pd3_entry.c does around trampoline.S (not edited):
  *   host_shim_hit  : name resolution + hle_dispatch + visible HOST_HLE_CALL trace
@@ -197,6 +198,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
 /* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site.  The depth counter tells the dispatch
  * quota (lift_threads.c) that this fiber is inside an HLE and must not be preempted by it. */
 void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
+#ifdef LIFT_CPU_BUDGET
+    LiftCpuBudgetFrame budget;
+    lift_cpu_budget_enter(me1_current_slot(), &budget);
+#endif
 #ifdef LIFT_HLE_OBSERVER
     LiftHleFrame observed;
     lift_hle_observer_enter(me1_current_slot(), (uint64_t)(uintptr_t)shim, site, &observed);
@@ -204,6 +209,9 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
     lift_hle_enter();
     host_shim_hit_inner(shim, site, call);
     lift_hle_leave();
+#ifdef LIFT_CPU_BUDGET
+    lift_cpu_budget_leave(&budget);
+#endif
 #ifdef LIFT_HLE_OBSERVER
     /* Captured slot + stack-local previous frame survive yields and callbacks. */
     lift_hle_observer_leave(&observed);
@@ -250,6 +258,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     lift_hle_observer_resolve(me1_current_slot(), !name ? LIFT_HLE_UNRESOLVED :
         (fl & F_MEMCPY) ? LIFT_HLE_MEMCPY : (fl & F_MEMMOVE) ? LIFT_HLE_MEMMOVE :
         (fl & F_MEMSET) ? LIFT_HLE_MEMSET : LIFT_HLE_GENERIC);
+#endif
+#ifdef LIFT_CPU_BUDGET
+    if (fl & (F_WAIT | F_SYNC)) lift_cpu_budget_wait_hint(me1_current_slot());
 #endif
     unsigned calls = __atomic_add_fetch(&lift_hle_calls, 1, __ATOMIC_RELAXED);
     __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);
@@ -415,6 +426,27 @@ extern uint64_t lift_fast_strlen(uint8_t *,uint64_t,uint64_t,uint64_t);
 extern uint64_t lift_fast_wcslen(uint8_t *,uint64_t,uint64_t,uint64_t);
 extern uint64_t lift_fast_heap_realloc(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
 extern uint64_t lift_fast_heap_calloc(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));
+#ifdef LIFT_CPU_BUDGET
+/* Same C ABI/targets as the existing fast table; no fallback to slow HLE. */
+#define BUDGET_FAST(fn) \
+static uint64_t budget_##fn(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) { \
+ LiftCpuBudgetFrame frame;lift_cpu_budget_enter(me1_current_slot(),&frame); \
+ uint64_t value=fn(g,a,b,c);lift_cpu_budget_leave(&frame);return value; }
+BUDGET_FAST(lift_fast_memcpy)
+BUDGET_FAST(lift_fast_memmove)
+BUDGET_FAST(lift_fast_memset)
+BUDGET_FAST(lift_fast_wcscmp)
+BUDGET_FAST(lift_fast_heap_malloc)
+BUDGET_FAST(lift_fast_heap_free)
+BUDGET_FAST(lift_fast_threadid)
+BUDGET_FAST(lift_fast_timecounter)
+BUDGET_FAST(lift_fast_memcmp)
+BUDGET_FAST(lift_fast_strlen)
+BUDGET_FAST(lift_fast_wcslen)
+BUDGET_FAST(lift_fast_heap_realloc)
+BUDGET_FAST(lift_fast_heap_calloc)
+#undef BUDGET_FAST
+#endif
 #define FAST_TABLE_SIZE 8192u
 uintptr_t lift_fast_tbl[FAST_TABLE_SIZE];
 uint64_t lift_fast_plt_base, lift_fast_tbl_count;
@@ -453,6 +485,23 @@ static void lift_fast_init(void) {
         else if (tier2 && !strcmp(m->resolved_name,"memcmp")) f=lift_fast_memcmp;
         else if (tier2 && !strcmp(m->resolved_name,"strlen")) {f=lift_fast_strlen; heap=1;}
         else if (tier2 && !strcmp(m->resolved_name,"wcslen")) f=lift_fast_wcslen;
+#ifdef LIFT_CPU_BUDGET
+        if (f) {
+            if (f==lift_fast_memcpy) f=budget_lift_fast_memcpy;
+            if (f==lift_fast_memmove) f=budget_lift_fast_memmove;
+            if (f==lift_fast_memset) f=budget_lift_fast_memset;
+            if (f==lift_fast_wcscmp) f=budget_lift_fast_wcscmp;
+            if (f==lift_fast_heap_malloc) f=budget_lift_fast_heap_malloc;
+            if (f==lift_fast_heap_free) f=budget_lift_fast_heap_free;
+            if (f==lift_fast_threadid) f=budget_lift_fast_threadid;
+            if (f==lift_fast_timecounter) f=budget_lift_fast_timecounter;
+            if (f==lift_fast_memcmp) f=budget_lift_fast_memcmp;
+            if (f==lift_fast_strlen) f=budget_lift_fast_strlen;
+            if (f==lift_fast_wcslen) f=budget_lift_fast_wcslen;
+            if (f==lift_fast_heap_realloc) f=budget_lift_fast_heap_realloc;
+            if (f==lift_fast_heap_calloc) f=budget_lift_fast_heap_calloc;
+        }
+#endif
         if (f && !((uintptr_t)f & 3)) lift_fast_tbl[index]=(uintptr_t)f|heap;
         if (index+1>lift_fast_tbl_count) lift_fast_tbl_count=index+1;
     }
