@@ -1,0 +1,116 @@
+{
+  "qualification": "accounting replay only; independent victim selection NOT reproduced",
+  "policy_replay_ready": false,
+  "calibrated": false,
+  "binding": "EXPERIMENTAL E2 record binding, kind=0x5b01; NOT approved by E3",
+  "gc_grouping": "one GC group per tick; v1 lacks gc_id and empty-GC boundaries",
+  "missing_contract": [
+    "TRANSPORT_BINDING: production kind ID(s), header location, payload packing/offsets, inner seq vs envelope attempt ticket and serialization across producers",
+    "GC_BEGIN: gc_id, mode/enabled, force/aggressive, total_used_memory, min_gc_memory, critical_gc_memory, ticks_to_destroy, max_deletions, scan_limit",
+    "LRU_UPDATE: buffer id+generation, lru_tick and stable LRU position/tie order on EVERY touch (FIRST_USE alone is insufficient); GC_BEGIN initial cursor/order",
+    "CANDIDATE_STATE: gc_id, buffer id+generation, lru_tick, six exclusion bits BEFORE selection (GC_DECISION.reason is the outcome)",
+    "GC_END: gc_id, scanned count, stop reason, evicted IDs/count and bytes; BUFFER_DESTROY: gc_id/cause and identity generation",
+    "OOM_CHECKPOINT: allocation request/result, coherent per-heap allocated/used peaks, all allocations including staging/images/retired resources and deferred-free timing"
+  ],
+  "sessions": [
+    {
+      "identity": {
+        "header": true,
+        "build": "00000000000000000000000000000000",
+        "run": "11111111111111111111111111111111",
+        "tick_ns": 1000,
+        "budget": 67108864,
+        "max_payload": 4096,
+        "queue_slots": 256
+      },
+      "run": {
+        "run_id": 101,
+        "random_a": 202,
+        "random_b": 303
+      },
+      "record_count": 24,
+      "event_counts": {
+        "RUN_BEGIN": 1,
+        "BUFFER_CREATE": 5,
+        "BUFFER_DESTROY": 3,
+        "IMAGE_CREATE": 1,
+        "IMAGE_DESTROY": 1,
+        "FIRST_USE": 2,
+        "JOIN_OVERLAP": 1,
+        "GC_DECISION": 6,
+        "OOM_REQUEST": 0,
+        "VMA_HEAP": 0,
+        "LIVE_ALLOCS": 2,
+        "DMA_MARK": 1,
+        "END": 1
+      },
+      "gc": [
+        {
+          "tick": 200,
+          "recorded_victim_ids": [
+            11
+          ],
+          "destroyed_victim_ids": [
+            11
+          ],
+          "recorded_bytes": 65536,
+          "destroyed_bytes": 65536,
+          "omitted_bytes": 262144,
+          "omissions": [
+            {
+              "id": 15,
+              "reason": 8,
+              "bytes": 131072
+            },
+            {
+              "id": 14,
+              "reason": 1,
+              "bytes": 131072
+            }
+          ],
+          "decisions": [
+            11,
+            15,
+            14
+          ],
+          "match": true
+        },
+        {
+          "tick": 400,
+          "recorded_victim_ids": [
+            12
+          ],
+          "destroyed_victim_ids": [
+            12
+          ],
+          "recorded_bytes": 65536,
+          "destroyed_bytes": 65536,
+          "omitted_bytes": 262144,
+          "omissions": [
+            {
+              "id": 15,
+              "reason": 8,
+              "bytes": 131072
+            },
+            {
+              "id": 14,
+              "reason": 1,
+              "bytes": 131072
+            }
+          ],
+          "decisions": [
+            12,
+            15,
+            14
+          ],
+          "match": true
+        }
+      ],
+      "oom": [],
+      "vma_heap_samples": [],
+      "logical_peak_bytes": 462848,
+      "logical_live_bytes": 262144,
+      "bytes_unit": "logical Buffer.SizeBytes, NOT physical VMA freed bytes"
+    }
+  ]
+}

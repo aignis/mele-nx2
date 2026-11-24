@@ -1,0 +1,169 @@
+{
+  "tests": 25,
+  "failures": 0,
+  "errors": 0,
+  "successful": true,
+  "evidence": {
+    "policy-limit-control": {
+      "result": "PASS_ACCOUNTING_ONLY",
+      "message": "Both decisions and lifecycle swapped consistently; v1 cannot prove selector choice."
+    },
+    "dma-inherited-eviction": {
+      "result": "EXPECTED_REJECTION",
+      "message": "event=14 tick=200: GC_DECISION contradicts persistent DMA exposure",
+      "e2_transport_valid": true
+    },
+    "wrong-end-count": {
+      "result": "EXPECTED_REJECTION",
+      "message": "event=24 tick=400: END count/loss mismatch: count=23, read=24, loss=0",
+      "e2_transport_valid": true
+    },
+    "end-loss": {
+      "result": "EXPECTED_REJECTION",
+      "message": "event=24 tick=400: END count/loss mismatch: count=24, read=24, loss=1",
+      "e2_transport_valid": true
+    },
+    "header-loss": {
+      "result": "EXPECTED_REJECTION",
+      "message": "5b header loss_counter is nonzero",
+      "e2_transport_valid": true
+    },
+    "inner-sequence-gap": {
+      "result": "EXPECTED_REJECTION",
+      "message": "event=13 tick=100: 5b sequence gap: expected=13, actual=14",
+      "e2_transport_valid": true
+    },
+    "transport-loss": {
+      "result": "EXPECTED_REJECTION",
+      "message": "non-lossless terminal status: dropped_busy",
+      "e2_transport_valid": true
+    },
+    "missing-end": {
+      "result": "EXPECTED_REJECTION",
+      "message": "event=23 tick=400: missing END; 5b session incomplete",
+      "e2_transport_valid": true
+    },
+    "omit-without-reason": {
+      "result": "EXPECTED_REJECTION",
+      "message": "event=15 tick=200: GC_DECISION contradicts clean-only rule",
+      "e2_transport_valid": true
+    },
+    "roundtrip": {
+      "result": "PASS",
+      "gc": [
+        {
+          "tick": 200,
+          "recorded_victim_ids": [
+            11
+          ],
+          "destroyed_victim_ids": [
+            11
+          ],
+          "recorded_bytes": 65536,
+          "destroyed_bytes": 65536,
+          "omitted_bytes": 262144,
+          "omissions": [
+            {
+              "id": 15,
+              "reason": 8,
+              "bytes": 131072
+            },
+            {
+              "id": 14,
+              "reason": 1,
+              "bytes": 131072
+            }
+          ],
+          "decisions": [
+            11,
+            15,
+            14
+          ],
+          "match": true
+        },
+        {
+          "tick": 400,
+          "recorded_victim_ids": [
+            12
+          ],
+          "destroyed_victim_ids": [
+            12
+          ],
+          "recorded_bytes": 65536,
+          "destroyed_bytes": 65536,
+          "omitted_bytes": 262144,
+          "omissions": [
+            {
+              "id": 15,
+              "reason": 8,
+              "bytes": 131072
+            },
+            {
+              "id": 14,
+              "reason": 1,
+              "bytes": 131072
+            }
+          ],
+          "decisions": [
+            12,
+            15,
+            14
+          ],
+          "match": true
+        }
+      ]
+    },
+    "wrong-terminal-bytes": {
+      "result": "EXPECTED_REJECTION",
+      "message": "E2 terminal byte count mismatch",
+      "e2_transport_valid": true
+    },
+    "wrong-terminal-count": {
+      "result": "EXPECTED_REJECTION",
+      "message": "E2 event sequence gap/count mismatch",
+      "e2_transport_valid": true
+    },
+    "transport-sequence-gap": {
+      "result": "EXPECTED_REJECTION",
+      "message": "E2 event sequence gap/count mismatch",
+      "e2_transport_valid": true
+    },
+    "wrong-victim-same-bytes": {
+      "result": "EXPECTED_REJECTION",
+      "message": "event=18 tick=200: GC victim mismatch: recorded=[12], destroyed=[]",
+      "e2_transport_valid": true
+    },
+    "wrong-victim-bytes": {
+      "result": "EXPECTED_REJECTION",
+      "message": "event=13 tick=200: invalid GC_DECISION/bytes",
+      "e2_transport_valid": true
+    }
+  },
+  "fixture_sha256": {
+    "bad-crc.bin": "fac0759a066aef087346ffc8fb746cb299358e18c2d107682782420a68a5ec81",
+    "binding-not-inferred.bin": "4a3a402677eb4dd4737b38e1d72e45e0f453c96eda1f5071f1a7b9342f42c90b",
+    "consistent-substitution.bin": "fb5d7f7f505bbf5bde7d2ff01c1f5eb5b3b4dca0560cf22b9057b1edd2b5f859",
+    "dma-inherited-eviction.bin": "bcdad5d60c91b34970adb68321dd91bcbfa0a2b3779d87647c898adbbabd1fbe",
+    "end-loss.bin": "7d66d54554ae469328b8b475af51b1c8e079fe6893a07d1ec30132bf4f14b18b",
+    "header-loss.bin": "355fee7d71a993d720a60e6baa5c8f9a8d3db10a69f26dcbe75e7fb4a5b7f784",
+    "inner-sequence-gap.bin": "4ccb1abe17b67998380632140dc802b13622aa05a427a96c51caef9d76b739d9",
+    "missing-end.bin": "d13714af5edcaac71f093815a9200c69d302fe5158e91953cc215c2eeb3a3e33",
+    "missing-footer.bin": "e05da1de6bdf51024451c8d41e83f5c6d79d6ebaf1edda9fbd58dac6e71e887c",
+    "multi-session.bin": "16ef6ca7e8e2264b1fb6515271df670953fc732b298ef6eca7b57226f07d99ea",
+    "omit-without-reason.bin": "c7129d3a47729920d801e614489326124cab237170fa4a2c785649f0d7b1cabf",
+    "oom-not-calibrated.bin": "ee0afee8b4fd2d7fc8165e2cfbfed08f82285c41d3c2837b15d49f51281e9009",
+    "reordered-tickets.bin": "3df1c090d8f0522d11864f80fce0899f863c3dd9c64ac99376ba6d4e16f76fdc",
+    "seq-wrap-raw.bin": "834762d51aa069287be44ac82018a3a0b8f38dcd2fab97c30330421f30ee3c89",
+    "transport-loss.bin": "801e722ccb060572160cf2a122609a59a4a8bfcd683d6bbec5b1e1637b588a95",
+    "transport-sequence-gap.bin": "fdc2b6c011739865aec1802e0b143b32136391ce11e585354aa0fe32c6ef40cf",
+    "truncated-envelope.bin": "56c48cfa9b42c1e4b26abb9802424c9e6b68b6bdb3af2ea878da4a221344b4c9",
+    "truncated-inner.bin": "5ac9ce30bffd9ea17e1c688de4f47f16606a5669a4465e29caf8f8fa89e2b5ac",
+    "valid-raw-v1.bin": "ba9d103f8566cf3c61f4e47b57cd32d4c54a0b2527cad57acd93f9796acfc403",
+    "valid.bin": "4a3a402677eb4dd4737b38e1d72e45e0f453c96eda1f5071f1a7b9342f42c90b",
+    "wrong-end-count.bin": "95619918d2b4fbf67ac7b4dd4777f0074af7e278ffe45f781c08d8810472f982",
+    "wrong-terminal-bytes.bin": "6c3ef2a9e167ef45b548020311525870040b252388a2db47f1dcdbeac2226416",
+    "wrong-terminal-count.bin": "0ec3d0aa04a33a4878126d29ed788c75b9b9a545d018bbe678fc47f1d4e518fc",
+    "wrong-victim-bytes.bin": "3524ee61619ef651e8a659d26c3cfc620e766aef1d5cc1a7be0debd00a0a7a71",
+    "wrong-victim-same-bytes.bin": "49b75cef429144a38c0324c6e28facfd57e03b752f1658d3025e7e738042f11c"
+  }
+}

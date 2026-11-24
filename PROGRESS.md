@@ -2532,3 +2532,6 @@ E3 Switch2 glslang TLS fix (2026-11-23):out/wt-e3-t8b-tlsfix/dist/libshadps4_vid
 0 forbidden instructions;whole-archive link bank nm -u empty. All46 glslang commands
 retain Switch2 soft/local-exec TLS flags. Ready for E2 official relink,no FTP.
 Details:docs/t8b-switch2-tls-fix.md;evidence:out/e3-t8b-tlsfix-library-20261123.
+
+
+E1 2026-11-24: primera entrega PC 5b/v1 en e1/gc-trace-replay-v1, base b073777a. tools/read_gc_trace.py reutilizado byteidentico de b818f2bf; replay de inventario, decisiones y destrucciones coteja IDs/bytes por tick GC. Fixture experimental E2 explicita kind 0x5b01 (NO binding de produccion). 25 pruebas PASS; GCs tick 200 id 11 / 65536 B y tick 400 id 12 / 65536 B. Negativo cambia victima 11->12 conservando 65536 B y CRC valido: rechazo por IDs (exit 2). Detecta huecos seq interior/transporte, END/footer ausentes, perdidas y truncamiento. Seleccion independiente aun BLOQUEADA: faltan binding, GC_BEGIN/config efectiva, LRU_TOUCH/orden, snapshot elegibilidad previo y GC_END/causa de destruccion; detalle exacto para E3 en docs/reports/gc-replay-v1-20261124/NEEDED-FROM-E3.md. --require-policy falla; calibrated=false; no ME1 ni NRO, integration/me1 intacto. Banco /home/icasula/e1-gc-replay-v1-20261124; evidencias/hashes versionados en el mismo informe.

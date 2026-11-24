@@ -1,0 +1,78 @@
+[
+  {
+    "command": [
+      "python3",
+      "-m",
+      "py_compile",
+      "tools/read_gc_trace.py",
+      "tools/replay_gc_trace.py",
+      "scripts/test_gc_replay.py"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout": "py-compile.stdout",
+    "stderr": "py-compile.stderr"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/test_gc_replay.py",
+      "/home/icasula/e1-gc-replay-v1-20261124"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout": "tests.stdout",
+    "stderr": "tests.stderr"
+  },
+  {
+    "command": [
+      "python3",
+      "tools/replay_gc_trace.py",
+      "/home/icasula/e1-gc-replay-v1-20261124/valid.bin",
+      "--stream-kind",
+      "0x5b01"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout": "cli-valid.stdout",
+    "stderr": "cli-valid.stderr"
+  },
+  {
+    "command": [
+      "python3",
+      "tools/read_gc_trace.py",
+      "/home/icasula/e1-gc-replay-v1-20261124/wrong-victim-same-bytes.bin"
+    ],
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout": "negative-envelope-decoded.stdout",
+    "stderr": "negative-envelope-decoded.stderr"
+  },
+  {
+    "command": [
+      "python3",
+      "tools/replay_gc_trace.py",
+      "/home/icasula/e1-gc-replay-v1-20261124/wrong-victim-same-bytes.bin",
+      "--stream-kind",
+      "0x5b01"
+    ],
+    "exit": 2,
+    "expected_exit": 2,
+    "stdout": "cli-negative.stdout",
+    "stderr": "cli-negative.stderr"
+  },
+  {
+    "command": [
+      "python3",
+      "tools/replay_gc_trace.py",
+      "/home/icasula/e1-gc-replay-v1-20261124/valid.bin",
+      "--stream-kind",
+      "0x5b01",
+      "--require-policy"
+    ],
+    "exit": 2,
+    "expected_exit": 2,
+    "stdout": "cli-require-policy.stdout",
+    "stderr": "cli-require-policy.stderr"
+  }
+]

@@ -1,0 +1,30 @@
+test_consistent_substitution_is_not_selection_proof (__main__.ReplayTests.test_consistent_substitution_is_not_selection_proof) ... ok
+test_crc (__main__.ReplayTests.test_crc) ... ok
+test_dma_inherited (__main__.ReplayTests.test_dma_inherited) ... ok
+test_end_count (__main__.ReplayTests.test_end_count) ... ok
+test_end_loss (__main__.ReplayTests.test_end_loss) ... ok
+test_header_loss (__main__.ReplayTests.test_header_loss) ... ok
+test_inner_sequence_gap (__main__.ReplayTests.test_inner_sequence_gap) ... ok
+test_loss_status (__main__.ReplayTests.test_loss_status) ... ok
+test_missing_end (__main__.ReplayTests.test_missing_end) ... ok
+test_missing_footer (__main__.ReplayTests.test_missing_footer) ... ok
+test_multiple_sessions (__main__.ReplayTests.test_multiple_sessions) ... ok
+test_omission_reason (__main__.ReplayTests.test_omission_reason) ... ok
+test_oom_not_calibrated (__main__.ReplayTests.test_oom_not_calibrated) ... ok
+test_raw (__main__.ReplayTests.test_raw) ... ok
+test_roundtrip (__main__.ReplayTests.test_roundtrip) ... ok
+test_sequence_wrap (__main__.ReplayTests.test_sequence_wrap) ... ok
+test_terminal_bytes (__main__.ReplayTests.test_terminal_bytes) ... ok
+test_terminal_count (__main__.ReplayTests.test_terminal_count) ... ok
+test_transport_reordered_tickets (__main__.ReplayTests.test_transport_reordered_tickets) ... ok
+test_transport_sequence_gap (__main__.ReplayTests.test_transport_sequence_gap) ... ok
+test_truncated_inner_record (__main__.ReplayTests.test_truncated_inner_record) ... ok
+test_truncated_payload (__main__.ReplayTests.test_truncated_payload) ... ok
+test_unknown_binding (__main__.ReplayTests.test_unknown_binding) ... ok
+test_victim_changed_same_bytes (__main__.ReplayTests.test_victim_changed_same_bytes) ... ok
+test_wrong_bytes (__main__.ReplayTests.test_wrong_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.114s
+
+OK

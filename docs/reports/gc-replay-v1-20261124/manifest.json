@@ -1,0 +1,27 @@
+{
+  "schema_commit": "b073777ada080e4c5dcaf95dca47cbad71a53d59",
+  "transport_commit": "b818f2bf5601a1baabea5d3cf4fc1689396ef0c7",
+  "e2_reader_byte_identical": true,
+  "source_sha256": {
+    "tools/read_gc_trace.py": "d8f30560fb6fbc614372ea4a8acfda444c7108806cd3bc593a479293cd3f0888",
+    "tools/replay_gc_trace.py": "aee3cadd9b7f8b6da7df12cdb756b66c56f258e6e9bd0db58b25cbb044c29bc8",
+    "scripts/test_gc_replay.py": "5c4610e919e303a9695824eca95f383ace3a6fe86dfc125c105488435028739c",
+    "docs/reports/20261124-gc-5b-schema.md": "7200d00e05578e08e7274a150c797821ceef985bc61fc95e4479aa862df43ce5",
+    "docs/reports/20261124-gc-preventive-contract.md": "eb8759f8963893439017871d880e8b501a54aa71615e081d31820e86fe07fc40"
+  },
+  "evidence_sha256": {
+    "NEEDED-FROM-E3.md": "3d97961c2328992e6802348a405f788ca4e0970736b97e7377b6286d84ccb956",
+    "README.md": "cedb8ad9fb50e3aca89f12a0917393ef3f4b1931cb56fed2e7f6a3d640d770b2",
+    "cli-valid.json": "e9c5cf7d77d5e15a28b0fc56cc1b4f44ffbeaeb6d1e74fc6e46955ada6940a39",
+    "commands.json": "3a57ba6e5fdf0e17b4324f34bbc5b6d6349aacd250005f2be9c288612d61edf8",
+    "negative-result.json": "539dc414a7225bbf63d72d691d1deb92f53cea667bb2e3b4395f1ee40c37b7f9",
+    "require-policy-result.json": "e456504a00131aaeed7bdf4b463ca344672f07ff3f7e9a4c671068cc4b317f59",
+    "test-results.json": "d72bb36ae34bd1c558b6a78ac42e02c8f1667559f9598572f61ca1f9f192a939",
+    "test-run.log": "b666ea28c8eaf4c5ce46484f3aea2129f62d4f1a9aa2daa176eb10de28ef7a89",
+    "valid-results.json": "e9c5cf7d77d5e15a28b0fc56cc1b4f44ffbeaeb6d1e74fc6e46955ada6940a39",
+    "valid.bin": "4a3a402677eb4dd4737b38e1d72e45e0f453c96eda1f5071f1a7b9342f42c90b",
+    "wrong-victim-same-bytes.bin": "49b75cef429144a38c0324c6e28facfd57e03b752f1658d3025e7e738042f11c"
+  },
+  "output_bank": "/home/icasula/e1-gc-replay-v1-20261124",
+  "qualification": "synthetic accounting replay; policy selection blocked by E3 contract; not console calibration"
+}
