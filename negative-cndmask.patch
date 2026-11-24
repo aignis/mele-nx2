@@ -1,0 +1,11 @@
+--- /home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/vector_alu.cpp
++++ /home/icasula/e3-bink-diag-20261124/experiment-20261124-0519/vector_alu.cpp
+@@ -536,7 +536,7 @@
+                             ? ir.GetThreadBitScalarReg(flag_reg)
+                             : ir.GetVcc();
+     const IR::Value result =
+-        ir.Select(flag, GetSrc<IR::F32>(inst.src[1]), GetSrc<IR::F32>(inst.src[0]));
++        ir.Select(flag, GetSrc(inst.src[1]), GetSrc(inst.src[0]));
+     SetDst(inst.dst[0], IR::U32F32{result});
+ }
+ 

@@ -1,0 +1,50 @@
+{
+  "criteria": {
+    "oracle_comparison": "BGRA readback to RGB PPM, full 1920x1080; viewport mismatch means descriptive only",
+    "uv_zero_blocks": "8x8 blocks, all 128 UV bytes exactly zero after d13"
+  },
+  "runs": [
+    {
+      "name": "baseline-existing",
+      "readback": "/home/icasula/e3-bink-diag-20261124/run/present-1.rgba",
+      "rgba_sha256": "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881",
+      "raw_rgb_mae_to_oracle": 70.28877684542181,
+      "unequal_pixels": 2073570
+    },
+    {
+      "name": "lds-reproduced",
+      "readback": "/home/icasula/e3-bink-diag-20261124/experiment-20261124-0519/run-lds/present-1.rgba",
+      "rgba_sha256": "674ccd048c00701499082c367da0c8d7dd90ac5a1b5545f44913bb2ce297aada",
+      "raw_rgb_mae_to_oracle": 67.88237300668725,
+      "unequal_pixels": 2073595,
+      "y_d09_mean": 1.0334703499455338,
+      "uv_d13_zero_blocks_8x8": 1423,
+      "total_uv_blocks": 18360
+    },
+    {
+      "name": "integer-cndmask",
+      "readback": "/home/icasula/e3-bink-diag-20261124/experiment-20261124-0519/run-cndmask/present-1.rgba",
+      "rgba_sha256": "674ccd048c00701499082c367da0c8d7dd90ac5a1b5545f44913bb2ce297aada",
+      "raw_rgb_mae_to_oracle": 67.88237300668725,
+      "unequal_pixels": 2073595,
+      "y_d09_mean": 1.0334703499455338,
+      "uv_d13_zero_blocks_8x8": 1423,
+      "total_uv_blocks": 18360
+    },
+    {
+      "name": "oracle-u8-pack",
+      "readback": "/home/icasula/e3-bink-diag-20261124/experiment-20261124-0519/run-pack/present-1.rgba",
+      "rgba_sha256": "674ccd048c00701499082c367da0c8d7dd90ac5a1b5545f44913bb2ce297aada",
+      "raw_rgb_mae_to_oracle": 67.88237300668725,
+      "unequal_pixels": 2073595,
+      "y_d09_mean": 1.0334703499455338,
+      "uv_d13_zero_blocks_8x8": 1423,
+      "total_uv_blocks": 18360
+    }
+  ],
+  "oracle": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/jobdump/run-20261122-movie/ppm/jobseq_0.ppm",
+    "sha256": "6837bcd797ed33d88de0d2f158986a9a0ed4a37feba0e7cadf357b4b3181a058",
+    "caveat": "White border and colored edge artifacts visible; seq2.log records NVIDIA RTX 2080 Ti. Current bank is llvmpipe. No matching oracle IR/SPIR-V artifacts located."
+  }
+}

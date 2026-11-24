@@ -1,0 +1,4 @@
+*.o
+replay-*
+run-*/
+dumps*/

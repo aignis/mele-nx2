@@ -1,0 +1,12 @@
+--- /home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_pipeline_cache.cpp
++++ /home/icasula/e3-bink-diag-20261124/vk_pipeline_cache_lds_test.cpp
+@@ -303,7 +303,8 @@
+         .supports_fragment_shader_barycentric = instance_.IsFragmentShaderBarycentricSupported(),
+         .needs_manual_interpolation = instance.IsFragmentShaderBarycentricSupported() &&
+                                       instance.GetDriverID() == vk::DriverId::eNvidiaProprietary,
+-        .needs_lds_barriers = instance.GetDriverID() == vk::DriverId::eNvidiaProprietary ||
++        .needs_lds_barriers = instance.SubgroupSize() < 64 ||
++                              instance.GetDriverID() == vk::DriverId::eNvidiaProprietary ||
+                               instance.GetDriverID() == vk::DriverId::eMesaKosmickrisp,
+         .needs_buffer_offsets = instance.StorageMinAlignment() > 4,
+         .needs_unorm_fixup = instance.GetDriverID() == vk::DriverId::eMesaKosmickrisp,
