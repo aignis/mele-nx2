@@ -1,0 +1,4 @@
+{
+  "bank_control_exe_sha256": "93010940f0ae48c192c1ff52b63fa62970c70ebf14b3cedb73d2873b42f8b359",
+  "reason_for_selector": "historical normal-only binary rejects target9; original retained; same new executable used by every normal/fallback run"
+}

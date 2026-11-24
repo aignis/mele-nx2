@@ -1,0 +1,20 @@
+{
+  "result": "d09 fallback output difference absent on RTX2080Ti/subgroup32",
+  "runs": 9,
+  "control_resources_against_accepted_A_B": 50,
+  "fallback_resources_against_normal": 50,
+  "variant_repeat_resources": 25,
+  "total_full_comparisons": 125,
+  "different_bytes": 0,
+  "first_difference": null,
+  "changed_modules_each_variant": [
+    9
+  ],
+  "unchanged_modules": 11,
+  "spirv_validations": 108,
+  "vulkan_errors": 0,
+  "variant_repeated": true,
+  "target_d10_never_enabled": true,
+  "maximum_seconds": 7.605805899947882,
+  "same_executable_sha256": "360e3f03d9e6cd4be38e70e5078e4472fa7688596412d382dca0172d938f53dd"
+}

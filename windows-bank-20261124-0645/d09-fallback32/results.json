@@ -1,0 +1,254 @@
+[
+  {
+    "target": -1,
+    "repeat": "control",
+    "stop": 9,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_d09_flag.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "-1",
+      "9"
+    ],
+    "environment": {
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation",
+      "__GL_SHADER_DISK_CACHE": "0",
+      "__GL_SHADER_DISK_CACHE_PATH": "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\d09-fallback32\\control-stop9\\driver-cache"
+    },
+    "seconds": 7.605805899947882,
+    "exit_code": 0,
+    "executable_sha256": "360e3f03d9e6cd4be38e70e5078e4472fa7688596412d382dca0172d938f53dd",
+    "library_sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
+    "device": [
+      "E3_DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32 target=-1 stop=9 cache=NONE"
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_resources": true
+  },
+  {
+    "target": -1,
+    "repeat": "control",
+    "stop": 10,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_d09_flag.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "-1",
+      "10"
+    ],
+    "environment": {
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation",
+      "__GL_SHADER_DISK_CACHE": "0",
+      "__GL_SHADER_DISK_CACHE_PATH": "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\d09-fallback32\\control-stop10\\driver-cache"
+    },
+    "seconds": 4.590529499982949,
+    "exit_code": 0,
+    "executable_sha256": "360e3f03d9e6cd4be38e70e5078e4472fa7688596412d382dca0172d938f53dd",
+    "library_sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
+    "device": [
+      "E3_DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32 target=-1 stop=10 cache=NONE"
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_resources": true
+  },
+  {
+    "target": -1,
+    "repeat": "control",
+    "stop": 11,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_d09_flag.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "-1",
+      "11"
+    ],
+    "environment": {
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation",
+      "__GL_SHADER_DISK_CACHE": "0",
+      "__GL_SHADER_DISK_CACHE_PATH": "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\d09-fallback32\\control-stop11\\driver-cache"
+    },
+    "seconds": 4.27054749999661,
+    "exit_code": 0,
+    "executable_sha256": "360e3f03d9e6cd4be38e70e5078e4472fa7688596412d382dca0172d938f53dd",
+    "library_sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
+    "device": [
+      "E3_DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32 target=-1 stop=11 cache=NONE"
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_resources": true
+  },
+  {
+    "target": 9,
+    "repeat": "A",
+    "stop": 9,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_d09_flag.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "9",
+      "9"
+    ],
+    "environment": {
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation",
+      "__GL_SHADER_DISK_CACHE": "0",
+      "__GL_SHADER_DISK_CACHE_PATH": "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\d09-fallback32\\A-stop9\\driver-cache"
+    },
+    "seconds": 4.103669099975377,
+    "exit_code": 0,
+    "executable_sha256": "360e3f03d9e6cd4be38e70e5078e4472fa7688596412d382dca0172d938f53dd",
+    "library_sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
+    "device": [
+      "E3_DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32 target=9 stop=9 cache=NONE"
+    ],
+    "changed_modules": [
+      9
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_resources": true
+  },
+  {
+    "target": 9,
+    "repeat": "A",
+    "stop": 10,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_d09_flag.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "9",
+      "10"
+    ],
+    "environment": {
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation",
+      "__GL_SHADER_DISK_CACHE": "0",
+      "__GL_SHADER_DISK_CACHE_PATH": "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\d09-fallback32\\A-stop10\\driver-cache"
+    },
+    "seconds": 3.7478614000137895,
+    "exit_code": 0,
+    "executable_sha256": "360e3f03d9e6cd4be38e70e5078e4472fa7688596412d382dca0172d938f53dd",
+    "library_sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
+    "device": [
+      "E3_DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32 target=9 stop=10 cache=NONE"
+    ],
+    "changed_modules": [
+      9
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_resources": true
+  },
+  {
+    "target": 9,
+    "repeat": "A",
+    "stop": 11,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_d09_flag.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "9",
+      "11"
+    ],
+    "environment": {
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation",
+      "__GL_SHADER_DISK_CACHE": "0",
+      "__GL_SHADER_DISK_CACHE_PATH": "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\d09-fallback32\\A-stop11\\driver-cache"
+    },
+    "seconds": 3.6587301999679767,
+    "exit_code": 0,
+    "executable_sha256": "360e3f03d9e6cd4be38e70e5078e4472fa7688596412d382dca0172d938f53dd",
+    "library_sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
+    "device": [
+      "E3_DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32 target=9 stop=11 cache=NONE"
+    ],
+    "changed_modules": [
+      9
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_resources": true
+  },
+  {
+    "target": 9,
+    "repeat": "B",
+    "stop": 9,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_d09_flag.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "9",
+      "9"
+    ],
+    "environment": {
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation",
+      "__GL_SHADER_DISK_CACHE": "0",
+      "__GL_SHADER_DISK_CACHE_PATH": "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\d09-fallback32\\B-stop9\\driver-cache"
+    },
+    "seconds": 3.4646978999953717,
+    "exit_code": 0,
+    "executable_sha256": "360e3f03d9e6cd4be38e70e5078e4472fa7688596412d382dca0172d938f53dd",
+    "library_sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
+    "device": [
+      "E3_DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32 target=9 stop=9 cache=NONE"
+    ],
+    "changed_modules": [
+      9
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_resources": true
+  },
+  {
+    "target": 9,
+    "repeat": "B",
+    "stop": 10,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_d09_flag.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "9",
+      "10"
+    ],
+    "environment": {
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation",
+      "__GL_SHADER_DISK_CACHE": "0",
+      "__GL_SHADER_DISK_CACHE_PATH": "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\d09-fallback32\\B-stop10\\driver-cache"
+    },
+    "seconds": 3.853317099972628,
+    "exit_code": 0,
+    "executable_sha256": "360e3f03d9e6cd4be38e70e5078e4472fa7688596412d382dca0172d938f53dd",
+    "library_sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
+    "device": [
+      "E3_DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32 target=9 stop=10 cache=NONE"
+    ],
+    "changed_modules": [
+      9
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_resources": true
+  },
+  {
+    "target": 9,
+    "repeat": "B",
+    "stop": 11,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_d09_flag.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "9",
+      "11"
+    ],
+    "environment": {
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation",
+      "__GL_SHADER_DISK_CACHE": "0",
+      "__GL_SHADER_DISK_CACHE_PATH": "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\d09-fallback32\\B-stop11\\driver-cache"
+    },
+    "seconds": 7.079643699980807,
+    "exit_code": 0,
+    "executable_sha256": "360e3f03d9e6cd4be38e70e5078e4472fa7688596412d382dca0172d938f53dd",
+    "library_sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
+    "device": [
+      "E3_DEVICE NVIDIA GeForce RTX 2080 Ti vendor=4318 device=7687 driver=2559967232 subgroup=32 target=9 stop=11 cache=NONE"
+    ],
+    "changed_modules": [
+      9
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_resources": true
+  }
+]
