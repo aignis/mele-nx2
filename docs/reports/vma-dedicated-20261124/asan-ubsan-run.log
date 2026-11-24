@@ -1,0 +1,13 @@
+{"device":"llvmpipe (LLVM 20.1.2, 256 bits)","driver":104865800}
+{"case":"pooled_0","flags_requested":0,"dedicatedMemory":0,"allocation_bytes":32768,"block_bytes":65536,"offset":0,"memory":88923003079008}
+{"case":"pooled_1","flags_requested":0,"dedicatedMemory":0,"allocation_bytes":32768,"block_bytes":65536,"offset":32768,"memory":88923003079008}
+{"stage":"two_pooled","observed_allocations":1,"observed_frees":0,"live_vulkan_memory":1,"vma_blocks":1,"vma_allocations":2}
+{"stage":"pooled_objects_freed_block_retained","observed_allocations":1,"observed_frees":0,"live_vulkan_memory":1,"vma_blocks":1,"vma_allocations":0}
+{"case":"pooled_equal_size_offset_zero","flags_requested":0,"dedicatedMemory":0,"allocation_bytes":65536,"block_bytes":65536,"offset":0,"memory":88923003079008}
+{"case":"forced_dedicated","flags_requested":1,"dedicatedMemory":1,"allocation_bytes":32768,"block_bytes":32768,"offset":0,"memory":88923003079456}
+{"stage":"dedicated_live","observed_allocations":2,"observed_frees":0,"live_vulkan_memory":2,"vma_blocks":2,"vma_allocations":1}
+{"stage":"dedicated_freed","observed_allocations":2,"observed_frees":1,"live_vulkan_memory":1,"vma_blocks":1,"vma_allocations":0}
+{"case":"automatic_policy_not_flag","flags_requested":0,"dedicatedMemory":1,"allocation_bytes":8388608,"block_bytes":8388608,"offset":0,"memory":88923003079680}
+{"stage":"automatic_live","observed_allocations":3,"observed_frees":1,"live_vulkan_memory":2,"vma_blocks":2,"vma_allocations":1}
+{"stage":"all_resources_freed","observed_allocations":3,"observed_frees":3,"live_vulkan_memory":0,"vma_blocks":0,"vma_allocations":0}
+VMA_DEDICATED_QUERY_AND_CALLBACK_COUNTS_PASS

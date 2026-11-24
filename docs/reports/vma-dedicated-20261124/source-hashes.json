@@ -1,0 +1,4 @@
+{
+  "scripts/test_vma_dedicated.py": "3f95230b3629bedda3017738654553fd1cbbcb9aaf1ca73cd7ab739b5076419a",
+  "tests/vma_dedicated/query.cpp": "d4160974b9502d2171c820906b26e381846726982dcfa19e0bf8e9b3394881b7"
+}

@@ -1,0 +1,6 @@
+{
+  "upstream_header_sha256": "9831185f7a5f94da18199738c94567d89882dc2bcd4ea10cd0ccb4e822ea63ce",
+  "bounded_header_sha256": "6445a24007bfcc79b1b1dc8b775dbecaafc030886cf2b32fbf3bc0cac3ab7967",
+  "source": "vmaGetAllocationInfo2 / VmaAllocationInfo2.dedicatedMemory",
+  "status": "contract with E3 pending"
+}
