@@ -1,5 +1,24 @@
 # Seguimiento de multicore y GC - 24-11-2026
 
+| Feature | Propuesta | Agente encargado | Estado | Observaciones |
+| --- | --- | --- | --- | --- |
+| Orden de memoria (B1) | Corregir TSO en accesos RBP | | | Falta litmus ARM y auditoria del corpus real. |
+| Cache indirecta (B2) | Garantizar pares coherentes en 2C | E2 | | Cache 1C aceptada; concurrencia 2C sin validar. |
+| HLE y etiquetas (B3-B4) | Publicar etiquetas y proteger servicios | | | Faltan pruebas de orden y exclusividad. |
+| Contencion (B5-B6) | Reducir espera en puentes y TLS | | | Requiere medidas y pruebas de memoria. |
+| Multicore (2C-0/1) | Separar render; evaluar 2 guest | | | 2C-1 depende de B1-B4 y pruebas en Switch. |
+| Despertares (W1) | Comparar shards y yield | E1 | | `348aa34a` probado por componente; A/B pendiente. |
+| Readback GC (G1-G2) | Proteger staging y coherencia | E3 | | R1 sin validacion funcional; banco bloqueado. |
+| Movimiento RAII (G3) | Corregir movimientos de buffer | E2 | | `4054578d` reproduce fallos; correccion pendiente. |
+| Recuperacion OOM (G4) | Reclamacion segura y rollback | E2 | | `513567a1` diagnostico condicionado; sin NRO. |
+| Coste de GC (G5) | Reducir sincronizaciones por lote | | | Depende de G1-G2 y pruebas de integridad. |
+| Banco GC (BANCO-GC) | Cerrar ABI y probar callback | E3 | | `9554924c`: bloqueo ABI en `libsirit.a`. |
+| Fallo OOM de 08 (OOM-08) | Confirmar firma del fallo | Investigador, E4 | HECHO | `buffer.cpp:89`; causa por peticion desconocida (#563). |
+| Tiempos por frame (FRAME) | Medir etapas y sobrecoste | E1 | | `9107388e`: +15,43 % en microarnes, no FPS. |
+
+<details>
+<summary>Detalle técnico e historial</summary>
+
 Este documento sigue los puntos de la revision `docs/reviews/20261124-multicore-gc-review.md` de la raiz compartida y los resultados comprobados posteriores indicados abajo. Esa revision es una fuente local y no forma parte de `integration/me1` en este corte. El estado general y sus seis niveles siguen en [estado actual](estado-actual.md); este documento no sustituye esa fuente. Los estados indicados se refieren a cada cambio concreto, no a la existencia de un diagnostico, banco o propuesta relacionada.
 
 Niveles: 1 implementado; 2 pruebas de componente superadas; 3 revision aceptada; 4 integrado y construido; 5 desplegado; 6 validado en consola. **Propuesto, sin nivel 1** significa que el cambio descrito aun no se ha implementado o no hay prueba de ello. Una prueba fallida o un banco bloqueado no alcanza el nivel 2. Los estados de ramas experimentales no implican integracion en el candidato oficial.
@@ -59,3 +78,5 @@ Anadir filas nuevas; conservar las existentes, incluidas las que describen inten
 | 2026-11-24 | BANCO-GC, G1 | E3 e Investigador | Corte `PROVENANCE.md` 12:00; #567-#571 | Localizada lectura de layout antiguo en RefreshFlatBuf y cierre incompleto de TUs | Diagnostico confirmado; R1 sin nivel de validacion funcional | Contraste de memoria y codigo enlazado | `+0xca0` antiguo frente a `+0xcb8` vivo | Desajuste del banco; no prueba ni refuta GC |
 | 2026-11-24 | B1-B6, 2C-0, 2C-1, W1, G1-G5, FRAME | E2 | [`7a68bcf4`](https://github.com/aignis/mele-nx2/blob/7a68bcf4ca442ea590f3e7aa3d235c0524a2c940/docs/seguimiento-multicore-gc.md) | Seguimiento inicial y enlace desde estado canonico; seguimiento inicial derivado de la revision local y resultados posteriores #563-#572. Se distinguen propuestas, componentes experimentales y candidatos de la integracion oficial; no se declara ningun resultado de consola adicional. | Documento publicado en integration | Sin revision de cambios funcionales | Historial inicial documentado | No declara nuevos resultados de consola |
 | 2026-11-24 | BANCO-GC, G1 | E3 | [`9554924c`](https://github.com/aignis/mele-nx2/blob/9554924c779bbede2a9eb4ec0084edca359f0db3/docs/reports/20261124-gc-r1-closure-failure.md) | Cierre directo por dependencias: 184 de 386 TUs y 17 fuentes overlay; prueba en ELF | Cierre directo implementado; R1 funcional sin validar | Diagnostico documentado, no aceptacion funcional | RefreshFlatBuf enlazado corregido; callback ASan aislado PASS; aborta antes de GC | Bloqueado por ABI en libsirit.a: sirit.h set frente a sirit.cpp.o unordered_set; cerrar tambien archivos estaticos (#574) |
+
+</details>
