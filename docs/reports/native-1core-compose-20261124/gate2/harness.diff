@@ -1,0 +1,19 @@
+--- /home/icasula/e1-native-1core-gate2-20261124/lift_hle_io.c.orig	2026-11-24 07:54:24.934249768 +0100
++++ /home/icasula/e1-native-1core-gate2-20261124/src/runtime/switch/source/lift_hle_io.c	2026-11-24 07:54:24.982579835 +0100
+@@ -218,7 +218,15 @@
+ static uint32_t scripted_buttons(void) {
+     static int init; static uint64_t t0; static const char *spec;
+     if (!init) { init = 1; spec = getenv("ME1_PAD_SCRIPT"); t0 = now_us(); }
+-    if (!spec || !*spec) return 0;
++    if (!spec || !*spec) {
++        static int periodic = -1; static unsigned last_mask;
++        if (periodic < 0) { const char *p=getenv("ME1_CROSS_PERIODIC"); periodic=p && *p=='1'; }
++        if (!periodic) return 0;
++        uint64_t elapsed=now_us()-t0;
++        uint32_t mask=(elapsed % 5000000u < 500000u) ? ME1_PAD_CROSS : 0;
++        if (mask != last_mask) { me1_pad_edge_count++; printf("PAD_PERIODIC us=%llu mask=0x%x\n",(unsigned long long)elapsed,mask); last_mask=mask; }
++        return mask;
++    }
+     double t = (double)(now_us() - t0) / 1e6;
+     uint32_t m = 0;
+     for (const char *p = spec; *p;) {

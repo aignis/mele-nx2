@@ -154,7 +154,7 @@ closed handle is rejected, and a later open reuses a freed slot: AUDIO_HLE_SILEN
 Changing this to an HLE error needs an explicit team decision (risk: ME1 behavior on failed audio open
 is unknown).
 
-## Formal QEMU gate, native 1 core paced (2026-11-24 06:28-06:49 UTC) — IME NOT REACHED
+## Formal QEMU gate, native 1 core paced (2026-11-24 06:28-06:49 UTC) — IME NOT REACHED (harness defect, superseded by gate2)
 
 Tree 591a7b98 (+ runner-only 04bf9bc: `--no-owner-probe`). Clean ELF: same build command as #532
 except EXTRA_CFLAGS `-DLIFT_YIELD_QUOTA=4096 -DLIFT_WAIT_GRAPH -DLIFT_SYNC_CHECKS` (no LIFT_OWNER_PROBE;
@@ -179,3 +179,32 @@ wait graph kept, it is the budget/stall monitor and flip timeline). gate/build-c
 - Final wait graph: same thread layout and wait points as #532 (no thread stuck; slot 10 sema 0xb
   shows ~8x more WaitSema calls, 113676 vs 13653). Not established whether this is run-to-run timing
   variance of native threads (IME in #532 was only 135 s before the budget) or a composition regression.
+
+Cause of the first gate's missing IME (found offline): the ELF was built from the worktree without the
+standard bench substitution of `scripts/e2_ext4_bench.py:48`, so `ME1_CROSS_PERIODIC=1` had no effect and
+the game never received Cross (0 PAD_PERIODIC lines). #532 was built from a bench-patched source copy.
+Up to the first pad read the two runs follow the same load sequence (about 25-35 s later here).
+
+## Formal QEMU gate 2, native 1 core paced with bench input (2026-11-24 06:55-07:15 UTC) — PASS
+
+- Source: `git archive 591a7b98` into an isolated copy + ONLY the bench substitution on
+  `runtime/switch/source/lift_hle_io.c` (gate2/harness.diff, SHA256
+  9c6ff4d8bb11aff7b2fb7b20b6a31d1702e8e72c74f4486bff85c75823f1047b; `scripted_buttons()` identical to
+  the #532 build tree). Same build command as gate 1 (gate2/build-command.json).
+- lift-host SHA256 022a9e7b324630c4b5a7f58fd37a0a82aadbc3a5a26ac48e7fea2b128a0a7b41, `nm -u` empty.
+  Corpus 466 (21e4d68e...fcb6) and image f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a, as #532.
+- Command: `python3 scripts/e1_native_owner_run.py --binary <G>/build/lift-host --image
+  /home/icasula/e1-step3b-sema-diag/game-gate/guest_image.bin --output <G>/run-gate --seconds 1200
+  --stall-seconds 120 --watchdog-seconds 1210 --no-owner-probe --audio-backpressure 1`
+  (ME1_NATIVE_THREADS=1, ME1_CROSS_PERIODIC=1, quota 4096, backpressure 1; argv in gate2/command.json).
+- Input: first pad read at 887.7 s (flip 5223); 25 Cross presses (`PAD_PERIODIC mask=0x4000`).
+- IME: `IME_NAME opened backend=internal` at ~1184.0 s (flip 5653); `IME_NAME finished endstatus=0` at
+  ~1192.6 s (flip 5671); `IME_NAME first_flip=5672 endstatus=0`.
+- After IME: 15 more flips up to 1198.9 s, max gap 0.91 s; stop BUDGET at 1200.10 s, 5686 flips total.
+  Post-IME window is only ~6 s because IME came 16 s before the budget.
+- Errors/violations: all counters 0 (UNMAPPED, BAD_FREE, STACK_CHK, HOST_BLOCK_FAULT, HOST_CRASH,
+  WAIT_REG_MEM timeout, VC_MOCK_VIOLATION, LIFT_NATIVE_NO_ENTRY); no abort/assert/lock-check failure;
+  no forced kill; no concurrent QEMU. Longest flip pause 39.9 s (below the 120 s cut).
+- Raw log SHA256 409981bab772121016856fa4fcc0f3460b3055240e0e9fee27a773b9ff356792 (gate2/qemu.log.gz).
+- Timing: IME at 1184 s vs 1065 s in #532 and 561-623 s in cooperative gates; flips per 100 s
+  315 706 679 720 723 677 497 471 495 154 56 193. The margin to the 1200 s budget is small.

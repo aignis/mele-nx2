@@ -2695,3 +2695,5 @@ Native 1-core composition first cut (2026-11-24, branch e1/t8-native-1core-compo
 Native compose review #1 fixes (2026-11-24): join right reserved before waiting (double-join contract x24 + negative), concurrent audio open waits for final device state and publishes running after worker start (open-race contracts ok/fail + negative). LSE2 claim corrected: pair atomicity unproven; 1-core pinning avoids the dependency. Suites/audit re-run PASS.
 
 Native 1-core formal gate on 591a7b98 (2026-11-24): clean ELF 964cfe74, same corpus/image as #532, paced, 1200/1210/120 s: BUDGET 1200 s, 6114 flips, 0 errors, no hang, but NO IME (in #532 IME at ~1065 s). Variance vs regression not established. docs/reports/native-1core-compose-20261124 (gate/).
+
+Native 1-core formal gate 2 on 591a7b98 + bench periodic-input substitution only (2026-11-24): ELF 022a9e7b, same corpus/image as #532, paced 1200/1210/120 s: IME opened ~1184 s (flip 5653), endstatus 0 at ~1192.6 s, 15 post-IME flips to budget, 0 errors. Gate 1 had no IME because the ELF lacked the bench input substitution. Log 409981ba. docs/reports/native-1core-compose-20261124/gate2.
