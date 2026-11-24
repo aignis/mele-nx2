@@ -69,6 +69,25 @@ compile_db = json.loads((upstream_build / "compile_commands.json").read_text())
 raw_link = commands[3]["command"]
 linked_outputs = {item for item in raw_link if item.endswith(".o")}
 linked_entries = [entry for entry in compile_db if entry.get("output") in linked_outputs]
+archive_paths = sorted({item for item in raw_link if item.endswith(".a")})
+archive_members = {}
+archive_rows = []
+archive_unknown = {}
+for archive in archive_paths:
+    members = run(["ar", "t", upstream_build / archive],
+                  "inventory-" + archive.replace("/", "__"), cwd=upstream_build).splitlines()
+    archive_members[archive] = members
+    target = Path(archive).stem.removeprefix("lib")
+    prefix = str(Path(archive).parent / "CMakeFiles" / (target + ".dir")) + "/"
+    for entry in compile_db:
+        output = entry.get("output", "")
+        if output.startswith(prefix) and Path(output).name in members:
+            archive_rows.append((archive, Path(output).name, entry))
+    known = {member for a, member, _ in archive_rows if a == archive}
+    archive_unknown[archive] = sorted(set(members) - known)
+archive_entry_ids = {id(entry) for _, _, entry in archive_rows}
+all_entries = linked_entries + [entry for _, _, entry in archive_rows]
+assert len({entry["output"] for entry in all_entries}) == len(all_entries)
 assert len({entry["output"] for entry in linked_entries}) == len(linked_entries)
 overlay_headers = sorted((root / "include").rglob("*.h"))
 generated_sources = sorted((root / "src").rglob("*.cpp"))
@@ -124,7 +143,7 @@ def scan_dependencies(entry):
             "returncode": 0, "overlay_dependencies": dependencies}
 
 with ThreadPoolExecutor(max_workers=min(12, os.cpu_count() or 4)) as pool:
-    scanned = list(pool.map(scan_dependencies, linked_entries))
+    scanned = list(pool.map(scan_dependencies, all_entries))
 scan_failures = [row for row in scanned if row["returncode"]]
 if scan_failures:
     raise RuntimeError("dependency scan failed: " +
@@ -139,21 +158,20 @@ missing_generated = sorted(generated_relatives - selected_relatives)
 if missing_generated:
     raise RuntimeError(f"generated overlay sources absent from linked TU closure: {missing_generated}")
 
-# The first coherent direct-TU build exposed a second ABI boundary: sirit.cpp is
-# pulled from a static archive and is therefore absent from linked_entries above.
-# Fail closed until archive-member dependency closure/replacement is implemented;
-# otherwise Module's old unordered_set destructor consumes the overlay std::set layout.
-sirit_overlay = root / "include/sirit/sirit.h"
-sirit_pristine = upstream / "externals/sirit/include/sirit/sirit.h"
-sirit_archives = [item for item in raw_link if item.endswith("libsirit.a")]
-if (sirit_archives and sirit_overlay.exists() and sirit_pristine.exists() and
-        sirit_overlay.read_bytes() != sirit_pristine.read_bytes()):
-    raise RuntimeError("archive closure incomplete: rebuild/replace libsirit.a:sirit.cpp.o")
+# Every linked archive member with a compile database entry is scanned with the
+# effective overlay includes. Unknown prebuilt members are recorded; an unknown
+# member in the same source tree as an overlaid header cannot be certified.
+archive_by_output = {entry["output"]: (archive, member)
+                     for archive, member, entry in archive_rows}
+for archive, unknown in archive_unknown.items():
+    if unknown and any(str(header).startswith(str(root / "include" / Path(archive).parts[1]))
+                       for header in overlay_headers):
+        raise RuntimeError(f"untraceable potentially affected archive members: {archive}: {unknown[:5]}")
 
 # Inline/COMDAT providers are especially dangerous: every old provider must be in
 # the closure before compilation and link replacement starts.
 old_refresh_providers = []
-for entry in linked_entries:
+for entry in all_entries:
     old_object = upstream_build / entry["output"]
     if not old_object.exists():
         continue
@@ -175,7 +193,8 @@ for row in affected_rows:
     output = object_dir / (str(relative).replace("/", "__") + ".o")
     _, _, command = configure_entry(entry, output)
     jobs.append((str(relative), command, output))
-    link_replacements[entry["output"]] = output
+    if entry["output"] not in archive_by_output:
+        link_replacements[entry["output"]] = output
 
 def compile_affected(job):
     label, command, output = job
@@ -193,8 +212,42 @@ if failures:
     raise RuntimeError(f"affected object compilation failed: {failures[:5]}")
 
 hash_file = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+archive_replacements = {}
+for archive, member, entry in archive_rows:
+    if entry["output"] not in affected_outputs:
+        continue
+    if len(archive_members[archive]) != len(set(archive_members[archive])):
+        raise RuntimeError(f"cannot safely replace duplicate-named member in {archive}")
+    patched = archive_replacements.get(archive)
+    if patched is None:
+        patched = native / "archives" / archive
+        patched.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(upstream_build / archive, patched)
+        archive_replacements[archive] = patched
+    replacement = next(output for label, _, output in jobs
+                       if label == next(row["relative"] for row in affected_rows
+                                        if row["entry"]["output"] == entry["output"]))
+    # ar r uses the input basename as the archive member name.
+    member_copy = native / "archive-members" / archive / member
+    member_copy.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(replacement, member_copy)
+    run(["ar", "r", patched, member_copy],
+        "replace-" + archive.replace("/", "__") + "-" + member, cwd=upstream_build)
+for archive, patched in archive_replacements.items():
+    run(["ranlib", patched], "ranlib-" + archive.replace("/", "__"), cwd=upstream_build)
+    if run(["ar", "t", patched], "audit-" + archive.replace("/", "__"),
+           cwd=upstream_build).splitlines() != archive_members[archive]:
+        raise RuntimeError(f"archive membership changed: {archive}")
+
 prelink = {
     "linked_compile_db_tus": len(linked_entries),
+    "archives": {a: {"members": archive_members[a], "unknown_compile_db": archive_unknown[a],
+                     "affected": [m for aa, m, e in archive_rows
+                                  if aa == a and e["output"] in affected_outputs],
+                     "original_sha256": hash_file(upstream_build / a),
+                     "replacement_sha256": hash_file(archive_replacements[a])
+                        if a in archive_replacements else None}
+                 for a in archive_paths},
     "overlay_headers": [str(path.relative_to(root)) for path in overlay_headers],
     "generated_sources": [str(path.relative_to(root)) for path in generated_sources],
     "closure_tus": [row["relative"] for row in affected_rows],
@@ -209,7 +262,7 @@ prelink = {
 (root / "prelink-closure.json").write_text(json.dumps(prelink, indent=2) + "\n")
 
 link = [x.replace(str(native_base), str(native)) for x in raw_link]
-link = [str(link_replacements.get(x, x)) for x in link]
+link = [str(archive_replacements.get(x, link_replacements.get(x, x))) for x in link]
 old_affected_arguments = sorted(affected_outputs.intersection(link))
 if old_affected_arguments:
     raise RuntimeError(f"pre-link audit found old affected objects: {old_affected_arguments}")
@@ -224,6 +277,23 @@ new_layout = re.search(r"movl\s+0xcb8\(%rdi\),\s*%eax", refresh_disassembly) is 
 old_layout = re.search(r"movl\s+0xca0\(%rdi\),\s*%eax", refresh_disassembly) is not None
 if not new_layout or old_layout:
     raise RuntimeError(f"final ELF RefreshFlatBuf layout mismatch: new={new_layout} old={old_layout}")
+
+# Check the other ABI boundary and the linked inline/COMDAT serialization
+# providers. The old unordered_set Module destructor begins at +0xd0; the
+# overlaid std::set layout begins at +0xb0.
+module_disassembly = run(
+    ["llvm-objdump-19", "-d", "--disassemble-symbols=_ZN5Sirit6ModuleD2Ev",
+     native / "native-replay"], "elf-sirit-module", cwd=upstream_build)
+if not re.search(r"movq\s+0xb0\(%rdi\),\s*%rdi", module_disassembly) or \
+        re.search(r"movq\s+0xd0\(%rdi\),\s*%rdi", module_disassembly):
+    raise RuntimeError("final ELF retained the old Sirit::Module destructor layout")
+elf_symbols = run(["nm", "-C", native / "native-replay"],
+                  "elf-abi-symbols", cwd=upstream_build)
+for symbol in ("Sirit::Module::~Module()", "Shader::Info::RefreshFlatBuf()",
+               "Shader::RefreshSrt(", "Shader::PersistentSrtInfo::Serialize(",
+               "Shader::PersistentSrtInfo::Deserialize("):
+    if symbol not in elf_symbols:
+        raise RuntimeError(f"missing final ABI/COMDAT provider: {symbol}")
 
 # Exercise the exact callback factory after its creator frame has returned. This
 # ASan test deliberately has no Core::Memory/MemoryManager or Vulkan instance.
@@ -279,6 +349,8 @@ result = {
     "objects": {name: {"source": str(sources[name]), "sha256": hash_file(path)}
                 for name, path in objects.items()},
     "include_closure_objects_rebuilt": len(jobs),
+    "archive_members_rebuilt": sum(len(v["affected"]) for v in prelink["archives"].values()),
+    "sirit_module_new_layout": True,
     "linked_compile_db_tus": len(linked_entries),
     "generated_overlay_sources_compiled": len(generated_sources),
     "unselected_layout_consumers": [],
@@ -297,7 +369,7 @@ result = {
 (root / "RECIPE.txt").write_text(
     f"python3 {project / 'scripts/t8_gc_r1_host_test.py'} <new-ext4-output-dir>\n"
     "Builds backend/main/readback plus the conservative include closure of every generated "
-    "overlay header/source from one generated set, audits all linked layout consumers before "
+    "overlay header/source and linked static-archive members from one generated set, audits all linked layout consumers before "
     "link, verifies the final RefreshFlatBuf layout, "
     "links the GPU harness without ASan, forces the restored GC only in the host-test build, "
     "checks a real staging wrap and full RGBA, then tests the callback factory separately under "
