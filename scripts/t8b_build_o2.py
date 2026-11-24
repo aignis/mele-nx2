@@ -58,6 +58,7 @@ compile_backend = [
     ('-O2' if x in ('-O0', '-O1', '-O3') else x).replace(str(nodrain_native), str(native))
     for x in native_cmds[0]['command']
 ]
+compile_backend.insert(1, '-I'+str(root/'include'))
 if '-O2' not in compile_backend:
     compile_backend.insert(1, '-O2')
 link_native = [
