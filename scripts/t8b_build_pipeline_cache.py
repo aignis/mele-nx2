@@ -117,6 +117,7 @@ if '-O2' not in pc_base_cmd:
 # Put overlay include FIRST so vk_pipeline_cache.h and common/serdes.h override upstream!
 pc_base_cmd.insert(1, '-I' + str(root / 'include'))
 pc_base_cmd.insert(1, '-DME1_PC_PIPELINE_CACHE_OVERLAY')
+pc_base_cmd.insert(1, '-DT8_CACHE_HORIZON_TEST')
 pc_base_cmd.insert(1, '-I' + str(up / 'externals/xxhash'))
 
 # Also need only the 2 PC-compatible headers in a clean pc_inc dir (NOT Switch-only emulator_settings.h/memory.h!)
@@ -206,6 +207,7 @@ for boot_idx in range(1, 11):
             'T8B_SUBMIT_PROBE': '0',
             'XDG_DATA_HOME': str(rdir / 'user-data'),
             'ME1_T8_CACHE_DIR': str(cache_dir),
+            'T8_TEST_HORIZON_RENAME': '1',
             'T8_TEST_PROFILE_VARIANT': '1' if boot_idx in [9,10] else '0',
             'SDL_AUDIO_DRIVER': 'dummy',
             'SDL_VIDEODRIVER': 'x11',
@@ -217,6 +219,7 @@ for boot_idx in range(1, 11):
     assert match, 'Missing selected cache generation'
     previous_dir=selected_dir
     selected_dir=Path(match.group(1).strip())
+    if boot_idx in [2, 6, 8, 10]: assert 'T8_TEST_RENAME_EEXIST' in out, ('no simulated Horizon replacement', boot_idx)
     assert (rdir/'submit-0.rgba').read_bytes()==(rdir/'present-1.rgba').read_bytes()==(rdir/'present-2.rgba').read_bytes(), ('within-run parity',boot_idx)
     dp, md = compare_rgba(rdir / 'present-1.rgba', ref_1686_rgba)
     assert dp <= 40 and md <= 1, (boot_idx, dp, md)

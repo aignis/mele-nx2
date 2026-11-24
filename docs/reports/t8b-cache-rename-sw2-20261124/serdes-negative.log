@@ -1,0 +1,1 @@
+PASS actual generated Reader rejects oversized vectors/strings and truncated scalar before allocation

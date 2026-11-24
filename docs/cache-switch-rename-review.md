@@ -1,0 +1,9 @@
+﻿# Switch cache replacement
+
+The installed `/opt/devkitpro/libounce/lib/libounce_core.a`, `fs_dev.o` was inspected: `fsdev_rename` calls `fsFsRenameFile` and translates failures using its error table. `.rodata.error_table` maps result `0x402` to errno `17` (`EEXIST` in devkitA64 newlib). The installed archive's DWARF names `nx/source/runtime/devices/fs_dev.c`; the source itself was not installed. The matching upstream libnx error table independently maps 0x402 to EEXIST: https://github.com/switchbrew/libnx/blob/master/nx/source/runtime/devices/fs_dev.c .
+
+A completed temporary file is first renamed normally. On EEXIST, the old file is moved to the first unused numbered `.old-N`, then the temporary is published. A failed publication attempts to restore the original; if that restoration also fails, it logs the backup location and keeps the backup. Existing backup files are retained. The replacement has an interruption window between renames; no atomic replacement or crash durability is claimed.
+
+The PC-only `T8_CACHE_HORIZON_TEST` hook simulates Horizon's EEXIST behavior in actual overlay replays. The header test simulates EEXIST for three rewrites of both vkpc and a shader blob, and injects a publication failure after the backup rename, checking byte-for-byte restoration.
+
+Evidence: `/home/icasula/e2-cache-rename-sw2-v3`, final library SHA-256 `4b91fd7cc2f132f98b35c96255c4b5cb94296de12b528d2edcca0bc2a64e2976` (154814172 bytes). Ten cold/warm/corrupt/profile runs PASS, including EEXIST overlay assertions on warm runs; 185 members, no prohibited instructions or hardware TLS, whole-archive link no undefineds. Generated `vk_pipeline_serialization.cpp` exactly matches the 2a9b8876 build SHA-256 `bb77b9d4bb90c80ed0068fb94761815c3fde8ea58fbcc8c8df6faec4eecb6b71`. `provenance.json` records unchanged members against drain base. Rename backup and restore have not been tested on Switch 2 hardware.

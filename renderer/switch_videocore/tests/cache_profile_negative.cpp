@@ -3,7 +3,7 @@
 #include "t8_cache_io.h"
 #include <cassert>
 #include <iostream>
-namespace T8::Cache {const char* failure="";bool Fail(const char* stage){return !strcmp(stage,failure);} }
+namespace T8::Cache {const char* failure="";bool Fail(const char* stage){return !strcmp(stage,failure);} int Rename(const char* a,const char* b){return std::rename(a,b);} }
 int main(int argc,char**argv){assert(argc==2);std::filesystem::path root=argv[1];const char a[]="profile-a",b[]="profile-b";std::vector<unsigned char> data;
  auto dir=T8::Cache::SelectProfile(root,a,sizeof(a));assert(!dir.empty());assert(T8::Cache::Write(dir/"old.key","old",3));
  std::filesystem::rename(dir/"profile.bin",dir/"profile.bin.preserved");
