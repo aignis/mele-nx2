@@ -2536,3 +2536,22 @@ Checks: run_sema.py 15/15 PASS (C1/C2/C2b were 9/9 FAIL before); native_waits,
 native_guest, service_locks, lift_sync, hle_reentry PASS; devkitA64 audit clean.
 Legacy clang unittests fail to build identically at base (pre-existing).
 No game run, no integration: docs/reports/t8-step3b-sema-fix-20261124/.
+
+
+## E1 Step3b C1/C2 diagnostic collected (24-nov-2026)
+
+Collected the already-completed62af2954 run after session renewal;no second
+run or production edit. Same1-core/native/mock/5s-sampling knobs as baseline
+report2d5f4f8a(runtime337368cf);only libc_shims.c/lift_threads.c differ.
+Result:24flips vs3 baseline,97911952blocks,45582630fast calls,20native starts,
+no IME;menu entry not established. No monitored faults/PM4 timeout/violations;
+no final mock completion summary. Watchdog600s nominal,recorded600.501205s
+including polling/teardown:strict600s wall cap exceeded by0.501205s,disclosed.
+Final samples:slots0-3/10 sema futex;4-6/8/11-15 sync condvar;9 sync mutex;
+7/16 nanosleep;17 me1_math_dispatch_frame. Root usleep0 returns0x6da477
+(retries virtual method+0x88),different from baseline0xa47df4. Guest wait
+predicate/owners/counts not captured;no starvation/deadlock conclusion.
+Corrected inherited wait-domain heuristic labels using exact ELF symbols.
+Evidence:/home/icasula/e1-step3b-sema-diag;binarySHA7f3fd301...,logSHA84ea17d8....
+Full metrics,argv,identity and limits:docs/t8-step3b-sema-diagnostic-20261124.{md,json}.
+Step3b still not approved;integration/cooperative runtime unchanged;no NRO/FTP.
