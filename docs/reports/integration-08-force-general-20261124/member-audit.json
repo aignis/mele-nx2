@@ -1,0 +1,12 @@
+{
+  "base_library": "/home/icasula/e4-vc-5047-build/build-5047g/libshadps4_videocore_sw2.a",
+  "base_sha256": "af3a2c331d0fc48ef313805d6e0aa95e44e5eda1063a82dd9dc743acd40c1c54",
+  "backend": "/home/icasula/e2-integration-07-hud-audio/build-07-aux/backend.cpp.o",
+  "backend_sha256": "12c46026ba4f39a031b4e54f4f729cee8d49b826a1ecb463628d1ec905afc628",
+  "linked_library": "/home/icasula/e2-integration-08-force-general/build-08-aux/libshadps4_videocore_sw2.a",
+  "linked_sha256": "8d418b9ac20c68afa22caec9e26a2946556a2756e23da93a68ed3a8212ce1a2b",
+  "member_count": 185,
+  "changed_members": [
+    "backend.cpp.o"
+  ]
+}

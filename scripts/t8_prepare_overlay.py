@@ -3,14 +3,47 @@ from pathlib import Path
 import difflib,json,shutil,re,os
 root=Path(os.environ.get('T8_OVERLAY_ROOT', str(Path.home()/'e3-t8-videocore-20261123')));u=Path.home()/'e3-t5-f952-20261123/upstream';inc=root/'include';src=root/'src';patch=[]
 def save(rel,text):
+ if rel=='video_core/renderer_vulkan/vk_rasterizer.h':
+  helper='''inline vk::AccessFlags2 SelectForceGeneralAccessMask(bool is_target) {
+    return vk::AccessFlagBits2::eShaderRead |
+           (is_target ? vk::AccessFlagBits2::eColorAttachmentWrite |
+                            vk::AccessFlagBits2::eColorAttachmentRead
+                      : vk::AccessFlagBits2::eShaderWrite);
+}
+'''
+  text=text.replace('namespace Vulkan {','namespace Vulkan {\n'+helper,1)
  dest=(src/rel if rel.endswith('.cpp') else inc/rel);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(text)
  original=u/'src'/rel
  if original.exists():patch.extend(difflib.unified_diff(original.read_text().splitlines(True),text.splitlines(True),fromfile='a/src/'+rel,tofile='b/src/'+rel))
-def switch(rel,text):save(rel,'#ifdef __SWITCH__\n'+text+'\n#else\n'+(u/'src'/rel).read_text()+'\n#endif\n')
+def switch(rel,text):
+ original=(u/'src'/rel).read_text()
+ if rel=='video_core/renderer_vulkan/vk_rasterizer.h':
+  helper='''namespace Vulkan {
+inline vk::AccessFlags2 SelectForceGeneralAccessMask(bool is_target) {
+    return vk::AccessFlagBits2::eShaderRead |
+           (is_target ? vk::AccessFlagBits2::eColorAttachmentWrite |
+                            vk::AccessFlagBits2::eColorAttachmentRead
+                      : vk::AccessFlagBits2::eShaderWrite);
+}
+} // namespace Vulkan
+'''
+  text=text.replace('namespace Vulkan {',helper+'\nnamespace Vulkan {',1)
+  original=original.replace('namespace Vulkan {',helper+'\nnamespace Vulkan {',1)
+ if rel=='video_core/renderer_vulkan/vk_rasterizer.cpp':
+  access_old='''vk::AccessFlagBits2::eShaderRead |
+                                  (image.info.props.is_depth
+                                       ? vk::AccessFlagBits2::eDepthStencilAttachmentWrite
+                                       : vk::AccessFlagBits2::eColorAttachmentWrite |
+                                             vk::AccessFlagBits2::eColorAttachmentRead)'''
+  access_new='''SelectForceGeneralAccessMask(image.binding.is_target)'''
+  assert original.count(access_old)==1
+  original=original.replace(access_old,access_new)
+ save(rel,'#ifdef __SWITCH__\n'+text+'\n#else\n'+original+'\n#endif\n')
 # Plain captured VideoOut ABI declarations; no PC Asio event-loop backend.
 x=(u/'src/core/libraries/kernel/equeue.h').read_text();a=x.index('namespace Libraries::Kernel {');b=x.index('struct EqueueEvent {',a)
 switch('core/libraries/kernel/equeue.h','#pragma once\n#include "common/types.h"\n'+x[a:b]+'\n}\n')
 x=(u/'src/common/rdtsc.h').read_text();x=x.replace('mrs %0, cntvct_el0','mrs %0, cntpct_el0');switch('common/rdtsc.h',x)
+switch('video_core/renderer_vulkan/vk_rasterizer.h',(u/'src/video_core/renderer_vulkan/vk_rasterizer.h').read_text())
 switch('sdl_window.h','''#pragma once
 #include "common/types.h"
 struct NWindow;
@@ -64,7 +97,11 @@ switch(rel,x)
 
 project=Path(__file__).resolve().parents[1]
 for f in (project/'renderer/switch_videocore/include').rglob('*.h'):
- dest=inc/f.relative_to(project/'renderer/switch_videocore/include');dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,dest)
+ text=f.read_text()
+ if f.name=='vk_rasterizer.h':
+  helper='''\nnamespace Vulkan {\ninline vk::AccessFlags2 SelectForceGeneralAccessMask(bool is_target) {\n    return vk::AccessFlagBits2::eShaderRead |\n           (is_target ? vk::AccessFlagBits2::eColorAttachmentWrite |\n                            vk::AccessFlagBits2::eColorAttachmentRead\n                      : vk::AccessFlagBits2::eShaderWrite);\n}\n} // namespace Vulkan\n'''
+  text=text.replace('namespace Vulkan {',helper+'\nnamespace Vulkan {',1)
+ dest=inc/f.relative_to(project/'renderer/switch_videocore/include');dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(text)
 # Only guest address APIs, never command-header/mapped GPU host pointer casts.
 for rel in ['video_core/amdgpu/pm4_cmds.h','video_core/amdgpu/regs_shader.h']:
  x=(u/'src'/rel).read_text()
@@ -76,7 +113,15 @@ changes={
  'shader_recompiler/params.h': [('return reinterpret_cast<VAddr>(code.data());','return T8::GuestOffset(code.data());')],
  'video_core/buffer_cache/buffer_cache.cpp': [('std::bit_cast<u32*>(address)','T8::GuestCast<u32*>(address)'),('std::bit_cast<void*>(dst)','T8::GuestCast<void*>(dst)'),('std::bit_cast<void*>(src)','T8::GuestCast<void*>(src)')],
  'video_core/texture_cache/texture_cache.cpp': [('std::bit_cast<u8*>(image.info.guest_address)','T8::GuestCast<u8*>(image.info.guest_address)')],
- 'video_core/renderer_vulkan/vk_rasterizer.cpp': [('reinterpret_cast<float*>(buf0.base_address)','T8::GuestCast<float*>(buf0.base_address)')],
+ 'video_core/renderer_vulkan/vk_rasterizer.cpp': [
+  ('reinterpret_cast<float*>(buf0.base_address)','T8::GuestCast<float*>(buf0.base_address)'),
+  ('''vk::AccessFlagBits2::eShaderRead |
+                                  (image.info.props.is_depth
+                                       ? vk::AccessFlagBits2::eDepthStencilAttachmentWrite
+                                       : vk::AccessFlagBits2::eColorAttachmentWrite |
+                                             vk::AccessFlagBits2::eColorAttachmentRead)''',
+   '''SelectForceGeneralAccessMask(image.binding.is_target)'''),
+],
  'video_core/renderer_vulkan/vk_shader_hle.cpp': [('reinterpret_cast<const CopyShaderControl*>(ctl_buf_sharp.base_address)','T8::GuestCast<const CopyShaderControl*>(ctl_buf_sharp.base_address)')],
  'shader_recompiler/info.h': [('reinterpret_cast<const u32*>(VAddr(base) & 0xFFFFFFFFFFFFULL)','T8::GuestCast<const u32*>(VAddr(base) & 0xFFFFFFFFFFFFULL)'),('reinterpret_cast<TessellationDataConstantBuffer*>(tess_constants_addr)','T8::GuestCast<TessellationDataConstantBuffer*>(tess_constants_addr)')],
 }
@@ -454,3 +499,8 @@ runpy.run_path(str(drain_input))['generate'](root,u)
 
 from t8_dirty_overlay import generate as generate_dirty
 generate_dirty(root,u)
+hp=inc/'video_core/renderer_vulkan/vk_rasterizer.h'
+ht=hp.read_text()
+if 'SelectForceGeneralAccessMask' not in ht:
+ ht=ht.replace('namespace Vulkan {','namespace Vulkan {\ninline vk::AccessFlags2 SelectForceGeneralAccessMask(bool is_target) {\n    return vk::AccessFlagBits2::eShaderRead | (is_target ? vk::AccessFlagBits2::eColorAttachmentWrite | vk::AccessFlagBits2::eColorAttachmentRead : vk::AccessFlagBits2::eShaderWrite);\n}\n',1)
+ hp.write_text(ht)
