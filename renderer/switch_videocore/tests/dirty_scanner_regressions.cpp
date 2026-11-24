@@ -736,6 +736,55 @@ void test_is_mapped_false(Env& e) {
     std::fprintf(stderr, "PASS is_mapped_false (NEVER->unmapped->mapped->KNOWN)\n");
 }
 
+void test_general_shaderwrite_barriers(Env& e) {
+    e.on_gpu([&] {
+        const auto target_mask = Vulkan::SelectForceGeneralAccessMask(true);
+        const auto general_mask = Vulkan::SelectForceGeneralAccessMask(false);
+        const auto old_feedback_mask = vk::AccessFlagBits2::eShaderRead |
+                                       vk::AccessFlagBits2::eColorAttachmentWrite |
+                                       vk::AccessFlagBits2::eColorAttachmentRead;
+        check(target_mask == old_feedback_mask, "target mask changed feedback access");
+        check(static_cast<bool>(general_mask & vk::AccessFlagBits2::eShaderRead) &&
+                  static_cast<bool>(general_mask & vk::AccessFlagBits2::eShaderWrite) &&
+                  !static_cast<bool>(general_mask & vk::AccessFlagBits2::eColorAttachmentWrite),
+              "non-target mask did not select ShaderWrite");
+
+        auto& tc = e.rasterizer->GetTextureCache();
+        const auto stage = vk::PipelineStageFlagBits2::eComputeShader;
+        auto positive_desc = Env::make_r8_desc(0x50000000ULL, 256, 256);
+        auto positive_id = tc.FindImage(positive_desc);
+        auto& positive = tc.GetImage(positive_id);
+        positive.binding.is_target = 1u;
+        (void)positive.GetBarriers(vk::ImageLayout::eGeneral, target_mask, stage, std::nullopt);
+        check(positive.GetBarriers(vk::ImageLayout::eGeneral, target_mask, stage, std::nullopt).empty(),
+              "target feedback mask unexpectedly emitted barrier");
+        check(positive.binding.is_target, "feedback render-target binding lost");
+
+        auto general_desc = Env::make_r8_desc(0x51000000ULL, 256, 256);
+        auto general_id = tc.FindImage(general_desc);
+        auto& general = tc.GetImage(general_id);
+        general.binding.is_target = 0u;
+        (void)general.GetBarriers(vk::ImageLayout::eGeneral, vk::AccessFlagBits2::eShaderWrite,
+                                  stage, std::nullopt);
+        for (unsigned i = 0; i < 2; ++i) {
+            const auto barriers = general.GetBarriers(vk::ImageLayout::eGeneral, general_mask,
+                                                      stage, std::nullopt);
+            check(barriers.size() == 1, "shaderwrite barrier missing");
+            const auto& barrier = barriers.front();
+            check(barrier.oldLayout == vk::ImageLayout::eGeneral &&
+                      barrier.newLayout == vk::ImageLayout::eGeneral,
+                  "shaderwrite barrier layout mismatch");
+            check(static_cast<bool>(barrier.srcAccessMask & vk::AccessFlagBits2::eShaderWrite) &&
+                      static_cast<bool>(barrier.dstAccessMask & vk::AccessFlagBits2::eShaderWrite),
+                  "shaderwrite access missing in src/dst");
+            check(barrier.srcStageMask == stage && barrier.dstStageMask == stage,
+                  "shaderwrite stage mismatch");
+            check(!general.binding.is_target, "non-target binding changed");
+        }
+    });
+    std::fprintf(stderr, "PASS force_general_shaderwrite_barriers\n");
+}
+
 } // namespace
 
 int main() {
@@ -756,6 +805,7 @@ int main() {
         test_unmap_remap(env);
         test_same_4k_page_clobber_parity(env);
         test_is_mapped_false(env);
+        test_general_shaderwrite_barriers(env);
         std::fprintf(stderr, "ALL_DIRTY_SCANNER_REGRESSIONS_PASS\n");
         Common::Log::Flush();
         std::fflush(nullptr);
