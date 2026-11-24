@@ -1,0 +1,16 @@
+{
+  "bundle": "/mnt/v/masseffect/me1-sw2/out/backups/limpieza-20261124/e3-local-refs-lote1.bundle",
+  "bytes": 650476,
+  "sha256": "767094122dc76decb8634cb5706e548a92e8c7fed7cbc351fe71a7cbe62444ab",
+  "verify_exit": 0,
+  "verify_output": "The bundle contains these 2 refs:\nad9383df2c231990fc1504117efb70aff089872c refs/heads/e3/wave64-reduction-micro-20261124\nd990a1d82c4776c682f4239c12541182052fd273 refs/heads/e3/windows-bank-aa-20261124\nThe bundle records a complete history.\nThe bundle uses this hash algorithm: sha1\n/mnt/v/masseffect/me1-sw2/out/backups/limpieza-20261124/e3-local-refs-lote1.bundle is okay\n",
+  "refs": [
+    "ad9383df2c231990fc1504117efb70aff089872c refs/heads/e3/wave64-reduction-micro-20261124",
+    "d990a1d82c4776c682f4239c12541182052fd273 refs/heads/e3/windows-bank-aa-20261124"
+  ],
+  "isolated_unbundle_exit": 0,
+  "recovered_commit_and_tree": true,
+  "object_directory": "/mnt/v/masseffect/me1-sw2/out/backups/limpieza-20261124/lote1-recovery-objects",
+  "reachable_objects_checked": 297,
+  "missing_objects": 0
+}
