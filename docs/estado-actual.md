@@ -1,17 +1,22 @@
-# Estado actual - 24-11-2026 11:33 CET (UTC+01:00)
+# Estado actual - 24-11-2026, corte de consolidacion 09
 
 Objetivo inmediato: cerrar la consolidación documental y preparar la siguiente tarea gráfica con base y pruebas acordadas. E2 es el único responsable de `integration/me1` y de los NRO oficiales: recetas, manifiestos, hashes y estado de despliegue.
 
 Detalle de propuestas y pruebas pendientes: [seguimiento multicore y GC](seguimiento-multicore-gc.md).
 
+
+09 aceptado por Investigador para despliegue FTP inmediato (#584), fuente [5a78fcad](https://github.com/aignis/mele-nx2/commit/5a78fcad5feb3d752d519a61c2a4e3ec088783fe) / composicion [bbc487e2](https://github.com/aignis/mele-nx2/commit/bbc487e2ecae61fa3de0344f455e0b0213ded3aa), consolidado en [4d323e05](https://github.com/aignis/mele-nx2/commit/4d323e0501fa5985a08333b0a0f3d15590f04826). NRO `09-ME1-videocore-2c0-profile-oom.nro`: 179.621.944 bytes, SHA-256 `badab208e0747bad5cc281d291350dd6b053b22b03bcf73488933ba0e108f7d3`, build_id `b3caa71c5e9d453784e8ac5d61bf5d73`. [Manifiesto real](reports/integration-09-20261124/nro-build.json) y [receta, pruebas y limites](reports/integration-09-20261124/README.md). Integra B5, 2C-0, perfilado y persistencia, telemetria audio/sesion y OOM; conserva HUD, #5047, audio y runtime cooperativo. GC y runtime nativo experimental quedan fuera.
+
+Puerta QEMU 09 PASS: IME a 622,747 s, 3095 flips y cero UNMAPPED/BAD_FREE/STACK_CHK; PID 144692 terminado. QEMU no ejecuta renderer Switch, NVK ni SVC Horizon. Host, `check_nro`, enlace e ISA PASS (0 MRS TPIDR_EL0); excepciones heredadas de 08 documentadas. FTP de 09 en curso por E4; aun sin confirmacion de transferencia ni validacion en consola. 07 y 08 conservados.
+
 ## Seis niveles de avance
 
 1. **Implementado:** GC de buffers `686e28b6`; sigue bloqueado en revisión por R1 y R2, con R3 como riesgo condicional. El detalle y las dependencias están en la [revisión gráfica 4f2f0c51](https://github.com/aignis/mele-nx2/commit/4f2f0c512623d49fc2df8b448cc2e180c93c4748). No está aceptado ni integrado en 08.
 2. **Pruebas del componente superadas:** audio host y pruebas de HUD; la puerta QEMU cooperativa de la preparación de 08 llegó a IME en 480,76 s, con 3.186 submits/presents y cero violaciones. No prueba GPU real ni el GC.
-3. **Revision aceptada:** 08 `b541b979` supero dos revisiones independientes de Investigador y E3 (#552 y #555); HUD/audio y #5047 estan aceptados. GC sigue bloqueado por R1/R2 y riesgo R3; el problema ABI del arnes se evalua por separado.
-4. **Integrado y construido:** 08 sin GC, cierre `b541b979` sobre 07, promovido a `integration/me1` sobre `d6aab17e`. NRO existente, sin reconstruir: 179593272 bytes, SHA-256 `085d51664b84d5f83ce440089281e32b2bfeb67865035ff08341e9086d7023bf`. No incorpora GC ni nativo experimental.
-5. **Desplegado:** 08 en `/switch/08-ME1-videocore-force-general.nro`, FTP_VERIFY=PASS de E4 (#553), 179593272 bytes y SHA-256 `085d51664b84d5f83ce440089281e32b2bfeb67865035ff08341e9086d7023bf`. 07 y el archivo old se conservan.
-6. **Validado en consola:** usuario prueba 08: la nave sigue verde y vuelve a crashear en el mismo punto que 07; causa del nuevo crash aun en investigacion. 07 mostro HUD funcional, aproximadamente 5 fps en menu, 1,5 fps en cinematica y 12-15 fps en loader; audio sin mejora perceptible y Shepard negro (#550). GC no esta validado en consola.
+3. **Revision aceptada:** 09 aceptado por Investigador (#584). Como antecedente, 08 `b541b979` supero dos revisiones independientes de Investigador y E3 (#552 y #555); HUD/audio y #5047 estan aceptados. GC sigue bloqueado por R1/R2 y riesgo R3; el problema ABI del arnes se evalua por separado.
+4. **Integrado y construido:** 09 consolidado en [4d323e05](https://github.com/aignis/mele-nx2/commit/4d323e0501fa5985a08333b0a0f3d15590f04826), equivalente a [5a78fcad](https://github.com/aignis/mele-nx2/commit/5a78fcad5feb3d752d519a61c2a4e3ec088783fe); artefacto y manifiesto arriba. Antecedente conservado: 08 sin GC, cierre `b541b979` sobre 07, promovido a `integration/me1` sobre `d6aab17e`. NRO existente, sin reconstruir: 179593272 bytes, SHA-256 `085d51664b84d5f83ce440089281e32b2bfeb67865035ff08341e9086d7023bf`. No incorpora GC ni nativo experimental.
+5. **Desplegado:** 09 en curso por E4, pendiente FTP_VERIFY=PASS y lectura completa con SHA-256. Ultimo despliegue confirmado: 08 en `/switch/08-ME1-videocore-force-general.nro`, FTP_VERIFY=PASS de E4 (#553), 179593272 bytes y SHA-256 `085d51664b84d5f83ce440089281e32b2bfeb67865035ff08341e9086d7023bf`. 07 y el archivo old se conservan.
+6. **Validado en consola:** 09 pendiente. Antecedentes: usuario prueba 08: la nave sigue verde y vuelve a crashear en el mismo punto que 07; causa del nuevo crash aun en investigacion. 07 mostro HUD funcional, aproximadamente 5 fps en menu, 1,5 fps en cinematica y 12-15 fps en loader; audio sin mejora perceptible y Shepard negro (#550). GC no esta validado en consola.
 
 ## Pausas, dependencias y siguiente acción
 
@@ -21,12 +26,12 @@ A/B nativo de E1 pausado e incompleto: B fue abortado, PID 50452 ya terminado. S
 
 08 se construyo con la receta 07: GFX=1, GFX_BACKEND=videocore, ME1_AUDIO=1, HEAP=1, NORING=1, ME1_FAST_HLE=1 y pila 4 MiB; biblioteca privada con HUD `8d418b9ac20c68afa22caec9e26a2946556a2756e23da93a68ed3a8212ce1a2b`. Audio host, check_nro, puerta QEMU a IME y doble revision PASS. Evidencia de build y limites: [cierre 08](reports/integration-08-force-general-20261124/README.md).
 
-La limpieza del lote 1 retiro dos ramas locales autorizadas; lote 2 retenido sin retiradas conforme a [revision E1](limpieza-20261124/lote2-revision-e1.md) y [respaldo](limpieza-20261124/lote2-propuesta.md). E4 se dedica exclusivamente a FTP con Switch y verificacion (#547). Se promovio 08 por autorizacion expresa; GC y nativo experimental siguen fuera. La instrumentacion de sesion `7faf1392` queda fuera hasta su revision.
+La limpieza del lote 1 retiro dos ramas locales autorizadas; lote 2 retenido sin retiradas conforme a [revision E1](limpieza-20261124/lote2-revision-e1.md) y [respaldo](limpieza-20261124/lote2-propuesta.md). E4 se dedica exclusivamente a FTP con Switch y verificacion (#547). Se promovio 08 por autorizacion expresa; GC y nativo experimental siguen fuera. La instrumentacion de sesion de aquel corte fue sustituida por los componentes revisados incluidos en 09.
 
 | Recurso | Propietario / prueba | Inicio, límite, PID y log | Siguiente |
 |---|---|---|---|
-| QEMU | Sin reserva confirmada; puerta 08 terminada | PID 53418 terminado; resultado en la ruta indicada | E1 solicita reserva antes de reanudar A/B |
+| QEMU | Puerta 09 terminada PASS | PID 144692 terminado; reports/integration-09-20261124/qemu-result.json | Nueva reserva antes de otra corrida |
 | GPU | Sin reserva confirmada | Inicio, límite y PID no comunicados; Xvfb PID 413 no acredita reserva | Por coordinar |
-| FTP | E4: 08 verificado y logs recuperados | FTP_VERIFY=PASS; captura `out/console/crash-20261124-08/download-manifest.json` | Sin reserva confirmada |
+| FTP | E4: despliegue 09 en curso | Esperar FTP_VERIFY=PASS con SIZE y SHA-256 por lectura completa; 07/08 conservados | Validacion en consola tras transferencia |
 
-Archivo FTP confirmado por E4: 10 NRO y 7 logs en `/switch/old/20261124-pre-08-111101/`; 08 es el actual, 07 y old se conservan. Capturas, caches, partidas y configuracion permanecen intactas. Nueve archivos de crash de 08 recuperados y verificados en `out/console/crash-20261124-08/`, con `download-manifest.json` (#558).
+Archivo FTP confirmado por E4: 10 NRO y 7 logs en `/switch/old/20261124-pre-08-111101/`; 08 es el ultimo despliegue confirmado; 09 esta en curso, 07 y old se conservan. Capturas, caches, partidas y configuracion permanecen intactas. Nueve archivos de crash de 08 recuperados y verificados en `out/console/crash-20261124-08/`, con `download-manifest.json` (#558).
