@@ -1,0 +1,55 @@
+--- renderer/replay/me1_replay.cpp
++++ renderer/replay/me1_replay_ablation.cpp
+@@ -1608,6 +1608,7 @@
+     char error[2048]{};
+     gcn_shader* shader = nullptr;
+     gcn_profile_default_metal(&profile);
++    profile.subgroup_size = e3_subgroup;
+     profile.supports_fragment_shader_barycentric = true;
+     uint64_t code_addr = 0;
+     uint32_t user_data[16]{};
+@@ -1638,7 +1639,7 @@
+     desc.profile = &profile;
+     desc.read_guest = capture_read_guest;
+     desc.read_ctx = const_cast<Capture*>(&cap);
+-    desc.flags = GCN_COMPILE_ALLOW_NO_FOOTER;
++    desc.flags = GCN_COMPILE_ALLOW_NO_FOOTER | (e3_force_fallback ? GCN_COMPILE_WAVE64_FALLBACK : 0);
+     std::memcpy(desc.user_data, user_data, sizeof(user_data));
+     if (gcn_compile(&desc, &shader, error, sizeof(error)) != GCN_OK) {
+         throw std::runtime_error(label + ": GCN CS compilation failed: " + std::string(error));
+@@ -1789,6 +1790,7 @@
+     unsigned long long allocs = 0;
+ };
+ UploadPool g_upload_pool;
++std::map<VkBuffer, const uint8_t*> e3_mapped;
+ constexpr uint64_t kFixtureFingerprint = 0xeaee99d877017cf3ull;   // DRAWS_FP of frame.me1cap
+ #if defined(__SWITCH__)
+ // The console driver's arena is 64 MiB shared with images and readbacks (decision #103): the upload pool gets 96 MiB in total (as LostOdysseyRecomp, decision #99) (ME1_UPLOAD_CAP_MB overrides); a buffer that does not fit is refused (the chain skips that draw).
+@@ -1886,6 +1888,7 @@
+     if (br != VK_SUCCESS) { vkDestroyBuffer(device, out.buffer, nullptr); vk_check(br, "vkBindBufferMemory(upload)"); }
+     chunk->cursor = at + req.size;
+     if (size != 0) std::memcpy(chunk->mapped + at, data, static_cast<size_t>(size));
++    e3_mapped[out.buffer] = chunk->mapped + at;
+     return out;   // memory stays null: owned by the pool
+ }
+ 
+@@ -2212,7 +2215,7 @@
+         for (uint32_t d = 0; d < n; ++d) {
+             const auto it = by_addr.find(dispatches[d].code_addr);
+             if (it == by_addr.end()) continue;
+-            const ComputeShader& cs = compute[it->second];
++            const ComputeShader& cs = compute[d];
+             std::vector<uint32_t> fb(std::max<size_t>(cs.info.flatbuf_size_dw, 16), 0);
+             if (!gcn_shader_build_flatbuf(cs.handle, dispatches[d].user_data, capture_read_guest,
+                                           const_cast<Capture*>(&cap), fb.data(), fb.size()))
+@@ -2250,8 +2253,8 @@
+                       << snap.code_addr << std::dec << "\n";
+             continue;
+         }
+-        const ComputeShader& cs = compute[it->second];
+-        const size_t cs_index = it->second;
++        const ComputeShader& cs = compute[d];
++        const size_t cs_index = d;
+ 
+         std::vector<uint32_t> flatbuf(std::max<size_t>(cs.info.flatbuf_size_dw, 16), 0);
+         const bool flatbuf_ok = gcn_shader_build_flatbuf(

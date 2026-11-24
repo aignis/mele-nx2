@@ -1,0 +1,22 @@
+{
+  "capture_sha256": "72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90",
+  "source_tree_manifest_sha256": "8b60e9019dcaf6ee3bc00a8500028dff89d06e14187a967fd1751116d7f7b25e",
+  "compile-probe": {
+    "bytes": 2272904,
+    "sha256": "7dc318e1d304a888db1c30a389aa2b795e34ed8f04aa9072ecca42419eb14d40"
+  },
+  "gpu-ablation": {
+    "bytes": 2344584,
+    "sha256": "be8fda114ce2b0c8817ba2ab68029c08063d76960c77014fd9fa736727b1825d"
+  },
+  "build/libgcn_recompiler.a": {
+    "bytes": 5229392,
+    "sha256": "1e06935a20fe7bf42ea9b204e24e5c97fffb202664406fd06a27d6b2fd848015"
+  },
+  "validator/usr/bin/spirv-val": {
+    "bytes": 1906672,
+    "sha256": "20c5998a46f02310f56bf11be238c34d374bb50104b7ccf85bb909f9da883ff9"
+  },
+  "compiler": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-19/bin\n",
+  "validator": "SPIRV-Tools v2025.1 unknown hash, 2026-05-13T06:03:38+00:00\nTargets:\n  SPIR-V 1.0\n  SPIR-V 1.1\n  SPIR-V 1.2\n  SPIR-V 1.3\n  SPIR-V 1.4\n  SPIR-V 1.5\n  SPIR-V 1.6\n  SPIR-V 1.2 (under OpenCL 2.2 Full Profile semantics)\n  SPIR-V 1.0 (under Vulkan 1.0 semantics)\n  SPIR-V 1.3 (under Vulkan 1.1 semantics)\n  SPIR-V 1.4 (under Vulkan 1.1 semantics)\n  SPIR-V 1.5 (under Vulkan 1.2 semantics)\n  SPIR-V 1.6 (under Vulkan 1.3 semantics) SPIR-V 1.6 (under Vulkan 1.4 semantics)\n"
+}

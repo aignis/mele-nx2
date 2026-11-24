@@ -1,0 +1,9 @@
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+[gcn W] predicate_wave64_pass.cpp:330 Run: wave64: 21 EXEC-divergent ifs and loops left per subgroup (not predicated): forced (GCN_COMPILE_WAVE64_FALLBACK)
+[gcn W] shader_info_collection_pass.cpp:223 CollectShaderInfoPass: shader 0x931fd64a: 21 wave64 EXEC-divergent if(s)/loop(s) left per subgroup (known gap, predicate_wave64_pass.cpp)
+[gcn W] emit_spirv.cpp:470 operator(): Float32 denorm flushing is not supported by the GPU
+[gcn W] emit_spirv.cpp:611 operator(): Float32 signed zero/inf/nan preserve mode is not supported by the GPU

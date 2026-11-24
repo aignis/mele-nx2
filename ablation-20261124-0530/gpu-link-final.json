@@ -1,0 +1,14 @@
+[
+  "clang++-19",
+  "-stdlib=libc++",
+  "-fexperimental-library",
+  "-fuse-ld=mold",
+  "-Wl,--gc-sections",
+  "/home/icasula/e3-bink-diag-20261124/ablation-20261124-0530/gpu_ablation.o",
+  "/home/icasula/e3-bink-diag-20261124/ablation-20261124-0530/build/libgcn_recompiler.a",
+  "-lvulkan",
+  "-lpthread",
+  "-ldl",
+  "-o",
+  "/home/icasula/e3-bink-diag-20261124/ablation-20261124-0530/gpu-ablation"
+]

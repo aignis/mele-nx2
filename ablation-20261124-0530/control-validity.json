@@ -1,0 +1,26 @@
+{
+  "causal_ablation_valid": false,
+  "reason": "negative control before fallback activation differs despite identical SPIR-V; repeated normal run also differs",
+  "validated_gpu_module_count": 109,
+  "nonempty_validator_logs": [],
+  "compiler_shader_cache": "none: direct gcn_compile, translate_cs cache=nullptr",
+  "vulkan_pipeline_cache": "VK_NULL_HANDLE in vkCreateComputePipelines",
+  "driver_implicit_disk_cache": "default; not disabled. Driver keys compiled SPIR-V, unlike gcn cache flag omission.",
+  "buffers_complete_bytes": {
+    "after_d09": 146880,
+    "after_d10": 73440,
+    "after_d11": 220320
+  },
+  "coverage_missing": [
+    "target9 after d11: GPU queue wait timeout 55s; no output bytes compared"
+  ],
+  "plane_layout": "T# width/height/pitch and data/num format in resources.tsv; tightly packed meaningful R/RG channels, no row-pitch padding or RGBA Z/W channels; codec-visible crop beyond T# extent not established",
+  "alias_risk": {
+    "Y_base": "0x59fbf400",
+    "Y_range_bytes": 220320,
+    "UV_base": "0x59fe31c0",
+    "UV_range_bytes": 73440,
+    "overlap_bytes": 73440,
+    "executor": "shared_buffers keyed by exact base allocates separate VkBuffers; overlapping guest ranges not unified"
+  }
+}

@@ -1,0 +1,72 @@
+  fragment barycentric: unavailable drawParams=1 sampleRate=1
+  device: llvmpipe (LLVM 20.1.2, 256 bits) api=1.4.318 dynRendering=1 int8=1 int16=1 int64=1 sbuf8=1 sbuf16=1 imgWriteNoFmt=1 robustBuffer=1 imageRobust=1 maxPush=256 sizeofPush=280
+VK_DEVICE_CREATED #1
+E3_DEVICE llvmpipe (LLVM 20.1.2, 256 bits) vendor=65541 device=0 driver=104865800 subgroup=8 target=10 stop=10 cache=NONE
+  d0: code=0x56e34800 SPIR-V words=38333 wg=64x1x1 shared=4640 buffers=7 images=2 samplers=1 flatbuf_dw=48 guest_mem=no
+  d1: code=0x56e37d00 SPIR-V words=21653 wg=64x1x1 shared=3616 buffers=7 images=2 samplers=0 flatbuf_dw=44 guest_mem=no
+  d2: code=0x56e39500 SPIR-V words=15179 wg=512x1x1 shared=8448 buffers=2 images=0 samplers=0 flatbuf_dw=16 guest_mem=no
+  d3: code=0x56e33900 SPIR-V words=16327 wg=64x1x1 shared=2592 buffers=4 images=1 samplers=0 flatbuf_dw=28 guest_mem=no
+  d4: code=0x56e36e00 SPIR-V words=13338 wg=64x1x1 shared=2592 buffers=4 images=1 samplers=0 flatbuf_dw=28 guest_mem=no
+  d5: code=0x56e39e00 SPIR-V words=7880 wg=64x1x1 shared=512 buffers=4 images=2 samplers=0 flatbuf_dw=36 guest_mem=no
+  d6: code=0x55433000 SPIR-V words=4959 wg=64x1x1 shared=544 buffers=4 images=2 samplers=0 flatbuf_dw=36 guest_mem=no
+  d7: code=0x56e39e00 SPIR-V words=7880 wg=64x1x1 shared=512 buffers=4 images=2 samplers=0 flatbuf_dw=36 guest_mem=no
+  d8: code=0x55433000 SPIR-V words=4959 wg=64x1x1 shared=544 buffers=4 images=2 samplers=0 flatbuf_dw=36 guest_mem=no
+  d9: code=0x56e34800 SPIR-V words=38333 wg=64x1x1 shared=4640 buffers=7 images=2 samplers=1 flatbuf_dw=48 guest_mem=no
+  d10: code=0x56e37d00 SPIR-V words=12207 wg=64x1x1 shared=3584 buffers=7 images=2 samplers=0 flatbuf_dw=44 guest_mem=no
+  cs shared buffer: base=0x4f200000 bytes=1152
+  cs shared buffer: base=0x4f2004c0 bytes=1152
+  cs shared buffer: base=0x4f200980 bytes=1152
+  cs shared buffer: base=0x4f200e00 bytes=1152
+  cs shared buffer: base=0x4f201280 bytes=1152
+  cs shared buffer: base=0x4f201700 bytes=1152
+  cs shared buffer: base=0x4f201b80 bytes=16
+  cs shared buffer: base=0x4f201bc0 bytes=1152
+  cs shared buffer: base=0x4f202040 bytes=16
+  cs shared buffer: base=0x4f202080 bytes=1152
+  cs shared buffer: base=0x4f202500 bytes=16
+  cs shared buffer: base=0x4f202540 bytes=1152
+  cs shared buffer: base=0x4f2029c0 bytes=16
+  cs shared buffer: base=0x4f202a00 bytes=1152
+  cs shared buffer: base=0x4f202ec0 bytes=1152
+  cs shared buffer: base=0x58a59b00 bytes=220320
+  cs shared buffer: base=0x58a7d8c0 bytes=73440
+  cs shared buffer: base=0x58a8f7c0 bytes=10024560
+  cs shared buffer: base=0x5941ee30 bytes=5067360
+  cs shared buffer: base=0x598f40c0 bytes=73440
+  cs shared buffer: base=0x59fbf400 bytes=146880
+  cs shared buffer: base=0x59fe31c0 bytes=73440
+  cs shared buffer: base=0x59ff50c0 bytes=10024560
+  cs shared buffer: base=0x5a984730 bytes=5067360
+  cs shared buffer: base=0x5ae599c0 bytes=73440
+  cs shared buffer: base=0x5ae6c000 bytes=128
+  cs image[0]: base=0x56e3ae00 2880x1632 fmt=1 tile=13 storage=0 int=1
+  cs image[1]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=0 cs=0x56e34800 dims=(90,51,1) user0=0x56e3ae flatbuf=ok
+  cs image[0]: base=0x572b6600 1440x816 fmt=3 tile=13 storage=0 int=1
+  cs image[1]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=1 cs=0x56e37d00 dims=(90,51,1) user0=0x572b66 flatbuf=ok
+CS_DISPATCH dispatch=2 cs=0x56e39500 dims=(3,1,1) user0=0x58a59b00 flatbuf=ok
+  cs image[0]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=3 cs=0x56e33900 dims=(90,51,1) user0=0x583a07 flatbuf=ok
+  cs image[0]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=4 cs=0x56e36e00 dims=(90,51,1) user0=0x5881bf flatbuf=ok
+  cs image[0]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=0 int=1
+  cs image[1]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=5 cs=0x56e39e00 dims=(45,26,1) user0=0x583a07 flatbuf=ok
+  cs image[0]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=0 int=1
+  cs image[1]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=6 cs=0x55433000 dims=(45,26,1) user0=0x5881bf flatbuf=ok
+  cs image[0]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=0 int=1
+  cs image[1]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=7 cs=0x56e39e00 dims=(45,26,1) user0=0x583a07 flatbuf=ok
+  cs image[0]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=0 int=1
+  cs image[1]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=8 cs=0x55433000 dims=(45,26,1) user0=0x5881bf flatbuf=ok
+  cs image[0]: base=0x583a0700 2880x1632 fmt=1 tile=13 storage=0 int=1
+  cs image[1]: base=0x59906000 2880x1632 fmt=1 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=9 cs=0x56e34800 dims=(90,51,1) user0=0x583a07 flatbuf=ok
+  cs image[0]: base=0x5881bf00 1440x816 fmt=3 tile=13 storage=0 int=1
+  cs image[1]: base=0x59d81800 1440x816 fmt=3 tile=13 storage=1 int=1
+CS_DISPATCH dispatch=10 cs=0x56e37d00 dims=(90,51,1) user0=0x5881bf flatbuf=ok
+E3_GPU_DONE
+E3_COMPLETE

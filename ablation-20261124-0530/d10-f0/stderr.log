@@ -1,0 +1,29 @@
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+libunwind: __unw_add_dynamic_fde: bad fde: FDE is really a CIE
+[gcn I] predicate_wave64_pass.cpp:2012 Transform: wave64: 21 EXEC-divergent ifs and loops run predicated
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn I] lower_wave64_pass.cpp:356 LowerWaveOpsPass: Lowering WorkgroupAny instruction for wave64
+[gcn W] emit_spirv.cpp:470 operator(): Float32 denorm flushing is not supported by the GPU
+[gcn W] emit_spirv.cpp:611 operator(): Float32 signed zero/inf/nan preserve mode is not supported by the GPU

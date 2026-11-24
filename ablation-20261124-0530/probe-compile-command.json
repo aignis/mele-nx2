@@ -1,0 +1,13 @@
+[
+  "clang++-19",
+  "-std=c++23",
+  "-stdlib=libc++",
+  "-fexperimental-library",
+  "-O2",
+  "-I/home/icasula/e3-bink-diag-20261124/ablation-20261124-0530/oracle-src/include",
+  "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+  "-c",
+  "/home/icasula/e3-bink-diag-20261124/ablation-20261124-0530/compile_probe.cpp",
+  "-o",
+  "/home/icasula/e3-bink-diag-20261124/ablation-20261124-0530/compile_probe.o"
+]

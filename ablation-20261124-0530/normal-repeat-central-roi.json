@@ -1,0 +1,38 @@
+[
+  {
+    "base": "1480197888",
+    "central_roi": [
+      720,
+      408,
+      2160,
+      1224
+    ],
+    "covered_bytes": 1175040,
+    "different_bytes": 0,
+    "first_difference_packed_offset": null
+  },
+  {
+    "base": "1484898048",
+    "central_roi": [
+      360,
+      204,
+      1080,
+      612
+    ],
+    "covered_bytes": 587520,
+    "different_bytes": 0,
+    "first_difference_packed_offset": null
+  },
+  {
+    "base": "1502633984",
+    "central_roi": [
+      720,
+      408,
+      2160,
+      1224
+    ],
+    "covered_bytes": 1175040,
+    "different_bytes": 272256,
+    "first_difference_packed_offset": 1178640
+  }
+]

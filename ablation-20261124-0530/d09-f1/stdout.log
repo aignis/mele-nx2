@@ -1,0 +1,7 @@
+  fragment barycentric: unavailable drawParams=1 sampleRate=1
+  device: llvmpipe (LLVM 20.1.2, 256 bits) api=1.4.318 dynRendering=1 int8=1 int16=1 int64=1 sbuf8=1 sbuf16=1 imgWriteNoFmt=1 robustBuffer=1 imageRobust=1 maxPush=256 sizeofPush=280
+VK_DEVICE_CREATED #1
+E3_DEVICE llvmpipe (LLVM 20.1.2, 256 bits) vendor=65541 device=0 driver=104865800 subgroup=8
+E3_INPUT dispatch=9 code=0x56e34800 fallback=1 cache=NONE ud=583a07,10100000,7197cb3f,94d00004,167e000,0,0,0,70292,fffff000,a500000,0,4b900290,0,0,0,
+E3_COMPILE status=0 diagnostic=
+E3_INFO words=19610 unpredicated=34 buffers=7 images=2

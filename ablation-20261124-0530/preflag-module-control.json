@@ -1,0 +1,62 @@
+[
+  {
+    "name": "module-d0.spv",
+    "normal": "a67e739d4a9b25dfc85ee952827cc9a70f9cbf05e7734f024e2fe395065669e1",
+    "preflag_control": "a67e739d4a9b25dfc85ee952827cc9a70f9cbf05e7734f024e2fe395065669e1",
+    "equal": true
+  },
+  {
+    "name": "module-d1.spv",
+    "normal": "0c0de015506fb2ab684386cb8fd68bebfadb266c89f0de36ab4c4ec8a1c10f20",
+    "preflag_control": "0c0de015506fb2ab684386cb8fd68bebfadb266c89f0de36ab4c4ec8a1c10f20",
+    "equal": true
+  },
+  {
+    "name": "module-d2.spv",
+    "normal": "f6538b2076a72df3630b7a2afd2e69f532a48197701358d26086307b6c23b19b",
+    "preflag_control": "f6538b2076a72df3630b7a2afd2e69f532a48197701358d26086307b6c23b19b",
+    "equal": true
+  },
+  {
+    "name": "module-d3.spv",
+    "normal": "fcfed6e1c81b8962fd2cb6bad4f0197d6ee8c7f7e61a774b706f41edafa544fa",
+    "preflag_control": "fcfed6e1c81b8962fd2cb6bad4f0197d6ee8c7f7e61a774b706f41edafa544fa",
+    "equal": true
+  },
+  {
+    "name": "module-d4.spv",
+    "normal": "0449228eaa64ae695a5ba19c3c5c341e2b17b66f16f4f68d8a4a7e4335bd57b2",
+    "preflag_control": "0449228eaa64ae695a5ba19c3c5c341e2b17b66f16f4f68d8a4a7e4335bd57b2",
+    "equal": true
+  },
+  {
+    "name": "module-d5.spv",
+    "normal": "93fa0a4363fffab7a68d275b384327e2007d2440abdeb175bffdcdaa59360c47",
+    "preflag_control": "93fa0a4363fffab7a68d275b384327e2007d2440abdeb175bffdcdaa59360c47",
+    "equal": true
+  },
+  {
+    "name": "module-d6.spv",
+    "normal": "7a9ff7e99c7444e43180b0e570c22396506dcd91f5567d3bef0b5ca30d8e2b21",
+    "preflag_control": "7a9ff7e99c7444e43180b0e570c22396506dcd91f5567d3bef0b5ca30d8e2b21",
+    "equal": true
+  },
+  {
+    "name": "module-d7.spv",
+    "normal": "93fa0a4363fffab7a68d275b384327e2007d2440abdeb175bffdcdaa59360c47",
+    "preflag_control": "93fa0a4363fffab7a68d275b384327e2007d2440abdeb175bffdcdaa59360c47",
+    "equal": true
+  },
+  {
+    "name": "module-d8.spv",
+    "normal": "7a9ff7e99c7444e43180b0e570c22396506dcd91f5567d3bef0b5ca30d8e2b21",
+    "preflag_control": "7a9ff7e99c7444e43180b0e570c22396506dcd91f5567d3bef0b5ca30d8e2b21",
+    "equal": true
+  },
+  {
+    "name": "module-d9.spv",
+    "normal": "a67e739d4a9b25dfc85ee952827cc9a70f9cbf05e7734f024e2fe395065669e1",
+    "preflag_control": "a67e739d4a9b25dfc85ee952827cc9a70f9cbf05e7734f024e2fe395065669e1",
+    "equal": true
+  }
+]
