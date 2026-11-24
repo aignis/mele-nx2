@@ -143,3 +143,6 @@ switch(rel,x)
 
 from t8_drain_overlay import generate as generate_drain
 generate_drain(root,u)
+
+from t8_dirty_overlay import generate as generate_dirty
+generate_dirty(root,u)
