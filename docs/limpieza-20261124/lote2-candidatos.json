@@ -1,0 +1,43 @@
+{
+  "timestamp_utc": "2026-11-24T09:34:54.457730+00:00",
+  "candidates": [
+    {
+      "path": "/home/icasula/e2-audio-float-headroom",
+      "branch": "e2/t8-audio-float-headroom",
+      "head": "50cb9f168b5cb320cf14501e4be9443cbbbe356c",
+      "tracked_changes": 0,
+      "untracked_or_ignored": "none from git status --ignored",
+      "submodules": "none",
+      "local_commits_not_on_remote": 0,
+      "common_git_dir": "/home/icasula/e1-spin-fastpath/src/.git"
+    },
+    {
+      "path": "/home/icasula/e2-gcn-windows-recipe",
+      "branch": "e2/t8-gcn-windows-recipe",
+      "head": "837fcbf3b3114904aa6152c182951ec9c58434b9",
+      "tracked_changes": 0,
+      "untracked_or_ignored": "none from git status --ignored",
+      "submodules": "none",
+      "local_commits_not_on_remote": 0,
+      "common_git_dir": "/home/icasula/e1-spin-fastpath/src/.git"
+    },
+    {
+      "path": "/home/icasula/e2-f952-bink-source",
+      "branch": "e2/f952-bink-d00-export",
+      "head": "e1c18eb3cdcaba46152ad96cb096290d6030f5ba",
+      "tracked_changes": 0,
+      "untracked_or_ignored": "none from git status --ignored",
+      "submodules": "none",
+      "local_commits_not_on_remote": 0,
+      "common_git_dir": "/home/icasula/e1-spin-fastpath/src/.git"
+    }
+  ],
+  "live_remote_refs": {
+    "refs/heads/e2/f952-bink-d00-export": "e1c18eb3cdcaba46152ad96cb096290d6030f5ba",
+    "refs/heads/e2/t8-audio-float-headroom": "50cb9f168b5cb320cf14501e4be9443cbbbe356c",
+    "refs/heads/e2/t8-gcn-windows-recipe": "837fcbf3b3114904aa6152c182951ec9c58434b9"
+  },
+  "process_check": "no matching cwd, executable, argv or open descriptors in WSL /proc",
+  "symlink_check": "no matching symlinks under /home/icasula through depth 2",
+  "limitations": "external Windows handles and deeper/unindexed references require review before removal"
+}
