@@ -1,0 +1,2 @@
+compile 0
+test 0 PASS original-index spans, mixed three-index ordering, upstream empties, ownership, visible errors and synchronous drain
