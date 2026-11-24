@@ -1,0 +1,16 @@
+[
+  {
+    "command": [
+      "bash",
+      "tests/e2_audio/run.sh"
+    ],
+    "returncode": 0
+  },
+  {
+    "command": [
+      "bash",
+      "tests/e2_audio/audit_switch.sh"
+    ],
+    "returncode": 0
+  }
+]

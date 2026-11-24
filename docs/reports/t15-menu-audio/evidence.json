@@ -1,0 +1,30 @@
+{
+  "task": "T15",
+  "base": "4d323e05",
+  "candidate": "PENDING_NO_AUDIBLE_REPRODUCTION",
+  "runtime_changed": false,
+  "nro_built": false,
+  "pc_bank": "tests/e2_audio/run.sh",
+  "bank_scope": "Core conversion, HLE, real audio worker with mocked device, synthetic inputs; no real menu soundtrack or audout hardware",
+  "audible_menu_defect_reproduced": false,
+  "available_09_console_session": {
+    "build": "b3caa71c5e9d453784e8ac5d61bf5d73",
+    "run": "fb4cf7000ac71a21f5df76564f44283a",
+    "path": "out/console/run-20261124-09/t8-upstream.log",
+    "audio_batches": 1,
+    "state": 0,
+    "pop_frames": 0,
+    "append": 0
+  },
+  "missing": [
+    "Audible symptom and precise menu interval/input sequence",
+    "Actual guest PCM or output recording of that same interval, with format/rate/channel order and timing",
+    "Per-session audio telemetry during the defect, not only initial state",
+    "Reference or comparable before/after recording using the same workload"
+  ],
+  "source_sha256": {
+    "runtime/switch/source/lift_audio_core.c": "7b36eb824c380ba48283d84ec13797ac9f4f57e69526b74f2dac85a12c579e82",
+    "runtime/switch/source/lift_audio_sw2.c": "62c7c816b8f22b58e5a5224d858058c7dff14c4d9d0808e20d54f6e45a17e63f",
+    "runtime/switch/source/lift_hle_io.c": "334c6019ee88ac4405744e363d547533160c802e3c88be3557d4e0a3f36c3770"
+  }
+}

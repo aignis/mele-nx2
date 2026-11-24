@@ -1,0 +1,74 @@
+[
+  {
+    "ref": "origin/e2/t8-audio-sw2",
+    "path": "runtime/switch/source/lift_audio_core.c",
+    "equal_to_09": false,
+    "sha256": "fba277b5c6151a8ea7b62f012cd28ee8ef10595882d33d0e948e3311f12c7b23"
+  },
+  {
+    "ref": "origin/e2/t8-audio-sw2",
+    "path": "runtime/switch/source/lift_audio_sw2.c",
+    "equal_to_09": false,
+    "sha256": "749942943de04a87f9a36ce9e10cc5c21edef4018e68314ec3b72aba8001f49a"
+  },
+  {
+    "ref": "origin/e2/t8-audio-sw2",
+    "path": "runtime/switch/source/lift_hle_io.c",
+    "equal_to_09": false,
+    "sha256": "8263687c8b615f9d8cbbb899e7b8729ff81e0427bbfd484f5db3ad88740310c4"
+  },
+  {
+    "ref": "origin/e2/t8-audio-float-headroom",
+    "path": "runtime/switch/source/lift_audio_core.c",
+    "equal_to_09": true,
+    "sha256": "7b36eb824c380ba48283d84ec13797ac9f4f57e69526b74f2dac85a12c579e82"
+  },
+  {
+    "ref": "origin/e2/t8-audio-float-headroom",
+    "path": "runtime/switch/source/lift_audio_sw2.c",
+    "equal_to_09": false,
+    "sha256": "5675ae4fc0e953b60593784ff34ebe63f37c8ab25e9b02dbef81d1aceced1ca5"
+  },
+  {
+    "ref": "origin/e2/t8-audio-float-headroom",
+    "path": "runtime/switch/source/lift_hle_io.c",
+    "equal_to_09": false,
+    "sha256": "610a9e9e40a4c94bc5a8c50d37d9c02eb1777c9ff790e0f70c796f25b9f43d53"
+  },
+  {
+    "ref": "origin/e2/audio-diagnostic-source",
+    "path": "runtime/switch/source/lift_audio_core.c",
+    "equal_to_09": true,
+    "sha256": "7b36eb824c380ba48283d84ec13797ac9f4f57e69526b74f2dac85a12c579e82"
+  },
+  {
+    "ref": "origin/e2/audio-diagnostic-source",
+    "path": "runtime/switch/source/lift_audio_sw2.c",
+    "equal_to_09": false,
+    "sha256": "1b6add9a925c63bb67fa6001a9b38a54cb953ebb7f6b4ddebaf0b7946e06dbdf"
+  },
+  {
+    "ref": "origin/e2/audio-diagnostic-source",
+    "path": "runtime/switch/source/lift_hle_io.c",
+    "equal_to_09": true,
+    "sha256": "334c6019ee88ac4405744e363d547533160c802e3c88be3557d4e0a3f36c3770"
+  },
+  {
+    "ref": "origin/e2/t8-host-silent-audio",
+    "path": "runtime/switch/source/lift_audio_core.c",
+    "equal_to_09": false,
+    "sha256": "fba277b5c6151a8ea7b62f012cd28ee8ef10595882d33d0e948e3311f12c7b23"
+  },
+  {
+    "ref": "origin/e2/t8-host-silent-audio",
+    "path": "runtime/switch/source/lift_audio_sw2.c",
+    "equal_to_09": false,
+    "sha256": "749942943de04a87f9a36ce9e10cc5c21edef4018e68314ec3b72aba8001f49a"
+  },
+  {
+    "ref": "origin/e2/t8-host-silent-audio",
+    "path": "runtime/switch/source/lift_hle_io.c",
+    "equal_to_09": false,
+    "sha256": "45098a5df8b8f4c00aa3134e70d10f34936bb38bc527702688ab0e1f041f6722"
+  }
+]
