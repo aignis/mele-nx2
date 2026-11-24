@@ -4,6 +4,8 @@ p=Path(__file__).resolve().parent
 ap=argparse.ArgumentParser();ap.add_argument('--gcn-root',type=Path,required=True);ap.add_argument('--gcn-lib',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args()
 assert all(r['pass_all'] for r in json.loads((p/'micro-results.json').read_text()))
 assert a.gcn_lib.is_file() and (a.gcn_root/'include/gcn_recompiler.h').is_file()
+subprocess.run(['python',str(p/'verify_e2.py'),'--root',str(a.gcn_root.parent)],check=True)
+assert hashlib.sha256(a.gcn_lib.read_bytes()).hexdigest()=='447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d'
 a.out.mkdir(exist_ok=False)
 cmd=['powershell','-NoProfile','-ExecutionPolicy','Bypass','-File',str(p/'build-adapter.ps1'),'-GcnRoot',str(a.gcn_root),'-GcnLib',str(a.gcn_lib),'-Source','bank_control.cpp','-Exe','bank_control.exe','-WithDetiler']
 r=subprocess.run(cmd,capture_output=True,text=True,timeout=180);(a.out/'build.log').write_text(r.stdout+r.stderr);assert r.returncode==0,'bank build failed'

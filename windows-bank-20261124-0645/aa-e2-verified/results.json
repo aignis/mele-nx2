@@ -1,0 +1,348 @@
+[
+  {
+    "repeat": "A",
+    "stop": 9,
+    "seconds": 3.8418136999825947,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_control.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "-1",
+      "9"
+    ],
+    "exit_code": 0,
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "files": [
+      {
+        "name": "buffer-b5.bin",
+        "bytes": 146880,
+        "sha256": "29db8b9d1e0eb2a21e07b2cb26b93285f3b0225508632c0d8c1c74ba514f813f"
+      },
+      {
+        "name": "plane-1480197888.bin",
+        "bytes": 4700160,
+        "sha256": "f2189605c7da270ac62bbd362a82813f4d7e70a871cfa85a0d06d442b7ee6ce2"
+      },
+      {
+        "name": "plane32-1480197888.bin",
+        "bytes": 18800640,
+        "sha256": "e549015bfb2e854c1ead87622960e227416d9cb0271ff15223490678a8b7f9e0"
+      },
+      {
+        "name": "plane-1484898048.bin",
+        "bytes": 2350080,
+        "sha256": "e952570538b3b70d2ada62280424050cc44916fd752c68e56fbbc83b75cd4dc0"
+      },
+      {
+        "name": "plane32-1484898048.bin",
+        "bytes": 9400320,
+        "sha256": "4c8f46df7de0db6f63f89407955c5cc1700d177df0886b99f3b8b4b563efb71c"
+      },
+      {
+        "name": "plane-1502633984.bin",
+        "bytes": 4700160,
+        "sha256": "0684b43969e0632c4a52001f7c663285d8feb04da0964cec77e790c8b83f5ecc"
+      },
+      {
+        "name": "plane32-1502633984.bin",
+        "bytes": 18800640,
+        "sha256": "784dbf6c58acbfc7cd76eef56135391eb326ba852e3529561f9ed51eda51dd03"
+      }
+    ]
+  },
+  {
+    "repeat": "A",
+    "stop": 10,
+    "seconds": 2.552919000037946,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_control.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "-1",
+      "10"
+    ],
+    "exit_code": 0,
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "files": [
+      {
+        "name": "buffer-b5.bin",
+        "bytes": 73440,
+        "sha256": "b197b879656a79902460c6a1490121c1d71547117e7216599364310ab043c3cb"
+      },
+      {
+        "name": "plane-1480197888.bin",
+        "bytes": 4700160,
+        "sha256": "f2189605c7da270ac62bbd362a82813f4d7e70a871cfa85a0d06d442b7ee6ce2"
+      },
+      {
+        "name": "plane32-1480197888.bin",
+        "bytes": 18800640,
+        "sha256": "e549015bfb2e854c1ead87622960e227416d9cb0271ff15223490678a8b7f9e0"
+      },
+      {
+        "name": "plane-1484898048.bin",
+        "bytes": 2350080,
+        "sha256": "e952570538b3b70d2ada62280424050cc44916fd752c68e56fbbc83b75cd4dc0"
+      },
+      {
+        "name": "plane32-1484898048.bin",
+        "bytes": 9400320,
+        "sha256": "4c8f46df7de0db6f63f89407955c5cc1700d177df0886b99f3b8b4b563efb71c"
+      },
+      {
+        "name": "plane-1502633984.bin",
+        "bytes": 4700160,
+        "sha256": "0684b43969e0632c4a52001f7c663285d8feb04da0964cec77e790c8b83f5ecc"
+      },
+      {
+        "name": "plane32-1502633984.bin",
+        "bytes": 18800640,
+        "sha256": "784dbf6c58acbfc7cd76eef56135391eb326ba852e3529561f9ed51eda51dd03"
+      },
+      {
+        "name": "plane-1507334144.bin",
+        "bytes": 2350080,
+        "sha256": "3607fc656cf66fff857d05fc318fa654e2cb02174eac93dc3deae72f1ea4ab26"
+      },
+      {
+        "name": "plane32-1507334144.bin",
+        "bytes": 9400320,
+        "sha256": "84e8b4e6538799720531e55df2e33a7bea9b3291010fe8287df9537bf46099b4"
+      }
+    ]
+  },
+  {
+    "repeat": "A",
+    "stop": 11,
+    "seconds": 2.535251099965535,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_control.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "-1",
+      "11"
+    ],
+    "exit_code": 0,
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "files": [
+      {
+        "name": "buffer-b1.bin",
+        "bytes": 220320,
+        "sha256": "1f496645a4e0e6824fe467c7c58abfdfb7bb24bcb547e1521c6bed40bd2aca49"
+      },
+      {
+        "name": "plane-1480197888.bin",
+        "bytes": 4700160,
+        "sha256": "f2189605c7da270ac62bbd362a82813f4d7e70a871cfa85a0d06d442b7ee6ce2"
+      },
+      {
+        "name": "plane32-1480197888.bin",
+        "bytes": 18800640,
+        "sha256": "e549015bfb2e854c1ead87622960e227416d9cb0271ff15223490678a8b7f9e0"
+      },
+      {
+        "name": "plane-1484898048.bin",
+        "bytes": 2350080,
+        "sha256": "e952570538b3b70d2ada62280424050cc44916fd752c68e56fbbc83b75cd4dc0"
+      },
+      {
+        "name": "plane32-1484898048.bin",
+        "bytes": 9400320,
+        "sha256": "4c8f46df7de0db6f63f89407955c5cc1700d177df0886b99f3b8b4b563efb71c"
+      },
+      {
+        "name": "plane-1502633984.bin",
+        "bytes": 4700160,
+        "sha256": "0684b43969e0632c4a52001f7c663285d8feb04da0964cec77e790c8b83f5ecc"
+      },
+      {
+        "name": "plane32-1502633984.bin",
+        "bytes": 18800640,
+        "sha256": "784dbf6c58acbfc7cd76eef56135391eb326ba852e3529561f9ed51eda51dd03"
+      },
+      {
+        "name": "plane-1507334144.bin",
+        "bytes": 2350080,
+        "sha256": "3607fc656cf66fff857d05fc318fa654e2cb02174eac93dc3deae72f1ea4ab26"
+      },
+      {
+        "name": "plane32-1507334144.bin",
+        "bytes": 9400320,
+        "sha256": "84e8b4e6538799720531e55df2e33a7bea9b3291010fe8287df9537bf46099b4"
+      }
+    ]
+  },
+  {
+    "repeat": "B",
+    "stop": 9,
+    "seconds": 2.4223816000157967,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_control.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "-1",
+      "9"
+    ],
+    "exit_code": 0,
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "files": [
+      {
+        "name": "buffer-b5.bin",
+        "bytes": 146880,
+        "sha256": "29db8b9d1e0eb2a21e07b2cb26b93285f3b0225508632c0d8c1c74ba514f813f"
+      },
+      {
+        "name": "plane-1480197888.bin",
+        "bytes": 4700160,
+        "sha256": "f2189605c7da270ac62bbd362a82813f4d7e70a871cfa85a0d06d442b7ee6ce2"
+      },
+      {
+        "name": "plane32-1480197888.bin",
+        "bytes": 18800640,
+        "sha256": "e549015bfb2e854c1ead87622960e227416d9cb0271ff15223490678a8b7f9e0"
+      },
+      {
+        "name": "plane-1484898048.bin",
+        "bytes": 2350080,
+        "sha256": "e952570538b3b70d2ada62280424050cc44916fd752c68e56fbbc83b75cd4dc0"
+      },
+      {
+        "name": "plane32-1484898048.bin",
+        "bytes": 9400320,
+        "sha256": "4c8f46df7de0db6f63f89407955c5cc1700d177df0886b99f3b8b4b563efb71c"
+      },
+      {
+        "name": "plane-1502633984.bin",
+        "bytes": 4700160,
+        "sha256": "0684b43969e0632c4a52001f7c663285d8feb04da0964cec77e790c8b83f5ecc"
+      },
+      {
+        "name": "plane32-1502633984.bin",
+        "bytes": 18800640,
+        "sha256": "784dbf6c58acbfc7cd76eef56135391eb326ba852e3529561f9ed51eda51dd03"
+      }
+    ]
+  },
+  {
+    "repeat": "B",
+    "stop": 10,
+    "seconds": 2.654120800027158,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_control.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "-1",
+      "10"
+    ],
+    "exit_code": 0,
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "files": [
+      {
+        "name": "buffer-b5.bin",
+        "bytes": 73440,
+        "sha256": "b197b879656a79902460c6a1490121c1d71547117e7216599364310ab043c3cb"
+      },
+      {
+        "name": "plane-1480197888.bin",
+        "bytes": 4700160,
+        "sha256": "f2189605c7da270ac62bbd362a82813f4d7e70a871cfa85a0d06d442b7ee6ce2"
+      },
+      {
+        "name": "plane32-1480197888.bin",
+        "bytes": 18800640,
+        "sha256": "e549015bfb2e854c1ead87622960e227416d9cb0271ff15223490678a8b7f9e0"
+      },
+      {
+        "name": "plane-1484898048.bin",
+        "bytes": 2350080,
+        "sha256": "e952570538b3b70d2ada62280424050cc44916fd752c68e56fbbc83b75cd4dc0"
+      },
+      {
+        "name": "plane32-1484898048.bin",
+        "bytes": 9400320,
+        "sha256": "4c8f46df7de0db6f63f89407955c5cc1700d177df0886b99f3b8b4b563efb71c"
+      },
+      {
+        "name": "plane-1502633984.bin",
+        "bytes": 4700160,
+        "sha256": "0684b43969e0632c4a52001f7c663285d8feb04da0964cec77e790c8b83f5ecc"
+      },
+      {
+        "name": "plane32-1502633984.bin",
+        "bytes": 18800640,
+        "sha256": "784dbf6c58acbfc7cd76eef56135391eb326ba852e3529561f9ed51eda51dd03"
+      },
+      {
+        "name": "plane-1507334144.bin",
+        "bytes": 2350080,
+        "sha256": "3607fc656cf66fff857d05fc318fa654e2cb02174eac93dc3deae72f1ea4ab26"
+      },
+      {
+        "name": "plane32-1507334144.bin",
+        "bytes": 9400320,
+        "sha256": "84e8b4e6538799720531e55df2e33a7bea9b3291010fe8287df9537bf46099b4"
+      }
+    ]
+  },
+  {
+    "repeat": "B",
+    "stop": 11,
+    "seconds": 2.5539839999983087,
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\bank_control.exe",
+      "V:\\masseffect\\me1-sw2\\out\\e3-windows-bank-20261124-0645\\generic-flip_001.me1cap",
+      "-1",
+      "11"
+    ],
+    "exit_code": 0,
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "files": [
+      {
+        "name": "buffer-b1.bin",
+        "bytes": 220320,
+        "sha256": "1f496645a4e0e6824fe467c7c58abfdfb7bb24bcb547e1521c6bed40bd2aca49"
+      },
+      {
+        "name": "plane-1480197888.bin",
+        "bytes": 4700160,
+        "sha256": "f2189605c7da270ac62bbd362a82813f4d7e70a871cfa85a0d06d442b7ee6ce2"
+      },
+      {
+        "name": "plane32-1480197888.bin",
+        "bytes": 18800640,
+        "sha256": "e549015bfb2e854c1ead87622960e227416d9cb0271ff15223490678a8b7f9e0"
+      },
+      {
+        "name": "plane-1484898048.bin",
+        "bytes": 2350080,
+        "sha256": "e952570538b3b70d2ada62280424050cc44916fd752c68e56fbbc83b75cd4dc0"
+      },
+      {
+        "name": "plane32-1484898048.bin",
+        "bytes": 9400320,
+        "sha256": "4c8f46df7de0db6f63f89407955c5cc1700d177df0886b99f3b8b4b563efb71c"
+      },
+      {
+        "name": "plane-1502633984.bin",
+        "bytes": 4700160,
+        "sha256": "0684b43969e0632c4a52001f7c663285d8feb04da0964cec77e790c8b83f5ecc"
+      },
+      {
+        "name": "plane32-1502633984.bin",
+        "bytes": 18800640,
+        "sha256": "784dbf6c58acbfc7cd76eef56135391eb326ba852e3529561f9ed51eda51dd03"
+      },
+      {
+        "name": "plane-1507334144.bin",
+        "bytes": 2350080,
+        "sha256": "3607fc656cf66fff857d05fc318fa654e2cb02174eac93dc3deae72f1ea4ab26"
+      },
+      {
+        "name": "plane32-1507334144.bin",
+        "bytes": 9400320,
+        "sha256": "84e8b4e6538799720531e55df2e33a7bea9b3291010fe8287df9537bf46099b4"
+      }
+    ]
+  }
+]

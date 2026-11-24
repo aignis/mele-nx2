@@ -1,0 +1,654 @@
+[
+  {
+    "run": "A-stop9",
+    "guest_bindings": 44,
+    "uv_alias_bindings": [
+      {
+        "dispatch": 1,
+        "binding": 1,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 1,
+        "binding": 5,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 4,
+        "binding": 1,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 6,
+        "binding": 2,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 8,
+        "binding": 2,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      }
+    ],
+    "detile_stripes": [
+      {
+        "base": 1457761792,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1480197888,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1462461952,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1484898048,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1502633984,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      }
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_completion": true,
+    "modules_identical_A_B": true
+  },
+  {
+    "run": "B-stop9",
+    "guest_bindings": 44,
+    "uv_alias_bindings": [
+      {
+        "dispatch": 1,
+        "binding": 1,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 1,
+        "binding": 5,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 4,
+        "binding": 1,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 6,
+        "binding": 2,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 8,
+        "binding": 2,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      }
+    ],
+    "detile_stripes": [
+      {
+        "base": 1457761792,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1480197888,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1462461952,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1484898048,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1502633984,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      }
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_completion": true,
+    "modules_identical_A_B": true
+  },
+  {
+    "run": "A-stop10",
+    "guest_bindings": 50,
+    "uv_alias_bindings": [
+      {
+        "dispatch": 1,
+        "binding": 1,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 1,
+        "binding": 5,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 4,
+        "binding": 1,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 6,
+        "binding": 2,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 8,
+        "binding": 2,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 10,
+        "binding": 1,
+        "guest": 1509831104,
+        "logical_bytes": 73440,
+        "union": 1509684224,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 10,
+        "binding": 5,
+        "guest": 1509831104,
+        "logical_bytes": 73440,
+        "union": 1509684224,
+        "descriptor_offset": 146880,
+        "residual": 0
+      }
+    ],
+    "detile_stripes": [
+      {
+        "base": 1457761792,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1480197888,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1462461952,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1484898048,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1502633984,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1507334144,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      }
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_completion": true,
+    "modules_identical_A_B": true
+  },
+  {
+    "run": "B-stop10",
+    "guest_bindings": 50,
+    "uv_alias_bindings": [
+      {
+        "dispatch": 1,
+        "binding": 1,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 1,
+        "binding": 5,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 4,
+        "binding": 1,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 6,
+        "binding": 2,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 8,
+        "binding": 2,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 10,
+        "binding": 1,
+        "guest": 1509831104,
+        "logical_bytes": 73440,
+        "union": 1509684224,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 10,
+        "binding": 5,
+        "guest": 1509831104,
+        "logical_bytes": 73440,
+        "union": 1509684224,
+        "descriptor_offset": 146880,
+        "residual": 0
+      }
+    ],
+    "detile_stripes": [
+      {
+        "base": 1457761792,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1480197888,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1462461952,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1484898048,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1502633984,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1507334144,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      }
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_completion": true,
+    "modules_identical_A_B": true
+  },
+  {
+    "run": "A-stop11",
+    "guest_bindings": 52,
+    "uv_alias_bindings": [
+      {
+        "dispatch": 1,
+        "binding": 1,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 1,
+        "binding": 5,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 4,
+        "binding": 1,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 6,
+        "binding": 2,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 8,
+        "binding": 2,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 10,
+        "binding": 1,
+        "guest": 1509831104,
+        "logical_bytes": 73440,
+        "union": 1509684224,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 10,
+        "binding": 5,
+        "guest": 1509831104,
+        "logical_bytes": 73440,
+        "union": 1509684224,
+        "descriptor_offset": 146880,
+        "residual": 0
+      }
+    ],
+    "detile_stripes": [
+      {
+        "base": 1457761792,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1480197888,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1462461952,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1484898048,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1502633984,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1507334144,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      }
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_completion": true,
+    "modules_identical_A_B": true
+  },
+  {
+    "run": "B-stop11",
+    "guest_bindings": 52,
+    "uv_alias_bindings": [
+      {
+        "dispatch": 1,
+        "binding": 1,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 1,
+        "binding": 5,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 4,
+        "binding": 1,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 6,
+        "binding": 2,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 8,
+        "binding": 2,
+        "guest": 1487395008,
+        "logical_bytes": 73440,
+        "union": 1487248128,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 10,
+        "binding": 1,
+        "guest": 1509831104,
+        "logical_bytes": 73440,
+        "union": 1509684224,
+        "descriptor_offset": 146880,
+        "residual": 0
+      },
+      {
+        "dispatch": 10,
+        "binding": 5,
+        "guest": 1509831104,
+        "logical_bytes": 73440,
+        "union": 1509684224,
+        "descriptor_offset": 146880,
+        "residual": 0
+      }
+    ],
+    "detile_stripes": [
+      {
+        "base": 1457761792,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1480197888,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1462461952,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1484898048,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1502633984,
+        "row": 0,
+        "rows": 1632,
+        "groups": 73440,
+        "max_groups": 2147483647
+      },
+      {
+        "base": 1507334144,
+        "row": 0,
+        "rows": 816,
+        "groups": 18360,
+        "max_groups": 2147483647
+      }
+    ],
+    "spirv_validations": 12,
+    "vulkan_errors": 0,
+    "full_completion": true,
+    "modules_identical_A_B": true
+  }
+]

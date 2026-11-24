@@ -1,0 +1,8 @@
+{
+  "new_reference": "Windows RTX2080Ti physical subgroup32",
+  "not_directly_comparable_to": "llvmpipe subgroup8 accepted88f51d41",
+  "gcn_library": "C:\\Users\\halco\\e2-gcn-windows-20261124\\build\\gcn_recompiler.lib",
+  "gcn_library_sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
+  "capture_sha256": "72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90",
+  "fallback": false
+}

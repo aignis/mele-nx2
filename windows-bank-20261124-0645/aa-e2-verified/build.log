@@ -1,0 +1,41 @@
+clang++.exe : In file included from 
+V:\masseffect\me1-sw2\out\e3-windows-bank-20261124-0645\renderer\replay\shadps4\common\number_utils.cpp:4:
+En V:\masseffect\me1-sw2\out\e3-windows-bank-20261124-0645\build-adapter.ps1: 11 Carácter: 1
++ & $clang @argsForClang 2>&1 | Tee-Object (Join-Path $root "$Exe.build ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (In file include...er_utils.cpp:4::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+V:\masseffect\me1-sw2\out\e3-windows-bank-20261124-0645\renderer\replay\shadps4\common\half.hpp:2975:63: warning: 
+'denorm_present' is deprecated: warning STL4042: std::float_denorm_style, std::numeric_limits::has_denorm, and 
+std::numeric_limits::has_denorm_loss are deprecated in C++23. You can define _SILENCE_CXX23_DENORM_DEPRECATION_WARNING 
+or _SILENCE_ALL_CXX23_DEPRECATION_WARNINGS to suppress this warning. [-Wdeprecated-declarations]
+ 2975 |                 static HALF_CONSTEXPR_CONST float_denorm_style has_denorm = denorm_present;
+      |                                                                             ^
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\limits:26:18: note: 
+'float_denorm_style' has been explicitly marked deprecated here
+   26 | _EXPORT_STD enum _CXX23_DEPRECATE_DENORM float_denorm_style {
+      |                  ^
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\yvals_core.h:1445:7: 
+note: expanded from macro '_CXX23_DEPRECATE_DENORM'
+ 1445 |     [[deprecated("warning STL4042: "                                                                           
+        \
+      |       ^
+In file included from 
+V:\masseffect\me1-sw2\out\e3-windows-bank-20261124-0645\renderer\replay\shadps4\common\number_utils.cpp:4:
+V:\masseffect\me1-sw2\out\e3-windows-bank-20261124-0645\renderer\replay\shadps4\common\half.hpp:2975:31: warning: 
+'float_denorm_style' is deprecated: warning STL4042: std::float_denorm_style, std::numeric_limits::has_denorm, and 
+std::numeric_limits::has_denorm_loss are deprecated in C++23. You can define _SILENCE_CXX23_DENORM_DEPRECATION_WARNING 
+or _SILENCE_ALL_CXX23_DEPRECATION_WARNINGS to suppress this warning. [-Wdeprecated-declarations]
+ 2975 |                 static HALF_CONSTEXPR_CONST float_denorm_style has_denorm = denorm_present;
+      |                                             ^
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\limits:26:18: note: 
+'float_denorm_style' has been explicitly marked deprecated here
+   26 | _EXPORT_STD enum _CXX23_DEPRECATE_DENORM float_denorm_style {
+      |                  ^
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\include\yvals_core.h:1445:7: 
+note: expanded from macro '_CXX23_DEPRECATE_DENORM'
+ 1445 |     [[deprecated("warning STL4042: "                                                                           
+        \
+      |       ^
+2 warnings generated.

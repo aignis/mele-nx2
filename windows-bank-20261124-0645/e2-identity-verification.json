@@ -1,0 +1,9 @@
+{
+  "fixed_entries_verified": 511,
+  "all_files_verified": 574,
+  "library_bytes": 7845038,
+  "library_sha256": "447bbe9247a615a9066a40df4e3289194bbb23928a8ffb5494e1984742beae4d",
+  "manifest_sha256": "d4c62f71962bc00333bc5ad1a6f5ad6d5fedc12c106e9f85e99595f357524f50",
+  "readme_sha256": "e5ef7174ffb4e2875445865bba536945cc9be1c9aebdad038c0bf5cee2051b9e",
+  "compile_commands_sha256": "37663c7a7140e7e510e1efaadcbd7f1a7019f409984fb9e83dd303b8fc76642f"
+}
