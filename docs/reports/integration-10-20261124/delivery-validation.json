@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "summary_columns": 5,
+  "prior_history_preserved": true,
+  "relative_links_resolve": true,
+  "evidence_digests_verified": 272,
+  "nro_local_shared_identity": "PASS",
+  "preserved_07_08_09": "verified in delivery-manifest",
+  "integration_base": "9eefede4cea680f2fbaf02416d29f1f0487cea5c",
+  "ftp": "READY_FOR_E4_NOT_YET_DEPLOYED"
+}

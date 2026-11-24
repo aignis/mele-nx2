@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "pid": 929277,
+  "pid_status": "exited after IME marker",
+  "ime_seconds": 491.681815,
+  "ime_data": {
+    "blocks": 494656,
+    "flips": 3155,
+    "fast_calls": 59961573
+  },
+  "failures": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0
+  },
+  "log": "/home/icasula/e2-10-qemu-gate-20261124/formal-run/gate/0/qemu.log",
+  "log_sha256": "aba9a9aa98faa34bb25731ec78f51f101c2baf0a31dc4eef90306dd4dafd476f",
+  "command": [
+    "qemu-aarch64-static",
+    "-cpu",
+    "max",
+    "-E",
+    "ME1_ENTRY=0x80",
+    "-E",
+    "ME1_YIELD_QUOTA=4096",
+    "-E",
+    "ME1_HLE_LIMIT=0",
+    "-E",
+    "ME1_STOP_AT_PLACEHOLDER=0",
+    "-E",
+    "ME1_HEAP_ALLOC=1",
+    "-E",
+    "ME1_RENDER_STATS=0",
+    "-E",
+    "ME1_SAMPLE_MS=1000",
+    "-E",
+    "ME1_CROSS_PERIODIC=1",
+    "-E",
+    "ME1_FAST_HLE=1",
+    "-E",
+    "ME1_FAST_TIER2=0",
+    "-E",
+    "ME1_GUEST_IMAGE=/home/icasula/e2-10-qemu-gate-20261124/formal-run/gate/0/guest_image.bin",
+    "/home/icasula/e2-10-qemu-gate-20261124/formal-run/gate/0/lift-host"
+  ],
+  "runner_command": [
+    "python3",
+    "scripts/e2_t8b_gate_run.py",
+    "/home/icasula/e2-10-qemu-gate-20261124",
+    "formal-run"
+  ],
+  "returncode": 124,
+  "stop": "controller stops at IME, timeout-wrapper status 124 is not a guest failure",
+  "scope": "formal CPU/runtime corpus 466 with VC mock; does not execute Switch renderer, NVK or Horizon SVCs"
+}

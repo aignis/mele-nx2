@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "/home/icasula/e2-integration-09-b5-2c0-oom/scripts/patch_replay_libgcc.py",
+    "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/10-ME1-videocore-gc-profile-oom.elf",
+    "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10-ME1-videocore-gc-profile-oom/10-ME1-videocore-gc-profile-oom-nx2.elf"
+  ],
+  "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+  "executed_transform": true,
+  "input": {
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/10-ME1-videocore-gc-profile-oom.elf",
+    "sha256": "04953fa0064ef0b893652dc36b2e9aa8edc52d6057694792a61b40ca0a5428b4"
+  },
+  "inputs": {
+    "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/10-ME1-videocore-gc-profile-oom.elf": "04953fa0064ef0b893652dc36b2e9aa8edc52d6057694792a61b40ca0a5428b4",
+    "/home/icasula/e2-integration-09-b5-2c0-oom/scripts/patch_replay_libgcc.py": "73c69be39afbd14304f8a95e9ae5bb1e9bb4cbb15fb571339b70bf441b9ca8c8",
+    "/usr/bin/python3.12": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+  },
+  "output": {
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10-ME1-videocore-gc-profile-oom/10-ME1-videocore-gc-profile-oom-nx2.elf",
+    "sha256": "4012a277601d802b4b45ecd91aed170e0a36b2f0b5bcb65dd838271f665f404c"
+  },
+  "version": 1
+}

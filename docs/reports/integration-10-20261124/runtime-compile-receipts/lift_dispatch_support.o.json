@@ -1,0 +1,34 @@
+{
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-MMD",
+    "-MP",
+    "-MF",
+    "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10-ME1-videocore-gc-profile-oom/lift_dispatch_support.d",
+    "-x",
+    "assembler-with-cpp",
+    "-D__SWITCH__",
+    "-D__SWITCH2__",
+    "-I/opt/devkitpro/portlibs/switch2/include",
+    "-D__SWITCH__",
+    "-D__SWITCH2__",
+    "-I/opt/devkitpro/portlibs/switch2/include",
+    "-c",
+    "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_dispatch_support.S",
+    "-o",
+    "lift_dispatch_support.o"
+  ],
+  "command_sha256": "4ad385d6e64b2377007ebb1111e86925dabadc61e0b5cb558c2f3525e80fd38c",
+  "compiler": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+  "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+  "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10-ME1-videocore-gc-profile-oom",
+  "dependencies": {
+    "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_dispatch_support.S": "2f8600d66973a89cf9fc162728d33f327b879b3f762887a320f26eae3c0c1959"
+  },
+  "executed_compile": true,
+  "object": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10-ME1-videocore-gc-profile-oom/lift_dispatch_support.o",
+  "object_sha256": "62dbc7d96d8914d644517f5496fd884933e0c8e10d72585cbb4d33547f1386fa",
+  "source": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_dispatch_support.S",
+  "source_sha256": "2f8600d66973a89cf9fc162728d33f327b879b3f762887a320f26eae3c0c1959",
+  "version": 1
+}

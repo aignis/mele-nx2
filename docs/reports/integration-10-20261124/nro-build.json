@@ -1,0 +1,13 @@
+{
+  "build_id": "c5f56c8fa91d45a0a34838936f61c4d3",
+  "nro": {
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/dist/10-ME1-videocore-gc-profile-oom.nro",
+    "bytes": 179671096,
+    "sha256": "d6dc29d7a3e3b19ea7275a200644eeec67045aa1fadc2c8a58ada8e591de48bc"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10-ME1-videocore-gc-profile-oom/10-ME1-videocore-gc-profile-oom-nx2.elf",
+    "bytes": 362521952,
+    "sha256": "4012a277601d802b4b45ecd91aed170e0a36b2f0b5bcb65dd838271f665f404c"
+  }
+}
