@@ -1,0 +1,172 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-no-pie",
+    "-O2",
+    "-g",
+    "-pthread",
+    "-fshort-wchar",
+    "-DLIFT_SYNC_CHECKS",
+    "-DME1_HOST_BENCH",
+    "-DME1_SERVICE_TEST",
+    "-Wl,--wrap=pthread_cond_wait",
+    "-I/home/icasula/e1-step3b-native-threads/runtime/switch/source",
+    "-I/home/icasula/e1-step3b-native-threads/runtime/bare",
+    "/home/icasula/e1-step3b-native-threads/tests/native_guest/sema_contract.c",
+    "/home/icasula/e1-step3b-evidence/sema-c1c2-v1/libc.c",
+    "/home/icasula/e1-step3b-evidence/sema-c1c2-v1/threads.o",
+    "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_equeue.c",
+    "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_sync.c",
+    "/home/icasula/e1-step3b-native-threads/runtime/bare/guest_context.c",
+    "/home/icasula/e1-step3b-native-threads/runtime/bare/guest_context.S",
+    "/home/icasula/e1-step3b-native-threads/runtime/bare/guest_call.S",
+    "/home/icasula/e1-step3b-native-threads/runtime/switch/source/lift_spin_yield.S",
+    "-o",
+    "/home/icasula/e1-step3b-evidence/sema-c1c2-v1/sema_contract"
+  ],
+  "sources": {
+    "tests/native_guest/sema_contract.c": "89cb9caeacff9c6faddc10a80fbdac3c3b4bc06f24838fb8a7b141e138c1b0d8",
+    "tests/native_guest/run_sema.py": "72c56ca18df76711ad861d5cac2069289932f031680cf414a331c7e485a74afd",
+    "runtime/bare/libc_shims.c": "2280ee7e2c82419769adf339ff085b44da390e8324112d62b70a61d11622a2a7",
+    "runtime/switch/source/lift_threads.c": "9e1700dcab8d30ff3ee1a3cec13dc26f0d153bae9ee2cad695f048c46515ffd8"
+  },
+  "binary_sha256": "56a60019773850a1eb74bbe5be6732b110edc2dc87c3cdaa2234d3002c49b3db",
+  "results": [
+    {
+      "case": "cancel",
+      "run": 0,
+      "rc": 1,
+      "checks": [
+        "CHECK cancel.rc got=0x0 upstream=0x0 PASS",
+        "CHECK cancel.waiter_released got=0x0 upstream=0x1 FAIL",
+        "CHECK cancel.num_waiters got=0xffffffff upstream=0x1 FAIL"
+      ],
+      "failed": [
+        "CHECK cancel.waiter_released got=0x0 upstream=0x1 FAIL",
+        "CHECK cancel.num_waiters got=0xffffffff upstream=0x1 FAIL"
+      ],
+      "setup": []
+    },
+    {
+      "case": "cancel",
+      "run": 1,
+      "rc": 1,
+      "checks": [
+        "CHECK cancel.rc got=0x0 upstream=0x0 PASS",
+        "CHECK cancel.waiter_released got=0x0 upstream=0x1 FAIL",
+        "CHECK cancel.num_waiters got=0xffffffff upstream=0x1 FAIL"
+      ],
+      "failed": [
+        "CHECK cancel.waiter_released got=0x0 upstream=0x1 FAIL",
+        "CHECK cancel.num_waiters got=0xffffffff upstream=0x1 FAIL"
+      ],
+      "setup": []
+    },
+    {
+      "case": "cancel",
+      "run": 2,
+      "rc": 1,
+      "checks": [
+        "CHECK cancel.rc got=0x0 upstream=0x0 PASS",
+        "CHECK cancel.waiter_released got=0x0 upstream=0x1 FAIL",
+        "CHECK cancel.num_waiters got=0xffffffff upstream=0x1 FAIL"
+      ],
+      "failed": [
+        "CHECK cancel.waiter_released got=0x0 upstream=0x1 FAIL",
+        "CHECK cancel.num_waiters got=0xffffffff upstream=0x1 FAIL"
+      ],
+      "setup": []
+    },
+    {
+      "case": "signal2",
+      "run": 0,
+      "rc": 1,
+      "checks": [
+        "CHECK signal2.rc got=0x0 upstream=0x0 PASS",
+        "CHECK signal2.waiters_released got=0x1 upstream=0x2 FAIL",
+        "CHECK signal2.waiter_a_rc got=0x0 upstream=0x0 PASS"
+      ],
+      "failed": [
+        "CHECK signal2.waiters_released got=0x1 upstream=0x2 FAIL"
+      ],
+      "setup": []
+    },
+    {
+      "case": "signal2",
+      "run": 1,
+      "rc": 1,
+      "checks": [
+        "CHECK signal2.rc got=0x0 upstream=0x0 PASS",
+        "CHECK signal2.waiters_released got=0x1 upstream=0x2 FAIL",
+        "CHECK signal2.waiter_b_rc got=0x0 upstream=0x0 PASS"
+      ],
+      "failed": [
+        "CHECK signal2.waiters_released got=0x1 upstream=0x2 FAIL"
+      ],
+      "setup": []
+    },
+    {
+      "case": "signal2",
+      "run": 2,
+      "rc": 1,
+      "checks": [
+        "CHECK signal2.rc got=0x0 upstream=0x0 PASS",
+        "CHECK signal2.waiters_released got=0x1 upstream=0x2 FAIL",
+        "CHECK signal2.waiter_b_rc got=0x0 upstream=0x0 PASS"
+      ],
+      "failed": [
+        "CHECK signal2.waiters_released got=0x1 upstream=0x2 FAIL"
+      ],
+      "setup": []
+    },
+    {
+      "case": "need2",
+      "run": 0,
+      "rc": 1,
+      "checks": [
+        "CHECK need2.signal1_rc got=0x0 upstream=0x0 PASS",
+        "CHECK need2.not_released_by_one_token got=0x1 upstream=0x0 FAIL",
+        "CHECK need2.released_after_two_tokens got=0x1 upstream=0x1 PASS",
+        "CHECK need2.waiter_rc got=0x0 upstream=0x0 PASS",
+        "CHECK need2.no_leftover_token got=0x8002003c upstream=0x8002003c PASS"
+      ],
+      "failed": [
+        "CHECK need2.not_released_by_one_token got=0x1 upstream=0x0 FAIL"
+      ],
+      "setup": []
+    },
+    {
+      "case": "need2",
+      "run": 1,
+      "rc": 1,
+      "checks": [
+        "CHECK need2.signal1_rc got=0x0 upstream=0x0 PASS",
+        "CHECK need2.not_released_by_one_token got=0x1 upstream=0x0 FAIL",
+        "CHECK need2.released_after_two_tokens got=0x1 upstream=0x1 PASS",
+        "CHECK need2.waiter_rc got=0x0 upstream=0x0 PASS",
+        "CHECK need2.no_leftover_token got=0x8002003c upstream=0x8002003c PASS"
+      ],
+      "failed": [
+        "CHECK need2.not_released_by_one_token got=0x1 upstream=0x0 FAIL"
+      ],
+      "setup": []
+    },
+    {
+      "case": "need2",
+      "run": 2,
+      "rc": 1,
+      "checks": [
+        "CHECK need2.signal1_rc got=0x0 upstream=0x0 PASS",
+        "CHECK need2.not_released_by_one_token got=0x1 upstream=0x0 FAIL",
+        "CHECK need2.released_after_two_tokens got=0x1 upstream=0x1 PASS",
+        "CHECK need2.waiter_rc got=0x0 upstream=0x0 PASS",
+        "CHECK need2.no_leftover_token got=0x8002003c upstream=0x8002003c PASS"
+      ],
+      "failed": [
+        "CHECK need2.not_released_by_one_token got=0x1 upstream=0x0 FAIL"
+      ],
+      "setup": []
+    }
+  ]
+}

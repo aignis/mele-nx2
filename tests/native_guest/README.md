@@ -21,3 +21,15 @@ The existing IO suite additionally tests IO4 ownership before bridge5;render
 releases render10 before IME callbacks. The mock now serializes its ABI like
 backend.cpp api_mutex,including shutdown/invalidation races;the real backend
 source is unchanged. No NRO/FTP or integration branch changes.
+
+## C1/C2 semaphore contracts (sema_contract.c, run_sema.py)
+
+`python3 tests/native_guest/run_sema.py <fresh-output>` builds the real libc_shims
+HLE + lift_threads native sema path and runs three cases x3 under qemu-aarch64:
+cancel (CancelSema releases a parked NULL-timeout waiter with 0x80020055, writes
+waiter count, sets count=setCount), signal2 (SignalSema(S,2) releases two need-1
+waiters), need2 (one token must not release a need-2 waiter). Expected values are
+shadPS4 f952 OrbisSem::Wait/Signal/Cancel, pending Investigador confirmation.
+Waiter entry is synchronized by counting pthread_cond_wait on sema_changed
+(--wrap) under sema_lock; 3 s bounds are safety only. Against the current runtime
+the run is expected to FAIL (exit 1): that is the reproduction, not a regression.

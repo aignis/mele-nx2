@@ -2514,3 +2514,12 @@ Complete three-run results,commands,hashes and limits:
 docs/t8-step3b-pump-diagnostic-20261124.json. Repeated no-IME failures require
 independent investigation before another full attempt. Step3b remains blocked;
 no own background processes,no integration/generator/backend/NRO/FTP changes.
+
+## E1 Step3b C1/C2 semaphore contracts (24-nov-2026)
+Host-only (qemu-aarch64 user mode, no game run). tests/native_guest/run_sema.py,
+3 cases x3 runs, all reproduce the expected failure of the current runtime:
+cancel: CancelSema leaves the NULL-timeout waiter parked, num_waiters unwritten.
+signal2: SignalSema(S,2) releases only 1 of 2 waiters. need2: one token releases a
+need-2 waiter. Expected values = shadPS4 f952 semaphore.cpp, pending Investigador.
+Evidence: docs/reports/t8-step3b-sema-c1c2-20261124/. No fix implemented; Step3b
+stays isolated from integration/me1; cooperative runtime untouched.

@@ -1,0 +1,7 @@
+LIFT_YIELD_QUOTA 4096
+HOST_THREAD_EVENT n=1 kind=sema_create slot=-1 aux=1
+CHECK cancel.rc got=0x0 upstream=0x0 PASS
+CHECK cancel.waiter_released got=0x0 upstream=0x1 FAIL
+CHECK cancel.num_waiters got=0xffffffff upstream=0x1 FAIL
+CASE cancel FAIL fails=2
+LIFT_NATIVE_POLICY enabled=1 stack=4194304 affinity=inherit
