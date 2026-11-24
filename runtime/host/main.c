@@ -137,6 +137,9 @@ static void host_sample(int signal_number, siginfo_t *info, void *context) {
             (unsigned long long)uc->uc_mcontext.regs[28]);
     if (uc->uc_mcontext.regs[28] == (uint64_t)(uintptr_t)guest)
         host_sample_guest_stack(uc->uc_mcontext.regs[28], uc->uc_mcontext.regs[26]);
+#ifdef LIFT_WAIT_COUNTERS
+    { extern void lift_wcnt_dump(int); if (host_sample_count % 60 == 0) lift_wcnt_dump(host_sample_count); }
+#endif
 }
 
 static void host_enable_samples(void) {

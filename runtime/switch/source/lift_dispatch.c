@@ -225,7 +225,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     /* perf1: everything that depends only on the name is decided once per call site (cache miss) instead of
      * strcmp/strstr chains on every HLE crossing. */
     enum { F_STK = 1, F_PEXIT = 2, F_SEMADEL = 4, F_USLEEP = 8, F_WAIT = 16, F_SYNC = 32,
-           F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024 };
+           F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024, F_YIELD = 2048 };
     static _Thread_local unsigned short nc_flags[4096];
     unsigned h = (unsigned)((site >> 4) ^ (site >> 16)) & 4095u;
     const char *name;
@@ -239,6 +239,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
             if (!strcmp(name, "scePthreadExit") || !strcmp(name, "pthread_exit")) fl |= F_PEXIT;
             if (!strcmp(name, "sceKernelDeleteSema")) fl |= F_SEMADEL;
             if (!strcmp(name, "sceKernelUsleep")) fl |= F_USLEEP;
+            if (strstr(name, "Yield") || strstr(name, "yield")) fl |= F_YIELD;
             if (strstr(name, "Usleep") || strstr(name, "Sleep") || strstr(name, "str_eq")) fl |= F_WAIT;
             if (strstr(name, "Pthread") || strstr(name, "pthread") || strstr(name, "Sema") || strstr(name, "Futex") ||
                 strstr(name, "futex") || strstr(name, "Cond") || strstr(name, "cond") || strstr(name, "Usleep") ||
@@ -352,6 +353,12 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         extern void lift_heap_observe(const char *, const uint64_t *, uint64_t) __attribute__((weak));
         if (&lift_heap_stats_on && lift_heap_observe && lift_heap_stats_on) lift_heap_observe(name, A, call->result.value);
     }
+#ifdef LIFT_WAIT_COUNTERS
+    if (fl & (F_USLEEP | F_YIELD)) {
+        extern void lift_wcnt(uint64_t, int, unsigned);
+        lift_wcnt(site, me1_current_slot(), (fl & F_YIELD) ? 3u : A[5] == 0 ? 0u : A[5] <= 1000u ? 1u : 2u);
+    }
+#endif
     {   /* polling sleeps: after yielding to the other fibers, really sleep 100 us (NRO only) */
         extern void lift_usleep_pause(void) __attribute__((weak));
         if (lift_usleep_pause && (fl & F_USLEEP) && A[5] <= 1000u) {

@@ -112,15 +112,53 @@ static int native_other_runnable(void) {
  unsigned live=__atomic_load_n(&lift_guest_live,__ATOMIC_RELAXED),blocked=__atomic_load_n(&lift_guest_blocked,__ATOMIC_RELAXED);
  return live>blocked+1u;
 }
+#ifdef LIFT_WAIT_COUNTERS
+/* Full (unsampled) wait/yield counters keyed by (site, slot, kind). Open addressing, CAS insert.
+ * kinds: 0 usleep(0) 1 usleep(1..1000) 2 usleep(>1000) 3 guest yield HLE
+ *        4 pause yield round<4  5 pause yield-before-sleep  6 pause timed sleep
+ * native_pause site: 1 = backoff, 2 = owner_yield. */
+#define WCNT_N 4096u
+static struct { uint64_t key; unsigned long long n; } g_wcnt[WCNT_N];
+static unsigned g_wcnt_full;
+void lift_wcnt(uint64_t site, int slot, unsigned kind) {
+ uint64_t key=(site<<12)|((uint64_t)(slot+1)&0x1ffu)<<3|(kind&7u);key|=1ull<<63;
+ unsigned h=(unsigned)((key^(key>>17)^(key>>31))*2654435761u)&(WCNT_N-1u);
+ for(unsigned i=0;i<64;i++,h=(h+1u)&(WCNT_N-1u)){
+  uint64_t k=__atomic_load_n(&g_wcnt[h].key,__ATOMIC_ACQUIRE);
+  if(!k){uint64_t z=0;if(__atomic_compare_exchange_n(&g_wcnt[h].key,&z,key,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE))k=key;else k=z;}
+  if(k==key){__atomic_fetch_add(&g_wcnt[h].n,1,__ATOMIC_RELAXED);return;}
+ }
+ __atomic_fetch_add(&g_wcnt_full,1,__ATOMIC_RELAXED);
+}
+void lift_wcnt_dump(int sample) {
+ dprintf(1,"WCNT_BEGIN sample=%d overflow=%u\n",sample,__atomic_load_n(&g_wcnt_full,__ATOMIC_RELAXED));
+ for(unsigned i=0;i<WCNT_N;i++){uint64_t k=__atomic_load_n(&g_wcnt[i].key,__ATOMIC_ACQUIRE);if(!k)continue;
+  k&=~(1ull<<63);
+  dprintf(1,"WCNT site=0x%llx slot=%d kind=%u n=%llu\n",(unsigned long long)(k>>12),(int)((k>>3)&0x1ffu)-1,(unsigned)(k&7u),__atomic_load_n(&g_wcnt[i].n,__ATOMIC_RELAXED));}
+ dprintf(1,"WCNT_END sample=%d\n",sample);
+}
+static _Thread_local unsigned native_pause_src;
+#define WCNT_PAUSE(kind) lift_wcnt(native_pause_src,me1_current_slot(),(kind))
+#else
+#define WCNT_PAUSE(kind) ((void)0)
+#endif
+#ifdef LIFT_NO_YIELD_BEFORE_SLEEP
+#define NATIVE_YIELD_BEFORE_SLEEP 0
+#else
+#define NATIVE_YIELD_BEFORE_SLEEP 1
+#endif
+int me1_current_slot(void);
 static void native_pause(unsigned round) {
  if(round<4) {
+  WCNT_PAUSE(4);
   __atomic_fetch_add(&lift_native_yields,1,__ATOMIC_RELAXED);
 #ifdef __SWITCH__
   svcSleepThread(YieldType_WithCoreMigration);
 #else
   sched_yield();
 #endif
- } else if((round&31u) && native_other_runnable()) {
+ } else if(NATIVE_YIELD_BEFORE_SLEEP && (round&31u) && native_other_runnable()) {
+  WCNT_PAUSE(5);
   /* One core: another guest thread can run, so hand it the core now instead of a
    * timed sleep; every 32nd round still sleeps to bound pure yield spinning. */
   __atomic_fetch_add(&lift_native_yields,1,__ATOMIC_RELAXED);
@@ -130,6 +168,7 @@ static void native_pause(unsigned round) {
   sched_yield();
 #endif
  } else {
+  WCNT_PAUSE(6);
   __atomic_fetch_add(&lift_native_sleeps,1,__ATOMIC_RELAXED);
 #ifdef __SWITCH__
   svcSleepThread(round<64?50000:100000);
@@ -140,10 +179,17 @@ static void native_pause(unsigned round) {
 }
 /* HLE entry resets only short-spin streaks. Explicit yields keep an independent
  * streak across HLE calls, decaying after a2ms gap of useful/nonpolling work. */
-static void native_backoff(void) {lift_native_spin_left=64;native_pause(++native_backoff_rounds);}
+static void native_backoff(void) {
+#ifdef LIFT_WAIT_COUNTERS
+ native_pause_src=1;
+#endif
+ lift_native_spin_left=64;native_pause(++native_backoff_rounds);}
 static void native_owner_yield(void) {
  uint64_t now=wait_now_ns();
  if(now-native_last_yield_ns>2000000ull)native_yield_rounds=0;
+#ifdef LIFT_WAIT_COUNTERS
+ native_pause_src=2;
+#endif
  native_last_yield_ns=now;native_pause(++native_yield_rounds);
 }
 /* Dispatch quota (cooperative scheduler fairness).  The guest scheduler is cooperative: a guest thread that
