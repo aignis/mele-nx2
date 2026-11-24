@@ -1,0 +1,14 @@
+{
+  "accepted_commit": "88f51d41d4e9e23967427969cc604324f95a4507",
+  "renderer_files_identical": 21,
+  "capture": "72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90",
+  "translator_archive": "1e06935a20fe7bf42ea9b204e24e5c97fffb202664406fd06a27d6b2fd848015",
+  "bank_accepted": "59337a02b29572eafc20e0dec8bd15ecb045792a8fb07e5511004614f4ca6cf2",
+  "bank_ablation": "464a8f4bcde80bd0bf41a6b5bc539546704d505a9ab6667d5e7d4dd2f7d09a22",
+  "executable": "5e43d7ab188f9eac66de31d4057d6a6fafde1403bb60c1e841ff400e8296b73b",
+  "detiler_objects": {
+    "detiler-2.o": "a2bb562bae1c53369ff6e088c1860f081fd943ca1151596e8ada6d71c4aee1e6",
+    "detiler-1.o": "dd30ca71386ea2d1f54626411b970c1103eb7addfee03d915a20525b8eb63822",
+    "detiler-0.o": "bd38963020c770fc06651f0ffec12e01c329a00e3f825f4c6cc2eecb08774322"
+  }
+}

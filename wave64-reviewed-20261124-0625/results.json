@@ -1,0 +1,233 @@
+[
+  {
+    "target": -1,
+    "stop": 9,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 12.630859343999873,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/wave64-reviewed-20261124-0625/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "-1",
+      "9"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256",
+      "VK_LAYER_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/share/vulkan/explicit_layer.d",
+      "LD_LIBRARY_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/lib/x86_64-linux-gnu",
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation"
+    },
+    "validation_errors": [],
+    "validated_modules": 12,
+    "device": [
+      "E3_DEVICE llvmpipe (LLVM 20.1.2, 256 bits) vendor=65541 device=0 driver=104865800 subgroup=8 target=-1 stop=9 cache=NONE"
+    ],
+    "completion": true
+  },
+  {
+    "target": -1,
+    "stop": 10,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 13.860890934999588,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/wave64-reviewed-20261124-0625/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "-1",
+      "10"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256",
+      "VK_LAYER_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/share/vulkan/explicit_layer.d",
+      "LD_LIBRARY_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/lib/x86_64-linux-gnu",
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation"
+    },
+    "validation_errors": [],
+    "validated_modules": 12,
+    "device": [
+      "E3_DEVICE llvmpipe (LLVM 20.1.2, 256 bits) vendor=65541 device=0 driver=104865800 subgroup=8 target=-1 stop=10 cache=NONE"
+    ],
+    "completion": true
+  },
+  {
+    "target": -1,
+    "stop": 11,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 14.239376477000405,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/wave64-reviewed-20261124-0625/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "-1",
+      "11"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256",
+      "VK_LAYER_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/share/vulkan/explicit_layer.d",
+      "LD_LIBRARY_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/lib/x86_64-linux-gnu",
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation"
+    },
+    "validation_errors": [],
+    "validated_modules": 12,
+    "device": [
+      "E3_DEVICE llvmpipe (LLVM 20.1.2, 256 bits) vendor=65541 device=0 driver=104865800 subgroup=8 target=-1 stop=11 cache=NONE"
+    ],
+    "completion": true
+  },
+  {
+    "target": 9,
+    "stop": 9,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 9.562449925999317,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/wave64-reviewed-20261124-0625/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "9",
+      "9"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256",
+      "VK_LAYER_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/share/vulkan/explicit_layer.d",
+      "LD_LIBRARY_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/lib/x86_64-linux-gnu",
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation"
+    },
+    "validation_errors": [],
+    "validated_modules": 12,
+    "device": [
+      "E3_DEVICE llvmpipe (LLVM 20.1.2, 256 bits) vendor=65541 device=0 driver=104865800 subgroup=8 target=9 stop=9 cache=NONE"
+    ],
+    "completion": true,
+    "changed_modules": [
+      9
+    ]
+  },
+  {
+    "target": 9,
+    "stop": 10,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 11.686859256999924,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/wave64-reviewed-20261124-0625/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "9",
+      "10"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256",
+      "VK_LAYER_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/share/vulkan/explicit_layer.d",
+      "LD_LIBRARY_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/lib/x86_64-linux-gnu",
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation"
+    },
+    "validation_errors": [],
+    "validated_modules": 12,
+    "device": [
+      "E3_DEVICE llvmpipe (LLVM 20.1.2, 256 bits) vendor=65541 device=0 driver=104865800 subgroup=8 target=9 stop=10 cache=NONE"
+    ],
+    "completion": true,
+    "changed_modules": [
+      9
+    ]
+  },
+  {
+    "target": 9,
+    "stop": 11,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 11.83221790800053,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/wave64-reviewed-20261124-0625/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "9",
+      "11"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256",
+      "VK_LAYER_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/share/vulkan/explicit_layer.d",
+      "LD_LIBRARY_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/lib/x86_64-linux-gnu",
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation"
+    },
+    "validation_errors": [],
+    "validated_modules": 12,
+    "device": [
+      "E3_DEVICE llvmpipe (LLVM 20.1.2, 256 bits) vendor=65541 device=0 driver=104865800 subgroup=8 target=9 stop=11 cache=NONE"
+    ],
+    "completion": true,
+    "changed_modules": [
+      9
+    ]
+  },
+  {
+    "target": 10,
+    "stop": 10,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 12.346523593000711,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/wave64-reviewed-20261124-0625/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "10",
+      "10"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256",
+      "VK_LAYER_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/share/vulkan/explicit_layer.d",
+      "LD_LIBRARY_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/lib/x86_64-linux-gnu",
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation"
+    },
+    "validation_errors": [],
+    "validated_modules": 12,
+    "device": [
+      "E3_DEVICE llvmpipe (LLVM 20.1.2, 256 bits) vendor=65541 device=0 driver=104865800 subgroup=8 target=10 stop=10 cache=NONE"
+    ],
+    "completion": true,
+    "changed_modules": [
+      10
+    ]
+  },
+  {
+    "target": 10,
+    "stop": 11,
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 12.565136686999722,
+    "command": [
+      "/home/icasula/e3-bink-diag-20261124/wave64-reviewed-20261124-0625/bank-control-v3",
+      "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "10",
+      "11"
+    ],
+    "environment": {
+      "MESA_SHADER_CACHE_DISABLE": "true",
+      "LP_NUM_THREADS": "1",
+      "LP_NATIVE_VECTOR_WIDTH": "256",
+      "VK_LAYER_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/share/vulkan/explicit_layer.d",
+      "LD_LIBRARY_PATH": "/home/icasula/e3-bink-diag-20261124/bankfix-20261124-0556/validation-layer/usr/lib/x86_64-linux-gnu",
+      "VK_INSTANCE_LAYERS": "VK_LAYER_KHRONOS_validation"
+    },
+    "validation_errors": [],
+    "validated_modules": 12,
+    "device": [
+      "E3_DEVICE llvmpipe (LLVM 20.1.2, 256 bits) vendor=65541 device=0 driver=104865800 subgroup=8 target=10 stop=11 cache=NONE"
+    ],
+    "completion": true,
+    "changed_modules": [
+      10
+    ]
+  }
+]

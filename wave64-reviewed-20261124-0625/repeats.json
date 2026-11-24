@@ -1,0 +1,47 @@
+[
+  {
+    "target": 9,
+    "stop": 9,
+    "seconds": 11.14542810399962,
+    "compared_files": 20,
+    "identical": true,
+    "spirv_validations": 12,
+    "vulkan_errors": 0
+  },
+  {
+    "target": 9,
+    "stop": 10,
+    "seconds": 12.12697634900087,
+    "compared_files": 22,
+    "identical": true,
+    "spirv_validations": 12,
+    "vulkan_errors": 0
+  },
+  {
+    "target": 9,
+    "stop": 11,
+    "seconds": 12.512032592999276,
+    "compared_files": 22,
+    "identical": true,
+    "spirv_validations": 12,
+    "vulkan_errors": 0
+  },
+  {
+    "target": 10,
+    "stop": 10,
+    "seconds": 12.450307118999262,
+    "compared_files": 22,
+    "identical": true,
+    "spirv_validations": 12,
+    "vulkan_errors": 0
+  },
+  {
+    "target": 10,
+    "stop": 11,
+    "seconds": 12.75221970199982,
+    "compared_files": 22,
+    "identical": true,
+    "spirv_validations": 12,
+    "vulkan_errors": 0
+  }
+]

@@ -1,0 +1,272 @@
+[
+  {
+    "target": -1,
+    "stop": 9,
+    "file": "plane-1480197888.bin",
+    "bytes": 4700160,
+    "mean": 27.241461992783226,
+    "zero_bytes": 2413135,
+    "nonzero_bytes": 2287025
+  },
+  {
+    "target": -1,
+    "stop": 9,
+    "file": "plane-1484898048.bin",
+    "bytes": 2350080,
+    "mean": 0.22871604370915033,
+    "zero_bytes": 2168623,
+    "nonzero_bytes": 181457
+  },
+  {
+    "target": -1,
+    "stop": 9,
+    "file": "plane-1502633984.bin",
+    "bytes": 4700160,
+    "mean": 33.77351579520697,
+    "zero_bytes": 2323008,
+    "nonzero_bytes": 2377152
+  },
+  {
+    "target": -1,
+    "stop": 10,
+    "file": "plane-1480197888.bin",
+    "bytes": 4700160,
+    "mean": 27.241461992783226,
+    "zero_bytes": 2413135,
+    "nonzero_bytes": 2287025
+  },
+  {
+    "target": -1,
+    "stop": 10,
+    "file": "plane-1484898048.bin",
+    "bytes": 2350080,
+    "mean": 0.22871604370915033,
+    "zero_bytes": 2168623,
+    "nonzero_bytes": 181457
+  },
+  {
+    "target": -1,
+    "stop": 10,
+    "file": "plane-1502633984.bin",
+    "bytes": 4700160,
+    "mean": 33.77351579520697,
+    "zero_bytes": 2323008,
+    "nonzero_bytes": 2377152
+  },
+  {
+    "target": -1,
+    "stop": 10,
+    "file": "plane-1507334144.bin",
+    "bytes": 2350080,
+    "mean": 0.26143365332244006,
+    "zero_bytes": 2120792,
+    "nonzero_bytes": 229288
+  },
+  {
+    "target": -1,
+    "stop": 11,
+    "file": "plane-1480197888.bin",
+    "bytes": 4700160,
+    "mean": 27.241461992783226,
+    "zero_bytes": 2413135,
+    "nonzero_bytes": 2287025
+  },
+  {
+    "target": -1,
+    "stop": 11,
+    "file": "plane-1484898048.bin",
+    "bytes": 2350080,
+    "mean": 0.22871604370915033,
+    "zero_bytes": 2168623,
+    "nonzero_bytes": 181457
+  },
+  {
+    "target": -1,
+    "stop": 11,
+    "file": "plane-1502633984.bin",
+    "bytes": 4700160,
+    "mean": 33.77351579520697,
+    "zero_bytes": 2323008,
+    "nonzero_bytes": 2377152
+  },
+  {
+    "target": -1,
+    "stop": 11,
+    "file": "plane-1507334144.bin",
+    "bytes": 2350080,
+    "mean": 0.26143365332244006,
+    "zero_bytes": 2120792,
+    "nonzero_bytes": 229288
+  },
+  {
+    "target": 9,
+    "stop": 9,
+    "file": "plane-1480197888.bin",
+    "bytes": 4700160,
+    "mean": 27.241461992783226,
+    "zero_bytes": 2413135,
+    "nonzero_bytes": 2287025
+  },
+  {
+    "target": 9,
+    "stop": 9,
+    "file": "plane-1484898048.bin",
+    "bytes": 2350080,
+    "mean": 0.22871604370915033,
+    "zero_bytes": 2168623,
+    "nonzero_bytes": 181457
+  },
+  {
+    "target": 9,
+    "stop": 9,
+    "file": "plane-1502633984.bin",
+    "bytes": 4700160,
+    "mean": 38.49113072746459,
+    "zero_bytes": 2475653,
+    "nonzero_bytes": 2224507
+  },
+  {
+    "target": 9,
+    "stop": 10,
+    "file": "plane-1480197888.bin",
+    "bytes": 4700160,
+    "mean": 27.241461992783226,
+    "zero_bytes": 2413135,
+    "nonzero_bytes": 2287025
+  },
+  {
+    "target": 9,
+    "stop": 10,
+    "file": "plane-1484898048.bin",
+    "bytes": 2350080,
+    "mean": 0.22871604370915033,
+    "zero_bytes": 2168623,
+    "nonzero_bytes": 181457
+  },
+  {
+    "target": 9,
+    "stop": 10,
+    "file": "plane-1502633984.bin",
+    "bytes": 4700160,
+    "mean": 38.49113072746459,
+    "zero_bytes": 2475653,
+    "nonzero_bytes": 2224507
+  },
+  {
+    "target": 9,
+    "stop": 10,
+    "file": "plane-1507334144.bin",
+    "bytes": 2350080,
+    "mean": 0.0,
+    "zero_bytes": 2350080,
+    "nonzero_bytes": 0
+  },
+  {
+    "target": 9,
+    "stop": 11,
+    "file": "plane-1480197888.bin",
+    "bytes": 4700160,
+    "mean": 27.241461992783226,
+    "zero_bytes": 2413135,
+    "nonzero_bytes": 2287025
+  },
+  {
+    "target": 9,
+    "stop": 11,
+    "file": "plane-1484898048.bin",
+    "bytes": 2350080,
+    "mean": 0.22871604370915033,
+    "zero_bytes": 2168623,
+    "nonzero_bytes": 181457
+  },
+  {
+    "target": 9,
+    "stop": 11,
+    "file": "plane-1502633984.bin",
+    "bytes": 4700160,
+    "mean": 38.49113072746459,
+    "zero_bytes": 2475653,
+    "nonzero_bytes": 2224507
+  },
+  {
+    "target": 9,
+    "stop": 11,
+    "file": "plane-1507334144.bin",
+    "bytes": 2350080,
+    "mean": 0.0,
+    "zero_bytes": 2350080,
+    "nonzero_bytes": 0
+  },
+  {
+    "target": 10,
+    "stop": 10,
+    "file": "plane-1480197888.bin",
+    "bytes": 4700160,
+    "mean": 27.241461992783226,
+    "zero_bytes": 2413135,
+    "nonzero_bytes": 2287025
+  },
+  {
+    "target": 10,
+    "stop": 10,
+    "file": "plane-1484898048.bin",
+    "bytes": 2350080,
+    "mean": 0.22871604370915033,
+    "zero_bytes": 2168623,
+    "nonzero_bytes": 181457
+  },
+  {
+    "target": 10,
+    "stop": 10,
+    "file": "plane-1502633984.bin",
+    "bytes": 4700160,
+    "mean": 33.77351579520697,
+    "zero_bytes": 2323008,
+    "nonzero_bytes": 2377152
+  },
+  {
+    "target": 10,
+    "stop": 10,
+    "file": "plane-1507334144.bin",
+    "bytes": 2350080,
+    "mean": 0.26143365332244006,
+    "zero_bytes": 2120792,
+    "nonzero_bytes": 229288
+  },
+  {
+    "target": 10,
+    "stop": 11,
+    "file": "plane-1480197888.bin",
+    "bytes": 4700160,
+    "mean": 27.241461992783226,
+    "zero_bytes": 2413135,
+    "nonzero_bytes": 2287025
+  },
+  {
+    "target": 10,
+    "stop": 11,
+    "file": "plane-1484898048.bin",
+    "bytes": 2350080,
+    "mean": 0.22871604370915033,
+    "zero_bytes": 2168623,
+    "nonzero_bytes": 181457
+  },
+  {
+    "target": 10,
+    "stop": 11,
+    "file": "plane-1502633984.bin",
+    "bytes": 4700160,
+    "mean": 33.77351579520697,
+    "zero_bytes": 2323008,
+    "nonzero_bytes": 2377152
+  },
+  {
+    "target": 10,
+    "stop": 11,
+    "file": "plane-1507334144.bin",
+    "bytes": 2350080,
+    "mean": 0.26143365332244006,
+    "zero_bytes": 2120792,
+    "nonzero_bytes": 229288
+  }
+]
