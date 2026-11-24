@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Real TextureCache render-target + clear and the real Switch prepare guard.
-// No direct image flag writes, replacement cache, or copied guard implementation.
+// DMA GPU content test with productive uses_dma, JoinOverlap and OnSubmit.
+// Descriptor window is test-only; full production descriptor needs separate console verification.
 #include <array>
+#include "t8_gc_dma_window.h"
 #include <vector>
 #include "shader_recompiler/info.h"
 #include "video_core/renderer_vulkan/vk_compute_pipeline.h"
@@ -83,9 +84,9 @@ int main(int argc, char** argv) {
     Vulkan::Instance instance(window, 0, false, false);
     Vulkan::Scheduler scheduler(instance);
     Vulkan::Rasterizer rasterizer(instance, scheduler, &liverpool);
-    constexpr VAddr base = 0x4000000;
-    constexpr u64 arena_size = 0x800000;
-    constexpr u32 bytes = 65536;
+    constexpr VAddr base = T8DmaTest::GuestBase;
+    constexpr u64 arena_size = T8DmaTest::ArenaBytes;
+    constexpr u32 bytes = T8DmaTest::ControlBytes;
     const auto physical = memory->Allocate(0, memory->GetTotalDirectSize(), arena_size, bytes, 0);
     check(physical != PAddr(-1), "arena allocation");
     void* actual = nullptr;
@@ -96,16 +97,17 @@ int main(int argc, char** argv) {
     check(rc == 0 && reinterpret_cast<u64>(actual) == base, "identity map");
     rasterizer.MapMemory(base, arena_size);
     auto& buffers = rasterizer.GetBufferCache();
-    auto& textures = rasterizer.GetTextureCache();
-    constexpr u32 join_bytes = 131072, inner_offset = 32768, inner_bytes = 65536;
+    constexpr u32 join_bytes = T8DmaTest::JoinBytes;
+    constexpr u32 inner_offset = T8DmaTest::InnerOffset, inner_bytes = T8DmaTest::InnerBytes;
     const auto physical_device = instance.GetPhysicalDevice();
     const auto props = physical_device.getProperties();
     std::fprintf(stderr,"T8_DMA_DEVICE name=%s driver=%u api=%u maxStorageBufferRange=%u\n",
                  props.deviceName.data(),props.driverVersion,props.apiVersion,props.limits.maxStorageBufferRange);
     const auto features = physical_device.getFeatures();
     check(features.shaderInt64, "shaderInt64 required");
-    check(props.limits.maxStorageBufferRange >= BufferCache::BDA_PAGETABLE_SIZE,
-          "productive full BDA descriptor exceeds maxStorageBufferRange");
+    check(props.limits.maxStorageBufferRange >= T8DmaTest::DescriptorBytes,
+          "test BDA window exceeds maxStorageBufferRange");
+    check(base + arena_size <= T8DmaTest::GuestCoverageEnd, "test BDA window covers entire arena");
     std::vector<u8> expected(join_bytes), initial(join_bytes);
     for (u32 i=0;i<join_bytes;i++)initial[i]=expected[i]=guest_pattern(i);
     for (u32 i=0;i<inner_bytes/4;i++) {
@@ -160,7 +162,7 @@ int main(int argc, char** argv) {
         const auto after_join=read_gpu(instance,scheduler,*replacement,replacement_offset,join_bytes);
         check(differences(after_join.data(),expected.data(),join_bytes)==0,"JoinOverlap preserved all ranges before GC");
         // Create a clean non-DMA control only AFTER the producer synchronized existing ranges.
-        const VAddr clean=base+0x40000;
+        const VAddr clean=base+T8DmaTest::ControlOffset;
         std::memset(reinterpret_cast<void*>(clean),0x46,bytes);
         (void)buffers.ObtainBuffer(clean,bytes,false);
         rasterizer.OnSubmit();

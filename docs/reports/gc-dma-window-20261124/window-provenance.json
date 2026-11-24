@@ -1,0 +1,13 @@
+{
+  "pass": true,
+  "baseline_inputs_checked": {
+    "objects": 395,
+    "archives": 121
+  },
+  "rasterizer_active_branch_except_appended_test_entry_byte_identical": true,
+  "buffer_cache_cpp_byte_identical": true,
+  "buffer_cpp_byte_identical": true,
+  "texture_cache_cpp_byte_identical": true,
+  "shader_fixture_byte_identical_to_25d46809": true,
+  "test_descriptor_window_edited_only_after_real_BindResources": true
+}

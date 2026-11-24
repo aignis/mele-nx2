@@ -1,0 +1,38 @@
+{
+  "base_commit": "25d468096e6e5e96f71a379085856e22106d6127",
+  "review_with": {
+    "40e14f6d": "40e14f6dfeb5b61227a61fa3d56cd77cd5ce9a8f",
+    "b976be2a": "b976be2a84376948954bc1b8dc90a342c0a1bed3"
+  },
+  "source_sha256": {
+    "scripts/t8_gc_dma_content.py": "a9f63f65c6b5175f7ecca0a08615ef7d621d88ef383451587024f191f3dfea97",
+    "tests/t8_gc_dma_content.cpp": "69415c4d7d88182ee0a4f398c7901dc604df4c5c2010a00d1cb0bff5ae751a7e",
+    "tests/t8_gc_dma_entry.inc": "9e60054a8c4cc16979b8467fe5b2665c84b8eda5c020f738dc7c292c05f796ae",
+    "tests/t8_gc_dma_window.h": "91052ba13f56708b5e45905d965d3fe18a0ad20cc391244a8479babdc78985b0",
+    "tests/t8_gc_dma_write_glsl.inc": "791d0cb188c3db319959d8d09cd03627eacd485baf915a77c1c5d83133b374ea"
+  },
+  "binary_sha256": {
+    "positive": "f2753bc2d8a9463d73ffebee554f2ea1e9d8c80cd182429d644e5ba22e9098b0",
+    "no-dma-propagation": "71f81eb3a520454607ac514d4d15601bde426a40c44ee758785fcd0e3c25e271"
+  },
+  "map_sha256": {
+    "g3-link.map": "008235adfc2491fbf399263f553f1ac0997fb82594f4cecd13d3b7c4b7390a05",
+    "negative.map": "860d0d6ebd4c4f1f167dd2ca343ee109c990d957cd4b1c2f055ead349a52f58d"
+  },
+  "legacy_binary_sha256": {
+    "positive": "da615894ab1ecdbd552804d89d1b6eed1c8a5ce917b5a1381d1219a214ccd93a",
+    "no-dma-propagation": "5a7c1458c1d8aefb6ac4665f1d2ff0cbf6af06fe96ce588bb6c16bd88192bd16"
+  },
+  "evidence_sha256": {
+    "README.md": "f35f323fdeb2a096bc0aac6486c19a0f009b77410a838b1c7b2fc58b4852c161",
+    "commands.json": "607ca403bc3ac369385e1da10d86dcf70ac43bd5b48bf7614cb09d8abc39027e",
+    "compile-results.json": "3ec00e633d737cd8aca469a2f9c8177b0aa546335b91eb2ba747561d23ba9b1c",
+    "negative-source-delta.patch": "35379f1d6b6d44a2149e09b71c9e5f47761698b950ecca2677fb446cf199392d",
+    "positive-link-command.json": "45e7b7ce37e7db9bac16752f873862ea6573cf48ce1ac02f4a6c69555932c6e7",
+    "results.json": "69c78edf6d2d63ed4066ff96c54139b63deb7234ab86966308e2e09faaba4f79",
+    "run-no-dma-propagation.log": "ecbac857c0082c3c7a18793949cf86627e19712f29238723e786924955d7268c",
+    "run-positive.log": "8b7bb1978389c9311b09b24682bc5e41260623299fb19354908f91f5c4183934",
+    "window-provenance.json": "ae1e8d966979467fe14931eb04d1b139e0dd3c23386e38c41b128229773849ef"
+  },
+  "scope": "#616 bank-only window, lavapipe/VMA; no full productive descriptor, Windows, RTX or console run"
+}

@@ -16,7 +16,7 @@ def main():
  parser.add_argument('--resume',action='store_true');parser.add_argument('--run-only',action='store_true')
  args=parser.parse_args();root=args.output.resolve();assert root.is_relative_to(Path.home()) and root!=BASE
  if not args.resume and not args.run_only:root.mkdir(exist_ok=False)
- commands=[]
+ commands=load(root/'commands.json') if (root/'commands.json').exists() else []
  def run(cmd,name,cwd=BUILD,env=None,expected=0):
   p=subprocess.run([str(x) for x in cmd],cwd=cwd,env=dict(os.environ,**(env or {})),capture_output=True,text=True,timeout=300)
   (root/(name+'.log')).write_text(p.stdout+p.stderr)
@@ -37,19 +37,28 @@ def main():
    header=root/'include/video_core/renderer_vulkan/vk_rasterizer.h'
    s=header.read_text();assert s.count('class Rasterizer {')==1
    header.write_text(s.replace('class Rasterizer {','class Rasterizer {\n    friend void T8TestDispatchDma(Rasterizer&, const Pipeline*, u32);',1))
+  else:
+   raster=root/'src/video_core/renderer_vulkan/vk_rasterizer.cpp'
+   text=raster.read_text();entry=(PROJECT/'tests/t8_gc_dma_entry.inc').read_text()
+   if entry not in text:
+    legacy=subprocess.check_output(['git','show','25d46809:tests/t8_gc_dma_entry.inc'],cwd=PROJECT,text=True)
+    assert text.count(legacy)==1,'unknown test entry in resume bank'
+    raster.write_text(text.replace(legacy,entry,1))
   jobs=[]
   (root/'native/objects').mkdir(parents=True,exist_ok=True)
   for row in load(BASE/'compile-results.json'):
    cmd=[x.replace(str(BASE),str(root)) for x in row['command']]
    if row['label']=='functional-test':
     cmd=[str(PROJECT/'tests/t8_gc_dma_content.cpp') if x==str(PROJECT/'tests/t8_gc_functional_regressions.cpp') else x for x in cmd]
+   if row['label']=='video_core/renderer_vulkan/vk_rasterizer.cpp':cmd[1:1]=['-I'+str(PROJECT/'tests')]
    jobs.append((row['label'],cmd))
   # The class friend declaration has no layout change, but rebuild the complete
   # prior 25-TU buffer/rasterizer include closure and all three custom consumers.
   headers=hashlib.sha256(b''.join(p.read_bytes() for p in sorted((root/'include').rglob('*')) if p.is_file())).hexdigest()
   def compile_one(job):
    label,cmd=job;out=Path(cmd[cmd.index('-o')+1]);source=cmd[max(i for i,x in enumerate(cmd) if x=='-c')+1]
-   digest=hashlib.sha256((json.dumps(cmd)+headers+sha(source)+sha(PROJECT/'tests/t8_gc_dma_write_glsl.inc')).encode()).hexdigest()
+   dependency = sha(PROJECT/'tests/t8_gc_dma_window.h') if label in ('functional-test','video_core/renderer_vulkan/vk_rasterizer.cpp') else ''
+   digest=hashlib.sha256((json.dumps(cmd)+headers+sha(source)+sha(PROJECT/'tests/t8_gc_dma_write_glsl.inc')+dependency).encode()).hexdigest()
    stamp=Path(str(out)+'.sha')
    if args.resume and out.exists() and stamp.exists() and stamp.read_text()==digest:rc=0;cached=True
    else:
@@ -96,6 +105,11 @@ def main():
      'scope':'No DMA content/JoinOverlap/OnSubmit regression result is claimed.'}
     save(root/'first-block.json',block);print(json.dumps(block,indent=2));return 2
    raise
+  window=re.search(r'T8_DMA_WINDOW descriptor_offset=(\d+) descriptor_bytes=(\d+) backing_bytes=(\d+) guest_begin=(\d+) guest_end=(\d+) arena_begin=(\d+) arena_end=(\d+) shader_begin=(\d+) shader_end=(\d+) max_storage=(\d+)',log)
+  assert window,'missing effective descriptor window evidence'
+  w=list(map(int,window.groups()))
+  assert w[0]==0 and w[1]==65536 and w[2]==536870912 and w[3]==0 and w[4]==134217728
+  assert w[3]<=w[5]<w[6]<=w[4] and w[5]<=w[7]<w[8]<=w[6] and w[1]<=w[9]
   marker='T8_DMA_CONTENT_PASS' if not code else 'DMA content and replacement must survive JoinOverlap plus OnSubmit GC'
   assert marker in log,'did not reach content assertion'
   before=re.search(r'T8_DMA_BEFORE_JOIN bytes=(\d+) expected_diff=(\d+) guest_diff=(\d+) dma_exposed=(\d+)',log)
@@ -107,8 +121,8 @@ def main():
   vuids=sorted(set(re.findall(r'VUID-[A-Za-z0-9-]+',log)));new=[v for v in vuids if v!='VUID-VkDeviceCreateInfo-pNext-pNext']
   assert not new,new
   result.append({'binary':binary,'exit':code,'before':[int(x) for x in before.groups()],
-    'after':[int(x) for x in after.groups()],'device':re.search(r'T8_DMA_DEVICE (.*)',log)[1],
+    'after':[int(x) for x in after.groups()],'window':w,'device':re.search(r'T8_DMA_DEVICE (.*)',log)[1],
     'vuids':vuids,'new_vuids':new,'binary_sha256':sha(root/'native'/binary)})
- save(root/'results.json',{'pass':True,'runs':result,'scope':'lavapipe, synthetic SPIR-V metadata uses_dma through productive bind path; no GCN translation claim'})
+ save(root/'results.json',{'pass':True,'runs':result,'scope':'lavapipe + real VMA; test-only 64 KiB BDA descriptor window covers entire case arena; productive uses_dma/JoinOverlap/OnSubmit; no full production descriptor or GCN translation claim'})
  print(json.dumps(result,indent=2))
 if __name__=='__main__':sys.exit(main())

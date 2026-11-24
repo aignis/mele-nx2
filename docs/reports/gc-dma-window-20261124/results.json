@@ -1,0 +1,114 @@
+{
+  "pass": true,
+  "runs": [
+    {
+      "variant": "positive",
+      "exit": 0,
+      "device": "name=llvmpipe (LLVM 20.1.2, 256 bits) driver=104865800 api=4211006 maxStorageBufferRange=134217728",
+      "window": {
+        "descriptor_offset": 0,
+        "descriptor_bytes": 65536,
+        "backing_bytes": 536870912,
+        "guest_begin": 0,
+        "guest_end": 134217728,
+        "arena_begin": 67108864,
+        "arena_end": 75497472,
+        "shader_begin": 67141632,
+        "shader_end": 67207168,
+        "max_storage": 134217728
+      },
+      "before_join": {
+        "compared_bytes": 65536,
+        "expected_pattern_differences": 0,
+        "guest_pattern_differences": 65152,
+        "producer_dma_exposed": true
+      },
+      "after_join_before_gc": {
+        "compared_bytes": 131072,
+        "differences": 0,
+        "evidence": "assertion in compiled test passed before reaching AFTER_GC"
+      },
+      "after_gc": {
+        "inherited_dma_exposed": true,
+        "replacement_survived": true,
+        "ranges": [
+          {
+            "name": "prefix",
+            "bytes": 32768,
+            "differences": 0
+          },
+          {
+            "name": "DMA interior",
+            "bytes": 65536,
+            "differences": 0
+          },
+          {
+            "name": "suffix",
+            "bytes": 32768,
+            "differences": 0
+          }
+        ]
+      },
+      "validation_vuids": [
+        "VUID-VkDeviceCreateInfo-pNext-pNext"
+      ],
+      "new_validation_vuids": [],
+      "binary_sha256": "f2753bc2d8a9463d73ffebee554f2ea1e9d8c80cd182429d644e5ba22e9098b0"
+    },
+    {
+      "variant": "no-dma-propagation",
+      "exit": 1,
+      "device": "name=llvmpipe (LLVM 20.1.2, 256 bits) driver=104865800 api=4211006 maxStorageBufferRange=134217728",
+      "window": {
+        "descriptor_offset": 0,
+        "descriptor_bytes": 65536,
+        "backing_bytes": 536870912,
+        "guest_begin": 0,
+        "guest_end": 134217728,
+        "arena_begin": 67108864,
+        "arena_end": 75497472,
+        "shader_begin": 67141632,
+        "shader_end": 67207168,
+        "max_storage": 134217728
+      },
+      "before_join": {
+        "compared_bytes": 65536,
+        "expected_pattern_differences": 0,
+        "guest_pattern_differences": 65152,
+        "producer_dma_exposed": true
+      },
+      "after_join_before_gc": {
+        "compared_bytes": 131072,
+        "differences": 0,
+        "evidence": "assertion in compiled test passed before reaching AFTER_GC"
+      },
+      "after_gc": {
+        "inherited_dma_exposed": false,
+        "replacement_survived": false,
+        "ranges": [
+          {
+            "name": "prefix",
+            "bytes": 32768,
+            "differences": 0
+          },
+          {
+            "name": "DMA interior",
+            "bytes": 65536,
+            "differences": 65152
+          },
+          {
+            "name": "suffix",
+            "bytes": 32768,
+            "differences": 0
+          }
+        ]
+      },
+      "validation_vuids": [
+        "VUID-VkDeviceCreateInfo-pNext-pNext"
+      ],
+      "new_validation_vuids": [],
+      "binary_sha256": "71f81eb3a520454607ac514d4d15601bde426a40c44ee758785fcd0e3c25e271"
+    }
+  ],
+  "scope": "lavapipe + real VMA; test-only 64 KiB BDA descriptor window covers entire case arena; productive uses_dma/JoinOverlap/OnSubmit; no full production descriptor or GCN translation claim"
+}
