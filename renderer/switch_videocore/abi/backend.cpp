@@ -39,6 +39,7 @@
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/renderer_vulkan/vk_swapchain.h"
 #include <vk_mem_alloc.h>
+#include "t8_fps_hud.h"
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
 #endif
@@ -56,6 +57,42 @@ struct PresentImage {
   require(vmaCreateImage(instance.GetAllocator(),&ci,&ai,&image,&allocation,nullptr)==VK_SUCCESS,"VideoOut image allocation failed");
  }
  ~PresentImage(){if(image)vmaDestroyImage(instance.GetAllocator(),image,allocation);}
+};
+struct HudStaging {
+ const Vulkan::Instance& instance;
+ VkBuffer buffer{};
+ VmaAllocation allocation{};
+ uint8_t* mapped=nullptr;
+ T8::FpsHud::State state{};
+ bool enabled=false;
+ explicit HudStaging(const Vulkan::Instance& i):instance(i),enabled(T8::FpsHud::IsEnabledByEnv()){
+  if(!enabled)return;
+  VkBufferCreateInfo bi{.sType=VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,.size=T8::FpsHud::kStagingBytes,.usage=VK_BUFFER_USAGE_TRANSFER_SRC_BIT,.sharingMode=VK_SHARING_MODE_EXCLUSIVE};
+  VmaAllocationCreateInfo ai{.flags=VMA_ALLOCATION_CREATE_HOST_ACCESS_SEQUENTIAL_WRITE_BIT|VMA_ALLOCATION_CREATE_MAPPED_BIT,.usage=VMA_MEMORY_USAGE_AUTO};
+  VmaAllocationInfo info{};
+  if(vmaCreateBuffer(instance.GetAllocator(),&bi,&ai,&buffer,&allocation,&info)==VK_SUCCESS && info.pMappedData){
+   mapped=static_cast<uint8_t*>(info.pMappedData);
+  }else{
+   enabled=false;
+  }
+ }
+ ~HudStaging(){if(buffer)vmaDestroyBuffer(instance.GetAllocator(),buffer,allocation);}
+ void record(vk::CommandBuffer cmd,vk::Image swap_img,vk::Extent2D extent,vk::Format fmt){
+  if(!enabled || !mapped || !buffer)return;
+  if(!state.UpdateAndRasterize(T8::FpsHud::State::NowNs(),VkExtent2D{extent.width,extent.height},VkFormat(fmt),mapped))return;
+  vmaFlushAllocation(instance.GetAllocator(),allocation,0,static_cast<VkDeviceSize>(state.cached_rect.w)*state.cached_rect.h*4u);
+  const vk::ImageSubresourceRange range{vk::ImageAspectFlagBits::eColor,0,1,0,1};
+  vk::ImageMemoryBarrier2 waw{.srcStageMask=vk::PipelineStageFlagBits2::eTransfer,.srcAccessMask=vk::AccessFlagBits2::eTransferWrite,.dstStageMask=vk::PipelineStageFlagBits2::eTransfer,.dstAccessMask=vk::AccessFlagBits2::eTransferWrite,.oldLayout=vk::ImageLayout::eTransferDstOptimal,.newLayout=vk::ImageLayout::eTransferDstOptimal,.image=swap_img,.subresourceRange=range};
+  cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&waw});
+  vk::BufferImageCopy region{};
+  region.bufferOffset=0;
+  region.bufferRowLength=state.cached_rect.w;
+  region.bufferImageHeight=state.cached_rect.h;
+  region.imageSubresource=vk::ImageSubresourceLayers{vk::ImageAspectFlagBits::eColor,0,0,1};
+  region.imageOffset=vk::Offset3D{int32_t(state.cached_rect.x),int32_t(state.cached_rect.y),0};
+  region.imageExtent=vk::Extent3D{state.cached_rect.w,state.cached_rect.h,1};
+  cmd.copyBufferToImage(vk::Buffer(buffer),swap_img,vk::ImageLayout::eTransferDstOptimal,region);
+ }
 };
 static vk::Format videoout_format(Libraries::VideoOut::PixelFormat f){
  switch(f){
@@ -81,6 +118,7 @@ struct Context {
  std::unique_ptr<Vulkan::Swapchain> swapchain;
  std::array<std::optional<Registration>,Libraries::VideoOut::MaxDisplayBuffers> buffers;
  std::unique_ptr<PresentImage> output;
+ std::unique_ptr<HudStaging> hud;
  bool faulted=false;
  void drain(){
   if(gpu){gpu->SubmitDone();
@@ -99,7 +137,7 @@ struct Context {
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
  }
- ~Context(){gpu.reset();output.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
+ ~Context(){gpu.reset();hud.reset();output.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
 };
 std::mutex api_mutex;
 std::unique_ptr<Context> context;
@@ -168,6 +206,8 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   const auto dst=swapchain.GetExtent();
   vk::ImageBlit blit{};blit.srcSubresource={vk::ImageAspectFlagBits::eColor,0,0,1};blit.dstSubresource=blit.srcSubresource;blit.srcOffsets[1]=vk::Offset3D{int(out.width),int(out.height),1};blit.dstOffsets[1]=vk::Offset3D{int(dst.width),int(dst.height),1};
   cmd.blitImage(vk::Image(out.image),vk::ImageLayout::eTransferSrcOptimal,swapchain.Image(),vk::ImageLayout::eTransferDstOptimal,blit,vk::Filter::eLinear);
+  if(!c.hud)c.hud=std::make_unique<HudStaging>(*c.instance);
+  c.hud->record(cmd,swapchain.Image(),dst,swapchain.GetSurfaceFormat().format);
   barrier.srcStageMask=vk::PipelineStageFlagBits2::eTransfer;barrier.srcAccessMask=vk::AccessFlagBits2::eTransferWrite;barrier.dstStageMask=vk::PipelineStageFlagBits2::eNone;barrier.dstAccessMask={};barrier.oldLayout=vk::ImageLayout::eTransferDstOptimal;barrier.newLayout=vk::ImageLayout::ePresentSrcKHR;
   cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
   Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);scheduler.Flush(submit);scheduler.Finish();
