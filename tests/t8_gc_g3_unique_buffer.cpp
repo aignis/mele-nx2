@@ -160,6 +160,18 @@ int main() {
         check(b3.Handle() && !b3.mapped_data.empty(), "b3 self-move keeps target");
     }
 
+    // ---- TryMakeBuffer: out reset at entry, populated on success -------------
+    {
+        std::optional<Buffer> out;
+        out.emplace(instance, scheduler, MemoryUsage::DeviceLocal, 0x400000, bda_flags, 4096);
+        const VkResult r = TryMakeBuffer(instance, scheduler, MemoryUsage::DeviceLocal, 0x410000,
+                                         bda_flags, 4096, out);
+        check(r == VK_SUCCESS && out.has_value(), "TryMakeBuffer success");
+        check(out->Handle() && out->buffer.bda_addr != 0, "TryMakeBuffer populated handle/bda");
+        check(out->buffer.bda_addr == device_address(out->Handle()),
+              "TryMakeBuffer bda matches");
+    }
+
     // ---- SlotVector growth >2048 forces Reserve (move) and preserves BDA ------
     {
         Common::SlotVector<Buffer> slots;
