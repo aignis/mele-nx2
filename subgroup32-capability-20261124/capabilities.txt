@@ -1,0 +1,16 @@
+device=llvmpipe (LLVM 20.1.2, 256 bits)
+vendor=65541
+deviceID=0
+driver=104865800
+api=4211006
+subgroupSize=8
+supportedStages=240
+supportedOperations=1791
+VK_EXT_subgroup_size_control=1
+subgroupSizeControl=1
+computeFullSubgroups=1
+minSubgroupSize=8
+maxSubgroupSize=8
+maxComputeWorkgroupSubgroups=32
+requiredSubgroupSizeStages=48
+computeRequiredSize32Supported=0

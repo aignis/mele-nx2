@@ -1,0 +1,11 @@
+[
+  "clang++-19",
+  "-std=c++23",
+  "-stdlib=libc++",
+  "-fexperimental-library",
+  "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+  "/home/icasula/e3-bink-diag-20261124/subgroup32-capability-20261124/query.cpp",
+  "-lvulkan",
+  "-o",
+  "/home/icasula/e3-bink-diag-20261124/subgroup32-capability-20261124/query"
+]
