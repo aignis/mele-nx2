@@ -1,0 +1,12 @@
+[
+    "-std=c++23",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-fms-runtime-lib=dll",
+    "-I",
+    "C:\\VulkanSDK\\1.4.363.0\\Include",
+    "V:\\masseffect\\me1-sw2\\out\\e3-windows-f952-d00-20261124\\test_f952_loader.cpp",
+    "-o",
+    "V:\\masseffect\\me1-sw2\\out\\e3-windows-f952-d00-20261124\\test_f952_loader.exe"
+]

@@ -1,0 +1,885 @@
+// Windows/RTX32 Bink bank_control with:
+//   1. --stop-after d00..d11 (keeps pre-scan 12, alias unions, capture init, full written buffer + Y plane readback/hash)
+//   2. --external-f952 <dir> selector + native f952 PushData (resource.h:132) + strict non-ordinal binding matcher
+//      + SPIR-V OpTypeImage verifier before binding views.
+// Reuses the verified 511-source oracle library and renderer/replay/me1_replay_ablation.cpp without modifying either.
+
+unsigned e3_subgroup = 32;
+bool e3_force_fallback = false;
+unsigned e3_stop = 0;
+
+#define main e3_original_replay_main
+#include "../e3-windows-bank-20261124-0645/renderer/replay/me1_replay_ablation.cpp"
+#undef main
+
+#include "f952_abi_adapter.hpp"
+#include <filesystem>
+
+namespace {
+
+void e3_write(const std::string& n, const void* p, size_t bytes) {
+    std::ofstream f(n, std::ios::binary);
+    f.write(static_cast<const char*>(p), static_cast<std::streamsize>(bytes));
+    f.close();
+    if (!f) throw std::runtime_error("dump write failed: " + n);
+}
+
+// Standard FIPS 180-4 SHA-256 (big-endian message schedule) so resources.tsv
+// digests match Python hashlib.sha256 / sha256sum byte-for-byte.
+std::string e3_fips_sha256_hex(const void* data, size_t len) {
+    static constexpr uint32_t k[64] = {
+        0x428a2f98u, 0x71374491u, 0xb5c0fbcfu, 0xe9b5dba5u, 0x3956c25bu, 0x59f111f1u, 0x923f82a4u, 0xab1c5ed5u,
+        0xd807aa98u, 0x12835b01u, 0x243185beu, 0x550c7dc3u, 0x72be5d74u, 0x80deb1feu, 0x9bdc06a7u, 0xc19bf174u,
+        0xe49b69c1u, 0xefbe4786u, 0x0fc19dc6u, 0x240ca1ccu, 0x2de92c6fu, 0x4a7484aau, 0x5cb0a9dcu, 0x76f988dau,
+        0x983e5152u, 0xa831c66du, 0xb00327c8u, 0xbf597fc7u, 0xc6e00bf3u, 0xd5a79147u, 0x06ca6351u, 0x14292967u,
+        0x27b70a85u, 0x2e1b2138u, 0x4d2c6dfcu, 0x53380d13u, 0x650a7354u, 0x766a0abbu, 0x81c2c92eu, 0x92722c85u,
+        0xa2bfe8a1u, 0xa81a664bu, 0xc24b8b70u, 0xc76c51a3u, 0xd192e819u, 0xd6990624u, 0xf40e3585u, 0x106aa070u,
+        0x19a4c116u, 0x1e376c08u, 0x2748774cu, 0x34b0bcb5u, 0x391c0cb3u, 0x4ed8aa4au, 0x5b9cca4fu, 0x682e6ff3u,
+        0x748f82eeu, 0x78a5636fu, 0x84c87814u, 0x8cc70208u, 0x90befffau, 0xa4506cebu, 0xbef9a3f7u, 0xc67178f2u};
+    uint32_t st[8] = {0x6a09e667u, 0xbb67ae85u, 0x3c6ef372u, 0xa54ff53au,
+                      0x510e527fu, 0x9b05688cu, 0x1f83d9abu, 0x5be0cd19u};
+    auto rotr = [](uint32_t x, unsigned n) { return (x >> n) | (x << (32 - n)); };
+    auto process = [&](const uint8_t* p) {
+        uint32_t w[64];
+        for (int i = 0; i < 16; ++i) {
+            w[i] = (uint32_t(p[i * 4 + 0]) << 24) | (uint32_t(p[i * 4 + 1]) << 16) |
+                   (uint32_t(p[i * 4 + 2]) << 8) | uint32_t(p[i * 4 + 3]);
+        }
+        for (int i = 16; i < 64; ++i) {
+            const uint32_t s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >> 3);
+            const uint32_t s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >> 10);
+            w[i] = w[i - 16] + s0 + w[i - 7] + s1;
+        }
+        uint32_t a = st[0], b = st[1], c = st[2], d = st[3], e = st[4], f = st[5], g = st[6], h = st[7];
+        for (int i = 0; i < 64; ++i) {
+            const uint32_t S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const uint32_t ch = (e & f) ^ ((~e) & g);
+            const uint32_t t1 = h + S1 + ch + k[i] + w[i];
+            const uint32_t S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const uint32_t maj = (a & b) ^ (a & c) ^ (b & c);
+            const uint32_t t2 = S0 + maj;
+            h = g; g = f; f = e; e = d + t1; d = c; c = b; b = a; a = t1 + t2;
+        }
+        st[0] += a; st[1] += b; st[2] += c; st[3] += d; st[4] += e; st[5] += f; st[6] += g; st[7] += h;
+    };
+    const uint8_t* p = static_cast<const uint8_t*>(data);
+    size_t rem = len;
+    while (rem >= 64) { process(p); p += 64; rem -= 64; }
+    uint8_t tail[128]{};
+    if (rem) std::memcpy(tail, p, rem);
+    tail[rem] = 0x80;
+    const size_t total = (rem < 56) ? 64 : 128;
+    const uint64_t bits = static_cast<uint64_t>(len) * 8;
+    for (int i = 0; i < 8; ++i) tail[total - 8 + i] = static_cast<uint8_t>(bits >> (56 - 8 * i));
+    for (size_t off = 0; off < total; off += 64) process(tail + off);
+    std::ostringstream os;
+    os << std::hex << std::setfill('0');
+    for (int i = 0; i < 8; ++i) os << std::setw(8) << st[i];
+    return os.str();
+}
+
+std::string e3_read_text(const std::filesystem::path& p) {
+    std::ifstream in(p, std::ios::binary);
+    if (!in) throw std::runtime_error("cannot open text file: " + p.string());
+    std::ostringstream ss;
+    ss << in.rdbuf();
+    return ss.str();
+}
+
+std::vector<uint32_t> e3_read_spirv(const std::filesystem::path& p) {
+    std::ifstream in(p, std::ios::binary | std::ios::ate);
+    if (!in) throw std::runtime_error("cannot open SPIR-V file: " + p.string());
+    const std::streamoff sz = in.tellg();
+    if (sz <= 0 || (sz % 4) != 0) throw std::runtime_error("invalid SPIR-V size: " + p.string());
+    std::vector<uint32_t> words(static_cast<size_t>(sz / 4));
+    in.seekg(0, std::ios::beg);
+    if (!in.read(reinterpret_cast<char*>(words.data()), sz)) {
+        throw std::runtime_error("cannot read SPIR-V file: " + p.string());
+    }
+    return words;
+}
+
+unsigned parse_dispatch_tag(const std::string& s) {
+    std::string t = s;
+    if (!t.empty() && (t[0] == 'd' || t[0] == 'D')) t = t.substr(1);
+    size_t idx = 0;
+    unsigned v = static_cast<unsigned>(std::stoul(t, &idx, 10));
+    if (idx != t.size() || v > 11u) {
+        throw std::runtime_error("dispatch tag must be d00..d11 (got " + s + ")");
+    }
+    return v;
+}
+
+std::string dispatch_tag_2d(unsigned d) {
+    std::ostringstream os;
+    os << 'd' << std::setw(2) << std::setfill('0') << d;
+    return os.str();
+}
+
+// Execute compute passes 0..e3_stop, optionally replacing `external_dispatch` with
+// the external f952 SPIR-V + metadata package via the strict f952 ABI adapter.
+void record_compute_passes_f952(VkDevice device, VkPhysicalDevice physical, uint32_t queue_family,
+                                VkCommandBuffer command,
+                                const std::vector<ComputeShader>& compute,
+                                const std::vector<DispatchSnapshot>& dispatches,
+                                const Capture& cap, ComputePassResources& res,
+                                int external_dispatch,
+                                const std::vector<uint32_t>* ext_spv,
+                                const f952::F952Metadata* ext_meta,
+                                const f952::SpirvModuleInspection* ext_spv_info,
+                                std::vector<f952::MatchedBinding>* out_ext_matches) {
+    if (external_dispatch < 0) {
+        record_compute_passes(device, physical, queue_family, command, compute, dispatches, cap, res, nullptr);
+        return;
+    }
+
+    if (compute.empty() || dispatches.empty()) return;
+    constexpr VkDeviceSize kMaxComputeBuffer = 256ull * 1024ull * 1024ull;
+    VkPhysicalDeviceProperties push_props{};
+    vkGetPhysicalDeviceProperties(physical, &push_props);
+    const uint32_t oracle_push_size =
+        std::min<uint32_t>(static_cast<uint32_t>(sizeof(gcn_push_data)),
+                           push_props.limits.maxPushConstantsSize);
+    const uint32_t n = static_cast<uint32_t>(dispatches.size());
+
+    // 1. Strict pre-scan over ALL 12 dispatches (identical to oracle bank_control)
+    {
+        std::vector<std::pair<uint64_t, uint64_t>> intervals;
+        const uint64_t align = push_props.limits.minStorageBufferOffsetAlignment;
+        if (!align || (align & (align - 1))) throw std::runtime_error("invalid SSBO alignment");
+        for (uint32_t d = 0; d < n; ++d) {
+            const auto& cs = compute.at(d);
+            std::vector<uint32_t> fb(std::max<size_t>(cs.info.flatbuf_size_dw, 16), 0);
+            if (!gcn_shader_build_flatbuf(cs.handle, dispatches[d].user_data, capture_read_guest,
+                                          const_cast<Capture*>(&cap), fb.data(), fb.size())) {
+                throw std::runtime_error("pre-scan flatbuf unresolved");
+            }
+            for (size_t b = 0; b < cs.buffers.size(); ++b) {
+                if (cs.buffers[b].type == GCN_BUFFER_FLATBUF) continue;
+                if (cs.buffers[b].type != GCN_BUFFER_GUEST) throw std::runtime_error("unsupported compute buffer kind");
+                uint32_t sharp[4]{};
+                gcn_buffer_desc bd{};
+                if (!gcn_shader_fetch_buffer_sharp(cs.handle, uint32_t(b), fb.data(), cs.code_addr, sharp)) {
+                    throw std::runtime_error("pre-scan buffer sharp unresolved");
+                }
+                gcn_decode_buffer(sharp, &bd);
+                if (!bd.valid || !bd.base_address || !bd.size_bytes || bd.size_bytes > kMaxComputeBuffer ||
+                    bd.base_address > UINT64_MAX - bd.size_bytes) {
+                    throw std::runtime_error("invalid/incomplete buffer descriptor");
+                }
+                intervals.emplace_back(bd.base_address & ~(align - 1), bd.base_address + bd.size_bytes);
+            }
+        }
+        std::sort(intervals.begin(), intervals.end());
+        std::vector<std::pair<uint64_t, uint64_t>> merged;
+        for (auto v : intervals) {
+            if (!merged.empty() && v.first < merged.back().second)
+                merged.back().second = std::max(merged.back().second, v.second);
+            else
+                merged.push_back(v);
+        }
+        for (auto [begin, end] : merged) {
+            if (end <= begin || end - begin > kMaxComputeBuffer)
+                throw std::runtime_error("merged buffer range unsupported");
+            const auto guest = cap.read(begin, end - begin);
+            if (guest.size() != end - begin) throw std::runtime_error("merged capture range incomplete");
+            auto buf = make_uploaded_buffer(device, physical, guest.data(), guest.size(),
+                                            VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
+            res.buffers.push_back(buf);
+            res.shared_buffers[begin] = {buf, guest.size()};
+            std::cout << "E3_UNION base=" << begin << " bytes=" << guest.size()
+                      << " alignment=" << align << " sha256="
+                      << sha256_hex(std::string(reinterpret_cast<const char*>(guest.data()), guest.size())) << "\n";
+        }
+    }
+
+    // 2. Descriptor pool sized generously for up to n dispatches
+    VkDescriptorPoolSize pool_sizes[4] = {
+        {VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 64 * n},
+        {VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 16 * n},
+        {VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, 16 * n},
+        {VK_DESCRIPTOR_TYPE_SAMPLER, 16 * n},
+    };
+    VkDescriptorPoolCreateInfo dpi{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
+    dpi.maxSets = n;
+    dpi.poolSizeCount = 4;
+    dpi.pPoolSizes = pool_sizes;
+    vk_check(vkCreateDescriptorPool(device, &dpi, nullptr, &res.pool), "vkCreateDescriptorPool(CS-f952)");
+
+    // 3. Execute dispatches 0..e3_stop
+    for (uint32_t d = 0; d < n; ++d) {
+        if (d > e3_stop) break;
+        const DispatchSnapshot& snap = dispatches[d];
+        const ComputeShader& cs = compute[d];
+
+        std::vector<uint32_t> flatbuf(std::max<size_t>(cs.info.flatbuf_size_dw, 16), 0);
+        if (!gcn_shader_build_flatbuf(cs.handle, snap.user_data, capture_read_guest,
+                                      const_cast<Capture*>(&cap), flatbuf.data(), flatbuf.size())) {
+            throw std::runtime_error("dispatch flatbuf unresolved");
+        }
+
+        if (static_cast<int>(d) != external_dispatch) {
+            // Oracle path for non-external dispatches
+            std::vector<VkDescriptorSetLayoutBinding> dslb;
+            for (const auto& b : cs.buffers)
+                dslb.push_back({b.spirv_binding, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VK_SHADER_STAGE_COMPUTE_BIT, nullptr});
+            for (const auto& im : cs.images)
+                dslb.push_back({im.spirv_binding, im.is_storage ? VK_DESCRIPTOR_TYPE_STORAGE_IMAGE : VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, 1, VK_SHADER_STAGE_COMPUTE_BIT, nullptr});
+            for (const auto& sm : cs.samplers)
+                dslb.push_back({sm.spirv_binding, VK_DESCRIPTOR_TYPE_SAMPLER, 1, VK_SHADER_STAGE_COMPUTE_BIT, nullptr});
+
+            VkDescriptorSetLayoutCreateInfo li{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
+            li.bindingCount = static_cast<uint32_t>(dslb.size());
+            li.pBindings = dslb.empty() ? nullptr : dslb.data();
+            VkDescriptorSetLayout dsl = VK_NULL_HANDLE;
+            vk_check(vkCreateDescriptorSetLayout(device, &li, nullptr, &dsl), "vkCreateDescriptorSetLayout(oracle)");
+            res.set_layouts.push_back(dsl);
+
+            VkPushConstantRange pcr{VK_SHADER_STAGE_COMPUTE_BIT, 0, oracle_push_size};
+            VkPipelineLayoutCreateInfo pli{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
+            pli.setLayoutCount = 1;
+            pli.pSetLayouts = &dsl;
+            pli.pushConstantRangeCount = 1;
+            pli.pPushConstantRanges = &pcr;
+            VkPipelineLayout pl = VK_NULL_HANDLE;
+            vk_check(vkCreatePipelineLayout(device, &pli, nullptr, &pl), "vkCreatePipelineLayout(oracle)");
+            res.pipeline_layouts.push_back(pl);
+
+            const std::vector<uint32_t> fitted = fit_push_block(cs.spirv, oracle_push_size);
+            VkShaderModuleCreateInfo smi{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
+            smi.codeSize = fitted.size() * sizeof(uint32_t);
+            smi.pCode = fitted.data();
+            VkShaderModule smod = VK_NULL_HANDLE;
+            vk_check(vkCreateShaderModule(device, &smi, nullptr, &smod), "vkCreateShaderModule(oracle)");
+            res.modules.push_back(smod);
+
+            VkComputePipelineCreateInfo cpi{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};
+            cpi.stage.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
+            cpi.stage.stage = VK_SHADER_STAGE_COMPUTE_BIT;
+            cpi.stage.module = smod;
+            cpi.stage.pName = "main";
+            cpi.layout = pl;
+            VkPipeline pipe = VK_NULL_HANDLE;
+            vk_check(vkCreateComputePipelines(device, VK_NULL_HANDLE, 1, &cpi, nullptr, &pipe), "vkCreateComputePipelines(oracle)");
+            res.pipelines.push_back(pipe);
+
+            // Bind oracle resources (same as record_compute_passes)
+            gcn_push_data push{};
+            std::vector<VkWriteDescriptorSet> writes;
+            std::vector<VkDescriptorBufferInfo> buffer_infos;
+            std::vector<VkDescriptorImageInfo> image_infos;
+            writes.reserve(cs.buffers.size() + cs.images.size() + cs.samplers.size());
+            buffer_infos.reserve(cs.buffers.size());
+            image_infos.reserve(cs.images.size() + cs.samplers.size());
+
+            for (size_t b = 0; b < cs.buffers.size(); ++b) {
+                const auto& binding = cs.buffers[b];
+                uint32_t vsharp[4]{};
+                gcn_buffer_desc desc{};
+                const bool fetched = gcn_shader_fetch_buffer_sharp(cs.handle, uint32_t(b), flatbuf.data(), cs.code_addr, vsharp);
+                if (fetched) gcn_decode_buffer(vsharp, &desc);
+                VkBufferResource buf{};
+                VkDeviceSize bound_size = 0, descriptor_offset = 0, residual = 0;
+                if (binding.type == GCN_BUFFER_FLATBUF) {
+                    bound_size = flatbuf.size() * sizeof(uint32_t);
+                    buf = make_uploaded_buffer(device, physical, flatbuf.data(), bound_size, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
+                    res.buffers.push_back(buf);
+                } else if (binding.type == GCN_BUFFER_GUEST) {
+                    if (!fetched || !desc.valid || !desc.base_address || !desc.size_bytes)
+                        throw std::runtime_error("dispatch buffer unresolved");
+                    auto sb = res.shared_buffers.upper_bound(desc.base_address);
+                    if (sb == res.shared_buffers.begin()) throw std::runtime_error("guest buffer outside unions");
+                    --sb;
+                    const uint64_t logical_offset = desc.base_address - sb->first;
+                    const uint64_t align = push_props.limits.minStorageBufferOffsetAlignment;
+                    descriptor_offset = logical_offset & ~(align - 1);
+                    residual = logical_offset - descriptor_offset;
+                    buf = sb->second.first;
+                    bound_size = desc.size_bytes;
+                    push.buf_offsets[binding.buffer_slot] = uint8_t(residual);
+                } else {
+                    throw std::runtime_error("unsupported dispatch buffer kind");
+                }
+                push.buf_sizes[binding.buffer_slot] = uint32_t(bound_size);
+                buffer_infos.push_back({buf.buffer, descriptor_offset, bound_size + residual});
+                writes.push_back({VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, VK_NULL_HANDLE,
+                                  binding.spirv_binding, 0, 1, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+                                  nullptr, &buffer_infos.back(), nullptr});
+            }
+            for (size_t im = 0; im < cs.images.size(); ++im) {
+                const auto& binding = cs.images[im];
+                uint32_t tsharp[8]{};
+                gcn_image_desc desc{};
+                if (!gcn_shader_fetch_image_sharp(cs.handle, uint32_t(im), flatbuf.data(), tsharp))
+                    throw std::runtime_error("compute image descriptor unresolved");
+                gcn_decode_image(tsharp, &desc);
+                const uint32_t w = std::clamp(desc.width, 1u, 16384u);
+                const uint32_t h = std::clamp(desc.height, 1u, 16384u);
+                const VkFormat fmt = binding.is_integer ? VK_FORMAT_R32G32B32A32_UINT : VK_FORMAT_R32G32B32A32_SFLOAT;
+                const auto key = std::make_tuple(desc.base_address, w, h, static_cast<int>(fmt));
+                auto si = res.shared_images.find(key);
+                VkImageResource img{};
+                if (si == res.shared_images.end()) {
+                    img = make_image(device, physical, w, h, fmt,
+                                     VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT |
+                                         VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT);
+                    res.shared_images[key] = img;
+                    res.images.push_back(img);
+                    e3_initialize_image(device, physical, command, cap, desc, img, res);
+                } else {
+                    img = si->second;
+                }
+                if (binding.is_storage) res.storage_outputs[desc.base_address] = {img, w, h, fmt, binding.is_integer};
+                image_infos.push_back({VK_NULL_HANDLE, img.view, VK_IMAGE_LAYOUT_GENERAL});
+                writes.push_back({VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, VK_NULL_HANDLE,
+                                  binding.spirv_binding, 0, 1,
+                                  binding.is_storage ? VK_DESCRIPTOR_TYPE_STORAGE_IMAGE : VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE,
+                                  &image_infos.back(), nullptr, nullptr});
+            }
+            for (size_t sm = 0; sm < cs.samplers.size(); ++sm) {
+                const auto& binding = cs.samplers[sm];
+                VkSamplerCreateInfo sci{VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};
+                sci.magFilter = VK_FILTER_NEAREST;
+                sci.minFilter = VK_FILTER_NEAREST;
+                sci.mipmapMode = VK_SAMPLER_MIPMAP_MODE_NEAREST;
+                sci.addressModeU = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+                sci.addressModeV = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+                sci.addressModeW = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+                VkSampler sampler = VK_NULL_HANDLE;
+                vk_check(vkCreateSampler(device, &sci, nullptr, &sampler), "vkCreateSampler(oracle)");
+                res.samplers.push_back(sampler);
+                image_infos.push_back({sampler, VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED});
+                writes.push_back({VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, VK_NULL_HANDLE,
+                                  binding.spirv_binding, 0, 1, VK_DESCRIPTOR_TYPE_SAMPLER,
+                                  &image_infos.back(), nullptr, nullptr});
+            }
+
+            VkDescriptorSetAllocateInfo dsai{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO};
+            dsai.descriptorPool = res.pool;
+            dsai.descriptorSetCount = 1;
+            dsai.pSetLayouts = &dsl;
+            VkDescriptorSet set = VK_NULL_HANDLE;
+            vk_check(vkAllocateDescriptorSets(device, &dsai, &set), "vkAllocateDescriptorSets(oracle)");
+            for (auto& w : writes) w.dstSet = set;
+            if (!writes.empty()) vkUpdateDescriptorSets(device, uint32_t(writes.size()), writes.data(), 0, nullptr);
+            vkCmdBindPipeline(command, VK_PIPELINE_BIND_POINT_COMPUTE, pipe);
+            vkCmdBindDescriptorSets(command, VK_PIPELINE_BIND_POINT_COMPUTE, pl, 0, 1, &set, 0, nullptr);
+            vkCmdPushConstants(command, pl, VK_SHADER_STAGE_COMPUTE_BIT, 0, oracle_push_size, &push);
+            vkCmdDispatch(command, snap.dims[0], snap.dims[1], snap.dims[2]);
+        } else {
+            // External f952 path for `external_dispatch`
+            if (!ext_spv || !ext_meta || !ext_spv_info) {
+                throw std::runtime_error("f952 external module state missing");
+            }
+            if (ext_meta->code_addr && *ext_meta->code_addr != snap.code_addr) {
+                throw std::runtime_error("f952 runtime_info.code_addr mismatch with PM4 snapshot");
+            }
+            if (ext_meta->subgroup_size && *ext_meta->subgroup_size != e3_subgroup) {
+                throw std::runtime_error("f952 runtime_info.subgroup_size mismatch with device");
+            }
+            if (ext_meta->expected_user_data) {
+                for (size_t u = 0; u < f952::kNumUserDataRegs; ++u) {
+                    if ((*ext_meta->expected_user_data)[u] != snap.user_data[u]) {
+                        throw std::runtime_error("f952 runtime_info.user_data mismatch at reg " + std::to_string(u));
+                    }
+                }
+            }
+
+            // Build BankResourceCatalog from bank's pre-scan + PM4 snapshot (zero ordinal assumptions)
+            f952::BankResourceCatalog catalog;
+            catalog.flatbuf_words = flatbuf;
+            const uint64_t align = push_props.limits.minStorageBufferOffsetAlignment;
+
+            for (size_t b = 0; b < cs.buffers.size(); ++b) {
+                const auto& bb = cs.buffers[b];
+                if (bb.type != GCN_BUFFER_GUEST) continue;
+                uint32_t vsharp[4]{};
+                gcn_buffer_desc desc{};
+                if (!gcn_shader_fetch_buffer_sharp(cs.handle, uint32_t(b), flatbuf.data(), cs.code_addr, vsharp))
+                    throw std::runtime_error("f952 catalog buffer sharp unresolved");
+                gcn_decode_buffer(vsharp, &desc);
+                auto sb = res.shared_buffers.upper_bound(desc.base_address);
+                if (sb == res.shared_buffers.begin()) throw std::runtime_error("f952 catalog buffer outside unions");
+                --sb;
+                const uint64_t logical_offset = desc.base_address - sb->first;
+                if (logical_offset > sb->second.second || desc.size_bytes > sb->second.second - logical_offset)
+                    throw std::runtime_error("f952 catalog logical buffer outside union");
+                const uint64_t descriptor_offset = logical_offset & ~(align - 1);
+                const uint32_t residual = static_cast<uint32_t>(logical_offset - descriptor_offset);
+
+                f952::BankBufferEntry entry{};
+                entry.guest_va = desc.base_address;
+                entry.size_bytes = desc.size_bytes;
+                entry.access = bb.is_written ? f952::AccessMode::ReadWrite : f952::AccessMode::Read;
+                entry.format = "RAW";
+                entry.union_base = sb->first;
+                entry.descriptor_offset = descriptor_offset;
+                entry.residual = residual;
+                entry.vk_buffer = sb->second.first.buffer;
+                catalog.buffers.push_back(entry);
+            }
+
+            for (size_t im = 0; im < cs.images.size(); ++im) {
+                const auto& ib = cs.images[im];
+                uint32_t tsharp[8]{};
+                gcn_image_desc desc{};
+                if (!gcn_shader_fetch_image_sharp(cs.handle, uint32_t(im), flatbuf.data(), tsharp))
+                    throw std::runtime_error("f952 catalog image sharp unresolved");
+                gcn_decode_image(tsharp, &desc);
+                const uint32_t w = std::clamp(desc.width, 1u, 16384u);
+                const uint32_t h = std::clamp(desc.height, 1u, 16384u);
+                const VkFormat fmt = ib.is_integer ? VK_FORMAT_R32G32B32A32_UINT : VK_FORMAT_R32G32B32A32_SFLOAT;
+                const auto key = std::make_tuple(desc.base_address, w, h, static_cast<int>(fmt));
+                auto si = res.shared_images.find(key);
+                VkImageResource img{};
+                if (si == res.shared_images.end()) {
+                    img = make_image(device, physical, w, h, fmt,
+                                     VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT |
+                                         VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT);
+                    res.shared_images[key] = img;
+                    res.images.push_back(img);
+                    e3_initialize_image(device, physical, command, cap, desc, img, res);
+                } else {
+                    img = si->second;
+                }
+                if (ib.is_storage) res.storage_outputs[desc.base_address] = {img, w, h, fmt, ib.is_integer};
+
+                const uint32_t channels = desc.data_format == 1 ? 1u : (desc.data_format == 3 ? 2u : 4u);
+                const uint64_t padded_h = (desc.tiling_index == 13) ? ((desc.height + 7ull) & ~7ull) : desc.height;
+                f952::BankImageEntry entry{};
+                entry.guest_va = desc.base_address;
+                entry.size_bytes = uint64_t(desc.pitch) * padded_h * channels;
+                entry.logical_bytes = uint64_t(desc.width) * desc.height * channels;
+                entry.access = ib.is_storage ? f952::AccessMode::ReadWrite : f952::AccessMode::Read;
+                entry.format = f952::canonical_image_format_from_gcn(desc.data_format, desc.num_format);
+                entry.width = desc.width;
+                entry.height = desc.height;
+                entry.pitch = desc.pitch;
+                entry.data_format = desc.data_format;
+                entry.num_format = desc.num_format;
+                entry.tiling_index = desc.tiling_index;
+                entry.vk_image = img.image;
+                entry.vk_view = img.view;
+                entry.vk_format = fmt;
+                catalog.images.push_back(entry);
+            }
+
+            for (size_t sm = 0; sm < cs.samplers.size(); ++sm) {
+                VkSamplerCreateInfo sci{VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO};
+                sci.magFilter = VK_FILTER_NEAREST;
+                sci.minFilter = VK_FILTER_NEAREST;
+                sci.mipmapMode = VK_SAMPLER_MIPMAP_MODE_NEAREST;
+                sci.addressModeU = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+                sci.addressModeV = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+                sci.addressModeW = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+                VkSampler sampler = VK_NULL_HANDLE;
+                vk_check(vkCreateSampler(device, &sci, nullptr, &sampler), "vkCreateSampler(f952)");
+                res.samplers.push_back(sampler);
+                catalog.samplers.push_back({f952::AccessMode::Read, "SAMPLER", sampler});
+            }
+
+            // Strict non-ordinal matching + SPIR-V OpTypeImage verification BEFORE binding views
+            const auto matched = f952::match_f952_bindings(*ext_meta, *ext_spv_info, catalog);
+            if (out_ext_matches) *out_ext_matches = matched;
+
+            // Create descriptor set layout, pipeline layout (native f952 PushData size!), pipeline
+            std::vector<VkDescriptorSetLayoutBinding> dslb;
+            for (const auto& [b_id, b_decl] : ext_spv_info->set0_bindings) {
+                dslb.push_back({b_id, b_decl.descriptor_type, 1, VK_SHADER_STAGE_COMPUTE_BIT, nullptr});
+            }
+            VkDescriptorSetLayoutCreateInfo li{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
+            li.bindingCount = static_cast<uint32_t>(dslb.size());
+            li.pBindings = dslb.empty() ? nullptr : dslb.data();
+            VkDescriptorSetLayout dsl = VK_NULL_HANDLE;
+            vk_check(vkCreateDescriptorSetLayout(device, &li, nullptr, &dsl), "vkCreateDescriptorSetLayout(f952)");
+            res.set_layouts.push_back(dsl);
+
+            VkPushConstantRange pcr{VK_SHADER_STAGE_COMPUTE_BIT, 0, ext_meta->push_data_size};
+            VkPipelineLayoutCreateInfo pli{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
+            pli.setLayoutCount = 1;
+            pli.pSetLayouts = &dsl;
+            pli.pushConstantRangeCount = 1;
+            pli.pPushConstantRanges = &pcr;
+            VkPipelineLayout pl = VK_NULL_HANDLE;
+            vk_check(vkCreatePipelineLayout(device, &pli, nullptr, &pl), "vkCreatePipelineLayout(f952)");
+            res.pipeline_layouts.push_back(pl);
+
+            VkShaderModuleCreateInfo smi{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
+            smi.codeSize = ext_spv->size() * sizeof(uint32_t);
+            smi.pCode = ext_spv->data();
+            VkShaderModule smod = VK_NULL_HANDLE;
+            vk_check(vkCreateShaderModule(device, &smi, nullptr, &smod), "vkCreateShaderModule(f952)");
+            res.modules.push_back(smod);
+
+            VkComputePipelineCreateInfo cpi{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};
+            cpi.stage.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
+            cpi.stage.stage = VK_SHADER_STAGE_COMPUTE_BIT;
+            cpi.stage.module = smod;
+            cpi.stage.pName = "main";
+            cpi.layout = pl;
+            VkPipeline pipe = VK_NULL_HANDLE;
+            vk_check(vkCreateComputePipelines(device, VK_NULL_HANDLE, 1, &cpi, nullptr, &pipe), "vkCreateComputePipelines(f952)");
+            res.pipelines.push_back(pipe);
+
+            // Build native f952 PushData + descriptor writes
+            std::vector<std::pair<uint32_t, uint32_t>> buf_slot_residuals;
+            std::vector<VkWriteDescriptorSet> writes;
+            std::vector<VkDescriptorBufferInfo> buffer_infos;
+            std::vector<VkDescriptorImageInfo> image_infos;
+            writes.reserve(matched.size());
+            buffer_infos.reserve(matched.size());
+            image_infos.reserve(matched.size());
+
+            for (const auto& m : matched) {
+                if (m.is_flatbuf) {
+                    const VkDeviceSize fb_bytes = flatbuf.size() * sizeof(uint32_t);
+                    auto fb_buf = make_uploaded_buffer(device, physical, flatbuf.data(), fb_bytes,
+                                                       VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
+                    res.buffers.push_back(fb_buf);
+                    if (m.spec.buffer_slot) buf_slot_residuals.push_back({*m.spec.buffer_slot, 0u});
+                    buffer_infos.push_back({fb_buf.buffer, 0, fb_bytes});
+                    writes.push_back({VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, VK_NULL_HANDLE,
+                                      m.spec.spirv_binding, 0, 1, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+                                      nullptr, &buffer_infos.back(), nullptr});
+                } else if (m.buffer) {
+                    if (m.spec.buffer_slot) buf_slot_residuals.push_back({*m.spec.buffer_slot, m.buffer->residual});
+                    buffer_infos.push_back({m.buffer->vk_buffer, m.buffer->descriptor_offset,
+                                            m.buffer->size_bytes + m.buffer->residual});
+                    writes.push_back({VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, VK_NULL_HANDLE,
+                                      m.spec.spirv_binding, 0, 1, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,
+                                      nullptr, &buffer_infos.back(), nullptr});
+                    std::cout << "E3_F952_BIND_BUFFER dispatch=" << d << " spv_binding=" << m.spec.spirv_binding
+                              << " guest=" << m.buffer->guest_va << " bytes=" << m.buffer->size_bytes
+                              << " access=" << f952::access_mode_name(m.spec.access)
+                              << " offset=" << m.buffer->descriptor_offset << " residual=" << m.buffer->residual << "\n";
+                } else if (m.image) {
+                    if (m.image_decision->strategy != f952::ImageViewStrategy::WidenedRgba32Uint) {
+                        throw std::runtime_error("f952 native non-widened view requested for binding " +
+                                                 std::to_string(m.spec.spirv_binding) + ": " +
+                                                 m.image_decision->justification +
+                                                 " (requires dedicated native-format image backing)");
+                    }
+                    std::cout << "E3_F952_BIND_IMAGE dispatch=" << d << " spv_binding=" << m.spec.spirv_binding
+                              << " guest=" << m.image->guest_va << " format=" << m.image->format
+                              << " view=RGBA32_UINT justification=\"" << m.image_decision->justification << "\"\n";
+                    image_infos.push_back({VK_NULL_HANDLE, m.image->vk_view, VK_IMAGE_LAYOUT_GENERAL});
+                    writes.push_back({VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, VK_NULL_HANDLE,
+                                      m.spec.spirv_binding, 0, 1,
+                                      m.spec.kind == f952::ResourceKind::StorageImage
+                                          ? VK_DESCRIPTOR_TYPE_STORAGE_IMAGE
+                                          : VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE,
+                                      &image_infos.back(), nullptr, nullptr});
+                } else if (m.sampler) {
+                    image_infos.push_back({m.sampler->vk_sampler, VK_NULL_HANDLE, VK_IMAGE_LAYOUT_UNDEFINED});
+                    writes.push_back({VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET, nullptr, VK_NULL_HANDLE,
+                                      m.spec.spirv_binding, 0, 1, VK_DESCRIPTOR_TYPE_SAMPLER,
+                                      &image_infos.back(), nullptr, nullptr});
+                }
+            }
+
+            std::array<uint32_t, f952::kNumUserDataRegs> ud{};
+            std::memcpy(ud.data(), snap.user_data, sizeof(ud));
+            const f952::PushData f952_push =
+                f952::build_f952_push_data(ud, ext_meta->ud_mask, buf_slot_residuals);
+
+            VkDescriptorSetAllocateInfo dsai{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO};
+            dsai.descriptorPool = res.pool;
+            dsai.descriptorSetCount = 1;
+            dsai.pSetLayouts = &dsl;
+            VkDescriptorSet set = VK_NULL_HANDLE;
+            vk_check(vkAllocateDescriptorSets(device, &dsai, &set), "vkAllocateDescriptorSets(f952)");
+            for (auto& w : writes) w.dstSet = set;
+            if (!writes.empty()) vkUpdateDescriptorSets(device, uint32_t(writes.size()), writes.data(), 0, nullptr);
+            vkCmdBindPipeline(command, VK_PIPELINE_BIND_POINT_COMPUTE, pipe);
+            vkCmdBindDescriptorSets(command, VK_PIPELINE_BIND_POINT_COMPUTE, pl, 0, 1, &set, 0, nullptr);
+            vkCmdPushConstants(command, pl, VK_SHADER_STAGE_COMPUTE_BIT, 0, ext_meta->push_data_size, &f952_push);
+            vkCmdDispatch(command, snap.dims[0], snap.dims[1], snap.dims[2]);
+            std::cout << "E3_F952_DISPATCH dispatch=" << d << " push_bytes=" << ext_meta->push_data_size
+                      << " ud_mask=0x" << std::hex << ext_meta->ud_mask << std::dec
+                      << " dims=(" << snap.dims[0] << "," << snap.dims[1] << "," << snap.dims[2] << ")\n";
+        }
+
+        VkMemoryBarrier mb{VK_STRUCTURE_TYPE_MEMORY_BARRIER};
+        mb.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
+        mb.dstAccessMask = VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT;
+        vkCmdPipelineBarrier(command, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, 0, 1, &mb, 0, nullptr, 0, nullptr);
+    }
+}
+
+} // namespace
+
+int main(int argc, char** argv) {
+    try {
+        std::string capture_path;
+        unsigned stop = 0;
+        std::string external_dir;
+        unsigned external_dispatch = 0;
+        std::string spirv_val = "C:/VulkanSDK/1.4.363.0/Bin/spirv-val.exe";
+
+        for (int i = 1; i < argc; ++i) {
+            const std::string arg = argv[i];
+            if (arg == "--capture" && i + 1 < argc) {
+                capture_path = argv[++i];
+            } else if (arg == "--stop-after" && i + 1 < argc) {
+                stop = parse_dispatch_tag(argv[++i]);
+            } else if (arg == "--external-f952" && i + 1 < argc) {
+                external_dir = argv[++i];
+            } else if (arg == "--external-dispatch" && i + 1 < argc) {
+                external_dispatch = parse_dispatch_tag(argv[++i]);
+            } else if (arg == "--spirv-val" && i + 1 < argc) {
+                spirv_val = argv[++i];
+            } else if (!arg.empty() && arg[0] != '-' && capture_path.empty()) {
+                capture_path = arg;
+            } else {
+                throw std::runtime_error("unknown or incomplete argument: " + arg);
+            }
+        }
+        if (capture_path.empty()) {
+            std::cerr << "Usage: bank_f952_d00 <capture.me1cap> [--stop-after d00..d11] "
+                         "[--external-f952 <dir>] [--external-dispatch d00..d11]\n";
+            return 2;
+        }
+        if (!external_dir.empty() && external_dispatch > stop) {
+            throw std::runtime_error("--external-dispatch exceeds --stop-after");
+        }
+
+        e3_stop = stop;
+        e3_force_fallback = false;
+
+        Capture cap(capture_path);
+        Stats stats;
+        ReplayState state;
+        state.max_draws = 1;
+        state.regs[0xa202] = 0x10;
+        for (const auto& s : cap.submits) process_dcb(cap.dwords(s.dcb, s.dcb_bytes), stats, state);
+        if (state.dispatches.size() < 12) {
+            throw std::runtime_error("capture has fewer than 12 compute dispatches");
+        }
+        state.dispatches.resize(12);
+
+        VkContext ctx;
+        create_vk_context(ctx);
+        e3_active_ctx = &ctx;
+        VkPhysicalDeviceSubgroupProperties sg{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBGROUP_PROPERTIES};
+        VkPhysicalDeviceProperties2 props{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2};
+        props.pNext = &sg;
+        vkGetPhysicalDeviceProperties2(ctx.physical, &props);
+        e3_subgroup = sg.subgroupSize;
+
+        std::cout << "E3_DEVICE " << props.properties.deviceName
+                  << " vendor=" << props.properties.vendorID
+                  << " device=" << props.properties.deviceID
+                  << " driver=" << props.properties.driverVersion
+                  << " subgroup=" << e3_subgroup
+                  << " stop=" << dispatch_tag_2d(stop)
+                  << " mode=" << (external_dir.empty() ? "oracle" : "external-f952")
+                  << " cache=NONE\n";
+
+        // Translate all 12 oracle compute shaders (required for pre-scan 12 + non-external dispatches)
+        std::vector<ComputeShader> cs;
+        cs.reserve(12);
+        for (unsigned i = 0; i < 12; ++i) {
+            auto m = translate_cs(cap, state.dispatches[i], "d" + std::to_string(i), nullptr, false);
+            const std::string name = "module-d" + std::to_string(i) + ".spv";
+            const auto fitted = fit_push_block(
+                m.spirv, std::min<uint32_t>(sizeof(gcn_push_data), props.properties.limits.maxPushConstantsSize));
+            e3_write("raw-" + name, m.spirv.data(), m.spirv.size() * 4);
+            e3_write(name, fitted.data(), fitted.size() * 4);
+            const std::string cmd = "\"" + spirv_val + "\" --target-env vulkan1.3 " + name +
+                                    " > val-d" + std::to_string(i) + ".log 2>&1";
+            const int v = std::system(cmd.c_str());
+            if (v != 0) {
+                std::cerr << "E3_VALIDATION_REJECT d=" << i << " status=" << v << "\n";
+                return 12;
+            }
+            cs.push_back(std::move(m));
+        }
+
+        // Optional external f952 package load + validation
+        std::vector<uint32_t> ext_spv;
+        f952::F952Metadata ext_meta;
+        f952::SpirvModuleInspection ext_spv_info;
+        int ext_idx = -1;
+        if (!external_dir.empty()) {
+            const std::string tag = dispatch_tag_2d(external_dispatch);
+            const std::filesystem::path dir(external_dir);
+            const std::filesystem::path spv_path = dir / (tag + "_f952.spv");
+            const std::filesystem::path meta_path = dir / (tag + "_metadata.json");
+            ext_spv = e3_read_spirv(spv_path);
+            ext_meta = f952::parse_f952_metadata(e3_read_text(meta_path));
+            ext_spv_info = f952::inspect_spirv_module(ext_spv);
+
+            const std::string copy_spv = "external-" + tag + "_f952.spv";
+            e3_write(copy_spv, ext_spv.data(), ext_spv.size() * 4);
+            const std::string cmd = "\"" + spirv_val + "\" --target-env vulkan1.3 " + copy_spv +
+                                    " > val-external-" + tag + ".log 2>&1";
+            const int v = std::system(cmd.c_str());
+            if (v != 0) {
+                std::cerr << "E3_EXTERNAL_VALIDATION_REJECT dispatch=" << tag << " status=" << v << "\n";
+                return 13;
+            }
+            ext_idx = static_cast<int>(external_dispatch);
+        }
+
+        ComputePassResources res;
+        struct Cleanup {
+            VkDevice device;
+            ComputePassResources& res;
+            std::vector<ComputeShader>& cs;
+            ~Cleanup() {
+                vkDeviceWaitIdle(device);
+                res.destroy(device);
+                for (auto& m : cs) {
+                    if (m.handle) {
+                        gcn_shader_destroy(m.handle);
+                        m.handle = nullptr;
+                    }
+                }
+                for (auto& c : g_upload_pool.chunks) {
+                    if (c.mapped) vkUnmapMemory(device, c.memory);
+                    if (c.memory) vkFreeMemory(device, c.memory, nullptr);
+                }
+                g_upload_pool.chunks.clear();
+                g_upload_pool.device = VK_NULL_HANDLE;
+            }
+        } cleanup{ctx.device, res, cs};
+
+        VkCommandBuffer cmd{};
+        VkCommandBufferAllocateInfo ai{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
+        ai.commandPool = ctx.command_pool;
+        ai.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+        ai.commandBufferCount = 1;
+        vk_check(vkAllocateCommandBuffers(ctx.device, &ai, &cmd), "allocate");
+        VkCommandBufferBeginInfo bi{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
+        bi.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+        vk_check(vkBeginCommandBuffer(cmd, &bi), "begin");
+
+        std::vector<f952::MatchedBinding> ext_matches;
+        record_compute_passes_f952(ctx.device, ctx.physical, ctx.queue_family, cmd, cs, state.dispatches,
+                                   cap, res, ext_idx,
+                                   ext_idx >= 0 ? &ext_spv : nullptr,
+                                   ext_idx >= 0 ? &ext_meta : nullptr,
+                                   ext_idx >= 0 ? &ext_spv_info : nullptr,
+                                   &ext_matches);
+
+        VkMemoryBarrier mb{VK_STRUCTURE_TYPE_MEMORY_BARRIER};
+        mb.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
+        mb.dstAccessMask = VK_ACCESS_HOST_READ_BIT;
+        vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, VK_PIPELINE_STAGE_HOST_BIT,
+                             0, 1, &mb, 0, nullptr, 0, nullptr);
+        vk_check(vkEndCommandBuffer(cmd), "end");
+        VkSubmitInfo si{VK_STRUCTURE_TYPE_SUBMIT_INFO};
+        si.commandBufferCount = 1;
+        si.pCommandBuffers = &cmd;
+        vk_check(vkQueueSubmit(ctx.queue, 1, &si, VK_NULL_HANDLE), "submit");
+        vk_check(vkQueueWaitIdle(ctx.queue), "wait");
+        std::cout << "E3_GPU_DONE\n";
+
+        // Readback + SHA-256 of ALL written buffers of `stop` and ALL written planes (including full Y plane)
+        std::ofstream meta("resources.tsv");
+        meta << "kind\tfile\tbase\tbytes\twidth\theight\tpitch\textent_w\textent_h\tchannels\tdfmt\tnfmt\tstage\tbinding\tsha256\n";
+
+        const auto& last = cs.at(stop);
+        std::vector<uint32_t> fb(std::max<size_t>(last.info.flatbuf_size_dw, 16), 0);
+        if (!gcn_shader_build_flatbuf(last.handle, state.dispatches.at(stop).user_data,
+                                      capture_read_guest, &cap, fb.data(), fb.size())) {
+            throw std::runtime_error("flatbuf incomplete");
+        }
+        for (unsigned b = 0; b < last.buffers.size(); ++b) {
+            if (!last.buffers[b].is_written) continue;
+            if (last.buffers[b].type != GCN_BUFFER_GUEST) {
+                throw std::runtime_error("written non-guest buffer not covered");
+            }
+            uint32_t sharp[4]{};
+            gcn_buffer_desc desc{};
+            if (!gcn_shader_fetch_buffer_sharp(last.handle, b, fb.data(), last.code_addr, sharp)) {
+                throw std::runtime_error("buffer sharp missing");
+            }
+            gcn_decode_buffer(sharp, &desc);
+            auto it = res.shared_buffers.upper_bound(desc.base_address);
+            if (it == res.shared_buffers.begin()) throw std::runtime_error("no containing union");
+            --it;
+            const uint64_t delta = desc.base_address - it->first;
+            if (!desc.valid || delta > it->second.second || desc.size_bytes > it->second.second - delta) {
+                throw std::runtime_error("full descriptor buffer not covered");
+            }
+            auto ptr = e3_mapped.find(it->second.first.buffer);
+            if (ptr == e3_mapped.end()) throw std::runtime_error("unmapped buffer");
+            const uint8_t* data = ptr->second + delta;
+            const std::string digest = e3_fips_sha256_hex(data, desc.size_bytes);
+            const std::string name = "buffer-b" + std::to_string(b) + ".bin";
+            e3_write(name, data, desc.size_bytes);
+            meta << "buffer\t" << name << "\t" << desc.base_address << "\t" << desc.size_bytes
+                 << "\t0\t0\t0\t0\t0\t0\t" << unsigned(desc.data_format) << "\t" << unsigned(desc.num_format)
+                 << "\t" << stop << "\t" << b << "\t" << digest << "\n";
+        }
+
+        std::map<uint64_t, gcn_image_desc> image_meta;
+        for (unsigned d = 0; d < cs.size(); ++d) {
+            auto& m = cs[d];
+            std::vector<uint32_t> flat(std::max<size_t>(m.info.flatbuf_size_dw, 16), 0);
+            if (!gcn_shader_build_flatbuf(m.handle, state.dispatches[d].user_data,
+                                          capture_read_guest, &cap, flat.data(), flat.size())) {
+                throw std::runtime_error("image flatbuf incomplete");
+            }
+            for (unsigned j = 0; j < m.images.size(); ++j) {
+                if (!m.images[j].is_storage) continue;
+                uint32_t sharp[8]{};
+                gcn_image_desc desc{};
+                if (!gcn_shader_fetch_image_sharp(m.handle, j, flat.data(), sharp)) {
+                    throw std::runtime_error("image sharp missing");
+                }
+                gcn_decode_image(sharp, &desc);
+                image_meta[desc.base_address] = desc;
+            }
+        }
+
+        for (auto& kv : res.storage_outputs) {
+            const auto& desc = image_meta.at(kv.first);
+            const auto& out = kv.second;
+            const auto pixels = read_compute_uint_image(ctx.device, ctx.physical, ctx.queue, ctx.command_pool, out);
+            const unsigned channels = desc.data_format == 1 ? 1u : (desc.data_format == 3 ? 2u : 0u);
+            if (!channels || out.width < desc.width || out.height < desc.height || desc.pitch < desc.width) {
+                throw std::runtime_error("uncovered plane shape/format");
+            }
+            std::vector<uint8_t> bytes(size_t(desc.width) * desc.height * channels);
+            std::vector<uint32_t> raw(size_t(desc.width) * desc.height * channels);
+            for (unsigned y = 0; y < desc.height; ++y) {
+                for (unsigned x = 0; x < desc.width; ++x) {
+                    for (unsigned c = 0; c < channels; ++c) {
+                        const auto v = pixels[(size_t(y) * out.width + x) * 4 + c];
+                        const auto at = (size_t(y) * desc.width + x) * channels + c;
+                        raw[at] = v;
+                        bytes[at] = uint8_t(std::min(v, 255u));
+                    }
+                }
+            }
+            const std::string digest8 = e3_fips_sha256_hex(bytes.data(), bytes.size());
+            const std::string digest32 = e3_fips_sha256_hex(raw.data(), raw.size() * 4);
+            std::string name = "plane-" + std::to_string(kv.first) + ".bin";
+            e3_write(name, bytes.data(), bytes.size());
+            meta << "plane\t" << name << "\t" << kv.first << "\t" << bytes.size()
+                 << "\t" << desc.width << "\t" << desc.height << "\t" << desc.pitch
+                 << "\t" << out.width << "\t" << out.height << "\t" << channels
+                 << "\t" << unsigned(desc.data_format) << "\t" << unsigned(desc.num_format)
+                 << "\t" << stop << "\t0\t" << digest8 << "\n";
+
+            name = "plane32-" + std::to_string(kv.first) + ".bin";
+            e3_write(name, raw.data(), raw.size() * 4);
+            meta << "plane32\t" << name << "\t" << kv.first << "\t" << (raw.size() * 4)
+                 << "\t" << desc.width << "\t" << desc.height << "\t" << desc.pitch
+                 << "\t" << out.width << "\t" << out.height << "\t" << channels
+                 << "\t" << unsigned(desc.data_format) << "\t" << unsigned(desc.num_format)
+                 << "\t" << stop << "\t0\t" << digest32 << "\n";
+        }
+        meta.close();
+        if (!meta) throw std::runtime_error("metadata write failed");
+        vkFreeCommandBuffers(ctx.device, ctx.command_pool, 1, &cmd);
+        std::cout << "E3_COMPLETE\n";
+        return 0;
+    } catch (const std::exception& e) {
+        std::cerr << "E3_EXCEPTION " << e.what() << "\n";
+        return 20;
+    }
+}

@@ -1,0 +1,11 @@
+PASS_UNIT push_data_native_layout_120B
+PASS_UNIT non_ordinal_guest_va_match_and_widened_view
+PASS_UNIT explicit_spirv_r8ui_selects_native_view
+PASS_NEGATIVE reject_missing_guest_va -> f952 missing buffer binding 0 for (guest_va=0x4f200010, size_bytes=1152, access=read, format=RAW)
+PASS_NEGATIVE reject_ambiguous_buffer -> f952 ambiguous buffer binding 0 (2 distinct candidates) for guest_va=0x4f200000
+PASS_NEGATIVE reject_incompatible_access -> f952 missing buffer binding 0 for (guest_va=0x4f200000, size_bytes=1152, access=write, format=RAW)
+PASS_NEGATIVE reject_incompatible_metadata_format -> f952 missing image binding 2 for (guest_va=0x56e3ae00, size_bytes=4700160, access=read, format=RG8_UINT)
+PASS_NEGATIVE reject_incompatible_spirv_sampled_type -> f952 SPIR-V SampledType mismatch at binding 2: shader declares f32 but bank image is R8_UINT (VUID-vkCmdDispatch-format-07753)
+PASS_NEGATIVE reject_incompatible_spirv_image_format -> f952 SPIR-V declares Rg8ui but bank image is R8_UINT
+PASS_NEGATIVE reject_push_offset_overflow -> f952 PushData::AddOffset residual >= 256: 256
+ALL_F952_LOADER_TESTS_PASS (10/10)

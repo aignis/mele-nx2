@@ -1,0 +1,8 @@
+# Build bank_f952_d00.exe and test_f952_loader.exe in isolated output directory
+powershell -ExecutionPolicy Bypass -File V:\masseffect\me1-sw2\out\e3-windows-f952-d00-20261124\build_f952_d00.ps1
+
+# Run unit/negative f952 loader tests + oracle d00 A/A + CLI negative test
+python V:\masseffect\me1-sw2\out\e3-windows-f952-d00-20261124\run_d00_prep.py
+
+# Example invocation once E2 delivers C:\Users\halco\e2-f952-bink-20261124\d00\ (d00_f952.spv + d00_metadata.json):
+V:\masseffect\me1-sw2\out\e3-windows-f952-d00-20261124\bank_f952_d00.exe V:\masseffect\me1-sw2\out\e3-windows-bank-20261124-0645\generic-flip_001.me1cap --stop-after d00 --external-f952 C:\Users\halco\e2-f952-bink-20261124\d00
