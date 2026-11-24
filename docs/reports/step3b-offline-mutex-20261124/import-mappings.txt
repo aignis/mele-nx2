@@ -1,0 +1,6 @@
+INPUT /home/icasula/e1-step3b-evidence/game-gate/artifacts/out/codex-imports/final/import_map.c
+18:     {UINT64_C(0x1cf4990), UINT64_C(0x259abd8), 691, 0, "tn3VlD0hG60", "tn3VlD0hG60#3#F", "scePthreadMutexUnlock", "_shim_scePthreadMutexUnlock"},
+35:     {UINT64_C(0x1cf4aa0), UINT64_C(0x259ac60), 688, 0, "9UK1vLZQft4", "9UK1vLZQft4#3#F", "scePthreadMutexLock", "_shim_scePthreadMutexLock"},
+90:     {UINT64_C(0x1cf4e10), UINT64_C(0x259ae18), 696, 0, "aI+OeCz8xrQ", "aI+OeCz8xrQ#3#F", "scePthreadSelf", "_shim_scePthreadSelf"},
+347:     {UINT64_C(0x1cf5e20), UINT64_C(0x259b620), 671, 0, "WKAXJ4XBPQ4", "WKAXJ4XBPQ4#3#F", "scePthreadCondWait", "_shim_scePthreadCondWait"},
+413:     {UINT64_C(0x1cf6240), UINT64_C(0x259b830), 666, 0, "JGgj7Uvrl+A", "JGgj7Uvrl+A#3#F", "scePthreadCondBroadcast", "_shim_scePthreadCondBroadcast"},

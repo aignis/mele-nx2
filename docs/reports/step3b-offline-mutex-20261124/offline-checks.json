@@ -1,0 +1,23 @@
+{
+  "guest_opcode_checks": {
+    "0x60b300": "488b07c3",
+    "0x60b315": "f0480fb117",
+    "0x60b31a": "0f94c2",
+    "0x60b330": "488737",
+    "0x60b916": "4c8d7710",
+    "0x60ba68": "e8b3a36e01",
+    "0x60b83a": "ff4b18",
+    "0x60b845": "e8e6faffff",
+    "0x60b862": "e8d9a96e01"
+  },
+  "global_object_reference_count": 26,
+  "direct_calls": {
+    "0x60b790": 5,
+    "0x60baf0": 9,
+    "0x60b830": 11,
+    "0x60b880": 1
+  },
+  "method": "objdump x86-64 raw guest offsets; input loader copies file at guest+0; offline only",
+  "guest_execution": "none",
+  "compilation": "none"
+}

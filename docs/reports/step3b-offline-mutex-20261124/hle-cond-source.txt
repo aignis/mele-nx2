@@ -1,0 +1,85 @@
+INPUT /home/icasula/e1-step3b-waitgraph/build-full/sw_libc_shims.c
+433: static LiftCond sync_changed,evf_changed;
+434: static int sync_cond_ready,evf_cond_ready;
+435: static void sync_notify(void) { if(sync_cond_ready)lift_cond_broadcast(&sync_changed); }
+436: static void evf_notify(void) { if(evf_cond_ready)lift_cond_broadcast(&evf_changed); }
+437: static uint64_t native_until(uint64_t ns) {
+438:  uint64_t now=lift_wait_clock_ns(0);return ns>UINT64_MAX-now?UINT64_MAX:now+ns;
+439: }
+440: static uint64_t native_left(uint64_t until) {
+441:  uint64_t now=lift_wait_clock_ns(0);return until==UINT64_MAX?UINT64_MAX:until>now?until-now:0;
+442: }
+443: /* Sce timed pthread calls use relative microseconds; POSIX calls use absolute realtime timespecs. */
+444: static uint64_t native_timeout_ns(int posix,uint64_t value,int *bad) {
+445:  if(!posix)return value>UINT64_MAX/1000?UINT64_MAX:value*1000;
+2415:     if (str_eq(name, "scePthreadSelf") || str_eq(name, "pthread_self")) {
+2416:         /* the handle scePthreadCreate handed out (slot + 1); the main thread gets 0x100.
+2417:          * It used to be one constant for every thread, which defeats ownership checks. */
+2418:         int slot = me1_current_slot();
+2419:         return slot < 0 ? 0x100u : (uint64_t)(slot + 1);
+2420:     }
+3186:             if (str_eq(op, "MutexUnlock") || str_eq(op, "mutex_unlock")) {
+3187:                 if (sync_owner[h] != me) return posix ? 1u : 0x80020001ull;   /* EPERM */
+3188:                 if (--sync_count[h] <= 0) { sync_count[h] = 0; sync_owner[h] = SYNC_FREE; sync_notify(); }
+3189:                 return 0;
+3190:             }
+3191:             return 0;
+3192:         }
+3193:         /* condition variables: a sequence number; Signal == Broadcast (POSIX allows
+3194:          * spurious wake-ups, every caller re-checks its predicate) */
+3195:         if (str_eq(op, "CondSignal") || str_eq(op, "cond_signal") ||
+3196:             str_eq(op, "CondBroadcast") || str_eq(op, "cond_broadcast") ||
+3197:             str_eq(op, "CondSignalto")) {
+3198:             sync_count[h]++;
+3199:             sync_notify();
+3200:             cond_signals++;
+3201:             cond_log(str_pref(op, "CondB") || str_pref(op, "cond_b") ? "broadcast" : "signal",
+3202:                      rdi, me, ~0ull);
+3203:             return 0;
+3204:         }
+3205:         if (str_eq(op, "CondWait") || str_eq(op, "cond_wait") ||
+3206:             str_eq(op, "CondTimedwait") || str_eq(op, "cond_timedwait")) {
+3207:             int timed = str_eq(op, "CondTimedwait") || str_eq(op, "cond_timedwait");
+3208:             if (!rsi || !gok(rsi, 8)) return 0x80020016ull;
+3209:             uint64_t *mslot = (uint64_t *)(void *)(guest + rsi);
+3210:             int m = sync_handle(mslot, 0, 1);
+3211:             if (m < 0) return 0x80020016ull;
+3212:             uint64_t mutex_generation=sync_generation[m];
+3213:             int saved = sync_owner[m] == me ? sync_count[m] : 0;
+3214:             if(lift_wait_concurrent() && !saved)return posix?1u:0x80020001ull;
+3215:             uint64_t until=UINT64_MAX;
+3216:             if(lift_wait_concurrent() && timed){int bad=0;until=native_until(native_timeout_ns(posix,rdx,&bad));if(bad)return posix?22u:0x80020016ull;}
+3217:             if (saved) { sync_count[m] = 0; sync_owner[m] = SYNC_FREE; sync_notify(); }   /* release fully */
+3218:             int seq = sync_count[h];
+3219: #ifdef LIFT_WG_ENABLED
+3220:             lift_wg_predicate((uint64_t)seq);
+3221: #endif
+3222:             uint64_t res = 0;
+3223:             cond_waits++;
+3224:             cond_log(timed ? "timedwait" : "wait", rdi, me, rsi);
+3225:             for (unsigned spin = 0; sync_count[h] == seq; spin++) {
+3226:                 /* timed waits: the timeout in usec is RDX (sce) - yields stand in for time */
+3227:                 if (!lift_wait_concurrent() && timed && spin > 32) { res = posix ? 60u : 0x8002003cull; break; }
+3228:                 if(lift_wait_concurrent()) {
+3229:                     uint64_t left=native_left(until);if(!left){res=posix?60u:0x8002003cull;break;}
+3230:                     int rc=hle_service_wait(activation,lift_cond_ensure(&sync_changed,&sync_cond_ready),left);
+3231:                     if(rc && rc!=ETIMEDOUT){res=posix?22u:0x80020016ull;break;}
+3232:                 } else hle_service_yield(activation);
+3233:                 if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;
+3234:             }
+3235:             if(!sync_used[h] || sync_generation[h]!=generation || !sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;
+3236:             if (res) cond_timeouts++; else cond_wakes++;
+3237:             cond_log(res ? "timeout" : "wake", rdi, me, rsi);
+3238:             while (sync_owner[m] != SYNC_FREE && sync_owner[m] != me) {
+3239:                 if(lift_wait_concurrent()) {
+3240:                     int rc=hle_service_wait(activation,lift_cond_ensure(&sync_changed,&sync_cond_ready),UINT64_MAX);
+3241:                     if(rc)return posix?22u:0x80020016ull;
+3242:                 } else hle_service_yield(activation);
+3243:                 if(!sync_used[m] || sync_generation[m]!=mutex_generation) return 0x80020016ull;
+3244:             }
+3245:             if (saved) { sync_owner[m] = me; sync_count[m] = saved; }
+3246:             return res;
+3247:         }
+3248:         return 0;
+3249:     }
+3250:     /* --- P-AUDIT (tools/audit_imports.py): libc/pthread/kernel imports that used to fall through --------
