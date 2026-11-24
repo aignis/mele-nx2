@@ -1,0 +1,55 @@
+AUDIO_DIAG_HLE_SILENCE_DROP_BACKEND_3D_PASS
+AUDIO_HLE_PASS
+AUDIO_DIAG_CONCURRENT_COUNTS_PASS
+AUDIO_CONCURRENT_ZERO_RETRY_PASS
+AUDIO_DIAG_REBUFFER_PASS
+AUDIO_REBUFFER_PASS
+AUDIO_DIAG_REAL_BACKEND_FAILURE_PASS
+AUDIO_FALLBACK_PASS
+AUDIO_DIAG_WORKER_APPEND_FAILURE_PASS
+AUDIO_BLOCKED_SHUTDOWN_PASS
+AUDIO_DIAG_REAL_HLE_SILENCE_SIGNAL_DISCARD_PASS
+AUDIO_DIAG_REAL_HLE_BACKEND_FALLBACK_PASS
+AUDIO_DIAG_SNAPSHOT_ATOMICS_PACING_BOUNDS_PASS
+LIFT_AUDIO open handle=536870912 param=0x1 fmt=1 len=256
+LIFT_AUDIO open handle=536870912 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870913 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870914 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870915 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870916 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870917 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870918 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870919 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870920 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870921 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870922 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870923 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870924 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870925 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870926 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870927 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870915 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=537460736 param=0x63 fmt=99 len=100
+LIFT_AUDIO open handle=537788416 param=0x1 fmt=1 len=256
+LIFT_AUDIO open handle=545128449 param=0x1 fmt=1 len=256
+LIFT_AUDIO open handle=545193984 param=0x7 fmt=7 len=2048
+IME_NAME swkbd failed, reverting to internal
+IME_NAME opened backend=internal
+IME_NAME finished endstatus=0 backend=internal
+IME_NAME opened backend=internal
+IME_NAME finished endstatus=1 backend=internal
+IME_NAME opened backend=internal
+IME_NAME finished endstatus=2 backend=internal
+IME_NAME opened backend=swkbd
+IME_NAME finished endstatus=0 backend=swkbd
+IME_NAME first_flip=100 endstatus=0
+IME_NAME opened backend=swkbd
+IME_NAME finished endstatus=1 backend=swkbd
+IME_NAME first_flip=101 endstatus=1
+IME_NAME opened backend=swkbd
+IME_NAME opened backend=internal
+IME_NAME finished endstatus=0 backend=internal
+io_hle: 402 checks, 0 failures
+PASS
+AUDIO_OFF_NO_DIAGNOSTIC_LINK_PASS
+DEVKITA64_AUDIO_ISA_PASS

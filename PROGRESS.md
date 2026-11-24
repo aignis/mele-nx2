@@ -2306,3 +2306,8 @@ Nota: docs/reviews/20261124-e1-gc-r2-r3-design.md. Dos contraejemplos estaticos:
 ## Audio07 CPU/HLE y contraste GCv2 (20261124)
 
 Informe docs/reports/audio07-hle-20261124/README.md y audit.json: receta07 con audio enlazado; 18 descargas verificadas, cero marcadores de audio en16 logs/trazas y ocho artefactos historicos identicos. Causa por fase no acreditada; instrumentacion minima HLE/conversion/cola/backend/Audio3d especificada sin tocar volumen/headroom. Nota GC contrastada con8fe8553: compatible como contrato de punto seguro, pendiente de implementacion/pruebas. Sin builds ni rama nativa pausada. Estado oficial: docs/estado-actual.md.
+
+
+## Instrumentacion audio: delta para revision, sink pendiente (20261124)
+
+Prerrequisitos audio07 separados en5c70c534/cab99c23. Contadores HLE por puerto, conversion/cola/backend y Audio3d reales; formatter atomico y acotado sinIO. Tests diagnosticos reales HLE+backend PASS, OFF402checks e ISA devkitA64 PASS; suite heredada falla dos veces en cadencia de reloj test_core.c42, sin relajarla. Falta diseno Investigador para cablear lector/sink existente; sin persistencia acreditada. Evidencia docs/reports/audio07-instrumentation-20261124/. Sin NRO, integracion ni rama nativa pausada. Estado oficial docs/estado-actual.md.

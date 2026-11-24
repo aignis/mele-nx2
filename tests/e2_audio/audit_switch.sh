@@ -9,6 +9,7 @@ flags=(-O2 -Wall -Wextra -Werror -mcpu=cortex-a78c+crypto -mtp=soft -fPIE -D__SW
 "$cc" "${flags[@]}" -fshort-wchar -c "$root/runtime/switch/source/lift_hle_io.c" -o "$tmp/hle-off.o"
 "$cc" "${flags[@]}" -c "$root/runtime/switch/source/lift_audio_sw2.c" -o "$tmp/sw2.o"
 "$cc" "${flags[@]}" -c "$root/runtime/switch/source/lift_audio_core.c" -o "$tmp/core.o"
+"$cc" "${flags[@]}" -c "$root/runtime/switch/source/lift_audio_diag.c" -o "$tmp/diag.o"
 for obj in "$tmp"/*.o; do
  "$objdump" -d "$obj" > "$obj.dump"
  if grep -Eiq '\b(axflag|xaflag|cntvct_el0|gcspr_el0|tpidr2_el0|tpidr_el0)\b' "$obj.dump"; then echo "forbidden instruction: $obj" >&2; exit 1; fi

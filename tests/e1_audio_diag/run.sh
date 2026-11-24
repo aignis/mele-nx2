@@ -1,0 +1,23 @@
+#!/bin/bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")/../.." && pwd)
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+cc -std=gnu11 -O2 -Wall -Wextra -Werror -DME1_AUDIO -DME1_IO_NO_MAILBOX -ffunction-sections -fdata-sections -I"$root/runtime/switch/source" "$root/tests/e2_audio/test_hle.c" "$root/runtime/switch/source/lift_hle_io.c" "$root/runtime/switch/source/lift_audio_core.c" "$root/runtime/switch/source/lift_audio_diag.c" -Wl,--gc-sections -o "$tmp/hle"
+"$tmp/hle"
+cc -std=gnu11 -O2 -Wall -Wextra -Werror -pthread -DLIFT_AUDIO_TEST -I"$root/tests/e2_audio/include" -I"$root/runtime/switch/source" "$root/tests/e2_audio/test_worker.c" "$root/runtime/switch/source/lift_audio_sw2.c" "$root/runtime/switch/source/lift_audio_core.c" "$root/runtime/switch/source/lift_audio_diag.c" -o "$tmp/worker"
+timeout 10s "$tmp/worker"
+AUDIO_BURST=1 timeout 10s "$tmp/worker"
+AUDIO_FAIL=1 timeout 10s "$tmp/worker"
+AUDIO_APPEND_FAIL=1 timeout 10s "$tmp/worker"
+AUDIO_STOP_BLOCKED=1 timeout 10s "$tmp/worker"
+cc -std=gnu11 -O2 -Wall -Wextra -Werror -pthread -DLIFT_AUDIO_TEST -DAUDIO_DIAG_HLE_TEST -DME1_AUDIO -DME1_IO_NO_MAILBOX -ffunction-sections -fdata-sections -I"$root/tests/e2_audio/include" -I"$root/runtime/switch/source" "$root/tests/e2_audio/test_worker.c" "$root/runtime/switch/source/lift_audio_sw2.c" "$root/runtime/switch/source/lift_audio_core.c" "$root/runtime/switch/source/lift_audio_diag.c" "$root/runtime/switch/source/lift_hle_io.c" -Wl,--gc-sections -o "$tmp/hle-real"
+timeout 10s "$tmp/hle-real"
+AUDIO_FAIL=1 timeout 10s "$tmp/hle-real"
+cc -std=c11 -O2 -Wall -Wextra -Werror -pthread -I"$root/runtime/switch/source" "$root/tests/e1_audio_diag/snapshot.c" "$root/runtime/switch/source/lift_audio_diag.c" "$root/runtime/switch/source/lift_audio_core.c" -o "$tmp/snapshot"
+"$tmp/snapshot"
+cc -std=gnu11 -O2 -DME1_IO_NO_MAILBOX -I"$root/runtime/switch/source" "$root/runtime/host/test_io_hle.c" "$root/runtime/switch/source/lift_hle_io.c" "$root/runtime/switch/source/overlay.c" -o "$tmp/off"
+"$tmp/off"
+# OFF has no diagnostic or backend linkage; no audio implementation objects used above.
+if nm -u "$tmp/off" | grep -E 'lift_audio'; then exit 1; fi
+echo AUDIO_OFF_NO_DIAGNOSTIC_LINK_PASS
+bash "$root/tests/e2_audio/audit_switch.sh"
