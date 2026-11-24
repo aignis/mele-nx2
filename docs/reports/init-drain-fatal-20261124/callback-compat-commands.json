@@ -1,0 +1,150 @@
+[
+  {
+    "command": [
+      "g++",
+      "-std=c++23",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-no-pie",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+      "out/callback-drain-init-compat-20261124/before.cpp",
+      "-o",
+      "out/callback-drain-init-compat-20261124/before"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-init-compat-20261124/before",
+      "1"
+    ],
+    "rc": -6,
+    "negative": true
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-init-compat-20261124/before",
+      "2"
+    ],
+    "rc": -6,
+    "negative": true
+  },
+  {
+    "command": [
+      "g++",
+      "-std=c++23",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-no-pie",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+      "out/callback-drain-init-compat-20261124/after.cpp",
+      "-o",
+      "out/callback-drain-init-compat-20261124/after"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-init-compat-20261124/after",
+      "0"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-init-compat-20261124/after",
+      "1"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-init-compat-20261124/after",
+      "2"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-init-compat-20261124/after",
+      "3"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-init-compat-20261124/after",
+      "4"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-init-compat-20261124/after",
+      "5"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-init-compat-20261124/after",
+      "6"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-init-compat-20261124/after",
+      "7"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-init-compat-20261124/after",
+      "8"
+    ],
+    "rc": 0,
+    "negative": false
+  }
+]

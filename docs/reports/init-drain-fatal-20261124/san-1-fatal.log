@@ -1,0 +1,2 @@
+RUN_BEGIN build=0123456789abcdef0123456789abcdef run=00000000000000010000000000000002
+build=0123456789abcdef0123456789abcdef run=00000000000000010000000000000002 tick=44720312 FATAL_SHUTDOWN apply_attempted=0 apply_failed=0 drain_attempted=1 drain_completed=0 drain_failed=1 abandoned=1 apply_error= drain_error=init: CP stopped with incomplete work

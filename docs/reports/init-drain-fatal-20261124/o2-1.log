@@ -1,0 +1,2 @@
+INIT_FATAL_PERSISTED_PRIORITY_HELD arena_live=1 destroyed=0 api_unlocked=1 fsync=1
+timeout: the monitored command dumped core

@@ -1,0 +1,29 @@
+after-0.log
+CALLBACK_DRAIN_PASS mode=0 zero_gc_victims=1
+
+after-1.log
+CALLBACK_DRAIN_PASS mode=1 zero_gc_victims=1
+
+after-2.log
+CALLBACK_DRAIN_PASS mode=2 zero_gc_victims=1
+
+after-3.log
+CALLBACK_DRAIN_PASS mode=3 zero_gc_victims=1
+
+after-4.log
+CALLBACK_DRAIN_PASS mode=4 zero_gc_victims=1
+
+after-5.log
+CALLBACK_DRAIN_PASS mode=5 zero_gc_victims=1
+
+after-6.log
+CALLBACK_DRAIN_PASS mode=6 zero_gc_victims=1
+
+after-7.log
+CALLBACK_DRAIN_PASS mode=7 zero_gc_victims=1
+
+after-8.log
+CALLBACK_DRAIN_PASS mode=8 zero_gc_victims=1
+
+after-build.log
+
