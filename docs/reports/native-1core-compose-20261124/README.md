@@ -64,7 +64,7 @@ Semaphore semantics adapted from shadPS4 f952 (GPL-2.0-or-later), already credit
 | tests/hle_reentry/run.py | PASS (positive failures=0; negatives fail as designed) |
 | tests/e2_videocore_bridge run_requirements / test_link_flags / videoout | PASS |
 | tests/e2_videocore_bridge fast, queue, pairs | FAIL, PRE-EXISTING: same abort on integration/me1 1227c8e7 and on 5481c03d |
-| tests/arm64/indirect run.py, run_memory.py, run_shim.py | N/A in WSL (need Windows clang.exe) |
+| tests/arm64/indirect run.py, run_memory.py, run_shim.py (Windows, clang 'C:/Program Files/LLVM', qemu-system-aarch64, clean worktree at bcfac470) | PASS / PASS / PASS (see below) |
 | devkitA64 audit, 13 objects x 2 configs (ME1_AUDIO, videocore, -mtp=soft) | PASS: 0 MRS TPIDR_EL0, 0 forbidden ISA, 0 non-TLS quota refs |
 | Host lift-host link (composed tree, IO_HLE/HEAP/OODLE/VC_MOCK/paced sink, LIFT_SYNC_CHECKS) | links, `nm -u` empty, SHA256 b25a7bf4... |
 
@@ -93,3 +93,21 @@ Raw evidence: /home/icasula/e1-native-compose-evidence (logs, o-* outputs, o-dev
 - No QEMU gate of the composed tree yet (first cut excludes it); a paced 1-core gate to IME is the next
   step before any NRO. Native mode was ~2x slower to IME than cooperative (#532).
 - Pre-existing failing bridge tests (fast/queue/pairs) should be updated separately.
+
+## Windows indirect fixtures (2026-11-24, clean detached worktree of bcfac470)
+
+Commands (from the worktree, output outside the shared root):
+`python tests/arm64/indirect/run.py --out <out>/run`, `python tests/arm64/indirect/run_memory.py --out <out>/run_memory`,
+`python tests/arm64/indirect/run_shim.py --out <out>/run_shim`.
+
+- run.py: PASS (observed bridge hangs after first return as designed; reference 7 bridge cases PASS).
+- run_memory.py: PASS (mmu-off, normal, device-alias).
+- run_shim.py: PASS (observed shim negatives fail as designed; reference PASS).
+
+Scope: these bare-metal fixtures use their own observed/reference bridge copies and never assemble
+`runtime/bare/dispatch_guest.S` with `LIFT_INDIRECT_CACHE`, so they do NOT exercise the TLS quota.
+An extra `run.py --candidate runtime/bare/dispatch_guest.S` does not link in that harness (undefined
+`_recomp_guest_context_v2`, `me1_diag_block`); it is not designed for the production file. The TLS
+quota coverage remains `tests/arm64/indirect/run_cache.sh` (production dispatch_guest.S with
+LIFT_INDIRECT_CACHE, stats 0/1, two-thread TLS quota contract: PASS) plus the devkitA64 audit
+(dispatch_guest.o: 2 tpidrro_el0, 4 TLSLE relocs, 0 adrp to lift_quota_left).
