@@ -41,6 +41,7 @@ typedef void (*AudioDiagSink)(void *context,const char *line);
  * monotonic session milliseconds and a synchronous, nonthrowing callback that
  * copies/consumes the transient line; caller/sink owns build/session identity.
  * Cumulative snapshots remain approximate across counter writers. */
+int lift_audio_diag_final(AudioDiagReader *reader,uint64_t now_ms, AudioDiagSink sink,void *context);
 int lift_audio_diag_poll(AudioDiagReader *reader,uint64_t now_ms,
                          AudioDiagSink sink,void *context);
 /* Compatibility single-reader cursor. Do not mix with poll for the same sink. */

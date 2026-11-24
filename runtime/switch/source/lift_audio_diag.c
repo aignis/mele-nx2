@@ -6,6 +6,7 @@
 #include <inttypes.h>
 static AudioDiagSnapshot stats;
 static AudioDiagReader default_reader;
+static uint64_t last_error_pair;
 static unsigned slot(unsigned p) { return p<16?p:AUDIO_DIAG_OTHER; }
 #define ADD(p,n) __atomic_add_fetch((p),(n),__ATOMIC_RELAXED)
 #define LOAD(p) __atomic_load_n((p),__ATOMIC_RELAXED)
@@ -17,7 +18,7 @@ void lift_audio_diag_open(unsigned p,unsigned fmt,unsigned freq,unsigned frames,
 }
 void lift_audio_diag_backend(enum AudioDiagBackend k,uint64_t n) {if((unsigned)k<AB_COUNT)ADD(&stats.backend[k],n);}
 void lift_audio_diag_state(int v) { STORE(&stats.state,(uint32_t)v); }
-void lift_audio_diag_error(unsigned site,uint32_t rc) {if(rc){STORE(&stats.last_error,rc);STORE(&stats.last_error_site,site);lift_audio_diag_backend(AB_ERRORS,1);}}
+void lift_audio_diag_error(unsigned site,uint32_t rc) {if(rc){STORE(&last_error_pair,((uint64_t)site << 32) | rc);lift_audio_diag_backend(AB_ERRORS,1);}}
 static const char *const names[AUDIO_DIAG_3D]={"sceAudio3dInitialize","sceAudio3dPortOpen","sceAudio3dPortAdvance","sceAudio3dBedWrite","sceAudio3dObjectReserve","sceAudio3dObjectSetAttributes","sceAudio3dObjectUnreserve","sceAudio3dPortPush","sceAudio3dPortGetQueueLevel","sceAudio3dPortClose","sceAudio3dTerminate","other"};
 void lift_audio_diag_3d(const char *name) {unsigned i=0;while(i<AUDIO_DIAG_3D-1 && strcmp(name,names[i]))i++;ADD(&stats.audio3d[i],1);}
 void lift_audio_diag_block(unsigned p,const void *input,unsigned frames,unsigned fmt,const int16_t *converted) {
@@ -31,7 +32,7 @@ void lift_audio_diag_snapshot(AudioDiagSnapshot *out) {
  for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++){for(unsigned k=0;k<AD_COUNT;k++)out->port[p].count[k]=LOAD(&stats.port[p].count[k]);out->port[p].format=LOAD(&stats.port[p].format);out->port[p].frequency=LOAD(&stats.port[p].frequency);out->port[p].frames=LOAD(&stats.port[p].frames);}
  for(unsigned k=0;k<AB_COUNT;k++)out->backend[k]=LOAD(&stats.backend[k]);
  for(unsigned k=0;k<AUDIO_DIAG_3D;k++)out->audio3d[k]=LOAD(&stats.audio3d[k]);
- out->state=LOAD(&stats.state);out->last_error=LOAD(&stats.last_error);out->last_error_site=LOAD(&stats.last_error_site);
+ out->state=LOAD(&stats.state);uint64_t pair=LOAD(&last_error_pair);out->last_error=(uint32_t)pair;out->last_error_site=(uint32_t)(pair>>32);
 }
 static void emit_snapshot(uint64_t now_ms,uint64_t batch,AudioDiagSink sink,void *context) {
  AudioDiagSnapshot v;lift_audio_diag_snapshot(&v);char line[AUDIO_DIAG_LINE_BYTES];
@@ -49,13 +50,13 @@ static void emit_snapshot(uint64_t now_ms,uint64_t batch,AudioDiagSink sink,void
  for(unsigned k=0;k<AUDIO_DIAG_3D;k++)if(v.audio3d[k]){snprintf(line,sizeof line,"LIFT_AUDIO3D schema=1 batch=%"PRIu64" ms=%"PRIu64" import=%s hits=%"PRIu64" handled=0",batch,now_ms,names[k],v.audio3d[k]);sink(context,line);}
 }
 
-int lift_audio_diag_poll(AudioDiagReader *reader,uint64_t now_ms,
-                         AudioDiagSink sink,void *context) {
+static int poll_impl(AudioDiagReader *reader,uint64_t now_ms,
+                         AudioDiagSink sink,void *context, int force) {
     if (!reader || !sink) return -1;
     unsigned expected = 0;
     if (!__atomic_compare_exchange_n(&reader->busy, &expected, 1, 0,
                                       __ATOMIC_ACQUIRE, __ATOMIC_RELAXED)) return 0;
-    int emit = !reader->started ||
+    int emit = force || !reader->started ||
                (now_ms >= reader->last_ms &&
                 now_ms - reader->last_ms >= AUDIO_DIAG_PERIOD_MS);
     if (emit) {
@@ -67,6 +68,9 @@ int lift_audio_diag_poll(AudioDiagReader *reader,uint64_t now_ms,
     __atomic_store_n(&reader->busy, 0, __ATOMIC_RELEASE);
     return emit;
 }
+
+int lift_audio_diag_poll(AudioDiagReader *r,uint64_t ms,AudioDiagSink s,void *c) { return poll_impl(r,ms,s,c,0); }
+int lift_audio_diag_final(AudioDiagReader *r,uint64_t ms,AudioDiagSink s,void *c) { return poll_impl(r,ms,s,c,1); }
 
 void lift_audio_diag_emit(uint64_t now_ms,AudioDiagSink sink,void *context) {
     (void)lift_audio_diag_poll(&default_reader,now_ms,sink,context);

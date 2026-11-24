@@ -24,6 +24,9 @@
 #include "lift_trace_stats.h"
 #include "lift_diag.h"
 #include "lift_session.h"
+#ifdef ME1_AUDIO
+extern void lift_audio_session_sample(uint64_t ms, int final);
+#endif
 #ifdef LIFT_BUILD_ID
 #error LIFT_BUILD_ID must come from the generated header
 #endif
@@ -828,7 +831,11 @@ static void sampler_main(void *arg) {
     unsigned sec = 0, same = 0;
     unsigned prev_hle = 0;
     while (__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) {
+#ifdef ME1_AUDIO
+        lift_audio_session_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
+#endif
         svcSleepThread(1000000000ll);
+        if (!__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) break;
         if (!lift_diag_enabled()) continue;
         sec++;
         uint64_t blocks[DIAG_SLOTS], last_blocks[DIAG_SLOTS], total = 0;
@@ -880,6 +887,9 @@ static void sampler_main(void *arg) {
         fflush(stdout);
         lift_log_flush();
     }
+#ifdef ME1_AUDIO
+    lift_audio_session_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 1);
+#endif
 }
 
 void lift_sampler_stop(void) {
@@ -890,15 +900,20 @@ void lift_sampler_stop(void) {
 }
 
 int lift_sampler_start(void) {
-#ifdef LIFT_NOLOG
+#if defined(LIFT_NOLOG) && !defined(ME1_AUDIO)
     LIFT_DIAG_PRINTF("LIFT_NOLOG no sampler, no trace ring; crumbs every %u dispatches / %u HLE\n",
            LIFT_NOLOG_BLOCKS, LIFT_NOLOG_HLE);
     lift_log_flush();
     return 0;
 #endif
     __atomic_store_n(&g_sampler_run, 1, __ATOMIC_RELAXED);
-    if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x200000, 0x2C, -2))) return -1;
-    return R_SUCCEEDED(threadStart(&g_sampler)) ? 0 : -2;
+    if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x200000, 0x2C, -2))) {
+        __atomic_store_n(&g_sampler_run, 0, __ATOMIC_RELAXED); return -1;
+    }
+    if (R_FAILED(threadStart(&g_sampler))) {
+        __atomic_store_n(&g_sampler_run, 0, __ATOMIC_RELAXED); threadClose(&g_sampler); return -2;
+    }
+    return 0;
 }
 
 /* Demonstrates the directory rejection on the real SD (one LIFT_FIOS_SELFCHECK line each): the /app0/ root

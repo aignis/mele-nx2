@@ -7,7 +7,12 @@
 static unsigned lines;static int maximal;
 static void sink(void *ctx,const char *line){assert(ctx==(void *)&lines);assert(strlen(line)<1024);if(maximal && !strncmp(line,"LIFT_AUDIO_PORT",15))assert(strstr(line,"pcm_nz=18446744073709551615"));lines++;AudioDiagSnapshot s;lift_audio_diag_snapshot(&s);}
 static void *add(void *unused){(void)unused;for(unsigned i=0;i<20000;i++)lift_audio_diag_add(2,AD_OUTPUT,1);return NULL;}
-int main(void){pthread_t t[4];for(unsigned i=0;i<4;i++)assert(!pthread_create(&t[i],NULL,add,NULL));
+static void *errors(void *arg){uintptr_t v=(uintptr_t)arg;for(unsigned i=0;i<100000;i++)lift_audio_diag_error((unsigned)v,(uint32_t)(v+100));return NULL;}
+int main(void){pthread_t t[4];
+ for(uintptr_t i=0;i<4;i++)assert(!pthread_create(&t[i],NULL,errors,(void *)(i+1)));
+ for(unsigned i=0;i<100000;i++){AudioDiagSnapshot v;lift_audio_diag_snapshot(&v);assert(!v.last_error || v.last_error==v.last_error_site+100);}
+ for(unsigned i=0;i<4;i++){assert(!pthread_join(t[i],NULL));}
+ for(unsigned i=0;i<4;i++)assert(!pthread_create(&t[i],NULL,add,NULL));
  for(unsigned i=0;i<100;i++){AudioDiagSnapshot s;lift_audio_diag_snapshot(&s);assert(s.port[2].count[AD_OUTPUT]<=80000);}
  for(unsigned i=0;i<4;i++){assert(!pthread_join(t[i],NULL));}
  AudioDiagSnapshot s;lift_audio_diag_snapshot(&s);assert(s.port[2].count[AD_OUTPUT]==80000);

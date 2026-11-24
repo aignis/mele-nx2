@@ -9,6 +9,23 @@
 
 static char session_path[256], session_extra_path[256], session_build[33], session_run[33];
 static int session_active, session_log_fd = -1;
+/* Per-session budget; reserve 64 KiB for the final batch. Markers are separate. */
+enum { AUDIO_LIMIT = 1024 * 1024, AUDIO_FINAL_RESERVE = 64 * 1024 };
+static unsigned long audio_bytes;
+static int session_write_all(int fd, const char *p, size_t n);
+const char *lift_session_build(void) { return session_active ? session_build : NULL; }
+const char *lift_session_run(void) { return session_active ? session_run : NULL; }
+int lift_session_append_audio(const char *data, unsigned long size, int final) {
+    unsigned long limit = final ? AUDIO_LIMIT : AUDIO_LIMIT - AUDIO_FINAL_RESERVE;
+    if (!session_active || !session_extra_path[0] || size > limit || audio_bytes > limit - size) return 0;
+    int fd = open(session_extra_path, O_WRONLY | O_APPEND);
+    if (fd < 0) return 0;
+    /* Count attempted bytes even on failure, bounding volume across retries. */
+    audio_bytes += size;
+    int ok = session_write_all(fd, data, size);
+    if (close(fd) != 0) ok = 0;
+    return ok;
+}
 static int session_write_all(int fd, const char *p, size_t n) {
     while (n) { ssize_t w=write(fd,p,n); if (w<0 && errno==EINTR) continue; if (w<=0) return 0; p+=w; n-=(size_t)w; }
     return 1;
@@ -24,6 +41,10 @@ static int session_path_line(const char *path, const char *kind) {
 }
 static void session_end(void) {
     if (!session_active) return;
+    #ifdef ME1_AUDIO
+    extern void lift_sampler_stop(void) __attribute__((weak));
+    if (lift_sampler_stop) lift_sampler_stop();
+    #endif
     session_active=0;
     (void)session_path_line(session_path,"RUN_END");
     if(session_extra_path[0]) (void)session_path_line(session_extra_path,"RUN_END");
