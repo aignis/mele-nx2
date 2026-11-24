@@ -23,6 +23,11 @@
 #include "lift_trace_ring.h"
 #include "lift_trace_stats.h"
 #include "lift_diag.h"
+#include "lift_session.h"
+#ifdef LIFT_BUILD_ID
+#error LIFT_BUILD_ID must come from the generated header
+#endif
+#include <lift_build_identity.h>
 #ifdef LIFT_JOB_MEMORY
 #include "lift_job_memory.h"
 #endif
@@ -479,23 +484,36 @@ void lift_perf_dump(void) {
  * fsdevMountSdmc must NOT be treated as fatal: open first, mount only if the open fails, and fall
  * back to /switch/ in case the root is the problem.  Failures are reported with errno / Result. */
 void lift_log_open_sd(const char *path) {
+    static int session_attempted;
+    if (!__atomic_exchange_n(&session_attempted,1,__ATOMIC_ACQ_REL)) {
+        uint64_t a=randomGet64(), b=randomGet64();
+        if (!lift_session_start("sdmc:/" LIFT_STR(LIFT_NAME) ".partial",LIFT_BUILD_ID,a,b)) {
+            (void)fsdevMountSdmc();
+            if (!lift_session_start("sdmc:/" LIFT_STR(LIFT_NAME) ".partial",LIFT_BUILD_ID,a,b))
+                svcOutputDebugString("LIFT_SESSION_BEGIN_FAILED",25);
+        }
+#ifdef LIFT_VIDEOCORE
+        if (!lift_session_attach_path("sdmc:/me1/t8-upstream.log"))
+            svcOutputDebugString("LIFT_SESSION_UPSTREAM_FAILED",28);
+#endif
+    }
     if (!lift_diag_enabled()) return;
     char m[96];
-    int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_APPEND, 0666);
     if (fd < 0) {
         int e = errno;
         Result rc = fsdevMountSdmc();
         snprintf(m, sizeof m, "LIFT_SD_OPEN_FAIL errno=%d mount_rc=0x%x", e, (unsigned)rc);
         lift_early_mark(m);
-        fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+        fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_APPEND, 0666);
     }
     if (fd < 0) {
         int e = errno;
         snprintf(m, sizeof m, "LIFT_SD_OPEN_FAIL2 errno=%d, trying sdmc:/switch/", e);
         lift_early_mark(m);
-        fd = open("sdmc:/switch/" LIFT_STR(LIFT_NAME) ".log", O_WRONLY | O_CREAT | O_TRUNC, 0666);
+        fd = open("sdmc:/switch/" LIFT_STR(LIFT_NAME) ".log", O_WRONLY | O_CREAT | O_TRUNC | O_APPEND, 0666);
     }
-    if (fd >= 0) { ring_lock(); g_sd_fd = fd; ring_unlock(); lift_log_flush(); lift_early_mark("LIFT_SD_LOG_OPEN"); }
+    if (fd >= 0) { ring_lock(); g_sd_fd = fd; ring_unlock(); lift_session_attach_log(fd); lift_log_flush(); lift_early_mark("LIFT_SD_LOG_OPEN"); }
     else lift_early_mark("LIFT_SD_LOG_FAIL (only .partial + debug string)");
 }
 
