@@ -1,0 +1,37 @@
+[
+  {
+    "address_07": "0xa38ada4",
+    "address_08": "0xa38adc4",
+    "opcode_07": "e0e3e004",
+    "opcode_08": "e0e3e004",
+    "equal": true
+  },
+  {
+    "address_07": "0xa38adb0",
+    "address_08": "0xa38add0",
+    "opcode_07": "e0e3e004",
+    "opcode_08": "e0e3e004",
+    "equal": true
+  },
+  {
+    "address_07": "0xa38b258",
+    "address_08": "0xa38b278",
+    "opcode_07": "e0e3e004",
+    "opcode_08": "e0e3e004",
+    "equal": true
+  },
+  {
+    "address_07": "0xa38b2bc",
+    "address_08": "0xa38b2dc",
+    "opcode_07": "e0e3e004",
+    "opcode_08": "e0e3e004",
+    "equal": true
+  },
+  {
+    "address_07": "0xa38b3e0",
+    "address_08": "0xa38b400",
+    "opcode_07": "e0e3e004",
+    "opcode_08": "e0e3e004",
+    "equal": true
+  }
+]

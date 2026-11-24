@@ -1,0 +1,45 @@
+{
+  "accepted_5047_library": {
+    "path": "/home/icasula/e4-vc-5047-build/build-5047g/libshadps4_videocore_sw2.a",
+    "bytes": 155076684,
+    "sha256": "af3a2c331d0fc48ef313805d6e0aa95e44e5eda1063a82dd9dc743acd40c1c54"
+  },
+  "linked_library": {
+    "path": "/home/icasula/e2-integration-08-force-general/build-08-aux/libshadps4_videocore_sw2.a",
+    "bytes": 155086618,
+    "sha256": "8d418b9ac20c68afa22caec9e26a2946556a2756e23da93a68ed3a8212ce1a2b"
+  },
+  "hud_backend": {
+    "path": "/home/icasula/e2-integration-07-hud-audio/build-07-aux/backend.cpp.o",
+    "bytes": 311144,
+    "sha256": "12c46026ba4f39a031b4e54f4f729cee8d49b826a1ecb463628d1ec905afc628"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-integration-08-force-general/runtime/switch/build-08-ME1-videocore-force-general/08-ME1-videocore-force-general-nx2.elf",
+    "bytes": 362320992,
+    "sha256": "a206bb10d979d55b2fdebcdd38499e1f72bac7574b63792a409663bd432c0d8a"
+  },
+  "map": {
+    "path": "/home/icasula/e2-integration-08-force-general/runtime/switch/build-08-ME1-videocore-force-general/08-ME1-videocore-force-general.map",
+    "bytes": 27178739,
+    "sha256": "f8c9f9cccac7d45933f099924f6abd1fd5ae5434bf23ddb3c2c4a5c48a1c9c08"
+  },
+  "nro": {
+    "path": "/home/icasula/e2-integration-08-force-general/dist/08-ME1-videocore-force-general.nro",
+    "bytes": 179593272,
+    "sha256": "085d51664b84d5f83ce440089281e32b2bfeb67865035ff08341e9086d7023bf",
+    "destination": "/mnt/v/masseffect/me1-sw2/dist/08-ME1-videocore-force-general.nro"
+  },
+  "previous_07": {
+    "path": "/mnt/v/masseffect/me1-sw2/dist/07-ME1-videocore-hud-audio.nro",
+    "bytes": 179593272,
+    "sha256": "f80ff3c75184a51f2ebd2c9d738c322b778f46efa3cc4b15b3289f8fc2e170a0"
+  },
+  "commits": {
+    "integration_07": "27310d1e410a44a03f21688a051082162a39b2e3",
+    "candidate_tree": "4054578d234e93e7b41830fd6cd3623b846d1810",
+    "force_general": "d8795db7",
+    "hud": "5cee2930",
+    "audio": "50cb9f1"
+  }
+}
