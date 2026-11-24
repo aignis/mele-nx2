@@ -1,0 +1,52 @@
+[
+  {
+    "boot": 1,
+    "exit": 0,
+    "eexist": 0
+  },
+  {
+    "boot": 2,
+    "exit": 0,
+    "eexist": 1
+  },
+  {
+    "boot": 3,
+    "exit": 0,
+    "eexist": 1
+  },
+  {
+    "boot": 4,
+    "exit": 0,
+    "eexist": 1
+  },
+  {
+    "boot": 5,
+    "exit": 0,
+    "eexist": 1
+  },
+  {
+    "boot": 6,
+    "exit": 0,
+    "eexist": 1
+  },
+  {
+    "boot": 7,
+    "exit": 0,
+    "eexist": 1
+  },
+  {
+    "boot": 8,
+    "exit": 0,
+    "eexist": 1
+  },
+  {
+    "boot": 9,
+    "exit": 0,
+    "eexist": 1
+  },
+  {
+    "boot": 10,
+    "exit": 0,
+    "eexist": 1
+  }
+]
