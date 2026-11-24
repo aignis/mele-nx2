@@ -1,0 +1,7 @@
+{
+  "backend_sha256": "c9636c34f5a88e6e96099a27058acad7f0e42d7e2d7ae1d7712fc02e27538da5",
+  "binary_sha256": "0921d771569ae807d050a7835018be6f9fe6ad7023f2a263ff9ad6a0aca41b6a",
+  "renderer_recompiler_changes": "",
+  "accepted_nro_sha256": "eb31624024471fb87f42b947194be419326d8f20df44e51b241ba560948fbc0f",
+  "scope": "real Vulkan calls; immutable capture resources except deliberate post-submit command poisoning and controlled image backing writes"
+}

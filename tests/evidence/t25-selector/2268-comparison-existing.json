@@ -1,0 +1,50 @@
+{
+  "2268": {
+    "gpu_idle_before_probe": true,
+    "poison_before_first_present": true,
+    "path": "V:\\masseffect\\me1-sw2\\out\\e3-t8b-color-20261123\\2268\\present-1.png",
+    "sha256": "2d8782db8485beed4af8a2b33ef3c5c9577467d56b53fa04b22386df6de91596",
+    "reference": "V:\\masseffect\\me1-sw2\\out\\e3-t5-target1-20261123\\flip_2268_target_56420000_run16.png",
+    "reference_sha256": "faf4ab8437bc1e2263ce9319f45f159857d2c5d5f3504537005ca30f67dd5a93",
+    "size": [
+      1920,
+      1080
+    ],
+    "nonblack_pixels": 1823224,
+    "different_rgb_pixels": 164,
+    "max_channel_delta": 10,
+    "difference_bbox": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "post_submit_poison_bit_exact": true,
+    "unrelated_invalidate_bit_exact": true,
+    "target_invalidate_uniform_gray": true
+  },
+  "1686": {
+    "gpu_idle_before_probe": true,
+    "poison_before_first_present": true,
+    "path": "V:\\masseffect\\me1-sw2\\out\\e3-t8b-color-20261123\\1686\\present-1.png",
+    "sha256": "7ba106ccd2b232e78b6e078916b496c781dd19d8c96390fd259350c7ca1a90c9",
+    "reference": "V:\\masseffect\\me1-sw2\\out\\e3-t5-generic-20261123\\1686\\flip_1686_presented.png",
+    "reference_sha256": "ca4db6451f369b0a3ae77b18b5d2d6b893775b23c7dc06f6e9b1b979cd4ada99",
+    "size": [
+      1920,
+      1080
+    ],
+    "nonblack_pixels": 2072198,
+    "different_rgb_pixels": 21,
+    "max_channel_delta": 1,
+    "difference_bbox": [
+      0,
+      0,
+      12,
+      4
+    ],
+    "post_submit_poison_bit_exact": true,
+    "unrelated_invalidate_bit_exact": true,
+    "target_invalidate_uniform_gray": true
+  }
+}

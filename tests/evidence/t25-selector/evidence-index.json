@@ -1,0 +1,16 @@
+{
+  "task": "T25",
+  "base": "4d323e0501fa5985a08333b0a0f3d15590f04826",
+  "scope": "scene evidence only; not a video_core09 parity/regression claim",
+  "replayed_scene": "2066: CLASSIFIED / TOP SECRET transition, no selector/model pair",
+  "existing_scene": "2268: Profile Reconstruction / Confirm your first name / John; male silhouette, subsequent screen, not initial selector",
+  "parity_with_09_verified": false,
+  "female_selected_capture_found": false,
+  "general_renderer_divergence_isolated": false,
+  "missing": [
+    "PNG plus full .me1cap of selector immediately on opening, first/default male name highlighted, before confirmation",
+    "PNG plus full .me1cap after exactly one Down selects the second/female name, before confirmation; same run/build",
+    "Build/run identity and pad-input/frame correlation for both states; a correct-color/full-model shadPS4 reference for the same selection states"
+  ],
+  "prior_t14_reference_attempt": "/mnt/v/masseffect/me1-sw2/out/t14-pc-reference/run-result.json"
+}

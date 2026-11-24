@@ -1,0 +1,24 @@
+{
+  "binary": "/home/icasula/e3-t8b-nodrain-native-20261123/native-replay",
+  "binary_sha256": "e34416c03b71ea01ddf442220ad72d0c42db3193e401780155549c10c599c89a",
+  "capture_sha256": "b2747dccb23574aceb0a57768130b3b367fecadf6d20e99155ccf055100c1f12",
+  "capture_bytes": 1557116020,
+  "submits": 1,
+  "ranges": 6,
+  "command": [
+    "xvfb-run",
+    "-a",
+    "-e",
+    "/home/icasula/e3-t25-selector-2066-20261124/xvfb.log",
+    "/home/icasula/e3-t8b-nodrain-native-20261123/native-replay",
+    "/home/icasula/e3-t25-selector-2066-20261124/manifest.json",
+    "0x56420000"
+  ],
+  "target": 1447165952,
+  "candidate09_parity_verified": false,
+  "exit_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 104.49799196200183,
+  "first_present_sha256": "072aaba4af9c78e7b48279d77cbd31e2218fd70498e02b59a947b35459a539da",
+  "first_present_file": "present-0.png"
+}
