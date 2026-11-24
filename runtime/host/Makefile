@@ -41,6 +41,21 @@ ifeq ($(IO_HLE),1)
 OBJS += lift_hle_io
 IO_PATCH := | sed -f host_io_patch.sed
 endif
+# A/B: default retains the original instantaneous silent port.
+HOST_AUDIO_PACED ?= 0
+.DEFAULT_GOAL := all
+ifeq ($(HOST_AUDIO_PACED),1)
+BUILD := build-paced
+TARGET := $(BUILD)/lift-host
+ifneq ($(IO_HLE),1)
+$(error HOST_AUDIO_PACED=1 requires IO_HLE=1)
+endif
+OBJS += lift_audio_silent
+CFLAGS += -DME1_HOST_AUDIO_PACED -pthread -I.
+LDFLAGS += -pthread
+$(BUILD)/lift_audio_silent.o: lift_audio_silent.c lift_audio_silent.h | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
+endif
 # OODLE=1: real Oodle (kraken) decompression like the NRO. ooz_glue.cpp is C++ and the WSL cross toolchain has no
 # aarch64 g++, so it is compiled with devkitA64's g++ (freestanding flags, no libstdc++ needed) and linked here.
 OODLE ?= 0
