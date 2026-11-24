@@ -1,0 +1,240 @@
+{
+ "gate2": {
+  "samples": 1200,
+  "cats": {
+   "HLE/shims": 72,
+   "other": 477,
+   "sync(libc/lift)": 246,
+   "dispatch/lookup": 182,
+   "threads/yield/sleep": 160,
+   "mem*": 22,
+   "guest-lifted": 28,
+   "libc/syscall/io": 3,
+   "gfx/pm4/mock": 10
+  },
+  "top": [
+   [
+    "__lll_lock_wake",
+    121
+   ],
+   [
+    "_recomp_guest_context_v2",
+    116
+   ],
+   [
+    "clock_nanosleep",
+    93
+   ],
+   [
+    "recomp_lookup_guest",
+    88
+   ],
+   [
+    "sched_yield",
+    67
+   ],
+   [
+    "pthread_cond_broadcast",
+    50
+   ],
+   [
+    "_recomp_indirect_call",
+    49
+   ],
+   [
+    "__futex_abstimed_wait_cancelable64",
+    42
+   ],
+   [
+    "hle_dispatch_body",
+    27
+   ],
+   [
+    "__lll_lock_wait",
+    23
+   ],
+   [
+    "_recomp_indirect_jump",
+    22
+   ],
+   [
+    "lift_fast_memcpy",
+    19
+   ],
+   [
+    "host_shim_hit",
+    18
+   ],
+   [
+    "_recomp_call_shim",
+    17
+   ],
+   [
+    "me1_diag_block",
+    15
+   ],
+   [
+    "L_tso_done_1236",
+    12
+   ],
+   [
+    "service_lock.part.0",
+    10
+   ],
+   [
+    "data_start",
+    9
+   ],
+   [
+    "lift_wg_lock",
+    8
+   ],
+   [
+    "lift_quota_tick",
+    8
+   ],
+   [
+    "lift_wg_enter",
+    7
+   ],
+   [
+    "strcmp",
+    7
+   ],
+   [
+    "lift_heap_dispatch",
+    6
+   ],
+   [
+    "me1_math_dispatch_frame",
+    6
+   ],
+   [
+    "lift_equeue_dispatch",
+    6
+   ]
+  ],
+  "tsamples": 0,
+  "tcats": {},
+  "ttop": []
+ },
+ "wake": {
+  "samples": 1200,
+  "cats": {
+   "other": 548,
+   "HLE/shims": 115,
+   "gfx/pm4/mock": 10,
+   "dispatch/lookup": 220,
+   "sync(libc/lift)": 140,
+   "threads/yield/sleep": 103,
+   "mem*": 35,
+   "guest-lifted": 24,
+   "libc/syscall/io": 5
+  },
+  "top": [
+   [
+    "_recomp_guest_context_v2",
+    177
+   ],
+   [
+    "recomp_lookup_guest",
+    99
+   ],
+   [
+    "sched_yield",
+    86
+   ],
+   [
+    "_recomp_indirect_call",
+    65
+   ],
+   [
+    "__futex_abstimed_wait_cancelable64",
+    65
+   ],
+   [
+    "__lll_lock_wake",
+    46
+   ],
+   [
+    "hle_dispatch_body",
+    35
+   ],
+   [
+    "_recomp_call_shim",
+    34
+   ],
+   [
+    "_recomp_indirect_jump",
+    32
+   ],
+   [
+    "lift_fast_memcpy",
+    30
+   ],
+   [
+    "host_shim_hit",
+    25
+   ],
+   [
+    "me1_diag_block",
+    16
+   ],
+   [
+    "clock_nanosleep",
+    15
+   ],
+   [
+    "__lll_lock_wait",
+    14
+   ],
+   [
+    "data_start",
+    14
+   ],
+   [
+    "hle_dispatch_frame",
+    12
+   ],
+   [
+    "__aarch64_ldadd8_relax",
+    11
+   ],
+   [
+    "me1_math_dispatch_frame",
+    10
+   ],
+   [
+    "lift_wg_enter",
+    10
+   ],
+   [
+    "lift_wg_lock",
+    9
+   ],
+   [
+    "lift_quota_tick",
+    8
+   ],
+   [
+    "pthread_cond_broadcast",
+    8
+   ],
+   [
+    "L_tso_done_585",
+    7
+   ],
+   [
+    "lift_wg_leave",
+    6
+   ],
+   [
+    "lift_vc_bridge_capture_submit",
+    5
+   ]
+  ],
+  "tsamples": 0,
+  "tcats": {},
+  "ttop": []
+ }
+}
