@@ -1,0 +1,15 @@
+{
+  "source_commit": "40e14f6dfeb5b61227a61fa3d56cd77cd5ce9a8f",
+  "sources_sha256": {
+    "scripts/test-gnm-render-qemu.sh": "0bcaca40c0562fe8458d33bcac78965b8e5dc38da3f676774e2ea4c37a422f22",
+    "scripts/t8_cross_preflight.py": "4871cc00d7ec7fe673b4c5dc92d5de4b53c8e8dc68e4306a47f01f86ff61bce8",
+    "scripts/t8b_build_library.py": "55541db1aeff9b95de39921f6a758a4b1ccf3b10b0ec35406ff4e641dc2ea4f7",
+    "scripts/t8_gc_preventive_test.py": "439e646d1209a8297448a637cfda8be5d88695e5edf40310f6fb8b4a8d77b12a",
+    "scripts/t8_prepare_overlay.py": "9198539d1f89f3adaf72081538032ee7eb52739839e3be61e8ce35abe35191ee",
+    "scripts/t8_gc_g4_overlay.py": "d926143e2bfd59b02ae6beeae5804b91485976c9cef7af85703dc961c056c0e5"
+  },
+  "qemu_rasterizer_reachable": false,
+  "sdk_existing_link_bank_executed": false,
+  "stock_host_guard_reachable": false,
+  "test_seam_host_real_guard_reachable": true
+}

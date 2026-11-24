@@ -1,0 +1,10 @@
+/home/icasula/e1-gc-functional-20261124/src/video_core/renderer_vulkan/vk_rasterizer.cpp:621:27: error: use of undeclared identifier 'T8'
+  621 |     const float* values = T8::GuestCast<float*>(buf0.base_address);
+      |                           ^
+/home/icasula/e1-gc-functional-20261124/src/video_core/renderer_vulkan/vk_rasterizer.cpp:621:46: error: expected '(' for function-style cast or type construction
+  621 |     const float* values = T8::GuestCast<float*>(buf0.base_address);
+      |                                         ~~~~~^
+/home/icasula/e1-gc-functional-20261124/src/video_core/renderer_vulkan/vk_rasterizer.cpp:621:47: error: expected expression
+  621 |     const float* values = T8::GuestCast<float*>(buf0.base_address);
+      |                                               ^
+3 errors generated.

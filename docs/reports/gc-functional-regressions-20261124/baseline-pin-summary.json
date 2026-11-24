@@ -1,0 +1,8 @@
+{
+  "pass": true,
+  "direct_objects_checked": 395,
+  "archives_checked": 121,
+  "full_inventory": "/home/icasula/e1-gc-functional-final-20261124/baseline-input-recheck.json",
+  "full_inventory_sha256": "448df265eba90f28755c716b375f22af30d44925cecbab3313b6fa36c10504d2",
+  "baseline_elf_sha256": "f95e90ffbe07147a04d38e1ec4fc01a4ffddba85759325837a031614c2f3a013"
+}

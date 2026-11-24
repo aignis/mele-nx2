@@ -1,0 +1,22 @@
+--- positive-buffer.cpp
++++ no-image-filter.cpp
+@@ -1036,7 +1036,7 @@
+         const bool image_overlap =
+             texture_cache.HasGpuModifiedImageInRegion(cpu_addr, size_bytes);
+         if (buffer.is_picked || tracker_gpu_modified || range_gpu_modified || cpu_modified ||
+-            buffer.dma_exposed || image_overlap) {
++            buffer.dma_exposed) {
+             preventive_omitted_bytes += size_bytes;
+             return false;
+         }
+--- positive-rasterizer.cpp
++++ no-prepare-gate.cpp
+@@ -428,7 +428,7 @@
+         buffer_cache.ProcessFaultBuffer();
+     }
+     texture_cache.ProcessDownloadImages();
+-    if (prepare_depth == 0) {
++    if (true) {
+         texture_cache.RunGarbageCollector();
+         buffer_cache.RunGarbageCollector();
+     } else {

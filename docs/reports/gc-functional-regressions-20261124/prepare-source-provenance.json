@@ -1,0 +1,8 @@
+{
+  "guard_sha256": "18bec59cd518ceff55f0b7ccdb5739695814083f6ad2ef8c9d66fe8dc1c1692a",
+  "onsubmit_sha256": "20d8d87e8c3155e39ab61801ce30a158849341db4e1b508102661992458dea90",
+  "body_edits": false,
+  "test_seam": "wrapper condition + appended entry + host identity GuestCast adapter",
+  "original_wrapper": "#if defined(__SWITCH__)",
+  "test_wrapper": "#if defined(__SWITCH__) || defined(T8_GC_PREPARE_TEST)"
+}

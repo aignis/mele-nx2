@@ -1,0 +1,50 @@
+{
+  "pass": true,
+  "runs": [
+    {
+      "binary": "positive",
+      "mode": "texture",
+      "exit": 0,
+      "marker": "T8_TEXTURE_FUNCTIONAL_PASS",
+      "validation_vuids": [
+        "VUID-VkDeviceCreateInfo-pNext-pNext"
+      ],
+      "new_validation_vuids": [],
+      "binary_sha256": "232bddac1fca23b8a3329b4955a792e50e6c5998a97a726f67746b612f0564ff"
+    },
+    {
+      "binary": "no-image-filter",
+      "mode": "texture",
+      "exit": 1,
+      "marker": "GPU-modified image must conserve overlapping buffer",
+      "validation_vuids": [
+        "VUID-VkDeviceCreateInfo-pNext-pNext"
+      ],
+      "new_validation_vuids": [],
+      "binary_sha256": "a7696812faf802b62384b46d499ec6330b510318095c5edd2535b14d2151fa49"
+    },
+    {
+      "binary": "positive",
+      "mode": "prepare",
+      "exit": 0,
+      "marker": "T8_PREPARE_FUNCTIONAL_PASS",
+      "validation_vuids": [
+        "VUID-VkDeviceCreateInfo-pNext-pNext"
+      ],
+      "new_validation_vuids": [],
+      "binary_sha256": "232bddac1fca23b8a3329b4955a792e50e6c5998a97a726f67746b612f0564ff"
+    },
+    {
+      "binary": "no-prepare-gate",
+      "mode": "prepare",
+      "exit": 1,
+      "marker": "GC must skip nested preparation and execute at zero",
+      "validation_vuids": [
+        "VUID-VkDeviceCreateInfo-pNext-pNext"
+      ],
+      "new_validation_vuids": [],
+      "binary_sha256": "5f539b208008dc3a7de130a6a563260dbbf58974290ff2f528c5114236c6d644"
+    }
+  ],
+  "scope": "host Vulkan with production TextureCache and real Switch guard/OnSubmit via test-only seam; no Switch hardware run"
+}

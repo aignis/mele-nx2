@@ -1,0 +1,40 @@
+{
+  "base_commit": "40e14f6dfeb5b61227a61fa3d56cd77cd5ce9a8f",
+  "branch": "e1/gc-functional-regressions",
+  "source_sha256": {
+    "scripts/t8_gc_functional_regressions.py": "013879b6984b62f0d4f6a1cca222820e7ecce80356929a4cd93781ed670cd4c3",
+    "tests/t8_gc_functional_regressions.cpp": "46eadb52c0c0edfe441eff5d59e3c946386dd7312008b23a12a1cbd3dd4d71fa",
+    "tests/t8_gc_prepare_entry.inc": "130827815f4fa67940825aaee716c2eb86eb1a14e76054f66419b89abd775eeb",
+    "tests/t8_gc_host_guestcast.h": "bb024d27b6adac5650c7c25da1e546ee06c68a46f26735a54923d50802f99880"
+  },
+  "evidence_sha256": {
+    "README.md": "61ec3bccb9d99151884fbf7b4f1910f57fa7e697755f48acaed534c8d77dc073",
+    "baseline-pin-summary.json": "c35d55abc827096c09dde9fbecf580461b7e7dbd5812887c7962895eb1e389c4",
+    "commands.json": "fc02b962a9cae46ed8d0130af01b381c3ba4f5bea48f2b48e5d26998ae34d9f9",
+    "compile-results.json": "12f0954365771273f28cbf462fdbb96bc2947d432f33eb41694d2d94d2727ea6",
+    "delta-closure.json": "16285b375ea2ddcbb05c5158b8623a1bd44176e9eb43e896bca18c6333ddef3f",
+    "negative-source-deltas.patch": "d510421782525bcfaf41e0b18a9cc59b84f70ea2fdd4e701edd9de0e708436f3",
+    "prepare-source-provenance.json": "7b30a8ed87018e1090dcf3953d2b2b7fd715c54d5ee00056c3f7836cf6b61b60",
+    "probe-rasterizer-command.json": "064533b8d374b51142ba70c1f8f76d694594d2c54157b12c32af84f6aafc973b",
+    "probe-rasterizer-with-shim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "probe-rasterizer.log": "376fea43b3508accac71318c2ac55f1ba7c5e90280107a1d06342a75d679cae5",
+    "probe-with-shim-command.json": "a513e45b95c86c435f65bf9506f5b87b8c7274b5da3fae6c8bf5313774f5e581",
+    "results.json": "f0342c2a671f3de876675f31515f8059c678c4f56ebda56e22fcfca1c6868bef",
+    "run-no-image-filter-texture.log": "3ea936f02483030e17df3033d7bbd0c0d4c296ae6080cbb1d2637fd3dab05a26",
+    "run-no-prepare-gate-prepare.log": "026a01125e08ec9c0717be2db59d0c8bd0329587540c790935c29ca8426cbace",
+    "run-positive-prepare.log": "865f4595b17f734dc6c028fc9c2ec8c1dc7d365aad9f92f389b05ca284a5f34e",
+    "run-positive-texture.log": "0f8fdd20bc6d7cc2acfd9531379942a21cdb22fd26bb80812332cfa0054ad4f5",
+    "stock-bank-inventory.json": "70662c0c348aef7a14ffcd1be4d94b2239974bc9b1ef30740428fa1b38b6880f"
+  },
+  "elf_sha256": {
+    "positive": "232bddac1fca23b8a3329b4955a792e50e6c5998a97a726f67746b612f0564ff",
+    "no-image-filter": "a7696812faf802b62384b46d499ec6330b510318095c5edd2535b14d2151fa49",
+    "no-prepare-gate": "5f539b208008dc3a7de130a6a563260dbbf58974290ff2f528c5114236c6d644"
+  },
+  "map_sha256": {
+    "no-image-filter.map": "dbef3a94dbac409c941169869487c5e490cd811c45a883037bd79fa4c831a921",
+    "g3-link.map": "4da4d98bc26a46cb62a180dfd0cec118bb72a7a99447de727a1be267f8f7d4aa",
+    "no-prepare-gate.map": "4d84467ab2cb46ece3d3f8af3acb467db2a2530665a27cc6150c523772a8bef4"
+  },
+  "scope": "host real Vulkan, real TextureCache and real Switch RAII/OnSubmit via test-only entry; no full Draw/Dispatch or hardware run"
+}
