@@ -2,6 +2,7 @@
 #include "lift_vc_profile.h"
 #include "lift_2c0.h"
 #include "lift_memory_metrics.h"
+#include "lift_vma_json.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -49,3 +50,5 @@ int main(void){
  assert(strstr(fatal_text,"FATAL_AFFINITY")&&strstr(fatal_text,"FATAL_SHUTDOWN")&&strstr(fatal_text,"fatal error"));
  unlink(a);unlink(b);unlink(fatal_path);free(text);puts("PROFILE_INTEGRATION_PASS");
 }
+
+void lift_vma_json_snapshot(LiftVmaJsonStatus *out){memset(out,0,sizeof(*out));}

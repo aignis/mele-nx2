@@ -15,6 +15,7 @@
 #include <thread>
 #include <unistd.h>
 #include "t8_memory_metrics.h"
+#include "lift_vma_json.h"
 extern "C" {
 #include "lift_session.h"
 #include "lift_2c0.h"
@@ -77,3 +78,5 @@ int main(){
  std::printf("MEMORY_METRICS_REAL_VMA_FAKE_VULKAN_PASS vk_memory=%zu vma_objects=10 heaps=2\n",memories.size());std::printf("COLLECTION_BENCH samples=10000 total_wall_ns=%llu measured_collect_ns=%llu max_collect_ns=%llu allocator=fake-vulkan-real-vma not_gpu=1\n",(unsigned long long)elapsed,(unsigned long long)sum,(unsigned long long)peak);
  remove(telemetry.c_str());remove(partial.c_str());rmdir(dir);for(auto allocation:allocations)vmaFreeMemory(a,allocation);auto freed=T8::MemoryMetrics::Collect(a,10001,64);assert(!freed.vma_allocation_count&&freed.vk_device_memory_count_vma_owned==memories.size());vmaDestroyAllocator(a);assert(memories.empty());
 }
+
+extern "C" void lift_vma_json_snapshot(LiftVmaJsonStatus *out){*out={};}

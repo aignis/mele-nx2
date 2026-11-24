@@ -1,0 +1,14 @@
+{
+  "renderer/switch_videocore/abi/backend.cpp": "36409ee218fc3bb499ac2ed8992f543da22e45d0591755b32d8a62e5b60824b2",
+  "renderer/switch_videocore/diagnostics/t8_vma_json.cpp": "1636bffbf8113df16cdf74f2f171bb8b898363ab28eed5acee08789b576faf1f",
+  "renderer/switch_videocore/diagnostics/t8_vma_json.h": "571b04f84521e481ad9653ad6cd7a25add03756754e067f12920186d8bd9f433",
+  "renderer/switch_videocore/diagnostics/t8_vma_stats_budget.inc": "2fda7f2f35c2590cb5ce8dab2407868d03beff490ce6d62eac335dc2206d45e1",
+  "runtime/switch/source/lift_vma_json.h": "4cf7733c092a7ded610686296db00f568d11fa80651913537b8f0143ed805398",
+  "runtime/switch/source/lift_profile_integration.c": "db3d022dadc02f160103528b9e4c05e1ef968f16f38f52be1016728d44e84008",
+  "runtime/switch/source/lift_nro_io.c": "f7b0ff8f657245873cc091c8135b63ad8f7a822bd9ccb513994783096184a9f9",
+  "scripts/t8_vma_stats_overlay.py": "d234d2dd8a252c67426a57eb73c88a8fdd706810c7b6a1c5bbd3d6589b5fedc9",
+  "scripts/t8_vma_dump_overlay.py": "3e8a13df9ecbd1988f5eb686f7a2b1451b8f28c8fc2056c747a7b49289e0325f",
+  "scripts/test_vma_json.py": "43362bc6e8b959799c76c70391b2393098d480f87bd69b7bb0f723ed91660829",
+  "scripts/test_vma_json_switch.py": "b7db328761df8170adcb786a81d46a1f3d2052158dacec8e15c9d8028c36e907",
+  "tests/vma_json/fixture.cpp.in": "949857620b1b85c4bb8759687b3c5c8112dc97582db5a3eef9fa24aee9791c32"
+}

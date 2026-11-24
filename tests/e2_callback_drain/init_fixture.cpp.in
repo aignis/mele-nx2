@@ -17,6 +17,7 @@
 #include <vector>
 #include "t8_frame_profile.h"
 #include "lift_memory_metrics.h"
+#include "lift_vma_json.h"
 extern "C" {
 #include "lift_session.h"
 #include "lift_2c0.h"
@@ -142,3 +143,5 @@ int main(int argc,char** argv){
  }
  lift_session_end();std::printf("INIT_DRAIN_SAFE_PASS mode=%d\n",mode);
 }
+
+extern "C" void lift_vma_json_snapshot(LiftVmaJsonStatus *out){*out={};}

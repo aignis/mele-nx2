@@ -1,0 +1,2 @@
+VMA_JSON_FATAL_MEASURE attempted=1 completed=1 failed=0 periodic_bytes=0 oom_bytes=3774 build_ns=47506 io_ns=4854816 total_ns=9797286 min_fsync=1
+timeout: the monitored command dumped core

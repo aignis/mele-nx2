@@ -24,6 +24,7 @@
 #include "lift_trace_stats.h"
 #include "lift_diag.h"
 #include "lift_session.h"
+#include "lift_vma_json.h"
 #ifdef ME1_AUDIO
 extern void lift_audio_session_sample(uint64_t ms, int final);
 #endif
@@ -838,6 +839,9 @@ static void sampler_main(void *arg) {
         if ((profile_sec++ % 5u) == 0) {
             uint64_t tick_ns=armTicksToNs(armGetSystemTick());
             (void)lift_session_trace_flush(tick_ns,0);
+#ifdef LIFT_VIDEOCORE
+            (void)lift_vma_json_sample(tick_ns);
+#endif
             (void)lift_profile_sample(tick_ns / 1000000u,0);
         }
 #ifdef ME1_AUDIO

@@ -43,6 +43,7 @@
 #include "t8_invalidation_queue.h"
 #include "t8_frame_profile.h"
 #include "t8_memory_metrics.h"
+#include "t8_vma_json.cpp"
 #include "t8_shutdown_guard.h"
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);

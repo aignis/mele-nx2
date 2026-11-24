@@ -1,0 +1,8 @@
+{
+  "upstream": "/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include/vk_mem_alloc.h",
+  "upstream_sha256": "9831185f7a5f94da18199738c94567d89882dc2bcd4ea10cd0ccb4e822ea63ce",
+  "generated_sha256": "6445a24007bfcc79b1b1dc8b775dbecaafc030886cf2b32fbf3bc0cac3ab7967",
+  "public_header_prefix_unchanged": true,
+  "implementation_only": true,
+  "gpu_allocation_policy_changed": false
+}

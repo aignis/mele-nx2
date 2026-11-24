@@ -1,0 +1,2 @@
+pristine: /home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include/vk_mem_alloc.h:4173: void* VmaMalloc(const VkAllocationCallbacks*, size_t, size_t): Assertion `result != nullptr && "CPU memory allocation failed."' failed.
+timeout: the monitored command dumped core

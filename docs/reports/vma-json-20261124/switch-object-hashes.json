@@ -1,0 +1,8 @@
+{
+  "switch-buffer.o": "f1a02233e2ac06f307fa48ebb03f2bf0bcd508fc92f5d6c8da2497adcb4a72d2",
+  "switch-vk_instance.o": "fc9f0ae57d62bfee63ec994d7a6c51413a823925aa2af27817389e9b8f59262f",
+  "backend.o": "52ec38ecb2125e2c6e3ebc5c89eb578fa09ae4363e61f5acd2c203753d75d08c",
+  "vma.o": "5bc294645d6b6f605f1027652bb1536be44f1c8d2c0528350d1f1f4f236129e7",
+  "lift_nro_io.o": "2cb46d69a012171e270c95a5332b69de1a8066dd2bdc3146fd9d0acddda9ad2f",
+  "lift_profile_integration.o": "c945cc0f44f0f3ff2bbe49bafcad59d6745d3087e960d4e8c88321c29917d965"
+}

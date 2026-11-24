@@ -530,3 +530,7 @@ generate_callback_drain(root,u)
 
 shutil.copy2(project/"runtime/switch/source/lift_memory_metrics.h",inc/"lift_memory_metrics.h")
 shutil.copy2(project/"runtime/switch/source/lift_trace_sink.h",inc/"lift_trace_sink.h")
+
+# Detailed JSON support is staged here; fatal/lifetime hooks apply after point 2.
+from t8_vma_dump_overlay import support as prepare_vma_json
+prepare_vma_json(project,u,root)

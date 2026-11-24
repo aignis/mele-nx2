@@ -1,0 +1,503 @@
+[
+  {
+    "command": [
+      "gcc",
+      "-std=gnu11",
+      "-O2",
+      "-g",
+      "-Iruntime/switch/source",
+      "-c",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_session.c",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-lift_session.o"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "gcc",
+      "-std=gnu11",
+      "-O2",
+      "-g",
+      "-Iruntime/switch/source",
+      "-c",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_profile_integration.c",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-lift_profile_integration.o"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "-c",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/vma.cpp",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-vma.o"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/fixture.cpp",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-lift_session.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-lift_profile_integration.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-vma.o",
+      "-Wl,--wrap=fsync",
+      "-Wl,--wrap=pwrite",
+      "-Wl,--wrap=vmaBuildStatsString",
+      "-Wl,--wrap=abort",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2",
+      "periodic"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-periodic",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2",
+      "bounds"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-bounds",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2",
+      "lifetime"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-lifetime",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2",
+      "budget"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-budget",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2",
+      "oom"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-oom",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2",
+      "null"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-null",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2",
+      "throw"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-throw",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2",
+      "cpufail"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-cpufail",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2",
+      "openfail"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-openfail",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2",
+      "writefail"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-writefail",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2",
+      "syncfail"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-syncfail",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2",
+      "short"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-short",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "gcc",
+      "-std=gnu11",
+      "-O2",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-no-pie",
+      "-Iruntime/switch/source",
+      "-c",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_session.c",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-lift_session.o"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "gcc",
+      "-std=gnu11",
+      "-O2",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-no-pie",
+      "-Iruntime/switch/source",
+      "-c",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_profile_integration.c",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-lift_profile_integration.o"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-no-pie",
+      "-c",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/vma.cpp",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-vma.o"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-no-pie",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/fixture.cpp",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-lift_session.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-lift_profile_integration.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-vma.o",
+      "-Wl,--wrap=fsync",
+      "-Wl,--wrap=pwrite",
+      "-Wl,--wrap=vmaBuildStatsString",
+      "-Wl,--wrap=abort",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san",
+      "periodic"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-periodic",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san",
+      "bounds"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-bounds",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san",
+      "lifetime"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-lifetime",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san",
+      "budget"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-budget",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san",
+      "oom"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-oom",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san",
+      "null"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-null",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san",
+      "throw"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-throw",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san",
+      "cpufail"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-cpufail",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san",
+      "openfail"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-openfail",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san",
+      "writefail"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-writefail",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san",
+      "syncfail"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-syncfail",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san",
+      "short"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/san-short",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "-c",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/vma.cpp",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/pristine-vma.o"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/fixture.cpp",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-lift_session.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/o2-lift_profile_integration.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/pristine-vma.o",
+      "-Wl,--wrap=fsync",
+      "-Wl,--wrap=pwrite",
+      "-Wl,--wrap=vmaBuildStatsString",
+      "-Wl,--wrap=abort",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/pristine"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "command": [
+      "timeout",
+      "60",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/pristine",
+      "bounds"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/pristine-bounds",
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "command": [
+      "/mnt/c/Users/halco/miniconda3/python.exe",
+      "\\\\wsl.localhost\\Ubuntu\\home\\icasula\\e3-t5-f952-20261123\\upstream\\externals\\vma\\tools\\GpuMemDumpVis\\GpuMemDumpVis.py",
+      "\\\\wsl.localhost\\Ubuntu\\home\\icasula\\e2-integration-09-b5-2c0-oom\\out\\vma-json-tests-20261124-published\\recovered-oom.json",
+      "-o",
+      "\\\\wsl.localhost\\Ubuntu\\home\\icasula\\e2-integration-09-b5-2c0-oom\\out\\vma-json-tests-20261124-published\\oom-memory-map.png"
+    ],
+    "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+    "rc": 0,
+    "expected": 0
+  }
+]
