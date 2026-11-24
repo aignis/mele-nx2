@@ -2699,3 +2699,21 @@ Native wake optimization (2026-11-24, branch e1/t8-native-wake-opt from 591a7b98
 - 2026-11-24 E1: puerta nativa 1 nucleo paced sobre 348aa34a (wake-opt): FALLA, sin IME en 1200 s (5437 flips, ultimo a 1136.6 s). Hitos 80-100 s por detras de gate2 desde 300 s (PAD 987 vs 888 s, music_bank 1137 vs 1048 s). Evidencia en docs/reports/native-wake-opt-20261124/gate.
 
 2026-11-24: B PID 50452 aborted for E2 candidate 08; partial logs, ELFs, counters and process state preserved in /home/icasula/e1-wake-ab-20261124 (B/abort-state.json); no automatic A/B restart.
+
+
+## Archivo conservado de la raiz compartida (inventario E1 20261124)
+
+
+## Ventana 256-821 s de combo5: qué hace el guest en los ~9 min del menú (E1, 22-nov, solo lectura del log)
+
+Datos: `out/console/run19/combo5.log`; migas `LIFT_CRUMB` (una cada 10.000 dispatches indirectos, con el ultimo shim llamado) y lineas `GFX_JOB`/`GFX_SKIP`/`[vo] SubmitFlip`. Scripts de apoyo en `out/scan/e1_win*.py` (out/ esta ignorado por git). Reloj a 19,2 MHz.
+
+- Fases: a 256,4 s se leen los `Textures0..7_Init.tfc` y `music_bunker.isb`; de 256,4 a 821,0 s no hay ninguna apertura de fichero; a 821 s empiezan los `BIOG_2DA_UNC_*` del mapa/UI. En la ventana: 114,36 M dispatches (202 k/s), 66,08 M HLE (117 k/s, 0,58 HLE/dispatch), 6.591 `[vo] SubmitFlip` (11,7 fps). Descontando los 54 jobs gfx (204,9 s, 36 % de la ventana) quedan ~18,3 fps. Por frame: ~17.350 dispatches, ~10.000 HLE, 168 `sceGnmDrawIndex` y 36 `sceGnmDispatchDirect`.
+- No es una carga ni un bucle de espera: el guest esta renderizando el menu de forma continua (sube de 8,6 a 12,6 fps a lo largo de la ventana); no hay I/O, ni Bink, ni `strlen` masivo.
+- Reparto de HLE por frecuencia (migas ponderadas por delta de HLE): memset 27,1 %, memmove 18,1 %, memcpy 7,2 % (52,4 % en funciones de memoria), `scePthreadMutexUnlock` 10,0 %, `scePthreadGetthreadid` 9,1 %, `scePthreadMutexLock` 2,0 %, malloc 4,6 % + free 3,9 % + realloc 1,8 % (10,3 %), `sceKernelGetProcessTimeCounter` 3,6 %, matematicas 4,1 % (sincosf 1,6, roundf 1,5, fmodf 0,8, acosf 0,2), `sceGnmDrawIndex` 1,7 %, `sceGnmDispatchDirect` 0,4 %. Los intervalos con mas de 8.000 HLE/10.000 dispatches son 88 % memmove: el exceso de HLE son rafagas de memmove.
+- Hilo secundario: el slot 15 emite el 16 % de las migas y va dominado por `GetProcessTimeCounter`, `Getthreadid`, memcpy, sincosf y `sceGnmDrawIndex`; es el hilo que arma/entrega el frame. El hilo principal (slot -1, 84 %) lleva el grueso de memoria y heap.
+- No hay compilacion de shaders del guest. El sumidero traduce ~3 CS por job (156 en la ventana, sin cache) y ejecuta 4.606 `DRAW_PS` (~85/job) pero 0 `CS_DISPATCH`: no ejecuta los 36 dispatches/frame del guest. De los 54 jobs de la ventana, 27 presentan negro y 27 una imagen persistida vieja; 0 imagenes frescas; 431 `CHAIN_FAIL`.
+- Causa probable: el reloj por HLE (8,5 us de media en la ventana, incluyendo el codigo guest intercalado) y la densidad de HLE (~1 cruce cada 1,7 dispatches) limitan el frame; la mitad son funciones de memoria pequenas, mas mutex/getthreadid y malloc/free/realloc. Para 10.000 HLE/frame, a ~5 us por cruce salen ~50 ms/frame = 20 fps, el orden observado. Si el 12 fps es aceptable para el menu o hay que atacar los cruces es decision aparte.
+- Medir en combo6/perf2: (1) ticks de host por shim y por hilo (tabla nombre + ciclos + cuenta) al salir; (2) histograma de tamanos de memcpy/memset/memmove (<16/<64/<256/<1K/<4K/>=64K + bytes totales); el hook `me1_memcpy_note` ya existe y es no-op en el NRO; (3) LR/return address del guest al entrar en los 8 shims mas frecuentes, para simbolizar el bucle caliente; (4) contadores por flip (draws, dispatches, memcpy) ya en el guest; (5) en el sink, por job: tiempo render/present y si produjo imagen fresca.
+
+Inventario: [docs/limpieza-20261124/inventario-e1.md](docs/limpieza-20261124/inventario-e1.md). Estado oficial: [docs/estado-actual.md](docs/estado-actual.md). No se ejecutaron pruebas ni limpieza.
