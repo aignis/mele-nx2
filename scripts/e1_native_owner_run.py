@@ -13,8 +13,14 @@ a=p.parse_args()
 if not 30<=a.seconds<=175:p.error('budget must be 30..175 seconds (hard limit <180)')
 if a.cpu not in os.sched_getaffinity(0):p.error('CPU not available')
 def qemu_pids():
- q=subprocess.run(['ps','-eo','pid=,comm='],capture_output=True,text=True,check=True)
- return {int(row.split()[0]) for row in q.stdout.splitlines() if len(row.split())==2 and row.split()[1].startswith('qemu')}
+ # Full argv0 from /proc/<pid>/cmdline (ps comm is truncated to 15 chars); any qemu-* binary counts.
+ found=set()
+ for d in os.listdir('/proc'):
+  if not d.isdigit():continue
+  try:argv=open('/proc/'+d+'/cmdline','rb').read().split(b'\0')
+  except OSError:continue
+  if argv and os.path.basename(argv[0].decode(errors='replace')).startswith('qemu-'):found.add(int(d))
+ return found
 if qemu_pids():raise SystemExit('QEMU_BUSY: do not overlap game runs')
 defined=subprocess.check_output(['aarch64-linux-gnu-nm','--defined-only',str(a.binary.resolve())],text=True)
 required=['lift_wg_start','lift_wg_enter','lift_wg_wait','me1_wg_dump_threads','me1_wg_dump_hle']
