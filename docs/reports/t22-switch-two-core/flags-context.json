@@ -1,0 +1,417 @@
+{
+  "status": "PASS",
+  "unfenced_plain_stores": 65,
+  "guest_comment_sites": 38,
+  "unresolved": [],
+  "scope": "Exact suffix after context helper; helper uses per-owner TLS, not guest arena",
+  "helper_sha256": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+  "proofs": [
+    {
+      "file": "code_007.s",
+      "function": "0x76040",
+      "guest_pc": "0x76323",
+      "guest": "CMP CL, [RAX+RBP]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x76323: CMP CL, [RAX+RBP]\n    and w17, w21, #0xff\n    mov x16, x19\n    add x16, x16, x25\n    add x7, x28, x16\n    ldaprb w16, [x7]\n    eor w5, w17, w16\n    lsl w17, w17, #24\n    subs w17, w17, w16, lsl #24\n    lsr w17, w17, #24\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_011.s",
+      "function": "0xa7d90",
+      "guest_pc": "0xa7fab",
+      "guest": "CMP AL, [R14+RBP]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0xa7fab: CMP AL, [R14+RBP]\n    and w17, w19, #0xff\n    mov x16, x14\n    add x16, x16, x25\n    add x7, x28, x16\n    ldaprb w16, [x7]\n    eor w5, w17, w16\n    lsl w17, w17, #24\n    subs w17, w17, w16, lsl #24\n    lsr w17, w17, #24\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_013.s",
+      "function": "0xbfad0",
+      "guest_pc": "0xbfbb8",
+      "guest": "INC [RAX+4*RBP]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0xbfbb8: INC [RAX+4*RBP]\n    mov x16, x19\n    add x16, x16, x25, lsl #2\n    add x7, x16, #3\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_316\n    ldr w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_316\nL_tso_ok_316:\n    add x7, x28, x16\n    ldapr w17, [x7]\nL_tso_done_316:\n    eor w5, w17, #1\n    cset w2, cs\n    adds w17, w17, #1\n    rmif x2, #63, #2\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n    add x7, x16, #3\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_317\n    dmb ish\n    str w17, [x28, x16]\n    b L_tso_done_317\nL_tso_ok_317:\n    add x7, x28, x16\n    stlr w17, [x7]\nL_tso_done_317:\n"
+    },
+    {
+      "file": "code_013.s",
+      "function": "0xbfad0",
+      "guest_pc": "0xbfbbb",
+      "guest": "DEC [RBX+4*RBP]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0xbfbbb: DEC [RBX+4*RBP]\n    mov x16, x20\n    add x16, x16, x25, lsl #2\n    add x7, x16, #3\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_318\n    ldr w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_318\nL_tso_ok_318:\n    add x7, x28, x16\n    ldapr w17, [x7]\nL_tso_done_318:\n    eor w5, w17, #1\n    cset w2, cs\n    subs w17, w17, #1\n    rmif x2, #63, #2\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n    add x7, x16, #3\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_319\n    dmb ish\n    str w17, [x28, x16]\n    b L_tso_done_319\nL_tso_ok_319:\n    add x7, x28, x16\n    stlr w17, [x7]\nL_tso_done_319:\n"
+    },
+    {
+      "file": "code_018.s",
+      "function": "0x105830",
+      "guest_pc": "0x1058d4",
+      "guest": "XOR R14, [RDX+RBP]",
+      "stores": [
+        "strb w4, [x6, #0x9c]"
+      ],
+      "proof": "    // 0x1058d4: XOR R14, [RDX+RBP]\n    mov x16, x22\n    add x16, x16, x25\n    add x7, x16, #7\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_476\n    ldr x16, [x28, x16]\n    dmb ishld\n    b L_tso_done_476\nL_tso_ok_476:\n    add x7, x28, x16\n    ldapr x16, [x7]\nL_tso_done_476:\n    eor x14, x14, x16\n    tst x14, x14\n    eor w4, w14, w14, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n"
+    },
+    {
+      "file": "code_018.s",
+      "function": "0x105830",
+      "guest_pc": "0x105954",
+      "guest": "XOR RBX, [RDX+RBP]",
+      "stores": [
+        "strb w4, [x6, #0x9c]"
+      ],
+      "proof": "    // 0x105954: XOR RBX, [RDX+RBP]\n    mov x16, x22\n    add x16, x16, x25\n    add x7, x16, #7\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_481\n    ldr x16, [x28, x16]\n    dmb ishld\n    b L_tso_done_481\nL_tso_ok_481:\n    add x7, x28, x16\n    ldapr x16, [x7]\nL_tso_done_481:\n    eor x20, x20, x16\n    tst x20, x20\n    eor w4, w20, w20, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n"
+    },
+    {
+      "file": "code_018.s",
+      "function": "0x105830",
+      "guest_pc": "0x1059d4",
+      "guest": "XOR RBX, [RDX+RBP]",
+      "stores": [
+        "strb w4, [x6, #0x9c]"
+      ],
+      "proof": "    // 0x1059d4: XOR RBX, [RDX+RBP]\n    mov x16, x22\n    add x16, x16, x25\n    add x7, x16, #7\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_486\n    ldr x16, [x28, x16]\n    dmb ishld\n    b L_tso_done_486\nL_tso_ok_486:\n    add x7, x28, x16\n    ldapr x16, [x7]\nL_tso_done_486:\n    eor x20, x20, x16\n    tst x20, x20\n    eor w4, w20, w20, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n"
+    },
+    {
+      "file": "code_018.s",
+      "function": "0x105830",
+      "guest_pc": "0x105a54",
+      "guest": "XOR RBX, [RDX+RBP]",
+      "stores": [
+        "strb w4, [x6, #0x9c]"
+      ],
+      "proof": "    // 0x105a54: XOR RBX, [RDX+RBP]\n    mov x16, x22\n    add x16, x16, x25\n    add x7, x16, #7\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_491\n    ldr x16, [x28, x16]\n    dmb ishld\n    b L_tso_done_491\nL_tso_ok_491:\n    add x7, x28, x16\n    ldapr x16, [x7]\nL_tso_done_491:\n    eor x20, x20, x16\n    tst x20, x20\n    eor w4, w20, w20, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n"
+    },
+    {
+      "file": "code_018.s",
+      "function": "0x105830",
+      "guest_pc": "0x105ad4",
+      "guest": "XOR RBX, [RDX+RBP]",
+      "stores": [
+        "strb w4, [x6, #0x9c]"
+      ],
+      "proof": "    // 0x105ad4: XOR RBX, [RDX+RBP]\n    mov x16, x22\n    add x16, x16, x25\n    add x7, x16, #7\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_496\n    ldr x16, [x28, x16]\n    dmb ishld\n    b L_tso_done_496\nL_tso_ok_496:\n    add x7, x28, x16\n    ldapr x16, [x7]\nL_tso_done_496:\n    eor x20, x20, x16\n    tst x20, x20\n    eor w4, w20, w20, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n"
+    },
+    {
+      "file": "code_018.s",
+      "function": "0x105830",
+      "guest_pc": "0x105b54",
+      "guest": "XOR RBX, [RDX+RBP]",
+      "stores": [
+        "strb w4, [x6, #0x9c]"
+      ],
+      "proof": "    // 0x105b54: XOR RBX, [RDX+RBP]\n    mov x16, x22\n    add x16, x16, x25\n    add x7, x16, #7\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_501\n    ldr x16, [x28, x16]\n    dmb ishld\n    b L_tso_done_501\nL_tso_ok_501:\n    add x7, x28, x16\n    ldapr x16, [x7]\nL_tso_done_501:\n    eor x20, x20, x16\n    tst x20, x20\n    eor w4, w20, w20, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n"
+    },
+    {
+      "file": "code_018.s",
+      "function": "0x105830",
+      "guest_pc": "0x105bd4",
+      "guest": "XOR RBX, [RDX+RBP]",
+      "stores": [
+        "strb w4, [x6, #0x9c]"
+      ],
+      "proof": "    // 0x105bd4: XOR RBX, [RDX+RBP]\n    mov x16, x22\n    add x16, x16, x25\n    add x7, x16, #7\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_506\n    ldr x16, [x28, x16]\n    dmb ishld\n    b L_tso_done_506\nL_tso_ok_506:\n    add x7, x28, x16\n    ldapr x16, [x7]\nL_tso_done_506:\n    eor x20, x20, x16\n    tst x20, x20\n    eor w4, w20, w20, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n"
+    },
+    {
+      "file": "code_018.s",
+      "function": "0x105830",
+      "guest_pc": "0x105c54",
+      "guest": "XOR RBX, [RDX+RBP]",
+      "stores": [
+        "strb w4, [x6, #0x9c]"
+      ],
+      "proof": "    // 0x105c54: XOR RBX, [RDX+RBP]\n    mov x16, x22\n    add x16, x16, x25\n    add x7, x16, #7\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_511\n    ldr x16, [x28, x16]\n    dmb ishld\n    b L_tso_done_511\nL_tso_ok_511:\n    add x7, x28, x16\n    ldapr x16, [x7]\nL_tso_done_511:\n    eor x20, x20, x16\n    tst x20, x20\n    eor w4, w20, w20, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n"
+    },
+    {
+      "file": "code_115.s",
+      "function": "0x5b12e0",
+      "guest_pc": "0x5b1436",
+      "guest": "TEST [RSI+4*RBP+0x40], R12L",
+      "stores": [
+        "strb w4, [x6, #0x9c]"
+      ],
+      "proof": "    // 0x5b1436: TEST [RSI+4*RBP+0x40], R12L\n    mov x16, x23\n    add x16, x16, x25, lsl #2\n    add x16, x16, #64\n    add x7, x16, #3\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_2668\n    ldr w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_2668\nL_tso_ok_2668:\n    add x7, x28, x16\n    ldapr w17, [x7]\nL_tso_done_2668:\n    ands w3, w17, w12\n    eor w4, w3, w3, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n"
+    },
+    {
+      "file": "code_115.s",
+      "function": "0x5b12e0",
+      "guest_pc": "0x5b145b",
+      "guest": "TEST [RSI+4*RBP+0x40], EBX",
+      "stores": [
+        "strb w4, [x6, #0x9c]"
+      ],
+      "proof": "    // 0x5b145b: TEST [RSI+4*RBP+0x40], EBX\n    mov x16, x23\n    add x16, x16, x25, lsl #2\n    add x16, x16, #64\n    add x7, x16, #3\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_2670\n    ldr w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_2670\nL_tso_ok_2670:\n    add x7, x28, x16\n    ldapr w17, [x7]\nL_tso_done_2670:\n    ands w3, w17, w20\n    eor w4, w3, w3, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n"
+    },
+    {
+      "file": "code_236.s",
+      "function": "0xdfc990",
+      "guest_pc": "0xdfce6a",
+      "guest": "CMP [RDX+RBP+0x6c], 0x0",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0xdfce6a: CMP [RDX+RBP+0x6c], 0x0\n    mov x16, x22\n    add x16, x16, x25\n    add x16, x16, #108\n    add x7, x16, #3\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_631\n    ldr w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_631\nL_tso_ok_631:\n    add x7, x28, x16\n    ldapr w17, [x7]\nL_tso_done_631:\n    mov w6, #0x0\n    eor w5, w17, w6\n    subs w3, w17, #0\n    eor w4, w3, w3, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w3\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_258.s",
+      "function": "0xf6e810",
+      "guest_pc": "0xf6ead4",
+      "guest": "CMP [RAX+RBP], EDX",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0xf6ead4: CMP [RAX+RBP], EDX\n    mov x16, x19\n    add x16, x16, x25\n    add x7, x16, #3\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_2116\n    ldr w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_2116\nL_tso_ok_2116:\n    add x7, x28, x16\n    ldapr w17, [x7]\nL_tso_done_2116:\n    eor w5, w17, w22\n    subs w3, w17, w22\n    eor w4, w3, w3, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w3\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_258.s",
+      "function": "0xf6e810",
+      "guest_pc": "0xf6ead9",
+      "guest": "CMP [RAX+RBP+0x4], EBX",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0xf6ead9: CMP [RAX+RBP+0x4], EBX\n    mov x16, x19\n    add x16, x16, x25\n    add x16, x16, #4\n    add x7, x16, #3\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_2117\n    ldr w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_2117\nL_tso_ok_2117:\n    add x7, x28, x16\n    ldapr w17, [x7]\nL_tso_done_2117:\n    eor w5, w17, w20\n    subs w3, w17, w20\n    eor w4, w3, w3, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w3\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_267.s",
+      "function": "0xff95c0",
+      "guest_pc": "0xff96cd",
+      "guest": "TEST [RBX+RBP], 0x1",
+      "stores": [
+        "strb w4, [x6, #0x9c]"
+      ],
+      "proof": "    // 0xff96cd: TEST [RBX+RBP], 0x1\n    mov x16, x20\n    add x16, x16, x25\n    add x7, x28, x16\n    ldaprb w17, [x7]\n    mov w0, #0x1\n    lsl w17, w17, #24\n    ands w17, w17, w0, lsl #24\n    lsr w17, w17, #24\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n"
+    },
+    {
+      "file": "code_373.s",
+      "function": "0x16893f0",
+      "guest_pc": "0x16895d0",
+      "guest": "CMP R12, [R13+8*RBP+0x10]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x16895d0: CMP R12, [R13+8*RBP+0x10]\n    mov x16, x13\n    add x16, x16, x25, lsl #3\n    add x16, x16, #16\n    add x7, x16, #7\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_2132\n    ldr x16, [x28, x16]\n    dmb ishld\n    b L_tso_done_2132\nL_tso_ok_2132:\n    add x7, x28, x16\n    ldapr x16, [x7]\nL_tso_done_2132:\n    eor w5, w12, w16\n    subs x3, x12, x16\n    eor w4, w3, w3, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w3\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_390.s",
+      "function": "0x17a7410",
+      "guest_pc": "0x17a7597",
+      "guest": "CMP [RCX+8*RBP], EDI",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x17a7597: CMP [RCX+8*RBP], EDI\n    mov x16, x21\n    add x16, x16, x25, lsl #3\n    add x7, x16, #3\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_2828\n    ldr w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_2828\nL_tso_ok_2828:\n    add x7, x28, x16\n    ldapr w17, [x7]\nL_tso_done_2828:\n    eor w5, w17, w24\n    subs w3, w17, w24\n    eor w4, w3, w3, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w3\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_443.s",
+      "function": "0x1bb8040",
+      "guest_pc": "0x1bb821b",
+      "guest": "CMP [RCX+RBP], EDX",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1bb821b: CMP [RCX+RBP], EDX\n    mov x16, x21\n    add x16, x16, x25\n    add x7, x16, #3\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_708\n    ldr w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_708\nL_tso_ok_708:\n    add x7, x28, x16\n    ldapr w17, [x7]\nL_tso_done_708:\n    eor w5, w17, w22\n    subs w3, w17, w22\n    eor w4, w3, w3, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w3\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca64e0",
+      "guest_pc": "0x1ca65bf",
+      "guest": "CMP [RDX+2*RBP+0x6], -0x1",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca65bf: CMP [RDX+2*RBP+0x6], -0x1\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #6\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_679\n    ldrh w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_679\nL_tso_ok_679:\n    add x7, x28, x16\n    ldaprh w17, [x7]\nL_tso_done_679:\n    mov w0, #0xffff\n    movz w6, #0xffff\n    movk w6, #0xffff, lsl #16\n    eor w5, w17, w6\n    lsl w17, w17, #16\n    subs w17, w17, w0, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca6e6b",
+      "guest": "CMP [RDX+2*RBP+0x6], -0x1",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca6e6b: CMP [RDX+2*RBP+0x6], -0x1\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #6\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_880\n    ldrh w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_880\nL_tso_ok_880:\n    add x7, x28, x16\n    ldaprh w17, [x7]\nL_tso_done_880:\n    mov w0, #0xffff\n    movz w6, #0xffff\n    movk w6, #0xffff, lsl #16\n    eor w5, w17, w6\n    lsl w17, w17, #16\n    subs w17, w17, w0, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca6e81",
+      "guest": "CMP R9W, [RDX+2*RBP+0x2]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca6e81: CMP R9W, [RDX+2*RBP+0x2]\n    and w17, w9, #0xffff\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #2\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_882\n    ldrh w16, [x28, x16]\n    dmb ishld\n    b L_tso_done_882\nL_tso_ok_882:\n    add x7, x28, x16\n    ldaprh w16, [x7]\nL_tso_done_882:\n    eor w5, w17, w16\n    lsl w17, w17, #16\n    subs w17, w17, w16, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca6e89",
+      "guest": "CMP R11W, [RDX+2*RBP+0x4]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca6e89: CMP R11W, [RDX+2*RBP+0x4]\n    and w17, w11, #0xffff\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #4\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_883\n    ldrh w16, [x28, x16]\n    dmb ishld\n    b L_tso_done_883\nL_tso_ok_883:\n    add x7, x28, x16\n    ldaprh w16, [x7]\nL_tso_done_883:\n    eor w5, w17, w16\n    lsl w17, w17, #16\n    subs w17, w17, w16, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca73b0",
+      "guest": "CMP [RDX+2*RBP+0x6], -0x1",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca73b0: CMP [RDX+2*RBP+0x6], -0x1\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #6\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_1023\n    ldrh w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_1023\nL_tso_ok_1023:\n    add x7, x28, x16\n    ldaprh w17, [x7]\nL_tso_done_1023:\n    mov w0, #0xffff\n    movz w6, #0xffff\n    movk w6, #0xffff, lsl #16\n    eor w5, w17, w6\n    lsl w17, w17, #16\n    subs w17, w17, w0, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca73db",
+      "guest": "CMP [RDX+2*RBP+0x6], -0x1",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca73db: CMP [RDX+2*RBP+0x6], -0x1\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #6\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_1024\n    ldrh w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_1024\nL_tso_ok_1024:\n    add x7, x28, x16\n    ldaprh w17, [x7]\nL_tso_done_1024:\n    mov w0, #0xffff\n    movz w6, #0xffff\n    movk w6, #0xffff, lsl #16\n    eor w5, w17, w6\n    lsl w17, w17, #16\n    subs w17, w17, w0, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca73f1",
+      "guest": "CMP R9W, [RDX+2*RBP+0x2]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca73f1: CMP R9W, [RDX+2*RBP+0x2]\n    and w17, w9, #0xffff\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #2\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_1026\n    ldrh w16, [x28, x16]\n    dmb ishld\n    b L_tso_done_1026\nL_tso_ok_1026:\n    add x7, x28, x16\n    ldaprh w16, [x7]\nL_tso_done_1026:\n    eor w5, w17, w16\n    lsl w17, w17, #16\n    subs w17, w17, w16, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca73f9",
+      "guest": "CMP R14W, [RDX+2*RBP+0x4]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca73f9: CMP R14W, [RDX+2*RBP+0x4]\n    and w17, w14, #0xffff\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #4\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_1027\n    ldrh w16, [x28, x16]\n    dmb ishld\n    b L_tso_done_1027\nL_tso_ok_1027:\n    add x7, x28, x16\n    ldaprh w16, [x7]\nL_tso_done_1027:\n    eor w5, w17, w16\n    lsl w17, w17, #16\n    subs w17, w17, w16, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca7a2b",
+      "guest": "CMP [RDX+2*RBP+0x6], -0x1",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca7a2b: CMP [RDX+2*RBP+0x6], -0x1\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #6\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_1175\n    ldrh w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_1175\nL_tso_ok_1175:\n    add x7, x28, x16\n    ldaprh w17, [x7]\nL_tso_done_1175:\n    mov w0, #0xffff\n    movz w6, #0xffff\n    movk w6, #0xffff, lsl #16\n    eor w5, w17, w6\n    lsl w17, w17, #16\n    subs w17, w17, w0, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca7a41",
+      "guest": "CMP R15W, [RDX+2*RBP+0x2]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca7a41: CMP R15W, [RDX+2*RBP+0x2]\n    and w17, w15, #0xffff\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #2\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_1177\n    ldrh w16, [x28, x16]\n    dmb ishld\n    b L_tso_done_1177\nL_tso_ok_1177:\n    add x7, x28, x16\n    ldaprh w16, [x7]\nL_tso_done_1177:\n    eor w5, w17, w16\n    lsl w17, w17, #16\n    subs w17, w17, w16, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca7a49",
+      "guest": "CMP R14W, [RDX+2*RBP+0x4]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca7a49: CMP R14W, [RDX+2*RBP+0x4]\n    and w17, w14, #0xffff\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #4\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_1178\n    ldrh w16, [x28, x16]\n    dmb ishld\n    b L_tso_done_1178\nL_tso_ok_1178:\n    add x7, x28, x16\n    ldaprh w16, [x7]\nL_tso_done_1178:\n    eor w5, w17, w16\n    lsl w17, w17, #16\n    subs w17, w17, w16, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca7b7b",
+      "guest": "CMP [RDX+2*RBP+0x6], -0x1",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca7b7b: CMP [RDX+2*RBP+0x6], -0x1\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #6\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_1200\n    ldrh w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_1200\nL_tso_ok_1200:\n    add x7, x28, x16\n    ldaprh w17, [x7]\nL_tso_done_1200:\n    mov w0, #0xffff\n    movz w6, #0xffff\n    movk w6, #0xffff, lsl #16\n    eor w5, w17, w6\n    lsl w17, w17, #16\n    subs w17, w17, w0, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca7b91",
+      "guest": "CMP R15W, [RDX+2*RBP+0x2]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca7b91: CMP R15W, [RDX+2*RBP+0x2]\n    and w17, w15, #0xffff\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #2\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_1202\n    ldrh w16, [x28, x16]\n    dmb ishld\n    b L_tso_done_1202\nL_tso_ok_1202:\n    add x7, x28, x16\n    ldaprh w16, [x7]\nL_tso_done_1202:\n    eor w5, w17, w16\n    lsl w17, w17, #16\n    subs w17, w17, w16, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca7b99",
+      "guest": "CMP R14W, [RDX+2*RBP+0x4]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca7b99: CMP R14W, [RDX+2*RBP+0x4]\n    and w17, w14, #0xffff\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #4\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_1203\n    ldrh w16, [x28, x16]\n    dmb ishld\n    b L_tso_done_1203\nL_tso_ok_1203:\n    add x7, x28, x16\n    ldaprh w16, [x7]\nL_tso_done_1203:\n    eor w5, w17, w16\n    lsl w17, w17, #16\n    subs w17, w17, w16, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca7ccc",
+      "guest": "CMP [RDX+2*RBP+0x6], -0x1",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca7ccc: CMP [RDX+2*RBP+0x6], -0x1\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #6\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_1225\n    ldrh w17, [x28, x16]\n    dmb ishld\n    b L_tso_done_1225\nL_tso_ok_1225:\n    add x7, x28, x16\n    ldaprh w17, [x7]\nL_tso_done_1225:\n    mov w0, #0xffff\n    movz w6, #0xffff\n    movk w6, #0xffff, lsl #16\n    eor w5, w17, w6\n    lsl w17, w17, #16\n    subs w17, w17, w0, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca7ce2",
+      "guest": "CMP R11W, [RDX+2*RBP+0x2]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca7ce2: CMP R11W, [RDX+2*RBP+0x2]\n    and w17, w11, #0xffff\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #2\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_1227\n    ldrh w16, [x28, x16]\n    dmb ishld\n    b L_tso_done_1227\nL_tso_ok_1227:\n    add x7, x28, x16\n    ldaprh w16, [x7]\nL_tso_done_1227:\n    eor w5, w17, w16\n    lsl w17, w17, #16\n    subs w17, w17, w16, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    },
+    {
+      "file": "code_457.s",
+      "function": "0x1ca6890",
+      "guest_pc": "0x1ca7cea",
+      "guest": "CMP R10W, [RDX+2*RBP+0x4]",
+      "stores": [
+        "strb w4, [x6, #0x9c]",
+        "strb w5, [x6, #0x9d]"
+      ],
+      "proof": "    // 0x1ca7cea: CMP R10W, [RDX+2*RBP+0x4]\n    and w17, w10, #0xffff\n    mov x16, x22\n    add x16, x16, x25, lsl #1\n    add x16, x16, #4\n    add x7, x16, #1\n    eor x7, x7, x16\n    tbz x7, #4, L_tso_ok_1228\n    ldrh w16, [x28, x16]\n    dmb ishld\n    b L_tso_done_1228\nL_tso_ok_1228:\n    add x7, x28, x16\n    ldaprh w16, [x7]\nL_tso_done_1228:\n    eor w5, w17, w16\n    lsl w17, w17, #16\n    subs w17, w17, w16, lsl #16\n    lsr w17, w17, #16\n    eor w4, w17, w17, lsr #4\n    eor w4, w4, w4, lsr #2\n    eor w4, w4, w4, lsr #1\n    eor w4, w4, #1\n    and w4, w4, #1\n    eor w5, w5, w17\n    ubfx w5, w5, #4, #1\n    stp x16, x30, [sp, #-16]!\n    bl _recomp_guest_context_v2\n    mov x6, x16\n    ldp x16, x30, [sp], #16\n    strb w4, [x6, #0x9c]\n    strb w5, [x6, #0x9d]\n"
+    }
+  ]
+}

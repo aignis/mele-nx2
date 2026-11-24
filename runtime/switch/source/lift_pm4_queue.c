@@ -9,6 +9,7 @@
 #include "lift_pm4_queue.h"
 #include "lift_sync.h"
 static LiftMutex g_pm4_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_PM4);
+#include "label_access.h"
 extern void lift_render_note_pm4(uint64_t addr, uint32_t dwords) __attribute__((weak));   /* lift_render_job.c */
 #ifdef LIFT_PM4_TEST
 extern uint8_t *guest;
@@ -52,7 +53,7 @@ static int wait_ready(uint64_t packet, uint32_t n, uint64_t *poll) {
     uint64_t addr = ((uint64_t)(high & 0xffffu) << 32) | (low & ~3u);
     *poll = addr;
     if (!valid(addr, 4)) { fprintf(stderr, "[pm4] invalid WAIT_REG_MEM address=0x%llx\n", (unsigned long long)addr); return 1; }
-    uint32_t value = __atomic_load_n((uint32_t *)(void *)(guest + addr), __ATOMIC_ACQUIRE);
+    uint32_t value = label_load32_acquire(guest + addr);
     /* POLL_ADDRESS_LO[1:0] selects byte swap (AMD PM4 WAIT_REG_MEM). */
     switch (low & 3u) {
     case 1: value = ((value & 0x00ff00ffu) << 8) | ((value & 0xff00ff00u) >> 8); break;

@@ -8,6 +8,8 @@ static _Thread_local unsigned native_backoff_rounds;
 #include <stdlib.h>
 /* This contract exercises cooperative reentry; native backoff has its own real-thread contract. */
 static void native_backoff(void){abort();}
+/* Progress logging has no cooperative side effects; native owners are tested separately. */
+static void native_progress(const char *event){(void)event;if(lift_preemptive_mode)abort();}
 #include "hle_call.h"
 #include "guest_context.h"
 #include "import_map.h"

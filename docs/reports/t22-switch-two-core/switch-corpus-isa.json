@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-t22-two-core-evidence/switch-corpus.a",
+  "bytes": 416107474,
+  "sha256": "4d1eebcf06f4acfb707c59e05a317dc2c687ad0dedd8639310c98ddc0decda1a",
+  "member_count": 466,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

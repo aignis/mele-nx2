@@ -54,6 +54,7 @@ typedef struct {
     uint64_t generation;
     int state, detached, native_bound;
     int native_created,native_ready,native_launching,native_joining;
+    int native_core;
     int ps4_priority;
     uint64_t ps4_affinity,ps4_attr;
 #ifdef __SWITCH__
@@ -93,6 +94,19 @@ static int g_started, g_main_state = TH_RUNNING;
 static int native_enabled;
 #ifdef __SWITCH__
 static uint32_t native_core_mask,native_core_next;
+/* Effective process rights, never physical core counts or PS4 affinity metadata. */
+static uint32_t native_select_mask(uint64_t allowed, unsigned count) {
+ if(!allowed || allowed>UINT32_MAX)return 0;
+ uint32_t selected=0;
+ for(unsigned k=0;k<32 && count;k++)if(allowed&(UINT64_C(1)<<k)){selected|=1u<<k;--count;}
+ return count?0:selected;
+}
+static int native_verify_affinity(int slot,int core,uint64_t generation) {
+ s32 ideal=-1;u64 applied=0,tid=0;Result rc=svcGetThreadCoreMask(&ideal,&applied,CUR_THREAD_HANDLE);
+ Result trc=svcGetThreadId(&tid,CUR_THREAD_HANDLE);int cpu=svcGetCurrentProcessorNumber();
+ fprintf(stderr,"LIFT_NATIVE_AFFINITY slot=%d generation=%llu tid=%llu requested=0x%llx applied=0x%llx ideal=%d cpu=%d query=0x%x tid_rc=0x%x\n",slot,(unsigned long long)generation,(unsigned long long)tid,core>=0?1ull<<core:0,(unsigned long long)applied,ideal,cpu,rc,trc);
+ return rc || trc || !tid || core<0 || applied!=(1ull<<core) || cpu!=core ? -1:0;
+}
 #endif
 static _Thread_local unsigned native_backoff_rounds,native_yield_rounds,native_time_ticks;
 static _Thread_local uint64_t native_last_yield_ns;
@@ -107,6 +121,16 @@ static unsigned g_thread_events;
 static uint64_t g_last_time_value;
 static unsigned g_time_calls, g_time_same, g_time_yields;
 
+/* Per-owner evidence counts actual HLE entries and slow spin probes, not FPS.
+ * Log only the first event and powers of two >=1024, plus the final count.
+ * TLS avoids races and distinguishes reused slots with their generation. */
+static _Thread_local uint64_t native_progress_count;
+static void native_progress(const char *event) {
+ if(!lift_preemptive_mode)return;
+ uint64_t n=++native_progress_count;
+ if(n==1 || (n>=1024 && !(n&(n-1))))
+  fprintf(stderr,"LIFT_NATIVE_PROGRESS slot=%d generation=%llu events=%llu event=%s\n",g_current_idx,(unsigned long long)(g_current_idx<0?0:g_threads[g_current_idx].generation),(unsigned long long)n,event);
+}
 /* Step3a attachment API for an already reserved slot. No native guest launcher. */
 int me1_wait_concurrent(void) { return lift_preemptive_mode!=0; }
 int me1_native_threads_enabled(void) { return native_enabled; }
@@ -129,7 +153,7 @@ static void native_pause(unsigned round) {
 }
 /* HLE entry resets only short-spin streaks. Explicit yields keep an independent
  * streak across HLE calls, decaying after a2ms gap of useful/nonpolling work. */
-static void native_backoff(void) {lift_native_spin_left=64;native_pause(++native_backoff_rounds);}
+static void native_backoff(void) {native_progress("spin");lift_native_spin_left=64;native_pause(++native_backoff_rounds);}
 static void native_owner_yield(void) {
  uint64_t now=wait_now_ns();
  if(now-native_last_yield_ns>2000000ull)native_yield_rounds=0;
@@ -177,7 +201,7 @@ unsigned long long lift_spin_fast_hits __attribute__((visibility("hidden")));
 unsigned long long lift_spin_slow_calls __attribute__((visibility("hidden")));
 #endif
 static _Thread_local unsigned g_hle_depth[THREAD_MAX + 1];
-void lift_hle_enter(void) { if(lift_preemptive_mode){native_backoff_rounds=0;lift_native_spin_left=64;} int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }
+void lift_hle_enter(void) { native_progress("hle");if(lift_preemptive_mode){native_backoff_rounds=0;lift_native_spin_left=64;} int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }
 void lift_hle_leave(void) {
  int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1;
  if(s>=0 && s<=THREAD_MAX) {
@@ -211,7 +235,7 @@ int me1_threads_bind_current(int idx) {
  if(t->state!=TH_RUNNABLE || t->native_bound){lift_mutex_unlock(&thread_lock);return -1;}
  t->native_bound=1;__atomic_store_n(&t->state,TH_RUNNING,__ATOMIC_RELEASE);
  lift_mutex_unlock(&thread_lock);
- g_current_idx=idx;lift_preemptive_mode=1;lift_quota_left=0xffffffffu;native_backoff_rounds=0;lift_native_spin_left=64;
+ g_current_idx=idx;native_progress_count=0;lift_preemptive_mode=1;lift_quota_left=0xffffffffu;native_backoff_rounds=0;lift_native_spin_left=64;
  lift_guest_context_activate(&t->cpu);
  return 0;
 }
@@ -220,6 +244,7 @@ void me1_threads_complete_current(uint64_t result) {
 #ifdef LIFT_HLE_OBSERVER
  lift_hle_observer_retire(g_current_idx);
 #endif
+ fprintf(stderr,"LIFT_NATIVE_PROGRESS slot=%d generation=%llu events=%llu event=done\n",g_current_idx,(unsigned long long)g_threads[g_current_idx].generation,(unsigned long long)native_progress_count);
  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[g_current_idx];
  t->result=result;t->native_bound=0;
  __atomic_store_n(&t->state,t->detached && !t->native_created?TH_FREE:TH_DONE,__ATOMIC_RELEASE);
@@ -291,7 +316,7 @@ int me1_has_runnable_other(void) {
 void me1_threads_activate_main(void) {
     static __thread int bound;
     if(!native_enabled && !bound) { lift_2c0_bind("guest-cooperative",1); bound=1; }
-    g_current_idx=-1;lift_preemptive_mode=native_enabled;native_backoff_rounds=0;lift_native_spin_left=64;
+    g_current_idx=-1;native_progress_count=0;lift_preemptive_mode=native_enabled;native_backoff_rounds=0;lift_native_spin_left=64;
     memset(g_hle_depth,0,sizeof(g_hle_depth));
     lift_quota_left=lift_yield_quota?lift_yield_quota:0xffffffffu;
     lift_guest_context_activate(&g_main_cpu);
@@ -303,23 +328,21 @@ void me1_threads_init(uint64_t tls_base) {
      * (host/QEMU) or a ME1_NATIVE_1CORE=1 build (Switch has no launch environment). */
     const char *native=getenv("ME1_NATIVE_THREADS");
     native_enabled=native && native[0]=='1' && !native[1];
-#ifdef LIFT_NATIVE_1CORE
+#if defined(LIFT_NATIVE_1CORE) || defined(LIFT_NATIVE_2CORE)
     native_enabled=1;
 #endif
 #ifdef __SWITCH__
     if(native_enabled) {
-        /* T21: preserve the validated 09 split without assuming physical core count.
-         * Native guest owners use the lowest process-allowed core, exactly like
-         * lift_2c0 GUEST; CP/pending/audio retain the next allowed role core.
-         * Multicore guest execution remains outside this Switch option until B1-B4
-         * and effective platform masks are validated. */
         u64 mask=0;Result rc=svcGetInfo(&mask,InfoType_CoreMask,CUR_PROCESS_HANDLE,0);
-        uint32_t process_mask=(!rc && mask && mask<=UINT32_MAX)?(uint32_t)mask:0;
-        int core=-1;
-        for(unsigned k=0;k<32;k++)if(process_mask&(1u<<k)){core=(int)k;break;}
-        native_core_mask=core>=0?1u<<core:0;
-        native_core_next=core>=0?(unsigned)core:0;
-        fprintf(stderr,"LIFT_NATIVE_POLICY enabled=1 cores=1 core=%d priority=0x2c process_mask=0x%x mask=0x%x query=0x%x\n",core,process_mask,native_core_mask,rc);
+        unsigned cores=1;
+#ifdef LIFT_NATIVE_2CORE
+        cores=2;
+#endif
+        native_core_mask=rc?0:native_select_mask(mask,cores);
+        native_core_next=native_core_mask?(unsigned)__builtin_ctz(native_core_mask):0;
+        fprintf(stderr,"LIFT_NATIVE_POLICY enabled=1 cores=%u priority=0x2c process_mask=0x%llx mask=0x%x query=0x%x stack=%u\n",cores,(unsigned long long)mask,native_core_mask,rc,NATIVE_STACK_SIZE);
+        /* No silent downgrade, invalid launch or use of unavailable cores. */
+        if(!native_core_mask)abort();
     }
 #else
     if(native_enabled)fprintf(stderr,"LIFT_NATIVE_POLICY enabled=1 stack=%u affinity=inherit\n",NATIVE_STACK_SIZE);
@@ -681,6 +704,9 @@ static void native_entry_body(void *opaque) {
   if(lift_cond_wait_ns(ready,&thread_lock,UINT64_MAX))abort();
  }
  lift_mutex_unlock(&thread_lock);
+#ifdef __SWITCH__
+ if(native_verify_affinity(slot,t->native_core,t->generation))abort();
+#endif
  if(me1_threads_bind_current(slot))abort();
  uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,fs=t->tls_off;
  fprintf(stderr,"LIFT_NATIVE_START slot=%d fn=0x%llx fs=0x%llx\n",slot,(unsigned long long)fn,(unsigned long long)fs);
@@ -704,11 +730,13 @@ int me1_thread_launch(int idx) {
 #endif
  lift_mutex_unlock(&thread_lock);
 #ifdef __SWITCH__
+ t->native_core=pref;
  Result rc=pref<0?1:threadCreate(&t->os_thread,native_entry_body,t,NULL,NATIVE_STACK_SIZE,0x2c,pref);
  int created=!rc;
- if(!rc)rc=svcSetThreadCoreMask(t->os_thread.handle,pref,mask);
+ if(!rc)rc=svcSetThreadCoreMask(t->os_thread.handle,pref,1ull<<pref);
  if(!rc)rc=threadStart(&t->os_thread);
  if(rc && created)threadClose(&t->os_thread);
+ fprintf(stderr,"LIFT_NATIVE_LAUNCH slot=%d generation=%llu core=%d mask=0x%llx rc=0x%x created=%d\n",idx,(unsigned long long)t->generation,pref,pref<0?0:1ull<<pref,rc,created);
 #else
  pthread_attr_t attr;int rc=pthread_attr_init(&attr);
  if(!rc){rc=pthread_attr_setstacksize(&attr,NATIVE_STACK_SIZE);if(!rc)rc=pthread_create(&t->os_thread,&attr,native_pthread_entry,t);pthread_attr_destroy(&attr);}
@@ -796,16 +824,15 @@ int me1_native_main_start(void) {
  me1_threads_activate_main();
  if(!native_enabled)return 0;
 #ifdef __SWITCH__
- lift_mutex_lock(&thread_lock);uint32_t mask=native_core_mask;int pref=-1;
- for(unsigned k=0;k<32;k++){unsigned core=(native_core_next+k)%32;if(mask&(1u<<core)){pref=(int)core;native_core_next=(core+1)%32;break;}}
- lift_mutex_unlock(&thread_lock);
+ /* Main keeps the validated 09 guest role. Other owners rotate over the
+  * selected effective bits, starting at the second bit after main. */
+ int pref=native_core_mask?__builtin_ctz(native_core_mask):-1;
  if(pref<0)return -1;
+ lift_mutex_lock(&thread_lock);native_core_next=(unsigned)(pref+1)%32;lift_mutex_unlock(&thread_lock);
  Result rc=svcSetThreadPriority(CUR_THREAD_HANDLE,0x2c);
- if(!rc)rc=svcSetThreadCoreMask(CUR_THREAD_HANDLE,pref,mask);
  if(rc)return -1;
- /* Keep the existing 09 session provider/fatal sink valid for native main too.
-  * Same lowest allowed bit as native_core_mask; verifies the effective mask. */
  lift_2c0_bind("guest-native",1);
+ if(native_verify_affinity(-1,pref,0))return -1;
 #endif
  return 0;
 }

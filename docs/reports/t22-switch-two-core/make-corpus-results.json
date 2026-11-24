@@ -1,0 +1,38 @@
+[
+  {
+    "name": "switch",
+    "command": [
+      "make",
+      "-s",
+      "-C",
+      "/home/icasula/e1-t22-two-core-evidence/make-config/build-runtime-lift-gfx",
+      "-f",
+      "/home/icasula/e1-t22-switch-two-core/runtime/switch/Makefile.runtime-lift",
+      "TOPDIR=/home/icasula/e1-t22-switch-two-core/runtime/switch",
+      "GFX=1",
+      "GFX_BACKEND=videocore",
+      "ME1_NATIVE_2CORE=1",
+      "CORPUS_RSP=/home/icasula/e1-t22-two-core-evidence/switch-corpus.rsp",
+      "two-core-corpus-check"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "old09",
+    "command": [
+      "make",
+      "-s",
+      "-C",
+      "/home/icasula/e1-t22-two-core-evidence/make-config/build-runtime-lift-gfx",
+      "-f",
+      "/home/icasula/e1-t22-switch-two-core/runtime/switch/Makefile.runtime-lift",
+      "TOPDIR=/home/icasula/e1-t22-switch-two-core/runtime/switch",
+      "GFX=1",
+      "GFX_BACKEND=videocore",
+      "ME1_NATIVE_2CORE=1",
+      "CORPUS_RSP=/home/icasula/e1-t22-two-core-evidence/old-09.rsp",
+      "two-core-corpus-check"
+    ],
+    "rc": 2
+  }
+]

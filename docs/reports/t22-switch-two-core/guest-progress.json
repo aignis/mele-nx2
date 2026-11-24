@@ -1,0 +1,165 @@
+{
+  "scope": "Actual HLE entries + slow spin probes; not dispatch/block counters",
+  "owners": [
+    {
+      "slot": -1,
+      "generation": 0,
+      "events": 8388608
+    },
+    {
+      "slot": 0,
+      "generation": 1,
+      "events": 30
+    },
+    {
+      "slot": 0,
+      "generation": 3,
+      "events": 262144
+    },
+    {
+      "slot": 1,
+      "generation": 2,
+      "events": 24
+    },
+    {
+      "slot": 1,
+      "generation": 4,
+      "events": 262144
+    },
+    {
+      "slot": 2,
+      "generation": 5,
+      "events": 262144
+    },
+    {
+      "slot": 3,
+      "generation": 6,
+      "events": 262144
+    },
+    {
+      "slot": 4,
+      "generation": 7,
+      "events": 16384
+    },
+    {
+      "slot": 5,
+      "generation": 8,
+      "events": 16384
+    },
+    {
+      "slot": 6,
+      "generation": 9,
+      "events": 16384
+    },
+    {
+      "slot": 7,
+      "generation": 10,
+      "events": 8192
+    },
+    {
+      "slot": 8,
+      "generation": 11,
+      "events": 1
+    },
+    {
+      "slot": 9,
+      "generation": 12,
+      "events": 262144
+    },
+    {
+      "slot": 10,
+      "generation": 13,
+      "events": 4096
+    },
+    {
+      "slot": 11,
+      "generation": 14,
+      "events": 65536
+    },
+    {
+      "slot": 12,
+      "generation": 15,
+      "events": 65536
+    },
+    {
+      "slot": 13,
+      "generation": 16,
+      "events": 65536
+    },
+    {
+      "slot": 14,
+      "generation": 17,
+      "events": 65536
+    },
+    {
+      "slot": 15,
+      "generation": 18,
+      "events": 540566
+    },
+    {
+      "slot": 15,
+      "generation": 23,
+      "events": 1048576
+    },
+    {
+      "slot": 16,
+      "generation": 19,
+      "events": 305723
+    },
+    {
+      "slot": 17,
+      "generation": 20,
+      "events": 606771
+    },
+    {
+      "slot": 18,
+      "generation": 21,
+      "events": 262144
+    },
+    {
+      "slot": 19,
+      "generation": 22,
+      "events": 4194304
+    },
+    {
+      "slot": 20,
+      "generation": 24,
+      "events": 1024
+    },
+    {
+      "slot": 21,
+      "generation": 25,
+      "events": 4096
+    },
+    {
+      "slot": 22,
+      "generation": 26,
+      "events": 1024
+    },
+    {
+      "slot": 23,
+      "generation": 27,
+      "events": 1
+    },
+    {
+      "slot": 24,
+      "generation": 28,
+      "events": 8192
+    },
+    {
+      "slot": 25,
+      "generation": 29,
+      "events": 4096
+    },
+    {
+      "slot": 26,
+      "generation": 30,
+      "events": 1
+    },
+    {
+      "slot": 27,
+      "generation": 31,
+      "events": 1024
+    }
+  ]
+}

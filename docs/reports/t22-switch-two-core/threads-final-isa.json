@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-t22-two-core-evidence/threads-final.a",
+  "bytes": 319146,
+  "sha256": "5c1204fa3d7e9c238238845c556a256143a543505ee3e980092af384c23671f7",
+  "member_count": 1,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

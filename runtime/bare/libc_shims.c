@@ -9,6 +9,7 @@
  */
 
 #include <stdint.h>
+#include <stdatomic.h>
 #include <string.h>
 #include "hle_call.h"
 
@@ -98,13 +99,14 @@ int me1_sema_create(int initial) { (void)initial; return 0; }
 int me1_sema_signal(int id) { (void)id; return 0; }
 int me1_sema_wait(int id, int tries) { (void)id; (void)tries; return 0; }
 #endif
-static LiftMutex fios_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
-static LiftMutex sync_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
-static LiftMutex evf_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
-static LiftMutex rng_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
-static LiftMutex format_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
-static LiftMutex bare_eq_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_EQ);
-static LiftMutex alloc_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_HEAP);
+static LiftMutex misc_service_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE,"misc_service");
+static LiftMutex fios_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE,"fios");
+static LiftMutex sync_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE,"sync");
+static LiftMutex evf_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE,"evf");
+static LiftMutex rng_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE,"rng");
+static LiftMutex format_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE,"format");
+static LiftMutex bare_eq_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_EQ,"bare_eq");
+static LiftMutex alloc_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_HEAP,"alloc");
 static heap_blk *free_list;
 static _Atomic uint64_t direct_next = DIRECT_OFF; /* direct-memory arena inside the guest window */
 static _Atomic uint64_t heap_next = HEAP_OFF + 0x1000;
@@ -1428,9 +1430,10 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (cpy) d[i] = 0;                       /* wcscpy copies the terminator */
         for (; !cpy && i < rdx; i++) d[i] = 0;
         {
-            static unsigned traced;
-            if (traced < 12) {
-                traced++;
+            static _Atomic unsigned traced;
+            unsigned ticket=atomic_load_explicit(&traced,memory_order_relaxed);
+            while(ticket<12 && !atomic_compare_exchange_weak_explicit(&traced,&ticket,ticket+1,memory_order_relaxed,memory_order_relaxed)){}
+            if (ticket < 12) {
                 me1_puts("[wcs] ");
                 me1_puts(name);
                 me1_puts(" src=\"");
@@ -1621,17 +1624,26 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
      * (Dinkumware call_once): run cb(NULL, pv, NULL) once, mark the flag when it returns
      * non-zero. Returning without calling skipped the initialisation it guards (P-D36). */
     if (str_eq(name, "_ZSt13_Execute_onceRSt9once_flagPFiPvS1_PS1_ES1_")) {
-#if defined(__aarch64__)
+#if defined(__aarch64__) || defined(ME1_EXECUTE_ONCE_TEST)
         extern void *recomp_lookup_guest(uint64_t rip);
-        extern uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp,
-                                      uint64_t rdi, uint64_t rsi, uint64_t rdx);
-        if (!gok(rdi, 8)) return 0;
-        if (*(uint64_t *)(void *)(guest + rdi)) return 1;
-        void *fn = recomp_lookup_guest(rsi);
-        if (!fn) return 0;
-        uint64_t r = call_guest_cb(fn, (uint64_t)guest, a[18], (a[7] - 1024u) & ~15ull, 0, rdx, 0);
-        if ((uint32_t)r) *(uint64_t *)(void *)(guest + rdi) = 1;
-        return (uint32_t)r != 0;
+        extern uint64_t call_guest_cb(void *,uint64_t,uint64_t,uint64_t,uint64_t,uint64_t,uint64_t);
+        if (!gok(rdi,8)) return 0;
+        uint8_t *g=gmem(rdi);
+        for (;;) {
+            lift_mutex_lock(&sync_lock);
+            if (__atomic_load_n(&g[0],__ATOMIC_ACQUIRE)) {lift_mutex_unlock(&sync_lock);return 1;}
+            if (!g[1]) {g[1]=1;lift_mutex_unlock(&sync_lock);break;}
+            lift_mutex_unlock(&sync_lock);lift_sync_assert_unlocked();me1_yield();
+        }
+        /* Same in-progress byte as __cxa_guard, but never hold a service lock
+         * over callback execution. A zero result releases the claim for retry. */
+        void *fn=recomp_lookup_guest(rsi);
+        lift_sync_assert_unlocked();
+        uint64_t r=fn?call_guest_cb(fn,(uint64_t)guest,a[18],(a[7]-1024u)&~15ull,0,rdx,0):0;
+        lift_mutex_lock(&sync_lock);
+        if ((uint32_t)r) __atomic_store_n(&g[0],1,__ATOMIC_RELEASE);
+        g[1]=0;lift_mutex_unlock(&sync_lock);
+        return (uint32_t)r!=0;
 #else
         return 0;
 #endif
@@ -3316,8 +3328,20 @@ static int has_printf(const char *n) {
  for(;*n;n++) if(str_pref(n,"printf")) return 1;
  return 0;
 }
+/* Verified bodies: guest-buffer operations, immutable constants and stateless libm.
+ * gmtime/localtime, dialog/sysmodule/NP state are deliberately NOT exempt. */
+static int service_reentrant(const char *n) {
+ static const char *const names[]={"__error","fwrite","fread","fclose","fflush","rewind","fwide","ferror","clearerr","setvbuf","setbuf","fseek","fseeko","ftell","ftello","fgetc","getc","ungetc","fgets","feof","fputc","putc","strlen","strnlen","memcpy","memmove","memset","memcmp","strcmp","strncmp","strcpy","strncpy","wcslen","wcsnlen","wcsncpy","wcscpy","wcscmp","wcsncmp","wcschr","wcsrchr","wcsstr","wcscat","wcstok","_Towctrans","towctrans","towlower","towupper","_Iswctype","_Wctob","strchr","strrchr","memchr","strstr","strcat","strlcpy","strspn","strcspn","strcasecmp","strncasecmp","strtok_r","strtol","strtoll","strtoull","_Stoul","_Stoull","_WStoul","__cxa_pure_virtual","__cxa_deleted_virtual","__cxa_atexit","atexit","getpid","mktime","localtime_s","sceKernelGetDirectMemorySize","sceKernelGetProcessTimeCounterFrequency","sceKernelGetProcessTimeCounter","sceKernelGetProcessTime","sceKernelGettimeofday","sceKernelClockGettime","clock_gettime","sceKernelGetTscFrequency","sceKernelReadTsc","sceKernelIsNeoMode","sceKernelGetCpumode","sceKernelGetCurrentCpu","sceKernelIsProspero","time","gettimeofday","clock","sceRtcGetCurrentClock","sceRtcGetCurrentClockLocalTime","sceRtcGetDayOfWeek","sin","cos","tan","asin","acos","atan","exp","log","log10","sqrt","floor","round","trunc","atan2","pow","fmod","exp2","ceil","fabs","ldexp","frexp","modf","sincos","sinf","cosf","tanf","asinf","acosf","atanf","expf","logf","log10f","sqrtf","floorf","roundf","truncf","atan2f","powf","fmodf","exp2f","ceilf","fabsf","ldexpf","frexpf","modff","sincosf","__isnanf","__isfinitef","__isnan","__isfinite","atof","strtod","wcstod","strtof","abs","labs","llabs","scePthreadYield","sched_yield","sceKernelUsleep","usleep","sceKernelSleep","sleep","sceKernelNanosleep","nanosleep","qsort","_ZSt13_Execute_onceRSt9once_flagPFiPvS1_PS1_ES1_","sceKernelCreateSema","sceKernelSignalSema","sceKernelWaitSema","sceKernelPollSema","sceKernelCancelSema","sceKernelDeleteSema"};
+ for(unsigned i=0;i<sizeof(names)/sizeof(names[0]);i++)if(str_eq(n,names[i]))return 1;
+ return 0;
+}
 static LiftMutex *service_lock(const char *name) {
  if(!name) return 0;
+#if ME1_IO_HLE_ROUTED
+ /* The generated platform shim delegates these families to io_lock (rank 4).
+  * The bare fallback still needs its misc lock when routing is absent. */
+ if(str_eq(name,"localeconv") || str_pref(name,"scePad") || str_pref(name,"sceUserService") || str_pref(name,"sceAudioOut") || str_pref(name,"sceIme"))return 0;
+#endif
  if(str_pref(name,"sceFios")) return &fios_lock;
  if(str_pref(name,"scePthreadMutex") || str_pref(name,"pthread_mutex_") ||
     str_pref(name,"scePthreadCond") || str_pref(name,"pthread_cond_") || str_pref(name,"__cxa_guard_")) return &sync_lock;
@@ -3327,10 +3351,15 @@ static LiftMutex *service_lock(const char *name) {
  if(has_printf(name) || str_eq(name,"puts") || str_eq(name,"fputs") || str_eq(name,"perror")) return &format_lock;
  if(str_eq(name,"_Getpctype") || str_eq(name,"_Getptolower") || str_eq(name,"_Getptoupper")) return &format_lock;
  if(str_eq(name,"sceKernelCreateEqueue") || str_eq(name,"sceKernelDeleteEqueue") || str_eq(name,"sceKernelWaitEqueue") || str_eq(name,"sceVideoOutAddFlipEvent") || str_eq(name,"sceVideoOutSetFlipRate")) return &bare_eq_lock;
- return 0;
+ /* GNM pure packet writers or internally protected GNM/VO observation. Unhandled
+  * names use unimpl_lock. EQ-specific VideoOut routes were selected above. */
+ if(str_pref(name,"sceGnm") || str_pref(name,"sceVideoOut")) return 0;
+ if(str_pref(name,"scePthread") || str_pref(name,"pthread_")) return 0;
+ if(service_reentrant(name)) return 0;
+ return &misc_service_lock;
 }
 static int service_can_block(const char *n) {
- return n && (str_eq(n,"__cxa_guard_acquire") || str_eq(n,"scePthreadJoin") || str_eq(n,"pthread_join") || str_eq(n,"sceKernelWaitSema") || str_eq(n,"sceKernelWaitEventFlag") || str_eq(n,"scePthreadMutexLock") || str_eq(n,"pthread_mutex_lock") || str_eq(n,"scePthreadMutexTimedlock") || str_eq(n,"pthread_mutex_timedlock") || str_eq(n,"scePthreadCondWait") || str_eq(n,"pthread_cond_wait") || str_eq(n,"scePthreadCondTimedwait") || str_eq(n,"pthread_cond_timedwait") || str_eq(n,"sceKernelUsleep") || str_eq(n,"usleep") || str_eq(n,"sceKernelSleep") || str_eq(n,"sleep") || str_eq(n,"sceKernelNanosleep") || str_eq(n,"nanosleep"));
+ return n && (str_eq(n,"qsort") || str_eq(n,"_ZSt13_Execute_onceRSt9once_flagPFiPvS1_PS1_ES1_") || str_eq(n,"__cxa_guard_acquire") || str_eq(n,"scePthreadJoin") || str_eq(n,"pthread_join") || str_eq(n,"sceKernelWaitSema") || str_eq(n,"sceKernelWaitEventFlag") || str_eq(n,"scePthreadMutexLock") || str_eq(n,"pthread_mutex_lock") || str_eq(n,"scePthreadMutexTimedlock") || str_eq(n,"pthread_mutex_timedlock") || str_eq(n,"scePthreadCondWait") || str_eq(n,"pthread_cond_wait") || str_eq(n,"scePthreadCondTimedwait") || str_eq(n,"pthread_cond_timedwait") || str_eq(n,"sceKernelUsleep") || str_eq(n,"usleep") || str_eq(n,"sceKernelSleep") || str_eq(n,"sleep") || str_eq(n,"sceKernelNanosleep") || str_eq(n,"nanosleep"));
 }
 uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult *result) {
  if(service_can_block(name)) lift_sync_assert_unlocked();
@@ -3348,8 +3377,11 @@ uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult 
 }
 static uint64_t hle_dispatch_same(HleServiceActivation *activation,const char *name,const uint64_t *args) {
  LiftHleResult result={0};
- if(activation->lock && service_lock(name)==activation->lock)
-  return hle_dispatch_body(name,args,&result,activation);
+ if(activation->lock && service_lock(name)==activation->lock) {
+  lift_mutex_service_enter(activation->lock);
+  uint64_t value=hle_dispatch_body(name,args,&result,activation);
+  lift_mutex_service_leave(activation->lock);return value;
+ }
  return hle_dispatch_frame(name,args,&result);
 }
 void me1_equeue_signal(uint64_t eq) { lift_mutex_lock(&bare_eq_lock);equeue_signal_locked(eq);lift_mutex_unlock(&bare_eq_lock); }

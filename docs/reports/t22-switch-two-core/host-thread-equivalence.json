@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "scope": "Final Switch-only launch diagnostic has no host allocated-section delta",
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e1-t22-two-core-game/src/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e1-t22-two-core-game/src/runtime/switch/source",
+    "-I/home/icasula/e1-t22-two-core-game/artifacts/out/codex-imports/final",
+    "-I/home/icasula/e1-t22-two-core-game/artifacts/out/pd3-gen",
+    "-DLIFT_VIDEOCORE",
+    "-DME1_HOST_VC_MOCK",
+    "-DME1_HOST_AUDIO_PACED",
+    "-pthread",
+    "-I.",
+    "-DME1_HOST_REAL_OODLE",
+    "-DLIFT_YIELD_QUOTA=4096",
+    "-DLIFT_SYNC_CHECKS",
+    "-c",
+    "/home/icasula/e1-t22-two-core-evidence/current-host/lift_threads.c",
+    "-o",
+    "/home/icasula/e1-t22-two-core-evidence/current-host/lift_threads.o"
+  ],
+  "nodebug_sha256": "8d9ad4337dddae6ae73cb1593e2204e36d91db481662910023d4f94bfbdc4948"
+}

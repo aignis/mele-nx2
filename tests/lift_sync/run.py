@@ -34,7 +34,7 @@ for arch in (['host','aarch64'] if a.arch=='all' else [a.arch]):
    if not a.wait_free or probe.returncode!=0:raise RuntimeError('QEMU_BUSY '+probe.stdout)
    time.sleep(3)
  for name,files in variants.items():
-  exe=out/(arch+'-'+name);cmd=[('gcc' if arch=='host' else 'aarch64-linux-gnu-gcc'),'-pthread','-O2','-g','-DLIFT_SYNC_CHECKS','-DME1_HOST_BENCH','-I'+str(s)]
+  exe=out/(arch+'-'+name);cmd=[('gcc' if arch=='host' else 'aarch64-linux-gnu-gcc'),'-pthread','-O2','-g','-DLIFT_SYNC_CHECKS','-DME1_HOST_BENCH','-I'+str(s),'-I'+str(r/'runtime/bare')]
   if arch=='aarch64':cmd+=['-static','-no-pie']
   if name in ('videoout','equeue'):cmd+=['-DLIFT_VIDEOOUT_TEST']
   if name=='pm4':cmd+=['-DLIFT_PM4_TEST']
