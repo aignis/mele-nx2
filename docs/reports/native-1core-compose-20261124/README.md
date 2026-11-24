@@ -140,3 +140,16 @@ Re-run after the fixes: tests/e2_audio/run.sh (9 PASS markers incl. both new), n
 run.py/run_sema.py (TSAN 0 races)/audit, native_waits, service_locks, lift_sync, run_cache.sh,
 devkitA64 audit (0 MRS TPIDR_EL0, only lift_threads.o differs default vs opt-in): all PASS.
 Host lift-host relinked, `nm -u` empty, SHA256 4021648c946a4e700c32b30a25cfc30f13a14d5e102dfad90a519f1358a6fa29.
+
+## Review #1 incremental: open failure at the HLE (2026-11-24)
+
+The incremental review asked to turn a failed `lift_audio_open()` into an HLE error and unpublish the
+port. Not applied: it contradicts the accepted integration 03 design (#513,
+docs/integration-03-audio-test-20261124.md "Fallback expected"): when audout init/format/worker fails
+the backend becomes unavailable and the game keeps a silent HLE port instead of failing audio open.
+`ME1_AUDIO=0` behaves the same way. The port is not leaked: it is a live silent port closed normally.
+New end-to-end contract through `me1_io_hle` (test_hle_unlocked.c): two opens with the backend
+failing get distinct valid handles, Output returns the port length, Close frees both slots, Output on a
+closed handle is rejected, and a later open reuses a freed slot: AUDIO_HLE_SILENT_FALLBACK_PASS.
+Changing this to an HLE error needs an explicit team decision (risk: ME1 behavior on failed audio open
+is unknown).
