@@ -1,0 +1,166 @@
+{
+  "normal": {
+    "sample": {
+      "submit": 0,
+      "age_sample_submit": 0,
+      "age_period_submits": 32,
+      "age_threshold": 0,
+      "version": 1,
+      "size": 192,
+      "age_bytes": [
+        19431424,
+        0,
+        0,
+        0,
+        0
+      ],
+      "eligible_clean_bytes": 131072,
+      "eligible_clean_count": 3,
+      "evicted_bytes": 98304,
+      "evicted_count": 2,
+      "omitted_bytes": 16941056,
+      "omitted_count": 510,
+      "omitted_reason_bytes": [
+        16613376,
+        16613376,
+        65536,
+        196608,
+        0,
+        65536
+      ],
+      "dma_marked_count": 2,
+      "dma_marked_bytes": 131072
+    },
+    "age_sample_32": {
+      "submit": 32,
+      "age_sample_submit": 32,
+      "age_period_submits": 32,
+      "age_threshold": 32,
+      "version": 1,
+      "size": 192,
+      "age_bytes": [
+        65536,
+        19333120,
+        0,
+        0,
+        0
+      ],
+      "eligible_clean_bytes": 32768,
+      "eligible_clean_count": 1,
+      "evicted_bytes": 0,
+      "evicted_count": 0,
+      "omitted_bytes": 0,
+      "omitted_count": 0,
+      "omitted_reason_bytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dma_marked_count": 0,
+      "dma_marked_bytes": 0
+    },
+    "completed_submits": 33,
+    "peak_traced_buffer_bytes": 19496960,
+    "status": {
+      "attempted": 3414,
+      "accepted": 3414,
+      "written": 3414,
+      "dropped_busy": 0,
+      "dropped_queue": 0,
+      "dropped_budget": 0,
+      "dropped_invalid": 0,
+      "dropped_unavailable": 0,
+      "write_failed": 0,
+      "bytes_accepted": 267520,
+      "bytes_written": 267520,
+      "queued": 0,
+      "last_errno": 0,
+      "flushes": 54,
+      "fsync_errors": 0,
+      "final": 1
+    }
+  },
+  "abort": {
+    "request": {
+      "request": 7,
+      "submit": 0,
+      "origin": 2,
+      "address": 67436544,
+      "requested": 131072,
+      "final_address": 67436544,
+      "final_size": 131072,
+      "sources": 1
+    },
+    "source": {
+      "request": 7,
+      "ordinal": 0,
+      "id": 5,
+      "generation": 6,
+      "address": 67436544,
+      "size": 65536
+    },
+    "queued_before_abort": 28,
+    "status": {
+      "attempted": 29,
+      "accepted": 29,
+      "written": 29,
+      "dropped_busy": 0,
+      "dropped_queue": 0,
+      "dropped_budget": 0,
+      "dropped_invalid": 0,
+      "dropped_unavailable": 0,
+      "write_failed": 0,
+      "bytes_accepted": 2248,
+      "bytes_written": 2248,
+      "queued": 0,
+      "last_errno": 0,
+      "flushes": 1,
+      "fsync_errors": 0,
+      "final": 1
+    },
+    "journal_sha256": "cd945c71b59aa8605ab2c2572a153f73e8eafccc99496c811dd8c6c2e9cede34"
+  },
+  "abort-full": {
+    "request": {
+      "request": 7,
+      "submit": 0,
+      "origin": 2,
+      "address": 67436544,
+      "requested": 131072,
+      "final_address": 67436544,
+      "final_size": 131072,
+      "sources": 1
+    },
+    "source": {
+      "request": 7,
+      "ordinal": 0,
+      "id": 5,
+      "generation": 6,
+      "address": 67436544,
+      "size": 65536
+    },
+    "queued_before_abort": 256,
+    "status": {
+      "attempted": 329,
+      "accepted": 256,
+      "written": 256,
+      "dropped_busy": 0,
+      "dropped_queue": 73,
+      "dropped_budget": 0,
+      "dropped_invalid": 0,
+      "dropped_unavailable": 0,
+      "write_failed": 0,
+      "bytes_accepted": 13120,
+      "bytes_written": 13120,
+      "queued": 0,
+      "last_errno": 0,
+      "flushes": 1,
+      "fsync_errors": 0,
+      "final": 1
+    },
+    "journal_sha256": "9b913691f2361060b3b75421a9bb67b07024e05147cd525bd3fc884f60de2b87"
+  }
+}

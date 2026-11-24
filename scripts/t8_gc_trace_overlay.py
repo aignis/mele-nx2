@@ -70,6 +70,12 @@ HELPERS = """#ifdef T8_GC_PREVENTIVE
 namespace {
 u64 t8_trace_next_gen = 0;
 u64 t8_trace_next_gc = 0;
+std::atomic_flag t8_submit_lock = ATOMIC_FLAG_INIT;
+LiftGcSubmitSample t8_submit_latest{};
+bool t8_submit_valid = false;
+u64 t8_dma_marked_count = 0, t8_dma_marked_bytes = 0;
+LiftGcSubmitSample t8_submit_work{}; // CP-owned, never accessed by sampler
+
 
 enum : u32 {
     T8_KIND_BUF_CREATE = 2,
@@ -100,12 +106,26 @@ inline void T8TraceEmit(u32 kind, u64 submit, const Payload& p) {
     (void)lift_session_trace_emit(kind, submit, 0, &p, sizeof(p));
 }
 }  // namespace
+extern "C" int lift_vc_gc_submit_snapshot(LiftGcSubmitSample *out) {
+    if (!out) return 0;
+    if (t8_submit_lock.test_and_set(std::memory_order_acquire)) return -2;
+    const bool valid = t8_submit_valid;
+    if (valid) *out = t8_submit_latest;
+    t8_submit_lock.clear(std::memory_order_release);
+    return valid ? 1 : 0;
+}
 #endif
 
 """
 
 
 def apply(upstream: Path, root: Path, save, switch):
+    import shutil
+    project = Path(__file__).resolve().parents[1]
+    for name in ["lift_gc_submit.h"]:
+        shutil.copy2(project / "runtime/switch/source" / name, root / "include" / name)
+    shutil.copy2(project / "renderer/switch_videocore/include/t8_gc_request.h", root / "include/t8_gc_request.h")
+
     def generated(rel):
         base = root / "src" if rel.endswith(".cpp") else root / "include"
         return (base / rel).read_text()
@@ -130,12 +150,38 @@ def apply(upstream: Path, root: Path, save, switch):
     # --- include the sink header (file scope, so extern "C" resolves globally) --
     old = '#include "video_core/texture_cache/texture_cache.h"\n'
     new = ('#include "video_core/texture_cache/texture_cache.h"\n'
-           '#ifdef T8_GC_PREVENTIVE\n#include "lift_trace_sink.h"\n#endif\n')
+           '#ifdef T8_GC_PREVENTIVE\n#include "lift_trace_sink.h"\n#include "lift_gc_submit.h"\n#include "t8_gc_request.h"\n#include <atomic>\n#endif\n')
     branch = _once(branch, old, new)
 
     # --- helper block (payload structs, kinds, emit helper, counters) ----------
     old = "namespace VideoCore {\n\nstatic constexpr size_t DataShareBufferSize = 64_KB;\n"
     new = "namespace VideoCore {\n\n" + HELPERS + "static constexpr size_t DataShareBufferSize = 64_KB;\n"
+    branch = _once(branch, old, new)
+
+    old = """BufferId BufferCache::CreateBuffer(VAddr device_addr, u32 wanted_size) {
+    const VAddr device_addr_end"""
+    new = """BufferId BufferCache::CreateBuffer(VAddr device_addr, u32 wanted_size) {
+#ifdef T8_GC_PREVENTIVE
+    const VAddr t8_original_address = device_addr;
+    const u32 t8_original_size = wanted_size;
+#endif
+    const VAddr device_addr_end"""
+    branch = _once(branch, old, new)
+
+    # Pre-allocation context: source identities exist before replacement/VMA.
+    old = """    std::optional<Buffer> new_buffer;
+    if (TryMakeBuffer"""
+    new = """#ifdef T8_GC_PREVENTIVE
+    auto t8_source = [&](u32 i) {
+        const BufferId id = overlap.ids[i];
+        const Buffer& b = slot_buffers[id];
+        return T8::GcTrace::Source{0, i, id.index, b.trace_gen, b.CpuAddr(), b.SizeBytes()};
+    };
+    T8::GcTrace::Scope t8_request(gc_tick, t8_original_address, t8_original_size, overlap.begin, size,
+                                 static_cast<u32>(overlap.ids.size()), t8_source);
+#endif
+    std::optional<Buffer> new_buffer;
+    if (TryMakeBuffer"""
     branch = _once(branch, old, new)
 
     # --- CreateBuffer: assign identity and emit BUFFER_CREATE before the join ---
@@ -160,6 +206,7 @@ def apply(upstream: Path, root: Path, save, switch):
         create_evt.dedicated = 0;
         create_evt.reserved = 0;
         T8TraceEmit(T8_KIND_BUF_CREATE, gc_tick, create_evt);
+        t8_request.complete(create_evt.id, create_evt.gen, 0);
     }
 #endif
     for (const BufferId overlap_id : overlap.ids) {
@@ -247,7 +294,13 @@ def apply(upstream: Path, root: Path, save, switch):
     old = """        buffer.dma_exposed = true;
         VAddr start = std::max(buffer.CpuAddr(), device_addr);
 """
-    new = """        buffer.dma_exposed = true;
+    new = """#ifdef T8_GC_PREVENTIVE
+        if (!buffer.dma_exposed) {
+            ++t8_dma_marked_count;
+            t8_dma_marked_bytes += buffer.SizeBytes();
+        }
+#endif
+        buffer.dma_exposed = true;
 #ifdef T8_GC_PREVENTIVE
         {
             T8EvtDmaMark dma_evt{};
@@ -258,6 +311,55 @@ def apply(upstream: Path, root: Path, save, switch):
 #endif
         VAddr start = std::max(buffer.CpuAddr(), device_addr);
 """
+    branch = _once(branch, old, new)
+
+    old = """void BufferCache::RunGarbageCollector() {
+    SCOPE_EXIT {"""
+    new = """void BufferCache::RunGarbageCollector() {
+#ifdef T8_GC_PREVENTIVE
+    if (instance.CanReportMemoryUsage()) total_used_memory = instance.GetDeviceMemoryUsage();
+    auto& sample = t8_submit_work;
+    sample.version = LIFT_GC_SUBMIT_VERSION;
+    sample.size = sizeof(sample);
+    sample.submit = gc_tick;
+    sample.age_period_submits = 32;
+    sample.dma_marked_count = std::exchange(t8_dma_marked_count, 0);
+    sample.dma_marked_bytes = std::exchange(t8_dma_marked_bytes, 0);
+    sample.evicted_bytes = sample.evicted_count = sample.omitted_bytes = sample.omitted_count = 0;
+    for (auto& bytes : sample.omitted_reason_bytes) bytes = 0;
+    if (gc_tick % 32 == 0) {
+        sample.age_sample_submit = gc_tick;
+        sample.age_threshold = std::min<u64>(total_used_memory >= critical_gc_memory ? 80 : 160, gc_tick);
+#ifdef T8_BUFFER_GC_HOST_TEST
+        if (std::getenv("T8_FORCE_BUFFER_GC")) sample.age_threshold = 0;
+#endif
+        for (auto& bytes : sample.age_bytes) bytes = 0;
+        sample.eligible_clean_bytes = sample.eligible_clean_count = 0;
+        lru_cache.ForEachItemBelow(gc_tick, [&](BufferId id) {
+            const Buffer& b = slot_buffers[id];
+            const u64 age = gc_tick - b.trace_lru_tick;
+            const unsigned bucket = age < 32 ? 0 : age < 80 ? 1 : age < 160 ? 2 : age < 320 ? 3 : 4;
+            sample.age_bytes[bucket] += b.SizeBytes();
+            if (age >= sample.age_threshold && !b.is_picked && !b.dma_exposed &&
+                !memory_tracker->IsRegionGpuModified(b.CpuAddr(), b.SizeBytes()) &&
+                !gpu_modified_ranges.Intersects(b.CpuAddr(), b.SizeBytes()) &&
+                !memory_tracker->IsRegionCpuModified(b.CpuAddr(), b.SizeBytes()) &&
+                !texture_cache.HasGpuModifiedImageInRegion(b.CpuAddr(), b.SizeBytes())) {
+                sample.eligible_clean_bytes += b.SizeBytes();
+                ++sample.eligible_clean_count;
+            }
+        });
+    }
+    SCOPE_EXIT {
+        T8TraceEmit(14, sample.submit, sample);
+        if (!t8_submit_lock.test_and_set(std::memory_order_acquire)) {
+            t8_submit_latest = sample;
+            t8_submit_valid = true;
+            t8_submit_lock.clear(std::memory_order_release);
+        }
+    };
+#endif
+    SCOPE_EXIT {"""
     branch = _once(branch, old, new)
 
     # --- RunGarbageCollector: GC_BEGIN after config is computed ------------------
@@ -336,6 +438,10 @@ def apply(upstream: Path, root: Path, save, switch):
     new = """            buffer.dma_exposed || image_overlap) {
             preventive_omitted_bytes += size_bytes;
             ++t8_omitted_count;
+            sample.omitted_bytes += size_bytes;
+            ++sample.omitted_count;
+            for (unsigned bit = 0; bit < 6; ++bit)
+                if (t8_exclusions & (1u << bit)) sample.omitted_reason_bytes[bit] += size_bytes;
             {
                 T8EvtGcDecision omit_evt{};
                 omit_evt.gc_id = t8_gc_id;
@@ -352,6 +458,8 @@ def apply(upstream: Path, root: Path, save, switch):
         --max_deletions;
         preventive_evicted_bytes += size_bytes;
         ++t8_evicted_count;
+        sample.evicted_bytes += size_bytes;
+        ++sample.evicted_count;
         // Mark CPU-modified immediately so the next ObtainBuffer re-uploads the exact
         // guest bytes (identical reconstruction even though the guest hash is unchanged).
         memory_tracker->MarkRegionAsCpuModified(cpu_addr, size_bytes);

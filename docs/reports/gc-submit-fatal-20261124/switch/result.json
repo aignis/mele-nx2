@@ -1,0 +1,21 @@
+{
+  "pass_test": true,
+  "mrs_tpidr_el0": 0,
+  "compiler_tls_symbols": 0,
+  "svc_get_thread_id": true,
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+    "-std=c++23",
+    "-O2",
+    "-D__SWITCH__",
+    "-march=armv8-a+crc+crypto",
+    "-I/opt/devkitpro/libnx/include",
+    "-I/home/icasula/e4-buffer-gc/renderer/switch_videocore/include",
+    "-I/home/icasula/e4-buffer-gc/runtime/switch/source",
+    "-c",
+    "/home/icasula/e3-gc-submit-switch-20261124/probe.cpp",
+    "-o",
+    "/home/icasula/e3-gc-submit-switch-20261124/probe.o"
+  ],
+  "object_sha256": "61278570cbb2425062595858cfe1dc15799a892464adcdedffa57d68f69355d8"
+}

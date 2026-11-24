@@ -1,0 +1,11 @@
+0000000000000000 V DW.ref.__gxx_personality_v0
+                 U _Unwind_Resume
+                 U svcGetThreadId(unsigned long*, unsigned int)
+0000000000000000 V T8::GcTrace::next_request
+0000000000000000 V T8::GcTrace::context_owner
+0000000000000000 V T8::GcTrace::published_context
+0000000000000000 t T8::GcTrace::Scope<probe::{lambda(unsigned int)#1}>::Scope(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned int, probe::{lambda(unsigned int)#1}&)::{lambda(void*, unsigned int)#1}::_FUN(void*, unsigned int)
+                 U __gxx_personality_v0
+                 U lift_session_trace_emit
+0000000000000024 T probe
+                 U snprintf

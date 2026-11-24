@@ -11,7 +11,7 @@ telemetría que lo transporta es la traza 5b (esquema v3 aparte: docs/reports/20
 - Umbral de elegibilidad: `ticks_to_destroy = min(aggressive ? 80 : 160, gc_tick)`
   (`aggressive` = `total_used_memory >= critical_gc_memory`, o forzado en test).
 - Se publica: bytes por tramo de antigüedad, y bytes inelegibles por ser recientes
-  (edad < umbral). Un tick ≈ un frame; a 3–5 FPS decenas de ticks son segundos.
+  (edad < umbral). Un tick es una llamada al GC, sin equivalencia fija con frames o segundos.
 
 ## 2. Elegibilidad (eligibility)
 
@@ -51,3 +51,10 @@ Las omisiones se descuentan antes de `--max_deletions`: no gastan cuota.
 - Al expulsar un limpio se marca `MarkRegionAsCpuModified(cpu, size)` inmediatamente; la
   resubida posterior re-sube los bytes exactos del guest aunque el hash del DirtyScanner no
   cambie. Bytes comparados se publican aparte (unidad: bytes).
+
+## Binding implementado de lectura y fatal
+
+Cabecera C, unidades, cadencia exacta, tramos, ejemplo decodificado y binding al
+diario de E2: [contrato de entrega](20261124-gc-submit-fatal-binding.md).
+El reloj es una llamada a RunGarbageCollector; no debe convertirse directamente
+a frames ni a tiempo de pared. El barrido seco es cada 32 llamadas, incluida 0.

@@ -1,0 +1,70 @@
+[
+  {
+    "kind": 14,
+    "seq": 3378,
+    "envelope_submit": 0,
+    "submit": 0,
+    "age_sample_submit": 0,
+    "age_period_submits": 32,
+    "age_threshold": 0,
+    "version": 1,
+    "size": 192,
+    "age_bytes": [
+      19431424,
+      0,
+      0,
+      0,
+      0
+    ],
+    "eligible_clean_bytes": 131072,
+    "eligible_clean_count": 3,
+    "evicted_bytes": 98304,
+    "evicted_count": 2,
+    "omitted_bytes": 16941056,
+    "omitted_count": 510,
+    "omitted_reason_bytes": [
+      16613376,
+      16613376,
+      65536,
+      196608,
+      0,
+      65536
+    ],
+    "dma_marked_count": 2,
+    "dma_marked_bytes": 131072
+  },
+  {
+    "kind": 14,
+    "seq": 3414,
+    "envelope_submit": 32,
+    "submit": 32,
+    "age_sample_submit": 32,
+    "age_period_submits": 32,
+    "age_threshold": 32,
+    "version": 1,
+    "size": 192,
+    "age_bytes": [
+      65536,
+      19333120,
+      0,
+      0,
+      0
+    ],
+    "eligible_clean_bytes": 32768,
+    "eligible_clean_count": 1,
+    "evicted_bytes": 0,
+    "evicted_count": 0,
+    "omitted_bytes": 0,
+    "omitted_count": 0,
+    "omitted_reason_bytes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "dma_marked_count": 0,
+    "dma_marked_bytes": 0
+  }
+]
