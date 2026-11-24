@@ -1,0 +1,3 @@
+$ bash tests/e2_audio/audit_switch.sh
+DEVKITA64_AUDIO_ISA_PASS
+exit=0

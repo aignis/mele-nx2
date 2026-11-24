@@ -3,6 +3,6 @@
 #define LIFT_AUDIO_SW2_H
 #include <stdint.h>
 int lift_audio_open(void);
-void lift_audio_submit(const int16_t *, unsigned, unsigned, const int32_t[8]);
+void lift_audio_submit(const void *, unsigned, unsigned, const int32_t[8]);
 void lift_audio_drain(void);
 #endif
