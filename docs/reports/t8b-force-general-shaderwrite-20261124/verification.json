@@ -1,0 +1,45 @@
+{
+  "base": "4c3aa21d",
+  "backport": "shadPS4-5047 965c97c8; 5092 excluded",
+  "generator": "scripts/t8_prepare_overlay.py",
+  "overlay_vk_rasterizer_sha256": "f9a66ace6a317eadd77d36dafc24a80407029bfb6ad9f252753d484bde1808d",
+  "exact_shaderwrite_substitutions": 2,
+  "test": "renderer/switch_videocore/tests/dirty_scanner_regressions.cpp",
+  "test_result": "PASS force_general_shaderwrite_barriers; ALL_DIRTY_SCANNER_REGRESSIONS_PASS (final selector rerun)",
+  "bink_result": "T8B_BINK_DONE frames=4; all dirty anomaly counters zero",
+  "bink_frame1_vs_upstream": {
+    "bit_exact": true,
+    "diff_pixels": 0,
+    "max_delta": 0
+  },
+  "bink_frame2_vs_fresh": {
+    "diff_pixels": 1751121,
+    "max_delta": 255
+  },
+  "archive_bytes": 155076684,
+  "archive_sha256": "af3a2c331d0fc48ef313805d6e0aa95e44e5eda1063a82dd9dc743acd40c1c54",
+  "archive_member_count": 185,
+  "tls_audit": "hardware_tls_count=0; forbidden_count=0",
+  "changed_members": [
+    "backend.cpp.o",
+    "src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__buffer_cache__fault_manager.cpp.o",
+    "src__video_core__amdgpu__liverpool.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+    "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+    "src__video_core__texture_cache__texture_cache.cpp.o",
+    "src__video_core__texture_cache__image.cpp.o",
+    "src__video_core__page_manager.cpp.o",
+    "src__video_core__cache_storage.cpp.o"
+  ],
+  "build_recipe": "scripts/t8b_build_dirty_scanner.py",
+  "no_nro": true,
+  "overlay_identity_sha256": "7f663047b1435e0058104efca4786a5fcea8a87af2692970b268dae13130e6ad",
+  "overlay_pc_identity_sha256": "7bd418cfd4f0dcd0bc7c772366e734942a71d79cf82f26073fd4837a9344dd82",
+  "overlay_switch_identity_sha256": "629b178eec4106ba8bdaf9c7d6582941f731ef6efaccaeef12527e9f194b720a",
+  "generator_sha256": "354bb8e60560d977ba9fcf19aba55ab2c80e3ada9984de1f287224909bea6530",
+  "selector": "Vulkan::SelectForceGeneralAccessMask; BindTextures uses it in both generated copies; target preserves feedback mask and non-target selects ShaderRead|ShaderWrite"
+}\n
