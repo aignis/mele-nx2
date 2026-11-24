@@ -1,0 +1,29 @@
+{
+  "schema_commit": "b073777ada080e4c5dcaf95dca47cbad71a53d59",
+  "source_sha256": "318c372d6759495d261bb68aa17e317b5cdde6ecc722f155a9e6e60483db33df",
+  "evidence_sha256": {
+    "README.md": "0ff4df02733eb54117f893dc39e00fc7daf6979038a7fa0a1e7324943d56915c",
+    "oracle-only-changed.bin": "b33cef0ba8cdaea8c39e79b03583c7b70605f47b35fa0aa988258c63079dd8d2",
+    "results.json": "ac3532b78700ebe441b034dc8fc3ce88a8698f11c1e3729df615aedfaa4d9e46",
+    "run.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.stdout": "ac3532b78700ebe441b034dc8fc3ce88a8698f11c1e3729df615aedfaa4d9e46",
+    "same-trace-two-states.bin": "8075d85736f54e628920e6b2c1d0cef044fa6f69040e1ca12ae4a40af2a7bc51"
+  },
+  "commands": [
+    [
+      "python3",
+      "-m",
+      "py_compile",
+      "scripts/gc_v1_ambiguity_witness.py"
+    ],
+    [
+      "python3",
+      "scripts/gc_v1_ambiguity_witness.py",
+      "/home/icasula/e1-gc-replay-ambiguity-20261124"
+    ]
+  ],
+  "exit_codes": [
+    0,
+    0
+  ]
+}

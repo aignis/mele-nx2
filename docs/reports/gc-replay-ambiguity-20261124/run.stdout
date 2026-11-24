@@ -1,0 +1,81 @@
+{
+  "result": "AMBIGUOUS_V1_INPUTS",
+  "policy_replay_ready": false,
+  "first_ambiguous_decision": {
+    "event_index_1_based": 6,
+    "seq": 6,
+    "tick": 200,
+    "type": "GC_DECISION",
+    "recorded_oracle_ids": [
+      11
+    ]
+  },
+  "unchanged_full_trace_sha256": "8075d85736f54e628920e6b2c1d0cef044fa6f69040e1ca12ae4a40af2a7bc51",
+  "policy_held_fixed": {
+    "gc_tick": 200,
+    "age_limit": 160,
+    "max_deletions": 32,
+    "invocation": "held fixed: normal GC entered",
+    "eligibility": "held fixed: both buffers fully clean",
+    "scan_limit": 512
+  },
+  "worlds": [
+    {
+      "world": "A",
+      "pre_state": [
+        {
+          "id": 11,
+          "size": 65536,
+          "lru_tick": 1
+        },
+        {
+          "id": 12,
+          "size": 65536,
+          "lru_tick": 190
+        }
+      ],
+      "unrecorded_event": {
+        "kind": "repeated use/LRU touch",
+        "id": 12,
+        "tick": 190,
+        "why_absent": "FIRST_USE already emitted at tick 1"
+      },
+      "computed_victims": [
+        11
+      ],
+      "computed_bytes": 65536,
+      "same_observed_prefix_sha256": "0e24da8b6beb4e548bd83bc5a86d918764d52393276eb679f052648e3684ec02",
+      "matches_recorded_oracle": true
+    },
+    {
+      "world": "B",
+      "pre_state": [
+        {
+          "id": 11,
+          "size": 65536,
+          "lru_tick": 190
+        },
+        {
+          "id": 12,
+          "size": 65536,
+          "lru_tick": 1
+        }
+      ],
+      "unrecorded_event": {
+        "kind": "repeated use/LRU touch",
+        "id": 11,
+        "tick": 190,
+        "why_absent": "FIRST_USE already emitted at tick 1"
+      },
+      "computed_victims": [
+        12
+      ],
+      "computed_bytes": 65536,
+      "same_observed_prefix_sha256": "0e24da8b6beb4e548bd83bc5a86d918764d52393276eb679f052648e3684ec02",
+      "matches_recorded_oracle": false
+    }
+  ],
+  "missing_event_field": "LRU_UPDATE or snapshot before GC: id, lru_tick and LRU order on repeated use",
+  "oracle_independence_control": "PASS: swapping only recorded victims/destructions leaves predictions unchanged",
+  "qualification": "Directed age-rule witness, not production selector or console calibration"
+}
