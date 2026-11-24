@@ -176,6 +176,7 @@ switch(rel,x)
 
 # Full SRT analysis and interpreter shared with diagnostic PC builds.
 from t8_srt_overlay import generate
+import t8_buffer_gc_overlay; t8_buffer_gc_overlay.apply(u, switch)
 generate(u,save)
 (root/'switch-host-bridges.patch').write_text(''.join(patch))
 
