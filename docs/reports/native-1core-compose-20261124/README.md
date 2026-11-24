@@ -153,3 +153,29 @@ failing get distinct valid handles, Output returns the port length, Close frees 
 closed handle is rejected, and a later open reuses a freed slot: AUDIO_HLE_SILENT_FALLBACK_PASS.
 Changing this to an HLE error needs an explicit team decision (risk: ME1 behavior on failed audio open
 is unknown).
+
+## Formal QEMU gate, native 1 core paced (2026-11-24 06:28-06:49 UTC) — IME NOT REACHED
+
+Tree 591a7b98 (+ runner-only 04bf9bc: `--no-owner-probe`). Clean ELF: same build command as #532
+except EXTRA_CFLAGS `-DLIFT_YIELD_QUOTA=4096 -DLIFT_WAIT_GRAPH -DLIFT_SYNC_CHECKS` (no LIFT_OWNER_PROBE;
+wait graph kept, it is the budget/stall monitor and flip timeline). gate/build-command.json.
+- lift-host SHA256 964cfe746b4d147753a9fc15a13534a5593112b2c3c578de4bc0cf3f98e0a178, `nm -u` empty,
+  owner_cfg absent, me1_host_audio_call + lift_sync_depth + lift_wg_start present.
+- Corpus: same 466 objects as #532 (concatenated SHA256 21e4d68e...fcb6); guest image
+  f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a (same as #532).
+- Command: `python3 scripts/e1_native_owner_run.py --binary <G>/build/lift-host --image
+  /home/icasula/e1-step3b-sema-diag/game-gate/guest_image.bin --output <G>/run-gate --seconds 1200
+  --stall-seconds 120 --watchdog-seconds 1210 --no-owner-probe --audio-backpressure 1`
+  (env ME1_NATIVE_THREADS=1, quota 4096, ME1_HOST_AUDIO_BACKPRESSURE=1; full argv in gate/command.json).
+- Result: BUDGET at 1200.09 s, 6114 flips (first 13.6 s, last 1199.87 s), max inter-flip gap 7.29 s
+  (at 932 s); no forced kill, no concurrent QEMU; all error counters 0 (UNMAPPED, BAD_FREE, STACK_CHK,
+  HOST_BLOCK_FAULT, HOST_CRASH, WAIT_REG_MEM timeout, VC_MOCK_VIOLATION, LIFT_NATIVE_NO_ENTRY);
+  no abort/assert/lock-check failure. Raw log SHA256 12c2b74236f9f5f867982bda7f5b7fc486405b7468cbebfa2e7c1d304d231f7a.
+- IME: no `IME_NAME opened` line (diag prints are enabled: LIFT_NATIVE_START x31 present). Criterion
+  NOT met.
+- Flips per 100 s: 569 741 675 710 724 628 490 468 480 213 208 208. #532 (same corpus/image, native
+  paced, pre-composition) had 586 751 698 746 708 542 494 500 139 92 154 455 and IME at ~1065 s
+  (flip ~5362). Here the slow phase starts ~900 s instead of ~800 s and IME is not seen by 1200 s.
+- Final wait graph: same thread layout and wait points as #532 (no thread stuck; slot 10 sema 0xb
+  shows ~8x more WaitSema calls, 113676 vs 13653). Not established whether this is run-to-run timing
+  variance of native threads (IME in #532 was only 135 s before the budget) or a composition regression.
