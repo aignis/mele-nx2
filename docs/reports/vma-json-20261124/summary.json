@@ -1,0 +1,8 @@
+{
+  "recovered_json": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/recovered-oom.json",
+  "json_bytes": 3774,
+  "json_sha256": "1bc0ff96bbed13048cfb08c2c225fa8b8ff379f3cfe5e512fb0b1c2cb1575980",
+  "visualization": "/home/icasula/e2-integration-09-b5-2c0-oom/out/vma-json-tests-20261124-published/oom-memory-map.png",
+  "visualizer_sha256": "4f781cbdd90f7e01dd89c0097237ee7af13417f91240683b0f3e52a23ead90f3",
+  "allocator": "real VMA, fake Vulkan allocation API, no GPU/NVK"
+}

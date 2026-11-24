@@ -1,0 +1,1 @@
+T8_BUFFER_FATAL schema=1 build=0123456789abcdef0123456789abcdef run=00000000000000010000000000000002 tick=50158015088819 cause=vma_create vk_result_available=1 vk_result=-2 size=16777216 fresh_allocation_released=0 ownership_published=0 allocation_retries=0 stop=abort

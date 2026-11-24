@@ -1,0 +1,150 @@
+[
+  {
+    "command": [
+      "g++",
+      "-std=c++23",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-no-pie",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+      "out/callback-drain-host-20261124-final/before.cpp",
+      "-o",
+      "out/callback-drain-host-20261124-final/before"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-host-20261124-final/before",
+      "1"
+    ],
+    "rc": -6,
+    "negative": true
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-host-20261124-final/before",
+      "2"
+    ],
+    "rc": -6,
+    "negative": true
+  },
+  {
+    "command": [
+      "g++",
+      "-std=c++23",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-no-pie",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+      "out/callback-drain-host-20261124-final/after.cpp",
+      "-o",
+      "out/callback-drain-host-20261124-final/after"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-host-20261124-final/after",
+      "0"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-host-20261124-final/after",
+      "1"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-host-20261124-final/after",
+      "2"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-host-20261124-final/after",
+      "3"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-host-20261124-final/after",
+      "4"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-host-20261124-final/after",
+      "5"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-host-20261124-final/after",
+      "6"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-host-20261124-final/after",
+      "7"
+    ],
+    "rc": 0,
+    "negative": false
+  },
+  {
+    "command": [
+      "timeout",
+      "20",
+      "out/callback-drain-host-20261124-final/after",
+      "8"
+    ],
+    "rc": 0,
+    "negative": false
+  }
+]

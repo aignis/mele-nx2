@@ -1,0 +1,82 @@
+{
+  "series": {
+    "fresh_submits": 33,
+    "first_submit": 0,
+    "last_submit": 32,
+    "absent": 1,
+    "busy": 1,
+    "repeated": 2,
+    "text_bytes": 97091,
+    "gc_records": 33,
+    "vma_heap_records": 3,
+    "vma_backend_submits": [
+      0,
+      16,
+      32
+    ],
+    "status": {
+      "attempted": 3417,
+      "accepted": 3417,
+      "written": 3417,
+      "dropped_busy": 0,
+      "dropped_queue": 0,
+      "dropped_budget": 0,
+      "dropped_invalid": 0,
+      "dropped_unavailable": 0,
+      "write_failed": 0,
+      "bytes_accepted": 271096,
+      "bytes_written": 271096,
+      "queued": 0,
+      "last_errno": 0,
+      "flushes": 54,
+      "fsync_errors": 0,
+      "final": 1
+    },
+    "snapshot_read_ns_min": 29,
+    "snapshot_read_ns_max": 2376,
+    "sample_cost_count": 37,
+    "sample_cost_ns_median": 1824998,
+    "sample_cost_ns_max": 2684980
+  },
+  "fatal": {
+    "request_id": 7,
+    "request_bytes": 131072,
+    "source_live_bytes": 65536,
+    "sources": [
+      {
+        "request": "7",
+        "ordinal": "0",
+        "id": "5",
+        "generation": "6",
+        "address": "67436544",
+        "size": "65536"
+      }
+    ],
+    "json_bytes": 4131,
+    "json_sha256": "be73f70a998930174fc4790ff07ffee89a2cfd0fd9e92ca4ef84e47149111471",
+    "status": {
+      "attempted": 329,
+      "accepted": 256,
+      "written": 256,
+      "dropped_busy": 0,
+      "dropped_queue": 73,
+      "dropped_budget": 0,
+      "dropped_invalid": 0,
+      "dropped_unavailable": 0,
+      "write_failed": 0,
+      "bytes_accepted": 13120,
+      "bytes_written": 13120,
+      "queued": 0,
+      "last_errno": 0,
+      "flushes": 1,
+      "fsync_errors": 0,
+      "final": 1
+    },
+    "sync_counts": [
+      3,
+      1,
+      2
+    ]
+  },
+  "scope": "real VMA + lavapipe; accelerated sampler ticks; profile/affinity host adapters; no NRO or NVK validation"
+}

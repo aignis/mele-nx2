@@ -1,0 +1,150 @@
+#include "lift_gc_submit.h"
+// Host fixture: real init/drain and scheduler callbacks, simulated CP/GPU.
+#include <atomic>
+#include <cassert>
+#include <cerrno>
+#include <chrono>
+#include <condition_variable>
+#include <cstdio>
+#include <cstdlib>
+#include <functional>
+#include <future>
+#include <memory>
+#include <mutex>
+#include <queue>
+#include <stdexcept>
+#include <string>
+#include <thread>
+#include <vector>
+#include "t8_frame_profile.h"
+#include "lift_memory_metrics.h"
+#include "lift_vma_json.h"
+extern "C" {
+#include "lift_session.h"
+#include "lift_2c0.h"
+void lift_profile_integration_register(void);
+int __real_fsync(int);
+int __real_lift_session_append_fatal(const char*,unsigned long);
+}
+using u64=uint64_t;
+using namespace std::chrono_literals;
+namespace Common {template<class R>using UniqueFunction=std::function<R()>;void SetCurrentThreadName(const char*){}}
+namespace vk {enum class Result {eSuccess};}
+namespace Vulkan {
+struct Instance;
+struct Scheduler {
+ struct Master {void Refresh(){}bool IsFree(u64){return true;}void Wait(u64){}} master_semaphore;
+ struct PendingOp {Common::UniqueFunction<void> callback;u64 gpu_tick,ticket;};
+ std::queue<PendingOp> pending_ops,priority_pending_ops;
+ std::recursive_mutex pending_ops_mutex;
+ std::mutex priority_pending_ops_mutex;
+ std::condition_variable_any pending_ops_cv,priority_pending_ops_cv;
+ u64 pending_ops_submitted{},pending_ops_completed{},priority_pending_ops_submitted{},priority_pending_ops_completed{};
+ bool pending_ops_running{},pending_ops_failed{},negative_gc_callback_hold{},priority_pending_ops_stopped{},priority_pending_ops_failed{};
+ std::thread::id pending_ops_owner;
+ std::jthread priority_pending_ops_thread;
+ static std::mutex submit_mutex;
+ explicit Scheduler(Instance&){priority_pending_ops_thread=std::jthread([this](std::stop_token s){PriorityPendingOpsThread(s);});}
+ ~Scheduler(){priority_pending_ops_thread.request_stop();priority_pending_ops_cv.notify_all();priority_pending_ops_thread.join();}
+ u64 CurrentTick(){return 1;}
+ void Finish(){PopPendingOperations();}
+ void PopPendingOperations();void PopPendingOperationsThrough(u64);void CheckDownloadDrainThread();void DrainCompletedDownloadOperations();void DrainAllDownloadOperations();void PriorityPendingOpsThread(std::stop_token);
+ ENQUEUE_METHODS
+};
+std::mutex Scheduler::submit_mutex;
+CALLBACK_METHODS
+}
+static int mode;
+static std::atomic<bool> entered{},released{},completed{};
+static std::atomic<unsigned> destroyed{},arena_clears{},fsyncs{};
+static std::atomic<int> guest{};
+static bool arena_live=true;
+static Vulkan::Scheduler* running_scheduler=nullptr;
+static void wait(std::atomic<bool>& v){auto end=std::chrono::steady_clock::now()+3s;while(!v.load()){assert(std::chrono::steady_clock::now()<end);std::this_thread::yield();}}
+namespace Frontend {struct WindowSDL{};}
+namespace Libraries::GnmDriver {static const std::vector<uint32_t> InitSequence350{0};}
+namespace Vulkan {
+struct Device {vk::Result waitIdle(){return vk::Result::eSuccess;}};
+struct Instance {Device d;Instance(Frontend::WindowSDL&,int,bool,bool){}Device& GetDevice(){return d;}};
+}
+namespace AmdGpu {
+struct Liverpool {
+ bool idle=true;Vulkan::Scheduler* scheduler=nullptr;
+ void ReserveCopyBufferSpace(){}void SetVoPort(void*){}void SubmitDone(){}void WaitGpuIdle(){}bool IsGpuIdle(){return idle;}
+ void SubmitGfx(const std::vector<uint32_t>&,const std::vector<uint32_t>&){
+  running_scheduler=scheduler;idle=mode!=1&&mode!=2&&mode!=3;
+  scheduler->DeferPriorityOperation([]{entered=true;while(!released.load())std::this_thread::yield();assert(arena_live);guest=73;completed=true;});wait(entered);
+  if(mode==2)throw std::runtime_error("injected pre-drain init failure");
+  if(mode==3)throw 17;
+ }
+};
+}
+namespace Vulkan {
+struct Rasterizer {Scheduler* scheduler;Rasterizer(Instance&,Scheduler& s,AmdGpu::Liverpool* gpu):scheduler(&s){gpu->scheduler=&s;}void Finish(){scheduler->Finish();}};
+struct Swapchain {Swapchain(Instance&,Frontend::WindowSDL&){if(mode==4)throw std::runtime_error("safe constructor failure");}};
+}
+namespace T8::MemoryMetrics {struct Store {void Reset(){}};inline Store snapshots;}
+static std::atomic<uint64_t> drain_ns{};
+struct Context {
+ Frontend::WindowSDL& window;int port{};
+ std::unique_ptr<Vulkan::Instance> instance;
+ std::unique_ptr<Vulkan::Scheduler> scheduler;
+ std::unique_ptr<AmdGpu::Liverpool> gpu;
+ std::unique_ptr<Vulkan::Rasterizer> rasterizer;
+ std::unique_ptr<Vulkan::Swapchain> swapchain;
+ bool faulted=false;
+ explicit Context(Frontend::WindowSDL& w):window(w){}
+ void sample_memory(bool=false){}
+ DRAIN_BODY
+ ~Context(){
+  if(entered&&!completed){std::fprintf(stderr,"NEGATIVE_CONTEXT_DESTRUCTION_WITH_PRIORITY_HELD\n");std::abort();}
+  destroyed++;gpu.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();
+ }
+};
+static std::mutex api_mutex;
+struct ApiLock {std::unique_lock<std::mutex> lock;explicit ApiLock(std::mutex& m):lock(m){}};
+static std::unique_ptr<Context> context;
+static uint64_t last_flip_ns;
+struct Invalidations {void Open(uint64_t,uint64_t){if(mode==5)throw std::runtime_error("late init failure");}} invalidations;
+static void require(bool v,const char* m){if(!v)throw std::runtime_error(m);}
+static void clear_arena(){assert(!entered||completed);arena_clears++;arena_live=false;}
+static void log_error(const char*,const char*){}
+INIT_BODY
+extern "C" int lift_vc_telemetry_snapshot(LiftVcProfile* p,LiftVcProfileError* e,LiftVcShutdownStatus* s){return T8::Profile::snapshots.TryRead(*p,*e,*s);}
+extern "C" int lift_vc_memory_snapshot(LiftVcMemorySample*){return 0;}
+extern "C" void lift_vc_bridge_profile_snapshot(LiftVcBridgeProfile* p){*p={};}
+extern "C" int lift_2c0_try_snapshot(Lift2c0Snapshot* p){*p={};return 1;}
+extern "C" void lift_2c0_set_fatal_sink(Lift2c0FatalSink,void*){}
+extern "C" void lift_vc_shutdown_set_fatal_sink(LiftVcShutdownFatalSink s,void* c){T8::Profile::snapshots.SetFatalSink(s,c);}
+extern "C" int __wrap_fsync(int fd){fsyncs++;return __real_fsync(fd);}
+extern "C" int __wrap_lift_session_append_fatal(const char* data,unsigned long size){
+ assert(!destroyed&&!arena_clears&&arena_live&&!context&&entered&&!released&&!completed);
+ // The sink can acquire api_mutex from another thread; the retained worker is
+ // already outside its queue and has not copied the guest bytes yet.
+ auto lockable=std::async(std::launch::async,[]{bool ok=api_mutex.try_lock();if(ok)api_mutex.unlock();return ok;});assert(lockable.get());
+ {std::lock_guard lock(running_scheduler->priority_pending_ops_mutex);assert(running_scheduler->priority_pending_ops.empty());}
+ assert(guest==0);
+ auto before=fsyncs.load();int ok=__real_lift_session_append_fatal(data,size);assert(ok&&fsyncs>before);
+ std::printf("INIT_FATAL_PERSISTED_PRIORITY_HELD arena_live=1 destroyed=0 api_unlocked=1 fsync=1\n");std::fflush(stdout);return ok;
+}
+int main(int argc,char** argv){
+ assert(argc==3);mode=std::atoi(argv[1]);std::string root=argv[2];
+ assert(lift_session_start((root+"/session.partial").c_str(),"0123456789abcdef0123456789abcdef",1,2));
+ assert(lift_session_attach_fatal((root+"/t8-fatal.log").c_str()));lift_profile_integration_register();
+ Frontend::WindowSDL window;
+ if(mode==0){
+  auto init=std::async(std::launch::async,[&]{return lift_vc_init(&window,1920,1080,nullptr,0x800000);});wait(entered);
+  assert(init.wait_for(20ms)==std::future_status::timeout);assert(!destroyed&&!arena_clears&&guest==0);released=true;
+  assert(init.get()==0&&context&&guest==73&&completed&&!destroyed&&!arena_clears);context.reset();assert(destroyed==1);
+ }else if(mode==4||mode==5){
+  released=true;assert(lift_vc_init(&window,1920,1080,nullptr,0x800000)==-EIO);assert(!context&&destroyed==1&&arena_clears==1&&!arena_live);
+ }else {
+  // Actual abort, not an exception shim: no callback release or C++ teardown.
+  (void)lift_vc_init(&window,1920,1080,nullptr,0x800000);assert(false);
+ }
+ lift_session_end();std::printf("INIT_DRAIN_SAFE_PASS mode=%d\n",mode);
+}
+
+extern "C" void lift_vma_json_snapshot(LiftVmaJsonStatus *out){*out={};}
+
+extern "C" int lift_vc_gc_submit_snapshot(LiftGcSubmitSample *out){(void)out;return 0;}

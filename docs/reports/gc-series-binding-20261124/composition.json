@@ -1,0 +1,10 @@
+{
+  "source_commit": "9c37e40b",
+  "point2": "02cb8240",
+  "order": [
+    "point2",
+    "vma-json",
+    "gc-trace-fatal"
+  ],
+  "fatal_hash": "2cc27c0eacbcb091d9dbd7907352c356dd6372de86c406f778e396da4298e29d"
+}

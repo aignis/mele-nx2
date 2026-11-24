@@ -1,0 +1,140 @@
+[
+  {
+    "command": [
+      "gcc",
+      "-std=gnu11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iruntime/switch/source",
+      "-c",
+      "runtime/switch/source/lift_session.c",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/memory-series-independent-20261124-delivery/lift_session.host.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "gcc",
+      "-std=gnu11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iruntime/switch/source",
+      "-c",
+      "runtime/switch/source/lift_profile_integration.c",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/memory-series-independent-20261124-delivery/lift_profile_integration.host.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-pthread",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/tests/e2_memory_metrics/test.cpp",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/memory-series-independent-20261124-delivery/lift_session.host.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/memory-series-independent-20261124-delivery/lift_profile_integration.host.o",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/memory-series-independent-20261124-delivery/test"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/memory-series-independent-20261124-delivery/test"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "gcc",
+      "-std=gnu11",
+      "-O2",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-Iruntime/switch/source",
+      "-c",
+      "runtime/switch/source/lift_session.c",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/memory-series-independent-20261124-delivery/lift_session.san.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "gcc",
+      "-std=gnu11",
+      "-O2",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-Iruntime/switch/source",
+      "-c",
+      "runtime/switch/source/lift_profile_integration.c",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/memory-series-independent-20261124-delivery/lift_profile_integration.san.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-pthread",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-no-pie",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/tests/e2_memory_metrics/test.cpp",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/memory-series-independent-20261124-delivery/lift_session.san.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/memory-series-independent-20261124-delivery/lift_profile_integration.san.o",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/memory-series-independent-20261124-delivery/test-san"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/memory-series-independent-20261124-delivery/test-san"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "bash",
+      "scripts/test_profile_session.sh"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/t8_prepare_overlay.py"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/test_callback_drain_switch.py",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/memory-series-independent-20261124-delivery/switch"
+    ],
+    "rc": 0
+  }
+]

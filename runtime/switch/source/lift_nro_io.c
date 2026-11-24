@@ -24,6 +24,7 @@
 #include "lift_trace_stats.h"
 #include "lift_diag.h"
 #include "lift_session.h"
+#include "lift_vma_json.h"
 #ifdef ME1_AUDIO
 extern void lift_audio_session_sample(uint64_t ms, int final);
 #endif
@@ -119,28 +120,12 @@ static ssize_t tee_error(struct _reent *r, void *fd, const char *p, size_t n) {
     return g_orig_err && g_orig_err->write_r ? g_orig_err->write_r(r, fd, p, n) : (ssize_t)n;
 }
 
-/* Append one tag to sdmc:/runtime-lift.partial, open+close per mark (same technique as the probe's
- * probe_mark, which works in userAppInit: libounce already has sdmc: mounted before main), and
- * mirror it to svcOutputDebugString.  Returns 1 if the SD write worked. */
+/* All partial writes use the one session-owned descriptor, including early marks. */
 static int write_partial(const char *tag, int error) {
     if (!error && !lift_diag_enabled()) return 0;
-#ifdef LIFT_GFX
-    flush_lock();
-    if (!error && !lift_diag_enabled()) { flush_unlock(); return 0; }
-#endif
-    if (error) fprintf(stderr, "%s\n", tag);
-    else svcOutputDebugString(tag, strlen(tag));
-    FILE *f = fopen("sdmc:/" LIFT_STR(LIFT_NAME) ".partial", "a");
-    int ok = 0;
-    if (f) {
-        ok = fprintf(f, "%s\n", tag) >= 0;
-        if (fflush(f) != 0) ok = 0;
-        if (fclose(f) != 0) ok = 0;
-    }
-#ifdef LIFT_GFX
-    flush_unlock();
-#endif
-    return ok;
+    if (error) fprintf(stderr,"%s\n",tag);
+    else svcOutputDebugString(tag,strlen(tag));
+    return lift_session_partial_mark("sdmc:/" LIFT_STR(LIFT_NAME) ".partial",tag);
 }
 
 int lift_early_mark(const char *tag) { return write_partial(tag, 0); }
@@ -496,8 +481,12 @@ void lift_log_open_sd(const char *path) {
                 svcOutputDebugString("LIFT_SESSION_BEGIN_FAILED",25);
         }
 #ifdef LIFT_VIDEOCORE
-        if (!lift_session_attach_path("sdmc:/me1/t8-upstream.log"))
-            svcOutputDebugString("LIFT_SESSION_UPSTREAM_FAILED",28);
+        if (!lift_session_attach_fatal("sdmc:/me1/t8-fatal.log"))
+            svcOutputDebugString("LIFT_SESSION_FATAL_FAILED",sizeof("LIFT_SESSION_FATAL_FAILED")-1);
+        if (!lift_session_attach_path("sdmc:/me1/t8-telemetry.log"))
+            svcOutputDebugString("LIFT_SESSION_TELEMETRY_FAILED",sizeof("LIFT_SESSION_TELEMETRY_FAILED")-1);
+        if (!lift_session_trace_attach("sdmc:/me1/t8-gc-trace.bin",armTicksToNs(armGetSystemTick())))
+            svcOutputDebugString("LIFT_SESSION_TRACE_FAILED",sizeof("LIFT_SESSION_TRACE_FAILED")-1);
 #endif
     }
     if (!lift_diag_enabled()) return;
@@ -826,13 +815,35 @@ static Thread g_sampler;
 static volatile int g_sampler_run;
 static uint64_t g_prev[DIAG_SLOTS];
 
+static void sampler_affinity_record(void) {
+    u64 allowed=0,before=0,after=0;s32 ideal=-1,priority=-1;
+    Result info=svcGetInfo(&allowed,InfoType_CoreMask,CUR_PROCESS_HANDLE,0);
+    Result br=svcGetThreadCoreMask(&ideal,&before,CUR_THREAD_HANDLE);
+    u64 guest=allowed&(0-allowed),other=allowed&~guest,chosen=other&(0-other);
+    int pinned=R_SUCCEEDED(info)&&chosen!=0;
+    Result set=pinned?svcSetThreadCoreMask(CUR_THREAD_HANDLE,__builtin_ctzll(chosen),chosen):0;
+    Result ar=svcGetThreadCoreMask(&ideal,&after,CUR_THREAD_HANDLE);
+    Result pr=svcGetThreadPriority(&priority,CUR_THREAD_HANDLE);
+    const char *build=lift_session_build(),*run=lift_session_run();
+    if(build&&run) {
+        char line[512];int n=snprintf(line,sizeof line,"build=%s run=%s tick=%llu SAMPLER_START core=%d ideal=%d priority=%d process=%llx before=%llx after=%llx chosen=%llx pin_attempted=%d rc=%x,%x,%x,%x,%x\n",build,run,(unsigned long long)(armTicksToNs(armGetSystemTick())/1000000u),svcGetCurrentProcessorNumber(),ideal,priority,(unsigned long long)allowed,(unsigned long long)before,(unsigned long long)after,(unsigned long long)chosen,pinned,info,br,set,ar,pr);
+        if(n>0&&(size_t)n<sizeof line)(void)lift_session_append_profile(line,(unsigned long)n,0);
+    }
+}
 static void sampler_main(void *arg) {
     (void)arg;
+    sampler_affinity_record();
     unsigned sec = 0, same = 0, profile_sec = 0;
     unsigned prev_hle = 0;
     while (__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) {
-        if ((profile_sec++ % 5u) == 0)
-            (void)lift_profile_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
+        if ((profile_sec++ % 5u) == 0) {
+            uint64_t tick_ns=armTicksToNs(armGetSystemTick());
+            (void)lift_session_trace_flush(tick_ns,0);
+#ifdef LIFT_VIDEOCORE
+            (void)lift_vma_json_sample(tick_ns);
+#endif
+            (void)lift_profile_sample(tick_ns / 1000000u,0);
+        }
 #ifdef ME1_AUDIO
         lift_audio_session_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
 #endif
@@ -895,6 +906,7 @@ static void sampler_main(void *arg) {
 }
 
 void lift_profile_final(void) {
+    (void)lift_session_trace_flush(armTicksToNs(armGetSystemTick()),1);
     (void)lift_profile_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 1);
 }
 

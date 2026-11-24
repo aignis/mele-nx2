@@ -1,0 +1,10 @@
+{
+  "commit": "9c37e40ba0c25125a03a9c69e6f5272d45dee599",
+  "files": {
+    "runtime/switch/source/lift_gc_submit.h": "d5ae66068e1ecb0501ca92b00e6d113462f915fc4b71b1f38eb0a3d64884d73b",
+    "renderer/switch_videocore/include/t8_gc_request.h": "b5c07268fc828655a0c90b93b5672c11fe52aed503d58c0e7e23a36d1b81d8d2",
+    "scripts/t8_gc_trace_overlay.py": "694c3350d12cbc1b446b7d3e4c42b9c5c525b9b1ec565ef51cbc8074d40fe761",
+    "scripts/t8_gc_trace_fatal_overlay.py": "2d8e3b73cb3e4e66b887b6d1b80a02fcdbd86723afb5d863e3c0d9d6a54787e4",
+    "tools/decode_gc_submit.py": "66781ae0a818b7cffcc194a8844adff512ee5ba6e2d23c838003c43b3038c786"
+  }
+}

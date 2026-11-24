@@ -1,0 +1,11 @@
+{
+  "point2_commit": "02cb824069019e112eeb34f2a28d73f02d9c7fda",
+  "point2_components": [
+    "buffer.cpp",
+    "vk_instance.cpp"
+  ],
+  "backend_component": "official E2 overlay",
+  "abi_complete_archive": false,
+  "minimum_before_json_before_abort": true,
+  "no_library_or_nro": true
+}

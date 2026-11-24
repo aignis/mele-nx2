@@ -1,0 +1,69 @@
+{
+  "build_id": "0123456789abcdef0123456789abcdef",
+  "compiled_providers": 2,
+  "elf": {
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/rebuilt.elf",
+    "sha256": "ade34e25acb3330b124b1a77fe04156d7de33a23696f17e677c561c1e7a95bf7"
+  },
+  "explicit_external_providers": 0,
+  "final_elf": {
+    "bytes": 13264,
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/unit-final.elf",
+    "sha256": "ade34e25acb3330b124b1a77fe04156d7de33a23696f17e677c561c1e7a95bf7"
+  },
+  "layout_consumers": {
+    "layout.h": [
+      [
+        "object",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/start.o",
+        null
+      ],
+      [
+        "member",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/libfixture.a",
+        "foo.o"
+      ]
+    ]
+  },
+  "map": {
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/rebuilt.map",
+    "sha256": "912e7d9155e9a7471bae9b5b0db7f9256140c8f036ee5ac121f4d170f34f24bc"
+  },
+  "nro": {
+    "bytes": 21,
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/unit-packaged-fixture.bin",
+    "sha256": "77024d21424aad2255e6bc206ff86e775b559fd58ab52df1e52de9f717f6f2fa"
+  },
+  "providers": 2,
+  "required_generated_sources": [
+    "foo.c",
+    "start.c"
+  ],
+  "required_review": "Explicit external provenance and post-link transforms must be reviewed; NRO validity/ISA and FTP authorization are separate required gates.",
+  "scope": "Receipts prove executed compilation and header closure; final candidate authorization also requires the exact build manifest, NRO/ISA checks and reviewed external exceptions.",
+  "status": "FINAL_ABI_INPUTS_VERIFIED",
+  "transformations": [
+    {
+      "command": [
+        "cp",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/rebuilt.elf",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/unit-final.elf"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published",
+      "executed_transform": true,
+      "input": {
+        "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/rebuilt.elf",
+        "sha256": "ade34e25acb3330b124b1a77fe04156d7de33a23696f17e677c561c1e7a95bf7"
+      },
+      "inputs": {
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/rebuilt.elf": "ade34e25acb3330b124b1a77fe04156d7de33a23696f17e677c561c1e7a95bf7",
+        "/usr/bin/cp": "95cdd604fdf0a292e349d27d1a80170ca0913bd3bbd9d2c0fcfc6c8adaebe2f0"
+      },
+      "output": {
+        "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/abi-inventory-controls-20261124-published/unit-final.elf",
+        "sha256": "ade34e25acb3330b124b1a77fe04156d7de33a23696f17e677c561c1e7a95bf7"
+      },
+      "version": 1
+    }
+  ]
+}

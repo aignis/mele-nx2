@@ -1,0 +1,50 @@
+{
+  "switch-buffer.o": {
+    "tpidr_el0": 0,
+    "tpidr2_el0": 0,
+    "gcspr_el0": 0,
+    "cntvct_el0": 0,
+    "axflag": 0,
+    "xaflag": 0
+  },
+  "switch-vk_instance.o": {
+    "tpidr_el0": 0,
+    "tpidr2_el0": 0,
+    "gcspr_el0": 0,
+    "cntvct_el0": 0,
+    "axflag": 0,
+    "xaflag": 0
+  },
+  "backend.o": {
+    "tpidr_el0": 0,
+    "tpidr2_el0": 0,
+    "gcspr_el0": 0,
+    "cntvct_el0": 0,
+    "axflag": 0,
+    "xaflag": 0
+  },
+  "vma.o": {
+    "tpidr_el0": 0,
+    "tpidr2_el0": 0,
+    "gcspr_el0": 0,
+    "cntvct_el0": 0,
+    "axflag": 0,
+    "xaflag": 0
+  },
+  "lift_nro_io.o": {
+    "tpidr_el0": 0,
+    "tpidr2_el0": 0,
+    "gcspr_el0": 0,
+    "cntvct_el0": 0,
+    "axflag": 0,
+    "xaflag": 0
+  },
+  "lift_profile_integration.o": {
+    "tpidr_el0": 0,
+    "tpidr2_el0": 0,
+    "gcspr_el0": 0,
+    "cntvct_el0": 0,
+    "axflag": 0,
+    "xaflag": 0
+  }
+}

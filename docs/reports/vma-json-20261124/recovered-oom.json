@@ -1,0 +1,127 @@
+{
+"ME1Telemetry":{"schema":1,"build":"0123456789abcdef0123456789abcdef","run":"00000000000000010000000000000002","tick_ns":50158018150810,"phase":"oom","requested_bytes":16777216,"vk_result":-2,"driver_budget_valid":false,"vma_owned_only":true,"build_ns":46668},
+  "General": {
+    "API": "Vulkan", 
+    "apiVersion": "1.0.0", 
+    "GPU": "host-fake-vulkan-real-vma", 
+    "deviceType": 0, 
+    "maxMemoryAllocationCount": 64, 
+    "bufferImageGranularity": 1, 
+    "nonCoherentAtomSize": 1, 
+    "memoryHeapCount": 2, 
+    "memoryTypeCount": 2
+  }, 
+  "Total": {
+    "BlockCount": 3, 
+    "BlockBytes": 1126400, 
+    "AllocationCount": 7, 
+    "AllocationBytes": 176128, 
+    "UnusedRangeCount": 4, 
+    "AllocationSizeMin": 4096, 
+    "AllocationSizeMax": 40960, 
+    "UnusedRangeSizeMin": 8192, 
+    "UnusedRangeSizeMax": 901120
+  }, 
+  "MemoryInfo": {
+    "Heap 0": {
+      "Flags": ["DEVICE_LOCAL"], 
+      "Size": 67108864, 
+      "Budget": {
+        "BudgetBytes": 53687091, 
+        "UsageBytes": 1085440
+      }, 
+      "Stats": {
+        "BlockCount": 2, 
+        "BlockBytes": 1085440, 
+        "AllocationCount": 6, 
+        "AllocationBytes": 135168, 
+        "UnusedRangeCount": 4, 
+        "AllocationSizeMin": 4096, 
+        "AllocationSizeMax": 36864, 
+        "UnusedRangeSizeMin": 8192, 
+        "UnusedRangeSizeMax": 901120
+      }, 
+      "MemoryPools": {
+        "Type 0": {
+          "Flags": ["DEVICE_LOCAL"], 
+          "Stats": {
+            "BlockCount": 2, 
+            "BlockBytes": 1085440, 
+            "AllocationCount": 6, 
+            "AllocationBytes": 135168, 
+            "UnusedRangeCount": 4, 
+            "AllocationSizeMin": 4096, 
+            "AllocationSizeMax": 36864, 
+            "UnusedRangeSizeMin": 8192, 
+            "UnusedRangeSizeMax": 901120
+          }
+        }
+      }
+    }, 
+    "Heap 1": {
+      "Flags": [], 
+      "Size": 33554432, 
+      "Budget": {
+        "BudgetBytes": 26843545, 
+        "UsageBytes": 40960
+      }, 
+      "Stats": {
+        "BlockCount": 1, 
+        "BlockBytes": 40960, 
+        "AllocationCount": 1, 
+        "AllocationBytes": 40960, 
+        "UnusedRangeCount": 0
+      }, 
+      "MemoryPools": {
+        "Type 1": {
+          "Flags": ["HOST_VISIBLE", "HOST_COHERENT"], 
+          "Stats": {
+            "BlockCount": 1, 
+            "BlockBytes": 40960, 
+            "AllocationCount": 1, 
+            "AllocationBytes": 40960, 
+            "UnusedRangeCount": 0
+          }
+        }
+      }
+    }
+  }, 
+  "DefaultPools": {
+    "Type 0": {
+      "PreferredBlockSize": 8388608, 
+      "Blocks": {
+        "0": {
+          "MapRefCount": 0, 
+          "TotalBytes": 1048576, 
+          "UnusedBytes": 950272, 
+          "Allocations": 5, 
+          "UnusedRanges": 4, 
+          "Suballocations": [
+            {"Offset": 0, "Type": "BUFFER", "Size": 4096, "Usage": 34}, 
+            {"Offset": 4096, "Type": "FREE", "Size": 8192}, 
+            {"Offset": 12288, "Type": "BUFFER", "Size": 12288, "Usage": 34}, 
+            {"Offset": 24576, "Type": "FREE", "Size": 16384}, 
+            {"Offset": 40960, "Type": "BUFFER", "Size": 20480, "Usage": 34}, 
+            {"Offset": 61440, "Type": "FREE", "Size": 24576}, 
+            {"Offset": 86016, "Type": "BUFFER", "Size": 28672, "Usage": 34}, 
+            {"Offset": 114688, "Type": "BUFFER", "Size": 32768, "Usage": 34}, 
+            {"Offset": 147456, "Type": "FREE", "Size": 901120}
+          ]
+        }
+      }, 
+      "DedicatedAllocations": [
+        {"Type": "BUFFER", "Size": 36864, "Usage": 34}
+      ]
+    }, 
+    "Type 1": {
+      "PreferredBlockSize": 4194304, 
+      "Blocks": {
+      }, 
+      "DedicatedAllocations": [
+        {"Type": "BUFFER", "Size": 40960, "Usage": 34}
+      ]
+    }
+  }, 
+  "CustomPools": {
+  }
+}

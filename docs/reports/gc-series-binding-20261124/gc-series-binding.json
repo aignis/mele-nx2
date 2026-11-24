@@ -1,0 +1,20 @@
+{
+  "e3_commit": "9c37e40b",
+  "gc_sample_abi": 1,
+  "gc_sample_bytes": 192,
+  "memory_event_kind": 15,
+  "memory_event_bytes": 1144,
+  "order": [
+    "point2",
+    "vma-json",
+    "gc-trace-fatal"
+  ],
+  "sources": {
+    "include/t8_buffer_fatal_diag.cpp": "2cc27c0eacbcb091d9dbd7907352c356dd6372de86c406f778e396da4298e29d",
+    "include/t8_gc_request.h": "b5c07268fc828655a0c90b93b5672c11fe52aed503d58c0e7e23a36d1b81d8d2",
+    "include/lift_gc_submit.h": "d5ae66068e1ecb0501ca92b00e6d113462f915fc4b71b1f38eb0a3d64884d73b",
+    "include/t8_memory_metrics.h": "fbe07f16366ad794a2c8546c9ec3d1b13317997e1e0553b86427130a288ebca6",
+    "include/t8_vma_json.cpp": "63c5aa866919f32ea028df2f59828a77863c27fefea7e011eeeef8fbf744defd",
+    "include/vk_mem_alloc.h": "6445a24007bfcc79b1b1dc8b775dbecaafc030886cf2b32fbf3bc0cac3ab7967"
+  }
+}

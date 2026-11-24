@@ -1,0 +1,6 @@
+{
+  "backend_single_C_definitions": true,
+  "buffer_fatal_and_init_references": true,
+  "instance_detach_reference": true,
+  "bounded_vma_provider": true
+}

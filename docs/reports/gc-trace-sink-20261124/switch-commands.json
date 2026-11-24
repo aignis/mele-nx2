@@ -1,0 +1,216 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/lift_session_build.py",
+      "prepare",
+      "--header",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_build_identity.h"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-fPIE",
+      "-D__SWITCH__",
+      "-DLIFT_VIDEOCORE",
+      "-DLIFT_GFX=1",
+      "-DME1_NRO_FILELIST",
+      "-DME1_AUDIO",
+      "-DLIFT_STOP=0",
+      "-DLIFT_FAULT=0",
+      "-DLIFT_TRACE_FULL=0",
+      "-DLIFT_TRACE_RING=1",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/libounce/include",
+      "-Iruntime/switch/source",
+      "-Iruntime/bare",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124",
+      "-c",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_session.c",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_session.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-d",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_session.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-fPIE",
+      "-D__SWITCH__",
+      "-DLIFT_VIDEOCORE",
+      "-DLIFT_GFX=1",
+      "-DME1_NRO_FILELIST",
+      "-DME1_AUDIO",
+      "-DLIFT_STOP=0",
+      "-DLIFT_FAULT=0",
+      "-DLIFT_TRACE_FULL=0",
+      "-DLIFT_TRACE_RING=1",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/libounce/include",
+      "-Iruntime/switch/source",
+      "-Iruntime/bare",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124",
+      "-c",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_nro_io.c",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_nro_io.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-d",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_nro_io.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-fPIE",
+      "-D__SWITCH__",
+      "-DLIFT_VIDEOCORE",
+      "-DLIFT_GFX=1",
+      "-DME1_NRO_FILELIST",
+      "-DME1_AUDIO",
+      "-DLIFT_STOP=0",
+      "-DLIFT_FAULT=0",
+      "-DLIFT_TRACE_FULL=0",
+      "-DLIFT_TRACE_RING=1",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/libounce/include",
+      "-Iruntime/switch/source",
+      "-Iruntime/bare",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124",
+      "-c",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_profile_integration.c",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_profile_integration.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-d",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_profile_integration.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-fPIE",
+      "-D__SWITCH__",
+      "-DLIFT_VIDEOCORE",
+      "-DLIFT_GFX=1",
+      "-DME1_NRO_FILELIST",
+      "-DME1_AUDIO",
+      "-DLIFT_STOP=0",
+      "-DLIFT_FAULT=0",
+      "-DLIFT_TRACE_FULL=0",
+      "-DLIFT_TRACE_RING=1",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/libounce/include",
+      "-Iruntime/switch/source",
+      "-Iruntime/bare",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124",
+      "-c",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/runtime_lift.c",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/runtime_lift.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-d",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/runtime_lift.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-fPIE",
+      "-D__SWITCH__",
+      "-DLIFT_VIDEOCORE",
+      "-DLIFT_GFX=1",
+      "-DME1_NRO_FILELIST",
+      "-DME1_AUDIO",
+      "-DLIFT_STOP=0",
+      "-DLIFT_FAULT=0",
+      "-DLIFT_TRACE_FULL=0",
+      "-DLIFT_TRACE_RING=1",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/libounce/include",
+      "-Iruntime/switch/source",
+      "-Iruntime/bare",
+      "-I/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124",
+      "-c",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
+      "-o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_2c0.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+      "-d",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_2c0.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm",
+      "--defined-only",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_session.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-size",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_profile_integration.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_nro_io.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/runtime_lift.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_2c0.o",
+      "/home/icasula/e2-integration-09-b5-2c0-oom/out/gc-trace-sink-switch-20261124/lift_session.o"
+    ],
+    "rc": 0
+  }
+]

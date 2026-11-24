@@ -1,0 +1,42 @@
+{
+  "lift_session": {
+    "tpidr_el0": 0,
+    "tpidr2_el0": 0,
+    "gcspr_el0": 0,
+    "cntvct_el0": 0,
+    "axflag": 0,
+    "xaflag": 0
+  },
+  "lift_nro_io": {
+    "tpidr_el0": 0,
+    "tpidr2_el0": 0,
+    "gcspr_el0": 0,
+    "cntvct_el0": 0,
+    "axflag": 0,
+    "xaflag": 0
+  },
+  "lift_profile_integration": {
+    "tpidr_el0": 0,
+    "tpidr2_el0": 0,
+    "gcspr_el0": 0,
+    "cntvct_el0": 0,
+    "axflag": 0,
+    "xaflag": 0
+  },
+  "runtime_lift": {
+    "tpidr_el0": 0,
+    "tpidr2_el0": 0,
+    "gcspr_el0": 0,
+    "cntvct_el0": 0,
+    "axflag": 0,
+    "xaflag": 0
+  },
+  "lift_2c0": {
+    "tpidr_el0": 0,
+    "tpidr2_el0": 0,
+    "gcspr_el0": 0,
+    "cntvct_el0": 0,
+    "axflag": 0,
+    "xaflag": 0
+  }
+}

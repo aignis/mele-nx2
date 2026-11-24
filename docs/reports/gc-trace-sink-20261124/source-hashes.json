@@ -1,0 +1,9 @@
+{
+  "runtime/switch/source/lift_trace_sink.h": "ad48f9a863ec077ffecd0e091a87c317cffbcdc0f460279f902f9ff3a934fef0",
+  "runtime/switch/source/lift_trace_sink.inc": "fc28c3220d73de33dfcc6c6b6a62e2bf346946aea756981bedd835d49224839c",
+  "runtime/switch/source/lift_session.c": "15d1e8d4ae2c915dceea2545910a04a2d6b830807c80e1a178b96f61c01b07e0",
+  "runtime/switch/source/lift_nro_io.c": "82db03f018ba5e486de1bcc621fde1db640bc4b2dd60369880f259dce7bee036",
+  "runtime/switch/test/test_gc_trace_sink.c": "724026466018ce0638513c67fca5ba7b52db3817a023658dc8f309b4786296b0",
+  "tools/read_gc_trace.py": "d8f30560fb6fbc614372ea4a8acfda444c7108806cd3bc593a479293cd3f0888",
+  "scripts/test_gc_trace_sink.py": "7acd550c99256e5532a8b8fde85b58dd1436153f86e6929f625e42d33292d86b"
+}

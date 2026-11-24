@@ -1,0 +1,2 @@
+before: out/callback-drain-host-20261124-final/before.cpp:232: int main(int, char**): Assertion `drained.wait_for(20ms)==std::future_status::timeout' failed.
+timeout: the monitored command dumped core
