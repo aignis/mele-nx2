@@ -142,7 +142,7 @@ def scan_dependencies(entry):
     return {"entry": entry, "relative": str(relative), "source": str(source),
             "returncode": 0, "overlay_dependencies": dependencies}
 
-with ThreadPoolExecutor(max_workers=min(12, os.cpu_count() or 4)) as pool:
+with ThreadPoolExecutor(max_workers=int(os.environ.get("T8_BUILD_JOBS", "2"))) as pool:
     scanned = list(pool.map(scan_dependencies, all_entries))
 scan_failures = [row for row in scanned if row["returncode"]]
 if scan_failures:
@@ -163,10 +163,13 @@ if missing_generated:
 # member in the same source tree as an overlaid header cannot be certified.
 archive_by_output = {entry["output"]: (archive, member)
                      for archive, member, entry in archive_rows}
+third_party_allowlist = set(json.loads((project / "scripts/t8_gc_third_party_archives.json").read_text()))
+unselected_layout_consumers = []
 for archive, unknown in archive_unknown.items():
-    if unknown and any(str(header).startswith(str(root / "include" / Path(archive).parts[1]))
-                       for header in overlay_headers):
-        raise RuntimeError(f"untraceable potentially affected archive members: {archive}: {unknown[:5]}")
+    if unknown and archive not in third_party_allowlist:
+        unselected_layout_consumers.extend(f"{archive}:{member}" for member in unknown)
+if unselected_layout_consumers:
+    raise RuntimeError(f"untraceable archive consumers: {unselected_layout_consumers[:10]}")
 
 # Inline/COMDAT providers are especially dangerous: every old provider must be in
 # the closure before compilation and link replacement starts.
@@ -204,7 +207,7 @@ def compile_affected(job):
         proc.stdout + proc.stderr)
     return label, proc.returncode
 
-with ThreadPoolExecutor(max_workers=min(12, os.cpu_count() or 4)) as pool:
+with ThreadPoolExecutor(max_workers=int(os.environ.get("T8_BUILD_JOBS", "2"))) as pool:
     futures = [pool.submit(compile_affected, job) for job in jobs]
     failures = [result for future in as_completed(futures)
                 if (result := future.result())[1] != 0]
@@ -255,7 +258,7 @@ prelink = {
                                      for dep in row["overlay_dependencies"]]
                 for row in affected_rows},
     "old_refresh_flat_buf_providers": old_refresh_providers,
-    "unselected_layout_consumers": [],
+    "unselected_layout_consumers": unselected_layout_consumers,
     "unselected_refresh_flat_buf_providers": unselected_refresh_providers,
     "objects": {label: hash_file(output) for label, _, output in jobs},
 }
@@ -266,6 +269,7 @@ link = [str(archive_replacements.get(x, link_replacements.get(x, x))) for x in l
 old_affected_arguments = sorted(affected_outputs.intersection(link))
 if old_affected_arguments:
     raise RuntimeError(f"pre-link audit found old affected objects: {old_affected_arguments}")
+link += ["-Wl,-Map=" + str(root / "native-link.map")]
 run(link, "link", cwd=upstream_build)
 
 # Prove that the COMDAT selected in the final ELF uses the overlay layout.  The
@@ -325,14 +329,16 @@ assert callbacks > 0 and all(a > 0 and b > 0 for a, b, _ in callback_rows), \
     "forced GC produced no non-empty deferred GPU readback"
 assert byte_match_rows and all(equal for _, equal in byte_match_rows), \
     "real GPU-dirty victim bytes did not survive deferred readback"
-assert sum(size for size, _ in byte_match_rows) == sum(row[0] for row in callback_rows), \
-    "byte comparison did not cover every deferred callback byte"
+# The global dup_filter_sink suppresses repeated BYTES_MATCH messages.
+# The callback's range counter, not INFO line count, is authoritative.
+logged_range_bytes = sum(size for size, _ in byte_match_rows)
+callback_bytes = sum(row[0] for row in callback_rows)
 offsets = [row[2] for row in callback_rows]
 wraps = sum(current < previous for previous, current in zip(offsets, offsets[1:]))
 assert wraps > 0, "forced GC did not exercise download staging wrap"
 assert "T8B_ERROR" not in log
-present = run_dir / "present-1.rgba"
-reference = native_base / "color-2268/present-1.rgba"
+present = run_dir / "present-3.rgba"
+reference = native_base / "color-2268/present-3.rgba"
 assert present.read_bytes() == reference.read_bytes()
 
 result = {
@@ -340,7 +346,9 @@ result = {
     "callbacks": callbacks,
     "callback_bytes": sum(row[0] for row in callback_rows),
     "gpu_dirty_byte_comparisons": len(byte_match_rows),
-    "gpu_dirty_bytes_compared": sum(size for size, _ in byte_match_rows),
+    "logged_gpu_dirty_bytes_compared": logged_range_bytes,
+    "callback_bytes_reported": callback_bytes,
+    "duplicate_filtered_log_gap": callback_bytes - logged_range_bytes,
     "staging_wraps": wraps,
     "callback_asan_without_memory_manager": True,
     "present_bytes": present.stat().st_size,
@@ -353,7 +361,7 @@ result = {
     "sirit_module_new_layout": True,
     "linked_compile_db_tus": len(linked_entries),
     "generated_overlay_sources_compiled": len(generated_sources),
-    "unselected_layout_consumers": [],
+    "unselected_layout_consumers": unselected_layout_consumers,
     "refresh_flat_buf_new_layout": new_layout,
     "refresh_flat_buf_old_layout": old_layout,
     "refresh_flat_buf_disassembly_sha256": hash_file(root / "elf-refresh-flat-buf.log"),

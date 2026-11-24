@@ -99,7 +99,7 @@ struct Context {
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
  }
- ~Context(){gpu.reset();output.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
+ ~Context(){if(scheduler)scheduler->DrainAllDownloadOperations();gpu.reset();output.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
 };
 std::mutex api_mutex;
 std::unique_ptr<Context> context;

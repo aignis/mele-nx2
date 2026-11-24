@@ -4,7 +4,7 @@ def apply(upstream: Path, switch):
     rel = 'video_core/buffer_cache/buffer_cache.cpp'
     text = (upstream / 'src' / rel).read_text()
     text = text.replace('#include <algorithm>',
-                        '#include <algorithm>\n#include <cstdlib>\n#include <cstring>', 1)
+                        '#include <algorithm>\n#include <cstdlib>\n#include <cstdio>\n#include <cstring>', 1)
     old_callback = '''    const auto write_data = [&]() {
         auto* memory = Core::Memory::Instance();
         for (const auto& copy : copies) {

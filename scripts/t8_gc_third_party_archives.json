@@ -1,0 +1,18 @@
+[
+  "_deps/zlib-build/libz.a",
+  "externals/ffmpeg-94dde08/lib/libavcodec.a",
+  "externals/ffmpeg-94dde08/lib/libavfilter.a",
+  "externals/ffmpeg-94dde08/lib/libavformat.a",
+  "externals/ffmpeg-94dde08/lib/libavutil.a",
+  "externals/ffmpeg-94dde08/lib/libswresample.a",
+  "externals/ffmpeg-94dde08/lib/libswscale.a",
+  "externals/libpng/libpng16.a",
+  "externals/libressl/crypto/libcrypto.a",
+  "externals/libressl/ssl/libssl.a",
+  "externals/miniupnp/miniupnpc/libminiupnpc.a",
+  "externals/openal-soft/libopenal.a",
+  "externals/protobuf/libprotobuf.a",
+  "externals/pugixml/libpugixml.a",
+  "externals/sdl3/libSDL3.a",
+  "externals/zstd/build/cmake/lib/libzstd.a"
+]

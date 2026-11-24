@@ -40,7 +40,12 @@ inline vk::AccessFlags2 SelectForceGeneralAccessMask(bool is_target) {
   original=original.replace(access_old,access_new)
  condition = 'defined(__SWITCH__)'
  if rel in ('video_core/buffer_cache/buffer_cache.cpp',
-            'video_core/buffer_cache/buffer.cpp'):
+            'video_core/buffer_cache/buffer.cpp',
+            'video_core/buffer_cache/buffer.h',
+            'video_core/buffer_cache/memory_tracker.h',
+            'video_core/renderer_vulkan/vk_scheduler.cpp',
+            'video_core/renderer_vulkan/vk_scheduler.h',
+            'video_core/texture_cache/texture_cache.cpp'):
   condition += ' || defined(T8_BUFFER_GC_HOST_TEST)'
  save(rel,'#if '+condition+'\n'+text+'\n#else\n'+original+'\n#endif\n')
 # Plain captured VideoOut ABI declarations; no PC Asio event-loop backend.
@@ -181,6 +186,7 @@ switch(rel,x)
 # Full SRT analysis and interpreter shared with diagnostic PC builds.
 from t8_srt_overlay import generate
 import t8_buffer_gc_overlay; t8_buffer_gc_overlay.apply(u, switch)
+import t8_gc_g1g2_overlay; t8_gc_g1g2_overlay.apply(u, root, save, switch)
 generate(u,save)
 (root/'switch-host-bridges.patch').write_text(''.join(patch))
 
