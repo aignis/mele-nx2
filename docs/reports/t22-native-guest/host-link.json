@@ -1,0 +1,10 @@
+{
+  "undefined_symbols": [],
+  "command": [
+    "aarch64-linux-gnu-nm",
+    "-u",
+    "/home/icasula/e1-t22-native-gate/paced-build/lift-host"
+  ],
+  "binary_sha256": "8753250e0af7ed4d825f8b15b0f623ae405e139765c6cf973457a4eff384c4a5",
+  "scope": "static Linux host ELF; not the final NRO link"
+}

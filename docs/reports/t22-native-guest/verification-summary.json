@@ -1,0 +1,32 @@
+{
+  "task": "T22",
+  "status": "CPU_RUNTIME_PC_PASS_PLATFORM_PENDING",
+  "base": "4d323e05",
+  "native_donor": "ac24d72a",
+  "native_two_cpu_guest_entry_runs": 3,
+  "native_primitive_wait_runs_aarch64": 3,
+  "semaphore_cases_aarch64": 21,
+  "tsan_semaphore_runs": 3,
+  "tsan_races": 0,
+  "domain_lock_cases_host_and_aarch64": 24,
+  "service_lock_cases_host_and_aarch64": 30,
+  "hle_reentry_cases_including_expected_negatives": 3,
+  "sdk_composition_objects": 26,
+  "sdk_semaphore_objects": 2,
+  "forbidden_ISA_or_MRS_TPIDR_EL0": 0,
+  "full_game_one_cpu": "PASS IME endstatus=0",
+  "full_game_two_cpu": "PASS IME endstatus=0",
+  "same_elf_and_image": true,
+  "corpus_identical_to_09": true,
+  "renderer_sources_changed": false,
+  "cpu_corpus_objects_changed": false,
+  "NRO_built": false,
+  "Switch_guest_multicore_enabled": false,
+  "remaining": [
+    "effective Horizon masks and accessible resources",
+    "B1-B4 / weak-ARM whole-corpus prerequisites for multiple guest cores",
+    "guest store vs GPU/readback/label/teardown ownership under native execution",
+    "exact composed NRO TLS ABI ISA gates",
+    "same short console menu frame times / sustained FPS and memory footprint"
+  ]
+}

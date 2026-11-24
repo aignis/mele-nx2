@@ -1,0 +1,84 @@
+{
+  "command": [
+    "clang-19",
+    "-O2",
+    "-g",
+    "-pthread",
+    "-fshort-wchar",
+    "-DLIFT_SYNC_CHECKS",
+    "-DME1_HOST_BENCH",
+    "-DME1_SERVICE_TEST",
+    "-Wl,--wrap=pthread_cond_wait",
+    "-Wl,--wrap=pthread_cond_timedwait",
+    "-I/home/icasula/e1-t22-native-guest/out/t22/sema-tsan/source",
+    "-I/home/icasula/e1-t22-native-guest/runtime/switch/source",
+    "-I/home/icasula/e1-t22-native-guest/runtime/bare",
+    "/home/icasula/e1-t22-native-guest/tests/native_guest/sema_contract.c",
+    "/home/icasula/e1-t22-native-guest/out/t22/sema-tsan/libc.c",
+    "/home/icasula/e1-t22-native-guest/runtime/switch/source/lift_equeue.c",
+    "/home/icasula/e1-t22-native-guest/runtime/switch/source/lift_sync.c",
+    "/home/icasula/e1-t22-native-guest/runtime/switch/source/lift_2c0.c",
+    "/home/icasula/e1-t22-native-guest/runtime/bare/guest_context.c",
+    "-fsanitize=thread",
+    "-fno-omit-frame-pointer",
+    "-DSEMA_TSAN_HOST",
+    "-o",
+    "/home/icasula/e1-t22-native-guest/out/t22/sema-tsan/sema_contract"
+  ],
+  "source_ref": null,
+  "sources": {
+    "tests/native_guest/sema_contract.c": "d09ea5eb98ff0c8adefca42a93f9a81e50a27148034d55ed799fc13fafe884b2",
+    "tests/native_guest/run_sema.py": "44648bc8e54e6caa122378dc765513d2e59adfb8d2d3f0fc08dc18049fd901b9",
+    "runtime/bare/libc_shims.c": "ce963de9787a7dbf0e719ee5fd5e1eabe9dd8445d3389ae44295bc02af873003",
+    "runtime/switch/source/lift_threads.c": "076cf9f29f20f32275fb45b31bea48e08d5ac401c0bf0c0c4511be89d5b59d00"
+  },
+  "runtime_input_sha256": "076cf9f29f20f32275fb45b31bea48e08d5ac401c0bf0c0c4511be89d5b59d00",
+  "shim_input_sha256": "993c8a39413d114137c76631f3f64a039c724e5914468f315ccbf68def01eb97",
+  "binary_sha256": "f17c115c6213bdde3a613c15b11b26f1d9265ad1f4cb061a4c9a4865977ae11d",
+  "tsan": true,
+  "expect_race": false,
+  "results": [
+    {
+      "case": "race",
+      "run": 0,
+      "rc": 0,
+      "checks": [
+        "CHECK race.poll_iterations got=0x2710 upstream=0x2710 PASS",
+        "CHECK race.block_iterations got=0x2710 upstream=0x2710 PASS",
+        "CHECK race.setter_iterations_ge_10000 got=0x1 upstream=0x1 PASS"
+      ],
+      "failed": [],
+      "tsan_races": 0,
+      "expected": true,
+      "setup": []
+    },
+    {
+      "case": "race",
+      "run": 1,
+      "rc": 0,
+      "checks": [
+        "CHECK race.poll_iterations got=0x2710 upstream=0x2710 PASS",
+        "CHECK race.block_iterations got=0x2710 upstream=0x2710 PASS",
+        "CHECK race.setter_iterations_ge_10000 got=0x1 upstream=0x1 PASS"
+      ],
+      "failed": [],
+      "tsan_races": 0,
+      "expected": true,
+      "setup": []
+    },
+    {
+      "case": "race",
+      "run": 2,
+      "rc": 0,
+      "checks": [
+        "CHECK race.poll_iterations got=0x2710 upstream=0x2710 PASS",
+        "CHECK race.block_iterations got=0x2710 upstream=0x2710 PASS",
+        "CHECK race.setter_iterations_ge_10000 got=0x1 upstream=0x1 PASS"
+      ],
+      "failed": [],
+      "tsan_races": 0,
+      "expected": true,
+      "setup": []
+    }
+  ]
+}

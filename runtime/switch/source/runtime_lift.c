@@ -234,6 +234,8 @@ static void runtime_thread(void *arg) {
     lift_trace("JUMP", "_fn_0x80", (uint64_t)(uintptr_t)&_fn_0x80, (uint64_t)(uintptr_t)guest);
     mark("LIFT_TRACE_JUMP_END");
     mark("LIFT_JUMP_FN80 (call_guest_prologue)");
+    { extern int me1_native_main_start(void);
+      if(me1_native_main_start()){mark("LIFT_NATIVE_MAIN_FAILED");g_entry_done=1;return;} }
     mark("LIFT_CALL_PROLOGUE_BEGIN");
     g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                       LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);

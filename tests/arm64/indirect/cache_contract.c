@@ -2,9 +2,12 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+#include <pthread.h>
 struct Capture { uint64_t x[31], nzcv, fpcr, fpsr; unsigned char q[32][16]; } captured;
 uint64_t expected_lr, test_context[128];
-unsigned lift_quota_left=100,lift_fast_diag_block,recomp_sample_enabled;
+/* Quota is per guest thread (lift_thread_state.h); the fast path must use the caller's copy. */
+_Thread_local unsigned lift_quota_left=100;
+unsigned lift_fast_diag_block,recomp_sample_enabled;
 static unsigned long lookups,diag_calls;
 #ifdef LIFT_INDIRECT_STATS
 extern uint64_t recomp_indirect_hits;
@@ -21,6 +24,8 @@ static void inspect(uint64_t rip){
  assert(captured.nzcv==0xa0000000 && captured.fpcr==0x400000 && captured.fpsr==0x10);
  for(unsigned q=0;q<32;q++)for(unsigned b=0;b<16;b++)assert(captured.q[q][b]==q+1);
 }
+static unsigned other_quota_after;static unsigned long other_lookups;
+static void *other_thread(void *arg){(void)arg;unsigned long before=lookups;cache_call(0x100);inspect(0x100);other_lookups=lookups-before;other_quota_after=lift_quota_left;return 0;}
 int main(void){
  cache_call(0x100);assert(lookups==1 && diag_calls==1 && lift_quota_left==99);
  cache_call(0x100);inspect(0x100);assert(lookups==1 && diag_calls==1 && lift_quota_left==98);
@@ -35,5 +40,9 @@ int main(void){
 #ifdef LIFT_INDIRECT_STATS
  assert(recomp_indirect_hits==3);
 #endif
+ /* TLS: a hit on another thread consumes that thread's quota only (sequential, joined). */
+ lift_quota_left=50;pthread_t t;assert(!pthread_create(&t,0,other_thread,0));assert(!pthread_join(t,0));
+ assert(other_lookups==0 && other_quota_after==99 && lift_quota_left==50);
+ puts("INDIRECT_CACHE_TLS_QUOTA_PASS");
  puts("INDIRECT_CACHE_CONTRACT_PASS");return 0;
 }

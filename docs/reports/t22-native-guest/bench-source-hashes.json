@@ -1,0 +1,7 @@
+{
+  "runtime/switch/source/lift_dispatch.c": "7d3d9031019d2f9cbb4da87339c6b8daafc7d922242bad33b3fc113bf31bf935",
+  "runtime/switch/source/lift_hle_io.c": "efdae02235ae8e43261a3a7b11c6fbfb1f11fa01b51433e52d0cde621c783d75",
+  "runtime/switch/source/lift_threads.c": "e88925763628c8e45ce7165c4c9bd30729c73573f32701b6a481ba9393f38b48",
+  "runtime/host/main.c": "0e8338770da57a5fac6bf8852aed67f21d7fc6979325e59db9dcd6e6a62af7d8",
+  "runtime/bare/gnm/gnm_driver.c": "cd31826ccb003d4d47be2b73ee208c799ff6de2bc2540528f111c6461512c97e"
+}

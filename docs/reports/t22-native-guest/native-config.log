@@ -1,0 +1,4 @@
+ME1_NATIVE_1CORE=default native_flag=0 audio_flag=1
+ME1_NATIVE_1CORE=0 native_flag=0 audio_flag=1
+ME1_NATIVE_1CORE=1 native_flag=1 audio_flag=1
+NATIVE_1CORE_CONFIG_PASS

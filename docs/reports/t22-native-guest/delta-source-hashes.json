@@ -1,0 +1,314 @@
+[
+  {
+    "path": "runtime/bare/dispatch_guest.S",
+    "sha256": "5104c574b2a203c11f2cd92bd1aceb0c20254fc8361986815f3d5adc3a3c25f3"
+  },
+  {
+    "path": "runtime/bare/hle_service_locks.h",
+    "sha256": "b371533d0df71e3e14025202dc330ccedb32c66c980bdae5f5b6056fc3f237b5"
+  },
+  {
+    "path": "runtime/bare/libc_shims.c",
+    "sha256": "ce963de9787a7dbf0e719ee5fd5e1eabe9dd8445d3389ae44295bc02af873003"
+  },
+  {
+    "path": "runtime/bare/threads.S",
+    "sha256": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da"
+  },
+  {
+    "path": "runtime/host/Makefile",
+    "sha256": "111f4072bf9448a5ebe93109da30a1d0a105f00d953ab50c01e5c376332c11a9"
+  },
+  {
+    "path": "runtime/host/lift_audio_silent.c",
+    "sha256": "1c49195fdf36d2e8b306a266c72bac99bea4f8c11ace6c5be62f1c2e9ab2f3ac"
+  },
+  {
+    "path": "runtime/host/lift_audio_silent.h",
+    "sha256": "98f3045d1841f898efa94f7a56bdc8bfa3d52ccdfc0a0a695c7d5ee769193e24"
+  },
+  {
+    "path": "runtime/host/main.c",
+    "sha256": "16a39d99b78c5c88b2cfecca0380133d27b193ba6d7b7fd3efa2a7a4f527a36a"
+  },
+  {
+    "path": "runtime/host/owner_audio_metrics.h",
+    "sha256": "f3d8e7c5e4d8cbc0844525505b5931846cb22934fb705794bff37a00656b7b17"
+  },
+  {
+    "path": "runtime/host/owner_probe.h",
+    "sha256": "b9335309192182076d2e08edab4090364fbfdc75ac69e35c250df746187ffa28"
+  },
+  {
+    "path": "runtime/host/test_audio_silent.c",
+    "sha256": "bbfa108f778f272c7b47a9fb4d070774077c4b3b5d885d31e4d599cba22a2e01"
+  },
+  {
+    "path": "runtime/host/test_audio_silent.sh",
+    "sha256": "a662f34b37bcab44068cb71f20d8ee394b23f8a25bc8ecb96cc35ce2e6f6af5c"
+  },
+  {
+    "path": "runtime/switch/Makefile.runtime-lift",
+    "sha256": "d04c8e39958e728064e16384e4e5cc8369a058d1f27eba1f420852a51141b314"
+  },
+  {
+    "path": "runtime/switch/source/lift_audio_sw2.c",
+    "sha256": "d0841719b8f3a2eca632f18149d548dcbc8432af56c4f7ea6b7ba4bd9e4fcb48"
+  },
+  {
+    "path": "runtime/switch/source/lift_dispatch.c",
+    "sha256": "76bf35334eecc1119c221fe459737afc70a392ed9d3a3354f915d47b616134a6"
+  },
+  {
+    "path": "runtime/switch/source/lift_equeue.c",
+    "sha256": "6d89aae4fa5f1a137b8613212604d13630c9f27f1141943698c274fbeccfda89"
+  },
+  {
+    "path": "runtime/switch/source/lift_heap.c",
+    "sha256": "037168a9749e6e7d9811538332d44bd44020fcfb5e2c8f15010f3a34bf9b6de0"
+  },
+  {
+    "path": "runtime/switch/source/lift_heap_core.h",
+    "sha256": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c"
+  },
+  {
+    "path": "runtime/switch/source/lift_hle_io.c",
+    "sha256": "80442ef8aee27ae80875b88ecb2ad58f16848fc9099e820ec52903426df8c15b"
+  },
+  {
+    "path": "runtime/switch/source/lift_nro_io.c",
+    "sha256": "00b7d89f055729bd5aa736496370c9308f31562678b5ec6929706ab223054039"
+  },
+  {
+    "path": "runtime/switch/source/lift_pm4_queue.c",
+    "sha256": "650ddec2d90adb558614adbf40dc8d87e8dce2116b641cb437902421538eb8a2"
+  },
+  {
+    "path": "runtime/switch/source/lift_render_job.c",
+    "sha256": "67b2cc45e5154f8619b18710794c4ca46372e062ba793a2f2077d3cdb18e858f"
+  },
+  {
+    "path": "runtime/switch/source/lift_render_job.h",
+    "sha256": "6cb3087ed61cd308dd613044a8c89e6683203198470d850a326e6c5155f70883"
+  },
+  {
+    "path": "runtime/switch/source/lift_spin_yield.S",
+    "sha256": "eb98bb271e8ca699dd9e28ca58aa661d68f0a14bae451d93728fb249aaa27fa4"
+  },
+  {
+    "path": "runtime/switch/source/lift_sync.c",
+    "sha256": "539d0d3f650ce1e0cd6ba007297576757a41bf6787f358849d835b9cf4cffbfc"
+  },
+  {
+    "path": "runtime/switch/source/lift_sync.h",
+    "sha256": "b1977ef823a9c9ec56b9f9e209faab7d614acecc11f15834e1f3566957444560"
+  },
+  {
+    "path": "runtime/switch/source/lift_thread_state.h",
+    "sha256": "0e4cada7173da416ac96958dfbbbe04a2cb52ce6a5d2c4afb4acf29749b90a2c"
+  },
+  {
+    "path": "runtime/switch/source/lift_threads.c",
+    "sha256": "f9683fa0727ad11630188f90f41ef52eb7f328f8358b6d6305660c0104f824ff"
+  },
+  {
+    "path": "runtime/switch/source/lift_vc_mock.c",
+    "sha256": "c939686f398a09df1358c9735e71239910e6899e967ca365a28e099120d5c540"
+  },
+  {
+    "path": "runtime/switch/source/lift_videocore_bridge.c",
+    "sha256": "740e9ea4440958d3cf3b8fb0fbbd160d75101d766629426882f4f999cdaa1f04"
+  },
+  {
+    "path": "runtime/switch/source/lift_videoout.c",
+    "sha256": "fcb8f7eb80162bba5dd8fd2d4204709da3b4b4908c7d4e9bc254f6509c75e336"
+  },
+  {
+    "path": "runtime/switch/source/lift_wait_graph.h",
+    "sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+  },
+  {
+    "path": "runtime/switch/source/runtime_lift.c",
+    "sha256": "248c0c7015ebfff943933d61acca88fca0ff892fb41e682fad96a78ebdc21c33"
+  },
+  {
+    "path": "scripts/e1_native_owner_run.py",
+    "sha256": "02f39a82729b779a4e1da144f2b880b1113e977803defdf9761502b09e80a1db"
+  },
+  {
+    "path": "scripts/e1_native_wait_graph.py",
+    "sha256": "18d5cc961372fa60e32a082f00b09e0fc06f7cc1ed663ebcc67c406421316a4b"
+  },
+  {
+    "path": "scripts/e1_owner_probe_prepare.py",
+    "sha256": "0a6d0e3fbd611baf772f754d6f5af88be7c0f963cfdce6246bb14ca54ad19949"
+  },
+  {
+    "path": "scripts/t22_native_audit.py",
+    "sha256": "8c0a76f6cbd3f894adb8be423a51a5ea3e42a4669ab40eeb3e40db3ad1692c83"
+  },
+  {
+    "path": "scripts/t22_native_game_gate.py",
+    "sha256": "9016780147005bc97a0119fd27b1db7be20bffe272c336e665f56fa3a049a148"
+  },
+  {
+    "path": "tests/arm64/indirect/cache_contract.c",
+    "sha256": "f2431b4d1da5cb76aa6d57d16bc47500bbe96052d3ae98237d84951347e1980e"
+  },
+  {
+    "path": "tests/arm64/indirect/run_cache.sh",
+    "sha256": "34364b36478e155ce2aec8635c09d0cfb5522e84c4c8f32cff77d1a8f38a6023"
+  },
+  {
+    "path": "tests/e1_audio_diag/run.sh",
+    "sha256": "91aeceaa3d87041432a1ed2b623b2c8a9b2f3deb9029d840d25d0191d59b020c"
+  },
+  {
+    "path": "tests/e2_audio/native_1core_config.sh",
+    "sha256": "910e8b01edd772892cdaa986b0238354f30661daa6af976f60d92b19197cc3c5"
+  },
+  {
+    "path": "tests/e2_audio/run.sh",
+    "sha256": "96dc1646e8f544779ba89162318d55fee280f0b93930be84e8e9b2194584533c"
+  },
+  {
+    "path": "tests/e2_audio/test_hle_unlocked.c",
+    "sha256": "e81a5c5e89fc348ed04b37265eed0af83a68fe02fe48e170615a812d48feff57"
+  },
+  {
+    "path": "tests/e2_audio/test_worker.c",
+    "sha256": "bf1fe62476db69c3e439ea52fb810c09e980d39cfcaabf163049cad0c289e57d"
+  },
+  {
+    "path": "tests/e2_videocore_bridge/run_requirements.sh",
+    "sha256": "8d5b7611e3bbbf251fdafc45435cea24633a542448bd52c79a0adafd032746de"
+  },
+  {
+    "path": "tests/e2_videocore_bridge/test_sync.c",
+    "sha256": "c8d3d90d37357ba466cf23b60c31be549d538ed252fc45d87ea701ad5ed9302c"
+  },
+  {
+    "path": "tests/e2_videocore_bridge/test_videoout_mock.c",
+    "sha256": "01a188ddda9a40d40c0c650efff6e21109ff188039c46089960f9642fce601fb"
+  },
+  {
+    "path": "tests/hle_reentry/contract.c",
+    "sha256": "29eb7a2534c0b93eb299f27c296f6633881258702b0b9ea895e647ab6d6f2129"
+  },
+  {
+    "path": "tests/lift_sync/README.md",
+    "sha256": "be6752af01d948c2966e01983e7acd1cad7f08e3445c3029744a0d129030cd5f"
+  },
+  {
+    "path": "tests/lift_sync/compile_switch.py",
+    "sha256": "66066748d6b6aaacc280853ebc02463e11bd0e3f47287d532966a97354e78534"
+  },
+  {
+    "path": "tests/lift_sync/mutex_cond.c",
+    "sha256": "167db4811aa7b41e538b918df0670237508b1106fbc7d2abe29d045a31f5a105"
+  },
+  {
+    "path": "tests/lift_sync/run.py",
+    "sha256": "daac091838ca3416dc3e5de011e771b13fc8ad0fef52923856ab998292ccd8f3"
+  },
+  {
+    "path": "tests/lift_sync/subsystems.c",
+    "sha256": "9220a255646ed07074c3883a511f17f7123d15054c640661f5a257e659bf47ad"
+  },
+  {
+    "path": "tests/lift_sync/switch_probe.c",
+    "sha256": "1e809cb970a4fbe6d3a683b18378044e1379394acee55e8a47605e9bc1988ec7"
+  },
+  {
+    "path": "tests/native_guest/README.md",
+    "sha256": "7030836754d18a35cf9626dc62c4752711903eea7cc445f8dbc07286db16f6f6"
+  },
+  {
+    "path": "tests/native_guest/audit_sema_switch.py",
+    "sha256": "9628ed304e6d8624e3d263680e95df1368055e51ca390b4c86e4199360a3c1a8"
+  },
+  {
+    "path": "tests/native_guest/compile_switch.py",
+    "sha256": "75a687d682a1567211e739cf0d96884c29a857db5f83266342f92d8470a76344"
+  },
+  {
+    "path": "tests/native_guest/contract.c",
+    "sha256": "b9583ab77cce9131a2f45e1d26868669afcba7c99efa5d551eee83e04629b762"
+  },
+  {
+    "path": "tests/native_guest/guest.S",
+    "sha256": "4be7504c8172f95e2d7af98ece12ff197f08983e594deb7c5676302105bc3dd9"
+  },
+  {
+    "path": "tests/native_guest/run.py",
+    "sha256": "8d21a1c2c15bd3b1a3b8863cba488815236e2616f8992fef365243181c487e13"
+  },
+  {
+    "path": "tests/native_guest/run_09_policy.py",
+    "sha256": "6e7260333f2ecc041a13931836709542935786fb673ab69540f5595aaa1f25ea"
+  },
+  {
+    "path": "tests/native_guest/run_sema.py",
+    "sha256": "44648bc8e54e6caa122378dc765513d2e59adfb8d2d3f0fc08dc18049fd901b9"
+  },
+  {
+    "path": "tests/native_guest/sema_contract.c",
+    "sha256": "d09ea5eb98ff0c8adefca42a93f9a81e50a27148034d55ed799fc13fafe884b2"
+  },
+  {
+    "path": "tests/native_waits/README.md",
+    "sha256": "8a4242251659ac9c82f9f8afd702f79159fd754a55acdca8216bbda182aff59c"
+  },
+  {
+    "path": "tests/native_waits/contract.c",
+    "sha256": "a01810ed7441f13c9be51f53e32369e79a87e4bb5aca2611e1e6f2f0a77f6792"
+  },
+  {
+    "path": "tests/native_waits/run.py",
+    "sha256": "c27cba50f6e3f27f03185e129bbb89175933b5921f536a7651a81b926b98e465"
+  },
+  {
+    "path": "tests/owner_probe/README.md",
+    "sha256": "3c2035bc84077226a6fb7fbc85913a7ee853476115d7875ddf164506e58d93d9"
+  },
+  {
+    "path": "tests/owner_probe/contract.c",
+    "sha256": "7ebbbae88d9786ed29b985819c25293f978194f3bb63f46a8ff4b93a4995a7e5"
+  },
+  {
+    "path": "tests/owner_probe/graph.c",
+    "sha256": "7a69700152ba22be8278d3c6f48944c15334d7dd15a2c20e1e013c67d67005c9"
+  },
+  {
+    "path": "tests/owner_probe/native_contract.py",
+    "sha256": "6682b9e04a02746d138ccd5b1386d6115f1afaa685e04cf5d15fdb2377829e35"
+  },
+  {
+    "path": "tests/owner_probe/test_ab_analysis.py",
+    "sha256": "bd3b48c46a71439fc6327ba73d4d5a45d2541e3f126a6e1e1b435f10d4b7b771"
+  },
+  {
+    "path": "tests/service_locks/README.md",
+    "sha256": "08dc6ce6351b04470a408a98af1d1e2e0d45191d16309c4c405dd7a377834637"
+  },
+  {
+    "path": "tests/service_locks/compile_switch.py",
+    "sha256": "f7f88b7bdac831cb64c0a98a2f2705d5deaa5114adc44330a41594185901ddb2"
+  },
+  {
+    "path": "tests/service_locks/contract.c",
+    "sha256": "a3a4c35da1eca6682fb46e11add2ba0c155610415d1fc0dfd235d158d2944e2b"
+  },
+  {
+    "path": "tests/service_locks/run.py",
+    "sha256": "cf91ad13ff1a2b92805ba0a9541e07bfdaf2925b69bc0ad5dfb4a1a3476df9fb"
+  },
+  {
+    "path": "tests/service_locks/threads_contract.c",
+    "sha256": "f7f7db63d2e93ad15d891a871a5ecabd2270198ab6c2dc944060bef344695dd7"
+  },
+  {
+    "path": "tests/spin_yield/run_contract.py",
+    "sha256": "0233b407b116e3c639be45d3336f35781babaa7ceb611fff268d102a6d218e7d"
+  }
+]

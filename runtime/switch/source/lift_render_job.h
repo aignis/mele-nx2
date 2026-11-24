@@ -10,7 +10,8 @@
  *   consumer side:            lift_render_set_sink(fn, user); fn(const LiftRenderJob *, user)
  *
  * Both producer hooks are weak calls: a build that does not link lift_render_job.c behaves
- * exactly as before. The job is only valid during the sink call (spans are reused).
+ * exactly as before. The job and its private span snapshot are valid only during the sink call.
+ * Sink/guest binding lifetime must outlive in-flight calls; rebinding requires caller quiescence.
  * Written to be valid C and C++ (the PC replay includes it directly).
  */
 #ifndef LIFT_RENDER_JOB_H
@@ -44,6 +45,7 @@ void lift_render_set_sink(LiftRenderSink sink, void *user);
 void lift_render_set_guest(const uint8_t *guest, uint64_t guest_size);
 void lift_render_note_pm4(uint64_t addr, uint32_t dwords);
 void lift_render_flip(int32_t buffer_index, int64_t flip_arg);
+void lift_render_flip_at(int32_t buffer_index,int64_t flip_arg,uint64_t addr); /* atomic address+job capture */
 void lift_render_set_flip_addr(uint64_t addr);   /* VideoOut: address of the buffer of the next lift_render_flip */
 /* Counters for diagnostics/tests. */
 uint64_t lift_render_flips(void);

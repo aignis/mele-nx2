@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "same_nodebug_object": true,
+  "reason": "ME1_AUDIO-only helper guard fixes SDK OFF -Werror; full game host code unchanged",
+  "sha256": "a933312ce9d909efb999e7eb38943efecd3241c4f39d491a76cb3ef726476c0d"
+}

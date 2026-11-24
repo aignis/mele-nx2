@@ -1,0 +1,16 @@
+{
+  "base": "4d323e0501fa5985a08333b0a0f3d15590f04826",
+  "donor": "ac24d72ac15f78f105b1b438a46f49a2e23de2d6",
+  "merge_base": "1227c8e790a847cee439e9d31a9dfeacd9105892",
+  "scope": "runtime + its native/synchronization banks, adapted to preserve 09; no renderer sources or corpus changes",
+  "selected_policy": "1:1 OS guest owners, existing 48 slots; Switch opt-in retains 09 single guest core and service role core; no assumed physical core count",
+  "t21_used": "Verified T21 summary in .relevo/tablero.md: submit decoupling first; guest two-core split only with sufficient effective mask and B1-B4/litmus/HLE/ownership tests",
+  "out_of_scope": "Hardware two-core guest activation, B1-B4 whole-corpus closure, asynchronous renderer, menu FPS validation",
+  "adaptations": [
+    "Retain 09 session/audio/affinity object lists and bridge profile counters",
+    "Retain FLOAT/headroom, full audio diagnostics and 3D counters while moving blocking device actions outside IO4",
+    "Native guest uses the 09 lowest allowed bit and existing effective-mask/fatal provider",
+    "Update reused banks to link 09 affinity provider; two-CPU progress witness and AArch64 primitive waits",
+    "Host-only paced sink for correct native boot control, not hardware audio improvement"
+  ]
+}

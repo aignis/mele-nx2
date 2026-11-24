@@ -1,0 +1,7 @@
+# Host owner observer contracts
+
+Compile contract.c on the native host with -DLIFT_WAIT_GRAPH -DLIFT_OWNER_PROBE and include paths runtime/host and runtime/switch/source. It exercises numeric/address/stack limits, owner ID decoding and bounded frame walking using a small arena fixture. Compile graph.c with -DLIFT_WAIT_GRAPH and runtime/switch/source/lift_sync.c, -pthread, to check nested RBP publication/restoration. native_contract.py OUTPUT reuses the existing native-waits runtime contract with graph instrumentation enabled; it runs three host unit checks, never the game. Actual results and disabled-object comparison are in docs/reports/step3b-owner-probe-20261124.
+
+A/B preparation extends contract.c with configured ring/spill range rejection and normalized scalar cadence fixtures: legacy return256 and paced return2048 both count256 submitted frames for an8-channel grain. test_ab_analysis.py checks x86-width signed arithmetic and changed-endpoint rejection using synthetic rows. These are native host unit checks; they never execute the OFF/ON game binaries.
+
+Corrected control uses one sink ELF with ME1_HOST_AUDIO_BACKPRESSURE0/1. runtime/host/test_audio_silent.sh checks the same host test executable in both modes, including no-reset bootstrap, exact common API traces, released-IO wait reentry, generation cancellation and expected held-runtime-lock SIGABRT. Metrics have nonwaiting writer gates and invalidate cadence when samples are dropped.

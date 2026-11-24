@@ -1,0 +1,45 @@
+{
+  "scope": "Actual Switch policy block + real 09 role provider, mocked SVC masks; no Horizon execution",
+  "results": [
+    {
+      "name": "current",
+      "returncode": 0,
+      "expected": 0,
+      "command": [
+        "gcc",
+        "-std=gnu11",
+        "-O2",
+        "-pthread",
+        "-DLIFT_2C0_TEST",
+        "-I/home/icasula/e1-t22-native-guest/tests/e1_b5/affinity_mock",
+        "-I/home/icasula/e1-t22-native-guest/runtime/switch/source",
+        "/home/icasula/e1-t22-native-guest/out/t22/policy-contract/current.c",
+        "/home/icasula/e1-t22-native-guest/runtime/switch/source/lift_2c0.c",
+        "-Wl,--wrap=abort",
+        "-o",
+        "/home/icasula/e1-t22-native-guest/out/t22/policy-contract/current"
+      ],
+      "policy_sha256": "3e63967d2c0882e599928a3e677e34241ba703aefae9f794ab0c6534f5a6b3c2"
+    },
+    {
+      "name": "donor-current-core",
+      "returncode": -6,
+      "expected": -6,
+      "command": [
+        "gcc",
+        "-std=gnu11",
+        "-O2",
+        "-pthread",
+        "-DLIFT_2C0_TEST",
+        "-I/home/icasula/e1-t22-native-guest/tests/e1_b5/affinity_mock",
+        "-I/home/icasula/e1-t22-native-guest/runtime/switch/source",
+        "/home/icasula/e1-t22-native-guest/out/t22/policy-contract/donor-current-core.c",
+        "/home/icasula/e1-t22-native-guest/runtime/switch/source/lift_2c0.c",
+        "-Wl,--wrap=abort",
+        "-o",
+        "/home/icasula/e1-t22-native-guest/out/t22/policy-contract/donor-current-core"
+      ],
+      "policy_sha256": "acd1e46fe5a55c23d0a93ccd6ba3369733126ca81be92a6f6193924989be2733"
+    }
+  ]
+}

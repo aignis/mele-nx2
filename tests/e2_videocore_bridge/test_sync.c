@@ -1,5 +1,7 @@
 #include "lift_videocore_bridge.h"
 #include "lift_render_job.h"
+#include "lift_sync.h"
+extern void lift_render_enable_stats(int);
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -15,6 +17,10 @@ static int blocking,entered,released;
 int lift_vc_init(void *w,uint32_t x,uint32_t y,void *g,size_t n) {(void)w;(void)x;(void)y;(void)n;memory=g;return 0;}
 int lift_vc_register_buffers(uint32_t s,uint32_t n,const uint64_t *a,const LiftVcBufferAttr *b){(void)s;(void)n;(void)a;(void)b;return 0;}
 int lift_vc_submit_gfx(const LiftVcSpan *d,uint32_t nd,const LiftVcSpan *c,uint32_t nc){
+#ifdef LIFT_SYNC_CHECKS
+ assert(lift_sync_depth==1 && lift_sync_stack[0]->rank==LIFT_LOCK_BRIDGE);
+#endif
+ lift_render_enable_stats(0); /* bridge(5) -> render(10), including empty submits */
  if(!nd && !nc){empty_submits++;return 0;}
  assert(nd==1 && nc==1 && d[0].words[0]==0x12345678 && c[0].dwords==0);
  assert(memory[900]==42); submits++; if(fail)return -1;

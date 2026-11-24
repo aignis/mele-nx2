@@ -1,0 +1,68 @@
+[
+  {
+    "name": "lift_threads",
+    "source_sha256": "f9683fa0727ad11630188f90f41ef52eb7f328f8358b6d6305660c0104f824ff",
+    "object_sha256": "c9e24d38da262feef7421be4ea9c3d96bd730bf41eb1a6215a08de92ce672850",
+    "forbidden": {
+      "axflag": 0,
+      "xaflag": 0,
+      "cntvct_el0": 0,
+      "gcspr_el0": 0,
+      "tpidr2_el0": 0,
+      "mrs_tpidr_el0": 0
+    },
+    "warnings": 1,
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-ffunction-sections",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-D__SWITCH__",
+      "-DLIFT_NOLOG",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-t22-native-guest/runtime/switch/source",
+      "-I/home/icasula/e1-t22-native-guest/runtime/bare",
+      "-c",
+      "/home/icasula/e1-t22-native-guest/runtime/switch/source/lift_threads.c",
+      "-o",
+      "/home/icasula/e1-t22-native-guest/out/t22/sema-sdk/lift_threads.o"
+    ]
+  },
+  {
+    "name": "sw_libc_shims",
+    "source_sha256": "438d627da31370fb5e60dcb1d0073d53c78939cf96b57a41bac965e8ac4c1185",
+    "object_sha256": "6262456e026edabf55a1f88ee3f0aea17203dac237141bbc9d9cda17380e4655",
+    "forbidden": {
+      "axflag": 0,
+      "xaflag": 0,
+      "cntvct_el0": 0,
+      "gcspr_el0": 0,
+      "tpidr2_el0": 0,
+      "mrs_tpidr_el0": 0
+    },
+    "warnings": 0,
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-ffunction-sections",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-D__SWITCH__",
+      "-DLIFT_NOLOG",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-t22-native-guest/runtime/switch/source",
+      "-I/home/icasula/e1-t22-native-guest/runtime/bare",
+      "-c",
+      "/home/icasula/e1-t22-native-guest/out/t22/sema-sdk/sw_libc_shims.c",
+      "-o",
+      "/home/icasula/e1-t22-native-guest/out/t22/sema-sdk/sw_libc_shims.o"
+    ]
+  }
+]

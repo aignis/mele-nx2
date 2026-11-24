@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "same_nodebug_object": true,
+  "scope": "Only Switch policy changed: 09 lowest-bit role split and existing affinity snapshot/fatal guard",
+  "sha256": "f24578ab15e1b0075a723ea845f73c1d384d3b893ca5d275f5e19d163c9c2928"
+}
