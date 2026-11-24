@@ -1,0 +1,62 @@
+{
+  "status": "PREPARED_NOT_EXECUTED_PENDING_CLOSING_REVIEW",
+  "base": "13ec2d0fd6f1bedf6afc4d61b77ca65a9386070f",
+  "artifacts": {
+    "legacy": {
+      "path": "/home/icasula/e1-step3b-audio-control-20261124/build-legacy/lift-host",
+      "bytes": 300324624,
+      "sha256": "d5128249aa95a7cc918469335562522ad2ca79bc1a9125ef307ff5157e9b41d6"
+    },
+    "sink": {
+      "path": "/home/icasula/e1-step3b-audio-control-20261124/build-sink/lift-host",
+      "bytes": 300340928,
+      "sha256": "0554ee32646096415ae19814e91d10497327f5db0bf67c75d2fede71e61b65e3"
+    }
+  },
+  "same_sink_elf_for_both_modes": true,
+  "runtime_variable": "ME1_HOST_AUDIO_BACKPRESSURE=0/1",
+  "legacy_reference": {
+    "path": "/home/icasula/e1-step3b-audio-ab-20261124/build-off/lift-host",
+    "sha256": "9e86baed9634b1d48284171d62c7a18887f0748e8fe792d94d18f5a4b2ac6704",
+    "not_causal_control": true
+  },
+  "sources": {
+    "runtime/host/lift_audio_silent.c": "1c49195fdf36d2e8b306a266c72bac99bea4f8c11ace6c5be62f1c2e9ab2f3ac",
+    "runtime/host/lift_audio_silent.h": "98f3045d1841f898efa94f7a56bdc8bfa3d52ccdfc0a0a695c7d5ee769193e24",
+    "runtime/host/owner_audio_metrics.h": "f3d8e7c5e4d8cbc0844525505b5931846cb22934fb705794bff37a00656b7b17",
+    "runtime/host/owner_probe.h": "b9335309192182076d2e08edab4090364fbfdc75ac69e35c250df746187ffa28",
+    "runtime/switch/source/lift_hle_io.c": "bbf0ce7bf5f787d757098a5b86e4be2a8662bac5ccda63a9246136a5938351f1",
+    "runtime/host/Makefile": "354c83e21c6ba92800e04241d3f9f59bdae801b9c32a4473dfca388ec5d1f552",
+    "scripts/e1_native_owner_run.py": "a317b71bc5b573a6c3a6fb7f7bf0332f194a65c6f97533bcdf372cf1b90006d4",
+    "scripts/e1_native_audio_ab_prepare.py": "fdb2b45eab83b554faa8051cab414ad7186a0744c3e5e2b19e053e591cfdff2c",
+    "scripts/e1_native_audio_ab_analyze.py": "84efc29f641129417da8fa1db71056ece0614fb36313f91b4d1bc6a8f877b654",
+    "scripts/e1_native_audio_ab_verify.py": "c4fed153ff3d37a49d6b10c15581e934cbc36bdf6f06d1dd8f3ac3501bfe6d7a",
+    "runtime/host/test_audio_silent.c": "bbfa108f778f272c7b47a9fb4d070774077c4b3b5d885d31e4d599cba22a2e01",
+    "runtime/host/test_audio_silent.sh": "a662f34b37bcab44068cb71f20d8ee394b23f8a25bc8ecb96cc35ce2e6f6af5c",
+    "tests/owner_probe/contract.c": "7ebbbae88d9786ed29b985819c25293f978194f3bb63f46a8ff4b93a4995a7e5",
+    "tests/owner_probe/native_contract.py": "6682b9e04a02746d138ccd5b1386d6115f1afaa685e04cf5d15fdb2377829e35",
+    "tests/owner_probe/test_ab_analysis.py": "bd3b48c46a71439fc6327ba73d4d5a45d2541e3f126a6e1e1b435f10d4b7b771"
+  },
+  "tests": {
+    "common_returns_and_validations": "identical byte-for-byte transcripts",
+    "bootstrap_without_reset": "PASS both modes",
+    "wait_reentry_close_reset_generation": "PASS paced",
+    "held_runtime_lock": "SIGABRT expected in both modes",
+    "real_monotonic_wait": "PASS paced",
+    "legacy_io": "402 PASS",
+    "native_sync": "3/3 PASS",
+    "owner_ring_cadence": "PASS",
+    "offline_arithmetic": "PASS",
+    "default_legacy_object": "identical allocated sections"
+  },
+  "sync_checks": true,
+  "corpus_count": 466,
+  "guest_runs": 0,
+  "nro06_sha256": "4ec94f9ccc3a1a210d64ddec35a98941a37a6589cfc98945fc02118f413354ef",
+  "raw": "/home/icasula/e1-step3b-audio-control-20261124",
+  "guest_image": {
+    "path": "/home/icasula/e1-step3b-sema-diag/game-gate/guest_image.bin",
+    "bytes": 41426944,
+    "sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+  }
+}

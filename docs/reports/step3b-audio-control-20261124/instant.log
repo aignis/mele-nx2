@@ -1,0 +1,10 @@
+COMMON fmt=0 output=256 drain=0 pointer_error=2149974020
+COMMON fmt=1 output=512 drain=0 pointer_error=2149974020
+COMMON fmt=2 output=2048 drain=0 pointer_error=2149974020
+COMMON fmt=3 output=256 drain=0 pointer_error=2149974020
+COMMON fmt=4 output=512 drain=0 pointer_error=2149974020
+COMMON fmt=5 output=2048 drain=0 pointer_error=2149974020
+COMMON fmt=6 output=2048 drain=0 pointer_error=2149974020
+COMMON fmt=7 output=2048 drain=0 pointer_error=2149974020
+HELD_RUNTIME_LOCK_REJECTED_PASS
+HOST_AUDIO_SILENT_FAKE_CLOCK_PASS

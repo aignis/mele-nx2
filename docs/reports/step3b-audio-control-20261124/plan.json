@@ -1,0 +1,110 @@
+{
+  "status": "PREPARED_NOT_EXECUTED_PENDING_CLOSING_REVIEW",
+  "base": "13ec2d0fd6f1bedf6afc4d61b77ca65a9386070f",
+  "sink_origin": "a09e720f06f0e9ca8011ebcb34114483ba9d557e",
+  "common": {
+    "seconds": 90,
+    "hard_watchdog_seconds": 94,
+    "stall_after_first_flip_seconds": 30,
+    "cpu": 0,
+    "native_threads": 1,
+    "quota": 4096,
+    "tier2": 0,
+    "sampling_ms": 1000,
+    "worker_sampling_every": 1,
+    "owner_word": "0x2675e20",
+    "owner_depth": "0x2675e28",
+    "ring_base": "0x2675aa8",
+    "ring_channels": "0x2675a98"
+  },
+  "artifacts": {
+    "legacy": {
+      "path": "/home/icasula/e1-step3b-audio-control-20261124/build-legacy/lift-host",
+      "bytes": 300324624,
+      "sha256": "d5128249aa95a7cc918469335562522ad2ca79bc1a9125ef307ff5157e9b41d6"
+    },
+    "sink": {
+      "path": "/home/icasula/e1-step3b-audio-control-20261124/build-sink/lift-host",
+      "bytes": 300340928,
+      "sha256": "0554ee32646096415ae19814e91d10497327f5db0bf67c75d2fede71e61b65e3"
+    }
+  },
+  "causal_modes": {
+    "instant": {
+      "artifact": "sink",
+      "ME1_HOST_AUDIO_BACKPRESSURE": "0"
+    },
+    "paced": {
+      "artifact": "sink",
+      "ME1_HOST_AUDIO_BACKPRESSURE": "1"
+    }
+  },
+  "legacy": {
+    "artifact": "legacy",
+    "scope": "separate historical reference, not a one-variable control"
+  },
+  "future_commands": {
+    "instant": [
+      "python3",
+      "/home/icasula/e1-step3b-audio-ab/scripts/e1_native_owner_run.py",
+      "--binary",
+      "/home/icasula/e1-step3b-audio-control-20261124/build-sink/lift-host",
+      "--image",
+      "/home/icasula/e1-step3b-sema-diag/game-gate/guest_image.bin",
+      "--output",
+      "/home/icasula/e1-step3b-audio-control-20261124/run-instant",
+      "--seconds",
+      "90",
+      "--ring-base",
+      "0x2675aa8",
+      "--ring-channels",
+      "0x2675a98",
+      "--callback-return",
+      "0x5f0cd8",
+      "--threshold-back",
+      "0x40",
+      "--audio-backpressure",
+      "0"
+    ],
+    "paced": [
+      "python3",
+      "/home/icasula/e1-step3b-audio-ab/scripts/e1_native_owner_run.py",
+      "--binary",
+      "/home/icasula/e1-step3b-audio-control-20261124/build-sink/lift-host",
+      "--image",
+      "/home/icasula/e1-step3b-sema-diag/game-gate/guest_image.bin",
+      "--output",
+      "/home/icasula/e1-step3b-audio-control-20261124/run-paced",
+      "--seconds",
+      "90",
+      "--ring-base",
+      "0x2675aa8",
+      "--ring-channels",
+      "0x2675a98",
+      "--callback-return",
+      "0x5f0cd8",
+      "--threshold-back",
+      "0x40",
+      "--audio-backpressure",
+      "1"
+    ]
+  },
+  "execution_order": [
+    "instant",
+    "paced"
+  ],
+  "parallel_guest_execution": false,
+  "primary_comparison_window": "first 30 seconds after each first completed flip, censored if cut short",
+  "metrics": [
+    "flip timestamps/gaps and common window",
+    "owner word/depth/per-slot phase/chain",
+    "paired ring and saved callback threshold",
+    "per-open scalar cadence, normalized frames, drops invalidate cadence"
+  ],
+  "review_points": [
+    "audio strict captured under io_lock; sink entry and reset outside it",
+    "LIFT_SYNC_CHECKS active in runtime and generated HLE; assert before sink entry and wait",
+    "same ELF, same validation/return code: only deadline backpressure differs",
+    "legacy OFF preserved separately; no ME1 run before closing review"
+  ]
+}

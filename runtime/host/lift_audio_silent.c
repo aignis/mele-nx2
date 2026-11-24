@@ -4,6 +4,8 @@
 #define _POSIX_C_SOURCE 200809L
 #include "lift_audio_silent.h"
 #include "lift_hle_io.h"
+#include "lift_sync.h"
+#include <stdlib.h>
 #include <pthread.h>
 #include <stdint.h>
 #include <string.h>
@@ -21,7 +23,14 @@ static pthread_cond_t cv;
 static pthread_once_t once = PTHREAD_ONCE_INIT;
 static Port ports[PORTS];
 static int inited;
+static int backpressure=1;
+static void configure_mode(void){
+    const char *mode=getenv("ME1_HOST_AUDIO_BACKPRESSURE");
+    if(mode && strcmp(mode,"0") && strcmp(mode,"1")) abort();
+    backpressure=!mode || strcmp(mode,"0")!=0;
+}
 static void init_cv(void) {
+    configure_mode();
     pthread_condattr_t attr;
     pthread_condattr_init(&attr);
     pthread_condattr_setclock(&attr, CLOCK_MONOTONIC);
@@ -46,6 +55,7 @@ static uint64_t now_ns(void) {
     return monotonic_ns();
 }
 static void wait_deadline(uint64_t deadline) {
+    lift_sync_assert_unlocked();
 #ifdef ME1_HOST_AUDIO_TEST
     if (test_wait) { pthread_mutex_unlock(&mu); test_wait(deadline); pthread_mutex_lock(&mu); return; }
 #endif
@@ -62,7 +72,9 @@ static unsigned sample_size(unsigned fmt) { return fmt==3||fmt==4||fmt==5||fmt==
 static int valid_type(unsigned t) { return t<=8 || t==14 || t==126 || t==127; }
 static int valid_frames(unsigned n) { return n>=256 && n<=2048 && n%256==0; }
 void me1_host_audio_reset(void) {
+    lift_sync_assert_unlocked();
     pthread_once(&once,init_cv); pthread_mutex_lock(&mu);
+    configure_mode();
     inited=0;
     for (int i=0;i<PORTS;i++) { ports[i].used=0; ports[i].pending=0; ++ports[i].generation; }
     pthread_cond_broadcast(&cv); pthread_mutex_unlock(&mu);
@@ -82,11 +94,12 @@ static uint64_t output(int i, uint64_t ptr, uint64_t size) {
     uint64_t now=now_ns();
     /* Ceil avoids consuming a partial frame early. One queued grain maximum. */
     uint64_t duration=((uint64_t)p->frames*1000000000ull+p->sample_rate-1)/p->sample_rate;
-    p->deadline_ns=now+duration; p->pending=1;
+    p->deadline_ns=now+(backpressure?duration:0); p->pending=1;
     return (uint64_t)p->frames*p->channels;
 }
 uint64_t me1_host_audio_call(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,int strict) {
     uint64_t rdi=a[5],rsi=a[4],rdx=a[3];
+    lift_sync_assert_unlocked();
     pthread_once(&once,init_cv); pthread_mutex_lock(&mu);
     uint64_t result=0;
     if (!strcmp(name,"sceAudioOutInit")) { inited=1; goto done; }
@@ -141,7 +154,7 @@ uint64_t me1_host_audio_call(const char *name,const uint64_t *a,uint8_t *guest,u
         uint64_t now=now_ns();
         for(uint32_t j=0;j<count;j++) if(pointers[j]) {
             Port *p=&ports[ids[j]];
-            p->deadline_ns=now+((uint64_t)p->frames*1000000000ull+p->sample_rate-1)/p->sample_rate;
+            p->deadline_ns=now+(backpressure?((uint64_t)p->frames*1000000000ull+p->sample_rate-1)/p->sample_rate:0);
             p->pending=1;
         }
         result=frames; goto done;

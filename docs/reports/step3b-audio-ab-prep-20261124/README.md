@@ -1,3 +1,5 @@
+SUPERSEDED: use ../step3b-audio-control-20261124. This13ec2d0 preparation is historical; its legacy OFF is not a one-variable control. Do not execute its old OFF/ON plan. Original source bindings refer to13ec2d0.
+
 # Native audio A/B: built and prepared, not executed
 
 Status PREPARED_NOT_EXECUTED_PENDING_SINK_REVIEW. Base db39412a, importing the opt-in host sink from a09e720f06f0e9ca8011ebcb34114483ba9d557e in isolated branch e1/t8-step3b-audio-ab-prep. No OFF or ON game process was launched, and run-off/run-on directories do not exist. integration/me1 remains1227c8e7;06 retains its verified SHA256. These are build/preparation results, not an audio or gameplay result.

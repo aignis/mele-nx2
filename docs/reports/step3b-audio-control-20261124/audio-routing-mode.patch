@@ -1,0 +1,72 @@
+diff --git a/runtime/host/Makefile b/runtime/host/Makefile
+index 8046cc9..3ba1476 100644
+--- a/runtime/host/Makefile
++++ b/runtime/host/Makefile
+@@ -87 +87 @@ CFLAGS += $(EXTRA_CFLAGS)
+-GENCFLAGS += $(filter -DLIFT_WAIT_GRAPH%,$(EXTRA_CFLAGS))
++GENCFLAGS += $(filter -DLIFT_WAIT_GRAPH% -DLIFT_SYNC_CHECKS%,$(EXTRA_CFLAGS))
+diff --git a/runtime/host/lift_audio_silent.c b/runtime/host/lift_audio_silent.c
+index 701e5e7..5d9cb86 100644
+--- a/runtime/host/lift_audio_silent.c
++++ b/runtime/host/lift_audio_silent.c
+@@ -6,0 +7,2 @@
++#include "lift_sync.h"
++#include <stdlib.h>
+@@ -23,0 +26,6 @@ static int inited;
++static int backpressure=1;
++static void configure_mode(void){
++    const char *mode=getenv("ME1_HOST_AUDIO_BACKPRESSURE");
++    if(mode && strcmp(mode,"0") && strcmp(mode,"1")) abort();
++    backpressure=!mode || strcmp(mode,"0")!=0;
++}
+@@ -24,0 +33 @@ static void init_cv(void) {
++    configure_mode();
+@@ -48,0 +58 @@ static void wait_deadline(uint64_t deadline) {
++    lift_sync_assert_unlocked();
+@@ -64,0 +75 @@ void me1_host_audio_reset(void) {
++    lift_sync_assert_unlocked();
+@@ -65,0 +77 @@ void me1_host_audio_reset(void) {
++    configure_mode();
+@@ -85 +97 @@ static uint64_t output(int i, uint64_t ptr, uint64_t size) {
+-    p->deadline_ns=now+duration; p->pending=1;
++    p->deadline_ns=now+(backpressure?duration:0); p->pending=1;
+@@ -89,0 +102 @@ uint64_t me1_host_audio_call(const char *name,const uint64_t *a,uint8_t *guest,u
++    lift_sync_assert_unlocked();
+@@ -144 +157 @@ uint64_t me1_host_audio_call(const char *name,const uint64_t *a,uint8_t *guest,u
+-            p->deadline_ns=now+((uint64_t)p->frames*1000000000ull+p->sample_rate-1)/p->sample_rate;
++            p->deadline_ns=now+(backpressure?((uint64_t)p->frames*1000000000ull+p->sample_rate-1)/p->sample_rate:0);
+diff --git a/runtime/switch/source/lift_hle_io.c b/runtime/switch/source/lift_hle_io.c
+index 907f733..e30914c 100644
+--- a/runtime/switch/source/lift_hle_io.c
++++ b/runtime/switch/source/lift_hle_io.c
+@@ -107,3 +106,0 @@ static void io_reset_locked(void) {
+-#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
+-    me1_host_audio_reset();
+-#endif
+@@ -660,3 +656,0 @@ static int io_hle_locked(const char *name, const uint64_t *a, uint8_t *guest, ui
+-#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
+-        *ret = me1_host_audio_call(name, a, guest, guest_size, g_strict);
+-#else
+@@ -664 +657,0 @@ static int io_hle_locked(const char *name, const uint64_t *a, uint8_t *guest, ui
+-#endif
+@@ -674 +667,5 @@ static int io_hle_locked(const char *name, const uint64_t *a, uint8_t *guest, ui
+-void me1_io_reset(void){lift_mutex_lock(&io_lock);io_reset_locked();lift_mutex_unlock(&io_lock);}
++void me1_io_reset(void){lift_mutex_lock(&io_lock);io_reset_locked();lift_mutex_unlock(&io_lock);
++#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
++ me1_host_audio_reset();
++#endif
++}
+@@ -676,0 +674,13 @@ int me1_io_hle(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,u
++#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
++ if(starts_with(name,"sceAudioOut")){
++  lift_mutex_lock(&io_lock);int strict=g_strict;lift_mutex_unlock(&io_lock);
++#ifdef LIFT_OWNER_PROBE
++  uint64_t diagnostic_begin=me1_owner_audio_begin(name,a);
++#endif
++  *ret=me1_host_audio_call(name,a,guest,size,strict);
++#ifdef LIFT_OWNER_PROBE
++  me1_owner_audio_end(name,a,*ret,diagnostic_begin);
++#endif
++  return 1;
++ }
++#endif

@@ -104,9 +104,6 @@ static void io_reset_locked(void) {
     us_inited = us_login_pending = 0;
     audio_inited = 0;
     memset(audio_ports, 0, sizeof audio_ports);
-#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
-    me1_host_audio_reset();
-#endif
 }
 
 static uint64_t now_us(void) {
@@ -657,11 +654,7 @@ static int io_hle_locked(const char *name, const uint64_t *a, uint8_t *guest, ui
 #if defined(LIFT_OWNER_PROBE) && !defined(__SWITCH__)
         uint64_t diagnostic_begin=me1_owner_audio_begin(name,a);
 #endif
-#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
-        *ret = me1_host_audio_call(name, a, guest, guest_size, g_strict);
-#else
         *ret = audio_call(name, a, guest, guest_size);
-#endif
 #if defined(LIFT_OWNER_PROBE) && !defined(__SWITCH__)
         me1_owner_audio_end(name,a,*ret,diagnostic_begin);
 #endif
@@ -671,9 +664,26 @@ static int io_hle_locked(const char *name, const uint64_t *a, uint8_t *guest, ui
     return 0;
 }
 
-void me1_io_reset(void){lift_mutex_lock(&io_lock);io_reset_locked();lift_mutex_unlock(&io_lock);}
+void me1_io_reset(void){lift_mutex_lock(&io_lock);io_reset_locked();lift_mutex_unlock(&io_lock);
+#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
+ me1_host_audio_reset();
+#endif
+}
 uint32_t me1_ime_note_flip(uint64_t flip){lift_mutex_lock(&io_lock);uint32_t r=ime_note_flip_locked(flip);lift_mutex_unlock(&io_lock);return r;}
 int me1_io_hle(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,uint64_t *ret){
+#if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
+ if(starts_with(name,"sceAudioOut")){
+  lift_mutex_lock(&io_lock);int strict=g_strict;lift_mutex_unlock(&io_lock);
+#ifdef LIFT_OWNER_PROBE
+  uint64_t diagnostic_begin=me1_owner_audio_begin(name,a);
+#endif
+  *ret=me1_host_audio_call(name,a,guest,size,strict);
+#ifdef LIFT_OWNER_PROBE
+  me1_owner_audio_end(name,a,*ret,diagnostic_begin);
+#endif
+  return 1;
+ }
+#endif
  /* Unknown HLE names may already hold a service mutex; never take IO4 for them. */
  if(!is(name,"localeconv") && !starts_with(name,"scePad") && !starts_with(name,"sceUserService") && !starts_with(name,"sceAudioOut") && !starts_with(name,"sceIme"))return 0;
  lift_mutex_lock(&io_lock);int r=io_hle_locked(name,a,guest,size,ret);lift_mutex_unlock(&io_lock);return r;

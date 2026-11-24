@@ -84,7 +84,7 @@ endif
 # EXTRA_CFLAGS: e.g. -DHOST_STACK_SIZE=1048576 -DLIFT_STACK_PROBE
 CFLAGS += $(EXTRA_CFLAGS)
 # Diagnostic hooks must also reach generated libc_shims (GENCFLAGS).
-GENCFLAGS += $(filter -DLIFT_WAIT_GRAPH%,$(EXTRA_CFLAGS))
+GENCFLAGS += $(filter -DLIFT_WAIT_GRAPH% -DLIFT_SYNC_CHECKS%,$(EXTRA_CFLAGS))
 T1_PROGRESS ?= 0
 ifeq ($(T1_PROGRESS),1)
 OBJS += t1_progress

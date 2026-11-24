@@ -1,5 +1,5 @@
 {
-  "status": "PREPARED_NOT_EXECUTED_PENDING_SINK_REVIEW",
+  "status": "SUPERSEDED_REFERENCE_ONLY",
   "base": "db39412a5dfde5578976b2657480deee935710f0",
   "sink_commit": "a09e720f06f0e9ca8011ebcb34114483ba9d557e",
   "sink_sources_exact": {
@@ -34,5 +34,6 @@
     "scripts/e1_native_owner_run.py": "b1a8cbcbc9bd151725c285cf3df740544e7d7a5be64e2e1ca23b6226536216ab",
     "scripts/e1_native_audio_ab_prepare.py": "69dcd62b0335d3d948e40aece6b09a0f0eb12f49e1e8ecba2711f5b78cce7cd8",
     "scripts/e1_native_audio_ab_analyze.py": "c4a203ddb9191e4978a34859e18eee34865bdc56010ed8f8f197369fd5082799"
-  }
+  },
+  "superseded_by": "../step3b-audio-control-20261124"
 }

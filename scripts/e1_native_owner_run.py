@@ -8,7 +8,7 @@ import argparse,subprocess,os,time,signal,json,re,hashlib
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--binary',type=Path,required=True);p.add_argument('--image',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--cpu',type=int,default=0);p.add_argument('--seconds',type=int,default=175)
 for name,default in [('owner-word','0x2675e20'),('owner-depth','0x2675e28'),('stack-lo','0x2f00000'),('stack-hi','0x9000000'),('code-lo','0x80'),('code-hi','0x1d00000')]:p.add_argument('--'+name,default=default)
-p.add_argument('--ring-base');p.add_argument('--ring-channels');p.add_argument('--callback-return');p.add_argument('--threshold-back')
+p.add_argument('--audio-backpressure',choices=['0','1']);p.add_argument('--ring-base');p.add_argument('--ring-channels');p.add_argument('--callback-return');p.add_argument('--threshold-back')
 a=p.parse_args()
 if not 30<=a.seconds<=175:p.error('budget must be 30..175 seconds (hard limit <180)')
 if a.cpu not in os.sched_getaffinity(0):p.error('CPU not available')
@@ -20,6 +20,10 @@ defined=subprocess.check_output(['aarch64-linux-gnu-nm','--defined-only',str(a.b
 required=['lift_wg_start','lift_wg_enter','lift_wg_wait','me1_wg_dump_threads','me1_wg_dump_hle']
 for name in required:
  if not re.search(r' [TW] '+name+r'$',defined,re.M):raise SystemExit('DIAGNOSTIC_INCOMPLETE missing defined '+name)
+sink_present=bool(re.search(r' [TW] me1_host_audio_call$',defined,re.M))
+if sink_present and a.audio_backpressure is None:raise SystemExit('EXPLICIT_SINK_BACKPRESSURE_MODE_REQUIRED')
+if a.audio_backpressure is not None and not re.search(r' [TW] me1_host_audio_call$',defined,re.M):raise SystemExit('SAME_SINK_MODE_NOT_LINKED')
+if a.audio_backpressure is not None and not re.search(r' [Bb] lift_sync_depth$',defined,re.M):raise SystemExit('RUNTIME_LOCK_CHECKS_NOT_LINKED')
 if not re.search(r' [bB] owner_cfg$',defined,re.M): raise SystemExit('OWNER_PROBE_NOT_LINKED')
 out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
 env=dict(ME1_NATIVE_THREADS='1',ME1_ENTRY='0x80',ME1_YIELD_QUOTA='4096',ME1_HLE_LIMIT='0',ME1_STOP_AT_PLACEHOLDER='0',ME1_HEAP_ALLOC='1',ME1_RENDER_STATS='0',ME1_SAMPLE_MS='1000',ME1_TSAMPLE_EVERY='1',ME1_CROSS_PERIODIC='1',ME1_FAST_HLE='1',ME1_FAST_TIER2='0',ME1_GUEST_IMAGE=str(a.image.resolve()),ME1_WAIT_GRAPH_SECONDS=str(a.seconds))
@@ -28,6 +32,7 @@ if a.ring_base is not None:env['ME1_OWNER_RING_BASE']=a.ring_base
 if a.ring_channels is not None:env['ME1_OWNER_RING_CHANNELS']=a.ring_channels
 if a.callback_return is not None:env['ME1_OWNER_CALLBACK_RETURN']=a.callback_return
 if a.threshold_back is not None:env['ME1_OWNER_THRESHOLD_BACK']=a.threshold_back
+if a.audio_backpressure is not None:env['ME1_HOST_AUDIO_BACKPRESSURE']=a.audio_backpressure
 cmd=['taskset','-c',str(a.cpu),'qemu-aarch64-static','-cpu','max']
 for k,v in env.items():cmd+=['-E',k+'='+v]
 cmd+=[str(a.binary.resolve())]

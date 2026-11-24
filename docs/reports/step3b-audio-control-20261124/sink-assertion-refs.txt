@@ -1,0 +1,16 @@
+                 U __stack_chk_fail
+                 U __stack_chk_guard
+                 U abort
+                 U clock_gettime
+                 U getenv
+                 U lift_sync_depth
+                 U pthread_cond_broadcast
+                 U pthread_cond_init
+                 U pthread_cond_timedwait
+                 U pthread_condattr_destroy
+                 U pthread_condattr_init
+                 U pthread_condattr_setclock
+                 U pthread_mutex_lock
+                 U pthread_mutex_unlock
+                 U pthread_once
+                 U strcmp
