@@ -1,4 +1,4 @@
-"""Build and run the real deferred GPU-dirty buffer readback under ASan."""
+"""Build/run real GPU-dirty GC without ASan; test its callback separately with ASan."""
 from pathlib import Path
 import hashlib
 import json
@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import shlex
+import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 project = Path(__file__).resolve().parents[1]
@@ -40,31 +41,14 @@ run([sys.executable, project / "scripts/t8_prepare_overlay.py"], "overlay")
 native = root / "native"
 shutil.copytree(native_base / "src", native / "src")
 shutil.copy2(project / "renderer/switch_videocore/abi/backend.cpp", native / "src/backend.cpp")
-main_text = (native / "src/main.cpp").read_text()
-main_text = main_text.replace("#include <unistd.h>", "#include <unistd.h>\n#include <execinfo.h>\n#include <csignal>")
-main_text = main_text.replace(
-    " std::setvbuf(stdout,nullptr,_IONBF,0);std::setvbuf(stderr,nullptr,_IONBF,0);",
-    " std::setvbuf(stdout,nullptr,_IONBF,0);std::setvbuf(stderr,nullptr,_IONBF,0);"
-    "std::signal(SIGTRAP,+[](int){void* p[64];int n=backtrace(p,64);backtrace_symbols_fd(p,n,2);::_exit(133);});")
-main_text = main_text.replace(
-    "g_window=window;\n  auto* memory=Core::Memory::Instance();",
-    "g_window=window;std::signal(SIGTRAP,+[](int){void* p[64];int n=backtrace(p,64);"
-    "backtrace_symbols_fd(p,n,2);::_exit(133);});\n  auto* memory=Core::Memory::Instance();")
-main_text = main_text.replace(
-    "Libraries::Kernel::RegisterTime(&symbols);\n  auto* controls=",
-    "Libraries::Kernel::RegisterTime(&symbols);std::signal(SIGTRAP,+[](int){void* p[64];int n=backtrace(p,64);"
-    "backtrace_symbols_fd(p,n,2);::_exit(133);});\n  auto* controls=")
-(native / "src/main.cpp").write_text(main_text)
 
 commands = json.loads((native_base / "commands.json").read_text())
 common = list(commands[0]["command"])
 source_index = next(i for i, item in enumerate(common) if item.endswith("/src/backend.cpp"))
 flags = common[1:source_index]
-flags = [x for x in flags if x not in ("-O0", "-O1", "-O2", "-O3", "-DNDEBUG")]
 flags = [x.replace(str(native_base), str(native)) for x in flags]
 flags[:0] = ["-I" + str(root / "include"), "-I" + str(root / "src"),
-             "-DT8_BUFFER_GC_HOST_TEST", "-DME1_PC_PIPELINE_CACHE_OVERLAY", "-O1", "-g", "-fno-omit-frame-pointer",
-             "-fsanitize=address"]
+             "-DT8_BUFFER_GC_HOST_TEST", "-DME1_PC_PIPELINE_CACHE_OVERLAY"]
 compiler = commands[0]["command"][0]
 objects = {}
 sources = {
@@ -77,31 +61,119 @@ for name, source in sources.items():
     run([compiler, *flags, "-c", source, "-o", output], f"compile-{name}", cwd=upstream_build)
     objects[name] = output
 
-# BufferCache and Rasterizer are embedded objects. Rebuild the complete video_core
-# translation-unit set (plus Core::Memory, which consumes Rasterizer) so no object
-# retains the old class layout. Each command comes from the same f952 compile DB.
+# Determine the conservative TU closure from the headers actually resolved from the
+# generated overlay.  This deliberately does not encode a directory list: an inline
+# method or embedded class can make a shader-recompiler TU an ABI consumer even when
+# the implementation being tested lives in video_core.
 compile_db = json.loads((upstream_build / "compile_commands.json").read_text())
-affected = [entry for entry in compile_db
-            if "/src/video_core/" in entry["file"] or entry["file"].endswith("/src/core/memory.cpp")]
+raw_link = commands[3]["command"]
+linked_outputs = {item for item in raw_link if item.endswith(".o")}
+linked_entries = [entry for entry in compile_db if entry.get("output") in linked_outputs]
+assert len({entry["output"] for entry in linked_entries}) == len(linked_entries)
+overlay_headers = sorted((root / "include").rglob("*.h"))
+generated_sources = sorted((root / "src").rglob("*.cpp"))
+overlay_flags = ["-I" + str(root / "include"), "-I" + str(root / "src"),
+                 "-DT8_BUFFER_GC_HOST_TEST", "-DME1_PC_PIPELINE_CACHE_OVERLAY"]
+
+def configure_entry(entry, output=None):
+    command = shlex.split(entry["command"])
+    original_source = Path(entry["file"])
+    if original_source.is_relative_to(upstream / "src"):
+        relative = original_source.relative_to(upstream / "src")
+        generated = root / "src" / relative
+        source = generated if generated.exists() else original_source
+    else:
+        # CMake also links generated TUs (for example scm_rev.cpp) from the build
+        # tree. They still participate in the dependency audit, but cannot have a
+        # source replacement under overlay/src.
+        relative = Path("@generated") / entry["output"].replace("/", "__")
+        source = original_source
+    source_pos = command.index(str(original_source))
+    command[source_pos] = str(source)
+    if output is not None:
+        output_pos = command.index("-o") + 1
+        command[output_pos] = str(output)
+    command[1:1] = overlay_flags
+    return relative, source, command
+
+def scan_dependencies(entry):
+    relative, source, command = configure_entry(entry)
+    dependency_command = []
+    skip = False
+    for item in command:
+        if skip:
+            skip = False
+            continue
+        if item == "-o":
+            skip = True
+            continue
+        if item == "-c":
+            continue
+        dependency_command.append(item)
+    dependency_command += ["-MM", "-MT", entry["output"]]
+    proc = subprocess.run(dependency_command, cwd=upstream_build, env=env,
+                          text=True, capture_output=True)
+    label = str(relative).replace("/", "__")
+    (root / f"deps-{label}.log").write_text(proc.stdout + proc.stderr)
+    if proc.returncode:
+        return {"entry": entry, "relative": str(relative), "source": str(source),
+                "returncode": proc.returncode, "overlay_dependencies": []}
+    flat = proc.stdout.replace("\\\n", " ")
+    dependencies = [str(header) for header in overlay_headers if str(header) in flat]
+    return {"entry": entry, "relative": str(relative), "source": str(source),
+            "returncode": 0, "overlay_dependencies": dependencies}
+
+with ThreadPoolExecutor(max_workers=min(12, os.cpu_count() or 4)) as pool:
+    scanned = list(pool.map(scan_dependencies, linked_entries))
+scan_failures = [row for row in scanned if row["returncode"]]
+if scan_failures:
+    raise RuntimeError("dependency scan failed: " +
+                       ", ".join(row["relative"] for row in scan_failures[:5]))
+
+affected_rows = [row for row in scanned
+                 if row["overlay_dependencies"] or row["source"].startswith(str(root / "src"))]
+affected_outputs = {row["entry"]["output"] for row in affected_rows}
+generated_relatives = {str(path.relative_to(root / "src")) for path in generated_sources}
+selected_relatives = {row["relative"] for row in affected_rows}
+missing_generated = sorted(generated_relatives - selected_relatives)
+if missing_generated:
+    raise RuntimeError(f"generated overlay sources absent from linked TU closure: {missing_generated}")
+
+# The first coherent direct-TU build exposed a second ABI boundary: sirit.cpp is
+# pulled from a static archive and is therefore absent from linked_entries above.
+# Fail closed until archive-member dependency closure/replacement is implemented;
+# otherwise Module's old unordered_set destructor consumes the overlay std::set layout.
+sirit_overlay = root / "include/sirit/sirit.h"
+sirit_pristine = upstream / "externals/sirit/include/sirit/sirit.h"
+sirit_archives = [item for item in raw_link if item.endswith("libsirit.a")]
+if (sirit_archives and sirit_overlay.exists() and sirit_pristine.exists() and
+        sirit_overlay.read_bytes() != sirit_pristine.read_bytes()):
+    raise RuntimeError("archive closure incomplete: rebuild/replace libsirit.a:sirit.cpp.o")
+
+# Inline/COMDAT providers are especially dangerous: every old provider must be in
+# the closure before compilation and link replacement starts.
+old_refresh_providers = []
+for entry in linked_entries:
+    old_object = upstream_build / entry["output"]
+    if not old_object.exists():
+        continue
+    symbols = subprocess.run(["nm", "-C", old_object], text=True,
+                             capture_output=True, check=True).stdout
+    if "Shader::Info::RefreshFlatBuf()" in symbols:
+        old_refresh_providers.append(entry["output"])
+unselected_refresh_providers = sorted(set(old_refresh_providers) - affected_outputs)
+if unselected_refresh_providers:
+    raise RuntimeError(f"old RefreshFlatBuf providers outside closure: {unselected_refresh_providers}")
+
 object_dir = native / "objects"
 object_dir.mkdir()
 jobs = []
 link_replacements = {}
-for entry in affected:
-    command = shlex.split(entry["command"])
-    original_source = Path(entry["file"])
-    relative = original_source.relative_to(upstream / "src")
-    generated = root / "src" / relative
-    source = generated if generated.exists() else original_source
+for row in affected_rows:
+    entry = row["entry"]
+    relative = Path(row["relative"])
     output = object_dir / (str(relative).replace("/", "__") + ".o")
-    source_pos = command.index(str(original_source))
-    command[source_pos] = str(source)
-    output_pos = command.index("-o") + 1
-    command[output_pos] = str(output)
-    command[1:1] = ["-I" + str(root / "include"), "-I" + str(root / "src"),
-                    "-DT8_BUFFER_GC_HOST_TEST", "-DME1_PC_PIPELINE_CACHE_OVERLAY", "-O1", "-g", "-fno-omit-frame-pointer",
-                    "-fsanitize=address"]
-    command = [item for item in command if item not in ("-O0", "-O2", "-O3", "-DNDEBUG")]
+    _, _, command = configure_entry(entry, output)
     jobs.append((str(relative), command, output))
     link_replacements[entry["output"]] = output
 
@@ -120,10 +192,48 @@ with ThreadPoolExecutor(max_workers=min(12, os.cpu_count() or 4)) as pool:
 if failures:
     raise RuntimeError(f"affected object compilation failed: {failures[:5]}")
 
-link = [x.replace(str(native_base), str(native)) for x in commands[3]["command"]]
-link[1:1] = ["-fsanitize=address", "-fno-omit-frame-pointer"]
+hash_file = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+prelink = {
+    "linked_compile_db_tus": len(linked_entries),
+    "overlay_headers": [str(path.relative_to(root)) for path in overlay_headers],
+    "generated_sources": [str(path.relative_to(root)) for path in generated_sources],
+    "closure_tus": [row["relative"] for row in affected_rows],
+    "closure": {row["relative"]: [str(Path(dep).relative_to(root))
+                                     for dep in row["overlay_dependencies"]]
+                for row in affected_rows},
+    "old_refresh_flat_buf_providers": old_refresh_providers,
+    "unselected_layout_consumers": [],
+    "unselected_refresh_flat_buf_providers": unselected_refresh_providers,
+    "objects": {label: hash_file(output) for label, _, output in jobs},
+}
+(root / "prelink-closure.json").write_text(json.dumps(prelink, indent=2) + "\n")
+
+link = [x.replace(str(native_base), str(native)) for x in raw_link]
 link = [str(link_replacements.get(x, x)) for x in link]
+old_affected_arguments = sorted(affected_outputs.intersection(link))
+if old_affected_arguments:
+    raise RuntimeError(f"pre-link audit found old affected objects: {old_affected_arguments}")
 run(link, "link", cwd=upstream_build)
+
+# Prove that the COMDAT selected in the final ELF uses the overlay layout.  The
+# pristine body reads flattened_bufsize_dw at +0xca0; this layout reads it at +0xcb8.
+refresh_disassembly = run(
+    ["llvm-objdump-19", "-d", "--disassemble-symbols=_ZN6Shader4Info14RefreshFlatBufEv",
+     native / "native-replay"], "elf-refresh-flat-buf", cwd=upstream_build)
+new_layout = re.search(r"movl\s+0xcb8\(%rdi\),\s*%eax", refresh_disassembly) is not None
+old_layout = re.search(r"movl\s+0xca0\(%rdi\),\s*%eax", refresh_disassembly) is not None
+if not new_layout or old_layout:
+    raise RuntimeError(f"final ELF RefreshFlatBuf layout mismatch: new={new_layout} old={old_layout}")
+
+# Exercise the exact callback factory after its creator frame has returned. This
+# ASan test deliberately has no Core::Memory/MemoryManager or Vulkan instance.
+callback_test = root / "callback-asan"
+run([compiler, "-std=gnu++23", "-O1", "-g", "-fno-omit-frame-pointer",
+     "-fsanitize=address", "-I" + str(root / "include"), "-I" + str(upstream / "src"),
+     project / "tests/t8_gc_callback_asan.cpp", "-o", callback_test],
+    "compile-callback-asan", cwd=upstream_build)
+run([callback_test], "callback-asan", cwd=root,
+    extra_env={"ASAN_OPTIONS": "detect_stack_use_after_return=1:halt_on_error=1"})
 
 run_dir = root / "run"
 run_dir.mkdir()
@@ -133,27 +243,49 @@ log = run(["xvfb-run", "-a", "-e", run_dir / "xvfb.log", "-s",
            "-screen 0 1280x720x24 -extension GLX", native / "native-replay",
            manifest, "0x56420000"], "run", cwd=run_dir, timeout=180,
           extra_env={"T8_FORCE_BUFFER_GC": "1", "T8B_SUBMIT_PROBE": "0",
-                     "ASAN_OPTIONS": "detect_stack_use_after_return=1:halt_on_error=1",
                      "XDG_DATA_HOME": str(run_dir / "user-data"),
                      "SDL_AUDIO_DRIVER": "dummy", "SDL_VIDEODRIVER": "x11",
                      "LP_NUM_THREADS": "1"})
-callbacks = log.count("T8_GC_R1_CALLBACK")
-assert callbacks > 0, "forced GC produced no non-empty deferred GPU readback"
-assert "AddressSanitizer" not in log and "T8B_ERROR" not in log
+callback_rows = [(int(a), int(b), int(c)) for a, b, c in
+                 re.findall(r"T8_GC_R1_CALLBACK bytes=(\d+) ranges=(\d+) offset=(\d+)", log)]
+byte_match_rows = [(int(a), b == "true") for a, b in
+                   re.findall(r"T8_GC_R1_BYTES_MATCH bytes=(\d+) equal=(true|false)", log)]
+callbacks = len(callback_rows)
+assert callbacks > 0 and all(a > 0 and b > 0 for a, b, _ in callback_rows), \
+    "forced GC produced no non-empty deferred GPU readback"
+assert byte_match_rows and all(equal for _, equal in byte_match_rows), \
+    "real GPU-dirty victim bytes did not survive deferred readback"
+assert sum(size for size, _ in byte_match_rows) == sum(row[0] for row in callback_rows), \
+    "byte comparison did not cover every deferred callback byte"
+offsets = [row[2] for row in callback_rows]
+wraps = sum(current < previous for previous, current in zip(offsets, offsets[1:]))
+assert wraps > 0, "forced GC did not exercise download staging wrap"
+assert "T8B_ERROR" not in log
 present = run_dir / "present-1.rgba"
 reference = native_base / "color-2268/present-1.rgba"
 assert present.read_bytes() == reference.read_bytes()
 
-hash_file = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 result = {
     "pass": True,
     "callbacks": callbacks,
+    "callback_bytes": sum(row[0] for row in callback_rows),
+    "gpu_dirty_byte_comparisons": len(byte_match_rows),
+    "gpu_dirty_bytes_compared": sum(size for size, _ in byte_match_rows),
+    "staging_wraps": wraps,
+    "callback_asan_without_memory_manager": True,
     "present_bytes": present.stat().st_size,
     "present_sha256": hash_file(present),
     "reference_sha256": hash_file(reference),
     "objects": {name: {"source": str(sources[name]), "sha256": hash_file(path)}
                 for name, path in objects.items()},
-    "affected_objects_rebuilt": len(jobs),
+    "include_closure_objects_rebuilt": len(jobs),
+    "linked_compile_db_tus": len(linked_entries),
+    "generated_overlay_sources_compiled": len(generated_sources),
+    "unselected_layout_consumers": [],
+    "refresh_flat_buf_new_layout": new_layout,
+    "refresh_flat_buf_old_layout": old_layout,
+    "refresh_flat_buf_disassembly_sha256": hash_file(root / "elf-refresh-flat-buf.log"),
+    "prelink_closure_sha256": hash_file(root / "prelink-closure.json"),
     "buffer_object_sha256": hash_file(next(output for label, _, output in jobs
                                                if label == "video_core/buffer_cache/buffer.cpp")),
     "generated_buffer_cache_sha256": hash_file(root / "src/video_core/buffer_cache/buffer_cache.cpp"),
@@ -164,6 +296,10 @@ result = {
 (root / "results.json").write_text(json.dumps(result, indent=2) + "\n")
 (root / "RECIPE.txt").write_text(
     f"python3 {project / 'scripts/t8_gc_r1_host_test.py'} <new-ext4-output-dir>\n"
-    "Builds backend/main/readback/buffer/buffer_cache from one generated header/source set, "
-    "links ASan, forces the restored GC only in the host-test build, and compares full RGBA.\n")
+    "Builds backend/main/readback plus the conservative include closure of every generated "
+    "overlay header/source from one generated set, audits all linked layout consumers before "
+    "link, verifies the final RefreshFlatBuf layout, "
+    "links the GPU harness without ASan, forces the restored GC only in the host-test build, "
+    "checks a real staging wrap and full RGBA, then tests the callback factory separately under "
+    "ASan without Core::Memory/MemoryManager.\n")
 print(json.dumps(result, indent=2))

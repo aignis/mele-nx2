@@ -3,7 +3,8 @@ from pathlib import Path
 def apply(upstream: Path, switch):
     rel = 'video_core/buffer_cache/buffer_cache.cpp'
     text = (upstream / 'src' / rel).read_text()
-    text = text.replace('#include <algorithm>', '#include <algorithm>\n#include <cstdlib>', 1)
+    text = text.replace('#include <algorithm>',
+                        '#include <algorithm>\n#include <cstdlib>\n#include <cstring>', 1)
     old_callback = '''    const auto write_data = [&]() {
         auto* memory = Core::Memory::Instance();
         for (const auto& copy : copies) {
@@ -15,43 +16,54 @@ def apply(upstream: Path, switch):
         memory_tracker->UnmarkRegionAsGpuModified(device_addr, size);
     };'''
     new_callback = '''    const VAddr buffer_addr = buffer.CpuAddr();
-    auto write_data = [copies = std::move(copies), offset, download, buffer_addr, device_addr, size,
-                       memory_tracker_ptr = memory_tracker.get()]() {
-        auto* memory = Core::Memory::Instance();
-        u64 copied_bytes = 0;
-        for (const auto& copy : copies) {
-            const VAddr copy_device_addr = buffer_addr + copy.srcOffset;
-            const u64 dst_offset = copy.dstOffset - offset;
-            memory->TryWriteBacking(std::bit_cast<u8*>(copy_device_addr), download + dst_offset,
-                                    copy.size);
-            copied_bytes += copy.size;
-        }
-        memory_tracker_ptr->UnmarkRegionAsGpuModified(device_addr, size);
+    auto write_data = T8Gc::MakeDeferredReadback(
+        std::move(copies), buffer_addr, offset, download, device_addr, size,
+        [](VAddr address, const u8* source, u64 copy_size) {
+            const bool written = Core::Memory::Instance()->TryWriteBacking(
+                std::bit_cast<u8*>(address), source, copy_size);
 #ifdef T8_BUFFER_GC_HOST_TEST
-        LOG_INFO(Render, "T8_GC_R1_CALLBACK bytes={} ranges={}", copied_bytes, copies.size());
+            const bool equal = written &&
+                               std::memcmp(std::bit_cast<const u8*>(address), source,
+                                           copy_size) == 0;
+            LOG_INFO(Render, "T8_GC_R1_BYTES_MATCH bytes={} equal={}", copy_size, equal);
+            ASSERT_MSG(equal, "GC readback differs from the real GPU staging bytes");
+#else
+            (void)written;
 #endif
-    };'''
+        },
+        [memory_tracker_ptr = memory_tracker.get()](VAddr address, u64 unmark_size) {
+            memory_tracker_ptr->UnmarkRegionAsGpuModified(address, unmark_size);
+        },
+        [offset](u64 copied_bytes, size_t ranges) {
+#ifdef T8_BUFFER_GC_HOST_TEST
+            LOG_INFO(Render, "T8_GC_R1_CALLBACK bytes={} ranges={} offset={}", copied_bytes, ranges,
+                     offset);
+#else
+            (void)copied_bytes;
+            (void)ranges;
+#endif
+        });'''
     assert old_callback in text
     text = text.replace(old_callback, new_callback, 1)
     text = text.replace('scheduler.DeferOperation(write_data);',
                         'scheduler.DeferOperation(std::move(write_data));', 1)
+    text = text.replace('#include "video_core/buffer_cache/buffer_cache.h"',
+                        '#include "video_core/buffer_cache/buffer_cache.h"\n#include "video_core/buffer_cache/t8_gc_readback_callback.h"', 1)
     old = '''        DeleteBuffer(buffer_id);
     };
 }
 '''
     new = '''        DeleteBuffer(buffer_id);
-        return false;
-    };
-    bool deleted = false;
-    lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, [&](BufferId buffer_id) {
-        if (max_deletions == 0) return true;
-        deleted = true;
-        return clean_up(buffer_id);
-    });
-    if (deleted) {
+        // Do not let the next victim reuse a wrapped staging range before this
+        // victim's readback callback has copied it back to guest memory.
         scheduler.Finish();
         scheduler.PopPendingOperations();
-    }
+        return false;
+    };
+    lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, [&](BufferId buffer_id) {
+        if (max_deletions == 0) return true;
+        return clean_up(buffer_id);
+    });
 }
 '''
     assert old in text
