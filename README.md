@@ -87,9 +87,13 @@ preserved the first; fatal-path persistence also passed with logging locks held.
 These are short fixture checks, not two Horizon boots of the final NRO. No new five-seed
 bank or route to Shepard was requested for this diagnostic build.
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/8dbc089624657e20981378eec144045727ed0883/tests/t154_nro14/evidence/delivery.json).
-**Pending:** FTP upload/readback verification (E4/T152), console startup and collection of
-the new per-run records; then diagnose the observed console failure and measure menu
-correctness/performance. The 13 and validated 09 remain available.
+**FTP verified (T156):** uploaded to `/switch/14-ME1-13-run-logs.nro` on
+25 November 2026 at 19:41:22 UTC; complete readback matched all 182,009,912 bytes and
+the exact SHA-256 listed above. Existing builds were preserved.
+**Physical console test:** returns to the menu after approximately one second, with no
+visible warning. The cause remains undiagnosed. Collection and analysis of the per-run
+records are pending (T157/T158); menu correctness/performance is not validated.
+The 13 and validated 09 remain available.
 
 ## What the analysis phase produced
 
