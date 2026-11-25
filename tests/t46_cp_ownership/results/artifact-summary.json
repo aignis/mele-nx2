@@ -1,0 +1,18 @@
+{
+  "menu": {
+    "exit": 0,
+    "changed_pixels": 3,
+    "max_channel_delta": 1,
+    "first_rgba_sha256": "952633593f4ba44aa4e081e70fddb2387baf8a0e13c790a52e3f8103e7254cfe",
+    "binary_sha256": "e7ef92b6abd710385ac9d789c1de1e8047ef4b481149a1e286a236ff2c74f1fa"
+  },
+  "switch": {
+    "objects": {
+      "liverpool.o": "7c5f443ba1d4281d9e3d037e36cd73d5a99df0954d1971f03b7dc41396e335e8",
+      "buffer.o": "69c6ccce2a8e5b13477ddab6d0d747f6ec30de638397e8265ffa7ab366ed3050",
+      "rasterizer.o": "0ff765091b7ab691d26ea9dc8dfd425afe915b6726d292d0130708dd5f34533e"
+    },
+    "tls_audit": "/home/icasula/e3-t46-bank-20261125a/switch/tls-audit.json"
+  },
+  "scope": "Renderer/bank only; no native guest boot, NRO or console FPS claim."
+}

@@ -1,0 +1,27 @@
+{
+  "base": "93cc3eb6dbba0fae9a44fd9d632ec7b1e00afb47",
+  "bank_root": "/home/icasula/e3-t46-bank-20261125a",
+  "source_hashes": {
+    "scripts/t8_prepare_overlay.py": "fcecc306acd1b3df0c2e52a16b8a01b8d911fff6d5ab86ef648060bb943c8731",
+    "renderer/switch_videocore/cp_write_overlay.py": "7a3c50379d6c80890785dcb33b3cf0e5f49a4b10c57aff2c7f52dc7e21daacb3",
+    "renderer/switch_videocore/include/t8_cp_guest_write.h": "6f3f2dfae23f2c569904f9ca0b7f1f0bff341c0e42dcbe97611db96c0084e513",
+    "tests/t46_cp_ownership/build.py": "e8734465c855c40090f00ddfc73a9d929c0a3b467df713687b0897d8b9859c66",
+    "tests/t46_cp_ownership/check_artifacts.py": "ac58a211064a53f472387421c1ceb5d8d6615a9d6b7cefcab5acedb749ddc3b6",
+    "tests/t46_cp_ownership/inventory.py": "07dc44fe09d25b4383c89cf807efba80f79ca24d252a6859946e01dca3ca1f42",
+    "tests/t46_cp_ownership/hooks.cpp": "026b93049ea3e2d7670246413c0803875285dbdf74007507aabcffd7a96a7008",
+    "tests/t46_cp_ownership/bank.cpp": "a31977d19220081adc91ff010024254cb632d101cc4f8ff3ef8c521d1b687e9f"
+  },
+  "generated_hashes": {
+    "src/video_core/amdgpu/liverpool.cpp": "a3f900d0475b02a1e4a24c3e7564abed1f43991a8cd58c8429aea79b3f676a19",
+    "include/video_core/amdgpu/pm4_cmds.h": "b958b440101155eeaaab9b6a6b45da30c479fac0e18ca1d0b17ba7ba82cc7f24",
+    "src/video_core/buffer_cache/buffer_cache.cpp": "4ae872f15f57f438eb745ca06446a6c8a2b22c9695709176b8926163d75a93c8"
+  },
+  "binaries": {
+    "bank-order-negative": "bc3414574589507a6cf07065546c78c640b4d585da334a22ab45c1538208173c",
+    "bank-cache-negative": "d2f2063b7207445b3da13fa97dd174c696559ebc4eb6a878892493d9279b9bef",
+    "bank-fixed": "a5e5fb1b55e258e07114dd8f717fffa0cd0338bf3325068febf29bcee3d9be03",
+    "bank-negative": "5a6beec9b1039d7b6d08407cb569b40316f9a8ec0074b4efb3ec68249ecde189"
+  },
+  "compiler": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-19/bin\n",
+  "scope": "No runtime changes, guest boot, NRO, hardware ordering or FPS claim."
+}

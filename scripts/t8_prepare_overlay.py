@@ -527,3 +527,7 @@ shutil.copy2(project/'renderer/switch_videocore/include/t8_shutdown_guard.h',inc
 # T37: shared interval ownership for pending readbacks and participating guest stores.
 from t37_readback_lease_overlay import generate as generate_readback_lease
 generate_readback_lease(root,u,project)
+
+# CP publication ownership and completion ordering (T46).
+import runpy
+runpy.run_path(str(project/'renderer/switch_videocore/cp_write_overlay.py'))['generate'](root)

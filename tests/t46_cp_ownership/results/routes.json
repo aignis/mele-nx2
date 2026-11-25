@@ -1,0 +1,150 @@
+{
+  "base": "93cc3eb6",
+  "routes": [
+    {
+      "route": "occlusion",
+      "source": "/home/icasula/e3-t46-bank-20261125a/src/video_core/amdgpu/liverpool.cpp",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "eos",
+      "source": "/home/icasula/e3-t46-bank-20261125a/src/video_core/amdgpu/liverpool.cpp",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "eop",
+      "source": "/home/icasula/e3-t46-bank-20261125a/src/video_core/amdgpu/liverpool.cpp",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "eos-gds",
+      "source": "/home/icasula/e3-t46-bank-20261125a/src/video_core/amdgpu/liverpool.cpp",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "ce-dump",
+      "source": "/home/icasula/e3-t46-bank-20261125a/src/video_core/amdgpu/liverpool.cpp",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "gfx-write-data",
+      "source": "/home/icasula/e3-t46-bank-20261125a/src/video_core/amdgpu/liverpool.cpp",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "asc-write-data",
+      "source": "/home/icasula/e3-t46-bank-20261125a/src/video_core/amdgpu/liverpool.cpp",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "asc-read-pointer",
+      "source": "/home/icasula/e3-t46-bank-20261125a/src/video_core/amdgpu/liverpool.cpp",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "release32",
+      "source": "/home/icasula/e3-t46-bank-20261125a/include/video_core/amdgpu/pm4_cmds.h",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "release64",
+      "source": "/home/icasula/e3-t46-bank-20261125a/include/video_core/amdgpu/pm4_cmds.h",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "release-clock",
+      "source": "/home/icasula/e3-t46-bank-20261125a/include/video_core/amdgpu/pm4_cmds.h",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "release-perf",
+      "source": "/home/icasula/e3-t46-bank-20261125a/include/video_core/amdgpu/pm4_cmds.h",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "semaphore-increment",
+      "source": "/home/icasula/e3-t46-bank-20261125a/include/video_core/amdgpu/pm4_cmds.h",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "semaphore-write",
+      "source": "/home/icasula/e3-t46-bank-20261125a/include/video_core/amdgpu/pm4_cmds.h",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "semaphore-consume",
+      "source": "/home/icasula/e3-t46-bank-20261125a/include/video_core/amdgpu/pm4_cmds.h",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "host-fill",
+      "source": "/home/icasula/e3-t46-bank-20261125a/src/video_core/buffer_cache/buffer_cache.cpp",
+      "switch_and_pc_sites": 2
+    },
+    {
+      "route": "host-copy",
+      "source": "/home/icasula/e3-t46-bank-20261125a/src/video_core/buffer_cache/buffer_cache.cpp",
+      "switch_and_pc_sites": 2
+    }
+  ],
+  "original_1686_map": {
+    "policy_marking_packets": 160,
+    "guest_writing_packets": 70,
+    "nonwriting_events": 90,
+    "internal_first_cp_readers": 55,
+    "external_or_unknown_guest_first_readers": 15,
+    "covered": [
+      "12 occlusion dumps",
+      "48 EOS",
+      "10 EOP"
+    ]
+  },
+  "callbacks": [
+    {
+      "source": "buffer_cache/buffer_cache.cpp",
+      "kind": "Guest writeback",
+      "status": "T37 reservation and synchronous retirement; both entry points covered by T37 controls."
+    },
+    {
+      "source": "texture_cache/texture_cache.cpp",
+      "kind": "Guest image writeback",
+      "status": "T37 reservation, sync forced true. Legacy priority branch unreachable; no new callback introduced."
+    },
+    {
+      "source": "buffer_cache/fault_manager.cpp",
+      "kind": "Deferred GPU fault handling",
+      "status": "FindBuffer/cache registration and BDA GPU-table updates; no guest label/result store."
+    },
+    {
+      "source": "buffer_cache/buffer_cache.cpp; texture_cache/texture_cache.cpp",
+      "kind": "Deferred slot/temporary-buffer/image destruction",
+      "status": "Resource lifetime only, no guest destination."
+    },
+    {
+      "source": "texture_cache/tile_manager.cpp; texture_cache/blit_helper.cpp",
+      "kind": "Deferred VMA/view destruction",
+      "status": "Host/GPU resource cleanup only."
+    },
+    {
+      "source": "renderer_vulkan/vk_presenter.cpp",
+      "kind": "Deferred screenshot saving",
+      "status": "SavePendingScreenshots writes host files, not guest memory."
+    },
+    {
+      "source": "core/platform.h: IrqController::Signal",
+      "kind": "IRQ handlers",
+      "status": "Invoked synchronously after label store and reservation release; handlers can acquire their own lease. External handler guest writes are outside video_core and are not certified here."
+    }
+  ],
+  "unsupported": [
+    "COPY_DATA remains upstream warning/unimplemented; no writer invented.",
+    "Unsupported DataSelect/command/address forms retain upstream rejection."
+  ],
+  "source_sha256": {
+    "/home/icasula/e3-t46-bank-20261125a/src/video_core/amdgpu/liverpool.cpp": "a3f900d0475b02a1e4a24c3e7564abed1f43991a8cd58c8429aea79b3f676a19",
+    "/home/icasula/e3-t46-bank-20261125a/include/video_core/amdgpu/pm4_cmds.h": "b958b440101155eeaaab9b6a6b45da30c479fac0e18ca1d0b17ba7ba82cc7f24",
+    "/home/icasula/e3-t46-bank-20261125a/src/video_core/buffer_cache/buffer_cache.cpp": "4ae872f15f57f438eb745ca06446a6c8a2b22c9695709176b8926163d75a93c8",
+    "/home/icasula/e3-t46-bank-20261125a/src/video_core/texture_cache/texture_cache.cpp": "33290c85a8b09407d1bd4cac0c4f7507952933566023dfd76e817c0bb6f4b72b"
+  },
+  "scope": "All listed supported CP guest writes use normalized reservation keys; no claim about runtime/HLE writers outside video_core."
+}

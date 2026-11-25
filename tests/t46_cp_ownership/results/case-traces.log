@@ -1,0 +1,278 @@
+
+=== eop-cached-negative exit=42 ===
+T46_CP begin route=eop address=50a00058 size=8 tid=1070387
+T46_CP stored route=eop size=8
+T46_CACHE TryWriteBacking=1 bytes=128
+T46_IRQ data_then_label=0
+T46_RESULT case=eop-cached mode=negative mismatch=7 gpu_readbacks=1 irq=1
+
+=== eop-cached-fixed exit=0 ===
+T46_CACHE TryWriteBacking=1 bytes=128
+T46_CP begin route=eop address=50a00058 size=8 tid=1070413
+T46_CP stored route=eop size=8
+T46_IRQ data_then_label=1
+T46_RESULT case=eop-cached mode=fixed mismatch=0 gpu_readbacks=1 irq=1
+
+=== eop32-fixed exit=0 ===
+T46_CP begin route=eop address=50a00058 size=4 tid=1070439
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=eop size=4
+T46_IRQ data_then_label=1
+T46_RESULT case=eop32 mode=fixed mismatch=0 gpu_readbacks=1 irq=1
+
+=== eop64-fixed exit=0 ===
+T46_CP begin route=eop address=50a00058 size=8 tid=1070466
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=eop size=8
+T46_IRQ data_then_label=1
+T46_RESULT case=eop64 mode=fixed mismatch=0 gpu_readbacks=1 irq=1
+
+=== eop-clock-fixed exit=0 ===
+T46_CP begin route=eop address=50a00058 size=8 tid=1070493
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=eop size=8
+T46_IRQ data_then_label=1
+T46_RESULT case=eop-clock mode=fixed mismatch=0 gpu_readbacks=1 irq=1
+
+=== eop-perf-fixed exit=0 ===
+T46_CP begin route=eop address=50a00058 size=8 tid=1070520
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=eop size=8
+T46_IRQ data_then_label=1
+T46_RESULT case=eop-perf mode=fixed mismatch=0 gpu_readbacks=1 irq=1
+
+=== eos32-fixed exit=0 ===
+T46_CP begin route=eos address=50a00058 size=4 tid=1070547
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=eos size=4
+T46_RESULT case=eos32 mode=fixed mismatch=0 gpu_readbacks=1 irq=0
+
+=== eos-gds-fixed exit=0 ===
+T46_CP begin route=eos-gds address=50a00058 size=4 tid=1070574
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=eos-gds size=4
+T46_RESULT case=eos-gds mode=fixed mismatch=0 gpu_readbacks=1 irq=0
+
+=== occlusion-fixed exit=0 ===
+T46_CP begin route=occlusion address=50a00058 size=120 tid=1070601
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=occlusion size=120
+T46_RESULT case=occlusion mode=fixed mismatch=0 gpu_readbacks=1 irq=0
+
+=== release32-fixed exit=0 ===
+T46_CP begin route=release32 address=50a00058 size=4 tid=1070628
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=release32 size=4
+T46_IRQ data_then_label=1
+T46_RESULT case=release32 mode=fixed mismatch=0 gpu_readbacks=1 irq=1
+
+=== release64-fixed exit=0 ===
+T46_CP begin route=release64 address=50a00058 size=8 tid=1070655
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=release64 size=8
+T46_IRQ data_then_label=1
+T46_RESULT case=release64 mode=fixed mismatch=0 gpu_readbacks=1 irq=1
+
+=== release-clock-fixed exit=0 ===
+T46_CP begin route=release-clock address=50a00058 size=8 tid=1070682
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=release-clock size=8
+T46_IRQ data_then_label=1
+T46_RESULT case=release-clock mode=fixed mismatch=0 gpu_readbacks=1 irq=1
+
+=== release-perf-fixed exit=0 ===
+T46_CP begin route=release-perf address=50a00058 size=8 tid=1070719
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=release-perf size=8
+T46_IRQ data_then_label=1
+T46_RESULT case=release-perf mode=fixed mismatch=0 gpu_readbacks=1 irq=1
+
+=== release-gds-fixed exit=0 ===
+T46_GDS TryWriteBacking_before_IRQ=1 bytes=16
+T46_IRQ data_then_label=1
+T46_RESULT case=release-gds mode=fixed mismatch=0 gpu_readbacks=1 irq=1
+
+=== gfx-write-fixed exit=0 ===
+T46_CP begin route=gfx-write-data address=50a00058 size=16 tid=1070786
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=gfx-write-data size=16
+T46_RESULT case=gfx-write mode=fixed mismatch=0 gpu_readbacks=1 irq=0
+
+=== asc-write-fixed exit=0 ===
+T46_CP begin route=asc-write-data address=50a00058 size=16 tid=1070831
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=asc-write-data size=16
+T46_RESULT case=asc-write mode=fixed mismatch=0 gpu_readbacks=1 irq=0
+
+=== ce-dump-fixed exit=0 ===
+T46_CP begin route=ce-dump address=50a00058 size=16 tid=1070858
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=ce-dump size=16
+T46_RESULT case=ce-dump mode=fixed mismatch=0 gpu_readbacks=1 irq=0
+
+=== sem-increment-fixed exit=0 ===
+T46_CP begin route=semaphore-increment address=50a00058 size=8 tid=1070893
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=semaphore-increment size=8
+T46_RESULT case=sem-increment mode=fixed mismatch=0 gpu_readbacks=1 irq=0
+
+=== sem-write-fixed exit=0 ===
+T46_CP begin route=semaphore-write address=50a00058 size=8 tid=1070937
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=semaphore-write size=8
+T46_RESULT case=sem-write mode=fixed mismatch=0 gpu_readbacks=1 irq=0
+
+=== sem-wait-fixed exit=0 ===
+T46_CP begin route=semaphore-consume address=50a00058 size=8 tid=1070969
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=semaphore-consume size=8
+T46_RESULT case=sem-wait mode=fixed mismatch=0 gpu_readbacks=1 irq=0
+
+=== read-pointer-fixed exit=0 ===
+T46_CP begin route=asc-read-pointer address=50a00058 size=4 tid=1071011
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=asc-read-pointer size=4
+T46_RESULT case=read-pointer mode=fixed mismatch=0 gpu_readbacks=1 irq=0
+
+=== host-fill-fixed exit=0 ===
+T46_CP begin route=host-fill address=50a00058 size=16 tid=1071044
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=host-fill size=16
+T46_RESULT case=host-fill mode=fixed mismatch=0 gpu_readbacks=1 irq=0
+
+=== host-copy-fixed exit=0 ===
+T46_CP begin route=host-copy address=50a00058 size=16 tid=1071075
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_CP stored route=host-copy size=16
+T46_RESULT case=host-copy mode=fixed mismatch=0 gpu_readbacks=1 irq=0
+
+=== eop64-negative exit=42 ===
+T46_CP begin route=eop address=50a00058 size=8 tid=1071106
+T46_CP stored route=eop size=8
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_IRQ data_then_label=0
+T46_RESULT case=eop64 mode=negative mismatch=8 gpu_readbacks=1 irq=1
+
+=== eos32-negative exit=42 ===
+T46_CP begin route=eos address=50a00058 size=4 tid=1071143
+T46_CP stored route=eos size=4
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_RESULT case=eos32 mode=negative mismatch=4 gpu_readbacks=1 irq=0
+
+=== occlusion-negative exit=42 ===
+T46_CP begin route=occlusion address=50a00058 size=120 tid=1071172
+T46_CP stored route=occlusion size=120
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_RESULT case=occlusion mode=negative mismatch=8 gpu_readbacks=1 irq=0
+
+=== release64-negative exit=42 ===
+T46_CP begin route=release64 address=50a00058 size=8 tid=1071216
+T46_CP stored route=release64 size=8
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_IRQ data_then_label=0
+T46_RESULT case=release64 mode=negative mismatch=8 gpu_readbacks=1 irq=1
+
+=== gfx-write-negative exit=42 ===
+T46_CP begin route=gfx-write-data address=50a00058 size=16 tid=1071249
+T46_CP stored route=gfx-write-data size=16
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_RESULT case=gfx-write mode=negative mismatch=16 gpu_readbacks=1 irq=0
+
+=== asc-write-negative exit=42 ===
+T46_CP begin route=asc-write-data address=50a00058 size=16 tid=1071278
+T46_CP stored route=asc-write-data size=16
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_RESULT case=asc-write mode=negative mismatch=16 gpu_readbacks=1 irq=0
+
+=== ce-dump-negative exit=42 ===
+T46_CP begin route=ce-dump address=50a00058 size=16 tid=1071312
+T46_CP stored route=ce-dump size=16
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_RESULT case=ce-dump mode=negative mismatch=16 gpu_readbacks=1 irq=0
+
+=== sem-increment-negative exit=42 ===
+T46_CP begin route=semaphore-increment address=50a00058 size=8 tid=1071343
+T46_CP stored route=semaphore-increment size=8
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_RESULT case=sem-increment mode=negative mismatch=1 gpu_readbacks=1 irq=0
+
+=== sem-wait-negative exit=42 ===
+T46_CP begin route=semaphore-consume address=50a00058 size=8 tid=1071372
+T46_CP stored route=semaphore-consume size=8
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_RESULT case=sem-wait mode=negative mismatch=1 gpu_readbacks=1 irq=0
+
+=== read-pointer-negative exit=42 ===
+T46_CP begin route=asc-read-pointer address=50a00058 size=4 tid=1071407
+T46_CP stored route=asc-read-pointer size=4
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_RESULT case=read-pointer mode=negative mismatch=4 gpu_readbacks=1 irq=0
+
+=== host-fill-negative exit=42 ===
+T46_CP begin route=host-fill address=50a00058 size=16 tid=1071442
+T46_CP stored route=host-fill size=16
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_RESULT case=host-fill mode=negative mismatch=16 gpu_readbacks=1 irq=0
+
+=== host-copy-negative exit=42 ===
+T46_CP begin route=host-copy address=50a00058 size=16 tid=1071469
+T46_CP stored route=host-copy size=16
+T46_GUEST wrote_pc_110912=1 owns_first=1
+T46_RESULT case=host-copy mode=negative mismatch=16 gpu_readbacks=1 irq=0
+
+=== eop64-gate exit=0 ===
+T46_CP begin route=eop address=50a00058 size=8 tid=1071496
+T46_CP stored route=eop size=8
+T46_IRQ data_then_label=1
+T46_RESULT gate=gate premature=0
+
+=== eop64-gate-negative exit=42 ===
+T46_CP begin route=eop address=50a00058 size=8 tid=1071523
+T46_CP stored route=eop size=8
+T46_IRQ data_then_label=1
+T46_NEGATIVE publication_before_gpu=1 irq=1 marker=0
+T46_RESULT gate=gate-negative premature=1
+
+=== eop-irq-only-gate exit=0 ===
+T46_IRQ data_then_label=1
+T46_RESULT gate=gate premature=0
+
+=== eop-irq-only-gate-negative exit=42 ===
+T46_IRQ data_then_label=1
+T46_NEGATIVE publication_before_gpu=1 irq=1 marker=0
+T46_RESULT gate=gate-negative premature=1
+
+=== release64-gate exit=0 ===
+T46_CP begin route=release64 address=50a00058 size=8 tid=1071618
+T46_CP stored route=release64 size=8
+T46_IRQ data_then_label=1
+T46_RESULT gate=gate premature=0
+
+=== release64-gate-negative exit=42 ===
+T46_CP begin route=release64 address=50a00058 size=8 tid=1071645
+T46_CP stored route=release64 size=8
+T46_IRQ data_then_label=1
+T46_NEGATIVE publication_before_gpu=1 irq=1 marker=0
+T46_RESULT gate=gate-negative premature=1
+
+=== eos32-gate exit=0 ===
+T46_CP begin route=eos address=50a00058 size=4 tid=1071672
+T46_CP stored route=eos size=4
+T46_RESULT gate=gate premature=0
+
+=== eos32-gate-negative exit=42 ===
+T46_CP begin route=eos address=50a00058 size=4 tid=1071699
+T46_CP stored route=eos size=4
+T46_NEGATIVE publication_before_gpu=1 irq=0 marker=0
+T46_RESULT gate=gate-negative premature=1
+
+=== occlusion-gate exit=0 ===
+T46_CP begin route=occlusion address=50a00058 size=120 tid=1071726
+T46_CP stored route=occlusion size=120
+T46_RESULT gate=gate premature=0
+
+=== occlusion-gate-negative exit=42 ===
+T46_CP begin route=occlusion address=50a00058 size=120 tid=1071753
+T46_CP stored route=occlusion size=120
+T46_NEGATIVE publication_before_gpu=1 irq=0 marker=0
+T46_RESULT gate=gate-negative premature=1

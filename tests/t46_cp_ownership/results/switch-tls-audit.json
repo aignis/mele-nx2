@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e3-t46-bank-20261125a/switch/cp-consumers.a",
+  "bytes": 1395274,
+  "sha256": "cc844099820c596bdfc8315fc637c6c119d533114f0af1f182f2c72794b5c3f2",
+  "member_count": 3,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

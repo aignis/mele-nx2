@@ -1,0 +1,36 @@
+{
+  "run": "/home/icasula/e3-t32-dependency-20261125a",
+  "candidate_commit": "d69cd5b38ac11ad4b2aeb70020bcdecd21c9da38",
+  "frozen_binary": {
+    "path": "/home/icasula/e3-t27-submit-20261124f/native/native-replay",
+    "sha256": "1db160089e75c0d12fcdb33013bddd5d0969a4002cc088de8a34cff39a25c73b"
+  },
+  "diagnostic_binaries": {
+    "positive": {
+      "path": "/home/icasula/e3-t32-dependency-20261125a/replay-positive",
+      "sha256": "13348137129e78f11e48ddf7e61371363b746bdb109ca4f48c5ea812aee0497f"
+    },
+    "negative": {
+      "path": "/home/icasula/e3-t32-dependency-20261125a/replay-negative",
+      "sha256": "9d0fcb1082d6639cc749e958fdbd20f44428e99e9666d334f1151f7165ea1e4f"
+    }
+  },
+  "sources": {
+    "/home/icasula/e3-t32-menu-dependencies/renderer/switch_videocore/abi/backend.cpp": "a665a9b8b724a51405844b1839fa94e18a9ddc4da12a5f3e261a12159acf768c",
+    "/home/icasula/e3-t32-menu-dependencies/scripts/t32_dependency_replay.py": "dfc37919c2541d35bfbb4c5a4caf4bc3e953e65a641d7baf73051e459a48de3d",
+    "/home/icasula/e3-t32-menu-dependencies/scripts/t32_map_dependencies.py": "b96e80358c682c37b19a3a877b7dcc6d6d3418fbb4fefa47912c8f7feb10ab97",
+    "/home/icasula/e3-t32-menu-dependencies/tests/t32_dependencies/terminal_gate.inc": "eee46cf03591d33efe68b576fa2aeb4b86e50a42d665bdaf0afffbf846f4c4c7",
+    "/home/icasula/e3-t32-dependency-20261125a/src/buffer.cpp": "06a1ab18ff4eeddbc5fbfd893d454ed137c5e39c9dc4eb34121da875805a4d4b",
+    "/home/icasula/e3-t32-dependency-20261125a/src/fault.cpp": "d17d808bf6ab3f76ae6288c3d2a6817d67257dccc05dd80bdf068d9bd42463d1",
+    "/home/icasula/e3-t32-dependency-20261125a/src/liverpool.cpp": "3e156458d80947378f832401bd06b0ea6a82d51e1fe492d7073ad198f5d1b62d",
+    "/home/icasula/e3-t32-dependency-20261125a/src/main.cpp": "d323dbd7caa86dd43261678c76a4fd58bfc86634c96014193c158e81b67ff9fa",
+    "/home/icasula/e3-t32-dependency-20261125a/src/negative-backend.cpp": "7e6ae120acf564242e58184514b9ee020c2fac7105060649e6f4a6875a8380e8",
+    "/home/icasula/e3-t32-dependency-20261125a/src/positive-backend.cpp": "ebefc826f0bd925ded4b7980f4b76dae1ca4ad37776592fbb36fa3d32fda1d23",
+    "/home/icasula/e3-t32-dependency-20261125a/src/rasterizer.cpp": "081545cdf69d9add6438ce440aa1205abf156cc9d54f6303def5331b12ad52ec",
+    "/home/icasula/e3-t32-dependency-20261125a/src/texture.cpp": "f9b24c9f82597bb7ff9a4bf7be0947fc3bf64dc17ff40c8e01430151d49f8b3a"
+  },
+  "capture": "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_1686.me1cap",
+  "capture_sha256": "6062401fa89d769a09d56f332316de177ad32f2fe70891d933de286bc6636809",
+  "compiler": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)",
+  "original_guest_build": "unknown historical snapshot, not a 09 Switch capture"
+}
