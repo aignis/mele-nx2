@@ -1,0 +1,68 @@
+{
+  "upstream": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa",
+  "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/amdgpu/liverpool.cpp",
+  "sha256": "a9aaca4c8ce2313c98882b087759d13b1d7777d700479ef8f95b83ccb1654673",
+  "enabled": false,
+  "writers": [
+    {
+      "route": "CE DumpConstRam",
+      "lines": [
+        180
+      ],
+      "remaining": "Enroll memcpy to guest, not WriteConstRam to the internal CE heap"
+    },
+    {
+      "route": "GFX EventWriteEos/EventWriteEop",
+      "lines": [
+        697,
+        700,
+        707,
+        719,
+        722
+      ],
+      "remaining": "Fence TryWriteBacking and fallback memcpy; EOS GDS store; callbacks must retain a producer scope until actual write"
+    },
+    {
+      "route": "GFX and compute WRITE_DATA",
+      "lines": [
+        770,
+        1118
+      ],
+      "remaining": "Direct guest memcpy"
+    },
+    {
+      "route": "GFX and compute MEM_SEMAPHORE",
+      "lines": [
+        789,
+        794,
+        1127,
+        1132
+      ],
+      "remaining": "Signal and Decrement guest writes; preserve waits without parking the whole CP"
+    },
+    {
+      "route": "Compute ReleaseMem",
+      "lines": [
+        1149,
+        1154
+      ],
+      "remaining": "SignalFence, GDS transfer and deferred completion"
+    },
+    {
+      "route": "GPU queries/images/buffer readback and external async writers",
+      "remaining": "Trace actual final writes and deferred lifetimes before enabling; T65 covers only its buffer-copy adapter, not a global writer inventory"
+    },
+    {
+      "route": "DMA_DATA remaining",
+      "remaining": "Data->memory fill, all GDS destinations/sources, and non-CopyBuffer compute indirect-patch path not claimed here. Other rasterizer CopyBuffer callers do not acquire this packet token."
+    }
+  ],
+  "not_a_writer": "GFX COPY_DATA is only an unhandled warning in this pinned source; it is not counted as an implemented writer",
+  "other_limits": [
+    "init/shutdown/present rejoin active admission before backend: no new idle certification there",
+    "Do not queue the download through public bridge submit: it would be behind the submit whose completion it enables; use the independent executor/internal GPU route",
+    "No fixed CPU index or affinity is introduced; six-core effective-mask selection belongs to the profile integration",
+    "No NRO, final ELF/map or console latency/performance proof"
+  ],
+  "covered_in_T81": "Only implemented CopyBuffer memory->memory branches of DMA_DATA, GFX and ASC. Packet coroutine yields through admission and GPU retirement; CP OS executor remains runnable."
+}

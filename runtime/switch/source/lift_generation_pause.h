@@ -20,6 +20,8 @@ typedef struct {
 uint64_t lift_pause_writer_register(uint64_t owner,const char *label);
 void lift_pause_writer_unregister(uint64_t handle);
 void lift_pause_writer_enter(uint64_t handle);
+/* CP coroutine admission: return zero instead of blocking its executor. */
+int lift_pause_writer_try_enter(uint64_t handle);
 void lift_pause_writer_leave(uint64_t handle);
 void lift_pause_writer_poll(uint64_t handle);
 void lift_pause_writer_label(uint64_t handle,const char *label);

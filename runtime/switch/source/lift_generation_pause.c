@@ -30,6 +30,11 @@ uint64_t lift_pause_writer_register(uint64_t owner,const char*label){
  lift_mutex_unlock(&guard);abort();
 }
 void lift_pause_writer_unregister(uint64_t h){lock();Writer*w=get(h);if(w->active)abort();memset(w,0,sizeof*w);wake();lift_mutex_unlock(&guard);}
+int lift_pause_writer_try_enter(uint64_t h){
+ lock();Writer*w=get(h);if(w->active)abort();
+ if(requested){acknowledge(w);++blocked;lift_mutex_unlock(&guard);return 0;}
+ w->active=1;++entries;lift_mutex_unlock(&guard);return 1;
+}
 void lift_pause_writer_enter(uint64_t h){lock();Writer*w=get(h);if(w->active)abort();int counted=0;
  while(requested){acknowledge(w);if(!counted){++blocked;counted=1;}if(lift_cond_wait_ns(&changed,&guard,UINT64_MAX))abort();}
  w->active=1;++entries;lift_mutex_unlock(&guard);
