@@ -1,0 +1,13 @@
+[
+  "python3",
+  "-B",
+  "/home/icasula/e2-t219-nro21/scripts/t209_build_library.py",
+  "--source",
+  "/home/icasula/e2-t200-nro19/out/t200/library/overlay",
+  "--base-manifest",
+  "/home/icasula/e2-t200-nro19/out/t200/library/manifest.json",
+  "--archive",
+  "/home/icasula/e2-t200-nro19/out/t200/library/libshadps4_videocore_sw2.a",
+  "--output",
+  "/home/icasula/e2-t219-nro21/out/t219/library"
+]

@@ -1,0 +1,332 @@
+
+/home/icasula/e2-t219-nro21/runtime/switch/build-21-ME1-19-adaptive-growth/21-ME1-19-adaptive-growth-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a0a0d60 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj>:
+ a0a0d60:	a9b07bfd 	stp	x29, x30, [sp, #-256]!
+ a0a0d64:	910003fd 	mov	x29, sp
+ a0a0d68:	a90153f3 	stp	x19, x20, [sp, #16]
+ a0a0d6c:	aa0103f3 	mov	x19, x1
+ a0a0d70:	8b224034 	add	x20, x1, w2, uxtw
+ a0a0d74:	d2800201 	mov	x1, #0x10                  	// #16
+ a0a0d78:	a90363f7 	stp	x23, x24, [sp, #48]
+ a0a0d7c:	aa0003f7 	mov	x23, x0
+ a0a0d80:	9102e3e0 	add	x0, sp, #0xb8
+ a0a0d84:	a9046bf9 	stp	x25, x26, [sp, #64]
+ a0a0d88:	aa0803fa 	mov	x26, x8
+ a0a0d8c:	f90037e0 	str	x0, [sp, #104]
+ a0a0d90:	a90a7fe0 	stp	x0, xzr, [sp, #160]
+ a0a0d94:	f9005be1 	str	x1, [sp, #176]
+ a0a0d98:	b4001ab3 	cbz	x19, a0a10ec <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x38c>
+ a0a0d9c:	d287ffe6 	mov	x6, #0x3fff                	// #16383
+ a0a0da0:	a9025bf5 	stp	x21, x22, [sp, #32]
+ a0a0da4:	d34efe76 	lsr	x22, x19, #14
+ a0a0da8:	8b060280 	add	x0, x20, x6
+ a0a0dac:	a90573fb 	stp	x27, x28, [sp, #80]
+ a0a0db0:	eb403adf 	cmp	x22, x0, lsr #14
+ a0a0db4:	54002262 	b.cs	a0a1200 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x4a0>  // b.hs, b.nlast
+ a0a0db8:	aa1303f9 	mov	x25, x19
+ a0a0dbc:	aa1403f8 	mov	x24, x20
+ a0a0dc0:	aa1303e4 	mov	x4, x19
+ a0a0dc4:	52800015 	mov	w21, #0x0                   	// #0
+ a0a0dc8:	5280001b 	mov	w27, #0x0                   	// #0
+ a0a0dcc:	1400000a 	b	a0a0df4 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x94>
+ a0a0dd0:	d34efc96 	lsr	x22, x4, #14
+ a0a0dd4:	8b060060 	add	x0, x3, x6
+ a0a0dd8:	910006d6 	add	x22, x22, #0x1
+ a0a0ddc:	d34efc00 	lsr	x0, x0, #14
+ a0a0de0:	91401084 	add	x4, x4, #0x4, lsl #12
+ a0a0de4:	aa0803f9 	mov	x25, x8
+ a0a0de8:	aa0303f8 	mov	x24, x3
+ a0a0dec:	eb0002df 	cmp	x22, x0
+ a0a0df0:	54000782 	b.cs	a0a0ee0 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x180>  // b.hs, b.nlast
+ a0a0df4:	f94422e0 	ldr	x0, [x23, #2112]
+ a0a0df8:	d358fc83 	lsr	x3, x4, #24
+ a0a0dfc:	d37df063 	lsl	x3, x3, #3
+ a0a0e00:	f863681c 	ldr	x28, [x0, x3]
+ a0a0e04:	b4000fbc 	cbz	x28, a0a0ff8 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x298>
+ a0a0e08:	924026d6 	and	x22, x22, #0x3ff
+ a0a0e0c:	b8767b80 	ldr	w0, [x28, x22, lsl #2]
+ a0a0e10:	b90093e0 	str	w0, [sp, #144]
+ a0a0e14:	3100041f 	cmn	w0, #0x1
+ a0a0e18:	54000e40 	b.eq	a0a0fe0 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x280>  // b.none
+ a0a0e1c:	f9436ae9 	ldr	x9, [x23, #1744]
+ a0a0e20:	d3797c07 	ubfiz	x7, x0, #7, #32
+ a0a0e24:	8b070136 	add	x22, x9, x7
+ a0a0e28:	394022c1 	ldrb	w1, [x22, #8]
+ a0a0e2c:	37000da1 	tbnz	w1, #0, a0a0fe0 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x280>
+ a0a0e30:	f9405be8 	ldr	x8, [sp, #176]
+ a0a0e34:	a94a0be3 	ldp	x3, x2, [sp, #160]
+ a0a0e38:	8b020861 	add	x1, x3, x2, lsl #2
+ a0a0e3c:	d37ef44b 	lsl	x11, x2, #2
+ a0a0e40:	eb08005f 	cmp	x2, x8
+ a0a0e44:	54001840 	b.eq	a0a114c <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x3ec>  // b.none
+ a0a0e48:	91000442 	add	x2, x2, #0x1
+ a0a0e4c:	b82b6860 	str	w0, [x3, x11]
+ a0a0e50:	f90057e2 	str	x2, [sp, #168]
+ a0a0e54:	52800020 	mov	w0, #0x1                   	// #1
+ a0a0e58:	f8676922 	ldr	x2, [x9, x7]
+ a0a0e5c:	f9400ac1 	ldr	x1, [x22, #16]
+ a0a0e60:	390022c0 	strb	w0, [x22, #8]
+ a0a0e64:	b9400ec0 	ldr	w0, [x22, #12]
+ a0a0e68:	eb19005f 	cmp	x2, x25
+ a0a0e6c:	9a999048 	csel	x8, x2, x25, ls	// ls = plast
+ a0a0e70:	8b010041 	add	x1, x2, x1
+ a0a0e74:	eb18003f 	cmp	x1, x24
+ a0a0e78:	9a982023 	csel	x3, x1, x24, cs	// cs = hs, nlast
+ a0a0e7c:	0b00037b 	add	w27, w27, w0
+ a0a0e80:	520002a0 	eor	w0, w21, #0x1
+ a0a0e84:	7100437f 	cmp	w27, #0x10
+ a0a0e88:	1a9fd7e7 	cset	w7, gt
+ a0a0e8c:	0a0000e9 	and	w9, w7, w0
+ a0a0e90:	6a0000ff 	tst	w7, w0
+ a0a0e94:	54fff9e0 	b.eq	a0a0dd0 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x70>  // b.none
+ a0a0e98:	941471b8 	bl	a5bd578 <__aarch64_read_tp>
+ a0a0e9c:	91400000 	add	x0, x0, #0x0, lsl #12
+ a0a0ea0:	910d8000 	add	x0, x0, #0x360
+ a0a0ea4:	39404015 	ldrb	w21, [x0, #16]
+ a0a0ea8:	37000df5 	tbnz	w21, #0, a0a1064 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x304>
+ a0a0eac:	d34efc96 	lsr	x22, x4, #14
+ a0a0eb0:	8b060060 	add	x0, x3, x6
+ a0a0eb4:	910006d6 	add	x22, x22, #0x1
+ a0a0eb8:	d34efc00 	lsr	x0, x0, #14
+ a0a0ebc:	91401084 	add	x4, x4, #0x4, lsl #12
+ a0a0ec0:	aa0803f9 	mov	x25, x8
+ a0a0ec4:	aa0303f8 	mov	x24, x3
+ a0a0ec8:	2a0903f5 	mov	w21, w9
+ a0a0ecc:	eb0002df 	cmp	x22, x0
+ a0a0ed0:	54fff923 	b.cc	a0a0df4 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x94>  // b.lo, b.ul, b.last
+ a0a0ed4:	d503201f 	nop
+ a0a0ed8:	d503201f 	nop
+ a0a0edc:	d503201f 	nop
+ a0a0ee0:	a94a6fe8 	ldp	x8, x27, [sp, #160]
+ a0a0ee4:	f9405bf6 	ldr	x22, [sp, #176]
+ a0a0ee8:	8b1b0907 	add	x7, x8, x27, lsl #2
+ a0a0eec:	d37ef762 	lsl	x2, x27, #2
+ a0a0ef0:	eb07011f 	cmp	x8, x7
+ a0a0ef4:	54000460 	b.eq	a0a0f80 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x220>  // b.none
+ a0a0ef8:	d503201f 	nop
+ a0a0efc:	d503201f 	nop
+ a0a0f00:	f9436ae1 	ldr	x1, [x23, #1744]
+ a0a0f04:	aa0803e4 	mov	x4, x8
+ a0a0f08:	52800009 	mov	w9, #0x0                   	// #0
+ a0a0f0c:	14000004 	b	a0a0f1c <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x1bc>
+ a0a0f10:	91001084 	add	x4, x4, #0x4
+ a0a0f14:	eb07009f 	cmp	x4, x7
+ a0a0f18:	540002e0 	b.eq	a0a0f74 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x214>  // b.none
+ a0a0f1c:	b9400083 	ldr	w3, [x4]
+ a0a0f20:	d379e063 	lsl	x3, x3, #7
+ a0a0f24:	8b030026 	add	x6, x1, x3
+ a0a0f28:	f8636825 	ldr	x5, [x1, x3]
+ a0a0f2c:	f94008c3 	ldr	x3, [x6, #16]
+ a0a0f30:	eb05029f 	cmp	x20, x5
+ a0a0f34:	8b0300a3 	add	x3, x5, x3
+ a0a0f38:	fa438262 	ccmp	x19, x3, #0x2, hi	// hi = pmore
+ a0a0f3c:	54fffea2 	b.cs	a0a0f10 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x1b0>  // b.hs, b.nlast
+ a0a0f40:	eb05027f 	cmp	x19, x5
+ a0a0f44:	9a859266 	csel	x6, x19, x5, ls	// ls = plast
+ a0a0f48:	91001084 	add	x4, x4, #0x4
+ a0a0f4c:	eb03029f 	cmp	x20, x3
+ a0a0f50:	9a832280 	csel	x0, x20, x3, cs	// cs = hs, nlast
+ a0a0f54:	7100013f 	cmp	w9, #0x0
+ a0a0f58:	fa450262 	ccmp	x19, x5, #0x2, eq	// eq = none
+ a0a0f5c:	aa0603f3 	mov	x19, x6
+ a0a0f60:	fa439280 	ccmp	x20, x3, #0x0, ls	// ls = plast
+ a0a0f64:	aa0003f4 	mov	x20, x0
+ a0a0f68:	1a9f27e9 	cset	w9, cc	// cc = lo, ul, last
+ a0a0f6c:	eb07009f 	cmp	x4, x7
+ a0a0f70:	54fffd61 	b.ne	a0a0f1c <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x1bc>  // b.any
+ a0a0f74:	34000089 	cbz	w9, a0a0f84 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x224>
+ a0a0f78:	eb07011f 	cmp	x8, x7
+ a0a0f7c:	54fffc21 	b.ne	a0a0f00 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x1a0>  // b.any
+ a0a0f80:	d2800002 	mov	x2, #0x0                   	// #0
+ a0a0f84:	9414717d 	bl	a5bd578 <__aarch64_read_tp>
+ a0a0f88:	91408800 	add	x0, x0, #0x22, lsl #12
+ a0a0f8c:	91182000 	add	x0, x0, #0x608
+ a0a0f90:	d2800201 	mov	x1, #0x10                  	// #16
+ a0a0f94:	a9005013 	stp	x19, x20, [x0]
+ a0a0f98:	91006340 	add	x0, x26, #0x18
+ a0a0f9c:	f9000b41 	str	x1, [x26, #16]
+ a0a0fa0:	f94037e1 	ldr	x1, [sp, #104]
+ a0a0fa4:	f9000340 	str	x0, [x26]
+ a0a0fa8:	eb01011f 	cmp	x8, x1
+ a0a0fac:	54000e80 	b.eq	a0a117c <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x41c>  // b.none
+ a0a0fb0:	a9006f48 	stp	x8, x27, [x26]
+ a0a0fb4:	f9000b56 	str	x22, [x26, #16]
+ a0a0fb8:	a905e359 	stp	x25, x24, [x26, #88]
+ a0a0fbc:	3901a355 	strb	w21, [x26, #104]
+ a0a0fc0:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ a0a0fc4:	a94573fb 	ldp	x27, x28, [sp, #80]
+ a0a0fc8:	aa1a03e0 	mov	x0, x26
+ a0a0fcc:	a94153f3 	ldp	x19, x20, [sp, #16]
+ a0a0fd0:	a94363f7 	ldp	x23, x24, [sp, #48]
+ a0a0fd4:	a9446bf9 	ldp	x25, x26, [sp, #64]
+ a0a0fd8:	a8d07bfd 	ldp	x29, x30, [sp], #256
+ a0a0fdc:	d65f03c0 	ret
+ a0a0fe0:	d34efc96 	lsr	x22, x4, #14
+ a0a0fe4:	8b060300 	add	x0, x24, x6
+ a0a0fe8:	910006d6 	add	x22, x22, #0x1
+ a0a0fec:	d34efc00 	lsr	x0, x0, #14
+ a0a0ff0:	91401084 	add	x4, x4, #0x4, lsl #12
+ a0a0ff4:	17ffff7e 	b	a0a0dec <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x8c>
+ a0a0ff8:	f9442ee0 	ldr	x0, [x23, #2136]
+ a0a0ffc:	a9400801 	ldp	x1, x2, [x0]
+ a0a1000:	eb02003f 	cmp	x1, x2
+ a0a1004:	54000920 	b.eq	a0a1128 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x3c8>  // b.none
+ a0a1008:	f9400808 	ldr	x8, [x0, #16]
+ a0a100c:	d374cc27 	lsl	x7, x1, #12
+ a0a1010:	91000422 	add	x2, x1, #0x1
+ a0a1014:	52800001 	mov	w1, #0x0                   	// #0
+ a0a1018:	f9000002 	str	x2, [x0]
+ a0a101c:	d2820002 	mov	x2, #0x1000                	// #4096
+ a0a1020:	a90813e3 	stp	x3, x4, [sp, #128]
+ a0a1024:	8b07011c 	add	x28, x8, x7
+ a0a1028:	aa1c03e0 	mov	x0, x28
+ a0a102c:	a9071fe8 	stp	x8, x7, [sp, #112]
+ a0a1030:	94150834 	bl	a5e3100 <memset>
+ a0a1034:	a9471fe8 	ldp	x8, x7, [sp, #112]
+ a0a1038:	12800000 	mov	w0, #0xffffffff            	// #-1
+ a0a103c:	d281ff82 	mov	x2, #0xffc                 	// #4092
+ a0a1040:	52801fe1 	mov	w1, #0xff                  	// #255
+ a0a1044:	b8276900 	str	w0, [x8, x7]
+ a0a1048:	91001380 	add	x0, x28, #0x4
+ a0a104c:	9415082d 	bl	a5e3100 <memset>
+ a0a1050:	f94422e0 	ldr	x0, [x23, #2112]
+ a0a1054:	d287ffe6 	mov	x6, #0x3fff                	// #16383
+ a0a1058:	a94813e3 	ldp	x3, x4, [sp, #128]
+ a0a105c:	f823681c 	str	x28, [x0, x3]
+ a0a1060:	17ffff6a 	b	a0a0e08 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0xa8>
+ a0a1064:	eb18003f 	cmp	x1, x24
+ a0a1068:	54000188 	b.hi	a0a1098 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x338>  // b.pmore
+ a0a106c:	d287ffe0 	mov	x0, #0x3fff                	// #16383
+ a0a1070:	aa0303f8 	mov	x24, x3
+ a0a1074:	8b000060 	add	x0, x3, x0
+ a0a1078:	d34efc00 	lsr	x0, x0, #14
+ a0a107c:	eb19005f 	cmp	x2, x25
+ a0a1080:	54000223 	b.cc	a0a10c4 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x364>  // b.lo, b.ul, b.last
+ a0a1084:	d34efc96 	lsr	x22, x4, #14
+ a0a1088:	aa0803f9 	mov	x25, x8
+ a0a108c:	910006d6 	add	x22, x22, #0x1
+ a0a1090:	91401084 	add	x4, x4, #0x4, lsl #12
+ a0a1094:	17ffff56 	b	a0a0dec <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x8c>
+ a0a1098:	b258b3e0 	mov	x0, #0xffffff00001fffff    	// #-1099509530625
+ a0a109c:	b24053e1 	mov	x1, #0x1fffff              	// #2097151
+ a0a10a0:	8b000060 	add	x0, x3, x0
+ a0a10a4:	eb01001f 	cmp	x0, x1
+ a0a10a8:	54000969 	b.ls	a0a11d4 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x474>  // b.plast
+ a0a10ac:	91480078 	add	x24, x3, #0x200, lsl #12
+ a0a10b0:	91480c63 	add	x3, x3, #0x203, lsl #12
+ a0a10b4:	913ffc63 	add	x3, x3, #0xfff
+ a0a10b8:	d34efc60 	lsr	x0, x3, #14
+ a0a10bc:	eb19005f 	cmp	x2, x25
+ a0a10c0:	54fffe22 	b.cs	a0a1084 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x324>  // b.hs, b.nlast
+ a0a10c4:	d1402102 	sub	x2, x8, #0x8, lsl #12
+ a0a10c8:	b24053e1 	mov	x1, #0x1fffff              	// #2097151
+ a0a10cc:	eb01005f 	cmp	x2, x1
+ a0a10d0:	54000b29 	b.ls	a0a1234 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x4d4>  // b.plast
+ a0a10d4:	d1481101 	sub	x1, x8, #0x204, lsl #12
+ a0a10d8:	d1480119 	sub	x25, x8, #0x200, lsl #12
+ a0a10dc:	d34efc21 	lsr	x1, x1, #14
+ a0a10e0:	aa1903e4 	mov	x4, x25
+ a0a10e4:	91000436 	add	x22, x1, #0x1
+ a0a10e8:	17ffff41 	b	a0a0dec <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x8c>
+ a0a10ec:	94147123 	bl	a5bd578 <__aarch64_read_tp>
+ a0a10f0:	91408800 	add	x0, x0, #0x22, lsl #12
+ a0a10f4:	91182000 	add	x0, x0, #0x608
+ a0a10f8:	a900501f 	stp	xzr, x20, [x0]
+ a0a10fc:	91006100 	add	x0, x8, #0x18
+ a0a1100:	a9007d00 	stp	x0, xzr, [x8]
+ a0a1104:	aa1a03e0 	mov	x0, x26
+ a0a1108:	f9000901 	str	x1, [x8, #16]
+ a0a110c:	a905d11f 	stp	xzr, x20, [x8, #88]
+ a0a1110:	3901a11f 	strb	wzr, [x8, #104]
+ a0a1114:	a94153f3 	ldp	x19, x20, [sp, #16]
+ a0a1118:	a94363f7 	ldp	x23, x24, [sp, #48]
+ a0a111c:	a9446bf9 	ldp	x25, x26, [sp, #64]
+ a0a1120:	a8d07bfd 	ldp	x29, x30, [sp], #256
+ a0a1124:	d65f03c0 	ret
+ a0a1128:	9121e2e1 	add	x1, x23, #0x878
+ a0a112c:	912182e0 	add	x0, x23, #0x860
+ a0a1130:	a90713e3 	stp	x3, x4, [sp, #112]
+ a0a1134:	910283fc 	add	x28, sp, #0xa0
+ a0a1138:	97fffe9a 	bl	a0a0ba0 <_ZNSt6vectorIN6Common10ObjectPoolISt5arrayIN9VideoCore11BufferCache8PageDataELm1024EEE5ChunkESaIS8_EE12emplace_backIJRmEEERS8_DpOT_>
+ a0a113c:	f9400001 	ldr	x1, [x0]
+ a0a1140:	a94713e3 	ldp	x3, x4, [sp, #112]
+ a0a1144:	f9042ee0 	str	x0, [x23, #2136]
+ a0a1148:	17ffffb0 	b	a0a1008 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x2a8>
+ a0a114c:	910283fc 	add	x28, sp, #0xa0
+ a0a1150:	910263e8 	add	x8, sp, #0x98
+ a0a1154:	a9071fe4 	stp	x4, x7, [sp, #112]
+ a0a1158:	910243e3 	add	x3, sp, #0x90
+ a0a115c:	d2800022 	mov	x2, #0x1                   	// #1
+ a0a1160:	aa1c03e0 	mov	x0, x28
+ a0a1164:	f90043e9 	str	x9, [sp, #128]
+ a0a1168:	97ffece6 	bl	a09c500 <_ZN5boost9container6vectorIN6Common6SlotIdENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JRKS3_EEEEENS0_12vec_iteratorIPS3_Lb0EEESG_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0>
+ a0a116c:	f94043e9 	ldr	x9, [sp, #128]
+ a0a1170:	d287ffe6 	mov	x6, #0x3fff                	// #16383
+ a0a1174:	a9471fe4 	ldp	x4, x7, [sp, #112]
+ a0a1178:	17ffff37 	b	a0a0e54 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0xf4>
+ a0a117c:	b400007b 	cbz	x27, a0a1188 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x428>
+ a0a1180:	f94037e1 	ldr	x1, [sp, #104]
+ a0a1184:	9414ed6f 	bl	a5dc740 <memcpy>
+ a0a1188:	f90057ff 	str	xzr, [sp, #168]
+ a0a118c:	f900075b 	str	x27, [x26, #8]
+ a0a1190:	a905e359 	stp	x25, x24, [x26, #88]
+ a0a1194:	3901a355 	strb	w21, [x26, #104]
+ a0a1198:	b4000576 	cbz	x22, a0a1244 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x4e4>
+ a0a119c:	f94037e1 	ldr	x1, [sp, #104]
+ a0a11a0:	f94053e0 	ldr	x0, [sp, #160]
+ a0a11a4:	eb01001f 	cmp	x0, x1
+ a0a11a8:	540004e0 	b.eq	a0a1244 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x4e4>  // b.none
+ a0a11ac:	d37ef6c1 	lsl	x1, x22, #2
+ a0a11b0:	94129dc4 	bl	a5488c0 <_ZdlPvm>
+ a0a11b4:	aa1a03e0 	mov	x0, x26
+ a0a11b8:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ a0a11bc:	a94573fb 	ldp	x27, x28, [sp, #80]
+ a0a11c0:	a94153f3 	ldp	x19, x20, [sp, #16]
+ a0a11c4:	a94363f7 	ldp	x23, x24, [sp, #48]
+ a0a11c8:	a9446bf9 	ldp	x25, x26, [sp, #64]
+ a0a11cc:	a8d07bfd 	ldp	x29, x30, [sp], #256
+ a0a11d0:	d65f03c0 	ret
+ a0a11d4:	d2c02018 	mov	x24, #0x10000000000         	// #1099511627776
+ a0a11d8:	d2a08000 	mov	x0, #0x4000000             	// #67108864
+ a0a11dc:	eb19005f 	cmp	x2, x25
+ a0a11e0:	54fff522 	b.cs	a0a1084 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x324>  // b.hs, b.nlast
+ a0a11e4:	d1402102 	sub	x2, x8, #0x8, lsl #12
+ a0a11e8:	eb01005f 	cmp	x2, x1
+ a0a11ec:	54fff748 	b.hi	a0a10d4 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x374>  // b.pmore
+ a0a11f0:	d2900004 	mov	x4, #0x8000                	// #32768
+ a0a11f4:	d2800056 	mov	x22, #0x2                   	// #2
+ a0a11f8:	aa0403f9 	mov	x25, x4
+ a0a11fc:	17fffefe 	b	a0a0df4 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x94>
+ a0a1200:	941470de 	bl	a5bd578 <__aarch64_read_tp>
+ a0a1204:	91408800 	add	x0, x0, #0x22, lsl #12
+ a0a1208:	91182000 	add	x0, x0, #0x608
+ a0a120c:	aa1403f8 	mov	x24, x20
+ a0a1210:	aa1303f9 	mov	x25, x19
+ a0a1214:	aa0103f6 	mov	x22, x1
+ a0a1218:	a9005013 	stp	x19, x20, [x0]
+ a0a121c:	91006100 	add	x0, x8, #0x18
+ a0a1220:	52800015 	mov	w21, #0x0                   	// #0
+ a0a1224:	d280001b 	mov	x27, #0x0                   	// #0
+ a0a1228:	f9000100 	str	x0, [x8]
+ a0a122c:	f9000901 	str	x1, [x8, #16]
+ a0a1230:	17ffffd6 	b	a0a1188 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x428>
+ a0a1234:	d2900004 	mov	x4, #0x8000                	// #32768
+ a0a1238:	d2800056 	mov	x22, #0x2                   	// #2
+ a0a123c:	aa0403f9 	mov	x25, x4
+ a0a1240:	17fffeeb 	b	a0a0dec <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x8c>
+ a0a1244:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ a0a1248:	a94573fb 	ldp	x27, x28, [sp, #80]
+ a0a124c:	17ffff5f 	b	a0a0fc8 <_ZN9VideoCore11BufferCache15ResolveOverlapsEmj+0x268>
+ a0a1250:	aa0003f3 	mov	x19, x0
+ a0a1254:	aa1c03e0 	mov	x0, x28
+ a0a1258:	97fff5da 	bl	a09e9c0 <_ZN5boost9container6vectorIN6Common6SlotIdENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvED1Ev>
+ a0a125c:	aa1303e0 	mov	x0, x19
+ a0a1260:	9414e120 	bl	a5d96e0 <_Unwind_Resume>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

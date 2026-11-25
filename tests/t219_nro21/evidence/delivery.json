@@ -1,0 +1,37 @@
+{
+  "task": "T219",
+  "composition_task": "T219",
+  "status": "READY_FOR_FTP",
+  "target": "21-ME1-19-adaptive-growth",
+  "branch": "e2/t219-nro21",
+  "base": "f5e12abc7eff12d49e448d872f2f0caa66a77944",
+  "composition18": "141739c485f29545261988d3dfaafb9ce1d4dd9c",
+  "scratch_source": "f0ca4ba93f8d72e1968a6922a5378a35e05a3e24",
+  "cache_source": "86aa287d89aa8b2e0e933dba29b34210d2f7ffad",
+  "memory_source": "a2419784d5660d8db5d7f85b4f260ac76db2f7cc",
+  "build_id": "046166aff76a4db3a18c73cbc7634337",
+  "nro": {
+    "path": "/home/icasula/e2-t219-nro21/dist/21-ME1-19-adaptive-growth.nro",
+    "bytes": 182026296,
+    "sha256": "1cd18f2857b6577c77a63bb3f5341c3bd2ee90dd670e47686cd2af055247f9ce"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t219-nro21/runtime/switch/build-21-ME1-19-adaptive-growth/21-ME1-19-adaptive-growth-nx2.elf",
+    "sha256": "6ec5d23c0b1a7e110bbdeec17b2ea319152da32bedfc3d1d15ab1caa2031da60"
+  },
+  "gates": {
+    "check_nro": "PASS",
+    "isa": "PASS:0 prohibited;25 inherited observations match14",
+    "instrumented_scratch_call": "PASS",
+    "cache_link": "PASS",
+    "memory_fusion_allocation": "PASS",
+    "adaptive_growth": "PASS: optional expansion suppressed under pressure; no T198 drain",
+    "brief_test": "T209 native Vulkan six directed cases x two variants x three repetitions; trace persistence across abort; Horizon pending"
+  },
+  "composition19": "313d3753c09c6774435b426213eb1847ab08fcd0",
+  "growth_source": "1b67e884dbd3405888191166d2fc43f935003b04",
+  "horizon": "PENDING",
+  "ftp": "PENDING E4",
+  "seeds": "Not requested",
+  "renderer_library_sha256": "ff346fe7c654d4a18b08b8f3afed00ec02ce8181fcaeed3516a17be5833ef0d9"
+}

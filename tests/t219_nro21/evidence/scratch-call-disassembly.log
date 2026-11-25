@@ -1,0 +1,202 @@
+
+/home/icasula/e2-t219-nro21/runtime/switch/build-21-ME1-19-adaptive-growth/21-ME1-19-adaptive-growth-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a13e620 <_ZN9VideoCore11TileManager16GetScratchBufferEj>:
+ a13e620:	d10b83ff 	sub	sp, sp, #0x2e0
+ a13e624:	4f00041f 	movi	v31.4s, #0x0
+ a13e628:	2a0103e1 	mov	w1, w1
+ a13e62c:	910393e2 	add	x2, sp, #0xe4
+ a13e630:	d2800005 	mov	x5, #0x0                   	// #0
+ a13e634:	a9007bfd 	stp	x29, x30, [sp]
+ a13e638:	910003fd 	mov	x29, sp
+ a13e63c:	9101a3e4 	add	x4, sp, #0x68
+ a13e640:	910183e3 	add	x3, sp, #0x60
+ a13e644:	3c8e43ff 	stur	q31, [sp, #228]
+ a13e648:	ad00fc5f 	stp	q31, q31, [x2, #16]
+ a13e64c:	52800102 	mov	w2, #0x8                   	// #8
+ a13e650:	a90b7fff 	stp	xzr, xzr, [sp, #176]
+ a13e654:	b900b7e2 	str	w2, [sp, #180]
+ a13e658:	52800182 	mov	w2, #0xc                   	// #12
+ a13e65c:	b900f3ff 	str	wzr, [sp, #240]
+ a13e660:	b900e3e2 	str	w2, [sp, #224]
+ a13e664:	f9007fe1 	str	x1, [sp, #248]
+ a13e668:	52800661 	mov	w1, #0x33                  	// #51
+ a13e66c:	ad477bff 	ldp	q31, q30, [sp, #224]
+ a13e670:	b90103e1 	str	w1, [sp, #256]
+ a13e674:	910463e1 	add	x1, sp, #0x118
+ a13e678:	a90c7fff 	stp	xzr, xzr, [sp, #192]
+ a13e67c:	a90d7fff 	stp	xzr, xzr, [sp, #208]
+ a13e680:	b90117ff 	str	wzr, [sp, #276]
+ a13e684:	ad00783f 	stp	q31, q30, [x1]
+ a13e688:	f9400000 	ldr	x0, [x0]
+ a13e68c:	3dc043ff 	ldr	q31, [sp, #256]
+ a13e690:	f9408be2 	ldr	x2, [sp, #272]
+ a13e694:	f9469000 	ldr	x0, [x0, #3360]
+ a13e698:	3d80083f 	str	q31, [x1, #32]
+ a13e69c:	f9001822 	str	x2, [x1, #48]
+ a13e6a0:	9102c3e2 	add	x2, sp, #0xb0
+ a13e6a4:	97ff0037 	bl	a0fe780 <vmaCreateBuffer>
+ a13e6a8:	350000a0 	cbnz	w0, a13e6bc <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x9c>
+ a13e6ac:	a94607e0 	ldp	x0, x1, [sp, #96]
+ a13e6b0:	a9407bfd 	ldp	x29, x30, [sp]
+ a13e6b4:	910b83ff 	add	sp, sp, #0x2e0
+ a13e6b8:	d65f03c0 	ret
+ a13e6bc:	b901c3e0 	str	w0, [sp, #448]
+ a13e6c0:	910703e1 	add	x1, sp, #0x1c0
+ a13e6c4:	f9409be0 	ldr	x0, [sp, #304]
+ a13e6c8:	a9025bf5 	stp	x21, x22, [sp, #32]
+ a13e6cc:	fd405bff 	ldr	d31, [sp, #176]
+ a13e6d0:	f900e7e0 	str	x0, [sp, #456]
+ a13e6d4:	b9413be0 	ldr	w0, [sp, #312]
+ a13e6d8:	0ea00bff 	rev64	v31.2s, v31.2s
+ a13e6dc:	b901d3e0 	str	w0, [sp, #464]
+ a13e6e0:	b9412be0 	ldr	w0, [sp, #296]
+ a13e6e4:	fd00efff 	str	d31, [sp, #472]
+ a13e6e8:	fd405fff 	ldr	d31, [sp, #184]
+ a13e6ec:	b901d7e0 	str	w0, [sp, #468]
+ a13e6f0:	b940c3e0 	ldr	w0, [sp, #192]
+ a13e6f4:	fd00f3ff 	str	d31, [sp, #480]
+ a13e6f8:	b901ebe0 	str	w0, [sp, #488]
+ a13e6fc:	f94067e0 	ldr	x0, [sp, #200]
+ a13e700:	f100001f 	cmp	x0, #0x0
+ a13e704:	1a9f07e0 	cset	w0, ne	// ne = any
+ a13e708:	b901efe0 	str	w0, [sp, #492]
+ a13e70c:	d0002a80 	adrp	x0, a690000 <_fini+0x822f0>
+ a13e710:	91148000 	add	x0, x0, #0x520
+ a13e714:	97f424f3 	bl	9e47ae0 <lift_session_buffer_failure>
+ a13e718:	d28000a0 	mov	x0, #0x5                   	// #5
+ a13e71c:	910703e1 	add	x1, sp, #0x1c0
+ a13e720:	f900e3e0 	str	x0, [sp, #448]
+ a13e724:	900029c0 	adrp	x0, a676000 <_fini+0x682f0>
+ a13e728:	913ea000 	add	x0, x0, #0xfa8
+ a13e72c:	f900e7e0 	str	x0, [sp, #456]
+ a13e730:	90006260 	adrp	x0, ad8a000 <_GLOBAL_OFFSET_TABLE_+0x1708>
+ a13e734:	f942ac00 	ldr	x0, [x0, #1368]
+ a13e738:	97fa161a 	bl	9fc3fa0 <_ZNSt8__detail9_Map_baseISt17basic_string_viewIcSt11char_traitsIcEESt4pairIKS4_St10shared_ptrIN6spdlog6loggerEEESaISB_ENS_10_Select1stESt8equal_toIS4_ESt4hashIS4_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixEOS4_>
+ a13e73c:	a9400001 	ldp	x1, x0, [x0]
+ a13e740:	aa0003f6 	mov	x22, x0
+ a13e744:	aa0103f5 	mov	x21, x1
+ a13e748:	b40009a0 	cbz	x0, a13e87c <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x25c>
+ a13e74c:	91002000 	add	x0, x0, #0x8
+ a13e750:	52800021 	mov	w1, #0x1                   	// #1
+ a13e754:	b8e10001 	ldaddal	w1, w1, [x0]
+ a13e758:	b4000155 	cbz	x21, a13e780 <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x160>
+ a13e75c:	910243e8 	add	x8, sp, #0x90
+ a13e760:	97faaf20 	bl	9fea3e0 <_ZN6Common20GetCurrentThreadNameB5cxx11Ev>
+ a13e764:	9100e2a0 	add	x0, x21, #0x38
+ a13e768:	39400000 	ldrb	w0, [x0]
+ a13e76c:	7100141f 	cmp	w0, #0x5
+ a13e770:	54000189 	b.ls	a13e7a0 <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x180>  // b.plast
+ a13e774:	910243e0 	add	x0, sp, #0x90
+ a13e778:	97fa0492 	bl	9fbf9c0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv>
+ a13e77c:	b4000076 	cbz	x22, a13e788 <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x168>
+ a13e780:	aa1603e0 	mov	x0, x22
+ a13e784:	97fa0467 	bl	9fbf920 <_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv>
+ a13e788:	97faae66 	bl	9fea120 <_Z16assert_fail_implv>
+ a13e78c:	a94607e0 	ldp	x0, x1, [sp, #96]
+ a13e790:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ a13e794:	a9407bfd 	ldp	x29, x30, [sp]
+ a13e798:	910b83ff 	add	sp, sp, #0x2e0
+ a13e79c:	d65f03c0 	ret
+ a13e7a0:	d0fff3e0 	adrp	x0, 9fbc000 <_Z7yyparsePN7glslang13TParseContextE+0x2ecc0>
+ a13e7a4:	d299bb83 	mov	x3, #0xcddc                	// #52700
+ a13e7a8:	a90153f3 	stp	x19, x20, [sp, #16]
+ a13e7ac:	912d8000 	add	x0, x0, #0xb60
+ a13e7b0:	910783f3 	add	x19, sp, #0x1e0
+ a13e7b4:	b00029c1 	adrp	x1, a677000 <_fini+0x692f0>
+ a13e7b8:	d2800005 	mov	x5, #0x0                   	// #0
+ a13e7bc:	f900efe0 	str	x0, [sp, #472]
+ a13e7c0:	d2801f40 	mov	x0, #0xfa                  	// #250
+ a13e7c4:	f2a01823 	movk	x3, #0xc1, lsl #16
+ a13e7c8:	910543e4 	add	x4, sp, #0x150
+ a13e7cc:	91060021 	add	x1, x1, #0x180
+ a13e7d0:	a9077fff 	stp	xzr, xzr, [sp, #112]
+ a13e7d4:	d2800542 	mov	x2, #0x2a                  	// #42
+ a13e7d8:	f900ebe0 	str	x0, [sp, #464]
+ a13e7dc:	900029c0 	adrp	x0, a676000 <_fini+0x682f0>
+ a13e7e0:	913ea000 	add	x0, x0, #0xfa8
+ a13e7e4:	b90083ff 	str	wzr, [sp, #128]
+ a13e7e8:	f90047ff 	str	xzr, [sp, #136]
+ a13e7ec:	f900abe0 	str	x0, [sp, #336]
+ a13e7f0:	900029c0 	adrp	x0, a676000 <_fini+0x682f0>
+ a13e7f4:	913ec000 	add	x0, x0, #0xfb0
+ a13e7f8:	a91c7ff3 	stp	x19, xzr, [sp, #448]
+ a13e7fc:	f900b3e0 	str	x0, [sp, #352]
+ a13e800:	d2800100 	mov	x0, #0x8                   	// #8
+ a13e804:	f900b7e0 	str	x0, [sp, #360]
+ a13e808:	f9404be0 	ldr	x0, [sp, #144]
+ a13e80c:	f900bbe0 	str	x0, [sp, #368]
+ a13e810:	f9404fe0 	ldr	x0, [sp, #152]
+ a13e814:	f900bfe0 	str	x0, [sp, #376]
+ a13e818:	d0002a80 	adrp	x0, a690000 <_fini+0x822f0>
+ a13e81c:	9112e800 	add	x0, x0, #0x4ba
+ a13e820:	f900c3e0 	str	x0, [sp, #384]
+ a13e824:	52800ee0 	mov	w0, #0x77                  	// #119
+ a13e828:	b90193e0 	str	w0, [sp, #400]
+ a13e82c:	d0002a80 	adrp	x0, a690000 <_fini+0x822f0>
+ a13e830:	9114c000 	add	x0, x0, #0x530
+ a13e834:	f900d3e0 	str	x0, [sp, #416]
+ a13e838:	910703e0 	add	x0, sp, #0x1c0
+ a13e83c:	97fa5df1 	bl	9fd6000 <_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE>
+ a13e840:	a9400aa3 	ldp	x3, x2, [x21]
+ a13e844:	9101c3e1 	add	x1, sp, #0x70
+ a13e848:	528000a4 	mov	w4, #0x5                   	// #5
+ a13e84c:	910543e0 	add	x0, sp, #0x150
+ a13e850:	a95c17e6 	ldp	x6, x5, [sp, #448]
+ a13e854:	97fa6bbb 	bl	9fd9740 <_ZN6spdlog7details7log_msgC1ERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelES8_>
+ a13e858:	aa1503e0 	mov	x0, x21
+ a13e85c:	910543e1 	add	x1, sp, #0x150
+ a13e860:	97f9ffb0 	bl	9fbe720 <_ZN6spdlog6logger8sink_it_ERKNS_7details7log_msgE>
+ a13e864:	f940e3e0 	ldr	x0, [sp, #448]
+ a13e868:	eb13001f 	cmp	x0, x19
+ a13e86c:	540000c0 	b.eq	a13e884 <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x264>  // b.none
+ a13e870:	9411f9ac 	bl	a5bcf20 <free>
+ a13e874:	a94153f3 	ldp	x19, x20, [sp, #16]
+ a13e878:	17ffffbf 	b	a13e774 <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x154>
+ a13e87c:	b5fff701 	cbnz	x1, a13e75c <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x13c>
+ a13e880:	17ffffc2 	b	a13e788 <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x168>
+ a13e884:	a94153f3 	ldp	x19, x20, [sp, #16]
+ a13e888:	17ffffbb 	b	a13e774 <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x154>
+ a13e88c:	a90153f3 	stp	x19, x20, [sp, #16]
+ a13e890:	aa0003f3 	mov	x19, x0
+ a13e894:	aa1603e0 	mov	x0, x22
+ a13e898:	a90363f7 	stp	x23, x24, [sp, #48]
+ a13e89c:	f90023f9 	str	x25, [sp, #64]
+ a13e8a0:	b4000056 	cbz	x22, a13e8a8 <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x288>
+ a13e8a4:	97fa041f 	bl	9fbf920 <_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv>
+ a13e8a8:	aa1303e0 	mov	x0, x19
+ a13e8ac:	94126b8d 	bl	a5d96e0 <_Unwind_Resume>
+ a13e8b0:	aa0003e2 	mov	x2, x0
+ a13e8b4:	f940e3e0 	ldr	x0, [sp, #448]
+ a13e8b8:	eb13001f 	cmp	x0, x19
+ a13e8bc:	54000080 	b.eq	a13e8cc <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x2ac>  // b.none
+ a13e8c0:	a90507e2 	stp	x2, x1, [sp, #80]
+ a13e8c4:	9411f997 	bl	a5bcf20 <free>
+ a13e8c8:	a94507e2 	ldp	x2, x1, [sp, #80]
+ a13e8cc:	aa0203e0 	mov	x0, x2
+ a13e8d0:	f100043f 	cmp	x1, #0x1
+ a13e8d4:	54000141 	b.ne	a13e8fc <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x2dc>  // b.any
+ a13e8d8:	94102982 	bl	a548ee0 <__cxa_begin_catch>
+ a13e8dc:	aa0003e3 	mov	x3, x0
+ a13e8e0:	9101c3e2 	add	x2, sp, #0x70
+ a13e8e4:	aa1503e1 	mov	x1, x21
+ a13e8e8:	910102a0 	add	x0, x21, #0x40
+ a13e8ec:	97fa6bfd 	bl	9fd98e0 <_ZN6spdlog7details10err_helper9handle_exERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS_10source_locERKSt9exception>
+ a13e8f0:	941029a4 	bl	a548f80 <__cxa_end_catch>
+ a13e8f4:	a94153f3 	ldp	x19, x20, [sp, #16]
+ a13e8f8:	17ffff9f 	b	a13e774 <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x154>
+ a13e8fc:	94102979 	bl	a548ee0 <__cxa_begin_catch>
+ a13e900:	9101c3e2 	add	x2, sp, #0x70
+ a13e904:	aa1503e1 	mov	x1, x21
+ a13e908:	910102a0 	add	x0, x21, #0x40
+ a13e90c:	97fa6d6d 	bl	9fd9ec0 <_ZN6spdlog7details10err_helper17handle_unknown_exERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS_10source_locE>
+ a13e910:	9410299c 	bl	a548f80 <__cxa_end_catch>
+ a13e914:	a94153f3 	ldp	x19, x20, [sp, #16]
+ a13e918:	17ffff97 	b	a13e774 <_ZN9VideoCore11TileManager16GetScratchBufferEj+0x154>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

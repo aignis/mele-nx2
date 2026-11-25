@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "adaptive_policy_in_create": true,
+  "adaptive_resolve": "_ZN9VideoCore11BufferCache15ResolveOverlapsEmj",
+  "no_t198_symbols": true,
+  "scheduler_member_unchanged": true,
+  "changed_members": [
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__buffer_cache__buffer.cpp.o"
+  ]
+}

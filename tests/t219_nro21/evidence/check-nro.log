@@ -1,0 +1,22 @@
+== /home/icasula/e2-t219-nro21/runtime/switch/21-ME1-19-adaptive-growth.nro ==
+  PASS  nro           NRO0 magic + HOMEBREW preamble present (182026296 bytes)
+  PASS  sysregs       no disallowed MRS/MSR in aligned text words (data may be embedded)
+  PASS  elf type      DF_1_PIE set (flags_1=0x8000001) - PIE
+  PASS  relr          DT_RELR=0xa60e028 DT_RELRSZ=30224 bytes
+  SKIP  cpu           CPU attributes are not readable in a stripped NRO; check the matching .elf
+  PASS  libounce      OUN0 present, platform=2 (Switch 2)
+  SKIP  kaihen        no kaihen marker in stripped NRO (kaihen is code-only); verify -lkaihen in the matching .elf
+  PASS  nacp title    'me1-sw2 full lifted corpus'
+  PASS  nacp author   'me1-sw2'
+  PASS  nacp version  '1.0'
+
+== /home/icasula/e2-t219-nro21/runtime/switch/build-21-ME1-19-adaptive-growth/21-ME1-19-adaptive-growth-nx2.elf ==
+  PASS  elf machine   AArch64 (183)
+  PASS  elf type      ET_DYN (3) - PIE
+  PASS  relr          DT_RELR=0xa60e028 DT_RELRSZ=30224 bytes, section .relr.dyn
+  PASS  cpu           found cortex-a78c (cortex names: cortex-a53, cortex-a57, cortex-a78c)
+  PASS  libounce      symbol '__ounce_platform' present (7 ounce* symbols)
+  SKIP  kaihen        no kaihen symbols and no kaiHEN JIT references - does not use the JIT, -lkaihen not required
+  SKIP  nacp          NACP lives in the NRO (--nacp=); check the built .nro
+
+RESULT: PASS

@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "scope": "cross-TU real session diagnostics; controlled abort",
+  "log": "/home/icasula/e2-t219-nro21/out/t219/trace-test/session/00000000000000000000000000000209/00000000000000010000000000000002/t8-buffer.log"
+}

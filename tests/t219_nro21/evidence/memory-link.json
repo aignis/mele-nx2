@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "required": [
+    "t196_init",
+    "t196_lifetime",
+    "t196_range",
+    "t196_vma_end.part.0",
+    "t196_wrap_allocate"
+  ],
+  "merge_function": "_ZN9VideoCore11BufferCache12CreateBufferEmj",
+  "allocator_references": {
+    "src__video_core__buffer_cache__buffer.cpp.o": [],
+    "src__video_core__buffer_cache__buffer_cache.cpp.o": [
+      "t196_lifetime",
+      "t196_range"
+    ]
+  },
+  "allocation_function": "_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo",
+  "vma_begin_inlined": true,
+  "vma_end_optimized_symbol": "t196_vma_end.part.0",
+  "gc_policy_changed": false
+}

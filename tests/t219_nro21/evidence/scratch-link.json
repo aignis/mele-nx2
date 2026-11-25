@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "symbol": "_ZN9VideoCore11TileManager16GetScratchBufferEj",
+  "call": "lift_session_buffer_failure",
+  "changed_archive_members": [
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__buffer_cache__buffer.cpp.o"
+  ],
+  "inherited_archive_members": 183,
+  "session_object_sha256": "01b5fbeb4ffbed47f6869abc192ff386ae397f6328dd0260471ac79df1279674"
+}
