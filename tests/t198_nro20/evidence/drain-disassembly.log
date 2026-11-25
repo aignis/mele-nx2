@@ -1,0 +1,79 @@
+
+/home/icasula/e2-t198-nro20/runtime/switch/build-20-ME1-19-prealloc-drain/20-ME1-19-prealloc-drain-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a09ea00 <_ZN4T19813BeforeReserveIN6Vulkan9SchedulerEEEvRT_>:
+ a09ea00:	b0012f07 	adrp	x7, c67f000 <_ZZN6Shader7Backend5SPIRV12_GLOBAL__N_1L20SetupDenormFlushModeERNS1_11EmitContextERKNS_7ProfileERKNS_11RuntimeInfoEN5Sirit2IdEE6logged_1>
+ a09ea04:	a9b57bfd 	stp	x29, x30, [sp, #-176]!
+ a09ea08:	910003fd 	mov	x29, sp
+ a09ea0c:	910280e1 	add	x1, x7, #0xa0
+ a09ea10:	c8dffc21 	ldar	x1, [x1]
+ a09ea14:	b0012f06 	adrp	x6, c67f000 <_ZZN6Shader7Backend5SPIRV12_GLOBAL__N_1L20SetupDenormFlushModeERNS1_11EmitContextERKNS_7ProfileERKNS_11RuntimeInfoEN5Sirit2IdEE6logged_1>
+ a09ea18:	f9003be1 	str	x1, [sp, #112]
+ a09ea1c:	910260c1 	add	x1, x6, #0x98
+ a09ea20:	c8dffc21 	ldar	x1, [x1]
+ a09ea24:	b0012f05 	adrp	x5, c67f000 <_ZZN6Shader7Backend5SPIRV12_GLOBAL__N_1L20SetupDenormFlushModeERNS1_11EmitContextERKNS_7ProfileERKNS_11RuntimeInfoEN5Sirit2IdEE6logged_1>
+ a09ea28:	f9003fe1 	str	x1, [sp, #120]
+ a09ea2c:	910240a1 	add	x1, x5, #0x90
+ a09ea30:	c8dffc21 	ldar	x1, [x1]
+ a09ea34:	b0012f03 	adrp	x3, c67f000 <_ZZN6Shader7Backend5SPIRV12_GLOBAL__N_1L20SetupDenormFlushModeERNS1_11EmitContextERKNS_7ProfileERKNS_11RuntimeInfoEN5Sirit2IdEE6logged_1>
+ a09ea38:	f90043e1 	str	x1, [sp, #128]
+ a09ea3c:	91022061 	add	x1, x3, #0x88
+ a09ea40:	c8dffc21 	ldar	x1, [x1]
+ a09ea44:	f90047e1 	str	x1, [sp, #136]
+ a09ea48:	9100e001 	add	x1, x0, #0x38
+ a09ea4c:	f8bfc028 	ldapr	x8, [x1]
+ a09ea50:	9100c002 	add	x2, x0, #0x30
+ a09ea54:	f8bfc041 	ldapr	x1, [x2]
+ a09ea58:	b0012f04 	adrp	x4, c67f000 <_ZZN6Shader7Backend5SPIRV12_GLOBAL__N_1L20SetupDenormFlushModeERNS1_11EmitContextERKNS_7ProfileERKNS_11RuntimeInfoEN5Sirit2IdEE6logged_1>
+ a09ea5c:	9102a084 	add	x4, x4, #0xa8
+ a09ea60:	88dffc84 	ldar	w4, [x4]
+ a09ea64:	7100009f 	cmp	w4, #0x0
+ a09ea68:	1a9f07e4 	cset	w4, ne	// ne = any
+ a09ea6c:	540003a0 	b.eq	a09eae0 <_ZN4T19813BeforeReserveIN6Vulkan9SchedulerEEEvRT_+0xe0>  // b.none
+ a09ea70:	f8bfc042 	ldapr	x2, [x2]
+ a09ea74:	910280e7 	add	x7, x7, #0xa0
+ a09ea78:	c8dffce0 	ldar	x0, [x7]
+ a09ea7c:	910260c6 	add	x6, x6, #0x98
+ a09ea80:	f9004be0 	str	x0, [sp, #144]
+ a09ea84:	c8dffcc0 	ldar	x0, [x6]
+ a09ea88:	910240a5 	add	x5, x5, #0x90
+ a09ea8c:	f9004fe0 	str	x0, [sp, #152]
+ a09ea90:	c8dffca0 	ldar	x0, [x5]
+ a09ea94:	91022063 	add	x3, x3, #0x88
+ a09ea98:	f90053e0 	str	x0, [sp, #160]
+ a09ea9c:	c8dffc60 	ldar	x0, [x3]
+ a09eaa0:	3dc01fff 	ldr	q31, [sp, #112]
+ a09eaa4:	910143e5 	add	x5, sp, #0x50
+ a09eaa8:	9100c3e6 	add	x6, sp, #0x30
+ a09eaac:	f90057e0 	str	x0, [sp, #168]
+ a09eab0:	52800023 	mov	w3, #0x1                   	// #1
+ a09eab4:	aa0803e0 	mov	x0, x8
+ a09eab8:	3d8017ff 	str	q31, [sp, #80]
+ a09eabc:	3dc023ff 	ldr	q31, [sp, #128]
+ a09eac0:	3d8004bf 	str	q31, [x5, #16]
+ a09eac4:	3dc027ff 	ldr	q31, [sp, #144]
+ a09eac8:	3d800fff 	str	q31, [sp, #48]
+ a09eacc:	3dc02bff 	ldr	q31, [sp, #160]
+ a09ead0:	3d8004df 	str	q31, [x6, #16]
+ a09ead4:	94006f1b 	bl	a0ba740 <t198_drain_record>
+ a09ead8:	a8cb7bfd 	ldp	x29, x30, [sp], #176
+ a09eadc:	d65f03c0 	ret
+ a09eae0:	b90017e4 	str	w4, [sp, #20]
+ a09eae4:	a90187e2 	stp	x2, x1, [sp, #24]
+ a09eae8:	f90017e8 	str	x8, [sp, #40]
+ a09eaec:	940119ed 	bl	a0e52a0 <_ZN6Vulkan9Scheduler20PopPendingOperationsEv>
+ a09eaf0:	f94017e8 	ldr	x8, [sp, #40]
+ a09eaf4:	b0012f05 	adrp	x5, c67f000 <_ZZN6Shader7Backend5SPIRV12_GLOBAL__N_1L20SetupDenormFlushModeERNS1_11EmitContextERKNS_7ProfileERKNS_11RuntimeInfoEN5Sirit2IdEE6logged_1>
+ a09eaf8:	b0012f06 	adrp	x6, c67f000 <_ZZN6Shader7Backend5SPIRV12_GLOBAL__N_1L20SetupDenormFlushModeERNS1_11EmitContextERKNS_7ProfileERKNS_11RuntimeInfoEN5Sirit2IdEE6logged_1>
+ a09eafc:	a94187e2 	ldp	x2, x1, [sp, #24]
+ a09eb00:	b0012f07 	adrp	x7, c67f000 <_ZZN6Shader7Backend5SPIRV12_GLOBAL__N_1L20SetupDenormFlushModeERNS1_11EmitContextERKNS_7ProfileERKNS_11RuntimeInfoEN5Sirit2IdEE6logged_1>
+ a09eb04:	b0012f03 	adrp	x3, c67f000 <_ZZN6Shader7Backend5SPIRV12_GLOBAL__N_1L20SetupDenormFlushModeERNS1_11EmitContextERKNS_7ProfileERKNS_11RuntimeInfoEN5Sirit2IdEE6logged_1>
+ a09eb08:	b94017e4 	ldr	w4, [sp, #20]
+ a09eb0c:	17ffffd9 	b	a09ea70 <_ZN4T19813BeforeReserveIN6Vulkan9SchedulerEEEvRT_+0x70>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

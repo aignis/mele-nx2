@@ -1,0 +1,37 @@
+{
+  "task": "T198",
+  "composition_task": "NRO20",
+  "status": "READY_FOR_FTP",
+  "target": "20-ME1-19-prealloc-drain",
+  "branch": "e2/t198-nro20",
+  "base": "f5e12abc7eff12d49e448d872f2f0caa66a77944",
+  "composition18": "141739c485f29545261988d3dfaafb9ce1d4dd9c",
+  "scratch_source": "f0ca4ba93f8d72e1968a6922a5378a35e05a3e24",
+  "cache_source": "86aa287d89aa8b2e0e933dba29b34210d2f7ffad",
+  "memory_source": "a2419784d5660d8db5d7f85b4f260ac76db2f7cc",
+  "build_id": "d676f57eefd64d7cb348612f127960c5",
+  "nro": {
+    "path": "/home/icasula/e2-t198-nro20/dist/20-ME1-19-prealloc-drain.nro",
+    "bytes": 182026296,
+    "sha256": "7212867f5942342e8380b5fcb9b2ffd9c6132f5199eac74dafa21deb1b345c92"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t198-nro20/runtime/switch/build-20-ME1-19-prealloc-drain/20-ME1-19-prealloc-drain-nx2.elf",
+    "sha256": "d27989d5e253016f2a65f4ead369217289237a45d9bbff676fdbd97a90552737"
+  },
+  "gates": {
+    "check_nro": "PASS",
+    "isa": "PASS:0 prohibited;25 inherited observations match14",
+    "instrumented_scratch_call": "PASS",
+    "cache_link": "PASS",
+    "memory_fusion_allocation": "PASS",
+    "prealloc_drain": "PASS: completed retirements only; no active eviction",
+    "brief_test": "T198 native Vulkan six cases PASS; completed queue drain, reentrancy, real free credits, budget and copy/reuse; Horizon pending"
+  },
+  "composition19": "313d3753c09c6774435b426213eb1847ab08fcd0",
+  "drain_source": "de00422eb70888014ecc67f2441a9b329e4cc579",
+  "horizon": "PENDING",
+  "ftp": "PENDING E4",
+  "seeds": "Not requested",
+  "renderer_library_sha256": "ca36d01ff0a72a251b6c48912a47a64743e5584220ee59642b67f13ab47a577f"
+}

@@ -1,0 +1,15 @@
+[
+  "python3",
+  "-B",
+  "/home/icasula/e2-t198-nro20/scripts/t198_build_library.py",
+  "--source",
+  "/home/icasula/e2-t200-nro19/out/t200/library/overlay",
+  "--scheduler-source",
+  "/home/icasula/e2-t180-nro18/out/t180/overlay",
+  "--commands",
+  "/home/icasula/e2-t180-nro18/out/t180/commands.json",
+  "--archive",
+  "/home/icasula/e2-t180-nro18/out/t180/libshadps4_videocore_sw2.a",
+  "--output",
+  "/home/icasula/e2-t198-nro20/out/t198/library20"
+]

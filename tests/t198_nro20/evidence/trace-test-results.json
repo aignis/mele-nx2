@@ -1,0 +1,71 @@
+{
+  "scope": "native Vulkan fixture; exact queue/DeleteBuffer bodies; no guest replay or active eviction",
+  "cases": [
+    {
+      "enabled": 0,
+      "budget": 5242880,
+      "completed": 1,
+      "returned": 0,
+      "peak": 4194304,
+      "reserve": 0,
+      "contents": 1,
+      "nested": 1,
+      "errors": 0
+    },
+    {
+      "enabled": 1,
+      "budget": 5242880,
+      "completed": 1,
+      "returned": 1048576,
+      "peak": 3145728,
+      "reserve": 0,
+      "contents": 1,
+      "nested": 1,
+      "errors": 0
+    },
+    {
+      "enabled": 0,
+      "budget": 4194304,
+      "completed": 1,
+      "returned": 0,
+      "peak": 2097152,
+      "reserve": -2,
+      "contents": 1,
+      "nested": 1,
+      "errors": 0
+    },
+    {
+      "enabled": 1,
+      "budget": 4194304,
+      "completed": 1,
+      "returned": 1048576,
+      "peak": 3145728,
+      "reserve": 0,
+      "contents": 1,
+      "nested": 1,
+      "errors": 0
+    },
+    {
+      "enabled": 1,
+      "budget": 4194304,
+      "completed": 0,
+      "returned": 0,
+      "peak": 2097152,
+      "reserve": -2,
+      "contents": 1,
+      "nested": 1,
+      "errors": 0
+    },
+    {
+      "enabled": 1,
+      "budget": 4194304,
+      "completed": 2,
+      "returned": 0,
+      "peak": 3145728,
+      "reserve": 0,
+      "contents": 1,
+      "nested": 1,
+      "errors": 0
+    }
+  ]
+}
