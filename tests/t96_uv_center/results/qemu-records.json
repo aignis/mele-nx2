@@ -1,0 +1,193 @@
+[
+  {
+    "kind": "candidate-entry",
+    "call_id": 1,
+    "instance": "0x12b00a00",
+    "gpu_context": "0x12a73018",
+    "FrameNum": 2,
+    "LastFrameNum": 1,
+    "block": 303,
+    "count": 16,
+    "fields": [
+      "0x59fbf400"
+    ],
+    "source": "0x6bffa28",
+    "flags": 32768,
+    "next_packet": "0x12b3b7d8",
+    "source_dwords": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "seq": 1
+  },
+  {
+    "kind": "store-execution",
+    "call_id": 1,
+    "instance": "0x12b00a00",
+    "block": 303,
+    "address": "0x59fc19e0",
+    "width": 16,
+    "old": "00000000000000000000000000000000",
+    "new": "00e000e000e000e000e000e000e000e0",
+    "seq": 2
+  },
+  {
+    "kind": "store-execution",
+    "call_id": 1,
+    "instance": "0x12b00a00",
+    "block": 303,
+    "address": "0x59fc19f0",
+    "width": 16,
+    "old": "00000000000000000000000000000000",
+    "new": "00e000e000e000e000e000e000e000e0",
+    "seq": 3
+  },
+  {
+    "kind": "candidate-entry",
+    "call_id": 2,
+    "instance": "0x12b00a00",
+    "gpu_context": "0x12a73018",
+    "FrameNum": 2,
+    "LastFrameNum": 1,
+    "block": 303,
+    "count": 4,
+    "fields": [
+      "0x59fe31c0"
+    ],
+    "source": "0x6bfe1c8",
+    "flags": 32768,
+    "next_packet": "0x12b3b7d8",
+    "source_dwords": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "seq": 4
+  },
+  {
+    "kind": "store-execution",
+    "call_id": 2,
+    "instance": "0x12b00a00",
+    "block": 303,
+    "address": "0x59fe3b38",
+    "width": 2,
+    "old": "0000",
+    "new": "00e0",
+    "seq": 5
+  },
+  {
+    "kind": "store-execution",
+    "call_id": 2,
+    "instance": "0x12b00a00",
+    "block": 303,
+    "address": "0x59fe3b3a",
+    "width": 2,
+    "old": "0000",
+    "new": "00e0",
+    "seq": 6
+  },
+  {
+    "kind": "store-execution",
+    "call_id": 2,
+    "instance": "0x12b00a00",
+    "block": 303,
+    "address": "0x59fe3b3c",
+    "width": 2,
+    "old": "0000",
+    "new": "00e0",
+    "seq": 7
+  },
+  {
+    "kind": "store-execution",
+    "call_id": 2,
+    "instance": "0x12b00a00",
+    "block": 303,
+    "address": "0x59fe3b3e",
+    "width": 2,
+    "old": "0000",
+    "new": "00e0",
+    "seq": 8
+  },
+  {
+    "kind": "candidate-entry",
+    "call_id": 3,
+    "instance": "0x12b00a00",
+    "gpu_context": "0x12a73018",
+    "FrameNum": 2,
+    "LastFrameNum": 1,
+    "block": 303,
+    "count": 4,
+    "fields": [
+      "0x59fec130"
+    ],
+    "source": "0x6bfe1c8",
+    "flags": 32768,
+    "next_packet": "0x12b3b7d8",
+    "source_dwords": [
+      4294967291,
+      0,
+      0,
+      0
+    ],
+    "seq": 9
+  },
+  {
+    "kind": "store-execution",
+    "call_id": 3,
+    "instance": "0x12b00a00",
+    "block": 303,
+    "address": "0x59fecaa8",
+    "width": 2,
+    "old": "0000",
+    "new": "fbff",
+    "seq": 10
+  },
+  {
+    "kind": "store-execution",
+    "call_id": 3,
+    "instance": "0x12b00a00",
+    "block": 303,
+    "address": "0x59fecaaa",
+    "width": 2,
+    "old": "0000",
+    "new": "00e0",
+    "seq": 11
+  },
+  {
+    "kind": "store-execution",
+    "call_id": 3,
+    "instance": "0x12b00a00",
+    "block": 303,
+    "address": "0x59fecaac",
+    "width": 2,
+    "old": "0000",
+    "new": "00e0",
+    "seq": 12
+  },
+  {
+    "kind": "store-execution",
+    "call_id": 3,
+    "instance": "0x12b00a00",
+    "block": 303,
+    "address": "0x59fecaae",
+    "width": 2,
+    "old": "0000",
+    "new": "00e0",
+    "seq": 13
+  }
+]

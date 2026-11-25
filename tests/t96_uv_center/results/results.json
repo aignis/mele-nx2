@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "baseline": {
+    "sha256": "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881",
+    "bytes": 8294400,
+    "same_as_T77": true
+  },
+  "center303": [
+    {
+      "output_channel": "V",
+      "texture_channel": 0,
+      "producer_lane": 3,
+      "metadata_index_u16": 1215,
+      "metadata_guest": "0x59fe3b3e",
+      "LDS_metadata_index_u32": 531,
+      "raw_u16": 57344,
+      "low13": 0,
+      "center_weighted": 4,
+      "center_shifted": 0,
+      "center_clamped": 0,
+      "neighbors": [
+        {
+          "index_u16": 1214,
+          "guest": "0x59fe3b3c",
+          "raw_u16": 57344,
+          "low13": 0,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 1218,
+          "guest": "0x59fe3b44",
+          "raw_u16": 57344,
+          "low13": 0,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 1572,
+          "guest": "0x59fe3e08",
+          "raw_u16": 24576,
+          "low13": 0,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 1212,
+          "guest": "0x59fe3b38",
+          "raw_u16": 57344,
+          "low13": 0,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 1576,
+          "guest": "0x59fe3e10",
+          "raw_u16": 24576,
+          "low13": 0,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 1216,
+          "guest": "0x59fe3b40",
+          "raw_u16": 57344,
+          "low13": 0,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 1573,
+          "guest": "0x59fe3e0a",
+          "raw_u16": 24576,
+          "low13": 0,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 1213,
+          "guest": "0x59fe3b3a",
+          "raw_u16": 57344,
+          "low13": 0,
+          "selected_low13": 0
+        }
+      ]
+    },
+    {
+      "output_channel": "U",
+      "texture_channel": 1,
+      "producer_lane": 7,
+      "metadata_index_u16": 19575,
+      "metadata_guest": "0x59fecaae",
+      "LDS_metadata_index_u32": 535,
+      "raw_u16": 57344,
+      "low13": 0,
+      "center_weighted": 4,
+      "center_shifted": 0,
+      "center_clamped": 0,
+      "neighbors": [
+        {
+          "index_u16": 19574,
+          "guest": "0x59fecaac",
+          "raw_u16": 57344,
+          "low13": 0,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 19578,
+          "guest": "0x59fecab4",
+          "raw_u16": 57344,
+          "low13": 0,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 19932,
+          "guest": "0x59fecd78",
+          "raw_u16": 32760,
+          "low13": 8184,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 19572,
+          "guest": "0x59fecaa8",
+          "raw_u16": 57344,
+          "low13": 0,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 19936,
+          "guest": "0x59fecd80",
+          "raw_u16": 32760,
+          "low13": 8184,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 19576,
+          "guest": "0x59fecab0",
+          "raw_u16": 57344,
+          "low13": 0,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 19933,
+          "guest": "0x59fecd7a",
+          "raw_u16": 32760,
+          "low13": 8184,
+          "selected_low13": 0
+        },
+        {
+          "index_u16": 19573,
+          "guest": "0x59fecaaa",
+          "raw_u16": 57344,
+          "low13": 0,
+          "selected_low13": 0
+        }
+      ]
+    }
+  ],
+  "control302": {
+    "center_chroma": [
+      520,
+      56
+    ],
+    "V": 131,
+    "U": 120,
+    "whole_16x16_unchanged": true
+  },
+  "minus5": {
+    "guest": "0x59fecaa8",
+    "initial_u16": 65531,
+    "signed_low13": -5,
+    "retained_T88_stages": [
+      {
+        "snapshot": "d10-input1-59fe31c0.bin",
+        "selected_u16": 65531
+      },
+      {
+        "snapshot": "d10-postinput1-59fe31c0.bin",
+        "selected_u16": 65531
+      },
+      {
+        "snapshot": "d11-input1-59fbf400.bin",
+        "selected_u16": 65531
+      },
+      {
+        "snapshot": "d11-postinput1-59fbf400.bin",
+        "selected_u16": 57344
+      },
+      {
+        "snapshot": "d13-input1-59fe31c0.bin",
+        "selected_u16": 57344
+      }
+    ],
+    "T77_pred13_u16": 57344,
+    "note": "Retained T88 has readback drift; exact current center dependency uses original-preserving T96 input and gated probes."
+  },
+  "probe_count": 37,
+  "all_probe_previous_d10_and_control302_unchanged": true
+}

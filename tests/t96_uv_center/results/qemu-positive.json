@@ -1,0 +1,190 @@
+[
+  {
+    "seq": 2,
+    "call_id": 1,
+    "instance": "0x12b00a00",
+    "FrameNum": 2,
+    "LastFrameNum": 1,
+    "block": 303,
+    "address": "0x59fc19e0",
+    "source_dwords": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "written_u16": [
+      57344,
+      57344,
+      57344,
+      57344,
+      57344,
+      57344,
+      57344,
+      57344
+    ],
+    "same_value": false
+  },
+  {
+    "seq": 3,
+    "call_id": 1,
+    "instance": "0x12b00a00",
+    "FrameNum": 2,
+    "LastFrameNum": 1,
+    "block": 303,
+    "address": "0x59fc19f0",
+    "source_dwords": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "written_u16": [
+      57344,
+      57344,
+      57344,
+      57344,
+      57344,
+      57344,
+      57344,
+      57344
+    ],
+    "same_value": false
+  },
+  {
+    "seq": 5,
+    "call_id": 2,
+    "instance": "0x12b00a00",
+    "FrameNum": 2,
+    "LastFrameNum": 1,
+    "block": 303,
+    "address": "0x59fe3b38",
+    "source_dwords": [
+      0
+    ],
+    "written_u16": [
+      57344
+    ],
+    "same_value": false
+  },
+  {
+    "seq": 6,
+    "call_id": 2,
+    "instance": "0x12b00a00",
+    "FrameNum": 2,
+    "LastFrameNum": 1,
+    "block": 303,
+    "address": "0x59fe3b3a",
+    "source_dwords": [
+      0
+    ],
+    "written_u16": [
+      57344
+    ],
+    "same_value": false
+  },
+  {
+    "seq": 7,
+    "call_id": 2,
+    "instance": "0x12b00a00",
+    "FrameNum": 2,
+    "LastFrameNum": 1,
+    "block": 303,
+    "address": "0x59fe3b3c",
+    "source_dwords": [
+      0
+    ],
+    "written_u16": [
+      57344
+    ],
+    "same_value": false
+  },
+  {
+    "seq": 8,
+    "call_id": 2,
+    "instance": "0x12b00a00",
+    "FrameNum": 2,
+    "LastFrameNum": 1,
+    "block": 303,
+    "address": "0x59fe3b3e",
+    "source_dwords": [
+      0
+    ],
+    "written_u16": [
+      57344
+    ],
+    "same_value": false
+  },
+  {
+    "seq": 10,
+    "call_id": 3,
+    "instance": "0x12b00a00",
+    "FrameNum": 2,
+    "LastFrameNum": 1,
+    "block": 303,
+    "address": "0x59fecaa8",
+    "source_dwords": [
+      4294967291
+    ],
+    "written_u16": [
+      65531
+    ],
+    "same_value": false
+  },
+  {
+    "seq": 11,
+    "call_id": 3,
+    "instance": "0x12b00a00",
+    "FrameNum": 2,
+    "LastFrameNum": 1,
+    "block": 303,
+    "address": "0x59fecaaa",
+    "source_dwords": [
+      0
+    ],
+    "written_u16": [
+      57344
+    ],
+    "same_value": false
+  },
+  {
+    "seq": 12,
+    "call_id": 3,
+    "instance": "0x12b00a00",
+    "FrameNum": 2,
+    "LastFrameNum": 1,
+    "block": 303,
+    "address": "0x59fecaac",
+    "source_dwords": [
+      0
+    ],
+    "written_u16": [
+      57344
+    ],
+    "same_value": false
+  },
+  {
+    "seq": 13,
+    "call_id": 3,
+    "instance": "0x12b00a00",
+    "FrameNum": 2,
+    "LastFrameNum": 1,
+    "block": 303,
+    "address": "0x59fecaae",
+    "source_dwords": [
+      0
+    ],
+    "written_u16": [
+      57344
+    ],
+    "same_value": false
+  }
+]

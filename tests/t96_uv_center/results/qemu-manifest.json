@@ -1,0 +1,23 @@
+{
+  "gdb.log": {
+    "path": "/home/icasula/e3-t96-qemu-r3/gdb.log",
+    "sha256": "4340b876c2ff9a40934d7c0cbc38e90d11270050f0ed397efe59401093b3aa31"
+  },
+  "qemu.log": {
+    "path": "/home/icasula/e3-t96-qemu-r3/qemu.log",
+    "sha256": "07ef8d9a9b9611094cfc95a89099ec3eb7a7d2db3344f1c1b572b35ccfefffb0"
+  },
+  "command.json": {
+    "path": "/home/icasula/e3-t96-qemu-r3/command.json",
+    "sha256": "e8ae4d8af2e48edcb7d23314f96fbf154435c1a2b06f3531046ce6715a247aeb"
+  },
+  "process.json": {
+    "path": "/home/icasula/e3-t96-qemu-r3/process.json",
+    "sha256": "314cca6480407372324429676d00a2d9c5d47253ec904ceb32e1166ea78bb948"
+  },
+  "termination": "controlled after three complete block303 source/store observations; GDB SIGTERM, QEMU runner cleanup",
+  "QEMU_reserved": true,
+  "reservation_released_to": "E1 T95",
+  "block302": "No selected 604f60 invocation logged before stop; PC control302 complete and unchanged. No CPU store is inferred for302.",
+  "positive_store_count": 10
+}
