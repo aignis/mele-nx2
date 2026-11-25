@@ -1,0 +1,256 @@
+OpLoad %u32vec3_id %gl_LocalInvocationID
+        %177 = OpCompositeExtract %u32_id %176 0
+        %178 = OpLoad %u32vec3_id %gl_WorkGroupID
+        %179 = OpCompositeExtract %u32_id %178 0
+        %180 = OpLoad %u32vec3_id %gl_WorkGroupID
+        %181 = OpCompositeExtract %u32_id %180 1
+        %182 = OpIAdd %u32_id %u32_id_2 %buf0_dword_off
+        %183 = OpAccessChain %_ptr_StorageBuffer_u32_id %ssbo_1 %u32_id_0 %182
+        %184 = OpLoad %u32_id %183
+        %185 = OpIMul %u32_id %184 %181
+        %186 = OpIAdd %u32_id %179 %185
+        %188 = OpShiftLeftLogical %u32_id %186 %u32_id_4
+        %189 = OpIAdd %u32_id %188 %buf1_word_off
+        %190 = OpAccessChain %_ptr_StorageBuffer_u16_id %ssbo_2_1 %u32_id_0 %189
+        %191 = OpLoad %u16_id %190
+        %192 = OpUConvert %u32_id %191
+        %193 = OpBitFieldSExtract %u32_id %192 %u32_id_0 %u32_id_16
+        %194 = OpBitFieldSExtract %u32_id %192 %u32_id_16 %u32_id_16
+        %195 = OpCompositeConstruct %u32vec2_id %193 %194
+        %196 = OpBitcast %f32vec2_id %195
+        %197 = OpCompositeExtract %f32_id %196 0
+        %198 = OpCompositeConstruct %f32vec4_id %197 %f32_id_0 %f32_id_0 %f32_id_0
+        %201 = OpVectorShuffle %f32vec4_id %200 %198 4 0 0 0
+        %202 = OpCompositeExtract %f32_id %201 0
+        %203 = OpBitcast %u32_id %202
+        %204 = OpSGreaterThan %bool_id %u32_id_0 %203
+               OpSelectionMerge %149 None
+               OpBranchConditional %204 %97 %149
+         %97 = OpLabel
+        %205 = OpIAdd %u32_id %186 %buf2_dword_off
+        %206 = OpAccessChain %_ptr_StorageBuffer_f32_id %ssbo_3_0 %u32_id_0 %205
+        %207 = OpLoad %f32_id %206
+        %208 = OpCompositeConstruct %f32vec4_id %207 %f32_id_0 %f32_id_0 %f32_id_0
+        %209 = OpVectorShuffle %f32vec4_id %200 %208 4 0 0 0
+        %210 = OpCompositeExtract %f32_id %209 0
+        %211 = OpBitcast %u32_id %210
+        %212 = OpINotEqual %bool_id %u32_id_0 %211
+        %213 = OpShiftLeftLogical %u32_id %211 %u32_id_1
+               OpSelectionMerge %99 None
+               OpBranchConditional %212 %98 %99
+         %98 = OpLabel
+        %214 = OpShiftRightLogical %u32_id %213 %u32_id_1
+        %215 = OpIAdd %u32_id %213 %u32_id_2
+        %216 = OpIAdd %u32_id %214 %buf2_dword_off
+        %217 = OpAccessChain %_ptr_StorageBuffer_f32_id %ssbo_3_0 %u32_id_0 %216
+        %218 = OpLoad %f32_id %217
+        %219 = OpCompositeConstruct %f32vec4_id %218 %f32_id_0 %f32_id_0 %f32_id_0
+        %220 = OpVectorShuffle %f32vec4_id %200 %219 4 0 0 0
+        %221 = OpCompositeExtract %f32_id %220 0
+        %222 = OpBitcast %u32_id %221
+               OpBranch %99
+         %99 = OpLabel
+        %223 = OpPhi %u32_id %215 %98 %213 %97
+        %224 = OpPhi %u32_id %222 %98 %u32_id_0 %97
+        %226 = OpBitwiseAnd %u32_id %177 %u32_id_31
+        %227 = OpShiftLeftLogical %u32_id %u32_id_1 %226
+        %228 = OpUGreaterThan %bool_id %u32_id_16 %177
+        %229 = OpBitwiseAnd %u32_id %227 %224
+        %230 = OpINotEqual %bool_id %u32_id_0 %229
+               OpSelectionMerge %103 None
+               OpBranchConditional %228 %100 %103
+        %100 = OpLabel
+        %231 = OpLogicalAnd %bool_id %228 %230
+               OpSelectionMerge %102 None
+               OpBranchConditional %231 %101 %102
+        %101 = OpLabel
+        %233 = OpIAdd %u32_id %227 %u32_id_4294967295
+        %234 = OpBitwiseAnd %u32_id %224 %233
+        %235 = OpBitCount %u32_id %234
+        %236 = OpShiftLeftLogical %u32_id %235 %u32_id_1
+        %237 = OpShiftRightLogical %u32_id %223 %u32_id_1
+        %238 = OpIAdd %u32_id %237 %236
+        %239 = OpIAdd %u32_id %238 %u32_id_1
+        %240 = OpIAdd %u32_id %238 %u32_id_1
+        %241 = OpIAdd %u32_id %240 %buf2_dword_off
+        %242 = OpAccessChain %_ptr_StorageBuffer_f32_id %ssbo_3_0 %u32_id_0 %241
+        %243 = OpLoad %f32_id %242
+        %244 = OpCompositeConstruct %f32vec4_id %243 %f32_id_0 %f32_id_0 %f32_id_0
+        %245 = OpVectorShuffle %f32vec4_id %200 %244 4 0 0 0
+        %246 = OpCompositeExtract %f32_id %245 0
+        %247 = OpBitcast %u32_id %246
+        %248 = OpIAdd %u32_id %238 %buf2_dword_off
+        %249 = OpAccessChain %_ptr_StorageBuffer_f32_id %ssbo_3_0 %u32_id_0 %248
+        %250 = OpLoad %f32_id %249
+        %251 = OpCompositeConstruct %f32vec4_id %250 %f32_id_0 %f32_id_0 %f32_id_0
+        %252 = OpVectorShuffle %f32vec4_id %200 %251 4 0 0 0
+        %253 = OpCompositeExtract %f32_id %252 0
+        %254 = OpBitcast %u32_id %253
+               OpBranch %102
+        %102 = OpLabel
+        %255 = OpPhi %u32_id %247 %101 %u32_id_0 %100
+        %256 = OpPhi %u32_id %254 %101 %u32_id_0 %100
+        %257 = OpBitFieldSExtract %u32_id %177 %u32_id_0 %u32_id_24
+        %258 = OpIMul %u32_id %257 %u32_id_8
+        %259 = OpCompositeConstruct %u32vec2_id %256 %255
+        %260 = OpBitcast %u64_id %259
+        %262 = OpShiftRightLogical %u32_id %258 %u32_id_3
+        %263 = OpAccessChain %_ptr_Workgroup_u64_id %shared_mem_u64 %u32_id_0 %262
+               OpStore %263 %260
+               OpBranch %103
+        %103 = OpLabel
+        %264 = OpShiftRightLogical %u32_id %177 %u32_id_3
+        %266 = OpISub %u32_id %u32_id_7 %264
+        %267 = OpUGreaterThan %bool_id %u32_id_4 %264
+        %270 = OpSelect %f32_id %267 %f32_id_1_87528777en30 %f32_id_3_97234806en34
+        %271 = OpBitcast %u32_id %270
+        %273 = OpExtInst %u32_id %272 UMin %264 %266
+        %274 = OpShiftLeftLogical %u32_id %273 %u32_id_3
+        %275 = OpBitwiseAnd %u32_id %274 %u32_id_31
+        %276 = OpBitFieldSExtract %u32_id %271 %275 %u32_id_8
+        %277 = OpBitwiseAnd %u32_id %u32_id_31 %177
+        %278 = OpBitwiseAnd %u32_id %u32_id_7 %177
+        %280 = OpShiftLeftLogical %u32_id %264 %u32_id_6
+        %281 = OpShiftLeftLogical %u32_id %264 %u32_id_3
+        %282 = OpBitCount %u32_id %224
+        %284 = OpIAdd %u32_id %u32_id_17 %buf0_dword_off
+        %285 = OpAccessChain %_ptr_StorageBuffer_u32_id %ssbo_1 %u32_id_0 %284
+        %286 = OpLoad %u32_id %285
+        %287 = OpSelect %f32_id %267 %f32_id_3_97234806en34 %f32_id_1_87528777en30
+        %288 = OpBitcast %u32_id %287
+        %289 = OpBitwiseAnd %u32_id %277 %u32_id_31
+        %290 = OpShiftLeftLogical %u32_id %u32_id_1 %289
+        %291 = OpIAdd %u32_id %278 %280
+        %292 = OpIAdd %u32_id %278 %281
+        %293 = OpIMul %u32_id %184 %u32_id_16
+        %295 = OpIAdd %u32_id %u32_id_12 %buf0_dword_off
+        %296 = OpAccessChain %_ptr_StorageBuffer_u32_id %ssbo_1 %u32_id_0 %295
+        %297 = OpLoad %u32_id %296
+        %299 = OpIAdd %u32_id %u32_id_13 %buf0_dword_off
+        %300 = OpAccessChain %_ptr_StorageBuffer_u32_id %ssbo_1 %u32_id_0 %299
+        %301 = OpLoad %u32_id %300
+        %302 = OpShiftLeftLogical %u32_id %282 %u32_id_2
+        %303 = OpBitwiseAnd %u32_id %274 %u32_id_31
+        %304 = OpBitFieldSExtract %u32_id %288 %303 %u32_id_8
+        %305 = OpIAdd %u32_id %290 %u32_id_4294967295
+        %307 = OpULessThanEqual %bool_id %u32_id_32 %177
+        %308 = OpUGreate
+; Last image writes and scalar clamp:
+      %1366 = OpBitwiseOr %u32_id %1365 %1354
+       %1367 = OpExtInst %u32_id %272 SMax %u32_id_0 %1343
+       %1368 = OpExtInst %u32_id %272 SMin %1367 %u32_id_255
+       %1369 = OpExtInst %u32_id %272 SMin %u32_id_0 %1343
+       %1370 = OpExtInst %u32_id %272 SMax %1369 %1368
+       %1371 = OpExtInst %u32_id %272 SMax %u32_id_0 %1356
+       %1372 = OpExtInst %u32_id %272 SMin %1371 %u32_id_255
+       %1373 = OpExtInst %u32_id %272 SMin %u32_id_0 %1356
+       %1374 = OpExtInst %u32_id %272 SMax %1373 %1372
+       %1375 = OpExtInst %u32_id %272 SMax %u32_id_0 %1358
+       %1376 = OpExtInst %u32_id %272 SMin %1375 %u32_id_255
+       %1377 = OpExtInst %u32_id %272 SMin %u32_id_0 %1358
+       %1378 = OpExtInst %u32_id %272 SMax %1377 %1376
+       %1379 = OpExtInst %u32_id %272 SMax %u32_id_0 %1350
+       %1380 = OpExtInst %u32_id %272 SMin %1379 %u32_id_255
+       %1381 = OpExtInst %u32_id %272 SMin %u32_id_0 %1350
+       %1382 = OpExtInst %u32_id %272 SMax %1381 %1380
+       %1383 = OpBitFieldUExtract %u32_id %804 %u32_id_1 %u32_id_1
+       %1384 = OpShiftRightLogical %u32_id %804 %u32_id_2
+       %1385 = OpBitwiseAnd %u32_id %u32_id_2 %1384
+       %1386 = OpBitwiseOr %u32_id %1383 %1385
+       %1387 = OpBitFieldSExtract %u32_id %1386 %u32_id_0 %u32_id_24
+       %1388 = OpIMul %u32_id %1387 %u32_id_8
+       %1389 = OpIAdd %u32_id %1388 %314
+       %1390 = OpExtInst %u32_id %272 SMax %u32_id_0 %1360
+       %1391 = OpExtInst %u32_id %272 SMin %1390 %u32_id_255
+       %1392 = OpExtInst %u32_id %272 SMin %u32_id_0 %1360
+       %1393 = OpExtInst %u32_id %272 SMax %1392 %1391
+       %1394 = OpExtInst %u32_id %272 SMax %u32_id_0 %1352
+       %1395 = OpExtInst %u32_id %272 SMin %1394 %u32_id_255
+       %1396 = OpExtInst %u32_id %272 SMin %u32_id_0 %1352
+       %1397 = OpExtInst %u32_id %272 SMax %1396 %1395
+       %1398 = OpIAdd %u32_id %313 %264
+       %1399 = OpBitFieldSExtract %u32_id %1366 %u32_id_0 %u32_id_24
+       %1400 = OpIMul %u32_id %1399 %u32_id_8
+       %1401 = OpIAdd %u32_id %1400 %1398
+       %1402 = OpIAdd %u32_id %1389 %u32_id_2
+       %1403 = OpIAdd %u32_id %1389 %u32_id_3
+       %1404 = OpIAdd %u32_id %1389 %u32_id_4
+       %1405 = OpIAdd %u32_id %1389 %u32_id_5
+       %1406 = OpIAdd %u32_id %1389 %u32_id_6
+       %1407 = OpBitcast %f32_id %1348
+       %1408 = OpCompositeConstruct %f32vec4_id %1407 %f32_id_0 %f32_id_0 %f32_id_0
+       %1409 = OpCompositeConstruct %u32vec2_id %1401 %1389
+       %1410 = OpVectorShuffle %f32vec4_id %200 %1408 4 0 0 0
+       %1411 = OpLoad %91 %cs_img0
+       %1412 = OpBitcast %u32vec4_id %1410
+               OpImageWrite %1411 %1409 %1412 None
+       %1413 = OpIAdd %u32_id %1389 %u32_id_1
+       %1414 = OpIAdd %u32_id %1389 %u32_id_7
+       %1415 = OpBitcast %f32_id %1364
+       %1416 = OpCompositeConstruct %f32vec4_id %1415 %f32_id_0 %f32_id_0 %f32_id_0
+       %1417 = OpCompositeConstruct %u32vec2_id %1401 %1413
+       %1418 = OpVectorShuffle %f32vec4_id %200 %1416 4 0 0 0
+       %1419 = OpLoad %91 %cs_img0
+       %1420 = OpBitcast %u32vec4_id %1418
+               OpImageWrite %1419 %1417 %1420 None
+       %1421 = OpBitcast %f32_id %1370
+       %1422 = OpCompositeConstruct %f32vec4_id %1421 %f32_id_0 %f32_id_0 %f32_id_0
+       %1423 = OpCompositeConstruct %u32vec2_id %1401 %1402
+       %1424 = OpVectorShuffle %f32vec4_id %200 %1422 4 0 0 0
+       %1425 = OpLoad %91 %cs_img0
+       %1426 = OpBitcast %u32vec4_id %1424
+               OpImageWrite %1425 %1423 %1426 None
+       %1427 = OpBitcast %f32_id %1374
+       %1428 = OpCompositeConstruct %f32vec4_id %1427 %f32_id_0 %f32_id_0 %f32_id_0
+       %1429 = OpCompositeConstruct %u32vec2_id %1401 %1403
+       %1430 = OpVectorShuffle %f32vec4_id %200 %1428 4 0 0 0
+       %1431 = OpLoad %91 %cs_img0
+       %1432 = OpBitcast %u32vec4_id %1430
+               OpImageWrite %1431 %1429 %1432 None
+       %1433 = OpBitcast %f32_id %1378
+       %1434 = OpCompositeConstruct %f32vec4_id %1433 %f32_id_0 %f32_id_0 %f32_id_0
+       %1435 = OpCompositeConstruct %u32vec2_id %1401 %1404
+       %1436 = OpVectorShuffle %f32vec4_id %200 %1434 4 0 0 0
+       %1437 = OpLoad %91 %cs_img0
+       %1438 = OpBitcast %u32vec4_id %1436
+               OpImageWrite %1437 %1435 %1438 None
+       %1439 = OpBitcast %f32_id %1382
+       %1440 = OpCompositeConstruct %f32vec4_id %1439 %f32_id_0 %f32_id_0 %f32_id_0
+       %1441 = OpCompositeConstruct %u32vec2_id %1401 %1405
+       %1442 = OpVectorShuffle %f32vec4_id %200 %1440 4 0 0 0
+       %1443 = OpLoad %91 %cs_img0
+       %1444 = OpBitcast %u32vec4_id %1442
+               OpImageWrite %1443 %1441 %1444 None
+       %1445 = OpBitcast %f32_id %1393
+       %1446 = OpCompositeConstruct %f32vec4_id %1445 %f32_id_0 %f32_id_0 %f32_id_0
+       %1447 = OpCompositeConstruct %u32vec2_id %1401 %1406
+       %1448 = OpVectorShuffle %f32vec4_id %200 %1446 4 0 0 0
+       %1449 = OpLoad %91 %cs_img0
+       %1450 = OpBitcast %u32vec4_id %1448
+               OpImageWrite %1449 %1447 %1450 None
+       %1451 = OpBitcast %f32_id %1397
+       %1452 = OpCompositeConstruct %f32vec4_id %1451 %f32_id_0 %f32_id_0 %f32_id_0
+       %1453 = OpCompositeConstruct %u32vec2_id %1401 %1414
+       %1454 = OpVectorShuffle %f32vec4_id %200 %1452 4 0 0 0
+       %1455 = OpLoad %91 %cs_img0
+       %1456 = OpBitcast %u32vec4_id %1454
+               OpImageWrite %1455 %1453 %1456 None
+       %1457 = OpIAdd %u32_id %328 %u32_id_8
+       %1458 = OpULessThan %bool_id %1457 %u32_id_16
+       %1459 = OpLogicalNot %bool_id %1458
+               OpBranchConditional %1459 %148 %146
+        %146 = OpLabel
+       %1460 = OpBitCount %u32_id %730
+       %1461 = OpBitCount %u32_id %729
+       %1462 = OpIAdd %u32_id %1461 %1460
+       %1463 = OpIAdd %u32_id %1462 %731
+               OpBranch %147
+        %147 = OpLabel
+               OpBranchConditional %true %104 %148
+        %148 = OpLabel
+               OpBranch %149
+        %149 = OpLabel
+               OpBranch %150
+        %150 = OpLabel
+               OpReturn
+               OpFunctionEnd

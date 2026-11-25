@@ -1,0 +1,34 @@
+{
+  "d12-input0-4f203800.bin": {
+    "bytes": 1152,
+    "sha256": "82633ecdaab5576b66aa7cc697635e6902bc47395949b2a4f25d9d1236fcd62b"
+  },
+  "d12-input1-59fbf400.bin": {
+    "bytes": 146880,
+    "sha256": "02531faaf3afff9198a68ad8eb33edaf6e2ee8bb6cb5a19ddb6c31890998aa38"
+  },
+  "d12-input2-59ff50c0.bin": {
+    "bytes": 10024560,
+    "sha256": "710cbb808a1684f15785e15c5fa5dd5143d8047905b3a131586ef1236b54be5a"
+  },
+  "d12-input3-5ae6c000.bin": {
+    "bytes": 128,
+    "sha256": "df23a8fd8dc71d5bd6a1d7d1b7baafdb2a27804ceb24d6070f243126549608b2"
+  },
+  "d13-input0-4f203c80.bin": {
+    "bytes": 1152,
+    "sha256": "82633ecdaab5576b66aa7cc697635e6902bc47395949b2a4f25d9d1236fcd62b"
+  },
+  "d13-input1-59fe31c0.bin": {
+    "bytes": 73440,
+    "sha256": "f13677f9690d53383e73f09f6f3acdd0dc08c1bbc76ee6fa2a0ab76bcfcd2e4e"
+  },
+  "d13-input2-5a984730.bin": {
+    "bytes": 5067360,
+    "sha256": "221fe654bfc370db1f8cf3758a748ec5c662efde5e45ac291765e96a6f215552"
+  },
+  "d13-input3-5ae6c000.bin": {
+    "bytes": 128,
+    "sha256": "df23a8fd8dc71d5bd6a1d7d1b7baafdb2a27804ceb24d6070f243126549608b2"
+  }
+}

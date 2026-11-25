@@ -1,0 +1,20 @@
+[
+  {
+    "dispatch": 12,
+    "guest": "0x4f203800",
+    "bytes": 1152,
+    "gpu_readback_sha256": "82633ecdaab5576b66aa7cc697635e6902bc47395949b2a4f25d9d1236fcd62b",
+    "capture_sha256": "82633ecdaab5576b66aa7cc697635e6902bc47395949b2a4f25d9d1236fcd62b",
+    "equal": true,
+    "meaning": "Independent CPU read of unchanged captured uniform bytes; not an independent decoder reference for GPU-produced coefficients."
+  },
+  {
+    "dispatch": 13,
+    "guest": "0x4f203c80",
+    "bytes": 1152,
+    "gpu_readback_sha256": "82633ecdaab5576b66aa7cc697635e6902bc47395949b2a4f25d9d1236fcd62b",
+    "capture_sha256": "82633ecdaab5576b66aa7cc697635e6902bc47395949b2a4f25d9d1236fcd62b",
+    "equal": true,
+    "meaning": "Independent CPU read of unchanged captured uniform bytes; not an independent decoder reference for GPU-produced coefficients."
+  }
+]

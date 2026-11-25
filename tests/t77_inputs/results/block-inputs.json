@@ -1,0 +1,170 @@
+[
+  {
+    "label": "green",
+    "workgroup": [
+      33,
+      3
+    ],
+    "linear_group": 303,
+    "dispatch": 12,
+    "metadata_guest": "0x59fc19e0",
+    "metadata_i16": [
+      -8192,
+      -8192,
+      -8192,
+      -8192,
+      -8192,
+      -8192,
+      -8192,
+      -8192,
+      -8192,
+      -8192,
+      -8192,
+      -8192,
+      -8192,
+      -8192,
+      -8192,
+      -8192
+    ],
+    "pointer_and_masks": [
+      {
+        "component_dword_offset": 0,
+        "pointer_table_guest": "0x59ff557c",
+        "pointer": "0x124a",
+        "mask_guest": "0x59ff99e8",
+        "mask_u32": 0
+      }
+    ],
+    "plane_sample_xy": [
+      1062,
+      96
+    ],
+    "plane_values": [
+      0
+    ]
+  },
+  {
+    "label": "green",
+    "workgroup": [
+      33,
+      3
+    ],
+    "linear_group": 303,
+    "dispatch": 13,
+    "metadata_guest": "0x59fe3b38",
+    "metadata_i16": [
+      -8192,
+      -8192,
+      -8192,
+      -8192
+    ],
+    "pointer_and_masks": [
+      {
+        "component_dword_offset": 0,
+        "pointer_table_guest": "0x5a984bec",
+        "pointer": "0x123b",
+        "mask_guest": "0x5a98901c",
+        "mask_u32": 0
+      },
+      {
+        "component_dword_offset": 633420,
+        "pointer_table_guest": "0x5abef51c",
+        "pointer": "0x123b",
+        "mask_guest": "0x5abf394c",
+        "mask_u32": 0
+      }
+    ],
+    "plane_sample_xy": [
+      531,
+      48
+    ],
+    "plane_values": [
+      0,
+      0
+    ]
+  },
+  {
+    "label": "control",
+    "workgroup": [
+      32,
+      3
+    ],
+    "linear_group": 302,
+    "dispatch": 12,
+    "metadata_guest": "0x59fc19c0",
+    "metadata_i16": [
+      8,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pointer_and_masks": [
+      {
+        "component_dword_offset": 0,
+        "pointer_table_guest": "0x59ff5578",
+        "pointer": "0x0",
+        "mask_guest": null,
+        "mask_u32": null
+      }
+    ],
+    "plane_sample_xy": [
+      1030,
+      96
+    ],
+    "plane_values": [
+      1
+    ]
+  },
+  {
+    "label": "control",
+    "workgroup": [
+      32,
+      3
+    ],
+    "linear_group": 302,
+    "dispatch": 13,
+    "metadata_guest": "0x59fe3b30",
+    "metadata_i16": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pointer_and_masks": [
+      {
+        "component_dword_offset": 0,
+        "pointer_table_guest": "0x5a984be8",
+        "pointer": "0x0",
+        "mask_guest": null,
+        "mask_u32": null
+      },
+      {
+        "component_dword_offset": 633420,
+        "pointer_table_guest": "0x5abef518",
+        "pointer": "0x0",
+        "mask_guest": null,
+        "mask_u32": null
+      }
+    ],
+    "plane_sample_xy": [
+      515,
+      48
+    ],
+    "plane_values": [
+      127,
+      122
+    ]
+  }
+]

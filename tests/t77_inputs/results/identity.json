@@ -1,0 +1,13 @@
+{
+  "base": "4d323e05",
+  "parent": "45ce3de9",
+  "binary_sha256": "391fbc41b720185399588479aa4c1c862ba7483f256a84ae3d1b4335a13edebf",
+  "source_sha256": "d9c14800143d50a3d36dfb501c696112fcc4359e66aeec9657fd92bf7f22d41a",
+  "script_sha256": "481d3cba60bec1a296564caafa674766b1b4ff62430d1f0f1fb12939ae738d36",
+  "shader_spirv": {
+    "y.spv": "c77b7efbff83346c4083a6d88355b8fd7bef8d5c86247471f3e8a5af39da815e",
+    "uv.spv": "e3c34f5abffd0bed747a66b08b0a2106aa5f6267982a8d3f743b66a8b65d2f06"
+  },
+  "raw_directory": "/home/icasula/e3-t77-bank-20261125a",
+  "capture_sha256": "72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90"
+}
