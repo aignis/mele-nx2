@@ -1,0 +1,34 @@
+{
+  "status": "READY_FOR_FTP",
+  "target": "22-ME1-19-audio-diagnostics",
+  "branch": "e2/t221-nro22",
+  "composition19": "313d3753c09c6774435b426213eb1847ab08fcd0",
+  "audio_source": "fa227a922563e90a1a5d866d6164575e9fc40299",
+  "build_id": "b05696a7e92844dfaf8804e2eded7222",
+  "nro": {
+    "path": "/home/icasula/e2-t221-nro22/dist/22-ME1-19-audio-diagnostics.nro",
+    "bytes": 182026296,
+    "sha256": "9088565f7444b7d317a61747d322d3e05ae7928f235cda95a3255d40c59ed2cf"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t221-nro22/runtime/switch/build-22-ME1-19-audio-diagnostics/22-ME1-19-audio-diagnostics-nx2.elf",
+    "sha256": "6f1405db8aa04bab57933aba34a2463030064e298b42a4bf56ca1afb6ac64ba8"
+  },
+  "gates": {
+    "check_nro": "PASS",
+    "isa": "PASS 0 prohibited,25 inherited",
+    "telemetry19": "PASS unchanged library and linked symbols",
+    "qemu": "PASS short AArch64 session fixture; injected counters persisted with build/run; two valid batches and deltas; not Horizon or guest playback"
+  },
+  "protocol": [
+    "Record screen and audible output continuously with run identity.",
+    "Annotate telemetry ms/batch endpoints inside loading ship, then Start New Career idle for at least 10 seconds.",
+    "Press and release Down once; record visible selection change and audio, retain at least 5 seconds output tail. T213 supplies no verified reference effect.",
+    "Use scripts/t220_audio_windows.py with exact build/run and three --window name:first_batch:last_batch endpoints.",
+    "pad_presses counts rising-edge samples before IME filtering, not proof of guest action. Verify visible selection. Counters are approximate across writers; allow output tail.",
+    "Compare out/input_nz/pcm_nz/accepted_nz/pop_nz/append_nz/release_nz and errors. accepted_nz/pop_nz are 256-frame grains; append_nz/release_nz are 1024-frame buffers, not comparable counts.",
+    "release_nz proves service consumption only. Physical sound and attribution require recording; no phase inference from old log totals."
+  ],
+  "ftp": "PENDING E4",
+  "audible_correlation": "PENDING console"
+}

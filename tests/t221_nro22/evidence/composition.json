@@ -1,0 +1,13 @@
+{
+  "base": "313d3753c09c6774435b426213eb1847ab08fcd0",
+  "renderer_library": "/home/icasula/e2-t200-nro19/out/t200/library/libshadps4_videocore_sw2.a",
+  "renderer_sha256": "04aa67bcc77f4a2db549291b17d43d5202337358a877f08d4d04f1188a746265",
+  "runtime_objects": {
+    "lift_audio_diag.o": "08691218b452fb7a095cde11d5045efc731e85f474b42be9bfd95713b4ecd5ab",
+    "lift_audio_sw2.o": "db5038bd714f48e17d2fe9a31892d1430c8cb15e1e9584a50d4396c9408dec7a",
+    "lift_hle_io.o": "23ddd82a4c2da7a0f080fa7296cb15ce7e9bfbba8ed5600e9d9a7fc355400749",
+    "lift_audio_session.o": "b639554239967c5004cd191a38d8bc2d2b25ac1ac2f0c2004a2285f70c77ae4d"
+  },
+  "cpu_objects": 466,
+  "source_commit": "fa227a922563e90a1a5d866d6164575e9fc40299"
+}

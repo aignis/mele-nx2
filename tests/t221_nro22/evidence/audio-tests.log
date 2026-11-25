@@ -1,0 +1,61 @@
+T220_PAD_HLE_HELD_AND_RELEASE_PASS
+AUDIO_DIAG_HLE_SILENCE_DROP_BACKEND_3D_PASS
+AUDIO_HLE_PASS
+LIFT_AUDIO_STATS schema=1 batch=1 ms=1000 records=2 state=-1 err=0x0 site=0 underrun=2 rebuffer=3 resume=2 pop_frames=40960 zero_frames=3072 initial_zero=2048 append=45 append_nz=40 release=43 errors=0 pop_nz=160 release_nz=40 pad_samples=0 pad_presses=0 pad_buttons=0
+LIFT_AUDIO_PORT schema=1 batch=1 ms=1000 slot=16 fmt=0 hz=0 len=0 open=0 fallback=0 out=0 outs=0 drain=0 offered=0 accepted=40960 drop_fmt=0 drop_hz=0 drop_len=0 drop_ptr=0 drop_backend=0 errors=0 blocks=160 input_nz=160 pcm_nz=160 accepted_nz=160
+T220_ACCEPT_POP_RELEASE_NONZERO_PASS
+AUDIO_DIAG_CONCURRENT_COUNTS_PASS
+AUDIO_CONCURRENT_ZERO_RETRY_PASS
+AUDIO_DIAG_REBUFFER_PASS
+AUDIO_REBUFFER_PASS
+AUDIO_DIAG_REAL_BACKEND_FAILURE_PASS
+AUDIO_FALLBACK_PASS
+AUDIO_DIAG_WORKER_APPEND_FAILURE_PASS
+AUDIO_BLOCKED_SHUTDOWN_PASS
+AUDIO_DIAG_REAL_HLE_SILENCE_SIGNAL_DISCARD_PASS
+AUDIO_DIAG_REAL_HLE_BACKEND_FALLBACK_PASS
+AUDIO_DIAG_READER_BATCH_CADENCE_REENTRANCY_CONCURRENCY_PASS
+AUDIO_DIAG_C_CPP_READER_SINK_ABI_PASS
+AUDIO_DIAG_SNAPSHOT_ATOMICS_PACING_BOUNDS_PASS
+LIFT_AUDIO open handle=536870912 param=0x1 fmt=1 len=256
+LIFT_AUDIO open handle=536870912 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870913 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870914 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870915 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870916 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870917 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870918 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870919 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870920 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870921 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870922 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870923 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870924 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870925 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870926 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870927 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=536870915 param=0x4 fmt=4 len=1024
+LIFT_AUDIO open handle=537460736 param=0x63 fmt=99 len=100
+LIFT_AUDIO open handle=537788416 param=0x1 fmt=1 len=256
+LIFT_AUDIO open handle=545128449 param=0x1 fmt=1 len=256
+LIFT_AUDIO open handle=545193984 param=0x7 fmt=7 len=2048
+IME_NAME swkbd failed, reverting to internal
+IME_NAME opened backend=internal
+IME_NAME finished endstatus=0 backend=internal
+IME_NAME opened backend=internal
+IME_NAME finished endstatus=1 backend=internal
+IME_NAME opened backend=internal
+IME_NAME finished endstatus=2 backend=internal
+IME_NAME opened backend=swkbd
+IME_NAME finished endstatus=0 backend=swkbd
+IME_NAME first_flip=100 endstatus=0
+IME_NAME opened backend=swkbd
+IME_NAME finished endstatus=1 backend=swkbd
+IME_NAME first_flip=101 endstatus=1
+IME_NAME opened backend=swkbd
+IME_NAME opened backend=internal
+IME_NAME finished endstatus=0 backend=internal
+io_hle: 402 checks, 0 failures
+PASS
+AUDIO_OFF_NO_DIAGNOSTIC_LINK_PASS
+DEVKITA64_AUDIO_ISA_PASS
