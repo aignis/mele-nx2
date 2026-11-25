@@ -1,0 +1,10 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "/home/icasula/e1-t44-pad-publication/scripts/t40_check_write_coverage.py",
+    "/home/icasula/e1-t44-pad-publication/docs/reports/t44-pad-publication/composition-coverage.json"
+  ],
+  "rc": 1,
+  "diagnostic": "T40_NATIVE2_BLOCKED: me1_io_hle -> pad_call -> scePadGetControllerInformation: 28-byte guest output under IO4\n"
+}

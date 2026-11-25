@@ -1,0 +1,92 @@
+[
+  {
+    "file": "cooperative.o",
+    "bytes": 138392,
+    "sha256": "25f60f44eb6dc94652cbc372982449327784f796ce5fc2228d3f362e7dcbf7b6"
+  },
+  {
+    "file": "native-no-audio.o",
+    "bytes": 139344,
+    "sha256": "90bbb168a7599c905ff0baaa735de29f39f94959c9b7d35b84f07edf2d2bcc53"
+  },
+  {
+    "file": "native2.o",
+    "bytes": 165896,
+    "sha256": "b723ef649b8db0fc0f3c680431ac18b3bfe5b07443f74e691b7ccf17b93562e8"
+  },
+  {
+    "file": "pad-sdk.a",
+    "bytes": 444858,
+    "sha256": "5aae58beb9fb2ff010cbf9b81e7b074166fe1d91f7493786df2160d21fb44fcf"
+  },
+  {
+    "file": "routing/fixed-exclusion",
+    "bytes": 1454712,
+    "sha256": "890eb630bb3b52da1622ed1e9b055ab840254696d7375989d6f59ad030a36713"
+  },
+  {
+    "file": "routing/old-exclusion",
+    "bytes": 1453080,
+    "sha256": "5c20afe334c881cb6edfdf3914ffa80fa2b466c5a8db0b9baf80a4d30f9a49d0"
+  },
+  {
+    "file": "unit/aarch64-io-baseline",
+    "bytes": 892888,
+    "sha256": "00c2de5dd273b75014ed4acc20cd194f01a6879a434ea7fa141f7eb4d6bb3aca"
+  },
+  {
+    "file": "unit/aarch64-io-candidate",
+    "bytes": 906072,
+    "sha256": "9909053bd4b249e915507a2ada580e01f41b6e99f947ee19343705868531be26"
+  },
+  {
+    "file": "unit/aarch64-publication",
+    "bytes": 885304,
+    "sha256": "58c5f4d281a94dcadc6812e77f100f227baf98ffe7cbd2217dce0ce4b6bd0a2b"
+  },
+  {
+    "file": "unit/host-io-baseline",
+    "bytes": 996984,
+    "sha256": "3b16e293807bd501a67034c071cb42e44dab9e1cbba081eaaf4d7dbc91950dea"
+  },
+  {
+    "file": "unit/host-io-candidate",
+    "bytes": 1020168,
+    "sha256": "baea78b85319de5b3649d5bf3c51abf368b522a6f7769b34d956980380eb5344"
+  },
+  {
+    "file": "unit/host-publication",
+    "bytes": 1042344,
+    "sha256": "873501ecf0f70cd19d2c376686ba71f5757a5ec432ced7782c2e9fce68c242f9"
+  },
+  {
+    "file": "vulkan-final/bank.o",
+    "bytes": 118136,
+    "sha256": "a1573d8f52fe82c3012c5149dedd88ed2af0f3d30259019610f5795955106d3e"
+  },
+  {
+    "file": "vulkan-final/baseline-bank",
+    "bytes": 102229688,
+    "sha256": "77c27b3f9461073b4ec85752fb0d520cfb3f86af3e765079fd0db8da36e1add2"
+  },
+  {
+    "file": "vulkan-final/baseline.o",
+    "bytes": 78816,
+    "sha256": "c16b851ad6e40662139c403f15a09ccabb103d50e194d2d706f2b81ae13acbdd"
+  },
+  {
+    "file": "vulkan-final/candidate-bank",
+    "bytes": 102235648,
+    "sha256": "73eaac961c388e2cefaa13c98f0f8c1d8fb254f7105b56ab397bb6d0660e3b30"
+  },
+  {
+    "file": "vulkan-final/candidate.o",
+    "bytes": 89896,
+    "sha256": "f6e7a93509cb24fc8e498404dadf3e53797acbceb50f276ec7c85e67781c0f81"
+  },
+  {
+    "file": "vulkan-final/sync.o",
+    "bytes": 15360,
+    "sha256": "cdb5850f5a153ce82add79c04f8fe889f411a4e8a1651fa3309b19df4edb6d10"
+  }
+]

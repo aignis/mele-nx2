@@ -1,0 +1,112 @@
+{
+  "file": "runtime/switch/source/lift_hle_io.c",
+  "source_sha256": "50f523adb97ccc404e548b0df762f49628b868fb171d7390b0072da225a39077",
+  "fixed": [
+    "scePadReadState",
+    "scePadRead"
+  ],
+  "pending_io_writers": [
+    {
+      "writer": "scePadGetControllerInformation",
+      "bytes": 28,
+      "normalized_address": "rsi",
+      "line": 419,
+      "lock": "IO4",
+      "lease": false,
+      "evidence": "static source; not an adversarial race reproduction in T44"
+    },
+    {
+      "writer": "sceImeDialogGetResult",
+      "bytes": 16,
+      "normalized_address": "arg",
+      "line": 545,
+      "lock": "IO4",
+      "lease": false,
+      "evidence": "static source; not an adversarial race reproduction in T44"
+    },
+    {
+      "writer": "native IME accepted text",
+      "bytes": "2 * (length + 1)",
+      "normalized_address": "ime.buffer",
+      "line": 511,
+      "lock": "IO4",
+      "lease": false,
+      "evidence": "static source; not an adversarial race reproduction in T44"
+    },
+    {
+      "writer": "sceUserServiceGetInitialUser",
+      "bytes": 4,
+      "normalized_address": "rdi",
+      "line": 594,
+      "lock": "IO4",
+      "lease": false,
+      "evidence": "static source; not an adversarial race reproduction in T44"
+    },
+    {
+      "writer": "sceUserServiceGetEvent",
+      "bytes": 8,
+      "normalized_address": "rdi",
+      "line": 599,
+      "lock": "IO4",
+      "lease": false,
+      "evidence": "static source; not an adversarial race reproduction in T44"
+    },
+    {
+      "writer": "sceUserServiceGetLoginUserIdList",
+      "bytes": 16,
+      "normalized_address": "rdi",
+      "line": 607,
+      "lock": "IO4",
+      "lease": false,
+      "evidence": "static source; not an adversarial race reproduction in T44"
+    },
+    {
+      "writer": "sceUserServiceGetUserName",
+      "bytes": "min(string length + 1, rdx)",
+      "normalized_address": "rsi",
+      "line": 613,
+      "lock": "IO4",
+      "lease": false,
+      "evidence": "static source; not an adversarial race reproduction in T44"
+    },
+    {
+      "writer": "sceUserServiceGetUserColor",
+      "bytes": 4,
+      "normalized_address": "rsi",
+      "line": 621,
+      "lock": "IO4",
+      "lease": false,
+      "evidence": "static source; not an adversarial race reproduction in T44"
+    },
+    {
+      "writer": "sceAudioOutGetPortState",
+      "bytes": 32,
+      "normalized_address": "rsi",
+      "line": 745,
+      "lock": "IO4",
+      "lease": false,
+      "evidence": "static source; not an adversarial race reproduction in T44"
+    },
+    {
+      "writer": "sceAudioOutGetLastOutputTime",
+      "bytes": 8,
+      "normalized_address": "rsi",
+      "line": 755,
+      "lock": "IO4",
+      "lease": false,
+      "evidence": "static source; not an adversarial race reproduction in T44"
+    },
+    {
+      "writer": "localeconv",
+      "bytes": 256,
+      "normalized_address": "0x0C003800",
+      "line": 810,
+      "lock": "IO4",
+      "lease": false,
+      "evidence": "static source; not an adversarial race reproduction in T44"
+    }
+  ],
+  "global_host_async_inventory_complete": false,
+  "outside_io": "The C/libc, file/read, wait-result, thread-init and renderer host/asynchronous writer inventory from T40 remains to be certified. No claim that this local list exhausts them.",
+  "composition": "Native2 graphics remains blocked; no NRO built or promoted."
+}

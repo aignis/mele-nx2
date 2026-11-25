@@ -1,0 +1,38 @@
+[
+  {
+    "file": "runtime/switch/source/lift_hle_io.c",
+    "sha256": "50f523adb97ccc404e548b0df762f49628b868fb171d7390b0072da225a39077"
+  },
+  {
+    "file": "runtime/switch/source/lift_hle_io.h",
+    "sha256": "eb006ebd17f2c21cb5ccf6bb739cd1e791b67914a08215eef78745e6e1f20960"
+  },
+  {
+    "file": "scripts/t40_check_write_coverage.py",
+    "sha256": "0090155f89361c7f26675cf40588a9a1c0a99e07f8438716886edd1a24b81a03"
+  },
+  {
+    "file": "tools/rewrite_guest_stores.py",
+    "sha256": "39413da6f636508dff8836bbf49c2af3b1fe52e4ee219e6af58d36d7bc4d72d6"
+  },
+  {
+    "file": "tests/t44_pad_publication/build_vulkan.py",
+    "sha256": "8ccb1dbdebd67176ad8a51cdb269895150eb615b09bae77134a7c1e817544b57"
+  },
+  {
+    "file": "tests/t44_pad_publication/contract.c",
+    "sha256": "214377df700f8b411d60b670c86d12949c6102433459d3a602f2b6558bd3fa5c"
+  },
+  {
+    "file": "tests/t44_pad_publication/run.py",
+    "sha256": "da06d6f2f1ab562a039aa5e6314f8f11160e7f60e0d8c5eb469e6c6f8163c19b"
+  },
+  {
+    "file": "tests/t44_pad_publication/suite_provider.c",
+    "sha256": "8c39d59baa46812891478f8e44ac9f88f03a33de9f6f997eaaed2023f4e67470"
+  },
+  {
+    "file": "tests/t44_pad_publication/vulkan_support.inc",
+    "sha256": "c5b77c867417e398d0a14c0617763fcd54f563a31d30d44a2ce65ed3bb137372"
+  }
+]

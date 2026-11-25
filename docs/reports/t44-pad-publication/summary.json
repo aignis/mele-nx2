@@ -1,0 +1,56 @@
+{
+  "base": "93cc3eb6dbba0fae9a44fd9d632ec7b1e00afb47",
+  "unit_fifo_runs": {
+    "host": 3,
+    "aarch64": 3
+  },
+  "lease_failure_controls": [
+    "zero token: bytes untouched, exit 77",
+    "UINT64_MAX token: bytes untouched, exit 77"
+  ],
+  "existing_io_suite": {
+    "checks_per_run": 402,
+    "failures": 0,
+    "baseline_candidate_trace_identical": true,
+    "architectures": [
+      "host",
+      "aarch64"
+    ],
+    "provider_free_host_modes": [
+      "cooperative",
+      "CPU_ONLY"
+    ]
+  },
+  "routing": {
+    "old_exclusion": "expected SIGABRT",
+    "current_exclusion": "PASS"
+  },
+  "vulkan": {
+    "positive_cases": 4,
+    "negative_cases": 4,
+    "positive_mismatching_bytes": 0,
+    "negative_mismatching_bytes": 120,
+    "aliases_per_case": 2,
+    "lease_span_bytes": 120,
+    "offsets": [
+      "0x54",
+      "0xff8"
+    ],
+    "operations": [
+      "scePadReadState",
+      "scePadRead"
+    ],
+    "io4_observer_progress": true,
+    "real_provider_lock_depth": 0
+  },
+  "switch_sdk": {
+    "variants": [
+      "native2 with audio/GFX",
+      "cooperative",
+      "native without audio"
+    ],
+    "hardware_tls_reads": 0,
+    "forbidden_instructions": 0
+  },
+  "native_graphics_composition": "BLOCKED: remaining host/async writers are not certified"
+}

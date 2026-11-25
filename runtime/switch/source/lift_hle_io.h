@@ -9,8 +9,9 @@
  * memory, not diffed line by line: treat the constants as "to be re-verified" against the
  * checked-out sources.  The Switch side (HidNpad -> Orbis buttons) is ours.
  *
- * Nothing here blocks, sleeps or touches a device.  It is a pure function of (guest memory,
- * call arguments, a pad sampler), so it runs under qemu-aarch64-static without the guest.
+ * Pad reads prepare/consume a sample under IO4, then publish in FIFO order outside IO4.
+ * Native graphics publication may wait for the shared guest-write lease. Other state
+ * operations remain device-independent and run under qemu-aarch64-static without the guest.
  * Hooked into the host bench by runtime/host/host_io_patch.sed (IO_HLE=1); runtime/bare is
  * not edited.
  */

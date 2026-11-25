@@ -1,0 +1,46 @@
+[
+  {
+    "name": "cooperative-host",
+    "command": [
+      "gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t44-pad-publication/runtime/switch/source",
+      "/home/icasula/e1-t44-pad-publication/runtime/host/test_io_hle.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/overlay.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-t44-evidence/cooperative-host"
+    ],
+    "rc": 0,
+    "baseline_trace_identical": true
+  },
+  {
+    "name": "cpu-only-host",
+    "command": [
+      "gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_IO_NO_MAILBOX",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-I/home/icasula/e1-t44-pad-publication/runtime/switch/source",
+      "/home/icasula/e1-t44-pad-publication/runtime/host/test_io_hle.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/overlay.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-t44-evidence/cpu-only-host"
+    ],
+    "rc": 0,
+    "baseline_trace_identical": true
+  }
+]

@@ -1,0 +1,273 @@
+[
+  {
+    "label": "host-contract-build",
+    "command": [
+      "gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t44-pad-publication/runtime/switch/source",
+      "/home/icasula/e1-t44-pad-publication/tests/t44_pad_publication/contract.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_sync.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t44-evidence/unit/host-publication"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "host-order-0",
+    "command": [
+      "/home/icasula/e1-t44-evidence/unit/host-publication"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "host-order-1",
+    "command": [
+      "/home/icasula/e1-t44-evidence/unit/host-publication"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "host-order-2",
+    "command": [
+      "/home/icasula/e1-t44-evidence/unit/host-publication"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "host-zero",
+    "command": [
+      "/home/icasula/e1-t44-evidence/unit/host-publication",
+      "zero"
+    ],
+    "expected": 77,
+    "rc": 77
+  },
+  {
+    "label": "host-max",
+    "command": [
+      "/home/icasula/e1-t44-evidence/unit/host-publication",
+      "max"
+    ],
+    "expected": 77,
+    "rc": 77
+  },
+  {
+    "label": "host-io-baseline-build",
+    "command": [
+      "gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t44-pad-publication/runtime/switch/source",
+      "/home/icasula/e1-t44-pad-publication/runtime/host/test_io_hle.c",
+      "/home/icasula/e1-t44-evidence/unit/baseline.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/overlay.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-t44-evidence/unit/host-io-baseline"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "host-io-baseline",
+    "command": [
+      "/home/icasula/e1-t44-evidence/unit/host-io-baseline"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "host-io-candidate-build",
+    "command": [
+      "gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t44-pad-publication/runtime/switch/source",
+      "/home/icasula/e1-t44-pad-publication/runtime/host/test_io_hle.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/overlay.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t44-pad-publication/tests/t44_pad_publication/suite_provider.c",
+      "-o",
+      "/home/icasula/e1-t44-evidence/unit/host-io-candidate"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "host-io-candidate",
+    "command": [
+      "/home/icasula/e1-t44-evidence/unit/host-io-candidate"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "aarch64-contract-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t44-pad-publication/runtime/switch/source",
+      "/home/icasula/e1-t44-pad-publication/tests/t44_pad_publication/contract.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_sync.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t44-evidence/unit/aarch64-publication"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "aarch64-order-0",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t44-evidence/unit/aarch64-publication"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "aarch64-order-1",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t44-evidence/unit/aarch64-publication"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "aarch64-order-2",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t44-evidence/unit/aarch64-publication"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "aarch64-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t44-evidence/unit/aarch64-publication",
+      "zero"
+    ],
+    "expected": 77,
+    "rc": 77
+  },
+  {
+    "label": "aarch64-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t44-evidence/unit/aarch64-publication",
+      "max"
+    ],
+    "expected": 77,
+    "rc": 77
+  },
+  {
+    "label": "aarch64-io-baseline-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t44-pad-publication/runtime/switch/source",
+      "/home/icasula/e1-t44-pad-publication/runtime/host/test_io_hle.c",
+      "/home/icasula/e1-t44-evidence/unit/baseline.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/overlay.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-t44-evidence/unit/aarch64-io-baseline"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "aarch64-io-baseline",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t44-evidence/unit/aarch64-io-baseline"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "aarch64-io-candidate-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t44-pad-publication/runtime/switch/source",
+      "/home/icasula/e1-t44-pad-publication/runtime/host/test_io_hle.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/overlay.c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t44-pad-publication/tests/t44_pad_publication/suite_provider.c",
+      "-o",
+      "/home/icasula/e1-t44-evidence/unit/aarch64-io-candidate"
+    ],
+    "expected": 0,
+    "rc": 0
+  },
+  {
+    "label": "aarch64-io-candidate",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t44-evidence/unit/aarch64-io-candidate"
+    ],
+    "expected": 0,
+    "rc": 0
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "candidate-scePadReadState-0x54",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "cd017c61d7878404dd6cac7475c44623dd16a1a241eb038fbd09f09d9469f185",
+    "expected_sha256": "cd017c61d7878404dd6cac7475c44623dd16a1a241eb038fbd09f09d9469f185"
+  },
+  {
+    "name": "candidate-scePadReadState-0xff8",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "ea24954c5f532db5d2cf97d8c5adf12ff3ef392cf7de2e64597ab1e51548a272",
+    "expected_sha256": "ea24954c5f532db5d2cf97d8c5adf12ff3ef392cf7de2e64597ab1e51548a272"
+  },
+  {
+    "name": "candidate-scePadRead-0x54",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "cd017c61d7878404dd6cac7475c44623dd16a1a241eb038fbd09f09d9469f185",
+    "expected_sha256": "cd017c61d7878404dd6cac7475c44623dd16a1a241eb038fbd09f09d9469f185"
+  },
+  {
+    "name": "candidate-scePadRead-0xff8",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "ea24954c5f532db5d2cf97d8c5adf12ff3ef392cf7de2e64597ab1e51548a272",
+    "expected_sha256": "ea24954c5f532db5d2cf97d8c5adf12ff3ef392cf7de2e64597ab1e51548a272"
+  },
+  {
+    "name": "baseline-scePadReadState-0x54",
+    "exit": 42,
+    "mismatching_bytes": 120,
+    "final_sha256": "530ed7457f6cc13a66726b7f452fdd54e6caa23a0a735799021b7815796c6cb1",
+    "expected_sha256": "cd017c61d7878404dd6cac7475c44623dd16a1a241eb038fbd09f09d9469f185"
+  },
+  {
+    "name": "baseline-scePadReadState-0xff8",
+    "exit": 42,
+    "mismatching_bytes": 120,
+    "final_sha256": "530ed7457f6cc13a66726b7f452fdd54e6caa23a0a735799021b7815796c6cb1",
+    "expected_sha256": "ea24954c5f532db5d2cf97d8c5adf12ff3ef392cf7de2e64597ab1e51548a272"
+  },
+  {
+    "name": "baseline-scePadRead-0x54",
+    "exit": 42,
+    "mismatching_bytes": 120,
+    "final_sha256": "530ed7457f6cc13a66726b7f452fdd54e6caa23a0a735799021b7815796c6cb1",
+    "expected_sha256": "cd017c61d7878404dd6cac7475c44623dd16a1a241eb038fbd09f09d9469f185"
+  },
+  {
+    "name": "baseline-scePadRead-0xff8",
+    "exit": 42,
+    "mismatching_bytes": 120,
+    "final_sha256": "530ed7457f6cc13a66726b7f452fdd54e6caa23a0a735799021b7815796c6cb1",
+    "expected_sha256": "ea24954c5f532db5d2cf97d8c5adf12ff3ef392cf7de2e64597ab1e51548a272"
+  }
+]

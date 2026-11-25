@@ -1,0 +1,72 @@
+[
+  {
+    "file": "README.md",
+    "bytes": 7353,
+    "sha256": "bb0088459f4e6c2a7f57d5a29b09af2aa13b120af2578ee0bca166d18c495320"
+  },
+  {
+    "file": "artifact-hashes.json",
+    "bytes": 2663,
+    "sha256": "3d978b007ae91259a0c4b762014ebac45eaf89d9b50bc30b77419d85ce464307"
+  },
+  {
+    "file": "composition-coverage.json",
+    "bytes": 628,
+    "sha256": "cfc733874546507b24f04af45987335996303a1c69f89fbdf213bcbd405c3126"
+  },
+  {
+    "file": "composition-guard.json",
+    "bytes": 372,
+    "sha256": "453b70597a5bf867e70a6681f44d0d92a9f8e31581bf01c0c4640730a6837416"
+  },
+  {
+    "file": "evidence.tar.gz",
+    "bytes": 85528,
+    "sha256": "4ceec9960cadf1737693a41f17b3f0ecd94aa6fd2ea2106cf58feceea9acd008"
+  },
+  {
+    "file": "pending-writers.json",
+    "bytes": 3381,
+    "sha256": "d4da568ecbd8f21852331ed0007fd540441cd356b88990df6a234960f69c1c07"
+  },
+  {
+    "file": "provider-free-results.json",
+    "bytes": 1458,
+    "sha256": "54b68c7ce740c6ebae8c135b5d1399648e8e591e098297e6b5401b290e4f6012"
+  },
+  {
+    "file": "routing-results.json",
+    "bytes": 1998,
+    "sha256": "e75c1704f97d45c64b744592d65522e0c2fdee5eebc625ab7da16fbaa73ef10f"
+  },
+  {
+    "file": "sdk-build.json",
+    "bytes": 1704,
+    "sha256": "ab7c33192f6a31e1968f6d6d8097d566766a17fab56d3429d0c805292f57c037"
+  },
+  {
+    "file": "sdk-isa.json",
+    "bytes": 348,
+    "sha256": "e8062592f95d3568ebfd599aac4f36f1b5968f00380521dc93c259a1f7c8d8dd"
+  },
+  {
+    "file": "source-hashes.json",
+    "bytes": 1286,
+    "sha256": "c510da059ea27d9d53b76c9d7e570f4bae21e8677ed8c51108436bddab521da9"
+  },
+  {
+    "file": "summary.json",
+    "bytes": 1275,
+    "sha256": "3cef7a22585f0b9fccd5981f32bda86a35c118653564bba9d044d48fab24bed8"
+  },
+  {
+    "file": "unit-results.json",
+    "bytes": 7115,
+    "sha256": "d21487fe9ef65a96d2ab80520bdf8920057b4699c749120c1896fcb97fe376df"
+  },
+  {
+    "file": "vulkan-results.json",
+    "bytes": 2203,
+    "sha256": "a178cc3f5f82727e0037eb4069095a6b0e40330a986e9d761fcebed464f16418"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "ordinary_non_sp_stores": 3766554,
+  "runtime_guest_stack_writer": {
+    "file": "runtime/bare/guest_call.S",
+    "sites": [
+      {
+        "offset": 0,
+        "writer": "str xzr, [x28, x26]",
+        "symbol": "_lift_guest_store_2a65a67f6f923e5d",
+        "bytes": 8
+      }
+    ]
+  },
+  "host_writers_complete": false,
+  "pending_writer": "me1_io_hle -> pad_call -> scePadGetControllerInformation: 28-byte guest output under IO4",
+  "closed_writers": [
+    "scePadReadState",
+    "scePadRead"
+  ],
+  "translated_corpus_unchanged_from": "93cc3eb6",
+  "scope": "Composition stop report, not a new corpus certification."
+}

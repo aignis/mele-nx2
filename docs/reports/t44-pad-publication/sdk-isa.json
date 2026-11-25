@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-t44-evidence/pad-sdk.a",
+  "bytes": 444858,
+  "sha256": "5aae58beb9fb2ff010cbf9b81e7b074166fe1d91f7493786df2160d21fb44fcf",
+  "member_count": 3,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

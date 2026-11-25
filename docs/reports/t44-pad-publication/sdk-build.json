@@ -1,0 +1,63 @@
+[
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-t44-pad-publication/runtime/switch/source",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_AUDIO",
+      "-DLIFT_GFX=1",
+      "-c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_hle_io.c",
+      "-o",
+      "/home/icasula/e1-t44-evidence/native2.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-t44-pad-publication/runtime/switch/source",
+      "-c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_hle_io.c",
+      "-o",
+      "/home/icasula/e1-t44-evidence/cooperative.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-t44-pad-publication/runtime/switch/source",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t44-pad-publication/runtime/switch/source/lift_hle_io.c",
+      "-o",
+      "/home/icasula/e1-t44-evidence/native-no-audio.o"
+    ],
+    "rc": 0
+  }
+]

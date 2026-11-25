@@ -2,6 +2,9 @@
  * See lift_hle_io.h for provenance (shadPS4 semantics) and the verification caveat. */
 #include "lift_hle_io.h"
 #include "lift_sync.h"
+#if defined(LIFT_GUEST_STORE_LEASE) && !defined(LIFT_GUEST_STORE_CPU_ONLY)
+#include "lift_vc_memory_lease.h"
+#endif
 /* IO state can call the bridge (5); render releases its lock before IME notes. */
 static LiftMutex io_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_IO);
 #include "overlay.h"
@@ -325,7 +328,42 @@ static int pad_handle_ok(uint64_t h, uint64_t *err) {
     return 1;
 }
 
-static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize) {
+/* Snapshot and consume exactly one sample under IO4. Publication may block on
+ * readback ownership, so its FIFO turn and lease are acquired with no IO4 (or
+ * other service mutex) held. Tickets never reset while an older call may exist. */
+typedef struct { uint8_t bytes[ME1_PAD_DATA_SIZE]; uint64_t address,ticket; } PadPublication;
+static uint64_t pad_next_ticket=1; /* IO4 */
+static uint64_t pad_publish_turn=1; /* pad_publish_lock */
+static LiftMutex pad_publish_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_IO,"pad_publish");
+static LiftCond pad_publish_changed;
+static int pad_publish_ready;
+
+static void pad_publish(uint8_t *guest,const PadPublication *p) {
+    lift_sync_assert_unlocked();
+    lift_mutex_lock(&pad_publish_lock);
+    LiftCond *changed=lift_cond_ensure(&pad_publish_changed,&pad_publish_ready);
+    while(p->ticket!=pad_publish_turn)
+        if(lift_cond_wait_ns(changed,&pad_publish_lock,UINT64_MAX))abort();
+    lift_mutex_unlock(&pad_publish_lock);
+    /* Our ticket owns the turn, not a mutex. No service lock spans the lease. */
+    lift_sync_assert_unlocked();
+#if defined(LIFT_GUEST_STORE_LEASE) && !defined(LIFT_GUEST_STORE_CPU_ONLY)
+    uint64_t token=lift_vc_memory_write_acquire(p->address,sizeof p->bytes);
+    if(!token || token==UINT64_MAX)abort();
+#endif
+    memcpy(guest+p->address,p->bytes,sizeof p->bytes);
+#if defined(LIFT_GUEST_STORE_LEASE) && !defined(LIFT_GUEST_STORE_CPU_ONLY)
+    lift_vc_memory_write_release(token);
+#endif
+    lift_mutex_lock(&pad_publish_lock);
+    if(pad_publish_turn!=p->ticket)abort();
+    ++pad_publish_turn;
+    lift_cond_broadcast(changed);
+    lift_mutex_unlock(&pad_publish_lock);
+}
+
+static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize,
+                         PadPublication *publication) {
     const uint64_t rdi = a[5], rsi = a[4], rdx = a[3];
     if (is(name, "scePadInit")) {
         if (g_strict && pad_inited) return ME1_PAD_ERROR_ALREADY_OPENED;
@@ -366,7 +404,10 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
         }
         if (ime.status == IME_NONE && (__atomic_load_n(&g_exit_state, __ATOMIC_RELAXED) & EXIT_WAIT_RELEASE))
             s.buttons &= ~ME1_PAD_OPTIONS;
-        fill_pad_data(guest + rsi, &s, connected, now_us());
+        if(!publication || pad_next_ticket==UINT64_MAX)abort();
+        fill_pad_data(publication->bytes, &s, connected, now_us());
+        publication->address=rsi;
+        publication->ticket=pad_next_ticket++;
         if (pending) {
             ime.pad_pending &= ~pending;
             lift_incident_note(LIFT_IME_PAD, ime.dialog, pending | ((uint32_t)!!connected << 2),
@@ -779,7 +820,7 @@ static uint64_t localeconv_call(uint8_t *guest, uint64_t guest_size) {
 static int io_hle_locked(const char *name, const uint64_t *a, uint8_t *guest, uint64_t guest_size,
                uint64_t *ret) {
     if (is(name, "localeconv")) { *ret = localeconv_call(guest, guest_size); return 1; }
-    if (starts_with(name, "scePad")) { *ret = pad_call(name, a, guest, guest_size); return 1; }
+    if (starts_with(name, "scePad")) { *ret = pad_call(name, a, guest, guest_size, NULL); return 1; }
     if (starts_with(name, "sceUserService")) { *ret = user_call(name, a, guest, guest_size); return 1; }
     if (starts_with(name, "sceAudioOut")) {
 #if defined(LIFT_OWNER_PROBE) && !defined(__SWITCH__)
@@ -806,6 +847,14 @@ void me1_io_reset(void){lift_mutex_lock(&io_lock);io_reset_locked();lift_mutex_u
 }
 uint32_t me1_ime_note_flip(uint64_t flip){lift_mutex_lock(&io_lock);uint32_t r=ime_note_flip_locked(flip);lift_mutex_unlock(&io_lock);return r;}
 int me1_io_hle(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,uint64_t *ret){
+ if(is(name,"scePadReadState") || is(name,"scePadRead")){
+  PadPublication publication={0};
+  lift_mutex_lock(&io_lock);
+  *ret=pad_call(name,a,guest,size,&publication);
+  lift_mutex_unlock(&io_lock);
+  if(publication.ticket)pad_publish(guest,&publication);
+  return 1;
+ }
 #ifdef ME1_AUDIO
  if(starts_with(name,"sceAudioOut")){
   AudioActions acts; acts.n=0;
