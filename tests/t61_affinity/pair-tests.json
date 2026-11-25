@@ -1,0 +1,17 @@
+[
+  {
+    "label": "pair-model",
+    "rc": 0,
+    "output": "PASS_MODEL_COMPARISON_ONLY BLOCKED_UNTIL_COORDINATION_PASSES_T37\n"
+  },
+  {
+    "label": "reject-unresolved-hardware",
+    "rc": 1,
+    "output": "REJECTED T33_AND_09b_EVIDENCE_REQUIRED\n"
+  },
+  {
+    "label": "negative-renderer-change",
+    "rc": 1,
+    "output": "REJECTED COMMON_INPUTS_DIFFER\n"
+  }
+]

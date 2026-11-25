@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "scope": "AArch64 host binder remains machine-identical after removing debug; T61 selector is Switch-only. No proof of Horizon scheduling or real renderer coordination.",
+  "records": [
+    {
+      "label": "ad4",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_VIDEOCORE",
+        "-DME1_HOST_VC_MOCK",
+        "-DME1_HOST_AUDIO_PACED",
+        "-DME1_HOST_REAL_OODLE",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "-c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/host-equivalence/lift_2c0.c",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/host-equivalence/ad4.o"
+      ],
+      "object_sha256": "43d79a387c66505d7b4f5dfe39bc6e9b656e5503fc5645ec592c7a3dbb72c334",
+      "nodebug_sha256": "8a0beced74c691e91409fee26d7a3f06255310cf3600f79d37f30d69c27971e9"
+    },
+    {
+      "label": "t61",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_VIDEOCORE",
+        "-DME1_HOST_VC_MOCK",
+        "-DME1_HOST_AUDIO_PACED",
+        "-DME1_HOST_REAL_OODLE",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "-c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/host-equivalence/lift_2c0.c",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/host-equivalence/t61.o"
+      ],
+      "object_sha256": "c2c7ac9858c6c1c5ea5ff9fd7947ed5d4f3621169a68fd005c957da9e90c180a",
+      "nodebug_sha256": "8a0beced74c691e91409fee26d7a3f06255310cf3600f79d37f30d69c27971e9"
+    }
+  ],
+  "exact_ad4_bank_object": {
+    "path": "/home/icasula/e1-t22-two-core-game/paced-build/lift_2c0.o",
+    "nodebug_sha256": "8a0beced74c691e91409fee26d7a3f06255310cf3600f79d37f30d69c27971e9",
+    "matches_T61_host_binder": true
+  }
+}

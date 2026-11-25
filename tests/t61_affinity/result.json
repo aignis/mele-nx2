@@ -1,0 +1,261 @@
+{
+  "status": "PREPARATION_TESTED_INPUTS_REQUIRED",
+  "base": "ad4b4a71f0f16dbad3252dcfc5f277a14500013a",
+  "task": "T61",
+  "model_service_ordinals": [
+    1,
+    2
+  ],
+  "definitive_profiles": null,
+  "missing_inputs": [
+    "T33 exact effective-mask evidence path/identity",
+    "09b exact commit/build manifest defining telemetry files"
+  ],
+  "ftp": "BLOCKED_UNTIL_COORDINATION_PASSES_T37",
+  "no_nro_built": true,
+  "component": {
+    "status": "PASS_PREPARATION_ONLY",
+    "base": "ad4b4a71f0f16dbad3252dcfc5f277a14500013a",
+    "model_ordinals": [
+      1,
+      2
+    ],
+    "hardware_profiles_selected": false,
+    "T33_evidence": "REQUIRED_NOT_YET_SUPPLIED",
+    "telemetry_09b_identity": "REQUIRED_NOT_YET_SUPPLIED",
+    "source": {
+      "path": "runtime/switch/source/lift_2c0.c",
+      "sha256": "c7d8b44efd773847adeca5a028e6c5c401a5e7977588893b5a81a49ea505c6e2"
+    },
+    "unchanged_guest_and_renderer_sources": [
+      "runtime/switch/source/lift_threads.c",
+      "runtime/bare/dispatch_guest.S",
+      "runtime/bare/guest_call.S",
+      "renderer/switch_videocore/abi/backend.cpp"
+    ],
+    "sdk_objects": [
+      {
+        "service_ordinal_model_only": 1,
+        "object": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/component/switch-policy-1.o",
+        "sha256": "23d2f2ea2d34f38a7fd8aa48b68f2bb259535368d70c923d166114de27110bfa",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-mno-outline-atomics",
+          "-D__SWITCH__",
+          "-DLIFT_NATIVE_2CORE",
+          "-DLIFT_T61_SERVICE_CORE_ORDINAL=1",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+          "-c",
+          "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
+          "-o",
+          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/component/switch-policy-1.o"
+        ]
+      },
+      {
+        "service_ordinal_model_only": 2,
+        "object": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/component/switch-policy-2.o",
+        "sha256": "1a21c77c9d35aee7a8ef3bf82d3a0beca9c641d49008868365434be1b5b7ee6b",
+        "command": [
+          "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+          "-O2",
+          "-g",
+          "-mcpu=cortex-a78c+crypto",
+          "-mtp=soft",
+          "-mno-outline-atomics",
+          "-D__SWITCH__",
+          "-DLIFT_NATIVE_2CORE",
+          "-DLIFT_T61_SERVICE_CORE_ORDINAL=2",
+          "-I/opt/devkitpro/libnx/include",
+          "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+          "-c",
+          "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
+          "-o",
+          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/component/switch-policy-2.o"
+        ]
+      }
+    ],
+    "only_compile_flag_delta": "LIFT_T61_SERVICE_CORE_ORDINAL, scoped to lift_2c0.o",
+    "all_commands_passed": true,
+    "ftp": "BLOCKED_T37_COORDINATION_RACE",
+    "qemu_scope": "Common exact ad4 CPU/runtime reference, not Horizon placement or renderer/readback validation"
+  },
+  "comparison": {
+    "status": "PASS_MODEL_COMPARISON_ONLY",
+    "only_component_delta": "service-core ordinal in lift_2c0.o; shared inputs and non-affinity flags equal",
+    "model_only": true,
+    "service_ordinals": [
+      1,
+      2
+    ],
+    "common_inputs": {
+      "base": "ad4b4a71f0f16dbad3252dcfc5f277a14500013a",
+      "T33_rights": null,
+      "telemetry_09b": null,
+      "shared_inputs": [
+        {
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
+          "sha256": "c7d8b44efd773847adeca5a028e6c5c401a5e7977588893b5a81a49ea505c6e2"
+        },
+        {
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_threads.c",
+          "sha256": "5aadfb4637388e51b58c6fb7b5724115ea99a3d389e46374e9ab7ce4290695a2"
+        },
+        {
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/bare/dispatch_guest.S",
+          "sha256": "e5ac2c914e1cc691306e1a8a1e657432ea51c0d05a0888ad884ae6fe936b0e07"
+        },
+        {
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/abi/backend.cpp",
+          "sha256": "41806450a27ef29ec45f783a01d5f9006051bd0307e17cb52bef4009ff8f87f2"
+        },
+        {
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/docs/reports/t22-switch-two-core/corpus.json",
+          "sha256": "78c26f6b137d72cbe755732eae847b52dfa078aed81d0d6c4a28f29f1b858841"
+        }
+      ]
+    },
+    "binder_hashes": [
+      "23d2f2ea2d34f38a7fd8aa48b68f2bb259535368d70c923d166114de27110bfa",
+      "1a21c77c9d35aee7a8ef3bf82d3a0beca9c641d49008868365434be1b5b7ee6b"
+    ],
+    "final_link_control": "Run the unchanged T49 control on BOTH exact composed Switch ELF/map/ABI closures, with the policy matching the accepted coordination mechanism.",
+    "ftp": "BLOCKED_UNTIL_COORDINATION_PASSES_T37",
+    "scope": "Component preparation, not a final paired NRO or menu FPS result"
+  },
+  "host_equivalence": {
+    "status": "PASS",
+    "scope": "AArch64 host binder remains machine-identical after removing debug; T61 selector is Switch-only. No proof of Horizon scheduling or real renderer coordination.",
+    "records": [
+      {
+        "label": "ad4",
+        "command": [
+          "aarch64-linux-gnu-gcc",
+          "-O2",
+          "-g",
+          "-pthread",
+          "-DME1_HOST_BENCH",
+          "-DLIFT_VIDEOCORE",
+          "-DME1_HOST_VC_MOCK",
+          "-DME1_HOST_AUDIO_PACED",
+          "-DME1_HOST_REAL_OODLE",
+          "-DLIFT_SYNC_CHECKS",
+          "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+          "-c",
+          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/host-equivalence/lift_2c0.c",
+          "-o",
+          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/host-equivalence/ad4.o"
+        ],
+        "object_sha256": "43d79a387c66505d7b4f5dfe39bc6e9b656e5503fc5645ec592c7a3dbb72c334",
+        "nodebug_sha256": "8a0beced74c691e91409fee26d7a3f06255310cf3600f79d37f30d69c27971e9"
+      },
+      {
+        "label": "t61",
+        "command": [
+          "aarch64-linux-gnu-gcc",
+          "-O2",
+          "-g",
+          "-pthread",
+          "-DME1_HOST_BENCH",
+          "-DLIFT_VIDEOCORE",
+          "-DME1_HOST_VC_MOCK",
+          "-DME1_HOST_AUDIO_PACED",
+          "-DME1_HOST_REAL_OODLE",
+          "-DLIFT_SYNC_CHECKS",
+          "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+          "-c",
+          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/host-equivalence/lift_2c0.c",
+          "-o",
+          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/host-equivalence/t61.o"
+        ],
+        "object_sha256": "c2c7ac9858c6c1c5ea5ff9fd7947ed5d4f3621169a68fd005c957da9e90c180a",
+        "nodebug_sha256": "8a0beced74c691e91409fee26d7a3f06255310cf3600f79d37f30d69c27971e9"
+      }
+    ],
+    "exact_ad4_bank_object": {
+      "path": "/home/icasula/e1-t22-two-core-game/paced-build/lift_2c0.o",
+      "nodebug_sha256": "8a0beced74c691e91409fee26d7a3f06255310cf3600f79d37f30d69c27971e9",
+      "matches_T61_host_binder": true
+    }
+  },
+  "qemu_reference_control": {
+    "command": [
+      "taskset",
+      "-c",
+      "0,1",
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "-E",
+      "ME1_NATIVE_THREADS=1",
+      "-E",
+      "ME1_HOST_AUDIO_BACKPRESSURE=1",
+      "-E",
+      "ME1_ENTRY=0x80",
+      "-E",
+      "ME1_YIELD_QUOTA=4096",
+      "-E",
+      "ME1_HLE_LIMIT=0",
+      "-E",
+      "ME1_STOP_AT_PLACEHOLDER=0",
+      "-E",
+      "ME1_HEAP_ALLOC=1",
+      "-E",
+      "ME1_RENDER_STATS=0",
+      "-E",
+      "ME1_SAMPLE_MS=1000",
+      "-E",
+      "ME1_CROSS_PERIODIC=1",
+      "-E",
+      "ME1_FAST_HLE=1",
+      "-E",
+      "ME1_FAST_TIER2=0",
+      "-E",
+      "ME1_GUEST_IMAGE=/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/qemu-common/guest_image.bin",
+      "/home/icasula/e1-t22-two-core-game/paced-build/lift-host"
+    ],
+    "binary_sha256": "4eb845b0a5559b46a7720577ce245ce33b98d50fe62fac2afcd18f5d2e29ca0d",
+    "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+    "cpus": [
+      0,
+      1
+    ],
+    "cores": 2,
+    "budget_seconds": 1800,
+    "scope": "CPU/runtime boot with real 466-object guest corpus, synchronous VC mock, paced silent audio; not NVK/Horizon or menu FPS",
+    "status": "PASS",
+    "returncode": 124,
+    "stop": "IME_COMPLETE",
+    "elapsed_seconds": 532.8506502939999,
+    "ime_seconds": 528.3368630159966,
+    "ime_complete": true,
+    "native_launches": 31,
+    "cross_presses": 17,
+    "errors": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0,
+      "HOST_BLOCK_FAULT": 0,
+      "HOST_CRASH": 0,
+      "WAIT_REG_MEM timeout": 0,
+      "VC_MOCK_VIOLATION": 0,
+      "LIFT_NATIVE_NO_ENTRY": 0,
+      "Assertion": 0,
+      "assertion failed": 0
+    },
+    "conflicting_pids": [],
+    "log_sha256": "98b49005910760036822d5e7245b6db9921784dae6b23cdf4e391480ee838d25"
+  },
+  "qemu_evidence": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/qemu-common",
+  "qemu_scope": "Re-executed existing exact ad4 CPU/runtime reference, not a new T61 NRO, not Horizon affinity validation, not renderer/readback ownership or menu FPS. Its host affinity binder is machine-identical to the T61 default host binder.",
+  "T49_reuse": {
+    "commit": "7f9ea5ff9d6e578fa05aa625f44326aae60b703e",
+    "tool": "scripts/t49_switch_link_control.py",
+    "sha256": "d6a3e2e4a84f442071bd7dbdda62774165bd38dbdc228ded5d9d2f55ffd88787",
+    "next_gate": "Exact ELF/map/ABI checks for both final variants after T37; provider policy must match the accepted coordination mechanism, never treat the old lease API as new acceptance."
+  }
+}
