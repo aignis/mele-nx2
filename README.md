@@ -19,12 +19,77 @@ tracks what is actually implemented.
 
 | Phase | Scope | Status |
 |---|---|---|
-| E0 | Devkit + Vulkan triangle on hardware | not started (needs devkitPro + ounce-devkit + console) |
+| E0 | Devkit + Vulkan on hardware | Switch 2 builds execute on console; see the build record below |
 | E1 | Reference build in shadPS4 on Windows (does ME1 boot at all?) | not started |
 | **E2** | **PS4 binary analysis + lifter coverage** | **done**: 99,61 % of ME1 liftable ([`docs/05`](docs/05-e2-coverage.md)) |
 | **ARM64** | **first ARM64 execution off-console (QEMU)** | **done** ([`docs/06`](docs/06-arm64-bringup.md)) |
 | E3 | OunceVK capability probe | not started |
 | E4–E8 | Renderer, host layer, bring-up, 60 fps tuning | not started |
+
+## Switch 2 build record (25 November 2026)
+
+The **09 remains the console-validated baseline**. Builds 11?14 retain it for comparison;
+none of the checks below establishes sustained 30?60 FPS in the menu. QEMU exercises the
+AArch64 guest CPU/HLE with a video-core mock, not Horizon or the Switch Vulkan renderer.
+
+| Build / NRO filename | Size (bytes) | Exact SHA-256 |
+|---|---:|---|
+| `11-ME1-09-six-core-t100.nro` | 181,997,624 | `52169a0fb98de9b5089e877fbd541d630086c01d8e0028baac339cb6e6911794` |
+| `12-ME1-09-t106-graphics.nro` | 179,621,944 | `3ccae3b08a2850a8164bbcf47d81492d74b592d41b9da36c38f4dad98066e595` |
+| `13-ME1-09-multicore-graphics.nro` | 181,997,624 | `bcccd49c8213209b66ed5cd8c507f7f97d41c60673b47658b6a127ea7821cda5` |
+| `14-ME1-13-run-logs.nro` | 182,009,912 | `edeb8931ea1c704e7638f4e7c4c7cde94c4f7a1fe7aa47db218c2dfb1abe05c8` |
+
+**11 ? multicore on 09.** Four guest CPU preferences, graphics/submission on core 4 and
+services on core 5, subject to Horizon's effective CPU mask. Includes B1, B2/B3, B4 and B6;
+writer-generation pause and ASC changes are excluded. Exact-ELF ABI, `check_nro` and ISA
+checks passed ([manifest](https://github.com/aignis/mele-nx2/blob/923b40dba96409388554f0b433384ab16f4ff7a2/tests/t101_multicore/evidence/delivery.json)).
+The frozen multicore source candidate subsequently passed five QEMU seeds
+([bank](https://github.com/aignis/mele-nx2/blob/f5382bcce45285c837d20de9eb6da70a001bc75f/tests/t126_candidate/evidence/five-seeds/summary.json));
+the earlier debugger-capture failures remain recorded. FTP readback matched the exact NRO.
+Console logs recovered in T147 identify build `2a985f129bfc40ca91b4aeb69b35dd3a`, run
+`b8ebd4212a9ec42d029d005601c930a1`, with 168 attributed records and active frame telemetry.
+This confirms execution, not a sustained menu-speed improvement or a completed playthrough.
+
+**12 ? graphics on 09.** General texture/buffer lifetime, integer sampling, bitfield and
+LDS-barrier fixes, with matching shader-cache identity. The final artifact passed
+`check_nro`, ISA and object provenance checks; its CPU/runtime gate reached IME in
+502.22 seconds with 3,162 flips and no recorded crashes. Full PC before/after images are
+preserved in the [delivery evidence](https://github.com/aignis/mele-nx2/blob/f5e12abc7eff12d49e448d872f2f0caa66a77944/tests/t118_graphics/evidence/delivery.json).
+FTP readback matched. Console startup is identified by build
+`b51e38c4ca3d4787a4348a334ec35af6`, run `c5920b3f2e579fa130326e1e7a9d9060`;
+only three attributed audio records were recovered. They do not validate console graphical
+correctness; visual confirmation remains pending.
+
+**13 ? combined multicore and graphics.** Composes the 12 graphics with the frozen
+multicore sources. Exact-ELF ABI, B1?B6, `check_nro` and ISA passed
+([manifest](https://github.com/aignis/mele-nx2/blob/a3e8d2f2312b851d64322d2a1edbcff89c2c708f/tests/t135_combined/evidence/delivery.json)).
+The first QEMU attempt failed because the host retained a stale GNM-generator snapshot;
+the original failure is preserved alongside the
+[diagnosis and correction](https://github.com/aignis/mele-nx2/blob/43f21b75f9f2ec6e4b376e8a658d084bb126a3fe/tests/t139_abort/evidence/result.json).
+The corrected resumed bank produced PASS results for 101, 202, 303 and 404; 505 was
+cancelled by instruction to release the bank for logging diagnostics, so **there is no
+completed 5/5 result for the combined candidate**
+([preserved results](https://github.com/aignis/mele-nx2/tree/4f8810a9/tests/t153_bank_handover/evidence/preserved-t141)).
+FTP readback matched. Console logs identify build `e694f80d95eb48859913e83665d162f9`,
+run `db88d2dc622e6deb19da81c8014ae6a7`, with 276 attributed records. Legacy shared fatal/OOM
+files lack reliable run attribution; they cannot establish which build or run caused an
+allocation failure. No stable-performance or successful-playthrough claim is made.
+
+**14 ? diagnostic logging on 13.** Build `943ca22f7f504607b396adb9fb83db24` preserves the
+13 multicore/graphics composition and adds logging source `2c5b7b8b`. Each startup reserves
+a fresh `sdmc:/me1/runs/<build>/<run>/` directory, including emergency, Vulkan and OOM
+records. Raw Vulkan failures are persisted before the optional OOM dump or assertion.
+`check_nro` passed on the NRO and matching ELF; ISA found zero prohibited instructions
+and 25 inherited observations matching 13. `t149_check_run_logs.py` passed on the final ELF.
+E1's sealed native/AArch64 fixture tests were reused after checking byte-identical session,
+I/O and routing sources: two starts of the same binary created separate directories and
+preserved the first; fatal-path persistence also passed with logging locks held.
+These are short fixture checks, not two Horizon boots of the final NRO. No new five-seed
+bank or route to Shepard was requested for this diagnostic build.
+[Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/8dbc089624657e20981378eec144045727ed0883/tests/t154_nro14/evidence/delivery.json).
+**Pending:** FTP upload/readback verification (E4/T152), console startup and collection of
+the new per-run records; then diagnose the observed console failure and measure menu
+correctness/performance. The 13 and validated 09 remain available.
 
 ## What the analysis phase produced
 
