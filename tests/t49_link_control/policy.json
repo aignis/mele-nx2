@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "name": "fast_libc",
+      "required": [
+        "lift_fast_memcpy",
+        "lift_fast_memmove",
+        "lift_fast_memset"
+      ],
+      "optional_regex": "^lift_fast_(mem|str|wcs)",
+      "provider": [
+        "lift_fast_libc.o"
+      ],
+      "strong": true
+    },
+    {
+      "name": "slow_libc",
+      "required": [
+        "hle_dispatch",
+        "hle_dispatch_frame"
+      ],
+      "provider": [
+        "sw_libc_shims.o"
+      ],
+      "strong": true
+    },
+    {
+      "name": "sdk_libc_targets",
+      "required": [
+        "memcpy",
+        "memmove",
+        "memset"
+      ],
+      "strong": true
+    },
+    {
+      "name": "heap_frontend",
+      "required": [
+        "lift_heap_dispatch",
+        "lift_fast_heap_malloc",
+        "lift_fast_heap_free",
+        "lift_fast_heap_realloc",
+        "lift_fast_heap_calloc"
+      ],
+      "provider": [
+        "lift_heap.o"
+      ],
+      "strong": true
+    },
+    {
+      "name": "heap_core",
+      "required": [
+        "lift_heap_malloc",
+        "lift_heap_calloc",
+        "lift_heap_free",
+        "lift_heap_realloc",
+        "lift_heap_memalign"
+      ],
+      "provider": [
+        "lift_heap_core.o"
+      ],
+      "strong": true
+    },
+    {
+      "name": "FIOS",
+      "required": [
+        "hle_dispatch"
+      ],
+      "optional_regex": "^fios_",
+      "provider": [
+        "sw_libc_shims.o"
+      ],
+      "strong_required_only": true,
+      "scope": "FIOS local functions may be inlined into this selected slow dispatcher; absence of a local symbol is not absence of writes."
+    },
+    {
+      "name": "call_guest_cb",
+      "required": [
+        "call_guest_cb"
+      ],
+      "provider": [
+        "bare_guest_call.o"
+      ],
+      "strong": true,
+      "allow_notype_required": true
+    },
+    {
+      "name": "guest_reservation",
+      "required": [
+        "lift_guest_store_acquire",
+        "lift_guest_store_release"
+      ],
+      "provider": [
+        "lift_guest_store.o"
+      ],
+      "strong": true,
+      "native_only": true
+    },
+    {
+      "name": "write_provider",
+      "required": [
+        "lift_vc_memory_write_acquire",
+        "lift_vc_memory_write_release"
+      ],
+      "provider": [
+        "backend.cpp.o"
+      ],
+      "strong": true,
+      "native_only": true
+    }
+  ],
+  "blocked_dependencies": [
+    "T40 final Switch ELF/map and complete ABI closure not available",
+    "T44 pad publication and complete host-writer review pending",
+    "T46 CP/renderer writer ownership review pending"
+  ],
+  "scope": "Selected-provider link identity only. Symbol presence and call edges do not prove interval/lock correctness or complete host-writer coverage; never authorizes composition or FTP by itself."
+}

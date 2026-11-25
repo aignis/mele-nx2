@@ -1,0 +1,4 @@
+{
+  "status": "REJECTED",
+  "reason": "NATIVE_RESERVATION_SYMBOLS_MISSING lift_guest_store_acquire,lift_guest_store_release,lift_vc_memory_write_acquire,lift_vc_memory_write_release"
+}

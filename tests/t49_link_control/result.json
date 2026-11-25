@@ -1,0 +1,363 @@
+{
+  "status": "PASS",
+  "scope": "Control tested against the sealed exact Switch 10b link, not a final T40 two-core ELF; host CPU-only evidence cannot replace the missing production link.",
+  "identity": {
+    "closure": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t7/abi/final-verification.json",
+    "closure_sha256": "49b1b22e226f13255a4fa29ede1570b2c9fe665a76ff4bfab712fd4bc866ee99",
+    "catalog": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t7/abi/link-catalog.json",
+    "catalog_sha256": "90afdadcca94cc795ffb385997c8efa9998bb516567ac7a4c676f1ec04b85097",
+    "build_id": "847cdaa29eb84bf7a1a1039007f73c01",
+    "elf": {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/10b-ME1-videocore-compute-diagnostic-nx2.elf",
+      "bytes": 362522064,
+      "sha256": "e24faa5233fac1f77a08e6578ae6a6aab8765612eba70aab1e0afdb712507684"
+    },
+    "map": {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/10b-ME1-videocore-compute-diagnostic.map",
+      "sha256": "84f1db6ba0ed153a37e62437c583b667762f1fd58a3ef0e6e914d69183411b19"
+    },
+    "raw_elf": {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/10b-ME1-videocore-compute-diagnostic.elf",
+      "sha256": "56a1e30d0f8f2f99c613768c9440ea349e78eab630c9484020ffdd1a5ddc41e7"
+    }
+  },
+  "selected_groups": [
+    {
+      "group": "fast_libc",
+      "missing": [],
+      "providers": [
+        {
+          "name": "lift_fast_memcpy",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+          "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+        },
+        {
+          "name": "lift_fast_memcmp",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+          "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+        },
+        {
+          "name": "lift_fast_memset",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+          "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+        },
+        {
+          "name": "lift_fast_strlen",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+          "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+        },
+        {
+          "name": "lift_fast_wcscmp",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+          "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+        },
+        {
+          "name": "lift_fast_wcslen",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+          "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+        },
+        {
+          "name": "lift_fast_memmove",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+          "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+        }
+      ]
+    },
+    {
+      "group": "slow_libc",
+      "missing": [],
+      "providers": [
+        {
+          "name": "hle_dispatch",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+          "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+        },
+        {
+          "name": "hle_dispatch_frame",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+          "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+        }
+      ]
+    },
+    {
+      "group": "sdk_libc_targets",
+      "missing": [],
+      "providers": [
+        {
+          "name": "memcpy",
+          "kind": "member",
+          "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/lib/pic/libg.a",
+          "member": "libc_a-memcpy.o",
+          "sha256": "03f66b059ffcf758e98557de517657fb58ffd6028e4ae950f14cb6bd5b12df14"
+        },
+        {
+          "name": "memset",
+          "kind": "member",
+          "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/lib/pic/libg.a",
+          "member": "libc_a-memset.o",
+          "sha256": "1181b14977e67c2646f41dfb42a945c0f264e8affcc29eec622eea11518ce684"
+        },
+        {
+          "name": "memmove",
+          "kind": "member",
+          "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/lib/pic/libg.a",
+          "member": "libc_a-memcpy.o",
+          "sha256": "03f66b059ffcf758e98557de517657fb58ffd6028e4ae950f14cb6bd5b12df14"
+        }
+      ]
+    },
+    {
+      "group": "heap_frontend",
+      "missing": [],
+      "providers": [
+        {
+          "name": "lift_fast_heap_realloc",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap.o",
+          "sha256": "7eb01d5e246b39b984b9a2a30af885110de544f05b587a8ef269665b65495d74"
+        },
+        {
+          "name": "lift_fast_heap_malloc",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap.o",
+          "sha256": "7eb01d5e246b39b984b9a2a30af885110de544f05b587a8ef269665b65495d74"
+        },
+        {
+          "name": "lift_heap_dispatch",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap.o",
+          "sha256": "7eb01d5e246b39b984b9a2a30af885110de544f05b587a8ef269665b65495d74"
+        },
+        {
+          "name": "lift_fast_heap_free",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap.o",
+          "sha256": "7eb01d5e246b39b984b9a2a30af885110de544f05b587a8ef269665b65495d74"
+        },
+        {
+          "name": "lift_fast_heap_calloc",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap.o",
+          "sha256": "7eb01d5e246b39b984b9a2a30af885110de544f05b587a8ef269665b65495d74"
+        }
+      ]
+    },
+    {
+      "group": "heap_core",
+      "missing": [],
+      "providers": [
+        {
+          "name": "lift_heap_memalign",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap_core.o",
+          "sha256": "ff3bde80f2880681ab695eaf296c80b80ef61541887bf4a4ebc9883256ff00a6"
+        },
+        {
+          "name": "lift_heap_free",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap_core.o",
+          "sha256": "ff3bde80f2880681ab695eaf296c80b80ef61541887bf4a4ebc9883256ff00a6"
+        },
+        {
+          "name": "lift_heap_malloc",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap_core.o",
+          "sha256": "ff3bde80f2880681ab695eaf296c80b80ef61541887bf4a4ebc9883256ff00a6"
+        },
+        {
+          "name": "lift_heap_realloc",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap_core.o",
+          "sha256": "ff3bde80f2880681ab695eaf296c80b80ef61541887bf4a4ebc9883256ff00a6"
+        },
+        {
+          "name": "lift_heap_calloc",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap_core.o",
+          "sha256": "ff3bde80f2880681ab695eaf296c80b80ef61541887bf4a4ebc9883256ff00a6"
+        }
+      ]
+    },
+    {
+      "group": "FIOS",
+      "missing": [],
+      "providers": [
+        {
+          "name": "fios_suffix",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+          "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+        },
+        {
+          "name": "fios_find",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+          "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+        },
+        {
+          "name": "fios_size_of",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+          "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+        },
+        {
+          "name": "fios_open_path",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+          "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+        },
+        {
+          "name": "fios_path",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+          "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+        },
+        {
+          "name": "fios_log",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+          "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+        },
+        {
+          "name": "fios_dir_read",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+          "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+        },
+        {
+          "name": "hle_dispatch",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+          "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+        }
+      ]
+    },
+    {
+      "group": "call_guest_cb",
+      "missing": [],
+      "providers": [
+        {
+          "name": "call_guest_cb",
+          "kind": "object",
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/bare_guest_call.o",
+          "sha256": "5cae1a6fce110654f3d012245d3401e9b10146c78e27a623b75815b519368ff4"
+        }
+      ]
+    },
+    {
+      "group": "guest_reservation",
+      "missing": [
+        "lift_guest_store_acquire",
+        "lift_guest_store_release"
+      ],
+      "providers": []
+    },
+    {
+      "group": "write_provider",
+      "missing": [
+        "lift_vc_memory_write_acquire",
+        "lift_vc_memory_write_release"
+      ],
+      "providers": []
+    }
+  ],
+  "reservation_links": {
+    "callback_calls_generated_store_thunk": false,
+    "acquire_calls_write_provider": false,
+    "release_calls_write_provider": false
+  },
+  "tests": [
+    {
+      "label": "map-ownership-unit-tests",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/tests/t49_link_control/test_ownership.py"
+      ],
+      "expected_rc": 0,
+      "actual_rc": 0,
+      "expected_reason": null
+    },
+    {
+      "label": "available-switch-link",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/scripts/t49_switch_link_control.py",
+        "--closure",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t7/abi/final-verification.json",
+        "--catalog",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t7/abi/link-catalog.json",
+        "--policy",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/tests/t49_link_control/policy.json",
+        "--out",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t49/verified-run/positive.json"
+      ],
+      "expected_rc": 0,
+      "actual_rc": 0,
+      "expected_reason": null
+    },
+    {
+      "label": "negative-selected-provider",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/scripts/t49_switch_link_control.py",
+        "--closure",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t7/abi/final-verification.json",
+        "--catalog",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t7/abi/link-catalog.json",
+        "--policy",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t49/verified-run/wrong-provider.json",
+        "--out",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t49/verified-run/negative-provider.json"
+      ],
+      "expected_rc": 1,
+      "actual_rc": 1,
+      "expected_reason": "PROVIDER_MISMATCH lift_fast_memcpy"
+    },
+    {
+      "label": "negative-old-link-is-not-native-ready",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/scripts/t49_switch_link_control.py",
+        "--closure",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t7/abi/final-verification.json",
+        "--catalog",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t7/abi/link-catalog.json",
+        "--policy",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/tests/t49_link_control/policy.json",
+        "--require-native",
+        "--out",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t49/verified-run/negative-native.json"
+      ],
+      "expected_rc": 1,
+      "actual_rc": 1,
+      "expected_reason": "NATIVE_RESERVATION_SYMBOLS_MISSING"
+    }
+  ],
+  "native_composition": "BLOCKED_PENDING_REVIEWED_T40_T44_T46_CUT",
+  "blocked_dependencies": [
+    "T40 final Switch ELF/map and complete ABI closure not available",
+    "T44 pad publication and complete host-writer review pending",
+    "T46 CP/renderer writer ownership review pending"
+  ],
+  "control_sha256": "d6a3e2e4a84f442071bd7dbdda62774165bd38dbdc228ded5d9d2f55ffd88787",
+  "abi_tool_sha256": "46f540c5e1b7bd5d682528127d207ec9f1d2dccb8a581c96e848586fcff051b6",
+  "full_evidence": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t49/verified-run",
+  "t40_source_reviewed_for_scope": "93cc3eb6dbba0fae9a44fd9d632ec7b1e00afb47",
+  "t40_available_evidence": "Production SDK objects and CPU-only /home/icasula/e1-t40-game/build/lift-host; no final Switch T40 ELF/map used",
+  "usage_after_T44_T46": "Run t49_switch_link_control.py with the exact newly composed final ABI closure/catalog, this reviewed provider policy and --require-native; writer-coverage acceptance remains a separate blocking prerequisite.",
+  "unit_tests_passed": 8,
+  "negative_controls_passed": 2
+}
