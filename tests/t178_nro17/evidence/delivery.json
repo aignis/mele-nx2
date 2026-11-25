@@ -1,0 +1,30 @@
+{
+  "task": "T178",
+  "composition_task": "T176",
+  "status": "READY_FOR_FTP",
+  "target": "17-ME1-16-scratch-diagnostic",
+  "branch": "e2/t176-nro17",
+  "base": "f5e12abc7eff12d49e448d872f2f0caa66a77944",
+  "composition16": "83d4c0bb8ac8f9fe32bec712d18d2b588a9f8009",
+  "scratch_source": "f0ca4ba93f8d72e1968a6922a5378a35e05a3e24",
+  "build_id": "a485649e2206440bb6e7740a1029228a",
+  "nro": {
+    "path": "/home/icasula/e2-t176-nro17/dist/17-ME1-16-scratch-diagnostic.nro",
+    "bytes": 182018104,
+    "sha256": "d2e33733248c4351277a0b23c16b36eb11f4971bdebc9089522da42c5b14a9e8"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t176-nro17/runtime/switch/build-17-ME1-16-scratch-diagnostic/17-ME1-16-scratch-diagnostic-nx2.elf",
+    "sha256": "9fe41ae60afd3194b40fa4329f3b166cdd4884d55f1358e48f4ba4bdc3cf56e5"
+  },
+  "gates": {
+    "check_nro": "PASS",
+    "isa": "PASS:0 prohibited;25 inherited observations match14",
+    "instrumented_scratch_call": "PASS",
+    "brief_test": "Reuse T175 native/AArch64 exact-method fixtures: success and two failure cases; output/source hashes match; Horizon pending"
+  },
+  "horizon": "PENDING",
+  "ftp": "PENDING E4",
+  "seeds": "Not requested",
+  "renderer_library_sha256": "dc62a901d279f7d4a02f9702bb843cc4acde7d2e44a99e9970c3c283e48467e1"
+}

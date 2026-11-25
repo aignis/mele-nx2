@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "recompiled": true,
+  "rows": [
+    {
+      "symbol": "main",
+      "object": "runtime_lift.o",
+      "object_sha256": "f83c7565258d221dcf48cb05d04bcd535faaa4280cfc9c3bc87754f2fd0e3db0",
+      "map_entry": " .text.startup.main\n                0x00000000000a16e0      0x500 runtime_lift.o"
+    },
+    {
+      "symbol": "lift_log_open_sd",
+      "object": "lift_nro_io.o",
+      "object_sha256": "f6eda98d436a6c153862c387fafbc83f1bbb898a55894e01d104bc8e9c1f161f",
+      "map_entry": " .text.lift_log_open_sd\n                0x0000000009e44180      0x29c lift_nro_io.o"
+    },
+    {
+      "symbol": "lift_session_boot_trace",
+      "object": "lift_session.o",
+      "object_sha256": "0dfbc5afcf86c6feb41971da6dbd74b85594639d205663d087261f5f118f162f",
+      "map_entry": " .text.lift_session_boot_trace\n                0x0000000009e45440      0xb54 lift_session.o"
+    }
+  ]
+}
