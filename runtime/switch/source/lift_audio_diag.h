@@ -12,13 +12,13 @@ extern "C" {
 /* Cumulative independent atomic fields: snapshot is approximate across writers. */
 enum AudioDiagCounter { AD_OPEN, AD_OPEN_FALLBACK, AD_OUTPUT, AD_OUTPUTS, AD_DRAIN,
  AD_OFFERED, AD_ACCEPTED, AD_DROP_FORMAT, AD_DROP_FREQ, AD_DROP_LEN, AD_DROP_PTR,
- AD_DROP_BACKEND, AD_ERRORS, AD_BLOCKS, AD_INPUT_NONZERO, AD_CONVERTED_NONZERO, AD_COUNT };
+ AD_DROP_BACKEND, AD_ERRORS, AD_BLOCKS, AD_INPUT_NONZERO, AD_CONVERTED_NONZERO, AD_ACCEPTED_NONZERO, AD_COUNT };
 enum AudioDiagBackend { AB_UNDERRUN, AB_REBUFFER, AB_RESUME, AB_POP_FRAMES,
  AB_ZERO_FRAMES, AB_INITIAL_ZERO_FRAMES, AB_APPEND, AB_APPEND_NONZERO, AB_RELEASE,
- AB_ERRORS, AB_COUNT };
+ AB_ERRORS, AB_POP_NONZERO, AB_RELEASE_NONZERO, AB_COUNT };
 typedef struct { uint64_t count[AD_COUNT]; uint32_t format, frequency, frames; } AudioDiagPort;
 typedef struct { AudioDiagPort port[AUDIO_DIAG_PORTS]; uint64_t backend[AB_COUNT];
- uint64_t audio3d[AUDIO_DIAG_3D]; uint32_t state, last_error, last_error_site; } AudioDiagSnapshot;
+ uint64_t audio3d[AUDIO_DIAG_3D]; uint64_t pad_samples, pad_presses; uint32_t pad_buttons; uint32_t state, last_error, last_error_site; } AudioDiagSnapshot;
 void lift_audio_diag_add(unsigned port, enum AudioDiagCounter key, uint64_t n);
 void lift_audio_diag_open(unsigned port,unsigned format,unsigned frequency,unsigned frames,int ready);
 void lift_audio_diag_backend(enum AudioDiagBackend key,uint64_t n);
@@ -26,6 +26,7 @@ void lift_audio_diag_state(int state);
 void lift_audio_diag_error(unsigned site,uint32_t rc);
 void lift_audio_diag_3d(const char *name);
 void lift_audio_diag_block(unsigned port,const void *input,unsigned frames,unsigned format,const int16_t *converted);
+void lift_audio_diag_pad(uint32_t buttons);
 void lift_audio_diag_snapshot(AudioDiagSnapshot *out);
 /* Consumer-owned, zero-initialized cursor. Do not copy/reset while in use.
  * Only this reader's nonblocking gate is held during the sink callback; never
