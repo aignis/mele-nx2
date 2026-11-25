@@ -1,0 +1,280 @@
+[
+  {
+    "source": "runtime/switch/source/lift_dispatch.c",
+    "sha256": "a0e5fe82cac0a20393ff7864977e935bb608fe1a960fcfe8bb18974f3f9412d8",
+    "lines": [
+      {
+        "line": 196,
+        "text": "extern void lift_hle_enter(void);"
+      },
+      {
+        "line": 197,
+        "text": "extern void lift_hle_leave(void);"
+      },
+      {
+        "line": 198,
+        "text": "static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *call);"
+      },
+      {
+        "line": 199,
+        "text": "/* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site.  The depth counter tells the dispatch"
+      },
+      {
+        "line": 200,
+        "text": " * quota (lift_threads.c) that this fiber is inside an HLE and must not be preempted by it. */"
+      },
+      {
+        "line": 201,
+        "text": "void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {"
+      },
+      {
+        "line": 202,
+        "text": "#ifdef LIFT_GENERATION_PAUSE"
+      },
+      {
+        "line": 203,
+        "text": "    const char *pause_name=me1_name_for(site);"
+      },
+      {
+        "line": 204,
+        "text": "    LiftPauseFrame pause_frame=lift_pause_hle_begin(pause_name?pause_name:\"host_shim_hit\");"
+      },
+      {
+        "line": 205,
+        "text": "#endif"
+      },
+      {
+        "line": 206,
+        "text": "#ifdef LIFT_WG_ENABLED"
+      },
+      {
+        "line": 207,
+        "text": "    LiftWgFrame wg_bridge;uint64_t wg_ret=0,sp=call->args[7];if(sp<LIFT_GUEST_SIZE-8)memcpy(&wg_ret,guest+sp,8);lift_wg_enter(\"bridge\",call->args,wg_ret,&wg_bridge);"
+      },
+      {
+        "line": 208,
+        "text": "#endif"
+      },
+      {
+        "line": 209,
+        "text": "#ifdef LIFT_HLE_OBSERVER"
+      },
+      {
+        "line": 210,
+        "text": "    LiftHleFrame observed;"
+      },
+      {
+        "line": 211,
+        "text": "    lift_hle_observer_enter(me1_current_slot(), (uint64_t)(uintptr_t)shim, site, &observed);"
+      },
+      {
+        "line": 212,
+        "text": "#endif"
+      },
+      {
+        "line": 213,
+        "text": "    lift_hle_enter();"
+      },
+      {
+        "line": 214,
+        "text": "    host_shim_hit_inner(shim, site, call);"
+      },
+      {
+        "line": 215,
+        "text": "    lift_hle_leave();"
+      },
+      {
+        "line": 216,
+        "text": "#ifdef LIFT_GENERATION_PAUSE"
+      },
+      {
+        "line": 217,
+        "text": "    lift_pause_hle_end(pause_frame);"
+      },
+      {
+        "line": 218,
+        "text": "#endif"
+      },
+      {
+        "line": 219,
+        "text": "#ifdef LIFT_WG_ENABLED"
+      },
+      {
+        "line": 220,
+        "text": "    lift_wg_leave(&wg_bridge);"
+      },
+      {
+        "line": 221,
+        "text": "#endif"
+      },
+      {
+        "line": 222,
+        "text": "#ifdef LIFT_HLE_OBSERVER"
+      },
+      {
+        "line": 223,
+        "text": "    /* Captured slot + stack-local previous frame survive yields and callbacks. */"
+      },
+      {
+        "line": 224,
+        "text": "    lift_hle_observer_leave(&observed);"
+      },
+      {
+        "line": 225,
+        "text": "#endif"
+      }
+    ]
+  },
+  {
+    "source": "runtime/bare/libc_shims.c",
+    "sha256": "d8f31e75df668fd06a67263c98fcb10ab3db6768318dd60147e8022648868949",
+    "lines": [
+      {
+        "line": 3354,
+        "text": " if(str_eq(name,\"sceKernelCreateEqueue\") || str_eq(name,\"sceKernelDeleteEqueue\") || str_eq(name,\"sceKernelWaitEqueue\") || str_eq(name,\"sceVideoOutAddFlipEvent\") || str_eq(name,\"sceVideoOutSetFlipRate\")) return &bare_eq_lock;"
+      },
+      {
+        "line": 3355,
+        "text": " /* GNM pure packet writers or internally protected GNM/VO observation. Unhandled"
+      },
+      {
+        "line": 3356,
+        "text": "  * names use unimpl_lock. EQ-specific VideoOut routes were selected above. */"
+      },
+      {
+        "line": 3357,
+        "text": " if(str_pref(name,\"sceGnm\") || str_pref(name,\"sceVideoOut\")) return 0;"
+      },
+      {
+        "line": 3358,
+        "text": " if(str_pref(name,\"scePthread\") || str_pref(name,\"pthread_\")) return 0;"
+      },
+      {
+        "line": 3365,
+        "text": "uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult *result) {"
+      },
+      {
+        "line": 3366,
+        "text": " LiftPauseFrame pause_frame=lift_pause_hle_begin(name?name:\"unresolved HLE\");"
+      },
+      {
+        "line": 3367,
+        "text": " if(service_can_block(name)) lift_sync_assert_unlocked();"
+      },
+      {
+        "line": 3368,
+        "text": "#ifdef LIFT_WG_ENABLED"
+      },
+      {
+        "line": 3369,
+        "text": " LiftWgFrame wg_frame;uint64_t wg_ret=0;if(gok(args[7],8))memcpy(&wg_ret,guest+args[7],8);lift_wg_enter(name,args,wg_ret,&wg_frame);"
+      },
+      {
+        "line": 3370,
+        "text": "#endif"
+      },
+      {
+        "line": 3371,
+        "text": " HleServiceActivation activation={service_lock(name)};"
+      },
+      {
+        "line": 3372,
+        "text": " if(activation.lock) lift_mutex_lock(activation.lock);"
+      },
+      {
+        "line": 3373,
+        "text": " uint64_t value=hle_dispatch_body(name,args,result,&activation);"
+      },
+      {
+        "line": 3374,
+        "text": " if(activation.lock) lift_mutex_unlock(activation.lock);"
+      },
+      {
+        "line": 3375,
+        "text": "#ifdef LIFT_WG_ENABLED"
+      },
+      {
+        "line": 3376,
+        "text": " lift_wg_leave(&wg_frame);"
+      },
+      {
+        "line": 3377,
+        "text": "#endif"
+      },
+      {
+        "line": 3378,
+        "text": " lift_pause_hle_end(pause_frame);"
+      }
+    ]
+  },
+  {
+    "source": "runtime/switch/source/lift_generation_pause.c",
+    "sha256": "ac69ac6e38cca491897e83f10e8e670a3e774fedc8dfed6157e2247564e9a43b",
+    "lines": [
+      {
+        "line": 80,
+        "text": "static void attach(uint64_t id,const char*n){if(!owner_handle)owner_handle=lift_pause_writer_register(id,n);}"
+      },
+      {
+        "line": 81,
+        "text": "void lift_pause_guest_begin(uint64_t id){lift_sync_assert_unlocked();if(root||depth)abort();attach(id,\"guest\");lift_pause_writer_enter(owner_handle);depth=root=1;current_label=\"guest\";}"
+      },
+      {
+        "line": 82,
+        "text": "void lift_pause_guest_end(void){lift_sync_assert_unlocked();if(!owner_handle)return;if(idle)abort();lift_pause_writer_leave(owner_handle);lift_pause_writer_unregister(owner_handle);owner_handle=0;depth=root=0;current_label=0;}"
+      },
+      {
+        "line": 83,
+        "text": "LiftPauseFrame lift_pause_hle_begin(const char*n){LiftPauseFrame f={current_label};if(idle)abort();"
+      },
+      {
+        "line": 84,
+        "text": " if(!depth){attach(UINT64_MAX,n);lift_pause_writer_enter(owner_handle);}else if(root&&depth==1)lift_pause_writer_poll(owner_handle);"
+      },
+      {
+        "line": 85,
+        "text": " ++depth;current_label=n;lift_pause_writer_label(owner_handle,n);return f;"
+      },
+      {
+        "line": 86,
+        "text": "}"
+      },
+      {
+        "line": 87,
+        "text": "void lift_pause_hle_end(LiftPauseFrame f){if(!depth||idle)abort();current_label=f.previous;lift_pause_writer_label(owner_handle,current_label?current_label:\"hle-exit\");if(!--depth){lift_pause_writer_leave(owner_handle);if(!root){lift_pause_writer_unregister(owner_handle);owner_handle=0;}}else if(root&&depth==1)lift_pause_writer_poll(owner_handle);}"
+      },
+      {
+        "line": 88,
+        "text": "void lift_pause_runtime_poll(void){"
+      },
+      {
+        "line": 89,
+        "text": " /* A nested HLE (including a guest callback or cooperative fibre suspended in"
+      },
+      {
+        "line": 90,
+        "text": "  * one) may still publish bytes when it returns. Only the outer guest interval"
+      },
+      {
+        "line": 91,
+        "text": "  * is certified by generic dispatch/yield points. HLE waits need explicit idle. */"
+      },
+      {
+        "line": 92,
+        "text": " if(owner_handle&&!idle&&root&&depth==1)lift_pause_writer_poll(owner_handle);"
+      },
+      {
+        "line": 93,
+        "text": "}"
+      },
+      {
+        "line": 94,
+        "text": "unsigned lift_pause_idle_begin(const char*why){lift_sync_assert_unlocked();if(!owner_handle)return 0;if(idle)abort();lift_pause_writer_label(owner_handle,why);lift_pause_writer_leave(owner_handle);idle=1;return 1;}"
+      },
+      {
+        "line": 95,
+        "text": "void lift_pause_idle_end(unsigned active){lift_sync_assert_unlocked();if(!active)return;if(!idle)abort();lift_pause_writer_enter(owner_handle);idle=0;lift_pause_writer_label(owner_handle,current_label);}"
+      }
+    ]
+  }
+]

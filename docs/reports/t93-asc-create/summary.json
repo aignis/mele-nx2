@@ -1,0 +1,43 @@
+{
+  "base": "35515617",
+  "enabled": false,
+  "results": [
+    {
+      "case": "original-active",
+      "negative_confirmed": true
+    },
+    {
+      "case": "original-closed",
+      "bytes": 4096,
+      "sha256": "623b77a9873b9330c638258293cf7b3d0b3696378d863a5ee3d6c7690d38a0e1",
+      "match": true
+    },
+    {
+      "case": "fixed-active",
+      "bytes": 4096,
+      "sha256": "623b77a9873b9330c638258293cf7b3d0b3696378d863a5ee3d6c7690d38a0e1",
+      "match": true
+    },
+    {
+      "case": "fixed-closed",
+      "bytes": 4096,
+      "sha256": "623b77a9873b9330c638258293cf7b3d0b3696378d863a5ee3d6c7690d38a0e1",
+      "match": true
+    }
+  ],
+  "real_entries": "Entire upstream gnmdriver.cpp compiled twice: original and patched; MapComputeQueue/DingDong called with production signatures and actual guest addresses",
+  "runtime_admission": "Exact host_shim_hit body extracted from lift_dispatch.c; test inner adapter routes call frame to real GNM entries; lift_hle_enter/leave are empty scheduler adapters, generation admission is real",
+  "contexts": {
+    "active": "lift_pause_guest_begin root; HLE held before map, request times out while active; then release to HLE safe point",
+    "closed": "standalone HLE called after pause; body cannot enter until resume"
+  },
+  "finding": "HLE admission exists but raw initial zero can be overwritten by GPU readback after its safe point; original-active demonstrates 0 -> 0x3c3c3c3c",
+  "fix": "Pending initialization retains address; GuestIdleWait releases HLE admission while T85 executor downloads and publishes zero plus invalidation in one generation",
+  "first_use": "Real DingDong reads guest ring and submits two NOPs; CP progress aliases show original stores 2,2,4,4 after zero/map completion",
+  "qemu": "Not run: E2 reservation",
+  "limits": [
+    "No final Switch renderer/ELF/NRO or console validation",
+    "Test substitutes runtime inner dispatch name routing with a direct frame adapter; does not claim integration of GNM into the import dispatcher",
+    "No concurrent unmap or queue destruction coverage"
+  ]
+}
