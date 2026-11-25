@@ -208,9 +208,17 @@ experimental and is not enabled by this change.**
 on 25 November 2026 at 22:17:47 UTC matched all 182,026,296 bytes and the exact SHA-256
 listed above; build 18 was preserved.
 **Physical Switch 2 test (user report):** the logo-and-planet animation finished, then
-the game closed before the in-engine cinematic. The cause remains pending analysis of
-the corresponding build 19 session; the allocation failure recorded in build 18 must
-not be assumed to explain this closure.
+the game closed before the in-engine cinematic. T204 recovered run
+`2f3d92a0459e653b767b1142010812a0` (build `925f1b55c37b45eb9f3afded4ebe4031`).
+Request `24135` failed for **12,271,616 bytes**: all three intercepted `vkAllocateMemory`
+attempts and the enclosing VMA request returned `VkResult=-2`
+(`VK_ERROR_OUT_OF_DEVICE_MEMORY`), followed by assert/abort. At that failure the process
+memory query reported **4,030,464 bytes available**, while the buffer trace counted
+**344,539,136 pending bytes**. These are process availability and tracked pending-buffer
+bytes, respectively. No explicit fusion/merge event was recorded; the range record is
+not proof of a completed fusion for this failed request. The logs do not establish what
+portion of the pending bytes was safe to reclaim, or that preventive GC would avoid the
+failure; that remains under investigation.
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/313d3753c09c6774435b426213eb1847ab08fcd0/tests/t200_nro19/evidence/delivery.json).
 
 ## What the analysis phase produced
