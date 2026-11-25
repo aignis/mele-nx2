@@ -281,6 +281,14 @@ two-core-corpus-check:
 $(OUTPUT).elf: two-core-corpus-check
 endif
 $(OUTPUT).elf: $(OFILES)
+# Only the affinity binder gets the T61 selector; other compile commands stay identical.
+ifneq ($(strip $(T61_SERVICE_CORE_ORDINAL)),)
+ifneq ($(ME1_NATIVE_2CORE),1)
+$(error T61_SERVICE_CORE_ORDINAL requires ME1_NATIVE_2CORE=1; FTP remains blocked by T37)
+endif
+lift_2c0.o: CFLAGS += -DLIFT_T61_SERVICE_CORE_ORDINAL=$(T61_SERVICE_CORE_ORDINAL)
+endif
+
 lift_nro_io.o: $(CURDIR)/lift_build_identity.h
 shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c $(TOPDIR)/Makefile.runtime-lift
 	@grep -q '^void _shim_' $<

@@ -13,6 +13,18 @@ static pthread_mutex_t records_mutex=PTHREAD_MUTEX_INITIALIZER;
 #define LOCK() pthread_mutex_lock(&records_mutex)
 #define UNLOCK() pthread_mutex_unlock(&records_mutex)
 #endif
+/* T61 changes service placement only. Guest owner policy/corpus stay ad4b4a71.
+ * The ordinal is among effective process rights, never a physical core count.
+ * This option is for blocked preparation; enabling it does not authorize native graphics. */
+#ifdef LIFT_T61_SERVICE_CORE_ORDINAL
+#if LIFT_T61_SERVICE_CORE_ORDINAL < 1 || LIFT_T61_SERVICE_CORE_ORDINAL > 63
+#error "T61 service ordinal must leave the first permitted core for guest"
+#endif
+static uint64_t t61_service_mask(uint64_t permitted) {
+ for(unsigned i=0;i<LIFT_T61_SERVICE_CORE_ORDINAL && permitted;i++) permitted&=permitted-1;
+ return permitted & (0-permitted);
+}
+#endif
 static Lift2c0Snapshot records;
 static Lift2c0FatalSink fatal_sink;
 static void *fatal_context;
@@ -26,13 +38,25 @@ void lift_2c0_bind_role(Lift2c0Role role){
  r.before_rc=svcGetThreadCoreMask(&r.ideal,&r.before,CUR_THREAD_HANDLE);
  r.priority_rc=svcGetThreadPriority(&r.priority,CUR_THREAD_HANDLE);
  uint64_t g=r.process & (0-r.process),rest=r.process & ~g;
+#ifdef LIFT_T61_SERVICE_CORE_ORDINAL
+ (void)rest;
+ r.chosen=role==LIFT_2C0_GUEST?g:t61_service_mask(r.process);
+#else
  r.chosen=role==LIFT_2C0_GUEST?g:(rest?(rest & (0-rest)):g);
+#endif
  r.set_rc=(R_SUCCEEDED(r.info_rc)&&r.chosen)
   ?svcSetThreadCoreMask(CUR_THREAD_HANDLE,__builtin_ctzll(r.chosen),r.chosen)
   :(r.info_rc?r.info_rc:1);
  r.after_rc=svcGetThreadCoreMask(&r.ideal,&r.after,CUR_THREAD_HANDLE);
  r.core_now=svcGetCurrentProcessorNumber();r.valid=1;
+#ifdef LIFT_T61_SERVICE_CORE_ORDINAL
+ /* A failed or downgraded service binding invalidates a comparison, too. */
+ int fatal=R_FAILED(r.info_rc)||R_FAILED(r.before_rc)||R_FAILED(r.priority_rc)||
+           R_FAILED(r.set_rc)||R_FAILED(r.after_rc)||!r.chosen||r.after!=r.chosen||
+           r.core_now!=__builtin_ctzll(r.chosen);
+#else
  int fatal=role==LIFT_2C0_GUEST&&(R_FAILED(r.set_rc)||R_FAILED(r.after_rc)||r.after!=r.chosen);
+#endif
  Lift2c0FatalSink sink=NULL;void *ctx=NULL;Lift2c0Snapshot final;
  LOCK();r.updates=records.roles[role].updates+1;records.roles[role]=r;++records.generation;
  if(fatal){final=records;sink=fatal_sink;ctx=fatal_context;}
