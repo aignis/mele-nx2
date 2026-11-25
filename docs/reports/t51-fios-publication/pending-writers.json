@@ -1,0 +1,28 @@
+{
+  "host_writers_complete": false,
+  "fios_direct_outputs_closed": true,
+  "fios_pending": [],
+  "scope": "FHReadSync/FHPreadSync, FHOpenSync, StatSync, DHOpen/DHOpenSync, DHReadSync. Write-side/archive stubs still have no output and are unchanged.",
+  "pending": [
+    {
+      "file": "runtime/bare/libc_shims.c",
+      "writer": "qsort comparator / std::_Execute_once (_ZSt13_Execute_onceRSt9once_flagPFiPvS1_PS1_ES1_) callback",
+      "reason": "Destinations reached through guest callbacks remain indeterminate in T47; this task does not certify their write coverage."
+    },
+    {
+      "writer": "lift_fast_libc, heap, generated shims, other service-result/thread-init/renderer writers",
+      "reason": "Require composition-specific inventory and ELF/map provider check; unchanged outside this delta."
+    },
+    {
+      "file": "runtime/host/lift_audio_silent.c",
+      "writer": "sceAudioOutGetPortState / sceAudioOutGetLastOutputTime",
+      "bytes": [
+        32,
+        8
+      ],
+      "reason": "Independent paced PC diagnostic backend remains delegated, see T50; not the Switch ME1_AUDIO path."
+    }
+  ],
+  "no_nro": true,
+  "graphics_composition_gate": "kept closed; no host_writers_complete flag changed"
+}

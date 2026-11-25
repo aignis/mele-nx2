@@ -1,0 +1,26 @@
+{
+  "base": "a3910c58c53f8fdd5f8b008c3be559bf07252ab1",
+  "source": "/home/icasula/e1-t51-fios-publication/runtime/bare/libc_shims.c",
+  "sha256": "abc6d1dfadd8e6afeac912bb721d3aa88509191828604a5af7c86b6118c6d60a",
+  "tested_generated_tokens_equal": true,
+  "guest_accesses_in_fios_body_and_frame": [
+    "fios_cur_gret = gok(a[7], 8) ? *(uint64_t *)(void *)(guest + a[7]) : 0;",
+    "memcpy(guest+p.address,p.data,(size_t)p.size);"
+  ],
+  "shared_helper": "fios_hread: sceFiosFHReadSync / sceFiosFHPreadSync",
+  "reservation": "only fios_dispatch_frame, after unlock and before memcpy, length=actual bytes",
+  "order": "fios_state_lock waits for every preceding publication before reading state/inputs; at most one outstanding payload",
+  "reentry_targets": [
+    "malloc",
+    "malloc",
+    "malloc",
+    "malloc",
+    "free",
+    "calloc",
+    "realloc",
+    "memalign",
+    "memalign"
+  ],
+  "dynamic_allocation": "only LIFT_GUEST_STORE_LEASE; above 1048 B; whole clamped read; freed after release and before completed ticket",
+  "default_cooperative_has_no_allocator_or_provider_reference": true
+}

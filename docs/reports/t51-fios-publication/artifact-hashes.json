@@ -1,0 +1,2118 @@
+{
+  "/home/icasula/e1-t51-evidence/vulkan-final/bank.o": {
+    "bytes": 117632,
+    "sha256": "71d1b8544a5a2ad672e25bb35e65a496446ec17473791092c30dd8f72bec824b"
+  },
+  "/home/icasula/e1-t51-evidence/vulkan-final/sync.o": {
+    "bytes": 15360,
+    "sha256": "c83b4ef593951433a5c2aa6244cab9c1d4b0fa514638da0f1ab4383b907f7df1"
+  },
+  "/home/icasula/e1-t51-evidence/vulkan-final/cases.o": {
+    "bytes": 32456,
+    "sha256": "8a95cf67274ee111ebb0f15bd5fbfdcc660f60290e4c903599cc0a7812b92d42"
+  },
+  "/home/icasula/e1-t51-evidence/vulkan-final/support.o": {
+    "bytes": 28896,
+    "sha256": "7863c682ac0a656ed9bc8973522e0d6ba01b9ae4045527f579e5eafd0ebb5f5f"
+  },
+  "/home/icasula/e1-t51-evidence/vulkan-final/blobs.o": {
+    "bytes": 1176,
+    "sha256": "0e3e9bfba233a044a081135eef45e73208e2703159967cb15de67c45bde30fe8"
+  },
+  "/home/icasula/e1-t51-evidence/vulkan-final/candidate.o": {
+    "bytes": 486760,
+    "sha256": "dae4ce52fe4e14bf0bfc1029344d1a9e3588b9d3035ca4c793a35d578221c3d8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/imgui_translations.cpp.o": {
+    "bytes": 49704,
+    "sha256": "2ab5d9fd4ec2f46825a64b6116a7494184bca16d8b81a0156770438256f88fec"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/friends_layer.cpp.o": {
+    "bytes": 23984,
+    "sha256": "6bb5519dc747df2195bb2dbfe45e9765c0e5a5cff95bb85af0b3e3ddf5d3bbce"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/invitation_prompt_layer.cpp.o": {
+    "bytes": 44856,
+    "sha256": "75f47e39ea610aa173b0d2b76f0910007859571a8efdc4d57b42ce3df8d27bcf"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/shadnet_notifications_layer.cpp.o": {
+    "bytes": 48544,
+    "sha256": "f04e27967f9c1bfe6d439bd9b03d964fab60c8ae4f6a6fb082802d6a2917c3f5"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/notifications_layer.cpp.o": {
+    "bytes": 48984,
+    "sha256": "99162ed3b438a4b426d3988c971cf72f6803010e973e6f8f71b7705f91d041b8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/renderer/imgui_core.cpp.o": {
+    "bytes": 230488,
+    "sha256": "ded0aae2edb031969bb7ffc0257f6b2c04004d5704df2163c5fd9cb282537957"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/renderer/imgui_impl_sdl3.cpp.o": {
+    "bytes": 94400,
+    "sha256": "f741f88f47b723c5b1eb675dd986a2952af2252b0cdd4dec1cded8e8c0ddb2ec"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/renderer/imgui_impl_vulkan.cpp.o": {
+    "bytes": 42872,
+    "sha256": "96a03987fa4304f38074a980b33c0d6b010cd454aad7d3a60ebeec99b94b352f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/renderer/font_data.cpp.o": {
+    "bytes": 19011152,
+    "sha256": "3f55f52de95cbdb2953f27e89afb20278f5a491d0d1800dd5cf007b0456b5ffc"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/renderer/font_stack.cpp.o": {
+    "bytes": 10968,
+    "sha256": "976fb89366d15e5cfe737a66d3d2c799bd0a471f83735e1310ceec4ef09fb016"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/renderer/texture_manager.cpp.o": {
+    "bytes": 67600,
+    "sha256": "0ff02632cf9c1fb5f218b2dd03b21cd894964f39acee8a79d41b3a6f3d48e9df"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/big_picture/big_picture.cpp.o": {
+    "bytes": 124296,
+    "sha256": "168d0ad46668ae32604dce4df4686697c7d24ed0cb8bee34c3937f68dcbebc87"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/big_picture/settings_dialog_imgui.cpp.o": {
+    "bytes": 171624,
+    "sha256": "e696cebd4d1d015f66a90e3f3d268567451ac4bfc90c9ae1c654bfb9168daec5"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/big_picture/settings_dialog_layer.cpp.o": {
+    "bytes": 14280,
+    "sha256": "f5bb1425ba4c02e267daefa8bf4964bbbe4145fbc701fb12e92a31f7121e5d32"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/big_picture/imgui_impl_sdl3_big_picture.cpp.o": {
+    "bytes": 44512,
+    "sha256": "440d62336fe3e790beaaef591698188bd25747bca399eafa483b7aadf6000a79"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/imgui/big_picture/imgui_impl_sdlrenderer3.cpp.o": {
+    "bytes": 10376,
+    "sha256": "6c26b2db18656dd5a4972b308872abb378910c875c96ec77803d74fea4d2fb6f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/input/controller.cpp.o": {
+    "bytes": 56616,
+    "sha256": "5b1cbb8c707711ba36591833a0a4179213e4e4dfd58b354e37a5f257b57049ef"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/input/controller_state.cpp.o": {
+    "bytes": 3320,
+    "sha256": "c12e2eb14ac8a54614e4a8bde7ef170ae4f3228831561eef8501fd5cc29a5c78"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/input/input_handler.cpp.o": {
+    "bytes": 279680,
+    "sha256": "81ba4a1134efb07a19c64e74420118a0ad4e980a305502d038c4a9fa7ed8372d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/input/input_mouse.cpp.o": {
+    "bytes": 45496,
+    "sha256": "9365a92f630f9ba32e75bb63a5d7ac7ffe02c404e11c1b0a91406d3a2e1f9d4f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/logging/log.cpp.o": {
+    "bytes": 148048,
+    "sha256": "128cbe086eee51b900d99e740f98ea4158a96cc15e9a4ca5d4809794cc31b14f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/assert.cpp.o": {
+    "bytes": 21056,
+    "sha256": "031be87c1bc7b19a0bd07317cdfe7bf56f58b566091cef66abe8adebf2d22796"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/decoder.cpp.o": {
+    "bytes": 6736,
+    "sha256": "43d28c10d6a1e164ad16e440a1f17271abb80961165635f16a22c316416c12c8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/io_file.cpp.o": {
+    "bytes": 59312,
+    "sha256": "99189e172fc765bde6c308caf225dcccba072a87be0ece7b99c4797dbe60930e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/error.cpp.o": {
+    "bytes": 4768,
+    "sha256": "996eebb1b172f422997527e89f0acefb0f2e4e5a89c9217e081f47588e3c3ea5"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/native_clock.cpp.o": {
+    "bytes": 2016,
+    "sha256": "1edb35839be94691f882e32100950ec64f764dd9f2ddf2cc102719723514508b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/path_util.cpp.o": {
+    "bytes": 70928,
+    "sha256": "615edf3f65e7e97bd261d013e51f0c5d553bf9d8195c7a891fc2dd922431817f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/rdtsc.cpp.o": {
+    "bytes": 1736,
+    "sha256": "d8488fde3f2f964c2ea53c8c366c47c2f053730b57b1b6907c518770d80e47c6"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/recursive_lock.cpp.o": {
+    "bytes": 28120,
+    "sha256": "057c90a5fdf864237a8735819d629a3d8a034a6fc039aebe11d7431fcd3948e3"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/signal_context.cpp.o": {
+    "bytes": 1184,
+    "sha256": "c27f7e60fb2cc773f8dd651f42e9a8c856432343e55d76b8ff72ce62214ff5d6"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/spin_lock.cpp.o": {
+    "bytes": 1320,
+    "sha256": "a7bfbcd81b5ca0756fdc9ffd2ca361905e2f48dc12f18ae9ce61402044c27dda"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/stb.cpp.o": {
+    "bytes": 97688,
+    "sha256": "7a783c67d2ed7f3891594b422c4cca248ac7dca7192faa2541c895ba6af25205"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/string_util.cpp.o": {
+    "bytes": 16096,
+    "sha256": "7f328363b8c95bca2caf3b4a7ffaaaa24d708638777d574c9dc42e6b53f910e2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/thread.cpp.o": {
+    "bytes": 25720,
+    "sha256": "1fd489694dce06f3491bcb4b4612c256418a81111dff5a62f6bba6fc5a8a9a01"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/ntapi.cpp.o": {
+    "bytes": 760,
+    "sha256": "d78e394a04d39d98fc332160cded7453157c394c726c5e503dc99a968557c8f8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/number_utils.cpp.o": {
+    "bytes": 13928,
+    "sha256": "5ded0015d5dd68e11fcf1fb7fa20a3e583f9d81f36e36c0f96665eb1bb771e1a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/memory_patcher.cpp.o": {
+    "bytes": 335704,
+    "sha256": "3895887cc6e5821dcbf4a5880d509608940a93f54d613ecf72ed5a102911569b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/scm_rev.cpp.o": {
+    "bytes": 6376,
+    "sha256": "fc7795ceee64c0be595cc73295d409ef8b886df7439b7f87b113c833a0e06e23"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/key_manager.cpp.o": {
+    "bytes": 1503120,
+    "sha256": "c26791d305135877e8fceaeea1db8620aa457717182b23cc6edd75ad647ea2cd"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/common/discord_rpc_handler.cpp.o": {
+    "bytes": 6856,
+    "sha256": "19e644e559372a86ad99e16707cad9fa0caf1637823e975286c680b58f4e8a0b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/aerolib/stubs.cpp.o": {
+    "bytes": 1568336,
+    "sha256": "b1c3a7a5913c72c109a9bc0c3798130b602c585aa920f6ec0b040101914a77ac"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/aerolib/aerolib.cpp.o": {
+    "bytes": 14211408,
+    "sha256": "c9bd5dc9dcb16a501fcebd450bfca40576efa759ce2cbbdf5851300d8b5fa30f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/address_space.cpp.o": {
+    "bytes": 52040,
+    "sha256": "36fd4f5eeff52e530c47829bf7a5d4a11f83ed1c34f8ed413c6be40f3de58d96"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/devices/base_device.cpp.o": {
+    "bytes": 6904,
+    "sha256": "f1033e437f957f3250e44e4cb17ee1c9b54a656b87cf710525d78f7f0243398d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/devices/logger.cpp.o": {
+    "bytes": 27872,
+    "sha256": "900bd9c298ff082d3a97beb290947fe1aac7c9a013828bb78fc796a4fc17f441"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/devices/console_device.cpp.o": {
+    "bytes": 39792,
+    "sha256": "88230390a9e7b711d704876055a06d7b557fd8a1b9f7fb24567932c9659224df"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/devices/deci_tty_device.cpp.o": {
+    "bytes": 39792,
+    "sha256": "133fc59205c8b2a752e0dc682b1cc15d87bb0e02a03f09a28e9782524c610f3a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/devices/random_device.cpp.o": {
+    "bytes": 39080,
+    "sha256": "c7cace0159a16d69ec3150061a93de83ecd4bd2c188015b1688b4dc8326616fb"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/devices/rng_device.cpp.o": {
+    "bytes": 42288,
+    "sha256": "d353102f97166a32ff6a74dbc6e3d8b3170ba906fd6d2d916a038492de527a0e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/devices/urandom_device.cpp.o": {
+    "bytes": 39104,
+    "sha256": "a46bfdc0dba9ba5c7e23895abdfbe35669af3840659ea2c479209aa90a782b26"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/devices/srandom_device.cpp.o": {
+    "bytes": 39104,
+    "sha256": "64a3e405dce35c3d818c73bd3c663008336aa6c042ecbbe65ca5f2c8a0b4489d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/devices/zero_device.cpp.o": {
+    "bytes": 38968,
+    "sha256": "52e2f0df714bfde34c58fd59d46577f768ed42bb252d8c386efdaafaccf550be"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/directories/base_directory.cpp.o": {
+    "bytes": 5232,
+    "sha256": "45b1612df10d25904d75a795462bf4e593ddd4e09cb032340783a71add2eb89e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/directories/normal_directory.cpp.o": {
+    "bytes": 34000,
+    "sha256": "83a2f2bba3ef51c07519e658951a8e11fd37a55d5657196723104d831d467d59"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/directories/pfs_directory.cpp.o": {
+    "bytes": 50472,
+    "sha256": "33d23a4256740a07cf08a99ec0257176547b5e4f04f72531e5bcf13f73e42763"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_format/psf.cpp.o": {
+    "bytes": 106632,
+    "sha256": "80ddc6b1150a15e6a5a0fbd43852312053818f358440b92cd2fa87307cd5caec"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_format/playgo_chunk.cpp.o": {
+    "bytes": 31744,
+    "sha256": "91866fb9bdc14d85463857aa4135362dc076574190bc90e96b46530edf1bebd8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_format/trp.cpp.o": {
+    "bytes": 92760,
+    "sha256": "ee33b2e987ac7679bb2cd17949c5b2b7fde8923804c956aca476f4335519adf9"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_format/npbind.cpp.o": {
+    "bytes": 25888,
+    "sha256": "8624c3e6f525cac9ee69bc0f12c145bee2a47121eb786223360d02f2dd651df6"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/fs.cpp.o": {
+    "bytes": 134176,
+    "sha256": "79209f238cc90e29947cd9442d8db23f90f520919430c01e6139d85d03d0d290"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/ifile.cpp.o": {
+    "bytes": 50856,
+    "sha256": "2feb4f69bf0d7f8d96eb0d936a027bb0fc535b017b4c97276eb14cd020df64e0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/backends/host_fs.cpp.o": {
+    "bytes": 90536,
+    "sha256": "44935763ce154884807651fb0fb2786dc60ea7519c1e00ef97f57603b55e03dc"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/file_sys/backends/zarchive_fs.cpp.o": {
+    "bytes": 60000,
+    "sha256": "b3839ac430d6e01ded52cc6ea7ef3369b84bb1ed1628fb5badf2d10b28b37a22"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/ipc/ipc.cpp.o": {
+    "bytes": 83824,
+    "sha256": "ae8d6ba32a3082d91f3908259efbc52bb7d461f167b02a2a14f23ef57da2209e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/loader/dwarf.cpp.o": {
+    "bytes": 32136,
+    "sha256": "605d4e27ba4af113cb1186dad2b4041906ef7cc1168e21203c715f02bdd17542"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/loader/elf.cpp.o": {
+    "bytes": 90448,
+    "sha256": "e53963df301e2cdfc2ee0b6ee59f8ed1620979f450d70767e521f2305f623e29"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/loader/symbols_resolver.cpp.o": {
+    "bytes": 35000,
+    "sha256": "e463882a49ccaccba499b6a55734d74029bf7197b150b694667c3bfa7a199b5d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/libs.cpp.o": {
+    "bytes": 53136,
+    "sha256": "952d27f6b8f84eb46026f1ea7b9ba2ba7afdeac65e0942e7998b070d583c8f3c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ajm/ajm.cpp.o": {
+    "bytes": 84736,
+    "sha256": "0ca0b67c49555a0efabc88405deff91fd780f84808cbf60a0a434b3f7c5af153"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ajm/ajm_aac.cpp.o": {
+    "bytes": 39304,
+    "sha256": "bd7f6ef3eb247dbbc08a6bfd34e588ec7f78ff63f4ebc2bf24c2c56322165708"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ajm/ajm_at9.cpp.o": {
+    "bytes": 45992,
+    "sha256": "5fc3828d00a898066d554cc18da56982f9245aa32e50477944a369b0f1b97835"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ajm/ajm_batch.cpp.o": {
+    "bytes": 53048,
+    "sha256": "45b4c6be0bb9dbdf66743604757e675decfa07975c48b72c208aa9e8e3e897c1"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ajm/ajm_context.cpp.o": {
+    "bytes": 71136,
+    "sha256": "0bda06bd59e91575638f325ff3c8232bf82d6dc4edfbbd3d124c326b8171e844"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ajm/ajm_instance_statistics.cpp.o": {
+    "bytes": 2152,
+    "sha256": "673b3823f31458c14d7a19d66e4a1223d472947a7488c86d43f40f3e333ae7c9"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ajm/ajm_instance.cpp.o": {
+    "bytes": 31968,
+    "sha256": "5259133aefbb68d03597f4c5c91d39a241423dc6ff2afa992f6da6c558da1cad"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ajm/ajm_mp3.cpp.o": {
+    "bytes": 48544,
+    "sha256": "22cd06f5f5e72a41d6605c511ce5d8448e1eeb614efa816064aee51e5d9b0ce9"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/avplayer/avplayer_common.cpp.o": {
+    "bytes": 5144,
+    "sha256": "de86d905d86bbcc959d9bcd61cec276b9e3cd6953e4b18a16b14c153e7d66fda"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/avplayer/avplayer_file_streamer.cpp.o": {
+    "bytes": 6136,
+    "sha256": "755224707e9ce7d965450bbadeb5680c818702836c068f401e57e4b847a7a082"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/avplayer/avplayer_handle_streamer.cpp.o": {
+    "bytes": 6240,
+    "sha256": "5ef6ebb6b1cdac893678d984fd9f4596e39f52361b3988f3ff4217d4c6cc82b4"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/avplayer/avplayer_impl.cpp.o": {
+    "bytes": 25872,
+    "sha256": "5b1e28d181de680259059e56097a3101a5dcfa34ac35b637f29f08ad46250a47"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/avplayer/avplayer_source.cpp.o": {
+    "bytes": 218488,
+    "sha256": "6e0ec7067d60efd51b2ec8bf6c2d82eed1cc9efc754a0e9fa819924cdbb73781"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/avplayer/avplayer_state.cpp.o": {
+    "bytes": 100784,
+    "sha256": "79d2671194efa65c3510774433c63593223971ee820a12eec4861b55282a472a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/avplayer/avplayer.cpp.o": {
+    "bytes": 63024,
+    "sha256": "625c81a956138c4c03e101915771fb3f1d85e46775448245cd91933f8a1d313f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/audio/audioin.cpp.o": {
+    "bytes": 145160,
+    "sha256": "c5d6e2353169ea5b6dd41062f12da518f8858abdc9ecae4455885ebd96396532"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/audio/sdl_audio_in.cpp.o": {
+    "bytes": 46912,
+    "sha256": "507960f655f1c7ad02ded90e87ca15b7cf3e86efb7b78dbac1b55f1eb97be1c8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/voice/voice.cpp.o": {
+    "bytes": 80072,
+    "sha256": "f18f115c30ea929ec0ae38c4f9fd6f14d40dbfa5e7337ea4152a12cbf25b41a2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/audio/audioout.cpp.o": {
+    "bytes": 288696,
+    "sha256": "4f7884dc93604400cf2d72e50fa18717950acf2e725cffc400d4267999452128"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/audio/sdl_audio_out.cpp.o": {
+    "bytes": 93248,
+    "sha256": "76c87591cf4668d25eb28fe91a6e0eeab12cfff38b7ba4f94aef7eb31125ba13"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/audio/openal_audio_out.cpp.o": {
+    "bytes": 178160,
+    "sha256": "9a59a2acaf3cd668c572e4e87c2cbca67e29a10aa5d92b758e47ebbb74a5eef6"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ngs2/ngs2.cpp.o": {
+    "bytes": 191272,
+    "sha256": "1770aed497f951655252f679e5a987a15974545a10189cd8290304d3ec92373e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/audio3d/audio3d.cpp.o": {
+    "bytes": 266808,
+    "sha256": "75d2f1db776b45af62d71dd442fab5f3a987fd66f18be09f0071f4e821a4088e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/audio3d/audio3d_openal.cpp.o": {
+    "bytes": 415088,
+    "sha256": "8460bf8c9cf6f3b750f4dea1c8589ed6994806810510e1a4e911aea33a5db8e0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/gnmdriver/gnmdriver.cpp.o": {
+    "bytes": 505720,
+    "sha256": "1c1f7db5f69c2b22fffddd4d58ad61b6e3609b3ce9902b7728ee6565684601ae"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/coredump/coredump.cpp.o": {
+    "bytes": 28088,
+    "sha256": "73cf0830837ffc9c33f33bccaaa0687a55ce56c1e485dba059761a5a75cb68ce"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/sync/mutex.cpp.o": {
+    "bytes": 2152,
+    "sha256": "728ab392e80dc9502d8f657717baf2e97418fa6c423491b6220efaf7abf020fe"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/condvar.cpp.o": {
+    "bytes": 83104,
+    "sha256": "6bd0b27678e694e6a0e0e1450cab9e51f6eb1782174e19bea7688ad89237604c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/event_flag.cpp.o": {
+    "bytes": 59600,
+    "sha256": "b994f36e3fe5cdcb45b98519e7e1aa835bd980ddf11f3473c69f073394ff46ab"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/exception.cpp.o": {
+    "bytes": 84984,
+    "sha256": "7386a612c942c99d3650685006261558a79ddcaa070c03f8b60352ca6c7e1d25"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/mutex.cpp.o": {
+    "bytes": 100056,
+    "sha256": "b60dcc8139d200f5f63a008c4adf66f99c3044641fce6257aeaf3dc0b00b55ce"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/pthread_attr.cpp.o": {
+    "bytes": 73496,
+    "sha256": "bd864388482b740b5a90fa0fa59b1f5b90c4c31610f018fcb40fe5f1450a847b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/pthread_clean.cpp.o": {
+    "bytes": 8200,
+    "sha256": "ff598b231adbee7f263de14ffb03ef71cfc379daf5e8ede27a75e5dcaf8636ea"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/pthread.cpp.o": {
+    "bytes": 144408,
+    "sha256": "7be069572e27959aea6152ec8b86e5a00b054729b1df179009e6631c3cf513e4"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/pthread_spec.cpp.o": {
+    "bytes": 33528,
+    "sha256": "e4cd6fe3a1f582b0b6ab1ecadcd71b80f877a5b4ab9c2f6e3cba3398bc569aff"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/rwlock.cpp.o": {
+    "bytes": 71536,
+    "sha256": "4130da5ddbb06cd240991401d680335cd76dc9130584a653f4a80e7497e92a9f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/semaphore.cpp.o": {
+    "bytes": 81376,
+    "sha256": "dbf89e297b113d5e8448cd5ffb6cb4e17ea30f9975e5258dedf477028c4bbcb6"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/sleepq.cpp.o": {
+    "bytes": 25280,
+    "sha256": "49aa07f0e986e7d0f51fc948536ff42a57480c54685b5738030dbe6e9ef31356"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/stack.cpp.o": {
+    "bytes": 28464,
+    "sha256": "8c2a0c74c2c3160184f97594a5581e0fd1956579250028337cef2f6bc675c364"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/tcb.cpp.o": {
+    "bytes": 27152,
+    "sha256": "2e1d249d541e3be3b170f8ee31e3439d1982a6ba8bd63ee54f4f7b5c15e4e240"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/thread_state.cpp.o": {
+    "bytes": 43200,
+    "sha256": "bbd7f8047c14c99e95f5756983c1fdc1dc5d95d236f2d584df4cb2cc624d53ff"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/process.cpp.o": {
+    "bytes": 85040,
+    "sha256": "676954215ab3f75d2c7c4e8522c6c4adcd6a7d1a2e259b6157de019ca12f9a71"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/debug.cpp.o": {
+    "bytes": 3944,
+    "sha256": "edd3a447c3fe2cc43cee796503c42d243deddf637d52af573eebb1579cd79778"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/equeue.cpp.o": {
+    "bytes": 327080,
+    "sha256": "22147ab0d6af2bdcba7ef6c6e1fc491978e6f2a6b3fce2a3dc14e292c3add62c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/file_system.cpp.o": {
+    "bytes": 259096,
+    "sha256": "7b42d747735c60f4495b8cf9f4884a75c722c160b6651340043dc2516a071d95"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/kernel.cpp.o": {
+    "bytes": 218928,
+    "sha256": "2a6a9130fb192247be4c748be218dd8979d2c51f08df579fadda60fca099c600"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/memory.cpp.o": {
+    "bytes": 218312,
+    "sha256": "817c0084751547d273c1cd7ea4c16b534c4f1dadcf29f826b31197f09c5aed8d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads.cpp.o": {
+    "bytes": 2328,
+    "sha256": "2f84e56f92cf735b4b220102667ac14e0027e4a1c93ef9acb76ae77b47d73532"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/time.cpp.o": {
+    "bytes": 66432,
+    "sha256": "31d32d004b1deb7b472fd77e052d2483b03812e025d8685cd732d9cdf5d6f7d2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/aio.cpp.o": {
+    "bytes": 44992,
+    "sha256": "6b60b780077471871bee0d2a639a1d58466d75f8d09af828f6402e0188d02714"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/stack_asm.cpp.o": {
+    "bytes": 840,
+    "sha256": "4a96080c36abfe521967b1362a0dfa9d095f1d380e2046287951bd872c3725f8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/http.cpp.o": {
+    "bytes": 2081840,
+    "sha256": "b6ce445028290ca6c6ccfc1fa401fff78f15c47ad73a26fb7a4800fdf0ff457a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/http2.cpp.o": {
+    "bytes": 152736,
+    "sha256": "562cc609bb54db49a72c861ddc99aae83f2e164ca21ba5806498d41653f26a49"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/net.cpp.o": {
+    "bytes": 571576,
+    "sha256": "7991c45078976942bc86a71c7aa19ce433f3e83128061d410bec43c0a50a70f9"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/netctl.cpp.o": {
+    "bytes": 246696,
+    "sha256": "ba2e7297d0e89c1d9dff8b2575935d1d1c6785b028911f0c51cde91d0124d787"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/net_ctl_obj.cpp.o": {
+    "bytes": 4784,
+    "sha256": "3d6d03543bef09a894c29a45c7238de737df90cfba3d3db13f7c24bdb00c93aa"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/net_util.cpp.o": {
+    "bytes": 48992,
+    "sha256": "6ca55ca942d3e644b6f8dd37c8aed03fe1d1cafcf718bc38551f5d0266923112"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/net_epoll.cpp.o": {
+    "bytes": 36088,
+    "sha256": "8674f9247daa45f0ed2f90a542e9d99eacac4547fe879ca04f3134b305fb1ed3"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/net_resolver.cpp.o": {
+    "bytes": 20216,
+    "sha256": "ed5803d7a23084ac8a7450a1e450fb45d6926b0ac2cf128d8c587a378f1f0dde"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/net_upnp.cpp.o": {
+    "bytes": 46864,
+    "sha256": "b6d8ce36a86e68cf6312cb41ff40d36133c6bfab367803fccb76e4587a7ffc34"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/ssl.cpp.o": {
+    "bytes": 455952,
+    "sha256": "5f5c29c96733f6c3d50585db5128428afb4a8a303347cf0f2748f0745ca2a682"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/ssl2.cpp.o": {
+    "bytes": 136600,
+    "sha256": "c201085272e784099b60e7ca99dcd47f0aa7b60ce005cf47de4a1a26bc715d2d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/sys_net.cpp.o": {
+    "bytes": 127408,
+    "sha256": "6165cb04f063c5c206f10cf1af7e7e3ba7deda213b3928054a8a2c74241761b1"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/posix_sockets.cpp.o": {
+    "bytes": 55904,
+    "sha256": "cd92862d670be6b89129823bc37b4d30d42bf2c14c61ac0dec6d52885db65c5b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/p2p_sockets.cpp.o": {
+    "bytes": 38328,
+    "sha256": "0105afea9e9cb739e88fd74f9d96595f91fe4473818278bfd36ba293b2443120"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/network/unix_sockets.cpp.o": {
+    "bytes": 45648,
+    "sha256": "a212665f1a03fcbda5176120c5b31c26d11fd4bd06db1a308ad92a7c5f994b9e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/system/commondialog.cpp.o": {
+    "bytes": 78464,
+    "sha256": "728866e0af00c76b5d0febfd23cc94317f954c4fd81c7123e61609162eaffbda"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/system/msgdialog.cpp.o": {
+    "bytes": 62024,
+    "sha256": "0fb3759cae5dab4d70100b37a1ac119e370ef7fce35ef874b19d70395f661927"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/system/msgdialog_ui.cpp.o": {
+    "bytes": 63584,
+    "sha256": "7d23128de8a995bd4a9ae61b4622bcce7d97b435cd8ab29b475ac0d85bc2aafd"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/save_data/save_backup.cpp.o": {
+    "bytes": 140352,
+    "sha256": "080ebacef38e443f1d0cbcccf6b2dadb8ecee34c24ca72c0597c7ef5eb0d6522"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/save_data/save_instance.cpp.o": {
+    "bytes": 103784,
+    "sha256": "78320556500e2bfb885c53d1387c14b300fc32b241fbc3bc0d0e88cd6e3597b4"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/save_data/save_memory.cpp.o": {
+    "bytes": 104648,
+    "sha256": "285e2603b4ad8b120fe975394c1ec15e8de21ce51af8be88529bb72a6f1be6e7"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/save_data/savedata.cpp.o": {
+    "bytes": 509016,
+    "sha256": "7c48bae85c516f5cabaecfdaf2d41b91bf7cb61853707a63795ea8f853e304f8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/save_data/dialog/savedatadialog.cpp.o": {
+    "bytes": 82536,
+    "sha256": "2b5f3e2686b06b01c96ddcbe5af775456dd2674fef4e835c1a8478ca09a1d2ef"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/save_data/dialog/savedatadialog_ui.cpp.o": {
+    "bytes": 311456,
+    "sha256": "32fa0ab1133d51425b7c4e986d815182969ad1704dc4cc8311f16b6579635aca"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/sysmodule/sysmodule.cpp.o": {
+    "bytes": 60216,
+    "sha256": "42fd907c6440116923998e8b19ae4e953909936bbc5af29e04af268f64140d38"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/sysmodule/sysmodule_internal.cpp.o": {
+    "bytes": 122824,
+    "sha256": "bb3522cbf3c7c80b260dacefbb69f97c218f4bb0c3dea7c27ebb8958fea7ce66"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/system/systemservice.cpp.o": {
+    "bytes": 1124632,
+    "sha256": "c70b0b06eb8c2f6941b547ba85ad110108132814da7a8d61336211bf61efdf0e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/system/userservice.cpp.o": {
+    "bytes": 990264,
+    "sha256": "2408fb9137ecd6f1336a2dc207eb0cdc86cb3dd02e3ec85888becd693afe7d46"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/app_content/app_content.cpp.o": {
+    "bytes": 264184,
+    "sha256": "52559241eca1348e9e99212bf9be355509370a362da4c3def73c8a36fb8c7eb2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/rtc/rtc.cpp.o": {
+    "bytes": 116192,
+    "sha256": "bef75da41bc56ba0a4a774adefe7c4e34f01b37bf11730977cb3589c4d3856df"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/rudp/rudp.cpp.o": {
+    "bytes": 88064,
+    "sha256": "b440932d67580ec31951edc354e9a9be481152cdfd1530112fbfec337506a2f1"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/disc_map/disc_map.cpp.o": {
+    "bytes": 7720,
+    "sha256": "827dcd271efb85a8b7909bcb578a3e977c2d7399105b3fa196c6fa317b006ec1"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ngs2/ngs2_impl.cpp.o": {
+    "bytes": 38608,
+    "sha256": "419c73b238d18e88b03806efd6ad8a008bf25465562bd3d0563e02800ad2cd88"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ngs2/ngs2_custom.cpp.o": {
+    "bytes": 768,
+    "sha256": "61b73005ce19ce423f572ad2b4e61ef3381a1f0f476c6df345fa78a31bb89181"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ngs2/ngs2_reverb.cpp.o": {
+    "bytes": 768,
+    "sha256": "9d50d51f79140ea6c3fcc0f9afc7a21e7c57d25ce7c1e26a2d2fb0e0d450c19b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ngs2/ngs2_geom.cpp.o": {
+    "bytes": 768,
+    "sha256": "d61692d8653a9f384c4d384fb1b7a33e256befdd958e9fe4941355e9ce3dbdb7"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ngs2/ngs2_pan.cpp.o": {
+    "bytes": 768,
+    "sha256": "3ef2d2bad7bb12ce75e9f3bef1580e74b2156ac2e2c9b2a08494053996319a01"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ngs2/ngs2_report.cpp.o": {
+    "bytes": 768,
+    "sha256": "9a73240d65c674f78d3e7c6a3208e537757b4c98ace34d215cfed4f1a599b972"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ngs2/ngs2_eq.cpp.o": {
+    "bytes": 768,
+    "sha256": "90b098a5fd43ab26b9bf3b34fbf74195cb4a49d93a782ea0d77bfe9bc1c62a99"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ngs2/ngs2_mastering.cpp.o": {
+    "bytes": 776,
+    "sha256": "9d12202f251df46f248231384f81e72396a09bd3b184966626f158af36f3da7c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ngs2/ngs2_sampler.cpp.o": {
+    "bytes": 768,
+    "sha256": "97bac34fab1727b07cf49e984187662f268d5cd93bbde76f8a0aa50a39f77402"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ngs2/ngs2_submixer.cpp.o": {
+    "bytes": 768,
+    "sha256": "e67089e4744cf41ff6c913955b1e6f4ccdcc39ad5b77014fc358a5c68187bae2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/game_live_streaming/gamelivestreaming.cpp.o": {
+    "bytes": 130016,
+    "sha256": "5811d95f67d5198e3c07cc11ac1a3dedb489cbdf35c3e6a9d21e7bd3f1db2f23"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/remote_play/remoteplay.cpp.o": {
+    "bytes": 106120,
+    "sha256": "6bac185655f2eabb5e8d8b3807674c62ae012c66c61e83a2f88a43bfd7d58401"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/share_play/shareplay.cpp.o": {
+    "bytes": 68648,
+    "sha256": "e56e09b470a5ae35ac67bb43c1aede44ee5fe96be7d95830740b7742d73d4108"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/razor_cpu/razor_cpu.cpp.o": {
+    "bytes": 91000,
+    "sha256": "aead84220a9e27ff0479e730322c3d0d0075657af6c7a037bf8a6acbe2a06387"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/mouse/mouse.cpp.o": {
+    "bytes": 63720,
+    "sha256": "48745aaf3fe2249938d55ca257548bc0801da64b0ea53f96cfaf47ff2aed4a24"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/mouse/sdl_mouse.cpp.o": {
+    "bytes": 23744,
+    "sha256": "81d3166a52fa7d19e1fd3cbb19e6204408d354242b77a24d490d305aa66a1bb1"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/web_browser_dialog/webbrowserdialog.cpp.o": {
+    "bytes": 50640,
+    "sha256": "0a85825674d87c3320a9ecaa07c6ef82667125310bd73e9eec058d1829b40afb"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/font/font.cpp.o": {
+    "bytes": 971400,
+    "sha256": "3593234387191cdbb05640b680ea95c460ad223d6a06fefe6499c1ea65df83e9"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/font/font_internal.cpp.o": {
+    "bytes": 270448,
+    "sha256": "f2edf14a81ea0887de3f30b648d001fd91bd8047a5b9dd7311809ad1d808d6ef"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/font/fontft.cpp.o": {
+    "bytes": 65136,
+    "sha256": "45bceb59320ce018a722509be0eb47c888ef7ce8c1995a7f00309b5bde50dc81"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/font/fontft_internal.cpp.o": {
+    "bytes": 135584,
+    "sha256": "1a6f3f51fe83a1f1d7f8be3637ab16335fc2e5ca4974bd7896ba4cd3dc664fa2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/content_export/content_export.cpp.o": {
+    "bytes": 24544,
+    "sha256": "5f87b2c1195a935a08a69b53e8798149c9a73e995e6267816a8d0afec3c60ea6"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/video_recording/video_recording.cpp.o": {
+    "bytes": 19528,
+    "sha256": "3c420077cb72ec2785b46e5fd56423f4687c3b8add133d8b3b07d14dcbadf681"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/invitation_dialog/invitation_dialog.cpp.o": {
+    "bytes": 134272,
+    "sha256": "ee5ce3e929626a18c89b0f7c4634bf51be13b9fb86ef80a54807ba00b0f2f77e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/invitation_dialog/invitation_dialog_ui.cpp.o": {
+    "bytes": 65656,
+    "sha256": "8b3fcf8632ee7bd5408a92708948e63146cc86847c4df9c63396fefc9f5fa24c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/libc_internal/libc_internal.cpp.o": {
+    "bytes": 2880,
+    "sha256": "03883346f167e14304a9e8cd658820923337749fd545603c2eaf3d268509c09a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/libc_internal/libc_internal_io.cpp.o": {
+    "bytes": 66784,
+    "sha256": "b71596308f19f7d868d337e74d95d773ab03ee425885cb505657dafbf0b737bb"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/libc_internal/libc_internal_memory.cpp.o": {
+    "bytes": 9080,
+    "sha256": "61da9e6156a77122952cae7d302fc099df333a5d0501b38d3e63145e19df88a0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/libc_internal/libc_internal_str.cpp.o": {
+    "bytes": 13360,
+    "sha256": "63f3dbc8a9354e4a16ff1399f902145eb71ea5349c20cea729730d4265bcfb8b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/libc_internal/libc_internal_math.cpp.o": {
+    "bytes": 33264,
+    "sha256": "ed579bffd0b2ce0154294ebd1a11eb1cb1bf9382c761b36e6d7121659ce2eca2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/libc_internal/libc_internal_threads.cpp.o": {
+    "bytes": 9128,
+    "sha256": "cbe0d31abedf3aa21a9346f82ce6d452d1e6fbaed43ab9131af7902ee6559a69"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/pad/pad.cpp.o": {
+    "bytes": 267520,
+    "sha256": "2d6a8a818606ec202c249e5e6f2ace7edded003e61ac1880602955253639edc1"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/system_gesture/system_gesture.cpp.o": {
+    "bytes": 65552,
+    "sha256": "5420f1139ca3fa61be18467ee85fe9b3e9c155f6ad53b1de3cde4bb4fc821018"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/videoout.o": {
+    "bytes": 91216,
+    "sha256": "56dcbb98de89e8d52d769a506c25f542bfd3419d9b458ea9c85bc6ce24e26168"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/videoout/video_out.cpp.o": {
+    "bytes": 140528,
+    "sha256": "bf0ac028e8b7c4e11c56d3a815beec5691547eafb9a00d8a191923e30614d596"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_common.cpp.o": {
+    "bytes": 112152,
+    "sha256": "8724a9de4a25f5da3ee064ae77d4cfba37909ef5226fff314febac1640407092"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_manager.cpp.o": {
+    "bytes": 221648,
+    "sha256": "2eac3561cfd239d2129ed4d34e3509918db956db75e23befc6b12abf367412f4"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_matching2/np_matching2.cpp.o": {
+    "bytes": 270280,
+    "sha256": "b0a6d16dd14146ea0c76ccd48efcbbde95a77ad20838bf7a0fc68804f84d8573"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_matching2/np_matching2_internal.cpp.o": {
+    "bytes": 185744,
+    "sha256": "765082e9c1d0b5ef305f0f8eed2e0dd0e98d8b2d005ef69886aecc3fa18697b0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_matching2/np_matching2_mm.cpp.o": {
+    "bytes": 224832,
+    "sha256": "7d91cd0f3d67f9cee241485c340cc1886b8b4cceccc2dccbeea6784cd6b73b08"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_matching2/np_matching2_signaling.cpp.o": {
+    "bytes": 71688,
+    "sha256": "5d33dc1c77d1923cce33f62d1c3ce23b565fb70b2c4beb1f4cc8d443689e1bb7"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_trophy.cpp.o": {
+    "bytes": 321688,
+    "sha256": "a2e4d469372c9fa48a9faa7d4b213e281435a142c1b06116fb754761ef510f57"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/trophy_ui.cpp.o": {
+    "bytes": 183816,
+    "sha256": "b8de9a02e56911b115bbaf86682662238b7bd6dd4db77663c24ed17e68d427b1"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_party.cpp.o": {
+    "bytes": 75352,
+    "sha256": "c8018304bd58d1fb8f853e2677d12fa9bf775834451b89b3f8b73c6468f9d95a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_auth.cpp.o": {
+    "bytes": 61424,
+    "sha256": "15d91cdf3d5b4da08d4e3b50a755a2833eb06d800b1d1ce51def25b8549ea2f0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_sns_facebook_dialog.cpp.o": {
+    "bytes": 22264,
+    "sha256": "48d677a3af526e54c521f563c95ac9e206a23de9223a025e72ef0aed42477468"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_partner.cpp.o": {
+    "bytes": 26496,
+    "sha256": "40575bb5a503af0cf294b95e25d0ac544c2fc7ffa69e1b877b0e2fa98bbd9c54"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_handler.cpp.o": {
+    "bytes": 1541552,
+    "sha256": "7b0bbeda7f04069ec82d1534d491cb74dddb73302bb0351d5f58c3813ae92ccb"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_commerce/np_commerce.cpp.o": {
+    "bytes": 73248,
+    "sha256": "33cca1bbd0164668865c9701c3fd571e44a0b51917b87cb0454a1240eb5b8208"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_commerce/np_commerce_ui.cpp.o": {
+    "bytes": 43912,
+    "sha256": "61461c3f97b1f74a711f34f214be762ae4cc440e8f76ea7b188b5ce5c96b9e68"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_profile_dialog/np_profile_dialog.cpp.o": {
+    "bytes": 73560,
+    "sha256": "bb9b847b94c4d4f5be5d2cb8fb69eb27b9b8cc89ceb47d868904abe2c26886fe"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_profile_dialog/np_profile_dialog_ui.cpp.o": {
+    "bytes": 19552,
+    "sha256": "d13f6552b8d90b9a8e604e805e5c2543a605a6cd96b8fd814e151d356f46edf5"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_score/np_score.cpp.o": {
+    "bytes": 378088,
+    "sha256": "6af24a14e7778c0a7ba5781f0cec4d13a755e4cb19ce46ad5187943b8490c051"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_signaling/np_signaling.cpp.o": {
+    "bytes": 151056,
+    "sha256": "f04efe2974c7c0eef037b6d1787b0a676390ff4c2f0515ca24e824cfea9aadce"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_signaling/np_signaling_state.cpp.o": {
+    "bytes": 143880,
+    "sha256": "d3d3368e5fc91db2660dcbe835dbb5b398614ddc61e8ce6357dda56dce56282e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_signaling/np_signaling_helpers.cpp.o": {
+    "bytes": 67096,
+    "sha256": "9f78fbf9298c18ddeddbf34a62ddb0a2e7bcec2b3d3df7fa87792d55b27e9cd0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_signaling/np_signaling_stubs.cpp.o": {
+    "bytes": 4584,
+    "sha256": "ebe4d7e1c09755db6a62782524920a90125c11ea02a59cfc337ad29ed109d709"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_web_api/np_web_api.cpp.o": {
+    "bytes": 314336,
+    "sha256": "bfd4bf445cd9d53c4e4928dcae7265d970979b3e9a770350590784c4c33ed0e0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_web_api/np_web_api_internal.cpp.o": {
+    "bytes": 199736,
+    "sha256": "7b577f5ad52603deaab6fd31cf0dca6c4ba4c5e263c8d3d3bd3f3fccce3b4a9d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_web_api2/np_web_api2.cpp.o": {
+    "bytes": 191928,
+    "sha256": "4ea12d21cdc56670f6f9308ddf335faef7914b6446c31a96d97903e406100e5e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_web_api2/np_web_api2_internal.cpp.o": {
+    "bytes": 137736,
+    "sha256": "6518f001edda8cc9b1a9823817b3a1db7c4f62a1cde1ff8f35d55c6599191b55"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_web_api2/np_web_api2_context.cpp.o": {
+    "bytes": 87520,
+    "sha256": "ee5592a76b5871a36e982bf3f6f638bfe539ed7e235c3a9af17082d5acd6c30f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_web_api2/np_web_api2_push_event.cpp.o": {
+    "bytes": 28024,
+    "sha256": "eef8f2d5bdaf7ef60072643a7ae660bb06570271847a854dcf30cc3ed76f7461"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/np/np_tus/np_tus.cpp.o": {
+    "bytes": 782168,
+    "sha256": "9bc07e1ae48f25c4ffad28caee49ba7c3e7487893e9fab8123053b82026b118e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/libpng/pngdec.cpp.o": {
+    "bytes": 47504,
+    "sha256": "0f4661fae9f971818c1cf6457d0fafd7d1ae37117ec87c770efac900fef5d236"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/libpng/pngenc.cpp.o": {
+    "bytes": 47952,
+    "sha256": "2cc42b4146ca699bc215119b2fdeaa1afab9570d2f6f71b636002a1cb326a70b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/jpeg/jpegenc.cpp.o": {
+    "bytes": 38456,
+    "sha256": "e970cb0d5fdb25577141a9634b38df845a99b473e6184fba57927b3825f02f8c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/playgo/playgo.cpp.o": {
+    "bytes": 81432,
+    "sha256": "0f395a7b8d8b813f7d74ed1390241433ec3c5e5f66e93d441cc7ec0d74563002"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/playgo/playgo_dialog.cpp.o": {
+    "bytes": 34152,
+    "sha256": "f93ec849aa96b338a9121372eb996a90e8f1c996ad7d0d21f73ba0c5eed36d75"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/random/random.cpp.o": {
+    "bytes": 4040,
+    "sha256": "ccd9908e8bcc68a269e51d5f08bfc14a38fae9d74c4308d07884d56e6f64756d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/usbd/usbd.cpp.o": {
+    "bytes": 249736,
+    "sha256": "0bfb141b8bde38df42414ff8c470bf741655bac337a00c9c5397e156f41f8a5d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/usbd/emulated/dimensions.cpp.o": {
+    "bytes": 99344,
+    "sha256": "0b3af9810d16e09e40aefbc0d5a2948687869071bdfee7ed9556a2c0d3573b74"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/usbd/emulated/infinity.cpp.o": {
+    "bytes": 89176,
+    "sha256": "89f05c052972dcd9ab399fab2f80d5ad403265ae03377021060fb1376b82d6a3"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/usbd/emulated/skylander.cpp.o": {
+    "bytes": 94232,
+    "sha256": "07cf4a68e871450706bd86f8d6065ec54287a84487e930876c9cc400e17baa8a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/zlib/zlib.cpp.o": {
+    "bytes": 87352,
+    "sha256": "e91b0e0383648f58ea06db706656b2085d07d559d7073ff87b9c560097242f11"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/screenshot/screenshot.cpp.o": {
+    "bytes": 47088,
+    "sha256": "480005bbe25e4529caece0d4fed3e723f99d0a2cc13ad45256986d016abf9693"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/move/move.cpp.o": {
+    "bytes": 34168,
+    "sha256": "ac07a9d4908e275fb6357af8aaa1d5ba701aa3dacbd14d698cd2e29895d0a8f3"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ulobjmgr/ulobjmgr.cpp.o": {
+    "bytes": 6728,
+    "sha256": "1fefb780f953c6a0e31e7f6a7b3e837ea35e8beb40bfac5d37465e1b4f32512e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/signin_dialog/signindialog.cpp.o": {
+    "bytes": 32200,
+    "sha256": "9f72a3bfe36bb1b8787ea33a1634b090feacca37e9abebe64ddeb888cd380e2b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ime/error_dialog.cpp.o": {
+    "bytes": 52120,
+    "sha256": "09c18e58fcbaaa6ae4de2c655fd02c83570ab0947545399df2fbd60c67e1bffe"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ime/ime_kb_layout.cpp.o": {
+    "bytes": 88928,
+    "sha256": "2a879561e7de3a44a776c341961ab5bd7147ddb015948f0aefa1cf395de3fe11"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ime/ime_dialog_ui.cpp.o": {
+    "bytes": 136272,
+    "sha256": "669d2eca334ccbf215adc94556170e4af7b81404adca43dc9df8fd8856100db8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ime/ime_dialog.cpp.o": {
+    "bytes": 166528,
+    "sha256": "b3fbf9f39e0f790992b22452e22db3f004d04057e0d828ef1e0b36f6a3006fb1"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ime/ime_ui.cpp.o": {
+    "bytes": 124272,
+    "sha256": "464a9be8e3193e50c02d513215e8e0e09a791b2916f46bc3226eecee72ffb2ef"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ime/ime_ui_shared.cpp.o": {
+    "bytes": 45232,
+    "sha256": "38ebe8d39284ed971da46673c7fda5d9b5dc0ea0b68ff2311ec262e38cc845cb"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/ime/ime.cpp.o": {
+    "bytes": 264832,
+    "sha256": "868a8c4fc1fd67beb6a9e76862af5dcd847f7313fbe50a4419c6c54ca2a05381"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/videodec/video_utils.cpp.o": {
+    "bytes": 2704,
+    "sha256": "8bd35f742b5c83c3c184986e427b3ca335f4792095d6b3ff4ebf98f81a82371f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/videodec/videodec2_impl.cpp.o": {
+    "bytes": 44216,
+    "sha256": "5cb451e03ec998e8ab93d529f97c3931639cf4f47f14f41684385c9a4c7573ef"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/videodec/videodec2.cpp.o": {
+    "bytes": 60864,
+    "sha256": "8b6bd30ed8e0767b4b9592d2e8e3b690f64ce8966a965da15e103bb8cadc2246"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/videodec/videodec.cpp.o": {
+    "bytes": 42024,
+    "sha256": "5acb6697857c4508ecfe488e8016dd0689ae211513b2fb6515a0ca4bdd9fd438"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/videodec/videodec_impl.cpp.o": {
+    "bytes": 40688,
+    "sha256": "3d7ec660666f6f42decdb4494167ad8a8fc73b7438b7fec8391f7ba05e56bedf"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/hmd/hmd.cpp.o": {
+    "bytes": 310896,
+    "sha256": "7a25244a7793484584328d5ecf31732e03f610e712263063d861aab132b9bec3"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/hmd/hmd_reprojection.cpp.o": {
+    "bytes": 88040,
+    "sha256": "36d74dd91723fb9bb0089ab2f298e8e848863a47d87a3e28ee9d3aa04d9c790e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/hmd/hmd_distortion.cpp.o": {
+    "bytes": 39144,
+    "sha256": "643b848c5ba159eae54e37dcc668a6db34fb986bffe0f223a10206e188bb8093"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/hmd/hmd_setup_dialog.cpp.o": {
+    "bytes": 32360,
+    "sha256": "14e49cb56087da3563a52b69fa93661ed1b1a998e29d44655fab6261c4125ee0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/vr_tracker/vr_tracker.cpp.o": {
+    "bytes": 114904,
+    "sha256": "9497760537f8505d9cc8ea183ad574d54d85a3e65138a33fac946c45cc0da3d0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/camera/camera.cpp.o": {
+    "bytes": 234760,
+    "sha256": "70f63bc87327f885782e3264a54a645cfe6301d49207e6f9c48df4cf2141c92b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/companion/companion_httpd.cpp.o": {
+    "bytes": 55072,
+    "sha256": "dcce6bda335a5e50c7a2b3098434694dcc83bb889c0e90204cc94cceb3f74bac"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/companion/companion_util.cpp.o": {
+    "bytes": 30152,
+    "sha256": "d3ef4cd252d57261a8304501debc2e29f9bf4475c3db5eda33e5067d932ef2ee"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/layer.cpp.o": {
+    "bytes": 228800,
+    "sha256": "d02f9382b7c15928cee2157ca3aec7556872716f3d4d444da0a2706d006898b1"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/layer_extra.cpp.o": {
+    "bytes": 5696,
+    "sha256": "60001d76ee2f2fabcb4823086d74b5ebe91d3715b48cf53c7230f5272aca0259"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/options.cpp.o": {
+    "bytes": 8072,
+    "sha256": "09186e5789e39591a8f17b1fdc5a6d3a11aeeb4975642a3187972ca5bb83bd9f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/gcn/gcn_context_regs.cpp.o": {
+    "bytes": 39400,
+    "sha256": "48c096b97be95b33b48a37b685e096fb436d8c4bfe135b2bb0c983533b2d09b8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/gcn/gcn_op_names.cpp.o": {
+    "bytes": 12384,
+    "sha256": "27456bd10d2ce9b4747cb4943219316f198649e9714a00508af94f9bb9814b8b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/gcn/gcn_shader_regs.cpp.o": {
+    "bytes": 24920,
+    "sha256": "eb6c9431d12879a10e3bf11e4e47c111a96ecdf3d13d6183e8d8e5fb90b0992b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/widget/cmd_list.cpp.o": {
+    "bytes": 208496,
+    "sha256": "c6d99dda3b5778d77de0fb3d71bae495da45967236546c6bda4d85ffdcfe93e5"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/widget/frame_dump.cpp.o": {
+    "bytes": 193112,
+    "sha256": "45ef30ebe52783708eb8c3449fefff6b8c4501872eaf2dab172537e6524e0dd6"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/widget/frame_graph.cpp.o": {
+    "bytes": 6688,
+    "sha256": "4d7c5eb61c10720f5e484286288639f0675d543e6216b33c93f917116c80283f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/widget/memory_map.cpp.o": {
+    "bytes": 27256,
+    "sha256": "2c4083d99eb8bb4b49b52a2aa768133c5ae1357b188fe70d6db2ea86a859b312"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/widget/module_list.cpp.o": {
+    "bytes": 9800,
+    "sha256": "c00a07505432eb1f39d07a8eedf7fb2c87d277b44a95ab5fb0448ebe5db84d1f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/widget/reg_popup.cpp.o": {
+    "bytes": 77640,
+    "sha256": "06248a1301ddcdf3adc497e7142e69b28ce4b023f29a4fc557309633a46afcb7"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/widget/reg_view.cpp.o": {
+    "bytes": 176864,
+    "sha256": "aa04b4fd045e36cd4988a29e4525bb0ae4ee4bc17038d5f49a1e3c251f69483a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/widget/shader_list.cpp.o": {
+    "bytes": 100776,
+    "sha256": "fa8c5a1df2bc48a321fcf5f09e63cec88444bf782c230a5e240615e6f2b6fc64"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/devtools/widget/text_editor.cpp.o": {
+    "bytes": 433456,
+    "sha256": "c542a8abf5d8c2f6f3bdfd0bf53c5090a4509a1727a27f41ab0fa508a14a373d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/debug_state.cpp.o": {
+    "bytes": 79672,
+    "sha256": "41bbac1678898173541da14ccaf60eba53c0cedfd040adf6c2f16c0f2dbcb783"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/debugger.cpp.o": {
+    "bytes": 19456,
+    "sha256": "f4393e1df411c8ad83373c39da29f05370747dc565c6d1d43b270b2790de1be0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/linker.cpp.o": {
+    "bytes": 187632,
+    "sha256": "aac58c7bbd708e23a3e8e4a1e82198ac3ce3d83d0e0fd590b6f60c0d74dce42b"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/memory.o": {
+    "bytes": 205672,
+    "sha256": "e83d9be7b84b3fd6b38df1d673a79de4947e30d4e0d337e053a448d53c12fdce"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/module.cpp.o": {
+    "bytes": 107320,
+    "sha256": "9ea4fdfae273275cd91021defefb68c3ac572b7d7d8fb52b0f1c08cfc39f229c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/signals.cpp.o": {
+    "bytes": 37192,
+    "sha256": "08b0818bc11b269e985c898cba3bd9eed8bf3d801fb9c4aadfcf40c114692499"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/thread.cpp.o": {
+    "bytes": 19848,
+    "sha256": "9017b485d01929d7cfa3627d7a8b8417cee842cfa38493594a50352d6312aa89"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/tls.cpp.o": {
+    "bytes": 18760,
+    "sha256": "6d1d0b197d68c94848b30f5ac2b35e962bf007ab5cf11ccece88287f67c75794"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/emulator_state.cpp.o": {
+    "bytes": 8712,
+    "sha256": "2b847e1e1bda2e5fa686ef65067fcc4ddd7ac2c57cd86dd6b87ef4bb5be0a0a2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/emulator_settings.cpp.o": {
+    "bytes": 2559832,
+    "sha256": "13237515d274999b2f1887cb39394706434f8c039be0cb7b0df72219b997dafe"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/user_manager.cpp.o": {
+    "bytes": 85984,
+    "sha256": "dbc61185298b0781d1f973aca11dd1f378db03c9a9cae61aedc4582a34816f4e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/user_settings.cpp.o": {
+    "bytes": 432816,
+    "sha256": "943ee635ece20e2b31ae97f64ce8e3cf52c08b3314ec8faac2cf9fd10238ef71"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/cpu_patches.cpp.o": {
+    "bytes": 206848,
+    "sha256": "79b1b4d0aa0e000b9544ccca58f2fe71141afc3ae8880d720bb8a7d8f40389c0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/fiber/fiber_context.cpp.o": {
+    "bytes": 1400,
+    "sha256": "99cf50fea3656be9243c5314695c56bae49bc28d5a72770fea093d7eaf686851"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/core/libraries/fiber/fiber.cpp.o": {
+    "bytes": 48904,
+    "sha256": "dc27736092561671f61a0a012d3716775cd0aa079c5e03bd7c052440e6f260df"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/recompiler.cpp.o": {
+    "bytes": 44528,
+    "sha256": "c6669a81c9a3a7c486e01d60b3b3b3ec31e06c859e15e9a23db73bd15d245079"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv.cpp.o": {
+    "bytes": 348624,
+    "sha256": "49f27e5614ec76f82ae45a8b2e5018fa5937ed8bfb740127008ada5a63f63deb"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_atomic.cpp.o": {
+    "bytes": 54440,
+    "sha256": "2ca627ebd724ded1c8155158e37d5b279546ba9a24409e06ed06e034405a47c9"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_barriers.cpp.o": {
+    "bytes": 2376,
+    "sha256": "c4f45219bb5c64a8cec7f6b961398755ea454d2877006c5c831a46386b38a96e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_bitwise_conversion.cpp.o": {
+    "bytes": 22456,
+    "sha256": "1faea4b42d6806691216f58cfc420824fc76cde7065c948fa7189b5f4524ee84"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_composite.cpp.o": {
+    "bytes": 9256,
+    "sha256": "27153b4c2aff3a7678fbda2b1ebe50f556edc224083d78a7d32eede54943b91e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp.o": {
+    "bytes": 87968,
+    "sha256": "b60d689196d8754f95ce7fa35cbbfa57c294590da3eaa523b5b3f05901290315"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_convert.cpp.o": {
+    "bytes": 9720,
+    "sha256": "a93420c7cb2cdae4d00f56cc37d1949a307e97bc5af6649460438dac60d52b6a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_discard_frag.cpp.o": {
+    "bytes": 32624,
+    "sha256": "409533ec8cfc7c4f5fea26835d4ac1c8c35b0bc3acd0466940441d6e789d837f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_floating_point.cpp.o": {
+    "bytes": 39880,
+    "sha256": "a437b5c8f4ac6d6ec84c59db340455de82275ef3e2b7df17453bece83b24463e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_image.cpp.o": {
+    "bytes": 45992,
+    "sha256": "37f3a9631b1d0f19f7dbde311db1c0873c697e756ae2e886cf258a28cf6a4af4"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_integer.cpp.o": {
+    "bytes": 21208,
+    "sha256": "2d065b6e735b600347a7af7a506b7166365c78551bd1307ca2a31dfe78135f89"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_logical.cpp.o": {
+    "bytes": 2040,
+    "sha256": "52dc64e8262626310806a1c8ed797e81005d95ad1137ac827259957447cf71fd"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_quad_rect.cpp.o": {
+    "bytes": 30344,
+    "sha256": "1e7c4fd96aba1b8ea8dca2263ae03fbaebf3d8021467ce19a8efd7ef4c5a0010"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_select.cpp.o": {
+    "bytes": 1704,
+    "sha256": "466a9f425074488945d42f47389817fccb27e5223f1d4551834ee4d2cc1afad1"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_shared_memory.cpp.o": {
+    "bytes": 4232,
+    "sha256": "4d5ee2a8df8df9d02a1cd4375c7e923315648c8c906248a211e0e9e543190076"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_special.cpp.o": {
+    "bytes": 26472,
+    "sha256": "79eeb11f88fce522dd7bf3c204838aaca796a3ddd20dbed7a6bb4cdd490bd138"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_undefined.cpp.o": {
+    "bytes": 20128,
+    "sha256": "1364632c29ebcb40676d42ce5cb774ce06d1de1e9a18bcc76e94ef23eb66e58e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_warp.cpp.o": {
+    "bytes": 20360,
+    "sha256": "e2cfdb963bb0822796a7cda13a987da43114a2d98c8284044514cb4af718c963"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/spirv_emit_context.cpp.o": {
+    "bytes": 138256,
+    "sha256": "87637ca2c3670b6768e55fb14fd06579ccaf6a6a9137ebf6164c5a78cc95dedd"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/data_share.cpp.o": {
+    "bytes": 60344,
+    "sha256": "85af9bc89c7cbea5460c2293799108c0ee2a001f541b9e42437a87e6c347bc80"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/export.cpp.o": {
+    "bytes": 58888,
+    "sha256": "99e56075de05b36b4a1c7da5a4c2d92700e4b1e9e18a29f96ac1fcbf728dea3b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/scalar_alu.cpp.o": {
+    "bytes": 67640,
+    "sha256": "3fc1dd096104b49d2714f6e4f0d04405d3719ffe5c835e041d1422fe1891c896"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/scalar_flow.cpp.o": {
+    "bytes": 27568,
+    "sha256": "e28f3c745126893b2234a10ed71af4503742539a05f7532d9abb85841e8ee78a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/scalar_memory.cpp.o": {
+    "bytes": 22616,
+    "sha256": "f72e796fb4b443d8fa99c6fb0762ecd6941fb3f00cacecf6d91d69f62c8f8837"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/translate.cpp.o": {
+    "bytes": 509152,
+    "sha256": "a4ef28384fa68cdb508d21037fc196bb15dad44964935920a1e92c10eb824406"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/vector_alu.cpp.o": {
+    "bytes": 203208,
+    "sha256": "fe3b77a426b60d25e501666a3546e275297b04332e6ab53892684392d7abed18"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/vector_interpolation.cpp.o": {
+    "bytes": 27576,
+    "sha256": "b243146c4962c6da30dc0575e4582f9760528150080d76c500a82a382982ce6f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/vector_memory.cpp.o": {
+    "bytes": 95136,
+    "sha256": "b8f3d924b66458c4bf33a671a7d81a377ee0b5b9b581391e1e7417bb535d0458"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/control_flow_graph.cpp.o": {
+    "bytes": 95736,
+    "sha256": "15f458e66f7a16f0009a925aba0f8b693cd70cf84e9e94803698c905bac38e7e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/copy_shader.cpp.o": {
+    "bytes": 25312,
+    "sha256": "a6738e40a0c4a73c430f9cb12661b6854813de824f0f1c8089f4edaa93fb141d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/decode.cpp.o": {
+    "bytes": 331560,
+    "sha256": "e10fc0947b95033b10b05cb8b0a5850bdc2ec9487eade1a5bb775e9ca4ae0a19"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/fetch_shader.cpp.o": {
+    "bytes": 21184,
+    "sha256": "3582bbf93f23252954feb52ab608b8fd2fb081f0b3ee4d86e1804478556d993f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/format.cpp.o": {
+    "bytes": 69416,
+    "sha256": "062316a7cf08f159b03292eff8b01099531b9518038bcf67f5fa731af67e38e3"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/instruction.cpp.o": {
+    "bytes": 18360,
+    "sha256": "95c5be4d6730fceb6493a8614c1a02a246d8065a038b8242fc58525eecd1dc00"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/structured_control_flow.cpp.o": {
+    "bytes": 65512,
+    "sha256": "7015163d6b9c4e7d940cf122348522c9d9dd49c294f24926ff213b8b7c0440a0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/constant_propagation_pass.cpp.o": {
+    "bytes": 94400,
+    "sha256": "a9dbcefea17fffcd59e9f0362640992121aeba2ec128c5fe718fbef4ff7032fa"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/dead_code_elimination_pass.cpp.o": {
+    "bytes": 1664,
+    "sha256": "1145b0c2252523aa1bbc92717c65e3ebeae54d4ca686218c4bb9dc5ab875e086"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp.o": {
+    "bytes": 181744,
+    "sha256": "511eadb1c8712a7854683a0471cb874aed4d42cf9d2510d63b63837e16824024"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/hull_shader_transform.cpp.o": {
+    "bytes": 97384,
+    "sha256": "6143f993cf94d9275e6a36df5d82008bec171af0d1c1953e48a6fcb2ffcaf857"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/identity_removal_pass.cpp.o": {
+    "bytes": 6712,
+    "sha256": "dea7205d0035dba8e448e699d0eba9bd2a652ce4dc221dd8558dcf7559c983f0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/inject_clip_distance_attributes.cpp.o": {
+    "bytes": 22080,
+    "sha256": "18c803f735278dba1ad8c463cb0623310f6f612623e79eb9e44754cb08fd151f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/lower_buffer_format_to_raw.cpp.o": {
+    "bytes": 66176,
+    "sha256": "069252541934a124fba37cc50590a42d7363afa3fa8bed4680a4008a96566561"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/lower_fp64_to_fp32.cpp.o": {
+    "bytes": 33288,
+    "sha256": "401d4a918f9a0dd9375b0bc9269a2c89b5a9421e23051e2d1a348cb46f68d54b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/lower_user_clip_planes.cpp.o": {
+    "bytes": 29192,
+    "sha256": "110e217b6a7f7f6cbd21a221a5c7ddf130d2f6d577f2ae4a290a60802c7987ed"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/readlane_elimination_pass.cpp.o": {
+    "bytes": 44816,
+    "sha256": "24379f2a194d0805f87a658ce536351d465de87d0ac4828e32f213aa2571670a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/resource_tracking_pass.cpp.o": {
+    "bytes": 149504,
+    "sha256": "7fb3c91ba48a24d2dd423675ae69f1cae7ebb4ba00ec4408dfbe25a5bbbef343"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/ring_access_elimination.cpp.o": {
+    "bytes": 52928,
+    "sha256": "c27aadf66f5119c94996d6ddbe33a7c4796e29ce5e70b2ccf13c4361e3e187d3"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/shader_info_collection_pass.cpp.o": {
+    "bytes": 21048,
+    "sha256": "4179b5e92f5f8f48830813829d1cee83997337cfaeb177cf6f403b7b408a632e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/shared_memory_barrier_pass.cpp.o": {
+    "bytes": 22432,
+    "sha256": "049886dc87a8bfdfc58dc07a7519bfaf4bd883e0963bf6b8d522cf8b30b50d61"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/shared_memory_simplify_pass.cpp.o": {
+    "bytes": 27448,
+    "sha256": "6a4ece66738ee7a1aa90e8be4226ba00d9852d742231e52d4e286de33ad0024a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp.o": {
+    "bytes": 35048,
+    "sha256": "bca9c4459a6f71aa8fbeb38010da3f3a0db8a98571eca1599cbb9544daf1fb39"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/ssa_rewrite_pass.cpp.o": {
+    "bytes": 161064,
+    "sha256": "6a7be63c597ee1469cdc06f2d42e579941b7fab2c634f6bd8ae677069bfb1bae"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/abstract_syntax_list.cpp.o": {
+    "bytes": 22016,
+    "sha256": "c070a60d38e61f2e0a5d8dc007d8f04cfcf78f8a4b0cdfead5bebb19a03f9574"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/attribute.cpp.o": {
+    "bytes": 14232,
+    "sha256": "809d5ef816d68fb8f1e86f2e6b05e02399e529ee2eecddcd3a848830ba983494"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/basic_block.cpp.o": {
+    "bytes": 92384,
+    "sha256": "aef4845e3a46060a8e7d7f1f0d7d84ca7842a4a11e6f21520f81a6ef294566da"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/ir_emitter.cpp.o": {
+    "bytes": 290624,
+    "sha256": "f2330867e3a625db8b3098539eef4a06a777e3757f2ecbbbe5ea0207321d5f1e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/microinstruction.cpp.o": {
+    "bytes": 87624,
+    "sha256": "c1f5d57710a05d22a70b5c9348fcd3b5f901588169270205cdace6ec5c8e1759"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/opcodes.cpp.o": {
+    "bytes": 36600,
+    "sha256": "08753d7f5a777cb63429790fe256d4558cceb29078927222d6079728caf0321f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/patch.cpp.o": {
+    "bytes": 2728,
+    "sha256": "d45aff030b1edd80019083d19f1da52815a5935f68eb845f8817f28cbe4ec10f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/post_order.cpp.o": {
+    "bytes": 26640,
+    "sha256": "3cb740cb97002d7619631264ed0db6f450501e79e770025b4f385a43121cf1a2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/program.cpp.o": {
+    "bytes": 34208,
+    "sha256": "18b969038fa0ea0f84f8604dcf78e66cd90cbf8c370c701bc3b47da8d5316317"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/type.cpp.o": {
+    "bytes": 3920,
+    "sha256": "931f27f0d4c3ce0e5336a69535913dd25ae33257d15252ec23a01b528694f020"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shader_recompiler/ir/value.cpp.o": {
+    "bytes": 25088,
+    "sha256": "89f089436aa1816075804e79cbb309aabbca0068f36f3af7ccfcf501091ef069"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/liverpool.o": {
+    "bytes": 235960,
+    "sha256": "adef45ccd93d004235224da397c38183833cb1b1cfc85ea565667e331825df61"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/amdgpu/pixel_format.cpp.o": {
+    "bytes": 29664,
+    "sha256": "4f63b5b9868fba70479afe613577f7894c8a1e9dd39da7d8537bf67f8a8fc49a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/amdgpu/regs.cpp.o": {
+    "bytes": 2088,
+    "sha256": "76753e348bab1ba0b1ec114d33681dbc3ac00bfa47ab4029ad91556b8db1e65f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/amdgpu/tiling.cpp.o": {
+    "bytes": 56280,
+    "sha256": "63782e31c997fe8af204829984063c33359359375e478f08e34d9df90f8370b8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/buffer_cache/buffer.cpp.o": {
+    "bytes": 218944,
+    "sha256": "d10f456400e3b73d99e50fe092103a287236329a7313542c056e0f5a31cfa14d"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/buffer.o": {
+    "bytes": 417336,
+    "sha256": "a6d74525054a51f85253368ba91166e6e0cb49354cc888713f58aad2bd413345"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/fault_manager.o": {
+    "bytes": 273304,
+    "sha256": "0324b33fda9ebc55eefaadb002879b247e4d8cdd8000b00a0221c8e1ff74107e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/liverpool_to_vk.cpp.o": {
+    "bytes": 83688,
+    "sha256": "dd89006c15739bf9af49215529c31e662a6e818df8341504b91ccaa67766bb67"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_common.cpp.o": {
+    "bytes": 287240,
+    "sha256": "3a5117eccafbcdeae0a186e2d595cd8b2b0a7d448b0134ed9ffeabb85715ac11"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_compute_pipeline.cpp.o": {
+    "bytes": 233200,
+    "sha256": "733465a4e40eb3ae1003e2b6c0a9595923cc43eaa78e4e85b9e9cd46265b2feb"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_graphics_pipeline.cpp.o": {
+    "bytes": 284576,
+    "sha256": "1a7ed8b390f9dbc028e5d5b602609834711eb9a6c46a7cb7f0a23d4a9106b3d2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_instance.cpp.o": {
+    "bytes": 564792,
+    "sha256": "3179aa622ae9ceb405ada0242dbfe3b348e0851cc183470157b18511cccb72d8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_master_semaphore.cpp.o": {
+    "bytes": 200024,
+    "sha256": "c88ed38f1d1d88aff004135a229794e4fb3b49777c7ae5afa865ac58897a7c90"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/pipeline_cache.o": {
+    "bytes": 405344,
+    "sha256": "8257871c5d458aa07f465a7d033c705cf46509cf2da8ed28de626b7ee1c9784c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_pipeline_common.cpp.o": {
+    "bytes": 10296,
+    "sha256": "15c0c55c230fece5b244175c0f72884abfbdffbf574d74aa4e14a26617654149"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/pipeline_serialization.o": {
+    "bytes": 217384,
+    "sha256": "d246e22870e7c44b2c20bd640639f7f5fa56f7a40736f5c753d291963a400df5"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_platform.cpp.o": {
+    "bytes": 387168,
+    "sha256": "1f21b07198edbbe05bf58a1e922f0127e655fbf2417d475c85057c30432f91ec"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/presenter.o": {
+    "bytes": 387568,
+    "sha256": "09c355b0e4ce635f5dba8773dc26b07cd1774207a5513a78e7e0c6754614f7c7"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/rasterizer.o": {
+    "bytes": 143256,
+    "sha256": "39e70570b526b64f7b19182f2747576e1ef00ec3c5f8c466753d13d02dc4427f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_resource_pool.cpp.o": {
+    "bytes": 280728,
+    "sha256": "ffe66e5c63b8b4e617161bf62c18cc426b175a121785e203940838009da07b01"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_scheduler.cpp.o": {
+    "bytes": 230392,
+    "sha256": "50d72375243264f3385d3af87840271acc94749df0f1294b70209786b1c70204"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/shader_hle.o": {
+    "bytes": 30752,
+    "sha256": "d66410916cb77fb28ba380bbe703ec917324b6ebe634392030211adef9b9873e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_shader_util.cpp.o": {
+    "bytes": 225144,
+    "sha256": "bbf687ca0bf5d54e1c3575fbf0c5a84c8845b92e95274b68cd52d6629e637054"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_swapchain.cpp.o": {
+    "bytes": 299944,
+    "sha256": "a2b0b65f15b55ecc64ffd5077d04f89f09eab253310569eaf072f7c709dd55a0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/host_passes/fsr_pass.cpp.o": {
+    "bytes": 545928,
+    "sha256": "b80b57e8cc638ef3f50c95e37986e0875a97ca5a531b9468e10e232c6c54b63c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/host_passes/pp_pass.cpp.o": {
+    "bytes": 237072,
+    "sha256": "abf55ecfb8c1e1ed4c8aaac09208dac4abca4097a971ca0900b6412112918f46"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/texture_cache/blit_helper.cpp.o": {
+    "bytes": 271328,
+    "sha256": "d3371d87a989cbb2e2390490cf76ab3b3ce1fb6b4a1579bca145f8a49011ed41"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/texture_cache/host_compatibility.cpp.o": {
+    "bytes": 12832,
+    "sha256": "420a291076c0c90ddb62ccbdb73faa5441cd83f3d462f34dcc3bb46a3dff90dd"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/image.o": {
+    "bytes": 380656,
+    "sha256": "69cd1adfcab7884d2bafaa67893502385f376a41ebcd1c5dec3d1b70aef6dac9"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/texture_cache/image_info.cpp.o": {
+    "bytes": 256512,
+    "sha256": "a06a097030b68e5bf06acc769ebc9efedf325cb756a016e659efb36339c7cf6b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/texture_cache/image_view.cpp.o": {
+    "bytes": 252448,
+    "sha256": "e23af0578cd5beb1ed1af84497a97a683277c5a0729f86f1b39a5c8e3f852d04"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/texture_cache/sampler.cpp.o": {
+    "bytes": 200288,
+    "sha256": "15ff8efa513b3f66db6d23fac5e233154c28cb3bebd7ab11fede9efaa848b364"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/texture.o": {
+    "bytes": 400728,
+    "sha256": "9ac3d7cb6aabe8dd7ecc8457a58cbb679b443765135b1e07aba063a71db6fd25"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/texture_cache/tile_manager.cpp.o": {
+    "bytes": 277872,
+    "sha256": "2d389fd846b78d15a726083c881f83fef2e2adada171b7405b9079ecad4c65ef"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/cache_storage.o": {
+    "bytes": 132592,
+    "sha256": "1fd762e1ca21fb36e64e46576bfe5ae11272e9e902003177cbbf963772ef8292"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/page_manager.o": {
+    "bytes": 28712,
+    "sha256": "446699bd41c1c561258a07125314780a3f5f83050e25355659a428f653215e17"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/video_core/renderdoc.cpp.o": {
+    "bytes": 36088,
+    "sha256": "9b99b2d2e4f22e294e17b9fcf51ddd85fcf8a2d27af5fdb1b9aeb5e38963bd6f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/emulator.cpp.o": {
+    "bytes": 369304,
+    "sha256": "a9ef6a264e773f71361c503da840edc9061b3cc11b9d9e1e7f03a21f35cb4da6"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/sdl_window.cpp.o": {
+    "bytes": 113824,
+    "sha256": "0fe82a048813cbefc7ebf9af1b0ccd2db0600bb49dfc37ba1dccd5e49e825af8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shadnet/client.cpp.o": {
+    "bytes": 177080,
+    "sha256": "cb529a21d4db0d820ac27109fdbc495b6d85fa0c3bbd374d8f074ff4f53b264b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/src/shadnet/server_probe.cpp.o": {
+    "bytes": 42016,
+    "sha256": "09a783bd4c29022a058ce318c1654e372d9f13e96ec1cb04d234d994ba5356ab"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/CMakeFiles/shadps4.dir/shadnet_proto_gen/shadnet.pb.cc.o": {
+    "bytes": 655616,
+    "sha256": "5b841b231de84b41ec134615122109382f2affe70e5aefbb2b5ebaac5c1630ad"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/spdlog/libspdlog.a": {
+    "bytes": 765744,
+    "sha256": "f8b3c9c32ab5939b41d60cad8685d655b7dc97cd01387d77a796cd1cd40d3c96"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/_deps/fmt-build/libfmt.a": {
+    "bytes": 247506,
+    "sha256": "912bddf078d389fce7d5973e7a1b1b5c0aca53c91b7375d03e1d576fed248551"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/tracy/libTracyClient.a": {
+    "bytes": 4028,
+    "sha256": "9b439940116c2775fd737bb71acc318752a33347c673b83ce6f63d9a01b3f7ea"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/libDear_ImGui.a": {
+    "bytes": 2752764,
+    "sha256": "b245d1d5e3878d208d8dc241ffaf27b397724ceb4d4eb8670584f927b543b471"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/libImGuiFileDialog.a": {
+    "bytes": 655926,
+    "sha256": "872e5003ca1730a67065097d084cc699ad0747634e0c497e9654e91b8d5d9a24"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/_deps/zlib-build/libz.a": {
+    "bytes": 287532,
+    "sha256": "0e6beea0fa562edc7ffd1272e32b4bcfaa429dba914293cfd6168a1ced30e17e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/libpng/libpng16.a": {
+    "bytes": 417750,
+    "sha256": "a987fa8edadde915379c4cc18d364a440d8dc48025e8c27932af12e71cd61761"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/libLibAtrac9.a": {
+    "bytes": 94206,
+    "sha256": "67cf609cd1062f910ea1a09485ef64e1eb9abcd50ba25f2b0e91612faa08eea6"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/sirit/src/libsirit.a": {
+    "bytes": 319782,
+    "sha256": "73a438239e7c33e4b0b5186e01925d39945e279c98f6ca3d892e7d45b0325b01"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/libxxhash.a": {
+    "bytes": 45840,
+    "sha256": "4996b2ad97e0c2fb9bf5f6add048a84ad4c0446479bf74808b7634507484ee6c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/zydis/libZydis.a": {
+    "bytes": 714502,
+    "sha256": "ef946522f4284ab373c123f8f843a3e41b84a1c7ff5aa0439d063321f29ec38c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/glslang/glslang/libglslang.a": {
+    "bytes": 5998798,
+    "sha256": "548878e3955fa1c3979dc13845da0ad778bf2bf7247e3b7358739885159f17d7"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/sdl3/libSDL3.a": {
+    "bytes": 6575770,
+    "sha256": "52839d038b66ba3706575beb60c11250c8deb92c1500a66ed1926de7f181e71e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/miniz/libminiz.a": {
+    "bytes": 118312,
+    "sha256": "4fd702fcdb59dbced296cad8a222d67c070303db16dc33885fa5a7bffdaf8607"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/aacdec/libfdk-aac.a": {
+    "bytes": 1531120,
+    "sha256": "abc28fcea6859c2b1143e7a3d7aa983eccc61800c4abe02f514886c973ed3ade"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/openal-soft/libopenal.a": {
+    "bytes": 7833276,
+    "sha256": "21cdc46087672042fc04da2d253971e19ef09e9c324ddd42e87be7bcb6376a5e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/miniupnp/miniupnpc/libminiupnpc.a": {
+    "bytes": 98814,
+    "sha256": "8e56838a6787086b40c02dff1d1b5b22242fbb662a0573cbc74b382500e2d26c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/freetype/libfreetype.a": {
+    "bytes": 1202132,
+    "sha256": "5dbe3224eec1c4ee380d146e4c0426648ae0141bd9c3cf172deb296b285f3a7e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/protobuf/libprotobuf.a": {
+    "bytes": 7231386,
+    "sha256": "443c80326041129cd259518dce37a050955a2d53dd8c1be91821acce2bcf6e9e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/libzarchive.a": {
+    "bytes": 110790,
+    "sha256": "f531e8b89095f5dcb8a7da8bec17983a7c02a128cba3a1d52e4a720e6cc848cb"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/libusb/libusb-1.0.a": {
+    "bytes": 213338,
+    "sha256": "405e470b756b9dd6dcc1759a2b0a2244191fcd03f273a784fe40199c3decd8df"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/libembedded-resources.a": {
+    "bytes": 641344,
+    "sha256": "8141262a93cc415a4ec957de829a3e448606f8fc70ffbb201d410d918113864a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/discord-rpc/src/libdiscord-rpc.a": {
+    "bytes": 729464,
+    "sha256": "ae3bc0a5a7fdb9cdaef21e33a11fe01504662d8ff0bf18c8bb3c52d391e8da12"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/ffmpeg-94dde08/lib/libavformat.a": {
+    "bytes": 6443392,
+    "sha256": "2dd114249590926bde34aa22f78173db008abf45b821e3823be2f8199056b842"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/ffmpeg-94dde08/lib/libavcodec.a": {
+    "bytes": 38180646,
+    "sha256": "793ef52bf468f4b67e2f98f57a5b952047f7bb558cfb0c961df97f024fb62345"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/ffmpeg-94dde08/lib/libswscale.a": {
+    "bytes": 5318962,
+    "sha256": "1e6f3e2c83930670e8925974bbfe2f9a98b36585971dfc5f8d0dac49f84868de"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/ffmpeg-94dde08/lib/libavutil.a": {
+    "bytes": 5017480,
+    "sha256": "9d3aa4ac6b974492a0fe93abfa74f1de36ffde95c0773ee733cd6571ea70db79"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/ffmpeg-94dde08/lib/libavfilter.a": {
+    "bytes": 1234860,
+    "sha256": "722ee9f1eb3bc05a368bf26a22060c1bf75f124019c825eb683ea4c6241289e5"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/ffmpeg-94dde08/lib/libswresample.a": {
+    "bytes": 639362,
+    "sha256": "7caa84e33ce97501b6829532ae4d9366d42d39cf8d2a15d298e6a8411d329109"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/zydis/zycore/libZycore.a": {
+    "bytes": 80256,
+    "sha256": "f96aaac5e7bf2533501b73af52a723509a1f91a92ca265ea64bc1138fa2737a5"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/pugixml/libpugixml.a": {
+    "bytes": 304482,
+    "sha256": "b9723837531616e0fa096dd15f3c77d7182ee2410de781aa05f3adfa3af2a9a1"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/hwinfo/src/libhwinfo_battery.a": {
+    "bytes": 44606,
+    "sha256": "e9db3a3bc774c483f9304d97e1d8d472a4453ba79a58fb31aa572f0667b71c35"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/hwinfo/src/libhwinfo_cpu.a": {
+    "bytes": 89858,
+    "sha256": "4f20064222798b427d58b5e40a445dd2ac58d8fe958bcba7363983e4ad753a46"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/hwinfo/src/libhwinfo_disk.a": {
+    "bytes": 299232,
+    "sha256": "db7b2a66692306dd5bbe9c332cb8d554ceaa7736b06fd39434d1acab5b8f363d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/hwinfo/src/libhwinfo_gpu.a": {
+    "bytes": 1528434,
+    "sha256": "308bd778ec3fb52f987f769de500085bd22b5834fac14c7fd6db7bbd637ad827"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/hwinfo/src/libhwinfo_mainboard.a": {
+    "bytes": 55786,
+    "sha256": "5efa90985815e62163cf67cdeba42f767d2b66c201355133e92c3634adb004a1"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/hwinfo/src/libhwinfo_os.a": {
+    "bytes": 60222,
+    "sha256": "fd5c352cd5744f81d436452b0ca6f23b093fd3481c6a058346ca2c8d994dee3f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/hwinfo/src/libhwinfo_ram.a": {
+    "bytes": 68378,
+    "sha256": "a899c020ceb5c31e975fa9ed8c8fb18a00099a552c822b12dd20499190132fe2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/hwinfo/src/libhwinfo_network.a": {
+    "bytes": 64228,
+    "sha256": "25440b01adf1169efd16148434991737debc505711d75235f7b198158aeb4935"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/libressl/ssl/libssl.a": {
+    "bytes": 787692,
+    "sha256": "918045926e08788cf1d4e717542936ed807e7598497bf6ff716492824e503271"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/libressl/crypto/libcrypto.a": {
+    "bytes": 3646354,
+    "sha256": "17483d179807a3f9a9ef6dfe624d78d17392a5f64010619cb48c8bf9f96fe12e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_log_internal_check_op.a": {
+    "bytes": 46080,
+    "sha256": "d7a7ba74c4edc303524b97f9c75fd2f796df89332f7c35929dca7b869e9e0356"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_die_if_null.a": {
+    "bytes": 3780,
+    "sha256": "8effb4b4fa5e5b58cada9e0187792e02c1afe457bf8f3c616519e8fececb7d3b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_log_internal_conditions.a": {
+    "bytes": 2630,
+    "sha256": "d924c0cd8b4069603c82c4d90016c9a53fba547f463fe47479b0cea2697443f1"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_log_internal_message.a": {
+    "bytes": 79264,
+    "sha256": "a7734680cf63a890a3f7667b9f4c060987f326b762e056d1a66f6ae3d0bbb6b4"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_log_internal_nullguard.a": {
+    "bytes": 1400,
+    "sha256": "885c35cf1742af5b60bcb987e0b84c36ff0a41d9695c86deae9379dfdb749e8f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/debugging/libabsl_examine_stack.a": {
+    "bytes": 5504,
+    "sha256": "a0ecbe60626f29090aac69750035e8c3ea8820949a6f55957db4282e08c01bd3"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_log_internal_format.a": {
+    "bytes": 7622,
+    "sha256": "94ca2a67fd13c55323392acb541706515312998dc0c1b4c13f883c79830b4a49"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_log_internal_structured_proto.a": {
+    "bytes": 9550,
+    "sha256": "acea01be8ffb27ee5ffa5936fe37a5d75a561bcb97ecaddb89851c0937e0bb1b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_log_internal_proto.a": {
+    "bytes": 8832,
+    "sha256": "8f360a42f5d41b076ff43bfba0e076176c1586088834d893b743898a530e48fe"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_log_internal_log_sink_set.a": {
+    "bytes": 22128,
+    "sha256": "163eb9def4b42c2a2e7d4d45c9c2c82e794fd5fe5251b622389bed1f6b9efb19"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_log_sink.a": {
+    "bytes": 3162,
+    "sha256": "8b782b8fb0b429c412a98cc8bbd4089f746c447e5c04b6416db5fa15a44d4fa4"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/flags/libabsl_flags_internal.a": {
+    "bytes": 53268,
+    "sha256": "e39f9d463914658261aa6d7675321057fb86816e03799e39ecd0ce337f8eec3b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/flags/libabsl_flags_marshalling.a": {
+    "bytes": 58556,
+    "sha256": "58c3df77a7f607768da9cb62e8e4f4c70bc43f5401573f9f29e7f86b84140cc9"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/flags/libabsl_flags_reflection.a": {
+    "bytes": 69106,
+    "sha256": "cb04ed5aba5c658555e5949e70d2727614f64149f6af4f771c913e9c52cc3ba7"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/flags/libabsl_flags_config.a": {
+    "bytes": 53822,
+    "sha256": "ccbfbb59d1b35dcdcee7c60289fb3c2353e64f252f0b8137747eae2129d1566c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/flags/libabsl_flags_program_name.a": {
+    "bytes": 12312,
+    "sha256": "077606a7696b6dc94efb63d47fe06a33c81a7297ac147a76b7d25752d0f13b0e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/flags/libabsl_flags_private_handle_accessor.a": {
+    "bytes": 3632,
+    "sha256": "176418dcaa0ffd404edda22863828bcdc9b1f5c473ca7f3c7ae6085ec0d86211"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/flags/libabsl_flags_commandlineflag.a": {
+    "bytes": 3418,
+    "sha256": "af1c1e4ec0690fa3c8146b1a774b056e0a0b6710f32a1f10931fa2d61f4e3e47"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/flags/libabsl_flags_commandlineflag_internal.a": {
+    "bytes": 2798,
+    "sha256": "106a7c862d226eba37a8f55a9af7d94d69c1aec0ed7c90fb6b0f34f58f6b62d3"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_log_initialize.a": {
+    "bytes": 1664,
+    "sha256": "1c7ae8241894765a299384f9aef207941eae58ae7fbd124fea91ee601d3a912e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_log_internal_globals.a": {
+    "bytes": 5812,
+    "sha256": "618755ee02d729b2f645fb2911ac17db0dd38a3dbfd81b5fa0472067bfb6dcd0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_log_globals.a": {
+    "bytes": 17292,
+    "sha256": "4571db04886d9f7095cd376cf570fc209cce55913eb98f06f6c02c0358a0e55c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_vlog_config_internal.a": {
+    "bytes": 32364,
+    "sha256": "343cd9608c83b8c14531bda4b58045ca1a10cb0de6da1a987cb9da857f699018"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/log/libabsl_log_internal_fnmatch.a": {
+    "bytes": 2028,
+    "sha256": "9705638d86fff061504d43a68fe43dfe352384b929c42cae3034178f5ae9a2fa"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/container/libabsl_raw_hash_set.a": {
+    "bytes": 35508,
+    "sha256": "4516407182b65c4655a5825fbd62ef83008b8c5712151bbca8768ce350abd3ba"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/hash/libabsl_hash.a": {
+    "bytes": 5090,
+    "sha256": "c23f21f510b8567b4b402ebac0efec3b57449735a9262a6b85566f9e0d4237ed"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/hash/libabsl_city.a": {
+    "bytes": 4604,
+    "sha256": "0e72a58a35f59ef2cbef0d24e54d8fc8df27a3cc8d40459e25011018dd37fcba"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/hash/libabsl_low_level_hash.a": {
+    "bytes": 1782,
+    "sha256": "d2a8954831f9d0c903531b3d839f7e4b539b13f4f8025b22a2ab8abe330cd4e3"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/container/libabsl_hashtablez_sampler.a": {
+    "bytes": 21668,
+    "sha256": "324ea6c37b5e1d399cc4be09f15b6c15618f3c63623c33e9614b3cec56d83de5"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/random/libabsl_random_distributions.a": {
+    "bytes": 13736,
+    "sha256": "e5a36e7b6cb4c6c02518dfdd62e1239a95b1356b8212fbc99e1f6a3b73f7636e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/random/libabsl_random_seed_sequences.a": {
+    "bytes": 6572,
+    "sha256": "242dcd80efe857fdcb8311ec9cc15018f1c9db7dc3626718aeafbc347e05248d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/random/libabsl_random_internal_entropy_pool.a": {
+    "bytes": 11384,
+    "sha256": "034aa84a40aa506e31f10970ac27fa59ff9c514cc3cdfa9adc2d2eaef85a75a6"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/random/libabsl_random_internal_randen.a": {
+    "bytes": 3618,
+    "sha256": "985f8713707ca84fdae963edaee9ba988a43986125e1a26f322ca04a281a8b0c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/random/libabsl_random_internal_randen_hwaes.a": {
+    "bytes": 1410,
+    "sha256": "2b435be0c25b90122986ab84460a623afeb85efa11c3f4c85dbae8ac9deb1bb8"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/random/libabsl_random_internal_randen_hwaes_impl.a": {
+    "bytes": 3114,
+    "sha256": "36616557da08d19c63c5eef4c78ea31ec9890a899cf91a4e290329d9a337418b"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/random/libabsl_random_internal_randen_slow.a": {
+    "bytes": 9840,
+    "sha256": "41912468c25b4b06b707df378e3113b847277b11422fa0e614488f86e8349a17"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/random/libabsl_random_internal_platform.a": {
+    "bytes": 5712,
+    "sha256": "a55b859412d8616662eda91005eaf40b089cd8754f7030d514978efd6ef8ca92"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/random/libabsl_random_internal_seed_material.a": {
+    "bytes": 4844,
+    "sha256": "c27ecef231f3b091655f70253b7dec8c76fae30a60c3339df2e6de12ba91f118"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/random/libabsl_random_seed_gen_exception.a": {
+    "bytes": 3656,
+    "sha256": "abd9e18100e7e4de4f3169156b29c93e5c08bb7cd64b4413e6deb4a725b4c852"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/status/libabsl_statusor.a": {
+    "bytes": 18538,
+    "sha256": "d25c13df09b797ffdf8f77a24e8bb236882261985f6c25b4f294d9b0c41cb20d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/status/libabsl_status.a": {
+    "bytes": 65568,
+    "sha256": "59b40fa03d8a6292a9b43c390dde965e22c4c90a2141b5e13ecf7432996bf008"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/strings/libabsl_cord.a": {
+    "bytes": 119584,
+    "sha256": "2d6b216a928e505c84f746ba9e3f533f989bb973a251e1d83434f245e98c39d7"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/strings/libabsl_cordz_info.a": {
+    "bytes": 16170,
+    "sha256": "258671f985d10e674be2b114c35acf2124cf3cae6c0ba0a5999a527027ebc54a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/strings/libabsl_cord_internal.a": {
+    "bytes": 79354,
+    "sha256": "502427bda274ed068f6f431bfda385cd5e36fe5c7edb9c3dd231483af0c0e9ab"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/strings/libabsl_cordz_functions.a": {
+    "bytes": 4040,
+    "sha256": "b1b97e81c0cdcef0b127a48e46295c39ea3986c94942d9848301d94a3370b47c"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/profiling/libabsl_exponential_biased.a": {
+    "bytes": 3338,
+    "sha256": "a4465e2a59743d2b5ddff5d772b09b395f933f1ade26df0b5dbeab145d7ec296"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/strings/libabsl_cordz_handle.a": {
+    "bytes": 15906,
+    "sha256": "b6f1588fc10f27f702151dae0f0991a3cda751cc8ddafc69a7a3a55e203b4989"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/crc/libabsl_crc_cord_state.a": {
+    "bytes": 27076,
+    "sha256": "e0e5b51acc3e1fffad64e2b6512ae1c470279a2ac292a377c7690a9e7975c68a"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/crc/libabsl_crc32c.a": {
+    "bytes": 23030,
+    "sha256": "3a2bbf8ad871b14ada2728e143a93c4d2f56efa7d64a3cd6fd722d182f1e66a5"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/crc/libabsl_crc_internal.a": {
+    "bytes": 21112,
+    "sha256": "5cd12ef3d12d9d781277bc47c43edb40df489855eaf1695c048d379b4ec21b6e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/crc/libabsl_crc_cpu_detect.a": {
+    "bytes": 4998,
+    "sha256": "f9ff9a958c5ff648388b45107a483d0f048818357c0ebeb048583fe0c800e51e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/debugging/libabsl_leak_check.a": {
+    "bytes": 2594,
+    "sha256": "8b1d2d53c88bedd307f4cc2e083e79d5fea8c720190510d0275a78fd955f8f68"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/base/libabsl_strerror.a": {
+    "bytes": 7366,
+    "sha256": "b41c4e06434ff817325ec829286ae035b7734a2ecc591fbf018d0f84c39f75bc"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/strings/libabsl_str_format_internal.a": {
+    "bytes": 166346,
+    "sha256": "4a49f0059a29c41590ea182a85d05f800de721ee4233834a40fdf7179465c32f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/synchronization/libabsl_synchronization.a": {
+    "bytes": 103790,
+    "sha256": "9a6d1cf85136dc4d19bf101b2d6e1ec872af8f622ec34dcdf9e5f71f1bce4bb4"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/debugging/libabsl_stacktrace.a": {
+    "bytes": 9106,
+    "sha256": "eaec3feac89261ff08cd0f519208c01f05c9125f034b1ae0ad93026f764a4bdd"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/debugging/libabsl_symbolize.a": {
+    "bytes": 36564,
+    "sha256": "afd4e3f0a42cd7f9428b41ce70ad958e6eec0a3899551dfe878af5b28d4e68cf"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/debugging/libabsl_debugging_internal.a": {
+    "bytes": 24166,
+    "sha256": "4c9d6f3aed11527b3e08d189a00ca1da5a7836d026baa352e5d2e33d2439ddfe"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/debugging/libabsl_demangle_internal.a": {
+    "bytes": 62350,
+    "sha256": "7b0698f2ea6fa79a02293a762d8a1de748a1ad9e833669eeca95e8975fa46a71"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/debugging/libabsl_demangle_rust.a": {
+    "bytes": 14566,
+    "sha256": "7559b6ae0f2892aed0b14e1e62edf0e7db0bfeac6ef8a6c2ad8fbaffc1ecdf6e"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/debugging/libabsl_decode_rust_punycode.a": {
+    "bytes": 3568,
+    "sha256": "f159660ca1cb377e1cc0f34483511b6b762e17bb97daf148281b7c6886c742b0"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/debugging/libabsl_utf8_for_code_point.a": {
+    "bytes": 1980,
+    "sha256": "8ba5ef57b64a473866e9fe3f5f7d3ab63e334bf0e26f1d3a636f03560c232e99"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/synchronization/libabsl_graphcycles_internal.a": {
+    "bytes": 27046,
+    "sha256": "b2ed3b519106fc660c9b37ed98b169fac268ad153758c2c94f196da425a5f25d"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/synchronization/libabsl_kernel_timeout_internal.a": {
+    "bytes": 7842,
+    "sha256": "d28e9f3828b7e1dc8f9fbb6be2e7bb6f71698cce33fc640071e1138089f8dcf2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/base/libabsl_malloc_internal.a": {
+    "bytes": 24164,
+    "sha256": "488d1375d31e529e9bf25cf13a7cb4b12389defb821959f1ad027023598676e2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/base/libabsl_tracing_internal.a": {
+    "bytes": 1730,
+    "sha256": "60f2e15a2abf92cdf316990d50e5e3573d087d5f589633e15e36353469011ba2"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/time/libabsl_time.a": {
+    "bytes": 106358,
+    "sha256": "91909769b9461f496fd4bf15a2b3705746a168c41daf93b8acca8b3244a6b795"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/time/libabsl_civil_time.a": {
+    "bytes": 24398,
+    "sha256": "eb4367f888afae9c2798716421ca476ec7bb28eee75fafd8dc6baff106fb1f94"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/time/libabsl_time_zone.a": {
+    "bytes": 237912,
+    "sha256": "baa7117f45c4d83e3384bae5fc84a15630c6fb5358465fc82a034e0c2a4b372f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/protobuf/third_party/utf8_range/libutf8_validity.a": {
+    "bytes": 5678,
+    "sha256": "9d9c705a4cc56da6a6999399dd15db4e5829f996c71eedf48054d9103fd9e9a5"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/strings/libabsl_strings.a": {
+    "bytes": 211742,
+    "sha256": "932f01fa5eda61dfb3da39ea4ea501b12a926628886e1353368ab0915a4c7516"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/numeric/libabsl_int128.a": {
+    "bytes": 20018,
+    "sha256": "50f2e9099f20ab8b3eacdc593061ffd6553d9cf70a7a43daf846dcb3df86afda"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/strings/libabsl_strings_internal.a": {
+    "bytes": 15840,
+    "sha256": "b3469b6e221357633bcededef5eb5d3e90d9aeb5881cd9b2104902fbb3fdf624"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/strings/libabsl_string_view.a": {
+    "bytes": 982,
+    "sha256": "b806b6a24202cc5003acb0eb06137ef04f13b2b0486f928bc63e035303f1feb5"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/base/libabsl_base.a": {
+    "bytes": 25408,
+    "sha256": "b3a845958495f7f54e6e4aea8079055749378bb730d031c8c2954343e430119f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/base/libabsl_spinlock_wait.a": {
+    "bytes": 2960,
+    "sha256": "a3c5c363606f3be00b465434f4228d0b037976f88161fbec369ddc55d2e249be"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/base/libabsl_throw_delegate.a": {
+    "bytes": 23294,
+    "sha256": "fcc0eb5df54dbdff575b5bd4ac17dd579490a6564d0480f7db8e51ab599fc269"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/base/libabsl_raw_logging_internal.a": {
+    "bytes": 6752,
+    "sha256": "8cfac93aee2f976ac8c63ab92691cb370336ad97accd48b3c80f808af357f937"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/abseil-cpp/absl/base/libabsl_log_severity.a": {
+    "bytes": 8548,
+    "sha256": "b6fa8036d1a678612ece2d5d53de77fd2c27dde813df142f4b49b04e5337356f"
+  },
+  "/home/icasula/e3-t5-f952-20261123/build/externals/zstd/build/cmake/lib/libzstd.a": {
+    "bytes": 875398,
+    "sha256": "17884a1b47b27fc2472472d81abdeb4d7644f052c3aaada234c4f0e39e9b2fdc"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/backend.o": {
+    "bytes": 152096,
+    "sha256": "d44d3cc2436e07523a6c1cbaf7238521f174b0e280fa6f30a857efa9387c26b7"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/readback.o": {
+    "bytes": 112152,
+    "sha256": "df2980ae5829d1d8323e7d4d1cc07a95f69ffb4407f75a2e70008e7c2b8b40c2"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/guest_store.o": {
+    "bytes": 520,
+    "sha256": "2133bf5fd2cb1074e117d9882e0811c860fd1b56ead48d11167bcafce870d5dc"
+  },
+  "/home/icasula/e1-t51-evidence/vulkan-final/baseline.o": {
+    "bytes": 473848,
+    "sha256": "ce8b3674551d56ec5a81e7e0f3a53bbeb4ff5587f864e0a8bccca8debe0a32d7"
+  },
+  "/home/icasula/e1-t51-evidence/unit-release/host-candidate": {
+    "bytes": 1389976,
+    "sha256": "ce40b9b42131822bbbc92543b258c75cf8814937b89ff0b2925e91e06249ba79"
+  },
+  "/home/icasula/e1-t51-evidence/unit-release/host-baseline": {
+    "bytes": 1375288,
+    "sha256": "c726b65a3f76cb8e18d1048fa49ebbf0e6762b28deb01d2861dee717eef3e3e2"
+  },
+  "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate": {
+    "bytes": 1331512,
+    "sha256": "275a5a0fb0529905c1e29d0b649fc6ece75059faa2d380c8635d64bec04763b4"
+  },
+  "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline": {
+    "bytes": 1334296,
+    "sha256": "281073e3b82686ea7d653ba6255554810956f8e7cfa311618c693394b792c452"
+  },
+  "/home/icasula/e1-t51-evidence/unit-release/host-ungated": {
+    "bytes": 1388696,
+    "sha256": "a0f3dbf8d797be4b73dcf78a17923be79c3e6502eef34ed1a089d39e378e7211"
+  },
+  "/home/icasula/e1-t51-evidence/unit-release/aarch64-ungated": {
+    "bytes": 1328544,
+    "sha256": "da909cd46b1f3e105ba0ed2095e1a0518085a7b2aa36e2e56f0c2d7cc43f2066"
+  },
+  "/home/icasula/e1-t51-evidence/vulkan-final/candidate-bank": {
+    "bytes": 102571232,
+    "sha256": "52e9b9cd35861d553644966da3b181d26dc62ded8d08d3bbeb85d1fb0d6d2983"
+  },
+  "/home/icasula/e1-t51-evidence/vulkan-final/baseline-bank": {
+    "bytes": 102563344,
+    "sha256": "039d10b80fd8ef64d03c1cc1dc23fa48a190cbd278b1755c2c1eba16245735a4"
+  },
+  "/home/icasula/e1-t51-evidence/sdk-release/libc-sdk.a": {
+    "bytes": 2380718,
+    "sha256": "cb366900b9a51d32ad1a4c5b6444c7db0063ae2fb64a61be63f1aecb915e2f93"
+  },
+  "/home/icasula/e1-t51-evidence/sdk-release/native2.o": {
+    "bytes": 799248,
+    "sha256": "1be970273035aaaf8c388c36fa501551c87da55685895828160517fb50084306"
+  },
+  "/home/icasula/e1-t51-evidence/sdk-release/cooperative.o": {
+    "bytes": 781904,
+    "sha256": "86d5ca493211c1725a3e4afbcb7de005d0782742bf598318b5ff408588d0131f"
+  },
+  "/home/icasula/e1-t51-evidence/sdk-release/cpu-only.o": {
+    "bytes": 798552,
+    "sha256": "f6d2a142ffcac787b3bd48b220a6e34c432854f80bb8fc602507a22d87bd8c9c"
+  }
+}

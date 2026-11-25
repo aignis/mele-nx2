@@ -1,0 +1,16 @@
+{
+  "runtime/bare/libc_shims.c": "abc6d1dfadd8e6afeac912bb721d3aa88509191828604a5af7c86b6118c6d60a",
+  "runtime/host/Makefile": "487198ac325d2af2a9fd34a40b07647c8bfd52e5a7136c0445cc700204059bae",
+  "tests/hle/fios_contract.c": "acfb43241aedf5ccdc43d3b42fd08ae4e6f3dc3c5125fb6c63834a7906a02066",
+  "tests/test_fios_contract.py": "5732ae4fa8977845ccce439db4bcf7ab570cd76b9637190ae0d0d72386e8a9c5",
+  "tests/t51_fios_publication/support.c": "46e9836041eabbc8bbbc39cb97e478f7a7039710253819820a0e4f913d46d483",
+  "tests/t51_fios_publication/vulkan_support.inc": "29e20180148357bbdb0d75a735c1880300ce1ad3ef573d4814511dc470b59b2e",
+  "tests/t51_fios_publication/cases.h": "1694105a2e30393148e6698420f3f7469baf29392897fb72281d16f2f4862358",
+  "tests/t51_fios_publication/prepare.py": "6008dc8b3a3772f3f14e6d18184e6f419a417b77b213c84b0a90aebfe46f8d5b",
+  "tests/t51_fios_publication/contract.c": "6e2666902ac8985368736dc4cc5f9911aa6b62d6f17e9d4196b23ae9758f5de8",
+  "tests/t51_fios_publication/run.py": "46eda4139070a40a3f2fe774f3bed6b5d7b18786d1bf49e6c0c1a08d34dbe6c1",
+  "tests/t51_fios_publication/support.h": "13c3f6db8addfdabec1226260d47c20755711c7ab8c212f76920b9deb0d24d99",
+  "tests/t51_fios_publication/cases.c": "9db98b6d483897bfc65c67136a9148fdbbb3d49d30f1181302fe11ba8df4d465",
+  "tests/t51_fios_publication/build_vulkan.py": "9d0afcfb355e6ef31ae7c22aa47c48a595fe0dcb58c1004f42be4f99a74ea9b1",
+  "tests/t51_fios_publication/check_sdk.py": "f8430f0e6fffcbb8fac310a1b6f19a970bc116248c2a8436d18ba18c022b59d1"
+}

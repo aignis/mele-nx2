@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-t51-evidence/sdk-release/libc-sdk.a",
+  "bytes": 2380718,
+  "sha256": "cb366900b9a51d32ad1a4c5b6444c7db0063ae2fb64a61be63f1aecb915e2f93",
+  "member_count": 3,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+#include "../../runtime/bare/hle_call.h"
 #ifdef _WIN32
 #include <process.h>
 #include <windows.h>
@@ -18,6 +19,7 @@ typedef pthread_t test_thread;
 
 uint8_t guest[4096];
 void me1_memcpy_note(uint64_t n) { (void)n; }
+int me1_math_dispatch_frame(const char*n,const uint64_t*a,uint64_t*r,uint64_t z,LiftHleResult*f){(void)n;(void)a;(void)r;(void)z;(void)f;return 0;}
 extern uint64_t hle_dispatch(const char *, const uint64_t *);
 
 static uint64_t open_at(uint64_t out, uint64_t path) {

@@ -1,0 +1,1493 @@
+[
+  {
+    "name": "host-candidate-object",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/bare",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/switch/source",
+      "-DME1_HOST_ROOT=\"/home/icasula/e1-t51-evidence/unit-release/fixtures/\"",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-Dguest=t51_guest",
+      "-Dmalloc=t51_malloc",
+      "-Dfree=t51_free",
+      "-c",
+      "/home/icasula/e1-t51-evidence/unit-release/candidate.c",
+      "-o",
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-link",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/bare",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/switch/source",
+      "-DME1_HOST_ROOT=\"/home/icasula/e1-t51-evidence/unit-release/fixtures/\"",
+      "-static",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/contract.c",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/cases.c",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/support.c",
+      "/home/icasula/e1-t51-evidence/unit-release/blobs.S",
+      "/home/icasula/e1-t51-fios-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate.o",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-o",
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-read",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "read"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-pread",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "pread"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-read-large",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "read-large"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-read-partial",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "read-partial"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-pread-partial",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "pread-partial"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-read-memory",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "read-memory"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-read-zero",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "read-zero"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-read-eof",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "read-eof"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-read-seek-error",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "read-seek-error"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-read-error",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "read-error"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-patch-match",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "patch-match"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-patch-short",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "patch-short"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-open",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "open"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-open-missing",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "open-missing"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-open-alias",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "open-alias"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-stat-file",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "stat-file"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-stat-dir",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "stat-dir"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-stat-missing",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "stat-missing"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-dir-open",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "dir-open"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-dir-open-async",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "dir-open-async"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-dir-open-small",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "dir-open-small"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-dir-open-small-async",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "dir-open-small-async"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-dir-read",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "dir-read"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-dir-invalid",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "dir-invalid"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-dir-eof",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "dir-eof"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-ordered",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "ordered"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-read-alloc-error",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "read-alloc-error"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-zero",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "read-large",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-max",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-candidate",
+      "read-large",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-ungated-object",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/bare",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/switch/source",
+      "-DME1_HOST_ROOT=\"/home/icasula/e1-t51-evidence/unit-release/fixtures/\"",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-Dguest=t51_guest",
+      "-Dmalloc=t51_malloc",
+      "-Dfree=t51_free",
+      "-c",
+      "/home/icasula/e1-t51-evidence/unit-release/ungated.c",
+      "-o",
+      "/home/icasula/e1-t51-evidence/unit-release/host-ungated.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-ungated-link",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/bare",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/switch/source",
+      "-DME1_HOST_ROOT=\"/home/icasula/e1-t51-evidence/unit-release/fixtures/\"",
+      "-static",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/contract.c",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/cases.c",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/support.c",
+      "/home/icasula/e1-t51-evidence/unit-release/blobs.S",
+      "/home/icasula/e1-t51-fios-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t51-evidence/unit-release/host-ungated.o",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-o",
+      "/home/icasula/e1-t51-evidence/unit-release/host-ungated"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-ungated",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-ungated",
+      "ordered"
+    ],
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "name": "host-baseline-object",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/bare",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/switch/source",
+      "-DME1_HOST_ROOT=\"/home/icasula/e1-t51-evidence/unit-release/fixtures/\"",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-Dguest=t51_guest",
+      "-Dmalloc=t51_malloc",
+      "-Dfree=t51_free",
+      "-c",
+      "/home/icasula/e1-t51-evidence/unit-release/baseline.c",
+      "-o",
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-link",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/bare",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/switch/source",
+      "-DME1_HOST_ROOT=\"/home/icasula/e1-t51-evidence/unit-release/fixtures/\"",
+      "-DT51_BASELINE",
+      "-static",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/contract.c",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/cases.c",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/support.c",
+      "/home/icasula/e1-t51-evidence/unit-release/blobs.S",
+      "/home/icasula/e1-t51-fios-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline.o",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-o",
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-read",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "read"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-pread",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "pread"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-read-large",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "read-large"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-read-partial",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "read-partial"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-pread-partial",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "pread-partial"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-read-memory",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "read-memory"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-read-zero",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "read-zero"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-read-eof",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "read-eof"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-read-seek-error",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "read-seek-error"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-read-error",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "read-error"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-patch-match",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "patch-match"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-patch-short",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "patch-short"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-open",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "open"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-open-missing",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "open-missing"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-open-alias",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "open-alias"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-stat-file",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "stat-file"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-stat-dir",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "stat-dir"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-stat-missing",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "stat-missing"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-dir-open",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "dir-open"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-dir-open-async",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "dir-open-async"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-dir-open-small",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "dir-open-small"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-dir-open-small-async",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "dir-open-small-async"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-dir-read",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "dir-read"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-dir-invalid",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "dir-invalid"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-dir-eof",
+    "command": [
+      "/home/icasula/e1-t51-evidence/unit-release/host-baseline",
+      "dir-eof"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-object",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/bare",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/switch/source",
+      "-DME1_HOST_ROOT=\"/home/icasula/e1-t51-evidence/unit-release/fixtures/\"",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-Dguest=t51_guest",
+      "-Dmalloc=t51_malloc",
+      "-Dfree=t51_free",
+      "-c",
+      "/home/icasula/e1-t51-evidence/unit-release/candidate.c",
+      "-o",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-link",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/bare",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/switch/source",
+      "-DME1_HOST_ROOT=\"/home/icasula/e1-t51-evidence/unit-release/fixtures/\"",
+      "-static",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/contract.c",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/cases.c",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/support.c",
+      "/home/icasula/e1-t51-evidence/unit-release/blobs.S",
+      "/home/icasula/e1-t51-fios-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate.o",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-o",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-read",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "read"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-pread",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "pread"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-read-large",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "read-large"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-read-partial",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "read-partial"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-pread-partial",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "pread-partial"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-read-memory",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "read-memory"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-read-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "read-zero"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-read-eof",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "read-eof"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-read-seek-error",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "read-seek-error"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-read-error",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "read-error"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-patch-match",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "patch-match"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-patch-short",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "patch-short"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-open",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "open"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-open-missing",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "open-missing"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-open-alias",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "open-alias"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-stat-file",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "stat-file"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-stat-dir",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "stat-dir"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-stat-missing",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "stat-missing"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-dir-open",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "dir-open"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-dir-open-async",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "dir-open-async"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-dir-open-small",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "dir-open-small"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-dir-open-small-async",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "dir-open-small-async"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-dir-read",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "dir-read"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-dir-invalid",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "dir-invalid"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-dir-eof",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "dir-eof"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-ordered",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "ordered"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-read-alloc-error",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "read-alloc-error"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "read-large",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-candidate",
+      "read-large",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-ungated-object",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/bare",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/switch/source",
+      "-DME1_HOST_ROOT=\"/home/icasula/e1-t51-evidence/unit-release/fixtures/\"",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-Dguest=t51_guest",
+      "-Dmalloc=t51_malloc",
+      "-Dfree=t51_free",
+      "-c",
+      "/home/icasula/e1-t51-evidence/unit-release/ungated.c",
+      "-o",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-ungated.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-ungated-link",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/bare",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/switch/source",
+      "-DME1_HOST_ROOT=\"/home/icasula/e1-t51-evidence/unit-release/fixtures/\"",
+      "-static",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/contract.c",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/cases.c",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/support.c",
+      "/home/icasula/e1-t51-evidence/unit-release/blobs.S",
+      "/home/icasula/e1-t51-fios-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-ungated.o",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-o",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-ungated"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-ungated",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-ungated",
+      "ordered"
+    ],
+    "rc": -6,
+    "expected": -6
+  },
+  {
+    "name": "aarch64-baseline-object",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/bare",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/switch/source",
+      "-DME1_HOST_ROOT=\"/home/icasula/e1-t51-evidence/unit-release/fixtures/\"",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-Dguest=t51_guest",
+      "-Dmalloc=t51_malloc",
+      "-Dfree=t51_free",
+      "-c",
+      "/home/icasula/e1-t51-evidence/unit-release/baseline.c",
+      "-o",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-link",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/bare",
+      "-I/home/icasula/e1-t51-fios-publication/runtime/switch/source",
+      "-DME1_HOST_ROOT=\"/home/icasula/e1-t51-evidence/unit-release/fixtures/\"",
+      "-DT51_BASELINE",
+      "-static",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/contract.c",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/cases.c",
+      "/home/icasula/e1-t51-fios-publication/tests/t51_fios_publication/support.c",
+      "/home/icasula/e1-t51-evidence/unit-release/blobs.S",
+      "/home/icasula/e1-t51-fios-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline.o",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-o",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-read",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "read"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-pread",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "pread"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-read-large",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "read-large"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-read-partial",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "read-partial"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-pread-partial",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "pread-partial"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-read-memory",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "read-memory"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-read-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "read-zero"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-read-eof",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "read-eof"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-read-seek-error",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "read-seek-error"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-read-error",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "read-error"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-patch-match",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "patch-match"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-patch-short",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "patch-short"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-open",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "open"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-open-missing",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "open-missing"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-open-alias",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "open-alias"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-stat-file",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "stat-file"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-stat-dir",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "stat-dir"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-stat-missing",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "stat-missing"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-dir-open",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "dir-open"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-dir-open-async",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "dir-open-async"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-dir-open-small",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "dir-open-small"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-dir-open-small-async",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "dir-open-small-async"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-dir-read",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "dir-read"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-dir-invalid",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "dir-invalid"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-dir-eof",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t51-evidence/unit-release/aarch64-baseline",
+      "dir-eof"
+    ],
+    "rc": 0,
+    "expected": 0
+  }
+]

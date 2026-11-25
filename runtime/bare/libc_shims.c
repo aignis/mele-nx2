@@ -12,6 +12,10 @@
 #include <stdatomic.h>
 #include <string.h>
 #include "hle_call.h"
+#ifdef LIFT_GUEST_STORE_LEASE
+#include <stdlib.h>
+#include "../switch/source/lift_vc_memory_lease.h"
+#endif
 
 #if defined(ME1_FIOS_TEST)
 #define GUEST_SIZE 4096u
@@ -884,7 +888,65 @@ static fios_handle fios_handles[64];
 #define fios_open_diag(stage, value) ((void)0)
 /* FIOS is called from guest workers. Protect the shared handle table even when the
  * platform scheduler preempts between two HLE calls. */
-/* Entire FIOS activation owns fios_lock, including helper table access. */
+/* FIOS state and helper tables own fios_lock; guest publication follows unlocked. */
+
+typedef struct {
+ uint64_t address,size,ticket;
+ uint8_t *data;
+ int allocated;
+ uint8_t small[0x18+1024];
+ char path[1024];
+} FiosPublication;
+#ifdef LIFT_GUEST_STORE_LEASE
+static uint64_t fios_next_ticket=1;
+static _Atomic uint64_t fios_completed_ticket;
+static LiftMutex fios_publication_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE,"fios_publication");
+static LiftCond fios_publication_changed;
+static int fios_publication_ready;
+static void fios_wait_publication(uint64_t ticket){
+ lift_sync_assert_unlocked();lift_mutex_lock(&fios_publication_lock);
+ LiftCond *changed=lift_cond_ensure(&fios_publication_changed,&fios_publication_ready);
+ while(atomic_load_explicit(&fios_completed_ticket,memory_order_acquire)<ticket)
+  if(lift_cond_wait_ns(changed,&fios_publication_lock,UINT64_MAX))abort();
+ lift_mutex_unlock(&fios_publication_lock);
+}
+static void fios_state_lock(void){
+ lift_sync_assert_unlocked();
+ for(;;){
+  lift_mutex_lock(&fios_lock);uint64_t previous=fios_next_ticket-1;
+  if(atomic_load_explicit(&fios_completed_ticket,memory_order_acquire)==previous)return;
+  lift_mutex_unlock(&fios_lock);fios_wait_publication(previous);
+ }
+}
+#endif
+/* Repeated writes to open's same four bytes reuse the private output. */
+static uint8_t *fios_output(FiosPublication *p,uint64_t address,uint64_t bytes){
+#ifdef LIFT_GUEST_STORE_LEASE
+ if(!p || !bytes || !gok(address,bytes))abort();
+ if(p->data){if(p->address!=address || p->size!=bytes)abort();return p->data;}
+ p->address=address;p->size=bytes;
+ if(bytes<=sizeof p->small)p->data=p->small;
+ else{p->data=(uint8_t*)malloc((size_t)bytes);p->allocated=p->data!=0;}
+ if(!p->data)p->size=0;
+ return p->data;
+#else
+ (void)p;(void)bytes;return gmem(address);
+#endif
+}
+static void fios_output_size(FiosPublication *p,uint64_t bytes){
+#ifdef LIFT_GUEST_STORE_LEASE
+ if(!p || bytes>p->size)abort();p->size=bytes;
+#else
+ (void)p;(void)bytes;
+#endif
+}
+static uint8_t *fios_output_data(FiosPublication *p,uint64_t address){
+#ifdef LIFT_GUEST_STORE_LEASE
+ (void)address;return p->data;
+#else
+ (void)p;return gmem(address);
+#endif
+}
 
 static uint64_t fios_path_error;
 static uint64_t fios_path_length;
@@ -900,7 +962,7 @@ static void fios_init_table(void) {
 #endif
     fios_nfiles = 1;
 }
-static const char *fios_path(uint64_t off) {
+static const char *fios_path(uint64_t off,FiosPublication *publication) {
     fios_path_error = 0;
     fios_path_length = 0;
     if (!off || off >= GUEST_SIZE) { fios_path_error = 0xffffffff80820006ull; fios_open_diag("fios_path error", fios_path_error); return 0; }
@@ -908,7 +970,17 @@ static const char *fios_path(uint64_t off) {
     if (limit > 1024) limit = 1024;
     for (uint64_t i = 0; i < limit; i++) {
         if (!gok(off + i, 1)) { fios_path_error = 0xffffffff80820006ull; fios_open_diag("fios_path error", fios_path_error); return 0; }
-        if (!guest[off + i]) { fios_path_length = i; fios_open_diag("fios_path length", i); return (const char *)(void *)(guest + off); }
+        uint8_t byte=guest[off+i];
+#ifdef LIFT_GUEST_STORE_LEASE
+        if(!publication)abort();
+        if(publication->data && off+i>=publication->address && off+i-publication->address<publication->size)
+            byte=publication->data[off+i-publication->address];
+        publication->path[i]=(char)byte;
+        if(!byte){fios_path_length=i;fios_open_diag("fios_path length",i);return publication->path;}
+#else
+        (void)publication;
+        if(!byte){fios_path_length=i;fios_open_diag("fios_path length",i);return (const char*)(void*)(guest+off);}
+#endif
     }
     fios_path_error = limit == GUEST_SIZE - off ? 0xffffffff80820006ull : 0xffffffff80820018ull;
     fios_open_diag("fios_path error", fios_path_error);
@@ -981,19 +1053,19 @@ static int fios_open_path(const char *p) {
     return -2;
 }
 static int fios_handle_ok(int h) { return h > 0 && h < FIOS_MAXH && fios_handles[h].used; }
-static uint64_t fios_hread(int h, uint64_t pos, uint64_t buf, uint64_t len) {
+static uint64_t fios_hread(int h, uint64_t pos, uint64_t buf, uint64_t len,FiosPublication *publication) {
     fios_handle *fh = &fios_handles[h];
     if (pos >= fh->size || !len) return 0;
     if (len > fh->size - pos) len = fh->size - pos;
     if (!gok(buf, len)) return 0;
-    uint8_t *dst = (uint8_t *)(void *)(guest + buf);
-    if (fh->file >= 0) {
-        const uint8_t *src = fios_files[fh->file].data + pos;
-        for (uint64_t i = 0; i < len; i++) dst[i] = src[i];
-        return len;
-    }
-    if (sh_seek(fh->shfd, pos) != 0) return 0;
-    return sh_read(fh->shfd, dst, len);
+    uint8_t *dst=fios_output(publication,buf,len);
+    if(!dst)return 0; /* allocation failure: no seek/read and no position advance */
+    uint64_t n=0;
+    if(fh->file>=0){
+        const uint8_t *src=fios_files[fh->file].data+pos;
+        for(uint64_t i=0;i<len;i++)dst[i]=src[i];n=len;
+    }else if(sh_seek(fh->shfd,pos)==0)n=sh_read(fh->shfd,dst,len);
+    fios_output_size(publication,n);return n;
 }
 static void fios_hclose(int h) {
     if (!fios_handle_ok(h)) { return; }
@@ -1012,12 +1084,10 @@ static unsigned fios_read_traced;   /* reset on every open: first reads of each 
  * otherwise (wrong offset or transformed file) leave the buffer alone. Logged once. */
 #define COALESCED_LEGAL_OFF 0x77442ull
 static int coalesced_patch_logged;
-static void fios_patch_coalesced(int h, uint64_t pos, uint64_t dst, uint64_t n) {
+static void fios_patch_coalesced(int h, uint64_t pos, uint8_t *dst, uint64_t n) {
     if (coalesced_patch_logged || !fios_suffix(fios_handles[h].tail, "Coalesced_INT.bin")) return;
     if (pos > COALESCED_LEGAL_OFF || pos + n < COALESCED_LEGAL_OFF + 4) return;
-    uint64_t at = dst + (COALESCED_LEGAL_OFF - pos);
-    if (!gok(at, 4)) return;
-    uint8_t *b = gmem(at);
+    uint8_t *b=dst+(COALESCED_LEGAL_OFF-pos); /* inside the validated actual read */
     uint32_t seen = (uint32_t)b[0] | (uint32_t)b[1] << 8 | (uint32_t)b[2] << 16 | (uint32_t)b[3] << 24;
     coalesced_patch_logged = 1;
     if (b[0] == 0x31 && b[1] == 0x00 && b[2] == 0x35 && b[3] == 0x00) {
@@ -1165,7 +1235,7 @@ static int fios_dir_open(const char *path) {
     return -2;
 }
 /* next entry of directory d into guest entry; 0 or FIOS_E_EOF */
-static uint64_t fios_dir_read(int d, uint64_t ent) {
+static uint64_t fios_dir_read(int d, uint64_t ent,FiosPublication *publication) {
     fios_dir *h = &fios_dirs[d];
     for (const char *l = h->cur; l && l < filelist_end && *l; l = fl_next_line(l)) {
         if (!fl_prefix(l, h->key, h->klen)) continue;
@@ -1183,7 +1253,7 @@ static uint64_t fios_dir_read(int d, uint64_t ent) {
         }
         h->cur = fl_next_line(l);
         if (!gok(ent, 0x18 + 1024)) return FIOS_ERR(0x06);
-        uint8_t *e = gmem(ent);
+        uint8_t *e = fios_output(publication,ent,0x18+1024);
         for (int i = 0; i < 0x18; i++) e[i] = 0;
         char *fp = (char *)(e + 0x18);
         const char *pre = "/app0/";
@@ -1197,6 +1267,7 @@ static uint64_t fios_dir_read(int d, uint64_t ent) {
         *(uint16_t *)(void *)(e + 12) = (uint16_t)n;
         *(uint16_t *)(void *)(e + 14) = (uint16_t)m;
         *(uint16_t *)(void *)(e + 16) = (uint16_t)name_off;
+        fios_output_size(publication,0x18+(uint64_t)m+1);
 #if FIOS_TRACE
         fios_dir_reads[d]++;
 #endif
@@ -1219,6 +1290,236 @@ static int fios_op_new(uint64_t result, uint64_t count) {
 
 /* Register snapshot order from trampoline.S: x19..x26 at [0..7]:
  *   [0]=RAX [1]=RBX [2]=RCX [3]=RDX [4]=RSI [5]=RDI [6]=RBP [7]=RSP */
+static uint64_t fios_dispatch_body(const char *name,const uint64_t *a,FiosPublication *publication){
+ uint64_t rdi=a[5],rsi=a[4],rdx=a[3],rcx=a[2];
+
+        fios_cur_gret = gok(a[7], 8) ? *(uint64_t *)(void *)(guest + a[7]) : 0;
+        fios_cur_rsp = a[7];
+        const uint64_t FIOS_ENOENT = FIOS_E_BAD_PATH;     /* negative, sign-extended */
+        const uint64_t FIOS_EBADF = FIOS_E_BAD_FH;
+        if (str_eq(name, "sceFiosInitialize") || str_eq(name, "sceFiosIOFilterAdd") ||
+            str_eq(name, "sceFiosIOFilterPsarcDearchiver") || str_eq(name, "sceFiosTerminate"))
+            return 0;
+        if (str_eq(name, "sceFiosFileExistsSync") || str_eq(name, "sceFiosDirectoryExistsSync") ||
+            str_eq(name, "sceFiosExistsSync")) {
+            int dir = str_eq(name, "sceFiosDirectoryExistsSync");
+            const char *p = fios_path(rsi,publication);
+            int ok = dir ? fios_is_dir(p) : (fios_size_of(p) >= 0);
+            fios_log(name, p, ok);
+            return (uint64_t)ok;
+        }
+        if (str_eq(name, "sceFiosFileGetSizeSync")) {
+            const char *p = fios_path(rsi,publication);
+            int64_t sz = fios_size_of(p);
+            fios_log(name, p, sz >= 0);
+            return sz >= 0 ? (uint64_t)sz : FIOS_ENOENT;
+        }
+        if (str_eq(name, "sceFiosStatSync")) {
+            const char *p = fios_path(rsi,publication);
+            int64_t sz = fios_size_of(p);
+            int isdir = sz < 0 && fios_is_dir(p);
+            fios_log(name, p, sz >= 0 || isdir);
+            if (sz < 0 && !isdir) return FIOS_ENOENT;
+            /* SceFiosStat: size@+0, access@+8, mod@+0x10, create@+0x18,
+             * statFlags@+0x20. Only the documented directory bit is set. */
+            if (rdx && gok(rdx, 0x40)) {
+                uint8_t *st = fios_output(publication,rdx,0x40);
+                for (int i = 0; i < 0x40; i++) st[i] = 0;
+                *(uint64_t *)(void *)(st + 0) = sz >= 0 ? (uint64_t)sz : 0;
+                *(uint32_t *)(void *)(st + 0x20) = isdir ? 1u : 0u;
+            }
+            return 0;
+        }
+        if (str_eq(name, "sceFiosFHOpenSync")) {
+            int out_ok = rsi && gok(rsi, 4);
+            if (out_ok) *(uint32_t *)(void *)fios_output(publication,rsi,4) = 0;
+            if (!out_ok) return FIOS_ERR(0x06);
+            const char *p = fios_path(rdx,publication);
+            if (!p) return fios_path_error;
+            int h = fios_open_path(p);
+            fios_log(name, p, h > 0);
+            if (fios_suffix(p, "EntryMenu.xxx")) {
+                me1_puts("[ENTRYMENU] open ");
+                me1_puts(p);
+                me1_puts("\n");
+            }
+            fios_read_traced = 0;
+            { extern unsigned me1_trace_budget; if (fios_suffix(p, "GlobalShaderCache-Orbis.bin")) me1_trace_budget = 800; }
+            if (h == -1) return FIOS_ENOENT;
+            if (h < 0) return FIOS_ERR(0x02);
+            *(uint32_t *)(void *)fios_output(publication,rsi,4) = (uint32_t)h;
+            return 0;
+        }
+        if (str_eq(name, "sceFiosFHReadSync") || str_eq(name, "sceFiosFHPreadSync")) {
+            int h = (int)(uint32_t)rsi;
+            int pread = str_eq(name, "sceFiosFHPreadSync");
+            if (!fios_handle_ok(h)) return FIOS_EBADF;
+            uint64_t pos = pread ? a[10] : fios_handles[h].pos;
+            uint64_t n = fios_hread(h, pos, rdx, rcx,publication);
+            if (n) fios_patch_coalesced(h, pos, fios_output_data(publication,rdx), n);   /* in-memory config tweak (P-D47) */
+            {
+                unsigned traced = fios_read_traced++;
+                if (traced < 6) {
+                    me1_puts("[fios] read "); me1_puts(fios_handles[h].tail); me1_puts("\n");
+                    me1_log("        h=", (uint64_t)h);
+                    me1_log("        pos=", pos);
+                    me1_log("        len=", rcx);
+                    me1_log("        got=", n);
+                }
+                /* P-D37: progress for big files (RefShaderCache-Orbis.xxx is 227 MB) */
+                if (n && ((pos + n) >> 24) != (pos >> 24)) {
+                    me1_puts("[fios] progress "); me1_puts(fios_handles[h].tail); me1_puts("\n");
+                    me1_log("        pos=", pos + n);
+                }
+            }
+            if (!pread) fios_handles[h].pos = pos + n;
+            return n;
+        }
+        if (str_eq(name, "sceFiosFHSeek")) {
+            int h = (int)(uint32_t)rdi;
+            if (fios_read_traced < 6) { me1_log("[fios] seek off=", rsi); me1_log("        whence=", rdx); }
+            if (!fios_handle_ok(h)) return FIOS_EBADF;
+            int64_t base = 0, off = (int64_t)rsi;
+            uint64_t size = fios_handles[h].size;
+            if (rdx == 1) base = (int64_t)fios_handles[h].pos;   /* SEEK_CUR */
+            else if (rdx == 2) base = (int64_t)size;             /* SEEK_END */
+            int64_t np = base + off;
+            if (np < 0) np = 0;
+            fios_handles[h].pos = (uint64_t)np;
+            return (uint64_t)np;
+        }
+        if (str_eq(name, "sceFiosFHTell")) {
+            int h = (int)(uint32_t)rdi;
+            return fios_handle_ok(h) ? fios_handles[h].pos : FIOS_EBADF;
+        }
+        if (str_eq(name, "sceFiosFHGetSize")) {
+            int h = (int)(uint32_t)rdi;
+            return fios_handle_ok(h) ? fios_handles[h].size : FIOS_EBADF;
+        }
+        if (str_eq(name, "sceFiosFHCloseSync")) {
+            int h = (int)(uint32_t)rsi;
+            fios_hclose(h);
+            return 0;
+        }
+        if (str_eq(name, "sceFiosIsValidHandle")) return (uint64_t)fios_handle_ok((int)(uint32_t)rdi);
+        /* directories: (attr, SceFiosDH *out, path, SceFiosBuffer{ptr=RCX, len=R8}) */
+        if (str_eq(name, "sceFiosDHOpen") || str_eq(name, "sceFiosDHOpenSync")) {
+            const char *p = fios_path(rdx,publication);
+            int sync = str_eq(name, "sceFiosDHOpenSync");
+            uint64_t blen = a[10];
+            uint64_t res = 0, count = 0;
+            int d = -99;
+            if (blen < FIOS_DH_BUFSIZE) {
+                res = FIOS_E_BAD_SIZE;           /* caller retries with this many bytes */
+                count = FIOS_DH_BUFSIZE;
+                if (!fl_is_dir(p)) res = FIOS_E_BAD_PATH, count = 0;
+            } else {
+                d = fios_dir_open(p);
+                if (d == -1) res = FIOS_E_BAD_PATH;
+                else if (d < 0) res = FIOS_ERR(0x03);   /* CANT_ALLOCATE_DH */
+                else if (rsi && gok(rsi, 4)) *(uint32_t *)(void *)fios_output(publication,rsi,4) = (uint32_t)d;
+            }
+#if FIOS_TRACE
+            me1_puts(sync ? "[fiosd] DHOpenSync path=" : "[fiosd] DHOpen path=");
+            me1_puts(p ? p : "<null>");
+            me1_log(" plen=", fios_path_length);
+            me1_log(" blen=", blen);
+            me1_log(" rc=", res);
+            me1_log(" count=", count);
+            me1_log(" dh=", (uint64_t)(int64_t)d);
+            me1_log(" gret=", fios_cur_gret);
+#else
+            (void)d;
+            fios_log(name, p, res == 0 || res == FIOS_E_BAD_SIZE);
+#endif
+            if (sync) return res;
+            return (uint64_t)fios_op_new(res, count);
+        }
+        if (str_eq(name, "sceFiosDHReadSync")) {
+            int d = (int)(uint32_t)rsi;
+            if (d <= 0 || d >= 8 || !fios_dirs[d].used) return FIOS_E_BAD_DH;
+            uint64_t r = fios_dir_read(d, rdx,publication);
+#if FIOS_TRACE
+            if (r == FIOS_E_EOF) {
+                me1_puts("[fiosd] DHReadSync EOF");
+                me1_log(" dh=", (uint64_t)(uint32_t)rsi);
+                me1_log(" reads=", fios_dir_reads[d]);
+                me1_log(" gret=", fios_cur_gret);
+            }
+#endif
+            return r;
+        }
+        if (str_eq(name, "sceFiosDHCloseSync")) {
+            int d = (int)(uint32_t)rsi;
+#if FIOS_TRACE
+            me1_puts("[fiosd] DHCloseSync");
+            me1_log(" dh=", (uint64_t)(uint32_t)rsi);
+            if (d > 0 && d < 8) { me1_log(" reads=", fios_dir_reads[d]); fios_dirs[d].used = 0; }
+#else
+            if (d > 0 && d < 8) fios_dirs[d].used = 0;
+#endif
+            return 0;
+        }
+        /* async ops: everything completes immediately */
+        if (str_eq(name, "sceFiosOpWait") || str_eq(name, "sceFiosOpIsDone") ||
+            str_eq(name, "sceFiosOpGetActualCount") || str_eq(name, "sceFiosOpDelete") ||
+            str_eq(name, "sceFiosOpGetError")) {
+            int o = (int)(uint32_t)rdi;
+            int ok = o > 0 && o < FIOS_MAX_OPS && fios_ops[o].used;
+            if (str_eq(name, "sceFiosOpIsDone")) return 1;
+            if (str_eq(name, "sceFiosOpDelete")) { if (ok) fios_ops[o].used = 0; return 0; }
+            if (!ok) return FIOS_E_BAD_OP;
+            if (str_eq(name, "sceFiosOpGetActualCount")) return fios_ops[o].count;
+            return fios_ops[o].result;
+        }
+        if (str_eq(name, "sceFiosDirectoryCreateSync") || str_eq(name, "sceFiosDeleteSync") ||
+            str_eq(name, "sceFiosRenameSync") || str_eq(name, "sceFiosFHWriteSync")) {
+            /* /app0 is read-only; writes go to the save/temp paths which are not modelled. */
+            me1_puts("[fios] write-side call ignored: "); me1_puts(name); me1_puts("\n");
+            return str_eq(name, "sceFiosFHWriteSync") ? rcx : 0;
+        }
+        if (str_eq(name, "sceFiosArchiveGetMountBufferSizeSync") || str_eq(name, "sceFiosArchiveMountSync") ||
+            str_eq(name, "sceFiosArchiveUnmountSync"))
+            return 0;
+        /* Async operations are not implemented: P-D34 showed the engine does not use them.
+         * Say so instead of pretending they completed. */
+        me1_puts("[fios] UNIMPLEMENTED ");
+        me1_puts(name);
+        me1_puts("\n");
+        return FIOS_ENOENT;
+
+}
+/* Serialize the entire FIOS state transaction while keeping the mutex out of
+ * the write lease. At most one whole-read allocation can await publication. */
+static uint64_t __attribute__((noinline)) fios_dispatch_frame(const char *name,const uint64_t *a){
+#ifdef LIFT_GUEST_STORE_LEASE
+ FiosPublication p={0};fios_state_lock();
+ uint64_t value=fios_dispatch_body(name,a,&p);
+ if(p.size || p.allocated){if(fios_next_ticket==UINT64_MAX)abort();p.ticket=fios_next_ticket++;}
+ lift_mutex_unlock(&fios_lock);
+ if(p.ticket){
+  lift_sync_assert_unlocked();
+  if(p.size){
+#ifndef LIFT_GUEST_STORE_CPU_ONLY
+   uint64_t token=lift_vc_memory_write_acquire(p.address,p.size);if(!token || token==UINT64_MAX)abort();
+#endif
+   memcpy(guest+p.address,p.data,(size_t)p.size);
+#ifndef LIFT_GUEST_STORE_CPU_ONLY
+   lift_vc_memory_write_release(token);
+#endif
+  }
+  if(p.allocated)free(p.data);
+  lift_mutex_lock(&fios_publication_lock);
+  atomic_store_explicit(&fios_completed_ticket,p.ticket,memory_order_release);
+  lift_cond_broadcast(lift_cond_ensure(&fios_publication_changed,&fios_publication_ready));
+  lift_mutex_unlock(&fios_publication_lock);
+ }
+ return value;
+#else
+ lift_mutex_lock(&fios_lock);uint64_t value=fios_dispatch_body(name,a,0);lift_mutex_unlock(&fios_lock);return value;
+#endif
+}
+
 static uint64_t hle_dispatch_body(const char*,const uint64_t*,LiftHleResult*,HleServiceActivation*);
 static uint64_t hle_dispatch_same(HleServiceActivation*,const char*,const uint64_t*);
 static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResult *result,HleServiceActivation *activation) {
@@ -1945,202 +2246,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
      *   SceFiosOffset sceFiosFHSeek(fh, SceFiosOffset off, int whence)
      *   SceFiosSize   sceFiosFHGetSize(fh) / SceFiosOffset sceFiosFHTell(fh)
      *   int           sceFiosFHCloseSync(attr, fh) */
-    if (str_pref(name, "sceFios")) {
-        fios_cur_gret = gok(a[7], 8) ? *(uint64_t *)(void *)(guest + a[7]) : 0;
-        fios_cur_rsp = a[7];
-        const uint64_t FIOS_ENOENT = FIOS_E_BAD_PATH;     /* negative, sign-extended */
-        const uint64_t FIOS_EBADF = FIOS_E_BAD_FH;
-        if (str_eq(name, "sceFiosInitialize") || str_eq(name, "sceFiosIOFilterAdd") ||
-            str_eq(name, "sceFiosIOFilterPsarcDearchiver") || str_eq(name, "sceFiosTerminate"))
-            return 0;
-        if (str_eq(name, "sceFiosFileExistsSync") || str_eq(name, "sceFiosDirectoryExistsSync") ||
-            str_eq(name, "sceFiosExistsSync")) {
-            int dir = str_eq(name, "sceFiosDirectoryExistsSync");
-            const char *p = fios_path(rsi);
-            int ok = dir ? fios_is_dir(p) : (fios_size_of(p) >= 0);
-            fios_log(name, p, ok);
-            return (uint64_t)ok;
-        }
-        if (str_eq(name, "sceFiosFileGetSizeSync")) {
-            const char *p = fios_path(rsi);
-            int64_t sz = fios_size_of(p);
-            fios_log(name, p, sz >= 0);
-            return sz >= 0 ? (uint64_t)sz : FIOS_ENOENT;
-        }
-        if (str_eq(name, "sceFiosStatSync")) {
-            const char *p = fios_path(rsi);
-            int64_t sz = fios_size_of(p);
-            int isdir = sz < 0 && fios_is_dir(p);
-            fios_log(name, p, sz >= 0 || isdir);
-            if (sz < 0 && !isdir) return FIOS_ENOENT;
-            /* SceFiosStat: size@+0, access@+8, mod@+0x10, create@+0x18,
-             * statFlags@+0x20. Only the documented directory bit is set. */
-            if (rdx && gok(rdx, 0x40)) {
-                uint8_t *st = gmem(rdx);
-                for (int i = 0; i < 0x40; i++) st[i] = 0;
-                *(uint64_t *)(void *)(st + 0) = sz >= 0 ? (uint64_t)sz : 0;
-                *(uint32_t *)(void *)(st + 0x20) = isdir ? 1u : 0u;
-            }
-            return 0;
-        }
-        if (str_eq(name, "sceFiosFHOpenSync")) {
-            int out_ok = rsi && gok(rsi, 4);
-            if (out_ok) *(uint32_t *)(void *)(guest + rsi) = 0;
-            if (!out_ok) return FIOS_ERR(0x06);
-            const char *p = fios_path(rdx);
-            if (!p) return fios_path_error;
-            int h = fios_open_path(p);
-            fios_log(name, p, h > 0);
-            if (fios_suffix(p, "EntryMenu.xxx")) {
-                me1_puts("[ENTRYMENU] open ");
-                me1_puts(p);
-                me1_puts("\n");
-            }
-            fios_read_traced = 0;
-            { extern unsigned me1_trace_budget; if (fios_suffix(p, "GlobalShaderCache-Orbis.bin")) me1_trace_budget = 800; }
-            if (h == -1) return FIOS_ENOENT;
-            if (h < 0) return FIOS_ERR(0x02);
-            *(uint32_t *)(void *)(guest + rsi) = (uint32_t)h;
-            return 0;
-        }
-        if (str_eq(name, "sceFiosFHReadSync") || str_eq(name, "sceFiosFHPreadSync")) {
-            int h = (int)(uint32_t)rsi;
-            int pread = str_eq(name, "sceFiosFHPreadSync");
-            if (!fios_handle_ok(h)) return FIOS_EBADF;
-            uint64_t pos = pread ? a[10] : fios_handles[h].pos;
-            uint64_t n = fios_hread(h, pos, rdx, rcx);
-            if (n) fios_patch_coalesced(h, pos, rdx, n);   /* in-memory config tweak (P-D47) */
-            {
-                unsigned traced = fios_read_traced++;
-                if (traced < 6) {
-                    me1_puts("[fios] read "); me1_puts(fios_handles[h].tail); me1_puts("\n");
-                    me1_log("        h=", (uint64_t)h);
-                    me1_log("        pos=", pos);
-                    me1_log("        len=", rcx);
-                    me1_log("        got=", n);
-                }
-                /* P-D37: progress for big files (RefShaderCache-Orbis.xxx is 227 MB) */
-                if (n && ((pos + n) >> 24) != (pos >> 24)) {
-                    me1_puts("[fios] progress "); me1_puts(fios_handles[h].tail); me1_puts("\n");
-                    me1_log("        pos=", pos + n);
-                }
-            }
-            if (!pread) fios_handles[h].pos = pos + n;
-            return n;
-        }
-        if (str_eq(name, "sceFiosFHSeek")) {
-            int h = (int)(uint32_t)rdi;
-            if (fios_read_traced < 6) { me1_log("[fios] seek off=", rsi); me1_log("        whence=", rdx); }
-            if (!fios_handle_ok(h)) return FIOS_EBADF;
-            int64_t base = 0, off = (int64_t)rsi;
-            uint64_t size = fios_handles[h].size;
-            if (rdx == 1) base = (int64_t)fios_handles[h].pos;   /* SEEK_CUR */
-            else if (rdx == 2) base = (int64_t)size;             /* SEEK_END */
-            int64_t np = base + off;
-            if (np < 0) np = 0;
-            fios_handles[h].pos = (uint64_t)np;
-            return (uint64_t)np;
-        }
-        if (str_eq(name, "sceFiosFHTell")) {
-            int h = (int)(uint32_t)rdi;
-            return fios_handle_ok(h) ? fios_handles[h].pos : FIOS_EBADF;
-        }
-        if (str_eq(name, "sceFiosFHGetSize")) {
-            int h = (int)(uint32_t)rdi;
-            return fios_handle_ok(h) ? fios_handles[h].size : FIOS_EBADF;
-        }
-        if (str_eq(name, "sceFiosFHCloseSync")) {
-            int h = (int)(uint32_t)rsi;
-            fios_hclose(h);
-            return 0;
-        }
-        if (str_eq(name, "sceFiosIsValidHandle")) return (uint64_t)fios_handle_ok((int)(uint32_t)rdi);
-        /* directories: (attr, SceFiosDH *out, path, SceFiosBuffer{ptr=RCX, len=R8}) */
-        if (str_eq(name, "sceFiosDHOpen") || str_eq(name, "sceFiosDHOpenSync")) {
-            const char *p = fios_path(rdx);
-            int sync = str_eq(name, "sceFiosDHOpenSync");
-            uint64_t blen = a[10];
-            uint64_t res = 0, count = 0;
-            int d = -99;
-            if (blen < FIOS_DH_BUFSIZE) {
-                res = FIOS_E_BAD_SIZE;           /* caller retries with this many bytes */
-                count = FIOS_DH_BUFSIZE;
-                if (!fl_is_dir(p)) res = FIOS_E_BAD_PATH, count = 0;
-            } else {
-                d = fios_dir_open(p);
-                if (d == -1) res = FIOS_E_BAD_PATH;
-                else if (d < 0) res = FIOS_ERR(0x03);   /* CANT_ALLOCATE_DH */
-                else if (rsi && gok(rsi, 4)) *(uint32_t *)(void *)(guest + rsi) = (uint32_t)d;
-            }
-#if FIOS_TRACE
-            me1_puts(sync ? "[fiosd] DHOpenSync path=" : "[fiosd] DHOpen path=");
-            me1_puts(p ? p : "<null>");
-            me1_log(" plen=", fios_path_length);
-            me1_log(" blen=", blen);
-            me1_log(" rc=", res);
-            me1_log(" count=", count);
-            me1_log(" dh=", (uint64_t)(int64_t)d);
-            me1_log(" gret=", fios_cur_gret);
-#else
-            (void)d;
-            fios_log(name, p, res == 0 || res == FIOS_E_BAD_SIZE);
-#endif
-            if (sync) return res;
-            return (uint64_t)fios_op_new(res, count);
-        }
-        if (str_eq(name, "sceFiosDHReadSync")) {
-            int d = (int)(uint32_t)rsi;
-            if (d <= 0 || d >= 8 || !fios_dirs[d].used) return FIOS_E_BAD_DH;
-            uint64_t r = fios_dir_read(d, rdx);
-#if FIOS_TRACE
-            if (r == FIOS_E_EOF) {
-                me1_puts("[fiosd] DHReadSync EOF");
-                me1_log(" dh=", (uint64_t)(uint32_t)rsi);
-                me1_log(" reads=", fios_dir_reads[d]);
-                me1_log(" gret=", fios_cur_gret);
-            }
-#endif
-            return r;
-        }
-        if (str_eq(name, "sceFiosDHCloseSync")) {
-            int d = (int)(uint32_t)rsi;
-#if FIOS_TRACE
-            me1_puts("[fiosd] DHCloseSync");
-            me1_log(" dh=", (uint64_t)(uint32_t)rsi);
-            if (d > 0 && d < 8) { me1_log(" reads=", fios_dir_reads[d]); fios_dirs[d].used = 0; }
-#else
-            if (d > 0 && d < 8) fios_dirs[d].used = 0;
-#endif
-            return 0;
-        }
-        /* async ops: everything completes immediately */
-        if (str_eq(name, "sceFiosOpWait") || str_eq(name, "sceFiosOpIsDone") ||
-            str_eq(name, "sceFiosOpGetActualCount") || str_eq(name, "sceFiosOpDelete") ||
-            str_eq(name, "sceFiosOpGetError")) {
-            int o = (int)(uint32_t)rdi;
-            int ok = o > 0 && o < FIOS_MAX_OPS && fios_ops[o].used;
-            if (str_eq(name, "sceFiosOpIsDone")) return 1;
-            if (str_eq(name, "sceFiosOpDelete")) { if (ok) fios_ops[o].used = 0; return 0; }
-            if (!ok) return FIOS_E_BAD_OP;
-            if (str_eq(name, "sceFiosOpGetActualCount")) return fios_ops[o].count;
-            return fios_ops[o].result;
-        }
-        if (str_eq(name, "sceFiosDirectoryCreateSync") || str_eq(name, "sceFiosDeleteSync") ||
-            str_eq(name, "sceFiosRenameSync") || str_eq(name, "sceFiosFHWriteSync")) {
-            /* /app0 is read-only; writes go to the save/temp paths which are not modelled. */
-            me1_puts("[fios] write-side call ignored: "); me1_puts(name); me1_puts("\n");
-            return str_eq(name, "sceFiosFHWriteSync") ? rcx : 0;
-        }
-        if (str_eq(name, "sceFiosArchiveGetMountBufferSizeSync") || str_eq(name, "sceFiosArchiveMountSync") ||
-            str_eq(name, "sceFiosArchiveUnmountSync"))
-            return 0;
-        /* Async operations are not implemented: P-D34 showed the engine does not use them.
-         * Say so instead of pretending they completed. */
-        me1_puts("[fios] UNIMPLEMENTED ");
-        me1_puts(name);
-        me1_puts("\n");
-        return FIOS_ENOENT;
-    }
+    if (str_pref(name, "sceFios")) abort(); /* uses its publication frame */
 
     /* --- direct memory (GPU / file buffers) --------------------------------------
      * Observed sequence: sceKernelGetDirectMemorySize, AllocateDirectMemory,
@@ -3367,9 +3473,13 @@ uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult 
  LiftWgFrame wg_frame;uint64_t wg_ret=0;if(gok(args[7],8))memcpy(&wg_ret,guest+args[7],8);lift_wg_enter(name,args,wg_ret,&wg_frame);
 #endif
  HleServiceActivation activation={service_lock(name)};
- if(activation.lock) lift_mutex_lock(activation.lock);
- uint64_t value=hle_dispatch_body(name,args,result,&activation);
- if(activation.lock) lift_mutex_unlock(activation.lock);
+ uint64_t value;
+ if(activation.lock==&fios_lock)value=fios_dispatch_frame(name,args);
+ else{
+  if(activation.lock)lift_mutex_lock(activation.lock);
+  value=hle_dispatch_body(name,args,result,&activation);
+  if(activation.lock)lift_mutex_unlock(activation.lock);
+ }
 #ifdef LIFT_WG_ENABLED
  lift_wg_leave(&wg_frame);
 #endif

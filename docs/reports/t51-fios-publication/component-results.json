@@ -1,0 +1,26 @@
+[
+  {
+    "command": [
+      "make",
+      "-n",
+      "-B",
+      "-C",
+      "/home/icasula/e1-t51-fios-publication/runtime/host",
+      "GUEST_STORE_LEASE=1",
+      "GUEST_STORE_CPU_ONLY=1",
+      "VC_MOCK=1",
+      "ARTIFACT_ROOT=/home/icasula/e1-t40-game/artifacts",
+      "GUEST_STORE_THUNKS=/home/icasula/e1-t40-evidence/corpus/guest_store_thunks.S",
+      "build/sw_libc_shims.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t51-fios-publication/tests/test_fios_contract.py"
+    ],
+    "rc": 0
+  }
+]
