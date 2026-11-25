@@ -1,0 +1,8 @@
+{
+  "source": "d994055f/tests/t106_bink_trace/README.md",
+  "before_source": "/home/icasula/e3-t103-frames/png/menu1686.png",
+  "after_source": "/home/icasula/e3-t106-final/png/menu1686.png",
+  "reported_changed_pixels": 1507089,
+  "reported_max_channel_delta": 174,
+  "observation": "E3 reports city lights/detail in the background; text and planet present. Pixel comparison supplied by E3, not independently recomputed by E2. Console acceptance pending."
+}

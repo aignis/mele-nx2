@@ -1,0 +1,267 @@
+[
+  {
+    "object": "lift_guest_arena.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_cpu_fault.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "bare_guest_call.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_hle_platform.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_heap_core.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_dispatch.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_audio_sw2.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "nro_filelist.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "bare_dispatch_guest.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "crash_report.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "shims_gen.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "sw_libm_shims.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_profile_integration.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_spin_yield.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_nro_io.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_pm4_queue.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_hle_io.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "sw_trampoline.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "guest_context_asm.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_audio_core.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_vc_pthread_stack.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "ooz_glue.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_audio_session.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "sw_threads_asm.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_fast_libc.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "runtime_lift.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_perf.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_heap.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "import_map.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "bare_oodle_hle.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "import_ids.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "bare_bink_yield.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_2c0.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_videocore_stubs.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "import_names.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "dispatch_gen.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_audio_diag.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_equeue.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_dispatch_support.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_videoout.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_render_job.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "objects_gen.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_session.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "guest_context.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "imports_gen.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "sw_gnm_driver.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_videocore_bridge.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "sw_libc_shims.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "sw_heapwatch.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_hle_oodle.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_placeholders.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_threads.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  },
+  {
+    "object": "lift_fs_guard.o",
+    "equal_executable_sections": true,
+    "changed_sections": []
+  }
+]
