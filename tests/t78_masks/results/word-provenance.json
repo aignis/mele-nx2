@@ -1,0 +1,305 @@
+[
+  {
+    "address": "0x59ff99e8",
+    "capture_file_offset": 592931252,
+    "initial_hex": "00000000",
+    "history": [
+      {
+        "dispatch": 0,
+        "value": 0
+      },
+      {
+        "dispatch": 1,
+        "value": 0
+      },
+      {
+        "dispatch": 2,
+        "value": 0
+      },
+      {
+        "dispatch": 3,
+        "value": 0
+      },
+      {
+        "dispatch": 4,
+        "value": 0
+      },
+      {
+        "dispatch": 5,
+        "value": 0
+      },
+      {
+        "dispatch": 6,
+        "value": 0
+      },
+      {
+        "dispatch": 7,
+        "value": 0
+      },
+      {
+        "dispatch": 8,
+        "value": 0
+      },
+      {
+        "dispatch": 9,
+        "value": 0
+      },
+      {
+        "dispatch": 10,
+        "value": 0
+      },
+      {
+        "dispatch": 11,
+        "value": 0
+      },
+      {
+        "dispatch": 12,
+        "value": 0
+      },
+      {
+        "dispatch": 13,
+        "value": 0
+      },
+      {
+        "dispatch": 14,
+        "value": 0
+      },
+      {
+        "dispatch": 15,
+        "value": 0
+      },
+      {
+        "dispatch": 16,
+        "value": 0
+      },
+      {
+        "dispatch": 17,
+        "value": 0
+      }
+    ],
+    "covering_bindings": [
+      {
+        "dispatch": 9,
+        "slot": 3,
+        "base": 1509904576,
+        "size": 10024560,
+        "stride": 4,
+        "written": 0,
+        "special": 0
+      },
+      {
+        "dispatch": 12,
+        "slot": 2,
+        "base": 1509904576,
+        "size": 10024560,
+        "stride": 4,
+        "written": 0,
+        "special": 0
+      }
+    ],
+    "observed_origin": "Initial capture word imported into Vulkan backing; no replay writer identified in covered packet/resource routes.",
+    "last_writer_before_capture": "Not observable in this capture."
+  },
+  {
+    "address": "0x5a98901c",
+    "capture_file_offset": 602955752,
+    "initial_hex": "00000000",
+    "history": [
+      {
+        "dispatch": 0,
+        "value": 0
+      },
+      {
+        "dispatch": 1,
+        "value": 0
+      },
+      {
+        "dispatch": 2,
+        "value": 0
+      },
+      {
+        "dispatch": 3,
+        "value": 0
+      },
+      {
+        "dispatch": 4,
+        "value": 0
+      },
+      {
+        "dispatch": 5,
+        "value": 0
+      },
+      {
+        "dispatch": 6,
+        "value": 0
+      },
+      {
+        "dispatch": 7,
+        "value": 0
+      },
+      {
+        "dispatch": 8,
+        "value": 0
+      },
+      {
+        "dispatch": 9,
+        "value": 0
+      },
+      {
+        "dispatch": 10,
+        "value": 0
+      },
+      {
+        "dispatch": 11,
+        "value": 0
+      },
+      {
+        "dispatch": 12,
+        "value": 0
+      },
+      {
+        "dispatch": 13,
+        "value": 0
+      },
+      {
+        "dispatch": 14,
+        "value": 0
+      },
+      {
+        "dispatch": 15,
+        "value": 0
+      },
+      {
+        "dispatch": 16,
+        "value": 0
+      },
+      {
+        "dispatch": 17,
+        "value": 0
+      }
+    ],
+    "covering_bindings": [
+      {
+        "dispatch": 10,
+        "slot": 3,
+        "base": 1519929136,
+        "size": 5067360,
+        "stride": 4,
+        "written": 0,
+        "special": 0
+      },
+      {
+        "dispatch": 13,
+        "slot": 2,
+        "base": 1519929136,
+        "size": 5067360,
+        "stride": 4,
+        "written": 0,
+        "special": 0
+      }
+    ],
+    "observed_origin": "Initial capture word imported into Vulkan backing; no replay writer identified in covered packet/resource routes.",
+    "last_writer_before_capture": "Not observable in this capture."
+  },
+  {
+    "address": "0x5abf394c",
+    "capture_file_offset": 605489432,
+    "initial_hex": "00000000",
+    "history": [
+      {
+        "dispatch": 0,
+        "value": 0
+      },
+      {
+        "dispatch": 1,
+        "value": 0
+      },
+      {
+        "dispatch": 2,
+        "value": 0
+      },
+      {
+        "dispatch": 3,
+        "value": 0
+      },
+      {
+        "dispatch": 4,
+        "value": 0
+      },
+      {
+        "dispatch": 5,
+        "value": 0
+      },
+      {
+        "dispatch": 6,
+        "value": 0
+      },
+      {
+        "dispatch": 7,
+        "value": 0
+      },
+      {
+        "dispatch": 8,
+        "value": 0
+      },
+      {
+        "dispatch": 9,
+        "value": 0
+      },
+      {
+        "dispatch": 10,
+        "value": 0
+      },
+      {
+        "dispatch": 11,
+        "value": 0
+      },
+      {
+        "dispatch": 12,
+        "value": 0
+      },
+      {
+        "dispatch": 13,
+        "value": 0
+      },
+      {
+        "dispatch": 14,
+        "value": 0
+      },
+      {
+        "dispatch": 15,
+        "value": 0
+      },
+      {
+        "dispatch": 16,
+        "value": 0
+      },
+      {
+        "dispatch": 17,
+        "value": 0
+      }
+    ],
+    "covering_bindings": [
+      {
+        "dispatch": 10,
+        "slot": 3,
+        "base": 1519929136,
+        "size": 5067360,
+        "stride": 4,
+        "written": 0,
+        "special": 0
+      },
+      {
+        "dispatch": 13,
+        "slot": 2,
+        "base": 1519929136,
+        "size": 5067360,
+        "stride": 4,
+        "written": 0,
+        "special": 0
+      }
+    ],
+    "observed_origin": "Initial capture word imported into Vulkan backing; no replay writer identified in covered packet/resource routes.",
+    "last_writer_before_capture": "Not observable in this capture."
+  }
+]

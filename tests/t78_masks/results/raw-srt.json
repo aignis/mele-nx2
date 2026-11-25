@@ -1,0 +1,194 @@
+[
+  {
+    "dispatch": 9,
+    "user_s12_s13": "0x4b900290",
+    "smrd_offset_dwords": 12,
+    "guest": "0x4b9002c0",
+    "raw_dwords": [
+      "0x59ff50c0",
+      "0x4b000",
+      "0x263d9c",
+      "0x18025004"
+    ],
+    "buffer_base_40bit": "0x59ff50c0",
+    "stride": 4,
+    "num_records": 2506140,
+    "note": "40-bit base matches original AmdGpu::Buffer layout; high padding bits are not guest address bits."
+  },
+  {
+    "dispatch": 9,
+    "user_s12_s13": "0x4b900290",
+    "smrd_offset_dwords": 24,
+    "guest": "0x4b9002f0",
+    "raw_dwords": [
+      "0x59fbf400",
+      "0x27000",
+      "0x11ee0",
+      "0x18015004"
+    ],
+    "buffer_base_40bit": "0x59fbf400",
+    "stride": 2,
+    "num_records": 73440,
+    "note": "40-bit base matches original AmdGpu::Buffer layout; high padding bits are not guest address bits."
+  },
+  {
+    "dispatch": 9,
+    "user_s12_s13": "0x4b900290",
+    "smrd_offset_dwords": 28,
+    "guest": "0x4b900300",
+    "raw_dwords": [
+      "0x4f202a00",
+      "0x100000",
+      "0x48",
+      "0x20077fac"
+    ],
+    "buffer_base_40bit": "0x4f202a00",
+    "stride": 16,
+    "num_records": 72,
+    "note": "40-bit base matches original AmdGpu::Buffer layout; high padding bits are not guest address bits."
+  },
+  {
+    "dispatch": 10,
+    "user_s12_s13": "0x4b900310",
+    "smrd_offset_dwords": 8,
+    "guest": "0x4b900330",
+    "raw_dwords": [
+      "0x5a984730",
+      "0x4b000",
+      "0x135498",
+      "0x18025004"
+    ],
+    "buffer_base_40bit": "0x5a984730",
+    "stride": 4,
+    "num_records": 1266840,
+    "note": "40-bit base matches original AmdGpu::Buffer layout; high padding bits are not guest address bits."
+  },
+  {
+    "dispatch": 10,
+    "user_s12_s13": "0x4b900310",
+    "smrd_offset_dwords": 20,
+    "guest": "0x4b900360",
+    "raw_dwords": [
+      "0x59fe31c0",
+      "0x27000",
+      "0x8f70",
+      "0x18015004"
+    ],
+    "buffer_base_40bit": "0x59fe31c0",
+    "stride": 2,
+    "num_records": 36720,
+    "note": "40-bit base matches original AmdGpu::Buffer layout; high padding bits are not guest address bits."
+  },
+  {
+    "dispatch": 10,
+    "user_s12_s13": "0x4b900310",
+    "smrd_offset_dwords": 24,
+    "guest": "0x4b900370",
+    "raw_dwords": [
+      "0x4f202ec0",
+      "0x100000",
+      "0x48",
+      "0x20077fac"
+    ],
+    "buffer_base_40bit": "0x4f202ec0",
+    "stride": 16,
+    "num_records": 72,
+    "note": "40-bit base matches original AmdGpu::Buffer layout; high padding bits are not guest address bits."
+  },
+  {
+    "dispatch": 12,
+    "user_s12_s13": "0x4b900380",
+    "smrd_offset_dwords": 0,
+    "guest": "0x4b900380",
+    "raw_dwords": [
+      "0x59ff50c0",
+      "0x4b000",
+      "0x263d9c",
+      "0x18025004"
+    ],
+    "buffer_base_40bit": "0x59ff50c0",
+    "stride": 4,
+    "num_records": 2506140,
+    "note": "40-bit base matches original AmdGpu::Buffer layout; high padding bits are not guest address bits."
+  },
+  {
+    "dispatch": 12,
+    "user_s12_s13": "0x4b900380",
+    "smrd_offset_dwords": 4,
+    "guest": "0x4b900390",
+    "raw_dwords": [
+      "0x59fbf400",
+      "0x20000",
+      "0x11ee0",
+      "0x20015004"
+    ],
+    "buffer_base_40bit": "0x59fbf400",
+    "stride": 2,
+    "num_records": 73440,
+    "note": "40-bit base matches original AmdGpu::Buffer layout; high padding bits are not guest address bits."
+  },
+  {
+    "dispatch": 12,
+    "user_s12_s13": "0x4b900380",
+    "smrd_offset_dwords": 8,
+    "guest": "0x4b9003a0",
+    "raw_dwords": [
+      "0x4f203800",
+      "0x100000",
+      "0x48",
+      "0x20077fac"
+    ],
+    "buffer_base_40bit": "0x4f203800",
+    "stride": 16,
+    "num_records": 72,
+    "note": "40-bit base matches original AmdGpu::Buffer layout; high padding bits are not guest address bits."
+  },
+  {
+    "dispatch": 13,
+    "user_s12_s13": "0x4b9003b0",
+    "smrd_offset_dwords": 0,
+    "guest": "0x4b9003b0",
+    "raw_dwords": [
+      "0x5a984730",
+      "0x4b000",
+      "0x135498",
+      "0x18025004"
+    ],
+    "buffer_base_40bit": "0x5a984730",
+    "stride": 4,
+    "num_records": 1266840,
+    "note": "40-bit base matches original AmdGpu::Buffer layout; high padding bits are not guest address bits."
+  },
+  {
+    "dispatch": 13,
+    "user_s12_s13": "0x4b9003b0",
+    "smrd_offset_dwords": 4,
+    "guest": "0x4b9003c0",
+    "raw_dwords": [
+      "0x59fe31c0",
+      "0x20000",
+      "0x8f70",
+      "0x20015004"
+    ],
+    "buffer_base_40bit": "0x59fe31c0",
+    "stride": 2,
+    "num_records": 36720,
+    "note": "40-bit base matches original AmdGpu::Buffer layout; high padding bits are not guest address bits."
+  },
+  {
+    "dispatch": 13,
+    "user_s12_s13": "0x4b9003b0",
+    "smrd_offset_dwords": 8,
+    "guest": "0x4b9003d0",
+    "raw_dwords": [
+      "0x4f203c80",
+      "0x100000",
+      "0x48",
+      "0x20077fac"
+    ],
+    "buffer_base_40bit": "0x4f203c80",
+    "stride": 16,
+    "num_records": 72,
+    "note": "40-bit base matches original AmdGpu::Buffer layout; high padding bits are not guest address bits."
+  }
+]

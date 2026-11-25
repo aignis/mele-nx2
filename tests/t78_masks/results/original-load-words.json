@@ -1,0 +1,62 @@
+[
+  {
+    "dispatch": 12,
+    "pc": "0x50",
+    "raw": [
+      "0xe0002000",
+      "0x80040101"
+    ],
+    "idxen": true,
+    "offen": false,
+    "immediate_offset": 0,
+    "srsrc_sgpr_base": 16
+  },
+  {
+    "dispatch": 12,
+    "pc": "0x78",
+    "raw": [
+      "0xe0002000",
+      "0x80040401"
+    ],
+    "idxen": true,
+    "offen": false,
+    "immediate_offset": 0,
+    "srsrc_sgpr_base": 16
+  },
+  {
+    "dispatch": 13,
+    "pc": "0x6c",
+    "raw": [
+      "0xe0002000",
+      "0x80040101"
+    ],
+    "idxen": true,
+    "offen": false,
+    "immediate_offset": 0,
+    "srsrc_sgpr_base": 16
+  },
+  {
+    "dispatch": 13,
+    "pc": "0x74",
+    "raw": [
+      "0xe0002000",
+      "0x80040202"
+    ],
+    "idxen": true,
+    "offen": false,
+    "immediate_offset": 0,
+    "srsrc_sgpr_base": 16
+  },
+  {
+    "dispatch": 13,
+    "pc": "0xcc",
+    "raw": [
+      "0xe0002000",
+      "0x80040301"
+    ],
+    "idxen": true,
+    "offen": false,
+    "immediate_offset": 0,
+    "srsrc_sgpr_base": 16
+  }
+]

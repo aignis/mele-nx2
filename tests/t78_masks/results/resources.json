@@ -1,0 +1,722 @@
+[
+  {
+    "dispatch": 0,
+    "slot": 0,
+    "base": 1327497216,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 0,
+    "slot": 1,
+    "base": 1487248128,
+    "size": 146880,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 0,
+    "slot": 2,
+    "base": 1502560448,
+    "size": 73440,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 0,
+    "slot": 3,
+    "base": 1487468480,
+    "size": 10024560,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 0,
+    "slot": 4,
+    "base": 1525071872,
+    "size": 128,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 0,
+    "slot": 5,
+    "base": 1487248128,
+    "size": 146880,
+    "stride": 2,
+    "written": 1,
+    "special": 0
+  },
+  {
+    "dispatch": 0,
+    "slot": 6,
+    "base": 1,
+    "size": 4294967295,
+    "stride": 0,
+    "written": 0,
+    "special": 1
+  },
+  {
+    "dispatch": 1,
+    "slot": 0,
+    "base": 1327498432,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 1,
+    "slot": 1,
+    "base": 1487395008,
+    "size": 73440,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 1,
+    "slot": 2,
+    "base": 1502560448,
+    "size": 73440,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 1,
+    "slot": 3,
+    "base": 1497493040,
+    "size": 5067360,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 1,
+    "slot": 4,
+    "base": 1525071872,
+    "size": 128,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 1,
+    "slot": 5,
+    "base": 1487395008,
+    "size": 73440,
+    "stride": 2,
+    "written": 1,
+    "special": 0
+  },
+  {
+    "dispatch": 1,
+    "slot": 6,
+    "base": 1,
+    "size": 4294967295,
+    "stride": 0,
+    "written": 0,
+    "special": 1
+  },
+  {
+    "dispatch": 2,
+    "slot": 0,
+    "base": 1327499648,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 2,
+    "slot": 1,
+    "base": 1487248128,
+    "size": 220320,
+    "stride": 0,
+    "written": 1,
+    "special": 0
+  },
+  {
+    "dispatch": 3,
+    "slot": 0,
+    "base": 1327500800,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 3,
+    "slot": 1,
+    "base": 1487248128,
+    "size": 146880,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 3,
+    "slot": 2,
+    "base": 1487468480,
+    "size": 10024560,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 3,
+    "slot": 3,
+    "base": 1525071872,
+    "size": 128,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 4,
+    "slot": 0,
+    "base": 1327501952,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 4,
+    "slot": 1,
+    "base": 1487395008,
+    "size": 73440,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 4,
+    "slot": 2,
+    "base": 1497493040,
+    "size": 5067360,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 4,
+    "slot": 3,
+    "base": 1525071872,
+    "size": 128,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 5,
+    "slot": 0,
+    "base": 1327503104,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 5,
+    "slot": 1,
+    "base": 1327504256,
+    "size": 16,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 5,
+    "slot": 2,
+    "base": 1487248128,
+    "size": 146880,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 5,
+    "slot": 3,
+    "base": 1502560448,
+    "size": 73440,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 6,
+    "slot": 0,
+    "base": 1327504320,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 6,
+    "slot": 1,
+    "base": 1327505472,
+    "size": 16,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 6,
+    "slot": 2,
+    "base": 1487395008,
+    "size": 73440,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 6,
+    "slot": 3,
+    "base": 1502560448,
+    "size": 73440,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 7,
+    "slot": 0,
+    "base": 1327505536,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 7,
+    "slot": 1,
+    "base": 1327506688,
+    "size": 16,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 7,
+    "slot": 2,
+    "base": 1487248128,
+    "size": 146880,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 7,
+    "slot": 3,
+    "base": 1502560448,
+    "size": 73440,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 8,
+    "slot": 0,
+    "base": 1327506752,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 8,
+    "slot": 1,
+    "base": 1327507904,
+    "size": 16,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 8,
+    "slot": 2,
+    "base": 1487395008,
+    "size": 73440,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 8,
+    "slot": 3,
+    "base": 1502560448,
+    "size": 73440,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 9,
+    "slot": 0,
+    "base": 1327507968,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 9,
+    "slot": 1,
+    "base": 1509684224,
+    "size": 146880,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 9,
+    "slot": 2,
+    "base": 1524996544,
+    "size": 73440,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 9,
+    "slot": 3,
+    "base": 1509904576,
+    "size": 10024560,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 9,
+    "slot": 4,
+    "base": 1525071872,
+    "size": 128,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 9,
+    "slot": 5,
+    "base": 1509684224,
+    "size": 146880,
+    "stride": 2,
+    "written": 1,
+    "special": 0
+  },
+  {
+    "dispatch": 9,
+    "slot": 6,
+    "base": 1,
+    "size": 4294967295,
+    "stride": 0,
+    "written": 0,
+    "special": 1
+  },
+  {
+    "dispatch": 10,
+    "slot": 0,
+    "base": 1327509184,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 10,
+    "slot": 1,
+    "base": 1509831104,
+    "size": 73440,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 10,
+    "slot": 2,
+    "base": 1524996544,
+    "size": 73440,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 10,
+    "slot": 3,
+    "base": 1519929136,
+    "size": 5067360,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 10,
+    "slot": 4,
+    "base": 1525071872,
+    "size": 128,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 10,
+    "slot": 5,
+    "base": 1509831104,
+    "size": 73440,
+    "stride": 2,
+    "written": 1,
+    "special": 0
+  },
+  {
+    "dispatch": 10,
+    "slot": 6,
+    "base": 1,
+    "size": 4294967295,
+    "stride": 0,
+    "written": 0,
+    "special": 1
+  },
+  {
+    "dispatch": 11,
+    "slot": 0,
+    "base": 1327510400,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 11,
+    "slot": 1,
+    "base": 1509684224,
+    "size": 220320,
+    "stride": 0,
+    "written": 1,
+    "special": 0
+  },
+  {
+    "dispatch": 12,
+    "slot": 0,
+    "base": 1327511552,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 12,
+    "slot": 1,
+    "base": 1509684224,
+    "size": 146880,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 12,
+    "slot": 2,
+    "base": 1509904576,
+    "size": 10024560,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 12,
+    "slot": 3,
+    "base": 1525071872,
+    "size": 128,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 13,
+    "slot": 0,
+    "base": 1327512704,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 13,
+    "slot": 1,
+    "base": 1509831104,
+    "size": 73440,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 13,
+    "slot": 2,
+    "base": 1519929136,
+    "size": 5067360,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 13,
+    "slot": 3,
+    "base": 1525071872,
+    "size": 128,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 14,
+    "slot": 0,
+    "base": 1327513856,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 14,
+    "slot": 1,
+    "base": 1327515008,
+    "size": 16,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 14,
+    "slot": 2,
+    "base": 1509684224,
+    "size": 146880,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 14,
+    "slot": 3,
+    "base": 1524996544,
+    "size": 73440,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 15,
+    "slot": 0,
+    "base": 1327515072,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 15,
+    "slot": 1,
+    "base": 1327516224,
+    "size": 16,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 15,
+    "slot": 2,
+    "base": 1509831104,
+    "size": 73440,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 15,
+    "slot": 3,
+    "base": 1524996544,
+    "size": 73440,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 16,
+    "slot": 0,
+    "base": 1327516288,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 16,
+    "slot": 1,
+    "base": 1327517440,
+    "size": 16,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 16,
+    "slot": 2,
+    "base": 1509684224,
+    "size": 146880,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 16,
+    "slot": 3,
+    "base": 1524996544,
+    "size": 73440,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 17,
+    "slot": 0,
+    "base": 1327517504,
+    "size": 1152,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 17,
+    "slot": 1,
+    "base": 1327518656,
+    "size": 16,
+    "stride": 16,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 17,
+    "slot": 2,
+    "base": 1509831104,
+    "size": 73440,
+    "stride": 2,
+    "written": 0,
+    "special": 0
+  },
+  {
+    "dispatch": 17,
+    "slot": 3,
+    "base": 1524996544,
+    "size": 73440,
+    "stride": 4,
+    "written": 0,
+    "special": 0
+  }
+]

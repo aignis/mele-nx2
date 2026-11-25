@@ -1,0 +1,15 @@
+{
+  "base": "4d323e05",
+  "parent": "1d392b11",
+  "binary_sha256": "0444cb43f5de594d33cec0117bfb5a00793f1a0249e723307e6a4fef412d6888",
+  "generated_sha256": "02ce7c88eaf4498941d672d9c126be9a97f6440781fc349d606a30050153cbda",
+  "bank_script_sha256": "7cc01f2c0ec138dca2a4ef78daac07aa68b5969d34be3ad733ace58fb197352f",
+  "original_gcn": {
+    "d09-original-gcn.bin": "c5f56009ea7da376759db2f629e98e710fee05281de8697e855ab91da9be103c",
+    "d13-original-gcn.bin": "c6d84789f9c182407ab48d512244e7cae9fc73c12a490c68a05a9e44e0ff93bf",
+    "d12-original-gcn.bin": "a586808403f8599aff6dd1a45daf6cd3e4deede916be6f471214db59ddb53ff1",
+    "d10-original-gcn.bin": "696a358943dac074464cabd9cae09a90857b6b08f54e66cbfe31055a9a9261c4"
+  },
+  "capture_sha256": "72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90",
+  "scope": "Replay-only provenance; pre-capture producer and semantic correctness of encoded masks are not established."
+}

@@ -1,0 +1,24 @@
+{
+  "group": [
+    33,
+    3
+  ],
+  "linear": 303,
+  "Y": {
+    "pointer": 4682,
+    "mask": "0x59ff99e8",
+    "original_pointer_load_pc": "0x50",
+    "original_mask_load_pc": "0x78"
+  },
+  "UV": {
+    "U_pointer": 4667,
+    "V_pointer": 4667,
+    "component_dword_offset": 633420,
+    "original_pointer_load_pcs": [
+      "0x6c",
+      "0x74"
+    ],
+    "original_mask_load_pc": "0xcc"
+  },
+  "independent_reference": "Captured original GCN bytes decoded with upstream f952 decoder, raw SRT V# descriptors and CPU reads of the same capture. Not a PS4-correct codec oracle."
+}

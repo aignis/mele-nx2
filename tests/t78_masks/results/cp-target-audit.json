@@ -1,0 +1,317 @@
+[
+  {
+    "dword": 418,
+    "opcode": "0x47",
+    "destination": "0x40131008",
+    "bytes_upper_bound": 8,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 514,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 9588,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 540,
+    "opcode": "0x48",
+    "destination": "0x40151868",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 604,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 5924,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 630,
+    "opcode": "0x48",
+    "destination": "0x401519d0",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 690,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 2084,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 712,
+    "opcode": "0x48",
+    "destination": "0x40151b18",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 778,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 3796,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 804,
+    "opcode": "0x48",
+    "destination": "0x40151c88",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 868,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 3676,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 894,
+    "opcode": "0x48",
+    "destination": "0x40151df0",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 958,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 3932,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 984,
+    "opcode": "0x48",
+    "destination": "0x40151f58",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1048,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 1860,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1074,
+    "opcode": "0x48",
+    "destination": "0x401520c0",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1138,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 3932,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1164,
+    "opcode": "0x48",
+    "destination": "0x40152228",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1228,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 1860,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1254,
+    "opcode": "0x48",
+    "destination": "0x40152390",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1273,
+    "opcode": "0x47",
+    "destination": "0x49200000",
+    "bytes_upper_bound": 8,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1331,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 9588,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1358,
+    "opcode": "0x48",
+    "destination": "0x40152530",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1422,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 5924,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1448,
+    "opcode": "0x48",
+    "destination": "0x40152698",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1508,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 2084,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1530,
+    "opcode": "0x48",
+    "destination": "0x401527e0",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1596,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 3796,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1622,
+    "opcode": "0x48",
+    "destination": "0x40152950",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1686,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 3676,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1712,
+    "opcode": "0x48",
+    "destination": "0x40152ab8",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1776,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 3932,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1802,
+    "opcode": "0x48",
+    "destination": "0x40152c20",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1866,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 1860,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1892,
+    "opcode": "0x48",
+    "destination": "0x40152d88",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1956,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 3932,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 1982,
+    "opcode": "0x48",
+    "destination": "0x40152ef0",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 2046,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 1860,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 2072,
+    "opcode": "0x48",
+    "destination": "0x40153058",
+    "bytes_upper_bound": 4,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 2091,
+    "opcode": "0x47",
+    "destination": "0x49200008",
+    "bytes_upper_bound": 8,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 2101,
+    "opcode": "0x47",
+    "destination": "0x401530d0",
+    "bytes_upper_bound": 8,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 2116,
+    "opcode": "0x50",
+    "destination": "0x56418000",
+    "bytes_upper_bound": 20480,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 2196,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 108,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 2243,
+    "opcode": "0x50",
+    "destination": "0x3022c",
+    "bytes_upper_bound": 260,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 2272,
+    "opcode": "0x47",
+    "destination": "0x40131010",
+    "bytes_upper_bound": 8,
+    "overlaps_mask": false
+  },
+  {
+    "dword": 2278,
+    "opcode": "0x47",
+    "destination": "0x40131000",
+    "bytes_upper_bound": 8,
+    "overlaps_mask": false
+  }
+]
