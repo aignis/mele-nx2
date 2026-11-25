@@ -1,0 +1,30 @@
+{
+  "base": "4d323e0501fa5985a08333b0a0f3d15590f04826",
+  "prior_bank_commit": "9e3e757c491715a7a90fd96fa5b7578c10f65589",
+  "root": "/home/icasula/e3-t72-bank-20261125a",
+  "provided_image": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t62-nave-09.png",
+    "sha256": "a5dd8b564a5f9b980f40c011b270ec99689b2cbd6fa4bb6b5d972c54cece6be3",
+    "provenance": "Same PNG file and SHA-256 as the prior T62 PC replay; not an independent console capture oracle.",
+    "prior_t62_png_sha256": "a5dd8b564a5f9b980f40c011b270ec99689b2cbd6fa4bb6b5d972c54cece6be3"
+  },
+  "binaries": {
+    "stages-replay": "11dabdc97105bfb5121f429dc2303b28179d088209b141b5198ff7377020b1f8",
+    "sentinel-replay": "a5c278bb46a6b7d8de48324fc8b53d456d828a01eb11425feac2eb6d3b638864"
+  },
+  "generated_sources": {
+    "stages-rasterizer.cpp": "0d7c2f49f8c8a7713456fa07de9f9acfd27fe52d976e8b2114c064b11295afe6",
+    "sentinel-rasterizer.cpp": "10d316af3c06032db3f366bbcb7c1e322fd3fa6789820928be55301f4fdc6328"
+  },
+  "bank_sources": {
+    "tests/t72_green_blocks/analyze.py": "6daedb0076a443360f58bc72f52c7c47f5410c4be425064f63f117941c1fb5db",
+    "tests/t72_green_blocks/sentinel.py": "8d83daac51ed008f96f83a8a7e14914153ecff05a3abaa4afc0180bfa50a3d7f",
+    "tests/t72_green_blocks/stages.py": "061ff12bf319cc206c9258e080ff47c56bf2908f4d0f76b8abab875d576eb270",
+    "tests/t72_green_blocks/pngio.py": "e6edd7ae79eac3f3b1b4ca7fc456dd48fa03485775330a4c01f888bb2164957a"
+  },
+  "capture": {
+    "path": "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+    "sha256": "72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90"
+  },
+  "scope": "Diagnostic video_core readbacks and sentinel only. No production fix, NRO, new gameplay or expected PS4 plane reference."
+}

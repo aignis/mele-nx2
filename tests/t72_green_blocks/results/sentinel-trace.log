@@ -1,0 +1,36 @@
+T72_DISPATCH n=0 hash=53f1d333 shader=56e34800 groups=90,51,1
+BINK_DUMP d00-image1-583a0700 addr=0x583a0700 2880x1632 bpp=1 fmt=13 tile=13 nz=0/4700160 (zero=100.0%) min=0 max=0
+T72_DISPATCH n=1 hash=931fd64a shader=56e37d00 groups=90,51,1
+BINK_DUMP d01-image1-5881bf00 addr=0x5881bf00 1440x816 bpp=2 fmt=20 tile=13 nz=0/2350080 (zero=100.0%) min=0 max=0
+T72_DISPATCH n=2 hash=50707da1 shader=56e39500 groups=3,1,1
+T72_DISPATCH n=3 hash=6fda3731 shader=56e33900 groups=90,51,1
+BINK_DUMP d03-image0-583a0700 addr=0x583a0700 2880x1632 bpp=1 fmt=13 tile=13 nz=3502468/4700160 (zero=25.5%) min=0 max=255
+T72_DISPATCH n=4 hash=3216031a shader=56e36e00 groups=90,51,1
+BINK_DUMP d04-image0-5881bf00 addr=0x5881bf00 1440x816 bpp=2 fmt=20 tile=13 nz=2222612/2350080 (zero=5.4%) min=0 max=255
+T72_DISPATCH n=5 hash=91e6c9d9 shader=56e39e00 groups=45,26,1
+BINK_DUMP d05-image1-583a0700 addr=0x583a0700 2880x1632 bpp=1 fmt=13 tile=13 nz=3579024/4700160 (zero=23.9%) min=0 max=255
+T72_DISPATCH n=6 hash=93159b80 shader=55433000 groups=45,26,1
+BINK_DUMP d06-image1-5881bf00 addr=0x5881bf00 1440x816 bpp=2 fmt=20 tile=13 nz=2241796/2350080 (zero=4.6%) min=0 max=255
+T72_DISPATCH n=7 hash=91e6c9d9 shader=56e39e00 groups=45,26,1
+BINK_DUMP d07-image1-583a0700 addr=0x583a0700 2880x1632 bpp=1 fmt=13 tile=13 nz=3631336/4700160 (zero=22.7%) min=0 max=255
+T72_DISPATCH n=8 hash=93159b80 shader=55433000 groups=45,26,1
+BINK_DUMP d08-image1-5881bf00 addr=0x5881bf00 1440x816 bpp=2 fmt=20 tile=13 nz=2270091/2350080 (zero=3.4%) min=0 max=255
+T72_SENTINEL n=9 guest=59906000 value=17
+T72_DISPATCH n=9 hash=53f1d333 shader=56e34800 groups=90,51,1
+BINK_DUMP d09-image1-59906000 addr=0x59906000 2880x1632 bpp=1 fmt=13 tile=13 nz=4518135/4700160 (zero=3.9%) min=0 max=255
+T72_SENTINEL n=10 guest=59d81800 value=17
+T72_DISPATCH n=10 hash=931fd64a shader=56e37d00 groups=90,51,1
+BINK_DUMP d10-image1-59d81800 addr=0x59d81800 1440x816 bpp=2 fmt=20 tile=13 nz=2294159/2350080 (zero=2.4%) min=0 max=255
+T72_DISPATCH n=11 hash=50707da1 shader=56e39500 groups=3,1,1
+T72_DISPATCH n=12 hash=6fda3731 shader=56e33900 groups=90,51,1
+BINK_DUMP d12-image0-59906000 addr=0x59906000 2880x1632 bpp=1 fmt=13 tile=13 nz=4172525/4700160 (zero=11.2%) min=0 max=255
+T72_DISPATCH n=13 hash=3216031a shader=56e36e00 groups=90,51,1
+BINK_DUMP d13-image0-59d81800 addr=0x59d81800 1440x816 bpp=2 fmt=20 tile=13 nz=2079117/2350080 (zero=11.5%) min=0 max=255
+T72_DISPATCH n=14 hash=91e6c9d9 shader=56e39e00 groups=45,26,1
+BINK_DUMP d14-image1-59906000 addr=0x59906000 2880x1632 bpp=1 fmt=13 tile=13 nz=4174534/4700160 (zero=11.2%) min=0 max=255
+T72_DISPATCH n=15 hash=93159b80 shader=55433000 groups=45,26,1
+BINK_DUMP d15-image1-59d81800 addr=0x59d81800 1440x816 bpp=2 fmt=20 tile=13 nz=2094488/2350080 (zero=10.9%) min=0 max=255
+T72_DISPATCH n=16 hash=91e6c9d9 shader=56e39e00 groups=45,26,1
+BINK_DUMP d16-image1-59906000 addr=0x59906000 2880x1632 bpp=1 fmt=13 tile=13 nz=4178584/4700160 (zero=11.1%) min=0 max=255
+T72_DISPATCH n=17 hash=93159b80 shader=55433000 groups=45,26,1
+BINK_DUMP d17-image1-59d81800 addr=0x59d81800 1440x816 bpp=2 fmt=20 tile=13 nz=2111516/2350080 (zero=10.2%) min=0 max=255

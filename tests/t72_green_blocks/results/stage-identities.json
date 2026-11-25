@@ -1,0 +1,130 @@
+[
+  {
+    "file": "d00-image1-583a0700.bin",
+    "bytes": 4700160,
+    "zeros": 4700160,
+    "min": 0,
+    "max": 0,
+    "sha256": "2095ce1ccb2466dbfc11800544beea7aa85f00e76eb0f346d8a5aeac06878906"
+  },
+  {
+    "file": "d01-image1-5881bf00.bin",
+    "bytes": 2350080,
+    "zeros": 2350080,
+    "min": 0,
+    "max": 0,
+    "sha256": "f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222"
+  },
+  {
+    "file": "d03-image0-583a0700.bin",
+    "bytes": 4700160,
+    "zeros": 1197692,
+    "min": 0,
+    "max": 255,
+    "sha256": "f37d9a2dea47b2ddb703abdd7cf95ec4c4520f60e4fbf6070c9fbab273fc97a8"
+  },
+  {
+    "file": "d04-image0-5881bf00.bin",
+    "bytes": 2350080,
+    "zeros": 127468,
+    "min": 0,
+    "max": 255,
+    "sha256": "b33287daffaf72b5e2ec3c43f0eaf5f5409c56fcc48f4fdb6af575389c64ef4f"
+  },
+  {
+    "file": "d05-image1-583a0700.bin",
+    "bytes": 4700160,
+    "zeros": 1121136,
+    "min": 0,
+    "max": 255,
+    "sha256": "5b8563ff5f190bac61d66bbc465b670e0193b4773950448f1d6706ad679ac180"
+  },
+  {
+    "file": "d06-image1-5881bf00.bin",
+    "bytes": 2350080,
+    "zeros": 108284,
+    "min": 0,
+    "max": 255,
+    "sha256": "5828f0a700a5911e8f552b24fd5d4302dd377d254839431597e6d5385262a532"
+  },
+  {
+    "file": "d07-image1-583a0700.bin",
+    "bytes": 4700160,
+    "zeros": 1068824,
+    "min": 0,
+    "max": 255,
+    "sha256": "6b93ce121e2f7c29789f951abb64abeee8fa64216f421b688435dadc9f4ea5bd"
+  },
+  {
+    "file": "d08-image1-5881bf00.bin",
+    "bytes": 2350080,
+    "zeros": 79989,
+    "min": 0,
+    "max": 255,
+    "sha256": "9ac02d537bf9174b4da5b872bb6a896fb0227fac5db598dd13f22a7a0f7c400e"
+  },
+  {
+    "file": "d09-image1-59906000.bin",
+    "bytes": 4700160,
+    "zeros": 656137,
+    "min": 0,
+    "max": 255,
+    "sha256": "29331242114f74ab2b4378f37dc2ddbb07de5e540baeb87f34c18b9072ee9535"
+  },
+  {
+    "file": "d10-image1-59d81800.bin",
+    "bytes": 2350080,
+    "zeros": 292977,
+    "min": 0,
+    "max": 255,
+    "sha256": "a406ba660f5477bee8b5653f8d3bdf0b64168885977fa3d88f1318f75df4a47a"
+  },
+  {
+    "file": "d12-image0-59906000.bin",
+    "bytes": 4700160,
+    "zeros": 527635,
+    "min": 0,
+    "max": 255,
+    "sha256": "51ec832cdffc1a2b6956d187d96b15a3069037954e29b4ed4ff7c85eee72a7dd"
+  },
+  {
+    "file": "d13-image0-59d81800.bin",
+    "bytes": 2350080,
+    "zeros": 270963,
+    "min": 0,
+    "max": 255,
+    "sha256": "97e7cbe05f54ac369e2479e0075e35bc05dd42eb8e4e8158482f4a3431d88757"
+  },
+  {
+    "file": "d14-image1-59906000.bin",
+    "bytes": 4700160,
+    "zeros": 525626,
+    "min": 0,
+    "max": 255,
+    "sha256": "fa9c7e7786fbfaf3e8ddd6e5d560f9995ab0143cdadca2031ae3294e66509ffd"
+  },
+  {
+    "file": "d15-image1-59d81800.bin",
+    "bytes": 2350080,
+    "zeros": 255592,
+    "min": 0,
+    "max": 255,
+    "sha256": "5957de946a25966f72cd8ce7bb1e8b393ad604517c98c9b9d1c764c963808f36"
+  },
+  {
+    "file": "d16-image1-59906000.bin",
+    "bytes": 4700160,
+    "zeros": 521576,
+    "min": 0,
+    "max": 255,
+    "sha256": "58fa1831ed8818be343e08ec18ecfac2ee8f24aad4e0c6fe522773bb00dfc417"
+  },
+  {
+    "file": "d17-image1-59d81800.bin",
+    "bytes": 2350080,
+    "zeros": 238564,
+    "min": 0,
+    "max": 255,
+    "sha256": "15f82438ebe01dd70fefbd1979bfe192c9cf89322e9760315f85d5e4498b715c"
+  }
+]

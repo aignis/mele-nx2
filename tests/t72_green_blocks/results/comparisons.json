@@ -1,0 +1,29 @@
+{
+  "provided_09_image_vs_001": {
+    "changed_pixels": 0,
+    "changed_bytes": 0,
+    "max_channel_delta": 0
+  },
+  "controls": {
+    "stages-001": {
+      "changed_pixels": 0,
+      "changed_bytes": 0,
+      "max_channel_delta": 0
+    },
+    "sentinel-001": {
+      "changed_pixels": 0,
+      "changed_bytes": 0,
+      "max_channel_delta": 0
+    },
+    "stages-1686": {
+      "changed_pixels": 0,
+      "changed_bytes": 0,
+      "max_channel_delta": 0
+    },
+    "sentinel-1686": {
+      "changed_pixels": 25,
+      "changed_bytes": 25,
+      "max_channel_delta": 1
+    }
+  }
+}
