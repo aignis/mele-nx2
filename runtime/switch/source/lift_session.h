@@ -19,6 +19,17 @@ int lift_session_mark(const char *tag);
  * memory_type=-1 and type_bits=0 mean unavailable, never an inferred type. */
 int lift_session_failure(const char *phase, const char *operation, int64_t result,
                          uint64_t size, int32_t memory_type, uint32_t type_bits);
+/* Failed VMA buffer request copied from call inputs. The requested mask is
+ * neither a VkMemoryRequirements mask nor a selected memory type. */
+typedef struct {
+    int32_t result;
+    uint64_t size;
+    uint32_t buffer_usage, buffer_flags, memory_usage, allocation_flags;
+    uint32_t required_flags, preferred_flags, requested_memory_type_bits;
+    uint32_t pool_present;
+} LiftBufferAllocationFailure;
+/* Same preopened-descriptor, no-heap/no-lock contract as failure(). */
+int lift_session_buffer_failure(const char *phase, const LiftBufferAllocationFailure *request);
 /* Explicit-path compatibility for host benches. Production NRO entry is reserve.
  * Returns1 only after durable RUN_BEGIN. */
 int lift_session_start(const char *partial_path, const char *build_id, uint64_t random_a, uint64_t random_b);

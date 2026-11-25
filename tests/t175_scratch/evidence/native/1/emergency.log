@@ -1,0 +1,21 @@
+BOOT schema=1 operation=reserve.emergency result=3 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/emergency.log
+BOOT schema=1 operation=reserve.fatal.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/t8-fatal.log
+BOOT schema=1 operation=reserve.fatal result=4 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/t8-fatal.log
+BOOT schema=1 operation=reserve.partial.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/session.partial
+BOOT schema=1 operation=reserve.partial result=5 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/session.partial
+BOOT schema=1 operation=reserve.start.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/session.partial
+BOOT schema=1 operation=start.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/session.partial
+BOOT schema=1 operation=start.run.format result=32 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/session.partial
+BOOT schema=1 operation=start.identity result=1 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/session.partial
+BOOT schema=1 operation=start.atexit.enter result=0 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/session.partial
+BOOT schema=1 operation=start.atexit result=0 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/session.partial
+BOOT schema=1 operation=begin.reuse result=5 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/session.partial
+BOOT schema=1 operation=begin.format result=86 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023 path=unknown
+BOOT schema=1 operation=begin.write result=86 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023 path=unknown
+BOOT schema=1 operation=begin.fsync result=0 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/session.partial
+BOOT schema=1 operation=start.RUN_BEGIN result=1 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/session.partial
+RUN_BEGIN build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023
+BOOT schema=1 operation=reserve.complete result=1 errno=0 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023 path=sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023/session.partial
+FAILURE schema=2 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023 phase=tile_scratch operation=vmaCreateBuffer result_available=1 result=-2 size=20955136 buffer_usage=51 buffer_flags=0 memory_usage=8 allocation_flags=0 required_flags=0 preferred_flags=0 requested_memory_type_bits=0 pool_present=0 memory_type=-1 memory_requirements_available=0
+FAILURE schema=1 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023 phase=assert operation=upstream_assert result_available=0 result=-9223372036854775808 size=0 memory_type=-1 memory_type_bits=0
+FAILURE schema=1 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000023 phase=abort operation=abort result_available=0 result=-9223372036854775808 size=0 memory_type=-1 memory_type_bits=0

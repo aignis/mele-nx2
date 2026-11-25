@@ -293,6 +293,26 @@ int lift_session_failure(const char*phase,const char*operation,int64_t result,ui
  em_text(&w," size=");em_uint(&w,size);em_text(&w," memory_type=");em_int(&w,memory_type);em_text(&w," memory_type_bits=");em_uint(&w,bits);w.text[w.n++]='\n';
  int ok=raw_record(emergency_fd,w.text,w.n);(void)raw_record(fatal_fd,w.text,w.n);return ok;
 }
+int lift_session_buffer_failure(const char *phase,const LiftBufferAllocationFailure *r){
+ if(!r)return 0;
+ Emergency w={{0},0};
+ em_text(&w,"FAILURE schema=2 build=");em_text(&w,session_build);
+ em_text(&w," run=");em_text(&w,session_run);
+ em_text(&w," phase=");em_text(&w,phase);
+ em_text(&w," operation=vmaCreateBuffer result_available=1 result=");em_int(&w,r->result);
+ em_text(&w," size=");em_uint(&w,r->size);
+ em_text(&w," buffer_usage=");em_uint(&w,r->buffer_usage);
+ em_text(&w," buffer_flags=");em_uint(&w,r->buffer_flags);
+ em_text(&w," memory_usage=");em_uint(&w,r->memory_usage);
+ em_text(&w," allocation_flags=");em_uint(&w,r->allocation_flags);
+ em_text(&w," required_flags=");em_uint(&w,r->required_flags);
+ em_text(&w," preferred_flags=");em_uint(&w,r->preferred_flags);
+ em_text(&w," requested_memory_type_bits=");em_uint(&w,r->requested_memory_type_bits);
+ em_text(&w," pool_present=");em_uint(&w,r->pool_present);
+ em_text(&w," memory_type=-1 memory_requirements_available=0");w.text[w.n++]='\n';
+ int ok=raw_record(emergency_fd,w.text,w.n);
+ (void)raw_record(fatal_fd,w.text,w.n);return ok;
+}
 int lift_session_phase(const char*phase,const char*operation){
  Emergency w={{0},0};em_text(&w,"PHASE build=");em_text(&w,session_build);em_text(&w," run=");em_text(&w,session_run);em_text(&w," phase=");em_text(&w,phase);em_text(&w," operation=");em_text(&w,operation);w.text[w.n++]='\n';return raw_record(emergency_fd,w.text,w.n);
 }

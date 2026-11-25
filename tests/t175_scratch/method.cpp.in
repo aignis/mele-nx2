@@ -1,0 +1,40 @@
+// Execute the exact method emitted by the production overlay, not a copied call.
+#define VULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL 0
+#define VULKAN_HPP_NO_CONSTRUCTORS
+#define VULKAN_HPP_NO_EXCEPTIONS
+#include <vulkan/vulkan.hpp>
+#include <vk_mem_alloc.h>
+#include "lift_session.h"
+#include <cstdint>
+using u32=uint32_t;
+extern void assert_fail_impl();
+#define ASSERT(x) do {if(!(x))assert_fail_impl();}while(0)
+namespace Vulkan {struct Instance{VmaAllocator GetAllocator()const{return reinterpret_cast<VmaAllocator>(1);}};}
+namespace VideoCore {
+struct TileManager{
+ struct ScratchBuffer{VkBuffer buffer;VmaAllocation allocation;};
+ Vulkan::Instance instance;ScratchBuffer GetScratchBuffer(u32 size);
+};
+@METHOD@
+}
+static VkResult injected;
+extern "C" void t175_observed(VkResult,const VkBufferCreateInfo*,const VmaAllocationCreateInfo*);
+extern "C" VkResult vmaCreateBuffer(VmaAllocator,const VkBufferCreateInfo *b,const VmaAllocationCreateInfo *a,VkBuffer *buffer,VmaAllocation *allocation,VmaAllocationInfo*){
+ t175_observed(injected,b,a);
+ if(injected==VK_SUCCESS){*buffer=reinterpret_cast<VkBuffer>(2);*allocation=reinterpret_cast<VmaAllocation>(3);}
+ return injected;
+}
+// Keep the actual OOM diagnostic lock occupied and disable its output. No VMA
+// statistics/budget/property query may be reached through this failure path.
+#undef __SWITCH__
+#include "../../renderer/switch_videocore/diagnostics/t8_oom_diag.cpp"
+extern "C" uint64_t t8_oom_test_tick(void){return 123;}
+extern "C" uint64_t t8_oom_test_tick_freq(void){return 1000;}
+extern "C" void vmaGetPhysicalDeviceProperties(VmaAllocator,const VkPhysicalDeviceProperties**){__builtin_trap();}
+extern "C" void vmaGetMemoryProperties(VmaAllocator,const VkPhysicalDeviceMemoryProperties**){__builtin_trap();}
+extern "C" void vmaCalculateStatistics(VmaAllocator,VmaTotalStatistics*){__builtin_trap();}
+extern "C" void vmaGetHeapBudgets(VmaAllocator,VmaBudget*){__builtin_trap();}
+extern "C" void t175_scratch(int32_t result,uint32_t size){
+ injected=static_cast<VkResult>(result);busy=1;fd=-1;
+ VideoCore::TileManager manager;manager.GetScratchBuffer(size);
+}
