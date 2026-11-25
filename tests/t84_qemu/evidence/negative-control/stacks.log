@@ -1,0 +1,167 @@
+
+warning: A handler for the OS ABI "GNU/Linux" is not built into this configuration
+of GDB.  Attempting to continue with the default aarch64 settings.
+
+warning: A handler for the OS ABI "GNU/Linux" is not built into this configuration
+of GDB.  Attempting to continue with the default aarch64 settings.
+
+0x0000000000400c40 in _start ()
+
+Program received signal SIGINT, Interrupt.
+0x0000000000466d04 in clock_nanosleep ()
+  Id   Target Id                                Frame 
+* 1    Thread 1166897.1166897 (CPU#0 [running]) 0x0000000000466d04 in clock_nanosleep ()
+
+Thread 1 (Thread 1166897.1166897 (CPU#0 [running])):
+#0  0x0000000000466d04 in clock_nanosleep ()
+No symbol table info available.
+#1  0x000000000044c28c in nanosleep ()
+No symbol table info available.
+#2  0x0000000000432b90 in perturb (point=0xa01aa10 "guest_lock_leave") at /home/icasula/e2-integration-09-b5-2c0-oom/tests/t84_qemu/perturb.c:23
+        t = {tv_sec = 0, tv_nsec = 100000000}
+        n = 128
+        v = <optimized out>
+        is_guest = <optimized out>
+#3  0x0000000000432bfc in __wrap_hle_dispatch_frame (n=<optimized out>, a=0x4000007ff640, r=0x4000007ff770) at /home/icasula/e2-integration-09-b5-2c0-oom/tests/t84_qemu/perturb.c:33
+        lock = <optimized out>
+        v = 0
+#4  0x00000000004039b8 in host_shim_hit_inner (call=0x4000007ff640, site=30362272, shim=0x41a430 <_shim_scePthreadMutexLock>) at /home/icasula/e2-09-qemu-gate-20261124/src/runtime/switch/source/lift_dispatch.c:323
+        vo_ret = 0
+        A = 0x4000007ff640
+        nid = 0xa003c40 "9UK1vLZQft4"
+        fl = 32
+        calls = <optimized out>
+        vc_capture = 0
+        h = 1381
+        name = 0xa003c60 "scePthreadMutexLock"
+        remaining = <optimized out>
+        A = <optimized out>
+        nid = <optimized out>
+        nc_site = {0 <repeats 1303 times>, 30363008, 0 <repeats 15 times>, 30363264, 0 <repeats 24 times>...}
+        nc_shim = {0x0 <repeats 1303 times>, 0x41b024 <_shim_strncpy>, 0x0 <repeats 15 times>, 0x41b054 <_shim_unresolved_stub>, 0x0 <repeats 24 times>...}
+        nc_name = {0x0 <repeats 1303 times>, 0xa004768 "strncpy", 0x0 <repeats 15 times>, 0xa01ba20 "malloc", 0x0 <repeats 24 times>...}
+        nc_nid = {0x0 <repeats 1303 times>, 0xa004748 "6sJWiWSRuqk", 0x0 <repeats 15 times>, 0xa004aa8 "gQX+4GDQjpM", 0x0 <repeats 24 times>...}
+        F_STK = F_STK
+        F_PEXIT = F_PEXIT
+        F_SEMADEL = F_SEMADEL
+        F_USLEEP = F_USLEEP
+        F_WAIT = F_WAIT
+        F_SYNC = F_SYNC
+        F_MEMCPY = F_MEMCPY
+        F_MEMSET = F_MEMSET
+        F_MEMMOVE = F_MEMMOVE
+        F_PAD_READ = F_PAD_READ
+        F_IME = F_IME
+        nc_flags = {0 <repeats 1344 times>, 32, 0 <repeats 20 times>, 32, 32, 0 <repeats 14 times>...}
+        h = <optimized out>
+        name = <optimized out>
+        fl = <optimized out>
+        calls = <optimized out>
+        vc_capture = <optimized out>
+        remaining = <optimized out>
+        rbp = <optimized out>
+        rsp = <optimized out>
+        fs = <optimized out>
+        local = <optimized out>
+        guardp = <optimized out>
+        guard = <optimized out>
+        ret = <optimized out>
+        d = <optimized out>
+        n = <optimized out>
+        sr = <optimized out>
+        vo_ret = <optimized out>
+        n = <optimized out>
+        sp = <optimized out>
+        ret = <optimized out>
+        n = <optimized out>
+#5  host_shim_hit (shim=0x41a430 <_shim_scePthreadMutexLock>, site=30362272, call=0x4000007ff640) at /home/icasula/e2-09-qemu-gate-20261124/src/runtime/switch/source/lift_dispatch.c:205
+No locals.
+#6  0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#7  0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#8  0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#9  0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#10 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#11 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#12 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#13 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#14 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#15 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#16 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#17 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#18 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#19 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#20 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#21 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#22 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#23 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#24 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#25 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#26 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#27 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#28 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#29 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#30 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#31 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#32 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#33 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#34 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#35 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#36 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#37 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#38 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#39 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#40 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#41 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#42 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#43 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#44 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#45 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#46 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+#47 0x0000000000431dbc in _recomp_call_shim () at /home/icasula/e2-09-qemu-gate-20261124/mock-build/sw_trampoline.S:277
+No locals.
+T84_ALL_COOPERATIVE_FIBER_CONTEXTS
+MAIN current_slot=-1
+$1 = {gpr = {0 <repeats 12 times>}, sp = 0, nzcv = 0, vec = {0 <repeats 64 times>}, fpcr = 0, fpsr = 0}
+T84_STACK_CAPTURE_COMPLETE
+[Inferior 1 (process 1166897) detached]

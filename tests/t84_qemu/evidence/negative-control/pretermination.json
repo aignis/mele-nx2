@@ -1,0 +1,17 @@
+{
+  "seed": 101,
+  "reason": "STALL_120S",
+  "stacks_saved_before_termination": true,
+  "gdb_rc": 0,
+  "capture_start": 96148.217589634,
+  "capture_end": 96148.381199639,
+  "qemu_still_alive": true,
+  "guest_roles": {
+    "1166897": {
+      "role": "guest",
+      "slot": -1,
+      "reported_cpu": 0
+    }
+  },
+  "last_progress_age": 120.35874742000306
+}

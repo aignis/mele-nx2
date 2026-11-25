@@ -1,0 +1,18 @@
+{
+  "task": "T84",
+  "status": "BASELINE_FIVE_SEEDS_RUNNING",
+  "negative_control": "PASS: actual injected HLE hang, seed 101, STALL_120S, all translated-thread backtraces and live fiber contexts saved before termination",
+  "baseline_reference_binary_sha256": "e06d844d2a2e4e307fe7263889fc1f5176f19431b85140f2f98aaa6e95ed6800",
+  "instrumented_binary_sha256": "96684856f5ec27148f90aa995d52e888ba5601eda4f2a9f8d89b009de87fb913",
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "runner_pid": 1167199,
+  "output": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t84/09-five-seeds",
+  "completion": "summary.json status PASS with ime_passes=5; incomplete until then",
+  "scope": "CPU/HLE runtime and 466 real guest objects + VC mock, not renderer/Horizon/FPS"
+}
