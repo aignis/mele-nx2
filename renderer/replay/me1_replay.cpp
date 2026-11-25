@@ -17,6 +17,7 @@
 #include <limits>
 #include <map>
 #include <memory>
+#include <filesystem>
 #include <set>
 #include <sstream>
 #include <stdexcept>
@@ -869,16 +870,117 @@ struct CachedGraphics {
     gcn_shader* handle = nullptr;
     std::vector<uint32_t> spirv;
 };
+
+// The offline package contains gcn_shader_serialize() blobs, never raw synthetic SPIR-V.
+// Records are deliberately keyed by the program bytes and the complete runtime fingerprint;
+// an address or an Orbis footer hash alone is not sufficient to import a variant.
+struct ShaderPackage {
+    struct Record { std::string code_sha, variant, blob; };
+    std::string root, cache_id;
+    std::map<std::tuple<uint32_t, uint32_t, std::string, std::string>, Record> records;
+    bool enabled = false;
+    uint64_t inventory_hit = 0, inventory_miss = 0, variant_hit = 0, variant_new = 0;
+    uint64_t rejected = 0, translation_attempted = 0, translation_succeeded = 0,
+             translation_failed = 0;
+
+    ShaderPackage() {
+        const char* env = std::getenv("ME1_SHADER_PACKAGE");
+        if (!env || !*env) return;
+        root = env;
+        std::ifstream in(std::filesystem::path(root) / "manifest.tsv");
+        std::string line;
+        if (!in || !std::getline(in, line) || line != "ME1_SHADER_PACKAGE_V1") {
+            std::fprintf(stderr, "ME1_SHADER_IMPORT package_rejected=manifest\n");
+            return;
+        }
+        while (std::getline(in, line)) {
+            if (line.empty() || line[0] == '#') continue;
+            if (line.rfind("cache_id\t", 0) == 0) {
+                cache_id = line.substr(9);
+                continue;
+            }
+            std::istringstream row(line);
+            std::string hw, sw, code, variant, blob;
+            if (!std::getline(row, hw, '\t') || !std::getline(row, sw, '\t') ||
+                !std::getline(row, code, '\t') || !std::getline(row, variant, '\t') ||
+                !std::getline(row, blob, '\t')) continue;
+            try {
+                records.emplace(std::make_tuple(static_cast<uint32_t>(std::stoul(hw)),
+                                                static_cast<uint32_t>(std::stoul(sw)), code, variant),
+                                Record{code, variant, blob});
+            } catch (...) { /* malformed rows are ignored and reported as misses */ }
+        }
+        enabled = !records.empty();
+        std::fprintf(stderr, "ME1_SHADER_IMPORT package=%s records=%zu enabled=%u\n",
+                     root.c_str(), records.size(), enabled ? 1u : 0u);
+    }
+
+    void event(const char* kind, uint32_t hw, const std::string& code, const std::string& variant,
+               const char* reason = "") {
+        std::fprintf(stderr, "ME1_SHADER_IMPORT %s stage=%u code=%s variant=%s%s%s\n", kind, hw,
+                     code.c_str(), variant.c_str(), reason[0] ? " reason=" : "", reason);
+    }
+
+    gcn_shader* load(const Capture& cap, uint32_t hw, uint32_t sw, uint64_t addr,
+                     const gcn_runtime_info& runtime, const uint32_t user_data[16],
+                     std::string& code_sha, const std::string& variant) {
+        if (!enabled) return nullptr;
+        uint32_t code_size = 0; uint64_t ignored_hash = 0;
+        if (!gcn_find_binary_info(capture_read_guest, const_cast<Capture*>(&cap), addr,
+                                  &code_size, &ignored_hash) || code_size == 0) {
+            ++inventory_miss; event("miss", hw, "unknown", variant, "program-unreadable");
+            return nullptr;
+        }
+        try {
+            const auto code = cap.read(addr, code_size);
+            code_sha = sha256_hex(std::string(reinterpret_cast<const char*>(code.data()), code.size()));
+        } catch (...) {
+            ++inventory_miss; event("miss", hw, "unknown", variant, "program-unreadable");
+            return nullptr;
+        }
+        const auto it = records.find(std::make_tuple(hw, sw, code_sha, variant));
+        if (it == records.end()) {
+            ++inventory_miss; ++variant_new; event("miss", hw, code_sha, variant, "variant-absent");
+            return nullptr;
+        }
+        ++inventory_hit;
+        std::ifstream blob(std::filesystem::path(root) / it->second.blob, std::ios::binary | std::ios::ate);
+        if (!blob) { ++rejected; event("reject", hw, code_sha, variant, "blob-missing"); return nullptr; }
+        const auto n = blob.tellg(); if (n <= 0) { ++rejected; event("reject", hw, code_sha, variant, "blob-empty"); return nullptr; }
+        std::vector<uint8_t> bytes(static_cast<size_t>(n)); blob.seekg(0); blob.read(reinterpret_cast<char*>(bytes.data()), n);
+        gcn_shader* shader = nullptr; char error[256]{};
+        if (gcn_shader_deserialize(bytes.data(), bytes.size(), addr, &shader, error, sizeof(error)) != GCN_OK ||
+            !shader || !gcn_shader_is_compatible(shader, user_data, &runtime, capture_read_guest,
+                                                 const_cast<Capture*>(&cap))) {
+            if (shader) gcn_shader_destroy(shader);
+            ++rejected; event("reject", hw, code_sha, variant, error[0] ? error : "incompatible");
+            return nullptr;
+        }
+        ++variant_hit; event("hit", hw, code_sha, variant);
+        return shader;
+    }
+
+    void summary() const {
+        if (!enabled) return;
+        std::fprintf(stderr, "ME1_SHADER_IMPORT_SUMMARY inventory_hit=%llu inventory_miss=%llu variant_hit=%llu variant_new=%llu rejected=%llu translation_attempted=%llu translation_succeeded=%llu translation_failed=%llu\n",
+                     (unsigned long long)inventory_hit, (unsigned long long)inventory_miss,
+                     (unsigned long long)variant_hit, (unsigned long long)variant_new,
+                     (unsigned long long)rejected, (unsigned long long)translation_attempted,
+                     (unsigned long long)translation_succeeded, (unsigned long long)translation_failed);
+    }
+};
 struct ShaderCache {
     std::map<ShaderKey, CachedGraphics> graphics;
     std::map<ShaderKey, ComputeShader> compute;
     size_t hits = 0, misses = 0;
+    ShaderPackage package;
     ShaderCache() = default;
     ShaderCache(const ShaderCache&) = delete;
     ShaderCache& operator=(const ShaderCache&) = delete;
     ~ShaderCache() {
         for (auto& e : graphics) if (e.second.handle) gcn_shader_destroy(e.second.handle);
         for (auto& e : compute) if (e.second.handle) gcn_shader_destroy(e.second.handle);
+        package.summary();
     }
 };
 
@@ -912,6 +1014,29 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
         owned = false;
         ++cache->hits;
     } else {
+    const std::string variant = [&] {
+        std::ostringstream os; os << std::hex << key.fingerprint; return os.str();
+    }();
+    std::string code_sha;
+    if (cache) {
+        shader = cache->package.load(cap, key.hw, key.sw, result.code_addr, runtime,
+                                     result.user_data, code_sha, variant);
+        if (shader) {
+            size_t words = 0; const uint32_t* module = gcn_shader_spirv(shader, &words);
+            if (module && words) {
+                result.spirv.assign(module, module + words);
+                cache->graphics[key] = CachedGraphics{shader, result.spirv};
+                owned = false;
+                ++cache->hits;
+            } else {
+                gcn_shader_destroy(shader); shader = nullptr;
+                ++cache->package.rejected;
+                cache->package.event("reject", key.hw, code_sha, variant, "empty-spirv");
+            }
+        }
+    }
+    if (!shader) {
+    if (cache) ++cache->package.translation_attempted;
     gcn_compile_desc desc{};
     desc.hw_stage = hw_stage;
     desc.sw_stage = sw_stage;
@@ -923,8 +1048,10 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
     desc.flags = GCN_COMPILE_ALLOW_NO_FOOTER;
     std::memcpy(desc.user_data, result.user_data, sizeof(result.user_data));
     if (gcn_compile(&desc, &shader, error, sizeof(error)) != GCN_OK) {
+        if (cache) ++cache->package.translation_failed;
         throw std::runtime_error(label + ": GCN compilation failed: " + std::string(error));
     }
+    if (cache) ++cache->package.translation_succeeded;
     size_t words = 0;
     const uint32_t* module = gcn_shader_spirv(shader, &words);
     if (!module || words == 0) {
@@ -936,6 +1063,7 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
         cache->graphics[key] = CachedGraphics{shader, result.spirv};
         owned = false;
         ++cache->misses;
+    }
     }
     }
     gcn_shader_info shader_info{};
