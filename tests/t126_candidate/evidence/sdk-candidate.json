@@ -1,0 +1,15 @@
+{
+  "target": "11-ME1-09-six-core-t100",
+  "nro": "/home/icasula/e1-t100-six-core-nro/dist/11-ME1-09-six-core-t100.nro",
+  "nro_sha256": "52169a0fb98de9b5089e877fbd541d630086c01d8e0028baac339cb6e6911794",
+  "elf": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/11-ME1-09-six-core-t100-nx2.elf",
+  "elf_sha256": "78b5d4ffccf08c1193ffe56c5330ffa2daad89be04e45974419ae4aa63da3c76",
+  "library": "/home/icasula/e1-t100-nro-build/libshadps4_videocore_sw2.a",
+  "library_sha256": "4494e3ec96b58b07926cd64f20924e87020cea7f286e69efc923f0c2528ad925",
+  "corpus_rsp": "/home/icasula/e1-t22-two-core-evidence/switch-corpus.rsp",
+  "filelist_sha256": "c15afad4113e0af864e0ab886c5b527a2629e7505c7e8aeea2dda72a93a59765",
+  "profile": "T73/T75 six authorized cores, four preferred guest CPUs, CP preferred 4, services preferred 5; full authorized migration mask",
+  "writer_pause": false,
+  "asc_imports": false,
+  "base": "09 renderer 95376f42, T97/76a095e1 runtime plus B6 2bde9ae6 port"
+}

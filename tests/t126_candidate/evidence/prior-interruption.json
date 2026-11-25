@@ -1,0 +1,79 @@
+{
+  "status": "INTERRUPTED_INFRASTRUCTURE",
+  "previous_session": 60974,
+  "previous_reservation": {
+    "owner": "E1 T100",
+    "exclusive": true,
+    "pid": 442,
+    "output": "/home/icasula/e1-t124-validation/five-seeds",
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ]
+  },
+  "original_files": [
+    {
+      "path": "/home/icasula/e1-t124-validation/preflight.json",
+      "bytes": 1617,
+      "sha256": "228cd8cb72c1176e822a6b837de6303e6785312a64865166d7837ab78178474b"
+    },
+    {
+      "path": "/home/icasula/e1-t124-validation/runner.log",
+      "bytes": 1865,
+      "sha256": "d0fc20bf3d97cc5fea71eaed888543704a590131e51032d98b88bd3e8df636b2"
+    },
+    {
+      "path": "/home/icasula/e1-t124-validation/launcher-command.json",
+      "bytes": 410,
+      "sha256": "e4b6337ee5f84de6e0af5f56d276819df37161515a8ef224f9086aa13e90411a"
+    },
+    {
+      "path": "/home/icasula/e1-t124-validation/five-seeds/reservation.json",
+      "bytes": 151,
+      "sha256": "96d372559d5b23ed4627e4608e1e50e759299a5d08517469eef1e4808fc7bf32"
+    },
+    {
+      "path": "/home/icasula/e1-t124-validation/five-seeds/101/debugger-command.json",
+      "bytes": 909,
+      "sha256": "b398083b1d0b9573561ff0d3997d4caaf2a69bad85f4b3ee87ca29473f9211ed"
+    },
+    {
+      "path": "/home/icasula/e1-t124-validation/five-seeds/101/qemu.log",
+      "bytes": 11847803,
+      "sha256": "86581807309ec181904c97158a70e4aabb9da8480a6f0003fece7d4826fd9c44"
+    },
+    {
+      "path": "/home/icasula/e1-t124-validation/five-seeds/101/command.json",
+      "bytes": 1585,
+      "sha256": "3f4096c1e3417dd782082600fe963f73969b80d03206e52a3b0340171d3eca84"
+    },
+    {
+      "path": "/home/icasula/e1-t124-validation/five-seeds/101/pids.json",
+      "bytes": 35,
+      "sha256": "055acbbd5a7e63b1280cad4c0aebc1c86db4b530a6e5d17250f8e19af8f5b8c0"
+    },
+    {
+      "path": "/home/icasula/e1-t124-validation/five-seeds/101/cpu-threads.jsonl",
+      "bytes": 3509604,
+      "sha256": "772700808dad6c874038d01bc9239f28f8adc0481e582399332ae09e072356cb"
+    },
+    {
+      "path": "/home/icasula/e1-t124-validation/five-seeds/101/stacks.log",
+      "bytes": 335,
+      "sha256": "4500129ccc2c0ce40d8047f63c14f4f5f4a2fc159b706956701526479695d4cc"
+    }
+  ],
+  "completed_seeds": [],
+  "pending_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "available_cause": "Runner and QEMU absent; tool session unknown; systemd startup/unclean journal observed, root cause unproven. No guest failure or PASS asserted.",
+  "recorded_utc": "2026-11-25T12:50:25.477868+00:00"
+}

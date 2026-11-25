@@ -1,0 +1,4 @@
+# Run once from Windows. The hidden WSL client keeps Ubuntu open; systemd owns the bank.
+$keeper = Start-Process -FilePath wsl.exe -ArgumentList @('-d','Ubuntu','--','python3','-u','-B','/home/icasula/e1-t126-recover-t124/tests/t126_candidate/durable.py','--keepalive') -WindowStyle Hidden -PassThru
+Write-Output "T126_KEEPALIVE_WINDOWS_PID=$($keeper.Id)"
+wsl -d Ubuntu -- env XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus systemd-run --user --unit=e1-t126-bank --property=Type=exec --property=WorkingDirectory=/home/icasula/e1-t126-recover-t124 --property=StandardOutput=append:/home/icasula/e1-t126-validation/service.log --property=StandardError=append:/home/icasula/e1-t126-validation/service.log /usr/bin/python3 -u -B /home/icasula/e1-t126-recover-t124/tests/t126_candidate/durable.py

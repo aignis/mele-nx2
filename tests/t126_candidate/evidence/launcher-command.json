@@ -1,0 +1,21 @@
+[
+  "python3",
+  "-u",
+  "-B",
+  "/home/icasula/e1-t126-recover-t124/tests/t126_candidate/run_battery.py",
+  "--owner",
+  "E1 T100",
+  "--build",
+  "/home/icasula/e1-t100-host-build/build.json",
+  "--out",
+  "/home/icasula/e1-t126-validation/five-seeds",
+  "--variant",
+  "T100-six-core",
+  "--seeds",
+  "101,202,303,404,505",
+  "--cpus",
+  "0,1,2,3,4,5",
+  "--native-threads",
+  "--budget",
+  "1800"
+]

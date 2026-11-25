@@ -1,0 +1,30 @@
+{
+  "task": "T126",
+  "runner_commit": "950f4ac7c67e652850a0b7e0531c1a20ce9a5cef",
+  "nro": "/home/icasula/e1-t100-six-core-nro/dist/11-ME1-09-six-core-t100.nro",
+  "nro_sha256": "52169a0fb98de9b5089e877fbd541d630086c01d8e0028baac339cb6e6911794",
+  "host_build": "/home/icasula/e1-t100-host-build/build.json",
+  "host_build_sha256": "bf9b7e3b48ed69656f9da9e50333e46d91f483651228174de13565f98692f620",
+  "host_binary_sha256": "c9b122f7a769d245de15d519cd7f4ae8c6a7e43c1ffc32987b0db3d3dc1af4e5",
+  "historical_failures": [
+    {
+      "path": "/home/icasula/e1-t100-qemu-five-seeds-recovered-20261125/101/result.json",
+      "sha256": "80b36e94ae37eaf17281374b85077f929465e6668c1e7460d631feffe29a7412",
+      "status": "FAIL",
+      "unchanged": true
+    },
+    {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t110/retry-101/101/result.json",
+      "sha256": "4f6cc0de2728fbdf85be550d6db118cb4c3a56bfc1c960b725c1b757246e0364",
+      "status": "FAIL",
+      "unchanged": true
+    }
+  ],
+  "watchdog_validation": "/home/icasula/e1-t126-recover-t124/tests/t121_short_bank/evidence/result.json",
+  "watchdog_validation_sha256": "d7957a0ced061ffd7da9dbaec617276789dc529076010e7c5360758631332fa3",
+  "baseline": "/home/icasula/e1-t126-recover-t124/tests/t84_qemu/evidence/09-five-seeds/summary.json",
+  "baseline_sha256": "ea3888d9f81862041e118e8e0c0016039fa053d981e1d1abae9cad6f0a862d81",
+  "baseline_scope": "09 uses CPUs0,1/cooperative; candidate CPUs0..5/native. Descriptive per-seed comparison only, not controlled speedup or menu FPS",
+  "created_utc": "2026-11-25T12:50:25.751827+00:00",
+  "prior_task": "T124"
+}

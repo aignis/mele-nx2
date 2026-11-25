@@ -1,0 +1,9 @@
+{
+  "complete": false,
+  "capture_requested": false,
+  "reason": "Criterion641: stacks required on120s stall, not normal IME",
+  "capture_start": 5021.135884183,
+  "capture_end": 5021.135884183,
+  "stacks_fsynced": true,
+  "captured_threads": []
+}

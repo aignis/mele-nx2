@@ -1,0 +1,5 @@
+{
+  "pid": 295,
+  "ppid": 294,
+  "purpose": "Keep the WSL client open while the independent systemd bank service runs"
+}
