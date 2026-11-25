@@ -28,7 +28,7 @@ tracks what is actually implemented.
 
 ## Switch 2 build record (25 November 2026)
 
-The **09 remains the console-validated baseline**. Builds 11-18 retain it for comparison;
+The **09 remains the console-validated baseline**. Builds 11-19 retain it for comparison;
 none of the checks below establishes sustained 30?60 FPS in the menu. QEMU exercises the
 AArch64 guest CPU/HLE with a video-core mock, not Horizon or the Switch Vulkan renderer.
 
@@ -42,6 +42,7 @@ AArch64 guest CPU/HLE with a video-core mock, not Horizon or the Switch Vulkan r
 | `16-ME1-15-session-fd.nro` | 182,014,008 | `b1baa01181364fa665bc8ce8f31f12856c3d2b1df9a3c7e3d5e3d04420cc01e9` |
 | `17-ME1-16-scratch-diagnostic.nro` | 182,018,104 | `d2e33733248c4351277a0b23c16b36eb11f4971bdebc9089522da42c5b14a9e8` |
 | `18-ME1-17-cache-diagnostics.nro` | 182,022,200 | `650ce4e2c9af894a7b19601f97c4d9c336e855d7296ba90a29731d6d8c7946c4` |
+| `19-ME1-18-buffer-memory-reference.nro` | 182,026,296 | `ab1a6b0547990adbb3fc26eeaa1289d21c95e9b3be84e313b91effac7ec9b8d2` |
 
 **11 ? multicore on 09.** Four guest CPU preferences, graphics/submission on core 4 and
 services on core 5, subject to Horizon's effective CPU mask. Includes B1, B2/B3, B4 and B6;
@@ -187,6 +188,24 @@ Its immediate failure is recorded: `vmaCreateBuffer` returned `-2`
 the result alone does not establish total physical-memory exhaustion. The cause of the
 earlier crash during "Loading" remains **unknown**. Console cache reuse is not established.
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/141739c485f29545261988d3dfaafb9ce1d4dd9c/tests/t180_nro18/evidence/delivery.json).
+
+**19 - buffer-memory measurement reference on 18.** Uses the exact 18 composition
+(`141739c4`) with `a2419784` and `scripts/t196_build_library.py`. Three renderer units
+are rebuilt; allocation, overlap/merge, lifetime, synchronization and GC policies are
+unchanged. The per-run `t8-buffer.log` records original/aligned/union/final buffer ranges,
+stream-leap expansion, overlaps, active/pending/destroyed bytes, CPU and cached GPU
+retirement ticks, and intercepted `vkAllocateMemory` size/type/result. A failed VMA
+request also records whether the driver allocation was called and the process-memory
+query results. Counters exclude shutdown teardown; cached GPU ticks are not new waits.
+Final NRO/ELF `check_nro`, ISA (zero prohibited instructions; 25 inherited observations)
+and fusion/allocation instrumentation link checks passed. The scratch-failure diagnostic
+from 17 and cache diagnostics from 18 remain linked. The native extracted-production
+fixture passed normal/stream-leap ranges, lifetime counters, driver OOM/no-driver-call
+cases and trace persistence across abort; platform/driver values there are simulated.
+No five-seed bank was run. **This candidate measures memory; preventive GC remains
+experimental and is not enabled by this change.** FTP verification and the physical
+Switch 2 test remain pending; the third-run allocation failure of 18 is not claimed fixed.
+[Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/313d3753c09c6774435b426213eb1847ab08fcd0/tests/t200_nro19/evidence/delivery.json).
 
 ## What the analysis phase produced
 
