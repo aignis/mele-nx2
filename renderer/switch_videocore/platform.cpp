@@ -32,7 +32,7 @@ void assert_fail_impl(){Common::Log::Flush();std::fprintf(stderr,"T8_FATAL upstr
 [[noreturn]]void unreachable_impl(){assert_fail_impl();std::abort();}
 namespace Common {
 thread_local std::string t8_thread_name="T8Main";
-void SetCurrentThreadName(const char* name){t8_thread_name=name; if(!std::strcmp(name,"shadPS4:GpuCommandProcessor") || !std::strcmp(name,"shadPS4:GpuSchedPriorityPendingOpsRunner")) lift_2c0_bind(name,0);}
+void SetCurrentThreadName(const char* name){t8_thread_name=name; lift_2c0_bind(name,0);}
 std::string GetCurrentThreadName(){return t8_thread_name;}
 u64 EstimateRDTSCFrequency(){u64 f;asm volatile("mrs %0, cntfrq_el0":"=r"(f));return f;}
 }

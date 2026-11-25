@@ -222,6 +222,8 @@ int main(void) {
         extern uint64_t call_guest_prologue(void *fn, uint64_t base, uint64_t sp, uint64_t fs, uint64_t rdi, uint64_t rsi);
         printf("HOST_ENTRY _fn_0x80 stop_at_placeholder=%d hle_limit=%u\n", lift_stop_on_placeholder, lift_hle_limit);
         fflush(stdout);
+        extern int me1_native_main_start(void);
+        if(me1_native_main_start())return 42;
         uint64_t r = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                          LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
         printf("HOST_ENTRY_DONE rax=0x%llx\n", (unsigned long long)r);

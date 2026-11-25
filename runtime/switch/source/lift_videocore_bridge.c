@@ -7,20 +7,11 @@ static void stage_clear(void);
 #include <malloc.h>
 #include <string.h>
 #include <stdio.h>
-#ifdef __SWITCH__
-#include <switch.h>
-static Mutex bridge_lock;
-#define TRY_LOCK() mutexTryLock(&bridge_lock)
-#define BLOCK_LOCK() mutexLock(&bridge_lock)
-#define UNLOCK() mutexUnlock(&bridge_lock)
-#else
-#include <pthread.h>
-static pthread_mutex_t bridge_lock = PTHREAD_MUTEX_INITIALIZER;
-#define TRY_LOCK() (pthread_mutex_trylock(&bridge_lock)==0)
-#define BLOCK_LOCK() pthread_mutex_lock(&bridge_lock)
-#define UNLOCK() pthread_mutex_unlock(&bridge_lock)
-#endif
-
+#include "lift_sync.h"
+static LiftMutex bridge_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_BRIDGE);
+#define TRY_LOCK() lift_mutex_try_lock(&bridge_lock)
+#define BLOCK_LOCK() lift_mutex_lock(&bridge_lock)
+#define UNLOCK() lift_mutex_unlock(&bridge_lock)
 #include <time.h>
 static unsigned long long bridge_fail,bridge_wait_ns,bridge_errors;
 static uint64_t bridge_now(void) {

@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "name": "fast_libc",
+      "required": [
+        "lift_fast_memcpy",
+        "lift_fast_memmove",
+        "lift_fast_memset"
+      ],
+      "optional_regex": "^lift_fast_(mem|str|wcs)",
+      "provider": [
+        "lift_fast_libc.o"
+      ],
+      "strong": true
+    },
+    {
+      "name": "slow_libc",
+      "required": [
+        "hle_dispatch",
+        "hle_dispatch_frame"
+      ],
+      "provider": [
+        "sw_libc_shims.o"
+      ],
+      "strong": true
+    },
+    {
+      "name": "sdk_libc_targets",
+      "required": [
+        "memcpy",
+        "memmove",
+        "memset"
+      ],
+      "strong": true
+    },
+    {
+      "name": "heap_frontend",
+      "required": [
+        "lift_heap_dispatch",
+        "lift_fast_heap_malloc",
+        "lift_fast_heap_free",
+        "lift_fast_heap_realloc",
+        "lift_fast_heap_calloc"
+      ],
+      "provider": [
+        "lift_heap.o"
+      ],
+      "strong": true
+    },
+    {
+      "name": "heap_core",
+      "required": [
+        "lift_heap_malloc",
+        "lift_heap_calloc",
+        "lift_heap_free",
+        "lift_heap_realloc",
+        "lift_heap_memalign"
+      ],
+      "provider": [
+        "lift_heap_core.o"
+      ],
+      "strong": true
+    },
+    {
+      "name": "FIOS",
+      "required": [
+        "hle_dispatch"
+      ],
+      "optional_regex": "^fios_",
+      "provider": [
+        "sw_libc_shims.o"
+      ],
+      "strong_required_only": true,
+      "scope": "FIOS local functions may be inlined into this selected slow dispatcher; absence of a local symbol is not absence of writes."
+    },
+    {
+      "name": "call_guest_cb",
+      "required": [
+        "call_guest_cb"
+      ],
+      "provider": [
+        "bare_guest_call.o"
+      ],
+      "strong": true,
+      "allow_notype_required": true
+    },
+    {
+      "name": "affinity_policy",
+      "required": [
+        "lift_2c0_bind",
+        "lift_2c0_snapshot",
+        "lift_2c0_set_fatal_sink"
+      ],
+      "optional_regex": "^lift_2c0_(bind_role|profile_available)(?:\\..*)?$",
+      "provider": [
+        "lift_2c0.o"
+      ],
+      "strong_required_only": true
+    },
+    {
+      "name": "B2_dispatch",
+      "required": [
+        "_recomp_indirect_call",
+        "_recomp_indirect_jump"
+      ],
+      "provider": [
+        "bare_dispatch_guest.o"
+      ],
+      "strong": true,
+      "allow_notype_required": true
+    },
+    {
+      "name": "B3_label_packet",
+      "required": [
+        "lift_pm4_execute_packet"
+      ],
+      "provider": [
+        "sw_gnm_driver.o"
+      ],
+      "strong": true
+    },
+    {
+      "name": "B4_owner_checks",
+      "required": [
+        "lift_service_owner_enter",
+        "lift_service_owner_leave",
+        "lift_service_owner_pause",
+        "lift_service_owner_restore"
+      ],
+      "provider": [
+        "lift_sync.o"
+      ],
+      "strong": true,
+      "optional_regex": "^lift_service_tid(?:\\..*)?$",
+      "scope": "OS-TID helper may be inlined and its standalone section discarded; selected owner helpers remain mandatory."
+    },
+    {
+      "name": "B6_keys",
+      "required": [
+        "me1_key_create",
+        "me1_key_get",
+        "me1_key_set"
+      ],
+      "provider": [
+        "lift_threads.o"
+      ],
+      "strong": true
+    }
+  ],
+  "blocked_dependencies": [
+    "Exact final composition, B1 corpus receipts, all layout consumers rebuilt",
+    "Same-candidate QEMU batch: five seeds and guest-role CPU evidence before review"
+  ],
+  "scope": "T101 selected-provider gate for the exact Switch ELF/map and existing closed ABI inventory. Presence is not a proof of ordering, native writer safety or performance. Additional instruction/source/corpus and QEMU checks remain mandatory."
+}
