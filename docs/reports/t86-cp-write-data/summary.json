@@ -1,0 +1,94 @@
+{
+  "base": "7da1b21c",
+  "overlay": "scripts/t86_cp_write_data_overlay.py",
+  "activation": false,
+  "vulkan": {
+    "cases": [
+      {
+        "case": "direct-4-2",
+        "bytes": 4096,
+        "sha256": "f20d63f771e408532b28e48717fe9bf5a5237d8506fbc14addf05e1423779925",
+        "match": true
+      },
+      {
+        "case": "direct-4-5",
+        "bytes": 4096,
+        "sha256": "f20d63f771e408532b28e48717fe9bf5a5237d8506fbc14addf05e1423779925",
+        "match": true
+      },
+      {
+        "case": "direct-12-2",
+        "bytes": 4096,
+        "sha256": "4c1f9e452a634d2d33659cf2725d719252fda87173f33b8a459b4b5e630bc949",
+        "match": true
+      },
+      {
+        "case": "direct-12-5",
+        "bytes": 4096,
+        "sha256": "4c1f9e452a634d2d33659cf2725d719252fda87173f33b8a459b4b5e630bc949",
+        "match": true
+      },
+      {
+        "case": "direct-256-2",
+        "bytes": 4096,
+        "sha256": "10c56f92902c576a9c31d95f59bdcf5121a84332be6da5529aa71c0197a2ec0b",
+        "match": true
+      },
+      {
+        "case": "direct-256-5",
+        "bytes": 4096,
+        "sha256": "10c56f92902c576a9c31d95f59bdcf5121a84332be6da5529aa71c0197a2ec0b",
+        "match": true
+      },
+      {
+        "case": "renderer-4-2",
+        "bytes": 4096,
+        "sha256": "f20d63f771e408532b28e48717fe9bf5a5237d8506fbc14addf05e1423779925",
+        "match": true
+      },
+      {
+        "case": "renderer-4-5",
+        "bytes": 4096,
+        "sha256": "f20d63f771e408532b28e48717fe9bf5a5237d8506fbc14addf05e1423779925",
+        "match": true
+      },
+      {
+        "case": "renderer-12-2",
+        "bytes": 4096,
+        "sha256": "4c1f9e452a634d2d33659cf2725d719252fda87173f33b8a459b4b5e630bc949",
+        "match": true
+      },
+      {
+        "case": "renderer-12-5",
+        "bytes": 4096,
+        "sha256": "4c1f9e452a634d2d33659cf2725d719252fda87173f33b8a459b4b5e630bc949",
+        "match": true
+      },
+      {
+        "case": "renderer-256-2",
+        "bytes": 4096,
+        "sha256": "10c56f92902c576a9c31d95f59bdcf5121a84332be6da5529aa71c0197a2ec0b",
+        "match": true
+      },
+      {
+        "case": "renderer-256-5",
+        "bytes": 4096,
+        "sha256": "10c56f92902c576a9c31d95f59bdcf5121a84332be6da5529aa71c0197a2ec0b",
+        "match": true
+      }
+    ],
+    "packets_per_case": 4,
+    "queues_per_case": 2,
+    "physical_alias_bytes_per_case": 4096,
+    "submitted_payload_mutated_while_pending": true,
+    "cp_internal_commands_during_pause": 2,
+    "writer_rejected_during_renderer_publication": true,
+    "guest_store_pc": "0x110912"
+  },
+  "qemu": "Not run; reserved for E2",
+  "limits": [
+    "No Switch renderer rebuild, final ELF/NRO or console validation",
+    "wr_one_addr remains unsupported, as in the pinned implementation",
+    "ASC progress/read_ptr writer remains unprotected; bank uses host-only read_ptr"
+  ]
+}
