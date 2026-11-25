@@ -28,7 +28,7 @@ tracks what is actually implemented.
 
 ## Switch 2 build record (25 November 2026)
 
-The **09 remains the console-validated baseline**. Builds 11-17 retain it for comparison;
+The **09 remains the console-validated baseline**. Builds 11-18 retain it for comparison;
 none of the checks below establishes sustained 30?60 FPS in the menu. QEMU exercises the
 AArch64 guest CPU/HLE with a video-core mock, not Horizon or the Switch Vulkan renderer.
 
@@ -41,6 +41,7 @@ AArch64 guest CPU/HLE with a video-core mock, not Horizon or the Switch Vulkan r
 | `15-ME1-14-boot-trace.nro` | 182,014,008 | `d9d5a62ff0b561df85917b7781e96f2a7d799c13442d42007458dab7975a3b8b` |
 | `16-ME1-15-session-fd.nro` | 182,014,008 | `b1baa01181364fa665bc8ce8f31f12856c3d2b1df9a3c7e3d5e3d04420cc01e9` |
 | `17-ME1-16-scratch-diagnostic.nro` | 182,018,104 | `d2e33733248c4351277a0b23c16b36eb11f4971bdebc9089522da42c5b14a9e8` |
+| `18-ME1-17-cache-diagnostics.nro` | 182,022,200 | `650ce4e2c9af894a7b19601f97c4d9c336e855d7296ba90a29731d6d8c7946c4` |
 
 **11 ? multicore on 09.** Four guest CPU preferences, graphics/submission on core 4 and
 services on core 5, subject to Horizon's effective CPU mask. Includes B1, B2/B3, B4 and B6;
@@ -156,6 +157,23 @@ This is diagnostic instrumentation, not an allocation fix. **FTP verification an
 Horizon validation are pending**, including capture of the failing allocation's actual
 result and request from the console session.
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/0c1db3e587d2f3750b7008c31e803dd4279629a0/tests/t178_nro17/evidence/delivery.json).
+
+**18 - cache diagnostics on 17.** Uses the exact 17 composition (`0c1db3e5`) with
+E3's cache change `86aa287d`. Cache reads distinguish hits, absent files, identity mismatch,
+invalid size and I/O errors; read/write counters expose reuse and failed persistence.
+Warm-up remains serial and reports its host elapsed time. `T171_GPU_TIMING` reports
+queue timestamp capability and period; it is not a measured GPU duration or an FPS result.
+The cache identity is regenerated and its four consumers (`backend`, `cache_storage`,
+`vk_pipeline_cache`, `vk_pipeline_serialization`) are rebuilt, retaining the 17 Vulkan
+failure overlay. Other 181 renderer archive members, including the instrumented scratch
+allocator, are unchanged. The final ELF retains the call from `GetScratchBuffer` to
+`lift_session_buffer_failure` and contains the new cache/warm-up/timestamp records.
+`check_nro`, ISA (zero prohibited instructions; 25 inherited observations) and both
+link checks passed. The negative cache I/O test passed for absent files, identity/size/I/O
+errors and failed writes while preserving a valid cache. No five-seed bank was run.
+**FTP verification and the physical Switch 2 test remain pending.** Console cache reuse,
+menu performance and the scratch-allocation failure are not yet validated or resolved.
+[Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/141739c485f29545261988d3dfaafb9ce1d4dd9c/tests/t180_nro18/evidence/delivery.json).
 
 ## What the analysis phase produced
 
