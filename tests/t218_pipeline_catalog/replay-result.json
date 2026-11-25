@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "replay_sha256": "e268ea5e307ea6198d81ae4a2b798b083a9abf65c918fe248529a787374847c9",
+  "manifest_sha256": "e6cc4e572c09a19aa0ac7ca4b28a817fbc58fb66e022666e18f37302beda37b2",
+  "catalog_sha256": "7a0fbe3b0392ad91717226514a5178244dd56af448234c9a5f22d99d095f3811",
+  "before_first_submit": true,
+  "full_rgba_equal": true,
+  "runs": [
+    {
+      "warm": false,
+      "preloaded": 0,
+      "shader_compiles": 71,
+      "graphics_compiles": 36,
+      "compute_compiles": 9,
+      "rgba_sha256": "d8c68af6adb13af02963f30f130005f80bf40292ff4d2749f33e4767e133240a",
+      "wall_s": 19.586116490000677,
+      "log_sha256": "4bbc65e4f1bf0b72b408b4a744fa9dfb1975200c2da50a14a690302c24d724b0"
+    },
+    {
+      "warm": true,
+      "preloaded": 45,
+      "shader_compiles": 0,
+      "graphics_compiles": 0,
+      "compute_compiles": 0,
+      "rgba_sha256": "d8c68af6adb13af02963f30f130005f80bf40292ff4d2749f33e4767e133240a",
+      "wall_s": 17.62814232800065,
+      "log_sha256": "b453f7b58599c9cb4c0c405f7f314ff64cf1d1bca2fcf965b45b0956637089a3"
+    }
+  ]
+}

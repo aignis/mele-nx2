@@ -1,0 +1,19 @@
+{
+  "task": "T218",
+  "recipes": {
+    "graphics": 36,
+    "compute": 9
+  },
+  "complete_recipes": 45,
+  "shader_variants": 71,
+  "stage_references": 76,
+  "asset_candidate_links": 76,
+  "asset_reconstructed_recipes": 0,
+  "local_catalog": "/home/icasula/e2-t218-local/catalog-v2",
+  "format": "me1-observed-recipes-1",
+  "same_abi_only": true,
+  "cross_abi_nro_import": "UNPROVEN",
+  "integrity_tests": 2,
+  "reextraction_semantically_identical": true,
+  "json_member_order_only_difference": true
+}

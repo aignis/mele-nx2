@@ -1,0 +1,50 @@
+{
+  "menu_log_sha256": "507ff1e69a93db3294bd453f41e4414f4710782ce96cec025e9c95146fe466f7",
+  "menu_log": "/home/icasula/e4-t185-ftp-logs-20261125/6e832c96e91df55bd04ebda9fcae1e87/t8-upstream.log",
+  "counts": {
+    "graphics": {
+      "menu_logged": 52,
+      "catalog": 36,
+      "raw_hash_intersection": 35,
+      "menu_hashes_absent": [
+        "0x1f63b7524e431625",
+        "0x216ccd1d67fa2d42",
+        "0x2e5477bb006a9792",
+        "0x3d5d3ac577b6bb06",
+        "0x5b9737515549a70",
+        "0x60fa9a02186407ad",
+        "0x664a6385eceedae1",
+        "0x6e8c4f0023550df",
+        "0x845d10c50965a9ad",
+        "0x8ab4094c073978f0",
+        "0x9977f04e96b86592",
+        "0xa333802739a5cbad",
+        "0xa51b50e925753ef6",
+        "0xaf8a837aaef94435",
+        "0xc3ed110cdaf69dd5",
+        "0xd4318cc95879963",
+        "0xe25d7109ebd9bf9a"
+      ],
+      "pc_hashes_absent": [
+        "0x14df9f8853baf9c4"
+      ]
+    },
+    "compute": {
+      "menu_logged": 16,
+      "catalog": 9,
+      "raw_hash_intersection": 9,
+      "menu_hashes_absent": [
+        "0x322339c7af0",
+        "0x507fb68ec32",
+        "0x53f935815df",
+        "0x6fe27721a1d",
+        "0x91f8215bf8f",
+        "0x93237d1c157",
+        "0x932923548f1"
+      ],
+      "pc_hashes_absent": []
+    }
+  },
+  "covers_menu": false,
+  "caveat": "Raw hash intersection is diagnostic only: shader profile, translator/layout and permutation ordering may differ across PC and Switch. Count differences are not proof of exact missing semantic states."
+}
