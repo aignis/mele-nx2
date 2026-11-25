@@ -1,0 +1,138 @@
+{
+  "base": "313d3753",
+  "control_origin": "f516b470",
+  "scope": "native Vulkan fixture, real19 fast-libc prefix, actual upstream SlotVector; modeled retirement, CP mutex and artificial allocation budget; NOT full BufferCache or guest execution",
+  "runs": [
+    {
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "injected_budget": 16777216,
+      "fixture_peak_bytes": 16777216,
+      "budget_denial_before_free": true,
+      "vkFreeMemory_returned_bytes": 8388608,
+      "reservation_after_free": true,
+      "last_use_fence_signaled": true,
+      "gpu_completed_copies": 3,
+      "real_writer_completes_with_cp_mutex_held": true,
+      "partial_reload_mismatched_bytes": 64,
+      "same_guest_address_reload_after_publication_pass": true,
+      "fixture_final_live_bytes": 0,
+      "production_gc_enabled": false,
+      "production_reclaimed_bytes": 0
+    },
+    {
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "injected_budget": 16777216,
+      "fixture_peak_bytes": 16777216,
+      "budget_denial_before_free": true,
+      "vkFreeMemory_returned_bytes": 8388608,
+      "reservation_after_free": true,
+      "last_use_fence_signaled": true,
+      "gpu_completed_copies": 3,
+      "real_writer_completes_with_cp_mutex_held": true,
+      "partial_reload_mismatched_bytes": 64,
+      "same_guest_address_reload_after_publication_pass": true,
+      "fixture_final_live_bytes": 0,
+      "production_gc_enabled": false,
+      "production_reclaimed_bytes": 0
+    },
+    {
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "injected_budget": 16777216,
+      "fixture_peak_bytes": 16777216,
+      "budget_denial_before_free": true,
+      "vkFreeMemory_returned_bytes": 8388608,
+      "reservation_after_free": true,
+      "last_use_fence_signaled": true,
+      "gpu_completed_copies": 3,
+      "real_writer_completes_with_cp_mutex_held": true,
+      "partial_reload_mismatched_bytes": 64,
+      "same_guest_address_reload_after_publication_pass": true,
+      "fixture_final_live_bytes": 0,
+      "production_gc_enabled": false,
+      "production_reclaimed_bytes": 0
+    },
+    {
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "injected_budget": 16777216,
+      "fixture_peak_bytes": 16777216,
+      "budget_denial_before_free": true,
+      "vkFreeMemory_returned_bytes": 8388608,
+      "reservation_after_free": true,
+      "last_use_fence_signaled": true,
+      "gpu_completed_copies": 3,
+      "real_writer_completes_with_cp_mutex_held": true,
+      "partial_reload_mismatched_bytes": 64,
+      "same_guest_address_reload_after_publication_pass": true,
+      "fixture_final_live_bytes": 0,
+      "production_gc_enabled": false,
+      "production_reclaimed_bytes": 0
+    },
+    {
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "injected_budget": 16777216,
+      "fixture_peak_bytes": 16777216,
+      "budget_denial_before_free": true,
+      "vkFreeMemory_returned_bytes": 8388608,
+      "reservation_after_free": true,
+      "last_use_fence_signaled": true,
+      "gpu_completed_copies": 3,
+      "real_writer_completes_with_cp_mutex_held": true,
+      "partial_reload_mismatched_bytes": 64,
+      "same_guest_address_reload_after_publication_pass": true,
+      "fixture_final_live_bytes": 0,
+      "production_gc_enabled": false,
+      "production_reclaimed_bytes": 0
+    }
+  ],
+  "inputs": {
+    "/home/icasula/e1-t221-gc-variant/runtime/switch/source/lift_fast_libc.c": "8c401aca06973b7f87dda4cffbf2f0891d2786c86dec401f4c342ae8b1168ca1",
+    "/home/icasula/e1-t221-gc-variant/runtime/switch/source/lift_threads.c": "b8387c304f3a5ef18bf25702a3862dc4d0e99c05dcea1786a57d8e7994a00eb3",
+    "/home/icasula/e1-t221-gc-variant/renderer/switch_videocore/abi/backend.cpp": "616188863bb0df698b7267f928779746930084873d75f815e4f65a7cd3e79d64",
+    "/home/icasula/e1-t221-gc-variant/renderer/switch_videocore/include/t8_guest_memory.h": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+    "/home/icasula/e1-t221-gc-variant/renderer/switch_videocore/include/t8_invalidation_queue.h": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8",
+    "/home/icasula/e1-t221-gc-variant/tests/t221_gc_variant/vulkan.cpp": "fef3d7c1e4ab616b245aef471eb9e56f659426e9033079d782c0f9f7ec153555",
+    "/home/icasula/e1-t221-gc-variant/tests/t221_gc_variant/t210_run.py": "706c3c16ab8898dd0257ed60c42e4c557898a2a83932a81bdbb25b5041cb8976",
+    "/home/icasula/e3-t5-f952-20261123/upstream/src/common/slot_vector.h": "42f48c2061a1be895173b742876a2bdcf1a40a86c00a329e48079dc7f60a3553"
+  },
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "build": [
+    "g++",
+    "-std=c++20",
+    "-O2",
+    "-pthread",
+    "-D__SWITCH__",
+    "-I/home/icasula/e1-t221-gc-variant/renderer/switch_videocore/include",
+    "/home/icasula/e1-t221-gc-variant/tests/t221_gc_variant/vulkan.cpp",
+    "/home/icasula/e1-t221-evidence/t210/writers.o",
+    "-Wl,--wrap=memmove",
+    "-lvulkan",
+    "-o",
+    "/home/icasula/e1-t221-evidence/vulkan"
+  ],
+  "t210": {
+    "base": "313d3753",
+    "scope": "actual unmodified writer prefix and19 headers; paused memcpy model; not a Vulkan eviction test",
+    "results": {
+      "two_writers_active_queue_empty": true,
+      "one_completion_drained_other_active": true,
+      "post_copy_notifications": 2,
+      "final_content_integrity": true,
+      "mapped_interval_has_no_lifetime_identity": true,
+      "session_only_changes_on_open": true,
+      "safe_eviction_enabled": false,
+      "reclaimed_bytes": 0
+    },
+    "inputs": {
+      "/home/icasula/e1-t221-gc-variant/runtime/switch/source/lift_fast_libc.c": "8c401aca06973b7f87dda4cffbf2f0891d2786c86dec401f4c342ae8b1168ca1",
+      "/home/icasula/e1-t221-gc-variant/runtime/switch/source/lift_videocore_invalidate.h": "7b69a42b3fc9a4cd926f7c1cbc37f43dc68cd12e52e5e06b53888fe663d2bc45",
+      "/home/icasula/e1-t221-gc-variant/renderer/switch_videocore/include/t8_invalidation_queue.h": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8",
+      "/home/icasula/e1-t221-gc-variant/renderer/switch_videocore/include/t8_guest_memory.h": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+      "/home/icasula/e3-t5-f952-20261123/upstream/src/common/slot_vector.h": "42f48c2061a1be895173b742876a2bdcf1a40a86c00a329e48079dc7f60a3553"
+    },
+    "slot_aba": {
+      "same_slot_address_size_different_lifetime": true,
+      "scope": "actual SlotVector, modeled payload; no live cache bug claimed"
+    },
+    "executable_sha256": "32820c02000bc6b4e1f281f909e1a7e6d91dfe204b6c47149bfdd76aef2c0bff"
+  }
+}

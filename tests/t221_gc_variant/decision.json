@@ -1,0 +1,118 @@
+{
+  "task": "T221",
+  "base": "313d3753",
+  "status": "BLOCKED_FOR_NRO",
+  "production_changes": false,
+  "scope": "Diagnostic tests only. This does NOT implement a safe GC variant or run full19 BufferCache, VMA, game, QEMU or Switch. No production bytes reclaimed.",
+  "precedents": {
+    "T197": "only demonstrably clean buffers; invalidate BDA/tracking; physical release after GPU completion; writers and address reuse remain prerequisites",
+    "T199": "last submission using buffer <= completed submission, including merge copy; GC age alone insufficient; active/pending/freed separate; no exemption for guest/GPU writers"
+  },
+  "results": {
+    "native_vulkan_repetitions": 5,
+    "fixture_budget_bytes": 16777216,
+    "fixture_freed_bytes_per_run": 8388608,
+    "fixture_reserved_after_free": true,
+    "budget_denial": "injected limit before vkAllocateMemory, NOT driver OOM and NOT measured19 allocation failure",
+    "last_gpu_use": "vkCmdCopyBuffer followed by vkWaitForFences and vkGetFenceStatus before destroy/free",
+    "negative_control": "unmodified real19 fast-libc prefix linked with intercepted two-stage memmove; queue empty at half write. Modeled CP mutex cannot stop writer. Forced same-address reload sees 64 old and64 new bytes. After completion and invalidation, forced reload has all128 expected bytes. No concurrent unsynchronized CPU accesses in fixture.",
+    "T210": "actual19 queue/mapping headers and real fast-libc prefix repeated, two active writers then one active after draining first notification; actual upstream SlotVector reuse same ID/address/size. Slot payload is modeled.",
+    "safe_production_reclaimed_bytes": 0
+  },
+  "blocking_access": "runtime/switch/source/lift_fast_libc.c:18 memmove(guest+dst,guest+src,n), before lift_vc_invalidate_checked. No pre-write lease or global pause; accepted invalidation only takes queue mutex after the stores. CP api_mutex does not cover this writer. A reload/clean check during this interval cannot certify writer exclusion.",
+  "other_blockers": [
+    "Mapped() knows arena membership only, not malloc/unmap/remap lifetime; no retained allocation generation to revalidate.",
+    "SlotId is an index reused on erase/insert; candidate ID/address/size tuple cannot prove same buffer lifetime.",
+    "Full queue may acquire api_mutex after completion. Waiting for a writer while holding api_mutex could deadlock on overflow; an actual future lease must not wait under that lock. Fixture does NOT test this overflow path.",
+    "GPU last use must include unsubmitted commands, active bindings, BDA/DMA and merge copies; fixture covers only its own submitted copies.",
+    "CPU dirty/scanner state must force new allocation upload; GPU-modified and overlap/union/currently bound candidates must be excluded."
+  ],
+  "writer_coverage_required": [
+    "lifted scalar/vector/atomic guest stores",
+    "fast-libc memcpy/memmove/memset",
+    "HLE outputs (pad, IO, IME, heap, threads, callbacks)",
+    "asynchronous IO/FIOS and service writers",
+    "allocator/unmap/remap lifetime changes",
+    "GPU/CP DMA, dirty ranges, pending commands and bindings"
+  ],
+  "sources": [
+    {
+      "file": "runtime/switch/source/lift_fast_libc.c",
+      "sha256": "8c401aca06973b7f87dda4cffbf2f0891d2786c86dec401f4c342ae8b1168ca1",
+      "accesses": [
+        {
+          "line": 18,
+          "text": "    memmove(guest+dst,guest+src,(size_t)n); lift_vc_invalidate_checked(dst,n); return dst;"
+        },
+        {
+          "line": 25,
+          "text": "    memset(guest+dst,(uint8_t)byte,(size_t)n); lift_vc_invalidate_checked(dst,n); return dst;"
+        }
+      ]
+    },
+    {
+      "file": "runtime/switch/source/lift_heap.c",
+      "sha256": "037168a9749e6e7d9811538332d44bd44020fcfb5e2c8f15010f3a34bf9b6de0",
+      "accesses": [
+        {
+          "line": 212,
+          "text": "            memcpy(guest + np, guest + p0, old < p1 ? old : p1);"
+        }
+      ]
+    },
+    {
+      "file": "runtime/switch/source/lift_hle_io.c",
+      "sha256": "80442ef8aee27ae80875b88ecb2ad58f16848fc9099e820ec52903426df8c15b",
+      "accesses": [
+        {
+          "line": 470,
+          "text": "        memcpy(guest + ime.buffer, ime.text, 2ull * (length + 1));"
+        }
+      ]
+    },
+    {
+      "file": "runtime/switch/source/lift_threads.c",
+      "sha256": "b8387c304f3a5ef18bf25702a3862dc4d0e99c05dcea1786a57d8e7994a00eb3",
+      "accesses": [
+        {
+          "line": 212,
+          "text": "void lift_hle_enter(void) { native_progress(\"hle\");if(lift_preemptive_mode){native_backoff_rounds=0;lift_native_spin_left=64;} int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }"
+        },
+        {
+          "line": 858,
+          "text": " if(getparam || getsched || getprio){uint64_t ptr=getsched?rdx:rsi;if(!meta_range(ptr,4)){*out=error;goto done;}memcpy(guest+ptr,priority,4);}"
+        }
+      ]
+    },
+    {
+      "file": "renderer/switch_videocore/abi/backend.cpp",
+      "sha256": "616188863bb0df698b7267f928779746930084873d75f815e4f65a7cd3e79d64",
+      "accesses": [
+        {
+          "line": 158,
+          "text": "std::mutex api_mutex;"
+        },
+        {
+          "line": 359,
+          "text": " const auto result=invalidations.Push(address,size);"
+        },
+        {
+          "line": 264,
+          "text": "  T8::mapped={{Core::MemoryManager::ManagedMinimum,guest_size}};T8::captured.clear();"
+        }
+      ]
+    },
+    {
+      "file": "renderer/switch_videocore/include/t8_guest_memory.h",
+      "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+      "accesses": []
+    },
+    {
+      "file": "renderer/switch_videocore/include/t8_invalidation_queue.h",
+      "sha256": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8",
+      "accesses": []
+    }
+  ],
+  "reproduce": "python3 tests/t221_gc_variant/run.py --out /home/icasula/e1-t221-repeat-NEW --upstream /home/icasula/e3-t5-f952-20261123/upstream",
+  "E2": "Do not compose an enabled GC NRO from this commit. Keep19 unchanged. Reopen composition only after an all-producer exclusion/lifetime contract passes real cache pressure/content tests (including19 A/B), five-seed bank, artifact gates and review. This fixture alone is not the bank or a production memory recovery proof."
+}
