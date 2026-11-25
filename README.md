@@ -105,8 +105,12 @@ or fix its cause. Final NRO/ELF `check_nro`, ISA (zero prohibited instructions; 
 observations matching 14), and the three objects' final-map/symbol checks passed.
 T160's brief production-entry fixture is reused with matching production sources:
 two normal starts and seven individually injected failures passed. Its platform/filesystem
-seams are Linux fixtures; **Horizon startup remains pending**. No five-seed bank was run.
-FTP transfer/readback and a physical console test are pending E4 and the user.
+seams are Linux fixtures. No five-seed bank was run.
+**FTP verified (T162):** complete readback of `/switch/15-ME1-14-boot-trace.nro` on
+25 November 2026 at 20:04:46 UTC matched all 182,014,008 bytes and the exact SHA-256
+listed above; build 14 was preserved.
+**Physical Switch 2 test:** closes immediately on opening, with no visible warning.
+Successful Horizon startup is not validated; the cause remains pending diagnosis in T166.
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/b2ae3ab3731369c84c0ae6b2fc5c09a06f5e3e91/tests/t161_nro15/evidence/delivery.json).
 
 ## What the analysis phase produced
