@@ -3,10 +3,14 @@
 import argparse,csv,fcntl,hashlib,json,os,re,signal,socket,subprocess,time,statistics
 from pathlib import Path
 from protocol import Lines,Progress
+import capture
 ROOT=Path(__file__).resolve().parents[2];GDB='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gdb'
-p=argparse.ArgumentParser();p.add_argument('--build',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--variant',default='09');p.add_argument('--seeds',default='101,202,303,404,505');p.add_argument('--cpus',default='0,1');p.add_argument('--budget',type=int,default=1400);p.add_argument('--stall',type=int,default=120);p.add_argument('--hang-at',type=int,default=0);p.add_argument('--native-threads',action='store_true');p.add_argument('--baseline',type=Path);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--build',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--variant',default='09');p.add_argument('--seeds',default='101,202,303,404,505');p.add_argument('--cpus',default='0,1');p.add_argument('--budget',type=int,default=1400);p.add_argument('--stall',type=int,default=120);p.add_argument('--hang-at',type=int,default=0);p.add_argument('--native-threads',action='store_true');p.add_argument('--baseline',type=Path);p.add_argument('--retry-failed-result',type=Path);p.add_argument('--owner',default='E2 T84');a=p.parse_args()
 assert a.stall==120,'T84 production watchdog is fixed at 120 seconds';seeds=[int(x,0) for x in a.seeds.split(',')];assert len(set(seeds))==len(seeds)
-if not a.hang_at:assert len(seeds)>=5,'at least five seeds per variant'
+if not a.hang_at and not a.retry_failed_result:assert len(seeds)>=5,'at least five seeds per variant'
+retry=None
+if a.retry_failed_result:
+ retry=json.loads(a.retry_failed_result.read_text());assert retry['status']=='FAIL' and not retry['stacks_saved_before_termination'] and seeds==[retry['seed']],'RETRY_REQUIRES_ONE_ORIGINAL_CAPTURE_FAILURE'
 a.out.mkdir(parents=True,exist_ok=False)
 def save(p,x):p.write_text(json.dumps(x,indent=2)+'\n')
 def sha(p):
@@ -24,8 +28,11 @@ def qemus():
  return rows
 cpus=[int(x) for x in a.cpus.split(',')];assert set(cpus)<=os.sched_getaffinity(0)
 build=json.loads(a.build.read_text());binary=Path(build['binary']);image=Path(build['image']);assert sha(binary)==build['binary_sha256'] and sha(image)==build['image_sha256']
+if retry:
+ assert retry['binary_sha256']==build['binary_sha256'],'RETRY_CANDIDATE_MISMATCH'
+ save(a.out/'retry-of.json',dict(path=str(a.retry_failed_result),sha256=sha(a.retry_failed_result),original_status=retry['status'],original_result=retry,scope='Single affected seed diagnostic retry; not the five-seed battery; original FAIL immutable'))
 lock=open('/home/icasula/qemu-bank.lock','a+');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);assert not qemus(),'QEMU_BUSY'
-lock.seek(0);lock.truncate();json.dump({'owner':'E2 T84','pid':os.getpid(),'output':str(a.out),'seeds':seeds},lock);lock.flush();save(a.out/'reservation.json',{'owner':'E2 T84','pid':os.getpid(),'lock':'/home/icasula/qemu-bank.lock','sequential':True,'initial_qemu_pids':qemus()})
+lock.seek(0);lock.truncate();json.dump({'owner':a.owner,'exclusive':True,'pid':os.getpid(),'output':str(a.out),'seeds':seeds},lock);lock.flush();save(a.out/'reservation.json',{'owner':a.owner,'exclusive':True,'pid':os.getpid(),'lock':'/home/icasula/qemu-bank.lock','sequential':True,'initial_qemu_pids':qemus()})
 results=[]
 for seed in seeds:
  case=a.out/str(seed);case.mkdir();env={'ME1_ENTRY':'0x80','ME1_YIELD_QUOTA':'4096','ME1_HLE_LIMIT':'0','ME1_STOP_AT_PLACEHOLDER':'0','ME1_HEAP_ALLOC':'1','ME1_RENDER_STATS':'0','ME1_SAMPLE_MS':'1000','ME1_CROSS_PERIODIC':'1','ME1_FAST_HLE':'1','ME1_FAST_TIER2':'0','ME1_GUEST_IMAGE':str(image),'T84_SEED':str(seed),'T84_HANG_AT':str(a.hang_at)}
@@ -33,10 +40,10 @@ for seed in seeds:
  with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
  cmd=['taskset','-c',a.cpus,'qemu-aarch64-static','-cpu','max','-g',str(port)]
  for k,v in env.items():cmd+=['-E',k+'='+v]
- cmd+=[str(binary)];save(case/'command.json',{'variant':a.variant,'seed':seed,'binary_sha256':build['binary_sha256'],'reference_sha256':build['reference_sha256'],'image_sha256':build['image_sha256'],'command':cmd,'cpus':cpus,'watchdog_seconds':a.stall,'build_manifest_sha256':sha(a.build),'runner_sha256':sha(Path(__file__)),'protocol_sha256':sha(ROOT/'tests/t84_qemu/protocol.py'),'stack_script_sha256':sha(ROOT/'tests/t84_qemu/fibers.gdb')})
+ cmd+=[str(binary)];save(case/'command.json',{'variant':a.variant,'seed':seed,'binary_sha256':build['binary_sha256'],'reference_sha256':build['reference_sha256'],'image_sha256':build['image_sha256'],'command':cmd,'cpus':cpus,'watchdog_seconds':a.stall,'build_manifest_sha256':sha(a.build),'runner_sha256':sha(Path(__file__)),'protocol_sha256':sha(ROOT/'tests/t84_qemu/protocol.py'),'stack_script_sha256':sha(ROOT/'tests/t84_qemu/fibers.gdb'),'capture_helper_sha256':sha(ROOT/'tests/t84_qemu/capture.py')})
  with (case/'qemu.log').open('w') as log,(case/'stacks.log').open('w') as stacks,(case/'cpu-threads.jsonl').open('w') as cpuout:
   child=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,cwd=case);save(case/'pids.json',{'qemu':child.pid,'runner':os.getpid()});time.sleep(.3)
-  dbgcmd=[GDB,'-q','-batch',str(binary),'-ex','set pagination off','-ex','set confirm off','-ex','set print elements 24','-ex','handle SIGALRM nostop noprint pass','-ex','handle SIGPIPE nostop noprint pass','-ex','handle SIGINT stop print nopass','-ex','target remote 127.0.0.1:'+str(port),'-ex','continue','-ex','info threads','-ex','thread apply all bt full 48','-ex','source '+str(ROOT/'tests/t84_qemu/fibers.gdb'),'-ex','detach'];save(case/'debugger-command.json',dbgcmd)
+  dbgcmd=[GDB,'-q','-batch',str(binary),'-ex','set pagination off','-ex','set confirm off','-ex','set print elements 24','-ex','handle SIGALRM nostop noprint pass','-ex','handle SIGPIPE nostop noprint pass','-ex','handle SIGINT stop print nopass','-ex','target remote 127.0.0.1:'+str(port),'-ex','continue',*[item for command in capture.commands(ROOT/'tests/t84_qemu/fibers.gdb') for item in ['-ex',command]]];save(case/'debugger-command.json',dbgcmd)
   debugger=subprocess.Popen(dbgcmd,stdout=stacks,stderr=subprocess.STDOUT,start_new_session=True);start=time.monotonic();last_progress=start;watch=Progress(start);lines=Lines();offset=0;ime=None;reason=None;roles={};maxblocks=maxflips=0;conflicts=[];next_report=start+60
   try:
    while child.poll() is None:
@@ -65,13 +72,10 @@ for seed in seeds:
    # Signal QEMU, not noninteractive GDB: user-mode QEMU reports this
    # stop to its connected debugger. GDB suppresses delivery to host_stop;
    # queued backtraces and fiber commands finish BEFORE termination.
-   capture_start=time.monotonic()
-   if debugger.poll() is None and child.poll() is None:os.kill(child.pid,signal.SIGINT)
-   try:debugger.wait(timeout=25)
-   except subprocess.TimeoutExpired:os.killpg(debugger.pid,signal.SIGKILL);debugger.wait()
-   capture_end=time.monotonic();stacks.flush();stacktext=(case/'stacks.log').read_text(errors='replace');stack_ok=debugger.returncode==0 and '#0' in stacktext and 'T84_STACK_CAPTURE_COMPLETE' in stacktext
-   save(case/'pretermination.json',{'seed':seed,'reason':reason,'stacks_saved_before_termination':stack_ok,'gdb_rc':debugger.returncode,'capture_start':capture_start,'capture_end':capture_end,'qemu_still_alive':child.poll() is None,'guest_roles':roles,'last_progress_age':time.monotonic()-last_progress})
-   terminated_at=time.monotonic();controlled_kill=child.poll() is None
+   captured=capture.finish(debugger,child,stacks,case/'stacks.log');save(case/'capture.json',captured)
+   capture_start=captured['capture_start'];capture_end=captured['capture_end'];stack_ok=captured['complete']
+   save(case/'pretermination.json',{'seed':seed,'reason':reason,'stacks_saved_before_termination':stack_ok,'gdb_rc':debugger.returncode,'capture_start':capture_start,'capture_end':capture_end,'qemu_still_alive':child.poll() is None,'stacks_fsynced':captured['stacks_fsynced'],'captured_threads':captured['captured_threads'],'guest_roles':roles,'last_progress_age':time.monotonic()-last_progress})
+   terminated_at=time.monotonic();save(case/'termination-order.json',{'capture_fsync_finished':capture_end,'termination_signal_after':terminated_at,'complete_before_termination':stack_ok and capture_end<=terminated_at});controlled_kill=child.poll() is None
    # End an observed IME/stall without depending on the guest's SIGINT handler:
    # a detached QEMU gdbstub can retain its SIGINT pass mask. This intentional
    # SIGKILL is separately labeled and never classified as a guest crash.
@@ -86,7 +90,7 @@ for seed in seeds:
  result={'variant':a.variant,'seed':seed,'status':'PASS' if passed else 'FAIL','injected_hang_control_pass':bool(negative),'ime_seconds':ime,'stop':reason,'seconds':time.monotonic()-start,'returncode':rc,'termination':'controlled_SIGKILL_after_capture' if controlled_kill else 'unexpected_process_exit','flips':maxflips,'guest_blocks':maxblocks,'crashes':errors,'guest_thread_cpu_roles':guest_roles,'stacks_saved_before_termination':stack_ok,'conflicting_pids':conflicts,'binary_sha256':build['binary_sha256'],'log_sha256':sha(case/'qemu.log'),'stacks_sha256':sha(case/'stacks.log'),'cpu_samples_sha256':sha(case/'cpu-threads.jsonl'),'perturbations':len(re.findall(r'T84_PERTURB ',text))};save(case/'result.json',result);results.append(result);save(a.out/'results.json',results);print(json.dumps(result),flush=True)
  # Stop at a failure; preserve its seed, stacks and progress evidence for diagnosis.
  if not passed and not negative:break
-summary={'cpus':cpus,'binary_sha256':build['binary_sha256'],'image_sha256':build['image_sha256'],'native_threads':a.native_threads,'variant':a.variant,'status':'PASS' if len(results)==len(seeds) and all(x['status']=='PASS' for x in results) else ('NEGATIVE_CONTROL_PASS' if a.hang_at and all(x['injected_hang_control_pass'] for x in results) else 'FAIL'),'planned_seeds':seeds,'completed':len(results),'ime_passes':sum(x['status']=='PASS' for x in results),'results':results,'scope':'AArch64 CPU/runtime + VC mock, real 466-object guest; not renderer/NVK/Horizon affinity or menu FPS.'}
+summary={'cpus':cpus,'binary_sha256':build['binary_sha256'],'image_sha256':build['image_sha256'],'native_threads':a.native_threads,'variant':a.variant,'status':'PASS' if len(results)==len(seeds) and all(x['status']=='PASS' for x in results) else ('NEGATIVE_CONTROL_PASS' if a.hang_at and all(x['injected_hang_control_pass'] for x in results) else 'FAIL'),'planned_seeds':seeds,'completed':len(results),'ime_passes':sum(x['status']=='PASS' for x in results),'results':results,'diagnostic_retry':bool(retry),'scope':'AArch64 CPU/runtime + VC mock, real 466-object guest; not renderer/NVK/Horizon affinity or menu FPS.'}
 if a.baseline:
  base=json.loads(a.baseline.read_text());assert base['variant']=='09' and base['status']=='PASS' and base['ime_passes']>=5;assert base['cpus']==cpus and base['image_sha256']==build['image_sha256'];assert set(base['planned_seeds'])==set(seeds);byseed={x['seed']:x for x in base['results']};summary['comparison_to_09']=[{'seed':x['seed'],'ime_delta_seconds':x['ime_seconds']-byseed[x['seed']]['ime_seconds'] if x['ime_seconds'] is not None and byseed[x['seed']]['ime_seconds'] is not None else None,'flip_delta':x['flips']-byseed[x['seed']]['flips'],'crash_delta':{k:x['crashes'][k]-byseed[x['seed']]['crashes'].get(k,0) for k in x['crashes']},'status':x['status'],'baseline_status':byseed[x['seed']]['status']} for x in results]
 save(a.out/'summary.json',summary);print('BATCH',summary['status'],flush=True);raise SystemExit(0 if summary['status'] in ['PASS','NEGATIVE_CONTROL_PASS'] else 1)
