@@ -10,7 +10,7 @@
 
 static char session_path[512], session_extra_path[512], session_build[33], session_run[33];
 static int session_active, session_log_fd = -1;
-static char session_dir[384];
+static char session_dir[384], reserved_partial_path[512];
 static int emergency_fd=-1, fatal_fd=-1, partial_fd=-1;
 static int telemetry_fd = -1, telemetry_errno;
 static uint64_t telemetry_seq, telemetry_tick;
@@ -175,6 +175,16 @@ static int session_line(const char *kind, int fd) {
     return n>0 && (size_t)n<sizeof line && session_write_all(fd,line,(size_t)n);
 }
 static int session_path_line(const char *path, const char *kind) {
+    /* Diagnostic15 on Horizon rejected the second writable open while the
+     * reserved fd was live. RUN_BEGIN and RUN_END belong to that fd; retain
+     * it for subsequent marks instead of reopening (or closing) the file. */
+    if(partial_fd>=0 && !strcmp(path,reserved_partial_path)) {
+        if(boot_observing)lift_session_boot_trace("begin.reuse",partial_fd,0,path);
+        int ok=session_line(kind,partial_fd);
+        int rc=fsync(partial_fd);
+        if(boot_observing)lift_session_boot_trace("begin.fsync",rc,rc?errno:0,path);
+        return ok && rc==0;
+    }
     if(boot_observing)lift_session_boot_trace("begin.open.enter",0,0,path);
     int fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
     if(boot_observing)lift_session_boot_trace("begin.open",fd,fd<0?errno:0,path);
@@ -323,10 +333,11 @@ int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t 
  lift_session_boot_trace("reserve.partial.enter",0,0,path);
  partial_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);
  lift_session_boot_trace("reserve.partial",partial_fd,partial_fd<0?errno:0,path);if(partial_fd<0)goto fail;
+ strcpy(reserved_partial_path,path);
  lift_session_boot_trace("reserve.start.enter",0,0,path);
  if(!lift_session_start(path,build,a,b))goto fail;
  if(!session_line("RUN_BEGIN",emergency_fd)||fsync(emergency_fd)||!session_line("RUN_BEGIN",fatal_fd)||fsync(fatal_fd))goto fail;
  (void)lift_session_mark("session_reserved");lift_session_boot_trace("reserve.complete",1,0,path);return 1;
 fail:
- {int saved=errno;lift_session_boot_trace("reserve.fail",0,saved,path);if(emergency_fd>=0)close(emergency_fd);if(fatal_fd>=0)close(fatal_fd);if(partial_fd>=0)close(partial_fd);emergency_fd=fatal_fd=partial_fd=-1;session_active=0;session_dir[0]=0;errno=saved;return 0;}
+ {int saved=errno;lift_session_boot_trace("reserve.fail",0,saved,path);if(emergency_fd>=0)close(emergency_fd);if(fatal_fd>=0)close(fatal_fd);if(partial_fd>=0)close(partial_fd);emergency_fd=fatal_fd=partial_fd=-1;session_active=0;session_dir[0]=0;reserved_partial_path[0]=0;errno=saved;return 0;}
 }

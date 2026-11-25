@@ -41,6 +41,9 @@ int __wrap_close(int fd){
 #include <stdarg.h>
 extern int __real_open(const char *,int,...);
 int test_real_open(const char *path,int flags,...){
+ if(getenv("T166_EXCLUSIVE") && partial_fd>=0 && strstr(path,"session.partial") && !(flags&O_EXCL)) {
+  errno=EIO;return -1; /* model the second writer rejected on the physical 15 */
+ }
  int mode=0;if(flags&O_CREAT){va_list ap;va_start(ap,flags);mode=va_arg(ap,int);va_end(ap);}
  if(!strcmp(fault,"open")&&strstr(path,"session.partial")&&!(flags&O_EXCL)){errno=EACCES;return -1;}
  return __real_open(path,flags,mode);
