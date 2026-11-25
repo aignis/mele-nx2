@@ -48,16 +48,24 @@ elif sys.argv[1]=='deliver':
  # The newly executed branch build proves the same complete executable text.
  # Deploy the sealed prepared artifact so pending-artifact's FULL ELF and NRO SHA remain exact.
  dest=r/'dist'/(name+'.nro');destelf=r/'dist'/(name+'.elf')
- assert not dest.exists() and not destelf.exists(),'Do not overwrite an existing delivery'
- shutil.copy2(pending,dest);shutil.copy2(sealed_elf,destelf)
+ if dest.exists() or destelf.exists():
+  assert dest.exists() and destelf.exists() and sha(dest)==expected['nro_sha256'] and sha(destelf)==expected['elf_sha256'],'Never replace a different artifact'
+ else:
+  shutil.copy2(pending,dest);shutil.copy2(sealed_elf,destelf)
  assert sha(dest)==expected['nro_sha256'] and sha(destelf)==expected['elf_sha256']
- assert dest.read_bytes()[address:address+len(text)]==text,'NRO executable text differs from exact final ELF'
+ nro_text=dest.read_bytes()[address:address+len(text)]
+ assert address==0 and dest.read_bytes()[0x10:0x14]==b'NRO0'
+ # elf2nro fills the reserved 0x10..0x7f loader header, not executable instructions.
+ assert text[0x10:0x80]==bytes(0x70)
+ assert nro_text[:0x10]==text[:0x10] and nro_text[0x80:]==text[0x80:],'Executable payload differs outside NRO header'
+ header_diff=[i for i,(a,b) in enumerate(zip(text,nro_text)) if a!=b]
+ save('nro-elf-text-binding.json',{'status':'PASS','elf_text_sha256':hashlib.sha256(text).hexdigest(),'loader_header_range':[16,128],'header_difference_offsets':header_diff,'all_executable_payload_bytes_equal':True})
  run([sys.executable,'-B',r/'scripts/check_nro.py',dest,destelf],'final-check-nro')
  run([sys.executable,'-B',r/'scripts/t8b_audit_switch_tls.py',destelf,out/'final-isa.json','--require-clean'],'final-isa')
  for artifact in [dest,destelf]:assert expected['build_id'].encode() in artifact.read_bytes()
  qemu=(out/'reproduced/arm-test.log').read_text();assert all('PENDING_PHASE='+str(i)+' status=SMOKE_SAMPLES' in qemu for i in range(6)) and 'PENDING_LOGIC_PASS' in qemu
  for item in json.loads((out/'preserved-before.json').read_text()):assert sha(item['path'])==item['sha256'] and Path(item['path']).stat().st_size==item['bytes']
  current=git('rev-parse','HEAD').decode().strip()
- manifest={'status':'READY_FOR_SINGLE_REVIEW_BEFORE_FTP','task':'T39','branch':'e2/t39-pending-litmus','composition_commit':current,'integration_base':'ab88ece0305640303dcb19da4a7c520f876dd42a','probe_source':commit,'deployment_name':dest.name,'remote_path':'/switch/'+dest.name,'sd_log':'sdmc:/me1/multicore-litmus.log','ftp_log':'/me1/multicore-litmus.log','log_mode':'append; retain existing history and select matching RUN_BEGIN...RUN_END build ID','build_id':expected['build_id'],'nro':{'path':str(dest),'bytes':dest.stat().st_size,'sha256':sha(dest)},'elf':{'path':str(destelf),'bytes':destelf.stat().st_size,'sha256':sha(destelf)},'pending_artifact_exact_full_identity':True,'complete_text':{'address':address,'bytes':len(text),'sha256':hashlib.sha256(text).hexdigest(),'reproduced_text_identical':True,'exact_nro_elf_text_equal':True},'artifact_selection':'sealed pending artifact retained byte-for-byte; fresh build from exact branch probe passed host/QEMU and has identical complete .text; debug/build path ELF bytes may differ','gates':{'host_and_negative_controls':'PASS','ASan_UBSan':'PASS','persistence_and_error_controls':'PASS','QEMU_six_pending_phases':'PASS','check_nro':'PASS','ISA':'PASS','MRS_TPIDR_EL0':0},'hardware_run':'PENDING','scope':'Six short SMOKE phases; QEMU does not prove weak ARM memory ordering or Horizon. No game/renderer/GPU or 1e9 acceptance claim.','evidence_root':str(out),'previous_probe_and_game_nros_preserved':True}
+ manifest={'status':'READY_FOR_SINGLE_REVIEW_BEFORE_FTP','task':'T39','branch':'e2/t39-pending-litmus','composition_commit':current,'integration_base':'ab88ece0305640303dcb19da4a7c520f876dd42a','probe_source':commit,'deployment_name':dest.name,'remote_path':'/switch/'+dest.name,'sd_log':'sdmc:/me1/multicore-litmus.log','ftp_log':'/me1/multicore-litmus.log','log_mode':'append; retain existing history and select matching RUN_BEGIN...RUN_END build ID','build_id':expected['build_id'],'nro':{'path':str(dest),'bytes':dest.stat().st_size,'sha256':sha(dest)},'elf':{'path':str(destelf),'bytes':destelf.stat().st_size,'sha256':sha(destelf)},'pending_artifact_exact_full_identity':True,'complete_text':{'address':address,'bytes':len(text),'sha256':hashlib.sha256(text).hexdigest(),'reproduced_text_identical':True,'exact_nro_elf_executable_payload_equal':True,'loader_header_binding':'nro-elf-text-binding.json'},'artifact_selection':'sealed pending artifact retained byte-for-byte; fresh build from exact branch probe passed host/QEMU and has identical complete .text; debug/build path ELF bytes may differ','gates':{'host_and_negative_controls':'PASS','ASan_UBSan':'PASS','persistence_and_error_controls':'PASS','QEMU_six_pending_phases':'PASS','check_nro':'PASS','ISA':'PASS','MRS_TPIDR_EL0':0},'hardware_run':'PENDING','scope':'Six short SMOKE phases; QEMU does not prove weak ARM memory ordering or Horizon. No game/renderer/GPU or 1e9 acceptance claim.','evidence_root':str(out),'previous_probe_and_game_nros_preserved':True}
  save('delivery-manifest.json',manifest);(r/'dist'/(name+'.delivery.json')).write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps(manifest,indent=2),flush=True)
 else:raise SystemExit('expected test or deliver')
