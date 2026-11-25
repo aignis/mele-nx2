@@ -203,8 +203,14 @@ from 17 and cache diagnostics from 18 remain linked. The native extracted-produc
 fixture passed normal/stream-leap ranges, lifetime counters, driver OOM/no-driver-call
 cases and trace persistence across abort; platform/driver values there are simulated.
 No five-seed bank was run. **This candidate measures memory; preventive GC remains
-experimental and is not enabled by this change.** FTP verification and the physical
-Switch 2 test remain pending; the third-run allocation failure of 18 is not claimed fixed.
+experimental and is not enabled by this change.**
+**FTP verified (T201):** complete readback of `/switch/19-ME1-18-buffer-memory-reference.nro`
+on 25 November 2026 at 22:17:47 UTC matched all 182,026,296 bytes and the exact SHA-256
+listed above; build 18 was preserved.
+**Physical Switch 2 test (user report):** the logo-and-planet animation finished, then
+the game closed before the in-engine cinematic. The cause remains pending analysis of
+the corresponding build 19 session; the allocation failure recorded in build 18 must
+not be assumed to explain this closure.
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/313d3753c09c6774435b426213eb1847ab08fcd0/tests/t200_nro19/evidence/delivery.json).
 
 ## What the analysis phase produced
