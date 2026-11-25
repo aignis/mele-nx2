@@ -1,0 +1,4 @@
+RUN_BEGIN build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000024
+FAILURE schema=2 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000024 phase=tile_scratch operation=vmaCreateBuffer result_available=1 result=-1 size=4294963200 buffer_usage=51 buffer_flags=0 memory_usage=8 allocation_flags=0 required_flags=0 preferred_flags=0 requested_memory_type_bits=0 pool_present=0 memory_type=-1 memory_requirements_available=0
+FAILURE schema=1 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000024 phase=assert operation=upstream_assert result_available=0 result=-9223372036854775808 size=0 memory_type=-1 memory_type_bits=0
+FAILURE schema=1 build=0123456789abcdef0123456789abcdef run=00000000000000110000000000000024 phase=abort operation=abort result_available=0 result=-9223372036854775808 size=0 memory_type=-1 memory_type_bits=0
