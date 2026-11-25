@@ -1,0 +1,155 @@
+{
+  "task": "T203",
+  "base": "141739c4",
+  "inventory": {
+    "unique": 55076,
+    "stages": {
+      "VS": 1662,
+      "PS": 53400,
+      "CS": 14
+    },
+    "occurrences": 69425,
+    "present": 55072,
+    "absent": 4,
+    "footer_hash_conflicts": 1,
+    "captures": 49,
+    "capture_errors": 0,
+    "replay_unique": 55080,
+    "replay_not_on_disk": 8,
+    "scope": "two Orbis shader caches; capture memory presence does not prove execution",
+    "replay_references": 107,
+    "referenced": 100,
+    "unreferenced": 54976,
+    "replay_reference_errors": 45
+  },
+  "containers": [
+    {
+      "path": "/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1/BioGame/CookedOrbis/GlobalShaderCache-Orbis.bin",
+      "size": 740827,
+      "sha256": "a1a6cc4e8d69b1907aa2d864d407245cfb5cee7bc73a0a2844ef07051bed5af7",
+      "counts": {
+        "footers": 335,
+        "recovered": 335
+      }
+    },
+    {
+      "path": "/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1/BioGame/CookedOrbis/RefShaderCache-Orbis.xxx",
+      "size": 227812456,
+      "sha256": "94bd12c97eceaa13a03be9ede0fc3cdb8c3c5f8a8f8058a72940625957b637f8",
+      "counts": {
+        "footers": 69090,
+        "recovered": 69090
+      }
+    }
+  ],
+  "legacy_hash_length_pairs": 62483,
+  "translation": {
+    "expected": 55076,
+    "completed": 55076,
+    "translated": 54975,
+    "failed": 101,
+    "missing": 0,
+    "validated": 54975,
+    "valid": 54971,
+    "invalid": 4,
+    "compiler_sha256": "c1f44fc341fbad88642ab3886d4818545409d7d3254b191b842fe4e4dfc93058",
+    "validator_sha256": "20c5998a46f02310f56bf11be238c34d374bb50104b7ccf85bb909f9da883ff9",
+    "inventory_sha256": "d2ef1bbeae283812651f6601f5a3b50f3e2440723049bc58fe53b6939ac8f6a4",
+    "stages": {
+      "PS": {
+        "total": 53400,
+        "translated": 53299
+      },
+      "VS": {
+        "total": 1662,
+        "translated": 1662
+      },
+      "CS": {
+        "total": 14,
+        "translated": 14
+      }
+    }
+  },
+  "batches": {
+    "total": 56,
+    "successful": 56
+  },
+  "validation_failures": [
+    {
+      "i": 47,
+      "stage": "CS",
+      "diagnostic": "error: line 151: OpTypeArray Length <id> '30[%u32_id_0]' default value must be at least 1: found 0\n  %_arr_u32_id_u32_id_0 = OpTypeArray %u32_id %u32_id_0\n\n"
+    },
+    {
+      "i": 197,
+      "stage": "CS",
+      "diagnostic": "error: line 163: OpTypeArray Length <id> '34[%u32_id_0]' default value must be at least 1: found 0\n  %_arr_u32_id_u32_id_0 = OpTypeArray %u32_id %u32_id_0\n\n"
+    },
+    {
+      "i": 45,
+      "stage": "CS",
+      "diagnostic": "error: line 150: OpTypeArray Length <id> '30[%u32_id_0]' default value must be at least 1: found 0\n  %_arr_u32_id_u32_id_0 = OpTypeArray %u32_id %u32_id_0\n\n"
+    },
+    {
+      "i": 198,
+      "stage": "CS",
+      "diagnostic": "error: line 142: OpTypeArray Length <id> '30[%u32_id_0]' default value must be at least 1: found 0\n  %_arr_u32_id_u32_id_0 = OpTypeArray %u32_id %u32_id_0\n\n"
+    }
+  ],
+  "translation_failures": {
+    "recompiler: export.cpp:46 MaskFromExportFormat: Unreachable code! Unimplemented uncompressed export format 0": 101
+  },
+  "witness": {
+    "program": {
+      "i": 1,
+      "type": 0,
+      "stage": "PS",
+      "sha256": "5675eed211eb67786e5c91ab008328a07f7056772fd81d853e5434147549545d",
+      "length": 80,
+      "sources": [
+        {
+          "file_id": 0,
+          "code_offset": 16215,
+          "footer_offset": 16327,
+          "footer_version": 7,
+          "footer_word": 20545,
+          "footer_hash": "00000000ff19d9e9"
+        }
+      ],
+      "present_in_capture_memory": false,
+      "variant_status": "runtime_state_required",
+      "bytecode_aliases": [
+        "00000000ff19d9e9"
+      ],
+      "footer_versions": [
+        7
+      ]
+    },
+    "translation": {
+      "i": 1,
+      "type": 0,
+      "len": 80,
+      "hash": "ff19d9e9",
+      "stage": "PS",
+      "ok": true,
+      "err": "",
+      "log": "en=2 exp=4",
+      "missing": []
+    },
+    "validation": {
+      "ok": true,
+      "diagnostic": "",
+      "sha256": "4b77649b39a3027be7ae1f96f78bb238bf318471cc736d675cd38c14d50035df",
+      "path": "/home/icasula/e1-shader-prep-local/translated-final/batch-0000/spv/1.spv"
+    }
+  },
+  "controls": "5 synthetic format/PM4 tests; standalone CMake tool built with clang19",
+  "local_evidence": "/home/icasula/e1-shader-prep-local",
+  "nro_status": "Consumption contract defined in tools/shader_audit/offline.md; no NRO importer implemented",
+  "witness_recheck": {
+    "standalone_cmake_build": true,
+    "translation_exit": 0,
+    "spirv_val_exit": 0,
+    "exact_spirv_match": true
+  }
+}

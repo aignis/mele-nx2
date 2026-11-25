@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(me1_shader_audit LANGUAGES CXX C)
+set(GCN_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+set(GCN_BUILD_MSL OFF CACHE BOOL "" FORCE)
+add_subdirectory(../../third_party/shadps4_shader gcn)
+add_executable(shader_audit shader_audit.cpp)
+target_compile_features(shader_audit PRIVATE cxx_std_23)
+target_link_libraries(shader_audit PRIVATE gcn_recompiler)

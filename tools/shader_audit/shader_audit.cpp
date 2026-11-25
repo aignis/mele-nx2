@@ -108,6 +108,7 @@ int main(int argc, char** argv) {
             missing.clear(); errors.clear(); err.clear();
             if (!gcn_runtime_info_from_regs(regs.data(), regs.size(), hw, sw, &profile, &rt)) { err = "runtime info"; break; }
             rt.num_user_data = 16;
+            if (hw == GCN_HW_CS) for (auto& n : rt.cs.workgroup_size) n = 1; // synthetic, not recovered
             uint32_t ud[16]{};
             if (hw == GCN_HW_PS) {
                 const size_t base_at = at / exp_fmt.size();
@@ -126,7 +127,7 @@ int main(int argc, char** argv) {
             const gcn_status st = gcn_compile(&d, &sh, e, sizeof(e));
             ok = st == GCN_OK || st == GCN_ERR_MSL;
             if (!ok) err = e;
-            if (ok && sh && dump_dir && idx % 40 == 0) {   // every 40th translated shader: SPIR-V for spirv-val
+            if (ok && sh && dump_dir) {   // all translated programs: SPIR-V for spirv-val
                 size_t nw = 0; const uint32_t* w = gcn_shader_spirv(sh, &nw);
                 char path[512]; std::snprintf(path, sizeof path, "%s/%u.spv", dump_dir, idx);
                 if (FILE* f = w ? std::fopen(path, "wb") : nullptr) { std::fwrite(w, 4, nw, f); std::fclose(f); }
