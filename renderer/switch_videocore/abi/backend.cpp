@@ -275,6 +275,16 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
 #endif
   next->gpu=std::make_unique<AmdGpu::Liverpool>();next->gpu->ReserveCopyBufferSpace();next->gpu->SetVoPort(&next->port);
   next->instance=std::make_unique<Vulkan::Instance>(next->window,0,false,false);
+  {
+   const auto physical=next->instance->GetPhysicalDevice();
+   const auto props=physical.getProperties();
+   const auto families=physical.getQueueFamilyProperties();
+   const auto family=next->instance->GetGraphicsQueueFamilyIndex();
+   const auto bits=families.at(family).timestampValidBits;
+   std::fprintf(stderr,"T171_GPU_TIMING vendor=%u device=%u driver=%u queue=%u valid_bits=%u period_ns=%.9g supported=%u\n",
+    props.vendorID,props.deviceID,props.driverVersion,family,bits,props.limits.timestampPeriod,
+    bits && props.limits.timestampPeriod>0);
+  }
   next->scheduler=std::make_unique<Vulkan::Scheduler>(*next->instance);
   next->rasterizer=std::make_unique<Vulkan::Rasterizer>(*next->instance,*next->scheduler,next->gpu.get());
   next->swapchain=std::make_unique<Vulkan::Swapchain>(*next->instance,next->window);
@@ -407,7 +417,7 @@ extern "C" void lift_vc_shutdown(){
    }
   }
   catch(const std::exception& error){log_error("shutdown",error.what());}
-  if(shutdown.drain_completed) context.reset();
+  if(shutdown.drain_completed) {context.reset();T8::Cache::Report();}
  }
  if(!shutdown.resources_abandoned) clear_arena();
  } // release API before persistence/fatal exit

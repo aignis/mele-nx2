@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include <cstdint>
+#include <atomic>
 #include <cerrno>
 #include <cstdlib>
 #include <cstdio>
@@ -30,23 +31,53 @@ inline int Rename(const char* from,const char* to) {
 #endif
 struct Header { char identity[65]; unsigned char reserved[7]; uint64_t bytes; };
 inline Header MakeHeader(size_t bytes) { Header h{}; std::memcpy(h.identity,T8_CACHE_ID,65);h.bytes=bytes;return h; }
-inline bool Read(const std::filesystem::path& path,std::vector<unsigned char>& out) {
- out.clear();FILE* f=std::fopen(path.string().c_str(),"rb");if(!f)return false;
- Header h{};bool ok=std::fread(&h,1,sizeof(h),f)==sizeof(h);
- const auto expected=MakeHeader(0);
- ok=ok && !std::memcmp(h.identity,expected.identity,65) && h.bytes && h.bytes<=MaxBlob;
- if(ok){
-  ok=std::fseek(f,0,SEEK_END)==0;
-  const long total=std::ftell(f);
-  ok=ok && total>=0 && static_cast<uint64_t>(total)==sizeof(h)+h.bytes && std::fseek(f,sizeof(h),SEEK_SET)==0;
+enum class ReadStatus { Hit, Absent, Identity, Size, IoError };
+inline const char* StatusName(ReadStatus s) {
+ switch(s) {case ReadStatus::Hit:return "hit";case ReadStatus::Absent:return "absent";
+ case ReadStatus::Identity:return "identity";case ReadStatus::Size:return "size";default:return "io_error";}
+}
+inline std::atomic<uint64_t> read_counts[5]{}, read_bytes{}, write_ok{}, write_failed{};
+inline void Report() {
+ std::fprintf(stderr,"T171_CACHE hit=%llu absent=%llu identity=%llu size=%llu io_error=%llu read_bytes=%llu write_ok=%llu write_failed=%llu\n",
+ (unsigned long long)read_counts[0].load(),(unsigned long long)read_counts[1].load(),
+ (unsigned long long)read_counts[2].load(),(unsigned long long)read_counts[3].load(),
+ (unsigned long long)read_counts[4].load(),(unsigned long long)read_bytes.load(),
+ (unsigned long long)write_ok.load(),(unsigned long long)write_failed.load());
+}
+inline ReadStatus ReadDetailed(const std::filesystem::path& path,std::vector<unsigned char>& out) {
+ out.clear();FILE* f=std::fopen(path.string().c_str(),"rb");
+ ReadStatus status=ReadStatus::Hit;
+ if(!f)status=errno==ENOENT?ReadStatus::Absent:ReadStatus::IoError;
+ else {
+  Header h{};const auto got=std::fread(&h,1,sizeof(h),f);
+  if(got!=sizeof(h))status=std::ferror(f)?ReadStatus::IoError:ReadStatus::Size;
+  else if(std::memcmp(h.identity,T8_CACHE_ID,65))status=ReadStatus::Identity;
+  else if(!h.bytes || h.bytes>MaxBlob)status=ReadStatus::Size;
+  if(status==ReadStatus::Hit) {
+   if(std::fseek(f,0,SEEK_END))status=ReadStatus::IoError;
+   else {
+    const long total=std::ftell(f);
+    if(total<0)status=ReadStatus::IoError;
+    else if(static_cast<uint64_t>(total)!=sizeof(h)+h.bytes)status=ReadStatus::Size;
+    else if(std::fseek(f,sizeof(h),SEEK_SET))status=ReadStatus::IoError;
+   }
+  }
+  if(status==ReadStatus::Hit) {
+   out.resize(static_cast<size_t>(h.bytes));
+   if(std::fread(out.data(),1,out.size(),f)!=out.size())status=std::ferror(f)?ReadStatus::IoError:ReadStatus::Size;
+  }
+  if(std::fclose(f))status=ReadStatus::IoError;
  }
- if(ok){out.resize(static_cast<size_t>(h.bytes));ok=std::fread(out.data(),1,out.size(),f)==out.size() && !std::ferror(f);}
- if(std::fclose(f))ok=false;
- if(!ok)out.clear();
- return ok;
+ ++read_counts[static_cast<unsigned>(status)];
+ if(status==ReadStatus::Hit)read_bytes+=out.size();
+ else {out.clear();std::fprintf(stderr,"T171_CACHE_READ status=%s path=%s\n",StatusName(status),path.string().c_str());}
+ return status;
+}
+inline bool Read(const std::filesystem::path& path,std::vector<unsigned char>& out) {
+ return ReadDetailed(path,out)==ReadStatus::Hit;
 }
 // Destination is never removed. A filesystem unable to replace atomically keeps its old cache.
-inline bool Write(const std::filesystem::path& dst,const void* data,size_t bytes) {
+inline bool WriteImpl(const std::filesystem::path& dst,const void* data,size_t bytes) {
  if(!bytes || bytes>MaxBlob)return false;
  std::filesystem::path tmp; int fd=-1;
  for(unsigned n=0;n<100000;n++) {
@@ -86,6 +117,12 @@ inline bool Write(const std::filesystem::path& dst,const void* data,size_t bytes
   }
  }
  if(!ok){std::error_code ec;std::filesystem::remove(tmp,ec);}
+ return ok;
+}
+
+inline bool Write(const std::filesystem::path& dst,const void* data,size_t bytes) {
+ const bool ok=WriteImpl(dst,data,bytes);
+ if(ok)++write_ok;else {++write_failed;std::fprintf(stderr,"T171_CACHE_WRITE status=failed path=%s bytes=%zu\n",dst.string().c_str(),bytes);}
  return ok;
 }
 
