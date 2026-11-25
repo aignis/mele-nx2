@@ -473,15 +473,21 @@ void lift_perf_dump(void) {
 }
 #endif
 
+void lift_boot_debug(const char *text, size_t size) { svcOutputDebugString(text,size); }
+
 /* SD first (works without a PC).  sdmc: is normally mounted by libounce before main, so a failing
  * fsdevMountSdmc must NOT be treated as fatal: open first, mount only if the open fails, and fall
  * back to /switch/ in case the root is the problem.  Failures are reported with errno / Result. */
 void lift_log_open_sd(const char *path) {
     static int session_attempted;
     if (!__atomic_exchange_n(&session_attempted,1,__ATOMIC_ACQ_REL)) {
+        lift_session_boot_trace("sd.entropy.enter",0,0,path);
         uint64_t a=randomGet64(), b=randomGet64();
+        lift_session_boot_trace("sd.reserve.enter",0,0,path);
         if (!lift_session_reserve("sdmc:/me1/runs",LIFT_BUILD_ID,a,b)) {
-            (void)fsdevMountSdmc();
+            int saved=errno;lift_session_boot_trace("sd.reserve.failed",0,saved,path);
+            Result mount_rc=fsdevMountSdmc();
+            lift_session_boot_trace("sd.mount",mount_rc,0,path);
             if (!lift_session_reserve("sdmc:/me1/runs",LIFT_BUILD_ID,a,b))
                 {svcOutputDebugString("LIFT_SESSION_BEGIN_FAILED",25);abort();}
         }

@@ -8,6 +8,7 @@ extern "C" {
 #endif
 /* Production entry: mkdir reserves a never-reused build/run directory atomically.
  * Repeated entropy/clock values increment the full128-bit run identifier. */
+void lift_session_boot_trace(const char *operation, int64_t result, int error, const char *path);
 int lift_session_reserve(const char *root, const char *build_id, uint64_t a, uint64_t b);
 const char *lift_session_directory(void);
 int lift_session_path(char *out, size_t capacity, const char *name);
