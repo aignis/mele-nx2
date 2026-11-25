@@ -179,9 +179,13 @@ and audio crackling/popping. After confirming difficulty, the game crashed after
 approximately 15 seconds on the "Loading" screen.
 A third test passed "Loading", reached Shepard at the window, showed the title card,
 and crashed at the end of the logo-and-planet animation. This is a later failure point
-than the earlier closure during "Loading". The cause remains pending collection and
-review of the session logs; these observations do not establish console cache reuse or
-attribute either crash to a particular allocation or subsystem.
+than the earlier closure during "Loading". Recovered logs identify this third run as
+`bb666e34b5925b08dbd5c433e5d8f720` (build `371455b280fb4659b557c2c3e519b23d`).
+Its immediate failure is recorded: `vmaCreateBuffer` returned `-2`
+(`VK_ERROR_OUT_OF_DEVICE_MEMORY`) for a **51,773,440-byte** buffer request, followed by
+`upstream_assert` and `abort`. Why that allocation failed remains under investigation;
+the result alone does not establish total physical-memory exhaustion. The cause of the
+earlier crash during "Loading" remains **unknown**. Console cache reuse is not established.
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/141739c485f29545261988d3dfaafb9ce1d4dd9c/tests/t180_nro18/evidence/delivery.json).
 
 ## What the analysis phase produced
