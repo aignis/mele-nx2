@@ -1,0 +1,233 @@
+[
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-D__SWITCH__",
+      "-DLIFT_GFX=1",
+      "-DLIFT_VIDEOCORE",
+      "-DLIFT_NOLOG",
+      "-DME1_FAST_HLE=1",
+      "-DLIFT_NATIVE_2CORE",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_T73_SIX_CORE",
+      "-DME1_AUDIO",
+      "-DLIFT_TRACE_RING=0",
+      "-DLIFT_NAME=diagnostic160",
+      "-I/home/icasula/e1-t166-reuse-partial/runtime/switch/source",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/portlibs/switch2/include",
+      "-I/home/icasula/e1-t166-reuse-partial/runtime/bare",
+      "-c",
+      "/home/icasula/e1-t166-reuse-partial/runtime/switch/source/runtime_lift.c",
+      "-o",
+      "/home/icasula/e1-t166-baseline-b/main.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-D__SWITCH__",
+      "-DLIFT_GFX=1",
+      "-DLIFT_VIDEOCORE",
+      "-DLIFT_NOLOG",
+      "-DME1_FAST_HLE=1",
+      "-DLIFT_NATIVE_2CORE",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_T73_SIX_CORE",
+      "-DME1_AUDIO",
+      "-DLIFT_TRACE_RING=0",
+      "-DLIFT_NAME=diagnostic160",
+      "-I/home/icasula/e1-t166-reuse-partial/runtime/switch/source",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-I/home/icasula/e1-t166-baseline-b",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/portlibs/switch2/include",
+      "-I/home/icasula/e1-t166-reuse-partial/runtime/bare",
+      "-c",
+      "/home/icasula/e1-t166-reuse-partial/runtime/switch/source/lift_session.c",
+      "-o",
+      "/home/icasula/e1-t166-baseline-b/lift_session-sdk.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-D__SWITCH__",
+      "-DLIFT_GFX=1",
+      "-DLIFT_VIDEOCORE",
+      "-DLIFT_NOLOG",
+      "-DME1_FAST_HLE=1",
+      "-DLIFT_NATIVE_2CORE",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_T73_SIX_CORE",
+      "-DME1_AUDIO",
+      "-DLIFT_TRACE_RING=0",
+      "-DLIFT_NAME=diagnostic160",
+      "-I/home/icasula/e1-t166-reuse-partial/runtime/switch/source",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-I/home/icasula/e1-t166-baseline-b",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/portlibs/switch2/include",
+      "-I/home/icasula/e1-t166-reuse-partial/runtime/bare",
+      "-c",
+      "/home/icasula/e1-t166-reuse-partial/runtime/switch/source/lift_nro_io.c",
+      "-o",
+      "/home/icasula/e1-t166-baseline-b/lift_nro_io-sdk.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "git",
+      "show",
+      "3933e8b2:runtime/switch/source/lift_session.c"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-U_FORTIFY_SOURCE",
+      "-D_FORTIFY_SOURCE=0",
+      "-O2",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e1-t166-baseline-b",
+      "-I/home/icasula/e1-t166-reuse-partial/runtime/switch/source",
+      "-I/home/icasula/e1-t166-reuse-partial/tests/t149_run_logs/include",
+      "-I/home/icasula/e1-t166-reuse-partial/tests/e2_session/include",
+      "-O2",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-D__SWITCH__",
+      "-DLIFT_GFX=1",
+      "-DLIFT_VIDEOCORE",
+      "-DLIFT_NOLOG",
+      "-DME1_FAST_HLE=1",
+      "-DLIFT_NATIVE_2CORE",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_T73_SIX_CORE",
+      "-DME1_AUDIO",
+      "-DLIFT_TRACE_RING=0",
+      "-DLIFT_NAME=diagnostic160",
+      "-I/home/icasula/e1-t166-reuse-partial/runtime/switch/source",
+      "-c",
+      "/home/icasula/e1-t166-reuse-partial/tests/t160_boot/entry_fixture.c",
+      "-o",
+      "/home/icasula/e1-t166-baseline-b/fixture.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-U_FORTIFY_SOURCE",
+      "-D_FORTIFY_SOURCE=0",
+      "-O2",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e1-t166-baseline-b",
+      "-I/home/icasula/e1-t166-reuse-partial/runtime/switch/source",
+      "-I/home/icasula/e1-t166-reuse-partial/tests/t149_run_logs/include",
+      "-I/home/icasula/e1-t166-reuse-partial/tests/e2_session/include",
+      "-c",
+      "/home/icasula/e1-t166-baseline-b/paths.c",
+      "-o",
+      "/home/icasula/e1-t166-baseline-b/paths.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm",
+      "-u",
+      "/home/icasula/e1-t166-baseline-b/main.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm",
+      "-u",
+      "/home/icasula/e1-t166-baseline-b/fixture.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm",
+      "--defined-only",
+      "/home/icasula/e1-t166-baseline-b/fixture.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm",
+      "--defined-only",
+      "/home/icasula/e1-t166-baseline-b/main.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm",
+      "--defined-only",
+      "/home/icasula/e1-t166-baseline-b/paths.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-c",
+      "/home/icasula/e1-t166-baseline-b/uncalled_stubs.S",
+      "-o",
+      "/home/icasula/e1-t166-baseline-b/stubs.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-pthread",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=open,--wrap=fopen,--wrap=freopen,--wrap=abort,--wrap=atexit,--wrap=write,--wrap=fsync,--wrap=close,--wrap=snprintf",
+      "/home/icasula/e1-t166-baseline-b/main.o",
+      "/home/icasula/e1-t166-baseline-b/fixture.o",
+      "/home/icasula/e1-t166-baseline-b/paths.o",
+      "/home/icasula/e1-t166-baseline-b/stubs.o",
+      "-o",
+      "/home/icasula/e1-t166-baseline-b/normal-entry"
+    ],
+    "rc": 0
+  }
+]
