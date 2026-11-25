@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "candidate_status": "BLOCKED_NO_JUSTIFIED_CORRECTION",
+  "production_changes": false,
+  "NRO_ready": false,
+  "first_demonstrated_divergence": null,
+  "preparation": {
+    "read_LDS_byte_addresses": [
+      516,
+      520,
+      528,
+      540
+    ],
+    "previous_iteration": 35,
+    "current_iteration": 36,
+    "left_block": 302,
+    "above_block": 213,
+    "left_meta_dwords": [
+      "0x0",
+      "0x0"
+    ],
+    "above_meta_dwords": [
+      "0xe000e000",
+      "0xe000e000"
+    ],
+    "left_signed_gate": false,
+    "above_signed_gate": true,
+    "actual_pred_inputs": [
+      0,
+      0,
+      0
+    ],
+    "all_zero": true,
+    "matching_original_DS_address_and_packing": true
+  },
+  "original_instructions": [
+    {
+      "pc": "0xd4",
+      "raw": "0xd8dc0e0d"
+    },
+    {
+      "pc": "0x100",
+      "raw": "0xd9d80000"
+    },
+    {
+      "pc": "0x108",
+      "raw": "0xd8d8000c"
+    },
+    {
+      "pc": "0x2dc",
+      "raw": "0xd9380100"
+    },
+    {
+      "pc": "0x2ec",
+      "raw": "0xbf8a0000"
+    }
+  ],
+  "frames": [
+    {
+      "capture": 1,
+      "source_Bink_frame": 2,
+      "target": "0x55c20000",
+      "sha256": "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881",
+      "bytes": 8294400
+    },
+    {
+      "capture": 2,
+      "source_Bink_frame": 3,
+      "target": "0x56420000",
+      "sha256": "2799000779cb25b9d28fc08d77f2dd75eab5ba0af211813423a8310ffcacf80d",
+      "bytes": 8294400
+    },
+    {
+      "capture": 3,
+      "source_Bink_frame": 4,
+      "target": "0x55c20000",
+      "sha256": "148d4545f5b3714cda6c0a53623871d7e4a29400ece34ad317b46490dd145b56",
+      "bytes": 8294400
+    },
+    {
+      "capture": 1686,
+      "source_Bink_frame": null,
+      "target": "0x56420000",
+      "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+      "bytes": 8294400,
+      "changed_pixels_vs_T77": 15,
+      "max_delta": 1
+    }
+  ],
+  "blocker": "No divergence in the checked input/DS preparation and original arithmetic; zero source state remains unexplained. No general renderer correction is supported by these measurements.",
+  "scope": "Selected LDS producer/consumer chain; not a whole-shader reference. Isolated subsequent snapshots do not preserve GPU history."
+}

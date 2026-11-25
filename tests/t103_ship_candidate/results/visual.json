@@ -1,0 +1,29 @@
+{
+  "frames": [
+    {
+      "Bink_frame": 2,
+      "RGB_MAE": 31.16278677983539,
+      "green_pixels": 244350,
+      "full_control_png": "/home/icasula/e3-t103-frames/png/control-frame2.png",
+      "full_RAD_png": "/home/icasula/e3-t103-frames/png/rad-frame2.png",
+      "pair_png": "/home/icasula/e3-t103-frames/png/compare-frame2.png"
+    },
+    {
+      "Bink_frame": 3,
+      "RGB_MAE": 57.99985082304527,
+      "green_pixels": 2069564,
+      "full_control_png": "/home/icasula/e3-t103-frames/png/control-frame3.png",
+      "full_RAD_png": "/home/icasula/e3-t103-frames/png/rad-frame3.png",
+      "pair_png": "/home/icasula/e3-t103-frames/png/compare-frame3.png"
+    },
+    {
+      "Bink_frame": 4,
+      "RGB_MAE": 58.079761123971196,
+      "green_pixels": 2069400,
+      "full_control_png": "/home/icasula/e3-t103-frames/png/control-frame4.png",
+      "full_RAD_png": "/home/icasula/e3-t103-frames/png/rad-frame4.png",
+      "pair_png": "/home/icasula/e3-t103-frames/png/compare-frame4.png"
+    }
+  ],
+  "comparison": "Unmodified restored baseline, not a candidate correction. Captures002/003 replay separately; no stateful consecutive-GPU validation is claimed."
+}
