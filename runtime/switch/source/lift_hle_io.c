@@ -239,13 +239,22 @@ static uint32_t scripted_buttons(void) {
 }
 
 static int sample_pad(Me1PadSample *s) {
-    if (g_sampler) return g_sampler(s);
+    if (g_sampler) {
+        int ok=g_sampler(s);
+#ifdef ME1_AUDIO
+        if(ok)lift_audio_diag_pad(s->buttons);
+#endif
+        return ok;
+    }
     me1_pad_neutral(s);
     if (me1_pad_get_buttons) {
         s->buttons = me1_pad_get_buttons() | scripted_buttons();
         if (s->buttons & ME1_PAD_L2) s->l2 = 0xff;
         if (s->buttons & ME1_PAD_R2) s->r2 = 0xff;
     }
+#ifdef ME1_AUDIO
+    lift_audio_diag_pad(s->buttons);
+#endif
     return 1;
 }
 

@@ -15,6 +15,7 @@
 static AudioOutBuffer *fifo[8], *seen[4];
 static unsigned wr,rd,initial_silence,distinct,zero_count;
 static unsigned captured[PRODUCERS][GRAINS], produced[PRODUCERS], next_sequence[PRODUCERS];
+static void diag_sink(void *ctx,const char *line){(void)ctx;puts(line);}
 static void sleep_ns(int64_t ns){struct timespec t={ns/1000000000,ns%1000000000};nanosleep(&t,NULL);}
 void svcSleepThread(int64_t ns){sleep_ns(ns);} void me1_yield(void){}
 int mutexTryLock(Mutex *m){return !__atomic_exchange_n(&m->locked,1,__ATOMIC_ACQUIRE);}
@@ -95,4 +96,4 @@ int main(void){
  lift_audio_drain();
  assert(zero_count>=20 && initial_silence==2 && distinct==4);
  for(unsigned i=0;i<PRODUCERS;i++)for(unsigned j=0;j<GRAINS;j++)assert(captured[i][j]==1);
- lift_audio_test_shutdown();AudioDiagSnapshot d;lift_audio_diag_snapshot(&d);assert(d.port[AUDIO_DIAG_OTHER].count[AD_ACCEPTED]==PRODUCERS*GRAINS*256 && d.port[AUDIO_DIAG_OTHER].count[AD_INPUT_NONZERO]==PRODUCERS*GRAINS && d.backend[AB_POP_FRAMES]==PRODUCERS*GRAINS*256);puts("AUDIO_DIAG_CONCURRENT_COUNTS_PASS");puts("AUDIO_CONCURRENT_ZERO_RETRY_PASS");return 0;}
+ lift_audio_test_shutdown();AudioDiagSnapshot d;lift_audio_diag_snapshot(&d);assert(d.port[AUDIO_DIAG_OTHER].count[AD_ACCEPTED]==PRODUCERS*GRAINS*256 && d.port[AUDIO_DIAG_OTHER].count[AD_INPUT_NONZERO]==PRODUCERS*GRAINS && d.backend[AB_POP_FRAMES]==PRODUCERS*GRAINS*256);assert(d.port[AUDIO_DIAG_OTHER].count[AD_ACCEPTED_NONZERO]==PRODUCERS*GRAINS && d.backend[AB_POP_NONZERO]==PRODUCERS*GRAINS && d.backend[AB_RELEASE_NONZERO]>0);AudioDiagReader reader={0};assert(lift_audio_diag_final(&reader,1000,diag_sink,NULL)==1);puts("T220_ACCEPT_POP_RELEASE_NONZERO_PASS");puts("AUDIO_DIAG_CONCURRENT_COUNTS_PASS");puts("AUDIO_CONCURRENT_ZERO_RETRY_PASS");return 0;}

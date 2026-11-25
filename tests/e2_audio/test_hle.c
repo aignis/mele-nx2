@@ -15,7 +15,15 @@ void lift_audio_submit_port(unsigned port,const void *p,unsigned n,unsigned c,co
 }
 void lift_audio_drain(void){drained++;}
 static uint64_t call(const char *name,uint8_t *mem,uint64_t a0,uint64_t a1,uint64_t a2,uint64_t a3,uint64_t a4,uint64_t a5){uint64_t a[38]={0},ret=0;a[5]=a0;a[4]=a1;a[3]=a2;a[2]=a3;a[10]=a4;a[11]=a5;assert(me1_io_hle(name,a,mem,65536,&ret));return ret;}
-int main(void){uint8_t mem[65536]={0};me1_io_reset();assert(call("sceAudioOutInit",mem,0,0,0,0,0,0)==0);
+static uint32_t pad_mask;
+static int sample(Me1PadSample *s){me1_pad_neutral(s);s->buttons=pad_mask;return 1;}
+int main(void){uint8_t mem[65536]={0};me1_io_reset();me1_io_set_pad_sampler(sample);
+ call("scePadInit",mem,0,0,0,0,0,0);call("scePadOpen",mem,0x10000001,0,0,0,0,0);
+ uint32_t masks[]={0,0x4010,0x4010,0,0x2040,0};
+ for(unsigned i=0;i<6;i++){pad_mask=masks[i];assert(call("scePadRead",mem,1,0x100,1,0,0,0)==1);uint32_t got;memcpy(&got,mem+0x100,4);assert(got==pad_mask);}
+ AudioDiagSnapshot pad;lift_audio_diag_snapshot(&pad);assert(pad.pad_samples==6 && pad.pad_presses==2 && pad.pad_buttons==0);
+ puts("T220_PAD_HLE_HELD_AND_RELEASE_PASS");
+ assert(call("sceAudioOutInit",mem,0,0,0,0,0,0)==0);
  uint64_t h=call("sceAudioOutOpen",mem,0,0,0,256,48000,2);assert(opened==1);
  int32_t vol=16384;memcpy(mem+0x100,&vol,4);assert(call("sceAudioOutSetVolume",mem,h,3,0x100,0,0,0)==0);
  assert(call("sceAudioOutOutput",mem,h,0x1000,0,0,0,0)==256);assert(submitted==1 && last_channels==2 && last_frames==256 && last_volume[0]==16384 && last_volume[1]==16384 && last_volume[2]==32768);

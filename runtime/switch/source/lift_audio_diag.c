@@ -28,7 +28,12 @@ void lift_audio_diag_block(unsigned p,const void *input,unsigned frames,unsigned
  for(unsigned i=0;i<frames*2;i++)out_nz|=converted[i]!=0;
  lift_audio_diag_add(p,AD_BLOCKS,1);lift_audio_diag_add(p,AD_INPUT_NONZERO,nz);lift_audio_diag_add(p,AD_CONVERTED_NONZERO,out_nz);
 }
+void lift_audio_diag_pad(uint32_t buttons) {
+ uint32_t old=__atomic_exchange_n(&stats.pad_buttons,buttons,__ATOMIC_RELAXED);
+ ADD(&stats.pad_samples,1); if(buttons & ~old) ADD(&stats.pad_presses,1);
+}
 void lift_audio_diag_snapshot(AudioDiagSnapshot *out) {
+ out->pad_samples=LOAD(&stats.pad_samples);out->pad_presses=LOAD(&stats.pad_presses);out->pad_buttons=LOAD(&stats.pad_buttons);
  for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++){for(unsigned k=0;k<AD_COUNT;k++)out->port[p].count[k]=LOAD(&stats.port[p].count[k]);out->port[p].format=LOAD(&stats.port[p].format);out->port[p].frequency=LOAD(&stats.port[p].frequency);out->port[p].frames=LOAD(&stats.port[p].frames);}
  for(unsigned k=0;k<AB_COUNT;k++)out->backend[k]=LOAD(&stats.backend[k]);
  for(unsigned k=0;k<AUDIO_DIAG_3D;k++)out->audio3d[k]=LOAD(&stats.audio3d[k]);
@@ -43,9 +48,9 @@ static void emit_snapshot(uint64_t now_ms,uint64_t batch,AudioDiagSink sink,void
      records += used != 0;
  }
  for (unsigned k = 0; k < AUDIO_DIAG_3D; ++k) records += v.audio3d[k] != 0;
- snprintf(line,sizeof line,"LIFT_AUDIO_STATS schema=1 batch=%"PRIu64" ms=%"PRIu64" records=%u state=%d err=0x%x site=%u underrun=%"PRIu64" rebuffer=%"PRIu64" resume=%"PRIu64" pop_frames=%"PRIu64" zero_frames=%"PRIu64" initial_zero=%"PRIu64" append=%"PRIu64" append_nz=%"PRIu64" release=%"PRIu64" errors=%"PRIu64,batch,now_ms,records,(int32_t)v.state,v.last_error,v.last_error_site,v.backend[AB_UNDERRUN],v.backend[AB_REBUFFER],v.backend[AB_RESUME],v.backend[AB_POP_FRAMES],v.backend[AB_ZERO_FRAMES],v.backend[AB_INITIAL_ZERO_FRAMES],v.backend[AB_APPEND],v.backend[AB_APPEND_NONZERO],v.backend[AB_RELEASE],v.backend[AB_ERRORS]);sink(context,line);
+ snprintf(line,sizeof line,"LIFT_AUDIO_STATS schema=1 batch=%"PRIu64" ms=%"PRIu64" records=%u state=%d err=0x%x site=%u underrun=%"PRIu64" rebuffer=%"PRIu64" resume=%"PRIu64" pop_frames=%"PRIu64" zero_frames=%"PRIu64" initial_zero=%"PRIu64" append=%"PRIu64" append_nz=%"PRIu64" release=%"PRIu64" errors=%"PRIu64" pop_nz=%"PRIu64" release_nz=%"PRIu64" pad_samples=%"PRIu64" pad_presses=%"PRIu64" pad_buttons=%u",batch,now_ms,records,(int32_t)v.state,v.last_error,v.last_error_site,v.backend[AB_UNDERRUN],v.backend[AB_REBUFFER],v.backend[AB_RESUME],v.backend[AB_POP_FRAMES],v.backend[AB_ZERO_FRAMES],v.backend[AB_INITIAL_ZERO_FRAMES],v.backend[AB_APPEND],v.backend[AB_APPEND_NONZERO],v.backend[AB_RELEASE],v.backend[AB_ERRORS],v.backend[AB_POP_NONZERO],v.backend[AB_RELEASE_NONZERO],v.pad_samples,v.pad_presses,v.pad_buttons);sink(context,line);
  for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++) {AudioDiagPort *a=&v.port[p];uint64_t *c=a->count;int used=0;for(unsigned k=0;k<AD_COUNT;k++)used|=c[k]!=0;if(!used)continue;
- snprintf(line,sizeof line,"LIFT_AUDIO_PORT schema=1 batch=%"PRIu64" ms=%"PRIu64" slot=%u fmt=%u hz=%u len=%u open=%"PRIu64" fallback=%"PRIu64" out=%"PRIu64" outs=%"PRIu64" drain=%"PRIu64" offered=%"PRIu64" accepted=%"PRIu64" drop_fmt=%"PRIu64" drop_hz=%"PRIu64" drop_len=%"PRIu64" drop_ptr=%"PRIu64" drop_backend=%"PRIu64" errors=%"PRIu64" blocks=%"PRIu64" input_nz=%"PRIu64" pcm_nz=%"PRIu64,batch,now_ms,p,a->format,a->frequency,a->frames,c[AD_OPEN],c[AD_OPEN_FALLBACK],c[AD_OUTPUT],c[AD_OUTPUTS],c[AD_DRAIN],c[AD_OFFERED],c[AD_ACCEPTED],c[AD_DROP_FORMAT],c[AD_DROP_FREQ],c[AD_DROP_LEN],c[AD_DROP_PTR],c[AD_DROP_BACKEND],c[AD_ERRORS],c[AD_BLOCKS],c[AD_INPUT_NONZERO],c[AD_CONVERTED_NONZERO]);sink(context,line);
+ snprintf(line,sizeof line,"LIFT_AUDIO_PORT schema=1 batch=%"PRIu64" ms=%"PRIu64" slot=%u fmt=%u hz=%u len=%u open=%"PRIu64" fallback=%"PRIu64" out=%"PRIu64" outs=%"PRIu64" drain=%"PRIu64" offered=%"PRIu64" accepted=%"PRIu64" drop_fmt=%"PRIu64" drop_hz=%"PRIu64" drop_len=%"PRIu64" drop_ptr=%"PRIu64" drop_backend=%"PRIu64" errors=%"PRIu64" blocks=%"PRIu64" input_nz=%"PRIu64" pcm_nz=%"PRIu64" accepted_nz=%"PRIu64,batch,now_ms,p,a->format,a->frequency,a->frames,c[AD_OPEN],c[AD_OPEN_FALLBACK],c[AD_OUTPUT],c[AD_OUTPUTS],c[AD_DRAIN],c[AD_OFFERED],c[AD_ACCEPTED],c[AD_DROP_FORMAT],c[AD_DROP_FREQ],c[AD_DROP_LEN],c[AD_DROP_PTR],c[AD_DROP_BACKEND],c[AD_ERRORS],c[AD_BLOCKS],c[AD_INPUT_NONZERO],c[AD_CONVERTED_NONZERO],c[AD_ACCEPTED_NONZERO]);sink(context,line);
  }
  for(unsigned k=0;k<AUDIO_DIAG_3D;k++)if(v.audio3d[k]){snprintf(line,sizeof line,"LIFT_AUDIO3D schema=1 batch=%"PRIu64" ms=%"PRIu64" import=%s hits=%"PRIu64" handled=0",batch,now_ms,names[k],v.audio3d[k]);sink(context,line);}
 }

@@ -21,7 +21,7 @@ static void collect(void *ctx, const char *line) {
 }
 void lift_audio_session_sample(uint64_t ms, int final) {
     if (!lift_session_build() || !lift_session_run()) return;
-    if (!final && started && (ms < last_ms || ms - last_ms < 5000)) return;
+    if (!final && started && (ms < last_ms || ms - last_ms < AUDIO_DIAG_PERIOD_MS)) return;
     used = 0; overflow = 0;
     int emitted = final ? lift_audio_diag_final(&reader, ms, collect, NULL)
                         : lift_audio_diag_poll(&reader, ms, collect, NULL);
