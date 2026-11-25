@@ -1,0 +1,7 @@
+{
+  "command_sha256": "7a585537dfbd250c9a15b40c6ad7010bcdff7d0971b86e187c0633f32900a1b8",
+  "member": "platform.o",
+  "path": "/home/icasula/e2-t135-combined/out/t135/libshadps4_videocore_sw2.a",
+  "receipt": "/home/icasula/e2-t135-combined/out/t135/abi/receipts/platform.o.json",
+  "sha256": "4b08610ede0f7c22294e335e89f6a6f967f3b4356cb3c824ca1dd93b6c81096a"
+}

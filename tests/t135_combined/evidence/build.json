@@ -1,0 +1,13 @@
+{
+  "build_id": "e694f80d95eb48859913e83665d162f9",
+  "nro": {
+    "path": "/home/icasula/e2-t135-combined/dist/13-ME1-09-multicore-graphics.nro",
+    "bytes": 181997624,
+    "sha256": "bcccd49c8213209b66ed5cd8c507f7f97d41c60673b47658b6a127ea7821cda5"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/13-ME1-09-multicore-graphics-nx2.elf",
+    "bytes": 406289112,
+    "sha256": "ff271af3e758c67513712e10478ad1cbd5e08dcf13afb94b56dbdc22e43830bc"
+  }
+}

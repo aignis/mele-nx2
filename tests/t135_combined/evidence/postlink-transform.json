@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "/home/icasula/e2-t135-combined/scripts/patch_replay_libgcc.py",
+    "/home/icasula/e2-t135-combined/out/t135/abi/relinked/13-ME1-09-multicore-graphics.elf",
+    "/home/icasula/e2-t135-combined/out/t135/abi/final.elf"
+  ],
+  "cwd": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics",
+  "executed_transform": true,
+  "input": {
+    "path": "/home/icasula/e2-t135-combined/out/t135/abi/relinked/13-ME1-09-multicore-graphics.elf",
+    "sha256": "77c7e678c9dadcabfb05785fc88e46d175a788a0f2b795c6d2293fd82ccb3662"
+  },
+  "inputs": {
+    "/home/icasula/e2-t135-combined/out/t135/abi/relinked/13-ME1-09-multicore-graphics.elf": "77c7e678c9dadcabfb05785fc88e46d175a788a0f2b795c6d2293fd82ccb3662",
+    "/home/icasula/e2-t135-combined/scripts/patch_replay_libgcc.py": "73c69be39afbd14304f8a95e9ae5bb1e9bb4cbb15fb571339b70bf441b9ca8c8",
+    "/usr/bin/python3.12": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+  },
+  "output": {
+    "path": "/home/icasula/e2-t135-combined/out/t135/abi/final.elf",
+    "sha256": "ff271af3e758c67513712e10478ad1cbd5e08dcf13afb94b56dbdc22e43830bc"
+  },
+  "version": 1
+}

@@ -1,0 +1,9 @@
+{
+  "target": "13-ME1-09-multicore-graphics",
+  "library": "/home/icasula/e2-t135-combined/out/t135/libshadps4_videocore_sw2.a",
+  "elf": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/13-ME1-09-multicore-graphics-nx2.elf",
+  "nro": "/home/icasula/e2-t135-combined/dist/13-ME1-09-multicore-graphics.nro",
+  "nro_sha256": "bcccd49c8213209b66ed5cd8c507f7f97d41c60673b47658b6a127ea7821cda5",
+  "elf_sha256": "ff271af3e758c67513712e10478ad1cbd5e08dcf13afb94b56dbdc22e43830bc",
+  "library_sha256": "4204da3cb71a5db1b458c015aa4bc337082d9787f62c624d353b5667ba5208a9"
+}

@@ -1,0 +1,623 @@
+{
+  "B1": "466 exact repaired Switch objects in actual input map",
+  "B2": "Selected indirect entry points contain load/store seqlock ordering witnesses",
+  "B3": "Selected packet-provider object retains STLR and split-label counter; witness is object-wide",
+  "B4": "Selected strong service owner helpers and fallback dispatcher providers",
+  "B6": "Selected key_get/set have no calls to mutex helpers; key_create has an atomic CAS witness",
+  "elf": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/13-ME1-09-multicore-graphics-nx2.elf",
+  "elf_sha256": "ff271af3e758c67513712e10478ad1cbd5e08dcf13afb94b56dbdc22e43830bc",
+  "map": {
+    "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/13-ME1-09-multicore-graphics.map",
+    "sha256": "abd3a739eaa8050486abe99d2cfdeef582828f1ee40a6806ecbe97c3f593baf9"
+  },
+  "providers": [
+    {
+      "address": 165728448,
+      "group": "fast_libc",
+      "map_range": {
+        "end": 165728632,
+        "owner": "lift_fast_libc.o",
+        "section": ".text.lift_fast_memcpy",
+        "start": 165728448
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_fast_libc.o",
+        "selected": true,
+        "sha256": "91790050066043d35d7258ec29e5e0798fee22598121e0083a30c49ea50b1012"
+      },
+      "size": 184,
+      "symbol": "lift_fast_memcpy"
+    },
+    {
+      "address": 165728640,
+      "group": "fast_libc",
+      "map_range": {
+        "end": 165728644,
+        "owner": "lift_fast_libc.o",
+        "section": ".text.lift_fast_memmove",
+        "start": 165728640
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_fast_libc.o",
+        "selected": true,
+        "sha256": "91790050066043d35d7258ec29e5e0798fee22598121e0083a30c49ea50b1012"
+      },
+      "size": 4,
+      "symbol": "lift_fast_memmove"
+    },
+    {
+      "address": 165728672,
+      "group": "fast_libc",
+      "map_range": {
+        "end": 165728848,
+        "owner": "lift_fast_libc.o",
+        "section": ".text.lift_fast_memset",
+        "start": 165728672
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_fast_libc.o",
+        "selected": true,
+        "sha256": "91790050066043d35d7258ec29e5e0798fee22598121e0083a30c49ea50b1012"
+      },
+      "size": 176,
+      "symbol": "lift_fast_memset"
+    },
+    {
+      "address": 165911168,
+      "group": "slow_libc",
+      "map_range": {
+        "end": 165911200,
+        "owner": "sw_libc_shims.o",
+        "section": ".text.hle_dispatch",
+        "start": 165911168
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/sw_libc_shims.o",
+        "selected": true,
+        "sha256": "ffd5a1719122d1fb5f10d5e5e898a8be5552e739f4c926669c755377cce87e1b"
+      },
+      "size": 32,
+      "symbol": "hle_dispatch"
+    },
+    {
+      "address": 165854432,
+      "group": "slow_libc",
+      "map_range": {
+        "end": 165856036,
+        "owner": "sw_libc_shims.o",
+        "section": ".text.hle_dispatch_frame",
+        "start": 165854432
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/sw_libc_shims.o",
+        "selected": true,
+        "sha256": "ffd5a1719122d1fb5f10d5e5e898a8be5552e739f4c926669c755377cce87e1b"
+      },
+      "size": 1604,
+      "symbol": "hle_dispatch_frame"
+    },
+    {
+      "address": 173897664,
+      "group": "sdk_libc_targets",
+      "map_range": {
+        "end": 173898220,
+        "owner": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-memcpy.o)",
+        "section": ".text",
+        "start": 173897664
+      },
+      "provider": {
+        "archive_sha256": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362",
+        "kind": "member",
+        "member": "libc_a-memcpy.o",
+        "offset": 182664,
+        "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/lib/pic/libg.a",
+        "selected": true,
+        "sha256": "03f66b059ffcf758e98557de517657fb58ffd6028e4ae950f14cb6bd5b12df14",
+        "size": 1728
+      },
+      "size": 556,
+      "symbol": "memcpy"
+    },
+    {
+      "address": 173897664,
+      "group": "sdk_libc_targets",
+      "map_range": {
+        "end": 173898220,
+        "owner": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-memcpy.o)",
+        "section": ".text",
+        "start": 173897664
+      },
+      "provider": {
+        "archive_sha256": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362",
+        "kind": "member",
+        "member": "libc_a-memcpy.o",
+        "offset": 182664,
+        "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/lib/pic/libg.a",
+        "selected": true,
+        "sha256": "03f66b059ffcf758e98557de517657fb58ffd6028e4ae950f14cb6bd5b12df14",
+        "size": 1728
+      },
+      "size": 0,
+      "symbol": "memmove"
+    },
+    {
+      "address": 173924736,
+      "group": "sdk_libc_targets",
+      "map_range": {
+        "end": 173924996,
+        "owner": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-memset.o)",
+        "section": ".text",
+        "start": 173924736
+      },
+      "provider": {
+        "archive_sha256": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362",
+        "kind": "member",
+        "member": "libc_a-memset.o",
+        "offset": 343036,
+        "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/lib/pic/libg.a",
+        "selected": true,
+        "sha256": "1181b14977e67c2646f41dfb42a945c0f264e8affcc29eec622eea11518ce684",
+        "size": 1400
+      },
+      "size": 260,
+      "symbol": "memset"
+    },
+    {
+      "address": 165985824,
+      "group": "heap_frontend",
+      "map_range": {
+        "end": 165987560,
+        "owner": "lift_heap.o",
+        "section": ".text.lift_heap_dispatch",
+        "start": 165985824
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_heap.o",
+        "selected": true,
+        "sha256": "67193939553dfcc39bfd7e309e459ecb6cf582c82dcca789df36139293bd7233"
+      },
+      "size": 1736,
+      "symbol": "lift_heap_dispatch"
+    },
+    {
+      "address": 165984928,
+      "group": "heap_frontend",
+      "map_range": {
+        "end": 165985324,
+        "owner": "lift_heap.o",
+        "section": ".text.lift_fast_heap_malloc",
+        "start": 165984928
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_heap.o",
+        "selected": true,
+        "sha256": "67193939553dfcc39bfd7e309e459ecb6cf582c82dcca789df36139293bd7233"
+      },
+      "size": 396,
+      "symbol": "lift_fast_heap_malloc"
+    },
+    {
+      "address": 165985344,
+      "group": "heap_frontend",
+      "map_range": {
+        "end": 165985816,
+        "owner": "lift_heap.o",
+        "section": ".text.lift_fast_heap_free",
+        "start": 165985344
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_heap.o",
+        "selected": true,
+        "sha256": "67193939553dfcc39bfd7e309e459ecb6cf582c82dcca789df36139293bd7233"
+      },
+      "size": 472,
+      "symbol": "lift_fast_heap_free"
+    },
+    {
+      "address": 165988864,
+      "group": "heap_frontend",
+      "map_range": {
+        "end": 165989336,
+        "owner": "lift_heap.o",
+        "section": ".text.lift_fast_heap_realloc",
+        "start": 165988864
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_heap.o",
+        "selected": true,
+        "sha256": "67193939553dfcc39bfd7e309e459ecb6cf582c82dcca789df36139293bd7233"
+      },
+      "size": 472,
+      "symbol": "lift_fast_heap_realloc"
+    },
+    {
+      "address": 165989344,
+      "group": "heap_frontend",
+      "map_range": {
+        "end": 165989840,
+        "owner": "lift_heap.o",
+        "section": ".text.lift_fast_heap_calloc",
+        "start": 165989344
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_heap.o",
+        "selected": true,
+        "sha256": "67193939553dfcc39bfd7e309e459ecb6cf582c82dcca789df36139293bd7233"
+      },
+      "size": 496,
+      "symbol": "lift_fast_heap_calloc"
+    },
+    {
+      "address": 165990656,
+      "group": "heap_core",
+      "map_range": {
+        "end": 165991108,
+        "owner": "lift_heap_core.o",
+        "section": ".text.lift_heap_malloc",
+        "start": 165990656
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_heap_core.o",
+        "selected": true,
+        "sha256": "4ad3078df0b28ae19ce2b9ff720db950e63caab8e29cb2cf0db284cad6e41975"
+      },
+      "size": 452,
+      "symbol": "lift_heap_malloc"
+    },
+    {
+      "address": 165991136,
+      "group": "heap_core",
+      "map_range": {
+        "end": 165991276,
+        "owner": "lift_heap_core.o",
+        "section": ".text.lift_heap_calloc",
+        "start": 165991136
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_heap_core.o",
+        "selected": true,
+        "sha256": "4ad3078df0b28ae19ce2b9ff720db950e63caab8e29cb2cf0db284cad6e41975"
+      },
+      "size": 140,
+      "symbol": "lift_heap_calloc"
+    },
+    {
+      "address": 165991296,
+      "group": "heap_core",
+      "map_range": {
+        "end": 165991440,
+        "owner": "lift_heap_core.o",
+        "section": ".text.lift_heap_free",
+        "start": 165991296
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_heap_core.o",
+        "selected": true,
+        "sha256": "4ad3078df0b28ae19ce2b9ff720db950e63caab8e29cb2cf0db284cad6e41975"
+      },
+      "size": 144,
+      "symbol": "lift_heap_free"
+    },
+    {
+      "address": 165991968,
+      "group": "heap_core",
+      "map_range": {
+        "end": 165992576,
+        "owner": "lift_heap_core.o",
+        "section": ".text.lift_heap_realloc",
+        "start": 165991968
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_heap_core.o",
+        "selected": true,
+        "sha256": "4ad3078df0b28ae19ce2b9ff720db950e63caab8e29cb2cf0db284cad6e41975"
+      },
+      "size": 608,
+      "symbol": "lift_heap_realloc"
+    },
+    {
+      "address": 165991552,
+      "group": "heap_core",
+      "map_range": {
+        "end": 165991956,
+        "owner": "lift_heap_core.o",
+        "section": ".text.lift_heap_memalign",
+        "start": 165991552
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_heap_core.o",
+        "selected": true,
+        "sha256": "4ad3078df0b28ae19ce2b9ff720db950e63caab8e29cb2cf0db284cad6e41975"
+      },
+      "size": 404,
+      "symbol": "lift_heap_memalign"
+    },
+    {
+      "address": 165911168,
+      "group": "FIOS",
+      "map_range": {
+        "end": 165911200,
+        "owner": "sw_libc_shims.o",
+        "section": ".text.hle_dispatch",
+        "start": 165911168
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/sw_libc_shims.o",
+        "selected": true,
+        "sha256": "ffd5a1719122d1fb5f10d5e5e898a8be5552e739f4c926669c755377cce87e1b"
+      },
+      "size": 32,
+      "symbol": "hle_dispatch"
+    },
+    {
+      "address": 165923016,
+      "group": "call_guest_cb",
+      "map_range": {
+        "end": 165923228,
+        "owner": "bare_guest_call.o",
+        "section": ".text",
+        "start": 165923016
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/bare_guest_call.o",
+        "selected": true,
+        "sha256": "ef3af7feae14dc86f356b9f245af578c769c96a3765e5a26d8e5485225fe754b"
+      },
+      "size": 0,
+      "symbol": "call_guest_cb"
+    },
+    {
+      "address": 165946464,
+      "group": "affinity_policy",
+      "map_range": {
+        "end": 165946656,
+        "owner": "lift_2c0.o",
+        "section": ".text.lift_2c0_bind",
+        "start": 165946464
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_2c0.o",
+        "selected": true,
+        "sha256": "2967cb1a53c7b4663671111473ad525dfab8128b19ffdce261a7aaf1423e2a56"
+      },
+      "size": 192,
+      "symbol": "lift_2c0_bind"
+    },
+    {
+      "address": 165946368,
+      "group": "affinity_policy",
+      "map_range": {
+        "end": 165946440,
+        "owner": "lift_2c0.o",
+        "section": ".text.lift_2c0_snapshot",
+        "start": 165946368
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_2c0.o",
+        "selected": true,
+        "sha256": "2967cb1a53c7b4663671111473ad525dfab8128b19ffdce261a7aaf1423e2a56"
+      },
+      "size": 72,
+      "symbol": "lift_2c0_snapshot"
+    },
+    {
+      "address": 165946304,
+      "group": "affinity_policy",
+      "map_range": {
+        "end": 165946360,
+        "owner": "lift_2c0.o",
+        "section": ".text.lift_2c0_set_fatal_sink",
+        "start": 165946304
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_2c0.o",
+        "selected": true,
+        "sha256": "2967cb1a53c7b4663671111473ad525dfab8128b19ffdce261a7aaf1423e2a56"
+      },
+      "size": 56,
+      "symbol": "lift_2c0_set_fatal_sink"
+    },
+    {
+      "address": 165747992,
+      "group": "B2_dispatch",
+      "map_range": {
+        "end": 165749160,
+        "owner": "bare_dispatch_guest.o",
+        "section": ".text",
+        "start": 165747992
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/bare_dispatch_guest.o",
+        "selected": true,
+        "sha256": "a11d5eeacfd540c53f6a1afa797bc4bc25db77abe8d8ba09c14d55b2a7988fa7"
+      },
+      "size": 0,
+      "symbol": "_recomp_indirect_call"
+    },
+    {
+      "address": 165748584,
+      "group": "B2_dispatch",
+      "map_range": {
+        "end": 165749160,
+        "owner": "bare_dispatch_guest.o",
+        "section": ".text",
+        "start": 165747992
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/bare_dispatch_guest.o",
+        "selected": true,
+        "sha256": "a11d5eeacfd540c53f6a1afa797bc4bc25db77abe8d8ba09c14d55b2a7988fa7"
+      },
+      "size": 0,
+      "symbol": "_recomp_indirect_jump"
+    },
+    {
+      "address": 165976192,
+      "group": "B3_label_packet",
+      "map_range": {
+        "end": 165976444,
+        "owner": "sw_gnm_driver.o",
+        "section": ".text.lift_pm4_execute_packet",
+        "start": 165976192
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/sw_gnm_driver.o",
+        "selected": true,
+        "sha256": "e8ac9cc187fd86cd755804810579f453cb631aa545b9eb07d34ea1f236b27479"
+      },
+      "size": 252,
+      "symbol": "lift_pm4_execute_packet"
+    },
+    {
+      "address": 165722528,
+      "group": "B4_owner_checks",
+      "map_range": {
+        "end": 165722704,
+        "owner": "lift_sync.o",
+        "section": ".text.lift_service_owner_enter",
+        "start": 165722528
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_sync.o",
+        "selected": true,
+        "sha256": "99600d8ce926e7d66d42bd2bbca1eebe1b0a93a8c33b6c57df3fd24e75cebffd"
+      },
+      "size": 176,
+      "symbol": "lift_service_owner_enter"
+    },
+    {
+      "address": 165722720,
+      "group": "B4_owner_checks",
+      "map_range": {
+        "end": 165722864,
+        "owner": "lift_sync.o",
+        "section": ".text.lift_service_owner_leave",
+        "start": 165722720
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_sync.o",
+        "selected": true,
+        "sha256": "99600d8ce926e7d66d42bd2bbca1eebe1b0a93a8c33b6c57df3fd24e75cebffd"
+      },
+      "size": 144,
+      "symbol": "lift_service_owner_leave"
+    },
+    {
+      "address": 165722880,
+      "group": "B4_owner_checks",
+      "map_range": {
+        "end": 165722992,
+        "owner": "lift_sync.o",
+        "section": ".text.lift_service_owner_pause",
+        "start": 165722880
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_sync.o",
+        "selected": true,
+        "sha256": "99600d8ce926e7d66d42bd2bbca1eebe1b0a93a8c33b6c57df3fd24e75cebffd"
+      },
+      "size": 112,
+      "symbol": "lift_service_owner_pause"
+    },
+    {
+      "address": 165723008,
+      "group": "B4_owner_checks",
+      "map_range": {
+        "end": 165723136,
+        "owner": "lift_sync.o",
+        "section": ".text.lift_service_owner_restore",
+        "start": 165723008
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_sync.o",
+        "selected": true,
+        "sha256": "99600d8ce926e7d66d42bd2bbca1eebe1b0a93a8c33b6c57df3fd24e75cebffd"
+      },
+      "size": 128,
+      "symbol": "lift_service_owner_restore"
+    },
+    {
+      "address": 165937600,
+      "group": "B6_keys",
+      "map_range": {
+        "end": 165937668,
+        "owner": "lift_threads.o",
+        "section": ".text.me1_key_create",
+        "start": 165937600
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_threads.o",
+        "selected": true,
+        "sha256": "abe8439bec8f9dff301d9bb5c4a67b98db0acb75ac8825dd8588e2e52f9ec2e1"
+      },
+      "size": 68,
+      "symbol": "me1_key_create"
+    },
+    {
+      "address": 165937824,
+      "group": "B6_keys",
+      "map_range": {
+        "end": 165937960,
+        "owner": "lift_threads.o",
+        "section": ".text.me1_key_get",
+        "start": 165937824
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_threads.o",
+        "selected": true,
+        "sha256": "abe8439bec8f9dff301d9bb5c4a67b98db0acb75ac8825dd8588e2e52f9ec2e1"
+      },
+      "size": 136,
+      "symbol": "me1_key_get"
+    },
+    {
+      "address": 165937696,
+      "group": "B6_keys",
+      "map_range": {
+        "end": 165937820,
+        "owner": "lift_threads.o",
+        "section": ".text.me1_key_set",
+        "start": 165937696
+      },
+      "provider": {
+        "kind": "object",
+        "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/lift_threads.o",
+        "selected": true,
+        "sha256": "abe8439bec8f9dff301d9bb5c4a67b98db0acb75ac8825dd8588e2e52f9ec2e1"
+      },
+      "size": 124,
+      "symbol": "me1_key_set"
+    }
+  ],
+  "scope": "Exact ELF/map identity and inclusion witnesses; does not replace complete compile/layout ABI seal, component semantics tests, QEMU or Horizon validation.",
+  "status": "FINAL_ELF_COMPONENT_WITNESSES_PASS"
+}
