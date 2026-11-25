@@ -1,0 +1,116 @@
+[
+  {
+    "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/libraries/gnmdriver/gnmdriver.cpp",
+    "sha256": "2a50bc578764fdd1ce0f2b978175635a0d8f5740e047cdfab530bcfd3cf14fea",
+    "relevant_lines": [
+      {
+        "line": 292,
+        "text": "void PS4_SYSV_ABI sceGnmDingDong(u32 gnm_vqid, u32 next_offs_dw) {"
+      },
+      {
+        "line": 318,
+        "text": "        liverpool->SubmitAsc(gnm_vqid, {reinterpret_cast<const u32*>(asc_queue.map_addr) + offs_dw,"
+      },
+      {
+        "line": 361,
+        "text": "    liverpool->SubmitAsc(gnm_vqid, acb_span);"
+      },
+      {
+        "line": 366,
+        "text": "    sceGnmDingDong(gnm_vqid, next_offs_dw);"
+      },
+      {
+        "line": 1199,
+        "text": "int PS4_SYSV_ABI sceGnmMapComputeQueue(u32 pipe_id, u32 queue_id, VAddr ring_base_addr,"
+      },
+      {
+        "line": 1200,
+        "text": "                                       u32 ring_size_dw, u32* read_ptr_addr) {"
+      },
+      {
+        "line": 1219,
+        "text": "    if (VAddr(read_ptr_addr) % 4 != 0) { // alignment check"
+      },
+      {
+        "line": 1224,
+        "text": "        liverpool->asc_queues.insert(VAddr(ring_base_addr), read_ptr_addr, ring_size_dw, pipe_id);"
+      },
+      {
+        "line": 1231,
+        "text": "    *queue.read_addr = 0u;"
+      },
+      {
+        "line": 1237,
+        "text": "                                                   u32 ring_size_dw, u32* read_ptr_addr,"
+      },
+      {
+        "line": 1242,
+        "text": "    return sceGnmMapComputeQueue(pipe_id, queue_id, ring_base_addr, ring_size_dw, read_ptr_addr);"
+      }
+    ]
+  },
+  {
+    "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/amdgpu/liverpool.h",
+    "sha256": "c05586c0e62327bafb7d8d8b580020e735dd832be9a18fb95ec4d83398e96f47",
+    "relevant_lines": [
+      {
+        "line": 135,
+        "text": "    struct AscQueueInfo {"
+      },
+      {
+        "line": 138,
+        "text": "        u32* read_addr;"
+      },
+      {
+        "line": 139,
+        "text": "        u32 ring_size_dw;"
+      }
+    ]
+  },
+  {
+    "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/amdgpu/liverpool.cpp",
+    "sha256": "a9aaca4c8ce2313c98882b087759d13b1d7777d700479ef8f95b83ccb1654673",
+    "relevant_lines": [
+      {
+        "line": 905,
+        "text": "Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {"
+      },
+      {
+        "line": 937,
+        "text": "            if constexpr (!is_indirect) {"
+      },
+      {
+        "line": 938,
+        "text": "                *queue.read_addr += acb.size();"
+      },
+      {
+        "line": 939,
+        "text": "                *queue.read_addr %= queue.ring_size_dw;"
+      },
+      {
+        "line": 948,
+        "text": "            if constexpr (!is_indirect) {"
+      },
+      {
+        "line": 949,
+        "text": "                *queue.read_addr += next_dw_off;"
+      },
+      {
+        "line": 950,
+        "text": "                *queue.read_addr %= queue.ring_size_dw;"
+      },
+      {
+        "line": 1169,
+        "text": "        if constexpr (!is_indirect) {"
+      },
+      {
+        "line": 1170,
+        "text": "            *queue.read_addr += next_dw_off;"
+      },
+      {
+        "line": 1171,
+        "text": "            *queue.read_addr %= queue.ring_size_dw;"
+      }
+    ]
+  }
+]
