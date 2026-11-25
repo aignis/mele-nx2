@@ -128,8 +128,14 @@ The rebuilt `lift_session.o` is selected in the final map and its startup symbol
 present in the final ELF. `check_nro` passed on NRO/ELF; ISA found zero prohibited
 instructions and the 25 inherited observations matching 15. The corrected T166 entry
 fixture passes two normal starts and five injected failures; its production session
-source matches this build. No five-seed bank was run. **FTP verification and physical
-Horizon validation remain pending**; successful console startup is not yet claimed.
+source matches this build. No five-seed bank was run.
+**FTP verified (T170):** complete readback of `/switch/16-ME1-15-session-fd.nro` on
+25 November 2026 at 20:18:44 UTC matched all 182,014,008 bytes and the exact SHA-256
+listed above; build 15 was preserved.
+**Physical Switch 2 test (user report):** startup succeeds and the game crashes after
+the title card. The cause and the exact last image displayed remain undetermined;
+session-log retrieval and diagnosis are in progress. This does not validate sustained
+menu performance or gameplay stability.
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/83d4c0bb8ac8f9fe32bec712d18d2b588a9f8009/tests/t169_nro16/evidence/delivery.json).
 
 ## What the analysis phase produced
