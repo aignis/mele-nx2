@@ -1,0 +1,4 @@
+renderer/switch_videocore/abi/backend.cpp
+renderer/switch_videocore/include/t8_cache_io.h
+renderer/switch_videocore/tests/cache_io_negative.cpp
+scripts/t8_cache_harden.py

@@ -1,0 +1,33 @@
+{
+  "task": "T180",
+  "composition_task": "T180",
+  "status": "READY_FOR_FTP",
+  "target": "18-ME1-17-cache-diagnostics",
+  "branch": "e2/t180-nro18",
+  "base": "f5e12abc7eff12d49e448d872f2f0caa66a77944",
+  "composition17": "0c1db3e587d2f3750b7008c31e803dd4279629a0",
+  "scratch_source": "f0ca4ba93f8d72e1968a6922a5378a35e05a3e24",
+  "cache_source": "86aa287d89aa8b2e0e933dba29b34210d2f7ffad",
+  "build_id": "371455b280fb4659b557c2c3e519b23d",
+  "nro": {
+    "path": "/home/icasula/e2-t180-nro18/dist/18-ME1-17-cache-diagnostics.nro",
+    "bytes": 182022200,
+    "sha256": "650ce4e2c9af894a7b19601f97c4d9c336e855d7296ba90a29731d6d8c7946c4"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t180-nro18/runtime/switch/build-18-ME1-17-cache-diagnostics/18-ME1-17-cache-diagnostics-nx2.elf",
+    "sha256": "942cfee977019d25155b1a36a0d9587954bf7a910ae787e60cb40a290899c516"
+  },
+  "gates": {
+    "check_nro": "PASS",
+    "isa": "PASS:0 prohibited;25 inherited observations match14",
+    "instrumented_scratch_call": "PASS",
+    "cache_link": "PASS",
+    "cache_negative": "PASS",
+    "brief_test": "Reuse T175 native/AArch64 exact-method fixtures: success and two failure cases; output/source hashes match; Horizon pending"
+  },
+  "horizon": "PENDING",
+  "ftp": "PENDING E4",
+  "seeds": "Not requested",
+  "renderer_library_sha256": "6a23b7f43e3fed942dffd605e67908924e621e82be9e2027f13787ffebde2d38"
+}
