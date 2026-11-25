@@ -1,0 +1,82 @@
+[
+  {
+    "arch": "host",
+    "commands": [
+      [
+        "nm",
+        "-g",
+        "--defined-only",
+        "/home/icasula/e1-t57-evidence/unit-first/host-model-math.o"
+      ],
+      [
+        "nm",
+        "-u",
+        "/home/icasula/e1-t57-evidence/unit-first/host-model-math.o"
+      ]
+    ],
+    "defined": [
+      "t57_model_dispatch_frame",
+      "t57_model_me1_math_dispatch",
+      "t57_model_mth_acos",
+      "t57_model_mth_asin",
+      "t57_model_mth_atan",
+      "t57_model_mth_atan2",
+      "t57_model_mth_cos",
+      "t57_model_mth_exp",
+      "t57_model_mth_fmod",
+      "t57_model_mth_log",
+      "t57_model_mth_log10",
+      "t57_model_mth_pow",
+      "t57_model_mth_sin",
+      "t57_model_mth_sqrt",
+      "t57_model_mth_tan"
+    ],
+    "undefined": [
+      "_GLOBAL_OFFSET_TABLE_",
+      "__stack_chk_fail",
+      "abort",
+      "lift_sync_depth",
+      "t57_model_guest"
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "commands": [
+      [
+        "aarch64-linux-gnu-nm",
+        "-g",
+        "--defined-only",
+        "/home/icasula/e1-t57-evidence/unit-first/aarch64-model-math.o"
+      ],
+      [
+        "aarch64-linux-gnu-nm",
+        "-u",
+        "/home/icasula/e1-t57-evidence/unit-first/aarch64-model-math.o"
+      ]
+    ],
+    "defined": [
+      "t57_model_dispatch_frame",
+      "t57_model_me1_math_dispatch",
+      "t57_model_mth_acos",
+      "t57_model_mth_asin",
+      "t57_model_mth_atan",
+      "t57_model_mth_atan2",
+      "t57_model_mth_cos",
+      "t57_model_mth_exp",
+      "t57_model_mth_fmod",
+      "t57_model_mth_log",
+      "t57_model_mth_log10",
+      "t57_model_mth_pow",
+      "t57_model_mth_sin",
+      "t57_model_mth_sqrt",
+      "t57_model_mth_tan"
+    ],
+    "undefined": [
+      "__stack_chk_fail",
+      "__stack_chk_guard",
+      "abort",
+      "lift_sync_depth",
+      "t57_model_guest"
+    ]
+  }
+]

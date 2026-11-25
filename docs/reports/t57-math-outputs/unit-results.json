@@ -1,0 +1,5798 @@
+[
+  {
+    "name": "host-model-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-Dguest=t57_model_guest",
+      "-Dme1_math_dispatch_frame=t57_model_dispatch_frame",
+      "-Dme1_math_dispatch=t57_model_me1_math_dispatch",
+      "-Dmth_sqrt=t57_model_mth_sqrt",
+      "-Dmth_sin=t57_model_mth_sin",
+      "-Dmth_cos=t57_model_mth_cos",
+      "-Dmth_tan=t57_model_mth_tan",
+      "-Dmth_atan=t57_model_mth_atan",
+      "-Dmth_atan2=t57_model_mth_atan2",
+      "-Dmth_asin=t57_model_mth_asin",
+      "-Dmth_acos=t57_model_mth_acos",
+      "-Dmth_exp=t57_model_mth_exp",
+      "-Dmth_log=t57_model_mth_log",
+      "-Dmth_log10=t57_model_mth_log10",
+      "-Dmth_pow=t57_model_mth_pow",
+      "-Dmth_fmod=t57_model_mth_fmod",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/model-math.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-model-math.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-lease-libc-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/baseline-libc.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease-libc.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-lease-dispatch-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/baseline-dispatch.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease-dispatch.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-lease-fast-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/baseline-fast.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease-fast.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-lease-math-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/baseline-math.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease-math.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-lease-link",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DT57_BASELINE",
+      "-static",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/contract.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/support.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/cases.c",
+      "/home/icasula/e1-t57-math-outputs/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease-libc.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease-dispatch.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease-fast.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease-math.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-model-math.o",
+      "-lm",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-lease-bare",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "bare"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-lease-outer",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "outer"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-lease-math",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "math"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-lease-bare-frexp-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "bare",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-bare-frexpf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "bare",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-bare-modf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "bare",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-bare-modff-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "bare",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-bare-sincos-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "bare",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-bare-sincos-wrap-b",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "bare",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-bare-sincosf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "bare",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-bare-sincosf-wrap-b",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "bare",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-outer-frexp-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "outer",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-outer-frexpf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "outer",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-outer-modf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "outer",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-outer-modff-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "outer",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-outer-sincos-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "outer",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-outer-sincos-wrap-b",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "outer",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-outer-sincosf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "outer",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-outer-sincosf-wrap-b",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "outer",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-math-frexp-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "math",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-math-frexpf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "math",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-math-modf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "math",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-math-modff-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "math",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-math-sincos-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "math",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-math-sincos-wrap-b",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "math",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-math-sincosf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "math",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-baseline-lease-math-sincosf-wrap-b",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-baseline-lease",
+      "math",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "host-candidate-lease-libc-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-libc.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease-libc.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-dispatch-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-dispatch.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease-dispatch.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-fast-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-fast.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease-fast.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-math-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-math.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease-math.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-link",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-static",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/contract.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/support.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/cases.c",
+      "/home/icasula/e1-t57-math-outputs/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease-libc.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease-dispatch.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease-fast.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease-math.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-model-math.o",
+      "-lm",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-bare",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-outer",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-math",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-bare-frexp-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-bare-frexp-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-frexp-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-frexpf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-bare-frexpf-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-frexpf-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-modf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-bare-modf-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "modf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-modf-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "modf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-modff-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-bare-modff-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "modff",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-modff-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "modff",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincos-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-bare-sincos-wrap-b",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-bare-sincos-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincos-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincos-disjoint-2-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincos-disjoint-2-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincos-same-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincos-same-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincos-forward-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincos-forward-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincosf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-bare-sincosf-wrap-b",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-bare-sincosf-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincosf-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincosf-disjoint-2-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincosf-disjoint-2-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincosf-same-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincosf-same-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincosf-forward-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-bare-sincosf-forward-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-frexp-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-outer-frexp-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-frexp-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-frexpf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-outer-frexpf-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-frexpf-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-modf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-outer-modf-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "modf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-modf-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "modf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-modff-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-outer-modff-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "modff",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-modff-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "modff",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincos-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-outer-sincos-wrap-b",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-outer-sincos-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincos-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincos-disjoint-2-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincos-disjoint-2-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincos-same-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincos-same-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincos-forward-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincos-forward-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincosf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-outer-sincosf-wrap-b",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-outer-sincosf-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincosf-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincosf-disjoint-2-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincosf-disjoint-2-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincosf-same-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincosf-same-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincosf-forward-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-outer-sincosf-forward-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-frexp-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-math-frexp-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-frexp-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-frexpf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-math-frexpf-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-frexpf-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-modf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-math-modf-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "modf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-modf-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "modf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-modff-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-math-modff-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "modff",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-modff-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "modff",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincos-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-math-sincos-wrap-b",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-math-sincos-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincos-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincos-disjoint-2-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincos-disjoint-2-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincos-same-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincos-same-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincos-forward-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincos-forward-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincosf-wrap-a",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-math-sincosf-wrap-b",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-lease-math-sincosf-disjoint-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincosf-disjoint-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincosf-disjoint-2-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincosf-disjoint-2-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincosf-same-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincosf-same-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincosf-forward-1-zero",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-lease-math-sincosf-forward-1-max",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-candidate-cooperative-libc-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-libc.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cooperative-libc.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cooperative-dispatch-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-dispatch.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cooperative-dispatch.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cooperative-fast-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-fast.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cooperative-fast.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cooperative-math-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-math.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cooperative-math.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cooperative-link",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DT57_NO_PROVIDER",
+      "-static",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/contract.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/support.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/cases.c",
+      "/home/icasula/e1-t57-math-outputs/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cooperative-libc.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cooperative-dispatch.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cooperative-fast.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cooperative-math.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-model-math.o",
+      "-lm",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cooperative"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cooperative-bare",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cooperative",
+      "bare"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cooperative-outer",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cooperative",
+      "outer"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cooperative-math",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cooperative",
+      "math"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cpu-only-libc-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-libc.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cpu-only-libc.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cpu-only-dispatch-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-dispatch.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cpu-only-dispatch.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cpu-only-fast-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-fast.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cpu-only-fast.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cpu-only-math-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-math.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cpu-only-math.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cpu-only-link",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-DT57_NO_PROVIDER",
+      "-static",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/contract.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/support.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/cases.c",
+      "/home/icasula/e1-t57-math-outputs/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cpu-only-libc.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cpu-only-dispatch.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cpu-only-fast.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cpu-only-math.o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-model-math.o",
+      "-lm",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cpu-only"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cpu-only-bare",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cpu-only",
+      "bare"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cpu-only-outer",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cpu-only",
+      "outer"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-cpu-only-math",
+    "command": [
+      "/home/icasula/e1-t57-evidence/unit-first/host-candidate-cpu-only",
+      "math"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-model-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-Dguest=t57_model_guest",
+      "-Dme1_math_dispatch_frame=t57_model_dispatch_frame",
+      "-Dme1_math_dispatch=t57_model_me1_math_dispatch",
+      "-Dmth_sqrt=t57_model_mth_sqrt",
+      "-Dmth_sin=t57_model_mth_sin",
+      "-Dmth_cos=t57_model_mth_cos",
+      "-Dmth_tan=t57_model_mth_tan",
+      "-Dmth_atan=t57_model_mth_atan",
+      "-Dmth_atan2=t57_model_mth_atan2",
+      "-Dmth_asin=t57_model_mth_asin",
+      "-Dmth_acos=t57_model_mth_acos",
+      "-Dmth_exp=t57_model_mth_exp",
+      "-Dmth_log=t57_model_mth_log",
+      "-Dmth_log10=t57_model_mth_log10",
+      "-Dmth_pow=t57_model_mth_pow",
+      "-Dmth_fmod=t57_model_mth_fmod",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/model-math.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-model-math.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-lease-libc-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/baseline-libc.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease-libc.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-lease-dispatch-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/baseline-dispatch.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease-dispatch.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-lease-fast-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/baseline-fast.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease-fast.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-lease-math-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/baseline-math.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease-math.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-lease-link",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DT57_BASELINE",
+      "-static",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/contract.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/support.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/cases.c",
+      "/home/icasula/e1-t57-math-outputs/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/trampoline.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/context.S",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/enter.S",
+      "/home/icasula/e1-t57-evidence/unit-first/trampoline.S",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease-libc.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease-dispatch.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease-fast.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease-math.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-model-math.o",
+      "-lm",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-lease-bare",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "bare"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-lease-outer",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-lease-math",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "math"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-plt",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer-plt"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-lease-bare-frexp-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "bare",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-bare-frexpf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "bare",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-bare-modf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "bare",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-bare-modff-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "bare",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-bare-sincos-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "bare",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-bare-sincos-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "bare",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-bare-sincosf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "bare",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-bare-sincosf-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "bare",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-frexp-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-frexpf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-modf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-modff-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-sincos-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-sincos-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-sincosf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-sincosf-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-math-frexp-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "math",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-math-frexpf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "math",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-math-modf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "math",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-math-modff-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "math",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-math-sincos-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "math",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-math-sincos-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "math",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-math-sincosf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "math",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-math-sincosf-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "math",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-plt-frexp-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer-plt",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-plt-frexpf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer-plt",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-plt-modf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer-plt",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-plt-modff-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer-plt",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-plt-sincos-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer-plt",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-plt-sincos-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer-plt",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-plt-sincosf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer-plt",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-baseline-lease-outer-plt-sincosf-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-baseline-lease",
+      "outer-plt",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 78,
+    "expected": 78
+  },
+  {
+    "name": "aarch64-candidate-lease-libc-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-libc.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease-libc.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-dispatch-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-dispatch.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease-dispatch.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-fast-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-fast.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease-fast.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-math-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-math.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease-math.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-link",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-static",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/contract.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/support.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/cases.c",
+      "/home/icasula/e1-t57-math-outputs/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/trampoline.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/context.S",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/enter.S",
+      "/home/icasula/e1-t57-evidence/unit-first/trampoline.S",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease-libc.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease-dispatch.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease-fast.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease-math.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-model-math.o",
+      "-lm",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-bare",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-math",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-frexp-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-frexp-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-frexp-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-frexpf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-frexpf-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-frexpf-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-modf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-modf-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "modf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-modf-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "modf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-modff-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-modff-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "modff",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-modff-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "modff",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincos-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincos-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincos-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincos-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincos-disjoint-2-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincos-disjoint-2-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincos-same-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincos-same-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincos-forward-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincos-forward-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincos",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincosf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincosf-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincosf-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincosf-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincosf-disjoint-2-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincosf-disjoint-2-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincosf-same-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincosf-same-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincosf-forward-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-bare-sincosf-forward-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "bare",
+      "sincosf",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-frexp-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-frexp-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-frexp-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-frexpf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-frexpf-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-frexpf-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-modf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-modf-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "modf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-modf-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "modf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-modff-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-modff-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "modff",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-modff-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "modff",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincos-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincos-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincos-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincos-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincos-disjoint-2-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincos-disjoint-2-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincos-same-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincos-same-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincos-forward-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincos-forward-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincos",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincosf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincosf-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincosf-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincosf-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincosf-disjoint-2-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincosf-disjoint-2-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincosf-same-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincosf-same-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincosf-forward-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-sincosf-forward-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer",
+      "sincosf",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-frexp-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-math-frexp-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-frexp-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-frexpf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-math-frexpf-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-frexpf-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-modf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-math-modf-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "modf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-modf-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "modf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-modff-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-math-modff-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "modff",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-modff-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "modff",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincos-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincos-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincos-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincos-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincos-disjoint-2-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincos-disjoint-2-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincos-same-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincos-same-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincos-forward-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincos-forward-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincos",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincosf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincosf-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincosf-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincosf-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincosf-disjoint-2-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincosf-disjoint-2-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincosf-same-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincosf-same-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincosf-forward-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-math-sincosf-forward-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "math",
+      "sincosf",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-frexp-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "frexp",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-frexp-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-frexp-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "frexp",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-frexpf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "frexpf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-frexpf-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-frexpf-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "frexpf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-modf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "modf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-modf-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "modf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-modf-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "modf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-modff-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "modff",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-modff-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "modff",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-modff-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "modff",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincos-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincos",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincos-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincos",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincos-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincos-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincos-disjoint-2-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincos-disjoint-2-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincos",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincos-same-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincos",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincos-same-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincos",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincos-forward-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincos",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincos-forward-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincos",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincosf-wrap-a",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincosf",
+      "finite",
+      "wrap-a"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincosf-wrap-b",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincosf",
+      "finite",
+      "wrap-b"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincosf-disjoint-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincosf-disjoint-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincosf-disjoint-2-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "zero",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincosf-disjoint-2-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincosf",
+      "fraction",
+      "disjoint",
+      "max",
+      "2"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincosf-same-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincosf",
+      "fraction",
+      "same",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincosf-same-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincosf",
+      "fraction",
+      "same",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincosf-forward-1-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincosf",
+      "fraction",
+      "forward",
+      "zero",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-lease-outer-plt-sincosf-forward-1-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-lease",
+      "outer-plt",
+      "sincosf",
+      "fraction",
+      "forward",
+      "max",
+      "1"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-candidate-cooperative-libc-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-libc.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cooperative-libc.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cooperative-dispatch-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-dispatch.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cooperative-dispatch.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cooperative-fast-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-fast.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cooperative-fast.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cooperative-math-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-math.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cooperative-math.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cooperative-link",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DT57_NO_PROVIDER",
+      "-static",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/contract.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/support.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/cases.c",
+      "/home/icasula/e1-t57-math-outputs/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/trampoline.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/context.S",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/enter.S",
+      "/home/icasula/e1-t57-evidence/unit-first/trampoline.S",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cooperative-libc.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cooperative-dispatch.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cooperative-fast.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cooperative-math.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-model-math.o",
+      "-lm",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cooperative"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cooperative-bare",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cooperative",
+      "bare"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cooperative-outer",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cooperative",
+      "outer"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cooperative-math",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cooperative",
+      "math"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cooperative-outer-plt",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cooperative",
+      "outer-plt"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cpu-only-libc-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-libc.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cpu-only-libc.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cpu-only-dispatch-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-dispatch.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cpu-only-dispatch.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cpu-only-fast-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-fast.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cpu-only-fast.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cpu-only-math-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-c",
+      "/home/icasula/e1-t57-evidence/unit-first/candidate-math.c",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cpu-only-math.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cpu-only-link",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/bare",
+      "-I/home/icasula/e1-t57-math-outputs/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-DT57_NO_PROVIDER",
+      "-static",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/contract.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/support.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/cases.c",
+      "/home/icasula/e1-t57-math-outputs/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/trampoline.c",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/context.S",
+      "/home/icasula/e1-t57-math-outputs/tests/t57_math_outputs/enter.S",
+      "/home/icasula/e1-t57-evidence/unit-first/trampoline.S",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cpu-only-libc.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cpu-only-dispatch.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cpu-only-fast.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cpu-only-math.o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-model-math.o",
+      "-lm",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cpu-only"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cpu-only-bare",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cpu-only",
+      "bare"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cpu-only-outer",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cpu-only",
+      "outer"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cpu-only-math",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cpu-only",
+      "math"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-cpu-only-outer-plt",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/unit-first/aarch64-candidate-cpu-only",
+      "outer-plt"
+    ],
+    "rc": 0,
+    "expected": 0
+  }
+]

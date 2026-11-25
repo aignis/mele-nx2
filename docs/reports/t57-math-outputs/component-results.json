@@ -1,0 +1,48 @@
+[
+  {
+    "name": "host-libm-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "/home/icasula/e1-t57-math-outputs/tests/hle/libm_test.c",
+      "/home/icasula/e1-t57-math-outputs/runtime/bare/libm_shims.c",
+      "-lm",
+      "-o",
+      "/home/icasula/e1-t57-evidence/components/host-libm"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "host-libm",
+    "command": [
+      "/home/icasula/e1-t57-evidence/components/host-libm"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "aarch64-libm-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "/home/icasula/e1-t57-math-outputs/tests/hle/libm_test.c",
+      "/home/icasula/e1-t57-math-outputs/runtime/bare/libm_shims.c",
+      "-static",
+      "-lm",
+      "-o",
+      "/home/icasula/e1-t57-evidence/components/aarch64-libm"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "aarch64-libm",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t57-evidence/components/aarch64-libm"
+    ],
+    "rc": 0
+  }
+]

@@ -244,6 +244,32 @@ static int m_streq(const char *a, const char *b) {
     return *a == *b;
 }
 
+/* Publish scalar outputs without a service lock. Overlapping sin/cos outputs
+ * share one reservation so readback cannot split their ordered stores. Disjoint
+ * outputs retain two exact ranges and never hold nested reservations. */
+static int m_output_ok(uint64_t address, uint64_t bytes, uint64_t gsize) {
+    return address && address < gsize && bytes <= gsize - address;
+}
+static void m_publish(uint64_t address, const void *value, uint64_t bytes, uint64_t gsize) {
+    if (!m_output_ok(address, bytes, gsize)) return;
+    uint64_t token = lift_guest_write_begin(address, bytes);
+    __builtin_memcpy(guest + address, value, bytes);
+    lift_guest_write_end(token);
+}
+static void m_publish_pair(uint64_t a, uint64_t b, const void *s, const void *c,
+                           uint64_t bytes, uint64_t gsize) {
+    uint64_t first = a < b ? a : b, last = a < b ? b : a;
+    if (m_output_ok(a, bytes, gsize) && m_output_ok(b, bytes, gsize) && last - first < bytes) {
+        uint64_t token = lift_guest_write_begin(first, last - first + bytes);
+        __builtin_memcpy(guest + a, s, bytes);
+        __builtin_memcpy(guest + b, c, bytes);
+        lift_guest_write_end(token);
+    } else {
+        m_publish(a, s, bytes, gsize);
+        m_publish(b, c, bytes, gsize);
+    }
+}
+
 /* Returns 1 when `name` is a math import it handled; *ret is the integer return (RAX). */
 int me1_math_dispatch_frame(const char *name, const uint64_t *a, uint64_t *ret, uint64_t gsize, LiftHleResult *result) {
     const uint64_t rdi = a[5], rsi = a[4];
@@ -276,15 +302,19 @@ int me1_math_dispatch_frame(const char *name, const uint64_t *a, uint64_t *ret, 
         int e;
         is_f = EQ("frexpf");
         r = m_frexp(is_f ? (double)f0 : x0, &e);
-        if (rdi && rdi + 4 <= gsize) *(int32_t *)(void *)(guest + rdi) = e;
+        int32_t output = e;
+        m_publish(rdi, &output, 4, gsize);
         goto out_d;
     }
     if (EQ("modf") || EQ("modff")) {
         is_f = EQ("modff");
         double v = is_f ? (double)f0 : x0, ip = m_trunc(v);
-        if (rdi) {
-            if (is_f && rdi + 4 <= gsize) *(uint32_t *)(void *)(guest + rdi) = f2bits((float)ip);
-            if (!is_f && rdi + 8 <= gsize) *(uint64_t *)(void *)(guest + rdi) = d2bits(ip);
+        if (is_f) {
+            uint32_t output = f2bits((float)ip);
+            m_publish(rdi, &output, 4, gsize);
+        } else {
+            uint64_t output = d2bits(ip);
+            m_publish(rdi, &output, 8, gsize);
         }
         r = m_isinf(v) ? 0 : v - ip;
         goto out_d;
@@ -293,11 +323,11 @@ int me1_math_dispatch_frame(const char *name, const uint64_t *a, uint64_t *ret, 
         is_f = EQ("sincosf");
         double v = is_f ? (double)f0 : x0, s = mth_sin(v), c = mth_cos(v);
         if (is_f) {
-            if (rdi && rdi + 4 <= gsize) *(uint32_t *)(void *)(guest + rdi) = f2bits((float)s);
-            if (rsi && rsi + 4 <= gsize) *(uint32_t *)(void *)(guest + rsi) = f2bits((float)c);
+            uint32_t sine = f2bits((float)s), cosine = f2bits((float)c);
+            m_publish_pair(rdi, rsi, &sine, &cosine, 4, gsize);
         } else {
-            if (rdi && rdi + 8 <= gsize) *(uint64_t *)(void *)(guest + rdi) = d2bits(s);
-            if (rsi && rsi + 8 <= gsize) *(uint64_t *)(void *)(guest + rsi) = d2bits(c);
+            uint64_t sine = d2bits(s), cosine = d2bits(c);
+            m_publish_pair(rdi, rsi, &sine, &cosine, 8, gsize);
         }
         return 1;   /* void */
     }

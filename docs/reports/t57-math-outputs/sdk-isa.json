@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-t57-evidence/sdk/writers-sdk.a",
+  "bytes": 3307604,
+  "sha256": "cc2260d5ffcfa132decf12e5d2743c366877774f7cb8380aca599660b9fb4a95",
+  "member_count": 12,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

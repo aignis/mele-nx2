@@ -1,0 +1,80 @@
+[
+  {
+    "name": "frexp",
+    "imported": true,
+    "guest_entry": "0x1cf7400",
+    "import_line": 697,
+    "import_record": "{UINT64_C(0x1cf7400), UINT64_C(0x259c110), 476, 1, \"kA-TdiOCsaY\", \"kA-TdiOCsaY#4#2\", \"frexp\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libm_shims.c",
+    "output_bytes": 4,
+    "output_count": 1,
+    "reservations": "single exact range if valid",
+    "null_output_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "frexpf",
+    "imported": true,
+    "guest_entry": "0x1cf4cd0",
+    "import_line": 70,
+    "import_record": "{UINT64_C(0x1cf4cd0), UINT64_C(0x259ad78), 477, 1, \"aaDMGGkXFxo\", \"aaDMGGkXFxo#4#2\", \"frexpf\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libm_shims.c",
+    "output_bytes": 4,
+    "output_count": 1,
+    "reservations": "single exact range if valid",
+    "null_output_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "modf",
+    "imported": true,
+    "guest_entry": "0x1cf6810",
+    "import_line": 506,
+    "import_record": "{UINT64_C(0x1cf6810), UINT64_C(0x259bb18), 502, 1, \"0WMHDb5Dt94\", \"0WMHDb5Dt94#4#2\", \"modf\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libm_shims.c",
+    "output_bytes": 8,
+    "output_count": 1,
+    "reservations": "single exact range if valid",
+    "null_output_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "modff",
+    "imported": false,
+    "guest_entry": null,
+    "import_line": null,
+    "import_record": null,
+    "provider": "runtime/bare/libm_shims.c",
+    "output_bytes": 4,
+    "output_count": 1,
+    "reservations": "single exact range if valid",
+    "null_output_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "sincos",
+    "imported": true,
+    "guest_entry": "0x1cf72e0",
+    "import_line": 679,
+    "import_record": "{UINT64_C(0x1cf72e0), UINT64_C(0x259c080), 526, 1, \"jMB7EFyu30Y\", \"jMB7EFyu30Y#4#2\", \"sincos\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libm_shims.c",
+    "output_bytes": 8,
+    "output_count": 2,
+    "reservations": "exact union when overlapping; otherwise individual valid ranges in sine/cosine order",
+    "null_output_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "sincosf",
+    "imported": true,
+    "guest_entry": "0x1cf6a60",
+    "import_line": 543,
+    "import_record": "{UINT64_C(0x1cf6a60), UINT64_C(0x259bc40), 527, 1, \"pztV4AF18iI\", \"pztV4AF18iI#4#2\", \"sincosf\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libm_shims.c",
+    "output_bytes": 4,
+    "output_count": 2,
+    "reservations": "exact union when overlapping; otherwise individual valid ranges in sine/cosine order",
+    "null_output_writes": false,
+    "fast_provider": null
+  }
+]
