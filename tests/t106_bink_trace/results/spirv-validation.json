@@ -1,0 +1,625 @@
+[
+  {
+    "run": "1",
+    "shader": "0x0000000050707da1_0.spv",
+    "sha256": "1b10621e3b5e8ac7f1469f5af7649a25a506d39d503babe07e77d4d07f1b2a0c",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1",
+    "shader": "0x0000000091e6c9d9_0.spv",
+    "sha256": "3dd94d392d5990f047aef35f36030dfe7d76009d6bb7831b71a919a81ce8c07a",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1",
+    "shader": "0x00000000931fd64a_0.spv",
+    "sha256": "ee60cb54810e34a1cf30edce65773a2d691ff9042473238f6b7673db3d49c352",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1",
+    "shader": "0x000000003216031a_0.spv",
+    "sha256": "cdd5dcae948d7d2bafc242d6a78f11beb1b79b1eaa30986b64c7cbc0e93f1d0d",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1",
+    "shader": "0x0000000093159b80_0.spv",
+    "sha256": "d31737fb17b18accfa094296fe3ed2687360daba3b247a3312f5fdf777bd9dfd",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1",
+    "shader": "0x0000000047b697ae_0.spv",
+    "sha256": "e664772eddc09e64d26917855303678ce727d48b36fd3c222a39d0395c9ef646",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1",
+    "shader": "0x0000000066955b0a_0.spv",
+    "sha256": "836f7fbd5a24674c18792cb5a62563e7c554486fa371074cd375e48c845a8ac7",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1",
+    "shader": "0x000000006fda3731_0.spv",
+    "sha256": "d9505602f02b7f0fa49fc3df84d47b92f70e338a361b585aa1d47dda063e2415",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1",
+    "shader": "0x0000000053f1d333_0.spv",
+    "sha256": "1c8afc9f79c0cc6b589b6f024ea252fb62bd326c5fae44703df4dacef3b649f8",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000009ff8f97b_0.spv",
+    "sha256": "50ec06b67076c1a306ed5b7147a0798328adf1d2cc8910bf3770eb0c8eae40b0",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000ca7ba686_0.spv",
+    "sha256": "9302ed4c8b43d019f89e91877f760499c7b89bd6fd5b29b135498640c25b83b8",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000d0b46c74_0.spv",
+    "sha256": "ec464ef319fb86cca63f7505f7d1d4fb693327d5b6761a2d02f55c35178a5b39",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000a67b3327_0.spv",
+    "sha256": "e040f925b0cc3df0a7e2f599e7b19ee7912a1f5c3fb7455501f166092b866517",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000ffc6b339_0.spv",
+    "sha256": "1497312c6fe70f46493621df1de5f663c7d95ebc9dd4709dccff76b66fdb4030",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000003841aebd_0.spv",
+    "sha256": "8d2a6ab8899ca61180d9156056b150453b321d068a3ef88e08ab4c01170a26cc",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x0000000078dd92db_0.spv",
+    "sha256": "cdfce924257477a2cf5f6527c1ce76eccfb3051bbc43cc86139068adf86db58f",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000001925a328_0.spv",
+    "sha256": "d69cdcafe5683c8f44a4934d4f2a2d5f2b1bf081b7da40b60b5263be9098683d",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x0000000020d737ad_0.spv",
+    "sha256": "0859f3e45e0dc9fe57fcce9f51e86d11ac6e03d44c997754135969ba484a4fcc",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000000716e683_1.spv",
+    "sha256": "334f4ea50e376b50c0123675a527e1a55103303d968c0567ac09097728a71589",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000c6174187_0.spv",
+    "sha256": "0e0fbebb411d5a8d3ab128285aa15e8c16b7b0309615ddec3d27c0251fb6c3b0",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000055031cc_0.spv",
+    "sha256": "ac7ecebcaf4359ce938942b7b6b9f53c66fd8769cd5d1deb566708e59e583b6d",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000c8992885_0.spv",
+    "sha256": "bc7a50b6cd62b8b25b6d43c7b2abd51d18f40e78754d660d12d950a5d902ba4c",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000fe90e47d_1.spv",
+    "sha256": "041eefd5ed7ed5cb1a7a723e25000fe9e5f77a4d22ce5d20a7195d5fe5d9270f",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000cf8cb2ec_0.spv",
+    "sha256": "c96286b6754b4a884271e326768fbcbc5d6fdc73b3013ac2ae3bcdffe6c94f93",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x0000000064f4087a_0.spv",
+    "sha256": "ee4e7a29d8faa8f7b42e8c116daa001c5f468446ab668527f5e2e861ce9046ad",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000000716e683_0.spv",
+    "sha256": "7d126bb0307c0b551b73c467a1c90a28089a947d5b07471f76afb7de3c3cac0d",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000c8e490ab_0.spv",
+    "sha256": "5e2ceebb1fc6807b3e28d06554f53d440ea5bf58dbc24870cc4665ba0e95aaf5",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000103bc0aa_0.spv",
+    "sha256": "51359e45b6747074f57a1cac37a8c3a444a37a49089a6841044856b1e4b62223",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000006819693a_2.spv",
+    "sha256": "80aca210f9ea5b4225d980168dd18327e5070ee3a555fe62349db0c528a9c19e",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000007a135772_0.spv",
+    "sha256": "ab197d9be3ace9cccb8ca77f813090bd472c2cc73831be2f3bc6b3eb798c41cf",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000f6ed4e18_0.spv",
+    "sha256": "876ed84a9f7eca89446e8e4c3d82671a6fa96d860859b1ed35e9f111b72234ed",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000000dff1ab4_0.spv",
+    "sha256": "7c70a018f21e11762ed1f481db0758a8e53f382381438ca3f3f7251edf44fbd6",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000b21f84dc_0.spv",
+    "sha256": "c9e6e5b68d26d790bf89fdc84061c19de27e92b5d2179b95e775bdfde2711c60",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000008ee9762f_0.spv",
+    "sha256": "4b32977098985dd6bf1893f51d3a8faf35b0ca7550ea42c257b71d3b81b7c16d",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x0000000093bf5665_0.spv",
+    "sha256": "c1f1e499873e86a023c7ef84d4f4c8c3eb12053b383c4a4dff6257296116add9",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000192f1092_0.spv",
+    "sha256": "335ce25bb4b47aef30a9353dedd130d42ee17b838822aaf87bcf692150a5908a",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000c6c8b1f2_0.spv",
+    "sha256": "6a5d169a046858fd6e76193e64908c7f48b355c9468b2e4e433a66733617c5fd",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000e5ce543c_0.spv",
+    "sha256": "156904a881edb64575ba47a74ccffd0b8b634f001762506bf966c44eb95e5b45",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000004793c34f_0.spv",
+    "sha256": "cd5f998a7e621a1fda4d881b1f305bf90d7a498ef491eec8cd44591619c8db57",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x0000000052aa86ea_0.spv",
+    "sha256": "725520b6f97826f6a94c3beafbbf959721eae730e0f99ae81a34f3ac6fb23163",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x0000000052aa86ea_2.spv",
+    "sha256": "a1bf22fa95922601ea02803b8fa77dd2173e40b37cca93fa573fff0f4ac1534a",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000000d716c37_0.spv",
+    "sha256": "1d9b95df4db6cd60f8a0a967de645fa12092b95a779e8afee3b4c25073b2b91e",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000aca48bc2_0.spv",
+    "sha256": "f51df6720518ef649a5c112e3aee662508b0b9488da607b20327b03874cbe026",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000009bd4410a_0.spv",
+    "sha256": "5f148edcf69d24a3466f860345461300f2857b11f6cc5d3151678d3d1d15f018",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x0000000089df4230_0.spv",
+    "sha256": "efe5c381cab8ebdca33c66c778119b50effd62c422560177b86e18fa2fafdfef",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x0000000046ce87d4_0.spv",
+    "sha256": "4f4f0b99cec01e300df1d6a2f2256ac99db3386ea553e74586a0ea1f348cdafd",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000ab8284c1_0.spv",
+    "sha256": "15977b8fe9e4f48cb45d48c4156ca231952c920c79e0e3890f606f53f8fc6d50",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000008732f023_0.spv",
+    "sha256": "67a61b49d1a9012dd3c7a009e728521f607fc2c1ccdad6c62db66fcc6d80b256",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000006819693a_1.spv",
+    "sha256": "0d114136d07d3f6200907f2dbb68d5278ae6a3b1150935fac33eca3a73cd2bc6",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000cddb95e0_0.spv",
+    "sha256": "ef5aa71830ace2bf8f3b5dd099fce23f7188264683db62e7e58dea6a73a331f5",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x0000000053afe809_0.spv",
+    "sha256": "7736bf69f3082b878ce619b6b31f605f3c9836afe86d541681e9b9dab2af8e4b",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000008ee9762f_1.spv",
+    "sha256": "01f3f2381319a1c6f2dd454f30dbf3686393a7d1b81669da6b7a34947d7cceb2",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000008311b8b1_0.spv",
+    "sha256": "ccb4ec1bdfaa6bace85f60157b0e23161849bafa29ab0d7c8ec81d6c91984c08",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000bb1b33ec_0.spv",
+    "sha256": "2124e83d2b9a3d886ecdf80a5b07dfe6d419dabcaffa0034dd02717cb015c098",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000009dd52a7e_0.spv",
+    "sha256": "059056bd598480abd6ed49f4cafd1a5425a9b79fe068513c3f488062d7efa415",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000fe90e47d_0.spv",
+    "sha256": "136241084efaefeb69dc37afe3b2afce0b8312159a2388396b0c5748bbc63112",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000006c7dff5a_0.spv",
+    "sha256": "6ed3e4d0837dcdd55800fdcd120bf628d8fd451119e14cf834c7eb13a15f0ecc",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000dcbc5c98_0.spv",
+    "sha256": "c42e94a43a2cd51cacadcce5583230cbe298c6835d4ac77f9f46a0cf94baa50c",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000001b725f91_0.spv",
+    "sha256": "4e32d78e10382c66280346864242003532c36bcd7dd18e2ef8c2174cc0de96b5",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000146b86f0_0.spv",
+    "sha256": "29763417e3b32b6cad588ce25c79dedd685386c9b2b2abdf4521e8303ad358b2",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000003b22c06a_0.spv",
+    "sha256": "26982fb7bd49870b1f17b2820268dbce241f27be46d38d8e83540b4213bcc317",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000001a7701af_0.spv",
+    "sha256": "2f3c41b99add5dfcc319c56aefdc8b6b399e2a77ab94ff985e154bce2f5afaee",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000008ee39732_0.spv",
+    "sha256": "047feb8d15bb626d0055a338193ba0cf281e37d614cbaf62ab6f1008d35856ea",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x0000000066955b0a_0.spv",
+    "sha256": "5d8cb3b10992e2471ce5d289f220c2e477cba7ef47381b86f46bfa27663784d8",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000005182ef5e_0.spv",
+    "sha256": "8f508d15d4614d8a0eb6f21ea308199bc878d5832c30fb09cc763422c19a89bd",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000db062a7c_0.spv",
+    "sha256": "9bc16d5af28c2548427afe2e4af4e52ff1688dd3d49f44c7c67d77684aa65e51",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000838d6712_0.spv",
+    "sha256": "f26f1d45f94912fca1870a5559919c93b9666b87b53c7eeba985e5285e91e263",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000332639ad_0.spv",
+    "sha256": "f8c3892077d7f32fc2df7cff73ce3d119ddee4552ca3a5b76749f1c330efc6a1",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000004793c34f_1.spv",
+    "sha256": "e5407095cc85389fe9ac45e059ba233c3f9981ee44353a3ebc5936a156665757",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000006819693a_3.spv",
+    "sha256": "1beb82b808394edd0557a23aeeecd205ad054799a798574f2a5aad241dcf688d",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x0000000016f32803_0.spv",
+    "sha256": "32059f27f29f2e3cfeeaac66a358450aba6427ac00a82c92aa4544bd59011fda",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000e41f0124_0.spv",
+    "sha256": "cdebb91a241468a4033bc3a32ca3bc6512f094e44c7df2412491934379ac6c41",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000d0371f45_0.spv",
+    "sha256": "9f93fca982253d518bbaed5c2da35bc9cfe75d649defedf9e935610cd849eb15",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000cd340a06_0.spv",
+    "sha256": "ed58c85a470cfc01fb614f85b6448a33aa25789d556f678565613668997316e1",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000e90fe1fe_0.spv",
+    "sha256": "c207a95c6afff1f63e596f1d449879481309a586ab2b6fe64f9a45d4f15f7f88",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000854dc22a_0.spv",
+    "sha256": "07e397d33bdb5e76c98042bc86ed3d650280f319ea5e5524bac8e54c2e3ad719",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000daf9dcb9_0.spv",
+    "sha256": "d37fda89532afd9469ea386aa20b80e11bcac5278629f25d1f19a7b077b2d608",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x000000006819693a_0.spv",
+    "sha256": "0c94771786f5ee1e0438c383de9b424cdf50ea1e56488e29bcb9016a2c6cf995",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x00000000b530d533_0.spv",
+    "sha256": "4683e1508efbecf4596418aaf6d008df0d0a7adbb331794d7443e27bde03e1ab",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "1686",
+    "shader": "0x0000000052aa86ea_1.spv",
+    "sha256": "0938a58ce40e69d3f274e6cb17e6fe6b95bf26daf179e675b994d43d53e5623c",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "stateful",
+    "shader": "0x0000000050707da1_0.spv",
+    "sha256": "1b10621e3b5e8ac7f1469f5af7649a25a506d39d503babe07e77d4d07f1b2a0c",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "stateful",
+    "shader": "0x0000000091e6c9d9_0.spv",
+    "sha256": "3dd94d392d5990f047aef35f36030dfe7d76009d6bb7831b71a919a81ce8c07a",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "stateful",
+    "shader": "0x00000000931fd64a_0.spv",
+    "sha256": "ee60cb54810e34a1cf30edce65773a2d691ff9042473238f6b7673db3d49c352",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "stateful",
+    "shader": "0x000000003216031a_0.spv",
+    "sha256": "cdd5dcae948d7d2bafc242d6a78f11beb1b79b1eaa30986b64c7cbc0e93f1d0d",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "stateful",
+    "shader": "0x0000000093159b80_0.spv",
+    "sha256": "d31737fb17b18accfa094296fe3ed2687360daba3b247a3312f5fdf777bd9dfd",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "stateful",
+    "shader": "0x0000000047b697ae_0.spv",
+    "sha256": "e664772eddc09e64d26917855303678ce727d48b36fd3c222a39d0395c9ef646",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "stateful",
+    "shader": "0x0000000066955b0a_0.spv",
+    "sha256": "836f7fbd5a24674c18792cb5a62563e7c554486fa371074cd375e48c845a8ac7",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "stateful",
+    "shader": "0x000000006fda3731_0.spv",
+    "sha256": "d9505602f02b7f0fa49fc3df84d47b92f70e338a361b585aa1d47dda063e2415",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "run": "stateful",
+    "shader": "0x0000000053f1d333_0.spv",
+    "sha256": "1c8afc9f79c0cc6b589b6f024ea252fb62bd326c5fae44703df4dacef3b649f8",
+    "exit": 0,
+    "error": ""
+  }
+]
