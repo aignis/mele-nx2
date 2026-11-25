@@ -5,7 +5,7 @@ import hashlib,json,re,os
 def harden(root,u,project):
  # Same content-addressed identity method as gcn_switch_build_id.py, scoped to this recompilation path.
  digest=hashlib.sha256(b'T8-cache-format-2\0')
- files=[project/'scripts/t8_prepare_overlay.py',Path(__file__),u/'src/common/serdes.h',u/'src/common/types.h',project/'scripts/t8_srt_overlay.py',project/'scripts/t8_srt_runtime.h',project/'renderer/switch_videocore/abi/backend.cpp',project/'renderer/switch_videocore/include/t8_cache_io.h',project/'scripts/t8_dirty_overlay.py',project/'renderer/switch_videocore/include/t8_dirty_scanner.h']
+ files=[project/'scripts/t8_prepare_overlay.py',Path(__file__),project/'scripts/t106_graphics_overlay.py',project/'renderer/switch_videocore/patches/t106_shared_memory_barrier_pass.cpp',u/'src/common/serdes.h',u/'src/common/types.h',project/'scripts/t8_srt_overlay.py',project/'scripts/t8_srt_runtime.h',project/'renderer/switch_videocore/abi/backend.cpp',project/'renderer/switch_videocore/include/t8_cache_io.h',project/'scripts/t8_dirty_overlay.py',project/'renderer/switch_videocore/include/t8_dirty_scanner.h']
  for folder in [u/'src/shader_recompiler',u/'src/video_core',u/'externals/sirit']:
   files += sorted(p for p in folder.rglob('*') if p.suffix in ['.cpp','.h','.hpp','.inc'])
  rows=[]
