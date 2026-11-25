@@ -6,7 +6,8 @@
     "path": "/mnt/v/masseffect/me1-sw2/out/t62-nave-09.png",
     "sha256": "a5dd8b564a5f9b980f40c011b270ec99689b2cbd6fa4bb6b5d972c54cece6be3",
     "provenance": "Same PNG file and SHA-256 as the prior T62 PC replay; not an independent console capture oracle.",
-    "prior_t62_png_sha256": "a5dd8b564a5f9b980f40c011b270ec99689b2cbd6fa4bb6b5d972c54cece6be3"
+    "prior_t62_png_sha256": "a5dd8b564a5f9b980f40c011b270ec99689b2cbd6fa4bb6b5d972c54cece6be3",
+    "correction_T76": "This PNG was a mislabeled PC intermediary. Actual camera JPEG SHA-256 718ce6b75ac6ec51a7bf4a933d69b736f01fff2016d479c483ce6db9955510b9 is compared separately in tests/t76_photo/results; not the same frame established."
   },
   "binaries": {
     "stages-replay": "11dabdc97105bfb5121f429dc2303b28179d088209b141b5198ff7377020b1f8",

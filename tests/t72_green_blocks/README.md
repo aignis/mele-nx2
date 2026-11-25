@@ -1,3 +1,11 @@
+## T76 provenance correction
+
+The real camera attachment is the JPEG with SHA-256 718ce6b75ac6ec51a7bf4a933d69b736f01fff2016d479c483ce6db9955510b9.
+The PNG named provided-09.png below is only the mislabeled PC intermediary,
+NOT that attachment. See ../t76_photo/README.md for the actual screen comparison.
+The JPEG shows a similar green-block symptom but does not establish the same
+frame or console d09-d13 causality. Original photo and derivatives stay outside Git.
+
 # T72: locate the green-block pattern before the final RGB draw
 
 Base 4d323e05. Diagnostic bank only; no renderer production changes and no NRO.
