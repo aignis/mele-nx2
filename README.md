@@ -28,7 +28,7 @@ tracks what is actually implemented.
 
 ## Switch 2 build record (25 November 2026)
 
-The **09 remains the console-validated baseline**. Builds 11?14 retain it for comparison;
+The **09 remains the console-validated baseline**. Builds 11-15 retain it for comparison;
 none of the checks below establishes sustained 30?60 FPS in the menu. QEMU exercises the
 AArch64 guest CPU/HLE with a video-core mock, not Horizon or the Switch Vulkan renderer.
 
@@ -38,6 +38,7 @@ AArch64 guest CPU/HLE with a video-core mock, not Horizon or the Switch Vulkan r
 | `12-ME1-09-t106-graphics.nro` | 179,621,944 | `3ccae3b08a2850a8164bbcf47d81492d74b592d41b9da36c38f4dad98066e595` |
 | `13-ME1-09-multicore-graphics.nro` | 181,997,624 | `bcccd49c8213209b66ed5cd8c507f7f97d41c60673b47658b6a127ea7821cda5` |
 | `14-ME1-13-run-logs.nro` | 182,009,912 | `edeb8931ea1c704e7638f4e7c4c7cde94c4f7a1fe7aa47db218c2dfb1abe05c8` |
+| `15-ME1-14-boot-trace.nro` | 182,014,008 | `d9d5a62ff0b561df85917b7781e96f2a7d799c13442d42007458dab7975a3b8b` |
 
 **11 ? multicore on 09.** Four guest CPU preferences, graphics/submission on core 4 and
 services on core 5, subject to Horizon's effective CPU mask. Includes B1, B2/B3, B4 and B6;
@@ -94,6 +95,19 @@ the exact SHA-256 listed above. Existing builds were preserved.
 visible warning. The cause remains undiagnosed. Collection and analysis of the per-run
 records are pending (T157/T158); menu correctness/performance is not validated.
 The 13 and validated 09 remain available.
+
+**15 - startup diagnosis on 14.** Reproduces build 14 with `3933e8b2` and rebuilds
+`runtime_lift.c`, `lift_nro_io.c` and `lift_session.c`. Startup breadcrumbs bypass the
+normal logger and trace entry, entropy/reservation, formatting, `atexit`, open, write,
+`fsync`, close and durable `RUN_BEGIN`; failures also leave markers in the reserved run
+directory. This adds evidence for the immediate return seen with 14; it does not establish
+or fix its cause. Final NRO/ELF `check_nro`, ISA (zero prohibited instructions; 25 inherited
+observations matching 14), and the three objects' final-map/symbol checks passed.
+T160's brief production-entry fixture is reused with matching production sources:
+two normal starts and seven individually injected failures passed. Its platform/filesystem
+seams are Linux fixtures; **Horizon startup remains pending**. No five-seed bank was run.
+FTP transfer/readback and a physical console test are pending E4 and the user.
+[Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/b2ae3ab3731369c84c0ae6b2fc5c09a06f5e3e91/tests/t161_nro15/evidence/delivery.json).
 
 ## What the analysis phase produced
 
