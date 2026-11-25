@@ -1,0 +1,3294 @@
+{
+  "unit-r2/aarch64-baseline-lease-bare.log": {
+    "bytes": 33250,
+    "sha256": "f9e92a6529911179b8b9e384bfbdc0be823cd9ac6aef3f60dc511a9897387bca"
+  },
+  "unit-r2/aarch64-baseline-lease-dispatch-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/aarch64-baseline-lease-fast-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/aarch64-baseline-lease-libc-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/aarch64-baseline-lease-link.log": {
+    "bytes": 777,
+    "sha256": "d4638bc30fd70226da680b97825e0299894b132651058f48e4806ca7ad05907b"
+  },
+  "unit-r2/aarch64-baseline-lease-outer.log": {
+    "bytes": 38339,
+    "sha256": "4fc1359733e9ab14cff4ff4ef7f8ae161c40017f0865ff0ac1a18b3ca13e10c4"
+  },
+  "unit-r2/aarch64-candidate-cooperative-bare.log": {
+    "bytes": 33250,
+    "sha256": "f9e92a6529911179b8b9e384bfbdc0be823cd9ac6aef3f60dc511a9897387bca"
+  },
+  "unit-r2/aarch64-candidate-cooperative-dispatch-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/aarch64-candidate-cooperative-fast-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/aarch64-candidate-cooperative-libc-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/aarch64-candidate-cooperative-link.log": {
+    "bytes": 777,
+    "sha256": "d4638bc30fd70226da680b97825e0299894b132651058f48e4806ca7ad05907b"
+  },
+  "unit-r2/aarch64-candidate-cooperative-outer.log": {
+    "bytes": 38339,
+    "sha256": "4fc1359733e9ab14cff4ff4ef7f8ae161c40017f0865ff0ac1a18b3ca13e10c4"
+  },
+  "unit-r2/aarch64-candidate-cpu-only-bare.log": {
+    "bytes": 33250,
+    "sha256": "f9e92a6529911179b8b9e384bfbdc0be823cd9ac6aef3f60dc511a9897387bca"
+  },
+  "unit-r2/aarch64-candidate-cpu-only-dispatch-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/aarch64-candidate-cpu-only-fast-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/aarch64-candidate-cpu-only-libc-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/aarch64-candidate-cpu-only-link.log": {
+    "bytes": 777,
+    "sha256": "d4638bc30fd70226da680b97825e0299894b132651058f48e4806ca7ad05907b"
+  },
+  "unit-r2/aarch64-candidate-cpu-only-outer.log": {
+    "bytes": 38339,
+    "sha256": "4fc1359733e9ab14cff4ff4ef7f8ae161c40017f0865ff0ac1a18b3ca13e10c4"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-allocation-1.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-allocation-2.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-snprintf-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-snprintf-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnprintf-float-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnprintf-float-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnprintf-float-2-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnprintf-float-2-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnprintf-overflow-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnprintf-overflow-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnprintf-overflow-gp-2-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnprintf-overflow-gp-2-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnprintf-overflow-gp-3-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnprintf-overflow-gp-3-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnwprintf_s-alias-va-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnwprintf_s-alias-va-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnwprintf_s-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnwprintf_s-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnwprintf_s-gp-2-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-vsnwprintf_s-gp-2-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-wait-1.log": {
+    "bytes": 90,
+    "sha256": "a4c7e6d254531d556a7227f8042d9e36de056d6d03344e0090768709f9b86cc6"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-wait-2.log": {
+    "bytes": 90,
+    "sha256": "a4c7e6d254531d556a7227f8042d9e36de056d6d03344e0090768709f9b86cc6"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-wprintf-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare-wprintf-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-bare.log": {
+    "bytes": 33250,
+    "sha256": "f9e92a6529911179b8b9e384bfbdc0be823cd9ac6aef3f60dc511a9897387bca"
+  },
+  "unit-r2/aarch64-candidate-lease-dispatch-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/aarch64-candidate-lease-fast-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/aarch64-candidate-lease-libc-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/aarch64-candidate-lease-link.log": {
+    "bytes": 777,
+    "sha256": "d4638bc30fd70226da680b97825e0299894b132651058f48e4806ca7ad05907b"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-allocation-1.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-allocation-2.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-snprintf-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-snprintf-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnprintf-float-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnprintf-float-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnprintf-float-2-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnprintf-float-2-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnprintf-overflow-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnprintf-overflow-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnprintf-overflow-gp-2-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnprintf-overflow-gp-2-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnprintf-overflow-gp-3-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnprintf-overflow-gp-3-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnwprintf_s-alias-va-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnwprintf_s-alias-va-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnwprintf_s-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnwprintf_s-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnwprintf_s-gp-2-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-vsnwprintf_s-gp-2-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-wait-1.log": {
+    "bytes": 191,
+    "sha256": "8dcf81e6ece66dcc81b4d635e502c74c7253cd494d3fcf67e565511764f8f8d4"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-wait-2.log": {
+    "bytes": 191,
+    "sha256": "8dcf81e6ece66dcc81b4d635e502c74c7253cd494d3fcf67e565511764f8f8d4"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-wprintf-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer-wprintf-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/aarch64-candidate-lease-outer.log": {
+    "bytes": 38339,
+    "sha256": "4fc1359733e9ab14cff4ff4ef7f8ae161c40017f0865ff0ac1a18b3ca13e10c4"
+  },
+  "unit-r2/aarch64-model-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/baseline-libc.c": {
+    "bytes": 189311,
+    "sha256": "f42145b5a3285e9c83649313fee2b4369d1a74465634974af8dc6497245b8c68"
+  },
+  "unit-r2/baseline.sed": {
+    "bytes": 3306,
+    "sha256": "da1332608b164c9a585bf855e6f03baa4245a27daa87a723611ed0911a1e7c4e"
+  },
+  "unit-r2/candidate-libc.c": {
+    "bytes": 197590,
+    "sha256": "d2c8c0f82c5a77061db7e4e4ac6c068ccfd20b9185bdde771727650a11fe37bf"
+  },
+  "unit-r2/dispatch.c": {
+    "bytes": 26674,
+    "sha256": "f2d0e4263360c7e697efe22f1bd22fb4145efa5dd283eb36c2ddf2dde68a3193"
+  },
+  "unit-r2/fast.c": {
+    "bytes": 4024,
+    "sha256": "e1a188faa6c921c75d2860f069e8d0c9f8bdd42f634a90d5fa606f53009f0493"
+  },
+  "unit-r2/host-baseline-lease-bare.log": {
+    "bytes": 33250,
+    "sha256": "f9e92a6529911179b8b9e384bfbdc0be823cd9ac6aef3f60dc511a9897387bca"
+  },
+  "unit-r2/host-baseline-lease-dispatch-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/host-baseline-lease-fast-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/host-baseline-lease-libc-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/host-baseline-lease-link.log": {
+    "bytes": 777,
+    "sha256": "d4638bc30fd70226da680b97825e0299894b132651058f48e4806ca7ad05907b"
+  },
+  "unit-r2/host-baseline-lease-outer.log": {
+    "bytes": 38339,
+    "sha256": "4fc1359733e9ab14cff4ff4ef7f8ae161c40017f0865ff0ac1a18b3ca13e10c4"
+  },
+  "unit-r2/host-candidate-cooperative-bare.log": {
+    "bytes": 33250,
+    "sha256": "f9e92a6529911179b8b9e384bfbdc0be823cd9ac6aef3f60dc511a9897387bca"
+  },
+  "unit-r2/host-candidate-cooperative-dispatch-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/host-candidate-cooperative-fast-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/host-candidate-cooperative-libc-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/host-candidate-cooperative-link.log": {
+    "bytes": 777,
+    "sha256": "d4638bc30fd70226da680b97825e0299894b132651058f48e4806ca7ad05907b"
+  },
+  "unit-r2/host-candidate-cooperative-outer.log": {
+    "bytes": 38339,
+    "sha256": "4fc1359733e9ab14cff4ff4ef7f8ae161c40017f0865ff0ac1a18b3ca13e10c4"
+  },
+  "unit-r2/host-candidate-cpu-only-bare.log": {
+    "bytes": 33250,
+    "sha256": "f9e92a6529911179b8b9e384bfbdc0be823cd9ac6aef3f60dc511a9897387bca"
+  },
+  "unit-r2/host-candidate-cpu-only-dispatch-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/host-candidate-cpu-only-fast-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/host-candidate-cpu-only-libc-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/host-candidate-cpu-only-link.log": {
+    "bytes": 777,
+    "sha256": "d4638bc30fd70226da680b97825e0299894b132651058f48e4806ca7ad05907b"
+  },
+  "unit-r2/host-candidate-cpu-only-outer.log": {
+    "bytes": 38339,
+    "sha256": "4fc1359733e9ab14cff4ff4ef7f8ae161c40017f0865ff0ac1a18b3ca13e10c4"
+  },
+  "unit-r2/host-candidate-lease-bare-allocation-1.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-allocation-2.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-snprintf-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-snprintf-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnprintf-float-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnprintf-float-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnprintf-float-2-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnprintf-float-2-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnprintf-overflow-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnprintf-overflow-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnprintf-overflow-gp-2-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnprintf-overflow-gp-2-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnprintf-overflow-gp-3-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnprintf-overflow-gp-3-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnwprintf_s-alias-va-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnwprintf_s-alias-va-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnwprintf_s-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnwprintf_s-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnwprintf_s-gp-2-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-vsnwprintf_s-gp-2-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-wait-1.log": {
+    "bytes": 90,
+    "sha256": "a4c7e6d254531d556a7227f8042d9e36de056d6d03344e0090768709f9b86cc6"
+  },
+  "unit-r2/host-candidate-lease-bare-wait-2.log": {
+    "bytes": 90,
+    "sha256": "a4c7e6d254531d556a7227f8042d9e36de056d6d03344e0090768709f9b86cc6"
+  },
+  "unit-r2/host-candidate-lease-bare-wprintf-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare-wprintf-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-bare.log": {
+    "bytes": 33250,
+    "sha256": "f9e92a6529911179b8b9e384bfbdc0be823cd9ac6aef3f60dc511a9897387bca"
+  },
+  "unit-r2/host-candidate-lease-dispatch-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/host-candidate-lease-fast-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/host-candidate-lease-libc-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/host-candidate-lease-link.log": {
+    "bytes": 777,
+    "sha256": "d4638bc30fd70226da680b97825e0299894b132651058f48e4806ca7ad05907b"
+  },
+  "unit-r2/host-candidate-lease-outer-allocation-1.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-allocation-2.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-snprintf-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-snprintf-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnprintf-float-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnprintf-float-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnprintf-float-2-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnprintf-float-2-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnprintf-overflow-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnprintf-overflow-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnprintf-overflow-gp-2-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnprintf-overflow-gp-2-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnprintf-overflow-gp-3-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnprintf-overflow-gp-3-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnwprintf_s-alias-va-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnwprintf_s-alias-va-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnwprintf_s-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnwprintf_s-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnwprintf_s-gp-2-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-vsnwprintf_s-gp-2-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-wait-1.log": {
+    "bytes": 191,
+    "sha256": "8dcf81e6ece66dcc81b4d635e502c74c7253cd494d3fcf67e565511764f8f8d4"
+  },
+  "unit-r2/host-candidate-lease-outer-wait-2.log": {
+    "bytes": 191,
+    "sha256": "8dcf81e6ece66dcc81b4d635e502c74c7253cd494d3fcf67e565511764f8f8d4"
+  },
+  "unit-r2/host-candidate-lease-outer-wprintf-gp-1-max.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer-wprintf-gp-1-zero.log": {
+    "bytes": 31,
+    "sha256": "88db671cd948e76d9a986156a70a89f2c1add51386c61f2d37024cb270c34dec"
+  },
+  "unit-r2/host-candidate-lease-outer.log": {
+    "bytes": 38339,
+    "sha256": "4fc1359733e9ab14cff4ff4ef7f8ae161c40017f0865ff0ac1a18b3ca13e10c4"
+  },
+  "unit-r2/host-model-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "unit-r2/model-libc.c": {
+    "bytes": 189685,
+    "sha256": "ec41f53c81fb0780a527961b7b645dbb9dd3489ce1853dce9fc05fe220c82b6e"
+  },
+  "unit-r2/results.json": {
+    "bytes": 70511,
+    "sha256": "49f1bbd266c28ac7b89bfd7a22990fe860917f893e038e0aee1da0551b403d5a"
+  },
+  "vulkan-first/bank-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "vulkan-first/bank.cpp": {
+    "bytes": 10399,
+    "sha256": "08dd8deb309a53371f89e59ae9decb7be405a9e7c40ef9b2597edfd3cf8ce8d8"
+  },
+  "vulkan-first/baseline.sed": {
+    "bytes": 3306,
+    "sha256": "da1332608b164c9a585bf855e6f03baa4245a27daa87a723611ed0911a1e7c4e"
+  },
+  "vulkan-first/cases-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "vulkan-first/commands.json": {
+    "bytes": 217301,
+    "sha256": "357779640676268e5005e2bd4898918cefc24801e0aa04cabe0073164d08df24"
+  },
+  "vulkan-first/dispatch-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "vulkan-first/dispatch.c": {
+    "bytes": 26674,
+    "sha256": "f2d0e4263360c7e697efe22f1bd22fb4145efa5dd283eb36c2ddf2dde68a3193"
+  },
+  "vulkan-first/env_prefix.h": {
+    "bytes": 10681,
+    "sha256": "a1b3194aa14590c78ca312b61111d8c552c77d5a1d495de0dfd9b19e62c54d8f"
+  },
+  "vulkan-first/fast-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "vulkan-first/fast.c": {
+    "bytes": 4024,
+    "sha256": "e1a188faa6c921c75d2860f069e8d0c9f8bdd42f634a90d5fa606f53009f0493"
+  },
+  "vulkan-first/fixed-bare-fprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "0901943c32baf3924f8442881ea89687dc44e8e61d349a18093204497ae50ad9"
+  },
+  "vulkan-first/fixed-bare-fprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "0901943c32baf3924f8442881ea89687dc44e8e61d349a18093204497ae50ad9"
+  },
+  "vulkan-first/fixed-bare-fprintf-gp-1.log": {
+    "bytes": 53823,
+    "sha256": "0ae7e500a5fca5a9e9e931829864d562b6f9d154cce55852836d9c3ec58de48b"
+  },
+  "vulkan-first/fixed-bare-printf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "2640e67ddd672d1b9de63d698406554973f66026b0fafd383e09dd180d73fe87"
+  },
+  "vulkan-first/fixed-bare-printf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "2640e67ddd672d1b9de63d698406554973f66026b0fafd383e09dd180d73fe87"
+  },
+  "vulkan-first/fixed-bare-printf-gp-1.log": {
+    "bytes": 53821,
+    "sha256": "8b7b7b2e479110811f452cd03b660711d3d90179412fbb4a99cfbead4c1bf636"
+  },
+  "vulkan-first/fixed-bare-snprintf-empty-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "dc079e2ea20fe51c32e01410d6e4865062c5a7b8407b51a217fdef9a48fc8338"
+  },
+  "vulkan-first/fixed-bare-snprintf-empty-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "dc079e2ea20fe51c32e01410d6e4865062c5a7b8407b51a217fdef9a48fc8338"
+  },
+  "vulkan-first/fixed-bare-snprintf-empty-1.log": {
+    "bytes": 53831,
+    "sha256": "6377939f1fcb475647b3deb86de62dcf4ee6646fb1a99452ae245a4c0f07f864"
+  },
+  "vulkan-first/fixed-bare-snprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "24aa2abec53dcb267db980567aa2dbcbf587a120349ad7aa928cdae3d02b43e7"
+  },
+  "vulkan-first/fixed-bare-snprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "24aa2abec53dcb267db980567aa2dbcbf587a120349ad7aa928cdae3d02b43e7"
+  },
+  "vulkan-first/fixed-bare-snprintf-gp-1.log": {
+    "bytes": 53825,
+    "sha256": "51d4e93a88534227ec64c8d49a03079e2dbfedd7c98399f71ca66d4e67a5f4dc"
+  },
+  "vulkan-first/fixed-bare-snprintf-one-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "81e01e468b7d8de6ce08213e54d432a3f2e7502fd2ad1f17cf2a46957e22f458"
+  },
+  "vulkan-first/fixed-bare-snprintf-one-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "81e01e468b7d8de6ce08213e54d432a3f2e7502fd2ad1f17cf2a46957e22f458"
+  },
+  "vulkan-first/fixed-bare-snprintf-one-1.log": {
+    "bytes": 53827,
+    "sha256": "c3dd6174ce07b47dfdd2a5f4a13dac5f34156d7a08d291e02fbd462673dbfe36"
+  },
+  "vulkan-first/fixed-bare-snprintf-truncate-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "721d878e62f149e40cc2045beb500abddf415087fdbb980e034185d98a8a400a"
+  },
+  "vulkan-first/fixed-bare-snprintf-truncate-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "721d878e62f149e40cc2045beb500abddf415087fdbb980e034185d98a8a400a"
+  },
+  "vulkan-first/fixed-bare-snprintf-truncate-1.log": {
+    "bytes": 53837,
+    "sha256": "e93ed1b2200c8cfa5da26b03fbf53aca7af055b95eea635d2eb45f20758b439f"
+  },
+  "vulkan-first/fixed-bare-snprintf-zero-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "4ad7750ea00eaa995be085b0217613ead6fd5eec76684cdcd3612a95cf683710"
+  },
+  "vulkan-first/fixed-bare-snprintf-zero-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "4ad7750ea00eaa995be085b0217613ead6fd5eec76684cdcd3612a95cf683710"
+  },
+  "vulkan-first/fixed-bare-snprintf-zero-1.log": {
+    "bytes": 53852,
+    "sha256": "51f24899ab85a010415108d9a2c49fe8321bf926b1959b1f3ec8df0f32a2f878"
+  },
+  "vulkan-first/fixed-bare-sprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "0e2d139252fc1bdd972659fde81cbcf3e22f59485fa9ea79bdf104af1d39a5fc"
+  },
+  "vulkan-first/fixed-bare-sprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "0e2d139252fc1bdd972659fde81cbcf3e22f59485fa9ea79bdf104af1d39a5fc"
+  },
+  "vulkan-first/fixed-bare-sprintf-gp-1.log": {
+    "bytes": 53823,
+    "sha256": "a81fbce1263e29198337266cddceb3504e83a7367ccdfb103e92ae3cf580c536"
+  },
+  "vulkan-first/fixed-bare-sprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "24aa2abec53dcb267db980567aa2dbcbf587a120349ad7aa928cdae3d02b43e7"
+  },
+  "vulkan-first/fixed-bare-sprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "24aa2abec53dcb267db980567aa2dbcbf587a120349ad7aa928cdae3d02b43e7"
+  },
+  "vulkan-first/fixed-bare-sprintf_s-gp-1.log": {
+    "bytes": 53827,
+    "sha256": "2d7800f28149119be6511e4c2aa4d21f85f9c04deffe1ca3570f13057471a3f1"
+  },
+  "vulkan-first/fixed-bare-swprintf-empty-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "747ac473f0374aae6a2ccbedc8062b7514c302079456187aee58c9c6b3ae4b81"
+  },
+  "vulkan-first/fixed-bare-swprintf-empty-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "747ac473f0374aae6a2ccbedc8062b7514c302079456187aee58c9c6b3ae4b81"
+  },
+  "vulkan-first/fixed-bare-swprintf-empty-1.log": {
+    "bytes": 53831,
+    "sha256": "77dc910cc016b0d492b087805426afd769adc27f39543a930b37ac8b126ede1f"
+  },
+  "vulkan-first/fixed-bare-swprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "72e585f77704305963e1091ab8f5f5906ee77f631f79eb589172957d2dbaa9e2"
+  },
+  "vulkan-first/fixed-bare-swprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "72e585f77704305963e1091ab8f5f5906ee77f631f79eb589172957d2dbaa9e2"
+  },
+  "vulkan-first/fixed-bare-swprintf-gp-1.log": {
+    "bytes": 53825,
+    "sha256": "d93e16f8404af4bdfc44fa559986b9fa02276b88a65e1327d367f19bb0254528"
+  },
+  "vulkan-first/fixed-bare-swprintf-one-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "055013f888124b7fa36521b45b8277a46bc8f3e705a3571ddeaf74bf9a76820a"
+  },
+  "vulkan-first/fixed-bare-swprintf-one-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "055013f888124b7fa36521b45b8277a46bc8f3e705a3571ddeaf74bf9a76820a"
+  },
+  "vulkan-first/fixed-bare-swprintf-one-1.log": {
+    "bytes": 53842,
+    "sha256": "d4e1192f22bd1616c530bb453557314fda525be1fe64d8fd86ee1c29093c1bbe"
+  },
+  "vulkan-first/fixed-bare-swprintf-truncate-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "149f0a7dc7c2fab7d30e39256f35fb9ed7dc170f249c05da95a7cdaa7e637dd3"
+  },
+  "vulkan-first/fixed-bare-swprintf-truncate-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "149f0a7dc7c2fab7d30e39256f35fb9ed7dc170f249c05da95a7cdaa7e637dd3"
+  },
+  "vulkan-first/fixed-bare-swprintf-truncate-1.log": {
+    "bytes": 53852,
+    "sha256": "c81c3771864a49e26cdc931eefc45467ece0c6f3a0afc67bc280393a27e0fd02"
+  },
+  "vulkan-first/fixed-bare-swprintf-zero-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "2fd5a991bc3c066e2b8f11aecc1204f12c53e3f35eaa1a12e46d95096e0f4be7"
+  },
+  "vulkan-first/fixed-bare-swprintf-zero-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "2fd5a991bc3c066e2b8f11aecc1204f12c53e3f35eaa1a12e46d95096e0f4be7"
+  },
+  "vulkan-first/fixed-bare-swprintf-zero-1.log": {
+    "bytes": 53867,
+    "sha256": "4dd9f9a920b582b183d695e5ac087b278e0f0411f94a08bad96ff0c3931f6771"
+  },
+  "vulkan-first/fixed-bare-swprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "72e585f77704305963e1091ab8f5f5906ee77f631f79eb589172957d2dbaa9e2"
+  },
+  "vulkan-first/fixed-bare-swprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "72e585f77704305963e1091ab8f5f5906ee77f631f79eb589172957d2dbaa9e2"
+  },
+  "vulkan-first/fixed-bare-swprintf_s-gp-1.log": {
+    "bytes": 53829,
+    "sha256": "0138cd17cb562c4705d46715d92811f9e2c3f5c8dfd53cd02c760df81f595e9c"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-format-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b77495a30c926495158184f9b9cdaef907b4750c9b81f60265b574684a129861"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-format-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "b77495a30c926495158184f9b9cdaef907b4750c9b81f60265b574684a129861"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-format-2.log": {
+    "bytes": 53847,
+    "sha256": "92db95e2916eb306c60da928e16eff81b624e43cc2e3a603ad6b03a0a1bfe914"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-string-backward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "43647148af4faa9ef128abec75a8d5942751bafa008a1176ef8e6d3a01cc3e4c"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-string-backward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "43647148af4faa9ef128abec75a8d5942751bafa008a1176ef8e6d3a01cc3e4c"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-string-backward-2.log": {
+    "bytes": 53865,
+    "sha256": "1074d45af983654c556ac14dffe38a40dc42d882fdd9ab5a61a734f13067479d"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-string-forward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "3286fea176dc942da7a94f4e4968b1761ed323d52dae5f70e438985efe61a2e2"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-string-forward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "3286fea176dc942da7a94f4e4968b1761ed323d52dae5f70e438985efe61a2e2"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-string-forward-2.log": {
+    "bytes": 53863,
+    "sha256": "a92fe2e7843bb23143f67cd9c14a2c4d95e4f567d7873a42a01587d4d2b9dfa5"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-va-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "d32660592d8ee05f0b2d1b4b6adf8b44bffaf41499c9f7722b090296755746e0"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-va-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "d32660592d8ee05f0b2d1b4b6adf8b44bffaf41499c9f7722b090296755746e0"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-va-1.log": {
+    "bytes": 53839,
+    "sha256": "56c5cf25f0711eb5ac5e99b2b73cdb26ede5068257b3f53d989c4ae2634acdb6"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-va-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "d32660592d8ee05f0b2d1b4b6adf8b44bffaf41499c9f7722b090296755746e0"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-va-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "d32660592d8ee05f0b2d1b4b6adf8b44bffaf41499c9f7722b090296755746e0"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-alias-va-2.log": {
+    "bytes": 53839,
+    "sha256": "c5d526bd740d1a7174351d214e08794858f19759cf6dc57d878cfacc9b7f8dca"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-float-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b7f74205d9d7d48309baf3951402335d664d8a604b21f68412c38ff2f6588a1e"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-float-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "b7f74205d9d7d48309baf3951402335d664d8a604b21f68412c38ff2f6588a1e"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-float-1.log": {
+    "bytes": 53833,
+    "sha256": "b5cd158239136be688e0348e65b8bebbc84466e860fa439ef27ba2a2d347d132"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-float-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b7f74205d9d7d48309baf3951402335d664d8a604b21f68412c38ff2f6588a1e"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-float-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "b7f74205d9d7d48309baf3951402335d664d8a604b21f68412c38ff2f6588a1e"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-float-2.log": {
+    "bytes": 53833,
+    "sha256": "a53119827889149cdda2199037ee771b21ae80d2dc40238978534e5ed5024d88"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-gp-1.log": {
+    "bytes": 53827,
+    "sha256": "205a457f10eb5c922044bc6d2119033262ccd90cd9e4a7044a9dc513fc0e4e16"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-gp-2.log": {
+    "bytes": 53827,
+    "sha256": "cd61aa173e55431cee06b288f789a469dc01563eea12991bfe4ed5f14aec21b9"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-invalid-format-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "963c93dad31d7835fb3421fb8c23a585f3daa62bdb0c003b019083c818394d5e"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-invalid-format-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "963c93dad31d7835fb3421fb8c23a585f3daa62bdb0c003b019083c818394d5e"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-invalid-format-1.log": {
+    "bytes": 53851,
+    "sha256": "8bf2015888239379c6e4d3841f45f6114070b7506dd37936e1341bd3548cea2e"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-mixed-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "bce04f3403e98dec2ae53065a9194823a74938b1769fafade1e52d90d1997663"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-mixed-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "bce04f3403e98dec2ae53065a9194823a74938b1769fafade1e52d90d1997663"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-mixed-1.log": {
+    "bytes": 53833,
+    "sha256": "68bc7a689803f6f287d27f180864004d8e3fb09dca7a3e65c7fcc33daad82df4"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-overflow-fp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5304c8e4698080237ae1e719e2d37dff87c0a451f310899121cdf1f3e5e3679b"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-overflow-fp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "5304c8e4698080237ae1e719e2d37dff87c0a451f310899121cdf1f3e5e3679b"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-overflow-fp-1.log": {
+    "bytes": 53846,
+    "sha256": "c5035a254d00b4cfedaf4556529eb2b48eb57d181736c6cb23d71fd9a68b4c6f"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-overflow-gp-3/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5a5a229fbb8e66e17e2250d9880815d2ae1255ff482fc61c7ade7ffeb1e6b507"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-overflow-gp-3/final.bin": {
+    "bytes": 65536,
+    "sha256": "5a5a229fbb8e66e17e2250d9880815d2ae1255ff482fc61c7ade7ffeb1e6b507"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-overflow-gp-3.log": {
+    "bytes": 53846,
+    "sha256": "dfe3a8b2676d339b7d489f6000a6ec7b209d6db394168b61c29102a21f4acea0"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-zero-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "e406bb4c6519b9eaf62342ff3723fd04cd11f8f458a6564ba609792feb0f16f5"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-zero-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "e406bb4c6519b9eaf62342ff3723fd04cd11f8f458a6564ba609792feb0f16f5"
+  },
+  "vulkan-first/fixed-bare-vsnprintf-zero-1.log": {
+    "bytes": 53831,
+    "sha256": "a2b6588d05b38f63376955717ad7f9af7cfb9ae544db929a74cf4c56dfb4d484"
+  },
+  "vulkan-first/fixed-bare-vsnprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-bare-vsnprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-bare-vsnprintf_s-gp-1.log": {
+    "bytes": 53831,
+    "sha256": "920b0a8db07d1975f76802849e40d1bb43cf729e3af87c700dc3c1d07235abcc"
+  },
+  "vulkan-first/fixed-bare-vsnprintf_s-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-bare-vsnprintf_s-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-bare-vsnprintf_s-gp-2.log": {
+    "bytes": 53831,
+    "sha256": "03a61c60c0212560e2f40f4919085833a5e05ec5665c80f8c4a949fe5958fe76"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-format-future-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "a1c440cc4b25c9f203789dcaf762612049844ebb1f0471378ec5de208fc00aa6"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-format-future-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "a1c440cc4b25c9f203789dcaf762612049844ebb1f0471378ec5de208fc00aa6"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-format-future-1.log": {
+    "bytes": 53870,
+    "sha256": "c3eed6d74219023691721191ae1f3f8d0d2a06b0a9cd2375843bbc75f6a1131f"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-padding-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "fbbb3d97e0ec3994127607245f39b86e4893039610ea2d37e14ce93a74da8ac9"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-padding-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "fbbb3d97e0ec3994127607245f39b86e4893039610ea2d37e14ce93a74da8ac9"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-padding-2.log": {
+    "bytes": 53855,
+    "sha256": "f7aedfca58087ddeee5ae70fd91116b0e438ad3c0c4bc4d0e4fa175751a9ea30"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-rsa-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "7008eb26fcbedb56e6177393ba71074580b2cd19ab41af105e6bb8fdcb1908e3"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-rsa-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "7008eb26fcbedb56e6177393ba71074580b2cd19ab41af105e6bb8fdcb1908e3"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-rsa-2.log": {
+    "bytes": 53848,
+    "sha256": "68b000c76bead4a01a3de94b1aeda5ce3f7497047f9cbff05befcef9e462003b"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-stack-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b999e28ccd8c267e051b7eb50f0a78188e5a74fd55eb846e0e0edf338aa14996"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-stack-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "b999e28ccd8c267e051b7eb50f0a78188e5a74fd55eb846e0e0edf338aa14996"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-stack-2.log": {
+    "bytes": 53852,
+    "sha256": "c9d1661351adeca4768bb2b5f1efe5e4601a98f807676e9400051e35f6b0d5a5"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-string-backward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5338fbdc11e3e5dffa311f7f58889afa2190c9373c3bb7309c3b10a22f333231"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-string-backward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "5338fbdc11e3e5dffa311f7f58889afa2190c9373c3bb7309c3b10a22f333231"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-string-backward-2.log": {
+    "bytes": 53871,
+    "sha256": "99a8b35be255d170566c84b601e96347bb4740eb327782d38724a6d08a0ce382"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-string-forward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "d9a4b6710b674416b73d76264325a5418cf48028437a42641af7262a44bd5b7d"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-string-forward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "d9a4b6710b674416b73d76264325a5418cf48028437a42641af7262a44bd5b7d"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-string-forward-2.log": {
+    "bytes": 53869,
+    "sha256": "e8ea489763ad430272e9428e272aa988575f4e557c9fa43efafd0e94f2b35b03"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-va-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "fb74643e366e620ecfaeaef4ec360321eab8d0ce41170193eb2651858933c8f4"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-va-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "fb74643e366e620ecfaeaef4ec360321eab8d0ce41170193eb2651858933c8f4"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-va-1.log": {
+    "bytes": 53845,
+    "sha256": "f8ef9bd8e740f8a92ebe5bfbe48ea79a37baccf91636fffd5450e943dd74fcca"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-va-tail-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5b2ea1f87211a77d81ecc2681fe6ec091c91d4506b635ea26e0950a6809f983a"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-va-tail-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "5b2ea1f87211a77d81ecc2681fe6ec091c91d4506b635ea26e0950a6809f983a"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-va-tail-1.log": {
+    "bytes": 53856,
+    "sha256": "adad78cbb1f942bc9d4c12d6753a92a7c0f2ca46abc3dfcb210807948c99acd5"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-va-tail-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5b2ea1f87211a77d81ecc2681fe6ec091c91d4506b635ea26e0950a6809f983a"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-va-tail-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "5b2ea1f87211a77d81ecc2681fe6ec091c91d4506b635ea26e0950a6809f983a"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-alias-va-tail-2.log": {
+    "bytes": 53856,
+    "sha256": "4197a51e3fa01a989cbbdbbac6ebd9276d17754642101970b18d4b0924fee1c4"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-gp-1.log": {
+    "bytes": 53833,
+    "sha256": "ad2d831cf20173625c46e80168aa9731227f47e388003953a4da7a14c795bd5d"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-gp-2.log": {
+    "bytes": 53833,
+    "sha256": "b204236099cecf9dc6855d7dc62f21cc17a3112ac393917b264927f099f89878"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-invalid-format-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "8343e2660cb54670e74f8210ed0b194b5fa6b36e70abbb44395b23b005cc8315"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-invalid-format-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "8343e2660cb54670e74f8210ed0b194b5fa6b36e70abbb44395b23b005cc8315"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-invalid-format-1.log": {
+    "bytes": 53857,
+    "sha256": "a271544b3fba6b1b97ec3f5e2f03e0b242e01d842bbda2873842c0ce72667fbf"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-long-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "4611dfaa98ab0ecdccb74cd6b7e177920e9a8354daf0b19dd9f9fa7b78496b5e"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-long-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "4611dfaa98ab0ecdccb74cd6b7e177920e9a8354daf0b19dd9f9fa7b78496b5e"
+  },
+  "vulkan-first/fixed-bare-vsnwprintf_s-long-2.log": {
+    "bytes": 53839,
+    "sha256": "ae626cba32f8f623b25d1b5e4b379b694449b4eb5f71d69618aa29cd5da135af"
+  },
+  "vulkan-first/fixed-bare-vsprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-bare-vsprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-bare-vsprintf-gp-1.log": {
+    "bytes": 53825,
+    "sha256": "dec327996b3145b0953f48cb0eae66464c1cb8bb7464b9dd0fd42860fc1c1422"
+  },
+  "vulkan-first/fixed-bare-vsprintf-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-bare-vsprintf-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-bare-vsprintf-gp-2.log": {
+    "bytes": 53825,
+    "sha256": "71ec857605268e9ae156b282bc50c0db0465a31ce2c00b552f1b957baa355cc0"
+  },
+  "vulkan-first/fixed-bare-vswprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-bare-vswprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-bare-vswprintf-gp-1.log": {
+    "bytes": 53827,
+    "sha256": "233a876d36498d9dcaacb87200e9293e26baa90914233198253ecb5bc6b59e32"
+  },
+  "vulkan-first/fixed-bare-vswprintf-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-bare-vswprintf-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-bare-vswprintf-gp-2.log": {
+    "bytes": 53827,
+    "sha256": "c87b26f9598f3dbe64506efa693bdadef54a41304444ac1f4443fa0276448bbb"
+  },
+  "vulkan-first/fixed-bare-vswprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-bare-vswprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-bare-vswprintf_s-gp-1.log": {
+    "bytes": 53831,
+    "sha256": "4e14b13f4a3897a3e267488272f22a383d1e6b2b83d8c3a08994ea242258292e"
+  },
+  "vulkan-first/fixed-bare-vswprintf_s-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-bare-vswprintf_s-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-bare-vswprintf_s-gp-2.log": {
+    "bytes": 53831,
+    "sha256": "7133cf5da3db7d9d0a851b00e72b3f59555507b67332f7e47a1c2a6c13526dff"
+  },
+  "vulkan-first/fixed-bare-wprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "72357aec2c12893be68a24dfab663b783668a61f9b6ab5b2a7e673caae120257"
+  },
+  "vulkan-first/fixed-bare-wprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "72357aec2c12893be68a24dfab663b783668a61f9b6ab5b2a7e673caae120257"
+  },
+  "vulkan-first/fixed-bare-wprintf-gp-1.log": {
+    "bytes": 53823,
+    "sha256": "3f867522fe57c593582fdc4e2c95fab3e24e04763a996dad7ece29a68930ff31"
+  },
+  "vulkan-first/fixed-outer-fprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "0901943c32baf3924f8442881ea89687dc44e8e61d349a18093204497ae50ad9"
+  },
+  "vulkan-first/fixed-outer-fprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "0901943c32baf3924f8442881ea89687dc44e8e61d349a18093204497ae50ad9"
+  },
+  "vulkan-first/fixed-outer-fprintf-gp-1.log": {
+    "bytes": 53909,
+    "sha256": "3291be5798cabd0297357f099628867735faa74959f68e2d7b4a36057db75276"
+  },
+  "vulkan-first/fixed-outer-printf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "2640e67ddd672d1b9de63d698406554973f66026b0fafd383e09dd180d73fe87"
+  },
+  "vulkan-first/fixed-outer-printf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "2640e67ddd672d1b9de63d698406554973f66026b0fafd383e09dd180d73fe87"
+  },
+  "vulkan-first/fixed-outer-printf-gp-1.log": {
+    "bytes": 53911,
+    "sha256": "cdd3eb16a6a642db9eafb4591cd833d068bfb28dd12d4e488efe18b8332bceae"
+  },
+  "vulkan-first/fixed-outer-snprintf-empty-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "dc079e2ea20fe51c32e01410d6e4865062c5a7b8407b51a217fdef9a48fc8338"
+  },
+  "vulkan-first/fixed-outer-snprintf-empty-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "dc079e2ea20fe51c32e01410d6e4865062c5a7b8407b51a217fdef9a48fc8338"
+  },
+  "vulkan-first/fixed-outer-snprintf-empty-1.log": {
+    "bytes": 53925,
+    "sha256": "066ecfac18fd5ca7f95a03908c26785d3addc2f23cdfa48b3aa0b66ceda2f902"
+  },
+  "vulkan-first/fixed-outer-snprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "24aa2abec53dcb267db980567aa2dbcbf587a120349ad7aa928cdae3d02b43e7"
+  },
+  "vulkan-first/fixed-outer-snprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "24aa2abec53dcb267db980567aa2dbcbf587a120349ad7aa928cdae3d02b43e7"
+  },
+  "vulkan-first/fixed-outer-snprintf-gp-1.log": {
+    "bytes": 53919,
+    "sha256": "5945f2e61bb905b49648f9d5b7c25461d4b4107cc1b17826942c94e7254cb722"
+  },
+  "vulkan-first/fixed-outer-snprintf-one-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "81e01e468b7d8de6ce08213e54d432a3f2e7502fd2ad1f17cf2a46957e22f458"
+  },
+  "vulkan-first/fixed-outer-snprintf-one-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "81e01e468b7d8de6ce08213e54d432a3f2e7502fd2ad1f17cf2a46957e22f458"
+  },
+  "vulkan-first/fixed-outer-snprintf-one-1.log": {
+    "bytes": 53920,
+    "sha256": "c65200a7513b9a69c682ce48f9510d7c21be28de8ede6bc42e058db9b7ea0235"
+  },
+  "vulkan-first/fixed-outer-snprintf-truncate-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "721d878e62f149e40cc2045beb500abddf415087fdbb980e034185d98a8a400a"
+  },
+  "vulkan-first/fixed-outer-snprintf-truncate-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "721d878e62f149e40cc2045beb500abddf415087fdbb980e034185d98a8a400a"
+  },
+  "vulkan-first/fixed-outer-snprintf-truncate-1.log": {
+    "bytes": 53930,
+    "sha256": "072273987c879cd2f645591abf14af1139b314fe59e2d3beeff143a60ac13fc9"
+  },
+  "vulkan-first/fixed-outer-snprintf-zero-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "4ad7750ea00eaa995be085b0217613ead6fd5eec76684cdcd3612a95cf683710"
+  },
+  "vulkan-first/fixed-outer-snprintf-zero-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "4ad7750ea00eaa995be085b0217613ead6fd5eec76684cdcd3612a95cf683710"
+  },
+  "vulkan-first/fixed-outer-snprintf-zero-1.log": {
+    "bytes": 53945,
+    "sha256": "30499972fde2d0e5074b9e6abce7697901544fa23f2d180d1524a674d7536265"
+  },
+  "vulkan-first/fixed-outer-sprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "0e2d139252fc1bdd972659fde81cbcf3e22f59485fa9ea79bdf104af1d39a5fc"
+  },
+  "vulkan-first/fixed-outer-sprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "0e2d139252fc1bdd972659fde81cbcf3e22f59485fa9ea79bdf104af1d39a5fc"
+  },
+  "vulkan-first/fixed-outer-sprintf-gp-1.log": {
+    "bytes": 53915,
+    "sha256": "1b07f5d095c30ccb7452285c337e23c82888d7c28845ce5c422744f957b3fc5e"
+  },
+  "vulkan-first/fixed-outer-sprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "24aa2abec53dcb267db980567aa2dbcbf587a120349ad7aa928cdae3d02b43e7"
+  },
+  "vulkan-first/fixed-outer-sprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "24aa2abec53dcb267db980567aa2dbcbf587a120349ad7aa928cdae3d02b43e7"
+  },
+  "vulkan-first/fixed-outer-sprintf_s-gp-1.log": {
+    "bytes": 53923,
+    "sha256": "43a57f16b9ab666f6203148752b373eff7ae444d88aec4671aa1742d80720fbe"
+  },
+  "vulkan-first/fixed-outer-swprintf-empty-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "747ac473f0374aae6a2ccbedc8062b7514c302079456187aee58c9c6b3ae4b81"
+  },
+  "vulkan-first/fixed-outer-swprintf-empty-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "747ac473f0374aae6a2ccbedc8062b7514c302079456187aee58c9c6b3ae4b81"
+  },
+  "vulkan-first/fixed-outer-swprintf-empty-1.log": {
+    "bytes": 53925,
+    "sha256": "2f0606b70b0c0ad1b6e38e5db74e22165f870bd56a99033cfa74135c66942d16"
+  },
+  "vulkan-first/fixed-outer-swprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "72e585f77704305963e1091ab8f5f5906ee77f631f79eb589172957d2dbaa9e2"
+  },
+  "vulkan-first/fixed-outer-swprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "72e585f77704305963e1091ab8f5f5906ee77f631f79eb589172957d2dbaa9e2"
+  },
+  "vulkan-first/fixed-outer-swprintf-gp-1.log": {
+    "bytes": 53919,
+    "sha256": "60c0a71af8785cc54701da81c6b7d6bd8ceb7a99c63b23063c9b4533cae8fcd6"
+  },
+  "vulkan-first/fixed-outer-swprintf-one-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "055013f888124b7fa36521b45b8277a46bc8f3e705a3571ddeaf74bf9a76820a"
+  },
+  "vulkan-first/fixed-outer-swprintf-one-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "055013f888124b7fa36521b45b8277a46bc8f3e705a3571ddeaf74bf9a76820a"
+  },
+  "vulkan-first/fixed-outer-swprintf-one-1.log": {
+    "bytes": 53950,
+    "sha256": "be0d298a738e15b4c24da5532cb10c8fba2b6662a47f47fbf47555ed7b5dc282"
+  },
+  "vulkan-first/fixed-outer-swprintf-truncate-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "149f0a7dc7c2fab7d30e39256f35fb9ed7dc170f249c05da95a7cdaa7e637dd3"
+  },
+  "vulkan-first/fixed-outer-swprintf-truncate-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "149f0a7dc7c2fab7d30e39256f35fb9ed7dc170f249c05da95a7cdaa7e637dd3"
+  },
+  "vulkan-first/fixed-outer-swprintf-truncate-1.log": {
+    "bytes": 53960,
+    "sha256": "9b02acfd5f5ff15f64b93d5fb0dfb862fe2886a405c3db06682018ddb91fa0cb"
+  },
+  "vulkan-first/fixed-outer-swprintf-zero-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "2fd5a991bc3c066e2b8f11aecc1204f12c53e3f35eaa1a12e46d95096e0f4be7"
+  },
+  "vulkan-first/fixed-outer-swprintf-zero-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "2fd5a991bc3c066e2b8f11aecc1204f12c53e3f35eaa1a12e46d95096e0f4be7"
+  },
+  "vulkan-first/fixed-outer-swprintf-zero-1.log": {
+    "bytes": 53975,
+    "sha256": "ee89214e5dd616478bd843f46d7a78dfa36c1e3e33a719c96ac571a4068132de"
+  },
+  "vulkan-first/fixed-outer-swprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "72e585f77704305963e1091ab8f5f5906ee77f631f79eb589172957d2dbaa9e2"
+  },
+  "vulkan-first/fixed-outer-swprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "72e585f77704305963e1091ab8f5f5906ee77f631f79eb589172957d2dbaa9e2"
+  },
+  "vulkan-first/fixed-outer-swprintf_s-gp-1.log": {
+    "bytes": 53927,
+    "sha256": "049cf348ff31d163c5065c1269d605f228b6d795bf36b9a861ce5ab7c8bceddb"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-format-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b77495a30c926495158184f9b9cdaef907b4750c9b81f60265b574684a129861"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-format-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "b77495a30c926495158184f9b9cdaef907b4750c9b81f60265b574684a129861"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-format-2.log": {
+    "bytes": 53943,
+    "sha256": "24cb143cd9016a0b6d428062361e21eced8654cd9c915bc97e03f2c09117a9c3"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-string-backward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "43647148af4faa9ef128abec75a8d5942751bafa008a1176ef8e6d3a01cc3e4c"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-string-backward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "43647148af4faa9ef128abec75a8d5942751bafa008a1176ef8e6d3a01cc3e4c"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-string-backward-2.log": {
+    "bytes": 53961,
+    "sha256": "e24534e7929e6a4cdcb0410bfb88ab097afdcd7f5c7bdd25a9db614ebb43f0fb"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-string-forward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "3286fea176dc942da7a94f4e4968b1761ed323d52dae5f70e438985efe61a2e2"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-string-forward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "3286fea176dc942da7a94f4e4968b1761ed323d52dae5f70e438985efe61a2e2"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-string-forward-2.log": {
+    "bytes": 53959,
+    "sha256": "960c0226300bd0625da5fa53a5feba09fe35e9a7404b39389ebb685638559d90"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-va-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "d32660592d8ee05f0b2d1b4b6adf8b44bffaf41499c9f7722b090296755746e0"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-va-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "d32660592d8ee05f0b2d1b4b6adf8b44bffaf41499c9f7722b090296755746e0"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-va-1.log": {
+    "bytes": 53935,
+    "sha256": "456b8e428baf88a93d9ec1b763d90c84e2c00b802bee3fbf7921e3823b99467f"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-va-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "d32660592d8ee05f0b2d1b4b6adf8b44bffaf41499c9f7722b090296755746e0"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-va-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "d32660592d8ee05f0b2d1b4b6adf8b44bffaf41499c9f7722b090296755746e0"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-alias-va-2.log": {
+    "bytes": 53935,
+    "sha256": "3605191e55e240196b47e9d2f155b3dc7544da9707fb5c5ea4e2adc18674e4e2"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-float-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b7f74205d9d7d48309baf3951402335d664d8a604b21f68412c38ff2f6588a1e"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-float-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "b7f74205d9d7d48309baf3951402335d664d8a604b21f68412c38ff2f6588a1e"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-float-1.log": {
+    "bytes": 53928,
+    "sha256": "1e83109f0e4875abbc9d60a18bf98f68bf257e78125b3601ec73e6433000e742"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-float-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b7f74205d9d7d48309baf3951402335d664d8a604b21f68412c38ff2f6588a1e"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-float-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "b7f74205d9d7d48309baf3951402335d664d8a604b21f68412c38ff2f6588a1e"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-float-2.log": {
+    "bytes": 53929,
+    "sha256": "02f2816938de6b0c88be61814cbe91fbce523f78546ac98a33f01b18b647fe44"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-gp-1.log": {
+    "bytes": 53923,
+    "sha256": "77c7d9fe5f26c9ea32244e5740a0dd54418b3d975d7841d29b291c163b99c104"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-gp-2.log": {
+    "bytes": 53923,
+    "sha256": "3845296a3d3e5f2486ff49d6437aff913a0afcec224a7d26ccd0aa443b3b92a1"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-invalid-format-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "963c93dad31d7835fb3421fb8c23a585f3daa62bdb0c003b019083c818394d5e"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-invalid-format-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "963c93dad31d7835fb3421fb8c23a585f3daa62bdb0c003b019083c818394d5e"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-invalid-format-1.log": {
+    "bytes": 53948,
+    "sha256": "a2fb8e859391f6048d2513f9b0c5773e431c8ea144ab8c16f13ed80c4e4c3eb8"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-mixed-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "bce04f3403e98dec2ae53065a9194823a74938b1769fafade1e52d90d1997663"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-mixed-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "bce04f3403e98dec2ae53065a9194823a74938b1769fafade1e52d90d1997663"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-mixed-1.log": {
+    "bytes": 53929,
+    "sha256": "147cb2bb7294030def7eb7cfef8de69b6496cc1f75afbffa05fef6c1b4c0f14d"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-overflow-fp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5304c8e4698080237ae1e719e2d37dff87c0a451f310899121cdf1f3e5e3679b"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-overflow-fp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "5304c8e4698080237ae1e719e2d37dff87c0a451f310899121cdf1f3e5e3679b"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-overflow-fp-1.log": {
+    "bytes": 53943,
+    "sha256": "e8c428c56dcd8b5f9bd8228a1a08b7a4a91a7b103031f71443cd9fdd1660653d"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-overflow-gp-3/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5a5a229fbb8e66e17e2250d9880815d2ae1255ff482fc61c7ade7ffeb1e6b507"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-overflow-gp-3/final.bin": {
+    "bytes": 65536,
+    "sha256": "5a5a229fbb8e66e17e2250d9880815d2ae1255ff482fc61c7ade7ffeb1e6b507"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-overflow-gp-3.log": {
+    "bytes": 53943,
+    "sha256": "b620433e171b8f65766155a5d5006153bc75d5591b45a06e1c4526971a056e88"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-zero-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "e406bb4c6519b9eaf62342ff3723fd04cd11f8f458a6564ba609792feb0f16f5"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-zero-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "e406bb4c6519b9eaf62342ff3723fd04cd11f8f458a6564ba609792feb0f16f5"
+  },
+  "vulkan-first/fixed-outer-vsnprintf-zero-1.log": {
+    "bytes": 53926,
+    "sha256": "916d3ddd24657ff1cceb673d54d2d9374aa12db40d4c3892028166a07678fc60"
+  },
+  "vulkan-first/fixed-outer-vsnprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-outer-vsnprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-outer-vsnprintf_s-gp-1.log": {
+    "bytes": 53926,
+    "sha256": "e9671c1e35985a7e772edd08842bde2fabb5684cb60649bd9235ee734e390b23"
+  },
+  "vulkan-first/fixed-outer-vsnprintf_s-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-outer-vsnprintf_s-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-outer-vsnprintf_s-gp-2.log": {
+    "bytes": 53926,
+    "sha256": "247c36c8a7df2207686b137e6993d6a2c92bdac5056781050463af0f3b62619e"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-format-future-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "a1c440cc4b25c9f203789dcaf762612049844ebb1f0471378ec5de208fc00aa6"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-format-future-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "a1c440cc4b25c9f203789dcaf762612049844ebb1f0471378ec5de208fc00aa6"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-format-future-1.log": {
+    "bytes": 53974,
+    "sha256": "32c0838b199203e5fedcb0905dbe05c0b4c6c50fa91c781c2040c4fc10a02b09"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-padding-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "fbbb3d97e0ec3994127607245f39b86e4893039610ea2d37e14ce93a74da8ac9"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-padding-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "fbbb3d97e0ec3994127607245f39b86e4893039610ea2d37e14ce93a74da8ac9"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-padding-2.log": {
+    "bytes": 53957,
+    "sha256": "5a032df57a95c52cef61cd1571a81c6b44f07e90625f6e2d084dab0cf0be4180"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-rsa-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "7008eb26fcbedb56e6177393ba71074580b2cd19ab41af105e6bb8fdcb1908e3"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-rsa-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "7008eb26fcbedb56e6177393ba71074580b2cd19ab41af105e6bb8fdcb1908e3"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-rsa-2.log": {
+    "bytes": 53951,
+    "sha256": "eb85f02a35cae44175738ed5e380940012a90bb542511b4c7a3393f6a0e5cabd"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-stack-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b999e28ccd8c267e051b7eb50f0a78188e5a74fd55eb846e0e0edf338aa14996"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-stack-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "b999e28ccd8c267e051b7eb50f0a78188e5a74fd55eb846e0e0edf338aa14996"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-stack-2.log": {
+    "bytes": 53955,
+    "sha256": "25c76aebb12169df389a4b66c7fcffda257a04ac7093f7803e2f8ab27a951ee0"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-string-backward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5338fbdc11e3e5dffa311f7f58889afa2190c9373c3bb7309c3b10a22f333231"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-string-backward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "5338fbdc11e3e5dffa311f7f58889afa2190c9373c3bb7309c3b10a22f333231"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-string-backward-2.log": {
+    "bytes": 53973,
+    "sha256": "795cd499fda96d9c4f9961b2968e2f3f09566159fc341b41198d1a62a63b4321"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-string-forward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "d9a4b6710b674416b73d76264325a5418cf48028437a42641af7262a44bd5b7d"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-string-forward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "d9a4b6710b674416b73d76264325a5418cf48028437a42641af7262a44bd5b7d"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-string-forward-2.log": {
+    "bytes": 53971,
+    "sha256": "93e70ba137bd43d5fa9eb8b9e3c020626121884e06be04d9a221a4e6efc8c1c8"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-va-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "fb74643e366e620ecfaeaef4ec360321eab8d0ce41170193eb2651858933c8f4"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-va-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "fb74643e366e620ecfaeaef4ec360321eab8d0ce41170193eb2651858933c8f4"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-va-1.log": {
+    "bytes": 53947,
+    "sha256": "f49ea8b48049f94c6d095d8c109b6656f1584b76719d5f87acb0a17aced7f3db"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-va-tail-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5b2ea1f87211a77d81ecc2681fe6ec091c91d4506b635ea26e0950a6809f983a"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-va-tail-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "5b2ea1f87211a77d81ecc2681fe6ec091c91d4506b635ea26e0950a6809f983a"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-va-tail-1.log": {
+    "bytes": 53959,
+    "sha256": "b2cef4ef6251f5d211f152bafe57cc2f9dc9f3c79627d72b005803622c5fadd5"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-va-tail-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5b2ea1f87211a77d81ecc2681fe6ec091c91d4506b635ea26e0950a6809f983a"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-va-tail-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "5b2ea1f87211a77d81ecc2681fe6ec091c91d4506b635ea26e0950a6809f983a"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-alias-va-tail-2.log": {
+    "bytes": 53959,
+    "sha256": "8ad5560bab29fd7447c30cfdb8f5a077bf4767de78d8f87729efbacd3324cdf7"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-gp-1.log": {
+    "bytes": 53935,
+    "sha256": "3d8d44b89fc1c849aaa2d6be0ee1a0208b998368c5e09dff3f988bea326afa8b"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-gp-2.log": {
+    "bytes": 53935,
+    "sha256": "eb1ba13cf7262f2fd07bb85fda6845f6f077fb397077159dadf3b722655ea9a9"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-invalid-format-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "8343e2660cb54670e74f8210ed0b194b5fa6b36e70abbb44395b23b005cc8315"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-invalid-format-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "8343e2660cb54670e74f8210ed0b194b5fa6b36e70abbb44395b23b005cc8315"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-invalid-format-1.log": {
+    "bytes": 53960,
+    "sha256": "c553b1125fe99006271e140b82ca79d46a123e66fd7b3b7bb0c514191340574d"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-long-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "4611dfaa98ab0ecdccb74cd6b7e177920e9a8354daf0b19dd9f9fa7b78496b5e"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-long-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "4611dfaa98ab0ecdccb74cd6b7e177920e9a8354daf0b19dd9f9fa7b78496b5e"
+  },
+  "vulkan-first/fixed-outer-vsnwprintf_s-long-2.log": {
+    "bytes": 53945,
+    "sha256": "32d4ab9b5d622c9c37d79dcbb0a0a82c953c97a725e0b693e2e3fbcd75217499"
+  },
+  "vulkan-first/fixed-outer-vsprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-outer-vsprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-outer-vsprintf-gp-1.log": {
+    "bytes": 53924,
+    "sha256": "0c93b42b50dafa3977ce3465cf9828b50b112fd0a6a3aedf7cee9a45e03bd1ec"
+  },
+  "vulkan-first/fixed-outer-vsprintf-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-outer-vsprintf-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/fixed-outer-vsprintf-gp-2.log": {
+    "bytes": 53924,
+    "sha256": "e23aa0d8d8fe0ba7332153508531488687d5057979053066c414965e89fc9faa"
+  },
+  "vulkan-first/fixed-outer-vswprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-outer-vswprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-outer-vswprintf-gp-1.log": {
+    "bytes": 53923,
+    "sha256": "3e1bdfceeedafdb5c5c630ca7440b5c35a535bb7b839be60855f029534afc20f"
+  },
+  "vulkan-first/fixed-outer-vswprintf-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-outer-vswprintf-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-outer-vswprintf-gp-2.log": {
+    "bytes": 53923,
+    "sha256": "e6bf606d456955445ee377eef546509f31506b4d604977a5eaf6de2f2b5af28c"
+  },
+  "vulkan-first/fixed-outer-vswprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-outer-vswprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-outer-vswprintf_s-gp-1.log": {
+    "bytes": 53931,
+    "sha256": "1b7227b3b1b335f7cb7eff24aec82530640cf8b59e28beda233363f5c618587d"
+  },
+  "vulkan-first/fixed-outer-vswprintf_s-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-outer-vswprintf_s-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/fixed-outer-vswprintf_s-gp-2.log": {
+    "bytes": 53931,
+    "sha256": "ed41e928dc029e589c356cce02f1c44b691635293b54a5ad597d679888a693bb"
+  },
+  "vulkan-first/fixed-outer-wprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "72357aec2c12893be68a24dfab663b783668a61f9b6ab5b2a7e673caae120257"
+  },
+  "vulkan-first/fixed-outer-wprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "72357aec2c12893be68a24dfab663b783668a61f9b6ab5b2a7e673caae120257"
+  },
+  "vulkan-first/fixed-outer-wprintf-gp-1.log": {
+    "bytes": 53915,
+    "sha256": "f25a5be31d9b887f13873347791bfd866c51b795ff1419074a75f715ae29f3e9"
+  },
+  "vulkan-first/libc-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "vulkan-first/libc.c": {
+    "bytes": 197590,
+    "sha256": "d2c8c0f82c5a77061db7e4e4ac6c068ccfd20b9185bdde771727650a11fe37bf"
+  },
+  "vulkan-first/link.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "vulkan-first/model-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "vulkan-first/model-libc.c": {
+    "bytes": 189685,
+    "sha256": "ec41f53c81fb0780a527961b7b645dbb9dd3489ce1853dce9fc05fe220c82b6e"
+  },
+  "vulkan-first/raw-bare-fprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "0901943c32baf3924f8442881ea89687dc44e8e61d349a18093204497ae50ad9"
+  },
+  "vulkan-first/raw-bare-fprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f8a1657006c02f20a76f39b856d956cbd27fc082359872d7435d4ca5894e5780"
+  },
+  "vulkan-first/raw-bare-fprintf-gp-1.log": {
+    "bytes": 53842,
+    "sha256": "0bae7da0bf76c6eded585f5072d1e6d68c9e634029bd9b8481591724b1eba1fb"
+  },
+  "vulkan-first/raw-bare-printf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "2640e67ddd672d1b9de63d698406554973f66026b0fafd383e09dd180d73fe87"
+  },
+  "vulkan-first/raw-bare-printf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "cda86956401022f3d54e11499bcb322e6eafb5033a75e3350f27d7658eb49687"
+  },
+  "vulkan-first/raw-bare-printf-gp-1.log": {
+    "bytes": 53840,
+    "sha256": "70d3c42ddc5756b872597f93f770762dba678f15470ffcc0d634cbd01e52c987"
+  },
+  "vulkan-first/raw-bare-snprintf-empty-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "dc079e2ea20fe51c32e01410d6e4865062c5a7b8407b51a217fdef9a48fc8338"
+  },
+  "vulkan-first/raw-bare-snprintf-empty-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "3491f7cf41b78592cb12b4a1d8cb1fd6f2f1c36ef55ddc2abc2bda3f37c5134e"
+  },
+  "vulkan-first/raw-bare-snprintf-empty-1.log": {
+    "bytes": 53850,
+    "sha256": "16285c2f789ca7be6524f94a7f914be2df24730c6d3b315197da08825a6dc8b5"
+  },
+  "vulkan-first/raw-bare-snprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "24aa2abec53dcb267db980567aa2dbcbf587a120349ad7aa928cdae3d02b43e7"
+  },
+  "vulkan-first/raw-bare-snprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "356eaa5dc8a728ad817a728f807b3de9b4d2e614a2f509b13a0a355edc107509"
+  },
+  "vulkan-first/raw-bare-snprintf-gp-1.log": {
+    "bytes": 53844,
+    "sha256": "8bdabf5e0b84c949a0b2e421b34a7b1a1a34061d9c8a3aaa4e37750ccbfc6a87"
+  },
+  "vulkan-first/raw-bare-snprintf-one-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "81e01e468b7d8de6ce08213e54d432a3f2e7502fd2ad1f17cf2a46957e22f458"
+  },
+  "vulkan-first/raw-bare-snprintf-one-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "3f9798a4c6fc1227cd3ad4a5a4cff80cd10c55d9c406d1c6abeb10645949fb4a"
+  },
+  "vulkan-first/raw-bare-snprintf-one-1.log": {
+    "bytes": 53846,
+    "sha256": "d3ecb906fcf5bc17bba84fe77a2b3d6e2759422c51ba855a1af6cf9254806dce"
+  },
+  "vulkan-first/raw-bare-snprintf-truncate-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "721d878e62f149e40cc2045beb500abddf415087fdbb980e034185d98a8a400a"
+  },
+  "vulkan-first/raw-bare-snprintf-truncate-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "cbdefab15f51df9a01a3f791a3572142769445bd7aa4115fcbc4a27dae66f783"
+  },
+  "vulkan-first/raw-bare-snprintf-truncate-1.log": {
+    "bytes": 53856,
+    "sha256": "bf0d80670ab715483d41a6605f0f0f945cd12961a5cc8eb6cdcd8b3fd84b1a41"
+  },
+  "vulkan-first/raw-bare-snprintf-zero-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "4ad7750ea00eaa995be085b0217613ead6fd5eec76684cdcd3612a95cf683710"
+  },
+  "vulkan-first/raw-bare-snprintf-zero-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "4ad7750ea00eaa995be085b0217613ead6fd5eec76684cdcd3612a95cf683710"
+  },
+  "vulkan-first/raw-bare-snprintf-zero-1.log": {
+    "bytes": 53848,
+    "sha256": "374fea2a075e01301d5f6e4810e53764d944d90906eed12378e08948d4c75a69"
+  },
+  "vulkan-first/raw-bare-sprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "0e2d139252fc1bdd972659fde81cbcf3e22f59485fa9ea79bdf104af1d39a5fc"
+  },
+  "vulkan-first/raw-bare-sprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "ffd0761ddb6160a79bc1f0f715526dc5c062c97f95e0d830497ddfeaa8313206"
+  },
+  "vulkan-first/raw-bare-sprintf-gp-1.log": {
+    "bytes": 53842,
+    "sha256": "bfdee046162666f49c601897c21e6e259f0fca6acf2a7558c5cfddbc200842f9"
+  },
+  "vulkan-first/raw-bare-sprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "24aa2abec53dcb267db980567aa2dbcbf587a120349ad7aa928cdae3d02b43e7"
+  },
+  "vulkan-first/raw-bare-sprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "356eaa5dc8a728ad817a728f807b3de9b4d2e614a2f509b13a0a355edc107509"
+  },
+  "vulkan-first/raw-bare-sprintf_s-gp-1.log": {
+    "bytes": 53846,
+    "sha256": "ad20457143ec565d450e51a742773423f3918f844e0f56ef3ed6dbc1630071aa"
+  },
+  "vulkan-first/raw-bare-swprintf-empty-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "747ac473f0374aae6a2ccbedc8062b7514c302079456187aee58c9c6b3ae4b81"
+  },
+  "vulkan-first/raw-bare-swprintf-empty-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "388a6e1214dde08d258cc705ef1ea0d6100fc5daf4a82986b33abf724e4e4f9f"
+  },
+  "vulkan-first/raw-bare-swprintf-empty-1.log": {
+    "bytes": 53850,
+    "sha256": "5b1e6746763e86046a152d4d36e5fed225ed78e03d2a39aa39e4cf8f73b39728"
+  },
+  "vulkan-first/raw-bare-swprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "72e585f77704305963e1091ab8f5f5906ee77f631f79eb589172957d2dbaa9e2"
+  },
+  "vulkan-first/raw-bare-swprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "5d23632440fb5956f335753872779a8011f85b3e75d7c2974bf874dee280327d"
+  },
+  "vulkan-first/raw-bare-swprintf-gp-1.log": {
+    "bytes": 53844,
+    "sha256": "63dad48fa4d828abb9a89dc9009a609578702a207ba6d3c36e3c78d864ad38b0"
+  },
+  "vulkan-first/raw-bare-swprintf-one-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "055013f888124b7fa36521b45b8277a46bc8f3e705a3571ddeaf74bf9a76820a"
+  },
+  "vulkan-first/raw-bare-swprintf-one-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "b392e684c8e4c4a8054ff4ce5db76e0e61617ca11f2256621c9ea89df97464a1"
+  },
+  "vulkan-first/raw-bare-swprintf-one-1.log": {
+    "bytes": 53861,
+    "sha256": "b8455d618f2666c0fb7a27c64cad7db1647da4dbdafec8b05d2e100a5bb38a5f"
+  },
+  "vulkan-first/raw-bare-swprintf-truncate-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "149f0a7dc7c2fab7d30e39256f35fb9ed7dc170f249c05da95a7cdaa7e637dd3"
+  },
+  "vulkan-first/raw-bare-swprintf-truncate-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "6fca4a5754716837069392e61758a7a9dd0ebf77dc340fce7d4c5bcaeb723b3d"
+  },
+  "vulkan-first/raw-bare-swprintf-truncate-1.log": {
+    "bytes": 53871,
+    "sha256": "a7daeb2423cc6ba7c0cd01db7bafff76769fc9e25d5b1051b0010d36519526e4"
+  },
+  "vulkan-first/raw-bare-swprintf-zero-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "2fd5a991bc3c066e2b8f11aecc1204f12c53e3f35eaa1a12e46d95096e0f4be7"
+  },
+  "vulkan-first/raw-bare-swprintf-zero-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "2fd5a991bc3c066e2b8f11aecc1204f12c53e3f35eaa1a12e46d95096e0f4be7"
+  },
+  "vulkan-first/raw-bare-swprintf-zero-1.log": {
+    "bytes": 53863,
+    "sha256": "dc682fb1c5ae7aa461b9e08551d383bc9d62caafa23c989cfca71169f9a262ee"
+  },
+  "vulkan-first/raw-bare-swprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "72e585f77704305963e1091ab8f5f5906ee77f631f79eb589172957d2dbaa9e2"
+  },
+  "vulkan-first/raw-bare-swprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "5d23632440fb5956f335753872779a8011f85b3e75d7c2974bf874dee280327d"
+  },
+  "vulkan-first/raw-bare-swprintf_s-gp-1.log": {
+    "bytes": 53848,
+    "sha256": "ebb3c7909a6f18c6635fb27133ce8b5cca2052d89bbd348ea24eaa504446f5c0"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-format-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b77495a30c926495158184f9b9cdaef907b4750c9b81f60265b574684a129861"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-format-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "4fe9bef97efc075ee2344708a2d7e5bd27de07c8dd7b6edab47bf1ce4db6b12b"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-format-2.log": {
+    "bytes": 53866,
+    "sha256": "c13822a81bd3520881ddd089a1e1786d9b88344007a1cce1ec0288aca5f966d4"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-string-backward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "43647148af4faa9ef128abec75a8d5942751bafa008a1176ef8e6d3a01cc3e4c"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-string-backward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "aadbdf1f0172e2088bfdb6c10ee15cde97905abe414c416425f36c54a8255f80"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-string-backward-2.log": {
+    "bytes": 53884,
+    "sha256": "52fb239c08af35a3317f9fe663e8605a1b9123de06e91a3641a1733157563b1e"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-string-forward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "3286fea176dc942da7a94f4e4968b1761ed323d52dae5f70e438985efe61a2e2"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-string-forward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "8b27a2b7d8decc4ad9aff5c37a0d6d4ac36a466ea3f051a0698a0bd638b3ac85"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-string-forward-2.log": {
+    "bytes": 53882,
+    "sha256": "5e95856665fcad690c132c7e86780f2e9f52836e6bd3e1c119630a64c9a7d1fd"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-va-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "d32660592d8ee05f0b2d1b4b6adf8b44bffaf41499c9f7722b090296755746e0"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-va-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "3915912c39c9e11a3b9c70f1f194428c47ca60d17b7b0a1f94a315f5ac160923"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-va-1.log": {
+    "bytes": 53858,
+    "sha256": "05c1296d80d8365bb132dde3e8c80e977496103375a3f20cc0bd6605be069a74"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-va-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "d32660592d8ee05f0b2d1b4b6adf8b44bffaf41499c9f7722b090296755746e0"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-va-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f8e48af44cb47e1fbf210857ddf6a1599c1bd0fab1fc606a569b7365b84c41b9"
+  },
+  "vulkan-first/raw-bare-vsnprintf-alias-va-2.log": {
+    "bytes": 53858,
+    "sha256": "6e6cf2bf7a144e7366b166a58c7d89b00065fd905729ed8915b6f1d5c828c8c0"
+  },
+  "vulkan-first/raw-bare-vsnprintf-float-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b7f74205d9d7d48309baf3951402335d664d8a604b21f68412c38ff2f6588a1e"
+  },
+  "vulkan-first/raw-bare-vsnprintf-float-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "3a266ac53a240c4ff21061be39002b44858201f21733754d9050af9136f59c4c"
+  },
+  "vulkan-first/raw-bare-vsnprintf-float-1.log": {
+    "bytes": 53852,
+    "sha256": "d034a5c6a2a1bc5edcc7b5460f88cc54e0ae4c30b30142a97bc2791c9bae4c6c"
+  },
+  "vulkan-first/raw-bare-vsnprintf-float-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b7f74205d9d7d48309baf3951402335d664d8a604b21f68412c38ff2f6588a1e"
+  },
+  "vulkan-first/raw-bare-vsnprintf-float-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "301a7b781938e44b2ecbf6986ff52b2728016c8da50cee0464d8e716591d98f6"
+  },
+  "vulkan-first/raw-bare-vsnprintf-float-2.log": {
+    "bytes": 53852,
+    "sha256": "f942a13e05a417c46c038a95bfa91ff6e1fa4035e185525b6d858b0700abcdf3"
+  },
+  "vulkan-first/raw-bare-vsnprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/raw-bare-vsnprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "9e702fbde149a7c8e23802706d9065b4b24fbc84ed5d2b87a11dc05116f60766"
+  },
+  "vulkan-first/raw-bare-vsnprintf-gp-1.log": {
+    "bytes": 53846,
+    "sha256": "1dc538adbdba8f23324839131224b909805c41a6c4d9ca1b2c465e4228e23c04"
+  },
+  "vulkan-first/raw-bare-vsnprintf-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/raw-bare-vsnprintf-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "1163731ba03118580a4199c5e4b251828637c3473bad1b50ce171d4da7db3244"
+  },
+  "vulkan-first/raw-bare-vsnprintf-gp-2.log": {
+    "bytes": 53846,
+    "sha256": "add5e1485b0c3a98c22b63875a45c12e4376a5a27f40d333be4e9a44570386a4"
+  },
+  "vulkan-first/raw-bare-vsnprintf-invalid-format-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "963c93dad31d7835fb3421fb8c23a585f3daa62bdb0c003b019083c818394d5e"
+  },
+  "vulkan-first/raw-bare-vsnprintf-invalid-format-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "2192e3e475b40b8c8841e549b123224bc2390ae9209ae18dcb6f45dd08f03723"
+  },
+  "vulkan-first/raw-bare-vsnprintf-invalid-format-1.log": {
+    "bytes": 53870,
+    "sha256": "0441cabbf368edca39003345bfe8afadeb49fa263b7c42a0f3ce52a4a1a49e58"
+  },
+  "vulkan-first/raw-bare-vsnprintf-mixed-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "bce04f3403e98dec2ae53065a9194823a74938b1769fafade1e52d90d1997663"
+  },
+  "vulkan-first/raw-bare-vsnprintf-mixed-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "d80e3dda1fc13bf527d1cfdcb50b16a595e69cb4e16c12cab8cdfc79f0e1fb2b"
+  },
+  "vulkan-first/raw-bare-vsnprintf-mixed-1.log": {
+    "bytes": 53852,
+    "sha256": "b66fdafd090acf37e79468a1c68500c667b10d56c97e0605daa057a3ce179e13"
+  },
+  "vulkan-first/raw-bare-vsnprintf-overflow-fp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5304c8e4698080237ae1e719e2d37dff87c0a451f310899121cdf1f3e5e3679b"
+  },
+  "vulkan-first/raw-bare-vsnprintf-overflow-fp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "3d06ed251c7bbfd0ab5fdf148dbc621cfbe5fc011a0c8032e357ef9489d1bdef"
+  },
+  "vulkan-first/raw-bare-vsnprintf-overflow-fp-1.log": {
+    "bytes": 53866,
+    "sha256": "509a524a80fb59fae136cbac9a5251000cde9a3df27e80ae8f8b0577652fd9c5"
+  },
+  "vulkan-first/raw-bare-vsnprintf-overflow-gp-3/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5a5a229fbb8e66e17e2250d9880815d2ae1255ff482fc61c7ade7ffeb1e6b507"
+  },
+  "vulkan-first/raw-bare-vsnprintf-overflow-gp-3/final.bin": {
+    "bytes": 65536,
+    "sha256": "f7b29e41ad8f5fdd59b605313b017db113fc0896f5580f0962fa12905fc48c03"
+  },
+  "vulkan-first/raw-bare-vsnprintf-overflow-gp-3.log": {
+    "bytes": 53865,
+    "sha256": "836150dc5b2690890ea72d361b578e7d920daf9ccafb874acf18527e6f70b6a4"
+  },
+  "vulkan-first/raw-bare-vsnprintf-zero-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "e406bb4c6519b9eaf62342ff3723fd04cd11f8f458a6564ba609792feb0f16f5"
+  },
+  "vulkan-first/raw-bare-vsnprintf-zero-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "0bd7c92282275dcccea80465f15d79742da03034c40fd6d7e2f556944287a83c"
+  },
+  "vulkan-first/raw-bare-vsnprintf-zero-1.log": {
+    "bytes": 53850,
+    "sha256": "c5133fa37211fa6bf2039296e522747504a31da658d038823c209bd6131041c0"
+  },
+  "vulkan-first/raw-bare-vsnprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/raw-bare-vsnprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "9e702fbde149a7c8e23802706d9065b4b24fbc84ed5d2b87a11dc05116f60766"
+  },
+  "vulkan-first/raw-bare-vsnprintf_s-gp-1.log": {
+    "bytes": 53850,
+    "sha256": "012a94a6a7066999356347d2c570c6c89a5eccad1edff9764bf34ec4ab9bf4db"
+  },
+  "vulkan-first/raw-bare-vsnprintf_s-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/raw-bare-vsnprintf_s-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "1163731ba03118580a4199c5e4b251828637c3473bad1b50ce171d4da7db3244"
+  },
+  "vulkan-first/raw-bare-vsnprintf_s-gp-2.log": {
+    "bytes": 53850,
+    "sha256": "c216890c3bd3959c18a21cbc2a55ce501050b0a643faf09ad7cf14a037279ecd"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-format-future-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "a1c440cc4b25c9f203789dcaf762612049844ebb1f0471378ec5de208fc00aa6"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-format-future-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "3d51ebc9afc751f200a759da2cae70a3fabd377dc18e105adc6b99d2a4d0e88d"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-format-future-1.log": {
+    "bytes": 53890,
+    "sha256": "b6f446c842c0b252dc3cbfa7261f4f02273804b4058e205089dd68c897ff109e"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-padding-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "fbbb3d97e0ec3994127607245f39b86e4893039610ea2d37e14ce93a74da8ac9"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-padding-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "a05ac895fcfed1b94002ffaa51d4d4547aadad16da1b518c4f13c8a34917f3f4"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-padding-2.log": {
+    "bytes": 53875,
+    "sha256": "ca4e723b2e34a4c3007dcabd07f3bd3529c668a2909564cda230ee741abb683e"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-rsa-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "7008eb26fcbedb56e6177393ba71074580b2cd19ab41af105e6bb8fdcb1908e3"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-rsa-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "0b29ccd825924299633630b168c0f5d6dd6106cdef125747b062be9190c8eb49"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-rsa-2.log": {
+    "bytes": 53868,
+    "sha256": "948f10d588f3352a6f242e00917710f8cdcf2102fe23a09109ae80c046f1136e"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-stack-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b999e28ccd8c267e051b7eb50f0a78188e5a74fd55eb846e0e0edf338aa14996"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-stack-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "958d5e2942817bc36a55dea56e6291b1002e40ac3f89a422122b433152c3379f"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-stack-2.log": {
+    "bytes": 53872,
+    "sha256": "1a0756858729675825437d4c2457df96ded9176ee5fb587fcea6a133c89b27e6"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-string-backward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5338fbdc11e3e5dffa311f7f58889afa2190c9373c3bb7309c3b10a22f333231"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-string-backward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "7c46390e88d7fadf49b5aed2fc5641bf2476b1aa01cde0a77558ab5c72bee2fc"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-string-backward-2.log": {
+    "bytes": 53891,
+    "sha256": "143ddb9e73fec610564cf751a465839a1d2908640bfaf05fd8f08b8b62d37f83"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-string-forward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "d9a4b6710b674416b73d76264325a5418cf48028437a42641af7262a44bd5b7d"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-string-forward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "2e85d40a5e24307864083e0c99bad70cad8bcf943ca60699efd988a6f12993fa"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-string-forward-2.log": {
+    "bytes": 53889,
+    "sha256": "80bea073809beb6259324d8f04eed0c0a9318744633308cd50abde46b556f7b0"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-va-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "fb74643e366e620ecfaeaef4ec360321eab8d0ce41170193eb2651858933c8f4"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-va-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "1827a5ab4ac674d7aa5e9948b9c491f363c9f0acb6e0237db29a33e28e13eac4"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-va-1.log": {
+    "bytes": 53865,
+    "sha256": "d95af2f1e857486abf969704bb3299471ac5094256c96abe38612fcc6aca7223"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-va-tail-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5b2ea1f87211a77d81ecc2681fe6ec091c91d4506b635ea26e0950a6809f983a"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-va-tail-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "7fb0910dbfeeaef3f648d7124a5aacec3675f3262addea99fa33e7ae6f838c42"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-va-tail-1.log": {
+    "bytes": 53875,
+    "sha256": "fa15636369091e389677e3e40cf71c26921a542421b7d1ee4a0a4b1d439cd6d3"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-va-tail-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5b2ea1f87211a77d81ecc2681fe6ec091c91d4506b635ea26e0950a6809f983a"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-va-tail-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "fd071c75e1880f76116ed67fb354ea23b5c962de143646c9ee8919ab93032cd6"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-alias-va-tail-2.log": {
+    "bytes": 53876,
+    "sha256": "268c67d85a9d9ba88f2f7cf01233c9554853b0e2058bffdcad30a70a644a3346"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "a80101a8fac0c45b664c05c6373c3f0cb49f9da3d19b4af73a6ff6ed54a3527c"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-gp-1.log": {
+    "bytes": 53852,
+    "sha256": "2eb23688e1187a6b52cb80d29f639ae16aef8beb0af9ef98bd2266e37319332b"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "e8c4195cfae74b0e88cbf94d719df99716302aa1a678fabd2008bdbaab26d5ca"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-gp-2.log": {
+    "bytes": 53852,
+    "sha256": "c4885c12edfd56237fc5000569f94606236c86f8db0e3efc1f3e36e90134828b"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-invalid-format-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "8343e2660cb54670e74f8210ed0b194b5fa6b36e70abbb44395b23b005cc8315"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-invalid-format-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "28f0169aac013d04ea65f115fb2df16e26a4ae8769670fa47a29028d2bf26617"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-invalid-format-1.log": {
+    "bytes": 53876,
+    "sha256": "78a1030e520a99090fe1008e1561792e260116d9252fade0e6f73fbc3011852d"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-long-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "4611dfaa98ab0ecdccb74cd6b7e177920e9a8354daf0b19dd9f9fa7b78496b5e"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-long-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "1823950b2f73c1815f1c2f4bd41e0b9692c54f1b90db803516cdf15618653a8b"
+  },
+  "vulkan-first/raw-bare-vsnwprintf_s-long-2.log": {
+    "bytes": 53861,
+    "sha256": "b9519efbe351d6485e06064a0747805e6ab968ed20f780d760b426fc5ea584fd"
+  },
+  "vulkan-first/raw-bare-vsprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/raw-bare-vsprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "9e702fbde149a7c8e23802706d9065b4b24fbc84ed5d2b87a11dc05116f60766"
+  },
+  "vulkan-first/raw-bare-vsprintf-gp-1.log": {
+    "bytes": 53844,
+    "sha256": "4cbe387e7c7a9c5cf185bfab580cb24a84326df02a7d1d93ce418187d9e9ed97"
+  },
+  "vulkan-first/raw-bare-vsprintf-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/raw-bare-vsprintf-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "1163731ba03118580a4199c5e4b251828637c3473bad1b50ce171d4da7db3244"
+  },
+  "vulkan-first/raw-bare-vsprintf-gp-2.log": {
+    "bytes": 53844,
+    "sha256": "15623e3f1ff70cf0bae516221d7deec76a49ec6e501b34f473dbd230a82d544e"
+  },
+  "vulkan-first/raw-bare-vswprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/raw-bare-vswprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "a80101a8fac0c45b664c05c6373c3f0cb49f9da3d19b4af73a6ff6ed54a3527c"
+  },
+  "vulkan-first/raw-bare-vswprintf-gp-1.log": {
+    "bytes": 53846,
+    "sha256": "ff4796c643b80caa3f364d51e275cf093d2776ebf4b6c536319a21eedd92fd4a"
+  },
+  "vulkan-first/raw-bare-vswprintf-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/raw-bare-vswprintf-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "e8c4195cfae74b0e88cbf94d719df99716302aa1a678fabd2008bdbaab26d5ca"
+  },
+  "vulkan-first/raw-bare-vswprintf-gp-2.log": {
+    "bytes": 53846,
+    "sha256": "1801b13e5105e04a2a3aa13ee68064817d049f7ca1ff9070801d47958c21b58a"
+  },
+  "vulkan-first/raw-bare-vswprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/raw-bare-vswprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "a80101a8fac0c45b664c05c6373c3f0cb49f9da3d19b4af73a6ff6ed54a3527c"
+  },
+  "vulkan-first/raw-bare-vswprintf_s-gp-1.log": {
+    "bytes": 53850,
+    "sha256": "59045558f56d2a9655f38de2adfcf8b50e5273a67f4216c3eb00d8d27d6dc0b9"
+  },
+  "vulkan-first/raw-bare-vswprintf_s-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/raw-bare-vswprintf_s-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "e8c4195cfae74b0e88cbf94d719df99716302aa1a678fabd2008bdbaab26d5ca"
+  },
+  "vulkan-first/raw-bare-vswprintf_s-gp-2.log": {
+    "bytes": 53850,
+    "sha256": "381ab3561334fb66447720517f42c676cecc6e1164e3a47a18280bb0beea7db9"
+  },
+  "vulkan-first/raw-bare-wprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "72357aec2c12893be68a24dfab663b783668a61f9b6ab5b2a7e673caae120257"
+  },
+  "vulkan-first/raw-bare-wprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "77ac6ca69d1e7f22752df86d369a40417e661d0fecb4b8b7c9884576d82df10a"
+  },
+  "vulkan-first/raw-bare-wprintf-gp-1.log": {
+    "bytes": 53842,
+    "sha256": "7cf12ed7cd1c1d6249fc0f1a4478d07f1bb9631ff2743576df4342c6d4423fa1"
+  },
+  "vulkan-first/raw-outer-fprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "0901943c32baf3924f8442881ea89687dc44e8e61d349a18093204497ae50ad9"
+  },
+  "vulkan-first/raw-outer-fprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "f8a1657006c02f20a76f39b856d956cbd27fc082359872d7435d4ca5894e5780"
+  },
+  "vulkan-first/raw-outer-fprintf-gp-1.log": {
+    "bytes": 53928,
+    "sha256": "7afd2af21e395370d694fe15ef4672b1464434d2eeffb1c4557222faee5c1710"
+  },
+  "vulkan-first/raw-outer-printf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "2640e67ddd672d1b9de63d698406554973f66026b0fafd383e09dd180d73fe87"
+  },
+  "vulkan-first/raw-outer-printf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "cda86956401022f3d54e11499bcb322e6eafb5033a75e3350f27d7658eb49687"
+  },
+  "vulkan-first/raw-outer-printf-gp-1.log": {
+    "bytes": 53930,
+    "sha256": "152b6826997ca7cb6baedbe0879959074749ffe32909c15bdcacf11f9dc1391d"
+  },
+  "vulkan-first/raw-outer-snprintf-empty-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "dc079e2ea20fe51c32e01410d6e4865062c5a7b8407b51a217fdef9a48fc8338"
+  },
+  "vulkan-first/raw-outer-snprintf-empty-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "3491f7cf41b78592cb12b4a1d8cb1fd6f2f1c36ef55ddc2abc2bda3f37c5134e"
+  },
+  "vulkan-first/raw-outer-snprintf-empty-1.log": {
+    "bytes": 53944,
+    "sha256": "d892027c8001947c31a416b3ea141fc200c78c225726cf7f9c4a678f0604fe71"
+  },
+  "vulkan-first/raw-outer-snprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "24aa2abec53dcb267db980567aa2dbcbf587a120349ad7aa928cdae3d02b43e7"
+  },
+  "vulkan-first/raw-outer-snprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "356eaa5dc8a728ad817a728f807b3de9b4d2e614a2f509b13a0a355edc107509"
+  },
+  "vulkan-first/raw-outer-snprintf-gp-1.log": {
+    "bytes": 53938,
+    "sha256": "fd447da9874562820b83badd959c06c8fa80dea6cdb9a8b9082166708c3a42df"
+  },
+  "vulkan-first/raw-outer-snprintf-one-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "81e01e468b7d8de6ce08213e54d432a3f2e7502fd2ad1f17cf2a46957e22f458"
+  },
+  "vulkan-first/raw-outer-snprintf-one-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "3f9798a4c6fc1227cd3ad4a5a4cff80cd10c55d9c406d1c6abeb10645949fb4a"
+  },
+  "vulkan-first/raw-outer-snprintf-one-1.log": {
+    "bytes": 53939,
+    "sha256": "9079e39693cc697b3cbf7701a73079ecc761c2d59f7eb3e4a485430bd52f92ce"
+  },
+  "vulkan-first/raw-outer-snprintf-truncate-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "721d878e62f149e40cc2045beb500abddf415087fdbb980e034185d98a8a400a"
+  },
+  "vulkan-first/raw-outer-snprintf-truncate-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "cbdefab15f51df9a01a3f791a3572142769445bd7aa4115fcbc4a27dae66f783"
+  },
+  "vulkan-first/raw-outer-snprintf-truncate-1.log": {
+    "bytes": 53949,
+    "sha256": "377f603642d19710b3c3779ac2defc6c9e1f6b07f8b99f7b4db5a90b9de9eebb"
+  },
+  "vulkan-first/raw-outer-snprintf-zero-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "4ad7750ea00eaa995be085b0217613ead6fd5eec76684cdcd3612a95cf683710"
+  },
+  "vulkan-first/raw-outer-snprintf-zero-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "4ad7750ea00eaa995be085b0217613ead6fd5eec76684cdcd3612a95cf683710"
+  },
+  "vulkan-first/raw-outer-snprintf-zero-1.log": {
+    "bytes": 53941,
+    "sha256": "0fb133c2d8f450400da741c130972b96e448040d5934a8fbefe40682c84e253d"
+  },
+  "vulkan-first/raw-outer-sprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "0e2d139252fc1bdd972659fde81cbcf3e22f59485fa9ea79bdf104af1d39a5fc"
+  },
+  "vulkan-first/raw-outer-sprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "ffd0761ddb6160a79bc1f0f715526dc5c062c97f95e0d830497ddfeaa8313206"
+  },
+  "vulkan-first/raw-outer-sprintf-gp-1.log": {
+    "bytes": 53934,
+    "sha256": "ca2b0ea96728803c25a7d82b26d62ed9217ae6bc0b6a9e9cba599ec5df138c6f"
+  },
+  "vulkan-first/raw-outer-sprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "24aa2abec53dcb267db980567aa2dbcbf587a120349ad7aa928cdae3d02b43e7"
+  },
+  "vulkan-first/raw-outer-sprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "356eaa5dc8a728ad817a728f807b3de9b4d2e614a2f509b13a0a355edc107509"
+  },
+  "vulkan-first/raw-outer-sprintf_s-gp-1.log": {
+    "bytes": 53942,
+    "sha256": "e2807fd54974f2b70a188656a3506e9bc63dd613c3c3e85e03126eaa468ad647"
+  },
+  "vulkan-first/raw-outer-swprintf-empty-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "747ac473f0374aae6a2ccbedc8062b7514c302079456187aee58c9c6b3ae4b81"
+  },
+  "vulkan-first/raw-outer-swprintf-empty-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "388a6e1214dde08d258cc705ef1ea0d6100fc5daf4a82986b33abf724e4e4f9f"
+  },
+  "vulkan-first/raw-outer-swprintf-empty-1.log": {
+    "bytes": 53944,
+    "sha256": "699a93c25ba735d2baed67e4ee7be8fd937b08ebcc180817fe8e5f05f08eef59"
+  },
+  "vulkan-first/raw-outer-swprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "72e585f77704305963e1091ab8f5f5906ee77f631f79eb589172957d2dbaa9e2"
+  },
+  "vulkan-first/raw-outer-swprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "5d23632440fb5956f335753872779a8011f85b3e75d7c2974bf874dee280327d"
+  },
+  "vulkan-first/raw-outer-swprintf-gp-1.log": {
+    "bytes": 53938,
+    "sha256": "f8960eb2bf7a86fc336a58482af0cf92dfcf48c045d36fddccaf4369f7240fda"
+  },
+  "vulkan-first/raw-outer-swprintf-one-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "055013f888124b7fa36521b45b8277a46bc8f3e705a3571ddeaf74bf9a76820a"
+  },
+  "vulkan-first/raw-outer-swprintf-one-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "b392e684c8e4c4a8054ff4ce5db76e0e61617ca11f2256621c9ea89df97464a1"
+  },
+  "vulkan-first/raw-outer-swprintf-one-1.log": {
+    "bytes": 53969,
+    "sha256": "05dc1ffef52a6603419e7b6c17bb68e3c8de994a0e2e38c3e66bd2daf46f178e"
+  },
+  "vulkan-first/raw-outer-swprintf-truncate-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "149f0a7dc7c2fab7d30e39256f35fb9ed7dc170f249c05da95a7cdaa7e637dd3"
+  },
+  "vulkan-first/raw-outer-swprintf-truncate-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "6fca4a5754716837069392e61758a7a9dd0ebf77dc340fce7d4c5bcaeb723b3d"
+  },
+  "vulkan-first/raw-outer-swprintf-truncate-1.log": {
+    "bytes": 53979,
+    "sha256": "b2311595db99e56ac0da2868fd9964bee5290b42332eb9d050d6683e080ff22f"
+  },
+  "vulkan-first/raw-outer-swprintf-zero-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "2fd5a991bc3c066e2b8f11aecc1204f12c53e3f35eaa1a12e46d95096e0f4be7"
+  },
+  "vulkan-first/raw-outer-swprintf-zero-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "2fd5a991bc3c066e2b8f11aecc1204f12c53e3f35eaa1a12e46d95096e0f4be7"
+  },
+  "vulkan-first/raw-outer-swprintf-zero-1.log": {
+    "bytes": 53971,
+    "sha256": "b5285570e36bdf9560556e459803ede1d8e183062b50848418a45073922a7e6e"
+  },
+  "vulkan-first/raw-outer-swprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "72e585f77704305963e1091ab8f5f5906ee77f631f79eb589172957d2dbaa9e2"
+  },
+  "vulkan-first/raw-outer-swprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "5d23632440fb5956f335753872779a8011f85b3e75d7c2974bf874dee280327d"
+  },
+  "vulkan-first/raw-outer-swprintf_s-gp-1.log": {
+    "bytes": 53946,
+    "sha256": "9cb75285177d1a5089c5ff2a70ac79c7dd9b2662436c36ca8dc335a48a671288"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-format-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b77495a30c926495158184f9b9cdaef907b4750c9b81f60265b574684a129861"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-format-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "4fe9bef97efc075ee2344708a2d7e5bd27de07c8dd7b6edab47bf1ce4db6b12b"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-format-2.log": {
+    "bytes": 53962,
+    "sha256": "d02f0da55d8632d51caba384a0be38a6b20da61b366198a44a0e663a5686d33e"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-string-backward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "43647148af4faa9ef128abec75a8d5942751bafa008a1176ef8e6d3a01cc3e4c"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-string-backward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "aadbdf1f0172e2088bfdb6c10ee15cde97905abe414c416425f36c54a8255f80"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-string-backward-2.log": {
+    "bytes": 53980,
+    "sha256": "f42df7da243a9256d16f468bf1969ea9bc71ed2b1646c1b9a440a9657cbd49dc"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-string-forward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "3286fea176dc942da7a94f4e4968b1761ed323d52dae5f70e438985efe61a2e2"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-string-forward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "8b27a2b7d8decc4ad9aff5c37a0d6d4ac36a466ea3f051a0698a0bd638b3ac85"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-string-forward-2.log": {
+    "bytes": 53978,
+    "sha256": "c5ec706d1d31e09cb09f1860f039cd5b7104c29f0da6e298087ab8642d8dadcd"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-va-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "d32660592d8ee05f0b2d1b4b6adf8b44bffaf41499c9f7722b090296755746e0"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-va-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "3915912c39c9e11a3b9c70f1f194428c47ca60d17b7b0a1f94a315f5ac160923"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-va-1.log": {
+    "bytes": 53954,
+    "sha256": "d286628802c56b41a43fab459e4dfa8562dbc14e8e29f41840cbcd02f14a8a85"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-va-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "d32660592d8ee05f0b2d1b4b6adf8b44bffaf41499c9f7722b090296755746e0"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-va-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "f8e48af44cb47e1fbf210857ddf6a1599c1bd0fab1fc606a569b7365b84c41b9"
+  },
+  "vulkan-first/raw-outer-vsnprintf-alias-va-2.log": {
+    "bytes": 53954,
+    "sha256": "9169d1f9d4e4cca63eb75fc9e4b8d351a9b7ad515a5f33772fadf6eefed92214"
+  },
+  "vulkan-first/raw-outer-vsnprintf-float-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b7f74205d9d7d48309baf3951402335d664d8a604b21f68412c38ff2f6588a1e"
+  },
+  "vulkan-first/raw-outer-vsnprintf-float-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "3a266ac53a240c4ff21061be39002b44858201f21733754d9050af9136f59c4c"
+  },
+  "vulkan-first/raw-outer-vsnprintf-float-1.log": {
+    "bytes": 53948,
+    "sha256": "df3079c3678644a692b92f34b933a60e15cbb074611f813333d599d6a837d248"
+  },
+  "vulkan-first/raw-outer-vsnprintf-float-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b7f74205d9d7d48309baf3951402335d664d8a604b21f68412c38ff2f6588a1e"
+  },
+  "vulkan-first/raw-outer-vsnprintf-float-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "301a7b781938e44b2ecbf6986ff52b2728016c8da50cee0464d8e716591d98f6"
+  },
+  "vulkan-first/raw-outer-vsnprintf-float-2.log": {
+    "bytes": 53948,
+    "sha256": "abe4c5c2fe85e9935453677b032b3c06d1b71baf3b36be42ef9f8c772d532fbd"
+  },
+  "vulkan-first/raw-outer-vsnprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/raw-outer-vsnprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "9e702fbde149a7c8e23802706d9065b4b24fbc84ed5d2b87a11dc05116f60766"
+  },
+  "vulkan-first/raw-outer-vsnprintf-gp-1.log": {
+    "bytes": 53942,
+    "sha256": "74d8ff908be5a1afdd535686cf0245fb045362128c5babebabdb36cf89aee00f"
+  },
+  "vulkan-first/raw-outer-vsnprintf-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/raw-outer-vsnprintf-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "1163731ba03118580a4199c5e4b251828637c3473bad1b50ce171d4da7db3244"
+  },
+  "vulkan-first/raw-outer-vsnprintf-gp-2.log": {
+    "bytes": 53942,
+    "sha256": "8904ed574b06d6be2c907523772e3fbefbf5edefa74e025695e70e9f1130ce5f"
+  },
+  "vulkan-first/raw-outer-vsnprintf-invalid-format-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "963c93dad31d7835fb3421fb8c23a585f3daa62bdb0c003b019083c818394d5e"
+  },
+  "vulkan-first/raw-outer-vsnprintf-invalid-format-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "2192e3e475b40b8c8841e549b123224bc2390ae9209ae18dcb6f45dd08f03723"
+  },
+  "vulkan-first/raw-outer-vsnprintf-invalid-format-1.log": {
+    "bytes": 53967,
+    "sha256": "5ef27dd75c9c230142435acb9e6b2f6e7a526952b89872b94567d1368409e505"
+  },
+  "vulkan-first/raw-outer-vsnprintf-mixed-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "bce04f3403e98dec2ae53065a9194823a74938b1769fafade1e52d90d1997663"
+  },
+  "vulkan-first/raw-outer-vsnprintf-mixed-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "d80e3dda1fc13bf527d1cfdcb50b16a595e69cb4e16c12cab8cdfc79f0e1fb2b"
+  },
+  "vulkan-first/raw-outer-vsnprintf-mixed-1.log": {
+    "bytes": 53948,
+    "sha256": "f0ae706e20083662491dc3fe1521ab6ad2d6b9bcf4f67d572edfc3fe39ac0c11"
+  },
+  "vulkan-first/raw-outer-vsnprintf-overflow-fp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5304c8e4698080237ae1e719e2d37dff87c0a451f310899121cdf1f3e5e3679b"
+  },
+  "vulkan-first/raw-outer-vsnprintf-overflow-fp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "3d06ed251c7bbfd0ab5fdf148dbc621cfbe5fc011a0c8032e357ef9489d1bdef"
+  },
+  "vulkan-first/raw-outer-vsnprintf-overflow-fp-1.log": {
+    "bytes": 53963,
+    "sha256": "219683273f304dc8f2edb8d3cbe30cfa937a7a15c8553eb661f2a630943bac22"
+  },
+  "vulkan-first/raw-outer-vsnprintf-overflow-gp-3/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5a5a229fbb8e66e17e2250d9880815d2ae1255ff482fc61c7ade7ffeb1e6b507"
+  },
+  "vulkan-first/raw-outer-vsnprintf-overflow-gp-3/final.bin": {
+    "bytes": 65536,
+    "sha256": "f7b29e41ad8f5fdd59b605313b017db113fc0896f5580f0962fa12905fc48c03"
+  },
+  "vulkan-first/raw-outer-vsnprintf-overflow-gp-3.log": {
+    "bytes": 53962,
+    "sha256": "d3f91aad92a087ae68597ed464239d4afbdf42529b4aa5f506d31b6093781882"
+  },
+  "vulkan-first/raw-outer-vsnprintf-zero-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "e406bb4c6519b9eaf62342ff3723fd04cd11f8f458a6564ba609792feb0f16f5"
+  },
+  "vulkan-first/raw-outer-vsnprintf-zero-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "0bd7c92282275dcccea80465f15d79742da03034c40fd6d7e2f556944287a83c"
+  },
+  "vulkan-first/raw-outer-vsnprintf-zero-1.log": {
+    "bytes": 53945,
+    "sha256": "850dcada5fe0d73b2f7e35c1cd9cd807e249d6402c37bb29e570cc47d55b88b9"
+  },
+  "vulkan-first/raw-outer-vsnprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/raw-outer-vsnprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "9e702fbde149a7c8e23802706d9065b4b24fbc84ed5d2b87a11dc05116f60766"
+  },
+  "vulkan-first/raw-outer-vsnprintf_s-gp-1.log": {
+    "bytes": 53945,
+    "sha256": "9b3f616398806f304e11a2cc95e9720a405650232eb5c57e2bae8a3cfe2a02fa"
+  },
+  "vulkan-first/raw-outer-vsnprintf_s-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/raw-outer-vsnprintf_s-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "1163731ba03118580a4199c5e4b251828637c3473bad1b50ce171d4da7db3244"
+  },
+  "vulkan-first/raw-outer-vsnprintf_s-gp-2.log": {
+    "bytes": 53945,
+    "sha256": "99e67dbf43a7bef7707c58c6b50369a6ea572e9c501e61b5456ca023dc8d60e5"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-format-future-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "a1c440cc4b25c9f203789dcaf762612049844ebb1f0471378ec5de208fc00aa6"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-format-future-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "3d51ebc9afc751f200a759da2cae70a3fabd377dc18e105adc6b99d2a4d0e88d"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-format-future-1.log": {
+    "bytes": 53994,
+    "sha256": "6e7c06e3677155052c69d2497d2e18d3e953c38c34c9a39cf1ab6958ef992858"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-padding-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "fbbb3d97e0ec3994127607245f39b86e4893039610ea2d37e14ce93a74da8ac9"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-padding-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "a05ac895fcfed1b94002ffaa51d4d4547aadad16da1b518c4f13c8a34917f3f4"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-padding-2.log": {
+    "bytes": 53977,
+    "sha256": "4c268ece563ad242fd074bd0e7e0c70295df08e2c94a71bd908b1929d66220b1"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-rsa-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "7008eb26fcbedb56e6177393ba71074580b2cd19ab41af105e6bb8fdcb1908e3"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-rsa-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "0b29ccd825924299633630b168c0f5d6dd6106cdef125747b062be9190c8eb49"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-rsa-2.log": {
+    "bytes": 53971,
+    "sha256": "5bea2ec30dbb65b906f56dd7c6edbd81a2d974f24acdf96d4074f29827a2bb29"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-stack-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "b999e28ccd8c267e051b7eb50f0a78188e5a74fd55eb846e0e0edf338aa14996"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-stack-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "958d5e2942817bc36a55dea56e6291b1002e40ac3f89a422122b433152c3379f"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-stack-2.log": {
+    "bytes": 53975,
+    "sha256": "da11f3a31ec9b6a203f426947e8993e3ef08f88065ebcf8fa4c9a622741b95f2"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-string-backward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5338fbdc11e3e5dffa311f7f58889afa2190c9373c3bb7309c3b10a22f333231"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-string-backward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "7c46390e88d7fadf49b5aed2fc5641bf2476b1aa01cde0a77558ab5c72bee2fc"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-string-backward-2.log": {
+    "bytes": 53993,
+    "sha256": "a3626f47678982356df75a46b9eef9972f738799ad0b168844ccf3ba5445254f"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-string-forward-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "d9a4b6710b674416b73d76264325a5418cf48028437a42641af7262a44bd5b7d"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-string-forward-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "2e85d40a5e24307864083e0c99bad70cad8bcf943ca60699efd988a6f12993fa"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-string-forward-2.log": {
+    "bytes": 53991,
+    "sha256": "0ded159fc8b7ecad2d39037f9dc41ef263f20c02393c6676cca995e6db9a2573"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-va-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "fb74643e366e620ecfaeaef4ec360321eab8d0ce41170193eb2651858933c8f4"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-va-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "1827a5ab4ac674d7aa5e9948b9c491f363c9f0acb6e0237db29a33e28e13eac4"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-va-1.log": {
+    "bytes": 53967,
+    "sha256": "2d9263bc94aacd1b76f6169f84d1faff8d44088e795e20d4192bf5e51323a69d"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-va-tail-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5b2ea1f87211a77d81ecc2681fe6ec091c91d4506b635ea26e0950a6809f983a"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-va-tail-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "7fb0910dbfeeaef3f648d7124a5aacec3675f3262addea99fa33e7ae6f838c42"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-va-tail-1.log": {
+    "bytes": 53978,
+    "sha256": "63739265ff5c4f2eb2a20beae2972687c3ddfdfa63d6cdfc3dc0f6bb2c615f85"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-va-tail-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "5b2ea1f87211a77d81ecc2681fe6ec091c91d4506b635ea26e0950a6809f983a"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-va-tail-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "fd071c75e1880f76116ed67fb354ea23b5c962de143646c9ee8919ab93032cd6"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-alias-va-tail-2.log": {
+    "bytes": 53979,
+    "sha256": "e4c485bb73b485d5f5c7b324e3b61e78be6c148075f7567348dbcfef4cb0a34a"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "a80101a8fac0c45b664c05c6373c3f0cb49f9da3d19b4af73a6ff6ed54a3527c"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-gp-1.log": {
+    "bytes": 53954,
+    "sha256": "327f296aa84df2fb0a1a99a4368483475f8213c72fd0d75debcfa1c0a7bd0320"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "e8c4195cfae74b0e88cbf94d719df99716302aa1a678fabd2008bdbaab26d5ca"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-gp-2.log": {
+    "bytes": 53954,
+    "sha256": "5da4c7c610245926f098d0aba89bfd702db4e628abc51c5132f86442dd23347b"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-invalid-format-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "8343e2660cb54670e74f8210ed0b194b5fa6b36e70abbb44395b23b005cc8315"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-invalid-format-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "28f0169aac013d04ea65f115fb2df16e26a4ae8769670fa47a29028d2bf26617"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-invalid-format-1.log": {
+    "bytes": 53979,
+    "sha256": "f93e72f5c989025ad726941e8bf12aa359236558b68e060009de12d0e894df80"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-long-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "4611dfaa98ab0ecdccb74cd6b7e177920e9a8354daf0b19dd9f9fa7b78496b5e"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-long-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "1823950b2f73c1815f1c2f4bd41e0b9692c54f1b90db803516cdf15618653a8b"
+  },
+  "vulkan-first/raw-outer-vsnwprintf_s-long-2.log": {
+    "bytes": 53967,
+    "sha256": "456fc1db6afb7b40656d02326bc98ae2690189947dd2dfd1a76a59564f973646"
+  },
+  "vulkan-first/raw-outer-vsprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/raw-outer-vsprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "9e702fbde149a7c8e23802706d9065b4b24fbc84ed5d2b87a11dc05116f60766"
+  },
+  "vulkan-first/raw-outer-vsprintf-gp-1.log": {
+    "bytes": 53943,
+    "sha256": "f391875df4f0162bacea7f34c0d7d1c8f58f8c2d77d3edc72e7ef98c4986fdbc"
+  },
+  "vulkan-first/raw-outer-vsprintf-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f61fac7ed2a10e6262b70544be655c035fe4060b766796a84ba8c918be053d16"
+  },
+  "vulkan-first/raw-outer-vsprintf-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "1163731ba03118580a4199c5e4b251828637c3473bad1b50ce171d4da7db3244"
+  },
+  "vulkan-first/raw-outer-vsprintf-gp-2.log": {
+    "bytes": 53943,
+    "sha256": "b7ed138d8538bbf7740f9b473eba10b48b943b24f3107f7cfdd7e4b9c8ec93e5"
+  },
+  "vulkan-first/raw-outer-vswprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/raw-outer-vswprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "a80101a8fac0c45b664c05c6373c3f0cb49f9da3d19b4af73a6ff6ed54a3527c"
+  },
+  "vulkan-first/raw-outer-vswprintf-gp-1.log": {
+    "bytes": 53942,
+    "sha256": "5d54d5a67182c5735107132dfbd2bdb4fae43d0d957cf9858383e83bb35467b0"
+  },
+  "vulkan-first/raw-outer-vswprintf-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/raw-outer-vswprintf-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "e8c4195cfae74b0e88cbf94d719df99716302aa1a678fabd2008bdbaab26d5ca"
+  },
+  "vulkan-first/raw-outer-vswprintf-gp-2.log": {
+    "bytes": 53942,
+    "sha256": "15582a23871b50eb1a2a4e573edc1947f095cade127e2f2836e4a0a2c3de3487"
+  },
+  "vulkan-first/raw-outer-vswprintf_s-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/raw-outer-vswprintf_s-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "a80101a8fac0c45b664c05c6373c3f0cb49f9da3d19b4af73a6ff6ed54a3527c"
+  },
+  "vulkan-first/raw-outer-vswprintf_s-gp-1.log": {
+    "bytes": 53950,
+    "sha256": "ce004f3b01e421c9e6ebc8938702950b16d1a2a6b30f40dad46aa1ee2722c43d"
+  },
+  "vulkan-first/raw-outer-vswprintf_s-gp-2/expected.bin": {
+    "bytes": 65536,
+    "sha256": "f5afd4449d5129507e14576fc38f33b3f64fa0e8f6fe102d4f63457b764651ff"
+  },
+  "vulkan-first/raw-outer-vswprintf_s-gp-2/final.bin": {
+    "bytes": 65536,
+    "sha256": "e8c4195cfae74b0e88cbf94d719df99716302aa1a678fabd2008bdbaab26d5ca"
+  },
+  "vulkan-first/raw-outer-vswprintf_s-gp-2.log": {
+    "bytes": 53950,
+    "sha256": "f3551fc5a1ad540e97fc50bb3a2f3deb6200b9c7d5a6486a91c9f0e9228834d2"
+  },
+  "vulkan-first/raw-outer-wprintf-gp-1/expected.bin": {
+    "bytes": 65536,
+    "sha256": "72357aec2c12893be68a24dfab663b783668a61f9b6ab5b2a7e673caae120257"
+  },
+  "vulkan-first/raw-outer-wprintf-gp-1/final.bin": {
+    "bytes": 65536,
+    "sha256": "77ac6ca69d1e7f22752df86d369a40417e661d0fecb4b8b7c9884576d82df10a"
+  },
+  "vulkan-first/raw-outer-wprintf-gp-1.log": {
+    "bytes": 53934,
+    "sha256": "725643d76eb0e3142184f149de2804439b12c31d967c1ac6568e22f84e0dae2a"
+  },
+  "vulkan-first/results.json": {
+    "bytes": 74737,
+    "sha256": "68875008a54e5b25d0dd6ddfd8348520bc733a7b5cf785d66153e80a8dfb0dbb"
+  },
+  "vulkan-first/support-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "vulkan-first/sync-build.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sdk/commands.json": {
+    "bytes": 11066,
+    "sha256": "18ac8a4c9e8121e70f823c6edebd75616c519d04e515a1ce449a6a0d348520b9"
+  },
+  "sdk/cooperative-dispatch-undefined.txt": {
+    "bytes": 2043,
+    "sha256": "0fe23265d715c8b9abb25045816e08a088bbddc34af58a33e3d3885337a74a87"
+  },
+  "sdk/cooperative-dispatch.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sdk/cooperative-dispatch.su": {
+    "bytes": 654,
+    "sha256": "28775653d1e9f94feea5e1e8d42ed566e9f24aa6a5248c0f6c81ea6f70646e40"
+  },
+  "sdk/cooperative-fast-undefined.txt": {
+    "bytes": 304,
+    "sha256": "9198f64a926125e1844c6b13454bb77cc6f668b33392ba08170d22235a0fc3d5"
+  },
+  "sdk/cooperative-fast.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sdk/cooperative-fast.su": {
+    "bytes": 975,
+    "sha256": "25f9e07ea6c7089dccc3cc9042f0eb77039e1a6f5f58b66ff78d6d49a0ea5fe1"
+  },
+  "sdk/cooperative-libc-undefined.txt": {
+    "bytes": 2122,
+    "sha256": "5da07f230bf3e5cb1345c89cfafe7898fba5abf1dcb5f4ad1a7b444164c84076"
+  },
+  "sdk/cooperative-libc.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sdk/cooperative-libc.su": {
+    "bytes": 4108,
+    "sha256": "17e85c7191b67c31b5bea406b44e960050b9307f9144c6869d988cd712877db3"
+  },
+  "sdk/cooperative-math-undefined.txt": {
+    "bytes": 51,
+    "sha256": "e6a17eeff559e41a810ac61e82db6198c2344bfd8579a98df85511764bc12826"
+  },
+  "sdk/cooperative-math.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sdk/cooperative-math.su": {
+    "bytes": 1824,
+    "sha256": "47a0def0f61aab9748c828149f78cc0fc145f6562e20e35665178e11bd30a542"
+  },
+  "sdk/cpu-only-dispatch-undefined.txt": {
+    "bytes": 2103,
+    "sha256": "3fe13081fbec5f723d355acf9a908c746310c11ee1e10ebc24658d6159dfe0ce"
+  },
+  "sdk/cpu-only-dispatch.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sdk/cpu-only-dispatch.su": {
+    "bytes": 654,
+    "sha256": "28775653d1e9f94feea5e1e8d42ed566e9f24aa6a5248c0f6c81ea6f70646e40"
+  },
+  "sdk/cpu-only-fast-undefined.txt": {
+    "bytes": 401,
+    "sha256": "0c93bbffcd1850d0cac5d508c6076613873f718c1c732f8d911784f10c635c07"
+  },
+  "sdk/cpu-only-fast.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sdk/cpu-only-fast.su": {
+    "bytes": 975,
+    "sha256": "25f9e07ea6c7089dccc3cc9042f0eb77039e1a6f5f58b66ff78d6d49a0ea5fe1"
+  },
+  "sdk/cpu-only-libc-undefined.txt": {
+    "bytes": 2199,
+    "sha256": "51587ca97bda44c2fc18005a1d63857cb6f185b8ace18f3903e2ad6f29f13d92"
+  },
+  "sdk/cpu-only-libc.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sdk/cpu-only-libc.su": {
+    "bytes": 4489,
+    "sha256": "e3ceea8c3232016702e97fbc212ea2e6deb52f3250585a8bad607df1c507a5e9"
+  },
+  "sdk/cpu-only-math-undefined.txt": {
+    "bytes": 148,
+    "sha256": "f7a99ddf3352e112fd453be79a010da4cce7d0a9f1d4951f0059da8036d59249"
+  },
+  "sdk/cpu-only-math.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sdk/cpu-only-math.su": {
+    "bytes": 1825,
+    "sha256": "ef155538928e22a2bfa49fcc0c8ccec9331c26629db134e096350875d38d9087"
+  },
+  "sdk/isa.json": {
+    "bytes": 358,
+    "sha256": "5b6d0288ba92ffd7e0803299eb3613615c1082ab822d26261064d5b0fd5c09ce"
+  },
+  "sdk/native2-dispatch-undefined.txt": {
+    "bytes": 2199,
+    "sha256": "419de7e0bae3a862f1b557c43e88a702d10767ebe4c3d570a7496153f4290875"
+  },
+  "sdk/native2-dispatch.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sdk/native2-dispatch.su": {
+    "bytes": 654,
+    "sha256": "28775653d1e9f94feea5e1e8d42ed566e9f24aa6a5248c0f6c81ea6f70646e40"
+  },
+  "sdk/native2-fast-undefined.txt": {
+    "bytes": 497,
+    "sha256": "63dd8ecf7cc2c7ea5e732d22dd43b08f5d74479635a9f0bfb6c0e6fb971278de"
+  },
+  "sdk/native2-fast.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sdk/native2-fast.su": {
+    "bytes": 975,
+    "sha256": "c82a46977bcbe9ccb9e0ba6076706d673e75bf980d0affbf6f5f3a03090fd0aa"
+  },
+  "sdk/native2-libc-undefined.txt": {
+    "bytes": 2295,
+    "sha256": "2094aeb0e83f8e3b4ca6b9dc13b3492a7ed598cc6df7df889bede6e9d8ef2053"
+  },
+  "sdk/native2-libc.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sdk/native2-libc.su": {
+    "bytes": 4704,
+    "sha256": "d064717656f1a7a3df80c037971c0201be65fbd7a77ae4c8816e1fafbe9e9fab"
+  },
+  "sdk/native2-math-undefined.txt": {
+    "bytes": 244,
+    "sha256": "e2a6a9904a7d2ed055a2a8d29a9eafb716d8773fb5ffdb31ed6e80e17e0203db"
+  },
+  "sdk/native2-math.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sdk/native2-math.su": {
+    "bytes": 1825,
+    "sha256": "619f60d0862970bd0e9b093accb6c8b713eb136b019ab9a6feadb311726a92ba"
+  },
+  "sdk/sw_libc_shims.c": {
+    "bytes": 197652,
+    "sha256": "7cfa7c4b80c2034e7d897021d85aacdb5840d9887714a00b763cf89ca553fb27"
+  },
+  "sdk/sw_libm_shims.c": {
+    "bytes": 15415,
+    "sha256": "6e9128c093cfcfebdc0a7c745f9fdd5e7bd5782d517036ea4553b8de98aea66a"
+  }
+}

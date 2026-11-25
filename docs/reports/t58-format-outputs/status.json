@@ -1,0 +1,18 @@
+{
+  "task": "T58",
+  "status": "frozen_by_T59",
+  "base": "535e552e90d10ddc783fc332397736e3f1c1a296",
+  "implementation_scope": "wpf_format_x output and va_list shadow; format_lock logical ownership",
+  "unit_commands": 146,
+  "ordinary_calls": 5600,
+  "vulkan_crosses": 204,
+  "sdk_objects": 12,
+  "pending": [
+    "Final architectural/source review of the shadow and publication order is not closed.",
+    "No standalone source audit or complete effective import inventory was produced.",
+    "No additional legacy component suite, final Switch ELF/map closure or Horizon/NVK/NRO/console/performance validation.",
+    "Other writer families remain outside this frozen change."
+  ],
+  "next_implementation_base": "ad4b4a71",
+  "next_implementation_requires": "Investigator recommendation; no new implementation started"
+}

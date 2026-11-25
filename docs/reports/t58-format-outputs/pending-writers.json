@@ -1,0 +1,11 @@
+{
+  "host_writers_complete": false,
+  "T58_closed": false,
+  "T58_status": "frozen on orchestrator instruction T59",
+  "remaining": [
+    "Final review/closure of the prepared format implementation and tests.",
+    "guards, streams/ctype, service and direct-memory outputs outside this delta.",
+    "Two deferred PC audio outputs from T50.",
+    "Transitive/asynchronous writers and exact final Switch ELF/map provider closure."
+  ]
+}

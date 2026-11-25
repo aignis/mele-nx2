@@ -476,8 +476,155 @@ static uint64_t native_timeout_ns(int posix,uint64_t value,int *bad) {
  * from a System V va_list (guest pointer to {u32 gp_offset, u32 fp_offset,
  * u64 overflow_arg_area, u64 reg_save_area}) or, for the variadic forms, from the
  * registers the shim captured plus the guest stack. */
+/* Formatting executes against a write-through host shadow. Reads see every
+ * preceding output/cursor write, including aliases of format, strings, stack,
+ * register-save area and va_list. Only the final written intervals are published. */
+#ifdef LIFT_GUEST_STORE_LEASE
+typedef struct {
+    uint64_t dst, capacity, length, room, va, serial, output_order;
+    uint64_t va_order[16];
+    uint8_t local[512], *data, va_data[16], va_mask[16];
+    int va_valid, failed;
+} WpfTxn;
+static LiftCond format_changed;
+static int format_cond_ready, format_busy;
+static void format_enter(void) {
+    lift_sync_assert_unlocked();
+    lift_mutex_lock(&format_lock);
+    LiftCond *changed = lift_cond_ensure(&format_changed, &format_cond_ready);
+    while (format_busy) if (lift_cond_wait_ns(changed, &format_lock, UINT64_MAX)) abort();
+    format_busy = 1;
+}
+static void format_leave(void) {
+    if (!format_busy) abort();
+    format_busy = 0;
+    lift_cond_broadcast(lift_cond_ensure(&format_changed, &format_cond_ready));
+    lift_mutex_unlock(&format_lock);
+}
+static uint8_t wpf_shadow_byte(const WpfTxn *tx, uint64_t address) {
+    if (tx->va_valid && address >= tx->va && address - tx->va < 16 && tx->va_mask[address - tx->va])
+        return tx->va_data[address - tx->va];
+    if (address >= tx->dst && address - tx->dst < tx->length) return tx->data[address - tx->dst];
+    return guest[address];
+}
+#else
+typedef struct { int unused; } WpfTxn;
+#endif
+static int wpf_failed(const WpfTxn *tx) {
+#ifdef LIFT_GUEST_STORE_LEASE
+    return tx && tx->failed;
+#else
+    (void)tx; return 0;
+#endif
+}
+static uint64_t wpf_load(const WpfTxn *tx, uint64_t address, unsigned bytes) {
+    uint8_t data[8];
+    for (unsigned i = 0; i < bytes; i++) {
+#ifdef LIFT_GUEST_STORE_LEASE
+        data[i] = tx ? wpf_shadow_byte(tx, address + i) : guest[address + i];
+#else
+        (void)tx; data[i] = guest[address + i];
+#endif
+    }
+    if (bytes == 1) return data[0];
+    if (bytes == 2) { uint16_t v; __builtin_memcpy(&v, data, 2); return v; }
+    if (bytes == 4) { uint32_t v; __builtin_memcpy(&v, data, 4); return v; }
+    uint64_t v; __builtin_memcpy(&v, data, 8); return v;
+}
+static void wpf_store(WpfTxn *tx, uint64_t address, uint64_t value, unsigned bytes, int output) {
+    uint8_t data[8];
+    if (bytes == 1) data[0] = (uint8_t)value;
+    else if (bytes == 2) { uint16_t v = (uint16_t)value; __builtin_memcpy(data, &v, 2); }
+    else if (bytes == 4) { uint32_t v = (uint32_t)value; __builtin_memcpy(data, &v, 4); }
+    else __builtin_memcpy(data, &value, 8);
+#ifdef LIFT_GUEST_STORE_LEASE
+    if (tx) {
+        if (tx->failed) return;
+        uint64_t order = ++tx->serial;
+        if (output) {
+            if (address < tx->dst || address - tx->dst > tx->length ||
+                address - tx->dst > tx->capacity || bytes > tx->capacity - (address - tx->dst)) abort();
+            uint64_t need = address - tx->dst + bytes;
+            if (need > tx->room) {
+                uint64_t room = tx->room * 2;
+                if (room < need) room = need;
+                if (room > tx->capacity) room = tx->capacity;
+                uint8_t *next = tx->data == tx->local ? malloc((size_t)room) : realloc(tx->data, (size_t)room);
+                if (!next) { tx->failed = 1; return; }
+                if (tx->data == tx->local) __builtin_memcpy(next, tx->data, (size_t)tx->length);
+                tx->data = next; tx->room = room;
+            }
+            if (!tx->length) tx->output_order = order;
+            __builtin_memcpy(tx->data + address - tx->dst, data, bytes);
+            if (need > tx->length) tx->length = need;
+        } else if (!tx->va_valid || address < tx->va || address - tx->va > 16 || bytes > 16 - (address - tx->va)) abort();
+        for (unsigned i = 0; i < bytes; i++) {
+            uint64_t at = address + i;
+            if (tx->va_valid && at >= tx->va && at - tx->va < 16) {
+                uint64_t off = at - tx->va;
+                if (!tx->va_mask[off]) tx->va_order[off] = order;
+                tx->va_mask[off] = 1; tx->va_data[off] = data[i];
+            }
+            if (!output && at >= tx->dst && at - tx->dst < tx->length) tx->data[at - tx->dst] = data[i];
+        }
+        return;
+    }
+#else
+    (void)tx; (void)output;
+#endif
+    __builtin_memcpy(guest + address, data, bytes);
+}
+#ifdef LIFT_GUEST_STORE_LEASE
+typedef struct { uint64_t address, bytes, order; } WpfRange;
+static void wpf_publish(WpfTxn *tx) {
+    WpfRange ranges[17]; unsigned count = 0;
+    if (tx->length) ranges[count++] = (WpfRange){tx->dst, tx->length, tx->output_order};
+    for (unsigned i = 0; i < 16;) {
+        if (!tx->va_mask[i]) { i++; continue; }
+        unsigned first = i++; uint64_t order = tx->va_order[first];
+        while (i < 16 && tx->va_mask[i]) { if (tx->va_order[i] < order) order = tx->va_order[i]; i++; }
+        ranges[count++] = (WpfRange){tx->va + first, i - first, order};
+    }
+    for (unsigned i = 1; i < count; i++) { WpfRange v = ranges[i]; unsigned j = i;
+        while (j && ranges[j - 1].address > v.address) { ranges[j] = ranges[j - 1]; j--; } ranges[j] = v;
+    }
+    unsigned merged = 0;
+    for (unsigned i = 0; i < count; i++) {
+        if (merged && ranges[i].address <= ranges[merged - 1].address + ranges[merged - 1].bytes) {
+            WpfRange *p = &ranges[merged - 1]; uint64_t end = ranges[i].address + ranges[i].bytes;
+            if (end > p->address + p->bytes) p->bytes = end - p->address;
+            if (ranges[i].order < p->order) p->order = ranges[i].order;
+        } else ranges[merged++] = ranges[i];
+    }
+    /* First-write order for disjoint intervals; aliases already share one final image. */
+    for (unsigned i = 1; i < merged; i++) { WpfRange v = ranges[i]; unsigned j = i;
+        while (j && ranges[j - 1].order > v.order) { ranges[j] = ranges[j - 1]; j--; } ranges[j] = v;
+    }
+    for (unsigned i = 0; i < merged; i++) {
+        uint64_t at = ranges[i].address, left = ranges[i].bytes;
+        uint64_t token = lift_guest_write_begin(at, left);
+        while (left) {
+            const uint8_t *data; uint64_t n;
+            if (at >= tx->dst && at - tx->dst < tx->length) {
+                n = tx->length - (at - tx->dst); data = tx->data + at - tx->dst;
+            } else {
+                if (at < tx->va || at - tx->va >= 16 || !tx->va_mask[at - tx->va]) abort();
+                n = 1; while (at - tx->va + n < 16 && tx->va_mask[at - tx->va + n]) n++;
+                /* Stop at the start of a possible output prefix. */
+                if (at < tx->dst && n > tx->dst - at) n = tx->dst - at;
+                data = tx->va_data + at - tx->va;
+            }
+            if (n > left) n = left;
+            __builtin_memcpy(guest + at, data, (size_t)n); at += n; left -= n;
+        }
+        lift_guest_write_end(token);
+    }
+}
+#endif
+
 typedef struct {
     int is_va;
+    WpfTxn *txn;
     uint64_t va;                 /* guest address of the va_list struct */
     const uint64_t *regs;        /* variadic form: remaining integer registers */
     int nregs, ireg;
@@ -487,21 +634,20 @@ typedef struct {
 static uint64_t wpf_gp(wpf_args *ap) {
     if (ap->is_va) {
         if (!gok(ap->va, 24)) return 0;
-        uint32_t *gpo = (uint32_t *)(void *)(guest + ap->va);
-        uint64_t *ovf = (uint64_t *)(void *)(guest + ap->va + 8);
-        uint64_t rsa = *(uint64_t *)(void *)(guest + ap->va + 16);
-        uint64_t v = 0;
-        if (*gpo < 48) {
-            if (gok(rsa + *gpo, 8)) v = *(uint64_t *)(void *)(guest + rsa + *gpo);
-            *gpo += 8;
+        uint64_t gp = wpf_load(ap->txn, ap->va, 4);
+        uint64_t rsa = wpf_load(ap->txn, ap->va + 16, 8), v = 0;
+        if (gp < 48) {
+            if (gok(rsa + gp, 8)) v = wpf_load(ap->txn, rsa + gp, 8);
+            wpf_store(ap->txn, ap->va, gp + 8, 4, 0);
         } else {
-            if (gok(*ovf, 8)) v = *(uint64_t *)(void *)(guest + *ovf);
-            *ovf += 8;
+            uint64_t ovf = wpf_load(ap->txn, ap->va + 8, 8);
+            if (gok(ovf, 8)) v = wpf_load(ap->txn, ovf, 8);
+            wpf_store(ap->txn, ap->va + 8, ovf + 8, 8, 0);
         }
         return v;
     }
     if (ap->ireg < ap->nregs) return ap->regs[ap->ireg++];
-    uint64_t v = gok(ap->stack, 8) ? *(uint64_t *)(void *)(guest + ap->stack) : 0;
+    uint64_t v = gok(ap->stack, 8) ? wpf_load(ap->txn, ap->stack, 8) : 0;
     ap->stack += 8;
     return v;
 }
@@ -509,15 +655,15 @@ static double wpf_fp(wpf_args *ap) {
     uint64_t bits = 0;
     if (ap->is_va) {
         if (!gok(ap->va, 24)) return 0;
-        uint32_t *fpo = (uint32_t *)(void *)(guest + ap->va + 4);
-        uint64_t *ovf = (uint64_t *)(void *)(guest + ap->va + 8);
-        uint64_t rsa = *(uint64_t *)(void *)(guest + ap->va + 16);
-        if (*fpo < 176) {
-            if (gok(rsa + *fpo, 8)) bits = *(uint64_t *)(void *)(guest + rsa + *fpo);
-            *fpo += 16;
+        uint64_t fp = wpf_load(ap->txn, ap->va + 4, 4);
+        uint64_t rsa = wpf_load(ap->txn, ap->va + 16, 8);
+        if (fp < 176) {
+            if (gok(rsa + fp, 8)) bits = wpf_load(ap->txn, rsa + fp, 8);
+            wpf_store(ap->txn, ap->va + 4, fp + 16, 4, 0);
         } else {
-            if (gok(*ovf, 8)) bits = *(uint64_t *)(void *)(guest + *ovf);
-            *ovf += 8;
+            uint64_t ovf = wpf_load(ap->txn, ap->va + 8, 8);
+            if (gok(ovf, 8)) bits = wpf_load(ap->txn, ovf, 8);
+            wpf_store(ap->txn, ap->va + 8, ovf + 8, 8, 0);
         }
     } else {
         /* XMM registers are not captured by the shim trampoline; read as 0 and say so. */
@@ -529,15 +675,15 @@ static double wpf_fp(wpf_args *ap) {
     return d;
 }
 
-typedef struct { uint8_t *out; uint64_t cap, len; int osz; } wpf_buf;
+typedef struct { uint8_t *out; uint64_t dst, cap, len; int osz; WpfTxn *txn; } wpf_buf;
 static void wpf_put(wpf_buf *b, uint32_t c) {
     if (b->len + 1 < b->cap) {
-        if (b->osz == 2) ((uint16_t *)(void *)b->out)[b->len] = (uint16_t)c;
-        else b->out[b->len] = (uint8_t)(c > 0xff ? '?' : c);
+        wpf_store(b->txn, b->dst + b->len * (uint64_t)b->osz,
+                  b->osz == 2 ? (uint16_t)c : (uint8_t)(c > 0xff ? '?' : c), (unsigned)b->osz, 1);
     }
     b->len++;
 }
-static void wpf_pad(wpf_buf *b, int n, uint32_t c) { while (n-- > 0) wpf_put(b, c); }
+static void wpf_pad(wpf_buf *b, int n, uint32_t c) { while (n-- > 0 && !wpf_failed(b->txn)) wpf_put(b, c); }
 
 static int wpf_utoa(uint64_t v, unsigned base, int upper, char *tmp) {
     const char *dg = upper ? "0123456789ABCDEF" : "0123456789abcdef";
@@ -611,18 +757,18 @@ static void wpf_string(wpf_buf *b, uint64_t p, int force, int width, int prec, i
     int wide;
     if (!p || !gok(p, 2)) { p = 0; }
     if (force) wide = force > 0;
-    else wide = p && guest[p] != 0 && guest[p + 1] == 0;
+    else wide = p && wpf_load(b->txn, p, 1) != 0 && wpf_load(b->txn, p + 1, 1) == 0;
     if (p) {
-        if (wide) { while (gok(p + n * 2, 2) && *(uint16_t *)(void *)(guest + p + n * 2) && n < 65536) n++; }
-        else { while (gok(p + n, 1) && guest[p + n] && n < 65536) n++; }
+        if (wide) { while (gok(p + n * 2, 2) && wpf_load(b->txn, p + n * 2, 2) && n < 65536) n++; }
+        else { while (gok(p + n, 1) && wpf_load(b->txn, p + n, 1) && n < 65536) n++; }
     } else {
         n = 6;   /* "(null)" */
     }
     if (prec >= 0 && (uint64_t)prec < n) n = (uint64_t)prec;
     if (!left) wpf_pad(b, width - (int)n, ' ');
-    for (uint64_t i = 0; i < n; i++) {
+    for (uint64_t i = 0; i < n && !wpf_failed(b->txn); i++) {
         uint32_t c = !p ? (uint8_t)"(null)"[i]
-                   : wide ? *(uint16_t *)(void *)(guest + p + i * 2) : guest[p + i];
+                   : wide ? wpf_load(b->txn, p + i * 2, 2) : wpf_load(b->txn, p + i, 1);
         wpf_put(b, c);
     }
     if (left) wpf_pad(b, width - (int)n, ' ');
@@ -631,15 +777,15 @@ static void wpf_string(wpf_buf *b, uint64_t p, int force, int width, int prec, i
 /* Returns the number of characters the full output needs (excluding the terminator);
  * writes at most cap-1 of them plus a terminator when cap > 0. isz/osz: bytes per
  * character of the format and of the output (1 = char, 2 = 16-bit wchar_t). */
-static uint64_t wpf_format_x(uint64_t dst, uint64_t cap, uint64_t fmt, wpf_args *ap, int isz, int osz) {
+static uint64_t wpf_format_body(uint64_t dst, uint64_t cap, uint64_t fmt, wpf_args *ap, int isz, int osz) {
     wpf_buf b;
-    b.osz = osz;
-    b.out = (dst && cap && gok(dst, cap * (uint64_t)osz)) ? gmem(dst) : 0;
+    b.osz = osz; b.dst = dst; b.txn = ap->txn;
+    b.out = (dst && cap && cap <= UINT64_MAX / (uint64_t)osz && gok(dst, cap * (uint64_t)osz)) ? gmem(dst) : 0;
     b.cap = b.out ? cap : 0;
     b.len = 0;
-#define FCH(k) (isz == 2 ? (uint32_t)*(uint16_t *)(void *)(guest + fmt + (k) * 2) : (uint32_t)guest[fmt + (k)])
-    if (!gok(fmt, (uint64_t)isz)) { if (b.out) { b.out[0] = 0; if (osz == 2) b.out[1] = 0; } return 0; }
-    for (uint64_t i = 0; gok(fmt + i * (uint64_t)isz, (uint64_t)isz); i++) {
+#define FCH(k) ((uint32_t)wpf_load(ap->txn, fmt + (k) * (uint64_t)isz, (unsigned)isz))
+    if (!gok(fmt, (uint64_t)isz)) { if (b.out) wpf_store(b.txn, dst, 0, (unsigned)osz, 1); return 0; }
+    for (uint64_t i = 0; gok(fmt + i * (uint64_t)isz, (uint64_t)isz) && !wpf_failed(ap->txn); i++) {
         uint32_t c = FCH(i);
         if (!c) break;
         if (c != '%') { wpf_put(&b, c); continue; }
@@ -706,10 +852,31 @@ static uint64_t wpf_format_x(uint64_t dst, uint64_t cap, uint64_t fmt, wpf_args 
     }
     if (b.out) {
         uint64_t z = b.len < b.cap ? b.len : b.cap - 1;
-        if (osz == 2) ((uint16_t *)(void *)b.out)[z] = 0; else b.out[z] = 0;
+        wpf_store(b.txn, dst + z * (uint64_t)osz, 0, (unsigned)osz, 1);
     }
 #undef FCH
     return b.len;
+}
+static uint64_t wpf_format_x(uint64_t dst, uint64_t cap, uint64_t fmt, wpf_args *ap, int isz, int osz) {
+#ifdef LIFT_GUEST_STORE_LEASE
+    WpfTxn tx = {0};
+    tx.dst = dst; tx.data = tx.local; tx.room = sizeof tx.local; tx.va = ap->va;
+    tx.va_valid = ap->is_va && ap->va < GUEST_SIZE && 24 <= GUEST_SIZE - ap->va;
+    if (dst && cap && dst < GUEST_SIZE && cap <= (GUEST_SIZE - dst) / (uint64_t)osz)
+        tx.capacity = cap * (uint64_t)osz;
+    WpfTxn *previous = ap->txn; ap->txn = &tx;
+    uint64_t result = wpf_format_body(dst, cap, fmt, ap, isz, osz);
+    unsigned depth = lift_mutex_pause_depth(&format_lock);
+    lift_mutex_unlock(&format_lock);
+    if (!tx.failed) wpf_publish(&tx);
+    if (tx.data != tx.local) free(tx.data);
+    if (tx.failed) abort(); /* No guest write has been published. Mutex is free. */
+    lift_mutex_lock(&format_lock); lift_mutex_restore_depth(&format_lock, depth);
+    ap->txn = previous;
+    return result;
+#else
+    return wpf_format_body(dst, cap, fmt, ap, isz, osz);
+#endif
 }
 static uint64_t wpf_format(uint64_t dst, uint64_t cap, uint64_t fmt, wpf_args *ap) {
     return wpf_format_x(dst, cap, fmt, ap, 2, 2);
@@ -3636,6 +3803,13 @@ uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult 
  if(activation.lock==&fios_lock)value=fios_dispatch_frame(name,args);
 #ifdef LIFT_GUEST_STORE_LEASE
  else if(activation.lock==&alloc_lock && bare_heap_name(name))value=bare_heap_frame(name,args);
+#endif
+#ifdef LIFT_GUEST_STORE_LEASE
+ else if(activation.lock==&format_lock){
+  format_enter();
+  value=hle_dispatch_body(name,args,result,&activation);
+  format_leave();
+ }
 #endif
  else{
   if(activation.lock)lift_mutex_lock(activation.lock);

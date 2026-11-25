@@ -1,0 +1,226 @@
+{
+  "unit-r2/aarch64-baseline-lease": {
+    "bytes": 1869424,
+    "sha256": "83064b12828962829ca5dcb87d5a1588dae4d0c528624822edbadb51b7f92508"
+  },
+  "unit-r2/aarch64-baseline-lease-dispatch.o": {
+    "bytes": 78816,
+    "sha256": "4779112a4d7de97f0d9345fa5a1db4469201da0ccff15e2ded434488934efa41"
+  },
+  "unit-r2/aarch64-baseline-lease-fast.o": {
+    "bytes": 41936,
+    "sha256": "571e61eba1225ae9d2095ecec3edcd769f47a636b602bfd5c011e5c1a4f95f3b"
+  },
+  "unit-r2/aarch64-baseline-lease-libc.o": {
+    "bytes": 987992,
+    "sha256": "12ef9b4d71c47b9243cf0b28bda6fecae812a9e51889a89c4e53decb8c941870"
+  },
+  "unit-r2/aarch64-candidate-cooperative": {
+    "bytes": 1845824,
+    "sha256": "b190a15acc2e765720abe2a03684d670d3c8c10036174ce2d795beafd58a9ecc"
+  },
+  "unit-r2/aarch64-candidate-cooperative-dispatch.o": {
+    "bytes": 74392,
+    "sha256": "fdd4627fc10d1cd1b8408cf81b9f31bf11418ad1fc2d2985db9d73372af63d62"
+  },
+  "unit-r2/aarch64-candidate-cooperative-fast.o": {
+    "bytes": 36688,
+    "sha256": "4878725db00ff8feb14d5e1cc29871606a8d5c2e53443d5cf671ca2de29b3981"
+  },
+  "unit-r2/aarch64-candidate-cooperative-libc.o": {
+    "bytes": 939920,
+    "sha256": "88b46a079359d1a27f51c2d6f68e013ff7b0a5898e2ae27794a5f219306b7db8"
+  },
+  "unit-r2/aarch64-candidate-cpu-only": {
+    "bytes": 1891904,
+    "sha256": "a2d6b2aabd36430b6eb2924b979fef93a89652ab37749975ae0ad78a2bac3b53"
+  },
+  "unit-r2/aarch64-candidate-cpu-only-dispatch.o": {
+    "bytes": 76536,
+    "sha256": "f718f3abb28b4224e2e642c51ca27df978ed7899943c351caf2afaf5b6c80f4e"
+  },
+  "unit-r2/aarch64-candidate-cpu-only-fast.o": {
+    "bytes": 39808,
+    "sha256": "39e157729d617a46362d95f4eabda3d59ff9eec5bf5b0323c711866d2be79a25"
+  },
+  "unit-r2/aarch64-candidate-cpu-only-libc.o": {
+    "bytes": 1027808,
+    "sha256": "28da0ab873b030d0e99eeb81041aa4108690d6ae226b4d437b3ca155437abb39"
+  },
+  "unit-r2/aarch64-candidate-lease": {
+    "bytes": 1878784,
+    "sha256": "203de7e2d2358aa0918aded6332ea40dc0ccb1d9f5e67b7891fb14ef56fe8c96"
+  },
+  "unit-r2/aarch64-candidate-lease-dispatch.o": {
+    "bytes": 78816,
+    "sha256": "4779112a4d7de97f0d9345fa5a1db4469201da0ccff15e2ded434488934efa41"
+  },
+  "unit-r2/aarch64-candidate-lease-fast.o": {
+    "bytes": 41936,
+    "sha256": "571e61eba1225ae9d2095ecec3edcd769f47a636b602bfd5c011e5c1a4f95f3b"
+  },
+  "unit-r2/aarch64-candidate-lease-libc.o": {
+    "bytes": 1016128,
+    "sha256": "0b564b1f8c04fbfd972a04d33b803c76ce6e9ef26a937b65c2fdefca0afa72cc"
+  },
+  "unit-r2/aarch64-model.o": {
+    "bytes": 992056,
+    "sha256": "3cd97b747913e5bd44003b0e0239de59e3c06dcf75e1e76d70a81f08343d4215"
+  },
+  "unit-r2/host-baseline-lease": {
+    "bytes": 1856928,
+    "sha256": "f5cff9e0ae3aa4168330ea96b361dacd46d00efa799375146807774334429f1e"
+  },
+  "unit-r2/host-baseline-lease-dispatch.o": {
+    "bytes": 76608,
+    "sha256": "684d3bbea00f59ed9a6be9bc86e184a45b87cafcdc38cb764dd0700278b791fd"
+  },
+  "unit-r2/host-baseline-lease-fast.o": {
+    "bytes": 39288,
+    "sha256": "bc66076d0fa7d8d52c60bb32015ee90bc2b23dd110943df1442f8bc0e1d856a2"
+  },
+  "unit-r2/host-baseline-lease-libc.o": {
+    "bytes": 865768,
+    "sha256": "d649cae045f36b11ddb02e4f37f4f6bf7be743f7db48848f91e267132073c745"
+  },
+  "unit-r2/host-candidate-cooperative": {
+    "bytes": 1838200,
+    "sha256": "281b91dc19eef2a64235a38584084f9ca49fcd7033c268c1ffb52ec97cb98ad3"
+  },
+  "unit-r2/host-candidate-cooperative-dispatch.o": {
+    "bytes": 71016,
+    "sha256": "bc1f8e324375a18dbd26e35125dbbb406972d175c787c4362d444bd115451e4f"
+  },
+  "unit-r2/host-candidate-cooperative-fast.o": {
+    "bytes": 32776,
+    "sha256": "4c50c6cbfd05ed3fd8fd54cf01b8cc0245433d072d41dfeee626f6be909519ac"
+  },
+  "unit-r2/host-candidate-cooperative-libc.o": {
+    "bytes": 827464,
+    "sha256": "92611a7436dd05a6a13aed936347c23ee1cc6938e921cc28c1f44762b68713f1"
+  },
+  "unit-r2/host-candidate-cpu-only": {
+    "bytes": 1861688,
+    "sha256": "041134477543cca162dfa464020adeb77ed920493182e9df8e364913308c7d91"
+  },
+  "unit-r2/host-candidate-cpu-only-dispatch.o": {
+    "bytes": 74304,
+    "sha256": "4eabab9c58c299b59203f225bc6b6b3671dba05b07b5dd24a182dce0f6e65124"
+  },
+  "unit-r2/host-candidate-cpu-only-fast.o": {
+    "bytes": 37312,
+    "sha256": "9ca2c001eb787ff7e1ed249e9dc0cd8c0964dc448587664eed2e412a63e47373"
+  },
+  "unit-r2/host-candidate-cpu-only-libc.o": {
+    "bytes": 884088,
+    "sha256": "7e23b49e2fd17dee967eea82e29779f792416e058dc6dcb9d3e7204b2df6ab08"
+  },
+  "unit-r2/host-candidate-lease": {
+    "bytes": 1874616,
+    "sha256": "d19d66b23d8429c39cc78fbdcb84b423fb51e255a228a2ce86f01aba2a82dc14"
+  },
+  "unit-r2/host-candidate-lease-dispatch.o": {
+    "bytes": 76608,
+    "sha256": "684d3bbea00f59ed9a6be9bc86e184a45b87cafcdc38cb764dd0700278b791fd"
+  },
+  "unit-r2/host-candidate-lease-fast.o": {
+    "bytes": 39288,
+    "sha256": "bc66076d0fa7d8d52c60bb32015ee90bc2b23dd110943df1442f8bc0e1d856a2"
+  },
+  "unit-r2/host-candidate-lease-libc.o": {
+    "bytes": 894064,
+    "sha256": "bd4538de33ad6130e0deee298d660299217002f7d374855a11b60c8d44f2b261"
+  },
+  "unit-r2/host-model.o": {
+    "bytes": 850760,
+    "sha256": "fe2438b826fdcfb02d5e8beb47749f6a95d56293caa290f9125268a1e20b9513"
+  },
+  "vulkan-first/bank": {
+    "bytes": 102605048,
+    "sha256": "abf7dd00d165ef7b2d2a46ef2215c76fa2eb25bb2aa78d688125a66ce33b33fe"
+  },
+  "vulkan-first/bank.o": {
+    "bytes": 120120,
+    "sha256": "a048ac41b24c9a9c540532b9f96bb907e587f0c6840b09c882893fc254e10d72"
+  },
+  "vulkan-first/cases.o": {
+    "bytes": 35096,
+    "sha256": "2fe807898593cce2dd691f3f23bbc34a19ce03bf7e9eb9b72e607284f0dff0b4"
+  },
+  "vulkan-first/dispatch.o": {
+    "bytes": 50976,
+    "sha256": "b48d5679463ca7c02b110dccce51ee48130f0195c77ce82d7c46ad34bd49980b"
+  },
+  "vulkan-first/fast.o": {
+    "bytes": 17640,
+    "sha256": "7ce8dc42c3c378e7ec597f43bd8b61f96cf7d27630cf4f0ca1657160b4bcd711"
+  },
+  "vulkan-first/libc.o": {
+    "bytes": 551464,
+    "sha256": "e50730dcaae726eae11b59a9049f34678d1d9a87f9afb671f81b68570c5023f8"
+  },
+  "vulkan-first/model-libc.o": {
+    "bytes": 515448,
+    "sha256": "8d6d3bc9c1a3570796d99bd088592cd6fe81a847626b802e26d949f4e2283813"
+  },
+  "vulkan-first/support.o": {
+    "bytes": 46928,
+    "sha256": "33357a64ee65295dce699ce72f7cc1979e62b5aa65d68432cd5be2efb06bc570"
+  },
+  "vulkan-first/sync.o": {
+    "bytes": 16576,
+    "sha256": "91c960a27a3eb6c9d9b936f14be727dded94759e24b3fd092e9c652040fdeb68"
+  },
+  "sdk/cooperative-dispatch.o": {
+    "bytes": 68792,
+    "sha256": "0b5ddc2e10e380a0044049d595f764eddbe759c99aa5ead6b5fe537d16f1dadf"
+  },
+  "sdk/cooperative-fast.o": {
+    "bytes": 30408,
+    "sha256": "812ca004799797d5fe440436a17a7ac48328658bad4a3b8400d05f474044a16a"
+  },
+  "sdk/cooperative-libc.o": {
+    "bytes": 812912,
+    "sha256": "28524fe157b798efc11a700f3e5d83be1224d01dc6863674ceafc84e221a814f"
+  },
+  "sdk/cooperative-math.o": {
+    "bytes": 160400,
+    "sha256": "4605c6c4598b3de35e828ed15048254fbe451293ce3218c0fe04e879c30f5f8e"
+  },
+  "sdk/cpu-only-dispatch.o": {
+    "bytes": 71416,
+    "sha256": "2b02985c7474ea663d9daa214ea19ddf8ed7fa04ffef3ca766ff5e3722f0cc97"
+  },
+  "sdk/cpu-only-fast.o": {
+    "bytes": 34544,
+    "sha256": "ad2fcc5436a85efed15af944d0e6b63826d1a10ca5d38455ed9515bd28fba426"
+  },
+  "sdk/cpu-only-libc.o": {
+    "bytes": 865192,
+    "sha256": "5ecf967e6d05f72637247658445de94712f612d9d4e864989ac555d4b5d8cef6"
+  },
+  "sdk/cpu-only-math.o": {
+    "bytes": 161608,
+    "sha256": "b54df4ad232308e1248165569855aa46a441664d333a8659c299da6174400eca"
+  },
+  "sdk/native2-dispatch.o": {
+    "bytes": 73320,
+    "sha256": "26d09e4f5afa623ebafae6cc96ec4ad4ea80bf5fa842d6db1e31bc2ddf52f083"
+  },
+  "sdk/native2-fast.o": {
+    "bytes": 36456,
+    "sha256": "3aac4ce64cc0ec58f0c665e95327e2a771f60d048ac17aeb2fa3b53346e4831d"
+  },
+  "sdk/native2-libc.o": {
+    "bytes": 877176,
+    "sha256": "9c717e4df3d9987b69bee98eaefc76cc084350adde1272394560aa1846de6348"
+  },
+  "sdk/native2-math.o": {
+    "bytes": 164696,
+    "sha256": "1e2d64183111061f23a9f21382ac9ab7d39542a2e437feb180d9788ffed8751e"
+  },
+  "sdk/writers-sdk.a": {
+    "bytes": 3361268,
+    "sha256": "b7f8d790e15d2425f0dcfed9d7ddebf554bb2f6d132001d5d49863c65f078d3d"
+  }
+}

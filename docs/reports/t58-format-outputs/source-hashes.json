@@ -1,0 +1,18 @@
+{
+  "runtime/bare/libc_shims.c": "ed375afb51a7aa25fed00a6f042c4e133bb91394ace016c466e505f093c65897",
+  "runtime/host/host_libc_patch.sed": "471f43cf3d0d5b34aa0c31f237fc7d9781a62cce6b8bda638676c9d30ea97e30",
+  "runtime/switch/source/lift_guest_write.h": "0be84aa5514cfccc30ed6860ac295558479e58d7947109f37f9181d805261c68",
+  "runtime/switch/source/lift_sync.h": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad",
+  "runtime/switch/source/lift_sync.c": "0dc69a1c57e52b0c40fa0c7adc0ee20da03fd06745307725f73fd3aeb53eabaa",
+  "tests/t54_heap_writes/prepare.py": "7a5a9f8b7c0cdf38e2dec537d3ca64d4cc8770519a0654da4456a7aae36eeb9e",
+  "tests/t51_fios_publication/prepare.py": "6008dc8b3a3772f3f14e6d18184e6f419a417b77b213c84b0a90aebfe46f8d5b",
+  "tests/t58_format_outputs/api.h": "0ca31dd089a16044eaf535a87ddde516af98f8c7bbd5f6221267e447fd3f9a87",
+  "tests/t58_format_outputs/build_vulkan.py": "3df8f8c0f21fdfed5eb5bf40ea9109ec55a855db5c9f0aaca2e91cd9cd71e9f1",
+  "tests/t58_format_outputs/cases.c": "3dc5fab6755e4e037535f05d449d2fc92a8ead3f0eb0f366b1cd6a73adaa06f6",
+  "tests/t58_format_outputs/check_sdk.py": "d4ef952885b2209cb72d9af8f217d4d1f5a006ea5d68f8cfe95db7d6d5e1e63a",
+  "tests/t58_format_outputs/contract.c": "b5fa5ece3e64f7a4caacd26fa6f3d0b302b37df2c2748eb24235b1b26e3b4ffb",
+  "tests/t58_format_outputs/prepare.py": "1bf6bc311d7128b13f3be0d3052f1bf1c1d39e42bac0d4d917a636631760bde6",
+  "tests/t58_format_outputs/run.py": "eeba0d876f6a4748ac2e616fba13fa57e54f4c61e55a099e066d1f2179a4432d",
+  "tests/t58_format_outputs/support.c": "f4c520c95a115a85ac8c58c1f686941f7405d85e2adb83d825b4f850ed691423",
+  "tests/t58_format_outputs/vulkan_support.inc": "f33360653819be32711c42c0ba2b2ffc53e496ce11e51eb91acd4c75dd30b752"
+}
