@@ -46,6 +46,10 @@
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
 #endif
+#ifdef LIFT_VC_ASC_IMPORTS
+#include "core/libraries/gnmdriver/gnmdriver.h"
+extern std::unique_ptr<AmdGpu::Liverpool> liverpool;
+#endif
 namespace {
 void require(bool ok,const char* text){if(!ok)throw std::runtime_error(text);}
 struct Registration {u64 address;Libraries::VideoOut::BufferAttributeGroup group;};
@@ -117,7 +121,12 @@ struct Context {
  Libraries::VideoOut::VideoOutPort port{};
  std::unique_ptr<Vulkan::Instance> instance;
  std::unique_ptr<Vulkan::Scheduler> scheduler;
+#ifdef LIFT_VC_ASC_IMPORTS
+ // GNM entries and graphics ABI must address the same queue owner.
+ std::unique_ptr<AmdGpu::Liverpool>& gpu{::liverpool};
+#else
  std::unique_ptr<AmdGpu::Liverpool> gpu;
+#endif
  std::unique_ptr<Vulkan::Rasterizer> rasterizer;
  std::unique_ptr<Vulkan::Swapchain> swapchain;
  std::array<std::optional<Registration>,Libraries::VideoOut::MaxDisplayBuffers> buffers;
@@ -252,6 +261,9 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
 extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,void* guest_base,size_t guest_size){
  ApiLock lock(api_mutex);
  if(context)return -EBUSY;
+#ifdef LIFT_VC_ASC_IMPORTS
+ if(::liverpool)return -EBUSY;
+#endif
  if(!native_window || !width || !height || guest_size<=0x400000 || guest_size>0x100000000ULL || (reinterpret_cast<uintptr_t>(guest_base)&0xffff) || (guest_size&0xffff))return -EINVAL;
 #ifdef __SWITCH__
  if(!guest_base)return -EINVAL;
@@ -422,3 +434,30 @@ extern "C" void lift_vc_shutdown(){
 }
 
 #endif // !T8B_SUBMIT_TEST
+
+#ifdef LIFT_VC_ASC_IMPORTS
+extern "C" int lift_vc_compute_call(uint32_t op,const uint64_t p[6],uint64_t* result){
+ if(!p||!result||op>3)return -EINVAL;
+ return invoke("compute_import",[&]{auto& c=active();
+  require(c.gpu.get()==::liverpool.get(),"GNM queue owner mismatch");
+  if(op==0||op==2){
+   require(p[3]&&p[3]<=UINT32_MAX&&range(p[2],p[3]*4)&&range(p[4],4),"compute ring/index outside arena");
+#ifdef __SWITCH__
+   auto*index=T8::GuestCast<u32*>(p[4]);
+#else
+   auto*index=reinterpret_cast<u32*>(p[4]);
+#endif
+   int value=op==0?Libraries::GnmDriver::sceGnmMapComputeQueue(p[0],p[1],p[2],p[3],index):
+    Libraries::GnmDriver::sceGnmMapComputeQueueWithPriority(p[0],p[1],p[2],p[3],index,p[5]);
+   *result=static_cast<uint64_t>(static_cast<int64_t>(value));
+  }else{
+   require(p[0]>0&&p[0]<AmdGpu::Liverpool::NumTotalQueues,"invalid compute queue id");
+   auto& queue=c.gpu->asc_queues[{static_cast<u32>(p[0]-1)}];
+   require(p[1]<=queue.ring_size_dw,"compute offset outside ring");
+   if(op==1)Libraries::GnmDriver::sceGnmDingDong(p[0],p[1]);
+   else Libraries::GnmDriver::sceGnmDingDongForWorkload(p[0],p[1],p[2]);
+   *result=0;
+  }
+ });
+}
+#endif

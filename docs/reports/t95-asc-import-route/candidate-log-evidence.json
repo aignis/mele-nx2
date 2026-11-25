@@ -1,0 +1,62 @@
+[
+  {
+    "seed": 101,
+    "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t84/09-five-seeds/101/qemu.log",
+    "sha256": "312aaa58cc50caa89d4ddd8a03969b14379bace848ae3cd322c7757fc6dc23a8",
+    "map": [
+      {
+        "line": 5851,
+        "text": "UNIMPL_IMPORT sceGnmMapComputeQueue ret=0x0"
+      }
+    ],
+    "dingdong": []
+  },
+  {
+    "seed": 202,
+    "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t84/09-five-seeds/202/qemu.log",
+    "sha256": "4c99a208fe3c7ef4c2ec244c04cde2a6091517ad4a01b03f11517a5d7ad6ccf1",
+    "map": [
+      {
+        "line": 5850,
+        "text": "UNIMPL_IMPORT sceGnmMapComputeQueue ret=0x0"
+      }
+    ],
+    "dingdong": []
+  },
+  {
+    "seed": 303,
+    "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t84/09-five-seeds/303/qemu.log",
+    "sha256": "8c1a8f8b915135ebaab69fbfca8eaa1b97b11f1273adb34b64b62cf4f662cdae",
+    "map": [
+      {
+        "line": 5850,
+        "text": "UNIMPL_IMPORT sceGnmMapComputeQueue ret=0x0"
+      }
+    ],
+    "dingdong": []
+  },
+  {
+    "seed": 404,
+    "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t84/09-five-seeds/404/qemu.log",
+    "sha256": "9c836211663ec89ef8ea5b3357a021ccbca1b8500a1b64f5c02863369f3450f6",
+    "map": [
+      {
+        "line": 5852,
+        "text": "UNIMPL_IMPORT sceGnmMapComputeQueue ret=0x0"
+      }
+    ],
+    "dingdong": []
+  },
+  {
+    "seed": 505,
+    "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t84/09-five-seeds/505/qemu.log",
+    "sha256": "2dce0b7e30d2c671291a44d56bfc3eb76518de13fb8123f918eeb104c7af9733",
+    "map": [
+      {
+        "line": 5850,
+        "text": "UNIMPL_IMPORT sceGnmMapComputeQueue ret=0x0"
+      }
+    ],
+    "dingdong": []
+  }
+]

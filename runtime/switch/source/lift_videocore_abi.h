@@ -21,6 +21,12 @@ int lift_vc_submit_gfx(const LiftVcSpan *dcb_spans, uint32_t dcb_count, const Li
 int lift_vc_present(uint32_t buffer_index, uint64_t flip_arg);
 void lift_vc_invalidate_memory(uint64_t guest_addr, size_t size);
 void lift_vc_shutdown(void);
+#ifdef LIFT_VC_ASC_IMPORTS
+/* op: map=0, dingdong=1, map-priority=2, dingdong-workload=3.
+ * p[] snapshots the six SysV arguments; all addresses are guest offsets.
+ * Map returns the original GNM handle/error. DingDong returns after enqueue. */
+int lift_vc_compute_call(uint32_t op,const uint64_t p[6],uint64_t *result);
+#endif
 #ifdef __cplusplus
 }
 #endif

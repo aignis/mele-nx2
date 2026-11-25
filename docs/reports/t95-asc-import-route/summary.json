@@ -1,0 +1,53 @@
+{
+  "base": "2c3f0fda",
+  "candidate_source": "E2 4f76b8fb",
+  "enabled_by_default": false,
+  "activation_macro": "LIFT_VC_ASC_IMPORTS",
+  "results": [
+    {
+      "case": "candidate-closed",
+      "negative_confirmed": true
+    },
+    {
+      "case": "fixed-active",
+      "bytes": 4096,
+      "sha256": "623b77a9873b9330c638258293cf7b3d0b3696378d863a5ee3d6c7690d38a0e1",
+      "match": true
+    },
+    {
+      "case": "fixed-closed",
+      "bytes": 4096,
+      "sha256": "623b77a9873b9330c638258293cf7b3d0b3696378d863a5ee3d6c7690d38a0e1",
+      "match": true
+    }
+  ],
+  "route": [
+    "generated NID shim and actual PLT identity",
+    "full host_shim_hit and host_shim_hit_inner",
+    "real import map and names resolution",
+    "compute bridge with FIFO ownership and six SysV argument snapshot",
+    "real backend Context sharing GNM singleton GPU",
+    "whole upstream gnmdriver.cpp MapComputeQueue/DingDong",
+    "T93 initialization and T91 CP progress",
+    "guest physical alias"
+  ],
+  "checks": [
+    "Map caller resumed after zero was published",
+    "zero retained after concurrent download",
+    "DingDong caller resumed after HLE pause",
+    "stores 0 then 2,2,4,4 through guest alias",
+    "4096-byte neighbours match",
+    "three CP internal service commands during pauses",
+    "poisoned args[1] unused; fifth argument comes from args[10]",
+    "zero fallback/unimplemented calls on corrected route"
+  ],
+  "actual_game_evidence": "T84 five seeds log MapComputeQueue fallback; DingDong is imported but not observed in those logs",
+  "qemu": "Not run; coordination requested. Reservation snapshot now E3 T96 with E1 T95 next; not taken without confirmation",
+  "limits": [
+    "PC enters the real C trampoline target with the generated shim pointer and PLT identity; does not execute AArch64 trampoline/corpus instructions",
+    "No new NRO or full Switch renderer/ELF build, no console/performance validation",
+    "Unmap/lifecycle and session reuse remain unimplemented through these imports",
+    "Priority/workload aliases are routed but not separately exercised",
+    "Platform timer, semihosting and unrelated scheduler paths fail fast in fixture if reached"
+  ]
+}

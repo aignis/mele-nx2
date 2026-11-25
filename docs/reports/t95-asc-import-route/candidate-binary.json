@@ -1,0 +1,14 @@
+{
+  "source": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/09-ME1-videocore-2c0-profile-oom.elf",
+  "bytes": 362420368,
+  "sha256": "18c458f17911742345a6f5e871da84cf617672000327395b6fc017d50e23b8a1",
+  "symbols": [
+    "0000000009bd9ac0 T _shim_nid_29oKvKXzEZo",
+    "0000000009bdca60 T _shim_nid_bX5IbRvECXk",
+    "0000000009bf1740 T hle_dispatch_frame",
+    "0000000009bd3fe0 T host_shim_hit",
+    "0000000009c06f60 T me1_gnm_dispatch"
+  ],
+  "candidate_source_commit": "4f76b8fb",
+  "t84_bench": "Source-equivalent CPU/runtime bench with VC mock; its logs do not validate the Vulkan renderer or Horizon"
+}

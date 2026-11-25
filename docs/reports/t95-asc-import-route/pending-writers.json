@@ -1,0 +1,51 @@
+{
+  "upstream": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa",
+  "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/amdgpu/liverpool.cpp",
+  "sha256": "a9aaca4c8ce2313c98882b087759d13b1d7777d700479ef8f95b83ccb1654673",
+  "enabled": false,
+  "writers": [
+    {
+      "route": "CE DumpConstRam",
+      "lines": [
+        180
+      ],
+      "remaining": "Enroll memcpy to guest, not WriteConstRam to the internal CE heap"
+    },
+    {
+      "route": "GFX and compute MEM_SEMAPHORE",
+      "lines": [
+        789,
+        794,
+        1127,
+        1132
+      ],
+      "remaining": "Signal and Decrement guest writes; preserve waits without parking the whole CP"
+    },
+    {
+      "route": "GPU queries/images/buffer readback and external async writers",
+      "remaining": "Trace actual final writes and deferred lifetimes before enabling; T65 covers only its buffer-copy adapter, not a global writer inventory"
+    },
+    {
+      "route": "DMA_DATA remaining",
+      "remaining": "Data->memory fill, all GDS destinations/sources, and non-CopyBuffer compute indirect-patch path not claimed here. Other rasterizer CopyBuffer callers do not acquire this packet token."
+    },
+    {
+      "route": "ProcessDownloadImages and IRQ-triggered asynchronous producers",
+      "remaining": "These callbacks need separate lifetime/admission closure; completion labels do not close all image/query/event outputs."
+    }
+  ],
+  "not_a_writer": "GFX COPY_DATA is only an unhandled warning in this pinned source; it is not counted as an implemented writer",
+  "other_limits": [
+    "Rebuild exact renderer/runtime and audit final ELF/map/TLS after writer closure",
+    "Coordinate five-seed QEMU candidate and CPU distribution with E2; no candidate NRO here",
+    "Effective-mask selection and six-core profile integration remain unchanged",
+    "Compose T65/T81/T85/T86/T91/T93 before rebuild; isolated subsets must not be enabled globally.",
+    "No global activation: compute unmap/destruction/session reuse and full Switch/ELF composition still need closure. Turning the formerly stubbed Map result into a valid handle can activate previously unexercised compute work."
+  ],
+  "covered_in_T81": "Only implemented CopyBuffer memory->memory branches of DMA_DATA, GFX and ASC. Packet coroutine yields through admission and GPU retirement; CP OS executor remains runnable.",
+  "covered_in_T85": "EOS/EOP/ReleaseMem own stores and IRQ publication, GFX and ASC, direct without renderer and deferred with renderer. GPU prerequisites stay pending/idle; direct writers use admission; renderer-backed publication is one exclusive generation copy through readback/write/invalidation/IRQ.",
+  "covered_in_T86": "Implemented sequential WRITE_DATA dst_sel 2/5 on GFX and ASC; both host/Switch source branches. Own payload/address in coroutine before yielding; direct admission or same-generation readback/publication/cache invalidation via T85 executor. wr_one_addr remains unimplemented.",
+  "covered_in_T91": "All three ProcessCompute<false> progress sites in both source branches: partial packet, type-2 padding, completed packet. Read/add/modulo under a single admission, original two stores and order preserved. Indirect buffers continue not to advance parent index independently.",
+  "covered_in_T93": "MapComputeQueue initialization: existing HLE admission confirmed; raw zero replaced with Liverpool::InitializeAscReadPointer using pending CP token, HLE idle and same-generation readback/zero/cache invalidation. Real MapComputeQueue and DingDong compiled as whole translation units. Runtime name-routing remains a test adapter, not an activated import integration.",
+  "covered_in_T95": "Optional real import route for MapComputeQueue/DingDong via full runtime dispatcher, actual candidate NID/PLT metadata, FIFO bridge and shared backend/GNM Liverpool. T93 initializer and T91 progress reached through production C routing; correct R8 fifth argument. AArch64 machine trampoline/corpus not executed by the PC regression."
+}

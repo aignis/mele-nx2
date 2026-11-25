@@ -1,0 +1,170 @@
+[
+  {
+    "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/pd3-gen/imports_gen.c",
+    "sha256": "e1bf84ec7d64d2df8ada1ecc5afc0a1eb0f49cf2a13fde27da25bc58f8b52759",
+    "lines": [
+      {
+        "line": 4260,
+        "text": "    { 0x259bdb8, 7, (void (*)(void))_shim_nid_bX5IbRvECXk, \"sceGnmDingDong\" },"
+      },
+      {
+        "line": 4261,
+        "text": "    { 0x259bdc0, 7, (void (*)(void))_shim_nid_byXlqupd8cE, \"sceGnmDingDongForWorkload\" },"
+      },
+      {
+        "line": 4283,
+        "text": "    { 0x259be70, 7, (void (*)(void))_shim_nid_29oKvKXzEZo, \"sceGnmMapComputeQueue\" },"
+      },
+      {
+        "line": 4284,
+        "text": "    { 0x259be78, 7, (void (*)(void))_shim_nid_A_x2buGq_x2b3KFtQ, \"sceGnmMapComputeQueueWithPriority\" },"
+      }
+    ]
+  },
+  {
+    "source": "/home/icasula/e2-integration-09-b5-2c0-oom/out/pd3-gen/import_names.c",
+    "sha256": "e4d66146fbb15256f8e7f27b913776b17cfff8c3ca6618fb0589f98c493d7b47",
+    "lines": [
+      {
+        "line": 594,
+        "text": "    { 0x1cf6d50ull, \"sceGnmDingDong\" },"
+      },
+      {
+        "line": 595,
+        "text": "    { 0x1cf6d60ull, \"sceGnmDingDongForWorkload\" },"
+      },
+      {
+        "line": 617,
+        "text": "    { 0x1cf6ec0ull, \"sceGnmMapComputeQueue\" },"
+      },
+      {
+        "line": 618,
+        "text": "    { 0x1cf6ed0ull, \"sceGnmMapComputeQueueWithPriority\" },"
+      }
+    ]
+  },
+  {
+    "source": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_dispatch.c",
+    "sha256": "76bf35334eecc1119c221fe459737afc70a392ed9d3a3354f915d47b616134a6",
+    "lines": [
+      {
+        "line": 182,
+        "text": "static const char *resolve_name(const void *shim, uint64_t site, const char **nid) {"
+      },
+      {
+        "line": 235,
+        "text": "        name = resolve_name(shim, site, &nid);"
+      },
+      {
+        "line": 307,
+        "text": "    int vc_capture = lift_vc_bridge_capture_submit(name, A, guest, LIFT_GUEST_SIZE);"
+      },
+      {
+        "line": 324,
+        "text": "        extern int lift_videoout_dispatch(const char *, const uint64_t *, uint64_t *);"
+      },
+      {
+        "line": 332,
+        "text": "        else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;"
+      },
+      {
+        "line": 333,
+        "text": "        else call->result.value = hle_dispatch_frame(name, A, &call->result);"
+      }
+    ]
+  },
+  {
+    "source": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/bare/libc_shims.c",
+    "sha256": "6357878d1cd61d47589e7eac4be8ea581c8d9ff385ca87fc02c2dcfe104eede4",
+    "lines": [
+      {
+        "line": 152,
+        "text": "    else if (str_pref(name, \"sceGnm\") || str_pref(name, \"sceVideoOut\")) ret = 0;   /* gnm_driver \"observed, not handled\": 0 as before */"
+      },
+      {
+        "line": 1273,
+        "text": "        extern int me1_gnm_dispatch(const char *, const uint64_t *, uint64_t *);"
+      },
+      {
+        "line": 1275,
+        "text": "        if (name[0] == 's' && (name[3] == 'G' || name[3] == 'V') && me1_gnm_dispatch(name, a, &gret)) return gret;"
+      },
+      {
+        "line": 3324,
+        "text": "    return unimpl_import(name);"
+      }
+    ]
+  },
+  {
+    "source": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/bare/gnm/gnm_driver.c",
+    "sha256": "9780bd0664d7aefae465c082a575a6fab6ab10373d086fed137870d192ec9b9f",
+    "lines": [
+      {
+        "line": 611,
+        "text": "int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {"
+      },
+      {
+        "line": 778,
+        "text": "        return 0;   /* not handled here: falls back to the generic path */"
+      }
+    ]
+  },
+  {
+    "source": "/home/icasula/e1-t95-asc-import-route/runtime/switch/source/lift_dispatch.c",
+    "sha256": "e1a6370e2cb6a79ff44446b265b8969baea285f7e4208c9e1de42dfa3951d54b",
+    "lines": [
+      {
+        "line": 343,
+        "text": "        if (lift_vc_bridge_dispatch_compute(name,A,guest,LIFT_GUEST_SIZE,&vo_ret)) call->result.value=vo_ret;"
+      }
+    ]
+  },
+  {
+    "source": "/home/icasula/e1-t95-asc-import-route/runtime/switch/source/lift_videocore_bridge.c",
+    "sha256": "7614fb69c8ad1adb06871ad108fafe751c4c73ed30a414dd6ef990245909ccc0",
+    "lines": [
+      {
+        "line": 229,
+        "text": "int lift_vc_bridge_dispatch_compute(const char*name,const uint64_t*a,const uint8_t*guest,size_t size,uint64_t*result){"
+      },
+      {
+        "line": 238,
+        "text": " const uint64_t parameters[6]={a[5],a[4],a[3],a[2],a[10],a[11]};"
+      },
+      {
+        "line": 246,
+        "text": " else if(lift_vc_compute_call(op,parameters,result))*result=(uint64_t)-1;"
+      }
+    ]
+  },
+  {
+    "source": "/home/icasula/e1-t95-asc-import-route/renderer/switch_videocore/abi/backend.cpp",
+    "sha256": "4cb228a434813a7dfe79df8005970c66dd4fef053f51998b2ddf1bed478082f0",
+    "lines": [
+      {
+        "line": 126,
+        "text": " std::unique_ptr<AmdGpu::Liverpool>& gpu{::liverpool};"
+      },
+      {
+        "line": 439,
+        "text": "extern \"C\" int lift_vc_compute_call(uint32_t op,const uint64_t p[6],uint64_t* result){"
+      },
+      {
+        "line": 450,
+        "text": "   int value=op==0?Libraries::GnmDriver::sceGnmMapComputeQueue(p[0],p[1],p[2],p[3],index):"
+      },
+      {
+        "line": 451,
+        "text": "    Libraries::GnmDriver::sceGnmMapComputeQueueWithPriority(p[0],p[1],p[2],p[3],index,p[5]);"
+      },
+      {
+        "line": 457,
+        "text": "   if(op==1)Libraries::GnmDriver::sceGnmDingDong(p[0],p[1]);"
+      },
+      {
+        "line": 458,
+        "text": "   else Libraries::GnmDriver::sceGnmDingDongForWorkload(p[0],p[1],p[2]);"
+      }
+    ]
+  }
+]

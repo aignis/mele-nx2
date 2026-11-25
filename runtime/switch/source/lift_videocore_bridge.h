@@ -16,6 +16,9 @@ void lift_vc_bridge_stop(void);
 int lift_vc_bridge_capture_submit(const char *name, const uint64_t *args,
                                   const uint8_t *guest, size_t guest_size);
 void lift_vc_bridge_submit_failed(void);
+#ifdef LIFT_VC_ASC_IMPORTS
+int lift_vc_bridge_dispatch_compute(const char*,const uint64_t*,const uint8_t*,size_t,uint64_t*);
+#endif
 void lift_vc_bridge_attach(const uint8_t *guest, uint64_t size);
 
 #endif

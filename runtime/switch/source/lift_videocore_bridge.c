@@ -224,3 +224,26 @@ void lift_gfx_install(const uint8_t *guest,uint64_t size,uint32_t present_frames
     atexit(lift_vc_bridge_stop);
 }
 #endif
+
+#ifdef LIFT_VC_ASC_IMPORTS
+int lift_vc_bridge_dispatch_compute(const char*name,const uint64_t*a,const uint8_t*guest,size_t size,uint64_t*result){
+ (void)guest;
+ uint32_t op;
+ if(!strcmp(name,"sceGnmMapComputeQueue"))op=0;
+ else if(!strcmp(name,"sceGnmDingDong"))op=1;
+ else if(!strcmp(name,"sceGnmMapComputeQueueWithPriority"))op=2;
+ else if(!strcmp(name,"sceGnmDingDongForWorkload"))op=3;
+ else return 0;
+ // R8/R9 are snapshot slots 10/11, not RBX/other saved guest registers.
+ const uint64_t parameters[6]={a[5],a[4],a[3],a[2],a[10],a[11]};
+ if((op==0||op==2)&&(!parameters[2]||!parameters[4]||
+    parameters[3]>UINT32_MAX||!in_guest(size,parameters[2],parameters[3]*4)||
+    !in_guest(size,parameters[4],4))){*result=(uint64_t)-1;return 1;}
+ uint64_t ticket=reserve_turn();unsigned idle=await_turn(ticket);
+ // Backend map owns its own explicit idle/generation interval; do not nest idle.
+ lift_pause_idle_end(idle);
+ if(!__atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE))*result=(uint64_t)-1;
+ else if(lift_vc_compute_call(op,parameters,result))*result=(uint64_t)-1;
+ finish_turn(ticket,0);return 1;
+}
+#endif

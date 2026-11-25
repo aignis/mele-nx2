@@ -272,6 +272,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     unsigned calls = __atomic_add_fetch(&lift_hle_calls, 1, __ATOMIC_RELAXED);
     __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);
     __atomic_store_n(&lift_last_site,site,__ATOMIC_RELAXED);
+#ifdef T95_IMPORT_TEST
+    extern void t95_import_resolved(uint64_t,const char*);
+    t95_import_resolved(site,name);
+#endif
     lift_trace("HLE", name ? name : "(unresolved)", site, A[5]);   /* before the call: last line = culprit */
     if (fl & F_STK) {
         /* The corpus uses an imported global guard, not FS:0x28.  Capture
@@ -335,6 +339,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         uint64_t vo_ret;
         /* malloc family: lift_heap.c (split/coalescing allocator) in front of bare's bump+first-fit heap */
         extern int me1_sema_delete(int);
+#if defined(LIFT_VIDEOCORE) && defined(LIFT_VC_ASC_IMPORTS)
+        if (lift_vc_bridge_dispatch_compute(name,A,guest,LIFT_GUEST_SIZE,&vo_ret)) call->result.value=vo_ret;
+        else
+#endif
         if (fl & F_SEMADEL) call->result.value = me1_sema_delete((int)A[5]) ? 0x80020003u : 0;
         else if (lift_heap_dispatch && lift_heap_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;
         else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;
