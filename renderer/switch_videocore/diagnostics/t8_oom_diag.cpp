@@ -1,3 +1,4 @@
+#include "../../../runtime/switch/source/lift_session.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "t8_oom_diag.h"
 #include <fcntl.h>
@@ -45,9 +46,13 @@ extern "C" void t8_oom_init(VmaAllocator allocator,VkDevice device,int ext,VmaAl
  const VkPhysicalDeviceProperties *properties=nullptr; vmaGetPhysicalDeviceProperties(allocator,&properties);
  physical_properties_available=properties!=nullptr;
  max_allocation_count=properties ? properties->limits.maxMemoryAllocationCount : 0;
- fd=open("sdmc:/me1/t8-oom.log",O_WRONLY|O_CREAT|O_APPEND,0666);
+ char path[512];if(!lift_session_path(path,sizeof path,"sdmc:/me1/t8-oom.log"))return;
+ fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
 }
 extern "C" void t8_oom_report(VmaAllocator allocator,const VkBufferCreateInfo *buffer,const VmaAllocationCreateInfo *alloc,VkResult result) {
+ /* Persist the actual Vulkan failure before optional diagnostics, locks or
+  * allocator statistics. This path also works when busy/diagnostics disable the dump. */
+ if(buffer && alloc && result!=VK_SUCCESS)(void)lift_session_failure("buffer_allocate","vmaCreateBuffer",result,buffer->size,-1,alloc->memoryTypeBits);
  if(fd<0 || !allocator || allocator!=owner || !buffer || !alloc || __atomic_exchange_n(&busy,1,__ATOMIC_ACQUIRE))return;
  const VkPhysicalDeviceMemoryProperties *props=nullptr; vmaGetMemoryProperties(allocator,&props);
  vmaCalculateStatistics(allocator,&stats); vmaGetHeapBudgets(allocator,budgets);

@@ -10,6 +10,7 @@
  * its memory region, that point into the NRO .text block ("sp+0x.. elf+0x.."). elf+0x is relative to the start
  * of the memory block that holds this handler (the NRO text), so it matches `nm`/the linker map of the ELF. */
 #include <switch.h>
+#include "lift_session.h"
 #include <stdalign.h>
 #include <stdint.h>
 #include <string.h>
@@ -71,7 +72,8 @@ __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDum
         for (;;) {}
     }
     memcpy(&g_dump, ctx, sizeof g_dump);
-    g_fd = lift_log_fd();
+    g_fd = lift_session_emergency_fd();
+    (void)lift_session_failure("cpu_exception","__libnx_exception_handler",g_dump.error_desc,0,-1,0);
 
     /* Emit the identifying line before querying memory or scanning the faulting stack.  Those
      * operations are useful diagnostics but must not prevent the basic report from surviving a

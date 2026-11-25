@@ -6,9 +6,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <sys/stat.h>
 
-static char session_path[256], session_extra_path[256], session_build[33], session_run[33];
+static char session_path[512], session_extra_path[512], session_build[33], session_run[33];
 static int session_active, session_log_fd = -1;
+static char session_dir[384];
+static int emergency_fd=-1, fatal_fd=-1, partial_fd=-1;
 static int telemetry_fd = -1, telemetry_errno;
 static uint64_t telemetry_seq, telemetry_tick;
 static unsigned error_reports, writer_busy;
@@ -154,6 +157,9 @@ int lift_session_start(const char *path,const char *build,uint64_t a,uint64_t b)
     session_active=1; return 1;
 }
 int lift_session_attach_path(const char *path) {
+    char resolved[512];
+    if(!lift_session_path(resolved,sizeof resolved,path))return 0;
+    path=resolved;
     lock(&profile_lock);
     int ok=0;
     if(telemetry_fd>=0) {unlock(&profile_lock);return 0;}
@@ -172,4 +178,98 @@ int lift_session_attach_path(const char *path) {
 void lift_session_attach_log(int fd) {
     if(!session_active || fd<0) return;
     session_log_fd=fd; (void)session_line("RUN_BEGIN",fd); (void)fsync(fd);
+}
+
+/* Only this startup path creates directories. mkdir is the collision test and
+ * reservation in one operation; stat-before-create would allow two starters. */
+static int directory(const char *path) {
+ if(mkdir(path,0777)==0)return 1;
+ if(errno!=EEXIST)return 0;
+ struct stat st;return stat(path,&st)==0 && S_ISDIR(st.st_mode);
+}
+static int parents(const char *path) {
+ char tmp[384];size_t n=strlen(path);if(n>=sizeof tmp){errno=ENAMETOOLONG;return 0;}
+ memcpy(tmp,path,n+1);char *start=strchr(tmp,':');start=start?start+2:tmp+(*tmp=='/');
+ for(char *p=start;*p;p++)if(*p=='/'){*p=0;if(!directory(tmp))return 0;*p='/';}
+ return directory(tmp);
+}
+const char *lift_session_directory(void){return session_dir[0]?session_dir:NULL;}
+int lift_session_path(char *out,size_t capacity,const char *path){
+ if(!out||!capacity||!path){errno=EINVAL;return 0;}
+ if(!session_dir[0]) {
+#ifdef __SWITCH__
+  errno=ENOTCONN;return 0;
+#endif
+  size_t n=strlen(path);if(n>=capacity){errno=ENAMETOOLONG;return 0;}memcpy(out,path,n+1);return 1;}
+ const char *name=strrchr(path,'/');name=name?name+1:path;
+ if(!*name||!strcmp(name,".")||!strcmp(name,"..")){errno=EINVAL;return 0;}
+ int n=snprintf(out,capacity,"%s/%s",session_dir,name);
+ if(n<0||(size_t)n>=capacity){errno=ENAMETOOLONG;return 0;}return 1;
+}
+int lift_session_emergency_fd(void){return emergency_fd;}
+static int raw_record(int fd,const char *data,size_t n){
+ if(fd<0)return 0;
+ for(unsigned tries=0;n&&tries<32;tries++){
+  ssize_t k=write(fd,data,n);if(k<0&&errno==EINTR)continue;
+  if(k<=0)return 0;
+  data+=k;n-=(size_t)k;
+ }
+ if(n)return 0;
+ for(unsigned tries=0;tries<16;tries++){if(fsync(fd)==0)return 1;if(errno!=EINTR)return 0;}
+ return 0;
+}
+/* Tiny formatter: unlike printf on the ring, this has no shared formatter state. */
+typedef struct {char text[768];size_t n;} Emergency;
+static void em_text(Emergency *w,const char *s){
+ if(!s)s="unknown";
+ for(unsigned i=0;s[i]&&i<160&&w->n<sizeof(w->text)-1;i++){
+  char c=s[i];w->text[w->n++]=(c=='\n'||c=='\r')?'_':c;
+ }
+}
+static void em_uint(Emergency *w,uint64_t v){char t[20];unsigned n=0;do{t[n++]=(char)('0'+v%10);v/=10;}while(v);while(n&&w->n<sizeof(w->text)-1)w->text[w->n++]=t[--n];}
+static void em_int(Emergency*w,int64_t v){if(v<0){em_text(w,"-");em_uint(w,(uint64_t)(-(v+1))+1);}else em_uint(w,(uint64_t)v);}
+int lift_session_failure(const char*phase,const char*operation,int64_t result,uint64_t size,int32_t memory_type,uint32_t bits){
+ Emergency w={{0},0};em_text(&w,"FAILURE schema=1 build=");em_text(&w,session_build);em_text(&w," run=");em_text(&w,session_run);
+ em_text(&w," phase=");em_text(&w,phase);em_text(&w," operation=");em_text(&w,operation);em_text(&w," result_available=");em_uint(&w,result!=INT64_MIN);em_text(&w," result=");em_int(&w,result);
+ em_text(&w," size=");em_uint(&w,size);em_text(&w," memory_type=");em_int(&w,memory_type);em_text(&w," memory_type_bits=");em_uint(&w,bits);w.text[w.n++]='\n';
+ int ok=raw_record(emergency_fd,w.text,w.n);(void)raw_record(fatal_fd,w.text,w.n);return ok;
+}
+int lift_session_phase(const char*phase,const char*operation){
+ Emergency w={{0},0};em_text(&w,"PHASE build=");em_text(&w,session_build);em_text(&w," run=");em_text(&w,session_run);em_text(&w," phase=");em_text(&w,phase);em_text(&w," operation=");em_text(&w,operation);w.text[w.n++]='\n';return raw_record(emergency_fd,w.text,w.n);
+}
+int lift_session_mark(const char*tag){
+ if(!tag||partial_fd<0)return 0;
+ size_t n=0;while(n<65536&&tag[n])++n;if(n==65536){errno=EMSGSIZE;return 0;}
+ /* Incident snapshots are multiline and may exceed the emergency formatter's
+  * bounded fields. Preserve the complete payload without heap/stdio or locks. */
+ Emergency w={{0},0};em_text(&w,"build=");em_text(&w,session_build);em_text(&w," run=");em_text(&w,session_run);em_text(&w," phase=");
+ return raw_record(partial_fd,w.text,w.n)&&raw_record(partial_fd,tag,n)&&raw_record(partial_fd,"\n",1);
+}
+
+int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t b){
+ if(session_active)return 1;
+ if(!root||!build||strlen(build)!=32){errno=EINVAL;return 0;}
+ for(unsigned i=0;i<32;i++)if(!((build[i]>='0'&&build[i]<='9')||(build[i]>='a'&&build[i]<='f'))){errno=EINVAL;return 0;}
+ char parent[320];int n=snprintf(parent,sizeof parent,"%s/%s",root,build);
+ if(n<0||(size_t)n>=sizeof parent){errno=ENAMETOOLONG;return 0;}
+ if(!parents(parent))return 0;
+ for(unsigned attempt=0;attempt<65536;attempt++){
+  n=snprintf(session_dir,sizeof session_dir,"%s/%016llx%016llx",parent,(unsigned long long)a,(unsigned long long)b);
+  if(n<0||(size_t)n>=sizeof session_dir){session_dir[0]=0;errno=ENAMETOOLONG;return 0;}
+  if(mkdir(session_dir,0777)==0)break;
+  if(errno!=EEXIST||attempt==65535){session_dir[0]=0;return 0;}
+  if(++b==0)++a;
+ }
+ char path[512];
+ if(!lift_session_path(path,sizeof path,"emergency.log"))goto fail;
+ emergency_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);if(emergency_fd<0)goto fail;
+ if(!lift_session_path(path,sizeof path,"t8-fatal.log"))goto fail;
+ fatal_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);if(fatal_fd<0)goto fail;
+ if(!lift_session_path(path,sizeof path,"session.partial"))goto fail;
+ partial_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);if(partial_fd<0)goto fail;
+ if(!lift_session_start(path,build,a,b))goto fail;
+ if(!session_line("RUN_BEGIN",emergency_fd)||fsync(emergency_fd)||!session_line("RUN_BEGIN",fatal_fd)||fsync(fatal_fd))goto fail;
+ (void)lift_session_mark("session_reserved");return 1;
+fail:
+ {int saved=errno;if(emergency_fd>=0)close(emergency_fd);if(fatal_fd>=0)close(fatal_fd);if(partial_fd>=0)close(partial_fd);emergency_fd=fatal_fd=partial_fd=-1;session_active=0;session_dir[0]=0;errno=saved;return 0;}
 }

@@ -23,12 +23,14 @@ run('cc','-std=gnu11','-O1','-Wall','-Wextra','-Werror','-ffunction-sections','-
 sd=out/'sdmc:'; (sd/'me1').mkdir(parents=True,exist_ok=True)
 io_partial=sd/'test-session.partial';io_telemetry=sd/'me1/t8-telemetry.log';io_partial.write_text('PARTIAL_OLD\n');io_telemetry.write_text('TELEMETRY_OLD\n')
 run(str(io_exe),'11','12','normal',cwd=out);run(str(io_exe),'13','14','incomplete',cwd=out)
-expected_marks=[f'RUN_BEGIN build={build2} run={0x11:016x}{0x12:016x}',f'RUN_END build={build2} run={0x11:016x}{0x12:016x}',f'RUN_BEGIN build={build2} run={0x13:016x}{0x14:016x}']
-assert io_partial.read_text().splitlines()==['PARTIAL_OLD',*expected_marks]
-telemetry=io_telemetry.read_text().splitlines()
-assert telemetry[0]=='TELEMETRY_OLD' and telemetry[1]==expected_marks[0]
-assert telemetry[3]==expected_marks[1] and telemetry[4]==expected_marks[2] and len(telemetry)==5,telemetry
-assert telemetry[2].startswith(f'build={build2} run={0x11:016x}{0x12:016x} tick=') and ' SAMPLER seq=1 ' in telemetry[2]
+runs=sd/'me1/runs'/build2
+first=runs/f'{0x11:016x}{0x12:016x}';second=runs/f'{0x13:016x}{0x14:016x}'
+assert io_partial.read_text()=='PARTIAL_OLD\n' and io_telemetry.read_text()=='TELEMETRY_OLD\n'
+assert 'RUN_BEGIN build='+build2 in (first/'session.partial').read_text()
+assert 'RUN_END build='+build2 in (first/'session.partial').read_text()
+assert 'RUN_END' not in (second/'session.partial').read_text()
+telemetry=(first/'t8-telemetry.log').read_text();assert ' SAMPLER seq=1 ' in telemetry
+assert len((second/'t8-telemetry.log').read_text().splitlines())==1
 assert not (sd/'test-session.log').exists()
 print('REAL_IO_DIAG_OFF_TWO_RUNS_NORMAL_AND_INCOMPLETE_PASS')
 print('SESSION_DIAG_OFF_TWO_RUNS_NORMAL_AND_INCOMPLETE_PASS')

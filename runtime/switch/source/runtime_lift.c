@@ -271,10 +271,11 @@ static int stop_here(int n) {
 }
 
 int main(void) {
+    lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* reserve identity before any file mark */
     lift_early_mark("LIFT_MAIN");                         /* first line of main, straight to the SD */
     lift_log_early("LIFT_MAIN");
     lift_trace_open();
-    lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* libounce already mounts sdmc:; mount only on failure */
+    /* Session/log already reserved before LIFT_MAIN. */
     mark("LIFT_BUILD " LIFT_BUILD_HASH " " LIFT_TRACE_MODE " time_yield");
     int nx = lift_log_attach_nxlink();
     mark(nx ? "LIFT_NXLINK_OK (stdio -> PC, TCP 28771)" : "LIFT_NXLINK_FAIL (SD log only)");
