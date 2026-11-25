@@ -1,0 +1,258 @@
+{
+  "asset": {
+    "path": "/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1/BioGame/Movies/GLO_Relay_LOAD.bik",
+    "sha256": "a7e926d4a61f9be603ae325fd5dc565c8ff0bc229f2c3cf78bc81e54c7e3821b",
+    "bytes": 15964204,
+    "magic": "KB2j",
+    "width": 2880,
+    "height": 1620,
+    "total_frames": 399
+  },
+  "records": [
+    {
+      "capture": "/home/icasula/e3-t8b-dirty-scanner-v10-20261124/bink-caps/flip_001.me1cap",
+      "original": "/mnt/v/masseffect/me1-sw2/out/jobdump/run-20261122-movie/flip_001.me1cap",
+      "sha256": "72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90",
+      "flip_serial": 1,
+      "source_complete_file_match": true,
+      "owner": {
+        "guest": "0x129e7e00",
+        "file_pointer_field": "0x129e7e20",
+        "bink_pointer_field": "0x129e7e70"
+      },
+      "file_base": "0x12b109f0",
+      "instance": "0x12b00a00",
+      "public_prefix": {
+        "width": 2880,
+        "height": 1620,
+        "total_frames": 399,
+        "FrameNum": 3,
+        "LastFrameNum": 2,
+        "rate": 10000000,
+        "rate_div": 333333
+      },
+      "gpu_context": "0x12a73018",
+      "surfaces": [
+        {
+          "slot": 0,
+          "Y_texture": "0x12aac800",
+          "UV_texture": "0x12a8e2d0",
+          "Y": "0x56e3ae00",
+          "UV": "0x572b6600"
+        },
+        {
+          "slot": 1,
+          "Y_texture": "0x12a99720",
+          "UV_texture": "0x12a8ca50",
+          "Y": "0x583a0700",
+          "UV": "0x5881bf00"
+        },
+        {
+          "slot": 2,
+          "Y_texture": "0x12a4dbe0",
+          "UV_texture": "0x12a22180",
+          "Y": "0x59906000",
+          "UV": "0x59d81800"
+        }
+      ],
+      "draw": {
+        "dcb_dword": 2265,
+        "ps": "0x56c24200",
+        "Y": "0x59906000",
+        "UV": "0x59d81800",
+        "pixel_srt": "0x4b900540"
+      },
+      "next_frame_file_offset": "0x32c44",
+      "instance_pointer_at_c0": "0x12b43634",
+      "surface_slot_used": 2
+    },
+    {
+      "capture": "/home/icasula/e3-t8b-dirty-scanner-v10-20261124/bink-caps/flip_002.me1cap",
+      "original": "/mnt/v/masseffect/me1-sw2/out/jobdump/run-20261122-movie/flip_002.me1cap",
+      "sha256": "116ffbba2e48423012db488e8ab7951f4366867e122e23d99c8ff3128effacff",
+      "flip_serial": 2,
+      "source_complete_file_match": true,
+      "owner": {
+        "guest": "0x129e7e00",
+        "file_pointer_field": "0x129e7e20",
+        "bink_pointer_field": "0x129e7e70"
+      },
+      "file_base": "0x12b109f0",
+      "instance": "0x12b00a00",
+      "public_prefix": {
+        "width": 2880,
+        "height": 1620,
+        "total_frames": 399,
+        "FrameNum": 4,
+        "LastFrameNum": 3,
+        "rate": 10000000,
+        "rate_div": 333333
+      },
+      "gpu_context": "0x12a73018",
+      "surfaces": [
+        {
+          "slot": 0,
+          "Y_texture": "0x12aac800",
+          "UV_texture": "0x12a8e2d0",
+          "Y": "0x56e3ae00",
+          "UV": "0x572b6600"
+        },
+        {
+          "slot": 1,
+          "Y_texture": "0x12a99720",
+          "UV_texture": "0x12a8ca50",
+          "Y": "0x583a0700",
+          "UV": "0x5881bf00"
+        },
+        {
+          "slot": 2,
+          "Y_texture": "0x12a4dbe0",
+          "UV_texture": "0x12a22180",
+          "Y": "0x59906000",
+          "UV": "0x59d81800"
+        }
+      ],
+      "draw": {
+        "dcb_dword": 1177,
+        "ps": "0x56c24200",
+        "Y": "0x56e3ae00",
+        "UV": "0x572b6600",
+        "pixel_srt": "0x4bcf48b0"
+      },
+      "next_frame_file_offset": "0x3a708",
+      "instance_pointer_at_c0": "0x12b4b0f8",
+      "surface_slot_used": 0
+    },
+    {
+      "capture": "/home/icasula/e3-t8b-dirty-scanner-v10-20261124/bink-caps/flip_003.me1cap",
+      "original": "/mnt/v/masseffect/me1-sw2/out/jobdump/run-20261122-movie/flip_003.me1cap",
+      "sha256": "794e415360ac8c499e019d3631f02b27b51ab95e8a321fb50613ddc079ea81f7",
+      "flip_serial": 3,
+      "source_complete_file_match": true,
+      "owner": {
+        "guest": "0x129e7e00",
+        "file_pointer_field": "0x129e7e20",
+        "bink_pointer_field": "0x129e7e70"
+      },
+      "file_base": "0x12b109f0",
+      "instance": "0x12b00a00",
+      "public_prefix": {
+        "width": 2880,
+        "height": 1620,
+        "total_frames": 399,
+        "FrameNum": 5,
+        "LastFrameNum": 4,
+        "rate": 10000000,
+        "rate_div": 333333
+      },
+      "gpu_context": "0x12a73018",
+      "surfaces": [
+        {
+          "slot": 0,
+          "Y_texture": "0x12aac800",
+          "UV_texture": "0x12a8e2d0",
+          "Y": "0x56e3ae00",
+          "UV": "0x572b6600"
+        },
+        {
+          "slot": 1,
+          "Y_texture": "0x12a99720",
+          "UV_texture": "0x12a8ca50",
+          "Y": "0x583a0700",
+          "UV": "0x5881bf00"
+        },
+        {
+          "slot": 2,
+          "Y_texture": "0x12a4dbe0",
+          "UV_texture": "0x12a22180",
+          "Y": "0x59906000",
+          "UV": "0x59d81800"
+        }
+      ],
+      "draw": {
+        "dcb_dword": 1177,
+        "ps": "0x56c24200",
+        "Y": "0x583a0700",
+        "UV": "0x5881bf00",
+        "pixel_srt": "0x4b9002b0"
+      },
+      "next_frame_file_offset": "0x41a80",
+      "instance_pointer_at_c0": "0x12b52470",
+      "surface_slot_used": 1
+    },
+    {
+      "capture": "/home/icasula/e3-t8b-dirty-scanner-v10-20261124/bink-caps/flip_004.me1cap",
+      "original": "/mnt/v/masseffect/me1-sw2/out/jobdump/run-20261122-movie/flip_004.me1cap",
+      "sha256": "5985e9da1e4f039704885063fd670ec72a4cf45fe2c0a86b067addc58e65caf7",
+      "flip_serial": 4,
+      "source_complete_file_match": true,
+      "owner": {
+        "guest": "0x129e7e00",
+        "file_pointer_field": "0x129e7e20",
+        "bink_pointer_field": "0x129e7e70"
+      },
+      "file_base": "0x12b109f0",
+      "instance": "0x12b00a00",
+      "public_prefix": {
+        "width": 2880,
+        "height": 1620,
+        "total_frames": 399,
+        "FrameNum": 6,
+        "LastFrameNum": 5,
+        "rate": 10000000,
+        "rate_div": 333333
+      },
+      "gpu_context": "0x12a73018",
+      "surfaces": [
+        {
+          "slot": 0,
+          "Y_texture": "0x12aac800",
+          "UV_texture": "0x12a8e2d0",
+          "Y": "0x56e3ae00",
+          "UV": "0x572b6600"
+        },
+        {
+          "slot": 1,
+          "Y_texture": "0x12a99720",
+          "UV_texture": "0x12a8ca50",
+          "Y": "0x583a0700",
+          "UV": "0x5881bf00"
+        },
+        {
+          "slot": 2,
+          "Y_texture": "0x12a4dbe0",
+          "UV_texture": "0x12a22180",
+          "Y": "0x59906000",
+          "UV": "0x59d81800"
+        }
+      ],
+      "draw": {
+        "dcb_dword": 1177,
+        "ps": "0x56c24200",
+        "Y": "0x59906000",
+        "UV": "0x59d81800",
+        "pixel_srt": "0x4bcf48b0"
+      },
+      "next_frame_file_offset": "0x48de4",
+      "instance_pointer_at_c0": "0x12b597d4",
+      "surface_slot_used": 2
+    }
+  ],
+  "identified_001": {
+    "bink_frame_one_based": 2,
+    "bink_frame_zero_based": 1,
+    "pts_seconds": 0.0333333,
+    "Y": "0x59906000",
+    "UV": "0x59d81800",
+    "FrameNum_next": 3,
+    "LastFrameNum": 2,
+    "surface_ring_slot": 2
+  },
+  "limits": [
+    "No claim that capture flip serial equals Bink frame number.",
+    "Owner and GPU-context offsets are observed game-instance layout, not a universal Bink ABI.",
+    "Original VideoOut flip log target differs from replay CB target; this identifies captured draw planes, not a photographed console frame.",
+    "No reconstruction of pre-capture writer of coefficient masks; no decoder correctness claim."
+  ],
+  "public_abi_context": "https://github.com/TheSuperHackers/bink-sdk-stub/blob/master/bink.h"
+}

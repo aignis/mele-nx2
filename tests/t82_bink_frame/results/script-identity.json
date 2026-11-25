@@ -1,0 +1,5 @@
+{
+  "parent": "9a418f94",
+  "script_sha256": "592e39b15754c9714f4bfa3073adaf44e1794de5052bd4c58f1c71ce7821192a",
+  "method": "Read-only original capture recovery; no QEMU recapture required because original instance/file/surface/draw links are present."
+}

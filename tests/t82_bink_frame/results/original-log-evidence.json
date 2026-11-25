@@ -1,0 +1,190 @@
+{
+  "path": "/mnt/v/masseffect/me1-sw2/out/jobdump/run-20261122-movie/qemu.log",
+  "sha256": "a6609af487193085ac56ebd9f74f9a55e78438b80a06a45d4c23281637e9bbde",
+  "lines": [
+    {
+      "line": 3201,
+      "text": "LIST_QUERY site=0x16b54e0 slot=15 obj=0x2777c00 gret=0x18c6f0b rsi=0x12aafe50 wide=\"glo_relay_load_4k_INT.bik\""
+    },
+    {
+      "line": 3202,
+      "text": "LIST_QUERY site=0x16b54e0 slot=15 obj=0x2777c00 gret=0x18c7104 rsi=0x12aafe50 wide=\"glo_relay_load_4k.bik\""
+    },
+    {
+      "line": 3203,
+      "text": "LIST_QUERY site=0x16b54e0 slot=15 obj=0x2777c00 gret=0x18c6f0b rsi=0x12aafe50 wide=\"glo_relay_load_INT.bik\""
+    },
+    {
+      "line": 3204,
+      "text": "LIST_QUERY site=0x16b54e0 slot=15 obj=0x2777c00 gret=0x18c7104 rsi=0x12aafe50 wide=\"glo_relay_load.bik\""
+    },
+    {
+      "line": 3205,
+      "text": "[fios] "
+    },
+    {
+      "line": 3206,
+      "text": "FileGetSizeSync"
+    },
+    {
+      "line": 3207,
+      "text": " OK   "
+    },
+    {
+      "line": 3208,
+      "text": "/app0/BioGame/Movies/GLO_Relay_LOAD.bik"
+    },
+    {
+      "line": 3209,
+      "text": " gret=0x1621afa"
+    },
+    {
+      "line": 3210,
+      "text": "[fios] "
+    },
+    {
+      "line": 3211,
+      "text": "FileGetSizeSync"
+    },
+    {
+      "line": 3212,
+      "text": " OK   "
+    },
+    {
+      "line": 3213,
+      "text": "/app0/BioGame/Movies/GLO_Relay_LOAD.bik"
+    },
+    {
+      "line": 3214,
+      "text": " gret=0x1621afa"
+    },
+    {
+      "line": 3215,
+      "text": "[fios] "
+    },
+    {
+      "line": 3216,
+      "text": "FHOpenSync"
+    },
+    {
+      "line": 3217,
+      "text": " OK   "
+    },
+    {
+      "line": 3218,
+      "text": "/app0/BioGame/Movies/GLO_Relay_LOAD.bik"
+    },
+    {
+      "line": 3219,
+      "text": " gret=0x161cb89"
+    },
+    {
+      "line": 3220,
+      "text": "[fios] read "
+    },
+    {
+      "line": 3221,
+      "text": "/app0/BioGame/Movies/GLO_Relay_LOAD.bik"
+    },
+    {
+      "line": 3222,
+      "text": ""
+    },
+    {
+      "line": 3223,
+      "text": ""
+    },
+    {
+      "line": 3224,
+      "text": "        h=0x1"
+    },
+    {
+      "line": 3225,
+      "text": "        pos=0x0"
+    },
+    {
+      "line": 3226,
+      "text": "        len=0xf3982c"
+    },
+    {
+      "line": 3227,
+      "text": "        got=0xf3982c"
+    },
+    {
+      "line": 3789,
+      "text": "[gnm] captured submit dcb bytes=0x23d4"
+    },
+    {
+      "line": 3790,
+      "text": "      draws=0x1"
+    },
+    {
+      "line": 3791,
+      "text": "[gnm] submits=0x1"
+    },
+    {
+      "line": 3792,
+      "text": "      draws=0x1"
+    },
+    {
+      "line": 3793,
+      "text": "      dispatches=0x12"
+    },
+    {
+      "line": 3794,
+      "text": "      labels=0x18"
+    },
+    {
+      "line": 3795,
+      "text": "      bad=0x0"
+    },
+    {
+      "line": 3796,
+      "text": "HOST_SAMPLE n=12 slot=15 blocks_main=176154 blocks_workers=4124 host_pc=0x72d98ec x19=0x14 x26=0x797c1b0 x27=0x7329910 x28=0x400000812000"
+    },
+    {
+      "line": 3797,
+      "text": "HOST_GUEST_STACK [0]=0x0 [1]=0x0 [2]=0x0 [3]=0x0 [4]=0x0 [5]=0x0 [6]=0x0 [7]=0x0"
+    },
+    {
+      "line": 3798,
+      "text": "HOST_SAMPLE n=13 slot=15 blocks_main=176154 blocks_workers=4124 host_pc=0x72d98ec x19=0x14 x26=0x797c1b0 x27=0x7329910 x28=0x400000812000"
+    },
+    {
+      "line": 3799,
+      "text": "HOST_GUEST_STACK [0]=0x0 [1]=0x0 [2]=0x0 [3]=0x0 [4]=0x0 [5]=0x0 [6]=0x0 [7]=0x0"
+    },
+    {
+      "line": 3800,
+      "text": "HOST_SAMPLE n=14 slot=15 blocks_main=176154 blocks_workers=4124 host_pc=0x72d98ec x19=0x14 x26=0x797c1b0 x27=0x7329910 x28=0x400000812000"
+    },
+    {
+      "line": 3801,
+      "text": "HOST_GUEST_STACK [0]=0x0 [1]=0x0 [2]=0x0 [3]=0x0 [4]=0x0 [5]=0x0 [6]=0x0 [7]=0x0"
+    },
+    {
+      "line": 3802,
+      "text": "JOBDUMP flip=1 OK ranges=5 bytes=1079496532 path=/mnt/v/masseffect/me1-sw2/out/jobdump/run-20261122-movie/flip_001.me1cap"
+    },
+    {
+      "line": 3803,
+      "text": "RENDER_FLIP id=1 buf=1 spans=1 pkts=439 draws=1 dispatches=18"
+    },
+    {
+      "line": 3804,
+      "text": "[vo] SubmitFlip n=0x1"
+    },
+    {
+      "line": 3805,
+      "text": "     buf=0x1"
+    },
+    {
+      "line": 3806,
+      "text": "     addr=0x56420000"
+    },
+    {
+      "line": 3807,
+      "text": "     hash=0x5e509dc5"
+    }
+  ]
+}
