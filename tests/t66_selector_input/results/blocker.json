@@ -1,0 +1,63 @@
+{
+  "task": "T66",
+  "base": "4d323e0501fa5985a08333b0a0f3d15590f04826",
+  "status": "SCENE_CAPTURE_BLOCKED",
+  "located_input_routes": [
+    "tools/send_pad_input.py: QEMU gdb mailbox; not an x86 Vulkan game frontend",
+    "runtime/host plus lift_hle_io.c: cooperative lifted guest in AArch64 QEMU, ME1_PAD_SCRIPT -> scePadRead/ReadState",
+    "native video_core ABI replay: captured PM4 only, no running guest or scePad entry"
+  ],
+  "existing_game_bank": {
+    "build_json": "/home/icasula/e2-09-qemu-gate-20261124/build.json",
+    "build_json_sha256": "35b06e253279a8adaeb52e70d4ec9f43f7d6c6fb824565db06c92fbb10222cec",
+    "binary": "/home/icasula/e2-09-qemu-gate-20261124/formal-run/gate/0/lift-host",
+    "binary_sha256": "e06d844d2a2e4e307fe7263889fc1f5176f19431b85140f2f98aaa6e95ed6800",
+    "host_root": "/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1",
+    "build_has_JOBDUMP_1": false,
+    "symbols": [
+      "00000000004086e4 T me1_io_hle",
+      "0000000000421a50 T me1_pad_set_buttons"
+    ],
+    "prior_IME_seconds": 622.746786,
+    "prior_IME_does_not_prove_selector": true,
+    "source_revision_claim": "e2-t8b-switch2-requirements+working",
+    "overlay_hashes_against_4d323e05": {
+      "runtime/switch/source/lift_dispatch.c": {
+        "manifest": "7e4c715edf98f732028212dc0517db829ef354f18aa6032fbcf119ebba10a256",
+        "base09": "1e2c81573a756ebcfc14d302be51f7c2f3745846d1495e3eaa4cc70eb8325b81",
+        "equal": false
+      },
+      "runtime/host/main.c": {
+        "manifest": "ea5faa3f0aabf440efbbf9a6ccbd3ab45a6099e77cf907d19e1c57d63e5633a3",
+        "base09": "dce326409e022d7ed588e91fc4c2dbafeb8c55da1cd40fd7639055a8b202319d",
+        "equal": false
+      },
+      "runtime/switch/source/lift_hle_io.c": {
+        "manifest": "57c40b02500cb9aeb80e2dcd1555222d34a40001f5ecbc80c53e97d9195f2e5c",
+        "base09": "334c6019ee88ac4405744e363d547533160c802e3c88be3557d4e0a3f36c3770",
+        "equal": false
+      },
+      "runtime/bare/gnm/gnm_driver.c": {
+        "manifest": "cd31826ccb003d4d47be2b73ee208c799ff6de2bc2540528f111c6461512c97e",
+        "base09": "f17e77f9a4f0cfb1503a8ad1721430a557025372c21ea07138cf12375e844816",
+        "equal": false
+      }
+    }
+  },
+  "reason": [
+    "Located full-game host embeds assets under /mnt/v; #630 requires task reads under /home/icasula. No approved ext4 asset root or alternate game/input bank identified.",
+    "Located 09 host command has no JOBDUMP=1; static capture helpers are absent, so it cannot emit new .me1cap pairs as built. Capture support can be rebuilt once the intended ext4 asset/input bank is identified.",
+    "Existing captures do not establish initial male selector plus female after one Down. A PM4-only Vulkan replay cannot create new guest scene states."
+  ],
+  "not_attempted": [
+    "No full game launch with out-of-policy paths",
+    "No fabricated selector/model result",
+    "No claim that a missing model is caused by a particular draw or resource"
+  ],
+  "required": [
+    "Runnable cooperative 09 input bank plus asset root under /home/icasula",
+    "Capture-enabled build with correlated build/run/pad-read/flip metadata",
+    "Initial selector .me1cap, exactly one consumed Down press and release, second selector .me1cap without confirmation"
+  ],
+  "model_render_verified": false
+}

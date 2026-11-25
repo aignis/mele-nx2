@@ -1,0 +1,11 @@
+{
+  "base": "4d323e0501fa5985a08333b0a0f3d15590f04826",
+  "binary_sha256": "1fcf5f3e7379440cb2c65622aa2e993df17d0a564d820a87556e0064c61319eb",
+  "source_hashes": {
+    "runtime/switch/source/lift_hle_io.c": "334c6019ee88ac4405744e363d547533160c802e3c88be3557d4e0a3f36c3770",
+    "runtime/switch/source/lift_hle_io.h": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f",
+    "runtime/switch/source/overlay.c": "90136c41f4bf5d8f8633ee723d0cb8477e94e7f347b0596029f0d39612c89f39",
+    "tests/t66_selector_input/pad_sequence.c": "c63b6f990dccaba7178ac1a26420d1dd2794cd30d49f69a9ec95ca76acf1ddec"
+  },
+  "scope": "Real 09 scePad HLE contract with controlled clock; no game, PM4, model or selector capture."
+}

@@ -1,0 +1,8 @@
+PAD_SCRIPT first_read
+T66_SAMPLE index=0 api=scePadRead us=0 buttons=0x0 expected=0x0 ret=1 connected=1 guard=204
+PAD_SCRIPT t=1.10 mask=0x40 reads=2
+T66_SAMPLE index=1 api=scePadRead us=1100000 buttons=0x40 expected=0x40 ret=1 connected=1 guard=204
+PAD_SCRIPT t=2.10 mask=0x0 reads=3
+T66_SAMPLE index=2 api=scePadRead us=2100000 buttons=0x0 expected=0x0 ret=1 connected=1 guard=204
+T66_SAMPLE index=3 api=scePadReadState us=3100000 buttons=0x0 expected=0x0 ret=0 connected=1 guard=204
+T66_SEQUENCE down_rising_edges=1 confirm_samples=0 mismatches=0 scope=HLE_only_no_selector_or_frame

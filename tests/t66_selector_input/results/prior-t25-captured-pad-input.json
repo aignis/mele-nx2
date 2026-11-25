@@ -1,0 +1,15 @@
+{
+  "source": "/mnt/v/masseffect/me1-sw2/out/jobdump/run-20261121-menu2/qemu.log",
+  "sha256": "c959bcede93c9d0d03020836faae6a9fa92808a07ed69ff3457a9bb71940c172",
+  "pad_lines": [
+    "PAD_SCRIPT first_read",
+    "PAD_SCRIPT t=20.00 mask=0x8 reads=47",
+    "PAD_SCRIPT t=20.59 mask=0x0 reads=50",
+    "PAD_SCRIPT t=60.01 mask=0x4000 reads=323",
+    "PAD_SCRIPT t=62.97 mask=0x0 reads=324",
+    "PAD_SCRIPT t=100.06 mask=0x4000 reads=523",
+    "PAD_SCRIPT t=100.75 mask=0x0 reads=526"
+  ],
+  "down_mask": "0x40",
+  "observed_down": false
+}

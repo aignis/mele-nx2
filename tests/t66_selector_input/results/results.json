@@ -1,0 +1,36 @@
+[
+  {
+    "label": "build",
+    "command": [
+      "/usr/bin/clang-19",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O2",
+      "-I/home/icasula/e3-t66-shepard-input/runtime/switch/source",
+      "/home/icasula/e3-t66-shepard-input/tests/t66_selector_input/pad_sequence.c",
+      "/home/icasula/e3-t66-shepard-input/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e3-t66-shepard-input/runtime/switch/source/overlay.c",
+      "-o",
+      "/home/icasula/e3-t66-pad-20261125a/pad-sequence"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "label": "positive",
+    "command": [
+      "/home/icasula/e3-t66-pad-20261125a/pad-sequence"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "label": "extra-confirm-negative",
+    "command": [
+      "/home/icasula/e3-t66-pad-20261125a/pad-sequence",
+      "negative"
+    ],
+    "exit": 42,
+    "expected": 42
+  }
+]
