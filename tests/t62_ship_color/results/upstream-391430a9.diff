@@ -1,0 +1,19 @@
+commit 391430a9244d20a58494cc5f074ed9992796298f
+Author: Stephen Miller <56742918+StevenMiller123@users.noreply.github.com>
+Date:   Sat Aug 29 02:45:18 2026 -0500
+
+    Update vk_rasterizer.cpp (#4934)
+
+diff --git a/src/video_core/renderer_vulkan/vk_rasterizer.cpp b/src/video_core/renderer_vulkan/vk_rasterizer.cpp
+index 86960377..d8c21d47 100644
+--- a/src/video_core/renderer_vulkan/vk_rasterizer.cpp
++++ b/src/video_core/renderer_vulkan/vk_rasterizer.cpp
+@@ -724,7 +724,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
+             continue;
+         }
+ 
+-        if (!memory->IsValidGpuMapping(tsharp.Address(), 0) || tsharp.pitch < tsharp.width ||
++        if (!memory->IsValidGpuMapping(tsharp.Address(), 0) ||
+             !magic_enum::enum_contains(data_fmt) || !magic_enum::enum_contains(num_fmt)) {
+             LOG_WARNING(Render_Vulkan,
+                         "Rejecting invalid T# address={:#x}, pitch={}, width={}, "

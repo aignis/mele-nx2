@@ -1,0 +1,20 @@
+commit c8fcf4d753999ded832c4dcb3c0ee104d1121cd7
+Author: Valdis Bogdāns <valdis.bogdans@gmail.com>
+Date:   Thu Sep 24 16:04:52 2026 +0300
+
+    video_core: invalidate cached images after raw buffer writes (#5092)
+
+diff --git a/src/video_core/renderer_vulkan/vk_rasterizer.cpp b/src/video_core/renderer_vulkan/vk_rasterizer.cpp
+index 1d123324..fcc6c262 100644
+--- a/src/video_core/renderer_vulkan/vk_rasterizer.cpp
++++ b/src/video_core/renderer_vulkan/vk_rasterizer.cpp
+@@ -790,7 +790,8 @@ void Rasterizer::BindBuffers(const Shader::Info& stage, Shader::Backend::Binding
+                 push_data.AddOffset(binding.buffer, adjust);
+                 buffer_infos.emplace_back(buffer->Handle(), offset_aligned, size + adjust);
+                 bound_buffers.emplace_back(buffer, offset, size, desc.is_written);
+-                if (desc.is_written && desc.is_formatted) {
++                if (desc.is_written) {
++                    // Raw storage-buffer writes can also make an aliased cached image stale.
+                     texture_cache.InvalidateMemoryFromGPU(vsharp.base_address, size);
+                 }
+                 needs_barrier |= runtime.IsBufferAccessed(buffer, offset, size, desc.is_written);

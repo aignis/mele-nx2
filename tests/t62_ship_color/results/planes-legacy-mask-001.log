@@ -1,0 +1,32 @@
+T62_BIND guest=56e3ae00 width=2880 height=1632 format=13 storage=0 force=0 target=0
+T62_BIND guest=583a0700 width=2880 height=1632 format=13 storage=1 force=0 target=0
+T62_BIND guest=572b6600 width=1440 height=816 format=20 storage=0 force=0 target=0
+T62_BIND guest=5881bf00 width=1440 height=816 format=20 storage=1 force=0 target=0
+T62_BIND guest=583a0700 width=2880 height=1632 format=13 storage=1 force=0 target=0
+T62_BIND guest=5881bf00 width=1440 height=816 format=20 storage=1 force=0 target=0
+T62_BIND guest=583a0700 width=2880 height=1632 format=13 storage=0 force=1 target=0
+T62_BIND guest=583a0700 width=2880 height=1632 format=13 storage=1 force=1 target=0
+T62_BIND guest=5881bf00 width=1440 height=816 format=20 storage=0 force=1 target=0
+T62_BIND guest=5881bf00 width=1440 height=816 format=20 storage=1 force=1 target=0
+T62_BIND guest=583a0700 width=2880 height=1632 format=13 storage=0 force=1 target=0
+T62_BIND guest=583a0700 width=2880 height=1632 format=13 storage=1 force=1 target=0
+T62_BIND guest=5881bf00 width=1440 height=816 format=20 storage=0 force=1 target=0
+T62_BIND guest=5881bf00 width=1440 height=816 format=20 storage=1 force=1 target=0
+T62_BIND guest=583a0700 width=2880 height=1632 format=13 storage=0 force=0 target=0
+T62_BIND guest=59906000 width=2880 height=1632 format=13 storage=1 force=0 target=0
+T62_BIND guest=5881bf00 width=1440 height=816 format=20 storage=0 force=0 target=0
+T62_BIND guest=59d81800 width=1440 height=816 format=20 storage=1 force=0 target=0
+T62_BIND guest=59906000 width=2880 height=1632 format=13 storage=1 force=0 target=0
+T62_BIND guest=59d81800 width=1440 height=816 format=20 storage=1 force=0 target=0
+T62_BIND guest=59906000 width=2880 height=1632 format=13 storage=0 force=1 target=0
+T62_BIND guest=59906000 width=2880 height=1632 format=13 storage=1 force=1 target=0
+T62_BIND guest=59d81800 width=1440 height=816 format=20 storage=0 force=1 target=0
+T62_BIND guest=59d81800 width=1440 height=816 format=20 storage=1 force=1 target=0
+T62_BIND guest=59906000 width=2880 height=1632 format=13 storage=0 force=1 target=0
+T62_BIND guest=59906000 width=2880 height=1632 format=13 storage=1 force=1 target=0
+T62_BIND guest=59d81800 width=1440 height=816 format=20 storage=0 force=1 target=0
+T62_BIND guest=59d81800 width=1440 height=816 format=20 storage=1 force=1 target=0
+T62_BIND guest=59906000 width=2880 height=1632 format=13 storage=0 force=0 target=0
+T62_BIND guest=59d81800 width=1440 height=816 format=20 storage=0 force=0 target=0
+BINK_DUMP t62-y addr=0x59906000 2880x1632 bpp=1 fmt=13 tile=13 nz=4178584/4700160 (zero=11.1%) min=0 max=255
+BINK_DUMP t62-uv addr=0x59d81800 1440x816 bpp=2 fmt=20 tile=13 nz=2111516/2350080 (zero=10.2%) min=0 max=255

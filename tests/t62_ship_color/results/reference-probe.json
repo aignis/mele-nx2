@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "seed": 0,
+      "addresses": [
+        "0x56e3ae00",
+        "0x572b6600"
+      ],
+      "bytes": [
+        4700160,
+        2350080
+      ],
+      "difference_from_09": {
+        "changed_bytes": 0,
+        "changed_pixels": 0,
+        "max_channel_delta": 0
+      },
+      "output_sha256": "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881"
+    },
+    {
+      "seed": 128,
+      "addresses": [
+        "0x56e3ae00",
+        "0x572b6600"
+      ],
+      "bytes": [
+        4700160,
+        2350080
+      ],
+      "difference_from_09": {
+        "changed_bytes": 0,
+        "changed_pixels": 0,
+        "max_channel_delta": 0
+      },
+      "output_sha256": "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881"
+    }
+  ],
+  "conclusion": "No output dependence on the tested reference-plane initialization observed; initial zeros alone do not prove a missing temporal dependency."
+}

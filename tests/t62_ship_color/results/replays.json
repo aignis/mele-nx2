@@ -1,0 +1,70 @@
+[
+  {
+    "variant": "09",
+    "frame": "001",
+    "command": [
+      "/usr/bin/xvfb-run",
+      "-a",
+      "-e",
+      "/home/icasula/e3-t62-bank-20261125c/09-001/xvfb.log",
+      "/home/icasula/e3-t62-bank-20261125c/native/replay-09",
+      "/home/icasula/e3-t5-f952-20261123/generic-001-v1/manifest.json",
+      "0x55c20000"
+    ],
+    "exit": 0,
+    "seconds": 4.573425494003459,
+    "binary_sha256": "cf42d88a149e04f08242bc15918499a27c0fde19c97912be18ed4adb336b17cf",
+    "capture": "72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90"
+  },
+  {
+    "variant": "09",
+    "frame": "1686",
+    "command": [
+      "/usr/bin/xvfb-run",
+      "-a",
+      "-e",
+      "/home/icasula/e3-t62-bank-20261125c/09-1686/xvfb.log",
+      "/home/icasula/e3-t62-bank-20261125c/native/replay-09",
+      "/home/icasula/e3-t5-f952-20261123/generic-1686-v1/manifest.json",
+      "0x56420000"
+    ],
+    "exit": 0,
+    "seconds": 14.996451787010301,
+    "binary_sha256": "cf42d88a149e04f08242bc15918499a27c0fde19c97912be18ed4adb336b17cf",
+    "capture": "6062401fa89d769a09d56f332316de177ad32f2fe70891d933de286bc6636809"
+  },
+  {
+    "variant": "f952",
+    "frame": "001",
+    "command": [
+      "/usr/bin/xvfb-run",
+      "-a",
+      "-e",
+      "/home/icasula/e3-t62-bank-20261125c/f952-001/xvfb.log",
+      "/home/icasula/e3-t8b-nodrain-native-20261123/native-replay",
+      "/home/icasula/e3-t5-f952-20261123/generic-001-v1/manifest.json",
+      "0x55c20000"
+    ],
+    "exit": 0,
+    "seconds": 3.371717001005891,
+    "binary_sha256": "e34416c03b71ea01ddf442220ad72d0c42db3193e401780155549c10c599c89a",
+    "capture": "72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90"
+  },
+  {
+    "variant": "f952",
+    "frame": "1686",
+    "command": [
+      "/usr/bin/xvfb-run",
+      "-a",
+      "-e",
+      "/home/icasula/e3-t62-bank-20261125c/f952-1686/xvfb.log",
+      "/home/icasula/e3-t8b-nodrain-native-20261123/native-replay",
+      "/home/icasula/e3-t5-f952-20261123/generic-1686-v1/manifest.json",
+      "0x56420000"
+    ],
+    "exit": 0,
+    "seconds": 13.842801717008115,
+    "binary_sha256": "e34416c03b71ea01ddf442220ad72d0c42db3193e401780155549c10c599c89a",
+    "capture": "6062401fa89d769a09d56f332316de177ad32f2fe70891d933de286bc6636809"
+  }
+]

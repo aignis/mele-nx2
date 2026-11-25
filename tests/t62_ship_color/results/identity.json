@@ -1,0 +1,89 @@
+{
+  "base": "4d323e0501fa5985a08333b0a0f3d15590f04826",
+  "root": "/home/icasula/e3-t62-bank-20261125c",
+  "captures": [
+    {
+      "frame": "001",
+      "manifest": "/home/icasula/e3-t5-f952-20261123/generic-001-v1/manifest.json",
+      "manifest_sha256": "dd77094879f1107343349869529bf419d4b3a0d255da74496185104f3c50f45d",
+      "capture": "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_001.me1cap",
+      "capture_sha256": "72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90",
+      "bytes": 1079496668,
+      "presentation": {
+        "source": "final CB_COLOR0_BASE of draw in captured DCB; format/size from corresponding VideoOut logs",
+        "source_sha256": "c959bcede93c9d0d03020836faae6a9fa92808a07ed69ff3457a9bb71940c172",
+        "flip": 1,
+        "buffer_index": null,
+        "address": 1438777344,
+        "width": 1920,
+        "height": 1080,
+        "pitch": 1920,
+        "pixel_format": 2147483648,
+        "attribute_guest": 50001528
+      }
+    },
+    {
+      "frame": "1686",
+      "manifest": "/home/icasula/e3-t5-f952-20261123/generic-1686-v1/manifest.json",
+      "manifest_sha256": "e6cc4e572c09a19aa0ac7ca4b28a817fbc58fb66e022666e18f37302beda37b2",
+      "capture": "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_1686.me1cap",
+      "capture_sha256": "6062401fa89d769a09d56f332316de177ad32f2fe70891d933de286bc6636809",
+      "bytes": 1557078040,
+      "presentation": {
+        "source": "final CB_COLOR0_BASE of draw in captured DCB; format/size from corresponding VideoOut logs",
+        "source_sha256": "c959bcede93c9d0d03020836faae6a9fa92808a07ed69ff3457a9bb71940c172",
+        "flip": 1686,
+        "buffer_index": null,
+        "address": 1447165952,
+        "width": 1920,
+        "height": 1080,
+        "pitch": 1920,
+        "pixel_format": 2147483648,
+        "attribute_guest": 50001528
+      }
+    }
+  ],
+  "source_hashes": {
+    "tests/t62_ship_color/trace.py": "9286ae3c28d5bcfb43da9b4da09cdb3c6354896cdc7856d567a3fdedae427fb2",
+    "tests/t62_ship_color/raw_invalidation.py": "a1dd242df77610e9ebc6223555f260b98d03f3a3d9aba296d27e89dce0d6a7c0",
+    "tests/t62_ship_color/run.py": "10b426ed5480b985e1d3af4b61e44db40095594169e6ec6215a072ec5be24e29",
+    "tests/t62_ship_color/build.py": "8670aa5073fc3a3446354d193b089715ab9f5f7944abd268c81a9c4708ec0b7b",
+    "tests/t62_ship_color/reference_probe.py": "ead3bc061e482b159b49a3ba37dbbb61a2bccd5becf86107ce42dc0d75e297e4",
+    "tests/t62_ship_color/planes.py": "1d9b12cc244c13ff410cac0d23a6ad463bd72060afd6c3618a40754bd2987aeb",
+    "tests/t62_ship_color/evidence.py": "5ea743abed96315b8eb1655cabb9c0dc910be3cb0a05a6d99d6e8891ce8419c3",
+    "scripts/t8_prepare_overlay.py": "12e07e6bf9647b9457ec13b833aa4e2c86ca6e517900dece27dd69654c07406e",
+    "scripts/t8_dirty_overlay.py": "a22c788c8a70a92da28f853b17980a3481886dbedd7acd93ea6f57673352e4b7",
+    "renderer/switch_videocore/abi/backend.cpp": "41806450a27ef29ec45f783a01d5f9006051bd0307e17cb52bef4009ff8f87f2"
+  },
+  "binaries": {
+    "native/replay-09": "cf42d88a149e04f08242bc15918499a27c0fde19c97912be18ed4adb336b17cf",
+    "replay-planes": "e70044aedacf92129d1d5d60c88a5574a3323775e44750ac97d27805db8f4259",
+    "replay-legacy-mask": "580d2a8135c68666b2eb775ebe931a9727312b7a09fd8d2103c28d04a8edeb7c",
+    "replay-raw-write-invalidation": "f7240f4e7b11f452875b9f9a33b94a120cee4f0e1af536541e27bb10667b2644",
+    "replay-planes-legacy-mask": "66c1c54c2cbd48ab0e8873732bb42bee6fcd1e7784e4bf3a499bf4f78de8c004",
+    "replay-trace": "88459646f328851510e302fa7c1768f93dca0ee60ff931a3075bee1cb4f9fedf"
+  },
+  "upstream_binary": {
+    "path": "/home/icasula/e3-t8b-nodrain-native-20261123/native-replay",
+    "sha256": "e34416c03b71ea01ddf442220ad72d0c42db3193e401780155549c10c599c89a"
+  },
+  "upstream_base": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa",
+  "local_upstream_ref": "b7c0f18bc3189065161074cec46f0e246d66c461",
+  "generated_hashes": {
+    "src/video_core/cache_storage.cpp": "a120d888725610c5e2ebf644082aa00dd0948d3b165f73b22389f191ffb907c7",
+    "src/video_core/page_manager.cpp": "d6739858e33915189fdcf49e71c3bb04375051095e49dfd32eb38d3a44843dcc",
+    "src/video_core/texture_cache/image.cpp": "2fd5cb62fa4d65b5c3081bdb346101372609a3b2bd535ee81615daac5b72e277",
+    "src/video_core/texture_cache/texture_cache.cpp": "57fa454c93b10e7e0ae1f986d1a916e881e766b5584bcd9af892dd528aa4ad2b",
+    "src/video_core/renderer_vulkan/vk_pipeline_cache.cpp": "576d58dcf882e447ce76add7cc23f6366c8a7b7bf518369264621dc2c860b953",
+    "src/video_core/renderer_vulkan/vk_shader_hle.cpp": "fccb0c14a6df4f109fa7235b90e0821378a74ab708cfbd1263bbb1572a4e141b",
+    "src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp": "bb77b9d4bb90c80ed0068fb94761815c3fde8ea58fbcc8c8df6faec4eecb6b71",
+    "src/video_core/renderer_vulkan/vk_instance.cpp": "a370e202cd60d530450cc2f2cbf4b236d8c473f55fa3d5c8075760602a3bd363",
+    "src/video_core/renderer_vulkan/vk_rasterizer.cpp": "f9a66ace6a317eadd77d36dafc24a80407029bfb6ad9f252753d484bde1808d4",
+    "src/video_core/renderer_vulkan/vk_scheduler.cpp": "d6cc57ec46e20ba12568066d3b65ea4ad5493c2eb2eacf5f0e7502085db4047a",
+    "src/video_core/renderer_vulkan/vk_swapchain.cpp": "8ece9c8528c607ac138de45f5ae4cb5c620ec1fa9a6c3c1f0e7e4c00f23e3204",
+    "src/video_core/renderer_vulkan/vk_platform.cpp": "0f4a8ba9f34b05f93bf7c0b824307ff50c6afc9672863d2cf82f2215f65f7b24",
+    "src/video_core/amdgpu/liverpool.cpp": "b312b04c4b9b87420daef4d8a0847e1c6698cf940e225fb070948504bfef0b38",
+    "src/video_core/buffer_cache/buffer_cache.cpp": "1659318458ce9596facb56db540f8686c24a806e1148e3b22c60406dd95a1ece"
+  },
+  "compiler": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-19/bin\n"
+}

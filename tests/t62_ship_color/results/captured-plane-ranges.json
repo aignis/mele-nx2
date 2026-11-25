@@ -1,0 +1,56 @@
+[
+  {
+    "guest": "0x56e3ae00",
+    "bytes": 4700160,
+    "role": "first luma sampled reference",
+    "fully_captured": true,
+    "zeros": 4700160,
+    "sha256": "2095ce1ccb2466dbfc11800544beea7aa85f00e76eb0f346d8a5aeac06878906",
+    "interpretation": "Raw guest bytes; tiled allocation, not a decoded row-major oracle."
+  },
+  {
+    "guest": "0x572b6600",
+    "bytes": 2350080,
+    "role": "first chroma sampled reference",
+    "fully_captured": true,
+    "zeros": 2350080,
+    "sha256": "f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222",
+    "interpretation": "Raw guest bytes; tiled allocation, not a decoded row-major oracle."
+  },
+  {
+    "guest": "0x583a0700",
+    "bytes": 4700160,
+    "role": "intermediate luma",
+    "fully_captured": true,
+    "zeros": 4700160,
+    "sha256": "2095ce1ccb2466dbfc11800544beea7aa85f00e76eb0f346d8a5aeac06878906",
+    "interpretation": "Raw guest bytes; tiled allocation, not a decoded row-major oracle."
+  },
+  {
+    "guest": "0x5881bf00",
+    "bytes": 2350080,
+    "role": "intermediate chroma",
+    "fully_captured": true,
+    "zeros": 2350080,
+    "sha256": "f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222",
+    "interpretation": "Raw guest bytes; tiled allocation, not a decoded row-major oracle."
+  },
+  {
+    "guest": "0x59906000",
+    "bytes": 4700160,
+    "role": "final luma",
+    "fully_captured": true,
+    "zeros": 4700160,
+    "sha256": "2095ce1ccb2466dbfc11800544beea7aa85f00e76eb0f346d8a5aeac06878906",
+    "interpretation": "Raw guest bytes; tiled allocation, not a decoded row-major oracle."
+  },
+  {
+    "guest": "0x59d81800",
+    "bytes": 2350080,
+    "role": "final chroma",
+    "fully_captured": true,
+    "zeros": 2350080,
+    "sha256": "f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222",
+    "interpretation": "Raw guest bytes; tiled allocation, not a decoded row-major oracle."
+  }
+]
