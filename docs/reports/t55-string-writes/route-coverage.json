@@ -1,0 +1,128 @@
+[
+  {
+    "name": "strcpy",
+    "guest_entry": "0x1cf49b0",
+    "import_line": 20,
+    "import_record": "{UINT64_C(0x1cf49b0), UINT64_C(0x259abe8), 538, 0, \"kiZSXIWd9vg\", \"kiZSXIWd9vg#4#2\", \"strcpy\", \"_shim_strcpy\"},",
+    "write_ranges": "[dst, dst+min(strlen(src)+1,GUEST_SIZE-dst)); partial at window end as baseline",
+    "effective_provider": "hle_dispatch_body in runtime/bare/libc_shims.c",
+    "fast_table_provider": null,
+    "routes": [
+      "direct hle_dispatch/frame",
+      "host_shim_hit -> hle_dispatch_frame",
+      "generated AArch64 trampoline -> empty fast-table slot -> host_shim_hit"
+    ]
+  },
+  {
+    "name": "strncpy",
+    "guest_entry": "0x1cf4d80",
+    "import_line": 81,
+    "import_record": "{UINT64_C(0x1cf4d80), UINT64_C(0x259add0), 544, 0, \"6sJWiWSRuqk\", \"6sJWiWSRuqk#4#2\", \"strncpy\", \"_shim_strncpy\"},",
+    "write_ranges": "[dst,dst+count); includes zero padding, no terminator when truncated",
+    "effective_provider": "hle_dispatch_body in runtime/bare/libc_shims.c",
+    "fast_table_provider": null,
+    "routes": [
+      "direct hle_dispatch/frame",
+      "host_shim_hit -> hle_dispatch_frame",
+      "generated AArch64 trampoline -> empty fast-table slot -> host_shim_hit"
+    ]
+  },
+  {
+    "name": "strcat",
+    "guest_entry": "0x1cf49d0",
+    "import_line": 22,
+    "import_record": "{UINT64_C(0x1cf49d0), UINT64_C(0x259abf8), 535, 1, \"Ls4tzzhimqQ\", \"Ls4tzzhimqQ#4#2\", \"strcat\", \"_shim_unresolved_stub\"},",
+    "write_ranges": "[dst+strlen(dst),dst+strlen(dst)+strlen(src)+1)",
+    "effective_provider": "hle_dispatch_body in runtime/bare/libc_shims.c",
+    "fast_table_provider": null,
+    "routes": [
+      "direct hle_dispatch/frame",
+      "host_shim_hit -> hle_dispatch_frame",
+      "generated AArch64 trampoline -> empty fast-table slot -> host_shim_hit"
+    ]
+  },
+  {
+    "name": "strlcpy",
+    "guest_entry": "0x1cf5dd0",
+    "import_line": 342,
+    "import_record": "{UINT64_C(0x1cf5dd0), UINT64_C(0x259b5f8), 540, 1, \"SfQIZcqvvms\", \"SfQIZcqvvms#4#2\", \"strlcpy\", \"_shim_unresolved_stub\"},",
+    "write_ranges": "[dst,dst+min(strlen(src),capacity-1)+1) if capacity and whole capacity valid",
+    "effective_provider": "hle_dispatch_body in runtime/bare/libc_shims.c",
+    "fast_table_provider": null,
+    "routes": [
+      "direct hle_dispatch/frame",
+      "host_shim_hit -> hle_dispatch_frame",
+      "generated AArch64 trampoline -> empty fast-table slot -> host_shim_hit"
+    ]
+  },
+  {
+    "name": "wcscpy",
+    "guest_entry": "0x1cf4920",
+    "import_line": 11,
+    "import_record": "{UINT64_C(0x1cf4920), UINT64_C(0x259aba0), 565, 1, \"FM5NPnLqBc8\", \"FM5NPnLqBc8#4#2\", \"wcscpy\", \"_shim_unresolved_stub\"},",
+    "write_ranges": "[dst,dst+2*(min(source units,dmax-1,smax)+1)); UTF-16 terminator included",
+    "effective_provider": "hle_dispatch_body in runtime/bare/libc_shims.c",
+    "fast_table_provider": null,
+    "routes": [
+      "direct hle_dispatch/frame",
+      "host_shim_hit -> hle_dispatch_frame",
+      "generated AArch64 trampoline -> empty fast-table slot -> host_shim_hit"
+    ]
+  },
+  {
+    "name": "wcsncpy",
+    "guest_entry": "0x1cf4d70",
+    "import_line": 80,
+    "import_record": "{UINT64_C(0x1cf4d70), UINT64_C(0x259adc8), 568, 1, \"0nV21JjYCH8\", \"0nV21JjYCH8#4#2\", \"wcsncpy\", \"_shim_unresolved_stub\"},",
+    "write_ranges": "[dst,dst+2*count); source-end/terminator zero padding preserved",
+    "effective_provider": "hle_dispatch_body in runtime/bare/libc_shims.c",
+    "fast_table_provider": null,
+    "routes": [
+      "direct hle_dispatch/frame",
+      "host_shim_hit -> hle_dispatch_frame",
+      "generated AArch64 trampoline -> empty fast-table slot -> host_shim_hit"
+    ]
+  },
+  {
+    "name": "wcscat",
+    "guest_entry": "0x1cf4e90",
+    "import_line": 98,
+    "import_record": "{UINT64_C(0x1cf4e90), UINT64_C(0x259ae58), 562, 1, \"KZm8HUIX2Rw\", \"KZm8HUIX2Rw#4#2\", \"wcscat\", \"_shim_unresolved_stub\"},",
+    "write_ranges": "append suffix only; min(source units including terminator,dmax-existing,smax)*2 bytes",
+    "effective_provider": "hle_dispatch_body in runtime/bare/libc_shims.c",
+    "fast_table_provider": null,
+    "routes": [
+      "direct hle_dispatch/frame",
+      "host_shim_hit -> hle_dispatch_frame",
+      "generated AArch64 trampoline -> empty fast-table slot -> host_shim_hit"
+    ]
+  },
+  {
+    "name": "strtok_r",
+    "guest_entry": "0x1cf6720",
+    "import_line": 491,
+    "import_record": "{UINT64_C(0x1cf6720), UINT64_C(0x259baa0), 549, 2, \"enqPGLfmVNU\", \"enqPGLfmVNU#4#2\", \"strtok_r\", 0},",
+    "write_ranges": "delimiter: 1 byte when present; then cursor: 8 bytes, including exhausted/empty",
+    "effective_provider": "hle_dispatch_body in runtime/bare/libc_shims.c",
+    "fast_table_provider": null,
+    "routes": [
+      "direct hle_dispatch/frame",
+      "host_shim_hit -> hle_dispatch_frame",
+      "generated AArch64 trampoline -> empty fast-table slot -> host_shim_hit"
+    ]
+  },
+  {
+    "name": "wcstok",
+    "guest_entry": "0x1cf4d30",
+    "import_line": 76,
+    "import_record": "{UINT64_C(0x1cf4d30), UINT64_C(0x259ada8), 572, 2, \"8ngzWNZzFJU\", \"8ngzWNZzFJU#4#2\", \"wcstok\", 0},",
+    "write_ranges": "delimiter: 2 bytes when present; then cursor: 8 bytes, including exhausted/empty",
+    "effective_provider": "hle_dispatch_body in runtime/bare/libc_shims.c",
+    "fast_table_provider": null,
+    "routes": [
+      "direct hle_dispatch/frame",
+      "host_shim_hit -> hle_dispatch_frame",
+      "generated AArch64 trampoline -> empty fast-table slot -> host_shim_hit"
+    ]
+  }
+]

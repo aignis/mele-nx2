@@ -1,0 +1,63 @@
+{
+  "host_writers_complete": false,
+  "assigned_string_tokenizer_writers_closed": true,
+  "pending_in_assigned_scope": [],
+  "remaining": [
+    {
+      "path": "runtime/bare/libc_shims.c",
+      "entries": [
+        "strtol",
+        "strtoll",
+        "strtoull",
+        "_Stoul",
+        "_Stoull",
+        "_WStoul"
+      ],
+      "output": "8-byte end pointer; numeric conversion family outside these nine entries"
+    },
+    {
+      "path": "runtime/bare/libm_shims.c",
+      "entries": [
+        "strtod",
+        "strtof",
+        "wcstod",
+        "frexp/modf/sincos families"
+      ],
+      "output": "conversion end pointers and numeric outputs; platform providers require final inventory"
+    },
+    {
+      "path": "runtime/bare/libc_shims.c",
+      "entries": [
+        "printf/wprintf buffer families",
+        "__cxa_guard_acquire/release/abort",
+        "stream and ctype outputs",
+        "service outputs",
+        "direct memory mapping outputs"
+      ],
+      "output": "other T47/T48 writer families outside this delta"
+    },
+    {
+      "path": "runtime/host",
+      "entries": [
+        "paced PC audio backend"
+      ],
+      "output": "two deferred T50 outputs"
+    },
+    {
+      "path": "final Switch ELF/map",
+      "entries": [
+        "generated shims",
+        "transitive callbacks",
+        "host/asynchronous writers"
+      ],
+      "output": "full inventory and exact provider/link closure still pending"
+    }
+  ],
+  "limitations": [
+    "No new NRO, Horizon/NVK execution, menu or FPS measurement.",
+    "This delta protects writes, not source reads. Valid strings and stable input remain the ABI contract; malformed unterminated scans are not generally repaired.",
+    "Unbounded-copy pre-scans add work; overhead and contention on hardware remain unmeasured.",
+    "Copied output is capped to the reserved plan even if source length changes while waiting. Overlapping copy/concat strings retain no new defined contract.",
+    "The added whole-output check rejects an overflowing strcat destination before publication; invalid/unmapped strings are outside the baseline comparison."
+  ]
+}

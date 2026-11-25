@@ -240,6 +240,14 @@ static uint64_t wmax(uint64_t p) {
     return p < GUEST_SIZE ? (GUEST_SIZE - p) / 2 : 0;
 }
 
+/* Tokenizers publish their cursor after the optional delimiter store. Never
+ * nest the two reservations: their ranges may be disjoint or overlap. */
+static void string_save_cursor(uint64_t save, uint64_t next) {
+    uint64_t token = lift_guest_write_begin(save, 8);
+    *(uint64_t *)(void *)(guest + save) = next;
+    lift_guest_write_end(token);
+}
+
 /* ---- cooperative event queues (P-D44) -------------------------------------------
  * sceKernelCreateEqueue hands out slot handles 0xE000 + i. sceVideoOutAddFlipEvent
  * attaches a flip source to a queue; sceVideoOutSubmitFlip (gnm/gnm_driver.c) calls
@@ -1855,22 +1863,34 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (!gok(rsi, 1) || !gok(rdi, 1)) return 0;
         uint8_t *d = gmem(rdi);
         const uint8_t *s = gmem(rsi);
+        /* Discover the exact bounded write before waiting for readback. String
+         * inputs must remain stable for the call, as for the uninstrumented ABI. */
+        uint64_t n = 0, capacity = GUEST_SIZE - rdi;
+        while (n < capacity && s[n]) n++;
+        uint64_t bytes = n < capacity ? n + 1 : capacity;
+        uint64_t token = lift_guest_write_begin(rdi, bytes);
         uint64_t i = 0;
-        while (s[i]) {
+        while (i < bytes && s[i]) {
             d[i] = s[i];
             i++;
-            if (!gok(rdi + i, 1)) return rdi;
+            if (!gok(rdi + i, 1)) {
+                lift_guest_write_end(token);
+                return rdi;
+            }
         }
-        d[i] = 0;
+        if (i < bytes) d[i] = 0;
+        lift_guest_write_end(token);
         return rdi;
     }
     if (str_eq(name, "strncpy")) {
         if (!gok(rdi, rdx ? rdx : 1) || !gok(rsi, 1)) return 0;
         uint8_t *d = gmem(rdi);
         const uint8_t *s = gmem(rsi);
+        uint64_t token = lift_guest_write_begin(rdi, rdx);
         uint64_t i = 0;
         for (; s[i] && i < rdx; i++) d[i] = s[i];
         for (; i < rdx; i++) d[i] = 0;
+        lift_guest_write_end(token);
         return rdi;
     }
 
@@ -1927,9 +1947,18 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         const uint16_t *s = (const uint16_t *)(void *)(guest + rsi);
         uint64_t i = 0;
         uint64_t lim = cpy ? dmax - 1 : rdx;     /* wcscpy keeps one unit for the terminator */
+        uint64_t units = rdx;
+        if (cpy) {
+            units = 0;
+            while (units < lim && units < smax && s[units]) units++;
+            units++;
+        }
+        uint64_t token = lift_guest_write_begin(rdi, units * 2);
+        if (cpy) lim = units - 1; /* Never grow beyond the reserved plan. */
         for (; i < lim && i < smax && s[i]; i++) d[i] = s[i];
         if (cpy) d[i] = 0;                       /* wcscpy copies the terminator */
         for (; !cpy && i < rdx; i++) d[i] = 0;
+        lift_guest_write_end(token);
         {
             static _Atomic unsigned traced;
             unsigned ticket=atomic_load_explicit(&traced,memory_order_relaxed);
@@ -1987,10 +2016,13 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         const uint16_t *s = (const uint16_t *)(void *)(guest + rsi);
         uint64_t n = 0, i = 0, dmax = wmax(rdi), smax = wmax(rsi);
         while (n < dmax && d[n]) n++;
-        for (; n + i < dmax && i < smax; i++) {   /* copies the terminator when it fits */
-            d[n + i] = s[i];
-            if (!s[i]) break;
+        uint64_t units = 0;
+        while (units < dmax - n && units < smax) {
+            if (!s[units++]) break;
         }
+        uint64_t token = lift_guest_write_begin(rdi + n * 2, units * 2);
+        for (; i < units; i++) d[n + i] = s[i];
+        lift_guest_write_end(token);
         return rdi;
     }
     if (str_eq(name, "wcstok")) {
@@ -2004,11 +2036,16 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
 #define WIS_DELIM(c) ({ int _d = 0; for (int _k = 0; dl[_k]; _k++) if (dl[_k] == (c)) { _d = 1; break; } _d; })
         uint64_t i = 0;
         while (p[i] && WIS_DELIM(p[i])) i++;
-        if (!p[i]) { *(uint64_t *)(void *)(guest + save) = s + i * 2; return 0; }
+        if (!p[i]) { string_save_cursor(save, s + i * 2); return 0; }
         uint64_t start = i;
         while (p[i] && !WIS_DELIM(p[i])) i++;
-        if (p[i]) { p[i] = 0; i++; }
-        *(uint64_t *)(void *)(guest + save) = s + i * 2;
+        if (p[i]) {
+            uint64_t token = lift_guest_write_begin(s + i * 2, 2);
+            p[i] = 0;
+            lift_guest_write_end(token);
+            i++;
+        }
+        string_save_cursor(save, s + i * 2);
 #undef WIS_DELIM
         return s + start * 2;
     }
@@ -2199,7 +2236,15 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         const uint8_t *s = gmem(rsi);
         uint64_t n = 0, i = 0;
         while (d[n]) n++;
-        do { d[n + i] = s[i]; } while (s[i++]);
+        uint64_t bytes = 0;
+        do { bytes++; } while (s[bytes - 1]);
+        if (!gok(rdi + n, bytes)) return rdi;
+        uint64_t token = lift_guest_write_begin(rdi + n, bytes);
+        for (; i < bytes; i++) {
+            d[n + i] = s[i];
+            if (!s[i]) break;
+        }
+        lift_guest_write_end(token);
         return rdi;
     }
     if (str_eq(name, "strlcpy")) {
@@ -2210,8 +2255,10 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (rdx && gok(rdi, rdx)) {
             uint64_t k = n < rdx - 1 ? n : rdx - 1;
             uint8_t *d = gmem(rdi);
+            uint64_t token = lift_guest_write_begin(rdi, k + 1);
             for (uint64_t i = 0; i < k; i++) d[i] = s[i];
             d[k] = 0;
+            lift_guest_write_end(token);
         }
         return n;
     }
@@ -2249,11 +2296,16 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
 #define NIS_DELIM(c) ({ int _d = 0; for (int _k = 0; dl[_k]; _k++) if (dl[_k] == (c)) { _d = 1; break; } _d; })
         uint64_t i = 0;
         while (p[i] && NIS_DELIM(p[i])) i++;
-        if (!p[i]) { *(uint64_t *)(void *)(guest + save) = s + i; return 0; }
+        if (!p[i]) { string_save_cursor(save, s + i); return 0; }
         uint64_t start = i;
         while (p[i] && !NIS_DELIM(p[i])) i++;
-        if (p[i]) { p[i] = 0; i++; }
-        *(uint64_t *)(void *)(guest + save) = s + i;
+        if (p[i]) {
+            uint64_t token = lift_guest_write_begin(s + i, 1);
+            p[i] = 0;
+            lift_guest_write_end(token);
+            i++;
+        }
+        string_save_cursor(save, s + i);
 #undef NIS_DELIM
         return s + start;
     }

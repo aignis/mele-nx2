@@ -1,0 +1,27 @@
+{
+  "base": "afb1e455fbb764ba9bc8a2647091de1b9346f6f9",
+  "effective_entry_count": 9,
+  "fast_registration_names": [
+    "memcpy",
+    "memmove",
+    "memset",
+    "wcscmp",
+    "malloc",
+    "free",
+    "scePthreadGetthreadid",
+    "pthread_getthreadid_np",
+    "sceKernelGetProcessTimeCounter",
+    "realloc",
+    "calloc",
+    "memcmp",
+    "strlen",
+    "wcslen"
+  ],
+  "source_sha256": "4fe778e3841300b12ac3a033b22b8d8e74ce23d6ac457abe608108ea26c310fc",
+  "import_map_path": "/home/icasula/e1-t40-game/artifacts/out/codex-imports/final/import_map.c",
+  "import_map_sha256": "cc73ec6345a358d3653d8382df5287bbd01c0b90655b5847220387cca7986a99",
+  "string_service_locks": false,
+  "nested_reservations": false,
+  "growth_bounds_checked": true,
+  "host_writers_complete": false
+}
