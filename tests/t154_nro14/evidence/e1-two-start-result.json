@@ -1,0 +1,28 @@
+[
+  {
+    "arch": "native",
+    "status": "PASS",
+    "runs": [
+      "/home/icasula/e1-t149-tests-sealed/native/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022",
+      "/home/icasula/e1-t149-tests-sealed/native/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023",
+      "/home/icasula/e1-t149-tests-sealed/native/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000024"
+    ],
+    "same_entropy": true,
+    "normal_runs": 2,
+    "fatal": "SIGABRT after Vulkan failure persisted, actual ring/flush/profile/sample and OOM locks held; diagnostics off",
+    "binary_sha256": "8bc780212de63b0dd853c73ae99eec671770bcd0897edd73abea843c74799e78"
+  },
+  {
+    "arch": "aarch64",
+    "status": "PASS",
+    "runs": [
+      "/home/icasula/e1-t149-tests-sealed/aarch64/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022",
+      "/home/icasula/e1-t149-tests-sealed/aarch64/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023",
+      "/home/icasula/e1-t149-tests-sealed/aarch64/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000024"
+    ],
+    "same_entropy": true,
+    "normal_runs": 2,
+    "fatal": "SIGABRT after Vulkan failure persisted, actual ring/flush/profile/sample and OOM locks held; diagnostics off",
+    "binary_sha256": "2290aecbe81dbb734f82ebae7bdad34faaca64dc23d3f3db015cf7c5b1b01f58"
+  }
+]

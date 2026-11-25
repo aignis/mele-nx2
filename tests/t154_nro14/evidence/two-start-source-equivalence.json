@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "scope": "Reuse E1 same-binary two normal boots and fatal boot for byte-identical session/routing sources; fixture, not Horizon execution of final NRO",
+  "source_files": [
+    {
+      "file": "runtime/switch/source/lift_session.c",
+      "sha256": "c3cc900ff2f2f95283fa07b95071c44c99845255a044f501e198edb1b913be09",
+      "equal": true
+    },
+    {
+      "file": "runtime/switch/source/lift_session.h",
+      "sha256": "a4cd889798cd3d6476069a1d41c37e067dc4eefdfe388484ea8bb19101058b74",
+      "equal": true
+    },
+    {
+      "file": "runtime/switch/source/lift_log_paths.c",
+      "sha256": "c0f9864c17bc3d06d2268706692cc1257ba3850b1c676d9cfc228312518b3b2e",
+      "equal": true
+    },
+    {
+      "file": "tests/t149_run_logs/fixture.c",
+      "sha256": "bc28fe8da92412dca88041a9e8b06b211fb41ac7765d9e47f099a87c31a71512",
+      "equal": true
+    },
+    {
+      "file": "tests/t149_run_logs/run.py",
+      "sha256": "0cc5667910b982e36731848c36fc841d80542031bb005f067bad99f36b5a1cd5",
+      "equal": true
+    },
+    {
+      "file": "runtime/switch/source/lift_nro_io.c",
+      "sha256": "ade51b612c2b2b5f293fd00390de75eb23497ea36ef595c8a07b16bf6ac457b8",
+      "equal": true
+    },
+    {
+      "file": "renderer/switch_videocore/platform.cpp",
+      "sha256": "189827d0e8b3d58d193b79b22e45dd1a2889dce4f6fba6d1f36d6196c8d7e1a2",
+      "equal": true
+    },
+    {
+      "file": "renderer/switch_videocore/diagnostics/t8_oom_diag.cpp",
+      "sha256": "ef4005fdf39d423820295bdb1a630aa93e6b629b9f38f7edc8bf54b1bb10ac31",
+      "equal": true
+    },
+    {
+      "file": "tests/t149_run_logs/failure.cpp",
+      "sha256": "6fa76eacff397d7cbcd8ff26bc282f5b3302e23fe136e2bc901e6b2cee50ee11",
+      "equal": true
+    }
+  ],
+  "result_sha256": "e472bacf42677a0ff3f1ff597bf83e4f3359865c11e9e1d6a04442726b8d1f87",
+  "result_source": "/home/icasula/e1-t149-tests-sealed/result.json",
+  "first_session_long_marker_preserved": true
+}

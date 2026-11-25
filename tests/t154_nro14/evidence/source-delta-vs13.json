@@ -1,0 +1,10 @@
+[
+  "runtime/switch/Makefile.runtime-lift",
+  "runtime/switch/source/crash_report.c",
+  "runtime/switch/source/lift_session.h",
+  "runtime/switch/source/lift_nro_io.c",
+  "runtime/switch/source/runtime_lift.c",
+  "runtime/switch/source/lift_session.c",
+  "renderer/switch_videocore/platform.cpp",
+  "renderer/switch_videocore/diagnostics/t8_oom_diag.cpp"
+]

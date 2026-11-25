@@ -1,0 +1,28 @@
+{
+  "task": "T154",
+  "status": "READY_FOR_FTP",
+  "target": "14-ME1-13-run-logs",
+  "branch": "e2/t150-nro14",
+  "base": "f5e12abc7eff12d49e448d872f2f0caa66a77944",
+  "composition13": "a3e8d2f2312b851d64322d2a1edbcff89c2c708f",
+  "logs_commit": "2c5b7b8bef72b926db27e8c645dc3def5ce77ee7",
+  "nro": {
+    "path": "/home/icasula/e2-t150-nro14/dist/14-ME1-13-run-logs.nro",
+    "bytes": 182009912,
+    "sha256": "edeb8931ea1c704e7638f4e7c4c7cde94c4f7a1fe7aa47db218c2dfb1abe05c8"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t150-nro14/runtime/switch/build-14-ME1-13-run-logs/14-ME1-13-run-logs-nx2.elf",
+    "sha256": "d9c2a1be8598776f3623f333bc3f639893c32913b6fe12877b2270cd415a5dda"
+  },
+  "gates": {
+    "check_nro": "PASS",
+    "isa": "PASS",
+    "linked_run_logs": "PASS",
+    "two_starts": "Reused E1 byte-identical session/routing sources; fixture PASS both native and AArch64"
+  },
+  "scope": "Diagnostic build; no new five-seed bank by decision646; no console validation claimed",
+  "original13_preserved": true,
+  "build_id": "943ca22f7f504607b396adb9fb83db24",
+  "preserved13_sha256": "bcccd49c8213209b66ed5cd8c507f7f97d41c60673b47658b6a127ea7821cda5"
+}
