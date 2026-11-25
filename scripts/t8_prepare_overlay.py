@@ -524,6 +524,6 @@ shutil.copy2(project/'runtime/switch/source/lift_vc_profile.h',inc/'lift_vc_prof
 
 shutil.copy2(project/'renderer/switch_videocore/include/t8_shutdown_guard.h',inc/'t8_shutdown_guard.h')
 
-# T27 completion policy and synchronous guest writebacks.
-from t27_submit_overlay import generate as generate_t27
-generate_t27(root,u,project)
+# T118/T106: apply graphical corrections after the complete09 overlay.
+from t106_graphics_overlay import generate as generate_t106
+generate_t106(root,u,project)

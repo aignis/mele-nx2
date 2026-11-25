@@ -1,0 +1,15 @@
+from pathlib import Path
+import json,subprocess,sys,shutil
+bank=Path(sys.argv[1]);bank.mkdir(exist_ok=True);base=Path('/home/icasula/e3-t62-bank-20261125c');s=(base/'src/video_core/buffer_cache/buffer_cache.cpp').read_text()
+s='#include <cstdio>\nstatic bool t106_watch(unsigned long long a,unsigned long long n){return a<0x59ff50a0ULL && 0x59fbf400ULL<a+n;}\n'+s
+needle='    boost::container::small_vector<vk::BufferCopy, 4> copies;'
+extra='    if(t106_watch(device_addr,size))std::fprintf(stderr,"T106_SYNC buffer=%p base=%llx size=%llu req=%llx n=%u write=%u formatted=%u CPU=%u GPU=%u\\n",(void*)(VkBuffer)buffer.Handle(),(unsigned long long)buffer.CpuAddr(),(unsigned long long)buffer.SizeBytes(),(unsigned long long)device_addr,size,is_written,is_texel_buffer,memory_tracker->IsRegionCpuModified(device_addr,size),memory_tracker->IsRegionGpuModified(device_addr,size));\n'
+assert s.count(needle)==2;s=s.replace(needle,extra+needle)
+needle='    auto& new_buffer = slot_buffers[new_buffer_id];';extra='\n    if(t106_watch(new_buffer.CpuAddr(),new_buffer.SizeBytes()))std::fprintf(stderr,"T106_NEW id=%u handle=%p base=%llx n=%llu overlaps=%zu\\n",new_buffer_id.index,(void*)(VkBuffer)new_buffer.Handle(),(unsigned long long)new_buffer.CpuAddr(),(unsigned long long)new_buffer.SizeBytes(),overlap.ids.size());\n';assert s.count(needle)==2;s=s.replace(needle,needle+extra)
+needle='void BufferCache::DeleteBuffer(BufferId buffer_id) {\n    Buffer& buffer = slot_buffers[buffer_id];';extra='\n    if(t106_watch(buffer.CpuAddr(),buffer.SizeBytes()))std::fprintf(stderr,"T106_DELETE id=%u handle=%p base=%llx n=%llu\\n",buffer_id.index,(void*)(VkBuffer)buffer.Handle(),(unsigned long long)buffer.CpuAddr(),(unsigned long long)buffer.SizeBytes());\n';assert s.count(needle)==2;s=s.replace(needle,needle+extra)
+needle='            memory->CopySparseMemory(device_addr, src_pointer, copy.size);';extra='\n            if(t106_watch(device_addr,copy.size))std::fprintf(stderr,"T106_UPLOAD buffer=%p guest=%llx bytes=%llu\\n",(void*)(VkBuffer)buffer.Handle(),(unsigned long long)device_addr,(unsigned long long)copy.size);\n';assert s.count(needle)==4;s=s.replace(needle,needle+extra)
+(bank/'buffer_cache.cpp').write_text(s);d=json.loads((base/'commands.json').read_text());cc=next(x['command'].copy() for x in d if '-c' in x.get('command',[]) and 'buffer_cache.cpp' in x['command'][x['command'].index('-c')+1]);cc[cc.index('-c')+1]=str(bank/'buffer_cache.cpp');cc[cc.index('-o')+1]=str(bank/'buffer.o')
+link=json.loads(Path('/home/icasula/e3-t106-d10-queued/commands.json').read_text())[-1].copy();link=[str(bank/'buffer.o') if x==str(base/'native/buffer.o') else x for x in link];link[link.index('-o')+1]=str(bank/'replay')
+for label,c in [('compile',cc),('link',link)]:
+ with (bank/(label+'.log')).open('w') as f:subprocess.run(c,cwd='/home/icasula/e3-t5-f952-20261123/build',stdout=f,stderr=f,check=True)
+shutil.copy2('/home/icasula/e3-t106-d10/d10-original.spv',bank/'d10-original.spv');(bank/'commands.json').write_text(json.dumps([cc,link],indent=2))

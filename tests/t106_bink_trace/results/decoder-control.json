@@ -1,0 +1,6 @@
+{
+  "exact2_sha256": "0c76bf001cb1107a6c4f33fe86f8263b3cf72d445e319293b402806897e14e68",
+  "bytes": 13996800,
+  "identical_to_T80": true,
+  "original_log_summary": "frame=1 width=2880 height=1620 pts=0 strides=2944,1472,1472\nframe=2 width=2880 height=1620 pts=1 strides=2944,1472,1472\nvideo_packets=2 frames=2\n"
+}
