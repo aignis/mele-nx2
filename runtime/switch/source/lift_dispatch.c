@@ -1,4 +1,5 @@
 #include "lift_videocore_invalidate.h"
+#include "lift_guest_write.h"
 #ifdef LIFT_VIDEOCORE
 #include "lift_videocore_bridge.h"
 #endif
@@ -312,11 +313,19 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
          * walking the name chains of heap/videoout/equeue/libm/libc first */
         uint64_t d = A[5], n = A[3];
         if (d >= LIFT_GUEST_SIZE || n > LIFT_GUEST_SIZE - d) call->result.value = 0;
-        else if (fl & F_MEMSET) { memset(guest + d, (int)(uint8_t)A[4], (size_t)n); call->result.value = d; }
+        else if (fl & F_MEMSET) {
+            uint64_t token=lift_guest_write_begin(d,n);
+            memset(guest+d,(int)(uint8_t)A[4],(size_t)n);
+            lift_guest_write_end(token);call->result.value=d;
+        }
         else {
             uint64_t sr = A[4];
             if (sr >= LIFT_GUEST_SIZE || n > LIFT_GUEST_SIZE - sr) call->result.value = 0;
-            else { memmove(guest + d, guest + sr, (size_t)n); call->result.value = d; }
+            else {
+                uint64_t token=lift_guest_write_begin(d,n);
+                memmove(guest+d,guest+sr,(size_t)n);
+                lift_guest_write_end(token);call->result.value=d;
+            }
         }
     } else
     {   /* libSceVideoOut + sceGnmInsertWaitFlipDone (lift_videoout.c) and the kernel equeues /

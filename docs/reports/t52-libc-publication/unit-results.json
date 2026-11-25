@@ -1,0 +1,1593 @@
+[
+  {
+    "name": "host-candidate-libc-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-c",
+      "/home/icasula/e1-t52-evidence/unit-final/candidate-libc.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate-libc.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-fast-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-c",
+      "/home/icasula/e1-t52-evidence/unit-final/candidate-fast.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate-fast.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-dispatch-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-c",
+      "/home/icasula/e1-t52-evidence/unit-final/candidate-dispatch.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate-dispatch.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-link",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-static",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/contract.c",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/support.c",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/cases.c",
+      "/home/icasula/e1-t52-libc-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate-libc.o",
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate-fast.o",
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate-dispatch.o",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-fast",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "fast"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-outer",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "outer"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-candidate-bare",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "bare"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-fast-memcpy-zero",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "fast",
+      "memcpy-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-fast-memcpy-max",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "fast",
+      "memcpy-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-fast-memcpy-held",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "fast",
+      "memcpy-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-fast-memmove-zero",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "fast",
+      "memmove-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-fast-memmove-max",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "fast",
+      "memmove-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-fast-memmove-held",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "fast",
+      "memmove-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-fast-memset-zero",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "fast",
+      "memset-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-fast-memset-max",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "fast",
+      "memset-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-fast-memset-held",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "fast",
+      "memset-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-outer-memcpy-zero",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "outer",
+      "memcpy-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-outer-memcpy-max",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "outer",
+      "memcpy-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-outer-memcpy-held",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "outer",
+      "memcpy-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-outer-memmove-zero",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "outer",
+      "memmove-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-outer-memmove-max",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "outer",
+      "memmove-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-outer-memmove-held",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "outer",
+      "memmove-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-outer-memset-zero",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "outer",
+      "memset-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-outer-memset-max",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "outer",
+      "memset-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-outer-memset-held",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "outer",
+      "memset-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-bare-memcpy-zero",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "bare",
+      "memcpy-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-bare-memcpy-max",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "bare",
+      "memcpy-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-bare-memcpy-held",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "bare",
+      "memcpy-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-bare-memmove-zero",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "bare",
+      "memmove-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-bare-memmove-max",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "bare",
+      "memmove-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-bare-memmove-held",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "bare",
+      "memmove-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-bare-memset-zero",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "bare",
+      "memset-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-bare-memset-max",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "bare",
+      "memset-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-bare-memset-held",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-candidate",
+      "bare",
+      "memset-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "host-baseline-libc-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-c",
+      "/home/icasula/e1-t52-evidence/unit-final/baseline-libc.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/host-baseline-libc.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-fast-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-c",
+      "/home/icasula/e1-t52-evidence/unit-final/baseline-fast.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/host-baseline-fast.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-dispatch-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-c",
+      "/home/icasula/e1-t52-evidence/unit-final/baseline-dispatch.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/host-baseline-dispatch.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-link",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-DT52_BASELINE",
+      "-static",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/contract.c",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/support.c",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/cases.c",
+      "/home/icasula/e1-t52-libc-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t52-evidence/unit-final/host-baseline-libc.o",
+      "/home/icasula/e1-t52-evidence/unit-final/host-baseline-fast.o",
+      "/home/icasula/e1-t52-evidence/unit-final/host-baseline-dispatch.o",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/host-baseline"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-fast",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-baseline",
+      "fast"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-outer",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-baseline",
+      "outer"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "host-baseline-bare",
+    "command": [
+      "/home/icasula/e1-t52-evidence/unit-final/host-baseline",
+      "bare"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-libc-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-c",
+      "/home/icasula/e1-t52-evidence/unit-final/candidate-libc.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate-libc.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-fast-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-c",
+      "/home/icasula/e1-t52-evidence/unit-final/candidate-fast.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate-fast.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-dispatch-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-c",
+      "/home/icasula/e1-t52-evidence/unit-final/candidate-dispatch.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate-dispatch.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-link",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-static",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/contract.c",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/support.c",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/cases.c",
+      "/home/icasula/e1-t52-libc-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/trampoline.c",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/context.S",
+      "/home/icasula/e1-t52-libc-publication/tests/e2_fast_libc/trampoline_test.S",
+      "/home/icasula/e1-t52-evidence/unit-final/trampoline.S",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate-libc.o",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate-fast.o",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate-dispatch.o",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-fast",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-outer",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-bare",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "bare"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-fast-plt",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast-plt"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-candidate-outer-plt",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer-plt"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-fast-memcpy-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast",
+      "memcpy-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-memcpy-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast",
+      "memcpy-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-memcpy-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast",
+      "memcpy-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-memmove-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast",
+      "memmove-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-memmove-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast",
+      "memmove-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-memmove-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast",
+      "memmove-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-memset-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast",
+      "memset-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-memset-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast",
+      "memset-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-memset-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast",
+      "memset-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-memcpy-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer",
+      "memcpy-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-memcpy-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer",
+      "memcpy-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-memcpy-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer",
+      "memcpy-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-memmove-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer",
+      "memmove-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-memmove-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer",
+      "memmove-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-memmove-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer",
+      "memmove-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-memset-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer",
+      "memset-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-memset-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer",
+      "memset-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-memset-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer",
+      "memset-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-bare-memcpy-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "bare",
+      "memcpy-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-bare-memcpy-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "bare",
+      "memcpy-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-bare-memcpy-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "bare",
+      "memcpy-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-bare-memmove-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "bare",
+      "memmove-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-bare-memmove-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "bare",
+      "memmove-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-bare-memmove-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "bare",
+      "memmove-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-bare-memset-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "bare",
+      "memset-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-bare-memset-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "bare",
+      "memset-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-bare-memset-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "bare",
+      "memset-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-plt-memcpy-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast-plt",
+      "memcpy-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-plt-memcpy-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast-plt",
+      "memcpy-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-plt-memcpy-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast-plt",
+      "memcpy-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-plt-memmove-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast-plt",
+      "memmove-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-plt-memmove-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast-plt",
+      "memmove-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-plt-memmove-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast-plt",
+      "memmove-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-plt-memset-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast-plt",
+      "memset-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-plt-memset-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast-plt",
+      "memset-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-fast-plt-memset-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "fast-plt",
+      "memset-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-plt-memcpy-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer-plt",
+      "memcpy-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-plt-memcpy-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer-plt",
+      "memcpy-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-plt-memcpy-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer-plt",
+      "memcpy-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-plt-memmove-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer-plt",
+      "memmove-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-plt-memmove-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer-plt",
+      "memmove-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-plt-memmove-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer-plt",
+      "memmove-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-plt-memset-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer-plt",
+      "memset-64",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-plt-memset-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer-plt",
+      "memset-64",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-outer-plt-memset-held",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-candidate",
+      "outer-plt",
+      "memset-64",
+      "held"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "name": "aarch64-baseline-libc-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-c",
+      "/home/icasula/e1-t52-evidence/unit-final/baseline-libc.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-baseline-libc.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-fast-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-c",
+      "/home/icasula/e1-t52-evidence/unit-final/baseline-fast.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-baseline-fast.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-dispatch-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-c",
+      "/home/icasula/e1-t52-evidence/unit-final/baseline-dispatch.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-baseline-dispatch.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-link",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fshort-wchar",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/bare",
+      "-I/home/icasula/e1-t52-libc-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication",
+      "-DT52_BASELINE",
+      "-static",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/contract.c",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/support.c",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/cases.c",
+      "/home/icasula/e1-t52-libc-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/trampoline.c",
+      "/home/icasula/e1-t52-libc-publication/tests/t52_libc_publication/context.S",
+      "/home/icasula/e1-t52-libc-publication/tests/e2_fast_libc/trampoline_test.S",
+      "/home/icasula/e1-t52-evidence/unit-final/trampoline.S",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-baseline-libc.o",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-baseline-fast.o",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-baseline-dispatch.o",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-baseline"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-fast",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-baseline",
+      "fast"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-outer",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-baseline",
+      "outer"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-bare",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-baseline",
+      "bare"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-fast-plt",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-baseline",
+      "fast-plt"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "name": "aarch64-baseline-outer-plt",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/unit-final/aarch64-baseline",
+      "outer-plt"
+    ],
+    "rc": 0,
+    "expected": 0
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "runtime/bare/libc_shims.c": "e0057140bc9005d1dd98998d6de96c61a7b402eb402852aa9edd625b90b174b9",
+  "runtime/host/Makefile": "a783630147bbee2e70927490f5a2f5428eaacbc57969c01ff6458e01783a0df9",
+  "runtime/switch/Makefile.runtime-lift": "6c2e15dec62ee93b4f80f009a3a9e804e4fa321204f7cb6263bb98d0522c2f6e",
+  "runtime/switch/source/lift_dispatch.c": "f2d0e4263360c7e697efe22f1bd22fb4145efa5dd283eb36c2ddf2dde68a3193",
+  "runtime/switch/source/lift_fast_libc.c": "9a22bfa81bf40bc0062e14b2ddc26baba9e0a66fe712739df2c487dce6b59949",
+  "runtime/switch/source/lift_guest_write.h": "0be84aa5514cfccc30ed6860ac295558479e58d7947109f37f9181d805261c68",
+  "tests/t52_libc_publication/support.c": "747fdb451f11e84cba1f803474878b0da1b654336b561c5df043c98411cc5fe4",
+  "tests/t52_libc_publication/vulkan_support.inc": "917313f5e385e956d3bb5da58c8ab5850e5c2d3e0ef1e47c07ecc1ac9a7a1644",
+  "tests/t52_libc_publication/cases.h": "ed415d43993ba89f0bee4fb9e9e624cd005c74db8eb3f3f8d41c0e05df3ffd57",
+  "tests/t52_libc_publication/trampoline.c": "63de595528ca5d2e7486a086fef5f02fba0352f20eaaa8c33707dc8bec1b2145",
+  "tests/t52_libc_publication/prepare.py": "0799f74c289edeed0f3db02c965380153a28c65500a9ca5c14ed19e1ec23fd14",
+  "tests/t52_libc_publication/contract.c": "387767d83c2828a9bf4660144eb1367fbae5b2835401548d7aa83a153e3960ff",
+  "tests/t52_libc_publication/context.S": "1064f3945a1a8e0868a6c697159dd6da68ca06d06390d973c3f72e005a42692c",
+  "tests/t52_libc_publication/run.py": "4ae5b4641239f25fae48e19977c07cf5d9312da711b61c13b44b460827820e17",
+  "tests/t52_libc_publication/cases.c": "6a9c902c53f54d6ff1a3cc3505a86dea3709c8a6160e073de4b236eed360a2d3",
+  "tests/t52_libc_publication/build_vulkan.py": "925bab2912125db4484ede70cdeb3ebd3195a92cbcdfb82a095aa69dd8970435",
+  "tests/t52_libc_publication/check_sdk.py": "a1a1d1fd274d97e9ce24c23b88e89468076f9960be3a3ba588517e231d200c13"
+}

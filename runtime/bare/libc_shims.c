@@ -12,6 +12,7 @@
 #include <stdatomic.h>
 #include <string.h>
 #include "hle_call.h"
+#include "../switch/source/lift_guest_write.h"
 #ifdef LIFT_GUEST_STORE_LEASE
 #include <stdlib.h>
 #include "../switch/source/lift_vc_memory_lease.h"
@@ -1604,13 +1605,15 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         { extern void me1_heapwatch_memcpy(uint64_t, uint64_t, uint64_t);
           me1_heapwatch_memcpy(rdi, rdx, gok(a[7], 8) ? *(uint64_t *)(void *)(guest + a[7]) : 0); }
 #endif
+        uint64_t token=lift_guest_write_begin(rdi,rdx);
         const uint8_t *s = gmem(rsi);
         uint8_t *d = gmem(rdi);
         for (uint64_t i = 0; i < rdx; i++) d[i] = s[i];
-        return rdi;
+        lift_guest_write_end(token);return rdi;
     }
     if (str_eq(name, "memmove")) {
         if (!gok(rdi, rdx) || !gok(rsi, rdx)) return 0;
+        uint64_t token=lift_guest_write_begin(rdi,rdx);
         const uint8_t *s = gmem(rsi);
         uint8_t *d = gmem(rdi);
         if (d < s) {                       /* copy forward */
@@ -1618,13 +1621,14 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         } else if (d > s) {                /* overlap with dest ahead: copy backwards */
             for (uint64_t i = rdx; i > 0; i--) d[i - 1] = s[i - 1];
         }
-        return rdi;
+        lift_guest_write_end(token);return rdi;
     }
     if (str_eq(name, "memset")) {
         if (!gok(rdi, rdx)) return 0;
+        uint64_t token=lift_guest_write_begin(rdi,rdx);
         uint8_t *d = gmem(rdi);
         for (uint64_t i = 0; i < rdx; i++) d[i] = (uint8_t)rsi;
-        return rdi;
+        lift_guest_write_end(token);return rdi;
     }
     if (str_eq(name, "memcmp")) {
         if (!gok(rdi, rdx) || !gok(rsi, rdx)) return 0;

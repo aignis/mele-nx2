@@ -1,0 +1,920 @@
+[
+  {
+    "name": "candidate-fast-memcpy-1",
+    "route": "fast",
+    "case": "memcpy-1",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64",
+    "expected_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64"
+  },
+  {
+    "name": "candidate-fast-memcpy-64",
+    "route": "fast",
+    "case": "memcpy-64",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f",
+    "expected_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f"
+  },
+  {
+    "name": "candidate-fast-memcpy-large",
+    "route": "fast",
+    "case": "memcpy-large",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4",
+    "expected_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4"
+  },
+  {
+    "name": "candidate-fast-memcpy-zero",
+    "route": "fast",
+    "case": "memcpy-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "candidate-fast-memmove-1",
+    "route": "fast",
+    "case": "memmove-1",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64",
+    "expected_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64"
+  },
+  {
+    "name": "candidate-fast-memmove-64",
+    "route": "fast",
+    "case": "memmove-64",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f",
+    "expected_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f"
+  },
+  {
+    "name": "candidate-fast-memmove-large",
+    "route": "fast",
+    "case": "memmove-large",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4",
+    "expected_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4"
+  },
+  {
+    "name": "candidate-fast-memmove-zero",
+    "route": "fast",
+    "case": "memmove-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "candidate-fast-memset-1",
+    "route": "fast",
+    "case": "memset-1",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d7dc3a96bc24b13ddf3efcaf33eeb74f58d370c8d684e53195bf9f74e3e25075",
+    "expected_sha256": "d7dc3a96bc24b13ddf3efcaf33eeb74f58d370c8d684e53195bf9f74e3e25075"
+  },
+  {
+    "name": "candidate-fast-memset-64",
+    "route": "fast",
+    "case": "memset-64",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "97ddc125722c188ec6f8cf3001fa5db1f0687b043541d64a2f5934549eb77012",
+    "expected_sha256": "97ddc125722c188ec6f8cf3001fa5db1f0687b043541d64a2f5934549eb77012"
+  },
+  {
+    "name": "candidate-fast-memset-large",
+    "route": "fast",
+    "case": "memset-large",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "598106b2f1af09d0878e0bfdda78b59632645267108aab7a36acb000894a6aa9",
+    "expected_sha256": "598106b2f1af09d0878e0bfdda78b59632645267108aab7a36acb000894a6aa9"
+  },
+  {
+    "name": "candidate-fast-memset-zero",
+    "route": "fast",
+    "case": "memset-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "candidate-fast-memcpy-forward",
+    "route": "fast",
+    "case": "memcpy-forward",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c",
+    "expected_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c"
+  },
+  {
+    "name": "candidate-fast-memcpy-backward",
+    "route": "fast",
+    "case": "memcpy-backward",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764",
+    "expected_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764"
+  },
+  {
+    "name": "candidate-fast-memmove-forward",
+    "route": "fast",
+    "case": "memmove-forward",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c",
+    "expected_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c"
+  },
+  {
+    "name": "candidate-fast-memmove-backward",
+    "route": "fast",
+    "case": "memmove-backward",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764",
+    "expected_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764"
+  },
+  {
+    "name": "candidate-fast-memmove-self",
+    "route": "fast",
+    "case": "memmove-self",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d8336d33268e1667519431b7a8dbea2311b36d223eacf4dac6321f16b7f80f40",
+    "expected_sha256": "d8336d33268e1667519431b7a8dbea2311b36d223eacf4dac6321f16b7f80f40"
+  },
+  {
+    "name": "candidate-outer-memcpy-1",
+    "route": "outer",
+    "case": "memcpy-1",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64",
+    "expected_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64"
+  },
+  {
+    "name": "candidate-outer-memcpy-64",
+    "route": "outer",
+    "case": "memcpy-64",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f",
+    "expected_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f"
+  },
+  {
+    "name": "candidate-outer-memcpy-large",
+    "route": "outer",
+    "case": "memcpy-large",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4",
+    "expected_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4"
+  },
+  {
+    "name": "candidate-outer-memcpy-zero",
+    "route": "outer",
+    "case": "memcpy-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "candidate-outer-memmove-1",
+    "route": "outer",
+    "case": "memmove-1",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64",
+    "expected_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64"
+  },
+  {
+    "name": "candidate-outer-memmove-64",
+    "route": "outer",
+    "case": "memmove-64",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f",
+    "expected_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f"
+  },
+  {
+    "name": "candidate-outer-memmove-large",
+    "route": "outer",
+    "case": "memmove-large",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4",
+    "expected_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4"
+  },
+  {
+    "name": "candidate-outer-memmove-zero",
+    "route": "outer",
+    "case": "memmove-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "candidate-outer-memset-1",
+    "route": "outer",
+    "case": "memset-1",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d7dc3a96bc24b13ddf3efcaf33eeb74f58d370c8d684e53195bf9f74e3e25075",
+    "expected_sha256": "d7dc3a96bc24b13ddf3efcaf33eeb74f58d370c8d684e53195bf9f74e3e25075"
+  },
+  {
+    "name": "candidate-outer-memset-64",
+    "route": "outer",
+    "case": "memset-64",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "97ddc125722c188ec6f8cf3001fa5db1f0687b043541d64a2f5934549eb77012",
+    "expected_sha256": "97ddc125722c188ec6f8cf3001fa5db1f0687b043541d64a2f5934549eb77012"
+  },
+  {
+    "name": "candidate-outer-memset-large",
+    "route": "outer",
+    "case": "memset-large",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "598106b2f1af09d0878e0bfdda78b59632645267108aab7a36acb000894a6aa9",
+    "expected_sha256": "598106b2f1af09d0878e0bfdda78b59632645267108aab7a36acb000894a6aa9"
+  },
+  {
+    "name": "candidate-outer-memset-zero",
+    "route": "outer",
+    "case": "memset-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "candidate-outer-memcpy-forward",
+    "route": "outer",
+    "case": "memcpy-forward",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c",
+    "expected_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c"
+  },
+  {
+    "name": "candidate-outer-memcpy-backward",
+    "route": "outer",
+    "case": "memcpy-backward",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764",
+    "expected_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764"
+  },
+  {
+    "name": "candidate-outer-memmove-forward",
+    "route": "outer",
+    "case": "memmove-forward",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c",
+    "expected_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c"
+  },
+  {
+    "name": "candidate-outer-memmove-backward",
+    "route": "outer",
+    "case": "memmove-backward",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764",
+    "expected_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764"
+  },
+  {
+    "name": "candidate-outer-memmove-self",
+    "route": "outer",
+    "case": "memmove-self",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d8336d33268e1667519431b7a8dbea2311b36d223eacf4dac6321f16b7f80f40",
+    "expected_sha256": "d8336d33268e1667519431b7a8dbea2311b36d223eacf4dac6321f16b7f80f40"
+  },
+  {
+    "name": "candidate-bare-memcpy-1",
+    "route": "bare",
+    "case": "memcpy-1",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64",
+    "expected_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64"
+  },
+  {
+    "name": "candidate-bare-memcpy-64",
+    "route": "bare",
+    "case": "memcpy-64",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f",
+    "expected_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f"
+  },
+  {
+    "name": "candidate-bare-memcpy-large",
+    "route": "bare",
+    "case": "memcpy-large",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4",
+    "expected_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4"
+  },
+  {
+    "name": "candidate-bare-memcpy-zero",
+    "route": "bare",
+    "case": "memcpy-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "candidate-bare-memmove-1",
+    "route": "bare",
+    "case": "memmove-1",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64",
+    "expected_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64"
+  },
+  {
+    "name": "candidate-bare-memmove-64",
+    "route": "bare",
+    "case": "memmove-64",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f",
+    "expected_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f"
+  },
+  {
+    "name": "candidate-bare-memmove-large",
+    "route": "bare",
+    "case": "memmove-large",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4",
+    "expected_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4"
+  },
+  {
+    "name": "candidate-bare-memmove-zero",
+    "route": "bare",
+    "case": "memmove-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "candidate-bare-memset-1",
+    "route": "bare",
+    "case": "memset-1",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d7dc3a96bc24b13ddf3efcaf33eeb74f58d370c8d684e53195bf9f74e3e25075",
+    "expected_sha256": "d7dc3a96bc24b13ddf3efcaf33eeb74f58d370c8d684e53195bf9f74e3e25075"
+  },
+  {
+    "name": "candidate-bare-memset-64",
+    "route": "bare",
+    "case": "memset-64",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "97ddc125722c188ec6f8cf3001fa5db1f0687b043541d64a2f5934549eb77012",
+    "expected_sha256": "97ddc125722c188ec6f8cf3001fa5db1f0687b043541d64a2f5934549eb77012"
+  },
+  {
+    "name": "candidate-bare-memset-large",
+    "route": "bare",
+    "case": "memset-large",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "598106b2f1af09d0878e0bfdda78b59632645267108aab7a36acb000894a6aa9",
+    "expected_sha256": "598106b2f1af09d0878e0bfdda78b59632645267108aab7a36acb000894a6aa9"
+  },
+  {
+    "name": "candidate-bare-memset-zero",
+    "route": "bare",
+    "case": "memset-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "candidate-bare-memcpy-forward",
+    "route": "bare",
+    "case": "memcpy-forward",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c",
+    "expected_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c"
+  },
+  {
+    "name": "candidate-bare-memcpy-backward",
+    "route": "bare",
+    "case": "memcpy-backward",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "09079eaed494b4ffb0335a7f7bfd485e01096c697fcf4c6ab6c61e7b1cbc4a58",
+    "expected_sha256": "09079eaed494b4ffb0335a7f7bfd485e01096c697fcf4c6ab6c61e7b1cbc4a58"
+  },
+  {
+    "name": "candidate-bare-memmove-forward",
+    "route": "bare",
+    "case": "memmove-forward",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c",
+    "expected_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c"
+  },
+  {
+    "name": "candidate-bare-memmove-backward",
+    "route": "bare",
+    "case": "memmove-backward",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764",
+    "expected_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764"
+  },
+  {
+    "name": "candidate-bare-memmove-self",
+    "route": "bare",
+    "case": "memmove-self",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d8336d33268e1667519431b7a8dbea2311b36d223eacf4dac6321f16b7f80f40",
+    "expected_sha256": "d8336d33268e1667519431b7a8dbea2311b36d223eacf4dac6321f16b7f80f40"
+  },
+  {
+    "name": "baseline-fast-memcpy-1",
+    "route": "fast",
+    "case": "memcpy-1",
+    "exit": 42,
+    "mismatching_bytes": 1,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64"
+  },
+  {
+    "name": "baseline-fast-memcpy-64",
+    "route": "fast",
+    "case": "memcpy-64",
+    "exit": 42,
+    "mismatching_bytes": 64,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f"
+  },
+  {
+    "name": "baseline-fast-memcpy-large",
+    "route": "fast",
+    "case": "memcpy-large",
+    "exit": 42,
+    "mismatching_bytes": 8190,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4"
+  },
+  {
+    "name": "baseline-fast-memcpy-zero",
+    "route": "fast",
+    "case": "memcpy-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "baseline-fast-memmove-1",
+    "route": "fast",
+    "case": "memmove-1",
+    "exit": 42,
+    "mismatching_bytes": 1,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64"
+  },
+  {
+    "name": "baseline-fast-memmove-64",
+    "route": "fast",
+    "case": "memmove-64",
+    "exit": 42,
+    "mismatching_bytes": 64,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f"
+  },
+  {
+    "name": "baseline-fast-memmove-large",
+    "route": "fast",
+    "case": "memmove-large",
+    "exit": 42,
+    "mismatching_bytes": 8190,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4"
+  },
+  {
+    "name": "baseline-fast-memmove-zero",
+    "route": "fast",
+    "case": "memmove-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "baseline-fast-memset-1",
+    "route": "fast",
+    "case": "memset-1",
+    "exit": 42,
+    "mismatching_bytes": 1,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "d7dc3a96bc24b13ddf3efcaf33eeb74f58d370c8d684e53195bf9f74e3e25075"
+  },
+  {
+    "name": "baseline-fast-memset-64",
+    "route": "fast",
+    "case": "memset-64",
+    "exit": 42,
+    "mismatching_bytes": 64,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "97ddc125722c188ec6f8cf3001fa5db1f0687b043541d64a2f5934549eb77012"
+  },
+  {
+    "name": "baseline-fast-memset-large",
+    "route": "fast",
+    "case": "memset-large",
+    "exit": 42,
+    "mismatching_bytes": 8190,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "598106b2f1af09d0878e0bfdda78b59632645267108aab7a36acb000894a6aa9"
+  },
+  {
+    "name": "baseline-fast-memset-zero",
+    "route": "fast",
+    "case": "memset-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "baseline-fast-memcpy-forward",
+    "route": "fast",
+    "case": "memcpy-forward",
+    "exit": 42,
+    "mismatching_bytes": 12,
+    "final_sha256": "14db31cb2e9e9d30f989b4cb381a8ebb7b4c4f8fd24b5a939561eb8236834c51",
+    "expected_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c"
+  },
+  {
+    "name": "baseline-fast-memcpy-backward",
+    "route": "fast",
+    "case": "memcpy-backward",
+    "exit": 42,
+    "mismatching_bytes": 48,
+    "final_sha256": "a3c983dbb03fa95f055d9f9592b9939abb7206f6adcc938b2d7ac74e44e471ac",
+    "expected_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764"
+  },
+  {
+    "name": "baseline-fast-memmove-forward",
+    "route": "fast",
+    "case": "memmove-forward",
+    "exit": 42,
+    "mismatching_bytes": 12,
+    "final_sha256": "14db31cb2e9e9d30f989b4cb381a8ebb7b4c4f8fd24b5a939561eb8236834c51",
+    "expected_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c"
+  },
+  {
+    "name": "baseline-fast-memmove-backward",
+    "route": "fast",
+    "case": "memmove-backward",
+    "exit": 42,
+    "mismatching_bytes": 48,
+    "final_sha256": "a3c983dbb03fa95f055d9f9592b9939abb7206f6adcc938b2d7ac74e44e471ac",
+    "expected_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764"
+  },
+  {
+    "name": "baseline-fast-memmove-self",
+    "route": "fast",
+    "case": "memmove-self",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d8336d33268e1667519431b7a8dbea2311b36d223eacf4dac6321f16b7f80f40",
+    "expected_sha256": "d8336d33268e1667519431b7a8dbea2311b36d223eacf4dac6321f16b7f80f40"
+  },
+  {
+    "name": "baseline-outer-memcpy-1",
+    "route": "outer",
+    "case": "memcpy-1",
+    "exit": 42,
+    "mismatching_bytes": 1,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64"
+  },
+  {
+    "name": "baseline-outer-memcpy-64",
+    "route": "outer",
+    "case": "memcpy-64",
+    "exit": 42,
+    "mismatching_bytes": 64,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f"
+  },
+  {
+    "name": "baseline-outer-memcpy-large",
+    "route": "outer",
+    "case": "memcpy-large",
+    "exit": 42,
+    "mismatching_bytes": 8190,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4"
+  },
+  {
+    "name": "baseline-outer-memcpy-zero",
+    "route": "outer",
+    "case": "memcpy-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "baseline-outer-memmove-1",
+    "route": "outer",
+    "case": "memmove-1",
+    "exit": 42,
+    "mismatching_bytes": 1,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64"
+  },
+  {
+    "name": "baseline-outer-memmove-64",
+    "route": "outer",
+    "case": "memmove-64",
+    "exit": 42,
+    "mismatching_bytes": 64,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f"
+  },
+  {
+    "name": "baseline-outer-memmove-large",
+    "route": "outer",
+    "case": "memmove-large",
+    "exit": 42,
+    "mismatching_bytes": 8190,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4"
+  },
+  {
+    "name": "baseline-outer-memmove-zero",
+    "route": "outer",
+    "case": "memmove-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "baseline-outer-memset-1",
+    "route": "outer",
+    "case": "memset-1",
+    "exit": 42,
+    "mismatching_bytes": 1,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "d7dc3a96bc24b13ddf3efcaf33eeb74f58d370c8d684e53195bf9f74e3e25075"
+  },
+  {
+    "name": "baseline-outer-memset-64",
+    "route": "outer",
+    "case": "memset-64",
+    "exit": 42,
+    "mismatching_bytes": 64,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "97ddc125722c188ec6f8cf3001fa5db1f0687b043541d64a2f5934549eb77012"
+  },
+  {
+    "name": "baseline-outer-memset-large",
+    "route": "outer",
+    "case": "memset-large",
+    "exit": 42,
+    "mismatching_bytes": 8190,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "598106b2f1af09d0878e0bfdda78b59632645267108aab7a36acb000894a6aa9"
+  },
+  {
+    "name": "baseline-outer-memset-zero",
+    "route": "outer",
+    "case": "memset-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "baseline-outer-memcpy-forward",
+    "route": "outer",
+    "case": "memcpy-forward",
+    "exit": 42,
+    "mismatching_bytes": 12,
+    "final_sha256": "14db31cb2e9e9d30f989b4cb381a8ebb7b4c4f8fd24b5a939561eb8236834c51",
+    "expected_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c"
+  },
+  {
+    "name": "baseline-outer-memcpy-backward",
+    "route": "outer",
+    "case": "memcpy-backward",
+    "exit": 42,
+    "mismatching_bytes": 48,
+    "final_sha256": "a3c983dbb03fa95f055d9f9592b9939abb7206f6adcc938b2d7ac74e44e471ac",
+    "expected_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764"
+  },
+  {
+    "name": "baseline-outer-memmove-forward",
+    "route": "outer",
+    "case": "memmove-forward",
+    "exit": 42,
+    "mismatching_bytes": 12,
+    "final_sha256": "14db31cb2e9e9d30f989b4cb381a8ebb7b4c4f8fd24b5a939561eb8236834c51",
+    "expected_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c"
+  },
+  {
+    "name": "baseline-outer-memmove-backward",
+    "route": "outer",
+    "case": "memmove-backward",
+    "exit": 42,
+    "mismatching_bytes": 48,
+    "final_sha256": "a3c983dbb03fa95f055d9f9592b9939abb7206f6adcc938b2d7ac74e44e471ac",
+    "expected_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764"
+  },
+  {
+    "name": "baseline-outer-memmove-self",
+    "route": "outer",
+    "case": "memmove-self",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d8336d33268e1667519431b7a8dbea2311b36d223eacf4dac6321f16b7f80f40",
+    "expected_sha256": "d8336d33268e1667519431b7a8dbea2311b36d223eacf4dac6321f16b7f80f40"
+  },
+  {
+    "name": "baseline-bare-memcpy-1",
+    "route": "bare",
+    "case": "memcpy-1",
+    "exit": 42,
+    "mismatching_bytes": 1,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64"
+  },
+  {
+    "name": "baseline-bare-memcpy-64",
+    "route": "bare",
+    "case": "memcpy-64",
+    "exit": 42,
+    "mismatching_bytes": 64,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f"
+  },
+  {
+    "name": "baseline-bare-memcpy-large",
+    "route": "bare",
+    "case": "memcpy-large",
+    "exit": 42,
+    "mismatching_bytes": 8190,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4"
+  },
+  {
+    "name": "baseline-bare-memcpy-zero",
+    "route": "bare",
+    "case": "memcpy-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "baseline-bare-memmove-1",
+    "route": "bare",
+    "case": "memmove-1",
+    "exit": 42,
+    "mismatching_bytes": 1,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "d5cf3470e0b217f978eb7be1e4961b040bcf629810ac7978e0a5306b7aa7ac64"
+  },
+  {
+    "name": "baseline-bare-memmove-64",
+    "route": "bare",
+    "case": "memmove-64",
+    "exit": 42,
+    "mismatching_bytes": 64,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "b8f7b243ee4128046943f117824bd2490efe6c3055c704663e7ad77dcde0f18f"
+  },
+  {
+    "name": "baseline-bare-memmove-large",
+    "route": "bare",
+    "case": "memmove-large",
+    "exit": 42,
+    "mismatching_bytes": 8190,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "79b107160d52fb7993387eb4d9c90f0c931d8da227b98a9ccb470cb4234e6cf4"
+  },
+  {
+    "name": "baseline-bare-memmove-zero",
+    "route": "bare",
+    "case": "memmove-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "baseline-bare-memset-1",
+    "route": "bare",
+    "case": "memset-1",
+    "exit": 42,
+    "mismatching_bytes": 1,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "d7dc3a96bc24b13ddf3efcaf33eeb74f58d370c8d684e53195bf9f74e3e25075"
+  },
+  {
+    "name": "baseline-bare-memset-64",
+    "route": "bare",
+    "case": "memset-64",
+    "exit": 42,
+    "mismatching_bytes": 64,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "97ddc125722c188ec6f8cf3001fa5db1f0687b043541d64a2f5934549eb77012"
+  },
+  {
+    "name": "baseline-bare-memset-large",
+    "route": "bare",
+    "case": "memset-large",
+    "exit": 42,
+    "mismatching_bytes": 8190,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "598106b2f1af09d0878e0bfdda78b59632645267108aab7a36acb000894a6aa9"
+  },
+  {
+    "name": "baseline-bare-memset-zero",
+    "route": "bare",
+    "case": "memset-zero",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c",
+    "expected_sha256": "85a2c608cc10fc4a8e4487caffe3576cd1cd312079678b118d0994000ce2458c"
+  },
+  {
+    "name": "baseline-bare-memcpy-forward",
+    "route": "bare",
+    "case": "memcpy-forward",
+    "exit": 42,
+    "mismatching_bytes": 12,
+    "final_sha256": "14db31cb2e9e9d30f989b4cb381a8ebb7b4c4f8fd24b5a939561eb8236834c51",
+    "expected_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c"
+  },
+  {
+    "name": "baseline-bare-memcpy-backward",
+    "route": "bare",
+    "case": "memcpy-backward",
+    "exit": 42,
+    "mismatching_bytes": 48,
+    "final_sha256": "a3c983dbb03fa95f055d9f9592b9939abb7206f6adcc938b2d7ac74e44e471ac",
+    "expected_sha256": "09079eaed494b4ffb0335a7f7bfd485e01096c697fcf4c6ab6c61e7b1cbc4a58"
+  },
+  {
+    "name": "baseline-bare-memmove-forward",
+    "route": "bare",
+    "case": "memmove-forward",
+    "exit": 42,
+    "mismatching_bytes": 12,
+    "final_sha256": "14db31cb2e9e9d30f989b4cb381a8ebb7b4c4f8fd24b5a939561eb8236834c51",
+    "expected_sha256": "79e0d8b8b34bc1039fc183a437e1c073084f41a4334fb8d421252e0d9346276c"
+  },
+  {
+    "name": "baseline-bare-memmove-backward",
+    "route": "bare",
+    "case": "memmove-backward",
+    "exit": 42,
+    "mismatching_bytes": 48,
+    "final_sha256": "a3c983dbb03fa95f055d9f9592b9939abb7206f6adcc938b2d7ac74e44e471ac",
+    "expected_sha256": "4f227788e68fb8b215007db7694db3bac09fce2eaf91d1a976f79bf025288764"
+  },
+  {
+    "name": "baseline-bare-memmove-self",
+    "route": "bare",
+    "case": "memmove-self",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d8336d33268e1667519431b7a8dbea2311b36d223eacf4dac6321f16b7f80f40",
+    "expected_sha256": "d8336d33268e1667519431b7a8dbea2311b36d223eacf4dac6321f16b7f80f40"
+  }
+]

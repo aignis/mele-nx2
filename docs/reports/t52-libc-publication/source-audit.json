@@ -1,0 +1,39 @@
+{
+  "base": "d1f382b70b50c0e110e68abe2c04e1d50fc45be8",
+  "scope": [
+    {
+      "file": "runtime/switch/source/lift_fast_libc.c",
+      "functions": [
+        "lift_fast_memcpy",
+        "lift_fast_memmove",
+        "lift_fast_memset"
+      ],
+      "ownership": "one exact destination lease after validation; memmove delegates to memcpy; release before cache invalidation"
+    },
+    {
+      "file": "runtime/switch/source/lift_dispatch.c",
+      "functions": [
+        "host_shim_hit_inner memory fast handling"
+      ],
+      "ownership": "one exact destination lease after both required range checks; release before result observers/invalidation"
+    },
+    {
+      "file": "runtime/bare/libc_shims.c",
+      "functions": [
+        "hle_dispatch_body memcpy/memmove/memset"
+      ],
+      "ownership": "one exact destination lease around the existing loops; memcpy diagnostics precede acquire"
+    }
+  ],
+  "helper": "runtime/switch/source/lift_guest_write.h",
+  "destination_interval": "[dst,dst+n)",
+  "zero_length": "preserves existing validation and return; provider never called",
+  "invalid_range": "preserves existing zero return and guard-hit behavior; provider never called",
+  "source_reads": "after acquire, no source snapshot or temporary allocation",
+  "memmove_overlap": "forward/backward/same-source preserved in all routes",
+  "memcpy_overlap": "bare forward-loop extension preserved; outer and fast continue using memmove",
+  "strong_native2_provider_references": "present in every SDK object; absent for cooperative and CPU_ONLY",
+  "trampoline": "fresh scripts/gen_fast_trampoline.py output; existing test checks x8-x15, NZCV, guest RSP +8 and return",
+  "source_scope_only": true,
+  "final_switch_elf_map_certified": false
+}

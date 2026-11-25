@@ -1,0 +1,101 @@
+[
+  {
+    "name": "host-make",
+    "command": [
+      "make",
+      "-n",
+      "-B",
+      "-C",
+      "/home/icasula/e1-t52-libc-publication/runtime/host",
+      "GUEST_STORE_LEASE=1",
+      "GUEST_STORE_CPU_ONLY=1",
+      "VC_MOCK=1",
+      "ARTIFACT_ROOT=/home/icasula/e1-t40-game/artifacts",
+      "GUEST_STORE_THUNKS=/home/icasula/e1-t40-evidence/corpus/guest_store_thunks.S",
+      "build/sw_libc_shims.o",
+      "build/lift_fast_libc.o",
+      "build/lift_dispatch.o"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "switch-make",
+    "command": [
+      "make",
+      "-n",
+      "-B",
+      "-f",
+      "/home/icasula/e1-t52-libc-publication/runtime/switch/Makefile.runtime-lift",
+      "TOPDIR=/home/icasula/e1-t52-libc-publication/runtime/switch",
+      "ROOT=/home/icasula/e1-t52-libc-publication",
+      "ME1_NATIVE_2CORE=1",
+      "sw_libc_shims.o",
+      "lift_fast_libc.o",
+      "lift_dispatch.o"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-smoke-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "/home/icasula/e1-t52-libc-publication/tests/e2_fast_libc/memory_smoke.c",
+      "/home/icasula/e1-t52-libc-publication/runtime/switch/source/lift_fast_libc.c",
+      "/home/icasula/e1-t52-libc-publication/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/cooperative-memory-smoke"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-smoke",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/cooperative-memory-smoke"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-smoke-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "/home/icasula/e1-t52-libc-publication/tests/e2_fast_libc/memory_smoke.c",
+      "/home/icasula/e1-t52-libc-publication/runtime/switch/source/lift_fast_libc.c",
+      "/home/icasula/e1-t52-libc-publication/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-t52-evidence/cpu-only-memory-smoke"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-smoke",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t52-evidence/cpu-only-memory-smoke"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "legacy-fios",
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t52-libc-publication/tests/test_fios_contract.py"
+    ],
+    "rc": 0
+  }
+]

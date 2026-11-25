@@ -1,0 +1,27 @@
+{
+  "host_writers_complete": false,
+  "memory_primitive_destinations_closed": true,
+  "pending_in_this_scope": [],
+  "pending_outside_scope": [
+    {
+      "file": "runtime/bare/libc_shims.c",
+      "writer": "qsort swaps, std::_Execute_once flag and callbacks, other string/format/service outputs",
+      "reason": "Destinations and caller-specific ownership outside memcpy/memmove/memset remain uncertified; protecting native libc does not certify other direct loops."
+    },
+    {
+      "writer": "heap zero/copy/header writers, generated shims and asynchronous renderer/service writers",
+      "reason": "Require their own inventory and tests plus provider check on final Switch ELF/map, as recorded in T47/T48."
+    },
+    {
+      "file": "runtime/host/lift_audio_silent.c",
+      "writer": "sceAudioOutGetPortState / sceAudioOutGetLastOutputTime",
+      "bytes": [
+        32,
+        8
+      ],
+      "reason": "Independent paced PC backend retained outside this task, see T50/T51."
+    }
+  ],
+  "no_nro": true,
+  "no_new_game_boot": true
+}
