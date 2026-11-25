@@ -1,0 +1,24 @@
+[
+  {
+    "capture": 1,
+    "returncode": 0,
+    "sha256": "675c7c44a29ccb8779d709beb8e53a4e11f6b315e26668b04fccce0e914039aa"
+  },
+  {
+    "capture": 2,
+    "returncode": 0,
+    "sha256": "e5f50580df12635d3f310858ff7aad805f44c31e1d433ca41ffd3a619d434365"
+  },
+  {
+    "capture": 3,
+    "returncode": 0,
+    "sha256": "e4bbd83f5ddb35f307156c554c2f1384bff7723d2efd9867245f83f7eaf5b130"
+  },
+  {
+    "capture": 1686,
+    "returncode": 0,
+    "sha256": "d8c68af6adb13af02963f30f130005f80bf40292ff4d2749f33e4767e133240a",
+    "changed_pixels": 1507089,
+    "max_delta": 174
+  }
+]

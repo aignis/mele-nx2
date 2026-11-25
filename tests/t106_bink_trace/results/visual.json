@@ -1,0 +1,51 @@
+[
+  {
+    "label": "control",
+    "frame": 2,
+    "RGB_MAE": 31.16278677983539,
+    "green_pixels": 244350,
+    "PNG": "/home/icasula/e3-t106-final/png/control-frame2.png"
+  },
+  {
+    "label": "final",
+    "frame": 2,
+    "RGB_MAE": 0.9683125964506173,
+    "green_pixels": 0,
+    "PNG": "/home/icasula/e3-t106-final/png/final-frame2.png"
+  },
+  {
+    "label": "wave64",
+    "frame": 2,
+    "RGB_MAE": 25.374801954732508,
+    "green_pixels": 11723,
+    "PNG": "/home/icasula/e3-t106-final/png/wave64-frame2.png"
+  },
+  {
+    "label": "allwg",
+    "frame": 2,
+    "RGB_MAE": 25.08475180041152,
+    "green_pixels": 0,
+    "PNG": "/home/icasula/e3-t106-final/png/allwg-frame2.png"
+  },
+  {
+    "label": "stateful0",
+    "frame": 2,
+    "RGB_MAE": 0.9683125964506173,
+    "green_pixels": 0,
+    "PNG": "/home/icasula/e3-t106-final/png/stateful0-frame2.png"
+  },
+  {
+    "label": "stateful1",
+    "frame": 3,
+    "RGB_MAE": 0.9695336612654321,
+    "green_pixels": 0,
+    "PNG": "/home/icasula/e3-t106-final/png/stateful1-frame3.png"
+  },
+  {
+    "label": "stateful2",
+    "frame": 4,
+    "RGB_MAE": 0.9685161072530865,
+    "green_pixels": 0,
+    "PNG": "/home/icasula/e3-t106-final/png/stateful2-frame4.png"
+  }
+]

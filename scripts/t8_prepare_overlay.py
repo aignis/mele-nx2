@@ -523,3 +523,7 @@ shutil.copy2(project/'renderer/switch_videocore/include/t8_invalidation_queue.h'
 shutil.copy2(project/'runtime/switch/source/lift_vc_profile.h',inc/'lift_vc_profile.h')
 
 shutil.copy2(project/'renderer/switch_videocore/include/t8_shutdown_guard.h',inc/'t8_shutdown_guard.h')
+
+# T106: preserve descriptor lifetimes and GCN LDS/integer sampling semantics.
+from t106_graphics_overlay import generate as generate_t106
+generate_t106(root,u,project)
