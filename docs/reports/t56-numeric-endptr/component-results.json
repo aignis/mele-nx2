@@ -1,0 +1,159 @@
+[
+  {
+    "name": "host-b4-build",
+    "command": [
+      "gcc",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-DME1_SERVICE_TEST",
+      "-DME1_EXECUTE_ONCE_TEST",
+      "-I/home/icasula/e1-t56-numeric-endptr/runtime/switch/source",
+      "-I/home/icasula/e1-t56-numeric-endptr/runtime/bare",
+      "/home/icasula/e1-t56-numeric-endptr/tests/e1_b4/hle.c",
+      "/home/icasula/e1-t56-evidence/components/b4-libc.c",
+      "/home/icasula/e1-t56-numeric-endptr/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t56-numeric-endptr/runtime/switch/source/lift_2c0.c",
+      "/home/icasula/e1-t56-numeric-endptr/runtime/bare/guest_context.c",
+      "-o",
+      "/home/icasula/e1-t56-evidence/components/host-b4"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "host-b4",
+    "command": [
+      "/home/icasula/e1-t56-evidence/components/host-b4"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "aarch64-b4-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-DME1_SERVICE_TEST",
+      "-DME1_EXECUTE_ONCE_TEST",
+      "-I/home/icasula/e1-t56-numeric-endptr/runtime/switch/source",
+      "-I/home/icasula/e1-t56-numeric-endptr/runtime/bare",
+      "/home/icasula/e1-t56-numeric-endptr/tests/e1_b4/hle.c",
+      "/home/icasula/e1-t56-evidence/components/b4-libc.c",
+      "/home/icasula/e1-t56-numeric-endptr/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t56-numeric-endptr/runtime/switch/source/lift_2c0.c",
+      "/home/icasula/e1-t56-numeric-endptr/runtime/bare/guest_context.c",
+      "-static",
+      "-o",
+      "/home/icasula/e1-t56-evidence/components/aarch64-b4"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "aarch64-b4",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t56-evidence/components/aarch64-b4"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "legacy-fios",
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t56-numeric-endptr/tests/test_fios_contract.py"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "host-make",
+    "command": [
+      "make",
+      "-n",
+      "-B",
+      "-C",
+      "/home/icasula/e1-t56-numeric-endptr/runtime/host",
+      "GUEST_STORE_LEASE=1",
+      "GUEST_STORE_CPU_ONLY=1",
+      "VC_MOCK=1",
+      "ARTIFACT_ROOT=/home/icasula/e1-t40-game/artifacts",
+      "GUEST_STORE_THUNKS=/home/icasula/e1-t40-evidence/corpus/guest_store_thunks.S",
+      "build/sw_libc_shims.o",
+      "build/sw_libm_shims.o",
+      "build/lift_heap.o"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "switch-make",
+    "command": [
+      "make",
+      "-n",
+      "-B",
+      "-f",
+      "/home/icasula/e1-t56-numeric-endptr/runtime/switch/Makefile.runtime-lift",
+      "TOPDIR=/home/icasula/e1-t56-numeric-endptr/runtime/switch",
+      "ROOT=/home/icasula/e1-t56-numeric-endptr",
+      "ME1_NATIVE_2CORE=1",
+      "sw_libc_shims.o",
+      "sw_libm_shims.o",
+      "lift_heap.o"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "host-libm-build",
+    "command": [
+      "gcc",
+      "-O2",
+      "-g",
+      "/home/icasula/e1-t56-numeric-endptr/tests/hle/libm_test.c",
+      "/home/icasula/e1-t56-numeric-endptr/runtime/bare/libm_shims.c",
+      "-lm",
+      "-o",
+      "/home/icasula/e1-t56-evidence/components/host-libm"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "host-libm",
+    "command": [
+      "/home/icasula/e1-t56-evidence/components/host-libm"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "aarch64-libm-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "/home/icasula/e1-t56-numeric-endptr/tests/hle/libm_test.c",
+      "/home/icasula/e1-t56-numeric-endptr/runtime/bare/libm_shims.c",
+      "-static",
+      "-lm",
+      "-o",
+      "/home/icasula/e1-t56-evidence/components/aarch64-libm"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "aarch64-libm",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t56-evidence/components/aarch64-libm"
+    ],
+    "rc": 0
+  }
+]

@@ -10,6 +10,7 @@
  * Tested on the host against the system libm: tests/hle/libm_test.c. */
 #include <stdint.h>
 #include "hle_call.h"
+#include "../switch/source/lift_guest_write.h"
 
 extern uint8_t guest[];
 
@@ -308,7 +309,13 @@ int me1_math_dispatch_frame(const char *name, const uint64_t *a, uint64_t *ret, 
     if (EQ("strtod") || EQ("wcstod") || EQ("strtof")) {
         uint64_t end = 0;
         r = m_strtod(rdi, EQ("wcstod"), &end, gsize);
-        if (rsi && rsi + 8 <= gsize) *(uint64_t *)(void *)(guest + rsi) = end;
+        /* Parse into host state first. No lease for a null or invalid endptr;
+         * use subtraction so an address near UINT64_MAX cannot wrap the check. */
+        if (rsi && rsi < gsize && 8 <= gsize - rsi) {
+            uint64_t token = lift_guest_write_begin(rsi, 8);
+            *(uint64_t *)(void *)(guest + rsi) = end;
+            lift_guest_write_end(token);
+        }
         if (EQ("strtof")) is_f = 1;
         goto out_d;
     }

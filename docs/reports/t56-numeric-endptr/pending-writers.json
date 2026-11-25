@@ -1,0 +1,64 @@
+{
+  "host_writers_complete": false,
+  "assigned_endptr_writers_closed": true,
+  "pending_in_assigned_scope": [],
+  "covered_entries": [
+    "strtol",
+    "strtoll",
+    "strtoull",
+    "_Stoul",
+    "_Stoull",
+    "_WStoul",
+    "strtod",
+    "wcstod",
+    "strtof"
+  ],
+  "remaining": [
+    {
+      "path": "runtime/bare/libm_shims.c",
+      "entries": [
+        "frexp",
+        "frexpf",
+        "modf",
+        "modff",
+        "sincos",
+        "sincosf"
+      ],
+      "output": "numeric value outputs (4/8 bytes), not endptr"
+    },
+    {
+      "path": "runtime/bare/libc_shims.c",
+      "entries": [
+        "printf/wprintf buffer families",
+        "__cxa_guard_acquire/release/abort",
+        "stream and ctype outputs",
+        "service outputs",
+        "direct memory mapping outputs"
+      ],
+      "output": "other T47/T48 writer families outside this delta"
+    },
+    {
+      "path": "runtime/host",
+      "entries": [
+        "paced PC audio backend"
+      ],
+      "output": "two deferred T50 outputs"
+    },
+    {
+      "path": "final Switch ELF/map",
+      "entries": [
+        "generated shims",
+        "transitive callbacks",
+        "host/asynchronous writers"
+      ],
+      "output": "full inventory and exact provider/link closure still pending"
+    }
+  ],
+  "limitations": [
+    "No new NRO, Horizon/NVK execution, menu or FPS measurement.",
+    "Parsing algorithms and existing overflow/unsupported-input semantics are preserved, not upgraded to the standard library.",
+    "This delta protects endptr stores, not source reads or malformed/unmapped input scanning.",
+    "strtof is supported and protected but is not present in the inspected import map.",
+    "Runtime provider closure requires checking the exact final Switch ELF/map."
+  ]
+}

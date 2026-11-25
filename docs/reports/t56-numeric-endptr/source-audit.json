@@ -1,0 +1,21 @@
+{
+  "base": "1eba72921143ef72f28ddc58c76e1b77288f14ed",
+  "supported_endptr_entries": 9,
+  "imported_endptr_entries": 8,
+  "nonimported_supported": [
+    "strtof"
+  ],
+  "no_output_control": [
+    "atof"
+  ],
+  "parser_algorithms_unchanged": true,
+  "only_output_stores_modified": true,
+  "service_lock": false,
+  "reservation_bytes": 8,
+  "raw_pointer_guard_fixed": "libm: rsi < gsize && 8 <= gsize-rsi; no addition wraparound",
+  "import_map_path": "/home/icasula/e1-t40-game/artifacts/out/codex-imports/final/import_map.c",
+  "import_map_sha256": "cc73ec6345a358d3653d8382df5287bbd01c0b90655b5847220387cca7986a99",
+  "libc_sha256": "2bcf22b86ae0d56903cc775597832bdf5b27c071e9051e07dd9198de68e26fbd",
+  "libm_sha256": "04093b00d1d3413412b8cb532c85e58d7e167011fa9d5879773c49cb9246338f",
+  "host_writers_complete": false
+}

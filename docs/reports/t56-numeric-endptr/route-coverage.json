@@ -1,0 +1,112 @@
+[
+  {
+    "name": "strtol",
+    "imported": true,
+    "guest_entry": "0x1cf64f0",
+    "import_line": 456,
+    "import_record": "{UINT64_C(0x1cf64f0), UINT64_C(0x259b988), 550, 1, \"mXlxhmLNMPg\", \"mXlxhmLNMPg#4#2\", \"strtol\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libc_shims.c",
+    "write_bytes": 8,
+    "null_endptr_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "strtoll",
+    "imported": true,
+    "guest_entry": "0x1cf66d0",
+    "import_line": 486,
+    "import_record": "{UINT64_C(0x1cf66d0), UINT64_C(0x259ba78), 551, 1, \"VOBg+iNwB-4\", \"VOBg+iNwB-4#4#2\", \"strtoll\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libc_shims.c",
+    "write_bytes": 8,
+    "null_endptr_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "strtoull",
+    "imported": true,
+    "guest_entry": "0x1cf72c0",
+    "import_line": 677,
+    "import_record": "{UINT64_C(0x1cf72c0), UINT64_C(0x259c070), 552, 1, \"5OqszGpy7Mg\", \"5OqszGpy7Mg#4#2\", \"strtoull\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libc_shims.c",
+    "write_bytes": 8,
+    "null_endptr_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "_Stoul",
+    "imported": true,
+    "guest_entry": "0x1cf62d0",
+    "import_line": 422,
+    "import_record": "{UINT64_C(0x1cf62d0), UINT64_C(0x259b878), 421, 1, \"zlfEH8FmyUA\", \"zlfEH8FmyUA#4#2\", \"_Stoul\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libc_shims.c",
+    "write_bytes": 8,
+    "null_endptr_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "_Stoull",
+    "imported": true,
+    "guest_entry": "0x1cf6330",
+    "import_line": 428,
+    "import_record": "{UINT64_C(0x1cf6330), UINT64_C(0x259b8a8), 422, 1, \"q+9E0X3aWpU\", \"q+9E0X3aWpU#4#2\", \"_Stoull\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libc_shims.c",
+    "write_bytes": 8,
+    "null_endptr_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "_WStoul",
+    "imported": true,
+    "guest_entry": "0x1cf4950",
+    "import_line": 14,
+    "import_record": "{UINT64_C(0x1cf4950), UINT64_C(0x259abb8), 424, 1, \"JhVR7D4Ax6Y\", \"JhVR7D4Ax6Y#4#2\", \"_WStoul\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libc_shims.c",
+    "write_bytes": 8,
+    "null_endptr_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "strtod",
+    "imported": true,
+    "guest_entry": "0x1cf6860",
+    "import_line": 511,
+    "import_record": "{UINT64_C(0x1cf6860), UINT64_C(0x259bb40), 548, 1, \"2vDqwBlpF-o\", \"2vDqwBlpF-o#4#2\", \"strtod\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libm_shims.c",
+    "write_bytes": 8,
+    "null_endptr_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "wcstod",
+    "imported": true,
+    "guest_entry": "0x1cf4930",
+    "import_line": 12,
+    "import_record": "{UINT64_C(0x1cf4930), UINT64_C(0x259aba8), 571, 1, \"7-a7sBHeUQ8\", \"7-a7sBHeUQ8#4#2\", \"wcstod\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libm_shims.c",
+    "write_bytes": 8,
+    "null_endptr_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "strtof",
+    "imported": false,
+    "guest_entry": null,
+    "import_line": null,
+    "import_record": null,
+    "provider": "runtime/bare/libm_shims.c",
+    "write_bytes": 8,
+    "null_endptr_writes": false,
+    "fast_provider": null
+  },
+  {
+    "name": "atof",
+    "imported": true,
+    "guest_entry": "0x1cf6320",
+    "import_line": 427,
+    "import_record": "{UINT64_C(0x1cf6320), UINT64_C(0x259b8a0), 453, 1, \"SRI6S9B+-a4\", \"SRI6S9B+-a4#4#2\", \"atof\", \"_shim_unresolved_stub\"},",
+    "provider": "runtime/bare/libm_shims.c",
+    "write_bytes": 0,
+    "null_endptr_writes": false,
+    "fast_provider": null
+  }
+]

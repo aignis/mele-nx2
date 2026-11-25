@@ -170,7 +170,8 @@ $(BUILD)/sw_gnm_driver.c: $(BARE)/gnm/gnm_driver.c host_timer_patch.sed $(SRC)/l
 $(BUILD)/sw_gnm_driver.o: $(BUILD)/sw_gnm_driver.c $(BARE)/label_access.h Makefile
 	$(CC) $(GENCFLAGS) -fno-strict-aliasing -I$(BARE)/gnm -c $< -o $@
 $(BUILD)/lift_heap.o $(BUILD)/sw_libc_shims.o: $(SRC)/lift_heap_gate.h $(SRC)/lift_guest_write.h
-$(BUILD)/lift_fast_libc.o $(BUILD)/lift_dispatch.o $(BUILD)/sw_libc_shims.o: $(SRC)/lift_guest_write.h
+$(BUILD)/lift_fast_libc.o $(BUILD)/lift_dispatch.o $(BUILD)/sw_libc_shims.o $(BUILD)/sw_libm_shims.o: $(SRC)/lift_guest_write.h
+$(BUILD)/sw_libm_shims.o: $(SRC)/lift_sync.h $(SRC)/lift_vc_memory_lease.h
 $(BUILD)/sw_libc_shims.c: $(BARE)/libc_shims.c Makefile host_libc_patch.sed host_io_patch.sed | $(BUILD)
 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | awk '\
 		BEGIN { host = 0 } \

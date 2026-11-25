@@ -2334,7 +2334,12 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             v = v * base + d;
         }
 #undef NCH
-        if (rsi && gok(rsi, 8)) *(uint64_t *)(void *)(guest + rsi) = p == start ? rdi : p;
+        if (rsi && gok(rsi, 8)) {
+            uint64_t end = p == start ? rdi : p;
+            uint64_t token = lift_guest_write_begin(rsi, 8);
+            *(uint64_t *)(void *)(guest + rsi) = end;
+            lift_guest_write_end(token);
+        }
         if (str_eq(name, "strtol")) {
             int64_t r = neg ? -(int64_t)v : (int64_t)v;
             return (uint64_t)r;
