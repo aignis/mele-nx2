@@ -1,0 +1,30 @@
+{
+  "task": "T169",
+  "composition_task": "T169",
+  "status": "READY_FOR_FTP",
+  "target": "16-ME1-15-session-fd",
+  "branch": "e2/t169-nro16",
+  "base": "f5e12abc7eff12d49e448d872f2f0caa66a77944",
+  "composition15": "b2ae3ab3731369c84c0ae6b2fc5c09a06f5e3e91",
+  "session_fd_source": "248ba5e3d2a3557c9df633807acad4681c277743",
+  "build_id": "4bec9fccd1054d1ba018d06167000eb6",
+  "nro": {
+    "path": "/home/icasula/e2-t169-nro16/dist/16-ME1-15-session-fd.nro",
+    "bytes": 182014008,
+    "sha256": "b1baa01181364fa665bc8ce8f31f12856c3d2b1df9a3c7e3d5e3d04420cc01e9"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t169-nro16/runtime/switch/build-16-ME1-15-session-fd/16-ME1-15-session-fd-nx2.elf",
+    "sha256": "77194f3b485d0ba98eecc2c843df0eccb6b07d251e122bf564a057cd973e6343"
+  },
+  "gates": {
+    "check_nro": "PASS",
+    "isa": "PASS:0 prohibited;25 inherited observations match14",
+    "rebuilt_session_object": "PASS",
+    "brief_test": "Reuse T166 corrected production-entry fixture; identical production source, Horizon pending"
+  },
+  "horizon": "PENDING",
+  "ftp": "PENDING E4",
+  "seeds": "Not requested",
+  "renderer_library_sha256": "427e87ac1d4fdd779e3bdb4e070670e66527df65857ae531c48833e7bc95dd57"
+}
