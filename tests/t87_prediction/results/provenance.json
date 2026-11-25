@@ -1,0 +1,18 @@
+{
+  "parent": "6d8e67818ab8aacc5e2429bc2cefae235e9a11fe",
+  "baseline": "4d323e05",
+  "bank": "/home/icasula/e3-t87-bank",
+  "bank_hashes": {
+    "stages-swap": "bed24d56738a821bd6f4c201cc1d702f9c7872efff128af8e95f7d13376bb234",
+    "shader_util.cpp": "11373f319acfb79321c72b5892647f234fe4a3a45eb4fb373c8dfd71d0d9b8f4",
+    "shader_util.o": "d7b477816a2561d7a113bac5a9648ad785d27e2ba0d7cb69990529f871297c24"
+  },
+  "code_hashes": {
+    "analyze.py": "504817061f1d13306f1b0645de6a6e17a8da62eacbe04d494b0ee4b8789416f4",
+    "baseline.py": "8c5c6c9e09f38f9ba289928eb7790b994811fd4c59ea341d2790cc804725cca6",
+    "build_swap.py": "facef4c4a6e47073d1508854c52b7b441b24437081497f583cff69ae09b8af1a",
+    "probe.py": "6ad0b1871142852c7241b3c09281a75240ee54d361108a70f26aa1e8411ca127"
+  },
+  "probe_replays": 24,
+  "baseline_replays": 2
+}
