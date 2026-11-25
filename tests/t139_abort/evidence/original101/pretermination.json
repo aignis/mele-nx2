@@ -1,0 +1,132 @@
+{
+  "seed": 101,
+  "reason": "STALL_120S",
+  "stacks_saved_before_termination": false,
+  "gdb_rc": 0,
+  "capture_start": 12053.219712309,
+  "capture_end": 12142.396226903,
+  "qemu_still_alive": true,
+  "stacks_fsynced": true,
+  "captured_threads": [
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19"
+  ],
+  "guest_roles": {
+    "383": {
+      "role": "guest",
+      "slot": -1,
+      "reported_cpu": 5
+    },
+    "399": {
+      "role": "guest",
+      "slot": 0,
+      "reported_cpu": 4
+    },
+    "400": {
+      "role": "guest",
+      "slot": 1,
+      "reported_cpu": 4
+    },
+    "401": {
+      "role": "guest",
+      "slot": 0,
+      "reported_cpu": 1
+    },
+    "402": {
+      "role": "guest",
+      "slot": 1,
+      "reported_cpu": 5
+    },
+    "403": {
+      "role": "guest",
+      "slot": 2,
+      "reported_cpu": 2
+    },
+    "404": {
+      "role": "guest",
+      "slot": 3,
+      "reported_cpu": 4
+    },
+    "405": {
+      "role": "guest",
+      "slot": 4,
+      "reported_cpu": 5
+    },
+    "406": {
+      "role": "guest",
+      "slot": 5,
+      "reported_cpu": 5
+    },
+    "407": {
+      "role": "guest",
+      "slot": 6,
+      "reported_cpu": 5
+    },
+    "408": {
+      "role": "guest",
+      "slot": 7,
+      "reported_cpu": 5
+    },
+    "420": {
+      "role": "guest",
+      "slot": 8,
+      "reported_cpu": 1
+    },
+    "421": {
+      "role": "guest",
+      "slot": 9,
+      "reported_cpu": 1
+    },
+    "422": {
+      "role": "guest",
+      "slot": 10,
+      "reported_cpu": 0
+    },
+    "423": {
+      "role": "guest",
+      "slot": 11,
+      "reported_cpu": 0
+    },
+    "424": {
+      "role": "guest",
+      "slot": 12,
+      "reported_cpu": 4
+    },
+    "425": {
+      "role": "guest",
+      "slot": 13,
+      "reported_cpu": 0
+    },
+    "426": {
+      "role": "guest",
+      "slot": 14,
+      "reported_cpu": 0
+    },
+    "427": {
+      "role": "guest",
+      "slot": 15,
+      "reported_cpu": 5
+    },
+    "428": {
+      "role": "guest",
+      "slot": 16,
+      "reported_cpu": 2
+    },
+    "429": {
+      "role": "guest",
+      "slot": 17,
+      "reported_cpu": 5
+    }
+  },
+  "last_progress_age": 209.4527923679998
+}

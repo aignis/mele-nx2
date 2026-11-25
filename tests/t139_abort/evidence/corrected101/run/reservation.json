@@ -1,0 +1,8 @@
+{
+  "owner": "E1 T139",
+  "exclusive": true,
+  "pid": 357,
+  "lock": "/home/icasula/qemu-bank.lock",
+  "sequential": true,
+  "initial_qemu_pids": []
+}

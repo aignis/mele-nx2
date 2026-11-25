@@ -1,0 +1,6 @@
+{
+  "scope": "Single101 correction diagnostic; not a five-seed PASS",
+  "original_runner_sha256": "7fc19da6d20ee42d4679df8337064547eaf9b051732e8fa0067a14865932bf95",
+  "executed_runner_sha256": "633ba685295f2d70459c058ec420a614d44e62b2108660e84af94828cbdf30a5",
+  "only_protocol_change": "Five-seed admission replaced by mandatory seed101 diagnostic; identical watchdog, progress, crash, CPU and IME criteria"
+}

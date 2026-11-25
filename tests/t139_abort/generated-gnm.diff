@@ -1,0 +1,36 @@
+--- T135-stale-host
+
++++ T139-frozen-generator
+
+@@ -389,7 +389,7 @@
+
+     me1_log("      direct bytes=", ranges[2][1]);
+ }
+ 
+-static void submit_locked(uint32_t count, uint64_t dcb_addrs, uint64_t dcb_sizes, uint64_t ccb_addrs, uint64_t ccb_sizes) {
++static int submit_locked(uint32_t count, uint64_t dcb_addrs, uint64_t dcb_sizes, uint64_t ccb_addrs, uint64_t ccb_sizes) {
+     LiftPm4Batch batch = {0};
+     struct { uint64_t da, ca; uint32_t ds, cs; } entries[16];
+     for (uint32_t i = 0; i < count && i < 16; i++) {
+@@ -421,8 +421,8 @@
+
+         if (da && ds) live_append(da, ds);   /* frame stream for the live replay player */
+         if (ca && cs) live_append(ca, cs);
+         uint64_t d0 = st_draws;
+-        if (ca && cs) lift_pm4_batch_commit_next(&batch);
+-        if (da && ds) lift_pm4_batch_commit_next(&batch);
++        if (ca && cs) { gnm_leave(); lift_sync_assert_unlocked(); lift_pm4_batch_commit_next(&batch); gnm_enter(); }
++        if (da && ds) { gnm_leave(); lift_sync_assert_unlocked(); lift_pm4_batch_commit_next(&batch); gnm_enter(); }
+         if (captured < CAPTURE_MAX && da && ds && gok(da, ds)) {
+             char nm[64];
+             cap_name(nm, "out/gnm/submit_", captured, i, "_dcb.pm4");
+@@ -448,7 +448,7 @@
+
+ static uint64_t gstr_len(uint64_t a) { uint64_t n = 0; while (gok(a + n, 1) && guest[a + n] && n < 4096) n++; return n; }
+ 
+ static int submit(uint32_t count,uint64_t da,uint64_t ds,uint64_t ca,uint64_t cs){
+-    gnm_enter();submit_locked(count,da,ds,ca,cs);gnm_leave();
++    gnm_enter();int result=submit_locked(count,da,ds,ca,cs);gnm_leave();return result;
+ }
+ 
+ static int marker(uint32_t *c, uint32_t size, uint64_t str, uint32_t kind) {
