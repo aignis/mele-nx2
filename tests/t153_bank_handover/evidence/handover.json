@@ -1,0 +1,49 @@
+{
+  "task": "T153",
+  "request": "Orchestrator requests bank for E1 T149",
+  "previous_reservation": {
+    "owner": "E2 T141",
+    "exclusive": true,
+    "pid": 456,
+    "output": "/home/icasula/e2-t135-combined/out/t141/qemu-run/five-seeds",
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ]
+  },
+  "completed_results": [
+    {
+      "seed": 404,
+      "status": "PASS",
+      "ime_seconds": 1455.7006391600007,
+      "sha256": "0ea0ea6a8ce926b09eb18c287c2d338b85542464e9517a39a66cc2feeba9b3cb",
+      "path": "/home/icasula/e2-t135-combined/out/t141/qemu-run/five-seeds/404/result.json"
+    },
+    {
+      "seed": 303,
+      "status": "PASS",
+      "ime_seconds": 1477.6619610860002,
+      "sha256": "01ceba3e2b40df64f31963ebacd44c0e8e554f5fa1c189f077392c1d433587d1",
+      "path": "/home/icasula/e2-t135-combined/out/t141/qemu-run/five-seeds/303/result.json"
+    },
+    {
+      "seed": 202,
+      "status": "PASS",
+      "ime_seconds": 1426.214489613,
+      "sha256": "7ef163e57f58ece4937aef9ee199999d4d28e37f887241eeceecda2e8f72170e",
+      "path": "/home/icasula/e2-t135-combined/out/t141/qemu-run/five-seeds/202/result.json"
+    },
+    {
+      "seed": 101,
+      "status": "PASS",
+      "ime_seconds": 1301.693752656,
+      "sha256": "3ed2dcea08fa92f9eae3efbec209e4044536ff0dd13ee4b0b4f47e80786888d7",
+      "path": "/home/icasula/e2-t135-combined/out/t141/qemu-run/five-seeds/101/result.json"
+    }
+  ],
+  "cancelled_seed": 505,
+  "classification": "OPERATOR_CANCELLED_NOT_GAME_FAILURE"
+}
