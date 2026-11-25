@@ -1,0 +1,471 @@
+{
+  "accepted_archive": "/home/icasula/e2-t118-graphics/out/t118/libshadps4_videocore_sw2.a",
+  "accepted_archive_sha256": "c33ba5dfef7201777709a18488306ed0819c37ddc5cc4a9f6a3154885ead8168",
+  "accepted_commit": "f5e12abc7eff12d49e448d872f2f0caa66a77944",
+  "candidate_archive": "/home/icasula/e2-t135-combined/out/t135/libshadps4_videocore_sw2.a",
+  "candidate_archive_sha256": "4204da3cb71a5db1b458c015aa4bc337082d9787f62c624d353b5667ba5208a9",
+  "changed_header": "lift_2c0.h",
+  "changed_header_consumers_recompiled": [
+    "platform.o"
+  ],
+  "headers": [
+    {
+      "accepted_sha256": "b9c0334a43bb4ae93af660fc9ce985e7a56f59e0c4b7d8cdfd4c8a776e51042c",
+      "logical": "renderer/switch_videocore/abi/lift_videocore_abi.h",
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/abi/lift_videocore_abi.h",
+      "sha256": "b9c0334a43bb4ae93af660fc9ce985e7a56f59e0c4b7d8cdfd4c8a776e51042c"
+    },
+    {
+      "accepted_sha256": "4ecf8a9e5ddca7c8780649e4a677f90cbbd7330bfcc60b87cb7c088f4caaf9f7",
+      "logical": "renderer/switch_videocore/include/t8_frame_profile.h",
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_frame_profile.h",
+      "sha256": "4ecf8a9e5ddca7c8780649e4a677f90cbbd7330bfcc60b87cb7c088f4caaf9f7"
+    },
+    {
+      "accepted_sha256": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8",
+      "logical": "renderer/switch_videocore/include/t8_invalidation_queue.h",
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_invalidation_queue.h",
+      "sha256": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8"
+    },
+    {
+      "accepted_sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+      "logical": "renderer/switch_videocore/include/t8_guest_memory.h",
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_guest_memory.h",
+      "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b"
+    },
+    {
+      "accepted_sha256": "d072247059d96828f328c938db0ed078d1b164c5da5da68a3d79d37aff3986c8",
+      "logical": "renderer/switch_videocore/include/t8_dirty_scanner.h",
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_dirty_scanner.h",
+      "sha256": "d072247059d96828f328c938db0ed078d1b164c5da5da68a3d79d37aff3986c8"
+    },
+    {
+      "accepted_sha256": "a1ce8696cafb6b0789a98a47b32c76c50e62a48e711f7a49e6b6978153a6b4bd",
+      "logical": "renderer/switch_videocore/include/t8_shutdown_guard.h",
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_shutdown_guard.h",
+      "sha256": "a1ce8696cafb6b0789a98a47b32c76c50e62a48e711f7a49e6b6978153a6b4bd"
+    },
+    {
+      "accepted_sha256": "a11fa5d791f7ac25d83d8e7a3317938919f3d4f66ead23ed36783f86783b7c21",
+      "logical": "renderer/switch_videocore/include/t8_fps_hud.h",
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_fps_hud.h",
+      "sha256": "a11fa5d791f7ac25d83d8e7a3317938919f3d4f66ead23ed36783f86783b7c21"
+    },
+    {
+      "accepted_sha256": "120470cb876ad31044f0ebdbeaa00b25a5be80e39aa3937f5d62c65f65bb84b1",
+      "logical": "renderer/switch_videocore/include/t8_cache_io.h",
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_cache_io.h",
+      "sha256": "120470cb876ad31044f0ebdbeaa00b25a5be80e39aa3937f5d62c65f65bb84b1"
+    },
+    {
+      "accepted_sha256": "25359f6f23730fab7a9d3a610d6a79f2aae6f66875fd06872b2cf19d4e0e8ca9",
+      "logical": "renderer/switch_videocore/diagnostics/t8_oom_diag.h",
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/diagnostics/t8_oom_diag.h",
+      "sha256": "25359f6f23730fab7a9d3a610d6a79f2aae6f66875fd06872b2cf19d4e0e8ca9"
+    },
+    {
+      "accepted_sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0",
+      "logical": "renderer/switch_videocore/include/core/memory.h",
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/core/memory.h",
+      "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+    },
+    {
+      "accepted_sha256": "74fa2711d06db3eb60ba90a9ae9fa5d6595d512a0a1110ae3d5fa5f31a70887b",
+      "logical": "renderer/switch_videocore/include/core/debug_state.h",
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/core/debug_state.h",
+      "sha256": "74fa2711d06db3eb60ba90a9ae9fa5d6595d512a0a1110ae3d5fa5f31a70887b"
+    },
+    {
+      "accepted_sha256": "bf10f9f688541227be4bf71662136159dddfee91e0cec18fc2bc26091e8c628f",
+      "logical": "renderer/switch_videocore/include/core/emulator_settings.h",
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/core/emulator_settings.h",
+      "sha256": "bf10f9f688541227be4bf71662136159dddfee91e0cec18fc2bc26091e8c628f"
+    },
+    {
+      "accepted_sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7",
+      "logical": "runtime/switch/source/lift_vc_profile.h",
+      "path": "/home/icasula/e2-t135-combined/runtime/switch/source/lift_vc_profile.h",
+      "sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7"
+    },
+    {
+      "accepted_sha256": "64b5fbbb055062e69029dfd34af8e6608749430afb34a5634ef8d5f9c67465a2",
+      "logical": "runtime/switch/source/lift_videocore_abi.h",
+      "path": "/home/icasula/e2-t135-combined/runtime/switch/source/lift_videocore_abi.h",
+      "sha256": "64b5fbbb055062e69029dfd34af8e6608749430afb34a5634ef8d5f9c67465a2"
+    }
+  ],
+  "recompiled_members": {
+    "platform.o": "4b08610ede0f7c22294e335e89f6a6f967f3b4356cb3c824ca1dd93b6c81096a"
+  },
+  "root_header_tree": "renderer/switch_videocore",
+  "scope": "Reviewed12 renderer inherited byte-for-byte except platform.o, recompiled for the frozen73bc7157 six-role runtime; no other renderer project header or source changes",
+  "shared_runtime_header_consumers": {
+    "lift_2c0.h": [
+      "renderer/switch_videocore/platform.cpp"
+    ],
+    "lift_vc_profile.h": [
+      "renderer/switch_videocore/include/t8_frame_profile.h",
+      "renderer/switch_videocore/include/t8_shutdown_guard.h"
+    ],
+    "lift_videocore_abi.h": [
+      "renderer/switch_videocore/abi/link_bank.cpp",
+      "renderer/switch_videocore/abi/driver_nro.cpp",
+      "renderer/switch_videocore/abi/backend.cpp",
+      "renderer/switch_videocore/tests/bink_multiframe_replay.cpp"
+    ]
+  },
+  "status": "PRIVATE_ARCHIVE_BOUNDARY_VERIFIED",
+  "unchanged_members": {
+    "spirv_c_interface.o": "c331cb6f27ae21c4245322293e7743e1e5159e59f4c2ae4193bb76a81fef5288",
+    "disassemble.o": "a78a574c45340469bbd79a454e90a426b81822c95aaca8206fb305f9d80378c0",
+    "SpvTools.o": "f7e5e4e4119f1fd36b0dd61ba597cacb2e340e3f7ee063cf3b02976796627fb0",
+    "doc.o": "228003a89b896dbc9f49a59ff44b97efe33aaf32407cd4724ff470c0c8b60d82",
+    "SpvPostProcess.o": "c6db83a807c388ecdd6095328a12ddfde5a6ee6e20923b235332b4533468719f",
+    "SpvBuilder.o": "6ddfbec1e594a57fe0db0d395de76eefdeed1d33140c17d975cc637ca195145a",
+    "Logger.o": "b952861485dc120f65bdfd84292706d25e7e40dd7238e275c3d0331146d6519d",
+    "InReadableOrder.o": "82790e0063ba2a6ea7fff380b0ccc183512976a0f98e4dd32f7a9d1c7b6a74e0",
+    "GlslangToSpv.o": "7596b40ad4b1f331b615834f64d287fa71fe19da062897669c177e107ee3b9b3",
+    "propagateNoContraction.o": "3aa19d0baed5c74c30d755bc5fc675c3efe0f94770629b8b44bf0ed95005a41b",
+    "PpTokens.o": "66237c61ea09deef6e0c1c650cdbe3f46a8db0a3906a40ae2e6ef2a151be2c5f",
+    "PpScanner.o": "b0f9136f45e5ac0200668415f78dce084d0d16ed564dd56817dbc4241b32945b",
+    "PpContext.o": "8f5324f82855c29023b7bc18a76ca9a0c833972da651971963c876cebe6329a5",
+    "PpAtom.o": "7c5765804dd77f8a59057fe5d56ce3730c7f545e2fb9cbb438a10953be84f26c",
+    "Pp.o": "7da604a9361c4c237c09069a5e5eea3d907d6d6329f8b8d21704e240b93ed0ad",
+    "reflection.o": "c4ed84524914c6cea418e4be10be2259e7ea7f20bcfc0cf7d179f3d86ea1230c",
+    "parseConst.o": "569dea7cb6a432bae4f83a186d70a3b8361067573c6a09b42e5c1d6e3f2c6012",
+    "linkValidate.o": "ce6e4e8050eeee9dba9b7afd32fc768ef5f97853db330f2f819decad69a3dfa9",
+    "limits.o": "2f8897869f425c8840067d8aab7fb1e2162f98608281f93b476c41e59f586f8c",
+    "intermOut.o": "8508598810aa5add3638cc8ff2ca428ffee31fcd54bbd33d9fc9402d52e8c8aa",
+    "Versions.o": "dbe1ca7f3abf9e579ba6421ff567ce3e57f88d624d7d3df3805cb983ecb73b19",
+    "SymbolTable.o": "caa885b0ac72b40278a5d5de2de323dcff7ff53b35d6f1f4f88b04a92d745636",
+    "SpirvIntrinsics.o": "1eda3b7a61eaf7f8aa5ab52cc809899d2860b9ba056b6160ed6d492ac33939f2",
+    "ShaderLang.o": "028f5fc03d4f0af161b8f95073cff54f29c8636d3be9f8f8fc4f0cd3627d00b4",
+    "Scan.o": "4dc18e2a78c15c504b13bb42b819d835d061cf3734c3139419d9bda99bd45e75",
+    "RemoveTree.o": "e4ea21f1d6f7f483d238c136f0cda907c5236bddc37c57c914fbe04bf3192a7d",
+    "PoolAlloc.o": "f051905b965c790ca0503415d74fbc5d1e343182c3dc605a0b7122d953965579",
+    "ParseHelper.o": "6a10d563efabba7600b0614eb7b43b901244f4ec825e3cae051ff27c5a1dccc0",
+    "ParseContextBase.o": "cd5436edc28c7c0ffd10d28e555db15f2e3647c10a21db57b5273459cc528b04",
+    "Intermediate.o": "7a4d02a48c1013ab26bb8137f9e23b6c40c54271d5db1273438be4a11e94c352",
+    "IntermTraverse.o": "adf0803af158591ed3f084b3ced68c6ed16c2265ac5118451a6b11149ae0f640",
+    "Initialize.o": "e09e166e481915f47a170f57f0d2a23c1de625a04bdda0cfa212b64887b02bc5",
+    "InfoSink.o": "c74d811b7beea41c9dcbdc915530c3da9adc785a605374e35797dd77929e4d68",
+    "iomapper.o": "e783c905ddc617c4f92ce115db611cdbfc270992bec7cdabad5588700434e8ea",
+    "Constant.o": "efa4ae498d2e59e30764f08ec5e0366a937eac00bba759871f90d50271f2247c",
+    "attribute.o": "2e67fa51ad67ac408743470c95b949040e6e8f3d19be4a189255ea880172a3e4",
+    "glslang_tab.o": "e9e6c023abb0a12491598aeef82b26712ab33ad80f81ee2cd9268a87a9949bc0",
+    "Link.o": "f196d4af02e3335a36e453b7b3fc1fff921783cd3e22073d5546917efad8596d",
+    "CodeGen.o": "e11bd48ccb902738cc9a612b31fa6aa50542eb9a4ef142b4b56652ef05f0c00a",
+    "glslang_c_interface.o": "5beb725940ed8c95eade7c5a7dee31cbdc3acd0b37184d3c039ec8b671916a1b",
+    "resource_limits_c.o": "afd966861a762acd6dbb2d2f68a1e02f4b01927ba119509b355c9a7e7f3adeb9",
+    "ResourceLimits.o": "f3442e5f817a73a5ef06434ff7cd3f159157f6ed0754559fcec37089e1cd35dc",
+    "backend.cpp.o": "0c4414e27c358cdeea34e2bd5adf1e64c5625d6d71c64e000934d7642981c9c1",
+    "miniz_zip.c.o": "f84d8de4962c23fb55b4a2b5a9d6b7ed5c634105e294c3b9b6cd9991b6624328",
+    "miniz.c.o": "4d2a4be99475edc994e6a14ecdc3f13cd3c9b4d03e5cb06fbf4d8f166b92f09b",
+    "miniz_tinfl.c.o": "55ac61ce74d45dd6c879d82dd4c226234591bad93f33f37f6ae45d8166924be2",
+    "miniz_tdef.c.o": "610ff8082436c9e2d4023ecc89012509c380be141b4ec0ddfeda42b53470b5a5",
+    "externals__spdlog__src__sinks__base_sink.cpp.o": "e27d135ff6cef4f9805c2a64b8953d69f5a51b9f5cd264ee9af3456aaa09baff",
+    "externals__spdlog__src__sinks__rotating_file_sink.cpp.o": "6b0038c31d1d1c13640cc822477fe0b5bbdd766e985bf9fccc8cbe3d217a1363",
+    "externals__spdlog__src__sinks__ansicolor_sink.cpp.o": "53146bbdd1d5ee32c2d57b543436b17d94bc6c61ef937ecd804d324a1cae4591",
+    "externals__spdlog__src__sinks__async_sink.cpp.o": "deab63b5941243712853e8bd97e18194b1aa840004ce645e34607df7908c6391",
+    "externals__spdlog__src__sinks__stdout_sinks.cpp.o": "5c97561102e38f7d1cdb0996da3b7ba2b9ec5c3c1515cf868aeb27b8a343af1c",
+    "externals__spdlog__src__sinks__basic_file_sink.cpp.o": "fd9fbe58f378796b6e57d1b98b207288a4e26c27f96bc9ff7865f2dd93366ebb",
+    "externals__spdlog__src__details__os_filesystem.cpp.o": "f606951755e1790f1f495fcf27f38a7a399e0674d019ae668e158115bfd6e063",
+    "externals__spdlog__src__details__log_msg.cpp.o": "d21c3ace662c8c41d24f02cd152b0eab4ebc6aa1847ea2de307b8ba0d6cfc673",
+    "externals__spdlog__src__details__err_helper.cpp.o": "6fad6728fb23c0e7a99f6eb5432f522c7c7169b5c2a6132fe75943be4eb87665",
+    "externals__spdlog__src__details__os_unix.cpp.o": "72b925252405ec8e7b189c716e26993e25261321c9e34df102bc8f6767965734",
+    "externals__spdlog__src__details__async_log_msg.cpp.o": "ccae2905efac8c69cf4c98f4b7e7f3e351f299232c12adc7b55ff36ae6ce1a10",
+    "externals__spdlog__src__details__file_helper.cpp.o": "65d08ae8241a5b745c89c83fed1e015b8adc15f13d2fdf7810cdccfc4063b432",
+    "externals__spdlog__src__logger.cpp.o": "75c6cb1e9a9166abecdcf938740d98873c0daf71c617e81ebb9e9d7270fed319",
+    "externals__spdlog__src__common.cpp.o": "05356145184f720faf63f2ab479bb5dae0fa643b8302db468b6bf912596efd45",
+    "externals__spdlog__src__pattern_formatter.cpp.o": "90cbb842fea71dd9472bc91c4f03d45337959d1760e3c402d2224c2d927efecf",
+    "externals__spdlog__src__spdlog.cpp.o": "bbd06e565f15e39658b7dbf31b031878237a4a23bc9c9f97310c422b1ad1a8ee",
+    "src__common__spin_lock.cpp.o": "a3b2062a33e77a5a3556df381332f31e67e67de2f3e74b7aad1cf1fcaf3193a6",
+    "number_utils.o": "bd541ecc9caaba2e2531c29f78fd34659d4181d2ae9ad5c2d84743a2646ae719",
+    "recursive_lock.o": "b44e867607bb2e65214b609e8e5dd1ecdef6b7bd9b5bc9aef45e32c0dfd3f2d8",
+    "io_file.o": "2b574bae76dc4e3fa87e9b83cdd5c3f0a8b8bd80777608bcdeaf5162924d6b12",
+    "externals__sirit__src__instructions__barrier.cpp.o": "d52fac90a1dedc3f6df41e48e0c9532e888beb6653efec5d57b0c0fdcecedace",
+    "externals__sirit__src__instructions__flow.cpp.o": "ddc11cbcfe9c479a230ae16645c36f3ae4ae07934a2f66343f1ec9c9d8dd0999",
+    "externals__sirit__src__instructions__type.cpp.o": "2112da8007931a7065d0966d19cba5e72d2308f53c721bd9f5e4a218f4294883",
+    "externals__sirit__src__instructions__misc.cpp.o": "ad0fc45061195a5af77aa59afdf6592eaf8c504c9236d22d738f5e6d47fb5514",
+    "externals__sirit__src__instructions__group.cpp.o": "296214a5c71c445550c6f8a52dbf3937b36299fe0eb28ba535ce5d2c1b8e2b5f",
+    "externals__sirit__src__instructions__function.cpp.o": "e10cfc39158eadae6c1ab493783d7ae52c247997c15eaca44adbacf65ba39131",
+    "externals__sirit__src__instructions__annotation.cpp.o": "4a67f6a1900bb4e989843d139728cbc18a44baea45cea3acf2266b172c52ba67",
+    "externals__sirit__src__instructions__memory.cpp.o": "2134f0bb4990aaa19582c59edcd9acd385d99ff4b54c43e2a50eb2728cbe574f",
+    "externals__sirit__src__instructions__constant.cpp.o": "3dbc733a236c8675f6ca30ee3ff6c90f31eb93469daad361cac9aa5697f412ab",
+    "externals__sirit__src__instructions__atomic.cpp.o": "dbeeeb06963552a9353f0dbfe6a7cd59720279540da049f49d993e73e8934676",
+    "externals__sirit__src__instructions__derivatives.cpp.o": "317144e04ae37114181bd12978dd92497b531ddce011d1b4515133513485da42",
+    "externals__sirit__src__instructions__bit.cpp.o": "2ad21cc3833e4d94e94e9ad0396dc9bb85313e4a2a6a9ee64eeab9589903e1f6",
+    "externals__sirit__src__instructions__debug.cpp.o": "7cf4f134f1f30628f6db925b723e860484520b8aa74ee422ddd1a44c8589e9a1",
+    "externals__sirit__src__instructions__extension.cpp.o": "48c0fbaaced5cd60704e75786be3ba28c1a086c671351aafb46c881afccfc4cb",
+    "externals__sirit__src__instructions__logical.cpp.o": "eecd76efd5782e860f3d702a291214dc28d25995b241763fd80f2a5f081d0406",
+    "externals__sirit__src__instructions__arithmetic.cpp.o": "0e4d4b34d2354a5e17804630c5867dfa119992e472e31c4ed93149bd4193e693",
+    "externals__sirit__src__instructions__conversion.cpp.o": "67c9a33289e931f892e7ae2896b2079411a2035961dde677f890b6c6ea71c152",
+    "externals__sirit__src__instructions__image.cpp.o": "0a2add703891b59cc55a2aaa37f5b13433ec4045dbb374351e547fc661932fa7",
+    "externals__sirit__src__stream.cpp.o": "1fa48ff2c66f53f1cf9981024562943653c742c463ac260ad31a65ee19dd6f6e",
+    "externals__sirit__src__sirit.cpp.o": "537b05fa3f9bb11ab8bb18ecc5dcc9c639e9d86c1732c3bc3a9411cb8cc036ca",
+    "src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o": "fb23195283b6eb59c77edb59677f5a22b1faaafc9035ffe8948ad05a3351bbd6",
+    "src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o": "9618ba2b9dc3376af3ab07dbb52f2821d369c1af0fbaee60c77678c35c386621",
+    "src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o": "c0a6541c9bf02dc9bc3b18dbe338e7bc7a3126f8948b5401134f585a57ddb1a0",
+    "src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o": "ae299b071e175f741677519309a7988284e641be56166bcbe14cb8f525464987",
+    "src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o": "68ebe5d258a1b24ffa9a7c637afd19c6844cc824d364e7387d12c7029e5881c8",
+    "src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o": "7cf05b89460bd46ede3d1f2c185dbd0c360e45c0f8c6cc2f67abc74273bebc1f",
+    "src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o": "0dcc850e5155837dda334e8cbaa7b2ffc7f6c065c0cc2e6ed81cd4667c1627f9",
+    "src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o": "0f45bed4970757c8e156b4d563fbc1ed41f479c2fc9455cdcce0a6b37dea471e",
+    "src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o": "be2781883ffb137c6c5e235869e5c1152c47814ab8d4d780ff46067d8aec7f17",
+    "src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o": "ee329185c747e517cfd6050ed009cc2f83b25d7a075d99f5b25c1090944e16d0",
+    "src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o": "6e9a89c3396a9cdee77433125e6cb7d4c684080606501fd248ba7212e009c6d6",
+    "src__shader_recompiler__backend__spirv__emit_spirv.cpp.o": "0b5e17a4c780cd1429605ccc7ad1bfb3e1cf9cdef0317c750376923ef1bfa1ac",
+    "src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o": "c1763565da15f49ac8e64d2c0ae83a245703523ec29eee989c609725549a20ae",
+    "src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o": "5d3a0559cb58d0d4d7616998d5b9d8cb501b4eb5662c40a2b7a32e84fc990661",
+    "src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o": "55ffb7c0a4c2622e630a4486173f6468382c2aff19f49743825114889410c5ae",
+    "src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o": "c71eee76b4115c8788dc43cca32d896695d6d29600949520bf5f5b5ea9e47478",
+    "src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o": "66f561630e336acdc83a39fa8f4f3f6ac1ee9d753fd1059e77305794d2a63367",
+    "src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o": "5fd421a0d9b4a13364a9ef8b591e73fbbde24683b9daefd346cb4b88756c8256",
+    "src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o": "6af20c9a520bb48754555a61c5767031df4f2dd61f53141c9f63030a011b87a4",
+    "src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o": "7f18c3ed7ffd4e068b2bf4d53c2bc718e2bb82ad33593cac78ee469786ec1a63",
+    "src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o": "943815cc6a136870ee74df82c5f1ddeabd049c8346e792abe9d7a35b329328eb",
+    "src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o": "2db061650d40c2c468c68b1b1bf193a40a5bb07337acebb3009c5b52f14324bd",
+    "src__shader_recompiler__ir__passes__inject_clip_distance_attributes.cpp.o": "be1169c86c5afdf97f6ebd4aa114f2dfe74e622acf7b80166852f93db37e22d0",
+    "src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o": "77bc64cca81c606d8bd4c7be448a0c7b4aa5aefc4c2df9854233e500e82e8e7f",
+    "src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o": "d454018c48960240e73bb2a98d68faf67c257a9dfe80d9896ee451d10b2ed84c",
+    "src__shader_recompiler__ir__passes__identity_removal_pass.cpp.o": "141be02bf6d2e275ca9c309394532d3a1724c30f68dc0e44c9753c27e4ffe73c",
+    "src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o": "3a88a504b6dc4f9752f6e86799c8ddaf5721cbb3b7b44b55acbcb7a7a74d8d9b",
+    "src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o": "a20abbc11be6bc8b291d83db57817acaed8f97cacc39bb23122fe1802473f83e",
+    "src__shader_recompiler__ir__passes__ring_access_elimination.cpp.o": "4ffa94ab7afc8acda1fea3fcdfd56941d18c950b070ad11572b1f8b32dd3328a",
+    "src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o": "76117a1152bc7e536adb1a61c08f73a82778530f653159cf9b4783dcca441956",
+    "src__shader_recompiler__ir__passes__shader_info_collection_pass.cpp.o": "6d4eed82af435f0cdbfbfc929ccc46fdf1c05cae95f5e3d87863c5edad3fd2d5",
+    "src__shader_recompiler__ir__passes__hull_shader_transform.cpp.o": "33bd306c11d4e971f520e149802dcdb60e2bff7d69e132e4eded30170df6ca74",
+    "src__shader_recompiler__ir__passes__constant_propagation_pass.cpp.o": "f216e2f272b4439fdb7bc40dad430575ac59ccc605df079e1d44589ba6d58eba",
+    "src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o": "e48ba6416828b49c34eee6f2030d2f19da510004ba3916581069d1367a1bdde5",
+    "src__shader_recompiler__ir__passes__dead_code_elimination_pass.cpp.o": "6f0378f5da69cd34b6145114bcb0a7a035ba7e37390a5caee86fb40bfbb16f8d",
+    "src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o": "7202c47a7c5f957bfb74daa16d15ce66245b5cc59ff9c5f7d28de5bbc6d12da3",
+    "src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o": "cb5b7d51a85f97909e49ebfe203daa11991d91aad374f5037172e4a32e69e6d6",
+    "src__shader_recompiler__frontend__translate__export.cpp.o": "8e8a7fc5dcc25a49375e738ac50b6f8b57e66078bf0e76f59be160f36ce626af",
+    "src__shader_recompiler__frontend__translate__scalar_alu.cpp.o": "d27f11918f3d13574f0830aa0fe18b058a2c7a2c3b1efd37a15194e56ff5d547",
+    "src__shader_recompiler__frontend__translate__scalar_flow.cpp.o": "fe71a8d4a5e0b1cb2730977af461a115cdfa1a830d0e7f4c877d62b7e1d0c281",
+    "src__shader_recompiler__frontend__translate__translate.cpp.o": "ba093a87c37ef4d2f09bcd4935bdfa442b23d6c742c96aa82f441ccb0800aecd",
+    "src__shader_recompiler__frontend__translate__vector_memory.cpp.o": "16b0d9b305d974b9f78a49d7951ea31683618b46c1f1ab771e4dcdb92d90de73",
+    "src__shader_recompiler__frontend__translate__scalar_memory.cpp.o": "77434d9bc2699a793fee63ed2f1fbe0386906a73cf48825850330769500eb433",
+    "src__shader_recompiler__frontend__translate__vector_alu.cpp.o": "e3ec7a053dc3477cf1b0881a1896a47b5dcc318b0aad92779d07d2ffacd0602c",
+    "src__shader_recompiler__frontend__translate__data_share.cpp.o": "e5eee2f7788f0cc0c40fc33707e27d18b5c7461443ba56b031456a6c4ca948ed",
+    "src__shader_recompiler__ir__microinstruction.cpp.o": "521b25e16ce8ec6877a381bc9283fd95fae489f946e7a387029fa5e25932b24e",
+    "src__shader_recompiler__ir__post_order.cpp.o": "7f5d6460c77eafa0970d331423d704de19ba7d6a16aad551550b8c920e99e499",
+    "src__shader_recompiler__ir__type.cpp.o": "09d9d46e1258314c1d03e9472d007ee4414f115075a914b71c18236d6aacba01",
+    "src__shader_recompiler__ir__program.cpp.o": "7df8377b53bab0539097a38769b701deff220be13ecb741413117fe032bb79d7",
+    "src__shader_recompiler__ir__ir_emitter.cpp.o": "f4b465c964f7dfdd2db76bfb94c602e7b0e7dd6ffc00ec287cd101cd80ba1366",
+    "src__shader_recompiler__ir__patch.cpp.o": "e09b53462d76ff13191bc9ad2fd5045bf6794c3d5f3f927cdc25c61b2172cd7e",
+    "src__shader_recompiler__ir__abstract_syntax_list.cpp.o": "66a0a992e95178ac40f1a453c67fb3354667db160b33c9fab0779f9ba07d3d99",
+    "src__shader_recompiler__ir__basic_block.cpp.o": "146266ea3405088fa01d8fb41e949873c3cac1b3ac83950fb07ce647fd28b202",
+    "src__shader_recompiler__ir__value.cpp.o": "2077e36c2386d1f6965af3c60142869ecff1efe761421225bbb5d09f5a5ceac5",
+    "src__shader_recompiler__ir__opcodes.cpp.o": "d4d230550dd9ee7ed236fa937cf88ce36c7d27e88001f4806c3bdf1855986e7d",
+    "src__shader_recompiler__ir__attribute.cpp.o": "89e42e6b71a012f8edc5351bce968fa972104868801652416b8bbeb55861e310",
+    "src__shader_recompiler__frontend__format.cpp.o": "0178e25225502f27a2b1c9b808e40059b902e584bd93745881eb10ef9f6cc4a1",
+    "src__shader_recompiler__frontend__copy_shader.cpp.o": "ab44c11d3c7db5d65a4988f1e3a02f4e6606ab1489baa266c598d6058950e490",
+    "src__shader_recompiler__frontend__instruction.cpp.o": "3a64b98da1a24e536f291a9c3048f5ebf478dd04c64658dcf8412ef50d57d423",
+    "src__shader_recompiler__frontend__structured_control_flow.cpp.o": "0176694f97009ba793a929a4216bf3300efdc1a843dac47bd88cc4f6929fe831",
+    "src__shader_recompiler__frontend__fetch_shader.cpp.o": "f4b87187873c7e29d6096436dc21cdfe140e2197c8f78b325f9a5d07534c1cd8",
+    "src__shader_recompiler__frontend__control_flow_graph.cpp.o": "7cc3d75bd5ac40b7183cbe12f927ab5543ef884f5032b18d3c22b5183290423f",
+    "src__shader_recompiler__frontend__decode.cpp.o": "f5768b06c05bfcb06e13c66f838429b1e8ea898c8b5b50d25e36c179116cf224",
+    "src__shader_recompiler__recompiler.cpp.o": "f6b8d8fecc015ebd275f43b593b21b60d5f8f8c384dd6a590b93c81090c02f33",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o": "f5de37fef6e016d4ba571088fe7487790f766b530e383df2a355a8722103bde8",
+    "src__video_core__buffer_cache__fault_manager.cpp.o": "9716febd1ba12fae5944c145becd55ae4a9d397d75e5120db80c5c4a77e15479",
+    "src__video_core__buffer_cache__buffer.cpp.o": "3dd817c52fd6b1994b382a51738598c019a72805b1e7568e1d6d3db1d1c00099",
+    "src__video_core__amdgpu__regs.cpp.o": "d6ef35f52bf9ae970b38a667cf1642a7b581110692f57faf9caf22c19e239b65",
+    "src__video_core__amdgpu__liverpool.cpp.o": "986cb57fe2424ec524ec7b05df1501fca0c082d11f6058a1a3cc3ea1266905b8",
+    "src__video_core__amdgpu__tiling.cpp.o": "3c2ac6012a0bd0a75a3beff3fd8effa255f85a9710e2cfd3d166b39a9640e8e9",
+    "src__video_core__amdgpu__pixel_format.cpp.o": "a9093b13afec2a220a41e4076d39229c3e9626ad9a5dee8a9e20c45e265b3c22",
+    "src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o": "aa4e3784df65ad4e694aa81021dd1e3c11ea9e0632c9910c0f6f09c33eeb7ae6",
+    "src__video_core__renderer_vulkan__vk_platform.cpp.o": "8089e84a1a20e174eb5099e8b5544d73d9aa8c1c05e5458df0dfdff681b0a00c",
+    "src__video_core__renderer_vulkan__vk_swapchain.cpp.o": "ce426922d78e691c31d36ebcac301e0a8251175bf492b04ea9ec2f957b8b945f",
+    "src__video_core__renderer_vulkan__vk_shader_util.cpp.o": "cafa5fcc220307eba6404385b2efcdea370cea132b2778469167aa352d5bd6c7",
+    "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o": "9ec32c82d59931f326ea5a7906eb172a85bc1af57dae71ef00e9d1ef2c17b85b",
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o": "974c5c03fa76049e53ebafd8e1930648d508a9d1af309492e337f4c252db22fd",
+    "src__video_core__renderer_vulkan__liverpool_to_vk.cpp.o": "3bae09fa92948a7be02b0b4bf35f45dce75789835f545ccf18bdea1e3b90e0a4",
+    "src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o": "8438f016cc0e75c2c2bb36ad89d96826e6dd9c416124060319be7b575bcef373",
+    "src__video_core__renderer_vulkan__vk_common.cpp.o": "1886de5a5cb82f4821b8e0fd3499095212e0dfc33f59f1edac6beaa419e3904c",
+    "src__video_core__renderer_vulkan__vk_resource_pool.cpp.o": "e975ab841b2011ae258c6da48a057b8898db25630a45c96085b148c747b5f3e2",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o": "cd811cce5a12daa2793975286e6197e0054a01d5f5d02c14b358bc6237c19b39",
+    "src__video_core__renderer_vulkan__vk_instance.cpp.o": "4477cc34cb6b5cf4535d19021d0ceab3d8964112bae1800b4cd12fb6fab24f73",
+    "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o": "7cb3843e11ccb5654174ee7ff3f161ca940dcf323a50416b9a0b4e6018f53a20",
+    "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o": "c8655aef2ffed80ee8b480c1f457cde74153d37255225c1ce10faa3e79e112f0",
+    "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o": "68a0c0eb63a9486765e6c7cb3d1e3f6115904370a9fd5e019afb4824b18a0cd5",
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o": "dab75b306d606bfcdf0ffe6060938d572f6ad462d75e69663a0ea2a66f7e9efd",
+    "src__video_core__texture_cache__tile_manager.cpp.o": "7bfe95aac7f6a882233281c047e555ec53c78e674d9f60bd18108bfb5d2ccd04",
+    "src__video_core__texture_cache__texture_cache.cpp.o": "5c77bb4077a4866dec2ba4318e32b40ff613bf3d078adb7e861568f41da4ebb9",
+    "src__video_core__texture_cache__blit_helper.cpp.o": "661c9b6d1d97042f78fd5bf15321796cbdb8821ba490ea79bd5593b39c47ffa3",
+    "src__video_core__texture_cache__image_view.cpp.o": "7c03000bbac78e41f959477fc118aa73980cd4f222bd790e2895b170819ff97c",
+    "src__video_core__texture_cache__image_info.cpp.o": "d98b0f8cc044cc9353cde38f36c02a53381d16dba22627536f2a9573c32dc9be",
+    "src__video_core__texture_cache__host_compatibility.cpp.o": "7e63626bf3c6fcc29fee40700a47c33a382195411b62c8c3b43dd77f32d7c626",
+    "src__video_core__texture_cache__sampler.cpp.o": "ac3f9a770db880fd2a832e5636f004786b3c61d69c85461ccaa2f779b6d3056d",
+    "src__video_core__texture_cache__image.cpp.o": "7a957b418114f8cb6b2bbd7ec5ce521222c53d87faf3ccb6f2540ee36134fa17",
+    "src__video_core__page_manager.cpp.o": "8411fead8553e9a3c6ffa0acad9cf21ee857d993f365ca604a121cea9bb63912",
+    "src__video_core__cache_storage.cpp.o": "5d9c83e9788f1cd321cb86237271584943c3a694a2d5b7bb178acac2dfe84a76"
+  },
+  "unchanged_source_count": 27,
+  "repository": "/home/icasula/e2-t135-combined",
+  "candidate_root": "/home/icasula/e2-t135-combined",
+  "unchanged_sources": [
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/main.cpp",
+      "logical": "renderer/switch_videocore/main.cpp",
+      "sha256": "c226153ce233f0a40b37c2063015ae97cf6e0bb235904fd51237fb25422391a3",
+      "accepted_sha256": "c226153ce233f0a40b37c2063015ae97cf6e0bb235904fd51237fb25422391a3"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/abi/link_bank.cpp",
+      "logical": "renderer/switch_videocore/abi/link_bank.cpp",
+      "sha256": "106ea83f0bb477345c94bfff474e1322856b1440a0f64ff411ecdb29ed2f2ebb",
+      "accepted_sha256": "106ea83f0bb477345c94bfff474e1322856b1440a0f64ff411ecdb29ed2f2ebb"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/abi/lift_videocore_abi.h",
+      "logical": "renderer/switch_videocore/abi/lift_videocore_abi.h",
+      "sha256": "b9c0334a43bb4ae93af660fc9ce985e7a56f59e0c4b7d8cdfd4c8a776e51042c",
+      "accepted_sha256": "b9c0334a43bb4ae93af660fc9ce985e7a56f59e0c4b7d8cdfd4c8a776e51042c"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/abi/driver_nro.cpp",
+      "logical": "renderer/switch_videocore/abi/driver_nro.cpp",
+      "sha256": "22e1cc5aea64762db9aeb1a25d9d06d9627c49508abc56e020bf3212844590ce",
+      "accepted_sha256": "22e1cc5aea64762db9aeb1a25d9d06d9627c49508abc56e020bf3212844590ce"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/abi/backend.cpp",
+      "logical": "renderer/switch_videocore/abi/backend.cpp",
+      "sha256": "41806450a27ef29ec45f783a01d5f9006051bd0307e17cb52bef4009ff8f87f2",
+      "accepted_sha256": "41806450a27ef29ec45f783a01d5f9006051bd0307e17cb52bef4009ff8f87f2"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/patches/t106_shared_memory_barrier_pass.cpp",
+      "logical": "renderer/switch_videocore/patches/t106_shared_memory_barrier_pass.cpp",
+      "sha256": "f6d05746fa8d679454cbc122dba3f408c115ce11600dc2c05cb26e801fe8fa4d",
+      "accepted_sha256": "f6d05746fa8d679454cbc122dba3f408c115ce11600dc2c05cb26e801fe8fa4d"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_frame_profile.h",
+      "logical": "renderer/switch_videocore/include/t8_frame_profile.h",
+      "sha256": "4ecf8a9e5ddca7c8780649e4a677f90cbbd7330bfcc60b87cb7c088f4caaf9f7",
+      "accepted_sha256": "4ecf8a9e5ddca7c8780649e4a677f90cbbd7330bfcc60b87cb7c088f4caaf9f7"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_invalidation_queue.h",
+      "logical": "renderer/switch_videocore/include/t8_invalidation_queue.h",
+      "sha256": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8",
+      "accepted_sha256": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_guest_memory.h",
+      "logical": "renderer/switch_videocore/include/t8_guest_memory.h",
+      "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+      "accepted_sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_dirty_scanner.h",
+      "logical": "renderer/switch_videocore/include/t8_dirty_scanner.h",
+      "sha256": "d072247059d96828f328c938db0ed078d1b164c5da5da68a3d79d37aff3986c8",
+      "accepted_sha256": "d072247059d96828f328c938db0ed078d1b164c5da5da68a3d79d37aff3986c8"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_shutdown_guard.h",
+      "logical": "renderer/switch_videocore/include/t8_shutdown_guard.h",
+      "sha256": "a1ce8696cafb6b0789a98a47b32c76c50e62a48e711f7a49e6b6978153a6b4bd",
+      "accepted_sha256": "a1ce8696cafb6b0789a98a47b32c76c50e62a48e711f7a49e6b6978153a6b4bd"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_fps_hud.h",
+      "logical": "renderer/switch_videocore/include/t8_fps_hud.h",
+      "sha256": "a11fa5d791f7ac25d83d8e7a3317938919f3d4f66ead23ed36783f86783b7c21",
+      "accepted_sha256": "a11fa5d791f7ac25d83d8e7a3317938919f3d4f66ead23ed36783f86783b7c21"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/t8_cache_io.h",
+      "logical": "renderer/switch_videocore/include/t8_cache_io.h",
+      "sha256": "120470cb876ad31044f0ebdbeaa00b25a5be80e39aa3937f5d62c65f65bb84b1",
+      "accepted_sha256": "120470cb876ad31044f0ebdbeaa00b25a5be80e39aa3937f5d62c65f65bb84b1"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/diagnostics/t8_oom_diag.cpp",
+      "logical": "renderer/switch_videocore/diagnostics/t8_oom_diag.cpp",
+      "sha256": "3f4b8b0d75842965c902a7e066dad9b694b7576e2c262740e5cd70dda1dcd084",
+      "accepted_sha256": "3f4b8b0d75842965c902a7e066dad9b694b7576e2c262740e5cd70dda1dcd084"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/diagnostics/t8_oom_diag.h",
+      "logical": "renderer/switch_videocore/diagnostics/t8_oom_diag.h",
+      "sha256": "25359f6f23730fab7a9d3a610d6a79f2aae6f66875fd06872b2cf19d4e0e8ca9",
+      "accepted_sha256": "25359f6f23730fab7a9d3a610d6a79f2aae6f66875fd06872b2cf19d4e0e8ca9"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/tests/fetch_shader_host_support.cpp",
+      "logical": "renderer/switch_videocore/tests/fetch_shader_host_support.cpp",
+      "sha256": "dfc216d9cc7747961e92c05abca929dcbd001b283348e776104f165b0de7474b",
+      "accepted_sha256": "dfc216d9cc7747961e92c05abca929dcbd001b283348e776104f165b0de7474b"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/tests/drain_atomic_layout.cpp",
+      "logical": "renderer/switch_videocore/tests/drain_atomic_layout.cpp",
+      "sha256": "c840354eb6f7dd240dfaf74279fb5e24c6b03692ee6de1be330dd98960602ae5",
+      "accepted_sha256": "c840354eb6f7dd240dfaf74279fb5e24c6b03692ee6de1be330dd98960602ae5"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/tests/fetch_shader_relocated.cpp",
+      "logical": "renderer/switch_videocore/tests/fetch_shader_relocated.cpp",
+      "sha256": "3e6173c6ef4a8efc3aff1ed87b27e7196297dc64ba1d543d96d866b8fb9003a0",
+      "accepted_sha256": "3e6173c6ef4a8efc3aff1ed87b27e7196297dc64ba1d543d96d866b8fb9003a0"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/tests/cache_serdes_negative.cpp",
+      "logical": "renderer/switch_videocore/tests/cache_serdes_negative.cpp",
+      "sha256": "f7704511e1d807f797672ea2b4f69e55e95311771812403c4693678b25e0232d",
+      "accepted_sha256": "f7704511e1d807f797672ea2b4f69e55e95311771812403c4693678b25e0232d"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/tests/cache_io_negative.cpp",
+      "logical": "renderer/switch_videocore/tests/cache_io_negative.cpp",
+      "sha256": "a6a746454148f1592a13c89a20943bb5cc1029a26ec263b6d40e4447668a2646",
+      "accepted_sha256": "a6a746454148f1592a13c89a20943bb5cc1029a26ec263b6d40e4447668a2646"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/tests/dirty_scanner_regressions.cpp",
+      "logical": "renderer/switch_videocore/tests/dirty_scanner_regressions.cpp",
+      "sha256": "dfcbbb53bb0ea51ec32f92b69eceea0afd42eaf24a9038d9d156079b483e368e",
+      "accepted_sha256": "dfcbbb53bb0ea51ec32f92b69eceea0afd42eaf24a9038d9d156079b483e368e"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/tests/fps_hud_vulkan_test.cpp",
+      "logical": "renderer/switch_videocore/tests/fps_hud_vulkan_test.cpp",
+      "sha256": "5e9365ea1c6e112f62135acdaba3009c75c446917ce16ba4636a1934d3014b0f",
+      "accepted_sha256": "5e9365ea1c6e112f62135acdaba3009c75c446917ce16ba4636a1934d3014b0f"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/tests/bink_multiframe_replay.cpp",
+      "logical": "renderer/switch_videocore/tests/bink_multiframe_replay.cpp",
+      "sha256": "c08e744f6ce349d864adba377f7c2ec5d9c8f133726c21ee5475948a28c78514",
+      "accepted_sha256": "c08e744f6ce349d864adba377f7c2ec5d9c8f133726c21ee5475948a28c78514"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/tests/cache_profile_negative.cpp",
+      "logical": "renderer/switch_videocore/tests/cache_profile_negative.cpp",
+      "sha256": "cdd8c6c30ba22e1e7d29a4887f94aecd431540afb903d4df1c50392c00c0543a",
+      "accepted_sha256": "cdd8c6c30ba22e1e7d29a4887f94aecd431540afb903d4df1c50392c00c0543a"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/core/memory.h",
+      "logical": "renderer/switch_videocore/include/core/memory.h",
+      "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0",
+      "accepted_sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/core/debug_state.h",
+      "logical": "renderer/switch_videocore/include/core/debug_state.h",
+      "sha256": "74fa2711d06db3eb60ba90a9ae9fa5d6595d512a0a1110ae3d5fa5f31a70887b",
+      "accepted_sha256": "74fa2711d06db3eb60ba90a9ae9fa5d6595d512a0a1110ae3d5fa5f31a70887b"
+    },
+    {
+      "path": "/home/icasula/e2-t135-combined/renderer/switch_videocore/include/core/emulator_settings.h",
+      "logical": "renderer/switch_videocore/include/core/emulator_settings.h",
+      "sha256": "bf10f9f688541227be4bf71662136159dddfee91e0cec18fc2bc26091e8c628f",
+      "accepted_sha256": "bf10f9f688541227be4bf71662136159dddfee91e0cec18fc2bc26091e8c628f"
+    }
+  ]
+}

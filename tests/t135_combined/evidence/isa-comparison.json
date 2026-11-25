@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "prohibited": 0,
+  "mrs_tpidr_el0": 0,
+  "inherited": 25,
+  "normalized_equal_09": true
+}
