@@ -108,3 +108,18 @@ void LoadVector(BlobType type,std::filesystem::path& path,std::vector<T>& v) {
  p.write_text(s)
 
  p=root/'src/video_core/renderer_vulkan/vk_pipeline_cache.cpp';p.write_text('#include "video_core/cache_storage.h"\n'+p.read_text())
+
+ # WarmUp is deliberately serial: map insertion and pipeline lookup are not synchronized.
+ # Record its cost separately from a GPU duration; no extra worker pool is created.
+ p=root/'src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp';s=p.read_text()
+ s='#include <chrono>\n'+s
+ s=s.replace('void PipelineCache::WarmUp() {','''void PipelineCache::WarmUp() {
+    struct WarmUpTimer {
+        std::chrono::steady_clock::time_point start=std::chrono::steady_clock::now();
+        ~WarmUpTimer() {
+            const auto us=std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now()-start).count();
+            std::fprintf(stderr,"T171_PRECOMPILE workers=1 elapsed_us=%lld\\n",(long long)us);
+        }
+    } warmup_timer;
+''')
+ p.write_text(s)
