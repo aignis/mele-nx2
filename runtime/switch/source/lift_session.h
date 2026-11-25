@@ -3,7 +3,23 @@
 #define LIFT_SESSION_H
 #include <stdint.h>
 #include <stddef.h>
-/* One session per process. Returns 1 only after durable RUN_BEGIN. */
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Production entry: mkdir reserves a never-reused build/run directory atomically.
+ * Repeated entropy/clock values increment the full128-bit run identifier. */
+int lift_session_reserve(const char *root, const char *build_id, uint64_t a, uint64_t b);
+const char *lift_session_directory(void);
+int lift_session_path(char *out, size_t capacity, const char *name);
+int lift_session_emergency_fd(void);
+int lift_session_phase(const char *phase, const char *operation);
+int lift_session_mark(const char *tag);
+/* No allocation, stdio, diagnostic flag, ring/profile mutex or VMA query.
+ * memory_type=-1 and type_bits=0 mean unavailable, never an inferred type. */
+int lift_session_failure(const char *phase, const char *operation, int64_t result,
+                         uint64_t size, int32_t memory_type, uint32_t type_bits);
+/* Explicit-path compatibility for host benches. Production NRO entry is reserve.
+ * Returns1 only after durable RUN_BEGIN. */
 int lift_session_start(const char *partial_path, const char *build_id, uint64_t random_a, uint64_t random_b);
 /* Preopen the dedicated sample destination once, before sampler/guest start. */
 int lift_session_attach_path(const char *path);
@@ -21,4 +37,7 @@ void lift_session_end(void);
 int lift_profile_write_failed(void);
 int lift_session_append_profile(const char *data, unsigned long size, int final);
 int lift_session_append_audio(const char *data, unsigned long size, int final);
+#ifdef __cplusplus
+}
+#endif
 #endif
