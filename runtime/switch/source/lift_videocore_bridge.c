@@ -44,10 +44,6 @@ static int started;
 int lift_vc_active;
 int lift_vc_bridge_start(void *window, uint32_t width, uint32_t height, void *guest, size_t guest_size) {
     LOCK();
-#ifdef LIFT_T27_ASYNC_SUBMIT
-    /* T29 composition: enable the E3 T27 async completion before first backend init. */
-    (void)setenv("T27_ASYNC_SUBMIT","1",1);
-#endif
     if (started || lift_vc_init(window,width,height,guest,guest_size)) { UNLOCK(); return -1; }
     started=1; __atomic_store_n(&lift_vc_active,1,__ATOMIC_RELEASE); UNLOCK(); return 0;
 }

@@ -43,7 +43,6 @@
 #include "t8_invalidation_queue.h"
 #include "t8_frame_profile.h"
 #include "t8_shutdown_guard.h"
-#include "t27_submit.h"
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
 #endif
@@ -125,7 +124,6 @@ struct Context {
  std::unique_ptr<PresentImage> output;
  std::unique_ptr<HudStaging> hud;
  bool faulted=false;
- T8::SubmitWindow in_flight;
  void drain(){
   T8::Profile::Scope drain_timer{drain_ns};
   if(gpu){gpu->SubmitDone();
@@ -139,12 +137,6 @@ struct Context {
    if(gpu->DrainEarlyForTest()){std::fprintf(stderr,"T8_DRAIN_EARLY_RETURN\n");throw std::runtime_error("CP tail still active after WaitGpuIdle");}
 #endif
   }if(rasterizer)rasterizer->Finish();
-  if(scheduler && gpu){
-   std::exception_ptr error;
-   gpu->SendCommand<true>([&]{try{scheduler->PopPendingOperations();rasterizer->Finish();scheduler->PopPendingOperations();}catch(...){error=std::current_exception();}});
-   if(error){faulted=true;std::rethrow_exception(error);}
-   in_flight.Clear();
-  }
   if(instance){std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};try { const auto result=instance->GetDevice().waitIdle(); if(result!=vk::Result::eSuccess){faulted=true;throw std::runtime_error("GPU device drain failed");} } catch(...){faulted=true;throw;}}
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
@@ -208,31 +200,6 @@ static void run_on_gpu(Context& c,auto&& fn){
  std::exception_ptr ep;
  c.gpu->SendCommand<true>([&]{try{fn();}catch(...){ep=std::current_exception();}});
  if(ep)std::rethrow_exception(ep);
-}
-static void complete_submit(Context& c) {
- // CP must finish reading guest descriptors, shaders, indirect buffers and PM4.
- // Device buffers/staging then hold inputs until the scheduler's last-use tick.
- c.gpu->SubmitDone();
- c.gpu->WaitGpuIdle();
- bool guest_dependency = false;
- run_on_gpu(c,[&]{guest_dependency=c.rasterizer->T27TakeGuestDependency();});
- if(!T8::AsyncSubmitEnabled() || guest_dependency){
-  c.drain(); // DMA fault callbacks may read guest memory and record new uploads.
-  std::fprintf(stderr,"T27_SUBMIT sync=1 guest_dependency=%u\n",unsigned(guest_dependency));
-  return;
- }
- run_on_gpu(c,[&]{
-  // Liverpool OnSubmit already flushed this batch onto the same graphics queue.
-  c.in_flight.Commit(c.scheduler->CurrentTick()-1);
- });
- std::fprintf(stderr,"T27_SUBMIT sync=0 pending=%u\n",c.in_flight.Size());
-}
-static void admit_submit(Context& c) {
- if(!T8::AsyncSubmitEnabled())return;
- run_on_gpu(c,[&]{c.in_flight.Admit([&](u64 tick){
-  std::fprintf(stderr,"T27_BACKPRESSURE tick=%llu\n",(unsigned long long)tick);
-  c.scheduler->Wait(tick);c.scheduler->PopPendingOperations();
- });});
 }
 static void apply_invalidations(Context& c,bool close=false){
  auto batch=invalidations.Take(close);
@@ -322,7 +289,7 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
   invalidations.Open(0,UINT64_MAX);
 #endif
   T8::Profile::snapshots.Reset();
-  last_flip_ns=0;std::fprintf(stderr,"T8B_INIT arena_backing=%zu synchronous=%u InitSequence350=complete\n",guest_size,unsigned(!T8::AsyncSubmitEnabled()));return 0;
+  last_flip_ns=0;std::fprintf(stderr,"T8B_INIT arena_backing=%zu synchronous=1 InitSequence350=complete\n",guest_size);return 0;
  }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
 }
 extern "C" int lift_vc_register_buffers(uint32_t start,uint32_t count,const uint64_t* addresses,const LiftVcBufferAttr* attr){
@@ -356,17 +323,7 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
   };
   // Validate and own EVERY index before the first SubmitGfx: errors cannot partially submit.
   for(u32 i=0;i<nd;++i){copy(dcbs[i],dcb[i],i,false);if(nc)copy(ccbs[i],ccb[i],i,true);}
-  for(u32 i=0;i<nd;++i){
-#ifndef T8B_SUBMIT_TEST
-   admit_submit(c);
-#endif
-   c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});
-#ifdef T8B_SUBMIT_TEST
-   c.drain();
-#else
-   complete_submit(c);
-#endif
-  }
+  for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});c.drain();}
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   if(const char* probe=std::getenv("T8B_SUBMIT_PROBE"))output_buffer(c,u32(std::stoul(probe)),"submit",false);
 #endif

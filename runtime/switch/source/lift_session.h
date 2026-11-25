@@ -5,9 +5,8 @@
 #include <stddef.h>
 /* One session per process. Returns 1 only after durable RUN_BEGIN. */
 int lift_session_start(const char *partial_path, const char *build_id, uint64_t random_a, uint64_t random_b);
-/* Preopen the dedicated sample destination once, before sampler/guest start. */
+/* Add an existing append-only log destination, independently of diagnostic mode. */
 int lift_session_attach_path(const char *path);
-int lift_telemetry_errno(void);
 /* An optional already-open diagnostic log receives the same identity; -1 disables it. */
 void lift_session_attach_log(int fd);
 const char *lift_session_build(void);
