@@ -1,0 +1,27 @@
+{
+  "instance": "0x12b00a00",
+  "gpu_context": "0x12a73018",
+  "frame_one_based": 2,
+  "packet_start": "0x2ade8",
+  "packet_end": "0x32c44",
+  "aligned_guest_write_ranges": [
+    [
+      "0x59fc19f0",
+      4
+    ],
+    [
+      "0x59fe3b3c",
+      4
+    ],
+    [
+      "0x59fc19c0",
+      4
+    ],
+    [
+      "0x59fe3b30",
+      4
+    ]
+  ],
+  "record_equal_value_stores": true,
+  "new_QEMU_runs": 0
+}

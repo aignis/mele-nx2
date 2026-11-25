@@ -1,0 +1,115 @@
+[
+  {
+    "shader": "d9",
+    "targets": [
+      4857,
+      4832
+    ],
+    "sites": [
+      {
+        "site": 0,
+        "pointer": "%3398",
+        "index": "%3397",
+        "value": "%3396",
+        "bits": 16
+      }
+    ]
+  },
+  {
+    "shader": "d10",
+    "targets": [
+      1214,
+      1208
+    ],
+    "sites": [
+      {
+        "site": 0,
+        "pointer": "%2012",
+        "index": "%2011",
+        "value": "%2010",
+        "bits": 16
+      }
+    ]
+  },
+  {
+    "shader": "d11",
+    "targets": [
+      2428,
+      2416,
+      37327,
+      37324
+    ],
+    "sites": [
+      {
+        "site": 0,
+        "pointer": "%453",
+        "index": "%452",
+        "value": "%454",
+        "bits": 32
+      },
+      {
+        "site": 1,
+        "pointer": "%456",
+        "index": "%455",
+        "value": "%457",
+        "bits": 32
+      },
+      {
+        "site": 2,
+        "pointer": "%873",
+        "index": "%872",
+        "value": "%874",
+        "bits": 32
+      },
+      {
+        "site": 3,
+        "pointer": "%876",
+        "index": "%875",
+        "value": "%877",
+        "bits": 32
+      },
+      {
+        "site": 4,
+        "pointer": "%879",
+        "index": "%878",
+        "value": "%880",
+        "bits": 32
+      },
+      {
+        "site": 5,
+        "pointer": "%882",
+        "index": "%881",
+        "value": "%883",
+        "bits": 32
+      },
+      {
+        "site": 6,
+        "pointer": "%972",
+        "index": "%971",
+        "value": "%973",
+        "bits": 32
+      },
+      {
+        "site": 7,
+        "pointer": "%975",
+        "index": "%974",
+        "value": "%976",
+        "bits": 32
+      },
+      {
+        "site": 8,
+        "pointer": "%978",
+        "index": "%977",
+        "value": "%979",
+        "bits": 32
+      },
+      {
+        "site": 9,
+        "pointer": "%981",
+        "index": "%980",
+        "value": "%982",
+        "bits": 32
+      }
+    ]
+  }
+]
