@@ -1,0 +1,13 @@
+{
+  "README.md": "9dcbcbfcdac908f5adff46b392b88c3d37c13aab8c6e04044327ff7023ee69ce",
+  "b2-macro-diff.txt": "71a451b579557153dc08c0cadae41a49363886e22ac5ab0406fa3b3be9ab4072",
+  "comparison.json": "b15e8549851cb56be55ae60a4d7076b82a1911848630e6bd397ec809cd717f96",
+  "controls.json": "8d63a08dcaf716183b0de8ab6b875c7c9aa7e60b868499a8ccb50894e7c7dc0d",
+  "download-manifest.json": "019ea2c67e4d53df1ca24c85129b140972d6876e8ea0c58510c9c26bd22c1af3",
+  "download-manifest.json.gz": "091d472108cfac471c806fa294f759fe6969413e6de5cf60af1816ac5b1326c5",
+  "evidence.tar.gz": "e9f011feb339c0d78e40a5d5288b93a6c27da1193043bf00f1a50953b46dea1f",
+  "multicore-litmus.log": "d1b087d5d734fba19dfeda1285902733e405150835d7bcb7fd78a5bc4ccdb9b0",
+  "pending-artifact.json": "1589a1c7de90e6258934367b52e7f79511eac1865c1c00613e447dd3130fffa9",
+  "pending-machine-match.json": "67aae814d1038f4ecd05abad6ff2c7d7b0cc1914c489e65e7942301f27d6e4dd",
+  "source-hashes.json": "881100e4dbd5017bf2c68490ff0851a0b52dc34e95f980e3c6c7c2d143c4739f"
+}
