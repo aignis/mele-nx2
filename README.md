@@ -44,6 +44,7 @@ AArch64 guest CPU/HLE with a video-core mock, not Horizon or the Switch Vulkan r
 | `18-ME1-17-cache-diagnostics.nro` | 182,022,200 | `650ce4e2c9af894a7b19601f97c4d9c336e855d7296ba90a29731d6d8c7946c4` |
 | `19-ME1-18-buffer-memory-reference.nro` | 182,026,296 | `ab1a6b0547990adbb3fc26eeaa1289d21c95e9b3be84e313b91effac7ec9b8d2` |
 | `20-ME1-19-prealloc-drain.nro` | 182,026,296 | `7212867f5942342e8380b5fcb9b2ffd9c6132f5199eac74dafa21deb1b345c92` |
+| `21-ME1-19-adaptive-growth.nro` | 182,026,296 | `1cd18f2857b6577c77a63bb3f5341c3bd2ee90dd670e47686cd2af055247f9ce` |
 
 **11 ? multicore on 09.** Four guest CPU preferences, graphics/submission on core 4 and
 services on core 5, subject to Horizon's effective CPU mask. Includes B1, B2/B3, B4 and B6;
@@ -237,6 +238,34 @@ fixtures, not a guest playthrough or a console memory/performance measurement.
 No seed bank was requested. **FTP and physical Switch 2 testing are pending.** Whether
 this avoids the 19 failure remains unverified; the 19 artifact is preserved.
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/d634fc541d4e2522786223d09977d10619a70ecd/tests/t198_nro20/evidence/delivery.json).
+
+**21 - adaptive anticipatory buffer growth on 19.** Composes exact 19 (`313d3753`)
+with `1b67e884` using `scripts/t209_build_library.py`. This is independent of 20:
+no T198 preallocation drain or active-resource eviction is included. When VMA's
+committed block bytes plus the incoming request reach the renderer's existing
+critical-memory threshold, optional left/right stream-leap growth is suppressed.
+Below that pressure threshold the existing growth policy remains unchanged.
+Required connected buffer capacity is retained; existing buffers are not shrunk.
+The 19 allocation/range/lifetime telemetry remains enabled and adds required-range,
+anticipatory-byte and pressure-policy fields. Only two renderer archive members
+change from exact 19; the scheduler and Vulkan instance members are unchanged.
+Final NRO/ELF `check_nro`, ISA (zero prohibited instructions; 25 inherited observations),
+adaptive-policy linkage, inherited diagnostics and absence of T198 checks passed.
+
+The native Vulkan/VMA fixture passed six directed cases, both policies, three
+repetitions each, plus cross-TU trace persistence after controlled abort. On the
+160-step revisit sequence, peak tracked bytes fell from **86,704,128 to 23,298,048**
+and copied bytes from **489,816,064 to 211,304,448**. The cost of revisiting addresses
+was **82 to 161 reservations** and **81 to 160 fusions**: less anticipatory capacity
+can require more allocations and merges. Fixture medians were 304,046 versus
+114,486 microseconds, including validation; these are PC test timings, not console
+menu FPS. Under a constrained 64 MiB fixture budget the reference failed at step 46,
+while the adaptive sequence completed all 160 steps. Contents were checked, and
+low-pressure structural counters were unchanged. These directed sequences do not
+establish that the console failure of 19 is avoided.
+**No seed bank requested. FTP and physical Switch 2 testing are pending.** Build 19
+remains the memory control; 20 and 21 exercise separate mechanisms.
+[Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/3165728432a58d1f08f61c84f7422d278f194ce0/tests/t219_nro21/evidence/delivery.json).
 
 ## What the analysis phase produced
 
