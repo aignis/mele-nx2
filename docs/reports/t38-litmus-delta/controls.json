@@ -1,0 +1,19 @@
+{
+  "old_artifact_and_log_match": "PASS",
+  "old_instruction_words_match_nro": "PASS",
+  "candidate_component_comparison": "PASS",
+  "altered_nro_same_size_same_build_id_rejected": true,
+  "pending_host": "PASS",
+  "pending_asan_ubsan": "PASS",
+  "pending_negative_mp": "DETECTED",
+  "pending_negative_b2": "DETECTED",
+  "affinity_start_failure_cleanup": "PASS",
+  "persistence_append_fsync_shortwrite_eintr_errors": "PASS",
+  "pending_arm_qemu": "PASS",
+  "pending_final_nro_elf_words": "PASS",
+  "pending_final_isa": "PASS",
+  "hardware_pending": true,
+  "published_full_text_matches_executed_elf": true,
+  "published_nro_elf_isa": "PASS",
+  "original_download_manifest_bytes_preserved": true
+}

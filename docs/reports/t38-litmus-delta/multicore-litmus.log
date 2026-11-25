@@ -1,0 +1,35 @@
+
+RUN_BEGIN id=mc-133d1bfcadde5840 ticks=11515967499591 hz=31250000 process_mask=0x3f cores=0,1 init_rc=0 main_rc=0 main_core=1 priority=44 mask=0x2
+PHASE_BEGIN phase=0 requested_ns=3000000000 target_B1=100000000
+PHASE_END phase=0 name=B1_WEAK status=WEAK_WITNESS start=11515968375325 end=11516062201990 hz=31250000 workers=2 error=0 cancelled=0 goal_reached=0 preemption=0 min_iterations=52286668 bad=0 mp_bad=25262947
+WORKER phase=0 role=0 iterations=379723007 samples=0 hits=0 misses=0 bad=0 mp_bad=0 first=11515968378492 last=11516062125387 core=0 priority=59 mask=0x1 svc_rc=0 final_core=0 final_priority=59 final_mask=0x1 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+WORKER phase=0 role=1 iterations=52286668 samples=52279349 hits=9204501 misses=0 bad=0 mp_bad=25262947 first=11515968376957 last=11516062166659 core=1 priority=59 mask=0x2 svc_rc=0 final_core=1 final_priority=59 final_mask=0x2 final_svc_rc=0 first_kind=1 expected=0x4 observed=0x3 aux=0x1c98
+PHASE_BEGIN phase=1 requested_ns=3000000000 target_B1=100000000
+PHASE_END phase=1 name=B1_STLR_LDAPR status=SMOKE_BELOW_1e8 start=11516063775845 end=11516158044245 hz=31250000 workers=2 error=0 cancelled=0 goal_reached=0 preemption=0 min_iterations=29166335 bad=0 mp_bad=0
+WORKER phase=1 role=0 iterations=149191679 samples=0 hits=0 misses=0 bad=0 mp_bad=0 first=11516063776648 last=11516157526021 core=0 priority=59 mask=0x1 svc_rc=0 final_core=0 final_priority=59 final_mask=0x1 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+WORKER phase=1 role=1 iterations=29166335 samples=29166335 hits=9571306 misses=0 bad=0 mp_bad=0 first=11516063777317 last=11516157525990 core=1 priority=59 mask=0x2 svc_rc=0 final_core=1 final_priority=59 final_mask=0x2 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+PHASE_BEGIN phase=2 requested_ns=3000000000 target_B1=100000000
+PHASE_END phase=2 name=B1_DMB status=SMOKE_BELOW_1e8 start=11516159595600 end=11516253863621 hz=31250000 workers=2 error=0 cancelled=0 goal_reached=0 preemption=0 min_iterations=7931903 bad=0 mp_bad=0
+WORKER phase=2 role=0 iterations=53855999 samples=0 hits=0 misses=0 bad=0 mp_bad=0 first=11516159596444 last=11516253347116 core=0 priority=59 mask=0x1 svc_rc=0 final_core=0 final_priority=59 final_mask=0x1 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+WORKER phase=2 role=1 iterations=7931903 samples=7931903 hits=7920090 misses=0 bad=0 mp_bad=0 first=11516159596743 last=11516253347142 core=1 priority=59 mask=0x2 svc_rc=0 final_core=1 final_priority=59 final_mask=0x2 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+PHASE_BEGIN phase=3 requested_ns=2000000000 target_B1=100000000
+PHASE_END phase=3 name=B2_REAL_MACROS status=PASS_SAMPLES start=11516255447893 end=11516318461918 hz=31250000 workers=4 error=0 cancelled=0 goal_reached=0 preemption=0 min_iterations=9267455 bad=0 mp_bad=0
+WORKER phase=3 role=0 iterations=26753279 samples=0 hits=0 misses=0 bad=0 mp_bad=0 first=11516255448530 last=11516317948165 core=0 priority=59 mask=0x1 svc_rc=0 final_core=0 final_priority=59 final_mask=0x1 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+WORKER phase=3 role=1 iterations=9267455 samples=0 hits=0 misses=0 bad=0 mp_bad=0 first=11516255449219 last=11516317948189 core=1 priority=59 mask=0x2 svc_rc=0 final_core=1 final_priority=59 final_mask=0x2 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+WORKER phase=3 role=2 iterations=26781183 samples=0 hits=8938194 misses=17842989 bad=0 mp_bad=0 first=11516255449089 last=11516317948438 core=0 priority=59 mask=0x1 svc_rc=0 final_core=0 final_priority=59 final_mask=0x1 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+WORKER phase=3 role=3 iterations=9292287 samples=0 hits=1438268 misses=7854019 bad=0 mp_bad=0 first=11516255450167 last=11516317948508 core=1 priority=59 mask=0x2 svc_rc=0 final_core=1 final_priority=59 final_mask=0x2 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+PHASE_BEGIN phase=4 requested_ns=1500000000 target_B1=100000000
+PHASE_END phase=4 name=B3_ALIGNED_HALVES status=PASS_SAMPLES start=11516320023025 end=11516367409840 hz=31250000 workers=3 error=0 cancelled=0 goal_reached=0 preemption=0 min_iterations=350884 bad=0 mp_bad=0
+WORKER phase=4 role=0 iterations=350884 samples=0 hits=0 misses=0 bad=0 mp_bad=0 first=11516320023806 last=11516366898068 core=0 priority=59 mask=0x1 svc_rc=0 final_core=0 final_priority=59 final_mask=0x1 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+WORKER phase=4 role=1 iterations=350884 samples=0 hits=0 misses=0 bad=0 mp_bad=0 first=11516320025009 last=11516366898300 core=1 priority=59 mask=0x2 svc_rc=0 final_core=1 final_priority=59 final_mask=0x2 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+WORKER phase=4 role=2 iterations=350884 samples=0 hits=0 misses=0 bad=0 mp_bad=0 first=11516320024910 last=11516366898087 core=1 priority=59 mask=0x2 svc_rc=0 final_core=1 final_priority=59 final_mask=0x2 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+PHASE_BEGIN phase=5 requested_ns=1500000000 target_B1=100000000
+PHASE_END phase=5 name=B3_SPLIT_LOW_COMMIT status=PASS_SAMPLES start=11516368971608 end=11516415851962 hz=31250000 workers=3 error=0 cancelled=0 goal_reached=0 preemption=0 min_iterations=350212 bad=0 mp_bad=0
+WORKER phase=5 role=0 iterations=350212 samples=0 hits=0 misses=0 bad=0 mp_bad=0 first=11516368972287 last=11516415846611 core=0 priority=59 mask=0x1 svc_rc=0 final_core=0 final_priority=59 final_mask=0x1 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+WORKER phase=5 role=1 iterations=350212 samples=0 hits=0 misses=0 bad=0 mp_bad=0 first=11516368973425 last=11516415846890 core=1 priority=59 mask=0x2 svc_rc=0 final_core=1 final_priority=59 final_mask=0x2 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+WORKER phase=5 role=2 iterations=350212 samples=0 hits=0 misses=0 bad=0 mp_bad=0 first=11516368973316 last=11516415846675 core=1 priority=59 mask=0x2 svc_rc=0 final_core=1 final_priority=59 final_mask=0x2 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+PHASE_BEGIN phase=6 requested_ns=1000000000 target_B1=100000000
+PHASE_END phase=6 name=HORIZON_EQUAL_PRIORITY status=NONE_OBSERVED start=11516417409777 end=11516448682035 hz=31250000 workers=2 error=0 cancelled=0 goal_reached=0 preemption=0 min_iterations=0 bad=0 mp_bad=0
+WORKER phase=6 role=0 iterations=991473664 samples=0 hits=0 misses=0 bad=0 mp_bad=0 first=11516417410911 last=11516448659876 core=0 priority=44 mask=0x1 svc_rc=0 final_core=0 final_priority=44 final_mask=0x1 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+WORKER phase=6 role=1 iterations=0 samples=0 hits=0 misses=0 bad=0 mp_bad=0 first=11516448659998 last=11516448659998 core=0 priority=44 mask=0x1 svc_rc=0 final_core=0 final_priority=44 final_mask=0x1 final_svc_rc=0 first_kind=0 expected=0x0 observed=0x0 aux=0x0
+RUN_END id=mc-133d1bfcadde5840 ran=7 expected=7 cancelled=0 init_rc=0 failures=0 incomplete=0 b1_targets=0 io_error=0 ticks=11516449196695

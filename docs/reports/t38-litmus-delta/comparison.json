@@ -1,0 +1,817 @@
+{
+  "status": "PASS",
+  "artifact_commit": "a9ab8b53",
+  "candidate_commit": "ad4b4a71",
+  "build_id": "mc-133d1bfcadde5840",
+  "nro_sha256": "941d5ddf0a90cd107515ba3ab2ca14e0511a4b3a8bd3d3f87f2ef9b6f7ddcc63",
+  "elf_sha256": "e5016a9625bbb6169bb1bfbcd901a406e5864a7d85636376fab422ed5069cfcb",
+  "log_sha256": "d1b087d5d734fba19dfeda1285902733e405150835d7bcb7fd78a5bc4ccdb9b0",
+  "binding": "Recorded build ID matches sealed NRO/ELF and deployment #595-596; log has no runtime executable hash",
+  "effective_process_mask": "0x3f",
+  "component_comparison": {
+    "b1_gpr_litmus_byte_identical": true,
+    "b3_label_header_byte_identical": true,
+    "b2_store_macro_identical": true,
+    "b2_pair_validation_prefix_identical": true,
+    "b2_quota_instruction_suffix_identical": true,
+    "b2_changed": "Global ADRP/ADD quota -> TPIDRRO_EL0 + TLS[504] + TPREL per-thread quota"
+  },
+  "functions": {
+    "b1_publish_weak": {
+      "start": "1e84",
+      "last": "1ea4",
+      "words": 9,
+      "instruction_sha256": "2f9a630e6a9e8952f57855320a0fad21a38487c1dbaed9d67c5a143fb0978901",
+      "relevant": []
+    },
+    "b1_publish_release": {
+      "start": "1ea8",
+      "last": "1ecc",
+      "words": 10,
+      "instruction_sha256": "eabed73faa97ff4dc456f1898f5fc1e8099c79974f7e2027881abdb4f345fe0b",
+      "relevant": [
+        {
+          "pc": "1ec4",
+          "word": "c89ffce1",
+          "asm": "stlr\tx1, [x7]"
+        }
+      ]
+    },
+    "b1_publish_fenced": {
+      "start": "1ed0",
+      "last": "1ef8",
+      "words": 11,
+      "instruction_sha256": "f0b7b83330480699afa6731de90f50894fcce5730de27ba2f87f49be1fe00577",
+      "relevant": [
+        {
+          "pc": "1ee0",
+          "word": "d5033bbf",
+          "asm": "dmb\tish"
+        },
+        {
+          "pc": "1eec",
+          "word": "d5033bbf",
+          "asm": "dmb\tish"
+        }
+      ]
+    },
+    "b1_observe_weak": {
+      "start": "1efc",
+      "last": "1f1c",
+      "words": 9,
+      "instruction_sha256": "2d1d653e52d5fababbd396736b4c34008139281e8c8e37e057085f0623bdbf2b",
+      "relevant": []
+    },
+    "b1_observe_acquire": {
+      "start": "1f20",
+      "last": "1f44",
+      "words": 10,
+      "instruction_sha256": "e375106af7010d4ac6d97fcc01b983b677aa491b15d230e98ba702d3b765700b",
+      "relevant": [
+        {
+          "pc": "1f34",
+          "word": "f8bfc0e0",
+          "asm": "ldapr\tx0, [x7]"
+        }
+      ]
+    },
+    "b1_observe_fenced": {
+      "start": "1f48",
+      "last": "1f70",
+      "words": 11,
+      "instruction_sha256": "ed089c40185a34ffca347c2f1b33699929ae266b8fde163d7e12a14b74902f28",
+      "relevant": [
+        {
+          "pc": "1f5c",
+          "word": "d50339bf",
+          "asm": "dmb\tishld"
+        },
+        {
+          "pc": "1f68",
+          "word": "d50339bf",
+          "asm": "dmb\tishld"
+        }
+      ]
+    },
+    "b2_publish": {
+      "start": "1f74",
+      "last": "1fdc",
+      "words": 27,
+      "instruction_sha256": "ace8a0ced63306d6adb11a4067aeedbf73b0f4da27f33a0400d1160425f510eb",
+      "relevant": [
+        {
+          "pc": "1fa0",
+          "word": "c85ffca6",
+          "asm": "ldaxr\tx6, [x5]"
+        },
+        {
+          "pc": "1fb4",
+          "word": "c8017ca7",
+          "asm": "stxr\tw1, x7, [x5]"
+        },
+        {
+          "pc": "1fbc",
+          "word": "d5033bbf",
+          "asm": "dmb\tish"
+        },
+        {
+          "pc": "1fcc",
+          "word": "c89ffca6",
+          "asm": "stlr\tx6, [x5]"
+        }
+      ]
+    },
+    "b2_read": {
+      "start": "1fe0",
+      "last": "2080",
+      "words": 41,
+      "instruction_sha256": "4d12d28f3d33db2e620529763836459fd62deea6d09c9cf58c9ad6d829fa0647",
+      "relevant": [
+        {
+          "pc": "1ff0",
+          "word": "88dffc22",
+          "asm": "ldar\tw2, [x1]"
+        },
+        {
+          "pc": "2000",
+          "word": "88dffc22",
+          "asm": "ldar\tw2, [x1]"
+        },
+        {
+          "pc": "2020",
+          "word": "c8dffc22",
+          "asm": "ldar\tx2, [x1]"
+        },
+        {
+          "pc": "2038",
+          "word": "d50339bf",
+          "asm": "dmb\tishld"
+        }
+      ]
+    },
+    "worker": {
+      "start": "ca0",
+      "last": "12e4",
+      "words": 402,
+      "instruction_sha256": "a45d2b72f853828d571009a98bd45e0f79578ca4dda43c2761ce842a41274ef6",
+      "relevant": [
+        {
+          "pc": "d20",
+          "word": "889ffe80",
+          "asm": "stlr\tw0, [x20]"
+        },
+        {
+          "pc": "d38",
+          "word": "88dffe80",
+          "asm": "ldar\tw0, [x20]"
+        },
+        {
+          "pc": "d4c",
+          "word": "b8bfc2e0",
+          "asm": "ldapr\tw0, [x23]"
+        },
+        {
+          "pc": "d5c",
+          "word": "88dffe80",
+          "asm": "ldar\tw0, [x20]"
+        },
+        {
+          "pc": "db8",
+          "word": "889ffe80",
+          "asm": "stlr\tw0, [x20]"
+        },
+        {
+          "pc": "e74",
+          "word": "f8bfc320",
+          "asm": "ldapr\tx0, [x25]"
+        },
+        {
+          "pc": "e84",
+          "word": "f8bfc000",
+          "asm": "ldapr\tx0, [x0]"
+        },
+        {
+          "pc": "ebc",
+          "word": "889fff7c",
+          "asm": "stlr\tw28, [x27]"
+        },
+        {
+          "pc": "f9c",
+          "word": "b8bfc000",
+          "asm": "ldapr\tw0, [x0]"
+        },
+        {
+          "pc": "1008",
+          "word": "b8bfc360",
+          "asm": "ldapr\tw0, [x27]"
+        },
+        {
+          "pc": "10a4",
+          "word": "b8bfc320",
+          "asm": "ldapr\tw0, [x25]"
+        },
+        {
+          "pc": "10c8",
+          "word": "b8bfc362",
+          "asm": "ldapr\tw2, [x27]"
+        },
+        {
+          "pc": "10d0",
+          "word": "b8bfc001",
+          "asm": "ldapr\tw1, [x0]"
+        },
+        {
+          "pc": "1158",
+          "word": "c89ffc20",
+          "asm": "stlr\tx0, [x1]"
+        },
+        {
+          "pc": "12e0",
+          "word": "c89fff61",
+          "asm": "stlr\tx1, [x27]"
+        }
+      ]
+    }
+  },
+  "phases": [
+    {
+      "result": {
+        "phase": "0",
+        "name": "B1_WEAK",
+        "status": "WEAK_WITNESS",
+        "start": "11515968375325",
+        "end": "11516062201990",
+        "hz": "31250000",
+        "workers": "2",
+        "error": "0",
+        "cancelled": "0",
+        "goal_reached": "0",
+        "preemption": "0",
+        "min_iterations": "52286668",
+        "bad": "0",
+        "mp_bad": "25262947"
+      },
+      "workers": [
+        {
+          "phase": "0",
+          "role": "0",
+          "iterations": "379723007",
+          "samples": "0",
+          "hits": "0",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11515968378492",
+          "last": "11516062125387",
+          "core": "0",
+          "priority": "59",
+          "mask": "0x1",
+          "svc_rc": "0",
+          "final_core": "0",
+          "final_priority": "59",
+          "final_mask": "0x1",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        },
+        {
+          "phase": "0",
+          "role": "1",
+          "iterations": "52286668",
+          "samples": "52279349",
+          "hits": "9204501",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "25262947",
+          "first": "11515968376957",
+          "last": "11516062166659",
+          "core": "1",
+          "priority": "59",
+          "mask": "0x2",
+          "svc_rc": "0",
+          "final_core": "1",
+          "final_priority": "59",
+          "final_mask": "0x2",
+          "final_svc_rc": "0",
+          "first_kind": "1",
+          "expected": "0x4",
+          "observed": "0x3",
+          "aux": "0x1c98"
+        }
+      ],
+      "observed_seconds": 3.00245328
+    },
+    {
+      "result": {
+        "phase": "1",
+        "name": "B1_STLR_LDAPR",
+        "status": "SMOKE_BELOW_1e8",
+        "start": "11516063775845",
+        "end": "11516158044245",
+        "hz": "31250000",
+        "workers": "2",
+        "error": "0",
+        "cancelled": "0",
+        "goal_reached": "0",
+        "preemption": "0",
+        "min_iterations": "29166335",
+        "bad": "0",
+        "mp_bad": "0"
+      },
+      "workers": [
+        {
+          "phase": "1",
+          "role": "0",
+          "iterations": "149191679",
+          "samples": "0",
+          "hits": "0",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516063776648",
+          "last": "11516157526021",
+          "core": "0",
+          "priority": "59",
+          "mask": "0x1",
+          "svc_rc": "0",
+          "final_core": "0",
+          "final_priority": "59",
+          "final_mask": "0x1",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        },
+        {
+          "phase": "1",
+          "role": "1",
+          "iterations": "29166335",
+          "samples": "29166335",
+          "hits": "9571306",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516063777317",
+          "last": "11516157525990",
+          "core": "1",
+          "priority": "59",
+          "mask": "0x2",
+          "svc_rc": "0",
+          "final_core": "1",
+          "final_priority": "59",
+          "final_mask": "0x2",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        }
+      ],
+      "observed_seconds": 3.0165888
+    },
+    {
+      "result": {
+        "phase": "2",
+        "name": "B1_DMB",
+        "status": "SMOKE_BELOW_1e8",
+        "start": "11516159595600",
+        "end": "11516253863621",
+        "hz": "31250000",
+        "workers": "2",
+        "error": "0",
+        "cancelled": "0",
+        "goal_reached": "0",
+        "preemption": "0",
+        "min_iterations": "7931903",
+        "bad": "0",
+        "mp_bad": "0"
+      },
+      "workers": [
+        {
+          "phase": "2",
+          "role": "0",
+          "iterations": "53855999",
+          "samples": "0",
+          "hits": "0",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516159596444",
+          "last": "11516253347116",
+          "core": "0",
+          "priority": "59",
+          "mask": "0x1",
+          "svc_rc": "0",
+          "final_core": "0",
+          "final_priority": "59",
+          "final_mask": "0x1",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        },
+        {
+          "phase": "2",
+          "role": "1",
+          "iterations": "7931903",
+          "samples": "7931903",
+          "hits": "7920090",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516159596743",
+          "last": "11516253347142",
+          "core": "1",
+          "priority": "59",
+          "mask": "0x2",
+          "svc_rc": "0",
+          "final_core": "1",
+          "final_priority": "59",
+          "final_mask": "0x2",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        }
+      ],
+      "observed_seconds": 3.016576672
+    },
+    {
+      "result": {
+        "phase": "3",
+        "name": "B2_REAL_MACROS",
+        "status": "PASS_SAMPLES",
+        "start": "11516255447893",
+        "end": "11516318461918",
+        "hz": "31250000",
+        "workers": "4",
+        "error": "0",
+        "cancelled": "0",
+        "goal_reached": "0",
+        "preemption": "0",
+        "min_iterations": "9267455",
+        "bad": "0",
+        "mp_bad": "0"
+      },
+      "workers": [
+        {
+          "phase": "3",
+          "role": "0",
+          "iterations": "26753279",
+          "samples": "0",
+          "hits": "0",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516255448530",
+          "last": "11516317948165",
+          "core": "0",
+          "priority": "59",
+          "mask": "0x1",
+          "svc_rc": "0",
+          "final_core": "0",
+          "final_priority": "59",
+          "final_mask": "0x1",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        },
+        {
+          "phase": "3",
+          "role": "1",
+          "iterations": "9267455",
+          "samples": "0",
+          "hits": "0",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516255449219",
+          "last": "11516317948189",
+          "core": "1",
+          "priority": "59",
+          "mask": "0x2",
+          "svc_rc": "0",
+          "final_core": "1",
+          "final_priority": "59",
+          "final_mask": "0x2",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        },
+        {
+          "phase": "3",
+          "role": "2",
+          "iterations": "26781183",
+          "samples": "0",
+          "hits": "8938194",
+          "misses": "17842989",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516255449089",
+          "last": "11516317948438",
+          "core": "0",
+          "priority": "59",
+          "mask": "0x1",
+          "svc_rc": "0",
+          "final_core": "0",
+          "final_priority": "59",
+          "final_mask": "0x1",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        },
+        {
+          "phase": "3",
+          "role": "3",
+          "iterations": "9292287",
+          "samples": "0",
+          "hits": "1438268",
+          "misses": "7854019",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516255450167",
+          "last": "11516317948508",
+          "core": "1",
+          "priority": "59",
+          "mask": "0x2",
+          "svc_rc": "0",
+          "final_core": "1",
+          "final_priority": "59",
+          "final_mask": "0x2",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        }
+      ],
+      "observed_seconds": 2.0164488
+    },
+    {
+      "result": {
+        "phase": "4",
+        "name": "B3_ALIGNED_HALVES",
+        "status": "PASS_SAMPLES",
+        "start": "11516320023025",
+        "end": "11516367409840",
+        "hz": "31250000",
+        "workers": "3",
+        "error": "0",
+        "cancelled": "0",
+        "goal_reached": "0",
+        "preemption": "0",
+        "min_iterations": "350884",
+        "bad": "0",
+        "mp_bad": "0"
+      },
+      "workers": [
+        {
+          "phase": "4",
+          "role": "0",
+          "iterations": "350884",
+          "samples": "0",
+          "hits": "0",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516320023806",
+          "last": "11516366898068",
+          "core": "0",
+          "priority": "59",
+          "mask": "0x1",
+          "svc_rc": "0",
+          "final_core": "0",
+          "final_priority": "59",
+          "final_mask": "0x1",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        },
+        {
+          "phase": "4",
+          "role": "1",
+          "iterations": "350884",
+          "samples": "0",
+          "hits": "0",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516320025009",
+          "last": "11516366898300",
+          "core": "1",
+          "priority": "59",
+          "mask": "0x2",
+          "svc_rc": "0",
+          "final_core": "1",
+          "final_priority": "59",
+          "final_mask": "0x2",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        },
+        {
+          "phase": "4",
+          "role": "2",
+          "iterations": "350884",
+          "samples": "0",
+          "hits": "0",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516320024910",
+          "last": "11516366898087",
+          "core": "1",
+          "priority": "59",
+          "mask": "0x2",
+          "svc_rc": "0",
+          "final_core": "1",
+          "final_priority": "59",
+          "final_mask": "0x2",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        }
+      ],
+      "observed_seconds": 1.51637808
+    },
+    {
+      "result": {
+        "phase": "5",
+        "name": "B3_SPLIT_LOW_COMMIT",
+        "status": "PASS_SAMPLES",
+        "start": "11516368971608",
+        "end": "11516415851962",
+        "hz": "31250000",
+        "workers": "3",
+        "error": "0",
+        "cancelled": "0",
+        "goal_reached": "0",
+        "preemption": "0",
+        "min_iterations": "350212",
+        "bad": "0",
+        "mp_bad": "0"
+      },
+      "workers": [
+        {
+          "phase": "5",
+          "role": "0",
+          "iterations": "350212",
+          "samples": "0",
+          "hits": "0",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516368972287",
+          "last": "11516415846611",
+          "core": "0",
+          "priority": "59",
+          "mask": "0x1",
+          "svc_rc": "0",
+          "final_core": "0",
+          "final_priority": "59",
+          "final_mask": "0x1",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        },
+        {
+          "phase": "5",
+          "role": "1",
+          "iterations": "350212",
+          "samples": "0",
+          "hits": "0",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516368973425",
+          "last": "11516415846890",
+          "core": "1",
+          "priority": "59",
+          "mask": "0x2",
+          "svc_rc": "0",
+          "final_core": "1",
+          "final_priority": "59",
+          "final_mask": "0x2",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        },
+        {
+          "phase": "5",
+          "role": "2",
+          "iterations": "350212",
+          "samples": "0",
+          "hits": "0",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516368973316",
+          "last": "11516415846675",
+          "core": "1",
+          "priority": "59",
+          "mask": "0x2",
+          "svc_rc": "0",
+          "final_core": "1",
+          "final_priority": "59",
+          "final_mask": "0x2",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        }
+      ],
+      "observed_seconds": 1.500171328
+    },
+    {
+      "result": {
+        "phase": "6",
+        "name": "HORIZON_EQUAL_PRIORITY",
+        "status": "NONE_OBSERVED",
+        "start": "11516417409777",
+        "end": "11516448682035",
+        "hz": "31250000",
+        "workers": "2",
+        "error": "0",
+        "cancelled": "0",
+        "goal_reached": "0",
+        "preemption": "0",
+        "min_iterations": "0",
+        "bad": "0",
+        "mp_bad": "0"
+      },
+      "workers": [
+        {
+          "phase": "6",
+          "role": "0",
+          "iterations": "991473664",
+          "samples": "0",
+          "hits": "0",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516417410911",
+          "last": "11516448659876",
+          "core": "0",
+          "priority": "44",
+          "mask": "0x1",
+          "svc_rc": "0",
+          "final_core": "0",
+          "final_priority": "44",
+          "final_mask": "0x1",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        },
+        {
+          "phase": "6",
+          "role": "1",
+          "iterations": "0",
+          "samples": "0",
+          "hits": "0",
+          "misses": "0",
+          "bad": "0",
+          "mp_bad": "0",
+          "first": "11516448659998",
+          "last": "11516448659998",
+          "core": "0",
+          "priority": "44",
+          "mask": "0x1",
+          "svc_rc": "0",
+          "final_core": "0",
+          "final_priority": "44",
+          "final_mask": "0x1",
+          "final_svc_rc": "0",
+          "first_kind": "0",
+          "expected": "0x0",
+          "observed": "0x0",
+          "aux": "0x0"
+        }
+      ],
+      "observed_seconds": 1.000712256
+    }
+  ]
+}
