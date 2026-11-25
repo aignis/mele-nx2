@@ -1,0 +1,62 @@
+--- a/runtime/switch/source/lift_hle_io.c
++++ b/runtime/switch/source/lift_hle_io.c
+@@ -242,11 +242,18 @@
+     return m;
+ }
+ 
++volatile uint32_t t130_pad_request;
++volatile uint32_t t130_pad_ack;
++volatile uint64_t t130_pad_reads;
+ static int sample_pad(Me1PadSample *s) {
+     if (g_sampler) return g_sampler(s);
+     me1_pad_neutral(s);
+     if (me1_pad_get_buttons) {
+         s->buttons = me1_pad_get_buttons() | scripted_buttons();
++        t130_pad_reads++;
++        uint32_t t130_request=__atomic_exchange_n(&t130_pad_request,0,__ATOMIC_SEQ_CST);
++        if(t130_request){s->buttons=t130_request&0x7fffffffu;t130_pad_ack++;me1_pad_edge_count++;printf("T130_PAD_DELIVER ack=%u read=%llu mask=0x%x\n",t130_pad_ack,(unsigned long long)t130_pad_reads,s->buttons);}
++
+         if (s->buttons & ME1_PAD_L2) s->l2 = 0xff;
+         if (s->buttons & ME1_PAD_R2) s->r2 = 0xff;
+     }
+--- a/runtime/switch/source/lift_render_job.c
++++ b/runtime/switch/source/lift_render_job.c
+@@ -39,7 +39,10 @@
+     return 0;
+ }
+ 
++volatile unsigned t130_capture_next;
++volatile uint64_t t130_captured_flip;
+ static int jobdump_selected(uint64_t flip) {
++    if(__atomic_exchange_n(&t130_capture_next,0,__ATOMIC_SEQ_CST)){t130_captured_flip=flip;printf("T130_CAPTURE flip=%llu\n",(unsigned long long)flip);return 1;}
+     if (jobdump_pad_edge(flip)) return 1;
+     const char *list = getenv("ME1_JOBDUMP_FLIPS");
+     if (list && *list) {
+--- a/runtime/switch/source/lift_vc_mock.c
++++ b/runtime/switch/source/lift_vc_mock.c
+@@ -9,12 +9,15 @@
+ static unsigned active,busy,submits,presents,invalidates,max_pairs,violations;
+ unsigned long long lift_vc_mock_filtered;
+ static uint64_t last_present_flip;
++static uint64_t t130_targets[16];
++static LiftVcBufferAttr t130_attrs[16];
++extern volatile uint64_t t130_captured_flip;
+ extern uint64_t lift_render_flips(void);
+ static void bad(const char *s){++violations;fprintf(stderr,"VC_MOCK_VIOLATION %s\n",s);}
+ static int mock_init(void *w,uint32_t x,uint32_t y,void *g,size_t size){(void)w;if(active||!x||!y||!g||!size){bad("init");return -1;}arena_size=size;active=1;return 0;}
+ static int mock_register_buffers(uint32_t start,uint32_t count,const uint64_t *a,const LiftVcBufferAttr *b){
+  if(!active||!a||!b||start>16||count>16-start){bad("register");return -1;}
+- for(uint32_t i=0;i<count;i++)if(a[i]>=arena_size){bad("register_range");return -1;} return 0;
++ for(uint32_t i=0;i<count;i++)if(a[i]>=arena_size){bad("register_range");return -1;} for(uint32_t i=0;i<count;i++){t130_targets[start+i]=a[i];t130_attrs[start+i]=*b;} return 0;
+ }
+ static int mock_submit_gfx(const LiftVcSpan *d,uint32_t nd,const LiftVcSpan *c,uint32_t nc){
+  if(!active||busy||nd!=nc||(nd&&(!d||!c))){bad("submit_state");return -1;}busy=1;
+@@ -24,7 +27,7 @@
+  }
+  submits++;if(nd>max_pairs)max_pairs=nd;busy=0;return 0; /* no asynchronous work: drain complete */
+ }
+-static int mock_present(uint32_t index,uint64_t arg){(void)arg;uint64_t flip=lift_render_flips();if(!active||busy||index>=16||flip<=last_present_flip){bad("present");return -1;}last_present_flip=flip;presents++;return 0;}
++static int mock_present(uint32_t index,uint64_t arg){(void)arg;uint64_t flip=lift_render_flips();if(!active||busy||index>=16||flip<=last_present_flip){bad("present");return -1;}last_present_flip=flip;presents++;if(flip==t130_captured_flip){const LiftVcBufferAttr*b=&t130_attrs[index];printf("T130_PRESENT flip=%llu index=%u target=%llx width=%u height=%u pitch=%u format=%u\n",(unsigned long long)flip,index,(unsigned long long)t130_targets[index],b->width,b->height,b->pitch,b->pixel_format);}return 0;}
+ static void mock_invalidate_memory(uint64_t a,size_t n){if(!active)return;/* Match backend.cpp after shutdown: no cache remains. */if(busy||!n||a<0x40000000ull||a>=arena_size||n>arena_size-a){bad("invalidate");return;}invalidates++;if(getenv("ME1_VC_DISPATCH_TEST"))printf("VC_MOCK_INVALIDATE %llx %zu\n",(unsigned long long)a,n);}
+ static void mock_shutdown(void){if(!active||busy)bad("shutdown");active=0;printf("VC_MOCK_FILTERED %llu\n",__atomic_load_n(&lift_vc_mock_filtered,__ATOMIC_RELAXED));printf("VC_MOCK_SUMMARY submits=%u presents=%u invalidates=%u max_pairs=%u violations=%u\n",submits,presents,invalidates,max_pairs,violations);fflush(stdout);}
+ 

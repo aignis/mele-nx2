@@ -1,0 +1,12 @@
+{
+  "scope": "HLE input contract only; no game selection/frame claimed",
+  "positive_exit": 0,
+  "negative_exit": 42,
+  "positive_down_samples": 1,
+  "positive_confirm_samples": 0,
+  "positive_mismatches": 0,
+  "diagnostic_ack": 1,
+  "negative_confirm_samples": 1,
+  "logs": "/home/icasula/e3-t130-bank/pad-positive.log",
+  "negative_log": "/home/icasula/e3-t130-bank/pad-confirmation-negative.log"
+}
