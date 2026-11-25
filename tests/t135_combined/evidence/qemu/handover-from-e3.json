@@ -1,0 +1,13 @@
+{
+  "previous": {
+    "owner": null,
+    "status": "released",
+    "previous_owner": "E3 T130",
+    "pid": null,
+    "exclusive": false,
+    "output": "/home/icasula/e3-t130-bank"
+  },
+  "qemu_pids": [],
+  "stable_free_observations": 3,
+  "mechanism": "E3 released metadata and actual QEMU absence, then validated runner takes nonblocking exclusive flock"
+}

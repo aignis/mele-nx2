@@ -1,0 +1,21 @@
+[
+  "python3",
+  "-u",
+  "-B",
+  "/home/icasula/e2-t135-combined/tests/t135_combined/run_battery.py",
+  "--owner",
+  "E2 T135",
+  "--build",
+  "/home/icasula/e2-t135-combined/out/t135/host/build.json",
+  "--out",
+  "/home/icasula/e2-t135-combined/out/t135/qemu-run/five-seeds",
+  "--variant",
+  "T135-combined13",
+  "--seeds",
+  "101,202,303,404,505",
+  "--cpus",
+  "0,1,2,3,4,5",
+  "--native-threads",
+  "--budget",
+  "1800"
+]

@@ -1,0 +1,444 @@
+{
+  "scope": "09 uses CPUs0,1/cooperative; candidate CPUs0..5/native. Descriptive per-seed comparison only, not controlled speedup or menu FPS",
+  "clock_ticks_per_second": 100,
+  "comparison": [
+    {
+      "seed": 101,
+      "status": "FAIL",
+      "baseline_status": "PASS",
+      "stop": "STALL_120S",
+      "ime_seconds": null,
+      "seconds": 226.50651231200027,
+      "baseline_ime_seconds": 804.443681566001,
+      "ime_delta_seconds": null,
+      "flips": 0,
+      "baseline_flips": 3191,
+      "flip_delta": -3191,
+      "crashes": {
+        "UNMAPPED": 0,
+        "BAD_FREE": 0,
+        "STACK_CHK": 0,
+        "HOST_BLOCK_FAULT": 0,
+        "HOST_CRASH": 0,
+        "WAIT_REG_MEM timeout": 0,
+        "VC_MOCK_VIOLATION": 0,
+        "Assertion": 0,
+        "assertion failed": 0,
+        "Segmentation fault": 0,
+        "Aborted": 1,
+        "qemu: uncaught target signal": 1
+      },
+      "baseline_crashes": {
+        "UNMAPPED": 0,
+        "BAD_FREE": 0,
+        "STACK_CHK": 0,
+        "HOST_BLOCK_FAULT": 0,
+        "HOST_CRASH": 0,
+        "WAIT_REG_MEM timeout": 0,
+        "VC_MOCK_VIOLATION": 0,
+        "Assertion": 0,
+        "assertion failed": 0,
+        "Segmentation fault": 0,
+        "Aborted": 0,
+        "qemu: uncaught target signal": 0
+      }
+    }
+  ],
+  "cpu_by_thread": {
+    "101": {
+      "candidate": [
+        {
+          "tid": 383,
+          "roles": [
+            "qemu_internal_or_unattributed",
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 138,
+          "first_ticks": 8,
+          "last_ticks": 1295,
+          "consumed_ticks": 1287
+        },
+        {
+          "tid": 384,
+          "roles": [
+            "qemu_internal_or_unattributed"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          "samples": 138,
+          "first_ticks": 0,
+          "last_ticks": 1,
+          "consumed_ticks": 1
+        },
+        {
+          "tid": 401,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 134,
+          "first_ticks": 0,
+          "last_ticks": 35,
+          "consumed_ticks": 35
+        },
+        {
+          "tid": 402,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 134,
+          "first_ticks": 0,
+          "last_ticks": 35,
+          "consumed_ticks": 35
+        },
+        {
+          "tid": 403,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 134,
+          "first_ticks": 0,
+          "last_ticks": 37,
+          "consumed_ticks": 37
+        },
+        {
+          "tid": 404,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 134,
+          "first_ticks": 0,
+          "last_ticks": 40,
+          "consumed_ticks": 40
+        },
+        {
+          "tid": 405,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 134,
+          "first_ticks": 1,
+          "last_ticks": 72,
+          "consumed_ticks": 71
+        },
+        {
+          "tid": 406,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 134,
+          "first_ticks": 1,
+          "last_ticks": 72,
+          "consumed_ticks": 71
+        },
+        {
+          "tid": 407,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 134,
+          "first_ticks": 1,
+          "last_ticks": 78,
+          "consumed_ticks": 77
+        },
+        {
+          "tid": 408,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 134,
+          "first_ticks": 4,
+          "last_ticks": 202,
+          "consumed_ticks": 198
+        },
+        {
+          "tid": 420,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 123,
+          "first_ticks": 3,
+          "last_ticks": 41,
+          "consumed_ticks": 38
+        },
+        {
+          "tid": 421,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 122,
+          "first_ticks": 2,
+          "last_ticks": 48,
+          "consumed_ticks": 46
+        },
+        {
+          "tid": 422,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 122,
+          "first_ticks": 0,
+          "last_ticks": 1,
+          "consumed_ticks": 1
+        },
+        {
+          "tid": 423,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 122,
+          "first_ticks": 2,
+          "last_ticks": 40,
+          "consumed_ticks": 38
+        },
+        {
+          "tid": 424,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 122,
+          "first_ticks": 2,
+          "last_ticks": 43,
+          "consumed_ticks": 41
+        },
+        {
+          "tid": 425,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 122,
+          "first_ticks": 2,
+          "last_ticks": 42,
+          "consumed_ticks": 40
+        },
+        {
+          "tid": 426,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 122,
+          "first_ticks": 2,
+          "last_ticks": 42,
+          "consumed_ticks": 40
+        },
+        {
+          "tid": 427,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 122,
+          "first_ticks": 32,
+          "last_ticks": 133,
+          "consumed_ticks": 101
+        },
+        {
+          "tid": 428,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 120,
+          "first_ticks": 8,
+          "last_ticks": 58,
+          "consumed_ticks": 50
+        },
+        {
+          "tid": 429,
+          "roles": [
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "samples": 120,
+          "first_ticks": 19,
+          "last_ticks": 126,
+          "consumed_ticks": 107
+        }
+      ],
+      "baseline": [
+        {
+          "tid": 1167204,
+          "roles": [
+            "qemu_internal_or_unattributed",
+            "guest"
+          ],
+          "cpus": [
+            0,
+            1
+          ],
+          "samples": 804,
+          "first_ticks": 8,
+          "last_ticks": 83851,
+          "consumed_ticks": 83843
+        },
+        {
+          "tid": 1167205,
+          "roles": [
+            "qemu_internal_or_unattributed"
+          ],
+          "cpus": [
+            0,
+            1
+          ],
+          "samples": 804,
+          "first_ticks": 0,
+          "last_ticks": 130,
+          "consumed_ticks": 130
+        }
+      ]
+    }
+  }
+}

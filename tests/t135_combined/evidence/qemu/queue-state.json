@@ -1,0 +1,13 @@
+{
+  "status": "VERIFYING_FREE_WINDOW",
+  "owner": {
+    "owner": null,
+    "status": "released",
+    "previous_owner": "E3 T130",
+    "pid": null,
+    "exclusive": false,
+    "output": "/home/icasula/e3-t130-bank"
+  },
+  "qemu_pids": [],
+  "observed_unix": 1795622059.9463887
+}

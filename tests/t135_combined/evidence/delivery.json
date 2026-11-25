@@ -1,5 +1,5 @@
 {
-  "status": "STATIC_GATES_PASS_BANK_PENDING",
+  "status": "QEMU_FAIL",
   "task": "T135",
   "branch": "e2/t135-combined",
   "base": "f5e12abc7eff12d49e448d872f2f0caa66a77944",
@@ -37,19 +37,22 @@
     "negative_registry": "unknown object and ambiguous archive member rejected"
   },
   "qemu": {
-    "status": "QUEUED_FOR_CONFIRMED_E3_HANDOVER",
-    "seeds": [
+    "task": "T135",
+    "status": "FAIL",
+    "completed": 1,
+    "ime_passes": 0,
+    "planned_seeds": [
       101,
       202,
       303,
       404,
       505
     ],
-    "host_binary_sha256": "9bf6cf1638801172d42c6df5b5aea3654ef4362b56997681541bdf69e29415d7",
-    "service": "e2-t135-qemu.service",
-    "monitor": "/home/icasula/e2-t135-combined/out/t135/qemu-run/queue-state.json",
-    "log": "/home/icasula/e2-t135-combined/out/t135/qemu-run/runner.log",
-    "scope": "Fresh exact-runtime AArch64 host bank with VC mock; does not run Switch renderer,NVK,Horizon or measure console menu FPS"
+    "nro_sha256": "bcccd49c8213209b66ed5cd8c507f7f97d41c60673b47658b6a127ea7821cda5",
+    "runner_commit": "950f4ac7c67e652850a0b7e0531c1a20ce9a5cef",
+    "historical_failures_unchanged": true,
+    "scope": "CPU/HLE guest AArch64 with VC mock; no Horizon, real renderer or menu FPS. 09 uses CPUs0,1/cooperative; candidate CPUs0..5/native. Descriptive per-seed comparison only, not controlled speedup or menu FPS",
+    "eligible_for_single_review": false
   },
   "graphics_review": {
     "reuse": "Reviewed12 graphics members bit-identical; combined still requires its single review after five-seed gate",
