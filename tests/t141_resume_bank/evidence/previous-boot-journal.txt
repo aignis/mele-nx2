@@ -1,0 +1,80 @@
+Nov 25 17:52:03 TORRE systemd[316]: Failed to attach 316 to compat systemd cgroup /user.slice/user-1000.slice/user@1000.service/init.scope: Permission denied
+Nov 25 17:52:03 TORRE systemd-journald[51]: File /var/log/journal/fea347ee61c64ac09f80ca07e583674f/user-1000.journal corrupted or uncleanly shut down, renaming and replacing.
+Nov 25 17:52:03 TORRE systemd[316]: Queued start job for default target default.target.
+Nov 25 17:52:03 TORRE systemd[316]: Created slice app.slice - User Application Slice.
+Nov 25 17:52:03 TORRE systemd[316]: Started launchpadlib-cache-clean.timer - Clean up old files in the Launchpadlib cache.
+Nov 25 17:52:03 TORRE systemd[316]: Reached target paths.target - Paths.
+Nov 25 17:52:03 TORRE systemd[316]: Reached target timers.target - Timers.
+Nov 25 17:52:03 TORRE systemd[316]: Starting dbus.socket - D-Bus User Message Bus Socket...
+Nov 25 17:52:03 TORRE systemd[316]: Listening on dirmngr.socket - GnuPG network certificate management daemon.
+Nov 25 17:52:03 TORRE systemd[316]: Listening on gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+Nov 25 17:52:03 TORRE systemd[316]: Listening on gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+Nov 25 17:52:03 TORRE systemd[316]: Starting gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+Nov 25 17:52:03 TORRE systemd[316]: Listening on gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+Nov 25 17:52:03 TORRE systemd[316]: Listening on keyboxd.socket - GnuPG public key management service.
+Nov 25 17:52:03 TORRE systemd[316]: Listening on pk-debconf-helper.socket - debconf communication socket.
+Nov 25 17:52:03 TORRE systemd[316]: Listening on snapd.session-agent.socket - REST API socket for snapd user session agent.
+Nov 25 17:52:03 TORRE systemd[316]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+Nov 25 17:52:03 TORRE systemd[316]: Listening on gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+Nov 25 17:52:03 TORRE systemd[316]: Reached target sockets.target - Sockets.
+Nov 25 17:52:03 TORRE systemd[316]: Reached target basic.target - Basic System.
+Nov 25 17:52:03 TORRE systemd[316]: Reached target default.target - Main User Target.
+Nov 25 17:52:03 TORRE systemd[316]: Startup finished in 226ms.
+Nov 25 17:52:03 TORRE systemd[1]: Started user@1000.service - User Manager for UID 1000.
+Nov 25 17:52:03 TORRE systemd[1]: Started session-21.scope - Session 21 of User icasula.
+Nov 25 17:52:03 TORRE systemd[1]: dmesg.service: Deactivated successfully.
+Nov 25 17:52:03 TORRE kernel: misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+Nov 25 17:52:03 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Nov 25 17:52:03 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Nov 25 17:52:03 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+Nov 25 17:52:03 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:04 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 17:52:05 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:06 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 17:52:06 TORRE kernel: misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+Nov 25 17:52:07 TORRE snapd[157]: standby.go:101: standby conditions met, initiating standby...
+Nov 25 17:52:07 TORRE snapd[157]: daemon.go:569: gracefully waiting for running hooks
+Nov 25 17:52:07 TORRE snapd[157]: daemon.go:571: done waiting for running hooks
+Nov 25 17:52:08 TORRE systemd[316]: Started e2-t140-bank.service - /usr/bin/python3 -u -B /home/icasula/e2-t135-combined/tests/t140_corrected_bank/service.py.
+Nov 25 17:52:10 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 17:52:10 TORRE snapd[157]: standby.go:121: standby monitoring stop requested
+Nov 25 17:52:10 TORRE snapd[157]: overlord.go:568: Released state lock file
+Nov 25 17:52:10 TORRE snapd[157]: seclog.go:189: security logger disabled
+Nov 25 17:52:10 TORRE snapd[157]: daemon stop requested to wait for socket activation
+Nov 25 17:52:10 TORRE systemd[1]: snapd.service: Deactivated successfully.
+Nov 25 17:52:18 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 17:52:32 TORRE systemd[1]: systemd-timedated.service: Deactivated successfully.
+Nov 25 17:52:34 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 17:53:06 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 17:54:06 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 17:55:06 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 17:56:06 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 17:57:06 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 17:57:39 TORRE systemd[316]: launchpadlib-cache-clean.service - Clean up old files in the Launchpadlib cache was skipped because of an unmet condition check (ConditionPathExists=/home/icasula/.launchpadlib/api.launchpad.net/cache).
+Nov 25 17:58:06 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 17:59:06 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 18:00:06 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 18:01:06 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 18:02:06 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 18:03:06 TORRE wsl-pro-service[161]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/halco/.ubuntupro/.address": open /mnt/c/Users/halco/.ubuntupro/.address: no such file or directory
+Nov 25 18:03:06 TORRE wsl-pro-service[161]: WARNING Exiting after <nil>: check if the Windows agent is installed and running.
+Nov 25 18:03:06 TORRE systemd[1]: wsl-pro.service: Deactivated successfully.
+Nov 25 18:07:06 TORRE systemd[1]: Starting systemd-tmpfiles-clean.service - Cleanup of Temporary Directories...
+Nov 25 18:07:06 TORRE systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+Nov 25 18:07:06 TORRE systemd[1]: Finished systemd-tmpfiles-clean.service - Cleanup of Temporary Directories.

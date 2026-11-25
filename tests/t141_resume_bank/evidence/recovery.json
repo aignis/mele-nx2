@@ -1,0 +1,82 @@
+{
+  "task": "T141",
+  "classification": "ENVIRONMENT_INTERRUPTED_NO_GAME_RESULT",
+  "old_boot": "9f7f8ec83ec34ee1a73db173ef606cf7",
+  "current_boot": "08376722-82dd-4eb6-bda7-6a443cc8caaa",
+  "service_absent": true,
+  "keepalive_absent": true,
+  "exit_code": null,
+  "exit_code_reason": "Transient service lost across boot; no terminal result recorded",
+  "old_reservation": {
+    "owner": "E2 T140",
+    "exclusive": true,
+    "pid": 612,
+    "output": "/home/icasula/e2-t135-combined/out/t140/qemu-run/five-seeds",
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ]
+  },
+  "other_recent_results": [],
+  "original_files": [
+    {
+      "source": "/home/icasula/e2-t135-combined/out/t140/runner.log",
+      "sha256": "89d6b549562f3a42827f0d3e216fcbdd5f88f39e8f8227c890a7cca16cb68fec",
+      "stored": "interrupted-t140/runner.log.gz"
+    },
+    {
+      "source": "/home/icasula/e2-t135-combined/out/t140/provenance-tests.log",
+      "sha256": "1f7236da98fa517349fb24eb21e3ad5ab6da1776fa75ce7e2de6fe104c2cacd9",
+      "stored": "interrupted-t140/provenance-tests.log.gz"
+    },
+    {
+      "source": "/home/icasula/e2-t135-combined/out/t140/build.log",
+      "sha256": "7ff510621dff1466ce821ec6946f908f64b038849236cf9d6fb6181222998647",
+      "stored": "interrupted-t140/build.log.gz"
+    },
+    {
+      "source": "/home/icasula/e2-t135-combined/out/t140/qemu-run/preflight.json",
+      "sha256": "6c7c7f41df10bc9b0733b8990d129a7b2cb4651d59e3d2eef46b030ac057248e",
+      "stored": "interrupted-t140/qemu-run/preflight.json"
+    },
+    {
+      "source": "/home/icasula/e2-t135-combined/out/t140/qemu-run/five-seeds/reservation.json",
+      "sha256": "e207b3be263d888f8922d68e51c1ff7421673422c4c323e3615e7ef5c5c9d6f4",
+      "stored": "interrupted-t140/qemu-run/five-seeds/reservation.json"
+    },
+    {
+      "source": "/home/icasula/e2-t135-combined/out/t140/qemu-run/five-seeds/101/debugger-command.json",
+      "sha256": "b01579f6bf6e72765ee3fc369820ec4de7ca67f62cce464a6d4a3ae1aa4b3a65",
+      "stored": "interrupted-t140/qemu-run/five-seeds/101/debugger-command.json"
+    },
+    {
+      "source": "/home/icasula/e2-t135-combined/out/t140/qemu-run/five-seeds/101/qemu.log",
+      "sha256": "3932c20282b8d19075c24e13d5653d81b429e8e3d3ec7cf11be9d9acee73feb4",
+      "stored": "interrupted-t140/qemu-run/five-seeds/101/qemu.log.gz"
+    },
+    {
+      "source": "/home/icasula/e2-t135-combined/out/t140/qemu-run/five-seeds/101/command.json",
+      "sha256": "79e80041cd853e44dceab3abb1c94df9ca05b4adaa4c7b7d0dc931d314057bd9",
+      "stored": "interrupted-t140/qemu-run/five-seeds/101/command.json"
+    },
+    {
+      "source": "/home/icasula/e2-t135-combined/out/t140/qemu-run/five-seeds/101/pids.json",
+      "sha256": "a4601893b3f9afab922dcf514545ff61b14022245cfecda78c39ae56c14268d5",
+      "stored": "interrupted-t140/qemu-run/five-seeds/101/pids.json"
+    },
+    {
+      "source": "/home/icasula/e2-t135-combined/out/t140/qemu-run/five-seeds/101/cpu-threads.jsonl",
+      "sha256": "9101121693c044f8e6271b553e5810e7e4c9bd00c2664eed0c3d7604b6c3cb3c",
+      "stored": "interrupted-t140/qemu-run/five-seeds/101/cpu-threads.jsonl.gz"
+    },
+    {
+      "source": "/home/icasula/e2-t135-combined/out/t140/qemu-run/five-seeds/101/stacks.log",
+      "sha256": "4500129ccc2c0ce40d8047f63c14f4f5f4a2fc159b706956701526479695d4cc",
+      "stored": "interrupted-t140/qemu-run/five-seeds/101/stacks.log.gz"
+    }
+  ],
+  "keepalive_hypothesis": "Tool-owned WSL client did not persist through session lifecycle; replacement uses independently launched hidden WSL client; does not prevent explicit shutdown or host reboot"
+}
