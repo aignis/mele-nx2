@@ -27,6 +27,7 @@
 #include "lift_hle_io.h"
 #include "lift_exit_chord.h"
 #include "lift_diag.h"
+#include "lift_session.h"
 
 /* AppletDisplay launch order follows switchbrew/switch-examples,
  * applet/libapplets/software-keyboard. libounce supplies the same API. */
@@ -271,7 +272,9 @@ static int stop_here(int n) {
 }
 
 int main(void) {
+    lift_session_boot_trace("main.enter",0,0,NULL);
     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* reserve identity before any file mark */
+    lift_session_boot_trace("main.session.ready",1,0,lift_session_directory());
     lift_early_mark("LIFT_MAIN");                         /* first line of main, straight to the SD */
     lift_log_early("LIFT_MAIN");
     lift_trace_open();

@@ -29,6 +29,58 @@ static void lock(unsigned *p) { while (__atomic_exchange_n(p, 1, __ATOMIC_ACQUIR
 static void unlock(unsigned *p) { __atomic_store_n(p, 0, __ATOMIC_RELEASE); }
 static int session_write_all(int fd, const char *p, size_t n);
 static int session_line(const char *kind, int fd);
+static int raw_record(int fd,const char *data,size_t n){
+ if(fd<0)return 0;
+ for(unsigned tries=0;n&&tries<32;tries++){
+  ssize_t k=write(fd,data,n);if(k<0&&errno==EINTR)continue;
+  if(k<=0)return 0;
+  data+=k;n-=(size_t)k;
+ }
+ if(n)return 0;
+ for(unsigned tries=0;tries<16;tries++){if(fsync(fd)==0)return 1;if(errno!=EINTR)return 0;}
+ return 0;
+}
+/* Tiny formatter: unlike printf on the ring, this has no shared formatter state. */
+typedef struct {char text[768];size_t n;} Emergency;
+static void em_text(Emergency *w,const char *s){
+ if(!s)s="unknown";
+ for(unsigned i=0;s[i]&&i<160&&w->n<sizeof(w->text)-1;i++){
+  char c=s[i];w->text[w->n++]=(c=='\n'||c=='\r')?'_':c;
+ }
+}
+static void em_uint(Emergency *w,uint64_t v){char t[20];unsigned n=0;do{t[n++]=(char)('0'+v%10);v/=10;}while(v);while(n&&w->n<sizeof(w->text)-1)w->text[w->n++]=t[--n];}
+static void em_int(Emergency*w,int64_t v){if(v<0){em_text(w,"-");em_uint(w,(uint64_t)(-(v+1))+1);}else em_uint(w,(uint64_t)v);}
+/* Startup breadcrumbs deliberately bypass session_line, stdio, open wrappers and
+ * all logger locks. They work before session_active, and preserve caller errno.
+ * The first emergency open is observable through the platform debug sink. */
+void lift_session_boot_trace(const char *operation, int64_t result, int error,
+                             const char *path) {
+    int saved=errno;
+    Emergency w={{0},0};
+    em_text(&w,"BOOT schema=1 operation=");em_text(&w,operation);
+    em_text(&w," result=");em_int(&w,result);
+    em_text(&w," errno=");em_int(&w,error);
+    em_text(&w," build=");em_text(&w,session_build);
+    em_text(&w," run=");em_text(&w,session_run);
+    em_text(&w," path=");em_text(&w,path);w.text[w.n++]='\n';
+#ifdef __SWITCH__
+    extern void lift_boot_debug(const char *, size_t);
+    lift_boot_debug(w.text,w.n);
+#endif
+    (void)raw_record(emergency_fd,w.text,w.n);
+    /* A failed write must remain identifiable even if the raw text sink also
+     * fails. Directory names need neither formatting nor file writes. They
+     * stay inside the already reserved run; never create a shared root log. */
+    if(session_dir[0] && (result<0 || error)) {
+        Emergency marker={{0},0};em_text(&marker,session_dir);
+        em_text(&marker,"/boot-failure-");em_text(&marker,operation);
+        em_text(&marker,"-r");em_int(&marker,result);
+        em_text(&marker,"-e");em_int(&marker,error);marker.text[marker.n]=0;
+        (void)mkdir(marker.text,0777);
+    }
+    errno=saved;
+}
+static int boot_observing;
 /* Caller owns profile_lock. Errors are sticky and independent of the failed write. */
 static void telemetry_error(const char *stage, int code) {
     if (!code) code = EIO;
@@ -113,17 +165,24 @@ int lift_profile_sample(uint64_t tick, int final) {
 }
 int lift_profile_write_failed(void) { return __atomic_load_n(&profile_io_error, __ATOMIC_ACQUIRE); }
 static int session_write_all(int fd, const char *p, size_t n) {
-    while (n) { ssize_t w=write(fd,p,n); if (w<0 && errno==EINTR) continue; if (w<=0) { if(!w) errno=EIO; return 0; } p+=w; n-=(size_t)w; }
+    while (n) { ssize_t w=write(fd,p,n); if(boot_observing)lift_session_boot_trace("begin.write",w,w<0?errno:0,NULL); if (w<0 && errno==EINTR) continue; if (w<=0) { if(!w) errno=EIO; return 0; } p+=w; n-=(size_t)w; }
     return 1;
 }
 static int session_line(const char *kind, int fd) {
     char line[128];
     int n=snprintf(line,sizeof line,"%s build=%s run=%s\n",kind,session_build,session_run);
+    if(boot_observing)lift_session_boot_trace("begin.format",n,n<0?errno:0,NULL);
     return n>0 && (size_t)n<sizeof line && session_write_all(fd,line,(size_t)n);
 }
 static int session_path_line(const char *path, const char *kind) {
-    int fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666); if(fd<0) return 0;
-    int ok=session_line(kind,fd); if(fsync(fd)!=0) ok=0; if(close(fd)!=0) ok=0; return ok;
+    if(boot_observing)lift_session_boot_trace("begin.open.enter",0,0,path);
+    int fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
+    if(boot_observing)lift_session_boot_trace("begin.open",fd,fd<0?errno:0,path);
+    if(fd<0) return 0;
+    int ok=session_line(kind,fd);
+    int rc=fsync(fd);if(boot_observing)lift_session_boot_trace("begin.fsync",rc,rc?errno:0,path);if(rc)ok=0;
+    rc=close(fd);if(boot_observing)lift_session_boot_trace("begin.close",rc,rc?errno:0,path);if(rc)ok=0;
+    return ok;
 }
 void lift_session_end(void) {
     if (__atomic_exchange_n(&session_ending, 1, __ATOMIC_ACQ_REL) || !session_active) return;
@@ -147,13 +206,24 @@ void lift_session_end(void) {
     if(session_log_fd>=0) { (void)session_line("RUN_END",session_log_fd); (void)fsync(session_log_fd); }
 }
 int lift_session_start(const char *path,const char *build,uint64_t a,uint64_t b) {
+    lift_session_boot_trace("start.enter",session_active,0,path);
     if(session_active) return 1;
     if(!path || !build || strlen(path)>=sizeof session_path || strlen(build)!=32) return 0;
     for(unsigned i=0;i<32;i++) if(!((build[i]>='0' && build[i]<='9') || (build[i]>='a' && build[i]<='f'))) return 0;
     strcpy(session_path,path); strcpy(session_build,build);
-    snprintf(session_run,sizeof session_run,"%016llx%016llx",(unsigned long long)a,(unsigned long long)b);
-    if(atexit(lift_session_end)!=0) return 0;
-    if(!session_path_line(session_path,"RUN_BEGIN")) return 0;
+    int run_length=snprintf(session_run,sizeof session_run,"%016llx%016llx",(unsigned long long)a,(unsigned long long)b);
+    lift_session_boot_trace("start.run.format",run_length,run_length<0?errno:0,path);
+    lift_session_boot_trace("start.identity",1,0,session_path);
+    lift_session_boot_trace("start.atexit.enter",0,0,session_path);
+    errno=0; /* atexit does not promise an errno value on failure. */
+    int rc=atexit(lift_session_end);
+    lift_session_boot_trace("start.atexit",rc,rc?errno:0,session_path);
+    if(rc) return 0;
+    boot_observing=1;
+    int ok=session_path_line(session_path,"RUN_BEGIN");
+    boot_observing=0;
+    lift_session_boot_trace("start.RUN_BEGIN",ok,ok?0:errno,session_path);
+    if(!ok) return 0;
     session_active=1; return 1;
 }
 int lift_session_attach_path(const char *path) {
@@ -207,27 +277,6 @@ int lift_session_path(char *out,size_t capacity,const char *path){
  if(n<0||(size_t)n>=capacity){errno=ENAMETOOLONG;return 0;}return 1;
 }
 int lift_session_emergency_fd(void){return emergency_fd;}
-static int raw_record(int fd,const char *data,size_t n){
- if(fd<0)return 0;
- for(unsigned tries=0;n&&tries<32;tries++){
-  ssize_t k=write(fd,data,n);if(k<0&&errno==EINTR)continue;
-  if(k<=0)return 0;
-  data+=k;n-=(size_t)k;
- }
- if(n)return 0;
- for(unsigned tries=0;tries<16;tries++){if(fsync(fd)==0)return 1;if(errno!=EINTR)return 0;}
- return 0;
-}
-/* Tiny formatter: unlike printf on the ring, this has no shared formatter state. */
-typedef struct {char text[768];size_t n;} Emergency;
-static void em_text(Emergency *w,const char *s){
- if(!s)s="unknown";
- for(unsigned i=0;s[i]&&i<160&&w->n<sizeof(w->text)-1;i++){
-  char c=s[i];w->text[w->n++]=(c=='\n'||c=='\r')?'_':c;
- }
-}
-static void em_uint(Emergency *w,uint64_t v){char t[20];unsigned n=0;do{t[n++]=(char)('0'+v%10);v/=10;}while(v);while(n&&w->n<sizeof(w->text)-1)w->text[w->n++]=t[--n];}
-static void em_int(Emergency*w,int64_t v){if(v<0){em_text(w,"-");em_uint(w,(uint64_t)(-(v+1))+1);}else em_uint(w,(uint64_t)v);}
 int lift_session_failure(const char*phase,const char*operation,int64_t result,uint64_t size,int32_t memory_type,uint32_t bits){
  Emergency w={{0},0};em_text(&w,"FAILURE schema=1 build=");em_text(&w,session_build);em_text(&w," run=");em_text(&w,session_run);
  em_text(&w," phase=");em_text(&w,phase);em_text(&w," operation=");em_text(&w,operation);em_text(&w," result_available=");em_uint(&w,result!=INT64_MIN);em_text(&w," result=");em_int(&w,result);
@@ -247,6 +296,7 @@ int lift_session_mark(const char*tag){
 }
 
 int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t b){
+ lift_session_boot_trace("reserve.enter",session_active,0,root);
  if(session_active)return 1;
  if(!root||!build||strlen(build)!=32){errno=EINVAL;return 0;}
  for(unsigned i=0;i<32;i++)if(!((build[i]>='0'&&build[i]<='9')||(build[i]>='a'&&build[i]<='f'))){errno=EINVAL;return 0;}
@@ -262,14 +312,21 @@ int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t 
  }
  char path[512];
  if(!lift_session_path(path,sizeof path,"emergency.log"))goto fail;
- emergency_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);if(emergency_fd<0)goto fail;
+ lift_session_boot_trace("reserve.emergency.enter",0,0,path);
+ emergency_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);
+ lift_session_boot_trace("reserve.emergency",emergency_fd,emergency_fd<0?errno:0,path);if(emergency_fd<0)goto fail;
  if(!lift_session_path(path,sizeof path,"t8-fatal.log"))goto fail;
- fatal_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);if(fatal_fd<0)goto fail;
+ lift_session_boot_trace("reserve.fatal.enter",0,0,path);
+ fatal_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);
+ lift_session_boot_trace("reserve.fatal",fatal_fd,fatal_fd<0?errno:0,path);if(fatal_fd<0)goto fail;
  if(!lift_session_path(path,sizeof path,"session.partial"))goto fail;
- partial_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);if(partial_fd<0)goto fail;
+ lift_session_boot_trace("reserve.partial.enter",0,0,path);
+ partial_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);
+ lift_session_boot_trace("reserve.partial",partial_fd,partial_fd<0?errno:0,path);if(partial_fd<0)goto fail;
+ lift_session_boot_trace("reserve.start.enter",0,0,path);
  if(!lift_session_start(path,build,a,b))goto fail;
  if(!session_line("RUN_BEGIN",emergency_fd)||fsync(emergency_fd)||!session_line("RUN_BEGIN",fatal_fd)||fsync(fatal_fd))goto fail;
- (void)lift_session_mark("session_reserved");return 1;
+ (void)lift_session_mark("session_reserved");lift_session_boot_trace("reserve.complete",1,0,path);return 1;
 fail:
- {int saved=errno;if(emergency_fd>=0)close(emergency_fd);if(fatal_fd>=0)close(fatal_fd);if(partial_fd>=0)close(partial_fd);emergency_fd=fatal_fd=partial_fd=-1;session_active=0;session_dir[0]=0;errno=saved;return 0;}
+ {int saved=errno;lift_session_boot_trace("reserve.fail",0,saved,path);if(emergency_fd>=0)close(emergency_fd);if(fatal_fd>=0)close(fatal_fd);if(partial_fd>=0)close(partial_fd);emergency_fd=fatal_fd=partial_fd=-1;session_active=0;session_dir[0]=0;errno=saved;return 0;}
 }
