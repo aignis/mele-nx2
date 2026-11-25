@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "elf_sha256": "735d4061e282ed0eec2fec9b24ec4080550ec9b888b7c0ab7c874a4d8715999a",
+  "capture": "/home/icasula/e3-t8b-dirty-scanner-v10-20261124/bink-caps/flip_001.me1cap",
+  "checked_machine_sites": {
+    "0x604f71": "4c8b17",
+    "0x604f8e": "498d1c42",
+    "0x605045": "c5fa7f246b",
+    "0x605060": "0fb72cb0",
+    "0x605064": "81e5ff1f0000",
+    "0x60506d": "81cd00600000",
+    "0x605073": "66892c73"
+  },
+  "initial_metadata": [
+    {
+      "table": "Y",
+      "base": "0x59fbf400",
+      "block": 302,
+      "address": "0x59fc19c0",
+      "u16": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "low13": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "Y",
+      "base": "0x59fbf400",
+      "block": 303,
+      "address": "0x59fc19e0",
+      "u16": [
+        57344,
+        57344,
+        57344,
+        57344,
+        57344,
+        57344,
+        57344,
+        57344,
+        57344,
+        57344,
+        57344,
+        57344,
+        57344,
+        57344,
+        57344,
+        57344
+      ],
+      "low13": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "U-linked-table",
+      "base": "0x59fe31c0",
+      "block": 302,
+      "address": "0x59fe3b30",
+      "u16": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "low13": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "U-linked-table",
+      "base": "0x59fe31c0",
+      "block": 303,
+      "address": "0x59fe3b38",
+      "u16": [
+        57344,
+        57344,
+        57344,
+        57344
+      ],
+      "low13": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "V-linked-table",
+      "base": "0x59fec130",
+      "block": 302,
+      "address": "0x59fecaa0",
+      "u16": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "low13": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "V-linked-table",
+      "base": "0x59fec130",
+      "block": 303,
+      "address": "0x59fecaa8",
+      "u16": [
+        65531,
+        57344,
+        57344,
+        57344
+      ],
+      "low13": [
+        8187,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "retained_stack_descriptors": [
+    {
+      "address": "0x6bffa68",
+      "qwords": [
+        "0x59fbf400",
+        "0x59ff50c0",
+        "0x59ffaeb4",
+        "0x59ff50c0"
+      ]
+    },
+    {
+      "address": "0x6bffa88",
+      "qwords": [
+        "0x59fe31c0",
+        "0x5a984730",
+        "0x5a989438",
+        "0x5a984730"
+      ]
+    },
+    {
+      "address": "0x6bffaa8",
+      "qwords": [
+        "0x59fec130",
+        "0x5abef060",
+        "0x5abf3fe4",
+        "0x5abef060"
+      ]
+    }
+  ],
+  "limits": [
+    "Stack contents are retained bytes, not proof of execution PC/frame.",
+    "Chroma table order is not yet independently mapped to U/V in CPU producer.",
+    "Candidate formula proven statically; actual call for frame2 block303 needs reserved dynamic observation."
+  ]
+}
