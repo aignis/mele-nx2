@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e3-t37-readback-20261125b/switch/lease-objects.a",
+  "bytes": 1536348,
+  "sha256": "9446d6198c75b75f6b781d80839c8412bd5ab2b673eaa7cb3bd08b9e3761124a",
+  "member_count": 3,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

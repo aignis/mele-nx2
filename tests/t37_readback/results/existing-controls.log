@@ -1,0 +1,14 @@
+PASS B1_case1
+PASS B1_case2
+PASS B2_case1
+PASS R1_reentrancy
+PASS R2_clean_image_1texel
+PASS R3a_wait_reg_mem (wait + immediate)
+PASS R3b_staged_hash_toctou
+PASS R4_buffer_marks_image_cpudirty
+PASS gpu_image_provenance
+PASS same_gen_single_hash
+PASS unmap_remap
+PASS same_4k_page_clobber_parity
+PASS is_mapped_false (NEVER->unmapped->mapped->KNOWN)
+PASS force_general_shaderwrite_barriers

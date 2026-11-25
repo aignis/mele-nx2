@@ -1,0 +1,19 @@
+{
+  "pc": "0x110912",
+  "capture": "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_1686.me1cap",
+  "capture_sha256": "6062401fa89d769a09d56f332316de177ad32f2fe70891d933de286bc6636809",
+  "guest_address": 1116434,
+  "file_offset": 1116506,
+  "original_bytes": "c5f811442f14",
+  "sealed_b1_source": "/home/icasula/e1-t22-two-core-evidence/b1/sources/code_018.s",
+  "sealed_b1_sha256": "da65658a8aa027e4e5792df09db5392eda7989c1b22861747898663fbfcc345b",
+  "annotation": "// 0x110912: Prefix(0xc5) Prefix(0xf8) VMOVUPS [RDI+RBP+0x14], X0",
+  "repaired_arm_instructions": [
+    "    mov x16, x24",
+    "    add x16, x16, x25",
+    "    add x16, x16, #20",
+    "    dmb ish",
+    "    str q0, [x28, x16]"
+  ],
+  "scope": "Exact isolated x86 instruction at the guest address on PC; ARM translation source checked, not executed on ARM hardware in this Vulkan bank."
+}

@@ -1,0 +1,68 @@
+{
+  "base": "ad4b4a71f0f16dbad3252dcfc5f277a14500013a",
+  "results": {
+    "baseline-raw": {
+      "copy_tid": 1052789,
+      "guest_tid": 1052796,
+      "exit_code": 42,
+      "mismatching_bytes": 16,
+      "final_sha256": "c1f4f9b7b95fd45ff6b7fbc2b094fddd0530f423ee84176527e15ce898aa40f0",
+      "expected_sha256": "838e2805b6d4f9898393e86ecd8c3e7b9aa754ee268d110ce77355b42c0dd4af",
+      "binary_sha256": "eeaec05d1e7864798ade2c5d4cbc9ddc970eb027e9fe109ccafdb3c7b7436be2",
+      "real_pc": "0x110912",
+      "instruction_bytes": "c5f811442f14",
+      "guest_thread_and_copy_thread_distinct": true
+    },
+    "late-only": {
+      "copy_tid": 1052816,
+      "guest_tid": 1052823,
+      "exit_code": 42,
+      "mismatching_bytes": 16,
+      "final_sha256": "c1f4f9b7b95fd45ff6b7fbc2b094fddd0530f423ee84176527e15ce898aa40f0",
+      "expected_sha256": "838e2805b6d4f9898393e86ecd8c3e7b9aa754ee268d110ce77355b42c0dd4af",
+      "binary_sha256": "eeaec05d1e7864798ade2c5d4cbc9ddc970eb027e9fe109ccafdb3c7b7436be2",
+      "real_pc": "0x110912",
+      "instruction_bytes": "c5f811442f14",
+      "guest_thread_and_copy_thread_distinct": true
+    },
+    "fixed-sync": {
+      "copy_tid": 1052843,
+      "guest_tid": 1052850,
+      "exit_code": 0,
+      "mismatching_bytes": 0,
+      "final_sha256": "838e2805b6d4f9898393e86ecd8c3e7b9aa754ee268d110ce77355b42c0dd4af",
+      "expected_sha256": "838e2805b6d4f9898393e86ecd8c3e7b9aa754ee268d110ce77355b42c0dd4af",
+      "binary_sha256": "7b2016b78059e7d23fe047de6f0393d56f8ce10845019aa796a73ea1ef7dc53f",
+      "real_pc": "0x110912",
+      "instruction_bytes": "c5f811442f14",
+      "guest_thread_and_copy_thread_distinct": true
+    },
+    "fixed-async-entry": {
+      "copy_tid": 1052870,
+      "guest_tid": 1052877,
+      "exit_code": 0,
+      "mismatching_bytes": 0,
+      "final_sha256": "838e2805b6d4f9898393e86ecd8c3e7b9aa754ee268d110ce77355b42c0dd4af",
+      "expected_sha256": "838e2805b6d4f9898393e86ecd8c3e7b9aa754ee268d110ce77355b42c0dd4af",
+      "binary_sha256": "7b2016b78059e7d23fe047de6f0393d56f8ce10845019aa796a73ea1ef7dc53f",
+      "real_pc": "0x110912",
+      "instruction_bytes": "c5f811442f14",
+      "guest_thread_and_copy_thread_distinct": true
+    },
+    "fixed-raw-negative": {
+      "copy_tid": 1052897,
+      "guest_tid": 1052904,
+      "exit_code": 42,
+      "mismatching_bytes": 16,
+      "final_sha256": "c1f4f9b7b95fd45ff6b7fbc2b094fddd0530f423ee84176527e15ce898aa40f0",
+      "expected_sha256": "838e2805b6d4f9898393e86ecd8c3e7b9aa754ee268d110ce77355b42c0dd4af",
+      "binary_sha256": "7b2016b78059e7d23fe047de6f0393d56f8ce10845019aa796a73ea1ef7dc53f",
+      "real_pc": "0x110912",
+      "instruction_bytes": "c5f811442f14",
+      "guest_thread_and_copy_thread_distinct": true
+    }
+  },
+  "contract": "Readback intent owns the byte interval before recording until final TryWriteBacking; a later participating guest store must run afterward. Raw ad4b4a71 guest stores remain unprotected until E1 integrates the acquire/release contract.",
+  "arm_ordering_hardware_verified": false,
+  "switch_objects_tls_clean": true
+}

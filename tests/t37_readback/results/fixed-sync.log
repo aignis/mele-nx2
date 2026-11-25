@@ -1,0 +1,9 @@
+[Render.Vulkan] <Info> (fixed-bank) vk_instance.cpp:635 CollectDeviceParameters: GPU_Vendor: llvmpipe
+[Render.Vulkan] <Info> (fixed-bank) vk_instance.cpp:636 CollectDeviceParameters: GPU_Model: llvmpipe (LLVM 20.1.2, 256 bits)
+[Render.Vulkan] <Info> (fixed-bank) vk_instance.cpp:638 CollectDeviceParameters: GPU_Vulkan_Driver: llvmpipe 25.2.8
+T37_TRY_WRITE entered address=50400000 size=4096 source0=22 tid=1052843
+T37_GUEST attempt pc=110912 destination=50400054 bytes=16 tid=1052850
+T37_LEASE writer_blocked=1 disjoint_progress=1
+T37_TRY_WRITE copied=1
+T37_GUEST executed pc=110912 leased=1
+T37_RESULT mode=fixed path=sync final_guest_preserved=1 mismatching_bytes=0

@@ -1,0 +1,9 @@
+
+/home/icasula/e3-t37-readback-20261125b/native/fixed-sync/guest-instruction.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000110912 <.data>:
+  110912:	c5 f8 11 44 2f 14    	vmovups %xmm0,0x14(%rdi,%rbp,1)
+  110918:	c3                   	ret
