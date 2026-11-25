@@ -1,0 +1,651 @@
+{
+  "trace": [
+    {
+      "dispatch": 0,
+      "shader_hash": "53f1d333",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 3
+    },
+    {
+      "dispatch": 0,
+      "shader_hash": "53f1d333",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 3
+    },
+    {
+      "dispatch": 0,
+      "shader_hash": "53f1d333",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 3
+    },
+    {
+      "dispatch": 0,
+      "shader_hash": "53f1d333",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 3
+    },
+    {
+      "dispatch": 0,
+      "shader_hash": "53f1d333",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 3
+    },
+    {
+      "dispatch": 1,
+      "shader_hash": "931fd64a",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 6
+    },
+    {
+      "dispatch": 1,
+      "shader_hash": "931fd64a",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2bd230",
+      "tick": 6
+    },
+    {
+      "dispatch": 1,
+      "shader_hash": "931fd64a",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 6
+    },
+    {
+      "dispatch": 1,
+      "shader_hash": "931fd64a",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2bd230",
+      "tick": 6
+    },
+    {
+      "dispatch": 1,
+      "shader_hash": "931fd64a",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 6
+    },
+    {
+      "dispatch": 2,
+      "shader_hash": "50707da1",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2bba80",
+      "tick": 9
+    },
+    {
+      "dispatch": 2,
+      "shader_hash": "50707da1",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2bba80",
+      "tick": 9
+    },
+    {
+      "dispatch": 2,
+      "shader_hash": "50707da1",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2bba80",
+      "tick": 9
+    },
+    {
+      "dispatch": 2,
+      "shader_hash": "50707da1",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2bba80",
+      "tick": 9
+    },
+    {
+      "dispatch": 2,
+      "shader_hash": "50707da1",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2bba80",
+      "tick": 9
+    },
+    {
+      "dispatch": 3,
+      "shader_hash": "6fda3731",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 10
+    },
+    {
+      "dispatch": 3,
+      "shader_hash": "6fda3731",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2bd230",
+      "tick": 10
+    },
+    {
+      "dispatch": 3,
+      "shader_hash": "6fda3731",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 10
+    },
+    {
+      "dispatch": 3,
+      "shader_hash": "6fda3731",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2bd230",
+      "tick": 10
+    },
+    {
+      "dispatch": 3,
+      "shader_hash": "6fda3731",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 10
+    },
+    {
+      "dispatch": 4,
+      "shader_hash": "3216031a",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2bba80",
+      "tick": 13
+    },
+    {
+      "dispatch": 4,
+      "shader_hash": "3216031a",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2bba80",
+      "tick": 13
+    },
+    {
+      "dispatch": 4,
+      "shader_hash": "3216031a",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2bba80",
+      "tick": 13
+    },
+    {
+      "dispatch": 4,
+      "shader_hash": "3216031a",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2bba80",
+      "tick": 13
+    },
+    {
+      "dispatch": 4,
+      "shader_hash": "3216031a",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2bba80",
+      "tick": 13
+    },
+    {
+      "dispatch": 5,
+      "shader_hash": "91e6c9d9",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2c0190",
+      "tick": 16
+    },
+    {
+      "dispatch": 5,
+      "shader_hash": "91e6c9d9",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2c0190",
+      "tick": 16
+    },
+    {
+      "dispatch": 5,
+      "shader_hash": "91e6c9d9",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2c0190",
+      "tick": 16
+    },
+    {
+      "dispatch": 5,
+      "shader_hash": "91e6c9d9",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2c0190",
+      "tick": 16
+    },
+    {
+      "dispatch": 5,
+      "shader_hash": "91e6c9d9",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2c0190",
+      "tick": 16
+    },
+    {
+      "dispatch": 6,
+      "shader_hash": "93159b80",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 19
+    },
+    {
+      "dispatch": 6,
+      "shader_hash": "93159b80",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 19
+    },
+    {
+      "dispatch": 6,
+      "shader_hash": "93159b80",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 19
+    },
+    {
+      "dispatch": 6,
+      "shader_hash": "93159b80",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 19
+    },
+    {
+      "dispatch": 6,
+      "shader_hash": "93159b80",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 19
+    },
+    {
+      "dispatch": 7,
+      "shader_hash": "91e6c9d9",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 22
+    },
+    {
+      "dispatch": 7,
+      "shader_hash": "91e6c9d9",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2bd230",
+      "tick": 22
+    },
+    {
+      "dispatch": 7,
+      "shader_hash": "91e6c9d9",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 22
+    },
+    {
+      "dispatch": 7,
+      "shader_hash": "91e6c9d9",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2bd230",
+      "tick": 22
+    },
+    {
+      "dispatch": 7,
+      "shader_hash": "91e6c9d9",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 22
+    },
+    {
+      "dispatch": 8,
+      "shader_hash": "93159b80",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2bba80",
+      "tick": 25
+    },
+    {
+      "dispatch": 8,
+      "shader_hash": "93159b80",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2bba80",
+      "tick": 25
+    },
+    {
+      "dispatch": 8,
+      "shader_hash": "93159b80",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2bba80",
+      "tick": 25
+    },
+    {
+      "dispatch": 8,
+      "shader_hash": "93159b80",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2bba80",
+      "tick": 25
+    },
+    {
+      "dispatch": 8,
+      "shader_hash": "93159b80",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2bba80",
+      "tick": 25
+    },
+    {
+      "dispatch": 9,
+      "shader_hash": "53f1d333",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2c0190",
+      "tick": 28
+    },
+    {
+      "dispatch": 9,
+      "shader_hash": "53f1d333",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2c0190",
+      "tick": 28
+    },
+    {
+      "dispatch": 9,
+      "shader_hash": "53f1d333",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2c0190",
+      "tick": 28
+    },
+    {
+      "dispatch": 9,
+      "shader_hash": "53f1d333",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2c0190",
+      "tick": 28
+    },
+    {
+      "dispatch": 9,
+      "shader_hash": "53f1d333",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2c0190",
+      "tick": 28
+    },
+    {
+      "dispatch": 10,
+      "shader_hash": "931fd64a",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 31
+    },
+    {
+      "dispatch": 10,
+      "shader_hash": "931fd64a",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 31
+    },
+    {
+      "dispatch": 10,
+      "shader_hash": "931fd64a",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 31
+    },
+    {
+      "dispatch": 10,
+      "shader_hash": "931fd64a",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 31
+    },
+    {
+      "dispatch": 10,
+      "shader_hash": "931fd64a",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 31
+    },
+    {
+      "dispatch": 11,
+      "shader_hash": "50707da1",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 34
+    },
+    {
+      "dispatch": 11,
+      "shader_hash": "50707da1",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2bd230",
+      "tick": 34
+    },
+    {
+      "dispatch": 11,
+      "shader_hash": "50707da1",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 34
+    },
+    {
+      "dispatch": 11,
+      "shader_hash": "50707da1",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2bd230",
+      "tick": 34
+    },
+    {
+      "dispatch": 11,
+      "shader_hash": "50707da1",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 34
+    },
+    {
+      "dispatch": 12,
+      "shader_hash": "6fda3731",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 35
+    },
+    {
+      "dispatch": 12,
+      "shader_hash": "6fda3731",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 35
+    },
+    {
+      "dispatch": 12,
+      "shader_hash": "6fda3731",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 39
+    },
+    {
+      "dispatch": 12,
+      "shader_hash": "6fda3731",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 39
+    },
+    {
+      "dispatch": 12,
+      "shader_hash": "6fda3731",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 39
+    },
+    {
+      "dispatch": 13,
+      "shader_hash": "3216031a",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 42
+    },
+    {
+      "dispatch": 13,
+      "shader_hash": "3216031a",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2bd230",
+      "tick": 42
+    },
+    {
+      "dispatch": 13,
+      "shader_hash": "3216031a",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 46
+    },
+    {
+      "dispatch": 13,
+      "shader_hash": "3216031a",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2bd230",
+      "tick": 46
+    },
+    {
+      "dispatch": 13,
+      "shader_hash": "3216031a",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 46
+    },
+    {
+      "dispatch": 14,
+      "shader_hash": "91e6c9d9",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2bba80",
+      "tick": 49
+    },
+    {
+      "dispatch": 14,
+      "shader_hash": "91e6c9d9",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2bba80",
+      "tick": 49
+    },
+    {
+      "dispatch": 14,
+      "shader_hash": "91e6c9d9",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2bba80",
+      "tick": 49
+    },
+    {
+      "dispatch": 14,
+      "shader_hash": "91e6c9d9",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2bba80",
+      "tick": 49
+    },
+    {
+      "dispatch": 14,
+      "shader_hash": "91e6c9d9",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2bba80",
+      "tick": 49
+    },
+    {
+      "dispatch": 15,
+      "shader_hash": "93159b80",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2c0190",
+      "tick": 52
+    },
+    {
+      "dispatch": 15,
+      "shader_hash": "93159b80",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2c0190",
+      "tick": 52
+    },
+    {
+      "dispatch": 15,
+      "shader_hash": "93159b80",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2c0190",
+      "tick": 52
+    },
+    {
+      "dispatch": 15,
+      "shader_hash": "93159b80",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2c0190",
+      "tick": 52
+    },
+    {
+      "dispatch": 15,
+      "shader_hash": "93159b80",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2c0190",
+      "tick": 52
+    },
+    {
+      "dispatch": 16,
+      "shader_hash": "91e6c9d9",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 55
+    },
+    {
+      "dispatch": 16,
+      "shader_hash": "91e6c9d9",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 55
+    },
+    {
+      "dispatch": 16,
+      "shader_hash": "91e6c9d9",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 55
+    },
+    {
+      "dispatch": 16,
+      "shader_hash": "91e6c9d9",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 55
+    },
+    {
+      "dispatch": 16,
+      "shader_hash": "91e6c9d9",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2be9e0",
+      "tick": 55
+    },
+    {
+      "dispatch": 17,
+      "shader_hash": "93159b80",
+      "phase": "prepare-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 58
+    },
+    {
+      "dispatch": 17,
+      "shader_hash": "93159b80",
+      "phase": "prepare-return",
+      "command_buffer": "5574cb2bd230",
+      "tick": 58
+    },
+    {
+      "dispatch": 17,
+      "shader_hash": "93159b80",
+      "phase": "descriptor-bind-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 58
+    },
+    {
+      "dispatch": 17,
+      "shader_hash": "93159b80",
+      "phase": "descriptor-bind-return",
+      "command_buffer": "5574cb2bd230",
+      "tick": 58
+    },
+    {
+      "dispatch": 17,
+      "shader_hash": "93159b80",
+      "phase": "dispatch-entry",
+      "command_buffer": "5574cb2bd230",
+      "tick": 58
+    }
+  ],
+  "d10_tick_changes": 0,
+  "d10_handle_changes": 0,
+  "general_stream_wrap_wait_path_exists": true,
+  "general_path_observed_in_this_d10": false,
+  "source_sha256": {
+    "/home/icasula/e3-t62-bank-20261125c/src/video_core/renderer_vulkan/vk_rasterizer.cpp": "f9a66ace6a317eadd77d36dafc24a80407029bfb6ad9f252753d484bde1808d4",
+    "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_pipeline_common.cpp": "e460d51564cb609188aa8dba4bfce700967068f62e8331302e4d3e7a4c9dd774",
+    "/home/icasula/e3-t62-bank-20261125c/src/video_core/renderer_vulkan/vk_scheduler.cpp": "d6cc57ec46e20ba12568066d3b65ea4ad5493c2eb2eacf5f0e7502085db4047a",
+    "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_resource_pool.cpp": "06299a13c42a302d2e64e1f093ff2cca80ad03710488cdd583406a1d3089d632",
+    "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/buffer_cache/buffer.cpp": "ffefc98b0a543fa88d28b87cfd8fb1867ca8d2b9ff5a8365a213276a5b0c0aa2",
+    "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/buffer_cache/buffer_cache.h": "4764e4d945e7871b89e2d99e6d77d59b9fd204c5b0ffd8d344e83a41c359e446"
+  },
+  "restored_RGBA_sha256": "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881",
+  "restored_PNG": "/home/icasula/e3-t92-bank/png/control-restored.png",
+  "restored_PNG_sha256": "a5dd8b564a5f9b980f40c011b270ec99689b2cbd6fa4bb6b5d972c54cece6be3",
+  "trace_binary_sha256": "e219678c061262c3b91a234bf6edf03cff0793ed0f04b5dbfba5313fca313662",
+  "QEMU_runs": 0
+}

@@ -1,0 +1,17 @@
+{
+  "parent": "19684b28b7fa3d4919baaf82214910cd2f540c44",
+  "renderer_baseline": "4d323e05",
+  "bank": "/home/icasula/e3-t92-bank",
+  "bank_source_sha256": "b257fe721fbab78e4471c64759dcda5668378eaad95e41f03c2c643713dacdca",
+  "binary_sha256": "e219678c061262c3b91a234bf6edf03cff0793ed0f04b5dbfba5313fca313662",
+  "RAD_player_sha256": "351ffaf7f418b6a5e1575344aea499e8a7bd31b40a44c75410042227964eed37",
+  "RAD_log_sha256": "d91851094c9d39f633bb3a04f326721a6dd41dd1c780759573daf37563a01154",
+  "code_sha256": {
+    "compare.py": "a8d9b63388cf2533f764ae307d1e330dfe343f04bf73a520fdb91ce881a271d9",
+    "rad_hook.c": "97d6376ced798ae65649e50eec41ecddfca3bbfa2bab57426a409ef796beed08",
+    "capture_rad.py": "12291ebeeb82126bfb018a89d47e8130499368a968c24e4c7cd58f9901550d45",
+    "audit.py": "248078a7a22114b87a5b4396a48a204defb684c14f6296881827f31c193b4f5c",
+    "trace_route.py": "225ffb2327c3e8c608ebf68f60d6bedc80c382e60e24685c02aa0c734a31bc78"
+  },
+  "QEMU_runs": 0
+}

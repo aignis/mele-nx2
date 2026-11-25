@@ -1,0 +1,253 @@
+{
+  "images": {
+    "rad-frame2-native.png": {
+      "path": "/home/icasula/e3-t92-bank/png/rad-frame2-native.png",
+      "sha256": "66f1b7b3e6c9e1d2da27ec626d55ac020e316b529eeac9744b48e57d7c35d483",
+      "size": [
+        2880,
+        1620
+      ]
+    },
+    "difference-x4.png": {
+      "path": "/home/icasula/e3-t92-bank/png/difference-x4.png",
+      "sha256": "08d5dff745701d75b84b6f65eb21b7b9cefddcdfe9a4d861d023370e24eb4519",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "control.png": {
+      "path": "/home/icasula/e3-t92-bank/png/control.png",
+      "sha256": "a5dd8b564a5f9b980f40c011b270ec99689b2cbd6fa4bb6b5d972c54cece6be3",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "finish.png": {
+      "path": "/home/icasula/e3-t92-bank/png/finish.png",
+      "sha256": "16216a93ef848a4ba8def2b8ed464a477c61b64dfbd7394f87281297cbbf154d",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "control-finish-rad.png": {
+      "path": "/home/icasula/e3-t92-bank/png/control-finish-rad.png",
+      "sha256": "03dddfd7ae0ca2c6cfec08182959de10fc7298f49dbdebc60a2c6d85e0665f0f",
+      "size": [
+        5760,
+        1080
+      ]
+    },
+    "control-restored.png": {
+      "path": "/home/icasula/e3-t92-bank/png/control-restored.png",
+      "sha256": "a5dd8b564a5f9b980f40c011b270ec99689b2cbd6fa4bb6b5d972c54cece6be3",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "rad-frame2-1920.png": {
+      "path": "/home/icasula/e3-t92-bank/png/rad-frame2-1920.png",
+      "sha256": "393336a1b752da2741edc8b42793e0dcb95b2b648e52aa5e250a8ae434f881e6",
+      "size": [
+        1920,
+        1080
+      ]
+    }
+  },
+  "RAD_BGRA_sha256": "4a246c3658ae07b7cfced217a6677abb836403e51cd39e27aac6da2fbe723f51",
+  "regions": {
+    "full": {
+      "box": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "changed_pixels": 336211,
+      "mean_abs_RGB_control": [
+        22.612776813271605,
+        35.26273148148148,
+        35.61285204475308
+      ],
+      "mean_abs_RGB_finish": [
+        22.217818287037037,
+        35.37497974537037,
+        34.940561342592595
+      ],
+      "mean_abs_control": 31.16278677983539,
+      "mean_abs_finish": 30.844453125,
+      "closer_pixels": 167316,
+      "farther_pixels": 162571,
+      "equal_distance_pixels": 1743713,
+      "green_pixels_control": 244350,
+      "unchanged_green_pixels": 219576,
+      "green_pixels_finish": 251309
+    },
+    "upper_hull": {
+      "box": [
+        100,
+        30,
+        1000,
+        450
+      ],
+      "changed_pixels": 66109,
+      "mean_abs_RGB_control": [
+        31.063145502645504,
+        44.50431746031746,
+        43.13964814814815
+      ],
+      "mean_abs_RGB_finish": [
+        30.700457671957672,
+        44.528420634920636,
+        42.861531746031744
+      ],
+      "mean_abs_control": 39.56903703703704,
+      "mean_abs_finish": 39.36347001763668,
+      "closer_pixels": 30893,
+      "farther_pixels": 33409,
+      "equal_distance_pixels": 313698,
+      "green_pixels_control": 56356,
+      "unchanged_green_pixels": 53306,
+      "green_pixels_finish": 57578
+    },
+    "hull_and_masts": {
+      "box": [
+        600,
+        180,
+        1250,
+        550
+      ],
+      "changed_pixels": 83252,
+      "mean_abs_RGB_control": [
+        45.77085654885655,
+        56.218399168399166,
+        63.91383783783784
+      ],
+      "mean_abs_RGB_finish": [
+        45.588316008316006,
+        56.572432432432436,
+        63.69683575883576
+      ],
+      "mean_abs_control": 55.301031185031185,
+      "mean_abs_finish": 55.2858613998614,
+      "closer_pixels": 39008,
+      "farther_pixels": 42762,
+      "equal_distance_pixels": 158730,
+      "green_pixels_control": 38271,
+      "unchanged_green_pixels": 31993,
+      "green_pixels_finish": 40319
+    },
+    "core": {
+      "box": [
+        960,
+        480,
+        1320,
+        940
+      ],
+      "changed_pixels": 118130,
+      "mean_abs_RGB_control": [
+        66.67434782608696,
+        76.79850241545894,
+        104.66803743961353
+      ],
+      "mean_abs_RGB_finish": [
+        66.66474033816425,
+        77.122711352657,
+        102.9592270531401
+      ],
+      "mean_abs_control": 82.71362922705315,
+      "mean_abs_finish": 82.24889291465378,
+      "closer_pixels": 60605,
+      "farther_pixels": 56402,
+      "equal_distance_pixels": 48593,
+      "green_pixels_control": 25177,
+      "unchanged_green_pixels": 10337,
+      "green_pixels_finish": 28604
+    },
+    "beam": {
+      "box": [
+        0,
+        620,
+        1920,
+        780
+      ],
+      "changed_pixels": 107013,
+      "mean_abs_RGB_control": [
+        37.3651171875,
+        43.45560221354167,
+        62.550143229166665
+      ],
+      "mean_abs_RGB_finish": [
+        37.243382161458335,
+        43.672718098958335,
+        61.620472005208335
+      ],
+      "mean_abs_control": 47.790287543402776,
+      "mean_abs_finish": 47.51219075520834,
+      "closer_pixels": 53033,
+      "farther_pixels": 52645,
+      "equal_distance_pixels": 201522,
+      "green_pixels_control": 21710,
+      "unchanged_green_pixels": 11931,
+      "green_pixels_finish": 24219
+    },
+    "space_upper_right": {
+      "box": [
+        1400,
+        0,
+        1920,
+        550
+      ],
+      "changed_pixels": 10884,
+      "mean_abs_RGB_control": [
+        14.276748251748252,
+        27.43305944055944,
+        30.79697202797203
+      ],
+      "mean_abs_RGB_finish": [
+        13.816433566433567,
+        27.438374125874127,
+        29.91377972027972
+      ],
+      "mean_abs_control": 24.168926573426575,
+      "mean_abs_finish": 23.72286247086247,
+      "closer_pixels": 7624,
+      "farther_pixels": 3092,
+      "equal_distance_pixels": 275284,
+      "green_pixels_control": 33034,
+      "unchanged_green_pixels": 32937,
+      "green_pixels_finish": 33066
+    },
+    "space_bottom_left": {
+      "box": [
+        0,
+        800,
+        700,
+        1080
+      ],
+      "changed_pixels": 3726,
+      "mean_abs_RGB_control": [
+        9.65241836734694,
+        20.643683673469386,
+        9.648265306122449
+      ],
+      "mean_abs_RGB_finish": [
+        9.264704081632653,
+        20.64673469387755,
+        9.114372448979593
+      ],
+      "mean_abs_control": 13.314789115646258,
+      "mean_abs_finish": 13.0086037414966,
+      "closer_pixels": 2331,
+      "farther_pixels": 1231,
+      "equal_distance_pixels": 192438,
+      "green_pixels_control": 16321,
+      "unchanged_green_pixels": 16314,
+      "green_pixels_finish": 16321
+    }
+  },
+  "QEMU_runs": 0
+}
