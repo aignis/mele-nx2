@@ -43,6 +43,7 @@ AArch64 guest CPU/HLE with a video-core mock, not Horizon or the Switch Vulkan r
 | `17-ME1-16-scratch-diagnostic.nro` | 182,018,104 | `d2e33733248c4351277a0b23c16b36eb11f4971bdebc9089522da42c5b14a9e8` |
 | `18-ME1-17-cache-diagnostics.nro` | 182,022,200 | `650ce4e2c9af894a7b19601f97c4d9c336e855d7296ba90a29731d6d8c7946c4` |
 | `19-ME1-18-buffer-memory-reference.nro` | 182,026,296 | `ab1a6b0547990adbb3fc26eeaa1289d21c95e9b3be84e313b91effac7ec9b8d2` |
+| `20-ME1-19-prealloc-drain.nro` | 182,026,296 | `7212867f5942342e8380b5fcb9b2ffd9c6132f5199eac74dafa21deb1b345c92` |
 
 **11 ? multicore on 09.** Four guest CPU preferences, graphics/submission on core 4 and
 services on core 5, subject to Horizon's effective CPU mask. Includes B1, B2/B3, B4 and B6;
@@ -220,6 +221,22 @@ not proof of a completed fusion for this failed request. The logs do not establi
 portion of the pending bytes was safe to reclaim, or that preventive GC would avoid the
 failure; that remains under investigation.
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/313d3753c09c6774435b426213eb1847ab08fcd0/tests/t200_nro19/evidence/delivery.json).
+
+**20 - completed-retirement drain experiment on 19.** Composes exact 19 (`313d3753`)
+with `de00422e` using `scripts/t198_build_library.py`. Before buffer-overlap resolution
+and reservation, it drains completed scheduler operations without waiting for unfinished
+GPU work or evicting active resources. Callback execution is guarded against recursive
+queue draining. VMA callbacks and the wrapped `vkFreeMemory` distinguish tracked live,
+peak and actually returned bytes; `t8-buffer.log` adds per-reservation drain records.
+The 19 range/allocation/lifetime diagnostics, 18 cache diagnostics and 17 scratch-failure
+instrumentation remain linked. Final NRO/ELF `check_nro`, ISA (zero prohibited instructions;
+25 inherited observations), instrumented calls and drain-before-reservation checks passed.
+Six native Vulkan fixture cases passed budget, copy/reuse, completed versus unfinished
+retirements, callback recursion and actual free-return accounting. These are native
+fixtures, not a guest playthrough or a console memory/performance measurement.
+No seed bank was requested. **FTP and physical Switch 2 testing are pending.** Whether
+this avoids the 19 failure remains unverified; the 19 artifact is preserved.
+[Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/d634fc541d4e2522786223d09977d10619a70ecd/tests/t198_nro20/evidence/delivery.json).
 
 ## What the analysis phase produced
 
