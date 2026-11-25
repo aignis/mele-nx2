@@ -1,0 +1,20 @@
+{
+  "E1_batch": "/home/icasula/e1-t100-qemu-five-seeds-recovered-20261125",
+  "E1_batch_status": "FAIL",
+  "E1_ime_passes": 0,
+  "build_id": "2a985f129bfc40ca91b4aeb69b35dd3a",
+  "elf": {
+    "bytes": 406289280,
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/final.elf",
+    "sha256": "78b5d4ffccf08c1193ffe56c5330ffa2daad89be04e45974419ae4aa63da3c76"
+  },
+  "memory_limit_mib": 3072,
+  "nro": {
+    "bytes": 181997624,
+    "path": "/home/icasula/e1-t100-six-core-nro/dist/11-ME1-09-six-core-t100.nro",
+    "sha256": "52169a0fb98de9b5089e877fbd541d630086c01d8e0028baac339cb6e6911794"
+  },
+  "pid": 472,
+  "scope": "ABI and provider gate passed; candidate readiness additionally requires E1 5/5 and single review.",
+  "status": "FINAL_ABI_PASS"
+}

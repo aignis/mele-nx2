@@ -1,0 +1,25 @@
+{
+  "status": "E1_BANK_NOT_5_OF_5",
+  "original_seed_status": "FAIL",
+  "ime_reached": true,
+  "seed": 101,
+  "ime_seconds": 1254.478560201,
+  "flips": 6253,
+  "watched_crashes": 0,
+  "guest_os_threads_attributed": 32,
+  "last_reported_guest_cpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "failed_gate": "stacks_saved_before_termination=false; GDB killed after capture timeout",
+  "gdb_rc": -9,
+  "capture_wait_seconds": 25.03461756599995,
+  "raw_result": "/home/icasula/e1-t100-qemu-five-seeds-recovered-20261125/101/result.json",
+  "raw_result_sha256": "80b36e94ae37eaf17281374b85077f929465e6668c1e7460d631feffe29a7412",
+  "action_owner": "E1: preserve the completed IME evidence, resolve end-of-run capture policy and continue the sole candidate battery. E2 has not modified E1 files or launched QEMU.",
+  "scope": "Original run remains FAIL; no claim of five passing seeds."
+}

@@ -204,14 +204,37 @@ def capture_link(recipe,receipt_path):
  save(receipt_path,cat);return cat
 
 def identity(row):return (row['kind'],row['path'],row.get('member'))
-def verify(cat,registry,layouts):
+def verify_project_inheritance(row,entry,cache):
+ proof=entry['project_inheritance'];path=proof['boundary'];require(sha(path)==proof['boundary_sha256'],'INHERITED_BOUNDARY_CHANGED')
+ if path not in cache:
+  b=json.loads(Path(path).read_text());require(b['status']=='PRIVATE_ARCHIVE_BOUNDARY_VERIFIED','UNVERIFIED_PROJECT_BOUNDARY')
+  require(sha(b['accepted_archive'])==b['accepted_archive_sha256'],'ACCEPTED_ARCHIVE_CHANGED')
+  require(sha(b['candidate_archive'])==b['candidate_archive_sha256'],'INHERITED_ARCHIVE_CHANGED')
+  original={x['member']:x['sha256'] for x in archive(b['accepted_archive'])}
+  require(b['unchanged_members'] and b['headers'],'EMPTY_INHERITED_PROJECT_PROOF')
+  for name,digest in b['unchanged_members'].items():require(original.get(name)==digest,'UNACCEPTED_INHERITED_MEMBER '+name)
+  repo=b['repository'];commit=b['accepted_commit'];require(re.fullmatch('[0-9a-f]{40}',commit),'INVALID_ACCEPTED_COMMIT')
+  root=Path(b['candidate_root']);folder=root/b['root_header_tree'];extensions={'.h','.hpp','.inl','.inc','.cpp','.c'}
+  actual={str(p.relative_to(root)) for p in folder.rglob('*') if p.is_file() and p.suffix in extensions and p.name!='platform.cpp'}
+  require(actual=={x['logical'] for x in b['unchanged_sources']},'INCOMPLETE_INHERITED_PROJECT_TREE')
+  for header in b['headers']+b['unchanged_sources']:
+   accepted=subprocess.check_output(['git','show',commit+':'+header['logical']],cwd=repo)
+   require(hashlib.sha256(accepted).hexdigest()==header['accepted_sha256']==header['sha256']==sha(header['path']),'INHERITED_PROJECT_LAYOUT_CHANGED '+header['logical'])
+  require(b['changed_header_consumers_recompiled']==['platform.o'] and b['shared_runtime_header_consumers'].get(b['changed_header'])==['renderer/switch_videocore/platform.cpp'],'UNACCOUNTED_CHANGED_HEADER_CONSUMER')
+  cache[path]=b
+ b=cache[path];require(row['kind']=='member' and row['path']==b['candidate_archive'] and b['unchanged_members'].get(row['member'])==row['sha256'],'UNPROVED_PROJECT_INHERITANCE '+str(identity(row)))
+ return b
+
+def verify(cat,registry,layouts,require_link_receipt=True):
  for field in ['elf','map']:require(sha(cat[field]['path'])==cat[field]['sha256'],'STALE_'+field.upper())
  current=catalog(cat['map']['path'],cat['elf']['path'],cat['cwd'],cat['nm'],cat.get('tls_policy'))
  require(current['providers']==cat['providers'],'CATALOG_INPUT_SET_CHANGED')
- proof=cat.get('link_evidence');require(proof and proof.get('executed_link') is True,'MISSING_EXECUTED_LINK_RECEIPT')
- require(proof['elf']==cat['elf'] and proof['map']==cat['map'],'LINK_RECEIPT_ARTIFACT_MISMATCH')
- require(set(proof['inputs'])=={row['path'] for row in cat['providers']},'LINK_RECEIPT_INPUT_SET_MISMATCH')
- require(all(sha(path)==digest for path,digest in {**proof['inputs'],**proof['configuration']}.items()),'LINK_RECEIPT_INPUT_CHANGED')
+ proof=cat.get('link_evidence')
+ if require_link_receipt or proof:
+  proof=cat.get('link_evidence');require(proof and proof.get('executed_link') is True,'MISSING_EXECUTED_LINK_RECEIPT')
+  require(proof['elf']==cat['elf'] and proof['map']==cat['map'],'LINK_RECEIPT_ARTIFACT_MISMATCH')
+  require(set(proof['inputs'])=={row['path'] for row in cat['providers']},'LINK_RECEIPT_INPUT_SET_MISMATCH')
+  require(all(sha(path)==digest for path,digest in {**proof['inputs'],**proof['configuration']}.items()),'LINK_RECEIPT_INPUT_CHANGED')
  for row in cat['archives']:require(sha(row['path'])==row['sha256'],'STALE_ARCHIVE '+row['path'])
  entries=collections.defaultdict(list)
  for entry in registry['providers']:entries[identity(entry)].append(entry)
@@ -219,12 +242,14 @@ def verify(cat,registry,layouts):
  require(set(entries)<=wanted,'REGISTRY_PROVIDER_NOT_IN_LINK')
  expected_headers=layouts.get('headers',[]);expected_sources=layouts.get('sources',[])
  for item in expected_headers+expected_sources:require(sha(item['path'])==item['sha256'],'STALE_FINAL_LAYOUT_SOURCE '+item['path'])
- consumers=collections.defaultdict(list);covered_sources=set();receipts={};matched=0;external=0
+ consumers=collections.defaultdict(list);covered_sources=set();receipts={};inherited_cache={};matched=0;external=0;inherited=0
  for row in cat['providers']:
   # Complete private archives are audited, even for members not selected by this link.
   key=identity(row);matches=entries[key];require(matches,'UNKNOWN_OBJECT_OR_MEMBER '+str(key));require(len(matches)==1,'AMBIGUOUS_PROVENANCE '+str(key));entry=matches[0]
   require(entry['sha256']==row['sha256'],'PROVIDER_HASH_MISMATCH '+str(key))
   if row['kind']=='object':require(sha(row['path'])==row['sha256'],'STALE_OBJECT '+row['path'])
+  if 'project_inheritance' in entry:
+   verify_project_inheritance(row,entry,inherited_cache);inherited+=1;continue
   if 'external' in entry:
    # This explicit, hash-pinned exception must be reviewed; never infer from a directory.
    proof=entry['external'];require(proof.get('reason') and proof.get('package_sha256')==row.get('archive_sha256',row['sha256']) and proof.get('package_identifier') and proof.get('no_project_layout_headers') is True,'UNJUSTIFIED_EXTERNAL '+str(key));external+=1;continue
@@ -244,8 +269,14 @@ def verify(cat,registry,layouts):
   for source in expected_sources:
    if receipt['source']==source['path'] or receipt['source'].endswith('/'+source['logical']):
     require(receipt['source_sha256']==source['sha256'],'OVERLAY_SOURCE_MISMATCH '+source['logical']);covered_sources.add(source['logical'])
+ for boundary in inherited_cache.values():
+  for member,digest in boundary['recompiled_members'].items():
+   key=('member',boundary['candidate_archive'],member);matches=entries[key]
+   require(len(matches)==1 and 'receipt' in matches[0] and matches[0]['sha256']==digest,'INHERITED_CHANGED_CONSUMER_NOT_REBUILT '+member)
+   receipt=receipts[matches[0]['receipt']];header=str(Path(boundary['candidate_root'])/'runtime/switch/source'/boundary['changed_header'])
+   require(receipt['dependencies'].get(header)==sha(header),'INHERITED_CHANGED_HEADER_NOT_IN_RECEIPT '+member)
  require({s['logical'] for s in expected_sources}<=covered_sources,'MISSING_GENERATED_OVERLAY_SOURCE '+str({s['logical'] for s in expected_sources}-covered_sources))
- return {'status':'ABI_INPUTS_VERIFIED','elf':cat['elf'],'map':cat['map'],'providers':len(wanted),'compiled_providers':matched,'explicit_external_providers':external,'layout_consumers':dict(consumers),'required_generated_sources':sorted(covered_sources),'scope':'Receipts prove executed compilation and header closure; final candidate authorization also requires the exact build manifest, NRO/ISA checks and reviewed external exceptions.'}
+ return {'status':'ABI_INPUTS_VERIFIED' if require_link_receipt else 'ABI_PROVENANCE_VERIFIED_LINK_RECEIPT_PENDING','elf':cat['elf'],'map':cat['map'],'providers':len(wanted),'compiled_providers':matched,'explicit_external_providers':external,'inherited_project_providers':inherited,'layout_consumers':dict(consumers),'required_generated_sources':sorted(covered_sources),'scope':'Receipts prove executed compilation and header closure; final candidate authorization also requires the exact build manifest, NRO/ISA checks and reviewed external exceptions.'}
 
 def layout_snapshot(include_roots,source_roots,required):
  headers={};sources={}
@@ -303,7 +334,7 @@ def main():
  p=subs.add_parser('layouts');p.add_argument('--include-root',action='append',default=[]);p.add_argument('--source-root',action='append',default=[]);p.add_argument('--required-source',action='append',default=[]);p.add_argument('--out',required=True)
  p=subs.add_parser('transform');p.add_argument('--recipe',required=True);p.add_argument('--input',required=True);p.add_argument('--output',required=True);p.add_argument('--out',required=True)
  p=subs.add_parser('finalize');p.add_argument('--catalog',required=True);p.add_argument('--registry',required=True);p.add_argument('--layouts',required=True);p.add_argument('--manifest',required=True);p.add_argument('--transform',action='append',default=[]);p.add_argument('--out',required=True)
- p=subs.add_parser('verify');p.add_argument('--catalog',required=True);p.add_argument('--registry',required=True);p.add_argument('--layouts',required=True);p.add_argument('--out',required=True)
+ p=subs.add_parser('verify');p.add_argument('--inputs-only',action='store_true');p.add_argument('--catalog',required=True);p.add_argument('--registry',required=True);p.add_argument('--layouts',required=True);p.add_argument('--out',required=True)
  a=parser.parse_args()
  try:
   if a.mode=='capture':recipe=json.loads(Path(a.recipe).read_text());capture(recipe['command'],recipe['cwd'],a.out)
@@ -317,7 +348,7 @@ def main():
   elif a.mode=='layouts':save(a.out,layout_snapshot(a.include_root,a.source_root,a.required_source))
   elif a.mode=='transform':transform(json.loads(Path(a.recipe).read_text()),a.input,a.output,a.out)
   elif a.mode=='finalize':save(a.out,finalize(json.loads(Path(a.catalog).read_text()),json.loads(Path(a.registry).read_text()),json.loads(Path(a.layouts).read_text()),json.loads(Path(a.manifest).read_text()),[json.loads(Path(path).read_text()) for path in a.transform]))
-  else:save(a.out,verify(json.loads(Path(a.catalog).read_text()),json.loads(Path(a.registry).read_text()),json.loads(Path(a.layouts).read_text())))
+  else:save(a.out,verify(json.loads(Path(a.catalog).read_text()),json.loads(Path(a.registry).read_text()),json.loads(Path(a.layouts).read_text()),not a.inputs_only))
  except (AbiError,OSError,ValueError,KeyError) as error:print('ABI_REJECTED '+str(error),file=sys.stderr);return 1
  return 0
 if __name__=='__main__':raise SystemExit(main())

@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "prohibited": 0,
+  "mrs_tpidr_el0": 0,
+  "inherited_observations": 25,
+  "normalized_sequence_matches_09": true
+}

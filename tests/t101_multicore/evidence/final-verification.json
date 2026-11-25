@@ -1,0 +1,750 @@
+{
+  "build_id": "2a985f129bfc40ca91b4aeb69b35dd3a",
+  "compiled_providers": 55,
+  "elf": {
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/relinked/11-ME1-09-six-core-t100.elf",
+    "sha256": "58d7ff2e2ee8df7ddccb7daa767d121bc7b18fe8292a3c9a93b0212b55bc5c2b"
+  },
+  "explicit_external_providers": 3087,
+  "final_elf": {
+    "bytes": 406289280,
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/final.elf",
+    "sha256": "78b5d4ffccf08c1193ffe56c5330ffa2daad89be04e45974419ae4aa63da3c76"
+  },
+  "inherited_project_providers": 184,
+  "layout_consumers": {
+    "runtime/bare/gnm/gnm_init_seq.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_gnm_driver.o",
+        null
+      ]
+    ],
+    "runtime/bare/guest_context.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/guest_context.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+        null
+      ]
+    ],
+    "runtime/bare/guest_context_abi.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/guest_context.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/guest_context_asm.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+        null
+      ]
+    ],
+    "runtime/bare/guest_context_asm.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/bare_dispatch_guest.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_trampoline.o",
+        null
+      ]
+    ],
+    "runtime/bare/hle_call.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_dispatch.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libm_shims.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_trampoline.o",
+        null
+      ]
+    ],
+    "runtime/bare/hle_service_locks.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_gnm_driver.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+        null
+      ]
+    ],
+    "runtime/bare/label_access.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_pm4_queue.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_gnm_driver.o",
+        null
+      ]
+    ],
+    "runtime/bare/ooz/stdafx.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/ooz_glue.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_2c0.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_2c0.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_audio_sw2.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_profile_integration.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+        null
+      ],
+      [
+        "member",
+        "/home/icasula/e1-t100-nro-build/libshadps4_videocore_sw2.a",
+        "platform.o"
+      ]
+    ],
+    "runtime/switch/source/lift_affinity_policy.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_2c0.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_audio_core.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_audio_core.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_audio_diag.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_audio_sw2.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_hle_io.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_audio_diag.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_audio_diag.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_audio_session.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_audio_sw2.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_hle_io.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_audio_sw2.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_audio_sw2.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_hle_io.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_cpu_fault.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_cpu_fault.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_diag.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_dispatch.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_equeue.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_hle_io.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_hle_platform.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_nro_io.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_perf.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_render_job.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videoout.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/runtime_lift.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_exit_chord.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/runtime_lift.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_guest_arena.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_dispatch.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_equeue.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_guest_arena.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_pm4_queue.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videoout.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/runtime_lift.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_heap_core.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap_core.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_hle_io.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_hle_io.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/runtime_lift.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_hle_observer.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_dispatch.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_hle_observer_impl.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_dispatch.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_pm4_queue.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_pm4_queue.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_gnm_driver.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_render_job.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_render_job.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videocore_bridge.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_service_owner.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_equeue.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_hle_io.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_nro_io.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_pm4_queue.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_render_job.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_sync.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videocore_bridge.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videoout.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_gnm_driver.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_session.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_audio_session.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_nro_io.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_profile_integration.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_session.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_sync.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_equeue.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_hle_io.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_nro_io.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_pm4_queue.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_render_job.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_sync.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videocore_bridge.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videoout.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_gnm_driver.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_thread_state.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_trace_ring.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_nro_io.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_trace_stats.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_nro_io.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_vc_profile.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_profile_integration.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videocore_bridge.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_videocore_abi.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_dispatch.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_fast_libc.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videocore_bridge.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videocore_stubs.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videoout.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_videocore_bridge.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_dispatch.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videocore_bridge.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_videocore_invalidate.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_dispatch.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_fast_libc.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/lift_wait_graph.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_dispatch.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_equeue.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_hle_io.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_nro_io.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_pm4_queue.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_render_job.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_sync.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videocore_bridge.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_videoout.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_gnm_driver.o",
+        null
+      ],
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+        null
+      ]
+    ],
+    "runtime/switch/source/overlay.h": [
+      [
+        "object",
+        "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_hle_io.o",
+        null
+      ]
+    ]
+  },
+  "map": {
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/link.map",
+    "sha256": "50fcc8aac6e1a8a0c6e1096689b620de4929502d375f7353a575ef14ac0615a5"
+  },
+  "nro": {
+    "bytes": 181997624,
+    "path": "/home/icasula/e1-t100-six-core-nro/dist/11-ME1-09-six-core-t100.nro",
+    "sha256": "52169a0fb98de9b5089e877fbd541d630086c01d8e0028baac339cb6e6911794"
+  },
+  "providers": 3326,
+  "required_generated_sources": [
+    "lift_2c0.c",
+    "lift_profile_integration.c",
+    "lift_session.c",
+    "lift_threads.c",
+    "lift_videocore_bridge.c",
+    "platform.cpp",
+    "runtime_lift.c"
+  ],
+  "required_review": "Explicit external provenance and post-link transforms must be reviewed; NRO validity/ISA and FTP authorization are separate required gates.",
+  "scope": "Receipts prove executed compilation and header closure; final candidate authorization also requires the exact build manifest, NRO/ISA checks and reviewed external exceptions.",
+  "status": "FINAL_ABI_INPUTS_VERIFIED",
+  "transformations": [
+    {
+      "command": [
+        "python3",
+        "/home/icasula/e1-t100-six-core-nro/scripts/patch_replay_libgcc.py",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/relinked/11-ME1-09-six-core-t100.elf",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/final.elf"
+      ],
+      "cwd": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100",
+      "executed_transform": true,
+      "input": {
+        "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/relinked/11-ME1-09-six-core-t100.elf",
+        "sha256": "58d7ff2e2ee8df7ddccb7daa767d121bc7b18fe8292a3c9a93b0212b55bc5c2b"
+      },
+      "inputs": {
+        "/home/icasula/e1-t100-six-core-nro/scripts/patch_replay_libgcc.py": "73c69be39afbd14304f8a95e9ae5bb1e9bb4cbb15fb571339b70bf441b9ca8c8",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/relinked/11-ME1-09-six-core-t100.elf": "58d7ff2e2ee8df7ddccb7daa767d121bc7b18fe8292a3c9a93b0212b55bc5c2b",
+        "/usr/bin/python3.12": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+      },
+      "output": {
+        "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/final.elf",
+        "sha256": "78b5d4ffccf08c1193ffe56c5330ffa2daad89be04e45974419ae4aa63da3c76"
+      },
+      "version": 1
+    }
+  ]
+}

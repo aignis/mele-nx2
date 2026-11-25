@@ -1,0 +1,994 @@
+{
+  "abi_reuse_scope": "Consumes pinned executed-link/postlink closure; rechecks selected providers and exact ELF/map identities. Does not rerun all compile/header receipts or certify writer coverage.",
+  "blocked_dependencies": [
+    "Exact final composition, B1 corpus receipts, all layout consumers rebuilt",
+    "Same-candidate QEMU batch: five seeds and guest-role CPU evidence before review"
+  ],
+  "call_edges": {
+    "call_guest_cb": {
+      "disassembly": "\n/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/final.elf:     file format elf64-littleaarch64\n\n\nDisassembly of section .text:\n\n0000000009e3c8c8 <call_guest_cb>:\n 9e3c8c8:\ta9b553f3 \tstp\tx19, x20, [sp, #-176]!\n 9e3c8cc:\ta9015bf5 \tstp\tx21, x22, [sp, #16]\n 9e3c8d0:\ta90263f7 \tstp\tx23, x24, [sp, #32]\n 9e3c8d4:\ta9036bf9 \tstp\tx25, x26, [sp, #48]\n 9e3c8d8:\ta90473fb \tstp\tx27, x28, [sp, #64]\n 9e3c8dc:\ta9057bfd \tstp\tx29, x30, [sp, #80]\n 9e3c8e0:\t6d0627e8 \tstp\td8, d9, [sp, #96]\n 9e3c8e4:\t6d072fea \tstp\td10, d11, [sp, #112]\n 9e3c8e8:\t6d0837ec \tstp\td12, d13, [sp, #128]\n 9e3c8ec:\t6d093fee \tstp\td14, d15, [sp, #144]\n 9e3c8f0:\td53b4411 \tmrs\tx17, fpcr\n 9e3c8f4:\tf90053f1 \tstr\tx17, [sp, #160]\n 9e3c8f8:\td53b4431 \tmrs\tx17, fpsr\n 9e3c8fc:\tf90057f1 \tstr\tx17, [sp, #168]\n 9e3c900:\t910003fd \tmov\tx29, sp\n 9e3c904:\taa0003f0 \tmov\tx16, x0\n 9e3c908:\taa0103fc \tmov\tx28, x1\n 9e3c90c:\taa0203fb \tmov\tx27, x2\n 9e3c910:\taa0303fa \tmov\tx26, x3\n 9e3c914:\taa0403f8 \tmov\tx24, x4\n 9e3c918:\taa0503f7 \tmov\tx23, x5\n 9e3c91c:\taa0603f6 \tmov\tx22, x6\n 9e3c920:\td100235a \tsub\tx26, x26, #0x8\n 9e3c924:\tf83a6b9f \tstr\txzr, [x28, x26]\n 9e3c928:\ta9bf7bf0 \tstp\tx16, x30, [sp, #-16]!\n 9e3c92c:\t97ff3cd5 \tbl\t9e0bc80 <_recomp_guest_context_v2>\n 9e3c930:\taa1003e4 \tmov\tx4, x16\n 9e3c934:\ta8c17bf0 \tldp\tx16, x30, [sp], #16\n 9e3c938:\tf9419891 \tldr\tx17, [x4, #816]\n 9e3c93c:\td51b4211 \tmsr\tnzcv, x17\n 9e3c940:\td63f0200 \tblr\tx16\n 9e3c944:\td53b4211 \tmrs\tx17, nzcv\n 9e3c948:\ta9bf7bf0 \tstp\tx16, x30, [sp, #-16]!\n 9e3c94c:\t97ff3ccd \tbl\t9e0bc80 <_recomp_guest_context_v2>\n 9e3c950:\taa1003e4 \tmov\tx4, x16\n 9e3c954:\ta8c17bf0 \tldp\tx16, x30, [sp], #16\n 9e3c958:\tf9019891 \tstr\tx17, [x4, #816]\n 9e3c95c:\taa1303e0 \tmov\tx0, x19\n 9e3c960:\tf94053f1 \tldr\tx17, [sp, #160]\n 9e3c964:\td51b4411 \tmsr\tfpcr, x17\n 9e3c968:\tf94057f1 \tldr\tx17, [sp, #168]\n 9e3c96c:\td51b4431 \tmsr\tfpsr, x17\n 9e3c970:\t6d493fee \tldp\td14, d15, [sp, #144]\n 9e3c974:\t6d4837ec \tldp\td12, d13, [sp, #128]\n 9e3c978:\t6d472fea \tldp\td10, d11, [sp, #112]\n 9e3c97c:\t6d4627e8 \tldp\td8, d9, [sp, #96]\n 9e3c980:\ta9457bfd \tldp\tx29, x30, [sp, #80]\n 9e3c984:\ta94473fb \tldp\tx27, x28, [sp, #64]\n 9e3c988:\ta9436bf9 \tldp\tx25, x26, [sp, #48]\n 9e3c98c:\ta94263f7 \tldp\tx23, x24, [sp, #32]\n 9e3c990:\ta9415bf5 \tldp\tx21, x22, [sp, #16]\n 9e3c994:\ta8cb53f3 \tldp\tx19, x20, [sp], #176\n 9e3c998:\td65f03c0 \tret\n",
+      "scope": "containing input section upper bound (ELF symbol size=0)",
+      "start": 165923016,
+      "stop": 165923228,
+      "targets": [
+        "_recomp_guest_context_v2"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "group": "fast_libc",
+      "missing": [],
+      "scope": null,
+      "selected": [
+        {
+          "address": 165728448,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165728448,
+            165728632
+          ],
+          "map_section": ".text.lift_fast_memcpy",
+          "name": "lift_fast_memcpy",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_fast_libc.o",
+            "sha256": "d77b659a8cbf7ab9e30d06423254cf06ca18f312216f610ea532bb1079d3e483"
+          },
+          "size": 184,
+          "strong_global": true
+        },
+        {
+          "address": 165729248,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165729248,
+            165729404
+          ],
+          "map_section": ".text.lift_fast_memcmp",
+          "name": "lift_fast_memcmp",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_fast_libc.o",
+            "sha256": "d77b659a8cbf7ab9e30d06423254cf06ca18f312216f610ea532bb1079d3e483"
+          },
+          "size": 156,
+          "strong_global": true
+        },
+        {
+          "address": 165728672,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165728672,
+            165728848
+          ],
+          "map_section": ".text.lift_fast_memset",
+          "name": "lift_fast_memset",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_fast_libc.o",
+            "sha256": "d77b659a8cbf7ab9e30d06423254cf06ca18f312216f610ea532bb1079d3e483"
+          },
+          "size": 176,
+          "strong_global": true
+        },
+        {
+          "address": 165729408,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165729408,
+            165729572
+          ],
+          "map_section": ".text.lift_fast_strlen",
+          "name": "lift_fast_strlen",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_fast_libc.o",
+            "sha256": "d77b659a8cbf7ab9e30d06423254cf06ca18f312216f610ea532bb1079d3e483"
+          },
+          "size": 164,
+          "strong_global": true
+        },
+        {
+          "address": 165728864,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165728864,
+            165729056
+          ],
+          "map_section": ".text.lift_fast_wcscmp",
+          "name": "lift_fast_wcscmp",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_fast_libc.o",
+            "sha256": "d77b659a8cbf7ab9e30d06423254cf06ca18f312216f610ea532bb1079d3e483"
+          },
+          "size": 192,
+          "strong_global": true
+        },
+        {
+          "address": 165729600,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165729600,
+            165729772
+          ],
+          "map_section": ".text.lift_fast_wcslen",
+          "name": "lift_fast_wcslen",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_fast_libc.o",
+            "sha256": "d77b659a8cbf7ab9e30d06423254cf06ca18f312216f610ea532bb1079d3e483"
+          },
+          "size": 172,
+          "strong_global": true
+        },
+        {
+          "address": 165728640,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165728640,
+            165728644
+          ],
+          "map_section": ".text.lift_fast_memmove",
+          "name": "lift_fast_memmove",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_fast_libc.o",
+            "sha256": "d77b659a8cbf7ab9e30d06423254cf06ca18f312216f610ea532bb1079d3e483"
+          },
+          "size": 4,
+          "strong_global": true
+        }
+      ]
+    },
+    {
+      "group": "slow_libc",
+      "missing": [],
+      "scope": null,
+      "selected": [
+        {
+          "address": 165911168,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165911168,
+            165911200
+          ],
+          "map_section": ".text.hle_dispatch",
+          "name": "hle_dispatch",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+            "sha256": "0f214e95cc1b56960894c95079b48ba34cd000fe3a9a7f4a0dbabaad6857de84"
+          },
+          "size": 32,
+          "strong_global": true
+        },
+        {
+          "address": 165854432,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165854432,
+            165856036
+          ],
+          "map_section": ".text.hle_dispatch_frame",
+          "name": "hle_dispatch_frame",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+            "sha256": "0f214e95cc1b56960894c95079b48ba34cd000fe3a9a7f4a0dbabaad6857de84"
+          },
+          "size": 1604,
+          "strong_global": true
+        }
+      ]
+    },
+    {
+      "group": "sdk_libc_targets",
+      "missing": [],
+      "scope": null,
+      "selected": [
+        {
+          "address": 173896448,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            173896448,
+            173897004
+          ],
+          "map_section": ".text",
+          "name": "memcpy",
+          "provider": {
+            "kind": "member",
+            "member": "libc_a-memcpy.o",
+            "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/lib/pic/libg.a",
+            "sha256": "03f66b059ffcf758e98557de517657fb58ffd6028e4ae950f14cb6bd5b12df14"
+          },
+          "size": 556,
+          "strong_global": true
+        },
+        {
+          "address": 173923520,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            173923520,
+            173923780
+          ],
+          "map_section": ".text",
+          "name": "memset",
+          "provider": {
+            "kind": "member",
+            "member": "libc_a-memset.o",
+            "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/lib/pic/libg.a",
+            "sha256": "1181b14977e67c2646f41dfb42a945c0f264e8affcc29eec622eea11518ce684"
+          },
+          "size": 260,
+          "strong_global": true
+        },
+        {
+          "address": 173896448,
+          "binding": 1,
+          "function_size_known": false,
+          "kind": 2,
+          "map_range": [
+            173896448,
+            173897004
+          ],
+          "map_section": ".text",
+          "name": "memmove",
+          "provider": {
+            "kind": "member",
+            "member": "libc_a-memcpy.o",
+            "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/lib/pic/libg.a",
+            "sha256": "03f66b059ffcf758e98557de517657fb58ffd6028e4ae950f14cb6bd5b12df14"
+          },
+          "size": 0,
+          "strong_global": true
+        }
+      ]
+    },
+    {
+      "group": "heap_frontend",
+      "missing": [],
+      "scope": null,
+      "selected": [
+        {
+          "address": 165988864,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165988864,
+            165989336
+          ],
+          "map_section": ".text.lift_fast_heap_realloc",
+          "name": "lift_fast_heap_realloc",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap.o",
+            "sha256": "bbb5222f038cc7fc2a5d9cbc8dd9f6205c037d025f7aaec6bb6261861c4e3a18"
+          },
+          "size": 472,
+          "strong_global": true
+        },
+        {
+          "address": 165984928,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165984928,
+            165985324
+          ],
+          "map_section": ".text.lift_fast_heap_malloc",
+          "name": "lift_fast_heap_malloc",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap.o",
+            "sha256": "bbb5222f038cc7fc2a5d9cbc8dd9f6205c037d025f7aaec6bb6261861c4e3a18"
+          },
+          "size": 396,
+          "strong_global": true
+        },
+        {
+          "address": 165985824,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165985824,
+            165987560
+          ],
+          "map_section": ".text.lift_heap_dispatch",
+          "name": "lift_heap_dispatch",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap.o",
+            "sha256": "bbb5222f038cc7fc2a5d9cbc8dd9f6205c037d025f7aaec6bb6261861c4e3a18"
+          },
+          "size": 1736,
+          "strong_global": true
+        },
+        {
+          "address": 165985344,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165985344,
+            165985816
+          ],
+          "map_section": ".text.lift_fast_heap_free",
+          "name": "lift_fast_heap_free",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap.o",
+            "sha256": "bbb5222f038cc7fc2a5d9cbc8dd9f6205c037d025f7aaec6bb6261861c4e3a18"
+          },
+          "size": 472,
+          "strong_global": true
+        },
+        {
+          "address": 165989344,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165989344,
+            165989840
+          ],
+          "map_section": ".text.lift_fast_heap_calloc",
+          "name": "lift_fast_heap_calloc",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap.o",
+            "sha256": "bbb5222f038cc7fc2a5d9cbc8dd9f6205c037d025f7aaec6bb6261861c4e3a18"
+          },
+          "size": 496,
+          "strong_global": true
+        }
+      ]
+    },
+    {
+      "group": "heap_core",
+      "missing": [],
+      "scope": null,
+      "selected": [
+        {
+          "address": 165991552,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165991552,
+            165991956
+          ],
+          "map_section": ".text.lift_heap_memalign",
+          "name": "lift_heap_memalign",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap_core.o",
+            "sha256": "3f6c2565915b226d78e16109f3343868bf49c81eaf9b258cbd442bd96d7b56a0"
+          },
+          "size": 404,
+          "strong_global": true
+        },
+        {
+          "address": 165991296,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165991296,
+            165991440
+          ],
+          "map_section": ".text.lift_heap_free",
+          "name": "lift_heap_free",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap_core.o",
+            "sha256": "3f6c2565915b226d78e16109f3343868bf49c81eaf9b258cbd442bd96d7b56a0"
+          },
+          "size": 144,
+          "strong_global": true
+        },
+        {
+          "address": 165990656,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165990656,
+            165991108
+          ],
+          "map_section": ".text.lift_heap_malloc",
+          "name": "lift_heap_malloc",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap_core.o",
+            "sha256": "3f6c2565915b226d78e16109f3343868bf49c81eaf9b258cbd442bd96d7b56a0"
+          },
+          "size": 452,
+          "strong_global": true
+        },
+        {
+          "address": 165991968,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165991968,
+            165992576
+          ],
+          "map_section": ".text.lift_heap_realloc",
+          "name": "lift_heap_realloc",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap_core.o",
+            "sha256": "3f6c2565915b226d78e16109f3343868bf49c81eaf9b258cbd442bd96d7b56a0"
+          },
+          "size": 608,
+          "strong_global": true
+        },
+        {
+          "address": 165991136,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165991136,
+            165991276
+          ],
+          "map_section": ".text.lift_heap_calloc",
+          "name": "lift_heap_calloc",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_heap_core.o",
+            "sha256": "3f6c2565915b226d78e16109f3343868bf49c81eaf9b258cbd442bd96d7b56a0"
+          },
+          "size": 140,
+          "strong_global": true
+        }
+      ]
+    },
+    {
+      "group": "FIOS",
+      "missing": [],
+      "scope": "FIOS local functions may be inlined into this selected slow dispatcher; absence of a local symbol is not absence of writes.",
+      "selected": [
+        {
+          "address": 165834208,
+          "binding": 0,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165834208,
+            165834508
+          ],
+          "map_section": ".text.fios_suffix",
+          "name": "fios_suffix",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+            "sha256": "0f214e95cc1b56960894c95079b48ba34cd000fe3a9a7f4a0dbabaad6857de84"
+          },
+          "size": 300,
+          "strong_global": false
+        },
+        {
+          "address": 165834528,
+          "binding": 0,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165834528,
+            165834712
+          ],
+          "map_section": ".text.fios_find",
+          "name": "fios_find",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+            "sha256": "0f214e95cc1b56960894c95079b48ba34cd000fe3a9a7f4a0dbabaad6857de84"
+          },
+          "size": 184,
+          "strong_global": false
+        },
+        {
+          "address": 165841696,
+          "binding": 0,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165841696,
+            165841880
+          ],
+          "map_section": ".text.fios_size_of",
+          "name": "fios_size_of",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+            "sha256": "0f214e95cc1b56960894c95079b48ba34cd000fe3a9a7f4a0dbabaad6857de84"
+          },
+          "size": 184,
+          "strong_global": false
+        },
+        {
+          "address": 165841888,
+          "binding": 0,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165841888,
+            165842336
+          ],
+          "map_section": ".text.fios_open_path",
+          "name": "fios_open_path",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+            "sha256": "0f214e95cc1b56960894c95079b48ba34cd000fe3a9a7f4a0dbabaad6857de84"
+          },
+          "size": 448,
+          "strong_global": false
+        },
+        {
+          "address": 165843552,
+          "binding": 0,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165843552,
+            165843744
+          ],
+          "map_section": ".text.fios_path",
+          "name": "fios_path",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+            "sha256": "0f214e95cc1b56960894c95079b48ba34cd000fe3a9a7f4a0dbabaad6857de84"
+          },
+          "size": 192,
+          "strong_global": false
+        },
+        {
+          "address": 165843744,
+          "binding": 0,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165843744,
+            165844288
+          ],
+          "map_section": ".text.fios_log",
+          "name": "fios_log",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+            "sha256": "0f214e95cc1b56960894c95079b48ba34cd000fe3a9a7f4a0dbabaad6857de84"
+          },
+          "size": 544,
+          "strong_global": false
+        },
+        {
+          "address": 165845312,
+          "binding": 0,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165845312,
+            165846304
+          ],
+          "map_section": ".text.fios_dir_read",
+          "name": "fios_dir_read",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+            "sha256": "0f214e95cc1b56960894c95079b48ba34cd000fe3a9a7f4a0dbabaad6857de84"
+          },
+          "size": 992,
+          "strong_global": false
+        },
+        {
+          "address": 165911168,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165911168,
+            165911200
+          ],
+          "map_section": ".text.hle_dispatch",
+          "name": "hle_dispatch",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_libc_shims.o",
+            "sha256": "0f214e95cc1b56960894c95079b48ba34cd000fe3a9a7f4a0dbabaad6857de84"
+          },
+          "size": 32,
+          "strong_global": true
+        }
+      ]
+    },
+    {
+      "group": "call_guest_cb",
+      "missing": [],
+      "scope": null,
+      "selected": [
+        {
+          "address": 165923016,
+          "binding": 1,
+          "function_size_known": false,
+          "kind": 0,
+          "map_range": [
+            165923016,
+            165923228
+          ],
+          "map_section": ".text",
+          "name": "call_guest_cb",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/bare_guest_call.o",
+            "sha256": "8c81ce75d80bddf0c54f127bbe7f511d7bd547d0d1519efa67ea11694693304a"
+          },
+          "size": 0,
+          "strong_global": true
+        }
+      ]
+    },
+    {
+      "group": "affinity_policy",
+      "missing": [],
+      "scope": null,
+      "selected": [
+        {
+          "address": 165945536,
+          "binding": 0,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165945536,
+            165946276
+          ],
+          "map_section": ".text.lift_2c0_bind_role.part.0",
+          "name": "lift_2c0_bind_role.part.0",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_2c0.o",
+            "sha256": "98f202e893411c4eeeef841680ad08e27699d0374aaf6826b51314d91d9bbe66"
+          },
+          "size": 740,
+          "strong_global": false
+        },
+        {
+          "address": 165946304,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165946304,
+            165946360
+          ],
+          "map_section": ".text.lift_2c0_set_fatal_sink",
+          "name": "lift_2c0_set_fatal_sink",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_2c0.o",
+            "sha256": "98f202e893411c4eeeef841680ad08e27699d0374aaf6826b51314d91d9bbe66"
+          },
+          "size": 56,
+          "strong_global": true
+        },
+        {
+          "address": 165946464,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165946464,
+            165946656
+          ],
+          "map_section": ".text.lift_2c0_bind",
+          "name": "lift_2c0_bind",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_2c0.o",
+            "sha256": "98f202e893411c4eeeef841680ad08e27699d0374aaf6826b51314d91d9bbe66"
+          },
+          "size": 192,
+          "strong_global": true
+        },
+        {
+          "address": 165946368,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165946368,
+            165946440
+          ],
+          "map_section": ".text.lift_2c0_snapshot",
+          "name": "lift_2c0_snapshot",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_2c0.o",
+            "sha256": "98f202e893411c4eeeef841680ad08e27699d0374aaf6826b51314d91d9bbe66"
+          },
+          "size": 72,
+          "strong_global": true
+        }
+      ]
+    },
+    {
+      "group": "B2_dispatch",
+      "missing": [],
+      "scope": null,
+      "selected": [
+        {
+          "address": 165747992,
+          "binding": 1,
+          "function_size_known": false,
+          "kind": 0,
+          "map_range": [
+            165747992,
+            165749160
+          ],
+          "map_section": ".text",
+          "name": "_recomp_indirect_call",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/bare_dispatch_guest.o",
+            "sha256": "cc708451b983ac22acf96f6c1cf5c3fb2f789a1ed596158ae51cce647256ca4d"
+          },
+          "size": 0,
+          "strong_global": true
+        },
+        {
+          "address": 165748584,
+          "binding": 1,
+          "function_size_known": false,
+          "kind": 0,
+          "map_range": [
+            165747992,
+            165749160
+          ],
+          "map_section": ".text",
+          "name": "_recomp_indirect_jump",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/bare_dispatch_guest.o",
+            "sha256": "cc708451b983ac22acf96f6c1cf5c3fb2f789a1ed596158ae51cce647256ca4d"
+          },
+          "size": 0,
+          "strong_global": true
+        }
+      ]
+    },
+    {
+      "group": "B3_label_packet",
+      "missing": [],
+      "scope": null,
+      "selected": [
+        {
+          "address": 165976192,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165976192,
+            165976444
+          ],
+          "map_section": ".text.lift_pm4_execute_packet",
+          "name": "lift_pm4_execute_packet",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/sw_gnm_driver.o",
+            "sha256": "0292890d3064015a716d4a803601b42e1010f5ec31cdb749a3de6c083d4b166e"
+          },
+          "size": 252,
+          "strong_global": true
+        }
+      ]
+    },
+    {
+      "group": "B4_owner_checks",
+      "missing": [],
+      "scope": "OS-TID helper may be inlined and its standalone section discarded; selected owner helpers remain mandatory.",
+      "selected": [
+        {
+          "address": 165722720,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165722720,
+            165722864
+          ],
+          "map_section": ".text.lift_service_owner_leave",
+          "name": "lift_service_owner_leave",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_sync.o",
+            "sha256": "760e23ddbd0195d28d8490859f016f19c12eee94614d0e615eb76879abf230d5"
+          },
+          "size": 144,
+          "strong_global": true
+        },
+        {
+          "address": 165722528,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165722528,
+            165722704
+          ],
+          "map_section": ".text.lift_service_owner_enter",
+          "name": "lift_service_owner_enter",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_sync.o",
+            "sha256": "760e23ddbd0195d28d8490859f016f19c12eee94614d0e615eb76879abf230d5"
+          },
+          "size": 176,
+          "strong_global": true
+        },
+        {
+          "address": 165722880,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165722880,
+            165722992
+          ],
+          "map_section": ".text.lift_service_owner_pause",
+          "name": "lift_service_owner_pause",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_sync.o",
+            "sha256": "760e23ddbd0195d28d8490859f016f19c12eee94614d0e615eb76879abf230d5"
+          },
+          "size": 112,
+          "strong_global": true
+        },
+        {
+          "address": 165723008,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165723008,
+            165723136
+          ],
+          "map_section": ".text.lift_service_owner_restore",
+          "name": "lift_service_owner_restore",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_sync.o",
+            "sha256": "760e23ddbd0195d28d8490859f016f19c12eee94614d0e615eb76879abf230d5"
+          },
+          "size": 128,
+          "strong_global": true
+        }
+      ]
+    },
+    {
+      "group": "B6_keys",
+      "missing": [],
+      "scope": null,
+      "selected": [
+        {
+          "address": 165937824,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165937824,
+            165937960
+          ],
+          "map_section": ".text.me1_key_get",
+          "name": "me1_key_get",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+            "sha256": "862a4b7c5d6b4924379cd7462e436d659566d9970c1672205a7e8a4c7967d1e3"
+          },
+          "size": 136,
+          "strong_global": true
+        },
+        {
+          "address": 165937696,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165937696,
+            165937820
+          ],
+          "map_section": ".text.me1_key_set",
+          "name": "me1_key_set",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+            "sha256": "862a4b7c5d6b4924379cd7462e436d659566d9970c1672205a7e8a4c7967d1e3"
+          },
+          "size": 124,
+          "strong_global": true
+        },
+        {
+          "address": 165937600,
+          "binding": 1,
+          "function_size_known": true,
+          "kind": 2,
+          "map_range": [
+            165937600,
+            165937668
+          ],
+          "map_section": ".text.me1_key_create",
+          "name": "me1_key_create",
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/lift_threads.o",
+            "sha256": "862a4b7c5d6b4924379cd7462e436d659566d9970c1672205a7e8a4c7967d1e3"
+          },
+          "size": 68,
+          "strong_global": true
+        }
+      ]
+    }
+  ],
+  "identity": {
+    "build_id": "2a985f129bfc40ca91b4aeb69b35dd3a",
+    "catalog": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/link-catalog.json",
+    "catalog_sha256": "07dcbd11518f733d0ed66ae3179e65ce186aa9f6ca5314f662fa1bee91f04de0",
+    "closure": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/final-verification.json",
+    "closure_sha256": "aae2dada3d9eb7afe74621fe9d88638887d9faf18fd5e4c824c3cb10a1e456f3",
+    "elf": {
+      "bytes": 406289280,
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/final.elf",
+      "sha256": "78b5d4ffccf08c1193ffe56c5330ffa2daad89be04e45974419ae4aa63da3c76"
+    },
+    "map": {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/link.map",
+      "sha256": "50fcc8aac6e1a8a0c6e1096689b620de4929502d375f7353a575ef14ac0615a5"
+    },
+    "raw_elf": {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/relinked/11-ME1-09-six-core-t100.elf",
+      "sha256": "58d7ff2e2ee8df7ddccb7daa767d121bc7b18fe8292a3c9a93b0212b55bc5c2b"
+    }
+  },
+  "legacy_native_composition": "BLOCKED_PENDING_REVIEWED_T40_T44_T46_CUT",
+  "missing_native_symbols": [],
+  "native_composition": "T100_NATIVE_EXPERIMENT_WITH_WRITERS_DEFERRED_BY_DECISION_637",
+  "native_ownership_safety_validated": false,
+  "profile": "available-link-inventory-only",
+  "reservation_links": {
+    "acquire_calls_write_provider": false,
+    "callback_calls_generated_store_thunk": false,
+    "release_calls_write_provider": false
+  },
+  "scope": "T101 selected-provider gate for the exact Switch ELF/map and existing closed ABI inventory. Presence is not a proof of ordering, native writer safety or performance. Additional instruction/source/corpus and QEMU checks remain mandatory.",
+  "status": "PASS_SELECTED_PROVIDER_LINK_CONTROL"
+}

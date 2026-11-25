@@ -1,0 +1,31 @@
+{
+  "build_id": "2a985f129bfc40ca91b4aeb69b35dd3a",
+  "nro": {
+    "path": "/home/icasula/e1-t100-six-core-nro/dist/11-ME1-09-six-core-t100.nro",
+    "bytes": 181997624,
+    "sha256": "52169a0fb98de9b5089e877fbd541d630086c01d8e0028baac339cb6e6911794"
+  },
+  "elf": {
+    "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/11-ME1-09-six-core-t100-nx2.elf",
+    "bytes": 406289280,
+    "sha256": "78b5d4ffccf08c1193ffe56c5330ffa2daad89be04e45974419ae4aa63da3c76"
+  },
+  "status": "STATIC_GATES_PASS_BANK_AND_REVIEW_PENDING",
+  "task": "T101",
+  "source_equivalence": "source-equivalence.json",
+  "source_recipe": "76a095e1 plus accepted B6 2bde9ae6 patch; all runtime/renderer files byte-equal to E1 build tree",
+  "gates": {
+    "check_nro": "PASS",
+    "isa": "PASS: 0 prohibited, 25 inherited SME/SVE observations identical to09",
+    "ABI": "FINAL_ABI_INPUTS_VERIFIED, exact raw and transformed ELF equality",
+    "linked_components": "B1 repaired466 objects; B2/B3/B4/B6 witnesses pass",
+    "QEMU": "E1 owns sole battery. Seed101 reached IME1254.478560201s,0 crashes,32 attributed guest threads on PC CPUs0..5; original verdict FAIL due final GDB capture timeout25s, not5/5.",
+    "review": "pending single review; no FTP authorization claimed"
+  },
+  "memory_ownership": "Generation pause and ASC changes deliberately excluded under decision637; no new ownership-safety claim",
+  "preserved": [
+    "09",
+    "earlier game and probe NROs"
+  ],
+  "evidence": "/home/icasula/e2-integration-09-b5-2c0-oom/tests/t101_multicore/evidence"
+}

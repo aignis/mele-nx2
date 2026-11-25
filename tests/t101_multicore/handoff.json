@@ -1,0 +1,17 @@
+{
+  "task": "T101",
+  "candidate": {
+    "path": "/home/icasula/e1-t100-six-core-nro/dist/11-ME1-09-six-core-t100.nro",
+    "bytes": 181997624,
+    "sha256": "52169a0fb98de9b5089e877fbd541d630086c01d8e0028baac339cb6e6911794"
+  },
+  "build_id": "2a985f129bfc40ca91b4aeb69b35dd3a",
+  "profile": "preferences0..3/4/5, full allowed masks, six roles in telemetry",
+  "owner_split": "E1 source composition and sole QEMU battery; E2 artifact/ABI gates. No E1 files changed by E2.",
+  "source_reference": "09 plus T73/T75 and accepted B6; E2 reproduced B6 using the published2bde9ae6 patch, byte-equal to E1 port",
+  "writer_pause": false,
+  "ASC": false,
+  "bank_path": "/home/icasula/e1-t100-qemu-five-seeds-recovered-20261125",
+  "delivery_manifest": "/home/icasula/e2-integration-09-b5-2c0-oom/tests/t101_multicore/evidence/delivery.json",
+  "review_and_FTP": "pending E1 bank and single review"
+}

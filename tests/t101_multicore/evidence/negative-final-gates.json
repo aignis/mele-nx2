@@ -1,0 +1,15 @@
+{
+  "results": [
+    {
+      "case": "provenance_not_final",
+      "rejection": "FINAL_ABI_CLOSURE_REQUIRED",
+      "status": "PASS"
+    },
+    {
+      "case": "default_still_requires_executed_link",
+      "rejection": "MISSING_EXECUTED_LINK_RECEIPT",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "case": "positive_184_inherited_members",
+      "status": "PASS"
+    },
+    {
+      "case": "changed_member_hash",
+      "rejection": "UNPROVED_PROJECT_INHERITANCE ('member', '/home/icasula/e1-t100-nro-build/libshadps4_videocore_sw2.a', 'backend.cpp.o')",
+      "status": "PASS"
+    },
+    {
+      "case": "unknown_member",
+      "rejection": "UNPROVED_PROJECT_INHERITANCE ('member', '/home/icasula/e1-t100-nro-build/libshadps4_videocore_sw2.a', 'unknown.o')",
+      "status": "PASS"
+    },
+    {
+      "case": "changed_boundary",
+      "rejection": "INHERITED_BOUNDARY_CHANGED",
+      "status": "PASS"
+    },
+    {
+      "case": "changed_header",
+      "rejection": "INHERITED_PROJECT_LAYOUT_CHANGED renderer/switch_videocore/abi/lift_videocore_abi.h",
+      "status": "PASS"
+    },
+    {
+      "case": "omitted_source",
+      "rejection": "INCOMPLETE_INHERITED_PROJECT_TREE",
+      "status": "PASS"
+    },
+    {
+      "case": "unrebuilt_header_consumer",
+      "rejection": "UNACCOUNTED_CHANGED_HEADER_CONSUMER",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

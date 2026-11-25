@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "/home/icasula/e1-t100-six-core-nro/scripts/patch_replay_libgcc.py",
+    "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/relinked/11-ME1-09-six-core-t100.elf",
+    "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/final.elf"
+  ],
+  "cwd": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100",
+  "executed_transform": true,
+  "input": {
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/relinked/11-ME1-09-six-core-t100.elf",
+    "sha256": "58d7ff2e2ee8df7ddccb7daa767d121bc7b18fe8292a3c9a93b0212b55bc5c2b"
+  },
+  "inputs": {
+    "/home/icasula/e1-t100-six-core-nro/scripts/patch_replay_libgcc.py": "73c69be39afbd14304f8a95e9ae5bb1e9bb4cbb15fb571339b70bf441b9ca8c8",
+    "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/relinked/11-ME1-09-six-core-t100.elf": "58d7ff2e2ee8df7ddccb7daa767d121bc7b18fe8292a3c9a93b0212b55bc5c2b",
+    "/usr/bin/python3.12": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+  },
+  "output": {
+    "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t101/abi/final.elf",
+    "sha256": "78b5d4ffccf08c1193ffe56c5330ffa2daad89be04e45974419ae4aa63da3c76"
+  },
+  "version": 1
+}

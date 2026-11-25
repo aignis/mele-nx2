@@ -1,0 +1,17 @@
+{
+  "B1_context_contract": {
+    "runtime/bare/guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+    "runtime/bare/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+    "runtime/bare/guest_context_asm.h": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4"
+  },
+  "counts": {
+    "accepted_SDK": 2621,
+    "platform_compiled": 1,
+    "project_inherited": 184,
+    "runtime_compiled": 54,
+    "sealed_B1_assembly": 466
+  },
+  "provider_count": 3326,
+  "scope": "Project renderer inheritance explicitly separated from SDK exceptions; final seal and ELF transform remain pending.",
+  "status": "EVERY_PROVIDER_CLASSIFIED"
+}
