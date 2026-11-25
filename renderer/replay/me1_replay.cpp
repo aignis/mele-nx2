@@ -1059,6 +1059,43 @@ TranslatedShader translate_stage(const Capture& cap, const DrawSnapshot& snapsho
         throw std::runtime_error(label + ": compiler returned an empty SPIR-V module");
     }
     result.spirv.assign(module, module + words);
+    // Optional real-capture exporter used to seed tools/shader_audit/package.py.
+    // Export only after gcn_compile succeeds: the blob therefore contains the
+    // complete runtime/resource state accepted by gcn_shader_deserialize().
+    if (const char* export_root = std::getenv("ME1_SHADER_EXPORT_RECORDS")) {
+        uint32_t code_size = 0;
+        uint64_t ignored_hash = 0;
+        if (gcn_find_binary_info(capture_read_guest, const_cast<Capture*>(&cap),
+                                 result.code_addr, &code_size, &ignored_hash) && code_size) {
+            const auto code = cap.read(result.code_addr, code_size);
+            const std::string code_sha = sha256_hex(
+                std::string(reinterpret_cast<const char*>(code.data()), code.size()));
+            std::ostringstream variant_os;
+            variant_os << std::hex << key.fingerprint;
+            const std::string variant = variant_os.str();
+            void* serialized = nullptr;
+            size_t serialized_size = 0;
+            if (gcn_shader_serialize(shader, &serialized, &serialized_size) == GCN_OK &&
+                serialized && serialized_size) {
+                const std::filesystem::path root(export_root);
+                std::filesystem::create_directories(root / "blobs");
+                const std::string blob_name = sha256_hex(
+                    std::string(static_cast<const char*>(serialized), serialized_size)) + ".gcn";
+                const auto blob = root / "blobs" / blob_name;
+                std::ofstream out(blob, std::ios::binary | std::ios::trunc);
+                out.write(static_cast<const char*>(serialized),
+                          static_cast<std::streamsize>(serialized_size));
+                out.close();
+                std::ofstream records(root / "records.jsonl", std::ios::app);
+                records << "{\"nro_importable\":true,\"hw_stage\":"
+                        << static_cast<uint32_t>(hw_stage) << ",\"sw_stage\":"
+                        << static_cast<uint32_t>(sw_stage) << ",\"code_sha256\":\""
+                        << code_sha << "\",\"variant\":\"" << variant
+                        << "\",\"blob\":\"" << blob.string() << "\"}\n";
+                std::free(serialized);
+            }
+        }
+    }
     if (cache) {
         cache->graphics[key] = CachedGraphics{shader, result.spirv};
         owned = false;
@@ -3437,6 +3474,11 @@ int main(int argc, char** argv) {
         opt.no_compute = no_compute;
         opt.max_dispatches = max_dispatches;
         opt.show_window = !headless;
+        // Use the same strict package/cache path for the Linux PC replay as the
+        // render-job path. This keeps control, imported, and incompatible-package
+        // runs comparable without changing the default translation fallback.
+        ShaderCache replay_cache;
+        opt.cache = &replay_cache;
         (void)replay_capture(cap, opt);
     } catch (const std::exception& e) {
         std::cerr << "me1_replay: error: " << e.what() << std::endl;
