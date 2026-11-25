@@ -1,0 +1,69 @@
+{
+  "status": "FROZEN_BY_T100",
+  "base": "fb4f9ad1",
+  "facts": {
+    "checks": [
+      {
+        "variant": "baseline",
+        "map_inputs": [
+          {
+            "raw_r8": 1233125376,
+            "frame_r8": 1233125376,
+            "rbx": 309804640,
+            "caller": 1307956,
+            "index_destination": 1233125376,
+            "ring": 1228931072,
+            "dwords": 1048576
+          }
+        ],
+        "guest_rax": 0,
+        "return_observed_after_real_hle_return": true,
+        "index_zero_observed": false,
+        "game_dingdong_count": 0,
+        "synthetic_submits": 0,
+        "stop": "BASELINE_MAP_RETURN_OBSERVED",
+        "backend_compute": "UNHANDLED_ORIGINAL",
+        "asc_cp_execution": false,
+        "stacks_before_kill": true
+      },
+      {
+        "variant": "routed",
+        "map_inputs": [
+          {
+            "raw_r8": 1233125376,
+            "frame_r8": 1233125376,
+            "rbx": 309804640,
+            "caller": 1307956,
+            "index_destination": 1233125376,
+            "ring": 1228931072,
+            "dwords": 1048576
+          }
+        ],
+        "guest_rax": 1,
+        "return_observed_after_real_hle_return": true,
+        "index_zero_observed": true,
+        "game_dingdong_count": 0,
+        "synthetic_submits": 0,
+        "stop": "DEBUGGER_STOP_OR_GUEST_CRASH",
+        "backend_compute": "VC_MOCK_ASC_DIAGNOSTIC",
+        "asc_cp_execution": false,
+        "stacks_before_kill": true
+      }
+    ],
+    "raw_r8_and_frame_agree": true,
+    "not_rbx": true,
+    "synthetic_import_calls": 0,
+    "synthetic_submits": 0,
+    "scope": "real AArch64 game jump and actual T95 C bridge; compute endpoint is an explicitly identified CPU diagnostic model, not upstream GNM/Vulkan"
+  },
+  "routed_elapsed_seconds": 523.2467910060077,
+  "routed_blocks": 421118,
+  "routed_flips_mock": 2937,
+  "no_ime_claim": true,
+  "interruption": {
+    "reason": "User redirected work to T100 NRO composition; preserve current T98 trace without waiting for IME",
+    "qemu_pid": 1188217,
+    "requested_action": "SIGINT to connected GDB for all-thread capture; T98 runner then performs controlled termination and releases reservation"
+  },
+  "scope": "Real 466-object AArch64 game entry and import trampoline; graphics VC mock, ASC diagnostic model only, no Vulkan or ASC CP execution"
+}
