@@ -4,6 +4,7 @@
 #endif
 #include "lift_diag.h"
 #include "hle_call.h"
+#include "lift_wait_graph.h"
 #include "lift_hle_observer_impl.h"
 /* Dispatch layer for the lifted corpus, shared by the NRO and the host bench.
  * Replaces what runtime/bare/pd3_entry.c does around trampoline.S (not edited):
@@ -197,6 +198,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
 /* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site.  The depth counter tells the dispatch
  * quota (lift_threads.c) that this fiber is inside an HLE and must not be preempted by it. */
 void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
+#ifdef LIFT_WG_ENABLED
+    LiftWgFrame wg_bridge;uint64_t wg_ret=0,sp=call->args[7];if(sp<LIFT_GUEST_SIZE-8)memcpy(&wg_ret,guest+sp,8);lift_wg_enter("bridge",call->args,wg_ret,&wg_bridge);
+#endif
 #ifdef LIFT_HLE_OBSERVER
     LiftHleFrame observed;
     lift_hle_observer_enter(me1_current_slot(), (uint64_t)(uintptr_t)shim, site, &observed);
@@ -204,6 +208,9 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
     lift_hle_enter();
     host_shim_hit_inner(shim, site, call);
     lift_hle_leave();
+#ifdef LIFT_WG_ENABLED
+    lift_wg_leave(&wg_bridge);
+#endif
 #ifdef LIFT_HLE_OBSERVER
     /* Captured slot + stack-local previous frame survive yields and callbacks. */
     lift_hle_observer_leave(&observed);
@@ -212,14 +219,14 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
 static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *call) {
     const uint64_t *A = call->args;
     const char *nid = "?";
-    static uint64_t nc_site[4096];
-    static const void *nc_shim[4096];
-    static const char *nc_name[4096], *nc_nid[4096];
+    static _Thread_local uint64_t nc_site[4096];
+    static _Thread_local const void *nc_shim[4096];
+    static _Thread_local const char *nc_name[4096], *nc_nid[4096];
     /* perf1: everything that depends only on the name is decided once per call site (cache miss) instead of
      * strcmp/strstr chains on every HLE crossing. */
     enum { F_STK = 1, F_PEXIT = 2, F_SEMADEL = 4, F_USLEEP = 8, F_WAIT = 16, F_SYNC = 32,
            F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024 };
-    static unsigned short nc_flags[4096];
+    static _Thread_local unsigned short nc_flags[4096];
     unsigned h = (unsigned)((site >> 4) ^ (site >> 16)) & 4095u;
     const char *name;
     unsigned fl;
@@ -251,9 +258,12 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         (fl & F_MEMCPY) ? LIFT_HLE_MEMCPY : (fl & F_MEMMOVE) ? LIFT_HLE_MEMMOVE :
         (fl & F_MEMSET) ? LIFT_HLE_MEMSET : LIFT_HLE_GENERIC);
 #endif
+#ifdef LIFT_WG_ENABLED
+    lift_wg_name(name);
+#endif
     unsigned calls = __atomic_add_fetch(&lift_hle_calls, 1, __ATOMIC_RELAXED);
     __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);
-    lift_last_site = site;
+    __atomic_store_n(&lift_last_site,site,__ATOMIC_RELAXED);
     lift_trace("HLE", name ? name : "(unresolved)", site, A[5]);   /* before the call: last line = culprit */
     if (fl & F_STK) {
         /* The corpus uses an imported global guard, not FS:0x28.  Capture

@@ -86,12 +86,20 @@ ctx_switch:
     .globl call_guest_thread
     .p2align 2
 call_guest_thread:
-    stp  x19, x20, [sp, #-128]!
+    stp  x19, x20, [sp, #-176]!
     stp  x21, x22, [sp, #16]
     stp  x23, x24, [sp, #32]
     stp  x25, x26, [sp, #48]
     stp  x27, x28, [sp, #64]
     stp  x29, x30, [sp, #80]
+    stp d8,d9,[sp,#96]
+    stp d10,d11,[sp,#112]
+    stp d12,d13,[sp,#128]
+    stp d14,d15,[sp,#144]
+    mrs x17,fpcr
+    str x17,[sp,#160]
+    mrs x17,fpsr
+    str x17,[sp,#168]
     mov  x9, x0
     mov  x28, x1
     mov  x26, x2
@@ -118,11 +126,19 @@ call_guest_thread:
     ldp x16, x30, [sp], #16
     str x17, [x4, #0x330]
     mov  x9, x19
+    ldr x17,[sp,#160]
+    msr fpcr,x17
+    ldr x17,[sp,#168]
+    msr fpsr,x17
+    ldp d14,d15,[sp,#144]
+    ldp d12,d13,[sp,#128]
+    ldp d10,d11,[sp,#112]
+    ldp d8,d9,[sp,#96]
     ldp  x29, x30, [sp, #80]
     ldp  x27, x28, [sp, #64]
     ldp  x25, x26, [sp, #48]
     ldp  x23, x24, [sp, #32]
     ldp  x21, x22, [sp, #16]
-    ldp  x19, x20, [sp], #128
+    ldp  x19, x20, [sp], #176
     mov  x0, x9
     ret
