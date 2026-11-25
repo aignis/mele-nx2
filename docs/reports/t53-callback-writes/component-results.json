@@ -1,0 +1,11 @@
+[
+  {
+    "name": "legacy-fios",
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t53-callback-writes/tests/test_fios_contract.py"
+    ],
+    "rc": 0
+  }
+]

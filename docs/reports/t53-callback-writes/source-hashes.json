@@ -1,0 +1,14 @@
+{
+  "runtime/bare/libc_shims.c": "3b8053ed14607a0d7d5bbd2dae5c85675f08d5642415e2c175b5546396c17757",
+  "tests/t53_callback_writes/support.c": "a7d64a15649037ba75c44a990485050ceda91c89e4e60c38969281b926cd2dff",
+  "tests/t53_callback_writes/vulkan_support.inc": "887b284f0cd95dc18a59408e19131df96523f2ff3aa6e8cc4648ca63d4c773f8",
+  "tests/t53_callback_writes/cases.h": "4ca3faf96bba9763574fb4ac5584e5a6c6779635355f1434ee667ffe5b0ac69d",
+  "tests/t53_callback_writes/guest.S": "34611b37f9676ce7ab8061087d9ec671f88ee18e3a2983c2c3c7d99460780c34",
+  "tests/t53_callback_writes/check_modes.py": "94589aaee3f7b9623d84eb6270d0bbabb338467cdc7aaa8f3097f58c3197f076",
+  "tests/t53_callback_writes/prepare.py": "aa81a242eb0806166cb36d953254fcbcdad6fa0b282fa3d0c5b09a209a429c14",
+  "tests/t53_callback_writes/contract.c": "4ce44c47c52122ec5b2c1b26806c84d21395e0a84edd4f916f08858e5eb441be",
+  "tests/t53_callback_writes/run.py": "9a01438c1810369ff9355ac8047f66bd50b99491f62fc40cfb7ba0ab21b16c85",
+  "tests/t53_callback_writes/cases.c": "1253157b7b07bce2d3fc2d8183b4a434b71535a7da4fd81636aaa381ae4bbffe",
+  "tests/t53_callback_writes/build_vulkan.py": "02c1e962dfd5f38d82e9b0172c365b8f31ae0b7b66bb616fae2521594f75d126",
+  "tests/t53_callback_writes/check_sdk.py": "d040a8315f43a2622222cc2181ccc5064de9c646b721493c976b80b19ef7a2c5"
+}

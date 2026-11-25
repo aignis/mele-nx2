@@ -1,0 +1,39 @@
+{
+  "base": "4557129f9b83a6af5991dfcbc6e8663e7b3b8551",
+  "file": "runtime/bare/libc_shims.c",
+  "sha256": "3b8053ed14607a0d7d5bbd2dae5c85675f08d5642415e2c175b5546396c17757",
+  "tested_generated_source_identical": true,
+  "qsort": {
+    "owned_writes": "only qsort_guest_swap replaces every QSWAP",
+    "reservation": "[min(element_i,element_j), max(element_i,element_j)+element_size)",
+    "one_interval": true,
+    "comparators": "same QCMP order and guest bridge; zero retained lock/reservation asserted at entry",
+    "bounds": "unchanged full array / overflow checks before any swap"
+  },
+  "execute_once": {
+    "owned_writes": [
+      "flag[1]=1",
+      "flag[0]=1 on nonzero low32 callback return",
+      "flag[1]=0 on every normal callback return / missing callback"
+    ],
+    "reservation": "first two bytes of the eight-byte validated flag, separate claim and completion transactions",
+    "logical_owner": "stack node linked under sync_lock while active; survives DMA changes to guest progress byte; removed after lease release",
+    "allocator": "none; 16 B stack node per active call",
+    "callback": "no mutex or physical reservation; host claim retained until completion publishes",
+    "default": "original sync_lock protocol kept when instrumentation is absent",
+    "reentry": "different flag supported; same-flag recursive behavior unchanged"
+  },
+  "arm64_callback_path": {
+    "bridge": "runtime/bare/guest_call.S",
+    "context": [
+      "runtime/bare/guest_context.c",
+      "runtime/bare/guest_context.S"
+    ],
+    "stack_store": "exact _lift_guest_store_2a65a67f6f923e5d extracted from the accepted T40 corpus; production lift_guest_store.c provider",
+    "targets": "synthetic lifted-ABI comparator/callback assembly invoking host verifier, not the game corpus",
+    "thunk_origin_sha256": "bf1c337a09aebbc091351d2ff135fa9d4119ab6a08fbe023d6f3ab6c9ab7191b",
+    "tested_thunk_sha256": "740a618be1f14a39e58837a9213f1d1a675e0a299d9963fda582960a10104837"
+  },
+  "no_new_nro": true,
+  "final_switch_elf_map_certified": false
+}

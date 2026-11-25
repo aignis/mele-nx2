@@ -1,0 +1,416 @@
+[
+  {
+    "arch": "host",
+    "case": "sort-swap",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 1,
+    "region_fnv1a64": "babf45b4f9a1a680",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "sort-gap",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 3,
+    "region_fnv1a64": "821dc30865ca16c5",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "sort-wide",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 1,
+    "region_fnv1a64": "d42074cc05524810",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "sort-many",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 30,
+    "region_fnv1a64": "d72c979fdceaacae",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "sort-reentrant",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 60,
+    "region_fnv1a64": "d72c979fdceaacae",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "sort-duplicates",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 36,
+    "region_fnv1a64": "9b95b4c6672c30b8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "sort-zero",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "98632456b6a8dad8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "sort-one",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "98632456b6a8dad8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "sort-size-zero",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "98632456b6a8dad8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "sort-missing",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "98632456b6a8dad8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "sort-invalid",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "98632456b6a8dad8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "sort-overflow",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "98632456b6a8dad8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "once-true",
+    "return_value": 1,
+    "callbacks": 1,
+    "comparisons": 0,
+    "region_fnv1a64": "5aee802b36860a7a",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "once-false",
+    "return_value": 0,
+    "callbacks": 1,
+    "comparisons": 0,
+    "region_fnv1a64": "e8ffa9bc1000d23d",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "once-nonbool",
+    "return_value": 1,
+    "callbacks": 1,
+    "comparisons": 0,
+    "region_fnv1a64": "5aee802b36860a7a",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "once-low32-zero",
+    "return_value": 0,
+    "callbacks": 1,
+    "comparisons": 0,
+    "region_fnv1a64": "e8ffa9bc1000d23d",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "once-high",
+    "return_value": 1,
+    "callbacks": 1,
+    "comparisons": 0,
+    "region_fnv1a64": "5aee802b36860a7a",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "once-reentrant",
+    "return_value": 1,
+    "callbacks": 2,
+    "comparisons": 0,
+    "region_fnv1a64": "5aee802b36860a7a",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "once-initialized",
+    "return_value": 1,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "d95f6a427361d7e1",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "once-missing",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "e8ffa9bc1000d23d",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "once-invalid",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "e8ffa9bc1000d23d",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "once-retry",
+    "return_value": 0,
+    "callbacks": 2,
+    "comparisons": 0,
+    "region_fnv1a64": "5aee802b36860a7a",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "host",
+    "case": "once-two",
+    "return_value": 1,
+    "callbacks": 1,
+    "comparisons": 0,
+    "region_fnv1a64": "5aee802b36860a7a",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "sort-swap",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 1,
+    "region_fnv1a64": "babf45b4f9a1a680",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "sort-gap",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 3,
+    "region_fnv1a64": "821dc30865ca16c5",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "sort-wide",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 1,
+    "region_fnv1a64": "d42074cc05524810",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "sort-many",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 30,
+    "region_fnv1a64": "d72c979fdceaacae",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "sort-reentrant",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 60,
+    "region_fnv1a64": "d72c979fdceaacae",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "sort-duplicates",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 36,
+    "region_fnv1a64": "9b95b4c6672c30b8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "sort-zero",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "98632456b6a8dad8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "sort-one",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "98632456b6a8dad8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "sort-size-zero",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "98632456b6a8dad8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "sort-missing",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "98632456b6a8dad8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "sort-invalid",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "98632456b6a8dad8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "sort-overflow",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "98632456b6a8dad8",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "once-true",
+    "return_value": 1,
+    "callbacks": 1,
+    "comparisons": 0,
+    "region_fnv1a64": "5aee802b36860a7a",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "once-false",
+    "return_value": 0,
+    "callbacks": 1,
+    "comparisons": 0,
+    "region_fnv1a64": "e8ffa9bc1000d23d",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "once-nonbool",
+    "return_value": 1,
+    "callbacks": 1,
+    "comparisons": 0,
+    "region_fnv1a64": "5aee802b36860a7a",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "once-low32-zero",
+    "return_value": 0,
+    "callbacks": 1,
+    "comparisons": 0,
+    "region_fnv1a64": "e8ffa9bc1000d23d",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "once-high",
+    "return_value": 1,
+    "callbacks": 1,
+    "comparisons": 0,
+    "region_fnv1a64": "5aee802b36860a7a",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "once-reentrant",
+    "return_value": 1,
+    "callbacks": 2,
+    "comparisons": 0,
+    "region_fnv1a64": "5aee802b36860a7a",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "once-initialized",
+    "return_value": 1,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "d95f6a427361d7e1",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "once-missing",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "e8ffa9bc1000d23d",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "once-invalid",
+    "return_value": 0,
+    "callbacks": 0,
+    "comparisons": 0,
+    "region_fnv1a64": "e8ffa9bc1000d23d",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "once-retry",
+    "return_value": 0,
+    "callbacks": 2,
+    "comparisons": 0,
+    "region_fnv1a64": "5aee802b36860a7a",
+    "baseline_trace_identical": true
+  },
+  {
+    "arch": "aarch64",
+    "case": "once-two",
+    "return_value": 1,
+    "callbacks": 1,
+    "comparisons": 0,
+    "region_fnv1a64": "5aee802b36860a7a",
+    "baseline_trace_identical": true
+  }
+]

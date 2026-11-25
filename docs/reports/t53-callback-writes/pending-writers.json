@@ -1,0 +1,32 @@
+{
+  "host_writers_complete": false,
+  "qsort_own_writes_closed": true,
+  "execute_once_own_writes_closed": true,
+  "pending_in_assigned_scope": [],
+  "pending_outside_scope": [
+    {
+      "file": "runtime/bare/libc_shims.c",
+      "writer": "other strings, format, guard and service-result direct writes",
+      "reason": "Not rewritten or certified by this task."
+    },
+    {
+      "writer": "heap / generated shims / host-asynchronous writers and providers in final Switch ELF/map",
+      "reason": "Prior T47/T48 inventory and composition closure still apply."
+    },
+    {
+      "writer": "guest comparator/callback destinations reached outside the instrumented corpus or through other HLE paths",
+      "reason": "This task exercises real call_guest_cb with synthetic targets; it does not certify every transitive game callback writer."
+    },
+    {
+      "file": "runtime/host/lift_audio_silent.c",
+      "writer": "GetPortState / GetLastOutputTime",
+      "bytes": [
+        32,
+        8
+      ],
+      "reason": "Independent paced PC backend remains delegated from T50."
+    }
+  ],
+  "no_nro": true,
+  "no_new_game_boot": true
+}

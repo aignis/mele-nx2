@@ -1521,6 +1521,35 @@ static uint64_t __attribute__((noinline)) fios_dispatch_frame(const char *name,c
 #endif
 }
 
+#if defined(__aarch64__) || defined(ME1_QSORT_TEST)
+/* One covering interval protects both elements without nesting reservations.
+ * Comparators execute only after this activation has released the interval. */
+static void qsort_guest_swap(uint64_t base,uint64_t i,uint64_t j,uint64_t size){
+ uint64_t a=base+i*size,b=base+j*size,low=a<b?a:b,high=a<b?b:a;
+ uint64_t token=lift_guest_write_begin(low,high-low+size);
+ uint8_t *p=gmem(a),*q=gmem(b);
+ for(uint64_t k=0;k<size;k++){uint8_t value=p[k];p[k]=q[k];q[k]=value;}
+ lift_guest_write_end(token);
+}
+#endif
+#ifdef LIFT_GUEST_STORE_LEASE
+/* A guest readback may overwrite flag[1] while the callback runs without a
+ * reservation. Keep the execution claim in host memory until final publication.
+ * Stack nodes have no fixed capacity and remain linked only while live. */
+typedef struct OnceClaim {uint64_t flag;struct OnceClaim *next;} OnceClaim;
+static OnceClaim *once_claims;
+static int once_try_claim(OnceClaim *claim){
+ lift_sync_assert_unlocked();lift_mutex_lock(&sync_lock);
+ for(OnceClaim *p=once_claims;p;p=p->next)if(p->flag==claim->flag){lift_mutex_unlock(&sync_lock);return 0;}
+ claim->next=once_claims;once_claims=claim;lift_mutex_unlock(&sync_lock);return 1;
+}
+static void once_unclaim(OnceClaim *claim){
+ lift_sync_assert_unlocked();lift_mutex_lock(&sync_lock);OnceClaim **p=&once_claims;
+ while(*p && *p!=claim)p=&(*p)->next;
+ if(!*p)abort();*p=claim->next;lift_mutex_unlock(&sync_lock);
+}
+#endif
+
 static uint64_t hle_dispatch_body(const char*,const uint64_t*,LiftHleResult*,HleServiceActivation*);
 static uint64_t hle_dispatch_same(HleServiceActivation*,const char*,const uint64_t*);
 static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResult *result,HleServiceActivation *activation) {
@@ -1886,7 +1915,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
      * every array unsorted. Heapsort; the guest comparator runs via call_guest_cb on the
      * guest stack below the caller's frame (beyond the 128-byte red zone). */
     if (str_eq(name, "qsort")) {
-#if defined(__aarch64__)
+#if defined(__aarch64__) || defined(ME1_QSORT_TEST)
         extern void *recomp_lookup_guest(uint64_t rip);
         extern uint64_t call_guest_cb(void *fn, uint64_t base, uint64_t fs, uint64_t gsp,
                                       uint64_t rdi, uint64_t rsi, uint64_t rdx);
@@ -1895,8 +1924,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (!fn || n < 2 || !sz || n > (GUEST_SIZE / sz) || !gok(base, n * sz)) return 0;
         uint64_t gsp = (a[7] - 1024u) & ~15ull, fs = a[18];
 #define QCMP(i, j) ((int32_t)call_guest_cb(fn, (uint64_t)guest, fs, gsp, base + (i) * sz, base + (j) * sz, 0))
-#define QSWAP(i, j) do { uint8_t *p_ = gmem(base + (i) * sz), *q_ = gmem(base + (j) * sz); \
-            for (uint64_t k_ = 0; k_ < sz; k_++) { uint8_t t_ = p_[k_]; p_[k_] = q_[k_]; q_[k_] = t_; } } while (0)
+#define QSWAP(i, j) qsort_guest_swap(base,(i),(j),sz)
         for (uint64_t start = (n - 2) / 2 + 1; start-- > 0;) {
             uint64_t root = start;
             while (2 * root + 1 < n) {
@@ -1934,20 +1962,42 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         extern uint64_t call_guest_cb(void *,uint64_t,uint64_t,uint64_t,uint64_t,uint64_t,uint64_t);
         if (!gok(rdi,8)) return 0;
         uint8_t *g=gmem(rdi);
+#ifdef LIFT_GUEST_STORE_LEASE
+        OnceClaim claim={rdi,0};
+        for (;;) {
+            if(!once_try_claim(&claim)){lift_sync_assert_unlocked();me1_yield();continue;}
+            uint64_t token=lift_guest_write_begin(rdi,2);
+            if(__atomic_load_n(&g[0],__ATOMIC_ACQUIRE)){
+                lift_guest_write_end(token);once_unclaim(&claim);return 1;
+            }
+            if(!__atomic_load_n(&g[1],__ATOMIC_RELAXED)){
+                __atomic_store_n(&g[1],1,__ATOMIC_RELAXED);lift_guest_write_end(token);break;
+            }
+            lift_guest_write_end(token);once_unclaim(&claim);lift_sync_assert_unlocked();me1_yield();
+        }
+#else
         for (;;) {
             lift_mutex_lock(&sync_lock);
             if (__atomic_load_n(&g[0],__ATOMIC_ACQUIRE)) {lift_mutex_unlock(&sync_lock);return 1;}
             if (!g[1]) {g[1]=1;lift_mutex_unlock(&sync_lock);break;}
             lift_mutex_unlock(&sync_lock);lift_sync_assert_unlocked();me1_yield();
         }
+#endif
         /* Same in-progress byte as __cxa_guard, but never hold a service lock
          * over callback execution. A zero result releases the claim for retry. */
         void *fn=recomp_lookup_guest(rsi);
         lift_sync_assert_unlocked();
         uint64_t r=fn?call_guest_cb(fn,(uint64_t)guest,a[18],(a[7]-1024u)&~15ull,0,rdx,0):0;
+#ifdef LIFT_GUEST_STORE_LEASE
+        uint64_t token=lift_guest_write_begin(rdi,2);
+        if((uint32_t)r)__atomic_store_n(&g[0],1,__ATOMIC_RELEASE);
+        __atomic_store_n(&g[1],0,__ATOMIC_RELEASE);
+        lift_guest_write_end(token);once_unclaim(&claim);
+#else
         lift_mutex_lock(&sync_lock);
         if ((uint32_t)r) __atomic_store_n(&g[0],1,__ATOMIC_RELEASE);
         g[1]=0;lift_mutex_unlock(&sync_lock);
+#endif
         return (uint32_t)r!=0;
 #else
         return 0;
