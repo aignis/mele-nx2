@@ -28,7 +28,7 @@ tracks what is actually implemented.
 
 ## Switch 2 build record (25 November 2026)
 
-The **09 remains the console-validated baseline**. Builds 11-16 retain it for comparison;
+The **09 remains the console-validated baseline**. Builds 11-17 retain it for comparison;
 none of the checks below establishes sustained 30?60 FPS in the menu. QEMU exercises the
 AArch64 guest CPU/HLE with a video-core mock, not Horizon or the Switch Vulkan renderer.
 
@@ -40,6 +40,7 @@ AArch64 guest CPU/HLE with a video-core mock, not Horizon or the Switch Vulkan r
 | `14-ME1-13-run-logs.nro` | 182,009,912 | `edeb8931ea1c704e7638f4e7c4c7cde94c4f7a1fe7aa47db218c2dfb1abe05c8` |
 | `15-ME1-14-boot-trace.nro` | 182,014,008 | `d9d5a62ff0b561df85917b7781e96f2a7d799c13442d42007458dab7975a3b8b` |
 | `16-ME1-15-session-fd.nro` | 182,014,008 | `b1baa01181364fa665bc8ce8f31f12856c3d2b1df9a3c7e3d5e3d04420cc01e9` |
+| `17-ME1-16-scratch-diagnostic.nro` | 182,018,104 | `d2e33733248c4351277a0b23c16b36eb11f4971bdebc9089522da42c5b14a9e8` |
 
 **11 ? multicore on 09.** Four guest CPU preferences, graphics/submission on core 4 and
 services on core 5, subject to Horizon's effective CPU mask. Includes B1, B2/B3, B4 and B6;
@@ -137,6 +138,24 @@ the title card. The cause and the exact last image displayed remain undetermined
 session-log retrieval and diagnosis are in progress. This does not validate sustained
 menu performance or gameplay stability.
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/83d4c0bb8ac8f9fe32bec712d18d2b588a9f8009/tests/t169_nro16/evidence/delivery.json).
+
+**17 - scratch-allocation failure diagnostics on 16.** Reproduces the exact 16
+composition (`83d4c0bb`) with `f0ca4ba9`. The final overlay instruments
+`TileManager::GetScratchBuffer` immediately after `vmaCreateBuffer` and before its assert.
+On failure it persists the actual result, requested size, buffer usage/flags, VMA memory
+usage/allocation flags, required/preferred flags, requested memory-type bits and pool
+presence through the session emergency descriptors. Selected memory type is unavailable;
+these are request fields. This path performs no VMA queries or optional OOM logging.
+`tile_manager.cpp` and `lift_session.o` were rebuilt with the generated include.
+Final NRO/ELF `check_nro`, ISA (zero prohibited instructions; 25 inherited observations),
+and the final ELF call from `GetScratchBuffer` to `lift_session_buffer_failure` passed.
+The other 184 renderer archive members are unchanged from 16. E1's exact-method native
+and AArch64 fixtures are reused after matching generated output and session sources;
+each passes one success and two failure cases. No five-seed bank was run.
+This is diagnostic instrumentation, not an allocation fix. **FTP verification and physical
+Horizon validation are pending**, including capture of the failing allocation's actual
+result and request from the console session.
+[Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/0c1db3e587d2f3750b7008c31e803dd4279629a0/tests/t178_nro17/evidence/delivery.json).
 
 ## What the analysis phase produced
 
