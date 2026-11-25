@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT -- see lift_render_job.h. Valid C and C++. */
 #include "lift_render_job.h"
 #include "lift_diag.h"
+#include "lift_sync.h"
 #include <stdio.h>
 #if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
 #include <stdlib.h>
@@ -9,6 +10,7 @@
 
 #define LIFT_RENDER_MAX_SPANS 256u   /* streams per frame; generous (a UE3 frame submits a handful) */
 
+static LiftMutex g_render_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_RENDER);
 static LiftRenderSpan g_spans[LIFT_RENDER_MAX_SPANS];
 static uint32_t g_span_count;
 static uint64_t g_dropped, g_flips;
@@ -189,7 +191,7 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
 /* Diagnostic: lift_render_enable_stats(1) prints one RENDER_FLIP line per flip with the number of draw and
  * dispatch packets in the PM4 streams of the job (type-3 headers, INDIRECT_BUFFER followed up to depth 4). */
 static int g_stats;
-void lift_render_enable_stats(int on) { g_stats = on; }
+void lift_render_enable_stats(int on) { lift_mutex_lock(&g_render_lock); g_stats=on; lift_mutex_unlock(&g_render_lock); }
 static void count_pm4(const uint8_t *guest, uint64_t size, uint64_t addr, uint64_t dwords, int depth,
                       uint32_t *pkts, uint32_t *draws, uint32_t *disp) {
     if (depth > 4 || addr + dwords * 4 > size) return;
@@ -209,24 +211,28 @@ static void count_pm4(const uint8_t *guest, uint64_t size, uint64_t addr, uint64
     }
 }
 
-void lift_render_set_sink(LiftRenderSink sink, void *user) { g_sink = sink; g_sink_user = user; }
-void lift_render_set_guest(const uint8_t *guest, uint64_t guest_size) { g_guest = guest; g_guest_size = guest_size; }
-uint64_t lift_render_flips(void) { return g_flips; }
-uint64_t lift_render_dropped_spans(void) { return g_dropped; }
+void lift_render_set_sink(LiftRenderSink sink, void *user) { lift_mutex_lock(&g_render_lock); g_sink=sink; g_sink_user=user; lift_mutex_unlock(&g_render_lock); }
+void lift_render_set_guest(const uint8_t *guest, uint64_t guest_size) { lift_mutex_lock(&g_render_lock); g_guest=guest; g_guest_size=guest_size; lift_mutex_unlock(&g_render_lock); }
+uint64_t lift_render_flips(void) { return __atomic_load_n(&g_flips,__ATOMIC_RELAXED); }
+uint64_t lift_render_dropped_spans(void) { return __atomic_load_n(&g_dropped,__ATOMIC_RELAXED); }
 
 void lift_render_note_pm4(uint64_t addr, uint32_t dwords) {
     if (!addr || !dwords) return;
-    if (g_span_count >= LIFT_RENDER_MAX_SPANS) { g_dropped++; return; }
+    lift_mutex_lock(&g_render_lock);
+    if (g_span_count >= LIFT_RENDER_MAX_SPANS) { __atomic_fetch_add(&g_dropped,1,__ATOMIC_RELAXED); lift_mutex_unlock(&g_render_lock); return; }
     g_spans[g_span_count].addr = addr;
     g_spans[g_span_count].dwords = dwords;
     g_span_count++;
+    lift_mutex_unlock(&g_render_lock);
 }
 
 static uint64_t g_flip_addr;
 extern uint32_t me1_ime_note_flip(uint64_t flip) __attribute__((weak));
-void lift_render_set_flip_addr(uint64_t addr) { g_flip_addr = addr; }
+void lift_render_set_flip_addr(uint64_t addr) { lift_mutex_lock(&g_render_lock); g_flip_addr=addr; lift_mutex_unlock(&g_render_lock); }
 
-void lift_render_flip(int32_t buffer_index, int64_t flip_arg) {
+static void render_flip(int32_t buffer_index,int64_t flip_arg,uint64_t addr,int explicit_addr) {
+    LiftRenderSpan spans[LIFT_RENDER_MAX_SPANS];
+    lift_mutex_lock(&g_render_lock);
 #if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
     if (g_guest && jobdump_selected(g_flips + 1)) jobdump_write(g_flips + 1, g_spans, g_span_count);
 #endif
@@ -238,18 +244,27 @@ void lift_render_flip(int32_t buffer_index, int64_t flip_arg) {
                (int)buffer_index, g_span_count, pkts, draws, disp);
     }
     LiftRenderJob job;
-    job.flip_id = ++g_flips;
-    job.incident_dialog = me1_ime_note_flip ? me1_ime_note_flip(job.flip_id) : 0;
+    job.flip_id = __atomic_add_fetch(&g_flips,1,__ATOMIC_RELAXED);
+    job.incident_dialog = 0;
     job.buffer_index = buffer_index;
     job.flip_arg = flip_arg;
-    job.buffer_addr = g_flip_addr;
+    job.buffer_addr = explicit_addr ? addr : g_flip_addr;
     g_flip_addr = 0;
     job.span_count = g_span_count;
-    job.spans = g_spans;
+    for(uint32_t i=0;i<g_span_count;i++) spans[i]=g_spans[i];
+    job.spans = spans;
     job.guest = g_guest;
     job.guest_size = g_guest_size;
-    if (g_sink && g_guest) g_sink(&job, g_sink_user);
+    LiftRenderSink sink=g_sink; void *user=g_sink_user;
+    g_span_count=0; /* new submissions belong to the next activation */
+    lift_mutex_unlock(&g_render_lock);
+    lift_sync_assert_unlocked();
+    job.incident_dialog = me1_ime_note_flip ? me1_ime_note_flip(job.flip_id) : 0;
+    if (sink && job.guest) sink(&job,user);
     else if (job.incident_dialog)
         lift_incident_note(LIFT_IME_SINK, job.incident_dialog, job.flip_id, LIFT_SINK_NONE, 0);
-    g_span_count = 0;                       /* the next job starts empty, with or without a sink */
+
 }
+
+void lift_render_flip(int32_t index,int64_t arg) { render_flip(index,arg,0,0); }
+void lift_render_flip_at(int32_t index,int64_t arg,uint64_t addr) { render_flip(index,arg,addr,1); }

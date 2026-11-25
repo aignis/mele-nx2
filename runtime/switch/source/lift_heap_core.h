@@ -3,7 +3,7 @@
  * Guest heap allocator with reuse (boundary tags, split + coalesce, segregated free lists), independent of the
  * platform: it only needs a flat byte window `mem` where guest address A is mem[A]. Used by lift_heap.c to serve
  * the malloc family of the lifted guest in front of runtime/bare's bump+first-fit allocator (which never splits
- * or coalesces, see PROGRESS.md "Heap del guest"). Single-threaded by contract (HLE calls are atomic).
+ * or coalesces, see PROGRESS.md "Heap del guest"). Callers serialize each instance; lift_heap.c owns its LiftMutex.
  *
  * Layout: blocks are 16-byte aligned with a 16-byte header {size|flags, prev_size}; the user pointer is
  * block + 16. Blocks tile [base, top) with no gaps; [top, end) is untouched. Invariant: no free block is

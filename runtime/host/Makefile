@@ -14,17 +14,17 @@ CORPUS := $(wildcard $(ARTIFACT_ROOT)/out/lift-elf/code_*.o) $(ARTIFACT_ROOT)/ou
 IMAGE ?= $(ARTIFACT_ROOT)/out/lift/guest_image.bin
 HOST_ROOT := /mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1
 
-CFLAGS := -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I$(BARE) -Iinclude -I$(SRC) -I$(IMP) -I$(PD3)
+CFLAGS := -pthread -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I$(BARE) -Iinclude -I$(SRC) -I$(IMP) -I$(PD3)
 # The bare benchmark path is built at -O2.  The HLE dispatcher is hot while
 # UE3 enumerates localization keys, so retain the same optimization level.
-GENCFLAGS := -I$(BARE) -O2 -g -w -fshort-wchar -DME1_HOST_BENCH -DME1_HOST_ROOT='"$(HOST_ROOT)/"' -I$(SRC) -I$(IMP) -I$(PD3) -I$(GEN)
-LDFLAGS := -static -no-pie -Wl,--no-gc-sections
+GENCFLAGS := -pthread -I$(BARE) -O2 -g -w -fshort-wchar -DME1_HOST_BENCH -DME1_HOST_ROOT='"$(HOST_ROOT)/"' -I$(SRC) -I$(IMP) -I$(PD3) -I$(GEN)
+LDFLAGS := -pthread -static -no-pie -Wl,--no-gc-sections
 # The shared .sed patches move the timer to CNTPCT_EL0 for the console (cntvct_el0 kills the
 # NRO, decision #30); qemu-user traps CNTPCT_EL0 (SIGILL), so the bench copies read CNTVCT_EL0.
 HOST_COUNTER_SED := 's/cntpct_el0/cntvct_el0/g'
 
 # name -> source; compiled with CFLAGS unless listed in GENSRC (generated, warnings off)
-OBJS := main lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatch_support lift_cpu_fault lift_placeholders lift_guest_arena lift_hle_platform \
+OBJS := main lift_sync lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatch_support lift_cpu_fault lift_placeholders lift_guest_arena lift_hle_platform \
         guest_call guest_context guest_context_asm dispatch_guest sw_trampoline lift_fast_libc bink_yield oodle_hle \
         sw_libc_shims sw_libm_shims sw_heapwatch lift_threads lift_2c0 lift_spin_yield sw_threads_asm sw_gnm_driver filelist_blob \
         shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
@@ -40,6 +40,21 @@ IO_HLE ?= 1
 ifeq ($(IO_HLE),1)
 OBJS += lift_hle_io
 IO_PATCH := | sed -f host_io_patch.sed
+endif
+# A/B: default retains the original instantaneous silent port.
+HOST_AUDIO_PACED ?= 0
+.DEFAULT_GOAL := all
+ifeq ($(HOST_AUDIO_PACED),1)
+BUILD := build-paced
+TARGET := $(BUILD)/lift-host
+ifneq ($(IO_HLE),1)
+$(error HOST_AUDIO_PACED=1 requires IO_HLE=1)
+endif
+OBJS += lift_audio_silent
+CFLAGS += -DME1_HOST_AUDIO_PACED -pthread -I.
+LDFLAGS += -pthread
+$(BUILD)/lift_audio_silent.o: lift_audio_silent.c lift_audio_silent.h | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
 endif
 # OODLE=1: real Oodle (kraken) decompression like the NRO. ooz_glue.cpp is C++ and the WSL cross toolchain has no
 # aarch64 g++, so it is compiled with devkitA64's g++ (freestanding flags, no libstdc++ needed) and linked here.
@@ -68,6 +83,8 @@ OBJS += lift_heap lift_heap_core
 endif
 # EXTRA_CFLAGS: e.g. -DHOST_STACK_SIZE=1048576 -DLIFT_STACK_PROBE
 CFLAGS += $(EXTRA_CFLAGS)
+# Diagnostic hooks must also reach generated libc_shims (GENCFLAGS).
+GENCFLAGS += $(filter -DLIFT_WAIT_GRAPH% -DLIFT_SYNC_CHECKS%,$(EXTRA_CFLAGS))
 T1_PROGRESS ?= 0
 ifeq ($(T1_PROGRESS),1)
 CFLAGS += -DLIFT_INDIRECT_DIAGNOSTIC
@@ -101,6 +118,9 @@ $(BUILD)/lift_threads.c: $(SRC)/lift_threads.c Makefile
 
 $(BUILD)/lift_%.o: $(BUILD)/lift_%.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
+# Mixed 64-bit release / contained 32-bit acquire guest labels.
+$(BUILD)/lift_pm4_queue.o: $(SRC)/lift_pm4_queue.c $(BARE)/label_access.h Makefile | $(BUILD)
+	$(CC) $(CFLAGS) -fno-strict-aliasing -c $< -o $@
 # Platform sources compiled straight from runtime/switch/source (lift_dispatch, lift_videoout, ...).
 $(BUILD)/lift_%.o: $(SRC)/lift_%.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -131,10 +151,10 @@ $(BUILD)/sw_threads_asm.o: $(BUILD)/sw_threads_asm.S
 	$(CC) $(CFLAGS) -c $< -o $@
 # gnm driver: guest pointer + semihosting `sh` replaced by the platform's (see lift_hle_platform.c)
 $(BUILD)/sw_gnm_driver.c: $(BARE)/gnm/gnm_driver.c host_timer_patch.sed $(SRC)/lift_pm4_queue.h $(ROOT)/scripts/patch_pm4_driver.py Makefile | $(BUILD)
-	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' $< | sed -f host_timer_patch.sed | sed -e $(HOST_COUNTER_SED) -e 's/if (ca \&\& cs) process(ca, cs \/ 4, 0);/if (ca \&\& cs) lift_pm4_enqueue(ca, cs \/ 4);/' -e 's/if (da \&\& ds) process(da, ds \/ 4, 0);/if (da \&\& ds) lift_pm4_enqueue(da, ds \/ 4);/' -e '1i #include "lift_pm4_queue.h"' | python3 $(ROOT)/scripts/patch_pm4_driver.py > $@
+	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' $< | sed -f host_timer_patch.sed | sed -e $(HOST_COUNTER_SED) -e 's/if (ca \&\& cs) process_locked(ca, cs \/ 4, 0);/if (ca \&\& cs) lift_pm4_enqueue(ca, cs \/ 4);/' -e 's/if (da \&\& ds) process_locked(da, ds \/ 4, 0);/if (da \&\& ds) lift_pm4_enqueue(da, ds \/ 4);/' -e '1i #include "lift_pm4_queue.h"' | python3 $(ROOT)/scripts/patch_pm4_driver.py > $@
 	@printf "\nvoid lift_pm4_execute_packet(uint64_t addr, uint64_t dwords) { process(addr, dwords, 0); }\n" >> $@
-$(BUILD)/sw_gnm_driver.o: $(BUILD)/sw_gnm_driver.c
-	$(CC) $(GENCFLAGS) -I$(BARE)/gnm -c $< -o $@
+$(BUILD)/sw_gnm_driver.o: $(BUILD)/sw_gnm_driver.c $(BARE)/label_access.h Makefile
+	$(CC) $(GENCFLAGS) -fno-strict-aliasing -I$(BARE)/gnm -c $< -o $@
 $(BUILD)/sw_libc_shims.c: $(BARE)/libc_shims.c Makefile host_libc_patch.sed host_io_patch.sed | $(BUILD)
 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | awk '\
 		BEGIN { host = 0 } \
@@ -186,3 +206,12 @@ run: $(TARGET)
 
 clean:
 	rm -rf $(BUILD)
+
+$(addprefix $(BUILD)/,lift_heap.o lift_equeue.o lift_videoout.o lift_render_job.o lift_pm4_queue.o lift_sync.o lift_videocore_bridge.o lift_hle_io.o): $(SRC)/lift_sync.h $(SRC)/lift_service_owner.h
+
+$(BUILD)/sw_libc_shims.o: $(BARE)/hle_service_locks.h $(SRC)/lift_sync.h $(SRC)/lift_service_owner.h
+$(BUILD)/lift_threads.o: $(SRC)/lift_sync.h $(SRC)/lift_service_owner.h
+
+$(BUILD)/lift_threads.o $(BUILD)/lift_spin_yield.o: $(SRC)/lift_thread_state.h
+
+$(BUILD)/sw_gnm_driver.o: $(BARE)/hle_service_locks.h $(SRC)/lift_sync.h $(SRC)/lift_service_owner.h
