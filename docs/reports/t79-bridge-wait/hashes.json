@@ -1,0 +1,8 @@
+{
+  "runtime/switch/source/lift_videocore_bridge.c": "fde478bc1b2fd03f947c79d17838ff8b9aec94234b40a5b052f30a5535944693",
+  "runtime/switch/source/lift_videocore_bridge.h": "7d4d208fa86383b953e3824e3545c4c08e43851dfe435bf1cdfaa427db9da85c",
+  "tests/t79_bridge_wait/contract.c": "de36d630ba07334943de9aada0908be32c20b6834e6d296550f5c04b267dd0a3",
+  "tests/t79_bridge_wait/run.py": "da8845380e2bf85498340a2530675a26ca1a4e0c1bced1ff5313969642226567",
+  "tests/t65_generation_pause/run_bridge.py": "8ab3914a28a0e699fc5c566e9c12999330e9241277bcbf9783b62acbe4ad2f47",
+  "docs/reports/t79-bridge-wait/evidence.tar.gz": "0bb2a1220adb3397886d7f941812eb6fe1219538100025211b4c803c28112365"
+}
