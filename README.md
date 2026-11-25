@@ -28,7 +28,7 @@ tracks what is actually implemented.
 
 ## Switch 2 build record (25 November 2026)
 
-The **09 remains the console-validated baseline**. Builds 11-15 retain it for comparison;
+The **09 remains the console-validated baseline**. Builds 11-16 retain it for comparison;
 none of the checks below establishes sustained 30?60 FPS in the menu. QEMU exercises the
 AArch64 guest CPU/HLE with a video-core mock, not Horizon or the Switch Vulkan renderer.
 
@@ -39,6 +39,7 @@ AArch64 guest CPU/HLE with a video-core mock, not Horizon or the Switch Vulkan r
 | `13-ME1-09-multicore-graphics.nro` | 181,997,624 | `bcccd49c8213209b66ed5cd8c507f7f97d41c60673b47658b6a127ea7821cda5` |
 | `14-ME1-13-run-logs.nro` | 182,009,912 | `edeb8931ea1c704e7638f4e7c4c7cde94c4f7a1fe7aa47db218c2dfb1abe05c8` |
 | `15-ME1-14-boot-trace.nro` | 182,014,008 | `d9d5a62ff0b561df85917b7781e96f2a7d799c13442d42007458dab7975a3b8b` |
+| `16-ME1-15-session-fd.nro` | 182,014,008 | `b1baa01181364fa665bc8ce8f31f12856c3d2b1df9a3c7e3d5e3d04420cc01e9` |
 
 **11 ? multicore on 09.** Four guest CPU preferences, graphics/submission on core 4 and
 services on core 5, subject to Horizon's effective CPU mask. Includes B1, B2/B3, B4 and B6;
@@ -110,8 +111,26 @@ seams are Linux fixtures. No five-seed bank was run.
 25 November 2026 at 20:04:46 UTC matched all 182,014,008 bytes and the exact SHA-256
 listed above; build 14 was preserved.
 **Physical Switch 2 test:** closes immediately on opening, with no visible warning.
-Successful Horizon startup is not validated; the cause remains pending diagnosis in T166.
+Successful Horizon startup is not validated. T166 recovered two physical sessions of
+build `169179d1a16e4ef8a3e13311eaf4d972`: `begin.open` returned `-1`, `errno=5` (EIO),
+when opening `session.partial` for the second time while its reserved writable descriptor
+was still live. Reservation then failed before durable `RUN_BEGIN`. The same sequence
+was reproduced by rejecting the second writable open in the entry fixture.
+[Physical records and reproduction](https://github.com/aignis/mele-nx2/blob/248ba5e3d2a3557c9df633807acad4681c277743/tests/t166_boot/evidence/physical-result.json).
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/b2ae3ab3731369c84c0ae6b2fc5c09a06f5e3e91/tests/t161_nro15/evidence/delivery.json).
+
+**16 - reuse the reserved session descriptor.** Reproduces the 15 composition
+(`b2ae3ab3`) with `248ba5e3`. `lift_session.c` writes and synchronizes `RUN_BEGIN` and
+`RUN_END` through the already reserved `session.partial` descriptor, retaining it for
+subsequent session marks instead of reopening the file. The failure path clears the
+reserved path. The renderer and multicore configuration remain those of 15.
+The rebuilt `lift_session.o` is selected in the final map and its startup symbols are
+present in the final ELF. `check_nro` passed on NRO/ELF; ISA found zero prohibited
+instructions and the 25 inherited observations matching 15. The corrected T166 entry
+fixture passes two normal starts and five injected failures; its production session
+source matches this build. No five-seed bank was run. **FTP verification and physical
+Horizon validation remain pending**; successful console startup is not yet claimed.
+[Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/83d4c0bb8ac8f9fe32bec712d18d2b588a9f8009/tests/t169_nro16/evidence/delivery.json).
 
 ## What the analysis phase produced
 
