@@ -1,0 +1,1231 @@
+{
+  "pair": {
+    "only_active_mutation": "scheduler.Finish() after Rasterizer::BindResources and before Pipeline::BindResources for d10",
+    "config_A": "q:10,0,0,0",
+    "config_B": "q:10,0,0,3",
+    "binary_sha256": "c5a9f3189d2f1870ec808907f3e40a159364efaea7c7487b9b267a1cb9673685",
+    "final_A": "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881",
+    "final_B": "751f7deb1eb9d0d6be7059e14ff52751fe545a1800f336284f0836d6bf9a0237",
+    "changed_pixels": 336211,
+    "max_delta": 255,
+    "same_shader_modules": true,
+    "same_complete_pre_d10_planes": true
+  },
+  "repeat_summary": {
+    "q:10,0,0,0": {
+      "runs": 3,
+      "exit_codes": {
+        "0": 3
+      },
+      "successful_final_hashes": {
+        "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881": 3
+      }
+    },
+    "q:10,0,0,1": {
+      "runs": 1,
+      "exit_codes": {
+        "0": 1
+      },
+      "successful_final_hashes": {
+        "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881": 1
+      }
+    },
+    "q:10,0,0,3": {
+      "runs": 6,
+      "exit_codes": {
+        "0": 4,
+        "133": 2
+      },
+      "successful_final_hashes": {
+        "751f7deb1eb9d0d6be7059e14ff52751fe545a1800f336284f0836d6bf9a0237": 4
+      }
+    },
+    "q:10,1,0,2": {
+      "runs": 1,
+      "exit_codes": {
+        "0": 1
+      },
+      "successful_final_hashes": {
+        "751f7deb1eb9d0d6be7059e14ff52751fe545a1800f336284f0836d6bf9a0237": 1
+      }
+    }
+  },
+  "runs": [
+    {
+      "config": "q:10,0,0,0",
+      "directory": "/home/icasula/e3-t89-bank/run-q-10-0-0-0-0",
+      "binary_sha256": "c5a9f3189d2f1870ec808907f3e40a159364efaea7c7487b9b267a1cb9673685",
+      "samples": {
+        "d10-queued-before-image0-5881bf00.bin": {
+          "sha256": "9ac02d537bf9174b4da5b872bb6a896fb0227fac5db598dd13f22a7a0f7c400e",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-image1-59d81800.bin": {
+          "sha256": "a406ba660f5477bee8b5653f8d3bdf0b64168885977fa3d88f1318f75df4a47a",
+          "centers": {
+            "303": {
+              "U": 0,
+              "V": 0
+            },
+            "302": {
+              "U": 120,
+              "V": 131
+            }
+          }
+        },
+        "d10-queued-before-image1-59d81800.bin": {
+          "sha256": "f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222",
+          "centers": {
+            "303": {
+              "U": 0,
+              "V": 0
+            },
+            "302": {
+              "U": 0,
+              "V": 0
+            }
+          }
+        }
+      },
+      "final_RGBA_sha256": "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881",
+      "final_PNG_sha256": "a5dd8b564a5f9b980f40c011b270ec99689b2cbd6fa4bb6b5d972c54cece6be3",
+      "exit_code": 0,
+      "stream_buffers": [
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        }
+      ],
+      "log_sha256": "999b2452c72105254de46914764aaa183aa7160fad6a10e1a1a72546f1f5b3b2",
+      "mapped_stream_bytes_unchanged": true,
+      "shader_SHA256": {
+        "0x0000000050707da1_0.spv": "88693e6e3e3d3e89eedda5e06496c60ab887cd5cb0128e39f56b06a6c6fc04c4",
+        "0x0000000091e6c9d9_0.spv": "4d8c707e5c8d0985eb452eef0ae21e5484432ef2db97191a2348cfb476a957e7",
+        "0x00000000931fd64a_0.spv": "485f9f733e1e4184e64611322f6674c2f79fca59754e5d34c6eaea960ee16ddd",
+        "0x000000003216031a_0.spv": "e3c34f5abffd0bed747a66b08b0a2106aa5f6267982a8d3f743b66a8b65d2f06",
+        "0x0000000093159b80_0.spv": "214a1d2f3a702e58949bd0678d8112e205e57effd289ea5a23d81c8befa30a9f",
+        "0x0000000047b697ae_0.spv": "e664772eddc09e64d26917855303678ce727d48b36fd3c222a39d0395c9ef646",
+        "0x0000000066955b0a_0.spv": "836f7fbd5a24674c18792cb5a62563e7c554486fa371074cd375e48c845a8ac7",
+        "0x000000006fda3731_0.spv": "c77b7efbff83346c4083a6d88355b8fd7bef8d5c86247471f3e8a5af39da815e",
+        "0x0000000053f1d333_0.spv": "1a222be52d7b7fbb25846df46e937ba6ee59daa3f4a3d35a57e11792445fe1cb"
+      }
+    },
+    {
+      "config": "q:10,0,0,0",
+      "directory": "/home/icasula/e3-t89-bank/run-q-10-0-0-0-1",
+      "binary_sha256": "c5a9f3189d2f1870ec808907f3e40a159364efaea7c7487b9b267a1cb9673685",
+      "samples": {
+        "d10-queued-before-image0-5881bf00.bin": {
+          "sha256": "9ac02d537bf9174b4da5b872bb6a896fb0227fac5db598dd13f22a7a0f7c400e",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-image1-59d81800.bin": {
+          "sha256": "a406ba660f5477bee8b5653f8d3bdf0b64168885977fa3d88f1318f75df4a47a",
+          "centers": {
+            "303": {
+              "U": 0,
+              "V": 0
+            },
+            "302": {
+              "U": 120,
+              "V": 131
+            }
+          }
+        },
+        "d10-queued-before-image1-59d81800.bin": {
+          "sha256": "f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222",
+          "centers": {
+            "303": {
+              "U": 0,
+              "V": 0
+            },
+            "302": {
+              "U": 0,
+              "V": 0
+            }
+          }
+        }
+      },
+      "final_RGBA_sha256": "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881",
+      "final_PNG_sha256": "a5dd8b564a5f9b980f40c011b270ec99689b2cbd6fa4bb6b5d972c54cece6be3",
+      "exit_code": 0,
+      "stream_buffers": [
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        }
+      ],
+      "log_sha256": "529dd50263d513439668ba50158808b7955fb753ed0a39d1f0537cf79d121e42",
+      "mapped_stream_bytes_unchanged": true,
+      "shader_SHA256": {
+        "0x0000000050707da1_0.spv": "88693e6e3e3d3e89eedda5e06496c60ab887cd5cb0128e39f56b06a6c6fc04c4",
+        "0x0000000091e6c9d9_0.spv": "4d8c707e5c8d0985eb452eef0ae21e5484432ef2db97191a2348cfb476a957e7",
+        "0x00000000931fd64a_0.spv": "485f9f733e1e4184e64611322f6674c2f79fca59754e5d34c6eaea960ee16ddd",
+        "0x000000003216031a_0.spv": "e3c34f5abffd0bed747a66b08b0a2106aa5f6267982a8d3f743b66a8b65d2f06",
+        "0x0000000093159b80_0.spv": "214a1d2f3a702e58949bd0678d8112e205e57effd289ea5a23d81c8befa30a9f",
+        "0x0000000047b697ae_0.spv": "e664772eddc09e64d26917855303678ce727d48b36fd3c222a39d0395c9ef646",
+        "0x0000000066955b0a_0.spv": "836f7fbd5a24674c18792cb5a62563e7c554486fa371074cd375e48c845a8ac7",
+        "0x000000006fda3731_0.spv": "c77b7efbff83346c4083a6d88355b8fd7bef8d5c86247471f3e8a5af39da815e",
+        "0x0000000053f1d333_0.spv": "1a222be52d7b7fbb25846df46e937ba6ee59daa3f4a3d35a57e11792445fe1cb"
+      }
+    },
+    {
+      "config": "q:10,0,0,0",
+      "directory": "/home/icasula/e3-t89-bank/run-q-10-0-0-0-2",
+      "binary_sha256": "c5a9f3189d2f1870ec808907f3e40a159364efaea7c7487b9b267a1cb9673685",
+      "samples": {
+        "d10-queued-before-image0-5881bf00.bin": {
+          "sha256": "9ac02d537bf9174b4da5b872bb6a896fb0227fac5db598dd13f22a7a0f7c400e",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-image1-59d81800.bin": {
+          "sha256": "a406ba660f5477bee8b5653f8d3bdf0b64168885977fa3d88f1318f75df4a47a",
+          "centers": {
+            "303": {
+              "U": 0,
+              "V": 0
+            },
+            "302": {
+              "U": 120,
+              "V": 131
+            }
+          }
+        },
+        "d10-queued-before-image1-59d81800.bin": {
+          "sha256": "f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222",
+          "centers": {
+            "303": {
+              "U": 0,
+              "V": 0
+            },
+            "302": {
+              "U": 0,
+              "V": 0
+            }
+          }
+        }
+      },
+      "exit_code": 0,
+      "final_RGBA_sha256": "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881",
+      "final_PNG_sha256": "a5dd8b564a5f9b980f40c011b270ec99689b2cbd6fa4bb6b5d972c54cece6be3",
+      "stream_buffers": [
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        }
+      ],
+      "log_sha256": "11811db50daf3349ca75856255bd04c66a7026010c0fcf94feb389ef9e9eef76",
+      "mapped_stream_bytes_unchanged": true,
+      "shader_SHA256": {
+        "0x0000000050707da1_0.spv": "88693e6e3e3d3e89eedda5e06496c60ab887cd5cb0128e39f56b06a6c6fc04c4",
+        "0x0000000091e6c9d9_0.spv": "4d8c707e5c8d0985eb452eef0ae21e5484432ef2db97191a2348cfb476a957e7",
+        "0x00000000931fd64a_0.spv": "485f9f733e1e4184e64611322f6674c2f79fca59754e5d34c6eaea960ee16ddd",
+        "0x000000003216031a_0.spv": "e3c34f5abffd0bed747a66b08b0a2106aa5f6267982a8d3f743b66a8b65d2f06",
+        "0x0000000093159b80_0.spv": "214a1d2f3a702e58949bd0678d8112e205e57effd289ea5a23d81c8befa30a9f",
+        "0x0000000047b697ae_0.spv": "e664772eddc09e64d26917855303678ce727d48b36fd3c222a39d0395c9ef646",
+        "0x0000000066955b0a_0.spv": "836f7fbd5a24674c18792cb5a62563e7c554486fa371074cd375e48c845a8ac7",
+        "0x000000006fda3731_0.spv": "c77b7efbff83346c4083a6d88355b8fd7bef8d5c86247471f3e8a5af39da815e",
+        "0x0000000053f1d333_0.spv": "1a222be52d7b7fbb25846df46e937ba6ee59daa3f4a3d35a57e11792445fe1cb"
+      }
+    },
+    {
+      "config": "q:10,0,0,1",
+      "directory": "/home/icasula/e3-t89-bank/run-q-10-0-0-1-0",
+      "binary_sha256": "c5a9f3189d2f1870ec808907f3e40a159364efaea7c7487b9b267a1cb9673685",
+      "samples": {
+        "d10-queued-before-image0-5881bf00.bin": {
+          "sha256": "9ac02d537bf9174b4da5b872bb6a896fb0227fac5db598dd13f22a7a0f7c400e",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-image1-59d81800.bin": {
+          "sha256": "a406ba660f5477bee8b5653f8d3bdf0b64168885977fa3d88f1318f75df4a47a",
+          "centers": {
+            "303": {
+              "U": 0,
+              "V": 0
+            },
+            "302": {
+              "U": 120,
+              "V": 131
+            }
+          }
+        },
+        "d10-queued-before-image1-59d81800.bin": {
+          "sha256": "f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222",
+          "centers": {
+            "303": {
+              "U": 0,
+              "V": 0
+            },
+            "302": {
+              "U": 0,
+              "V": 0
+            }
+          }
+        }
+      },
+      "exit_code": 0,
+      "final_RGBA_sha256": "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881",
+      "final_PNG_sha256": "a5dd8b564a5f9b980f40c011b270ec99689b2cbd6fa4bb6b5d972c54cece6be3",
+      "stream_buffers": [
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        },
+        {
+          "phase": "after-obtain",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "after-obtain",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "after-obtain",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        }
+      ],
+      "log_sha256": "0cdf72a6e55cb24e1630ee106b4fb3f53d29a842dedbc670308a9650d4229184",
+      "mapped_stream_bytes_unchanged": true,
+      "shader_SHA256": {
+        "0x0000000050707da1_0.spv": "88693e6e3e3d3e89eedda5e06496c60ab887cd5cb0128e39f56b06a6c6fc04c4",
+        "0x0000000091e6c9d9_0.spv": "4d8c707e5c8d0985eb452eef0ae21e5484432ef2db97191a2348cfb476a957e7",
+        "0x00000000931fd64a_0.spv": "485f9f733e1e4184e64611322f6674c2f79fca59754e5d34c6eaea960ee16ddd",
+        "0x000000003216031a_0.spv": "e3c34f5abffd0bed747a66b08b0a2106aa5f6267982a8d3f743b66a8b65d2f06",
+        "0x0000000093159b80_0.spv": "214a1d2f3a702e58949bd0678d8112e205e57effd289ea5a23d81c8befa30a9f",
+        "0x0000000047b697ae_0.spv": "e664772eddc09e64d26917855303678ce727d48b36fd3c222a39d0395c9ef646",
+        "0x0000000066955b0a_0.spv": "836f7fbd5a24674c18792cb5a62563e7c554486fa371074cd375e48c845a8ac7",
+        "0x000000006fda3731_0.spv": "c77b7efbff83346c4083a6d88355b8fd7bef8d5c86247471f3e8a5af39da815e",
+        "0x0000000053f1d333_0.spv": "1a222be52d7b7fbb25846df46e937ba6ee59daa3f4a3d35a57e11792445fe1cb"
+      }
+    },
+    {
+      "config": "q:10,0,0,3",
+      "directory": "/home/icasula/e3-t89-bank/run-q-10-0-0-3-0",
+      "binary_sha256": "c5a9f3189d2f1870ec808907f3e40a159364efaea7c7487b9b267a1cb9673685",
+      "samples": {
+        "d10-queued-before-image0-5881bf00.bin": {
+          "sha256": "9ac02d537bf9174b4da5b872bb6a896fb0227fac5db598dd13f22a7a0f7c400e",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-image1-59d81800.bin": {
+          "sha256": "14061734ab516f3480146f2e5d5d5e0fae5768234cfafe071b6ad3d082234662",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-queued-before-image1-59d81800.bin": {
+          "sha256": "f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222",
+          "centers": {
+            "303": {
+              "U": 0,
+              "V": 0
+            },
+            "302": {
+              "U": 0,
+              "V": 0
+            }
+          }
+        }
+      },
+      "final_RGBA_sha256": "751f7deb1eb9d0d6be7059e14ff52751fe545a1800f336284f0836d6bf9a0237",
+      "final_PNG_sha256": "16216a93ef848a4ba8def2b8ed464a477c61b64dfbd7394f87281297cbbf154d",
+      "exit_code": 0,
+      "stream_buffers": [
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        }
+      ],
+      "log_sha256": "f5a1c2d949779a4f4ad82d0088083b721f1a31a71f66be3055280a6387e7fc1d",
+      "mapped_stream_bytes_unchanged": true,
+      "shader_SHA256": {
+        "0x0000000050707da1_0.spv": "88693e6e3e3d3e89eedda5e06496c60ab887cd5cb0128e39f56b06a6c6fc04c4",
+        "0x0000000091e6c9d9_0.spv": "4d8c707e5c8d0985eb452eef0ae21e5484432ef2db97191a2348cfb476a957e7",
+        "0x00000000931fd64a_0.spv": "485f9f733e1e4184e64611322f6674c2f79fca59754e5d34c6eaea960ee16ddd",
+        "0x000000003216031a_0.spv": "e3c34f5abffd0bed747a66b08b0a2106aa5f6267982a8d3f743b66a8b65d2f06",
+        "0x0000000093159b80_0.spv": "214a1d2f3a702e58949bd0678d8112e205e57effd289ea5a23d81c8befa30a9f",
+        "0x0000000047b697ae_0.spv": "e664772eddc09e64d26917855303678ce727d48b36fd3c222a39d0395c9ef646",
+        "0x0000000066955b0a_0.spv": "836f7fbd5a24674c18792cb5a62563e7c554486fa371074cd375e48c845a8ac7",
+        "0x000000006fda3731_0.spv": "c77b7efbff83346c4083a6d88355b8fd7bef8d5c86247471f3e8a5af39da815e",
+        "0x0000000053f1d333_0.spv": "1a222be52d7b7fbb25846df46e937ba6ee59daa3f4a3d35a57e11792445fe1cb"
+      }
+    },
+    {
+      "config": "q:10,0,0,3",
+      "directory": "/home/icasula/e3-t89-bank/run-q-10-0-0-3-1",
+      "binary_sha256": "c5a9f3189d2f1870ec808907f3e40a159364efaea7c7487b9b267a1cb9673685",
+      "exit_code": 133,
+      "samples": {},
+      "stream_buffers": [
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        }
+      ],
+      "log_sha256": "c51cb9571b0b8c546589225a40da4f6772ef7ac65db4fd2cfa8ea41aef8de10f",
+      "mapped_stream_bytes_unchanged": true,
+      "shader_SHA256": {
+        "0x0000000050707da1_0.spv": "88693e6e3e3d3e89eedda5e06496c60ab887cd5cb0128e39f56b06a6c6fc04c4",
+        "0x0000000091e6c9d9_0.spv": "4d8c707e5c8d0985eb452eef0ae21e5484432ef2db97191a2348cfb476a957e7",
+        "0x00000000931fd64a_0.spv": "485f9f733e1e4184e64611322f6674c2f79fca59754e5d34c6eaea960ee16ddd",
+        "0x000000003216031a_0.spv": "e3c34f5abffd0bed747a66b08b0a2106aa5f6267982a8d3f743b66a8b65d2f06",
+        "0x0000000093159b80_0.spv": "214a1d2f3a702e58949bd0678d8112e205e57effd289ea5a23d81c8befa30a9f",
+        "0x000000006fda3731_0.spv": "c77b7efbff83346c4083a6d88355b8fd7bef8d5c86247471f3e8a5af39da815e",
+        "0x0000000053f1d333_0.spv": "1a222be52d7b7fbb25846df46e937ba6ee59daa3f4a3d35a57e11792445fe1cb"
+      },
+      "faults": [
+        "Unhandled access violation at code address 0x7f6e40326296: Read from address 0x7f6b801fcad0\u001b[m"
+      ]
+    },
+    {
+      "config": "q:10,0,0,3",
+      "directory": "/home/icasula/e3-t89-bank/run-q-10-0-0-3-2",
+      "binary_sha256": "c5a9f3189d2f1870ec808907f3e40a159364efaea7c7487b9b267a1cb9673685",
+      "samples": {
+        "d10-queued-before-image0-5881bf00.bin": {
+          "sha256": "9ac02d537bf9174b4da5b872bb6a896fb0227fac5db598dd13f22a7a0f7c400e",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-image1-59d81800.bin": {
+          "sha256": "14061734ab516f3480146f2e5d5d5e0fae5768234cfafe071b6ad3d082234662",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-queued-before-image1-59d81800.bin": {
+          "sha256": "f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222",
+          "centers": {
+            "303": {
+              "U": 0,
+              "V": 0
+            },
+            "302": {
+              "U": 0,
+              "V": 0
+            }
+          }
+        }
+      },
+      "exit_code": 0,
+      "final_RGBA_sha256": "751f7deb1eb9d0d6be7059e14ff52751fe545a1800f336284f0836d6bf9a0237",
+      "final_PNG_sha256": "16216a93ef848a4ba8def2b8ed464a477c61b64dfbd7394f87281297cbbf154d",
+      "stream_buffers": [
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        }
+      ],
+      "log_sha256": "9c3084d577df5fadc242aea60996ab3e1b8f66a2b05599ee364ffcd30ad28336",
+      "mapped_stream_bytes_unchanged": true,
+      "shader_SHA256": {
+        "0x0000000050707da1_0.spv": "88693e6e3e3d3e89eedda5e06496c60ab887cd5cb0128e39f56b06a6c6fc04c4",
+        "0x0000000091e6c9d9_0.spv": "4d8c707e5c8d0985eb452eef0ae21e5484432ef2db97191a2348cfb476a957e7",
+        "0x00000000931fd64a_0.spv": "485f9f733e1e4184e64611322f6674c2f79fca59754e5d34c6eaea960ee16ddd",
+        "0x000000003216031a_0.spv": "e3c34f5abffd0bed747a66b08b0a2106aa5f6267982a8d3f743b66a8b65d2f06",
+        "0x0000000093159b80_0.spv": "214a1d2f3a702e58949bd0678d8112e205e57effd289ea5a23d81c8befa30a9f",
+        "0x0000000047b697ae_0.spv": "e664772eddc09e64d26917855303678ce727d48b36fd3c222a39d0395c9ef646",
+        "0x0000000066955b0a_0.spv": "836f7fbd5a24674c18792cb5a62563e7c554486fa371074cd375e48c845a8ac7",
+        "0x000000006fda3731_0.spv": "c77b7efbff83346c4083a6d88355b8fd7bef8d5c86247471f3e8a5af39da815e",
+        "0x0000000053f1d333_0.spv": "1a222be52d7b7fbb25846df46e937ba6ee59daa3f4a3d35a57e11792445fe1cb"
+      }
+    },
+    {
+      "config": "q:10,0,0,3",
+      "directory": "/home/icasula/e3-t89-bank/run-q-10-0-0-3-3",
+      "binary_sha256": "c5a9f3189d2f1870ec808907f3e40a159364efaea7c7487b9b267a1cb9673685",
+      "samples": {
+        "d10-queued-before-image0-5881bf00.bin": {
+          "sha256": "9ac02d537bf9174b4da5b872bb6a896fb0227fac5db598dd13f22a7a0f7c400e",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-image1-59d81800.bin": {
+          "sha256": "14061734ab516f3480146f2e5d5d5e0fae5768234cfafe071b6ad3d082234662",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-queued-before-image1-59d81800.bin": {
+          "sha256": "f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222",
+          "centers": {
+            "303": {
+              "U": 0,
+              "V": 0
+            },
+            "302": {
+              "U": 0,
+              "V": 0
+            }
+          }
+        }
+      },
+      "exit_code": 0,
+      "final_RGBA_sha256": "751f7deb1eb9d0d6be7059e14ff52751fe545a1800f336284f0836d6bf9a0237",
+      "final_PNG_sha256": "16216a93ef848a4ba8def2b8ed464a477c61b64dfbd7394f87281297cbbf154d",
+      "stream_buffers": [
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        }
+      ],
+      "log_sha256": "6deddbe3e0cb52d266d293ac71b2b1372d21b4d8736327c95325cab703ec47d7",
+      "mapped_stream_bytes_unchanged": true,
+      "shader_SHA256": {
+        "0x0000000050707da1_0.spv": "88693e6e3e3d3e89eedda5e06496c60ab887cd5cb0128e39f56b06a6c6fc04c4",
+        "0x0000000091e6c9d9_0.spv": "4d8c707e5c8d0985eb452eef0ae21e5484432ef2db97191a2348cfb476a957e7",
+        "0x00000000931fd64a_0.spv": "485f9f733e1e4184e64611322f6674c2f79fca59754e5d34c6eaea960ee16ddd",
+        "0x000000003216031a_0.spv": "e3c34f5abffd0bed747a66b08b0a2106aa5f6267982a8d3f743b66a8b65d2f06",
+        "0x0000000093159b80_0.spv": "214a1d2f3a702e58949bd0678d8112e205e57effd289ea5a23d81c8befa30a9f",
+        "0x0000000047b697ae_0.spv": "e664772eddc09e64d26917855303678ce727d48b36fd3c222a39d0395c9ef646",
+        "0x0000000066955b0a_0.spv": "836f7fbd5a24674c18792cb5a62563e7c554486fa371074cd375e48c845a8ac7",
+        "0x000000006fda3731_0.spv": "c77b7efbff83346c4083a6d88355b8fd7bef8d5c86247471f3e8a5af39da815e",
+        "0x0000000053f1d333_0.spv": "1a222be52d7b7fbb25846df46e937ba6ee59daa3f4a3d35a57e11792445fe1cb"
+      }
+    },
+    {
+      "config": "q:10,0,0,3",
+      "directory": "/home/icasula/e3-t89-bank/run-q-10-0-0-3-4",
+      "binary_sha256": "c5a9f3189d2f1870ec808907f3e40a159364efaea7c7487b9b267a1cb9673685",
+      "samples": {},
+      "exit_code": 133,
+      "stream_buffers": [
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        }
+      ],
+      "log_sha256": "e63bc37c08ab5886701add09652d57378a1982e53ab6098429c2733d0dbfc917",
+      "mapped_stream_bytes_unchanged": true,
+      "shader_SHA256": {
+        "0x0000000050707da1_0.spv": "88693e6e3e3d3e89eedda5e06496c60ab887cd5cb0128e39f56b06a6c6fc04c4",
+        "0x0000000091e6c9d9_0.spv": "4d8c707e5c8d0985eb452eef0ae21e5484432ef2db97191a2348cfb476a957e7",
+        "0x00000000931fd64a_0.spv": "485f9f733e1e4184e64611322f6674c2f79fca59754e5d34c6eaea960ee16ddd",
+        "0x000000003216031a_0.spv": "e3c34f5abffd0bed747a66b08b0a2106aa5f6267982a8d3f743b66a8b65d2f06",
+        "0x0000000093159b80_0.spv": "214a1d2f3a702e58949bd0678d8112e205e57effd289ea5a23d81c8befa30a9f",
+        "0x000000006fda3731_0.spv": "c77b7efbff83346c4083a6d88355b8fd7bef8d5c86247471f3e8a5af39da815e",
+        "0x0000000053f1d333_0.spv": "1a222be52d7b7fbb25846df46e937ba6ee59daa3f4a3d35a57e11792445fe1cb"
+      },
+      "faults": [
+        "Unhandled access violation at code address 0x7fecb0572544: Write to address 0x7fe9d90a7a28\u001b[m"
+      ]
+    },
+    {
+      "config": "q:10,0,0,3",
+      "directory": "/home/icasula/e3-t89-bank/run-q-10-0-0-3-5",
+      "binary_sha256": "c5a9f3189d2f1870ec808907f3e40a159364efaea7c7487b9b267a1cb9673685",
+      "samples": {
+        "d10-queued-before-image0-5881bf00.bin": {
+          "sha256": "9ac02d537bf9174b4da5b872bb6a896fb0227fac5db598dd13f22a7a0f7c400e",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-image1-59d81800.bin": {
+          "sha256": "14061734ab516f3480146f2e5d5d5e0fae5768234cfafe071b6ad3d082234662",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-queued-before-image1-59d81800.bin": {
+          "sha256": "f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222",
+          "centers": {
+            "303": {
+              "U": 0,
+              "V": 0
+            },
+            "302": {
+              "U": 0,
+              "V": 0
+            }
+          }
+        }
+      },
+      "exit_code": 0,
+      "final_RGBA_sha256": "751f7deb1eb9d0d6be7059e14ff52751fe545a1800f336284f0836d6bf9a0237",
+      "final_PNG_sha256": "16216a93ef848a4ba8def2b8ed464a477c61b64dfbd7394f87281297cbbf154d",
+      "stream_buffers": [
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "finish-only",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        }
+      ],
+      "log_sha256": "78d72092272d90bd1310cce9624f1068ad777ebc125e476b5646c4a08966abb2",
+      "mapped_stream_bytes_unchanged": true,
+      "shader_SHA256": {
+        "0x0000000050707da1_0.spv": "88693e6e3e3d3e89eedda5e06496c60ab887cd5cb0128e39f56b06a6c6fc04c4",
+        "0x0000000091e6c9d9_0.spv": "4d8c707e5c8d0985eb452eef0ae21e5484432ef2db97191a2348cfb476a957e7",
+        "0x00000000931fd64a_0.spv": "485f9f733e1e4184e64611322f6674c2f79fca59754e5d34c6eaea960ee16ddd",
+        "0x000000003216031a_0.spv": "e3c34f5abffd0bed747a66b08b0a2106aa5f6267982a8d3f743b66a8b65d2f06",
+        "0x0000000093159b80_0.spv": "214a1d2f3a702e58949bd0678d8112e205e57effd289ea5a23d81c8befa30a9f",
+        "0x0000000047b697ae_0.spv": "e664772eddc09e64d26917855303678ce727d48b36fd3c222a39d0395c9ef646",
+        "0x0000000066955b0a_0.spv": "836f7fbd5a24674c18792cb5a62563e7c554486fa371074cd375e48c845a8ac7",
+        "0x000000006fda3731_0.spv": "c77b7efbff83346c4083a6d88355b8fd7bef8d5c86247471f3e8a5af39da815e",
+        "0x0000000053f1d333_0.spv": "1a222be52d7b7fbb25846df46e937ba6ee59daa3f4a3d35a57e11792445fe1cb"
+      }
+    },
+    {
+      "config": "q:10,1,0,2",
+      "directory": "/home/icasula/e3-t89-bank/run-q-10-1-0-2-0",
+      "binary_sha256": "c5a9f3189d2f1870ec808907f3e40a159364efaea7c7487b9b267a1cb9673685",
+      "samples": {
+        "d10-queued-before-image0-5881bf00.bin": {
+          "sha256": "9ac02d537bf9174b4da5b872bb6a896fb0227fac5db598dd13f22a7a0f7c400e",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-image1-59d81800.bin": {
+          "sha256": "14061734ab516f3480146f2e5d5d5e0fae5768234cfafe071b6ad3d082234662",
+          "centers": {
+            "303": {
+              "U": 124,
+              "V": 130
+            },
+            "302": {
+              "U": 124,
+              "V": 130
+            }
+          }
+        },
+        "d10-queued-before-image1-59d81800.bin": {
+          "sha256": "f85fa0032958d341514cd87b36278598590bbd6ff51ceeb3536de33f63318222",
+          "centers": {
+            "303": {
+              "U": 0,
+              "V": 0
+            },
+            "302": {
+              "U": 0,
+              "V": 0
+            }
+          }
+        }
+      },
+      "exit_code": 0,
+      "final_RGBA_sha256": "751f7deb1eb9d0d6be7059e14ff52751fe545a1800f336284f0836d6bf9a0237",
+      "final_PNG_sha256": "16216a93ef848a4ba8def2b8ed464a477c61b64dfbd7394f87281297cbbf154d",
+      "stream_buffers": [
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "before",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        },
+        {
+          "phase": "after-obtain",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "after-obtain",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "after-obtain",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        },
+        {
+          "phase": "after-finish",
+          "dispatch": 10,
+          "slot": 0,
+          "offset": 14144,
+          "bytes": 1152,
+          "FNV64": "b347c3bbd7cdd69a"
+        },
+        {
+          "phase": "after-finish",
+          "dispatch": 10,
+          "slot": 4,
+          "offset": 15296,
+          "bytes": 128,
+          "FNV64": "b6cb7050c33d71b5"
+        },
+        {
+          "phase": "after-finish",
+          "dispatch": 10,
+          "slot": 6,
+          "offset": 15424,
+          "bytes": 176,
+          "FNV64": "ea1cbd217125ea0f"
+        }
+      ],
+      "log_sha256": "dde016e274e41c763a75789013d63560dfd9b26777fcd1fa95bd3e2a51a6ac41",
+      "mapped_stream_bytes_unchanged": true,
+      "shader_SHA256": {
+        "0x0000000050707da1_0.spv": "88693e6e3e3d3e89eedda5e06496c60ab887cd5cb0128e39f56b06a6c6fc04c4",
+        "0x0000000091e6c9d9_0.spv": "4d8c707e5c8d0985eb452eef0ae21e5484432ef2db97191a2348cfb476a957e7",
+        "0x00000000931fd64a_0.spv": "485f9f733e1e4184e64611322f6674c2f79fca59754e5d34c6eaea960ee16ddd",
+        "0x000000003216031a_0.spv": "e3c34f5abffd0bed747a66b08b0a2106aa5f6267982a8d3f743b66a8b65d2f06",
+        "0x0000000093159b80_0.spv": "214a1d2f3a702e58949bd0678d8112e205e57effd289ea5a23d81c8befa30a9f",
+        "0x0000000047b697ae_0.spv": "e664772eddc09e64d26917855303678ce727d48b36fd3c222a39d0395c9ef646",
+        "0x0000000066955b0a_0.spv": "836f7fbd5a24674c18792cb5a62563e7c554486fa371074cd375e48c845a8ac7",
+        "0x000000006fda3731_0.spv": "c77b7efbff83346c4083a6d88355b8fd7bef8d5c86247471f3e8a5af39da815e",
+        "0x0000000053f1d333_0.spv": "1a222be52d7b7fbb25846df46e937ba6ee59daa3f4a3d35a57e11792445fe1cb"
+      }
+    }
+  ],
+  "QEMU_runs": 0,
+  "bank_source_sha256": "c7fe58f43227acf50bca4722a3b651a40118555d19f353dc3afd091d2772695d"
+}
