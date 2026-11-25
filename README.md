@@ -173,12 +173,15 @@ link checks passed. The negative cache I/O test passed for absent files, identit
 errors and failed writes while preserving a valid cache. No five-seed bank was run.
 **FTP verified (T184):** `/switch/18-ME1-17-cache-diagnostics.nro`, 182,022,200 bytes,
 matched the exact SHA-256 listed above on 25 November 2026 at 21:16:05 UTC.
-**Two physical Switch 2 tests (user observations):** both showed the ship at 20-30 FPS
-and the menu at approximately 7 FPS. The second initially had visual glitches and audio
-crackling/popping. After confirming difficulty, the game crashed after approximately
-15 seconds on the "Loading" screen. The cause remains pending collection and review of
-the session logs; these observations do not establish console cache reuse or attribute
-the crash to a particular allocation or subsystem.
+**Physical Switch 2 tests (user observations):** the first two both showed the ship at
+20-30 FPS and the menu at approximately 7 FPS. The second initially had visual glitches
+and audio crackling/popping. After confirming difficulty, the game crashed after
+approximately 15 seconds on the "Loading" screen.
+A third test passed "Loading", reached Shepard at the window, showed the title card,
+and crashed at the end of the logo-and-planet animation. This is a later failure point
+than the earlier closure during "Loading". The cause remains pending collection and
+review of the session logs; these observations do not establish console cache reuse or
+attribute either crash to a particular allocation or subsystem.
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/141739c485f29545261988d3dfaafb9ce1d4dd9c/tests/t180_nro18/evidence/delivery.json).
 
 ## What the analysis phase produced
