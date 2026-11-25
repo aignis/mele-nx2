@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import sys,json,subprocess,shutil,hashlib,os
+from verify_host_sources import snapshot,sha as generator_sha
 root=Path(__file__).resolve().parents[2];out=Path(sys.argv[1]);out.mkdir(exist_ok=False);project=out/'project';rows=[]
 def sha(f):return hashlib.sha256(Path(f).read_bytes()).hexdigest()
 def run(cmd,name,cwd=None):
@@ -9,6 +10,7 @@ def run(cmd,name,cwd=None):
  rows.append(dict(name=name,command=cmd,cwd=str(cwd),rc=q.returncode));(out/'commands.json').write_text(json.dumps(rows,indent=2)+'\n');assert not q.returncode,(name,str(out/(name+'.log')))
 ignore=shutil.ignore_patterns('build','build-*','*.o','*.d','*.elf','*.nro','__pycache__')
 for rel in ['runtime/host','runtime/bare','runtime/switch/source','scripts','tools']:shutil.copytree(root/rel,project/rel,ignore=ignore)
+generator_inputs=snapshot(root,project)
 # Only trace and input-control overlays; native startup, B4 IO exclusion and
 # paced audio remain from the exact candidate sources.
 f=project/'runtime/host/main.c';s=f.read_text().replace('#include <sys/time.h>','#include <sys/time.h>\n#include <time.h>');s=s.replace('static void host_sample(int signal_number, siginfo_t *info, void *context) {','''extern volatile uint64_t e2_guest_blocks;
@@ -28,4 +30,5 @@ expected={x['name']:x['sha256'] for x in json.loads((root/'docs/reports/t22-swit
 cmd=['make','-j2','all','BUILD='+str(build),'ARTIFACT_ROOT='+str(root),'CORPUS='+' '.join(map(str,corpus)),'VC_MOCK=1','OODLE=1','HEAP=1','HOST_AUDIO_PACED=1','EXTRA_CFLAGS=-DLIFT_SYNC_CHECKS -DLIFT_NATIVE_2CORE -DLIFT_T73_SIX_CORE'];run(cmd,'host-build',project/'runtime/host')
 flags=['-O2','-g','-fno-omit-frame-pointer','-pthread'];run(['aarch64-linux-gnu-gcc',*flags,'-c',root/'tests/t84_qemu/perturb.c','-o',out/'perturb.o'],'seed-wrapper-build')
 objs=sorted(build.glob('*.o'));exe=out/'lift-host-t135';wrap=['-Wl,--wrap='+name for name in ['hle_dispatch_frame','pthread_mutex_lock','pthread_mutex_unlock']];cmd=['aarch64-linux-gnu-gcc','-static','-no-pie','-Wl,--no-gc-sections',*wrap,'-Wl,-Map='+str(out/'link.map'),'-o',exe,*objs,out/'perturb.o','-Wl,--start-group','-lgcc','-lgcc_eh','-lc','-Wl,--end-group',*corpus];run(cmd,'seeded-link')
-image=Path('/home/icasula/e1-t22-two-core-game/guest_image.bin');result=dict(binary=str(exe),binary_sha256=sha(exe),reference_binary='/home/icasula/e2-09-qemu-gate-20261124/mock-build/lift-host',reference_sha256='e06d844d2a2e4e307fe7263889fc1f5176f19431b85140f2f98aaa6e95ed6800',image=str(image),image_sha256=sha(image),native_threads=True,profile='six available host CPUs; native owners enabled, T73/T75 target policy compiled; Horizon affinity validated separately in NRO',source_root=str(root),project=str(project),sdk_nro=str(root/'dist/13-ME1-09-multicore-graphics.nro'),scope='AArch64 CPU/runtime with VC mock and paced silent audio; no NVK/Horizon/menu FPS',corpus_count=466,qemu_timer_delta=differences,objects=[dict(path=str(f),sha256=sha(f)) for f in [*objs,*corpus,out/'perturb.o']],runtime_sources=[dict(path=str(f),sha256=sha(f)) for f in (root/'runtime/switch/source').glob('*') if f.is_file()]);(out/'build.json').write_text(json.dumps(result,indent=2)+'\n');print('HOST_CANDIDATE_READY',flush=True)
+generated_gnm=dict(path=str(build/'sw_gnm_driver.c'),sha256=generator_sha(build/'sw_gnm_driver.c'))
+image=Path('/home/icasula/e1-t22-two-core-game/guest_image.bin');result=dict(generator_inputs=generator_inputs,generated_gnm=generated_gnm,binary=str(exe),binary_sha256=sha(exe),reference_binary='/home/icasula/e2-09-qemu-gate-20261124/mock-build/lift-host',reference_sha256='e06d844d2a2e4e307fe7263889fc1f5176f19431b85140f2f98aaa6e95ed6800',image=str(image),image_sha256=sha(image),native_threads=True,profile='six available host CPUs; native owners enabled, T73/T75 target policy compiled; Horizon affinity validated separately in NRO',source_root=str(root),project=str(project),sdk_nro=str(root/'dist/13-ME1-09-multicore-graphics.nro'),scope='AArch64 CPU/runtime with VC mock and paced silent audio; no NVK/Horizon/menu FPS',corpus_count=466,qemu_timer_delta=differences,objects=[dict(path=str(f),sha256=sha(f)) for f in [*objs,*corpus,out/'perturb.o']],runtime_sources=[dict(path=str(f),sha256=sha(f)) for f in (root/'runtime/switch/source').glob('*') if f.is_file()]);(out/'build.json').write_text(json.dumps(result,indent=2)+'\n');print('HOST_CANDIDATE_READY',flush=True)

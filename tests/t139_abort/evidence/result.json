@@ -1,0 +1,31 @@
+{
+  "task": "T139",
+  "status": "PASS",
+  "seed": 101,
+  "ime_seconds": 1382.074563654,
+  "flips": 6362,
+  "guest_blocks": 147129098,
+  "crashes": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0,
+    "HOST_BLOCK_FAULT": 0,
+    "HOST_CRASH": 0,
+    "WAIT_REG_MEM timeout": 0,
+    "VC_MOCK_VIOLATION": 0,
+    "Assertion": 0,
+    "assertion failed": 0,
+    "Segmentation fault": 0,
+    "Aborted": 0,
+    "qemu: uncaught target signal": 0
+  },
+  "changed_objects": [
+    "sw_gnm_driver.o"
+  ],
+  "original_outputs_unchanged": true,
+  "cause": "Stale copied GNM generator in T135 host build; missing unlock around PM4 commit violates render lock order, causing SIGABRT before watchdog stall.",
+  "correction": "Regenerate and compile GNM with frozen current generator; reject cached hosts whose generator snapshot/provenance is stale or missing.",
+  "scope": "Single101 diagnostic; this is not a five-seed combined NRO PASS. Exact production watchdog and IME/crash/CPU criteria retained.",
+  "T126_reference": "f5382bcc",
+  "fixed_binary_sha256": "d6f6cf4144020067bd9ccfe00188f8a17dd7ee5da9e5992590d0f8d5fa3e3828"
+}

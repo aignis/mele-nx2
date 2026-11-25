@@ -1,0 +1,39 @@
+[
+  {
+    "case": "historical_stale_generator_snapshot",
+    "status": "PASS",
+    "rejection": "STALE_HOST_GENERATOR_SNAPSHOT: scripts/patch_pm4_driver.py"
+  },
+  {
+    "case": "historical_unpinned_build",
+    "status": "PASS",
+    "rejection": "HOST_GENERATOR_PROVENANCE_MISSING: rebuild the host from frozen sources"
+  },
+  {
+    "case": "current_frozen_snapshot",
+    "status": "PASS",
+    "inputs": [
+      {
+        "relative": "scripts/patch_pm4_driver.py",
+        "sha256": "8644eae470a3715f11d6bed7b81ca6087b8f8ba299b17e8ab6e1a24a0571e462"
+      },
+      {
+        "relative": "runtime/bare/gnm/gnm_driver.c",
+        "sha256": "9780bd0664d7aefae465c082a575a6fab6ab10373d086fed137870d192ec9b9f"
+      },
+      {
+        "relative": "runtime/host/Makefile",
+        "sha256": "bf830492baeaf85b19e7ffd947b06af49ce8e607beea65a3177c29ff8f038bcf"
+      },
+      {
+        "relative": "runtime/host/host_timer_patch.sed",
+        "sha256": "98c21d9ff7be33ca90a5145656b4da479c18a9485c22e9bfb14fd3270e29e05c"
+      }
+    ]
+  },
+  {
+    "case": "changed_generator_rejected",
+    "status": "PASS",
+    "rejection": "STALE_HOST_GENERATOR_SNAPSHOT: scripts/patch_pm4_driver.py"
+  }
+]

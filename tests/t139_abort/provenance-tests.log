@@ -1,0 +1,9 @@
+test_actual_stale_T135_copy (__main__.Provenance.test_actual_stale_T135_copy) ... ok
+test_actual_unpinned_T135_build (__main__.Provenance.test_actual_unpinned_T135_build) ... ok
+test_changed_snapshot_rejected (__main__.Provenance.test_changed_snapshot_rejected) ... ok
+test_pinned_generated_artifact_then_mutation (__main__.Provenance.test_pinned_generated_artifact_then_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+OK

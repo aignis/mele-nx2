@@ -1,0 +1,226 @@
+{
+  "task": "T139",
+  "original_preserved": true,
+  "original_result_sha256": "1b401e76a89a3e259404fe2fde90785faebc40dae8c37853fbc7dcd6dcc9e320",
+  "T126_101": {
+    "variant": "T100-six-core",
+    "seed": 101,
+    "status": "PASS",
+    "injected_hang_control_pass": false,
+    "ime_seconds": 1199.1021099559998,
+    "stop": "IME",
+    "seconds": 1199.2343979010002,
+    "returncode": -9,
+    "termination": "controlled_SIGKILL_after_capture",
+    "flips": 6259,
+    "guest_blocks": 146407300,
+    "crashes": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0,
+      "HOST_BLOCK_FAULT": 0,
+      "HOST_CRASH": 0,
+      "WAIT_REG_MEM timeout": 0,
+      "VC_MOCK_VIOLATION": 0,
+      "Assertion": 0,
+      "assertion failed": 0,
+      "Segmentation fault": 0,
+      "Aborted": 0,
+      "qemu: uncaught target signal": 0
+    },
+    "guest_thread_cpu_roles": {
+      "371": {
+        "role": "guest",
+        "slot": -1,
+        "reported_cpu": 2
+      },
+      "387": {
+        "role": "guest",
+        "slot": 0,
+        "reported_cpu": 0
+      },
+      "388": {
+        "role": "guest",
+        "slot": 1,
+        "reported_cpu": 3
+      },
+      "389": {
+        "role": "guest",
+        "slot": 0,
+        "reported_cpu": 5
+      },
+      "390": {
+        "role": "guest",
+        "slot": 1,
+        "reported_cpu": 2
+      },
+      "391": {
+        "role": "guest",
+        "slot": 2,
+        "reported_cpu": 2
+      },
+      "392": {
+        "role": "guest",
+        "slot": 3,
+        "reported_cpu": 0
+      },
+      "393": {
+        "role": "guest",
+        "slot": 4,
+        "reported_cpu": 1
+      },
+      "394": {
+        "role": "guest",
+        "slot": 5,
+        "reported_cpu": 2
+      },
+      "395": {
+        "role": "guest",
+        "slot": 6,
+        "reported_cpu": 5
+      },
+      "396": {
+        "role": "guest",
+        "slot": 7,
+        "reported_cpu": 5
+      },
+      "409": {
+        "role": "guest",
+        "slot": 8,
+        "reported_cpu": 4
+      },
+      "410": {
+        "role": "guest",
+        "slot": 9,
+        "reported_cpu": 2
+      },
+      "411": {
+        "role": "guest",
+        "slot": 10,
+        "reported_cpu": 1
+      },
+      "412": {
+        "role": "guest",
+        "slot": 11,
+        "reported_cpu": 4
+      },
+      "413": {
+        "role": "guest",
+        "slot": 12,
+        "reported_cpu": 5
+      },
+      "414": {
+        "role": "guest",
+        "slot": 13,
+        "reported_cpu": 5
+      },
+      "415": {
+        "role": "guest",
+        "slot": 14,
+        "reported_cpu": 5
+      },
+      "416": {
+        "role": "guest",
+        "slot": 15,
+        "reported_cpu": 5
+      },
+      "417": {
+        "role": "guest",
+        "slot": 16,
+        "reported_cpu": 0
+      },
+      "418": {
+        "role": "guest",
+        "slot": 17,
+        "reported_cpu": 4
+      },
+      "443": {
+        "role": "guest",
+        "slot": 19,
+        "reported_cpu": 4
+      },
+      "444": {
+        "role": "guest",
+        "slot": 15,
+        "reported_cpu": 2
+      },
+      "445": {
+        "role": "guest",
+        "slot": 20,
+        "reported_cpu": 3
+      },
+      "446": {
+        "role": "guest",
+        "slot": 21,
+        "reported_cpu": 3
+      },
+      "447": {
+        "role": "guest",
+        "slot": 22,
+        "reported_cpu": 3
+      },
+      "448": {
+        "role": "guest",
+        "slot": 23,
+        "reported_cpu": 4
+      },
+      "449": {
+        "role": "guest",
+        "slot": 24,
+        "reported_cpu": 3
+      },
+      "450": {
+        "role": "guest",
+        "slot": 25,
+        "reported_cpu": 2
+      },
+      "451": {
+        "role": "guest",
+        "slot": 26,
+        "reported_cpu": 5
+      },
+      "452": {
+        "role": "guest",
+        "slot": 27,
+        "reported_cpu": 1
+      }
+    },
+    "stacks_saved_before_termination": false,
+    "conflicting_pids": [],
+    "binary_sha256": "c9b122f7a769d245de15d519cd7f4ae8c6a7e43c1ffc32987b0db3d3dc1af4e5",
+    "log_sha256": "f00814eaf4aa97627a070c3987db88650f2750de214d661605de6fca356a12bd",
+    "stacks_sha256": "635cdccb8d4c92bff55affba9ad20e0a5630ddb8780c6e646624106ce83aa5f6",
+    "cpu_samples_sha256": "3b250eb728f3ff121180433d47b10554ecfb1293157ceacaa26fdf4845db3263",
+    "perturbations": 87552
+  },
+  "original_sequence": [
+    "SIGABRT in slot15 on GNM submit (GDB signal stop)",
+    "all-stop prevents further guest progress",
+    "watchdog reaches120s without guest progress",
+    "native stack collection incomplete; detach delivers pending SIGABRT",
+    "controlled SIGKILL after fsync"
+  ],
+  "last_original_progress_mono_ns": 11932855583200,
+  "watchdog_capture_start": 12053.219712309,
+  "watchdog_delay_from_last_guest_progress": 120.36412910900071,
+  "diagnostic_abort_breakpoint": {
+    "time": 170.661747518,
+    "stream": "gdb.log",
+    "line": "Thread 2 hit Breakpoint 1, 0x00000000004002c4 in abort ()"
+  },
+  "diagnostic_previous_progress": {
+    "time": 170.044389692,
+    "stream": "qemu.log",
+    "line": "E2_PROGRESS mono_ns=170037420750 blocks=163102 flips=0 fast=167836"
+  },
+  "diagnostic_delay_seconds": 0.6173578259999886,
+  "cause": "Host build snapshot has stale scripts/patch_pm4_driver.py. Generated submit_locked holds gnm_lock while committing PM4; lift_render_note_pm4 attempts lower-ranked render lock and lift_sync_before_lock aborts.",
+  "fix": "Rebuilt exactly sw_gnm_driver.o using current frozen generator. Generated C matches T126 byte-for-byte; all other T135 link objects unchanged.",
+  "source_only_fix": true,
+  "production_change_made": false,
+  "sdk_generated_gnm": {
+    "path": "/home/icasula/e2-t135-combined/runtime/switch/build-13-ME1-09-multicore-graphics/sw_gnm_driver.c",
+    "sha256": "a0ccee55028cfa120616760598c1edaa42f8ab77692aa288011b95cec3026fa0",
+    "unlocked_pm4_commits": 2
+  }
+}

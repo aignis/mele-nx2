@@ -10,6 +10,8 @@ if '--keepalive' in sys.argv:
 if not ((ROOT/'out/t135/static-ready.json').exists() and (ROOT/'out/t135/e3-release-confirmed.json').exists()):os.execv(sys.executable,[sys.executable,'-u','-B',str(ROOT/'tests/t135_combined/qemu_queue.py')])
 try:
  save('driver.json',dict(pid=os.getpid(),ppid=os.getppid(),boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),started_unix=time.time()))
+ from verify_host_sources import verify
+ verify(ROOT/'out/t135/host/build.json')
  cmd=['python3','-u','-B',str(ROOT/'tests/t135_combined/run_battery.py'),'--owner','E2 T135','--build',str(ROOT/'out/t135/host/build.json'),'--out',str(OUT/'five-seeds'),'--variant','T135-combined13','--seeds','101,202,303,404,505','--cpus','0,1,2,3,4,5','--native-threads','--budget','1800'];save('launcher-command.json',cmd)
  with (OUT/'runner.log').open('w') as log:
   child=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL);save('pids.json',dict(driver=os.getpid(),runner=child.pid))
