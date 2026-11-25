@@ -1,0 +1,15 @@
+{
+  "host_writers_complete": false,
+  "assigned_heap_writers_closed": true,
+  "pending_in_assigned_scope": [],
+  "remaining": [
+    "Other bare/string/format/guard/service/direct-memory output writers remain outside this delta.",
+    "Transitive callback writers, generated shims and host/asynchronous writers still require full inventory and final Switch ELF/map closure.",
+    "The independent paced PC audio backend retains its two deferred outputs from T50."
+  ],
+  "platform_limitations": [
+    "No new Horizon/NVK/NRO or menu FPS validation.",
+    "The allocator domain is reserved conservatively; Switch contention/performance not measured.",
+    "Core and bare providers are exercised separately; this does not approve concurrently mixing allocator state machines in one arena."
+  ]
+}

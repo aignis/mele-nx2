@@ -1,0 +1,2079 @@
+[
+  {
+    "name": "cooperative-libc-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/bare",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes",
+      "-c",
+      "/home/icasula/e1-t54-evidence/unit-release/candidate-libc.c",
+      "-o",
+      "/home/icasula/e1-t54-evidence/modes/cooperative-libc.o"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-heap-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/bare",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes",
+      "-c",
+      "/home/icasula/e1-t54-evidence/unit-release/candidate-heap.c",
+      "-o",
+      "/home/icasula/e1-t54-evidence/modes/cooperative-heap.o"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-link",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/bare",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes",
+      "-static",
+      "/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes/contract.c",
+      "/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes/support.c",
+      "/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes/cases.c",
+      "/home/icasula/e1-t54-heap-writes/runtime/switch/source/lift_heap_core.c",
+      "/home/icasula/e1-t54-heap-writes/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t54-evidence/modes/cooperative-libc.o",
+      "/home/icasula/e1-t54-evidence/modes/cooperative-heap.o",
+      "/home/icasula/e1-t54-evidence/unit-release/aarch64-model-libc.o",
+      "/home/icasula/e1-t54-evidence/unit-release/aarch64-model-heap.o",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-Wl,--wrap=printf",
+      "-o",
+      "/home/icasula/e1-t54-evidence/modes/cooperative"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-malloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "malloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-malloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "malloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-free-links",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "free-links"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-reuse",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "reuse"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-calloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "calloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-calloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "calloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-calloc-overflow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "calloc-overflow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-zero-env",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "zero-env"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-realloc-move",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "realloc-move"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-realloc-grow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "realloc-grow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-realloc-shrink",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "realloc-shrink"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-realloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "realloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-realloc-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "realloc-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-realloc-overflow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "realloc-overflow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-align",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "align"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-align-bad",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "align-bad"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-aligned-move",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "aligned-move"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-aligned-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "aligned-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-posix",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "posix"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-posix-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "posix-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-stats",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "stats"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-bad-free",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "bad-free"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-bad-realloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "bad-realloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-posix-wrap",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "posix-wrap"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-core-concurrent",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "core",
+      "concurrent"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-malloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "malloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-malloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "malloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-free-links",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "free-links"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-reuse",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "reuse"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-calloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "calloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-calloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "calloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-calloc-overflow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "calloc-overflow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-zero-env",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "zero-env"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-realloc-move",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "realloc-move"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-realloc-grow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "realloc-grow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-realloc-shrink",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "realloc-shrink"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-realloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "realloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-realloc-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "realloc-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-realloc-overflow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "realloc-overflow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-align",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "align"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-align-bad",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "align-bad"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-aligned-move",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "aligned-move"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-aligned-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "aligned-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-posix",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "posix"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-posix-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "posix-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-stats",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "stats"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-bad-free",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "bad-free"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-bad-realloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "bad-realloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-posix-wrap",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "posix-wrap"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-fast-concurrent",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "fast",
+      "concurrent"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-malloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "malloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-malloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "malloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-free-links",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "free-links"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-reuse",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "reuse"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-calloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "calloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-calloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "calloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-calloc-overflow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "calloc-overflow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-realloc-move",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "realloc-move"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-realloc-grow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "realloc-grow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-realloc-shrink",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "realloc-shrink"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-realloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "realloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-realloc-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "realloc-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-realloc-overflow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "realloc-overflow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-align",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "align"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-align-bad",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "align-bad"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-aligned-move",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "aligned-move"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-aligned-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "aligned-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-posix",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "posix"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-posix-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "posix-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-stats",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "stats"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-bad-free",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "bad-free"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-bad-realloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "bad-realloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-posix-wrap",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "posix-wrap"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cooperative-bare-concurrent",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cooperative",
+      "bare",
+      "concurrent"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-libc-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/bare",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes",
+      "-c",
+      "/home/icasula/e1-t54-evidence/unit-release/candidate-libc.c",
+      "-o",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only-libc.o"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-heap-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/bare",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes",
+      "-c",
+      "/home/icasula/e1-t54-evidence/unit-release/candidate-heap.c",
+      "-o",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only-heap.o"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-link",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/bare",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes",
+      "-static",
+      "/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes/contract.c",
+      "/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes/support.c",
+      "/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes/cases.c",
+      "/home/icasula/e1-t54-heap-writes/runtime/switch/source/lift_heap_core.c",
+      "/home/icasula/e1-t54-heap-writes/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only-libc.o",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only-heap.o",
+      "/home/icasula/e1-t54-evidence/unit-release/aarch64-model-libc.o",
+      "/home/icasula/e1-t54-evidence/unit-release/aarch64-model-heap.o",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-Wl,--wrap=printf",
+      "-o",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-malloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "malloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-malloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "malloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-free-links",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "free-links"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-reuse",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "reuse"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-calloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "calloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-calloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "calloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-calloc-overflow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "calloc-overflow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-zero-env",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "zero-env"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-realloc-move",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "realloc-move"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-realloc-grow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "realloc-grow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-realloc-shrink",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "realloc-shrink"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-realloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "realloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-realloc-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "realloc-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-realloc-overflow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "realloc-overflow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-align",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "align"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-align-bad",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "align-bad"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-aligned-move",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "aligned-move"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-aligned-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "aligned-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-posix",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "posix"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-posix-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "posix-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-stats",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "stats"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-bad-free",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "bad-free"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-bad-realloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "bad-realloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-posix-wrap",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "posix-wrap"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-core-concurrent",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "core",
+      "concurrent"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-malloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "malloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-malloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "malloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-free-links",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "free-links"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-reuse",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "reuse"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-calloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "calloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-calloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "calloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-calloc-overflow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "calloc-overflow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-zero-env",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "zero-env"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-realloc-move",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "realloc-move"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-realloc-grow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "realloc-grow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-realloc-shrink",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "realloc-shrink"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-realloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "realloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-realloc-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "realloc-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-realloc-overflow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "realloc-overflow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-align",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "align"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-align-bad",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "align-bad"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-aligned-move",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "aligned-move"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-aligned-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "aligned-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-posix",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "posix"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-posix-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "posix-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-stats",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "stats"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-bad-free",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "bad-free"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-bad-realloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "bad-realloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-posix-wrap",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "posix-wrap"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-fast-concurrent",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "fast",
+      "concurrent"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-malloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "malloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-malloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "malloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-free-links",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "free-links"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-reuse",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "reuse"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-calloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "calloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-calloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "calloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-calloc-overflow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "calloc-overflow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-realloc-move",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "realloc-move"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-realloc-grow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "realloc-grow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-realloc-shrink",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "realloc-shrink"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-realloc-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "realloc-zero"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-realloc-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "realloc-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-realloc-overflow",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "realloc-overflow"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-align",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "align"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-align-bad",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "align-bad"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-aligned-move",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "aligned-move"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-aligned-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "aligned-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-posix",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "posix"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-posix-oom",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "posix-oom"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-stats",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "stats"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-bad-free",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "bad-free"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-bad-realloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "bad-realloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-posix-wrap",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "posix-wrap"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "cpu-only-bare-concurrent",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/cpu-only",
+      "bare",
+      "concurrent"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "trace-heap-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-DME1_HEAP_BAD_TRACE",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/bare",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes",
+      "-c",
+      "/home/icasula/e1-t54-evidence/unit-release/candidate-heap.c",
+      "-o",
+      "/home/icasula/e1-t54-evidence/modes/trace-heap.o"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "trace-link",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-DME1_SERVICE_TEST",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_VIDEOCORE",
+      "-DME1_HOST_VC_MOCK",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/bare",
+      "-I/home/icasula/e1-t54-heap-writes/runtime/switch/source",
+      "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+      "-I/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes",
+      "-static",
+      "/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes/contract.c",
+      "/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes/support.c",
+      "/home/icasula/e1-t54-heap-writes/tests/t54_heap_writes/cases.c",
+      "/home/icasula/e1-t54-heap-writes/runtime/switch/source/lift_heap_core.c",
+      "/home/icasula/e1-t54-heap-writes/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t54-evidence/unit-release/aarch64-candidate-libc.o",
+      "/home/icasula/e1-t54-evidence/modes/trace-heap.o",
+      "/home/icasula/e1-t54-evidence/unit-release/aarch64-model-libc.o",
+      "/home/icasula/e1-t54-evidence/unit-release/aarch64-model-heap.o",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-Wl,--wrap=printf",
+      "-o",
+      "/home/icasula/e1-t54-evidence/modes/trace"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "trace-core-bad-free",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/trace",
+      "core",
+      "bad-free"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "trace-core-bad-realloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/trace",
+      "core",
+      "bad-realloc"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "trace-fast-bad-free",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/trace",
+      "fast",
+      "bad-free"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "trace-fast-bad-realloc",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t54-evidence/modes/trace",
+      "fast",
+      "bad-realloc"
+    ],
+    "rc": 0
+  }
+]

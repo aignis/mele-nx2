@@ -1,0 +1,37 @@
+{
+  "base": "4232ac3e9f5c6a982e110a0da4733cc1ff005d25",
+  "tested_generated_sources_identical": true,
+  "core_algorithm_unchanged": true,
+  "core_algorithm_sha256": "aae75017d716715d91bf63952c02ed8401b7d05a6190bd4197391f13691e00dd",
+  "metadata": "Guest headers and free-list links are covered by one full allocator-domain lease, together with calloc, realloc and aligned copies.",
+  "native_domains": {
+    "core": "[g_heap.base,g_heap.end), normally [0x10001000,0x40000000)",
+    "bare": "[HEAP_OFF,HEAP_END) = [0x10000000,0x40000000) on AArch64"
+  },
+  "host_ownership": "LiftHeapGate claims under the existing allocator mutex, releases mutex before acquire, retains busy claim until deferred output publication, then wakes waiters.",
+  "public_core_entries": [
+    "lift_heap_dispatch",
+    "lift_fast_heap_malloc",
+    "lift_fast_heap_free",
+    "lift_fast_heap_calloc",
+    "lift_fast_heap_realloc",
+    "lift_heap_observe"
+  ],
+  "unknown_hle": "pure classification bypasses heap gate and does not initialize allocator",
+  "public_bare_entries": "heap family selected by service_lock and bare_heap_name; recursive malloc/memalign/free uses the same private operation context",
+  "secondary_outputs": [
+    "SceLibcMspacePosixMemalign: 8 B",
+    "SceLibcMspaceMallocStats*: 32 B"
+  ],
+  "callbacks": "Diagnostics and invalidation run after release. The core published-top cache follows deferred output publication; the bare atomic bump cursor retains its existing update order inside the transaction.",
+  "default_mode": "physical allocator mutex retained when instrumentation is absent; no provider references",
+  "bare_fixes": [
+    "Reallocalign uses size/alignment arguments, copies old data and frees only after success",
+    "realloc rejects overflow instead of accepting wrapped size",
+    "Mspace argument copy reads 38 ABI registers, not 40; same used registers",
+    "Posix output bound check uses subtraction to avoid overflow"
+  ],
+  "performance": "Conservative whole-heap exclusion may serialize unrelated guest writes; range length does not allocate backing memory, but Switch contention/time must be measured.",
+  "nro_built": false,
+  "final_switch_elf_map_certified": false
+}

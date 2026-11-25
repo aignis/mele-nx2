@@ -1,0 +1,1422 @@
+[
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "malloc",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "feb20a3ba606ece5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "malloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "aca252dc1087935",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "free-links",
+    "return_value": "0x0",
+    "heap_fnv1a64": "48f095a482e56e4c",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "reuse",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "356ddd5f5235c47a",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "calloc",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "feac371ebb2c7fcf",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "calloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "e521cb5e214bb517",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "calloc-overflow",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "zero-env",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "1e29327a43fe80f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "realloc-move",
+    "return_value": "0x100010c0",
+    "heap_fnv1a64": "d8b2c98763714286",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "realloc-grow",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "9f8dd608379e548f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "realloc-shrink",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "69f5bf782600c016",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "realloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "3218e3ca459a12c5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "realloc-oom",
+    "return_value": "0x0",
+    "heap_fnv1a64": "3218e3ca459a12c5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "realloc-overflow",
+    "return_value": "0x0",
+    "heap_fnv1a64": "3218e3ca459a12c5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "align",
+    "return_value": "0x10001400",
+    "heap_fnv1a64": "f426b4e01ba92176",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "align-bad",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "feb20a3ba606ece5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "aligned-move",
+    "return_value": "0x10001400",
+    "heap_fnv1a64": "a757196e9aa7754",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "aligned-oom",
+    "return_value": "0x0",
+    "heap_fnv1a64": "fe61f6befa37ad55",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "posix",
+    "return_value": "0x0",
+    "heap_fnv1a64": "87c2654cbff233c6",
+    "out_fnv1a64": "85895d25df71e3b2",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "posix-oom",
+    "return_value": "0xc",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "f92ce7cb2621707d",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "stats",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "c8210784d8af5a5",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "bad-free",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "bad-realloc",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "core",
+    "case": "posix-wrap",
+    "return_value": "0x0",
+    "heap_fnv1a64": "87c2654cbff233c6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": false,
+    "baseline_expected": null
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "malloc",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "feb20a3ba606ece5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "malloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "aca252dc1087935",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "free-links",
+    "return_value": "0x0",
+    "heap_fnv1a64": "48f095a482e56e4c",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "reuse",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "356ddd5f5235c47a",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "calloc",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "feac371ebb2c7fcf",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "calloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "e521cb5e214bb517",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "calloc-overflow",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "zero-env",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "1e29327a43fe80f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "realloc-move",
+    "return_value": "0x100010c0",
+    "heap_fnv1a64": "d8b2c98763714286",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "realloc-grow",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "9f8dd608379e548f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "realloc-shrink",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "69f5bf782600c016",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "realloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "3218e3ca459a12c5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "realloc-oom",
+    "return_value": "0x0",
+    "heap_fnv1a64": "3218e3ca459a12c5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "realloc-overflow",
+    "return_value": "0x0",
+    "heap_fnv1a64": "3218e3ca459a12c5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "align",
+    "return_value": "0x10001400",
+    "heap_fnv1a64": "f426b4e01ba92176",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "align-bad",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "feb20a3ba606ece5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "aligned-move",
+    "return_value": "0x10001400",
+    "heap_fnv1a64": "a757196e9aa7754",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "aligned-oom",
+    "return_value": "0x0",
+    "heap_fnv1a64": "fe61f6befa37ad55",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "posix",
+    "return_value": "0x0",
+    "heap_fnv1a64": "87c2654cbff233c6",
+    "out_fnv1a64": "85895d25df71e3b2",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "posix-oom",
+    "return_value": "0xc",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "f92ce7cb2621707d",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "stats",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "c8210784d8af5a5",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "bad-free",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "bad-realloc",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "fast",
+    "case": "posix-wrap",
+    "return_value": "0x0",
+    "heap_fnv1a64": "87c2654cbff233c6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": false,
+    "baseline_expected": null
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "malloc",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "6d9659fca28eed65",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "malloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "a212d45f950ba195",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "free-links",
+    "return_value": "0x0",
+    "heap_fnv1a64": "b1db13ccdd055c35",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "reuse",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "91e8c5ce80d9135",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "calloc",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "6d9086dfb7b4804f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "calloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "629cf6e13e3c7585",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "calloc-overflow",
+    "return_value": "0x0",
+    "heap_fnv1a64": "f6b9b9fa4894c445",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "realloc-move",
+    "return_value": "0x100010c0",
+    "heap_fnv1a64": "2d1a9246c36d4b45",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "realloc-grow",
+    "return_value": "0x10001090",
+    "heap_fnv1a64": "639ca1b28eac170f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "realloc-shrink",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "d80bd7acfb3d1eca",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "realloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "a0fd338b42221345",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "realloc-oom",
+    "return_value": "0x0",
+    "heap_fnv1a64": "a0fd338b42221345",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "realloc-overflow",
+    "return_value": "0x0",
+    "heap_fnv1a64": "a0fd338b42221345",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": false,
+    "baseline_expected": 20
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "align",
+    "return_value": "0x10001400",
+    "heap_fnv1a64": "522710723fdead65",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "align-bad",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "6d9659fca28eed65",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "aligned-move",
+    "return_value": "0x10001400",
+    "heap_fnv1a64": "f05decb035dbb96f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": false,
+    "baseline_expected": 20
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "aligned-oom",
+    "return_value": "0x0",
+    "heap_fnv1a64": "13ae0eb1d120ca5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "posix",
+    "return_value": "0x0",
+    "heap_fnv1a64": "afb7fc6b34ebad65",
+    "out_fnv1a64": "85895d25df71e3b2",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "posix-oom",
+    "return_value": "0xc",
+    "heap_fnv1a64": "f6b9b9fa4894c445",
+    "out_fnv1a64": "f92ce7cb2621707d",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "stats",
+    "return_value": "0x0",
+    "heap_fnv1a64": "f6b9b9fa4894c445",
+    "out_fnv1a64": "c8210784d8af5a5",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "bad-free",
+    "return_value": "0x0",
+    "heap_fnv1a64": "f6b9b9fa4894c445",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "bad-realloc",
+    "return_value": "0x0",
+    "heap_fnv1a64": "f6b9b9fa4894c445",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "host",
+    "route": "bare",
+    "case": "posix-wrap",
+    "return_value": "0x0",
+    "heap_fnv1a64": "afb7fc6b34ebad65",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "malloc",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "feb20a3ba606ece5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "malloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "aca252dc1087935",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "free-links",
+    "return_value": "0x0",
+    "heap_fnv1a64": "48f095a482e56e4c",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "reuse",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "356ddd5f5235c47a",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "calloc",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "feac371ebb2c7fcf",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "calloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "e521cb5e214bb517",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "calloc-overflow",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "zero-env",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "1e29327a43fe80f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "realloc-move",
+    "return_value": "0x100010c0",
+    "heap_fnv1a64": "d8b2c98763714286",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "realloc-grow",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "9f8dd608379e548f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "realloc-shrink",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "69f5bf782600c016",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "realloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "3218e3ca459a12c5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "realloc-oom",
+    "return_value": "0x0",
+    "heap_fnv1a64": "3218e3ca459a12c5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "realloc-overflow",
+    "return_value": "0x0",
+    "heap_fnv1a64": "3218e3ca459a12c5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "align",
+    "return_value": "0x10001400",
+    "heap_fnv1a64": "f426b4e01ba92176",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "align-bad",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "feb20a3ba606ece5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "aligned-move",
+    "return_value": "0x10001400",
+    "heap_fnv1a64": "a757196e9aa7754",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "aligned-oom",
+    "return_value": "0x0",
+    "heap_fnv1a64": "fe61f6befa37ad55",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "posix",
+    "return_value": "0x0",
+    "heap_fnv1a64": "87c2654cbff233c6",
+    "out_fnv1a64": "85895d25df71e3b2",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "posix-oom",
+    "return_value": "0xc",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "f92ce7cb2621707d",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "stats",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "c8210784d8af5a5",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "bad-free",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "bad-realloc",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "core",
+    "case": "posix-wrap",
+    "return_value": "0x0",
+    "heap_fnv1a64": "87c2654cbff233c6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": false,
+    "baseline_expected": null
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "malloc",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "feb20a3ba606ece5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "malloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "aca252dc1087935",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "free-links",
+    "return_value": "0x0",
+    "heap_fnv1a64": "48f095a482e56e4c",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "reuse",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "356ddd5f5235c47a",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "calloc",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "feac371ebb2c7fcf",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "calloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "e521cb5e214bb517",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "calloc-overflow",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "zero-env",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "1e29327a43fe80f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "realloc-move",
+    "return_value": "0x100010c0",
+    "heap_fnv1a64": "d8b2c98763714286",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "realloc-grow",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "9f8dd608379e548f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "realloc-shrink",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "69f5bf782600c016",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "realloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "3218e3ca459a12c5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "realloc-oom",
+    "return_value": "0x0",
+    "heap_fnv1a64": "3218e3ca459a12c5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "realloc-overflow",
+    "return_value": "0x0",
+    "heap_fnv1a64": "3218e3ca459a12c5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "align",
+    "return_value": "0x10001400",
+    "heap_fnv1a64": "f426b4e01ba92176",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "align-bad",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "feb20a3ba606ece5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "aligned-move",
+    "return_value": "0x10001400",
+    "heap_fnv1a64": "a757196e9aa7754",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "aligned-oom",
+    "return_value": "0x0",
+    "heap_fnv1a64": "fe61f6befa37ad55",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "posix",
+    "return_value": "0x0",
+    "heap_fnv1a64": "87c2654cbff233c6",
+    "out_fnv1a64": "85895d25df71e3b2",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "posix-oom",
+    "return_value": "0xc",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "f92ce7cb2621707d",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "stats",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "c8210784d8af5a5",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "bad-free",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "bad-realloc",
+    "return_value": "0x0",
+    "heap_fnv1a64": "c6f1452d66ab96b6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "fast",
+    "case": "posix-wrap",
+    "return_value": "0x0",
+    "heap_fnv1a64": "87c2654cbff233c6",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": false,
+    "baseline_expected": null
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "malloc",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "6d9659fca28eed65",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "malloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "a212d45f950ba195",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "free-links",
+    "return_value": "0x0",
+    "heap_fnv1a64": "b1db13ccdd055c35",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "reuse",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "91e8c5ce80d9135",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "calloc",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "6d9086dfb7b4804f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "calloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "629cf6e13e3c7585",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "calloc-overflow",
+    "return_value": "0x0",
+    "heap_fnv1a64": "f6b9b9fa4894c445",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "realloc-move",
+    "return_value": "0x100010c0",
+    "heap_fnv1a64": "2d1a9246c36d4b45",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "realloc-grow",
+    "return_value": "0x10001090",
+    "heap_fnv1a64": "639ca1b28eac170f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "realloc-shrink",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "d80bd7acfb3d1eca",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "realloc-zero",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "a0fd338b42221345",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "realloc-oom",
+    "return_value": "0x0",
+    "heap_fnv1a64": "a0fd338b42221345",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "realloc-overflow",
+    "return_value": "0x0",
+    "heap_fnv1a64": "a0fd338b42221345",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": false,
+    "baseline_expected": 20
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "align",
+    "return_value": "0x10001400",
+    "heap_fnv1a64": "522710723fdead65",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "align-bad",
+    "return_value": "0x10001040",
+    "heap_fnv1a64": "6d9659fca28eed65",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "aligned-move",
+    "return_value": "0x10001400",
+    "heap_fnv1a64": "f05decb035dbb96f",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": false,
+    "baseline_expected": 20
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "aligned-oom",
+    "return_value": "0x0",
+    "heap_fnv1a64": "13ae0eb1d120ca5",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "posix",
+    "return_value": "0x0",
+    "heap_fnv1a64": "afb7fc6b34ebad65",
+    "out_fnv1a64": "85895d25df71e3b2",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "posix-oom",
+    "return_value": "0xc",
+    "heap_fnv1a64": "f6b9b9fa4894c445",
+    "out_fnv1a64": "f92ce7cb2621707d",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "stats",
+    "return_value": "0x0",
+    "heap_fnv1a64": "f6b9b9fa4894c445",
+    "out_fnv1a64": "c8210784d8af5a5",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "bad-free",
+    "return_value": "0x0",
+    "heap_fnv1a64": "f6b9b9fa4894c445",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "bad-realloc",
+    "return_value": "0x0",
+    "heap_fnv1a64": "f6b9b9fa4894c445",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  },
+  {
+    "arch": "aarch64",
+    "route": "bare",
+    "case": "posix-wrap",
+    "return_value": "0x0",
+    "heap_fnv1a64": "afb7fc6b34ebad65",
+    "out_fnv1a64": "47baf5f94f0ce685",
+    "baseline_trace_identical": true,
+    "baseline_expected": 0
+  }
+]

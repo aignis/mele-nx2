@@ -169,6 +169,7 @@ $(BUILD)/sw_gnm_driver.c: $(BARE)/gnm/gnm_driver.c host_timer_patch.sed $(SRC)/l
 	@printf "\nvoid lift_pm4_execute_packet(uint64_t addr, uint64_t dwords) { process(addr, dwords, 0); }\n" >> $@
 $(BUILD)/sw_gnm_driver.o: $(BUILD)/sw_gnm_driver.c $(BARE)/label_access.h Makefile
 	$(CC) $(GENCFLAGS) -fno-strict-aliasing -I$(BARE)/gnm -c $< -o $@
+$(BUILD)/lift_heap.o $(BUILD)/sw_libc_shims.o: $(SRC)/lift_heap_gate.h $(SRC)/lift_guest_write.h
 $(BUILD)/lift_fast_libc.o $(BUILD)/lift_dispatch.o $(BUILD)/sw_libc_shims.o: $(SRC)/lift_guest_write.h
 $(BUILD)/sw_libc_shims.c: $(BARE)/libc_shims.c Makefile host_libc_patch.sed host_io_patch.sed | $(BUILD)
 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | awk '\

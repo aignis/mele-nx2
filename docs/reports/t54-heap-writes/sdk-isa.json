@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-t54-evidence/sdk-final/heap-sdk.a",
+  "bytes": 2912980,
+  "sha256": "925a429d07dee9ae3ba7b044d423c700895ed25a9645b48ce312048605fe2046",
+  "member_count": 7,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

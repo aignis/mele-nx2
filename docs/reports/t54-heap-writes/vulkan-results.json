@@ -1,0 +1,434 @@
+[
+  {
+    "name": "fixed-core-malloc",
+    "route": "core",
+    "case": "malloc",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "4c84b14d617cd98fc221208750ddc7f9a779cc527b7e66fa18a113115e5b7d43",
+    "expected_sha256": "4c84b14d617cd98fc221208750ddc7f9a779cc527b7e66fa18a113115e5b7d43"
+  },
+  {
+    "name": "fixed-core-free-links",
+    "route": "core",
+    "case": "free-links",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "9178bc52007c5c6f7fba212113a5ef69ebd0fe064c548e439a5fe603845a8518",
+    "expected_sha256": "9178bc52007c5c6f7fba212113a5ef69ebd0fe064c548e439a5fe603845a8518"
+  },
+  {
+    "name": "fixed-core-reuse",
+    "route": "core",
+    "case": "reuse",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "9c9258decae2f11d2d3dd26e77d71c53fec202a6f9f25a499eab559207dcc714",
+    "expected_sha256": "9c9258decae2f11d2d3dd26e77d71c53fec202a6f9f25a499eab559207dcc714"
+  },
+  {
+    "name": "fixed-core-calloc",
+    "route": "core",
+    "case": "calloc",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "0a1644cc745732e665043633493d2fa28da4c9598b0cd670569c12ac9a7aadce",
+    "expected_sha256": "0a1644cc745732e665043633493d2fa28da4c9598b0cd670569c12ac9a7aadce"
+  },
+  {
+    "name": "fixed-core-realloc-move",
+    "route": "core",
+    "case": "realloc-move",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d566be4be2f52bfd137106f8d82494d5c49dfb9e0a61623c251a2a1735850edf",
+    "expected_sha256": "d566be4be2f52bfd137106f8d82494d5c49dfb9e0a61623c251a2a1735850edf"
+  },
+  {
+    "name": "fixed-core-aligned-move",
+    "route": "core",
+    "case": "aligned-move",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "9beb055feab9524d2113d891e1e1e24c53cdb1bbb0b69f073969438c70a79d64",
+    "expected_sha256": "9beb055feab9524d2113d891e1e1e24c53cdb1bbb0b69f073969438c70a79d64"
+  },
+  {
+    "name": "fixed-core-posix",
+    "route": "core",
+    "case": "posix",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "1c38d7a0183d488d9cdbdc3c478bcaed527c5342cc74c35b2db997fec5c2375d",
+    "expected_sha256": "1c38d7a0183d488d9cdbdc3c478bcaed527c5342cc74c35b2db997fec5c2375d"
+  },
+  {
+    "name": "fixed-core-stats",
+    "route": "core",
+    "case": "stats",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "3019864e3cda67ea762df8a54e65b454f2b3b71a3cbaa8b4a961b3fb9a87af2b",
+    "expected_sha256": "3019864e3cda67ea762df8a54e65b454f2b3b71a3cbaa8b4a961b3fb9a87af2b"
+  },
+  {
+    "name": "fixed-fast-malloc",
+    "route": "fast",
+    "case": "malloc",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "4c84b14d617cd98fc221208750ddc7f9a779cc527b7e66fa18a113115e5b7d43",
+    "expected_sha256": "4c84b14d617cd98fc221208750ddc7f9a779cc527b7e66fa18a113115e5b7d43"
+  },
+  {
+    "name": "fixed-fast-free-links",
+    "route": "fast",
+    "case": "free-links",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "9178bc52007c5c6f7fba212113a5ef69ebd0fe064c548e439a5fe603845a8518",
+    "expected_sha256": "9178bc52007c5c6f7fba212113a5ef69ebd0fe064c548e439a5fe603845a8518"
+  },
+  {
+    "name": "fixed-fast-reuse",
+    "route": "fast",
+    "case": "reuse",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "9c9258decae2f11d2d3dd26e77d71c53fec202a6f9f25a499eab559207dcc714",
+    "expected_sha256": "9c9258decae2f11d2d3dd26e77d71c53fec202a6f9f25a499eab559207dcc714"
+  },
+  {
+    "name": "fixed-fast-calloc",
+    "route": "fast",
+    "case": "calloc",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "0a1644cc745732e665043633493d2fa28da4c9598b0cd670569c12ac9a7aadce",
+    "expected_sha256": "0a1644cc745732e665043633493d2fa28da4c9598b0cd670569c12ac9a7aadce"
+  },
+  {
+    "name": "fixed-fast-realloc-move",
+    "route": "fast",
+    "case": "realloc-move",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "d566be4be2f52bfd137106f8d82494d5c49dfb9e0a61623c251a2a1735850edf",
+    "expected_sha256": "d566be4be2f52bfd137106f8d82494d5c49dfb9e0a61623c251a2a1735850edf"
+  },
+  {
+    "name": "fixed-fast-aligned-move",
+    "route": "fast",
+    "case": "aligned-move",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "9beb055feab9524d2113d891e1e1e24c53cdb1bbb0b69f073969438c70a79d64",
+    "expected_sha256": "9beb055feab9524d2113d891e1e1e24c53cdb1bbb0b69f073969438c70a79d64"
+  },
+  {
+    "name": "fixed-fast-posix",
+    "route": "fast",
+    "case": "posix",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "1c38d7a0183d488d9cdbdc3c478bcaed527c5342cc74c35b2db997fec5c2375d",
+    "expected_sha256": "1c38d7a0183d488d9cdbdc3c478bcaed527c5342cc74c35b2db997fec5c2375d"
+  },
+  {
+    "name": "fixed-fast-stats",
+    "route": "fast",
+    "case": "stats",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "3019864e3cda67ea762df8a54e65b454f2b3b71a3cbaa8b4a961b3fb9a87af2b",
+    "expected_sha256": "3019864e3cda67ea762df8a54e65b454f2b3b71a3cbaa8b4a961b3fb9a87af2b"
+  },
+  {
+    "name": "fixed-bare-malloc",
+    "route": "bare",
+    "case": "malloc",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "a0298abb67fd47b5cabc656fd019e73b2ddd4b2abfdbbaa43f609d7633f1307c",
+    "expected_sha256": "a0298abb67fd47b5cabc656fd019e73b2ddd4b2abfdbbaa43f609d7633f1307c"
+  },
+  {
+    "name": "fixed-bare-free-links",
+    "route": "bare",
+    "case": "free-links",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "b69094d48bf28d1ff765b84d5a924f9b811d7a70316e35ba2e41134170815c89",
+    "expected_sha256": "b69094d48bf28d1ff765b84d5a924f9b811d7a70316e35ba2e41134170815c89"
+  },
+  {
+    "name": "fixed-bare-reuse",
+    "route": "bare",
+    "case": "reuse",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "f3edb5a7cac5682f68c08717430776f764c9c9d518abbb073ee555321bdcf4d8",
+    "expected_sha256": "f3edb5a7cac5682f68c08717430776f764c9c9d518abbb073ee555321bdcf4d8"
+  },
+  {
+    "name": "fixed-bare-calloc",
+    "route": "bare",
+    "case": "calloc",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "9300ad4949e321fe7ce73cf46d273e79e19ae6167c7c18d3f2b1a4230140e276",
+    "expected_sha256": "9300ad4949e321fe7ce73cf46d273e79e19ae6167c7c18d3f2b1a4230140e276"
+  },
+  {
+    "name": "fixed-bare-realloc-move",
+    "route": "bare",
+    "case": "realloc-move",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "540cb2e17824a341b4b1886e48fae0077d696af7f20fa347a023ed88af7844f7",
+    "expected_sha256": "540cb2e17824a341b4b1886e48fae0077d696af7f20fa347a023ed88af7844f7"
+  },
+  {
+    "name": "fixed-bare-aligned-move",
+    "route": "bare",
+    "case": "aligned-move",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "7ff0cab2bf77244f9fbde310774d0b5bc9f8e05856ee226d3d40f8b624757a13",
+    "expected_sha256": "7ff0cab2bf77244f9fbde310774d0b5bc9f8e05856ee226d3d40f8b624757a13"
+  },
+  {
+    "name": "fixed-bare-posix",
+    "route": "bare",
+    "case": "posix",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "c07609519c932933734731626822bdc28dc26fb58fa7b0739c5f0fe48da59699",
+    "expected_sha256": "c07609519c932933734731626822bdc28dc26fb58fa7b0739c5f0fe48da59699"
+  },
+  {
+    "name": "fixed-bare-stats",
+    "route": "bare",
+    "case": "stats",
+    "exit": 0,
+    "mismatching_bytes": 0,
+    "final_sha256": "99bd75dd49e010d6e4c21a9448d1643535afacd6b392ebee545914b077b68c48",
+    "expected_sha256": "99bd75dd49e010d6e4c21a9448d1643535afacd6b392ebee545914b077b68c48"
+  },
+  {
+    "name": "raw-core-malloc",
+    "route": "core",
+    "case": "malloc",
+    "exit": 42,
+    "mismatching_bytes": 16,
+    "final_sha256": "09fa587ab979935fa5f017bb2bde4a92ccbaa38706ddb2cca10c44398dd50d5e",
+    "expected_sha256": "4c84b14d617cd98fc221208750ddc7f9a779cc527b7e66fa18a113115e5b7d43"
+  },
+  {
+    "name": "raw-core-free-links",
+    "route": "core",
+    "case": "free-links",
+    "exit": 42,
+    "mismatching_bytes": 12,
+    "final_sha256": "c2f9639bd227199260b4083ff8354a89298140bc6ed4cda820ea3bb4c18e94ce",
+    "expected_sha256": "9178bc52007c5c6f7fba212113a5ef69ebd0fe064c548e439a5fe603845a8518"
+  },
+  {
+    "name": "raw-core-reuse",
+    "route": "core",
+    "case": "reuse",
+    "exit": 42,
+    "mismatching_bytes": 20,
+    "final_sha256": "4e6b3599462f8c6d179ccf46db13f63987e408c30a092ec687e68cefca14dfc7",
+    "expected_sha256": "9c9258decae2f11d2d3dd26e77d71c53fec202a6f9f25a499eab559207dcc714"
+  },
+  {
+    "name": "raw-core-calloc",
+    "route": "core",
+    "case": "calloc",
+    "exit": 42,
+    "mismatching_bytes": 107,
+    "final_sha256": "09fa587ab979935fa5f017bb2bde4a92ccbaa38706ddb2cca10c44398dd50d5e",
+    "expected_sha256": "0a1644cc745732e665043633493d2fa28da4c9598b0cd670569c12ac9a7aadce"
+  },
+  {
+    "name": "raw-core-realloc-move",
+    "route": "core",
+    "case": "realloc-move",
+    "exit": 42,
+    "mismatching_bytes": 91,
+    "final_sha256": "21290935b2a5a7e2a372a27492107b8b62b903bdbe10db992981d9497426daf0",
+    "expected_sha256": "d566be4be2f52bfd137106f8d82494d5c49dfb9e0a61623c251a2a1735850edf"
+  },
+  {
+    "name": "raw-core-aligned-move",
+    "route": "core",
+    "case": "aligned-move",
+    "exit": 42,
+    "mismatching_bytes": 108,
+    "final_sha256": "e9154b334724d43c25e92ce75b6fa39b6c1bb531174abd8b319a3476f1a6e179",
+    "expected_sha256": "9beb055feab9524d2113d891e1e1e24c53cdb1bbb0b69f073969438c70a79d64"
+  },
+  {
+    "name": "raw-core-posix",
+    "route": "core",
+    "case": "posix",
+    "exit": 42,
+    "mismatching_bytes": 8,
+    "final_sha256": "1385a7703719b713a73ab5e6c819e1143545fbcd4cf5341189cad1f56d754923",
+    "expected_sha256": "1c38d7a0183d488d9cdbdc3c478bcaed527c5342cc74c35b2db997fec5c2375d"
+  },
+  {
+    "name": "raw-core-stats",
+    "route": "core",
+    "case": "stats",
+    "exit": 42,
+    "mismatching_bytes": 32,
+    "final_sha256": "09fa587ab979935fa5f017bb2bde4a92ccbaa38706ddb2cca10c44398dd50d5e",
+    "expected_sha256": "3019864e3cda67ea762df8a54e65b454f2b3b71a3cbaa8b4a961b3fb9a87af2b"
+  },
+  {
+    "name": "raw-fast-malloc",
+    "route": "fast",
+    "case": "malloc",
+    "exit": 42,
+    "mismatching_bytes": 16,
+    "final_sha256": "09fa587ab979935fa5f017bb2bde4a92ccbaa38706ddb2cca10c44398dd50d5e",
+    "expected_sha256": "4c84b14d617cd98fc221208750ddc7f9a779cc527b7e66fa18a113115e5b7d43"
+  },
+  {
+    "name": "raw-fast-free-links",
+    "route": "fast",
+    "case": "free-links",
+    "exit": 42,
+    "mismatching_bytes": 12,
+    "final_sha256": "c2f9639bd227199260b4083ff8354a89298140bc6ed4cda820ea3bb4c18e94ce",
+    "expected_sha256": "9178bc52007c5c6f7fba212113a5ef69ebd0fe064c548e439a5fe603845a8518"
+  },
+  {
+    "name": "raw-fast-reuse",
+    "route": "fast",
+    "case": "reuse",
+    "exit": 42,
+    "mismatching_bytes": 20,
+    "final_sha256": "4e6b3599462f8c6d179ccf46db13f63987e408c30a092ec687e68cefca14dfc7",
+    "expected_sha256": "9c9258decae2f11d2d3dd26e77d71c53fec202a6f9f25a499eab559207dcc714"
+  },
+  {
+    "name": "raw-fast-calloc",
+    "route": "fast",
+    "case": "calloc",
+    "exit": 42,
+    "mismatching_bytes": 107,
+    "final_sha256": "09fa587ab979935fa5f017bb2bde4a92ccbaa38706ddb2cca10c44398dd50d5e",
+    "expected_sha256": "0a1644cc745732e665043633493d2fa28da4c9598b0cd670569c12ac9a7aadce"
+  },
+  {
+    "name": "raw-fast-realloc-move",
+    "route": "fast",
+    "case": "realloc-move",
+    "exit": 42,
+    "mismatching_bytes": 91,
+    "final_sha256": "21290935b2a5a7e2a372a27492107b8b62b903bdbe10db992981d9497426daf0",
+    "expected_sha256": "d566be4be2f52bfd137106f8d82494d5c49dfb9e0a61623c251a2a1735850edf"
+  },
+  {
+    "name": "raw-fast-aligned-move",
+    "route": "fast",
+    "case": "aligned-move",
+    "exit": 42,
+    "mismatching_bytes": 108,
+    "final_sha256": "e9154b334724d43c25e92ce75b6fa39b6c1bb531174abd8b319a3476f1a6e179",
+    "expected_sha256": "9beb055feab9524d2113d891e1e1e24c53cdb1bbb0b69f073969438c70a79d64"
+  },
+  {
+    "name": "raw-fast-posix",
+    "route": "fast",
+    "case": "posix",
+    "exit": 42,
+    "mismatching_bytes": 8,
+    "final_sha256": "1385a7703719b713a73ab5e6c819e1143545fbcd4cf5341189cad1f56d754923",
+    "expected_sha256": "1c38d7a0183d488d9cdbdc3c478bcaed527c5342cc74c35b2db997fec5c2375d"
+  },
+  {
+    "name": "raw-fast-stats",
+    "route": "fast",
+    "case": "stats",
+    "exit": 42,
+    "mismatching_bytes": 32,
+    "final_sha256": "09fa587ab979935fa5f017bb2bde4a92ccbaa38706ddb2cca10c44398dd50d5e",
+    "expected_sha256": "3019864e3cda67ea762df8a54e65b454f2b3b71a3cbaa8b4a961b3fb9a87af2b"
+  },
+  {
+    "name": "raw-bare-malloc",
+    "route": "bare",
+    "case": "malloc",
+    "exit": 42,
+    "mismatching_bytes": 16,
+    "final_sha256": "70afa15f7f58ab5249e79e2874e00e3e5cc41c2c5dc88a0611b5574443245098",
+    "expected_sha256": "a0298abb67fd47b5cabc656fd019e73b2ddd4b2abfdbbaa43f609d7633f1307c"
+  },
+  {
+    "name": "raw-bare-free-links",
+    "route": "bare",
+    "case": "free-links",
+    "exit": 42,
+    "mismatching_bytes": 6,
+    "final_sha256": "bd06506c3f009e4a1e71a8090db22e55f0a188a4e0243229db72ec42ff54e967",
+    "expected_sha256": "1d833c626e09e25ae58489808e81b5c3466d77206a8a3a9a9dc9bfb33580edac"
+  },
+  {
+    "name": "raw-bare-reuse",
+    "route": "bare",
+    "case": "reuse",
+    "exit": 42,
+    "mismatching_bytes": 6,
+    "final_sha256": "d044111dfba9eeeba7de6a5993483f53432cbbefbef6700093eb4af8fc806ea7",
+    "expected_sha256": "bbebe831991407b581e200b16de534b0514bf01e8d168cf879cb408c444f8451"
+  },
+  {
+    "name": "raw-bare-calloc",
+    "route": "bare",
+    "case": "calloc",
+    "exit": 42,
+    "mismatching_bytes": 107,
+    "final_sha256": "70afa15f7f58ab5249e79e2874e00e3e5cc41c2c5dc88a0611b5574443245098",
+    "expected_sha256": "9300ad4949e321fe7ce73cf46d273e79e19ae6167c7c18d3f2b1a4230140e276"
+  },
+  {
+    "name": "raw-bare-realloc-move",
+    "route": "bare",
+    "case": "realloc-move",
+    "exit": 42,
+    "mismatching_bytes": 80,
+    "final_sha256": "668c13c82726e6d10eb8ea9e20378c0e2eecac33baf02103b26e81fd092eb9fc",
+    "expected_sha256": "540cb2e17824a341b4b1886e48fae0077d696af7f20fa347a023ed88af7844f7"
+  },
+  {
+    "name": "raw-bare-aligned-move",
+    "route": "bare",
+    "case": "aligned-move",
+    "exit": 42,
+    "mismatching_bytes": 80,
+    "final_sha256": "8d83400f3af473276e630b109965e3297723656faaa484a9179df0365a292b8b",
+    "expected_sha256": "7ff0cab2bf77244f9fbde310774d0b5bc9f8e05856ee226d3d40f8b624757a13"
+  },
+  {
+    "name": "raw-bare-posix",
+    "route": "bare",
+    "case": "posix",
+    "exit": 42,
+    "mismatching_bytes": 8,
+    "final_sha256": "ca18979b3ceeecc3d31f1ec2f7b64da324402235aaf82b55c79e977583f9e151",
+    "expected_sha256": "c07609519c932933734731626822bdc28dc26fb58fa7b0739c5f0fe48da59699"
+  },
+  {
+    "name": "raw-bare-stats",
+    "route": "bare",
+    "case": "stats",
+    "exit": 42,
+    "mismatching_bytes": 32,
+    "final_sha256": "70afa15f7f58ab5249e79e2874e00e3e5cc41c2c5dc88a0611b5574443245098",
+    "expected_sha256": "99bd75dd49e010d6e4c21a9448d1643535afacd6b392ebee545914b077b68c48"
+  }
+]

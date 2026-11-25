@@ -16,6 +16,7 @@
 #ifdef LIFT_GUEST_STORE_LEASE
 #include <stdlib.h>
 #include "../switch/source/lift_vc_memory_lease.h"
+#include "../switch/source/lift_heap_gate.h"
 #endif
 
 #if defined(ME1_FIOS_TEST)
@@ -1552,6 +1553,172 @@ static void once_unclaim(OnceClaim *claim){
 
 static uint64_t hle_dispatch_body(const char*,const uint64_t*,LiftHleResult*,HleServiceActivation*);
 static uint64_t hle_dispatch_same(HleServiceActivation*,const char*,const uint64_t*);
+typedef struct {HleServiceActivation *activation;int guarded;uint64_t out_address,out_size;uint8_t output[32];} BareHeapContext;
+static int bare_heap_name(const char *name){
+ return name && (str_eq(name,"malloc")||str_eq(name,"calloc")||str_eq(name,"realloc")||str_eq(name,"free")||str_eq(name,"memalign")||str_eq(name,"aligned_alloc")||str_pref(name,"malloc_stats")||str_pref(name,"sceLibcMspace"));
+}
+static uint64_t bare_heap_body(const char*,const uint64_t*,BareHeapContext*);
+static uint64_t bare_heap_same(BareHeapContext *context,const char *name,const uint64_t *args){
+ if(context->guarded)return bare_heap_body(name,args,context);
+ return hle_dispatch_same(context->activation,name,args);
+}
+static void bare_heap_output(BareHeapContext *context,uint64_t address,const void *data,uint64_t bytes){
+ if(context->guarded){if(context->out_size || bytes>sizeof context->output)abort();context->out_address=address;context->out_size=bytes;memcpy(context->output,data,(size_t)bytes);}
+ else memcpy(guest+address,data,(size_t)bytes);
+}
+static uint64_t bare_heap_body(const char *name,const uint64_t *a,BareHeapContext *context){
+ uint64_t rdi=a[5],rsi=a[4],rdx=a[3],rcx=a[2];
+    /* --- heap: first-fit allocator with a free list -------------------------------
+     * A pure bump allocator ran out (the game asks for 32 MB blocks) and malloc then
+     * returned NULL inside a retry loop, which span at 200% CPU. Blocks carry a 16-byte
+     * header {size, next}; free() returns them to a free list and malloc() reuses them.
+     * Sizes that overflow or cannot fit still return NULL (contracts P-C10). */
+    if (str_eq(name, "malloc") || str_eq(name, "memalign") || str_eq(name, "aligned_alloc")) {
+        uint64_t n = str_eq(name, "malloc") ? rdi : rsi;
+        uint64_t need;
+        if (n == 0) n = 1;
+        if (n > GUEST_SIZE) return 0;
+        need = (n + 15) & ~15ull;
+        if (need < n) return 0;
+        /* memalign/aligned_alloc(alignment, size): the alignment used to be ignored. */
+        uint64_t align = str_eq(name, "malloc") ? 16u : rdi;
+        if (align < 16 || (align & (align - 1))) align = 16;
+        for (heap_blk *b = free_list, *prev = 0; b; prev = b, b = b->next) {
+            uint64_t user = (uint64_t)((uint8_t *)b - guest) + 16u;
+            if (b->size >= need && (user & (align - 1)) == 0) {
+                if (prev) prev->next = b->next; else free_list = b->next;
+                return user;
+            }
+        }
+        if (align > 16) {   /* pad so that the user pointer (header + 16) is aligned */
+            uint64_t user = (heap_next + 16u + align - 1) & ~(align - 1);
+            if (user < heap_next || user > HEAP_END) return 0;
+            heap_next = user - 16u;
+        }
+        if (heap_next + need + 16 < heap_next) return 0;
+        if (heap_next + need + 16 > HEAP_END) return 0;
+        heap_blk *blk = (heap_blk *)(void *)(guest + heap_next);
+        blk->size = need;
+        blk->next = 0;
+        uint64_t out = heap_next + 16u;
+        heap_next += need + 16;
+        return out;
+    }
+    if (str_eq(name, "calloc")) {
+        uint64_t total;
+        if (rdi != 0 && rsi > (GUEST_SIZE / rdi)) return 0;
+        total = rdi * rsi;
+        uint64_t need = (total + 15) & ~15ull;
+        if (total > GUEST_SIZE || need < total) return 0;
+        for (heap_blk *b = free_list, *prev = 0; b; prev = b, b = b->next) {
+            if (b->size >= need) {
+                if (prev) prev->next = b->next; else free_list = b->next;
+                uint8_t *p = (uint8_t *)b + 16;
+                for (uint64_t i = 0; i < total; i++) p[i] = 0;
+                return (uint64_t)((uint8_t *)b - guest) + 16u;
+            }
+        }
+        if (heap_next + need + 16 < heap_next || heap_next + need + 16 > HEAP_END) return 0;
+        heap_blk *blk = (heap_blk *)(void *)(guest + heap_next);
+        blk->size = need;
+        blk->next = 0;
+        uint64_t out = heap_next + 16u;
+        heap_next += need + 16;
+        uint8_t *p = gmem(out);
+        for (uint64_t i = 0; i < total; i++) p[i] = 0;
+        return out;
+    }
+    if (str_eq(name, "free")) {
+        /* Only blocks this heap handed out may enter the free list. */
+        if (rdi < HEAP_OFF + 16u || rdi >= heap_next || (rdi & 15u)) return 0;
+        heap_blk *b = (heap_blk *)(void *)(guest + rdi - 16u);
+        b->next = free_list;
+        free_list = b;
+        return 0;
+    }
+    if (str_eq(name, "realloc")) {
+        /* P-D35: this used to call bare_heap_same(context,"malloc", a) with the caller's registers,
+         * and malloc reads its size from RDI - i.e. from the OLD POINTER. realloc(NULL, n)
+         * became malloc(0) and every growing realloc asked for ~0x24930000 bytes, failed and
+         * returned NULL. FString then wrote and read at guest 0 (the image header,
+         * "/libexec/ld-elf.so"): the corrupted "??????%lsGame\" formats, "BIOeGame",
+         * "(null)" paths and finally the NULL vtable call in _fn_0x6b6490. */
+        uint64_t m[38]={0};
+        for (int i = 0; i < 21; i++) m[i] = a[i];
+        m[5] = rsi;                                /* malloc(size) */
+        if (!rdi) return bare_heap_same(context,"malloc", m);
+        if (rdi < HEAP_OFF + 16u || rdi >= heap_next) return 0;
+        heap_blk *b = (heap_blk *)(void *)(guest + rdi - 16u);
+        uint64_t old = b->size;
+        uint64_t need = (rsi + 15) & ~15ull;
+        if(rsi>GUEST_SIZE || need<rsi)return 0;
+        if (need <= old) return rdi;              /* fits in place */
+        uint64_t np = bare_heap_same(context,"malloc", m);
+        if (!np) return 0;
+        uint8_t *src = gmem(rdi), *dst = gmem(np);
+        for (uint64_t i = 0; i < old && i < rsi; i++) dst[i] = src[i];
+        heap_blk *nb = (heap_blk *)(void *)(guest + rdi - 16u);
+        nb->next = free_list;
+        free_list = nb;
+        return np;
+    }
+    if (str_pref(name, "malloc_stats"))
+        return 0;
+    if (str_pref(name, "sceLibcMspace")) {
+        uint64_t m[40]={0};
+        for (int i = 0; i < 38; i++) m[i] = a[i];
+        if (str_eq(name, "sceLibcMspaceCreate")) return 0x4d535031ull;   /* opaque, non-zero */
+        if (str_eq(name, "sceLibcMspaceDestroy")) return 0;
+        if (str_eq(name, "sceLibcMspaceMalloc")) { m[5] = rsi; return bare_heap_same(context,"malloc", m); }
+        if (str_eq(name, "sceLibcMspaceFree")) { m[5] = rsi; return bare_heap_same(context,"free", m); }
+        if (str_eq(name, "sceLibcMspaceCalloc")) { m[5] = rsi; m[4] = rdx; return bare_heap_same(context,"calloc", m); }
+        if (str_eq(name, "sceLibcMspaceRealloc")) { m[5] = rsi; m[4] = rdx; return bare_heap_same(context,"realloc", m); }
+        if (str_eq(name, "sceLibcMspaceMemalign")) {
+            m[5] = rsi; m[4] = rdx; return bare_heap_same(context,"memalign", m);
+        }
+        if(str_eq(name,"sceLibcMspaceReallocalign")){
+            /* (msp, old pointer, new size, alignment). Keep the old block on
+             * allocation failure, matching the reusable heap's aligned route. */
+            if(rsi && (rsi<HEAP_OFF+16u || rsi>=heap_next || (rsi&15u)))return 0;
+            uint64_t old=rsi?((heap_blk*)(void*)(guest+rsi-16u))->size:0;
+            m[5]=rcx;m[4]=rdx;
+            uint64_t np=bare_heap_same(context,"memalign",m);
+            if(!np)return 0;
+            if(rsi){uint64_t n=old<rdx?old:rdx;for(uint64_t i=0;i<n;i++)guest[np+i]=guest[rsi+i];m[5]=rsi;bare_heap_same(context,"free",m);}
+            return np;
+        }
+        if (str_eq(name, "sceLibcMspacePosixMemalign")) {   /* (msp, void **out, align, size) */
+            m[5] = rdx; m[4] = rcx;
+            uint64_t p = bare_heap_same(context,"memalign", m);
+            if(rsi && gok(rsi,8))bare_heap_output(context,rsi,&p,8);
+            return p ? 0 : 12;   /* ENOMEM */
+        }
+        if (str_eq(name, "sceLibcMspaceMallocUsableSize")) {
+            if (rdi < HEAP_OFF + 16u || rdi >= heap_next) return 0;
+            return ((heap_blk *)(void *)(guest + rdi - 16u))->size;
+        }
+        if (str_pref(name, "sceLibcMspaceMallocStats")) {
+            if(rsi && gok(rsi,32)){uint8_t zero[32]={0};bare_heap_output(context,rsi,zero,32);}
+            return 0;
+        }
+        return 0;
+    }
+ return 0;
+}
+#ifdef LIFT_GUEST_STORE_LEASE
+static LiftHeapGate bare_heap_gate;
+static uint64_t __attribute__((noinline)) bare_heap_frame(const char *name,const uint64_t *args){
+ BareHeapContext context={0};context.guarded=1;
+ lift_heap_gate_enter(&bare_heap_gate,&alloc_lock);
+ /* The free-list headers and realloc source are discovered during this
+  * operation. Protect the complete allocator domain without holding its lock. */
+ uint64_t token=lift_guest_write_begin(HEAP_OFF,HEAP_END-HEAP_OFF);
+ uint64_t result=bare_heap_body(name,args,&context);lift_guest_write_end(token);
+ if(context.out_size){token=lift_guest_write_begin(context.out_address,context.out_size);memcpy(guest+context.out_address,context.output,(size_t)context.out_size);lift_guest_write_end(token);}
+ lift_heap_gate_leave(&bare_heap_gate,&alloc_lock);return result;
+}
+#endif
+
 static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResult *result,HleServiceActivation *activation) {
     uint64_t rdi = a[5], rsi = a[4], rdx = a[3], rcx = a[2];
 
@@ -2122,101 +2289,10 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         return neg ? (uint64_t)0 - v : v;
     }
-    /* --- heap: first-fit allocator with a free list -------------------------------
-     * A pure bump allocator ran out (the game asks for 32 MB blocks) and malloc then
-     * returned NULL inside a retry loop, which span at 200% CPU. Blocks carry a 16-byte
-     * header {size, next}; free() returns them to a free list and malloc() reuses them.
-     * Sizes that overflow or cannot fit still return NULL (contracts P-C10). */
-    if (str_eq(name, "malloc") || str_eq(name, "memalign") || str_eq(name, "aligned_alloc")) {
-        uint64_t n = str_eq(name, "malloc") ? rdi : rsi;
-        uint64_t need;
-        if (n == 0) n = 1;
-        if (n > GUEST_SIZE) return 0;
-        need = (n + 15) & ~15ull;
-        if (need < n) return 0;
-        /* memalign/aligned_alloc(alignment, size): the alignment used to be ignored. */
-        uint64_t align = str_eq(name, "malloc") ? 16u : rdi;
-        if (align < 16 || (align & (align - 1))) align = 16;
-        for (heap_blk *b = free_list, *prev = 0; b; prev = b, b = b->next) {
-            uint64_t user = (uint64_t)((uint8_t *)b - guest) + 16u;
-            if (b->size >= need && (user & (align - 1)) == 0) {
-                if (prev) prev->next = b->next; else free_list = b->next;
-                return user;
-            }
-        }
-        if (align > 16) {   /* pad so that the user pointer (header + 16) is aligned */
-            uint64_t user = (heap_next + 16u + align - 1) & ~(align - 1);
-            if (user < heap_next || user > HEAP_END) return 0;
-            heap_next = user - 16u;
-        }
-        if (heap_next + need + 16 < heap_next) return 0;
-        if (heap_next + need + 16 > HEAP_END) return 0;
-        heap_blk *blk = (heap_blk *)(void *)(guest + heap_next);
-        blk->size = need;
-        blk->next = 0;
-        uint64_t out = heap_next + 16u;
-        heap_next += need + 16;
-        return out;
+    if(bare_heap_name(name)){
+        BareHeapContext context={0};context.activation=activation;
+        return bare_heap_body(name,a,&context);
     }
-    if (str_eq(name, "calloc")) {
-        uint64_t total;
-        if (rdi != 0 && rsi > (GUEST_SIZE / rdi)) return 0;
-        total = rdi * rsi;
-        uint64_t need = (total + 15) & ~15ull;
-        if (total > GUEST_SIZE || need < total) return 0;
-        for (heap_blk *b = free_list, *prev = 0; b; prev = b, b = b->next) {
-            if (b->size >= need) {
-                if (prev) prev->next = b->next; else free_list = b->next;
-                uint8_t *p = (uint8_t *)b + 16;
-                for (uint64_t i = 0; i < total; i++) p[i] = 0;
-                return (uint64_t)((uint8_t *)b - guest) + 16u;
-            }
-        }
-        if (heap_next + need + 16 < heap_next || heap_next + need + 16 > HEAP_END) return 0;
-        heap_blk *blk = (heap_blk *)(void *)(guest + heap_next);
-        blk->size = need;
-        blk->next = 0;
-        uint64_t out = heap_next + 16u;
-        heap_next += need + 16;
-        uint8_t *p = gmem(out);
-        for (uint64_t i = 0; i < total; i++) p[i] = 0;
-        return out;
-    }
-    if (str_eq(name, "free")) {
-        /* Only blocks this heap handed out may enter the free list. */
-        if (rdi < HEAP_OFF + 16u || rdi >= heap_next || (rdi & 15u)) return 0;
-        heap_blk *b = (heap_blk *)(void *)(guest + rdi - 16u);
-        b->next = free_list;
-        free_list = b;
-        return 0;
-    }
-    if (str_eq(name, "realloc")) {
-        /* P-D35: this used to call hle_dispatch_same(activation,"malloc", a) with the caller's registers,
-         * and malloc reads its size from RDI - i.e. from the OLD POINTER. realloc(NULL, n)
-         * became malloc(0) and every growing realloc asked for ~0x24930000 bytes, failed and
-         * returned NULL. FString then wrote and read at guest 0 (the image header,
-         * "/libexec/ld-elf.so"): the corrupted "??????%lsGame\" formats, "BIOeGame",
-         * "(null)" paths and finally the NULL vtable call in _fn_0x6b6490. */
-        uint64_t m[38]={0};
-        for (int i = 0; i < 21; i++) m[i] = a[i];
-        m[5] = rsi;                                /* malloc(size) */
-        if (!rdi) return hle_dispatch_same(activation,"malloc", m);
-        if (rdi < HEAP_OFF + 16u || rdi >= heap_next) return 0;
-        heap_blk *b = (heap_blk *)(void *)(guest + rdi - 16u);
-        uint64_t old = b->size;
-        uint64_t need = (rsi + 15) & ~15ull;
-        if (need <= old) return rdi;              /* fits in place */
-        uint64_t np = hle_dispatch_same(activation,"malloc", m);
-        if (!np) return 0;
-        uint8_t *src = gmem(rdi), *dst = gmem(np);
-        for (uint64_t i = 0; i < old && i < rsi; i++) dst[i] = src[i];
-        heap_blk *nb = (heap_blk *)(void *)(guest + rdi - 16u);
-        nb->next = free_list;
-        free_list = nb;
-        return np;
-    }
-    if (str_pref(name, "malloc_stats"))
-        return 0;
     /* --- formatted output: never leave the caller's buffer uninitialised ---------
      * vsnwprintf_s/sprintf returning 0 without writing produced garbage that the engine later
      * treated as a pointer (FAR was ASCII from the interpreter string). Writing an empty,
@@ -2744,34 +2820,6 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         return (uint64_t)((y + y / 4 - y / 100 + y / 400 + t[(mo - 1) % 12] + d) % 7);
     }
     /* sceLibcMspace*: route every mspace onto the runtime heap */
-    if (str_pref(name, "sceLibcMspace")) {
-        uint64_t m[40];
-        for (int i = 0; i < 40; i++) m[i] = a[i];
-        if (str_eq(name, "sceLibcMspaceCreate")) return 0x4d535031ull;   /* opaque, non-zero */
-        if (str_eq(name, "sceLibcMspaceDestroy")) return 0;
-        if (str_eq(name, "sceLibcMspaceMalloc")) { m[5] = rsi; return hle_dispatch_same(activation,"malloc", m); }
-        if (str_eq(name, "sceLibcMspaceFree")) { m[5] = rsi; return hle_dispatch_same(activation,"free", m); }
-        if (str_eq(name, "sceLibcMspaceCalloc")) { m[5] = rsi; m[4] = rdx; return hle_dispatch_same(activation,"calloc", m); }
-        if (str_eq(name, "sceLibcMspaceRealloc")) { m[5] = rsi; m[4] = rdx; return hle_dispatch_same(activation,"realloc", m); }
-        if (str_eq(name, "sceLibcMspaceMemalign") || str_eq(name, "sceLibcMspaceReallocalign")) {
-            m[5] = rsi; m[4] = rdx; return hle_dispatch_same(activation,"memalign", m);
-        }
-        if (str_eq(name, "sceLibcMspacePosixMemalign")) {   /* (msp, void **out, align, size) */
-            m[5] = rdx; m[4] = rcx;
-            uint64_t p = hle_dispatch_same(activation,"memalign", m);
-            if (rsi && gok(rsi, 8)) *(uint64_t *)(void *)(guest + rsi) = p;
-            return p ? 0 : 12;   /* ENOMEM */
-        }
-        if (str_eq(name, "sceLibcMspaceMallocUsableSize")) {
-            if (rdi < HEAP_OFF + 16u || rdi >= heap_next) return 0;
-            return ((heap_blk *)(void *)(guest + rdi - 16u))->size;
-        }
-        if (str_pref(name, "sceLibcMspaceMallocStats")) {
-            if (rsi && gok(rsi, 32)) for (int i = 0; i < 32; i++) guest[rsi + (uint64_t)i] = 0;
-            return 0;
-        }
-        return 0;
-    }
     /* --- P-D36: user service and pads ---------------------------------------------
      * sceUserServiceGetEvent returned 0 ("an event") forever, so the engine's
      * `while (GetEvent(&ev) == 0) handle(ev);` never left. One LOGIN for the initial user,
@@ -3529,6 +3577,9 @@ uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult 
  HleServiceActivation activation={service_lock(name)};
  uint64_t value;
  if(activation.lock==&fios_lock)value=fios_dispatch_frame(name,args);
+#ifdef LIFT_GUEST_STORE_LEASE
+ else if(activation.lock==&alloc_lock && bare_heap_name(name))value=bare_heap_frame(name,args);
+#endif
  else{
   if(activation.lock)lift_mutex_lock(activation.lock);
   value=hle_dispatch_body(name,args,result,&activation);

@@ -1,0 +1,18 @@
+{
+  "runtime/bare/libc_shims.c": "3b019c618068c565f072268b1499fc8f2339fb1b84de90ebbe40c1ab5d690a97",
+  "runtime/host/Makefile": "05e8e2a8b599bbf3b9d457a27940e3b89900859f9f2ec097c37f6d51417a7b21",
+  "runtime/switch/Makefile.runtime-lift": "cb84ec2ddbf0e7d129553f7623396b571d3813be8111c5a91ef401375104ff78",
+  "runtime/switch/source/lift_heap.c": "cd030c774829caa5bd2873d0e709305086e255fedbe963d5077b085f5c8000da",
+  "runtime/switch/source/lift_heap_gate.h": "29b7993a9c5c67a1fbdc53f0f3e295e4432b77e8e65ea79b86263e43cc2cc12a",
+  "tests/t54_heap_writes/support.c": "aaefd04a0da3ad91216833511ecb0197f11029bb293d1e7bc3a827a30f5c7109",
+  "tests/t54_heap_writes/vulkan_support.inc": "7c6b7538d532bf471cc42e95d9841d5e959ed0ca1f3d39a7c776b2e70e65ff17",
+  "tests/t54_heap_writes/check_modes.py": "4a97d50af05d9aa8c152fd7acc98fca7001d9c015eafe19683cb49a7821043be",
+  "tests/t54_heap_writes/prepare.py": "7a5a9f8b7c0cdf38e2dec537d3ca64d4cc8770519a0654da4456a7aae36eeb9e",
+  "tests/t54_heap_writes/contract.c": "6cd8fafb0c81898c877392e6a733860e9b760a5a9ed9a104e15e303484631dba",
+  "tests/t54_heap_writes/run.py": "ea2914195f00079eb2a8e98e7cb26b18ed3bf9f8179f22439273679202381016",
+  "tests/t54_heap_writes/check_components.py": "970822171ce728bfc172f6f55eb44414829c88238e4abc64963d4ab36f995aca",
+  "tests/t54_heap_writes/cases.c": "a1f48dd5e48a028501f30eee9f16a4b1079c7f00ba2daca7d3ea2634a48c446f",
+  "tests/t54_heap_writes/build_vulkan.py": "643d39d669e7436bec8ed4b57781dace57ebea6dd340b429cfba31fcc0d3b1d5",
+  "tests/t54_heap_writes/check_sdk.py": "c552744fb37bd75f2ad22f2119cdc81b27e31e3e511bc28ba23c486c5535e9cf",
+  "tests/t54_heap_writes/api.h": "cc06bc9e628bea963c2362fcdd01193478797926c61a1dbb67ca57b2260fe6ec"
+}

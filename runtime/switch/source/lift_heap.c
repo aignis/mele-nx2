@@ -21,6 +21,11 @@
 #include "lift_heap_core.h"
 #include "lift_videocore_invalidate.h"
 #include "lift_sync.h"
+#include "lift_guest_write.h"
+#ifdef LIFT_GUEST_STORE_LEASE
+#include "lift_heap_gate.h"
+static LiftHeapGate g_heap_gate;
+#endif
 static LiftMutex g_heap_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_HEAP);
 #ifdef __SWITCH__
 #include <switch.h>
@@ -38,20 +43,6 @@ static int g_heap_zero;
 /* Reentrant diagnostic query: me1_heap_top is redirected back here by the
  * existing platform adapter, including during initialization under g_heap_lock. */
 static uint64_t g_published_top;
-
-#ifdef ME1_HEAP_BAD_TRACE
-static unsigned g_bad_trace_count;
-static void trace_bad_heap_call(const char *op, uint64_t p, uint64_t n, const LiftHeap *h, const uint64_t *a) {
-    if (g_bad_trace_count++ >= 24u) return;
-    uint64_t sp = a[7], gret = 0, hdr = 0;
-    if (sp < LIFT_GUEST_SIZE && LIFT_GUEST_SIZE - sp >= 8u) gret = *(uint64_t *)(void *)(guest + sp);
-    if (p >= h->base + 16u && p < h->top) hdr = *(uint64_t *)(void *)(guest + p - 16u);
-    printf("LIFT_HEAP_INVALID n=%u api=%s p=0x%llx size=0x%llx top=0x%llx hdr=0x%llx gret=0x%llx via=%s\n",
-           g_bad_trace_count, op, (unsigned long long)p, (unsigned long long)n,
-           (unsigned long long)h->top, (unsigned long long)hdr,
-           (unsigned long long)gret, op);
-}
-#endif
 
 #define HEAP_START 0x10001000ull
 #define HEAP_LIMIT 0x40000000ull     /* start of the direct-memory arena */
@@ -74,7 +65,12 @@ static LiftHeap *heap(void) {
 }
 
 /* Notifications belong to this activation; publish allocator state before callbacks. */
-typedef struct { uint64_t addr[2], size[2]; unsigned count; } HeapNotifications;
+typedef struct {
+ uint64_t addr[2],size[2];unsigned count;
+ uint64_t out_address,out_value;
+ const char *bad_op;uint64_t bad_p,bad_n,bad_top,bad_header,bad_return;
+ unsigned bad_kind,bad_id;
+} HeapNotifications;
 #ifdef LIFT_VIDEOCORE
 static void heap_notify_add(HeapNotifications *notes,uint64_t addr,uint64_t size) {
     if (!size) return;
@@ -90,6 +86,31 @@ static void heap_notify_flush(const HeapNotifications *notes) {
 #endif
     if (notes->count) lift_sync_assert_unlocked();
     for (unsigned i=0;i<notes->count;i++) lift_vc_invalidate_checked(notes->addr[i],notes->size[i]);
+}
+
+static void heap_bad_note(HeapNotifications *notes,const char *op,uint64_t p,uint64_t n,const LiftHeap *h,const uint64_t *a,unsigned kind){
+#ifdef ME1_HEAP_BAD_TRACE
+ static unsigned bad;unsigned id=bad++;if(id>=24)return;
+ notes->bad_id=id;notes->bad_kind=3;notes->bad_op=op;notes->bad_p=p;notes->bad_n=n;notes->bad_top=h->top;
+ if(a[7]<LIFT_GUEST_SIZE && LIFT_GUEST_SIZE-a[7]>=8)memcpy(&notes->bad_return,guest+a[7],8);
+ if(p>=h->base+16 && p<h->top)memcpy(&notes->bad_header,guest+p-16,8);
+ (void)kind;
+#else
+ static unsigned bad_free,bad_realloc;unsigned id=kind==1?bad_free++:bad_realloc++;if(id>=24)return;
+ notes->bad_id=id;notes->bad_kind=kind;notes->bad_op=op;notes->bad_p=p;notes->bad_n=n;notes->bad_top=h->top;
+ if(p>=h->base+16 && p<h->top)memcpy(&notes->bad_header,guest+p-16,8);
+ (void)a;
+#endif
+}
+static void heap_outputs_publish(const HeapNotifications *notes){
+ if(!notes->out_address)return;
+ uint64_t token=lift_guest_write_begin(notes->out_address,8);
+ memcpy(guest+notes->out_address,&notes->out_value,8);lift_guest_write_end(token);
+}
+static void heap_bad_flush(const HeapNotifications *notes){
+ if(notes->bad_kind==1)printf("LIFT_HEAP_BAD_FREE p=0x%llx base=0x%llx top=0x%llx hdr=0x%llx via=%s\n",(unsigned long long)notes->bad_p,(unsigned long long)g_heap.base,(unsigned long long)notes->bad_top,(unsigned long long)notes->bad_header,notes->bad_op);
+ else if(notes->bad_kind==2)printf("LIFT_HEAP_BAD_REALLOC p=0x%llx n=0x%llx top=0x%llx via=%s\n",(unsigned long long)notes->bad_p,(unsigned long long)notes->bad_n,(unsigned long long)notes->bad_top,notes->bad_op);
+ else if(notes->bad_kind==3)printf("LIFT_HEAP_INVALID n=%u api=%s p=0x%llx size=0x%llx top=0x%llx hdr=0x%llx gret=0x%llx via=%s\n",notes->bad_id,notes->bad_op,(unsigned long long)notes->bad_p,(unsigned long long)notes->bad_n,(unsigned long long)notes->bad_top,(unsigned long long)notes->bad_header,(unsigned long long)notes->bad_return,notes->bad_op);
 }
 
 /* Return the sentinel before making changes whenever the normal HLE must run. */
@@ -164,16 +185,7 @@ static int lift_heap_dispatch_locked(const char *name, const uint64_t *a, uint64
         uint64_t old_size = p0 ? lift_heap_usable_size(h, p0) : 0;
 #endif
         if (p0 && !lift_heap_free(h, p0)) {            /* not a live block of this heap: ignored, but say so (first 24) */
-#ifdef ME1_HEAP_BAD_TRACE
-            trace_bad_heap_call(name, p0, 0, h, a);
-#else
-            static unsigned bad;
-            if (bad++ < 24) {
-                uint64_t hs = (p0 >= h->base + 16 && p0 < h->top) ? *(uint64_t *)(void *)(guest + p0 - 16) : 0;
-                printf("LIFT_HEAP_BAD_FREE p=0x%llx base=0x%llx top=0x%llx hdr=0x%llx via=%s\n", (unsigned long long)p0,
-                       (unsigned long long)h->base, (unsigned long long)h->top, (unsigned long long)hs, name);
-            }
-#endif
+            heap_bad_note(notes,name,p0,0,h,a,1);
         }
         heap_notify_add(notes,p0, old_size);
         *ret = 0;
@@ -185,13 +197,7 @@ static int lift_heap_dispatch_locked(const char *name, const uint64_t *a, uint64
         uint64_t bad0 = h->n_bad_free;
         *ret = heap_realloc_notify(h, p0, p1,notes);
         if (h->n_bad_free != bad0) {                    /* realloc of a pointer that is not a live block here */
-#ifdef ME1_HEAP_BAD_TRACE
-            trace_bad_heap_call(name, p0, p1, h, a);
-#else
-            static unsigned badr;
-            if (badr++ < 24) printf("LIFT_HEAP_BAD_REALLOC p=0x%llx n=0x%llx top=0x%llx via=%s%s", (unsigned long long)p0,
-                                    (unsigned long long)p1, (unsigned long long)h->top, name, "\n");
-#endif
+            heap_bad_note(notes,name,p0,p1,h,a,2);
         }
         return 1;
     }
@@ -215,7 +221,7 @@ static int lift_heap_dispatch_locked(const char *name, const uint64_t *a, uint64
             heap_notify_add(notes,p0, old);
             heap_notify_add(notes,np, old < p1 ? old : p1);
 #ifdef ME1_HEAP_BAD_TRACE
-            if (h->n_bad_free != bad0) trace_bad_heap_call(name, p0, p1, h, a);
+            if (h->n_bad_free != bad0) heap_bad_note(notes,name,p0,p1,h,a,2);
 #endif
         }
         *ret = np;
@@ -223,7 +229,7 @@ static int lift_heap_dispatch_locked(const char *name, const uint64_t *a, uint64
     }
     if (!strcmp(op, "PosixMemalign")) {                         /* (msp, void **out, align, size) */
         uint64_t pp = lift_heap_memalign(heap(), p1, p2);
-        if (p0 && p0 + 8 <= LIFT_GUEST_SIZE) *(uint64_t *)(void *)(guest + p0) = pp;
+        if(p0 && p0<LIFT_GUEST_SIZE && 8<=LIFT_GUEST_SIZE-p0){notes->out_address=p0;notes->out_value=pp;}
         *ret = pp ? 0 : 12;                                     /* ENOMEM */
         return 1;
     }
@@ -330,57 +336,70 @@ uint64_t lift_heap_top(void) {
  return __atomic_load_n(&g_published_top,__ATOMIC_ACQUIRE);
 }
 
-uint64_t lift_fast_heap_malloc(uint8_t *base, uint64_t n, uint64_t unused1, uint64_t unused2) {
+static void heap_enter(void){
+#ifdef LIFT_GUEST_STORE_LEASE
+ lift_heap_gate_enter(&g_heap_gate,&g_heap_lock);
+#else
  lift_mutex_lock(&g_heap_lock);
- uint64_t result=lift_fast_heap_malloc_locked(base,n,unused1,unused2);
- __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
- lift_mutex_unlock(&g_heap_lock);
- return result;
+#endif
 }
-
-uint64_t lift_fast_heap_free(uint8_t *base, uint64_t p, uint64_t unused1, uint64_t unused2) {
- HeapNotifications notes={0};
- lift_mutex_lock(&g_heap_lock);
- uint64_t result=lift_fast_heap_free_locked(base,p,unused1,unused2,&notes);
- __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
+static void heap_leave(void){
+#ifdef LIFT_GUEST_STORE_LEASE
+ lift_heap_gate_leave(&g_heap_gate,&g_heap_lock);
+#else
  lift_mutex_unlock(&g_heap_lock);
- heap_notify_flush(&notes);
- return result;
+#endif
 }
-
-int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
- HeapNotifications notes={0};
- lift_mutex_lock(&g_heap_lock);
- int result=lift_heap_dispatch_locked(name,a,ret,&notes);
- __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
- lift_mutex_unlock(&g_heap_lock);
- heap_notify_flush(&notes);
- return result;
+static int heap_name_known(const char *name){
+ if(!name)return 0;
+ if(!strncmp(name,"sceLibcMspace",13)){
+  const char *op=name+13;
+  return !strcmp(op,"Malloc")||!strcmp(op,"Free")||!strcmp(op,"Calloc")||!strcmp(op,"Realloc")||!strcmp(op,"Memalign")||!strcmp(op,"Reallocalign")||!strcmp(op,"PosixMemalign")||!strcmp(op,"MallocUsableSize");
+ }
+ return !strcmp(name,"malloc")||!strcmp(name,"free")||!strcmp(name,"calloc")||!strcmp(name,"realloc")||!strcmp(name,"memalign")||!strcmp(name,"aligned_alloc")||!strcmp(name,"malloc_usable_size");
 }
-
-void lift_heap_observe(const char *name, const uint64_t *a, uint64_t ret) {
- lift_mutex_lock(&g_heap_lock);
- lift_heap_observe_locked(name,a,ret);
- lift_mutex_unlock(&g_heap_lock);
-
+static uint64_t heap_access_begin(int serves){
+#ifdef LIFT_GUEST_STORE_LEASE
+ if(serves){LiftHeap *h=heap();return lift_guest_write_begin(h->base,h->end-h->base);}
+#else
+ (void)serves;
+#endif
+ return 0;
 }
-
-uint64_t lift_fast_heap_realloc(uint8_t *base,uint64_t a,uint64_t b,uint64_t unused) {
- HeapNotifications notes={0};
- lift_mutex_lock(&g_heap_lock);
- uint64_t result=lift_fast_heap_realloc_locked(base,a,b,unused,&notes);
- __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
- lift_mutex_unlock(&g_heap_lock);
- heap_notify_flush(&notes);
- return result;
+static void heap_finish(uint64_t token,const HeapNotifications *notes){
+ lift_guest_write_end(token);
+ /* Keep domain ownership until the caller's separate output is published. */
+ heap_outputs_publish(notes);
+ __atomic_store_n(&g_published_top,g_ready?g_heap.top:0,__ATOMIC_RELEASE);
+ heap_leave();heap_bad_flush(notes);heap_notify_flush(notes);
 }
-
-uint64_t lift_fast_heap_calloc(uint8_t *base,uint64_t a,uint64_t b,uint64_t unused) {
- HeapNotifications notes={0};
- lift_mutex_lock(&g_heap_lock);
- uint64_t result=lift_fast_heap_calloc_locked(base,a,b,unused,&notes);
- __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
- lift_mutex_unlock(&g_heap_lock);
- heap_notify_flush(&notes);
- return result;
+uint64_t lift_fast_heap_malloc(uint8_t *base,uint64_t n,uint64_t unused1,uint64_t unused2){
+ HeapNotifications notes={0};heap_enter();
+ uint64_t token=heap_access_begin(base==guest&&g_ready&&lift_heap_enabled&&!lift_heap_stats_on&&!g_heap_zero);
+ uint64_t result=lift_fast_heap_malloc_locked(base,n,unused1,unused2);heap_finish(token,&notes);return result;
+}
+uint64_t lift_fast_heap_free(uint8_t *base,uint64_t p,uint64_t unused1,uint64_t unused2){
+ HeapNotifications notes={0};heap_enter();
+ uint64_t token=heap_access_begin(base==guest&&g_ready&&lift_heap_enabled&&!lift_heap_stats_on);
+ uint64_t result=lift_fast_heap_free_locked(base,p,unused1,unused2,&notes);heap_finish(token,&notes);return result;
+}
+int lift_heap_dispatch(const char *name,const uint64_t *a,uint64_t *ret){
+ /* The outer dispatcher probes this provider for unrelated HLE families too. */
+ if(!heap_name_known(name))return 0;
+ HeapNotifications notes={0};heap_enter();
+ uint64_t token=heap_access_begin(lift_heap_enabled&&heap_name_known(name));
+ int result=lift_heap_dispatch_locked(name,a,ret,&notes);heap_finish(token,&notes);return result;
+}
+void lift_heap_observe(const char *name,const uint64_t *a,uint64_t ret){
+ heap_enter();lift_heap_observe_locked(name,a,ret);heap_leave();
+}
+uint64_t lift_fast_heap_realloc(uint8_t *base,uint64_t p,uint64_t n,uint64_t unused){
+ HeapNotifications notes={0};heap_enter();
+ uint64_t token=heap_access_begin(base==guest&&g_ready&&lift_heap_enabled&&!lift_heap_stats_on);
+ uint64_t result=lift_fast_heap_realloc_locked(base,p,n,unused,&notes);heap_finish(token,&notes);return result;
+}
+uint64_t lift_fast_heap_calloc(uint8_t *base,uint64_t n,uint64_t size,uint64_t unused){
+ HeapNotifications notes={0};heap_enter();
+ uint64_t token=heap_access_begin(base==guest&&g_ready&&lift_heap_enabled&&!lift_heap_stats_on);
+ uint64_t result=lift_fast_heap_calloc_locked(base,n,size,unused,&notes);heap_finish(token,&notes);return result;
 }
