@@ -18,6 +18,7 @@ policy=s[a+len('#ifdef __SWITCH__'):b]
 base='#include \"lift_affinity_policy.h\"\n'+(r/'tests/e1_b5/affinity.c').read_text().replace('int main(){','int b5_affinity_main(){')
 fixture=r"""
 static uint32_t native_core_mask,native_core_next;
+static uint64_t native_authorized_mask;
 static int native_enabled=1, bad_tid,readback_mismatch;
 #define NATIVE_STACK_SIZE (4u*1024u*1024u)
 Result svcGetThreadId(u64 *out,Handle h){assert(h==CUR_THREAD_HANDLE);*out=bad_tid?0:123;return 0;}
@@ -34,11 +35,11 @@ int main(void){
   int jumped=setjmp(fatal_jump);if(!jumped)policy();
   assert(!!jumped==!expected);assert(native_core_mask==expected);
   if(expected){
-   int first=__builtin_ctz(expected);mask=1ull<<first;mask_calls=0;
+   int first=__builtin_ctz(expected);mask=CORES==4?allowed:1ull<<first;mask_calls=0;
    assert(!native_verify_affinity(-1,first,0));
    mask=expected^(1ull<<first);if(!mask)mask=2ull<<first;mask_calls=0;
    assert(native_verify_affinity(0,first,9));
-   mask=1ull<<first;bad_tid=1;assert(native_verify_affinity(0,first,9));bad_tid=0;
+   mask=CORES==4?allowed:1ull<<first;bad_tid=1;assert(native_verify_affinity(0,first,9));bad_tid=0;
    fail_after=8;mask_calls=1;assert(native_verify_affinity(0,first,9));fail_after=0;
   }
  }

@@ -45,8 +45,7 @@ int lift_2c0_profile_available(void) {
   const Lift2c0Record *r=&records.roles[i];
   if(r->valid && r->set_rc==LIFT_2C0_PROFILE_UNAVAILABLE) {ready=0;break;}
   if(!r->valid || r->info_rc || r->before_rc || r->priority_rc || r->set_rc ||
-     r->after_rc || r->after!=r->chosen || !r->chosen ||
-     r->core_now!=__builtin_ctzll(r->chosen))ready=-1;
+     r->after_rc || !lift_affinity_binding_valid(r->process,r->chosen,r->after,r->ideal,r->core_now))ready=-1;
  }
  UNLOCK();return ready;
 }
@@ -70,7 +69,7 @@ void lift_2c0_bind_role(Lift2c0Role role){
  r.chosen=role==LIFT_2C0_GUEST?g:(rest?(rest & (0-rest)):g);
 #endif
  r.set_rc=(R_SUCCEEDED(r.info_rc)&&r.chosen)
-  ?svcSetThreadCoreMask(CUR_THREAD_HANDLE,__builtin_ctzll(r.chosen),r.chosen)
+  ?svcSetThreadCoreMask(CUR_THREAD_HANDLE,__builtin_ctzll(r.chosen),lift_affinity_requested(r.process,r.chosen))
   :(r.info_rc?r.info_rc:1);
 #ifdef LIFT_T73_SIX_CORE
  if(R_SUCCEEDED(r.info_rc) && !r.chosen)r.set_rc=LIFT_2C0_PROFILE_UNAVAILABLE;
@@ -83,8 +82,8 @@ void lift_2c0_bind_role(Lift2c0Role role){
 #if defined(LIFT_T61_SERVICE_CORE_ORDINAL) || defined(LIFT_T73_SIX_CORE)
  /* A failed or downgraded service binding invalidates a comparison, too. */
  int fatal=R_FAILED(r.info_rc)||R_FAILED(r.before_rc)||R_FAILED(r.priority_rc)||
-           R_FAILED(r.set_rc)||R_FAILED(r.after_rc)||!r.chosen||r.after!=r.chosen||
-           r.core_now!=__builtin_ctzll(r.chosen);
+           R_FAILED(r.set_rc)||R_FAILED(r.after_rc)||
+           !lift_affinity_binding_valid(r.process,r.chosen,r.after,r.ideal,r.core_now);
 #else
  int fatal=role==LIFT_2C0_GUEST&&(R_FAILED(r.set_rc)||R_FAILED(r.after_rc)||r.after!=r.chosen);
 #endif

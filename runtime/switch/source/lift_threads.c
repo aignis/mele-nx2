@@ -95,6 +95,7 @@ static int g_started, g_main_state = TH_RUNNING;
 static int native_enabled;
 #ifdef __SWITCH__
 static uint32_t native_core_mask,native_core_next;
+static uint64_t native_authorized_mask;
 /* Effective process rights, never physical core counts or PS4 affinity metadata. */
 static uint32_t native_select_mask(uint64_t allowed, unsigned count) {
  if(!allowed || allowed>UINT32_MAX)return 0;
@@ -105,8 +106,10 @@ static uint32_t native_select_mask(uint64_t allowed, unsigned count) {
 static int native_verify_affinity(int slot,int core,uint64_t generation) {
  s32 ideal=-1;u64 applied=0,tid=0;Result rc=svcGetThreadCoreMask(&ideal,&applied,CUR_THREAD_HANDLE);
  Result trc=svcGetThreadId(&tid,CUR_THREAD_HANDLE);int cpu=svcGetCurrentProcessorNumber();
- fprintf(stderr,"LIFT_NATIVE_AFFINITY slot=%d generation=%llu tid=%llu requested=0x%llx applied=0x%llx ideal=%d cpu=%d query=0x%x tid_rc=0x%x\n",slot,(unsigned long long)generation,(unsigned long long)tid,core>=0?1ull<<core:0,(unsigned long long)applied,ideal,cpu,rc,trc);
- return rc || trc || !tid || core<0 || applied!=(1ull<<core) || cpu!=core ? -1:0;
+ uint64_t preferred=core>=0 && core<64?1ull<<core:0;
+ uint64_t requested=lift_affinity_requested(native_authorized_mask,preferred);
+ fprintf(stderr,"LIFT_NATIVE_AFFINITY slot=%d generation=%llu tid=%llu requested=0x%llx applied=0x%llx ideal=%d cpu=%d query=0x%x tid_rc=0x%x\n",slot,(unsigned long long)generation,(unsigned long long)tid,(unsigned long long)requested,(unsigned long long)applied,ideal,cpu,rc,trc);
+ return rc || trc || !tid || !lift_affinity_binding_valid(native_authorized_mask,preferred,applied,ideal,cpu) ? -1:0;
 }
 #endif
 static _Thread_local unsigned native_backoff_rounds,native_yield_rounds,native_time_ticks;
@@ -335,6 +338,7 @@ void me1_threads_init(uint64_t tls_base) {
 #ifdef __SWITCH__
     if(native_enabled) {
         u64 mask=0;Result rc=svcGetInfo(&mask,InfoType_CoreMask,CUR_PROCESS_HANDLE,0);
+        native_authorized_mask=rc?0:mask;
         unsigned cores=1;
 #ifdef LIFT_NATIVE_2CORE
         cores=2;
@@ -739,10 +743,10 @@ int me1_thread_launch(int idx) {
  t->native_core=pref;
  Result rc=pref<0?1:threadCreate(&t->os_thread,native_entry_body,t,NULL,NATIVE_STACK_SIZE,0x2c,pref);
  int created=!rc;
- if(!rc)rc=svcSetThreadCoreMask(t->os_thread.handle,pref,1ull<<pref);
+ if(!rc)rc=svcSetThreadCoreMask(t->os_thread.handle,pref,lift_affinity_requested(native_authorized_mask,1ull<<pref));
  if(!rc)rc=threadStart(&t->os_thread);
  if(rc && created)threadClose(&t->os_thread);
- fprintf(stderr,"LIFT_NATIVE_LAUNCH slot=%d generation=%llu core=%d mask=0x%llx rc=0x%x created=%d\n",idx,(unsigned long long)t->generation,pref,pref<0?0:1ull<<pref,rc,created);
+ fprintf(stderr,"LIFT_NATIVE_LAUNCH slot=%d generation=%llu core=%d mask=0x%llx rc=0x%x created=%d\n",idx,(unsigned long long)t->generation,pref,(unsigned long long)(pref<0?0:lift_affinity_requested(native_authorized_mask,1ull<<pref)),rc,created);
 #else
  pthread_attr_t attr;int rc=pthread_attr_init(&attr);
  if(!rc){rc=pthread_attr_setstacksize(&attr,NATIVE_STACK_SIZE);if(!rc)rc=pthread_create(&t->os_thread,&attr,native_pthread_entry,t);pthread_attr_destroy(&attr);}
