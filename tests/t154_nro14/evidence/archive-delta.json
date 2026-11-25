@@ -1,0 +1,12 @@
+{
+  "changed": [
+    "platform.o",
+    "src__video_core__buffer_cache__buffer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o",
+    "src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o",
+    "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o"
+  ],
+  "inherited": 179,
+  "members": 185
+}
