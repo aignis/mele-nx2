@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "t196_buffer_diag.h"
+#include "t198_prealloc_drain.h"
 #include "../../../runtime/switch/source/lift_session.h"
 #include <atomic>
 #include <cstdio>
@@ -87,4 +88,15 @@ extern "C" void t196_vma_end(int32_t result) {
  (unsigned long long)request_size,int(result),(unsigned long long)driver_calls,unsigned(allocate_real!=nullptr),total_rc,used_rc,unsigned(available),
  (unsigned long long)total,(unsigned long long)used,(unsigned long long)(available?total-used:0));
  record("vma_failure",fields,true);
+}
+
+extern "C" void t198_drain_record(uint64_t cpu,uint64_t gpu_before,uint64_t gpu_after,
+ unsigned enabled,unsigned skipped,T198::Snapshot before,T198::Snapshot after) {
+ char fields[768]; snprintf(fields,sizeof fields,
+ "cpu_tick=%llu known_gpu_before=%llu known_gpu_after=%llu enabled=%u callback_skip=%u live_before=%llu live_after=%llu peak_driver_bytes=%llu returned_before=%llu returned_after=%llu returned_delta=%llu tracking_errors=%llu free_intercept_available=%u",
+ (unsigned long long)cpu,(unsigned long long)gpu_before,(unsigned long long)gpu_after,enabled,skipped,
+ (unsigned long long)before.live,(unsigned long long)after.live,(unsigned long long)after.peak,
+ (unsigned long long)before.returned,(unsigned long long)after.returned,
+ (unsigned long long)(after.returned-before.returned),(unsigned long long)after.errors,unsigned(T198::real_free!=nullptr));
+ record("prealloc_drain",fields);
 }
