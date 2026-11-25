@@ -1,0 +1,169 @@
+{
+  "task": "T210",
+  "base": "313d3753",
+  "controls": {
+    "base": "313d3753",
+    "scope": "actual unmodified writer prefix and19 headers; paused memcpy model; not a Vulkan eviction test",
+    "results": {
+      "two_writers_active_queue_empty": true,
+      "one_completion_drained_other_active": true,
+      "post_copy_notifications": 2,
+      "final_content_integrity": true,
+      "mapped_interval_has_no_lifetime_identity": true,
+      "session_only_changes_on_open": true,
+      "safe_eviction_enabled": false,
+      "reclaimed_bytes": 0
+    },
+    "inputs": {
+      "/home/icasula/e1-t210-clean-eviction/runtime/switch/source/lift_fast_libc.c": "8c401aca06973b7f87dda4cffbf2f0891d2786c86dec401f4c342ae8b1168ca1",
+      "/home/icasula/e1-t210-clean-eviction/runtime/switch/source/lift_videocore_invalidate.h": "7b69a42b3fc9a4cd926f7c1cbc37f43dc68cd12e52e5e06b53888fe663d2bc45",
+      "/home/icasula/e1-t210-clean-eviction/renderer/switch_videocore/include/t8_invalidation_queue.h": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8",
+      "/home/icasula/e1-t210-clean-eviction/renderer/switch_videocore/include/t8_guest_memory.h": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+      "/home/icasula/e3-t5-f952-20261123/upstream/src/common/slot_vector.h": "42f48c2061a1be895173b742876a2bdcf1a40a86c00a329e48079dc7f60a3553"
+    },
+    "slot_aba": {
+      "same_slot_address_size_different_lifetime": true,
+      "scope": "actual SlotVector, modeled payload; no live cache bug claimed"
+    },
+    "executable_sha256": "32820c02000bc6b4e1f281f909e1a7e6d91dfe204b6c47149bfdd76aef2c0bff"
+  },
+  "audit": {
+    "base": "313d3753",
+    "decision": "NO active clean-buffer eviction candidate",
+    "binary": {
+      "path": "/home/icasula/e2-t200-nro19/runtime/switch/build-19-ME1-18-buffer-memory-reference/19-ME1-18-buffer-memory-reference-nx2.elf",
+      "sha256": "36dbe3c48fb146c5d5bb2e103ccf31bd623fd7dd9170ec86b68671736a8076e1",
+      "copy_before_invalidation": true,
+      "calls": [
+        [
+          26,
+          "9e0d18c:\t941f3ccd \tbl\ta5dc4c0 <memcpy>"
+        ],
+        [
+          50,
+          "9e0d1ec:\t9406f89d \tbl\t9fcb460 <lift_vc_invalidate_memory>"
+        ]
+      ]
+    },
+    "sources": {
+      "writer": {
+        "path": "/home/icasula/e1-t210-clean-eviction/runtime/switch/source/lift_fast_libc.c",
+        "sha256": "8c401aca06973b7f87dda4cffbf2f0891d2786c86dec401f4c342ae8b1168ca1",
+        "line": 16,
+        "excerpt": "uint64_t lift_fast_memcpy(uint8_t *guest, uint64_t dst, uint64_t src, uint64_t n) {\n    if (!fast_gok(dst,n) || !fast_gok(src,n)) return 0;\n    memmove(guest+dst,guest+src,(size_t)n); lift_vc_invalidate_checked(dst,n); return dst;\n}"
+      },
+      "hle_depth": {
+        "path": "/home/icasula/e1-t210-clean-eviction/runtime/switch/source/lift_threads.c",
+        "sha256": "b8387c304f3a5ef18bf25702a3862dc4d0e99c05dcea1786a57d8e7994a00eb3",
+        "line": 211,
+        "excerpt": "static _Thread_local unsigned g_hle_depth[THREAD_MAX + 1];\nvoid lift_hle_enter(void) { native_progress(\"hle\");if(lift_preemptive_mode){native_backoff_rounds=0;lift_native_spin_left=64;} int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }\nvoid lift_hle_leave(void) {\n int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1;\n if(s>=0 && s<=THREAD_MAX) {\n  unsigned n=__atomic_load_n(&g_hle_depth[s],__ATOMIC_RELAXED);\n  while(n && !__atomic_compare_exchange_n(&g_hle_depth[s],&n,n-1,0,__ATOMIC_RELAXED,__ATOMIC_RELAXED)) {}\n }\n}\nvoid lift_quota_tick(void) {\n    if (lift_preemptive_mode) return;\n    if (__builtin_expect(lift_quota_left > 1u, 1)) { lift_quota_left--; return; }\n    lift_quota_left = lift_yield_quota ? lift_yield_quota : 0xffffffffu;"
+      },
+      "notifications": {
+        "path": "/home/icasula/e1-t210-clean-eviction/renderer/switch_videocore/include/t8_invalidation_queue.h",
+        "sha256": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8",
+        "line": 15,
+        "excerpt": " Attempt Push(uint64_t addr,uint64_t size) {\n  std::lock_guard lock(mutex);\n  if(!accepting)return {State::Closed,session};\n  if(!size)return {State::Accepted,session};\n  if(addr<lower || addr>upper || size>upper-addr){failed=true;return {State::Invalid,session};}\n  Range r{addr,addr+size};\n  if(pending.count) {\n   auto& tail=pending.ranges[pending.count-1];\n   // Only merge connected ranges: NEVER synthesize an unrequested gap.\n   if(r.begin<=tail.end && tail.begin<=r.end) {tail={std::min(tail.begin,r.begin),std::max(tail.end,r.end)};return {State::Accepted,session};}\n  }\n  if(pending.count==pending.ranges.size())return {State::Full,session};\n  pending.ranges[pending.count++]=r;return {State::Accepted,session};\n }\n Batch Take(bool close=false) {std::lock_guard lock(mutex);auto out=pending;out.failed=failed;pending={};if(close)accepting=false;return out;}\n bool Current(uint64_t id) {std::lock_guard lock(mutex);return accepting && session==id;}"
+      },
+      "session": {
+        "path": "/home/icasula/e1-t210-clean-eviction/renderer/switch_videocore/include/t8_invalidation_queue.h",
+        "sha256": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8",
+        "line": 14,
+        "excerpt": " void Open(uint64_t lo,uint64_t hi) { std::lock_guard lock(mutex); pending={}; lower=lo;upper=hi; accepting=true;failed=false;++session; }"
+      },
+      "mapped": {
+        "path": "/home/icasula/e1-t210-clean-eviction/renderer/switch_videocore/include/t8_guest_memory.h",
+        "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b",
+        "line": 17,
+        "excerpt": "inline bool Mapped(std::uint64_t a,std::uint64_t n){\n if(a>guest_size || n>guest_size-a)return false;\n for(auto r:mapped)if(r.begin<=a && a+n<=r.end)return true;\n return false;\n}"
+      },
+      "arena_mapping": {
+        "path": "/home/icasula/e1-t210-clean-eviction/renderer/switch_videocore/abi/backend.cpp",
+        "sha256": "616188863bb0df698b7267f928779746930084873d75f815e4f65a7cd3e79d64",
+        "line": 264,
+        "excerpt": "  T8::mapped={{Core::MemoryManager::ManagedMinimum,guest_size}};T8::captured.clear();"
+      },
+      "slot_id": {
+        "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/common/slot_vector.h",
+        "sha256": "42f48c2061a1be895173b742876a2bdcf1a40a86c00a329e48079dc7f60a3553",
+        "line": 14,
+        "excerpt": "struct SlotId {\n    static constexpr u32 INVALID_INDEX = std::numeric_limits<u32>::max();\n\n    SlotId() noexcept = default;\n    constexpr SlotId(u32 index) noexcept : index(index) {}\n\n    constexpr auto operator<=>(const SlotId&) const noexcept = default;\n\n    constexpr explicit operator bool() const noexcept {\n        return index != INVALID_INDEX;\n    }\n\n    u32 index = INVALID_INDEX;"
+      },
+      "cpu_flags": {
+        "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/buffer_cache/memory_tracker.h",
+        "sha256": "dc9b27baee79fc3544f71684c118989d5df4899d8c78741cfa649a5638abdecc",
+        "line": 30,
+        "excerpt": "    bool IsRegionCpuModified(VAddr query_cpu_addr, u64 query_size) noexcept {\n        return IteratePages<true>(\n            query_cpu_addr, query_size, [](RegionManager* manager, u64 offset, size_t size) {\n                std::scoped_lock lk{manager->lock};\n                return manager->template IsRegionModified<Type::CPU>(offset, size);\n            });\n    }\n\n    /// Returns true if a region has been modified from the GPU"
+      },
+      "gpu_flags": {
+        "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/buffer_cache/memory_tracker.h",
+        "sha256": "dc9b27baee79fc3544f71684c118989d5df4899d8c78741cfa649a5638abdecc",
+        "line": 39,
+        "excerpt": "    bool IsRegionGpuModified(VAddr query_cpu_addr, u64 query_size) noexcept {\n        return IteratePages<false>(\n            query_cpu_addr, query_size, [](RegionManager* manager, u64 offset, size_t size) {\n                std::scoped_lock lk{manager->lock};\n                return manager->template IsRegionModified<Type::GPU>(offset, size);\n            });\n    }\n\n    /// Mark region as CPU modified, notifying the device_tracker about this change"
+      },
+      "delete": {
+        "path": "/home/icasula/e2-t200-nro19/out/t200/library/overlay/src/video_core/buffer_cache/buffer_cache.cpp",
+        "sha256": "a74cfa216c058b6e4f83c6712e643a8f11917b6a86404d3246a9509ec16a92fb",
+        "line": 943,
+        "excerpt": "void BufferCache::DeleteBuffer(BufferId buffer_id) {\n    Buffer& buffer = slot_buffers[buffer_id];\n    Unregister(buffer_id);\n    const auto bytes = buffer.SizeBytes();\n    const auto address = buffer.CpuAddr();\n    const auto retirement = scheduler.CurrentTick();\n    t196_lifetime(\"retire\", buffer_id.index, address, bytes, retirement,\n                   scheduler.GetMasterSemaphore()->KnownGpuTick(), retirement);\n    scheduler.DeferOperation([this, buffer_id, bytes, address, retirement] {\n        slot_buffers.erase(buffer_id);\n        t196_lifetime(\"destroy\", buffer_id.index, address, bytes, scheduler.CurrentTick(),\n                       scheduler.GetMasterSemaphore()->KnownGpuTick(), retirement);\n    });\n    buffer.is_deleted = true;\n}"
+      },
+      "unregister": {
+        "path": "/home/icasula/e2-t200-nro19/out/t200/library/overlay/src/video_core/buffer_cache/buffer_cache.cpp",
+        "sha256": "a74cfa216c058b6e4f83c6712e643a8f11917b6a86404d3246a9509ec16a92fb",
+        "line": 677,
+        "excerpt": "    } else {\n        total_used_memory -= Common::AlignUp(size, CACHING_PAGESIZE);\n        lru_cache.Free(buffer.LRUId());\n        const u64 offset = bda_pagetable_buffer.Offset(page_begin * sizeof(vk::DeviceAddress));\n        bda_pagetable_buffer.Fill(offset, size_pages * sizeof(vk::DeviceAddress), 0);\n        buffer_ranges.Subtract(buffer.CpuAddr(), buffer.SizeBytes());\n    }"
+      },
+      "synchronize": {
+        "path": "/home/icasula/e2-t200-nro19/out/t200/library/overlay/src/video_core/buffer_cache/buffer_cache.cpp",
+        "sha256": "a74cfa216c058b6e4f83c6712e643a8f11917b6a86404d3246a9509ec16a92fb",
+        "line": 686,
+        "excerpt": "bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size, bool is_written,\n                                    bool is_texel_buffer) {\n    if (dirty_scanner) {\n        dirty_scanner->Scan(device_addr, size);\n    }\n    boost::container::small_vector<vk::BufferCopy, 4> copies;\n    size_t total_size_bytes = 0;\n    VAddr buffer_start = buffer.CpuAddr();\n    vk::Buffer src_buffer = VK_NULL_HANDLE;\n    memory_tracker->ForEachUploadRange(\n        device_addr, size, is_written,\n        [&](u64 device_addr_out, u64 range_size) {\n            copies.emplace_back(total_size_bytes, device_addr_out - buffer_start, range_size);\n            total_size_bytes += range_size;\n        },\n        [&] { src_buffer = UploadCopies(buffer, copies, total_size_bytes); });\n"
+      },
+      "deferred": {
+        "path": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_scheduler.h",
+        "sha256": "8b61abb6647d8b4378799a57a0294e8c9d0b89c72ebac76ba75a6e0c2e43079c",
+        "line": 412,
+        "excerpt": "    void DeferOperation(Common::UniqueFunction<void>&& func) {\n        std::unique_lock lk(pending_ops_mutex);\n        pending_ops.emplace(std::move(func), CurrentTick());\n    }"
+      },
+      "pending": {
+        "path": "/home/icasula/e2-t180-nro18/out/t180/overlay/src/video_core/renderer_vulkan/vk_scheduler.cpp",
+        "sha256": "d6cc57ec46e20ba12568066d3b65ea4ad5493c2eb2eacf5f0e7502085db4047a",
+        "line": 124,
+        "excerpt": "void Scheduler::PopPendingOperations() {\n    std::unique_lock lk(pending_ops_mutex);\n    master_semaphore.Refresh();\n    while (!pending_ops.empty() && master_semaphore.IsFree(pending_ops.front().gpu_tick)) {\n        pending_ops.front().callback();\n        pending_ops.pop();\n    }\n}\n"
+      }
+    },
+    "guarantees_present": [
+      "BufferCache mutation is GPU command-processor owned; no new collector thread should mutate its tables.",
+      "DeleteBuffer unregisters BDA and ranges before deferring slot destruction to the current GPU tick.",
+      "Scheduler PopPendingOperations refreshes the master semaphore and runs callbacks only for completed ticks.",
+      "CPU/GPU dirty flags have tracker-local locks. These protect metadata; they do not exclude guest stores."
+    ],
+    "guarantees_missing": [
+      "No range writer admission/exclusion protocol visible before the first guest/HLE store; notifications follow the copy. Empty queue, a clean dirty flag, barriers or hash equality cannot establish no active writer.",
+      "lift_hle_enter uses thread-local depth and progress accounting, not a collector-visible exclusion lease.",
+      "NRO Mapped describes the contiguous arena, not logical mapping lifetime or permissions. The runtime unmap completion is a post-operation invalidation, not an allocation generation.",
+      "SlotId is only an index. A saved ID/address/size tuple can match a replacement slot after destruction; add a lifetime nonce or pin against slot reuse.",
+      "CP FIFO ownership alone does not park guest writers or CPU services; api_mutex is not acquired around their memory stores."
+    ],
+    "conditions_before_any_future_candidate": [
+      "Either implement fully covered range write/lifetime leases or establish a real all-producer quiescent boundary. Coverage must include lifted scalar/vector/atomic stores, HLE, IO and callback writers, not just fast libc.",
+      "Acquire candidate admission and revalidate generation, slot, address, size, mapping and CPU/GPU dirty flags without a TOCTOU window. Exclude required/expanded merge union, current bindings and DMA/BDA users.",
+      "Preserve GPU-authoritative data by refusing GPU-modified candidates. Any writeback design needs separate ordering with CPU writers and unmap/reuse.",
+      "Reset CPU modification tracking/dirty-scanner state so the next newly allocated GPU buffer reloads guest RAM; deleting the buffer alone does not create an upload.",
+      "Remove current bindings/BDA/tracking only on CP, fence the last use INCLUDING unsubmitted commands and removal commands, then destroy. Never wait with a lease that a GPU/guest callback needs.",
+      "Do not count total_used_memory decrement or deferred logical retirement as physical recovery; measure allocator release/vkFreeMemory after the completion signal.",
+      "Before console: run covered and uncovered writer negative controls, map/slot ABA, GPU-dirty exclusion, stalled-GPU last-use, deterministic content reload, and physical allocated/pending/freed accounting under reduced budget."
+    ],
+    "scope": "Read-only proof of missing preconditions and deterministic negative controls, not proof of an observed19 corruption. No buffers evicted; zero bytes reclaimed; no new NRO.",
+    "handoff": "/home/icasula/e1-t210-evidence/shader-handoff.json",
+    "delivery": {
+      "build_id": "925f1b55c37b45eb9f3afded4ebe4031",
+      "nro_sha256": "ab1a6b0547990adbb3fc26eeaa1289d21c95e9b3be84e313b91effac7ec9b8d2",
+      "manifest_sha256": "2e4bb24e1c74d1ceddaa942fa332fb6cdc2ec5ffc98e9b13b587792f0917b8d4"
+    }
+  },
+  "reproduction": [
+    "python3 tests/t210_clean_eviction/run.py --out /absolute/new-control --upstream /home/icasula/e3-t5-f952-20261123/upstream",
+    "python3 tests/t210_clean_eviction/audit.py --upstream /home/icasula/e3-t5-f952-20261123/upstream --overlay /home/icasula/e2-t200-nro19/out/t200/library/overlay --scheduler /home/icasula/e2-t180-nro18/out/t180/overlay --elf /home/icasula/e2-t200-nro19/runtime/switch/build-19-ME1-18-buffer-memory-reference/19-ME1-18-buffer-memory-reference-nx2.elf --delivery /home/icasula/e2-t200-nro19/dist/19-ME1-18-buffer-memory-reference.delivery.json --out /absolute/new-audit"
+  ],
+  "handoff": "tests/t210_clean_eviction/shader-handoff.json"
+}

@@ -1,0 +1,172 @@
+{
+  "task": "T210 handoff for E4/T211",
+  "source_commit": "c53bcdee7720d5852910452137da1a18bcdcbf8a",
+  "tool_worktree": "/home/icasula/e1-t203-shader-prep",
+  "readme_scope": {
+    "README.md": "Historical compile-only figure 62283/62483 hash-length pairs; opcode support chart is a different metric. Does not prove visual correctness or NRO import.",
+    "docs/shader_audit.md": "Historical synthetic audit, sampled validation. T203 adds content deduplication/provenance and validates every successful module.",
+    "tools/shader_audit/offline.md": "T203 commands and limits plus NRO import/telemetry contract."
+  },
+  "tools": [
+    "tools/shader_audit/extract.py",
+    "tools/shader_audit/shader_audit.cpp",
+    "tools/shader_audit/offline.py",
+    "tools/shader_audit/replay_index.py",
+    "tools/shader_audit/CMakeLists.txt",
+    "tools/shader_audit/test_offline.py"
+  ],
+  "containers": [
+    {
+      "path": "/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1/BioGame/CookedOrbis/GlobalShaderCache-Orbis.bin",
+      "size": 740827,
+      "sha256": "a1a6cc4e8d69b1907aa2d864d407245cfb5cee7bc73a0a2844ef07051bed5af7",
+      "counts": {
+        "footers": 335,
+        "recovered": 335
+      }
+    },
+    {
+      "path": "/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1/BioGame/CookedOrbis/RefShaderCache-Orbis.xxx",
+      "size": 227812456,
+      "sha256": "94bd12c97eceaa13a03be9ede0fc3cdb8c3c5f8a8f8058a72940625957b637f8",
+      "counts": {
+        "footers": 69090,
+        "recovered": 69090
+      }
+    }
+  ],
+  "coverage": {
+    "unique": 55076,
+    "stages": {
+      "VS": 1662,
+      "PS": 53400,
+      "CS": 14
+    },
+    "occurrences": 69425,
+    "present": 55072,
+    "absent": 4,
+    "footer_hash_conflicts": 1,
+    "captures": 49,
+    "capture_errors": 0,
+    "replay_unique": 55080,
+    "replay_not_on_disk": 8,
+    "scope": "two Orbis shader caches; capture memory presence does not prove execution"
+  },
+  "translation": {
+    "expected": 55076,
+    "completed": 55076,
+    "translated": 54975,
+    "failed": 101,
+    "missing": 0,
+    "validated": 54975,
+    "valid": 54971,
+    "invalid": 4,
+    "compiler_sha256": "c1f44fc341fbad88642ab3886d4818545409d7d3254b191b842fe4e4dfc93058",
+    "validator_sha256": "20c5998a46f02310f56bf11be238c34d374bb50104b7ccf85bb909f9da883ff9",
+    "inventory_sha256": "d2ef1bbeae283812651f6601f5a3b50f3e2440723049bc58fe53b6939ac8f6a4",
+    "stages": {
+      "PS": {
+        "total": 53400,
+        "translated": 53299
+      },
+      "VS": {
+        "total": 1662,
+        "translated": 1662
+      },
+      "CS": {
+        "total": 14,
+        "translated": 14
+      }
+    }
+  },
+  "witness": {
+    "program": {
+      "i": 1,
+      "type": 0,
+      "stage": "PS",
+      "sha256": "5675eed211eb67786e5c91ab008328a07f7056772fd81d853e5434147549545d",
+      "length": 80,
+      "sources": [
+        {
+          "file_id": 0,
+          "code_offset": 16215,
+          "footer_offset": 16327,
+          "footer_version": 7,
+          "footer_word": 20545,
+          "footer_hash": "00000000ff19d9e9"
+        }
+      ],
+      "present_in_capture_memory": false,
+      "variant_status": "runtime_state_required",
+      "bytecode_aliases": [
+        "00000000ff19d9e9"
+      ],
+      "footer_versions": [
+        7
+      ]
+    },
+    "translation": {
+      "i": 1,
+      "type": 0,
+      "len": 80,
+      "hash": "ff19d9e9",
+      "stage": "PS",
+      "ok": true,
+      "err": "",
+      "log": "en=2 exp=4",
+      "missing": []
+    },
+    "validation": {
+      "ok": true,
+      "diagnostic": "",
+      "sha256": "4b77649b39a3027be7ae1f96f78bb238bf318471cc736d675cd38c14d50035df",
+      "path": "/home/icasula/e1-shader-prep-local/translated-final/batch-0000/spv/1.spv"
+    }
+  },
+  "evidence": {
+    "corpus-v3/inventory.json": {
+      "path": "/home/icasula/e1-shader-prep-local/corpus-v3/inventory.json",
+      "sha256": "d2ef1bbeae283812651f6601f5a3b50f3e2440723049bc58fe53b6939ac8f6a4"
+    },
+    "corpus-v3/shaders.bin": {
+      "path": "/home/icasula/e1-shader-prep-local/corpus-v3/shaders.bin",
+      "sha256": "4f64bdf57abf2a4650154c6a175f54ee5cf4e36c5931db5ef9602fa2412087c5"
+    },
+    "replay-inventory.json": {
+      "path": "/home/icasula/e1-shader-prep-local/replay-inventory.json",
+      "sha256": "a124eba8da23c414e56fa11b3fd12cc4b69101851db9539c52ff12b2f32f6ff5"
+    },
+    "translated-final/summary.json": {
+      "path": "/home/icasula/e1-shader-prep-local/translated-final/summary.json",
+      "sha256": "0b3b127825b91d2125c5b5701bf30d9ca4cc3f096034c0c067a9603507675502"
+    },
+    "translated-final/validation.json": {
+      "path": "/home/icasula/e1-shader-prep-local/translated-final/validation.json",
+      "sha256": "c0ba8fece20aedaf18dad5d25dc040d22833989e63789c2bcedf4fd2dacfcad5"
+    },
+    "translated-final/validated-programs.jsonl": {
+      "path": "/home/icasula/e1-shader-prep-local/translated-final/validated-programs.jsonl",
+      "sha256": "2cf1674007826ec2fb87c076ed5df07a9fb87e0a19fa14ce8508544c8d87d267"
+    },
+    "shader_audit": {
+      "path": "/home/icasula/e1-shader-prep-local/shader_audit",
+      "sha256": "c1f44fc341fbad88642ab3886d4818545409d7d3254b191b842fe4e4dfc93058"
+    },
+    "tool-build/shader_audit": {
+      "path": "/home/icasula/e1-shader-prep-local/tool-build/shader_audit",
+      "sha256": "be4e30b46f878851c39e9f3d90559186b2e61bc9147d5df70e106a7d516bbf97"
+    }
+  },
+  "comparison": "49 ME1FRAME files under out/gnm and out/jobdump; paths and SHA256 in inventory.captures. 55072/55076 disk programs present in capture memory, 4 absent. PM4 conservatively references 100 disk programs; 45 unresolved references in 5 old captures, retained as errors. No claim of full replay execution coverage.",
+  "checks": [
+    "python3 -m unittest discover -s /home/icasula/e1-t203-shader-prep/tools/shader_audit",
+    "cmake --build /home/icasula/e1-shader-prep-local/tool-build -j4",
+    "/home/icasula/e1-shader-prep-local/spirv-tools/usr/bin/spirv-val --target-env vulkan1.3 /home/icasula/e1-shader-prep-local/witness-recheck/spv/1.spv"
+  ],
+  "next_steps": [
+    "Reuse existing inventory and translated-final outputs; no fresh extraction or full batch is needed.",
+    "Investigate 4 invalid CS (IDs 45,47,197,198, zero-length LDS arrays from synthetic state) and 101 PS failures (synthetic export format ZERO); recover real register/resource state before NRO use.",
+    "Implement an adapter for the exact NRO f952 video_core compiler. Import through its existing ShaderMeta/ShaderBinary/PipelineKey serialization with matching profile/compiler versions; standalone C API blobs are not compatible.",
+    "Keep all game containers, per-program inventory and binary/SPIRV local. Publish only tools and aggregate evidence."
+  ]
+}
