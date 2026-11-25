@@ -1,16 +1,28 @@
 {
-  "status": "PREPARATION_TESTED_INPUTS_REQUIRED",
+  "status": "PASS_PREPARED_COMPARISON_NOT_FTP",
   "base": "ad4b4a71f0f16dbad3252dcfc5f277a14500013a",
   "task": "T61",
   "model_service_ordinals": [
     1,
     2
   ],
-  "definitive_profiles": null,
-  "missing_inputs": [
-    "T33 exact effective-mask evidence path/identity",
-    "09b exact commit/build manifest defining telemetry files"
+  "definitive_profiles": [
+    {
+      "guest_ordinals": [
+        0,
+        1
+      ],
+      "service_ordinal": 1
+    },
+    {
+      "guest_ordinals": [
+        0,
+        1
+      ],
+      "service_ordinal": 2
+    }
   ],
+  "missing_inputs": [],
   "ftp": "BLOCKED_UNTIL_COORDINATION_PASSES_T37",
   "no_nro_built": true,
   "component": {
@@ -20,12 +32,13 @@
       1,
       2
     ],
-    "hardware_profiles_selected": false,
-    "T33_evidence": "REQUIRED_NOT_YET_SUPPLIED",
-    "telemetry_09b_identity": "REQUIRED_NOT_YET_SUPPLIED",
+    "profiles_defined": true,
+    "hardware_affinities_tested": false,
+    "T33_evidence": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/confirmed/t33-rights.json",
+    "telemetry_09b_identity": "/home/icasula/e2-t24-menu-perf/dist/24-ME1-videocore-menu-perf-ref.delivery.json",
     "source": {
       "path": "runtime/switch/source/lift_2c0.c",
-      "sha256": "c7d8b44efd773847adeca5a028e6c5c401a5e7977588893b5a81a49ea505c6e2"
+      "sha256": "7a63da87055a1614222b51823e809794f00496f13263b89587868f3ba8bd157c"
     },
     "unchanged_guest_and_renderer_sources": [
       "runtime/switch/source/lift_threads.c",
@@ -36,8 +49,8 @@
     "sdk_objects": [
       {
         "service_ordinal_model_only": 1,
-        "object": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/component/switch-policy-1.o",
-        "sha256": "23d2f2ea2d34f38a7fd8aa48b68f2bb259535368d70c923d166114de27110bfa",
+        "object": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/confirmed/component-final/switch-policy-1.o",
+        "sha256": "42fad8e76d8b5c0031ad6112459f58a2016d43938a22730e02354482e247b719",
         "command": [
           "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
           "-O2",
@@ -53,13 +66,13 @@
           "-c",
           "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
           "-o",
-          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/component/switch-policy-1.o"
+          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/confirmed/component-final/switch-policy-1.o"
         ]
       },
       {
         "service_ordinal_model_only": 2,
-        "object": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/component/switch-policy-2.o",
-        "sha256": "1a21c77c9d35aee7a8ef3bf82d3a0beca9c641d49008868365434be1b5b7ee6b",
+        "object": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/confirmed/component-final/switch-policy-2.o",
+        "sha256": "d322ccf95955f24321a7e11e5308a267568ad0a631668952747e01d4bc6bf574",
         "command": [
           "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
           "-O2",
@@ -75,32 +88,86 @@
           "-c",
           "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
           "-o",
-          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/component/switch-policy-2.o"
+          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/confirmed/component-final/switch-policy-2.o"
         ]
       }
     ],
     "only_compile_flag_delta": "LIFT_T61_SERVICE_CORE_ORDINAL, scoped to lift_2c0.o",
     "all_commands_passed": true,
-    "ftp": "BLOCKED_T37_COORDINATION_RACE",
-    "qemu_scope": "Common exact ad4 CPU/runtime reference, not Horizon placement or renderer/readback validation"
+    "ftp": "BLOCKED_T65_COORDINATION_MUST_PASS_T37_RACE",
+    "qemu_scope": "Common exact ad4 CPU/runtime reference, not Horizon placement or renderer/readback validation",
+    "observed_rights_scope": "T33 selection/readback tests are host SVC models, not Horizon execution. Physical grant is the historical litmus only, not a game performance result."
   },
   "comparison": {
-    "status": "PASS_MODEL_COMPARISON_ONLY",
+    "status": "PASS_PREPARED_COMPARISON_NOT_COMPOSITION",
     "only_component_delta": "service-core ordinal in lift_2c0.o; shared inputs and non-affinity flags equal",
-    "model_only": true,
+    "model_only": false,
     "service_ordinals": [
       1,
       2
     ],
     "common_inputs": {
       "base": "ad4b4a71f0f16dbad3252dcfc5f277a14500013a",
-      "T33_rights": null,
-      "telemetry_09b": null,
+      "T33_rights": {
+        "scope": "T33 selection/readback tests are host SVC models, not Horizon execution. Physical grant is the historical litmus only, not a game performance result.",
+        "component_commit": "ad4b4a71f0f16dbad3252dcfc5f277a14500013a",
+        "component_archive": "/home/icasula/e1-t22-switch-two-core/docs/reports/t22-switch-two-core/component-evidence.tar.gz",
+        "component_archive_sha256": "c3a54d821e12137b64e1a308026d96294a29d5191e9dafe8e91c28bfcabe5573",
+        "path": "/home/icasula/e1-t38-console-input/multicore-litmus.log",
+        "sha256": "d1b087d5d734fba19dfeda1285902733e405150835d7bcb7fd78a5bc4ccdb9b0",
+        "session": "mc-133d1bfcadde5840",
+        "effective_process_mask": 63,
+        "observed_worker_cpus": [
+          0,
+          1
+        ],
+        "third_core_observed": false,
+        "selection_policy": "Query effective process rights at runtime; select third available bit only if granted and verify applied mask/current CPU."
+      },
+      "telemetry_09b": {
+        "commit": "a436870e4f926064f3839e3d16cc28e936230ab9",
+        "integration": "61305f3f6296d7fb89b5074adbe4e08a44e513a3",
+        "manifest": "/home/icasula/e2-t24-menu-perf/dist/24-ME1-videocore-menu-perf-ref.delivery.json",
+        "manifest_sha256": "6d42ac52a7aa4e8ea8ad19250a95cd25310a3bb871225363776da4c7326ffc7d",
+        "build_id": "2841cac88f44499b90d66bc517a44cca",
+        "nro_sha256": "203549e3ca0bc492445873fc52b973dccbc6f7493e2a222d37bdf251c5338ffc",
+        "files": [
+          {
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_session.c",
+            "sha256": "86f42c0bc23bb488170425bcfc9f648e307efbcfd65051dcf2008102866f14a7"
+          },
+          {
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_session.h",
+            "sha256": "25a15a794d4ac08a3993fd5583894962368469b024c7a39c28a7a3b6e85d98a4"
+          },
+          {
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_profile_integration.c",
+            "sha256": "186144c44fe30d2d4ba0f3e8a687c606801cf297629cf90b92c229e8a9021789"
+          },
+          {
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_vc_profile.h",
+            "sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7"
+          },
+          {
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_audio_session.c",
+            "sha256": "655396a358476d982c3229d8c9033a1cd5d6b1e5e5bd3fcd4975966e978436a1"
+          }
+        ],
+        "schema": {
+          "sampler_sha256": "97c5705e1096c84be38958b81106227c65f88c5f2af52c0c029d06deb92508c4",
+          "09b_sampler_identical": true,
+          "09b_attach_connection_identical": true,
+          "native_fd_lock_and_TLS_preserved": true
+        }
+      },
+      "guest_selection": "unchanged ad4 native_select_mask: two lowest effective permitted bits; per-owner readbacks unchanged",
+      "renderer_09b": {
+        "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate09-library-closure/libshadps4_videocore_sw2.a",
+        "sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168",
+        "members": 185,
+        "note": "09 library unchanged; only runtime objects rebuilt"
+      },
       "shared_inputs": [
-        {
-          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
-          "sha256": "c7d8b44efd773847adeca5a028e6c5c401a5e7977588893b5a81a49ea505c6e2"
-        },
         {
           "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_threads.c",
           "sha256": "5aadfb4637388e51b58c6fb7b5724115ea99a3d389e46374e9ab7ce4290695a2"
@@ -110,26 +177,43 @@
           "sha256": "e5ac2c914e1cc691306e1a8a1e657432ea51c0d05a0888ad884ae6fe936b0e07"
         },
         {
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/bare/guest_call.S",
+          "sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32"
+        },
+        {
           "path": "/home/icasula/e2-integration-09-b5-2c0-oom/renderer/switch_videocore/abi/backend.cpp",
           "sha256": "41806450a27ef29ec45f783a01d5f9006051bd0307e17cb52bef4009ff8f87f2"
         },
         {
           "path": "/home/icasula/e2-integration-09-b5-2c0-oom/docs/reports/t22-switch-two-core/corpus.json",
           "sha256": "78c26f6b137d72cbe755732eae847b52dfa078aed81d0d6c4a28f29f1b858841"
+        },
+        {
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/candidate09-library-closure/libshadps4_videocore_sw2.a",
+          "sha256": "95376f42a46b9068630e18a283ae27152323340c1fad4d965f6c097431ac6168"
+        },
+        {
+          "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
+          "sha256": "7a63da87055a1614222b51823e809794f00496f13263b89587868f3ba8bd157c"
         }
-      ]
+      ],
+      "coordination": "PENDING_T65_MUST_PASS_T37",
+      "T49_policy": {
+        "path": "/home/icasula/e2-integration-09-b5-2c0-oom/tests/t61_affinity/link-policy.json",
+        "sha256": "453e81d373dbee0648b35ef293978e8b3c1099820b2b8268a4772e1198bb9856"
+      }
     },
     "binder_hashes": [
-      "23d2f2ea2d34f38a7fd8aa48b68f2bb259535368d70c923d166114de27110bfa",
-      "1a21c77c9d35aee7a8ef3bf82d3a0beca9c641d49008868365434be1b5b7ee6b"
+      "42fad8e76d8b5c0031ad6112459f58a2016d43938a22730e02354482e247b719",
+      "d322ccf95955f24321a7e11e5308a267568ad0a631668952747e01d4bc6bf574"
     ],
     "final_link_control": "Run the unchanged T49 control on BOTH exact composed Switch ELF/map/ABI closures, with the policy matching the accepted coordination mechanism.",
-    "ftp": "BLOCKED_UNTIL_COORDINATION_PASSES_T37",
+    "ftp": "BLOCKED_T65_COORDINATION_MUST_PASS_T37_RACE",
     "scope": "Component preparation, not a final paired NRO or menu FPS result"
   },
   "host_equivalence": {
     "status": "PASS",
-    "scope": "AArch64 host binder remains machine-identical after removing debug; T61 selector is Switch-only. No proof of Horizon scheduling or real renderer coordination.",
+    "scope": "Default host binder machine-identical to accepted ad4 bank; no Horizon placement or real renderer validation.",
     "records": [
       {
         "label": "ad4",
@@ -146,11 +230,12 @@
           "-DLIFT_SYNC_CHECKS",
           "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
           "-c",
-          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/host-equivalence/lift_2c0.c",
+          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/confirmed/host-equivalence/lift_2c0.c",
           "-o",
-          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/host-equivalence/ad4.o"
+          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/confirmed/host-equivalence/ad4.o"
         ],
-        "object_sha256": "43d79a387c66505d7b4f5dfe39bc6e9b656e5503fc5645ec592c7a3dbb72c334",
+        "object_sha256": "738d068422ed0195e76d1daecbabc2cd3061388d045369c89839af83ef4c125c",
+        "source_sha256": "cef065f6beefab934d6d7588feadeba6ec25f37e3e89ada1b61790574e37986e",
         "nodebug_sha256": "8a0beced74c691e91409fee26d7a3f06255310cf3600f79d37f30d69c27971e9"
       },
       {
@@ -168,11 +253,12 @@
           "-DLIFT_SYNC_CHECKS",
           "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
           "-c",
-          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/host-equivalence/lift_2c0.c",
+          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/confirmed/host-equivalence/lift_2c0.c",
           "-o",
-          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/host-equivalence/t61.o"
+          "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/confirmed/host-equivalence/t61.o"
         ],
-        "object_sha256": "c2c7ac9858c6c1c5ea5ff9fd7947ed5d4f3621169a68fd005c957da9e90c180a",
+        "object_sha256": "677efb154b504b7a6a58b682770278022cc011562b52ba4c63a48218a85e3bf0",
+        "source_sha256": "7a63da87055a1614222b51823e809794f00496f13263b89587868f3ba8bd157c",
         "nodebug_sha256": "8a0beced74c691e91409fee26d7a3f06255310cf3600f79d37f30d69c27971e9"
       }
     ],
@@ -257,5 +343,42 @@
     "tool": "scripts/t49_switch_link_control.py",
     "sha256": "d6a3e2e4a84f442071bd7dbdda62774165bd38dbdc228ded5d9d2f55ffd88787",
     "next_gate": "Exact ELF/map/ABI checks for both final variants after T37; provider policy must match the accepted coordination mechanism, never treat the old lease API as new acceptance."
+  },
+  "role_telemetry": {
+    "status": "PASS",
+    "samples_after_startup": true,
+    "requested_applied_observed_cpu_persisted": true,
+    "missing_third_core_marked_unavailable_before_abort": true,
+    "records": [
+      {
+        "ordinal": 1,
+        "mode": "normal",
+        "status": "PASS",
+        "log": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/confirmed/role-telemetry-final/roles-1-normal/t8-telemetry.log",
+        "sha256": "506134152b098b61f0eec84afe4a8ec8d40baa5f6278587be6986a9d446f4afd",
+        "scope": "Real 09b session/serializer + real binder with SVC model; not Horizon"
+      },
+      {
+        "ordinal": 2,
+        "mode": "normal",
+        "status": "PASS",
+        "log": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/confirmed/role-telemetry-final/roles-2-normal/t8-telemetry.log",
+        "sha256": "5d4bd676eff0e2b3b0890ed6de6002a9f9b48534390fd87ab9c284e24593a539",
+        "scope": "Real 09b session/serializer + real binder with SVC model; not Horizon"
+      },
+      {
+        "ordinal": 2,
+        "mode": "unavailable",
+        "status": "PASS",
+        "log": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/confirmed/role-telemetry-final/roles-2-unavailable/t8-telemetry.log",
+        "sha256": "8dff50587730fca86f282591193335b4c455c509c5fbd33164b1755350ccf848",
+        "scope": "Real 09b session/serializer + real binder with SVC model; not Horizon"
+      }
+    ]
+  },
+  "T49_template": {
+    "status": "PASS_ON_EXACT_09b_LINK_ONLY",
+    "result": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/confirmed/t49-09b-template.json",
+    "scope": "Final pair ELF/map still required after T65; no old lease API assumed."
   }
 }

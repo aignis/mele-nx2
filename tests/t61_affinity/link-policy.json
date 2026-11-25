@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "name": "fast_libc",
+      "required": [
+        "lift_fast_memcpy",
+        "lift_fast_memmove",
+        "lift_fast_memset"
+      ],
+      "optional_regex": "^lift_fast_(mem|str|wcs)",
+      "provider": [
+        "lift_fast_libc.o"
+      ],
+      "strong": true
+    },
+    {
+      "name": "slow_libc",
+      "required": [
+        "hle_dispatch",
+        "hle_dispatch_frame"
+      ],
+      "provider": [
+        "sw_libc_shims.o"
+      ],
+      "strong": true
+    },
+    {
+      "name": "sdk_libc_targets",
+      "required": [
+        "memcpy",
+        "memmove",
+        "memset"
+      ],
+      "strong": true
+    },
+    {
+      "name": "heap_frontend",
+      "required": [
+        "lift_heap_dispatch",
+        "lift_fast_heap_malloc",
+        "lift_fast_heap_free",
+        "lift_fast_heap_realloc",
+        "lift_fast_heap_calloc"
+      ],
+      "provider": [
+        "lift_heap.o"
+      ],
+      "strong": true
+    },
+    {
+      "name": "heap_core",
+      "required": [
+        "lift_heap_malloc",
+        "lift_heap_calloc",
+        "lift_heap_free",
+        "lift_heap_realloc",
+        "lift_heap_memalign"
+      ],
+      "provider": [
+        "lift_heap_core.o"
+      ],
+      "strong": true
+    },
+    {
+      "name": "FIOS",
+      "required": [
+        "hle_dispatch"
+      ],
+      "optional_regex": "^fios_",
+      "provider": [
+        "sw_libc_shims.o"
+      ],
+      "strong_required_only": true,
+      "scope": "FIOS local functions may be inlined into this selected slow dispatcher; absence of a local symbol is not absence of writes."
+    },
+    {
+      "name": "call_guest_cb",
+      "required": [
+        "call_guest_cb"
+      ],
+      "provider": [
+        "bare_guest_call.o"
+      ],
+      "strong": true,
+      "allow_notype_required": true
+    },
+    {
+      "name": "affinity_policy",
+      "required": [
+        "lift_2c0_bind",
+        "lift_2c0_snapshot",
+        "lift_2c0_set_fatal_sink"
+      ],
+      "optional_regex": "^lift_2c0_(bind_role|profile_available)(?:\\..*)?$",
+      "provider": [
+        "lift_2c0.o"
+      ],
+      "strong_required_only": true
+    }
+  ],
+  "blocked_dependencies": [
+    "T65 coordination must pass the actual T37 writer/readback race",
+    "No final composed ELF/map/ABI closure exists for either T61 profile"
+  ],
+  "scope": "T61 provider identity component gate only. It preserves T49 exact ELF/map/ABI checks; actual T65 coordination acceptance and matched final A/B objects remain separate mandatory FTP gates. No previous lease API is assumed to be the accepted coordination mechanism."
+}

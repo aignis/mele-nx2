@@ -22,9 +22,13 @@ int main(void){
   reset(rights[k]);uint64_t expected=nth(allowed,role?LIFT_T61_SERVICE_CORE_ORDINAL:0);trial(role,!expected);
   Lift2c0Snapshot s;lift_2c0_snapshot(&s);assert(s.roles[role].process==rights[k]);assert(s.roles[role].chosen==expected);
   if(expected)assert(s.roles[role].after==expected&&!s.roles[role].set_rc);
+  if(!expected && role && rights[k]){assert(s.roles[role].set_rc==LIFT_2C0_PROFILE_UNAVAILABLE);assert(lift_2c0_profile_available()==0);}
  }
+ for(int role=0;role<4;role++){reset(0x3f);trial(role,0);}
+ assert(lift_2c0_profile_available()==1);
  for(int role=0;role<4;role++)for(int error=0;error<7;error++){
   reset(0x3f);switch(error){case 0:fail_info=9;break;case 1:fail_before=9;break;case 2:fail_priority=9;break;case 3:fail_set=9;break;case 4:fail_after=9;break;case 5:readback_bad=1;break;case 6:core_bad=1;break;}trial(role,1);
  }
  printf("T61_SVC_MODEL_PASS ordinal=%d sparse/insufficient/failure/readback/core/fatal-outside-mutex; not hardware rights\n",LIFT_T61_SERVICE_CORE_ORDINAL);
+ return 0;
 }

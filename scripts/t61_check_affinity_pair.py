@@ -34,7 +34,7 @@ def check(a,b,model_only=False):
          'model_only':model_only,'service_ordinals':[a['service_ordinal'],b['service_ordinal']],
          'common_inputs':a['common'],'binder_hashes':[a['binder']['sha256'],b['binder']['sha256']],
          'final_link_control':'Run the unchanged T49 control on BOTH exact composed Switch ELF/map/ABI closures, with the policy matching the accepted coordination mechanism.',
-         'ftp':'BLOCKED_UNTIL_COORDINATION_PASSES_T37','scope':'Component preparation, not a final paired NRO or menu FPS result'}
+         'ftp':'BLOCKED_T65_COORDINATION_MUST_PASS_T37_RACE','scope':'Component preparation, not a final paired NRO or menu FPS result'}
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--a',type=Path,required=True);p.add_argument('--b',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--model-only',action='store_true');args=p.parse_args()
  try:result=check(json.loads(args.a.read_text()),json.loads(args.b.read_text()),args.model_only)

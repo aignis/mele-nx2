@@ -30,6 +30,20 @@ static Lift2c0FatalSink fatal_sink;
 static void *fatal_context;
 void lift_2c0_set_fatal_sink(Lift2c0FatalSink sink,void *context){LOCK();fatal_sink=sink;fatal_context=context;UNLOCK();}
 void lift_2c0_snapshot(Lift2c0Snapshot *out){if(!out)return;LOCK();*out=records;UNLOCK();}
+#ifdef LIFT_T61_SERVICE_CORE_ORDINAL
+int lift_2c0_profile_available(void) {
+ int ready=1;
+ LOCK();
+ for(unsigned i=LIFT_2C0_CP;i<LIFT_2C0_ROLES;i++) {
+  const Lift2c0Record *r=&records.roles[i];
+  if(r->valid && r->set_rc==LIFT_2C0_PROFILE_UNAVAILABLE) {ready=0;break;}
+  if(!r->valid || r->info_rc || r->before_rc || r->priority_rc || r->set_rc ||
+     r->after_rc || r->after!=r->chosen || !r->chosen ||
+     r->core_now!=__builtin_ctzll(r->chosen))ready=-1;
+ }
+ UNLOCK();return ready;
+}
+#endif
 void lift_2c0_bind_role(Lift2c0Role role){
  if((unsigned)role>=LIFT_2C0_ROLES)return;
 #if defined(__SWITCH__) || defined(LIFT_2C0_TEST)
@@ -47,6 +61,10 @@ void lift_2c0_bind_role(Lift2c0Role role){
  r.set_rc=(R_SUCCEEDED(r.info_rc)&&r.chosen)
   ?svcSetThreadCoreMask(CUR_THREAD_HANDLE,__builtin_ctzll(r.chosen),r.chosen)
   :(r.info_rc?r.info_rc:1);
+#ifdef LIFT_T61_SERVICE_CORE_ORDINAL
+ if(role!=LIFT_2C0_GUEST && R_SUCCEEDED(r.info_rc) && !r.chosen)
+  r.set_rc=LIFT_2C0_PROFILE_UNAVAILABLE;
+#endif
  r.after_rc=svcGetThreadCoreMask(&r.ideal,&r.after,CUR_THREAD_HANDLE);
  r.core_now=svcGetCurrentProcessorNumber();r.valid=1;
 #ifdef LIFT_T61_SERVICE_CORE_ORDINAL

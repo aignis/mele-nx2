@@ -18,6 +18,12 @@ typedef struct {uint64_t generation;Lift2c0Record roles[LIFT_2C0_ROLES];} Lift2c
 typedef void (*Lift2c0FatalSink)(const Lift2c0Snapshot*,void*);
 void lift_2c0_set_fatal_sink(Lift2c0FatalSink sink,void *context);
 void lift_2c0_snapshot(Lift2c0Snapshot *out);
+/* T61: set_rc marker persisted by the unchanged 09b affinity serializer.
+ * No selected service bit means the profile is unavailable, never a downgrade. */
+#define LIFT_2C0_PROFILE_UNAVAILABLE UINT32_C(0xfffffffe)
+/* T61 profile objects only: -1 pending/error, 0 unavailable, 1 services verified.
+ * Not called by the default runtime or the guest executor. */
+int lift_2c0_profile_available(void);
 void lift_2c0_bind_role(Lift2c0Role role);
 void lift_2c0_bind(const char *name,int guest);
 #ifdef __cplusplus
