@@ -1,0 +1,67 @@
+{
+  "task": "T129",
+  "status": "PASS",
+  "active_runner_sha256": "7fc19da6d20ee42d4679df8337064547eaf9b051732e8fa0067a14865932bf95",
+  "runner_commit": "950f4ac7",
+  "cases": [
+    {
+      "case": "own_QEMU_only",
+      "external_reservation": {
+        "owner": "E3 T128",
+        "pid": 222,
+        "verified": true
+      },
+      "detected_conflicts": [],
+      "status": "PASS"
+    },
+    {
+      "case": "verified_T128_still_conflicts",
+      "external_reservation": {
+        "owner": "E3 T128",
+        "pid": 222,
+        "verified": true
+      },
+      "detected_conflicts": [
+        222
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "unreserved_QEMU_still_conflicts",
+      "external_reservation": {
+        "owner": "E3 T128",
+        "pid": 222,
+        "verified": true
+      },
+      "detected_conflicts": [
+        333
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "T128_plus_unreserved_both_conflict",
+      "external_reservation": {
+        "owner": "E3 T128",
+        "pid": 222,
+        "verified": true
+      },
+      "detected_conflicts": [
+        222,
+        333
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": "non_QEMU_service_ignored",
+      "external_reservation": {
+        "owner": "E3 T128",
+        "pid": 222,
+        "verified": true
+      },
+      "detected_conflicts": [],
+      "status": "PASS"
+    }
+  ],
+  "conclusion": "No live external-PID reservation exemption exists. Do not start T128 until E1 T100 releases its flock; changing source cannot change the already compiled Python code and restarting would interrupt the validated battery.",
+  "scope": "Isolated actual detector/expression with fake /proc, no second QEMU process and no candidate changes"
+}
