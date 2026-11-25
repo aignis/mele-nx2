@@ -1,0 +1,21 @@
+{
+  "binary": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t121/many-threads",
+  "binary_sha256": "b6973a0e26705a085a56ca3e91afa7eda5bb34c71b03965829d1e7db7f9ec472",
+  "image": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t121/image.bin",
+  "image_sha256": "ac4b9e46ef77e417880d651278e4cbb6e30c7524dd9bbcf73fa630a333805f3b",
+  "reference_sha256": "b6973a0e26705a085a56ca3e91afa7eda5bb34c71b03965829d1e7db7f9ec472",
+  "fixture_source_sha256": "9352b80fbd52c0126c3fe8c080cd2f8c4843cc44a32ef621baccbfb5f83c54fc",
+  "test_fixture": true,
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O0",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-fno-optimize-sibling-calls",
+    "-static",
+    "-pthread",
+    "/home/icasula/e2-integration-09-b5-2c0-oom/tests/t121_short_bank/many_threads.c",
+    "-o",
+    "/home/icasula/e2-integration-09-b5-2c0-oom/out/t121/many-threads"
+  ]
+}

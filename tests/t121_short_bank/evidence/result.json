@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "task": "T121",
+  "scope": "Synthetic33-thread protocol bank; no new real game IME, multicore five-seed or Horizon validation claim",
+  "normal": {
+    "status": "PASS",
+    "ime_seconds": 3.0093106800004534,
+    "exit": 0,
+    "flips": 2,
+    "crashes": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0,
+      "HOST_BLOCK_FAULT": 0,
+      "HOST_CRASH": 0,
+      "WAIT_REG_MEM timeout": 0,
+      "VC_MOCK_VIOLATION": 0,
+      "Assertion": 0,
+      "assertion failed": 0,
+      "Segmentation fault": 0,
+      "Aborted": 0,
+      "qemu: uncaught target signal": 0
+    },
+    "stack_requirement": "not required for normal IME under641",
+    "guest_worker_role_count": 32
+  },
+  "hang": {
+    "status": "NEGATIVE_CONTROL_PASS",
+    "execution_verdict": "FAIL",
+    "stop": "STALL_120S",
+    "real_injection": "nonrecursive mutex self-deadlock;32 workers blocked in pthread_cond_wait",
+    "watchdog_seconds": 120,
+    "last_progress_age_at_capture_end": 120.59464092799954,
+    "live_target_threads": 33,
+    "captured_threads": 33,
+    "gdb_rc": 0,
+    "capture_seconds": 0.26598928200019145,
+    "fsync_before_termination": true,
+    "guest_worker_role_count": 32
+  },
+  "historical_failures": [
+    {
+      "path": "/home/icasula/e1-t100-qemu-five-seeds-recovered-20261125/101/result.json",
+      "sha256": "80b36e94ae37eaf17281374b85077f929465e6668c1e7460d631feffe29a7412",
+      "status": "FAIL",
+      "unchanged": true
+    },
+    {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t110/retry-101/101/result.json",
+      "sha256": "4f6cc0de2728fbdf85be550d6db118cb4c3a56bfc1c960b725c1b757246e0364",
+      "status": "FAIL",
+      "unchanged": true
+    }
+  ],
+  "reservation_release": {
+    "owner": null,
+    "status": "released",
+    "previous_owner": "E2 T121",
+    "pid": null,
+    "next": "E1 multicore five seeds",
+    "owner_verified": true
+  },
+  "candidate_nro_modified": false,
+  "known_preflights": "Preserved: initial runner rejected natural exit0; first hang fixture had default SIGINT disposition. Final fixture installs a handler like the host runtime."
+}
