@@ -1,0 +1,110 @@
+{
+  "/home/icasula/e3-t37-readback-20261125b/native/videoout.o": {
+    "bytes": 91216,
+    "sha256": "56dcbb98de89e8d52d769a506c25f542bfd3419d9b458ea9c85bc6ce24e26168"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/memory.o": {
+    "bytes": 205672,
+    "sha256": "e83d9be7b84b3fd6b38df1d673a79de4947e30d4e0d337e053a448d53c12fdce"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/liverpool.o": {
+    "bytes": 235960,
+    "sha256": "adef45ccd93d004235224da397c38183833cb1b1cfc85ea565667e331825df61"
+  },
+  "/home/icasula/e1-t65-evidence/vulkan-published/buffer.o": {
+    "bytes": 434432,
+    "sha256": "6537faa5f7a91998824b5277aa24bbc9d724da8c09d1732c0bb07aa87c2e72f6"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/fault_manager.o": {
+    "bytes": 273304,
+    "sha256": "0324b33fda9ebc55eefaadb002879b247e4d8cdd8000b00a0221c8e1ff74107e"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/pipeline_cache.o": {
+    "bytes": 405344,
+    "sha256": "8257871c5d458aa07f465a7d033c705cf46509cf2da8ed28de626b7ee1c9784c"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/pipeline_serialization.o": {
+    "bytes": 217384,
+    "sha256": "d246e22870e7c44b2c20bd640639f7f5fa56f7a40736f5c753d291963a400df5"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/presenter.o": {
+    "bytes": 387568,
+    "sha256": "09c355b0e4ce635f5dba8773dc26b07cd1774207a5513a78e7e0c6754614f7c7"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/rasterizer.o": {
+    "bytes": 143256,
+    "sha256": "39e70570b526b64f7b19182f2747576e1ef00ec3c5f8c466753d13d02dc4427f"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/shader_hle.o": {
+    "bytes": 30752,
+    "sha256": "d66410916cb77fb28ba380bbe703ec917324b6ebe634392030211adef9b9873e"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/image.o": {
+    "bytes": 380656,
+    "sha256": "69cd1adfcab7884d2bafaa67893502385f376a41ebcd1c5dec3d1b70aef6dac9"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/texture.o": {
+    "bytes": 400728,
+    "sha256": "9ac3d7cb6aabe8dd7ecc8457a58cbb679b443765135b1e07aba063a71db6fd25"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/cache_storage.o": {
+    "bytes": 132592,
+    "sha256": "1fd762e1ca21fb36e64e46576bfe5ae11272e9e902003177cbbf963772ef8292"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/page_manager.o": {
+    "bytes": 28712,
+    "sha256": "446699bd41c1c561258a07125314780a3f5f83050e25355659a428f653215e17"
+  },
+  "/home/icasula/e1-t65-evidence/vulkan-published/bank.o": {
+    "bytes": 163824,
+    "sha256": "b0b5f696b9a1cf53a73cd6860cc835a91eb1553641e55f8dd5b97f110765bfed"
+  },
+  "/home/icasula/e1-t65-evidence/vulkan-published/bank": {
+    "bytes": 102229576,
+    "sha256": "be1ec9378b13e847e3ade8bd69111ed0a3a414214763f12cc59fceba583d339e"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/backend.o": {
+    "bytes": 152096,
+    "sha256": "d44d3cc2436e07523a6c1cbaf7238521f174b0e280fa6f30a857efa9387c26b7"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/readback.o": {
+    "bytes": 112152,
+    "sha256": "df2980ae5829d1d8323e7d4d1cc07a95f69ffb4407f75a2e70008e7c2b8b40c2"
+  },
+  "/home/icasula/e3-t37-readback-20261125b/native/guest_store.o": {
+    "bytes": 520,
+    "sha256": "2133bf5fd2cb1074e117d9882e0811c860fd1b56ead48d11167bcafce870d5dc"
+  },
+  "/home/icasula/e1-t65-evidence/vulkan-published/libc.o": {
+    "bytes": 495272,
+    "sha256": "909d69c8c3e3f4b9c73bc6d84eb8b148423497674302dacba742c3dbf76ac5f8"
+  },
+  "/home/icasula/e1-t65-evidence/vulkan-published/support.o": {
+    "bytes": 41224,
+    "sha256": "f6415e2d51c85f7a0c7073d7e9a2fe305a9bfcbdc6416f9ce2e076796b8d3393"
+  },
+  "/home/icasula/e1-t65-evidence/vulkan-published/pause.o": {
+    "bytes": 70640,
+    "sha256": "45facf8d5d0b4bce1e9cf01792663baf521ca68d8ab01fb09899bc1c8da72b7a"
+  },
+  "/home/icasula/e1-t65-evidence/vulkan-published/sync.o": {
+    "bytes": 16592,
+    "sha256": "7459d2787b351de1739b2223db197a76e9f7ba70f5497d5cbdd1d9d02e8c3999"
+  },
+  "/home/icasula/e1-t65-evidence/unit-published/host": {
+    "bytes": 1033152,
+    "sha256": "90a3bcf9820d7b2a522b0c0b652ad10593bdd0f1597619aca142eadfb3411ebd"
+  },
+  "/home/icasula/e1-t65-evidence/unit-published/aarch64": {
+    "bytes": 871808,
+    "sha256": "70955fc00454ca593f4cb3894e990d3baaf9ab40736be782801b893f44eab929"
+  },
+  "/home/icasula/e1-t65-evidence/executor/executor": {
+    "bytes": 677256,
+    "sha256": "ed02347cee44d45a93b392b426276d0e8f27e63fd3daa968fd9c99cbcced8a8e"
+  },
+  "/home/icasula/e1-t65-evidence/native-final/contract": {
+    "bytes": 1524808,
+    "sha256": "68fb7a2b4af47e9d9809f9e7dca92030f3a832c80c06f33de726335b5e9367c2"
+  }
+}

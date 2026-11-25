@@ -28,6 +28,12 @@ OBJS := main lift_sync lift_dispatch lift_videoout lift_equeue lift_pm4_queue li
         guest_call guest_context guest_context_asm dispatch_guest sw_trampoline lift_fast_libc bink_yield oodle_hle \
         sw_libc_shims sw_libm_shims sw_heapwatch lift_threads lift_2c0 lift_spin_yield sw_threads_asm sw_gnm_driver filelist_blob \
         shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map
+GUEST_GENERATION_PAUSE ?= 0
+ifeq ($(GUEST_GENERATION_PAUSE),1)
+CFLAGS += -DLIFT_GENERATION_PAUSE
+GENCFLAGS += -DLIFT_GENERATION_PAUSE
+OBJS += lift_generation_pause
+endif
 VC_MOCK ?= 0
 ifeq ($(VC_MOCK),1)
 CFLAGS += -DLIFT_VIDEOCORE -DME1_HOST_VC_MOCK
@@ -103,6 +109,8 @@ $(BUILD)/t1_progress.o: t1_progress.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/lift_spin_yield.o: $(SRC)/lift_spin_yield.S | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
+
+$(addprefix $(BUILD)/,main.o lift_dispatch.o lift_threads.o sw_libc_shims.o lift_generation_pause.o): $(SRC)/lift_generation_pause.h
 
 $(BUILD)/main.o: main.c | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@

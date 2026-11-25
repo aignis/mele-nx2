@@ -1,0 +1,34 @@
+[
+  {
+    "priority": 1,
+    "route": "lift_vc_bridge_submit and lift_vc_bridge_capture_submit -> submit_locked -> lift_vc_submit_gfx/run_on_gpu",
+    "source": "runtime/switch/source/lift_videocore_bridge.c",
+    "source_sha256": "740e9ea4440958d3cf3b8fb0fbbd160d75101d766629426882f4f999cdaa1f04",
+    "reason": "bridge_lock remains held through the synchronous backend wait; this HLE cannot declare idle or acknowledge while subsequent writes remain possible",
+    "proof": "bridge/host.log and bridge/aarch64.log: registered owner 88 times out, copy is denied; invalid idle under that lock aborts in both hosts",
+    "action": "Separate ownership of render context and captured descriptors from service locks; release locks and declare explicit idle only after last guest write, reacquire admission before any later guest access"
+  },
+  {
+    "priority": 2,
+    "route": "FIOS FHReadSync/FHPreadSync -> fios_hread -> kernel read",
+    "source": "runtime/bare/libc_shims.c",
+    "source_sha256": "d8f31e75df668fd06a67263c98fcb10ab3db6768318dd60147e8022648868949",
+    "reason": "An in-flight kernel read can still modify the guest buffer. It is active, even if blocked, until the read completes and fios_lock has been released",
+    "proof": "Vulkan fixed-active/fixed-blocked preserve 80 final bytes after resumption; timeout-blocked reports owner 17 sceFiosFHReadSync, performs zero copies, cancels after about 20 ms",
+    "action": "Keep conservative active scope. Provide cancellation/staging or a safe wait boundary if hardware requires a bounded pause during indefinitely blocked IO"
+  },
+  {
+    "priority": 3,
+    "route": "video_core CP/DMA writes to guest labels, queries and WRITE_DATA, plus external asynchronous writers outside the tracked dispatch intervals",
+    "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/amdgpu/liverpool.cpp",
+    "source_sha256": "a9aaca4c8ce2313c98882b087759d13b1d7777d700479ef8f95b83ccb1654673",
+    "reason": "Guest/HLE root scopes do not enroll arbitrary CP/UI/async OS contexts. The download callback is the only admitted writer during its acknowledged generation",
+    "action": "Inventory and enroll each independent producer at a scope ending after its final write. Do not enroll the entire CP because it must still record and submit the download. Keep exclusive lifetime of renderer/download-buffer resources through retirement"
+  },
+  {
+    "priority": 4,
+    "route": "Switch 2 candidate final ELF/map and hardware test",
+    "reason": "Object ISA checks and lavapipe correctness do not close the final executable or measure console pause latency/menu performance",
+    "action": "After writer closure, rebuild the exact renderer/runtime, audit final ELF/map/TLS, run the short hardware case and publish duration/progress. No NRO 09 or original corpus was changed"
+  }
+]

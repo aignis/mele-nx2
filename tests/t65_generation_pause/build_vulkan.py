@@ -1,0 +1,21 @@
+from pathlib import Path
+import subprocess,json,sys,os,hashlib,resource,importlib.util
+r=Path(__file__).resolve().parents[2];d=r/'tests/t65_generation_pause';o=Path(sys.argv[1]);o.mkdir(parents=True,exist_ok=False);resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+spec=importlib.util.spec_from_file_location('t65_prepare',d/'prepare.py');p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
+prior=Path('/home/icasula/e1-t40-evidence/vulkan-checked');old=json.loads((prior/'commands.json').read_text());t37=Path('/home/icasula/e3-t37-readback-20261125b');commands=json.loads((t37/'commands.json').read_text());rows=[]
+def run(cmd,name,cwd=None,env=None,expected=0):
+ q=subprocess.run(list(map(str,cmd)),cwd=cwd,env=env,capture_output=True,text=True,timeout=180);(o/(name+'.log')).write_text(q.stdout+q.stderr);rows.append(dict(name=name,command=list(map(str,cmd)),cwd=str(cwd),environment={k:v for k,v in (env or {}).items() if k.startswith(('VK_','SDL_','XDG_'))},rc=q.returncode,expected=expected));(o/'commands.json').write_text(json.dumps(rows,indent=2)+'\n');print(name,q.returncode,flush=True);assert q.returncode==expected,(q.stdout+q.stderr)[-5000:]
+(o/'env_prefix.h').write_text((t37/'native/src/env_prefix.h').read_text());(o/'bank.cpp').write_text((d/'bank.cpp').read_text());(o/'libc.c').write_text(p.libc((r/'runtime/bare/libc_shims.c').read_text()))
+run(['python3','-B',r/'scripts/t65_pause_readback.py',t37/'src/video_core/buffer_cache/buffer_cache.cpp',o/'buffer.cpp'],'overlay')
+extra=['-I'+str(r/'runtime/switch/source'),'-I'+str(r/'renderer/switch_videocore/include'),'-I'+str(r/'runtime/bare'),'-DLIFT_GENERATION_PAUSE','-DLIFT_SYNC_CHECKS','-DT65_READBACK_TEST']
+cmd=next(x['command'] for x in old if x['command'][-1].endswith('/bank.o'));cmd=cmd[:-4]+[*extra,'-c',str(o/'bank.cpp'),'-o',str(o/'bank.o')];run(cmd,'bank-build')
+cmd=next(x['command'] for x in commands if '-c' in x['command'] and 'buffer_cache.cpp' in x['command'][x['command'].index('-c')+1] and x['command'][0]=='/usr/bin/clang++-19');cmd=cmd[:-4]+[*extra,'-c',str(o/'buffer.cpp'),'-o',str(o/'buffer.o')];run(cmd,'buffer-build')
+flags=['-O2','-g','-pthread','-ffunction-sections','-fdata-sections','-fshort-wchar','-DME1_SERVICE_TEST','-DME1_HOST_BENCH','-DT65_VULKAN','-DLIFT_SYNC_CHECKS','-DLIFT_GENERATION_PAUSE','-I'+str(r/'runtime/bare'),'-I'+str(r/'runtime/switch/source'),'-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final'];objects=[]
+for name,source in [('libc',o/'libc.c'),('support',d/'support.c'),('pause',r/'runtime/switch/source/lift_generation_pause.c'),('sync',r/'runtime/switch/source/lift_sync.c')]:
+ obj=o/(name+'.o');run(['clang-19',*flags,'-c',source,'-o',obj],name+'-build');objects.append(str(obj))
+link=next(x for x in old if '-o' in x['command'] and x['command'][x['command'].index('-o')+1]==str(prior/'bank'));cmd=[str(o/'bank.o') if x==str(prior/'bank.o') else str(o/'buffer.o') if x==str(t37/'native/buffer.o') else x for x in link['command'] if x!=str(prior/'hle-io.o')];cmd[cmd.index('-o')+1]=str(o/'bank');cmd += [*objects,'-Wl,--gc-sections'];run(cmd,'link',link['cwd'])
+baseenv=next(x['environment'] for x in old if x['command'][0]=='/usr/bin/xvfb-run');baseenv={k:v for k,v in baseenv.items() if not k.startswith('T40_')};results=[]
+for mode,fios in [('fixed','none'),('fixed','active'),('fixed','blocked'),('raw','none'),('raw','active'),('raw','blocked'),('timeout','blocked')]:
+ name=mode+'-'+fios;work=o/name;work.mkdir();(work/'user-data').mkdir();(work/'user-cache').mkdir();env={**os.environ,**baseenv,'XDG_DATA_HOME':str(work/'user-data'),'XDG_CACHE_HOME':str(work/'user-cache')};expected=42 if mode=='raw' else 0
+ run(['/usr/bin/xvfb-run','-a',o/'bank',mode,fios],name,work,env,expected);metrics=json.loads((work/'pause.json').read_text());actual=(work/'final.bin').read_bytes();want=(work/'expected.bin').read_bytes();wrong=sum(a!=b for a,b in zip(actual,want));assert wrong==metrics['mismatching_bytes']
+ results.append(dict(name=name,mode=mode,fios=fios,exit=expected,metrics=metrics,final_sha256=hashlib.sha256(actual).hexdigest(),expected_sha256=hashlib.sha256(want).hexdigest()));(o/'results.json').write_text(json.dumps(results,indent=2)+'\n')

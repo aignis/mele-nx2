@@ -12,6 +12,7 @@
 #include <stdatomic.h>
 #include <string.h>
 #include "hle_call.h"
+#include "../switch/source/lift_generation_pause.h"
 
 #if defined(ME1_FIOS_TEST)
 #define GUEST_SIZE 4096u
@@ -3362,6 +3363,7 @@ static int service_can_block(const char *n) {
  return n && (str_eq(n,"qsort") || str_eq(n,"_ZSt13_Execute_onceRSt9once_flagPFiPvS1_PS1_ES1_") || str_eq(n,"__cxa_guard_acquire") || str_eq(n,"scePthreadJoin") || str_eq(n,"pthread_join") || str_eq(n,"sceKernelWaitSema") || str_eq(n,"sceKernelWaitEventFlag") || str_eq(n,"scePthreadMutexLock") || str_eq(n,"pthread_mutex_lock") || str_eq(n,"scePthreadMutexTimedlock") || str_eq(n,"pthread_mutex_timedlock") || str_eq(n,"scePthreadCondWait") || str_eq(n,"pthread_cond_wait") || str_eq(n,"scePthreadCondTimedwait") || str_eq(n,"pthread_cond_timedwait") || str_eq(n,"sceKernelUsleep") || str_eq(n,"usleep") || str_eq(n,"sceKernelSleep") || str_eq(n,"sleep") || str_eq(n,"sceKernelNanosleep") || str_eq(n,"nanosleep"));
 }
 uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult *result) {
+ LiftPauseFrame pause_frame=lift_pause_hle_begin(name?name:"unresolved HLE");
  if(service_can_block(name)) lift_sync_assert_unlocked();
 #ifdef LIFT_WG_ENABLED
  LiftWgFrame wg_frame;uint64_t wg_ret=0;if(gok(args[7],8))memcpy(&wg_ret,guest+args[7],8);lift_wg_enter(name,args,wg_ret,&wg_frame);
@@ -3373,6 +3375,7 @@ uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult 
 #ifdef LIFT_WG_ENABLED
  lift_wg_leave(&wg_frame);
 #endif
+ lift_pause_hle_end(pause_frame);
  return value;
 }
 static uint64_t hle_dispatch_same(HleServiceActivation *activation,const char *name,const uint64_t *args) {

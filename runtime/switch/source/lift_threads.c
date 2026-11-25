@@ -4,6 +4,8 @@
 #include "guest_context.h"
 #include "lift_thread_state.h"
 #include "lift_sync.h"
+#include "lift_generation_pause.h"
+static void pause_safe_point(void);
 #include "lift_diag.h"
 #include "lift_hle_observer.h"
 /* Cooperative guest threads (fibers) for the lifted corpus: NRO + host bench.
@@ -153,7 +155,7 @@ static void native_pause(unsigned round) {
 }
 /* HLE entry resets only short-spin streaks. Explicit yields keep an independent
  * streak across HLE calls, decaying after a2ms gap of useful/nonpolling work. */
-static void native_backoff(void) {native_progress("spin");lift_native_spin_left=64;native_pause(++native_backoff_rounds);}
+static void native_backoff(void) {pause_safe_point();native_progress("spin");lift_native_spin_left=64;native_pause(++native_backoff_rounds);}
 static void native_owner_yield(void) {
  uint64_t now=wait_now_ns();
  if(now-native_last_yield_ns>2000000ull)native_yield_rounds=0;
@@ -201,7 +203,18 @@ unsigned long long lift_spin_fast_hits __attribute__((visibility("hidden")));
 unsigned long long lift_spin_slow_calls __attribute__((visibility("hidden")));
 #endif
 static _Thread_local unsigned g_hle_depth[THREAD_MAX + 1];
-void lift_hle_enter(void) { native_progress("hle");if(lift_preemptive_mode){native_backoff_rounds=0;lift_native_spin_left=64;} int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }
+static void pause_safe_point(void) {
+#ifdef LIFT_GENERATION_PAUSE
+ int s=g_current_idx+1;
+ if(s>=0&&s<=THREAD_MAX&&!g_hle_depth[s])lift_pause_runtime_poll();
+#endif
+}
+
+void lift_hle_enter(void) {
+#ifdef LIFT_GENERATION_PAUSE
+ pause_safe_point();
+#endif
+ native_progress("hle");if(lift_preemptive_mode){native_backoff_rounds=0;lift_native_spin_left=64;} int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }
 void lift_hle_leave(void) {
  int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1;
  if(s>=0 && s<=THREAD_MAX) {
@@ -210,6 +223,9 @@ void lift_hle_leave(void) {
  }
 }
 void lift_quota_tick(void) {
+#ifdef LIFT_GENERATION_PAUSE
+    pause_safe_point();
+#endif
     if (lift_preemptive_mode) return;
     if (__builtin_expect(lift_quota_left > 1u, 1)) { lift_quota_left--; return; }
     lift_quota_left = lift_yield_quota ? lift_yield_quota : 0xffffffffu;
@@ -237,10 +253,12 @@ int me1_threads_bind_current(int idx) {
  lift_mutex_unlock(&thread_lock);
  g_current_idx=idx;native_progress_count=0;lift_preemptive_mode=1;lift_quota_left=0xffffffffu;native_backoff_rounds=0;lift_native_spin_left=64;
  lift_guest_context_activate(&t->cpu);
+ lift_pause_guest_begin((uint64_t)idx+1);
  return 0;
 }
 void me1_threads_complete_current(uint64_t result) {
  lift_sync_assert_unlocked();if(!lift_preemptive_mode || g_current_idx<0)return;
+ lift_pause_guest_end();
 #ifdef LIFT_HLE_OBSERVER
  lift_hle_observer_retire(g_current_idx);
 #endif
@@ -388,6 +406,7 @@ static void thread_start(void) {
 
 void me1_yield(void) {
  lift_sync_assert_unlocked();
+ pause_safe_point();
  extern void lift_pm4_resume(void) __attribute__((weak));
  /* Native mode: no scheduler pumps PM4 on yield; guest spin-waits on EOP labels must still drain the queue. */
  if (lift_preemptive_mode) {if(lift_pm4_resume) lift_pm4_resume();native_owner_yield();return;}

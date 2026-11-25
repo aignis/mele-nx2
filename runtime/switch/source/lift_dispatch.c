@@ -15,6 +15,7 @@
  * recomp_lookup_guest (binary search over the sorted corpus table) comes from the
  * generated dispatch_gen.c. */
 #include <stdint.h>
+#include "lift_generation_pause.h"
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -198,6 +199,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
 /* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site.  The depth counter tells the dispatch
  * quota (lift_threads.c) that this fiber is inside an HLE and must not be preempted by it. */
 void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
+#ifdef LIFT_GENERATION_PAUSE
+    const char *pause_name=me1_name_for(site);
+    LiftPauseFrame pause_frame=lift_pause_hle_begin(pause_name?pause_name:"host_shim_hit");
+#endif
 #ifdef LIFT_WG_ENABLED
     LiftWgFrame wg_bridge;uint64_t wg_ret=0,sp=call->args[7];if(sp<LIFT_GUEST_SIZE-8)memcpy(&wg_ret,guest+sp,8);lift_wg_enter("bridge",call->args,wg_ret,&wg_bridge);
 #endif
@@ -208,6 +213,9 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
     lift_hle_enter();
     host_shim_hit_inner(shim, site, call);
     lift_hle_leave();
+#ifdef LIFT_GENERATION_PAUSE
+    lift_pause_hle_end(pause_frame);
+#endif
 #ifdef LIFT_WG_ENABLED
     lift_wg_leave(&wg_bridge);
 #endif

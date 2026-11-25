@@ -1,4 +1,5 @@
 #define _GNU_SOURCE
+#include "lift_generation_pause.h"
 #include <signal.h>
 #include <ucontext.h>
 #include <stdint.h>
@@ -224,8 +225,10 @@ int main(void) {
         fflush(stdout);
         extern int me1_native_main_start(void);
         if(me1_native_main_start())return 42;
+        lift_pause_guest_begin(0);
         uint64_t r = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                          LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
+        lift_pause_guest_end();
         printf("HOST_ENTRY_DONE rax=0x%llx\n", (unsigned long long)r);
         printf("HOST_SUMMARY hle_calls=%u last_shim=%s switches=%u\n", lift_hle_calls, lift_last_shim ? lift_last_shim : "-", lift_thread_switches);
         return 0;
@@ -233,8 +236,10 @@ int main(void) {
     printf("HOST_BLOCK_ENTER guest=0xb3ded0 entry=%p\n", (void *)&_fn_0xb3ded0);
     fflush(stdout);
     /* rdi = args block like _fn_0x80; fs = TLS; stack = STACK_OFF. call_guest_cb saves all callee-saved regs. */
+    lift_pause_guest_begin(0);
     uint64_t rax = call_guest_cb((void *)&_fn_0xb3ded0, (uint64_t)(uintptr_t)guest, LIFT_TLS_OFF,
                                  LIFT_STACK_OFF, LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40, 0);
+    lift_pause_guest_end();
     printf("HOST_BLOCK_DONE rax=0x%llx\n", (unsigned long long)rax);
     printf("HOST_SUMMARY hle_calls=%u last_shim=%s\n", lift_hle_calls, lift_last_shim ? lift_last_shim : "-");
     return 0;

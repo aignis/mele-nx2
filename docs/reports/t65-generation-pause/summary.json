@@ -1,0 +1,1115 @@
+{
+  "task": "T65",
+  "base": "ad4b4a71f0f16dbad3252dcfc5f277a14500013a",
+  "branch": "e1/t65-generation-pause",
+  "feature": "GUEST_GENERATION_PAUSE=1",
+  "default_enabled": false,
+  "production_ready": false,
+  "host_writers_complete": false,
+  "filesystem": "ext4   /dev/sdc /",
+  "vulkan": {
+    "driver": "lavapipe/llvmpipe 25.2.8, LLVM 20.1.2",
+    "resource_bytes": 4096,
+    "alias_guest_store_pc": "0x110912",
+    "guest_store_bytes": 16,
+    "fios_final_bytes": 64,
+    "results": [
+      {
+        "name": "fixed-none",
+        "mode": "fixed",
+        "fios": "none",
+        "exit": 0,
+        "metrics": {
+          "generation": 1,
+          "wait_ns": 67979,
+          "pause_ns": 327952,
+          "all_acked": 1,
+          "cancelled": 0,
+          "first_owner": 0,
+          "first_label": "",
+          "copy_count": 1,
+          "executor_tid": 1157820,
+          "cp_tid": 1157789,
+          "retire_tid": 1157816,
+          "hle_tid": 1157787,
+          "record_returned": 1,
+          "retired": 1,
+          "store_done": 1,
+          "fios_read_count": 0,
+          "fios_position": 0,
+          "mismatching_bytes": 0
+        },
+        "final_sha256": "838e2805b6d4f9898393e86ecd8c3e7b9aa754ee268d110ce77355b42c0dd4af",
+        "expected_sha256": "838e2805b6d4f9898393e86ecd8c3e7b9aa754ee268d110ce77355b42c0dd4af"
+      },
+      {
+        "name": "fixed-active",
+        "mode": "fixed",
+        "fios": "active",
+        "exit": 0,
+        "metrics": {
+          "generation": 1,
+          "wait_ns": 5123336,
+          "pause_ns": 5427425,
+          "all_acked": 1,
+          "cancelled": 0,
+          "first_owner": 0,
+          "first_label": "",
+          "copy_count": 1,
+          "executor_tid": 1157872,
+          "cp_tid": 1157840,
+          "retire_tid": 1157867,
+          "hle_tid": 1157838,
+          "record_returned": 1,
+          "retired": 1,
+          "store_done": 1,
+          "fios_read_count": 2,
+          "fios_position": 128,
+          "mismatching_bytes": 0
+        },
+        "final_sha256": "c181a46aae1f5ce03c7ea84e56805e8ba04374989c8f0bc99db79f51e4fa91a3",
+        "expected_sha256": "c181a46aae1f5ce03c7ea84e56805e8ba04374989c8f0bc99db79f51e4fa91a3"
+      },
+      {
+        "name": "fixed-blocked",
+        "mode": "fixed",
+        "fios": "blocked",
+        "exit": 0,
+        "metrics": {
+          "generation": 1,
+          "wait_ns": 5171393,
+          "pause_ns": 5449074,
+          "all_acked": 1,
+          "cancelled": 0,
+          "first_owner": 0,
+          "first_label": "",
+          "copy_count": 1,
+          "executor_tid": 1157924,
+          "cp_tid": 1157892,
+          "retire_tid": 1157919,
+          "hle_tid": 1157890,
+          "record_returned": 1,
+          "retired": 1,
+          "store_done": 1,
+          "fios_read_count": 2,
+          "fios_position": 128,
+          "mismatching_bytes": 0
+        },
+        "final_sha256": "c181a46aae1f5ce03c7ea84e56805e8ba04374989c8f0bc99db79f51e4fa91a3",
+        "expected_sha256": "c181a46aae1f5ce03c7ea84e56805e8ba04374989c8f0bc99db79f51e4fa91a3"
+      },
+      {
+        "name": "raw-none",
+        "mode": "raw",
+        "fios": "none",
+        "exit": 42,
+        "metrics": {
+          "generation": 1,
+          "wait_ns": 3020,
+          "pause_ns": 3039,
+          "all_acked": 0,
+          "cancelled": 1,
+          "first_owner": 7,
+          "first_label": "guest",
+          "copy_count": 1,
+          "executor_tid": 1157976,
+          "cp_tid": 1157944,
+          "retire_tid": 1157971,
+          "hle_tid": 1157942,
+          "record_returned": 1,
+          "retired": 1,
+          "store_done": 1,
+          "fios_read_count": 0,
+          "fios_position": 0,
+          "mismatching_bytes": 16
+        },
+        "final_sha256": "c1f4f9b7b95fd45ff6b7fbc2b094fddd0530f423ee84176527e15ce898aa40f0",
+        "expected_sha256": "838e2805b6d4f9898393e86ecd8c3e7b9aa754ee268d110ce77355b42c0dd4af"
+      },
+      {
+        "name": "raw-active",
+        "mode": "raw",
+        "fios": "active",
+        "exit": 42,
+        "metrics": {
+          "generation": 1,
+          "wait_ns": 3323,
+          "pause_ns": 3342,
+          "all_acked": 0,
+          "cancelled": 1,
+          "first_owner": 7,
+          "first_label": "guest",
+          "copy_count": 1,
+          "executor_tid": 1158029,
+          "cp_tid": 1157996,
+          "retire_tid": 1158023,
+          "hle_tid": 1157994,
+          "record_returned": 1,
+          "retired": 1,
+          "store_done": 1,
+          "fios_read_count": 2,
+          "fios_position": 128,
+          "mismatching_bytes": 80
+        },
+        "final_sha256": "c1f4f9b7b95fd45ff6b7fbc2b094fddd0530f423ee84176527e15ce898aa40f0",
+        "expected_sha256": "c181a46aae1f5ce03c7ea84e56805e8ba04374989c8f0bc99db79f51e4fa91a3"
+      },
+      {
+        "name": "raw-blocked",
+        "mode": "raw",
+        "fios": "blocked",
+        "exit": 42,
+        "metrics": {
+          "generation": 1,
+          "wait_ns": 3570,
+          "pause_ns": 3589,
+          "all_acked": 0,
+          "cancelled": 1,
+          "first_owner": 7,
+          "first_label": "guest",
+          "copy_count": 1,
+          "executor_tid": 1158082,
+          "cp_tid": 1158049,
+          "retire_tid": 1158076,
+          "hle_tid": 1158047,
+          "record_returned": 1,
+          "retired": 1,
+          "store_done": 1,
+          "fios_read_count": 2,
+          "fios_position": 128,
+          "mismatching_bytes": 80
+        },
+        "final_sha256": "c1f4f9b7b95fd45ff6b7fbc2b094fddd0530f423ee84176527e15ce898aa40f0",
+        "expected_sha256": "c181a46aae1f5ce03c7ea84e56805e8ba04374989c8f0bc99db79f51e4fa91a3"
+      },
+      {
+        "name": "timeout-blocked",
+        "mode": "timeout",
+        "fios": "blocked",
+        "exit": 0,
+        "metrics": {
+          "generation": 1,
+          "wait_ns": 20041775,
+          "pause_ns": 20042990,
+          "all_acked": 0,
+          "cancelled": 1,
+          "first_owner": 17,
+          "first_label": "sceFiosFHReadSync",
+          "copy_count": 0,
+          "executor_tid": 0,
+          "cp_tid": 0,
+          "retire_tid": 0,
+          "hle_tid": 1158100,
+          "record_returned": 0,
+          "retired": 0,
+          "store_done": 1,
+          "fios_read_count": 1,
+          "fios_position": 64,
+          "mismatching_bytes": 0
+        },
+        "final_sha256": "c663cfac30430ae0063ef566967a3309489f9a0b6f74b6feefd93f163a593bc4",
+        "expected_sha256": "c663cfac30430ae0063ef566967a3309489f9a0b6f74b6feefd93f163a593bc4"
+      }
+    ]
+  },
+  "unit": [
+    {
+      "name": "host-build",
+      "command": [
+        "gcc",
+        "-O2",
+        "-g",
+        "-static",
+        "-pthread",
+        "-DLIFT_SYNC_CHECKS",
+        "-DLIFT_GENERATION_PAUSE",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "/home/icasula/e1-t65-generation-pause/tests/t65_generation_pause/contract.c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_generation_pause.c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-t65-evidence/unit-published/host"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "host",
+      "command": [
+        "/home/icasula/e1-t65-evidence/unit-published/host"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "aarch64-build",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-O2",
+        "-g",
+        "-static",
+        "-pthread",
+        "-DLIFT_SYNC_CHECKS",
+        "-DLIFT_GENERATION_PAUSE",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "/home/icasula/e1-t65-generation-pause/tests/t65_generation_pause/contract.c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_generation_pause.c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-t65-evidence/unit-published/aarch64"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "aarch64",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-t65-evidence/unit-published/aarch64"
+      ],
+      "rc": 0
+    }
+  ],
+  "executor": [
+    {
+      "command": [
+        "gcc",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-DLIFT_GENERATION_PAUSE",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/switch_videocore/include",
+        "-c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_generation_pause.c",
+        "-o",
+        "/home/icasula/e1-t65-evidence/executor/lift_generation_pause.o"
+      ],
+      "name": "lift_generation_pause",
+      "rc": 0
+    },
+    {
+      "command": [
+        "gcc",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-DLIFT_GENERATION_PAUSE",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/switch_videocore/include",
+        "-c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-t65-evidence/executor/lift_sync.o"
+      ],
+      "name": "lift_sync",
+      "rc": 0
+    },
+    {
+      "command": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-DLIFT_GENERATION_PAUSE",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/switch_videocore/include",
+        "/home/icasula/e1-t65-generation-pause/tests/t65_generation_pause/executor.cpp",
+        "/home/icasula/e1-t65-evidence/executor/lift_generation_pause.o",
+        "/home/icasula/e1-t65-evidence/executor/lift_sync.o",
+        "-o",
+        "/home/icasula/e1-t65-evidence/executor/executor"
+      ],
+      "name": "build",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/home/icasula/e1-t65-evidence/executor/executor"
+      ],
+      "name": "executor",
+      "rc": 0
+    }
+  ],
+  "native": {
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-no-pie",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GENERATION_PAUSE",
+      "-DME1_HOST_BENCH",
+      "-DME1_SERVICE_TEST",
+      "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+      "-I/home/icasula/e1-t65-generation-pause/runtime/bare",
+      "/home/icasula/e1-t65-generation-pause/tests/native_guest/contract.c",
+      "/home/icasula/e1-t65-generation-pause/tests/native_guest/guest.S",
+      "/home/icasula/e1-t65-evidence/native-final/libc.c",
+      "/home/icasula/e1-t65-evidence/native-final/threads.o",
+      "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_equeue.c",
+      "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_generation_pause.c",
+      "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_2c0.c",
+      "/home/icasula/e1-t65-generation-pause/runtime/bare/guest_context.c",
+      "/home/icasula/e1-t65-generation-pause/runtime/bare/guest_context.S",
+      "/home/icasula/e1-t65-generation-pause/runtime/bare/guest_call.S",
+      "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_spin_yield.S",
+      "-o",
+      "/home/icasula/e1-t65-evidence/native-final/contract"
+    ],
+    "results": [
+      {
+        "command": [
+          "qemu-aarch64-static",
+          "-cpu",
+          "max",
+          "-E",
+          "ME1_NATIVE_THREADS=1",
+          "/home/icasula/e1-t65-evidence/native-final/contract"
+        ],
+        "rc": 0
+      },
+      {
+        "command": [
+          "qemu-aarch64-static",
+          "-cpu",
+          "max",
+          "-E",
+          "ME1_NATIVE_THREADS=1",
+          "/home/icasula/e1-t65-evidence/native-final/contract"
+        ],
+        "rc": 0
+      },
+      {
+        "command": [
+          "qemu-aarch64-static",
+          "-cpu",
+          "max",
+          "-E",
+          "ME1_NATIVE_THREADS=1",
+          "/home/icasula/e1-t65-evidence/native-final/contract"
+        ],
+        "rc": 0
+      }
+    ]
+  },
+  "sdk": [
+    {
+      "name": "lift_generation_pause",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-DLIFT_GENERATION_PAUSE",
+        "-DLIFT_SYNC_CHECKS",
+        "-DLIFT_NOLOG",
+        "-DLIFT_TRACE_RING=0",
+        "-DLIFT_STOP=0",
+        "-DLIFT_FAULT=0",
+        "-DLIFT_NAME=generation_objects",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/opt/devkitpro/libounce/include",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/bare",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/replay",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/switch_videocore/include",
+        "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+        "-c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_generation_pause.c",
+        "-o",
+        "/home/icasula/e1-t65-evidence/sdk-published/lift_generation_pause.o"
+      ],
+      "source_sha256": "673ad0cc8dc62052af887f7e29f054aa65ac38d9a316d1f57d4515e727940632",
+      "object_sha256": "42c37dc36d8190963d5a541d58b6e92854e7016218a286c287d433ec1515d0ca",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0,
+        "mrs_tpidr_el0": 0
+      }
+    },
+    {
+      "name": "lift_sync",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-DLIFT_GENERATION_PAUSE",
+        "-DLIFT_SYNC_CHECKS",
+        "-DLIFT_NOLOG",
+        "-DLIFT_TRACE_RING=0",
+        "-DLIFT_STOP=0",
+        "-DLIFT_FAULT=0",
+        "-DLIFT_NAME=generation_objects",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/opt/devkitpro/libounce/include",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/bare",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/replay",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/switch_videocore/include",
+        "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+        "-c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_sync.c",
+        "-o",
+        "/home/icasula/e1-t65-evidence/sdk-published/lift_sync.o"
+      ],
+      "source_sha256": "0dc69a1c57e52b0c40fa0c7adc0ee20da03fd06745307725f73fd3aeb53eabaa",
+      "object_sha256": "91911ce66de610eb4055a893313485da064f82f2394af3cde418e79c5e4a5a37",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0,
+        "mrs_tpidr_el0": 0
+      }
+    },
+    {
+      "name": "lift_threads",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-DLIFT_GENERATION_PAUSE",
+        "-DLIFT_SYNC_CHECKS",
+        "-DLIFT_NOLOG",
+        "-DLIFT_TRACE_RING=0",
+        "-DLIFT_STOP=0",
+        "-DLIFT_FAULT=0",
+        "-DLIFT_NAME=generation_objects",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/opt/devkitpro/libounce/include",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/bare",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/replay",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/switch_videocore/include",
+        "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+        "-c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_threads.c",
+        "-o",
+        "/home/icasula/e1-t65-evidence/sdk-published/lift_threads.o"
+      ],
+      "source_sha256": "8f9e774516ef01c508bd41e6328e5239d8caee33d11f754793b0f3a96a895a33",
+      "object_sha256": "eba549e9bfc136b8959bf380a1a8a4d095d3b4a2066d98074dad9340e4367bf9",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0,
+        "mrs_tpidr_el0": 0
+      }
+    },
+    {
+      "name": "lift_dispatch",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-DLIFT_GENERATION_PAUSE",
+        "-DLIFT_SYNC_CHECKS",
+        "-DLIFT_NOLOG",
+        "-DLIFT_TRACE_RING=0",
+        "-DLIFT_STOP=0",
+        "-DLIFT_FAULT=0",
+        "-DLIFT_NAME=generation_objects",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/opt/devkitpro/libounce/include",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/bare",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/replay",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/switch_videocore/include",
+        "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+        "-c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_dispatch.c",
+        "-o",
+        "/home/icasula/e1-t65-evidence/sdk-published/lift_dispatch.o"
+      ],
+      "source_sha256": "a0e5fe82cac0a20393ff7864977e935bb608fe1a960fcfe8bb18974f3f9412d8",
+      "object_sha256": "a7730e70b567d6982b1e9d3a161c184da17be40b7615130e36aaa7b38f2f5b5e",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0,
+        "mrs_tpidr_el0": 0
+      }
+    },
+    {
+      "name": "runtime_lift",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-DLIFT_GENERATION_PAUSE",
+        "-DLIFT_SYNC_CHECKS",
+        "-DLIFT_NOLOG",
+        "-DLIFT_TRACE_RING=0",
+        "-DLIFT_STOP=0",
+        "-DLIFT_FAULT=0",
+        "-DLIFT_NAME=generation_objects",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/opt/devkitpro/libounce/include",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/bare",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/replay",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/switch_videocore/include",
+        "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+        "-c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/runtime_lift.c",
+        "-o",
+        "/home/icasula/e1-t65-evidence/sdk-published/runtime_lift.o"
+      ],
+      "source_sha256": "5664fbd41bbcd8b7677713d07b4fc3354a7c1ac6799f411b7395bdf9595def7a",
+      "object_sha256": "3b22082423ef5d7266b1e6b73fce99fd36b35df343601d5dc51b187d45cd7eb2",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0,
+        "mrs_tpidr_el0": 0
+      }
+    },
+    {
+      "name": "libc",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-DLIFT_GENERATION_PAUSE",
+        "-DLIFT_SYNC_CHECKS",
+        "-DLIFT_NOLOG",
+        "-DLIFT_TRACE_RING=0",
+        "-DLIFT_STOP=0",
+        "-DLIFT_FAULT=0",
+        "-DLIFT_NAME=generation_objects",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/opt/devkitpro/libounce/include",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/bare",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/replay",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/switch_videocore/include",
+        "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+        "-c",
+        "/home/icasula/e1-t65-evidence/sdk-published/libc.c",
+        "-o",
+        "/home/icasula/e1-t65-evidence/sdk-published/libc.o"
+      ],
+      "source_sha256": "a0d4da6690b7a3e9dce2a39d51791b8ec16b8b4bfc828d690993dfcc94e61841",
+      "object_sha256": "0d0a1d3ca95be69b59197053a6d4c6b9adc36fd08039c50bdbae2c978e07d896",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0,
+        "mrs_tpidr_el0": 0
+      }
+    },
+    {
+      "name": "adapter",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+        "-O2",
+        "-g",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-DLIFT_GENERATION_PAUSE",
+        "-DLIFT_SYNC_CHECKS",
+        "-DLIFT_NOLOG",
+        "-DLIFT_TRACE_RING=0",
+        "-DLIFT_STOP=0",
+        "-DLIFT_FAULT=0",
+        "-DLIFT_NAME=generation_objects",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/opt/devkitpro/libounce/include",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/bare",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/replay",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/switch_videocore/include",
+        "-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final",
+        "-std=gnu++20",
+        "-c",
+        "/home/icasula/e1-t65-evidence/sdk-published/adapter.cpp",
+        "-o",
+        "/home/icasula/e1-t65-evidence/sdk-published/adapter.o"
+      ],
+      "source_sha256": "8cc8f2a49c9571cb1d2a3c527174cc4565c9532a1d83a46bb9c9969668ae8c0c",
+      "object_sha256": "25ad6aa01cb7fadf3be885de502f0125b698be9c8d27055181d5063e0c036cd0",
+      "forbidden": {
+        "axflag": 0,
+        "xaflag": 0,
+        "cntvct_el0": 0,
+        "gcspr_el0": 0,
+        "tpidr2_el0": 0,
+        "mrs_tpidr_el0": 0
+      }
+    }
+  ],
+  "leaf": [
+    {
+      "target": "host",
+      "command": [
+        "make",
+        "-B",
+        "-C",
+        "/home/icasula/e1-t65-generation-pause/runtime/host",
+        "BUILD=/home/icasula/e1-t65-evidence/leaf/host",
+        "GUEST_GENERATION_PAUSE=1",
+        "ARTIFACT_ROOT=/home/icasula/e1-t40-game/artifacts",
+        "/home/icasula/e1-t65-evidence/leaf/host/lift_generation_pause.o",
+        "/home/icasula/e1-t65-evidence/leaf/host/lift_sync.o",
+        "/home/icasula/e1-t65-evidence/leaf/host/lift_dispatch.o",
+        "/home/icasula/e1-t65-evidence/leaf/host/lift_threads.o",
+        "/home/icasula/e1-t65-evidence/leaf/host/sw_libc_shims.o",
+        "/home/icasula/e1-t65-evidence/leaf/host/main.o"
+      ],
+      "rc": 0,
+      "objects": [
+        {
+          "name": "lift_generation_pause",
+          "sha256": "1178c5ea79cc53224b2673a9376f985a8cec598c1dd03c383dd11aae2a62b3f3",
+          "forbidden": {
+            "axflag": 0,
+            "xaflag": 0,
+            "gcspr_el0": 0,
+            "tpidr2_el0": 0
+          }
+        },
+        {
+          "name": "lift_sync",
+          "sha256": "44a9237de76c7b4eee4cd53779b6aedcf2c5b6dc2d1f2faedacbb6c004b13f01",
+          "forbidden": {
+            "axflag": 0,
+            "xaflag": 0,
+            "gcspr_el0": 0,
+            "tpidr2_el0": 0
+          }
+        },
+        {
+          "name": "lift_dispatch",
+          "sha256": "3fd077047a4d8b0bedaf26932f5c3f728edd3507e0fdb388890dc6b70e39a6c9",
+          "forbidden": {
+            "axflag": 0,
+            "xaflag": 0,
+            "gcspr_el0": 0,
+            "tpidr2_el0": 0
+          }
+        },
+        {
+          "name": "lift_threads",
+          "sha256": "73bc96e449ccc6f437611def1b89a27b447df849687970f7feda727f9c95d6d1",
+          "forbidden": {
+            "axflag": 0,
+            "xaflag": 0,
+            "gcspr_el0": 0,
+            "tpidr2_el0": 0
+          }
+        },
+        {
+          "name": "sw_libc_shims",
+          "sha256": "bd65434f87b8c24145b1c32fee4aeb53bfb46f5607510a80ba5df468801d1b2f",
+          "forbidden": {
+            "axflag": 0,
+            "xaflag": 0,
+            "gcspr_el0": 0,
+            "tpidr2_el0": 0
+          }
+        },
+        {
+          "name": "main",
+          "sha256": "a2ae66a99be4158970fea0a6069d578a0104b5268c8ae5fb11c3f2bc41e8162a",
+          "forbidden": {
+            "axflag": 0,
+            "xaflag": 0,
+            "gcspr_el0": 0,
+            "tpidr2_el0": 0
+          }
+        }
+      ]
+    },
+    {
+      "target": "switch",
+      "command": [
+        "make",
+        "-B",
+        "-f",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/Makefile.runtime-lift",
+        "TOPDIR=/home/icasula/e1-t65-generation-pause/runtime/switch",
+        "ROOT=/home/icasula/e1-t65-generation-pause",
+        "DEPSDIR=/home/icasula/e1-t65-evidence/leaf/build-runtime-lift",
+        "GUEST_GENERATION_PAUSE=1",
+        "ME1_NATIVE_2CORE=1",
+        "INCLUDE=-I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final -I/opt/devkitpro/libnx/include -I/opt/devkitpro/libounce/include -I/opt/devkitpro/portlibs/switch2/include",
+        "lift_generation_pause.o",
+        "lift_sync.o",
+        "lift_dispatch.o",
+        "lift_threads.o",
+        "sw_libc_shims.o",
+        "runtime_lift.o"
+      ],
+      "rc": 0,
+      "objects": [
+        {
+          "name": "lift_generation_pause",
+          "sha256": "3ed1240350f683facdf91eaa68e874fcf02a54dba21b674d30067bd6bac3eef2",
+          "forbidden": {
+            "axflag": 0,
+            "xaflag": 0,
+            "gcspr_el0": 0,
+            "tpidr2_el0": 0,
+            "cntvct_el0": 0,
+            "mrs_tpidr_el0": 0
+          }
+        },
+        {
+          "name": "lift_sync",
+          "sha256": "7fb0ab8fc13e88db1a64e2cb65bd272489255a351d8bd23870ce636678963ee5",
+          "forbidden": {
+            "axflag": 0,
+            "xaflag": 0,
+            "gcspr_el0": 0,
+            "tpidr2_el0": 0,
+            "cntvct_el0": 0,
+            "mrs_tpidr_el0": 0
+          }
+        },
+        {
+          "name": "lift_dispatch",
+          "sha256": "1e7e5e7bd14b1ecf15301515caaffc8da7271c38730aeb0b682b2cbeba8b4fbe",
+          "forbidden": {
+            "axflag": 0,
+            "xaflag": 0,
+            "gcspr_el0": 0,
+            "tpidr2_el0": 0,
+            "cntvct_el0": 0,
+            "mrs_tpidr_el0": 0
+          }
+        },
+        {
+          "name": "lift_threads",
+          "sha256": "2f16739787ef3a739430a861fe6f0948bf1979733609e5525d9964d91b5ffe2d",
+          "forbidden": {
+            "axflag": 0,
+            "xaflag": 0,
+            "gcspr_el0": 0,
+            "tpidr2_el0": 0,
+            "cntvct_el0": 0,
+            "mrs_tpidr_el0": 0
+          }
+        },
+        {
+          "name": "sw_libc_shims",
+          "sha256": "7d86bded2d64b6317869434fac8fc4480cf6e1d845cc1d893bc6560f29bd3481",
+          "forbidden": {
+            "axflag": 0,
+            "xaflag": 0,
+            "gcspr_el0": 0,
+            "tpidr2_el0": 0,
+            "cntvct_el0": 0,
+            "mrs_tpidr_el0": 0
+          }
+        },
+        {
+          "name": "runtime_lift",
+          "sha256": "2910aa75f0b3f4c75d0208116a1da6127c86c2598890107aa34e54c8676f991b",
+          "forbidden": {
+            "axflag": 0,
+            "xaflag": 0,
+            "gcspr_el0": 0,
+            "tpidr2_el0": 0,
+            "cntvct_el0": 0,
+            "mrs_tpidr_el0": 0
+          }
+        }
+      ]
+    }
+  ],
+  "make": [
+    {
+      "target": "host",
+      "enabled": "0",
+      "command": [
+        "make",
+        "-n",
+        "-B",
+        "-C",
+        "/home/icasula/e1-t65-generation-pause/runtime/host",
+        "GUEST_GENERATION_PAUSE=0",
+        "ARTIFACT_ROOT=/home/icasula/e1-t40-game/artifacts",
+        "build/main.o",
+        "build/lift_dispatch.o",
+        "build/lift_threads.o",
+        "build/sw_libc_shims.o",
+        "build/lift_generation_pause.o"
+      ],
+      "rc": 0,
+      "compiles": [
+        "aarch64-linux-gnu-gcc -pthread -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I/home/icasula/e1-t65-generation-pause/runtime/bare -Iinclude -I/home/icasula/e1-t65-generation-pause/runtime/switch/source -I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final -I/home/icasula/e1-t40-game/artifacts/out/pd3-gen -c main.c -o build/main.o",
+        "aarch64-linux-gnu-gcc -pthread -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I/home/icasula/e1-t65-generation-pause/runtime/bare -Iinclude -I/home/icasula/e1-t65-generation-pause/runtime/switch/source -I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final -I/home/icasula/e1-t40-game/artifacts/out/pd3-gen -c /home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_dispatch.c -o build/lift_dispatch.o",
+        "aarch64-linux-gnu-gcc -pthread -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I/home/icasula/e1-t65-generation-pause/runtime/bare -Iinclude -I/home/icasula/e1-t65-generation-pause/runtime/switch/source -I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final -I/home/icasula/e1-t40-game/artifacts/out/pd3-gen -c build/lift_threads.c -o build/lift_threads.o",
+        "aarch64-linux-gnu-gcc -pthread -I/home/icasula/e1-t65-generation-pause/runtime/bare -O2 -g -w -fshort-wchar -DME1_HOST_BENCH -DME1_HOST_ROOT='\"/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1/\"' -I/home/icasula/e1-t65-generation-pause/runtime/switch/source -I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final -I/home/icasula/e1-t40-game/artifacts/out/pd3-gen -I/home/icasula/e1-t40-game/artifacts/out/lift-gen -c build/sw_libc_shims.c -o build/sw_libc_shims.o",
+        "aarch64-linux-gnu-gcc -pthread -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I/home/icasula/e1-t65-generation-pause/runtime/bare -Iinclude -I/home/icasula/e1-t65-generation-pause/runtime/switch/source -I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final -I/home/icasula/e1-t40-game/artifacts/out/pd3-gen -c /home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_generation_pause.c -o build/lift_generation_pause.o"
+      ],
+      "objects": "OBJS := main lift_sync lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatch_support lift_cpu_fault lift_placeholders lift_guest_arena lift_hle_platform guest_call guest_context guest_context_asm dispatch_guest sw_trampoline lift_fast_libc bink_yield oodle_hle sw_libc_shims sw_libm_shims sw_heapwatch lift_threads lift_2c0 lift_spin_yield sw_threads_asm sw_gnm_driver filelist_blob shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map lift_hle_io"
+    },
+    {
+      "target": "switch",
+      "enabled": "0",
+      "command": [
+        "make",
+        "-n",
+        "-B",
+        "-f",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/Makefile.runtime-lift",
+        "BUILD=build-runtime-lift-0",
+        "TOPDIR=/home/icasula/e1-t65-generation-pause/runtime/switch",
+        "ROOT=/home/icasula/e1-t65-generation-pause",
+        "GUEST_GENERATION_PAUSE=0",
+        "ME1_NATIVE_2CORE=1",
+        "runtime_lift.o",
+        "lift_dispatch.o",
+        "lift_threads.o",
+        "sw_libc_shims.o",
+        "lift_generation_pause.o"
+      ],
+      "rc": 0,
+      "compiles": [
+        "aarch64-none-elf-gcc -MMD -MP -MF /runtime_lift.d -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -g -Wall -Wextra -O2 -ffunction-sections -mcpu=cortex-a78c+crypto -mtp=soft -fPIE   -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_NATIVE_2CORE -DLIFT_SYNC_CHECKS -DLIFT_YIELD_QUOTA=4096 -I/opt/devkitpro/libounce/include -I/opt/devkitpro/libnx/include -I/opt/devkitpro/portlibs/switch/include -I/home/icasula/e1-t65-evidence/make-release/build-runtime-lift-0 -Ibuild-runtime-lift-0 -I/home/icasula/e1-t65-generation-pause/out/lift-gen -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/out/codex-imports/final -I/home/icasula/e1-t65-generation-pause/out/pd3-gen  -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -c /home/icasula/e1-t65-generation-pause/runtime/switch/source/runtime_lift.c -o runtime_lift.o ",
+        "aarch64-none-elf-gcc -MMD -MP -MF /lift_dispatch.d -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -g -Wall -Wextra -O2 -ffunction-sections -mcpu=cortex-a78c+crypto -mtp=soft -fPIE   -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_NATIVE_2CORE -DLIFT_SYNC_CHECKS -DLIFT_YIELD_QUOTA=4096 -I/opt/devkitpro/libounce/include -I/opt/devkitpro/libnx/include -I/opt/devkitpro/portlibs/switch/include -I/home/icasula/e1-t65-evidence/make-release/build-runtime-lift-0 -Ibuild-runtime-lift-0 -I/home/icasula/e1-t65-generation-pause/out/lift-gen -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/out/codex-imports/final -I/home/icasula/e1-t65-generation-pause/out/pd3-gen  -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -c /home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_dispatch.c -o lift_dispatch.o ",
+        "aarch64-none-elf-gcc -MMD -MP -MF /lift_threads.d -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -g -Wall -Wextra -O2 -ffunction-sections -mcpu=cortex-a78c+crypto -mtp=soft -fPIE   -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_NATIVE_2CORE -DLIFT_SYNC_CHECKS -DLIFT_YIELD_QUOTA=4096 -I/opt/devkitpro/libounce/include -I/opt/devkitpro/libnx/include -I/opt/devkitpro/portlibs/switch/include -I/home/icasula/e1-t65-evidence/make-release/build-runtime-lift-0 -Ibuild-runtime-lift-0 -I/home/icasula/e1-t65-generation-pause/out/lift-gen -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/out/codex-imports/final -I/home/icasula/e1-t65-generation-pause/out/pd3-gen  -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -c /home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_threads.c -o lift_threads.o ",
+        "aarch64-none-elf-gcc -g -Wall -Wextra -O2 -ffunction-sections -mcpu=cortex-a78c+crypto -mtp=soft -fPIE   -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_NATIVE_2CORE -DLIFT_SYNC_CHECKS -DLIFT_YIELD_QUOTA=4096 -I/opt/devkitpro/libounce/include -I/opt/devkitpro/libnx/include -I/opt/devkitpro/portlibs/switch/include -I/home/icasula/e1-t65-evidence/make-release/build-runtime-lift-0 -Ibuild-runtime-lift-0 -I/home/icasula/e1-t65-generation-pause/out/lift-gen -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/out/codex-imports/final -I/home/icasula/e1-t65-generation-pause/out/pd3-gen  -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -w -c sw_libc_shims.c -o sw_libc_shims.o",
+        "aarch64-none-elf-gcc -MMD -MP -MF /lift_generation_pause.d -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -g -Wall -Wextra -O2 -ffunction-sections -mcpu=cortex-a78c+crypto -mtp=soft -fPIE   -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_NATIVE_2CORE -DLIFT_SYNC_CHECKS -DLIFT_YIELD_QUOTA=4096 -I/opt/devkitpro/libounce/include -I/opt/devkitpro/libnx/include -I/opt/devkitpro/portlibs/switch/include -I/home/icasula/e1-t65-evidence/make-release/build-runtime-lift-0 -Ibuild-runtime-lift-0 -I/home/icasula/e1-t65-generation-pause/out/lift-gen -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/out/codex-imports/final -I/home/icasula/e1-t65-generation-pause/out/pd3-gen  -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -c /home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_generation_pause.c -o lift_generation_pause.o "
+      ],
+      "objects": "OFILES := runtime_lift.o lift_sync.o guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o lift_hle_io.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_2c0.o lift_spin_yield.o lift_nro_io.o lift_session.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o"
+    },
+    {
+      "target": "host",
+      "enabled": "1",
+      "command": [
+        "make",
+        "-n",
+        "-B",
+        "-C",
+        "/home/icasula/e1-t65-generation-pause/runtime/host",
+        "GUEST_GENERATION_PAUSE=1",
+        "ARTIFACT_ROOT=/home/icasula/e1-t40-game/artifacts",
+        "build/main.o",
+        "build/lift_dispatch.o",
+        "build/lift_threads.o",
+        "build/sw_libc_shims.o",
+        "build/lift_generation_pause.o"
+      ],
+      "rc": 0,
+      "compiles": [
+        "aarch64-linux-gnu-gcc -pthread -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I/home/icasula/e1-t65-generation-pause/runtime/bare -Iinclude -I/home/icasula/e1-t65-generation-pause/runtime/switch/source -I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final -I/home/icasula/e1-t40-game/artifacts/out/pd3-gen -DLIFT_GENERATION_PAUSE -c main.c -o build/main.o",
+        "aarch64-linux-gnu-gcc -pthread -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I/home/icasula/e1-t65-generation-pause/runtime/bare -Iinclude -I/home/icasula/e1-t65-generation-pause/runtime/switch/source -I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final -I/home/icasula/e1-t40-game/artifacts/out/pd3-gen -DLIFT_GENERATION_PAUSE -c /home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_dispatch.c -o build/lift_dispatch.o",
+        "aarch64-linux-gnu-gcc -pthread -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I/home/icasula/e1-t65-generation-pause/runtime/bare -Iinclude -I/home/icasula/e1-t65-generation-pause/runtime/switch/source -I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final -I/home/icasula/e1-t40-game/artifacts/out/pd3-gen -DLIFT_GENERATION_PAUSE -c build/lift_threads.c -o build/lift_threads.o",
+        "aarch64-linux-gnu-gcc -pthread -I/home/icasula/e1-t65-generation-pause/runtime/bare -O2 -g -w -fshort-wchar -DME1_HOST_BENCH -DME1_HOST_ROOT='\"/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1/\"' -I/home/icasula/e1-t65-generation-pause/runtime/switch/source -I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final -I/home/icasula/e1-t40-game/artifacts/out/pd3-gen -I/home/icasula/e1-t40-game/artifacts/out/lift-gen -DLIFT_GENERATION_PAUSE -c build/sw_libc_shims.c -o build/sw_libc_shims.o",
+        "aarch64-linux-gnu-gcc -pthread -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I/home/icasula/e1-t65-generation-pause/runtime/bare -Iinclude -I/home/icasula/e1-t65-generation-pause/runtime/switch/source -I/home/icasula/e1-t40-game/artifacts/out/codex-imports/final -I/home/icasula/e1-t40-game/artifacts/out/pd3-gen -DLIFT_GENERATION_PAUSE -c /home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_generation_pause.c -o build/lift_generation_pause.o"
+      ],
+      "objects": "OBJS := main lift_sync lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatch_support lift_cpu_fault lift_placeholders lift_guest_arena lift_hle_platform guest_call guest_context guest_context_asm dispatch_guest sw_trampoline lift_fast_libc bink_yield oodle_hle sw_libc_shims sw_libm_shims sw_heapwatch lift_threads lift_2c0 lift_spin_yield sw_threads_asm sw_gnm_driver filelist_blob shims_gen dispatch_gen imports_gen import_names import_ids objects_gen import_map lift_generation_pause lift_hle_io"
+    },
+    {
+      "target": "switch",
+      "enabled": "1",
+      "command": [
+        "make",
+        "-n",
+        "-B",
+        "-f",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/Makefile.runtime-lift",
+        "BUILD=build-runtime-lift-1",
+        "TOPDIR=/home/icasula/e1-t65-generation-pause/runtime/switch",
+        "ROOT=/home/icasula/e1-t65-generation-pause",
+        "GUEST_GENERATION_PAUSE=1",
+        "ME1_NATIVE_2CORE=1",
+        "runtime_lift.o",
+        "lift_dispatch.o",
+        "lift_threads.o",
+        "sw_libc_shims.o",
+        "lift_generation_pause.o"
+      ],
+      "rc": 0,
+      "compiles": [
+        "aarch64-none-elf-gcc -MMD -MP -MF /runtime_lift.d -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -g -Wall -Wextra -O2 -ffunction-sections -mcpu=cortex-a78c+crypto -mtp=soft -fPIE  -DLIFT_GENERATION_PAUSE  -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_NATIVE_2CORE -DLIFT_SYNC_CHECKS -DLIFT_YIELD_QUOTA=4096 -I/opt/devkitpro/libounce/include -I/opt/devkitpro/libnx/include -I/opt/devkitpro/portlibs/switch/include -I/home/icasula/e1-t65-evidence/make-release/build-runtime-lift-1 -Ibuild-runtime-lift-1 -I/home/icasula/e1-t65-generation-pause/out/lift-gen -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/out/codex-imports/final -I/home/icasula/e1-t65-generation-pause/out/pd3-gen  -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -c /home/icasula/e1-t65-generation-pause/runtime/switch/source/runtime_lift.c -o runtime_lift.o ",
+        "aarch64-none-elf-gcc -MMD -MP -MF /lift_dispatch.d -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -g -Wall -Wextra -O2 -ffunction-sections -mcpu=cortex-a78c+crypto -mtp=soft -fPIE  -DLIFT_GENERATION_PAUSE  -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_NATIVE_2CORE -DLIFT_SYNC_CHECKS -DLIFT_YIELD_QUOTA=4096 -I/opt/devkitpro/libounce/include -I/opt/devkitpro/libnx/include -I/opt/devkitpro/portlibs/switch/include -I/home/icasula/e1-t65-evidence/make-release/build-runtime-lift-1 -Ibuild-runtime-lift-1 -I/home/icasula/e1-t65-generation-pause/out/lift-gen -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/out/codex-imports/final -I/home/icasula/e1-t65-generation-pause/out/pd3-gen  -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -c /home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_dispatch.c -o lift_dispatch.o ",
+        "aarch64-none-elf-gcc -MMD -MP -MF /lift_threads.d -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -g -Wall -Wextra -O2 -ffunction-sections -mcpu=cortex-a78c+crypto -mtp=soft -fPIE  -DLIFT_GENERATION_PAUSE  -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_NATIVE_2CORE -DLIFT_SYNC_CHECKS -DLIFT_YIELD_QUOTA=4096 -I/opt/devkitpro/libounce/include -I/opt/devkitpro/libnx/include -I/opt/devkitpro/portlibs/switch/include -I/home/icasula/e1-t65-evidence/make-release/build-runtime-lift-1 -Ibuild-runtime-lift-1 -I/home/icasula/e1-t65-generation-pause/out/lift-gen -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/out/codex-imports/final -I/home/icasula/e1-t65-generation-pause/out/pd3-gen  -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -c /home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_threads.c -o lift_threads.o ",
+        "aarch64-none-elf-gcc -g -Wall -Wextra -O2 -ffunction-sections -mcpu=cortex-a78c+crypto -mtp=soft -fPIE  -DLIFT_GENERATION_PAUSE  -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_NATIVE_2CORE -DLIFT_SYNC_CHECKS -DLIFT_YIELD_QUOTA=4096 -I/opt/devkitpro/libounce/include -I/opt/devkitpro/libnx/include -I/opt/devkitpro/portlibs/switch/include -I/home/icasula/e1-t65-evidence/make-release/build-runtime-lift-1 -Ibuild-runtime-lift-1 -I/home/icasula/e1-t65-generation-pause/out/lift-gen -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/out/codex-imports/final -I/home/icasula/e1-t65-generation-pause/out/pd3-gen  -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -w -c sw_libc_shims.c -o sw_libc_shims.o",
+        "aarch64-none-elf-gcc -MMD -MP -MF /lift_generation_pause.d -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -D__SWITCH__ -D__SWITCH2__ -I/opt/devkitpro/portlibs/switch2/include -g -Wall -Wextra -O2 -ffunction-sections -mcpu=cortex-a78c+crypto -mtp=soft -fPIE  -DLIFT_GENERATION_PAUSE  -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -DLIFT_NATIVE_2CORE -DLIFT_SYNC_CHECKS -DLIFT_YIELD_QUOTA=4096 -I/opt/devkitpro/libounce/include -I/opt/devkitpro/libnx/include -I/opt/devkitpro/portlibs/switch/include -I/home/icasula/e1-t65-evidence/make-release/build-runtime-lift-1 -Ibuild-runtime-lift-1 -I/home/icasula/e1-t65-generation-pause/out/lift-gen -I/home/icasula/e1-t65-generation-pause/runtime/bare -I/home/icasula/e1-t65-generation-pause/out/codex-imports/final -I/home/icasula/e1-t65-generation-pause/out/pd3-gen  -I/home/icasula/e1-t65-generation-pause/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=0 -DLIFT_FAULT=0 -DLIFT_NAME=runtime-lift -DLIFT_TRACE_FULL=0 -DLIFT_TRACE_RING=1 -c /home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_generation_pause.c -o lift_generation_pause.o "
+      ],
+      "objects": "OFILES := runtime_lift.o lift_sync.o lift_generation_pause.o guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o lift_hle_io.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_2c0.o lift_spin_yield.o lift_nro_io.o lift_session.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o"
+    }
+  ],
+  "overlay": {
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t65-generation-pause/scripts/t65_pause_readback.py",
+      "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/buffer_cache/buffer_cache.cpp",
+      "/home/icasula/e1-t65-evidence/overlay-published/upstream.cpp"
+    ],
+    "rc": 0,
+    "upstream_source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/buffer_cache/buffer_cache.cpp",
+    "upstream_sha256": "46a497bb52ad5cadb8959520831f9b61e0a0a0dd0330241e654914d79ab0d43b",
+    "generated_sha256": "0e6ac46cd11ad1ce63ca59dd7544d48b27c5fa72472bdf5b2d2b1e9c119b9307",
+    "vulkan_generated_sha256": "72a4cedee05ffccfc024f782807ebdf7e7dd3dcb8331fa763b7cc61d6cfa6a4f",
+    "functions": [
+      1,
+      2
+    ],
+    "pc_callback_equivalent": true
+  },
+  "bridge": [
+    {
+      "command": [
+        "gcc",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DLIFT_GENERATION_PAUSE",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/switch_videocore/abi",
+        "/home/icasula/e1-t65-generation-pause/tests/t65_generation_pause/bridge.c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_generation_pause.c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_sync.c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_videocore_bridge.c",
+        "-Wl,--gc-sections",
+        "-o",
+        "/home/icasula/e1-t65-evidence/bridge/host"
+      ],
+      "name": "host-build",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "command": [
+        "/home/icasula/e1-t65-evidence/bridge/host"
+      ],
+      "name": "host",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "command": [
+        "/home/icasula/e1-t65-evidence/bridge/host",
+        "invalid-idle"
+      ],
+      "name": "host-lock-negative",
+      "rc": -6,
+      "expected": -6
+    },
+    {
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DLIFT_GENERATION_PAUSE",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/home/icasula/e1-t65-generation-pause/runtime/switch/source",
+        "-I/home/icasula/e1-t65-generation-pause/renderer/switch_videocore/abi",
+        "-static",
+        "/home/icasula/e1-t65-generation-pause/tests/t65_generation_pause/bridge.c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_generation_pause.c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_sync.c",
+        "/home/icasula/e1-t65-generation-pause/runtime/switch/source/lift_videocore_bridge.c",
+        "-Wl,--gc-sections",
+        "-o",
+        "/home/icasula/e1-t65-evidence/bridge/aarch64"
+      ],
+      "name": "aarch64-build",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-t65-evidence/bridge/aarch64"
+      ],
+      "name": "aarch64",
+      "rc": 0,
+      "expected": 0
+    },
+    {
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/home/icasula/e1-t65-evidence/bridge/aarch64",
+        "invalid-idle"
+      ],
+      "name": "aarch64-lock-negative",
+      "rc": -6,
+      "expected": -6
+    }
+  ],
+  "evidence_root": "/home/icasula/e1-t65-evidence",
+  "nro_built": false,
+  "console_measured": false
+}

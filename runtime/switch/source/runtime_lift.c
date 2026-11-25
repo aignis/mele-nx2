@@ -1,3 +1,4 @@
+#include "lift_generation_pause.h"
 /* runtime-lift.nro entry: boots the lifted ME1 corpus (PIE/RELR, linked into this NRO) on the
  * real runtime/bare HLE, with the Switch-side platform layer in lift_*.c / lift_nro_io.c.
  *
@@ -237,8 +238,10 @@ static void runtime_thread(void *arg) {
     { extern int me1_native_main_start(void);
       if(me1_native_main_start()){mark("LIFT_NATIVE_MAIN_FAILED");g_entry_done=1;return;} }
     mark("LIFT_CALL_PROLOGUE_BEGIN");
+    lift_pause_guest_begin(0);
     g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                       LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
+    lift_pause_guest_end();
     g_entry_done = 1;
 #endif
 }
