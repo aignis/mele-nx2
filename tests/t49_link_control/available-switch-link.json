@@ -1,0 +1,715 @@
+{
+  "status": "PASS_SELECTED_PROVIDER_LINK_CONTROL",
+  "profile": "available-link-inventory-only",
+  "identity": {
+    "closure": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t7/abi/final-verification.json",
+    "closure_sha256": "49b1b22e226f13255a4fa29ede1570b2c9fe665a76ff4bfab712fd4bc866ee99",
+    "catalog": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t7/abi/link-catalog.json",
+    "catalog_sha256": "90afdadcca94cc795ffb385997c8efa9998bb516567ac7a4c676f1ec04b85097",
+    "build_id": "847cdaa29eb84bf7a1a1039007f73c01",
+    "elf": {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/10b-ME1-videocore-compute-diagnostic-nx2.elf",
+      "bytes": 362522064,
+      "sha256": "e24faa5233fac1f77a08e6578ae6a6aab8765612eba70aab1e0afdb712507684"
+    },
+    "map": {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/10b-ME1-videocore-compute-diagnostic.map",
+      "sha256": "84f1db6ba0ed153a37e62437c583b667762f1fd58a3ef0e6e914d69183411b19"
+    },
+    "raw_elf": {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/10b-ME1-videocore-compute-diagnostic.elf",
+      "sha256": "56a1e30d0f8f2f99c613768c9440ea349e78eab630c9484020ffdd1a5ddc41e7"
+    }
+  },
+  "groups": [
+    {
+      "group": "fast_libc",
+      "selected": [
+        {
+          "name": "lift_fast_memcpy",
+          "address": 163402592,
+          "size": 184,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+            "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+          },
+          "map_section": ".text.lift_fast_memcpy",
+          "map_range": [
+            163402592,
+            163402776
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_fast_memcmp",
+          "address": 163403392,
+          "size": 156,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+            "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+          },
+          "map_section": ".text.lift_fast_memcmp",
+          "map_range": [
+            163403392,
+            163403548
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_fast_memset",
+          "address": 163402816,
+          "size": 176,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+            "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+          },
+          "map_section": ".text.lift_fast_memset",
+          "map_range": [
+            163402816,
+            163402992
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_fast_strlen",
+          "address": 163403552,
+          "size": 164,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+            "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+          },
+          "map_section": ".text.lift_fast_strlen",
+          "map_range": [
+            163403552,
+            163403716
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_fast_wcscmp",
+          "address": 163403008,
+          "size": 192,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+            "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+          },
+          "map_section": ".text.lift_fast_wcscmp",
+          "map_range": [
+            163403008,
+            163403200
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_fast_wcslen",
+          "address": 163403744,
+          "size": 172,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+            "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+          },
+          "map_section": ".text.lift_fast_wcslen",
+          "map_range": [
+            163403744,
+            163403916
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_fast_memmove",
+          "address": 163402784,
+          "size": 4,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_fast_libc.o",
+            "sha256": "82f86ac0a69792bee9014b82d6013b7ea5140e003157a5ffc1848b1d11b00fab"
+          },
+          "map_section": ".text.lift_fast_memmove",
+          "map_range": [
+            163402784,
+            163402788
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        }
+      ],
+      "missing": [],
+      "scope": null
+    },
+    {
+      "group": "slow_libc",
+      "selected": [
+        {
+          "name": "hle_dispatch",
+          "address": 163568128,
+          "size": 32,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+            "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+          },
+          "map_section": ".text.hle_dispatch",
+          "map_range": [
+            163568128,
+            163568160
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "hle_dispatch_frame",
+          "address": 163518784,
+          "size": 49316,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+            "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+          },
+          "map_section": ".text.hle_dispatch_frame",
+          "map_range": [
+            163518784,
+            163568100
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        }
+      ],
+      "missing": [],
+      "scope": null
+    },
+    {
+      "group": "sdk_libc_targets",
+      "selected": [
+        {
+          "name": "memcpy",
+          "address": 171571584,
+          "size": 556,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "member",
+            "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/lib/pic/libg.a",
+            "member": "libc_a-memcpy.o",
+            "sha256": "03f66b059ffcf758e98557de517657fb58ffd6028e4ae950f14cb6bd5b12df14"
+          },
+          "map_section": ".text",
+          "map_range": [
+            171571584,
+            171572140
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "memset",
+          "address": 171598656,
+          "size": 260,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "member",
+            "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/lib/pic/libg.a",
+            "member": "libc_a-memset.o",
+            "sha256": "1181b14977e67c2646f41dfb42a945c0f264e8affcc29eec622eea11518ce684"
+          },
+          "map_section": ".text",
+          "map_range": [
+            171598656,
+            171598916
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "memmove",
+          "address": 171571584,
+          "size": 0,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "member",
+            "path": "/opt/devkitpro/devkitA64/aarch64-none-elf/lib/pic/libg.a",
+            "member": "libc_a-memcpy.o",
+            "sha256": "03f66b059ffcf758e98557de517657fb58ffd6028e4ae950f14cb6bd5b12df14"
+          },
+          "map_section": ".text",
+          "map_range": [
+            171571584,
+            171572140
+          ],
+          "strong_global": true,
+          "function_size_known": false
+        }
+      ],
+      "missing": [],
+      "scope": null
+    },
+    {
+      "group": "heap_frontend",
+      "selected": [
+        {
+          "name": "lift_fast_heap_realloc",
+          "address": 163628640,
+          "size": 152,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap.o",
+            "sha256": "7eb01d5e246b39b984b9a2a30af885110de544f05b587a8ef269665b65495d74"
+          },
+          "map_section": ".text.lift_fast_heap_realloc",
+          "map_range": [
+            163628640,
+            163628792
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_fast_heap_malloc",
+          "address": 163628256,
+          "size": 80,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap.o",
+            "sha256": "7eb01d5e246b39b984b9a2a30af885110de544f05b587a8ef269665b65495d74"
+          },
+          "map_section": ".text.lift_fast_heap_malloc",
+          "map_range": [
+            163628256,
+            163628336
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_heap_dispatch",
+          "address": 163629120,
+          "size": 2024,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap.o",
+            "sha256": "7eb01d5e246b39b984b9a2a30af885110de544f05b587a8ef269665b65495d74"
+          },
+          "map_section": ".text.lift_heap_dispatch",
+          "map_range": [
+            163629120,
+            163631144
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_fast_heap_free",
+          "address": 163628352,
+          "size": 260,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap.o",
+            "sha256": "7eb01d5e246b39b984b9a2a30af885110de544f05b587a8ef269665b65495d74"
+          },
+          "map_section": ".text.lift_fast_heap_free",
+          "map_range": [
+            163628352,
+            163628612
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_fast_heap_calloc",
+          "address": 163628800,
+          "size": 296,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap.o",
+            "sha256": "7eb01d5e246b39b984b9a2a30af885110de544f05b587a8ef269665b65495d74"
+          },
+          "map_section": ".text.lift_fast_heap_calloc",
+          "map_range": [
+            163628800,
+            163629096
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        }
+      ],
+      "missing": [],
+      "scope": null
+    },
+    {
+      "group": "heap_core",
+      "selected": [
+        {
+          "name": "lift_heap_memalign",
+          "address": 163633888,
+          "size": 404,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap_core.o",
+            "sha256": "ff3bde80f2880681ab695eaf296c80b80ef61541887bf4a4ebc9883256ff00a6"
+          },
+          "map_section": ".text.lift_heap_memalign",
+          "map_range": [
+            163633888,
+            163634292
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_heap_free",
+          "address": 163633632,
+          "size": 144,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap_core.o",
+            "sha256": "ff3bde80f2880681ab695eaf296c80b80ef61541887bf4a4ebc9883256ff00a6"
+          },
+          "map_section": ".text.lift_heap_free",
+          "map_range": [
+            163633632,
+            163633776
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_heap_malloc",
+          "address": 163632992,
+          "size": 452,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap_core.o",
+            "sha256": "ff3bde80f2880681ab695eaf296c80b80ef61541887bf4a4ebc9883256ff00a6"
+          },
+          "map_section": ".text.lift_heap_malloc",
+          "map_range": [
+            163632992,
+            163633444
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_heap_realloc",
+          "address": 163634304,
+          "size": 608,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap_core.o",
+            "sha256": "ff3bde80f2880681ab695eaf296c80b80ef61541887bf4a4ebc9883256ff00a6"
+          },
+          "map_section": ".text.lift_heap_realloc",
+          "map_range": [
+            163634304,
+            163634912
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        },
+        {
+          "name": "lift_heap_calloc",
+          "address": 163633472,
+          "size": 140,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/lift_heap_core.o",
+            "sha256": "ff3bde80f2880681ab695eaf296c80b80ef61541887bf4a4ebc9883256ff00a6"
+          },
+          "map_section": ".text.lift_heap_calloc",
+          "map_range": [
+            163633472,
+            163633612
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        }
+      ],
+      "missing": [],
+      "scope": null
+    },
+    {
+      "group": "FIOS",
+      "selected": [
+        {
+          "name": "fios_suffix",
+          "address": 163502592,
+          "size": 300,
+          "binding": 0,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+            "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+          },
+          "map_section": ".text.fios_suffix",
+          "map_range": [
+            163502592,
+            163502892
+          ],
+          "strong_global": false,
+          "function_size_known": true
+        },
+        {
+          "name": "fios_find",
+          "address": 163505344,
+          "size": 208,
+          "binding": 0,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+            "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+          },
+          "map_section": ".text.fios_find",
+          "map_range": [
+            163505344,
+            163505552
+          ],
+          "strong_global": false,
+          "function_size_known": true
+        },
+        {
+          "name": "fios_size_of",
+          "address": 163506144,
+          "size": 184,
+          "binding": 0,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+            "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+          },
+          "map_section": ".text.fios_size_of",
+          "map_range": [
+            163506144,
+            163506328
+          ],
+          "strong_global": false,
+          "function_size_known": true
+        },
+        {
+          "name": "fios_open_path",
+          "address": 163506336,
+          "size": 508,
+          "binding": 0,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+            "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+          },
+          "map_section": ".text.fios_open_path",
+          "map_range": [
+            163506336,
+            163506844
+          ],
+          "strong_global": false,
+          "function_size_known": true
+        },
+        {
+          "name": "fios_path",
+          "address": 163507712,
+          "size": 192,
+          "binding": 0,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+            "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+          },
+          "map_section": ".text.fios_path",
+          "map_range": [
+            163507712,
+            163507904
+          ],
+          "strong_global": false,
+          "function_size_known": true
+        },
+        {
+          "name": "fios_log",
+          "address": 163507904,
+          "size": 544,
+          "binding": 0,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+            "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+          },
+          "map_section": ".text.fios_log",
+          "map_range": [
+            163507904,
+            163508448
+          ],
+          "strong_global": false,
+          "function_size_known": true
+        },
+        {
+          "name": "fios_dir_read",
+          "address": 163508448,
+          "size": 992,
+          "binding": 0,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+            "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+          },
+          "map_section": ".text.fios_dir_read",
+          "map_range": [
+            163508448,
+            163509440
+          ],
+          "strong_global": false,
+          "function_size_known": true
+        },
+        {
+          "name": "hle_dispatch",
+          "address": 163568128,
+          "size": 32,
+          "binding": 1,
+          "kind": 2,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/sw_libc_shims.o",
+            "sha256": "91a212d542c49f6e9e5f1e36aa7edf8a8740894c7b758b780fb07aad77dcb014"
+          },
+          "map_section": ".text.hle_dispatch",
+          "map_range": [
+            163568128,
+            163568160
+          ],
+          "strong_global": true,
+          "function_size_known": true
+        }
+      ],
+      "missing": [],
+      "scope": "FIOS local functions may be inlined into this selected slow dispatcher; absence of a local symbol is not absence of writes."
+    },
+    {
+      "group": "call_guest_cb",
+      "selected": [
+        {
+          "name": "call_guest_cb",
+          "address": 163579976,
+          "size": 0,
+          "binding": 1,
+          "kind": 0,
+          "provider": {
+            "kind": "object",
+            "path": "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/bare_guest_call.o",
+            "sha256": "5cae1a6fce110654f3d012245d3401e9b10146c78e27a623b75815b519368ff4"
+          },
+          "map_section": ".text",
+          "map_range": [
+            163579976,
+            163580188
+          ],
+          "strong_global": true,
+          "function_size_known": false
+        }
+      ],
+      "missing": [],
+      "scope": null
+    },
+    {
+      "group": "guest_reservation",
+      "selected": [],
+      "missing": [
+        "lift_guest_store_acquire",
+        "lift_guest_store_release"
+      ],
+      "scope": null
+    },
+    {
+      "group": "write_provider",
+      "selected": [],
+      "missing": [
+        "lift_vc_memory_write_acquire",
+        "lift_vc_memory_write_release"
+      ],
+      "scope": null
+    }
+  ],
+  "reservation_links": {
+    "callback_calls_generated_store_thunk": false,
+    "acquire_calls_write_provider": false,
+    "release_calls_write_provider": false
+  },
+  "call_edges": {
+    "call_guest_cb": {
+      "scope": "containing input section upper bound (ELF symbol size=0)",
+      "start": 163579976,
+      "stop": 163580188,
+      "targets": [
+        "_recomp_guest_context_v2"
+      ],
+      "disassembly": "\n/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/build-10b-ME1-videocore-compute-diagnostic/10b-ME1-videocore-compute-diagnostic-nx2.elf:     file format elf64-littleaarch64\n\n\nDisassembly of section .text:\n\n0000000009c00848 <call_guest_cb>:\n 9c00848:\ta9b553f3 \tstp\tx19, x20, [sp, #-176]!\n 9c0084c:\ta9015bf5 \tstp\tx21, x22, [sp, #16]\n 9c00850:\ta90263f7 \tstp\tx23, x24, [sp, #32]\n 9c00854:\ta9036bf9 \tstp\tx25, x26, [sp, #48]\n 9c00858:\ta90473fb \tstp\tx27, x28, [sp, #64]\n 9c0085c:\ta9057bfd \tstp\tx29, x30, [sp, #80]\n 9c00860:\t6d0627e8 \tstp\td8, d9, [sp, #96]\n 9c00864:\t6d072fea \tstp\td10, d11, [sp, #112]\n 9c00868:\t6d0837ec \tstp\td12, d13, [sp, #128]\n 9c0086c:\t6d093fee \tstp\td14, d15, [sp, #144]\n 9c00870:\td53b4411 \tmrs\tx17, fpcr\n 9c00874:\tf90053f1 \tstr\tx17, [sp, #160]\n 9c00878:\td53b4431 \tmrs\tx17, fpsr\n 9c0087c:\tf90057f1 \tstr\tx17, [sp, #168]\n 9c00880:\t910003fd \tmov\tx29, sp\n 9c00884:\taa0003f0 \tmov\tx16, x0\n 9c00888:\taa0103fc \tmov\tx28, x1\n 9c0088c:\taa0203fb \tmov\tx27, x2\n 9c00890:\taa0303fa \tmov\tx26, x3\n 9c00894:\taa0403f8 \tmov\tx24, x4\n 9c00898:\taa0503f7 \tmov\tx23, x5\n 9c0089c:\taa0603f6 \tmov\tx22, x6\n 9c008a0:\td100235a \tsub\tx26, x26, #0x8\n 9c008a4:\tf83a6b9f \tstr\txzr, [x28, x26]\n 9c008a8:\ta9bf7bf0 \tstp\tx16, x30, [sp, #-16]!\n 9c008ac:\t97ff4d9d \tbl\t9bd3f20 <_recomp_guest_context_v2>\n 9c008b0:\taa1003e4 \tmov\tx4, x16\n 9c008b4:\ta8c17bf0 \tldp\tx16, x30, [sp], #16\n 9c008b8:\tf9419891 \tldr\tx17, [x4, #816]\n 9c008bc:\td51b4211 \tmsr\tnzcv, x17\n 9c008c0:\td63f0200 \tblr\tx16\n 9c008c4:\td53b4211 \tmrs\tx17, nzcv\n 9c008c8:\ta9bf7bf0 \tstp\tx16, x30, [sp, #-16]!\n 9c008cc:\t97ff4d95 \tbl\t9bd3f20 <_recomp_guest_context_v2>\n 9c008d0:\taa1003e4 \tmov\tx4, x16\n 9c008d4:\ta8c17bf0 \tldp\tx16, x30, [sp], #16\n 9c008d8:\tf9019891 \tstr\tx17, [x4, #816]\n 9c008dc:\taa1303e0 \tmov\tx0, x19\n 9c008e0:\tf94053f1 \tldr\tx17, [sp, #160]\n 9c008e4:\td51b4411 \tmsr\tfpcr, x17\n 9c008e8:\tf94057f1 \tldr\tx17, [sp, #168]\n 9c008ec:\td51b4431 \tmsr\tfpsr, x17\n 9c008f0:\t6d493fee \tldp\td14, d15, [sp, #144]\n 9c008f4:\t6d4837ec \tldp\td12, d13, [sp, #128]\n 9c008f8:\t6d472fea \tldp\td10, d11, [sp, #112]\n 9c008fc:\t6d4627e8 \tldp\td8, d9, [sp, #96]\n 9c00900:\ta9457bfd \tldp\tx29, x30, [sp, #80]\n 9c00904:\ta94473fb \tldp\tx27, x28, [sp, #64]\n 9c00908:\ta9436bf9 \tldp\tx25, x26, [sp, #48]\n 9c0090c:\ta94263f7 \tldp\tx23, x24, [sp, #32]\n 9c00910:\ta9415bf5 \tldp\tx21, x22, [sp, #16]\n 9c00914:\ta8cb53f3 \tldp\tx19, x20, [sp], #176\n 9c00918:\td65f03c0 \tret\n"
+    }
+  },
+  "native_composition": "BLOCKED_PENDING_REVIEWED_T40_T44_T46_CUT",
+  "missing_native_symbols": [
+    "lift_guest_store_acquire",
+    "lift_guest_store_release",
+    "lift_vc_memory_write_acquire",
+    "lift_vc_memory_write_release"
+  ],
+  "blocked_dependencies": [
+    "T40 final Switch ELF/map and complete ABI closure not available",
+    "T44 pad publication and complete host-writer review pending",
+    "T46 CP/renderer writer ownership review pending"
+  ],
+  "scope": "Selected-provider link identity only. Symbol presence and call edges do not prove interval/lock correctness or complete host-writer coverage; never authorizes composition or FTP by itself.",
+  "abi_reuse_scope": "Consumes pinned executed-link/postlink closure; rechecks selected providers and exact ELF/map identities. Does not rerun all compile/header receipts or certify writer coverage."
+}
