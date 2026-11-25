@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "case": "wrong-owner",
+      "passed": true,
+      "rc": 1,
+      "unchanged_on_rejection": true
+    },
+    {
+      "case": "live-owner",
+      "passed": true,
+      "rc": 1,
+      "unchanged_on_rejection": true
+    },
+    {
+      "case": "already-held",
+      "passed": true,
+      "rc": 1,
+      "unchanged_on_rejection": true
+    },
+    {
+      "case": "valid-release",
+      "passed": true,
+      "rc": 0,
+      "unchanged_on_rejection": false
+    }
+  ],
+  "scope": "isolated fixture lock, not the handed-off real reservation"
+}

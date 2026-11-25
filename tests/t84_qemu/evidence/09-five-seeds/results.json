@@ -1,0 +1,207 @@
+[
+  {
+    "variant": "09",
+    "seed": 101,
+    "status": "PASS",
+    "injected_hang_control_pass": false,
+    "ime_seconds": 804.443681566001,
+    "stop": "IME",
+    "seconds": 818.1697296310012,
+    "returncode": -9,
+    "termination": "controlled_SIGKILL_after_capture",
+    "flips": 3191,
+    "guest_blocks": 486766,
+    "crashes": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0,
+      "HOST_BLOCK_FAULT": 0,
+      "HOST_CRASH": 0,
+      "WAIT_REG_MEM timeout": 0,
+      "VC_MOCK_VIOLATION": 0,
+      "Assertion": 0,
+      "assertion failed": 0,
+      "Segmentation fault": 0,
+      "Aborted": 0,
+      "qemu: uncaught target signal": 0
+    },
+    "guest_thread_cpu_roles": {
+      "1167204": {
+        "role": "guest",
+        "slot": 19,
+        "reported_cpu": 1
+      }
+    },
+    "stacks_saved_before_termination": true,
+    "conflicting_pids": [],
+    "binary_sha256": "96684856f5ec27148f90aa995d52e888ba5601eda4f2a9f8d89b009de87fb913",
+    "log_sha256": "312aaa58cc50caa89d4ddd8a03969b14379bace848ae3cd322c7757fc6dc23a8",
+    "stacks_sha256": "fafc620fafd497f7a6a073fad73a64aad2ff6ad0e85f7ea4a6e7d810e44387ce",
+    "cpu_samples_sha256": "ec3d7a1ef4ed86a7935503f25602058d1993fa23ae2dc541b8b5d6f6d533ca03",
+    "perturbations": 7735
+  },
+  {
+    "variant": "09",
+    "seed": 202,
+    "status": "PASS",
+    "injected_hang_control_pass": false,
+    "ime_seconds": 781.3514527429943,
+    "stop": "IME",
+    "seconds": 782.6072984499915,
+    "returncode": -9,
+    "termination": "controlled_SIGKILL_after_capture",
+    "flips": 3178,
+    "guest_blocks": 478966,
+    "crashes": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0,
+      "HOST_BLOCK_FAULT": 0,
+      "HOST_CRASH": 0,
+      "WAIT_REG_MEM timeout": 0,
+      "VC_MOCK_VIOLATION": 0,
+      "Assertion": 0,
+      "assertion failed": 0,
+      "Segmentation fault": 0,
+      "Aborted": 0,
+      "qemu: uncaught target signal": 0
+    },
+    "guest_thread_cpu_roles": {
+      "1170171": {
+        "role": "guest",
+        "slot": 3,
+        "reported_cpu": 0
+      }
+    },
+    "stacks_saved_before_termination": true,
+    "conflicting_pids": [],
+    "binary_sha256": "96684856f5ec27148f90aa995d52e888ba5601eda4f2a9f8d89b009de87fb913",
+    "log_sha256": "4c99a208fe3c7ef4c2ec244c04cde2a6091517ad4a01b03f11517a5d7ad6ccf1",
+    "stacks_sha256": "f83089cffd2de6e5c0ae5e3c9cfd711ec83dcb455ab600c1b2355973dd3047ab",
+    "cpu_samples_sha256": "f2a6514c2d15fe4aaf02999e8b928a3c4e8c45f62edd2f991fd8423c91d593d6",
+    "perturbations": 7610
+  },
+  {
+    "variant": "09",
+    "seed": 303,
+    "status": "PASS",
+    "injected_hang_control_pass": false,
+    "ime_seconds": 771.2977989589999,
+    "stop": "IME",
+    "seconds": 772.4495165029948,
+    "returncode": -9,
+    "termination": "controlled_SIGKILL_after_capture",
+    "flips": 3117,
+    "guest_blocks": 476360,
+    "crashes": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0,
+      "HOST_BLOCK_FAULT": 0,
+      "HOST_CRASH": 0,
+      "WAIT_REG_MEM timeout": 0,
+      "VC_MOCK_VIOLATION": 0,
+      "Assertion": 0,
+      "assertion failed": 0,
+      "Segmentation fault": 0,
+      "Aborted": 0,
+      "qemu: uncaught target signal": 0
+    },
+    "guest_thread_cpu_roles": {
+      "1173578": {
+        "role": "guest",
+        "slot": -1,
+        "reported_cpu": 1
+      }
+    },
+    "stacks_saved_before_termination": true,
+    "conflicting_pids": [],
+    "binary_sha256": "96684856f5ec27148f90aa995d52e888ba5601eda4f2a9f8d89b009de87fb913",
+    "log_sha256": "8c1a8f8b915135ebaab69fbfca8eaa1b97b11f1273adb34b64b62cf4f662cdae",
+    "stacks_sha256": "296d7078e0da7660f201f34e76cd7f0ee9aafd3603f7935f8713ded771374d97",
+    "cpu_samples_sha256": "fb105bd9827652fb9e16df54447b1f6277443da0420fdb6071bae1b4e48a3508",
+    "perturbations": 7550
+  },
+  {
+    "variant": "09",
+    "seed": 404,
+    "status": "PASS",
+    "injected_hang_control_pass": false,
+    "ime_seconds": 819.6229513900034,
+    "stop": "IME",
+    "seconds": 827.2410635809938,
+    "returncode": -9,
+    "termination": "controlled_SIGKILL_after_capture",
+    "flips": 3172,
+    "guest_blocks": 481178,
+    "crashes": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0,
+      "HOST_BLOCK_FAULT": 0,
+      "HOST_CRASH": 0,
+      "WAIT_REG_MEM timeout": 0,
+      "VC_MOCK_VIOLATION": 0,
+      "Assertion": 0,
+      "assertion failed": 0,
+      "Segmentation fault": 0,
+      "Aborted": 0,
+      "qemu: uncaught target signal": 0
+    },
+    "guest_thread_cpu_roles": {
+      "1177454": {
+        "role": "guest",
+        "slot": 19,
+        "reported_cpu": 1
+      }
+    },
+    "stacks_saved_before_termination": true,
+    "conflicting_pids": [],
+    "binary_sha256": "96684856f5ec27148f90aa995d52e888ba5601eda4f2a9f8d89b009de87fb913",
+    "log_sha256": "9c836211663ec89ef8ea5b3357a021ccbca1b8500a1b64f5c02863369f3450f6",
+    "stacks_sha256": "4caa21a26b9004c9e506f80be143ff7f8213f83cdea3b9356b03f5ae5cd47a83",
+    "cpu_samples_sha256": "50f25f8d66dcfb83a4d450fe49e670a99d2bf2d02f9fa2e0bf57ad7a2d1c6980",
+    "perturbations": 7654
+  },
+  {
+    "variant": "09",
+    "seed": 505,
+    "status": "PASS",
+    "injected_hang_control_pass": false,
+    "ime_seconds": 725.1688217019982,
+    "stop": "IME",
+    "seconds": 730.6684822300012,
+    "returncode": -9,
+    "termination": "controlled_SIGKILL_after_capture",
+    "flips": 3187,
+    "guest_blocks": 478489,
+    "crashes": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0,
+      "HOST_BLOCK_FAULT": 0,
+      "HOST_CRASH": 0,
+      "WAIT_REG_MEM timeout": 0,
+      "VC_MOCK_VIOLATION": 0,
+      "Assertion": 0,
+      "assertion failed": 0,
+      "Segmentation fault": 0,
+      "Aborted": 0,
+      "qemu: uncaught target signal": 0
+    },
+    "guest_thread_cpu_roles": {
+      "1180010": {
+        "role": "guest",
+        "slot": -1,
+        "reported_cpu": 1
+      }
+    },
+    "stacks_saved_before_termination": true,
+    "conflicting_pids": [],
+    "binary_sha256": "96684856f5ec27148f90aa995d52e888ba5601eda4f2a9f8d89b009de87fb913",
+    "log_sha256": "2dce0b7e30d2c671291a44d56bfc3eb76518de13fb8123f918eeb104c7af9733",
+    "stacks_sha256": "7100c8ebfe7cfdfe6858e35010353125f0d3604630315d823eb046de968c99bf",
+    "cpu_samples_sha256": "d27262b106eac0367b4ef965c8d9e8f216535cb23b7e999b68e7331e31220f0a",
+    "perturbations": 7569
+  }
+]

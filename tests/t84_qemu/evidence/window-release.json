@@ -1,0 +1,21 @@
+{
+  "status": "RELEASED",
+  "previous": {
+    "owner": "E2 T84",
+    "pid": 1167199,
+    "output": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t84/09-five-seeds",
+    "seeds": [
+      101,
+      202,
+      303,
+      404,
+      505
+    ]
+  },
+  "owner_verified": true,
+  "previous_process_absent": true,
+  "exclusive_flock_acquired": true,
+  "next": "E3 T96; E1 T95 afterwards",
+  "released_unix_time": 1795598930.9513185,
+  "mechanism": "exclusive nonblocking flock, owner check, metadata close, LOCK_UN; lock inode preserved"
+}

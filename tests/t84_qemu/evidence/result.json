@@ -1,6 +1,6 @@
 {
-  "task": "T84",
-  "status": "BASELINE_FIVE_SEEDS_RUNNING",
+  "task": "T84 closed by T97",
+  "status": "PASS",
   "negative_control": "PASS: actual injected HLE hang, seed 101, STALL_120S, all translated-thread backtraces and live fiber contexts saved before termination",
   "baseline_reference_binary_sha256": "e06d844d2a2e4e307fe7263889fc1f5176f19431b85140f2f98aaa6e95ed6800",
   "instrumented_binary_sha256": "96684856f5ec27148f90aa995d52e888ba5601eda4f2a9f8d89b009de87fb913",
@@ -11,8 +11,27 @@
     404,
     505
   ],
-  "runner_pid": 1167199,
   "output": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t84/09-five-seeds",
-  "completion": "summary.json status PASS with ime_passes=5; incomplete until then",
-  "scope": "CPU/HLE runtime and 466 real guest objects + VC mock, not renderer/Horizon/FPS"
+  "scope": "CPU/HLE runtime and 466 real guest objects + VC mock, not renderer/Horizon/FPS",
+  "ime_passes": 5,
+  "completed": 5,
+  "ime_seconds": [
+    804.443681566001,
+    781.3514527429943,
+    771.2977989589999,
+    819.6229513900034,
+    725.1688217019982
+  ],
+  "ime_median_seconds": 781.3514527429943,
+  "ime_min_seconds": 725.1688217019982,
+  "ime_max_seconds": 819.6229513900034,
+  "crashes": 0,
+  "interfering_qemu_processes": 0,
+  "summary_sha256": "ea3888d9f81862041e118e8e0c0016039fa053d981e1d1abae9cad6f0a862d81",
+  "summary": "09-five-seeds/summary.json",
+  "cpu_evidence": "09-five-seeds/cpu-role-summary.json",
+  "termination": "Intentional SIGKILL only after IME/stall and complete stack capture; recorded separately from guest crashes.",
+  "reservation": "Released after owner and process checks, exclusive flock and LOCK_UN; E3 T96 next, then E1 T95. See window-release.json.",
+  "native_multicore_status": "NOT_TESTED: this is the cooperative 09 reference, not acceptance of B1/B2/B3/B4/B6 or native coordination.",
+  "candidate_comparisons": "Baseline ready for matched-seed comparison. No other variant was executed in this batch."
 }

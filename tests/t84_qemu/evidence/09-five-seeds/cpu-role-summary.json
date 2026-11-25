@@ -1,0 +1,208 @@
+[
+  {
+    "seed": 101,
+    "ime_seconds": 804.443681566001,
+    "flips": 3191,
+    "guest_os_threads": {
+      "1167204": {
+        "observed_proc_cpus": [
+          0,
+          1
+        ],
+        "reported_guest_cpus": [
+          0,
+          1
+        ],
+        "observed_guest_slots": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          24
+        ],
+        "samples": 801
+      }
+    },
+    "cooperative_fiber_contexts_in_final_stack": 26,
+    "scope": "09 cooperative fibers share one attributed guest Linux thread; CPU migration on allowed PC CPUs, not Horizon affinity or multicore guest acceptance."
+  },
+  {
+    "seed": 202,
+    "ime_seconds": 781.3514527429943,
+    "flips": 3178,
+    "guest_os_threads": {
+      "1170171": {
+        "observed_proc_cpus": [
+          0,
+          1
+        ],
+        "reported_guest_cpus": [
+          0,
+          1
+        ],
+        "observed_guest_slots": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "samples": 777
+      }
+    },
+    "cooperative_fiber_contexts_in_final_stack": 26,
+    "scope": "09 cooperative fibers share one attributed guest Linux thread; CPU migration on allowed PC CPUs, not Horizon affinity or multicore guest acceptance."
+  },
+  {
+    "seed": 303,
+    "ime_seconds": 771.2977989589999,
+    "flips": 3117,
+    "guest_os_threads": {
+      "1173578": {
+        "observed_proc_cpus": [
+          0,
+          1
+        ],
+        "reported_guest_cpus": [
+          0,
+          1
+        ],
+        "observed_guest_slots": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "samples": 767
+      }
+    },
+    "cooperative_fiber_contexts_in_final_stack": 26,
+    "scope": "09 cooperative fibers share one attributed guest Linux thread; CPU migration on allowed PC CPUs, not Horizon affinity or multicore guest acceptance."
+  },
+  {
+    "seed": 404,
+    "ime_seconds": 819.6229513900034,
+    "flips": 3172,
+    "guest_os_threads": {
+      "1177454": {
+        "observed_proc_cpus": [
+          0,
+          1
+        ],
+        "reported_guest_cpus": [
+          0,
+          1
+        ],
+        "observed_guest_slots": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          24,
+          26,
+          27
+        ],
+        "samples": 815
+      }
+    },
+    "cooperative_fiber_contexts_in_final_stack": 26,
+    "scope": "09 cooperative fibers share one attributed guest Linux thread; CPU migration on allowed PC CPUs, not Horizon affinity or multicore guest acceptance."
+  },
+  {
+    "seed": 505,
+    "ime_seconds": 725.1688217019982,
+    "flips": 3187,
+    "guest_os_threads": {
+      "1180010": {
+        "observed_proc_cpus": [
+          0,
+          1
+        ],
+        "reported_guest_cpus": [
+          0,
+          1
+        ],
+        "observed_guest_slots": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          22,
+          24
+        ],
+        "samples": 722
+      }
+    },
+    "cooperative_fiber_contexts_in_final_stack": 26,
+    "scope": "09 cooperative fibers share one attributed guest Linux thread; CPU migration on allowed PC CPUs, not Horizon affinity or multicore guest acceptance."
+  }
+]

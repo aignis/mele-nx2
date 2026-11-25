@@ -39,3 +39,11 @@ Scope: real 466-object AArch64 guest corpus and CPU/HLE runtime with the existin
 VC mock/Oodle bench. These results do not run NVK, Horizon affinity SVCs or the
 Switch renderer, and are not menu FPS measurements. Native coordination still
 requires T65/T37 before target composition.
+
+Completed baseline: see evidence/result.json and evidence/09-five-seeds/summary.json.
+The five seeds reached IME; raw and compressed log SHA-256 values, attributed
+thread CPUs, final stacks and the verified 120-second negative control are
+versioned alongside those results. Window release is audited in
+ evidence/window-release.json (E3 T96, then E1 T95). release.py verifies owner,
+completed summary, absent owner process and exclusive flock before clearing
+metadata and unlocking; it never unlinks the shared lock inode.

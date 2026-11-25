@@ -1,0 +1,294 @@
+{
+  "status": "HASHES_VERIFIED",
+  "files": [
+    {
+      "path": "09-five-seeds/101/command.json",
+      "sha256": "1c00bae4b93095e81f82d858ca3e6afd23ff835c6933737f9fc71a64abaf4091",
+      "bytes": 1432
+    },
+    {
+      "path": "09-five-seeds/101/cpu-threads.jsonl.gz",
+      "sha256": "953fbe543a05fab06e8966291c1110d4af4e90de34efcf6af93922f090f53a3d",
+      "bytes": 18361,
+      "uncompressed_sha256": "ec3d7a1ef4ed86a7935503f25602058d1993fa23ae2dc541b8b5d6f6d533ca03"
+    },
+    {
+      "path": "09-five-seeds/101/debugger-command.json",
+      "sha256": "9c6a32e3012f058edd9e4a60b2c0eacb176b5c6078b4a7088ce0ce101410e0c9",
+      "bytes": 644
+    },
+    {
+      "path": "09-five-seeds/101/pretermination.json",
+      "sha256": "46770abfd06387896f831955efa83fe81e880fc77e8ff90dcca14982679ec04c",
+      "bytes": 348
+    },
+    {
+      "path": "09-five-seeds/101/qemu.log.gz",
+      "sha256": "05f39c40f1b706a7996d764309ce6402e7e27c4dddc47d9b1ed9d85753772495",
+      "bytes": 136241,
+      "uncompressed_sha256": "312aaa58cc50caa89d4ddd8a03969b14379bace848ae3cd322c7757fc6dc23a8"
+    },
+    {
+      "path": "09-five-seeds/101/result.json",
+      "sha256": "ef74ae625b79847bcfba31d6133d30210b14b9d4c0c49cf6b97dcf4a3a02ddfd",
+      "bytes": 1180
+    },
+    {
+      "path": "09-five-seeds/101/stacks.log.gz",
+      "sha256": "fca0a92c2df0d334f3ccbcfa063f98f91c742ac46135c97d4555192d6b72d797",
+      "bytes": 7494,
+      "uncompressed_sha256": "fafc620fafd497f7a6a073fad73a64aad2ff6ad0e85f7ea4a6e7d810e44387ce"
+    },
+    {
+      "path": "09-five-seeds/202/command.json",
+      "sha256": "45121d9c5bea20c992989d7b522d7bb48cb65d2bf6faad2b08ea8eed411392c9",
+      "bytes": 1432
+    },
+    {
+      "path": "09-five-seeds/202/cpu-threads.jsonl.gz",
+      "sha256": "ae68f6c3871858e865b2c97de0736d648067b16ffd09bdaa2cb2e46248ca9548",
+      "bytes": 17796,
+      "uncompressed_sha256": "f2a6514c2d15fe4aaf02999e8b928a3c4e8c45f62edd2f991fd8423c91d593d6"
+    },
+    {
+      "path": "09-five-seeds/202/debugger-command.json",
+      "sha256": "88b25bae49635d9e8d60923ab723f41e17ae162cc76fb6d08b09e32c2bbe4b55",
+      "bytes": 644
+    },
+    {
+      "path": "09-five-seeds/202/pretermination.json",
+      "sha256": "698b8ff4fe713c8ee484ab6edaf50e58c4681fa7a18dbd11d715b2a76a99943a",
+      "bytes": 346
+    },
+    {
+      "path": "09-five-seeds/202/qemu.log.gz",
+      "sha256": "320d34a9c64962b86e504ebb3bb0f523f9fc875799caa655cace8fc7ad95bc3e",
+      "bytes": 133858,
+      "uncompressed_sha256": "4c99a208fe3c7ef4c2ec244c04cde2a6091517ad4a01b03f11517a5d7ad6ccf1"
+    },
+    {
+      "path": "09-five-seeds/202/result.json",
+      "sha256": "b8351f2858786fdc964db7008271c1f9a46d6bcff6f6d8f83dab44aeaf049d0d",
+      "bytes": 1180
+    },
+    {
+      "path": "09-five-seeds/202/stacks.log.gz",
+      "sha256": "29e12dc1c9f816f6eb150bb72ef62f65d0e4b576f0f38c925c26ca3974b833db",
+      "bytes": 7641,
+      "uncompressed_sha256": "f83089cffd2de6e5c0ae5e3c9cfd711ec83dcb455ab600c1b2355973dd3047ab"
+    },
+    {
+      "path": "09-five-seeds/303/command.json",
+      "sha256": "06721640d48eb907b77a423ba05d5770066d529e22a9ccdb439f7c3d4944c8a6",
+      "bytes": 1432
+    },
+    {
+      "path": "09-five-seeds/303/cpu-threads.jsonl.gz",
+      "sha256": "f05d5c215eb7c06a28233e04a7b93e085048a07dc256a28439cc8f985a054a61",
+      "bytes": 17456,
+      "uncompressed_sha256": "fb105bd9827652fb9e16df54447b1f6277443da0420fdb6071bae1b4e48a3508"
+    },
+    {
+      "path": "09-five-seeds/303/debugger-command.json",
+      "sha256": "6084749de750411f993948563f9b4d1a99ff7aa3463866b3ecdcf21a0857c11f",
+      "bytes": 644
+    },
+    {
+      "path": "09-five-seeds/303/pretermination.json",
+      "sha256": "58544147eb15078cf2458e2702d2c45a4b4a4cfc56da3c60991a845388952b97",
+      "bytes": 348
+    },
+    {
+      "path": "09-five-seeds/303/qemu.log.gz",
+      "sha256": "6ee12482f5d84a270e3c2a8a4faa45279358ca6861f1ec721ba8b639b006ffc1",
+      "bytes": 132741,
+      "uncompressed_sha256": "8c1a8f8b915135ebaab69fbfca8eaa1b97b11f1273adb34b64b62cf4f662cdae"
+    },
+    {
+      "path": "09-five-seeds/303/result.json",
+      "sha256": "0d723cd2f74ed97df7347b29c236f0bd470fd8be90c59c307c59b0b1a90cb1c0",
+      "bytes": 1181
+    },
+    {
+      "path": "09-five-seeds/303/stacks.log.gz",
+      "sha256": "3df2c9cec57a03a062d3e7a10bdf7e8226ebae48b1295a3fa11420df0e1a2c4f",
+      "bytes": 7725,
+      "uncompressed_sha256": "296d7078e0da7660f201f34e76cd7f0ee9aafd3603f7935f8713ded771374d97"
+    },
+    {
+      "path": "09-five-seeds/404/command.json",
+      "sha256": "4febedaadccec4987b0359affbed106faea320f1bf7b06a3d07b170904024034",
+      "bytes": 1432
+    },
+    {
+      "path": "09-five-seeds/404/cpu-threads.jsonl.gz",
+      "sha256": "647a634edf29544d5b26a4ad62ee2e827c583ad42103e12e7de56aa67b5c5c6b",
+      "bytes": 18657,
+      "uncompressed_sha256": "50f25f8d66dcfb83a4d450fe49e670a99d2bf2d02f9fa2e0bf57ad7a2d1c6980"
+    },
+    {
+      "path": "09-five-seeds/404/debugger-command.json",
+      "sha256": "829a9d79c3dff385bb856e4fa7e2c25aa180574c4eac454cfa310622f1c3aea3",
+      "bytes": 644
+    },
+    {
+      "path": "09-five-seeds/404/pretermination.json",
+      "sha256": "08e37b88e46c986bce7dbfaf32d32ef60deabcd1661ca1fef6f9c96589f2d824",
+      "bytes": 347
+    },
+    {
+      "path": "09-five-seeds/404/qemu.log.gz",
+      "sha256": "8d82edd48478e755861ac48bf866f7b26cc43340d416cc2459d94aefcc7f1cda",
+      "bytes": 135662,
+      "uncompressed_sha256": "9c836211663ec89ef8ea5b3357a021ccbca1b8500a1b64f5c02863369f3450f6"
+    },
+    {
+      "path": "09-five-seeds/404/result.json",
+      "sha256": "d2acba4aec817264b93f2c6ddc59c0a48369a7bccca368c0acb95eaecfdf3325",
+      "bytes": 1181
+    },
+    {
+      "path": "09-five-seeds/404/stacks.log.gz",
+      "sha256": "d2d671708a7b27bea144eeea5ab2f6f532b9e475fca889f889f38dc263c87b9b",
+      "bytes": 7502,
+      "uncompressed_sha256": "4caa21a26b9004c9e506f80be143ff7f8213f83cdea3b9356b03f5ae5cd47a83"
+    },
+    {
+      "path": "09-five-seeds/505/command.json",
+      "sha256": "2d5bd2d9e00a4c98afd6213d1765de8f4e3ef5a18d933d93c9c70069973e33d6",
+      "bytes": 1432
+    },
+    {
+      "path": "09-five-seeds/505/cpu-threads.jsonl.gz",
+      "sha256": "e603e22e8ffad68d4819a6954aa62717ec96405a64132dbc622d2fb8dccc8f96",
+      "bytes": 16295,
+      "uncompressed_sha256": "d27262b106eac0367b4ef965c8d9e8f216535cb23b7e999b68e7331e31220f0a"
+    },
+    {
+      "path": "09-five-seeds/505/debugger-command.json",
+      "sha256": "d3bb37aa8717d66d53e002aba3340e8e0d4e4ba01c9d0ada384a3496c3f48967",
+      "bytes": 644
+    },
+    {
+      "path": "09-five-seeds/505/pretermination.json",
+      "sha256": "a307db987683576e2eb673739cc5c76eab45d7e0b05d5f2283854b55200d259b",
+      "bytes": 350
+    },
+    {
+      "path": "09-five-seeds/505/qemu.log.gz",
+      "sha256": "38fa67180d3f2d5c34e41231ba91ee70ba318a7d46c0494939cae4f95f9417d8",
+      "bytes": 131340,
+      "uncompressed_sha256": "2dce0b7e30d2c671291a44d56bfc3eb76518de13fb8123f918eeb104c7af9733"
+    },
+    {
+      "path": "09-five-seeds/505/result.json",
+      "sha256": "f63b7ae5704d9d153e715cc2390a66a470c896fed3cfb382a78fd769fbb93adb",
+      "bytes": 1181
+    },
+    {
+      "path": "09-five-seeds/505/stacks.log.gz",
+      "sha256": "08bf7a344aa65b4dd526883f09dc4af308d73dd2cf2559058aef2c4900609eee",
+      "bytes": 7332,
+      "uncompressed_sha256": "7100c8ebfe7cfdfe6858e35010353125f0d3604630315d823eb046de968c99bf"
+    },
+    {
+      "path": "09-five-seeds/cpu-role-summary.json",
+      "sha256": "d8ff185a7d4d72e08543d07672bb758191cb76cc7972d3ec25cc307f205eadb9",
+      "bytes": 4128
+    },
+    {
+      "path": "09-five-seeds/reservation.json",
+      "sha256": "f886a4cb304e1ce28f211acafba3637e8100b12fc1e8644807573407cc51e488",
+      "bytes": 133
+    },
+    {
+      "path": "09-five-seeds/results.json",
+      "sha256": "da32dcf8c40fb400763205a335c0f456fc176deca32afdf06a5d5afc5750dec9",
+      "bytes": 6321
+    },
+    {
+      "path": "09-five-seeds/summary.json",
+      "sha256": "ea3888d9f81862041e118e8e0c0016039fa053d981e1d1abae9cad6f0a862d81",
+      "bytes": 7241
+    },
+    {
+      "path": "build-manifest-original.json",
+      "sha256": "538c4768ad30b4b0e5a131622493d7f86b78dd270b8b0d0566d5efd7666299d0",
+      "bytes": 157225
+    },
+    {
+      "path": "build.json",
+      "sha256": "31b082df82794f16f1933fcd9522466d70125714d14f2412a6c980200c135cd8",
+      "bytes": 157543
+    },
+    {
+      "path": "negative-control/command.json",
+      "sha256": "c48361c65052de7f3b93cf17fe348abe6fb9a6bab4e6dbd6545f76c7506483f1",
+      "bytes": 1178
+    },
+    {
+      "path": "negative-control/cpu-threads.jsonl.gz",
+      "sha256": "3a4a5c5f3407fc0fdf391463ddd7ec987d13fefa6a5ab7052ba4b7e43e89806e",
+      "bytes": 2332,
+      "uncompressed_sha256": "1a482c24f4f488e2c4703f52669f3a7bdaec35e358ad02ab6132ccaac2661abf"
+    },
+    {
+      "path": "negative-control/debugger-command.json",
+      "sha256": "9e6b59dee0912a49f4ece1155cca126b06375f820cbf95432ffe34cf6e14f81b",
+      "bytes": 644
+    },
+    {
+      "path": "negative-control/pretermination.json",
+      "sha256": "a54166258368ca5aa5b0febc05b4283113dd03bb14c3a2e2aa239fa94204a7d0",
+      "bytes": 355
+    },
+    {
+      "path": "negative-control/qemu.log.gz",
+      "sha256": "fdeffcf999fc98065dda93b48332a64367e294dd70bb1af287e0f5bd3e64da09",
+      "bytes": 2858,
+      "uncompressed_sha256": "4d9b91fd03aa06ffa5ce2549906b2dc66123e57602b7ce9f94c5f1e023f85314"
+    },
+    {
+      "path": "negative-control/reservation.json",
+      "sha256": "d13bff84e62d717f7269433a3ef63044996bae59076f6fc9b758bc94bbebd447",
+      "bytes": 133
+    },
+    {
+      "path": "negative-control/result.json",
+      "sha256": "5b101aa674e6e6363bc506e96aebf05f7e4ec945bcddbde5b4cac34895807ed0",
+      "bytes": 1125
+    },
+    {
+      "path": "negative-control/stacks.log",
+      "sha256": "1d6c0ef3803dc1ccf96f56092bf34ebb1efeaf1bbc5f02554b39cc60c1c408d1",
+      "bytes": 9303
+    },
+    {
+      "path": "negative-control/summary.json",
+      "sha256": "697fd1ce934e400db2ae6ed696bacb22de164d0e6a9582a3fb901ad4bdd03101",
+      "bytes": 1793
+    },
+    {
+      "path": "release-tests.json",
+      "sha256": "85450885f6215c33791152d2cc95de12df858bfb0373d86af9b68e692df3d386",
+      "bytes": 580
+    },
+    {
+      "path": "result.json",
+      "sha256": "e15a3777093ab58ecd2162e4374db505487fefeed9a50142336b9246ec7f126e",
+      "bytes": 1720
+    },
+    {
+      "path": "window-release.json",
+      "sha256": "8fd73f8f1c72f428c05788bb146c5a701cb79cb85e3314fb9a5433f4e3a2730a",
+      "bytes": 534
+    },
+    {
+      "path": "wrapper-call.asm",
+      "sha256": "2834752b58b97e8ffa7d0be767559f6691e59be2f9a221f1d4867260b81e4530",
+      "bytes": 35406
+    }
+  ],
+  "raw_out_root": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t84/09-five-seeds",
+  "binary_sha256": "96684856f5ec27148f90aa995d52e888ba5601eda4f2a9f8d89b009de87fb913"
+}
