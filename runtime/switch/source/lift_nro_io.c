@@ -836,6 +836,9 @@ static uint64_t g_prev[DIAG_SLOTS];
 
 static void sampler_main(void *arg) {
     (void)arg;
+#ifdef LIFT_T73_SIX_CORE
+    { extern void lift_2c0_bind(const char *,int); lift_2c0_bind("sampler",0); }
+#endif
     unsigned sec = 0, same = 0, profile_sec = 0;
     unsigned prev_hle = 0;
     while (__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) {

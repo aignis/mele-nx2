@@ -5,7 +5,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef enum {LIFT_2C0_GUEST,LIFT_2C0_CP,LIFT_2C0_PENDING_OPS,LIFT_2C0_AUDIO,LIFT_2C0_ROLES} Lift2c0Role;
+typedef enum {LIFT_2C0_GUEST,LIFT_2C0_CP,LIFT_2C0_PENDING_OPS,LIFT_2C0_AUDIO,
+#ifdef LIFT_T73_SIX_CORE
+LIFT_2C0_INPUT,LIFT_2C0_AUX,
+#endif
+LIFT_2C0_ROLES} Lift2c0Role;
 typedef struct {
  uint64_t updates,process,chosen,before,after;
  int32_t core_now,ideal,priority;
@@ -21,7 +25,7 @@ void lift_2c0_snapshot(Lift2c0Snapshot *out);
 /* T61: set_rc marker persisted by the unchanged 09b affinity serializer.
  * No selected service bit means the profile is unavailable, never a downgrade. */
 #define LIFT_2C0_PROFILE_UNAVAILABLE UINT32_C(0xfffffffe)
-/* T61 profile objects only: -1 pending/error, 0 unavailable, 1 services verified.
+/* T61/T73 profile objects only: -1 pending/error, 0 unavailable, 1 verified.
  * Not called by the default runtime or the guest executor. */
 int lift_2c0_profile_available(void);
 void lift_2c0_bind_role(Lift2c0Role role);

@@ -11,6 +11,9 @@ static Thread g_apm_thread;
 
 static void apm_main(void *arg) {
     (void)arg;
+#ifdef LIFT_T73_SIX_CORE
+    { extern void lift_2c0_bind(const char *,int); lift_2c0_bind("apm",0); }
+#endif
     Result rc = apmInitialize();
     LIFT_DIAG_PRINTF("LIFT_PERF apmInitialize rc=0x%x\n", (unsigned)rc);
     if (R_FAILED(rc)) return;

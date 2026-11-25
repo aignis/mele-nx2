@@ -188,6 +188,17 @@ endif
 ifeq ($(ME1_NATIVE_2CORE),1)
 CFLAGS += -DLIFT_NATIVE_2CORE -DLIFT_SYNC_CHECKS
 endif
+# T73 is a runtime-only profile; native coordination acceptance remains mandatory.
+ifeq ($(T73_SIX_CORE),1)
+ifneq ($(ME1_NATIVE_2CORE),1)
+$(error T73_SIX_CORE requires ME1_NATIVE_2CORE=1)
+endif
+ifneq ($(strip $(T61_SERVICE_CORE_ORDINAL)),)
+$(error T73_SIX_CORE and T61_SERVICE_CORE_ORDINAL are mutually exclusive)
+endif
+CFLAGS += -DLIFT_T73_SIX_CORE
+endif
+
 ifeq ($(GFX):$(GFX_BACKEND):$(CEILING_SINK),1:videocore:0)
 OFILES += lift_vc_pthread_stack.o
 LDFLAGS += -Wl,--wrap=pthread_create

@@ -1,5 +1,6 @@
 #define Thread LiftNxThread
 #include "lift_2c0.h"
+#include "lift_affinity_policy.h"
 #undef Thread
 #include "guest_context.h"
 #include "lift_thread_state.h"
@@ -338,7 +339,12 @@ void me1_threads_init(uint64_t tls_base) {
 #ifdef LIFT_NATIVE_2CORE
         cores=2;
 #endif
+        #ifdef LIFT_T73_SIX_CORE
+        cores=4;
+        native_core_mask=rc?0:lift_affinity_guest_four(mask);
+#else
         native_core_mask=rc?0:native_select_mask(mask,cores);
+#endif
         native_core_next=native_core_mask?(unsigned)__builtin_ctz(native_core_mask):0;
         fprintf(stderr,"LIFT_NATIVE_POLICY enabled=1 cores=%u priority=0x2c process_mask=0x%llx mask=0x%x query=0x%x stack=%u\n",cores,(unsigned long long)mask,native_core_mask,rc,NATIVE_STACK_SIZE);
         /* No silent downgrade, invalid launch or use of unavailable cores. */

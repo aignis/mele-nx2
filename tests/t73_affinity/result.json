@@ -1,0 +1,575 @@
+{
+  "task": "T73",
+  "status": "PASS_COMPONENT_ONLY",
+  "scope": "Actual binder/serializer with SVC models. No Horizon execution or final NRO.",
+  "base_T61": "12112bea",
+  "six_core_example": {
+    "effective": "0x3f",
+    "guest": "0xf",
+    "cp_pending": "0x10",
+    "audio_input_aux": "0x20"
+  },
+  "partial_masks": "Require six granted bits; sparse masks select by ordinal, no downgrade. Native owner mask rejects >32-bit grants.",
+  "tests": [
+    "1024 mask subsets",
+    "all 6 role bindings",
+    "7 SVC/readback/current-CPU failure modes per role",
+    "fatal outside record mutex",
+    "09b persisted samples after startup",
+    "missing rights persisted before abort",
+    "ASan/UBSan"
+  ],
+  "objects": [
+    {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_2c0.o",
+      "sha256": "dd9cd99aeed5810ffdb54569c2e13f750cae236c978c4acde9d94ce0db61fe98",
+      "mrs_tpidr_el0": 0
+    },
+    {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_profile_integration.o",
+      "sha256": "347927b176cd81f9595fb1221a5309e59a9f9da073278878d5e56da5471f2210",
+      "mrs_tpidr_el0": 0
+    },
+    {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_session.o",
+      "sha256": "3fd228d5b1128c115d3c8c9bd48697ecf4b1765f9c257110dd77e07ca7ae933f",
+      "mrs_tpidr_el0": 0
+    },
+    {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_threads.o",
+      "sha256": "a635b15f5264c482bc2d3c8885b934e35ebdd07f467a0835c204f9e5c6ce4d12",
+      "mrs_tpidr_el0": 0
+    },
+    {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_nro_io.o",
+      "sha256": "5e28197fda2d26f1b1923d982a6fada85fa59eb89cfb14ec1a1969d545920a68",
+      "mrs_tpidr_el0": 0
+    },
+    {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_perf.o",
+      "sha256": "2a88820bdb82b1d6305d0320e28609b53ee701a686257b07fc4212689c228ff6",
+      "mrs_tpidr_el0": 0
+    },
+    {
+      "path": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/runtime_lift.o",
+      "sha256": "8e62ebaa6b59e4349f10846fa555ac0ba5cca3c600280ff7db59c9522090b113",
+      "mrs_tpidr_el0": 0
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "gcc",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-DLIFT_2C0_TEST",
+        "-DLIFT_T73_SIX_CORE",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/tests/e1_b5/affinity_mock",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/tests/t73_affinity/policy.c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
+        "-Wl,--wrap=abort",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/policy"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/policy"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "gcc",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-DLIFT_2C0_TEST",
+        "-DLIFT_T73_SIX_CORE",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/tests/e1_b5/affinity_mock",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/tests/t73_affinity/telemetry.c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_session.c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_profile_integration.c",
+        "-Wl,--wrap=abort",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/telemetry"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/telemetry",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/normal/telemetry.log",
+        "normal"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/normal",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/telemetry",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/unavailable/telemetry.log",
+        "unavailable"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/unavailable",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-D__SWITCH__",
+        "-DLIFT_NATIVE_2CORE",
+        "-DLIFT_T73_SIX_CORE",
+        "-DLIFT_VIDEOCORE",
+        "-DME1_AUDIO=1",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/bare",
+        "-I/home/icasula/e2-t24-menu-perf/runtime/switch/build-24-ME1-videocore-menu-perf-ref",
+        "-c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_2c0.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+        "-d",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_2c0.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-D__SWITCH__",
+        "-DLIFT_NATIVE_2CORE",
+        "-DLIFT_T73_SIX_CORE",
+        "-DLIFT_VIDEOCORE",
+        "-DME1_AUDIO=1",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/bare",
+        "-I/home/icasula/e2-t24-menu-perf/runtime/switch/build-24-ME1-videocore-menu-perf-ref",
+        "-c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_profile_integration.c",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_profile_integration.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+        "-d",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_profile_integration.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-D__SWITCH__",
+        "-DLIFT_NATIVE_2CORE",
+        "-DLIFT_T73_SIX_CORE",
+        "-DLIFT_VIDEOCORE",
+        "-DME1_AUDIO=1",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/bare",
+        "-I/home/icasula/e2-t24-menu-perf/runtime/switch/build-24-ME1-videocore-menu-perf-ref",
+        "-c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_session.c",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_session.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+        "-d",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_session.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-D__SWITCH__",
+        "-DLIFT_NATIVE_2CORE",
+        "-DLIFT_T73_SIX_CORE",
+        "-DLIFT_VIDEOCORE",
+        "-DME1_AUDIO=1",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/bare",
+        "-I/home/icasula/e2-t24-menu-perf/runtime/switch/build-24-ME1-videocore-menu-perf-ref",
+        "-c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_threads.c",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_threads.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+        "-d",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_threads.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-D__SWITCH__",
+        "-DLIFT_NATIVE_2CORE",
+        "-DLIFT_T73_SIX_CORE",
+        "-DLIFT_VIDEOCORE",
+        "-DME1_AUDIO=1",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/bare",
+        "-I/home/icasula/e2-t24-menu-perf/runtime/switch/build-24-ME1-videocore-menu-perf-ref",
+        "-c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_nro_io.c",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_nro_io.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+        "-d",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_nro_io.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-D__SWITCH__",
+        "-DLIFT_NATIVE_2CORE",
+        "-DLIFT_T73_SIX_CORE",
+        "-DLIFT_VIDEOCORE",
+        "-DME1_AUDIO=1",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/bare",
+        "-I/home/icasula/e2-t24-menu-perf/runtime/switch/build-24-ME1-videocore-menu-perf-ref",
+        "-c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_perf.c",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_perf.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+        "-d",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/lift_perf.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-O2",
+        "-g",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-mno-outline-atomics",
+        "-D__SWITCH__",
+        "-DLIFT_NATIVE_2CORE",
+        "-DLIFT_T73_SIX_CORE",
+        "-DLIFT_VIDEOCORE",
+        "-DME1_AUDIO=1",
+        "-DLIFT_SYNC_CHECKS",
+        "-I/opt/devkitpro/libnx/include",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/bare",
+        "-I/home/icasula/e2-t24-menu-perf/runtime/switch/build-24-ME1-videocore-menu-perf-ref",
+        "-c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/runtime_lift.c",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/runtime_lift.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump",
+        "-d",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/final/runtime_lift.o"
+      ],
+      "cwd": "/home/icasula/e2-integration-09-b5-2c0-oom",
+      "rc": 0
+    }
+  ],
+  "ftp": "BLOCKED_T65_MUST_PASS_T37",
+  "QEMU": "T61 common ad4 reference only. Four-owner target has not been composed; no new guest threads or guest code.",
+  "small_profile_regression": {
+    "status": "PASS",
+    "samples_after_startup": true,
+    "requested_applied_observed_cpu_persisted": true,
+    "missing_third_core_marked_unavailable_before_abort": true,
+    "records": [
+      {
+        "ordinal": 1,
+        "mode": "normal",
+        "status": "PASS",
+        "log": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/small-telemetry/roles-1-normal/t8-telemetry.log",
+        "sha256": "506134152b098b61f0eec84afe4a8ec8d40baa5f6278587be6986a9d446f4afd",
+        "scope": "Real 09b session/serializer + real binder with SVC model; not Horizon"
+      },
+      {
+        "ordinal": 2,
+        "mode": "normal",
+        "status": "PASS",
+        "log": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/small-telemetry/roles-2-normal/t8-telemetry.log",
+        "sha256": "5d4bd676eff0e2b3b0890ed6de6002a9f9b48534390fd87ab9c284e24593a539",
+        "scope": "Real 09b session/serializer + real binder with SVC model; not Horizon"
+      },
+      {
+        "ordinal": 2,
+        "mode": "unavailable",
+        "status": "PASS",
+        "log": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/small-telemetry/roles-2-unavailable/t8-telemetry.log",
+        "sha256": "4b8a7774c949dc8d99b41c8eefb7b4d3eaabc2c63b03233bdda29de9696070fa",
+        "scope": "Real 09b session/serializer + real binder with SVC model; not Horizon"
+      }
+    ]
+  },
+  "native_owner_policy_regression": [
+    {
+      "cores": 1,
+      "command": [
+        "gcc",
+        "-O2",
+        "-pthread",
+        "-DCORES=1",
+        "-DLIFT_2C0_TEST",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/tests/e1_b5/affinity_mock",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/native-verified/policy1.c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
+        "-Wl,--wrap=abort",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/native-verified/policy1"
+      ],
+      "returncode": 0
+    },
+    {
+      "cores": 2,
+      "command": [
+        "gcc",
+        "-DLIFT_NATIVE_2CORE",
+        "-O2",
+        "-pthread",
+        "-DCORES=2",
+        "-DLIFT_2C0_TEST",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/tests/e1_b5/affinity_mock",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/native-verified/policy2.c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
+        "-Wl,--wrap=abort",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/native-verified/policy2"
+      ],
+      "returncode": 0
+    },
+    {
+      "cores": 4,
+      "command": [
+        "gcc",
+        "-DLIFT_T73_SIX_CORE",
+        "-DLIFT_NATIVE_2CORE",
+        "-O2",
+        "-pthread",
+        "-DCORES=4",
+        "-DLIFT_2C0_TEST",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/tests/e1_b5/affinity_mock",
+        "-I/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/native-verified/policy4.c",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/runtime/switch/source/lift_2c0.c",
+        "-Wl,--wrap=abort",
+        "-o",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/native-verified/policy4"
+      ],
+      "returncode": 0
+    }
+  ],
+  "make_guards": [
+    {
+      "case": "six",
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/profile-flags.mk",
+        "T73_SIX_CORE=1",
+        "ME1_NATIVE_2CORE=1"
+      ],
+      "rc": 0,
+      "output": "FLAGS=-DLIFT_T73_SIX_CORE\n"
+    },
+    {
+      "case": "small",
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/profile-flags.mk",
+        "ME1_NATIVE_2CORE=1"
+      ],
+      "rc": 0,
+      "output": "FLAGS=\n"
+    },
+    {
+      "case": "reject-cooperative",
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/profile-flags.mk",
+        "T73_SIX_CORE=1"
+      ],
+      "rc": 2,
+      "output": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/profile-flags.mk:4: *** T73_SIX_CORE requires ME1_NATIVE_2CORE=1.  Stop.\n"
+    },
+    {
+      "case": "reject-mixed",
+      "command": [
+        "make",
+        "--no-print-directory",
+        "-f",
+        "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/profile-flags.mk",
+        "T73_SIX_CORE=1",
+        "ME1_NATIVE_2CORE=1",
+        "T61_SERVICE_CORE_ORDINAL=1"
+      ],
+      "rc": 2,
+      "output": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t73/profile-flags.mk:7: *** T73_SIX_CORE and T61_SERVICE_CORE_ORDINAL are mutually exclusive.  Stop.\n"
+    }
+  ],
+  "profiles": {
+    "small": {
+      "ME1_NATIVE_2CORE": 1,
+      "T61_SERVICE_CORE_ORDINAL": 1,
+      "guest_bit_ordinals": [
+        0,
+        1
+      ],
+      "cp_pending_audio": 1
+    },
+    "six": {
+      "ME1_NATIVE_2CORE": 1,
+      "T73_SIX_CORE": 1,
+      "guest_bit_ordinals": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cp_pending": 4,
+      "audio_input_aux": 5
+    }
+  },
+  "inheritance": {
+    "T61_commit": "12112bea2c6b3c4e371d89383abcaead8125a9f0",
+    "09b_source": "a436870e4f926064f3839e3d16cc28e936230ab9",
+    "QEMU_common": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t61/qemu-common/result.json",
+    "QEMU_IME_seconds": 528.3368630159966,
+    "telemetry_path": "sdmc:/me1/t8-telemetry.log"
+  },
+  "composition_requirements": [
+    "T65 must pass the actual T37 race before FTP",
+    "Separate clean build directories for small and six profiles; do not reuse layout consumers across macro configurations",
+    "Recompile platform.cpp: all named existing graphics workers pass through the binder; only CP and PendingOps use graphics partition",
+    "Snapshot layout has 6 roles only under LIFT_T73_SIX_CORE; rebuild all header consumers and close ABI/ELF/map with T49 gate",
+    "Guest instruction corpus and renderer algorithm unchanged; no guest workers added",
+    "Input, sampler, optional APM and named renderer auxiliaries have effective binding checks; aux snapshot aggregates latest auxiliary with update count",
+    "Final target four-core QEMU and Horizon measurements remain pending composition; old common QEMU is not proof of new placement"
+  ],
+  "source_hashes": {
+    "runtime/switch/source/lift_affinity_policy.h": "a9298436915125c317e5bce74f363fd4cdeab0a6c693f33fd76fbb8da6375088",
+    "runtime/switch/source/lift_2c0.c": "442c6f795afe67bd4e61731509863178e07183072988e5c4ce876d484b4754e6",
+    "runtime/switch/source/lift_threads.c": "a45a71fe0099541b21e2f9dbf743d23a412d97ad5633408d28e21adf6b40d426",
+    "runtime/switch/source/lift_profile_integration.c": "8070e653295008ad3ad70a7eceae251556b7feeb19441711894183b2c778cf4d",
+    "renderer/switch_videocore/platform.cpp": "c5caad04d60136fb2e9c38ecbeb208a44d17aae35587a1bdb0f063828e673a7f"
+  }
+}

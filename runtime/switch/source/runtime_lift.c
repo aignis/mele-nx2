@@ -293,6 +293,9 @@ int main(void) {
 #ifdef LIFT_VIDEOCORE
     { extern void lift_profile_integration_register(void); lift_profile_integration_register(); }
 #endif
+#ifdef LIFT_T73_SIX_CORE
+    { extern void lift_2c0_bind(const char *,int); lift_2c0_bind("input",0); }
+#endif
     int sr = lift_sampler_start();
     markf("LIFT_SAMPLER rc=%ld", sr, 0);
 
