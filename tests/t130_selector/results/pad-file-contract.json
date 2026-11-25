@@ -1,0 +1,14 @@
+[
+  {
+    "label": "positive",
+    "exit": 0,
+    "expected": 0,
+    "request_consumed": true
+  },
+  {
+    "label": "confirmation-negative",
+    "exit": 42,
+    "expected": 42,
+    "request_consumed": true
+  }
+]

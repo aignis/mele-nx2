@@ -1,0 +1,205 @@
+{
+  "task": "T136 (T127/T130)",
+  "identity": {
+    "task": "T130",
+    "producer": "AArch64 lifted guest, T100 source/build copy plus JOBDUMP and diagnostic one-sample pad/next-flip hooks",
+    "candidate_nro_sha256": "52169a0fb98de9b5089e877fbd541d630086c01d8e0028baac339cb6e6911794",
+    "reference_build": "/home/icasula/e1-t100-host-build/build.json",
+    "binary": "/home/icasula/e3-t130-bank/build/lift-host",
+    "binary_sha256": "cc319c191801d30f860b0bf0bbb1179b158b5b37b60c263eaee593d15c362390",
+    "image": "/home/icasula/e1-t22-two-core-game/guest_image.bin",
+    "port": 24130,
+    "renderer": "/home/icasula/e3-t106-final/replay",
+    "graphics_commit": "1d4116419a832a7438b9d7a2ad49b3423328fe69",
+    "mode": "capture producer uses VC mock; PNG renderer is real Vulkan, separate process",
+    "native_threads": true,
+    "started": false,
+    "control": "file one-shot requests; debugger continues once, stops only for shutdown/crash"
+  },
+  "delivered_inputs": [
+    "T130_PAD_DELIVER ack=1 read=1 mask=0x4000",
+    "T130_PAD_DELIVER ack=2 read=84 mask=0x4000",
+    "T130_PAD_DELIVER ack=3 read=279 mask=0x4000",
+    "T130_PAD_DELIVER ack=4 read=681 mask=0x40"
+  ],
+  "down_samples": 1,
+  "confirmation_after_down": 0,
+  "captures": [
+    {
+      "png": "/home/icasula/e3-t130-bank/png/shepard-male.png",
+      "windows": "\\\\wsl.localhost\\Ubuntu\\home\\icasula\\e3-t130-bank\\png\\shepard-male.png",
+      "png_sha256": "517a7023b5da54d82e2cb8fb160014aa7e5d8823314a27978440099a44321728",
+      "selection": "John Shepard",
+      "capture": {
+        "path": "/home/icasula/e3-t130-bank/frozen/flip_6407.me1cap",
+        "bytes": 3758096456,
+        "guest_base": "0x400000812000",
+        "guest_bytes": 3758096384,
+        "observed_pending_before_pause": true,
+        "pending_at_freeze": 1,
+        "span_source": "pending",
+        "flips": 6407,
+        "spans": [
+          [
+            1087705088,
+            67436,
+            0,
+            0
+          ]
+        ],
+        "threads_frozen": [
+          3008,
+          3009,
+          3277,
+          3278,
+          3279,
+          3285,
+          3226,
+          3227,
+          3228,
+          3229,
+          2974,
+          2976,
+          3182,
+          3185,
+          2994,
+          2995,
+          2996,
+          2997,
+          2998,
+          2999,
+          3000,
+          3001,
+          3003,
+          3004,
+          3005,
+          3006,
+          3007
+        ],
+        "heap_top": "0x34b15e10",
+        "direct_top": "0xcb800000",
+        "method": "ptrace seize/interrupt of all own QEMU Linux threads; detach without delivering guest signals",
+        "elapsed": 9.496578465999846
+      },
+      "capture_sha256": "60d29889b63a0d26698c25d8fdce1b30f354307893ba78d387e85c13633179ca",
+      "presentation": {
+        "source": "Final captured PM4 draw target; registered VideoOut attributes from same-session tagged flip 6244; this is a draw replay, not live guest presentation",
+        "source_sha256": "c959bcede93c9d0d03020836faae6a9fa92808a07ed69ff3457a9bb71940c172",
+        "flip": 6407,
+        "buffer_index": null,
+        "address": 1447165952,
+        "width": 1920,
+        "height": 1080,
+        "pitch": 1920,
+        "pixel_format": 2147483648,
+        "attribute_guest": 50001528
+      },
+      "model": "Present, partial rendering: silhouette from head to lower screen edge, face/hair detail and weapon lights visible; armor/body almost black; feet outside frame"
+    },
+    {
+      "png": "/home/icasula/e3-t130-bank/png/shepard-female.png",
+      "windows": "\\\\wsl.localhost\\Ubuntu\\home\\icasula\\e3-t130-bank\\png\\shepard-female.png",
+      "png_sha256": "c0a8ef17f0d2cee308cb2e505eea469e88013d415e4bbbf24c09b4fca5186475",
+      "selection": "Jane Shepard",
+      "capture": {
+        "path": "/home/icasula/e3-t130-bank/frozen/flip_6497.me1cap",
+        "bytes": 3758096456,
+        "guest_base": "0x400000812000",
+        "guest_bytes": 3758096384,
+        "observed_pending_before_pause": true,
+        "pending_at_freeze": 1,
+        "span_source": "pending",
+        "flips": 6497,
+        "spans": [
+          [
+            1087705088,
+            77068,
+            0,
+            0
+          ]
+        ],
+        "threads_frozen": [
+          3008,
+          3009,
+          3277,
+          3278,
+          3279,
+          3285,
+          3226,
+          3227,
+          3228,
+          3229,
+          2974,
+          2976,
+          3182,
+          3185,
+          2994,
+          2995,
+          2996,
+          2997,
+          2998,
+          2999,
+          3000,
+          3001,
+          3003,
+          3004,
+          3005,
+          3006,
+          3007
+        ],
+        "heap_top": "0x34b15e10",
+        "direct_top": "0xcb800000",
+        "method": "ptrace seize/interrupt of all own QEMU Linux threads; detach without delivering guest signals",
+        "elapsed": 6.134394507998877
+      },
+      "capture_sha256": "629beb276d3548dd7e7e4ac51fadb5a288e2c10af65098ec3d55fdd2d7e83ab6",
+      "presentation": {
+        "source": "Final captured PM4 draw target; registered VideoOut attributes from same-session tagged flip 6244; this is a draw replay, not live guest presentation",
+        "source_sha256": "c959bcede93c9d0d03020836faae6a9fa92808a07ed69ff3457a9bb71940c172",
+        "flip": 6497,
+        "buffer_index": null,
+        "address": 1447165952,
+        "width": 1920,
+        "height": 1080,
+        "pitch": 1920,
+        "pixel_format": 2147483648,
+        "attribute_guest": 50001528
+      },
+      "model": "Present, partial rendering: silhouette from head to lower screen edge, face/hair detail and weapon lights visible; armor/body almost black; feet outside frame"
+    }
+  ],
+  "limitations": [
+    "AArch64 lifted game produced PM4 with VC mock; real Vulkan replay rendered PNGs in a separate x86-64 process, not live Horizon/NVK or an NRO screenshot",
+    "Frozen pending PM4 with complete guest memory avoids JOBDUMP limit of 1024 raw non-deduplicated ranges; no previous GPU render history reconstructed",
+    "Final PM4 color target replayed with same-session VideoOut dimensions; not a claim of exact live swapchain presentation",
+    "Host preserves T100 six-core/native-owner build flags; per-thread CPU roles and console performance not measured"
+  ],
+  "bank": "/home/icasula/e3-t130-bank",
+  "input_positive_control": [
+    {
+      "label": "positive",
+      "exit": 0,
+      "expected": 0,
+      "request_consumed": true
+    },
+    {
+      "label": "confirmation-negative",
+      "exit": 42,
+      "expected": 42,
+      "request_consumed": true
+    }
+  ],
+  "reservation_end": {
+    "task": "T130/T136",
+    "owner": "E3",
+    "status": "released",
+    "port": 24130,
+    "output": "/home/icasula/e3-t130-bank",
+    "exclusive": false,
+    "qemu": 2974,
+    "gdb": 2975,
+    "runner": 2973,
+    "reason": "requested_stop",
+    "returncode": -9
+  }
+}

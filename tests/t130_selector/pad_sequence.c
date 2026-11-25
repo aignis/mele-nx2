@@ -26,7 +26,7 @@ int main(int argc,char**argv){
  const uint64_t times[]={0,1100000,2100000,3100000};
  const uint32_t expected[]={0,0x40,0,0};unsigned rising=0,confirm=0,previous=0,mismatch=0;
  for(unsigned i=0;i<4;i++){
-  if(i==1)t130_pad_request=0x80000000u|(negative?0x4040:0x40);
+  if(i==1){const char* root=getenv("T130_CONTROL_ROOT");if(root){char path[4096];snprintf(path,sizeof(path),"%s/pad.once",root);FILE* f=fopen(path,"w");if(!f)return 6;fprintf(f,"%x\n",negative?0x4040:0x40);fclose(f);}else t130_pad_request=0x80000000u|(negative?0x4040:0x40);}
   clock_us=times[i];memset(arena+128,0xcc,128);
   const char* api=i==3?"scePadReadState":"scePadRead";
   uint64_t ret=call(api,handle,128,1);uint32_t buttons;memcpy(&buttons,arena+128,4);

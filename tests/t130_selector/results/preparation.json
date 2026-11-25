@@ -4,12 +4,13 @@
   "candidate_nro_sha256": "52169a0fb98de9b5089e877fbd541d630086c01d8e0028baac339cb6e6911794",
   "reference_build": "/home/icasula/e1-t100-host-build/build.json",
   "binary": "/home/icasula/e3-t130-bank/build/lift-host",
-  "binary_sha256": "dda664ec0eb852747e20158963a4da05706c913111af59c284222d5ed010d79e",
+  "binary_sha256": "cc319c191801d30f860b0bf0bbb1179b158b5b37b60c263eaee593d15c362390",
   "image": "/home/icasula/e1-t22-two-core-game/guest_image.bin",
   "port": 24130,
   "renderer": "/home/icasula/e3-t106-final/replay",
   "graphics_commit": "1d4116419a832a7438b9d7a2ad49b3423328fe69",
   "mode": "capture producer uses VC mock; PNG renderer is real Vulkan, separate process",
   "native_threads": true,
-  "started": false
+  "started": false,
+  "control": "file one-shot requests; debugger continues once, stops only for shutdown/crash"
 }

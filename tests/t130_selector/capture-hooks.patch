@@ -1,6 +1,6 @@
 --- a/runtime/switch/source/lift_hle_io.c
 +++ b/runtime/switch/source/lift_hle_io.c
-@@ -242,11 +242,18 @@
+@@ -242,11 +242,20 @@
      return m;
  }
  
@@ -13,6 +13,8 @@
      if (me1_pad_get_buttons) {
          s->buttons = me1_pad_get_buttons() | scripted_buttons();
 +        t130_pad_reads++;
++        const char* t130_root=getenv("T130_CONTROL_ROOT");
++        if(t130_root){char path[4096];snprintf(path,sizeof(path),"%s/pad.once",t130_root);FILE* f=fopen(path,"r");if(f){unsigned mask;if(fscanf(f,"%x",&mask)==1)t130_pad_request=0x80000000u|mask;fclose(f);remove(path);}}
 +        uint32_t t130_request=__atomic_exchange_n(&t130_pad_request,0,__ATOMIC_SEQ_CST);
 +        if(t130_request){s->buttons=t130_request&0x7fffffffu;t130_pad_ack++;me1_pad_edge_count++;printf("T130_PAD_DELIVER ack=%u read=%llu mask=0x%x\n",t130_pad_ack,(unsigned long long)t130_pad_reads,s->buttons);}
 +
@@ -21,13 +23,15 @@
      }
 --- a/runtime/switch/source/lift_render_job.c
 +++ b/runtime/switch/source/lift_render_job.c
-@@ -39,7 +39,10 @@
+@@ -39,7 +39,12 @@
      return 0;
  }
  
 +volatile unsigned t130_capture_next;
 +volatile uint64_t t130_captured_flip;
  static int jobdump_selected(uint64_t flip) {
++    const char* t130_root=getenv("T130_CONTROL_ROOT");
++    if(t130_root){char path[4096];snprintf(path,sizeof(path),"%s/capture.once",t130_root);FILE* f=fopen(path,"r");if(f){fclose(f);remove(path);t130_capture_next=1;}}
 +    if(__atomic_exchange_n(&t130_capture_next,0,__ATOMIC_SEQ_CST)){t130_captured_flip=flip;printf("T130_CAPTURE flip=%llu\n",(unsigned long long)flip);return 1;}
      if (jobdump_pad_edge(flip)) return 1;
      const char *list = getenv("ME1_JOBDUMP_FLIPS");
