@@ -1,0 +1,30 @@
+{
+  "source_commit": "1490a1dad30b7441a72a80b787797a9e1dbc004e",
+  "command": [
+    "python3",
+    "-u",
+    "-B",
+    "/home/icasula/e2-integration-09-b5-2c0-oom/tests/t110_capture/run_retry.py",
+    "--build",
+    "/home/icasula/e1-t100-host-build/build.json",
+    "--out",
+    "/home/icasula/e2-integration-09-b5-2c0-oom/out/t110/retry-101",
+    "--variant",
+    "T100-six-core-T110-retry",
+    "--seeds",
+    "101",
+    "--cpus",
+    "0,1,2,3,4,5",
+    "--budget",
+    "1400",
+    "--stall",
+    "120",
+    "--native-threads",
+    "--retry-failed-result",
+    "/home/icasula/e1-t100-qemu-five-seeds-recovered-20261125/101/result.json"
+  ],
+  "pid": 364,
+  "log": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t110/retry.log",
+  "started_unix": 1795605606.5450912,
+  "coordination": "E1 original battery completed and released; no live QEMU at handover. One exclusive E2 T110 diagnostic rerun of failed seed101, then release to E1. No E1 tree edits or duplicate five-seed battery."
+}

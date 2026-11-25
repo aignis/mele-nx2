@@ -1,0 +1,18 @@
+{
+  "complete": false,
+  "listed_threads": [],
+  "captured_threads": [],
+  "missing_threads": [],
+  "frame_counts": {},
+  "frame_limit": 48,
+  "all_completion_markers": false,
+  "scope": "Every live target thread at the all-stop cut; up to 48 native frames each plus saved fiber contexts. Not unlimited unwind of translated trampoline frames.",
+  "gdb_rc": -9,
+  "timed_out": true,
+  "host_thread_count": 28,
+  "timeout_seconds": 280,
+  "capture_start": 4203.950511254,
+  "capture_end": 4484.047765766,
+  "stacks_fsynced": true,
+  "qemu_still_alive": true
+}

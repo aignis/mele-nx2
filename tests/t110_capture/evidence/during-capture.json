@@ -1,0 +1,185 @@
+{
+  "unix": 1795607270.219678,
+  "processes": [
+    {
+      "pid": 414,
+      "cmd": "qemu-aarch64-static -cpu max -g 46269 -E ME1_ENTRY=0x80 -E ME1_YIELD_QUOTA=4096 -E ME1_HLE_LIMIT=0 -E ME1_STOP_AT_PLACEHOLDER=0 -E ME1_HEAP_ALLOC=1 -E ME1_RENDER_STATS=0 -E ME1_SAMPLE_MS=1000 -E ME1_CROSS_PERIODIC=1 -E ME1_FAST_HLE=1 -E ME1_FAST_TIER2=0 -E ME1_GUEST_IMAGE=/home/icasula/e1-t22-two-core-game/guest_image.bin -E T84_SEED=101 -E T84_HANG_AT=0 -E ME1_NATIVE_THREADS=1 /home/icasula/e1-t100-host-build/lift-host-t100 ",
+      "status": "Name:\tqemu-aarch64-st\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t414\nNgid:\t0\nPid:\t414\nPPid:\t364\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 20 24 25 27 29 30 44 46 100 107 1000 \nNStgid:\t414\nNSpid:\t414\nNSpgid:\t414\nNSsid:\t414\nVmPeak:\t 6410788 kB\nVmSize:\t 6347336 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t 1873344 kB\nVmRSS:\t 1869340 kB\nRssAnon:\t 1744164 kB\nRssFile:\t  125176 kB\nRssShmem:\t       0 kB\nVmData:\t 4039504 kB\nVmStk:\t     132 kB\nVmExe:\t    3908 kB\nVmLib:\t       8 kB\nVmPTE:\t    4084 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nThreads:\t28\nSigQ:\t2/47649\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000002000\nSigBlk:\tfffffffe7ffbfeff\nSigIgn:\t0000000000000000\nSigCgt:\t0000000b000024de\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tthread force mitigated\nSpeculationIndirectBranch:\tconditional force disabled\nCpus_allowed:\t03f\nCpus_allowed_list:\t0-5\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t7154677\nnonvoluntary_ctxt_switches:\t186904\n",
+      "threads": [
+        {
+          "tid": "414",
+          "wchan": "0"
+        },
+        {
+          "tid": "418",
+          "wchan": "futex_wait_queue_me"
+        },
+        {
+          "tid": "480",
+          "wchan": "0"
+        },
+        {
+          "tid": "481",
+          "wchan": "0"
+        },
+        {
+          "tid": "482",
+          "wchan": "0"
+        },
+        {
+          "tid": "483",
+          "wchan": "0"
+        },
+        {
+          "tid": "484",
+          "wchan": "0"
+        },
+        {
+          "tid": "485",
+          "wchan": "0"
+        },
+        {
+          "tid": "486",
+          "wchan": "0"
+        },
+        {
+          "tid": "487",
+          "wchan": "0"
+        },
+        {
+          "tid": "497",
+          "wchan": "0"
+        },
+        {
+          "tid": "498",
+          "wchan": "0"
+        },
+        {
+          "tid": "499",
+          "wchan": "0"
+        },
+        {
+          "tid": "500",
+          "wchan": "0"
+        },
+        {
+          "tid": "501",
+          "wchan": "0"
+        },
+        {
+          "tid": "502",
+          "wchan": "0"
+        },
+        {
+          "tid": "503",
+          "wchan": "0"
+        },
+        {
+          "tid": "996",
+          "wchan": "0"
+        },
+        {
+          "tid": "997",
+          "wchan": "0"
+        },
+        {
+          "tid": "998",
+          "wchan": "0"
+        },
+        {
+          "tid": "1042",
+          "wchan": "0"
+        },
+        {
+          "tid": "1043",
+          "wchan": "0"
+        },
+        {
+          "tid": "1044",
+          "wchan": "0"
+        },
+        {
+          "tid": "1045",
+          "wchan": "0"
+        },
+        {
+          "tid": "1142",
+          "wchan": "0"
+        },
+        {
+          "tid": "1143",
+          "wchan": "0"
+        },
+        {
+          "tid": "1144",
+          "wchan": "0"
+        },
+        {
+          "tid": "1164",
+          "wchan": "0"
+        }
+      ]
+    },
+    {
+      "pid": 429,
+      "cmd": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gdb -q -batch /home/icasula/e1-t100-host-build/lift-host-t100 -ex set pagination off -ex set confirm off -ex set print elements 24 -ex handle SIGALRM nostop noprint pass -ex handle SIGPIPE nostop noprint pass -ex handle SIGINT stop print nopass -ex target remote 127.0.0.1:46269 -ex continue -ex set print frame-arguments none -ex set print entry-values no -ex printf \"T110_NATIVE_THREADS_BEGIN\\n\" -ex info threads -ex printf \"T110_NATIVE_STACKS_BEGIN\\n\" -ex thread apply all bt 48 -ex printf \"T110_NATIVE_STACKS_COMPLETE\\n\" -ex source /home/icasula/e2-integration-09-b5-2c0-oom/tests/t84_qemu/fibers.gdb -ex detach -ex printf \"T110_GDB_DETACHED\\n\" ",
+      "status": "Name:\taarch64-none-el\nUmask:\t0022\nState:\tS (sleeping)\nTgid:\t429\nNgid:\t0\nPid:\t429\nPPid:\t364\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 20 24 25 27 29 30 44 46 100 107 1000 \nNStgid:\t429\nNSpid:\t429\nNSpgid:\t429\nNSsid:\t429\nVmPeak:\t 2098784 kB\nVmSize:\t 2045468 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t 1246576 kB\nVmRSS:\t 1173964 kB\nRssAnon:\t 1139696 kB\nRssFile:\t   34268 kB\nRssShmem:\t       0 kB\nVmData:\t 1236744 kB\nVmStk:\t     132 kB\nVmExe:\t    7096 kB\nVmLib:\t    3968 kB\nVmPTE:\t    2476 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nThreads:\t13\nSigQ:\t2/47649\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000001000\nSigCgt:\t00000001000244e7\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tthread force mitigated\nSpeculationIndirectBranch:\tconditional force disabled\nCpus_allowed:\tfff\nCpus_allowed_list:\t0-11\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t5052\nnonvoluntary_ctxt_switches:\t99\n",
+      "threads": [
+        {
+          "tid": "429",
+          "wchan": "core_sys_select"
+        },
+        {
+          "tid": "432",
+          "wchan": "futex_wait_queue_me"
+        },
+        {
+          "tid": "433",
+          "wchan": "futex_wait_queue_me"
+        },
+        {
+          "tid": "434",
+          "wchan": "futex_wait_queue_me"
+        },
+        {
+          "tid": "435",
+          "wchan": "futex_wait_queue_me"
+        },
+        {
+          "tid": "436",
+          "wchan": "futex_wait_queue_me"
+        },
+        {
+          "tid": "437",
+          "wchan": "futex_wait_queue_me"
+        },
+        {
+          "tid": "438",
+          "wchan": "futex_wait_queue_me"
+        },
+        {
+          "tid": "439",
+          "wchan": "futex_wait_queue_me"
+        },
+        {
+          "tid": "440",
+          "wchan": "futex_wait_queue_me"
+        },
+        {
+          "tid": "441",
+          "wchan": "futex_wait_queue_me"
+        },
+        {
+          "tid": "442",
+          "wchan": "futex_wait_queue_me"
+        },
+        {
+          "tid": "443",
+          "wchan": "futex_wait_queue_me"
+        }
+      ]
+    }
+  ],
+  "tcp": "State Recv-Q Send-Q Local Address:Port  Peer Address:Port Process                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       \nESTAB 0      0          127.0.0.1:46269    127.0.0.1:43914 users:((\"qemu-aarch64-st\",pid=414,fd=4))\n\t cubic wscale:7,7 rto:210 rtt:0.258/0.018 ato:40 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:10 bytes_sent:874756 bytes_acked:874756 bytes_received:58878 segs_out:9326 segs_in:10589 data_segs_out:6157 data_segs_in:6229 send 448992248bps lastsnd:11770 lastrcv:1760 lastack:9760 pacing_rate 895814400bps delivery_rate 201460864bps delivered:6158 app_limited busy:69800ms rcv_space:14600 rcv_ssthresh:64076 minrtt:0.143 snd_wnd:1340672\nESTAB 0      0          127.0.0.1:43914    127.0.0.1:46269 users:((\"aarch64-none-el\",pid=429,fd=12))\n\t cubic wscale:7,7 rto:210 rtt:5.631/9.554 ato:40 mss:1448 pmtu:1500 rcvmss:540 advmss:1448 cwnd:10 bytes_sent:58911 bytes_retrans:33 bytes_acked:58879 bytes_received:874756 segs_out:10589 segs_in:9327 data_segs_out:6229 data_segs_in:6157 send 20571834bps lastsnd:1760 lastrcv:11770 lastack:1760 pacing_rate 41140928bps delivery_rate 136282352bps delivered:6230 app_limited busy:10500ms retrans:0/2 dsack_dups:2 rcv_rtt:7.068 rcv_space:67143 rcv_ssthresh:1340668 minrtt:0.157 snd_wnd:65152\n",
+  "errors": ""
+}

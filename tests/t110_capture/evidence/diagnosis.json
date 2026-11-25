@@ -1,0 +1,73 @@
+{
+  "original_path": "/home/icasula/e1-t100-qemu-five-seeds-recovered-20261125/101",
+  "original_result_sha256": "80b36e94ae37eaf17281374b85077f929465e6668c1e7460d631feffe29a7412",
+  "original_status": "FAIL",
+  "seed": 101,
+  "ime_seconds": 1254.478560201,
+  "flips": 6253,
+  "crashes": {
+    "UNMAPPED": 0,
+    "BAD_FREE": 0,
+    "STACK_CHK": 0,
+    "HOST_BLOCK_FAULT": 0,
+    "HOST_CRASH": 0,
+    "WAIT_REG_MEM timeout": 0,
+    "VC_MOCK_VIOLATION": 0,
+    "Assertion": 0,
+    "assertion failed": 0,
+    "Segmentation fault": 0,
+    "Aborted": 0,
+    "qemu: uncaught target signal": 0
+  },
+  "listed_threads": 27,
+  "started_native_traces": [
+    "27",
+    "26",
+    "25",
+    "24",
+    "23",
+    "22",
+    "21",
+    "20"
+  ],
+  "frames_printed": 357,
+  "last_frame": "#20 0x000000000043e18c in _recomp_call_shim () at /home/icasula/e1-t10",
+  "timeout_seconds": 25.03461756599995,
+  "gdb_rc": -9,
+  "diagnosis": "Original 25s deadline killed GDB during eighth of 27 thread traces, including locals and repeated trampoline frames; native guest had already reached IME without watched crashes. SDK GDB has no Python support.",
+  "new_policy": "Every enumerated target thread must have a trace starting #0, equal thread sets, all native/fiber/detach completion markers and successful GDB exit. Keep 48-frame cap; omit full locals and frame args. Capture timeout=max(120,min(600,10*live_host_threads)); progress watchdog remains120s.",
+  "original_files": {
+    "debugger-command.json": {
+      "bytes": 613,
+      "sha256": "207f266d4a1b640339e1ab5e42ab2c05bf2f1dbabfff6b6035c9c12502b62dba"
+    },
+    "qemu.log": {
+      "bytes": 13511972,
+      "sha256": "8f1a96159220cfc6fef8b479ae266ca0ad521837da15c174bc0d34812369a535"
+    },
+    "command.json": {
+      "bytes": 1490,
+      "sha256": "b5c84c44f724d201c86e90dbea2c006a1cd45c9e20e517afcf8afbcdd4506889"
+    },
+    "pretermination.json": {
+      "bytes": 2960,
+      "sha256": "7d959f288a9a10b25fdd647e8742965836b0dfdde91d4cb83a5405c48c4abaa1"
+    },
+    "pids.json": {
+      "bytes": 35,
+      "sha256": "b139d65f3cfb3b46867bb98e95c0ed547b447650a4b096ed6294b9da13f7ca63"
+    },
+    "cpu-threads.jsonl": {
+      "bytes": 4612580,
+      "sha256": "e2c7ec36e8db4610cabfaf91c6f1cf35678c65b0211a3dd8daebc70ec9b10722"
+    },
+    "result.json": {
+      "bytes": 3810,
+      "sha256": "80b36e94ae37eaf17281374b85077f929465e6668c1e7460d631feffe29a7412"
+    },
+    "stacks.log": {
+      "bytes": 69394,
+      "sha256": "1b57ddb191ac8a2dc4006ba5d61cbefc3f47c4caeffeb944ae12208ff0b2f5ab"
+    }
+  }
+}

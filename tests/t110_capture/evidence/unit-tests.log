@@ -1,0 +1,14 @@
+test_budget_scales_separately_from_watchdog (__main__.Tests.test_budget_scales_separately_from_watchdog) ... ok
+test_empty_or_truncated_rejected (__main__.Tests.test_empty_or_truncated_rejected) ... ok
+test_fsync_before_success_is_returned (__main__.Tests.test_fsync_before_success_is_returned) ... ok
+test_large_live_set (__main__.Tests.test_large_live_set) ... ok
+test_missing_marker_rejected (__main__.Tests.test_missing_marker_rejected) ... ok
+test_no_full_locals_no_python (__main__.Tests.test_no_full_locals_no_python) ... ok
+test_omitted_thread_rejected (__main__.Tests.test_omitted_thread_rejected) ... ok
+test_original_partial_rejected (__main__.Tests.test_original_partial_rejected) ... ok
+test_timeout_still_saves_partial_and_fails (__main__.Tests.test_timeout_still_saves_partial_and_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.010s
+
+OK

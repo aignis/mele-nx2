@@ -1,0 +1,53 @@
+{
+  "status": "BLOCKED_REAL_GDB_CAPTURE_NOT_COMPLETE",
+  "task": "T110",
+  "retry_status": "FAIL",
+  "seed": 101,
+  "ime_seconds": 1370.2156280980003,
+  "flips": 6208,
+  "watched_crashes": 0,
+  "capture_deadline_seconds": 280,
+  "capture_duration_seconds": 280.0972545120003,
+  "capture_timeout": true,
+  "last_enumerated_thread": "21",
+  "native_backtraces_started": 0,
+  "packet_errors": 1,
+  "stacks_fsynced_before_termination": true,
+  "complete_stacks_before_termination": false,
+  "original_fail_unchanged": true,
+  "original_all_files_hashes_unchanged": true,
+  "watchdog_seconds": 120,
+  "artifacts": [
+    {
+      "path": "/home/icasula/e1-t100-six-core-nro/dist/11-ME1-09-six-core-t100.nro",
+      "bytes": 181997624,
+      "sha256": "52169a0fb98de9b5089e877fbd541d630086c01d8e0028baac339cb6e6911794",
+      "unchanged": true
+    },
+    {
+      "path": "/home/icasula/e1-t100-six-core-nro/runtime/switch/build-11-ME1-09-six-core-t100/11-ME1-09-six-core-t100-nx2.elf",
+      "bytes": 406289280,
+      "sha256": "78b5d4ffccf08c1193ffe56c5330ffa2daad89be04e45974419ae4aa63da3c76",
+      "unchanged": true
+    },
+    {
+      "path": "/home/icasula/e1-t100-host-build/lift-host-t100",
+      "bytes": 343897352,
+      "sha256": "c9b122f7a769d245de15d519cd7f4ae8c6a7e43c1ffc32987b0db3d3dc1af4e5",
+      "unchanged": true
+    }
+  ],
+  "reservation_release": {
+    "owner": null,
+    "status": "released",
+    "previous_owner": "E2 T110",
+    "pid": null,
+    "exclusive": false,
+    "next": "E1 T100 remaining seeds",
+    "output": "/home/icasula/e2-integration-09-b5-2c0-oom/out/t110/retry-101",
+    "owner_verified": true
+  },
+  "coordination": "No E1 worktree edits. One exclusive diagnostic retry after E1 release, no duplicate battery. Reservation released to E1 with verified owner/PID.",
+  "next": "Investigator to isolate remote protocol stall in info threads. No third long retry after two failed final captures without team decision.",
+  "limitations": "Nine unit controls and three progress/watchdog controls pass; reliable real all-thread capture is NOT demonstrated. No candidate modification or FTP authorization."
+}

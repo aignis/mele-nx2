@@ -1,0 +1,26 @@
+This GDB was configured as follows:
+   configure --host=x86_64-linux-gnu --target=aarch64-none-elf
+	     --with-auto-load-dir=$debugdir:$datadir/auto-load
+	     --with-auto-load-safe-path=$debugdir:$datadir/auto-load
+	     --with-expat
+	     --with-gdb-datadir=/opt/devkitpro/devkitA64/share/gdb (relocatable)
+	     --with-jit-reader-dir=/opt/devkitpro/devkitA64/lib/gdb (relocatable)
+	     --without-libunwind-ia64
+	     --with-lzma
+	     --without-babeltrace
+	     --without-intel-pt
+	     --without-xxhash
+	     --without-python
+	     --without-python-libdir
+	     --without-debuginfod
+	     --with-curses
+	     --without-guile
+	     --without-amd-dbgapi
+	     --disable-source-highlight
+	     --enable-threading
+	     --enable-tui
+	     --without-system-readline
+	     --with-separate-debug-dir=/opt/devkitpro/devkitA64/lib/debug (relocatable)
+
+("Relocatable" means the directory can be moved with the GDB installation
+tree, and GDB will still find it.)

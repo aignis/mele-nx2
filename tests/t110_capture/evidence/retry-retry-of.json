@@ -1,0 +1,202 @@
+{
+  "path": "/home/icasula/e1-t100-qemu-five-seeds-recovered-20261125/101/result.json",
+  "sha256": "80b36e94ae37eaf17281374b85077f929465e6668c1e7460d631feffe29a7412",
+  "original_status": "FAIL",
+  "original_result": {
+    "variant": "T100-six-core",
+    "seed": 101,
+    "status": "FAIL",
+    "injected_hang_control_pass": false,
+    "ime_seconds": 1254.478560201,
+    "stop": "IME",
+    "seconds": 1279.611987351,
+    "returncode": -9,
+    "termination": "controlled_SIGKILL_after_capture",
+    "flips": 6253,
+    "guest_blocks": 146338992,
+    "crashes": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0,
+      "HOST_BLOCK_FAULT": 0,
+      "HOST_CRASH": 0,
+      "WAIT_REG_MEM timeout": 0,
+      "VC_MOCK_VIOLATION": 0,
+      "Assertion": 0,
+      "assertion failed": 0,
+      "Segmentation fault": 0,
+      "Aborted": 0,
+      "qemu: uncaught target signal": 0
+    },
+    "guest_thread_cpu_roles": {
+      "360": {
+        "role": "guest",
+        "slot": -1,
+        "reported_cpu": 0
+      },
+      "384": {
+        "role": "guest",
+        "slot": 0,
+        "reported_cpu": 2
+      },
+      "385": {
+        "role": "guest",
+        "slot": 1,
+        "reported_cpu": 2
+      },
+      "386": {
+        "role": "guest",
+        "slot": 0,
+        "reported_cpu": 5
+      },
+      "387": {
+        "role": "guest",
+        "slot": 1,
+        "reported_cpu": 4
+      },
+      "388": {
+        "role": "guest",
+        "slot": 2,
+        "reported_cpu": 0
+      },
+      "389": {
+        "role": "guest",
+        "slot": 3,
+        "reported_cpu": 0
+      },
+      "390": {
+        "role": "guest",
+        "slot": 4,
+        "reported_cpu": 2
+      },
+      "391": {
+        "role": "guest",
+        "slot": 5,
+        "reported_cpu": 2
+      },
+      "392": {
+        "role": "guest",
+        "slot": 6,
+        "reported_cpu": 4
+      },
+      "393": {
+        "role": "guest",
+        "slot": 7,
+        "reported_cpu": 0
+      },
+      "397": {
+        "role": "guest",
+        "slot": 8,
+        "reported_cpu": 2
+      },
+      "398": {
+        "role": "guest",
+        "slot": 9,
+        "reported_cpu": 1
+      },
+      "399": {
+        "role": "guest",
+        "slot": 10,
+        "reported_cpu": 1
+      },
+      "400": {
+        "role": "guest",
+        "slot": 11,
+        "reported_cpu": 4
+      },
+      "401": {
+        "role": "guest",
+        "slot": 12,
+        "reported_cpu": 2
+      },
+      "402": {
+        "role": "guest",
+        "slot": 13,
+        "reported_cpu": 5
+      },
+      "403": {
+        "role": "guest",
+        "slot": 14,
+        "reported_cpu": 4
+      },
+      "404": {
+        "role": "guest",
+        "slot": 15,
+        "reported_cpu": 0
+      },
+      "413": {
+        "role": "guest",
+        "slot": 16,
+        "reported_cpu": 0
+      },
+      "414": {
+        "role": "guest",
+        "slot": 17,
+        "reported_cpu": 1
+      },
+      "681": {
+        "role": "guest",
+        "slot": 18,
+        "reported_cpu": 1
+      },
+      "682": {
+        "role": "guest",
+        "slot": 19,
+        "reported_cpu": 4
+      },
+      "712": {
+        "role": "guest",
+        "slot": 15,
+        "reported_cpu": 3
+      },
+      "775": {
+        "role": "guest",
+        "slot": 20,
+        "reported_cpu": 1
+      },
+      "776": {
+        "role": "guest",
+        "slot": 21,
+        "reported_cpu": 1
+      },
+      "777": {
+        "role": "guest",
+        "slot": 22,
+        "reported_cpu": 5
+      },
+      "778": {
+        "role": "guest",
+        "slot": 23,
+        "reported_cpu": 1
+      },
+      "788": {
+        "role": "guest",
+        "slot": 24,
+        "reported_cpu": 1
+      },
+      "789": {
+        "role": "guest",
+        "slot": 25,
+        "reported_cpu": 2
+      },
+      "790": {
+        "role": "guest",
+        "slot": 26,
+        "reported_cpu": 3
+      },
+      "804": {
+        "role": "guest",
+        "slot": 27,
+        "reported_cpu": 4
+      }
+    },
+    "stacks_saved_before_termination": false,
+    "conflicting_pids": [],
+    "binary_sha256": "c9b122f7a769d245de15d519cd7f4ae8c6a7e43c1ffc32987b0db3d3dc1af4e5",
+    "log_sha256": "8f1a96159220cfc6fef8b479ae266ca0ad521837da15c174bc0d34812369a535",
+    "stacks_sha256": "1b57ddb191ac8a2dc4006ba5d61cbefc3f47c4caeffeb944ae12208ff0b2f5ab",
+    "cpu_samples_sha256": "e2c7ec36e8db4610cabfaf91c6f1cf35678c65b0211a3dd8daebc70ec9b10722",
+    "perturbations": 95982
+  },
+  "scope": "Single affected seed diagnostic retry; not the five-seed battery; original FAIL immutable"
+}

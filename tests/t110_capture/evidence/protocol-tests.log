@@ -1,0 +1,8 @@
+test_real_progress_resets (__main__.Tests.test_real_progress_resets) ... ok
+test_samples_are_not_guest_progress (__main__.Tests.test_samples_are_not_guest_progress) ... ok
+test_stale_and_split (__main__.Tests.test_stale_and_split) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

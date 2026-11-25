@@ -18,7 +18,7 @@ def commands(fibers):
 
 def coverage(text):
     def section(begin,end):
-        return text.split(begin,1)[-1].split(end,1)[0] if begin in text and end in text else ''
+        return text.split(begin,1)[-1].split(end,1)[0] if begin in text else ''
     table=section('T110_NATIVE_THREADS_BEGIN','T110_NATIVE_STACKS_BEGIN')
     listed=set(re.findall(r'^\s*\*?\s*(\d+(?:\.\d+)?)\s+Thread\b',table,re.M))
     traces=section('T110_NATIVE_STACKS_BEGIN','T110_NATIVE_STACKS_COMPLETE')
