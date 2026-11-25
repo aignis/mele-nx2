@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "t196_buffer_diag.h"
+#include "t209_growth.h"
 #include "../../../runtime/switch/source/lift_session.h"
 #include <atomic>
 #include <cstdio>
@@ -56,12 +57,15 @@ extern "C" PFN_vkAllocateMemory t196_wrap_allocate(PFN_vkAllocateMemory real) {
 extern "C" void t196_range(uint64_t original,uint64_t wanted,uint64_t ab,uint64_t ae,
  uint64_t ub,uint64_t ue,uint64_t fb,uint64_t fe,uint64_t count,uint64_t bytes,int leap,uint64_t cpu,uint64_t gpu) {
  request=++sequence;
- char fields[768]; snprintf(fields,sizeof fields,
- "original=%llu wanted=%llu aligned_begin=%llu aligned_end=%llu union_begin=%llu union_end=%llu final_begin=%llu final_end=%llu expand_left=%llu expand_right=%llu overlaps=%llu overlap_bytes=%llu stream_leap=%d cpu_tick=%llu known_gpu_tick=%llu",
+ char fields[1152]; snprintf(fields,sizeof fields,
+ "original=%llu wanted=%llu aligned_begin=%llu aligned_end=%llu union_begin=%llu union_end=%llu final_begin=%llu final_end=%llu expand_left=%llu expand_right=%llu overlaps=%llu overlap_bytes=%llu stream_leap=%d cpu_tick=%llu known_gpu_tick=%llu required_begin=%llu required_end=%llu anticipation_bytes=%llu growth_allowed=%u pressure_bytes=%llu pressure_threshold=%llu",
  (unsigned long long)original,(unsigned long long)wanted,(unsigned long long)ab,(unsigned long long)ae,
  (unsigned long long)ub,(unsigned long long)ue,(unsigned long long)fb,(unsigned long long)fe,
  (unsigned long long)(ub-fb),(unsigned long long)(fe-ue),(unsigned long long)count,(unsigned long long)bytes,leap,
- (unsigned long long)cpu,(unsigned long long)gpu);
+ (unsigned long long)cpu,(unsigned long long)gpu,
+ (unsigned long long)T209::required.begin,(unsigned long long)T209::required.end,
+ (unsigned long long)((fe-fb)-(T209::required.end-T209::required.begin)),unsigned(T209::policy.allow),
+ (unsigned long long)T209::policy.committed,(unsigned long long)T209::policy.threshold);
  record("range",fields);
 }
 extern "C" void t196_lifetime(const char* event,uint64_t id,uint64_t address,uint64_t size,uint64_t cpu,uint64_t gpu,uint64_t retirement) {

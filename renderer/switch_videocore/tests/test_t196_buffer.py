@@ -61,7 +61,7 @@ int main(int argc,char**argv) {
 source=r/'runtime/switch/source';vulkan=Path('/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include')
 def run(args):subprocess.run([str(x) for x in args],check=True)
 run(['cc','-std=c11','-O2','-I'+str(source),'-c',source/'lift_session.c','-o',a.output/'session.o'])
-run(['c++','-std=c++20','-O2','-D__SWITCH__','-Wall','-Wextra','-I'+str(source),'-I'+str(diag),'-I'+str(vulkan),a.output/'driver.cpp',diag/'t196_buffer_diag.cpp',a.output/'session.o','-o',a.output/'driver'])
+run(['c++','-std=c++20','-O2','-D__SWITCH__','-Wall','-Wextra','-I'+str(source),'-I'+str(diag),'-I'+str(vulkan),'-I'+str(vulkan.parents[1]/'vma/include'),a.output/'driver.cpp',diag/'t196_buffer_diag.cpp',a.output/'session.o','-o',a.output/'driver'])
 resource.setrlimit(resource.RLIMIT_CORE,(0,0))
 results=[]
 for mode in ['no-driver-call','driver-oom']:
