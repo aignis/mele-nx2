@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "frame_sha256": "e222d89381b99468ba5b3cf91dae5b9dd617bb0e57d3fcb64db44c01c990a881",
+  "all_five_d11_frames_identical": true,
+  "d11": [
+    {
+      "address": "0x59fecaa8",
+      "count": 1,
+      "original_store_pc": "0x2c0",
+      "machine_instruction": "BUFFER_STORE_DWORDX2",
+      "site": 0,
+      "workgroup": [
+        2,
+        0
+      ],
+      "lane": 33,
+      "row": 3,
+      "bounds": [
+        90,
+        51
+      ],
+      "negative_metadata_gate": true,
+      "row_mask": "0x4002001",
+      "tested_bit": "0x8",
+      "row_bit_set": false,
+      "input_dwords": [
+        "0xe000fffb",
+        "0xe000e000"
+      ],
+      "signed_low13": -5,
+      "prediction": 0,
+      "sum_before_clamp": -5,
+      "clamp_range": [
+        0,
+        2047
+      ],
+      "components_after_clamp": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_original_gcn_dwords": [
+        "0xe000e000",
+        "0xe000e000"
+      ],
+      "actual_written_dword": "0xe000e000",
+      "previous_dword": "0xe000fffb",
+      "matches_original_GCN": true,
+      "original_GCN_first_store_address": "0x59fecaa8"
+    },
+    {
+      "address": "0x59fe3b3c",
+      "count": 1,
+      "original_store_pc": "0x2c0",
+      "machine_instruction": "BUFFER_STORE_DWORDX2",
+      "site": 1,
+      "workgroup": [
+        1,
+        0
+      ],
+      "lane": 33,
+      "row": 3,
+      "bounds": [
+        90,
+        51
+      ],
+      "negative_metadata_gate": true,
+      "row_mask": "0x4002001",
+      "tested_bit": "0x8",
+      "row_bit_set": false,
+      "input_dwords": [
+        "0xe000e000",
+        "0xe000e000"
+      ],
+      "signed_low13": 0,
+      "prediction": 0,
+      "sum_before_clamp": 0,
+      "clamp_range": [
+        0,
+        2047
+      ],
+      "components_after_clamp": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_original_gcn_dwords": [
+        "0xe000e000",
+        "0xe000e000"
+      ],
+      "actual_written_dword": "0xe000e000",
+      "previous_dword": "0xe000e000",
+      "matches_original_GCN": true,
+      "original_GCN_first_store_address": "0x59fe3b38"
+    }
+  ],
+  "control302": {
+    "U_stores": 0,
+    "V_stores": 0,
+    "note": "Absence of observed d11 stores; no CPU writer inferred."
+  },
+  "original_machine_word_checks": [
+    {
+      "dispatch": 11,
+      "pc": "0x134",
+      "op": "BUFFER_LOAD_DWORDX2",
+      "raw": "0xe0341000",
+      "original_second_word": "0x8000050b",
+      "original_mubuf_fields": {
+        "vaddr": 11,
+        "vdata": 5,
+        "srsrc": 0,
+        "soffset": 128,
+        "immediate_offset": 0,
+        "offen": true,
+        "idxen": false
+      }
+    },
+    {
+      "dispatch": 11,
+      "pc": "0x14c",
+      "op": "V_CMP_GT_I32",
+      "raw": "0x7d080a80"
+    },
+    {
+      "dispatch": 11,
+      "pc": "0x1c4",
+      "op": "V_BFE_I32",
+      "raw": "0xd2920008",
+      "original_second_word": "0x2350105"
+    },
+    {
+      "dispatch": 11,
+      "pc": "0x1cc",
+      "op": "S_MOVK_I32",
+      "raw": "0xb01507ff"
+    },
+    {
+      "dispatch": 11,
+      "pc": "0x1d0",
+      "op": "S_MOV_B32",
+      "raw": "0xbe9603ff",
+      "original_second_word": "0xe000e000"
+    },
+    {
+      "dispatch": 11,
+      "pc": "0x1dc",
+      "op": "V_AND_B32",
+      "raw": "0x36202710"
+    },
+    {
+      "dispatch": 11,
+      "pc": "0x1e0",
+      "op": "V_CMP_NE_U32",
+      "raw": "0xd18a0010",
+      "original_second_word": "0x22080"
+    },
+    {
+      "dispatch": 11,
+      "pc": "0x220",
+      "op": "V_MED3_I32",
+      "raw": "0xd2b0000f",
+      "original_second_word": "0x43e2111"
+    },
+    {
+      "dispatch": 11,
+      "pc": "0x228",
+      "op": "V_ADD_I32",
+      "raw": "0x4a101f08"
+    },
+    {
+      "dispatch": 11,
+      "pc": "0x22c",
+      "op": "V_MED3_I32",
+      "raw": "0xd2b00008",
+      "original_second_word": "0x561080"
+    },
+    {
+      "dispatch": 11,
+      "pc": "0x2ac",
+      "op": "V_CVT_PK_I16_I32",
+      "raw": "0x620e1908"
+    },
+    {
+      "dispatch": 11,
+      "pc": "0x2b0",
+      "op": "V_BFI_B32",
+      "raw": "0xd2940003",
+      "original_second_word": "0x40a0c16"
+    },
+    {
+      "dispatch": 11,
+      "pc": "0x2b8",
+      "op": "V_BFI_B32",
+      "raw": "0xd2940002",
+      "original_second_word": "0x41e0a16"
+    },
+    {
+      "dispatch": 11,
+      "pc": "0x2c0",
+      "op": "BUFFER_STORE_DWORDX2",
+      "raw": "0xe0741000",
+      "original_second_word": "0x8000020b",
+      "original_mubuf_fields": {
+        "vaddr": 11,
+        "vdata": 2,
+        "srsrc": 0,
+        "soffset": 128,
+        "immediate_offset": 0,
+        "offen": true,
+        "idxen": false
+      }
+    },
+    {
+      "dispatch": 13,
+      "pc": "0xab8",
+      "op": "V_AND_B32",
+      "raw": "0x360c2906"
+    },
+    {
+      "dispatch": 13,
+      "pc": "0xae4",
+      "op": "V_ADD_I32",
+      "raw": "0x4a2c0f06"
+    },
+    {
+      "dispatch": 13,
+      "pc": "0xb18",
+      "op": "V_CMP_LE_U32",
+      "raw": "0xd1860010",
+      "original_second_word": "0x22c09"
+    },
+    {
+      "dispatch": 13,
+      "pc": "0xb54",
+      "op": "V_CNDMASK_B32",
+      "raw": "0xd2000006",
+      "original_second_word": "0x420f06"
+    }
+  ],
+  "d13_selection": {
+    "channel_order": "V,U",
+    "neighbor3_U_guest": "0x59fecaa8",
+    "mask": "0xffffffff",
+    "delta": 8383,
+    "limit": 383,
+    "candidate": 191,
+    "reject_predicate": false,
+    "selected": "0xffffe000",
+    "selected_low13": 0,
+    "neighbor_participates_as_zero": true,
+    "V_same_selected_zero": true
+  },
+  "first_divergence": null,
+  "scope": "No discrepancy in audited original GCN store arithmetic or selected d13 neighbor; no full GCN interpreter or decoder correctness claim."
+}
