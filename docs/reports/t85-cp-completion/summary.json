@@ -1,0 +1,255 @@
+{
+  "task": "T85",
+  "base": "e0c0801354121ca41f317685724972ff7a9b6fcf",
+  "branch": "e1/t85-cp-completion",
+  "global_activation": false,
+  "nro_built": false,
+  "qemu_executed": false,
+  "qemu_coordination": "E2 owns the five-seed battery; E1 ran no QEMU",
+  "vulkan": {
+    "driver": "lavapipe/llvmpipe 25.2.8, LLVM 20.1.2",
+    "cases": [
+      {
+        "case": "eos32",
+        "mode": "direct",
+        "bytes": 4096,
+        "sha256": "65f5db3e5a62e5554a8597febe79d3fa717921841805691a3d2d6eddce42296b",
+        "match": true,
+        "external_pause_ns": 332283
+      },
+      {
+        "case": "eop32",
+        "mode": "direct",
+        "bytes": 4096,
+        "sha256": "65f5db3e5a62e5554a8597febe79d3fa717921841805691a3d2d6eddce42296b",
+        "match": true,
+        "external_pause_ns": 330190
+      },
+      {
+        "case": "eop64",
+        "mode": "direct",
+        "bytes": 4096,
+        "sha256": "455eb20613557d8e32b77869527478115f7428f0c00fbc4151492a38760b19f4",
+        "match": true,
+        "external_pause_ns": 343229
+      },
+      {
+        "case": "eop-clock",
+        "mode": "direct",
+        "bytes": 4096,
+        "sha256": "976693557086440e2b71ecde286722745a79c33e1fcc60690764e7fb3e7e87fe",
+        "match": true,
+        "external_pause_ns": 369659
+      },
+      {
+        "case": "eop-perf",
+        "mode": "direct",
+        "bytes": 4096,
+        "sha256": "588853249c72cf46ef88b6d221af7f8cda035808e2ab7c4071d68a4e79ae3c66",
+        "match": true,
+        "external_pause_ns": 353947
+      },
+      {
+        "case": "eop-noirq",
+        "mode": "direct",
+        "bytes": 4096,
+        "sha256": "455eb20613557d8e32b77869527478115f7428f0c00fbc4151492a38760b19f4",
+        "match": true,
+        "external_pause_ns": 320269
+      },
+      {
+        "case": "eop-irq-only",
+        "mode": "direct",
+        "bytes": 4096,
+        "sha256": "d82637cfd0c7ad04249ea7766b333cbd65286ff11efeb83a2fef8bb4edbe0604",
+        "match": true,
+        "external_pause_ns": 298342
+      },
+      {
+        "case": "release32",
+        "mode": "direct",
+        "bytes": 4096,
+        "sha256": "65f5db3e5a62e5554a8597febe79d3fa717921841805691a3d2d6eddce42296b",
+        "match": true,
+        "external_pause_ns": 332536
+      },
+      {
+        "case": "release64",
+        "mode": "direct",
+        "bytes": 4096,
+        "sha256": "455eb20613557d8e32b77869527478115f7428f0c00fbc4151492a38760b19f4",
+        "match": true,
+        "external_pause_ns": 323437
+      },
+      {
+        "case": "release-clock",
+        "mode": "direct",
+        "bytes": 4096,
+        "sha256": "235ace35794f393f932159fad59f69b0bc77cd3dde177560b3f4966c10b7b184",
+        "match": true,
+        "external_pause_ns": 337360
+      },
+      {
+        "case": "release-perf",
+        "mode": "direct",
+        "bytes": 4096,
+        "sha256": "d4ad80ab1e310f2c9aed4180b469c306ea6303eea5e9c8c5b3ee45fe6a1b3f06",
+        "match": true,
+        "external_pause_ns": 354593
+      },
+      {
+        "case": "release-undoc",
+        "mode": "direct",
+        "bytes": 4096,
+        "sha256": "455eb20613557d8e32b77869527478115f7428f0c00fbc4151492a38760b19f4",
+        "match": true,
+        "external_pause_ns": 374616
+      },
+      {
+        "case": "eos32",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "65f5db3e5a62e5554a8597febe79d3fa717921841805691a3d2d6eddce42296b",
+        "match": true,
+        "external_pause_ns": 291166
+      },
+      {
+        "case": "eop32",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "65f5db3e5a62e5554a8597febe79d3fa717921841805691a3d2d6eddce42296b",
+        "match": true,
+        "external_pause_ns": 326115
+      },
+      {
+        "case": "eop64",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "455eb20613557d8e32b77869527478115f7428f0c00fbc4151492a38760b19f4",
+        "match": true,
+        "external_pause_ns": 291590
+      },
+      {
+        "case": "eop-clock",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "877861c285b0fc325daa4d03375cb766138df35fc53c8cf617cc07b3a6a0900d",
+        "match": true,
+        "external_pause_ns": 336774
+      },
+      {
+        "case": "eop-perf",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "833ac73f35d28d8e8d1e03f0aaaffbbb16a5ead54ae5851cf859125af1bc6146",
+        "match": true,
+        "external_pause_ns": 319503
+      },
+      {
+        "case": "eop-noirq",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "455eb20613557d8e32b77869527478115f7428f0c00fbc4151492a38760b19f4",
+        "match": true,
+        "external_pause_ns": 332726
+      },
+      {
+        "case": "eop-irq-only",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "d82637cfd0c7ad04249ea7766b333cbd65286ff11efeb83a2fef8bb4edbe0604",
+        "match": true,
+        "external_pause_ns": 364014
+      },
+      {
+        "case": "release32",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "65f5db3e5a62e5554a8597febe79d3fa717921841805691a3d2d6eddce42296b",
+        "match": true,
+        "external_pause_ns": 327439
+      },
+      {
+        "case": "release64",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "455eb20613557d8e32b77869527478115f7428f0c00fbc4151492a38760b19f4",
+        "match": true,
+        "external_pause_ns": 327117
+      },
+      {
+        "case": "release-clock",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "e4c7b9ecd094737be82f47748acc392262d3d8800e03dde53b0b213b84dcfec7",
+        "match": true,
+        "external_pause_ns": 408648
+      },
+      {
+        "case": "release-perf",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "b9ecb1e7919feb9bcbee4d49b1541afd85fe35a564bea3c30bcf942adb908aac",
+        "match": true,
+        "external_pause_ns": 313563
+      },
+      {
+        "case": "release-undoc",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "455eb20613557d8e32b77869527478115f7428f0c00fbc4151492a38760b19f4",
+        "match": true,
+        "external_pause_ns": 380273
+      },
+      {
+        "case": "eos-gds",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "e07b7901de3c0266f897ed5f573092f014cb311d01daaa96bab6615905ea98c1",
+        "match": true,
+        "external_pause_ns": 355717
+      },
+      {
+        "case": "release-gds",
+        "mode": "deferred",
+        "bytes": 4096,
+        "sha256": "9cac750ea916c97daed2cc21fa768e8b1c960755f10f88d0e659781a00649f41",
+        "match": true,
+        "external_pause_ns": 358633
+      }
+    ],
+    "case_count": 26,
+    "real_irq_observers": 21,
+    "closed_publication_windows": 14,
+    "full_alias_bytes": 4096
+  },
+  "sdk_scope": "Only exact completion-state/executor header probe; full renderer Switch and final ELF pending",
+  "source_audit": {
+    "release_mem_old_direct_stores_removed": true,
+    "release_mem_write_callbacks": 4,
+    "conditional_producer_sites": 6
+  },
+  "sdk": {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+      "-O2",
+      "-g",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_GENERATION_PAUSE",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-t85-cp-completion/runtime/switch/source",
+      "-I/home/icasula/e1-t85-cp-completion/renderer/switch_videocore/include",
+      "-c",
+      "/home/icasula/e1-t85-sdk-final/state.cpp",
+      "-o",
+      "/home/icasula/e1-t85-sdk-final/state.o"
+    ],
+    "rc": 0,
+    "forbidden": [],
+    "sha256": "6d3fe57bc6798df90a904f16eb55bfe5c53e0897babf2ebaf7a0a67eb6f75e3b"
+  }
+}

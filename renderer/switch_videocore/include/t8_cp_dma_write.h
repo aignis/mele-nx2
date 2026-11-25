@@ -13,7 +13,7 @@ class CpDmaWrite {
  uint64_t handle;bool active{};std::atomic<bool> retired{};
 public:
  const uint64_t dst,src;const uint32_t bytes;
- CpDmaWrite(uint64_t d,uint64_t s,uint32_t n):handle(lift_pause_writer_register(d,"CP DMA_DATA memory->memory in flight")),dst(d),src(s),bytes(n){}
+ CpDmaWrite(uint64_t d,uint64_t s,uint32_t n,const char*label="CP DMA_DATA memory->memory in flight"):handle(lift_pause_writer_register(d,label)),dst(d),src(s),bytes(n){}
  bool TryEnter(){if(active)abort();active=lift_pause_writer_try_enter(handle);return active;}
  void Retire(){if(!active)abort();lift_pause_writer_leave(handle);active=false;retired.store(true,std::memory_order_release);}
  bool Done()const{return retired.load(std::memory_order_acquire);}
