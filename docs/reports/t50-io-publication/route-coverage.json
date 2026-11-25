@@ -1,0 +1,157 @@
+{
+  "base": "07d4d3e27e1e75c5f9a3a99c686c00eec924e6a6",
+  "source": "runtime/switch/source/lift_hle_io.c",
+  "source_sha256": "80ccd7f6b9541bda8337a8df868f4e686b34822cda178a21f2dc554e8a1d72c6",
+  "closed": [
+    {
+      "writer": "scePadGetControllerInformation",
+      "bytes": 28,
+      "normalized_address": "rsi",
+      "line": 419,
+      "lock": "prepare under IO4; publish outside all runtime mutexes",
+      "lease": true,
+      "evidence": "static source; not an adversarial race reproduction in T44",
+      "status": "closed",
+      "evidence_cases": [
+        "controller"
+      ]
+    },
+    {
+      "writer": "sceImeDialogGetResult",
+      "bytes": 16,
+      "normalized_address": "arg",
+      "line": 545,
+      "lock": "prepare under IO4; publish outside all runtime mutexes",
+      "lease": true,
+      "evidence": "static source; not an adversarial race reproduction in T44",
+      "status": "closed",
+      "evidence_cases": [
+        "result"
+      ]
+    },
+    {
+      "writer": "native IME accepted text",
+      "bytes": "2 * (length + 1)",
+      "normalized_address": "ime.buffer",
+      "line": 511,
+      "lock": "prepare under IO4; publish outside all runtime mutexes",
+      "lease": true,
+      "evidence": "static source; not an adversarial race reproduction in T44",
+      "status": "closed",
+      "evidence_cases": [
+        "ime-empty",
+        "ime",
+        "ime-max"
+      ]
+    },
+    {
+      "writer": "sceUserServiceGetInitialUser",
+      "bytes": 4,
+      "normalized_address": "rdi",
+      "line": 594,
+      "lock": "prepare under IO4; publish outside all runtime mutexes",
+      "lease": true,
+      "evidence": "static source; not an adversarial race reproduction in T44",
+      "status": "closed",
+      "evidence_cases": [
+        "initial"
+      ]
+    },
+    {
+      "writer": "sceUserServiceGetEvent",
+      "bytes": 8,
+      "normalized_address": "rdi",
+      "line": 599,
+      "lock": "prepare under IO4; publish outside all runtime mutexes",
+      "lease": true,
+      "evidence": "static source; not an adversarial race reproduction in T44",
+      "status": "closed",
+      "evidence_cases": [
+        "event"
+      ]
+    },
+    {
+      "writer": "sceUserServiceGetLoginUserIdList",
+      "bytes": 16,
+      "normalized_address": "rdi",
+      "line": 607,
+      "lock": "prepare under IO4; publish outside all runtime mutexes",
+      "lease": true,
+      "evidence": "static source; not an adversarial race reproduction in T44",
+      "status": "closed",
+      "evidence_cases": [
+        "users"
+      ]
+    },
+    {
+      "writer": "sceUserServiceGetUserName",
+      "bytes": "min(string length + 1, rdx)",
+      "normalized_address": "rsi",
+      "line": 613,
+      "lock": "prepare under IO4; publish outside all runtime mutexes",
+      "lease": true,
+      "evidence": "static source; not an adversarial race reproduction in T44",
+      "status": "closed",
+      "evidence_cases": [
+        "name1",
+        "name4",
+        "name"
+      ]
+    },
+    {
+      "writer": "sceUserServiceGetUserColor",
+      "bytes": 4,
+      "normalized_address": "rsi",
+      "line": 621,
+      "lock": "prepare under IO4; publish outside all runtime mutexes",
+      "lease": true,
+      "evidence": "static source; not an adversarial race reproduction in T44",
+      "status": "closed",
+      "evidence_cases": [
+        "color"
+      ]
+    },
+    {
+      "writer": "sceAudioOutGetPortState",
+      "bytes": 32,
+      "normalized_address": "rsi",
+      "line": 745,
+      "lock": "prepare under IO4; publish outside all runtime mutexes",
+      "lease": true,
+      "evidence": "static source; not an adversarial race reproduction in T44",
+      "status": "closed",
+      "evidence_cases": [
+        "audio-state"
+      ]
+    },
+    {
+      "writer": "sceAudioOutGetLastOutputTime",
+      "bytes": 8,
+      "normalized_address": "rsi",
+      "line": 755,
+      "lock": "prepare under IO4; publish outside all runtime mutexes",
+      "lease": true,
+      "evidence": "static source; not an adversarial race reproduction in T44",
+      "status": "closed",
+      "evidence_cases": [
+        "audio-time"
+      ]
+    },
+    {
+      "writer": "localeconv",
+      "bytes": 256,
+      "normalized_address": "0x0C003800",
+      "line": 810,
+      "lock": "prepare under IO4; publish outside all runtime mutexes",
+      "lease": true,
+      "evidence": "static source; not an adversarial race reproduction in T44",
+      "status": "closed",
+      "evidence_cases": [
+        "locale"
+      ]
+    }
+  ],
+  "pending_direct_writers_in_this_file": [],
+  "inherited_pad_reads": "ReadState/Read retained in the same publication FIFO",
+  "line_numbers_note": "Inherited line numbers identify the T44 inventory; final staged sites are in source-audit.json."
+}

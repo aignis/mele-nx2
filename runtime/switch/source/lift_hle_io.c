@@ -26,6 +26,7 @@ extern void me1_owner_audio_end(const char*,const uint64_t*,uint64_t,uint64_t);
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <stdatomic.h>
 
 /* The bare shim keeps the virtual-pad mailbox; absent in the host unit test. */
 #if defined(ME1_IO_NO_MAILBOX)
@@ -328,42 +329,71 @@ static int pad_handle_ok(uint64_t h, uint64_t *err) {
     return 1;
 }
 
-/* Snapshot and consume exactly one sample under IO4. Publication may block on
- * readback ownership, so its FIFO turn and lease are acquired with no IO4 (or
- * other service mutex) held. Tickets never reset while an older call may exist. */
-typedef struct { uint8_t bytes[ME1_PAD_DATA_SIZE]; uint64_t address,ticket; } PadPublication;
-static uint64_t pad_next_ticket=1; /* IO4 */
-static uint64_t pad_publish_turn=1; /* pad_publish_lock */
-static LiftMutex pad_publish_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_IO,"pad_publish");
-static LiftCond pad_publish_changed;
-static int pad_publish_ready;
+/* Stage a single contiguous output under IO4, including every scalar field.
+ * Publish all I/O outputs in one FIFO, with no mutex spanning the write lease. */
+typedef struct { uint8_t bytes[2*(IME_MAX_UNITS+1)]; uint64_t address,ticket; uint32_t size; } IoPublication;
+static uint64_t io_next_ticket=1; /* IO4 */
+static uint64_t io_publish_turn=1; /* io_publish_lock */
+static LiftMutex io_publish_lock=LIFT_NAMED_MUTEX_INITIALIZER(LIFT_LOCK_IO,"io_publish");
+static LiftCond io_publish_changed;
+static int io_publish_ready;
+static _Atomic uint64_t io_completed_ticket;
 
-static void pad_publish(uint8_t *guest,const PadPublication *p) {
+static void io_publish(uint8_t *guest,const IoPublication *p) {
     lift_sync_assert_unlocked();
-    lift_mutex_lock(&pad_publish_lock);
-    LiftCond *changed=lift_cond_ensure(&pad_publish_changed,&pad_publish_ready);
-    while(p->ticket!=pad_publish_turn)
-        if(lift_cond_wait_ns(changed,&pad_publish_lock,UINT64_MAX))abort();
-    lift_mutex_unlock(&pad_publish_lock);
+    lift_mutex_lock(&io_publish_lock);
+    LiftCond *changed=lift_cond_ensure(&io_publish_changed,&io_publish_ready);
+    while(p->ticket!=io_publish_turn)
+        if(lift_cond_wait_ns(changed,&io_publish_lock,UINT64_MAX))abort();
+    lift_mutex_unlock(&io_publish_lock);
     /* Our ticket owns the turn, not a mutex. No service lock spans the lease. */
     lift_sync_assert_unlocked();
 #if defined(LIFT_GUEST_STORE_LEASE) && !defined(LIFT_GUEST_STORE_CPU_ONLY)
-    uint64_t token=lift_vc_memory_write_acquire(p->address,sizeof p->bytes);
+    uint64_t token=lift_vc_memory_write_acquire(p->address,p->size);
     if(!token || token==UINT64_MAX)abort();
 #endif
-    memcpy(guest+p->address,p->bytes,sizeof p->bytes);
+    memcpy(guest+p->address,p->bytes,p->size);
 #if defined(LIFT_GUEST_STORE_LEASE) && !defined(LIFT_GUEST_STORE_CPU_ONLY)
     lift_vc_memory_write_release(token);
 #endif
-    lift_mutex_lock(&pad_publish_lock);
-    if(pad_publish_turn!=p->ticket)abort();
-    ++pad_publish_turn;
+    lift_mutex_lock(&io_publish_lock);
+    if(io_publish_turn!=p->ticket)abort();
+    ++io_publish_turn;
+    atomic_store_explicit(&io_completed_ticket,p->ticket,memory_order_release);
     lift_cond_broadcast(changed);
-    lift_mutex_unlock(&pad_publish_lock);
+    lift_mutex_unlock(&io_publish_lock);
+}
+
+/* A no-output reply must not expose state ahead of older guest copies. */
+static void io_wait_published(uint64_t ticket) {
+    lift_sync_assert_unlocked();
+    lift_mutex_lock(&io_publish_lock);
+    LiftCond *changed=lift_cond_ensure(&io_publish_changed,&io_publish_ready);
+    while(io_publish_turn<=ticket)
+        if(lift_cond_wait_ns(changed,&io_publish_lock,UINT64_MAX))abort();
+    lift_mutex_unlock(&io_publish_lock);
+}
+/* IME and ordinary non-output HLE may read memory written by an older output.
+ * Recheck after taking IO4; a wait always drops IO4 first. Device actions still
+ * execute outside all runtime locks, as before. Independent output snapshots
+ * can prepare ahead and retain their FIFO publication order. */
+static void io_state_lock(void) {
+    for(;;){
+        lift_mutex_lock(&io_lock);
+        uint64_t previous=io_next_ticket-1;
+        if(atomic_load_explicit(&io_completed_ticket,memory_order_acquire)==previous)return;
+        lift_mutex_unlock(&io_lock);
+        io_wait_published(previous);
+    }
+}
+static uint8_t *io_output(IoPublication *p,uint64_t address,uint64_t bytes) {
+    if(!p || p->ticket || !bytes || bytes>sizeof p->bytes || bytes>UINT64_MAX-address || io_next_ticket==UINT64_MAX)abort();
+    p->address=address;p->size=(uint32_t)bytes;p->ticket=io_next_ticket++;
+    return p->bytes;
 }
 
 static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize,
-                         PadPublication *publication) {
+                         IoPublication *publication) {
     const uint64_t rdi = a[5], rsi = a[4], rdx = a[3];
     if (is(name, "scePadInit")) {
         if (g_strict && pad_inited) return ME1_PAD_ERROR_ALREADY_OPENED;
@@ -404,10 +434,7 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
         }
         if (ime.status == IME_NONE && (__atomic_load_n(&g_exit_state, __ATOMIC_RELAXED) & EXIT_WAIT_RELEASE))
             s.buttons &= ~ME1_PAD_OPTIONS;
-        if(!publication || pad_next_ticket==UINT64_MAX)abort();
-        fill_pad_data(publication->bytes, &s, connected, now_us());
-        publication->address=rsi;
-        publication->ticket=pad_next_ticket++;
+        fill_pad_data(io_output(publication,rsi,ME1_PAD_DATA_SIZE), &s, connected, now_us());
         if (pending) {
             ime.pad_pending &= ~pending;
             lift_incident_note(LIFT_IME_PAD, ime.dialog, pending | ((uint32_t)!!connected << 2),
@@ -422,7 +449,7 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
         if (!gok(gsize, rsi, ME1_PAD_INFO_SIZE)) return ME1_PAD_ERROR_INVALID_ARG;
         Me1PadSample s;
         int connected = sample_pad(&s);
-        uint8_t *p = guest + rsi;
+        uint8_t *p = io_output(publication,rsi,ME1_PAD_INFO_SIZE);
         memset(p, 0, ME1_PAD_INFO_SIZE);
         putf(p + 0, 1.0f);                         /* touchPadInfo.pixelDensity */
         put16(p + 4, 1920); put16(p + 6, 942);     /* touchPadInfo.resolution */
@@ -496,7 +523,7 @@ static uint64_t ime_init(uint8_t *guest, uint64_t size, uint64_t param) {
     return 0;
 }
 
-static void ime_poll_native(uint8_t *guest, uint64_t size) {
+static void ime_poll_native(uint8_t *guest, uint64_t size,IoPublication *publication) {
     int reply = me1_swkbd_poll(ime.text, ime.max_units);
     if (reply == ME1_SWKBD_RUNNING) return;
     uint32_t decision = reply == ME1_SWKBD_ACCEPTED ? IME_ACCEPTED :
@@ -508,7 +535,7 @@ static void ime_poll_native(uint8_t *guest, uint64_t size) {
         uint32_t length = 0;
         while (length < ime.max_units && ime.text[length]) ++length;
         ime.text[length] = 0;
-        memcpy(guest + ime.buffer, ime.text, 2ull * (length + 1));
+        memcpy(io_output(publication,ime.buffer,2ull*(length+1)), ime.text, 2ull * (length + 1));
         ime_finish(IME_ACCEPTED);
     } else {
         memcpy(ime.text, guest + ime.buffer, ime.max_units * sizeof(uint16_t));
@@ -519,7 +546,7 @@ static void ime_poll_native(uint8_t *guest, uint64_t size) {
     ime.native = 0;
 }
 
-static int ime_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t size, uint64_t *ret) {
+static int ime_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t size, uint64_t *ret,IoPublication *publication) {
     uint64_t arg = a[5];
     uint64_t result = 0;
     if (is(name, "sceImeKeyboardOpen")) {
@@ -536,7 +563,7 @@ static int ime_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_
         ime.keyboard_open = 0;
     } else if (is(name, "sceImeDialogInit")) result = ime_init(guest, size, arg);
     else if (is(name, "sceImeDialogGetStatus")) {
-        if (ime.native) ime_poll_native(guest, size);
+        if (ime.native) ime_poll_native(guest, size,publication);
         else if (ime.status == IME_RUNNING) {
             Me1PadSample pad;
             if (sample_pad(&pad)) ime_input(pad.buttons);
@@ -547,8 +574,8 @@ static int ime_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_
         else if (ime.status != IME_FINISHED) result = IME_NOT_FINISHED;
         else if (!gok(size, arg, 16)) result = 0x80bc0031u;
         else {
-            memset(guest + arg, 0, 16);
-            put32(guest + arg, ime.endstatus);
+            uint8_t *p=io_output(publication,arg,16);
+            memset(p, 0, 16);put32(p, ime.endstatus);
         }
     } else if (is(name, "sceImeDialogTerm")) {
         if (ime.status == IME_NONE) result = IME_NOT_IN_USE;
@@ -575,7 +602,7 @@ static int ime_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_
 }
 
 /* ----------------------------------------------------------- user service */
-static uint64_t user_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize) {
+static uint64_t user_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize,IoPublication *publication) {
     const uint64_t rdi = a[5], rsi = a[4], rdx = a[3];
     if (is(name, "sceUserServiceInitialize")) {
         if (g_strict && us_inited) return ME1_USER_ERROR_ALREADY_INITIALIZED;
@@ -593,34 +620,35 @@ static uint64_t user_call(const char *name, const uint64_t *a, uint8_t *guest, u
     if (!us_inited) { us_inited = 1; us_login_pending = 1; }   /* lenient: implicit Initialize */
     if (is(name, "sceUserServiceGetInitialUser")) {
         if (!gok(gsize, rdi, 4)) return ME1_USER_ERROR_INVALID_ARGUMENT;
-        put32(guest + rdi, USER_ID);
+        put32(io_output(publication,rdi,4), USER_ID);
         return 0;
     }
     if (is(name, "sceUserServiceGetEvent")) {      /* SceUserServiceEvent { int type; int userId; } */
         if (!gok(gsize, rdi, 8)) return ME1_USER_ERROR_INVALID_ARGUMENT;
         if (!us_login_pending) return ME1_USER_ERROR_NO_EVENT;
         us_login_pending = 0;
-        put32(guest + rdi, 0);                     /* SCE_USER_SERVICE_EVENT_TYPE_LOGIN */
-        put32(guest + rdi + 4, USER_ID);
+        uint8_t *p=io_output(publication,rdi,8);
+        put32(p, 0);                              /* SCE_USER_SERVICE_EVENT_TYPE_LOGIN */
+        put32(p + 4, USER_ID);
         return 0;
     }
     if (is(name, "sceUserServiceGetLoginUserIdList")) {   /* { int userId[4]; } */
         if (!gok(gsize, rdi, 16)) return ME1_USER_ERROR_INVALID_ARGUMENT;
-        put32(guest + rdi, USER_ID);
-        for (int i = 1; i < 4; i++) put32(guest + rdi + 4 * i, 0xffffffffu);
+        uint8_t *p=io_output(publication,rdi,16);put32(p, USER_ID);
+        for (int i = 1; i < 4; i++) put32(p + 4 * i, 0xffffffffu);
         return 0;
     }
     if (is(name, "sceUserServiceGetUserName")) {   /* (userId, char *name, size) */
         const char *n = "Shepard";
         if ((uint32_t)rdi != USER_ID || !gok(gsize, rsi, rdx) || rdx < 1) return ME1_USER_ERROR_INVALID_ARGUMENT;
-        uint64_t i = 0;
-        for (; n[i] && i + 1 < rdx; i++) guest[rsi + i] = (uint8_t)n[i];
-        guest[rsi + i] = 0;
+        uint64_t bytes=strlen(n)+1;if(bytes>rdx)bytes=rdx;
+        uint8_t *p=io_output(publication,rsi,bytes);
+        memcpy(p,n,bytes-1);p[bytes-1]=0;
         return 0;
     }
     if (is(name, "sceUserServiceGetUserColor")) {  /* (userId, int *color) */
         if (!gok(gsize, rsi, 4)) return ME1_USER_ERROR_INVALID_ARGUMENT;
-        put32(guest + rsi, 0);                     /* blue */
+        put32(io_output(publication,rsi,4), 0);      /* blue */
         return 0;
     }
     return 0;   /* setting getters and the rest */
@@ -650,7 +678,7 @@ static uint64_t audio_send(unsigned slot,uint64_t ptr,uint8_t *guest,uint64_t si
 }
 #endif
 
-static uint64_t audio_call_impl(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize AUDIO_ACTS_PARAM) {
+static uint64_t audio_call_impl(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize,IoPublication *publication AUDIO_ACTS_PARAM) {
     const uint64_t rdi = a[5], rsi = a[4], rdx = a[3], rcx = a[2];
     if (is(name, "sceAudioOutInit")) { audio_inited = 1; return 0; }
     if (is(name, "sceAudioOutOpen")) {             /* (userId, type, index, len, freq, param) */
@@ -744,7 +772,7 @@ static uint64_t audio_call_impl(const char *name, const uint64_t *a, uint8_t *gu
     }
     if (is(name, "sceAudioOutGetPortState")) {     /* OrbisAudioOutPortState, 32 bytes */
         if (!gok(gsize, rsi, 32)) return ME1_AUDIO_ERROR_INVALID_POINTER;
-        uint8_t *s = guest + rsi;
+        uint8_t *s = io_output(publication,rsi,32);
         memset(s, 0, 32);   /* rerouteCounter@6, flag@8, reserved64[2]@16 stay 0 */
         const uint32_t fmt = p->param & 0xffu;
         put16(s + 0, 1);                           /* output: connected, primary */
@@ -754,21 +782,21 @@ static uint64_t audio_call_impl(const char *name, const uint64_t *a, uint8_t *gu
     }
     if (is(name, "sceAudioOutGetLastOutputTime")) {   /* (port, uint64 *time) */
         if (!gok(gsize, rsi, 8)) return ME1_AUDIO_ERROR_INVALID_POINTER;
-        put64(guest + rsi, now_us());
+        put64(io_output(publication,rsi,8), now_us());
         return 0;
     }
     (void)rdx;
     return 0;   /* SetMixLevel / SetHeadphoneOutMode / ... */
 }
 
-static uint64_t audio_call(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size AUDIO_ACTS_PARAM) {
+static uint64_t audio_call(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,IoPublication *publication AUDIO_ACTS_PARAM) {
 #ifdef ME1_AUDIO
  int p=audio_slot(a[5]);unsigned slot=p<0?AUDIO_DIAG_OTHER:(unsigned)p;
  if(is(name,"sceAudioOutOutputs"))slot=AUDIO_DIAG_OTHER;
  if(is(name,"sceAudioOutOutput"))lift_audio_diag_add(slot,AD_OUTPUT,1);
  if(is(name,"sceAudioOutOutputs"))lift_audio_diag_add(AUDIO_DIAG_OTHER,AD_OUTPUTS,1);
 #endif
- uint64_t rc=audio_call_impl(name,a,guest,size AUDIO_ACTS_ARG);
+ uint64_t rc=audio_call_impl(name,a,guest,size,publication AUDIO_ACTS_ARG);
 #ifdef ME1_AUDIO
  if((uint32_t)rc&0x80000000u) {
    if(is(name,"sceAudioOutOpen")){slot=AUDIO_DIAG_OTHER;lift_audio_diag_open(slot,(unsigned)a[11]&255u,(unsigned)a[10],(unsigned)a[2],-1);}
@@ -807,9 +835,9 @@ static uint64_t audio_outputs_range(uint8_t *guest,uint64_t size,uint64_t ptr,ui
  * import returned a stale register (code bytes as a pointer) and _fn_0x43b060 crashed after the character-creation
  * load (pad3, PROGRESS.md). */
 #define LOCALECONV_OFF 0x0C003800ull
-static uint64_t localeconv_call(uint8_t *guest, uint64_t guest_size) {
+static uint64_t localeconv_call(uint8_t *guest, uint64_t guest_size,IoPublication *publication) {
     if (!gok(guest_size, LOCALECONV_OFF, 0x100)) return 0;
-    uint8_t *p = guest + LOCALECONV_OFF;
+    uint8_t *p = io_output(publication,LOCALECONV_OFF,0x100);
     memset(p, 0, 0x100);
     memcpy(p + 0x80, ".", 2);                 /* "." at +0x80, "" at +0x82 */
     for (int i = 0; i < 10; i++) put64(p + 8 * i, LOCALECONV_OFF + (i == 0 ? 0x80 : 0x82));
@@ -818,25 +846,26 @@ static uint64_t localeconv_call(uint8_t *guest, uint64_t guest_size) {
 }
 
 static int io_hle_locked(const char *name, const uint64_t *a, uint8_t *guest, uint64_t guest_size,
-               uint64_t *ret) {
-    if (is(name, "localeconv")) { *ret = localeconv_call(guest, guest_size); return 1; }
-    if (starts_with(name, "scePad")) { *ret = pad_call(name, a, guest, guest_size, NULL); return 1; }
-    if (starts_with(name, "sceUserService")) { *ret = user_call(name, a, guest, guest_size); return 1; }
+               uint64_t *ret,IoPublication *publication) {
+    if (is(name, "localeconv")) { *ret = localeconv_call(guest, guest_size,publication); return 1; }
+    if (starts_with(name, "scePad")) { *ret = pad_call(name, a, guest, guest_size, publication); return 1; }
+    if (starts_with(name, "sceUserService")) { *ret = user_call(name, a, guest, guest_size,publication); return 1; }
     if (starts_with(name, "sceAudioOut")) {
 #if defined(LIFT_OWNER_PROBE) && !defined(__SWITCH__)
         uint64_t diagnostic_begin=me1_owner_audio_begin(name,a);
 #endif
 #ifdef ME1_AUDIO
-        abort();   /* routed by me1_io_hle so device work runs outside io_lock */
+        if(!publication)abort(); /* only output getters enter this path */
+        *ret = audio_call(name,a,guest,guest_size,publication,NULL);
 #else
-        *ret = audio_call(name, a, guest, guest_size);
+        *ret = audio_call(name, a, guest, guest_size,publication);
 #endif
 #if defined(LIFT_OWNER_PROBE) && !defined(__SWITCH__)
         me1_owner_audio_end(name,a,*ret,diagnostic_begin);
 #endif
         return 1;
     }
-    if (starts_with(name, "sceIme")) return ime_call(name, a, guest, guest_size, ret);
+    if (starts_with(name, "sceIme")) return ime_call(name, a, guest, guest_size, ret,publication);
     return 0;
 }
 
@@ -846,15 +875,28 @@ void me1_io_reset(void){lift_mutex_lock(&io_lock);io_reset_locked();lift_mutex_u
 #endif
 }
 uint32_t me1_ime_note_flip(uint64_t flip){lift_mutex_lock(&io_lock);uint32_t r=ime_note_flip_locked(flip);lift_mutex_unlock(&io_lock);return r;}
+/* Isolate the maximum IME snapshot from frequent no-output/audio calls. */
+static int __attribute__((noinline)) io_output_hle(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,uint64_t *ret){
+ IoPublication publication={0};
+ if(starts_with(name,"sceIme"))io_state_lock();else lift_mutex_lock(&io_lock);
+ int handled=io_hle_locked(name,a,guest,size,ret,&publication);
+ uint64_t fence=io_next_ticket-1;
+ lift_mutex_unlock(&io_lock);
+ if(publication.ticket)io_publish(guest,&publication);else io_wait_published(fence);
+ return handled;
+}
+static int io_has_output(const char *name){
+ if(is(name,"scePadReadState") || is(name,"scePadRead") || is(name,"scePadGetControllerInformation") ||
+    is(name,"sceImeDialogGetStatus") || is(name,"sceImeDialogGetResult") || is(name,"localeconv") ||
+    is(name,"sceUserServiceGetInitialUser") || is(name,"sceUserServiceGetEvent") ||
+    is(name,"sceUserServiceGetLoginUserIdList") || is(name,"sceUserServiceGetUserName") || is(name,"sceUserServiceGetUserColor"))return 1;
+#if !defined(ME1_HOST_AUDIO_PACED) || defined(ME1_AUDIO) || defined(__SWITCH__)
+ if(is(name,"sceAudioOutGetPortState") || is(name,"sceAudioOutGetLastOutputTime"))return 1;
+#endif
+ return 0;
+}
 int me1_io_hle(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,uint64_t *ret){
- if(is(name,"scePadReadState") || is(name,"scePadRead")){
-  PadPublication publication={0};
-  lift_mutex_lock(&io_lock);
-  *ret=pad_call(name,a,guest,size,&publication);
-  lift_mutex_unlock(&io_lock);
-  if(publication.ticket)pad_publish(guest,&publication);
-  return 1;
- }
+ if(io_has_output(name))return io_output_hle(name,a,guest,size,ret);
 #ifdef ME1_AUDIO
  if(starts_with(name,"sceAudioOut")){
   AudioActions acts; acts.n=0;
@@ -865,19 +907,19 @@ int me1_io_hle(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,u
    uint64_t first=0;
    for(uint32_t begin=0;begin<n;begin+=AUDIO_ACT_MAX){
     const uint32_t end=n-begin>AUDIO_ACT_MAX?begin+AUDIO_ACT_MAX:n; acts.n=0;
-    lift_mutex_lock(&io_lock);uint64_t r=audio_outputs_range(guest,size,rdi,begin,end,&first,&acts);lift_mutex_unlock(&io_lock);
+    io_state_lock();uint64_t r=audio_outputs_range(guest,size,rdi,begin,end,&first,&acts);lift_mutex_unlock(&io_lock);
     audio_act_run(&acts,guest);
     if(r){lift_audio_diag_add(AUDIO_DIAG_OTHER,AD_ERRORS,1);*ret=r;return 1;}
    }
    *ret=first;return 1;
   }
-  lift_mutex_lock(&io_lock);*ret=audio_call(name,a,guest,size,&acts);lift_mutex_unlock(&io_lock);
+  io_state_lock();*ret=audio_call(name,a,guest,size,NULL,&acts);lift_mutex_unlock(&io_lock);
   audio_act_run(&acts,guest);return 1;
  }
 #endif
 #if defined(ME1_HOST_AUDIO_PACED) && !defined(__SWITCH__)
  if(starts_with(name,"sceAudioOut")){
-  lift_mutex_lock(&io_lock);int strict=g_strict;lift_mutex_unlock(&io_lock);
+  io_state_lock();int strict=g_strict;lift_mutex_unlock(&io_lock);
 #ifdef LIFT_OWNER_PROBE
   uint64_t diagnostic_begin=me1_owner_audio_begin(name,a);
 #endif
@@ -893,5 +935,5 @@ int me1_io_hle(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,u
 #endif
  /* Unknown HLE names may already hold a service mutex; never take IO4 for them. */
  if(!is(name,"localeconv") && !starts_with(name,"scePad") && !starts_with(name,"sceUserService") && !starts_with(name,"sceAudioOut") && !starts_with(name,"sceIme"))return 0;
- lift_mutex_lock(&io_lock);int r=io_hle_locked(name,a,guest,size,ret);lift_mutex_unlock(&io_lock);return r;
+ io_state_lock();int r=io_hle_locked(name,a,guest,size,ret,NULL);lift_mutex_unlock(&io_lock);return r;
 }

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "old-exclusion",
+    "expected": -6,
+    "rc": -6,
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-DME1_SERVICE_TEST",
+      "-DB4_IO_ONLY",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t50-io-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t50-io-publication/runtime/bare",
+      "/home/icasula/e1-t50-evidence/routing-final/old-exclusion-fixture.c",
+      "/home/icasula/e1-t50-evidence/routing-final/old-exclusion.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_2c0.c",
+      "/home/icasula/e1-t50-io-publication/runtime/bare/guest_context.c",
+      "-o",
+      "/home/icasula/e1-t50-evidence/routing-final/old-exclusion"
+    ]
+  },
+  {
+    "name": "fixed-exclusion",
+    "expected": 0,
+    "rc": 0,
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-fshort-wchar",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_HOST_BENCH",
+      "-DME1_SERVICE_TEST",
+      "-DB4_IO_ONLY",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t50-io-publication/runtime/switch/source",
+      "-I/home/icasula/e1-t50-io-publication/runtime/bare",
+      "/home/icasula/e1-t50-evidence/routing-final/fixed-exclusion-fixture.c",
+      "/home/icasula/e1-t50-evidence/routing-final/fixed-exclusion.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_2c0.c",
+      "/home/icasula/e1-t50-io-publication/runtime/bare/guest_context.c",
+      "-o",
+      "/home/icasula/e1-t50-evidence/routing-final/fixed-exclusion"
+    ]
+  }
+]

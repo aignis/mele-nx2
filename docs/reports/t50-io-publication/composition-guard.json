@@ -1,0 +1,10 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "/home/icasula/e1-t50-io-publication/scripts/t40_check_write_coverage.py",
+    "/home/icasula/e1-t50-io-publication/docs/reports/t50-io-publication/composition-coverage.json"
+  ],
+  "rc": 1,
+  "diagnostic": "T40_NATIVE2_BLOCKED: host/asynchronous guest writers outside lift_hle_io.c remain uncertified\n"
+}

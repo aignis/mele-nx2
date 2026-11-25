@@ -1,0 +1,23 @@
+{
+  "host_writers_complete": false,
+  "pending_writer": "host/asynchronous guest writers outside lift_hle_io.c remain uncertified",
+  "direct_io_inventory_closed": true,
+  "known_pc_only": [
+    {
+      "file": "runtime/host/lift_audio_silent.c",
+      "writer": "sceAudioOutGetPortState",
+      "line": 169,
+      "bytes": 32,
+      "reason": "ME1_HOST_AUDIO_PACED backend has its own port table, mutex and deadline clock; source remains delegated to preserve that diagnostic backend. Not part of the Switch ME1_AUDIO path."
+    },
+    {
+      "file": "runtime/host/lift_audio_silent.c",
+      "writer": "sceAudioOutGetLastOutputTime",
+      "line": 172,
+      "bytes": 8,
+      "reason": "Same independent PC diagnostic backend; not a Switch route."
+    }
+  ],
+  "global_inventory": "C/libc, file/read, wait-result, thread-init and renderer host/asynchronous writers remain to be certified outside this task.",
+  "no_nro": true
+}

@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-t50-evidence/final-io-sdk.a",
+  "bytes": 517506,
+  "sha256": "f4be3d5b9087c417502f6271890397ab0c98d9a860500c302975fac81a563e55",
+  "member_count": 3,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

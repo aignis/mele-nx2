@@ -1,0 +1,349 @@
+[
+  {
+    "label": "host-final-audio-build",
+    "command": [
+      "gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t50-io-publication/runtime/switch/source",
+      "-DME1_AUDIO",
+      "/home/icasula/e1-t50-io-publication/tests/t50_io_publication/contract.c",
+      "/home/icasula/e1-t50-io-publication/tests/t50_io_publication/cases.c",
+      "/home/icasula/e1-t50-io-publication/tests/t50_io_publication/audio_device.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_audio_core.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_audio_diag.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-o",
+      "/home/icasula/e1-t50-evidence/host-final-audio"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "host-final-audio",
+    "command": [
+      "/home/icasula/e1-t50-evidence/host-final-audio"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "host-final-pad-build",
+    "command": [
+      "gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t50-io-publication/runtime/switch/source",
+      "/home/icasula/e1-t50-io-publication/tests/t44_pad_publication/contract.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_sync.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t50-evidence/host-final-pad"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "host-final-pad-normal",
+    "command": [
+      "/home/icasula/e1-t50-evidence/host-final-pad"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "host-final-pad-zero",
+    "command": [
+      "/home/icasula/e1-t50-evidence/host-final-pad",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "label": "host-final-pad-max",
+    "command": [
+      "/home/icasula/e1-t50-evidence/host-final-pad",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "label": "aarch64-final-audio-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t50-io-publication/runtime/switch/source",
+      "-DME1_AUDIO",
+      "/home/icasula/e1-t50-io-publication/tests/t50_io_publication/contract.c",
+      "/home/icasula/e1-t50-io-publication/tests/t50_io_publication/cases.c",
+      "/home/icasula/e1-t50-io-publication/tests/t50_io_publication/audio_device.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_audio_core.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_audio_diag.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-o",
+      "/home/icasula/e1-t50-evidence/aarch64-final-audio"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "aarch64-final-audio",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t50-evidence/aarch64-final-audio"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "aarch64-final-pad-build",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t50-io-publication/runtime/switch/source",
+      "/home/icasula/e1-t50-io-publication/tests/t44_pad_publication/contract.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_sync.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-o",
+      "/home/icasula/e1-t50-evidence/aarch64-final-pad"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "aarch64-final-pad-normal",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t50-evidence/aarch64-final-pad"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "aarch64-final-pad-zero",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t50-evidence/aarch64-final-pad",
+      "zero"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "label": "aarch64-final-pad-max",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t50-evidence/aarch64-final-pad",
+      "max"
+    ],
+    "rc": 77,
+    "expected": 77
+  },
+  {
+    "label": "cooperative-final-build",
+    "command": [
+      "gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_IO_NO_MAILBOX",
+      "-I/home/icasula/e1-t50-io-publication/runtime/switch/source",
+      "/home/icasula/e1-t50-io-publication/runtime/host/test_io_hle.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/overlay.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-t50-evidence/final-cooperative"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "cooperative-final",
+    "command": [
+      "/home/icasula/e1-t50-evidence/final-cooperative"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "cpu-only-final-build",
+    "command": [
+      "gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DME1_IO_NO_MAILBOX",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-I/home/icasula/e1-t50-io-publication/runtime/switch/source",
+      "/home/icasula/e1-t50-io-publication/runtime/host/test_io_hle.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/overlay.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_sync.c",
+      "-o",
+      "/home/icasula/e1-t50-evidence/final-cpu-only"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "cpu-only-final",
+    "command": [
+      "/home/icasula/e1-t50-evidence/final-cpu-only"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "final-sdk-native2",
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-fstack-usage",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-t50-io-publication/runtime/switch/source",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_AUDIO",
+      "-DLIFT_GFX=1",
+      "-c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_hle_io.c",
+      "-o",
+      "/home/icasula/e1-t50-evidence/final-sdk-native2.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "final-sdk-cooperative",
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-fstack-usage",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-t50-io-publication/runtime/switch/source",
+      "-c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_hle_io.c",
+      "-o",
+      "/home/icasula/e1-t50-evidence/final-sdk-cooperative.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "final-sdk-native-no-audio",
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-fstack-usage",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_SYNC_CHECKS",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-t50-io-publication/runtime/switch/source",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_hle_io.c",
+      "-o",
+      "/home/icasula/e1-t50-evidence/final-sdk-native-no-audio.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "final-sdk-archive",
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar",
+      "rcs",
+      "/home/icasula/e1-t50-evidence/final-io-sdk.a",
+      "/home/icasula/e1-t50-evidence/final-sdk-native2.o",
+      "/home/icasula/e1-t50-evidence/final-sdk-cooperative.o",
+      "/home/icasula/e1-t50-evidence/final-sdk-native-no-audio.o"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "final-sdk-isa",
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t50-io-publication/scripts/t8b_audit_switch_tls.py",
+      "/home/icasula/e1-t50-evidence/final-io-sdk.a",
+      "/home/icasula/e1-t50-evidence/final-sdk-isa.json",
+      "--require-clean"
+    ],
+    "rc": 0,
+    "expected": 0
+  },
+  {
+    "label": "routing-final-driver",
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t50-io-publication/tests/e1_b4/run_io.py",
+      "/home/icasula/e1-t50-evidence/routing-final"
+    ],
+    "rc": 0,
+    "expected": 0
+  }
+]

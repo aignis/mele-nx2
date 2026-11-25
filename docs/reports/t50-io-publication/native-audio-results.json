@@ -1,0 +1,65 @@
+[
+  {
+    "command": [
+      "gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_IO_NO_MAILBOX",
+      "-DME1_AUDIO",
+      "-I/home/icasula/e1-t50-io-publication/runtime/switch/source",
+      "/home/icasula/e1-t50-io-publication/tests/t50_io_publication/contract.c",
+      "/home/icasula/e1-t50-io-publication/tests/t50_io_publication/cases.c",
+      "/home/icasula/e1-t50-io-publication/tests/t50_io_publication/audio_device.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_audio_core.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_audio_diag.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-Wl,--wrap=me1_swkbd_open",
+      "-o",
+      "/home/icasula/e1-t50-evidence/host-audio-verified"
+    ],
+    "run": [
+      "/home/icasula/e1-t50-evidence/host-audio-verified"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-DME1_IO_NO_MAILBOX",
+      "-DME1_AUDIO",
+      "-I/home/icasula/e1-t50-io-publication/runtime/switch/source",
+      "/home/icasula/e1-t50-io-publication/tests/t50_io_publication/contract.c",
+      "/home/icasula/e1-t50-io-publication/tests/t50_io_publication/cases.c",
+      "/home/icasula/e1-t50-io-publication/tests/t50_io_publication/audio_device.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_hle_io.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_sync.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_audio_core.c",
+      "/home/icasula/e1-t50-io-publication/runtime/switch/source/lift_audio_diag.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_cond_wait",
+      "-Wl,--wrap=me1_swkbd_open",
+      "-o",
+      "/home/icasula/e1-t50-evidence/aarch64-audio-verified"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/home/icasula/e1-t50-evidence/aarch64-audio-verified"
+    ],
+    "rc": 0
+  }
+]

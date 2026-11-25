@@ -1,0 +1,18 @@
+{
+  "ordinary_non_sp_stores": 3766554,
+  "runtime_guest_stack_writer": {
+    "file": "runtime/bare/guest_call.S",
+    "sites": [
+      {
+        "offset": 0,
+        "writer": "str xzr, [x28, x26]",
+        "symbol": "_lift_guest_store_2a65a67f6f923e5d",
+        "bytes": 8
+      }
+    ]
+  },
+  "host_writers_complete": false,
+  "pending_writer": "host/asynchronous guest writers outside lift_hle_io.c remain uncertified",
+  "io_file_complete": true,
+  "translated_corpus_unchanged_from": "93cc3eb6"
+}

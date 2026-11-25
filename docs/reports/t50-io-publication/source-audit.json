@@ -1,0 +1,56 @@
+{
+  "source_sha256": "80ccd7f6b9541bda8337a8df868f4e686b34822cda178a21f2dc554e8a1d72c6",
+  "staged_branches": [
+    {
+      "line": 437,
+      "text": "fill_pad_data(io_output(publication,rsi,ME1_PAD_DATA_SIZE), &s, connected, now_us());"
+    },
+    {
+      "line": 452,
+      "text": "uint8_t *p = io_output(publication,rsi,ME1_PAD_INFO_SIZE);"
+    },
+    {
+      "line": 538,
+      "text": "memcpy(io_output(publication,ime.buffer,2ull*(length+1)), ime.text, 2ull * (length + 1));"
+    },
+    {
+      "line": 577,
+      "text": "uint8_t *p=io_output(publication,arg,16);"
+    },
+    {
+      "line": 623,
+      "text": "put32(io_output(publication,rdi,4), USER_ID);"
+    },
+    {
+      "line": 630,
+      "text": "uint8_t *p=io_output(publication,rdi,8);"
+    },
+    {
+      "line": 637,
+      "text": "uint8_t *p=io_output(publication,rdi,16);put32(p, USER_ID);"
+    },
+    {
+      "line": 645,
+      "text": "uint8_t *p=io_output(publication,rsi,bytes);"
+    },
+    {
+      "line": 651,
+      "text": "put32(io_output(publication,rsi,4), 0);      /* blue */"
+    },
+    {
+      "line": 775,
+      "text": "uint8_t *s = io_output(publication,rsi,32);"
+    },
+    {
+      "line": 785,
+      "text": "put64(io_output(publication,rsi,8), now_us());"
+    },
+    {
+      "line": 840,
+      "text": "uint8_t *p = io_output(publication,LOCALECONV_OFF,0x100);"
+    }
+  ],
+  "sole_guest_copy": "memcpy(guest+p->address,p->bytes,p->size);",
+  "unreserved_direct_writes": [],
+  "delegated_pc_backend": "runtime/host/lift_audio_silent.c remains outside this audit"
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "file": "runtime/switch/source/lift_hle_io.c",
+    "sha256": "80ccd7f6b9541bda8337a8df868f4e686b34822cda178a21f2dc554e8a1d72c6"
+  },
+  {
+    "file": "runtime/switch/source/lift_hle_io.h",
+    "sha256": "7a33ec891c790bcaaa71230857347164167def61826a05336a6f244aff74db1c"
+  },
+  {
+    "file": "scripts/t40_check_write_coverage.py",
+    "sha256": "47c0f3dedecf0abce0e62ae8f1aacbe61934b412b0083476363a5dc1e79df6f6"
+  },
+  {
+    "file": "tools/rewrite_guest_stores.py",
+    "sha256": "3af3355db30c78b86a7139467c621a31797e0744b8dcdef1766f46e9ed4d4dd5"
+  },
+  {
+    "file": "tests/t44_pad_publication/suite_provider.c",
+    "sha256": "1842807da5f7204e46a0b439525c4d212127b20557f53c4c97f35217b9e5f475"
+  },
+  {
+    "file": "tests/t50_io_publication/audio_device.c",
+    "sha256": "69752639e8027d02c1321a2c37b39aaa4b98a84dbf39114c2dd3c31e5b580fb8"
+  },
+  {
+    "file": "tests/t50_io_publication/build_vulkan.py",
+    "sha256": "9664309007c8db619f446067dc8e1cde58e3252557147420ad1a58c7643b63d3"
+  },
+  {
+    "file": "tests/t50_io_publication/cases.c",
+    "sha256": "8ef4f02ebcd1bc4959fd2746f8d4869168ee6eae9b3b4a236fe8c56f682bf52a"
+  },
+  {
+    "file": "tests/t50_io_publication/cases.h",
+    "sha256": "16b0d84a6a052036cbff70cc4fc1b4c71c515f0549175355f3a4dd1681d92b70"
+  },
+  {
+    "file": "tests/t50_io_publication/contract.c",
+    "sha256": "74307a23798a375f13361fe38a234eb9800cf4e7bb41b7189e17ff9f2fc56955"
+  },
+  {
+    "file": "tests/t50_io_publication/run.py",
+    "sha256": "4a53db921ffc2cae99cb0f5bbb8ffe4d2fd9199738485d49854e7a80ab7ca021"
+  },
+  {
+    "file": "tests/t50_io_publication/suite_provider.c",
+    "sha256": "cd63da795f7d4bf442cc2e08949d29d2fab24946eb7a0fc5630864a8752ff5e0"
+  },
+  {
+    "file": "tests/t50_io_publication/vulkan_support.inc",
+    "sha256": "4fafeb88aad0383ac13117b0b4340d65d46464c3a0e6f88e827175533e1edfbf"
+  }
+]
