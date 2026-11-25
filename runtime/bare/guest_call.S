@@ -34,7 +34,15 @@ call_guest_cb:
     mov  x23, x5                  // RSI
     mov  x22, x6                  // RDX
     sub  x26, x26, #8             // guest CALL: push a return address
+#ifdef LIFT_GUEST_STORE_LEASE
+    stp x16, x17, [sp, #-32]!
+    str x30, [sp, #16]
+    bl _lift_guest_store_2a65a67f6f923e5d
+    ldr x30, [sp, #16]
+    ldp x16, x17, [sp], #32
+#else
     str  xzr, [x28, x26]
+#endif
     stp x16, x30, [sp, #-16]!
     bl _recomp_guest_context_v2
     mov x4, x16

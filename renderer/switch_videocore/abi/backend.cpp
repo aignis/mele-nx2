@@ -43,6 +43,7 @@
 #include "t8_invalidation_queue.h"
 #include "t8_frame_profile.h"
 #include "t8_shutdown_guard.h"
+#include "t8_guest_write_lease.h"
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
 #endif
@@ -249,6 +250,10 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
  {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
 }
 } // namespace
+extern "C" uint64_t lift_vc_memory_write_acquire(uint64_t address,uint64_t size){
+ try{return T8::GuestWriteLeases().Acquire(address,size);}catch(...){return 0;}
+}
+extern "C" void lift_vc_memory_write_release(uint64_t token){T8::GuestWriteLeases().Release(token);}
 extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,void* guest_base,size_t guest_size){
  ApiLock lock(api_mutex);
  if(context)return -EBUSY;

@@ -1,0 +1,12 @@
+{
+  "disassembler": "/usr/bin/llvm-objdump-19",
+  "archive": "/home/icasula/e1-t40-evidence/switch-final.a",
+  "bytes": 584670838,
+  "sha256": "3d03a02ecfa8a35e351697ab30529250c98fd0491c8eb2663bd767da81a497ff",
+  "member_count": 469,
+  "hardware_tls_count": 0,
+  "hardware_tls_by_member": {},
+  "hardware_tls": [],
+  "forbidden_count": 0,
+  "forbidden": []
+}

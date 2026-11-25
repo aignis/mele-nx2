@@ -159,6 +159,10 @@ static void host_enable_samples(void) {
 }
 
 int main(void) {
+#ifdef LIFT_GUEST_STORE_CPU_ONLY
+    fprintf(stderr,"HOST_GUEST_STORE_MODE cpu_only=1 actual_graphics=0 reservation_provider=not_used_no_gpu\n");
+#endif
+
     /* Preserve the final HLE/FIOS records when QEMU reports a guest brk/SIGTRAP. */
     setvbuf(stdout, NULL, _IONBF, 0);
     struct sigaction action = {0};

@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "file": "runtime/bare/guest_call.S",
+      "sha256": "9124d03a0849ce1e869b6ea2dac7155e95a5c3a88b939ea6ce1f93cd527c22b3"
+    },
+    {
+      "file": "runtime/bare/dispatch_guest.S",
+      "sha256": "e5ac2c914e1cc691306e1a8a1e657432ea51c0d05a0888ad884ae6fe936b0e07"
+    },
+    {
+      "file": "runtime/bare/trampoline.S",
+      "sha256": "c11edbbda6158d591751ef62acc8ad47e06b0d3f0cc8d00c9e36ccd89bd430a7"
+    },
+    {
+      "file": "runtime/bare/threads.S",
+      "sha256": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da"
+    }
+  ],
+  "instrumented": "guest_call.S: str xzr,[x28,x26] (guest return slot)",
+  "private_exclusions": {
+    "guest_call.S": "SP save area and current-context flags [x4,#0x330]",
+    "dispatch_guest.S": "SP and host indirect-cache/quota storage",
+    "trampoline.S": "SP, current ABI2 context [x16,#0x98] and [x4,#0x330]",
+    "threads.S": "host ThreadCtx supplied by the scheduler; guest entry context built before publication"
+  },
+  "not_linked": "bare exceptions.S belongs to the bare-metal exception image, not the NRO/host link",
+  "host_c_inventory": "NOT complete; the actual IO4 pad writer is a demonstrated blocker"
+}

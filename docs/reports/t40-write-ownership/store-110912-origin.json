@@ -1,0 +1,29 @@
+{
+  "file": "code_018.s",
+  "guest_pc": "0x110912",
+  "source_sha256": "da65658a8aa027e4e5792df09db5392eda7989c1b22861747898663fbfcc345b",
+  "original_block": "    // 0x110912: Prefix(0xc5) Prefix(0xf8) VMOVUPS [RDI+RBP+0x14], X0\n    mov x16, x24\n    add x16, x16, x25\n    add x16, x16, #20\n    dmb ish\n    str q0, [x28, x16]\n",
+  "generated_block": "    // 0x110912: Prefix(0xc5) Prefix(0xf8) VMOVUPS [RDI+RBP+0x14], X0\n    mov x16, x24\n    add x16, x16, x25\n    add x16, x16, #20\n    dmb ish\n    stp x16, x17, [sp, #-32]!\n    str x30, [sp, #16]\n    bl _lift_guest_store_0864ed51166c7c22\n    ldr x30, [sp, #16]\n    ldp x16, x17, [sp], #32\n",
+  "cases": [
+    {
+      "name": "vector",
+      "instruction": "str q0, [x28, x16]",
+      "symbol": "_lift_guest_store_0864ed51166c7c22"
+    },
+    {
+      "name": "indexed",
+      "instruction": "str d28, [x5, w17, uxtw #3]",
+      "symbol": "_lift_guest_store_f321f35a57f80b17"
+    },
+    {
+      "name": "ldadd",
+      "instruction": "ldaddal w0, w17, [x16]",
+      "symbol": "_lift_guest_store_f7af730042d579c8"
+    },
+    {
+      "name": "casp",
+      "instruction": "caspal x0, x1, x2, x3, [x16]",
+      "symbol": "_lift_guest_store_ed2a3378f1865fd0"
+    }
+  ]
+}

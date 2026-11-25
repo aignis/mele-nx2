@@ -1,0 +1,44 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-no-pie",
+    "-O2",
+    "-g",
+    "-mcpu=cortex-a78",
+    "-pthread",
+    "-DLIFT_SYNC_CHECKS",
+    "-I/home/icasula/e1-t40-write-ownership/runtime/switch/source",
+    "-I/home/icasula/e1-t40-write-ownership/runtime/bare",
+    "/home/icasula/e1-t40-write-ownership/tests/t40_guest_store/contract.c",
+    "/home/icasula/e1-t40-evidence/abi-ownership-final/probe.S",
+    "/home/icasula/e1-t40-evidence/abi-ownership-final/thunks.S",
+    "/home/icasula/e1-t40-write-ownership/runtime/switch/source/lift_guest_store.c",
+    "/home/icasula/e1-t40-write-ownership/runtime/switch/source/lift_sync.c",
+    "/home/icasula/e1-t40-write-ownership/runtime/bare/guest_context.c",
+    "-o",
+    "/home/icasula/e1-t40-evidence/abi-ownership-final/contract"
+  ],
+  "results": [
+    {
+      "mode": "normal",
+      "rc": 0
+    },
+    {
+      "mode": "zero",
+      "rc": -6
+    },
+    {
+      "mode": "unknown",
+      "rc": -6
+    },
+    {
+      "mode": "held",
+      "rc": -6
+    },
+    {
+      "mode": "context",
+      "rc": 0
+    }
+  ]
+}

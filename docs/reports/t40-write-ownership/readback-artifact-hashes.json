@@ -1,0 +1,77 @@
+[
+  {
+    "file": "vulkan-checked/arm-writer",
+    "bytes": 1013008,
+    "sha256": "64f3921c8e64223b6a8de7579f1554c79fd16758220379daadb6da9af088850e"
+  },
+  {
+    "file": "vulkan-checked/bank",
+    "bytes": 102221544,
+    "sha256": "ebe1791a1f13d4baf57d1276cdd6e5eca4ecfba16a92b6e062571870bc29a750"
+  },
+  {
+    "file": "vulkan-checked/bank.cpp",
+    "bytes": 9816,
+    "sha256": "fab5a60d2b58becb67a21d5d473c9a194587a0c49e9249bb5ae0e3bfe63bc861"
+  },
+  {
+    "file": "vulkan-checked/bank.o",
+    "bytes": 121920,
+    "sha256": "5c5ee259542933e39a32972e96eda36a12b84931bf11bb9e09acc4efc7af9ad8"
+  },
+  {
+    "file": "vulkan-checked/hle-io.o",
+    "bytes": 74208,
+    "sha256": "ece8da6574b051f0069655792c28c63a4bc992bc16637956feac06c6ae65f34c"
+  },
+  {
+    "file": "vulkan-checked/commands.json",
+    "bytes": 50786,
+    "sha256": "6229d8fa0bf30cfa4f5d768cc3c92aae0773b580c11ea760f03694a9a52cb993"
+  },
+  {
+    "file": "vulkan-checked/results.json",
+    "bytes": 951,
+    "sha256": "d8779efa50a75ea36e975980654fec4b6d3c1ee9495930492c3f7d34aed1f5dc"
+  },
+  {
+    "file": "vulkan-checked/generated-normal/final.bin",
+    "bytes": 8192,
+    "sha256": "654d47fe51c3ba141f91e48b3a6c75f572bc225c079c2e3de71900aac0154a9b"
+  },
+  {
+    "file": "vulkan-checked/generated-normal/expected.bin",
+    "bytes": 8192,
+    "sha256": "654d47fe51c3ba141f91e48b3a6c75f572bc225c079c2e3de71900aac0154a9b"
+  },
+  {
+    "file": "vulkan-checked/generated-cross-page/final.bin",
+    "bytes": 8192,
+    "sha256": "ff0b198442b19c580a7ab9c4cd42b4951763d95ac7fc0537ff6ce2d3f4d8feb3"
+  },
+  {
+    "file": "vulkan-checked/generated-cross-page/expected.bin",
+    "bytes": 8192,
+    "sha256": "ff0b198442b19c580a7ab9c4cd42b4951763d95ac7fc0537ff6ce2d3f4d8feb3"
+  },
+  {
+    "file": "vulkan-checked/generated-raw-negative/final.bin",
+    "bytes": 8192,
+    "sha256": "530ed7457f6cc13a66726b7f452fdd54e6caa23a0a735799021b7815796c6cb1"
+  },
+  {
+    "file": "vulkan-checked/generated-raw-negative/expected.bin",
+    "bytes": 8192,
+    "sha256": "ff0b198442b19c580a7ab9c4cd42b4951763d95ac7fc0537ff6ce2d3f4d8feb3"
+  },
+  {
+    "file": "vulkan-checked/host-pad-negative/final.bin",
+    "bytes": 8192,
+    "sha256": "530ed7457f6cc13a66726b7f452fdd54e6caa23a0a735799021b7815796c6cb1"
+  },
+  {
+    "file": "vulkan-checked/host-pad-negative/expected.bin",
+    "bytes": 8192,
+    "sha256": "f86779246016f526698a80a575a597a36bd9cb6010e226162ed1727202d9f8fe"
+  }
+]

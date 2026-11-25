@@ -1,0 +1,58 @@
+[
+  {
+    "file": "tools/rewrite_guest_stores.py",
+    "sha256": "895638c89d31c47bf2a7eab716a01fca98148860980a26c70179c58ce9ed974e"
+  },
+  {
+    "file": "scripts/t40_check_write_coverage.py",
+    "sha256": "c561f85879429ae2c9022fbed5ac3d570155080b82317152fc88881bd8dbe1f1"
+  },
+  {
+    "file": "runtime/switch/source/lift_guest_store.c",
+    "sha256": "0cbb764a39afb705ce2d710cf65081a9344ab7dca75386a552419fe3237bcab4"
+  },
+  {
+    "file": "runtime/switch/source/lift_guest_store.h",
+    "sha256": "6f1ea91b530b894db13db8ae5075baf7f3e836b98d704acdd941706737a7e05e"
+  },
+  {
+    "file": "runtime/bare/guest_call.S",
+    "sha256": "9124d03a0849ce1e869b6ea2dac7155e95a5c3a88b939ea6ce1f93cd527c22b3"
+  },
+  {
+    "file": "runtime/host/Makefile",
+    "sha256": "e06cc25ef58e9af74acd09163345d1a52f351faaeac4874c7914bd733e6eaaa7"
+  },
+  {
+    "file": "runtime/host/main.c",
+    "sha256": "52ee338e432ec70906a5097e0ee1676d157b665a3115e8d162a4948c1f317548"
+  },
+  {
+    "file": "runtime/switch/Makefile.runtime-lift",
+    "sha256": "7f251952983e132688e09adfd00afa2013bb4747e533e8038410b5b19e2e1c46"
+  },
+  {
+    "file": "tests/t40_guest_store/audit_corpus.py",
+    "sha256": "4af28a1720af7b11baccec75ff9eeb96497b9c65d1714f262b94bb52a2b41be0"
+  },
+  {
+    "file": "tests/t40_guest_store/build_vulkan.py",
+    "sha256": "076e8d1eba4cc83cd37b9dfb9544a7ef25d3e36fb571ba80e6d77d1b91590b0f"
+  },
+  {
+    "file": "tests/t40_guest_store/contract.c",
+    "sha256": "bcfec92e80e2f8a128d50702332203defd396f0fe11e2bf4fab3289720c6dbac"
+  },
+  {
+    "file": "tests/t40_guest_store/rpc_child.c",
+    "sha256": "ba734597b97f856bfd7d0da88ee8702b104a843479d1db6039e9fb009b855544"
+  },
+  {
+    "file": "tests/t40_guest_store/rpc_parent.inc",
+    "sha256": "4d01f9607202d685fc4ddf9a0fc61d13be1fbc842755a7ce39ead5c8f29be35e"
+  },
+  {
+    "file": "tests/t40_guest_store/run.py",
+    "sha256": "1193bad5028a9c0591aa27fce7a810afe29c9f31d546e442ecad00d138b04cc7"
+  }
+]

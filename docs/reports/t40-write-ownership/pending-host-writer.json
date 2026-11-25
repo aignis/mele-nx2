@@ -1,0 +1,34 @@
+{
+  "file": "runtime/switch/source/lift_hle_io.c",
+  "sha256": "80442ef8aee27ae80875b88ecb2ad58f16848fc9099e820ec52903426df8c15b",
+  "byte_count": 120,
+  "protected_by": "IO4 only; no write lease",
+  "locations": [
+    {
+      "line": 302,
+      "text": "static void fill_pad_data(uint8_t *p, const Me1PadSample *s, int connected, uint64_t t) {"
+    },
+    {
+      "line": 303,
+      "text": "memset(p, 0, ME1_PAD_DATA_SIZE);"
+    },
+    {
+      "line": 328,
+      "text": "static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, uint64_t gsize) {"
+    },
+    {
+      "line": 369,
+      "text": "fill_pad_data(guest + rsi, &s, connected, now_us());"
+    },
+    {
+      "line": 779,
+      "text": "static int io_hle_locked(const char *name, const uint64_t *a, uint8_t *guest, uint64_t guest_size,"
+    },
+    {
+      "line": 847,
+      "text": "lift_mutex_lock(&io_lock);int r=io_hle_locked(name,a,guest,size,ret);lift_mutex_unlock(&io_lock);return r;"
+    }
+  ],
+  "reproduction": "vulkan-checked/host-pad-negative.log: actual me1_io_hle(scePadReadState), exit 42, 120 overwritten bytes",
+  "closure": "reserve the normalized output span before taking IO4, or prepare an owner-private sample under IO4 and commit outside it; then audit remaining host/asynchronous writers"
+}

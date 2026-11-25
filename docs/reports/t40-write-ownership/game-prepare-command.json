@@ -1,0 +1,29 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "/home/icasula/e1-t40-write-ownership/scripts/e2_ext4_bench.py",
+    "--root",
+    "/home/icasula/e1-t40-write-ownership",
+    "--artifacts",
+    "/home/icasula/e1-t22-native-gate/artifacts",
+    "--map",
+    "/home/icasula/e1-t40-evidence/qemu-corpus.map",
+    "--image",
+    "/home/icasula/e1-t22-native-gate/guest_image.bin",
+    "--dir",
+    "/home/icasula/e1-t40-game",
+    "--jobs",
+    "2",
+    "--revision",
+    "T40-instrumented-guest-stores-CPU_ONLY-no-GPU",
+    "setup"
+  ],
+  "environment": {
+    "GUEST_STORE_LEASE": "1",
+    "GUEST_STORE_CPU_ONLY": "1",
+    "GUEST_STORE_THUNKS": "/home/icasula/e1-t40-evidence/corpus/guest_store_thunks.S",
+    "VC_MOCK": "1",
+    "HOST_AUDIO_PACED": "1"
+  }
+}

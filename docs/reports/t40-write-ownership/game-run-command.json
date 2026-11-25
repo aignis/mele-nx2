@@ -1,0 +1,15 @@
+[
+  "python3",
+  "-B",
+  "/home/icasula/e1-t40-write-ownership/scripts/t22_native_game_gate.py",
+  "--binary",
+  "/home/icasula/e1-t40-game/build/lift-host",
+  "--image",
+  "/home/icasula/e1-t40-game/guest_image.bin",
+  "--output",
+  "/home/icasula/e1-t40-evidence/game-two-core",
+  "--cores",
+  "2",
+  "--seconds",
+  "2400"
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t40-write-ownership/tests/t40_guest_store/run.py",
+      "/home/icasula/e1-t40-evidence/abi-ownership-final"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t40-write-ownership/tests/t40_guest_store/run.py",
+      "/home/icasula/e1-t40-evidence/abi-cpu-final",
+      "--cpu-only"
+    ],
+    "rc": 0
+  }
+]

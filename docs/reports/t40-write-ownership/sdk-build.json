@@ -1,0 +1,96 @@
+[
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-t40-write-ownership/runtime/switch/source",
+      "-I/home/icasula/e1-t40-write-ownership/runtime/bare",
+      "-c",
+      "/home/icasula/e1-t40-write-ownership/runtime/switch/source/lift_guest_store.c",
+      "-o",
+      "/home/icasula/e1-t40-evidence/sdk-guest-store.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-t40-write-ownership/runtime/switch/source",
+      "-I/home/icasula/e1-t40-write-ownership/runtime/bare",
+      "-c",
+      "/home/icasula/e1-t40-evidence/corpus/guest_store_thunks.S",
+      "-o",
+      "/home/icasula/e1-t40-evidence/sdk-thunks-final.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-t40-write-ownership/runtime/switch/source",
+      "-I/home/icasula/e1-t40-write-ownership/runtime/bare",
+      "-c",
+      "/home/icasula/e1-t40-write-ownership/runtime/bare/guest_call.S",
+      "-o",
+      "/home/icasula/e1-t40-evidence/sdk-guest-call.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-mno-outline-atomics",
+      "-D__SWITCH__",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_GUEST_STORE_LEASE",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/home/icasula/e1-t40-write-ownership/runtime/switch/source",
+      "-I/home/icasula/e1-t40-write-ownership/runtime/bare",
+      "-DLIFT_GUEST_STORE_CPU_ONLY",
+      "-c",
+      "/home/icasula/e1-t40-evidence/corpus/guest_store_thunks.S",
+      "-o",
+      "/home/icasula/e1-t40-evidence/sdk-forbidden-bypass.o"
+    ],
+    "rc": 1
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t40-write-ownership/scripts/t40_check_write_coverage.py",
+      "/home/icasula/e1-t40-evidence/corpus/store-manifest.json"
+    ],
+    "rc": 1
+  }
+]

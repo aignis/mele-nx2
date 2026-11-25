@@ -1,0 +1,26 @@
+[
+  {
+    "command": [
+      "make",
+      "-n",
+      "all",
+      "GUEST_STORE_LEASE=1",
+      "GUEST_STORE_CPU_ONLY=0",
+      "VC_MOCK=1"
+    ],
+    "rc": 2,
+    "stderr": "Makefile:100: *** instrumented host gate requires explicit GUEST_STORE_CPU_ONLY=1 VC_MOCK=1; real graphics needs completed host-writer coverage.  Stop.\n"
+  },
+  {
+    "command": [
+      "make",
+      "-n",
+      "all",
+      "GUEST_STORE_LEASE=1",
+      "GUEST_STORE_CPU_ONLY=1",
+      "VC_MOCK=0"
+    ],
+    "rc": 2,
+    "stderr": "Makefile:100: *** instrumented host gate requires explicit GUEST_STORE_CPU_ONLY=1 VC_MOCK=1; real graphics needs completed host-writer coverage.  Stop.\n"
+  }
+]

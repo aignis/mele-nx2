@@ -1,0 +1,22 @@
+{
+  "waits": {
+    "cases": 3,
+    "all_expected": true
+  },
+  "sema": {
+    "cases": 21,
+    "all_expected": true
+  },
+  "sync": {
+    "cases": 24,
+    "all_expected": true
+  },
+  "services": {
+    "cases": 30,
+    "all_expected": true
+  },
+  "reentry": {
+    "cases": 3,
+    "all_expected": true
+  }
+}

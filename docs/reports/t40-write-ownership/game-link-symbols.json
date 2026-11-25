@@ -1,0 +1,21 @@
+{
+  "binary_sha256": "c3d8ae2e333608a8d929038969913d1ab26f488da31989040d1057a04c6b5725",
+  "guest_store_symbols": 331,
+  "guest_store_link_veneers": 272,
+  "veneer_examples": [
+    "___lift_guest_store_0012e7b9d0949b79_veneer",
+    "___lift_guest_store_014f77eff377c6d4_veneer",
+    "___lift_guest_store_025bff13413dba72_veneer",
+    "___lift_guest_store_027841f6b3fbb09e_veneer",
+    "___lift_guest_store_05a0abd97d2069ed_veneer",
+    "___lift_guest_store_06582800fcb8d556_veneer",
+    "___lift_guest_store_0864ed51166c7c22_veneer",
+    "___lift_guest_store_09838bffd270df99_veneer"
+  ],
+  "command": [
+    "aarch64-linux-gnu-nm",
+    "--defined-only",
+    "--format=posix",
+    "/home/icasula/e1-t40-game/build/lift-host"
+  ]
+}

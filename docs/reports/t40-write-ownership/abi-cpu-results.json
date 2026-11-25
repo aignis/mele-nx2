@@ -1,0 +1,29 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-DLIFT_GUEST_STORE_CPU_ONLY",
+    "-static",
+    "-no-pie",
+    "-O2",
+    "-g",
+    "-mcpu=cortex-a78",
+    "-pthread",
+    "-DLIFT_SYNC_CHECKS",
+    "-I/home/icasula/e1-t40-write-ownership/runtime/switch/source",
+    "-I/home/icasula/e1-t40-write-ownership/runtime/bare",
+    "/home/icasula/e1-t40-write-ownership/tests/t40_guest_store/contract.c",
+    "/home/icasula/e1-t40-evidence/abi-cpu-final/probe.S",
+    "/home/icasula/e1-t40-evidence/abi-cpu-final/thunks.S",
+    "/home/icasula/e1-t40-write-ownership/runtime/switch/source/lift_guest_store.c",
+    "/home/icasula/e1-t40-write-ownership/runtime/switch/source/lift_sync.c",
+    "/home/icasula/e1-t40-write-ownership/runtime/bare/guest_context.c",
+    "-o",
+    "/home/icasula/e1-t40-evidence/abi-cpu-final/contract"
+  ],
+  "results": [
+    {
+      "mode": "normal",
+      "rc": 0
+    }
+  ]
+}

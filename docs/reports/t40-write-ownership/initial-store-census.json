@@ -1,0 +1,172 @@
+{
+  "base_counts": {
+    "x28": 1821955,
+    "x6": 1322614,
+    "x7": 616980,
+    "x3": 168,
+    "x2": 3,
+    "x16": 4741,
+    "x5": 93
+  },
+  "ops": {
+    "str": 1789304,
+    "strb": 1328772,
+    "stlr": 574116,
+    "stlrb": 30765,
+    "strh": 21674,
+    "stlrh": 17249,
+    "ldaddal": 4320,
+    "swpal": 142,
+    "casal": 189,
+    "caspal": 23
+  },
+  "examples": {
+    "x28": [
+      {
+        "file": "code_000.s",
+        "arm": "str x25, [x28, x26]"
+      },
+      {
+        "file": "code_000.s",
+        "arm": "str x14, [x28, x26]"
+      },
+      {
+        "file": "code_000.s",
+        "arm": "str x20, [x28, x26]"
+      },
+      {
+        "file": "code_000.s",
+        "arm": "str x16, [x28, x26]"
+      },
+      {
+        "file": "code_000.s",
+        "arm": "str x16, [x28, x26]"
+      }
+    ],
+    "x6": [
+      {
+        "file": "code_000.s",
+        "arm": "strb w4, [x6, #0x9c]"
+      },
+      {
+        "file": "code_000.s",
+        "arm": "strb w5, [x6, #0x9d]"
+      },
+      {
+        "file": "code_000.s",
+        "arm": "strb w4, [x6, #0x9c]"
+      },
+      {
+        "file": "code_000.s",
+        "arm": "strb w5, [x6, #0x9d]"
+      },
+      {
+        "file": "code_000.s",
+        "arm": "strb w4, [x6, #0x9c]"
+      }
+    ],
+    "x7": [
+      {
+        "file": "code_000.s",
+        "arm": "stlr w17, [x7]"
+      },
+      {
+        "file": "code_000.s",
+        "arm": "stlr w17, [x7]"
+      },
+      {
+        "file": "code_000.s",
+        "arm": "stlr w17, [x7]"
+      },
+      {
+        "file": "code_000.s",
+        "arm": "stlr w17, [x7]"
+      },
+      {
+        "file": "code_000.s",
+        "arm": "stlr w17, [x7]"
+      }
+    ],
+    "x3": [
+      {
+        "file": "code_001.s",
+        "arm": "stlr w17, [x3]"
+      },
+      {
+        "file": "code_001.s",
+        "arm": "stlr w17, [x3]"
+      },
+      {
+        "file": "code_001.s",
+        "arm": "stlr w17, [x3]"
+      },
+      {
+        "file": "code_001.s",
+        "arm": "stlr w17, [x3]"
+      },
+      {
+        "file": "code_003.s",
+        "arm": "stlr w17, [x3]"
+      }
+    ],
+    "x2": [
+      {
+        "file": "code_001.s",
+        "arm": "stlrh w3, [x2]"
+      },
+      {
+        "file": "code_001.s",
+        "arm": "stlrh w3, [x2]"
+      },
+      {
+        "file": "code_001.s",
+        "arm": "stlrh w3, [x2]"
+      }
+    ],
+    "x16": [
+      {
+        "file": "code_002.s",
+        "arm": "ldaddal w0, w17, [x16]"
+      },
+      {
+        "file": "code_002.s",
+        "arm": "swpal w19, w17, [x16]"
+      },
+      {
+        "file": "code_002.s",
+        "arm": "ldaddal w0, w17, [x16]"
+      },
+      {
+        "file": "code_002.s",
+        "arm": "ldaddal w0, w17, [x16]"
+      },
+      {
+        "file": "code_002.s",
+        "arm": "str  w17, [x16, #0x2e0]"
+      }
+    ],
+    "x5": [
+      {
+        "file": "code_002.s",
+        "arm": "str  d28, [x5, w17, uxtw #3]"
+      },
+      {
+        "file": "code_014.s",
+        "arm": "stlrb w17, [x5]"
+      },
+      {
+        "file": "code_014.s",
+        "arm": "stlrb w17, [x5]"
+      },
+      {
+        "file": "code_014.s",
+        "arm": "stlrb w17, [x5]"
+      },
+      {
+        "file": "code_016.s",
+        "arm": "stlrb w17, [x5]"
+      }
+    ]
+  },
+  "unique_store_forms": 330
+}

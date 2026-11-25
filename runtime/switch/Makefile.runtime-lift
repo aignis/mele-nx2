@@ -89,6 +89,10 @@ export ME1_NATIVE_1CORE
 # Experimental two-core guest variant. Requires the B1-rewritten corpus.
 ME1_NATIVE_2CORE ?= 0
 export ME1_NATIVE_2CORE
+# Explicit proof gate; no native graphics link while a host writer bypasses leases.
+ME1_GUEST_STORE_MANIFEST ?=
+ME1_GUEST_STORE_THUNKS ?=
+export ME1_GUEST_STORE_MANIFEST ME1_GUEST_STORE_THUNKS
 ifeq ($(ME1_NATIVE_1CORE):$(ME1_NATIVE_2CORE),1:1)
 $(error select only one native guest variant)
 endif
@@ -186,7 +190,8 @@ ifeq ($(ME1_NATIVE_1CORE),1)
 CFLAGS += -DLIFT_NATIVE_1CORE
 endif
 ifeq ($(ME1_NATIVE_2CORE),1)
-CFLAGS += -DLIFT_NATIVE_2CORE -DLIFT_SYNC_CHECKS
+CFLAGS += -DLIFT_NATIVE_2CORE -DLIFT_SYNC_CHECKS -DLIFT_GUEST_STORE_LEASE
+OFILES += lift_guest_store.o guest_store_thunks.o
 endif
 ifeq ($(GFX):$(GFX_BACKEND):$(CEILING_SINK),1:videocore:0)
 OFILES += lift_vc_pthread_stack.o
@@ -277,6 +282,7 @@ endif
 ifeq ($(ME1_NATIVE_2CORE),1)
 .PHONY: two-core-corpus-check
 two-core-corpus-check:
+	@python3 $(ROOT)/scripts/t40_check_write_coverage.py "$(ME1_GUEST_STORE_MANIFEST)"
 	@python3 $(ROOT)/scripts/t22_check_two_core_corpus.py $(CORPUS_RSP)
 $(OUTPUT).elf: two-core-corpus-check
 endif
@@ -350,3 +356,10 @@ sw_libc_shims.o: $(ROOT)/runtime/bare/hle_service_locks.h
 lift_threads.o lift_spin_yield.o: $(TOPDIR)/source/lift_thread_state.h
 
 sw_gnm_driver.o: $(ROOT)/runtime/bare/hle_service_locks.h $(TOPDIR)/source/lift_sync.h $(TOPDIR)/source/lift_service_owner.h
+
+ifeq ($(ME1_NATIVE_2CORE),1)
+guest_store_thunks.o: $(ME1_GUEST_STORE_THUNKS)
+	@$(CC) $(CFLAGS) -c $< -o $@
+lift_guest_store.o: $(TOPDIR)/source/lift_guest_store.c $(TOPDIR)/source/lift_guest_store.h $(TOPDIR)/source/lift_vc_memory_lease.h
+	@$(CC) $(CFLAGS) -c $< -o $@
+endif

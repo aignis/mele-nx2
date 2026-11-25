@@ -91,6 +91,19 @@ CFLAGS += -DLIFT_INDIRECT_DIAGNOSTIC
 OBJS += t1_progress
 LDFLAGS += -Wl,--wrap=me1_diag_block
 endif
+# Ownership-instrumented corpus diagnostics are explicitly restricted to VC mock.
+GUEST_STORE_LEASE ?= 0
+GUEST_STORE_CPU_ONLY ?= 0
+GUEST_STORE_THUNKS ?=
+ifeq ($(GUEST_STORE_LEASE),1)
+ifneq ($(GUEST_STORE_CPU_ONLY):$(VC_MOCK),1:1)
+$(error instrumented host gate requires explicit GUEST_STORE_CPU_ONLY=1 VC_MOCK=1; real graphics needs completed host-writer coverage)
+endif
+CFLAGS += -DLIFT_GUEST_STORE_LEASE -DLIFT_GUEST_STORE_CPU_ONLY
+OBJS += guest_store_thunks
+$(BUILD)/guest_store_thunks.o: $(GUEST_STORE_THUNKS) | $(BUILD)
+	$(CC) $(CFLAGS) -march=armv8.1-a+lse -c $< -o $@
+endif
 OFILES := $(addprefix $(BUILD)/,$(addsuffix .o,$(OBJS)))
 
 .PHONY: all clean run

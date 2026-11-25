@@ -1,0 +1,56 @@
+[
+  {
+    "name": "waits",
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t40-write-ownership/tests/native_waits/run.py",
+      "/home/icasula/e1-t40-evidence/waits",
+      "--aarch64"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "sema",
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t40-write-ownership/tests/native_guest/run_sema.py",
+      "/home/icasula/e1-t40-evidence/sema"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "sync",
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t40-write-ownership/tests/lift_sync/run.py",
+      "/home/icasula/e1-t40-evidence/sync",
+      "--wait-free"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "services",
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t40-write-ownership/tests/service_locks/run.py",
+      "/home/icasula/e1-t40-evidence/services",
+      "--wait-free"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "reentry",
+    "command": [
+      "python3",
+      "-B",
+      "/home/icasula/e1-t40-write-ownership/tests/hle_reentry/run.py",
+      "/home/icasula/e1-t40-evidence/reentry",
+      "/home/icasula/e1-t22-native-gate/artifacts/out/codex-imports/final"
+    ],
+    "rc": 0
+  }
+]

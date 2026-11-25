@@ -1,0 +1,51 @@
+{
+  "base": "ad4b4a71f0f16dbad3252dcfc5f277a14500013a",
+  "contract": "6838e1103b99c64cd9d4498e4218651ae2ec954b",
+  "files": [
+    {
+      "file": "renderer/switch_videocore/abi/backend.cpp",
+      "sha256": "3a431777c670bf1974b996971379430604169fd5eeb2fea670967344190157f8",
+      "exact_contract_commit": true
+    },
+    {
+      "file": "renderer/switch_videocore/include/t8_guest_write_lease.h",
+      "sha256": "817fc4b7d7c13dbf21ce3327e0394ee767e862f0341a3d8bd9f70e501b99fe71",
+      "exact_contract_commit": true
+    },
+    {
+      "file": "runtime/switch/source/lift_vc_memory_lease.h",
+      "sha256": "e2bcf58fc3da234793baa410c01f01952ad1ca556903b0703ea08ee087a3c2a0",
+      "exact_contract_commit": true
+    },
+    {
+      "file": "scripts/t37_readback_lease_overlay.py",
+      "sha256": "be38a3548aa28c88cd261dde7d5d5e29d7dd8b38eacfa7262b818d8570f16a23",
+      "exact_contract_commit": true
+    },
+    {
+      "file": "scripts/t8_prepare_overlay.py",
+      "sha256": "8737e7045104d2a47d87508994ccc41f53685b96bac7d2aec8cf6eec6648d4a3",
+      "exact_contract_commit": true
+    },
+    {
+      "file": "scripts/t37_build_readback.py",
+      "sha256": "39479da92e76f672025a677354604410d53a1599ec8981ad31033f2ecd10ee8e",
+      "exact_contract_commit": true
+    },
+    {
+      "file": "tests/t37_readback/README.md",
+      "sha256": "86186d951f9b7e154375e384334e1472b7abb80ef0a9fc6d0fbf5b1a3091dba6",
+      "exact_contract_commit": true
+    },
+    {
+      "file": "tests/t37_readback/bank.cpp",
+      "sha256": "91d83f5fdd6e93b8938f64b2aa3e26749e001cf90a094ddadf410a96113178f5",
+      "exact_contract_commit": true
+    },
+    {
+      "file": "tests/t37_readback/guest_110912.S",
+      "sha256": "6be768827beb74945bec1555b6f70472462cf66b0b1b0a72d1fb7ba993e9181b",
+      "exact_contract_commit": true
+    }
+  ]
+}
