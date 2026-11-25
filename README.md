@@ -171,8 +171,14 @@ allocator, are unchanged. The final ELF retains the call from `GetScratchBuffer`
 `check_nro`, ISA (zero prohibited instructions; 25 inherited observations) and both
 link checks passed. The negative cache I/O test passed for absent files, identity/size/I/O
 errors and failed writes while preserving a valid cache. No five-seed bank was run.
-**FTP verification and the physical Switch 2 test remain pending.** Console cache reuse,
-menu performance and the scratch-allocation failure are not yet validated or resolved.
+**FTP verified (T184):** `/switch/18-ME1-17-cache-diagnostics.nro`, 182,022,200 bytes,
+matched the exact SHA-256 listed above on 25 November 2026 at 21:16:05 UTC.
+**Two physical Switch 2 tests (user observations):** both showed the ship at 20-30 FPS
+and the menu at approximately 7 FPS. The second initially had visual glitches and audio
+crackling/popping. After confirming difficulty, the game crashed after approximately
+15 seconds on the "Loading" screen. The cause remains pending collection and review of
+the session logs; these observations do not establish console cache reuse or attribute
+the crash to a particular allocation or subsystem.
 [Exact delivery and verification evidence](https://github.com/aignis/mele-nx2/blob/141739c485f29545261988d3dfaafb9ce1d4dd9c/tests/t180_nro18/evidence/delivery.json).
 
 ## What the analysis phase produced
