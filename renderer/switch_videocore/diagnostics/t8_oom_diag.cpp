@@ -84,11 +84,15 @@ extern "C" void t8_oom_report(VmaAllocator allocator,const VkBufferCreateInfo *b
 extern "C" uint64_t t33_active_bytes(void);
 extern "C" uint64_t t33_cached_vma(void);
 namespace {
-struct T33Row { uint64_t seq,tick,tick_ms,gfx,compute,vma,type0,active,pending,tex; unsigned drain; };
+struct T33Row { uint64_t seq,tick,tick_ms,gfx,compute,vma,type0,active,pending,tex; unsigned drain; char bink[48]; };
 std::mutex t33_mutex;
-T33Row t33_rows[32]{}; uint64_t t33_seq;
+T33Row t33_rows[32]{}; uint64_t t33_seq; char t33_bink[48]="none";
 std::atomic<uint64_t> t33_gfx{},t33_compute_hash{};
 std::atomic_flag t33_dumped=ATOMIC_FLAG_INIT;
+}
+extern "C" void t33_bink_read(const char* name) {
+ if(!name) return; size_t n=strnlen(name,48); if(n<4 || n>=48 || name[n-4]!='.' || (name[n-3]|32)!='b' || (name[n-2]|32)!='i' || (name[n-1]|32)!='k') return;
+ std::lock_guard lock(t33_mutex); for(size_t i=0;i<n;++i) { unsigned char c=name[i]; t33_bink[i]=(c<=32 || c>=127 || c=='=')?'_':c; } t33_bink[n]=0;
 }
 extern "C" void t33_graphics(uint64_t h) { t33_gfx.store(h); }
 extern "C" void t33_compute(uint64_t h) { t33_compute_hash.store(h); }
@@ -96,15 +100,16 @@ extern "C" void t33_submit(uint64_t tick,unsigned drain) {
  auto ms=std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
  auto vma=t33_cached_vma();
  std::lock_guard lock(t33_mutex); auto seq=++t33_seq;
- t33_rows[(seq-1)%32]={seq,tick,(uint64_t)ms,t33_gfx.load(),t33_compute_hash.load(),vma,T31::type_used[0].load(),t33_active_bytes(),t32_pending_bytes(),T32::image_bytes.load(),drain};
+ t33_rows[(seq-1)%32]={seq,tick,(uint64_t)ms,t33_gfx.load(),t33_compute_hash.load(),vma,T31::type_used[0].load(),t33_active_bytes(),t32_pending_bytes(),T32::image_bytes.load(),drain,{}};
+  memcpy(t33_rows[(seq-1)%32].bink,t33_bink,sizeof t33_bink);
 }
 extern "C" void t33_fatal(const char* op,int32_t result) {
  if(t33_dumped.test_and_set()) return;
- T33Row rows[32]{}; uint64_t count;
- {std::lock_guard lock(t33_mutex); count=t33_seq; for(unsigned i=0;i<32;++i)rows[i]=t33_rows[i];}
+ T33Row rows[32]{}; uint64_t count; char bink[48];
+ {std::lock_guard lock(t33_mutex); count=t33_seq; memcpy(bink,t33_bink,sizeof bink); for(unsigned i=0;i<32;++i)rows[i]=t33_rows[i];}
  char line[512]; auto emit=[&](int n){if(n<=0 || n>=(int)sizeof line)return; (void)write(2,line,n); (void)lift_session_fatal_write(line,(unsigned long)n);};
- emit(snprintf(line,sizeof line,"T33_FATAL operation=%s result=%d\n",op,result));
+ emit(snprintf(line,sizeof line,"T33_FATAL operation=%s result=%d bink=%s\n",op,result,bink));
  uint64_t start=count>32?count-31:1;
- for(uint64_t i=start;i<=count;++i){auto &r=rows[(i-1)%32];emit(snprintf(line,sizeof line,"T33_SUBMIT seq=%llu tick=%llu tick_ms=%llu graphics_hash=%016llx compute_hash=%016llx vma_block_bytes=%llu type0_used=%llu active_bytes=%llu pending_bytes=%llu tex_image_bytes=%llu preventive=%u\n",(unsigned long long)r.seq,(unsigned long long)r.tick,(unsigned long long)r.tick_ms,(unsigned long long)r.gfx,(unsigned long long)r.compute,(unsigned long long)r.vma,(unsigned long long)r.type0,(unsigned long long)r.active,(unsigned long long)r.pending,(unsigned long long)r.tex,r.drain));}
+ for(uint64_t i=start;i<=count;++i){auto &r=rows[(i-1)%32];emit(snprintf(line,sizeof line,"T33_SUBMIT seq=%llu tick=%llu tick_ms=%llu graphics_hash=%016llx compute_hash=%016llx vma_block_bytes=%llu type0_used=%llu active_bytes=%llu pending_bytes=%llu tex_image_bytes=%llu preventive=%u bink=%s\n",(unsigned long long)r.seq,(unsigned long long)r.tick,(unsigned long long)r.tick_ms,(unsigned long long)r.gfx,(unsigned long long)r.compute,(unsigned long long)r.vma,(unsigned long long)r.type0,(unsigned long long)r.active,(unsigned long long)r.pending,(unsigned long long)r.tex,r.drain,r.bink));}
 
 }

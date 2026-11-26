@@ -449,12 +449,14 @@ std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, b
                                                   bool is_texel_buffer, BufferId buffer_id) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size)) {
+        ++T400::imported_hit; T400::imported_bytes += size;
         Buffer& b=slot_buffers[imported_ids.at(this)]; SynchronizeBuffer(b,device_addr,size,is_written,is_texel_buffer);
         if(is_written)gpu_modified_ranges.Add(device_addr,size); return {&b,static_cast<u32>(device_addr-imported_bias)};
     }
 #endif
     // For read-only buffers use device local stream buffer to reduce renderpass breaks.
     if (!is_written && size <= CACHING_PAGESIZE && !IsRegionGpuModified(device_addr, size)) {
+        ++T400::stream_hit; T400::stream_bytes += size;
         const u64 offset = stream_buffer.Copy(device_addr, size, instance.UniformMinAlignment());
         return {&stream_buffer, offset};
     }
@@ -474,11 +476,12 @@ std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 si
     if(imported_range(this,gpu_addr,size)) {
         const u64 offset = gpu_addr-imported_bias;
         ASSERT_MSG(T351::QueueFlush(offset,size),"host image flush queue failed");
-        if (size > StagingBufferSize) {
-            ASSERT_MSG(!T351::NeedsStaging(offset,instance.StorageMinAlignment()),"unaligned image exceeds staging buffer");
-            return ObtainBuffer(gpu_addr,size,false,false);
-        }
-        if (IsRegionGpuModified(gpu_addr,size) || gpu_modified_ranges.Intersects(gpu_addr,size)) {
+        if (!T351::NeedsStaging(offset,instance.StorageMinAlignment())) return ObtainBuffer(gpu_addr,size,false,false);
+        ASSERT_MSG(size <= StagingBufferSize,"unaligned image exceeds staging buffer");
+        const bool tracker_modified = IsRegionGpuModified(gpu_addr,size);
+        const bool ranges_modified = gpu_modified_ranges.Intersects(gpu_addr,size);
+        if (tracker_modified || ranges_modified) {
+            T400::RecordImageFinish(tracker_modified,ranges_modified);
             scheduler.EndRendering();
             vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,.srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer{T351::imported.buffer},.offset=offset,.size=size};
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
@@ -488,7 +491,7 @@ std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 si
             gpu_modified_ranges.Subtract(gpu_addr,size);
             memory_tracker->UnmarkRegionAsGpuModified(gpu_addr,size);
         }
-        ++T400::staging;
+        ++T400::staging; ++T400::staging_hit; T400::staging_bytes += size;
         const auto [data, staged_offset] = staging_buffer.Map(size, instance.StorageMinAlignment());
         ASSERT_MSG(data != nullptr,"unaligned image staging allocation failed");
         memory->CopySparseMemory(gpu_addr,data,size);
@@ -510,6 +513,7 @@ std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 si
     }
     // In all other cases, just do a CPU copy to the staging buffer.
     if (size > StagingBufferSize) return ObtainBuffer(gpu_addr, size, false, false);
+    ++T400::staging_hit; T400::staging_bytes += size;
     const auto [data, offset] = staging_buffer.Map(size, instance.StorageMinAlignment());
     memory->CopySparseMemory(gpu_addr, data, size);
     staging_buffer.Commit();
@@ -953,7 +957,6 @@ void BufferCache::SynchronizeBuffersInRange(VAddr device_addr, u64 size) {
         VAddr end = std::min(buffer.CpuAddr() + buffer.SizeBytes(), device_addr_end);
         u32 size = static_cast<u32>(end - start);
         SynchronizeBuffer(buffer, start, size, false, false);
-        gpu_modified_ranges.Add(start, size);
 
     });
 }
@@ -1533,12 +1536,14 @@ std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, b
                                                   bool is_texel_buffer, BufferId buffer_id) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size)) {
+        ++T400::imported_hit; T400::imported_bytes += size;
         Buffer& b=slot_buffers[imported_ids.at(this)]; SynchronizeBuffer(b,device_addr,size,is_written,is_texel_buffer);
         if(is_written)gpu_modified_ranges.Add(device_addr,size); return {&b,static_cast<u32>(device_addr-imported_bias)};
     }
 #endif
     // For read-only buffers use device local stream buffer to reduce renderpass breaks.
     if (!is_written && size <= CACHING_PAGESIZE && !IsRegionGpuModified(device_addr, size)) {
+        ++T400::stream_hit; T400::stream_bytes += size;
         const u64 offset = stream_buffer.Copy(device_addr, size, instance.UniformMinAlignment());
         return {&stream_buffer, offset};
     }
@@ -1558,11 +1563,12 @@ std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 si
     if(imported_range(this,gpu_addr,size)) {
         const u64 offset = gpu_addr-imported_bias;
         ASSERT_MSG(T351::QueueFlush(offset,size),"host image flush queue failed");
-        if (size > StagingBufferSize) {
-            ASSERT_MSG(!T351::NeedsStaging(offset,instance.StorageMinAlignment()),"unaligned image exceeds staging buffer");
-            return ObtainBuffer(gpu_addr,size,false,false);
-        }
-        if (IsRegionGpuModified(gpu_addr,size) || gpu_modified_ranges.Intersects(gpu_addr,size)) {
+        if (!T351::NeedsStaging(offset,instance.StorageMinAlignment())) return ObtainBuffer(gpu_addr,size,false,false);
+        ASSERT_MSG(size <= StagingBufferSize,"unaligned image exceeds staging buffer");
+        const bool tracker_modified = IsRegionGpuModified(gpu_addr,size);
+        const bool ranges_modified = gpu_modified_ranges.Intersects(gpu_addr,size);
+        if (tracker_modified || ranges_modified) {
+            T400::RecordImageFinish(tracker_modified,ranges_modified);
             scheduler.EndRendering();
             vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,.srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer{T351::imported.buffer},.offset=offset,.size=size};
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
@@ -1572,7 +1578,7 @@ std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 si
             gpu_modified_ranges.Subtract(gpu_addr,size);
             memory_tracker->UnmarkRegionAsGpuModified(gpu_addr,size);
         }
-        ++T400::staging;
+        ++T400::staging; ++T400::staging_hit; T400::staging_bytes += size;
         const auto [data, staged_offset] = staging_buffer.Map(size, instance.StorageMinAlignment());
         ASSERT_MSG(data != nullptr,"unaligned image staging allocation failed");
         memory->CopySparseMemory(gpu_addr,data,size);
@@ -1594,6 +1600,7 @@ std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 si
     }
     // In all other cases, just do a CPU copy to the staging buffer.
     if (size > StagingBufferSize) return ObtainBuffer(gpu_addr, size, false, false);
+    ++T400::staging_hit; T400::staging_bytes += size;
     const auto [data, offset] = staging_buffer.Map(size, instance.StorageMinAlignment());
     memory->CopySparseMemory(gpu_addr, data, size);
     staging_buffer.Commit();
@@ -2013,7 +2020,6 @@ void BufferCache::SynchronizeBuffersInRange(VAddr device_addr, u64 size) {
         VAddr end = std::min(buffer.CpuAddr() + buffer.SizeBytes(), device_addr_end);
         u32 size = static_cast<u32>(end - start);
         SynchronizeBuffer(buffer, start, size, false, false);
-        gpu_modified_ranges.Add(start, size);
 
     });
 }
