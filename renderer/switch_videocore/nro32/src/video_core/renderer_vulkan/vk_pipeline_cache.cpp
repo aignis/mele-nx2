@@ -236,6 +236,7 @@ const Shader::RuntimeInfo& PipelineCache::BuildRuntimeInfo(Stage stage, LogicalS
                 .default_value = u8(ps_inputs[i].default_value),
             };
         }
+        info.fs_info.mrt_remap = Shader::BuildMrtRemap(regs);
         for (u32 i = 0; i < Shader::MaxColorBuffers; i++) {
             info.fs_info.color_buffers[i] = graphics_key.color_buffers[i];
         }
@@ -479,7 +480,10 @@ bool PipelineCache::RefreshGraphicsKey() {
         regs.color_control.mode == AmdGpu::ColorControl::OperationMode::Disable;
 
     // First pass to fill render target information needed by shader recompiler
-    for (s32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS && !skip_cb_binding; ++cb) {
+    const auto mrt_remap = Shader::BuildMrtRemap(regs);
+    for (u32 slot = 0; slot < 8 && !skip_cb_binding; ++slot) {
+        const u32 cb = mrt_remap[slot];
+        if (cb >= 8) continue;
         const auto& col_buf = regs.color_buffers[cb];
         if (!col_buf || !regs.color_target_mask.GetMask(cb)) {
             // No attachment bound or writing to it is disabled.
@@ -491,7 +495,7 @@ bool PipelineCache::RefreshGraphicsKey() {
         color_buffer.data_format = col_buf.GetDataFmt();
         color_buffer.num_format = col_buf.GetNumberFmt();
         color_buffer.num_conversion = col_buf.GetNumberConversion();
-        color_buffer.export_format = regs.color_export_format.GetFormat(cb);
+        color_buffer.export_format = regs.color_export_format.GetFormat(slot);
         color_buffer.swizzle = col_buf.Swizzle();
     }
 
@@ -1052,6 +1056,7 @@ const Shader::RuntimeInfo& PipelineCache::BuildRuntimeInfo(Stage stage, LogicalS
                 .default_value = u8(ps_inputs[i].default_value),
             };
         }
+        info.fs_info.mrt_remap = Shader::BuildMrtRemap(regs);
         for (u32 i = 0; i < Shader::MaxColorBuffers; i++) {
             info.fs_info.color_buffers[i] = graphics_key.color_buffers[i];
         }
@@ -1248,7 +1253,10 @@ bool PipelineCache::RefreshGraphicsKey() {
         regs.color_control.mode == AmdGpu::ColorControl::OperationMode::Disable;
 
     // First pass to fill render target information needed by shader recompiler
-    for (s32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS && !skip_cb_binding; ++cb) {
+    const auto mrt_remap = Shader::BuildMrtRemap(regs);
+    for (u32 slot = 0; slot < 8 && !skip_cb_binding; ++slot) {
+        const u32 cb = mrt_remap[slot];
+        if (cb >= 8) continue;
         const auto& col_buf = regs.color_buffers[cb];
         if (!col_buf || !regs.color_target_mask.GetMask(cb)) {
             // No attachment bound or writing to it is disabled.
@@ -1260,7 +1268,7 @@ bool PipelineCache::RefreshGraphicsKey() {
         color_buffer.data_format = col_buf.GetDataFmt();
         color_buffer.num_format = col_buf.GetNumberFmt();
         color_buffer.num_conversion = col_buf.GetNumberConversion();
-        color_buffer.export_format = regs.color_export_format.GetFormat(cb);
+        color_buffer.export_format = regs.color_export_format.GetFormat(slot);
         color_buffer.swizzle = col_buf.Swizzle();
     }
 

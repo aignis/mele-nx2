@@ -223,6 +223,7 @@ typedef struct gcn_runtime_info {
         uint32_t addr_flags; /* SPI_PS_INPUT_ADDR */
         uint32_t num_inputs; /* SPI_PS_IN_CONTROL.NUM_INTERP */
         gcn_ps_input inputs[32];
+        uint8_t mrt_remap[8]; /* export slot -> physical CB index */
         gcn_color_buffer color_buffers[8];
         uint32_t z_export_format; /* SPI_SHADER_Z_FORMAT */
         uint32_t num_samples;
