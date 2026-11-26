@@ -1,0 +1,1528 @@
+{
+  "upstream": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa",
+  "units_recompiled_and_linked": 101,
+  "render_and_shader_source_diff": "empty",
+  "harness": "existing frozen capture loader, identity guest memory and readback; backend/main recompiled against upstream headers; removed DirtyScanner-only telemetry calls. No changes to upstream video_core/shader_recompiler.",
+  "provenance": [
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/recompiler.cpp",
+      "sha256": "ee6fd779bc59e7ceaaeb96afd9e199c4636c647f5ff0b5173860e2495ff38593",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv.cpp",
+      "sha256": "993b20e0fa6405704b83dcc79e648dc23b8cbcc15f2823222d3a45a2b7c31d31",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_atomic.cpp",
+      "sha256": "3d347390d9a36fdab010c4e2f1a140da5ee360256ac8377f6913d619c6263852",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_barriers.cpp",
+      "sha256": "777f396c5bb5a7ee99881562927c224000bf243395779038e304fb6262695d48",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_bitwise_conversion.cpp",
+      "sha256": "43267d351d36fd9e5d23c721ea6f6c2560ebb7e5f8a0e275572d6d298f188549",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_composite.cpp",
+      "sha256": "169a5e36166dbe6c25bbc8a08ef964a55cd51ca334c310c12bd3a808d8817832",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
+      "sha256": "ee11128e9760c146b2893e10fbac1180347c8920f07baebd1e8e3a297b7c3c4f",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_convert.cpp",
+      "sha256": "0d0668cf23ebb2808a66ac3fa5058d0d6bde867e489f9ae7372e6d1936e719c2",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_discard_frag.cpp",
+      "sha256": "8a26563d64958a4e0ab0ccd57e6ac981ae4ab8c34542adde74e42a18eaaac45c",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_floating_point.cpp",
+      "sha256": "e713548060e22b9eb81123c80f0d0888abf6d1d76273deb435c24eed60c37606",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_image.cpp",
+      "sha256": "1a3952aa98adebe3678d5a4208c879d9e87a56eeaf094ee1fe069da78d84b92e",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_integer.cpp",
+      "sha256": "50c856f4768ba6ce04288d345bea37302e4fe183448b4f5a51e9140866793a3b",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_logical.cpp",
+      "sha256": "2ca8cbe85e42cdb8226be2d33b64178c5c963f83150ccedce3e04ad6b3199c1c",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_quad_rect.cpp",
+      "sha256": "f7f13d4cb1735d9e2023306aeaeb314b4f676c1504f71158acaee680b9fada1e",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_select.cpp",
+      "sha256": "c0201a364ecce7394ed433444ba4302698d13e44ddc1492912e9c52fb37b11c3",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_shared_memory.cpp",
+      "sha256": "a46dc4067e59d5b9e2346f53cf60b8cc6f62c1855340a4256b3b6ae25065585f",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_special.cpp",
+      "sha256": "02bb04491f84411b2252ad9f9dbdd75b6ec97f2ab82ce20c74bd938f108a29b0",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_undefined.cpp",
+      "sha256": "286aca224a4721a3ec8e73c5daea1f3ca60e23c8703623df404c3aac95cba980",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/emit_spirv_warp.cpp",
+      "sha256": "be5e3bad7c5da73a86f85687e8760c778b6371cc219dd2aced78233c6c76fcc7",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "sha256": "771773fefb66a165b51209eb4de1c108ec3d854d4de83e1d0a43b5d71de0fa21",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/data_share.cpp",
+      "sha256": "8def7c2d8fe2a50ca3b8a73e1ad108a5a2868359338c2d4799d9e30474db25d4",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/export.cpp",
+      "sha256": "61e8eaf8590c26be66112f78153b12789a0047c3b16ef27506f544db7f0d67db",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/scalar_alu.cpp",
+      "sha256": "3c9be26b963da58e0af9cd5403550b9d6b35e2652584a95b34f8e4405887fc22",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/scalar_flow.cpp",
+      "sha256": "a15b1293814ab8142c046935a664aacb1229856a2db2d1171e2b20940907298f",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/scalar_memory.cpp",
+      "sha256": "18da0f56d8f79938c2039ba78d5a91cdf4c6225023481c47a394ce33d16bbfde",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/translate.cpp",
+      "sha256": "664ef2e335f7087bdfa8a00cb3058f13447775635d59f55fef1053b67a2255fd",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/vector_alu.cpp",
+      "sha256": "9b23acf5f268bbd233ba8dbcd8599239eb9386bd3f9d86f203ef516cfc656a62",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/vector_interpolation.cpp",
+      "sha256": "7500d014a80cd402ccaf9aeb6f0fa134adddec43c92a4ce38948fda077b2bac3",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/translate/vector_memory.cpp",
+      "sha256": "98d86fe07a13e76b245f23a276554434ea110e0506cc322a9614214165a2b706",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/control_flow_graph.cpp",
+      "sha256": "154fa67f728bb091b628b5408be91e475d100bf5fdc409c40e15ae3bb63b5e68",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/copy_shader.cpp",
+      "sha256": "a07179cd7f34fd63e8c9f41ed57e22f2219c3fe3b7b23d8352a0cdeb4bfc87bb",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/decode.cpp",
+      "sha256": "7f6c65d2eb7f5ffb137d3a518f8b3224b6692b58cbf6d0f8d852262d1b2e19dd",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/fetch_shader.cpp",
+      "sha256": "a427ac5e5364f6b41fc65a9ba07843c18240fc6cc300198eaf57c92ea50d23e6",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/format.cpp",
+      "sha256": "8754fef372a58598a500313e2d96ffdeb138b4ffdb67493e5e7749867617ba3b",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/instruction.cpp",
+      "sha256": "23e63532052f06a9f87ca0499576b83feea493bf3106cb10a22c15750d45e9c8",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/frontend/structured_control_flow.cpp",
+      "sha256": "71557df512ae57670ac131fc8dc65ea1adf8fc5f10a2adfe907f0328fc49f99e",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/constant_propagation_pass.cpp",
+      "sha256": "c9d0913b44e87e383b39afffb3a24cfbee3a629a534a35cd4531c6ec365f84e6",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/dead_code_elimination_pass.cpp",
+      "sha256": "d705a5b5616e0272e7381e68416ff44a562fb4985d0c627d9a26f6a56f52d5c7",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+      "sha256": "df1628bd96436fd3b6724bc8d7440eca5f4e800be21cab45d3ffca456123ba60",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/hull_shader_transform.cpp",
+      "sha256": "488f08bacecc6ec0c73bc8d457a8d742e889a45d8d60964906217c8df9c8c2bc",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/identity_removal_pass.cpp",
+      "sha256": "75f5f295bf22bb7e7a9075078be6c0d12877cf5fdb4839174f944df76985f418",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/inject_clip_distance_attributes.cpp",
+      "sha256": "87fbafba3a6fd8ab4c3177aa8a6294e8bf1fe7df906251eb380cca2e4d719b00",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/lower_buffer_format_to_raw.cpp",
+      "sha256": "c7e0e2fb535cefe1e99c80096beac9aab5b5bfea6077c5e7acba86b0fc362fef",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/lower_fp64_to_fp32.cpp",
+      "sha256": "987edfd7752dc5ef17de1cc24952633e75372f16eebb375e8b49667e39c289ad",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+      "sha256": "50c4de5ef45a529f76347bfb453df2d98feb6260c45d526d9ee55036eb302936",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/readlane_elimination_pass.cpp",
+      "sha256": "d19d761176141f05bd3eff9ba9258b8b206fb6c577a9ae5119571cc4617af5a3",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "sha256": "43026cb9b1c30ac0ae2365f64699891e461f538a28f0b3a3abcc7dc035066851",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/ring_access_elimination.cpp",
+      "sha256": "b456b314e9011ebee51a5bb48c759f3e4c5f6ac4309e39f7bdadecd57cfa67e5",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+      "sha256": "70e97d0eff307276f932e7720e2d134d026201dcad7fb04880467ee52d93ce8f",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/shared_memory_barrier_pass.cpp",
+      "sha256": "de3344c9f5600ef86302fb49ff226fceca254d7d02def7b56f5c935f1edb4151",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/shared_memory_simplify_pass.cpp",
+      "sha256": "57a5cec398d953abef30d2bf01e158dacef3879ce679d091af078fe63fc55c6c",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+      "sha256": "99f4422293326112a2ca92058b5412338120ad72ecb190fb742a330316a010d1",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/passes/ssa_rewrite_pass.cpp",
+      "sha256": "5fb183d3d9b294f0e83530640bbc2101f49ed9ebdeb53b3192cd6265ee6f68a3",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/abstract_syntax_list.cpp",
+      "sha256": "d460eba18a8c5dba05256c23865feef47ed9abdc406ac3cd793f14650a23349c",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/attribute.cpp",
+      "sha256": "9b7b232ea76e3b43bec922f2a5b1394bc899a1844d58eb1998c51f6bd9cf1c86",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/basic_block.cpp",
+      "sha256": "0aea9581dd74e6f0d1ba984407e8d13b9250efb1a8b71dd1b08d8c305ff6dd77",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/ir_emitter.cpp",
+      "sha256": "05bbc56cc2755e7800328e2e0eb2bd56b4dfb0a8ec7865e69626cad067d58d52",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/microinstruction.cpp",
+      "sha256": "92a1fef05fc06e13e904ba0d3caebc85cba883b126c9d93fdaa95074e7e10914",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/opcodes.cpp",
+      "sha256": "9d845e50034f0b731a7714979db3b1ee807901637dd0048fb443b18f9bd72c96",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/patch.cpp",
+      "sha256": "9421a7d5ff04ba906bb8ed55344a2367971eb4b06699674f983192db29ce0bc2",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/post_order.cpp",
+      "sha256": "9c3f3745b4da6bc8ede1835e0a52c1ff78b5b84f191258f69831d6ebc40c74c7",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/program.cpp",
+      "sha256": "361a4c4ec288b3e4d8def57cef9c4c5c953d4e9d544b025731b41b15e9ed02fc",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/type.cpp",
+      "sha256": "efe3920f637975293fef2adff66f507a9502a27fa1789cb9cfb925d043a43064",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler/ir/value.cpp",
+      "sha256": "be3758e6cdf6fec0622940370f9345c4a553f5e1e3cf9a5b79d848ff80937e8e",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/amdgpu/liverpool.cpp",
+      "sha256": "a9aaca4c8ce2313c98882b087759d13b1d7777d700479ef8f95b83ccb1654673",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/amdgpu/pixel_format.cpp",
+      "sha256": "0be4184fd489be5503ff968167ae6cc65d5cf0bcd612fc3538bafa98948e0324",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/amdgpu/regs.cpp",
+      "sha256": "72b64f7bfc1a4d86ead3099999a8e440b01e9187cb378dbe651a2882c75ec646",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/amdgpu/tiling.cpp",
+      "sha256": "8d14b14f62f24279d0fe852a8489ff39f4a9e106f7cdac91abb0c4b56c7164fb",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/buffer_cache/buffer.cpp",
+      "sha256": "ffefc98b0a543fa88d28b87cfd8fb1867ca8d2b9ff5a8365a213276a5b0c0aa2",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/buffer_cache/buffer_cache.cpp",
+      "sha256": "46a497bb52ad5cadb8959520831f9b61e0a0a0dd0330241e654914d79ab0d43b",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/buffer_cache/fault_manager.cpp",
+      "sha256": "aea42c3db5bea1402e5352528757f039dc7992ca696659c8402fb463a52cb5a8",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/liverpool_to_vk.cpp",
+      "sha256": "c6e97d56a0393f8c615baa2f7c8938d8f97105fa4b945135aeef71ff0ff108bb",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_common.cpp",
+      "sha256": "23e3458fb053fa02e1665e7c4ffb1978fc9fbaf6845acd7a54df54e3e6be91d1",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_compute_pipeline.cpp",
+      "sha256": "69d9fb60865b960cf579b70665003b94f46320f75fee12749574a0e626c1f83e",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_graphics_pipeline.cpp",
+      "sha256": "ecea1a8fc33ed5624843610d58415d2515b829aaa0cff4f817d1be7e704b1035",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_instance.cpp",
+      "sha256": "d2da4cc1d10419fcd02f776e64dc5e21706df75fbd63521855b5e9fec7e2dfaa",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_master_semaphore.cpp",
+      "sha256": "b45b18d097a26e69a9c4c918f15179fc5628ef830b73b8bba40bb5878fc379fa",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_pipeline_cache.cpp",
+      "sha256": "ebbbe81c384a00160baf0a88ccae511428732825e89d068fa713046606d5d2ba",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_pipeline_common.cpp",
+      "sha256": "e460d51564cb609188aa8dba4bfce700967068f62e8331302e4d3e7a4c9dd774",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp",
+      "sha256": "acbcbf75a7f9ff7b2deb469d4e7f4d1c496a2c5f22dad9fd5f09d78e4abf3643",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_platform.cpp",
+      "sha256": "cc8fa09b2741a8d158632ab65a880cb1445cc658992978c5fec08f573cd673bb",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_presenter.cpp",
+      "sha256": "9b1657b4591a711bb3e7951c2ab390288ca88f011fc8bb3e35bc77f6aa353d19",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_rasterizer.cpp",
+      "sha256": "8545277273232bd31b154c190e78f69d78902912078b849ba4f3e92bbd9f0e7f",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_resource_pool.cpp",
+      "sha256": "06299a13c42a302d2e64e1f093ff2cca80ad03710488cdd583406a1d3089d632",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_scheduler.cpp",
+      "sha256": "c6d34345f2e6e9d7caa6e445022ee6f1b3b684382ba639051417852ce88636db",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_shader_hle.cpp",
+      "sha256": "ce2aeea8d2545d99d62d05aa9c5cf930a065b440df0695129b09b7a32be118ee",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_shader_util.cpp",
+      "sha256": "01c04e598ebf02361f9aea2ea5088b515920a35ea6cb65c8b4b3637a5be55ba4",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_swapchain.cpp",
+      "sha256": "cbc4580efdc8475563ced1db3d1cf399cae81fd5329059ff0a99159cda568c0d",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/host_passes/fsr_pass.cpp",
+      "sha256": "f9180724213da28c4635fb0dc1165ab8669a8c2b0a9fa764c4d738a249c635ab",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/host_passes/pp_pass.cpp",
+      "sha256": "5cf7b9bad82acaf4cfc1aa2edbe52dc4e51f451d7560c84191ea7acfb38bc35f",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/blit_helper.cpp",
+      "sha256": "f10840c883eebf0d2d8fc56e56a549174b4c5a74a15cd08cd95475dc8ee27472",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/host_compatibility.cpp",
+      "sha256": "98319c79325e9e16dbf509b771062e0c15487200b3116e03ee5c2609c23b6cdd",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/image.cpp",
+      "sha256": "b28b5f25a4a73137c629b7d500105f72d2c0cf061573a8d3f96704ac4254f958",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/image_info.cpp",
+      "sha256": "2abbd815fa403275995fc017e65cca8d589110b7fff30a981a74b5769e0c8175",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/image_view.cpp",
+      "sha256": "ceca820853a8cffcbfed64c058d351c43dd050921ac122e0b70f3b03e7201127",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/sampler.cpp",
+      "sha256": "547cde4d49df10376654a367c871639c20f19d109c4ba8b85cdbe7ae18ce4498",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/texture_cache.cpp",
+      "sha256": "9e026b88912f4ec0f31ba3db2b9bb9e73878716378ada90ce7ea447dc662819d",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/tile_manager.cpp",
+      "sha256": "0cdfb1078a142024a3949962c8094e73753be07fca0d4e6def2e951783c52914",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/cache_storage.cpp",
+      "sha256": "9074256f7cd33edc8d8070672bc1425304aa623f680c12332a4705588a95cd33",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/page_manager.cpp",
+      "sha256": "7a7a11ad5c8eeb3722c290a38184849d0e1a97fc40a0c2f1cb83742f8af84647",
+      "returncode": 0
+    },
+    {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderdoc.cpp",
+      "sha256": "459d766b42d82f74758361e4e4df2ee74d83e31af3c604a0e5561ada095b9024",
+      "returncode": 0
+    }
+  ],
+  "runs": [
+    {
+      "scene": "shepard-female",
+      "returncode": 0,
+      "sha": "e4c321530586d91a7f2c0eeaa40f948ea9debb1611ffdd8bd7b33f267b9b9567",
+      "changed_pixels": 1806716
+    },
+    {
+      "scene": "selector-current",
+      "returncode": 0,
+      "sha": "e60e34cefa4a0cf12391988775546708efbb8072d6580a021ec730bff61995b8",
+      "changed_pixels": 1766703
+    }
+  ],
+  "female_mask": {
+    "mask_pixels": 250230,
+    "black_rgb": 238716,
+    "mean_rgb_component": 0.7964512648363505
+  },
+  "conclusion": "John and Jane remain black with upstream video_core and shader compiler. No overlay bisection triggered. Does not distinguish upstream renderer bug from captured guest/input-state issue. No generic correction established.",
+  "stencil": {
+    "states": [
+      {
+        "draw": 0,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0000-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 1,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0001-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 2,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0002-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 3,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0003-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 4,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0004-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 5,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0005-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 6,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0006-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 7,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0007-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 8,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0008-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 9,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0009-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 10,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0010-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 11,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0011-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 12,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0012-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 13,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0013-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 14,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0014-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 15,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0015-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 2073600
+        }
+      },
+      {
+        "draw": 16,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0016-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        }
+      },
+      {
+        "draw": 17,
+        "decoded": "DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0017-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        }
+      },
+      {
+        "draw": 18,
+        "decoded": "DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0018-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        }
+      },
+      {
+        "draw": 19,
+        "decoded": "DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0019-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        }
+      },
+      {
+        "draw": 20,
+        "decoded": "DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0020-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        }
+      },
+      {
+        "draw": 21,
+        "decoded": "DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0021-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        }
+      },
+      {
+        "draw": 22,
+        "decoded": "DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0022-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        }
+      },
+      {
+        "draw": 23,
+        "decoded": "DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0023-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        }
+      },
+      {
+        "draw": 24,
+        "decoded": "DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0024-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        }
+      },
+      {
+        "draw": 25,
+        "decoded": "DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0025-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        }
+      },
+      {
+        "draw": 26,
+        "decoded": "DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0026-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 0,
+          "writeMask": 0,
+          "opVal": 0,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        }
+      },
+      {
+        "draw": 27,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0027-regs.bin front(ref=0 mask=255 write=255 opval=1 func=7 ops=0,8,0) back(ref=0 mask=255 write=255 opval=1 func=7 ops=0,9,0) enable=1 backenable=1 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 7,
+          "failOp": 0,
+          "passOp": 8,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 7,
+          "failOp": 0,
+          "passOp": 9,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 1823370,
+          "255": 250230
+        }
+      },
+      {
+        "draw": 28,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0028-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,7,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,7,0) enable=1 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 2,
+          "failOp": 0,
+          "passOp": 7,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 7,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 1823370,
+          "255": 250230
+        }
+      },
+      {
+        "draw": 29,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0029-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,7,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,7,0) enable=1 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 2,
+          "failOp": 0,
+          "passOp": 7,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 7,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 1823370,
+          "255": 250230
+        }
+      },
+      {
+        "draw": 30,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0030-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,7,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,7,0) enable=1 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 2,
+          "failOp": 0,
+          "passOp": 7,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 7,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 1823370,
+          "255": 250230
+        }
+      },
+      {
+        "draw": 31,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0031-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,7,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,7,0) enable=1 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 2,
+          "failOp": 0,
+          "passOp": 7,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 7,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 1823370,
+          "255": 250230
+        }
+      },
+      {
+        "draw": 32,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0032-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,7,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,7,0) enable=1 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 2,
+          "failOp": 0,
+          "passOp": 7,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 7,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 1823370,
+          "255": 250230
+        }
+      },
+      {
+        "draw": 33,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0033-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,7,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,7,0) enable=1 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 2,
+          "failOp": 0,
+          "passOp": 7,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 7,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 1823370,
+          "255": 250230
+        }
+      },
+      {
+        "draw": 34,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0034-regs.bin front(ref=0 mask=255 write=255 opval=1 func=5 ops=0,0,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,0,0) enable=1 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 5,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 1823370,
+          "255": 250230
+        }
+      },
+      {
+        "draw": 35,
+        "decoded": "DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0\n/home/icasula/e3-t409-shepard-pc/bank/stencil-female/draw-0035-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,0,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,0,0) enable=1 backenable=0 clear=0\n",
+        "front": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 2,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "back": {
+          "stencilRef": 0,
+          "compareMask": 255,
+          "writeMask": 255,
+          "opVal": 1,
+          "compareOp": 0,
+          "failOp": 0,
+          "passOp": 0,
+          "depthFailOp": 0
+        },
+        "gpu_stencil_histogram": {
+          "0": 1823370,
+          "255": 250230
+        }
+      }
+    ],
+    "initial_guest_stencil_first_2073600_bytes": {
+      "0": 2073600
+    },
+    "interpretation": {
+      "draw27": "Always, AddWrap/SubWrap on depth pass; Keep on depth fail",
+      "draw28_33": "Equal ref=0, mask=255, write=255, Invert on depth pass, backface disabled",
+      "draw34": "NotEqual ref=0, Keep all ops",
+      "draw35": "Equal ref=0, mask=255, write=255, Keep all ops",
+      "swap": "255 and 1 both nonzero; both fail Equal(0). Inverting draws cannot repair rejected nonzero pixels.",
+      "clear": "DB_STENCIL_CLEAR_ENABLE=0 at draws0-35. Initial guest stencil and GPU readbacks draws0-15 are already zero; no residual stale stencil demonstrated."
+    }
+  },
+  "clear_context_writes_top_level_only": [
+    {
+      "word": 2653,
+      "draw_before": 18,
+      "register": "0xa000",
+      "value": "0x60"
+    },
+    {
+      "word": 3798,
+      "draw_before": 29,
+      "register": "0xa000",
+      "value": "0x60"
+    },
+    {
+      "word": 7749,
+      "draw_before": 60,
+      "register": "0xa000",
+      "value": "0x60"
+    },
+    {
+      "word": 12059,
+      "draw_before": 91,
+      "register": "0xa000",
+      "value": "0x60"
+    },
+    {
+      "word": 12678,
+      "draw_before": 94,
+      "register": "0xa000",
+      "value": "0x60"
+    }
+  ]
+}

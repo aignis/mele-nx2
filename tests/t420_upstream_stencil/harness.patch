@@ -1,0 +1,36 @@
+--- backend.cpp
++++ backend.cpp
+@@ -211,7 +211,7 @@
+    if(!range(r.begin,r.end-r.begin)){c.faulted=true;throw std::runtime_error("queued invalidation outside arena backing");}
+    c.rasterizer->InvalidateMemory(r.begin,r.end-r.begin);
+   }
+-  c.rasterizer->GetDirtyScanner().NotifyExternalChange();
++  
+  }); } catch(...) { c.faulted=true; throw; }
+ }
+ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display){
+@@ -333,14 +333,7 @@
+ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
+  return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.drain();
+   output_buffer(c,index,"present",true);
+-  VideoCore::DirtyScanner::Counters dc{};
+-  run_on_gpu(c,[&]{dc=c.rasterizer->GetDirtyScanner().TakeFlipCounters();});
+-  const auto now=T8::Profile::Now();
+-  const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
+-  T8::Profile::snapshots.Publish(LiftVcProfile{1,f,T8::Profile::cp.exchange(0),
+-   T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),drain_ns.exchange(0),
+-   T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),
+-   dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned});
++
+  });
+ }
+ extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
+@@ -357,7 +350,7 @@
+   try {run_on_gpu(c,[&]{
+    require(range(address,size),"overflow invalidation outside arena backing");
+    c.rasterizer->InvalidateMemory(address,size);
+-   c.rasterizer->GetDirtyScanner().NotifyExternalChange();
++   
+   });}catch(...){c.faulted=true;throw;}
+  });
+ }
