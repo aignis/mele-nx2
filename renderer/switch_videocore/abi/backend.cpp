@@ -175,8 +175,10 @@ struct Context {
    auto rc=device.getPipelineCacheData(handle,&bytes,nullptr);
    if(rc==vk::Result::eSuccess && bytes>=32 && bytes<=T8::Cache::MaxBlob){
     if(std::strcmp(reason,"periodic")==0 && bytes<=saved_vkpc_bytes){
+#ifndef ME1_DISABLE_SD_LOGS
      std::fprintf(stderr,"cache_write reason=%s ok=1 bytes=%zu ms=%.3f skipped=unchanged\n",
       reason,bytes,double(T8::Profile::Now()-start)/1e6);
+#endif
      return;
     }
     // Bound allocation before extraction; do not use Hpp's vector/retry overload.
@@ -194,8 +196,10 @@ struct Context {
    }
 #endif
   }catch(...){/* failed extraction/replacement keeps the previous cache */}
+#ifndef ME1_DISABLE_SD_LOGS
   std::fprintf(stderr,"cache_write reason=%s ok=%u bytes=%zu ms=%.3f\n",reason,unsigned(ok),bytes,
    double(T8::Profile::Now()-start)/1e6);
+#endif
  }
  void StartCacheWriter(){
 #if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
@@ -499,7 +503,7 @@ extern "C" void lift_vc_shutdown(){
   std::abort(); // process exit, no C++ teardown; OS reclaims abandoned resources
  }
  Common::Log::Flush();std::fflush(nullptr);
-#ifdef __SWITCH__
+#if defined(__SWITCH__) && !defined(ME1_DISABLE_SD_LOGS)
  if(FILE* log=std::fopen("sdmc:/me1/t8-upstream.log","a")){if(::fsync(fileno(log))!=0)std::fprintf(stderr,"T8B_ERROR shutdown log fsync failed\n");std::fclose(log);}
 #endif
 }
