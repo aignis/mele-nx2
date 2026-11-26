@@ -1,0 +1,48 @@
+{
+  "male": {
+    "white_gpu_bytes": 8294400,
+    "present1_equals_present0": true,
+    "present2_rgb64": true,
+    "initial_readbacks": {
+      "draw-0000-depth.bin": true,
+      "draw-0001-depth.bin": true,
+      "draw-0002-depth.bin": true,
+      "draw-0003-depth.bin": true,
+      "draw-0004-depth.bin": true,
+      "draw-0005-depth.bin": true,
+      "draw-0006-depth.bin": true,
+      "draw-0007-depth.bin": true
+    },
+    "clear_log": [
+      "T455_UNSHADOW draw=35",
+      "T455_UNSHADOW draw=36",
+      "T455_UNSHADOW draw=37",
+      "T455_UNSHADOW draw=38",
+      "T455_UNSHADOW draw=39",
+      "T455_UNSHADOW draw=40"
+    ]
+  },
+  "female": {
+    "white_gpu_bytes": 8294400,
+    "present1_equals_present0": true,
+    "present2_rgb64": true,
+    "initial_readbacks": {
+      "draw-0000-depth.bin": true,
+      "draw-0001-depth.bin": true,
+      "draw-0002-depth.bin": true,
+      "draw-0003-depth.bin": true,
+      "draw-0004-depth.bin": true,
+      "draw-0005-depth.bin": true,
+      "draw-0006-depth.bin": true,
+      "draw-0007-depth.bin": true
+    },
+    "clear_log": [
+      "T455_UNSHADOW draw=35",
+      "T455_UNSHADOW draw=36",
+      "T455_UNSHADOW draw=37",
+      "T455_UNSHADOW draw=38",
+      "T455_UNSHADOW draw=39",
+      "T455_UNSHADOW draw=40"
+    ]
+  }
+}

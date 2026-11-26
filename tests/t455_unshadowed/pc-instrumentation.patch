@@ -1,0 +1,19 @@
+--- t453/rasterizer.cpp
++++ t455/rasterizer.cpp
+@@ -282,6 +282,7 @@
+     for(const auto* st:pipeline->GetStages())if(st){for(const auto& desc:st->images){auto t=desc.GetSharp(*st);std::fprintf(stderr,"T442_IMAGE draw=%u shader=%llx addr=%llx fmt=%u num=%u raw=",dn,(unsigned long long)st->pgm_hash,(unsigned long long)t.Address(),unsigned(t.GetDataFmt()),unsigned(t.GetNumberFmt()));for(unsigned i=0;i<8;i++)std::fprintf(stderr,"%08x,",((const unsigned*)&t)[i]);std::fprintf(stderr,"\n");}}
+     }
+     {char tag[80];std::snprintf(tag,sizeof(tag),"draw-%04u-push.bin",dn);std::ofstream f(tag,std::ios::binary);f.write((const char*)&push_data,sizeof(push_data));}
++    if(dn>=35 && dn<=40){auto id=texture_cache.FindImageFromRange(0x7d9b0000,1920*1080*4,false);if(id){auto& im=texture_cache.GetImage(id);const auto old_layout=im.backing->state.layout;scheduler.EndRendering();im.Transit(vk::ImageLayout::eTransferDstOptimal,vk::AccessFlagBits2::eTransferWrite,{});scheduler.CommandBuffer().clearColorImage(im.GetImage(),vk::ImageLayout::eTransferDstOptimal,vk::ClearColorValue{std::array<float,4>{1.f,1.f,1.f,1.f}},vk::ImageSubresourceRange{vk::ImageAspectFlagBits::eColor,0,1,0,1});if(dn==35)bink_dump_image(instance,scheduler,im,"unshadowed-gpu-proof");im.Transit(old_layout,vk::AccessFlagBits2::eShaderRead,{});std::fprintf(stderr,"T455_UNSHADOW draw=%u\n",dn);}}
+     const auto state = BeginRendering(pipeline);
+     if(dn==35 && db_desc.first){scheduler.EndRendering();bink_dump_image(instance,scheduler,texture_cache.GetImage(db_desc.first),"before-draw35-stencil",1);}
+ 
+@@ -872,7 +873,7 @@
+ 
+             auto& image = texture_cache.GetImage(image_id);
+             auto& image_view = texture_cache.FindTexture(image_id, desc);
+-            if(image.info.guest_address==0x7a3d0000 || image.info.guest_address==0x80e68000){
++            if(image.info.guest_address==0xba074400 || image.info.guest_address==0xba721400 || image.info.guest_address==0xbac77c00){
+               static unsigned probe=0;char tag[96];std::snprintf(tag,sizeof(tag),"sample-%u-%llx",probe++,(unsigned long long)image.info.guest_address);
+               std::fprintf(stderr,"T453_SAMPLE %s format=%u requested=%u pitch=%u requested_pitch=%u width=%u requested_width=%u\n",tag,unsigned(image.info.pixel_format),unsigned(desc.info.pixel_format),image.info.pitch,desc.info.pitch,image.info.size.width,desc.info.size.width);
+               bink_dump_image(instance,scheduler,image,tag,image.info.props.is_depth?2:0);

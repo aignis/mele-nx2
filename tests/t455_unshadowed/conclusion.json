@@ -1,0 +1,14 @@
+{
+  "diagnostic_only": true,
+  "generic_fix": false,
+  "visual_gate_passed": false,
+  "white_mask_verified_gpu": true,
+  "scope": "Clear mask to white immediately before each draw35..40; John earlier lighting draws are outside the requested intervention.",
+  "formats": "rt0 Vulkan format122 B10G11R11_UFLOAT decoded to linear RGB; present format50 B8G8R8A8_SRGB decoded inverse sRGB for metrics; PNG BGRA swapped to RGB with A forced255.",
+  "result": "Both models remain dark with horizontal bands; shadow contributes modestly, but disabling it does not recover illumination. No production patch or Switch archive.",
+  "next_step": "Inspect later HDR/exposure/composition stages and material light inputs; do not infer a shadow comparator fix from this probe.",
+  "png_sha256": {
+    "female": "f5abf9b3645e273b4e01815ac30c4d6919358f44b2d0d1628ff78ecd659b07a3",
+    "male": "c57240652cb059afa4f014fc4aab25adae698abc92d8ca1a3ea32b5942a69b85"
+  }
+}
