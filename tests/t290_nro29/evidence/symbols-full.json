@@ -1,0 +1,5 @@
+{
+  "sha256": "f0b59736f04221f5ab966673d849a79966fd0e986f68ec84fba8c8f4c823bfea",
+  "bytes": 154225142,
+  "note": "Full nm output reproducible via validate.py; filtered symbols.log retains relevant diagnostics."
+}

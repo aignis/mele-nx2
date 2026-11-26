@@ -1,0 +1,8 @@
+{
+  "owner": "E2 T290",
+  "exclusive": true,
+  "pid": 27456,
+  "lock": "/home/icasula/qemu-bank.lock",
+  "sequential": true,
+  "initial_qemu_pids": []
+}

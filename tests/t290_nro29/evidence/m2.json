@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "command": [
+    "g++",
+    "-O2",
+    "-std=c++20",
+    "-I/home/icasula/e2-t290-nro29/runtime/switch/source",
+    "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+    "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+    "-I/home/icasula/e2-t290-nro29/renderer/switch_videocore/diagnostics",
+    "/home/icasula/e2-t290-nro29/tests/t290_nro29/m2.cpp",
+    "-o",
+    "/home/icasula/e2-t290-nro29/out/t290/m2-test"
+  ],
+  "success_snapshots": 0,
+  "oom_snapshots": 1,
+  "dedicated_oom_snapshots": 1,
+  "retry_unchanged": true,
+  "duplicate_session_reports": 0,
+  "scope": "Production M2 helper with injected VMA returns; exact generated buffer source checked."
+}

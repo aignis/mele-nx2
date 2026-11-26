@@ -3,7 +3,7 @@ import subprocess,json,hashlib,re
 R=Path(__file__).resolve().parents[2];E=Path(__file__).parent/'evidence';N='29-ME1-27-control-memory-1hz';B=R/'runtime/switch'/('build-'+N);elf=B/(N+'-nx2.elf');nro=R/'runtime/switch'/(N+'.nro');sdk='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def run(c,n):
- p=subprocess.run(list(map(str,c)),capture_output=True,text=True);(E/(n+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,(n,p.stderr);return p.stdout
+ p=subprocess.run(list(map(str,c)),capture_output=True,text=True);(E/(n+'.log')).write_text(('\n'.join(l for l in p.stdout.splitlines() if any(x in l for x in ['t196_','t272_','t290_','T249','T209','M2','__wrap_malloc','lift_memory_begin'])) if n=='symbols' else p.stdout)+p.stderr);assert p.returncode==0,(n,p.stderr);return p.stdout
 run(['python3',R/'scripts/check_nro.py',nro,elf],'check-nro');run(['python3',R/'scripts/t149_check_run_logs.py','--elf',elf],'run-link')
 run(['python3',R/'scripts/e2_audit_09_isa.py',elf,E/'isa.json'],'isa');(E/'isa-elf.sha256').write_text(sha(elf))
 a=json.loads((E/'isa.json').read_text());assert not a['prohibited'] and len(a['observed_sme_sve'])==25

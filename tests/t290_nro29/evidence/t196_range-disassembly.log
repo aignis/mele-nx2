@@ -1,0 +1,24 @@
+
+/home/icasula/e2-t290-nro29/runtime/switch/build-29-ME1-27-control-memory-1hz/29-ME1-27-control-memory-1hz-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a0baaa0 <t196_range>:
+ a0baaa0:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+ a0baaa4:	90012e80 	adrp	x0, c68a000 <_ZL6run_id>
+ a0baaa8:	910003fd 	mov	x29, sp
+ a0baaac:	91022000 	add	x0, x0, #0x88
+ a0baab0:	d2800021 	mov	x1, #0x1                   	// #1
+ a0baab4:	f8e10001 	ldaddal	x1, x1, [x0]
+ a0baab8:	91000421 	add	x1, x1, #0x1
+ a0baabc:	94141027 	bl	a5beb58 <__aarch64_read_tp>
+ a0baac0:	91408800 	add	x0, x0, #0x22, lsl #12
+ a0baac4:	91198000 	add	x0, x0, #0x660
+ a0baac8:	a8c17bfd 	ldp	x29, x30, [sp], #16
+ a0baacc:	f9000001 	str	x1, [x0]
+ a0baad0:	d65f03c0 	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

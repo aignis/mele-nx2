@@ -1,0 +1,13 @@
+{
+  "commands": [
+    "python3 tests/t290_nro29/build_library.py",
+    "python3 tests/t290_nro29/build.py",
+    "python3 tests/t290_nro29/test_sample.py",
+    "python3 tests/t290_nro29/test_m2.py",
+    "python3 tests/t290_nro29/build_host.py /home/icasula/e2-t290-nro29/out/t290/host",
+    "python3 tests/t290_nro29/qemu_first_flips.py --owner \"E2 T290\" --build /home/icasula/e2-t290-nro29/out/t290/host/build.json --out /home/icasula/e2-t290-nro29/out/t290/qemu --variant T290-control29 --seeds 101 --cpus 0,1,2,3,4,5 --native-threads --budget 900",
+    "python3 tests/t290_nro29/validate.py",
+    "python3 tests/t290_nro29/deliver.py"
+  ],
+  "note": "Build-host and QEMU output directories must be new; keep previous evidence. Shared exclusive reservation required."
+}

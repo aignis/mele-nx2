@@ -1,0 +1,3 @@
+{
+  "note": "Original runner called the elapsed metric ime_seconds although its explicit stop was FIRST_FLIPS. Evidence JSON and reproducible runner rename this key first_flips_seconds; raw process log remains unchanged; executed-runner.py preserves exact executed source and its recorded hash."
+}
