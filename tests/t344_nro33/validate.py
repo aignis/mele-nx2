@@ -29,7 +29,7 @@ for tok in ['64ull<<20', 'bind_epoch', 'Trigger=1536ull<<20', 'Pressure=1792ull<
     assert tok in drain_hdr, tok
 plat_src = (R / 'renderer/switch_videocore/platform.cpp').read_text()
 assert 't33_fatal("upstream_assert"' in plat_src
-diag_src = (R / 'renderer/switch_videocore/diagnostics/t196_buffer_diag.cpp').read_text()
+diag_src = (R / 'renderer/switch_videocore/diagnostics/t8_oom_diag.cpp').read_text()
 assert 't8-fatal.log' in diag_src and 'T33_SUBMIT' in diag_src
 
 run(['python3', R / 'scripts/check_nro.py', nro, elf], 'check-nro')
