@@ -23,6 +23,7 @@ for part in ['include','src']:
 backend=(ROOT/'renderer/switch_videocore/abi/backend.cpp').read_text().replace('__SWITCH__','T285_ARENA')
 backend=backend.replace('#include <switch.h>','')
 backend=backend.replace('!native_window || !width','!width')
+backend=backend.replace('(reinterpret_cast<uintptr_t>(guest_base)&0xffff)', '(reinterpret_cast<uintptr_t>(guest_base)&0xfff)')
 backend=backend.replace('props.deviceName.data(),unsigned(props.deviceType)', 'props.deviceName.data(),unsigned(props.deviceType)')
 backend=backend.replace('std::filesystem::create_directories("sdmc:/me1/t8-cache");','')
 backend=backend.replace('next->swapchain=std::make_unique<Vulkan::Swapchain>(*next->instance,next->window);','')

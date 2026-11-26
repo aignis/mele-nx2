@@ -30,8 +30,7 @@ env=['ME1_ENTRY=0x80','ME1_YIELD_QUOTA=4096','ME1_HLE_LIMIT=0','ME1_STOP_AT_PLAC
 icds=list((sysroot/'usr/share/vulkan/icd.d').glob('*lvp*'));assert len(icds)==1,icds
 env=[x.split('=',1)[0]+'='+str(icds[0]) if x.startswith(('VK_DRIVER_FILES=','VK_ICD_FILENAMES=')) else x for x in env]
 if args.smoke:env.append('T285_SMOKE=1')
-port=12885
-cmd=['qemu-aarch64-static','-cpu','neoverse-n2','-L',str(sysroot),'-g',str(port)]
+cmd=['qemu-aarch64-static','-cpu','neoverse-n2','-L',str(sysroot)]
 for e in env:cmd+=['-E',e]
 cmd.append(str(binary))
 def limit_child():resource.setrlimit(resource.RLIMIT_AS,(LIMIT,LIMIT));resource.setrlimit(resource.RLIMIT_CORE,(0,0))
@@ -41,20 +40,20 @@ def snapshot(label):
   try:(out/(label+'-'+name)).write_bytes((Path('/proc')/str(proc.pid)/name).read_bytes())
   except OSError:pass
  with (out/'samples.jsonl').open('a') as f:f.write(json.dumps(data)+'\n')
+binary_hash=hashlib.file_digest(binary.open('rb'),'sha256').hexdigest()
 start=time.monotonic();reason=None;proc=None
 try:
  with (out/'qemu.log').open('wb') as log:
   proc=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,cwd=out,preexec_fn=limit_child,start_new_session=True)
-  (out/'command.json').write_text(json.dumps(dict(command=cmd,pid=proc.pid,host=platform.node(),limit_bytes=LIMIT,binary_sha256=hashlib.file_digest(binary.open('rb'),'sha256').hexdigest()),indent=2))
-  connected=False
+  (out/'command.json').write_text(json.dumps(dict(command=cmd,pid=proc.pid,host=platform.node(),limit_bytes=LIMIT,binary_sha256=binary_hash),indent=2))
+  # Observe QEMU immediately after exec, without a debugger changing signal delivery.
   for _ in range(100):
    if proc.poll() is not None:break
    try:
-    connection=socket.create_connection(('127.0.0.1',port),timeout=.2);connected=True;break
-   except OSError:time.sleep(.1)
-  if connected:
-   snapshot('initial-qemu-before-guest')
-   connection.sendall(b'$c#63');connection.close()
+    if (Path('/proc')/str(proc.pid)/'exe').resolve().name.startswith('qemu-'):
+     snapshot('initial-qemu-after-exec');break
+   except OSError:pass
+   time.sleep(.001)
   pos=0;tail=b'';last=time.monotonic();seen=set();first_failure=None
   while proc.poll() is None:
    time.sleep(.5);now=time.monotonic()
@@ -75,10 +74,13 @@ try:
    except subprocess.TimeoutExpired:os.killpg(proc.pid,signal.SIGKILL);proc.wait()
   # Fast loader/QEMU failures can terminate between polls; inspect the final bytes too.
   final=(out/'qemu.log').read_text(errors='replace')
+  for tag in ['HOST_ARENA_MAP','T285_DEVICE','T285_SUBMIT_OK','T257_MARK','T267_POST_VIDEO','T257_DONE']:
+   if tag in final:seen.add(tag)
   if first_failure is None:
    for line in final.splitlines():
     if ('T285_VK_ALLOC_END' in line and 'rc=0 ' not in line) or any(t in line for t in ['HOST_BLOCK_FAULT','Cannot allocate memory','failed to allocate','qemu: uncaught','Could not open','error while loading shared libraries','std::bad_alloc','Could not reserve','Unable to allocate']):
      first_failure=line;(out/'first-failure.txt').write_text(line+'\n');break
+  if first_failure is None and proc.returncode<0:first_failure='PROCESS_SIGNAL '+signal.Signals(-proc.returncode).name
   reason=reason or 'EXIT'
   (out/'result.json').write_text(json.dumps(dict(reason=reason,rc=proc.returncode,elapsed=time.monotonic()-start,first_failure=first_failure,markers=sorted(seen)),indent=2))
   print((out/'result.json').read_text(),flush=True)
