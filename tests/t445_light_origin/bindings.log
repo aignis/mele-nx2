@@ -1,0 +1,66 @@
+T445_CS hash=b530d533 special=0 write=0 addr=50c4fe80 size=1152
+T445_CS hash=b530d533 special=0 write=1 addr=7b810000 size=196608
+T445_CS hash=b530d533 special=0 write=0 addr=50c50300 size=1152
+T445_CS hash=b530d533 special=0 write=1 addr=7b5d0000 size=2359296
+T445_CS hash=d0b46c74 special=0 write=0 addr=50c5a700 size=1152
+T445_CS hash=d0b46c74 special=0 write=0 addr=7cb68000 size=8355840
+T445_CS hash=d0b46c74 special=0 write=1 addr=7c370000 size=8355840
+T445_CS hash=d0b46c74 special=0 write=0 addr=50c5ab80 size=1152
+T445_CS hash=d0b46c74 special=0 write=0 addr=7acd0000 size=9437184
+T445_CS hash=d0b46c74 special=0 write=1 addr=7a3d0000 size=9437184
+T445_CS hash=b530d533 special=0 write=0 addr=50c66680 size=1152
+T445_CS hash=b530d533 special=0 write=1 addr=7b5d0000 size=2359296
+T409_BUFFER draw=35 shader=47cf97ed slot=0 guest=50c678c0 bytes=352
+T409_BUFFER draw=35 shader=47cf97ed slot=1 guest=50c67a40 bytes=48
+T409_BUFFER draw=35 shader=3ba48451 slot=0 guest=50c66cc0 bytes=3072
+T409_BUFFER draw=35 shader=3ba48451 slot=1 guest=50c66b00 bytes=304
+T409_BUFFER draw=35 shader=3ba48451 slot=2 guest=50c66c40 bytes=96
+T442_IMAGE draw=35 shader=47cf97ed addr=bac77c00 fmt=39 num=0 raw=00bac77c,02700000,71ffc7ff,96db022c,00ffe000,00000000,00000000,00000000,
+T442_IMAGE draw=35 shader=47cf97ed addr=5be45800 fmt=35 num=9 raw=005be458,26300000,701fc07f,b6d70fac,000fe000,0000a000,00000000,00000000,
+T442_IMAGE draw=35 shader=47cf97ed addr=ba074400 fmt=37 num=9 raw=00ba0744,26500000,71ffc7ff,96db0fac,00ffe000,00000000,00000000,00000000,
+T442_IMAGE draw=35 shader=47cf97ed addr=ba721400 fmt=37 num=9 raw=00ba7214,26500000,71ffc7ff,96db0fac,00ffe000,00000000,00000000,00000000,
+T442_IMAGE draw=35 shader=47cf97ed addr=7d9b0000 fmt=10 num=0 raw=007d9b00,00a00000,710dc77f,90e00f2e,00efe000,00000000,00000000,00000000,
+T445_CS hash=b530d533 special=0 write=0 addr=50c7c380 size=1152
+T445_CS hash=b530d533 special=0 write=1 addr=7b5d0000 size=2359296
+T445_CS hash=9ff8f97b special=0 write=0 addr=50c81ac0 size=1152
+T445_CS hash=9ff8f97b special=0 write=0 addr=50c81f40 size=128
+T445_CS hash=9ff8f97b special=0 write=0 addr=50c81fc0 size=1152
+T445_CS hash=9ff8f97b special=0 write=0 addr=50c82440 size=128
+T445_CS hash=e90fe1fe special=0 write=0 addr=50c824c0 size=1152
+T445_CS hash=e90fe1fe special=0 write=0 addr=50c82940 size=128
+T445_CS hash=e90fe1fe special=0 write=0 addr=50c829c0 size=1152
+T445_CS hash=e90fe1fe special=0 write=0 addr=50c82e40 size=128
+T445_CS hash=cddb95e0 special=0 write=0 addr=50c82ec0 size=1152
+T445_CS hash=cddb95e0 special=0 write=0 addr=50c83340 size=128
+T445_CS hash=d0b46c74 special=0 write=0 addr=50c89700 size=1152
+T445_CS hash=d0b46c74 special=0 write=0 addr=7acd0000 size=9437184
+T445_CS hash=d0b46c74 special=0 write=1 addr=7a3d0000 size=9437184
+T445_CS hash=d0b46c74 special=0 write=0 addr=50c8ab00 size=1152
+T445_CS hash=d0b46c74 special=0 write=0 addr=7acd0000 size=9437184
+T445_CS hash=d0b46c74 special=0 write=1 addr=7a3d0000 size=9437184
+T445_CS hash=b530d533 special=0 write=0 addr=50c8af80 size=1152
+T445_CS hash=b530d533 special=0 write=1 addr=7b810000 size=196608
+T445_CS hash=b530d533 special=0 write=0 addr=50c8b400 size=1152
+T445_CS hash=b530d533 special=0 write=1 addr=7b5d0000 size=2359296
+T445_CS hash=d0b46c74 special=0 write=0 addr=50c8b880 size=1152
+T445_CS hash=d0b46c74 special=0 write=0 addr=7cb68000 size=8355840
+T445_CS hash=d0b46c74 special=0 write=1 addr=7c370000 size=8355840
+T445_CS hash=d0b46c74 special=0 write=0 addr=50c8c840 size=1152
+T445_CS hash=d0b46c74 special=0 write=0 addr=7e580000 size=1310720
+T445_CS hash=d0b46c74 special=0 write=1 addr=7e440000 size=1310720
+T445_CS hash=d0b46c74 special=0 write=0 addr=50c8cf80 size=1152
+T445_CS hash=d0b46c74 special=0 write=0 addr=7e580000 size=1310720
+T445_CS hash=d0b46c74 special=0 write=1 addr=7e440000 size=1310720
+T445_CS hash=d0b46c74 special=0 write=0 addr=50c8d6c0 size=1152
+T445_CS hash=d0b46c74 special=0 write=0 addr=7e580000 size=1310720
+T445_CS hash=d0b46c74 special=0 write=1 addr=7e440000 size=1310720
+T445_CS hash=9dd52a7e special=0 write=0 addr=50c8de40 size=1152
+T445_CS hash=9dd52a7e special=0 write=1 addr=81b55000 size=8388608
+T445_CS hash=9dd52a7e special=0 write=1 addr=82355000 size=8388608
+T445_CS hash=9dd52a7e special=1 write=1 addr=1 size=0
+T445_CS hash=dff1ab4 special=0 write=1 addr=81b55000 size=8388608
+T445_CS hash=dff1ab4 special=0 write=1 addr=82355000 size=8388608
+T445_CS hash=dff1ab4 special=0 write=1 addr=5aeec040 size=24
+T445_CS hash=dff1ab4 special=1 write=1 addr=81b55000 size=8388608
+T445_CS hash=b530d533 special=0 write=0 addr=50c91500 size=1152
+T445_CS hash=b530d533 special=0 write=1 addr=7b5d0000 size=2359296
