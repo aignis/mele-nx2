@@ -14,6 +14,9 @@ extern "C" void t33_fatal(const char*,int32_t);
 
 #include "video_core/renderer_vulkan/vk_instance.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
+#if ME1_HOST_IMPORT_BUFFERS
+#include "t351_host_import.h"
+#endif
 #include "t249_oom_retry.h"
 #include "t32_drain.h"
 
@@ -204,7 +207,13 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 
 
     t33_submit(signal_value,T32::in_drain);
+#if ME1_HOST_IMPORT_BUFFERS
+    ASSERT_MSG(T351::FlushPending(),"host arena batch flush failed");
+#endif
     auto submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence);
+#if ME1_HOST_IMPORT_BUFFERS
+    if (submit_result == vk::Result::eSuccess) T351::Submitted();
+#endif
     if (submit_result == vk::Result::eErrorDeviceLost) t33_fatal("vkQueueSubmit",static_cast<int32_t>(submit_result));
     ASSERT_MSG(submit_result != vk::Result::eErrorDeviceLost, "Device lost during submit");
 
@@ -413,6 +422,9 @@ void DynamicState::Commit(const Instance& instance, const vk::CommandBuffer& cmd
 #include "imgui/renderer/texture_manager.h"
 #include "video_core/renderer_vulkan/vk_instance.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
+#if ME1_HOST_IMPORT_BUFFERS
+#include "t351_host_import.h"
+#endif
 
 namespace Vulkan {
 
@@ -597,7 +609,13 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     };
 
     ImGui::Core::TextureManager::Submit();
+#if ME1_HOST_IMPORT_BUFFERS
+    ASSERT_MSG(T351::FlushPending(),"host arena batch flush failed");
+#endif
     auto submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence);
+#if ME1_HOST_IMPORT_BUFFERS
+    if (submit_result == vk::Result::eSuccess) T351::Submitted();
+#endif
     ASSERT_MSG(submit_result != vk::Result::eErrorDeviceLost, "Device lost during submit");
 
     master_semaphore.Refresh();

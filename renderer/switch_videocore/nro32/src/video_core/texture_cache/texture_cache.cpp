@@ -23,6 +23,9 @@
 #include "t292_budget.h"
 #include "t31_metrics.h"
 #include "t32_drain.h"
+#if ME1_HOST_IMPORT_BUFFERS
+#include "t351_host_import.h"
+#endif
 namespace VideoCore {
 
 static constexpr u64 PageShift = 12;
@@ -41,9 +44,15 @@ TextureCache::TextureCache(const Vulkan::Instance& instance_, Vulkan::Scheduler&
     pressure_gc_samplers = max_samplers * 7 / 8;
     critical_gc_samplers = max_samplers * 15 / 16;
 
+#ifdef __SWITCH__
+    trigger_gc_memory = 2600ULL * 1024 * 1024;
+    pressure_gc_memory = 2850ULL * 1024 * 1024;
+    critical_gc_memory = 3100ULL * 1024 * 1024;
+#else
     trigger_gc_memory = T292_BUDGET_MIB ? T292::Budget()/2 : T32::Trigger;
     pressure_gc_memory = T292_BUDGET_MIB ? T292::Budget()*7/10 : T32::Pressure;
     critical_gc_memory = T292_BUDGET_MIB ? T292::Budget()*85/100 : T32::Critical;
+#endif
 }
 
 TextureCache::~TextureCache() = default;
@@ -800,6 +809,11 @@ void TextureCache::RefreshImage(Image& image) {
         });
     }
 
+#if ME1_HOST_IMPORT_BUFFERS
+    if (in_buffer->Handle() == vk::Buffer{T351::imported.buffer}) {
+        ASSERT_MSG(T351::QueueFlush(in_offset,image.info.guest_size),"host image flush failed");
+    }
+#endif
     const auto [buffer, offset] =
         tile_manager.DetileImage(in_buffer->Handle(), in_offset, image.info);
     for (auto& copy : image_copies) {
@@ -1160,6 +1174,9 @@ void TextureCache::DeleteImage(ImageId image_id) {
 #include "t292_budget.h"
 #include "t31_metrics.h"
 #include "t32_drain.h"
+#if ME1_HOST_IMPORT_BUFFERS
+#include "t351_host_import.h"
+#endif
 namespace VideoCore {
 
 static constexpr u64 PageShift = 12;
@@ -1178,9 +1195,15 @@ TextureCache::TextureCache(const Vulkan::Instance& instance_, Vulkan::Scheduler&
     pressure_gc_samplers = max_samplers * 7 / 8;
     critical_gc_samplers = max_samplers * 15 / 16;
 
+#ifdef __SWITCH__
+    trigger_gc_memory = 2600ULL * 1024 * 1024;
+    pressure_gc_memory = 2850ULL * 1024 * 1024;
+    critical_gc_memory = 3100ULL * 1024 * 1024;
+#else
     trigger_gc_memory = T292_BUDGET_MIB ? T292::Budget()/2 : T32::Trigger;
     pressure_gc_memory = T292_BUDGET_MIB ? T292::Budget()*7/10 : T32::Pressure;
     critical_gc_memory = T292_BUDGET_MIB ? T292::Budget()*85/100 : T32::Critical;
+#endif
 }
 
 TextureCache::~TextureCache() = default;
@@ -1937,6 +1960,11 @@ void TextureCache::RefreshImage(Image& image) {
         });
     }
 
+#if ME1_HOST_IMPORT_BUFFERS
+    if (in_buffer->Handle() == vk::Buffer{T351::imported.buffer}) {
+        ASSERT_MSG(T351::QueueFlush(in_offset,image.info.guest_size),"host image flush failed");
+    }
+#endif
     const auto [buffer, offset] =
         tile_manager.DetileImage(in_buffer->Handle(), in_offset, image.info);
     for (auto& copy : image_copies) {

@@ -98,7 +98,12 @@ void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
 void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size)) {
+        ++T376::read_memory_calls;
         liverpool->SendCommand<true>([this,device_addr,size,is_write] {
+            if (!gpu_modified_ranges.Intersects(device_addr,size)) {
+                if(is_write) memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                return;
+            }
             scheduler.EndRendering();
             vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,.srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer{T351::imported.buffer},.offset=device_addr-imported_bias,.size=size};
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
@@ -465,7 +470,18 @@ std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, b
 
 std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 size) {
 #if ME1_HOST_IMPORT_BUFFERS
-    if(imported_range(this,gpu_addr,size))return ObtainBuffer(gpu_addr,size,false,false);
+    if(imported_range(this,gpu_addr,size)) {
+        const u64 offset = gpu_addr-imported_bias;
+        ASSERT_MSG(T351::QueueFlush(offset,size),"host image flush queue failed");
+        if (!T351::NeedsStaging(offset,instance.StorageMinAlignment())) return ObtainBuffer(gpu_addr,size,false,false);
+        ASSERT_MSG(size <= StagingBufferSize,"unaligned image exceeds staging buffer");
+        if (gpu_modified_ranges.Intersects(gpu_addr,size)) ReadMemory(gpu_addr,size);
+        const auto [data, staged_offset] = staging_buffer.Map(size, instance.StorageMinAlignment());
+        ASSERT_MSG(data != nullptr,"unaligned image staging allocation failed");
+        memory->CopySparseMemory(gpu_addr,data,size);
+        staging_buffer.Commit();
+        return {&staging_buffer,static_cast<u32>(staged_offset)};
+    }
 #endif
     // Check if any buffer contains the full requested range.
     const BufferId buffer_id = page_table[gpu_addr >> CACHING_PAGEBITS].buffer_id;
@@ -744,9 +760,8 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                                     bool is_texel_buffer) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
-        if(dirty_scanner)dirty_scanner->Scan(device_addr,size);
-        memory_tracker->ForEachUploadRange(device_addr,size,is_written,
-          [&](u64 a,u64 n){ASSERT_MSG(T351::Sync(a-imported_bias,n,true),"host arena flush failed");},[]{});
+        ASSERT_MSG(T351::QueueFlush(device_addr-imported_bias,size),"host arena flush failed");
+        memory_tracker->ForEachUploadRange(device_addr,size,is_written,[](u64,u64){},[]{});
         if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);
         return false;
     }
@@ -1158,7 +1173,12 @@ void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
 void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size)) {
+        ++T376::read_memory_calls;
         liverpool->SendCommand<true>([this,device_addr,size,is_write] {
+            if (!gpu_modified_ranges.Intersects(device_addr,size)) {
+                if(is_write) memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+                return;
+            }
             scheduler.EndRendering();
             vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,.srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer{T351::imported.buffer},.offset=device_addr-imported_bias,.size=size};
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
@@ -1522,7 +1542,18 @@ std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, b
 
 std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 size) {
 #if ME1_HOST_IMPORT_BUFFERS
-    if(imported_range(this,gpu_addr,size))return ObtainBuffer(gpu_addr,size,false,false);
+    if(imported_range(this,gpu_addr,size)) {
+        const u64 offset = gpu_addr-imported_bias;
+        ASSERT_MSG(T351::QueueFlush(offset,size),"host image flush queue failed");
+        if (!T351::NeedsStaging(offset,instance.StorageMinAlignment())) return ObtainBuffer(gpu_addr,size,false,false);
+        ASSERT_MSG(size <= StagingBufferSize,"unaligned image exceeds staging buffer");
+        if (gpu_modified_ranges.Intersects(gpu_addr,size)) ReadMemory(gpu_addr,size);
+        const auto [data, staged_offset] = staging_buffer.Map(size, instance.StorageMinAlignment());
+        ASSERT_MSG(data != nullptr,"unaligned image staging allocation failed");
+        memory->CopySparseMemory(gpu_addr,data,size);
+        staging_buffer.Commit();
+        return {&staging_buffer,static_cast<u32>(staged_offset)};
+    }
 #endif
     // Check if any buffer contains the full requested range.
     const BufferId buffer_id = page_table[gpu_addr >> CACHING_PAGEBITS].buffer_id;
@@ -1777,9 +1808,8 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                                     bool is_texel_buffer) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
-        if(dirty_scanner)dirty_scanner->Scan(device_addr,size);
-        memory_tracker->ForEachUploadRange(device_addr,size,is_written,
-          [&](u64 a,u64 n){ASSERT_MSG(T351::Sync(a-imported_bias,n,true),"host arena flush failed");},[]{});
+        ASSERT_MSG(T351::QueueFlush(device_addr-imported_bias,size),"host arena flush failed");
+        memory_tracker->ForEachUploadRange(device_addr,size,is_written,[](u64,u64){},[]{});
         if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);
         return false;
     }
