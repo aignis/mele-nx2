@@ -4,7 +4,10 @@
 #include "t249_oom_retry.h"
 #include "t209_growth.h"
 #include "../../../runtime/switch/source/lift_session.h"
+#include <cstring>
 #include <atomic>
+#include "t31_metrics.h"
+#include <vk_mem_alloc.h>
 #include <cstdio>
 #include <fcntl.h>
 #include <unistd.h>
@@ -165,10 +168,19 @@ extern "C" void t290_memory_sample(uint64_t tick_ms) {
  if(alloc && fn) { vma_block_bytes=fn(alloc); vma_valid=1; }
  uint64_t budget=effective_budget_bytes.load(std::memory_order_relaxed);
  uint64_t evicted=gc_evicted_bytes.load(std::memory_order_relaxed);
- char fields[896];snprintf(fields,sizeof fields,
+ char fields[1700];snprintf(fields,sizeof fields,
  "tick_ms=%llu process_total_rc=%u process_used_rc=%u process_available_valid=%u process_total=%llu process_used=%llu process_available=%llu driver_live=%llu driver_peak=%llu returned_to_driver=%llu tracking_errors=%llu vma_block_bytes_valid=%u vma_block_bytes=%llu effective_budget_bytes=%llu gc_evicted_bytes=%llu",
  (unsigned long long)tick_ms,tr,ur,unsigned(!tr&&!ur&&total>=used),(unsigned long long)total,(unsigned long long)used,(unsigned long long)(!tr&&!ur&&total>=used?total-used:0),
  (unsigned long long)driver.live,(unsigned long long)driver.peak,(unsigned long long)driver.returned,(unsigned long long)driver.errors,
  vma_valid,(unsigned long long)vma_block_bytes,(unsigned long long)budget,(unsigned long long)evicted);
+
+ auto n=strlen(fields);
+ snprintf(fields+n,sizeof(fields)-n,
+ " type0_used=%llu type0_blocks=%u type0_block_bytes=%llu type1_used=%llu type1_blocks=%u type1_block_bytes=%llu type2_used=%llu type2_blocks=%u type2_block_bytes=%llu tex_registered=%llu tex_visited=%llu tex_skipped=%llu tex_evicted=%llu staging_peak=%llu device_peak=%llu va_peak=%llu staging_fallbacks=%llu",
+ (unsigned long long)T31::type_used[0].load(),unsigned(T31::type_blocks[0].load()),(unsigned long long)T31::type_block_bytes[0].load(),
+ (unsigned long long)T31::type_used[1].load(),unsigned(T31::type_blocks[1].load()),(unsigned long long)T31::type_block_bytes[1].load(),
+ (unsigned long long)T31::type_used[2].load(),unsigned(T31::type_blocks[2].load()),(unsigned long long)T31::type_block_bytes[2].load(),
+ (unsigned long long)T31::registered.load(),(unsigned long long)T31::visited.load(),(unsigned long long)T31::skipped.load(),(unsigned long long)T31::evicted.load(),
+ (unsigned long long)T31::staging_peak.load(),(unsigned long long)T31::device_peak.load(),(unsigned long long)T31::va_peak.load(),(unsigned long long)T31::fallback.load());
  record("memory_sample",fields,true);
 }
