@@ -1,0 +1,29 @@
+--- t442/rasterizer.cpp
++++ t450/rasterizer.cpp
+@@ -282,6 +282,9 @@
+     }
+     {char tag[80];std::snprintf(tag,sizeof(tag),"draw-%04u-push.bin",dn);std::ofstream f(tag,std::ios::binary);f.write((const char*)&push_data,sizeof(push_data));}
+     const auto state = BeginRendering(pipeline);
++    if(dn==35 && db_desc.first){scheduler.EndRendering();bink_dump_image(instance,scheduler,texture_cache.GetImage(db_desc.first),"before-draw35-stencil",1);}
++
++
+ 
+     buffer_cache.BindVertexBuffers(*pipeline, buffer_barriers);
+     if (is_indexed) {
+@@ -335,6 +338,7 @@
+         return;
+     }
+     const auto state = BeginRendering(pipeline);
++
+ 
+     buffer_cache.BindVertexBuffers(*pipeline, buffer_barriers);
+     if (is_indexed) {
+@@ -764,7 +768,7 @@
+                                           vk::PipelineStageFlagBits2::eAllCommands)) {
+                 buffer_barriers.emplace_back(*barrier);
+             }
+-            if (desc.is_written && desc.is_formatted) {
++            if (desc.is_written) {
+                 texture_cache.InvalidateMemoryFromGPU(vsharp.base_address, size);
+             }
+         }
