@@ -1443,5 +1443,53 @@
     "python3 tests/t257_arena_pages/run.py game BUILD OUT --menu --wait-bank",
     "python3 tests/t257_arena_pages/run.py replay OUT 5746 REPLAY"
   ],
-  "nro": "Only runtime/host census and host bench script changed; NRO arena and sources unchanged."
+  "nro": "Only runtime/host census and host bench script changed; NRO arena and sources unchanged.",
+  "submitflip_probe": {
+    "directory": "/home/icasula/e1-t265-work/replay-submitflip-55c2",
+    "command": {
+      "argv": [
+        "xvfb-run",
+        "-a",
+        "/home/icasula/e3-t171-bank/replay",
+        "/home/icasula/e1-t265-work/replay-submitflip-55c2/manifest.json",
+        "0x55c20000"
+      ],
+      "cwd": "/home/icasula/e1-t265-work/replay-submitflip-55c2",
+      "environment": {
+        "ME1_T8_CACHE_DIR": "/home/icasula/e3-t264-evidence/shader-cache",
+        "VK_DRIVER_FILES": "/usr/share/vulkan/icd.d/lvp_icd.json",
+        "LP_NUM_THREADS": "1",
+        "SDL_AUDIO_DRIVER": "dummy",
+        "SDL_VIDEODRIVER": "x11",
+        "XDG_DATA_HOME": "/home/icasula/e1-t265-work/replay-submitflip-55c2/userdata"
+      },
+      "replay_sha256": "e268ea5e307ea6198d81ae4a2b798b083a9abf65c918fe248529a787374847c9"
+    },
+    "result": {
+      "rc": 0,
+      "files": {
+        "present-1.json": "496d7defd80dbc16836a00830cae4c268f610c710742e5d7ef734a55ca20f50e",
+        "present-1.png": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e",
+        "present-1.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09",
+        "present-0.json": "496d7defd80dbc16836a00830cae4c268f610c710742e5d7ef734a55ca20f50e",
+        "present-2.png": "99ee16370b136156215c24ac7182f4747f0ddb37d4224bceb6919476568f3d6e",
+        "present-2.rgba": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09",
+        "present-2.json": "496d7defd80dbc16836a00830cae4c268f610c710742e5d7ef734a55ca20f50e",
+        "present-0.png": "46179c19d9f6b9fd82c1d263ffc0c06600cc9a68737dc8fe13039ecedc165d90",
+        "present-0.rgba": "788ae0147bdf979a6575938ca2d7d4403788588f7be2010f03776c968fd1ab49"
+      }
+    },
+    "visual": "present-0 full PNG is black; does not establish visible menu on SubmitFlip surface",
+    "trace": [
+      "T8_DRAIN_IMAGE op=present image_id=42 uid=41 guest=55c20000 src_fmt=43 out_fmt=50 image=7f91385409e0 cmdbuf=56360ada1b80",
+      "T8B_ABI present result=0",
+      "T8_DRAIN_IMAGE op=present image_id=42 uid=41 guest=55c20000 src_fmt=43 out_fmt=50 image=7f91385409e0 cmdbuf=56360ad9d470",
+      "T8B_ABI present result=0",
+      "T8_DRAIN_IMAGE op=present image_id=42 uid=41 guest=55c20000 src_fmt=43 out_fmt=50 image=7f91385409e0 cmdbuf=56360ad9ec20",
+      "T8B_ABI present result=0",
+      "T171_CACHE hit=260 absent=0 identity=0 size=0 io_error=0 read_bytes=1454332 write_ok=1 write_failed=0"
+    ],
+    "conclusion": "Final CB_COLOR0_BASE 0x56420000 and SubmitFlip 0x55c20000 are different surfaces. Isolated capture replay at SubmitFlip address lacks visible content; preceding frame sequence may be required, not tested. Guest route not repeated."
+  },
+  "investigator_contrast": "Investigator provisionally identifies menu on initial 0x56420000 surface; this does not establish actual presentation. Logo/planet measurement remains pending."
 }
