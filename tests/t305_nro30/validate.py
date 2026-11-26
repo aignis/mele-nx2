@@ -21,14 +21,15 @@ def run(c, n):
 
 run(['python3', R / 'scripts/check_nro.py', nro, elf], 'check-nro')
 run(['python3', R / 'scripts/t149_check_run_logs.py', '--elf', elf], 'run-link')
-run(['python3', R / 'scripts/e2_audit_09_isa.py', elf, E / 'isa.json'], 'isa')
-(E / 'isa-elf.sha256').write_text(sha(elf) + '\n')
+if not ((E / 'isa.json').exists() and (E / 'isa-elf.sha256').exists() and (E / 'isa-elf.sha256').read_text().strip() == sha(elf)):
+    run(['python3', R / 'scripts/e2_audit_09_isa.py', elf, E / 'isa.json'], 'isa')
+    (E / 'isa-elf.sha256').write_text(sha(elf) + '\n')
 a = json.loads((E / 'isa.json').read_text())
 assert not a['prohibited'] and len(a['observed_sme_sve']) == 25, (len(a['prohibited']), len(a['observed_sme_sve']))
 
 nm = run([sdk + 'nm', '--defined-only', elf], 'symbols')
 raw = elf.read_bytes()
-for sym in ['t290_memory_sample', 't272_mark', 't305_vma_register', 't305_gc_record_evicted', 't305_budget_register']:
+for sym in ['t290_memory_sample', 't272_mark', 't305_vma_block_bytes_cb', 't305_gc_record_evicted', 't305_budget_register']:
     assert sym in nm, sym
 assert 'lift_memory_begin' not in nm and '__wrap_malloc' not in nm
 

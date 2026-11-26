@@ -1,0 +1,24 @@
+
+/home/icasula/e2-t305-nro30/runtime/switch/build-30-ME1-29-budget-gc/30-ME1-29-budget-gc-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a0bbac0 <t196_range>:
+ a0bbac0:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+ a0bbac4:	90012e80 	adrp	x0, c68b000 <_ZL5stats+0xc20>
+ a0bbac8:	910003fd 	mov	x29, sp
+ a0bbacc:	91040000 	add	x0, x0, #0x100
+ a0bbad0:	d2800021 	mov	x1, #0x1                   	// #1
+ a0bbad4:	f8e10001 	ldaddal	x1, x1, [x0]
+ a0bbad8:	91000421 	add	x1, x1, #0x1
+ a0bbadc:	9414101f 	bl	a5bfb58 <__aarch64_read_tp>
+ a0bbae0:	91408800 	add	x0, x0, #0x22, lsl #12
+ a0bbae4:	91198000 	add	x0, x0, #0x660
+ a0bbae8:	a8c17bfd 	ldp	x29, x30, [sp], #16
+ a0bbaec:	f9000001 	str	x1, [x0]
+ a0bbaf0:	d65f03c0 	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

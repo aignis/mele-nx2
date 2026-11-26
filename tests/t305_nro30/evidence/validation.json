@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "build": "ac4ca551bc304fea87bdcbcdfdca152d",
+  "nro_sha256": "6b0655136ea8b8f8b3cdc8f8061ca5436f5e5e94265ce08034d72766f9c08860",
+  "elf_sha256": "649541ee3ba623f4f12c56b89059e8264c5355d4790e2914696feb9a4f435af5",
+  "library_sha256": "50fa0198426271ac8116579aeed79079890a75c636c22fea61c84d70469a2e90",
+  "isa_prohibited": 0,
+  "isa_observed_sme_sve": 25,
+  "coverage": "check_nro; run paths; ISA 0/25; sampler linked; T304 lazy trace_fd + VMA/budget/GC fields; T292 budget+GC linked; T276 absent; range/lifetime no formatting or writes; exact27 plus four archive members"
+}
