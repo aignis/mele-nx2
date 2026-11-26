@@ -115,7 +115,7 @@ VkResult CreateWithRetry(Scheduler* scheduler, VmaAllocator allocator, uint64_t 
     young = Epoch();
     r.flushed = bind_epoch != Epoch();
     // Retirements of the current tick become visible only after submission.
-    r.target = r.cpu_before ? r.cpu_before - 1 : 0;
+    r.target = r.flushed ? r.cpu_before : r.cpu_before - 1;
     if (r.flushed) {
         T272::Stage("before_flush","submit_pending",uintptr_t(scheduler),0,r.target);
         scheduler->Flush();

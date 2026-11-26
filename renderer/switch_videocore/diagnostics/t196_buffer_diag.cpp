@@ -7,6 +7,7 @@
 #include <cstring>
 #include <atomic>
 #include "t31_metrics.h"
+#include "t32_drain.h"
 #include <vk_mem_alloc.h>
 #include <cstdio>
 #include <fcntl.h>
@@ -182,5 +183,10 @@ extern "C" void t290_memory_sample(uint64_t tick_ms) {
  (unsigned long long)T31::type_used[2].load(),unsigned(T31::type_blocks[2].load()),(unsigned long long)T31::type_block_bytes[2].load(),
  (unsigned long long)T31::registered.load(),(unsigned long long)T31::visited.load(),(unsigned long long)T31::skipped.load(),(unsigned long long)T31::evicted.load(),
  (unsigned long long)T31::staging_peak.load(),(unsigned long long)T31::device_peak.load(),(unsigned long long)T31::va_peak.load(),(unsigned long long)T31::fallback.load());
+ auto extra=strlen(fields);
+ snprintf(fields+extra,sizeof(fields)-extra," preventive_drains=%llu preventive_freed=%llu preventive_waits=%llu tex_image_bytes=%llu",
+ (unsigned long long)T32::drains.load(),(unsigned long long)T32::freed.load(),(unsigned long long)T32::waits.load(),(unsigned long long)T32::image_bytes.load());
  record("memory_sample",fields,true);
 }
+
+extern "C" uint64_t t32_pending_bytes(void) { return pending.load(); }
