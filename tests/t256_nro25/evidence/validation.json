@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "build": "c441090ed50f40bbb4ac34e1705ebdc4",
+  "changed_members": [
+    "src__video_core__buffer_cache__buffer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_instance.cpp.o"
+  ],
+  "library_sha256": "9a4855649fe9d0fb59431b39e442fac9ae7d246e0b7ab96b62d2436b427d496e",
+  "qemu": "AArch64 Linux short session + real M2 helper with injected VMA outcomes/statistics; not Horizon or game boot"
+}

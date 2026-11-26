@@ -1,0 +1,7 @@
+000000000009ffe0 t _GLOBAL__sub_D_t196_init
+00000000000a3860 t _GLOBAL__sub_I_t196_init
+000000000a0ba4a0 T t196_init
+000000000a0ba640 T t196_lifetime
+000000000a0ba580 T t196_range
+000000000a0ba0a0 t t196_vma_end.part.0
+000000000a0ba560 T t196_wrap_allocate

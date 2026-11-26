@@ -1,0 +1,375 @@
+{
+  "scope": "native Vulkan lavapipe, T209 overlap with growth disabled (19 policy); GPU copy/fill/revisit; no NVK claim",
+  "cases": {
+    "burst": {
+      "0": {
+        "adaptive": 0,
+        "steps": 1,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 67108864,
+        "island": 1,
+        "peak": 2211840,
+        "reserves": 3,
+        "fusions": 2,
+        "copied": 65536,
+        "anticipation": 2097152,
+        "pressured": 0,
+        "failed_step": -1,
+        "contents": 1,
+        "driver_calls": 3,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 2211840,
+            "idle_peak": 0
+          }
+        ]
+      },
+      "1": {
+        "adaptive": 0,
+        "steps": 1,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 67108864,
+        "island": 1,
+        "peak": 9437184,
+        "reserves": 3,
+        "fusions": 2,
+        "copied": 65536,
+        "anticipation": 2097152,
+        "pressured": 0,
+        "failed_step": -1,
+        "contents": 1,
+        "driver_calls": 2,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 9437184,
+            "idle_peak": 7225344
+          }
+        ]
+      },
+      "2": {
+        "adaptive": 1,
+        "steps": 1,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 67108864,
+        "island": 1,
+        "peak": 114688,
+        "reserves": 3,
+        "fusions": 1,
+        "copied": 32768,
+        "anticipation": 0,
+        "pressured": 1,
+        "failed_step": -1,
+        "contents": 1,
+        "driver_calls": 3,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 114688,
+            "idle_peak": 0
+          }
+        ]
+      }
+    },
+    "stream": {
+      "0": {
+        "adaptive": 0,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 268435456,
+        "island": 1,
+        "peak": 98500608,
+        "reserves": 162,
+        "fusions": 161,
+        "copied": 1317535744,
+        "anticipation": 8355840,
+        "pressured": 0,
+        "failed_step": -1,
+        "contents": 1,
+        "driver_calls": 162,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 98500608,
+            "idle_peak": 0
+          }
+        ]
+      },
+      "1": {
+        "adaptive": 0,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 268435456,
+        "island": 1,
+        "peak": 134217728,
+        "reserves": 162,
+        "fusions": 161,
+        "copied": 1317535744,
+        "anticipation": 8355840,
+        "pressured": 0,
+        "failed_step": -1,
+        "contents": 1,
+        "driver_calls": 37,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 134217728,
+            "idle_peak": 49872896
+          }
+        ]
+      },
+      "2": {
+        "adaptive": 1,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 268435456,
+        "island": 1,
+        "peak": 23330816,
+        "reserves": 162,
+        "fusions": 160,
+        "copied": 213647360,
+        "anticipation": 0,
+        "pressured": 160,
+        "failed_step": -1,
+        "contents": 1,
+        "driver_calls": 162,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 23330816,
+            "idle_peak": 0
+          }
+        ]
+      }
+    },
+    "return": {
+      "0": {
+        "adaptive": 0,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 268435456,
+        "island": 1,
+        "peak": 86704128,
+        "reserves": 82,
+        "fusions": 81,
+        "copied": 489816064,
+        "anticipation": 8355840,
+        "pressured": 0,
+        "failed_step": -1,
+        "contents": 1,
+        "driver_calls": 82,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 86704128,
+            "idle_peak": 0
+          }
+        ]
+      },
+      "1": {
+        "adaptive": 0,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 268435456,
+        "island": 1,
+        "peak": 134217728,
+        "reserves": 82,
+        "fusions": 81,
+        "copied": 489816064,
+        "anticipation": 8355840,
+        "pressured": 0,
+        "failed_step": -1,
+        "contents": 1,
+        "driver_calls": 17,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 134217728,
+            "idle_peak": 49872896
+          }
+        ]
+      },
+      "2": {
+        "adaptive": 1,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 268435456,
+        "island": 1,
+        "peak": 23298048,
+        "reserves": 161,
+        "fusions": 160,
+        "copied": 211304448,
+        "anticipation": 0,
+        "pressured": 159,
+        "failed_step": -1,
+        "contents": 1,
+        "driver_calls": 161,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 23298048,
+            "idle_peak": 0
+          }
+        ]
+      }
+    },
+    "constrained": {
+      "0": {
+        "adaptive": 0,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 67108864,
+        "island": 1,
+        "peak": 51740672,
+        "reserves": 49,
+        "fusions": 47,
+        "copied": 188366848,
+        "anticipation": 6291456,
+        "pressured": 0,
+        "failed_step": 46,
+        "contents": 1,
+        "driver_calls": 48,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 51740672,
+            "idle_peak": 0
+          }
+        ]
+      },
+      "1": {
+        "adaptive": 0,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 67108864,
+        "island": 1,
+        "peak": 64454656,
+        "reserves": 58,
+        "fusions": 56,
+        "copied": 252657664,
+        "anticipation": 8355840,
+        "pressured": 0,
+        "failed_step": 55,
+        "contents": 1,
+        "driver_calls": 44,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 64454656,
+            "idle_peak": 13664256
+          }
+        ]
+      },
+      "2": {
+        "adaptive": 1,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 67108864,
+        "island": 1,
+        "peak": 23330816,
+        "reserves": 162,
+        "fusions": 160,
+        "copied": 213647360,
+        "anticipation": 0,
+        "pressured": 160,
+        "failed_step": -1,
+        "contents": 1,
+        "driver_calls": 162,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 23330816,
+            "idle_peak": 0
+          }
+        ]
+      }
+    },
+    "budget": {
+      "0": {
+        "adaptive": 0,
+        "steps": 1,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 1048576,
+        "island": 1,
+        "peak": 65536,
+        "reserves": 3,
+        "fusions": 0,
+        "copied": 0,
+        "anticipation": 2097152,
+        "pressured": 0,
+        "failed_step": 0,
+        "contents": 1,
+        "driver_calls": 2,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 65536,
+            "idle_peak": 0
+          }
+        ]
+      },
+      "1": {
+        "adaptive": 0,
+        "steps": 1,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 1048576,
+        "island": 1,
+        "peak": 65536,
+        "reserves": 3,
+        "fusions": 0,
+        "copied": 0,
+        "anticipation": 2097152,
+        "pressured": 0,
+        "failed_step": 0,
+        "contents": 1,
+        "driver_calls": 1,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 65536,
+            "idle_peak": 32768
+          }
+        ]
+      },
+      "2": {
+        "adaptive": 1,
+        "steps": 1,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 1048576,
+        "island": 1,
+        "peak": 114688,
+        "reserves": 3,
+        "fusions": 1,
+        "copied": 32768,
+        "anticipation": 0,
+        "pressured": 1,
+        "failed_step": -1,
+        "contents": 1,
+        "driver_calls": 3,
+        "memory_types": [
+          {
+            "index": 0,
+            "peak": 114688,
+            "idle_peak": 0
+          }
+        ]
+      }
+    }
+  }
+}

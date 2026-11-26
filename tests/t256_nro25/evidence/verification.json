@@ -1,0 +1,16 @@
+{
+  "retry_flag_test": "PASS (controlled VMA-call stub; no physical OOM claim)",
+  "preprocess": [
+    {
+      "source": "/home/icasula/e3-t251-library-final/overlay/src/video_core/buffer_cache/buffer.cpp",
+      "preprocessed": "/home/icasula/e3-t251-verification/buffer.cpp.ii",
+      "shared_helper_used": true
+    },
+    {
+      "source": "/home/icasula/e3-t251-library-final/overlay/src/video_core/renderer_vulkan/vk_instance.cpp",
+      "preprocessed": "/home/icasula/e3-t251-verification/vk_instance.cpp.ii",
+      "active_allocator_count": 1,
+      "t196_wrapper_preserved": true
+    }
+  ]
+}

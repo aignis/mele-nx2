@@ -1,0 +1,54 @@
+{
+  "task": "T251 M2 standalone NRO25",
+  "commit": "28aa19cfe6521bd871d7f12f91f9a53214623555",
+  "branch": "e3/t251-m2",
+  "base": "313d3753",
+  "worktree": "/home/icasula/e3-m2-staging",
+  "library": "/home/icasula/e3-t251-library-final/libshadps4_videocore_sw2.a",
+  "library_sha256": "9a4855649fe9d0fb59431b39e442fac9ae7d246e0b7ab96b62d2436b427d496e",
+  "library_manifest": "/home/icasula/e3-t251-library-final/manifest.json",
+  "results": "/home/icasula/e3-t251-bank-release/results.json",
+  "verification": "/home/icasula/e3-t251-verification/results.json",
+  "build_command": [
+    "python3",
+    "/home/icasula/e3-m2-staging/scripts/m2_build_library.py",
+    "--source",
+    "/home/icasula/e2-t200-nro19/out/t200/library/overlay",
+    "--base-manifest",
+    "/home/icasula/e2-t200-nro19/out/t200/library/manifest.json",
+    "--archive",
+    "/home/icasula/e2-t200-nro19/out/t200/library/libshadps4_videocore_sw2.a",
+    "--output",
+    "NEW_EMPTY_DIRECTORY"
+  ],
+  "bank_command": [
+    "python3",
+    "/home/icasula/e3-m2-staging/renderer/switch_videocore/tests/test_t251_m2.py",
+    "--overlay",
+    "/home/icasula/e3-t209-bank/overlay-final",
+    "--output",
+    "NEW_EMPTY_DIRECTORY"
+  ],
+  "variants": {
+    "0": "19 policy (T209 growth compile-disabled)",
+    "1": "M2 only",
+    "2": "T209 only (reference, not included in candidate)"
+  },
+  "runtime_logs": [
+    "existing build/run T196 vkAllocateMemory log retained",
+    "new build/run t251-memory.log per memory-type committed/used/idle after creates/destroys"
+  ],
+  "e2_integration": [
+    "Use exact19 CPU/runtime and replace only library; give new25 build identity and NACP; keep19 unchanged.",
+    "M1/T209 not composed into M2. t209_growth.h is bank-only, not included in rebuilt production objects.",
+    "Run normal link, check_nro and ISA. Actual25 not generated here; render/NVK/physical requirement claims pending."
+  ],
+  "limits": [
+    "Real Vulkan/VMA lavapipe bank, one memory type; no Switch performance or graphical PNG claim.",
+    "Small blocks may shrink below64 MiB under VMA default sizing;64 MiB is preferred, not fixed custom pool. Allocator default also affects compatible image allocations.",
+    "VMA handles driver-required/preferred dedicated and large buffers. Mandatory requirement was injected into actual Vulkan requirements2 callback for controlled test.",
+    "Retry flags tested with controlled VMA call stub; no claim of reproduced NVK OOM recovery.",
+    "M2 reduces driver calls but increases committed peak/idle; constrained64 MiB still fails (step55 vs19 step46), budget1 MiB still fails.",
+    "Snapshot telemetry calls vmaCalculateStatistics and writes per event; diagnostic overhead is unmeasured, compare performance cautiously."
+  ]
+}

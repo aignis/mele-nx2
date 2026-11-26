@@ -1,0 +1,137 @@
+{
+  "task": "T256",
+  "status": "READY_FOR_FTP",
+  "target": "25-ME1-19-shared-vma-blocks",
+  "branch": "e2/t256-nro25",
+  "base19": "313d3753c09c6774435b426213eb1847ab08fcd0",
+  "integration_ancestor": "f5e12abc7eff12d49e448d872f2f0caa66a77944",
+  "source_commit": "28aa19cfe6521bd871d7f12f91f9a53214623555",
+  "build_id": "c441090ed50f40bbb4ac34e1705ebdc4",
+  "nro": {
+    "path": "/home/icasula/e2-t256-nro25/dist/25-ME1-19-shared-vma-blocks.nro",
+    "bytes": 182026296,
+    "sha256": "60bae1fa2a24ec699308a12cb0c634679ed443c35a3d55f732c05fec543a75a4"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t256-nro25/runtime/switch/build-25-ME1-19-shared-vma-blocks/25-ME1-19-shared-vma-blocks-nx2.elf",
+    "sha256": "cd172bd4b88e2f04252a015923143c6bcd4346fc62039c0c45f019a458cb3983"
+  },
+  "library_sha256": "9a4855649fe9d0fb59431b39e442fac9ae7d246e0b7ab96b62d2436b427d496e",
+  "gates": {
+    "library": "PASS exact delivered archive, two changed members, link map references verified",
+    "check_nro": "PASS",
+    "isa": "PASS zero prohibited;25 inherited observations",
+    "telemetry19": "PASS linked T196 and unchanged scheduler/cache objects",
+    "qemu": "AArch64 Linux short session + real M2 helper with injected VMA outcomes/statistics; not Horizon or game boot"
+  },
+  "pc_comparison": {
+    "scope": "native Vulkan lavapipe, T209 overlap with growth disabled (19 policy); GPU copy/fill/revisit; no NVK claim",
+    "results": {
+      "burst": {
+        "driver_calls": {
+          "19": 3,
+          "25_M2": 2
+        },
+        "peak": {
+          "19": 2211840,
+          "25_M2": 9437184
+        },
+        "failed_step": {
+          "19": -1,
+          "25_M2": -1
+        },
+        "contents": {
+          "19": 1,
+          "25_M2": 1
+        }
+      },
+      "stream": {
+        "driver_calls": {
+          "19": 162,
+          "25_M2": 37
+        },
+        "peak": {
+          "19": 98500608,
+          "25_M2": 134217728
+        },
+        "failed_step": {
+          "19": -1,
+          "25_M2": -1
+        },
+        "contents": {
+          "19": 1,
+          "25_M2": 1
+        }
+      },
+      "return": {
+        "driver_calls": {
+          "19": 82,
+          "25_M2": 17
+        },
+        "peak": {
+          "19": 86704128,
+          "25_M2": 134217728
+        },
+        "failed_step": {
+          "19": -1,
+          "25_M2": -1
+        },
+        "contents": {
+          "19": 1,
+          "25_M2": 1
+        }
+      },
+      "constrained": {
+        "driver_calls": {
+          "19": 48,
+          "25_M2": 44
+        },
+        "peak": {
+          "19": 51740672,
+          "25_M2": 64454656
+        },
+        "failed_step": {
+          "19": 46,
+          "25_M2": 55
+        },
+        "contents": {
+          "19": 1,
+          "25_M2": 1
+        }
+      },
+      "budget": {
+        "driver_calls": {
+          "19": 2,
+          "25_M2": 1
+        },
+        "peak": {
+          "19": 65536,
+          "25_M2": 65536
+        },
+        "failed_step": {
+          "19": 0,
+          "25_M2": 0
+        },
+        "contents": {
+          "19": 1,
+          "25_M2": 1
+        }
+      }
+    },
+    "conclusion": "Fewer driver calls but higher committed peak/idle. 64MiB constrained case still fails; no physical performance or OOM recovery claim."
+  },
+  "limits": [
+    "Real Vulkan/VMA lavapipe bank, one memory type; no Switch performance or graphical PNG claim.",
+    "Small blocks may shrink below64 MiB under VMA default sizing;64 MiB is preferred, not fixed custom pool. Allocator default also affects compatible image allocations.",
+    "VMA handles driver-required/preferred dedicated and large buffers. Mandatory requirement was injected into actual Vulkan requirements2 callback for controlled test.",
+    "Retry flags tested with controlled VMA call stub; no claim of reproduced NVK OOM recovery.",
+    "M2 reduces driver calls but increases committed peak/idle; constrained64 MiB still fails (step55 vs19 step46), budget1 MiB still fails.",
+    "Snapshot telemetry calls vmaCalculateStatistics and writes per event; diagnostic overhead is unmeasured, compare performance cautiously."
+  ],
+  "runtime_logs": [
+    "existing build/run T196 vkAllocateMemory log retained",
+    "new build/run t251-memory.log per memory-type committed/used/idle after creates/destroys"
+  ],
+  "horizon": "PENDING physical execution",
+  "ftp": "PENDING E4"
+}
