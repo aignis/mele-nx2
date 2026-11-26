@@ -6,6 +6,9 @@
 #if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
 #include <stdlib.h>
 #include <string.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <errno.h>
 #endif
 
 #define LIFT_RENDER_MAX_SPANS 256u   /* streams per frame; generous (a UE3 frame submits a handful) */
@@ -63,12 +66,47 @@ static int jobdump_add_range(JobDumpRange *ranges, uint32_t *count,
     return 1;
 }
 
+/* T267: inspect protected guest memory without turning diagnostic reads into census accesses.
+ * /proc/self/mem bypasses page permissions; QEMU neoverse-n2 fixture verifies this on PROT_NONE.
+ * Fail closed if unavailable. Guest permissions and census state remain untouched. */
+static int jobdump_peek(void *dst, uint64_t addr, size_t bytes) {
+    static int fd = -1;
+    if (fd < 0) fd = open("/proc/self/mem", O_RDONLY | O_CLOEXEC);
+    if (fd < 0) return 0;
+    size_t done = 0;
+    while (done < bytes) {
+        ssize_t n = pread(fd, (uint8_t *)dst + done, bytes - done,
+                          (off_t)(uintptr_t)(g_guest + addr + done));
+        if (n < 0 && errno == EINTR) continue;
+        if (n <= 0) return 0;
+        done += (size_t)n;
+    }
+    return 1;
+}
+
+static int jobdump_payload(FILE *f, uint64_t addr, uint64_t bytes) {
+    enum { CHUNK = 1 << 20 };
+    uint8_t *buf = malloc(CHUNK);
+    if (!buf) return 0;
+    int ok = 1;
+    for (uint64_t done = 0; ok && done < bytes;) {
+        size_t n = bytes - done < CHUNK ? (size_t)(bytes - done) : CHUNK;
+        ok = jobdump_peek(buf, addr + done, n) && fwrite(buf, 1, n, f) == n;
+        done += n;
+    }
+    free(buf);
+    return ok;
+}
+
 static int jobdump_walk_pm4(JobDumpRange *ranges, uint32_t *count,
                             uint64_t addr, uint64_t dwords, unsigned depth) {
     if (depth > 4 || !dwords || addr >= g_guest_size ||
         dwords > (g_guest_size - addr) / 4) return 1;
     if (!jobdump_add_range(ranges, count, addr, dwords * 4)) return 0;
-    const uint32_t *p = (const uint32_t *)(const void *)(g_guest + addr);
+    uint32_t *copy = malloc(dwords * 4);
+    if (!copy) return 0;
+    if (!jobdump_peek(copy, addr, dwords * 4)) { free(copy); return 0; }
+    const uint32_t *p = copy;
     const uint32_t *end = p + dwords;
     while (p < end) {
         const uint32_t h = *p++;
@@ -88,7 +126,7 @@ static int jobdump_walk_pm4(JobDumpRange *ranges, uint32_t *count,
                 if (code < g_guest_size) {
                     const uint64_t bytes = g_guest_size - code < JOBDUMP_SHADER_BYTES
                         ? g_guest_size - code : JOBDUMP_SHADER_BYTES;
-                    if (!jobdump_add_range(ranges, count, code, bytes)) return 0;
+                    if (!jobdump_add_range(ranges, count, code, bytes)) { free(copy); return 0; }
                 }
             }
             for (uint32_t i = 1; i + 1 < n; ++i) {
@@ -96,16 +134,17 @@ static int jobdump_walk_pm4(JobDumpRange *ranges, uint32_t *count,
                 if (pointer < 0x40000000ull || pointer >= g_guest_size) continue;
                 const uint64_t bytes = g_guest_size - pointer < JOBDUMP_POINTER_BYTES
                     ? g_guest_size - pointer : JOBDUMP_POINTER_BYTES;
-                if (!jobdump_add_range(ranges, count, pointer, bytes)) return 0;
+                if (!jobdump_add_range(ranges, count, pointer, bytes)) { free(copy); return 0; }
             }
         }
         if (op == 0x3f && n >= 3) {
             const uint64_t ib_addr = p[0] | ((uint64_t)(p[1] & 0xffff) << 32);
             const uint64_t ib_dw = p[2] & 0xfffff;
-            if (!jobdump_walk_pm4(ranges, count, ib_addr, ib_dw, depth + 1)) return 0;
+            if (!jobdump_walk_pm4(ranges, count, ib_addr, ib_dw, depth + 1)) { free(copy); return 0; }
         }
         p += n;
     }
+    free(copy);
     return 1;
 }
 
@@ -122,6 +161,11 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
 
     JobDumpRange ranges[JOBDUMP_MAX_RANGES];
     uint32_t nranges = 0;
+    /* Career video planes extend beyond the menu's fixed 0x86000000 ceiling (Bink at 0x9e...).
+     * Preserve every byte for this diagnostic route; proc reads do not enter the census. */
+    const char *career = getenv("T267_CAREER");
+    if (career && *career == '1' && !jobdump_add_range(ranges, &nranges, 0, g_guest_size)) return;
+
     uint64_t heap_end = 0x10000000ull;
     if (me1_heap_top) {
         const uint64_t top = me1_heap_top();
@@ -178,7 +222,7 @@ static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t s
     for (uint32_t i = 0; ok && i < nranges; ++i) {
         const uint64_t range[2] = {ranges[i].addr, ranges[i].size};
         ok = fwrite(range, sizeof(range), 1, f) == 1 &&
-             fwrite(g_guest + ranges[i].addr, 1, (size_t)ranges[i].size, f) == ranges[i].size;
+             jobdump_payload(f, ranges[i].addr, ranges[i].size);
         bytes += ranges[i].size;
     }
     if (fclose(f) != 0) ok = 0;

@@ -1376,8 +1376,8 @@
     "Host VC mock, not real GPU memory accesses.",
     "Read count records reads before the first write, not all pages ever read.",
     "Last visually verified inherited frame: Start New Career menu. Logo/planet before cinematic not visually verified.",
-    "Two replay repeats exit 0 but differ from inherited menu PNG; visual reproducibility remains unresolved.",
-    "Menu marker stops at first menu +37 flips; script sends OPTIONS only. No cinematic route established."
+    "Menu marker stops at first menu +37 flips; script sends OPTIONS only. No cinematic route established.",
+    "Correction T267: inherited, replay-final and replay-verified present-0 PNG and RGBA are identical. The unresolved issue is the different SubmitFlip surface, not nondeterminism."
   ],
   "replay_attempts": [
     {
@@ -1436,7 +1436,7 @@
   "inherited_png": {
     "path": "/home/icasula/e1-t265-work/replay-5746-b/present-0.png",
     "sha256": "d2ea390c135c7fa7689c92f5192e9818d66a225b150a0323b336d99f9c008d38",
-    "reproduced": false
+    "reproduced": true
   },
   "reproduce": [
     "python3 tests/t257_arena_pages/run.py build BUILD",
@@ -1491,5 +1491,10 @@
     ],
     "conclusion": "Final CB_COLOR0_BASE 0x56420000 and SubmitFlip 0x55c20000 are different surfaces. Isolated capture replay at SubmitFlip address lacks visible content; preceding frame sequence may be required, not tested. Guest route not repeated."
   },
-  "investigator_contrast": "Investigator provisionally identifies menu on initial 0x56420000 surface; this does not establish actual presentation. Logo/planet measurement remains pending."
+  "investigator_contrast": "Investigator provisionally identifies menu on initial 0x56420000 surface; this does not establish actual presentation. Logo/planet measurement remains pending.",
+  "corrected_replay_rgba": {
+    "replay-5746-b": "4377504c60043443e3109a0035df6e07ebdcf54614d58ae01498f507367c168b",
+    "replay-final": "4377504c60043443e3109a0035df6e07ebdcf54614d58ae01498f507367c168b",
+    "replay-verified": "4377504c60043443e3109a0035df6e07ebdcf54614d58ae01498f507367c168b"
+  }
 }

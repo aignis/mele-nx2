@@ -301,6 +301,19 @@ static unsigned plus_flips(void) {
  * dispatches, flip 1755 (39 draws / 21 dispatches) opens the menu and flip 1792 = 1755 + 37 is the archived
  * "Start New Career" capture.  T257_MENU_PLUS flips later (default 37) counting stops and that flip is dumped. */
 static uint64_t g_menu_first, g_menu_target;
+/* Host-only T267 continuation; relative to a verified menu signature, no arena change. */
+static int career_stage(void) { const char *e = getenv("T267_CAREER"); return e && *e == '1'; }
+uint32_t t267_pad_buttons(uint64_t us) {
+    static uint64_t start;
+    if (!career_stage() || !g_menu_first) return 0;
+    if (!start) start = us;
+    uint64_t elapsed = us - start;
+    /* Let the menu settle, then Cross for 0.6 s every 5 seconds. */
+    uint64_t phase = elapsed % 5000000;
+    return elapsed >= 5000000 && phase < 600000 ? 0x4000u : 0;
+}
+int t267_pad_owns(void) { return career_stage() && g_menu_first != 0; }
+
 static unsigned env_u(const char *name, unsigned dflt) {
     const char *e = getenv(name);
     return e && *e ? (unsigned)strtoul(e, NULL, 10) : dflt;
@@ -311,7 +324,22 @@ static int menu_stage(void) {
 }
 
 int t257_before_flip(uint64_t id) {
-    if (!g_st) return 0;
+    if (!g_st || !t257_active()) return 0;
+    if (career_stage() && g_menu_first) {
+        uint64_t delta = id - g_menu_first;
+        int capture = (delta >= 35 && delta <= 37) ||
+                      (delta >= 298 && delta % 300 >= 298) || (delta && delta % 300 == 0);
+        if (capture) {
+            char tag[64]; snprintf(tag, sizeof tag, "career_%llu", (unsigned long long)id);
+            t257_snapshot(tag, id);
+        }
+        if (delta >= 1200) {
+            t257_stop("career_limit");
+            logf_line("T257_DONE career_limit flip=%llu\n", (unsigned long long)id);
+            return 1;
+        }
+        if (capture) return 1;
+    }
     if (g_logo_target && id == g_logo_target) {
         t257_snapshot("logo_target", id);
         if (menu_stage()) return 0;
@@ -319,7 +347,7 @@ int t257_before_flip(uint64_t id) {
         logf_line("T257_DONE logo_first=%llu logo_target=%llu\n", (unsigned long long)g_logo_first, (unsigned long long)id);
         return 1;
     }
-    if (g_menu_target && id == g_menu_target) {
+    if (g_menu_target && id == g_menu_target && !career_stage()) {
         t257_snapshot("menu_target", id);
         t257_stop("menu_target");
         logf_line("T257_DONE logo_first=%llu menu_first=%llu menu_target=%llu\n", (unsigned long long)g_logo_first,

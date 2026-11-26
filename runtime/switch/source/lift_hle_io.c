@@ -234,6 +234,10 @@ static uint32_t scripted_buttons(void) {
     static uint32_t last; static unsigned reads;
     reads++;
     if (reads == 1) { me1_pad_edge_count++; printf("PAD_SCRIPT first_read\n"); }
+#if defined(ME1_HOST_BENCH) && defined(LIFT_T257_PAGES)
+    extern int t267_pad_owns(void); extern uint32_t t267_pad_buttons(uint64_t);
+    if (t267_pad_owns()) m = t267_pad_buttons(now_us());
+#endif
     if (m != last) { me1_pad_edge_count++; printf("PAD_SCRIPT t=%.2f mask=0x%x reads=%u\n", t, m, reads); last = m; }
     return m;
 }
