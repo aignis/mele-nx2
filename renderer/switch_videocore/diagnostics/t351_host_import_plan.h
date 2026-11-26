@@ -20,7 +20,7 @@ inline bool AlignRange(uint64_t offset, uint64_t size, uint64_t allocation_size,
 inline bool SingleBufferSupported(uint64_t arena, uintptr_t ptr, const Limits& l) {
  return arena && PowerOfTwo(l.host_alignment) && PowerOfTwo(l.atom) && PowerOfTwo(l.storage_alignment) && PowerOfTwo(l.uniform_alignment)
     && !(ptr & (l.host_alignment-1)) && arena % l.host_alignment == 0
-    && arena<=l.max_buffer && arena<=l.max_allocation && l.max_storage_range && l.max_uniform_range;
+    && arena<=l.max_buffer && l.max_storage_range && l.max_uniform_range;
 }
 inline bool Slice(uint64_t base, uint64_t size, uint64_t arena, uint64_t bda, uint64_t &offset, uint64_t &address) {
  if(base>arena || size>arena-base || !size || bda>std::numeric_limits<uint64_t>::max()-base)return false;
