@@ -5,7 +5,7 @@ r=Path(__file__).resolve().parents[1];base=Path('/home/icasula/e2-t272-nro27/out
 rels=['renderer_vulkan/vk_pipeline_cache.cpp','renderer_vulkan/vk_master_semaphore.cpp','renderer_vulkan/vk_scheduler.cpp','buffer_cache/buffer.cpp','buffer_cache/buffer_cache.cpp','renderer_vulkan/vk_instance.cpp','texture_cache/texture_cache.cpp']
 shutil.copytree(r/'renderer/switch_videocore/nro32',a.output/'overlay')
 receipts=[];objects=[]
-flags=manifest['objects'][0]['command'];flags=flags[1:flags.index('-c')];flags=['-I'+str(r/'renderer/switch_videocore/diagnostics'),*flags]
+flags=manifest['objects'][0]['command'];flags=flags[1:flags.index('-c')];flags=['-I'+str(r/'runtime/switch/source'),'-I'+str(r/'renderer/switch_videocore/diagnostics'),*flags]
 flags.insert(0,'-I'+str(a.output/'overlay/include'))
 flags += ['-DT292_BUFFER_GC='+a.gc, '-DT292_BUDGET_MIB='+a.budget_mib]
 for rel in rels:
