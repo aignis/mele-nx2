@@ -208,11 +208,13 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 
     t33_submit(signal_value,T32::in_drain);
 #if ME1_HOST_IMPORT_BUFFERS
-    ASSERT_MSG(T351::FlushPending(),"host arena batch flush failed");
+    std::vector<T351::Range> flushed_ranges;
+    ASSERT_MSG(T351::FlushPending(flushed_ranges),"host arena batch flush failed");
 #endif
     auto submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence);
 #if ME1_HOST_IMPORT_BUFFERS
     if (submit_result == vk::Result::eSuccess) T351::Submitted();
+    else T351::SubmitFailed(flushed_ranges);
 #endif
     if (submit_result == vk::Result::eErrorDeviceLost) t33_fatal("vkQueueSubmit",static_cast<int32_t>(submit_result));
     ASSERT_MSG(submit_result != vk::Result::eErrorDeviceLost, "Device lost during submit");
@@ -610,11 +612,13 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 
     ImGui::Core::TextureManager::Submit();
 #if ME1_HOST_IMPORT_BUFFERS
-    ASSERT_MSG(T351::FlushPending(),"host arena batch flush failed");
+    std::vector<T351::Range> flushed_ranges;
+    ASSERT_MSG(T351::FlushPending(flushed_ranges),"host arena batch flush failed");
 #endif
     auto submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence);
 #if ME1_HOST_IMPORT_BUFFERS
     if (submit_result == vk::Result::eSuccess) T351::Submitted();
+    else T351::SubmitFailed(flushed_ranges);
 #endif
     ASSERT_MSG(submit_result != vk::Result::eErrorDeviceLost, "Device lost during submit");
 
