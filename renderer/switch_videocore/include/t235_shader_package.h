@@ -9,7 +9,7 @@ inline std::filesystem::path package;
 inline std::set<std::string> files;
 inline void Open(const void* profile,size_t size) {
  package.clear();files.clear();
-#ifdef __SWITCH__
+#if defined(__SWITCH__) && !defined(T235_PACKAGE_HOST_TEST)
  const char* root="sdmc:/switch/me1-shader-package";
 #else
  const char* root=std::getenv("ME1_T8_SHADER_PACKAGE");
