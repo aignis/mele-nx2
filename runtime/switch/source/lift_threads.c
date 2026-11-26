@@ -209,7 +209,16 @@ unsigned long long lift_spin_fast_hits __attribute__((visibility("hidden")));
 unsigned long long lift_spin_slow_calls __attribute__((visibility("hidden")));
 #endif
 static _Thread_local unsigned g_hle_depth[THREAD_MAX + 1];
-void lift_hle_enter(void) { native_progress("hle");if(lift_preemptive_mode){native_backoff_rounds=0;lift_native_spin_left=64;} int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }
+#ifdef LIFT_T221_GC
+#include "lift_gc_guard.h"
+static void gc_safe_checkpoint(void) {
+ int s=g_current_idx+1;
+ if(s>=0 && s<=THREAD_MAX && !g_hle_depth[s])lift_gc_checkpoint();
+}
+#else
+#define gc_safe_checkpoint() ((void)0)
+#endif
+void lift_hle_enter(void) { gc_safe_checkpoint();native_progress("hle");if(lift_preemptive_mode){native_backoff_rounds=0;lift_native_spin_left=64;} int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }
 void lift_hle_leave(void) {
  int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1;
  if(s>=0 && s<=THREAD_MAX) {
@@ -218,6 +227,7 @@ void lift_hle_leave(void) {
  }
 }
 void lift_quota_tick(void) {
+    gc_safe_checkpoint();
     if (lift_preemptive_mode) return;
     if (__builtin_expect(lift_quota_left > 1u, 1)) { lift_quota_left--; return; }
     lift_quota_left = lift_yield_quota ? lift_yield_quota : 0xffffffffu;
@@ -244,6 +254,9 @@ int me1_threads_bind_current(int idx) {
  t->native_bound=1;__atomic_store_n(&t->state,TH_RUNNING,__ATOMIC_RELEASE);
  lift_mutex_unlock(&thread_lock);
  g_current_idx=idx;native_progress_count=0;lift_preemptive_mode=1;lift_quota_left=0xffffffffu;native_backoff_rounds=0;lift_native_spin_left=64;
+#ifdef LIFT_T221_GC
+ lift_gc_producer_enter();
+#endif
  lift_guest_context_activate(&t->cpu);
  return 0;
 }
@@ -260,6 +273,9 @@ void me1_threads_complete_current(uint64_t result) {
  lift_mutex_unlock(&thread_lock);
  g_current_idx=-1;lift_preemptive_mode=0;lift_quota_left=0xffffffffu;
  memset(g_hle_depth,0,sizeof(g_hle_depth));lift_guest_context_activate(NULL);
+#ifdef LIFT_T221_GC
+ lift_gc_producer_leave();
+#endif
 }
 static int native_join_result(int idx,uint64_t ns,uint64_t *value) {
  lift_sync_assert_unlocked();if(idx<0 || idx>=THREAD_MAX || idx==g_current_idx)return -1;

@@ -204,6 +204,10 @@ void userAppInit(void) { lift_log_early("LIFT_APPINIT_OK"); }
 /* The lifted code recurses on the host stack: run it on its own big thread (the cooperative
  * guest threads are fibers on this OS thread, switched by lift_threads.c). */
 extern void me1_threads_activate_main(void);
+#ifdef LIFT_T221_GC
+#include "lift_gc_guard.h"
+extern int lift_vc_collect_clean(void);
+#endif
 static void runtime_thread(void *arg) {
     me1_threads_activate_main();
     (void)arg;
@@ -237,9 +241,15 @@ static void runtime_thread(void *arg) {
     mark("LIFT_JUMP_FN80 (call_guest_prologue)");
     { extern int me1_native_main_start(void);
       if(me1_native_main_start()){mark("LIFT_NATIVE_MAIN_FAILED");g_entry_done=1;return;} }
+#ifdef LIFT_T221_GC
+    lift_gc_producer_enter();
+#endif
     mark("LIFT_CALL_PROLOGUE_BEGIN");
     g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                       LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
+#ifdef LIFT_T221_GC
+    lift_gc_producer_leave();
+#endif
     g_entry_done = 1;
 #endif
 }
@@ -435,6 +445,17 @@ idle:
             mark(m);
             mark("LIFT_ENTRY_DONE_MARK_END");
         }
+#ifdef LIFT_T221_GC
+        /* Control thread writes HID snapshots only, never guest memory. Request
+         * the barrier without bridge/api/CP locks; failure simply skips GC. */
+        { static unsigned gc_poll; if(++gc_poll==125) {
+            gc_poll=0;
+            if(lift_gc_collect_begin(2000000)) {
+                (void)lift_vc_collect_clean();
+                lift_gc_collect_end();
+            }
+        } }
+#endif
         svcSleepThread(8000000ll);
     }
 #ifdef LIFT_CEILING_SINK

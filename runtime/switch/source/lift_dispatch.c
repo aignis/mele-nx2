@@ -339,6 +339,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         ((fl & F_MEMSET) || (A[4] < LIFT_GUEST_SIZE && A[3] <= LIFT_GUEST_SIZE - A[4])))
         lift_vc_invalidate_checked(A[5], A[3]);
     lift_vc_note_hle_result(name, A, call->result.value);
+#ifdef LIFT_T221_GC
+    { extern void lift_gc_note_hle(const char *,const uint64_t *,uint64_t,const uint8_t *);
+      lift_gc_note_hle(name,A,call->result.value,guest); }
+#endif
 #endif
 #ifdef LIFT_SHEPARD_TRACE
     if ((fl & F_PAD_READ) && lift_diag_enabled()) shepard_pad_note(name, A, call->result.value);

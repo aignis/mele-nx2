@@ -3,6 +3,12 @@
 #include <stddef.h>
 #include <string.h>
 #include "lift_videocore_invalidate.h"
+#ifdef LIFT_T221_GC
+#include "lift_gc_guard.h"
+#else
+#define lift_gc_producer_enter() ((void)0)
+#define lift_gc_producer_leave() ((void)0)
+#endif
 
 #define FAST_GUEST_SIZE UINT64_C(0xe0000000)
 extern unsigned hle_guard_hits;
@@ -15,14 +21,18 @@ static int fast_gok(uint64_t off, uint64_t len) {
 }
 uint64_t lift_fast_memcpy(uint8_t *guest, uint64_t dst, uint64_t src, uint64_t n) {
     if (!fast_gok(dst,n) || !fast_gok(src,n)) return 0;
-    memmove(guest+dst,guest+src,(size_t)n); lift_vc_invalidate_checked(dst,n); return dst;
+    lift_gc_producer_enter();
+    memmove(guest+dst,guest+src,(size_t)n); lift_vc_invalidate_checked(dst,n);
+    lift_gc_producer_leave(); return dst;
 }
 uint64_t lift_fast_memmove(uint8_t *guest, uint64_t dst, uint64_t src, uint64_t n) {
     return lift_fast_memcpy(guest,dst,src,n);
 }
 uint64_t lift_fast_memset(uint8_t *guest, uint64_t dst, uint64_t byte, uint64_t n) {
     if (!fast_gok(dst,n)) return 0;
-    memset(guest+dst,(uint8_t)byte,(size_t)n); lift_vc_invalidate_checked(dst,n); return dst;
+    lift_gc_producer_enter();
+    memset(guest+dst,(uint8_t)byte,(size_t)n); lift_vc_invalidate_checked(dst,n);
+    lift_gc_producer_leave(); return dst;
 }
 uint64_t lift_fast_wcscmp(uint8_t *guest, uint64_t a, uint64_t b, uint64_t unused) {
     (void)unused;
