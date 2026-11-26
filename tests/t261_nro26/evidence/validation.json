@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "build": "e7c3a72bfcbc423590d3de4784b76471",
+  "changed_members": [
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__buffer_cache__buffer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+    "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+    "src__video_core__texture_cache__texture_cache.cpp.o"
+  ],
+  "library_sha256": "e20695a9d319c6a9182a15d3294943c2d32bbe737209a8e5451d99fa991f5891",
+  "qemu": "AArch64 Linux short session + production growth/M2/M1 helpers and T196 record; injected scheduler, Vulkan allocation/statistics and wait outcomes; two M1 attempts each with at most two VMA calls; not Horizon or game boot"
+}
