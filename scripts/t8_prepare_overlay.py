@@ -499,6 +499,9 @@ runpy.run_path(str(drain_input))['generate'](root,u)
 
 from t8_dirty_overlay import generate as generate_dirty
 generate_dirty(root,u)
+from t419_eop_overlay import transform as transform_t419
+liverpool_path=src/'video_core/amdgpu/liverpool.cpp'
+liverpool_path.write_text(transform_t419(liverpool_path.read_text()))
 hp=inc/'video_core/renderer_vulkan/vk_rasterizer.h'
 ht=hp.read_text()
 if 'SelectForceGeneralAccessMask' not in ht:
