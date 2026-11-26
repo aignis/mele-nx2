@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "t400_metrics.h"
+#include <unordered_set>
 
 #include <atomic>
 #include <array>
@@ -33,6 +34,8 @@ namespace VideoCore {
 inline u64 t8_test_fresh_image_addr = 0;
 inline unsigned t8_test_fresh_image_checks = 0;
 #endif
+
+inline thread_local std::unordered_set<u64> t400_scanned_images;
 
 class DirtyScanner {
 public:
@@ -109,6 +112,21 @@ public:
     u64 CurrentGen() const {
         AssertGpuThread("CurrentGen");
         return g_gen;
+    }
+
+    // Present defines the scan round; explicit range invalidations remain immediate.
+    void AdvanceFrame() {
+        AssertGpuThread("AdvanceFrame");
+        ++g_gen;
+        t400_scanned_images.clear();
+    }
+
+    void ScanImage(u64 uid, VAddr addr, u64 size) {
+        AssertGpuThread("ScanImage");
+        const u64 ext = g_ext_epoch.load(std::memory_order_acquire);
+        if (ext != last_ext) { last_ext = ext; ++g_gen; t400_scanned_images.clear(); }
+        if (!t400_scanned_images.insert(uid).second) return;
+        Scan(addr, size);
     }
 
     void Scan(VAddr addr, u64 size) {
@@ -332,6 +350,7 @@ private:
 
     void ApplyUnmapReset(VAddr addr, u64 size) {
         AssertGpuThread("ApplyUnmapReset");
+        t400_scanned_images.clear();
         if (!size) {
             return;
         }
