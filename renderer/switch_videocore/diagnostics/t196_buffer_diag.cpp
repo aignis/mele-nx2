@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "t196_buffer_diag.h"
+#include "t198_prealloc_drain.h"
+#include "t249_oom_retry.h"
 #include "../../../runtime/switch/source/lift_session.h"
 #include <atomic>
 #include <cstdio>
@@ -87,4 +89,32 @@ extern "C" void t196_vma_end(int32_t result) {
  (unsigned long long)request_size,int(result),(unsigned long long)driver_calls,unsigned(allocate_real!=nullptr),total_rc,used_rc,unsigned(available),
  (unsigned long long)total,(unsigned long long)used,(unsigned long long)(available?total-used:0));
  record("vma_failure",fields,true);
+}
+
+extern "C" void t198_drain_record(uint64_t cpu,uint64_t gpu_before,uint64_t gpu_after,
+ unsigned enabled,unsigned skipped,T198::Snapshot before,T198::Snapshot after) {
+ char fields[768]; snprintf(fields,sizeof fields,
+ "cpu_tick=%llu known_gpu_before=%llu known_gpu_after=%llu enabled=%u callback_skip=%u live_before=%llu live_after=%llu peak_driver_bytes=%llu returned_before=%llu returned_after=%llu returned_delta=%llu tracking_errors=%llu free_intercept_available=%u",
+ (unsigned long long)cpu,(unsigned long long)gpu_before,(unsigned long long)gpu_after,enabled,skipped,
+ (unsigned long long)before.live,(unsigned long long)after.live,(unsigned long long)after.peak,
+ (unsigned long long)before.returned,(unsigned long long)after.returned,
+ (unsigned long long)(after.returned-before.returned),(unsigned long long)after.errors,unsigned(T198::real_free!=nullptr));
+ record("prealloc_drain",fields);
+}
+
+// T249 M1: one record per recovery attempt, durable when the retry still fails.
+void T249::t249_record(const T249::Report& r) {
+ char fields[1024]; snprintf(fields,sizeof fields,
+ "size=%llu first=%d retry=%d skipped=%u flushed=%u wait=%d wait_ns=%llu duration_ns=%llu deadline_ns=%llu cpu_before=%llu cpu_after=%llu target_tick=%llu known_gpu_before=%llu known_gpu_after=%llu suballocations_before=%llu suballocations_after=%llu suballocations_freed=%llu blocks_before=%llu blocks_after=%llu driver_live_before=%llu driver_live_after=%llu returned_to_driver=%llu kept_young=%llu tracking_errors=%llu free_intercept_available=%u",
+ (unsigned long long)r.size,int(r.first),int(r.retry),r.skipped,r.flushed,int(r.wait),
+ (unsigned long long)r.wait_ns,(unsigned long long)r.duration_ns,(unsigned long long)T249_WAIT_NS,
+ (unsigned long long)r.cpu_before,(unsigned long long)r.cpu_after,(unsigned long long)r.target,
+ (unsigned long long)r.gpu_before,(unsigned long long)r.gpu_after,
+ (unsigned long long)r.allocs_before,(unsigned long long)r.allocs_after,
+ (unsigned long long)(r.allocs_before>r.allocs_after?r.allocs_before-r.allocs_after:0),
+ (unsigned long long)r.blocks_before,(unsigned long long)r.blocks_after,
+ (unsigned long long)r.before.live,(unsigned long long)r.after.live,
+ (unsigned long long)(r.after.returned-r.before.returned),(unsigned long long)r.kept_young,
+ (unsigned long long)r.after.errors,unsigned(T198::real_free!=nullptr));
+ record("oom_retry",fields,r.retry!=VK_SUCCESS);
 }
