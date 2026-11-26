@@ -1,19 +1,22 @@
 --- t450/rasterizer.cpp
 +++ t453/rasterizer.cpp
-@@ -263,6 +263,7 @@
+@@ -263,8 +263,9 @@
      std::fprintf(stderr,"AUDIT draw=%u indices=%u depth=%u write=%u func=%u stencil=%u\n",dn,regs.num_indices,unsigned(regs.depth_control.depth_enable),unsigned(regs.depth_control.depth_write_enable),unsigned(regs.depth_control.depth_func),unsigned(regs.depth_control.stencil_enable));
      for(const auto* st:pipeline->GetStages())if(st)std::fprintf(stderr,"SHADER draw=%u hash=%llx\n",dn,(unsigned long long)st->pgm_hash);
      for(unsigned c=0;c<dk.num_color_attachments;++c){auto bc=dk.blend_controls[c];std::fprintf(stderr,"RT draw=%u slot=%u address=%llx mask=%x blend=%u src=%u dst=%u op=%u\n",dn,c,(unsigned long long)regs.color_buffers[c].Address(),unsigned(dk.write_masks[c]),unsigned(bc.enable),unsigned(bc.color_src_factor),unsigned(bc.color_dst_factor),unsigned(bc.color_func));}
 +    if(dn==34){for(auto addr:{0x7a3d0000ull,0x80e68000ull}){auto id=texture_cache.FindImageFromRange(addr,4,false);if(id){auto& im=texture_cache.GetImage(id);char tag[96];std::snprintf(tag,sizeof(tag),"before-draw34-%llx",addr);bink_dump_image(instance,scheduler,im,tag,(im.aspect_mask & vk::ImageAspectFlagBits::eDepth)?2:0);}else std::fprintf(stderr,"T453_MISSING %llx\n",addr);}}
      if(dn==27){auto id=texture_cache.FindImageFromRange(0x7f408000,1920*1080*8,false);if(id)bink_dump_image(instance,scheduler,texture_cache.GetImage(id),"sampled-normal");}
-     if(dn==14||dn==27){
+-    if(dn==14||dn==27){
++    if(dn==14||dn==27||dn==34||dn==35){
      for(const auto* st:pipeline->GetStages())if(st){char path[128];std::snprintf(path,sizeof(path),"draw-%04u-shader-%llx-ud.bin",dn,(unsigned long long)st->pgm_hash);std::ofstream f(path,std::ios::binary);f.write(reinterpret_cast<const char*>(st->flattened_ud_buf.data()),st->flattened_ud_buf.size()*4);}
+ 
+     for(const auto* st:pipeline->GetStages())if(st){unsigned bi=0;for(const auto& desc:st->buffers){auto v=desc.GetSharp(*st);unsigned slot=bi++;if(desc.IsSpecial()||!v.base_address||!v.GetSize()||v.GetSize()>65536)continue;
 @@ -312,7 +313,7 @@
      }
      DebugState.IncDrawCall();
  
 -    if(dn<=35){scheduler.EndRendering();scheduler.Finish();
-+    if(dn<=41){scheduler.EndRendering();scheduler.Finish();
++    if(dn<=45){scheduler.EndRendering();scheduler.Finish();
        if(db_desc.first){auto& im=texture_cache.GetImage(db_desc.first);char tag[96];std::snprintf(tag,sizeof(tag),"draw-%04u-depth",dn);bink_dump_image(instance,scheduler,im,tag,2);if(regs.depth_buffer.StencilValid()){std::snprintf(tag,sizeof(tag),"draw-%04u-stencil",dn);bink_dump_image(instance,scheduler,im,tag,1);}}
        for(unsigned c=0;c<cb_descs.size();++c)if(cb_descs[c].first){char tag[96];std::snprintf(tag,sizeof(tag),"draw-%04u-rt%u",dn,c);bink_dump_image(instance,scheduler,texture_cache.GetImage(cb_descs[c].first),tag);}}
      ResetBindings();
@@ -29,3 +32,12 @@
  
              // The image is either bound as storage in a separate descriptor or bound as render
              // target in feedback loop. Depth images are excluded because they can't be bound as
+@@ -930,6 +936,8 @@
+ 
+     for (const auto& sampler : stage.samplers) {
+         auto ssharp = sampler.GetSharp(stage);
++        if(stage.pgm_hash==0x93bf5665){const auto* raw=reinterpret_cast<const u32*>(&ssharp);std::fprintf(stderr,"T453_SAMPLER shader=%llx binding=%u raw=%08x,%08x,%08x,%08x depth_compare_func=%u compareEnable=%u compareOp=%u\n",(unsigned long long)stage.pgm_hash,binding.unified,raw[0],raw[1],raw[2],raw[3],unsigned(ssharp.depth_compare_func.Value()),ssharp.depth_compare_func!=AmdGpu::DepthCompare::Never,unsigned(LiverpoolToVK::DepthCompare(ssharp.depth_compare_func)));}
++
+         if (sampler.disable_aniso) {
+             const auto& tsharp = stage.images[sampler.associated_image].GetSharp(stage);
+             if (tsharp.base_level == 0 && tsharp.last_level == 0) {

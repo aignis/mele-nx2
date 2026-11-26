@@ -1,0 +1,108 @@
+{
+  "male": {
+    "samplers": [
+      "T453_SAMPLER shader=93bf5665 binding=4 raw=00070292,fffff000,05000000,00000000 depth_compare_func=0 compareEnable=0 compareOp=0",
+      "T453_SAMPLER shader=93bf5665 binding=5 raw=00071292,fffff000,0a500000,00000000 depth_compare_func=1 compareEnable=1 compareOp=1",
+      "T453_SAMPLER shader=93bf5665 binding=4 raw=00070292,fffff000,05000000,00000000 depth_compare_func=0 compareEnable=0 compareOp=0",
+      "T453_SAMPLER shader=93bf5665 binding=5 raw=00071292,fffff000,0a500000,00000000 depth_compare_func=1 compareEnable=1 compareOp=1"
+    ],
+    "render_state": [
+      "AUDIT draw=34 indices=41472 depth=1 write=0 func=3 stencil=1",
+      "AUDIT draw=35 indices=1344 depth=1 write=0 func=3 stencil=1",
+      "AUDIT draw=36 indices=5424 depth=1 write=0 func=3 stencil=1",
+      "AUDIT draw=37 indices=5184 depth=1 write=0 func=3 stencil=1",
+      "AUDIT draw=38 indices=36 depth=1 write=0 func=3 stencil=1",
+      "AUDIT draw=39 indices=9588 depth=1 write=0 func=3 stencil=1",
+      "AUDIT draw=40 indices=41472 depth=1 write=0 func=3 stencil=1"
+    ],
+    "draw34_rgba_histogram": {
+      "most_common": [
+        [
+          "00000000",
+          111798
+        ],
+        [
+          "01000000",
+          28108
+        ],
+        [
+          "01080000",
+          21078
+        ],
+        [
+          "02084000",
+          17397
+        ],
+        [
+          "01084000",
+          8340
+        ]
+      ]
+    },
+    "present1_equals_present0": true,
+    "present2_rgb64": true,
+    "draw0_7": {
+      "draw-0000-depth.bin": true,
+      "draw-0001-depth.bin": true,
+      "draw-0002-depth.bin": true,
+      "draw-0003-depth.bin": true,
+      "draw-0004-depth.bin": true,
+      "draw-0005-depth.bin": true,
+      "draw-0006-depth.bin": true,
+      "draw-0007-depth.bin": true
+    }
+  },
+  "female": {
+    "samplers": [
+      "T453_SAMPLER shader=93bf5665 binding=4 raw=00070292,fffff000,05000000,00000000 depth_compare_func=0 compareEnable=0 compareOp=0",
+      "T453_SAMPLER shader=93bf5665 binding=5 raw=00071292,fffff000,0a500000,00000000 depth_compare_func=1 compareEnable=1 compareOp=1",
+      "T453_SAMPLER shader=93bf5665 binding=4 raw=00070292,fffff000,05000000,00000000 depth_compare_func=0 compareEnable=0 compareOp=0",
+      "T453_SAMPLER shader=93bf5665 binding=5 raw=00071292,fffff000,0a500000,00000000 depth_compare_func=1 compareEnable=1 compareOp=1"
+    ],
+    "render_state": [
+      "AUDIT draw=34 indices=36 depth=0 write=0 func=7 stencil=1",
+      "AUDIT draw=35 indices=26160 depth=1 write=0 func=3 stencil=1",
+      "AUDIT draw=36 indices=9588 depth=1 write=0 func=3 stencil=1",
+      "AUDIT draw=37 indices=5790 depth=1 write=0 func=3 stencil=1",
+      "AUDIT draw=38 indices=1344 depth=1 write=0 func=3 stencil=1",
+      "AUDIT draw=39 indices=5292 depth=1 write=0 func=3 stencil=1",
+      "AUDIT draw=40 indices=36 depth=1 write=0 func=3 stencil=1"
+    ],
+    "draw34_rgba_histogram": {
+      "most_common": [
+        [
+          "ffffffff",
+          1850840
+        ],
+        [
+          "474747ff",
+          187079
+        ],
+        [
+          "fefefeff",
+          1380
+        ],
+        [
+          "fdfdfdff",
+          835
+        ],
+        [
+          "fcfcfcff",
+          587
+        ]
+      ]
+    },
+    "present1_equals_present0": true,
+    "present2_rgb64": true,
+    "draw0_7": {
+      "draw-0000-depth.bin": true,
+      "draw-0001-depth.bin": true,
+      "draw-0002-depth.bin": true,
+      "draw-0003-depth.bin": true,
+      "draw-0004-depth.bin": true,
+      "draw-0005-depth.bin": true,
+      "draw-0006-depth.bin": true,
+      "draw-0007-depth.bin": true
+    }
+  }
+}

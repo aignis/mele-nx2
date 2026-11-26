@@ -1,0 +1,254 @@
+{
+  "female": {
+    "roi_xyxy": {
+      "face": [
+        1510,
+        210,
+        1570,
+        285
+      ],
+      "armor": [
+        1430,
+        360,
+        1630,
+        550
+      ],
+      "hair": [
+        1490,
+        140,
+        1560,
+        175
+      ]
+    },
+    "draws": {
+      "35": {
+        "face": {
+          "pixels": 4500,
+          "changed_from_previous": 4500,
+          "different_from_draw16": 0
+        },
+        "armor": {
+          "pixels": 38000,
+          "changed_from_previous": 38000,
+          "different_from_draw16": 25477
+        },
+        "hair": {
+          "pixels": 2450,
+          "changed_from_previous": 2450,
+          "different_from_draw16": 0
+        }
+      },
+      "36": {
+        "face": {
+          "pixels": 4500,
+          "changed_from_previous": 0,
+          "different_from_draw16": 0
+        },
+        "armor": {
+          "pixels": 38000,
+          "changed_from_previous": 7268,
+          "different_from_draw16": 32745
+        },
+        "hair": {
+          "pixels": 2450,
+          "changed_from_previous": 0,
+          "different_from_draw16": 0
+        }
+      },
+      "37": {
+        "face": {
+          "pixels": 4500,
+          "changed_from_previous": 23,
+          "different_from_draw16": 23
+        },
+        "armor": {
+          "pixels": 38000,
+          "changed_from_previous": 0,
+          "different_from_draw16": 32745
+        },
+        "hair": {
+          "pixels": 2450,
+          "changed_from_previous": 874,
+          "different_from_draw16": 874
+        }
+      },
+      "38": {
+        "face": {
+          "pixels": 4500,
+          "changed_from_previous": 26,
+          "different_from_draw16": 49
+        },
+        "armor": {
+          "pixels": 38000,
+          "changed_from_previous": 0,
+          "different_from_draw16": 32745
+        },
+        "hair": {
+          "pixels": 2450,
+          "changed_from_previous": 0,
+          "different_from_draw16": 874
+        }
+      },
+      "39": {
+        "face": {
+          "pixels": 4500,
+          "changed_from_previous": 4381,
+          "different_from_draw16": 4430
+        },
+        "armor": {
+          "pixels": 38000,
+          "changed_from_previous": 0,
+          "different_from_draw16": 32745
+        },
+        "hair": {
+          "pixels": 2450,
+          "changed_from_previous": 728,
+          "different_from_draw16": 1602
+        }
+      },
+      "40": {
+        "face": {
+          "pixels": 4500,
+          "changed_from_previous": 0,
+          "different_from_draw16": 4430
+        },
+        "armor": {
+          "pixels": 38000,
+          "changed_from_previous": 0,
+          "different_from_draw16": 32745
+        },
+        "hair": {
+          "pixels": 2450,
+          "changed_from_previous": 0,
+          "different_from_draw16": 1602
+        }
+      }
+    }
+  },
+  "male": {
+    "roi_xyxy": {
+      "face": [
+        1510,
+        210,
+        1570,
+        285
+      ],
+      "armor": [
+        1430,
+        360,
+        1630,
+        550
+      ],
+      "hair": [
+        1490,
+        140,
+        1560,
+        175
+      ]
+    },
+    "draws": {
+      "35": {
+        "face": {
+          "pixels": 4500,
+          "changed_from_previous": 0,
+          "different_from_draw16": 0
+        },
+        "armor": {
+          "pixels": 38000,
+          "changed_from_previous": 0,
+          "different_from_draw16": 34017
+        },
+        "hair": {
+          "pixels": 2450,
+          "changed_from_previous": 0,
+          "different_from_draw16": 0
+        }
+      },
+      "36": {
+        "face": {
+          "pixels": 4500,
+          "changed_from_previous": 84,
+          "different_from_draw16": 84
+        },
+        "armor": {
+          "pixels": 38000,
+          "changed_from_previous": 0,
+          "different_from_draw16": 34017
+        },
+        "hair": {
+          "pixels": 2450,
+          "changed_from_previous": 261,
+          "different_from_draw16": 261
+        }
+      },
+      "37": {
+        "face": {
+          "pixels": 4500,
+          "changed_from_previous": 4244,
+          "different_from_draw16": 4328
+        },
+        "armor": {
+          "pixels": 38000,
+          "changed_from_previous": 0,
+          "different_from_draw16": 34017
+        },
+        "hair": {
+          "pixels": 2450,
+          "changed_from_previous": 2189,
+          "different_from_draw16": 2450
+        }
+      },
+      "38": {
+        "face": {
+          "pixels": 4500,
+          "changed_from_previous": 0,
+          "different_from_draw16": 4328
+        },
+        "armor": {
+          "pixels": 38000,
+          "changed_from_previous": 0,
+          "different_from_draw16": 34017
+        },
+        "hair": {
+          "pixels": 2450,
+          "changed_from_previous": 0,
+          "different_from_draw16": 2450
+        }
+      },
+      "39": {
+        "face": {
+          "pixels": 4500,
+          "changed_from_previous": 0,
+          "different_from_draw16": 4328
+        },
+        "armor": {
+          "pixels": 38000,
+          "changed_from_previous": 4863,
+          "different_from_draw16": 34378
+        },
+        "hair": {
+          "pixels": 2450,
+          "changed_from_previous": 0,
+          "different_from_draw16": 2450
+        }
+      },
+      "40": {
+        "face": {
+          "pixels": 4500,
+          "changed_from_previous": 0,
+          "different_from_draw16": 4328
+        },
+        "armor": {
+          "pixels": 38000,
+          "changed_from_previous": 31133,
+          "different_from_draw16": 37659
+        },
+        "hair": {
+          "pixels": 2450,
+          "changed_from_previous": 0,
+          "different_from_draw16": 2450
+        }
+      }
+    }
+  }
+}

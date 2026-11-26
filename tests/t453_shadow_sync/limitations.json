@@ -1,0 +1,8 @@
+{
+  "production_fix": false,
+  "visual_gate_passed": false,
+  "Dref_per_pixel_measured": false,
+  "roi_caveat": "Interior screen-space rectangles, not anatomical masks. Jane draw34 rt0 is shadow mask; draw35 rt0 is HDR color, so changed_from_previous at draw35 is not a same-resource comparison. Use different_from_draw16 for that draw.",
+  "confirmed": "Binding 5 Less compares enabled; DepthCompare mapping and depth LessEqual are direct enum mappings; no evidence for flipping comparison. Jane face ROI equals draw16 after draw35 and draw36; armor changes.",
+  "remaining": "Need establish whether face materials produce zero illumination from inputs or fail coverage. No generic production fix justified by these measurements."
+}
