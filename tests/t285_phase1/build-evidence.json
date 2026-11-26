@@ -1,0 +1,16 @@
+{
+  "task": "T285",
+  "host": "TORRE",
+  "stage": "compiled; exclusive QEMU bank pending",
+  "runtime_execution": false,
+  "base_commit": "90d8ea583ed5fddf7ff1693292a20ed94a9aa29c",
+  "binary": "/home/icasula/e1-t285-horizon-phase1/out/t285/host/lift-host",
+  "binary_sha256": "a79afd60fb1db31a4ccc7107a360773897eb1020a20e0632a03afb002bb30729",
+  "translation_units": 124,
+  "compile_failures": 0,
+  "mock_object_in_link_map": false,
+  "provisional_rlimit_as_bytes": 9600000000,
+  "build_command": "python3 tests/t285_phase1/build.py",
+  "smoke_command": "python3 tests/t285_phase1/run.py out/t285/smoke-01 --smoke --wait-bank --timeout 300",
+  "phase2_implemented": false
+}

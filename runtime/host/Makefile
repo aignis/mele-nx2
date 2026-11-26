@@ -34,6 +34,16 @@ CFLAGS += -DLIFT_VIDEOCORE -DME1_HOST_VC_MOCK
 OBJS += lift_videocore_bridge lift_vc_mock vc_dispatch_test vc_dispatch_trampoline
 RENDER_STATS := 1
 endif
+# Linux AArch64 real video_core, linked dynamically against a local sysroot.
+VC_LINUX ?= 0
+ifeq ($(VC_LINUX)$(VC_MOCK),11)
+$(error VC_LINUX and VC_MOCK are mutually exclusive)
+endif
+ifeq ($(VC_LINUX),1)
+CFLAGS += -DLIFT_VIDEOCORE -DME1_HOST_VC_LINUX
+OBJS += lift_videocore_bridge vc_dispatch_test vc_dispatch_trampoline
+RENDER_STATS := 1
+endif
 # Use the bounded platform HLE for pad/audio/user service by default.  The inline
 # bare pad shim clears 128 bytes although OrbisPadData is 120 bytes.
 IO_HLE ?= 1
@@ -208,9 +218,9 @@ $(BUILD)/import_map.o: $(IMP)/import_map.c | $(BUILD)
 cpu-abi-check: $(CORPUS) $(BUILD)/guest_context.o
 	@python3 $(ROOT)/scripts/cpu_abi.py --runtime $(BUILD)/guest_context.o --objects $(CORPUS)
 
-$(TARGET): $(OFILES) $(CORPUS) | cpu-abi-check
+$(TARGET): $(OFILES) $(CORPUS) $(VC_OBJECTS) | cpu-abi-check
 	@echo LINK $@
-	@$(CC) $(LDFLAGS) -o $@ $(sort $(OFILES)) -Wl,--start-group -lgcc -lgcc_eh -lc -Wl,--end-group $(CORPUS)
+	@$(CC) $(LDFLAGS) -o $@ $(sort $(OFILES)) $(VC_OBJECTS) -Wl,--start-group -lgcc -lgcc_eh -lc -Wl,--end-group $(CORPUS) $(VC_LIBS)
 
 run: $(TARGET)
 	qemu-aarch64-static -L /usr/aarch64-linux-gnu -E ME1_GUEST_IMAGE=$(IMAGE) $(TARGET)

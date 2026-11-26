@@ -182,7 +182,7 @@ int main(void) {
     printf("HOST_IMAGE_LOAD bytes=%ld\n", n);
     if (n < 0) return 3;
     lift_arena_init_state();
-#ifdef ME1_HOST_VC_MOCK
+#if defined(ME1_HOST_VC_MOCK) || defined(ME1_HOST_VC_LINUX)
     { extern int lift_vc_bridge_start(void *,uint32_t,uint32_t,void *,size_t);
       extern void lift_vc_bridge_attach(const uint8_t *,uint64_t);
       if (lift_vc_bridge_start(NULL,1920,1080,guest,LIFT_GUEST_SIZE)) return 4;
@@ -210,7 +210,7 @@ int main(void) {
     /* T257: arena mapped, image loaded and imports patched; count first touches from here on. */
     { extern void t257_begin(void); t257_begin(); }
 #endif
-#ifdef ME1_HOST_VC_MOCK
+#if defined(ME1_HOST_VC_MOCK) || defined(ME1_HOST_VC_LINUX)
     if (getenv("ME1_VC_DISPATCH_TEST")) {
         extern int vc_dispatch_test(void); extern void lift_vc_bridge_stop(void);
         int test=vc_dispatch_test(); lift_vc_bridge_stop(); return test;
