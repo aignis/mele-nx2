@@ -10,6 +10,7 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include <errno.h>
+#include "bda_spirv.h"
 #define STR1(x) #x
 #define STR(x) STR1(x)
 #ifndef PROBE_BUILD_ID
@@ -85,6 +86,9 @@ static int run(void) {
     VkInstance instance=VK_NULL_HANDLE; VkDevice device=VK_NULL_HANDLE;
     VkBuffer buffer=VK_NULL_HANDLE; VkDeviceMemory memory=VK_NULL_HANDLE;
     VkCommandPool pool=VK_NULL_HANDLE; VkFence fence=VK_NULL_HANDLE;
+    VkShaderModule shader=VK_NULL_HANDLE;
+    VkPipelineLayout layout=VK_NULL_HANDLE;
+    VkPipeline pipeline=VK_NULL_HANDLE;
     void *arena=NULL, *mapped=NULL;
     const VkDeviceSize size=64ull*1024*1024;
     VkApplicationInfo app={.sType=VK_STRUCTURE_TYPE_APPLICATION_INFO,.pApplicationName="external-host-probe",.apiVersion=VK_API_VERSION_1_1};
@@ -108,8 +112,8 @@ static int run(void) {
     VkPhysicalDeviceMemoryProperties mp; vkGetPhysicalDeviceMemoryProperties(gpu,&mp);
     for(uint32_t i=0;i<mp.memoryTypeCount;i++) record("memoryType=%u flags=0x%x heap=%u\n",i,mp.memoryTypes[i].propertyFlags,mp.memoryTypes[i].heapIndex);
     VkQueueFamilyProperties families[64]; count=64; vkGetPhysicalDeviceQueueFamilyProperties(gpu,&count,families);
-    uint32_t family=UINT32_MAX; for(uint32_t i=0;i<count;i++) if(families[i].queueCount && (families[i].queueFlags&(VK_QUEUE_TRANSFER_BIT|VK_QUEUE_GRAPHICS_BIT|VK_QUEUE_COMPUTE_BIT))) {family=i;break;}
-    if(family==UINT32_MAX) {record("no_transfer_queue\n");goto done;}
+    uint32_t family=UINT32_MAX; for(uint32_t i=0;i<count;i++) if(families[i].queueCount && (families[i].queueFlags&VK_QUEUE_COMPUTE_BIT)) {family=i;break;}
+    if(family==UINT32_MAX) {record("no_compute_queue\n");goto done;}
     float priority=1; VkDeviceQueueCreateInfo qi={.sType=VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO,.queueFamilyIndex=family,.queueCount=1,.pQueuePriorities=&priority};
     const char *ext[]={VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME,VK_KHR_BUFFER_DEVICE_ADDRESS_EXTENSION_NAME};
     VkPhysicalDeviceBufferDeviceAddressFeatures bda={.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES};
@@ -121,12 +125,6 @@ static int run(void) {
     VkDeviceCreateInfo di={.sType=VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO,.queueCreateInfoCount=1,.pQueueCreateInfos=&qi,.pNext=bda_extension?&bda:NULL,.enabledExtensionCount=bda_extension?2:1,.ppEnabledExtensionNames=ext};
     CHECK(vkCreateDevice(gpu,&di,NULL,&device));
     VkQueue queue; vkGetDeviceQueue(device,family,0,&queue);
-    const unsigned sizes[]={64,256,512,1024,2048,3072,3584};
-    for(unsigned i=0;i<sizeof(sizes)/sizeof(sizes[0]);i++) {
-        uint64_t tested=capacity_trial(device,hp.minImportedHostPointerAlignment,(VkDeviceSize)sizes[i]*1024*1024);
-        if(tested>maximum) maximum=tested;
-    }
-    record("capacity maximum_imported_bound_tested=%llu not_driver_limit=1\n",(unsigned long long)maximum);
     if(!bda_extension || !bda.bufferDeviceAddress) {record("BufferCache test unavailable: bufferDeviceAddress feature missing\n");goto done;}
     const VkBufferUsageFlags usage=VK_BUFFER_USAGE_VERTEX_BUFFER_BIT|VK_BUFFER_USAGE_INDEX_BUFFER_BIT|VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT|VK_BUFFER_USAGE_STORAGE_BUFFER_BIT|VK_BUFFER_USAGE_INDIRECT_BUFFER_BIT|VK_BUFFER_USAGE_TRANSFER_SRC_BIT|VK_BUFFER_USAGE_TRANSFER_DST_BIT|VK_BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT;
     record("BufferCache usage=0x%x size=%llu\n",usage,(unsigned long long)size);
@@ -168,31 +166,44 @@ static int run(void) {
     record("vkGetBufferDeviceAddress GPU_VA=0x%llx non_null=%d\n",(unsigned long long)address,address!=0);
     if(!address) goto done;
     CHECK(vkMapMemory(device,memory,0,VK_WHOLE_SIZE,0,&mapped));
-    memset(mapped,0,(size_t)bytes);
+    // Initialize through the actual host pointer imported into Vulkan.
+    uint32_t *initial=arena;
+    for(uint32_t i=0;i<size/4;i++) initial[i]=(i*1664525u)^0x13579bdfu;
     VkMappedMemoryRange range={.sType=VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,.memory=memory,.offset=0,.size=VK_WHOLE_SIZE};
-    if(!coherent) CHECK(vkFlushMappedMemoryRanges(device,1,&range));
+    CHECK(vkFlushMappedMemoryRanges(device,1,&range));
     record("selectedMemoryType=%u coherent=%d flush_required=%d invalidate_required=%d\n",type,coherent,!coherent,!coherent);
+    record("BDA_shader_roundtrip begin bytes=%llu flush_used=1 invalidate_used=1\n",(unsigned long long)size);
+    VkShaderModuleCreateInfo sci={.sType=VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO,.codeSize=sizeof(bda_spirv),.pCode=bda_spirv};
+    CHECK(vkCreateShaderModule(device,&sci,NULL,&shader));
+    VkPushConstantRange push={.stageFlags=VK_SHADER_STAGE_COMPUTE_BIT,.offset=0,.size=sizeof(address)};
+    VkPipelineLayoutCreateInfo lci={.sType=VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO,.pushConstantRangeCount=1,.pPushConstantRanges=&push};
+    CHECK(vkCreatePipelineLayout(device,&lci,NULL,&layout));
+    VkComputePipelineCreateInfo cpi={.sType=VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO,.stage={.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,.stage=VK_SHADER_STAGE_COMPUTE_BIT,.module=shader,.pName="main"},.layout=layout};
+    CHECK(vkCreateComputePipelines(device,VK_NULL_HANDLE,1,&cpi,NULL,&pipeline));
     VkCommandPoolCreateInfo pci={.sType=VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO,.queueFamilyIndex=family}; CHECK(vkCreateCommandPool(device,&pci,NULL,&pool));
     VkCommandBufferAllocateInfo ca={.sType=VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO,.commandPool=pool,.level=VK_COMMAND_BUFFER_LEVEL_PRIMARY,.commandBufferCount=1};
     VkCommandBuffer cmd; CHECK(vkAllocateCommandBuffers(device,&ca,&cmd));
     VkCommandBufferBeginInfo begin={.sType=VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO}; CHECK(vkBeginCommandBuffer(cmd,&begin));
-    for(uint32_t i=0;i<4;i++) vkCmdFillBuffer(cmd,buffer,i*(size/4),size/4,0x13579bdfu^(0x11111111u*i));
-    VkBufferMemoryBarrier barrier={.sType=VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER,.srcAccessMask=VK_ACCESS_TRANSFER_WRITE_BIT,.dstAccessMask=VK_ACCESS_HOST_READ_BIT,.srcQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED,.dstQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED,.buffer=buffer,.offset=0,.size=size};
-    vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_HOST_BIT,0,0,NULL,1,&barrier,0,NULL);
+    VkMemoryBarrier host_ready={.sType=VK_STRUCTURE_TYPE_MEMORY_BARRIER,.srcAccessMask=VK_ACCESS_HOST_WRITE_BIT,.dstAccessMask=VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT};
+    vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_HOST_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,0,1,&host_ready,0,NULL,0,NULL);
+    vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_COMPUTE,pipeline);
+    vkCmdPushConstants(cmd,layout,VK_SHADER_STAGE_COMPUTE_BIT,0,sizeof(address),&address);
+    vkCmdDispatch(cmd,4096,1,1);
+    VkBufferMemoryBarrier barrier={.sType=VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER,.srcAccessMask=VK_ACCESS_SHADER_WRITE_BIT,.dstAccessMask=VK_ACCESS_HOST_READ_BIT,.srcQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED,.dstQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED,.buffer=buffer,.offset=0,.size=size};
+    vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_HOST_BIT,0,0,NULL,1,&barrier,0,NULL);
     CHECK(vkEndCommandBuffer(cmd));
     VkFenceCreateInfo fi={.sType=VK_STRUCTURE_TYPE_FENCE_CREATE_INFO}; CHECK(vkCreateFence(device,&fi,NULL,&fence));
     VkSubmitInfo si={.sType=VK_STRUCTURE_TYPE_SUBMIT_INFO,.commandBufferCount=1,.pCommandBuffers=&cmd};
     CHECK(vkQueueSubmit(queue,1,&si,fence)); submitted=1;
     CHECK(vkWaitForFences(device,1,&fence,VK_TRUE,30000000000ull));
     submitted=0; // Fence completion permits resource destruction without an idle wait.
-    if(!coherent) CHECK(vkInvalidateMappedMemoryRanges(device,1,&range));
+    CHECK(vkInvalidateMappedMemoryRanges(device,1,&range));
     uint64_t bad=0,first=UINT64_MAX;
     const volatile unsigned char *cpu=arena;
-    for(uint64_t i=0;i<size;i++) { uint32_t pattern=0x13579bdfu^(0x11111111u*(uint32_t)(i/(size/4))); unsigned char expected=(pattern>>((i%4)*8))&255; if(cpu[i]!=expected) {if(!bad) first=i;bad++;} }
-    record("CPU_original_pointer_byte_compare bytes=%llu mismatches=%llu first=%llu flush_used=%d invalidate_used=%d\n",(unsigned long long)size,(unsigned long long)bad,(unsigned long long)first,!coherent,!coherent);
+    for(uint64_t i=0;i<size;i++) { uint32_t word=(uint32_t)(i/4); uint32_t pattern=(((word*1664525u)^0x13579bdfu)^0xa5a5a5a5u)+word; unsigned char expected=(pattern>>((i%4)*8))&255; if(cpu[i]!=expected) {if(!bad) first=i;bad++;} }
+    record("CPU_shader_BDA_original_pointer_byte_compare bytes=%llu mismatches=%llu first=%llu flush_used=%d invalidate_used=%d\n",(unsigned long long)size,(unsigned long long)bad,(unsigned long long)first,1,1);
     pass=bad==0;
 done:
-    record("RESULT pass=%d max_imported_allocation_tested=%llu max_cpu_verified_size=%llu buffer_cpu_test_size=67108864 (not_driver_limit)\n",pass,(unsigned long long)maximum,(unsigned long long)(pass?size:0));
     if(device) {
         if(submitted) {
             // A timed out or failed fence can leave live GPU work. Do not wait again
@@ -200,13 +211,27 @@ done:
             record("cleanup_skipped_gpu_work_unconfirmed; exiting without vkDeviceWaitIdle\n");
             return 1;
         }
+        if(pipeline) vkDestroyPipeline(device,pipeline,NULL);
+        if(layout) vkDestroyPipelineLayout(device,layout,NULL);
+        if(shader) vkDestroyShaderModule(device,shader,NULL);
         if(mapped) vkUnmapMemory(device,memory);
         if(fence) vkDestroyFence(device,fence,NULL);
         if(pool) vkDestroyCommandPool(device,pool,NULL);
         if(buffer) vkDestroyBuffer(device,buffer,NULL);
         if(memory) vkFreeMemory(device,memory,NULL);
+        free(arena); arena=NULL;
+        // The shader test and its resources precede all capacity trials.
+        if(pass) {
+    const unsigned sizes[]={64,256,512,1024,2048,3072,3584};
+    for(unsigned i=0;i<sizeof(sizes)/sizeof(sizes[0]);i++) {
+        uint64_t tested=capacity_trial(device,hp.minImportedHostPointerAlignment,(VkDeviceSize)sizes[i]*1024*1024);
+        if(tested>maximum) maximum=tested;
+    }
+    record("capacity maximum_imported_bound_tested=%llu not_driver_limit=1\n",(unsigned long long)maximum);
+        } else record("capacity skipped: BDA shader roundtrip did not pass\n");
         vkDestroyDevice(device,NULL);
     }
+    record("RESULT pass=%d max_imported_allocation_tested=%llu max_cpu_verified_size=%llu buffer_cpu_test_size=67108864 (not_driver_limit)\n",pass,(unsigned long long)maximum,(unsigned long long)(pass?size:0));
     free(arena); if(instance) vkDestroyInstance(instance,NULL);
     return pass?0:1;
 }
@@ -256,7 +281,7 @@ int main(void) {
         if(mounted_here) fsdevUnmountDevice("sdmc");
         smExit();return 2;
     }
-    record("external-host-probe T319 build=" STR(PROBE_BUILD_ID) " %s %s run=%s\n",__DATE__,__TIME__,path);
+    record("external-host-probe T339 build=" STR(PROBE_BUILD_ID) " %s %s run=%s\n",__DATE__,__TIME__,path);
     int result=run();
     record("exit result=%d\n",result);
     if(fclose(logfile)!=0) debug_error("log.close",errno);
