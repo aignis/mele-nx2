@@ -17,6 +17,9 @@
 #include <vk_mem_alloc.h>
 #include "m2_buffer_allocation.h"
 #include "t249_oom_retry.h"
+#if ME1_HOST_IMPORT_BUFFERS
+#include "t351_host_import.h"
+#endif
 #ifdef __SWITCH__
 #include "t8_oom_diag.cpp"
 #endif
@@ -81,7 +84,7 @@ UniqueBuffer::UniqueBuffer(vk::Device device_, VmaAllocator allocator_)
     : device{device_}, allocator{allocator_} {}
 
 UniqueBuffer::~UniqueBuffer() {
-    if (buffer) {
+    if (buffer && allocation) {
         vmaDestroyBuffer(allocator, buffer, allocation);
 
     }
@@ -165,6 +168,16 @@ Buffer::Buffer(const Vulkan::Instance& instance_, Vulkan::Scheduler& scheduler_,
     }
     is_coherent = property_flags & VK_MEMORY_PROPERTY_HOST_COHERENT_BIT;
 }
+
+#if ME1_HOST_IMPORT_BUFFERS
+Buffer::Buffer(const Vulkan::Instance& inst,Vulkan::Scheduler& sched,MemoryUsage u,VAddr addr,vk::BufferUsageFlags,u64 size,bool)
+ : cpu_addr{addr},size_bytes{size},instance{&inst},scheduler{&sched},usage{u},buffer{inst.GetDevice(),inst.GetAllocator()} {
+ buffer.allocation=VK_NULL_HANDLE;
+ buffer.buffer=vk::Buffer{T351::imported.buffer};
+ buffer.bda_addr=inst.GetDevice().getBufferAddress(vk::BufferDeviceAddressInfo{.buffer=buffer.buffer});
+ ASSERT_MSG(buffer.bda_addr!=0,"Imported arena has no BDA");
+}
+#endif
 
 void Buffer::Fill(u64 offset, u32 num_bytes, u32 value) {
     scheduler->EndRendering();

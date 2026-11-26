@@ -23,7 +23,17 @@
 #include "t292_budget.h"
 #include "t31_metrics.h"
 #include "t32_drain.h"
+#if ME1_HOST_IMPORT_BUFFERS
+#include "t351_host_import.h"
+#include "t8_guest_memory.h"
+#include <unordered_map>
+#endif
 namespace VideoCore {
+#if ME1_HOST_IMPORT_BUFFERS
+static std::unordered_map<const BufferCache*,BufferId> imported_ids;
+static uint64_t imported_bias{},imported_size{};
+static bool imported_range(const BufferCache* c,uint64_t a,uint64_t n){return imported_ids.contains(c) && a>=imported_bias && a-imported_bias<=imported_size && n<=imported_size-(a-imported_bias);}
+#endif
 
 static constexpr size_t DataShareBufferSize = 64_KB;
 static constexpr size_t StagingBufferSize = 128_MB;
@@ -53,10 +63,30 @@ BufferCache::BufferCache(const Vulkan::Instance& instance_, Vulkan::Scheduler& s
 
     std::memset(gds_buffer.mapped_data.data(), 0, DataShareBufferSize);
 
+#if ME1_HOST_IMPORT_BUFFERS
+#ifdef __SWITCH__
+    void* host=T8::guest_base; imported_bias=0; imported_size=T8::guest_size;
+#else
+    void* host=T351::test_host; imported_bias=T351::test_bias; imported_size=T351::test_size;
+#endif
+    if(T351::enabled && host && imported_size && imported_size<=UINT32_MAX &&
+       T351::Create(static_cast<VkPhysicalDevice>(instance.GetPhysicalDevice()),static_cast<VkDevice>(instance.GetDevice()),host,imported_size,static_cast<VkBufferUsageFlags>(AllFlags | vk::BufferUsageFlagBits::eShaderDeviceAddress))) {
+        auto id=slot_buffers.insert(instance,scheduler,MemoryUsage::DeviceLocal,imported_bias,AllFlags | vk::BufferUsageFlagBits::eShaderDeviceAddress,imported_size,true);
+        imported_ids.emplace(this,id); Register(id);
+        std::fprintf(stderr,"T351_HOST_IMPORT size=%llu bda=%llx\n",(unsigned long long)imported_size,(unsigned long long)slot_buffers[id].BufferDeviceAddress());
+    }
+#ifdef __SWITCH__
+    ASSERT_MSG(imported_ids.contains(this),"T351 host arena import failed");
+#endif
+#endif
     trigger_gc_memory = critical_gc_memory = T292::Budget();
 }
 
-BufferCache::~BufferCache() = default;
+BufferCache::~BufferCache() {
+#if ME1_HOST_IMPORT_BUFFERS
+ if(imported_ids.erase(this)){scheduler.Finish();T351::Destroy();}
+#endif
+}
 
 void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
     if (!IsRegionRegistered(device_addr, size)) {
@@ -67,6 +97,18 @@ void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
 }
 
 void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
+#if ME1_HOST_IMPORT_BUFFERS
+    if(imported_range(this,device_addr,size)) {
+        liverpool->SendCommand<true>([this,device_addr,size,is_write] {
+            scheduler.EndRendering();
+            vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,.srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer{T351::imported.buffer},.offset=device_addr-imported_bias,.size=size};
+            scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
+            scheduler.Finish(); ASSERT_MSG(T351::Sync(device_addr-imported_bias,size,false),"host arena invalidate failed");
+            gpu_modified_ranges.Subtract(device_addr,size); memory_tracker->UnmarkRegionAsGpuModified(device_addr,size);
+            if(is_write)memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+        }); return;
+    }
+#endif
     liverpool->SendCommand<true>([this, device_addr, size, is_write] {
         Buffer& buffer = slot_buffers[FindBuffer(device_addr, size)];
         // GPU-modified ranges come as many small scattered islands, so the download
@@ -400,6 +442,12 @@ void BufferCache::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, 
 
 std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, bool is_written,
                                                   bool is_texel_buffer, BufferId buffer_id) {
+#if ME1_HOST_IMPORT_BUFFERS
+    if(imported_range(this,device_addr,size)) {
+        Buffer& b=slot_buffers[imported_ids.at(this)]; SynchronizeBuffer(b,device_addr,size,is_written,is_texel_buffer);
+        if(is_written)gpu_modified_ranges.Add(device_addr,size); return {&b,static_cast<u32>(device_addr-imported_bias)};
+    }
+#endif
     // For read-only buffers use device local stream buffer to reduce renderpass breaks.
     if (!is_written && size <= CACHING_PAGESIZE && !IsRegionGpuModified(device_addr, size)) {
         const u64 offset = stream_buffer.Copy(device_addr, size, instance.UniformMinAlignment());
@@ -417,6 +465,9 @@ std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, b
 }
 
 std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 size) {
+#if ME1_HOST_IMPORT_BUFFERS
+    if(imported_range(this,gpu_addr,size))return ObtainBuffer(gpu_addr,size,false,false);
+#endif
     // Check if any buffer contains the full requested range.
     const BufferId buffer_id = page_table[gpu_addr >> CACHING_PAGEBITS].buffer_id;
     if (buffer_id) {
@@ -451,6 +502,11 @@ bool BufferCache::IsRegionGpuModified(VAddr addr, size_t size) {
 }
 
 BufferId BufferCache::FindBuffer(VAddr device_addr, u32 size) {
+#if ME1_HOST_IMPORT_BUFFERS
+    if(imported_range(this,device_addr,size))return imported_ids.at(this);
+    if(imported_ids.contains(this) && device_addr<imported_bias+imported_size && (device_addr>=imported_bias || size>imported_bias-device_addr))
+        ASSERT_MSG(false,"buffer crosses host-import boundary");
+#endif
     ASSERT(device_addr != 0);
     const u64 page = device_addr >> CACHING_PAGEBITS;
     const BufferId buffer_id = page_table[page].buffer_id;
@@ -687,6 +743,15 @@ void BufferCache::ChangeRegister(BufferId buffer_id) {
 
 bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size, bool is_written,
                                     bool is_texel_buffer) {
+#if ME1_HOST_IMPORT_BUFFERS
+    if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
+        if(dirty_scanner)dirty_scanner->Scan(device_addr,size);
+        memory_tracker->ForEachUploadRange(device_addr,size,is_written,
+          [&](u64 a,u64 n){ASSERT_MSG(T351::Sync(a-imported_bias,n,true),"host arena flush failed");},[]{});
+        if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);
+        return false;
+    }
+#endif
     T292::Touch(&buffer, scheduler.CurrentTick());
     T292::Touch(&buffer, scheduler.CurrentTick());
     if (dirty_scanner) {
@@ -945,6 +1010,9 @@ void BufferCache::RunGarbageCollector() {
     const auto ticks_to_destroy = std::min<uint64_t>(aggressive ? 80 : 160, gc_tick);
     lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, [&](BufferId id) {
         Buffer& buffer = slot_buffers[id];
+#if ME1_HOST_IMPORT_BUFFERS
+        if(imported_ids.contains(this) && imported_ids.at(this)==id)return false;
+#endif
         if (buffer.is_deleted || !T292::Old(&buffer, scheduler.CurrentTick()) ||
             gpu_modified_ranges.Intersects(buffer.CpuAddr(), buffer.SizeBytes()) ||
             IsRegionGpuModified(buffer.CpuAddr(), buffer.SizeBytes())) return false;
@@ -1016,7 +1084,17 @@ void BufferCache::DeleteBuffer(BufferId buffer_id) {
 #include "t292_budget.h"
 #include "t31_metrics.h"
 #include "t32_drain.h"
+#if ME1_HOST_IMPORT_BUFFERS
+#include "t351_host_import.h"
+#include "t8_guest_memory.h"
+#include <unordered_map>
+#endif
 namespace VideoCore {
+#if ME1_HOST_IMPORT_BUFFERS
+static std::unordered_map<const BufferCache*,BufferId> imported_ids;
+static uint64_t imported_bias{},imported_size{};
+static bool imported_range(const BufferCache* c,uint64_t a,uint64_t n){return imported_ids.contains(c) && a>=imported_bias && a-imported_bias<=imported_size && n<=imported_size-(a-imported_bias);}
+#endif
 
 static constexpr size_t DataShareBufferSize = 64_KB;
 static constexpr size_t StagingBufferSize = 128_MB;
@@ -1046,10 +1124,30 @@ BufferCache::BufferCache(const Vulkan::Instance& instance_, Vulkan::Scheduler& s
 
     std::memset(gds_buffer.mapped_data.data(), 0, DataShareBufferSize);
 
+#if ME1_HOST_IMPORT_BUFFERS
+#ifdef __SWITCH__
+    void* host=T8::guest_base; imported_bias=0; imported_size=T8::guest_size;
+#else
+    void* host=T351::test_host; imported_bias=T351::test_bias; imported_size=T351::test_size;
+#endif
+    if(T351::enabled && host && imported_size && imported_size<=UINT32_MAX &&
+       T351::Create(static_cast<VkPhysicalDevice>(instance.GetPhysicalDevice()),static_cast<VkDevice>(instance.GetDevice()),host,imported_size,static_cast<VkBufferUsageFlags>(AllFlags | vk::BufferUsageFlagBits::eShaderDeviceAddress))) {
+        auto id=slot_buffers.insert(instance,scheduler,MemoryUsage::DeviceLocal,imported_bias,AllFlags | vk::BufferUsageFlagBits::eShaderDeviceAddress,imported_size,true);
+        imported_ids.emplace(this,id); Register(id);
+        std::fprintf(stderr,"T351_HOST_IMPORT size=%llu bda=%llx\n",(unsigned long long)imported_size,(unsigned long long)slot_buffers[id].BufferDeviceAddress());
+    }
+#ifdef __SWITCH__
+    ASSERT_MSG(imported_ids.contains(this),"T351 host arena import failed");
+#endif
+#endif
     trigger_gc_memory = critical_gc_memory = T292::Budget();
 }
 
-BufferCache::~BufferCache() = default;
+BufferCache::~BufferCache() {
+#if ME1_HOST_IMPORT_BUFFERS
+ if(imported_ids.erase(this)){scheduler.Finish();T351::Destroy();}
+#endif
+}
 
 void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
     if (!IsRegionRegistered(device_addr, size)) {
@@ -1060,6 +1158,18 @@ void BufferCache::InvalidateMemory(VAddr device_addr, u64 size) {
 }
 
 void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
+#if ME1_HOST_IMPORT_BUFFERS
+    if(imported_range(this,device_addr,size)) {
+        liverpool->SendCommand<true>([this,device_addr,size,is_write] {
+            scheduler.EndRendering();
+            vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,.srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer{T351::imported.buffer},.offset=device_addr-imported_bias,.size=size};
+            scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
+            scheduler.Finish(); ASSERT_MSG(T351::Sync(device_addr-imported_bias,size,false),"host arena invalidate failed");
+            gpu_modified_ranges.Subtract(device_addr,size); memory_tracker->UnmarkRegionAsGpuModified(device_addr,size);
+            if(is_write)memory_tracker->MarkRegionAsCpuModified(device_addr,size);
+        }); return;
+    }
+#endif
     liverpool->SendCommand<true>([this, device_addr, size, is_write] {
         Buffer& buffer = slot_buffers[FindBuffer(device_addr, size)];
         // GPU-modified ranges come as many small scattered islands, so the download
@@ -1390,6 +1500,12 @@ void BufferCache::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, 
 
 std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, bool is_written,
                                                   bool is_texel_buffer, BufferId buffer_id) {
+#if ME1_HOST_IMPORT_BUFFERS
+    if(imported_range(this,device_addr,size)) {
+        Buffer& b=slot_buffers[imported_ids.at(this)]; SynchronizeBuffer(b,device_addr,size,is_written,is_texel_buffer);
+        if(is_written)gpu_modified_ranges.Add(device_addr,size); return {&b,static_cast<u32>(device_addr-imported_bias)};
+    }
+#endif
     // For read-only buffers use device local stream buffer to reduce renderpass breaks.
     if (!is_written && size <= CACHING_PAGESIZE && !IsRegionGpuModified(device_addr, size)) {
         const u64 offset = stream_buffer.Copy(device_addr, size, instance.UniformMinAlignment());
@@ -1407,6 +1523,9 @@ std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, b
 }
 
 std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 size) {
+#if ME1_HOST_IMPORT_BUFFERS
+    if(imported_range(this,gpu_addr,size))return ObtainBuffer(gpu_addr,size,false,false);
+#endif
     // Check if any buffer contains the full requested range.
     const BufferId buffer_id = page_table[gpu_addr >> CACHING_PAGEBITS].buffer_id;
     if (buffer_id) {
@@ -1441,6 +1560,11 @@ bool BufferCache::IsRegionGpuModified(VAddr addr, size_t size) {
 }
 
 BufferId BufferCache::FindBuffer(VAddr device_addr, u32 size) {
+#if ME1_HOST_IMPORT_BUFFERS
+    if(imported_range(this,device_addr,size))return imported_ids.at(this);
+    if(imported_ids.contains(this) && device_addr<imported_bias+imported_size && (device_addr>=imported_bias || size>imported_bias-device_addr))
+        ASSERT_MSG(false,"buffer crosses host-import boundary");
+#endif
     ASSERT(device_addr != 0);
     const u64 page = device_addr >> CACHING_PAGEBITS;
     const BufferId buffer_id = page_table[page].buffer_id;
@@ -1653,6 +1777,15 @@ void BufferCache::ChangeRegister(BufferId buffer_id) {
 
 bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size, bool is_written,
                                     bool is_texel_buffer) {
+#if ME1_HOST_IMPORT_BUFFERS
+    if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
+        if(dirty_scanner)dirty_scanner->Scan(device_addr,size);
+        memory_tracker->ForEachUploadRange(device_addr,size,is_written,
+          [&](u64 a,u64 n){ASSERT_MSG(T351::Sync(a-imported_bias,n,true),"host arena flush failed");},[]{});
+        if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);
+        return false;
+    }
+#endif
     T292::Touch(&buffer, scheduler.CurrentTick());
     T292::Touch(&buffer, scheduler.CurrentTick());
     if (dirty_scanner) {
@@ -1911,6 +2044,9 @@ void BufferCache::RunGarbageCollector() {
     const auto ticks_to_destroy = std::min<uint64_t>(aggressive ? 80 : 160, gc_tick);
     lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, [&](BufferId id) {
         Buffer& buffer = slot_buffers[id];
+#if ME1_HOST_IMPORT_BUFFERS
+        if(imported_ids.contains(this) && imported_ids.at(this)==id)return false;
+#endif
         if (buffer.is_deleted || !T292::Old(&buffer, scheduler.CurrentTick()) ||
             gpu_modified_ranges.Intersects(buffer.CpuAddr(), buffer.SizeBytes()) ||
             IsRegionGpuModified(buffer.CpuAddr(), buffer.SizeBytes())) return false;
