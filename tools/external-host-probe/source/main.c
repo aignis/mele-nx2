@@ -16,9 +16,20 @@
 #define PROBE_BUILD_ID unversioned
 #endif
 static FILE *logfile;
+static void debug_error(const char *operation, long code) {
+    char text[256];
+    int n=snprintf(text,sizeof(text),"external-host-probe T312 %s error=%ld\n",operation,code);
+    if(n>0) svcOutputDebugString(text,strnlen(text,sizeof(text)));
+}
 static void record(const char *fmt, ...) {
-    va_list a; va_start(a,fmt); vfprintf(logfile,fmt,a); va_end(a);
-    fflush(logfile); fsync(fileno(logfile));
+    char text[1024];
+    va_list a, copy; va_start(a,fmt); va_copy(copy,a);
+    int n=vsnprintf(text,sizeof(text),fmt,copy); va_end(copy);
+    if(n>0) svcOutputDebugString(text,strnlen(text,sizeof(text)));
+    if(vfprintf(logfile,fmt,a)<0) debug_error("log.write",errno);
+    va_end(a);
+    if(fflush(logfile)!=0) debug_error("log.flush",errno);
+    if(fsync(fileno(logfile))!=0) debug_error("log.fsync",errno);
 }
 #define CHECK(x) do { VkResult r=(x); record("%s result=%d\n",#x,r); if(r!=VK_SUCCESS) goto done; } while(0)
 static int run(void) {
@@ -33,7 +44,7 @@ static int run(void) {
     CHECK(vkCreateInstance(&ici,NULL,&instance));
     VkPhysicalDevice physical[8]; uint32_t count=8;
     CHECK(vkEnumeratePhysicalDevices(instance,&count,physical));
-    if(!count) goto done;
+    if(!count) {record("no_physical_devices\n");goto done;}
     VkPhysicalDevice gpu=physical[0];
     VkExtensionProperties extensions[256]; count=256;
     CHECK(vkEnumerateDeviceExtensionProperties(gpu,NULL,&count,extensions));
@@ -48,7 +59,7 @@ static int run(void) {
     for(uint32_t i=0;i<mp.memoryTypeCount;i++) record("memoryType=%u flags=0x%x heap=%u\n",i,mp.memoryTypes[i].propertyFlags,mp.memoryTypes[i].heapIndex);
     VkQueueFamilyProperties families[64]; count=64; vkGetPhysicalDeviceQueueFamilyProperties(gpu,&count,families);
     uint32_t family=UINT32_MAX; for(uint32_t i=0;i<count;i++) if(families[i].queueCount && (families[i].queueFlags&(VK_QUEUE_TRANSFER_BIT|VK_QUEUE_GRAPHICS_BIT|VK_QUEUE_COMPUTE_BIT))) {family=i;break;}
-    if(family==UINT32_MAX) goto done;
+    if(family==UINT32_MAX) {record("no_transfer_queue\n");goto done;}
     float priority=1; VkDeviceQueueCreateInfo qi={.sType=VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO,.queueFamilyIndex=family,.queueCount=1,.pQueuePriorities=&priority};
     const char *ext=VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME;
     VkDeviceCreateInfo di={.sType=VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO,.queueCreateInfoCount=1,.pQueueCreateInfos=&qi,.enabledExtensionCount=1,.ppEnabledExtensionNames=&ext};
@@ -69,7 +80,7 @@ static int run(void) {
     record("requested=%llu allocationSize=%llu alignment=%llu source=aligned_heap_standin_guest_arena\n",(unsigned long long)size,(unsigned long long)bytes,(unsigned long long)alignment);
     if(!alignment || (alignment&(alignment-1)) || posix_memalign(&arena,(size_t)alignment,(size_t)bytes)) {record("heap_allocation_failed\n");goto done;}
     PFN_vkGetMemoryHostPointerPropertiesEXT query=(PFN_vkGetMemoryHostPointerPropertiesEXT)vkGetDeviceProcAddr(device,"vkGetMemoryHostPointerPropertiesEXT");
-    if(!query) goto done;
+    if(!query) {record("vkGetMemoryHostPointerPropertiesEXT unavailable\n");goto done;}
     VkMemoryHostPointerPropertiesEXT ptr={.sType=VK_STRUCTURE_TYPE_MEMORY_HOST_POINTER_PROPERTIES_EXT};
     record("vkGetMemoryHostPointerPropertiesEXT pointer=%p\n",arena);
     CHECK(query(device,VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT,arena,&ptr));
@@ -101,6 +112,7 @@ static int run(void) {
     VkSubmitInfo si={.sType=VK_STRUCTURE_TYPE_SUBMIT_INFO,.commandBufferCount=1,.pCommandBuffers=&cmd};
     CHECK(vkQueueSubmit(queue,1,&si,fence)); submitted=1;
     CHECK(vkWaitForFences(device,1,&fence,VK_TRUE,30000000000ull));
+    submitted=0; // Fence completion permits resource destruction without an idle wait.
     if(!coherent) CHECK(vkInvalidateMappedMemoryRanges(device,1,&range));
     uint64_t bad=0,first=UINT64_MAX;
     const volatile unsigned char *cpu=arena;
@@ -110,7 +122,12 @@ static int run(void) {
 done:
     record("RESULT pass=%d max_imported_allocation_tested=%llu max_cpu_verified_size=%llu buffer_test_limit=67108864 (not_driver_limit)\n",pass,(unsigned long long)maximum,(unsigned long long)(pass?size:0));
     if(device) {
-        if(submitted) { VkResult idle=vkDeviceWaitIdle(device); record("cleanup_idle=%d\n",idle); }
+        if(submitted) {
+            // A timed out or failed fence can leave live GPU work. Do not wait again
+            // or destroy its resources; process exit reclaims them.
+            record("cleanup_skipped_gpu_work_unconfirmed; exiting without vkDeviceWaitIdle\n");
+            return 1;
+        }
         if(mapped) vkUnmapMemory(device,memory);
         if(fence) vkDestroyFence(device,fence,NULL);
         if(pool) vkDestroyCommandPool(device,pool,NULL);
@@ -121,22 +138,56 @@ done:
     free(arena); if(instance) vkDestroyInstance(instance,NULL);
     return pass?0:1;
 }
-int main(void) {
-    if(R_FAILED(smInitialize())) return 2;
-    if(R_FAILED(fsdevMountSdmc())) {smExit();return 2;}
-    mkdir("sdmc:/external-host-probe",0777);
-    char path[160], directory[128]; int fd=-1;
-    // mkdir atomically reserves a fresh directory, including after an interrupted boot.
-    for(unsigned i=0;i<100000;i++) {
-        snprintf(directory,sizeof(directory),"sdmc:/external-host-probe/run-%05u",i);
-        if(mkdir(directory,0777)==0) {
-            snprintf(path,sizeof(path),"%s/probe.log",directory);
-            fd=open(path,O_WRONLY|O_CREAT|O_EXCL,0666); break;
-        }
-        if(errno!=EEXIST) break;
+static int open_run_log(char *path, size_t capacity) {
+    if(mkdir("sdmc:/me1",0777)!=0 && errno!=EEXIST) {
+        debug_error("mkdir.me1",errno); return -1;
     }
-    if(fd<0) return 2;
-    logfile=fdopen(fd,"w"); if(!logfile) {close(fd);return 2;}
-    record("external-host-probe T299 build=" STR(PROBE_BUILD_ID) " %s %s run=%s\n",__DATE__,__TIME__,path);
-    int rc=run(); fclose(logfile); fsdevUnmountDevice("sdmc"); smExit(); return rc;
+    if(mkdir("sdmc:/me1/probes",0777)!=0 && errno!=EEXIST) {
+        debug_error("mkdir.probes",errno); return -1;
+    }
+    for(unsigned i=0;i<100000;i++) {
+        char directory[128];
+        snprintf(directory,sizeof(directory),"sdmc:/me1/probes/external-host-run-%05u",i);
+        if(mkdir(directory,0777)==0) {
+            snprintf(path,capacity,"%s/probe.log",directory);
+            int fd=open(path,O_WRONLY|O_CREAT|O_EXCL,0666);
+            if(fd<0) debug_error("open.probe.log",errno);
+            return fd;
+        }
+        if(errno!=EEXIST) {debug_error("mkdir.run",errno);return -1;}
+    }
+    debug_error("run_directories_exhausted",100000);
+    return -1;
+}
+int main(void) {
+    Result rc=smInitialize();
+    if(R_FAILED(rc)) {debug_error("smInitialize",rc);return 2;}
+    // libounce normally mounts sdmc before main. Try it before mounting again.
+    char path[160];
+    int mounted_here=0;
+    int fd=open_run_log(path,sizeof(path));
+    if(fd<0) {
+        rc=fsdevMountSdmc();
+        debug_error("fallback.fsdevMountSdmc.result",rc);
+        mounted_here=R_SUCCEEDED(rc);
+        fd=open_run_log(path,sizeof(path));
+    }
+    if(fd<0) {
+        debug_error("exit.log_open_failed",2);
+        if(mounted_here) fsdevUnmountDevice("sdmc");
+        smExit();return 2;
+    }
+    logfile=fdopen(fd,"w");
+    if(!logfile) {
+        debug_error("fdopen",errno);
+        if(close(fd)!=0) debug_error("close",errno);
+        if(mounted_here) fsdevUnmountDevice("sdmc");
+        smExit();return 2;
+    }
+    record("external-host-probe T312 build=" STR(PROBE_BUILD_ID) " %s %s run=%s\n",__DATE__,__TIME__,path);
+    int result=run();
+    record("exit result=%d\n",result);
+    if(fclose(logfile)!=0) debug_error("log.close",errno);
+    if(mounted_here) fsdevUnmountDevice("sdmc");
+    smExit();return result;
 }
