@@ -77,3 +77,35 @@ extern "C" void t8_oom_report(VmaAllocator allocator,const VkBufferCreateInfo *b
  if(!w.overflow) { write_all(text,w.n); sync_dump(); }
  __atomic_store_n(&busy,0,__ATOMIC_RELEASE);
 }
+
+#include <mutex>
+#include <chrono>
+#include "t32_drain.h"
+extern "C" uint64_t t33_active_bytes(void);
+extern "C" uint64_t t33_cached_vma(void);
+namespace {
+struct T33Row { uint64_t seq,tick,tick_ms,gfx,compute,vma,type0,active,pending,tex; unsigned drain; };
+std::mutex t33_mutex;
+T33Row t33_rows[32]{}; uint64_t t33_seq;
+std::atomic<uint64_t> t33_gfx{},t33_compute_hash{};
+std::atomic_flag t33_dumped=ATOMIC_FLAG_INIT;
+}
+extern "C" void t33_graphics(uint64_t h) { t33_gfx.store(h); }
+extern "C" void t33_compute(uint64_t h) { t33_compute_hash.store(h); }
+extern "C" void t33_submit(uint64_t tick,unsigned drain) {
+ auto ms=std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+ auto vma=t33_cached_vma();
+ std::lock_guard lock(t33_mutex); auto seq=++t33_seq;
+ t33_rows[(seq-1)%32]={seq,tick,(uint64_t)ms,t33_gfx.load(),t33_compute_hash.load(),vma,T31::type_used[0].load(),t33_active_bytes(),t32_pending_bytes(),T32::image_bytes.load(),drain};
+}
+extern "C" void t33_fatal(const char* op,int32_t result) {
+ if(t33_dumped.test_and_set()) return;
+ T33Row rows[32]{}; uint64_t count;
+ {std::lock_guard lock(t33_mutex); count=t33_seq; for(unsigned i=0;i<32;++i)rows[i]=t33_rows[i];}
+ char path[512]; int out=-1; if(lift_session_path(path,sizeof path,"t8-fatal.log")) out=open(path,O_WRONLY|O_APPEND);
+ char line[512]; auto emit=[&](int n){if(n<=0 || n>=(int)sizeof line)return; (void)write(2,line,n); if(out>=0)(void)write(out,line,n);};
+ emit(snprintf(line,sizeof line,"T33_FATAL operation=%s result=%d\n",op,result));
+ uint64_t start=count>32?count-31:1;
+ for(uint64_t i=start;i<=count;++i){auto &r=rows[(i-1)%32];emit(snprintf(line,sizeof line,"T33_SUBMIT seq=%llu tick=%llu tick_ms=%llu graphics_hash=%016llx compute_hash=%016llx vma_block_bytes=%llu type0_used=%llu active_bytes=%llu pending_bytes=%llu tex_image_bytes=%llu preventive=%u\n",(unsigned long long)r.seq,(unsigned long long)r.tick,(unsigned long long)r.tick_ms,(unsigned long long)r.gfx,(unsigned long long)r.compute,(unsigned long long)r.vma,(unsigned long long)r.type0,(unsigned long long)r.active,(unsigned long long)r.pending,(unsigned long long)r.tex,r.drain));}
+ if(out>=0){fsync(out);close(out);}
+}

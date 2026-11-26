@@ -108,7 +108,7 @@ T292::bank = [this](bool protection) {
             return VkResult(scheduler.GetMasterSemaphore()->Wait(tick,timeout));
         });
     require(result==VK_SUCCESS && pending_test==0 && waited_tick==before_tick && waited_ns==T249_WAIT_NS,"M1 flushed real timeline drain");
-    uint64_t preventive_pending=256ull<<20;
+    uint64_t preventive_pending=64ull<<20;
     auto large_retire=std::make_shared<Buffer>(instance,scheduler,MemoryUsage::DeviceLocal,0,AllFlags,preventive_pending);
     large_retire->Fill(0,4096,42);
     scheduler.DeferOperation([&,large_retire]() mutable {large_retire.reset();preventive_pending=0;});
@@ -116,15 +116,15 @@ T292::bank = [this](bool protection) {
     T249::bind_epoch=T249::Epoch();
     const auto waits_before_bound=T32::waits.load();
     T32::Drain(scheduler,[&]{return preventive_pending;},[&](uint64_t,uint64_t){throw std::runtime_error("wait with bound vertex state");return vk::Result::eTimeout;});
-    require(preventive_pending==(256ull<<20) && T32::waits==waits_before_bound,"bound state flushed");
+    require(preventive_pending==(64ull<<20) && T32::waits==waits_before_bound,"bound state flushed");
     T249::bind_epoch=0;
     T32::Drain(scheduler,[&]{return preventive_pending;},[&](uint64_t tick,uint64_t timeout){
         auto sem=scheduler.GetMasterSemaphore()->Handle();
         vk::SemaphoreWaitInfo wi{.semaphoreCount=1,.pSemaphores=&sem,.pValues=&tick};
         return instance.GetDevice().waitSemaphores(&wi,timeout);
     });
-    require(preventive_pending==0 && T32::freed>=(256ull<<20),"preventive real GPU retirement");
-    std::fprintf(stderr,"T331_DRAIN_PASS before=268435456 after=0\n");
+    require(preventive_pending==0 && T32::freed>=(64ull<<20),"preventive real GPU retirement");
+    std::fprintf(stderr,"T331_DRAIN_PASS before=67108864 after=0\n");
     std::fprintf(stderr,"T331_M1_PASS flushed=1 pending_before=4096 pending_after=0 wait_ns=%llu\n",(unsigned long long)waited_ns);
     std::fprintf(stderr,"NRO31_BANK_PASS lru_young=kept lru_old=eligible bda=pass staging_bytes=%u fallback=pass\n",large);
     std::fprintf(stderr, "T292_BANK_PASS protection=%d gc=%d compared=%u blocks_before=%llu blocks_after=%llu recovered=%llu\n",

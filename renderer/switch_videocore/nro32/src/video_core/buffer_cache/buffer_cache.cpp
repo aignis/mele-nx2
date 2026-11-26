@@ -933,15 +933,15 @@ void BufferCache::RunGarbageCollector() {
         [&](uint64_t tick,uint64_t timeout) {
             auto sem=scheduler.GetMasterSemaphore()->Handle();
             vk::SemaphoreWaitInfo info{.semaphoreCount=1,.pSemaphores=&sem,.pValues=&tick};
-            return instance.GetDevice().waitSemaphores(&info,timeout);
+            return scheduler.GetMasterSemaphore()->Wait(tick,timeout);
         });
 #endif
     ++gc_tick;
     const auto before = T292::BlockBytes(instance.GetAllocator());
-    if (!T292_BUFFER_GC || before < (T292_BUDGET_MIB ? T292::Budget()/2 : T32::Trigger)) return;
+    if (!T292_BUFFER_GC || before < (T292_BUDGET_MIB ? T292::Budget()/2 : T32::BufferTrigger)) return;
     unsigned count = 0;
     uint64_t retired = 0;
-    const bool aggressive = before >= (T292_BUDGET_MIB ? T292::Budget() : T32::Critical);
+    const bool aggressive = before >= (T292_BUDGET_MIB ? T292::Budget() : T32::BufferCritical);
     const auto ticks_to_destroy = std::min<uint64_t>(aggressive ? 80 : 160, gc_tick);
     lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, [&](BufferId id) {
         Buffer& buffer = slot_buffers[id];
@@ -1899,15 +1899,15 @@ void BufferCache::RunGarbageCollector() {
         [&](uint64_t tick,uint64_t timeout) {
             auto sem=scheduler.GetMasterSemaphore()->Handle();
             vk::SemaphoreWaitInfo info{.semaphoreCount=1,.pSemaphores=&sem,.pValues=&tick};
-            return instance.GetDevice().waitSemaphores(&info,timeout);
+            return scheduler.GetMasterSemaphore()->Wait(tick,timeout);
         });
 #endif
     ++gc_tick;
     const auto before = T292::BlockBytes(instance.GetAllocator());
-    if (!T292_BUFFER_GC || before < (T292_BUDGET_MIB ? T292::Budget()/2 : T32::Trigger)) return;
+    if (!T292_BUFFER_GC || before < (T292_BUDGET_MIB ? T292::Budget()/2 : T32::BufferTrigger)) return;
     unsigned count = 0;
     uint64_t retired = 0;
-    const bool aggressive = before >= (T292_BUDGET_MIB ? T292::Budget() : T32::Critical);
+    const bool aggressive = before >= (T292_BUDGET_MIB ? T292::Budget() : T32::BufferCritical);
     const auto ticks_to_destroy = std::min<uint64_t>(aggressive ? 80 : 160, gc_tick);
     lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, [&](BufferId id) {
         Buffer& buffer = slot_buffers[id];
