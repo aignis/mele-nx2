@@ -3,9 +3,11 @@
 
   run.py fixture OUT [--wait-bank]   census unit checks under QEMU (inference path, I/O wrappers, threads)
   run.py build OUT                   host bench of the 19 sources with T257=1 (VC mock, paced audio, native threads)
-  run.py game BUILD OUT [--control] [--wait-bank]
-                                     runs to the logo marker under the exclusive QEMU reservation, then analyses
+  run.py game BUILD OUT [--control] [--menu] [--wait-bank]
+                                     runs to the logo marker (or, with --menu, presses OPTIONS and continues to the
+                                     main menu marker) under the exclusive QEMU reservation, then analyses
   run.py analyze BUILD OUT           re-analyses the snapshots of a game run
+  run.py replay GAME FLIP OUT        renders the dumped flip on PC with the T171 replay (lavapipe)
 
 QEMU uses -cpu neoverse-n2: with -cpu max glibc selects the FEAT_MOPS memcpy/memset and QEMU 8.2 faults
 internally ("QEMU internal SIGSEGV") when a CPY*/SET* instruction meets a protected page (the fixture records it).
@@ -201,11 +203,16 @@ def build(out):
 
 # ---------------------------------------------------------------- game
 FLIP = re.compile(r'RENDER_FLIP id=(\d+) buf=-?\d+ spans=(\d+) pkts=(\d+) draws=(\d+) dispatches=(\d+)')
+SNAPSHOTS = ('logo_first', 'logo_target', 'menu_first', 'menu_target')
+# T265: the pad route of run-20261121-menu2 (OPTIONS 0x8 held 0.6 s at t=20 s after the first pad read) repeated
+# every 20 s, since the native-thread bench reaches the logo screen at a different pad-clock time; OPTIONS
+# pulses before the prompt only skip intro frames, and the census stops 37 flips after the menu opens.
+MENU_PAD_SCRIPT = '+'.join('%d-%d.6:0x8' % (t, t) for t in range(20, 601, 20))
 FATAL = ('HOST_BLOCK_FAULT', 'HOST_INDIRECT_UNMAPPED', 'qemu: uncaught target signal', 'QEMU internal SIGSEGV',
          'T257_BEGIN_FAIL')
 
 
-def game(build_dir, out, control):
+def game(build_dir, out, control, menu=False):
     manifest = json.loads((build_dir / 'build.json').read_text())
     binary = Path(manifest['binary'])
     assert sha(binary) == manifest['binary_sha256']
@@ -217,12 +224,15 @@ def game(build_dir, out, control):
            'ME1_JOBDUMP_FLIPS=999999999']
     if not control:
         env.append('T257_DIR=' + str(out))
+    if menu:
+        env += ['T257_STAGE=menu', 'ME1_PAD_SCRIPT=' + MENU_PAD_SCRIPT]
     cmd = ['taskset', '-c', '0,1,2,3,4,5', 'qemu-aarch64-static', '-cpu', CPU]
     for e in env:
         cmd += ['-E', e]
     cmd.append(str(binary))
     bank = Bank('game control' if control else 'game census', out, '--wait-bank' in sys.argv)
-    status, flips, done_at, mark, control_target, dumped = None, [], None, None, None, False
+    status, flips, done_at, mark, control_target, dumped, control_logo = None, [], None, None, None, False, None
+    pad_lines = []
     start = time.monotonic()
     try:
         log = open(out / 'qemu.log', 'wb')
@@ -245,13 +255,20 @@ def game(build_dir, out, control):
                 if m:
                     flips.append(tuple(int(x) for x in m.groups()) + (round(now - start, 1),))
                     last_flip_t = now
-                    if control and control_target is None and int(m.group(4)) >= 50:
-                        mark = 'CONTROL_LOGO_FIRST flip=%s' % m.group(1)
-                        control_target = int(m.group(1)) + 36
-                    if control and control_target is not None and int(m.group(1)) >= control_target:
+                    fid, draws, disp = int(m.group(1)), int(m.group(4)), int(m.group(5))
+                    if control and control_logo is None and draws >= 50:
+                        mark = 'CONTROL_LOGO_FIRST flip=%d' % fid
+                        control_logo = fid
+                        control_target = None if menu else fid + 36
+                    elif control and menu and control_logo and control_target is None and draws >= 30 and disp <= 24:
+                        mark = 'CONTROL_MENU_FIRST flip=%d' % fid
+                        control_target = fid + 37
+                    if control and control_target is not None and fid >= control_target:
                         done_at = done_at or now
                 if line.startswith('T257_MARK'):
                     mark = line.strip()
+                if line.startswith('PAD_SCRIPT'):
+                    pad_lines.append((line.strip(), len(flips) and flips[-1][0], round(now - start, 1)))
                 if line.startswith('T257_DONE'):
                     done_at = now
                 if line.startswith('JOBDUMP flip='):
@@ -284,15 +301,20 @@ def game(build_dir, out, control):
         bank.release()
     last = flips[-1] if flips else None
     first_scene = next((f for f in flips if f[3] >= 50), None)
-    run_info = dict(status=status, seconds=round(time.monotonic() - start, 1), control=control, mark=mark,
-                    last_flip=last, first_scene_flip=first_scene, flips_seen=len(flips), cpu=CPU, jobdump=dumped,
+    menu_first = next((f for f in flips if first_scene and f[0] > first_scene[0] and f[3] >= 30 and f[4] <= 24), None)
+    if status == 'LOGO_TARGET_REACHED' and menu:
+        status = 'MENU_TARGET_REACHED'
+    run_info = dict(status=status, seconds=round(time.monotonic() - start, 1), control=control, menu=menu, mark=mark,
+                    last_flip=last, first_scene_flip=first_scene, menu_first_flip=menu_first, flips_seen=len(flips),
+                    cpu=CPU, jobdump=dumped, pad_script=MENU_PAD_SCRIPT if menu else None, pad_events=pad_lines,
                     flip_fields='id spans pkts draws dispatches seconds',
-                    scene_flips=[f for f in flips if first_scene and first_scene[0] <= f[0] <= first_scene[0] + 36])
+                    scene_flips=[f for f in flips if first_scene and first_scene[0] <= f[0] <= first_scene[0] + 36],
+                    menu_flips=[f for f in flips if menu_first and menu_first[0] <= f[0] <= menu_first[0] + 37])
     (out / 'run.json').write_text(json.dumps(run_info, indent=2) + '\n')
-    print(json.dumps({k: run_info[k] for k in ('status', 'seconds', 'mark', 'last_flip', 'first_scene_flip')}))
-    if not control and ((out / 'logo_first.bin').exists() or (out / 'logo_target.bin').exists()):
+    print(json.dumps({k: run_info[k] for k in ('status', 'seconds', 'mark', 'last_flip', 'first_scene_flip', 'menu_first_flip')}))
+    if not control and any((out / (t + '.bin')).exists() for t in SNAPSHOTS):
         analyze(build_dir, out)
-    return 0 if status == 'LOGO_TARGET_REACHED' else 1
+    return 0 if status in ('LOGO_TARGET_REACHED', 'MENU_TARGET_REACHED') else 1
 
 
 # ---------------------------------------------------------------- analysis
@@ -347,7 +369,7 @@ def analyze(build_dir, out):
     log = (out / 'qemu.log').read_text(errors='replace')
     result['census_lines'] = [l for l in log.splitlines() if l.startswith('T257_')][-40:]
     result['jobdump'] = [l for l in log.splitlines() if l.startswith('JOBDUMP')]
-    for tag in ('logo_first', 'logo_target'):
+    for tag in SNAPSHOTS:
         f = out / (tag + '.bin')
         if not f.exists():
             continue
@@ -369,6 +391,89 @@ def analyze(build_dir, out):
     return 0
 
 
+# ---------------------------------------------------------------- frame replay (T171 PC bank, lavapipe)
+REPLAY = Path('/home/icasula/e3-t171-bank/replay')
+REPLAY_CACHE = Path('/home/icasula/e3-t264-evidence/shader-cache')
+
+
+def last_color0_base(capture):
+    """Last CB_COLOR0_BASE (context reg 0x318, SET_CONTEXT_REG 0x69) written by the captured DCB, following
+    INDIRECT_BUFFER (0x3F) to depth 4: the image the frame's final pass renders into."""
+    import struct
+    with open(capture, 'rb') as f:
+        magic0, magic1, version, spans, nranges, _ = struct.unpack('<6I', f.read(24))
+        assert (magic0, magic1, version) == (0x4631454d, 0x454d4152, 1), 'not a ME1FRAME v1 capture'
+        submits = [struct.unpack('<4Q', f.read(32))[:2] for _ in range(spans)]
+        ranges = []
+        for _ in range(nranges):
+            addr, size = struct.unpack('<2Q', f.read(16))
+            ranges.append((addr, size, f.tell()))
+            f.seek(size, 1)
+
+        def read(addr, size):
+            for base, length, off in ranges:
+                if base <= addr and addr + size <= base + length:
+                    f.seek(off + addr - base)
+                    return f.read(size)
+            return None
+        found = []
+
+        def walk(addr, size, depth):
+            data = read(addr, size) if depth <= 4 else None
+            if data is None:
+                return
+            words = struct.unpack('<%dI' % (len(data) // 4), data[:len(data) // 4 * 4])
+            i = 0
+            while i < len(words):
+                h = words[i]
+                kind = h >> 30
+                if kind == 2:
+                    i += 1
+                    continue
+                if kind != 3:
+                    return
+                op, n = (h >> 8) & 0xff, ((h >> 16) & 0x3fff) + 1
+                body = words[i + 1:i + 1 + n]
+                if op == 0x69 and body and body[0] <= 0x318 < body[0] + len(body) - 1:
+                    found.append(body[1 + 0x318 - body[0]] << 8)
+                elif op == 0x3F and len(body) >= 3:
+                    walk(body[0] | ((body[1] & 0xffff) << 32), (body[2] & 0xfffff) * 4, depth + 1)
+                i += 1 + n
+        for addr, size in submits:
+            walk(addr, size, 0)
+    assert found, 'no CB_COLOR0_BASE in the captured DCB'
+    return found[-1]
+
+
+def replay(game_dir, flip, out):
+    """Renders the JOBDUMP of `flip` with the T171 replay (same environment as T264) into OUT/present-0.png."""
+    out.mkdir(parents=True, exist_ok=False)
+    capture = game_dir / 'jobdump' / ('flip_%03d.me1cap' % flip)
+    log = (game_dir / 'qemu.log').read_text(errors='replace')
+    m = re.search(r'SubmitFlip n=0x%x\n\s+buf=0x([0-9a-f]+)\n\s+addr=0x([0-9a-f]+)' % flip, log)
+    address = hex(last_color0_base(capture))
+    manifest = dict(capture=str(capture), sha256=sha(capture), bytes=capture.stat().st_size,
+                    presentation=dict(source='SubmitFlip display registration; replay argument selects final CB_COLOR0_BASE',
+                                      submit_flip=('n=0x%x buf=%s addr=0x%s' % (flip, m.group(1), m.group(2))) if m else None,
+                                      flip=flip, address=int(m.group(2), 16) if m else int(address, 16), width=1920, height=1080, pitch=1920,
+                                      pixel_format=0x80000000))
+    (out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    env = dict(ME1_T8_CACHE_DIR=str(REPLAY_CACHE), VK_DRIVER_FILES='/usr/share/vulkan/icd.d/lvp_icd.json',
+               LP_NUM_THREADS='1', SDL_AUDIO_DRIVER='dummy', SDL_VIDEODRIVER='x11', XDG_DATA_HOME=str(out / 'userdata'))
+    argv = ['xvfb-run', '-a', str(REPLAY), str(out / 'manifest.json'), address]
+    (out / 'command.json').write_text(json.dumps(dict(argv=argv, cwd=str(out), environment=env,
+                                                      replay_sha256=sha(REPLAY)), indent=2) + '\n')
+    (out / 'userdata').mkdir()
+    with open(out / 'run.log', 'w') as stream:
+        p = subprocess.run(argv, cwd=out, env=dict(os.environ, **env), stdout=stream, stderr=subprocess.STDOUT, timeout=600)
+    pngs = sorted(out.glob('present-*.png'))
+    result = dict(flip=flip, rc=p.returncode, address=address, capture_sha256=manifest['sha256'],
+                  pngs={x.name: sha(x) for x in pngs})
+    (out / 'replay.json').write_text(json.dumps(result, indent=2) + '\n')
+    print(json.dumps(result))
+    return p.returncode
+
+
 def main():
     if len(sys.argv) < 3:
         raise SystemExit(__doc__)
@@ -378,9 +483,11 @@ def main():
     if mode == 'build':
         return build(Path(sys.argv[2]))
     if mode == 'game':
-        return game(Path(sys.argv[2]), Path(sys.argv[3]), '--control' in sys.argv)
+        return game(Path(sys.argv[2]), Path(sys.argv[3]), '--control' in sys.argv, '--menu' in sys.argv)
     if mode == 'analyze':
         return analyze(Path(sys.argv[2]), Path(sys.argv[3]))
+    if mode == 'replay':
+        return replay(Path(sys.argv[2]), int(sys.argv[3]), Path(sys.argv[4]))
     raise SystemExit(__doc__)
 
 

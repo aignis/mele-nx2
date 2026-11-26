@@ -295,17 +295,50 @@ static unsigned plus_flips(void) {
     return e && *e ? (unsigned)strtoul(e, NULL, 10) : 36u;
 }
 
+/* T265 menu stage (T257_STAGE=menu): counting continues past the logo target while the pad script presses
+ * OPTIONS.  The menu scene is the first flip after the logo scene with at least T257_MENU_DRAWS draws (default
+ * 30) and at most T257_MENU_DISPATCHES dispatches (default 24): reference flips 1650-1754 keep 28 or more
+ * dispatches, flip 1755 (39 draws / 21 dispatches) opens the menu and flip 1792 = 1755 + 37 is the archived
+ * "Start New Career" capture.  T257_MENU_PLUS flips later (default 37) counting stops and that flip is dumped. */
+static uint64_t g_menu_first, g_menu_target;
+static unsigned env_u(const char *name, unsigned dflt) {
+    const char *e = getenv(name);
+    return e && *e ? (unsigned)strtoul(e, NULL, 10) : dflt;
+}
+static int menu_stage(void) {
+    const char *e = getenv("T257_STAGE");
+    return e && !strcmp(e, "menu");
+}
+
 int t257_before_flip(uint64_t id) {
-    if (!g_st || !g_logo_target || id != g_logo_target) return 0;
-    t257_snapshot("logo_target", id);
-    t257_stop("logo_target");
-    logf_line("T257_DONE logo_first=%llu logo_target=%llu\n", (unsigned long long)g_logo_first, (unsigned long long)id);
-    return 1;
+    if (!g_st) return 0;
+    if (g_logo_target && id == g_logo_target) {
+        t257_snapshot("logo_target", id);
+        if (menu_stage()) return 0;
+        t257_stop("logo_target");
+        logf_line("T257_DONE logo_first=%llu logo_target=%llu\n", (unsigned long long)g_logo_first, (unsigned long long)id);
+        return 1;
+    }
+    if (g_menu_target && id == g_menu_target) {
+        t257_snapshot("menu_target", id);
+        t257_stop("menu_target");
+        logf_line("T257_DONE logo_first=%llu menu_first=%llu menu_target=%llu\n", (unsigned long long)g_logo_first,
+                  (unsigned long long)g_menu_first, (unsigned long long)id);
+        return 1;
+    }
+    return 0;
 }
 
 void t257_after_flip(uint64_t id, uint32_t draws, uint32_t dispatches) {
     if (!t257_active()) return;
-    if (!g_logo_first && draws >= scene_draws()) {
+    if (g_logo_first && !g_menu_first && menu_stage() && id > g_logo_first && draws >= env_u("T257_MENU_DRAWS", 30u) &&
+        dispatches <= env_u("T257_MENU_DISPATCHES", 24u)) {
+        g_menu_first = id;
+        g_menu_target = id + env_u("T257_MENU_PLUS", 37u);
+        logf_line("T257_MARK menu_first flip=%llu draws=%u dispatches=%u target=%llu\n", (unsigned long long)id, draws,
+                  dispatches, (unsigned long long)g_menu_target);
+        t257_snapshot("menu_first", id);
+    } else if (!g_logo_first && draws >= scene_draws()) {
         g_logo_first = id;
         g_logo_target = id + plus_flips();
         logf_line("T257_MARK logo_first flip=%llu draws=%u dispatches=%u target=%llu\n", (unsigned long long)id, draws,
