@@ -1,0 +1,51 @@
+{
+  "method": "CPU float32 VS evaluation from T415, CPU triangle interpolation at GPU pixel centers; depth values read back from Vulkan D32 depth aspect. Front/back labels by screen determinant, not GPU capture of gl_Position.",
+  "depth": {
+    "count": 250230,
+    "min": 0.9768914580345154,
+    "median": 0.9777357578277588,
+    "max": 0.9787176251411438
+  },
+  "vertex_zw": [
+    0.7893655208176487,
+    0.9836371331296102,
+    0.9426637531889467,
+    0.9836378964076956,
+    0.9824574577938482,
+    0.9836401207567851,
+    0.9853817498767765,
+    0.9836409760462645
+  ],
+  "faces": {
+    "positive_screen_area": {
+      "zw": {
+        "count": 250230,
+        "min": 0.9337702832778738,
+        "median": 0.9423221009233529,
+        "max": 0.95204621669142
+      },
+      "zw_minus_depth": {
+        "count": 250230,
+        "min": -0.044722952706486185,
+        "median": -0.03515949803895757,
+        "max": -0.024877189432695013
+      },
+      "less_equal": 250230
+    },
+    "negative_screen_area": {
+      "zw": {
+        "count": 250230,
+        "min": 0.9836743131746044,
+        "median": 0.9840460391803114,
+        "max": 0.9844149078342579
+      },
+      "zw_minus_depth": {
+        "count": 250230,
+        "min": 0.005110141958411751,
+        "median": 0.006316848218595572,
+        "max": 0.0073030725336297175
+      },
+      "less_equal": 0
+    }
+  }
+}

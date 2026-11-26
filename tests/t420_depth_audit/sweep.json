@@ -1,0 +1,37 @@
+[
+  {
+    "draw": 28,
+    "changed_pixels": 105,
+    "mask_rgb_sum": 597888
+  },
+  {
+    "draw": 29,
+    "changed_pixels": 194,
+    "mask_rgb_sum": 597888
+  },
+  {
+    "draw": 30,
+    "changed_pixels": 105,
+    "mask_rgb_sum": 597888
+  },
+  {
+    "draw": 31,
+    "changed_pixels": 130,
+    "mask_rgb_sum": 597888
+  },
+  {
+    "draw": 32,
+    "changed_pixels": 193,
+    "mask_rgb_sum": 597888
+  },
+  {
+    "draw": 33,
+    "changed_pixels": 129,
+    "mask_rgb_sum": 597888
+  },
+  {
+    "draw": 34,
+    "changed_pixels": 193,
+    "mask_rgb_sum": 597888
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "status": "incomplete; no production fix",
+  "baseline_returncode": 0,
+  "selective_probes_returncode": 0,
+  "normal_cpu_snapshot": {
+    "address": "0x7f408000",
+    "bytes": 8294400,
+    "nonzero_bytes": 0
+  },
+  "limits": [
+    "No GPU readback yet of sampled texture 0x7f408000. CPU zero snapshot does not prove GPU content absent.",
+    "Graphics hashes and vertex positions for draws other than27 not yet decoded; indices and shader hashes recorded.",
+    "Second link failed because shared T62 native/{videoout,memory,readback}.o and whole bank directory disappeared during task. Existing diagnostic replay binary remains from first successful build.",
+    "No generic root cause proven; no John/Jane fixed PNG produced."
+  ],
+  "depth_source": "GPU D32 readback after draw15; no depth target at draws16/26; same depth values after27",
+  "upstream_sha": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa"
+}

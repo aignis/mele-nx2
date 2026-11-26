@@ -1,0 +1,143 @@
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0000-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0001-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0002-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0003-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0004-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0005-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0006-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0007-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0008-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0009-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0010-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0011-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0012-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0013-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0014-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0015-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=0 write=0 cmp=7 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0016-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=7 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0017-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0018-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0019-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0020-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0021-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0022-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0023-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0024-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=1 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0025-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=80e68000 zwrite=80e68000 sread=0 swrite=0 view_ro=0/0 clear=0 copy=0/0
+depth enable=0 write=0 cmp=7 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0026-regs.bin front(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) back(ref=0 mask=0 write=0 opval=0 func=0 ops=0,0,0) enable=0 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=0 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0027-regs.bin front(ref=0 mask=255 write=255 opval=1 func=7 ops=0,8,0) back(ref=0 mask=255 write=255 opval=1 func=7 ops=0,9,0) enable=1 backenable=1 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=0 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0028-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,7,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,7,0) enable=1 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=0 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0029-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,7,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,7,0) enable=1 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=0 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0030-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,7,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,7,0) enable=1 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=0 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0031-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,7,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,7,0) enable=1 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=0 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0032-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,7,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,7,0) enable=1 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=0 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0033-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,7,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,7,0) enable=1 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=0 write=0 cmp=7 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0034-regs.bin front(ref=0 mask=255 write=255 opval=1 func=5 ops=0,0,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,0,0) enable=1 backenable=0 clear=0
+
+DB zread=7acd0000 zwrite=7acd0000 sread=7b5d0000 swrite=7b5d0000 view_ro=0/0 clear=0 copy=0/0
+depth enable=1 write=0 cmp=3 color_fail=0 color_disable_pass=0 raw_zinfo=a0000003 raw_clip=00080000
+/home/icasula/e3-t409-shepard-pc/bank/depth-audit/baseline/draw-0035-regs.bin front(ref=0 mask=255 write=255 opval=1 func=2 ops=0,0,0) back(ref=0 mask=255 write=255 opval=1 func=0 ops=0,0,0) enable=1 backenable=0 clear=0

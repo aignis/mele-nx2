@@ -1,0 +1,120 @@
+AUDIT draw=0 indices=6 depth=1 write=1 func=3 stencil=0
+SHADER draw=0 hash=1b725f91
+AUDIT draw=1 indices=6 depth=1 write=1 func=3 stencil=0
+SHADER draw=1 hash=1b725f91
+AUDIT draw=2 indices=26160 depth=1 write=1 func=3 stencil=0
+SHADER draw=2 hash=35ea3c1a
+AUDIT draw=3 indices=9588 depth=1 write=1 func=3 stencil=0
+SHADER draw=3 hash=35ea3c1a
+AUDIT draw=4 indices=5790 depth=1 write=1 func=3 stencil=0
+SHADER draw=4 hash=35ea3c1a
+AUDIT draw=5 indices=1344 depth=1 write=1 func=3 stencil=0
+SHADER draw=5 hash=35ea3c1a
+AUDIT draw=6 indices=5292 depth=1 write=1 func=3 stencil=0
+SHADER draw=6 hash=35ea3c1a
+AUDIT draw=7 indices=36 depth=1 write=1 func=3 stencil=0
+SHADER draw=7 hash=1b725f91
+AUDIT draw=8 indices=6 depth=1 write=1 func=3 stencil=0
+SHADER draw=8 hash=54d9501e
+SHADER draw=8 hash=5d11ef6b
+RT draw=8 slot=0 address=7cb68000 mask=f blend=0 src=0 dst=0 op=0
+RT draw=8 slot=1 address=0 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=9 indices=6 depth=1 write=1 func=3 stencil=0
+SHADER draw=9 hash=c8e490ab
+SHADER draw=9 hash=8ee9762f
+RT draw=9 slot=0 address=7cb68000 mask=f blend=0 src=0 dst=0 op=0
+RT draw=9 slot=1 address=0 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=10 indices=26160 depth=1 write=1 func=3 stencil=0
+SHADER draw=10 hash=c465d6bc
+SHADER draw=10 hash=3bea0c1c
+RT draw=10 slot=0 address=7cb68000 mask=f blend=0 src=0 dst=0 op=0
+RT draw=10 slot=1 address=0 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=11 indices=9588 depth=1 write=1 func=3 stencil=0
+SHADER draw=11 hash=f957cf78
+SHADER draw=11 hash=3bea0c1c
+RT draw=11 slot=0 address=7cb68000 mask=f blend=0 src=0 dst=0 op=0
+RT draw=11 slot=1 address=0 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=12 indices=5790 depth=1 write=1 func=3 stencil=0
+SHADER draw=12 hash=8152ad1
+SHADER draw=12 hash=4fdad109
+RT draw=12 slot=0 address=7cb68000 mask=f blend=0 src=0 dst=0 op=0
+RT draw=12 slot=1 address=0 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=13 indices=1344 depth=1 write=1 func=3 stencil=0
+SHADER draw=13 hash=af049016
+SHADER draw=13 hash=3bea0c1c
+RT draw=13 slot=0 address=7cb68000 mask=f blend=0 src=0 dst=0 op=0
+RT draw=13 slot=1 address=0 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=14 indices=5292 depth=1 write=1 func=3 stencil=0
+SHADER draw=14 hash=f32dc186
+SHADER draw=14 hash=4fdad109
+RT draw=14 slot=0 address=7cb68000 mask=f blend=0 src=0 dst=0 op=0
+RT draw=14 slot=1 address=0 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=15 indices=36 depth=1 write=1 func=3 stencil=0
+SHADER draw=15 hash=d0a762e4
+SHADER draw=15 hash=4793c34f
+RT draw=15 slot=0 address=7cb68000 mask=f blend=0 src=0 dst=0 op=0
+RT draw=15 slot=1 address=0 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=16 indices=4 depth=0 write=0 func=7 stencil=0
+SHADER draw=16 hash=6819693a
+AUDIT draw=17 indices=6 depth=1 write=1 func=7 stencil=0
+SHADER draw=17 hash=192f1092
+SHADER draw=17 hash=bb1b33ec
+RT draw=17 slot=0 address=7d9b0000 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=18 indices=5790 depth=1 write=1 func=3 stencil=0
+SHADER draw=18 hash=af81ceaa
+SHADER draw=18 hash=641b4ca7
+RT draw=18 slot=0 address=7d9b0000 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=19 indices=1344 depth=1 write=1 func=3 stencil=0
+SHADER draw=19 hash=af81ceaa
+SHADER draw=19 hash=641b4ca7
+RT draw=19 slot=0 address=7d9b0000 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=20 indices=5292 depth=1 write=1 func=3 stencil=0
+SHADER draw=20 hash=af81ceaa
+SHADER draw=20 hash=641b4ca7
+RT draw=20 slot=0 address=7d9b0000 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=21 indices=13278 depth=1 write=1 func=3 stencil=0
+SHADER draw=21 hash=a692d6e0
+SHADER draw=21 hash=42e448a5
+RT draw=21 slot=0 address=7d9b0000 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=22 indices=13278 depth=1 write=1 func=3 stencil=0
+SHADER draw=22 hash=a692d6e0
+SHADER draw=22 hash=42e448a5
+RT draw=22 slot=0 address=7d9b0000 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=23 indices=9588 depth=1 write=1 func=3 stencil=0
+SHADER draw=23 hash=af81ceaa
+SHADER draw=23 hash=641b4ca7
+RT draw=23 slot=0 address=7d9b0000 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=24 indices=26160 depth=1 write=1 func=3 stencil=0
+SHADER draw=24 hash=af81ceaa
+SHADER draw=24 hash=641b4ca7
+RT draw=24 slot=0 address=7d9b0000 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=25 indices=36 depth=1 write=1 func=3 stencil=0
+SHADER draw=25 hash=af81ceaa
+SHADER draw=25 hash=28d72c5f
+RT draw=25 slot=0 address=7d9b0000 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=26 indices=4 depth=0 write=0 func=7 stencil=0
+SHADER draw=26 hash=6819693a
+AUDIT draw=27 indices=36 depth=1 write=0 func=3 stencil=1
+SHADER draw=27 hash=db062a7c
+SHADER draw=27 hash=fe90e47d
+RT draw=27 slot=0 address=7d9b0000 mask=0 blend=0 src=0 dst=0 op=0
+AUDIT draw=28 indices=5790 depth=1 write=0 func=3 stencil=1
+SHADER draw=28 hash=35ea3c1a
+AUDIT draw=29 indices=1344 depth=1 write=0 func=3 stencil=1
+SHADER draw=29 hash=35ea3c1a
+AUDIT draw=30 indices=5292 depth=1 write=0 func=3 stencil=1
+SHADER draw=30 hash=35ea3c1a
+AUDIT draw=31 indices=9588 depth=1 write=0 func=3 stencil=1
+SHADER draw=31 hash=35ea3c1a
+AUDIT draw=32 indices=26160 depth=1 write=0 func=3 stencil=1
+SHADER draw=32 hash=35ea3c1a
+AUDIT draw=33 indices=36 depth=1 write=0 func=3 stencil=1
+SHADER draw=33 hash=1b725f91
+AUDIT draw=34 indices=36 depth=0 write=0 func=7 stencil=1
+SHADER draw=34 hash=93bf5665
+SHADER draw=34 hash=fe90e47d
+RT draw=34 slot=0 address=7d9b0000 mask=f blend=1 src=8 dst=0 op=0
+AUDIT draw=35 indices=26160 depth=1 write=0 func=3 stencil=1
+SHADER draw=35 hash=47cf97ed
+SHADER draw=35 hash=3ba48451
+RT draw=35 slot=0 address=7cb68000 mask=f blend=1 src=1 dst=1 op=0
