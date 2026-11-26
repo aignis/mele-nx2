@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Standalone PC Vulkan 1.3 harness for T8::FpsHud:
-//   - Verifies FPS/ms smoothing, 250ms cadence, BGRA/RGBA packing, extent bounds (1080p, 720p, tiny 32x16),
+//   - Verifies FPS/ms smoothing, 1Hz cadence, BGRA/RGBA packing, extent bounds (1080p, 720p, tiny 32x16),
 //     and unsupported format rejection.
 //   - Explicitly enables VK_LAYER_KHRONOS_validation (verified via vkEnumerateInstanceLayerProperties)
 //     and installs a VK_EXT_debug_utils messenger with explicit error/warning counters (fails if layer
@@ -156,14 +156,14 @@ void run_unit_checks() {
     std::vector<uint8_t> buf_bgra(T8::FpsHud::kStagingBytes, 0);
     T8::FpsHud::State st_rgba{}, st_bgra{};
     uint64_t t_ns = 1'000'000'000ull;
-    // Simulate 4 frames at 81.2ms each (~12.315 FPS) -> elapsed 324.8ms >= 250ms
-    for (int f = 0; f < 5; ++f) {
+    // Simulate 13 intervals at 81.2ms each (~12.315 FPS), covering one second
+    for (int f = 0; f < 14; ++f) {
         st_rgba.UpdateAndRasterize(t_ns, {1920, 1080}, VK_FORMAT_R8G8B8A8_UNORM, buf_rgba.data());
         st_bgra.UpdateAndRasterize(t_ns, {1920, 1080}, VK_FORMAT_B8G8R8A8_UNORM, buf_bgra.data());
         t_ns += 81'200'000ull;
     }
     if (std::string(st_rgba.text).find("FPS 12.3") == std::string::npos ||
-        std::string(st_rgba.text).find("81.2ms") == std::string::npos) {
+        std::string(st_rgba.text).find("GPUw --%") == std::string::npos) {
         throw std::runtime_error(std::string("unexpected HUD text: ") + st_rgba.text);
     }
     // Verify R and B swapped between RGBA and BGRA
@@ -302,7 +302,7 @@ int main(int argc, char** argv) {
         // Prepare HUD state at ~12.3 FPS (81.2ms)
         T8::FpsHud::State hud{};
         uint64_t t_ns = 1'000'000'000ull;
-        for (int f = 0; f < 5; ++f) {
+        for (int f = 0; f < 14; ++f) {
             hud.UpdateAndRasterize(t_ns, {W, H}, VK_FORMAT_R8G8B8A8_UNORM, static_cast<uint8_t*>(hud_buf.mapped));
             t_ns += 81'200'000ull;
         }

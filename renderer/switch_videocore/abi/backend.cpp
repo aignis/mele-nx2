@@ -61,6 +61,8 @@ struct PresentImage {
  }
  ~PresentImage(){if(image)vmaDestroyImage(instance.GetAllocator(),image,allocation);}
 };
+// Existing diagnostic symbol; no renderer changes required in T376.
+extern "C" uint64_t t33_cached_vma(void) __attribute__((weak));
 struct HudStaging {
  const Vulkan::Instance& instance;
  VkBuffer buffer{};
@@ -68,6 +70,38 @@ struct HudStaging {
  uint8_t* mapped=nullptr;
  T8::FpsHud::State state{};
  bool enabled=false;
+ uint64_t sample_ns=0, idle_ticks=0, wait_ns=0, frame_ns=0;
+ int sampled_core=-1;
+ bool idle_valid=false;
+ void sample(uint64_t now){
+  if(sample_ns && now-sample_ns<T8::FpsHud::kUpdatePeriodNs)return;
+  LiftVcProfile profile{};
+  T8::Profile::snapshots.Read(profile);
+  // GPUw is host time inside scheduler finish/wait, not GPU utilization.
+  const uint64_t waits=profile.W_finish_ns;
+  if(sample_ns){
+   auto elapsed=now-sample_ns;
+   state.gpu_percent=T8::FpsHud::Percent(waits>=wait_ns?waits-wait_ns:0,elapsed);
+   auto frames=profile.F_ns>=frame_ns?profile.F_ns-frame_ns:0;
+   auto blocked=waits>=wait_ns?waits-wait_ns:0;
+   state.cpu_percent=T8::FpsHud::Percent(frames>blocked?frames-blocked:0,elapsed);
+  }
+#ifdef __SWITCH__
+  // Idle ticks cover the caller's current core; discard migrated intervals.
+  uint64_t idle=0;
+  int core=svcGetCurrentProcessorNumber();
+  bool valid=R_SUCCEEDED(svcGetInfo(&idle,InfoType_IdleTickCount,INVALID_HANDLE,TickCountInfo_Total));
+  if(valid && idle_valid && core==sampled_core && sample_ns && idle>=idle_ticks){
+   auto elapsed=now-sample_ns;
+   auto idle_ns=armTicksToNs(idle-idle_ticks);
+   state.cpu_percent=T8::FpsHud::Percent(elapsed>idle_ns?elapsed-idle_ns:0,elapsed);
+  }
+  sampled_core=core;idle_ticks=idle;idle_valid=valid;
+#endif
+  if(t33_cached_vma){state.vma_mib=t33_cached_vma()/(1024*1024);state.vma_valid=true;}
+  sample_ns=now;wait_ns=waits;frame_ns=profile.F_ns;
+ }
+
  explicit HudStaging(const Vulkan::Instance& i):instance(i),enabled(T8::FpsHud::IsEnabledByEnv()){
   if(!enabled)return;
   VkBufferCreateInfo bi{.sType=VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,.size=T8::FpsHud::kStagingBytes,.usage=VK_BUFFER_USAGE_TRANSFER_SRC_BIT,.sharingMode=VK_SHARING_MODE_EXCLUSIVE};
@@ -82,8 +116,10 @@ struct HudStaging {
  ~HudStaging(){if(buffer)vmaDestroyBuffer(instance.GetAllocator(),buffer,allocation);}
  void record(vk::CommandBuffer cmd,vk::Image swap_img,vk::Extent2D extent,vk::Format fmt){
   if(!enabled || !mapped || !buffer)return;
-  if(!state.UpdateAndRasterize(T8::FpsHud::State::NowNs(),VkExtent2D{extent.width,extent.height},VkFormat(fmt),mapped))return;
-  vmaFlushAllocation(instance.GetAllocator(),allocation,0,static_cast<VkDeviceSize>(state.cached_rect.w)*state.cached_rect.h*4u);
+  const auto now=T8::FpsHud::State::NowNs();
+  sample(now);
+  if(!state.UpdateAndRasterize(now,VkExtent2D{extent.width,extent.height},VkFormat(fmt),mapped))return;
+  if(state.rasterized)vmaFlushAllocation(instance.GetAllocator(),allocation,0,static_cast<VkDeviceSize>(state.cached_rect.w)*state.cached_rect.h*4u);
   const vk::ImageSubresourceRange range{vk::ImageAspectFlagBits::eColor,0,1,0,1};
   vk::ImageMemoryBarrier2 waw{.srcStageMask=vk::PipelineStageFlagBits2::eTransfer,.srcAccessMask=vk::AccessFlagBits2::eTransferWrite,.dstStageMask=vk::PipelineStageFlagBits2::eTransfer,.dstAccessMask=vk::AccessFlagBits2::eTransferWrite,.oldLayout=vk::ImageLayout::eTransferDstOptimal,.newLayout=vk::ImageLayout::eTransferDstOptimal,.image=swap_img,.subresourceRange=range};
   cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&waw});
