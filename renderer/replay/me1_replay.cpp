@@ -735,7 +735,10 @@ void process_dcb(const std::vector<uint32_t>& words, Stats& s, ReplayState& stat
             break;
         default: ++s.unknown; break;
         }
-        if ((op == 0x2d || op == 0x27) && state.draws.size() < 2) {
+        // Keep enough draw snapshots to reach the first real graphics draw.
+        // video_core records clear/metadata draws with PS=0 before the
+        // color-producing draws; limiting this to two hid the 1686 shader.
+        if ((op == 0x2d || op == 0x27) && state.draws.size() < 128) {
             DrawSnapshot snapshot;
             snapshot.regs = state.regs;
             snapshot.opcode = op;
@@ -3214,6 +3217,20 @@ std::string replay_capture(const Capture& cap, const ReplayOptions& opt) {
     pipelines.reserve(replay_state.draws.size());
     for (size_t i = 0; i < replay_state.draws.size(); ++i) {
         const DrawSnapshot& draw = replay_state.draws[i];
+        uint64_t ps_code_addr = 0;
+        uint32_t ps_user_data[16]{};
+        if (!gcn_stage_from_regs(draw.regs.data(), draw.regs.size(), GCN_HW_PS,
+                                 &ps_code_addr, ps_user_data)) {
+            throw std::runtime_error("PS[" + std::to_string(i) + "]: cannot derive shader state");
+        }
+        // Video_core treats a zero PS program as a draw with no fragment stage
+        // (clear/metadata work).  Do the same before asking the GCN compiler for
+        // a binary: guest address zero is ELF/process memory, not a shader blob,
+        // and has no ShaderMeta/OrbShdr footer to determine its size.
+        if (ps_code_addr == 0) {
+            std::cerr << "skipped draw[" << i << "]: PS program address is zero\n";
+            continue;
+        }
         std::cout << "translated draw[" << i << "] opcode=0x" << std::hex << draw.opcode
                   << " vertices=" << std::dec << draw.vertex_count << "\n";
         translated_vs.push_back(translate_stage(

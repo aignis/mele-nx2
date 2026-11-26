@@ -27,7 +27,10 @@ def main() -> int:
         if not row.get("nro_importable"):
             continue
         for name in ("hw_stage", "sw_stage", "code_sha256", "variant", "blob"):
-            if not row.get(name):
+            value = row.get(name)
+            # Stage 0 is the valid pixel-shader enum; do not reject it as
+            # false-y while validating an importable record.
+            if value is None or value == "":
                 raise SystemExit(f"importable record missing {name}: {row.get('i')}")
         code = row["code_sha256"].lower()
         if len(code) != 64 or any(c not in "0123456789abcdef" for c in code):
