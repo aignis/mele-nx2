@@ -1,0 +1,1137 @@
+
+/home/icasula/e2-t259-nro24/runtime/switch/build-24-ME1-19-bounded-oom-retry/24-ME1-19-bounded-oom-retry-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a0bb7a0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo>:
+ a0bb7a0:	d13b03ff 	sub	sp, sp, #0xec0
+ a0bb7a4:	4f00041f 	movi	v31.4s, #0x0
+ a0bb7a8:	a9007bfd 	stp	x29, x30, [sp]
+ a0bb7ac:	910003fd 	mov	x29, sp
+ a0bb7b0:	a90153f3 	stp	x19, x20, [sp, #16]
+ a0bb7b4:	aa0003f3 	mov	x19, x0
+ a0bb7b8:	a9025bf5 	stp	x21, x22, [sp, #32]
+ a0bb7bc:	a90363f7 	stp	x23, x24, [sp, #48]
+ a0bb7c0:	a9046bf9 	stp	x25, x26, [sp, #64]
+ a0bb7c4:	a90573fb 	stp	x27, x28, [sp, #80]
+ a0bb7c8:	b9402020 	ldr	w0, [x1, #32]
+ a0bb7cc:	f9003be3 	str	x3, [sp, #112]
+ a0bb7d0:	120f0003 	and	w3, w0, #0x20000
+ a0bb7d4:	d3514400 	ubfx	x0, x0, #17, #1
+ a0bb7d8:	b9008fe3 	str	w3, [sp, #140]
+ a0bb7dc:	910803e3 	add	x3, sp, #0x200
+ a0bb7e0:	3c96c07f 	stur	q31, [x3, #-148]
+ a0bb7e4:	3c95c07f 	stur	q31, [x3, #-164]
+ a0bb7e8:	3c97807f 	stur	q31, [x3, #-136]
+ a0bb7ec:	7100085f 	cmp	w2, #0x2
+ a0bb7f0:	54002ce0 	b.eq	a0bbd8c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x5ec>  // b.none
+ a0bb7f4:	121e7843 	and	w3, w2, #0xfffffffd
+ a0bb7f8:	7100047f 	cmp	w3, #0x1
+ a0bb7fc:	54001480 	b.eq	a0bba8c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x2ec>  // b.none
+ a0bb800:	32180000 	orr	w0, w0, #0x100
+ a0bb804:	7100005f 	cmp	w2, #0x0
+ a0bb808:	52800102 	mov	w2, #0x8                   	// #8
+ a0bb80c:	b9015be0 	str	w0, [sp, #344]
+ a0bb810:	1a9f07e0 	cset	w0, ne	// ne = any
+ a0bb814:	531e7400 	lsl	w0, w0, #2
+ a0bb818:	b9015fe2 	str	w2, [sp, #348]
+ a0bb81c:	910623f4 	add	x20, sp, #0x188
+ a0bb820:	9100427b 	add	x27, x19, #0x10
+ a0bb824:	b90167e0 	str	w0, [sp, #356]
+ a0bb828:	910563f8 	add	x24, sp, #0x158
+ a0bb82c:	aa1b03e4 	mov	x4, x27
+ a0bb830:	ad407c3e 	ldp	q30, q31, [x1]
+ a0bb834:	9103a3e3 	add	x3, sp, #0xe8
+ a0bb838:	aa1803e2 	mov	x2, x24
+ a0bb83c:	f9401820 	ldr	x0, [x1, #48]
+ a0bb840:	f9001a80 	str	x0, [x20, #48]
+ a0bb844:	94140a0d 	bl	a5be078 <__aarch64_read_tp>
+ a0bb848:	aa0003fa 	mov	x26, x0
+ a0bb84c:	91408800 	add	x0, x0, #0x22, lsl #12
+ a0bb850:	91186000 	add	x0, x0, #0x618
+ a0bb854:	3d801bff 	str	q31, [sp, #96]
+ a0bb858:	3dc01bfd 	ldr	q29, [sp, #96]
+ a0bb85c:	3dc0083f 	ldr	q31, [x1, #32]
+ a0bb860:	aa1403e1 	mov	x1, x20
+ a0bb864:	ad00769e 	stp	q30, q29, [x20]
+ a0bb868:	a94697f6 	ldp	x22, x5, [sp, #104]
+ a0bb86c:	3d800a9f 	str	q31, [x20, #32]
+ a0bb870:	f9400677 	ldr	x23, [x19, #8]
+ a0bb874:	f90077ff 	str	xzr, [sp, #232]
+ a0bb878:	f9400015 	ldr	x21, [x0]
+ a0bb87c:	91408b40 	add	x0, x26, #0x22, lsl #12
+ a0bb880:	9118a000 	add	x0, x0, #0x628
+ a0bb884:	f9000016 	str	x22, [x0]
+ a0bb888:	91408b40 	add	x0, x26, #0x22, lsl #12
+ a0bb88c:	91188000 	add	x0, x0, #0x620
+ a0bb890:	f900001f 	str	xzr, [x0]
+ a0bb894:	aa1703e0 	mov	x0, x23
+ a0bb898:	94010d52 	bl	a0fede0 <vmaCreateBuffer>
+ a0bb89c:	2a0003fc 	mov	w28, w0
+ a0bb8a0:	34000c00 	cbz	w0, a0bba20 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x280>
+ a0bb8a4:	97fffa6f 	bl	a0ba260 <t196_vma_end.part.0>
+ a0bb8a8:	f10002bf 	cmp	x21, #0x0
+ a0bb8ac:	3a421b80 	ccmn	w28, #0x2, #0x0, ne	// ne = any
+ a0bb8b0:	54000fe0 	b.eq	a0bbaac <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x30c>  // b.none
+ a0bb8b4:	93407f95 	sxtw	x21, w28
+ a0bb8b8:	910a03f6 	add	x22, sp, #0x280
+ a0bb8bc:	90002e57 	adrp	x23, a683000 <_fini+0x747f0>
+ a0bb8c0:	b0002e59 	adrp	x25, a684000 <_fini+0x757f0>
+ a0bb8c4:	f940d3e3 	ldr	x3, [sp, #416]
+ a0bb8c8:	12800004 	mov	w4, #0xffffffff            	// #-1
+ a0bb8cc:	aa1503e2 	mov	x2, x21
+ a0bb8d0:	b9416be5 	ldr	w5, [sp, #360]
+ a0bb8d4:	911a6321 	add	x1, x25, #0x698
+ a0bb8d8:	912422e0 	add	x0, x23, #0x908
+ a0bb8dc:	97f62e31 	bl	9e471a0 <lift_session_failure>
+ a0bb8e0:	f9400660 	ldr	x0, [x19, #8]
+ a0bb8e4:	aa1403e1 	mov	x1, x20
+ a0bb8e8:	2a1c03e3 	mov	w3, w28
+ a0bb8ec:	aa1803e2 	mov	x2, x24
+ a0bb8f0:	90002df4 	adrp	x20, a677000 <_fini+0x687f0>
+ a0bb8f4:	97fffc4b 	bl	a0baa20 <t8_oom_report>
+ a0bb8f8:	f940d3e3 	ldr	x3, [sp, #416]
+ a0bb8fc:	aa1503e2 	mov	x2, x21
+ a0bb900:	12800004 	mov	w4, #0xffffffff            	// #-1
+ a0bb904:	911a6321 	add	x1, x25, #0x698
+ a0bb908:	912422e0 	add	x0, x23, #0x908
+ a0bb90c:	b9416be5 	ldr	w5, [sp, #360]
+ a0bb910:	97f62e24 	bl	9e471a0 <lift_session_failure>
+ a0bb914:	d28000a0 	mov	x0, #0x5                   	// #5
+ a0bb918:	aa1603e1 	mov	x1, x22
+ a0bb91c:	f90143e0 	str	x0, [sp, #640]
+ a0bb920:	913ea280 	add	x0, x20, #0xfa8
+ a0bb924:	f90147e0 	str	x0, [sp, #648]
+ a0bb928:	90006680 	adrp	x0, ad8b000 <_GLOBAL_OFFSET_TABLE_+0x1698>
+ a0bb92c:	f942e400 	ldr	x0, [x0, #1480]
+ a0bb930:	97fc219c 	bl	9fc3fa0 <_ZNSt8__detail9_Map_baseISt17basic_string_viewIcSt11char_traitsIcEESt4pairIKS4_St10shared_ptrIN6spdlog6loggerEEESaISB_ENS_10_Select1stESt8equal_toIS4_ESt4hashIS4_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixEOS4_>
+ a0bb934:	a9405417 	ldp	x23, x21, [x0]
+ a0bb938:	b4002f55 	cbz	x21, a0bbf20 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x780>
+ a0bb93c:	910022a0 	add	x0, x21, #0x8
+ a0bb940:	52800021 	mov	w1, #0x1                   	// #1
+ a0bb944:	b8e10001 	ldaddal	w1, w1, [x0]
+ a0bb948:	b4000677 	cbz	x23, a0bba14 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x274>
+ a0bb94c:	910443fa 	add	x26, sp, #0x110
+ a0bb950:	aa1a03e8 	mov	x8, x26
+ a0bb954:	97fcbaa3 	bl	9fea3e0 <_ZN6Common20GetCurrentThreadNameB5cxx11Ev>
+ a0bb958:	7100179f 	cmp	w28, #0x5
+ a0bb95c:	54002e8c 	b.gt	a0bbf2c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x78c>
+ a0bb960:	3100379f 	cmn	w28, #0xd
+ a0bb964:	540031aa 	b.ge	a0bbf98 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x7f8>  // b.tcont
+ a0bb968:	529b8480 	mov	w0, #0xdc24                	// #56356
+ a0bb96c:	72b88c80 	movk	w0, #0xc464, lsl #16
+ a0bb970:	6b00039f 	cmp	w28, w0
+ a0bb974:	54006f60 	b.eq	a0bc760 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xfc0>  // b.none
+ a0bb978:	11000400 	add	w0, w0, #0x1
+ a0bb97c:	6b00039f 	cmp	w28, w0
+ a0bb980:	5400414a 	b.ge	a0bc1a8 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xa08>  // b.tcont
+ a0bb984:	52982301 	mov	w1, #0xc118                	// #49432
+ a0bb988:	72b88c41 	movk	w1, #0xc462, lsl #16
+ a0bb98c:	6b01039f 	cmp	w28, w1
+ a0bb990:	54006f40 	b.eq	a0bc778 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xfd8>  // b.none
+ a0bb994:	11000421 	add	w1, w1, #0x1
+ a0bb998:	6b01039f 	cmp	w28, w1
+ a0bb99c:	54005a8a 	b.ge	a0bc4ec <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xd4c>  // b.tcont
+ a0bb9a0:	5294c100 	mov	w0, #0xa608                	// #42504
+ a0bb9a4:	72b88c00 	movk	w0, #0xc460, lsl #16
+ a0bb9a8:	6b00039f 	cmp	w28, w0
+ a0bb9ac:	540064a0 	b.eq	a0bc640 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xea0>  // b.none
+ a0bb9b0:	11000400 	add	w0, w0, #0x1
+ a0bb9b4:	6b00039f 	cmp	w28, w0
+ a0bb9b8:	54005e6a 	b.ge	a0bc584 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xde4>  // b.tcont
+ a0bb9bc:	529ae900 	mov	w0, #0xd748                	// #55112
+ a0bb9c0:	72b88ba0 	movk	w0, #0xc45d, lsl #16
+ a0bb9c4:	6b00039f 	cmp	w28, w0
+ a0bb9c8:	54006c00 	b.eq	a0bc748 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xfa8>  // b.none
+ a0bb9cc:	5281b600 	mov	w0, #0xdb0                 	// #3504
+ a0bb9d0:	72b88c00 	movk	w0, #0xc460, lsl #16
+ a0bb9d4:	6b00039f 	cmp	w28, w0
+ a0bb9d8:	54002e61 	b.ne	a0bbfa4 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x804>  // b.any
+ a0bb9dc:	9104e3f8 	add	x24, sp, #0x138
+ a0bb9e0:	90002e41 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bb9e4:	9116a021 	add	x1, x1, #0x5a8
+ a0bb9e8:	aa1803e0 	mov	x0, x24
+ a0bb9ec:	97fffa5d 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bb9f0:	9100e2e0 	add	x0, x23, #0x38
+ a0bb9f4:	39400000 	ldrb	w0, [x0]
+ a0bb9f8:	7100141f 	cmp	w0, #0x5
+ a0bb9fc:	54003329 	b.ls	a0bc060 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x8c0>  // b.plast
+ a0bba00:	aa1803e0 	mov	x0, x24
+ a0bba04:	97fc0fef 	bl	9fbf9c0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv>
+ a0bba08:	aa1a03e0 	mov	x0, x26
+ a0bba0c:	97fc0fed 	bl	9fbf9c0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv>
+ a0bba10:	b4000075 	cbz	x21, a0bba1c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x27c>
+ a0bba14:	aa1503e0 	mov	x0, x21
+ a0bba18:	97fc0fc2 	bl	9fbf920 <_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv>
+ a0bba1c:	97fcb9c1 	bl	9fea120 <_Z16assert_fail_implv>
+ a0bba20:	f94077e0 	ldr	x0, [sp, #232]
+ a0bba24:	b9408fe1 	ldr	w1, [sp, #140]
+ a0bba28:	f9000e60 	str	x0, [x19, #24]
+ a0bba2c:	34000201 	cbz	w1, a0bba6c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x2cc>
+ a0bba30:	f90083e0 	str	x0, [sp, #256]
+ a0bba34:	52906421 	mov	w1, #0x8321                	// #33569
+ a0bba38:	f0006660 	adrp	x0, ad8a000 <_GLOBAL_OFFSET_TABLE_+0x698>
+ a0bba3c:	f9440800 	ldr	x0, [x0, #2064]
+ a0bba40:	72a773c1 	movk	w1, #0x3b9e, lsl #16
+ a0bba44:	f80f43ff 	stur	xzr, [sp, #244]
+ a0bba48:	b900f3e1 	str	w1, [sp, #240]
+ a0bba4c:	9103c3e1 	add	x1, sp, #0xf0
+ a0bba50:	b900ffff 	str	wzr, [sp, #252]
+ a0bba54:	f942a402 	ldr	x2, [x0, #1352]
+ a0bba58:	f9400260 	ldr	x0, [x19]
+ a0bba5c:	d63f0040 	blr	x2
+ a0bba60:	aa0003f5 	mov	x21, x0
+ a0bba64:	b4002260 	cbz	x0, a0bbeb0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x710>
+ a0bba68:	f9001275 	str	x21, [x19, #32]
+ a0bba6c:	a9407bfd 	ldp	x29, x30, [sp]
+ a0bba70:	a94153f3 	ldp	x19, x20, [sp, #16]
+ a0bba74:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ a0bba78:	a94363f7 	ldp	x23, x24, [sp, #48]
+ a0bba7c:	a9446bf9 	ldp	x25, x26, [sp, #64]
+ a0bba80:	a94573fb 	ldp	x27, x28, [sp, #80]
+ a0bba84:	913b03ff 	add	sp, sp, #0xec0
+ a0bba88:	d65f03c0 	ret
+ a0bba8c:	5280a083 	mov	w3, #0x504                 	// #1284
+ a0bba90:	2a030000 	orr	w0, w0, w3
+ a0bba94:	b9015be0 	str	w0, [sp, #344]
+ a0bba98:	7100045f 	cmp	w2, #0x1
+ a0bba9c:	540017e0 	b.eq	a0bbd98 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x5f8>  // b.none
+ a0bbaa0:	52800102 	mov	w2, #0x8                   	// #8
+ a0bbaa4:	52800080 	mov	w0, #0x4                   	// #4
+ a0bbaa8:	17ffff5c 	b	a0bb818 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x78>
+ a0bbaac:	4f00041f 	movi	v31.4s, #0x0
+ a0bbab0:	910a03e1 	add	x1, sp, #0x280
+ a0bbab4:	910723e0 	add	x0, sp, #0x1c8
+ a0bbab8:	f900e3f6 	str	x22, [sp, #448]
+ a0bbabc:	3c94803f 	stur	q31, [x1, #-184]
+ a0bbac0:	ad00fc1f 	stp	q31, q31, [x0, #16]
+ a0bbac4:	ad01fc1f 	stp	q31, q31, [x0, #48]
+ a0bbac8:	ad02fc1f 	stp	q31, q31, [x0, #80]
+ a0bbacc:	ad03fc1f 	stp	q31, q31, [x0, #112]
+ a0bbad0:	ad04fc1f 	stp	q31, q31, [x0, #144]
+ a0bbad4:	b27f7fe0 	mov	x0, #0x1fffffffe           	// #8589934590
+ a0bbad8:	f9013fff 	str	xzr, [sp, #632]
+ a0bbadc:	f90117e0 	str	x0, [sp, #552]
+ a0bbae0:	d0012e60 	adrp	x0, c689000 <_ZN12_GLOBAL__N_1L8sequenceE>
+ a0bbae4:	9100e000 	add	x0, x0, #0x38
+ a0bbae8:	c8dffc00 	ldar	x0, [x0]
+ a0bbaec:	f9004be0 	str	x0, [sp, #144]
+ a0bbaf0:	d0012e60 	adrp	x0, c689000 <_ZN12_GLOBAL__N_1L8sequenceE>
+ a0bbaf4:	9100c000 	add	x0, x0, #0x30
+ a0bbaf8:	c8dffc00 	ldar	x0, [x0]
+ a0bbafc:	f90053e0 	str	x0, [sp, #160]
+ a0bbb00:	d0012e60 	adrp	x0, c689000 <_ZN12_GLOBAL__N_1L8sequenceE>
+ a0bbb04:	9100a000 	add	x0, x0, #0x28
+ a0bbb08:	c8dffc00 	ldar	x0, [x0]
+ a0bbb0c:	f90057e0 	str	x0, [sp, #168]
+ a0bbb10:	d0012e60 	adrp	x0, c689000 <_ZN12_GLOBAL__N_1L8sequenceE>
+ a0bbb14:	91008000 	add	x0, x0, #0x20
+ a0bbb18:	c8dffc00 	ldar	x0, [x0]
+ a0bbb1c:	f9005be0 	str	x0, [sp, #176]
+ a0bbb20:	9100e2a0 	add	x0, x21, #0x38
+ a0bbb24:	f9005fe0 	str	x0, [sp, #184]
+ a0bbb28:	f8bfc000 	ldapr	x0, [x0]
+ a0bbb2c:	f90033e0 	str	x0, [sp, #96]
+ a0bbb30:	9100c2a0 	add	x0, x21, #0x30
+ a0bbb34:	f90063e0 	str	x0, [sp, #192]
+ a0bbb38:	f8bfc000 	ldapr	x0, [x0]
+ a0bbb3c:	91408b41 	add	x1, x26, #0x22, lsl #12
+ a0bbb40:	9118e021 	add	x1, x1, #0x638
+ a0bbb44:	f900f3e0 	str	x0, [sp, #480]
+ a0bbb48:	b9400021 	ldr	w1, [x1]
+ a0bbb4c:	35003001 	cbnz	w1, a0bc14c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x9ac>
+ a0bbb50:	91408b44 	add	x4, x26, #0x22, lsl #12
+ a0bbb54:	91180084 	add	x4, x4, #0x600
+ a0bbb58:	39400081 	ldrb	w1, [x4]
+ a0bbb5c:	37002f81 	tbnz	w1, #0, a0bc14c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x9ac>
+ a0bbb60:	d0012e60 	adrp	x0, c689000 <_ZN12_GLOBAL__N_1L8sequenceE>
+ a0bbb64:	f9006be4 	str	x4, [sp, #208]
+ a0bbb68:	d280003c 	mov	x28, #0x1                   	// #1
+ a0bbb6c:	91004000 	add	x0, x0, #0x10
+ a0bbb70:	f8fc0000 	ldaddal	x28, x0, [x0]
+ a0bbb74:	9412483b 	bl	a54dc60 <_ZNSt6chrono3_V212steady_clock3nowEv>
+ a0bbb78:	f9006fe0 	str	x0, [sp, #216]
+ a0bbb7c:	b0012e20 	adrp	x0, c680000 <_ZZN6Shader7Backend5SPIRV12_GLOBAL__N_1L20SetupDenormFlushModeERNS1_11EmitContextERKNS_7ProfileERKNS_11RuntimeInfoEN5Sirit2IdEE6logged_1>
+ a0bbb80:	91022000 	add	x0, x0, #0x88
+ a0bbb84:	c8dffc00 	ldar	x0, [x0]
+ a0bbb88:	f90067e0 	str	x0, [sp, #200]
+ a0bbb8c:	910a03f6 	add	x22, sp, #0x280
+ a0bbb90:	d2818802 	mov	x2, #0xc40                 	// #3136
+ a0bbb94:	52800001 	mov	w1, #0x0                   	// #0
+ a0bbb98:	aa1603e0 	mov	x0, x22
+ a0bbb9c:	9414a019 	bl	a5e3c00 <memset>
+ a0bbba0:	aa1603e1 	mov	x1, x22
+ a0bbba4:	aa1703e0 	mov	x0, x23
+ a0bbba8:	9400f706 	bl	a0f97c0 <vmaCalculateStatistics>
+ a0bbbac:	b94e87e0 	ldr	w0, [sp, #3716]
+ a0bbbb0:	f9406be4 	ldr	x4, [sp, #208]
+ a0bbbb4:	f90103e0 	str	x0, [sp, #512]
+ a0bbbb8:	b94e83e0 	ldr	w0, [sp, #3712]
+ a0bbbbc:	3900009c 	strb	w28, [x4]
+ a0bbbc0:	91408b44 	add	x4, x26, #0x22, lsl #12
+ a0bbbc4:	91184084 	add	x4, x4, #0x610
+ a0bbbc8:	f9400081 	ldr	x1, [x4]
+ a0bbbcc:	f9010be0 	str	x0, [sp, #528]
+ a0bbbd0:	b4001561 	cbz	x1, a0bbe7c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x6dc>
+ a0bbbd4:	91408b40 	add	x0, x26, #0x22, lsl #12
+ a0bbbd8:	9117e000 	add	x0, x0, #0x5f8
+ a0bbbdc:	f9000001 	str	x1, [x0]
+ a0bbbe0:	94140926 	bl	a5be078 <__aarch64_read_tp>
+ a0bbbe4:	91408800 	add	x0, x0, #0x22, lsl #12
+ a0bbbe8:	91182000 	add	x0, x0, #0x608
+ a0bbbec:	f9400000 	ldr	x0, [x0]
+ a0bbbf0:	eb01001f 	cmp	x0, x1
+ a0bbbf4:	1a9f07e0 	cset	w0, ne	// ne = any
+ a0bbbf8:	b90237e0 	str	w0, [sp, #564]
+ a0bbbfc:	54000d40 	b.eq	a0bbda4 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x604>  // b.none
+ a0bbc00:	f94033fa 	ldr	x26, [sp, #96]
+ a0bbc04:	aa1503e0 	mov	x0, x21
+ a0bbc08:	f900effa 	str	x26, [sp, #472]
+ a0bbc0c:	9400afb5 	bl	a0e7ae0 <_ZN6Vulkan9Scheduler5FlushEv>
+ a0bbc10:	94124814 	bl	a54dc60 <_ZNSt6chrono3_V212steady_clock3nowEv>
+ a0bbc14:	aa0003fc 	mov	x28, x0
+ a0bbc18:	52800000 	mov	w0, #0x0                   	// #0
+ a0bbc1c:	b5000d3a 	cbnz	x26, a0bbdc0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x620>
+ a0bbc20:	b9022fe0 	str	w0, [sp, #556]
+ a0bbc24:	9412480f 	bl	a54dc60 <_ZNSt6chrono3_V212steady_clock3nowEv>
+ a0bbc28:	cb1c0000 	sub	x0, x0, x28
+ a0bbc2c:	f900fbe0 	str	x0, [sp, #496]
+ a0bbc30:	aa1503e0 	mov	x0, x21
+ a0bbc34:	9400a6fb 	bl	a0e5820 <_ZN6Vulkan9Scheduler20PopPendingOperationsEv>
+ a0bbc38:	94140910 	bl	a5be078 <__aarch64_read_tp>
+ a0bbc3c:	aa0003f5 	mov	x21, x0
+ a0bbc40:	91408800 	add	x0, x0, #0x22, lsl #12
+ a0bbc44:	91180000 	add	x0, x0, #0x600
+ a0bbc48:	d2818802 	mov	x2, #0xc40                 	// #3136
+ a0bbc4c:	52800001 	mov	w1, #0x0                   	// #0
+ a0bbc50:	3900001f 	strb	wzr, [x0]
+ a0bbc54:	91408aa0 	add	x0, x21, #0x22, lsl #12
+ a0bbc58:	9117e000 	add	x0, x0, #0x5f8
+ a0bbc5c:	f900001f 	str	xzr, [x0]
+ a0bbc60:	aa1603e0 	mov	x0, x22
+ a0bbc64:	94149fe7 	bl	a5e3c00 <memset>
+ a0bbc68:	aa1703e0 	mov	x0, x23
+ a0bbc6c:	aa1603e1 	mov	x1, x22
+ a0bbc70:	9400f6d4 	bl	a0f97c0 <vmaCalculateStatistics>
+ a0bbc74:	b94e87e0 	ldr	w0, [sp, #3716]
+ a0bbc78:	f90107e0 	str	x0, [sp, #520]
+ a0bbc7c:	b94e83e0 	ldr	w0, [sp, #3712]
+ a0bbc80:	f9010fe0 	str	x0, [sp, #536]
+ a0bbc84:	d0012e60 	adrp	x0, c689000 <_ZN12_GLOBAL__N_1L8sequenceE>
+ a0bbc88:	9100e000 	add	x0, x0, #0x38
+ a0bbc8c:	c8dffc03 	ldar	x3, [x0]
+ a0bbc90:	d0012e60 	adrp	x0, c689000 <_ZN12_GLOBAL__N_1L8sequenceE>
+ a0bbc94:	9100c000 	add	x0, x0, #0x30
+ a0bbc98:	c8dffc02 	ldar	x2, [x0]
+ a0bbc9c:	d0012e60 	adrp	x0, c689000 <_ZN12_GLOBAL__N_1L8sequenceE>
+ a0bbca0:	9100a000 	add	x0, x0, #0x28
+ a0bbca4:	c8dffc01 	ldar	x1, [x0]
+ a0bbca8:	d0012e60 	adrp	x0, c689000 <_ZN12_GLOBAL__N_1L8sequenceE>
+ a0bbcac:	91008000 	add	x0, x0, #0x20
+ a0bbcb0:	c8dffc00 	ldar	x0, [x0]
+ a0bbcb4:	910983e4 	add	x4, sp, #0x260
+ a0bbcb8:	a9000883 	stp	x3, x2, [x4]
+ a0bbcbc:	a9010081 	stp	x1, x0, [x4, #16]
+ a0bbcc0:	f9405fe0 	ldr	x0, [sp, #184]
+ a0bbcc4:	f8bfc000 	ldapr	x0, [x0]
+ a0bbcc8:	f900ebe0 	str	x0, [sp, #464]
+ a0bbccc:	f94063e0 	ldr	x0, [sp, #192]
+ a0bbcd0:	f8bfc000 	ldapr	x0, [x0]
+ a0bbcd4:	f900f7e0 	str	x0, [sp, #488]
+ a0bbcd8:	b0012e20 	adrp	x0, c680000 <_ZZN6Shader7Backend5SPIRV12_GLOBAL__N_1L20SetupDenormFlushModeERNS1_11EmitContextERKNS_7ProfileERKNS_11RuntimeInfoEN5Sirit2IdEE6logged_1>
+ a0bbcdc:	91022000 	add	x0, x0, #0x88
+ a0bbce0:	c8dffc00 	ldar	x0, [x0]
+ a0bbce4:	f94067e1 	ldr	x1, [sp, #200]
+ a0bbce8:	aa1b03e4 	mov	x4, x27
+ a0bbcec:	9103a3e3 	add	x3, sp, #0xe8
+ a0bbcf0:	aa1803e2 	mov	x2, x24
+ a0bbcf4:	f9403be5 	ldr	x5, [sp, #112]
+ a0bbcf8:	cb010000 	sub	x0, x0, x1
+ a0bbcfc:	f940d3e1 	ldr	x1, [sp, #416]
+ a0bbd00:	f90113e0 	str	x0, [sp, #544]
+ a0bbd04:	91408aa0 	add	x0, x21, #0x22, lsl #12
+ a0bbd08:	9118a000 	add	x0, x0, #0x628
+ a0bbd0c:	f9000001 	str	x1, [x0]
+ a0bbd10:	91408aa0 	add	x0, x21, #0x22, lsl #12
+ a0bbd14:	91188000 	add	x0, x0, #0x620
+ a0bbd18:	aa1403e1 	mov	x1, x20
+ a0bbd1c:	f900001f 	str	xzr, [x0]
+ a0bbd20:	f9400660 	ldr	x0, [x19, #8]
+ a0bbd24:	94010c2f 	bl	a0fede0 <vmaCreateBuffer>
+ a0bbd28:	2a0003fc 	mov	w28, w0
+ a0bbd2c:	35000800 	cbnz	w0, a0bbe2c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x68c>
+ a0bbd30:	fd404bff 	ldr	d31, [sp, #144]
+ a0bbd34:	910283e0 	add	x0, sp, #0xa0
+ a0bbd38:	3cca83fe 	ldur	q30, [sp, #168]
+ a0bbd3c:	4d40841f 	ld1	{v31.d}[1], [x0]
+ a0bbd40:	3d8027fe 	str	q30, [sp, #144]
+ a0bbd44:	3d801fff 	str	q31, [sp, #112]
+ a0bbd48:	941247c6 	bl	a54dc60 <_ZNSt6chrono3_V212steady_clock3nowEv>
+ a0bbd4c:	f9406fe1 	ldr	x1, [sp, #216]
+ a0bbd50:	cb010000 	sub	x0, x0, x1
+ a0bbd54:	d2800021 	mov	x1, #0x1                   	// #1
+ a0bbd58:	f900ffe0 	str	x0, [sp, #504]
+ a0bbd5c:	d0012e60 	adrp	x0, c689000 <_ZN12_GLOBAL__N_1L8sequenceE>
+ a0bbd60:	91002000 	add	x0, x0, #0x8
+ a0bbd64:	f8e10001 	ldaddal	x1, x1, [x0]
+ a0bbd68:	f94033e0 	ldr	x0, [sp, #96]
+ a0bbd6c:	b90233ff 	str	wzr, [sp, #560]
+ a0bbd70:	3dc01fff 	ldr	q31, [sp, #112]
+ a0bbd74:	3dc027fe 	ldr	q30, [sp, #144]
+ a0bbd78:	f900e7e0 	str	x0, [sp, #456]
+ a0bbd7c:	910703e0 	add	x0, sp, #0x1c0
+ a0bbd80:	ad127bff 	stp	q31, q30, [sp, #576]
+ a0bbd84:	97fffa97 	bl	a0ba7e0 <_ZN4T24911t249_recordERKNS_6ReportE>
+ a0bbd88:	17ffff26 	b	a0bba20 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x280>
+ a0bbd8c:	52812082 	mov	w2, #0x904                 	// #2308
+ a0bbd90:	2a020000 	orr	w0, w0, w2
+ a0bbd94:	b9015be0 	str	w0, [sp, #344]
+ a0bbd98:	52800122 	mov	w2, #0x9                   	// #9
+ a0bbd9c:	52800080 	mov	w0, #0x4                   	// #4
+ a0bbda0:	17fffe9e 	b	a0bb818 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x78>
+ a0bbda4:	f94033e0 	ldr	x0, [sp, #96]
+ a0bbda8:	d100041a 	sub	x26, x0, #0x1
+ a0bbdac:	f900effa 	str	x26, [sp, #472]
+ a0bbdb0:	941247ac 	bl	a54dc60 <_ZNSt6chrono3_V212steady_clock3nowEv>
+ a0bbdb4:	aa0003fc 	mov	x28, x0
+ a0bbdb8:	52800000 	mov	w0, #0x0                   	// #0
+ a0bbdbc:	b4fff33a 	cbz	x26, a0bbc20 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x480>
+ a0bbdc0:	941408ae 	bl	a5be078 <__aarch64_read_tp>
+ a0bbdc4:	91408800 	add	x0, x0, #0x22, lsl #12
+ a0bbdc8:	91186000 	add	x0, x0, #0x618
+ a0bbdcc:	d28ca002 	mov	x2, #0x6500                	// #25856
+ a0bbdd0:	f9400000 	ldr	x0, [x0]
+ a0bbdd4:	f2a3b9a2 	movk	x2, #0x1dcd, lsl #16
+ a0bbdd8:	aa1603e1 	mov	x1, x22
+ a0bbddc:	f9401400 	ldr	x0, [x0, #40]
+ a0bbde0:	f9008bfa 	str	x26, [sp, #272]
+ a0bbde4:	910443fa 	add	x26, sp, #0x110
+ a0bbde8:	f9009fe0 	str	x0, [sp, #312]
+ a0bbdec:	910a13e0 	add	x0, sp, #0x284
+ a0bbdf0:	a9007c1f 	stp	xzr, xzr, [x0]
+ a0bbdf4:	529e5380 	mov	w0, #0xf29c                	// #62108
+ a0bbdf8:	72a773a0 	movk	w0, #0x3b9d, lsl #16
+ a0bbdfc:	b90283e0 	str	w0, [sp, #640]
+ a0bbe00:	52800020 	mov	w0, #0x1                   	// #1
+ a0bbe04:	f90153fa 	str	x26, [sp, #672]
+ a0bbe08:	b90297e0 	str	w0, [sp, #660]
+ a0bbe0c:	9104e3e0 	add	x0, sp, #0x138
+ a0bbe10:	f9014fe0 	str	x0, [sp, #664]
+ a0bbe14:	f0006660 	adrp	x0, ad8a000 <_GLOBAL_OFFSET_TABLE_+0x698>
+ a0bbe18:	f9440800 	ldr	x0, [x0, #2064]
+ a0bbe1c:	f9429c03 	ldr	x3, [x0, #1336]
+ a0bbe20:	f9400260 	ldr	x0, [x19]
+ a0bbe24:	d63f0060 	blr	x3
+ a0bbe28:	17ffff7e 	b	a0bbc20 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x480>
+ a0bbe2c:	97fff90d 	bl	a0ba260 <t196_vma_end.part.0>
+ a0bbe30:	9412478c 	bl	a54dc60 <_ZNSt6chrono3_V212steady_clock3nowEv>
+ a0bbe34:	f9406fe1 	ldr	x1, [sp, #216]
+ a0bbe38:	93407f95 	sxtw	x21, w28
+ a0bbe3c:	b90233fc 	str	w28, [sp, #560]
+ a0bbe40:	cb010000 	sub	x0, x0, x1
+ a0bbe44:	f900ffe0 	str	x0, [sp, #504]
+ a0bbe48:	f94033e0 	ldr	x0, [sp, #96]
+ a0bbe4c:	f900e7e0 	str	x0, [sp, #456]
+ a0bbe50:	f9404be0 	ldr	x0, [sp, #144]
+ a0bbe54:	f90123e0 	str	x0, [sp, #576]
+ a0bbe58:	f94053e0 	ldr	x0, [sp, #160]
+ a0bbe5c:	f90127e0 	str	x0, [sp, #584]
+ a0bbe60:	f94057e0 	ldr	x0, [sp, #168]
+ a0bbe64:	f9012be0 	str	x0, [sp, #592]
+ a0bbe68:	f9405be0 	ldr	x0, [sp, #176]
+ a0bbe6c:	f9012fe0 	str	x0, [sp, #600]
+ a0bbe70:	910703e0 	add	x0, sp, #0x1c0
+ a0bbe74:	97fffa5b 	bl	a0ba7e0 <_ZN4T24911t249_recordERKNS_6ReportE>
+ a0bbe78:	17fffe91 	b	a0bb8bc <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x11c>
+ a0bbe7c:	d0006682 	adrp	x2, ad8d000 <_ZN7glslang12_GLOBAL__N_1L13BaseFunctionsE+0x920>
+ a0bbe80:	91318042 	add	x2, x2, #0xc60
+ a0bbe84:	f8fc0041 	ldaddal	x28, x1, [x2]
+ a0bbe88:	8b1c0021 	add	x1, x1, x28
+ a0bbe8c:	91408b40 	add	x0, x26, #0x22, lsl #12
+ a0bbe90:	9117e000 	add	x0, x0, #0x5f8
+ a0bbe94:	f9000081 	str	x1, [x4]
+ a0bbe98:	f9000001 	str	x1, [x0]
+ a0bbe9c:	b5ffea21 	cbnz	x1, a0bbbe0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x440>
+ a0bbea0:	f8fc0043 	ldaddal	x28, x3, [x2]
+ a0bbea4:	8b1c0061 	add	x1, x3, x28
+ a0bbea8:	f9000081 	str	x1, [x4]
+ a0bbeac:	17ffff4d 	b	a0bbbe0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x440>
+ a0bbeb0:	d28000a0 	mov	x0, #0x5                   	// #5
+ a0bbeb4:	90002df4 	adrp	x20, a677000 <_fini+0x687f0>
+ a0bbeb8:	910a03e1 	add	x1, sp, #0x280
+ a0bbebc:	f90143e0 	str	x0, [sp, #640]
+ a0bbec0:	913ea280 	add	x0, x20, #0xfa8
+ a0bbec4:	f90147e0 	str	x0, [sp, #648]
+ a0bbec8:	90006680 	adrp	x0, ad8b000 <_GLOBAL_OFFSET_TABLE_+0x1698>
+ a0bbecc:	f942e400 	ldr	x0, [x0, #1480]
+ a0bbed0:	97fc2034 	bl	9fc3fa0 <_ZNSt8__detail9_Map_baseISt17basic_string_viewIcSt11char_traitsIcEESt4pairIKS4_St10shared_ptrIN6spdlog6loggerEEESaISB_ENS_10_Select1stESt8equal_toIS4_ESt4hashIS4_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixEOS4_>
+ a0bbed4:	a9405c1b 	ldp	x27, x23, [x0]
+ a0bbed8:	b40005b7 	cbz	x23, a0bbf8c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x7ec>
+ a0bbedc:	910022e0 	add	x0, x23, #0x8
+ a0bbee0:	52800021 	mov	w1, #0x1                   	// #1
+ a0bbee4:	b8e10001 	ldaddal	w1, w1, [x0]
+ a0bbee8:	b400015b 	cbz	x27, a0bbf10 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x770>
+ a0bbeec:	9104e3e8 	add	x8, sp, #0x138
+ a0bbef0:	97fcb93c 	bl	9fea3e0 <_ZN6Common20GetCurrentThreadNameB5cxx11Ev>
+ a0bbef4:	9100e360 	add	x0, x27, #0x38
+ a0bbef8:	39400000 	ldrb	w0, [x0]
+ a0bbefc:	7100141f 	cmp	w0, #0x5
+ a0bbf00:	54002629 	b.ls	a0bc3c4 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xc24>  // b.plast
+ a0bbf04:	9104e3e0 	add	x0, sp, #0x138
+ a0bbf08:	97fc0eae 	bl	9fbf9c0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv>
+ a0bbf0c:	b4000077 	cbz	x23, a0bbf18 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x778>
+ a0bbf10:	aa1703e0 	mov	x0, x23
+ a0bbf14:	97fc0e83 	bl	9fbf920 <_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv>
+ a0bbf18:	97fcb882 	bl	9fea120 <_Z16assert_fail_implv>
+ a0bbf1c:	17fffed3 	b	a0bba68 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x2c8>
+ a0bbf20:	b5ffd177 	cbnz	x23, a0bb94c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x1ac>
+ a0bbf24:	97fcb87f 	bl	9fea120 <_Z16assert_fail_implv>
+ a0bbf28:	17fffebe 	b	a0bba20 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x280>
+ a0bbf2c:	529c1c60 	mov	w0, #0xe0e3                	// #57571
+ a0bbf30:	72a773c0 	movk	w0, #0x3b9e, lsl #16
+ a0bbf34:	6b00039f 	cmp	w28, w0
+ a0bbf38:	54003c00 	b.eq	a0bc6b8 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xf18>  // b.none
+ a0bbf3c:	5400302c 	b.gt	a0bc540 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xda0>
+ a0bbf40:	51000800 	sub	w0, w0, #0x2
+ a0bbf44:	6b00039f 	cmp	w28, w0
+ a0bbf48:	54003f40 	b.eq	a0bc730 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xf90>  // b.none
+ a0bbf4c:	11000401 	add	w1, w0, #0x1
+ a0bbf50:	6b01039f 	cmp	w28, w1
+ a0bbf54:	54003e20 	b.eq	a0bc718 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xf78>  // b.none
+ a0bbf58:	5299bd61 	mov	w1, #0xcdeb                	// #52715
+ a0bbf5c:	72a77341 	movk	w1, #0x3b9a, lsl #16
+ a0bbf60:	6b01039f 	cmp	w28, w1
+ a0bbf64:	54003860 	b.eq	a0bc670 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xed0>  // b.none
+ a0bbf68:	51000400 	sub	w0, w0, #0x1
+ a0bbf6c:	6b00039f 	cmp	w28, w0
+ a0bbf70:	540001a1 	b.ne	a0bbfa4 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x804>  // b.any
+ a0bbf74:	9104e3f8 	add	x24, sp, #0x138
+ a0bbf78:	90002e41 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bbf7c:	9114c021 	add	x1, x1, #0x530
+ a0bbf80:	aa1803e0 	mov	x0, x24
+ a0bbf84:	97fff8f7 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bbf88:	17fffe9a 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bbf8c:	b5fffb1b 	cbnz	x27, a0bbeec <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x74c>
+ a0bbf90:	97fcb864 	bl	9fea120 <_Z16assert_fail_implv>
+ a0bbf94:	17fffeb5 	b	a0bba68 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x2c8>
+ a0bbf98:	11003780 	add	w0, w28, #0xd
+ a0bbf9c:	7100481f 	cmp	w0, #0x12
+ a0bbfa0:	540012e9 	b.ls	a0bc1fc <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xa5c>  // b.plast
+ a0bbfa4:	910703f9 	add	x25, sp, #0x1c0
+ a0bbfa8:	90002e41 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bbfac:	b90283fc 	str	w28, [sp, #640]
+ a0bbfb0:	aa1903e8 	mov	x8, x25
+ a0bbfb4:	d2800822 	mov	x2, #0x41                  	// #65
+ a0bbfb8:	aa1603e3 	mov	x3, x22
+ a0bbfbc:	d2800080 	mov	x0, #0x4                   	// #4
+ a0bbfc0:	91188021 	add	x1, x1, #0x620
+ a0bbfc4:	97ff8dcf 	bl	a09f700 <_ZSt7vformatB5cxx11St17basic_string_viewIcSt11char_traitsIcEESt17basic_format_argsISt20basic_format_contextINSt8__format10_Sink_iterIcEEcEE>
+ a0bbfc8:	90002e43 	adrp	x3, a683000 <_fini+0x747f0>
+ a0bbfcc:	d2800144 	mov	x4, #0xa                   	// #10
+ a0bbfd0:	9118a063 	add	x3, x3, #0x628
+ a0bbfd4:	d2800002 	mov	x2, #0x0                   	// #0
+ a0bbfd8:	d2800001 	mov	x1, #0x0                   	// #0
+ a0bbfdc:	aa1903e0 	mov	x0, x25
+ a0bbfe0:	97fc1ae0 	bl	9fc2b60 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm>
+ a0bbfe4:	aa0003e1 	mov	x1, x0
+ a0bbfe8:	aa1603e0 	mov	x0, x22
+ a0bbfec:	97fc0805 	bl	9fbe000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_>
+ a0bbff0:	f94147e1 	ldr	x1, [sp, #648]
+ a0bbff4:	b2410be0 	mov	x0, #0x8000000000000003    	// #-9223372036854775805
+ a0bbff8:	8b000020 	add	x0, x1, x0
+ a0bbffc:	f100041f 	cmp	x0, #0x1
+ a0bc000:	54004509 	b.ls	a0bc8a0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x1100>  // b.plast
+ a0bc004:	f94143e2 	ldr	x2, [sp, #640]
+ a0bc008:	910a43e0 	add	x0, sp, #0x290
+ a0bc00c:	91000838 	add	x24, x1, #0x2
+ a0bc010:	d28001e3 	mov	x3, #0xf                   	// #15
+ a0bc014:	eb00005f 	cmp	x2, x0
+ a0bc018:	f9414be0 	ldr	x0, [sp, #656]
+ a0bc01c:	9a831000 	csel	x0, x0, x3, ne	// ne = any
+ a0bc020:	eb00031f 	cmp	x24, x0
+ a0bc024:	54003e68 	b.hi	a0bc7f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x1050>  // b.pmore
+ a0bc028:	52852400 	mov	w0, #0x2920                	// #10528
+ a0bc02c:	78216840 	strh	w0, [x2, x1]
+ a0bc030:	f94143e0 	ldr	x0, [sp, #640]
+ a0bc034:	aa1603e1 	mov	x1, x22
+ a0bc038:	f90147f8 	str	x24, [sp, #648]
+ a0bc03c:	3838681f 	strb	wzr, [x0, x24]
+ a0bc040:	9104e3f8 	add	x24, sp, #0x138
+ a0bc044:	aa1803e0 	mov	x0, x24
+ a0bc048:	97fc07ee 	bl	9fbe000 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_>
+ a0bc04c:	aa1603e0 	mov	x0, x22
+ a0bc050:	97fc0e5c 	bl	9fbf9c0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv>
+ a0bc054:	aa1903e0 	mov	x0, x25
+ a0bc058:	97fc0e5a 	bl	9fbf9c0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv>
+ a0bc05c:	17fffe65 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc060:	90fff800 	adrp	x0, 9fbc000 <_Z7yyparsePN7glslang13TParseContextE+0x2ecc0>
+ a0bc064:	913ea294 	add	x20, x20, #0xfa8
+ a0bc068:	a90f7fff 	stp	xzr, xzr, [sp, #240]
+ a0bc06c:	912d8000 	add	x0, x0, #0xb60
+ a0bc070:	910a83fc 	add	x28, sp, #0x2a0
+ a0bc074:	d299bb83 	mov	x3, #0xcddc                	// #52700
+ a0bc078:	90002e41 	adrp	x1, a684000 <_fini+0x757f0>
+ a0bc07c:	f9014fe0 	str	x0, [sp, #664]
+ a0bc080:	d2801f40 	mov	x0, #0xfa                  	// #250
+ a0bc084:	d2800005 	mov	x5, #0x0                   	// #0
+ a0bc088:	f2a1b823 	movk	x3, #0xdc1, lsl #16
+ a0bc08c:	910703e4 	add	x4, sp, #0x1c0
+ a0bc090:	b90103ff 	str	wzr, [sp, #256]
+ a0bc094:	f9014be0 	str	x0, [sp, #656]
+ a0bc098:	f0002dc0 	adrp	x0, a677000 <_fini+0x687f0>
+ a0bc09c:	9126c021 	add	x1, x1, #0x9b0
+ a0bc0a0:	913ec000 	add	x0, x0, #0xfb0
+ a0bc0a4:	d2800a22 	mov	x2, #0x51                  	// #81
+ a0bc0a8:	f90087ff 	str	xzr, [sp, #264]
+ a0bc0ac:	f900e3f4 	str	x20, [sp, #448]
+ a0bc0b0:	9103c3f4 	add	x20, sp, #0xf0
+ a0bc0b4:	f900ebe0 	str	x0, [sp, #464]
+ a0bc0b8:	d2800100 	mov	x0, #0x8                   	// #8
+ a0bc0bc:	f90143fc 	str	x28, [sp, #640]
+ a0bc0c0:	f900efe0 	str	x0, [sp, #472]
+ a0bc0c4:	f9408be0 	ldr	x0, [sp, #272]
+ a0bc0c8:	f90147ff 	str	xzr, [sp, #648]
+ a0bc0cc:	f900f3e0 	str	x0, [sp, #480]
+ a0bc0d0:	f9408fe0 	ldr	x0, [sp, #280]
+ a0bc0d4:	f900f7e0 	str	x0, [sp, #488]
+ a0bc0d8:	90002e40 	adrp	x0, a684000 <_fini+0x757f0>
+ a0bc0dc:	91269400 	add	x0, x0, #0x9a5
+ a0bc0e0:	f900fbe0 	str	x0, [sp, #496]
+ a0bc0e4:	52801000 	mov	w0, #0x80                  	// #128
+ a0bc0e8:	b90203e0 	str	w0, [sp, #512]
+ a0bc0ec:	f0002ae0 	adrp	x0, a61b000 <_fini+0xc7f0>
+ a0bc0f0:	9131a000 	add	x0, x0, #0xc68
+ a0bc0f4:	f9010be0 	str	x0, [sp, #528]
+ a0bc0f8:	f9409fe0 	ldr	x0, [sp, #312]
+ a0bc0fc:	f90113e0 	str	x0, [sp, #544]
+ a0bc100:	f940a3e0 	ldr	x0, [sp, #320]
+ a0bc104:	f90117e0 	str	x0, [sp, #552]
+ a0bc108:	aa1603e0 	mov	x0, x22
+ a0bc10c:	97fc67bd 	bl	9fd6000 <_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE>
+ a0bc110:	f94143e6 	ldr	x6, [sp, #640]
+ a0bc114:	528000a4 	mov	w4, #0x5                   	// #5
+ a0bc118:	aa1403e1 	mov	x1, x20
+ a0bc11c:	a9400ae3 	ldp	x3, x2, [x23]
+ a0bc120:	910703e0 	add	x0, sp, #0x1c0
+ a0bc124:	f94147e5 	ldr	x5, [sp, #648]
+ a0bc128:	97fc7586 	bl	9fd9740 <_ZN6spdlog7details7log_msgC1ERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelES8_>
+ a0bc12c:	aa1703e0 	mov	x0, x23
+ a0bc130:	910703e1 	add	x1, sp, #0x1c0
+ a0bc134:	97fc097b 	bl	9fbe720 <_ZN6spdlog6logger8sink_it_ERKNS_7details7log_msgE>
+ a0bc138:	f94143e0 	ldr	x0, [sp, #640]
+ a0bc13c:	eb1c001f 	cmp	x0, x28
+ a0bc140:	54ffc600 	b.eq	a0bba00 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x260>  // b.none
+ a0bc144:	94140637 	bl	a5bda20 <free>
+ a0bc148:	17fffe2e 	b	a0bba00 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x260>
+ a0bc14c:	f94033e5 	ldr	x5, [sp, #96]
+ a0bc150:	52800021 	mov	w1, #0x1                   	// #1
+ a0bc154:	92800035 	mov	x21, #0xfffffffffffffffe    	// #-2
+ a0bc158:	a94a0fe2 	ldp	x2, x3, [sp, #160]
+ a0bc15c:	2a1503fc 	mov	w28, w21
+ a0bc160:	910a03f6 	add	x22, sp, #0x280
+ a0bc164:	f900f7e0 	str	x0, [sp, #488]
+ a0bc168:	12800020 	mov	w0, #0xfffffffe            	// #-2
+ a0bc16c:	f9405be4 	ldr	x4, [sp, #176]
+ a0bc170:	a91c97e5 	stp	x5, x5, [sp, #456]
+ a0bc174:	910943e5 	add	x5, sp, #0x250
+ a0bc178:	b9023be1 	str	w1, [sp, #568]
+ a0bc17c:	f90127e2 	str	x2, [sp, #584]
+ a0bc180:	a90010a3 	stp	x3, x4, [x5]
+ a0bc184:	a9018ca2 	stp	x2, x3, [x5, #24]
+ a0bc188:	f9404be1 	ldr	x1, [sp, #144]
+ a0bc18c:	b90233e0 	str	w0, [sp, #560]
+ a0bc190:	910703e0 	add	x0, sp, #0x1c0
+ a0bc194:	f9013fe4 	str	x4, [sp, #632]
+ a0bc198:	f90123e1 	str	x1, [sp, #576]
+ a0bc19c:	f90133e1 	str	x1, [sp, #608]
+ a0bc1a0:	97fff990 	bl	a0ba7e0 <_ZN4T24911t249_recordERKNS_6ReportE>
+ a0bc1a4:	17fffdc6 	b	a0bb8bc <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x11c>
+ a0bc1a8:	528160e1 	mov	w1, #0xb07                 	// #2823
+ a0bc1ac:	72b88ca1 	movk	w1, #0xc465, lsl #16
+ a0bc1b0:	6b01039f 	cmp	w28, w1
+ a0bc1b4:	54002fa0 	b.eq	a0bc7a8 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x1008>  // b.none
+ a0bc1b8:	11000421 	add	w1, w1, #0x1
+ a0bc1bc:	6b01039f 	cmp	w28, w1
+ a0bc1c0:	5400170a 	b.ge	a0bc4a0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xd00>  // b.tcont
+ a0bc1c4:	11000801 	add	w1, w0, #0x2
+ a0bc1c8:	6b01039f 	cmp	w28, w1
+ a0bc1cc:	54002fa0 	b.eq	a0bc7c0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x1020>  // b.none
+ a0bc1d0:	11000c01 	add	w1, w0, #0x3
+ a0bc1d4:	6b01039f 	cmp	w28, w1
+ a0bc1d8:	54001f2a 	b.ge	a0bc5bc <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xe1c>  // b.tcont
+ a0bc1dc:	6b00039f 	cmp	w28, w0
+ a0bc1e0:	54002d80 	b.eq	a0bc790 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xff0>  // b.none
+ a0bc1e4:	9104e3f8 	add	x24, sp, #0x138
+ a0bc1e8:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc1ec:	91116021 	add	x1, x1, #0x458
+ a0bc1f0:	aa1803e0 	mov	x0, x24
+ a0bc1f4:	97fff85b 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc1f8:	17fffdfe 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc1fc:	d0003801 	adrp	x1, a7be000 <_ZNSt9__unicode9__v16_0_014__escape_edgesE+0x1578>
+ a0bc200:	911a4021 	add	x1, x1, #0x690
+ a0bc204:	78605821 	ldrh	w1, [x1, w0, uxtw #1]
+ a0bc208:	10000060 	adr	x0, a0bc214 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xa74>
+ a0bc20c:	8b21a801 	add	x1, x0, w1, sxth #2
+ a0bc210:	d61f0020 	br	x1
+ a0bc214:	9104e3f8 	add	x24, sp, #0x138
+ a0bc218:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc21c:	9105c021 	add	x1, x1, #0x170
+ a0bc220:	aa1803e0 	mov	x0, x24
+ a0bc224:	97fff84f 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc228:	17fffdf2 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc22c:	9104e3f8 	add	x24, sp, #0x138
+ a0bc230:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc234:	91058021 	add	x1, x1, #0x160
+ a0bc238:	aa1803e0 	mov	x0, x24
+ a0bc23c:	97fff849 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc240:	17fffdec 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc244:	9104e3f8 	add	x24, sp, #0x138
+ a0bc248:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc24c:	91054021 	add	x1, x1, #0x150
+ a0bc250:	aa1803e0 	mov	x0, x24
+ a0bc254:	97fff843 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc258:	17fffde6 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc25c:	9104e3f8 	add	x24, sp, #0x138
+ a0bc260:	b0002b61 	adrp	x1, a629000 <_fini+0x1a7f0>
+ a0bc264:	910dc021 	add	x1, x1, #0x370
+ a0bc268:	aa1803e0 	mov	x0, x24
+ a0bc26c:	97fff83d 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc270:	17fffde0 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc274:	9104e3f8 	add	x24, sp, #0x138
+ a0bc278:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc27c:	91050021 	add	x1, x1, #0x140
+ a0bc280:	aa1803e0 	mov	x0, x24
+ a0bc284:	97fff837 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc288:	17fffdda 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc28c:	9104e3f8 	add	x24, sp, #0x138
+ a0bc290:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc294:	91060021 	add	x1, x1, #0x180
+ a0bc298:	aa1803e0 	mov	x0, x24
+ a0bc29c:	97fff831 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc2a0:	17fffdd4 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc2a4:	9104e3f8 	add	x24, sp, #0x138
+ a0bc2a8:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc2ac:	91066021 	add	x1, x1, #0x198
+ a0bc2b0:	aa1803e0 	mov	x0, x24
+ a0bc2b4:	97fff82b 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc2b8:	17fffdce 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc2bc:	9104e3f8 	add	x24, sp, #0x138
+ a0bc2c0:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc2c4:	9106c021 	add	x1, x1, #0x1b0
+ a0bc2c8:	aa1803e0 	mov	x0, x24
+ a0bc2cc:	97fff825 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc2d0:	17fffdc8 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc2d4:	9104e3f8 	add	x24, sp, #0x138
+ a0bc2d8:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc2dc:	91074021 	add	x1, x1, #0x1d0
+ a0bc2e0:	aa1803e0 	mov	x0, x24
+ a0bc2e4:	97fff81f 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc2e8:	17fffdc2 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc2ec:	9104e3f8 	add	x24, sp, #0x138
+ a0bc2f0:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc2f4:	91078021 	add	x1, x1, #0x1e0
+ a0bc2f8:	aa1803e0 	mov	x0, x24
+ a0bc2fc:	97fff819 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc300:	17fffdbc 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc304:	9104e3f8 	add	x24, sp, #0x138
+ a0bc308:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc30c:	9107e021 	add	x1, x1, #0x1f8
+ a0bc310:	aa1803e0 	mov	x0, x24
+ a0bc314:	97fff813 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc318:	17fffdb6 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc31c:	9104e3f8 	add	x24, sp, #0x138
+ a0bc320:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc324:	91084021 	add	x1, x1, #0x210
+ a0bc328:	aa1803e0 	mov	x0, x24
+ a0bc32c:	97fff80d 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc330:	17fffdb0 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc334:	9104e3f8 	add	x24, sp, #0x138
+ a0bc338:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc33c:	9108c021 	add	x1, x1, #0x230
+ a0bc340:	aa1803e0 	mov	x0, x24
+ a0bc344:	97fff807 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc348:	17fffdaa 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc34c:	9104e3f8 	add	x24, sp, #0x138
+ a0bc350:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc354:	91092021 	add	x1, x1, #0x248
+ a0bc358:	aa1803e0 	mov	x0, x24
+ a0bc35c:	97fff801 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc360:	17fffda4 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc364:	9104e3f8 	add	x24, sp, #0x138
+ a0bc368:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc36c:	91098021 	add	x1, x1, #0x260
+ a0bc370:	aa1803e0 	mov	x0, x24
+ a0bc374:	97fff7fb 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc378:	17fffd9e 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc37c:	9104e3f8 	add	x24, sp, #0x138
+ a0bc380:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc384:	9109e021 	add	x1, x1, #0x278
+ a0bc388:	aa1803e0 	mov	x0, x24
+ a0bc38c:	97fff7f5 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc390:	17fffd98 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc394:	9104e3f8 	add	x24, sp, #0x138
+ a0bc398:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc39c:	910a4021 	add	x1, x1, #0x290
+ a0bc3a0:	aa1803e0 	mov	x0, x24
+ a0bc3a4:	97fff7ef 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc3a8:	17fffd92 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc3ac:	9104e3f8 	add	x24, sp, #0x138
+ a0bc3b0:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc3b4:	910aa021 	add	x1, x1, #0x2a8
+ a0bc3b8:	aa1803e0 	mov	x0, x24
+ a0bc3bc:	97fff7e9 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc3c0:	17fffd8c 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc3c4:	90fff800 	adrp	x0, 9fbc000 <_Z7yyparsePN7glslang13TParseContextE+0x2ecc0>
+ a0bc3c8:	910a83fc 	add	x28, sp, #0x2a0
+ a0bc3cc:	a9117fff 	stp	xzr, xzr, [sp, #272]
+ a0bc3d0:	912d8000 	add	x0, x0, #0xb60
+ a0bc3d4:	913ea294 	add	x20, x20, #0xfa8
+ a0bc3d8:	d299bb83 	mov	x3, #0xcddc                	// #52700
+ a0bc3dc:	90002e41 	adrp	x1, a684000 <_fini+0x757f0>
+ a0bc3e0:	f9014fe0 	str	x0, [sp, #664]
+ a0bc3e4:	d2801f40 	mov	x0, #0xfa                  	// #250
+ a0bc3e8:	d2800005 	mov	x5, #0x0                   	// #0
+ a0bc3ec:	f2a01823 	movk	x3, #0xc1, lsl #16
+ a0bc3f0:	910703e4 	add	x4, sp, #0x1c0
+ a0bc3f4:	b90123ff 	str	wzr, [sp, #288]
+ a0bc3f8:	f9014be0 	str	x0, [sp, #656]
+ a0bc3fc:	f0002dc0 	adrp	x0, a677000 <_fini+0x687f0>
+ a0bc400:	91282021 	add	x1, x1, #0xa08
+ a0bc404:	913ec000 	add	x0, x0, #0xfb0
+ a0bc408:	d28009c2 	mov	x2, #0x4e                  	// #78
+ a0bc40c:	f90097ff 	str	xzr, [sp, #296]
+ a0bc410:	910443fa 	add	x26, sp, #0x110
+ a0bc414:	f900e3f4 	str	x20, [sp, #448]
+ a0bc418:	f900ebe0 	str	x0, [sp, #464]
+ a0bc41c:	d2800100 	mov	x0, #0x8                   	// #8
+ a0bc420:	f90143fc 	str	x28, [sp, #640]
+ a0bc424:	f900efe0 	str	x0, [sp, #472]
+ a0bc428:	f9409fe0 	ldr	x0, [sp, #312]
+ a0bc42c:	f90147ff 	str	xzr, [sp, #648]
+ a0bc430:	f900f3e0 	str	x0, [sp, #480]
+ a0bc434:	f940a3e0 	ldr	x0, [sp, #320]
+ a0bc438:	f900f7e0 	str	x0, [sp, #488]
+ a0bc43c:	90002e40 	adrp	x0, a684000 <_fini+0x757f0>
+ a0bc440:	91269400 	add	x0, x0, #0x9a5
+ a0bc444:	f900fbe0 	str	x0, [sp, #496]
+ a0bc448:	52801120 	mov	w0, #0x89                  	// #137
+ a0bc44c:	b90203e0 	str	w0, [sp, #512]
+ a0bc450:	f0002ae0 	adrp	x0, a61b000 <_fini+0xc7f0>
+ a0bc454:	9131a000 	add	x0, x0, #0xc68
+ a0bc458:	f9010be0 	str	x0, [sp, #528]
+ a0bc45c:	910a03e0 	add	x0, sp, #0x280
+ a0bc460:	97fc66e8 	bl	9fd6000 <_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE>
+ a0bc464:	f94143e6 	ldr	x6, [sp, #640]
+ a0bc468:	528000a4 	mov	w4, #0x5                   	// #5
+ a0bc46c:	aa1a03e1 	mov	x1, x26
+ a0bc470:	a9400b63 	ldp	x3, x2, [x27]
+ a0bc474:	910703e0 	add	x0, sp, #0x1c0
+ a0bc478:	f94147e5 	ldr	x5, [sp, #648]
+ a0bc47c:	97fc74b1 	bl	9fd9740 <_ZN6spdlog7details7log_msgC1ERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelES8_>
+ a0bc480:	aa1b03e0 	mov	x0, x27
+ a0bc484:	910703e1 	add	x1, sp, #0x1c0
+ a0bc488:	97fc08a6 	bl	9fbe720 <_ZN6spdlog6logger8sink_it_ERKNS_7details7log_msgE>
+ a0bc48c:	f94143e0 	ldr	x0, [sp, #640]
+ a0bc490:	eb1c001f 	cmp	x0, x28
+ a0bc494:	54ffd380 	b.eq	a0bbf04 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x764>  // b.none
+ a0bc498:	94140562 	bl	a5bda20 <free>
+ a0bc49c:	17fffe9a 	b	a0bbf04 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x764>
+ a0bc4a0:	5286bfe0 	mov	w0, #0x35ff                	// #13823
+ a0bc4a4:	72b88ca0 	movk	w0, #0xc465, lsl #16
+ a0bc4a8:	6b00039f 	cmp	w28, w0
+ a0bc4ac:	54000be0 	b.eq	a0bc628 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xe88>  // b.none
+ a0bc4b0:	11000400 	add	w0, w0, #0x1
+ a0bc4b4:	6b00039f 	cmp	w28, w0
+ a0bc4b8:	54000aaa 	b.ge	a0bc60c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xe6c>  // b.tcont
+ a0bc4bc:	512ee400 	sub	w0, w0, #0xbb9
+ a0bc4c0:	6b00039f 	cmp	w28, w0
+ a0bc4c4:	54000ca0 	b.eq	a0bc658 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xeb8>  // b.none
+ a0bc4c8:	111f3400 	add	w0, w0, #0x7cd
+ a0bc4cc:	6b00039f 	cmp	w28, w0
+ a0bc4d0:	54ffd6a1 	b.ne	a0bbfa4 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x804>  // b.any
+ a0bc4d4:	9104e3f8 	add	x24, sp, #0x138
+ a0bc4d8:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc4dc:	910f0021 	add	x1, x1, #0x3c0
+ a0bc4e0:	aa1803e0 	mov	x0, x24
+ a0bc4e4:	97fff79f 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc4e8:	17fffd42 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc4ec:	52850f01 	mov	w1, #0x2878                	// #10360
+ a0bc4f0:	72b88c81 	movk	w1, #0xc464, lsl #16
+ a0bc4f4:	6b01039f 	cmp	w28, w1
+ a0bc4f8:	54000f80 	b.eq	a0bc6e8 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xf48>  // b.none
+ a0bc4fc:	11000421 	add	w1, w1, #0x1
+ a0bc500:	6b01039f 	cmp	w28, w1
+ a0bc504:	5400072a 	b.ge	a0bc5e8 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xe48>  // b.tcont
+ a0bc508:	52999a00 	mov	w0, #0xccd0                	// #52432
+ a0bc50c:	72b88c40 	movk	w0, #0xc462, lsl #16
+ a0bc510:	6b00039f 	cmp	w28, w0
+ a0bc514:	54000de0 	b.eq	a0bc6d0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xf30>  // b.none
+ a0bc518:	528397a0 	mov	w0, #0x1cbd                	// #7357
+ a0bc51c:	72b88c80 	movk	w0, #0xc464, lsl #16
+ a0bc520:	6b00039f 	cmp	w28, w0
+ a0bc524:	54ffd401 	b.ne	a0bbfa4 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x804>  // b.any
+ a0bc528:	9104e3f8 	add	x24, sp, #0x138
+ a0bc52c:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc530:	910ba021 	add	x1, x1, #0x2e8
+ a0bc534:	aa1803e0 	mov	x0, x24
+ a0bc538:	97fff78a 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc53c:	17fffd2d 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc540:	52849a00 	mov	w0, #0x24d0                	// #9424
+ a0bc544:	72a77440 	movk	w0, #0x3ba2, lsl #16
+ a0bc548:	6b00039f 	cmp	w28, w0
+ a0bc54c:	54000aa0 	b.eq	a0bc6a0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xf00>  // b.none
+ a0bc550:	110fa000 	add	w0, w0, #0x3e8
+ a0bc554:	6b00039f 	cmp	w28, w0
+ a0bc558:	54000980 	b.eq	a0bc688 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xee8>  // b.none
+ a0bc55c:	528a4500 	mov	w0, #0x5228                	// #21032
+ a0bc560:	72a773e0 	movk	w0, #0x3b9f, lsl #16
+ a0bc564:	6b00039f 	cmp	w28, w0
+ a0bc568:	54ffd1e1 	b.ne	a0bbfa4 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x804>  // b.any
+ a0bc56c:	9104e3f8 	add	x24, sp, #0x138
+ a0bc570:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc574:	910d2021 	add	x1, x1, #0x348
+ a0bc578:	aa1803e0 	mov	x0, x24
+ a0bc57c:	97fff779 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc580:	17fffd1c 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc584:	52894300 	mov	w0, #0x4a18                	// #18968
+ a0bc588:	72b88c20 	movk	w0, #0xc461, lsl #16
+ a0bc58c:	6b00039f 	cmp	w28, w0
+ a0bc590:	54001240 	b.eq	a0bc7d8 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x1038>  // b.none
+ a0bc594:	5291c9e0 	mov	w0, #0x8e4f                	// #36431
+ a0bc598:	72b88c40 	movk	w0, #0xc462, lsl #16
+ a0bc59c:	6b00039f 	cmp	w28, w0
+ a0bc5a0:	54ffd021 	b.ne	a0bbfa4 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x804>  // b.any
+ a0bc5a4:	9104e3f8 	add	x24, sp, #0x138
+ a0bc5a8:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc5ac:	910d8021 	add	x1, x1, #0x360
+ a0bc5b0:	aa1803e0 	mov	x0, x24
+ a0bc5b4:	97fff76b 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc5b8:	17fffd0e 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc5bc:	54000a20 	b.eq	a0bc700 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0xf60>  // b.none
+ a0bc5c0:	5280e400 	mov	w0, #0x720                 	// #1824
+ a0bc5c4:	72b88ca0 	movk	w0, #0xc465, lsl #16
+ a0bc5c8:	6b00039f 	cmp	w28, w0
+ a0bc5cc:	54ffcec1 	b.ne	a0bbfa4 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x804>  // b.any
+ a0bc5d0:	9104e3f8 	add	x24, sp, #0x138
+ a0bc5d4:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc5d8:	910fe021 	add	x1, x1, #0x3f8
+ a0bc5dc:	aa1803e0 	mov	x0, x24
+ a0bc5e0:	97fff760 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc5e4:	17fffd03 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc5e8:	51000800 	sub	w0, w0, #0x2
+ a0bc5ec:	6b00039f 	cmp	w28, w0
+ a0bc5f0:	54ffcda1 	b.ne	a0bbfa4 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x804>  // b.any
+ a0bc5f4:	9104e3f8 	add	x24, sp, #0x138
+ a0bc5f8:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc5fc:	91136021 	add	x1, x1, #0x4d8
+ a0bc600:	aa1803e0 	mov	x0, x24
+ a0bc604:	97fff757 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc608:	17fffcfa 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc60c:	54ffccc1 	b.ne	a0bbfa4 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x804>  // b.any
+ a0bc610:	9104e3f8 	add	x24, sp, #0x138
+ a0bc614:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc618:	910de021 	add	x1, x1, #0x378
+ a0bc61c:	aa1803e0 	mov	x0, x24
+ a0bc620:	97fff750 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc624:	17fffcf3 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc628:	9104e3f8 	add	x24, sp, #0x138
+ a0bc62c:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc630:	910e4021 	add	x1, x1, #0x390
+ a0bc634:	aa1803e0 	mov	x0, x24
+ a0bc638:	97fff74a 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc63c:	17fffced 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc640:	9104e3f8 	add	x24, sp, #0x138
+ a0bc644:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc648:	91160021 	add	x1, x1, #0x580
+ a0bc64c:	aa1803e0 	mov	x0, x24
+ a0bc650:	97fff744 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc654:	17fffce7 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc658:	9104e3f8 	add	x24, sp, #0x138
+ a0bc65c:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc660:	910f6021 	add	x1, x1, #0x3d8
+ a0bc664:	aa1803e0 	mov	x0, x24
+ a0bc668:	97fff73e 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc66c:	17fffce1 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc670:	9104e3f8 	add	x24, sp, #0x138
+ a0bc674:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc678:	910ec021 	add	x1, x1, #0x3b0
+ a0bc67c:	aa1803e0 	mov	x0, x24
+ a0bc680:	97fff738 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc684:	17fffcdb 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc688:	9104e3f8 	add	x24, sp, #0x138
+ a0bc68c:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc690:	9117a021 	add	x1, x1, #0x5e8
+ a0bc694:	aa1803e0 	mov	x0, x24
+ a0bc698:	97fff732 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc69c:	17fffcd5 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc6a0:	9104e3f8 	add	x24, sp, #0x138
+ a0bc6a4:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc6a8:	91172021 	add	x1, x1, #0x5c8
+ a0bc6ac:	aa1803e0 	mov	x0, x24
+ a0bc6b0:	97fff72c 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc6b4:	17fffccf 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc6b8:	9104e3f8 	add	x24, sp, #0x138
+ a0bc6bc:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc6c0:	9115a021 	add	x1, x1, #0x568
+ a0bc6c4:	aa1803e0 	mov	x0, x24
+ a0bc6c8:	97fff726 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc6cc:	17fffcc9 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc6d0:	9104e3f8 	add	x24, sp, #0x138
+ a0bc6d4:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc6d8:	91140021 	add	x1, x1, #0x500
+ a0bc6dc:	aa1803e0 	mov	x0, x24
+ a0bc6e0:	97fff720 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc6e4:	17fffcc3 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc6e8:	9104e3f8 	add	x24, sp, #0x138
+ a0bc6ec:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc6f0:	910b4021 	add	x1, x1, #0x2d0
+ a0bc6f4:	aa1803e0 	mov	x0, x24
+ a0bc6f8:	97fff71a 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc6fc:	17fffcbd 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc700:	9104e3f8 	add	x24, sp, #0x138
+ a0bc704:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc708:	91104021 	add	x1, x1, #0x410
+ a0bc70c:	aa1803e0 	mov	x0, x24
+ a0bc710:	97fff714 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc714:	17fffcb7 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc718:	9104e3f8 	add	x24, sp, #0x138
+ a0bc71c:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc720:	91154021 	add	x1, x1, #0x550
+ a0bc724:	aa1803e0 	mov	x0, x24
+ a0bc728:	97fff70e 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc72c:	17fffcb1 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc730:	9104e3f8 	add	x24, sp, #0x138
+ a0bc734:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc738:	91150021 	add	x1, x1, #0x540
+ a0bc73c:	aa1803e0 	mov	x0, x24
+ a0bc740:	97fff708 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc744:	17fffcab 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc748:	9104e3f8 	add	x24, sp, #0x138
+ a0bc74c:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc750:	91182021 	add	x1, x1, #0x608
+ a0bc754:	aa1803e0 	mov	x0, x24
+ a0bc758:	97fff702 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc75c:	17fffca5 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc760:	9104e3f8 	add	x24, sp, #0x138
+ a0bc764:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc768:	9112c021 	add	x1, x1, #0x4b0
+ a0bc76c:	aa1803e0 	mov	x0, x24
+ a0bc770:	97fff6fc 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc774:	17fffc9f 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc778:	9104e3f8 	add	x24, sp, #0x138
+ a0bc77c:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc780:	910cc021 	add	x1, x1, #0x330
+ a0bc784:	aa1803e0 	mov	x0, x24
+ a0bc788:	97fff6f6 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc78c:	17fffc99 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc790:	9104e3f8 	add	x24, sp, #0x138
+ a0bc794:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc798:	91122021 	add	x1, x1, #0x488
+ a0bc79c:	aa1803e0 	mov	x0, x24
+ a0bc7a0:	97fff6f0 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc7a4:	17fffc93 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc7a8:	9104e3f8 	add	x24, sp, #0x138
+ a0bc7ac:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc7b0:	910ae021 	add	x1, x1, #0x2b8
+ a0bc7b4:	aa1803e0 	mov	x0, x24
+ a0bc7b8:	97fff6ea 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc7bc:	17fffc8d 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc7c0:	9104e3f8 	add	x24, sp, #0x138
+ a0bc7c4:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc7c8:	9110c021 	add	x1, x1, #0x430
+ a0bc7cc:	aa1803e0 	mov	x0, x24
+ a0bc7d0:	97fff6e4 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc7d4:	17fffc87 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc7d8:	9104e3f8 	add	x24, sp, #0x138
+ a0bc7dc:	f0002e21 	adrp	x1, a683000 <_fini+0x747f0>
+ a0bc7e0:	910c2021 	add	x1, x1, #0x308
+ a0bc7e4:	aa1803e0 	mov	x0, x24
+ a0bc7e8:	97fff6de 	bl	a0ba360 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0>
+ a0bc7ec:	17fffc81 	b	a0bb9f0 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x250>
+ a0bc7f0:	f0002e23 	adrp	x3, a683000 <_fini+0x747f0>
+ a0bc7f4:	d2800044 	mov	x4, #0x2                   	// #2
+ a0bc7f8:	9118e063 	add	x3, x3, #0x638
+ a0bc7fc:	d2800002 	mov	x2, #0x0                   	// #0
+ a0bc800:	aa1603e0 	mov	x0, x22
+ a0bc804:	97fc1867 	bl	9fc29a0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm>
+ a0bc808:	17fffe0a 	b	a0bc030 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x890>
+ a0bc80c:	aa0003f6 	mov	x22, x0
+ a0bc810:	f94143e0 	ldr	x0, [sp, #640]
+ a0bc814:	aa0103f9 	mov	x25, x1
+ a0bc818:	eb1c001f 	cmp	x0, x28
+ a0bc81c:	54000040 	b.eq	a0bc824 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x1084>  // b.none
+ a0bc820:	94140480 	bl	a5bda20 <free>
+ a0bc824:	aa1603e0 	mov	x0, x22
+ a0bc828:	f100073f 	cmp	x25, #0x1
+ a0bc82c:	540006a1 	b.ne	a0bc900 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x1160>  // b.any
+ a0bc830:	9412346c 	bl	a5499e0 <__cxa_begin_catch>
+ a0bc834:	aa0003e3 	mov	x3, x0
+ a0bc838:	aa1403e2 	mov	x2, x20
+ a0bc83c:	aa1703e1 	mov	x1, x23
+ a0bc840:	910102e0 	add	x0, x23, #0x40
+ a0bc844:	97fc7427 	bl	9fd98e0 <_ZN6spdlog7details10err_helper9handle_exERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS_10source_locERKSt9exception>
+ a0bc848:	9412348e 	bl	a549a80 <__cxa_end_catch>
+ a0bc84c:	17fffc6d 	b	a0bba00 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x260>
+ a0bc850:	aa0003f3 	mov	x19, x0
+ a0bc854:	aa1603e0 	mov	x0, x22
+ a0bc858:	97fc0c5a 	bl	9fbf9c0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv>
+ a0bc85c:	aa1903e0 	mov	x0, x25
+ a0bc860:	97fc0c58 	bl	9fbf9c0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv>
+ a0bc864:	aa1a03e0 	mov	x0, x26
+ a0bc868:	97fc0c56 	bl	9fbf9c0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv>
+ a0bc86c:	b4000075 	cbz	x21, a0bc878 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x10d8>
+ a0bc870:	aa1503e0 	mov	x0, x21
+ a0bc874:	97fc0c2b 	bl	9fbf920 <_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv>
+ a0bc878:	aa1303e0 	mov	x0, x19
+ a0bc87c:	94147659 	bl	a5da1e0 <_Unwind_Resume>
+ a0bc880:	aa0003f3 	mov	x19, x0
+ a0bc884:	b5ffff75 	cbnz	x21, a0bc870 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x10d0>
+ a0bc888:	17fffffc 	b	a0bc878 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x10d8>
+ a0bc88c:	aa0003f3 	mov	x19, x0
+ a0bc890:	b4ffff57 	cbz	x23, a0bc878 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x10d8>
+ a0bc894:	aa1703e0 	mov	x0, x23
+ a0bc898:	97fc0c22 	bl	9fbf920 <_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv>
+ a0bc89c:	17fffff7 	b	a0bc878 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x10d8>
+ a0bc8a0:	f0002b80 	adrp	x0, a62f000 <_fini+0x207f0>
+ a0bc8a4:	9133e000 	add	x0, x0, #0xcf8
+ a0bc8a8:	9778bab2 	bl	7eeb370 <___ZSt20__throw_length_errorPKc_veneer>
+ a0bc8ac:	aa0003f3 	mov	x19, x0
+ a0bc8b0:	17ffffeb 	b	a0bc85c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x10bc>
+ a0bc8b4:	aa0003f3 	mov	x19, x0
+ a0bc8b8:	17ffffeb 	b	a0bc864 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x10c4>
+ a0bc8bc:	aa0003f4 	mov	x20, x0
+ a0bc8c0:	f94143e0 	ldr	x0, [sp, #640]
+ a0bc8c4:	aa0103f6 	mov	x22, x1
+ a0bc8c8:	eb1c001f 	cmp	x0, x28
+ a0bc8cc:	54000040 	b.eq	a0bc8d4 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x1134>  // b.none
+ a0bc8d0:	94140454 	bl	a5bda20 <free>
+ a0bc8d4:	aa1403e0 	mov	x0, x20
+ a0bc8d8:	f10006df 	cmp	x22, #0x1
+ a0bc8dc:	54000201 	b.ne	a0bc91c <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x117c>  // b.any
+ a0bc8e0:	94123440 	bl	a5499e0 <__cxa_begin_catch>
+ a0bc8e4:	aa0003e3 	mov	x3, x0
+ a0bc8e8:	aa1a03e2 	mov	x2, x26
+ a0bc8ec:	aa1b03e1 	mov	x1, x27
+ a0bc8f0:	91010360 	add	x0, x27, #0x40
+ a0bc8f4:	97fc73fb 	bl	9fd98e0 <_ZN6spdlog7details10err_helper9handle_exERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS_10source_locERKSt9exception>
+ a0bc8f8:	94123462 	bl	a549a80 <__cxa_end_catch>
+ a0bc8fc:	17fffd82 	b	a0bbf04 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x764>
+ a0bc900:	94123438 	bl	a5499e0 <__cxa_begin_catch>
+ a0bc904:	aa1403e2 	mov	x2, x20
+ a0bc908:	aa1703e1 	mov	x1, x23
+ a0bc90c:	910102e0 	add	x0, x23, #0x40
+ a0bc910:	97fc756c 	bl	9fd9ec0 <_ZN6spdlog7details10err_helper17handle_unknown_exERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS_10source_locE>
+ a0bc914:	9412345b 	bl	a549a80 <__cxa_end_catch>
+ a0bc918:	17fffc3a 	b	a0bba00 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x260>
+ a0bc91c:	94123431 	bl	a5499e0 <__cxa_begin_catch>
+ a0bc920:	aa1a03e2 	mov	x2, x26
+ a0bc924:	aa1b03e1 	mov	x1, x27
+ a0bc928:	91010360 	add	x0, x27, #0x40
+ a0bc92c:	97fc7565 	bl	9fd9ec0 <_ZN6spdlog7details10err_helper17handle_unknown_exERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS_10source_locE>
+ a0bc930:	94123454 	bl	a549a80 <__cxa_end_catch>
+ a0bc934:	17fffd74 	b	a0bbf04 <_ZN9VideoCore12UniqueBuffer6CreateERKN2vk16BufferCreateInfoENS_11MemoryUsageEP17VmaAllocationInfo+0x764>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

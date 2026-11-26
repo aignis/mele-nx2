@@ -1,0 +1,300 @@
+{
+  "task": "T259",
+  "status": "READY_FOR_REVIEW_AND_FTP",
+  "target": "24-ME1-19-bounded-oom-retry",
+  "branch": "e2/t259-nro24",
+  "base19": "313d3753c09c6774435b426213eb1847ab08fcd0",
+  "integration_ancestor": "f5e12abc7eff12d49e448d872f2f0caa66a77944",
+  "source_commit": "73a28305e4f22bc919b0b39a5e6d0c844d20576f",
+  "build_id": "d698cab447d042749ad6f1f9977d2d3b",
+  "nro": {
+    "path": "/home/icasula/e2-t259-nro24/dist/24-ME1-19-bounded-oom-retry.nro",
+    "bytes": 182030392,
+    "sha256": "a739e10f78f84fb974644f7d06857e82bf13753bd9e722be1da117ab2e79d68d"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t259-nro24/runtime/switch/build-24-ME1-19-bounded-oom-retry/24-ME1-19-bounded-oom-retry-nx2.elf",
+    "sha256": "52c2bcfeded811b8b59fbaa040f5cc849896fae348eba7c2158375494cde7590"
+  },
+  "library_sha256": "79ae97d30480ceaa923c6861d680f028d8eb6b1bc839058bec4ab80d8f40a469",
+  "gates": {
+    "library": "PASS exact M1 archive; five changed members and link map verified",
+    "check_nro": "PASS",
+    "isa": "PASS zero prohibited;25 inherited observations",
+    "telemetry19": "PASS T196 linked; M1 record and CreateWithRetry; no T198 BeforeReserve",
+    "qemu": "AArch64 Linux short session + production M1 helper/T196 record with injected scheduler, allocation and wait outcomes; not Horizon or game boot"
+  },
+  "pc_bank": {
+    "scope": "native lavapipe Vulkan/VMA fixture, 4 MiB heap limit; exact emitted PopPendingOperations/DeleteBuffer; production CreateWithRetry/T196 record; no guest replay",
+    "repeat": 5,
+    "deadline_ns": 500000000,
+    "summary": {
+      "control": {
+        "runs": 5,
+        "result": [
+          -2
+        ],
+        "returned": [
+          0
+        ],
+        "elapsed_ns_max": 1979626,
+        "oom_retry": null
+      },
+      "same_tick": {
+        "runs": 5,
+        "result": [
+          0
+        ],
+        "returned": [
+          1048576
+        ],
+        "elapsed_ns_max": 2213449,
+        "oom_retry": {
+          "schema": "1",
+          "build": "00000000000000000000000000000249",
+          "run": "00000000000000010000000000000002",
+          "seq": "10",
+          "request": "0",
+          "event": "oom_retry",
+          "active_bytes": "1048576",
+          "pending_bytes": "0",
+          "destroyed_bytes": "1048576",
+          "size": "2097152",
+          "first": "-2",
+          "retry": "0",
+          "skipped": "0",
+          "flushed": "1",
+          "wait": "0",
+          "wait_ns": "121303",
+          "duration_ns": "232800",
+          "deadline_ns": "500000000",
+          "cpu_before": "1",
+          "cpu_after": "2",
+          "target_tick": "1",
+          "known_gpu_before": "0",
+          "known_gpu_after": "1",
+          "suballocations_before": "2",
+          "suballocations_after": "1",
+          "suballocations_freed": "1",
+          "blocks_before": "2",
+          "blocks_after": "1",
+          "driver_live_before": "2097152",
+          "driver_live_after": "1048576",
+          "returned_to_driver": "1048576",
+          "kept_young": "0",
+          "tracking_errors": "0",
+          "free_intercept_available": "1"
+        }
+      },
+      "blocked": {
+        "runs": 5,
+        "result": [
+          -2
+        ],
+        "returned": [
+          0
+        ],
+        "elapsed_ns_max": 506222555,
+        "oom_retry": {
+          "schema": "1",
+          "build": "00000000000000000000000000000249",
+          "run": "00000000000000010000000000000002",
+          "seq": "9",
+          "request": "0",
+          "event": "oom_retry",
+          "active_bytes": "1048576",
+          "pending_bytes": "1048576",
+          "destroyed_bytes": "0",
+          "size": "2097152",
+          "first": "-2",
+          "retry": "-2",
+          "skipped": "0",
+          "flushed": "1",
+          "wait": "2",
+          "wait_ns": "500086527",
+          "duration_ns": "502236743",
+          "deadline_ns": "500000000",
+          "cpu_before": "1",
+          "cpu_after": "2",
+          "target_tick": "1",
+          "known_gpu_before": "0",
+          "known_gpu_after": "0",
+          "suballocations_before": "2",
+          "suballocations_after": "2",
+          "suballocations_freed": "0",
+          "blocks_before": "2",
+          "blocks_after": "2",
+          "driver_live_before": "2097152",
+          "driver_live_after": "2097152",
+          "returned_to_driver": "0",
+          "kept_young": "0",
+          "tracking_errors": "0",
+          "free_intercept_available": "1"
+        }
+      },
+      "young": {
+        "runs": 5,
+        "result": [
+          -2
+        ],
+        "returned": [
+          0
+        ],
+        "elapsed_ns_max": 6123518,
+        "oom_retry": {
+          "schema": "1",
+          "build": "00000000000000000000000000000249",
+          "run": "00000000000000010000000000000002",
+          "seq": "9",
+          "request": "0",
+          "event": "oom_retry",
+          "active_bytes": "1048576",
+          "pending_bytes": "1048576",
+          "destroyed_bytes": "0",
+          "size": "2097152",
+          "first": "-2",
+          "retry": "-2",
+          "skipped": "0",
+          "flushed": "1",
+          "wait": "0",
+          "wait_ns": "111639",
+          "duration_ns": "1914905",
+          "deadline_ns": "500000000",
+          "cpu_before": "1",
+          "cpu_after": "2",
+          "target_tick": "1",
+          "known_gpu_before": "0",
+          "known_gpu_after": "1",
+          "suballocations_before": "2",
+          "suballocations_after": "2",
+          "suballocations_freed": "0",
+          "blocks_before": "2",
+          "blocks_after": "2",
+          "driver_live_before": "2097152",
+          "driver_live_after": "2097152",
+          "returned_to_driver": "0",
+          "kept_young": "1",
+          "tracking_errors": "0",
+          "free_intercept_available": "1"
+        }
+      },
+      "callback": {
+        "runs": 5,
+        "result": [
+          -2
+        ],
+        "returned": [
+          1048576
+        ],
+        "elapsed_ns_max": 4536582,
+        "oom_retry": {
+          "schema": "1",
+          "build": "00000000000000000000000000000249",
+          "run": "00000000000000010000000000000002",
+          "seq": "8",
+          "request": "0",
+          "event": "oom_retry",
+          "active_bytes": "1048576",
+          "pending_bytes": "1048576",
+          "destroyed_bytes": "0",
+          "size": "2097152",
+          "first": "-2",
+          "retry": "-2",
+          "skipped": "1",
+          "flushed": "0",
+          "wait": "1",
+          "wait_ns": "0",
+          "duration_ns": "0",
+          "deadline_ns": "500000000",
+          "cpu_before": "2",
+          "cpu_after": "2",
+          "target_tick": "0",
+          "known_gpu_before": "1",
+          "known_gpu_after": "1",
+          "suballocations_before": "0",
+          "suballocations_after": "0",
+          "suballocations_freed": "0",
+          "blocks_before": "0",
+          "blocks_after": "0",
+          "driver_live_before": "2097152",
+          "driver_live_after": "2097152",
+          "returned_to_driver": "0",
+          "kept_young": "0",
+          "tracking_errors": "0",
+          "free_intercept_available": "1"
+        }
+      },
+      "bound": {
+        "runs": 5,
+        "result": [
+          0
+        ],
+        "returned": [
+          1048576
+        ],
+        "elapsed_ns_max": 2621651,
+        "oom_retry": {
+          "schema": "1",
+          "build": "00000000000000000000000000000249",
+          "run": "00000000000000010000000000000002",
+          "seq": "10",
+          "request": "0",
+          "event": "oom_retry",
+          "active_bytes": "1048576",
+          "pending_bytes": "0",
+          "destroyed_bytes": "1048576",
+          "size": "2097152",
+          "first": "-2",
+          "retry": "0",
+          "skipped": "0",
+          "flushed": "0",
+          "wait": "0",
+          "wait_ns": "6909",
+          "duration_ns": "113079",
+          "deadline_ns": "500000000",
+          "cpu_before": "2",
+          "cpu_after": "2",
+          "target_tick": "1",
+          "known_gpu_before": "0",
+          "known_gpu_after": "1",
+          "suballocations_before": "2",
+          "suballocations_after": "1",
+          "suballocations_freed": "1",
+          "blocks_before": "2",
+          "blocks_after": "1",
+          "driver_live_before": "2097152",
+          "driver_live_after": "1048576",
+          "returned_to_driver": "1048576",
+          "kept_young": "0",
+          "tracking_errors": "0",
+          "free_intercept_available": "1"
+        }
+      }
+    }
+  },
+  "behaviour": "On VK_ERROR_OUT_OF_DEVICE_MEMORY in UniqueBuffer::Create (Buffer objects): Flush, bounded timeline wait (500 ms) for the submitted tick, PopPendingOperations, retry once; one T196 event=oom_retry record (durable if retry fails). Skipped inside scheduler callbacks/nested recovery; current-draw retirements (buffers and image reclaim) are re-deferred; after BindVertexBuffers no Flush, only submitted ticks awaited.",
+  "not_covered": [
+    "TileManager::GetScratchBuffer and image allocations (direct vmaCreateBuffer/vmaCreateImage) keep 19 behaviour",
+    "no guest replay/QEMU/Horizon run",
+    "T198 pre-reserve drain NOT applied (only its vkFreeMemory accounting)"
+  ],
+  "runtime_log": {
+    "path": "sdmc:/me1/runs/<build>/<run>/t8-buffer.log",
+    "event": "oom_retry only following VkResult -2 in M1 scope",
+    "fields": [
+      "target_tick",
+      "known_gpu_before",
+      "known_gpu_after",
+      "wait",
+      "deadline_ns",
+      "suballocations_freed",
+      "returned_to_driver",
+      "kept_young",
+      "retry"
+    ]
+  },
+  "composition_note": "T198 accounting header supplied from M1 parent for standalone exact19 composition; preallocation drain not enabled or linked.",
+  "review": "PENDING",
+  "ftp": "PENDING E4",
+  "horizon": "PENDING console"
+}

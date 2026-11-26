@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "elf": "/home/icasula/e2-t259-nro24/runtime/switch/build-24-ME1-19-bounded-oom-retry/24-ME1-19-bounded-oom-retry-nx2.elf",
+  "required": [
+    "__wrap__open_r",
+    "__wrap_abort",
+    "__wrap_fopen",
+    "__wrap_open",
+    "lift_session_directory",
+    "lift_session_emergency_fd",
+    "lift_session_failure",
+    "lift_session_phase",
+    "lift_session_reserve"
+  ]
+}
