@@ -33,7 +33,7 @@ inline uint64_t Budget() {
                                               : std::min<uint64_t>(heap / 4, 2ull << 30);
         std::fprintf(stderr, "T292_BUDGET heap=%llu soft=%llu vma_limit=%llu gc=%d\n",
                      (unsigned long long)heap, (unsigned long long)budget,
-                     3200ull * 1024 * 1024, T292_BUFFER_GC);
+                     0ull, T292_BUFFER_GC);
         if (t305_budget_register) t305_budget_register(budget);
         return budget;
     }();

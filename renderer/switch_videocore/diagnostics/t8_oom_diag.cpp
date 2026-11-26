@@ -1,6 +1,7 @@
 #include "../../../runtime/switch/source/lift_session.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "t8_oom_diag.h"
+#include "t31_metrics.h"
 #include "t196_buffer_diag.cpp"
 #include <fcntl.h>
 #include <unistd.h>
@@ -42,6 +43,11 @@ static void sync_dump() { for(unsigned i=0;i<16;i++) { if(fsync(fd)==0 || errno!
 static bool copy_id(char out[33],const char *in) { if(!in)return false; for(unsigned i=0;i<32;i++) { char c=in[i]; if(!((c>='0' && c<='9')||(c>='a' && c<='f')))return false; out[i]=c; } if(in[32])return false; out[32]=0; return true; }
 static uint64_t t305_vma_block_bytes_cb(void* a) {
  VmaTotalStatistics s{}; vmaCalculateStatistics(static_cast<VmaAllocator>(a),&s);
+ for(unsigned i=0;i<3;++i) {
+  T31::type_used[i]=s.memoryType[i].statistics.allocationBytes;
+  T31::type_blocks[i]=s.memoryType[i].statistics.blockCount;
+  T31::type_block_bytes[i]=s.memoryType[i].statistics.blockBytes;
+ }
  return s.total.statistics.blockBytes;
 }
 extern "C" void t8_oom_init(VmaAllocator allocator,VkDevice device,int ext,VmaAllocatorCreateFlags flags,PFN_vkGetDeviceBufferMemoryRequirements query) {
