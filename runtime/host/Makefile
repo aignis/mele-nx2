@@ -81,6 +81,17 @@ HEAP ?= 0
 ifeq ($(HEAP),1)
 OBJS += lift_heap lift_heap_core
 endif
+# T257=1: first-touch page census of the guest arena (runtime/host/t257_page_census.c, T257_DIR=...).
+# read()/write() are wrapped so kernel accesses to the arena are replayed in user space; memset avoids
+# DC ZVA on protected pages (QEMU 8.2 faults internally).  Run with qemu -cpu neoverse-n2 (no FEAT_MOPS).
+T257 ?= 0
+ifeq ($(T257),1)
+OBJS += t257_page_census
+CFLAGS += -DLIFT_T257_PAGES
+LDFLAGS += -Wl,--wrap=read,--wrap=write,--wrap=memset -Wl,-Map=$(TARGET).map
+endif
+$(BUILD)/t257_page_census.o: t257_page_census.c t257_page_census.h | $(BUILD)
+	$(CC) $(CFLAGS) -c $< -o $@
 # EXTRA_CFLAGS: e.g. -DHOST_STACK_SIZE=1048576 -DLIFT_STACK_PROBE
 CFLAGS += $(EXTRA_CFLAGS)
 # Diagnostic hooks must also reach generated libc_shims (GENCFLAGS).

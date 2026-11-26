@@ -233,8 +233,17 @@ void lift_render_set_flip_addr(uint64_t addr) { lift_mutex_lock(&g_render_lock);
 static void render_flip(int32_t buffer_index,int64_t flip_arg,uint64_t addr,int explicit_addr) {
     LiftRenderSpan spans[LIFT_RENDER_MAX_SPANS];
     lift_mutex_lock(&g_render_lock);
+#if defined(ME1_HOST_BENCH) && defined(LIFT_T257_PAGES)
+    /* T257: the census snapshot and stop come before any diagnostic read of the frame. */
+    extern int t257_before_flip(uint64_t); extern void t257_after_flip(uint64_t, uint32_t, uint32_t);
+    const int t257_dump = t257_before_flip(g_flips + 1);
+#else
+    const int t257_dump = 0;
+#endif
 #if defined(ME1_HOST_BENCH) && defined(ME1_JOBDUMP)
-    if (g_guest && jobdump_selected(g_flips + 1)) jobdump_write(g_flips + 1, g_spans, g_span_count);
+    if (g_guest && (t257_dump || jobdump_selected(g_flips + 1))) jobdump_write(g_flips + 1, g_spans, g_span_count);
+#else
+    (void)t257_dump;
 #endif
     if (g_stats && g_guest) {
         uint32_t pkts = 0, draws = 0, disp = 0;
@@ -242,6 +251,9 @@ static void render_flip(int32_t buffer_index,int64_t flip_arg,uint64_t addr,int 
             count_pm4(g_guest, g_guest_size, g_spans[i].addr, g_spans[i].dwords, 0, &pkts, &draws, &disp);
         printf("RENDER_FLIP id=%llu buf=%d spans=%u pkts=%u draws=%u dispatches=%u\n", (unsigned long long)(g_flips + 1),
                (int)buffer_index, g_span_count, pkts, draws, disp);
+#if defined(ME1_HOST_BENCH) && defined(LIFT_T257_PAGES)
+        t257_after_flip(g_flips + 1, draws, disp);
+#endif
     }
     LiftRenderJob job;
     job.flip_id = __atomic_add_fetch(&g_flips,1,__ATOMIC_RELAXED);

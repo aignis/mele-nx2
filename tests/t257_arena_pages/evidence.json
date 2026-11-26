@@ -1,0 +1,319 @@
+{
+  "task": "T257 / M3 guest arena first-touch census to the logo screen",
+  "base": "313d3753 (NRO 19 sources); host bench, VC mock, paced audio, native threads, qemu-aarch64 8.2.2 -cpu neoverse-n2",
+  "definitions": {
+    "page": "4 KiB host/QEMU page; arena 0xE0000000 = 917504 pages, size unchanged in the NRO",
+    "start": "after lift_arena_map, image load, lift_arena_init_state and lift_patch_imports (pre-count zeroing/image load excluded)",
+    "read": "first access to the page was a read (reads after the first write are not observable with mprotect)",
+    "written": "page written at least once after the start",
+    "touched": "union read|written",
+    "first_toucher": "owner of the first faulting PC (host libc helpers and the memset wrapper attributed to their caller via LR)",
+    "guest_behalf": "guest (lifted code) + guest_libc (memcpy/memset/strings requested by the guest) + hle_heap (guest malloc/realloc) + hle_io (FIOS file reads into guest buffers)"
+  },
+  "marker": {
+    "rule": "first flip with >=50 draws (logo scene, reference run-20261121-menu2 flip 1650: 106 draws/28 dispatches), target = +36 flips (reference flip 1686: 3229 pkts/85 draws/28 dispatches, capture shows the logo screen)",
+    "census_first": [
+      5555,
+      1,
+      3399,
+      106,
+      28,
+      354.5
+    ],
+    "census_target": [
+      5592,
+      1,
+      3229,
+      85,
+      28,
+      368.5
+    ],
+    "census_mark": "T257_MARK logo_first flip=5555 draws=106 dispatches=28 target=5591",
+    "census_status": "LOGO_TARGET_REACHED",
+    "census_seconds": 368.6,
+    "control_first": [
+      5393,
+      1,
+      3399,
+      106,
+      28,
+      340.2
+    ],
+    "control_target": [
+      5432,
+      1,
+      3229,
+      85,
+      28,
+      352.2
+    ],
+    "control_status": "LOGO_TARGET_REACHED",
+    "control_seconds": 352.2,
+    "flip_fields": "id spans pkts draws dispatches seconds",
+    "jobdump": [
+      "JOBDUMP flip=5591 OK ranges=5 bytes=1556908880 path=/home/icasula/e1-t257-work/game-a/jobdump/flip_5591.me1cap"
+    ]
+  },
+  "logo_target": {
+    "snapshot_flip": 5591,
+    "page_size": 4096,
+    "arena_pages": 917504,
+    "arena_bytes": 3758096384,
+    "touched_pages": 302656,
+    "touched_bytes": 1239678976,
+    "read_pages": 1552,
+    "written_pages": 301380,
+    "read_only_pages": 1276,
+    "write_only_pages": 301104,
+    "pages_with_guest_first_access": 22859,
+    "pages_first_touched_on_guest_behalf": 302318,
+    "pages_first_touched_only_by_other_hle_gpu_runtime": 338,
+    "by_first_toucher": {
+      "gpu": {
+        "first_read": 32,
+        "first_write": 17,
+        "pages": 49
+      },
+      "guest": {
+        "first_read": 1313,
+        "first_write": 21816,
+        "pages": 22859
+      },
+      "guest_libc": {
+        "first_read": 113,
+        "first_write": 244935,
+        "pages": 245047
+      },
+      "hle": {
+        "first_read": 92,
+        "first_write": 192,
+        "pages": 284
+      },
+      "hle_heap": {
+        "first_read": 2,
+        "first_write": 9602,
+        "pages": 9604
+      },
+      "hle_io": {
+        "first_read": 0,
+        "first_write": 24811,
+        "pages": 24811
+      },
+      "runtime": {
+        "first_read": 0,
+        "first_write": 7,
+        "pages": 7
+      }
+    },
+    "regions": [
+      {
+        "region": "image",
+        "start": "0x0",
+        "end": "0x2782000",
+        "touched": 1561,
+        "read": 1273,
+        "written": 319,
+        "bytes": 6393856
+      },
+      {
+        "region": "image_end_to_args",
+        "start": "0x2782000",
+        "end": "0x2f00000",
+        "touched": 0,
+        "read": 0,
+        "written": 0,
+        "bytes": 0
+      },
+      {
+        "region": "args_stack_tls",
+        "start": "0x2f00000",
+        "end": "0x3000000",
+        "touched": 17,
+        "read": 1,
+        "written": 16,
+        "bytes": 69632
+      },
+      {
+        "region": "0x03000000-0x10000000",
+        "start": "0x3000000",
+        "end": "0x10000000",
+        "touched": 264,
+        "read": 1,
+        "written": 263,
+        "bytes": 1081344
+      },
+      {
+        "region": "0x10000000-0x40000000",
+        "start": "0x10000000",
+        "end": "0x40000000",
+        "touched": 142862,
+        "read": 245,
+        "written": 142862,
+        "bytes": 585162752
+      },
+      {
+        "region": "direct_0x40000000-0xE0000000",
+        "start": "0x40000000",
+        "end": "0xe0000000",
+        "touched": 157952,
+        "read": 32,
+        "written": 157920,
+        "bytes": 646971392
+      }
+    ],
+    "granularity": {
+      "0x1000": {
+        "units": 302656,
+        "bytes": 1239678976
+      },
+      "0x10000": {
+        "units": 19010,
+        "bytes": 1245839360
+      },
+      "0x200000": {
+        "units": 640,
+        "bytes": 1342177280
+      }
+    },
+    "highest_touched_offset": "0x84715000",
+    "faults": 604042,
+    "inferred_write_only": 301104,
+    "esr_seen": 0,
+    "census_ms": 365315
+  },
+  "logo_first": {
+    "snapshot_flip": 5555,
+    "touched_pages": 297382,
+    "read_pages": 1552,
+    "written_pages": 296106,
+    "by_first_toucher": {
+      "gpu": {
+        "first_read": 32,
+        "first_write": 8,
+        "pages": 40
+      },
+      "guest": {
+        "first_read": 1313,
+        "first_write": 21584,
+        "pages": 22627
+      },
+      "guest_libc": {
+        "first_read": 113,
+        "first_write": 239902,
+        "pages": 240014
+      },
+      "hle": {
+        "first_read": 92,
+        "first_write": 192,
+        "pages": 284
+      },
+      "hle_heap": {
+        "first_read": 2,
+        "first_write": 9602,
+        "pages": 9604
+      },
+      "hle_io": {
+        "first_read": 0,
+        "first_write": 24811,
+        "pages": 24811
+      },
+      "runtime": {
+        "first_read": 0,
+        "first_write": 7,
+        "pages": 7
+      }
+    }
+  },
+  "outside_counter": [
+    "accesses before the start (arena zeroing on Switch, image load 41426944 B, init state, import patching)",
+    "real GPU reads/writes of guest memory by video_core/NVK in the NRO: the host bench uses the VC mock; only PM4 parsing (gnm driver, render stats) is counted as gpu",
+    "reads of a page after its first write (PROT_WRITE implies read)",
+    "pages first touched by one owner and later by another are attributed to the first owner only",
+    "kernel accesses other than read()/write() (wrapped and replayed in user space); none other found in the host sources",
+    "NRO-only paths (Switch session/log/video_core bridge) are not in the host bench"
+  ],
+  "qemu_limits": [
+    "QEMU 8.2 gives no ESR record in the AArch64 signal frame: read/write is inferred (fixture verifies both paths)",
+    "-cpu max selects FEAT_MOPS memcpy/memset and DC ZVA faults internally on protected pages: run with -cpu neoverse-n2 and memset wrapped (fixture cases max and zva)"
+  ],
+  "fixture": {
+    "path": "/home/icasula/e1-t257-work/fixture-c/fixture.json",
+    "pass_": true,
+    "cases": [
+      [
+        "neoverse-n2",
+        "0",
+        "",
+        0,
+        true
+      ],
+      [
+        "neoverse-n2",
+        "1",
+        "",
+        0,
+        true
+      ],
+      [
+        "cortex-a76",
+        "1",
+        "",
+        0,
+        true
+      ],
+      [
+        "max",
+        "0",
+        "",
+        -11,
+        true
+      ],
+      [
+        "neoverse-n2",
+        "0",
+        "zva",
+        -11,
+        true
+      ]
+    ]
+  },
+  "nro_unchanged": "lift_render_job.c compiled with devkitA64 for __SWITCH__ before/after: identical disassembly; main.c/Makefile/census are host-only",
+  "build": {
+    "binary_sha256": "8c2442a80b5a4774df7a331bee351518800926bee783cc40026ab508db48e46c",
+    "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+    "corpus": "/home/icasula/e1-t22-two-core-evidence/qemu-corpus",
+    "artifacts": "/home/icasula/e2-t200-nro19",
+    "command": [
+      "make",
+      "-C",
+      "/home/icasula/e1-t257-arena-pages/runtime/host",
+      "-j4",
+      "all",
+      "BUILD=/home/icasula/e1-t257-work/build-a/build",
+      "TARGET=/home/icasula/e1-t257-work/build-a/build/lift-host",
+      "ARTIFACT_ROOT=/home/icasula/e2-t200-nro19",
+      "VC_MOCK=1",
+      "OODLE=1",
+      "HEAP=1",
+      "HOST_AUDIO_PACED=1",
+      "JOBDUMP=1",
+      "T257=1",
+      "EXTRA_CFLAGS=-DLIFT_SYNC_CHECKS -DLIFT_NATIVE_2CORE -DLIFT_T73_SIX_CORE"
+    ]
+  },
+  "files": {
+    "census_json": "/home/icasula/e1-t257-work/game-a/census.json",
+    "snapshot_first": "/home/icasula/e1-t257-work/game-a/logo_first.bin",
+    "snapshot_target": "/home/icasula/e1-t257-work/game-a/logo_target.bin",
+    "snapshot_target_sha256": "f052e5fdaee34dccbd1a1c6bbc2a1efbdfc7c35b2e8c5ec37b7918387da37d10",
+    "qemu_log": "/home/icasula/e1-t257-work/game-a/qemu.log",
+    "jobdump": "/home/icasula/e1-t257-work/game-a/jobdump/flip_5591.me1cap",
+    "control_log": "/home/icasula/e1-t257-work/control-a/qemu.log"
+  },
+  "reproduce": [
+    "python3 tests/t257_arena_pages/run.py fixture OUT --wait-bank",
+    "python3 tests/t257_arena_pages/run.py build BUILD",
+    "python3 tests/t257_arena_pages/run.py game BUILD OUT --wait-bank",
+    "python3 tests/t257_arena_pages/run.py game BUILD OUT2 --control --wait-bank"
+  ]
+}

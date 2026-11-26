@@ -206,6 +206,10 @@ int main(void) {
         }
     }
     printf("HOST_PATCH_IMPORTS rc=%d\n", lift_patch_imports());
+#ifdef LIFT_T257_PAGES
+    /* T257: arena mapped, image loaded and imports patched; count first touches from here on. */
+    { extern void t257_begin(void); t257_begin(); }
+#endif
 #ifdef ME1_HOST_VC_MOCK
     if (getenv("ME1_VC_DISPATCH_TEST")) {
         extern int vc_dispatch_test(void); extern void lift_vc_bridge_stop(void);
