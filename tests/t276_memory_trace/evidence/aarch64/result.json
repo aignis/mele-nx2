@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "composition_commit": "72281b9ddb1745972ea09b3ff3291bbe659bf503",
+  "inputs": {
+    "runtime/switch/source/lift_session.c": "291ba5eee295bc83beb6ca77e5521d868d92f9259b12fdd17d1e09b159c935d9",
+    "runtime/switch/source/lift_session.h": "f8e8c33ea5e819acc9b90655c10b42efddfd797647d5def4c667d3b5a2c20d05",
+    "runtime/switch/source/lift_memory_trace.h": "d671b176d1096c7e3d7eb92e21a3e7eb5700655a25daeb9721c9863e7d175b49",
+    "runtime/switch/source/lift_memory_alloc.c": "5715cfb649c952daeb0f260c59dd00187a0bf2751dacfb229d1356d1f545ea76",
+    "runtime/switch/source/lift_memory_file.c": "6323deacfe2e78c56dfe541444fa49c5f29e7629f6c30a55bfba6fff0ea0c074",
+    "tests/t276_memory_trace/writer.c": "f1a4a8a11a7e479f3ee6435917870d9699566feebc7c15f835b86c9b588b6c0f",
+    "tests/t276_memory_trace/cpu_calls.c": "14066e5c69ea5288002884354d4abee89f1e304ca72c389b29aecf4e483578f4",
+    "tests/t276_memory_trace/fake_fs.c": "fce148b68be2e84df91fa03ea604e548036ac2826cb86c531091c4f7993a7e94",
+    "tests/t276_memory_trace/fake/switch.h": "c851aa9e151f688a7939d54c8e0ac43af4e8eac153ce2d3c1270ccd6c03c3ab2"
+  },
+  "cases": [
+    {
+      "target": "writer",
+      "mode": "success",
+      "returncode": 0,
+      "before": 102,
+      "after": 102,
+      "binary_sha256": "95421609d9c9ceda7209320cfb7a8716a00b9c14852dcb4799f4cedee1b8b6d7"
+    },
+    {
+      "target": "writer",
+      "mode": "oom",
+      "returncode": 0,
+      "before": 101,
+      "after": 101,
+      "binary_sha256": "95421609d9c9ceda7209320cfb7a8716a00b9c14852dcb4799f4cedee1b8b6d7"
+    },
+    {
+      "target": "writer",
+      "mode": "abort",
+      "returncode": -6,
+      "before": 1,
+      "after": 0,
+      "binary_sha256": "95421609d9c9ceda7209320cfb7a8716a00b9c14852dcb4799f4cedee1b8b6d7"
+    },
+    {
+      "target": "cpu",
+      "mode": "success",
+      "returncode": 0,
+      "before": 1,
+      "after": 1,
+      "binary_sha256": "a1d65684c4a2e365d8a2ffb902af1439cadc39f242c9b759ad5382272aad0657"
+    },
+    {
+      "target": "cpu",
+      "mode": "oom",
+      "returncode": 0,
+      "before": 1,
+      "after": 1,
+      "binary_sha256": "a1d65684c4a2e365d8a2ffb902af1439cadc39f242c9b759ad5382272aad0657"
+    },
+    {
+      "target": "cpu",
+      "mode": "abort",
+      "returncode": -6,
+      "before": 1,
+      "after": 0,
+      "binary_sha256": "a1d65684c4a2e365d8a2ffb902af1439cadc39f242c9b759ad5382272aad0657"
+    },
+    {
+      "target": "platform",
+      "mode": "success",
+      "returncode": 0,
+      "before": 1,
+      "after": 1,
+      "binary_sha256": "9c0b578c2bb35a4e82ea22936c072ef9915d636556f49a7d40d4df2708b963c3"
+    },
+    {
+      "target": "platform",
+      "mode": "oom",
+      "returncode": 0,
+      "before": 1,
+      "after": 1,
+      "binary_sha256": "9c0b578c2bb35a4e82ea22936c072ef9915d636556f49a7d40d4df2708b963c3"
+    },
+    {
+      "target": "platform",
+      "mode": "abort",
+      "returncode": -6,
+      "before": 1,
+      "after": 0,
+      "binary_sha256": "9c0b578c2bb35a4e82ea22936c072ef9915d636556f49a7d40d4df2708b963c3"
+    }
+  ],
+  "nro": {
+    "path": "/home/icasula/e2-t276-nro28/dist/28-ME1-27-memory-attempts.nro",
+    "bytes": 182059064,
+    "sha256": "21c890e1906f3ab55a5737c793689314abbe7b8e0b6a1417b3326070113fec03"
+  },
+  "elf": {
+    "role": "post-libgcc ELF passed to elf2nro",
+    "path": "/home/icasula/e2-t276-nro28/runtime/switch/build-28-ME1-27-memory-attempts/28-ME1-27-memory-attempts-nx2.elf",
+    "sha256": "64914bf6b9bebf776f1beafa003ab529fc57d3bff2789b9fe3bc89b7a639df16"
+  },
+  "reproduce": "python3 tests/t276_memory_trace/qemu_aarch64.py",
+  "scope": "Linux AArch64 static executables under QEMU user mode. Exact candidate sources; CPU malloc injection and Switch FsFile backend with Linux mock service. Writer OOM uses impossible allocation. No Horizon boot, real FS service, GPU execution or menu FPS claim; GPU routes retain native T276 bank evidence."
+}

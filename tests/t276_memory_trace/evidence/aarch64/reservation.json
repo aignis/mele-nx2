@@ -1,0 +1,14 @@
+{
+  "owner": "E2 T279",
+  "pid": 792,
+  "exclusive": true,
+  "previous": {
+    "owner": null,
+    "status": "released",
+    "previous_owner": "E1 T257",
+    "pid": null,
+    "exclusive": false
+  },
+  "acquired_unix": 1795682957.09673,
+  "coordination": "Shared E1 reservation released; exclusive flock and no live QEMU before acquisition"
+}
