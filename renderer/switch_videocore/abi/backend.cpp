@@ -248,7 +248,7 @@ static void apply_invalidations(Context& c,bool close=false){
    if(!range(r.begin,r.end-r.begin)){c.faulted=true;throw std::runtime_error("queued invalidation outside arena backing");}
    c.rasterizer->InvalidateMemory(r.begin,r.end-r.begin);
   }
-  c.rasterizer->GetDirtyScanner().NotifyExternalChange();
+
  }); } catch(...) { c.faulted=true; throw; }
 }
 static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display){
@@ -381,7 +381,7 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.drain();
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
-  run_on_gpu(c,[&]{dc=c.rasterizer->GetDirtyScanner().TakeFlipCounters();});
+  run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();});
   const auto now=T8::Profile::Now();
   const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
   T8::Profile::snapshots.Publish(LiftVcProfile{1,f,T8::Profile::cp.exchange(0),
@@ -405,7 +405,7 @@ extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
   try {run_on_gpu(c,[&]{
    require(range(address,size),"overflow invalidation outside arena backing");
    c.rasterizer->InvalidateMemory(address,size);
-   c.rasterizer->GetDirtyScanner().NotifyExternalChange();
+ 
   });}catch(...){c.faulted=true;throw;}
  });
 }

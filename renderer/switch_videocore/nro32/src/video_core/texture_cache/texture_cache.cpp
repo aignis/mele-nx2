@@ -723,7 +723,7 @@ void TextureCache::RefreshImage(Image& image) {
     }
 #endif
     if (dirty_scanner && image.info.guest_size > 0) {
-        dirty_scanner->Scan(image.info.guest_address, image.info.guest_size);
+        dirty_scanner->ScanImage(image.image_uid, image.info.guest_address, image.info.guest_size);
     }
     if (False(image.flags & ImageFlagBits::Dirty) || image.info.num_samples > 1) {
         return;
@@ -1876,7 +1876,7 @@ void TextureCache::RefreshImage(Image& image) {
     }
 #endif
     if (dirty_scanner && image.info.guest_size > 0) {
-        dirty_scanner->Scan(image.info.guest_address, image.info.guest_size);
+        dirty_scanner->ScanImage(image.image_uid, image.info.guest_address, image.info.guest_size);
     }
     if (False(image.flags & ImageFlagBits::Dirty) || image.info.num_samples > 1) {
         return;
