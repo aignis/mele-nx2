@@ -93,6 +93,8 @@ static void heap_notify_flush(const HeapNotifications *notes) {
 }
 
 /* Return the sentinel before making changes whenever the normal HLE must run. */
+#include "../../host/loading_memory_heap.h"
+
 static uint64_t lift_fast_heap_malloc_locked(uint8_t *base, uint64_t n, uint64_t unused1, uint64_t unused2) {
     (void)unused1; (void)unused2;
     if (base != guest || !g_ready || !lift_heap_enabled || lift_heap_stats_on) return UINT64_MAX;
@@ -109,6 +111,7 @@ static uint64_t lift_fast_heap_free_locked(uint8_t *base, uint64_t p, uint64_t u
     if (p && !lift_heap_usable_size(&g_heap, p)) return UINT64_MAX;
 #endif
     if (p && !lift_heap_free(&g_heap, p)) return UINT64_MAX;
+    loading_release(p);
     heap_notify_add(notes,p, old_size);
     return 0;
 }
@@ -175,6 +178,7 @@ static int lift_heap_dispatch_locked(const char *name, const uint64_t *a, uint64
             }
 #endif
         }
+        loading_release(p0);
         heap_notify_add(notes,p0, old_size);
         *ret = 0;
         return 1;
@@ -197,6 +201,7 @@ static int lift_heap_dispatch_locked(const char *name, const uint64_t *a, uint64
     }
     if (ms ? (!strcmp(op, "Memalign")) : (!strcmp(op, "memalign") || !strcmp(op, "aligned_alloc"))) {
         *ret = lift_heap_memalign(heap(), p0, p1);
+        loading_alloc(*ret, p1, a[7]);
         return 1;
     }
     if (!ms) {
@@ -384,3 +389,28 @@ uint64_t lift_fast_heap_calloc(uint8_t *base,uint64_t a,uint64_t b,uint64_t unus
  heap_notify_flush(&notes);
  return result;
 }
+
+#if defined(ME1_HOST_BENCH) && defined(LIFT_LOADING_MEMORY)
+/* Host-only query. Read allocator counters under its own lock; never walk guest
+ * headers here: that would change the first-touch census and race writers. */
+void lift_loading_memory_snapshot(uint64_t flip) {
+    uint64_t base, end, top, live, blocks, holes, free_blocks, failures;
+    lift_mutex_lock(&g_heap_lock);
+    base=g_heap.base; end=g_heap.end; top=g_heap.top;
+    live=g_heap.live_bytes; blocks=g_heap.live_blocks;
+    holes=g_heap.free_bytes; free_blocks=g_heap.free_blocks; failures=g_heap.n_fail;
+    uint64_t orq=loading_oodle_requested,ous=loading_oodle_usable,obl=loading_oodle_blocks,ov=loading_oodle_overflow;
+    lift_mutex_unlock(&g_heap_lock);
+    printf("LOADING_MEMORY flip=%llu allocator=lift_heap base=%llu end=%llu top=%llu "
+           "live_usable=%llu live_blocks=%llu live_headers=%llu free_extents=%llu "
+           "free_blocks=%llu wilderness=%llu failures=%llu oodle_requested=%llu oodle_usable=%llu oodle_blocks=%llu oodle_lost=%llu\n",
+           (unsigned long long)flip, (unsigned long long)base, (unsigned long long)end,
+           (unsigned long long)top, (unsigned long long)live, (unsigned long long)blocks,
+           (unsigned long long)(16*blocks), (unsigned long long)holes,
+           (unsigned long long)free_blocks, (unsigned long long)(end-top),
+           (unsigned long long)failures,(unsigned long long)orq,(unsigned long long)ous,(unsigned long long)obl,(unsigned long long)ov);
+    extern uint64_t loading_ooz_live(void) __attribute__((weak));
+    if(loading_ooz_live)printf("LOADING_OOZ flip=%llu live_requested=%llu\n",(unsigned long long)flip,(unsigned long long)loading_ooz_live());
+    fflush(stdout);
+}
+#endif

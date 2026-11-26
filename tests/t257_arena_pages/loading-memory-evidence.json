@@ -1,0 +1,343 @@
+{
+  "flip": 5924,
+  "page_size": 4096,
+  "sources": {
+    "/home/icasula/e1-t267-work/loading-memory/run-a/career_5924.bin": "d145a2a08b188e4e5fe3294e235719fe1ffd5db24654c5efd5c83dd4312be45e",
+    "/home/icasula/e1-t267-work/loading-memory/run-a/qemu.log": "58a48fb302107356baa4bc5341025d50b3142eab2ae31c1c9882797109fa280a"
+  },
+  "consumers": [
+    {
+      "consumer": "guest_arena",
+      "bytes": 3758096384,
+      "metric": "virtual reservation MAP_NORESERVE",
+      "source": "HOST_ARENA_MAP; lift_guest_arena.c",
+      "overlap": "contains every guest range below; not RSS"
+    },
+    {
+      "consumer": "guest_pages_touched",
+      "bytes": 1693200384,
+      "metric": "unique pages since census start",
+      "source": "/home/icasula/e1-t267-work/loading-memory/run-a/career_5924.bin",
+      "overlap": "subset of arena; includes freed pages and host/HLE touches"
+    },
+    {
+      "consumer": "guest_image",
+      "bytes": 41426944,
+      "metric": "loaded image bytes before census start",
+      "source": "HOST_IMAGE_LOAD",
+      "overlap": "inside arena; census excludes initial image load"
+    },
+    {
+      "consumer": "guest_heap_live",
+      "bytes": 513543328,
+      "metric": "live allocator usable payload incl padding and parent blocks for suballocations",
+      "source": "LOADING_MEMORY under g_heap_lock",
+      "overlap": "inside heap and arena; includes native Oodle callback allocations; not UE suballocation live bytes"
+    },
+    {
+      "consumer": "guest_heap_live_headers",
+      "bytes": 16656400,
+      "metric": "16-byte boundary header per live allocator block",
+      "source": "LOADING_MEMORY live_headers",
+      "overlap": "inside heap capacity; separate from live usable payload"
+    },
+    {
+      "consumer": "guest_heap_free_extents",
+      "bytes": 86488608,
+      "metric": "free extents including their metadata",
+      "source": "LOADING_MEMORY free_extents",
+      "overlap": "inside heap capacity; not a live consumer; may include previously touched pages"
+    },
+    {
+      "consumer": "guest_heap_wilderness",
+      "bytes": 188613936,
+      "metric": "capacity above current allocator top",
+      "source": "LOADING_MEMORY wilderness",
+      "overlap": "inside heap capacity; may include previously freed/touched memory"
+    },
+    {
+      "consumer": "guest_direct_reservations",
+      "bytes": 2340421632,
+      "allocations": [
+        192937984,
+        2147483648
+      ],
+      "metric": "successful monotonic backing allocations before sample",
+      "source": "[dm] alloc len in qemu.log; libc_shims.c",
+      "overlap": "inside arena/direct window; maps and textures within these blocks add no separate reservation"
+    },
+    {
+      "consumer": "native_oodle_guest_reservations",
+      "bytes": 0,
+      "usable_bytes": 0,
+      "metric": "requested callback bytes, with usable capacity reported separately; includes Oodle internal suballocations",
+      "source": "LOADING_MEMORY counters; callbacks [0x26013b0]=0x106390 -> memalign and [0x26013b8]=0x1063a0 -> free",
+      "overlap": "subset of guest_heap_live; internal suballocations stay inside callback blocks"
+    },
+    {
+      "consumer": "ooz_host_scratch",
+      "bytes": 0,
+      "metric": "live requested scratch, excluding host malloc retention/metadata and diagnostic prefix",
+      "source": "LOADING_OOZ; lift_hle_oodle.c ooz_malloc/free use host malloc/free",
+      "overlap": "inside host malloc allocations, outside guest arena; not host allocator retained capacity"
+    },
+    {
+      "consumer": "diagnostic_census_tables",
+      "bytes": 59637760,
+      "metric": "virtual reservation, one state byte and two 32-byte first-access records per page",
+      "source": "t257_begin_range mmap sizes",
+      "overlap": "outside guest arena; diagnostics only, not NRO usage or RSS"
+    },
+    {
+      "consumer": "diagnostic_oodle_tracker",
+      "bytes": 393216,
+      "metric": "static table capacity",
+      "source": "loading_memory_heap.h LoadingOodleBlock[16384]",
+      "overlap": "host executable BSS; diagnostics only; not guest heap"
+    },
+    {
+      "consumer": "host_threads_and_qemu",
+      "bytes": null,
+      "source": "pthread_attr_setstacksize=4MiB plus QEMU host resources",
+      "overlap": "outside guest arena; no physical-residency or complete host-allocator census"
+    },
+    {
+      "consumer": "vulkan_allocations",
+      "bytes": null,
+      "source": "VC_MOCK=1, lift_vc_mock.c",
+      "overlap": "not observable: mock creates no Vulkan objects; zero mock GPU allocation is not console usage"
+    },
+    {
+      "consumer": "videocore_buffer_cache",
+      "bytes": null,
+      "source": "VC_MOCK=1, mock_submit_gfx/mock_invalidate_memory",
+      "overlap": "not observable: validates ABI only; no real cache, retirements, staging or device buffers"
+    }
+  ],
+  "regions": [
+    {
+      "consumer": "image",
+      "start": 0,
+      "end": 41426944,
+      "reserved_window_bytes": 41426944,
+      "touched_bytes": 6438912,
+      "read_before_write_bytes": 5259264,
+      "written_bytes": 1306624,
+      "source": "/home/icasula/e1-t267-work/loading-memory/run-a/career_5924.bin",
+      "overlap": "inside guest arena; read/write overlap each other"
+    },
+    {
+      "consumer": "runtime_gap_stacks_tls",
+      "start": 41426944,
+      "end": 268439552,
+      "reserved_window_bytes": 227012608,
+      "touched_bytes": 1155072,
+      "read_before_write_bytes": 8192,
+      "written_bytes": 1146880,
+      "source": "/home/icasula/e1-t267-work/loading-memory/run-a/career_5924.bin",
+      "overlap": "inside guest arena; read/write overlap each other"
+    },
+    {
+      "consumer": "heap",
+      "start": 268439552,
+      "end": 1073741824,
+      "reserved_window_bytes": 805302272,
+      "touched_bytes": 586285056,
+      "read_before_write_bytes": 1118208,
+      "written_bytes": 586285056,
+      "source": "/home/icasula/e1-t267-work/loading-memory/run-a/career_5924.bin",
+      "overlap": "inside guest arena; read/write overlap each other"
+    },
+    {
+      "consumer": "direct",
+      "start": 1073741824,
+      "end": 3758096384,
+      "reserved_window_bytes": 2684354560,
+      "touched_bytes": 1099321344,
+      "read_before_write_bytes": 139264,
+      "written_bytes": 1099190272,
+      "source": "/home/icasula/e1-t267-work/loading-memory/run-a/career_5924.bin",
+      "overlap": "inside guest arena; read/write overlap each other"
+    }
+  ],
+  "heap_counters": {
+    "base": 268439552,
+    "end": 1073741824,
+    "top": 885127888,
+    "live_usable": 513543328,
+    "live_blocks": 1041025,
+    "live_headers": 16656400,
+    "free_extents": 86488608,
+    "free_blocks": 923,
+    "wilderness": 188613936,
+    "failures": 0,
+    "oodle_requested": 0,
+    "oodle_usable": 0,
+    "oodle_blocks": 0,
+    "oodle_lost": 0
+  },
+  "oodle_audit": {
+    "peak_requested_before_sample": 1339992,
+    "allocations": 6450,
+    "releases": 6450,
+    "requested_at_sample": 0,
+    "audited_callers": [
+      279032
+    ],
+    "reconciled_flips": [
+      5598,
+      5634,
+      5666,
+      5701,
+      5702,
+      5703,
+      5922,
+      5923,
+      5924
+    ],
+    "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+    "proof": "captured callbacks and original x86 RIP reference + indirect call verified"
+  },
+  "limits": [
+    "No additive total across nested metrics.",
+    "Oodle input/output buffers may be guest/UE suballocations of existing heap or direct blocks; callback scratch alone is attributed, not all bytes passed to the decoder.",
+    "Census and capture are sequential samples during one flip, not a global stop-the-world snapshot.",
+    "Presented-image proof requires ordered replay of the local captures for the selected flip; raw capture alone is insufficient.",
+    "Vulkan allocations made by offline PC replay are not memory of the QEMU run.",
+    "Live UE suballocations must remain inside their parent allocator blocks; not measured here.",
+    "Historical heap headers race writers; a partial block walk cannot supply an exact live total.",
+    "Oodle requested and usable bytes are alternative nested metrics, not additive; callback return-range attribution must be audited from LOADING_OODLE_ALLOC records."
+  ],
+  "base_commits": [
+    "a33797b5",
+    "2e2d92cd"
+  ],
+  "scope": "QEMU only, no NRO or console memory claim",
+  "build": {
+    "binary": "/home/icasula/e1-t267-work/loading-memory/build-prepared/build/lift-host",
+    "binary_sha256": "9fad696526ef8bf779197b4e70474af85204eb93634d90f37c8f85e00a7e7a89",
+    "map": "/home/icasula/e1-t267-work/loading-memory/build-prepared/build/lift-host.map",
+    "corpus": "/home/icasula/e1-t22-two-core-evidence/qemu-corpus",
+    "corpus_count": 466,
+    "image": "/home/icasula/e1-t22-two-core-game/guest_image.bin",
+    "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+    "artifacts": "/home/icasula/e2-t200-nro19",
+    "guest_size": "0xe0000000",
+    "manifest": "/home/icasula/e1-t267-work/loading-memory/build-prepared/build.json",
+    "manifest_sha256": "22cd1e7533b96eef4a105e3a7836119277dc1e269ca82b2447028aa58f16a89b",
+    "build_log": "/home/icasula/e1-t267-work/loading-memory/build-prepared/build.log",
+    "rebuild_log": "/home/icasula/e1-t267-work/loading-memory/build-prepared/rebuild-final.log",
+    "note": "Base build followed by recompiling the changed diagnostic objects and relinking before QEMU. No new corpus translation."
+  },
+  "presentation": {
+    "rc": 0,
+    "flips": [
+      5922,
+      5923,
+      5924
+    ],
+    "presented_address": "0x55c20000",
+    "display": {
+      "present-0": {
+        "source": "/home/icasula/e1-t267-work/loading-memory/presented-5924/present-0.rgba",
+        "raw_sha256": "788ae0147bdf979a6575938ca2d7d4403788588f7be2010f03776c968fd1ab49",
+        "rgb_png_sha256": "c1161e09bb43363d2777bdb410b3e59e98b33eae3b374322b5e86079ab089a12",
+        "conversion": "GPU BGRA sRGB format 50 to display RGB; alpha ignored, no RGB modification"
+      },
+      "present-1": {
+        "source": "/home/icasula/e1-t267-work/loading-memory/presented-5924/present-1.rgba",
+        "raw_sha256": "548767d65fe8b2843680c9aee0180b55dcbb883f3a4538871888358a49947e13",
+        "rgb_png_sha256": "cae223761326e20860b73e96cbb83eab1d0e3eb66cb3f821964e082d72d9f930",
+        "conversion": "GPU BGRA sRGB format 50 to display RGB; alpha ignored, no RGB modification"
+      },
+      "present-2": {
+        "source": "/home/icasula/e1-t267-work/loading-memory/presented-5924/present-2.rgba",
+        "raw_sha256": "548767d65fe8b2843680c9aee0180b55dcbb883f3a4538871888358a49947e13",
+        "rgb_png_sha256": "cae223761326e20860b73e96cbb83eab1d0e3eb66cb3f821964e082d72d9f930",
+        "conversion": "GPU BGRA sRGB format 50 to display RGB; alpha ignored, no RGB modification"
+      }
+    },
+    "pngs": {
+      "present-0-rgb.png": "c1161e09bb43363d2777bdb410b3e59e98b33eae3b374322b5e86079ab089a12",
+      "present-0.png": "46179c19d9f6b9fd82c1d263ffc0c06600cc9a68737dc8fe13039ecedc165d90",
+      "present-1-rgb.png": "cae223761326e20860b73e96cbb83eab1d0e3eb66cb3f821964e082d72d9f930",
+      "present-1.png": "410c6ead935769d211947bbe4e64b1bd21df6abb584f1282def54b96d9d64aee",
+      "present-2-rgb.png": "cae223761326e20860b73e96cbb83eab1d0e3eb66cb3f821964e082d72d9f930",
+      "present-2.png": "410c6ead935769d211947bbe4e64b1bd21df6abb584f1282def54b96d9d64aee"
+    }
+  },
+  "presentation_command": {
+    "argv": [
+      "xvfb-run",
+      "-a",
+      "/home/icasula/e1-t267-work/sequence-build-full/replay",
+      "/home/icasula/e1-t267-work/loading-memory/presented-5924/manifest.json",
+      "0x55c20000"
+    ],
+    "environment": {
+      "ME1_T8_CACHE_DIR": "/home/icasula/e3-t264-evidence/shader-cache",
+      "VK_DRIVER_FILES": "/usr/share/vulkan/icd.d/lvp_icd.json",
+      "LP_NUM_THREADS": "1",
+      "SDL_AUDIO_DRIVER": "dummy",
+      "SDL_VIDEODRIVER": "x11",
+      "XDG_DATA_HOME": "/home/icasula/e1-t267-work/loading-memory/presented-5924/userdata"
+    },
+    "binary_sha256": "f73fab95130eed7443d2c691c4ad0db69dd4fd717d0d016d41bf09411e7c15e3",
+    "captures": {
+      "/home/icasula/e1-t267-work/loading-memory/run-a/jobdump/flip_5922.me1cap": "42f77b663c12162fa220b83337c17424d8d6ce523cffb28fb86556fefed77463",
+      "/home/icasula/e1-t267-work/loading-memory/run-a/jobdump/flip_5923.me1cap": "80e55002253ec9cab517642e045774dd40ebd5af7976cca57800de3fb8d8a08c",
+      "/home/icasula/e1-t267-work/loading-memory/run-a/jobdump/flip_5924.me1cap": "cd9cb107ff03d8de534bce30e1b64d3b21db54b9033dc09dafcc6b511593faec"
+    }
+  },
+  "presentation_image": "/home/icasula/e1-t267-work/loading-memory/presented-5924/final-present-0-rgb.png",
+  "visual_observation": "Loading text visible at bottom-left over green Bink frame; exact final SubmitFlip 0x55c20000 replayed after previous submissions",
+  "fixture": {
+    "pass_": true,
+    "build": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-static",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-DME1_HOST_BENCH",
+      "-DLIFT_LOADING_MEMORY",
+      "-I/home/icasula/e1-t267-loading-memory/runtime/host",
+      "-I/home/icasula/e1-t267-loading-memory/runtime/switch/source",
+      "/home/icasula/e1-t267-loading-memory/tests/t257_arena_pages/loading_memory_fixture.c",
+      "/home/icasula/e1-t267-loading-memory/runtime/switch/source/lift_heap_core.c",
+      "/home/icasula/e1-t267-loading-memory/runtime/switch/source/lift_hle_oodle.c",
+      "-o",
+      "/home/icasula/e1-t267-work/loading-memory/fixture-a/fixture"
+    ],
+    "run": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "neoverse-n2",
+      "/home/icasula/e1-t267-work/loading-memory/fixture-a/fixture"
+    ],
+    "binary_sha256": "e224de562d91690faaed37c73b45998738f35e3c3106bb4f6fc5b40fcb72f26d"
+  },
+  "files_sha256": {
+    "runtime/host/t257_page_census.c": "8d325f6c8811bdc8cf0b100d259ad9f1feeeb128aea45f227e9d8a79b4e0730c",
+    "runtime/host/loading_memory_heap.h": "3e3a986fc0e94c220dc2c748776d4d918b742fe66fe54132ec711f67fee29c3f",
+    "runtime/switch/source/lift_heap.c": "5243359731c6ff87ae9269fd4e5b52eb6546b19976697381b8f2c88138af94f1",
+    "runtime/switch/source/lift_hle_oodle.c": "bc7793eb323f5b34b9d3dc8076f13718f3e0e1a5504d24c897676ae59bbafd82",
+    "tests/t257_arena_pages/run.py": "837d7acb46f00ca7ad0fae199fda3c9c0dbbbf35568fd65fc536387946154c41",
+    "tests/t257_arena_pages/loading_memory.py": "9d67d38219d973b8505c90c297b7bcb837ba7ef145fb1a42457ef2f2f067f020",
+    "tests/t257_arena_pages/loading_memory_fixture.c": "cee8ba0904cd6fd51038bbb689ac2476dd43482752c6c3bf89dcce1c575e2db1"
+  },
+  "qemu": {
+    "reservation": "shared flock /home/icasula/qemu-bank.lock; acquired after observed E2 T279 release; released after game and fixture",
+    "elapsed_seconds": 738.8,
+    "completion": "T257_DONE loading_memory flip=5924; no Oodle failure/crash",
+    "legacy_runner_status": "POST_VIDEO_REACHED is inherited generic label; video end was not reached. Runner label fixed for subsequent runs."
+  },
+  "reproduce": [
+    "python3 /home/icasula/e1-t267-loading-memory/tests/t257_arena_pages/run.py build OUT (the source contains LIFT_LOADING_MEMORY in the host recipe)",
+    "python3 /home/icasula/e1-t267-loading-memory/tests/t257_arena_pages/run.py game OUT RUN --career --menu",
+    "python3 /home/icasula/e1-t267-loading-memory/tests/t257_arena_pages/loading_memory.py /home/icasula/e1-t267-work/loading-memory/run-a 5924 OUT.json",
+    "python3 /home/icasula/e1-t267-loading-memory/tests/t257_arena_pages/run.py loading-memory-fixture OUT",
+    "T267_SEQUENCE_REPLAY=/home/icasula/e1-t267-work/sequence-build-full/replay python3 /home/icasula/e1-t267-loading-memory/tests/t257_arena_pages/run.py sequence /home/icasula/e1-t267-work/loading-memory/run-a OUT 5922 5923 5924"
+  ]
+}

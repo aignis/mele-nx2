@@ -189,7 +189,7 @@ def build(out):
     cmd = ['make', '-C', ROOT / 'runtime/host', '-j4', 'all', 'BUILD=' + str(b), 'TARGET=' + str(target),
            'ARTIFACT_ROOT=' + str(ARTIFACTS), 'CORPUS=' + ' '.join(map(str, corpus)), 'VC_MOCK=1', 'OODLE=1', 'HEAP=1',
            'HOST_AUDIO_PACED=1', 'JOBDUMP=1', 'T257=1',
-           'EXTRA_CFLAGS=-DLIFT_SYNC_CHECKS -DLIFT_NATIVE_2CORE -DLIFT_T73_SIX_CORE']
+           'EXTRA_CFLAGS=-DLIFT_SYNC_CHECKS -DLIFT_NATIVE_2CORE -DLIFT_T73_SIX_CORE -DLIFT_LOADING_MEMORY']
     cmd = run(cmd, out / 'build.log')
     git = subprocess.run(['git', '-C', ROOT, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     dirty = subprocess.run(['git', '-C', ROOT, 'status', '--porcelain', '--', 'runtime', 'tests/t257_arena_pages'],
@@ -322,7 +322,10 @@ def game(build_dir, out, control, menu=False):
     first_scene = next((f for f in flips if f[3] >= 50), None)
     menu_first = next((f for f in flips if first_scene and f[0] > first_scene[0] and f[3] >= 30 and f[4] <= 24), None)
     if status == 'LOGO_TARGET_REACHED' and menu:
-        status = ('CAREER_TIMEOUT_CAPTURED' if timeout_requested_at else 'POST_VIDEO_REACHED') if '--career' in sys.argv else 'MENU_TARGET_REACHED'
+        if b'T257_DONE loading_memory ' in (out/'qemu.log').read_bytes():
+            status = 'LOADING_SAMPLE_REACHED'
+        else:
+            status = ('CAREER_TIMEOUT_CAPTURED' if timeout_requested_at else 'POST_VIDEO_REACHED') if '--career' in sys.argv else 'MENU_TARGET_REACHED'
     run_info = dict(status=status, seconds=round(time.monotonic() - start, 1), control=control, menu=menu, career='--career' in sys.argv, mark=mark,
                     last_flip=last, first_scene_flip=first_scene, menu_first_flip=menu_first, flips_seen=len(flips),
                     wall_limit=wall_limit, timeout_requested_at=timeout_requested_at, cpu=CPU, jobdump=dumped, pad_script=MENU_PAD_SCRIPT if menu else None, pad_events=pad_lines,
@@ -339,7 +342,7 @@ def game(build_dir, out, control, menu=False):
     print(json.dumps({k: run_info[k] for k in ('status', 'seconds', 'mark', 'last_flip', 'first_scene_flip', 'menu_first_flip')}))
     if not control and any((out / (t + '.bin')).exists() for t in SNAPSHOTS):
         analyze(build_dir, out)
-    return 0 if status in ('LOGO_TARGET_REACHED', 'MENU_TARGET_REACHED', 'CAREER_LIMIT_REACHED', 'POST_VIDEO_REACHED') else 1
+    return 0 if status in ('LOGO_TARGET_REACHED', 'MENU_TARGET_REACHED', 'CAREER_LIMIT_REACHED', 'POST_VIDEO_REACHED', 'LOADING_SAMPLE_REACHED') else 1
 
 
 # ---------------------------------------------------------------- analysis
@@ -594,10 +597,32 @@ def sequence(game_dir, out, flips):
     return proc.returncode
 
 
+def loading_memory_fixture(out):
+    out.mkdir(parents=True, exist_ok=False)
+    binary=out / 'fixture'
+    command=['aarch64-linux-gnu-gcc','-O2','-static','-Wall','-Wextra','-Werror',
+             '-DME1_HOST_BENCH','-DLIFT_LOADING_MEMORY',
+             '-I'+str(ROOT/'runtime/host'),'-I'+str(ROOT/'runtime/switch/source'),
+             HERE/'loading_memory_fixture.c',ROOT/'runtime/switch/source/lift_heap_core.c',
+             ROOT/'runtime/switch/source/lift_hle_oodle.c','-o',binary]
+    command=run(command,out/'build.log')
+    bank=Bank('Loading allocator accounting fixture',out,'--wait-bank' in sys.argv)
+    try:
+        argv=run(['qemu-aarch64-static','-cpu',CPU,binary],out/'qemu.log')
+    finally:
+        bank.release()
+    assert 'LOADING_MEMORY_FIXTURE PASS' in (out/'qemu.log').read_text()
+    (out/'result.json').write_text(json.dumps(dict(pass_=True,build=command,run=argv,
+         binary_sha256=sha(binary)),indent=2)+'\n')
+    return 0
+
+
 def main():
     if len(sys.argv) < 3:
         raise SystemExit(__doc__)
     mode = sys.argv[1]
+    if mode == 'loading-memory-fixture':
+        return loading_memory_fixture(Path(sys.argv[2]))
     if mode == 'capture-fixture':
         return capture_fixture(Path(sys.argv[2]))
     if mode == 'sequence-build':

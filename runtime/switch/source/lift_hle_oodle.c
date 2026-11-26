@@ -9,8 +9,24 @@
 long long me1_ooz_decompress(const unsigned char *src, size_t src_len, unsigned char *dst, size_t dst_len);
 
 /* ooz_glue.cpp is built with -DOOZ_HOST: it expects the embedder to supply these. */
+#if defined(ME1_HOST_BENCH) && defined(LIFT_LOADING_MEMORY)
+static uint64_t ooz_live_requested;
+void *ooz_malloc(size_t n) {
+    if(n>SIZE_MAX-16)return NULL;
+    uint64_t *p=malloc(n+16);if(!p)return NULL;
+    p[0]=n;__atomic_fetch_add(&ooz_live_requested,n,__ATOMIC_RELAXED);
+    return (unsigned char*)p+16;
+}
+void ooz_free(void *p) {
+    if(!p)return;
+    uint64_t *h=(uint64_t*)((unsigned char*)p-16);
+    __atomic_fetch_sub(&ooz_live_requested,h[0],__ATOMIC_RELAXED);free(h);
+}
+uint64_t loading_ooz_live(void) {return __atomic_load_n(&ooz_live_requested,__ATOMIC_RELAXED);}
+#else
 void *ooz_malloc(size_t n) { return malloc(n); }
 void ooz_free(void *p) { free(p); }
+#endif
 
 static void hle_log(const char *s, uint64_t v) { printf("%s0x%llx\n", s, (unsigned long long)v); }
 

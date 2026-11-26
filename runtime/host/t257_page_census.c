@@ -236,6 +236,10 @@ void t257_begin(void) {
 
 void t257_snapshot(const char *tag, uint64_t flip) {
     if (!g_st) return;
+#ifdef LIFT_LOADING_MEMORY
+    extern void lift_loading_memory_snapshot(uint64_t flip);
+    lift_loading_memory_snapshot(flip);
+#endif
     T257Totals t;
     t257_totals(&t);
     char path[700];
@@ -366,6 +370,13 @@ int t257_before_flip(uint64_t id) {
             char tag[64]; snprintf(tag, sizeof tag, "career_%llu", (unsigned long long)id);
             t257_snapshot(tag, id);
         }
+#ifdef LIFT_LOADING_MEMORY
+        if (loading && id == loading + 3) {
+            t257_stop("loading_memory");
+            logf_line("T257_DONE loading_memory flip=%llu\n", (unsigned long long)id);
+            return 1;
+        }
+#endif
         if ((g_post_target && id >= g_post_target) || (g_timeout_target && id >= g_timeout_target)) {
             t257_stop(g_post_target ? "post_video" : "career_timeout");
             logf_line("T257_DONE %s flip=%llu first_signature=%llu\n",g_post_target ? "post_video" : "career_timeout",
