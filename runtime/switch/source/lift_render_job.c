@@ -43,6 +43,12 @@ static int jobdump_pad_edge(uint64_t flip) {
 }
 
 static int jobdump_selected(uint64_t flip) {
+    /* T283 captures every flip after the menu marker, before the career movie starts. */
+    const char *history = getenv("T283_HISTORY");
+    if (history && *history == '1') {
+        extern int t267_pad_owns(void);
+        if (t267_pad_owns()) return 1;
+    }
     if (jobdump_pad_edge(flip)) return 1;
     const char *list = getenv("ME1_JOBDUMP_FLIPS");
     if (list && *list) {
@@ -154,10 +160,64 @@ static int jobdump_range_cmp(const void *a, const void *b) {
     return ra->addr < rb->addr ? -1 : ra->addr > rb->addr ? 1 : 0;
 }
 
+/* Opt-in PC history: a full first CPU snapshot, then exact changed 64 KiB blocks.
+ * Files retain ME1FRAME v1 framing. Replay must apply these DELTAS in order, never cold.
+ * Keep a byte shadow (not GPU backing), so unchanged CPU zeros preserve replay GPU writes.
+ * No hashes, omitted changes, or fixed guest resource addresses. */
+static int jobdump_history(uint64_t flip, const LiftRenderSpan *spans, uint32_t count, const char *dir) {
+    enum { BLOCK = 65536 };
+    static uint8_t *shadow;
+    static int initialized;
+    if (!shadow) {
+        shadow = calloc(1, g_guest_size);
+        if (!shadow) { fprintf(stderr,"T283_FAIL shadow allocation\n"); abort(); }
+    }
+    uint8_t *block = malloc(BLOCK);
+    if (!block) abort();
+    char path[1024];
+    int plen=snprintf(path,sizeof(path),"%s/flip_%03llu.me1cap",dir,(unsigned long long)flip);
+    if(plen<0 || (size_t)plen>=sizeof(path)) abort();
+    FILE *f=fopen(path,"wb");if(!f)abort();
+    uint32_t header[6]={0x4631454d,0x454d4152,1,count,0,0};
+    int ok=fwrite(header,sizeof(header),1,f)==1;
+    for(uint32_t i=0;ok && i<count;++i){
+        const uint64_t sub[4]={spans[i].addr,(uint64_t)spans[i].dwords*4,0,0};
+        ok=fwrite(sub,sizeof(sub),1,f)==1;
+    }
+    uint64_t bytes=0;
+    if(!initialized){const uint64_t range[2]={0,g_guest_size};ok=ok && fwrite(range,sizeof(range),1,f)==1;header[4]=1;}
+    for(uint64_t a=0;ok && a<g_guest_size;a+=BLOCK){
+        size_t n=g_guest_size-a<BLOCK?(size_t)(g_guest_size-a):BLOCK;
+        ok=jobdump_peek(block,a,n);if(!ok)break;
+        if(!initialized){
+            /* Preserve zeros as sparse file holes, including the last block. */
+            if(!memcmp(shadow+a,block,n))ok=fseek(f,(long)n,SEEK_CUR)==0;
+            else {ok=fwrite(block,1,n,f)==n;memcpy(shadow+a,block,n);}
+            bytes+=n;
+        } else if(memcmp(shadow+a,block,n)) {
+            const uint64_t range[2]={a,n};
+            ok=fwrite(range,sizeof(range),1,f)==1 && fwrite(block,1,n,f)==n;
+            memcpy(shadow+a,block,n);++header[4];bytes+=n;
+        }
+    }
+    long end=ftell(f);
+    if(ok && !initialized && end>0){ok=fseek(f,end-1,SEEK_SET)==0 && fputc(shadow[g_guest_size-1],f)!=EOF;}
+    if(ok)ok=fseek(f,0,SEEK_SET)==0 && fwrite(header,sizeof(header),1,f)==1;
+    if(fclose(f))ok=0;
+    free(block);
+    fprintf(stderr,"T283_HISTORY flip=%llu kind=%s ranges=%u bytes=%llu ok=%d\n",
+      (unsigned long long)flip,initialized?"delta":"full",header[4],(unsigned long long)bytes,ok);
+    if(!ok)abort();initialized=1;
+    return 1;
+}
+
 static void jobdump_write(uint64_t flip, const LiftRenderSpan *spans, uint32_t span_count) {
     const char *dir = getenv("ME1_JOBDUMP_DIR");
     const char *enabled = getenv("ME1_JOBDUMP");
     if (!dir || !*dir || !enabled || !*enabled || *enabled == '0') return;
+
+    const char *history=getenv("T283_HISTORY");
+    if(history && *history=='1'){jobdump_history(flip,spans,span_count,dir);return;}
 
     JobDumpRange ranges[JOBDUMP_MAX_RANGES];
     uint32_t nranges = 0;
