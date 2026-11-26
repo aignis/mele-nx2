@@ -1,0 +1,4 @@
+T238_PROFILE build=0123456789abcdef0123456789abcdef run=00000000000000010000000000000002 ok=1 hash=d32c2329314d78ea5aad8fa02cf09a68 bytes=60 path=/home/icasula/e2-t238-nro23/out/t238/pc-runs-isgfnhji/0123456789abcdef0123456789abcdef/00000000000000010000000000000002
+T238_PROFILE build=0123456789abcdef0123456789abcdef run=00000000000000010000000000000002 ok=0 hash=d32c2329314d78ea5aad8fa02cf09a68 bytes=60 path=/home/icasula/e2-t238-nro23/out/t238/pc-runs-isgfnhji/0123456789abcdef0123456789abcdef/00000000000000010000000000000002
+T235_PACKAGE accepted files=1 path=/home/icasula/e2-t238-nro23/out/t238/pc-runs-isgfnhji/0123456789abcdef0123456789abcdef/00000000000000010000000000000002/package
+T235_PACKAGE rejected=profile-capabilities fallback=translate

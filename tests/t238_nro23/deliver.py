@@ -1,0 +1,11 @@
+from pathlib import Path
+import json,hashlib,shutil,re
+R=Path(__file__).resolve().parents[2];E=Path(__file__).parent/'evidence';N='23-ME1-19-profile-capture'
+assert not json.loads((E/'isa.json').read_text())['prohibited']
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+D=R/'dist';D.mkdir(exist_ok=True);src=R/'runtime/switch'/(N+'.nro');nro=D/src.name;shutil.copyfile(src,nro)
+B=R/'runtime/switch'/('build-'+N);elf=B/(N+'-nx2.elf');build=re.search('"([0-9a-f]+)"',(B/'lift_build_identity.h').read_text())[1]
+data=dict(status='READY_FOR_FTP',task='T238',branch='e2/t238-nro23',base19='313d3753c09c6774435b426213eb1847ab08fcd0',integration_ancestor='f5e12abc7eff12d49e448d872f2f0caa66a77944',importer_source='1f00f307152d5e5e570718b5381d68f8a83f2e93',target=N,build_id=build,nro=dict(path=str(nro),bytes=nro.stat().st_size,sha256=sha(nro)),elf=dict(path=str(elf),sha256=sha(elf)),gates=dict(check_nro='PASS',run_logs='PASS',isa='PASS zero prohibited;25 inherited observations',pc='PASS exact bytes round trip; importer accepts original and rejects changed profile; second capture preserves first',qemu='PASS short AArch64 Linux fixture of session/capture/importer; test PC profile, not effective Vulkan Switch profile; no Horizon boot or game execution'),capture=dict(directory='sdmc:/me1/runs/<build>/<run>/ (lift_session_directory)',files={'f952-profile.raw':'exact 60 effective profile bytes, including padding','f952-profile.bin':'T8::Cache::Header plus exact profile; compatible with importer profile.bin payload','f952-profile.tsv':'UTF-8 TSV schema ME1_F952_PROFILE_CAPTURE_V1; build/run/cache_id, XXH3-128 high64+low64 hexadecimal, bytes, compiler/architecture/endian, ABI sizes/alignments, field offsets/sizes and SRT opcode values'},moment='DataBase::Open: after effective profile selection, immediately before T235::Open; no profile mutation',srt='portable u32 program; serializes flattened_bufsize_dw then vector<u32>; no machine-code walker',target_abi=json.loads((E/'target-abi.json').read_text()),sources=str(E/'library.json')),ftp='PENDING E4',physical_capture='PENDING console run; PC/QEMU profile is a fixture, never relabelled Switch')
+(D/(N+'.delivery.json')).write_text(json.dumps(data,indent=2))
+Path('/home/icasula/e2-t238-to-e3.json').write_text(json.dumps(data['capture'],indent=2))
+print(json.dumps(data))

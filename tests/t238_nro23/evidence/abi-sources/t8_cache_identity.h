@@ -1,0 +1,6 @@
+#pragma once
+#ifdef __SWITCH__
+#define T8_CACHE_ID "fe918d469d6ca764ddc6b81b4e5364e7c02d16c394cca7c4d0140a0674b38134"
+#else
+#define T8_CACHE_ID "2249272c7b7ea94dd3a77f8104548094172d458c84de0a4165380b6bdd60599a"
+#endif

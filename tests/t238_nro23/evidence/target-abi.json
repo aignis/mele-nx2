@@ -1,0 +1,12 @@
+{
+  "profile_size": 60,
+  "profile_align": 4,
+  "srt_size": 48,
+  "srt_align": 8,
+  "size_t_size": 8,
+  "pointer_size": 8,
+  "program_offset": 0,
+  "walker_func_offset": 24,
+  "walker_func_size_offset": 32,
+  "flattened_bufsize_dw_offset": 40
+}

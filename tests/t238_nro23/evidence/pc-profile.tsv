@@ -1,0 +1,66 @@
+schema	ME1_F952_PROFILE_CAPTURE_V1
+build	0123456789abcdef0123456789abcdef
+run	00000000000000010000000000000002
+cache_id	2249272c7b7ea94dd3a77f8104548094172d458c84de0a4165380b6bdd60599a
+profile_hash_xxh3_128	d32c2329314d78ea5aad8fa02cf09a68
+profile_bytes	60
+compiler	13.3.0
+architecture	x86_64
+endian	little
+sizeof_size_t	8
+sizeof_pointer	8
+alignof_Profile	4
+sizeof_PersistentSrtInfo	48
+alignof_PersistentSrtInfo	8
+srt_format	portable-u32-program; serialized flattened_bufsize_dw then vector<u32>; no machine code
+field	Shader::Profile.max_viewport_width	0	4
+field	Shader::Profile.max_viewport_height	4	4
+field	Shader::Profile.max_shared_memory_size	8	4
+field	Shader::Profile.supported_spirv	12	4
+field	Shader::Profile.subgroup_size	16	4
+field	Shader::Profile.support_int8	20	1
+field	Shader::Profile.support_int16	21	1
+field	Shader::Profile.support_int64	22	1
+field	Shader::Profile.support_float16	23	1
+field	Shader::Profile.support_float64	24	1
+field	Shader::Profile.supports_denorm_behavior_independence	25	1
+field	Shader::Profile.supports_rounding_mode_independence	26	1
+field	Shader::Profile.support_fp16_denorm_preserve	27	1
+field	Shader::Profile.support_fp16_denorm_flush	28	1
+field	Shader::Profile.support_fp16_round_to_zero	29	1
+field	Shader::Profile.support_fp32_denorm_preserve	30	1
+field	Shader::Profile.support_fp32_denorm_flush	31	1
+field	Shader::Profile.support_fp32_round_to_zero	32	1
+field	Shader::Profile.support_fp64_denorm_preserve	33	1
+field	Shader::Profile.support_fp64_denorm_flush	34	1
+field	Shader::Profile.support_fp64_round_to_zero	35	1
+field	Shader::Profile.support_fp16_signed_zero_inf_nan_preserve	36	1
+field	Shader::Profile.support_fp32_signed_zero_inf_nan_preserve	37	1
+field	Shader::Profile.support_fp64_signed_zero_inf_nan_preserve	38	1
+field	Shader::Profile.supports_image_load_store_lod	39	1
+field	Shader::Profile.supports_native_cube_calc	40	1
+field	Shader::Profile.supports_trinary_minmax	41	1
+field	Shader::Profile.supports_buffer_fp32_atomic_min_max	42	1
+field	Shader::Profile.supports_image_fp32_atomic_min_max	43	1
+field	Shader::Profile.supports_buffer_int64_atomics	44	1
+field	Shader::Profile.supports_shared_int64_atomics	45	1
+field	Shader::Profile.supports_workgroup_explicit_memory_layout	46	1
+field	Shader::Profile.supports_amd_shader_explicit_vertex_parameter	47	1
+field	Shader::Profile.supports_fragment_shader_barycentric	48	1
+field	Shader::Profile.has_broken_spirv_clamp	49	1
+field	Shader::Profile.lower_left_origin_mode	50	1
+field	Shader::Profile.needs_manual_interpolation	51	1
+field	Shader::Profile.needs_lds_barriers	52	1
+field	Shader::Profile.needs_buffer_offsets	53	1
+field	Shader::Profile.needs_unorm_fixup	54	1
+field	Shader::Profile.needs_clip_distance_emulation	55	1
+field	Shader::Profile.supports_shader_stencil_export	56	1
+field	Shader::PersistentSrtInfo.program	0	24
+field	Shader::PersistentSrtInfo.walker_func	24	8
+field	Shader::PersistentSrtInfo.walker_func_size	32	8
+field	Shader::PersistentSrtInfo.flattened_bufsize_dw	40	4
+srt_op	End	0
+srt_op	PushPtrUd	1
+srt_op	PushPtrImm	2
+srt_op	CopyImm	3
+srt_op	PopPtr	4
