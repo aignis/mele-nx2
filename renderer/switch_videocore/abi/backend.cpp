@@ -28,6 +28,7 @@
 #include "common/logging/log.h"
 #include "common/path_util.h"
 #include "t8_cache_io.h"
+#include "t383_periodic_cache.h"
 #include "core/memory.h"
 #include "core/libraries/gnmdriver/gnmdriver_init.h"
 #include "core/libraries/videoout/driver.h"
@@ -160,6 +161,54 @@ struct Context {
  std::unique_ptr<PresentImage> output;
  std::unique_ptr<HudStaging> hud;
  bool faulted=false;
+ std::unique_ptr<T8::Cache::PeriodicWriter> cache_writer;
+ size_t saved_vkpc_bytes=0; // worker-only until joined; update only on successful replacement
+ void SaveVkPc(const char* reason) noexcept {
+  const auto start=T8::Profile::Now();bool ok=false;size_t bytes=0;
+  try {
+#if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
+   const auto handle=rasterizer->GetPipelineCache().Handle();
+   const auto device=instance->GetDevice();
+   // nro32 vk_pipeline_cache.cpp creates flags=0: Vulkan internally synchronizes
+   // concurrent cache access. No API/CP mutex, Sync(), or GPU wait here.
+   // https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineCacheData.html
+   auto rc=device.getPipelineCacheData(handle,&bytes,nullptr);
+   if(rc==vk::Result::eSuccess && bytes>=32 && bytes<=T8::Cache::MaxBlob){
+    if(std::strcmp(reason,"periodic")==0 && bytes<=saved_vkpc_bytes){
+     std::fprintf(stderr,"cache_write reason=%s ok=1 bytes=%zu ms=%.3f skipped=unchanged\n",
+      reason,bytes,double(T8::Profile::Now()-start)/1e6);
+     return;
+    }
+    // Bound allocation before extraction; do not use Hpp's vector/retry overload.
+    std::vector<unsigned char> blob(bytes);
+    rc=device.getPipelineCacheData(handle,&bytes,blob.data());
+    // INCOMPLETE: retain previous file, retry next interval.
+    if(rc==vk::Result::eSuccess && bytes>=32 && bytes<=blob.size()){
+     auto dir=Storage::DataBase::Instance().Directory();
+     if(!dir.empty()){
+      std::error_code ec;std::filesystem::create_directories(dir,ec);
+      ok=!ec && T8::Cache::Write(dir/"vkpc.bin",blob.data(),bytes);
+      if(ok)saved_vkpc_bytes=bytes;
+     }
+    }
+   }
+#endif
+  }catch(...){/* failed extraction/replacement keeps the previous cache */}
+  std::fprintf(stderr,"cache_write reason=%s ok=%u bytes=%zu ms=%.3f\n",reason,unsigned(ok),bytes,
+   double(T8::Profile::Now()-start)/1e6);
+ }
+ void StartCacheWriter(){
+#if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
+  cache_writer=std::make_unique<T8::Cache::PeriodicWriter>(std::chrono::seconds(60),[]{
+#ifdef __SWITCH__
+   auto rc=svcSetThreadPriority(CUR_THREAD_HANDLE,0x3b);
+   std::fprintf(stderr,"cache_worker priority=59 result=%u\n",unsigned(rc));
+#endif
+  },[this]{SaveVkPc("periodic");});
+#endif
+ }
+ void StopCacheWriter(){if(cache_writer){cache_writer->Stop();cache_writer.reset();}}
+
  void drain(){
   T8::Profile::Scope drain_timer{drain_ns};
   if(gpu){gpu->SubmitDone();
@@ -178,7 +227,7 @@ struct Context {
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
  }
- ~Context(){gpu.reset();hud.reset();output.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
+ ~Context(){StopCacheWriter();gpu.reset();hud.reset();output.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
 };
 T8::InvalidationQueue invalidations;
 std::atomic<uint64_t> api_fail{},api_wait{};
@@ -328,6 +377,7 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
   next->rasterizer->MapMemory(Core::MemoryManager::ManagedMinimum,guest_size-Core::MemoryManager::ManagedMinimum);
 #endif
   next->gpu->SubmitGfx(Libraries::GnmDriver::InitSequence350,{});next->drain();
+  next->StartCacheWriter();
   context=std::move(next);
 #ifdef __SWITCH__
   invalidations.Open(Core::MemoryManager::ManagedMinimum,guest_size);
@@ -420,6 +470,7 @@ extern "C" void lift_vc_shutdown(){
  LiftVcShutdownStatus shutdown{};
  {ApiLock lock(api_mutex);
  if(context){
+  context->StopCacheWriter(); // join before drain/abandonment/cache/device teardown
   shutdown=T8::PrepareShutdown([&]{apply_invalidations(*context,true);},[&]{
    context->drain();
    require(context->instance->GetDevice().waitIdle()==vk::Result::eSuccess,"shutdown device idle failed");
@@ -434,22 +485,8 @@ extern "C" void lift_vc_shutdown(){
    if(std::getenv("T8_SHUTDOWN_WAIT_TEST")){context->gpu->CancelAndWaitForTest();std::fprintf(stderr,"T8_DRAIN_STOP_WAIT_OK\n");}
 #endif
    if(context->rasterizer){
-    auto& pcache=context->rasterizer->GetPipelineCache();
-    pcache.Sync();
-#if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
-    const auto vk_handle=pcache.Handle();
-    if(vk_handle){
-     auto [rc,blob]=context->instance->GetDevice().getPipelineCacheData(vk_handle);
-     if(rc==vk::Result::eSuccess && blob.size()>=32){
-      auto cache_dir=Storage::DataBase::Instance().Directory();
-      std::error_code ec;
-      std::filesystem::create_directories(cache_dir,ec);
-      const auto dst=cache_dir/"vkpc.bin";
-      if(cache_dir.empty() || !T8::Cache::Write(dst,blob.data(),blob.size()))
-       log_error("cache_write","vkpc replacement failed; previous cache retained");
-     }
-    }
-#endif
+    context->rasterizer->GetPipelineCache().Sync();
+    context->SaveVkPc("shutdown");
    }
   }
   catch(const std::exception& error){log_error("shutdown",error.what());}
