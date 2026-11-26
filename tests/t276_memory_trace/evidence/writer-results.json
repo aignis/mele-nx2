@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "writer contract only; CPU malloc test. Runtime allocation hooks and GPU bank pending inventory. Cost is native WSL ext4, not Switch SD.",
+  "cases": [
+    {
+      "mode": "success",
+      "returncode": 0,
+      "events": 204,
+      "cost": "pair_ns median=3657546 p95=3873115 max=4149396"
+    },
+    {
+      "mode": "oom",
+      "returncode": 0,
+      "events": 202,
+      "cost": "pair_ns median=3834225 p95=4260361 max=50662099"
+    },
+    {
+      "mode": "abort",
+      "returncode": -6,
+      "events": 1,
+      "cost": ""
+    }
+  ]
+}

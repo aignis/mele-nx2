@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "lift_session.h"
+#include "lift_memory_trace.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -50,6 +51,50 @@ static void em_text(Emergency *w,const char *s){
 }
 static void em_uint(Emergency *w,uint64_t v){char t[20];unsigned n=0;do{t[n++]=(char)('0'+v%10);v/=10;}while(v);while(n&&w->n<sizeof(w->text)-1)w->text[w->n++]=t[--n];}
 static void em_int(Emergency*w,int64_t v){if(v<0){em_text(w,"-");em_uint(w,(uint64_t)(-(v+1))+1);}else em_uint(w,(uint64_t)v);}
+/* T276 attempt identity is independent of summary/logging success. */
+static uint64_t memory_sequence;
+static _Thread_local uint64_t memory_current;
+static int memory_trace_errno;
+uint64_t lift_memory_current(void){return memory_current;}
+int lift_memory_trace_error(void){return __atomic_load_n(&memory_trace_errno,__ATOMIC_ACQUIRE);}
+static void memory_tag(Emergency*w,const char*s){
+ if(!s)s="unknown";
+ for(unsigned i=0;s[i]&&i<48&&w->n<sizeof(w->text)-1;i++){
+  char c=s[i];w->text[w->n++]=(c==' '||c=='\t'||c=='\n'||c=='\r')?'_':c;
+ }
+}
+static int memory_emit(LiftMemoryAttempt attempt,const char *phase,const char *origin,
+ uint64_t requested,unsigned request_valid,int64_t result,unsigned result_valid,
+ uint64_t effective,unsigned effective_valid,int32_t memory_type,
+ uint64_t budget,unsigned budget_valid,const char *source,uint64_t tick){
+ int saved=errno;Emergency w={{0},0};
+ em_text(&w,"MEM schema=1 build=");em_text(&w,session_build);em_text(&w," run=");em_text(&w,session_run);
+ em_text(&w," id=");em_uint(&w,attempt.id);em_text(&w," parent=");em_uint(&w,attempt.parent);
+ em_text(&w," phase=");em_text(&w,phase);em_text(&w," origin=");memory_tag(&w,origin);
+ em_text(&w," requested=");em_uint(&w,requested);em_text(&w," request_valid=");em_uint(&w,request_valid);
+ em_text(&w," effective=");em_uint(&w,effective);em_text(&w," effective_valid=");em_uint(&w,effective_valid);
+ em_text(&w," result=");em_int(&w,result);em_text(&w," result_valid=");em_uint(&w,result_valid);
+ em_text(&w," memory_type=");em_int(&w,memory_type);em_text(&w," budget=");em_uint(&w,budget);
+ em_text(&w," budget_valid=");em_uint(&w,budget_valid);em_text(&w," budget_source=");memory_tag(&w,source);
+ em_text(&w," tick=");em_uint(&w,tick);w.text[w.n++]='\n';
+ int ok=raw_record(emergency_fd,w.text,w.n);
+ if(!ok)__atomic_store_n(&memory_trace_errno,emergency_fd<0?EBADF:errno?errno:EIO,__ATOMIC_RELEASE);
+ errno=saved;return ok;
+}
+LiftMemoryAttempt lift_memory_begin(const char* origin,uint64_t requested,uint64_t effective,
+ unsigned effective_valid,int32_t memory_type,uint64_t budget,unsigned budget_valid,
+ const char *source,uint64_t tick){
+ LiftMemoryAttempt a={__atomic_add_fetch(&memory_sequence,1,__ATOMIC_RELAXED),memory_current};
+ memory_current=a.id;
+ (void)memory_emit(a,"before",origin,requested,1,0,0,effective,effective_valid,memory_type,budget,budget_valid,source,tick);
+ return a;
+}
+int lift_memory_end(LiftMemoryAttempt a,const char* origin,int64_t result,uint64_t effective,
+ unsigned effective_valid,int32_t memory_type,uint64_t budget,unsigned budget_valid,
+ const char* source,uint64_t tick){
+ int ok=memory_emit(a,"after",origin,0,0,result,1,effective,effective_valid,memory_type,budget,budget_valid,source,tick);
+ memory_current=a.parent;return ok;
+}
 /* Startup breadcrumbs deliberately bypass session_line, stdio, open wrappers and
  * all logger locks. They work before session_active, and preserve caller errno.
  * The first emergency open is observable through the platform debug sink. */
