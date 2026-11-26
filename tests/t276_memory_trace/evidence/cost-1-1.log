@@ -1,0 +1,5 @@
+TYPE index=0 peak=54525952 idle_peak=50216960
+M1 attempts=0 recovered=0
+DRIVER calls=5
+RESULT adaptive=1 steps=160 batch=8 threshold=32768 budget=268435456 island=1 peak=54525952 reserves=162 fusions=160 copied=213647360 anticipation=0 pressured=160 failed_step=-1 contents=1 elapsed_us=1549737
+GPU llvmpipe (LLVM 20.1.2, 256 bits)

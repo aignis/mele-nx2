@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "scope": "production CPU/VMA/driver wrappers, real Vulkan lavapipe plus injected driver OOM/abort; CPU uses production wrapper with injected malloc return/abort",
+  "cases": [
+    {
+      "domain": "cpu",
+      "mode": "success",
+      "returncode": 0,
+      "before": 1,
+      "after": 1
+    },
+    {
+      "domain": "cpu",
+      "mode": "oom",
+      "returncode": 0,
+      "before": 1,
+      "after": 1
+    },
+    {
+      "domain": "cpu",
+      "mode": "abort",
+      "returncode": -6,
+      "before": 1,
+      "after": 0
+    },
+    {
+      "domain": "gpu",
+      "mode": "success",
+      "returncode": 0,
+      "before": 3,
+      "after": 3
+    },
+    {
+      "domain": "gpu",
+      "mode": "internal_oom",
+      "returncode": 0,
+      "before": 2,
+      "after": 2
+    },
+    {
+      "domain": "gpu",
+      "mode": "driver_oom",
+      "returncode": 0,
+      "before": 3,
+      "after": 3
+    },
+    {
+      "domain": "gpu",
+      "mode": "abort",
+      "returncode": -6,
+      "before": 3,
+      "after": 0
+    }
+  ]
+}

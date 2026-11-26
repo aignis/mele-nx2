@@ -1,0 +1,110 @@
+
+/home/icasula/e2-t276-nro28/runtime/switch/build-28-ME1-27-memory-attempts/28-ME1-27-memory-attempts-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000009e51000 <lift_fast_heap_malloc>:
+ 9e51000:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+ 9e51004:	910003fd 	mov	x29, sp
+ 9e51008:	a90153f3 	stp	x19, x20, [sp, #16]
+ 9e5100c:	d2a00014 	movz	x20, #0x0, lsl #16
+ 9e51010:	f2808614 	movk	x20, #0x430
+ 9e51014:	a9025bf5 	stp	x21, x22, [sp, #32]
+ 9e51018:	a90363f7 	stp	x23, x24, [sp, #48]
+ 9e5101c:	aa0003f7 	mov	x23, x0
+ 9e51020:	aa0103f8 	mov	x24, x1
+ 9e51024:	941dc92d 	bl	a5c34d8 <__aarch64_read_tp>
+ 9e51028:	b8746801 	ldr	w1, [x0, x20]
+ 9e5102c:	7100403f 	cmp	w1, #0x10
+ 9e51030:	54000ac0 	b.eq	9e51188 <lift_fast_heap_malloc+0x188>  // b.none
+ 9e51034:	d2a00015 	movz	x21, #0x0, lsl #16
+ 9e51038:	f2807615 	movk	x21, #0x3b0
+ 9e5103c:	d0007a13 	adrp	x19, ad93000 <lift_fast_trace_left>
+ 9e51040:	34000161 	cbz	w1, 9e5106c <lift_fast_heap_malloc+0x6c>
+ 9e51044:	51000421 	sub	w1, w1, #0x1
+ 9e51048:	910ba262 	add	x2, x19, #0x2e8
+ 9e5104c:	d2a00015 	movz	x21, #0x0, lsl #16
+ 9e51050:	f2807615 	movk	x21, #0x3b0
+ 9e51054:	8b150000 	add	x0, x0, x21
+ 9e51058:	f8617800 	ldr	x0, [x0, x1, lsl #3]
+ 9e5105c:	b9400441 	ldr	w1, [x2, #4]
+ 9e51060:	b9400400 	ldr	w0, [x0, #4]
+ 9e51064:	6b00003f 	cmp	w1, w0
+ 9e51068:	54000909 	b.ls	9e51188 <lift_fast_heap_malloc+0x188>  // b.plast
+ 9e5106c:	910ba276 	add	x22, x19, #0x2e8
+ 9e51070:	aa1603e0 	mov	x0, x22
+ 9e51074:	941e2323 	bl	a5d9d00 <mutexLock>
+ 9e51078:	941dc918 	bl	a5c34d8 <__aarch64_read_tp>
+ 9e5107c:	b8746801 	ldr	w1, [x0, x20]
+ 9e51080:	11000422 	add	w2, w1, #0x1
+ 9e51084:	b8346802 	str	w2, [x0, x20]
+ 9e51088:	8b150000 	add	x0, x0, x21
+ 9e5108c:	f8215816 	str	x22, [x0, w1, uxtw #3]
+ 9e51090:	910022c0 	add	x0, x22, #0x8
+ 9e51094:	f9400ec1 	ldr	x1, [x22, #24]
+ 9e51098:	97feea82 	bl	9e0baa0 <lift_service_owner_enter>
+ 9e5109c:	90007a00 	adrp	x0, ad91000 <_GLOBAL_OFFSET_TABLE_+0x698>
+ 9e510a0:	f9458400 	ldr	x0, [x0, #2824]
+ 9e510a4:	f9400000 	ldr	x0, [x0]
+ 9e510a8:	eb0002ff 	cmp	x23, x0
+ 9e510ac:	54000621 	b.ne	9e51170 <lift_fast_heap_malloc+0x170>  // b.any
+ 9e510b0:	90010877 	adrp	x23, bf5d000 <stage+0x2930>
+ 9e510b4:	911bc2e0 	add	x0, x23, #0x6f0
+ 9e510b8:	b9424c01 	ldr	w1, [x0, #588]
+ 9e510bc:	34000601 	cbz	w1, 9e5117c <lift_fast_heap_malloc+0x17c>
+ 9e510c0:	d0007a01 	adrp	x1, ad93000 <lift_fast_trace_left>
+ 9e510c4:	b942e021 	ldr	w1, [x1, #736]
+ 9e510c8:	340004c1 	cbz	w1, 9e51160 <lift_fast_heap_malloc+0x160>
+ 9e510cc:	b9424803 	ldr	w3, [x0, #584]
+ 9e510d0:	b9425801 	ldr	w1, [x0, #600]
+ 9e510d4:	2a030021 	orr	w1, w1, w3
+ 9e510d8:	35000441 	cbnz	w1, 9e51160 <lift_fast_heap_malloc+0x160>
+ 9e510dc:	aa1803e1 	mov	x1, x24
+ 9e510e0:	91008000 	add	x0, x0, #0x20
+ 9e510e4:	9400059f 	bl	9e52760 <lift_heap_malloc>
+ 9e510e8:	aa0003f6 	mov	x22, x0
+ 9e510ec:	911bc2e0 	add	x0, x23, #0x6f0
+ 9e510f0:	b9424c01 	ldr	w1, [x0, #588]
+ 9e510f4:	d2800000 	mov	x0, #0x0                   	// #0
+ 9e510f8:	35000361 	cbnz	w1, 9e51164 <lift_fast_heap_malloc+0x164>
+ 9e510fc:	911bc2e2 	add	x2, x23, #0x6f0
+ 9e51100:	91094042 	add	x2, x2, #0x250
+ 9e51104:	c89ffc40 	stlr	x0, [x2]
+ 9e51108:	910ba273 	add	x19, x19, #0x2e8
+ 9e5110c:	f9400e61 	ldr	x1, [x19, #24]
+ 9e51110:	91002260 	add	x0, x19, #0x8
+ 9e51114:	97feea93 	bl	9e0bb60 <lift_service_owner_leave>
+ 9e51118:	941dc8f0 	bl	a5c34d8 <__aarch64_read_tp>
+ 9e5111c:	aa0003e1 	mov	x1, x0
+ 9e51120:	b8746800 	ldr	w0, [x0, x20]
+ 9e51124:	34000320 	cbz	w0, 9e51188 <lift_fast_heap_malloc+0x188>
+ 9e51128:	51000402 	sub	w2, w0, #0x1
+ 9e5112c:	8b150035 	add	x21, x1, x21
+ 9e51130:	51000400 	sub	w0, w0, #0x1
+ 9e51134:	f8607aa0 	ldr	x0, [x21, x0, lsl #3]
+ 9e51138:	eb13001f 	cmp	x0, x19
+ 9e5113c:	54000261 	b.ne	9e51188 <lift_fast_heap_malloc+0x188>  // b.any
+ 9e51140:	b8346822 	str	w2, [x1, x20]
+ 9e51144:	941e2337 	bl	a5d9e20 <mutexUnlock>
+ 9e51148:	aa1603e0 	mov	x0, x22
+ 9e5114c:	a94153f3 	ldp	x19, x20, [sp, #16]
+ 9e51150:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ 9e51154:	a94363f7 	ldp	x23, x24, [sp, #48]
+ 9e51158:	a8c47bfd 	ldp	x29, x30, [sp], #64
+ 9e5115c:	d65f03c0 	ret
+ 9e51160:	92800016 	mov	x22, #0xffffffffffffffff    	// #-1
+ 9e51164:	911bc2e0 	add	x0, x23, #0x6f0
+ 9e51168:	f9401c00 	ldr	x0, [x0, #56]
+ 9e5116c:	17ffffe4 	b	9e510fc <lift_fast_heap_malloc+0xfc>
+ 9e51170:	92800016 	mov	x22, #0xffffffffffffffff    	// #-1
+ 9e51174:	90010877 	adrp	x23, bf5d000 <stage+0x2930>
+ 9e51178:	17ffffdd 	b	9e510ec <lift_fast_heap_malloc+0xec>
+ 9e5117c:	92800016 	mov	x22, #0xffffffffffffffff    	// #-1
+ 9e51180:	d2800000 	mov	x0, #0x0                   	// #0
+ 9e51184:	17ffffde 	b	9e510fc <lift_fast_heap_malloc+0xfc>
+ 9e51188:	97ffe8be 	bl	9e4b480 <__wrap_abort>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

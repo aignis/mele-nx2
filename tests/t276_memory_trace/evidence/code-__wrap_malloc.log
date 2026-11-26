@@ -1,0 +1,51 @@
+
+/home/icasula/e2-t276-nro28/runtime/switch/build-28-ME1-27-memory-attempts/28-ME1-27-memory-attempts-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000009e4a7e0 <__wrap_malloc>:
+ 9e4a7e0:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+ 9e4a7e4:	910003fd 	mov	x29, sp
+ 9e4a7e8:	aa0003e1 	mov	x1, x0
+ 9e4a7ec:	52800022 	mov	w2, #0x1                   	// #1
+ 9e4a7f0:	a9025bf5 	stp	x21, x22, [sp, #32]
+ 9e4a7f4:	b0003f55 	adrp	x21, a633000 <_fini+0x1f2f0>
+ 9e4a7f8:	a90153f3 	stp	x19, x20, [sp, #16]
+ 9e4a7fc:	aa0003f3 	mov	x19, x0
+ 9e4a800:	9121e2a0 	add	x0, x21, #0x878
+ 9e4a804:	f9001bf7 	str	x23, [sp, #48]
+ 9e4a808:	aa1e03f7 	mov	x23, x30
+ 9e4a80c:	97ffffcd 	bl	9e4a740 <begin_ex>
+ 9e4a810:	aa0003f4 	mov	x20, x0
+ 9e4a814:	aa0103f6 	mov	x22, x1
+ 9e4a818:	b50001c0 	cbnz	x0, 9e4a850 <__wrap_malloc+0x70>
+ 9e4a81c:	aa1303e0 	mov	x0, x19
+ 9e4a820:	941de188 	bl	a5c2e40 <malloc>
+ 9e4a824:	f9401bf7 	ldr	x23, [sp, #48]
+ 9e4a828:	f100027f 	cmp	x19, #0x0
+ 9e4a82c:	aa0003e3 	mov	x3, x0
+ 9e4a830:	9121e2a2 	add	x2, x21, #0x878
+ 9e4a834:	aa1403e0 	mov	x0, x20
+ 9e4a838:	a94153f3 	ldp	x19, x20, [sp, #16]
+ 9e4a83c:	aa1603e1 	mov	x1, x22
+ 9e4a840:	1a9f17e4 	cset	w4, eq	// eq = none
+ 9e4a844:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ 9e4a848:	a8c47bfd 	ldp	x29, x30, [sp], #64
+ 9e4a84c:	17ffff7d 	b	9e4a640 <end>
+ 9e4a850:	b0003f40 	adrp	x0, a633000 <_fini+0x1f2f0>
+ 9e4a854:	aa1703fe 	mov	x30, x23
+ 9e4a858:	d50320ff 	xpaclri
+ 9e4a85c:	d2800005 	mov	x5, #0x0                   	// #0
+ 9e4a860:	aa1e03e6 	mov	x6, x30
+ 9e4a864:	d2800004 	mov	x4, #0x0                   	// #0
+ 9e4a868:	d2800003 	mov	x3, #0x0                   	// #0
+ 9e4a86c:	d2800002 	mov	x2, #0x0                   	// #0
+ 9e4a870:	aa1303e1 	mov	x1, x19
+ 9e4a874:	91222000 	add	x0, x0, #0x888
+ 9e4a878:	97ffeb6a 	bl	9e45620 <lift_memory_note>
+ 9e4a87c:	17ffffe8 	b	9e4a81c <__wrap_malloc+0x3c>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

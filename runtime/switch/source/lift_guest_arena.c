@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <errno.h>
+#include "lift_memory_trace.h"
 #ifdef __SWITCH__
 #include <switch.h>
 #include <stdlib.h>
@@ -41,6 +42,7 @@ static void probe_chunks(void) {
 int lift_arena_map(void) {
     const size_t want = (size_t)LIFT_GUEST_SIZE, align = 0x200000u;
     void *p = NULL;
+    LiftMemoryAttempt memory=lift_memory_begin("guest_arena.map",want,0,0,-1,0,0,"process_unknown",0);
     log_heap("before");
     errno = 0;
     g_arena_raw = malloc(want + align);
@@ -70,12 +72,14 @@ int lift_arena_map(void) {
         }
         probe_chunks();
         log_heap("after_fail");
+        lift_memory_end(memory,"guest_arena.map",-ENOMEM,0,0,-1,0,0,"process_unknown",0);
         return -ENOMEM;
     }
     guest = (uint8_t *)p;
     printf("LIFT_ARENA_OK raw=%p guest=%p size=0x%llx", g_arena_raw, p, (unsigned long long)want);
     printf("%s", "\n");
     log_heap("after");
+    lift_memory_end(memory,"guest_arena.map",0,want,1,-1,0,0,"process_unknown",0);
     return 0;
 }
 #else

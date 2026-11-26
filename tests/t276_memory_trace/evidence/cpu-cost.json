@@ -1,0 +1,52 @@
+{
+  "scope": "128 mixed guest heap malloc/memalign/realloc/copy/free/calloc iterations against exact27 control, three repeats; native WSL ext4, not Switch menu/game. Every iteration checks content and allocator invariants.",
+  "median_elapsed_ns": {
+    "0": 556686,
+    "1": 2187453276
+  },
+  "ratio": 3929.4203123484335,
+  "runs": [
+    {
+      "elapsed_ns": 556686,
+      "contents": 1,
+      "allocs": 256,
+      "enabled": 0,
+      "repeat": 0
+    },
+    {
+      "elapsed_ns": 532272,
+      "contents": 1,
+      "allocs": 256,
+      "enabled": 0,
+      "repeat": 1
+    },
+    {
+      "elapsed_ns": 1772384,
+      "contents": 1,
+      "allocs": 256,
+      "enabled": 0,
+      "repeat": 2
+    },
+    {
+      "elapsed_ns": 2247246782,
+      "contents": 1,
+      "allocs": 256,
+      "enabled": 1,
+      "repeat": 0
+    },
+    {
+      "elapsed_ns": 2187453276,
+      "contents": 1,
+      "allocs": 256,
+      "enabled": 1,
+      "repeat": 1
+    },
+    {
+      "elapsed_ns": 2185977731,
+      "contents": 1,
+      "allocs": 256,
+      "enabled": 1,
+      "repeat": 2
+    }
+  ]
+}

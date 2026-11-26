@@ -55,6 +55,21 @@ static void em_int(Emergency*w,int64_t v){if(v<0){em_text(w,"-");em_uint(w,(uint
 static uint64_t memory_sequence;
 static _Thread_local uint64_t memory_current;
 static int memory_trace_errno;
+static _Thread_local int memory_busy;
+static uint64_t memory_preopen_calls,memory_preopen_bytes;
+#ifdef __SWITCH__
+extern int lift_memory_platform_ready(void);
+extern int lift_memory_platform_write(const char*,unsigned long);
+extern uint32_t lift_memory_platform_init(const char*);
+int lift_memory_ready(void){return lift_memory_platform_ready();}
+static int memory_raw_record(const char* data,size_t n){return lift_memory_platform_write(data,n);}
+#else
+int lift_memory_ready(void){return emergency_fd>=0&&session_build[0]&&session_run[0];}
+static int memory_raw_record(const char* data,size_t n){return raw_record(emergency_fd,data,n);}
+#endif
+int lift_memory_recording(void){return memory_busy;}
+void lift_memory_unobserved(uint64_t n){__atomic_add_fetch(&memory_preopen_calls,1,__ATOMIC_RELAXED);__atomic_add_fetch(&memory_preopen_bytes,n,__ATOMIC_RELAXED);}
+
 uint64_t lift_memory_current(void){return memory_current;}
 int lift_memory_trace_error(void){return __atomic_load_n(&memory_trace_errno,__ATOMIC_ACQUIRE);}
 static void memory_tag(Emergency*w,const char*s){
@@ -67,7 +82,7 @@ static int memory_emit(LiftMemoryAttempt attempt,const char *phase,const char *o
  uint64_t requested,unsigned request_valid,int64_t result,unsigned result_valid,
  uint64_t effective,unsigned effective_valid,int32_t memory_type,
  uint64_t budget,unsigned budget_valid,const char *source,uint64_t tick){
- int saved=errno;Emergency w={{0},0};
+ int saved=errno;++memory_busy;Emergency w={{0},0};
  em_text(&w,"MEM schema=1 build=");em_text(&w,session_build);em_text(&w," run=");em_text(&w,session_run);
  em_text(&w," id=");em_uint(&w,attempt.id);em_text(&w," parent=");em_uint(&w,attempt.parent);
  em_text(&w," phase=");em_text(&w,phase);em_text(&w," origin=");memory_tag(&w,origin);
@@ -77,17 +92,29 @@ static int memory_emit(LiftMemoryAttempt attempt,const char *phase,const char *o
  em_text(&w," memory_type=");em_int(&w,memory_type);em_text(&w," budget=");em_uint(&w,budget);
  em_text(&w," budget_valid=");em_uint(&w,budget_valid);em_text(&w," budget_source=");memory_tag(&w,source);
  em_text(&w," tick=");em_uint(&w,tick);w.text[w.n++]='\n';
- int ok=raw_record(emergency_fd,w.text,w.n);
+ int ok=memory_raw_record(w.text,w.n);
  if(!ok)__atomic_store_n(&memory_trace_errno,emergency_fd<0?EBADF:errno?errno:EIO,__ATOMIC_RELEASE);
- errno=saved;return ok;
+ --memory_busy;errno=saved;return ok;
 }
-LiftMemoryAttempt lift_memory_begin(const char* origin,uint64_t requested,uint64_t effective,
+LiftMemoryAttempt lift_memory_begin_ex(const char* origin,uint64_t requested,unsigned request_valid,uint64_t effective,
  unsigned effective_valid,int32_t memory_type,uint64_t budget,unsigned budget_valid,
  const char *source,uint64_t tick){
  LiftMemoryAttempt a={__atomic_add_fetch(&memory_sequence,1,__ATOMIC_RELAXED),memory_current};
  memory_current=a.id;
- (void)memory_emit(a,"before",origin,requested,1,0,0,effective,effective_valid,memory_type,budget,budget_valid,source,tick);
+ (void)memory_emit(a,"before",origin,requested,request_valid,0,0,effective,effective_valid,memory_type,budget,budget_valid,source,tick);
  return a;
+}
+LiftMemoryAttempt lift_memory_begin(const char* origin,uint64_t requested,uint64_t effective,unsigned effective_valid,int32_t memory_type,uint64_t budget,unsigned budget_valid,const char* source,uint64_t tick){
+ return lift_memory_begin_ex(origin,requested,1,effective,effective_valid,memory_type,budget,budget_valid,source,tick);
+}
+void lift_memory_note(const char* origin,uint64_t a,uint64_t b,uint64_t c,uint64_t format,uint64_t usage,uint64_t caller){
+ int saved=errno;++memory_busy;Emergency w={{0},0};
+ em_text(&w,"MEM_META build=");em_text(&w,session_build);em_text(&w," run=");em_text(&w,session_run);em_text(&w," id=");em_uint(&w,memory_current);
+ em_text(&w," origin=");memory_tag(&w,origin);
+ em_text(&w," arg0=");em_uint(&w,a);em_text(&w," arg1=");em_uint(&w,b);em_text(&w," arg2=");em_uint(&w,c);
+ em_text(&w," format=");em_uint(&w,format);em_text(&w," usage=");em_uint(&w,usage);em_text(&w," caller_pc=");em_uint(&w,caller);em_text(&w," anchor_pc=");em_uint(&w,(uintptr_t)&lift_memory_note);w.text[w.n++]='\n';
+ if(!memory_raw_record(w.text,w.n))__atomic_store_n(&memory_trace_errno,errno?errno:EIO,__ATOMIC_RELEASE);
+ --memory_busy;errno=saved;
 }
 int lift_memory_end(LiftMemoryAttempt a,const char* origin,int64_t result,uint64_t effective,
  unsigned effective_valid,int32_t memory_type,uint64_t budget,unsigned budget_valid,
@@ -336,7 +363,7 @@ int lift_session_failure(const char*phase,const char*operation,int64_t result,ui
  Emergency w={{0},0};em_text(&w,"FAILURE schema=1 build=");em_text(&w,session_build);em_text(&w," run=");em_text(&w,session_run);
  em_text(&w," phase=");em_text(&w,phase);em_text(&w," operation=");em_text(&w,operation);em_text(&w," result_available=");em_uint(&w,result!=INT64_MIN);em_text(&w," result=");em_int(&w,result);
  em_text(&w," size=");em_uint(&w,size);em_text(&w," memory_type=");em_int(&w,memory_type);em_text(&w," memory_type_bits=");em_uint(&w,bits);w.text[w.n++]='\n';
- int ok=raw_record(emergency_fd,w.text,w.n);(void)raw_record(fatal_fd,w.text,w.n);return ok;
+ int ok=memory_raw_record(w.text,w.n);(void)raw_record(fatal_fd,w.text,w.n);return ok;
 }
 int lift_session_buffer_failure(const char *phase,const LiftBufferAllocationFailure *r){
  if(!r)return 0;
@@ -355,7 +382,7 @@ int lift_session_buffer_failure(const char *phase,const LiftBufferAllocationFail
  em_text(&w," requested_memory_type_bits=");em_uint(&w,r->requested_memory_type_bits);
  em_text(&w," pool_present=");em_uint(&w,r->pool_present);
  em_text(&w," memory_type=-1 memory_requirements_available=0");w.text[w.n++]='\n';
- int ok=raw_record(emergency_fd,w.text,w.n);
+ int ok=memory_raw_record(w.text,w.n);
  (void)raw_record(fatal_fd,w.text,w.n);return ok;
 }
 int lift_session_phase(const char*phase,const char*operation){
@@ -385,11 +412,20 @@ int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t 
   if(errno!=EEXIST||attempt==65535){session_dir[0]=0;return 0;}
   if(++b==0)++a;
  }
+ strcpy(session_build,build);
+ snprintf(session_run,sizeof session_run,"%016llx%016llx",(unsigned long long)a,(unsigned long long)b);
  char path[512];
  if(!lift_session_path(path,sizeof path,"emergency.log"))goto fail;
  lift_session_boot_trace("reserve.emergency.enter",0,0,path);
  emergency_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);
  lift_session_boot_trace("reserve.emergency",emergency_fd,emergency_fd<0?errno:0,path);if(emergency_fd<0)goto fail;
+#ifdef __SWITCH__
+ if(!lift_session_path(path,sizeof path,"t276-memory.log"))goto fail;
+ lift_session_boot_trace("memory_file.enter",0,0,path);
+ uint32_t memory_open_result=lift_memory_platform_init(path);
+ lift_session_boot_trace("memory_file.result",memory_open_result,memory_open_result?EIO:0,path);
+ if(memory_open_result){errno=EIO;goto fail;}
+#endif
  if(!lift_session_path(path,sizeof path,"t8-fatal.log"))goto fail;
  lift_session_boot_trace("reserve.fatal.enter",0,0,path);
  fatal_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);
@@ -401,7 +437,9 @@ int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t 
  strcpy(reserved_partial_path,path);
  lift_session_boot_trace("reserve.start.enter",0,0,path);
  if(!lift_session_start(path,build,a,b))goto fail;
+
  if(!session_line("RUN_BEGIN",emergency_fd)||fsync(emergency_fd)||!session_line("RUN_BEGIN",fatal_fd)||fsync(fatal_fd))goto fail;
+ lift_memory_note("preopen_unobserved_calls_bytes",memory_preopen_calls,memory_preopen_bytes,0,0,0,0);
  (void)lift_session_mark("session_reserved");lift_session_boot_trace("reserve.complete",1,0,path);return 1;
 fail:
  {int saved=errno;lift_session_boot_trace("reserve.fail",0,saved,path);if(emergency_fd>=0)close(emergency_fd);if(fatal_fd>=0)close(fatal_fd);if(partial_fd>=0)close(partial_fd);emergency_fd=fatal_fd=partial_fd=-1;session_active=0;session_dir[0]=0;reserved_partial_path[0]=0;errno=saved;return 0;}

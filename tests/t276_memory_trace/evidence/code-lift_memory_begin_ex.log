@@ -1,0 +1,51 @@
+
+/home/icasula/e2-t276-nro28/runtime/switch/build-28-ME1-27-memory-attempts/28-ME1-27-memory-attempts-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000009e47260 <lift_memory_begin_ex>:
+ 9e47260:	d10183ff 	sub	sp, sp, #0x60
+ 9e47264:	aa0003e8 	mov	x8, x0
+ 9e47268:	b000e780 	adrp	x0, bb38000 <g_ring+0x7ff30>
+ 9e4726c:	a9047bfd 	stp	x29, x30, [sp, #64]
+ 9e47270:	910103fd 	add	x29, sp, #0x40
+ 9e47274:	91034000 	add	x0, x0, #0xd0
+ 9e47278:	91022000 	add	x0, x0, #0x88
+ 9e4727c:	a90553f3 	stp	x19, x20, [sp, #80]
+ 9e47280:	d2800033 	mov	x19, #0x1                   	// #1
+ 9e47284:	f8330013 	ldadd	x19, x19, [x0]
+ 9e47288:	91000673 	add	x19, x19, #0x1
+ 9e4728c:	941df093 	bl	a5c34d8 <__aarch64_read_tp>
+ 9e47290:	91408800 	add	x0, x0, #0x22, lsl #12
+ 9e47294:	9114c000 	add	x0, x0, #0x530
+ 9e47298:	f9400414 	ldr	x20, [x0, #8]
+ 9e4729c:	f9000413 	str	x19, [x0, #8]
+ 9e472a0:	f94033e0 	ldr	x0, [sp, #96]
+ 9e472a4:	b90013e5 	str	w5, [sp, #16]
+ 9e472a8:	2a0203e5 	mov	w5, w2
+ 9e472ac:	d0003f42 	adrp	x2, a631000 <_fini+0x1d2f0>
+ 9e472b0:	f94037e9 	ldr	x9, [sp, #104]
+ 9e472b4:	913d8042 	add	x2, x2, #0xf60
+ 9e472b8:	f90003e3 	str	x3, [sp]
+ 9e472bc:	aa0803e3 	mov	x3, x8
+ 9e472c0:	b9000be4 	str	w4, [sp, #8]
+ 9e472c4:	aa0103e4 	mov	x4, x1
+ 9e472c8:	aa1403e1 	mov	x1, x20
+ 9e472cc:	f9000fe6 	str	x6, [sp, #24]
+ 9e472d0:	d2800006 	mov	x6, #0x0                   	// #0
+ 9e472d4:	b90023e7 	str	w7, [sp, #32]
+ 9e472d8:	52800007 	mov	w7, #0x0                   	// #0
+ 9e472dc:	a902a7e0 	stp	x0, x9, [sp, #40]
+ 9e472e0:	aa1303e0 	mov	x0, x19
+ 9e472e4:	97fffb7f 	bl	9e460e0 <memory_emit>
+ 9e472e8:	aa1303e0 	mov	x0, x19
+ 9e472ec:	aa1403e1 	mov	x1, x20
+ 9e472f0:	a9447bfd 	ldp	x29, x30, [sp, #64]
+ 9e472f4:	a94553f3 	ldp	x19, x20, [sp, #80]
+ 9e472f8:	910183ff 	add	sp, sp, #0x60
+ 9e472fc:	d65f03c0 	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

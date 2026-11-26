@@ -1,0 +1,148 @@
+
+/home/icasula/e2-t276-nro28/runtime/switch/build-28-ME1-27-memory-attempts/28-ME1-27-memory-attempts-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a17a860 <__wrap_vmaCreateBuffer>:
+ a17a860:	d10383ff 	sub	sp, sp, #0xe0
+ a17a864:	a9027bfd 	stp	x29, x30, [sp, #32]
+ a17a868:	910083fd 	add	x29, sp, #0x20
+ a17a86c:	a90353f3 	stp	x19, x20, [sp, #48]
+ a17a870:	a9045bf5 	stp	x21, x22, [sp, #64]
+ a17a874:	aa0003f6 	mov	x22, x0
+ a17a878:	aa0203f5 	mov	x21, x2
+ a17a87c:	f9004ffe 	str	x30, [sp, #152]
+ a17a880:	94112316 	bl	a5c34d8 <__aarch64_read_tp>
+ a17a884:	aa0003f3 	mov	x19, x0
+ a17a888:	91408800 	add	x0, x0, #0x22, lsl #12
+ a17a88c:	911a8000 	add	x0, x0, #0x6a0
+ a17a890:	a90563f7 	stp	x23, x24, [sp, #80]
+ a17a894:	91408a73 	add	x19, x19, #0x22, lsl #12
+ a17a898:	911a0273 	add	x19, x19, #0x680
+ a17a89c:	aa0103f8 	mov	x24, x1
+ a17a8a0:	a9066bf9 	stp	x25, x26, [sp, #96]
+ a17a8a4:	aa0403f9 	mov	x25, x4
+ a17a8a8:	a90773fb 	stp	x27, x28, [sp, #112]
+ a17a8ac:	f9400c3b 	ldr	x27, [x1, #24]
+ a17a8b0:	a90897e3 	stp	x3, x5, [sp, #136]
+ a17a8b4:	f9400014 	ldr	x20, [x0]
+ a17a8b8:	d0002900 	adrp	x0, a69c000 <_fini+0x882f0>
+ a17a8bc:	91220000 	add	x0, x0, #0x880
+ a17a8c0:	f100029f 	cmp	x20, #0x0
+ a17a8c4:	9a940014 	csel	x20, x0, x20, eq	// eq = none
+ a17a8c8:	aa1603e0 	mov	x0, x22
+ a17a8cc:	97ffff7d 	bl	a17a6c0 <_ZN12_GLOBAL__N_1L6BudgetEP14VmaAllocator_T>
+ a17a8d0:	f9400277 	ldr	x23, [x19]
+ a17a8d4:	aa0003fa 	mov	x26, x0
+ a17a8d8:	a90affff 	stp	xzr, xzr, [sp, #168]
+ a17a8dc:	97f33241 	bl	9e471e0 <lift_memory_ready>
+ a17a8e0:	34000060 	cbz	w0, a17a8ec <__wrap_vmaCreateBuffer+0x8c>
+ a17a8e4:	97f33247 	bl	9e47200 <lift_memory_recording>
+ a17a8e8:	340006c0 	cbz	w0, a17a9c0 <__wrap_vmaCreateBuffer+0x160>
+ a17a8ec:	aa1b03e0 	mov	x0, x27
+ a17a8f0:	d000291c 	adrp	x28, a69c000 <_fini+0x882f0>
+ a17a8f4:	97f3324b 	bl	9e47220 <lift_memory_unobserved>
+ a17a8f8:	d280001b 	mov	x27, #0x0                   	// #0
+ a17a8fc:	a94897e3 	ldp	x3, x5, [sp, #136]
+ a17a900:	aa1903e4 	mov	x4, x25
+ a17a904:	aa1503e2 	mov	x2, x21
+ a17a908:	aa1803e1 	mov	x1, x24
+ a17a90c:	aa1603e0 	mov	x0, x22
+ a17a910:	97fe1e2c 	bl	a1021c0 <vmaCreateBuffer>
+ a17a914:	2a0003f3 	mov	w19, w0
+ a17a918:	52800020 	mov	w0, #0x1                   	// #1
+ a17a91c:	a90a6ff4 	stp	x20, x27, [sp, #160]
+ a17a920:	910283f5 	add	x21, sp, #0xa0
+ a17a924:	aa1903e3 	mov	x3, x25
+ a17a928:	2a1303e2 	mov	w2, w19
+ a17a92c:	aa1603e1 	mov	x1, x22
+ a17a930:	b900d3e0 	str	w0, [sp, #208]
+ a17a934:	91224380 	add	x0, x28, #0x890
+ a17a938:	a90bdffa 	stp	x26, x23, [sp, #184]
+ a17a93c:	f9006fe0 	str	x0, [sp, #216]
+ a17a940:	aa1503e0 	mov	x0, x21
+ a17a944:	f90067f7 	str	x23, [sp, #200]
+ a17a948:	97ffff86 	bl	a17a760 <_ZN12_GLOBAL__N_1L8CompleteERN4T2765ScopeEP14VmaAllocator_T8VkResultPP15VmaAllocation_T>
+ a17a94c:	f94057e0 	ldr	x0, [sp, #168]
+ a17a950:	b5000140 	cbnz	x0, a17a978 <__wrap_vmaCreateBuffer+0x118>
+ a17a954:	a9427bfd 	ldp	x29, x30, [sp, #32]
+ a17a958:	2a1303e0 	mov	w0, w19
+ a17a95c:	a94353f3 	ldp	x19, x20, [sp, #48]
+ a17a960:	a9445bf5 	ldp	x21, x22, [sp, #64]
+ a17a964:	a94563f7 	ldp	x23, x24, [sp, #80]
+ a17a968:	a9466bf9 	ldp	x25, x26, [sp, #96]
+ a17a96c:	a94773fb 	ldp	x27, x28, [sp, #112]
+ a17a970:	910383ff 	add	sp, sp, #0xe0
+ a17a974:	d65f03c0 	ret
+ a17a978:	f9406fe0 	ldr	x0, [sp, #216]
+ a17a97c:	12800006 	mov	w6, #0xffffffff            	// #-1
+ a17a980:	52800005 	mov	w5, #0x0                   	// #0
+ a17a984:	a94b87e7 	ldp	x7, x1, [sp, #184]
+ a17a988:	d2800004 	mov	x4, #0x0                   	// #0
+ a17a98c:	92800f83 	mov	x3, #0xffffffffffffff83    	// #-125
+ a17a990:	f94067f4 	ldr	x20, [sp, #200]
+ a17a994:	a90087e0 	stp	x0, x1, [sp, #8]
+ a17a998:	b940d3e0 	ldr	w0, [sp, #208]
+ a17a99c:	f94053e2 	ldr	x2, [sp, #160]
+ a17a9a0:	b90003e0 	str	w0, [sp]
+ a17a9a4:	a94a87e0 	ldp	x0, x1, [sp, #168]
+ a17a9a8:	97f3327e 	bl	9e473a0 <lift_memory_end>
+ a17a9ac:	941122cb 	bl	a5c34d8 <__aarch64_read_tp>
+ a17a9b0:	91408800 	add	x0, x0, #0x22, lsl #12
+ a17a9b4:	911a0000 	add	x0, x0, #0x680
+ a17a9b8:	f9000014 	str	x20, [x0]
+ a17a9bc:	17ffffe6 	b	a17a954 <__wrap_vmaCreateBuffer+0xf4>
+ a17a9c0:	d000291c 	adrp	x28, a69c000 <_fini+0x882f0>
+ a17a9c4:	52800027 	mov	w7, #0x1                   	// #1
+ a17a9c8:	91224380 	add	x0, x28, #0x890
+ a17a9cc:	aa1b03e1 	mov	x1, x27
+ a17a9d0:	aa1a03e6 	mov	x6, x26
+ a17a9d4:	12800005 	mov	w5, #0xffffffff            	// #-1
+ a17a9d8:	52800004 	mov	w4, #0x0                   	// #0
+ a17a9dc:	d2800003 	mov	x3, #0x0                   	// #0
+ a17a9e0:	a9005fe0 	stp	x0, x23, [sp]
+ a17a9e4:	2a0703e2 	mov	w2, w7
+ a17a9e8:	aa1403e0 	mov	x0, x20
+ a17a9ec:	97f3321d 	bl	9e47260 <lift_memory_begin_ex>
+ a17a9f0:	a90a87e0 	stp	x0, x1, [sp, #168]
+ a17a9f4:	aa0003fb 	mov	x27, x0
+ a17a9f8:	b4fff800 	cbz	x0, a17a8f8 <__wrap_vmaCreateBuffer+0x98>
+ a17a9fc:	d0002900 	adrp	x0, a69c000 <_fini+0x882f0>
+ a17aa00:	d2800004 	mov	x4, #0x0                   	// #0
+ a17aa04:	f9404ffe 	ldr	x30, [sp, #152]
+ a17aa08:	9122a000 	add	x0, x0, #0x8a8
+ a17aa0c:	d50320ff 	xpaclri
+ a17aa10:	aa1e03e6 	mov	x6, x30
+ a17aa14:	29400ea1 	ldp	w1, w3, [x21]
+ a17aa18:	f9000277 	str	x23, [x19]
+ a17aa1c:	b94012a2 	ldr	w2, [x21, #16]
+ a17aa20:	b9402305 	ldr	w5, [x24, #32]
+ a17aa24:	97f32aff 	bl	9e45620 <lift_memory_note>
+ a17aa28:	17ffffb5 	b	a17a8fc <__wrap_vmaCreateBuffer+0x9c>
+ a17aa2c:	aa0003f3 	mov	x19, x0
+ a17aa30:	aa1703e1 	mov	x1, x23
+ a17aa34:	9122439c 	add	x28, x28, #0x890
+ a17aa38:	52800020 	mov	w0, #0x1                   	// #1
+ a17aa3c:	910283f5 	add	x21, sp, #0xa0
+ a17aa40:	b900d3e0 	str	w0, [sp, #208]
+ a17aa44:	aa1503e0 	mov	x0, x21
+ a17aa48:	a90a6ff4 	stp	x20, x27, [sp, #160]
+ a17aa4c:	a90bdffa 	stp	x26, x23, [sp, #184]
+ a17aa50:	f90067e1 	str	x1, [sp, #200]
+ a17aa54:	f9006ffc 	str	x28, [sp, #216]
+ a17aa58:	97fd085a 	bl	a0bcbc0 <_ZN4T2765ScopeD1Ev>
+ a17aa5c:	aa1303e0 	mov	x0, x19
+ a17aa60:	94119320 	bl	a5df6e0 <_Unwind_Resume>
+ a17aa64:	f94067e1 	ldr	x1, [sp, #200]
+ a17aa68:	aa0003f3 	mov	x19, x0
+ a17aa6c:	a94a6ff4 	ldp	x20, x27, [sp, #160]
+ a17aa70:	a94bdffa 	ldp	x26, x23, [sp, #184]
+ a17aa74:	f9406ffc 	ldr	x28, [sp, #216]
+ a17aa78:	b940d3e0 	ldr	w0, [sp, #208]
+ a17aa7c:	17fffff1 	b	a17aa40 <__wrap_vmaCreateBuffer+0x1e0>
+ a17aa80:	17ffffeb 	b	a17aa2c <__wrap_vmaCreateBuffer+0x1cc>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

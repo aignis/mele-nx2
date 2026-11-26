@@ -1,0 +1,39 @@
+
+/home/icasula/e2-t276-nro28/runtime/switch/build-28-ME1-27-memory-attempts/28-ME1-27-memory-attempts-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000009e4afe0 <lift_memory_platform_write>:
+ 9e4afe0:	d000e765 	adrp	x5, bb38000 <g_ring+0x7ff30>
+ 9e4afe4:	aa0103e3 	mov	x3, x1
+ 9e4afe8:	9124c0a5 	add	x5, x5, #0x930
+ 9e4afec:	910010a1 	add	x1, x5, #0x4
+ 9e4aff0:	b8bfc021 	ldapr	w1, [x1]
+ 9e4aff4:	35000061 	cbnz	w1, 9e4b000 <lift_memory_platform_write+0x20>
+ 9e4aff8:	52800000 	mov	w0, #0x0                   	// #0
+ 9e4affc:	d65f03c0 	ret
+ 9e4b000:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+ 9e4b004:	910003fd 	mov	x29, sp
+ 9e4b008:	aa0003e2 	mov	x2, x0
+ 9e4b00c:	910060a0 	add	x0, x5, #0x18
+ 9e4b010:	f8230001 	ldadd	x3, x1, [x0]
+ 9e4b014:	52800024 	mov	w4, #0x1                   	// #1
+ 9e4b018:	910020a0 	add	x0, x5, #0x8
+ 9e4b01c:	f9000fe5 	str	x5, [sp, #24]
+ 9e4b020:	941e1e38 	bl	a5d2900 <fsFileWrite>
+ 9e4b024:	f9400fe5 	ldr	x5, [sp, #24]
+ 9e4b028:	350000a0 	cbnz	w0, 9e4b03c <lift_memory_platform_write+0x5c>
+ 9e4b02c:	7100001f 	cmp	w0, #0x0
+ 9e4b030:	1a9f17e0 	cset	w0, eq	// eq = none
+ 9e4b034:	a8c27bfd 	ldp	x29, x30, [sp], #32
+ 9e4b038:	d65f03c0 	ret
+ 9e4b03c:	889ffca0 	stlr	w0, [x5]
+ 9e4b040:	7100001f 	cmp	w0, #0x0
+ 9e4b044:	1a9f17e0 	cset	w0, eq	// eq = none
+ 9e4b048:	a8c27bfd 	ldp	x29, x30, [sp], #32
+ 9e4b04c:	d65f03c0 	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

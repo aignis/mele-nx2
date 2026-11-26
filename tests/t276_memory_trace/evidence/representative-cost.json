@@ -1,0 +1,160 @@
+{
+  "scope": "160-step native lavapipe GPU copy/fill/overlap/revisit sequence shared with T261; production VMA/driver writer active vs inactive, three repetitions. Not guest replay/menu FPS; CPU malloc marking excluded from this GPU cost figure.",
+  "median_wall_ns": {
+    "0": 167613597,
+    "1": 1720307422
+  },
+  "ratio": 10.263531436533755,
+  "runs": [
+    {
+      "enabled": 0,
+      "repeat": 0,
+      "wall_ns": 176566597,
+      "result": {
+        "adaptive": 1,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 268435456,
+        "island": 1,
+        "peak": 54525952,
+        "reserves": 162,
+        "fusions": 160,
+        "copied": 213647360,
+        "anticipation": 0,
+        "pressured": 160,
+        "failed_step": -1,
+        "contents": 1,
+        "elapsed_us": 55478,
+        "driver_calls": 5
+      },
+      "marks": 0,
+      "trace_bytes": 0
+    },
+    {
+      "enabled": 0,
+      "repeat": 1,
+      "wall_ns": 167613597,
+      "result": {
+        "adaptive": 1,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 268435456,
+        "island": 1,
+        "peak": 54525952,
+        "reserves": 162,
+        "fusions": 160,
+        "copied": 213647360,
+        "anticipation": 0,
+        "pressured": 160,
+        "failed_step": -1,
+        "contents": 1,
+        "elapsed_us": 54269,
+        "driver_calls": 5
+      },
+      "marks": 0,
+      "trace_bytes": 0
+    },
+    {
+      "enabled": 0,
+      "repeat": 2,
+      "wall_ns": 165530544,
+      "result": {
+        "adaptive": 1,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 268435456,
+        "island": 1,
+        "peak": 54525952,
+        "reserves": 162,
+        "fusions": 160,
+        "copied": 213647360,
+        "anticipation": 0,
+        "pressured": 160,
+        "failed_step": -1,
+        "contents": 1,
+        "elapsed_us": 54425,
+        "driver_calls": 5
+      },
+      "marks": 0,
+      "trace_bytes": 0
+    },
+    {
+      "enabled": 1,
+      "repeat": 0,
+      "wall_ns": 1720307422,
+      "result": {
+        "adaptive": 1,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 268435456,
+        "island": 1,
+        "peak": 54525952,
+        "reserves": 162,
+        "fusions": 160,
+        "copied": 213647360,
+        "anticipation": 0,
+        "pressured": 160,
+        "failed_step": -1,
+        "contents": 1,
+        "elapsed_us": 1543005,
+        "driver_calls": 5
+      },
+      "marks": 821,
+      "trace_bytes": 239617
+    },
+    {
+      "enabled": 1,
+      "repeat": 1,
+      "wall_ns": 1729608795,
+      "result": {
+        "adaptive": 1,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 268435456,
+        "island": 1,
+        "peak": 54525952,
+        "reserves": 162,
+        "fusions": 160,
+        "copied": 213647360,
+        "anticipation": 0,
+        "pressured": 160,
+        "failed_step": -1,
+        "contents": 1,
+        "elapsed_us": 1549737,
+        "driver_calls": 5
+      },
+      "marks": 821,
+      "trace_bytes": 239617
+    },
+    {
+      "enabled": 1,
+      "repeat": 2,
+      "wall_ns": 1715015742,
+      "result": {
+        "adaptive": 1,
+        "steps": 160,
+        "batch": 8,
+        "threshold": 32768,
+        "budget": 268435456,
+        "island": 1,
+        "peak": 54525952,
+        "reserves": 162,
+        "fusions": 160,
+        "copied": 213647360,
+        "anticipation": 0,
+        "pressured": 160,
+        "failed_step": -1,
+        "contents": 1,
+        "elapsed_us": 1524673,
+        "driver_calls": 5
+      },
+      "marks": 821,
+      "trace_bytes": 239617
+    }
+  ]
+}

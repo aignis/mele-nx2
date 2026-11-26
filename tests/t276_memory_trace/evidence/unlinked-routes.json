@@ -1,0 +1,10 @@
+{
+  "presenter_archive_member": false,
+  "host_oodle_symbols": {
+    "ooz_malloc": false,
+    "ooz_free": false,
+    "me1_oodle_decompress_guest": false,
+    "me1_ooz_decompress": false
+  },
+  "guest_oodle": "guest allocator and common GPU paths remain covered"
+}

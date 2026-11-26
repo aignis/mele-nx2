@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "M1": "host OOM skips retry once, logical memory_id retained",
+  "M2": "existing-block retry and dedicated skip recorded using Switch branch; allocation calls stubbed"
+}

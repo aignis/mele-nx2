@@ -1,6 +1,11 @@
 /* SPDX-License-Identifier: MIT -- see lift_heap_core.h. */
 #include "lift_heap_core.h"
 #include <string.h>
+#include "lift_memory_trace.h"
+#pragma weak lift_memory_begin
+#pragma weak lift_memory_end
+#pragma weak lift_memory_begin_ex
+#pragma weak lift_memory_note
 
 #define HDR 16u
 #define MIN_BLOCK 32u
@@ -139,7 +144,7 @@ static int need_of(const LiftHeap *h, uint64_t n, uint64_t *need) {
     return 1;
 }
 
-uint64_t lift_heap_malloc(LiftHeap *h, uint64_t n) {
+static uint64_t lift_heap_malloc_impl(LiftHeap *h, uint64_t n) {
     uint64_t need;
     if (n == 0) n = 1;
     if (!need_of(h, n, &need)) { h->n_fail++; return 0; }
@@ -151,7 +156,7 @@ uint64_t lift_heap_malloc(LiftHeap *h, uint64_t n) {
     return blk + HDR;
 }
 
-uint64_t lift_heap_calloc(LiftHeap *h, uint64_t count, uint64_t size) {
+static uint64_t lift_heap_calloc_impl(LiftHeap *h, uint64_t count, uint64_t size) {
     if (count && size > (h->end - h->base) / count) { h->n_fail++; return 0; }
     uint64_t total = count * size;
     uint64_t p = lift_heap_malloc(h, total);
@@ -182,7 +187,7 @@ uint64_t lift_heap_usable_size(const LiftHeap *h, uint64_t p) {
     return valid_block(h, p) ? SZ(H(h, p - HDR)->size) - HDR : 0;
 }
 
-uint64_t lift_heap_memalign(LiftHeap *h, uint64_t align, uint64_t n) {
+static uint64_t lift_heap_memalign_impl(LiftHeap *h, uint64_t align, uint64_t n) {
     if (align <= 16 || (align & (align - 1))) return lift_heap_malloc(h, n);   /* bare: bad alignment -> 16 */
     if (n == 0) n = 1;
     if (n > h->end - h->base || align > h->end - h->base) { h->n_fail++; return 0; }
@@ -212,7 +217,7 @@ uint64_t lift_heap_memalign(LiftHeap *h, uint64_t align, uint64_t n) {
     return blk + HDR;
 }
 
-uint64_t lift_heap_realloc(LiftHeap *h, uint64_t p, uint64_t n) {
+static uint64_t lift_heap_realloc_impl(LiftHeap *h, uint64_t p, uint64_t n) {
     if (!p) return lift_heap_malloc(h, n);
     if (!valid_block(h, p)) { h->n_bad_free++; return 0; }
     uint64_t blk = p - HDR, size = SZ(H(h, blk)->size), need;
@@ -283,4 +288,37 @@ int lift_heap_check(const LiftHeap *h) {
     }
     if (listed != free_blocks) return 12;
     return 0;
+}
+
+uint64_t lift_heap_malloc(LiftHeap*h,uint64_t n){
+ LiftMemoryAttempt a={0,0};if(lift_memory_begin)a=lift_memory_begin("guest.malloc",n,0,0,-1,h->free_bytes+h->end-h->top,1,"guest_free_blocks_plus_tail",0);
+ uint64_t failures=h->n_fail;
+ uint64_t p=lift_heap_malloc_impl(h,n);
+ if(lift_memory_end) { lift_memory_end(a,"guest.malloc",p?0:(h->n_fail>failures?-12:-22),p?lift_heap_usable_size(h,p)+16:0,p!=0,-1,h->free_bytes+h->end-h->top,1,"guest_free_blocks_plus_tail",0); }
+ return p;
+}
+
+uint64_t lift_heap_calloc(LiftHeap*h,uint64_t n,uint64_t z){
+ LiftMemoryAttempt a={0,0};if(lift_memory_begin_ex)a=lift_memory_begin_ex("guest.calloc",z&&n>UINT64_MAX/z?0:n*z,!(z&&n>UINT64_MAX/z),0,0,-1,h->free_bytes+h->end-h->top,1,"guest_free_blocks_plus_tail",0);
+ if(lift_memory_note&&a.id)lift_memory_note("guest.calloc_factors",n,z,0,0,0,0);
+ uint64_t failures=h->n_fail;
+ uint64_t p=lift_heap_calloc_impl(h,n,z);
+ if(lift_memory_end) { lift_memory_end(a,"guest.calloc",p?0:(h->n_fail>failures?-12:-22),p?lift_heap_usable_size(h,p)+16:0,p!=0,-1,h->free_bytes+h->end-h->top,1,"guest_free_blocks_plus_tail",0); }
+ return p;
+}
+
+uint64_t lift_heap_realloc(LiftHeap*h,uint64_t old,uint64_t n){
+ LiftMemoryAttempt a={0,0};if(lift_memory_begin)a=lift_memory_begin("guest.realloc",n,0,0,-1,h->free_bytes+h->end-h->top,1,"guest_free_blocks_plus_tail",0);
+ uint64_t failures=h->n_fail;
+ uint64_t p=lift_heap_realloc_impl(h,old,n);
+ if(lift_memory_end) { lift_memory_end(a,"guest.realloc",p?0:(h->n_fail>failures?-12:-22),p?lift_heap_usable_size(h,p)+16:0,p!=0,-1,h->free_bytes+h->end-h->top,1,"guest_free_blocks_plus_tail",0); }
+ return p;
+}
+
+uint64_t lift_heap_memalign(LiftHeap*h,uint64_t align,uint64_t n){
+ LiftMemoryAttempt a={0,0};if(lift_memory_begin)a=lift_memory_begin("guest.memalign",n,0,0,-1,h->free_bytes+h->end-h->top,1,"guest_free_blocks_plus_tail",0);
+ uint64_t failures=h->n_fail;
+ uint64_t p=lift_heap_memalign_impl(h,align,n);
+ if(lift_memory_end) { lift_memory_end(a,"guest.memalign",p?0:(h->n_fail>failures?-12:-22),p?lift_heap_usable_size(h,p)+16:0,p!=0,-1,h->free_bytes+h->end-h->top,1,"guest_free_blocks_plus_tail",0); }
+ return p;
 }

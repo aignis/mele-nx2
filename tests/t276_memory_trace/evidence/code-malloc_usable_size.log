@@ -1,0 +1,12 @@
+
+/home/icasula/e2-t276-nro28/runtime/switch/build-28-ME1-27-memory-attempts/28-ME1-27-memory-attempts-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a5c2f00 <malloc_usable_size>:
+ a5c2f00:	17ffb170 	b	a5af4c0 <mi_usable_size>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

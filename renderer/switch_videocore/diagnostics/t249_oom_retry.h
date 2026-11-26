@@ -83,7 +83,10 @@ template <class Scheduler, class Attempt, class Wait>
 VkResult CreateWithRetry(Scheduler* scheduler, VmaAllocator allocator, uint64_t size,
                          Attempt&& attempt, Wait&& wait) {
     const VkResult first = attempt();
-    if (first != VK_ERROR_OUT_OF_DEVICE_MEMORY) return first;
+    if (first != VK_ERROR_OUT_OF_DEVICE_MEMORY) {
+        if(first!=VK_SUCCESS)T272::Stage("m1_skip","not_device_oom",uintptr_t(scheduler),int32_t(first));
+        return first;
+    }
     T272::Active trace_active;
     T272::Stage("m1_enter","allocation_minus2",uintptr_t(scheduler),int32_t(first));
     if (!T249_OOM_RETRY || !scheduler) {

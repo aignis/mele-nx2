@@ -1,0 +1,320 @@
+{
+  "task": "T276",
+  "status": "READY_FOR_REVIEW_WITH_DECLARED_COVERAGE_LIMITS",
+  "target": "28-ME1-27-memory-attempts",
+  "branch": "e2/t276-nro28",
+  "base27": "cfa4bb1143237961b32d37e4f0fdc8530041e722",
+  "build_id": "b3af248ca981482db1e488fe455a3f6e",
+  "nro": {
+    "path": "/home/icasula/e2-t276-nro28/dist/28-ME1-27-memory-attempts.nro",
+    "bytes": 182059064,
+    "sha256": "21c890e1906f3ab55a5737c793689314abbe7b8e0b6a1417b3326070113fec03"
+  },
+  "elf": {
+    "role": "post-libgcc ELF passed to elf2nro",
+    "path": "/home/icasula/e2-t276-nro28/runtime/switch/build-28-ME1-27-memory-attempts/28-ME1-27-memory-attempts-nx2.elf",
+    "sha256": "64914bf6b9bebf776f1beafa003ab529fc57d3bff2789b9fe3bc89b7a639df16"
+  },
+  "linked_elf": {
+    "role": "raw linked ELF before five guarded libgcc patches",
+    "path": "/home/icasula/e2-t276-nro28/runtime/switch/28-ME1-27-memory-attempts.elf",
+    "sha256": "62808589b859aa75664078592d8d8d2f4ec1ae4a0dd728da3dd1d12272a90859"
+  },
+  "library_sha256": "0bd30ece9f0161668e580355da5dca93c98181ba717fdae7dd0befb2591a66df",
+  "gates": {
+    "check_nro": "PASS",
+    "isa": "PASS zero prohibited;25 observations match27",
+    "linked_routes": "ELF verifies new->wrapped host allocator, guest normal/fast core, VMA wrappers, shader/dispatch strings, memory writer direct fsFileWrite; upstream presenter absent",
+    "writer": "No malloc/stdio calls in linked formatter/emitter; direct preopened FS backend",
+    "bank": "PASS CPU/GPU success, OOM and abort inside call; real VMA internal-budget OOM distinguished from injected driver rejection; shader/graphics/compute dispatch; M1/M2 retry reasons; guest heap invariants; mock flushed FsFile backend"
+  },
+  "writer": {
+    "path": "sdmc:/me1/runs/<build>/<run>/t276-memory.log",
+    "native_bank_path": "emergency.log uses the same bounded formatter and record contract",
+    "opening": "Run identity assigned after unique directory reservation; dedicated FsFile opened immediately after the first emergency descriptor, before fatal/partial/log startup files.",
+    "backend": "preopened direct libnx FsFile; atomic reserved offsets; fsFileWrite(FsWriteOption_Flush); fixed stack formatter; no newlib/fsdev or malloc call in writer",
+    "identity": "MEM schema=1 build/run + globally unique per-run id and thread-local parent; IDs require no heap/table. T196 and T272 add memory_id to link recovery.",
+    "fields": {
+      "phase": "before is durably written before call; after carries return; metadata has MEM_META prefix and same id",
+      "requested": "byte request when request_valid=1; image/pipeline unknown bytes are0 with valid=0. Shader requested counts input code bytes.",
+      "effective": "valid VMA allocation size; valid driver allocationSize only on success; host usable payload where available; guest block bytes including header.",
+      "budget": "budget_valid says number available, not guaranteed fit. VMA_estimate_all_heaps is an estimate; guest_free_blocks_plus_tail is total free allocator blocks plus tail, not largest fit; unknown host/driver budgets remain invalid.",
+      "tick": "Logical UniqueBuffer entry CPU timeline tick inherited by child attempts;0 means unavailable. Actual wait/target/completion ticks remain in linked T196/T272 records.",
+      "meta": "Image arg0/1/2=width/height/depth, format and usage; extra image row=layers/mips/allocation flags. Buffer flags row=VMA flags/requested type mask/usage enum. Host return row=pointer/errno snapshot/empty-size flag. M2 decision row flags and uint32 VkResult encoding.",
+      "retries": "UniqueBuffer requested bytes are VkBufferCreateInfo.size; original guest wanted/fusion ranges remain in legacy T196 request records, bridged by T196 vkAllocateMemory memory_id. M1/T272 memory_id links entry/omission and Flush/wait/Pop; non-device OOM gets not_device_oom. M2 retry.existing_block or skip.dedicated/not_oom is durable in Switch branch. No allocation policy or retry deadline change."
+    },
+    "coverage": [
+      "UniqueBuffer/staging logical request",
+      "VMA buffer/image (all external references in exact27 archive)",
+      "vkAllocateMemory via existing T196 VMA callback",
+      "UniqueImage and TileManager::GetScratchBuffer origins",
+      "guest arena, normal/fast guest heap, HLE direct/flexible-memory reservation",
+      "external host malloc/calloc/realloc/memalign/aligned_alloc and newlib _r variants; operator new verified in ELF",
+      "queue/copy allocations routed through those host/guest common allocators",
+      "CPU TranslateProgram, EmitSPIRV and glslang Compile",
+      "DefaultDispatcher shader-module, graphics/compute pipeline, layouts, descriptor/command pools, descriptor/command allocations, semaphore/fence, buffer/image views, sampler, pipeline cache, plus device creation"
+    ],
+    "limitations": [
+      "Before run-directory/first-emergency-file creation and dedicated writer opening: no individual durable memory IDs. Existing BOOT marks plus preopen call/known-byte counters report the excluded interval; loader/kernel allocations are outside application hooks.",
+      "Upstream vk_presenter.cpp is not a member of the exact27 archive; it was not introduced. VMA image/buffer wrappers cover linked callers.",
+      "Host HLE Oodle functions are compiled but not linked in this composition; guest Oodle/Bink allocations inherit common guest/host/GPU coverage. No claim that host Oodle HLE is active.",
+      "No per-private-allocation claim inside driver/kernel/binary libraries, or for Vulkan entry points outside the explicit dispatcher list. VMA allocator initialization has host allocation hooks but no separate outer VMA-create-allocator ID.",
+      "SDK malloc_usable_size resolves to libounce/mimalloc mi_usable_size in the linked ELF. Private mi_* allocation entry points are not individually intercepted; coverage is through listed public allocators and Vulkan creation entries.",
+      "Opaque physical allocation sizes remain unknown (effective_valid=0); image requests use dimensions/format/usage until VMA provides actual size. Host effective bytes are malloc_usable_size payload, not kernel committed pages.",
+      "Cost figures are native WSL filesystem/PC fixtures, not Switch SD/Horizon/menu FPS. CPU malloc marks are excluded from the GPU-only cost figure.",
+      "Successful flush is required for durability. Later FS write errors are sticky in lift_memory_trace_error and the native Result getter; no claim of preserving a record when the filesystem rejects its write.",
+      "Synchronous markers change scheduling and cost substantially; this is an observability candidate, not an OOM/performance fix."
+    ]
+  },
+  "performance": {
+    "pair": {
+      "status": "PASS",
+      "scope": "writer contract only; CPU malloc test. Runtime allocation hooks and GPU bank pending inventory. Cost is native WSL ext4, not Switch SD.",
+      "cases": [
+        {
+          "mode": "success",
+          "returncode": 0,
+          "events": 204,
+          "cost": "pair_ns median=3679323 p95=4030024 max=4499692"
+        },
+        {
+          "mode": "oom",
+          "returncode": 0,
+          "events": 202,
+          "cost": "pair_ns median=3774031 p95=4156654 max=4649274"
+        },
+        {
+          "mode": "abort",
+          "returncode": -6,
+          "events": 1,
+          "cost": ""
+        }
+      ]
+    },
+    "cpu": {
+      "scope": "128 mixed guest heap malloc/memalign/realloc/copy/free/calloc iterations against exact27 control, three repeats; native WSL ext4, not Switch menu/game. Every iteration checks content and allocator invariants.",
+      "median_elapsed_ns": {
+        "0": 556686,
+        "1": 2187453276
+      },
+      "ratio": 3929.4203123484335,
+      "runs": [
+        {
+          "elapsed_ns": 556686,
+          "contents": 1,
+          "allocs": 256,
+          "enabled": 0,
+          "repeat": 0
+        },
+        {
+          "elapsed_ns": 532272,
+          "contents": 1,
+          "allocs": 256,
+          "enabled": 0,
+          "repeat": 1
+        },
+        {
+          "elapsed_ns": 1772384,
+          "contents": 1,
+          "allocs": 256,
+          "enabled": 0,
+          "repeat": 2
+        },
+        {
+          "elapsed_ns": 2247246782,
+          "contents": 1,
+          "allocs": 256,
+          "enabled": 1,
+          "repeat": 0
+        },
+        {
+          "elapsed_ns": 2187453276,
+          "contents": 1,
+          "allocs": 256,
+          "enabled": 1,
+          "repeat": 1
+        },
+        {
+          "elapsed_ns": 2185977731,
+          "contents": 1,
+          "allocs": 256,
+          "enabled": 1,
+          "repeat": 2
+        }
+      ]
+    },
+    "gpu": {
+      "scope": "160-step native lavapipe GPU copy/fill/overlap/revisit sequence shared with T261; production VMA/driver writer active vs inactive, three repetitions. Not guest replay/menu FPS; CPU malloc marking excluded from this GPU cost figure.",
+      "median_wall_ns": {
+        "0": 167613597,
+        "1": 1720307422
+      },
+      "ratio": 10.263531436533755,
+      "runs": [
+        {
+          "enabled": 0,
+          "repeat": 0,
+          "wall_ns": 176566597,
+          "result": {
+            "adaptive": 1,
+            "steps": 160,
+            "batch": 8,
+            "threshold": 32768,
+            "budget": 268435456,
+            "island": 1,
+            "peak": 54525952,
+            "reserves": 162,
+            "fusions": 160,
+            "copied": 213647360,
+            "anticipation": 0,
+            "pressured": 160,
+            "failed_step": -1,
+            "contents": 1,
+            "elapsed_us": 55478,
+            "driver_calls": 5
+          },
+          "marks": 0,
+          "trace_bytes": 0
+        },
+        {
+          "enabled": 0,
+          "repeat": 1,
+          "wall_ns": 167613597,
+          "result": {
+            "adaptive": 1,
+            "steps": 160,
+            "batch": 8,
+            "threshold": 32768,
+            "budget": 268435456,
+            "island": 1,
+            "peak": 54525952,
+            "reserves": 162,
+            "fusions": 160,
+            "copied": 213647360,
+            "anticipation": 0,
+            "pressured": 160,
+            "failed_step": -1,
+            "contents": 1,
+            "elapsed_us": 54269,
+            "driver_calls": 5
+          },
+          "marks": 0,
+          "trace_bytes": 0
+        },
+        {
+          "enabled": 0,
+          "repeat": 2,
+          "wall_ns": 165530544,
+          "result": {
+            "adaptive": 1,
+            "steps": 160,
+            "batch": 8,
+            "threshold": 32768,
+            "budget": 268435456,
+            "island": 1,
+            "peak": 54525952,
+            "reserves": 162,
+            "fusions": 160,
+            "copied": 213647360,
+            "anticipation": 0,
+            "pressured": 160,
+            "failed_step": -1,
+            "contents": 1,
+            "elapsed_us": 54425,
+            "driver_calls": 5
+          },
+          "marks": 0,
+          "trace_bytes": 0
+        },
+        {
+          "enabled": 1,
+          "repeat": 0,
+          "wall_ns": 1720307422,
+          "result": {
+            "adaptive": 1,
+            "steps": 160,
+            "batch": 8,
+            "threshold": 32768,
+            "budget": 268435456,
+            "island": 1,
+            "peak": 54525952,
+            "reserves": 162,
+            "fusions": 160,
+            "copied": 213647360,
+            "anticipation": 0,
+            "pressured": 160,
+            "failed_step": -1,
+            "contents": 1,
+            "elapsed_us": 1543005,
+            "driver_calls": 5
+          },
+          "marks": 821,
+          "trace_bytes": 239617
+        },
+        {
+          "enabled": 1,
+          "repeat": 1,
+          "wall_ns": 1729608795,
+          "result": {
+            "adaptive": 1,
+            "steps": 160,
+            "batch": 8,
+            "threshold": 32768,
+            "budget": 268435456,
+            "island": 1,
+            "peak": 54525952,
+            "reserves": 162,
+            "fusions": 160,
+            "copied": 213647360,
+            "anticipation": 0,
+            "pressured": 160,
+            "failed_step": -1,
+            "contents": 1,
+            "elapsed_us": 1549737,
+            "driver_calls": 5
+          },
+          "marks": 821,
+          "trace_bytes": 239617
+        },
+        {
+          "enabled": 1,
+          "repeat": 2,
+          "wall_ns": 1715015742,
+          "result": {
+            "adaptive": 1,
+            "steps": 160,
+            "batch": 8,
+            "threshold": 32768,
+            "budget": 268435456,
+            "island": 1,
+            "peak": 54525952,
+            "reserves": 162,
+            "fusions": 160,
+            "copied": 213647360,
+            "anticipation": 0,
+            "pressured": 160,
+            "failed_step": -1,
+            "contents": 1,
+            "elapsed_us": 1524673,
+            "driver_calls": 5
+          },
+          "marks": 821,
+          "trace_bytes": 239617
+        }
+      ]
+    }
+  },
+  "unlinked_routes": {
+    "presenter_archive_member": false,
+    "host_oodle_symbols": {
+      "ooz_malloc": false,
+      "ooz_free": false,
+      "me1_oodle_decompress_guest": false,
+      "me1_ooz_decompress": false
+    },
+    "guest_oodle": "guest allocator and common GPU paths remain covered"
+  },
+  "review": "PENDING",
+  "ftp": "PENDING E4 after review",
+  "horizon": "PENDING physical run and actual SDK/SD cost"
+}

@@ -1,0 +1,52 @@
+
+/home/icasula/e2-t276-nro28/runtime/switch/build-28-ME1-27-memory-attempts/28-ME1-27-memory-attempts-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000009e4abc0 <__wrap__malloc_r>:
+ 9e4abc0:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+ 9e4abc4:	910003fd 	mov	x29, sp
+ 9e4abc8:	52800022 	mov	w2, #0x1                   	// #1
+ 9e4abcc:	a9025bf5 	stp	x21, x22, [sp, #32]
+ 9e4abd0:	b0003f55 	adrp	x21, a633000 <_fini+0x1f2f0>
+ 9e4abd4:	a90363f7 	stp	x23, x24, [sp, #48]
+ 9e4abd8:	aa0003f7 	mov	x23, x0
+ 9e4abdc:	912382a0 	add	x0, x21, #0x8e0
+ 9e4abe0:	aa1e03f8 	mov	x24, x30
+ 9e4abe4:	a90153f3 	stp	x19, x20, [sp, #16]
+ 9e4abe8:	aa0103f3 	mov	x19, x1
+ 9e4abec:	97fffed5 	bl	9e4a740 <begin_ex>
+ 9e4abf0:	aa0003f4 	mov	x20, x0
+ 9e4abf4:	aa0103f6 	mov	x22, x1
+ 9e4abf8:	b50001e0 	cbnz	x0, 9e4ac34 <__wrap__malloc_r+0x74>
+ 9e4abfc:	aa1303e1 	mov	x1, x19
+ 9e4ac00:	aa1703e0 	mov	x0, x23
+ 9e4ac04:	941de0cf 	bl	a5c2f40 <_malloc_r>
+ 9e4ac08:	f100027f 	cmp	x19, #0x0
+ 9e4ac0c:	a94363f7 	ldp	x23, x24, [sp, #48]
+ 9e4ac10:	aa0003e3 	mov	x3, x0
+ 9e4ac14:	912382a2 	add	x2, x21, #0x8e0
+ 9e4ac18:	aa1403e0 	mov	x0, x20
+ 9e4ac1c:	1a9f17e4 	cset	w4, eq	// eq = none
+ 9e4ac20:	aa1603e1 	mov	x1, x22
+ 9e4ac24:	a94153f3 	ldp	x19, x20, [sp, #16]
+ 9e4ac28:	a9425bf5 	ldp	x21, x22, [sp, #32]
+ 9e4ac2c:	a8c47bfd 	ldp	x29, x30, [sp], #64
+ 9e4ac30:	17fffe84 	b	9e4a640 <end>
+ 9e4ac34:	b0003f40 	adrp	x0, a633000 <_fini+0x1f2f0>
+ 9e4ac38:	aa1803fe 	mov	x30, x24
+ 9e4ac3c:	d50320ff 	xpaclri
+ 9e4ac40:	d2800005 	mov	x5, #0x0                   	// #0
+ 9e4ac44:	aa1e03e6 	mov	x6, x30
+ 9e4ac48:	d2800004 	mov	x4, #0x0                   	// #0
+ 9e4ac4c:	d2800003 	mov	x3, #0x0                   	// #0
+ 9e4ac50:	d2800002 	mov	x2, #0x0                   	// #0
+ 9e4ac54:	aa1303e1 	mov	x1, x19
+ 9e4ac58:	91222000 	add	x0, x0, #0x888
+ 9e4ac5c:	97ffea71 	bl	9e45620 <lift_memory_note>
+ 9e4ac60:	17ffffe7 	b	9e4abfc <__wrap__malloc_r+0x3c>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

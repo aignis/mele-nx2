@@ -6,13 +6,13 @@
       "mode": "success",
       "returncode": 0,
       "events": 204,
-      "cost": "pair_ns median=3657546 p95=3873115 max=4149396"
+      "cost": "pair_ns median=3679323 p95=4030024 max=4499692"
     },
     {
       "mode": "oom",
       "returncode": 0,
       "events": 202,
-      "cost": "pair_ns median=3834225 p95=4260361 max=50662099"
+      "cost": "pair_ns median=3774031 p95=4156654 max=4649274"
     },
     {
       "mode": "abort",

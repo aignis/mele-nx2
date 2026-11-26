@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "build": "b3af248ca981482db1e488fe455a3f6e",
+  "library_sha256": "0bd30ece9f0161668e580355da5dca93c98181ba717fdae7dd0befb2591a66df",
+  "changed_members": [
+    "src__video_core__buffer_cache__buffer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_shader_util.cpp.o",
+    "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+    "src__video_core__texture_cache__tile_manager.cpp.o",
+    "src__video_core__texture_cache__image.cpp.o"
+  ],
+  "added_members": [
+    "t276_vma_trace.o"
+  ],
+  "coverage": "ELF verifies new->wrapped host allocator, guest normal/fast core, VMA wrappers, shader/dispatch strings, memory writer direct fsFileWrite; upstream presenter absent",
+  "writer": "No malloc/stdio calls in linked formatter/emitter; direct preopened FS backend"
+}

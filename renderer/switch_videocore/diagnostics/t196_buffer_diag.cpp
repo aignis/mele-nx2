@@ -2,6 +2,7 @@
 #include "t196_buffer_diag.h"
 #include "t198_prealloc_drain.h"
 #include "t249_oom_retry.h"
+#include "t276_memory_scope.h"
 #include "t209_growth.h"
 #include "../../../runtime/switch/source/lift_session.h"
 #include <atomic>
@@ -25,10 +26,10 @@ PFN_vkAllocateMemory allocate_real;
 // O_APPEND prevents overlapping writers; fsync at failure persists prior events.
 void record(const char* event, const char* fields, bool durable = false) {
  char line[2048];
- int n=snprintf(line,sizeof line,"T196 schema=1 build=%s run=%s seq=%llu request=%llu event=%s active_bytes=%llu pending_bytes=%llu destroyed_bytes=%llu %s\n",
+ int n=snprintf(line,sizeof line,"T196 schema=1 build=%s run=%s seq=%llu request=%llu event=%s active_bytes=%llu pending_bytes=%llu destroyed_bytes=%llu memory_id=%llu %s\n",
   lift_session_build(),lift_session_run(),(unsigned long long)++sequence,
   (unsigned long long)request,event,(unsigned long long)active.load(),
-  (unsigned long long)pending.load(),(unsigned long long)destroyed.load(),fields);
+  (unsigned long long)pending.load(),(unsigned long long)destroyed.load(),(unsigned long long)lift_memory_current(),fields);
  if(trace_fd<0 || n<=0 || size_t(n)>=sizeof line)return;
  const char* p=line; size_t remaining=n;
  while(remaining) { ssize_t k=write(trace_fd,p,remaining); if(k<0 && errno==EINTR)continue; if(k<=0)break; p+=k; remaining-=k; }
@@ -37,7 +38,9 @@ void record(const char* event, const char* fields, bool durable = false) {
 VKAPI_ATTR VkResult VKAPI_CALL allocate_trace(VkDevice device,const VkMemoryAllocateInfo* info,
  const VkAllocationCallbacks* callbacks,VkDeviceMemory* memory) {
  ++driver_calls;
+ T276::Scope allocation_scope("driver.vkAllocateMemory",info->allocationSize,1,info->memoryTypeIndex);
  VkResult result=allocate_real(device,info,callbacks,memory);
+ allocation_scope.End(result,info->allocationSize,result==VK_SUCCESS,info->memoryTypeIndex);
  char fields[256]; snprintf(fields,sizeof fields,"call=%llu size=%llu memory_type=%u result=%d",
  (unsigned long long)driver_calls,(unsigned long long)info->allocationSize,info->memoryTypeIndex,int(result));
  record("vkAllocateMemory",fields,result!=VK_SUCCESS);

@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "inputs": {
+    "runtime/switch/Makefile.runtime-lift": "1499777ac7b9b43073d3892d2e31b997c5070cc0c57a33879921b332e735dee9",
+    "runtime/switch/source/lift_session.c": "291ba5eee295bc83beb6ca77e5521d868d92f9259b12fdd17d1e09b159c935d9",
+    "runtime/switch/source/lift_memory_trace.h": "d671b176d1096c7e3d7eb92e21a3e7eb5700655a25daeb9721c9863e7d175b49",
+    "runtime/switch/source/lift_memory_alloc.c": "5715cfb649c952daeb0f260c59dd00187a0bf2751dacfb229d1356d1f545ea76",
+    "runtime/switch/source/lift_memory_file.c": "6323deacfe2e78c56dfe541444fa49c5f29e7629f6c30a55bfba6fff0ea0c074",
+    "runtime/switch/source/lift_guest_arena.c": "b7e4c86da847fb1e9248bb57451a29a2f8417be68205c8e02351a2878a5e1503",
+    "runtime/switch/source/lift_heap_core.c": "f9d42635deec5aaa53600d34f8499c0331915c16cd5641218f503b34faea79c6",
+    "runtime/switch/source/lift_hle_oodle.c": "e396fd6452972732d0b0f76f803d3e5f82d56d4637a196f740b845707ef149b3",
+    "scripts/t276_patch_shims.py": "ecc88ea5a79f986b5f75f61977ddbcf90ce716a21d167ee7f5f71832031b1995",
+    "renderer/switch_videocore/diagnostics/t196_buffer_diag.cpp": "287196e5c37062fbc916b75bf91bf7e6ffb77f47c9673d7ac587667748c2a39a",
+    "renderer/switch_videocore/diagnostics/t272_stage_impl.h": "d4bc5e94cf8b66c5e89a8c2c65a34c6b499ab0cf4425bdaae171ac510f97ef7c",
+    "renderer/switch_videocore/diagnostics/t249_oom_retry.h": "0bfa9c606cc6a6411d7989fb9d22e3c9287c41350df7525421779688680ad524",
+    "renderer/switch_videocore/diagnostics/m2_buffer_allocation.h": "a4a14e24f91104f234776f3d8c92ee67bf4fd98a7353bc27cfbc89bbd1ea90e0",
+    "renderer/switch_videocore/diagnostics/t276_vma_trace.cpp": "0faf690ba60787bcd8471d8edaf9e6724ca421ad943a960c3fdf4f42760e9521",
+    "renderer/switch_videocore/diagnostics/t276_memory_scope.h": "aff93f0f6821c40c3b41e1ddf160f68240cf58675dcfc7c712603db5ba215ace",
+    "renderer/switch_videocore/diagnostics/t276_vk_dispatch.h": "bb4758dda63e2ef6774191d82f2418db3d6f476e56c31f31adab43737ada473e"
+  },
+  "scope": "native CPU and Vulkan lavapipe, injected allocation/driver aborts; mock FS backend; representative serial CPU and GPU costs. No Horizon claim.",
+  "documentation_only_update": {
+    "file": "runtime/switch/source/lift_memory_trace.h",
+    "reason": "clarify dedicated Switch FsFile versus native emergency fallback; verified unchanged non-comment text",
+    "tested_sha256": "ae0ce25a18201d94219453644f488a88118e9034bec5d26baa5a6877ef12eeaf"
+  }
+}

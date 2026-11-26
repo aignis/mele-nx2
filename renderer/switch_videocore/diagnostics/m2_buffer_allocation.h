@@ -3,6 +3,7 @@
 #include <vk_mem_alloc.h>
 #ifdef __SWITCH__
 #include "lift_session.h"
+#include "lift_memory_trace.h"
 #include <cstdio>
 #endif
 namespace M2 {
@@ -33,6 +34,13 @@ inline VkResult CreateBuffer(VmaAllocator allocator, const VkBufferCreateInfo* b
     const VmaAllocationCreateInfo* allocation, VkBuffer* handle,
     VmaAllocation* memory, VmaAllocationInfo* info) {
     auto result = vmaCreateBuffer(allocator, buffer, allocation, handle, memory, info);
+#ifdef __SWITCH__
+    if(result!=VK_SUCCESS && lift_memory_ready()) {
+        const bool retry=(result==VK_ERROR_OUT_OF_DEVICE_MEMORY||result==VK_ERROR_OUT_OF_HOST_MEMORY)&&!(allocation->flags&VMA_ALLOCATION_CREATE_DEDICATED_MEMORY_BIT);
+        const char* reason=retry?"M2.retry.existing_block":(allocation->flags&VMA_ALLOCATION_CREATE_DEDICATED_MEMORY_BIT)?"M2.skip.dedicated":"M2.skip.not_oom";
+        lift_memory_note(reason,allocation->flags,uint32_t(result),0,0,0,0);
+    }
+#endif
     if ((result == VK_ERROR_OUT_OF_DEVICE_MEMORY || result == VK_ERROR_OUT_OF_HOST_MEMORY) &&
         !(allocation->flags & VMA_ALLOCATION_CREATE_DEDICATED_MEMORY_BIT)) {
         auto retry = *allocation;

@@ -1,0 +1,3 @@
+MEM_META build=00000000000000000000000000000276 run=00000000000000010000000000000002 id=0 origin=preopen_unobserved_calls_bytes arg0=0 arg1=0 arg2=0 format=0 usage=0 caller_pc=0 anchor_pc=94838608952848
+MEM schema=1 build=00000000000000000000000000000276 run=00000000000000010000000000000002 id=1 parent=0 phase=before origin=host.malloc requested=32768 request_valid=1 effective=0 effective_valid=0 result=0 result_valid=0 memory_type=-1 budget=0 budget_valid=0 budget_source=host_budget_unknown tick=0
+MEM_META build=00000000000000000000000000000276 run=00000000000000010000000000000002 id=1 origin=host_caller arg0=32768 arg1=0 arg2=0 format=0 usage=0 caller_pc=94838608950353 anchor_pc=94838608952848

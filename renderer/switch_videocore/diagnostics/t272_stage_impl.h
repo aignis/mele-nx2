@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Included exactly once by t196_buffer_diag.cpp; no heap/VMA/scheduler lock.
 #include "t272_stage_diag.h"
+#include "lift_memory_trace.h"
 namespace {
 int t272_fd=-1;
 std::atomic<uint64_t> t272_seq{};
 }
 extern "C" int t272_mark(const char* stage,const char* reason,uintptr_t scheduler,int32_t result,uint64_t tick,uintptr_t caller){
- char line[1024];int n=snprintf(line,sizeof line,"T272 build=%s run=%s seq=%llu stage=%s reason=%s scheduler=0x%llx result=%d tick=%llu caller_pc=0x%llx anchor_pc=0x%llx\n",lift_session_build(),lift_session_run(),(unsigned long long)++t272_seq,stage,reason,(unsigned long long)scheduler,int(result),(unsigned long long)tick,(unsigned long long)caller,(unsigned long long)reinterpret_cast<uintptr_t>(&t272_mark));
+ char line[1024];int n=snprintf(line,sizeof line,"T272 build=%s run=%s seq=%llu stage=%s reason=%s scheduler=0x%llx result=%d tick=%llu caller_pc=0x%llx anchor_pc=0x%llx memory_id=%llu\n",lift_session_build(),lift_session_run(),(unsigned long long)++t272_seq,stage,reason,(unsigned long long)scheduler,int(result),(unsigned long long)tick,(unsigned long long)caller,(unsigned long long)reinterpret_cast<uintptr_t>(&t272_mark),(unsigned long long)lift_memory_current());
  int error=0;
  if(t272_fd<0)error=EBADF;
  else if(n<=0 || size_t(n)>=sizeof line)error=EOVERFLOW;

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "production Switch FsFile backend with host mock FS service honoring flushed writes and offsets; not real Horizon service",
+  "cases": [
+    {
+      "mode": "success",
+      "returncode": 0
+    },
+    {
+      "mode": "oom",
+      "returncode": 0
+    },
+    {
+      "mode": "abort",
+      "returncode": -6
+    }
+  ]
+}

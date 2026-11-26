@@ -1,0 +1,2 @@
+T272 build=00000000000000000000000000000276 run=00000000000000010000000000000002 seq=1 stage=begin reason=diagnostic_only scheduler=0x0 result=0 tick=0 caller_pc=0x0 anchor_pc=0x55b3dc12f750 memory_id=0
+T272 build=00000000000000000000000000000276 run=00000000000000010000000000000002 seq=2 stage=m1_skip reason=not_device_oom scheduler=0x7fff8cf7e177 result=-1 tick=0 caller_pc=0x0 anchor_pc=0x55b3dc12f750 memory_id=1

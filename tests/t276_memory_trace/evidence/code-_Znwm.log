@@ -1,0 +1,37 @@
+
+/home/icasula/e2-t276-nro28/runtime/switch/build-28-ME1-27-memory-attempts/28-ME1-27-memory-attempts-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a550600 <_Znwm>:
+ a550600:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+ a550604:	f100001f 	cmp	x0, #0x0
+ a550608:	910003fd 	mov	x29, sp
+ a55060c:	f9000bf3 	str	x19, [sp, #16]
+ a550610:	9a9f1413 	csinc	x19, x0, xzr, ne	// ne = any
+ a550614:	aa1303e0 	mov	x0, x19
+ a550618:	97e3e872 	bl	9e4a7e0 <__wrap_malloc>
+ a55061c:	b4000080 	cbz	x0, a55062c <_Znwm+0x2c>
+ a550620:	f9400bf3 	ldr	x19, [sp, #16]
+ a550624:	a8c27bfd 	ldp	x29, x30, [sp], #32
+ a550628:	d65f03c0 	ret
+ a55062c:	97ffffed 	bl	a5505e0 <_ZSt15get_new_handlerv>
+ a550630:	b4000060 	cbz	x0, a55063c <_Znwm+0x3c>
+ a550634:	d63f0000 	blr	x0
+ a550638:	17fffff7 	b	a550614 <_Znwm+0x14>
+ a55063c:	d2800100 	mov	x0, #0x8                   	// #8
+ a550640:	97fff9b0 	bl	a54ed00 <__cxa_allocate_exception>
+ a550644:	b0004201 	adrp	x1, ad91000 <_GLOBAL_OFFSET_TABLE_+0x698>
+ a550648:	f947c821 	ldr	x1, [x1, #3984]
+ a55064c:	b0004202 	adrp	x2, ad91000 <_GLOBAL_OFFSET_TABLE_+0x698>
+ a550650:	f9425c42 	ldr	x2, [x2, #1208]
+ a550654:	91004021 	add	x1, x1, #0x10
+ a550658:	f9000001 	str	x1, [x0]
+ a55065c:	b0004201 	adrp	x1, ad91000 <_GLOBAL_OFFSET_TABLE_+0x698>
+ a550660:	f943d421 	ldr	x1, [x1, #1960]
+ a550664:	97fffe87 	bl	a550080 <__cxa_throw>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
