@@ -16,6 +16,7 @@
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/texture_cache/host_compatibility.h"
 #include "t8_dirty_scanner.h"
+#include "t400_metrics.h"
 #include "video_core/texture_cache/texture_cache.h"
 #include "t249_oom_retry.h"
 #include "video_core/texture_cache/tile_manager.h"
@@ -796,6 +797,7 @@ void TextureCache::RefreshImage(Image& image) {
         return;
     }
 
+    T400::Upload(image.info.guest_address);
     scheduler.EndRendering();
 
     const auto [in_buffer, in_offset] =
@@ -1168,6 +1170,7 @@ void TextureCache::DeleteImage(ImageId image_id) {
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/texture_cache/host_compatibility.h"
 #include "t8_dirty_scanner.h"
+#include "t400_metrics.h"
 #include "video_core/texture_cache/texture_cache.h"
 #include "video_core/texture_cache/tile_manager.h"
 
@@ -1947,6 +1950,7 @@ void TextureCache::RefreshImage(Image& image) {
         return;
     }
 
+    T400::Upload(image.info.guest_address);
     scheduler.EndRendering();
 
     const auto [in_buffer, in_offset] =

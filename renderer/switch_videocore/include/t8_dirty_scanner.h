@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include "t400_metrics.h"
 
 #include <atomic>
 #include <array>
@@ -159,6 +160,7 @@ public:
             total_counters.bytes_hashed += PageSize;
 
             if (entry.state == PageState::NEVER) {
+                ++T400::scan_initial;
                 if (is_gpu_modified_fn && is_gpu_modified_fn(rasterizer, p, PageSize)) {
                     ++flip_counters.t8_never_gpu_modified;
                     ++total_counters.t8_never_gpu_modified;
@@ -178,6 +180,7 @@ public:
                 if (h == entry.hash) {
                     entry.gen = g_gen;
                 } else {
+                    ++T400::scan_changed;
                     const bool ok = invalidate_fn(rasterizer, p, PageSize);
                     if (ok) {
                         entry.hash = h;

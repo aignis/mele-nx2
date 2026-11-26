@@ -1,4 +1,5 @@
 #include "t376_metrics.h"
+#include "t400_metrics.h"
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "t196_buffer_diag.h"
 #include "t198_prealloc_drain.h"
@@ -191,6 +192,9 @@ extern "C" void t290_memory_sample(uint64_t tick_ms) {
  snprintf(fields+metrics,sizeof(fields)-metrics," t351_flushes=%llu t351_flush_bytes=%llu t351_read_memory_calls=%llu t351_invalidates=%llu",
  (unsigned long long)T376::flushes.load(),(unsigned long long)T376::flush_bytes.load(),(unsigned long long)T376::read_memory_calls.load(),(unsigned long long)T376::invalidates.load());
  record("memory_sample",fields,true);
+ char t400[256]; snprintf(t400,sizeof t400,"staging=%llu finishes=%llu external_requests=%llu fast_requests=%llu scan_initial=%llu scan_changed=%llu",(unsigned long long)T400::staging.load(),(unsigned long long)T400::finishes.load(),(unsigned long long)T400::external.load(),(unsigned long long)T400::fast.load(),(unsigned long long)T400::scan_initial.load(),(unsigned long long)T400::scan_changed.load());
+ record("t400_counts",t400);
+ unsigned rank=0; for(auto [addr,count]:T400::Top()) { snprintf(t400,sizeof t400,"rank=%u address=%llx uploads=%llu",++rank,(unsigned long long)addr,(unsigned long long)count); record("t400_top",t400); }
 }
 
 extern "C" uint64_t t32_pending_bytes(void) { return pending.load(); }
