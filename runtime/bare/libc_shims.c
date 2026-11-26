@@ -2009,6 +2009,10 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             if (!fios_handle_ok(h)) return FIOS_EBADF;
             uint64_t pos = pread ? a[10] : fios_handles[h].pos;
             uint64_t n = fios_hread(h, pos, rdx, rcx);
+            if (n) {
+                extern void t33_bink_read(const char *) __attribute__((weak));
+                if (t33_bink_read) t33_bink_read(fios_handles[h].tail);
+            }
             if (n) fios_patch_coalesced(h, pos, rdx, n);   /* in-memory config tweak (P-D47) */
             {
                 unsigned traced = fios_read_traced++;
