@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Reusable Switch 2 (kaiHEN) FTP CLI: ls, put (curl -T + SIZE), get (recursive ftplib), archive (RNFR/RNTO).
+
+Never deletes remote files. Defaults to 192.168.1.36:5000 (SW2_FTP_HOST / SW2_FTP_PORT).
+"""
+import argparse
+import datetime
+import ftplib
+import hashlib
+import json
+import os
+import posixpath
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+DEFAULT_HOST = os.environ.get("SW2_FTP_HOST", "192.168.1.36")
+DEFAULT_PORT = int(os.environ.get("SW2_FTP_PORT", "5000"))
+DEFAULT_TIMEOUT = float(os.environ.get("SW2_FTP_TIMEOUT", "15"))
+
+
+def norm_remote(path: str) -> str:
+    if not path:
+        return "/"
+    p = posixpath.normpath("/" + path.lstrip("/"))
+    return p if p.startswith("/") else "/" + p
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def ftp_connect(host: str, port: int, timeout: float) -> ftplib.FTP:
+    ftp = ftplib.FTP()
+    ftp.connect(host, port, timeout=timeout)
+    ftp.login()
+    ftp.set_pasv(True)
+    return ftp
+
+
+def ftp_size(ftp: ftplib.FTP, remote: str) -> int:
+    ftp.voidcmd("TYPE I")
+    sz = ftp.size(remote)
+    if sz is None:
+        raise RuntimeError(f"SIZE unavailable for {remote}")
+    return int(sz)
+
+
+def is_remote_dir(ftp: ftplib.FTP, remote: str) -> bool:
+    cur = ftp.pwd()
+    try:
+        ftp.cwd(remote)
+        return True
+    except ftplib.error_perm:
+        return False
+    finally:
+        try:
+            ftp.cwd(cur)
+        except Exception:
+            pass
+
+
+def list_entries(ftp: ftplib.FTP, remote: str) -> list[str]:
+    cur = ftp.pwd()
+    try:
+        ftp.cwd(remote)
+        raw = ftp.nlst()
+    finally:
+        try:
+            ftp.cwd(cur)
+        except Exception:
+            pass
+    out = []
+    for item in raw:
+        name = posixpath.basename(item.rstrip("/"))
+        if name and name not in (".", ".."):
+            out.append(name)
+    return sorted(set(out))
+
+
+def cmd_ls(args: argparse.Namespace) -> int:
+    remote = norm_remote(args.path)
+    with ftp_connect(args.host, args.port, args.timeout) as ftp:
+        for name in list_entries(ftp, remote):
+            print(name)
+    return 0
+
+
+def cmd_put(args: argparse.Namespace) -> int:
+    local = Path(args.local)
+    if not local.is_file():
+        print(f"ERROR: local file not found: {local}", file=sys.stderr)
+        return 2
+    remote = norm_remote(args.remote)
+    local_bytes = local.stat().st_size
+    local_sha = sha256_file(local)
+    url = f"ftp://{args.host}:{args.port}{remote}"
+
+    t_start_utc = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    t0 = time.monotonic()
+    cmd = [
+        "curl",
+        "-sS",
+        "--fail",
+        "--ftp-create-dirs",
+        "--connect-timeout",
+        str(int(max(1, args.timeout))),
+        "-T",
+        str(local),
+        url,
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    elapsed = max(time.monotonic() - t0, 1e-6)
+    t_end_utc = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    if res.returncode != 0:
+        print(f"ERROR: curl -T failed (rc={res.returncode}): {res.stderr.strip()}", file=sys.stderr)
+        return res.returncode or 1
+
+    with ftp_connect(args.host, args.port, args.timeout) as ftp:
+        remote_size = ftp_size(ftp, remote)
+
+    ok = remote_size == local_bytes
+    mbps = (local_bytes / (1024.0 * 1024.0)) / elapsed
+    print(
+        f"PUT {remote} bytes={local_bytes} remote_size={remote_size} "
+        f"elapsed_s={elapsed:.3f} mbps={mbps:.2f} sha256={local_sha} verify={'PASS' if ok else 'FAIL'}"
+    )
+    receipt = {
+        "host": args.host,
+        "port": args.port,
+        "source": str(local.resolve()),
+        "remote": remote,
+        "t_start": t_start_utc,
+        "t_end": t_end_utc,
+        "elapsed_s": round(elapsed, 6),
+        "bytes": local_bytes,
+        "remote_size": remote_size,
+        "mbps": round(mbps, 4),
+        "sha256": local_sha,
+        "verification": ok,
+    }
+    if args.receipt:
+        rp = Path(args.receipt)
+        rp.parent.mkdir(parents=True, exist_ok=True)
+        rp.write_text(json.dumps(receipt, indent=2) + "\n")
+    return 0 if ok else 3
+
+
+def download_file(ftp: ftplib.FTP, remote: str, dst: Path) -> dict:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    with dst.open("wb") as f:
+        ftp.retrbinary(f"RETR {remote}", f.write, blocksize=65536)
+    return {
+        "remote": remote,
+        "local": str(dst),
+        "bytes": dst.stat().st_size,
+        "sha256": sha256_file(dst),
+    }
+
+
+def download_tree(ftp: ftplib.FTP, remote: str, local_dir: Path, records: list[dict]) -> None:
+    if not is_remote_dir(ftp, remote):
+        records.append(download_file(ftp, remote, local_dir / posixpath.basename(remote)))
+        return
+    local_dir.mkdir(parents=True, exist_ok=True)
+    for name in list_entries(ftp, remote):
+        child_remote = posixpath.join(remote, name)
+        if is_remote_dir(ftp, child_remote):
+            download_tree(ftp, child_remote, local_dir / name, records)
+        else:
+            records.append(download_file(ftp, child_remote, local_dir / name))
+
+
+def cmd_get(args: argparse.Namespace) -> int:
+    remote = norm_remote(args.remote)
+    local_dir = Path(args.local_dir)
+    local_dir.mkdir(parents=True, exist_ok=True)
+    records: list[dict] = []
+    t0 = time.monotonic()
+    with ftp_connect(args.host, args.port, args.timeout) as ftp:
+        download_tree(ftp, remote, local_dir, records)
+    elapsed = max(time.monotonic() - t0, 1e-6)
+    total_bytes = sum(r["bytes"] for r in records)
+    manifest = {
+        "host": args.host,
+        "port": args.port,
+        "remote": remote,
+        "local_dir": str(local_dir.resolve()),
+        "files": records,
+        "file_count": len(records),
+        "total_bytes": total_bytes,
+        "elapsed_s": round(elapsed, 6),
+    }
+    manifest_path = local_dir / "manifest.sha256.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    print(f"GET {remote} -> {local_dir} files={len(records)} bytes={total_bytes} elapsed_s={elapsed:.3f} manifest={manifest_path}")
+    return 0
+
+
+def cmd_archive(args: argparse.Namespace) -> int:
+    remote = norm_remote(args.remote)
+    name = posixpath.basename(remote.rstrip("/"))
+    if not name:
+        print(f"ERROR: invalid remote path for archive: {remote}", file=sys.stderr)
+        return 2
+    dest_dir = "/switch/old"
+    dest = posixpath.join(dest_dir, name)
+    with ftp_connect(args.host, args.port, args.timeout) as ftp:
+        for d in ("/switch", dest_dir):
+            try:
+                ftp.mkd(d)
+            except ftplib.error_perm:
+                pass
+        ftp.rename(remote, dest)
+    print(f"ARCHIVE {remote} -> {dest}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="sw2_ftp", description="Switch 2 (kaiHEN) FTP CLI (never deletes remote files)")
+    p.add_argument("--host", default=DEFAULT_HOST, help=f"FTP host (default: {DEFAULT_HOST})")
+    p.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"FTP port (default: {DEFAULT_PORT})")
+    p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    p_ls = sub.add_parser("ls", help="List remote directory")
+    p_ls.add_argument("path", nargs="?", default="/")
+    p_ls.set_defaults(func=cmd_ls)
+
+    p_put = sub.add_parser("put", help="Upload file with curl -T, verify SIZE, print MB/s")
+    p_put.add_argument("local")
+    p_put.add_argument("remote")
+    p_put.add_argument("--receipt", default=None, help="Optional JSON receipt output path")
+    p_put.set_defaults(func=cmd_put)
+
+    p_get = sub.add_parser("get", help="Recursively download file or directory via ftplib + SHA-256 manifest")
+    p_get.add_argument("remote")
+    p_get.add_argument("local_dir")
+    p_get.set_defaults(func=cmd_get)
+
+    p_arch = sub.add_parser("archive", help="Move remote file to /switch/old/ via RNFR/RNTO")
+    p_arch.add_argument("remote")
+    p_arch.set_defaults(func=cmd_archive)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
