@@ -15,6 +15,8 @@ extern "C" size_t heapGetTotalSize(void);
 #ifndef T292_BUDGET_MIB
 #define T292_BUDGET_MIB 0
 #endif
+extern "C" void t305_budget_register(uint64_t budget) __attribute__((weak));
+extern "C" void t305_gc_record_evicted(uint64_t bytes) __attribute__((weak));
 namespace T292 {
 #ifdef T292_PC_BANK
 inline std::function<void(bool)> bank;
@@ -32,6 +34,7 @@ inline uint64_t Budget() {
         std::fprintf(stderr, "T292_BUDGET heap=%llu soft=%llu vma_limit=%llu gc=%d\n",
                      (unsigned long long)heap, (unsigned long long)budget,
                      3200ull * 1024 * 1024, T292_BUFFER_GC);
+        if (t305_budget_register) t305_budget_register(budget);
         return budget;
     }();
     return result;
@@ -47,5 +50,8 @@ inline void Touch(const void* buffer, uint64_t tick) { last_use[buffer] = tick; 
 inline bool Old(const void* buffer, uint64_t tick) {
     const auto it = last_use.find(buffer);
     return it != last_use.end() && it->second < tick;
+}
+inline void RecordEvicted(uint64_t bytes) {
+    if (bytes && t305_gc_record_evicted) t305_gc_record_evicted(bytes);
 }
 }

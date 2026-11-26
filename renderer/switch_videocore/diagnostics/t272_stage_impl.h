@@ -16,6 +16,7 @@ extern "C" int t272_mark(const char* stage,const char* reason,uintptr_t schedule
  return error?-error:0;
 }
 extern "C" void t272_init(){
+ if(t272_fd>=0)return;
  char path[512];if(lift_session_path(path,sizeof path,"sdmc:/me1/t272-stages.log"))t272_fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
  if(t272_fd<0)(void)lift_session_failure("t272_trace","open",-errno,0,-1,0);
  (void)t272_mark("begin","diagnostic_only",0,0,0,0);

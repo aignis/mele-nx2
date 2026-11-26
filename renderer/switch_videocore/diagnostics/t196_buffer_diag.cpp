@@ -19,6 +19,10 @@ static constexpr uint32_t CurrentProcessHandle = 0xffff8001u;
 namespace {
 int trace_fd = -1;
 std::atomic<uint64_t> sequence{}, active{}, pending{}, destroyed{};
+std::atomic<uint64_t> gc_evicted_bytes{}, effective_budget_bytes{};
+std::atomic<void*> vma_allocator_handle{nullptr};
+std::atomic<uint64_t(*)(void*)> vma_block_bytes_fn{nullptr};
+std::atomic<unsigned> trace_init_lock{0};
 thread_local uint64_t request{}, request_size{}, driver_calls{};
 PFN_vkAllocateMemory allocate_real;
 // One bounded unbuffered record per event. No heap, VMA query or logger mutex.
@@ -46,14 +50,18 @@ VKAPI_ATTR VkResult VKAPI_CALL allocate_trace(VkDevice device,const VkMemoryAllo
 }
 extern "C" void t272_init();
 extern "C" void t196_init() {
+ while(trace_init_lock.exchange(1,std::memory_order_acquire)) {}
  t272_init();
- char path[512]; if(lift_session_path(path,sizeof path,"sdmc:/me1/t8-buffer.log"))
-  trace_fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
  if(trace_fd<0) {
-  (void)lift_session_failure("buffer_trace","open",-errno,0,-1,0);
-  return;
+  char path[512]; if(lift_session_path(path,sizeof path,"sdmc:/me1/t8-buffer.log"))
+   trace_fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
+  if(trace_fd<0) {
+   (void)lift_session_failure("buffer_trace","open",-errno,0,-1,0);
+  } else {
+   record("begin","scope=buffer_cache known_gpu_tick_is_cached=1 counters_exclude_shutdown_teardown=1",true);
+  }
  }
- record("begin","scope=buffer_cache known_gpu_tick_is_cached=1 counters_exclude_shutdown_teardown=1",true);
+ trace_init_lock.store(0,std::memory_order_release);
 }
 extern "C" PFN_vkAllocateMemory t196_wrap_allocate(PFN_vkAllocateMemory real) {
  allocate_real=real; return real ? allocate_trace : nullptr;
@@ -131,17 +139,36 @@ void T249::t249_record(const T249::Report& r) {
 
 #include "t272_stage_impl.h"
 
+extern "C" void t305_gc_record_evicted(uint64_t bytes) {
+ gc_evicted_bytes.fetch_add(bytes,std::memory_order_relaxed);
+}
+extern "C" void t305_budget_register(uint64_t budget) {
+ effective_budget_bytes.store(budget,std::memory_order_relaxed);
+}
+extern "C" void t305_vma_register(void* allocator, uint64_t(*query_fn)(void*)) {
+ vma_block_bytes_fn.store(query_fn,std::memory_order_release);
+ vma_allocator_handle.store(allocator,std::memory_order_release);
+}
+
 // One low-rate sample, called by the existing runtime sampler, outside allocation paths.
 extern "C" void t290_memory_sample(uint64_t tick_ms) {
+ if(trace_fd<0 && lift_session_directory()) t196_init();
  uint64_t total=0,used=0; uint32_t tr=~0u,ur=~0u;
 #ifdef __SWITCH__
  tr=svcGetInfo(&total,ProcessTotalMemory,CurrentProcessHandle,0);
  ur=svcGetInfo(&used,ProcessUsedMemory,CurrentProcessHandle,0);
 #endif
  auto driver=T198::Capture();
- char fields[640];snprintf(fields,sizeof fields,
- "tick_ms=%llu process_total_rc=%u process_used_rc=%u process_available_valid=%u process_total=%llu process_used=%llu process_available=%llu driver_live=%llu driver_peak=%llu returned_to_driver=%llu tracking_errors=%llu",
+ uint64_t vma_block_bytes=0; unsigned vma_valid=0;
+ void* alloc=vma_allocator_handle.load(std::memory_order_acquire);
+ auto fn=vma_block_bytes_fn.load(std::memory_order_acquire);
+ if(alloc && fn) { vma_block_bytes=fn(alloc); vma_valid=1; }
+ uint64_t budget=effective_budget_bytes.load(std::memory_order_relaxed);
+ uint64_t evicted=gc_evicted_bytes.load(std::memory_order_relaxed);
+ char fields[896];snprintf(fields,sizeof fields,
+ "tick_ms=%llu process_total_rc=%u process_used_rc=%u process_available_valid=%u process_total=%llu process_used=%llu process_available=%llu driver_live=%llu driver_peak=%llu returned_to_driver=%llu tracking_errors=%llu vma_block_bytes_valid=%u vma_block_bytes=%llu effective_budget_bytes=%llu gc_evicted_bytes=%llu",
  (unsigned long long)tick_ms,tr,ur,unsigned(!tr&&!ur&&total>=used),(unsigned long long)total,(unsigned long long)used,(unsigned long long)(!tr&&!ur&&total>=used?total-used:0),
- (unsigned long long)driver.live,(unsigned long long)driver.peak,(unsigned long long)driver.returned,(unsigned long long)driver.errors);
+ (unsigned long long)driver.live,(unsigned long long)driver.peak,(unsigned long long)driver.returned,(unsigned long long)driver.errors,
+ vma_valid,(unsigned long long)vma_block_bytes,(unsigned long long)budget,(unsigned long long)evicted);
  record("memory_sample",fields,true);
 }

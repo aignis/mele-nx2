@@ -40,9 +40,13 @@ static void number(Writer &w, const char *key, uint64_t value) {
 static void write_all(const char *p,size_t n) { unsigned attempts=0; while(n && attempts++ < 512) { ssize_t k=write(fd,p,n); if(k<0 && errno==EINTR) continue; if(k<=0) break; p+=k;n-=(size_t)k; } }
 static void sync_dump() { for(unsigned i=0;i<16;i++) { if(fsync(fd)==0 || errno!=EINTR) break; } }
 static bool copy_id(char out[33],const char *in) { if(!in)return false; for(unsigned i=0;i<32;i++) { char c=in[i]; if(!((c>='0' && c<='9')||(c>='a' && c<='f')))return false; out[i]=c; } if(in[32])return false; out[32]=0; return true; }
+static uint64_t t305_vma_block_bytes_cb(void* a) {
+ VmaTotalStatistics s{}; vmaCalculateStatistics(static_cast<VmaAllocator>(a),&s);
+ return s.total.statistics.blockBytes;
+}
 extern "C" void t8_oom_init(VmaAllocator allocator,VkDevice device,int ext,VmaAllocatorCreateFlags flags,PFN_vkGetDeviceBufferMemoryRequirements query) {
  t196_init();
- fd=-1; owner=allocator; dev=device; ext_budget=ext!=0; allocator_budget=(flags & VMA_ALLOCATOR_CREATE_EXT_MEMORY_BUDGET_BIT)!=0; requirements=query;
+ fd=-1; owner=allocator; t305_vma_register(allocator,t305_vma_block_bytes_cb); dev=device; ext_budget=ext!=0; allocator_budget=(flags & VMA_ALLOCATOR_CREATE_EXT_MEMORY_BUDGET_BIT)!=0; requirements=query;
  if(!copy_id(build_id,lift_session_build()) || !copy_id(run_id,lift_session_run())) return;
  tick_freq=oom_tick_freq();
  const VkPhysicalDeviceProperties *properties=nullptr; vmaGetPhysicalDeviceProperties(allocator,&properties);
