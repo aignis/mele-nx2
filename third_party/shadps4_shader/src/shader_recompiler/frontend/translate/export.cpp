@@ -49,14 +49,14 @@ static u32 MaskFromExportFormat(u8 mask, AmdGpu::ShaderExportFormat export_forma
 
 void Translator::ExportRenderTarget(const GcnInst& inst) {
     const auto& exp = inst.control.exp;
-    const IR::Attribute mrt{exp.target};
+    const u32 slot = exp.target - static_cast<u32>(IR::Attribute::RenderTarget0);
+    const bool src1 = runtime_info.hw.fs.dual_source_blending && slot == 1;
+    const u32 cb = runtime_info.hw.fs.mrt_remap[src1 ? 0 : slot];
+    if (cb >= 8) return;
+    const auto mrt = static_cast<IR::Attribute>(
+        static_cast<u32>(IR::Attribute::RenderTarget0) + (src1 ? 1 : cb));
+    const u32 color_buffer_idx = cb;
     info.mrt_mask |= 1u << static_cast<u8>(mrt);
-
-    // Dual source blending uses MRT1 for exporting src1
-    u32 color_buffer_idx = static_cast<u32>(mrt) - static_cast<u32>(IR::Attribute::RenderTarget0);
-    if (runtime_info.hw.fs.dual_source_blending && mrt == IR::Attribute::RenderTarget1) {
-        color_buffer_idx = 0;
-    }
 
     const auto color_buffer = runtime_info.hw.fs.color_buffers[color_buffer_idx];
     if (color_buffer.export_format == AmdGpu::ShaderExportFormat::Zero || exp.en == 0) {

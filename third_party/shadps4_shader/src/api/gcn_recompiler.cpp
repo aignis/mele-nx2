@@ -183,6 +183,7 @@ bool ToRuntimeInfo(const gcn_runtime_info& c, RuntimeInfo& r, std::vector<u32>* 
             f.inputs[i].default_value = c.fs.inputs[i].default_value & 3;
         }
         for (u32 i = 0; i < MaxColorBuffers; i++) {
+            f.mrt_remap[i] = c.fs.mrt_remap[i];
             const auto& s = c.fs.color_buffers[i];
             auto& d = f.color_buffers[i];
             d.data_format = static_cast<AmdGpu::DataFormat>(s.data_format);
@@ -507,10 +508,14 @@ GCN_API bool gcn_runtime_info_from_regs(const uint32_t* regs_raw, size_t num_reg
             f.inputs[i].is_flat = u8(in.flat_shade);
             f.inputs[i].default_value = u8(in.default_value);
         }
+        const auto remap = Shader::BuildMrtRemap(regs);
+        std::copy(remap.begin(), remap.end(), f.mrt_remap);
         // Colour buffers: first pass of PipelineCache::RefreshGraphicsKey.
         const bool skip_cb =
             regs.color_control.mode == AmdGpu::ColorControl::OperationMode::Disable;
-        for (u32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS && !skip_cb; ++cb) {
+        for (u32 slot = 0; slot < 8 && !skip_cb; ++slot) {
+            const u32 cb = f.mrt_remap[slot];
+            if (cb >= 8) continue;
             const auto& col_buf = regs.color_buffers[cb];
             if (!col_buf || !regs.color_target_mask.GetMask(cb)) {
                 continue;
@@ -519,7 +524,7 @@ GCN_API bool gcn_runtime_info_from_regs(const uint32_t* regs_raw, size_t num_reg
             d.data_format = u8(col_buf.GetDataFmt());
             d.num_format = u8(col_buf.GetNumberFmt());
             d.num_conversion = u8(col_buf.GetNumberConversion());
-            d.export_format = u8(regs.color_export_format.GetFormat(cb));
+            d.export_format = u8(regs.color_export_format.GetFormat(slot));
             const auto swz = col_buf.Swizzle();
             d.swizzle[0] = u8(swz.r);
             d.swizzle[1] = u8(swz.g);
