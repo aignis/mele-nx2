@@ -1,0 +1,302 @@
+{
+  "combined-female": {
+    "stencil_before_draw35": {
+      "0": 2073600
+    },
+    "rgb_zero": 312659,
+    "rgb_mean": 15.593502925668725,
+    "present1_equals_present0": true,
+    "present2_rgb64": true,
+    "draw0_7": [
+      {
+        "file": "draw-0000-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0000-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0001-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0001-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0002-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0002-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0003-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0003-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0004-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0004-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0005-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0005-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0006-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0006-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0007-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0007-stencil.bin",
+        "same": true
+      }
+    ]
+  },
+  "combined-male": {
+    "stencil_before_draw35": {
+      "0": 2073600
+    },
+    "rgb_zero": 342765,
+    "rgb_mean": 15.229476594650206,
+    "present1_equals_present0": true,
+    "present2_rgb64": true,
+    "draw0_7": [
+      {
+        "file": "draw-0000-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0000-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0001-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0001-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0002-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0002-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0003-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0003-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0004-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0004-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0005-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0005-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0006-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0006-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0007-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0007-stencil.bin",
+        "same": true
+      }
+    ]
+  },
+  "pure-female": {
+    "stencil_before_draw35": {
+      "0": 2073600
+    },
+    "rgb_zero": 316133,
+    "rgb_mean": 15.561458172582304,
+    "present1_equals_present0": true,
+    "present2_rgb64": true,
+    "draw0_7": [
+      {
+        "file": "draw-0000-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0000-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0001-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0001-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0002-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0002-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0003-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0003-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0004-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0004-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0005-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0005-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0006-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0006-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0007-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0007-stencil.bin",
+        "same": true
+      }
+    ]
+  },
+  "pure-male": {
+    "stencil_before_draw35": {
+      "0": 2073600
+    },
+    "rgb_zero": 346732,
+    "rgb_mean": 15.191994598765431,
+    "present1_equals_present0": true,
+    "present2_rgb64": true,
+    "draw0_7": [
+      {
+        "file": "draw-0000-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0000-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0001-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0001-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0002-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0002-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0003-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0003-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0004-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0004-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0005-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0005-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0006-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0006-stencil.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0007-depth.bin",
+        "same": true
+      },
+      {
+        "file": "draw-0007-stencil.bin",
+        "same": true
+      }
+    ]
+  }
+}
