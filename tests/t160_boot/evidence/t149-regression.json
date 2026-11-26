@@ -1,0 +1,28 @@
+[
+  {
+    "arch": "native",
+    "status": "PASS",
+    "runs": [
+      "/home/icasula/e1-t160-final-regression/native/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022",
+      "/home/icasula/e1-t160-final-regression/native/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023",
+      "/home/icasula/e1-t160-final-regression/native/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000024"
+    ],
+    "same_entropy": true,
+    "normal_runs": 2,
+    "fatal": "SIGABRT after Vulkan failure persisted, actual ring/flush/profile/sample and OOM locks held; diagnostics off",
+    "binary_sha256": "bb1fbe9aeb02176be2ba5f6ef60647103ae593cdcc990aaff5b141bf5a694fef"
+  },
+  {
+    "arch": "aarch64",
+    "status": "PASS",
+    "runs": [
+      "/home/icasula/e1-t160-final-regression/aarch64/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022",
+      "/home/icasula/e1-t160-final-regression/aarch64/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023",
+      "/home/icasula/e1-t160-final-regression/aarch64/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000024"
+    ],
+    "same_entropy": true,
+    "normal_runs": 2,
+    "fatal": "SIGABRT after Vulkan failure persisted, actual ring/flush/profile/sample and OOM locks held; diagnostics off",
+    "binary_sha256": "4418646425d9d8a851a7f2ace10ab8e08b94cffe65e0c4bf6608c1ecc8414a5a"
+  }
+]

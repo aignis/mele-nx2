@@ -1,0 +1,135 @@
+{
+  "scope": "Extracted exact production method; Linux filesystem and Switch stubs; not Horizon",
+  "results": [
+    {
+      "arch": "native",
+      "status": "PASS",
+      "cases": [
+        {
+          "result": 0,
+          "size": 4096,
+          "returncode": 0,
+          "observed": {
+            "result": "0",
+            "size": "4096",
+            "buffer_usage": "51",
+            "buffer_flags": "0",
+            "memory_usage": "8",
+            "allocation_flags": "0",
+            "required_flags": "0",
+            "preferred_flags": "0",
+            "requested_memory_type_bits": "0",
+            "pool_present": "0"
+          },
+          "session": "/home/icasula/e1-t175-test-c/native/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022"
+        },
+        {
+          "result": -2,
+          "size": 20955136,
+          "returncode": -6,
+          "observed": {
+            "result": "-2",
+            "size": "20955136",
+            "buffer_usage": "51",
+            "buffer_flags": "0",
+            "memory_usage": "8",
+            "allocation_flags": "0",
+            "required_flags": "0",
+            "preferred_flags": "0",
+            "requested_memory_type_bits": "0",
+            "pool_present": "0"
+          },
+          "session": "/home/icasula/e1-t175-test-c/native/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023"
+        },
+        {
+          "result": -1,
+          "size": 4294963200,
+          "returncode": -6,
+          "observed": {
+            "result": "-1",
+            "size": "4294963200",
+            "buffer_usage": "51",
+            "buffer_flags": "0",
+            "memory_usage": "8",
+            "allocation_flags": "0",
+            "required_flags": "0",
+            "preferred_flags": "0",
+            "requested_memory_type_bits": "0",
+            "pool_present": "0"
+          },
+          "session": "/home/icasula/e1-t175-test-c/native/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000024"
+        }
+      ]
+    },
+    {
+      "arch": "aarch64",
+      "status": "PASS",
+      "cases": [
+        {
+          "result": 0,
+          "size": 4096,
+          "returncode": 0,
+          "observed": {
+            "result": "0",
+            "size": "4096",
+            "buffer_usage": "51",
+            "buffer_flags": "0",
+            "memory_usage": "8",
+            "allocation_flags": "0",
+            "required_flags": "0",
+            "preferred_flags": "0",
+            "requested_memory_type_bits": "0",
+            "pool_present": "0"
+          },
+          "session": "/home/icasula/e1-t175-test-c/aarch64/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000022"
+        },
+        {
+          "result": -2,
+          "size": 20955136,
+          "returncode": -6,
+          "observed": {
+            "result": "-2",
+            "size": "20955136",
+            "buffer_usage": "51",
+            "buffer_flags": "0",
+            "memory_usage": "8",
+            "allocation_flags": "0",
+            "required_flags": "0",
+            "preferred_flags": "0",
+            "requested_memory_type_bits": "0",
+            "pool_present": "0"
+          },
+          "session": "/home/icasula/e1-t175-test-c/aarch64/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000023"
+        },
+        {
+          "result": -1,
+          "size": 4294963200,
+          "returncode": -6,
+          "observed": {
+            "result": "-1",
+            "size": "4294963200",
+            "buffer_usage": "51",
+            "buffer_flags": "0",
+            "memory_usage": "8",
+            "allocation_flags": "0",
+            "required_flags": "0",
+            "preferred_flags": "0",
+            "requested_memory_type_bits": "0",
+            "pool_present": "0"
+          },
+          "session": "/home/icasula/e1-t175-test-c/aarch64/sdmc:/me1/runs/0123456789abcdef0123456789abcdef/00000000000000110000000000000024"
+        }
+      ]
+    }
+  ],
+  "sdk_objects": [
+    {
+      "path": "/home/icasula/e1-t175-test-c/tile_manager-sdk.o",
+      "sha256": "52b65e0fedc3e7e7956736f49379b1dca6ad81b0cc2710bbd0ca5ba1d4382710"
+    },
+    {
+      "path": "/home/icasula/e1-t175-test-c/lift_session-sdk.o",
+      "sha256": "b418d212a809394ea04c379634fec717848d7ce4ef53f6b092f7d68218ec7d55"
+    }
+  ]
+}

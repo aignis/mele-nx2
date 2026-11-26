@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "SDK production main, Linux filesystem fixture; not Horizon",
+  "same_production_sources": [
+    {
+      "file": "runtime/switch/source/lift_nro_io.c",
+      "sha256": "3d7c1f1753c97f24f61aa3272b54eef1f28f5c64215ca60efc9d3ef74c9994b0",
+      "equal_to_T160": true
+    },
+    {
+      "file": "runtime/switch/source/lift_session.c",
+      "sha256": "3b22db454e09758d0469edc3ab098c0c924ccdf707e9fdc450ba5f023634e9ec",
+      "equal_to_T160": true
+    },
+    {
+      "file": "runtime/switch/source/lift_session.h",
+      "sha256": "937c5450ec7469da0c5436b13387c990b760996fe409fc360f37a0c9bc944b33",
+      "equal_to_T160": true
+    },
+    {
+      "file": "runtime/switch/source/runtime_lift.c",
+      "sha256": "6415206933f087d363d63bf591367fc53d4b12ef086e21a3f0117ced3a22a611",
+      "equal_to_T160": true
+    },
+    {
+      "file": "runtime/switch/source/lift_log_paths.c",
+      "sha256": "c0f9864c17bc3d06d2268706692cc1257ba3850b1c676d9cfc228312518b3b2e",
+      "equal_to_T160": true
+    }
+  ],
+  "cases": 9,
+  "normal_starts": 2,
+  "injected_failures": 7,
+  "identity_note": "Build identity and target filename differ intentionally; Horizon pending",
+  "codegen_note": "Production source is exact. T160 SDK check objects use -fdata-sections; normal NRO build does not, so relocatable executable bytes/layout differ. Fixture result is source-level entry-path evidence, not byte-identical execution of final NRO or Horizon."
+}

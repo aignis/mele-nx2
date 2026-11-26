@@ -1,0 +1,4 @@
+[
+  "runtime/switch/source/lift_session.c",
+  "runtime/switch/source/lift_session.h"
+]

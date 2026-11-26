@@ -1,0 +1,4 @@
+NEGATIVE_REJECTION unknown_object UNKNOWN_OBJECT_OR_MEMBER ('object', '/home/icasula/e1-t22-two-core-evidence/b1/objects/code_000.o', None)
+unknown_object PASS
+NEGATIVE_REJECTION ambiguous_member AMBIGUOUS_PROVENANCE ('member', '/home/icasula/e2-t135-combined/out/t135/libshadps4_videocore_sw2.a', 'spirv_c_interface.o')
+ambiguous_member PASS

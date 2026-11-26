@@ -3,7 +3,8 @@
 #include <stdint.h>
 #include <stddef.h>
 typedef uint32_t Result; typedef uint64_t u64; typedef uint32_t u32;
-typedef struct { int unused; } Thread; typedef struct { int unused; } Mutex;
+typedef struct { int unused; } Thread; typedef int Mutex; typedef int CondVar;
+int mutexTryLock(Mutex *); void condvarInit(CondVar*); Result condvarWaitTimeout(CondVar*,Mutex*,uint64_t); void condvarWakeOne(CondVar*);void condvarWakeAll(CondVar*);
 void mutexInit(Mutex *); void mutexLock(Mutex *); void mutexUnlock(Mutex *); uint32_t appletGetFocusState(void);
 #define R_FAILED(x) ((x)!=0)
 #define R_SUCCEEDED(x) ((x)==0)

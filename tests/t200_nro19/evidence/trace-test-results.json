@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "no-driver-call",
+    "abort": true,
+    "persisted": "/home/icasula/e2-t200-nro19/out/t200/trace-test/no-driver-call/141739c485f29545261988d3dfaafb9c/00000000000000010000000000000002/t8-buffer.log",
+    "records": 7
+  },
+  {
+    "mode": "driver-oom",
+    "abort": true,
+    "persisted": "/home/icasula/e2-t200-nro19/out/t200/trace-test/driver-oom/141739c485f29545261988d3dfaafb9c/00000000000000010000000000000002/t8-buffer.log",
+    "records": 8
+  }
+]

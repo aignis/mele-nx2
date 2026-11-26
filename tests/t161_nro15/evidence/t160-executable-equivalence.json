@@ -1,0 +1,82 @@
+[
+  {
+    "object": "runtime_lift.o",
+    "reference": "/home/icasula/e1-t160-final-entry/main.o",
+    "executable_sections_equal": false,
+    "differing_sections": [
+      ".text.runtime_thread",
+      ".text.me1_swkbd_poll",
+      ".text.nro_pad_sampler",
+      ".text.me1_swkbd_close",
+      ".text.startup.main",
+      ".text.name_keyboard_accept",
+      ".text.me1_swkbd_open"
+    ]
+  },
+  {
+    "object": "lift_nro_io.o",
+    "reference": "/home/icasula/e1-t160-final-entry/lift_nro_io-sdk.o",
+    "executable_sections_equal": false,
+    "differing_sections": [
+      ".text.nolog_crumb",
+      ".text.lift_log_fd",
+      ".text.lift_trace",
+      ".text.lift_log_early",
+      ".text.lift_diag_toggle",
+      ".text.lift_sampler_stop",
+      ".text.lift_incident_note",
+      ".text.lift_incident_pm4_record",
+      ".text.lift_trace_open",
+      ".text.nro_sh_call",
+      ".text.lift_diag_block",
+      ".text.tee_write",
+      ".text.phase",
+      ".text.tee_error",
+      ".text.lift_log_attach_nxlink",
+      ".text.lift_log_flush",
+      ".text.lift_log_open_sd",
+      ".text.lift_perf_movie_route",
+      ".text.ring_append.part.0",
+      ".text.format_pm4",
+      ".text.lift_incident_dump",
+      ".text.lift_perf_movie_reason",
+      ".text.sampler_main",
+      ".text.lift_sampler_start",
+      ".text.lift_incident_pm4_rearm",
+      ".text.lift_perf_worker_mark",
+      ".text.lift_perf_pm4_sample",
+      ".text.lift_incident_backoff",
+      ".text.lift_fios_selfcheck",
+      ".text.lift_perf_dump"
+    ]
+  },
+  {
+    "object": "lift_session.o",
+    "reference": "/home/icasula/e1-t160-final-entry/lift_session-sdk.o",
+    "executable_sections_equal": false,
+    "differing_sections": [
+      ".text.session_line",
+      ".text.lift_session_start",
+      ".text.lift_session_failure",
+      ".text.lift_profile_sample",
+      ".text.lift_session_build",
+      ".text.lift_profile_write_failed",
+      ".text.lift_profile_register",
+      ".text.lift_session_directory",
+      ".text.lift_session_reserve",
+      ".text.lift_session_attach_path",
+      ".text.lift_session_path",
+      ".text.lift_session_end",
+      ".text.lift_session_phase",
+      ".text.session_path_line.constprop.0",
+      ".text.telemetry_error",
+      ".text.lift_session_append_profile",
+      ".text.lift_session_append_audio",
+      ".text.session_write_all",
+      ".text.telemetry_write",
+      ".text.lift_session_mark",
+      ".text.lift_session_boot_trace",
+      ".text.lift_session_run"
+    ]
+  }
+]

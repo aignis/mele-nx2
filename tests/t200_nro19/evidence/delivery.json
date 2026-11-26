@@ -1,0 +1,35 @@
+{
+  "task": "T200",
+  "composition_task": "T200",
+  "status": "READY_FOR_FTP",
+  "target": "19-ME1-18-buffer-memory-reference",
+  "branch": "e2/t200-nro19",
+  "base": "f5e12abc7eff12d49e448d872f2f0caa66a77944",
+  "composition18": "141739c485f29545261988d3dfaafb9ce1d4dd9c",
+  "scratch_source": "f0ca4ba93f8d72e1968a6922a5378a35e05a3e24",
+  "cache_source": "86aa287d89aa8b2e0e933dba29b34210d2f7ffad",
+  "memory_source": "a2419784d5660d8db5d7f85b4f260ac76db2f7cc",
+  "build_id": "925f1b55c37b45eb9f3afded4ebe4031",
+  "nro": {
+    "path": "/home/icasula/e2-t200-nro19/dist/19-ME1-18-buffer-memory-reference.nro",
+    "bytes": 182026296,
+    "sha256": "ab1a6b0547990adbb3fc26eeaa1289d21c95e9b3be84e313b91effac7ec9b8d2"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t200-nro19/runtime/switch/build-19-ME1-18-buffer-memory-reference/19-ME1-18-buffer-memory-reference-nx2.elf",
+    "sha256": "36dbe3c48fb146c5d5bb2e103ccf31bd623fd7dd9170ec86b68671736a8076e1"
+  },
+  "gates": {
+    "check_nro": "PASS",
+    "isa": "PASS:0 prohibited;25 inherited observations match14",
+    "instrumented_scratch_call": "PASS",
+    "cache_link": "PASS",
+    "memory_fusion_allocation": "PASS",
+    "gc_preventive": "EXPERIMENTAL_NOT_ENABLED_IN_THIS_REFERENCE",
+    "brief_test": "Reuse T175 native/AArch64 exact-method fixtures: success and two failure cases; output/source hashes match; Horizon pending"
+  },
+  "horizon": "PENDING",
+  "ftp": "PENDING E4",
+  "seeds": "Not requested",
+  "renderer_library_sha256": "04aa67bcc77f4a2db549291b17d43d5202337358a877f08d4d04f1188a746265"
+}

@@ -1,0 +1,11 @@
+lift_nro_io.c
+/home/icasula/e2-t135-combined/runtime/switch/source/lift_nro_io.c:761:13: warning: 'trace_write_tail' defined but not used [-Wunused-function]
+  761 | static void trace_write_tail(const LiftTraceRecord *record, void *context) {
+      |             ^~~~~~~~~~~~~~~~
+/home/icasula/e2-t135-combined/runtime/switch/source/lift_nro_io.c:704:13: warning: 'trace_write_full' defined but not used [-Wunused-function]
+  704 | static void trace_write_full(uint64_t seq, const char *line, size_t len, void *context) {
+      |             ^~~~~~~~~~~~~~~~
+T22_TWO_CORE_CORPUS_PASS 466 exact Switch objects
+linking 13-ME1-09-multicore-graphics.elf
+libgcc: patched 5 guarded SME/GCS instructions
+built ... 13-ME1-09-multicore-graphics.nro

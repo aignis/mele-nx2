@@ -92,7 +92,13 @@ static void audio_cleanup(void) {
 }
 int lift_audio_open(void) {
     int expected=0;
-    if(!__atomic_compare_exchange_n(&state,&expected,2,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE)) return expected==1;
+    if(!__atomic_compare_exchange_n(&state,&expected,2,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE)) {
+        /* Another opener is initializing: wait for its final state (caller holds no runtime
+         * lock, see lift_hle_io audio actions) so this port never reports a device that is
+         * not running yet. */
+        while(expected==2){pause_producer();expected=__atomic_load_n(&state,__ATOMIC_ACQUIRE);}
+        return expected==1;
+    }
     lift_audio_diag_state(2);
     Result rc=audoutInitialize();report_rc("initialize",rc);
     if(R_FAILED(rc)) goto unavailable;
@@ -107,11 +113,15 @@ int lift_audio_open(void) {
     rc=audoutStartAudioOut();report_rc("start",rc);if(R_FAILED(rc)) goto free_buffers;
     rc=threadCreate(&worker,audio_worker,NULL,NULL,0x40000,0x2c,-2);report_rc("thread_create",rc);
     if(R_FAILED(rc)) goto stop_service;
-    lift_audio_diag_state(1);__atomic_store_n(&state,1,__ATOMIC_RELEASE);
     rc=threadStart(&worker);report_rc("thread_start",rc);
     if(R_FAILED(rc)) {threadClose(&worker);goto stop_service;}
     __atomic_store_n(&worker_live,1,__ATOMIC_RELEASE);
-    atexit(audio_cleanup);return 1;
+    atexit(audio_cleanup);
+    /* Publish running only once the worker exists; a worker that already failed (-1) wins. */
+    expected=2;
+    int ready=__atomic_compare_exchange_n(&state,&expected,1,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE);
+    lift_audio_diag_state(ready?1:-1);
+    return ready;
 stop_service:
     lift_audio_diag_state(-1);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);report_rc("stop",audoutStopAudioOut());
 free_buffers:

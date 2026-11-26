@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_commit": "f0ca4ba93f8d72e1968a6922a5378a35e05a3e24",
+  "identical_generated_output": "544b85dd2b29f6078c57cbff29a13244a13c49d407cb410eaebeda2b7abd6122",
+  "identical_session_source": true,
+  "scope": "Extracted exact production method; Linux filesystem and Switch stubs; not Horizon",
+  "fixtures": [
+    {
+      "arch": "native",
+      "status": "PASS",
+      "cases": 3
+    },
+    {
+      "arch": "aarch64",
+      "status": "PASS",
+      "cases": 3
+    }
+  ]
+}

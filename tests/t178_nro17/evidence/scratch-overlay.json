@@ -1,0 +1,14 @@
+{
+  "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/texture_cache/tile_manager.cpp",
+  "input_sha256": "0cdfb1078a142024a3949962c8094e73753be07fca0d4e6def2e951783c52914",
+  "output": "/home/icasula/e2-t176-nro17/out/t176/scratch-overlay/src/video_core/texture_cache/tile_manager.cpp",
+  "output_sha256": "544b85dd2b29f6078c57cbff29a13244a13c49d407cb410eaebeda2b7abd6122",
+  "failure_records": 1,
+  "phase": "tile_scratch",
+  "operation": "vmaCreateBuffer",
+  "rebuild": [
+    "lift_session.o",
+    "tile_manager.cpp.o"
+  ],
+  "scope": "No VMA queries or optional OOM logger on failure; request fields only; selected memory type unavailable."
+}

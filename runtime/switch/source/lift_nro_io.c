@@ -13,7 +13,9 @@
  *  lift_sampler_*  : an OS thread that every second prints blocks/HLE/switch deltas per guest
  *                    thread so a freeze is visible (blocks_delta=0) without a debugger. */
 #include <switch.h>
+#include "lift_sync.h"
 #include <stdint.h>
+#include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -24,6 +26,7 @@
 #include "lift_trace_stats.h"
 #include "lift_diag.h"
 #include "lift_session.h"
+#include "lift_sync.h"
 #ifdef ME1_AUDIO
 extern void lift_audio_session_sample(uint64_t ms, int final);
 #endif
@@ -123,24 +126,11 @@ static ssize_t tee_error(struct _reent *r, void *fd, const char *p, size_t n) {
  * probe_mark, which works in userAppInit: libounce already has sdmc: mounted before main), and
  * mirror it to svcOutputDebugString.  Returns 1 if the SD write worked. */
 static int write_partial(const char *tag, int error) {
-    if (!error && !lift_diag_enabled()) return 0;
-#ifdef LIFT_GFX
-    flush_lock();
-    if (!error && !lift_diag_enabled()) { flush_unlock(); return 0; }
-#endif
-    if (error) fprintf(stderr, "%s\n", tag);
-    else svcOutputDebugString(tag, strlen(tag));
-    FILE *f = fopen("sdmc:/" LIFT_STR(LIFT_NAME) ".partial", "a");
-    int ok = 0;
-    if (f) {
-        ok = fprintf(f, "%s\n", tag) >= 0;
-        if (fflush(f) != 0) ok = 0;
-        if (fclose(f) != 0) ok = 0;
-    }
-#ifdef LIFT_GFX
-    flush_unlock();
-#endif
-    return ok;
+    if(!error && !lift_diag_enabled())return 0;
+    /* No ring/flush mutex, stdio or pathname lookup on the fatal path. */
+    svcOutputDebugString(tag,strlen(tag));
+    if(error)(void)lift_session_failure("runtime","partial_error",INT64_MIN,0,-1,0);
+    return lift_session_mark(tag);
 }
 
 int lift_early_mark(const char *tag) { return write_partial(tag, 0); }
@@ -483,25 +473,33 @@ void lift_perf_dump(void) {
 }
 #endif
 
+void lift_boot_debug(const char *text, size_t size) { svcOutputDebugString(text,size); }
+
 /* SD first (works without a PC).  sdmc: is normally mounted by libounce before main, so a failing
  * fsdevMountSdmc must NOT be treated as fatal: open first, mount only if the open fails, and fall
  * back to /switch/ in case the root is the problem.  Failures are reported with errno / Result. */
 void lift_log_open_sd(const char *path) {
     static int session_attempted;
     if (!__atomic_exchange_n(&session_attempted,1,__ATOMIC_ACQ_REL)) {
+        lift_session_boot_trace("sd.entropy.enter",0,0,path);
         uint64_t a=randomGet64(), b=randomGet64();
-        if (!lift_session_start("sdmc:/" LIFT_STR(LIFT_NAME) ".partial",LIFT_BUILD_ID,a,b)) {
-            (void)fsdevMountSdmc();
-            if (!lift_session_start("sdmc:/" LIFT_STR(LIFT_NAME) ".partial",LIFT_BUILD_ID,a,b))
-                svcOutputDebugString("LIFT_SESSION_BEGIN_FAILED",25);
+        lift_session_boot_trace("sd.reserve.enter",0,0,path);
+        if (!lift_session_reserve("sdmc:/me1/runs",LIFT_BUILD_ID,a,b)) {
+            int saved=errno;lift_session_boot_trace("sd.reserve.failed",0,saved,path);
+            Result mount_rc=fsdevMountSdmc();
+            lift_session_boot_trace("sd.mount",mount_rc,0,path);
+            if (!lift_session_reserve("sdmc:/me1/runs",LIFT_BUILD_ID,a,b))
+                {svcOutputDebugString("LIFT_SESSION_BEGIN_FAILED",25);abort();}
         }
 #ifdef LIFT_VIDEOCORE
-        if (!lift_session_attach_path("sdmc:/me1/t8-upstream.log"))
-            svcOutputDebugString("LIFT_SESSION_UPSTREAM_FAILED",28);
+        if (!lift_session_attach_path("sdmc:/me1/t8-telemetry.log"))
+            svcOutputDebugString("LIFT_SESSION_TELEMETRY_FAILED",sizeof("LIFT_SESSION_TELEMETRY_FAILED")-1);
 #endif
     }
     if (!lift_diag_enabled()) return;
-    char m[96];
+    char m[96], resolved[512];
+    if(!lift_session_path(resolved,sizeof resolved,path))return;
+    path=resolved;
     int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_APPEND, 0666);
     if (fd < 0) {
         int e = errno;
@@ -509,12 +507,6 @@ void lift_log_open_sd(const char *path) {
         snprintf(m, sizeof m, "LIFT_SD_OPEN_FAIL errno=%d mount_rc=0x%x", e, (unsigned)rc);
         lift_early_mark(m);
         fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_APPEND, 0666);
-    }
-    if (fd < 0) {
-        int e = errno;
-        snprintf(m, sizeof m, "LIFT_SD_OPEN_FAIL2 errno=%d, trying sdmc:/switch/", e);
-        lift_early_mark(m);
-        fd = open("sdmc:/switch/" LIFT_STR(LIFT_NAME) ".log", O_WRONLY | O_CREAT | O_TRUNC | O_APPEND, 0666);
     }
     if (fd >= 0) { ring_lock(); g_sd_fd = fd; ring_unlock(); lift_session_attach_log(fd); lift_log_flush(); lift_early_mark("LIFT_SD_LOG_OPEN"); }
     else lift_early_mark("LIFT_SD_LOG_FAIL (only .partial + debug string)");
@@ -578,9 +570,10 @@ void lift_gnm_submit_hook(uint64_t n) {
 
 /* ------------------------------------------------------- semihosting -> stdio */
 extern FILE *lift_fopen_rb_nodir(const char *path, int *is_dir);
-static int g_selfcheck;
+static _Thread_local int g_selfcheck;
 #define NRO_MAXF 64
 static FILE *g_files[NRO_MAXF];
+static LiftMutex fd_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_FD);
 static unsigned g_open_logged;
 
 static int64_t alloc_fd(FILE *f) {
@@ -591,7 +584,7 @@ static FILE *get_fd(uint64_t fd) { return (fd > 0 && fd < NRO_MAXF) ? g_files[fd
 
 /* Same contract as the QEMU/host path: op 1 open, 2 close, 6 read (returns bytes NOT read),
  * 0x0a seek, 0x0c length, anything else fails (0x15 command line: no debug switches). */
-int64_t nro_sh_call(uint64_t op, uint64_t *block) {
+static int64_t nro_sh_call_locked(uint64_t op,uint64_t *block) {
     switch (op) {
     case 0x01: {
         const char *path = (const char *)(uintptr_t)block[0];
@@ -637,6 +630,11 @@ int64_t nro_sh_call(uint64_t op, uint64_t *block) {
     }
 }
 
+
+int64_t nro_sh_call(uint64_t op,uint64_t *block) {
+ if(op!=1 && op!=2 && op!=6 && op!=0x0a && op!=0x0c) return -1;
+ lift_mutex_lock(&fd_lock);int64_t ret=nro_sh_call_locked(op,block);lift_mutex_unlock(&fd_lock);return ret;
+}
 
 /* ---------------------------------------------------------------- guest trace (crash breadcrumbs)
  * The default path keeps only the newest 4096 records in RAM and snapshots them every two seconds.
@@ -828,6 +826,9 @@ static uint64_t g_prev[DIAG_SLOTS];
 
 static void sampler_main(void *arg) {
     (void)arg;
+#ifdef LIFT_T73_SIX_CORE
+    { extern void lift_2c0_bind(const char *,int); lift_2c0_bind("sampler",0); }
+#endif
     unsigned sec = 0, same = 0, profile_sec = 0;
     unsigned prev_hle = 0;
     while (__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) {

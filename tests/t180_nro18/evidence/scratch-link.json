@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "symbol": "_ZN9VideoCore11TileManager16GetScratchBufferEj",
+  "call": "lift_session_buffer_failure",
+  "changed_archive_members": [
+    "backend.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+    "src__video_core__cache_storage.cpp.o"
+  ],
+  "inherited_archive_members": 181,
+  "session_object_sha256": "e3e4f6dfa9877a46160a5d5ce1f16f99ffd417d61b667d1748157527a6f7bd5f"
+}

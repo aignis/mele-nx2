@@ -1,0 +1,225 @@
+[
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-D__SWITCH__",
+      "-DLIFT_GFX=1",
+      "-DLIFT_VIDEOCORE",
+      "-DLIFT_NOLOG",
+      "-DME1_FAST_HLE=1",
+      "-DLIFT_NATIVE_2CORE",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_T73_SIX_CORE",
+      "-DME1_AUDIO",
+      "-DLIFT_TRACE_RING=0",
+      "-DLIFT_NAME=diagnostic160",
+      "-I/home/icasula/e1-t160-boot-session/runtime/switch/source",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/portlibs/switch2/include",
+      "-I/home/icasula/e1-t160-boot-session/runtime/bare",
+      "-c",
+      "/home/icasula/e1-t160-boot-session/runtime/switch/source/runtime_lift.c",
+      "-o",
+      "/home/icasula/e1-t160-final-entry/main.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-D__SWITCH__",
+      "-DLIFT_GFX=1",
+      "-DLIFT_VIDEOCORE",
+      "-DLIFT_NOLOG",
+      "-DME1_FAST_HLE=1",
+      "-DLIFT_NATIVE_2CORE",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_T73_SIX_CORE",
+      "-DME1_AUDIO",
+      "-DLIFT_TRACE_RING=0",
+      "-DLIFT_NAME=diagnostic160",
+      "-I/home/icasula/e1-t160-boot-session/runtime/switch/source",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-I/home/icasula/e1-t160-final-entry",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/portlibs/switch2/include",
+      "-I/home/icasula/e1-t160-boot-session/runtime/bare",
+      "-c",
+      "/home/icasula/e1-t160-boot-session/runtime/switch/source/lift_session.c",
+      "-o",
+      "/home/icasula/e1-t160-final-entry/lift_session-sdk.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "-O2",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-D__SWITCH__",
+      "-DLIFT_GFX=1",
+      "-DLIFT_VIDEOCORE",
+      "-DLIFT_NOLOG",
+      "-DME1_FAST_HLE=1",
+      "-DLIFT_NATIVE_2CORE",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_T73_SIX_CORE",
+      "-DME1_AUDIO",
+      "-DLIFT_TRACE_RING=0",
+      "-DLIFT_NAME=diagnostic160",
+      "-I/home/icasula/e1-t160-boot-session/runtime/switch/source",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-I/home/icasula/e1-t160-final-entry",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/portlibs/switch2/include",
+      "-I/home/icasula/e1-t160-boot-session/runtime/bare",
+      "-c",
+      "/home/icasula/e1-t160-boot-session/runtime/switch/source/lift_nro_io.c",
+      "-o",
+      "/home/icasula/e1-t160-final-entry/lift_nro_io-sdk.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-U_FORTIFY_SOURCE",
+      "-D_FORTIFY_SOURCE=0",
+      "-O2",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e1-t160-final-entry",
+      "-I/home/icasula/e1-t160-boot-session/runtime/switch/source",
+      "-I/home/icasula/e1-t160-boot-session/tests/t149_run_logs/include",
+      "-I/home/icasula/e1-t160-boot-session/tests/e2_session/include",
+      "-O2",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-D__SWITCH__",
+      "-DLIFT_GFX=1",
+      "-DLIFT_VIDEOCORE",
+      "-DLIFT_NOLOG",
+      "-DME1_FAST_HLE=1",
+      "-DLIFT_NATIVE_2CORE",
+      "-DLIFT_SYNC_CHECKS",
+      "-DLIFT_T73_SIX_CORE",
+      "-DME1_AUDIO",
+      "-DLIFT_TRACE_RING=0",
+      "-DLIFT_NAME=diagnostic160",
+      "-I/home/icasula/e1-t160-boot-session/runtime/switch/source",
+      "-c",
+      "/home/icasula/e1-t160-boot-session/tests/t160_boot/entry_fixture.c",
+      "-o",
+      "/home/icasula/e1-t160-final-entry/fixture.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-U_FORTIFY_SOURCE",
+      "-D_FORTIFY_SOURCE=0",
+      "-O2",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e1-t160-final-entry",
+      "-I/home/icasula/e1-t160-boot-session/runtime/switch/source",
+      "-I/home/icasula/e1-t160-boot-session/tests/t149_run_logs/include",
+      "-I/home/icasula/e1-t160-boot-session/tests/e2_session/include",
+      "-c",
+      "/home/icasula/e1-t160-final-entry/paths.c",
+      "-o",
+      "/home/icasula/e1-t160-final-entry/paths.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm",
+      "-u",
+      "/home/icasula/e1-t160-final-entry/main.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm",
+      "-u",
+      "/home/icasula/e1-t160-final-entry/fixture.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm",
+      "--defined-only",
+      "/home/icasula/e1-t160-final-entry/fixture.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm",
+      "--defined-only",
+      "/home/icasula/e1-t160-final-entry/main.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm",
+      "--defined-only",
+      "/home/icasula/e1-t160-final-entry/paths.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-c",
+      "/home/icasula/e1-t160-final-entry/uncalled_stubs.S",
+      "-o",
+      "/home/icasula/e1-t160-final-entry/stubs.o"
+    ],
+    "rc": 0
+  },
+  {
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-pthread",
+      "-Wl,--gc-sections",
+      "-Wl,--wrap=open,--wrap=fopen,--wrap=freopen,--wrap=abort,--wrap=atexit,--wrap=write,--wrap=fsync,--wrap=close,--wrap=snprintf",
+      "/home/icasula/e1-t160-final-entry/main.o",
+      "/home/icasula/e1-t160-final-entry/fixture.o",
+      "/home/icasula/e1-t160-final-entry/paths.o",
+      "/home/icasula/e1-t160-final-entry/stubs.o",
+      "-o",
+      "/home/icasula/e1-t160-final-entry/normal-entry"
+    ],
+    "rc": 0
+  }
+]

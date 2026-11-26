@@ -27,6 +27,7 @@
 #include "lift_hle_io.h"
 #include "lift_exit_chord.h"
 #include "lift_diag.h"
+#include "lift_session.h"
 
 /* AppletDisplay launch order follows switchbrew/switch-examples,
  * applet/libapplets/software-keyboard. libounce supplies the same API. */
@@ -234,6 +235,8 @@ static void runtime_thread(void *arg) {
     lift_trace("JUMP", "_fn_0x80", (uint64_t)(uintptr_t)&_fn_0x80, (uint64_t)(uintptr_t)guest);
     mark("LIFT_TRACE_JUMP_END");
     mark("LIFT_JUMP_FN80 (call_guest_prologue)");
+    { extern int me1_native_main_start(void);
+      if(me1_native_main_start()){mark("LIFT_NATIVE_MAIN_FAILED");g_entry_done=1;return;} }
     mark("LIFT_CALL_PROLOGUE_BEGIN");
     g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                       LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
@@ -269,10 +272,13 @@ static int stop_here(int n) {
 }
 
 int main(void) {
+    lift_session_boot_trace("main.enter",0,0,NULL);
+    lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* reserve identity before any file mark */
+    lift_session_boot_trace("main.session.ready",1,0,lift_session_directory());
     lift_early_mark("LIFT_MAIN");                         /* first line of main, straight to the SD */
     lift_log_early("LIFT_MAIN");
     lift_trace_open();
-    lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* libounce already mounts sdmc:; mount only on failure */
+    /* Session/log already reserved before LIFT_MAIN. */
     mark("LIFT_BUILD " LIFT_BUILD_HASH " " LIFT_TRACE_MODE " time_yield");
     int nx = lift_log_attach_nxlink();
     mark(nx ? "LIFT_NXLINK_OK (stdio -> PC, TCP 28771)" : "LIFT_NXLINK_FAIL (SD log only)");
@@ -290,6 +296,9 @@ int main(void) {
 #endif
 #ifdef LIFT_VIDEOCORE
     { extern void lift_profile_integration_register(void); lift_profile_integration_register(); }
+#endif
+#ifdef LIFT_T73_SIX_CORE
+    { extern void lift_2c0_bind(const char *,int); lift_2c0_bind("input",0); }
 #endif
     int sr = lift_sampler_start();
     markf("LIFT_SAMPLER rc=%ld", sr, 0);

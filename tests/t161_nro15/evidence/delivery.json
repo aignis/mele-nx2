@@ -1,0 +1,30 @@
+{
+  "task": "T163",
+  "composition_task": "T161",
+  "status": "READY_FOR_FTP",
+  "target": "15-ME1-14-boot-trace",
+  "branch": "e2/t161-nro15",
+  "base": "f5e12abc7eff12d49e448d872f2f0caa66a77944",
+  "composition14": "8dbc089624657e20981378eec144045727ed0883",
+  "boot_trace_source": "3933e8b26d514ce3c0bd0017eebebe9ae7da6401",
+  "build_id": "169179d1a16e4ef8a3e13311eaf4d972",
+  "nro": {
+    "path": "/home/icasula/e2-t161-nro15/dist/15-ME1-14-boot-trace.nro",
+    "bytes": 182014008,
+    "sha256": "d9d5a62ff0b561df85917b7781e96f2a7d799c13442d42007458dab7975a3b8b"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t161-nro15/runtime/switch/build-15-ME1-14-boot-trace/15-ME1-14-boot-trace-nx2.elf",
+    "sha256": "349523574d2449871f5b8c079eeb5ba40ce8ed924ebbe96c47de2d561be8dd5c"
+  },
+  "gates": {
+    "check_nro": "PASS",
+    "isa": "PASS:0 prohibited;25 inherited observations match14",
+    "three_rebuilt_objects": "PASS",
+    "brief_test": "Reuse9 PASS T160 cases:2 normal starts and7 injected failures; identical production source"
+  },
+  "horizon": "PENDING",
+  "ftp": "PENDING E4",
+  "seeds": "Not requested",
+  "renderer_library_sha256": "427e87ac1d4fdd779e3bdb4e070670e66527df65857ae531c48833e7bc95dd57"
+}

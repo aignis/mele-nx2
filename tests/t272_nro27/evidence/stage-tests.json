@@ -1,0 +1,259 @@
+{
+  "status": "PASS",
+  "build": "9190467cffd745519c5326728de2c95c",
+  "scope": "production M1 helper, durable writer and emitted Refresh body; injected allocation/scheduler/Vulkan return values; no Horizon or real device loss",
+  "cases": [
+    {
+      "architecture": "pc",
+      "mode": "success",
+      "returncode": 0,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "13",
+        "stage": "m1_exit",
+        "reason": "oom_record_returned",
+        "scheduler": "0x7fffc535d350",
+        "result": "0",
+        "tick": "1",
+        "caller_pc": "0x0",
+        "anchor_pc": "0x402860"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/pc-success-r16sfft6/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    },
+    {
+      "architecture": "pc",
+      "mode": "flush_lost",
+      "returncode": -6,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "4",
+        "stage": "refresh_result",
+        "reason": "Scheduler::SubmitExecution",
+        "scheduler": "0x0",
+        "result": "-4",
+        "tick": "0",
+        "caller_pc": "0x401dba",
+        "anchor_pc": "0x402860"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/pc-flush_lost-g5mqj5ue/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    },
+    {
+      "architecture": "pc",
+      "mode": "pop_lost",
+      "returncode": -6,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "9",
+        "stage": "refresh_result",
+        "reason": "Scheduler::PopPendingOperations",
+        "scheduler": "0x0",
+        "result": "-4",
+        "tick": "1",
+        "caller_pc": "0x401ea4",
+        "anchor_pc": "0x402860"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/pc-pop_lost-u0d81vri/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    },
+    {
+      "architecture": "pc",
+      "mode": "no_scheduler",
+      "returncode": 0,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "3",
+        "stage": "m1_skip",
+        "reason": "no_scheduler",
+        "scheduler": "0x0",
+        "result": "-2",
+        "tick": "0",
+        "caller_pc": "0x0",
+        "anchor_pc": "0x402860"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/pc-no_scheduler-4x92m7t5/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    },
+    {
+      "architecture": "pc",
+      "mode": "callback",
+      "returncode": 0,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "3",
+        "stage": "m1_skip",
+        "reason": "callback",
+        "scheduler": "0x7ffd306a6860",
+        "result": "-2",
+        "tick": "0",
+        "caller_pc": "0x0",
+        "anchor_pc": "0x402860"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/pc-callback-eezqavx5/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    },
+    {
+      "architecture": "pc",
+      "mode": "nested",
+      "returncode": 0,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "3",
+        "stage": "m1_skip",
+        "reason": "nested",
+        "scheduler": "0x7ffc4f0feed0",
+        "result": "-2",
+        "tick": "0",
+        "caller_pc": "0x0",
+        "anchor_pc": "0x402860"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/pc-nested-5tr9540e/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    },
+    {
+      "architecture": "pc",
+      "mode": "disabled",
+      "returncode": 0,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "3",
+        "stage": "m1_skip",
+        "reason": "disabled",
+        "scheduler": "0x7ffc63730670",
+        "result": "-2",
+        "tick": "0",
+        "caller_pc": "0x0",
+        "anchor_pc": "0x4022c0"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/pc-disabled-504fychz/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    },
+    {
+      "architecture": "arm",
+      "mode": "success",
+      "returncode": 0,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "13",
+        "stage": "m1_exit",
+        "reason": "oom_record_returned",
+        "scheduler": "0x4000007ffec0",
+        "result": "0",
+        "tick": "1",
+        "caller_pc": "0x0",
+        "anchor_pc": "0x401294"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/arm-success-cy0ns401/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    },
+    {
+      "architecture": "arm",
+      "mode": "flush_lost",
+      "returncode": -6,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "4",
+        "stage": "refresh_result",
+        "reason": "Scheduler::SubmitExecution",
+        "scheduler": "0x0",
+        "result": "-4",
+        "tick": "0",
+        "caller_pc": "0x40097c",
+        "anchor_pc": "0x401294"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/arm-flush_lost-ix_o88_i/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    },
+    {
+      "architecture": "arm",
+      "mode": "pop_lost",
+      "returncode": -6,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "9",
+        "stage": "refresh_result",
+        "reason": "Scheduler::PopPendingOperations",
+        "scheduler": "0x0",
+        "result": "-4",
+        "tick": "1",
+        "caller_pc": "0x400a68",
+        "anchor_pc": "0x401294"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/arm-pop_lost-s9zd5pgw/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    },
+    {
+      "architecture": "arm",
+      "mode": "no_scheduler",
+      "returncode": 0,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "3",
+        "stage": "m1_skip",
+        "reason": "no_scheduler",
+        "scheduler": "0x0",
+        "result": "-2",
+        "tick": "0",
+        "caller_pc": "0x0",
+        "anchor_pc": "0x401294"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/arm-no_scheduler-7pgis6u1/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    },
+    {
+      "architecture": "arm",
+      "mode": "callback",
+      "returncode": 0,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "3",
+        "stage": "m1_skip",
+        "reason": "callback",
+        "scheduler": "0x4000007ffec0",
+        "result": "-2",
+        "tick": "0",
+        "caller_pc": "0x0",
+        "anchor_pc": "0x401294"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/arm-callback-u8tim9jq/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    },
+    {
+      "architecture": "arm",
+      "mode": "nested",
+      "returncode": 0,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "3",
+        "stage": "m1_skip",
+        "reason": "nested",
+        "scheduler": "0x4000007ffec0",
+        "result": "-2",
+        "tick": "0",
+        "caller_pc": "0x0",
+        "anchor_pc": "0x401294"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/arm-nested-7k1ecvww/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    },
+    {
+      "architecture": "arm",
+      "mode": "disabled",
+      "returncode": 0,
+      "last_stage": {
+        "build": "9190467cffd745519c5326728de2c95c",
+        "run": "00000000000000010000000000000002",
+        "seq": "3",
+        "stage": "m1_skip",
+        "reason": "disabled",
+        "scheduler": "0x4000007fffb0",
+        "result": "-2",
+        "tick": "0",
+        "caller_pc": "0x0",
+        "anchor_pc": "0x400d34"
+      },
+      "path": "/home/icasula/e2-t272-nro27/out/t272/arm-disabled-4whoxc5b/9190467cffd745519c5326728de2c95c/00000000000000010000000000000002/t272-stages.log"
+    }
+  ]
+}
