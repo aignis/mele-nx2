@@ -58,8 +58,10 @@ extern "C" void t8_oom_init(VmaAllocator allocator,VkDevice device,int ext,VmaAl
  const VkPhysicalDeviceProperties *properties=nullptr; vmaGetPhysicalDeviceProperties(allocator,&properties);
  physical_properties_available=properties!=nullptr;
  max_allocation_count=properties ? properties->limits.maxMemoryAllocationCount : 0;
+ #ifndef ME1_DISABLE_SD_LOGS
  char path[512];if(!lift_session_path(path,sizeof path,"sdmc:/me1/t8-oom.log"))return;
  fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
+ #endif
 }
 extern "C" void t8_oom_report(VmaAllocator allocator,const VkBufferCreateInfo *buffer,const VmaAllocationCreateInfo *alloc,VkResult result) {
  /* Persist the actual Vulkan failure before optional diagnostics, locks or

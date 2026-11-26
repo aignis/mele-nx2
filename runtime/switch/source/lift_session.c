@@ -91,11 +91,15 @@ static void telemetry_error(const char *stage, int code) {
             (unsigned long long)__atomic_load_n(&telemetry_tick, __ATOMIC_RELAXED), stage, code);
 }
 static int telemetry_write(const char *data, size_t size) {
+#ifdef ME1_DISABLE_SD_LOGS
+    (void)data; (void)size; return 1;
+#else
     if (__atomic_exchange_n(&writer_busy, 0, __ATOMIC_RELAXED)) telemetry_error("writer_busy", EBUSY);
     if (telemetry_fd < 0) { telemetry_error("destination", ENOENT); return 0; }
     if (!session_write_all(telemetry_fd, data, size)) { telemetry_error("write", errno); return 0; }
     if (fsync(telemetry_fd) != 0) { telemetry_error("fsync", errno); return 0; }
     return 1;
+#endif
 }
 int lift_telemetry_errno(void) { return __atomic_load_n(&telemetry_errno, __ATOMIC_ACQUIRE); }
 const char *lift_session_build(void) { return session_active ? session_build : NULL; }
@@ -122,7 +126,11 @@ int lift_session_append_profile(const char *data, unsigned long size, int final)
         __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE); return 0;
     }
     int ok = 0;
-    if (session_active && telemetry_fd < 0) telemetry_error("destination", ENOENT);
+    if (session_active && telemetry_fd < 0
+#ifdef ME1_DISABLE_SD_LOGS
+        && 0
+#endif
+        ) telemetry_error("destination", ENOENT);
     else if (session_active && data) {
         if (size <= limit && profile_bytes <= limit - size) {
             profile_bytes += size; ok = telemetry_write(data, size);
@@ -175,6 +183,9 @@ static int session_line(const char *kind, int fd) {
     return n>0 && (size_t)n<sizeof line && session_write_all(fd,line,(size_t)n);
 }
 static int session_path_line(const char *path, const char *kind) {
+#ifdef ME1_DISABLE_SD_LOGS
+    (void)path; (void)kind; return 1;
+#else
     /* Diagnostic15 on Horizon rejected the second writable open while the
      * reserved fd was live. RUN_BEGIN and RUN_END belong to that fd; retain
      * it for subsequent marks instead of reopening (or closing) the file. */
@@ -193,6 +204,7 @@ static int session_path_line(const char *path, const char *kind) {
     int rc=fsync(fd);if(boot_observing)lift_session_boot_trace("begin.fsync",rc,rc?errno:0,path);if(rc)ok=0;
     rc=close(fd);if(boot_observing)lift_session_boot_trace("begin.close",rc,rc?errno:0,path);if(rc)ok=0;
     return ok;
+#endif
 }
 void lift_session_end(void) {
     if (__atomic_exchange_n(&session_ending, 1, __ATOMIC_ACQ_REL) || !session_active) return;
@@ -237,6 +249,9 @@ int lift_session_start(const char *path,const char *build,uint64_t a,uint64_t b)
     session_active=1; return 1;
 }
 int lift_session_attach_path(const char *path) {
+#ifdef ME1_DISABLE_SD_LOGS
+    (void)path; return 1;
+#else
     char resolved[512];
     if(!lift_session_path(resolved,sizeof resolved,path))return 0;
     path=resolved;
@@ -254,6 +269,7 @@ int lift_session_attach_path(const char *path) {
         }
     } else if(session_active)telemetry_error("attach",EINVAL);
     unlock(&profile_lock);return ok;
+#endif
 }
 void lift_session_attach_log(int fd) {
     if(!session_active || fd<0) return;
@@ -342,22 +358,29 @@ int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t 
   if(++b==0)++a;
  }
  char path[512];
+ #ifndef ME1_DISABLE_SD_LOGS
  if(!lift_session_path(path,sizeof path,"emergency.log"))goto fail;
  lift_session_boot_trace("reserve.emergency.enter",0,0,path);
  emergency_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);
  lift_session_boot_trace("reserve.emergency",emergency_fd,emergency_fd<0?errno:0,path);if(emergency_fd<0)goto fail;
+ #endif
  if(!lift_session_path(path,sizeof path,"t8-fatal.log"))goto fail;
  lift_session_boot_trace("reserve.fatal.enter",0,0,path);
  fatal_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);
  lift_session_boot_trace("reserve.fatal",fatal_fd,fatal_fd<0?errno:0,path);if(fatal_fd<0)goto fail;
+ #ifndef ME1_DISABLE_SD_LOGS
  if(!lift_session_path(path,sizeof path,"session.partial"))goto fail;
  lift_session_boot_trace("reserve.partial.enter",0,0,path);
  partial_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_APPEND,0666);
  lift_session_boot_trace("reserve.partial",partial_fd,partial_fd<0?errno:0,path);if(partial_fd<0)goto fail;
  strcpy(reserved_partial_path,path);
+ #endif
  lift_session_boot_trace("reserve.start.enter",0,0,path);
  if(!lift_session_start(path,build,a,b))goto fail;
- if(!session_line("RUN_BEGIN",emergency_fd)||fsync(emergency_fd)||!session_line("RUN_BEGIN",fatal_fd)||fsync(fatal_fd))goto fail;
+ #ifndef ME1_DISABLE_SD_LOGS
+ if(!session_line("RUN_BEGIN",emergency_fd)||fsync(emergency_fd))goto fail;
+ #endif
+ if(!session_line("RUN_BEGIN",fatal_fd)||fsync(fatal_fd))goto fail;
  (void)lift_session_mark("session_reserved");lift_session_boot_trace("reserve.complete",1,0,path);return 1;
 fail:
  {int saved=errno;lift_session_boot_trace("reserve.fail",0,saved,path);if(emergency_fd>=0)close(emergency_fd);if(fatal_fd>=0)close(fatal_fd);if(partial_fd>=0)close(partial_fd);emergency_fd=fatal_fd=partial_fd=-1;session_active=0;session_dir[0]=0;reserved_partial_path[0]=0;errno=saved;return 0;}
