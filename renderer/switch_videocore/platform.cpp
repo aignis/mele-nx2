@@ -30,7 +30,8 @@ void Setup(std::string_view){
 }
 void Flush(){for(auto& [name,logger]:ALL_LOGGERS)if(logger)logger->flush();}
 }
-void assert_fail_impl(){(void)lift_session_failure("assert","upstream_assert",INT64_MIN,0,-1,0);std::abort();}
+extern "C" void t33_fatal(const char*,int32_t) __attribute__((weak));
+void assert_fail_impl(){if(t33_fatal)t33_fatal("upstream_assert",INT32_MIN);(void)lift_session_failure("assert","upstream_assert",INT64_MIN,0,-1,0);std::abort();}
 [[noreturn]]void unreachable_impl(){assert_fail_impl();std::abort();}
 namespace Common {
 thread_local std::string t8_thread_name="T8Main";

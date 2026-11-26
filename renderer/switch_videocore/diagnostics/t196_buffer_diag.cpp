@@ -23,7 +23,7 @@ static constexpr uint32_t CurrentProcessHandle = 0xffff8001u;
 namespace {
 int trace_fd = -1;
 std::atomic<uint64_t> sequence{}, active{}, pending{}, destroyed{};
-std::atomic<uint64_t> gc_evicted_bytes{}, effective_budget_bytes{};
+std::atomic<uint64_t> gc_evicted_bytes{}, effective_budget_bytes{}, t33_vma_cached{};
 std::atomic<void*> vma_allocator_handle{nullptr};
 std::atomic<uint64_t(*)(void*)> vma_block_bytes_fn{nullptr};
 std::atomic<unsigned> trace_init_lock{0};
@@ -166,7 +166,7 @@ extern "C" void t290_memory_sample(uint64_t tick_ms) {
  uint64_t vma_block_bytes=0; unsigned vma_valid=0;
  void* alloc=vma_allocator_handle.load(std::memory_order_acquire);
  auto fn=vma_block_bytes_fn.load(std::memory_order_acquire);
- if(alloc && fn) { vma_block_bytes=fn(alloc); vma_valid=1; }
+ if(alloc && fn) { vma_block_bytes=fn(alloc); t33_vma_cached.store(vma_block_bytes); vma_valid=1; }
  uint64_t budget=effective_budget_bytes.load(std::memory_order_relaxed);
  uint64_t evicted=gc_evicted_bytes.load(std::memory_order_relaxed);
  char fields[1700];snprintf(fields,sizeof fields,
@@ -190,3 +190,10 @@ extern "C" void t290_memory_sample(uint64_t tick_ms) {
 }
 
 extern "C" uint64_t t32_pending_bytes(void) { return pending.load(); }
+
+extern "C" uint64_t t33_active_bytes(void) { return active.load(); }
+extern "C" uint64_t t33_cached_vma(void) {
+ auto alloc=vma_allocator_handle.load(std::memory_order_acquire);
+ auto fn=vma_block_bytes_fn.load(std::memory_order_acquire);
+ return alloc && fn ? fn(alloc) : t33_vma_cached.load();
+}

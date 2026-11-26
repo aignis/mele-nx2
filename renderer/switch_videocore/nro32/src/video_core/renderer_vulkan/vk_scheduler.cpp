@@ -1,4 +1,8 @@
 #include "t272_stage_diag.h"
+#ifdef __SWITCH__
+extern "C" void t33_submit(uint64_t,unsigned);
+extern "C" void t33_fatal(const char*,int32_t);
+#endif
 #include "t8_frame_profile.h"
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2025 shadPS4 Emulator Project
@@ -11,6 +15,7 @@
 #include "video_core/renderer_vulkan/vk_instance.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "t249_oom_retry.h"
+#include "t32_drain.h"
 
 namespace Vulkan {
 
@@ -198,7 +203,9 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     };
 
 
+    t33_submit(signal_value,T32::in_drain);
     auto submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence);
+    if (submit_result == vk::Result::eErrorDeviceLost) t33_fatal("vkQueueSubmit",static_cast<int32_t>(submit_result));
     ASSERT_MSG(submit_result != vk::Result::eErrorDeviceLost, "Device lost during submit");
 
     { T272::Caller refresh_caller{"Scheduler::SubmitExecution"}; master_semaphore.Refresh(); }

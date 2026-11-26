@@ -8,6 +8,9 @@
 
 #include "common/assert.h"
 #include "t249_oom_retry.h"
+#ifdef __SWITCH__
+extern "C" void t33_fatal(const char*,int32_t);
+#endif
 
 namespace Vulkan {
 
@@ -36,6 +39,9 @@ void MasterSemaphore::Refresh() {
     do {
         this_tick = gpu_tick.load(std::memory_order_acquire);
         auto [counter_result, cntr] = instance.GetDevice().getSemaphoreCounterValue(*semaphore);
+#ifdef __SWITCH__
+        if(counter_result==vk::Result::eErrorDeviceLost) t33_fatal("vkGetSemaphoreCounterValue",static_cast<int32_t>(counter_result));
+#endif
         T272::RefreshResult(static_cast<int32_t>(counter_result),this_tick,reinterpret_cast<uintptr_t>(__builtin_extract_return_addr(__builtin_return_address(0))));
         ASSERT_MSG(counter_result == vk::Result::eSuccess,
                    "Failed to get master semaphore value: {}", vk::to_string(counter_result));
@@ -59,6 +65,9 @@ vk::Result MasterSemaphore::Wait(u64 tick, u64 timeout_ns) {
     const vk::SemaphoreWaitInfo wait_info{
         .semaphoreCount=1,.pSemaphores=&semaphore.get(),.pValues=&tick};
     const auto result=instance.GetDevice().waitSemaphores(&wait_info,timeout_ns);
+#ifdef __SWITCH__
+    if(result==vk::Result::eErrorDeviceLost) { t33_fatal("vkWaitSemaphores",static_cast<int32_t>(result)); ASSERT_MSG(false,"Device lost during wait"); }
+#endif
     if(result==vk::Result::eSuccess) Refresh();
     return result;
 }
