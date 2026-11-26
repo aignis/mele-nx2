@@ -143,7 +143,7 @@ static vk::Format videoout_format(Libraries::VideoOut::PixelFormat f){
  default:throw std::invalid_argument("unsupported VideoOut format (HDR/PQ needs a color transform)");
  }
 }
-std::atomic<uint64_t> drain_ns{};
+std::atomic<uint64_t> wait_gpu_idle_ns{}, finish_ns{}, wait_idle_ns{};
 struct Context {
 #ifdef __SWITCH__
  Frontend::WindowSDL window;
@@ -162,19 +162,17 @@ struct Context {
  std::unique_ptr<HudStaging> hud;
  bool faulted=false;
  void drain(){
-  T8::Profile::Scope drain_timer{drain_ns};
   if(gpu){gpu->SubmitDone();
 #ifdef T8_DRAIN_TEST
    std::optional<std::jthread> concurrent_done;
    if(std::getenv("T8_CONCURRENT_SUBMIT_DONE")) concurrent_done.emplace([p=gpu.get()]{std::this_thread::sleep_for(std::chrono::milliseconds(5));p->SubmitDone();});
 #endif
-   gpu->WaitGpuIdle();
+   {T8::Profile::Scope timer{wait_gpu_idle_ns}; gpu->WaitGpuIdle();}
 #ifdef T8_DRAIN_TEST
    if(concurrent_done) concurrent_done->join();
    if(gpu->DrainEarlyForTest()){std::fprintf(stderr,"T8_DRAIN_EARLY_RETURN\n");throw std::runtime_error("CP tail still active after WaitGpuIdle");}
 #endif
-  }if(rasterizer)rasterizer->Finish();
-  if(instance){std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};try { const auto result=instance->GetDevice().waitIdle(); if(result!=vk::Result::eSuccess){faulted=true;throw std::runtime_error("GPU device drain failed");} } catch(...){faulted=true;throw;}}
+  }if(rasterizer){T8::Profile::Scope timer{finish_ns};rasterizer->Finish();}
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
@@ -370,7 +368,8 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
   };
   // Validate and own EVERY index before the first SubmitGfx: errors cannot partially submit.
   for(u32 i=0;i<nd;++i){copy(dcbs[i],dcb[i],i,false);if(nc)copy(ccbs[i],ccb[i],i,true);}
-  for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});c.drain();}
+  for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});}
+  c.drain();
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   if(const char* probe=std::getenv("T8B_SUBMIT_PROBE"))output_buffer(c,u32(std::stoul(probe)),"submit",false);
 #endif
@@ -385,7 +384,7 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
   const auto now=T8::Profile::Now();
   const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
   T8::Profile::snapshots.Publish(LiftVcProfile{1,f,T8::Profile::cp.exchange(0),
-   T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),drain_ns.exchange(0),
+   T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),wait_gpu_idle_ns.exchange(0)+finish_ns.exchange(0)+wait_idle_ns.exchange(0),
    T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),
    dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned});
  });
@@ -424,6 +423,7 @@ extern "C" void lift_vc_shutdown(){
  if(context){
   shutdown=T8::PrepareShutdown([&]{apply_invalidations(*context,true);},[&]{
    context->drain();
+   T8::Profile::Scope timer{wait_idle_ns};
    require(context->instance->GetDevice().waitIdle()==vk::Result::eSuccess,"shutdown device idle failed");
   });
   if(!shutdown.drain_completed){
