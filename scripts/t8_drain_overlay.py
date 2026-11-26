@@ -2,6 +2,14 @@
 def generate(root,u):
  p=root/'include/video_core/amdgpu/liverpool.h';s=(u/'src/video_core/amdgpu/liverpool.h').read_text()
  s=s.replace('        submit_done = true;','        ++cp_submit_requested;\n        submit_done = true;')
+ s=s.replace('    void SubmitDone() noexcept {','    u64 SubmitDone() noexcept {')
+ s=s.replace('        submit_cv.notify_one();\n    }\n\n    void WaitGpuIdle()', '        submit_cv.notify_one();\n        return cp_submit_requested;\n    }\n\n    void WaitGpuIdle()')
+ s=s.replace('    void WaitGpuIdle() noexcept {','''    bool WaitSubmitTicket(u64 ticket) noexcept {
+        std::unique_lock lk{submit_mutex};
+        submit_cv.wait(lk, [this, ticket] { return cp_stopped || (cp_submit_completed >= ticket && num_submits == 0 && num_commands == 0 && !submit_done && !cp_processing); });
+        return !cp_stopped && cp_submit_completed >= ticket && num_submits == 0 && !cp_processing;
+    }
+    void WaitGpuIdle() noexcept {''')
  old='        submit_cv.wait(lk, [this] { return num_submits == 0; });'
  new='''#ifdef T8_DRAIN_LEGACY_WAIT
         submit_cv.wait(lk, [this] { return num_submits == 0; });
@@ -81,6 +89,12 @@ def generate(root,u):
     }
 '''+new_process[pos:]
  assert s.count(old_process)==2;s=s.replace(old_process,new_process)
+ eop='''                event_eop->SignalFence('''
+ assert s.count(eop)==2
+ s=s.replace(eop,'''#if defined(ME1_HOST_IMPORT_BUFFERS) && ME1_HOST_IMPORT_BUFFERS
+                if (rasterizer) rasterizer->Finish();
+#endif
+                event_eop->SignalFence(''')
  old_gfx='''        queue.submits.emplace(task.handle);
     }
 

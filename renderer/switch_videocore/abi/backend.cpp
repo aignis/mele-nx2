@@ -21,6 +21,7 @@
 #include <mutex>
 #include <optional>
 #include <vector>
+#include <deque>
 #include <unistd.h>
 #include "lift_videocore_abi.h"
 #include "t8_guest_memory.h"
@@ -161,7 +162,16 @@ struct Context {
  std::unique_ptr<PresentImage> output;
  std::unique_ptr<HudStaging> hud;
  bool faulted=false;
+ struct Pending {std::vector<std::vector<u32>> dcb,ccb; u64 ticket{};};
+ std::deque<Pending> pending;
+ void wait_pending(){
+  while(!pending.empty()){
+   require(pending.front().ticket != 0 && gpu->WaitSubmitTicket(pending.front().ticket),"CP ticket did not complete");
+   pending.pop_front();
+  }
+ }
  void drain(){
+  wait_pending();
   if(gpu){gpu->SubmitDone();
 #ifdef T8_DRAIN_TEST
    std::optional<std::jthread> concurrent_done;
@@ -368,8 +378,23 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
   };
   // Validate and own EVERY index before the first SubmitGfx: errors cannot partially submit.
   for(u32 i=0;i<nd;++i){copy(dcbs[i],dcb[i],i,false);if(nc)copy(ccbs[i],ccb[i],i,true);}
+#ifdef T8B_SUBMIT_TEST
   for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});}
   c.drain();
+#else
+  c.wait_pending(); // One submission batch in flight; retain command storage through CP completion.
+  if(nd){
+   c.pending.push_back({std::move(dcb),std::move(ccb),0});
+   auto& batch=c.pending.back();
+   try {
+    for(u32 i=0;i<nd;++i)c.gpu->SubmitGfx(batch.dcb[i],nc?std::span<const u32>(batch.ccb[i]):std::span<const u32>{});
+    batch.ticket=c.gpu->SubmitDone();
+#ifdef T413_REPLAY_TEST
+    if(std::getenv("T413_REPLAY_DRAIN")){c.wait_pending();c.rasterizer->Finish();}
+#endif
+   } catch(...) {c.faulted=true; throw;}
+  }
+#endif
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   if(const char* probe=std::getenv("T8B_SUBMIT_PROBE"))output_buffer(c,u32(std::stoul(probe)),"submit",false);
 #endif
@@ -377,10 +402,14 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 }
 #ifndef T8B_SUBMIT_TEST
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
- return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.drain();
+ return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();require(c.gpu->IsGpuIdle(),"CP not idle at present");
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
-  run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();});
+  run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();
+#ifndef T413_REPLAY_LEGACY_SCANNER
+   scanner.AdvanceFrame();
+#endif
+  });
   const auto now=T8::Profile::Now();
   const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
   T8::Profile::snapshots.Publish(LiftVcProfile{1,f,T8::Profile::cp.exchange(0),
