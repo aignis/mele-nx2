@@ -1,0 +1,264 @@
+{
+  "task": "T324",
+  "status": "READY_FOR_SINGLE_REVIEW",
+  "target": "31-ME1-30-bootfloor-gc",
+  "branch": "integration/me1",
+  "task_branch": "e2/t324-nro31",
+  "base_integration_commit": "0ae72182cc3963738eebc5d5cf6ac63f094a3f48",
+  "e1_source_commit": "34ec5418fcfbb3647e13cc03f18eee5436ee38b0",
+  "e1_cherry_pick_commit": "8d9a0a3cb46f8ffcaa853cda3cb26c302740dbc1",
+  "composition_commit": "f018fe6edf0615fa2089a10c61b0a857b62b7ce9",
+  "build_id": "efb7bc6b38084fa2bc04bc7dfba815ce",
+  "nro31_changes": {
+    "boot_floor_reduction": "staging 128 MiB, device_buffer 64 MiB, bda_pagetable 32 MiB (36-bit VA + NRO31_BDA_RANGE check)",
+    "buffercache_lru_age": "ticks_to_destroy = min(aggressive ? 80 : 160, gc_tick)",
+    "texturecache_gc_fix": "num_deletions + total_used_memory refresh + counters",
+    "pHeapSizeLimit_3200_removed": true,
+    "m1_flushed_adjustment": true,
+    "diag_object_linkage": "t8_oom_diag.cpp included in src__video_core__buffer_cache__buffer.cpp.o inside libshadps4_videocore_sw2.a (no duplicate t8_oom_diag.o linked)",
+    "sample_1hz_fields": "VMA types 0,1,2 + tex_registered/visited/skipped/evicted + staging_peak/device_peak/va_peak/staging_fallbacks with fsync, 0 range/lifetime writes"
+  },
+  "nro": {
+    "path": "/home/icasula/e2-t324-nro31/dist/31-ME1-30-bootfloor-gc.nro",
+    "bytes": 182038584,
+    "sha256": "489c3e48f1c83b60c98a7550cad0bbbabfaa3d1965e2ae01c981c4e76b4ee879"
+  },
+  "elf": {
+    "path": "/home/icasula/e2-t324-nro31/runtime/switch/build-31-ME1-30-bootfloor-gc/31-ME1-30-bootfloor-gc-nx2.elf",
+    "bytes": 406399904,
+    "sha256": "ffd9fa41b0baffdbb5f8cc4561fe11628c9e884aa7ceb88badf5fd120754f88e"
+  },
+  "library": {
+    "path": "/home/icasula/e2-t324-nro31/out/t324/library/libshadps4_videocore_sw2.a",
+    "bytes": 155242346,
+    "sha256": "e7ecdf05ef9d95d13a50cf4e706b592a1664f8c13a452bfa62927e37bff9d476",
+    "base_archive_sha256": "d17cba6b9ccb312c9c94efa9d3229c3f99d88f759cc6a59a6308c27808edb2bb",
+    "changed_members": [
+      "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "src__video_core__buffer_cache__buffer.cpp.o",
+      "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "src__video_core__texture_cache__texture_cache.cpp.o"
+    ],
+    "diagnostic_object_standalone_sha256": "f9318d91f1d83e54bb5df6bdaeb98b3a56ed85a79f185a5b11b030a1a98614d4"
+  },
+  "gates": {
+    "status": "PASS",
+    "build": "efb7bc6b38084fa2bc04bc7dfba815ce",
+    "nro_sha256": "489c3e48f1c83b60c98a7550cad0bbbabfaa3d1965e2ae01c981c4e76b4ee879",
+    "elf_sha256": "ffd9fa41b0baffdbb5f8cc4561fe11628c9e884aa7ceb88badf5fd120754f88e",
+    "library_sha256": "e7ecdf05ef9d95d13a50cf4e706b592a1664f8c13a452bfa62927e37bff9d476",
+    "isa_prohibited": 0,
+    "isa_observed_sme_sve": 25,
+    "coverage": "check_nro; run paths; ISA 0/25; sampler linked; NRO31 bootfloor/LRU/TextureCache/M1/no-pHeapSizeLimit; 1Hz VMA types 0-2 + TextureCache + staging/device/VA peaks; T276 absent; range/lifetime no formatting or writes; exact27 plus five archive members"
+  },
+  "sample_1hz": {
+    "status": "PASS",
+    "samples": 4,
+    "begin_records": 1,
+    "lazy_open_before_t196_init": true,
+    "intervals_ms": [
+      1005,
+      1002,
+      1002
+    ],
+    "vma_gc_fields_verified": true,
+    "range_lifetime_writes": 0,
+    "commands": [
+      [
+        "gcc",
+        "-O2",
+        "-ffunction-sections",
+        "-c",
+        "/home/icasula/e2-t324-nro31/runtime/switch/source/lift_session.c",
+        "-o",
+        "/home/icasula/e2-t324-nro31/out/nro31/sample/session.o"
+      ],
+      [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/icasula/e2-t324-nro31/runtime/switch/source",
+        "-I/home/icasula/e2-t324-nro31/renderer/switch_videocore/diagnostics",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "/home/icasula/e2-t324-nro31/tests/t31_gc/sample.cpp",
+        "/home/icasula/e2-t324-nro31/renderer/switch_videocore/diagnostics/t196_buffer_diag.cpp",
+        "/home/icasula/e2-t324-nro31/out/nro31/sample/session.o",
+        "-Wl,--gc-sections",
+        "-pthread",
+        "-o",
+        "/home/icasula/e2-t324-nro31/out/nro31/sample/sample"
+      ]
+    ],
+    "scope": "Native Linux cadence & VMA/GC field check using exact t290_memory_sample and flushed writer; Horizon svcGetInfo deferred."
+  },
+  "qemu": {
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "binary_sha256": "b7fd648df8e7151cb1cbec2482779169fc24147be4a7c957d77229e6dbd18b4b",
+    "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+    "native_threads": true,
+    "variant": "T324-nro31",
+    "status": "PASS",
+    "planned_seeds": [
+      101
+    ],
+    "completed": 1,
+    "first_flip_passes": 1,
+    "results": [
+      {
+        "variant": "T324-nro31",
+        "seed": 101,
+        "status": "PASS",
+        "injected_hang_control_pass": false,
+        "first_flips_seconds": 19.040875822998714,
+        "stop": "FIRST_FLIPS",
+        "seconds": 19.097652814998582,
+        "returncode": -9,
+        "termination": "controlled_SIGKILL_after_capture",
+        "flips": 11,
+        "guest_blocks": 746840,
+        "crashes": {
+          "UNMAPPED": 0,
+          "BAD_FREE": 0,
+          "STACK_CHK": 0,
+          "HOST_BLOCK_FAULT": 0,
+          "HOST_CRASH": 0,
+          "WAIT_REG_MEM timeout": 0,
+          "VC_MOCK_VIOLATION": 0,
+          "Assertion": 0,
+          "assertion failed": 0,
+          "Segmentation fault": 0,
+          "Aborted": 0,
+          "qemu: uncaught target signal": 0
+        },
+        "guest_thread_cpu_roles": {
+          "93484": {
+            "role": "guest",
+            "slot": -1,
+            "reported_cpu": 2
+          },
+          "93500": {
+            "role": "guest",
+            "slot": 0,
+            "reported_cpu": 4
+          },
+          "93501": {
+            "role": "guest",
+            "slot": 1,
+            "reported_cpu": 3
+          },
+          "93502": {
+            "role": "guest",
+            "slot": 0,
+            "reported_cpu": 0
+          },
+          "93503": {
+            "role": "guest",
+            "slot": 1,
+            "reported_cpu": 4
+          },
+          "93504": {
+            "role": "guest",
+            "slot": 2,
+            "reported_cpu": 2
+          },
+          "93505": {
+            "role": "guest",
+            "slot": 3,
+            "reported_cpu": 1
+          },
+          "93506": {
+            "role": "guest",
+            "slot": 4,
+            "reported_cpu": 0
+          },
+          "93507": {
+            "role": "guest",
+            "slot": 5,
+            "reported_cpu": 0
+          },
+          "93508": {
+            "role": "guest",
+            "slot": 6,
+            "reported_cpu": 2
+          },
+          "93509": {
+            "role": "guest",
+            "slot": 7,
+            "reported_cpu": 0
+          },
+          "93510": {
+            "role": "guest",
+            "slot": 8,
+            "reported_cpu": 1
+          },
+          "93511": {
+            "role": "guest",
+            "slot": 9,
+            "reported_cpu": 4
+          },
+          "93512": {
+            "role": "guest",
+            "slot": 10,
+            "reported_cpu": 5
+          },
+          "93513": {
+            "role": "guest",
+            "slot": 11,
+            "reported_cpu": 4
+          },
+          "93514": {
+            "role": "guest",
+            "slot": 12,
+            "reported_cpu": 1
+          },
+          "93515": {
+            "role": "guest",
+            "slot": 13,
+            "reported_cpu": 4
+          },
+          "93516": {
+            "role": "guest",
+            "slot": 14,
+            "reported_cpu": 5
+          },
+          "93517": {
+            "role": "guest",
+            "slot": 15,
+            "reported_cpu": 5
+          },
+          "93518": {
+            "role": "guest",
+            "slot": 16,
+            "reported_cpu": 1
+          },
+          "93519": {
+            "role": "guest",
+            "slot": 17,
+            "reported_cpu": 3
+          }
+        },
+        "stacks_saved_before_termination": false,
+        "conflicting_pids": [],
+        "binary_sha256": "b7fd648df8e7151cb1cbec2482779169fc24147be4a7c957d77229e6dbd18b4b",
+        "log_sha256": "3392b99d5609947f7ac1514d562ad6b3dc07fdac075f328324f5b2a969497054",
+        "stacks_sha256": "ecb2371467b145d1d0768463fe61dcc6355b44d5660aa0173e6ca19b78e663d0",
+        "cpu_samples_sha256": "b89b664b4b5da4e4d7c4037ad1440b3178d84233af7670a9bc50fb567eb6e7cc",
+        "perturbations": 4393
+      }
+    ],
+    "diagnostic_retry": false,
+    "test_fixture": false,
+    "scope": "T324 short first-flip smoke; CPU/runtime + VC mock, not Horizon or GPU"
+  }
+}

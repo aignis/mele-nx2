@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "build": "efb7bc6b38084fa2bc04bc7dfba815ce",
+  "nro_sha256": "489c3e48f1c83b60c98a7550cad0bbbabfaa3d1965e2ae01c981c4e76b4ee879",
+  "elf_sha256": "ffd9fa41b0baffdbb5f8cc4561fe11628c9e884aa7ceb88badf5fd120754f88e",
+  "library_sha256": "e7ecdf05ef9d95d13a50cf4e706b592a1664f8c13a452bfa62927e37bff9d476",
+  "isa_prohibited": 0,
+  "isa_observed_sme_sve": 25,
+  "coverage": "check_nro; run paths; ISA 0/25; sampler linked; NRO31 bootfloor/LRU/TextureCache/M1/no-pHeapSizeLimit; 1Hz VMA types 0-2 + TextureCache + staging/device/VA peaks; T276 absent; range/lifetime no formatting or writes; exact27 plus five archive members"
+}

@@ -1,0 +1,24 @@
+
+/home/icasula/e2-t324-nro31/runtime/switch/build-31-ME1-30-bootfloor-gc/31-ME1-30-bootfloor-gc-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a0bbc40 <t196_range>:
+ a0bbc40:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+ a0bbc44:	90012e80 	adrp	x0, c68b000 <_ZL5stats+0xc00>
+ a0bbc48:	910003fd 	mov	x29, sp
+ a0bbc4c:	91048000 	add	x0, x0, #0x120
+ a0bbc50:	d2800021 	mov	x1, #0x1                   	// #1
+ a0bbc54:	f8e10001 	ldaddal	x1, x1, [x0]
+ a0bbc58:	91000421 	add	x1, x1, #0x1
+ a0bbc5c:	941410ef 	bl	a5c0018 <__aarch64_read_tp>
+ a0bbc60:	91408800 	add	x0, x0, #0x22, lsl #12
+ a0bbc64:	91198000 	add	x0, x0, #0x660
+ a0bbc68:	a8c17bfd 	ldp	x29, x30, [sp], #16
+ a0bbc6c:	f9000001 	str	x1, [x0]
+ a0bbc70:	d65f03c0 	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
