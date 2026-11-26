@@ -1,0 +1,18 @@
+{
+  "returncode": 0,
+  "stubs_sources": [
+    "upstream/src/core/libraries/videoout/driver.cpp",
+    "upstream/src/core/memory.cpp",
+    "tests/t8b_native/readback.cpp"
+  ],
+  "baseline_sha256": "3d4529ffa84c9a498b00056219c3b0b2f5bd4d48b498ac2984a55724f4c45019",
+  "restored_sha256": "be810459adb0c54cadfe065cdc39c35ac92c12ac397b094c9c050be269157b85",
+  "changed_pixels": 105,
+  "changed_mask_pixels": 0,
+  "mask_rgb_sum": 597888,
+  "stencil_identical": true,
+  "normal_gpu_nonzero_bytes": 0,
+  "normal_gpu_bytes": 8294400,
+  "normal_gpu_sha256": "788ae0147bdf979a6575938ca2d7d4403788588f7be2010f03776c968fd1ab49",
+  "normal_gpu_path": "/home/icasula/e3-t409-shepard-pc/bank/depth-audit/restored-baseline/sampled-normal.bin"
+}
