@@ -57,6 +57,7 @@ extern "C" void t272_init();
 extern "C" void t196_init() {
  while(trace_init_lock.exchange(1,std::memory_order_acquire)) {}
  t272_init();
+ #ifndef ME1_DISABLE_SD_LOGS
  if(trace_fd<0) {
   char path[512]; if(lift_session_path(path,sizeof path,"sdmc:/me1/t8-buffer.log"))
    trace_fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
@@ -66,6 +67,7 @@ extern "C" void t196_init() {
    record("begin","scope=buffer_cache known_gpu_tick_is_cached=1 counters_exclude_shutdown_teardown=1",true);
   }
  }
+ #endif
  trace_init_lock.store(0,std::memory_order_release);
 }
 extern "C" PFN_vkAllocateMemory t196_wrap_allocate(PFN_vkAllocateMemory real) {
@@ -157,7 +159,9 @@ extern "C" void t305_vma_register(void* allocator, uint64_t(*query_fn)(void*)) {
 
 // One low-rate sample, called by the existing runtime sampler, outside allocation paths.
 extern "C" void t290_memory_sample(uint64_t tick_ms) {
+ #ifndef ME1_DISABLE_SD_LOGS
  if(trace_fd<0 && lift_session_directory()) t196_init();
+ #endif
  uint64_t total=0,used=0; uint32_t tr=~0u,ur=~0u;
 #ifdef __SWITCH__
  tr=svcGetInfo(&total,ProcessTotalMemory,CurrentProcessHandle,0);

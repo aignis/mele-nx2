@@ -7,7 +7,7 @@
 #endif
 namespace M2 {
 inline void Snapshot(VmaAllocator allocator, const char* event) {
-#ifdef __SWITCH__
+#if defined(__SWITCH__) && !defined(ME1_DISABLE_SD_LOGS)
     VmaTotalStatistics stats{};
     vmaCalculateStatistics(allocator, &stats);
     char path[512];

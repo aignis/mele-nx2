@@ -62,7 +62,13 @@ static devoptab_t g_tee_out, g_tee_err;
 static int g_nxlink_ok;
 #ifdef LIFT_GFX
 static int g_diag_on;
-int lift_diag_enabled(void) { return __atomic_load_n(&g_diag_on, __ATOMIC_RELAXED); }
+int lift_diag_enabled(void) {
+#ifdef ME1_DISABLE_SD_LOGS
+ return 0;
+#else
+ return __atomic_load_n(&g_diag_on, __ATOMIC_RELAXED);
+#endif
+}
 #endif
 
 static void ring_lock(void) { while (__atomic_test_and_set(&g_ring_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000); }
@@ -514,6 +520,9 @@ void lift_log_open_sd(const char *path) {
 
 #ifdef LIFT_GFX
 void lift_diag_toggle(void) {
+#ifdef ME1_DISABLE_SD_LOGS
+    return;
+#else
     extern unsigned lift_fast_diag_block __attribute__((weak));
     if (lift_diag_enabled()) {
         printf("GFX_DIAG disabled\n");
@@ -535,6 +544,7 @@ void lift_diag_toggle(void) {
     lift_gfx_log_config();
     lift_incident_dump();
     lift_perf_dump();
+#endif
 }
 #endif
 
@@ -687,13 +697,13 @@ void lift_trace_open(void) {
     mutexInit(&g_trace_lock);
     g_trace_lock_ready = 1;
 #endif
-#if LIFT_TRACE_FULL
+#if LIFT_TRACE_FULL && !defined(ME1_DISABLE_SD_LOGS)
     g_trace_fd = open("sdmc:/" LIFT_STR(LIFT_NAME) ".trace", O_WRONLY | O_CREAT | O_TRUNC, 0666);
 #endif
 }
 static void trace_write_full(uint64_t seq, const char *line, size_t len, void *context) {
     (void)context;
-#if LIFT_TRACE_FULL
+#if LIFT_TRACE_FULL && !defined(ME1_DISABLE_SD_LOGS)
     if (g_trace_fd >= 0) { ssize_t w = write(g_trace_fd, line, len); (void)w; if ((seq & 63u) == 63u) fsync(g_trace_fd); }
 #else
     (void)seq; (void)line; (void)len;
@@ -834,8 +844,10 @@ static void sampler_main(void *arg) {
     while (__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) {
         { extern void t290_memory_sample(uint64_t) __attribute__((weak));
           if(t290_memory_sample) t290_memory_sample(armTicksToNs(armGetSystemTick()) / 1000000u); }
+        #ifndef ME1_DISABLE_SD_LOGS
         if ((profile_sec++ % 5u) == 0)
             (void)lift_profile_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
+#endif
 #ifdef ME1_AUDIO
         lift_audio_session_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
 #endif
