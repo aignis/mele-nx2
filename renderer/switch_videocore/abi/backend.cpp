@@ -42,6 +42,7 @@
 #include "t8_fps_hud.h"
 #include "t8_invalidation_queue.h"
 #include "t8_frame_profile.h"
+#include "t400_metrics.h"
 #include "t8_shutdown_guard.h"
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
@@ -389,6 +390,7 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
    dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned});
  });
 }
+extern "C" void lift_vc_note_fast_invalidation(void){ ++T400::fast; }
 extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
  // External guest/HLE producer only: renderer CP callbacks do not call this ABI.
  // Full queue is backpressure. NEVER acquire api_mutex while holding queue.mutex.

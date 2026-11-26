@@ -17,6 +17,7 @@
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/texture_cache/texture_cache.h"
 #include "t196_buffer_diag.h"
+#include "t400_metrics.h"
 #include "t209_growth.h"
 #include "t249_oom_retry.h"
 
@@ -473,17 +474,21 @@ std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 si
     if(imported_range(this,gpu_addr,size)) {
         const u64 offset = gpu_addr-imported_bias;
         ASSERT_MSG(T351::QueueFlush(offset,size),"host image flush queue failed");
-        if (!T351::NeedsStaging(offset,instance.StorageMinAlignment())) return ObtainBuffer(gpu_addr,size,false,false);
-        ASSERT_MSG(size <= StagingBufferSize,"unaligned image exceeds staging buffer");
+        if (size > StagingBufferSize) {
+            ASSERT_MSG(!T351::NeedsStaging(offset,instance.StorageMinAlignment()),"unaligned image exceeds staging buffer");
+            return ObtainBuffer(gpu_addr,size,false,false);
+        }
         if (IsRegionGpuModified(gpu_addr,size) || gpu_modified_ranges.Intersects(gpu_addr,size)) {
             scheduler.EndRendering();
             vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,.srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer{T351::imported.buffer},.offset=offset,.size=size};
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
+            ++T400::finishes;
             scheduler.Finish();
             ASSERT_MSG(T351::Sync(offset,size,false),"host arena invalidate failed");
             gpu_modified_ranges.Subtract(gpu_addr,size);
             memory_tracker->UnmarkRegionAsGpuModified(gpu_addr,size);
         }
+        ++T400::staging;
         const auto [data, staged_offset] = staging_buffer.Map(size, instance.StorageMinAlignment());
         ASSERT_MSG(data != nullptr,"unaligned image staging allocation failed");
         memory->CopySparseMemory(gpu_addr,data,size);
@@ -1553,17 +1558,21 @@ std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 si
     if(imported_range(this,gpu_addr,size)) {
         const u64 offset = gpu_addr-imported_bias;
         ASSERT_MSG(T351::QueueFlush(offset,size),"host image flush queue failed");
-        if (!T351::NeedsStaging(offset,instance.StorageMinAlignment())) return ObtainBuffer(gpu_addr,size,false,false);
-        ASSERT_MSG(size <= StagingBufferSize,"unaligned image exceeds staging buffer");
+        if (size > StagingBufferSize) {
+            ASSERT_MSG(!T351::NeedsStaging(offset,instance.StorageMinAlignment()),"unaligned image exceeds staging buffer");
+            return ObtainBuffer(gpu_addr,size,false,false);
+        }
         if (IsRegionGpuModified(gpu_addr,size) || gpu_modified_ranges.Intersects(gpu_addr,size)) {
             scheduler.EndRendering();
             vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,.srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer{T351::imported.buffer},.offset=offset,.size=size};
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
+            ++T400::finishes;
             scheduler.Finish();
             ASSERT_MSG(T351::Sync(offset,size,false),"host arena invalidate failed");
             gpu_modified_ranges.Subtract(gpu_addr,size);
             memory_tracker->UnmarkRegionAsGpuModified(gpu_addr,size);
         }
+        ++T400::staging;
         const auto [data, staged_offset] = staging_buffer.Map(size, instance.StorageMinAlignment());
         ASSERT_MSG(data != nullptr,"unaligned image staging allocation failed");
         memory->CopySparseMemory(gpu_addr,data,size);
