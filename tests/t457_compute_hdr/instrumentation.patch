@@ -1,0 +1,39 @@
+--- bank/t450/rasterizer.cpp
++++ bank/t457/rasterizer.cpp
+@@ -312,7 +312,7 @@
+     }
+     DebugState.IncDrawCall();
+ 
+-    if(dn<=35){scheduler.EndRendering();scheduler.Finish();
++    if(dn<=104){scheduler.EndRendering();scheduler.Finish();
+       if(db_desc.first){auto& im=texture_cache.GetImage(db_desc.first);char tag[96];std::snprintf(tag,sizeof(tag),"draw-%04u-depth",dn);bink_dump_image(instance,scheduler,im,tag,2);if(regs.depth_buffer.StencilValid()){std::snprintf(tag,sizeof(tag),"draw-%04u-stencil",dn);bink_dump_image(instance,scheduler,im,tag,1);}}
+       for(unsigned c=0;c<cb_descs.size();++c)if(cb_descs[c].first){char tag[96];std::snprintf(tag,sizeof(tag),"draw-%04u-rt%u",dn,c);bink_dump_image(instance,scheduler,texture_cache.GetImage(cb_descs[c].first),tag);}}
+     ResetBindings();
+@@ -754,7 +754,18 @@
+         } else {
+             const auto [vk_buffer, offset] = buffer_cache.ObtainBuffer(
+                 vsharp.base_address, size, desc.is_written, desc.is_formatted, buffer_id);
+-            const u32 offset_aligned = Common::AlignDown(offset, alignment);
++            if(vsharp.base_address==0x7cb68000){
++ auto id=texture_cache.FindImageFromRange(0x7cb68000,4,false);
++ if(id)bink_dump_image(instance,scheduler,texture_cache.GetImage(id),"before-cs-7cb68000");
++ std::fprintf(stderr,"T457_CS addr=%llx size=%llu formatted=%u written=%u\n",(unsigned long long)vsharp.base_address,(unsigned long long)size,unsigned(desc.is_formatted),unsigned(desc.is_written));
++VideoCore::Buffer dl(instance,scheduler,VideoCore::MemoryUsage::Download,0,vk::BufferUsageFlagBits::eTransferDst,size);
++scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
++if(auto barrier=vk_buffer->GetBarrier(vk::AccessFlagBits2::eTransferRead,vk::PipelineStageFlagBits2::eTransfer))cmd.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&*barrier});
++cmd.copyBuffer(vk_buffer->Handle(),dl.Handle(),vk::BufferCopy{offset,0,size});scheduler.Finish();
++{std::ofstream f("cs-source-buffer.bin",std::ios::binary);f.write(reinterpret_cast<const char*>(dl.mapped_data.data()),size);}
++
++}
++const u32 offset_aligned = Common::AlignDown(offset, alignment);
+             const u32 adjust = offset - offset_aligned;
+             if (adjust % 4 != 0) {
+                 LOG_WARNING(Render_Vulkan, "Buffer binding {} in shader {:#x} isn't dword aligned",
+@@ -871,6 +882,7 @@
+ 
+             auto& image = texture_cache.GetImage(image_id);
+             auto& image_view = texture_cache.FindTexture(image_id, desc);
++if(image.info.guest_address==0x7c370000 || image.info.guest_address==0x7e440000){static unsigned n=0;char tag[96];std::snprintf(tag,sizeof(tag),"sample-%u-%llx",n++,(unsigned long long)image.info.guest_address);bink_dump_image(instance,scheduler,image,tag);std::fprintf(stderr,"T457_SAMPLE %s fmt=%u width=%u height=%u pitch=%u\n",tag,unsigned(image.info.pixel_format),image.info.size.width,image.info.size.height,image.info.pitch);}
+ 
+             // The image is either bound as storage in a separate descriptor or bound as render
+             // target in feedback loop. Depth images are excluded because they can't be bound as

@@ -1,0 +1,13 @@
+{
+  "base": "be847277",
+  "production_change": "none: desc.is_written already invalidates all overlapping images in T450",
+  "numbering": "Replay draws differ by character; identify HDR stages by GPU address, not D94/D104 ordinal.",
+  "source": "7cb68000 immediately after resource binding for compute read, before dispatch",
+  "tonemap": "last sample-4-7c370000 and sample-5-7e440000, after FindTexture",
+  "formats": {
+    "122": "B10G11R11_UFLOAT_PACK32",
+    "91": "R16G16B16A16_UNORM"
+  },
+  "switch_archive": "not built: no face improvement",
+  "limitation": "Buffer raw dump is tiled; compare linear image source with sampled destination. No claim that raw buffer equals linear image."
+}

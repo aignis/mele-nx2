@@ -1,0 +1,142 @@
+{
+  "male": {
+    "before-cs-7cb68000.bin": {
+      "face": [
+        0.00021748330858018664,
+        7.989395989312067e-05,
+        5.4330613878038195e-05
+      ],
+      "armor": [
+        3.9081171939247535e-05,
+        3.721555910612408e-05,
+        3.6335593775699016e-05
+      ],
+      "hair": [
+        0.0005496278101084184,
+        0.0002397443810287787,
+        0.00016735855413942921
+      ]
+    },
+    "sample-4-7c370000.bin": {
+      "face": [
+        0.00021748330858018664,
+        7.989395989312067e-05,
+        5.4330613878038195e-05
+      ],
+      "armor": [
+        3.9081171939247535e-05,
+        3.721555910612408e-05,
+        3.6335593775699016e-05
+      ],
+      "hair": [
+        0.0005496278101084184,
+        0.0002397443810287787,
+        0.00016735855413942921
+      ]
+    },
+    "sample-5-7e440000.bin": {
+      "face": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armor": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hair": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "present1_same": true,
+    "present2_rgb": [
+      64
+    ],
+    "initial_depth_equal": 8,
+    "source_destination_identical": true,
+    "present_control_identical": false,
+    "evidence_log": [
+      "T457_CS addr=7cb68000 size=8355840 formatted=1 written=0",
+      "T457_CS addr=7cb68000 size=8355840 formatted=1 written=0",
+      "T457_SAMPLE sample-0-7c370000 fmt=122 width=1920 height=1080 pitch=1920",
+      "T457_SAMPLE sample-1-7c370000 fmt=122 width=1920 height=1080 pitch=1920",
+      "T457_SAMPLE sample-2-7e440000 fmt=91 width=482 height=272 pitch=512",
+      "T457_SAMPLE sample-3-7e440000 fmt=91 width=482 height=272 pitch=512",
+      "T457_SAMPLE sample-4-7c370000 fmt=122 width=1920 height=1080 pitch=1920",
+      "T457_SAMPLE sample-5-7e440000 fmt=91 width=482 height=272 pitch=512"
+    ]
+  },
+  "female": {
+    "before-cs-7cb68000.bin": {
+      "face": [
+        0.0004607039557562934,
+        0.00018119706047905817,
+        0.00013483089870876735
+      ],
+      "armor": [
+        4.826774095234118e-05,
+        7.851477673179225e-05,
+        9.527477465177838e-05
+      ],
+      "hair": [
+        0.07750082366320551,
+        0.011812920862314653,
+        0.003508193346918846
+      ]
+    },
+    "sample-4-7c370000.bin": {
+      "face": [
+        0.0004607039557562934,
+        0.00018119706047905817,
+        0.00013483089870876735
+      ],
+      "armor": [
+        4.826774095234118e-05,
+        7.851477673179225e-05,
+        9.527477465177838e-05
+      ],
+      "hair": [
+        0.07750082366320551,
+        0.011812920862314653,
+        0.003508193346918846
+      ]
+    },
+    "sample-5-7e440000.bin": {
+      "face": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "armor": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hair": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "present1_same": true,
+    "present2_rgb": [
+      64
+    ],
+    "initial_depth_equal": 8,
+    "source_destination_identical": true,
+    "present_control_identical": true,
+    "evidence_log": [
+      "T457_CS addr=7cb68000 size=8355840 formatted=1 written=0",
+      "T457_CS addr=7cb68000 size=8355840 formatted=1 written=0",
+      "T457_SAMPLE sample-0-7c370000 fmt=122 width=1920 height=1080 pitch=1920",
+      "T457_SAMPLE sample-1-7c370000 fmt=122 width=1920 height=1080 pitch=1920",
+      "T457_SAMPLE sample-2-7e440000 fmt=91 width=482 height=272 pitch=512",
+      "T457_SAMPLE sample-3-7e440000 fmt=91 width=482 height=272 pitch=512",
+      "T457_SAMPLE sample-4-7c370000 fmt=122 width=1920 height=1080 pitch=1920",
+      "T457_SAMPLE sample-5-7e440000 fmt=91 width=482 height=272 pitch=512"
+    ]
+  }
+}
