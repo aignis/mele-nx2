@@ -169,6 +169,26 @@ enum class MrtSwizzle : u8 {
 };
 static constexpr u32 MaxColorBuffers = 8;
 
+// Compact export slots only when CB_SHADER_MASK contains a hole.
+template <typename Registers>
+std::array<u8, 8> BuildMrtRemap(const Registers& regs) {
+    std::array<u8, 8> map{0, 1, 2, 3, 4, 5, 6, 7};
+    bool gap = false, sparse = false;
+    for (u32 cb = 0; cb < 8; ++cb) {
+        if (regs.color_shader_mask.GetMask(cb)) sparse |= gap;
+        else gap = true;
+    }
+    if (!sparse) return map;
+    map.fill(8); // Unbound exports must not alias a live attachment.
+    u32 slot = 0;
+    for (u32 cb = 0; cb < 8; ++cb) {
+        if (regs.color_buffers[cb] &&
+            (regs.color_shader_mask.GetMask(cb) & regs.color_target_mask.GetMask(cb)))
+            map[slot++] = cb;
+    }
+    return map;
+}
+
 struct PsColorBuffer {
     AmdGpu::DataFormat data_format : 6;
     AmdGpu::NumberFormat num_format : 4;
@@ -202,6 +222,7 @@ struct HwFragmentRuntimeInfo {
     AmdGpu::PsInput addr_flags;
     u32 num_inputs;
     std::array<PsInput, 32> inputs;
+    std::array<u8, 8> mrt_remap{0, 1, 2, 3, 4, 5, 6, 7};
     std::array<PsColorBuffer, MaxColorBuffers> color_buffers;
     AmdGpu::ShaderExportFormat z_export_format : 4;
     u32 num_samples : 8;
@@ -213,7 +234,8 @@ struct HwFragmentRuntimeInfo {
     u32 : 12;
 
     bool operator==(const HwFragmentRuntimeInfo& other) const {
-        return std::ranges::equal(color_buffers, other.color_buffers) &&
+        return mrt_remap == other.mrt_remap &&
+               std::ranges::equal(color_buffers, other.color_buffers) &&
                en_flags == other.en_flags && addr_flags == other.addr_flags &&
                num_inputs == other.num_inputs && z_export_format == other.z_export_format &&
                num_samples == other.num_samples && mrtz_mask == other.mrtz_mask &&
@@ -276,6 +298,7 @@ struct RuntimeInfo {
         this->sw_stage = l_stage;
         if (stage == HwStage::Fragment) {
             hw.fs.num_samples = 1;
+            hw.fs.mrt_remap = {0, 1, 2, 3, 4, 5, 6, 7};
         }
     }
 
