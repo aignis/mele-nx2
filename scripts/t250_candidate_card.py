@@ -14,7 +14,7 @@ for path in paths:
  d=json.loads(path.read_text());n=int(d['target'].split('-')[0]);assert n in [21,22,23,24,25,26]
  item=d['nro'];f=Path(item['path']);assert f.stat().st_size==item['bytes'],str(f)
  assert hashlib.sha256(f.read_bytes()).hexdigest()==item['sha256'],str(f)
- found[n]=dict(number=n,status='ARTIFACT_VERIFIED',manifest=str(path),target=d['target'],nro=item,gates=d['gates'],physical='PENDING current run; retain build/run logs')
+ found[n]=dict(number=n,status='ARTIFACT_VERIFIED',manifest=str(path),target=d['target'],nro=item,gates=d['gates'],pc_comparison=d.get('pc_comparison'),physical='PENDING current run; retain build/run logs')
 entries=[]
 for n in [26,24,25,21,22,23]:
  entries.append(found.get(n,dict(number=n,status='WAITING_BANKS_AND_COMPOSITION',depends_on=[21,24,25] if n==26 else ['E1 recovery bank' if n==24 else 'E3 suballocation bank'])))
