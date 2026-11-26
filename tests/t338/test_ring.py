@@ -16,11 +16,12 @@ namespace T32 { std::atomic<uint64_t> image_bytes{456}; }
 extern "C" uint64_t t32_pending_bytes(){return 789;}
 extern "C" uint64_t t33_active_bytes(){return 987;}
 extern "C" uint64_t t33_cached_vma(){return 654321;}
-extern "C" int lift_session_path(char *p,size_t n,const char*){snprintf(p,n,"fatal.log");return 1;}
+static int fatal_test_fd;
+extern "C" int lift_session_fatal_write(const char* p,unsigned long n){return write(fatal_test_fd,p,n)==(ssize_t)n;}
 """
 test=r"""
 int main(){
- int fd=open("fatal.log",O_CREAT|O_TRUNC|O_WRONLY,0600); close(fd);
+ fatal_test_fd=open("fatal.log",O_CREAT|O_TRUNC|O_WRONLY,0600);
  for(int i=1;i<=40;++i){t33_graphics(0x1234);t33_compute(0x5678);t33_submit(i,i==40);}
  if(access("fatal.log",F_OK)) return 1;
  FILE* f=fopen("fatal.log","rb");fseek(f,0,SEEK_END);if(ftell(f)!=0)return 2;fclose(f);

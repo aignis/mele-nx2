@@ -102,10 +102,9 @@ extern "C" void t33_fatal(const char* op,int32_t result) {
  if(t33_dumped.test_and_set()) return;
  T33Row rows[32]{}; uint64_t count;
  {std::lock_guard lock(t33_mutex); count=t33_seq; for(unsigned i=0;i<32;++i)rows[i]=t33_rows[i];}
- char path[512]; int out=-1; if(lift_session_path(path,sizeof path,"t8-fatal.log")) out=open(path,O_WRONLY|O_APPEND);
- char line[512]; auto emit=[&](int n){if(n<=0 || n>=(int)sizeof line)return; (void)write(2,line,n); if(out>=0)(void)write(out,line,n);};
+ char line[512]; auto emit=[&](int n){if(n<=0 || n>=(int)sizeof line)return; (void)write(2,line,n); (void)lift_session_fatal_write(line,(unsigned long)n);};
  emit(snprintf(line,sizeof line,"T33_FATAL operation=%s result=%d\n",op,result));
  uint64_t start=count>32?count-31:1;
  for(uint64_t i=start;i<=count;++i){auto &r=rows[(i-1)%32];emit(snprintf(line,sizeof line,"T33_SUBMIT seq=%llu tick=%llu tick_ms=%llu graphics_hash=%016llx compute_hash=%016llx vma_block_bytes=%llu type0_used=%llu active_bytes=%llu pending_bytes=%llu tex_image_bytes=%llu preventive=%u\n",(unsigned long long)r.seq,(unsigned long long)r.tick,(unsigned long long)r.tick_ms,(unsigned long long)r.gfx,(unsigned long long)r.compute,(unsigned long long)r.vma,(unsigned long long)r.type0,(unsigned long long)r.active,(unsigned long long)r.pending,(unsigned long long)r.tex,r.drain));}
- if(out>=0){fsync(out);close(out);}
+
 }
