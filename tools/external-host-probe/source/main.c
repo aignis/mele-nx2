@@ -1,0 +1,142 @@
+// SPDX-License-Identifier: MIT
+#include <switch.h>
+#include <vulkan/vulkan.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <stdarg.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/stat.h>
+#include <errno.h>
+#define STR1(x) #x
+#define STR(x) STR1(x)
+#ifndef PROBE_BUILD_ID
+#define PROBE_BUILD_ID unversioned
+#endif
+static FILE *logfile;
+static void record(const char *fmt, ...) {
+    va_list a; va_start(a,fmt); vfprintf(logfile,fmt,a); va_end(a);
+    fflush(logfile); fsync(fileno(logfile));
+}
+#define CHECK(x) do { VkResult r=(x); record("%s result=%d\n",#x,r); if(r!=VK_SUCCESS) goto done; } while(0)
+static int run(void) {
+    int pass=0, submitted=0; uint64_t maximum=0;
+    VkInstance instance=VK_NULL_HANDLE; VkDevice device=VK_NULL_HANDLE;
+    VkBuffer buffer=VK_NULL_HANDLE; VkDeviceMemory memory=VK_NULL_HANDLE;
+    VkCommandPool pool=VK_NULL_HANDLE; VkFence fence=VK_NULL_HANDLE;
+    void *arena=NULL, *mapped=NULL;
+    const VkDeviceSize size=64ull*1024*1024;
+    VkApplicationInfo app={.sType=VK_STRUCTURE_TYPE_APPLICATION_INFO,.pApplicationName="external-host-probe",.apiVersion=VK_API_VERSION_1_1};
+    VkInstanceCreateInfo ici={.sType=VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,.pApplicationInfo=&app};
+    CHECK(vkCreateInstance(&ici,NULL,&instance));
+    VkPhysicalDevice physical[8]; uint32_t count=8;
+    CHECK(vkEnumeratePhysicalDevices(instance,&count,physical));
+    if(!count) goto done;
+    VkPhysicalDevice gpu=physical[0];
+    VkExtensionProperties extensions[256]; count=256;
+    CHECK(vkEnumerateDeviceExtensionProperties(gpu,NULL,&count,extensions));
+    int supported=0; for(uint32_t i=0;i<count;i++) if(!strcmp(extensions[i].extensionName,VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME)) supported=1;
+    record("VK_EXT_external_memory_host supported=%d\n",supported);
+    if(!supported) goto done;
+    VkPhysicalDeviceExternalMemoryHostPropertiesEXT hp={.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT};
+    VkPhysicalDeviceProperties2 props={.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2,.pNext=&hp};
+    vkGetPhysicalDeviceProperties2(gpu,&props);
+    record("device=%s driverVersion=%u minImportedHostPointerAlignment=%llu\n",props.properties.deviceName,props.properties.driverVersion,(unsigned long long)hp.minImportedHostPointerAlignment);
+    VkPhysicalDeviceMemoryProperties mp; vkGetPhysicalDeviceMemoryProperties(gpu,&mp);
+    for(uint32_t i=0;i<mp.memoryTypeCount;i++) record("memoryType=%u flags=0x%x heap=%u\n",i,mp.memoryTypes[i].propertyFlags,mp.memoryTypes[i].heapIndex);
+    VkQueueFamilyProperties families[64]; count=64; vkGetPhysicalDeviceQueueFamilyProperties(gpu,&count,families);
+    uint32_t family=UINT32_MAX; for(uint32_t i=0;i<count;i++) if(families[i].queueCount && (families[i].queueFlags&(VK_QUEUE_TRANSFER_BIT|VK_QUEUE_GRAPHICS_BIT|VK_QUEUE_COMPUTE_BIT))) {family=i;break;}
+    if(family==UINT32_MAX) goto done;
+    float priority=1; VkDeviceQueueCreateInfo qi={.sType=VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO,.queueFamilyIndex=family,.queueCount=1,.pQueuePriorities=&priority};
+    const char *ext=VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME;
+    VkDeviceCreateInfo di={.sType=VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO,.queueCreateInfoCount=1,.pQueueCreateInfos=&qi,.enabledExtensionCount=1,.ppEnabledExtensionNames=&ext};
+    CHECK(vkCreateDevice(gpu,&di,NULL,&device));
+    VkQueue queue; vkGetDeviceQueue(device,family,0,&queue);
+    VkPhysicalDeviceExternalBufferInfo eb={.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO,.usage=VK_BUFFER_USAGE_TRANSFER_DST_BIT,.handleType=VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT};
+    VkExternalBufferProperties ep={.sType=VK_STRUCTURE_TYPE_EXTERNAL_BUFFER_PROPERTIES}; vkGetPhysicalDeviceExternalBufferProperties(gpu,&eb,&ep);
+    record("externalMemoryFeatures=0x%x compatibleHandleTypes=0x%x\n",ep.externalMemoryProperties.externalMemoryFeatures,ep.externalMemoryProperties.compatibleHandleTypes);
+    if(!(ep.externalMemoryProperties.externalMemoryFeatures&VK_EXTERNAL_MEMORY_FEATURE_IMPORTABLE_BIT)) goto done;
+    VkExternalMemoryBufferCreateInfo be={.sType=VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_BUFFER_CREATE_INFO,.handleTypes=VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT};
+    VkBufferCreateInfo bi={.sType=VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,.pNext=&be,.size=size,.usage=VK_BUFFER_USAGE_TRANSFER_DST_BIT,.sharingMode=VK_SHARING_MODE_EXCLUSIVE};
+    CHECK(vkCreateBuffer(device,&bi,NULL,&buffer));
+    VkMemoryRequirements req; vkGetBufferMemoryRequirements(device,buffer,&req);
+    VkDeviceSize alignment=hp.minImportedHostPointerAlignment;
+    if(alignment<req.alignment) alignment=req.alignment;
+    if(alignment<sizeof(void*)) alignment=sizeof(void*);
+    VkDeviceSize bytes=(req.size+alignment-1)/alignment*alignment;
+    record("requested=%llu allocationSize=%llu alignment=%llu source=aligned_heap_standin_guest_arena\n",(unsigned long long)size,(unsigned long long)bytes,(unsigned long long)alignment);
+    if(!alignment || (alignment&(alignment-1)) || posix_memalign(&arena,(size_t)alignment,(size_t)bytes)) {record("heap_allocation_failed\n");goto done;}
+    PFN_vkGetMemoryHostPointerPropertiesEXT query=(PFN_vkGetMemoryHostPointerPropertiesEXT)vkGetDeviceProcAddr(device,"vkGetMemoryHostPointerPropertiesEXT");
+    if(!query) goto done;
+    VkMemoryHostPointerPropertiesEXT ptr={.sType=VK_STRUCTURE_TYPE_MEMORY_HOST_POINTER_PROPERTIES_EXT};
+    record("vkGetMemoryHostPointerPropertiesEXT pointer=%p\n",arena);
+    CHECK(query(device,VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT,arena,&ptr));
+    uint32_t bits=ptr.memoryTypeBits & req.memoryTypeBits;
+    record("hostPointerMemoryTypeBits=0x%x bufferMemoryTypeBits=0x%x intersection=0x%x\n",ptr.memoryTypeBits,req.memoryTypeBits,bits);
+    uint32_t type=UINT32_MAX;
+    for(uint32_t i=0;i<mp.memoryTypeCount;i++) if((bits&(1u<<i)) && (mp.memoryTypes[i].propertyFlags&VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT)) {type=i;if(mp.memoryTypes[i].propertyFlags&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT) break;}
+    if(type==UINT32_MAX) {record("no_host_visible_type\n");goto done;}
+    int coherent=!!(mp.memoryTypes[type].propertyFlags&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+    VkMemoryDedicatedAllocateInfo dedicated={.sType=VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO,.buffer=buffer};
+    VkImportMemoryHostPointerInfoEXT imp={.sType=VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT,.pNext=&dedicated,.handleType=VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT,.pHostPointer=arena};
+    VkMemoryAllocateInfo ai={.sType=VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO,.pNext=&imp,.allocationSize=bytes,.memoryTypeIndex=type};
+    CHECK(vkAllocateMemory(device,&ai,NULL,&memory)); maximum=bytes;
+    CHECK(vkBindBufferMemory(device,buffer,memory,0));
+    CHECK(vkMapMemory(device,memory,0,VK_WHOLE_SIZE,0,&mapped));
+    memset(mapped,0,(size_t)bytes);
+    VkMappedMemoryRange range={.sType=VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,.memory=memory,.offset=0,.size=VK_WHOLE_SIZE};
+    if(!coherent) CHECK(vkFlushMappedMemoryRanges(device,1,&range));
+    record("selectedMemoryType=%u coherent=%d flush_required=%d invalidate_required=%d\n",type,coherent,!coherent,!coherent);
+    VkCommandPoolCreateInfo pci={.sType=VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO,.queueFamilyIndex=family}; CHECK(vkCreateCommandPool(device,&pci,NULL,&pool));
+    VkCommandBufferAllocateInfo ca={.sType=VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO,.commandPool=pool,.level=VK_COMMAND_BUFFER_LEVEL_PRIMARY,.commandBufferCount=1};
+    VkCommandBuffer cmd; CHECK(vkAllocateCommandBuffers(device,&ca,&cmd));
+    VkCommandBufferBeginInfo begin={.sType=VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO}; CHECK(vkBeginCommandBuffer(cmd,&begin));
+    for(uint32_t i=0;i<4;i++) vkCmdFillBuffer(cmd,buffer,i*(size/4),size/4,0x13579bdfu^(0x11111111u*i));
+    VkBufferMemoryBarrier barrier={.sType=VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER,.srcAccessMask=VK_ACCESS_TRANSFER_WRITE_BIT,.dstAccessMask=VK_ACCESS_HOST_READ_BIT,.srcQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED,.dstQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED,.buffer=buffer,.offset=0,.size=size};
+    vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_HOST_BIT,0,0,NULL,1,&barrier,0,NULL);
+    CHECK(vkEndCommandBuffer(cmd));
+    VkFenceCreateInfo fi={.sType=VK_STRUCTURE_TYPE_FENCE_CREATE_INFO}; CHECK(vkCreateFence(device,&fi,NULL,&fence));
+    VkSubmitInfo si={.sType=VK_STRUCTURE_TYPE_SUBMIT_INFO,.commandBufferCount=1,.pCommandBuffers=&cmd};
+    CHECK(vkQueueSubmit(queue,1,&si,fence)); submitted=1;
+    CHECK(vkWaitForFences(device,1,&fence,VK_TRUE,30000000000ull));
+    if(!coherent) CHECK(vkInvalidateMappedMemoryRanges(device,1,&range));
+    uint64_t bad=0,first=UINT64_MAX;
+    const volatile unsigned char *cpu=arena;
+    for(uint64_t i=0;i<size;i++) { uint32_t pattern=0x13579bdfu^(0x11111111u*(uint32_t)(i/(size/4))); unsigned char expected=(pattern>>((i%4)*8))&255; if(cpu[i]!=expected) {if(!bad) first=i;bad++;} }
+    record("CPU_original_pointer_byte_compare bytes=%llu mismatches=%llu first=%llu flush_used=%d invalidate_used=%d\n",(unsigned long long)size,(unsigned long long)bad,(unsigned long long)first,!coherent,!coherent);
+    pass=bad==0;
+done:
+    record("RESULT pass=%d max_imported_allocation_tested=%llu max_cpu_verified_size=%llu buffer_test_limit=67108864 (not_driver_limit)\n",pass,(unsigned long long)maximum,(unsigned long long)(pass?size:0));
+    if(device) {
+        if(submitted) { VkResult idle=vkDeviceWaitIdle(device); record("cleanup_idle=%d\n",idle); }
+        if(mapped) vkUnmapMemory(device,memory);
+        if(fence) vkDestroyFence(device,fence,NULL);
+        if(pool) vkDestroyCommandPool(device,pool,NULL);
+        if(buffer) vkDestroyBuffer(device,buffer,NULL);
+        if(memory) vkFreeMemory(device,memory,NULL);
+        vkDestroyDevice(device,NULL);
+    }
+    free(arena); if(instance) vkDestroyInstance(instance,NULL);
+    return pass?0:1;
+}
+int main(void) {
+    if(R_FAILED(smInitialize())) return 2;
+    if(R_FAILED(fsdevMountSdmc())) {smExit();return 2;}
+    mkdir("sdmc:/external-host-probe",0777);
+    char path[160], directory[128]; int fd=-1;
+    // mkdir atomically reserves a fresh directory, including after an interrupted boot.
+    for(unsigned i=0;i<100000;i++) {
+        snprintf(directory,sizeof(directory),"sdmc:/external-host-probe/run-%05u",i);
+        if(mkdir(directory,0777)==0) {
+            snprintf(path,sizeof(path),"%s/probe.log",directory);
+            fd=open(path,O_WRONLY|O_CREAT|O_EXCL,0666); break;
+        }
+        if(errno!=EEXIST) break;
+    }
+    if(fd<0) return 2;
+    logfile=fdopen(fd,"w"); if(!logfile) {close(fd);return 2;}
+    record("external-host-probe T299 build=" STR(PROBE_BUILD_ID) " %s %s run=%s\n",__DATE__,__TIME__,path);
+    int rc=run(); fclose(logfile); fsdevUnmountDevice("sdmc"); smExit(); return rc;
+}
