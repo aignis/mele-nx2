@@ -7,7 +7,7 @@ shutil.copytree(r/'renderer/switch_videocore/nro32',a.output/'overlay')
 receipts=[];objects=[]
 flags=manifest['objects'][0]['command'];flags=flags[1:flags.index('-c')];flags=['-I'+str(r/'runtime/switch/source'),'-I'+str(r/'renderer/switch_videocore/diagnostics'),*flags]
 flags.insert(0,'-I'+str(a.output/'overlay/include'))
-flags += ['-DT292_BUFFER_GC='+a.gc, '-DT292_BUDGET_MIB='+a.budget_mib]
+flags += ['-DT292_BUFFER_GC='+a.gc, '-DT292_BUDGET_MIB='+a.budget_mib, '-DME1_HOST_IMPORT_BUFFERS=1']
 for rel in rels:
  dst=a.output/'overlay/src/video_core'/rel
  member='src__video_core__'+rel.replace('/','__')+'.o';obj=a.output/member

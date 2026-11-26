@@ -2,7 +2,9 @@
 #include <cstdint>
 #include <limits>
 namespace T351 {
-struct Limits { uint64_t max_buffer, max_allocation, host_alignment, atom, storage_alignment, max_storage_range, max_uniform_range; };
+inline void* test_host{};
+inline uint64_t test_bias{},test_size{};
+struct Limits { uint64_t max_buffer, max_allocation, host_alignment, atom, storage_alignment, max_storage_range, max_uniform_range, uniform_alignment; };
 struct Range { uint64_t offset, size; };
 inline bool PowerOfTwo(uint64_t n) { return n && !(n & (n-1)); }
 inline bool AlignRange(uint64_t offset, uint64_t size, uint64_t allocation_size, uint64_t atom, Range &out) {
@@ -16,7 +18,7 @@ inline bool AlignRange(uint64_t offset, uint64_t size, uint64_t allocation_size,
  out={start,end-start};return true;
 }
 inline bool SingleBufferSupported(uint64_t arena, uintptr_t ptr, const Limits& l) {
- return arena && PowerOfTwo(l.host_alignment) && PowerOfTwo(l.atom) && PowerOfTwo(l.storage_alignment)
+ return arena && PowerOfTwo(l.host_alignment) && PowerOfTwo(l.atom) && PowerOfTwo(l.storage_alignment) && PowerOfTwo(l.uniform_alignment)
     && !(ptr & (l.host_alignment-1)) && arena % l.host_alignment == 0
     && arena<=l.max_buffer && arena<=l.max_allocation && l.max_storage_range && l.max_uniform_range;
 }

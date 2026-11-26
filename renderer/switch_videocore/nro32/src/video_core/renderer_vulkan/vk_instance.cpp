@@ -20,6 +20,9 @@
 #include "video_core/renderer_vulkan/vk_platform.h"
 
 #include <vk_mem_alloc.h>
+#if ME1_HOST_IMPORT_BUFFERS
+#include "t351_host_import.h"
+#endif
 #include "t8_oom_diag.h"
 #include "t196_buffer_diag.h"
 #include "t198_prealloc_drain.h"
@@ -269,6 +272,9 @@ bool Instance::CreateDevice() {
                "Required Vulkan feature unavailable: nullDescriptor");
 
     // Optional
+#if ME1_HOST_IMPORT_BUFFERS
+    T351::enabled=add_extension(VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME);
+#endif
     maintenance_8 = add_extension(VK_KHR_MAINTENANCE_8_EXTENSION_NAME);
     attachment_feedback_loop = add_extension(VK_EXT_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_EXTENSION_NAME);
     if (attachment_feedback_loop) {
@@ -849,6 +855,9 @@ vk::Format Instance::GetSupportedFormat(const vk::Format format,
 #include "video_core/renderer_vulkan/vk_platform.h"
 
 #include <vk_mem_alloc.h>
+#if ME1_HOST_IMPORT_BUFFERS
+#include "t351_host_import.h"
+#endif
 
 #include "t292_budget.h"
 namespace Vulkan {
@@ -1095,6 +1104,9 @@ bool Instance::CreateDevice() {
                "Required Vulkan feature unavailable: nullDescriptor");
 
     // Optional
+#if ME1_HOST_IMPORT_BUFFERS
+    T351::enabled=add_extension(VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME);
+#endif
     maintenance_8 = add_extension(VK_KHR_MAINTENANCE_8_EXTENSION_NAME);
     attachment_feedback_loop = add_extension(VK_EXT_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_EXTENSION_NAME);
     if (attachment_feedback_loop) {

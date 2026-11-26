@@ -2,7 +2,7 @@
 #include <cassert>
 #include <cstdint>
 int main(){
- using namespace T351; constexpr uint64_t M=1024*1024,arena=3584*M;Limits l{4ull*1024*M,4ull*1024*M,65536,64,16,0xffffffff,65536};
+ using namespace T351; constexpr uint64_t M=1024*1024,arena=3584*M;Limits l{4ull*1024*M,4ull*1024*M,65536,64,16,0xffffffff,65536,16};
  assert(SingleBufferSupported(arena,0x200000,l));assert(!SingleBufferSupported(arena,0x200001,l));
  l.max_buffer=512*M;assert(!SingleBufferSupported(arena,0x200000,l));l.max_buffer=arena;l.max_allocation=arena-1;assert(!SingleBufferSupported(arena,0x200000,l));
  Range r{};assert(AlignRange(65,64,1000,64,r)&&r.offset==64&&r.size==128);assert(AlignRange(990,10,1000,64,r)&&r.offset==960&&r.size==40);assert(!AlignRange(999,2,1000,64,r));assert(!AlignRange(0,1,1000,3,r));
