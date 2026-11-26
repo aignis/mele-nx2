@@ -1,3 +1,4 @@
+#include "t376_metrics.h"
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "t196_buffer_diag.h"
 #include "t198_prealloc_drain.h"
@@ -186,6 +187,9 @@ extern "C" void t290_memory_sample(uint64_t tick_ms) {
  auto extra=strlen(fields);
  snprintf(fields+extra,sizeof(fields)-extra," preventive_drains=%llu preventive_freed=%llu preventive_waits=%llu tex_image_bytes=%llu",
  (unsigned long long)T32::drains.load(),(unsigned long long)T32::freed.load(),(unsigned long long)T32::waits.load(),(unsigned long long)T32::image_bytes.load());
+ auto metrics=strlen(fields);
+ snprintf(fields+metrics,sizeof(fields)-metrics," t351_flushes=%llu t351_flush_bytes=%llu t351_read_memory_calls=%llu t351_invalidates=%llu",
+ (unsigned long long)T376::flushes.load(),(unsigned long long)T376::flush_bytes.load(),(unsigned long long)T376::read_memory_calls.load(),(unsigned long long)T376::invalidates.load());
  record("memory_sample",fields,true);
 }
 
