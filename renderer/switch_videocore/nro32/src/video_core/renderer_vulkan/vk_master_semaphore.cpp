@@ -1,0 +1,65 @@
+#include "t272_stage_diag.h"
+// SPDX-FileCopyrightText: Copyright 2020 yuzu Emulator Project
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+#include <limits>
+#include "video_core/renderer_vulkan/vk_instance.h"
+#include "video_core/renderer_vulkan/vk_master_semaphore.h"
+
+#include "common/assert.h"
+#include "t249_oom_retry.h"
+
+namespace Vulkan {
+
+constexpr u64 WAIT_TIMEOUT = std::numeric_limits<u64>::max();
+
+MasterSemaphore::MasterSemaphore(const Instance& instance_) : instance{instance_} {
+    const vk::StructureChain semaphore_chain = {
+        vk::SemaphoreCreateInfo{},
+        vk::SemaphoreTypeCreateInfo{
+            .semaphoreType = vk::SemaphoreType::eTimeline,
+            .initialValue = 0,
+        },
+    };
+    auto [semaphore_result, sem] =
+        instance.GetDevice().createSemaphoreUnique(semaphore_chain.get());
+    ASSERT_MSG(semaphore_result == vk::Result::eSuccess, "Failed to create master semaphore: {}",
+               vk::to_string(semaphore_result));
+    semaphore = std::move(sem);
+}
+
+MasterSemaphore::~MasterSemaphore() = default;
+
+void MasterSemaphore::Refresh() {
+    u64 this_tick{};
+    u64 counter{};
+    do {
+        this_tick = gpu_tick.load(std::memory_order_acquire);
+        auto [counter_result, cntr] = instance.GetDevice().getSemaphoreCounterValue(*semaphore);
+        T272::RefreshResult(static_cast<int32_t>(counter_result),this_tick,reinterpret_cast<uintptr_t>(__builtin_extract_return_addr(__builtin_return_address(0))));
+        ASSERT_MSG(counter_result == vk::Result::eSuccess,
+                   "Failed to get master semaphore value: {}", vk::to_string(counter_result));
+        counter = cntr;
+        if (counter < this_tick) {
+            return;
+        }
+    } while (!gpu_tick.compare_exchange_weak(this_tick, counter, std::memory_order_release,
+                                             std::memory_order_relaxed));
+}
+
+void MasterSemaphore::Wait(u64 tick) {
+    // Existing callers require completion before reusing or destroying resources.
+    while (Wait(tick, WAIT_TIMEOUT) != vk::Result::eSuccess) {}
+}
+
+vk::Result MasterSemaphore::Wait(u64 tick, u64 timeout_ns) {
+    if (IsFree(tick)) return vk::Result::eSuccess;
+    Refresh();
+    if (IsFree(tick)) return vk::Result::eSuccess;
+    const vk::SemaphoreWaitInfo wait_info{
+        .semaphoreCount=1,.pSemaphores=&semaphore.get(),.pValues=&tick};
+    const auto result=instance.GetDevice().waitSemaphores(&wait_info,timeout_ns);
+    if(result==vk::Result::eSuccess) Refresh();
+    return result;
+}
+} // namespace Vulkan
