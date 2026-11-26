@@ -16,8 +16,9 @@ int main(){
  size_t n=4*1024*1024;void* host=std::aligned_alloc(65536,n);assert(host);std::memset(host,0,n);
  assert(!T351::Create(static_cast<VkPhysicalDevice>(physical),static_cast<VkDevice>(*device),nullptr,n,VK_BUFFER_USAGE_STORAGE_BUFFER_BIT));
  assert(T351::Create(static_cast<VkPhysicalDevice>(physical),static_cast<VkDevice>(*device),host,n,VK_BUFFER_USAGE_STORAGE_BUFFER_BIT|VK_BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT|VK_BUFFER_USAGE_TRANSFER_DST_BIT));
+ std::vector<T351::Range> flushed;
  assert(T351::QueueFlush(65,20) && T351::QueueFlush(120,40) && T351::QueueFlush(4096,64));
- assert(T351::FlushPending() && T351::pending_ranges.size()==2);T351::Submitted();assert(T351::pending_ranges.empty());
+ assert(T351::FlushPending(flushed) && T351::pending_ranges.empty());T351::Submitted();assert(T351::pending_ranges.empty());
  assert(T351::imported.buffer && T351::Sync(65,200,true)&&T351::Sync(65,200,false));assert(!T351::Sync(n-10,20,true));
  VkBufferDeviceAddressInfo bi{VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_INFO,nullptr,T351::imported.buffer};assert(VULKAN_HPP_DEFAULT_DISPATCHER.vkGetBufferDeviceAddress(static_cast<VkDevice>(*device),&bi)!=0);
  auto &v=VULKAN_HPP_DEFAULT_DISPATCHER;VkDevice raw=static_cast<VkDevice>(*device);

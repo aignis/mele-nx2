@@ -4,6 +4,7 @@
 #include <vk_mem_alloc.h>
 #include <cstdint>
 #include <cstdio>
+#include <mutex>
 #ifdef __SWITCH__
 #include "common/logging/log.h"
 #include "lift_session.h"
@@ -55,15 +56,24 @@ inline bool Create(VkPhysicalDevice physical,VkDevice device,void* host,uint64_t
  imported={device,mem,b,req.size,limits.atom,true};return report("complete",VK_SUCCESS,true);
 }
 inline std::vector<Range> pending_ranges;
-inline bool QueueFlush(uint64_t offset,uint64_t size) { Range r{};if(!AlignRange(offset,size,imported.size,imported.atom,r))return false;pending_ranges.push_back(r);return true; }
-inline bool FlushPending() {
- if(pending_ranges.empty())return true;
- MergeRanges(pending_ranges);std::vector<VkMappedMemoryRange> ranges;ranges.reserve(pending_ranges.size());uint64_t bytes=0;
- for(auto r:pending_ranges){ranges.push_back(VkMappedMemoryRange{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,nullptr,imported.mem,r.offset,r.size});bytes+=r.size;}
- if(VULKAN_HPP_DEFAULT_DISPATCHER.vkFlushMappedMemoryRanges(imported.dev,(uint32_t)ranges.size(),ranges.data())!=VK_SUCCESS)return false;
+inline std::mutex pending_mutex;
+inline bool QueueFlush(uint64_t offset,uint64_t size) {
+ if(!size)return true;
+ Range r{};if(!AlignRange(offset,size,imported.size,imported.atom,r))return false;
+ std::lock_guard lock(pending_mutex);pending_ranges.push_back(r);return true;
+}
+inline bool FlushPending(std::vector<Range>& local) {
+ {std::lock_guard lock(pending_mutex);local.swap(pending_ranges);}
+ if(local.empty())return true;
+ MergeRanges(local);std::vector<VkMappedMemoryRange> ranges;ranges.reserve(local.size());uint64_t bytes=0;
+ for(auto r:local){ranges.push_back(VkMappedMemoryRange{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,nullptr,imported.mem,r.offset,r.size});bytes+=r.size;}
+ if(VULKAN_HPP_DEFAULT_DISPATCHER.vkFlushMappedMemoryRanges(imported.dev,(uint32_t)ranges.size(),ranges.data())!=VK_SUCCESS){
+  std::lock_guard lock(pending_mutex);pending_ranges.insert(pending_ranges.end(),local.begin(),local.end());return false;
+ }
  ++T376::flushes;T376::flush_bytes+=bytes;return true;
 }
-inline void Submitted() { pending_ranges.clear(); }
-inline void Destroy() {pending_ranges.clear();auto &d=VULKAN_HPP_DEFAULT_DISPATCHER;if(!imported.buffer)return;if(imported.mapped)d.vkUnmapMemory(imported.dev,imported.mem);d.vkDestroyBuffer(imported.dev,imported.buffer,nullptr);d.vkFreeMemory(imported.dev,imported.mem,nullptr);imported={};}
+inline void Submitted() {}
+inline void SubmitFailed(const std::vector<Range>& local) {std::lock_guard lock(pending_mutex);pending_ranges.insert(pending_ranges.end(),local.begin(),local.end());}
+inline void Destroy() {{std::lock_guard lock(pending_mutex);pending_ranges.clear();}auto &d=VULKAN_HPP_DEFAULT_DISPATCHER;if(!imported.buffer)return;if(imported.mapped)d.vkUnmapMemory(imported.dev,imported.mem);d.vkDestroyBuffer(imported.dev,imported.buffer,nullptr);d.vkFreeMemory(imported.dev,imported.mem,nullptr);imported={};}
 inline bool Sync(uint64_t offset,uint64_t size,bool flush) {Range r{};if(!AlignRange(offset,size,imported.size,imported.atom,r))return false;VkMappedMemoryRange range{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,nullptr,imported.mem,r.offset,r.size};auto &d=VULKAN_HPP_DEFAULT_DISPATCHER;auto result=flush?d.vkFlushMappedMemoryRanges(imported.dev,1,&range):d.vkInvalidateMappedMemoryRanges(imported.dev,1,&range);if(result==VK_SUCCESS){if(flush){++T376::flushes;T376::flush_bytes+=r.size;}else ++T376::invalidates;}return result==VK_SUCCESS;}
 }
