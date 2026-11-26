@@ -1,0 +1,90 @@
+--- rasterizer.cpp
++++ rasterizer.cpp
+@@ -1627,10 +1627,10 @@
+ #endif
+ 
+ namespace { static void bink_dump_image(const Vulkan::Instance& instance, Vulkan::Scheduler& scheduler,
+-                            VideoCore::Image& img, const char* tag) {
++                            VideoCore::Image& img, const char* tag, bool stencil=false) {
+     const u32 w = img.info.size.width;
+     const u32 h = img.info.size.height;
+-    const u32 bpp = std::max(1u, img.info.num_bits / 8u);
++    const u32 bpp = stencil ? 1u : std::max(1u, img.info.num_bits / 8u);
+     const u64 sz = u64(w) * h * bpp;
+     if (!sz || sz > 32 * 1024 * 1024) return;
+     VideoCore::Buffer dl(instance, scheduler, VideoCore::MemoryUsage::Download, 0,
+@@ -1642,7 +1642,7 @@
+         .bufferOffset = 0,
+         .bufferRowLength = w,
+         .bufferImageHeight = h,
+-        .imageSubresource = {vk::ImageAspectFlagBits::eColor, 0, 0, 1},
++        .imageSubresource = {stencil ? vk::ImageAspectFlagBits::eStencil : vk::ImageAspectFlagBits::eColor, 0, 0, 1},
+         .imageOffset = {0, 0, 0},
+         .imageExtent = {w, h, 1},
+     };
+@@ -1873,6 +1873,40 @@
+     if (!BindResources(pipeline)) {
+         return;
+     }
++
++    static unsigned t409_n=0; const unsigned dn=t409_n++;
++    const auto& dk=pipeline->GetGraphicsKey();
++    std::fprintf(stderr,"T409_DRAW n=%u indexed=%u indices=%u mrt=%x\n",dn,is_indexed,regs.num_indices,dk.mrt_mask);
++    char fn[128];std::snprintf(fn,sizeof(fn),"draw-%04u-regs.bin",dn);
++    {std::ofstream f(fn,std::ios::binary);f.write(reinterpret_cast<const char*>(&regs),sizeof(regs));}
++    std::snprintf(fn,sizeof(fn),"draw-%04u-key.bin",dn);
++    {std::ofstream f(fn,std::ios::binary);f.write(reinterpret_cast<const char*>(&dk),sizeof(dk));}
++    for(const auto* st:pipeline->GetStages()) if(st){
++      std::fprintf(stderr,"T409_SHADER draw=%u hash=%llx images=%zu buffers=%zu\n",dn,(unsigned long long)st->pgm_hash,st->images.size(),st->buffers.size());
++      unsigned ti=0;for(const auto& im:st->images){auto ts=im.GetSharp(*st);
++        std::fprintf(stderr,"T409_TEXTURE draw=%u hash=%llx slot=%u guest=%llx dfmt=%u nfmt=%u width=%u height=%u pitch=%u\n",dn,(unsigned long long)st->pgm_hash,ti++,(unsigned long long)ts.Address(),unsigned(ts.GetDataFmt()),unsigned(ts.GetNumberFmt()),unsigned(ts.width),unsigned(ts.height),unsigned(ts.pitch));
++      }
++    }
++
++
++    std::fprintf(stderr,"T409_STATE draw=%u colors=%u shader_mask=%08x\n",dn,dk.num_color_attachments,*reinterpret_cast<const unsigned*>(&dk.cb_shader_mask));
++    for(unsigned c=0;c<dk.num_color_attachments;c++){
++      auto bc=dk.blend_controls[c];std::fprintf(stderr,"T409_RT draw=%u slot=%u guest=%llx mask=%x blend=%u src=%u dst=%u op=%u image=%u\n",dn,c,(unsigned long long)regs.color_buffers[c].Address(),unsigned(dk.write_masks[c]),unsigned(bc.enable),unsigned(bc.color_src_factor),unsigned(bc.color_dst_factor),unsigned(bc.color_func),unsigned(bool(cb_descs[c].first)));
++      if(cb_descs[c].first){auto& im=texture_cache.GetImage(cb_descs[c].first);std::fprintf(stderr,"T409_RTINFO draw=%u slot=%u width=%u height=%u bits=%u fmt=%u\n",dn,c,im.info.size.width,im.info.size.height,im.info.num_bits,unsigned(im.info.pixel_format));}
++    }
++    for(const auto* st:pipeline->GetStages())if(st){char path[128];std::snprintf(path,sizeof(path),"draw-%04u-shader-%llx-ud.bin",dn,(unsigned long long)st->pgm_hash);std::ofstream f(path,std::ios::binary);f.write(reinterpret_cast<const char*>(st->flattened_ud_buf.data()),st->flattened_ud_buf.size()*4);}
++
++    for(const auto* st:pipeline->GetStages())if(st){unsigned bi=0;for(const auto& desc:st->buffers){auto v=desc.GetSharp(*st);unsigned slot=bi++;if(desc.IsSpecial()||!v.base_address||!v.GetSize()||v.GetSize()>65536)continue;
++      auto [buf,off]=buffer_cache.ObtainBuffer(v.base_address,v.GetSize(),false,false);
++      VideoCore::Buffer dl(instance,scheduler,VideoCore::MemoryUsage::Download,0,vk::BufferUsageFlagBits::eTransferDst,v.GetSize());
++      scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
++      if(auto barrier=buf->GetBarrier(vk::AccessFlagBits2::eTransferRead,vk::PipelineStageFlagBits2::eTransfer))cmd.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&*barrier});
++      cmd.copyBuffer(buf->Handle(),dl.Handle(),vk::BufferCopy{off,0,v.GetSize()});
++      vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eTransfer,.srcAccessMask=vk::AccessFlagBits2::eTransferWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=dl.Handle(),.offset=0,.size=v.GetSize()};cmd.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});scheduler.Finish();
++      char fn[160];std::snprintf(fn,sizeof(fn),"draw-%04u-shader-%llx-buffer%u-%llx.bin",dn,(unsigned long long)st->pgm_hash,slot,(unsigned long long)v.base_address);
++      {std::ofstream f(fn,std::ios::binary);f.write(reinterpret_cast<const char*>(dl.mapped_data.data()),v.GetSize());}
++      std::fprintf(stderr,"T409_BUFFER draw=%u shader=%llx slot=%u guest=%llx bytes=%llu\n",dn,(unsigned long long)st->pgm_hash,slot,(unsigned long long)v.base_address,(unsigned long long)v.GetSize());
++    }}
+     const auto state = BeginRendering(pipeline);
+ 
+     buffer_cache.BindVertexBuffers(*pipeline, buffer_barriers);
+@@ -1882,6 +1916,9 @@
+ 
+     pipeline->BindResources(set_writes, buffer_barriers, push_data);
+     UpdateDynamicState(pipeline, is_indexed);
++    std::fprintf(stderr,"T409_DEPTH draw=%u depth=%u write=%u func=%u stencil=%u\n",dn,unsigned(regs.depth_control.depth_enable),unsigned(regs.depth_control.depth_write_enable),unsigned(regs.depth_control.depth_func),unsigned(regs.depth_control.stencil_enable));
++    if(dn>=35 && dn<=70){auto& ds=scheduler.GetDynamicState();if(std::getenv("T409_NO_DEPTH"))ds.SetDepthTestEnabled(false);if(std::getenv("T409_NO_STENCIL"))ds.SetStencilTestEnabled(false);ds.Commit(instance,scheduler.CommandBuffer());}
++
+     scheduler.BeginRendering(state);
+ 
+     const auto& vs_info = pipeline->GetStage(Shader::LogicalStage::Vertex);
+@@ -1900,6 +1937,14 @@
+     }
+     DebugState.IncDrawCall();
+ 
++
++    scheduler.EndRendering();scheduler.Finish();
++    for(unsigned cb=0;cb<cb_descs.size();++cb) if(cb_descs[cb].first){
++      auto& im=texture_cache.GetImage(cb_descs[cb].first);char tag[96];std::snprintf(tag,sizeof(tag),"draw-%04u-rt%u-%llx",dn,cb,(unsigned long long)im.info.guest_address);bink_dump_image(instance,scheduler,im,tag);
++    }
++
++
++    if(db_desc.first && regs.depth_buffer.StencilValid() && dn<75){auto& im=texture_cache.GetImage(db_desc.first);char tag[96];std::snprintf(tag,sizeof(tag),"draw-%04u-stencil",dn);bink_dump_image(instance,scheduler,im,tag,true);}
+     ResetBindings();
+ }
+ 
