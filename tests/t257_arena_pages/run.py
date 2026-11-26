@@ -7,7 +7,7 @@
                                      runs to the logo marker (or, with --menu, presses OPTIONS and continues to the
                                      main menu marker) under the exclusive QEMU reservation, then analyses
   run.py game BUILD OUT --career [--wait-bank]
-                                     continues past Start New Career with Cross pulses; captures triples and censuses
+                                     continues past Start New Career; neutral input from Loading, generation-qualified video end marker
   run.py capture-fixture OUT          verifies diagnostic dumps preserve census permissions and counts
   run.py sequence-build OUT           compiles ordered PC replay against the exact T171 bank
   run.py sequence GAME OUT FLIP...    replays captures in order, presenting the final flip's SubmitFlip address
@@ -240,6 +240,8 @@ def game(build_dir, out, control, menu=False):
     bank = Bank('game control' if control else 'game census', out, '--wait-bank' in sys.argv)
     status, flips, done_at, mark, control_target, dumped, control_logo = None, [], None, None, None, False, None
     dumped_flips, done_flip = set(), None
+    timeout_requested_at = None
+    wall_limit = int(os.environ.get("T267_WALL_LIMIT", "2400" if "--career" in sys.argv else "1800"))
     pad_lines = []
     start = time.monotonic()
     try:
@@ -273,13 +275,13 @@ def game(build_dir, out, control, menu=False):
                         control_target = fid + 37
                     if control and control_target is not None and fid >= control_target:
                         done_at = done_at or now
-                if line.startswith('T257_MARK'):
+                if line.startswith(('T257_MARK','T267_POST_VIDEO')):
                     mark = line.strip()
                 if line.startswith('PAD_SCRIPT'):
                     pad_lines.append((line.strip(), len(flips) and flips[-1][0], round(now - start, 1)))
                 if line.startswith('T257_DONE'):
                     done_at = now
-                    ids = re.findall(r'(?:flip|logo_target|menu_target)=(\d+)', line)
+                    ids = re.findall(r'(?<![a-z_])(?:flip|logo_target|menu_target)=(\d+)', line)
                     done_flip = int(ids[-1]) if ids else None
                 if line.startswith('JOBDUMP flip='):
                     dumped = True
@@ -299,9 +301,13 @@ def game(build_dir, out, control, menu=False):
             if now - last_flip_t > 240:
                 status = 'STALL no RENDER_FLIP for 240 s'
                 break
-            if now - start > 1800:
-                status = 'TIMEOUT 1800 s'
-                break
+            if now - start > wall_limit:
+                if '--career' in sys.argv and timeout_requested_at is None:
+                    (out / 'stop-request').touch()
+                    timeout_requested_at = now
+                elif '--career' not in sys.argv or now - timeout_requested_at > 120:
+                    status = 'TIMEOUT %d s (final capture unavailable)' % wall_limit
+                    break
         if proc.poll() is None:
             os.killpg(proc.pid, signal.SIGINT)
             try:
@@ -316,18 +322,24 @@ def game(build_dir, out, control, menu=False):
     first_scene = next((f for f in flips if f[3] >= 50), None)
     menu_first = next((f for f in flips if first_scene and f[0] > first_scene[0] and f[3] >= 30 and f[4] <= 24), None)
     if status == 'LOGO_TARGET_REACHED' and menu:
-        status = 'CAREER_LIMIT_REACHED' if '--career' in sys.argv else 'MENU_TARGET_REACHED'
+        status = ('CAREER_TIMEOUT_CAPTURED' if timeout_requested_at else 'POST_VIDEO_REACHED') if '--career' in sys.argv else 'MENU_TARGET_REACHED'
     run_info = dict(status=status, seconds=round(time.monotonic() - start, 1), control=control, menu=menu, career='--career' in sys.argv, mark=mark,
                     last_flip=last, first_scene_flip=first_scene, menu_first_flip=menu_first, flips_seen=len(flips),
-                    cpu=CPU, jobdump=dumped, pad_script=MENU_PAD_SCRIPT if menu else None, pad_events=pad_lines,
+                    wall_limit=wall_limit, timeout_requested_at=timeout_requested_at, cpu=CPU, jobdump=dumped, pad_script=MENU_PAD_SCRIPT if menu else None, pad_events=pad_lines,
                     flip_fields='id spans pkts draws dispatches seconds',
                     scene_flips=[f for f in flips if first_scene and first_scene[0] <= f[0] <= first_scene[0] + 36],
                     menu_flips=[f for f in flips if menu_first and menu_first[0] <= f[0] <= menu_first[0] + 37])
+    final_log = (out / 'qemu.log').read_text(errors='replace').splitlines()
+    run_info['video_events'] = [l for l in final_log if l.startswith(('T267_', 'LIFT_NATIVE_PROGRESS')) and
+                                (l.startswith('T267_') or 'event=done' in l)]
+    run_info['thread_states'] = [l for l in final_log if l.startswith(('HOST_THREAD_STATE','LIFT_NATIVE_START'))][-100:]
+    run_info['io_tail'] = ['\n'.join(final_log[i:i+8]) for i,l in enumerate(final_log) if l.startswith('[fios]')][-24:]
+    run_info['bink_frame_counter'] = 'unavailable; lifecycle events are not a frame counter'
     (out / 'run.json').write_text(json.dumps(run_info, indent=2) + '\n')
     print(json.dumps({k: run_info[k] for k in ('status', 'seconds', 'mark', 'last_flip', 'first_scene_flip', 'menu_first_flip')}))
     if not control and any((out / (t + '.bin')).exists() for t in SNAPSHOTS):
         analyze(build_dir, out)
-    return 0 if status in ('LOGO_TARGET_REACHED', 'MENU_TARGET_REACHED', 'CAREER_LIMIT_REACHED') else 1
+    return 0 if status in ('LOGO_TARGET_REACHED', 'MENU_TARGET_REACHED', 'CAREER_LIMIT_REACHED', 'POST_VIDEO_REACHED') else 1
 
 
 # ---------------------------------------------------------------- analysis
@@ -505,6 +517,9 @@ def capture_fixture(out):
     off = 24 + header[3] * 32
     addr, size = struct.unpack_from('<2Q',data,off)
     assert header[4] == 1 and addr == 0 and size == 1 << 20 and data[off+16+8192] == 42
+    log = (out / 'qemu.log').read_text()
+    assert 'T267_VIDEO_ENDED next_flip=104' in log and log.count('T267_VIDEO_ENDED') == 1
+    assert 'T267_POST_VIDEO first=105 confirmed=107 target=108' in log
     return 0
 
 

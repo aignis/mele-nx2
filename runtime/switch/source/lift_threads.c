@@ -252,6 +252,10 @@ void me1_threads_complete_current(uint64_t result) {
 #ifdef LIFT_HLE_OBSERVER
  lift_hle_observer_retire(g_current_idx);
 #endif
+#if defined(ME1_HOST_BENCH) && defined(LIFT_T257_PAGES)
+ extern void t267_thread_event(int,uint64_t,uint64_t,int);
+ t267_thread_event(g_current_idx,g_threads[g_current_idx].guest_fn,g_threads[g_current_idx].generation,1);
+#endif
  fprintf(stderr,"LIFT_NATIVE_PROGRESS slot=%d generation=%llu events=%llu event=done\n",g_current_idx,(unsigned long long)g_threads[g_current_idx].generation,(unsigned long long)native_progress_count);
  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[g_current_idx];
  t->result=result;t->native_bound=0;
@@ -753,6 +757,10 @@ static void native_entry_body(void *opaque) {
  if(me1_threads_bind_current(slot))abort();
  uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,fs=t->tls_off;
  fprintf(stderr,"LIFT_NATIVE_START slot=%d fn=0x%llx fs=0x%llx\n",slot,(unsigned long long)fn,(unsigned long long)fs);
+#if defined(ME1_HOST_BENCH) && defined(LIFT_T257_PAGES)
+ extern void t267_thread_event(int,uint64_t,uint64_t,int);
+ t267_thread_event(slot,fn,t->generation,0);
+#endif
  uint64_t result=0;void *entry=recomp_lookup_guest(fn);
  if(entry)result=call_guest_thread((uint64_t)(uintptr_t)entry,(uint64_t)(uintptr_t)guest,gsp,fs,arg);
  else {fprintf(stderr,"LIFT_NATIVE_NO_ENTRY slot=%d fn=0x%llx\n",slot,(unsigned long long)fn);abort();}

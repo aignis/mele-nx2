@@ -1,0 +1,1403 @@
+{
+  "task": "T267 follow-up after T268 research",
+  "base": "a33797b5",
+  "build": {
+    "binary": "/home/icasula/e1-t267-work/video-build/build/lift-host",
+    "binary_sha256": "24b59679096df82320dbfe4ce125c01e23663feb07ad719e960da248cb7a295a",
+    "map": "/home/icasula/e1-t267-work/video-build/build/lift-host.map",
+    "source_head": "a33797b54bedcbf47038de41a5d57364e370439a",
+    "source_dirty": [
+      " M runtime/host/t257_page_census.c",
+      " M runtime/switch/source/lift_threads.c",
+      " M tests/t257_arena_pages/run.py",
+      " M tests/t257_arena_pages/t267_capture_fixture.c"
+    ],
+    "command": [
+      "make",
+      "-C",
+      "/home/icasula/e1-t267-presented-census/runtime/host",
+      "-j4",
+      "all",
+      "BUILD=/home/icasula/e1-t267-work/video-build/build",
+      "TARGET=/home/icasula/e1-t267-work/video-build/build/lift-host",
+      "ARTIFACT_ROOT=/home/icasula/e2-t200-nro19",
+      "CORPUS=/home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_000.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_001.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_002.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_003.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_004.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_005.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_006.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_007.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_008.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_009.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_010.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_011.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_012.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_013.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_014.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_015.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_016.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_017.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_018.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_019.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_020.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_021.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_022.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_023.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_024.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_025.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_026.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_027.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_028.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_029.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_030.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_031.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_032.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_033.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_034.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_035.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_036.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_037.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_038.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_039.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_040.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_041.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_042.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_043.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_044.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_045.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_046.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_047.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_048.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_049.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_050.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_051.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_052.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_053.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_054.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_055.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_056.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_057.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_058.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_059.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_060.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_061.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_062.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_063.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_064.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_065.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_066.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_067.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_068.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_069.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_070.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_071.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_072.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_073.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_074.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_075.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_076.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_077.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_078.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_079.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_080.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_081.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_082.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_083.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_084.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_085.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_086.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_087.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_088.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_089.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_090.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_091.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_092.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_093.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_094.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_095.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_096.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_097.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_098.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_099.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_100.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_101.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_102.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_103.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_104.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_105.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_106.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_107.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_108.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_109.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_110.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_111.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_112.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_113.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_114.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_115.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_116.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_117.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_118.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_119.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_120.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_121.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_122.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_123.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_124.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_125.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_126.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_127.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_128.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_129.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_130.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_131.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_132.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_133.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_134.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_135.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_136.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_137.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_138.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_139.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_140.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_141.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_142.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_143.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_144.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_145.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_146.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_147.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_148.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_149.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_150.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_151.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_152.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_153.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_154.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_155.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_156.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_157.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_158.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_159.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_160.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_161.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_162.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_163.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_164.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_165.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_166.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_167.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_168.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_169.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_170.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_171.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_172.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_173.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_174.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_175.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_176.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_177.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_178.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_179.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_180.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_181.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_182.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_183.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_184.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_185.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_186.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_187.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_188.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_189.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_190.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_191.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_192.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_193.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_194.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_195.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_196.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_197.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_198.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_199.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_200.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_201.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_202.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_203.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_204.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_205.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_206.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_207.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_208.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_209.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_210.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_211.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_212.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_213.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_214.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_215.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_216.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_217.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_218.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_219.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_220.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_221.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_222.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_223.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_224.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_225.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_226.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_227.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_228.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_229.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_230.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_231.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_232.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_233.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_234.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_235.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_236.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_237.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_238.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_239.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_240.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_241.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_242.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_243.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_244.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_245.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_246.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_247.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_248.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_249.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_250.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_251.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_252.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_253.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_254.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_255.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_256.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_257.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_258.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_259.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_260.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_261.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_262.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_263.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_264.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_265.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_266.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_267.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_268.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_269.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_270.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_271.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_272.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_273.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_274.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_275.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_276.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_277.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_278.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_279.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_280.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_281.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_282.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_283.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_284.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_285.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_286.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_287.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_288.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_289.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_290.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_291.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_292.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_293.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_294.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_295.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_296.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_297.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_298.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_299.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_300.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_301.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_302.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_303.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_304.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_305.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_306.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_307.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_308.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_309.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_310.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_311.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_312.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_313.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_314.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_315.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_316.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_317.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_318.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_319.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_320.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_321.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_322.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_323.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_324.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_325.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_326.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_327.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_328.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_329.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_330.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_331.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_332.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_333.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_334.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_335.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_336.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_337.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_338.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_339.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_340.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_341.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_342.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_343.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_344.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_345.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_346.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_347.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_348.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_349.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_350.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_351.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_352.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_353.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_354.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_355.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_356.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_357.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_358.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_359.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_360.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_361.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_362.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_363.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_364.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_365.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_366.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_367.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_368.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_369.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_370.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_371.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_372.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_373.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_374.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_375.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_376.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_377.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_378.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_379.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_380.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_381.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_382.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_383.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_384.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_385.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_386.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_387.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_388.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_389.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_390.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_391.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_392.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_393.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_394.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_395.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_396.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_397.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_398.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_399.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_400.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_401.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_402.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_403.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_404.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_405.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_406.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_407.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_408.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_409.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_410.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_411.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_412.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_413.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_414.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_415.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_416.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_417.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_418.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_419.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_420.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_421.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_422.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_423.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_424.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_425.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_426.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_427.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_428.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_429.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_430.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_431.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_432.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_433.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_434.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_435.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_436.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_437.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_438.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_439.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_440.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_441.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_442.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_443.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_444.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_445.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_446.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_447.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_448.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_449.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_450.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_451.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_452.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_453.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_454.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_455.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_456.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_457.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_458.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_459.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_460.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_461.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_462.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_463.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/code_464.o /home/icasula/e1-t22-two-core-evidence/qemu-corpus/guest_modules_synth.o",
+      "VC_MOCK=1",
+      "OODLE=1",
+      "HEAP=1",
+      "HOST_AUDIO_PACED=1",
+      "JOBDUMP=1",
+      "T257=1",
+      "EXTRA_CFLAGS=-DLIFT_SYNC_CHECKS -DLIFT_NATIVE_2CORE -DLIFT_T73_SIX_CORE"
+    ],
+    "corpus": "/home/icasula/e1-t22-two-core-evidence/qemu-corpus",
+    "corpus_count": 466,
+    "image": "/home/icasula/e1-t22-two-core-game/guest_image.bin",
+    "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+    "artifacts": "/home/icasula/e2-t200-nro19",
+    "census_linked": true,
+    "guest_size": "0xe0000000"
+  },
+  "run": {
+    "status": "FAULT: qemu: uncaught target signal 5 (Trace/breakpoint trap) - core dumped",
+    "seconds": 801.1,
+    "control": false,
+    "menu": true,
+    "career": true,
+    "mark": "T257_MARK menu_first flip=5659 draws=39 dispatches=21 target=5696",
+    "last_flip": [
+      7630,
+      1,
+      382,
+      15,
+      9,
+      780.9
+    ],
+    "first_scene_flip": [
+      5576,
+      1,
+      3399,
+      106,
+      28,
+      326.2
+    ],
+    "menu_first_flip": [
+      5659,
+      1,
+      1514,
+      39,
+      21,
+      386.3
+    ],
+    "flips_seen": 7630,
+    "wall_limit": 2400,
+    "timeout_requested_at": null,
+    "cpu": "neoverse-n2",
+    "jobdump": true,
+    "pad_script": "20-20.6:0x8+40-40.6:0x8+60-60.6:0x8+80-80.6:0x8+100-100.6:0x8+120-120.6:0x8+140-140.6:0x8+160-160.6:0x8+180-180.6:0x8+200-200.6:0x8+220-220.6:0x8+240-240.6:0x8+260-260.6:0x8+280-280.6:0x8+300-300.6:0x8+320-320.6:0x8+340-340.6:0x8+360-360.6:0x8+380-380.6:0x8+400-400.6:0x8+420-420.6:0x8+440-440.6:0x8+460-460.6:0x8+480-480.6:0x8+500-500.6:0x8+520-520.6:0x8+540-540.6:0x8+560-560.6:0x8+580-580.6:0x8+600-600.6:0x8",
+    "pad_events": [
+      [
+        "PAD_SCRIPT first_read",
+        5358,
+        306.2
+      ],
+      [
+        "PAD_SCRIPT t=40.21 mask=0x8 reads=66",
+        5632,
+        346.2
+      ],
+      [
+        "PAD_SCRIPT t=40.89 mask=0x0 reads=67",
+        5633,
+        346.2
+      ],
+      [
+        "PAD_SCRIPT t=86.56 mask=0x4000 reads=109",
+        5675,
+        392.3
+      ],
+      [
+        "PAD_SCRIPT t=160.39 mask=0x0 reads=110",
+        5677,
+        466.5
+      ],
+      [
+        "PAD_SCRIPT t=161.50 mask=0x4000 reads=111",
+        5677,
+        466.5
+      ],
+      [
+        "PAD_SCRIPT t=162.16 mask=0x0 reads=113",
+        5679,
+        468.5
+      ],
+      [
+        "PAD_SCRIPT t=186.50 mask=0x4000 reads=143",
+        5710,
+        492.5
+      ],
+      [
+        "PAD_SCRIPT t=187.02 mask=0x0 reads=145",
+        5712,
+        492.5
+      ],
+      [
+        "PAD_SCRIPT t=191.51 mask=0x4000 reads=167",
+        5733,
+        496.5
+      ],
+      [
+        "PAD_SCRIPT t=192.19 mask=0x0 reads=170",
+        5737,
+        498.5
+      ],
+      [
+        "PAD_SCRIPT t=196.54 mask=0x4000 reads=188",
+        5754,
+        502.5
+      ],
+      [
+        "PAD_SCRIPT t=197.08 mask=0x0 reads=190",
+        5756,
+        502.5
+      ],
+      [
+        "PAD_SCRIPT t=201.63 mask=0x4000 reads=206",
+        5772,
+        506.5
+      ],
+      [
+        "PAD_SCRIPT t=202.18 mask=0x0 reads=208",
+        5774,
+        508.5
+      ],
+      [
+        "PAD_SCRIPT t=206.56 mask=0x4000 reads=220",
+        5787,
+        512.5
+      ],
+      [
+        "PAD_SCRIPT t=207.12 mask=0x0 reads=222",
+        5788,
+        512.5
+      ],
+      [
+        "PAD_SCRIPT t=211.80 mask=0x4000 reads=231",
+        5797,
+        518.5
+      ],
+      [
+        "PAD_SCRIPT t=212.31 mask=0x0 reads=232",
+        5798,
+        518.5
+      ],
+      [
+        "PAD_SCRIPT t=216.76 mask=0x4000 reads=240",
+        5806,
+        522.5
+      ],
+      [
+        "PAD_SCRIPT t=217.77 mask=0x0 reads=241",
+        5807,
+        524.5
+      ],
+      [
+        "PAD_SCRIPT t=221.73 mask=0x4000 reads=245",
+        5811,
+        526.5
+      ],
+      [
+        "PAD_SCRIPT t=222.53 mask=0x0 reads=246",
+        5812,
+        528.5
+      ],
+      [
+        "PAD_SCRIPT t=226.76 mask=0x4000 reads=251",
+        5817,
+        532.5
+      ],
+      [
+        "PAD_SCRIPT t=227.62 mask=0x0 reads=252",
+        5818,
+        532.5
+      ],
+      [
+        "PAD_SCRIPT t=241.93 mask=0x4000 reads=266",
+        5832,
+        548.5
+      ],
+      [
+        "PAD_SCRIPT t=242.82 mask=0x0 reads=267",
+        5833,
+        548.5
+      ],
+      [
+        "PAD_SCRIPT t=246.78 mask=0x4000 reads=271",
+        5837,
+        552.5
+      ],
+      [
+        "PAD_SCRIPT t=247.68 mask=0x0 reads=272",
+        5838,
+        552.5
+      ],
+      [
+        "PAD_SCRIPT t=251.55 mask=0x4000 reads=278",
+        5844,
+        556.5
+      ],
+      [
+        "PAD_SCRIPT t=252.17 mask=0x0 reads=281",
+        5847,
+        558.5
+      ],
+      [
+        "PAD_SCRIPT t=256.47 mask=0x4000 reads=297",
+        5864,
+        562.5
+      ],
+      [
+        "PAD_SCRIPT t=257.04 mask=0x0 reads=299",
+        5865,
+        562.5
+      ],
+      [
+        "PAD_SCRIPT t=261.43 mask=0x4000 reads=327",
+        5879,
+        566.5
+      ],
+      [
+        "PAD_SCRIPT t=262.27 mask=0x0 reads=330",
+        5882,
+        568.5
+      ],
+      [
+        "PAD_SCRIPT t=266.49 mask=0x4000 reads=345",
+        5897,
+        572.5
+      ],
+      [
+        "PAD_SCRIPT t=267.05 mask=0x0 reads=347",
+        5899,
+        572.5
+      ],
+      [
+        "PAD_SCRIPT t=271.66 mask=0x4000 reads=349",
+        5902,
+        576.5
+      ],
+      [
+        "PAD_SCRIPT t=277.91 mask=0x0 reads=350",
+        5903,
+        584.5
+      ],
+      [
+        "PAD_SCRIPT t=281.57 mask=0x4000 reads=360",
+        5912,
+        586.5
+      ],
+      [
+        "PAD_SCRIPT t=282.30 mask=0x0 reads=362",
+        5914,
+        588.5
+      ],
+      [
+        "PAD_SCRIPT t=291.65 mask=0x4000 reads=364",
+        5917,
+        596.5
+      ],
+      [
+        "PAD_SCRIPT t=292.15 mask=0x0 reads=365",
+        5917,
+        598.5
+      ]
+    ],
+    "flip_fields": "id spans pkts draws dispatches seconds",
+    "scene_flips": [
+      [
+        5576,
+        1,
+        3399,
+        106,
+        28,
+        326.2
+      ],
+      [
+        5577,
+        1,
+        3427,
+        107,
+        28,
+        326.2
+      ],
+      [
+        5578,
+        1,
+        3419,
+        106,
+        28,
+        328.2
+      ],
+      [
+        5579,
+        1,
+        3419,
+        106,
+        28,
+        328.2
+      ],
+      [
+        5580,
+        1,
+        3419,
+        106,
+        28,
+        328.2
+      ],
+      [
+        5581,
+        1,
+        3419,
+        106,
+        28,
+        328.2
+      ],
+      [
+        5582,
+        1,
+        3419,
+        106,
+        28,
+        328.2
+      ],
+      [
+        5583,
+        1,
+        3419,
+        106,
+        28,
+        328.2
+      ],
+      [
+        5584,
+        1,
+        7708,
+        106,
+        266,
+        330.2
+      ],
+      [
+        5585,
+        1,
+        3419,
+        106,
+        28,
+        330.2
+      ],
+      [
+        5586,
+        1,
+        3419,
+        106,
+        28,
+        330.2
+      ],
+      [
+        5587,
+        1,
+        3419,
+        106,
+        28,
+        330.2
+      ],
+      [
+        5588,
+        1,
+        3419,
+        106,
+        28,
+        330.2
+      ],
+      [
+        5589,
+        1,
+        3419,
+        106,
+        28,
+        330.2
+      ],
+      [
+        5590,
+        1,
+        3419,
+        106,
+        28,
+        332.2
+      ],
+      [
+        5591,
+        1,
+        3419,
+        106,
+        28,
+        332.2
+      ],
+      [
+        5592,
+        1,
+        6016,
+        106,
+        172,
+        332.2
+      ],
+      [
+        5593,
+        1,
+        3419,
+        106,
+        28,
+        332.2
+      ],
+      [
+        5594,
+        1,
+        3419,
+        106,
+        28,
+        332.2
+      ],
+      [
+        5595,
+        1,
+        3229,
+        85,
+        28,
+        332.2
+      ],
+      [
+        5596,
+        1,
+        3229,
+        85,
+        28,
+        334.2
+      ],
+      [
+        5597,
+        1,
+        3229,
+        85,
+        28,
+        334.2
+      ],
+      [
+        5598,
+        1,
+        3229,
+        85,
+        28,
+        334.2
+      ],
+      [
+        5599,
+        1,
+        3229,
+        85,
+        28,
+        334.2
+      ],
+      [
+        5600,
+        1,
+        3774,
+        85,
+        58,
+        334.2
+      ],
+      [
+        5601,
+        1,
+        3229,
+        85,
+        28,
+        334.2
+      ],
+      [
+        5602,
+        1,
+        3229,
+        85,
+        28,
+        336.2
+      ],
+      [
+        5603,
+        1,
+        3229,
+        85,
+        28,
+        336.2
+      ],
+      [
+        5604,
+        1,
+        3229,
+        85,
+        28,
+        336.2
+      ],
+      [
+        5605,
+        1,
+        3229,
+        85,
+        28,
+        336.2
+      ],
+      [
+        5606,
+        1,
+        3229,
+        85,
+        28,
+        336.2
+      ],
+      [
+        5607,
+        1,
+        3229,
+        85,
+        28,
+        336.2
+      ],
+      [
+        5608,
+        1,
+        5286,
+        85,
+        142,
+        338.2
+      ],
+      [
+        5609,
+        1,
+        3229,
+        85,
+        28,
+        338.2
+      ],
+      [
+        5610,
+        1,
+        3229,
+        85,
+        28,
+        338.2
+      ],
+      [
+        5611,
+        1,
+        3229,
+        85,
+        28,
+        338.2
+      ],
+      [
+        5612,
+        1,
+        3229,
+        85,
+        28,
+        338.2
+      ]
+    ],
+    "menu_flips": [
+      [
+        5659,
+        1,
+        1514,
+        39,
+        21,
+        386.3
+      ],
+      [
+        5660,
+        1,
+        1568,
+        42,
+        21,
+        388.3
+      ],
+      [
+        5661,
+        1,
+        1638,
+        45,
+        21,
+        388.3
+      ],
+      [
+        5662,
+        1,
+        1638,
+        45,
+        21,
+        388.3
+      ],
+      [
+        5663,
+        1,
+        1638,
+        45,
+        21,
+        388.3
+      ],
+      [
+        5664,
+        1,
+        2011,
+        39,
+        50,
+        388.3
+      ],
+      [
+        5665,
+        1,
+        1424,
+        37,
+        20,
+        390.3
+      ],
+      [
+        5666,
+        1,
+        1910,
+        65,
+        21,
+        390.3
+      ],
+      [
+        5667,
+        1,
+        1910,
+        65,
+        21,
+        390.3
+      ],
+      [
+        5668,
+        1,
+        1944,
+        67,
+        21,
+        390.3
+      ],
+      [
+        5669,
+        1,
+        2046,
+        72,
+        21,
+        390.3
+      ],
+      [
+        5670,
+        1,
+        2058,
+        73,
+        21,
+        390.3
+      ],
+      [
+        5671,
+        1,
+        2078,
+        75,
+        21,
+        390.3
+      ],
+      [
+        5672,
+        1,
+        2839,
+        75,
+        63,
+        392.3
+      ],
+      [
+        5673,
+        1,
+        2078,
+        75,
+        21,
+        392.3
+      ],
+      [
+        5674,
+        1,
+        2090,
+        76,
+        21,
+        392.3
+      ],
+      [
+        5675,
+        1,
+        2182,
+        79,
+        22,
+        392.3
+      ],
+      [
+        5676,
+        1,
+        2182,
+        79,
+        22,
+        392.3
+      ],
+      [
+        5677,
+        1,
+        1277,
+        31,
+        19,
+        466.5
+      ],
+      [
+        5678,
+        1,
+        1901,
+        48,
+        21,
+        466.5
+      ],
+      [
+        5679,
+        1,
+        1901,
+        48,
+        21,
+        468.5
+      ],
+      [
+        5680,
+        1,
+        3418,
+        48,
+        105,
+        468.5
+      ],
+      [
+        5681,
+        1,
+        1901,
+        48,
+        21,
+        468.5
+      ],
+      [
+        5682,
+        1,
+        1901,
+        48,
+        21,
+        468.5
+      ],
+      [
+        5683,
+        1,
+        1901,
+        48,
+        21,
+        468.5
+      ],
+      [
+        5684,
+        1,
+        1901,
+        48,
+        21,
+        468.5
+      ],
+      [
+        5685,
+        1,
+        1901,
+        48,
+        21,
+        468.5
+      ],
+      [
+        5686,
+        1,
+        1901,
+        48,
+        21,
+        468.5
+      ],
+      [
+        5687,
+        1,
+        1901,
+        48,
+        21,
+        468.5
+      ],
+      [
+        5688,
+        1,
+        2986,
+        48,
+        81,
+        470.5
+      ],
+      [
+        5689,
+        1,
+        1901,
+        48,
+        21,
+        470.5
+      ],
+      [
+        5690,
+        1,
+        1901,
+        48,
+        21,
+        470.5
+      ],
+      [
+        5691,
+        1,
+        1901,
+        48,
+        21,
+        470.5
+      ],
+      [
+        5692,
+        1,
+        1901,
+        48,
+        21,
+        470.5
+      ],
+      [
+        5693,
+        1,
+        1901,
+        48,
+        21,
+        470.5
+      ],
+      [
+        5694,
+        1,
+        1901,
+        48,
+        21,
+        476.5
+      ],
+      [
+        5695,
+        1,
+        1901,
+        48,
+        21,
+        484.5
+      ],
+      [
+        5696,
+        1,
+        3292,
+        48,
+        98,
+        488.5
+      ]
+    ],
+    "video_events": [
+      "LIFT_NATIVE_PROGRESS slot=1 generation=2 events=24 event=done",
+      "LIFT_NATIVE_PROGRESS slot=0 generation=1 events=30 event=done",
+      "T267_VIDEO_THREAD slot=11 fn=0x60b6d0 generation=14 done=0",
+      "T267_VIDEO_THREAD slot=12 fn=0x60b6d0 generation=15 done=0",
+      "T267_VIDEO_THREAD slot=13 fn=0x60b6d0 generation=16 done=0",
+      "T267_VIDEO_THREAD slot=14 fn=0x60b6d0 generation=17 done=0",
+      "T267_VIDEO_THREAD slot=16 fn=0x5eba90 generation=19 done=0",
+      "T267_VIDEO_THREAD slot=17 fn=0x60b6d0 generation=20 done=0",
+      "LIFT_NATIVE_PROGRESS slot=15 generation=18 events=636865 event=done",
+      "T267_VIDEO_THREAD slot=16 fn=0x5eba90 generation=19 done=1",
+      "LIFT_NATIVE_PROGRESS slot=16 generation=19 events=278909 event=done",
+      "T267_VIDEO_THREAD slot=17 fn=0x60b6d0 generation=20 done=1",
+      "LIFT_NATIVE_PROGRESS slot=17 generation=20 events=513789 event=done",
+      "LIFT_NATIVE_PROGRESS slot=24 generation=28 events=19316 event=done",
+      "LIFT_NATIVE_PROGRESS slot=25 generation=29 events=6308 event=done",
+      "LIFT_NATIVE_PROGRESS slot=26 generation=30 events=1059 event=done",
+      "LIFT_NATIVE_PROGRESS slot=27 generation=31 events=2173 event=done",
+      "T267_VIDEO_THREAD slot=16 fn=0x5eba90 generation=32 done=0",
+      "T267_VIDEO_THREAD slot=17 fn=0x60b6d0 generation=33 done=0",
+      "T267_LOADING_BEGIN flip=5918 pad_neutral=1 root_generation=32 decode_generation=33"
+    ],
+    "thread_states": [
+      "LIFT_NATIVE_START slot=0 fn=0x2d3e0 fs=0x2fef200",
+      "LIFT_NATIVE_START slot=1 fn=0x2d3e0 fs=0x2fef400",
+      "LIFT_NATIVE_START slot=0 fn=0x2d4b0 fs=0x2fef200",
+      "LIFT_NATIVE_START slot=1 fn=0x2d4b0 fs=0x2fef400",
+      "LIFT_NATIVE_START slot=2 fn=0x2d4b0 fs=0x2fef600",
+      "LIFT_NATIVE_START slot=3 fn=0x2d4b0 fs=0x2fef800",
+      "LIFT_NATIVE_START slot=4 fn=0x163f490 fs=0x2fefa00",
+      "LIFT_NATIVE_START slot=5 fn=0x163f490 fs=0x2fefc00",
+      "LIFT_NATIVE_START slot=6 fn=0x163f490 fs=0x2fefe00",
+      "LIFT_NATIVE_START slot=7 fn=0x163f490 fs=0x2ff0000",
+      "LIFT_NATIVE_START slot=8 fn=0x16446c0 fs=0x2ff0200",
+      "LIFT_NATIVE_START slot=9 fn=0x16446c0 fs=0x2ff0400",
+      "LIFT_NATIVE_START slot=10 fn=0x11c960 fs=0x2ff0600",
+      "LIFT_NATIVE_START slot=11 fn=0x60b6d0 fs=0x2ff0800",
+      "LIFT_NATIVE_START slot=12 fn=0x60b6d0 fs=0x2ff0a00",
+      "LIFT_NATIVE_START slot=13 fn=0x60b6d0 fs=0x2ff0c00",
+      "LIFT_NATIVE_START slot=14 fn=0x60b6d0 fs=0x2ff0e00",
+      "LIFT_NATIVE_START slot=15 fn=0x16446c0 fs=0x2ff1000",
+      "LIFT_NATIVE_START slot=16 fn=0x5eba90 fs=0x2ff1200",
+      "LIFT_NATIVE_START slot=17 fn=0x60b6d0 fs=0x2ff1400",
+      "LIFT_NATIVE_START slot=18 fn=0x64d2a0 fs=0x2ff1600",
+      "LIFT_NATIVE_START slot=19 fn=0x669e20 fs=0x2ff1800",
+      "LIFT_NATIVE_START slot=15 fn=0x16446c0 fs=0x2ff1000",
+      "LIFT_NATIVE_START slot=20 fn=0x163f490 fs=0x2ff1a00",
+      "LIFT_NATIVE_START slot=21 fn=0x163f490 fs=0x2ff1c00",
+      "LIFT_NATIVE_START slot=22 fn=0x163f490 fs=0x2ff1e00",
+      "LIFT_NATIVE_START slot=23 fn=0x163f490 fs=0x2ff2000",
+      "LIFT_NATIVE_START slot=24 fn=0x205010 fs=0x2ff2200",
+      "LIFT_NATIVE_START slot=25 fn=0x205010 fs=0x2ff2400",
+      "LIFT_NATIVE_START slot=26 fn=0x205010 fs=0x2ff2600",
+      "LIFT_NATIVE_START slot=27 fn=0x11c970 fs=0x2ff2800",
+      "LIFT_NATIVE_START slot=16 fn=0x5eba90 fs=0x2ff1200",
+      "LIFT_NATIVE_START slot=17 fn=0x60b6d0 fs=0x2ff1400",
+      "LIFT_NATIVE_START slot=24 fn=0x205010 fs=0x2ff2200",
+      "LIFT_NATIVE_START slot=25 fn=0x205010 fs=0x2ff2400",
+      "LIFT_NATIVE_START slot=26 fn=0x205010 fs=0x2ff2600",
+      "LIFT_NATIVE_START slot=27 fn=0x11c970 fs=0x2ff2800"
+    ],
+    "io_tail": [
+      "[fios] read \n/app0/BioGame/CookedOrbis/Lighting1_Init.tfc\n\n\n        h=0xd\n        pos=0x6f7bb\n        len=0x357\n        got=0x357",
+      "[fios] \nFHOpenSync\n OK   \n/app0/BioGame/CookedOrbis/CharTextures2_Init.tfc\n gret=0x161a6ba\n[fios] seek off=0x8ce4d16\n        whence=0x0\n[fios] read ",
+      "[fios] seek off=0x8ce4d16\n        whence=0x0\n[fios] read \napp0/BioGame/CookedOrbis/CharTextures2_Init.tfc\n\n\n        h=0x15\n        pos=0x8ce4d16",
+      "[fios] read \napp0/BioGame/CookedOrbis/CharTextures2_Init.tfc\n\n\n        h=0x15\n        pos=0x8ce4d16\n        len=0x509\n        got=0x509",
+      "[fios] seek off=0x8ce521f\n        whence=0x0\n[fios] read \napp0/BioGame/CookedOrbis/CharTextures2_Init.tfc\n\n\n        h=0x15\n        pos=0x8ce521f",
+      "[fios] read \napp0/BioGame/CookedOrbis/CharTextures2_Init.tfc\n\n\n        h=0x15\n        pos=0x8ce521f\n        len=0xf25\n        got=0xf25",
+      "[fios] seek off=0x8ce6144\n        whence=0x0\n[fios] read \napp0/BioGame/CookedOrbis/CharTextures2_Init.tfc\n\n\n        h=0x15\n        pos=0x8ce6144",
+      "[fios] read \napp0/BioGame/CookedOrbis/CharTextures2_Init.tfc\n\n\n        h=0x15\n        pos=0x8ce6144\n        len=0x3675\n        got=0x3675",
+      "[fios] seek off=0x8ce97b9\n        whence=0x0\n[fios] read \napp0/BioGame/CookedOrbis/CharTextures2_Init.tfc\n\n\n        h=0x15\n        pos=0x8ce97b9",
+      "[fios] read \napp0/BioGame/CookedOrbis/CharTextures2_Init.tfc\n\n\n        h=0x15\n        pos=0x8ce97b9\n        len=0xc02f\n        got=0xc02f",
+      "[fios] seek off=0xa524f1b\n        whence=0x0\n[fios] read \napp0/BioGame/CookedOrbis/CharTextures3_Init.tfc\n\n\n        h=0x7\n        pos=0xa524f1b",
+      "[fios] read \napp0/BioGame/CookedOrbis/CharTextures3_Init.tfc\n\n\n        h=0x7\n        pos=0xa524f1b\n        len=0x3d0\n        got=0x3d0",
+      "[fios] seek off=0xa5252eb\n        whence=0x0\n[fios] read \napp0/BioGame/CookedOrbis/CharTextures3_Init.tfc\n\n\n        h=0x7\n        pos=0xa5252eb",
+      "[fios] read \napp0/BioGame/CookedOrbis/CharTextures3_Init.tfc\n\n\n        h=0x7\n        pos=0xa5252eb\n        len=0x92a\n        got=0x92a",
+      "[fios] progress \n/app0/BioGame/CookedOrbis/Textures0_Init.tfc\n\n\n        pos=0x4013070\nRENDER_FLIP id=7572 buf=0 spans=1 pkts=603 draws=15 dispatches=21\n[vo] SubmitFlip n=0x1d94\n     buf=0x0",
+      "[fios] progress \n/app0/BioGame/CookedOrbis/Textures5_Init.tfc\n\n\n        pos=0x401ec0b\nRENDER_FLIP id=7573 buf=1 spans=1 pkts=1082 draws=15 dispatches=48\n[vo] SubmitFlip n=0x1d95\n     buf=0x1",
+      "[fios] progress \napp0/BioGame/CookedOrbis/CharTextures3_Init.tfc\n\n\n        pos=0x30024a4\n[fios] progress \n/app0/BioGame/CookedOrbis/Textures7_Init.tfc\n",
+      "[fios] progress \n/app0/BioGame/CookedOrbis/Textures7_Init.tfc\n\n\n        pos=0x6015d30\nRENDER_FLIP id=7577 buf=1 spans=1 pkts=974 draws=15 dispatches=42\n[vo] SubmitFlip n=0x1d99\n     buf=0x1",
+      "[fios] progress \napp0/BioGame/CookedOrbis/CharTextures3_Init.tfc\n\n\n        pos=0x5018202\nHOST_SYNC_HLE n=6418432 slot=15 name=pthread_mutex_lock ret=0x0\nRENDER_FLIP id=7584 buf=0 spans=1 pkts=974 draws=15 dispatches=42\n[vo] SubmitFlip n=0x1da0",
+      "[fios] progress \n/app0/BioGame/CookedOrbis/Textures6_Init.tfc\n\n\n        pos=0x4004d7c\nHOST_WAIT_TRACE n=167936 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2faf968 guest_ret=0x8fd5f4 arg0=0x0 ret=0x0\nHOST_SYNC_HLE n=6430720 slot=4 name=scePthreadMutexUnlock ret=0x0\nRENDER_FLIP id=7590 buf=0 spans=1 pkts=1406 draws=15 dispatches=66",
+      "[fios] progress \n/app0/BioGame/CookedOrbis/Textures7_Init.tfc\n\n\n        pos=0x1000d92\nRENDER_FLIP id=7591 buf=1 spans=1 pkts=1298 draws=15 dispatches=60\n[vo] SubmitFlip n=0x1da7\n     buf=0x1",
+      "[fios] progress \napp0/BioGame/CookedOrbis/CharTextures3_Init.tfc\n\n\n        pos=0x20175fa\nRENDER_FLIP id=7594 buf=0 spans=1 pkts=974 draws=15 dispatches=42\n[vo] SubmitFlip n=0x1daa\n     buf=0x0",
+      "[fios] progress \n/app0/BioGame/CookedOrbis/Textures2_Init.tfc\n\n\n        pos=0x5038fbc\nHOST_SYNC_HLE n=6455296 slot=18 name=scePthreadMutexLock ret=0x0\nRENDER_FLIP id=7602 buf=0 spans=1 pkts=382 draws=15 dispatches=9\n[vo] SubmitFlip n=0x1db2",
+      "[fios] progress \napp0/BioGame/CookedOrbis/CharTextures2_Init.tfc\n\n\n        pos=0x100be56\nRENDER_FLIP id=7616 buf=0 spans=1 pkts=382 draws=15 dispatches=9\n[vo] SubmitFlip n=0x1dc0\n     buf=0x0"
+    ],
+    "bink_frame_counter": "unavailable; lifecycle events are not a frame counter"
+  },
+  "fixture": {
+    "directory": "/home/icasula/e1-t267-work/video-marker-fixture",
+    "log": "T257_BEGIN page_size=4096 pages=256 base=0x400000812000 size=0x100000 no_esr=0 dir=/home/icasula/e1-t267-work/video-marker-fixture\nT257_MARK logo_first flip=100 draws=106 dispatches=28 target=136\nT257_SNAPSHOT tag=logo_first flip=100 t_ms=9 read=1 write=1 touched=1 io=0 faults=2 esr=0 esr_missing=2 inferred_write_only=0 records=1 file=/home/icasula/e1-t267-work/video-marker-fixture/logo_first.bin\nT257_MARK menu_first flip=101 draws=39 dispatches=21 target=138\nT257_SNAPSHOT tag=menu_first flip=101 t_ms=10 read=1 write=1 touched=1 io=0 faults=2 esr=0 esr_missing=2 inferred_write_only=0 records=1 file=/home/icasula/e1-t267-work/video-marker-fixture/menu_first.bin\nT267_VIDEO_THREAD slot=16 fn=0x5eba90 generation=100 done=0\nT267_VIDEO_THREAD slot=17 fn=0x60b6d0 generation=101 done=0\nT267_LOADING_BEGIN flip=102 pad_neutral=1 root_generation=100 decode_generation=101\nT267_VIDEO_THREAD slot=16 fn=0x5eba90 generation=99 done=1\nT267_VIDEO_THREAD slot=17 fn=0x60b6d0 generation=98 done=1\nT257_SNAPSHOT tag=career_103 flip=103 t_ms=11 read=1 write=1 touched=1 io=0 faults=2 esr=0 esr_missing=2 inferred_write_only=0 records=1 file=/home/icasula/e1-t267-work/video-marker-fixture/career_103.bin\nT267_VIDEO_THREAD slot=16 fn=0x5eba90 generation=100 done=1\nT267_VIDEO_THREAD slot=17 fn=0x60b6d0 generation=101 done=1\nT267_VIDEO_ENDED next_flip=104 root_generation=100 decode_generation=101\nT257_SNAPSHOT tag=career_104 flip=104 t_ms=11 read=1 write=1 touched=1 io=0 faults=2 esr=0 esr_missing=2 inferred_write_only=0 records=1 file=/home/icasula/e1-t267-work/video-marker-fixture/career_104.bin\nT257_SNAPSHOT tag=career_105 flip=105 t_ms=11 read=1 write=1 touched=1 io=0 faults=2 esr=0 esr_missing=2 inferred_write_only=0 records=1 file=/home/icasula/e1-t267-work/video-marker-fixture/career_105.bin\nT257_SNAPSHOT tag=career_106 flip=106 t_ms=11 read=1 write=1 touched=1 io=0 faults=2 esr=0 esr_missing=2 inferred_write_only=0 records=1 file=/home/icasula/e1-t267-work/video-marker-fixture/career_106.bin\nT257_SNAPSHOT tag=career_107 flip=107 t_ms=11 read=1 write=1 touched=1 io=0 faults=2 esr=0 esr_missing=2 inferred_write_only=0 records=1 file=/home/icasula/e1-t267-work/video-marker-fixture/career_107.bin\nT267_POST_VIDEO first=105 confirmed=107 target=108 draws=85 dispatches=28\nT257_SNAPSHOT tag=career_108 flip=108 t_ms=11 read=1 write=1 touched=1 io=0 faults=2 esr=0 esr_missing=2 inferred_write_only=0 records=1 file=/home/icasula/e1-t267-work/video-marker-fixture/career_108.bin\nT257_STOP why=post_video mprotect_rw=0\nT257_DONE post_video flip=108 first_signature=105\nT257_SNAPSHOT tag=capture_fixture flip=1 t_ms=12 read=1 write=1 touched=1 io=0 faults=2 esr=0 esr_missing=2 inferred_write_only=0 records=1 file=/home/icasula/e1-t267-work/video-marker-fixture/capture_fixture.bin\nJOBDUMP flip=1 OK ranges=1 bytes=1048576 path=/home/icasula/e1-t267-work/video-marker-fixture/flip_001.me1cap\nT267_CAPTURE_FIXTURE PASS diagnostic=0 guest_read_write=1 bytes=42\n"
+  },
+  "marker_rule": "after menu: observe new video thread generations, neutral input from Loading signature (15 draws,9/18 dispatches), then both generation-qualified exits and 3 scene flips with >=30 draws; preserve complete consecutive submissions at video end",
+  "neutral_input_verified": true,
+  "video_lifecycle": [
+    "T267_VIDEO_THREAD slot=11 fn=0x60b6d0 generation=14 done=0",
+    "T267_VIDEO_THREAD slot=12 fn=0x60b6d0 generation=15 done=0",
+    "T267_VIDEO_THREAD slot=13 fn=0x60b6d0 generation=16 done=0",
+    "T267_VIDEO_THREAD slot=14 fn=0x60b6d0 generation=17 done=0",
+    "T267_VIDEO_THREAD slot=16 fn=0x5eba90 generation=19 done=0",
+    "T267_VIDEO_THREAD slot=17 fn=0x60b6d0 generation=20 done=0",
+    "T267_VIDEO_THREAD slot=16 fn=0x5eba90 generation=19 done=1",
+    "T267_VIDEO_THREAD slot=17 fn=0x60b6d0 generation=20 done=1",
+    "T267_VIDEO_THREAD slot=16 fn=0x5eba90 generation=32 done=0",
+    "T267_VIDEO_THREAD slot=17 fn=0x60b6d0 generation=33 done=0",
+    "T267_LOADING_BEGIN flip=5918 pad_neutral=1 root_generation=32 decode_generation=33"
+  ],
+  "last_known_thread_progress": {
+    "-1": {
+      "generation": 0,
+      "events": 8388608,
+      "event": "hle"
+    },
+    "0": {
+      "generation": 3,
+      "events": 524288,
+      "event": "hle"
+    },
+    "1": {
+      "generation": 4,
+      "events": 262144,
+      "event": "hle"
+    },
+    "2": {
+      "generation": 5,
+      "events": 262144,
+      "event": "hle"
+    },
+    "3": {
+      "generation": 6,
+      "events": 262144,
+      "event": "hle"
+    },
+    "4": {
+      "generation": 7,
+      "events": 32768,
+      "event": "hle"
+    },
+    "5": {
+      "generation": 8,
+      "events": 32768,
+      "event": "hle"
+    },
+    "6": {
+      "generation": 9,
+      "events": 32768,
+      "event": "hle"
+    },
+    "7": {
+      "generation": 10,
+      "events": 16384,
+      "event": "hle"
+    },
+    "8": {
+      "generation": 11,
+      "events": 1,
+      "event": "hle"
+    },
+    "9": {
+      "generation": 12,
+      "events": 262144,
+      "event": "hle"
+    },
+    "10": {
+      "generation": 13,
+      "events": 8192,
+      "event": "hle"
+    },
+    "11": {
+      "generation": 14,
+      "events": 65536,
+      "event": "hle"
+    },
+    "12": {
+      "generation": 15,
+      "events": 65536,
+      "event": "hle"
+    },
+    "13": {
+      "generation": 16,
+      "events": 65536,
+      "event": "hle"
+    },
+    "14": {
+      "generation": 17,
+      "events": 65536,
+      "event": "hle"
+    },
+    "15": {
+      "generation": 23,
+      "events": 2097152,
+      "event": "hle"
+    },
+    "16": {
+      "generation": 32,
+      "events": 131072,
+      "event": "hle"
+    },
+    "17": {
+      "generation": 33,
+      "events": 131072,
+      "event": "hle"
+    },
+    "18": {
+      "generation": 21,
+      "events": 524288,
+      "event": "hle"
+    },
+    "19": {
+      "generation": 22,
+      "events": 4194304,
+      "event": "hle"
+    },
+    "20": {
+      "generation": 24,
+      "events": 4096,
+      "event": "hle"
+    },
+    "21": {
+      "generation": 25,
+      "events": 4096,
+      "event": "hle"
+    },
+    "22": {
+      "generation": 26,
+      "events": 2048,
+      "event": "hle"
+    },
+    "23": {
+      "generation": 27,
+      "events": 2048,
+      "event": "hle"
+    },
+    "24": {
+      "generation": 34,
+      "events": 1,
+      "event": "hle"
+    },
+    "25": {
+      "generation": 35,
+      "events": 1,
+      "event": "hle"
+    },
+    "26": {
+      "generation": 36,
+      "events": 1,
+      "event": "hle"
+    },
+    "27": {
+      "generation": 37,
+      "events": 1,
+      "event": "hle"
+    }
+  },
+  "final_thread_state_dump_available": false,
+  "bink_frame_counter": "not available; thread lifecycles and GPU planes are not treated as frame counts",
+  "termination": {
+    "kind": "guest SIGTRAP after Oodle allocation failure, not wall/flip limit",
+    "last_flip": 7630,
+    "request_bytes": 446664,
+    "error_context": [
+      "     hash=0x5e509dc5\n     changed=0x0\n     t_ms=0x1a216a4f504\n[guest] \nOODLE ERROR : Oodle_Core_Malloc_Failed ; 446664 bytes\n\n\n[guest] \nv:\\devel\\projects\\oodle2\\core\\oodlemalloc.cpp (15) : false\n\n[guest] \nOODLE ERROR : Oodle_Core_Malloc_Failed ; 446664 bytes\n",
+      "[guest] \nv:\\devel\\projects\\oodle2\\core\\oodlemalloc.cpp (15) : false\n\n[guest] \nOODLE ERROR : Oodle_Core_Malloc_Failed ; 446664 bytes\n\n\n[guest] \nv:\\devel\\projects\\oodle2\\core\\oodlemalloc.cpp (15) : false\n\nRENDER_FLIP id=7629 buf=1 spans=1 pkts=537 draws=15 dispatches=18\n[vo] SubmitFlip n=0x1dcd\n     buf=0x1",
+      "     hash=0x5e509dc5\n     changed=0x0\n     t_ms=0x1a216a4f570\n[guest] \nOODLE ERROR : Oodle_Core_Malloc_Failed ; 446664 bytes\n\n\n[guest] \nv:\\devel\\projects\\oodle2\\core\\oodlemalloc.cpp (15) : false\n\nRENDER_FLIP id=7630 buf=0 spans=1 pkts=382 draws=15 dispatches=9\n[vo] SubmitFlip n=0x1dce\n     buf=0x0"
+    ],
+    "core_found_in_run_directory": false,
+    "tool_rlimit_core_soft": 0,
+    "kernel_core_pattern": "|/wsl-capture-crash %t %E %p %s",
+    "exact_crash_census_available": false,
+    "allocator_observation": "log initializes guest heap [0x10001000,0x40000000); exhaustion versus fragmentation or other allocation failure cause not established"
+  },
+  "last_periodic_count": "T257_COUNT flip=7600 t_ms=777064 read=1604 write=523395 touched=524688 faults=1047985 esr_missing=1047985",
+  "last_verified_capture": {
+    "flip": 5921,
+    "screen": "Loading with green corruption; logo and planet not established",
+    "header": {
+      "page_size": 4096,
+      "pages": 917504,
+      "flip": 5921,
+      "base": 70368752640000,
+      "records": 418380,
+      "faults": 835475,
+      "esr_seen": 0,
+      "esr_missing": 835475,
+      "inferred_write_only": 416784,
+      "t_ns": 621635572733
+    },
+    "touched_pages": 418380,
+    "read_pages": 1596,
+    "written_pages": 417093,
+    "snapshot_sha256": "a7ca05093e3c2514757b9a8cb7a32d65371f7fa34426fec2bb756d39f0da2d43",
+    "summary": {
+      "page_size": 4096,
+      "arena_pages": 917504,
+      "arena_bytes": 3758096384,
+      "touched_pages": 418380,
+      "touched_bytes": 1713684480,
+      "read_pages": 1596,
+      "written_pages": 417093,
+      "read_only_pages": 1287,
+      "write_only_pages": 416784,
+      "pages_with_guest_first_access": 23599,
+      "pages_first_touched_on_guest_behalf": 418038,
+      "pages_first_touched_only_by_other_hle_gpu_runtime": 342,
+      "by_first_toucher": {
+        "gpu": {
+          "first_read": 32,
+          "first_write": 20,
+          "pages": 52
+        },
+        "guest": {
+          "first_read": 1355,
+          "first_write": 22546,
+          "pages": 23599
+        },
+        "guest_libc": {
+          "first_read": 115,
+          "first_write": 359995,
+          "pages": 360106
+        },
+        "hle": {
+          "first_read": 93,
+          "first_write": 192,
+          "pages": 285
+        },
+        "hle_heap": {
+          "first_read": 1,
+          "first_write": 9520,
+          "pages": 9521
+        },
+        "hle_io": {
+          "first_read": 0,
+          "first_write": 24813,
+          "pages": 24813
+        },
+        "runtime": {
+          "first_read": 0,
+          "first_write": 7,
+          "pages": 7
+        }
+      },
+      "regions": [
+        {
+          "region": "image",
+          "start": "0x0",
+          "end": "0x2782000",
+          "touched": 1572,
+          "read": 1284,
+          "written": 319,
+          "bytes": 6438912
+        },
+        {
+          "region": "image_end_to_args",
+          "start": "0x2782000",
+          "end": "0x2f00000",
+          "touched": 0,
+          "read": 0,
+          "written": 0,
+          "bytes": 0
+        },
+        {
+          "region": "args_stack_tls",
+          "start": "0x2f00000",
+          "end": "0x3000000",
+          "touched": 17,
+          "read": 1,
+          "written": 16,
+          "bytes": 69632
+        },
+        {
+          "region": "0x03000000-0x10000000",
+          "start": "0x3000000",
+          "end": "0x10000000",
+          "touched": 266,
+          "read": 1,
+          "written": 265,
+          "bytes": 1089536
+        },
+        {
+          "region": "0x10000000-0x40000000",
+          "start": "0x10000000",
+          "end": "0x40000000",
+          "touched": 142975,
+          "read": 276,
+          "written": 142975,
+          "bytes": 585625600
+        },
+        {
+          "region": "direct_0x40000000-0xE0000000",
+          "start": "0x40000000",
+          "end": "0xe0000000",
+          "touched": 273550,
+          "read": 34,
+          "written": 273518,
+          "bytes": 1120460800
+        }
+      ],
+      "granularity": {
+        "0x1000": {
+          "units": 418380,
+          "bytes": 1713684480
+        },
+        "0x10000": {
+          "units": 26252,
+          "bytes": 1720451072
+        },
+        "0x200000": {
+          "units": 869,
+          "bytes": 1822425088
+        }
+      },
+      "highest_touched_offset": "0xa1387000",
+      "faults": 835475,
+      "esr_seen": 0,
+      "esr_missing": 835475,
+      "inferred_write_only": 416784,
+      "snapshot_flip": 5921,
+      "census_ms": 621635,
+      "unattributed": {}
+    },
+    "replay": {
+      "rc": 0,
+      "flips": [
+        5919,
+        5920,
+        5921
+      ],
+      "presented_address": "0x56420000",
+      "display": {
+        "present-0": {
+          "source": "/home/icasula/e1-t267-work/video-loading-5921/present-0.rgba",
+          "raw_sha256": "788ae0147bdf979a6575938ca2d7d4403788588f7be2010f03776c968fd1ab49",
+          "rgb_png_sha256": "c1161e09bb43363d2777bdb410b3e59e98b33eae3b374322b5e86079ab089a12",
+          "conversion": "GPU BGRA sRGB format 50 to display RGB; alpha ignored, no RGB modification"
+        },
+        "present-1": {
+          "source": "/home/icasula/e1-t267-work/video-loading-5921/present-1.rgba",
+          "raw_sha256": "548767d65fe8b2843680c9aee0180b55dcbb883f3a4538871888358a49947e13",
+          "rgb_png_sha256": "cae223761326e20860b73e96cbb83eab1d0e3eb66cb3f821964e082d72d9f930",
+          "conversion": "GPU BGRA sRGB format 50 to display RGB; alpha ignored, no RGB modification"
+        },
+        "present-2": {
+          "source": "/home/icasula/e1-t267-work/video-loading-5921/present-2.rgba",
+          "raw_sha256": "548767d65fe8b2843680c9aee0180b55dcbb883f3a4538871888358a49947e13",
+          "rgb_png_sha256": "cae223761326e20860b73e96cbb83eab1d0e3eb66cb3f821964e082d72d9f930",
+          "conversion": "GPU BGRA sRGB format 50 to display RGB; alpha ignored, no RGB modification"
+        }
+      },
+      "pngs": {
+        "present-0-rgb.png": "c1161e09bb43363d2777bdb410b3e59e98b33eae3b374322b5e86079ab089a12",
+        "present-0.png": "46179c19d9f6b9fd82c1d263ffc0c06600cc9a68737dc8fe13039ecedc165d90",
+        "present-1-rgb.png": "cae223761326e20860b73e96cbb83eab1d0e3eb66cb3f821964e082d72d9f930",
+        "present-1.png": "410c6ead935769d211947bbe4e64b1bd21df6abb584f1282def54b96d9d64aee",
+        "present-2-rgb.png": "cae223761326e20860b73e96cbb83eab1d0e3eb66cb3f821964e082d72d9f930",
+        "present-2.png": "410c6ead935769d211947bbe4e64b1bd21df6abb584f1282def54b96d9d64aee"
+      }
+    },
+    "command": {
+      "argv": [
+        "xvfb-run",
+        "-a",
+        "/home/icasula/e1-t267-work/sequence-build-full/replay",
+        "/home/icasula/e1-t267-work/video-loading-5921/manifest.json",
+        "0x56420000"
+      ],
+      "environment": {
+        "ME1_T8_CACHE_DIR": "/home/icasula/e3-t264-evidence/shader-cache",
+        "VK_DRIVER_FILES": "/usr/share/vulkan/icd.d/lvp_icd.json",
+        "LP_NUM_THREADS": "1",
+        "SDL_AUDIO_DRIVER": "dummy",
+        "SDL_VIDEODRIVER": "x11",
+        "XDG_DATA_HOME": "/home/icasula/e1-t267-work/video-loading-5921/userdata"
+      },
+      "binary_sha256": "f73fab95130eed7443d2c691c4ad0db69dd4fd717d0d016d41bf09411e7c15e3",
+      "captures": {
+        "/home/icasula/e1-t267-work/video-end-a/jobdump/flip_5919.me1cap": "9a1ac330c1f9dd87a68c5629df2540d7635c57fa7cb9b85b7a89f72e92957633",
+        "/home/icasula/e1-t267-work/video-end-a/jobdump/flip_5920.me1cap": "50f5bae583262bdb0d7d8971ef1d91eccb3c13599b360aac99bf8ec30b449ec1",
+        "/home/icasula/e1-t267-work/video-end-a/jobdump/flip_5921.me1cap": "51486733a8f6b966e76f0fb4ab2144c164a2381021446f1cf9230edec3e6fa21"
+      }
+    }
+  },
+  "files": {
+    "log": "/home/icasula/e1-t267-work/video-end-a/qemu.log",
+    "log_sha256": "72bed0dfceb09b381cfb4049e0cd0abd1920a8eb22448ecfd3074690f9b80548",
+    "census": "/home/icasula/e1-t267-work/video-end-a/census.json",
+    "snapshot": "/home/icasula/e1-t267-work/video-end-a/career_5921.bin",
+    "capture_directory": "/home/icasula/e1-t267-work/video-end-a/jobdump",
+    "png": "/home/icasula/e1-t267-work/video-loading-5921/final-present-0-rgb.png"
+  },
+  "limits": [
+    "No census or image at flip7630; do not associate 5921 or periodic7600 counts with crash flip.",
+    "No terminal thread dump/core was recoverable; last-known lifecycle/progress is preserved, not claimed as a crash-time stack snapshot.",
+    "The post-video marker did not fire. More time or a missing button is not the demonstrated blocker in this trial.",
+    "Arena and census start/page size unchanged; no NRO changes.",
+    "Lifecycle/scene marker passes the fixture but its real end-of-video transition remains unvalidated: the guest trapped before either generation32/33 exit."
+  ],
+  "final_source_sha256": {
+    "runtime/host/t257_page_census.c": "1f8fbf470515700e8377a77b8a4f71181078f34a51daee7ec10041499e39bd83",
+    "runtime/switch/source/lift_threads.c": "c4391ae8d2c203d4e57d2c07e2a6ab8d1cabdb46ab1dab91d3ed6942656f1a1a",
+    "tests/t257_arena_pages/run.py": "75836433d0819710d56118ae9fead33a9bf4627ace98774ce06c2ea5ed6be044",
+    "tests/t257_arena_pages/t267_capture_fixture.c": "5b952cd2d5c643b810ca198f702ac667453df84307d9ab50f898f859ecf10df3"
+  }
+}

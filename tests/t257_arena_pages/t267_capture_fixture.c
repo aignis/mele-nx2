@@ -28,6 +28,26 @@ int main(int argc, char **argv) {
     volatile unsigned char value = guest[8192]; assert(value == 42);
     guest[8192] = 43;
     t257_totals(&after); assert(after.touched == 1 && after.reads == 1 && after.writes == 1);
+    setenv("T257_STAGE", "menu", 1);
+    t257_after_flip(100,106,28); t257_after_flip(101,39,21);
+    extern uint32_t t267_pad_buttons(uint64_t);
+    extern void t267_thread_event(int,uint64_t,uint64_t,int);
+    assert(t267_pad_buttons(1000000) == 0);
+    assert(t267_pad_buttons(6000000) == 0x4000);
+    t267_thread_event(16,0x5eba90,100,0); t267_thread_event(17,0x60b6d0,101,0);
+    t257_after_flip(102,15,9);
+    assert(t267_pad_buttons(11000000) == 0);
+    t267_thread_event(16,0x5eba90,99,1); t267_thread_event(17,0x60b6d0,98,1);
+    /* Wrong generations cannot arm the end marker. Loading capture still requested. */
+    assert(t257_before_flip(103) == 1); assert(t257_active());
+    t267_thread_event(16,0x5eba90,100,1); t267_thread_event(17,0x60b6d0,101,1);
+    assert(t257_before_flip(104) == 1); t257_after_flip(104,0,0);
+    assert(t257_before_flip(105) == 1); t257_after_flip(105,106,28);
+    assert(t257_before_flip(106) == 1); t257_after_flip(106,85,28);
+    assert(t257_before_flip(107) == 1); t257_after_flip(107,85,28);
+    assert(t257_active());
+    assert(t257_before_flip(108) == 1); assert(!t257_active());
+    assert(t257_before_flip(109) == 0);
     t257_snapshot("capture_fixture", 1);
     t257_stop("fixture");
     puts("T267_CAPTURE_FIXTURE PASS diagnostic=0 guest_read_write=1 bytes=42");

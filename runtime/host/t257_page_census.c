@@ -301,18 +301,41 @@ static unsigned plus_flips(void) {
  * dispatches, flip 1755 (39 draws / 21 dispatches) opens the menu and flip 1792 = 1755 + 37 is the archived
  * "Start New Career" capture.  T257_MENU_PLUS flips later (default 37) counting stops and that flip is dumped. */
 static uint64_t g_menu_first, g_menu_target;
-/* Host-only T267 continuation; relative to a verified menu signature, no arena change. */
+/* Host-only T267 continuation: stop inputs at the loading signature and follow the new video instance.
+ * Generation-qualified lifecycle events prevent the initial prompt movie from satisfying this marker. */
 static int career_stage(void) { const char *e = getenv("T267_CAREER"); return e && *e == '1'; }
+static uint64_t g_loading_first, g_video_root_gen, g_video_decode_gen;
+static unsigned g_video_done;
+static uint64_t g_post_first, g_post_target, g_timeout_target, g_video_end_flip;
+static unsigned g_post_streak;
+void t267_thread_event(int slot, uint64_t fn, uint64_t generation, int done) {
+    if (!career_stage() || (fn != 0x5eba90 && fn != 0x60b6d0)) return;
+    logf_line("T267_VIDEO_THREAD slot=%d fn=0x%llx generation=%llu done=%d\n", slot,
+              (unsigned long long)fn, (unsigned long long)generation, done);
+    if (!__atomic_load_n(&g_menu_first, __ATOMIC_ACQUIRE)) return;
+    if (!done && fn == 0x5eba90) {
+        __atomic_store_n(&g_video_done, 0, __ATOMIC_RELEASE);
+        if (__atomic_load_n(&g_video_decode_gen, __ATOMIC_ACQUIRE) < generation)
+            __atomic_store_n(&g_video_decode_gen, 0, __ATOMIC_RELEASE);
+        __atomic_store_n(&g_video_root_gen, generation, __ATOMIC_RELEASE);
+    } else if (!done && fn == 0x60b6d0) {
+        uint64_t old = __atomic_load_n(&g_video_decode_gen, __ATOMIC_ACQUIRE);
+        while (generation > old && !__atomic_compare_exchange_n(&g_video_decode_gen, &old, generation, 0, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) {}
+    } else if (done) {
+        unsigned bit = fn == 0x5eba90 && generation == __atomic_load_n(&g_video_root_gen, __ATOMIC_ACQUIRE) ? 1u :
+                       fn == 0x60b6d0 && generation == __atomic_load_n(&g_video_decode_gen, __ATOMIC_ACQUIRE) ? 2u : 0u;
+        if (bit) __atomic_fetch_or(&g_video_done, bit, __ATOMIC_ACQ_REL);
+    }
+}
 uint32_t t267_pad_buttons(uint64_t us) {
     static uint64_t start;
-    if (!career_stage() || !g_menu_first) return 0;
+    if (!career_stage() || !__atomic_load_n(&g_menu_first, __ATOMIC_ACQUIRE) ||
+        __atomic_load_n(&g_loading_first, __ATOMIC_ACQUIRE)) return 0;
     if (!start) start = us;
-    uint64_t elapsed = us - start;
-    /* Let the menu settle, then Cross for 0.6 s every 5 seconds. */
-    uint64_t phase = elapsed % 5000000;
+    uint64_t elapsed = us - start, phase = elapsed % 5000000;
     return elapsed >= 5000000 && phase < 600000 ? 0x4000u : 0;
 }
-int t267_pad_owns(void) { return career_stage() && g_menu_first != 0; }
+int t267_pad_owns(void) { return career_stage() && __atomic_load_n(&g_menu_first, __ATOMIC_ACQUIRE) != 0; }
 
 static unsigned env_u(const char *name, unsigned dflt) {
     const char *e = getenv(name);
@@ -327,15 +350,26 @@ int t257_before_flip(uint64_t id) {
     if (!g_st || !t257_active()) return 0;
     if (career_stage() && g_menu_first) {
         uint64_t delta = id - g_menu_first;
-        int capture = (delta >= 35 && delta <= 37) ||
-                      (delta >= 298 && delta % 300 >= 298) || (delta && delta % 300 == 0);
+        uint64_t loading = __atomic_load_n(&g_loading_first, __ATOMIC_ACQUIRE);
+        const int ended = __atomic_load_n(&g_video_done, __ATOMIC_ACQUIRE) == 3;
+        if (ended && loading && !g_video_end_flip) {
+            g_video_end_flip = id;
+            logf_line("T267_VIDEO_ENDED next_flip=%llu root_generation=%llu decode_generation=%llu\n",
+                      (unsigned long long)id,(unsigned long long)__atomic_load_n(&g_video_root_gen,__ATOMIC_ACQUIRE),
+                      (unsigned long long)__atomic_load_n(&g_video_decode_gen,__ATOMIC_ACQUIRE));
+        }
+        char stop_path[700]; snprintf(stop_path, sizeof stop_path, "%s/stop-request", g_dir);
+        if (!g_timeout_target && access(stop_path, F_OK) == 0) g_timeout_target = id + 2;
+        int capture = (delta >= 35 && delta <= 37) || (loading && id > loading && id <= loading + 3) ||
+                      (g_video_end_flip && id < g_video_end_flip + 16) || g_post_streak || g_timeout_target;
         if (capture) {
             char tag[64]; snprintf(tag, sizeof tag, "career_%llu", (unsigned long long)id);
             t257_snapshot(tag, id);
         }
-        if (delta >= 1200) {
-            t257_stop("career_limit");
-            logf_line("T257_DONE career_limit flip=%llu\n", (unsigned long long)id);
+        if ((g_post_target && id >= g_post_target) || (g_timeout_target && id >= g_timeout_target)) {
+            t257_stop(g_post_target ? "post_video" : "career_timeout");
+            logf_line("T257_DONE %s flip=%llu first_signature=%llu\n",g_post_target ? "post_video" : "career_timeout",
+                      (unsigned long long)id,(unsigned long long)g_post_first);
             return 1;
         }
         if (capture) return 1;
@@ -359,9 +393,28 @@ int t257_before_flip(uint64_t id) {
 
 void t257_after_flip(uint64_t id, uint32_t draws, uint32_t dispatches) {
     if (!t257_active()) return;
+    if (career_stage() && g_menu_first) {
+        if (!g_loading_first && draws == 15 && (dispatches == 9 || dispatches == 18)) {
+            __atomic_store_n(&g_loading_first, id, __ATOMIC_RELEASE);
+            logf_line("T267_LOADING_BEGIN flip=%llu pad_neutral=1 root_generation=%llu decode_generation=%llu\n",
+                      (unsigned long long)id,(unsigned long long)__atomic_load_n(&g_video_root_gen,__ATOMIC_ACQUIRE),
+                      (unsigned long long)__atomic_load_n(&g_video_decode_gen,__ATOMIC_ACQUIRE));
+        }
+        if (g_loading_first && __atomic_load_n(&g_video_done, __ATOMIC_ACQUIRE) == 3) {
+            if (draws >= 30) {
+                if (!g_post_streak) g_post_first = id;
+                if (++g_post_streak == 3) {
+                    g_post_target = id + 1;
+                    logf_line("T267_POST_VIDEO first=%llu confirmed=%llu target=%llu draws=%u dispatches=%u\n",
+                              (unsigned long long)g_post_first,(unsigned long long)id,
+                              (unsigned long long)g_post_target,draws,dispatches);
+                }
+            } else { g_post_streak = 0; g_post_first = 0; }
+        }
+    }
     if (g_logo_first && !g_menu_first && menu_stage() && id > g_logo_first && draws >= env_u("T257_MENU_DRAWS", 30u) &&
         dispatches <= env_u("T257_MENU_DISPATCHES", 24u)) {
-        g_menu_first = id;
+        __atomic_store_n(&g_menu_first, id, __ATOMIC_RELEASE);
         g_menu_target = id + env_u("T257_MENU_PLUS", 37u);
         logf_line("T257_MARK menu_first flip=%llu draws=%u dispatches=%u target=%llu\n", (unsigned long long)id, draws,
                   dispatches, (unsigned long long)g_menu_target);
