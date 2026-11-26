@@ -1,0 +1,162 @@
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T8B_INIT arena_backing=4294967296 synchronous=1 InitSequence350=complete
+T8B_ABI init result=0
+T8B_ABI register_buffers result=0
+BINK_DUMP draw-0000-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8294400/8294400 (zero=0.0%) min=63 max=232
+BINK_DUMP draw-0000-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0001-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8294400/8294400 (zero=0.0%) min=63 max=232
+BINK_DUMP draw-0001-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0002-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293585/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0002-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0003-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293459/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0003-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0004-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293448/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0004-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0005-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293443/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0005-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0006-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0006-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0007-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0007-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0008-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0008-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0008-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=0/8294400 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0008-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=0/8294400 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0009-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0009-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0009-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7285626/8294400 (zero=12.2%) min=0 max=255
+BINK_DUMP draw-0009-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=7293480/8294400 (zero=12.1%) min=0 max=127
+BINK_DUMP draw-0010-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0010-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0010-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7285626/8294400 (zero=12.2%) min=0 max=255
+BINK_DUMP draw-0010-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8016353/8294400 (zero=3.4%) min=0 max=255
+BINK_DUMP draw-0011-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0011-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0011-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7287315/8294400 (zero=12.1%) min=0 max=255
+BINK_DUMP draw-0011-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8232647/8294400 (zero=0.7%) min=0 max=255
+BINK_DUMP draw-0012-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0012-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0012-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7301872/8294400 (zero=12.0%) min=0 max=255
+BINK_DUMP draw-0012-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8248872/8294400 (zero=0.5%) min=0 max=255
+BINK_DUMP draw-0013-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0013-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0013-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7301872/8294400 (zero=12.0%) min=0 max=255
+BINK_DUMP draw-0013-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8249568/8294400 (zero=0.5%) min=0 max=255
+BINK_DUMP draw-0014-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0014-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0014-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7341767/8294400 (zero=11.5%) min=0 max=255
+BINK_DUMP draw-0014-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0015-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0015-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0015-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7341767/8294400 (zero=11.5%) min=0 max=255
+BINK_DUMP draw-0015-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0016-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7341767/8294400 (zero=11.5%) min=0 max=255
+BINK_DUMP draw-0016-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0017-depth addr=0x80e68000 1280x1280 bpp=4 fmt=126 tile=0 nz=3276800/6553600 (zero=50.0%) min=0 max=128
+BINK_DUMP draw-0017-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0018-depth addr=0x80e68000 1280x1280 bpp=4 fmt=126 tile=0 nz=3283108/6553600 (zero=49.9%) min=0 max=255
+BINK_DUMP draw-0018-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0019-depth addr=0x80e68000 1280x1280 bpp=4 fmt=126 tile=0 nz=3283232/6553600 (zero=49.9%) min=0 max=255
+BINK_DUMP draw-0019-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0020-depth addr=0x80e68000 1280x1280 bpp=4 fmt=126 tile=0 nz=3283816/6553600 (zero=49.9%) min=0 max=255
+BINK_DUMP draw-0020-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0021-depth addr=0x80e68000 1280x1280 bpp=4 fmt=126 tile=0 nz=3285752/6553600 (zero=49.9%) min=0 max=255
+BINK_DUMP draw-0021-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0022-depth addr=0x80e68000 1280x1280 bpp=4 fmt=126 tile=0 nz=3285752/6553600 (zero=49.9%) min=0 max=255
+BINK_DUMP draw-0022-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0023-depth addr=0x80e68000 1280x1280 bpp=4 fmt=126 tile=0 nz=3292105/6553600 (zero=49.8%) min=0 max=255
+BINK_DUMP draw-0023-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0024-depth addr=0x80e68000 1280x1280 bpp=4 fmt=126 tile=0 nz=3342467/6553600 (zero=49.0%) min=0 max=255
+BINK_DUMP draw-0024-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0025-depth addr=0x80e68000 1280x1280 bpp=4 fmt=126 tile=0 nz=3504912/6553600 (zero=46.5%) min=0 max=255
+BINK_DUMP draw-0025-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0026-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP sampled-normal addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0027-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0027-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=250230/2073600 (zero=87.9%) min=0 max=255
+BINK_DUMP draw-0027-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0028-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0028-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=250230/2073600 (zero=87.9%) min=0 max=255
+BINK_DUMP draw-0028-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0029-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0029-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=250230/2073600 (zero=87.9%) min=0 max=255
+BINK_DUMP draw-0029-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0030-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0030-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=250230/2073600 (zero=87.9%) min=0 max=255
+BINK_DUMP draw-0030-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0031-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0031-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=250230/2073600 (zero=87.9%) min=0 max=255
+BINK_DUMP draw-0031-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0032-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0032-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=250230/2073600 (zero=87.9%) min=0 max=255
+BINK_DUMP draw-0032-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0033-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0033-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=250230/2073600 (zero=87.9%) min=0 max=255
+BINK_DUMP draw-0033-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+T453_SAMPLE sample-0-7a3d0000 format=100 requested=100 pitch=2048 requested_pitch=2048 width=1920 requested_width=1920
+BINK_DUMP sample-0-7a3d0000 addr=0x7a3d0000 1920x1080 bpp=4 fmt=100 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+T453_SAMPLE sample-1-80e68000 format=126 requested=126 pitch=1280 requested_pitch=1280 width=1280 requested_width=1280
+BINK_DUMP sample-1-80e68000 addr=0x80e68000 1280x1280 bpp=4 fmt=126 tile=0 nz=3504912/6553600 (zero=46.5%) min=0 max=255
+BINK_DUMP before-draw34-7a3d0000 addr=0x7a3d0000 1920x1080 bpp=4 fmt=100 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP before-draw34-80e68000 addr=0x80e68000 1280x1280 bpp=4 fmt=126 tile=0 nz=3504912/6553600 (zero=46.5%) min=0 max=255
+BINK_DUMP draw-0034-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0034-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=250230/2073600 (zero=87.9%) min=0 max=255
+BINK_DUMP draw-0034-rt0 addr=0x7d9b0000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294400/8294400 (zero=0.0%) min=71 max=255
+BINK_DUMP draw-0034-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP before-draw35-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0035-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0035-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0035-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7657674/8294400 (zero=7.7%) min=0 max=255
+BINK_DUMP draw-0035-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0036-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0036-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0036-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7772343/8294400 (zero=6.3%) min=0 max=255
+BINK_DUMP draw-0036-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0037-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0037-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0037-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7772959/8294400 (zero=6.3%) min=0 max=255
+BINK_DUMP draw-0037-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0038-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0038-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0038-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7773227/8294400 (zero=6.3%) min=0 max=255
+BINK_DUMP draw-0038-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0039-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0039-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0039-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7776204/8294400 (zero=6.2%) min=0 max=255
+BINK_DUMP draw-0039-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0040-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0040-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0040-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=7776204/8294400 (zero=6.2%) min=0 max=255
+BINK_DUMP draw-0040-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0041-depth addr=0x7acd0000 1920x1080 bpp=4 fmt=130 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+BINK_DUMP draw-0041-stencil addr=0x7acd0000 1920x1080 bpp=1 fmt=130 tile=0 nz=0/2073600 (zero=100.0%) min=0 max=0
+BINK_DUMP draw-0041-rt0 addr=0x7cb68000 1920x1080 bpp=4 fmt=122 tile=14 nz=8179912/8294400 (zero=1.4%) min=0 max=255
+BINK_DUMP draw-0041-rt2 addr=0x7f408000 1920x1080 bpp=4 fmt=37 tile=14 nz=8294023/8294400 (zero=0.0%) min=0 max=255
+T453_SAMPLE sample-2-7a3d0000 format=100 requested=100 pitch=2048 requested_pitch=2048 width=1920 requested_width=1920
+BINK_DUMP sample-2-7a3d0000 addr=0x7a3d0000 1920x1080 bpp=4 fmt=100 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+T453_SAMPLE sample-3-80e68000 format=126 requested=126 pitch=1280 requested_pitch=1280 width=1280 requested_width=1280
+BINK_DUMP sample-3-80e68000 addr=0x80e68000 1280x1280 bpp=4 fmt=126 tile=0 nz=3371346/6553600 (zero=48.6%) min=0 max=255
+T453_SAMPLE sample-4-7a3d0000 format=100 requested=100 pitch=2048 requested_pitch=2048 width=1920 requested_width=1920
+BINK_DUMP sample-4-7a3d0000 addr=0x7a3d0000 1920x1080 bpp=4 fmt=100 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+T453_SAMPLE sample-5-7a3d0000 format=100 requested=100 pitch=2048 requested_pitch=2048 width=1920 requested_width=1920
+BINK_DUMP sample-5-7a3d0000 addr=0x7a3d0000 1920x1080 bpp=4 fmt=100 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+T453_SAMPLE sample-6-7a3d0000 format=100 requested=100 pitch=2048 requested_pitch=2048 width=1920 requested_width=1920
+BINK_DUMP sample-6-7a3d0000 addr=0x7a3d0000 1920x1080 bpp=4 fmt=100 tile=0 nz=8293413/8294400 (zero=0.0%) min=0 max=255
+T453_SAMPLE sample-7-7a3d0000 format=100 requested=100 pitch=2048 requested_pitch=2048 width=1920 requested_width=1920
+BINK_DUMP sample-7-7a3d0000 addr=0x7a3d0000 1920x1080 bpp=4 fmt=100 tile=0 nz=8293387/8294400 (zero=0.0%) min=0 max=255
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T8B_ABI submit_gfx result=0
+T8B_POISON after_submit_before_first_present DCB=77068 CCB=0
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T8B_NATIVE PNG=present-0.png format=50 GPU_FORMATTED=1
+T8B_ABI present result=0
+T8B_INVALIDATE negative unrelated=40d51000 target_unchanged_expected=1
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T8B_NATIVE PNG=present-1.png format=50 GPU_FORMATTED=1
+T8B_ABI present result=0
+T8B_INVALIDATE positive target=56420000 bytes=8355840 expected_rgb=64,64,64
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T8B_NATIVE PNG=present-2.png format=50 GPU_FORMATTED=1
+T8B_ABI present result=0
+T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE
+T8B_ABI shutdown returned

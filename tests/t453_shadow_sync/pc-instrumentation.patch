@@ -1,0 +1,31 @@
+--- t450/rasterizer.cpp
++++ t453/rasterizer.cpp
+@@ -263,6 +263,7 @@
+     std::fprintf(stderr,"AUDIT draw=%u indices=%u depth=%u write=%u func=%u stencil=%u\n",dn,regs.num_indices,unsigned(regs.depth_control.depth_enable),unsigned(regs.depth_control.depth_write_enable),unsigned(regs.depth_control.depth_func),unsigned(regs.depth_control.stencil_enable));
+     for(const auto* st:pipeline->GetStages())if(st)std::fprintf(stderr,"SHADER draw=%u hash=%llx\n",dn,(unsigned long long)st->pgm_hash);
+     for(unsigned c=0;c<dk.num_color_attachments;++c){auto bc=dk.blend_controls[c];std::fprintf(stderr,"RT draw=%u slot=%u address=%llx mask=%x blend=%u src=%u dst=%u op=%u\n",dn,c,(unsigned long long)regs.color_buffers[c].Address(),unsigned(dk.write_masks[c]),unsigned(bc.enable),unsigned(bc.color_src_factor),unsigned(bc.color_dst_factor),unsigned(bc.color_func));}
++    if(dn==34){for(auto addr:{0x7a3d0000ull,0x80e68000ull}){auto id=texture_cache.FindImageFromRange(addr,4,false);if(id){auto& im=texture_cache.GetImage(id);char tag[96];std::snprintf(tag,sizeof(tag),"before-draw34-%llx",addr);bink_dump_image(instance,scheduler,im,tag,(im.aspect_mask & vk::ImageAspectFlagBits::eDepth)?2:0);}else std::fprintf(stderr,"T453_MISSING %llx\n",addr);}}
+     if(dn==27){auto id=texture_cache.FindImageFromRange(0x7f408000,1920*1080*8,false);if(id)bink_dump_image(instance,scheduler,texture_cache.GetImage(id),"sampled-normal");}
+     if(dn==14||dn==27){
+     for(const auto* st:pipeline->GetStages())if(st){char path[128];std::snprintf(path,sizeof(path),"draw-%04u-shader-%llx-ud.bin",dn,(unsigned long long)st->pgm_hash);std::ofstream f(path,std::ios::binary);f.write(reinterpret_cast<const char*>(st->flattened_ud_buf.data()),st->flattened_ud_buf.size()*4);}
+@@ -312,7 +313,7 @@
+     }
+     DebugState.IncDrawCall();
+ 
+-    if(dn<=35){scheduler.EndRendering();scheduler.Finish();
++    if(dn<=41){scheduler.EndRendering();scheduler.Finish();
+       if(db_desc.first){auto& im=texture_cache.GetImage(db_desc.first);char tag[96];std::snprintf(tag,sizeof(tag),"draw-%04u-depth",dn);bink_dump_image(instance,scheduler,im,tag,2);if(regs.depth_buffer.StencilValid()){std::snprintf(tag,sizeof(tag),"draw-%04u-stencil",dn);bink_dump_image(instance,scheduler,im,tag,1);}}
+       for(unsigned c=0;c<cb_descs.size();++c)if(cb_descs[c].first){char tag[96];std::snprintf(tag,sizeof(tag),"draw-%04u-rt%u",dn,c);bink_dump_image(instance,scheduler,texture_cache.GetImage(cb_descs[c].first),tag);}}
+     ResetBindings();
+@@ -871,6 +872,11 @@
+ 
+             auto& image = texture_cache.GetImage(image_id);
+             auto& image_view = texture_cache.FindTexture(image_id, desc);
++            if(image.info.guest_address==0x7a3d0000 || image.info.guest_address==0x80e68000){
++              static unsigned probe=0;char tag[96];std::snprintf(tag,sizeof(tag),"sample-%u-%llx",probe++,(unsigned long long)image.info.guest_address);
++              std::fprintf(stderr,"T453_SAMPLE %s format=%u requested=%u pitch=%u requested_pitch=%u width=%u requested_width=%u\n",tag,unsigned(image.info.pixel_format),unsigned(desc.info.pixel_format),image.info.pitch,desc.info.pitch,image.info.size.width,desc.info.size.width);
++              bink_dump_image(instance,scheduler,image,tag,image.info.props.is_depth?2:0);
++            }
+ 
+             // The image is either bound as storage in a separate descriptor or bound as render
+             // target in feedback loop. Depth images are excluded because they can't be bound as

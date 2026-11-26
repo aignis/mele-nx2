@@ -1,0 +1,156 @@
+{
+  "male": {
+    "samples": {
+      "sample-0-7a3d0000.bin": {
+        "nonzero": 2073600,
+        "count": 2073600,
+        "min": 0.9769420027732849,
+        "max": 0.9989304542541504,
+        "nonfinite": 0
+      },
+      "sample-1-80e68000.bin": {
+        "nonzero": 1638400,
+        "count": 1638400,
+        "min": 0.5645730495452881,
+        "max": 1.0,
+        "nonfinite": 0
+      },
+      "sample-2-7a3d0000.bin": {
+        "nonzero": 2073600,
+        "count": 2073600,
+        "min": 0.9769420027732849,
+        "max": 0.9989304542541504,
+        "nonfinite": 0
+      },
+      "sample-3-80e68000.bin": {
+        "nonzero": 1638400,
+        "count": 1638400,
+        "min": 0.5509902834892273,
+        "max": 1.0,
+        "nonfinite": 0
+      },
+      "sample-4-7a3d0000.bin": {
+        "nonzero": 2073600,
+        "count": 2073600,
+        "min": 0.9769420027732849,
+        "max": 0.9989304542541504,
+        "nonfinite": 0
+      },
+      "sample-5-7a3d0000.bin": {
+        "nonzero": 2073600,
+        "count": 2073600,
+        "min": 0.9769420027732849,
+        "max": 0.9989304542541504,
+        "nonfinite": 0
+      },
+      "sample-6-7a3d0000.bin": {
+        "nonzero": 2073600,
+        "count": 2073600,
+        "min": 0.9769420027732849,
+        "max": 0.9989304542541504,
+        "nonfinite": 0
+      }
+    },
+    "present1_equals_present0": true,
+    "present2_rgb64": true,
+    "draw0_7": {
+      "draw-0000-depth.bin": true,
+      "draw-0001-depth.bin": true,
+      "draw-0002-depth.bin": true,
+      "draw-0003-depth.bin": true,
+      "draw-0004-depth.bin": true,
+      "draw-0005-depth.bin": true,
+      "draw-0006-depth.bin": true,
+      "draw-0007-depth.bin": true
+    },
+    "rt_changes": {
+      "34": 128485,
+      "35": 23,
+      "36": 4177,
+      "37": 12557,
+      "38": 0,
+      "39": 48705,
+      "40": 193345
+    }
+  },
+  "female": {
+    "samples": {
+      "sample-0-7a3d0000.bin": {
+        "nonzero": 2073600,
+        "count": 2073600,
+        "min": 0.9768914580345154,
+        "max": 0.9989304542541504,
+        "nonfinite": 0
+      },
+      "sample-1-80e68000.bin": {
+        "nonzero": 1638400,
+        "count": 1638400,
+        "min": 0.571168065071106,
+        "max": 1.0,
+        "nonfinite": 0
+      },
+      "sample-2-7a3d0000.bin": {
+        "nonzero": 2073600,
+        "count": 2073600,
+        "min": 0.9768914580345154,
+        "max": 0.9989304542541504,
+        "nonfinite": 0
+      },
+      "sample-3-80e68000.bin": {
+        "nonzero": 1638400,
+        "count": 1638400,
+        "min": 0.5519325137138367,
+        "max": 1.0,
+        "nonfinite": 0
+      },
+      "sample-4-7a3d0000.bin": {
+        "nonzero": 2073600,
+        "count": 2073600,
+        "min": 0.9768914580345154,
+        "max": 0.9989304542541504,
+        "nonfinite": 0
+      },
+      "sample-5-7a3d0000.bin": {
+        "nonzero": 2073600,
+        "count": 2073600,
+        "min": 0.9768914580345154,
+        "max": 0.9989304542541504,
+        "nonfinite": 0
+      },
+      "sample-6-7a3d0000.bin": {
+        "nonzero": 2073600,
+        "count": 2073600,
+        "min": 0.9768914580345154,
+        "max": 0.9989304542541504,
+        "nonfinite": 0
+      },
+      "sample-7-7a3d0000.bin": {
+        "nonzero": 2073600,
+        "count": 2073600,
+        "min": 0.9768914580345154,
+        "max": 0.9989304542541504,
+        "nonfinite": 0
+      }
+    },
+    "present1_equals_present0": true,
+    "present2_rgb64": true,
+    "draw0_7": {
+      "draw-0000-depth.bin": true,
+      "draw-0001-depth.bin": true,
+      "draw-0002-depth.bin": true,
+      "draw-0003-depth.bin": true,
+      "draw-0004-depth.bin": true,
+      "draw-0005-depth.bin": true,
+      "draw-0006-depth.bin": true,
+      "draw-0007-depth.bin": true
+    },
+    "rt_changes": {
+      "35": 2073600,
+      "36": 38837,
+      "37": 3558,
+      "38": 69,
+      "39": 10853,
+      "40": 0
+    }
+  }
+}
