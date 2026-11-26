@@ -1,0 +1,31 @@
+{
+  "linked_elf": "/home/icasula/e2-t261-nro26/runtime/switch/26-ME1-19-adaptive-retry-shared.elf",
+  "linked_sha256": "314056a2ea4f4537a16cab4a349a4278d0498f2e70b1cadd79308bd5c85002c3",
+  "nro_input_elf": "/home/icasula/e2-t261-nro26/runtime/switch/build-26-ME1-19-adaptive-retry-shared/26-ME1-19-adaptive-retry-shared-nx2.elf",
+  "nro_input_sha256": "e7a1b9011771a7e6257fcd3a5af75d790ea02fbe954b6298b844ffa20c41dc37",
+  "recreated_sha256": "e7a1b9011771a7e6257fcd3a5af75d790ea02fbe954b6298b844ffa20c41dc37",
+  "patch_output": "libgcc: patched 5 guarded SME/GCS instructions\n",
+  "changed_byte_offsets": [
+    173973816,
+    173973817,
+    173973818,
+    173974164,
+    173974165,
+    173974166,
+    173982524,
+    173982525,
+    173982526,
+    173982544,
+    173982545,
+    173982546,
+    173982684,
+    173982685,
+    173982686
+  ],
+  "nro": {
+    "path": "/home/icasula/e2-t261-nro26/dist/26-ME1-19-adaptive-retry-shared.nro",
+    "bytes": 182030392,
+    "sha256": "76ec288372ade9d779dac6c17ed509a551a92a01f6502b1238ee6eb5b8cd37b4"
+  },
+  "explanation": "T270 cited linked pre-libgcc ELF; T261 delivery manifest cites patched nx2 ELF actually passed to elf2nro. Same layout; five guarded libgcc instructions patched."
+}

@@ -44,7 +44,9 @@ VKAPI_ATTR VkResult VKAPI_CALL allocate_trace(VkDevice device,const VkMemoryAllo
  return result;
 }
 }
+extern "C" void t272_init();
 extern "C" void t196_init() {
+ t272_init();
  char path[512]; if(lift_session_path(path,sizeof path,"sdmc:/me1/t8-buffer.log"))
   trace_fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
  if(trace_fd<0) {
@@ -122,3 +124,5 @@ void T249::t249_record(const T249::Report& r) {
  (unsigned long long)r.after.errors,unsigned(T198::real_free!=nullptr));
  record("oom_retry",fields,r.retry!=VK_SUCCESS);
 }
+
+#include "t272_stage_impl.h"

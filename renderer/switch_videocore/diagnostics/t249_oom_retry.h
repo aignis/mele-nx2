@@ -21,6 +21,7 @@
 #include <cstdint>
 #include <vk_mem_alloc.h>
 #include "t198_prealloc_drain.h"
+#include "t272_stage_diag.h"
 #ifndef T249_OOM_RETRY
 #define T249_OOM_RETRY 1
 #endif
@@ -82,7 +83,13 @@ template <class Scheduler, class Attempt, class Wait>
 VkResult CreateWithRetry(Scheduler* scheduler, VmaAllocator allocator, uint64_t size,
                          Attempt&& attempt, Wait&& wait) {
     const VkResult first = attempt();
-    if (first != VK_ERROR_OUT_OF_DEVICE_MEMORY || !T249_OOM_RETRY || !scheduler) return first;
+    if (first != VK_ERROR_OUT_OF_DEVICE_MEMORY) return first;
+    T272::Active trace_active;
+    T272::Stage("m1_enter","allocation_minus2",uintptr_t(scheduler),int32_t(first));
+    if (!T249_OOM_RETRY || !scheduler) {
+        T272::Stage("m1_skip",!T249_OOM_RETRY?"disabled":"no_scheduler",uintptr_t(scheduler),int32_t(first));
+        return first;
+    }
     Report r{};
     r.size = size;
     r.first = first;
@@ -92,6 +99,7 @@ VkResult CreateWithRetry(Scheduler* scheduler, VmaAllocator allocator, uint64_t 
     r.cpu_before = scheduler->CurrentTick();
     r.gpu_before = scheduler->GetMasterSemaphore()->KnownGpuTick();
     if (callback_depth || recovering) {
+        T272::Stage("m1_skip",callback_depth?"callback":"nested",uintptr_t(scheduler),int32_t(first));
         r.skipped = 1;
         r.after = r.before;
         r.cpu_after = r.cpu_before;
@@ -108,11 +116,19 @@ VkResult CreateWithRetry(Scheduler* scheduler, VmaAllocator allocator, uint64_t 
     r.flushed = bind_epoch != Epoch();
     // Retirements of the current tick become visible only after submission.
     r.target = r.flushed ? r.cpu_before : r.cpu_before - 1;
-    if (r.flushed) scheduler->Flush();
+    if (r.flushed) {
+        T272::Stage("before_flush","submit_pending",uintptr_t(scheduler),0,r.target);
+        scheduler->Flush();
+        T272::Stage("after_flush","submit_pending",uintptr_t(scheduler),0,r.target);
+    } else T272::Stage("flush_skip","vertex_state_bound",uintptr_t(scheduler),0,r.target);
+    T272::Stage("before_wait","bounded_timeline",uintptr_t(scheduler),0,r.target);
     const uint64_t wait_start = Now();
     r.wait = r.target ? int32_t(wait(r.target, uint64_t(T249_WAIT_NS))) : VK_SUCCESS;
     r.wait_ns = Now() - wait_start;
+    T272::Stage("after_wait","bounded_timeline",uintptr_t(scheduler),r.wait,r.target);
+    T272::Stage("before_pop","completed_retirements",uintptr_t(scheduler),0,r.target);
     scheduler->PopPendingOperations();
+    T272::Stage("after_pop","completed_retirements",uintptr_t(scheduler),0,r.target);
     recovering = false;
     young = 0;
     Stats(allocator, r.allocs_after, r.blocks_after);
@@ -120,10 +136,13 @@ VkResult CreateWithRetry(Scheduler* scheduler, VmaAllocator allocator, uint64_t 
     r.cpu_after = scheduler->CurrentTick();
     r.gpu_after = scheduler->GetMasterSemaphore()->KnownGpuTick();
     r.kept_young = kept_young.load() - kept0;
+    T272::Stage("before_retry","single_retry",uintptr_t(scheduler),0,r.target);
     r.retry = attempt();
+    T272::Stage("after_retry","single_retry",uintptr_t(scheduler),r.retry,r.target);
     r.duration_ns = Now() - start;
     if (r.retry == VK_SUCCESS) ++recovered;
     t249_record(r);
+    T272::Stage("m1_exit","oom_record_returned",uintptr_t(scheduler),r.retry,r.target);
     return VkResult(r.retry);
 }
 } // namespace T249
