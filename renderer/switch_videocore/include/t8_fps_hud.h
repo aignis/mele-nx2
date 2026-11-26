@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Lightweight top-left FPS and frame-time (ms) HUD overlay for Switch 2 presentation.
 // Zero extra Vulkan pipelines: renders a compact 5x7 bitmap font into a small host-visible
-// staging buffer every ~250 ms and copies it onto the swapchain image via vkCmdCopyBufferToImage.
+// staging buffer every second and copies it onto the swapchain image via vkCmdCopyBufferToImage.
 
 #pragma once
 
@@ -14,9 +14,16 @@
 #include <cstring>
 #include <vulkan/vulkan.h>
 
+// T377: CPU = current presentation core busy time from Horizon idle ticks;
+// fallback = renderer active frame time. GPUw = scheduler finish/wait wall time.
+// Percentages are clamped to one core / one wall interval. VMA = committed MiB,
+// obtained at 1 Hz via existing weak t33_cached_vma ("--" if unlinked).
+// That diagnostic getter computes allocator CPU statistics; it performs no GPU
+// queries/readbacks. No extra synchronization or allocation is added per frame.
+// E2: rebuild abi/backend.cpp; t33_cached_vma is already supplied by t196_buffer_diag.
 namespace T8::FpsHud {
 
-static constexpr uint32_t kMaxChars = 22;     // e.g. "FPS 12.3  81.2ms" (16 chars)
+static constexpr uint32_t kMaxChars = 64;     // compact monitor line
 static constexpr uint32_t kGlyphW = 5;
 static constexpr uint32_t kGlyphH = 7;
 static constexpr uint32_t kGlyphAdvance = 6;  // 5px glyph + 1px spacing
@@ -25,10 +32,10 @@ static constexpr uint32_t kPadX = 8;
 static constexpr uint32_t kPadY = 6;
 static constexpr uint32_t kMarginX = 16;
 static constexpr uint32_t kMarginY = 16;
-static constexpr uint32_t kMaxHudW = kMaxChars * kGlyphAdvance * kScaleDefault + 2 * kPadX; // 412 px
+static constexpr uint32_t kMaxHudW = kMaxChars * kGlyphAdvance * kScaleDefault + 2 * kPadX; // maximum width
 static constexpr uint32_t kMaxHudH = kGlyphH * kScaleDefault + 2 * kPadY;                   // 33 px
-static constexpr size_t kStagingBytes = static_cast<size_t>(kMaxHudW) * kMaxHudH * 4u;      // ~54 KiB
-static constexpr uint64_t kUpdatePeriodNs = 250'000'000ull;                                 // 250 ms
+static constexpr size_t kStagingBytes = static_cast<size_t>(kMaxHudW) * kMaxHudH * 4u;      // fixed allocation at HUD creation
+static constexpr uint64_t kUpdatePeriodNs = 1'000'000'000ull;                                 // 1 Hz
 
 struct HudRect {
     uint32_t x = 0;
@@ -91,6 +98,24 @@ inline const uint8_t* GlyphRows(char ch) {
     static constexpr uint8_t km[7] = {0x00, 0x00, 0x1A, 0x15, 0x15, 0x11, 0x11};
     static constexpr uint8_t ks[7] = {0x00, 0x00, 0x0F, 0x10, 0x0E, 0x01, 0x1E};
 
+    static constexpr uint8_t x67[7] = {14,17,16,16,16,17,14};
+    if (ch == 'C') return x67;
+    static constexpr uint8_t x85[7] = {17,17,17,17,17,17,14};
+    if (ch == 'U') return x85;
+    static constexpr uint8_t x71[7] = {14,17,16,23,17,17,15};
+    if (ch == 'G') return x71;
+    static constexpr uint8_t x119[7] = {0,0,17,17,21,21,10};
+    if (ch == 'w') return x119;
+    static constexpr uint8_t x86[7] = {17,17,17,17,17,10,4};
+    if (ch == 'V') return x86;
+    static constexpr uint8_t x65[7] = {14,17,17,31,17,17,17};
+    if (ch == 'A') return x65;
+    static constexpr uint8_t x77[7] = {17,27,21,21,17,17,17};
+    if (ch == 'M') return x77;
+    static constexpr uint8_t x37[7] = {25,25,2,4,8,19,19};
+    if (ch == '%') return x37;
+    static constexpr uint8_t x124[7] = {4,4,4,4,4,4,4};
+    if (ch == '|') return x124;
     if (ch >= '0' && ch <= '9') return kDigits[ch - '0'];
     switch (ch) {
     case 'F': return kF;
@@ -166,6 +191,10 @@ inline void RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text,
     }
 }
 
+inline int Percent(uint64_t active, uint64_t elapsed) {
+    return elapsed ? int(std::min(100.0, 100.0 * double(active) / double(elapsed))) : 0;
+}
+
 struct State {
     uint64_t window_start_ns = 0;
     uint32_t frames_in_window = 0;
@@ -176,16 +205,25 @@ struct State {
     VkExtent2D last_extent{0, 0};
     VkFormat last_format = VK_FORMAT_UNDEFINED;
     HudRect cached_rect{};
-    char text[32] = "FPS --.-  --.-ms";
+    char text[96] = "FPS --.- | CPU --% | GPUw --% | VMA --M";
+    int cpu_percent = -1, gpu_percent = -1;
+    uint64_t vma_mib = 0;
+    bool vma_valid = false;
+    bool rasterized = false;
 
     static uint64_t NowNs() {
+#ifdef __SWITCH__
+        return armTicksToNs(armGetSystemTick());
+#else
         const auto now = std::chrono::steady_clock::now().time_since_epoch();
         return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(now).count());
+#endif
     }
 
-    // Updates smoothed FPS/ms every >= 250 ms and rasterizes into `mapped_staging` only when dirty.
+    // Updates smoothed FPS/ms every >= 1 s and rasterizes into `mapped_staging` only when dirty.
     // Returns true if `cached_rect` is valid and ready to copy onto the swapchain image.
     bool UpdateAndRasterize(uint64_t now_ns, VkExtent2D extent, VkFormat format, uint8_t* mapped_staging) {
+        rasterized = false;
         bool is_bgra = false;
         if (!mapped_staging || !FormatSupportsCopy(format, is_bgra)) return false;
 
@@ -208,8 +246,11 @@ struct State {
                     smooth_ms = 0.35 * inst_ms + 0.65 * smooth_ms;
                 }
                 const double clamped_fps = std::clamp(smooth_fps, 0.0, 999.9);
-                const double clamped_ms = std::clamp(smooth_ms, 0.0, 9999.9);
-                std::snprintf(text, sizeof(text), "FPS %4.1f %5.1fms", clamped_fps, clamped_ms);
+                char cpu[8] = "--", gpu[8] = "--", vma[24] = "--";
+                if (cpu_percent >= 0) std::snprintf(cpu, sizeof cpu, "%d", std::clamp(cpu_percent,0,100));
+                if (gpu_percent >= 0) std::snprintf(gpu, sizeof gpu, "%d", std::clamp(gpu_percent,0,100));
+                if (vma_valid) std::snprintf(vma, sizeof vma, "%llu", (unsigned long long)vma_mib);
+                std::snprintf(text, sizeof(text), "FPS %.1f | CPU %s%% | GPUw %s%% | VMA %sM", clamped_fps, cpu, gpu, vma);
                 window_start_ns = now_ns;
                 frames_in_window = 0;
                 dirty = true;
@@ -226,6 +267,7 @@ struct State {
             cached_rect = ComputeRect(extent, static_cast<uint32_t>(std::strlen(text)));
             if (cached_rect.valid) {
                 RasterizeBanner(mapped_staging, cached_rect, text, is_bgra);
+                rasterized = true;
             }
             dirty = false;
         }
