@@ -494,7 +494,7 @@ harden(root,u,project)
 # Consume the separately validated completion overlay; do not duplicate its implementation.
 import hashlib,runpy
 drain_input=Path(os.environ['T8_DRAIN_OVERLAY_INPUT'])
-assert hashlib.sha256(drain_input.read_bytes().replace(b'\r\n',b'\n')).hexdigest()=='7fa948cd212118e22cae2ba8d4d5a5a8cd3e2b90b56abe23d4120837a28157d0'
+assert hashlib.sha256(drain_input.read_bytes().replace(b'\r\n',b'\n')).hexdigest()=='335d3f63af35adc1045f316dbffc4ce15910a867e2c2212e442b9dcaaee358d2'
 runpy.run_path(str(drain_input))['generate'](root,u)
 
 from t8_dirty_overlay import generate as generate_dirty

@@ -405,11 +405,7 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();require(c.gpu->IsGpuIdle(),"CP not idle at present");
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
-  run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();
-#ifndef T413_REPLAY_LEGACY_SCANNER
-   scanner.AdvanceFrame();
-#endif
-  });
+  run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();});
   const auto now=T8::Profile::Now();
   const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
   T8::Profile::snapshots.Publish(LiftVcProfile{1,f,T8::Profile::cp.exchange(0),
