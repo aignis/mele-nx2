@@ -1,0 +1,13 @@
+T409_BUFFER draw=14 shader=f32dc186 slot=0 guest=50c5a240 bytes=352
+T409_BUFFER draw=14 shader=4fdad109 slot=0 guest=50c59640 bytes=3072
+T409_BUFFER draw=14 shader=4fdad109 slot=1 guest=50c59480 bytes=304
+T409_BUFFER draw=14 shader=4fdad109 slot=2 guest=50c595c0 bytes=96
+T442_IMAGE draw=14 shader=f32dc186 addr=7095b800 fmt=37 num=9 raw=007095b8,26500000,70ffc3ff,96da0fac,007fe000,00000000,00000000,00000000,
+T442_IMAGE draw=14 shader=f32dc186 addr=70805000 fmt=37 num=9 raw=00708050,26500000,70ffc3ff,96da0fac,007fe000,00000000,00000000,00000000,
+T442_IMAGE draw=14 shader=f32dc186 addr=b1beb800 fmt=39 num=0 raw=00b1beb8,02700000,71ffc7ff,96db022c,00ffe000,00000000,00000000,00000000,
+T442_IMAGE draw=14 shader=f32dc186 addr=945e1c00 fmt=39 num=0 raw=00945e1c,02700000,71ffc7ff,96db022c,00ffe000,00000000,00000000,00000000,
+T442_IMAGE draw=14 shader=f32dc186 addr=b167f800 fmt=37 num=9 raw=00b167f8,26500000,71ffc7ff,96db0fac,00ffe000,00000000,00000000,00000000,
+T409_BUFFER draw=27 shader=db062a7c slot=0 guest=50c61d80 bytes=48
+T409_BUFFER draw=27 shader=db062a7c slot=1 guest=50c61c00 bytes=352
+T409_BUFFER draw=27 shader=fe90e47d slot=0 guest=50c61b80 bytes=96
+T442_IMAGE draw=27 shader=db062a7c addr=7f408000 fmt=10 num=0 raw=007f4080,00a00000,710dc77f,90e00f2e,00efe000,00000000,00000000,00000000,

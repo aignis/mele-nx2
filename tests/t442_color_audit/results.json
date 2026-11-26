@@ -1,0 +1,19 @@
+{
+  "corrected": false,
+  "female_instrumentation_rgba_identical_to_t435": false,
+  "L_gpu_buffer_guest": "0x50c61c00",
+  "L_gpu_ssbo_binding": 1,
+  "L_byte_offset": 0,
+  "L": [
+    0.0,
+    0.0,
+    -0.0
+  ],
+  "push_data": "000070440000074400007044000007c40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "sampled_texture": "0x7f408000 Format8_8_8_8 Unorm, dst_sel=ZYXW",
+  "CB2_blend_enable": false,
+  "CB2_masks": "0xF",
+  "CB2_swap": "ALT/BGRA",
+  "finding": "FS8 and FS14 explicitly produce +Inf sentinel via V_CNDMASK in second compressed export pair; UNORM8 saturates it. This alone does not establish an incorrect swap. FS27 L is zero in GPU readback and loads SSBO1[0..2] with zero push offset; root cause and production fix remain unproven.",
+  "bank": "/home/icasula/e3-t409-shepard-pc/bank/t442"
+}
