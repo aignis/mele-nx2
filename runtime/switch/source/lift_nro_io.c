@@ -832,6 +832,8 @@ static void sampler_main(void *arg) {
     unsigned sec = 0, same = 0, profile_sec = 0;
     unsigned prev_hle = 0;
     while (__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) {
+        { extern void t290_memory_sample(uint64_t) __attribute__((weak));
+          if(t290_memory_sample) t290_memory_sample(armTicksToNs(armGetSystemTick()) / 1000000u); }
         if ((profile_sec++ % 5u) == 0)
             (void)lift_profile_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
 #ifdef ME1_AUDIO

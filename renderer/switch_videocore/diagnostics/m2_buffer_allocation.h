@@ -41,7 +41,7 @@ inline VkResult CreateBuffer(VmaAllocator allocator, const VkBufferCreateInfo* b
         retry.flags |= VMA_ALLOCATION_CREATE_NEVER_ALLOCATE_BIT;
         result = vmaCreateBuffer(allocator, buffer, &retry, handle, memory, info);
     }
-    Snapshot(allocator, result == VK_SUCCESS ? "create" : "failure");
+    if (result != VK_SUCCESS) Snapshot(allocator, "failure");
     return result;
 }
 }

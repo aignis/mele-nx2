@@ -40,7 +40,7 @@ VKAPI_ATTR VkResult VKAPI_CALL allocate_trace(VkDevice device,const VkMemoryAllo
  VkResult result=allocate_real(device,info,callbacks,memory);
  char fields[256]; snprintf(fields,sizeof fields,"call=%llu size=%llu memory_type=%u result=%d",
  (unsigned long long)driver_calls,(unsigned long long)info->allocationSize,info->memoryTypeIndex,int(result));
- record("vkAllocateMemory",fields,result!=VK_SUCCESS);
+ if(result!=VK_SUCCESS) record("vkAllocateMemory",fields,true);
  return result;
 }
 }
@@ -61,6 +61,7 @@ extern "C" PFN_vkAllocateMemory t196_wrap_allocate(PFN_vkAllocateMemory real) {
 extern "C" void t196_range(uint64_t original,uint64_t wanted,uint64_t ab,uint64_t ae,
  uint64_t ub,uint64_t ue,uint64_t fb,uint64_t fe,uint64_t count,uint64_t bytes,int leap,uint64_t cpu,uint64_t gpu) {
  request=++sequence;
+#ifdef T290_VERBOSE_BUFFER_TRACE
  char fields[1152]; snprintf(fields,sizeof fields,
  "original=%llu wanted=%llu aligned_begin=%llu aligned_end=%llu union_begin=%llu union_end=%llu final_begin=%llu final_end=%llu expand_left=%llu expand_right=%llu overlaps=%llu overlap_bytes=%llu stream_leap=%d cpu_tick=%llu known_gpu_tick=%llu required_begin=%llu required_end=%llu anticipation_bytes=%llu growth_allowed=%u pressure_bytes=%llu pressure_threshold=%llu",
  (unsigned long long)original,(unsigned long long)wanted,(unsigned long long)ab,(unsigned long long)ae,
@@ -71,14 +72,17 @@ extern "C" void t196_range(uint64_t original,uint64_t wanted,uint64_t ab,uint64_
  (unsigned long long)((fe-fb)-(T209::required.end-T209::required.begin)),unsigned(T209::policy.allow),
  (unsigned long long)T209::policy.committed,(unsigned long long)T209::policy.threshold);
  record("range",fields);
+#endif
 }
 extern "C" void t196_lifetime(const char* event,uint64_t id,uint64_t address,uint64_t size,uint64_t cpu,uint64_t gpu,uint64_t retirement) {
  if(event[0]=='c')active+=size;
  else if(event[0]=='r') { active-=size; pending+=size; }
  else if(event[0]=='d') { pending-=size; destroyed+=size; }
+ #ifdef T290_VERBOSE_BUFFER_TRACE
  char fields[384]; snprintf(fields,sizeof fields,"id=%llu address=%llu size=%llu cpu_tick=%llu known_gpu_tick=%llu retirement_tick=%llu",
  (unsigned long long)id,(unsigned long long)address,(unsigned long long)size,(unsigned long long)cpu,(unsigned long long)gpu,(unsigned long long)retirement);
  record(event,fields);
+#endif
  if(event[0]=='c')request=0;
 }
 extern "C" void t196_vma_begin(uint64_t size) { request_size=size; driver_calls=0; }
@@ -126,3 +130,18 @@ void T249::t249_record(const T249::Report& r) {
 }
 
 #include "t272_stage_impl.h"
+
+// One low-rate sample, called by the existing runtime sampler, outside allocation paths.
+extern "C" void t290_memory_sample(uint64_t tick_ms) {
+ uint64_t total=0,used=0; uint32_t tr=~0u,ur=~0u;
+#ifdef __SWITCH__
+ tr=svcGetInfo(&total,ProcessTotalMemory,CurrentProcessHandle,0);
+ ur=svcGetInfo(&used,ProcessUsedMemory,CurrentProcessHandle,0);
+#endif
+ auto driver=T198::Capture();
+ char fields[640];snprintf(fields,sizeof fields,
+ "tick_ms=%llu process_total_rc=%u process_used_rc=%u process_available_valid=%u process_total=%llu process_used=%llu process_available=%llu driver_live=%llu driver_peak=%llu returned_to_driver=%llu tracking_errors=%llu",
+ (unsigned long long)tick_ms,tr,ur,unsigned(!tr&&!ur&&total>=used),(unsigned long long)total,(unsigned long long)used,(unsigned long long)(!tr&&!ur&&total>=used?total-used:0),
+ (unsigned long long)driver.live,(unsigned long long)driver.peak,(unsigned long long)driver.returned,(unsigned long long)driver.errors);
+ record("memory_sample",fields,true);
+}
