@@ -69,8 +69,7 @@ BufferCache::BufferCache(const Vulkan::Instance& instance_, Vulkan::Scheduler& s
 #else
     void* host=T351::test_host; imported_bias=T351::test_bias; imported_size=T351::test_size;
 #endif
-    if(T351::enabled && host && imported_size && imported_size<=UINT32_MAX &&
-       T351::Create(static_cast<VkPhysicalDevice>(instance.GetPhysicalDevice()),static_cast<VkDevice>(instance.GetDevice()),host,imported_size,static_cast<VkBufferUsageFlags>(AllFlags | vk::BufferUsageFlagBits::eShaderDeviceAddress))) {
+    if(T351::Create(static_cast<VkPhysicalDevice>(instance.GetPhysicalDevice()),static_cast<VkDevice>(instance.GetDevice()),host,imported_size,static_cast<VkBufferUsageFlags>(AllFlags | vk::BufferUsageFlagBits::eShaderDeviceAddress),T351::enabled)) {
         auto id=slot_buffers.insert(instance,scheduler,MemoryUsage::DeviceLocal,imported_bias,AllFlags | vk::BufferUsageFlagBits::eShaderDeviceAddress,imported_size,true);
         imported_ids.emplace(this,id); Register(id);
         std::fprintf(stderr,"T351_HOST_IMPORT size=%llu bda=%llx\n",(unsigned long long)imported_size,(unsigned long long)slot_buffers[id].BufferDeviceAddress());
@@ -1130,8 +1129,7 @@ BufferCache::BufferCache(const Vulkan::Instance& instance_, Vulkan::Scheduler& s
 #else
     void* host=T351::test_host; imported_bias=T351::test_bias; imported_size=T351::test_size;
 #endif
-    if(T351::enabled && host && imported_size && imported_size<=UINT32_MAX &&
-       T351::Create(static_cast<VkPhysicalDevice>(instance.GetPhysicalDevice()),static_cast<VkDevice>(instance.GetDevice()),host,imported_size,static_cast<VkBufferUsageFlags>(AllFlags | vk::BufferUsageFlagBits::eShaderDeviceAddress))) {
+    if(T351::Create(static_cast<VkPhysicalDevice>(instance.GetPhysicalDevice()),static_cast<VkDevice>(instance.GetDevice()),host,imported_size,static_cast<VkBufferUsageFlags>(AllFlags | vk::BufferUsageFlagBits::eShaderDeviceAddress),T351::enabled)) {
         auto id=slot_buffers.insert(instance,scheduler,MemoryUsage::DeviceLocal,imported_bias,AllFlags | vk::BufferUsageFlagBits::eShaderDeviceAddress,imported_size,true);
         imported_ids.emplace(this,id); Register(id);
         std::fprintf(stderr,"T351_HOST_IMPORT size=%llu bda=%llx\n",(unsigned long long)imported_size,(unsigned long long)slot_buffers[id].BufferDeviceAddress());
