@@ -69,7 +69,7 @@ struct Scheduler {
 struct Rasterizer {
  Scheduler sched; int finishes = 0; int invalidations = 0;
  Scheduler& GetScheduler() { return sched; }
- void Flush() { ++sched.flushes; }
+ void Flush() { ++sched.flushes; if(T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH) while(!sched.queue.empty()) sched.complete_tick(); }
  void Finish() { ++finishes; }
  void InvalidateMemory(u64, u32) { ++invalidations; }
  void CopyBuffer(VAddr, u16, u32, bool, bool) {}
@@ -128,13 +128,17 @@ int main() {
  raster.sched.complete_tick();
  assert((events==std::vector<int>{1,2,1,2}));
  assert(raster.finishes==0);
+ T8::Diag::options[T8_DIAG_EOP]=T8_EOP_FINISH;
+ a=0;b=0;cp.eop(&e1);cp.release(&e2);
+ assert(a==99 && b==99 && raster.finishes==2 && t419_eop_finishes==2);
 }
+
 """.replace("EOP_BODY", eop).replace("RELEASE_BODY", release)
         with tempfile.TemporaryDirectory(prefix="t464-", dir=BANK) as temp:
             cpp = Path(temp) / "test.cpp"
             exe = Path(temp) / "test"
-            cpp.write_text(fixture)
-            subprocess.run(["c++", "-std=c++20", "-pthread", str(cpp), "-o", str(exe)], check=True)
+            cpp.write_text('#include "t8_diag_switches.h"\n'+fixture)
+            subprocess.run(["c++", "-std=c++20", "-pthread", "-I"+str(Path(__file__).resolve().parents[1]/"include"), str(cpp), "-o", str(exe)], check=True)
             subprocess.run([str(exe)], check=True)
 
 if __name__ == "__main__":

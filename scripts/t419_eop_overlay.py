@@ -5,14 +5,22 @@ import sys
 
 def transform(text):
     switch, other = text.split("\n#else\n", 1)
-    switch = switch.replace('#ifdef __SWITCH__\n', '#ifdef __SWITCH__\n#include "video_core/renderer_vulkan/vk_common.h"\n#include "video_core/renderer_vulkan/vk_scheduler.h"\n#include "t351_host_import.h"\n#include <atomic>\n#include <memory>\n#include <semaphore>\nextern "C" { std::atomic<unsigned long long> t419_eop_finishes{0}; }\n', 1)
-    start = switch.index('#if defined(ME1_HOST_IMPORT_BUFFERS) && ME1_HOST_IMPORT_BUFFERS\n                if (rasterizer) rasterizer->Finish();', switch.index('case PM4ItOpcode::EventWriteEop:'))
+    switch = switch.replace('#ifdef __SWITCH__\n', '#ifdef __SWITCH__\n#include "video_core/renderer_vulkan/vk_common.h"\n#include "video_core/renderer_vulkan/vk_scheduler.h"\n#include "t351_host_import.h"\n#include <atomic>\n#include <memory>\n#include <semaphore>\n#include "t8_diag_switches.h"\nextern "C" { std::atomic<unsigned long long> t419_eop_finishes{0}; }\n', 1)
+    case = switch.index('case PM4ItOpcode::EventWriteEop:')
+    start = switch.find('#if defined(ME1_HOST_IMPORT_BUFFERS) && ME1_HOST_IMPORT_BUFFERS\n                if (rasterizer) rasterizer->Finish();', case)
+    if start < 0: start = switch.index('                event_eop->SignalFence(', case)
     end = switch.index('                break;', start)
     switch = switch[:start] + r"""
                 if (rasterizer) {
                     const auto packet = *event_eop;
                     auto* gpu_rasterizer = rasterizer;
                     auto& scheduler = rasterizer->GetScheduler();
+                    if (T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH) {
+                        auto done=std::make_shared<std::binary_semaphore>(0);
+                        scheduler.DeferPriorityOperation([done]{done->release();});
+                        rasterizer->Flush(); done->acquire(); rasterizer->Finish();
+                        ++t419_eop_finishes;
+                    }
                     scheduler.DeferPriorityOperation([this, packet, gpu_rasterizer] {
                         packet.SignalFence(
                             [this, gpu_rasterizer](void* address, u64 data, u32 size) {
@@ -48,6 +56,12 @@ def transform(text):
                 const auto pipe_id = queue.pipe_id;
                 auto* gpu_rasterizer = rasterizer;
                 auto& scheduler = rasterizer->GetScheduler();
+                    if (T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH) {
+                        auto done=std::make_shared<std::binary_semaphore>(0);
+                        scheduler.DeferPriorityOperation([done]{done->release();});
+                        rasterizer->Flush(); done->acquire(); rasterizer->Finish();
+                        ++t419_eop_finishes;
+                    }
                 scheduler.DeferPriorityOperation([this, packet, pipe_id, gpu_rasterizer] {
                     u64 data = 0;
                     u32 size = 0;

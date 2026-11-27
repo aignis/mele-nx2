@@ -1,3 +1,4 @@
+#include "t8_diag_switches.h"
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2024-2026 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -146,7 +147,7 @@ void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
         // Only consider images that match base address.
         // TODO: Maybe also consider subresources
-        if (image.info.guest_address != address) {
+        if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) {
             return;
         }
         // Ensure image is reuploaded when accessed again.
@@ -580,7 +581,7 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
 ImageId TextureCache::FindImageFromRange(VAddr address, size_t size, bool ensure_valid) {
     ImageIds image_ids;
     ForEachImageInRegion(address, size, [&](ImageId image_id, Image& image) {
-        if (image.info.guest_address != address) {
+        if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) {
             return;
         }
         if (ensure_valid && !image.SafeToDownload()) {
@@ -969,7 +970,7 @@ void TextureCache::UntrackImageTail(ImageId image_id) {
 
 void TextureCache::GarbageCollectImages() {
     total_used_memory = T292::BlockBytes(instance.GetAllocator());
-    if (total_used_memory < trigger_gc_memory) {
+    if (total_used_memory < T8::Diag::GcThreshold(trigger_gc_memory)) {
         return;
     }
     std::scoped_lock lock{mutex};
@@ -979,8 +980,8 @@ void TextureCache::GarbageCollectImages() {
     size_t num_deletions = 0;
 
     const auto configure = [&](bool allow_aggressive) {
-        pressured = total_used_memory >= pressure_gc_memory;
-        aggresive = allow_aggressive && total_used_memory >= critical_gc_memory;
+        pressured = total_used_memory >= T8::Diag::GcThreshold(pressure_gc_memory);
+        aggresive = allow_aggressive && total_used_memory >= T8::Diag::GcThreshold(critical_gc_memory);
         ticks_to_destroy = aggresive ? 160 : pressured ? 80 : 16;
         ticks_to_destroy = std::min(ticks_to_destroy, gc_tick);
         num_deletions = aggresive ? 40 : pressured ? 20 : 10;
@@ -1008,13 +1009,13 @@ void TextureCache::GarbageCollectImages() {
         --num_deletions;
         ++T31::evicted;
         FreeImage(image_id);
-        if (total_used_memory < critical_gc_memory) {
+        if (total_used_memory < T8::Diag::GcThreshold(critical_gc_memory)) {
             if (aggresive) {
                 num_deletions >>= 2;
                 aggresive = false;
                 return false;
             }
-            if (pressured && total_used_memory < pressure_gc_memory) {
+            if (pressured && total_used_memory < T8::Diag::GcThreshold(pressure_gc_memory)) {
                 num_deletions >>= 1;
                 pressured = false;
             }
@@ -1026,7 +1027,7 @@ void TextureCache::GarbageCollectImages() {
     configure(false);
     lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, clean_up);
 
-    if (total_used_memory >= critical_gc_memory) {
+    if (total_used_memory >= T8::Diag::GcThreshold(critical_gc_memory)) {
         // If we are still over the critical limit, run an aggressive GC
         configure(true);
         lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, clean_up);
@@ -1280,7 +1281,7 @@ void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
         // Only consider images that match base address.
         // TODO: Maybe also consider subresources
-        if (image.info.guest_address != address) {
+        if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) {
             return;
         }
         // Ensure image is reuploaded when accessed again.
@@ -1714,7 +1715,7 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
 ImageId TextureCache::FindImageFromRange(VAddr address, size_t size, bool ensure_valid) {
     ImageIds image_ids;
     ForEachImageInRegion(address, size, [&](ImageId image_id, Image& image) {
-        if (image.info.guest_address != address) {
+        if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) {
             return;
         }
         if (ensure_valid && !image.SafeToDownload()) {

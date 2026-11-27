@@ -9,18 +9,20 @@ u=Path('/home/icasula/e3-t5-f952-20261123/upstream')
 assert tree.resolve() == out.resolve()/'tree'
 shutil.rmtree(tree)
 shutil.copytree(u/'src',tree)
+shutil.copytree(u.parent/'build/src/video_core/host_shaders/include/video_core/host_shaders',tree/'video_core/host_shaders',dirs_exist_ok=True)
 overlay=Path('/home/icasula/e1-t448-all-in-one/overlay')
 for layer in [overlay/'include', overlay/'src', repo/'renderer/switch_videocore/nro32/include', repo/'renderer/switch_videocore/nro32/src', Path('/home/icasula/e1-t408-nro40/include')]:
  shutil.copytree(layer,tree,dirs_exist_ok=True)
 for layer in [repo/'runtime/switch/source',repo/'renderer/switch_videocore/diagnostics']:
- for f in layer.glob('*.h'): shutil.copy2(f,tree/f.name)
+ for f in layer.iterdir():
+  if f.is_file() and f.suffix in ['.h','.inc','.cpp']: shutil.copy2(f,tree/f.name)
 # The supplied overlay lacks the dirty-scanner ABI carried by NRO40/T460.
 # Copy the exact previously resolved headers, without retaining historical -I paths.
 legacy=Path('/home/icasula/e2-t135-combined/out/t135/overlay/include')
 for rel in ['video_core/cache_storage.h','video_core/amdgpu/liverpool.h','video_core/renderer_vulkan/vk_rasterizer.h','video_core/texture_cache/texture_cache.h','video_core/texture_cache/image.h','t8_cache_identity.h']:
  shutil.copy2(legacy/rel,tree/rel)
 for f in (repo/'renderer/switch_videocore/include').glob('*.h'):
- if not (tree/f.name).exists(): shutil.copy2(f,tree/f.name)
+ shutil.copy2(f,tree/f.name)
 shutil.copy2(legacy.parent/'src/shader_recompiler/backend/spirv/emit_spirv_integer.cpp',tree/'shader_recompiler/backend/spirv/emit_spirv_integer.cpp')
 # These four files carry the upstream-compatible shader fixes, not the separate vendored ABI.
 patches=repo/'tests/t462_color_clean/switch-src'
@@ -32,6 +34,25 @@ marker=(repo/'third_party/shadps4_shader/src/shader_recompiler/backend/spirv/spi
 f.write_text(f.read_text()+'\n#include <cstddef>'+marker)
 abi='\n#include <cstddef>\n#include "shader_recompiler/runtime_info.h"\nextern "C" { extern const unsigned long long t462_abi_serialization[] = {offsetof(Shader::FragmentRuntimeInfo, color_buffers), sizeof(Shader::RuntimeInfo)}; }\n'
 f=tree/'video_core/renderer_vulkan/vk_pipeline_serialization.cpp';f.write_text(f.read_text()+abi+'\nextern \"C\" const unsigned long long runtime_info_abi_sentinel[2] __attribute__((weak, alias(\"t462_abi_serialization\")));\n')
+# T471: rebuild all dependent TU from this one materialized tree.
+shutil.copy2(repo/'renderer/switch_videocore/abi/backend.cpp',tree/'backend.cpp')
+shutil.copy2(repo/'renderer/switch_videocore/diagnostics/t8_diag_switches.cpp',tree/'t8_diag_switches.cpp')
+import sys
+sys.path.insert(0,str(repo/'scripts'))
+from t8_drain_overlay import generate
+bridge=out/'drain-overlay'; bridge.mkdir(exist_ok=True)
+for name in ['include','src']:
+ link=bridge/name
+ if not link.exists(): link.symlink_to(tree,target_is_directory=True)
+generate(bridge,u)
+f=tree/'video_core/amdgpu/liverpool.h'
+f.write_text(f.read_text().replace('    void SubmitGfx(', '    bool IsOnGpuThread() const noexcept { return std::this_thread::get_id() == process_thread.get_id(); }\n    void SubmitGfx(',1))
+from t419_eop_overlay import transform
+f=tree/'video_core/amdgpu/liverpool.cpp'; f.write_text(transform(f.read_text()).replace('num_mapped_queues = std::max(num_mapped_queues, gnm_vqid + 1);','num_mapped_queues.store(std::max(num_mapped_queues.load(), gnm_vqid + 1),std::memory_order_release);'))
+
+# Relocated diagnostic sources include the runtime headers from this same tree.
+for f in tree.glob('*.cpp'):
+ f.write_text(f.read_text().replace('"../../../runtime/switch/source/', '"'))
 flags=[];skip=False
 for x in old[0][1:old[0].index('-c')]:
  if skip: skip=False;continue
@@ -48,9 +69,11 @@ flags.insert(0,'-I'+str(u/'externals/vulkan-headers/include'))
 ar='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar';cc=old[0][0]
 base=Path('/home/icasula/e1-t408-nro40/libshadps4_videocore_sw2.a')
 members=subprocess.check_output([ar,'t',str(base)],text=True).splitlines()
-selected=[m for m in members if m.startswith(('src__shader_recompiler__','src__video_core__renderer_vulkan__')) or m=='src__video_core__texture_cache__texture_cache.cpp.o']
+selected=[m for m in members if m.startswith(('src__shader_recompiler__','src__video_core__renderer_vulkan__')) or m.startswith(('src__video_core__texture_cache__','src__video_core__buffer_cache__')) or 'liverpool.cpp.o' in m]
+backend_member=next(m for m in members if m.endswith('backend.cpp.o') and not m.startswith('src__shader'))
+selected += [backend_member,'t8_diag_switches.cpp.o']
 def build(m):
- src=tree/('/'.join(m[:-2].split('__')[1:]));obj=out/m
+ src=tree/('backend.cpp' if m==backend_member else '/'.join(m[:-2].split('__')[1:]) if m.startswith('src__') else m[:-2]);obj=out/m
  cmd=[cc,*flags,'-MD','-MF',str(obj.with_suffix('.d')),'-c',str(src),'-o',str(obj)]
  (out/(m+'.json')).write_text(json.dumps(cmd))
  with (out/(m+'.log')).open('w') as log:r=subprocess.run(cmd,stdout=log,stderr=log)

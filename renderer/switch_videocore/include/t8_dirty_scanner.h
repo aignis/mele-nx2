@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "t400_metrics.h"
+#include "t8_diag_switches.h"
 #include <unordered_set>
 
 #include <atomic>
@@ -128,11 +129,18 @@ public:
     void AdvanceFrame() {
         AssertGpuThread("AdvanceFrame");
         ++g_gen;
+        ++T8::Diag::frame;
         t400_scanned_images.clear();
     }
 
     void ScanImage(u64 uid, VAddr addr, u64 size) {
         AssertGpuThread("ScanImage");
+        static thread_local uint64_t revision = ~uint64_t{0};
+        auto next = T8::Diag::hash_revision.load(std::memory_order_acquire);
+        if (revision != next) { revision=next; ++g_gen; t400_scanned_images.clear(); }
+        auto mode=T8::Diag::Get(T8_DIAG_HASH);
+        if (mode==T8_HASH_OFF || (mode==T8_HASH_SAMPLED && (T8::Diag::frame.load()%4)!=0)) return;
+        if (mode==T8_HASH_FULL) { ++g_gen; t400_scanned_images.clear(); }
         DrainPendingUnmaps();
         const u64 ext = g_ext_epoch.load(std::memory_order_acquire);
         if (ext != last_ext) { last_ext = ext; ++g_gen; t400_scanned_images.clear(); }

@@ -4,7 +4,7 @@ b=Path(sys.argv[1] if len(sys.argv)>1 else '/home/icasula/e3-t462-color-clean')
 lib=b/'libshadps4_videocore_sw2.a';base=Path('/home/icasula/e1-t408-nro40/libshadps4_videocore_sw2.a')
 prefix='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-'
 def call(tool,*args):return subprocess.check_output([prefix+tool,*map(str,args)])
-selected=sorted(f.name for f in b.glob('src__*.cpp.o.json'))
+selected=sorted(f.name for f in b.glob('*.cpp.o.json'))
 selected=[x[:-5] for x in selected]
 tv=call('ar','tv',lib).decode();(b/'ar-tv.txt').write_text(tv)
 assert not any(l.split()[-2]=='1970' for l in tv.splitlines() if l.split()[-1] in selected)

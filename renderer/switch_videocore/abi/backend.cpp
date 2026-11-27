@@ -1,3 +1,4 @@
+#include "t8_diag_switches.h"
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Initial synchronous backend: callers retain FIFO ownership; no hidden frame queue.
 #ifdef T8B_SUBMIT_TEST
@@ -307,6 +308,7 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
 extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,void* guest_base,size_t guest_size){
  ApiLock lock(api_mutex);
  if(context)return -EBUSY;
+ t8_diag_reset();
  if(!native_window || !width || !height || guest_size<=0x400000 || guest_size>0x100000000ULL || (reinterpret_cast<uintptr_t>(guest_base)&0xffff) || (guest_size&0xffff))return -EINVAL;
 #ifdef __SWITCH__
  if(!guest_base)return -EINVAL;
