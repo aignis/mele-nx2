@@ -54,6 +54,7 @@ VKAPI_ATTR VkResult VKAPI_CALL allocate_trace(VkDevice device,const VkMemoryAllo
  return result;
 }
 }
+extern "C" std::atomic<unsigned long long> t419_eop_finishes;
 extern "C" void t272_init();
 extern "C" void t196_init() {
  while(trace_init_lock.exchange(1,std::memory_order_acquire)) {}
@@ -194,6 +195,10 @@ extern "C" void t290_memory_sample(uint64_t tick_ms) {
  record("memory_sample",fields,true);
  char t400[256]; snprintf(t400,sizeof t400,"staging=%llu finishes=%llu external_requests=%llu fast_requests=%llu scan_initial=%llu scan_changed=%llu",(unsigned long long)T400::staging.load(),(unsigned long long)T400::finishes.load(),(unsigned long long)T400::external.load(),(unsigned long long)T400::fast.load(),(unsigned long long)T400::scan_initial.load(),(unsigned long long)T400::scan_changed.load());
  record("t400_counts",t400);
+ char t407[512]; snprintf(t407,sizeof t407,"finish_tracker=%llu finish_ranges=%llu finish_both=%llu imported_hit=%llu imported_bytes=%llu stream_hit=%llu stream_bytes=%llu staging_hit=%llu staging_bytes=%llu",(unsigned long long)T400::finish_tracker.load(),(unsigned long long)T400::finish_ranges.load(),(unsigned long long)T400::finish_both.load(),(unsigned long long)T400::imported_hit.load(),(unsigned long long)T400::imported_bytes.load(),(unsigned long long)T400::stream_hit.load(),(unsigned long long)T400::stream_bytes.load(),(unsigned long long)T400::staging_hit.load(),(unsigned long long)T400::staging_bytes.load());
+ record("t407_counts",t407);
+ char t419[80]; snprintf(t419,sizeof t419,"t419_eop_finishes=%llu",t419_eop_finishes.load(std::memory_order_relaxed));
+ record("t419_counts",t419);
  unsigned rank=0; for(auto [addr,count]:T400::Top()) { snprintf(t400,sizeof t400,"rank=%u address=%llx uploads=%llu",++rank,(unsigned long long)addr,(unsigned long long)count); record("t400_top",t400); }
 }
 

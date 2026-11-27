@@ -19,6 +19,7 @@ inline uint64_t Now() {
 #endif
 }
 inline std::atomic<uint64_t> scan{},upload{},finish{},cp{};
+inline std::atomic<uint64_t> gpu_ns{}, gpu_ts_submits{}, unmap_bumps{}, pages_never{}, pages_known_rehash{};
 class Snapshots {
  std::mutex mutex;
  LiftVcProfile total{};

@@ -20,7 +20,9 @@
 #include <memory>
 #include <mutex>
 #include <optional>
+#include <semaphore>
 #include <vector>
+#include <deque>
 #include <unistd.h>
 #include "lift_videocore_abi.h"
 #include "t8_guest_memory.h"
@@ -143,7 +145,7 @@ static vk::Format videoout_format(Libraries::VideoOut::PixelFormat f){
  default:throw std::invalid_argument("unsupported VideoOut format (HDR/PQ needs a color transform)");
  }
 }
-std::atomic<uint64_t> drain_ns{};
+std::atomic<uint64_t> wait_gpu_idle_ns{}, finish_ns{}, wait_idle_ns{};
 struct Context {
 #ifdef __SWITCH__
  Frontend::WindowSDL window;
@@ -161,20 +163,36 @@ struct Context {
  std::unique_ptr<PresentImage> output;
  std::unique_ptr<HudStaging> hud;
  bool faulted=false;
+ struct Pending {std::vector<std::vector<u32>> dcb,ccb; u64 ticket{};};
+ std::deque<Pending> pending;
+ void wait_pending(){
+  while(!pending.empty()){
+   require(pending.front().ticket != 0 && gpu->WaitSubmitTicket(pending.front().ticket),"CP ticket did not complete");
+   pending.pop_front();
+  }
+ }
  void drain(){
-  T8::Profile::Scope drain_timer{drain_ns};
+  wait_pending();
   if(gpu){gpu->SubmitDone();
 #ifdef T8_DRAIN_TEST
    std::optional<std::jthread> concurrent_done;
    if(std::getenv("T8_CONCURRENT_SUBMIT_DONE")) concurrent_done.emplace([p=gpu.get()]{std::this_thread::sleep_for(std::chrono::milliseconds(5));p->SubmitDone();});
 #endif
-   gpu->WaitGpuIdle();
+   {T8::Profile::Scope timer{wait_gpu_idle_ns}; gpu->WaitGpuIdle();}
 #ifdef T8_DRAIN_TEST
    if(concurrent_done) concurrent_done->join();
    if(gpu->DrainEarlyForTest()){std::fprintf(stderr,"T8_DRAIN_EARLY_RETURN\n");throw std::runtime_error("CP tail still active after WaitGpuIdle");}
 #endif
-  }if(rasterizer)rasterizer->Finish();
-  if(instance){std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};try { const auto result=instance->GetDevice().waitIdle(); if(result!=vk::Result::eSuccess){faulted=true;throw std::runtime_error("GPU device drain failed");} } catch(...){faulted=true;throw;}}
+  }if(rasterizer){
+   auto callbacks_done=std::make_shared<std::binary_semaphore>(0);
+   gpu->SendCommand<true>([&]{
+    scheduler->DeferPriorityOperation([callbacks_done]{callbacks_done->release();});
+    rasterizer->Flush();
+   });
+   callbacks_done->acquire();
+   gpu->WaitGpuIdle();
+   T8::Profile::Scope timer{finish_ns};rasterizer->Finish();
+  }
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
@@ -370,7 +388,23 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
   };
   // Validate and own EVERY index before the first SubmitGfx: errors cannot partially submit.
   for(u32 i=0;i<nd;++i){copy(dcbs[i],dcb[i],i,false);if(nc)copy(ccbs[i],ccb[i],i,true);}
-  for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});c.drain();}
+#ifdef T8B_SUBMIT_TEST
+  for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});}
+  c.drain();
+#else
+  c.wait_pending(); // One submission batch in flight; retain command storage through CP completion.
+  if(nd){
+   c.pending.push_back({std::move(dcb),std::move(ccb),0});
+   auto& batch=c.pending.back();
+   try {
+    for(u32 i=0;i<nd;++i)c.gpu->SubmitGfx(batch.dcb[i],nc?std::span<const u32>(batch.ccb[i]):std::span<const u32>{});
+    batch.ticket=c.gpu->SubmitDone();
+#ifdef T413_REPLAY_TEST
+    if(std::getenv("T413_REPLAY_DRAIN")){c.wait_pending();c.rasterizer->Finish();}
+#endif
+   } catch(...) {c.faulted=true; throw;}
+  }
+#endif
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   if(const char* probe=std::getenv("T8B_SUBMIT_PROBE"))output_buffer(c,u32(std::stoul(probe)),"submit",false);
 #endif
@@ -378,14 +412,14 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 }
 #ifndef T8B_SUBMIT_TEST
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
- return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.drain();
+ return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();c.gpu->WaitGpuIdle();
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();});
   const auto now=T8::Profile::Now();
   const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
   T8::Profile::snapshots.Publish(LiftVcProfile{1,f,T8::Profile::cp.exchange(0),
-   T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),drain_ns.exchange(0),
+   T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),wait_gpu_idle_ns.exchange(0)+finish_ns.exchange(0)+wait_idle_ns.exchange(0),
    T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),
    dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned});
  });
@@ -424,6 +458,7 @@ extern "C" void lift_vc_shutdown(){
  if(context){
   shutdown=T8::PrepareShutdown([&]{apply_invalidations(*context,true);},[&]{
    context->drain();
+   T8::Profile::Scope timer{wait_idle_ns};
    require(context->instance->GetDevice().waitIdle()==vk::Result::eSuccess,"shutdown device idle failed");
   });
   if(!shutdown.drain_completed){
@@ -470,3 +505,12 @@ extern "C" void lift_vc_shutdown(){
 }
 
 #endif // !T8B_SUBMIT_TEST
+
+// Independent cumulative counters: no change to the shared LiftVcProfile ABI.
+extern "C" void lift_vc_gpu_hash_metrics(uint64_t* values) {
+ values[0]=T8::Profile::gpu_ns.load(std::memory_order_relaxed);
+ values[1]=T8::Profile::gpu_ts_submits.load(std::memory_order_relaxed);
+ values[2]=T8::Profile::unmap_bumps.load(std::memory_order_relaxed);
+ values[3]=T8::Profile::pages_never.load(std::memory_order_relaxed);
+ values[4]=T8::Profile::pages_known_rehash.load(std::memory_order_relaxed);
+}

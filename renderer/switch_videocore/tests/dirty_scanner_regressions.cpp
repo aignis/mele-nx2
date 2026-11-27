@@ -679,6 +679,29 @@ void test_unmap_remap(Env& e) {
     std::fprintf(stderr, "PASS unmap_remap\n");
 }
 
+void test_unmap_scope(Env& e) {
+    const auto addr = e.arena_base + 0x00a10000;
+    std::memset(reinterpret_cast<void*>(addr), 0x65, 4096);
+    e.on_gpu([&] { e.rasterizer->GetDirtyScanner().ScanImage(0x469, addr, 4096); });
+    e.rasterizer->GetDirtyScanner().OnUnmap(addr + 0x10000, 4096);
+    e.on_gpu([&] {
+        auto& ds = e.rasterizer->GetDirtyScanner();
+        auto c = ds.GetTotalCounters();
+        ds.ScanImage(0x469, addr, 4096);
+        check(ds.GetTotalCounters().bytes_hashed == c.bytes_hashed, "unrelated unmap rehashed image");
+        check(ds.GetTotalCounters().invalidations == c.invalidations, "unrelated unmap invalidated image");
+    });
+    e.rasterizer->GetDirtyScanner().OnUnmap(addr + 32, 16);
+    e.on_gpu([&] {
+        auto& ds = e.rasterizer->GetDirtyScanner();
+        auto c = ds.GetTotalCounters();
+        ds.ScanImage(0x469, addr, 4096);
+        check(ds.GetTotalCounters().bytes_hashed == c.bytes_hashed + 4096, "overlap did not rehash");
+        check(ds.GetTotalCounters().invalidations == c.invalidations + 1, "overlap did not invalidate identical bytes");
+    });
+    std::fprintf(stderr, "PASS unmap_scope\n");
+}
+
 void test_same_4k_page_clobber_parity(Env& e) {
     // Documented upstream ReadbacksMode::Disabled parity: two resources in SAME 4 KiB page.
     const VAddr pageP = e.arena_base + 0x00B00000;
@@ -803,6 +826,7 @@ int main() {
         test_gpu_image_provenance(env);
         test_same_gen_single_hash(env);
         test_unmap_remap(env);
+        test_unmap_scope(env);
         test_same_4k_page_clobber_parity(env);
         test_is_mapped_false(env);
         test_general_shaderwrite_barriers(env);

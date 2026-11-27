@@ -1,5 +1,6 @@
 #include "t272_stage_diag.h"
 #include "t8_frame_profile.h"
+#include <unordered_map>
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2025 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -16,17 +17,107 @@ namespace Vulkan {
 
 std::mutex Scheduler::submit_mutex;
 
+namespace {
+struct TimestampRing {
+    static constexpr unsigned Slots = 256;
+    VkQueryPool pool{};
+    VkDevice device{};
+    uint32_t bits{};
+    double period{};
+    std::array<uint64_t, Slots> ticks{};
+    int active = -1;
+};
+std::mutex timestamp_mutex;
+std::unordered_map<const Scheduler*, TimestampRing> timestamp_rings;
+void InitTimestamps(const Scheduler* scheduler, const Instance& instance) {
+    std::lock_guard lock(timestamp_mutex);
+    auto& ring = timestamp_rings[scheduler];
+    auto physical = instance.GetPhysicalDevice();
+    auto families = physical.getQueueFamilyProperties();
+    ring.bits = families.at(instance.GetGraphicsQueueFamilyIndex()).timestampValidBits;
+    ring.period = physical.getProperties().limits.timestampPeriod;
+    ring.device = static_cast<VkDevice>(instance.GetDevice());
+#ifndef __SWITCH__
+    std::fprintf(stderr,"T469 timestamps valid_bits=%u period_ns=%g\n",ring.bits,ring.period);
+#endif
+    if (!ring.bits || ring.period <= 0) return;
+    VkQueryPoolCreateInfo ci{VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO};
+    ci.queryType = VK_QUERY_TYPE_TIMESTAMP;
+    ci.queryCount = TimestampRing::Slots * 2;
+    if (VULKAN_HPP_DEFAULT_DISPATCHER.vkCreateQueryPool(ring.device, &ci, nullptr, &ring.pool) != VK_SUCCESS)
+        ring.pool = VK_NULL_HANDLE;
+}
+void CollectTimestamps(Scheduler* scheduler) {
+    std::lock_guard lock(timestamp_mutex);
+    auto& ring = timestamp_rings.at(scheduler);
+    if (!ring.pool) return;
+    for (unsigned i = 0; i < ring.Slots; ++i) {
+        if (!ring.ticks[i] || !scheduler->GetMasterSemaphore()->IsFree(ring.ticks[i])) continue;
+        uint64_t values[2]{};
+        // No WAIT or PARTIAL: unavailable queries retain their slot until a later poll.
+        auto result = VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(ring.device, ring.pool, i * 2, 2,
+            sizeof(values), values, sizeof(uint64_t), VK_QUERY_RESULT_64_BIT);
+        if (result != VK_SUCCESS) continue;
+        const uint64_t mask = ring.bits >= 64 ? ~uint64_t{0} : (uint64_t{1} << ring.bits) - 1;
+        T8::Profile::gpu_ns.fetch_add(static_cast<uint64_t>(((values[1] - values[0]) & mask) * ring.period), std::memory_order_relaxed);
+        ++T8::Profile::gpu_ts_submits;
+        ring.ticks[i] = 0;
+    }
+}
+void BeginTimestamp(Scheduler* scheduler) {
+    CollectTimestamps(scheduler);
+    std::lock_guard lock(timestamp_mutex);
+    auto& ring = timestamp_rings.at(scheduler);
+    ring.active = -1;
+    if (!ring.pool) return;
+    for (unsigned i = 0; i < ring.Slots; ++i) {
+        if (ring.ticks[i]) continue;
+        ring.active = i;
+        auto cmd = static_cast<VkCommandBuffer>(scheduler->CommandBuffer());
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdResetQueryPool(cmd, ring.pool, i * 2, 2);
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(cmd, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, ring.pool, i * 2);
+        break;
+    }
+}
+void EndTimestamp(Scheduler* scheduler, uint64_t tick) {
+    std::lock_guard lock(timestamp_mutex);
+    auto& ring = timestamp_rings.at(scheduler);
+    if (ring.active < 0) return;
+    VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(static_cast<VkCommandBuffer>(scheduler->CommandBuffer()),
+        VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, ring.pool, ring.active * 2 + 1);
+    ring.ticks[ring.active] = tick;
+    ring.active = -1;
+}
+void DestroyTimestamps(Scheduler* scheduler) {
+    // Query pool lifetime includes every submitted command referencing it.
+    uint64_t last = 0;
+    {
+        std::lock_guard lock(timestamp_mutex);
+        for (auto tick : timestamp_rings.at(scheduler).ticks) last = std::max(last, tick);
+    }
+    if (last) scheduler->GetMasterSemaphore()->Wait(last);
+    CollectTimestamps(scheduler);
+    std::lock_guard lock(timestamp_mutex);
+    auto& ring = timestamp_rings.at(scheduler);
+    if (ring.pool) VULKAN_HPP_DEFAULT_DISPATCHER.vkDestroyQueryPool(ring.device, ring.pool, nullptr);
+    timestamp_rings.erase(scheduler);
+}
+} // namespace
+
+
 Scheduler::Scheduler(const Instance& instance)
     : instance{instance}, master_semaphore{instance}, command_pool{instance, &master_semaphore} {
 #if TRACY_GPU_ENABLED
     profiler_scope = reinterpret_cast<tracy::VkCtxScope*>(std::malloc(sizeof(tracy::VkCtxScope)));
 #endif
+    InitTimestamps(this, instance);
     AllocateWorkerCommandBuffers();
     priority_pending_ops_thread =
         std::jthread(std::bind_front(&Scheduler::PriorityPendingOpsThread, this));
 }
 
 Scheduler::~Scheduler() {
+    DestroyTimestamps(this);
 #if TRACY_GPU_ENABLED
     std::free(profiler_scope);
 #endif
@@ -121,6 +212,7 @@ void Scheduler::Wait(u64 tick) {
         Flush(info);
     }
     master_semaphore.Wait(tick);
+    CollectTimestamps(this);
 }
 
 void Scheduler::PopPendingOperations() {
@@ -141,6 +233,7 @@ void Scheduler::AllocateWorkerCommandBuffers() {
 
     current_cmdbuf = command_pool.Commit();
     Check(current_cmdbuf.begin(begin_info));
+    BeginTimestamp(this);
 
     // Invalidate dynamic state so it gets applied to the new command buffer.
     dynamic_state.Invalidate();
@@ -169,6 +262,7 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 #endif
 
     EndRendering();
+    EndTimestamp(this, signal_value);
     Check(current_cmdbuf.end());
 
     const vk::Semaphore timeline = master_semaphore.Handle();
@@ -411,17 +505,107 @@ namespace Vulkan {
 
 std::mutex Scheduler::submit_mutex;
 
+namespace {
+struct TimestampRing {
+    static constexpr unsigned Slots = 256;
+    VkQueryPool pool{};
+    VkDevice device{};
+    uint32_t bits{};
+    double period{};
+    std::array<uint64_t, Slots> ticks{};
+    int active = -1;
+};
+std::mutex timestamp_mutex;
+std::unordered_map<const Scheduler*, TimestampRing> timestamp_rings;
+void InitTimestamps(const Scheduler* scheduler, const Instance& instance) {
+    std::lock_guard lock(timestamp_mutex);
+    auto& ring = timestamp_rings[scheduler];
+    auto physical = instance.GetPhysicalDevice();
+    auto families = physical.getQueueFamilyProperties();
+    ring.bits = families.at(instance.GetGraphicsQueueFamilyIndex()).timestampValidBits;
+    ring.period = physical.getProperties().limits.timestampPeriod;
+    ring.device = static_cast<VkDevice>(instance.GetDevice());
+#ifndef __SWITCH__
+    std::fprintf(stderr,"T469 timestamps valid_bits=%u period_ns=%g\n",ring.bits,ring.period);
+#endif
+    if (!ring.bits || ring.period <= 0) return;
+    VkQueryPoolCreateInfo ci{VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO};
+    ci.queryType = VK_QUERY_TYPE_TIMESTAMP;
+    ci.queryCount = TimestampRing::Slots * 2;
+    if (VULKAN_HPP_DEFAULT_DISPATCHER.vkCreateQueryPool(ring.device, &ci, nullptr, &ring.pool) != VK_SUCCESS)
+        ring.pool = VK_NULL_HANDLE;
+}
+void CollectTimestamps(Scheduler* scheduler) {
+    std::lock_guard lock(timestamp_mutex);
+    auto& ring = timestamp_rings.at(scheduler);
+    if (!ring.pool) return;
+    for (unsigned i = 0; i < ring.Slots; ++i) {
+        if (!ring.ticks[i] || !scheduler->GetMasterSemaphore()->IsFree(ring.ticks[i])) continue;
+        uint64_t values[2]{};
+        // No WAIT or PARTIAL: unavailable queries retain their slot until a later poll.
+        auto result = VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(ring.device, ring.pool, i * 2, 2,
+            sizeof(values), values, sizeof(uint64_t), VK_QUERY_RESULT_64_BIT);
+        if (result != VK_SUCCESS) continue;
+        const uint64_t mask = ring.bits >= 64 ? ~uint64_t{0} : (uint64_t{1} << ring.bits) - 1;
+        T8::Profile::gpu_ns.fetch_add(static_cast<uint64_t>(((values[1] - values[0]) & mask) * ring.period), std::memory_order_relaxed);
+        ++T8::Profile::gpu_ts_submits;
+        ring.ticks[i] = 0;
+    }
+}
+void BeginTimestamp(Scheduler* scheduler) {
+    CollectTimestamps(scheduler);
+    std::lock_guard lock(timestamp_mutex);
+    auto& ring = timestamp_rings.at(scheduler);
+    ring.active = -1;
+    if (!ring.pool) return;
+    for (unsigned i = 0; i < ring.Slots; ++i) {
+        if (ring.ticks[i]) continue;
+        ring.active = i;
+        auto cmd = static_cast<VkCommandBuffer>(scheduler->CommandBuffer());
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdResetQueryPool(cmd, ring.pool, i * 2, 2);
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(cmd, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, ring.pool, i * 2);
+        break;
+    }
+}
+void EndTimestamp(Scheduler* scheduler, uint64_t tick) {
+    std::lock_guard lock(timestamp_mutex);
+    auto& ring = timestamp_rings.at(scheduler);
+    if (ring.active < 0) return;
+    VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(static_cast<VkCommandBuffer>(scheduler->CommandBuffer()),
+        VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, ring.pool, ring.active * 2 + 1);
+    ring.ticks[ring.active] = tick;
+    ring.active = -1;
+}
+void DestroyTimestamps(Scheduler* scheduler) {
+    // Query pool lifetime includes every submitted command referencing it.
+    uint64_t last = 0;
+    {
+        std::lock_guard lock(timestamp_mutex);
+        for (auto tick : timestamp_rings.at(scheduler).ticks) last = std::max(last, tick);
+    }
+    if (last) scheduler->GetMasterSemaphore()->Wait(last);
+    CollectTimestamps(scheduler);
+    std::lock_guard lock(timestamp_mutex);
+    auto& ring = timestamp_rings.at(scheduler);
+    if (ring.pool) VULKAN_HPP_DEFAULT_DISPATCHER.vkDestroyQueryPool(ring.device, ring.pool, nullptr);
+    timestamp_rings.erase(scheduler);
+}
+} // namespace
+
+
 Scheduler::Scheduler(const Instance& instance)
     : instance{instance}, master_semaphore{instance}, command_pool{instance, &master_semaphore} {
 #if TRACY_GPU_ENABLED
     profiler_scope = reinterpret_cast<tracy::VkCtxScope*>(std::malloc(sizeof(tracy::VkCtxScope)));
 #endif
+    InitTimestamps(this, instance);
     AllocateWorkerCommandBuffers();
     priority_pending_ops_thread =
         std::jthread(std::bind_front(&Scheduler::PriorityPendingOpsThread, this));
 }
 
 Scheduler::~Scheduler() {
+    DestroyTimestamps(this);
 #if TRACY_GPU_ENABLED
     std::free(profiler_scope);
 #endif
@@ -516,6 +700,7 @@ void Scheduler::Wait(u64 tick) {
         Flush(info);
     }
     master_semaphore.Wait(tick);
+    CollectTimestamps(this);
 }
 
 void Scheduler::PopPendingOperations() {
@@ -534,6 +719,7 @@ void Scheduler::AllocateWorkerCommandBuffers() {
 
     current_cmdbuf = command_pool.Commit();
     Check(current_cmdbuf.begin(begin_info));
+    BeginTimestamp(this);
 
     // Invalidate dynamic state so it gets applied to the new command buffer.
     dynamic_state.Invalidate();
@@ -561,6 +747,7 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 #endif
 
     EndRendering();
+    EndTimestamp(this, signal_value);
     Check(current_cmdbuf.end());
 
     const vk::Semaphore timeline = master_semaphore.Handle();
