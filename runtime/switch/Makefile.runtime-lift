@@ -162,7 +162,6 @@ $(BUILD): gcnlib
 endif
 $(BUILD): $(CORPUS_RSP)
 	@[ -d $@ ] || mkdir -p $@
-	@python3 $(ROOT)/scripts/lift_session_build.py prepare --header $(CURDIR)/$(BUILD)/lift_build_identity.h
 	@$(MAKE) --no-print-directory -C $@ -f $(CURDIR)/Makefile.runtime-lift
 dist: $(BUILD)
 	@mkdir -p $(ROOT)/dist
@@ -300,7 +299,6 @@ endif
 lift_2c0.o: CFLAGS += -DLIFT_T61_SERVICE_CORE_ORDINAL=$(T61_SERVICE_CORE_ORDINAL)
 endif
 
-lift_nro_io.o: $(CURDIR)/lift_build_identity.h
 shims_gen.o: $(ROOT)/out/lift-gen/shims_gen.c $(TOPDIR)/Makefile.runtime-lift
 	@grep -q '^void _shim_' $<
 	@$(CC) $(CFLAGS) -w -c $< -o $(CURDIR)/$@

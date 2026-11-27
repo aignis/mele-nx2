@@ -448,7 +448,51 @@ def check_elf(path):
     return findings
 
 
-def check_nro(path, title=None, author=None, version=None):
+BUILD_ID_HEADER_MARKER = b"LIFT_BUILD_ID_FROM_NRO_HEADER_V1\x00"
+
+
+def _check_build_id(data, reported, expected=None):
+    """Compare session identity with the artifact; old builds stored it near the run path."""
+    if expected and not re.fullmatch(r"[0-9a-fA-F]{32}", expected):
+        return _fail("build id", "expected ID must be 32 hexadecimal digits")
+    expected = expected.lower() if expected else None
+    if not reported or not any(reported):
+        return _fail("build id", "artifact has no GNU build ID") if expected or BUILD_ID_HEADER_MARKER in data else _skip("build id", "artifact has no build ID")
+    actual = reported[:16].hex()
+    if expected and actual != expected:
+        return _fail("build id", "artifact=%s expected=%s" % (actual, expected))
+    if BUILD_ID_HEADER_MARKER in data:
+        return _pass("build id", "session reads final artifact ID=%s" % actual)
+    marker = b"sdmc:/me1/runs\x00"
+    found = set()
+    for m in re.finditer(re.escape(marker), data):
+        window = data[max(0, m.start()-256):m.start()]
+        found.update(x.decode() for x in re.findall(rb"(?<![0-9a-f])[0-9a-f]{32}(?=\x00)", window))
+    if len(found) == 1:
+        embedded = found.pop()
+        if embedded != actual:
+            return _fail("build id", "session=%s artifact=%s" % (embedded, actual))
+        return _pass("build id", "session and artifact=%s" % actual)
+    if expected or found:
+        return _fail("build id", "cannot identify unique session identity")
+    return _skip("build id", "no session identity marker")
+
+
+def _elf_build_id(data, sections, sec_name):
+    for section in sections:
+        if sec_name(section) != ".note.gnu.build-id":
+            continue
+        off, size = section["offset"], section["size"]
+        note = data[off:off+size]
+        if len(note) >= 16:
+            namesz, descsz, kind = struct.unpack_from("<III", note)
+            start = 12 + ((namesz+3) & ~3)
+            if kind == 3 and note[12:12+namesz] == b"GNU\x00" and descsz >= 16 and start+descsz <= len(note):
+                return note[start:start+descsz]
+    return None
+
+
+def check_nro(path, title=None, author=None, version=None, expected_build_id=None):
     findings = []
     with open(path, "rb") as f:
         data = f.read()
@@ -467,6 +511,7 @@ def check_nro(path, title=None, author=None, version=None):
     except ValueError as exc:
         return findings + [_fail("nro", str(exc))]
 
+    findings.append(_check_build_id(data[:size], data[0x40:0x60], expected_build_id))
     findings.append(_check_nro_sysregs(data, size, segments[0]))
 
     # 2. ET_DYN / PIE (read from DF_1_PIE in .dynamic).
@@ -875,6 +920,7 @@ def main(argv=None):
     ap.add_argument("--title", help="expected NACP title (exact match; default: presence + printable ASCII)")
     ap.add_argument("--author", help="expected NACP author (exact match; default: presence + printable ASCII)")
     ap.add_argument("--version", help="expected NACP version (exact match; default: presence + printable ASCII)")
+    ap.add_argument("--expected-build-id", help="expected 32-digit build ID from manifest")
     args = ap.parse_args(argv)
 
     any_fail = False
@@ -888,11 +934,13 @@ def main(argv=None):
             continue
 
         if kind == "nro":
-            findings = check_nro(path, title=args.title, author=args.author, version=args.version)
+            findings = check_nro(path, title=args.title, author=args.author, version=args.version, expected_build_id=args.expected_build_id)
         elif kind == "ar":
             findings = check_videocore_archive(path)
         else:
             findings = check_elf(path)
+            elf_data, _, sections, _, _, _, sec_name = _read_elf(path)
+            findings.append(_check_build_id(elf_data, _elf_build_id(elf_data, sections, sec_name), args.expected_build_id))
         for f in findings:
             print("  %-4s  %-12s  %s" % (f.verdict, f.name, f.detail))
             if f.verdict == "FAIL":
