@@ -57,7 +57,9 @@ ARCH	:=	$(SWITCH2_CPU) -mtp=soft -fPIE
 CFLAGS	:=	-g -Wall -O2 -ffunction-sections \
 			$(ARCH) $(DEFINES)
 
-CFLAGS	+=	$(INCLUDE) -D__SWITCH__ -Wextra -Werror -DPROBE_BUILD_ID=$(shell git rev-parse --short=12 HEAD)
+PROBE_BUILD_ID ?= $(shell git rev-parse --short=12 HEAD)
+
+CFLAGS	+=	$(INCLUDE) -D__SWITCH__ -Wextra -Werror -DPROBE_BUILD_ID=$(PROBE_BUILD_ID)
 
 CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions
 
