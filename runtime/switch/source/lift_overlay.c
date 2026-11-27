@@ -37,6 +37,15 @@ uint32_t lift_overlay_input(LiftOverlay *s,uint32_t b,uint64_t now) {
   return b & ~nav;
  } return b;
 }
+void lift_overlay_filter_pad(LiftOverlay *s,uint64_t *buttons,int32_t *lx,int32_t *ly,int32_t *rx,int32_t *ry) {
+ /* Keep B/the closing chord out of scePad until physical release. The raw
+  * controller still drives the overlay; only the guest snapshot is filtered. */
+ if(s->open) s->capture_until_release=1;
+ if(s->capture_until_release) {
+  if(!s->open && !*buttons) s->capture_until_release=0;
+  *buttons=0; *lx=0; *ly=0; *rx=0; *ry=0;
+ }
+}
 void lift_overlay_frame(LiftOverlay *s,uint64_t ns) { if(!ns)return; s->interval_ns+=ns; s->interval_frames++; s->frame_ns[s->cursor]=ns; s->cursor=(s->cursor+1)%120; if(s->count<120)s->count++; }
 uint64_t lift_overlay_low_ns(const LiftOverlay *s) { uint64_t v[120]; if(!s->count)return 0; memcpy(v,s->frame_ns,s->count*sizeof(*v)); for(unsigned i=1;i<s->count;i++){ uint64_t x=v[i]; unsigned j=i; while(j && v[j-1]<x){v[j]=v[j-1];j--;} v[j]=x; } return v[(s->count-1)/100]; }
 uint64_t lift_overlay_pace(LiftOverlay *s,uint64_t now) { uint64_t period=1000000000ull/s->config.fps; if(!s->next_frame || now>s->next_frame+period) s->next_frame=now; uint64_t wait=s->next_frame>now?s->next_frame-now:0; s->next_frame+=period; return wait; }
@@ -85,6 +94,9 @@ void lift_overlay_log(const char *fmt, ...) {
  if(g_overlay_log) { fprintf(g_overlay_log,"%s\n",text); fflush(g_overlay_log); fsync(fileno(g_overlay_log)); }
 }
 static LiftOverlay g_ui;
+void lift_overlay_runtime_filter_pad(uint64_t *buttons,int32_t *lx,int32_t *ly,int32_t *rx,int32_t *ry) {
+ lift_overlay_filter_pad(&g_ui,buttons,lx,ly,rx,ry);
+}
 static LiftOverlay g_present;
 static unsigned g_refresh_ms=1000;
 unsigned lift_overlay_refresh_ms(void) { return __atomic_load_n(&g_refresh_ms,__ATOMIC_ACQUIRE); }

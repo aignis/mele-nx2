@@ -398,8 +398,7 @@ idle:
         {
             const uint64_t masks[] = {HidNpadButton_ZL,HidNpadButton_ZR,HidNpadButton_Minus,HidNpadButton_Up,HidNpadButton_Down,HidNpadButton_Left,HidNpadButton_Right,HidNpadButton_A,HidNpadButton_B};
             uint32_t bits=0; for(unsigned i=0;i<9;i++) if(hid&masks[i]) bits|=1u<<i;
-            uint32_t filtered=lift_overlay_runtime_input(bits,armTicksToNs(armGetSystemTick()));
-            for(unsigned i=0;i<9;i++) if((bits&(1u<<i)) && !(filtered&(1u<<i))) hid &= ~masks[i];
+            (void)lift_overlay_runtime_input(bits,armTicksToNs(armGetSystemTick()));
             extern void lift_perf_overlay_tick(void); extern void lift_overlay_sample_system(void);
             lift_perf_overlay_tick(); lift_overlay_sample_system();
         }
@@ -408,6 +407,7 @@ idle:
                                    padIsConnected(&pad))) break;
         {
             HidAnalogStickState l = padGetStickPos(&pad, 0), r = padGetStickPos(&pad, 1);
+            lift_overlay_runtime_filter_pad(&hid,&l.x,&l.y,&r.x,&r.y);
             g_hid_lx = l.x; g_hid_ly = l.y; g_hid_rx = r.x; g_hid_ry = r.y;
 #ifdef LIFT_GFX
             const uint64_t diag_buttons = HidNpadButton_StickL | HidNpadButton_StickR;
