@@ -137,8 +137,8 @@ int main() {
         with tempfile.TemporaryDirectory(prefix="t464-", dir=BANK) as temp:
             cpp = Path(temp) / "test.cpp"
             exe = Path(temp) / "test"
-            cpp.write_text('#include "t8_diag_switches.h"\n'+fixture)
-            subprocess.run(["c++", "-std=c++20", "-pthread", "-I"+str(Path(__file__).resolve().parents[1]/"include"), str(cpp), "-o", str(exe)], check=True)
+            cpp.write_text('#include "t8_diag_switches.h"\n#include "t8_frame_profile.h"\n'+fixture)
+            subprocess.run(["c++", "-std=c++20", "-pthread", "-I"+str(ROOT/"runtime/switch/source"), "-I"+str(Path(__file__).resolve().parents[1]/"include"), str(cpp), "-o", str(exe)], check=True)
             subprocess.run([str(exe)], check=True)
 
 if __name__ == "__main__":

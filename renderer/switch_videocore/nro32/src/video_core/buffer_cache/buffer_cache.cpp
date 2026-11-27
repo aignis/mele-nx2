@@ -85,7 +85,7 @@ BufferCache::BufferCache(const Vulkan::Instance& instance_, Vulkan::Scheduler& s
 
 BufferCache::~BufferCache() {
 #if ME1_HOST_IMPORT_BUFFERS
- if(imported_ids.erase(this)){scheduler.Finish();T351::Destroy();}
+ if(imported_ids.erase(this)){{ T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); }T351::Destroy();}
 #endif
 }
 
@@ -109,7 +109,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
             scheduler.EndRendering();
             vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,.srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer{T351::imported.buffer},.offset=device_addr-imported_bias,.size=size};
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
-            scheduler.Finish(); ASSERT_MSG(T351::Sync(device_addr-imported_bias,size,false),"host arena invalidate failed");
+            { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); } ASSERT_MSG(T351::Sync(device_addr-imported_bias,size,false),"host arena invalidate failed");
             gpu_modified_ranges.Subtract(device_addr,size); memory_tracker->UnmarkRegionAsGpuModified(device_addr,size);
             if(is_write)memory_tracker->MarkRegionAsCpuModified(device_addr,size);
         }); return;
@@ -196,7 +196,7 @@ void BufferCache::DownloadBufferMemory(Buffer& buffer, VAddr device_addr, u64 si
     if constexpr (async) {
         scheduler.DeferOperation(write_data);
     } else {
-        scheduler.Finish();
+        { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); }
         write_data();
     }
 }
@@ -487,7 +487,7 @@ std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 si
             vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,.srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer{T351::imported.buffer},.offset=offset,.size=size};
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
             ++T400::finishes;
-            scheduler.Finish();
+            { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); }
             ASSERT_MSG(T351::Sync(offset,size,false),"host arena invalidate failed");
             gpu_modified_ranges.Subtract(gpu_addr,size);
             memory_tracker->UnmarkRegionAsGpuModified(gpu_addr,size);
@@ -1175,7 +1175,7 @@ BufferCache::BufferCache(const Vulkan::Instance& instance_, Vulkan::Scheduler& s
 
 BufferCache::~BufferCache() {
 #if ME1_HOST_IMPORT_BUFFERS
- if(imported_ids.erase(this)){scheduler.Finish();T351::Destroy();}
+ if(imported_ids.erase(this)){{ T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); }T351::Destroy();}
 #endif
 }
 
@@ -1199,7 +1199,7 @@ void BufferCache::ReadMemory(VAddr device_addr, u64 size, bool is_write) {
             scheduler.EndRendering();
             vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,.srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer{T351::imported.buffer},.offset=device_addr-imported_bias,.size=size};
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
-            scheduler.Finish(); ASSERT_MSG(T351::Sync(device_addr-imported_bias,size,false),"host arena invalidate failed");
+            { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); } ASSERT_MSG(T351::Sync(device_addr-imported_bias,size,false),"host arena invalidate failed");
             gpu_modified_ranges.Subtract(device_addr,size); memory_tracker->UnmarkRegionAsGpuModified(device_addr,size);
             if(is_write)memory_tracker->MarkRegionAsCpuModified(device_addr,size);
         }); return;
@@ -1286,7 +1286,7 @@ void BufferCache::DownloadBufferMemory(Buffer& buffer, VAddr device_addr, u64 si
     if constexpr (async) {
         scheduler.DeferOperation(write_data);
     } else {
-        scheduler.Finish();
+        { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); }
         write_data();
     }
 }
@@ -1574,7 +1574,7 @@ std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 si
             vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,.srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer{T351::imported.buffer},.offset=offset,.size=size};
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});
             ++T400::finishes;
-            scheduler.Finish();
+            { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); }
             ASSERT_MSG(T351::Sync(offset,size,false),"host arena invalidate failed");
             gpu_modified_ranges.Subtract(gpu_addr,size);
             memory_tracker->UnmarkRegionAsGpuModified(gpu_addr,size);

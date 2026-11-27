@@ -20,6 +20,25 @@ inline uint64_t Now() {
 }
 inline std::atomic<uint64_t> scan{},upload{},finish{},cp{};
 inline std::atomic<uint64_t> gpu_ns{}, gpu_ts_submits{}, unmap_bumps{}, pages_never{}, pages_known_rehash{};
+// Cumulative counters. Finish scopes are thread-local, never cross asynchronous callbacks.
+enum class FinishSite { Other, Eop, Relmem, Buffer, Image, Present };
+inline thread_local FinishSite finish_site = FinishSite::Other;
+struct FinishScope { FinishSite old=finish_site; explicit FinishScope(FinishSite site){finish_site=site;} ~FinishScope(){finish_site=old;} };
+inline std::atomic<uint64_t> submits{};
+inline std::atomic<uint64_t> fin_eop{};
+inline std::atomic<uint64_t> fin_relmem{};
+inline std::atomic<uint64_t> fin_buf{};
+inline std::atomic<uint64_t> fin_img{};
+inline std::atomic<uint64_t> fin_present{};
+inline std::atomic<uint64_t> fin_other{};
+inline std::atomic<uint64_t> img_upload_bytes{};
+inline std::atomic<uint64_t> rt_reuploads{};
+inline std::atomic<uint64_t> t450_gpu_dirty_marks{};
+inline std::atomic<uint64_t> stencil_refreshes{};
+inline void CountFinish() {
+ std::atomic<uint64_t>* counts[]={&fin_other,&fin_eop,&fin_relmem,&fin_buf,&fin_img,&fin_present};
+ counts[unsigned(finish_site)]->fetch_add(1,std::memory_order_relaxed);
+}
 class Snapshots {
  std::mutex mutex;
  LiftVcProfile total{};

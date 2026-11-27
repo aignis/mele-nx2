@@ -13,6 +13,7 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include "t8_cache_identity.h"
+#include "t8_build_cache.h"
 namespace T8::Cache {
 inline constexpr size_t MaxBlob = 64u * 1024 * 1024;
 #ifdef T8_CACHE_IO_TEST
@@ -29,8 +30,9 @@ inline int Rename(const char* from,const char* to) {
  return std::rename(from,to);
 }
 #endif
-struct Header { char identity[65]; unsigned char reserved[7]; uint64_t bytes; };
-inline Header MakeHeader(size_t bytes) { Header h{}; std::memcpy(h.identity,T8_CACHE_ID,65);h.bytes=bytes;return h; }
+struct Header { char identity[65]; unsigned char reserved[7]; uint64_t bytes; uint64_t build_hash; };
+inline uint64_t BuildHash(){uint64_t h=14695981039346656037ull;for(unsigned char c:BuildComponent()){h^=c;h*=1099511628211ull;}return h;}
+inline Header MakeHeader(size_t bytes) { Header h{}; std::memcpy(h.identity,T8_CACHE_ID,65);h.bytes=bytes;h.build_hash=BuildHash();return h; }
 enum class ReadStatus { Hit, Absent, Identity, Size, IoError };
 inline const char* StatusName(ReadStatus s) {
  switch(s) {case ReadStatus::Hit:return "hit";case ReadStatus::Absent:return "absent";
@@ -44,14 +46,16 @@ inline void Report() {
  (unsigned long long)read_counts[4].load(),(unsigned long long)read_bytes.load(),
  (unsigned long long)write_ok.load(),(unsigned long long)write_failed.load());
 }
-inline ReadStatus ReadDetailed(const std::filesystem::path& path,std::vector<unsigned char>& out) {
+inline ReadStatus ReadDetailed(const std::filesystem::path& original,std::vector<unsigned char>& out) {
+ const auto& path=original;
+ if(!HasBuild()){out.clear();return ReadStatus::Identity;}
  out.clear();FILE* f=std::fopen(path.string().c_str(),"rb");
  ReadStatus status=ReadStatus::Hit;
  if(!f)status=errno==ENOENT?ReadStatus::Absent:ReadStatus::IoError;
  else {
   Header h{};const auto got=std::fread(&h,1,sizeof(h),f);
   if(got!=sizeof(h))status=std::ferror(f)?ReadStatus::IoError:ReadStatus::Size;
-  else if(std::memcmp(h.identity,T8_CACHE_ID,65))status=ReadStatus::Identity;
+  else if((std::memcmp(h.identity,T8_CACHE_ID,65) || h.build_hash!=BuildHash()))status=ReadStatus::Identity;
   else if(!h.bytes || h.bytes>MaxBlob)status=ReadStatus::Size;
   if(status==ReadStatus::Hit) {
    if(std::fseek(f,0,SEEK_END))status=ReadStatus::IoError;
@@ -120,7 +124,10 @@ inline bool WriteImpl(const std::filesystem::path& dst,const void* data,size_t b
  return ok;
 }
 
-inline bool Write(const std::filesystem::path& dst,const void* data,size_t bytes) {
+inline bool Write(const std::filesystem::path& original,const void* data,size_t bytes) {
+ if(!HasBuild()) return false;
+ const auto& dst=original;
+ std::error_code build_ec;std::filesystem::create_directories(dst.parent_path(),build_ec);if(build_ec)return false;
  const bool ok=WriteImpl(dst,data,bytes);
  if(ok)++write_ok;else {++write_failed;std::fprintf(stderr,"T171_CACHE_WRITE status=failed path=%s bytes=%zu\n",dst.string().c_str(),bytes);}
  return ok;
@@ -131,7 +138,7 @@ inline std::filesystem::path SelectProfile(const std::filesystem::path& root,con
  if(!profile || !bytes || bytes>MaxBlob)return {};
  const auto hash=XXH3_128bits(profile,bytes);char name[48];
  std::snprintf(name,sizeof(name),"profile-%016llx%016llx",(unsigned long long)hash.high64,(unsigned long long)hash.low64);
- const auto family=root/T8_CACHE_ID/name;std::error_code ec;
+ const auto family=root/BuildComponent()/T8_CACHE_ID/name;std::error_code ec;
  std::filesystem::create_directories(family,ec);if(ec)return {};
  for(unsigned generation=0;generation<4096;generation++) {
   const auto dir=family/("generation-"+std::to_string(generation));

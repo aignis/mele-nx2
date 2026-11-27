@@ -21,8 +21,8 @@ for layer in [repo/'runtime/switch/source',repo/'renderer/switch_videocore/diagn
 legacy=Path('/home/icasula/e2-t135-combined/out/t135/overlay/include')
 for rel in ['video_core/cache_storage.h','video_core/amdgpu/liverpool.h','video_core/renderer_vulkan/vk_rasterizer.h','video_core/texture_cache/texture_cache.h','video_core/texture_cache/image.h','t8_cache_identity.h']:
  shutil.copy2(legacy/rel,tree/rel)
-for f in (repo/'renderer/switch_videocore/include').glob('*.h'):
- shutil.copy2(f,tree/f.name)
+for f in (repo/'renderer/switch_videocore/include').glob('*'):
+ if f.is_file(): shutil.copy2(f,tree/f.name)
 shutil.copy2(legacy.parent/'src/shader_recompiler/backend/spirv/emit_spirv_integer.cpp',tree/'shader_recompiler/backend/spirv/emit_spirv_integer.cpp')
 # These four files carry the upstream-compatible shader fixes, not the separate vendored ABI.
 patches=repo/'tests/t462_color_clean/switch-src'
@@ -71,9 +71,10 @@ base=Path('/home/icasula/e1-t408-nro40/libshadps4_videocore_sw2.a')
 members=subprocess.check_output([ar,'t',str(base)],text=True).splitlines()
 selected=[m for m in members if m.startswith(('src__shader_recompiler__','src__video_core__renderer_vulkan__')) or m.startswith(('src__video_core__texture_cache__','src__video_core__buffer_cache__')) or 'liverpool.cpp.o' in m]
 backend_member=next(m for m in members if m.endswith('backend.cpp.o') and not m.startswith('src__shader'))
-selected += [backend_member,'t8_diag_switches.cpp.o']
+selected += [backend_member,'t8_diag_switches.cpp.o','platform.o','src__video_core__cache_storage.cpp.o']
+shutil.copy2(repo/'renderer/switch_videocore/platform.cpp',tree/'platform.cpp')
 def build(m):
- src=tree/('backend.cpp' if m==backend_member else '/'.join(m[:-2].split('__')[1:]) if m.startswith('src__') else m[:-2]);obj=out/m
+ src=tree/('backend.cpp' if m==backend_member else 'platform.cpp' if m=='platform.o' else '/'.join(m[:-2].split('__')[1:]) if m.startswith('src__') else m[:-2]);obj=out/m
  cmd=[cc,*flags,'-MD','-MF',str(obj.with_suffix('.d')),'-c',str(src),'-o',str(obj)]
  (out/(m+'.json')).write_text(json.dumps(cmd))
  with (out/(m+'.log')).open('w') as log:r=subprocess.run(cmd,stdout=log,stderr=log)

@@ -16,6 +16,7 @@ typedef struct T8DiagBreakdown {
  double game_ms, cp_ms, gpu_ms, drain_ms, finish_ms, scan_ms, bytes_hashed_mb;
  uint64_t eop_finishes, gpu_dirty_marks, shaders_compiling;
  double vma_mb;
+ uint64_t submits; uint64_t fin_eop; uint64_t fin_relmem; uint64_t fin_buf; uint64_t fin_img; uint64_t fin_present; uint64_t fin_other; uint64_t img_upload_bytes; uint64_t rt_reuploads; uint64_t t450_gpu_dirty_marks; uint64_t stencil_refreshes;
 } T8DiagBreakdown;
 typedef struct T8DiagShaderOptions {
  uint32_t mrt_remap, lds_barriers, requires_restart;

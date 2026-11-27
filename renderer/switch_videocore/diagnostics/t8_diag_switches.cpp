@@ -45,6 +45,17 @@ int t8_diag_get_breakdown(T8DiagBreakdown* out) {
  if(&t450_gpu_dirty_marks) out->gpu_dirty_marks=t450_gpu_dirty_marks.load(std::memory_order_relaxed);
  out->shaders_compiling=T8::Diag::compiling.load(std::memory_order_relaxed);
  if(t33_cached_vma) out->vma_mb=double(t33_cached_vma())/(1024*1024);
+ out->submits=T8::Profile::submits.load(std::memory_order_relaxed);
+ out->fin_eop=T8::Profile::fin_eop.load(std::memory_order_relaxed);
+ out->fin_relmem=T8::Profile::fin_relmem.load(std::memory_order_relaxed);
+ out->fin_buf=T8::Profile::fin_buf.load(std::memory_order_relaxed);
+ out->fin_img=T8::Profile::fin_img.load(std::memory_order_relaxed);
+ out->fin_present=T8::Profile::fin_present.load(std::memory_order_relaxed);
+ out->fin_other=T8::Profile::fin_other.load(std::memory_order_relaxed);
+ out->img_upload_bytes=T8::Profile::img_upload_bytes.load(std::memory_order_relaxed);
+ out->rt_reuploads=T8::Profile::rt_reuploads.load(std::memory_order_relaxed);
+ out->t450_gpu_dirty_marks=T8::Profile::t450_gpu_dirty_marks.load(std::memory_order_relaxed);
+ out->stencil_refreshes=T8::Profile::stencil_refreshes.load(std::memory_order_relaxed);
  return 0;
 }
 int t8_diag_dump_snapshot(void) {

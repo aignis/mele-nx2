@@ -103,7 +103,7 @@ void TextureCache::DownloadImageMemory(ImageId image_id, bool sync) {
                              download_buffer.Handle(), image_download);
 
     if (sync) {
-        scheduler.Finish();
+        { T8::Profile::FinishScope site{T8::Profile::FinishSite::Image}; scheduler.Finish(); }
         Core::Memory::Instance()->TryWriteBacking(T8::GuestCast<u8*>(image.info.guest_address),
                                                   download, download_size);
     } else {
@@ -168,6 +168,7 @@ void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
         if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) return;
         t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
+        ++T8::Profile::t450_gpu_dirty_marks;
         // Ensure image is reuploaded when accessed again.
         image.flags |= ImageFlagBits::GpuDirty;
     });
@@ -773,6 +774,8 @@ void TextureCache::RefreshImage(Image& image) {
                               .mipLevel = 0, .baseArrayLayer = 0,
                               .layerCount = stencil_info.resources.layers},
             .imageExtent = {stencil_info.size.width, stencil_info.size.height, 1}};
+        ++T8::Profile::stencil_refreshes;
+        T8::Profile::img_upload_bytes += image.info.guest_size;
         scheduler.CommandBuffer().copyBufferToImage(buffer, depth.GetImage(),
             vk::ImageLayout::eTransferDstOptimal, copy);
         depth.Transit(vk::ImageLayout::eGeneral,
@@ -826,6 +829,7 @@ void TextureCache::RefreshImage(Image& image) {
     const bool is_gpu_modified = True(image.flags & ImageFlagBits::GpuModified);
     const bool is_gpu_dirty = True(image.flags & ImageFlagBits::GpuDirty);
 
+    uint64_t uploaded_bytes = 0;
     boost::container::small_vector<vk::BufferImageCopy, 14> image_copies;
     for (u32 m = 0; m < num_mips; m++) {
         const u32 width = std::max(image.info.size.width >> m, 1u);
@@ -846,6 +850,7 @@ void TextureCache::RefreshImage(Image& image) {
 
         const u32 extent_width = mip_pitch ? std::min(mip_pitch, width) : width;
         const u32 extent_height = mip_height ? std::min(mip_height, height) : height;
+        uploaded_bytes += mip_size;
         image_copies.push_back({
             .bufferOffset = mip_offset,
             .bufferRowLength = mip_pitch,
@@ -867,6 +872,8 @@ void TextureCache::RefreshImage(Image& image) {
     }
 
     T400::Upload(image.info.guest_address);
+    T8::Profile::img_upload_bytes += uploaded_bytes;
+    if (is_gpu_modified || image.usage.render_target || image.usage.depth_target) ++T8::Profile::rt_reuploads;
     scheduler.EndRendering();
 
     const auto [in_buffer, in_offset] =
@@ -1322,7 +1329,7 @@ void TextureCache::DownloadImageMemory(ImageId image_id, bool sync) {
                              download_buffer.Handle(), image_download);
 
     if (sync) {
-        scheduler.Finish();
+        { T8::Profile::FinishScope site{T8::Profile::FinishSite::Image}; scheduler.Finish(); }
         Core::Memory::Instance()->TryWriteBacking(std::bit_cast<u8*>(image.info.guest_address),
                                                   download, download_size);
     } else {
@@ -1380,6 +1387,7 @@ void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
         if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) return;
         t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
+        ++T8::Profile::t450_gpu_dirty_marks;
         // Ensure image is reuploaded when accessed again.
         image.flags |= ImageFlagBits::GpuDirty;
     });
@@ -1985,6 +1993,8 @@ void TextureCache::RefreshImage(Image& image) {
                               .mipLevel = 0, .baseArrayLayer = 0,
                               .layerCount = stencil_info.resources.layers},
             .imageExtent = {stencil_info.size.width, stencil_info.size.height, 1}};
+        ++T8::Profile::stencil_refreshes;
+        T8::Profile::img_upload_bytes += image.info.guest_size;
         scheduler.CommandBuffer().copyBufferToImage(buffer, depth.GetImage(),
             vk::ImageLayout::eTransferDstOptimal, copy);
         depth.Transit(vk::ImageLayout::eGeneral,
@@ -2038,6 +2048,7 @@ void TextureCache::RefreshImage(Image& image) {
     const bool is_gpu_modified = True(image.flags & ImageFlagBits::GpuModified);
     const bool is_gpu_dirty = True(image.flags & ImageFlagBits::GpuDirty);
 
+    uint64_t uploaded_bytes = 0;
     boost::container::small_vector<vk::BufferImageCopy, 14> image_copies;
     for (u32 m = 0; m < num_mips; m++) {
         const u32 width = std::max(image.info.size.width >> m, 1u);
@@ -2058,6 +2069,7 @@ void TextureCache::RefreshImage(Image& image) {
 
         const u32 extent_width = mip_pitch ? std::min(mip_pitch, width) : width;
         const u32 extent_height = mip_height ? std::min(mip_height, height) : height;
+        uploaded_bytes += mip_size;
         image_copies.push_back({
             .bufferOffset = mip_offset,
             .bufferRowLength = mip_pitch,
@@ -2079,6 +2091,8 @@ void TextureCache::RefreshImage(Image& image) {
     }
 
     T400::Upload(image.info.guest_address);
+    T8::Profile::img_upload_bytes += uploaded_bytes;
+    if (is_gpu_modified || image.usage.render_target || image.usage.depth_target) ++T8::Profile::rt_reuploads;
     scheduler.EndRendering();
 
     const auto [in_buffer, in_offset] =
