@@ -8,6 +8,7 @@
 #include "t209_growth.h"
 #include "../../../runtime/switch/source/lift_session.h"
 #include <cstring>
+#include <chrono>
 #include <atomic>
 #include "t31_metrics.h"
 #include "t32_drain.h"
@@ -23,6 +24,7 @@ extern "C" uint32_t svcGetInfo(uint64_t*, uint32_t, uint32_t, uint64_t);
 static constexpr uint32_t ProcessTotalMemory = 6, ProcessUsedMemory = 7;
 static constexpr uint32_t CurrentProcessHandle = 0xffff8001u;
 #endif
+extern "C" void t537_allocate(uint64_t,uint32_t,int32_t,uint64_t);
 namespace {
 int trace_fd = -1;
 std::atomic<uint64_t> sequence{}, active{}, pending{}, destroyed{};
@@ -48,12 +50,14 @@ void record(const char* event, const char* fields, bool durable = false) {
 VKAPI_ATTR VkResult VKAPI_CALL allocate_trace(VkDevice device,const VkMemoryAllocateInfo* info,
  const VkAllocationCallbacks* callbacks,VkDeviceMemory* memory) {
  // Reserve before entering the driver: independent VMA heaps share one ceiling.
+ const auto begin=std::chrono::steady_clock::now();
  const bool admitted=T514::Reserve(info->allocationSize);
  if(!admitted) *memory=VK_NULL_HANDLE;
  if(admitted) ++driver_calls;
  VkResult result=admitted ? allocate_real(device,info,callbacks,memory)
                           : VK_ERROR_OUT_OF_DEVICE_MEMORY;
  if(admitted && result!=VK_SUCCESS) T514::Release(info->allocationSize);
+ t537_allocate(info->allocationSize,info->memoryTypeIndex,int(result),std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-begin).count());
  char fields[384]; snprintf(fields,sizeof fields,"call=%llu size=%llu memory_type=%u result=%d admitted=%u global_bytes=%llu limit_bytes=%llu",
  (unsigned long long)driver_calls,(unsigned long long)info->allocationSize,info->memoryTypeIndex,int(result),unsigned(admitted),
  (unsigned long long)T514::committed.load(),(unsigned long long)T514::Limit);

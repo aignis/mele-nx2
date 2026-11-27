@@ -1,3 +1,4 @@
+#include "t8_diag_switches.h"
 #ifdef __SWITCH__
 // T149_VULKAN_EMERGENCY
 #include "lift_session.h"
@@ -666,6 +667,16 @@ void Instance::CreateAllocator() {
         auto query = reinterpret_cast<PFN_vkGetDeviceBufferMemoryRequirements>(
             VULKAN_HPP_DEFAULT_DISPATCHER.vkGetDeviceProcAddr(*device, "vkGetDeviceBufferMemoryRequirements"));
         t8_oom_init(allocator, *device, supports_memory_budget, allocator_info.flags, query);
+        // Warm the DEFAULT VMA pool, then return the suballocation. VMA retains
+        // its last empty block for subsequent images/buffers (no private idle pool).
+        if (T8::Diag::Get(T8_DIAG_PREALLOC64)) {
+            VkMemoryRequirements req{32ull*1024*1024,256,1};
+            VmaAllocationCreateInfo ci{}; ci.memoryTypeBits=1;
+            VmaAllocation warm{};
+            auto rc=vmaAllocateMemory(allocator,&req,&ci,&warm,nullptr);
+            if(rc==VK_SUCCESS)vmaFreeMemory(allocator,warm);
+            std::fprintf(stderr,"T537_PREALLOC64 result=%d type=0 request=33554432 target_block=67108864\n",int(rc));
+        }
     }
     if (result != VK_SUCCESS) {
         UNREACHABLE_MSG("Failed to initialize VMA with error {}",

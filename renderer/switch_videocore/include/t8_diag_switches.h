@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-enum T8DiagOption { T8_DIAG_EOP, T8_DIAG_HASH, T8_DIAG_COMPUTE, T8_DIAG_GC };
+enum T8DiagOption { T8_DIAG_EOP, T8_DIAG_HASH, T8_DIAG_COMPUTE, T8_DIAG_GC, T8_DIAG_BINK_FINISH, T8_DIAG_PREALLOC64 };
 enum T8DiagEop { T8_EOP_DEFERRED, T8_EOP_FINISH };
 enum T8DiagHash { T8_HASH_SCOPED, T8_HASH_FULL, T8_HASH_SAMPLED, T8_HASH_OFF, T8_HASH_TRACKED };
 enum T8DiagCompute { T8_COMPUTE_BASE_ADDR, T8_COMPUTE_RANGE_OVERLAP };
@@ -33,7 +33,14 @@ void t8_diag_capture_pm4_one_frame(void);
 }
 #include <atomic>
 namespace T8::Diag {
-inline std::atomic<uint32_t> options[4]{0, T8_HASH_TRACKED, 0, 0};
+// PREALLOC64 is sampled once during CreateAllocator; set before renderer startup.
+#ifndef T537_PREALLOC64_DEFAULT
+#define T537_PREALLOC64_DEFAULT 0
+#endif
+#ifndef T537_BINK_FINISH_DEFAULT
+#define T537_BINK_FINISH_DEFAULT 0
+#endif
+inline std::atomic<uint32_t> options[6]{0, T8_HASH_TRACKED, 0, 0, T537_BINK_FINISH_DEFAULT, T537_PREALLOC64_DEFAULT};
 inline std::atomic<uint64_t> hash_revision{}, frame{}, compiling{};
 inline uint32_t Get(uint32_t option) { return options[option].load(std::memory_order_relaxed); }
 inline uint64_t GcThreshold(uint64_t base) {

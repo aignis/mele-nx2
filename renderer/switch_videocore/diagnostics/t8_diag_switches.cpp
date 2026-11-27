@@ -20,17 +20,19 @@ void t8_diag_capture_pm4_one_frame(void) __attribute__((weak));
 void t8_diag_reset(void) {
  for (auto& option:T8::Diag::options) option.store(0,std::memory_order_relaxed);
  T8::Diag::options[T8_DIAG_HASH].store(T8_HASH_TRACKED,std::memory_order_relaxed);
+ T8::Diag::options[T8_DIAG_BINK_FINISH].store(T537_BINK_FINISH_DEFAULT);
+ T8::Diag::options[T8_DIAG_PREALLOC64].store(T537_PREALLOC64_DEFAULT);
  ++T8::Diag::hash_revision;
  T8::Diag::frame.store(0);
 }
 int t8_diag_set(uint32_t option,uint32_t value) {
- constexpr uint32_t counts[]={2,5,2,3};
- if(option>=4 || value>=counts[option]) return -1;
+ constexpr uint32_t counts[]={2,5,2,3,2,2};
+ if(option>=6 || value>=counts[option]) return -1;
  auto old=T8::Diag::options[option].exchange(value,std::memory_order_relaxed);
  if(option==T8_DIAG_HASH && old!=value) T8::Diag::hash_revision.fetch_add(1,std::memory_order_release);
  return 0;
 }
-uint32_t t8_diag_get(uint32_t option) { return option<4?T8::Diag::Get(option):UINT32_MAX; }
+uint32_t t8_diag_get(uint32_t option) { return option<6?T8::Diag::Get(option):UINT32_MAX; }
 T8DiagShaderOptions t8_diag_shader_options(void) { return {1,1,1}; }
 int t8_diag_get_breakdown(T8DiagBreakdown* out) {
  if(!out) return -EINVAL;
