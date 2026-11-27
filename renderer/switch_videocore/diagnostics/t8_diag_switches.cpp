@@ -2,6 +2,9 @@
 #include "t8_diag_switches.h"
 #include "t8_frame_profile.h"
 #include "t487_gpu_passes.h"
+extern "C" {
+#include "../../../runtime/switch/source/lift_wait_profile.h"
+}
 #include <algorithm>
 #include <cerrno>
 #include <cstdio>
@@ -63,6 +66,7 @@ int t8_diag_get_breakdown(T8DiagBreakdown* out) {
 int t8_diag_dump_snapshot(void) {
  static std::atomic<uint64_t> seq{};
  T8DiagBreakdown b{}; t8_diag_get_breakdown(&b);
+ LiftWaitSample wait{}; if(lift_wait_snapshot)lift_wait_snapshot(&wait);
  const char* build=lift_session_build?lift_session_build():nullptr;
  std::string id=build && *build?build:"host";
  for(auto& c:id) if(!((c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='-'||c=='_')) c='_';
@@ -88,8 +92,9 @@ int t8_diag_dump_snapshot(void) {
  }
  if(fd<0) return -EEXIST;
  char text[1536];
- int n=snprintf(text,sizeof(text),"game_ms=%.6f cp_ms=%.6f gpu_ms=%.6f drain_ms=%.6f finish_ms=%.6f scan_ms=%.6f bytes_hashed_mb=%.6f cp_pm4_ns=%llu cp_t351_flush_ns=%llu cp_upload_ns=%llu cp_detile_ns=%llu cp_stencil_ns=%llu cp_submit_ns=%llu rt_reuploads=%llu eop_finishes=%llu gpu_dirty_marks=%llu shaders_compiling=%llu vma_mb=%.6f\neop=%u hash=%u compute=%u gc=%u mrt_remap=1 lds_barriers=1 shader_options_require_restart=1 pm4_available=%u\n",
+ int n=snprintf(text,sizeof(text),"game_ms=%.6f cp_ms=%.6f gpu_ms=%.6f drain_ms=%.6f finish_ms=%.6f scan_ms=%.6f bytes_hashed_mb=%.6f gpu_wait_ms=%llu spin_wait_ms=%llu sleep_wait_ms=%llu game_cpu_ms=%llu cp_pm4_ns=%llu cp_t351_flush_ns=%llu cp_upload_ns=%llu cp_detile_ns=%llu cp_stencil_ns=%llu cp_submit_ns=%llu rt_reuploads=%llu eop_finishes=%llu gpu_dirty_marks=%llu shaders_compiling=%llu vma_mb=%.6f\neop=%u hash=%u compute=%u gc=%u mrt_remap=1 lds_barriers=1 shader_options_require_restart=1 pm4_available=%u\n",
  b.game_ms,b.cp_ms,b.gpu_ms,b.drain_ms,b.finish_ms,b.scan_ms,b.bytes_hashed_mb,
+ (unsigned long long)wait.gpu_wait_ms,(unsigned long long)wait.spin_wait_ms,(unsigned long long)wait.sleep_wait_ms,(unsigned long long)wait.game_cpu_ms,
  (unsigned long long)T8::Profile::cp_pm4_ns.load(),(unsigned long long)T8::Profile::cp_t351_flush_ns.load(),
  (unsigned long long)T8::Profile::cp_upload_ns.load(),(unsigned long long)T8::Profile::cp_detile_ns.load(),
  (unsigned long long)T8::Profile::cp_stencil_ns.load(),(unsigned long long)T8::Profile::cp_submit_ns.load(),

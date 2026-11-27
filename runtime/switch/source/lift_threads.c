@@ -7,6 +7,7 @@
 #include "lift_thread_state.h"
 #include "lift_sync.h"
 #include "lift_diag.h"
+#include "lift_wait_profile.h"
 #include "lift_hle_observer.h"
 /* Cooperative guest threads (fibers) for the lifted corpus: NRO + host bench.
  * Replaces runtime/bare/threads.c (not edited). Same model: every guest thread owns a host
@@ -119,6 +120,43 @@ static int native_verify_affinity(int slot,int core,uint64_t generation) {
  return rc || trc || !tid || !lift_affinity_binding_valid(native_authorized_mask,preferred,applied,ideal,cpu) ? -1:0;
 }
 #endif
+/* Only the main guest thread contributes. Nested waits belong to the outer scope. */
+static uint64_t lift_wait_ns[LIFT_WAIT_COUNT], lift_wait_active_ns;
+static uint64_t lift_wait_latest[4], lift_wait_finish_ns;
+static _Thread_local unsigned lift_wait_depth;
+static _Thread_local uint64_t lift_wait_cpu_start;
+uint64_t lift_wait_begin(unsigned kind) {
+#ifdef __SWITCH__
+ Thread *self=threadGetSelf();
+ if(!self || !self->handle || self->handle!=__atomic_load_n(&g_main_os_handle,__ATOMIC_ACQUIRE)) return 0;
+#else
+ return 0;
+#endif
+ if(lift_wait_depth++) return 1;
+#ifdef __SWITCH__
+ if(kind==LIFT_WAIT_SPIN) { u64 ticks=0; lift_wait_cpu_start=R_SUCCEEDED(svcGetInfo(&ticks,InfoType_ThreadTickCount,self->handle,TickCountInfo_Total)) ? ticks+1 : 0; }
+#else
+ (void)kind;
+#endif
+ return wait_now_ns()+2;
+}
+void lift_wait_end(unsigned kind,uint64_t token) {
+ if(!token) return;
+ if(lift_wait_depth) --lift_wait_depth;
+ if(token>1 && kind<LIFT_WAIT_COUNT) {
+  uint64_t now=wait_now_ns(), start=token-2;
+  if(now>=start) __atomic_fetch_add(&lift_wait_ns[kind],now-start,__ATOMIC_RELAXED);
+#ifdef __SWITCH__
+  if(kind==LIFT_WAIT_SPIN && lift_wait_cpu_start) { u64 ticks=0; Thread *self=threadGetSelf();
+   if(self && R_SUCCEEDED(svcGetInfo(&ticks,InfoType_ThreadTickCount,self->handle,TickCountInfo_Total)) && ticks>=lift_wait_cpu_start-1)
+    __atomic_fetch_add(&lift_wait_active_ns,armTicksToNs(ticks-(lift_wait_cpu_start-1)),__ATOMIC_RELAXED);
+  }
+#endif
+ }
+}
+void lift_wait_finish_sample(uint64_t ns) { __atomic_store_n(&lift_wait_finish_ns,ns,__ATOMIC_RELAXED); }
+void lift_wait_snapshot(LiftWaitSample *out) { if(!out)return; uint64_t *p=(uint64_t*)out;
+ for(unsigned i=0;i<4;i++)p[i]=__atomic_load_n(&lift_wait_latest[i],__ATOMIC_RELAXED); }
 static _Thread_local unsigned native_backoff_rounds,native_yield_rounds,native_time_ticks;
 static _Thread_local uint64_t native_last_yield_ns;
 _Thread_local unsigned lift_native_spin_left __attribute__((visibility("hidden")))=64;
@@ -146,6 +184,7 @@ static void native_progress(const char *event) {
 int me1_wait_concurrent(void) { return lift_preemptive_mode!=0; }
 int me1_native_threads_enabled(void) { return native_enabled; }
 static void native_pause(unsigned round) {
+ uint64_t wait_token=lift_wait_enter(round<4 ? LIFT_WAIT_SPIN : LIFT_WAIT_SLEEP);
  if(round<4) {
   __atomic_fetch_add(&lift_native_yields,1,__ATOMIC_RELAXED);
 #ifdef __SWITCH__
@@ -161,6 +200,7 @@ static void native_pause(unsigned round) {
   struct timespec pause={0,round<64?50000:100000};nanosleep(&pause,NULL);
 #endif
  }
+ lift_wait_leave(round<4 ? LIFT_WAIT_SPIN : LIFT_WAIT_SLEEP,wait_token);
 }
 /* HLE entry resets only short-spin streaks. Explicit yields keep an independent
  * streak across HLE calls, decaying after a2ms gap of useful/nonpolling work. */
@@ -973,11 +1013,22 @@ int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
    }
   }
  }
- return lift_thread_cpu_format(buf, cap,
-                               lift_thread_ticks_to_ms(d_main, freq),
+ static uint64_t prev_wait[LIFT_WAIT_COUNT],prev_finish,prev_active;
+ uint64_t delta[LIFT_WAIT_COUNT]; for(unsigned i=0;i<LIFT_WAIT_COUNT;i++) { uint64_t v=__atomic_load_n(&lift_wait_ns[i],__ATOMIC_RELAXED); delta[i]=v-prev_wait[i]; prev_wait[i]=v; }
+ uint64_t finish=__atomic_load_n(&lift_wait_finish_ns,__ATOMIC_RELAXED), fd=finish>=prev_finish?finish-prev_finish:0;prev_finish=finish;
+ uint64_t active=__atomic_load_n(&lift_wait_active_ns,__ATOMIC_RELAXED), active_delta=active-prev_active;prev_active=active;
+ uint64_t main_ms=lift_thread_ticks_to_ms(d_main,freq), spin=delta[LIFT_WAIT_SPIN]/1000000u;
+ uint64_t gpu=(delta[LIFT_WAIT_VBLANK]+delta[LIFT_WAIT_SUBMIT_FLIP]+delta[LIFT_WAIT_EQUEUE_FLIP]+fd)/1000000u;
+ uint64_t sleep=delta[LIFT_WAIT_SLEEP]/1000000u, game=main_ms>active_delta/1000000u?main_ms-active_delta/1000000u:0;
+ uint64_t vals[4]={gpu,spin,sleep,game};for(unsigned i=0;i<4;i++)__atomic_store_n(&lift_wait_latest[i],vals[i],__ATOMIC_RELAXED);
+ int n=lift_thread_cpu_format(buf, cap,
+                               main_ms,
                                lift_thread_ticks_to_ms(d_cp, freq),
                                lift_thread_ticks_to_ms(d_pend, freq),
                                guests, n_guests);
+ if(n<=0 || (size_t)n>=cap)return n;
+ int extra=snprintf(buf+n,cap-(size_t)n," gpu_wait_ms=%llu spin_wait_ms=%llu sleep_wait_ms=%llu game_cpu_ms=%llu",(unsigned long long)gpu,(unsigned long long)spin,(unsigned long long)sleep,(unsigned long long)game);
+ return extra>=0 && (size_t)extra<cap-(size_t)n ? n+extra : 0;
 #else
  (void)buf; (void)cap; (void)final;
  return 0;

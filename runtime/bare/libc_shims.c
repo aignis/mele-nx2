@@ -213,6 +213,9 @@ static uint64_t cnt_value(void) {
  * yielding until the deadline. Capped at 10 s per call so a bogus argument cannot
  * freeze the runtime. Host build: cnt_value() is a counter that advances 1 us per
  * read, so the wait is measured in reads there, not wall time. */
+#ifdef __SWITCH__
+#include "lift_wait_profile.h"
+#endif
 #define ME1_SLEEP_MAX_NS 10000000000ull
 static void me1_sleep_ns(uint64_t ns) {
     lift_sync_assert_unlocked();
@@ -220,8 +223,14 @@ static void me1_sleep_ns(uint64_t ns) {
     uint64_t f = cnt_freq();
     /* ns * f overflows above ~2^64 / f; split into whole seconds and the rest */
     uint64_t ticks = (ns / 1000000000u) * f + ((ns % 1000000000u) * f) / 1000000000u;
+#ifdef __SWITCH__
+    uint64_t wt=lift_wait_enter(LIFT_WAIT_SLEEP);
+#endif
     uint64_t t0 = cnt_value();
     while (cnt_value() - t0 < ticks) me1_yield();
+#ifdef __SWITCH__
+    lift_wait_leave(LIFT_WAIT_SLEEP,wt);
+#endif
 }
 
 static uint8_t *gmem(uint64_t off) {

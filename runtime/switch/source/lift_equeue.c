@@ -1,5 +1,6 @@
 #include "lift_diag.h"
 #include "lift_sync.h"
+#include "lift_wait_profile.h"
 static LiftMutex g_equeue_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_EQ);
 static LiftCond equeue_changed;
 static int equeue_cond_ready;
@@ -288,7 +289,11 @@ static int equeue_dispatch_locked(const char *name, const uint64_t *a, uint64_t 
         const char *n = name + 9;
         if (seq(n, "CreateEqueue")) r = create_equeue(a);
         else if (seq(n, "DeleteEqueue")) { qi = qidx(RDI); if (qi < 0) r = K_EBADF; else { q[qi].used = 0; r = K_OK; } }
-        else if (seq(n, "WaitEqueue")) r = wait_equeue(a);
+        else if (seq(n, "WaitEqueue")) {
+            qi=qidx(RDI); int video=0;
+            if(qi>=0) for(int j=0;j<q[qi].n;j++) if(q[qi].ev[j].filter==F_VIDEOOUT) {video=1;break;}
+            uint64_t wt=video?lift_wait_enter(LIFT_WAIT_EQUEUE_FLIP):0; r=wait_equeue(a); lift_wait_leave(LIFT_WAIT_EQUEUE_FLIP,wt);
+        }
         else if (seq(n, "AddUserEvent") || seq(n, "AddUserEventEdge")) {
             qi = qidx(RDI);
             r = qi < 0 ? K_EBADF : add_event(qi, (uint64_t)(int64_t)(int32_t)RSI, F_USER,

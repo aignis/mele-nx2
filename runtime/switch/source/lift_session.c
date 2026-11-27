@@ -158,7 +158,7 @@ __attribute__((weak)) int lift_threads_sample_cpu(char *buf, size_t cap, int fin
     (void)buf; (void)cap; (void)final; return 0;
 }
 int lift_profile_sample(uint64_t tick, int final) {
-    char payload[4096] = {0}, cpu_buf[256] = {0}, clocks[160] = {0}, line[5120];
+    char payload[4096] = {0}, cpu_buf[512] = {0}, clocks[160] = {0}, line[5120];
 #ifdef __SWITCH__
     extern void lift_perf_clock_format(char *, size_t) __attribute__((weak)); if(lift_perf_clock_format) lift_perf_clock_format(clocks,sizeof clocks);
 #endif

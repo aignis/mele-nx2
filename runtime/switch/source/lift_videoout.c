@@ -1,5 +1,6 @@
 #include "lift_diag.h"
 #include "lift_sync.h"
+#include "lift_wait_profile.h"
 static LiftMutex g_vo_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_VO);
 /* libSceVideoOut for the lifted runtime (NRO and AArch64 host bench), outside runtime/bare.
  *
@@ -345,7 +346,9 @@ static uint64_t vo_wait_vblank(const uint64_t *a) {
     uint64_t target = (vo_vblank_count() + 1) * VO_VBLANK_NS + vo.t0_ns;
     lift_mutex_unlock(&g_vo_lock);
     lift_sync_assert_unlocked();
+    uint64_t wt=lift_wait_enter(LIFT_WAIT_VBLANK);
     while (vo_now_ns() < target) me1_yield();
+    lift_wait_leave(LIFT_WAIT_VBLANK,wt);
     lift_mutex_lock(&g_vo_lock);
     return VO_OK;
 }
@@ -414,8 +417,8 @@ static uint64_t gnm_submit_and_flip(const char *name, const uint64_t *a, int wor
 static int videoout_dispatch_locked(const char *name, const uint64_t *a, uint64_t *ret) {
     if (name[0] != 's' || name[1] != 'c' || name[2] != 'e') return 0;
     if (!strcmp(name, "sceGnmInsertWaitFlipDone")) return gnm_wait_flip_done(a, ret);
-    if (!strcmp(name, "sceGnmSubmitAndFlipCommandBuffers")) { *ret = gnm_submit_and_flip(name, a, 0); return 1; }
-    if (!strcmp(name, "sceGnmSubmitAndFlipCommandBuffersForWorkload")) { *ret = gnm_submit_and_flip(name, a, 1); return 1; }
+    if (!strcmp(name, "sceGnmSubmitAndFlipCommandBuffers")) { uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 0); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); return 1; }
+    if (!strcmp(name, "sceGnmSubmitAndFlipCommandBuffersForWorkload")) { uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 1); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); return 1; }
     if (strncmp(name, "sceVideoOut", 11) != 0) return 0;
     const char *n = name + 11;
     uint64_t r, ignored;
@@ -434,7 +437,9 @@ static int videoout_dispatch_locked(const char *name, const uint64_t *a, uint64_
     }
     else if (seq(n, "SubmitFlip")) {
         /* (handle, bufferIndex, flipMode, flipArg) */
+        uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP);
         r = vo_flip((int32_t)RDI, (int32_t)RSI, (int64_t)RCX, 0);
+        lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt);
         if (r == VO_OK) (void)vo_gnm_unlocked(name, a, &ignored);      /* hash, live feed, flip event */
     }
     else if (seq(n, "SubmitEopFlip")) {
