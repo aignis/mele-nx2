@@ -1,0 +1,17 @@
+{
+  "t55_cpu_trace.h": "af4355540b0528be5bb06e9f79db94d2b302b2f2e488928c3ea9d061871d1b48",
+  "t609_vulkan_trace.h": "40cf64c46ba3a0636469a83463118118b229f0ebffedb78118cce1ba007b0f57",
+  "t577_progress.h": "4dad91f8282c891bad6077b78ebf7366ca847f8291a07d911d437bdab4a1c94e",
+  "compiler": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+  "compiler_version": [
+    "aarch64-none-elf-g++ (devkitA64) 15.2.0",
+    "Copyright (C) 2025 Free Software Foundation, Inc."
+  ],
+  "fatal_legacy_cases": 36,
+  "publication_stages": 4,
+  "tsan": [
+    "publication",
+    "capacity-links"
+  ],
+  "vulkan": "lavapipe, real event, real timeline, injected CPU fatal; no physical Switch validation"
+}

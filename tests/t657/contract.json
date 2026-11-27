@@ -1,0 +1,73 @@
+{
+  "task": "T657",
+  "base": "1b58e085a721aa9c7db4891fc055b3ee95598f0a",
+  "purpose": "CPU diagnostic61, not a DeviceLost fix or physical Switch validation",
+  "composition": {
+    "branch": "e3/t657-diag61",
+    "apply": "commit on NRO57 base; no audio/resolution/LDS changes",
+    "define": "T577_ENABLE=1 uniformly",
+    "rebuild": [
+      "vk_instance.cpp",
+      "vk_scheduler.cpp",
+      "vk_rasterizer.cpp",
+      "t8_oom_diag.cpp"
+    ],
+    "ABI": "Shared C++ diagnostics headers changed; never mix old/new consumers. Rebuild from one tree and check depfiles. No runtime_info/info/pipeline ABI edits.",
+    "nro_ftp": false
+  },
+  "cpu_lifetimes": {
+    "capacity": 16384,
+    "allocation": "append-only per successful tracked generation, never reused or evicted by bindings",
+    "T657_LIFE_fields": "object,type(words0),generation; words1=size,2=live,3=create_source_ordinal,4=destroy_source_ordinal,5=last_use_source_ordinal,6=last_complete_source_ordinal; queue/domain/last_user/completed are CPU tracking, not GPU progress",
+    "T657_LINKS_words": "all 8 resource-specific link slots, same object/generation; retain pipeline hashes, views, allocations and BDA metadata after noisy ring wrap",
+    "version": "ordinal on LIFE/LINKS is atomic snapshot revision, not source ordinal. Each line individually coherent; an in-flight update may commit after Freeze. Unavailable publication prints T657_GAP.",
+    "last_use": "last recorded use; cross-domain ambiguity retained in fault, no total ordering across queues"
+  },
+  "semantic": {
+    "capacity": 8192,
+    "purpose": "independent rolling commands/submits/dependencies, not bindings",
+    "source_ordinal": "words[11] for Append-derived T657_SEM, printed even if unused words are zero; ordinal is dedicated stream sequence",
+    "guest_dispatch": "annotation words0 joins actual dispatch source ordinal; absent annotation does not prove internal origin if contention occurred",
+    "submit_command_buffer_words": "0=submit index,1=cmd index,2=first CPU source ordinal in recording,3=last recorded command,4=last work,5=pass begin,6=pass end,11=row source ordinal. queue/tick/domain join submit_begin and submit_result, words0 result signed VkResult encoded in hex. Bounds describe CPU recording, not execution.",
+    "wrap": "semantic_overwritten explicitly loses old semantic commands; do not infer absent commands or submit outcomes"
+  },
+  "events": {
+    "capacity": 4096,
+    "scope": "existing ALL_COMMANDS VkEvent in same command buffer after guest dispatch or end of a nonempty render pass. The marker orders preceding commands in that command buffer; it is not an individual instruction/whole-submit completion proof.",
+    "T657_EVENT": "stream/id join existing event; queue,tick,domain,cmd join CPU commands and submits; first/last are CPU source bounds at marker recording, target_work is actual dispatch or last draw; pass_begin/end delimit current/last pass; guest=1 only indicates matched guest annotation; observed=1 is observation of this event only.",
+    "unmarked": "internal dispatch, transfers, barriers, copies and clears receive no new GPU markers. They retain CPU command rows; a later existing event may cover preceding work in its same command buffer, never claim independent completion. Non-last draws share pass scope. Guest dispatches before arming/after saturation are unmarked.",
+    "event_metadata": "atomic CPU event map survives noisy and semantic ring wrap; metadata_fault nonzero means association unavailable. Rows are recording intent, not submission or GPU execution evidence.",
+    "observation": "only existing Poll; no added GPU reads, no prefix inference. published/latest count or id never proves earlier events completed."
+  },
+  "losses": [
+    "contention_lost: any CPU hook may be absent, including life/guest annotation/submit",
+    "table_full: no resource aliasing, preserve unknown",
+    "lifetime_full: history stops for later generations rather than evicting retained generations",
+    "semantic_overwritten: independent rolling history cutoff",
+    "T657_GAP: publication unavailable; do not invent data",
+    "existing T55 incomplete/unavailable/detail_lost/binding_lost/context_lost and T577 capacity/saturation/errors remain meaningful"
+  ],
+  "bounds": {
+    "trace_bytes": 15270048,
+    "all_event_windows_bytes": 8684416,
+    "fatal_batch_bytes": 67108864,
+    "extra_metadata": "existing bindings/contexts reported separately",
+    "fatal": "fixed CPU RAM and fixed formatter stack, atomic published reads, no producer lock wait, heap or Vulkan. Existing fatal I/O/session paths unchanged. Static assertion covers all windows, all lifetime and semantic rows and legacy output.",
+    "producer": "one try-lock, no retry; bounded probes/scans by compile-time capacities; measured synthetic bind-heavy reconstruction: 16404 attempts, 1 forced loss, about 3.7 ms aggregate CPU on this PC. Not physical gameplay overhead validation."
+  },
+  "tests": [
+    "tests/t657/run.py: life reuse after 8 noisy wraps, complete/domain, pass/work/submit/event joins, contention/fatal no heap/Vulkan, lifetime/semantic exhaustion and atomic links under TSan",
+    "tests/t657/run_vulkan.py: real lavapipe fill/copy/barrier, guest and push/internal dispatch, existing event observed, timeline and reserved-session CPU fatal",
+    "tests/t628/run.py: publication stages and TSan",
+    "tests/t628/fatal.py: 36 legacy I/O/fatal cases",
+    "tests/t657/build_switch.py: four consumers from one overlay tree, CI compile commands and depfiles"
+  ],
+  "run87fa548b": {
+    "source": "/home/icasula/e4-ftp-20261127/nro55-run-14bfcc88e32e297442c4a4b992061510-87fa548bf06bed53148d0be90a3abcbb/t8-fatal.log",
+    "raw_total": 10985075,
+    "raw_kept": 2048,
+    "contention_lost": 343789,
+    "observed_event": 2049,
+    "limitation": "old recording cannot be retroactively reconstructed; this change adds evidence to future captures only"
+  }
+}
