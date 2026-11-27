@@ -89,19 +89,29 @@ public:
     }
 
     void OnUnmap(VAddr addr, u64 size) {
-        if (!size) {
+        ++T8::Profile::unmap_bumps;
+        if (!size || size > std::numeric_limits<u64>::max() - addr) {
+            std::scoped_lock lk{pending_unmaps_mutex};
+            pending_unmaps.clear();
+            pending_unmaps.push_back(UnmapRange{0, 0});
+            has_pending_unmaps.store(true, std::memory_order_release);
+            NotifyExternalChange();
             return;
         }
         if (IsOnGpuThread()) {
             ApplyUnmapReset(addr, size);
             return;
         }
-        {
-            std::scoped_lock lk{pending_unmaps_mutex};
+        std::scoped_lock lk{pending_unmaps_mutex};
+        if (pending_unmaps.size() == 256) {
+            // Epoch alone rehashes KNOWN pages but does not invalidate identical remaps.
+            pending_unmaps.clear();
+            pending_unmaps.push_back(UnmapRange{0, 0});
+            NotifyExternalChange();
+        } else {
             pending_unmaps.push_back(UnmapRange{addr, size});
-            has_pending_unmaps.store(true, std::memory_order_release);
         }
-        NotifyExternalChange();
+        has_pending_unmaps.store(true, std::memory_order_release);
     }
 
     void AdvanceGen() {
@@ -123,6 +133,7 @@ public:
 
     void ScanImage(u64 uid, VAddr addr, u64 size) {
         AssertGpuThread("ScanImage");
+        DrainPendingUnmaps();
         const u64 ext = g_ext_epoch.load(std::memory_order_acquire);
         if (ext != last_ext) { last_ext = ext; ++g_gen; t400_scanned_images.clear(); }
         if (!t400_scanned_images.insert(uid).second) return;
@@ -173,6 +184,8 @@ public:
                 continue;
             }
 
+            if (entry.state == PageState::NEVER) ++T8::Profile::pages_never;
+            else ++T8::Profile::pages_known_rehash;
             const u64 h = XXH3_64bits(PageHostPtr(p), PageSize);
             flip_counters.bytes_hashed += PageSize;
             total_counters.bytes_hashed += PageSize;
@@ -344,7 +357,12 @@ private:
             has_pending_unmaps.store(false, std::memory_order_release);
         }
         for (const auto& r : ranges) {
-            ApplyUnmapReset(r.addr, r.size);
+            if (!r.size) {
+                for (auto& table : l1) table.reset();
+                t400_scanned_images.clear();
+            } else {
+                ApplyUnmapReset(r.addr, r.size);
+            }
         }
     }
 

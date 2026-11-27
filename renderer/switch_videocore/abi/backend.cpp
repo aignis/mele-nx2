@@ -505,3 +505,12 @@ extern "C" void lift_vc_shutdown(){
 }
 
 #endif // !T8B_SUBMIT_TEST
+
+// Independent cumulative counters: no change to the shared LiftVcProfile ABI.
+extern "C" void lift_vc_gpu_hash_metrics(uint64_t* values) {
+ values[0]=T8::Profile::gpu_ns.load(std::memory_order_relaxed);
+ values[1]=T8::Profile::gpu_ts_submits.load(std::memory_order_relaxed);
+ values[2]=T8::Profile::unmap_bumps.load(std::memory_order_relaxed);
+ values[3]=T8::Profile::pages_never.load(std::memory_order_relaxed);
+ values[4]=T8::Profile::pages_known_rehash.load(std::memory_order_relaxed);
+}
