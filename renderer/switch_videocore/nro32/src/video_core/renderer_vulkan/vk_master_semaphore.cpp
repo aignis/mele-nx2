@@ -4,6 +4,7 @@
 
 #include <limits>
 #include "video_core/renderer_vulkan/vk_instance.h"
+#include "t514_device_fault.h"
 #include "video_core/renderer_vulkan/vk_master_semaphore.h"
 
 #include "common/assert.h"
@@ -39,6 +40,7 @@ void MasterSemaphore::Refresh() {
     do {
         this_tick = gpu_tick.load(std::memory_order_acquire);
         auto [counter_result, cntr] = instance.GetDevice().getSemaphoreCounterValue(*semaphore);
+        if(counter_result==vk::Result::eErrorDeviceLost) T514::DeviceLost(instance.GetDevice(),instance.GetGraphicsQueue(),"counter");
 #ifdef __SWITCH__
         if(counter_result==vk::Result::eErrorDeviceLost) t33_fatal("vkGetSemaphoreCounterValue",static_cast<int32_t>(counter_result));
 #endif
@@ -65,9 +67,11 @@ vk::Result MasterSemaphore::Wait(u64 tick, u64 timeout_ns) {
     const vk::SemaphoreWaitInfo wait_info{
         .semaphoreCount=1,.pSemaphores=&semaphore.get(),.pValues=&tick};
     const auto result=instance.GetDevice().waitSemaphores(&wait_info,timeout_ns);
+    if(result==vk::Result::eErrorDeviceLost) T514::DeviceLost(instance.GetDevice(),instance.GetGraphicsQueue(),"wait");
 #ifdef __SWITCH__
     if(result==vk::Result::eErrorDeviceLost) { t33_fatal("vkWaitSemaphores",static_cast<int32_t>(result)); ASSERT_MSG(false,"Device lost during wait"); }
 #endif
+    ASSERT_MSG(result!=vk::Result::eErrorDeviceLost,"Device lost during wait");
     if(result==vk::Result::eSuccess) Refresh();
     return result;
 }

@@ -1,5 +1,6 @@
 #pragma once
 #include <algorithm>
+#include "t514_budget.h"
 #include <array>
 #include <cstdint>
 #include <cstdio>
@@ -33,7 +34,7 @@ inline uint64_t Budget() {
                                               : std::min<uint64_t>(heap / 4, 2ull << 30);
         std::fprintf(stderr, "T292_BUDGET heap=%llu soft=%llu vma_limit=%llu gc=%d\n",
                      (unsigned long long)heap, (unsigned long long)budget,
-                     0ull, T292_BUFFER_GC);
+                     (unsigned long long)T514::Limit, T292_BUFFER_GC);
         if (t305_budget_register) t305_budget_register(budget);
         return budget;
     }();

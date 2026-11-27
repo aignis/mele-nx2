@@ -19,6 +19,8 @@
 #include <atomic>
 #include <chrono>
 #include <cstdint>
+#include <functional>
+#include <utility>
 #include <vk_mem_alloc.h>
 #include "t198_prealloc_drain.h"
 #include "t272_stage_diag.h"
@@ -29,6 +31,14 @@
 #define T249_WAIT_NS 500000000ull
 #endif
 namespace T249 {
+// Allocating texture-cache scope supplies a collector that already owns its lock.
+inline thread_local std::function<void()> evict_old;
+inline thread_local bool retiring_old{};
+struct EvictionScope {
+ std::function<void()> previous;
+ explicit EvictionScope(std::function<void()> fn) : previous(std::move(evict_old)) { evict_old=std::move(fn); }
+ ~EvictionScope() { evict_old=std::move(previous); }
+};
 inline std::atomic<uint64_t> epoch_source{1};
 inline thread_local uint64_t epoch = 0;        // current draw-start epoch of this thread
 inline thread_local uint64_t bind_epoch = 0;   // epoch in which vertex state was recorded
@@ -113,6 +123,11 @@ VkResult CreateWithRetry(Scheduler* scheduler, VmaAllocator allocator, uint64_t 
     Stats(allocator, r.allocs_before, r.blocks_before);
     recovering = true;
     young = Epoch();
+    if (evict_old) {
+        retiring_old = true;
+        evict_old();
+        retiring_old = false;
+    }
     r.flushed = bind_epoch != Epoch();
     // Retirements of the current tick become visible only after submission.
     r.target = r.flushed ? r.cpu_before : r.cpu_before - 1;
@@ -126,6 +141,13 @@ VkResult CreateWithRetry(Scheduler* scheduler, VmaAllocator allocator, uint64_t 
     r.wait = r.target ? int32_t(wait(r.target, uint64_t(T249_WAIT_NS))) : VK_SUCCESS;
     r.wait_ns = Now() - wait_start;
     T272::Stage("after_wait","bounded_timeline",uintptr_t(scheduler),r.wait,r.target);
+    if (r.wait == VK_ERROR_DEVICE_LOST) {
+        recovering = false;
+        young = 0;
+        r.retry = r.wait;
+        t249_record(r);
+        return VK_ERROR_DEVICE_LOST;
+    }
     T272::Stage("before_pop","completed_retirements",uintptr_t(scheduler),0,r.target);
     scheduler->PopPendingOperations();
     T272::Stage("after_pop","completed_retirements",uintptr_t(scheduler),0,r.target);
