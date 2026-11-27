@@ -61,7 +61,7 @@ int main(void) {
     assert(lift_audio_diag_poll(&reader, 0, NULL, &c) == -1);
     assert(reader.started == 0);
     assert(lift_audio_diag_poll(&reader, 0, consume, &c) == 1);
-    assert(c.lines == 3 && c.expected_records == 3 && c.ports == 1u && c.reentrant == 1);
+    assert(c.lines == 4 && c.expected_records == 4 && c.ports == 1u && c.reentrant == 1);
     assert(lift_audio_diag_poll(&reader, 0, consume, &c) == 0);
     assert(lift_audio_diag_poll(&reader, 999, consume, &c) == 0);
     c.now_ms = 1000; c.batch = 2; c.ports = 0;
@@ -91,7 +91,7 @@ int main(void) {
     for (unsigned i = 0; i < 2; ++i) assert(!pthread_join(threads[i], NULL));
     assert(!pthread_barrier_destroy(&start));
     assert(calls[0].result + calls[1].result == 1);
-    assert(shared.batch == 1 && concurrent.lines == 4 && concurrent.expected_records == 4);
+    assert(shared.batch == 1 && concurrent.lines == 5 && concurrent.expected_records == 5);
     puts("AUDIO_DIAG_READER_BATCH_CADENCE_REENTRANCY_CONCURRENCY_PASS");
     return 0;
 }

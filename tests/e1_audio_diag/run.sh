@@ -27,3 +27,17 @@ cc -std=gnu11 -O2 -DME1_IO_NO_MAILBOX -I"$root/runtime/switch/source" "$root/run
 if nm -u "$tmp/off" | grep -E 'lift_audio'; then exit 1; fi
 echo AUDIO_OFF_NO_DIAGNOSTIC_LINK_PASS
 bash "$root/tests/e2_audio/audit_switch.sh"
+
+cc -std=c11 -O2 -Wall -Wextra -Werror -pthread -I"$root/runtime/switch/source" "$root/tests/e1_audio_diag/imports.c" "$root/runtime/switch/source/lift_audio_diag.c" "$root/runtime/switch/source/lift_audio_core.c" -o "$tmp/imports"
+"$tmp/imports"
+
+python3 - "$root" <<'PY'
+from pathlib import Path
+import re,sys
+p=Path(sys.argv[1])
+known=set(re.findall(r'\bsce(?:Ajm|Ngs2|Audio3d)\w*',(p/'data/aerolib.csv').read_text()))
+covered=set(re.findall(r'"(sce\w+)"',(p/'runtime/switch/source/lift_audio_imports.inc').read_text()))
+assert known==covered
+assert sum(len(n)+44 for n in known)+200<24576
+print('AUDIO_IMPORT_CATALOGUE_146_AND_MAX_LINE_PASS')
+PY

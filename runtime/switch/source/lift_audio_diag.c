@@ -21,6 +21,29 @@ void lift_audio_diag_state(int v) { STORE(&stats.state,(uint32_t)v); }
 void lift_audio_diag_error(unsigned site,uint32_t rc) {if(rc){STORE(&last_error_pair,((uint64_t)site << 32) | rc);lift_audio_diag_backend(AB_ERRORS,1);}}
 static const char *const names[AUDIO_DIAG_3D]={"sceAudio3dInitialize","sceAudio3dPortOpen","sceAudio3dPortAdvance","sceAudio3dBedWrite","sceAudio3dObjectReserve","sceAudio3dObjectSetAttributes","sceAudio3dObjectUnreserve","sceAudio3dPortPush","sceAudio3dPortGetQueueLevel","sceAudio3dPortClose","sceAudio3dTerminate","other"};
 void lift_audio_diag_3d(const char *name) {unsigned i=0;while(i<AUDIO_DIAG_3D-1 && strcmp(name,names[i]))i++;ADD(&stats.audio3d[i],1);}
+static const char *const import_names[] = { "",
+#include "lift_audio_imports.inc"
+};
+#define IMPORT_COUNT (sizeof import_names / sizeof import_names[0])
+static uint64_t import_hits[IMPORT_COUNT], import_result[IMPORT_COUNT];
+_Static_assert(__atomic_always_lock_free(8, 0), "audio diagnostics require lock-free u64");
+unsigned lift_audio_import_index(const char *name) {
+ if (!name || (strncmp(name,"sceAjm",6) && strncmp(name,"sceNgs2",7) && strncmp(name,"sceAudio3d",10))) return 0;
+ for (unsigned i=1;i<IMPORT_COUNT;i++) if (!strcmp(name,import_names[i])) return i;
+ return 0;
+}
+void lift_audio_import_record(unsigned i,uint64_t result) {
+ if (!i || i>=IMPORT_COUNT) return;
+ STORE(&import_result[i],result);ADD(&import_hits[i],1);
+}
+static void emit_imports(uint64_t ms,uint64_t batch,AudioDiagSink sink,void *context) {
+ /* One bounded line fits every known symbol even at UINT64_MAX counts/results. */
+ char line[AUDIO_DIAG_LINE_BYTES];size_t used=0;uint64_t total=0,hits[IMPORT_COUNT],result[IMPORT_COUNT];unsigned symbols=0;
+ for(unsigned i=1;i<IMPORT_COUNT;i++){hits[i]=LOAD(&import_hits[i]);result[i]=LOAD(&import_result[i]);total+=hits[i];symbols+=hits[i]!=0;}
+ used=(size_t)snprintf(line,sizeof line,"LIFT_AUDIO_IMPORTS schema=1 batch=%"PRIu64" ms=%"PRIu64" total=%"PRIu64" symbols=%u",batch,ms,total,symbols);
+ for(unsigned i=1;i<IMPORT_COUNT;i++)if(hits[i])used+=(size_t)snprintf(line+used,sizeof line-used," %s=%"PRIu64"/0x%016"PRIx64,import_names[i],hits[i],result[i]);
+ sink(context,line);
+}
 void lift_audio_diag_block(unsigned p,const void *input,unsigned frames,unsigned fmt,const int16_t *converted) {
  unsigned channels=lift_audio_channels(fmt),bytes=lift_audio_sample_bytes(fmt);const unsigned char *in=input;
  int nz=0,out_nz=0;
@@ -35,8 +58,8 @@ void lift_audio_diag_snapshot(AudioDiagSnapshot *out) {
  out->state=LOAD(&stats.state);uint64_t pair=LOAD(&last_error_pair);out->last_error=(uint32_t)pair;out->last_error_site=(uint32_t)(pair>>32);
 }
 static void emit_snapshot(uint64_t now_ms,uint64_t batch,AudioDiagSink sink,void *context) {
- AudioDiagSnapshot v;lift_audio_diag_snapshot(&v);char line[AUDIO_DIAG_LINE_BYTES];
- unsigned records = 1;
+ AudioDiagSnapshot v;lift_audio_diag_snapshot(&v);char line[1024];
+ unsigned records = 2;
  for (unsigned p = 0; p < AUDIO_DIAG_PORTS; ++p) {
      int used = 0;
      for (unsigned k = 0; k < AD_COUNT; ++k) used |= v.port[p].count[k] != 0;
@@ -44,6 +67,7 @@ static void emit_snapshot(uint64_t now_ms,uint64_t batch,AudioDiagSink sink,void
  }
  for (unsigned k = 0; k < AUDIO_DIAG_3D; ++k) records += v.audio3d[k] != 0;
  snprintf(line,sizeof line,"LIFT_AUDIO_STATS schema=1 batch=%"PRIu64" ms=%"PRIu64" records=%u state=%d err=0x%x site=%u underrun=%"PRIu64" rebuffer=%"PRIu64" resume=%"PRIu64" pop_frames=%"PRIu64" zero_frames=%"PRIu64" initial_zero=%"PRIu64" append=%"PRIu64" append_nz=%"PRIu64" release=%"PRIu64" errors=%"PRIu64,batch,now_ms,records,(int32_t)v.state,v.last_error,v.last_error_site,v.backend[AB_UNDERRUN],v.backend[AB_REBUFFER],v.backend[AB_RESUME],v.backend[AB_POP_FRAMES],v.backend[AB_ZERO_FRAMES],v.backend[AB_INITIAL_ZERO_FRAMES],v.backend[AB_APPEND],v.backend[AB_APPEND_NONZERO],v.backend[AB_RELEASE],v.backend[AB_ERRORS]);sink(context,line);
+ emit_imports(now_ms,batch,sink,context);
  for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++) {AudioDiagPort *a=&v.port[p];uint64_t *c=a->count;int used=0;for(unsigned k=0;k<AD_COUNT;k++)used|=c[k]!=0;if(!used)continue;
  snprintf(line,sizeof line,"LIFT_AUDIO_PORT schema=1 batch=%"PRIu64" ms=%"PRIu64" slot=%u fmt=%u hz=%u len=%u open=%"PRIu64" fallback=%"PRIu64" out=%"PRIu64" outs=%"PRIu64" drain=%"PRIu64" offered=%"PRIu64" accepted=%"PRIu64" drop_fmt=%"PRIu64" drop_hz=%"PRIu64" drop_len=%"PRIu64" drop_ptr=%"PRIu64" drop_backend=%"PRIu64" errors=%"PRIu64" blocks=%"PRIu64" input_nz=%"PRIu64" pcm_nz=%"PRIu64,batch,now_ms,p,a->format,a->frequency,a->frames,c[AD_OPEN],c[AD_OPEN_FALLBACK],c[AD_OUTPUT],c[AD_OUTPUTS],c[AD_DRAIN],c[AD_OFFERED],c[AD_ACCEPTED],c[AD_DROP_FORMAT],c[AD_DROP_FREQ],c[AD_DROP_LEN],c[AD_DROP_PTR],c[AD_DROP_BACKEND],c[AD_ERRORS],c[AD_BLOCKS],c[AD_INPUT_NONZERO],c[AD_CONVERTED_NONZERO]);sink(context,line);
  }

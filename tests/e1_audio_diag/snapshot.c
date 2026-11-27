@@ -16,10 +16,10 @@ int main(void){pthread_t t[4];
  for(unsigned i=0;i<100;i++){AudioDiagSnapshot s;lift_audio_diag_snapshot(&s);assert(s.port[2].count[AD_OUTPUT]<=80000);}
  for(unsigned i=0;i<4;i++){assert(!pthread_join(t[i],NULL));}
  AudioDiagSnapshot s;lift_audio_diag_snapshot(&s);assert(s.port[2].count[AD_OUTPUT]==80000);
- lift_audio_diag_emit(0,NULL,&lines);assert(lines==0);lift_audio_diag_emit(0,sink,&lines);assert(lines==2);unsigned before=lines;
- lift_audio_diag_emit(999,sink,&lines);assert(lines==before);lift_audio_diag_emit(1000,sink,&lines);assert(lines==before+2);lift_audio_diag_emit(12,sink,&lines);assert(lines==before+2);
+ lift_audio_diag_emit(0,NULL,&lines);assert(lines==0);lift_audio_diag_emit(0,sink,&lines);assert(lines==3);unsigned before=lines;
+ lift_audio_diag_emit(999,sink,&lines);assert(lines==before);lift_audio_diag_emit(1000,sink,&lines);assert(lines==before+3);lift_audio_diag_emit(12,sink,&lines);assert(lines==before+3);
  float invalid=0.0f/0.0f;int16_t silent[2]={0};lift_audio_diag_block(0,&invalid,1,3,silent);lift_audio_diag_snapshot(&s);assert(s.port[0].count[AD_INPUT_NONZERO]==1 && s.port[0].count[AD_CONVERTED_NONZERO]==0);
  for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++)for(unsigned k=0;k<AD_COUNT;k++) {AudioDiagSnapshot v;lift_audio_diag_snapshot(&v);lift_audio_diag_add(p,(enum AudioDiagCounter)k,UINT64_MAX-v.port[p].count[k]);}
  for(unsigned k=0;k<AB_COUNT;k++)lift_audio_diag_backend((enum AudioDiagBackend)k,UINT64_MAX);
- maximal=1;lift_audio_diag_emit(2000,sink,&lines);assert(lines<=3*(1+AUDIO_DIAG_PORTS+AUDIO_DIAG_3D));
+ maximal=1;lift_audio_diag_emit(2000,sink,&lines);assert(lines<=3*(2+AUDIO_DIAG_PORTS+AUDIO_DIAG_3D));
  puts("AUDIO_DIAG_SNAPSHOT_ATOMICS_PACING_BOUNDS_PASS");}

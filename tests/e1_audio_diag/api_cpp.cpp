@@ -17,9 +17,9 @@ int main() {
     AudioDiagReader reader{};
     SinkContext ctx{"shared-build/shared-session", {}, 0};
     assert(lift_audio_diag_poll(&reader, 7, existing_sink_adapter, &ctx) == 1);
-    assert(ctx.lines == 1 && std::strstr(ctx.last, "schema=1 batch=1 ms=7"));
+    assert(ctx.lines == 2 && std::strstr(ctx.last, "schema=1 batch=1 ms=7"));
     assert(lift_audio_diag_poll(&reader, 7, existing_sink_adapter, &ctx) == 0);
     assert(lift_audio_diag_poll(&reader, 1007, existing_sink_adapter, &ctx) == 1);
-    assert(ctx.lines == 2 && std::strstr(ctx.last, "schema=1 batch=2 ms=1007"));
+    assert(ctx.lines == 4 && std::strstr(ctx.last, "schema=1 batch=2 ms=1007"));
     std::puts("AUDIO_DIAG_C_CPP_READER_SINK_ABI_PASS");
 }

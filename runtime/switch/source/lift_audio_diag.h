@@ -25,6 +25,10 @@ void lift_audio_diag_backend(enum AudioDiagBackend key,uint64_t n);
 void lift_audio_diag_state(int state);
 void lift_audio_diag_error(unsigned site,uint32_t rc);
 void lift_audio_diag_3d(const char *name);
+/* Resolution only; cached index makes recording two relaxed atomic operations.
+ * Return values are observed verbatim; no guest state is changed. */
+unsigned lift_audio_import_index(const char *name);
+void lift_audio_import_record(unsigned index, uint64_t result);
 void lift_audio_diag_block(unsigned port,const void *input,unsigned frames,unsigned format,const int16_t *converted);
 void lift_audio_diag_snapshot(AudioDiagSnapshot *out);
 /* Consumer-owned, zero-initialized cursor. Do not copy/reset while in use.
@@ -33,8 +37,8 @@ void lift_audio_diag_snapshot(AudioDiagSnapshot *out);
 typedef struct { uint64_t last_ms, batch; unsigned busy, started; } AudioDiagReader;
 #define AUDIO_DIAG_SCHEMA 1u
 #define AUDIO_DIAG_PERIOD_MS 1000u
-#define AUDIO_DIAG_LINE_BYTES 1024u
-#define AUDIO_DIAG_MAX_LINES (1u + AUDIO_DIAG_PORTS + AUDIO_DIAG_3D)
+#define AUDIO_DIAG_LINE_BYTES 24576u
+#define AUDIO_DIAG_MAX_LINES (2u + AUDIO_DIAG_PORTS + AUDIO_DIAG_3D)
 typedef void (*AudioDiagSink)(void *context,const char *line);
 /* Returns 1 for one emitted batch, 0 for not due/busy/backward clock, -1 for
  * invalid arguments. Null sink does not consume the cadence. Caller supplies
