@@ -1,0 +1,6 @@
+== /home/icasula/e3-t462-color-clean/libshadps4_videocore_sw2.a ==
+  PASS  ar-abi-mtime  no 1970/rebuilt mtime mix under shader_recompiler/renderer_vulkan (zero=0 nonzero=80)
+  PASS  abi-sentinels  identical ABI sentinels ['runtime_info_abi_sentinel'] across export, spirv_emit_context, vk_graphics_pipeline, vk_pipeline_cache
+  PASS  mrt-remap-export  ExportRenderTarget applies mrt_remap (indexed_ldrb=False cb_b4=True dsb_249=True bounds_8=True)
+
+RESULT: PASS

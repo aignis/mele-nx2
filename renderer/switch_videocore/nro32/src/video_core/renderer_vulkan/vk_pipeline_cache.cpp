@@ -1603,3 +1603,11 @@ std::optional<std::vector<u32>> PipelineCache::GetShaderPatch(u64 hash, Shader::
 } // namespace Vulkan
 
 #endif
+
+#include <cstddef>
+#include "shader_recompiler/runtime_info.h"
+extern "C" {
+extern const unsigned long long t462_abi_pipeline_cache[] = {offsetof(Shader::FragmentRuntimeInfo, color_buffers), sizeof(Shader::RuntimeInfo)};
+}
+
+extern "C" const unsigned long long runtime_info_abi_sentinel[2] __attribute__((weak, alias("t462_abi_pipeline_cache")));
