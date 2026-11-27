@@ -8,6 +8,7 @@
 #ifdef __SWITCH__
 #define u128 nx_u128
 #include <switch.h>
+#include "lift_2c0.h"
 #undef u128
 #endif
 namespace T8::Profile {
@@ -19,6 +20,7 @@ inline uint64_t Now() {
 #endif
 }
 inline std::atomic<uint64_t> scan{},upload{},finish{},cp{};
+inline std::atomic<uint64_t> cp_pm4_ns{}, cp_t351_flush_ns{}, cp_upload_ns{}, cp_detile_ns{}, cp_stencil_ns{}, cp_submit_ns{};
 inline std::atomic<uint64_t> gpu_ns{}, gpu_ts_submits{}, unmap_bumps{}, pages_never{}, pages_known_rehash{};
 // Cumulative counters. Finish scopes are thread-local, never cross asynchronous callbacks.
 enum class FinishSite { Other, Eop, Relmem, Buffer, Image, Present };
@@ -72,4 +74,15 @@ public:
 };
 inline Snapshots snapshots;
 struct Scope {std::atomic<uint64_t>& sum;uint64_t start=Now();~Scope(){sum.fetch_add(Now()-start,std::memory_order_relaxed);}};
+struct CpScope {
+ std::atomic<uint64_t>& sum; bool active; uint64_t start;
+ explicit CpScope(std::atomic<uint64_t>& value):sum(value),active(
+#ifdef __SWITCH__
+  threadGetSelf() && threadGetSelf()->handle && threadGetSelf()->handle == lift_2c0_role_handle(LIFT_2C0_CP)
+#else
+  true
+#endif
+ ),start(active ? Now() : 0) {}
+ ~CpScope(){if(active)sum.fetch_add(Now()-start,std::memory_order_relaxed);}
+};
 }

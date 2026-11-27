@@ -1,4 +1,5 @@
 #include "t487_gpu_passes.h"
+#include "t8_frame_profile.h"
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2024-2026 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -203,6 +204,7 @@ void Rasterizer::EliminateFastClear() {
 }
 
 void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
+    T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
     RENDERER_TRACE;
 
     scheduler.PopPendingOperations();
@@ -257,6 +259,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
 
 void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u32 stride,
                               u32 max_count, VAddr count_address) {
+    T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
     RENDERER_TRACE;
 
     scheduler.PopPendingOperations();
@@ -341,6 +344,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
 }
 
 void Rasterizer::DispatchDirect() {
+    T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
     RENDERER_TRACE;
 
     scheduler.PopPendingOperations();
@@ -374,6 +378,7 @@ void Rasterizer::DispatchDirect() {
 }
 
 void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
+    T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
     RENDERER_TRACE;
 
     scheduler.PopPendingOperations();

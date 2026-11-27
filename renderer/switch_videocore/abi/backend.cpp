@@ -553,3 +553,10 @@ extern "C" void t8_phase0_counters(uint64_t* dst, size_t count) {
  dst[9]=T8::Profile::t450_gpu_dirty_marks.load(std::memory_order_relaxed);
  dst[10]=T8::Profile::stencil_refreshes.load(std::memory_order_relaxed);
 }
+
+extern "C" void t497_cp_counters(uint64_t* dst, size_t count) {
+ if (!dst || count < 6) return;
+ std::atomic<uint64_t>* const counters[] = {&T8::Profile::cp_pm4_ns, &T8::Profile::cp_t351_flush_ns,
+  &T8::Profile::cp_upload_ns, &T8::Profile::cp_detile_ns, &T8::Profile::cp_stencil_ns, &T8::Profile::cp_submit_ns};
+ for (size_t i=0; i<6; ++i) dst[i]=counters[i]->load(std::memory_order_relaxed);
+}

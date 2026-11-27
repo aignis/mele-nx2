@@ -1,6 +1,7 @@
 #pragma once
 #include "t351_host_import_plan.h"
 #include "t376_metrics.h"
+#include "t8_frame_profile.h"
 #include <vk_mem_alloc.h>
 #include <cstdint>
 #include <cstdio>
@@ -58,11 +59,13 @@ inline bool Create(VkPhysicalDevice physical,VkDevice device,void* host,uint64_t
 inline std::vector<Range> pending_ranges;
 inline std::mutex pending_mutex;
 inline bool QueueFlush(uint64_t offset,uint64_t size) {
+ T8::Profile::CpScope timer{T8::Profile::cp_t351_flush_ns};
  if(!size)return true;
  Range r{};if(!AlignRange(offset,size,imported.size,imported.atom,r))return false;
  std::lock_guard lock(pending_mutex);pending_ranges.push_back(r);return true;
 }
 inline bool FlushPending(std::vector<Range>& local) {
+ T8::Profile::CpScope timer{T8::Profile::cp_t351_flush_ns};
  {std::lock_guard lock(pending_mutex);local.swap(pending_ranges);}
  if(local.empty())return true;
  MergeRanges(local);std::vector<VkMappedMemoryRange> ranges;ranges.reserve(local.size());uint64_t bytes=0;
