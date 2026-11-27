@@ -326,9 +326,22 @@ int lift_session_path(char *out,size_t capacity,const char *path){
 int lift_session_emergency_fd(void){return emergency_fd;}
 int lift_session_fatal_write(const char *data,unsigned long size){/* Fatal batches use the preopened emergency descriptor if the primary sink
  * fails (including short writes or fsync). Never retry forever or open a file. */
- if(!data || size>65536)return 0;
- if(raw_record(fatal_fd,data,(size_t)size))return 1;
- return raw_record(emergency_fd,data,(size_t)size);}
+ if(!data || size>3*1024*1024)return 0;
+ /* At most 4096 write calls per sink, including EINTR/short writes. Only the
+  * fatal sink uses this allowance; normal telemetry budgets are unchanged. */
+ int sinks[2]={fatal_fd,emergency_fd};
+ for(unsigned sink=0;sink<2;++sink){
+  int fd=sinks[sink];if(fd<0)continue;
+  size_t left=(size_t)size;const char *cursor=data;
+  for(unsigned tries=0;left && tries<4096;++tries){
+   size_t chunk=left>65536?65536:left;ssize_t n=write(fd,cursor,chunk);
+   if(n<0 && errno==EINTR)continue;if(n<=0 || (size_t)n>chunk)break;
+   cursor+=n;left-=(size_t)n;
+  }
+  if(left)continue;
+  for(unsigned tries=0;tries<16;++tries){if(fsync(fd)==0)return 1;if(errno!=EINTR)break;}
+ }
+ return 0;}
 int lift_session_failure(const char*phase,const char*operation,int64_t result,uint64_t size,int32_t memory_type,uint32_t bits){
  Emergency w={{0},0};em_text(&w,"FAILURE schema=1 build=");em_text(&w,session_build);em_text(&w," run=");em_text(&w,session_run);
  em_text(&w," phase=");em_text(&w,phase);em_text(&w," operation=");em_text(&w,operation);em_text(&w," result_available=");em_uint(&w,result!=INT64_MIN);em_text(&w," result=");em_int(&w,result);

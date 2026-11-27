@@ -125,6 +125,7 @@ extern "C" void t33_submit(uint64_t tick,unsigned drain) {
  t537_draws=t537_dispatches=0;
   memcpy(t33_rows[(seq-1)%512].bink,t33_bink,sizeof t33_bink);
 }
+static std::atomic<int> t628_fatal_write_result{-1};
 extern "C" void t33_fatal(const char* op,int32_t result) {
  // A second fatal caller must not abort the process while the owner is writing.
  // Reentry never waits on itself; other callers have a finite emergency grace.
@@ -149,14 +150,15 @@ extern "C" void t33_fatal(const char* op,int32_t result) {
   count=t33_seq; acount=alloc_seq; memcpy(allocs,allocations,sizeof allocs);
   memcpy(bink,t33_bink,sizeof bink); memcpy(rows,t33_rows,sizeof rows); t33_mutex.unlock();
  }
- // One bounded batch, one durability barrier. No stderr before persistence: it
+ // Full CPU retained window, one bounded batch, one durability barrier. No stderr before persistence: it
  // can block behind the very logger whose assert is terminating another thread.
  // Newest submit, newest allocations, then remaining newest submits. Explicit
  // omission counts distinguish the output budget from ring overwrites.
- static char batch[131072]; size_t used=0;
+ static_assert(T55::Capacity*1024+T577::Queues*1280+192*768+4096 < 3*1024*1024);
+ static char batch[3*1024*1024]; size_t used=0;
  char line[768]; auto emit=[&](int n){if(n>0 && n<(int)sizeof line && used+size_t(n)<=sizeof batch){memcpy(batch+used,line,n);used+=n;}};
  for(const auto& w:T577::windows) if(w.initialized.load(std::memory_order_acquire)) w.Dump([&](const char* text,int n){if(n>0 && used+size_t(n)<=sizeof batch){memcpy(batch+used,text,n);used+=n;}});
- T55::trace.Dump([&](const char* text,int n){if(n>0 && used+size_t(n)<=sizeof batch){memcpy(batch+used,text,n);used+=n;}},64);
+ T55::trace.Dump([&](const char* text,int n){if(n>0 && used+size_t(n)<=sizeof batch){memcpy(batch+used,text,n);used+=n;}});
  const uint64_t ns=count<64?count:64, na=acount<128?acount:128;
  emit(snprintf(line,sizeof line,"T537_DUMP snapshot=%u order=newest_first submit_kept=%llu allocation_kept=%llu submit_omitted=%llu allocation_omitted=%llu\n",unsigned(snapshot),(unsigned long long)ns,(unsigned long long)na,(unsigned long long)(count-ns),(unsigned long long)(acount-na)));
 
@@ -167,7 +169,7 @@ extern "C" void t33_fatal(const char* op,int32_t result) {
  emit(snprintf(line,sizeof line,"T537_ALLOC seq=%llu ns=%llu last_submit_seq=%llu since_submit_ns=%llu size=%llu duration_ns=%llu type=%u result=%d\n",(unsigned long long)a.seq,(unsigned long long)a.ns,(unsigned long long)a.submit,(unsigned long long)a.delta_ns,(unsigned long long)a.size,(unsigned long long)a.duration_ns,a.type,a.result));}
  for(uint64_t j=1;j<ns;++j)submit(count-j);
  emit(snprintf(line,sizeof line,"T537_DUMP_END submit_latest=%llu allocation_latest=%llu\n",(unsigned long long)count,(unsigned long long)acount));
- (void)lift_session_fatal_write(batch,(unsigned long)used);
+ t628_fatal_write_result.store(lift_session_fatal_write(batch,(unsigned long)used),std::memory_order_release);
  t33_in_dump=false;
  t33_dump_state.store(2,std::memory_order_release);
 }

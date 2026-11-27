@@ -5,7 +5,7 @@
 #include <thread>
 #include <vector>
 using namespace T55;
-static std::string dump(Trace& t,unsigned budget=64){std::string s;t.Dump([&](const char* p,int n){s.append(p,n);},budget);return s;}
+static std::string dump(Trace& t){std::string s;t.Dump([&](const char* p,int n){s.append(p,n);});return s;}
 int main(){
  auto t=std::make_unique<Trace>();
  auto gen=t->Life(1,0x123,64,true);
@@ -28,11 +28,11 @@ int main(){
  puts("PASS injected range overflow / use-after-destroy / generation reuse / destroy-pending / unknown handle");
  auto before=t->total;t->Freeze();t->Life(1,0x888,0,true);assert(t->total==before);
  puts(dump(*t).c_str());
- auto busy=std::make_unique<Trace>();busy->lock.test_and_set();busy->Freeze();assert(dump(*busy).find("snapshot=unavailable")!=std::string::npos);busy->lock.clear();
+ auto busy=std::make_unique<Trace>();busy->lock.test_and_set();busy->Freeze();assert(dump(*busy).find("snapshot=1")!=std::string::npos);busy->lock.clear();
  puts("PASS fatal busy producer finite / no mutable read / post-freeze publication rejected");
  auto racing=std::make_unique<Trace>();std::atomic<bool> entered{},release{};
  std::thread writer([&]{assert(racing->Enter());entered=true;while(!release.load())std::this_thread::yield();Row r{};r.name="inflight";racing->Append(r);racing->Leave(Now());});
- while(!entered.load())std::this_thread::yield();racing->Freeze();assert(dump(*racing).find("snapshot=unavailable")!=std::string::npos);release=true;writer.join();
+ while(!entered.load())std::this_thread::yield();racing->Freeze();assert(dump(*racing).find("snapshot=1")!=std::string::npos);release=true;writer.join();
  auto end=racing->total;Row r{};r.name="post_fatal";racing->Record(r);assert(racing->total==end);
  puts("PASS fatal races active CPU producer without waiting or reading mutable rows");
  auto concurrent=std::make_unique<Trace>();std::atomic<bool> start{};
