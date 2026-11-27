@@ -12,6 +12,8 @@ flags=(-O2 -Wall -Wextra -Werror -mcpu=cortex-a78c+crypto -mtp=soft -fPIE -D__SW
 "$cc" "${flags[@]}" -c "$root/runtime/switch/source/lift_audio_diag.c" -o "$tmp/diag.o"
 "$cc" "${flags[@]}" -DME1_AUDIO -c "$root/runtime/switch/source/lift_audio_session.c" -o "$tmp/audio-session.o"
 "$cc" "${flags[@]}" -DME1_AUDIO -c "$root/runtime/switch/source/lift_session.c" -o "$tmp/session.o"
+/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++ "${flags[@]}" -std=gnu++20 -fno-exceptions -DME1_AUDIO -MD -MP -c "$root/runtime/switch/source/lift_audio3d.cpp" -o "$tmp/audio3d.o"
+"$cc" "${flags[@]}" -DME1_AUDIO -c "$root/tests/t55_audio/console_probe.c" -o "$tmp/probe.o"
 for obj in "$tmp"/*.o; do
  "$objdump" -d "$obj" > "$obj.dump"
  if grep -Eiq '\b(axflag|xaflag|cntvct_el0|gcspr_el0|tpidr2_el0|tpidr_el0)\b' "$obj.dump"; then echo "forbidden instruction: $obj" >&2; exit 1; fi

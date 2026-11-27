@@ -15,7 +15,7 @@ enum AudioDiagCounter { AD_OPEN, AD_OPEN_FALLBACK, AD_OUTPUT, AD_OUTPUTS, AD_DRA
  AD_DROP_BACKEND, AD_ERRORS, AD_BLOCKS, AD_INPUT_NONZERO, AD_CONVERTED_NONZERO, AD_INIT, AD_CLOSE, AD_SETVOLUME, AD_COUNT };
 enum AudioDiagBackend { AB_UNDERRUN, AB_REBUFFER, AB_RESUME, AB_POP_FRAMES,
  AB_ZERO_FRAMES, AB_INITIAL_ZERO_FRAMES, AB_APPEND, AB_APPEND_NONZERO, AB_RELEASE,
- AB_ERRORS, AB_COUNT };
+ AB_ERRORS, AB_DEVICE_SAMPLES, AB_DEVICE_PCM_SAMPLES, AB_COUNT };
 typedef struct { uint64_t count[AD_COUNT]; uint32_t format, frequency, frames; } AudioDiagPort;
 typedef struct { AudioDiagPort port[AUDIO_DIAG_PORTS]; uint64_t backend[AB_COUNT];
  uint64_t audio3d[AUDIO_DIAG_3D]; uint32_t state, last_error, last_error_site; } AudioDiagSnapshot;
