@@ -17,6 +17,7 @@
 #include "sdl_window.h"
 #include "video_core/renderer_vulkan/liverpool_to_vk.h"
 #include "video_core/renderer_vulkan/vk_instance.h"
+#include "t514_device_fault.h"
 #include "video_core/renderer_vulkan/vk_platform.h"
 
 #include <vk_mem_alloc.h>
@@ -236,7 +237,7 @@ bool Instance::CreateDevice() {
         return false;
     }
 
-    boost::container::static_vector<const char*, 32> enabled_extensions;
+    boost::container::static_vector<const char*, 64> enabled_extensions;
     const auto add_extension = [&](std::string_view extension) -> bool {
         const auto result =
             std::find_if(available_extensions.begin(), available_extensions.end(),
@@ -271,6 +272,18 @@ bool Instance::CreateDevice() {
     ASSERT_MSG(robustness2_features.nullDescriptor,
                "Required Vulkan feature unavailable: nullDescriptor");
 
+    // Optional fault reporting: feature support is independent of extension presence.
+    T514::fault_enabled = false;
+    VkPhysicalDeviceFaultFeaturesEXT fault{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FAULT_FEATURES_EXT};
+    if (add_extension(VK_EXT_DEVICE_FAULT_EXTENSION_NAME)) {
+        VkPhysicalDeviceFeatures2 query{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
+        query.pNext = &fault;
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkGetPhysicalDeviceFeatures2(physical_device, &query);
+        T514::fault_enabled = fault.deviceFault;
+        if (!fault.deviceFault) enabled_extensions.pop_back();
+        fault.deviceFaultVendorBinary = VK_FALSE;
+    }
+    T514::checkpoints_enabled = add_extension(VK_NV_DEVICE_DIAGNOSTIC_CHECKPOINTS_EXTENSION_NAME);
     // Optional
 #if ME1_HOST_IMPORT_BUFFERS
     T351::enabled=add_extension(VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME);
@@ -568,6 +581,10 @@ bool Instance::CreateDevice() {
     #ifdef __SWITCH__
     (void)lift_session_phase("vk_instance","createDeviceUnique");
     #endif
+    if (T514::fault_enabled) {
+        fault.pNext = const_cast<void*>(device_chain.get().pNext);
+        device_chain.get().pNext = &fault;
+    }
     auto [device_result, dev] = physical_device.createDeviceUnique(device_chain.get());
     if (device_result != vk::Result::eSuccess) {
         LOG_CRITICAL(Render_Vulkan, "Failed to create device: {}", vk::to_string(device_result));
@@ -852,6 +869,7 @@ vk::Format Instance::GetSupportedFormat(const vk::Format format,
 #include "sdl_window.h"
 #include "video_core/renderer_vulkan/liverpool_to_vk.h"
 #include "video_core/renderer_vulkan/vk_instance.h"
+#include "t514_device_fault.h"
 #include "video_core/renderer_vulkan/vk_platform.h"
 
 #include <vk_mem_alloc.h>
@@ -1068,7 +1086,7 @@ bool Instance::CreateDevice() {
         return false;
     }
 
-    boost::container::static_vector<const char*, 32> enabled_extensions;
+    boost::container::static_vector<const char*, 64> enabled_extensions;
     const auto add_extension = [&](std::string_view extension) -> bool {
         const auto result =
             std::find_if(available_extensions.begin(), available_extensions.end(),
@@ -1103,6 +1121,18 @@ bool Instance::CreateDevice() {
     ASSERT_MSG(robustness2_features.nullDescriptor,
                "Required Vulkan feature unavailable: nullDescriptor");
 
+    // Optional fault reporting: feature support is independent of extension presence.
+    T514::fault_enabled = false;
+    VkPhysicalDeviceFaultFeaturesEXT fault{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FAULT_FEATURES_EXT};
+    if (add_extension(VK_EXT_DEVICE_FAULT_EXTENSION_NAME)) {
+        VkPhysicalDeviceFeatures2 query{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2};
+        query.pNext = &fault;
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkGetPhysicalDeviceFeatures2(physical_device, &query);
+        T514::fault_enabled = fault.deviceFault;
+        if (!fault.deviceFault) enabled_extensions.pop_back();
+        fault.deviceFaultVendorBinary = VK_FALSE;
+    }
+    T514::checkpoints_enabled = add_extension(VK_NV_DEVICE_DIAGNOSTIC_CHECKPOINTS_EXTENSION_NAME);
     // Optional
 #if ME1_HOST_IMPORT_BUFFERS
     T351::enabled=add_extension(VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME);
@@ -1400,6 +1430,10 @@ bool Instance::CreateDevice() {
     #ifdef __SWITCH__
     (void)lift_session_phase("vk_instance","createDeviceUnique");
     #endif
+    if (T514::fault_enabled) {
+        fault.pNext = const_cast<void*>(device_chain.get().pNext);
+        device_chain.get().pNext = &fault;
+    }
     auto [device_result, dev] = physical_device.createDeviceUnique(device_chain.get());
     if (device_result != vk::Result::eSuccess) {
         LOG_CRITICAL(Render_Vulkan, "Failed to create device: {}", vk::to_string(device_result));

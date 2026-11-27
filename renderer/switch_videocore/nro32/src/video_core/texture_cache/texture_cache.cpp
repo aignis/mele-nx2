@@ -55,9 +55,9 @@ TextureCache::TextureCache(const Vulkan::Instance& instance_, Vulkan::Scheduler&
     critical_gc_samplers = max_samplers * 15 / 16;
 
 #ifdef __SWITCH__
-    trigger_gc_memory = 2600ULL * 1024 * 1024;
-    pressure_gc_memory = 2850ULL * 1024 * 1024;
-    critical_gc_memory = 3100ULL * 1024 * 1024;
+    trigger_gc_memory = 1900ULL * 1024 * 1024;
+    pressure_gc_memory = 2050ULL * 1024 * 1024;
+    critical_gc_memory = 2200ULL * 1024 * 1024;
 #else
     trigger_gc_memory = T292_BUDGET_MIB ? T292::Budget()/2 : T32::Trigger;
     pressure_gc_memory = T292_BUDGET_MIB ? T292::Budget()*7/10 : T32::Pressure;
@@ -583,6 +583,21 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
     }
     // Create and register a new image
     if (!image_id) {
+        // Only old, clean images are discardable. Keep every overlap candidate and
+        // anything used by this command buffer; current draw descriptors remain valid.
+        T249::EvictionScope recovery{[&] {
+            size_t remaining = 64;
+            lru_cache.ForEachItemBelow(gc_tick, [&](ImageId old_id) {
+                if (!remaining) return true;
+                auto& old = slot_images[old_id];
+                if (old.tick_accessed_last >= scheduler.CurrentTick() || old.SafeToDownload() ||
+                    True(old.flags & ImageFlagBits::GpuModified) ||
+                    std::find(image_ids.begin(), image_ids.end(), old_id) != image_ids.end()) return false;
+                --remaining;
+                FreeImage(old_id);
+                return false;
+            });
+        }};
         image_id = slot_images.insert(instance, scheduler, blit_helper, slot_image_views, info);
         RegisterImage(image_id);
     }
@@ -740,20 +755,16 @@ void TextureCache::RefreshImage(Image& image) {
         }
         T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
         scheduler.EndRendering();
-        T487::BeginCategory(scheduler, T487::Category::Stencil);
+        T487::BeginCategory(scheduler, T487::Category::StencilFlush);
         const auto [source, source_offset] =
-            buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);
+            buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size,
+                False(image.flags & (ImageFlagBits::CpuDirty | ImageFlagBits::MaybeCpuDirty)));
         if (auto barrier = source->GetBarrier(vk::AccessFlagBits2::eTransferRead,
                                               vk::PipelineStageFlagBits2::eTransfer)) {
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{
                 .bufferMemoryBarrierCount = 1, .pBufferMemoryBarriers = &*barrier});
         }
-#if ME1_HOST_IMPORT_BUFFERS
-        if (source->Handle() == vk::Buffer{T351::imported.buffer}) {
-            ASSERT_MSG(T351::QueueFlush(source_offset, image.info.guest_size),
-                       "host stencil flush failed");
-        }
-#endif
+        // ObtainBufferForImage performs host cache maintenance for CPU writes.
         ImageInfo stencil_info = depth.info;
         stencil_info.guest_address = image.info.guest_address;
         stencil_info.guest_size = image.info.guest_size;
@@ -761,9 +772,11 @@ void TextureCache::RefreshImage(Image& image) {
         stencil_info.pixel_format = vk::Format::eR8Uint;
         stencil_info.mips_layout[0].size = image.info.guest_size;
         stencil_info.mips_layout[0].offset = 0;
+        T487::EndCategory(scheduler);
         const auto [buffer, offset] =
             [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
-            return tile_manager.DetileImage(source->Handle(), source_offset, stencil_info); }();
+            return tile_manager.DetileImage(source->Handle(), source_offset, stencil_info, true); }();
+        T487::BeginCategory(scheduler, T487::Category::StencilCopy);
         const vk::BufferMemoryBarrier2 barrier{
             .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
             .srcAccessMask = vk::AccessFlagBits2::eMemoryWrite,
@@ -1128,6 +1141,7 @@ void TextureCache::GarbageCollectImages() {
         --num_deletions;
         ++T31::evicted;
         FreeImage(image_id);
+        total_used_memory = T292::BlockBytes(instance.GetAllocator());
         if (total_used_memory < T8::Diag::GcThreshold(critical_gc_memory)) {
             if (aggresive) {
                 num_deletions >>= 2;
@@ -1241,7 +1255,7 @@ void TextureCache::DeleteImage(ImageId image_id) {
         slot_images.erase(image_id);
     };
     // T249: current-draw image views may still be bound; keep them past M1.
-    scheduler.DeferOperation([this, reclaim, epoch = T249::Epoch()]() mutable {
+    scheduler.DeferOperation([this, reclaim, epoch = T249::retiring_old ? 0 : T249::Epoch()]() mutable {
         if (T249::KeepYoung(epoch)) {
             ++T249::kept_young;
             scheduler.DeferOperation(std::move(reclaim));
@@ -1979,20 +1993,16 @@ void TextureCache::RefreshImage(Image& image) {
         }
         T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
         scheduler.EndRendering();
-        T487::BeginCategory(scheduler, T487::Category::Stencil);
+        T487::BeginCategory(scheduler, T487::Category::StencilFlush);
         const auto [source, source_offset] =
-            buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);
+            buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size,
+                False(image.flags & (ImageFlagBits::CpuDirty | ImageFlagBits::MaybeCpuDirty)));
         if (auto barrier = source->GetBarrier(vk::AccessFlagBits2::eTransferRead,
                                               vk::PipelineStageFlagBits2::eTransfer)) {
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{
                 .bufferMemoryBarrierCount = 1, .pBufferMemoryBarriers = &*barrier});
         }
-#if ME1_HOST_IMPORT_BUFFERS
-        if (source->Handle() == vk::Buffer{T351::imported.buffer}) {
-            ASSERT_MSG(T351::QueueFlush(source_offset, image.info.guest_size),
-                       "host stencil flush failed");
-        }
-#endif
+        // ObtainBufferForImage performs host cache maintenance for CPU writes.
         ImageInfo stencil_info = depth.info;
         stencil_info.guest_address = image.info.guest_address;
         stencil_info.guest_size = image.info.guest_size;
@@ -2000,9 +2010,11 @@ void TextureCache::RefreshImage(Image& image) {
         stencil_info.pixel_format = vk::Format::eR8Uint;
         stencil_info.mips_layout[0].size = image.info.guest_size;
         stencil_info.mips_layout[0].offset = 0;
+        T487::EndCategory(scheduler);
         const auto [buffer, offset] =
             [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
-            return tile_manager.DetileImage(source->Handle(), source_offset, stencil_info); }();
+            return tile_manager.DetileImage(source->Handle(), source_offset, stencil_info, true); }();
+        T487::BeginCategory(scheduler, T487::Category::StencilCopy);
         const vk::BufferMemoryBarrier2 barrier{
             .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
             .srcAccessMask = vk::AccessFlagBits2::eMemoryWrite,

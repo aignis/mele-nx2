@@ -15,6 +15,7 @@ extern "C" void t33_fatal(const char*,int32_t);
 #include "common/thread.h"
 
 #include "video_core/renderer_vulkan/vk_instance.h"
+#include "t514_device_fault.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #if ME1_HOST_IMPORT_BUFFERS
 #include "t351_host_import.h"
@@ -54,7 +55,7 @@ void Draw(uint64_t hash){
 void BeginCompute(Vulkan::Scheduler& s,uint64_t hash,int lds){if(Active())capture.compute=Begin(s,true,hash,lds);}
 void EndCompute(Vulkan::Scheduler& s){if(Active()){End(s,capture.compute);capture.compute=-1;}}
 void BeginCategory(Vulkan::Scheduler& s,Category category){
- if(!Active() || capture.transfer>=0 || (category!=Category::UploadDetile && category!=Category::Stencil))return;
+ if(!Active() || capture.transfer>=0 || (category!=Category::UploadDetile && category!=Category::Stencil && category!=Category::StencilFlush && category!=Category::StencilDetile && category!=Category::StencilCopy))return;
  capture.transfer=Begin(s,false,0,0);
  if(capture.transfer>=0)capture.passes[capture.transfer].category=category;
 }
@@ -358,6 +359,7 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 
     EndRendering();
     EndTimestamp(this, signal_value);
+    T514::Checkpoint(current_cmdbuf);
     Check(current_cmdbuf.end());
 
     const vk::Semaphore timeline = master_semaphore.Handle();
@@ -398,7 +400,11 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     if (submit_result == vk::Result::eSuccess) T351::Submitted();
     else T351::SubmitFailed(flushed_ranges);
 #endif
+    if (submit_result == vk::Result::eErrorDeviceLost) T514::DeviceLost(instance.GetDevice(), instance.GetGraphicsQueue(), "submit");
     if (submit_result == vk::Result::eErrorDeviceLost) t33_fatal("vkQueueSubmit",static_cast<int32_t>(submit_result));
+#ifndef __SWITCH__
+    if (submit_result == vk::Result::eErrorDeviceLost) T514::DeviceLost(instance.GetDevice(), instance.GetGraphicsQueue(), "submit");
+#endif
     ASSERT_MSG(submit_result != vk::Result::eErrorDeviceLost, "Device lost during submit");
 
     { T272::Caller refresh_caller{"Scheduler::SubmitExecution"}; master_semaphore.Refresh(); }
@@ -607,6 +613,7 @@ namespace T487 { void BeginCategory(Vulkan::Scheduler&, Category) {} void EndCat
 #include "common/thread.h"
 #include "imgui/renderer/texture_manager.h"
 #include "video_core/renderer_vulkan/vk_instance.h"
+#include "t514_device_fault.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #if ME1_HOST_IMPORT_BUFFERS
 #include "t351_host_import.h"
@@ -859,6 +866,7 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 
     EndRendering();
     EndTimestamp(this, signal_value);
+    T514::Checkpoint(current_cmdbuf);
     Check(current_cmdbuf.end());
 
     const vk::Semaphore timeline = master_semaphore.Handle();
@@ -896,6 +904,9 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 #if ME1_HOST_IMPORT_BUFFERS
     if (submit_result == vk::Result::eSuccess) T351::Submitted();
     else T351::SubmitFailed(flushed_ranges);
+#endif
+#ifndef __SWITCH__
+    if (submit_result == vk::Result::eErrorDeviceLost) T514::DeviceLost(instance.GetDevice(), instance.GetGraphicsQueue(), "submit");
 #endif
     ASSERT_MSG(submit_result != vk::Result::eErrorDeviceLost, "Device lost during submit");
 

@@ -2,7 +2,7 @@ import argparse,json,hashlib,subprocess,shutil
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--gc',choices=['0','1'],default='1');p.add_argument('--budget-mib',choices=['0','2816','3072'],default='0');a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False)
 r=Path(__file__).resolve().parents[1];base=Path('/home/icasula/e2-t272-nro27/out/t272/library-final');manifest=json.loads((base/'manifest.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();assert sha(base/'libshadps4_videocore_sw2.a')=='d17cba6b9ccb312c9c94efa9d3229c3f99d88f759cc6a59a6308c27808edb2bb'
-rels=['renderer_vulkan/vk_pipeline_cache.cpp','renderer_vulkan/vk_master_semaphore.cpp','renderer_vulkan/vk_scheduler.cpp','buffer_cache/buffer.cpp','buffer_cache/buffer_cache.cpp','renderer_vulkan/vk_instance.cpp','texture_cache/texture_cache.cpp']
+rels=['texture_cache/image.cpp','renderer_vulkan/vk_pipeline_cache.cpp','renderer_vulkan/vk_master_semaphore.cpp','renderer_vulkan/vk_scheduler.cpp','buffer_cache/buffer.cpp','buffer_cache/buffer_cache.cpp','renderer_vulkan/vk_instance.cpp','texture_cache/texture_cache.cpp']
 shutil.copytree(r/'renderer/switch_videocore/nro32',a.output/'overlay')
 receipts=[];objects=[]
 flags=manifest['objects'][0]['command'];flags=flags[1:flags.index('-c')];flags=['-I'+str(r/'runtime/switch/source'),'-I'+str(r/'renderer/switch_videocore/diagnostics'),*flags]

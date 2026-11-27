@@ -6,6 +6,7 @@
 // timeline semaphore, VMA heap limit and vkFreeMemory interception.
 #define VMA_IMPLEMENTATION
 #include <vk_mem_alloc.h>
+#include "t292_budget.h"
 #include "t249_oom_retry.h"
 #include "t196_buffer_diag.h"
 #include "lift_session.h"
@@ -20,6 +21,7 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
+extern "C" { std::atomic<unsigned long long> t419_eop_finishes{}; }
 using u64 = uint64_t;
 constexpr u64 MiB = 1024 * 1024;
 #define CHECK(x) do { if (!(x)) { fprintf(stderr, "CHECK %s:%d %s\n", __FILE__, __LINE__, #x); std::abort(); } } while (0)
