@@ -4,6 +4,7 @@ from pathlib import Path
 import os
 import sys
 import tempfile
+import subprocess
 import threading
 import unittest
 
@@ -18,6 +19,14 @@ class NativeWindowsTests(unittest.TestCase):
             timer=threading.Timer(.4,job.cancel.set);timer.start()
             with self.assertRaises(m.Cancelled):job.run([sys.executable,'-c','import time;time.sleep(30)'],d)
             timer.join()
+    def test_cancel_wsl_backend(self):
+        with tempfile.TemporaryDirectory() as d:
+            job=m.Job(lambda _:None);job.stage=Path(d)
+            linux=subprocess.check_output(['wsl','-d','Ubuntu','--','wslpath','-a',Path(d).as_posix()],text=True).strip()
+            code='import time,sys;from pathlib import Path;f=Path(sys.argv[1]);\nwhile not f.exists():time.sleep(.05)'
+            timer=threading.Timer(.5,job.cancel.set);timer.start()
+            with self.assertRaises(m.Cancelled):job.run(['wsl','-d','Ubuntu','--','python3','-c',code,linux+'/cancel.request'],Path(__file__).parents[1])
+            timer.join();self.assertTrue((Path(d)/'cancel.request').exists())
     def test_native_failure(self):
         with tempfile.TemporaryDirectory() as d:
             job=m.Job(lambda _:None);job.stage=Path(d)

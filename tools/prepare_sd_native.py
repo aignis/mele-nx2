@@ -46,10 +46,15 @@ def relink(job, stage, resources=RESOURCE, receipt=RECEIPT):
     require(not subprocess.check_output(['git','-C',str(ROOT),'diff',seal['source_commit'],'HEAD','--','runtime','renderer'],text=True), 'Runtime distinto de NRO54: receta necesita acreditaci?n nueva')
     bank,identity=identify(job,stage)
     # Build only under /home, never in the mounted dump or a candidate tree.
+    require(shutil.disk_usage('/home/icasula').free>=3*1024**3,'Espacio WSL insuficiente: se requieren 3 GiB para enlace y auditor?a')
+    for tool in ['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++','/opt/devkitpro/tools/bin/elf2nro']:
+        require(Path(tool).is_file(),'Falta dependencia WSL: '+tool)
+    require(shutil.which('make'),'make no disponible en WSL')
     work=Path('/home/icasula')/('t583-link-'+uuid.uuid4().hex);work.mkdir()
     job.say('WSL build aislado: '+str(work));src=work/'src';src.mkdir()
     archive=work/'source.tar'
-    job.run(['git','-C',str(ROOT),'archive','--format=tar','--output',archive,'HEAD'],ROOT)
+    revision=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
+    job.run(['git','-C',str(ROOT),'archive','--format=tar','--output',archive,revision],ROOT)
     with tarfile.open(archive) as tar:tar.extractall(src,filter='data')
     r=Path(resources)
     for name in ['out/lift-gen','out/pd3-gen','out/codex-imports/final']:
@@ -89,7 +94,7 @@ def relink(job, stage, resources=RESOURCE, receipt=RECEIPT):
       'checks':['check_nro','run-link','ISA','B1 QEMU seed 101'],
       'qemu_scope':'Retained sealed CPU/runtime bank; regenerated filelist checked at link, physical GPU not tested',
       'preparer_sha256':job.digest(Path(__file__)),
-      'source_commit':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()}
+      'source_commit':revision}
     (stage/'linked.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 
