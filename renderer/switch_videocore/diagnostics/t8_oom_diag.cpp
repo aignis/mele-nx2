@@ -80,6 +80,7 @@ extern "C" void t8_oom_report(VmaAllocator allocator,const VkBufferCreateInfo *b
 
 #include <mutex>
 #include <chrono>
+#include <thread>
 #include "t32_drain.h"
 extern "C" uint64_t t33_active_bytes(void);
 extern "C" uint64_t t33_cached_vma(void);
@@ -92,7 +93,8 @@ uint64_t t537_draws{},t537_dispatches{};
 struct Allocation { uint64_t seq,ns,submit,delta_ns,size,duration_ns; uint32_t type; int32_t result; };
 Allocation allocations[4096]{}; uint64_t alloc_seq{},last_submit_ns{};
 uint64_t now_ns(){return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
-std::atomic_flag t33_dumped=ATOMIC_FLAG_INIT;
+std::atomic<unsigned> t33_dump_state{}; // 0 idle, 1 emitting, 2 complete
+thread_local bool t33_in_dump{};
 }
 extern "C" void t33_bink_read(const char* name) {
  if(!name) return; size_t n=strnlen(name,48); if(n<4 || n>=48 || name[n-4]!='.' || (name[n-3]|32)!='b' || (name[n-2]|32)!='i' || (name[n-1]|32)!='k') return;
@@ -123,13 +125,45 @@ extern "C" void t33_submit(uint64_t tick,unsigned drain) {
   memcpy(t33_rows[(seq-1)%512].bink,t33_bink,sizeof t33_bink);
 }
 extern "C" void t33_fatal(const char* op,int32_t result) {
- if(t33_dumped.test_and_set()) return;
- static T33Row rows[512]{}; static Allocation allocs[4096]{}; uint64_t acount; uint64_t count; char bink[48];
- {std::lock_guard lock(t33_mutex); count=t33_seq; acount=alloc_seq; memcpy(allocs,allocations,sizeof allocs); memcpy(bink,t33_bink,sizeof bink); for(unsigned i=0;i<512;++i)rows[i]=t33_rows[i];}
- char line[768]; auto emit=[&](int n){if(n<=0 || n>=(int)sizeof line)return; (void)write(2,line,n); (void)lift_session_fatal_write(line,(unsigned long)n);};
- emit(snprintf(line,sizeof line,"T33_FATAL operation=%s result=%d bink=%s submit_total=%llu allocation_total=%llu allocation_overwritten=%llu\n",op,result,bink,(unsigned long long)count,(unsigned long long)acount,(unsigned long long)(acount>4096?acount-4096:0)));
- uint64_t start=count>512?count-511:1;
- for(uint64_t i=start;i<=count;++i){auto &r=rows[(i-1)%512];emit(snprintf(line,sizeof line,"T33_SUBMIT seq=%llu tick=%llu tick_ms=%llu graphics_hash=%016llx compute_hash=%016llx vma_block_bytes=%llu type0_used=%llu active_bytes=%llu pending_bytes=%llu tex_image_bytes=%llu preventive=%u draws=%llu dispatches=%llu bink=%s\n",(unsigned long long)r.seq,(unsigned long long)r.tick,(unsigned long long)r.tick_ms,(unsigned long long)r.gfx,(unsigned long long)r.compute,(unsigned long long)r.vma,(unsigned long long)r.type0,(unsigned long long)r.active,(unsigned long long)r.pending,(unsigned long long)r.tex,r.drain,(unsigned long long)r.draws,(unsigned long long)r.dispatches,r.bink));}
- for(uint64_t i=acount>4096?acount-4095:1;i<=acount;++i){auto &a=allocs[(i-1)%4096];
+ // A second fatal caller must not abort the process while the owner is writing.
+ // Reentry never waits on itself; other callers have a finite emergency grace.
+ unsigned idle=0;
+ if(!t33_dump_state.compare_exchange_strong(idle,1)) {
+  if(t33_in_dump)return;
+  auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(2);
+  while(t33_dump_state.load(std::memory_order_acquire)==1 &&
+        std::chrono::steady_clock::now()<deadline) std::this_thread::yield();
+  return;
+ }
+ t33_in_dump=true;
+ static T33Row rows[512]{}; static Allocation allocs[4096]{};
+ uint64_t acount=0,count=0; char bink[48]="unavailable";
+ // Never hang the fatal path on a diagnostic producer that cannot release its lock.
+ bool snapshot=false;
+ auto deadline=std::chrono::steady_clock::now()+std::chrono::milliseconds(20);
+ do { if(t33_mutex.try_lock()) {snapshot=true;break;} std::this_thread::yield(); }
+ while(std::chrono::steady_clock::now()<deadline);
+ if(snapshot) {
+  count=t33_seq; acount=alloc_seq; memcpy(allocs,allocations,sizeof allocs);
+  memcpy(bink,t33_bink,sizeof bink); memcpy(rows,t33_rows,sizeof rows); t33_mutex.unlock();
+ }
+ // One bounded batch, one durability barrier. No stderr before persistence: it
+ // can block behind the very logger whose assert is terminating another thread.
+ // Newest submit, newest allocations, then remaining newest submits. Explicit
+ // omission counts distinguish the output budget from ring overwrites.
+ static char batch[65536]; size_t used=0;
+ char line[768]; auto emit=[&](int n){if(n>0 && n<(int)sizeof line && used+size_t(n)<=sizeof batch){memcpy(batch+used,line,n);used+=n;}};
+ const uint64_t ns=count<64?count:64, na=acount<128?acount:128;
+ emit(snprintf(line,sizeof line,"T537_DUMP snapshot=%u order=newest_first submit_kept=%llu allocation_kept=%llu submit_omitted=%llu allocation_omitted=%llu\n",unsigned(snapshot),(unsigned long long)ns,(unsigned long long)na,(unsigned long long)(count-ns),(unsigned long long)(acount-na)));
+
+ emit(snprintf(line,sizeof line,"T33_FATAL operation=%.96s result=%d bink=%s submit_total=%llu allocation_total=%llu allocation_overwritten=%llu\n",op?op:"unknown",result,bink,(unsigned long long)count,(unsigned long long)acount,(unsigned long long)(acount>4096?acount-4096:0)));
+ auto submit=[&](uint64_t i){auto &r=rows[(i-1)%512];emit(snprintf(line,sizeof line,"T33_SUBMIT seq=%llu tick=%llu tick_ms=%llu graphics_hash=%016llx compute_hash=%016llx vma_block_bytes=%llu type0_used=%llu active_bytes=%llu pending_bytes=%llu tex_image_bytes=%llu preventive=%u draws=%llu dispatches=%llu bink=%s\n",(unsigned long long)r.seq,(unsigned long long)r.tick,(unsigned long long)r.tick_ms,(unsigned long long)r.gfx,(unsigned long long)r.compute,(unsigned long long)r.vma,(unsigned long long)r.type0,(unsigned long long)r.active,(unsigned long long)r.pending,(unsigned long long)r.tex,r.drain,(unsigned long long)r.draws,(unsigned long long)r.dispatches,r.bink));};
+ if(ns)submit(count);
+ for(uint64_t j=0;j<na;++j){auto &a=allocs[(acount-j-1)%4096];
  emit(snprintf(line,sizeof line,"T537_ALLOC seq=%llu ns=%llu last_submit_seq=%llu since_submit_ns=%llu size=%llu duration_ns=%llu type=%u result=%d\n",(unsigned long long)a.seq,(unsigned long long)a.ns,(unsigned long long)a.submit,(unsigned long long)a.delta_ns,(unsigned long long)a.size,(unsigned long long)a.duration_ns,a.type,a.result));}
+ for(uint64_t j=1;j<ns;++j)submit(count-j);
+ emit(snprintf(line,sizeof line,"T537_DUMP_END submit_latest=%llu allocation_latest=%llu\n",(unsigned long long)count,(unsigned long long)acount));
+ (void)lift_session_fatal_write(batch,(unsigned long)used);
+ t33_in_dump=false;
+ t33_dump_state.store(2,std::memory_order_release);
 }
