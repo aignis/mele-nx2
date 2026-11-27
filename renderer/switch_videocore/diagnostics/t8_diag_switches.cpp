@@ -1,3 +1,4 @@
+#include "t662_eos.h"
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "t8_diag_switches.h"
 #include "t8_frame_profile.h"
@@ -18,6 +19,7 @@ uint64_t t33_cached_vma(void) __attribute__((weak));
 const char* lift_session_build(void) __attribute__((weak));
 void t8_diag_capture_pm4_one_frame(void) __attribute__((weak));
 void t8_diag_reset(void) {
+ T662::mode.store(T662::Immediate,std::memory_order_release);
  for (auto& option:T8::Diag::options) option.store(0,std::memory_order_relaxed);
  T8::Diag::options[T8_DIAG_HASH].store(T8_HASH_TRACKED,std::memory_order_relaxed);
  T8::Diag::options[T8_DIAG_BINK_FINISH].store(T537_BINK_FINISH_DEFAULT);

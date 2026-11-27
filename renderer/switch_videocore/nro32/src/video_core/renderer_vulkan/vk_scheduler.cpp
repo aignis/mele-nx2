@@ -246,6 +246,9 @@ Scheduler::Scheduler(const Instance& instance)
 }
 
 Scheduler::~Scheduler() {
+    priority_pending_ops_thread.request_stop();
+    priority_pending_ops_cv.notify_all();
+    priority_pending_ops_thread.join();
     T487::Cancel(*this);
     DestroyTimestamps(this);
 #if TRACY_GPU_ENABLED
@@ -448,7 +451,7 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 #ifndef __SWITCH__
     if (submit_result == vk::Result::eErrorDeviceLost) T514::DeviceLost(instance.GetDevice(), instance.GetGraphicsQueue(), "submit");
 #endif
-    ASSERT_MSG(submit_result != vk::Result::eErrorDeviceLost, "Device lost during submit");
+    ASSERT_MSG(submit_result == vk::Result::eSuccess, "Submit failed {}",int(submit_result));
 
     // Finish semantics on the submitted tick, without recursively submitting an empty batch.
     if (T8::Diag::Get(T8_DIAG_BINK_FINISH) && t537_bink_active()) {
@@ -480,7 +483,13 @@ void Scheduler::PriorityPendingOpsThread(std::stop_token stoken) {
             priority_pending_ops.pop();
         }
 
-        master_semaphore.Wait(op.gpu_tick);
+        // Bounded waits let shutdown cancel an unsubmitted/retained EOS tick.
+        // Timeout is never completion, and an error must never publish a label.
+        vk::Result wait_result=vk::Result::eTimeout;
+        while(!stoken.stop_requested() && wait_result==vk::Result::eTimeout)
+            wait_result=master_semaphore.Wait(op.gpu_tick,5'000'000);
+        ASSERT_MSG(stoken.stop_requested() || wait_result==vk::Result::eSuccess,
+                   "Priority completion wait failed {}",int(wait_result));
         if (stoken.stop_requested()) {
             break;
         }
@@ -958,7 +967,7 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
 #ifndef __SWITCH__
     if (submit_result == vk::Result::eErrorDeviceLost) T514::DeviceLost(instance.GetDevice(), instance.GetGraphicsQueue(), "submit");
 #endif
-    ASSERT_MSG(submit_result != vk::Result::eErrorDeviceLost, "Device lost during submit");
+    ASSERT_MSG(submit_result == vk::Result::eSuccess, "Submit failed {}",int(submit_result));
 
     master_semaphore.Refresh();
     AllocateWorkerCommandBuffers();
@@ -984,7 +993,13 @@ void Scheduler::PriorityPendingOpsThread(std::stop_token stoken) {
             priority_pending_ops.pop();
         }
 
-        master_semaphore.Wait(op.gpu_tick);
+        // Bounded waits let shutdown cancel an unsubmitted/retained EOS tick.
+        // Timeout is never completion, and an error must never publish a label.
+        vk::Result wait_result=vk::Result::eTimeout;
+        while(!stoken.stop_requested() && wait_result==vk::Result::eTimeout)
+            wait_result=master_semaphore.Wait(op.gpu_tick,5'000'000);
+        ASSERT_MSG(stoken.stop_requested() || wait_result==vk::Result::eSuccess,
+                   "Priority completion wait failed {}",int(wait_result));
         if (stoken.stop_requested()) {
             break;
         }
