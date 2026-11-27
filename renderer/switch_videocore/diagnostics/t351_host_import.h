@@ -40,15 +40,18 @@ inline bool Create(VkPhysicalDevice physical,VkDevice device,void* host,uint64_t
  VkExternalMemoryBufferCreateInfo ext{VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_BUFFER_CREATE_INFO,nullptr,VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT};
  VkBufferCreateInfo bc{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,&ext};bc.size=size;bc.usage=usage;bc.sharingMode=VK_SHARING_MODE_EXCLUSIVE;
  VkBuffer b{}; VkResult result=d.vkCreateBuffer(device,&bc,nullptr,&b);if(result!=VK_SUCCESS)return report("vkCreateBuffer",result,false);
- d.vkGetBufferMemoryRequirements(device,b,&req);
+ VkMemoryDedicatedRequirements dedicated_req{VK_STRUCTURE_TYPE_MEMORY_DEDICATED_REQUIREMENTS};
+ VkMemoryRequirements2 req2{VK_STRUCTURE_TYPE_MEMORY_REQUIREMENTS_2,&dedicated_req};
+ VkBufferMemoryRequirementsInfo2 req_info{VK_STRUCTURE_TYPE_BUFFER_MEMORY_REQUIREMENTS_INFO_2,nullptr,b};
+ d.vkGetBufferMemoryRequirements2(device,&req_info,&req2);req=req2.memoryRequirements;
+ if(dedicated_req.requiresDedicatedAllocation){d.vkDestroyBuffer(device,b,nullptr);return report("requires_dedicated_allocation",VK_ERROR_FEATURE_NOT_PRESENT,false);}
  if(req.size>size){d.vkDestroyBuffer(device,b,nullptr);return report("requirements_exceed_arena",VK_ERROR_INITIALIZATION_FAILED,false);}
  result=query(device,VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT,host,&ptr);
  if(result!=VK_SUCCESS){d.vkDestroyBuffer(device,b,nullptr);return report("vkGetMemoryHostPointerPropertiesEXT",result,false);}
  VkPhysicalDeviceMemoryProperties mp{};d.vkGetPhysicalDeviceMemoryProperties(physical,&mp);uint32_t bits=req.memoryTypeBits&ptr.memoryTypeBits;
  for(uint32_t i=0;i<mp.memoryTypeCount;i++)if((bits&(1u<<i))&&(mp.memoryTypes[i].propertyFlags&VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT)){type=i;if(mp.memoryTypes[i].propertyFlags&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)break;}
  if(type==UINT32_MAX){d.vkDestroyBuffer(device,b,nullptr);return report("memory_type",VK_ERROR_FEATURE_NOT_PRESENT,false);}
- VkMemoryDedicatedAllocateInfo dedicated{VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO,nullptr,VK_NULL_HANDLE,b};
- VkMemoryAllocateFlagsInfo flags{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_FLAGS_INFO,&dedicated,VK_MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT};
+ VkMemoryAllocateFlagsInfo flags{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_FLAGS_INFO,nullptr,VK_MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT};
  VkImportMemoryHostPointerInfoEXT imp{VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT,&flags,VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT,host};
  VkMemoryAllocateInfo ai{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO,&imp,req.size,type};VkDeviceMemory mem{};
  result=d.vkAllocateMemory(device,&ai,nullptr,&mem);if(result!=VK_SUCCESS){d.vkDestroyBuffer(device,b,nullptr);return report("vkAllocateMemory",result,false);}
