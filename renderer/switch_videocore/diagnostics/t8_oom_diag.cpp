@@ -154,8 +154,8 @@ extern "C" void t33_fatal(const char* op,int32_t result) {
  // can block behind the very logger whose assert is terminating another thread.
  // Newest submit, newest allocations, then remaining newest submits. Explicit
  // omission counts distinguish the output budget from ring overwrites.
- static_assert(T55::Capacity*1024+T577::Queues*1280+192*768+4096 < 3*1024*1024);
- static char batch[3*1024*1024]; size_t used=0;
+ static_assert((T55::Capacity+2*T55::Lifetimes+T55::SemanticCapacity)*1024+T577::Queues*(T577::Capacity*640+1280)+192*768+4096 < 64*1024*1024);
+ static char batch[64*1024*1024]; size_t used=0;
  char line[768]; auto emit=[&](int n){if(n>0 && n<(int)sizeof line && used+size_t(n)<=sizeof batch){memcpy(batch+used,line,n);used+=n;}};
  for(const auto& w:T577::windows) if(w.initialized.load(std::memory_order_acquire)) w.Dump([&](const char* text,int n){if(n>0 && used+size_t(n)<=sizeof batch){memcpy(batch+used,text,n);used+=n;}});
  T55::trace.Dump([&](const char* text,int n){if(n>0 && used+size_t(n)<=sizeof batch){memcpy(batch+used,text,n);used+=n;}});

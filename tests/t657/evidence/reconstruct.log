@@ -1,0 +1,2 @@
+PASS reconstruction life_generations=2 first=1 target=7 pass=6 end=10 completed=42 wraps=8 contention_visible=1 frozen_no_heap_no_vulkan=1 trace_bytes=15270048 events_bytes=8684416 lines=2069
+CPU attempts=16404 lost=1 cost_ns=3704481 snapshot_writes=6 semantic_total=9

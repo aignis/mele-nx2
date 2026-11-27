@@ -203,8 +203,10 @@ void ProgressMark(Scheduler* scheduler,uint64_t gfx,uint64_t cs) {
         }
     }
     auto* w=ring.progress;
-    if(w && !T577::fatal.load(std::memory_order_acquire))
-        w->Mark(static_cast<VkCommandBuffer>(scheduler->CommandBuffer()),scheduler->CurrentTick(),gfx,cs,VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdSetEvent);
+    if(w && !T577::fatal.load(std::memory_order_acquire)){
+        auto scope=T609::EventScope(static_cast<VkCommandBuffer>(scheduler->CommandBuffer()));
+        w->Mark(static_cast<VkCommandBuffer>(scheduler->CommandBuffer()),scheduler->CurrentTick(),gfx,cs,VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdSetEvent,&scope);
+    }
 }
 void DestroyTimestamps(Scheduler* scheduler) {
     // Query pool lifetime includes every submitted command referencing it.
@@ -224,7 +226,7 @@ void DestroyTimestamps(Scheduler* scheduler) {
 }
 } // namespace
 
-void T577Mark(Scheduler& s,uint64_t gfx,uint64_t cs){if constexpr(T577_ENABLE)ProgressMark(&s,gfx,cs);}
+void T577Mark(Scheduler& s,uint64_t gfx,uint64_t cs){T609::GuestWork(static_cast<VkCommandBuffer>(s.CommandBuffer()));if constexpr(T577_ENABLE)ProgressMark(&s,gfx,cs);}
 void T577Draw(Scheduler& s,uint64_t hash){
     if constexpr(T577_ENABLE) {std::lock_guard lock(timestamp_mutex);auto& r=timestamp_rings.at(&s);
     if(!r.render_draws)r.render_hash=hash;else if(r.render_hash!=hash)r.render_hash=0;++r.render_draws;}
