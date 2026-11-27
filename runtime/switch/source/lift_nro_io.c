@@ -32,7 +32,7 @@ extern void lift_audio_session_sample(uint64_t ms, int final);
 #endif
 /* The Switch loader maps the NRO header at the ELF image base. elf2nro
  * copies the final GNU build ID into header bytes 0x40..0x5f. */
-extern const unsigned char _start[];
+extern const unsigned char _start[] __attribute__((visibility("hidden")));
 static const char build_id_source[] = "LIFT_BUILD_ID_FROM_NRO_HEADER_V1";
 static void lift_final_build_id(char out[33]) {
     static const char hex[] = "0123456789abcdef";
