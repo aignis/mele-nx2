@@ -1,0 +1,35 @@
+{
+  "task": "T538",
+  "base": "07ddbb4e540e16c192227a271b11aedc9685d0e3",
+  "nro_linked": false,
+  "check_log": "/home/icasula/e2-t538-check.log",
+  "check_scope": "unchanged T529 input archive; no new NRO or archive produced",
+  "logs": [
+    {
+      "path": "/home/icasula/e2-t538-check.log",
+      "sha256": "63ee20da0d341c747672c994b75a4e21f5df3c190aee06311351ccb56e5c19b5"
+    },
+    {
+      "path": "/home/icasula/e2-t538-switch.log",
+      "sha256": "9e192f7c83d72bf9792bd5fe2ff5bad3e46dc8c69157f322ff5eef17b7ed1664"
+    },
+    {
+      "path": "/home/icasula/e2-t538-tests.log",
+      "sha256": "015c0373adb417a70ee684c2df087873088f72d963dc090de2b5a2a552a6e5e3"
+    },
+    {
+      "path": "/home/icasula/e2-t538-vkpc-profile-fix/out/t538/run-1/run.log",
+      "sha256": "865c4ab740c1ca2fdcd475a3135e0a12ed71d2ca4c497a13614f056ddcbf1565"
+    },
+    {
+      "path": "/home/icasula/e2-t538-vkpc-profile-fix/out/t538/run-2/run.log",
+      "sha256": "c5e9287e80ceba5ac038d706961da6477063f04be65f6717c86b3f685b4dbba9"
+    }
+  ],
+  "results": {
+    "switch_translation_units": 5,
+    "periodic_save": "vkpc_saves=1 after >=60 seconds, compiled pipelines present",
+    "second_load": "Loaded VkPipelineCache blob (32 bytes), cold lavapipe cache payload is driver header only",
+    "first_console_failure": "Not inferable from old logs: constructor passes profile, then WarmUp retries without profile. New profile status/errno required on Switch."
+  }
+}

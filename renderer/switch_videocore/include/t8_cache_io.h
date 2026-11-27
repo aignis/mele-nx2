@@ -142,24 +142,32 @@ inline bool Write(const std::filesystem::path& original,const void* data,size_t 
  return ok;
 }
 
+enum class ProfileStatus : unsigned { Ready, MissingBuild, MissingProfile, FamilyDirectory, GenerationDirectory, ProfileWrite, Exhausted };
+inline std::atomic<ProfileStatus> profile_status{ProfileStatus::Ready};
+inline std::atomic<int> profile_errno{};
+inline const char* ProfileStatusName() {
+ switch(profile_status.load(std::memory_order_relaxed)) {case ProfileStatus::Ready:return "ready";case ProfileStatus::MissingBuild:return "missing_build";case ProfileStatus::MissingProfile:return "missing_profile";case ProfileStatus::FamilyDirectory:return "family_directory";case ProfileStatus::GenerationDirectory:return "generation_directory";case ProfileStatus::ProfileWrite:return "profile_write";default:return "exhausted";}
+}
+inline std::filesystem::path ProfileFailure(ProfileStatus status,int error=0) {profile_errno.store(error,std::memory_order_relaxed);profile_status.store(status,std::memory_order_relaxed);return {};}
 // Each generation must prove its profile before any shader blob can be read.
 inline std::filesystem::path SelectProfile(const std::filesystem::path& root,const void* profile,size_t bytes) {
- if(!profile || !bytes || bytes>MaxBlob)return {};
+ if(!HasBuild())return ProfileFailure(ProfileStatus::MissingBuild);
+ if(!profile || !bytes || bytes>MaxBlob)return ProfileFailure(ProfileStatus::MissingProfile);
  const auto hash=XXH3_128bits(profile,bytes);char name[48];
  std::snprintf(name,sizeof(name),"profile-%016llx%016llx",(unsigned long long)hash.high64,(unsigned long long)hash.low64);
  const auto family=root/BuildComponent()/T8_CACHE_ID/name;std::error_code ec;
- std::filesystem::create_directories(family,ec);if(ec)return {};
+ std::filesystem::create_directories(family,ec);if(ec)return ProfileFailure(ProfileStatus::FamilyDirectory,ec.value());
  for(unsigned generation=0;generation<4096;generation++) {
   const auto dir=family/("generation-"+std::to_string(generation));
-  const bool fresh=std::filesystem::create_directory(dir,ec);if(ec)return {};
+  const bool fresh=std::filesystem::create_directory(dir,ec);if(ec)return ProfileFailure(ProfileStatus::GenerationDirectory,ec.value());
   const auto file=dir/"profile.bin";
   if(fresh) {
-   if(Write(file,profile,bytes))return dir;
-   return {}; // Leave this failed generation quarantined; never populate it.
+   if(Write(file,profile,bytes)){profile_status.store(ProfileStatus::Ready);profile_errno.store(0);return dir;}
+   return ProfileFailure(ProfileStatus::ProfileWrite,errno); // Leave this failed generation quarantined; never populate it.
   }
   std::vector<unsigned char> previous;
-  if(Read(file,previous) && previous.size()==bytes && !std::memcmp(previous.data(),profile,bytes))return dir;
+  if(Read(file,previous) && previous.size()==bytes && !std::memcmp(previous.data(),profile,bytes)){profile_status.store(ProfileStatus::Ready);profile_errno.store(0);return dir;}
  }
- return {}; // Bounded enumeration, never adopt unverified entries.
+ return ProfileFailure(ProfileStatus::Exhausted); // Bounded enumeration, never adopt unverified entries.
 }
 }

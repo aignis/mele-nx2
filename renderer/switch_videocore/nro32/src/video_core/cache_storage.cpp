@@ -124,7 +124,7 @@ void DataBase::Open(const void* expected_profile, size_t profile_size) {
         }
 #endif
         cache_path = T8::Cache::SelectProfile(base_dir / game_info.GameSerial(),expected_profile,profile_size);
-        if(cache_path.empty()){LOG_WARNING(Render,"Profile generation unavailable; cache disabled");return;}
+        if(cache_path.empty()){LOG_WARNING(Render,"Profile generation unavailable; cache disabled reason={} errno={} profile_bytes={} root={}",T8::Cache::ProfileStatusName(),T8::Cache::profile_errno.load(),profile_size,base_dir.string());return;}
         std::fprintf(stderr,"T8_CACHE_DIR %s\n",cache_path.string().c_str());
         if (!std::filesystem::exists(cache_path)) {
             std::filesystem::create_directories(cache_path);

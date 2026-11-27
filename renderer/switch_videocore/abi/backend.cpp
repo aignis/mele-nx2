@@ -236,28 +236,29 @@ void start_cache_writer(Context& owner){
   while(!stop.stop_requested()){
    std::this_thread::sleep_for(std::chrono::milliseconds(100));
    auto generation=T521::pipelines.load(std::memory_order_relaxed);
-   auto now=T8::Profile::Now();if(!cadence.Due(now,generation))continue;
+   auto now=T8::Profile::Now();
    std::vector<unsigned char> blob;std::filesystem::path dst;
    const auto begin=now;
    try{
     vk::PipelineCache handle{};vk::Device device{};size_t size=0;
     {
      std::unique_lock lock(api_mutex,std::try_to_lock);
-     if(!lock || stop.stop_requested() || context.get()!=ptr || ptr->faulted || !ptr->cache_boundary || !ptr->pending.empty())continue;
-     cadence.Attempt(now); // failures/oversized blobs also respect the interval
-     handle=ptr->rasterizer->GetPipelineCache().Handle();if(!handle)continue;
-     device=ptr->instance->GetDevice();
-     if(device.getPipelineCacheData(handle,&size,nullptr)!=vk::Result::eSuccess || size<32 || size>T8::Cache::MaxBlob)continue;
+     if(!lock || stop.stop_requested() || context.get()!=ptr || ptr->faulted || !ptr->cache_boundary || !ptr->pending.empty()){T521::Skip(T521::Reason::Busy);continue;}
      const auto dir=Storage::DataBase::Instance().Directory();
-     if(dir.empty())continue;dst=dir/"vkpc.bin";
+     if(dir.empty()){T521::Skip(T521::Reason::EmptyDirectory);continue;}dst=dir/"vkpc.bin";
+     if(!cadence.Due(now,generation)){T521::Skip(generation<=cadence.saved_generation?T521::Reason::NoNewPipelines:T521::Reason::Interval);continue;}
+     cadence.Attempt(now); // failures/oversized blobs also respect the interval
+     handle=ptr->rasterizer->GetPipelineCache().Handle();if(!handle){T521::Skip(T521::Reason::NoHandle);continue;}
+     device=ptr->instance->GetDevice();
+     if(device.getPipelineCacheData(handle,&size,nullptr)!=vk::Result::eSuccess || size<32 || size>T8::Cache::MaxBlob){T521::Skip(T521::Reason::BlobError);continue;}
     }
     blob.resize(size); // allocation/zero-fill outside api_mutex
     {
      std::unique_lock lock(api_mutex,std::try_to_lock);
-     if(!lock || stop.stop_requested() || context.get()!=ptr || ptr->faulted || !ptr->cache_boundary || !ptr->pending.empty())continue;
+     if(!lock || stop.stop_requested() || context.get()!=ptr || ptr->faulted || !ptr->cache_boundary || !ptr->pending.empty()){T521::Skip(T521::Reason::Busy);continue;}
      ptr->cache_boundary=false;
      const auto rc=device.getPipelineCacheData(handle,&size,blob.data());
-     if(rc!=vk::Result::eSuccess || size<32 || size>blob.size())continue;
+     if(rc!=vk::Result::eSuccess || size<32 || size>blob.size()){T521::Skip(T521::Reason::BlobError);continue;}
      generation=T521::pipelines.load(std::memory_order_relaxed);
     }
     blob.resize(size);
@@ -266,8 +267,8 @@ void start_cache_writer(Context& owner){
      cadence.Saved(generation);T521::bytes.store(blob.size(),std::memory_order_relaxed);
      T521::save_ns.fetch_add(T8::Profile::Now()-begin,std::memory_order_relaxed);
      T521::saves.fetch_add(1,std::memory_order_relaxed);
-    }
-   }catch(const std::exception& error){log_error("vkpc_periodic",error.what());}
+    }else T521::Skip(T521::Reason::WriteError);
+   }catch(const std::exception& error){T521::Skip(T521::Reason::WriteError);log_error("vkpc_periodic",error.what());}
   }
  });
 #else
@@ -533,10 +534,16 @@ extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
  });
 }
 extern "C" void lift_vkpc_format(char* out,size_t cap){
- std::snprintf(out,cap,"vkpc_saves=%llu vkpc_save_ms=%.3f vkpc_bytes=%llu",
+ std::snprintf(out,cap,"vkpc_saves=%llu vkpc_save_ms=%.3f vkpc_bytes=%llu vkpc_first_skip=%s vkpc_skip=%s vkpc_profile=%s vkpc_errno=%d vkpc_skip_empty=%llu vkpc_skip_clean=%llu vkpc_skip_interval=%llu vkpc_write_errors=%llu",
  (unsigned long long)T521::saves.load(std::memory_order_relaxed),
  T521::save_ns.load(std::memory_order_relaxed)/1e6,
- (unsigned long long)T521::bytes.load(std::memory_order_relaxed));
+ (unsigned long long)T521::bytes.load(std::memory_order_relaxed),
+ T521::ReasonName(T521::first_skip.load()),T521::ReasonName(T521::last_skip.load()),
+ T8::Cache::ProfileStatusName(),T8::Cache::profile_errno.load(),
+ (unsigned long long)T521::skip_counts[unsigned(T521::Reason::EmptyDirectory)].load(),
+ (unsigned long long)T521::skip_counts[unsigned(T521::Reason::NoNewPipelines)].load(),
+ (unsigned long long)T521::skip_counts[unsigned(T521::Reason::Interval)].load(),
+ (unsigned long long)T521::skip_counts[unsigned(T521::Reason::WriteError)].load());
 }
 extern "C" int lift_vc_profile_error_snapshot(LiftVcProfileError* out){
  return out && T8::Profile::snapshots.ReadError(*out);
