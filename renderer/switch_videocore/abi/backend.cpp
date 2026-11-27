@@ -20,6 +20,7 @@
 #include <memory>
 #include <mutex>
 #include <optional>
+#include <semaphore>
 #include <vector>
 #include <deque>
 #include <unistd.h>
@@ -182,7 +183,16 @@ struct Context {
    if(concurrent_done) concurrent_done->join();
    if(gpu->DrainEarlyForTest()){std::fprintf(stderr,"T8_DRAIN_EARLY_RETURN\n");throw std::runtime_error("CP tail still active after WaitGpuIdle");}
 #endif
-  }if(rasterizer){T8::Profile::Scope timer{finish_ns};rasterizer->Finish();}
+  }if(rasterizer){
+   auto callbacks_done=std::make_shared<std::binary_semaphore>(0);
+   gpu->SendCommand<true>([&]{
+    scheduler->DeferPriorityOperation([callbacks_done]{callbacks_done->release();});
+    rasterizer->Flush();
+   });
+   callbacks_done->acquire();
+   gpu->WaitGpuIdle();
+   T8::Profile::Scope timer{finish_ns};rasterizer->Finish();
+  }
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
@@ -402,7 +412,7 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 }
 #ifndef T8B_SUBMIT_TEST
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
- return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();require(c.gpu->IsGpuIdle(),"CP not idle at present");
+ return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();c.gpu->WaitGpuIdle();
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();});
