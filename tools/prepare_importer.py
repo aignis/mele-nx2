@@ -1,5 +1,6 @@
 """ME1 dump-only importer. Sealed T587 engine remains unchanged."""
 import argparse
+import __future__
 import dataclasses
 import hashlib
 import json
@@ -151,7 +152,7 @@ def gui(test=None):
         subprocess.Popen=observe;began=time.monotonic();stopped=[None];target=[None]
         def drive():
             live=[p for p in tracked if p.poll() is None and isinstance(p.args,(list,tuple)) and len(p.args)>1 and p.args[1]=='run']
-            if stopped[0] is None and (live or time.monotonic()-began>180):
+            if stopped[0] is None and (live or (thread[0] and not thread[0].is_alive()) or time.monotonic()-began>180):
                 target[0]=live[0] if live else None;stopped[0]=time.monotonic();cancel_button.invoke()
             if stopped[0] is not None and not thread[0].is_alive():
                 job=current[0];staging=str(job.stage) if job else None
