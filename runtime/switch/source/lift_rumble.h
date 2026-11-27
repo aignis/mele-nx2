@@ -6,11 +6,11 @@
 extern "C" {
 #endif
 
-/* Orbis scePadSetVibration payload: small byte first, then large byte.
+/* Orbis scePadSetVibration payload: large byte first, then small byte (shadPS4 pad.h).
  * HLE must validate the handle and guest range before copying these two bytes. */
 typedef struct LiftRumbleParams {
-    uint8_t small_motor;
     uint8_t large_motor;
+    uint8_t small_motor;
 } LiftRumbleParams;
 
 /* Producers (guest/HLE): publish both motors together; never call HID here.

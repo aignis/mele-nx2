@@ -51,7 +51,7 @@ Result hidSendVibrationGcErmCommand(HidVibrationDeviceHandle h,HidVibrationGcErm
 }
 static void tick(void) { lift_rumble_tick(0,HidNpadStyleTag_NpadFullKey,true); }
 static void set(unsigned large,unsigned small) {
- LiftRumbleParams p={(uint8_t)small,(uint8_t)large}; lift_rumble_set(p);
+ LiftRumbleParams p={.large_motor=(uint8_t)large,.small_motor=(uint8_t)small}; lift_rumble_set(p);
 }
 static void *producer(void* arg) {
  (void)arg;
@@ -61,11 +61,11 @@ static void *producer(void* arg) {
 int main(void) {
  hid_thread=pthread_self();
  _Static_assert(sizeof(LiftRumbleParams)==2,"size");
- _Static_assert(offsetof(LiftRumbleParams,small_motor)==0,"small ABI");
- _Static_assert(offsetof(LiftRumbleParams,large_motor)==1,"large ABI");
+ _Static_assert(offsetof(LiftRumbleParams,small_motor)==1,"small ABI");
+ _Static_assert(offsetof(LiftRumbleParams,large_motor)==0,"large ABI");
  tick(); assert(init_count==2 && last_id==0 && last_style==1);
  unsigned before=sends;
- const uint8_t abi[2]={128,255};
+ const uint8_t abi[2]={255,128};
  LiftRumbleParams p; __builtin_memcpy(&p,abi,2); lift_rumble_set(p);tick();
  assert(sends==before+2 && last[0].amp_low==1 && fabsf(last[0].amp_high-128.f/255)<1e-6);
  before=sends;tick();assert(sends==before); /* unchanged values deduplicated */

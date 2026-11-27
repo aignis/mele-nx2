@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory(prefix="t549-") as tmp:
         SRC/"lift_rumble_hid.c", TEST/"test_rumble.c", "-pthread", "-lm", "-o", out/"test")
     run(out/"test")
     cpp = out/"abi.cpp"
-    cpp.write_text('#include "lift_rumble.h"\n#include <cstddef>\nstatic_assert(sizeof(LiftRumbleParams)==2);\nstatic_assert(offsetof(LiftRumbleParams,large_motor)==1);\nvoid test(){lift_rumble_set({1,2});lift_rumble_stop();}\n')
+    cpp.write_text('#include "lift_rumble.h"\n#include <cstddef>\nstatic_assert(sizeof(LiftRumbleParams)==2);\nstatic_assert(offsetof(LiftRumbleParams,large_motor)==0);\nvoid test(){lift_rumble_set({1,2});lift_rumble_stop();}\n')
     run("c++", "-std=c++17", "-Werror", "-I"+str(SRC), "-c", cpp,"-o",out/"abi.o")
     cpu_mk = (DKP/"libounce/switch2_cpu.mk").read_text()
     cpu_flags = shlex.split(re.search(r"^SWITCH2_CPU\s*:=\s*(.+)$", cpu_mk, re.M)[1])
