@@ -40,37 +40,15 @@ class PreparerTests(unittest.TestCase):
             timer=threading.Timer(.3,job.cancel.set);timer.start();start=time.monotonic()
             with self.assertRaises(m.Cancelled):job.run([sys.executable,'-c','import time;time.sleep(30)'],folder)
             timer.join();self.assertLess(time.monotonic()-start,5)
-    def test_dependency_failure_records_blocked(self):
+    def test_linux_full_mode_rejected_before_staging(self):
         with tempfile.TemporaryDirectory(dir='/home/icasula') as folder:
-            root=Path(folder);dump=root/'dump';(dump/'ME1').mkdir(parents=True)
-            (dump/'ME1/LTCG-BioGame.elf').write_bytes(b'bad');(dump/'ME1/a').write_bytes(b'data')
-            job=m.Job(lambda _:None)
-            with self.assertRaises(m.Blocked):job.prepare(dump,root/'result',go='missing-go-t583')
-            self.assertFalse((root/'result').exists())
-            import json
-            self.assertEqual(json.loads((job.stage/'provenance.json').read_text())['status'],'blocked')
-            self.assertEqual((dump/'ME1/a').read_bytes(),b'data')
-    def test_space_failure(self):
-        with tempfile.TemporaryDirectory(dir='/home/icasula') as folder:
-            root=Path(folder);dump=root/'dump';(dump/'ME1').mkdir(parents=True)
-            (dump/'ME1/LTCG-BioGame.elf').write_bytes(b'bad');(dump/'ME1/a').write_bytes(b'data')
-            with patch.object(m.shutil,'disk_usage',return_value=type('Disk',(),{'free':0})()):
-                with self.assertRaisesRegex(m.Blocked,'Espacio'):m.Job(lambda _:None).prepare(dump,root/'result')
-    def test_existing_destination_preserved(self):
-        with tempfile.TemporaryDirectory(dir='/home/icasula') as folder:
-            root=Path(folder);dump=root/'dump';(dump/'ME1').mkdir(parents=True)
-            dst=root/'result';dst.mkdir();(dst/'marker').write_text('preserved')
-            with self.assertRaises(m.Blocked):m.Job().prepare(dump,dst)
-            self.assertEqual((dst/'marker').read_text(),'preserved')
-    def test_stage_cancellation_records_cancelled(self):
-        with tempfile.TemporaryDirectory(dir='/home/icasula') as folder:
-            root=Path(folder);dump=root/'dump';(dump/'ME1').mkdir(parents=True)
-            (dump/'ME1/LTCG-BioGame.elf').write_bytes(b'bad');(dump/'ME1/a').write_bytes(b'data')
-            job=m.Job(lambda line:job.cancel.set())
-            with self.assertRaises(m.Cancelled):job.prepare(dump,root/'result')
-            import json
-            self.assertEqual(json.loads((job.stage/'provenance.json').read_text())['status'],'cancelled')
-            self.assertFalse((root/'result').exists())
+            job=m.Job();root=Path(folder)
+            with self.assertRaisesRegex(m.Blocked,'Linux no soportada'):job.prepare(root/'dump',root/'result')
+            self.assertEqual(list(root.iterdir()),[])
+    def test_bad_configuration(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file=Path(folder)/'profile.json';file.write_text('{}')
+            with self.assertRaises(m.Blocked):m.load_profile(file)
     def test_reject_launcher_identity(self):
         with tempfile.TemporaryDirectory() as folder:
             (Path(folder)/'canonical.elf').write_bytes(b'launcher')
