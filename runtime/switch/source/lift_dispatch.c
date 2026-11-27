@@ -228,7 +228,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     /* perf1: everything that depends only on the name is decided once per call site (cache miss) instead of
      * strcmp/strstr chains on every HLE crossing. */
     enum { F_STK = 1, F_PEXIT = 2, F_SEMADEL = 4, F_USLEEP = 8, F_WAIT = 16, F_SYNC = 32,
-           F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024 };
+           F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024, F_AUDIO_EVENT = 2048 };
     static _Thread_local unsigned short nc_flags[4096];
 #ifdef ME1_AUDIO
     static _Thread_local unsigned short nc_audio[4096];
@@ -243,6 +243,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         nc_audio[h] = (unsigned short)lift_audio_import_index(name);
 #endif
         fl = 0;
+#ifdef ME1_AUDIO
+        if(name && (!strcmp(name,"sceAudio3dInitialize") || !strcmp(name,"sceAudioOutInit") || !strcmp(name,"sceAudioOutClose") || !strcmp(name,"sceAudioOutSetVolume"))) fl |= F_AUDIO_EVENT;
+#endif
         if (name) {
             if (!strcmp(name, "__stack_chk_fail")) fl |= F_STK;
             if (!strcmp(name, "scePthreadExit") || !strcmp(name, "pthread_exit")) fl |= F_PEXIT;
@@ -346,6 +349,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     }
 #ifdef ME1_AUDIO
     if (audio_index) lift_audio_import_record(audio_index,call->result.value);
+    if(fl & F_AUDIO_EVENT) lift_audio_diag_lifecycle(name,site,A,call->result.value);
 #endif
 #ifdef LIFT_VIDEOCORE
     if (vc_capture && call->result.value) lift_vc_bridge_submit_failed();
