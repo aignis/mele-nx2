@@ -3,8 +3,8 @@
 #include <stddef.h>
 
 _Static_assert(sizeof(LiftRumbleParams) == 2, "Orbis vibration ABI size");
-_Static_assert(offsetof(LiftRumbleParams, small_motor) == 0, "small first");
-_Static_assert(offsetof(LiftRumbleParams, large_motor) == 1, "large second");
+_Static_assert(offsetof(LiftRumbleParams, small_motor) == 1, "small second");
+_Static_assert(offsetof(LiftRumbleParams, large_motor) == 0, "large first");
 _Static_assert(ATOMIC_LLONG_LOCK_FREE == 2, "rumble mailbox must be lock free");
 
 /* Low 16 bits: payload. High 48 bits: stop epoch. One atomic publication

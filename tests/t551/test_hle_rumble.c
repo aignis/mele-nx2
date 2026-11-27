@@ -36,10 +36,20 @@ int main(void) {
  assert(call("scePadInit",0,0)==0);
  assert(call("scePadSetVibration",1,1)==ME1_PAD_ERROR_INVALID_HANDLE);
  assert(call("scePadOpen",0,0)==1);
- guest[1]=128;guest[2]=255;
+ /* Raw guest wire payload, deliberately unequal and at an odd address.
+  * No LiftRumbleParams construction: byte +0 is large, byte +1 is small. */
+ _Static_assert(offsetof(LiftRumbleParams,large_motor)==0,"guest large offset");
+ _Static_assert(offsetof(LiftRumbleParams,small_motor)==1,"guest small offset");
+ guest[1]=0x35;guest[2]=0xca;
  pthread_t worker;assert(!pthread_create(&worker,NULL,hle_producer,NULL));
  assert(!pthread_join(worker,NULL));tick();
- assert(last[0].amp_low==1 && fabsf(last[0].amp_high-128.f/255)<1e-6);
+ assert((lift_rumble_snapshot() & 0xffff)==0x35ca);
+ for(int i=0;i<2;i++) {
+  assert(fabsf(last[i].amp_low-53.f/255)<1e-6);
+  assert(fabsf(last[i].amp_high-202.f/255)<1e-6);
+  assert(last[i].freq_low==160.f && last[i].freq_high==320.f);
+ }
+ puts("T558 ABI PASS: guest[+0]=53 -> low 53/255 at 160 Hz; guest[+1]=202 -> high 202/255 at 320 Hz, both actuators");
  uint64_t published=lift_rumble_snapshot();
  assert(call("scePadSetVibration",2,1)==ME1_PAD_ERROR_INVALID_HANDLE);
  assert(call("scePadSetVibration",0x100000001ULL,1)==ME1_PAD_ERROR_INVALID_HANDLE);
@@ -52,7 +62,11 @@ int main(void) {
  assert(ret==ME1_PAD_ERROR_INVALID_ARG && lift_rumble_snapshot()==published);
  guest[62]=255;guest[63]=0;
  assert(call("scePadSetVibration",1,62)==0);tick();
- assert(last[0].amp_low==0 && last[0].amp_high==1); /* exact 2-byte upper bound */
+ for(int i=0;i<2;i++) assert(last[i].amp_low==1 && last[i].amp_high==0); /* large only, exact upper bound */
+ guest[62]=0;guest[63]=255;
+ assert(call("scePadSetVibration",1,62)==0);tick();
+ for(int i=0;i<2;i++) assert(last[i].amp_low==0 && last[i].amp_high==1); /* small only */
+ puts("T558 ISOLATION PASS: raw guest {255,0} -> low only; {0,255} -> high only, both actuators");
  guest[1]=guest[2]=0;assert(call("scePadSetVibration",1,1)==0);tick();
  assert(last[0].amp_low==0 && last[0].amp_high==0);
  guest[1]=guest[2]=255;assert(call("scePadSetVibration",1,1)==0);tick();
