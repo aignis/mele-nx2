@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <xxhash.h>
+#include <atomic>
+#include "t8_frame_profile.h"
 
 #include "common/assert.h"
 #include "common/debug.h"
@@ -27,6 +29,7 @@
 #if ME1_HOST_IMPORT_BUFFERS
 #include "t351_host_import.h"
 #endif
+extern "C" { std::atomic<uint64_t> t450_gpu_dirty_marks{0}; std::atomic<uint64_t> t450_gpu_dirty_frame{0}; }
 namespace VideoCore {
 
 static constexpr u64 PageShift = 12;
@@ -153,9 +156,17 @@ void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
 }
 
 void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
+    // The existing backend publishes completed flips; preserve its object and ABI.
+    LiftVcProfile profile{};
+    T8::Profile::snapshots.Read(profile);
     std::scoped_lock lock{mutex};
+    if (t450_gpu_dirty_frame.load(std::memory_order_relaxed) != profile.frames) {
+        t450_gpu_dirty_marks.store(0, std::memory_order_relaxed);
+        t450_gpu_dirty_frame.store(profile.frames, std::memory_order_relaxed);
+    }
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
-        // ForEachImageInRegion already filters exact byte-range overlap.
+        if (image.info.guest_address != address) return;
+        t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
         // Ensure image is reuploaded when accessed again.
         image.flags |= ImageFlagBits::GpuDirty;
     });
@@ -1214,6 +1225,7 @@ void TextureCache::DeleteImage(ImageId image_id) {
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <xxhash.h>
+#include <atomic>
 
 #include "common/assert.h"
 #include "common/debug.h"
@@ -1365,7 +1377,8 @@ void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
 void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     std::scoped_lock lock{mutex};
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
-        // ForEachImageInRegion already filters exact byte-range overlap.
+        if (image.info.guest_address != address) return;
+        t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
         // Ensure image is reuploaded when accessed again.
         image.flags |= ImageFlagBits::GpuDirty;
     });

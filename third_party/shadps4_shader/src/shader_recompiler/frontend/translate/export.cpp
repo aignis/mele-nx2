@@ -7,6 +7,15 @@
 #include "shader_recompiler/profile.h"
 #include "shader_recompiler/runtime_info.h"
 
+
+#include <cstddef>
+#include "shader_recompiler/runtime_info.h"
+extern "C" {
+extern const unsigned long long t462_abi_export[] = {offsetof(Shader::HwFragmentRuntimeInfo, color_buffers), sizeof(Shader::RuntimeInfo)};
+}
+
+extern "C" const unsigned long long runtime_info_abi_sentinel[2] __attribute__((weak, alias("t462_abi_export")));
+
 namespace Shader::Gcn {
 
 static AmdGpu::NumberFormat NumberFormatCompressed(AmdGpu::ShaderExportFormat export_format) {

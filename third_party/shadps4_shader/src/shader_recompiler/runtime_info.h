@@ -182,8 +182,7 @@ std::array<u8, 8> BuildMrtRemap(const Registers& regs) {
     map.fill(8); // Unbound exports must not alias a live attachment.
     u32 slot = 0;
     for (u32 cb = 0; cb < 8; ++cb) {
-        if (regs.color_buffers[cb] &&
-            (regs.color_shader_mask.GetMask(cb) & regs.color_target_mask.GetMask(cb)))
+        if (regs.color_shader_mask.GetMask(cb))
             map[slot++] = cb;
     }
     return map;

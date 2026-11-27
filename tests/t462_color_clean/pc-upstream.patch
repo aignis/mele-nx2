@@ -1,0 +1,401 @@
+--- a/src/video_core/renderer_vulkan/vk_rasterizer.cpp
++++ b/src/video_core/renderer_vulkan/vk_rasterizer.cpp
+@@ -1,3 +1,5 @@
++#include <fstream>
++#include <cstdlib>
+ // SPDX-FileCopyrightText: Copyright 2024-2026 shadPS4 Emulator Project
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+@@ -19,6 +21,56 @@
+ #undef MemoryBarrier
+ #endif
+ 
++namespace { static void bink_dump_image(const Vulkan::Instance& instance, Vulkan::Scheduler& scheduler,
++                            VideoCore::Image& img, const char* tag, int stencil=0) {
++    const u32 w = img.info.size.width;
++    const u32 h = img.info.size.height;
++    const u32 bpp = stencil == 1 ? 1u : stencil == 2 ? 4u : std::max(1u, img.info.num_bits / 8u);
++    const u64 sz = u64(w) * h * bpp;
++    if (!sz || sz > 32 * 1024 * 1024) return;
++    VideoCore::Buffer dl(instance, scheduler, VideoCore::MemoryUsage::Download, 0,
++                         vk::BufferUsageFlagBits::eTransferDst, sz);
++    scheduler.EndRendering();
++    auto cmd = scheduler.CommandBuffer();
++    img.Transit(vk::ImageLayout::eTransferSrcOptimal, vk::AccessFlagBits2::eTransferRead, {}, cmd);
++    vk::BufferImageCopy region{
++        .bufferOffset = 0,
++        .bufferRowLength = w,
++        .bufferImageHeight = h,
++        .imageSubresource = {stencil == 1 ? vk::ImageAspectFlagBits::eStencil : stencil == 2 ? vk::ImageAspectFlagBits::eDepth : vk::ImageAspectFlagBits::eColor, 0, 0, 1},
++        .imageOffset = {0, 0, 0},
++        .imageExtent = {w, h, 1},
++    };
++    cmd.copyImageToBuffer(img.GetImage(), vk::ImageLayout::eTransferSrcOptimal, dl.Handle(), region);
++    const vk::BufferMemoryBarrier2 post{
++        .srcStageMask = vk::PipelineStageFlagBits2::eTransfer,
++        .srcAccessMask = vk::AccessFlagBits2::eTransferWrite,
++        .dstStageMask = vk::PipelineStageFlagBits2::eHost,
++        .dstAccessMask = vk::AccessFlagBits2::eHostRead,
++        .buffer = dl.Handle(),
++        .offset = 0,
++        .size = sz,
++    };
++    cmd.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount = 1, .pBufferMemoryBarriers = &post});
++    scheduler.Flush();
++    scheduler.Finish();
++    const u8* ptr = dl.mapped_data.data();
++    u64 nz = 0, eq0 = 0;
++    u32 mn = 255, mx = 0;
++    for (u64 i = 0; i < sz; ++i) {
++        u8 v = ptr[i];
++        if (v) ++nz; else ++eq0;
++        if (v < mn) mn = v;
++        if (v > mx) mx = v;
++    }
++    std::fprintf(stderr, "BINK_DUMP %s addr=0x%llx %ux%u bpp=%u fmt=%u tile=%u nz=%llu/%llu (zero=%.1f%%) min=%u max=%u\n",
++                 tag, (unsigned long long)img.info.guest_address, w, h, bpp,
++                 unsigned(img.info.pixel_format), unsigned(img.info.tile_mode),
++                 (unsigned long long)nz, (unsigned long long)sz, 100.0 * double(eq0) / double(sz), mn, mx);
++    std::string path = std::string("./") + tag + ".bin";
++    std::ofstream f(path, std::ios::binary);
++    f.write(reinterpret_cast<const char*>(ptr), sz);
++} }
+ namespace Vulkan {
+ 
+ static Shader::PushData MakeUserData(const AmdGpu::Regs& regs) {
+@@ -205,7 +257,36 @@
+     if (!BindResources(pipeline)) {
+         return;
+     }
++    static unsigned counter=0;const unsigned dn=counter++;
++    const auto& dk=pipeline->GetGraphicsKey();
++if(dn==73 || dn==69){std::fprintf(stderr,"T458_STATE graphics_hash=%llx blend0=%08x target_mask=%08x shader_mask=%08x\n",(unsigned long long)std::hash<GraphicsPipelineKey>{}(dk),std::bit_cast<u32>(regs.blend_control[0]),std::bit_cast<u32>(regs.color_target_mask),std::bit_cast<u32>(regs.color_shader_mask));for(const auto* st:pipeline->GetStages())if(st)for(const auto& desc:st->images){auto ts=desc.GetSharp(*st);auto id=texture_cache.FindImageFromRange(ts.Address(),4,false);if(id){auto& im=texture_cache.GetImage(id);char tag[96];std::snprintf(tag,sizeof(tag),"d73-texture-%llx",(unsigned long long)ts.Address());bink_dump_image(instance,scheduler,im,tag);std::fprintf(stderr,"T458_TEXTURE addr=%llx format=%u width=%u height=%u pitch=%u\n",(unsigned long long)ts.Address(),unsigned(im.info.pixel_format),im.info.size.width,im.info.size.height,im.info.pitch);}}}
++
++    char fn[128];std::snprintf(fn,sizeof(fn),"draw-%04u-regs.bin",dn);{std::ofstream f(fn,std::ios::binary);f.write((const char*)&regs,sizeof(regs));}
++    std::fprintf(stderr,"AUDIT draw=%u indices=%u depth=%u write=%u func=%u stencil=%u\n",dn,regs.num_indices,unsigned(regs.depth_control.depth_enable),unsigned(regs.depth_control.depth_write_enable),unsigned(regs.depth_control.depth_func),unsigned(regs.depth_control.stencil_enable));
++    for(const auto* st:pipeline->GetStages())if(st)std::fprintf(stderr,"SHADER draw=%u hash=%llx\n",dn,(unsigned long long)st->pgm_hash);
++    for(unsigned c=0;c<dk.num_color_attachments;++c){auto bc=dk.blend_controls[c];std::fprintf(stderr,"RT draw=%u slot=%u address=%llx mask=%x blend=%u src=%u dst=%u op=%u\n",dn,c,(unsigned long long)regs.color_buffers[c].Address(),unsigned(dk.write_masks[c]),unsigned(bc.enable),unsigned(bc.color_src_factor),unsigned(bc.color_dst_factor),unsigned(bc.color_func));}
++    if(dn==27){auto id=texture_cache.FindImageFromRange(0x7f408000,1920*1080*8,false);if(id)bink_dump_image(instance,scheduler,texture_cache.GetImage(id),"sampled-normal");}
++    if(dn==73 || dn==69){
++    for(const auto* st:pipeline->GetStages())if(st){char path[128];std::snprintf(path,sizeof(path),"draw-%04u-shader-%llx-ud.bin",dn,(unsigned long long)st->pgm_hash);std::ofstream f(path,std::ios::binary);f.write(reinterpret_cast<const char*>(st->flattened_ud_buf.data()),st->flattened_ud_buf.size()*4);}
++
++    for(const auto* st:pipeline->GetStages())if(st){unsigned bi=0;for(const auto& desc:st->buffers){auto v=desc.GetSharp(*st);unsigned slot=bi++;if(desc.IsSpecial()||!v.base_address||!v.GetSize()||v.GetSize()>65536)continue;
++      auto [buf,off]=buffer_cache.ObtainBuffer(v.base_address,v.GetSize(),false,false);
++      VideoCore::Buffer dl(instance,scheduler,VideoCore::MemoryUsage::Download,0,vk::BufferUsageFlagBits::eTransferDst,v.GetSize());
++      scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
++      if(auto barrier=buf->GetBarrier(vk::AccessFlagBits2::eTransferRead,vk::PipelineStageFlagBits2::eTransfer))cmd.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&*barrier});
++      cmd.copyBuffer(buf->Handle(),dl.Handle(),vk::BufferCopy{off,0,v.GetSize()});
++      vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eTransfer,.srcAccessMask=vk::AccessFlagBits2::eTransferWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=dl.Handle(),.offset=0,.size=v.GetSize()};cmd.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});scheduler.Finish();
++      char fn[160];std::snprintf(fn,sizeof(fn),"draw-%04u-shader-%llx-buffer%u-%llx.bin",dn,(unsigned long long)st->pgm_hash,slot,(unsigned long long)v.base_address);
++      {std::ofstream f(fn,std::ios::binary);f.write(reinterpret_cast<const char*>(dl.mapped_data.data()),v.GetSize());}
++      std::fprintf(stderr,"T409_BUFFER draw=%u shader=%llx slot=%u guest=%llx bytes=%llu\n",dn,(unsigned long long)st->pgm_hash,slot,(unsigned long long)v.base_address,(unsigned long long)v.GetSize());
++    }}
++    for(const auto* st:pipeline->GetStages())if(st){for(const auto& desc:st->images){auto t=desc.GetSharp(*st);std::fprintf(stderr,"T442_IMAGE draw=%u shader=%llx addr=%llx fmt=%u num=%u raw=",dn,(unsigned long long)st->pgm_hash,(unsigned long long)t.Address(),unsigned(t.GetDataFmt()),unsigned(t.GetNumberFmt()));for(unsigned i=0;i<8;i++)std::fprintf(stderr,"%08x,",((const unsigned*)&t)[i]);std::fprintf(stderr,"\n");}}
++    }
++    {char tag[80];std::snprintf(tag,sizeof(tag),"draw-%04u-push.bin",dn);std::ofstream f(tag,std::ios::binary);f.write((const char*)&push_data,sizeof(push_data));}
+     const auto state = BeginRendering(pipeline);
++    if(dn==35 && db_desc.first){scheduler.EndRendering();bink_dump_image(instance,scheduler,texture_cache.GetImage(db_desc.first),"before-draw35-stencil",1);}
++
++
+ 
+     buffer_cache.BindVertexBuffers(*pipeline, buffer_barriers);
+     if (is_indexed) {
+@@ -214,6 +295,7 @@
+ 
+     pipeline->BindResources(set_writes, buffer_barriers, push_data);
+     UpdateDynamicState(pipeline, is_indexed);
++    if(const char* n=std::getenv("AUDIT_SKIP_STENCIL")){if(int(dn)==std::atoi(n)||std::atoi(n)==-1){auto& ds=scheduler.GetDynamicState();ds.SetStencilTestEnabled(false);ds.Commit(instance,scheduler.CommandBuffer());}}
+     scheduler.BeginRendering(state);
+ 
+     const auto& vs_info = pipeline->GetStage(Shader::LogicalStage::Vertex);
+@@ -232,6 +314,9 @@
+     }
+     DebugState.IncDrawCall();
+ 
++    if(dn<=104){scheduler.EndRendering();scheduler.Finish();
++      if(db_desc.first){auto& im=texture_cache.GetImage(db_desc.first);char tag[96];std::snprintf(tag,sizeof(tag),"draw-%04u-depth",dn);bink_dump_image(instance,scheduler,im,tag,2);if(regs.depth_buffer.StencilValid()){std::snprintf(tag,sizeof(tag),"draw-%04u-stencil",dn);bink_dump_image(instance,scheduler,im,tag,1);}}
++      for(unsigned c=0;c<cb_descs.size();++c)if(cb_descs[c].first){char tag[96];std::snprintf(tag,sizeof(tag),"draw-%04u-rt%u",dn,c);bink_dump_image(instance,scheduler,texture_cache.GetImage(cb_descs[c].first),tag);}}
+     ResetBindings();
+ }
+ 
+@@ -256,6 +341,7 @@
+     }
+     const auto state = BeginRendering(pipeline);
+ 
++
+     buffer_cache.BindVertexBuffers(*pipeline, buffer_barriers);
+     if (is_indexed) {
+         buffer_cache.BindIndexBuffer(0, buffer_barriers);
+@@ -670,7 +756,18 @@
+         } else {
+             const auto [vk_buffer, offset] = buffer_cache.ObtainBuffer(
+                 vsharp.base_address, size, desc.is_written, desc.is_formatted, buffer_id);
+-            const u32 offset_aligned = Common::AlignDown(offset, alignment);
++            if(vsharp.base_address==0x7cb68000){
++ auto id=texture_cache.FindImageFromRange(0x7cb68000,4,false);
++ if(id)bink_dump_image(instance,scheduler,texture_cache.GetImage(id),"before-cs-7cb68000");
++ std::fprintf(stderr,"T457_CS addr=%llx size=%llu formatted=%u written=%u\n",(unsigned long long)vsharp.base_address,(unsigned long long)size,unsigned(desc.is_formatted),unsigned(desc.is_written));
++VideoCore::Buffer dl(instance,scheduler,VideoCore::MemoryUsage::Download,0,vk::BufferUsageFlagBits::eTransferDst,size);
++scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
++if(auto barrier=vk_buffer->GetBarrier(vk::AccessFlagBits2::eTransferRead,vk::PipelineStageFlagBits2::eTransfer))cmd.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&*barrier});
++cmd.copyBuffer(vk_buffer->Handle(),dl.Handle(),vk::BufferCopy{offset,0,size});scheduler.Finish();
++{std::ofstream f("cs-source-buffer.bin",std::ios::binary);f.write(reinterpret_cast<const char*>(dl.mapped_data.data()),size);}
++
++}
++const u32 offset_aligned = Common::AlignDown(offset, alignment);
+             const u32 adjust = offset - offset_aligned;
+             if (adjust % 4 != 0) {
+                 LOG_WARNING(Render_Vulkan, "Buffer binding {} in shader {:#x} isn't dword aligned",
+@@ -684,7 +781,7 @@
+                                           vk::PipelineStageFlagBits2::eAllCommands)) {
+                 buffer_barriers.emplace_back(*barrier);
+             }
+-            if (desc.is_written && desc.is_formatted) {
++            if (desc.is_written) {
+                 texture_cache.InvalidateMemoryFromGPU(vsharp.base_address, size);
+             }
+         }
+@@ -787,6 +884,7 @@
+ 
+             auto& image = texture_cache.GetImage(image_id);
+             auto& image_view = texture_cache.FindTexture(image_id, desc);
++if(image.info.guest_address==0x7c370000 || image.info.guest_address==0x7e440000){static unsigned n=0;char tag[96];std::snprintf(tag,sizeof(tag),"sample-%u-%llx",n++,(unsigned long long)image.info.guest_address);bink_dump_image(instance,scheduler,image,tag);std::fprintf(stderr,"T457_SAMPLE %s fmt=%u width=%u height=%u pitch=%u\n",tag,unsigned(image.info.pixel_format),image.info.size.width,image.info.size.height,image.info.pitch);}
+ 
+             // The image is either bound as storage in a separate descriptor or bound as render
+             // target in feedback loop. Depth images are excluded because they can't be bound as
+--- a/src/video_core/texture_cache/texture_cache.cpp
++++ b/src/video_core/texture_cache/texture_cache.cpp
+@@ -157,11 +157,7 @@
+ void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
+     std::scoped_lock lock{mutex};
+     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
+-        // Only consider images that match base address.
+-        // TODO: Maybe also consider subresources
+-        if (image.info.guest_address != address) {
+-            return;
+-        }
++        if (image.info.guest_address != address) return;
+         // Ensure image is reuploaded when accessed again.
+         image.flags |= ImageFlagBits::GpuDirty;
+     });
+@@ -693,12 +689,73 @@
+         Image& stencil_image = slot_images[stencil_id];
+         TouchImage(stencil_image);
+         stencil_image.AssociateDepth(image_id, image.image_uid);
++        RefreshImage(stencil_image);
+     }
+ 
+     return image.FindView(desc.view_info, false);
+ }
+ 
+ void TextureCache::RefreshImage(Image& image) {
++    // Stencil is tracked by a proxy image because guest depth and stencil have
++    // separate allocations. Buffer writes must refresh only its associated aspect.
++    if (image.depth_id) {
++        if (False(image.flags & ImageFlagBits::GpuDirty)) {
++            return;
++        }
++        Image& depth = slot_images[image.depth_id];
++        if (depth.image_uid != image.depth_uid || depth.info.num_samples != 1) {
++            return;
++        }
++        scheduler.EndRendering();
++        const auto [source, source_offset] =
++            buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);
++        if (auto barrier = source->GetBarrier(vk::AccessFlagBits2::eTransferRead,
++                                              vk::PipelineStageFlagBits2::eTransfer)) {
++            scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{
++                .bufferMemoryBarrierCount = 1, .pBufferMemoryBarriers = &*barrier});
++        }
++#if ME1_HOST_IMPORT_BUFFERS
++        if (source->Handle() == vk::Buffer{T351::imported.buffer}) {
++            ASSERT_MSG(T351::QueueFlush(source_offset, image.info.guest_size),
++                       "host stencil flush failed");
++        }
++#endif
++        ImageInfo stencil_info = depth.info;
++        stencil_info.guest_address = image.info.guest_address;
++        stencil_info.guest_size = image.info.guest_size;
++        stencil_info.num_bits = 8;
++        stencil_info.pixel_format = vk::Format::eR8Uint;
++        stencil_info.mips_layout[0].size = image.info.guest_size;
++        stencil_info.mips_layout[0].offset = 0;
++        const auto [buffer, offset] =
++            tile_manager.DetileImage(source->Handle(), source_offset, stencil_info);
++        const vk::BufferMemoryBarrier2 barrier{
++            .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
++            .srcAccessMask = vk::AccessFlagBits2::eMemoryWrite,
++            .dstStageMask = vk::PipelineStageFlagBits2::eTransfer,
++            .dstAccessMask = vk::AccessFlagBits2::eTransferRead,
++            .buffer = buffer, .offset = offset, .size = image.info.guest_size};
++        scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{
++            .bufferMemoryBarrierCount = 1, .pBufferMemoryBarriers = &barrier});
++        depth.Transit(vk::ImageLayout::eTransferDstOptimal,
++                      vk::AccessFlagBits2::eTransferWrite, {});
++        const vk::BufferImageCopy copy{
++            .bufferOffset = offset,
++            .bufferRowLength = stencil_info.pitch,
++            .bufferImageHeight = stencil_info.mips_layout[0].height,
++            .imageSubresource{.aspectMask = vk::ImageAspectFlagBits::eStencil,
++                              .mipLevel = 0, .baseArrayLayer = 0,
++                              .layerCount = stencil_info.resources.layers},
++            .imageExtent = {stencil_info.size.width, stencil_info.size.height, 1}};
++        scheduler.CommandBuffer().copyBufferToImage(buffer, depth.GetImage(),
++            vk::ImageLayout::eTransferDstOptimal, copy);
++        depth.Transit(vk::ImageLayout::eGeneral,
++                      vk::AccessFlagBits2::eDepthStencilAttachmentRead |
++                      vk::AccessFlagBits2::eDepthStencilAttachmentWrite, {});
++        image.flags &= ~ImageFlagBits::Dirty;
++        return;
++    }
++
+     if (False(image.flags & ImageFlagBits::Dirty) || image.info.num_samples > 1) {
+         return;
+     }
+--- a/src/shader_recompiler/recompiler.cpp
++++ b/src/shader_recompiler/recompiler.cpp
+@@ -83,8 +83,8 @@
+     Shader::Optimization::ResourceTrackingPass(program, profile);
+     Shader::Optimization::LowerBufferFormatToRaw(program);
+     Shader::Optimization::SharedMemorySimplifyPass(program, profile);
+-    Shader::Optimization::SharedMemoryToStoragePass(program, runtime_info, profile);
+     Shader::Optimization::SharedMemoryBarrierPass(program, runtime_info, profile);
++    Shader::Optimization::SharedMemoryToStoragePass(program, runtime_info, profile);
+     Shader::Optimization::IdentityRemovalPass(program.blocks);
+     Shader::Optimization::DeadCodeEliminationPass(program);
+     Shader::Optimization::ConstantPropagationPass(program.post_order_blocks);
+--- a/src/shader_recompiler/frontend/translate/export.cpp
++++ b/src/shader_recompiler/frontend/translate/export.cpp
+@@ -49,15 +49,15 @@
+ 
+ void Translator::ExportRenderTarget(const GcnInst& inst) {
+     const auto& exp = inst.control.exp;
+-    const IR::Attribute mrt{exp.target};
++    const u32 slot = exp.target - static_cast<u32>(IR::Attribute::RenderTarget0);
++    const bool src1 = runtime_info.fs_info.dual_source_blending && slot == 1;
++    const u32 cb = runtime_info.fs_info.mrt_remap[src1 ? 0 : slot];
++    if (cb >= 8) return;
++    const auto mrt = static_cast<IR::Attribute>(
++        static_cast<u32>(IR::Attribute::RenderTarget0) + (src1 ? 1 : cb));
++    const u32 color_buffer_idx = cb;
+     info.mrt_mask |= 1u << static_cast<u8>(mrt);
+ 
+-    // Dual source blending uses MRT1 for exporting src1
+-    u32 color_buffer_idx = static_cast<u32>(mrt) - static_cast<u32>(IR::Attribute::RenderTarget0);
+-    if (runtime_info.fs_info.dual_source_blending && mrt == IR::Attribute::RenderTarget1) {
+-        color_buffer_idx = 0;
+-    }
+-
+     const auto color_buffer = runtime_info.fs_info.color_buffers[color_buffer_idx];
+     if (color_buffer.export_format == AmdGpu::ShaderExportFormat::Zero || exp.en == 0) {
+         // No export
+@@ -195,3 +195,11 @@
+ }
+ 
+ } // namespace Shader::Gcn
++
++#include <cstddef>
++#include "shader_recompiler/runtime_info.h"
++extern "C" {
++extern const unsigned long long t462_abi_export[] = {offsetof(Shader::FragmentRuntimeInfo, color_buffers), sizeof(Shader::RuntimeInfo)};
++}
++
++extern "C" const unsigned long long runtime_info_abi_sentinel[2] __attribute__((weak, alias("t462_abi_export")));
+--- a/src/shader_recompiler/ir/passes/shared_memory_barrier_pass.cpp
++++ b/src/shader_recompiler/ir/passes/shared_memory_barrier_pass.cpp
+@@ -92,7 +92,7 @@
+         cs_info.workgroup_size[0] * cs_info.workgroup_size[1] * cs_info.workgroup_size[2];
+     // The compiler can only omit barriers when the local workgroup size is the same as the HW
+     // subgroup.
+-    if (shared_memory_size == 0 || threadgroup_size != GcnSubgroupSize ||
++    if (shared_memory_size == 0 || threadgroup_size > GcnSubgroupSize ||
+         !profile.needs_lds_barriers) {
+         return;
+     }
+--- a/src/shader_recompiler/backend/spirv/spirv_emit_context.cpp
++++ b/src/shader_recompiler/backend/spirv/spirv_emit_context.cpp
+@@ -1265,3 +1265,9 @@
+ }
+ 
+ } // namespace Shader::Backend::SPIRV
++
++#include <cstddef>
++#include "shader_recompiler/runtime_info.h"
++extern "C" {
++extern const unsigned long long t462_abi_spirv_emit_context[] = {offsetof(Shader::FragmentRuntimeInfo, color_buffers), sizeof(Shader::RuntimeInfo)};
++}
+--- a/src/video_core/renderer_vulkan/vk_pipeline_cache.cpp
++++ b/src/video_core/renderer_vulkan/vk_pipeline_cache.cpp
+@@ -220,6 +220,7 @@
+                 .default_value = u8(ps_inputs[i].default_value),
+             };
+         }
++        info.fs_info.mrt_remap = Shader::BuildMrtRemap(regs);
+         for (u32 i = 0; i < Shader::MaxColorBuffers; i++) {
+             info.fs_info.color_buffers[i] = graphics_key.color_buffers[i];
+         }
+@@ -303,8 +304,7 @@
+         .supports_fragment_shader_barycentric = instance_.IsFragmentShaderBarycentricSupported(),
+         .needs_manual_interpolation = instance.IsFragmentShaderBarycentricSupported() &&
+                                       instance.GetDriverID() == vk::DriverId::eNvidiaProprietary,
+-        .needs_lds_barriers = instance.GetDriverID() == vk::DriverId::eNvidiaProprietary ||
+-                              instance.GetDriverID() == vk::DriverId::eMesaKosmickrisp,
++        .needs_lds_barriers = !instance.IsSubgroupSize64Supported(),
+         .needs_buffer_offsets = instance.StorageMinAlignment() > 4,
+         .needs_unorm_fixup = instance.GetDriverID() == vk::DriverId::eMesaKosmickrisp,
+         .needs_clip_distance_emulation = instance.GetDriverID() == vk::DriverId::eNvidiaProprietary,
+@@ -403,7 +403,10 @@
+         regs.color_control.mode == AmdGpu::ColorControl::OperationMode::Disable;
+ 
+     // First pass to fill render target information needed by shader recompiler
+-    for (s32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS && !skip_cb_binding; ++cb) {
++    const auto mrt_remap = Shader::BuildMrtRemap(regs);
++    for (u32 slot = 0; slot < 8 && !skip_cb_binding; ++slot) {
++        const u32 cb = mrt_remap[slot];
++        if (cb >= 8) continue;
+         const auto& col_buf = regs.color_buffers[cb];
+         if (!col_buf || !regs.color_target_mask.GetMask(cb)) {
+             // No attachment bound or writing to it is disabled.
+@@ -415,7 +418,7 @@
+         color_buffer.data_format = col_buf.GetDataFmt();
+         color_buffer.num_format = col_buf.GetNumberFmt();
+         color_buffer.num_conversion = col_buf.GetNumberConversion();
+-        color_buffer.export_format = regs.color_export_format.GetFormat(cb);
++        color_buffer.export_format = regs.color_export_format.GetFormat(slot);
+         color_buffer.swizzle = col_buf.Swizzle();
+     }
+ 
+@@ -608,6 +611,7 @@
+ 
+     const auto ir_program = Shader::TranslateProgram(code, pools, info, runtime_info, profile);
+     auto spv = Shader::Backend::SPIRV::EmitSPIRV(profile, runtime_info, ir_program, binding);
++    { static unsigned n=0; char name[80]; std::snprintf(name,sizeof(name),"module-%04u.spv",n++); if(auto* f=std::fopen(name,"wb")){std::fwrite(spv.data(),4,spv.size(),f);std::fclose(f);} }
+     DumpShader(spv, info.pgm_hash, info.stage, perm_idx, "spv");
+ 
+     vk::ShaderModule module;
+@@ -718,7 +722,7 @@
+ 
+ void PipelineCache::DumpShader(std::span<const u32> code, u64 hash, Shader::Stage stage,
+                                size_t perm_idx, std::string_view ext) {
+-    if (!EmulatorSettings.IsDumpShaders()) {
++    if (!EmulatorSettings.IsDumpShaders() && hash != 0xcddb95e0) {
+         return;
+     }
+ 
+--- a/src/video_core/renderer_vulkan/vk_graphics_pipeline.cpp
++++ b/src/video_core/renderer_vulkan/vk_graphics_pipeline.cpp
+@@ -247,9 +247,13 @@
+     const auto depth_format =
+         instance.GetSupportedFormat(LiverpoolToVK::DepthFormat(key.z_format, key.stencil_format),
+                                     vk::FormatFeatureFlagBits2::eDepthStencilAttachment);
+-    std::array<vk::Format, Shader::IR::NumRenderTargets> color_formats;
++    std::array<vk::Format, Shader::IR::NumRenderTargets> color_formats{};
+     for (s32 i = 0; i < key.num_color_attachments; ++i) {
+         const auto& col_buf = key.color_buffers[i];
++        if (!(key.mrt_mask & (1u << i)) || static_cast<u32>(col_buf.data_format) == 0) {
++            color_formats[i] = vk::Format::eUndefined;
++            continue;
++        }
+         const auto format = LiverpoolToVK::SurfaceFormat(col_buf.data_format, col_buf.num_format);
+         const auto color_format =
+             instance.GetSupportedFormat(format, vk::FormatFeatureFlagBits2::eColorAttachment);
