@@ -122,6 +122,7 @@ struct TimestampRing {
     std::array<uint64_t, Slots> ticks{};
     int active = -1;
     T577::Window* progress{};
+    uint64_t progress_queue{};
     uint64_t progress_last{},render_hash{};unsigned render_draws{};
 };
 std::mutex timestamp_mutex;
@@ -134,10 +135,7 @@ void InitTimestamps(const Scheduler* scheduler, const Instance& instance) {
     ring.bits = families.at(instance.GetGraphicsQueueFamilyIndex()).timestampValidBits;
     ring.period = physical.getProperties().limits.timestampPeriod;
     ring.device = static_cast<VkDevice>(instance.GetDevice());
-    if constexpr(T577_ENABLE) ring.progress=T577::Allocate();
-    if(ring.progress) ring.progress->Init(ring.device,
-        reinterpret_cast<uint64_t>(static_cast<VkQueue>(instance.GetGraphicsQueue())),
-        VULKAN_HPP_DEFAULT_DISPATCHER.vkCreateEvent);
+    ring.progress_queue=reinterpret_cast<uint64_t>(static_cast<VkQueue>(instance.GetGraphicsQueue()));
 #ifndef __SWITCH__
     std::fprintf(stderr,"T469 timestamps valid_bits=%u period_ns=%g\n",ring.bits,ring.period);
 #endif
@@ -194,7 +192,16 @@ void EndTimestamp(Scheduler* scheduler, uint64_t tick) {
 }
 void ProgressMark(Scheduler* scheduler,uint64_t gfx,uint64_t cs) {
     std::lock_guard lock(timestamp_mutex);
-    auto* w=timestamp_rings.at(scheduler).progress;
+    auto& ring=timestamp_rings.at(scheduler);
+    if constexpr(T577_ENABLE) {
+        unsigned expected=1;
+        if(!T577::fatal.load(std::memory_order_acquire) && T577::state.compare_exchange_strong(expected,2,std::memory_order_acq_rel)) {
+            ring.progress=T577::Allocate();
+            if(ring.progress) ring.progress->Init(ring.device,ring.progress_queue,VULKAN_HPP_DEFAULT_DISPATCHER.vkCreateEvent);
+            else T577::state.store(4,std::memory_order_release);
+        }
+    }
+    auto* w=ring.progress;
     if(w && !T577::fatal.load(std::memory_order_acquire))
         w->Mark(static_cast<VkCommandBuffer>(scheduler->CommandBuffer()),scheduler->CurrentTick(),gfx,cs,VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdSetEvent);
 }
@@ -684,6 +691,7 @@ void InitTimestamps(const Scheduler* scheduler, const Instance& instance) {
     ring.bits = families.at(instance.GetGraphicsQueueFamilyIndex()).timestampValidBits;
     ring.period = physical.getProperties().limits.timestampPeriod;
     ring.device = static_cast<VkDevice>(instance.GetDevice());
+    ring.progress_queue=reinterpret_cast<uint64_t>(static_cast<VkQueue>(instance.GetGraphicsQueue()));
 #ifndef __SWITCH__
     std::fprintf(stderr,"T469 timestamps valid_bits=%u period_ns=%g\n",ring.bits,ring.period);
 #endif
