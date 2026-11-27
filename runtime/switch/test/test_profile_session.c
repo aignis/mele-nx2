@@ -7,6 +7,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/stat.h>
+#include <fcntl.h>
 static int calls;
 static int snapshot(char *p, size_t cap, void *ctx) {
     (void)ctx; __atomic_add_fetch(&calls, 1, __ATOMIC_RELAXED);
@@ -37,9 +38,12 @@ int main(int argc, char **argv) {
     }
     assert(lift_session_attach_path(extra));
     if (argc > 1 && !strcmp(argv[1], "fault")) {
-        assert(!unlink(extra)); assert(!mkdir(extra, 0700));
+        int bad = open("/dev/full", O_WRONLY); assert(bad >= 0);
+        struct stat target, candidate; assert(!stat(extra, &target));
+        int fd = -1; for (int i = 3; i < 1024; ++i) if (i != bad && !fstat(i, &candidate) && candidate.st_dev == target.st_dev && candidate.st_ino == target.st_ino) { fd = i; break; }
+        assert(fd >= 0 && dup2(bad, fd) == fd); close(bad);
         assert(!lift_session_append_profile("x", 1, 0)); assert(lift_profile_write_failed());
-        lift_session_end(); rmdir(extra); unlink(mainpath); puts("PROFILE_WRITE_FAILURE_PASS"); return 0;
+        lift_session_end(); unlink(extra); unlink(mainpath); puts("PROFILE_WRITE_FAILURE_PASS"); return 0;
     }
     if (argc > 1 && !strcmp(argv[1], "trunc")) {
         lift_profile_register(oversized, 0); assert(!lift_profile_sample(1, 0));

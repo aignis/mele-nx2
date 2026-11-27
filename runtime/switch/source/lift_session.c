@@ -86,14 +86,15 @@ void lift_session_boot_trace(const char *operation, int64_t result, int error,
 }
 static int boot_observing;
 /* Caller owns profile_lock. Errors are sticky and independent of the failed write. */
-static void telemetry_error(const char *stage, int code) {
+static void telemetry_report(const char *stage, int code, int profile_error) {
     if (!code) code = EIO;
     __atomic_store_n(&telemetry_errno, code, __ATOMIC_RELEASE);
-    __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE);
+    if (profile_error) __atomic_store_n(&profile_io_error, 1, __ATOMIC_RELEASE);
     if (error_reports++ >= 16) return;
     fprintf(stderr, "TELEMETRY_ERROR build=%s run=%s tick=%llu stage=%s errno=%d\n", session_build, session_run,
             (unsigned long long)__atomic_load_n(&telemetry_tick, __ATOMIC_RELAXED), stage, code);
 }
+static void telemetry_error(const char *stage, int code) { telemetry_report(stage, code, 1); }
 static int telemetry_write(const char *data, size_t size) {
     if (__atomic_exchange_n(&writer_busy, 0, __ATOMIC_RELAXED)) telemetry_error("writer_busy", EBUSY);
     if (telemetry_fd < 0) { telemetry_error("destination", ENOENT); return 0; }
@@ -265,14 +266,14 @@ int lift_session_attach_path(const char *path) {
     if(telemetry_fd>=0) {unlock(&profile_lock);return 0;}
     if(session_active && path && strlen(path)<sizeof session_extra_path && strcmp(path,session_path)) {
         telemetry_fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
-        if(telemetry_fd<0)telemetry_error("open",errno);
+        if(telemetry_fd<0)telemetry_report("open",errno,0);
         else {
             strcpy(session_extra_path,path);
             ok=session_line("RUN_BEGIN",telemetry_fd);
-            if(!ok)telemetry_error("write_begin",errno);
-            if(fsync(telemetry_fd)!=0){telemetry_error("fsync_begin",errno);ok=0;}
+            if(!ok)telemetry_report("write_begin",errno,0);
+            if(fsync(telemetry_fd)!=0){telemetry_report("fsync_begin",errno,0);ok=0;}
         }
-    } else if(session_active)telemetry_error("attach",EINVAL);
+    } else if(session_active)telemetry_report("attach",EINVAL,0);
     unlock(&profile_lock); if(ok && session_dir[0])sync_dir(session_dir); return ok;
 }
 void lift_session_attach_log(int fd) {
