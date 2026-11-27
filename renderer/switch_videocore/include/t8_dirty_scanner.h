@@ -54,9 +54,18 @@ public:
         KNOWN = 1,
     };
 
+    // One bit per 4 KiB page of the 3584 MiB arena (112 KiB).
+    // Addresses outside this arena keep the conservative hashing path.
+    static constexpr u64 TrackedBytes = 3584ull * 1024 * 1024;
+    static constexpr u64 BitmapWords = TrackedBytes / PageSize / 64;
+    static constexpr u64 SafetyFrames = 32;
+    static_assert(std::atomic<u64>::is_always_lock_free);
+    static_assert(sizeof(std::atomic<u64>) * BitmapWords == 112 * 1024);
+
     struct ShadowEntry {
         u64 hash{};
         u64 gen{};
+        u64 verified_frame{};
         PageState state{PageState::NEVER};
     };
 
@@ -87,11 +96,22 @@ public:
         is_gpu_thread_fn = is_gpu_thread_fn_;
     }
 
+    // Producers publish writes before the epoch; consume bits BEFORE hashing so
+    // a concurrent write cannot be erased by a post-hash clear.
+    void NotifyWrite(VAddr addr, u64 size) noexcept {
+        if (!size || (IsOnGpuThread() && invalidating_from_scan)) return;
+        MarkDirty(addr, size);
+        if (T8::Diag::Get(T8_DIAG_HASH) == T8_HASH_TRACKED)
+            g_ext_epoch.fetch_add(1, std::memory_order_release);
+    }
+
     void NotifyExternalChange() noexcept {
+        for (auto& word : dirty_pages) word.store(~u64{0}, std::memory_order_release);
         g_ext_epoch.fetch_add(1, std::memory_order_release);
     }
 
     void OnUnmap(VAddr addr, u64 size) {
+        NotifyWrite(addr, size);
         ++T8::Profile::unmap_bumps;
         if (!size || size > std::numeric_limits<u64>::max() - addr) {
             std::scoped_lock lk{pending_unmaps_mutex};
@@ -132,6 +152,7 @@ public:
         AssertGpuThread("AdvanceFrame");
         ++g_gen;
         ++T8::Diag::frame;
+        ++scan_frame;
         t400_scanned_images.clear();
     }
 
@@ -193,7 +214,11 @@ public:
             }
 
             ShadowEntry& entry = GetOrCreateEntry(p);
-            if (entry.state == PageState::KNOWN && entry.gen == g_gen) {
+            const bool tracked = T8::Diag::Get(T8_DIAG_HASH) == T8_HASH_TRACKED;
+            const bool marked = tracked && ConsumeDirty(p);
+            const bool safety_due = scan_frame - entry.verified_frame >= SafetyFrames;
+            if (entry.state == PageState::KNOWN && !marked &&
+                (entry.gen == g_gen || (tracked && !safety_due))) {
                 ++flip_counters.gen_skips;
                 ++total_counters.gen_skips;
                 if (p == last_page) {
@@ -205,6 +230,7 @@ public:
             if (entry.state == PageState::NEVER) ++T8::Profile::pages_never;
             else ++T8::Profile::pages_known_rehash;
             const u64 h = XXH3_64bits(PageHostPtr(p), PageSize);
+            entry.verified_frame = scan_frame;
             flip_counters.bytes_hashed += PageSize;
             total_counters.bytes_hashed += PageSize;
 
@@ -214,7 +240,7 @@ public:
                     ++flip_counters.t8_never_gpu_modified;
                     ++total_counters.t8_never_gpu_modified;
                 }
-                const bool ok = invalidate_fn(rasterizer, p, PageSize);
+                const bool ok = InvalidateFromScan(p);
                 if (ok) {
                     entry.hash = h;
                     entry.gen = g_gen;
@@ -230,7 +256,7 @@ public:
                     entry.gen = g_gen;
                 } else {
                     ++T400::scan_changed;
-                    const bool ok = invalidate_fn(rasterizer, p, PageSize);
+                    const bool ok = InvalidateFromScan(p);
                     if (ok) {
                         entry.hash = h;
                         entry.gen = g_gen;
@@ -238,6 +264,7 @@ public:
                         ++flip_counters.invalidations;
                         ++total_counters.invalidations;
                     } else {
+                        if (tracked) MarkDirty(p, PageSize);
                         ++flip_counters.t8_scan_unmapped;
                         ++total_counters.t8_scan_unmapped;
                     }
@@ -298,6 +325,32 @@ public:
 #endif
 
 private:
+    bool InvalidateFromScan(VAddr p) {
+        struct Guard { bool& flag; Guard(bool& f):flag(f){flag=true;} ~Guard(){flag=false;} } guard{invalidating_from_scan};
+        return invalidate_fn(rasterizer, p, PageSize);
+    }
+
+    void MarkDirty(VAddr addr, u64 size) noexcept {
+        if (addr >= TrackedBytes || !size) return;
+        const u64 end = size > TrackedBytes - addr ? TrackedBytes : addr + size;
+        u64 first = addr >> PageBits;
+        const u64 last = (end - 1) >> PageBits;
+        while (first <= last) {
+            const u64 stop = std::min(last, (first | 63));
+            const u64 mask = (~u64{0} << (first & 63)) & (~u64{0} >> (63 - (stop & 63)));
+            dirty_pages[first / 64].fetch_or(mask, std::memory_order_release);
+            first = stop + 1;
+        }
+    }
+
+    bool ConsumeDirty(VAddr page) noexcept {
+        if (page >= TrackedBytes) return true;
+        const u64 index = page >> PageBits, mask = u64{1} << (index & 63);
+        auto& word = dirty_pages[index / 64];
+        if (!(word.load(std::memory_order_acquire) & mask)) return false;
+        return (word.fetch_and(~mask, std::memory_order_acq_rel) & mask) != 0;
+    }
+
     using L2Table = std::array<ShadowEntry, L2Size>;
     struct UnmapRange {
         VAddr addr;
@@ -426,6 +479,9 @@ private:
 
     // Exclusive to GpuCommandProcessor thread (no lock).
     std::vector<std::unique_ptr<L2Table>> l1;
+    std::array<std::atomic<u64>, BitmapWords> dirty_pages{};
+    bool invalidating_from_scan{};
+    u64 scan_frame{};
     u64 g_gen{1};
     u64 last_ext{0};
     Counters flip_counters{};

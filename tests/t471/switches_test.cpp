@@ -12,12 +12,12 @@ static int captures;
 extern "C" void t8_diag_capture_pm4_one_frame(){++captures;}
 int main(){
  t8_diag_reset(); for(unsigned i=0;i<4;++i)assert(t8_diag_get(i)==0);
- unsigned limits[]={2,4,2,3};
+ unsigned limits[]={2,5,2,3};
  for(unsigned i=0;i<4;++i){for(unsigned value=0;value<limits[i];++value){assert(t8_diag_set(i,value)==0);assert(t8_diag_get(i)==value);}assert(t8_diag_set(i,limits[i])==-1);}
  assert(t8_diag_set(4,0)==-1);assert(t8_diag_get(4)==UINT32_MAX);
  auto shaders=t8_diag_shader_options();assert(shaders.mrt_remap&&shaders.lds_barriers&&shaders.requires_restart);
- std::thread writer([]{for(unsigned i=0;i<100000;++i)assert(t8_diag_set(T8_DIAG_HASH,i%4)==0);});
- for(unsigned i=0;i<100000;++i)assert(t8_diag_get(T8_DIAG_HASH)<4);writer.join();
+ std::thread writer([]{for(unsigned i=0;i<100000;++i)assert(t8_diag_set(T8_DIAG_HASH,i%5)==0);});
+ for(unsigned i=0;i<100000;++i)assert(t8_diag_get(T8_DIAG_HASH)<5);writer.join();
  t8_diag_reset();for(unsigned i=0;i<4;++i)assert(t8_diag_get(i)==0);
  assert(T8::Diag::GcThreshold(100)==100);t8_diag_set(T8_DIAG_GC,T8_GC_AGGRESSIVE);assert(T8::Diag::GcThreshold(100)==75);t8_diag_set(T8_DIAG_GC,T8_GC_RELAXED);assert(T8::Diag::GcThreshold(100)==110);
  T8::Profile::snapshots.Reset();LiftVcProfile p{};p.frames=2;p.R_cp_ns=4000000;p.S_scan_ns=2000000;p.bytes_hashed=1048576;T8::Profile::snapshots.Publish(p);T8::Profile::gpu_ns=6000000;

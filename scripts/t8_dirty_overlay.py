@@ -201,6 +201,11 @@ def generate(root, u):
     )
     p.write_text(s)
 
+    p = root / 'src/video_core/renderer_vulkan/vk_rasterizer.cpp'
+    s = p.read_text().replace('bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {',
+        'bool Rasterizer::InvalidateMemory(VAddr addr, u64 size) {\n    dirty_scanner.NotifyWrite(addr, size);')
+    p.write_text(s)
+
     # 5. page_manager.cpp (Switch no-op bridge): forward OnGpuUnmap to dirty_scanner.OnUnmap
     p = root / 'src/video_core/page_manager.cpp'
     s = p.read_text()

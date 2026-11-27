@@ -10,5 +10,7 @@ int main(){
  t8_diag_set(T8_DIAG_HASH,T8_HASH_OFF);c=scanner.GetTotalCounters();scanner.ScanImage(2,addr+4096,4096);assert(scanner.GetTotalCounters().bytes_hashed==c.bytes_hashed);
  t8_diag_set(T8_DIAG_HASH,T8_HASH_SAMPLED);T8::Diag::frame=1;scanner.ScanImage(2,addr+4096,4096);assert(scanner.GetTotalCounters().bytes_hashed==c.bytes_hashed);T8::Diag::frame=4;scanner.ScanImage(2,addr+4096,4096);assert(scanner.GetTotalCounters().bytes_hashed==c.bytes_hashed+4096);
  t8_diag_set(T8_DIAG_HASH,T8_HASH_SCOPED);c=scanner.GetTotalCounters();scanner.ScanImage(2,addr+4096,4096);assert(scanner.GetTotalCounters().bytes_hashed==c.bytes_hashed+4096);
- puts("T471_FOUR_HASH_MODES_BEHAVIOR_PASS");
+ t8_diag_set(T8_DIAG_HASH,T8_HASH_TRACKED);c=scanner.GetTotalCounters();scanner.AdvanceFrame();scanner.ScanImage(3,addr,8192);
+ assert(scanner.GetTotalCounters().bytes_hashed==c.bytes_hashed+8192); // high host VA: conservative fallback
+ puts("T498_FIVE_HASH_MODES_BEHAVIOR_PASS");
 }

@@ -20,7 +20,7 @@ void t8_diag_reset(void) {
  T8::Diag::frame.store(0);
 }
 int t8_diag_set(uint32_t option,uint32_t value) {
- constexpr uint32_t counts[]={2,4,2,3};
+ constexpr uint32_t counts[]={2,5,2,3};
  if(option>=4 || value>=counts[option]) return -1;
  auto old=T8::Diag::options[option].exchange(value,std::memory_order_relaxed);
  if(option==T8_DIAG_HASH && old!=value) T8::Diag::hash_revision.fetch_add(1,std::memory_order_release);
