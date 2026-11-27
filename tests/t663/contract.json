@@ -1,0 +1,26 @@
+{
+  "task": "T663",
+  "base": "f2d3a7a4",
+  "production_integration": "videocore GFX_O includes ouncevk_channel_tap.o; graphics LDFLAGS wrap nvIoctl and nvIoctl2. No callbacks replaced. Real OunceVK + tap + libnx relocatable link proven by map/nm/relocations; not a full game ELF/NRO.",
+  "upstream": {
+    "pr593": "https://github.com/freefrank/LostOdysseyRecomp/pull/593",
+    "pr_head": "5cf6cb8ddfabe55798988665805fff3f3d8f9b30",
+    "ouncevk_tag": "20261117.1",
+    "ouncevk_commit": "06d7dbdf8346325a171c117bf29414724f10a8b2",
+    "health_source": "src/nouveau/vulkan/nvkmd/nvgpu/nvkmd_nvgpu_native_completion.c:57",
+    "submit_source": "src/nouveau/vulkan/nvkmd/nvgpu/nvkmd_nvgpu_native_submit.c:83",
+    "finding": "Health ioctl returns full 16-byte notification; driver exposes only status. Tap can retain info32 passively there. Failed Ioctl2 submit returns before completion health, requiring a specific one-time health query on that exact fd. PR593 contains neither channel tap nor evidence for raw fault address layout. Installed libouncevk matches release package exactly; see driver-version.json."
+  },
+  "error_capture": "On first successful health notification with nonzero status: preserve it then query raw info once. On first failed submit request 0xc018481b: claim capture before query, call __real_nvIoctl 0xc0104817 on its fd; if successful query raw 0x80804816 once. Failed health never triggers raw query. All trigger rc, notification rc, raw rc, raw bytes and provenance retained. Never retries or guesses fd.",
+  "publication": "Claim prevents recursive diagnostics. Publish release-store before one preopened fatal-writer call, before returning to driver. Reentrant dump while publication in-flight returns without consuming one-shot. Fatal consumes only CPU snapshots; no Vulkan, nvIoctl or additional waits. Writer itself uses existing bounded write/fsync; I/O failure can prevent persistence.",
+  "class_format": "libnx switch/nvidia/ioctl.h NvNotification offset info32=8,status=14,size=16 and NvNotificationType enums accredited by Switch compile-time assertions; raw NvError size=128 only. Class unavailable when health rc failed or status zero. Unknown class numbers remain unknown. Fault address not decoded.",
+  "limitations": [
+    "Map remains T351 imported arena host CPU ranges/handles only; no GPU address or image map.",
+    "No capture if driver exits without health query or rejected submit; queries on other ioctl types are not broadened.",
+    "Concurrent fatal before capture publication may omit channel snapshot; no waiting added.",
+    "Driver callback behavior not physically tested; GNU interposition chain and actual driver relocations proved.",
+    "T661 historical evidence retained; this contract supersedes passive-only nvIoctl2 limitation.",
+    "No EOS/audio/resolution/LDS/61 changes. No NRO/FTP."
+  ],
+  "tests": "Seven current mocks (passive, rejected submit, failed health, failed raw info, healthy notification, reentrant query, reentrant writer); four legacy regression cases; real driver/link relocations; Switch tap/session/six inline consumers and libnx ABI assertions."
+}

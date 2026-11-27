@@ -15,12 +15,14 @@ uint32_t nvIoctl(uint32_t fd,uint32_t request,void* arg) {
  return 123;
 }
 uint32_t __wrap_nvIoctl(uint32_t,uint32_t,void*);
+uint32_t nvIoctl2(uint32_t fd,uint32_t request,void*arg,const void*in,size_t size){(void)fd;(void)request;(void)arg;(void)in;(void)size;return 0;}
 const char* lift_session_build(void){return "0123456789abcdef0123456789abcdef";}
 const char* lift_session_run(void){return "fedcba9876543210fedcba9876543210";}
 int lift_session_fatal_write(const char* p,unsigned long n){assert(n<sizeof output);memcpy(output,p,n);output[n]=0;++writes;return 1;}
 int main(int argc,char**argv){assert(argc==2);mode=atoi(argv[1]);unsigned char n[16];LoChannelError e;
  assert(!lo_ouncevk_channel_error(&e));assert(calls==0);
  assert(__wrap_nvIoctl(42,99,n)==123);assert(calls==1);
+ lo_ouncevk_channel_range(4096,8192,99,1);
  int fault=mode;mode=0;clock_t a=clock();for(unsigned i=0;i<1000000;i++)assert(__wrap_nvIoctl(42,0xc0104817u,n)==0);clock_t b=clock();
  mode=fault;assert(__wrap_nvIoctl(42,0xc0104817u,n)==(mode==2?7u:0u));
  if(mode==1||mode==2||mode==3){assert(lo_ouncevk_channel_error(&e));assert(info_calls==(mode==2?0u:1u));assert(e.notificationRc==(mode==2?7u:0u));if(mode==1||mode==3)assert(e.info32==31);}

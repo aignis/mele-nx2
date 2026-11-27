@@ -1,0 +1,8 @@
+{
+  "release_url": "https://github.com/ouncebrew/ouncevk/releases/tag/20261117.1",
+  "source_commit": "06d7dbdf8346325a171c117bf29414724f10a8b2",
+  "package_sha256": "061dd6a172255e272c5258578745533db043aff05e8b321d8a86850fd702ffeb",
+  "release_lib_sha256": "7e2643ffa1db263cae45ae3d3568fbab40e6ecd25838351035a622f1b583d15e",
+  "installed_lib_sha256": "7e2643ffa1db263cae45ae3d3568fbab40e6ecd25838351035a622f1b583d15e",
+  "same_library": true
+}

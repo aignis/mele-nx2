@@ -1,0 +1,12 @@
+0000000000001260 T __wrap_nvIoctl
+000000000000130c T __wrap_nvIoctl2
+0000000000001150 T lo_ouncevk_channel_dump
+0000000000000148 t lo_ouncevk_channel_dump.part.0
+00000000000000c0 T lo_ouncevk_channel_error
+0000000000000000 T lo_ouncevk_channel_error_name
+0000000000001080 T lo_ouncevk_channel_range
+0000000000000000 T nvIoctl
+0000000000000000 T nvIoctl2
+0000000000000000 T nvIoctl3
+0000000000000000 t nvkmd_nvgpu_native_channel_health
+0000000000000000 t nvkmd_nvgpu_native_submit_once_endpoint

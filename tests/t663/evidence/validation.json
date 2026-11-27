@@ -1,0 +1,63 @@
+{
+  "result": "PASS",
+  "switch_units": [
+    {
+      "object": "src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "7c8f22e35447858880afa6d2158ecc1a3f578d0f1d5a12d66818e2a51b2b3116",
+      "depfile_sha256": "5e2704059b4d235e17148955a690c3e9c893eea98dfd07ef0140b52041d35bfa"
+    },
+    {
+      "object": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "be9845a9eb5d19bd00a6052f6596756b82cbb1071f820a4c97960773dd5b9fd2",
+      "depfile_sha256": "0e83d34f61f52f5d0dfedd313ee02207656f90f241590086ce58578e0cd0368f"
+    },
+    {
+      "object": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "7be4358f80a2e539b90dda656b17bd0c75040a34598e643c4dac0f429f0af393",
+      "depfile_sha256": "51278a4eceafa9f8a2bab2101e20d509e10b3755e3ee0e9137ab2ab89949c674"
+    },
+    {
+      "object": "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "sha256": "9689377001b5b032c2cda49973dbced334893d4b680177e59ee27d8b9d91af02",
+      "depfile_sha256": "54038ee05b09453023a90f7d467c5b011cc0b1728a62f97d65fc09a7e67a0981"
+    },
+    {
+      "object": "src__video_core__buffer_cache__buffer.cpp.o",
+      "sha256": "72ccf06cec56a3f3a0efc3e15438baee49802c9ffde22f4491c4d1be698c04b4",
+      "depfile_sha256": "4fbd255ecc67fabe3cab7339564b2b948950d978c8cee5b151a98f6ada77c942"
+    },
+    {
+      "object": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "07bd54b5000eadc60e8bc0002be049f22926baea217015479cd3a485a79c1e5f",
+      "depfile_sha256": "615f5fb77bab2a3ac359a151f25a28a8ca09b572adad67b89a0b2dfa0fa8a139"
+    }
+  ],
+  "tap_sha256": "6f43b599366e23058b94f68bf7a41bb74d55e2e42bd26f7aae851aa92f77a3c6",
+  "tap_source_sha256": "8cdb7d21b9fd877776d3ebcc7e4224c55d412918b767d2416dc735be47fc0d50",
+  "header_sha256": "5188d6e9cc149a27a9cf696b60b72cb94b95604f141906f1d578a48bcc8e8fca",
+  "real_link_map_sha256": "26769f5395b70a98c7665f70bfe5bea1f9094a179f5d5a887d366f67a3012f82",
+  "real_link_object_sha256": "20615183722c5698fc17001489823355aab1f6af7db3a83e295b73e0169ff8bd",
+  "real_link_command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-nostdlib",
+    "-r",
+    "/home/icasula/e3-t663-real-link/tap.o",
+    "-Wl,--whole-archive",
+    "/opt/devkitpro/portlibs/switch2/lib/libouncevk.a",
+    "-Wl,--no-whole-archive",
+    "-L/opt/devkitpro/libnx/lib",
+    "-lnx",
+    "-Wl,--wrap=nvIoctl,--wrap=nvIoctl2,-Map=/home/icasula/e3-t663-real-link/real-link.map",
+    "-o",
+    "/home/icasula/e3-t663-real-link/real-link.o"
+  ],
+  "abi_object_sha256": "7bf771bb63a59b89e7253cf79fd1e17e5151aa21b800fb30932b877b0d720f1b",
+  "nro_generated": false,
+  "physical_validation": false,
+  "paths": {
+    "switch": "/home/icasula/e3-t663-switch",
+    "real_driver_link": "/home/icasula/e3-t663-real-link",
+    "mocks": "/home/icasula/e3-t663-bank",
+    "regression": "/home/icasula/e3-t663-regression"
+  }
+}
