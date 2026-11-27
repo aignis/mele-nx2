@@ -1,0 +1,7 @@
+{
+  "resources": "/home/icasula/e2-integration-me1",
+  "receipt": "/home/icasula/nro-staging-20261127/54-phase3-ME1.delivery.json",
+  "backend": "/home/icasula/e2-t583-prepare-gui/tools/prepare_sd.py",
+  "corpus_rsp": "/home/icasula/me1-permanent/switch-two-core-corpus/switch-corpus.rsp",
+  "work_root": "/home/icasula/"
+}

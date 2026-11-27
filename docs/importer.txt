@@ -1,0 +1,18 @@
+ME1 · Preparar para Switch
+Abre ME1-Preparador.exe, selecciona el dump y pulsa Preparar para Switch.
+Edición soportada: CUSA19500 A0100, ME1/LTCG-BioGame.elf.
+Salida SD completa: dump/switch (o switch-2, switch-3 si existe). Nunca sobrescribe.
+Se prepara fuera del dump y publica mediante rename en el mismo volumen.
+Los originales permanecen intactos. Cancelar conserva staging y registros; no publica salida.
+Python Windows y motor sellado 46d1fcaa incluidos. Conserva resources junto al EXE.
+Go Windows y WSL Ubuntu con backend git sellado 46d1fcaa, corpus B1, datos NRO54,
+SDK y toolchains deben estar ya disponibles. Se detectan antes de preparar; no se instalan automáticamente.
+La configuración de despliegue incluida identifica esos recursos en este equipo; no es un instalador autónomo ni un paquete portable a equipos sin ese entorno.
+Los detalles y fallos quedan en el log. Abrir salida permite abrir switch si ya existe.
+Shaders: compilación en consola; precarga offline pendiente; vkpc no es portable.
+No incluye juego, corpus, SDK ni shaders. No se ha validado físicamente este paquete en consola.
+CLI original conservada en resources/engine/scripts/prepare-sd.cmd (requiere Python externo); el flujo GUI usa Python incluido.
+Build: Python 3.11.9 x64; venv y pip install -r scripts/prepare-exe-requirements.txt.
+Export Linux: python3 scripts/export_importer.py REPO EXPORT_NUEVO
+Build Windows: powershell -File EXPORT/scripts/build-importer.ps1 -Python VENV/Scripts/python.exe -Export EXPORT -Output ENTREGA_NUEVA -BuildRoot BUILD_SEPARADO
+export.json y build-receipt.json acreditan commit, blobs, fuente exacto, SHA256 y LF/CRLF sin conversión.
