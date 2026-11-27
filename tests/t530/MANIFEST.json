@@ -1,0 +1,33 @@
+{
+  "branches": {
+    "e2/t500-nro48-phase2-bitmap": "385b7baa5fb9904ee275635bb393453562808755",
+    "e2/t509-fix-cp-ms-telemetry": "bb89644dc6f76b38064607dcb90cedef6c8438f1",
+    "e2/t516-audio-import-diag": "5666e58294e9fd31c21ac005ea17244f78f37476",
+    "e2/t521-vkpc-periodic-save": "cfc05e4562ecf899ba035f4679849338ef41f43e",
+    "e3/t525-nro49-lib": "f170e64decbda17c266359d4d8adfc12eed4f024",
+    "e3/t512-stencil-fast-detile": "8d73a6c6d2eb1a9baa54eedb59288c86528b81f9",
+    "e3/t506-gds-devlocal-stencil-prof": "0b44f3775a0cafc4cd369b709c9087f2ae1fe5f7",
+    "e1/t514-vma-budget-devicelost-diag": "ff9c599613b15d48e9df1bb46224f00e03410b18",
+    "e3/t499-nro48-lib": "82492d83b136f2834b287def4b0e1363c31b5ce7",
+    "e2/t527-nro49-link": "2e7d16418fd6182e0493956693893f63dc9ad806",
+    "e3/t529-nro49-lib-full": "1dbdad9df9b97319fff6b3d1d67a0a5f33bf67f0"
+  },
+  "bytes": 181850168,
+  "build_id": "c16a5af5f9e9f93cade443369eda6a8a",
+  "sha256": "01207fb419d2add3b8fdb4251e1cc628925d78ed387cbd0e4d83b0ab3141e423",
+  "library_sha256": "03708dd3f57b8e17ca0ea870e076f5154edca0cd35e776b8d964607405269967",
+  "guards": {
+    "ar-abi-mtime": "PASS",
+    "abi-sentinels": "PASS",
+    "mrt-remap-export": "PASS",
+    "build_id": "PASS",
+    "run-link": "PASS",
+    "nm": "PASS",
+    "objdump": "PASS",
+    "sessions": "PASS",
+    "ISA": "PASS",
+    "vkpc_link": "PASS",
+    "sampler_vkpc": "PASS"
+  },
+  "supersedes_build_id": "72732031f875a5824aec5983ff8805bf"
+}
