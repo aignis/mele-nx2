@@ -1,0 +1,53 @@
+{
+  "tree": "/home/icasula/e3-t603-switch-lds-uniform/tree",
+  "jobs": "/home/icasula/e3-t603-switch-lds-uniform/jobs.json",
+  "native_archive_contract": {
+    "derivation": "SHA256(T588-portable-SRT-v1, base identity, source hashes, actual serializer)",
+    "identities": {
+      "1c7896dad0b65d697d19e4425eb9b9d0d0e517f1dbcdc98a417da93fc88223d5": "790a57112bcb726e29fa50ab49449dabd3fb57e8ced530c5b0a6c63c7c4396a7",
+      "c6979dcb89f3c58fae0ef9ff47c4ca6062e7970b4d013fe44b10c6400e5ae703": "94db1732f80b39a5677b2496cf2c62338800aa396782a2dba2a5d609c9ed5e90"
+    },
+    "inputs": {
+      "scripts/t588_srt_format.py": "4ef3b007adf099cbfed3353ec57e96bdc2864844ff9cbe3e67d9e21e0483331a",
+      "renderer/switch_videocore/include/t235_srt_format.h": "a01a80663de19745c833e9b91488653930ea5311dba96b817e7df8e68921845c",
+      "renderer/switch_videocore/include/t235_srt_serialization.inc": "490da2b8bd9ce749c80aff24525606616515ac0e34f270dba1f86e91a13fb0d7"
+    },
+    "serializer_sha256": "7bc83453810338c56626b439fda483e73094ad570cfd3a9758c40d971a78804f",
+    "package_blobs_modified": false
+  },
+  "objects": [
+    {
+      "name": "vk_pipeline_cache-1",
+      "status": "PASS",
+      "sha256": "468b17a2e9d3376f2168b59280d553e1ceec9429f3f095f6c0a65da1b2bcba30",
+      "depfile": "/home/icasula/e3-t603-switch-lds-uniform/vk_pipeline_cache-1.d",
+      "depfile_sha256": "67026e5be8ded35658ea6d28b77e63b8be0f894072e887a010334aef2c63ea31",
+      "dependencies": 1247
+    },
+    {
+      "name": "vk_pipeline_serialization-1",
+      "status": "PASS",
+      "sha256": "9884dbbdc7861cd2884c16829c0714f37d6a76dd3b5a08c10b11c432d0a0e23f",
+      "depfile": "/home/icasula/e3-t603-switch-lds-uniform/vk_pipeline_serialization-1.d",
+      "depfile_sha256": "c07115c61f4a87075f7edbe0f991ba469d76b70f8738cde5de47027f72055d0b",
+      "dependencies": 1177
+    },
+    {
+      "name": "cache_storage-1",
+      "status": "PASS",
+      "sha256": "c20bbd6cc6f2d810e2fae0fef3294ac65f152dc75300a5e62b4b1e875310451c",
+      "depfile": "/home/icasula/e3-t603-switch-lds-uniform/cache_storage-1.d",
+      "depfile_sha256": "52dab97f6c17d017d06488c3092699028596249c3ee90e9476dc69d45643547a",
+      "dependencies": 1225
+    },
+    {
+      "name": "shared_memory_barrier_pass-1",
+      "status": "PASS",
+      "sha256": "76117a1152bc7e536adb1a61c08f73a82778530f653159cf9b4783dcca441956",
+      "depfile": "/home/icasula/e3-t603-switch-lds-uniform/shared_memory_barrier_pass-1.d",
+      "depfile_sha256": "8246335324366a8b1e03e4e4e64cbc9455b2df3f96750378b009af413c9ef7d9",
+      "dependencies": 1077
+    }
+  ],
+  "archive_or_NRO_updated": false
+}

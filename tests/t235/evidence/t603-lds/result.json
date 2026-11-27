@@ -1,0 +1,59 @@
+{
+  "task": "T603",
+  "status": "PASS causally supported LDS race fix on preserved PC capture",
+  "original_delivery": "abd2edf30b248d3252e3cf6af46e0ff51c9b2d75",
+  "diagnostic_branch_preserved": "a3cc17e69936dbb5248439837176b3cff072ad63",
+  "cause": "Without in-shader Workgroup synchronization, op70 depends on entry LDS contents. Four uniform barriers in the retranlated shader eliminate seed dependence. An extra API barrier does not change the original. No hash-specific production code or initialization patch.",
+  "profile_fix": "Conservative explicit Workgroup synchronization for every Vulkan compute profile with LDS; subgroup width capability is not used as a memory-ordering guarantee. No subgroup width request changed.",
+  "baseline_materialization": "Original T593 PC pipeline cache used driver-based needs_lds_barriers=false on llvmpipe. Repository pre-fix policy was !IsSubgroupSize64Supported(); both are replaced with conservative true. PC experiment preserves T593 ABI and changes only profile/barrier-pass behavior.",
+  "full_replay": {
+    "runs": 6,
+    "translations": [
+      71,
+      71,
+      0,
+      0,
+      71,
+      71
+    ],
+    "trace_records": [
+      1910,
+      1910,
+      1910,
+      1910,
+      1910,
+      1910
+    ],
+    "all_1016_trace_files_including_88_SPIRV_identical": true,
+    "rgba_outputs": 18,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "exact_sha256": "d8c68af6adb13af02963f30f130005f80bf40292ff4d2749f33e4767e133240a",
+    "control_control_checked_before_hits": true,
+    "no_tolerance_or_region_exclusion": true,
+    "no_added_GPU_readbacks_or_Finish": true
+  },
+  "switch": "Four TUs compiled uniformly with depfiles; portable T588 SRT archive contract preserved; no .a/NRO linked",
+  "limits": [
+    "One frozen op70 input set and one full 1686 PC capture on llvmpipe LLVM20.1.2, subgroup default8, LP_NUM_THREADS=1.",
+    "Original op70 alone was repeatable on fresh processes; dependence on two LDS seeds and convergence after barriers support the producer/consumer race, not standalone variability itself.",
+    "Uniformity audit is fixture-specific; not a proof for arbitrary translator control flow.",
+    "No claim that every possible LDS path has a producer; the tested output is independent of the two seeds after barriers.",
+    "No all-pass GPU-state equivalence proof: the full acceptance records CPU states and emitted SPIR-V, final RGBA; it adds no intermediate GPU observations.",
+    "No Switch physical/target-package acceptance, NRO or FTP."
+  ],
+  "evidence": {
+    "isolated": "/home/icasula/e3-t235-native-resume/tests/t235/evidence/t603-lds/isolated.json",
+    "uniformity": "/home/icasula/e3-t235-native-resume/tests/t235/evidence/t603-lds/uniformity.json",
+    "acceptance": "/home/icasula/e3-t235-native-resume/tests/t235/evidence/t603-lds/acceptance.json",
+    "switch": "/home/icasula/e3-t235-native-resume/tests/t235/evidence/t603-lds/switch.json"
+  },
+  "source_sha256": {
+    "renderer/switch_videocore/nro32/src/video_core/renderer_vulkan/vk_pipeline_cache.cpp": "66fd0c11a18ba2a15a991b52e92a42aab8751ab7fc9262e1fa40565315dd5db8",
+    "renderer/switch_videocore/patches/t106_shared_memory_barrier_pass.cpp": "c27b8252dab3140c30d2de670a5b1fae46441740dc0eff4950666eb45bf4a9ec",
+    "tests/t235/isolated_op70.cpp": "500e29a3ab419788f3cef9abe65d44b4ae39a36afbd3939e60a66fc46daea98d"
+  },
+  "isolated_fixed_shader_equals_full_replay_shader_bytes": "/home/icasula/e3-t603-fixed-acceptance/baseline-1/trace/shader-ef9fd36c9c004d09f7ac3863010936e2.spv"
+}

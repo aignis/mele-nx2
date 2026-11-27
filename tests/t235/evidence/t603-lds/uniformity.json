@@ -1,0 +1,46 @@
+{
+  "shader": "/home/icasula/e3-t603-translate-run/trace/shader-ef9fd36c9c004d09f7ac3863010936e2.spv",
+  "sha256": "5cf6b82536cd38582dcb2201a39cbb65eeed3dbb2166be50694b5677ea9b2c19",
+  "barriers": [
+    {
+      "block": 85,
+      "execution_scope": 2,
+      "memory_scope": 2,
+      "semantics": 264
+    },
+    {
+      "block": 85,
+      "execution_scope": 2,
+      "memory_scope": 2,
+      "semantics": 264
+    },
+    {
+      "block": 85,
+      "execution_scope": 2,
+      "memory_scope": 2,
+      "semantics": 264
+    },
+    {
+      "block": 85,
+      "execution_scope": 2,
+      "memory_scope": 2,
+      "semantics": 264
+    }
+  ],
+  "divergent_selections": [
+    {
+      "header": 83,
+      "predicate": 235,
+      "merge": 85,
+      "interior": [
+        84
+      ]
+    }
+  ],
+  "scope": "op70 fixture LocalInvocationId SSA dependency check; loop branches 87/89 uniform in this fixture only",
+  "execution_mode_4461": "SignedZeroInfNanPreserve 32; NOT subgroup size",
+  "sources": [
+    "https://github.khronos.org/SPIRV-Registry/extensions/KHR/SPV_KHR_float_controls.html",
+    "https://registry.khronos.org/SPIR-V/specs/unified1/SPIRV.html"
+  ]
+}

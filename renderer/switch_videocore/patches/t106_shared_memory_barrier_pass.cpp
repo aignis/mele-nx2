@@ -114,8 +114,8 @@ void SharedMemoryBarrierPass(IR::Program& program, const RuntimeInfo& runtime_in
     }
     const auto& cs_info = runtime_info.cs_info;
     const u32 shared_memory_size = cs_info.shared_memory_size;
-    // A guest wave spans multiple host subgroups when native wave64 is unavailable.
-    // Uniform LDS dependencies also require barriers in multi-wave workgroups.
+    // This flag describes explicit Workgroup memory ordering, not subgroup width.
+    // Device subgroup-size capabilities alone cannot elide these uniform barriers.
     if (shared_memory_size == 0 || !profile.needs_lds_barriers) {
         return;
     }
