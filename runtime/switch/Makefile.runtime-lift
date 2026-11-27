@@ -107,7 +107,7 @@ ifeq ($(GFX),1)
 TARGET := $(GFX_TARGET)
 BUILD := build-$(TARGET)
 ifeq ($(GFX_BACKEND),videocore)
-GFX_O := lift_render_job.o lift_videocore_bridge.o lift_videocore_stubs.o lift_profile_integration.o
+GFX_O := lift_render_job.o lift_videocore_bridge.o lift_videocore_stubs.o lift_profile_integration.o ouncevk_channel_tap.o
 else
 GFX_O := lift_render_job.o lift_gfx.o overlay.o me1_replay.o ouncevk_channel_tap.o shadps4_formats.o liverpool_to_vk.o number_utils.o shadps4_tiling.o amdgpu_tiling.o shadps4_rt.o
 endif
@@ -218,9 +218,9 @@ ifeq ($(GFX),1)
 VPATH += $(ROOT)/renderer/replay
 INCLUDE += -I$(ROOT)/renderer/replay -I$(ROOT)/third_party/shadps4_shader/include
 LIBPATHS += -L$(GCNLIB_DIR)
+LDFLAGS += -Wl,--wrap=nvIoctl
 ifeq ($(GFX_BACKEND),replay)
 LIBS := -lgcn_recompiler -lkaihen -lvulkan -lnx
-LDFLAGS += -Wl,--wrap=nvIoctl
 else
 ifneq ($(strip $(VIDEOCORE_LIB)),)
 LIBS := -Wl,--whole-archive $(VIDEOCORE_LIB) -Wl,--no-whole-archive $(LIBS)

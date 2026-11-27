@@ -1,0 +1,3 @@
+/opt/devkitpro/portlibs/switch2/lib/libouncevk.a:vulkan.o:                 U nvIoctl
+/opt/devkitpro/portlibs/switch2/lib/libouncevk.a:vulkan.o:                 U nvIoctl2
+/opt/devkitpro/portlibs/switch2/lib/libouncevk.a:vulkan.o:                 U nvIoctl3

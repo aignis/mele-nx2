@@ -9,6 +9,7 @@
 #ifdef __SWITCH__
 #include "common/logging/log.h"
 #include "lift_session.h"
+#include "ouncevk_channel_tap.h"
 #endif
 namespace T351 {
 struct Imported { VkDevice dev{}; VkDeviceMemory mem{}; VkBuffer buffer{}; VkDeviceSize size{},atom{}; bool mapped{}; };
@@ -57,7 +58,11 @@ inline bool Create(VkPhysicalDevice physical,VkDevice device,void* host,uint64_t
  result=d.vkAllocateMemory(device,&ai,nullptr,&mem);if(result!=VK_SUCCESS){d.vkDestroyBuffer(device,b,nullptr);return report("vkAllocateMemory",result,false);}
  result=d.vkBindBufferMemory(device,b,mem,0);if(result!=VK_SUCCESS){d.vkDestroyBuffer(device,b,nullptr);d.vkFreeMemory(device,mem,nullptr);return report("vkBindBufferMemory",result,false);}
  void* map{};result=d.vkMapMemory(device,mem,0,req.size,0,&map);if(result!=VK_SUCCESS){d.vkDestroyBuffer(device,b,nullptr);d.vkFreeMemory(device,mem,nullptr);return report("vkMapMemory",result,false);}
- imported={device,mem,b,req.size,limits.atom,true};return report("complete",VK_SUCCESS,true);
+ imported={device,mem,b,req.size,limits.atom,true};
+#ifdef __SWITCH__
+ lo_ouncevk_channel_range((uintptr_t)host,req.size,(uint64_t)b,1);
+#endif
+ return report("complete",VK_SUCCESS,true);
 }
 inline std::vector<Range> pending_ranges;
 inline std::mutex pending_mutex;
@@ -80,6 +85,10 @@ inline bool FlushPending(std::vector<Range>& local) {
 }
 inline void Submitted() {}
 inline void SubmitFailed(const std::vector<Range>& local) {std::lock_guard lock(pending_mutex);pending_ranges.insert(pending_ranges.end(),local.begin(),local.end());}
-inline void Destroy() {{std::lock_guard lock(pending_mutex);pending_ranges.clear();}auto &d=VULKAN_HPP_DEFAULT_DISPATCHER;if(!imported.buffer)return;if(imported.mapped)d.vkUnmapMemory(imported.dev,imported.mem);d.vkDestroyBuffer(imported.dev,imported.buffer,nullptr);d.vkFreeMemory(imported.dev,imported.mem,nullptr);imported={};}
+inline void Destroy() {{std::lock_guard lock(pending_mutex);pending_ranges.clear();}auto &d=VULKAN_HPP_DEFAULT_DISPATCHER;if(!imported.buffer)return;
+#ifdef __SWITCH__
+ lo_ouncevk_channel_range(0,0,(uint64_t)imported.buffer,0);
+#endif
+ if(imported.mapped)d.vkUnmapMemory(imported.dev,imported.mem);d.vkDestroyBuffer(imported.dev,imported.buffer,nullptr);d.vkFreeMemory(imported.dev,imported.mem,nullptr);imported={};}
 inline bool Sync(uint64_t offset,uint64_t size,bool flush) {Range r{};if(!AlignRange(offset,size,imported.size,imported.atom,r))return false;VkMappedMemoryRange range{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,nullptr,imported.mem,r.offset,r.size};auto &d=VULKAN_HPP_DEFAULT_DISPATCHER;auto result=flush?d.vkFlushMappedMemoryRanges(imported.dev,1,&range):d.vkInvalidateMappedMemoryRanges(imported.dev,1,&range);if(result==VK_SUCCESS){if(flush){++T376::flushes;T376::flush_bytes+=r.size;}else ++T376::invalidates;}return result==VK_SUCCESS;}
 }

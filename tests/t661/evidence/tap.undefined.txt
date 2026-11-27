@@ -1,0 +1,4 @@
+                 U __real_nvIoctl
+                 U lift_session_build
+                 U lift_session_fatal_write
+                 U lift_session_run
