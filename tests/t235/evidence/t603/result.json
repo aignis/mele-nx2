@@ -1,0 +1,27 @@
+{
+  "status": "incomplete_causality_not_demonstrated",
+  "first_observed_divergent_op": 70,
+  "kind": "DispatchDirect",
+  "shader": "cddb95e0",
+  "spirv": "7ff4e86f7282c59bda0cb3832aca3df6",
+  "output": {
+    "address": "0x83460000",
+    "format": "VK_FORMAT_R8_UNORM",
+    "width": 960,
+    "height": 540,
+    "baseline_different_bytes": 17
+  },
+  "observed_inputs": "All op70 GPU descriptor bytes, push constants, three bound images mip0/all layers, registers, specialization and SPIR-V equal. No special GDS/ClipPlanes buffer declared by this stage. Earlier GDS descriptors read back; disabled ClipPlanes null descriptors explicitly skipped.",
+  "limits": [
+    "Blocking copies change submission boundaries: all six final RGBA match, unlike original T593. Not an acceptance result.",
+    "Only mip zero read, multisample/undefined layouts skipped, descriptors >64 MiB skipped.",
+    "First divergence refers to observed snapshots, not proof no divergence in unobserved GPU state.",
+    "Shared u32/u64 variables alias by WorkgroupMemoryExplicitLayoutKHR; lack of u32 stores before loads alone does not prove uninitialized LDS.",
+    "No causal link established between op70 and original final RGBA differences."
+  ],
+  "next": "Investigate shared-memory visibility across subgroup32/workgroup64 in op70 and narrow synchronization instrumentation to preserve original final variation.",
+  "binary": "/home/icasula/e3-t603-build2/replay",
+  "binary_sha256": "73a413ee7a1a48746c249caaace8a35294b0ffee381bff5220372dceff25ec88",
+  "build_commands": "/home/icasula/e3-t603-build2/commands.json",
+  "numeric_spirv": "/home/icasula/e3-t603-controls2/op70.spvasm-numeric"
+}

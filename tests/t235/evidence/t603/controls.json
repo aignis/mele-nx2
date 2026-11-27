@@ -1,0 +1,55 @@
+{
+  "binary": "/home/icasula/e3-t603-build2/replay",
+  "sha256": "73a413ee7a1a48746c249caaace8a35294b0ffee381bff5220372dceff25ec88",
+  "manifest": "/home/icasula/e3-t5-f952-20261123/generic-1686-v1/manifest.json",
+  "manifest_sha256": "e6cc4e572c09a19aa0ac7ca4b28a817fbc58fb66e022666e18f37302beda37b2",
+  "runs": [
+    {
+      "case": "baseline",
+      "repeat": 1,
+      "rc": 0,
+      "translations": 71,
+      "images": [
+        {
+          "path": "/home/icasula/e3-t603-controls2/baseline-1/present-0.rgba",
+          "bytes": 8294400,
+          "sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+        },
+        {
+          "path": "/home/icasula/e3-t603-controls2/baseline-1/present-1.rgba",
+          "bytes": 8294400,
+          "sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+        },
+        {
+          "path": "/home/icasula/e3-t603-controls2/baseline-1/present-2.rgba",
+          "bytes": 8294400,
+          "sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+        }
+      ]
+    },
+    {
+      "case": "baseline",
+      "repeat": 2,
+      "rc": 0,
+      "translations": 71,
+      "images": [
+        {
+          "path": "/home/icasula/e3-t603-controls2/baseline-2/present-0.rgba",
+          "bytes": 8294400,
+          "sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+        },
+        {
+          "path": "/home/icasula/e3-t603-controls2/baseline-2/present-1.rgba",
+          "bytes": 8294400,
+          "sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+        },
+        {
+          "path": "/home/icasula/e3-t603-controls2/baseline-2/present-2.rgba",
+          "bytes": 8294400,
+          "sha256": "d7489c5f92e95426f405806b89a221d798c8dd31992b20de26caf7a97789fc99"
+        }
+      ]
+    }
+  ],
+  "scope": "Diagnostic blocking GPU readbacks, mip zero/all layers, bounded buffer descriptors; no acceptance tolerance"
+}

@@ -1,0 +1,28 @@
+T235_TRACE_OP op=70 kind=DispatchDirect
+T235_TRACE_BLOB op=70 stage=0 kind=regs bytes=212992 hash=f239cb409ae0d3ff1ed830ad517065e2 file=op-70-stage-0-regs.bin
+T235_TRACE_STAGE op=70 stage=5 pgm_hash=00000000cddb95e0 spirv=7ff4e86f7282c59bda0cb3832aca3df6
+T235_TRACE_BLOB op=70 stage=5 kind=gcn bytes=1384 hash=e1fcab1ccd6194a097c5a48397b2812a file=op-70-stage-5-gcn.bin
+T235_TRACE_BLOB op=70 stage=5 kind=userdata bytes=64 hash=8a6e16b2a65b724d49bf8d0cdf0eaf38 file=op-70-stage-5-userdata.bin
+T235_TRACE_BLOB op=70 stage=5 kind=flat bytes=144 hash=6478f06191e8fc0303a691101fb20fa2 file=op-70-stage-5-flat.bin
+T235_TRACE_BLOB op=70 stage=5 kind=srt bytes=256 hash=4d071df60ee531f421ccc890ebb6c276 file=op-70-stage-5-srt.bin
+T235_TRACE_BLOB op=70 stage=5 kind=specialization_native bytes=540 hash=db6b37a898bea472bef6f0bc33b49fa8 file=op-70-stage-5-specialization_native.bin
+T235_TRACE_INPUT op=70 stage=5 kind=buffer index=0 address=50da7480 bytes=1152 complete=1 hash=6d8593263fbbce06e91101cce8cf7f33 provenance=CPU_guest_backing_not_GPU_readback
+T235_TRACE_INPUT op=70 stage=5 kind=buffer index=1 address=50da7900 bytes=128 complete=1 hash=2692759f319a6b2611f3461a857f4f31 provenance=CPU_guest_backing_not_GPU_readback
+T235_TRACE_INPUT op=70 stage=5 kind=image index=0 address=82b58000 bytes=9437184 complete=1 hash=45c37e31a48c2fa9c10d5dacd2c3147b provenance=CPU_guest_backing_not_GPU_readback
+T235_TRACE_INPUT op=70 stage=5 kind=image index=1 address=7a3d0000 bytes=9437184 complete=1 hash=45c37e31a48c2fa9c10d5dacd2c3147b provenance=CPU_guest_backing_not_GPU_readback
+T235_TRACE_INPUT op=70 stage=5 kind=image index=2 address=83460000 bytes=655360 complete=1 hash=c210d23a838d20cb0629844043f9735f provenance=CPU_guest_backing_not_GPU_readback
+T235_TRACE_BLOB op=70 stage=0 kind=descriptor-0 bytes=1152 hash=6d8593263fbbce06e91101cce8cf7f33 file=op-70-stage-0-descriptor-0.bin
+T235_TRACE_BLOB op=70 stage=0 kind=descriptor-1 bytes=128 hash=2692759f319a6b2611f3461a857f4f31 file=op-70-stage-0-descriptor-1.bin
+T235_TRACE_BLOB op=70 stage=0 kind=push bytes=120 hash=948dc5ad5c1a6bb2045cfc885422416d file=op-70-stage-0-push.bin
+T235_TRACE_BLOB op=70 stage=0 kind=pre-image-2192932864-aspect-1 bytes=8294400 hash=22af72ac934402529fd54bf7ada1dfd6 file=op-70-stage-0-pre-image-2192932864-aspect-1.bin
+T603_IMAGE op=70 phase=pre address=82b58000 format=83 width=960 height=540 depth=1 layers=4 mips=1 aspect=1 bytes=8294400
+T235_TRACE_BLOB op=70 stage=0 kind=pre-image-2050818048-aspect-1 bytes=8294400 hash=619c19bd79603820bbbe019c9697403b file=op-70-stage-0-pre-image-2050818048-aspect-1.bin
+T603_IMAGE op=70 phase=pre address=7a3d0000 format=100 width=1920 height=1080 depth=1 layers=1 mips=1 aspect=1 bytes=8294400
+T235_TRACE_BLOB op=70 stage=0 kind=pre-image-2202402816-aspect-1 bytes=518400 hash=cca198bdd482d526e3939cf110d95370 file=op-70-stage-0-pre-image-2202402816-aspect-1.bin
+T603_IMAGE op=70 phase=pre address=83460000 format=9 width=960 height=540 depth=1 layers=1 mips=1 aspect=1 bytes=518400
+T235_TRACE_BLOB op=70 stage=0 kind=post-image-2192932864-aspect-1 bytes=8294400 hash=22af72ac934402529fd54bf7ada1dfd6 file=op-70-stage-0-post-image-2192932864-aspect-1.bin
+T603_IMAGE op=70 phase=post address=82b58000 format=83 width=960 height=540 depth=1 layers=4 mips=1 aspect=1 bytes=8294400
+T235_TRACE_BLOB op=70 stage=0 kind=post-image-2050818048-aspect-1 bytes=8294400 hash=619c19bd79603820bbbe019c9697403b file=op-70-stage-0-post-image-2050818048-aspect-1.bin
+T603_IMAGE op=70 phase=post address=7a3d0000 format=100 width=1920 height=1080 depth=1 layers=1 mips=1 aspect=1 bytes=8294400
+T235_TRACE_BLOB op=70 stage=0 kind=post-image-2202402816-aspect-1 bytes=518400 hash=a2520d25f04a69442c5846a061853b23 file=op-70-stage-0-post-image-2202402816-aspect-1.bin
+T603_IMAGE op=70 phase=post address=83460000 format=9 width=960 height=540 depth=1 layers=1 mips=1 aspect=1 bytes=518400
