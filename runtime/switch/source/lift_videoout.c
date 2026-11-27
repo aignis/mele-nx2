@@ -79,8 +79,13 @@ extern void lift_render_flip_at(int32_t index,int64_t arg,uint64_t addr) __attri
 #define VO_GROUPS 4
 #define VO_ATTR_SIZE 40u                 /* BufferAttribute: 8 x u32 + u64 (buffer.h) */
 #define VO_VBLANK_NS 16683350ull         /* 59.94 Hz */
+#if defined(LIFT_VIDEOOUT_REQUEST_720P) && LIFT_VIDEOOUT_REQUEST_720P
+#define VO_WIDTH 1280
+#define VO_HEIGHT 720
+#else
 #define VO_WIDTH 1920
 #define VO_HEIGHT 1080
+#endif
 
 static struct {
     int open;
@@ -356,13 +361,21 @@ static uint64_t vo_wait_vblank(const uint64_t *a) {
 /* sceVideoOutGetResolutionStatus(handle, SceVideoOutResolutionStatus *) */
 static uint64_t vo_resolution(const uint64_t *a) {
     uint64_t p = RSI;
-    if (!port_ok(RDI)) return VO_E_INVALID_HANDLE;
-    if (!gok(p, 44)) return VO_E_INVALID_ADDRESS;
+    if (!port_ok(RDI)) {
+        fprintf(stderr,"VIDEOOUT_RESOLUTION handle=%lld address=%llx rc=%x\n",(long long)RDI,(unsigned long long)p,VO_E_INVALID_HANDLE);
+        return VO_E_INVALID_HANDLE;
+    }
+    if (!gok(p, 44)) {
+        fprintf(stderr,"VIDEOOUT_RESOLUTION handle=%lld address=%llx rc=%x\n",(long long)RDI,(unsigned long long)p,VO_E_INVALID_ADDRESS);
+        return VO_E_INVALID_ADDRESS;
+    }
     put32(p + 0, VO_WIDTH); put32(p + 4, VO_HEIGHT);           /* full */
     put32(p + 8, VO_WIDTH); put32(p + 12, VO_HEIGHT);          /* pane */
     put64(p + 16, 3);                                         /* SCE_VIDEO_OUT_REFRESH_RATE_59_94HZ */
     float inch = 50.0f; memcpy(guest + p + 24, &inch, 4);
     memset(guest + p + 28, 0, 16);                            /* flags, reserved */
+    fprintf(stderr,"VIDEOOUT_RESOLUTION handle=%lld address=%llx rc=0 full=%ux%u pane=%ux%u refresh=3\n",
+            (long long)RDI,(unsigned long long)p,VO_WIDTH,VO_HEIGHT,VO_WIDTH,VO_HEIGHT);
     return VO_OK;
 }
 

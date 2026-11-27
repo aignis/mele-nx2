@@ -66,7 +66,15 @@ int main(void) {
     CHECK(call("sceVideoOutOpen", 0xff, 0, 0, 0, 0) == 0x80290009u, "second Open busy");
 
     CHECK(call("sceVideoOutGetResolutionStatus", h, STATUS, 0, 0, 0) == 0, "GetResolutionStatus ok");
-    CHECK(g32(STATUS) == 1920 && g32(STATUS + 4) == 1080 && g64(STATUS + 16) == 3, "1920x1080 @ 59.94");
+    #if defined(LIFT_VIDEOOUT_REQUEST_720P) && LIFT_VIDEOOUT_REQUEST_720P
+    CHECK(g32(STATUS) == 1280 && g32(STATUS + 4) == 720, "720p request");
+#else
+    CHECK(g32(STATUS) == 1920 && g32(STATUS + 4) == 1080, "default 1080p");
+#endif
+    CHECK(g32(STATUS+8)==g32(STATUS) && g32(STATUS+12)==g32(STATUS+4), "full/pane coherent");
+    CHECK(g64(STATUS+16)==3, "refresh unchanged");
+    CHECK(call("sceVideoOutGetResolutionStatus", 99, STATUS, 0, 0, 0)==0x8029000Bu, "resolution invalid handle");
+    CHECK(call("sceVideoOutGetResolutionStatus", h, (64u<<20)-43, 0, 0, 0)==0x80290002u, "resolution short address");
     CHECK(call("sceVideoOutConfigureOutputMode_", h, 0, 0x6000, 0, 0) == 0, "ConfigureOutputMode_");
     CHECK(call("sceVideoOutModeSetAny_", 0x6000, 0x30, 0, 0, 0) == 0 && g32(0x6000) == 0x30 &&
           guest[0x6004] == 0xff, "ModeSetAny_ fills 0xff and size");
