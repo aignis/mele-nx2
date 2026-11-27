@@ -31,6 +31,7 @@ int lift_2c0_profile_available(void);
 uint32_t lift_2c0_role_handle(Lift2c0Role role);
 void lift_2c0_bind_role(Lift2c0Role role);
 void lift_2c0_bind(const char *name,int guest);
+uint32_t lift_2c0_role_handle(Lift2c0Role role);
 #ifdef __cplusplus
 }
 #endif

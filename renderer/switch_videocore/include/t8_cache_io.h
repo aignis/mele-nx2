@@ -8,6 +8,8 @@
 #include <cstring>
 #include <filesystem>
 #include <vector>
+#include <thread>
+#include <algorithm>
 #define XXH_INLINE_ALL
 #include <xxhash.h>
 #include <unistd.h>
@@ -81,7 +83,8 @@ inline bool Read(const std::filesystem::path& path,std::vector<unsigned char>& o
  return ReadDetailed(path,out)==ReadStatus::Hit;
 }
 // Destination is never removed. A filesystem unable to replace atomically keeps its old cache.
-inline bool WriteImpl(const std::filesystem::path& dst,const void* data,size_t bytes) {
+using Cancel = bool (*)(void*);
+inline bool WriteImpl(const std::filesystem::path& dst,const void* data,size_t bytes,Cancel cancel=nullptr,void* ctx=nullptr) {
  if(!bytes || bytes>MaxBlob)return false;
  std::filesystem::path tmp; int fd=-1;
  for(unsigned n=0;n<100000;n++) {
@@ -95,11 +98,17 @@ inline bool WriteImpl(const std::filesystem::path& dst,const void* data,size_t b
  if(!f){::close(fd);std::error_code ec;std::filesystem::remove(tmp,ec);return false;}
  const auto h=MakeHeader(bytes);
  bool ok=std::fwrite(&h,1,sizeof(h),f)==sizeof(h);
- if(ok)ok=!Fail("write") && std::fwrite(data,1,bytes,f)==bytes;
+ for(size_t offset=0;ok && offset<bytes;) {
+  if((cancel && cancel(ctx)) || Fail("write")){ok=false;break;}
+  const size_t chunk=cancel?std::min(bytes-offset,size_t(256*1024)):bytes-offset;
+  ok=std::fwrite(static_cast<const unsigned char*>(data)+offset,1,chunk,f)==chunk;
+  offset+=chunk;if(cancel)std::this_thread::yield();
+ }
  if(std::fflush(f) || Fail("flush"))ok=false;
  if(::fsync(fileno(f)) || Fail("sync"))ok=false;
  if(std::fclose(f))ok=false;
  if(Fail("close"))ok=false;
+ if(cancel && cancel(ctx))ok=false;
  if(ok) {
   if(Fail("replace")) ok=false;
   else if(Rename(tmp.string().c_str(),dst.string().c_str())!=0) {
@@ -124,11 +133,11 @@ inline bool WriteImpl(const std::filesystem::path& dst,const void* data,size_t b
  return ok;
 }
 
-inline bool Write(const std::filesystem::path& original,const void* data,size_t bytes) {
+inline bool Write(const std::filesystem::path& original,const void* data,size_t bytes,Cancel cancel=nullptr,void* ctx=nullptr) {
  if(!HasBuild()) return false;
  const auto& dst=original;
  std::error_code build_ec;std::filesystem::create_directories(dst.parent_path(),build_ec);if(build_ec)return false;
- const bool ok=WriteImpl(dst,data,bytes);
+ const bool ok=WriteImpl(dst,data,bytes,cancel,ctx);
  if(ok)++write_ok;else {++write_failed;std::fprintf(stderr,"T171_CACHE_WRITE status=failed path=%s bytes=%zu\n",dst.string().c_str(),bytes);}
  return ok;
 }

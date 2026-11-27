@@ -11,6 +11,7 @@ extern "C" void t33_compute(uint64_t);
 #include "video_core/cache_storage.h"
 #include "t8_cache_io.h"
 #include "t8_build_cache.h"
+#include "t521_vkpc_save.h"
 #if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
 #include <cstdio>
 #include <cstdlib>
@@ -410,6 +411,7 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
 
         RegisterPipelineData(graphics_key, pipeline_hash, sdata);
         ++num_new_pipelines;
+        T521::pipelines.fetch_add(1,std::memory_order_relaxed);
 
         if (EmulatorSettings.IsShaderCollect()) {
             for (auto stage = 0; stage < MaxShaderStages; ++stage) {
@@ -442,6 +444,7 @@ const ComputePipeline* PipelineCache::GetComputePipeline() {
                                                        modules[0], sdata, false);
         RegisterPipelineData(compute_key, sdata);
         ++num_new_pipelines;
+        T521::pipelines.fetch_add(1,std::memory_order_relaxed);
 
         if (EmulatorSettings.IsShaderCollect()) {
             auto& m = modules[0];
@@ -1182,6 +1185,7 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
 
         RegisterPipelineData(graphics_key, pipeline_hash, sdata);
         ++num_new_pipelines;
+        T521::pipelines.fetch_add(1,std::memory_order_relaxed);
 
         if (EmulatorSettings.IsShaderCollect()) {
             for (auto stage = 0; stage < MaxShaderStages; ++stage) {
@@ -1214,6 +1218,7 @@ const ComputePipeline* PipelineCache::GetComputePipeline() {
                                                        modules[0], sdata, false);
         RegisterPipelineData(compute_key, sdata);
         ++num_new_pipelines;
+        T521::pipelines.fetch_add(1,std::memory_order_relaxed);
 
         if (EmulatorSettings.IsShaderCollect()) {
             auto& m = modules[0];

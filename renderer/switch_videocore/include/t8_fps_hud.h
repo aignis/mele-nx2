@@ -318,6 +318,13 @@ struct State {
                         std::snprintf(text + used, sizeof text - used, "\n%s", value);
                     };
                     char extra[256];
+                    std::snprintf(extra,sizeof extra,"gpu_ms %.2f",b.gpu_ms); append(extra);
+                    if (!std::strstr(text,"clk_gpu_mhz")) {
+                        if(lift_overlay_clk_gpu_mhz) std::snprintf(extra,sizeof extra,"clk_gpu_mhz %llu",(unsigned long long)lift_overlay_clk_gpu_mhz());
+                        else std::snprintf(extra,sizeof extra,"clk_gpu_mhz --");
+                        append(extra);
+                    }
+                    if (!std::strstr(text,"rc=")) append("APM rc --");
                     if (b.shaders_compiling) {
                         std::snprintf(extra, sizeof extra, "SHADERS (%llu)", (unsigned long long)b.shaders_compiling);
                         append(extra);

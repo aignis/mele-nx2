@@ -7,6 +7,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/stat.h>
+#include <fcntl.h>
 static int calls;
 static int snapshot(char *p, size_t cap, void *ctx) {
     (void)ctx; __atomic_add_fetch(&calls, 1, __ATOMIC_RELAXED);
@@ -37,9 +38,12 @@ int main(int argc, char **argv) {
     }
     assert(lift_session_attach_path(extra));
     if (argc > 1 && !strcmp(argv[1], "fault")) {
-        assert(!unlink(extra)); assert(!mkdir(extra, 0700));
+        int bad = open("/dev/full", O_WRONLY); assert(bad >= 0);
+        struct stat target, candidate; assert(!stat(extra, &target));
+        int fd = -1; for (int i = 3; i < 1024; ++i) if (i != bad && !fstat(i, &candidate) && candidate.st_dev == target.st_dev && candidate.st_ino == target.st_ino) { fd = i; break; }
+        assert(fd >= 0 && dup2(bad, fd) == fd); close(bad);
         assert(!lift_session_append_profile("x", 1, 0)); assert(lift_profile_write_failed());
-        lift_session_end(); rmdir(extra); unlink(mainpath); puts("PROFILE_WRITE_FAILURE_PASS"); return 0;
+        lift_session_end(); unlink(extra); unlink(mainpath); puts("PROFILE_WRITE_FAILURE_PASS"); return 0;
     }
     if (argc > 1 && !strcmp(argv[1], "trunc")) {
         lift_profile_register(oversized, 0); assert(!lift_profile_sample(1, 0));
@@ -66,9 +70,10 @@ int main(int argc, char **argv) {
     assert(calls==2); assert(!lift_profile_write_failed());
     out=fopen(extra,"r"); assert(out); fseek(out,0,SEEK_END); long n=ftell(out); rewind(out);
     char *text=calloc(1,(size_t)n+1); assert(text && fread(text,1,(size_t)n,out)==(size_t)n); fclose(out);
-    assert(strstr(text,"tick=123 profile forged line\n"));
+    assert(strstr(text,"tick=123 SAMPLER seq="));
+    assert(strstr(text,"profile forged line \n"));
     assert(strstr(text,"PROFILE_TRUNCATED\n"));
-    char *stop=strstr(text,"BRIDGE_STOP\n"), *last=strstr(text,"tick=9 profile forged line\n"), *end=strstr(text,"RUN_END");
+    char *stop=strstr(text,"BRIDGE_STOP\n"), *last=strstr(text,"tick=9 SAMPLER seq="), *end=strstr(text,"RUN_END");
     assert(stop && last && end && stop<last && last<end); assert(!strstr(end+1,"RUN_END"));
     unlink(mainpath); unlink(extra); free(text); free(chunk); puts("PROFILE_SESSION_PASS"); return 0;
 }

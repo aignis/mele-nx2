@@ -1,3 +1,4 @@
+#include "lift_overlay.h"
 /* runtime-lift.nro entry: boots the lifted ME1 corpus (PIE/RELR, linked into this NRO) on the
  * real runtime/bare HLE, with the Switch-side platform layer in lift_*.c / lift_nro_io.c.
  *
@@ -360,6 +361,7 @@ int main(void) {
     *(volatile int *)0 = 1;
     mark("LIFT_FAULT_TEST NOT REACHED");
 #endif
+    lift_overlay_runtime_init();
     { extern void lift_perf_boost_start(void); lift_perf_boost_start(); }
     /* ---- step 4: runtime thread (32 MiB host stack), and in the full build the jump to the guest */
     {
@@ -393,6 +395,14 @@ idle:
     for (;;) {
         padUpdate(&pad);
         uint64_t hid = padGetButtons(&pad);
+        {
+            const uint64_t masks[] = {HidNpadButton_ZL,HidNpadButton_ZR,HidNpadButton_Minus,HidNpadButton_Up,HidNpadButton_Down,HidNpadButton_Left,HidNpadButton_Right,HidNpadButton_A,HidNpadButton_B};
+            uint32_t bits=0; for(unsigned i=0;i<9;i++) if(hid&masks[i]) bits|=1u<<i;
+            uint32_t filtered=lift_overlay_runtime_input(bits,armTicksToNs(armGetSystemTick()));
+            for(unsigned i=0;i<9;i++) if((bits&(1u<<i)) && !(filtered&(1u<<i))) hid &= ~masks[i];
+            extern void lift_perf_overlay_tick(void); extern void lift_overlay_sample_system(void);
+            lift_perf_overlay_tick(); lift_overlay_sample_system();
+        }
         if (lift_exit_chord_update(hid, padGetButtonsDown(&pad),
                                    HidNpadButton_Plus, HidNpadButton_Minus,
                                    padIsConnected(&pad))) break;

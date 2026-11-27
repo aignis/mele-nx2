@@ -177,6 +177,25 @@ def _detail(findings, name):
     return None
 
 
+class BuildIdentityTest(unittest.TestCase):
+    def test_header_identity_and_mismatch(self):
+        identity = bytes.fromhex("301e6ce0c70ec35b0febc85cf7b7f439")
+        marker = check_nro.BUILD_ID_HEADER_MARKER
+        self.assertEqual(check_nro._check_build_id(marker, identity, identity.hex()).verdict, "PASS")
+        self.assertEqual(check_nro._check_build_id(marker, identity, "11" * 16).verdict, "FAIL")
+        old = b"989e0ecf5c944b07b26bd4017a8b4795\x00sdmc:/me1/runs\x00"
+        self.assertEqual(check_nro._check_build_id(old, identity).verdict, "FAIL")
+        self.assertEqual(check_nro._check_build_id(b"sdmc:/me1/runs\x00", identity, identity.hex()).verdict, "FAIL")
+
+    def test_nro46_real_mismatch(self):
+        path = "/home/icasula/nro-staging-20261127/46-phase0-diag-overlay-ME1.nro"
+        if not os.path.isfile(path): self.skipTest("NRO 46 unavailable")
+        result = next(f for f in check_nro.check_nro(path) if f.name == "build id")
+        self.assertEqual(result.verdict, "FAIL")
+        self.assertIn("989e0ecf", result.detail)
+        self.assertIn("301e6ce0", result.detail)
+
+
 class SyntheticNroTest(unittest.TestCase):
     def test_system_registers_allowlist_and_directions(self):
         allowed = [0xd53be020, 0xd53be000, 0xd53b4200, 0xd53b4400,

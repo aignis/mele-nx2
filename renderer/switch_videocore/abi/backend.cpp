@@ -10,10 +10,9 @@
 #undef u128
 #endif
 #include <bit>
-#ifdef T8_DRAIN_TEST
 #include <thread>
 #include <chrono>
-#endif
+#include "t521_vkpc_save.h"
 #include <cerrno>
 #include <cstdlib>
 #include <cstdio>
@@ -56,6 +55,7 @@ extern "C" __attribute__((noinline)) bool t488_present_requires_finish(unsigned 
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
 #endif
+extern "C" void lift_2c0_bind(const char*,int);
 namespace {
 void require(bool ok,const char* text){if(!ok)throw std::runtime_error(text);}
 struct Registration {u64 address;Libraries::VideoOut::BufferAttributeGroup group;};
@@ -171,6 +171,8 @@ struct Context {
  std::array<std::unique_ptr<HudStaging>,2> hud_slots;
  T488::PresentSlots presents;
  bool faulted=false;
+ bool cache_boundary=false;
+ std::jthread cache_writer;
  struct Pending {std::vector<std::vector<u32>> dcb,ccb; u64 ticket{};};
  std::deque<Pending> pending;
  void wait_pending(){
@@ -206,7 +208,7 @@ struct Context {
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
  }
- ~Context(){gpu.reset();for(auto& h:hud_slots)h.reset();for(auto& o:output_slots)o.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
+ ~Context(){if(cache_writer.joinable()){cache_writer.request_stop();cache_writer.join();}gpu.reset();for(auto& h:hud_slots)h.reset();for(auto& o:output_slots)o.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
 };
 T8::InvalidationQueue invalidations;
 std::atomic<uint64_t> api_fail{},api_wait{};
@@ -222,6 +224,56 @@ struct ApiLock {
 std::mutex api_mutex;
 std::unique_ptr<Context> context;
 void log_error(const char* op,const char* error){std::fprintf(stderr,"T8B_ERROR %s: %s\n",op,error);Common::Log::Flush();std::fflush(stderr);}
+// Only this worker serializes vkpc.bin during execution. Snapshot at an API
+// boundary with CP idle; filesystem work never owns api_mutex or runs on CP/GPU.
+void start_cache_writer(Context& owner){
+#if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
+ owner.cache_writer=std::jthread([ptr=&owner](std::stop_token stop){
+#ifdef __SWITCH__
+  lift_2c0_bind("vkpc-save",0);
+#endif
+  T521::Cadence cadence(T8::Profile::Now());
+  while(!stop.stop_requested()){
+   std::this_thread::sleep_for(std::chrono::milliseconds(100));
+   auto generation=T521::pipelines.load(std::memory_order_relaxed);
+   auto now=T8::Profile::Now();if(!cadence.Due(now,generation))continue;
+   std::vector<unsigned char> blob;std::filesystem::path dst;
+   const auto begin=now;
+   try{
+    vk::PipelineCache handle{};vk::Device device{};size_t size=0;
+    {
+     std::unique_lock lock(api_mutex,std::try_to_lock);
+     if(!lock || stop.stop_requested() || context.get()!=ptr || ptr->faulted || !ptr->cache_boundary || !ptr->pending.empty())continue;
+     cadence.Attempt(now); // failures/oversized blobs also respect the interval
+     handle=ptr->rasterizer->GetPipelineCache().Handle();if(!handle)continue;
+     device=ptr->instance->GetDevice();
+     if(device.getPipelineCacheData(handle,&size,nullptr)!=vk::Result::eSuccess || size<32 || size>T8::Cache::MaxBlob)continue;
+     const auto dir=Storage::DataBase::Instance().Directory();
+     if(dir.empty())continue;dst=dir/"vkpc.bin";
+    }
+    blob.resize(size); // allocation/zero-fill outside api_mutex
+    {
+     std::unique_lock lock(api_mutex,std::try_to_lock);
+     if(!lock || stop.stop_requested() || context.get()!=ptr || ptr->faulted || !ptr->cache_boundary || !ptr->pending.empty())continue;
+     ptr->cache_boundary=false;
+     const auto rc=device.getPipelineCacheData(handle,&size,blob.data());
+     if(rc!=vk::Result::eSuccess || size<32 || size>blob.size())continue;
+     generation=T521::pipelines.load(std::memory_order_relaxed);
+    }
+    blob.resize(size);
+    auto cancelled=[](void* token){return static_cast<std::stop_token*>(token)->stop_requested();};
+    if(T8::Cache::Write(dst,blob.data(),blob.size(),cancelled,&stop)){
+     cadence.Saved(generation);T521::bytes.store(blob.size(),std::memory_order_relaxed);
+     T521::save_ns.fetch_add(T8::Profile::Now()-begin,std::memory_order_relaxed);
+     T521::saves.fetch_add(1,std::memory_order_relaxed);
+    }
+   }catch(const std::exception& error){log_error("vkpc_periodic",error.what());}
+  }
+ });
+#else
+ (void)owner;
+#endif
+}
 bool range(u64 addr,u64 size){
 #ifdef __SWITCH__
  return addr>=Core::MemoryManager::ManagedMinimum && addr<=T8::guest_size && size<=T8::guest_size-addr;
@@ -329,6 +381,7 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
  if(!guest_base)return -EINVAL;
 #endif
  try {
+  T521::pipelines=0;T521::saves=0;T521::save_ns=0;T521::bytes=0;
 #ifdef __SWITCH__
   std::filesystem::create_directories("sdmc:/me1/t8-cache");Common::Log::Setup("t8b");
   T8::guest_base=static_cast<u8*>(guest_base);T8::guest_size=guest_size;
@@ -365,6 +418,7 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
 #endif
   next->gpu->SubmitGfx(Libraries::GnmDriver::InitSequence350,{});next->drain();
   context=std::move(next);
+  try{start_cache_writer(*context);}catch(const std::exception& error){log_error("vkpc_worker",error.what());}
 #ifdef __SWITCH__
   invalidations.Open(Core::MemoryManager::ManagedMinimum,guest_size);
 #else
@@ -409,6 +463,7 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
   for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});}
   c.drain();
 #else
+  c.cache_boundary=false; // No snapshots until the next completed present.
   c.wait_pending(); // One submission batch in flight; retain command storage through CP completion.
   if(nd){
    c.pending.push_back({std::move(dcb),std::move(ccb),0});
@@ -439,10 +494,23 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
   });
   const auto now=T8::Profile::Now();
   const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
-  T8::Profile::snapshots.Publish(LiftVcProfile{1,f,T8::Profile::cp.exchange(0),
+  uint64_t cp_frame_ns=0;
+#ifdef __SWITCH__
+  // Kernel CPU ticks count actual CP execution, excluding time blocked on GPU.
+  static uint32_t previous_handle=0; static uint64_t previous_ticks=0;
+  uint32_t cp_handle=lift_2c0_role_handle(LIFT_2C0_CP); u64 cp_ticks=0;
+  if(cp_handle && R_SUCCEEDED(svcGetInfo(&cp_ticks,InfoType_ThreadTickCount,cp_handle,TickCountInfo_Total))) {
+   if(cp_handle==previous_handle && cp_ticks>=previous_ticks) cp_frame_ns=armTicksToNs(cp_ticks-previous_ticks);
+   previous_handle=cp_handle; previous_ticks=cp_ticks;
+  } else {previous_handle=0; previous_ticks=0;}
+#else
+  cp_frame_ns=T8::Profile::cp.exchange(0);
+#endif
+  T8::Profile::snapshots.Publish(LiftVcProfile{1,f,cp_frame_ns,
    T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),wait_gpu_idle_ns.exchange(0)+finish_ns.exchange(0)+wait_idle_ns.exchange(0),
    T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),
    dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned});
+   c.cache_boundary=true;
  });
 }
 extern "C" void lift_vc_note_fast_invalidation(void){ ++T400::fast; }
@@ -464,6 +532,12 @@ extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
   });}catch(...){c.faulted=true;throw;}
  });
 }
+extern "C" void lift_vkpc_format(char* out,size_t cap){
+ std::snprintf(out,cap,"vkpc_saves=%llu vkpc_save_ms=%.3f vkpc_bytes=%llu",
+ (unsigned long long)T521::saves.load(std::memory_order_relaxed),
+ T521::save_ns.load(std::memory_order_relaxed)/1e6,
+ (unsigned long long)T521::bytes.load(std::memory_order_relaxed));
+}
 extern "C" int lift_vc_profile_error_snapshot(LiftVcProfileError* out){
  return out && T8::Profile::snapshots.ReadError(*out);
 }
@@ -477,6 +551,7 @@ extern "C" void lift_vc_shutdown(){
  LiftVcShutdownStatus shutdown{};
  {ApiLock lock(api_mutex);
  if(context){
+  if(context->cache_writer.joinable()){context->cache_writer.request_stop();context->cache_writer.join();}
   shutdown=T8::PrepareShutdown([&]{apply_invalidations(*context,true);},[&]{
    context->drain();
    T8::Profile::Scope timer{wait_idle_ns};

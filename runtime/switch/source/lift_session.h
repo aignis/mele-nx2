@@ -13,6 +13,7 @@ int lift_session_reserve(const char *root, const char *build_id, uint64_t a, uin
 const char *lift_session_directory(void);
 int lift_session_path(char *out, size_t capacity, const char *name);
 int lift_session_emergency_fd(void);
+void lift_session_log_line(const char *line);
 int lift_session_phase(const char *phase, const char *operation);
 int lift_session_mark(const char *tag);
 /* No allocation, stdio, diagnostic flag, ring/profile mutex or VMA query.

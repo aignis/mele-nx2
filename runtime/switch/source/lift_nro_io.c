@@ -30,10 +30,23 @@
 #ifdef ME1_AUDIO
 extern void lift_audio_session_sample(uint64_t ms, int final);
 #endif
-#ifdef LIFT_BUILD_ID
-#error LIFT_BUILD_ID must come from the generated header
-#endif
-#include <lift_build_identity.h>
+/* The Switch loader maps the NRO header at the ELF image base. elf2nro
+ * copies the final GNU build ID into header bytes 0x40..0x5f. */
+extern const unsigned char _start[] __attribute__((visibility("hidden")));
+static const char build_id_source[] = "LIFT_BUILD_ID_FROM_NRO_HEADER_V1";
+static void lift_final_build_id(char out[33]) {
+    static const char hex[] = "0123456789abcdef";
+    const unsigned char *base = _start;
+    if (memcmp(base + 0x10, "NRO0", 4) != 0) { memcpy(out, "00000000000000000000000000000000", 33); return; }
+    unsigned nonzero = 0;
+    for (unsigned i = 0; i < 16; ++i) {
+        unsigned b = base[0x40 + i]; nonzero |= b;
+        out[2*i] = hex[b >> 4]; out[2*i+1] = hex[b & 15];
+    }
+    out[32] = 0;
+    if (!nonzero) { memcpy(out, "00000000000000000000000000000000", 33); return; }
+    svcOutputDebugString(build_id_source, sizeof(build_id_source)-1);
+}
 #ifdef LIFT_JOB_MEMORY
 #include "lift_job_memory.h"
 #endif
@@ -482,13 +495,14 @@ void lift_log_open_sd(const char *path) {
     static int session_attempted;
     if (!__atomic_exchange_n(&session_attempted,1,__ATOMIC_ACQ_REL)) {
         lift_session_boot_trace("sd.entropy.enter",0,0,path);
+        char build_id[33]; lift_final_build_id(build_id);
         uint64_t a=randomGet64(), b=randomGet64();
         lift_session_boot_trace("sd.reserve.enter",0,0,path);
-        if (!lift_session_reserve("sdmc:/me1/runs",LIFT_BUILD_ID,a,b)) {
+        if (!lift_session_reserve("sdmc:/me1/runs",build_id,a,b)) {
             int saved=errno;lift_session_boot_trace("sd.reserve.failed",0,saved,path);
             Result mount_rc=fsdevMountSdmc();
             lift_session_boot_trace("sd.mount",mount_rc,0,path);
-            if (!lift_session_reserve("sdmc:/me1/runs",LIFT_BUILD_ID,a,b))
+            if (!lift_session_reserve("sdmc:/me1/runs",build_id,a,b))
                 {svcOutputDebugString("LIFT_SESSION_BEGIN_FAILED",25);abort();}
         }
 #ifdef LIFT_VIDEOCORE
@@ -614,6 +628,7 @@ static int64_t nro_sh_call_locked(uint64_t op,uint64_t *block) {
         FILE *f = get_fd(block[0]);
         if (!f) return -1;
         size_t got = fread((void *)(uintptr_t)block[1], 1, (size_t)block[2], f);
+        if (!g_selfcheck && got) { extern void lift_overlay_note_disk_read(size_t); lift_overlay_note_disk_read(got); }
         return (int64_t)(block[2] - got);
     }
     case 0x0a: { FILE *f = get_fd(block[0]); return (f && fseek(f, (long)block[1], SEEK_SET) == 0) ? 0 : -1; }

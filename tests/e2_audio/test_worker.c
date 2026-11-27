@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+void lift_2c0_bind(const char *name,int guest){(void)name;(void)guest;}
 #define PRODUCERS 2
 #define GRAINS 80
 static AudioOutBuffer *fifo[8], *seen[4];

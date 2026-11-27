@@ -4,6 +4,9 @@
 #endif
 #include "lift_diag.h"
 #include "hle_call.h"
+#ifdef ME1_AUDIO
+#include "lift_audio_diag.h"
+#endif
 #include "lift_wait_graph.h"
 #include "lift_hle_observer_impl.h"
 /* Dispatch layer for the lifted corpus, shared by the NRO and the host bench.
@@ -227,12 +230,18 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     enum { F_STK = 1, F_PEXIT = 2, F_SEMADEL = 4, F_USLEEP = 8, F_WAIT = 16, F_SYNC = 32,
            F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024 };
     static _Thread_local unsigned short nc_flags[4096];
+#ifdef ME1_AUDIO
+    static _Thread_local unsigned short nc_audio[4096];
+#endif
     unsigned h = (unsigned)((site >> 4) ^ (site >> 16)) & 4095u;
     const char *name;
     unsigned fl;
     if (nc_site[h] == site && nc_shim[h] == shim) { name = nc_name[h]; nid = nc_nid[h]; fl = nc_flags[h]; }
     else {
         name = resolve_name(shim, site, &nid);
+#ifdef ME1_AUDIO
+        nc_audio[h] = (unsigned short)lift_audio_import_index(name);
+#endif
         fl = 0;
         if (name) {
             if (!strcmp(name, "__stack_chk_fail")) fl |= F_STK;
@@ -253,6 +262,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         }
         nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid; nc_flags[h] = (unsigned short)fl;
     }
+#ifdef ME1_AUDIO
+    const unsigned audio_index = nc_audio[h];
+#endif
 #ifdef LIFT_HLE_OBSERVER
     lift_hle_observer_resolve(me1_current_slot(), !name ? LIFT_HLE_UNRESOLVED :
         (fl & F_MEMCPY) ? LIFT_HLE_MEMCPY : (fl & F_MEMMOVE) ? LIFT_HLE_MEMMOVE :
@@ -332,6 +344,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;
         else call->result.value = hle_dispatch_frame(name, A, &call->result);
     }
+#ifdef ME1_AUDIO
+    if (audio_index) lift_audio_import_record(audio_index,call->result.value);
+#endif
 #ifdef LIFT_VIDEOCORE
     if (vc_capture && call->result.value) lift_vc_bridge_submit_failed();
     if ((fl & (F_MEMCPY | F_MEMMOVE | F_MEMSET)) && call->result.value == A[5] &&
