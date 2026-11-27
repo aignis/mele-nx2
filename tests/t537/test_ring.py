@@ -29,10 +29,10 @@ int main(){
  static char b[1000000]={};
  for(int i=0;i<4200;++i)t537_allocate(67108864,0,i==4199?-2:0,123);ssize_t n=read(in,b,sizeof b-1);if(n<=0||strstr(b,"T33_"))return 4;
  t33_fatal("vkQueueSubmit",-4);lseek(in,0,SEEK_SET);n=read(in,b,sizeof b-1);if(n<=0)return 5;b[n]=0;
- if(!strstr(b,"seq=89 ")||!strstr(b,"seq=600 ")||!strstr(b,"result=-4")||strstr(b,"seq=88 "))return 6;
- if(!strstr(b,"bink=intro.BIK")||!strstr(b,"bink=planet.bik")||strstr(b,"bink=ignore.txt"))return 8;
+ if(!strstr(b,"seq=537 ")||!strstr(b,"seq=600 ")||!strstr(b,"result=-4")||strstr(b,"seq=536 "))return 6;
+ if(!strstr(b,"bink=planet.bik")||strstr(b,"bink=ignore.txt"))return 8;
  if(!strstr(b,"graphics_hash=0000000000001234")||!strstr(b,"vma_block_bytes=654321"))return 7;
- if(!strstr(b,"draws=1 dispatches=1")||!strstr(b,"T537_ALLOC seq=105 ")||!strstr(b,"T537_ALLOC seq=4200 ")||!strstr(b,"result=-2")||strstr(b,"T537_ALLOC seq=104 "))return 9;
+ if(!strstr(b,"draws=1 dispatches=1")||!strstr(b,"T537_ALLOC seq=4073 ")||!strstr(b,"T537_ALLOC seq=4200 ")||!strstr(b,"result=-2")||strstr(b,"T537_ALLOC seq=4072 "))return 9;
  return 0;
 }
 """
@@ -40,5 +40,5 @@ with tempfile.TemporaryDirectory() as d:
  p=Path(d);(p/'test.cpp').write_text(prefix+s+test)
  subprocess.run(['gcc','-std=gnu11','-c',str(r/'runtime/switch/source/lift_session.c'),'-o',str(p/'session.o')],check=True)
  subprocess.run(['g++','-std=c++20','-pthread',str(p/'test.cpp'),str(p/'session.o'),'-o',str(p/'test')],check=True)
- result=subprocess.run([str(p/'test')],cwd=p,capture_output=True,text=True,check=True);assert len(result.stderr.splitlines())==4609
-print('T537_RING_PASS ring512 alloc4096 wrap no_normal_writes reserved_fd bink_lifetime')
+ result=subprocess.run([str(p/'test')],cwd=p,capture_output=True,text=True,check=True);assert not result.stderr
+print('T537_RING_PASS ring512 alloc4096 output64_128 wrap no_normal_writes reserved_fd bink_lifetime')

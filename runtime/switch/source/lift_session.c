@@ -324,7 +324,11 @@ int lift_session_path(char *out,size_t capacity,const char *path){
  if(n<0||(size_t)n>=capacity){errno=ENAMETOOLONG;return 0;}return 1;
 }
 int lift_session_emergency_fd(void){return emergency_fd;}
-int lift_session_fatal_write(const char *data,unsigned long size){return data && raw_record(fatal_fd,data,(size_t)size);}
+int lift_session_fatal_write(const char *data,unsigned long size){/* Fatal batches use the preopened emergency descriptor if the primary sink
+ * fails (including short writes or fsync). Never retry forever or open a file. */
+ if(!data || size>65536)return 0;
+ if(raw_record(fatal_fd,data,(size_t)size))return 1;
+ return raw_record(emergency_fd,data,(size_t)size);}
 int lift_session_failure(const char*phase,const char*operation,int64_t result,uint64_t size,int32_t memory_type,uint32_t bits){
  Emergency w={{0},0};em_text(&w,"FAILURE schema=1 build=");em_text(&w,session_build);em_text(&w," run=");em_text(&w,session_run);
  em_text(&w," phase=");em_text(&w,phase);em_text(&w," operation=");em_text(&w,operation);em_text(&w," result_available=");em_uint(&w,result!=INT64_MIN);em_text(&w," result=");em_int(&w,result);
