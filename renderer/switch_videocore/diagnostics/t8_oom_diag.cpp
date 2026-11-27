@@ -1,6 +1,7 @@
 #ifdef __SWITCH__
 #include "ouncevk_channel_tap.h"
 #endif
+#include "t662_eos.h"
 #include "t577_progress.h"
 #include "../../../runtime/switch/source/lift_session.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later */
@@ -165,7 +166,8 @@ extern "C" void t33_fatal(const char* op,int32_t result) {
  const uint64_t ns=count<64?count:64, na=acount<128?acount:128;
  emit(snprintf(line,sizeof line,"T537_DUMP snapshot=%u order=newest_first submit_kept=%llu allocation_kept=%llu submit_omitted=%llu allocation_omitted=%llu\n",unsigned(snapshot),(unsigned long long)ns,(unsigned long long)na,(unsigned long long)(count-ns),(unsigned long long)(acount-na)));
 
- emit(snprintf(line,sizeof line,"T33_FATAL operation=%.96s result=%d bink=%s submit_total=%llu allocation_total=%llu allocation_overwritten=%llu\n",op?op:"unknown",result,bink,(unsigned long long)count,(unsigned long long)acount,(unsigned long long)(acount>4096?acount-4096:0)));
+ emit(snprintf(line,sizeof line,"T662_EOS mode=%s cs_done=%llu ps_done=%llu other=%llu signal=%llu gds=%llu gds_sync=%llu null_gds=%llu queued=%llu published=%llu pending=%llu tick=%llu\n",T662::Name(T662::mode.load()),(unsigned long long)T662::cs_done.load(),(unsigned long long)T662::ps_done.load(),(unsigned long long)T662::other.load(),(unsigned long long)T662::signal.load(),(unsigned long long)T662::gds.load(),(unsigned long long)T662::gds_sync.load(),(unsigned long long)T662::null_gds.load(),(unsigned long long)T662::queued.load(),(unsigned long long)T662::published.load(),(unsigned long long)T662::pending.load(),(unsigned long long)T662::last_tick.load()));
+  emit(snprintf(line,sizeof line,"T33_FATAL operation=%.96s result=%d bink=%s submit_total=%llu allocation_total=%llu allocation_overwritten=%llu\n",op?op:"unknown",result,bink,(unsigned long long)count,(unsigned long long)acount,(unsigned long long)(acount>4096?acount-4096:0)));
  auto submit=[&](uint64_t i){auto &r=rows[(i-1)%512];emit(snprintf(line,sizeof line,"T33_SUBMIT seq=%llu tick=%llu tick_ms=%llu graphics_hash=%016llx compute_hash=%016llx vma_block_bytes=%llu type0_used=%llu active_bytes=%llu pending_bytes=%llu tex_image_bytes=%llu preventive=%u draws=%llu dispatches=%llu bink=%s\n",(unsigned long long)r.seq,(unsigned long long)r.tick,(unsigned long long)r.tick_ms,(unsigned long long)r.gfx,(unsigned long long)r.compute,(unsigned long long)r.vma,(unsigned long long)r.type0,(unsigned long long)r.active,(unsigned long long)r.pending,(unsigned long long)r.tex,r.drain,(unsigned long long)r.draws,(unsigned long long)r.dispatches,r.bink));};
  if(ns)submit(count);
  for(uint64_t j=0;j<na;++j){auto &a=allocs[(acount-j-1)%4096];
