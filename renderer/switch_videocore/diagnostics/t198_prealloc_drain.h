@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 #include <atomic>
+#include "t514_budget.h"
 #include <vk_mem_alloc.h>
 #ifndef T198_PREALLOC_DRAIN
 #define T198_PREALLOC_DRAIN 1
@@ -29,7 +30,7 @@ inline void VKAPI_PTR free_memory(VkDevice device,VkDeviceMemory memory,const Vk
  const auto pending=pending_free; pending_free={};
  real_free(device,memory,cb);
  // Only the return from the real void Vulkan call credits actual returned bytes.
- if(pending.memory==memory && pending.size) { live-=pending.size; returned+=pending.size; }
+ if(pending.memory==memory && pending.size) { live-=pending.size; returned+=pending.size; if(T514::enabled) T514::Release(pending.size); }
  else ++tracking_errors;
 }
 inline PFN_vkFreeMemory WrapFree(PFN_vkFreeMemory real) { real_free=real; return real ? free_memory : nullptr; }
