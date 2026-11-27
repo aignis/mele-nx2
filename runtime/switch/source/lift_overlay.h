@@ -31,6 +31,7 @@ void lift_overlay_present(uint64_t now_ns);
 void lift_overlay_get_hud_lines(char *dst, size_t size);
 unsigned lift_overlay_hud_mode(void);
 unsigned lift_overlay_revision(void);
+unsigned lift_overlay_selected_row(void);
 unsigned lift_overlay_apm_mode(void);
 void lift_overlay_set_apm_result(int active, unsigned rc);
 

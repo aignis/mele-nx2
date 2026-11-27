@@ -12,8 +12,10 @@ int main(void) {
  for(unsigned i=1;i<=120;i++) { lift_overlay_frame(&s,i); } assert(lift_overlay_low_ns(&s)==119);
  for(unsigned fps=30;fps<=60;fps+=10) { s.config.fps=fps;s.next_frame=0; assert(lift_overlay_pace(&s,1000)==0);assert(lift_overlay_pace(&s,1000)==1000000000ull/fps); }
  s.marker=0; s.selected=3; lift_overlay_input(&s,0,1000000300); lift_overlay_input(&s,OVERLAY_A,1000000400); assert(s.marker==1);
- action_count=0; s.selected=4; lift_overlay_input(&s,0,1000000500); lift_overlay_input(&s,OVERLAY_A,1000000600); assert(action_count==1);
- assert(lift_overlay_apm_want(0,1) && !lift_overlay_apm_want(0,0)); assert(lift_overlay_apm_want(1,0) && !lift_overlay_apm_want(2,1));
+ action_count=0; s.selected=4; lift_overlay_input(&s,0,1000000500); lift_overlay_input(&s,OVERLAY_A,1000000600); assert(action_count==0); lift_overlay_input(&s,0,1000000601); lift_overlay_input(&s,OVERLAY_RIGHT,1000000602); assert(action_count==1);
+ assert(!lift_overlay_apm_want(0,1) && !lift_overlay_apm_want(0,0)); assert(lift_overlay_apm_want(1,0) && !lift_overlay_apm_want(2,1));
+ s.selected=0; lift_overlay_input(&s,0,1000000700); lift_overlay_input(&s,OVERLAY_RIGHT,1000000701); assert(s.config.hud==2);
+ lift_overlay_input(&s,0,1000000702); lift_overlay_input(&s,OVERLAY_B,1000000703); assert(!s.open);
  s.io_last=100; assert(lift_overlay_auto_boost(&s,101)); assert(!lift_overlay_auto_boost(&s,1000000100));
  LiftOverlayConfig c={2,1,40}, d={0}; char buf[128]; lift_overlay_format(&c,buf,sizeof(buf));assert(lift_overlay_parse(&d,buf));assert(!memcmp(&c,&d,sizeof(c)));assert(!lift_overlay_parse(&d,"hud=1\napm=0\nfps=120\n"));
  assert(lift_overlay_save(&c,"/tmp/t470-test-overlay.cfg")); memset(&d,0,sizeof(d)); assert(lift_overlay_load(&d,"/tmp/t470-test-overlay.cfg")); assert(!memcmp(&c,&d,sizeof(c))); remove("/tmp/t470-test-overlay.cfg");

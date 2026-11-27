@@ -30,7 +30,7 @@ unsigned lift_overlay_revision(void) __attribute__((weak));
 namespace T8::FpsHud {
 
 static constexpr uint32_t kMaxChars = 64;     // compact monitor line
-static constexpr uint32_t kMaxLines = 14;
+static constexpr uint32_t kMaxLines = 20;
 static constexpr uint32_t kGlyphW = 5;
 static constexpr uint32_t kGlyphH = 7;
 static constexpr uint32_t kGlyphAdvance = 6;  // 5px glyph + 1px spacing
@@ -186,8 +186,10 @@ inline void RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text,
 
     const size_t len = std::strlen(text);
     uint32_t col = 0, line = 0;
+    bool selected = false;
     for (size_t ci = 0; ci < len && line < kMaxLines; ++ci) {
-        if (text[ci] == '\n') { ++line; col = 0; continue; }
+        if (text[ci] == '\n') { ++line; col = 0; selected = false; continue; }
+        if (col == 0 && text[ci] == '>') selected = true;
         if (col >= kMaxChars) continue;
         const uint32_t column = col++;
         const uint8_t* rows = GlyphRows(text[ci]);
@@ -203,7 +205,8 @@ inline void RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text,
                         const uint32_t px = base_x + gx * rect.scale + sx;
                         if (px >= rect.w) continue;
                         uint8_t* p = dst + (static_cast<size_t>(py) * rect.w + px) * 4u;
-                        PackPixel(p, 140, 255, 150, 255, is_bgra);
+                        if (selected) PackPixel(p, 255, 220, 80, 255, is_bgra);
+                        else PackPixel(p, 140, 255, 150, 255, is_bgra);
                     }
                 }
             }

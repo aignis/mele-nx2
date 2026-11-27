@@ -16,6 +16,7 @@ void mutexInit(Mutex *); void mutexLock(Mutex *); void mutexUnlock(Mutex *); uin
 #define TickCountInfo_Total 0
 uint64_t randomGet64(void); uint64_t armGetSystemTick(void);uint64_t armTicksToNs(uint64_t);
 Result svcGetInfo(uint64_t *,int,int,int);void svcSleepThread(int64_t);void svcOutputDebugString(const char *,size_t);
+static inline Result fsdevCommitDevice(const char *s) { (void)s; return 0; }
 Result fsdevMountSdmc(void);Result nxlinkStdio(void);
 Result threadCreate(Thread *,void (*)(void *),void *,void *,size_t,int,int);Result threadStart(Thread *);Result threadWaitForExit(Thread *);void threadClose(Thread *);
 #endif

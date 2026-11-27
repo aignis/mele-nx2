@@ -7,6 +7,9 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/stat.h>
+#ifdef __SWITCH__
+#include <switch.h>
+#endif
 
 static char session_path[512], session_extra_path[512], session_build[33], session_run[33];
 static int session_active, session_log_fd = -1;
@@ -29,6 +32,7 @@ static void lock(unsigned *p) { while (__atomic_exchange_n(p, 1, __ATOMIC_ACQUIR
 static void unlock(unsigned *p) { __atomic_store_n(p, 0, __ATOMIC_RELEASE); }
 static int session_write_all(int fd, const char *p, size_t n);
 static int session_line(const char *kind, int fd);
+static void sync_dir(const char *path);
 static int raw_record(int fd,const char *data,size_t n){
  if(fd<0)return 0;
  for(unsigned tries=0;n&&tries<32;tries++){
@@ -97,6 +101,13 @@ static int telemetry_write(const char *data, size_t size) {
     if (fsync(telemetry_fd) != 0) { telemetry_error("fsync", errno); return 0; }
     return 1;
 }
+void lift_session_log_line(const char *line) {
+ if(!line)return;
+ size_t n=strlen(line); char buf[1024];
+ int k=snprintf(buf,sizeof buf,"%s\n",line); if(k<0 || (size_t)k>=sizeof buf || n+1!=(size_t)k)return;
+ (void)raw_record(emergency_fd,buf,(size_t)k);
+ lock(&profile_lock); if(telemetry_fd>=0)(void)telemetry_write(buf,(size_t)k); unlock(&profile_lock);
+}
 int lift_telemetry_errno(void) { return __atomic_load_n(&telemetry_errno, __ATOMIC_ACQUIRE); }
 const char *lift_session_build(void) { return session_active ? session_build : NULL; }
 const char *lift_session_run(void) { return session_active ? session_run : NULL; }
@@ -146,7 +157,10 @@ __attribute__((weak)) int lift_threads_sample_cpu(char *buf, size_t cap) {
     (void)buf; (void)cap; return 0;
 }
 int lift_profile_sample(uint64_t tick, int final) {
-    char payload[4096] = {0}, cpu_buf[256] = {0}, line[4864];
+    char payload[4096] = {0}, cpu_buf[256] = {0}, clocks[160] = {0}, line[5120];
+#ifdef __SWITCH__
+    extern void lift_perf_clock_format(char *, size_t) __attribute__((weak)); if(lift_perf_clock_format) lift_perf_clock_format(clocks,sizeof clocks);
+#endif
     if (__atomic_exchange_n(&sample_lock, 1, __ATOMIC_ACQUIRE)) return 0;
     if (profile_final || !session_active) { unlock(&sample_lock); return 0; }
     if (final) profile_final = 1;
@@ -161,10 +175,10 @@ int lift_profile_sample(uint64_t tick, int final) {
         if (n > 0) payload[n] = 0;
         int cn = lift_threads_sample_cpu(cpu_buf, sizeof cpu_buf);
         if (cn <= 0 || (size_t)cn >= sizeof cpu_buf) cpu_buf[0] = 0;
-        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s\n",
+        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s\n",
                            session_build, session_run, (unsigned long long)tick, (unsigned long long)seq,
                            lift_telemetry_errno(), 0, n < 0, final, payload,
-                           cpu_buf[0] ? " " : "", cpu_buf);
+                           cpu_buf[0] ? " " : "", cpu_buf, clocks);
         if (len > 0 && (size_t)len < sizeof line) ok = lift_session_append_profile(line, (unsigned long)len, final);
     }
     unlock(&sample_lock); return ok;
@@ -259,17 +273,31 @@ int lift_session_attach_path(const char *path) {
             if(fsync(telemetry_fd)!=0){telemetry_error("fsync_begin",errno);ok=0;}
         }
     } else if(session_active)telemetry_error("attach",EINVAL);
-    unlock(&profile_lock);return ok;
+    unlock(&profile_lock); if(ok && session_dir[0])sync_dir(session_dir); return ok;
 }
 void lift_session_attach_log(int fd) {
     if(!session_active || fd<0) return;
     session_log_fd=fd; (void)session_line("RUN_BEGIN",fd); (void)fsync(fd);
 }
 
+static void sync_dir(const char *path) {
+ int fd=open(path,O_RDONLY); int rc=-1, err=0;
+ if(fd>=0) {rc=fsync(fd); if(rc)err=errno; close(fd);} else err=errno;
+ lift_session_boot_trace("dir.fsync",rc,err,path);
+#ifdef __SWITCH__
+ Result commit=fsdevCommitDevice("sdmc");
+ if(R_FAILED(commit))lift_session_boot_trace("dir.commit",(int64_t)commit,0,path);
+#endif
+}
 /* Only this startup path creates directories. mkdir is the collision test and
  * reservation in one operation; stat-before-create would allow two starters. */
 static int directory(const char *path) {
- if(mkdir(path,0777)==0)return 1;
+ if(mkdir(path,0777)==0){
+  char parent[384]; size_t len=strlen(path);
+  if(len<sizeof parent){memcpy(parent,path,len+1); char *slash=strrchr(parent,'/'); if(slash && slash!=parent){*slash=0;sync_dir(parent);}}
+  sync_dir(path);
+  return 1;
+ }
  if(errno!=EEXIST)return 0;
  struct stat st;return stat(path,&st)==0 && S_ISDIR(st.st_mode);
 }
@@ -343,7 +371,10 @@ int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t 
  for(unsigned attempt=0;attempt<65536;attempt++){
   n=snprintf(session_dir,sizeof session_dir,"%s/%016llx%016llx",parent,(unsigned long long)a,(unsigned long long)b);
   if(n<0||(size_t)n>=sizeof session_dir){session_dir[0]=0;errno=ENAMETOOLONG;return 0;}
-  if(mkdir(session_dir,0777)==0)break;
+  if(mkdir(session_dir,0777)==0){
+   sync_dir(parent); sync_dir(session_dir);
+   break;
+  }
   if(errno!=EEXIST||attempt==65535){session_dir[0]=0;return 0;}
   if(++b==0)++a;
  }
@@ -364,6 +395,7 @@ int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t 
  lift_session_boot_trace("reserve.start.enter",0,0,path);
  if(!lift_session_start(path,build,a,b))goto fail;
  if(!session_line("RUN_BEGIN",emergency_fd)||fsync(emergency_fd)||!session_line("RUN_BEGIN",fatal_fd)||fsync(fatal_fd))goto fail;
+  sync_dir(session_dir);
  (void)lift_session_mark("session_reserved");lift_session_boot_trace("reserve.complete",1,0,path);return 1;
 fail:
  {int saved=errno;lift_session_boot_trace("reserve.fail",0,saved,path);if(emergency_fd>=0)close(emergency_fd);if(fatal_fd>=0)close(fatal_fd);if(partial_fd>=0)close(partial_fd);emergency_fd=fatal_fd=partial_fd=-1;session_active=0;session_dir[0]=0;reserved_partial_path[0]=0;errno=saved;return 0;}

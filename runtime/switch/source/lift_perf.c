@@ -1,88 +1,45 @@
 #include "lift_diag.h"
 #include "lift_overlay.h"
-/* perf1 + T431/T438: Docked/Boost diagnostics and ApmCpuBoostMode_Type2 profile.
- * Never aborts on APM rejection; logs operation/performance mode and cfg before/after. */
 #include <switch.h>
 #include <stdio.h>
-#include <string.h>
+#include <stdint.h>
 
-static int g_boost_on;
-static int g_entry_done;
-static Thread g_apm_thread;
-
-static void log_state(const char *tag) {
-    AppletOperationMode op = appletGetOperationMode();
-    ApmPerformanceMode app_mode = appletGetPerformanceMode();
-    Result rc_init = apmInitialize();
-    (void)rc_init;
-    ApmPerformanceMode apm_mode = ApmPerformanceMode_Invalid;
-    Result rc_m = apmGetPerformanceMode(&apm_mode);
-    u32 cfg = 0;
-    Result rc_cfg = R_SUCCEEDED(rc_m) ? apmGetPerformanceConfiguration(apm_mode, &cfg) : rc_m;
-    printf("LIFT_PERF %s op=%d app_mode=%d apm_mode=%d rc_m=0x%x rc_cfg=0x%x cfg=0x%08x\n",
-           tag, (int)op, (int)app_mode, (int)apm_mode,
-           (unsigned)rc_m, (unsigned)rc_cfg, (unsigned)cfg);
-    fflush(stdout);
+static unsigned g_clk[3], g_clk_rc = 0xffffffffu;
+static void sample_clocks(void) {
+ const PcvModuleId ids[3]={PcvModuleId_CpuBus,PcvModuleId_GPU,PcvModuleId_EMC};
+ const PcvModule modules[3]={PcvModule_CpuBus,PcvModule_GPU,PcvModule_EMC};
+ u32 hz[3]={0}; Result errors[3]={0}, clkrst_errors[3]={0}; Result ci=clkrstInitialize(), pi=0;
+ if(R_SUCCEEDED(ci)) {
+  for(unsigned i=0;i<3;i++){ClkrstSession session; errors[i]=clkrstOpenSession(&session,ids[i],3); if(R_SUCCEEDED(errors[i])) { errors[i]=clkrstGetClockRate(&session,&hz[i]); clkrstCloseSession(&session); }}
+  clkrstExit();
+ } else for(unsigned i=0;i<3;i++)errors[i]=ci;
+ for(unsigned i=0;i<3;i++)clkrst_errors[i]=errors[i];
+ if(R_FAILED(errors[0])||R_FAILED(errors[1])||R_FAILED(errors[2])) {
+  pi=pcvInitialize(); if(R_SUCCEEDED(pi)) {for(unsigned i=0;i<3;i++)if(R_FAILED(errors[i]))errors[i]=pcvGetClockRate(modules[i],&hz[i]); pcvExit();} else for(unsigned i=0;i<3;i++)if(R_FAILED(errors[i]))errors[i]=pi;
+ }
+ Result result=0;for(unsigned i=0;i<3;i++){if(R_FAILED(errors[i])) {hz[i]=0; if(!result)result=errors[i];}__atomic_store_n(&g_clk[i],hz[i]/1000000u,__ATOMIC_RELAXED);}
+ __atomic_store_n(&g_clk_rc,(unsigned)result,__ATOMIC_RELEASE);
+ lift_overlay_log("LIFT_PERF CLOCK clkrst_init_rc=0x%x pcv_init_rc=0x%x clkrst_cpu_rc=0x%x clkrst_gpu_rc=0x%x clkrst_emc_rc=0x%x cpu_rc=0x%x gpu_rc=0x%x emc_rc=0x%x cpu_mhz=%u gpu_mhz=%u emc_mhz=%u",(unsigned)ci,(unsigned)pi,(unsigned)clkrst_errors[0],(unsigned)clkrst_errors[1],(unsigned)clkrst_errors[2],(unsigned)errors[0],(unsigned)errors[1],(unsigned)errors[2],hz[0]/1000000u,hz[1]/1000000u,hz[2]/1000000u);
 }
-
-static void apm_main(void *arg) {
-    (void)arg;
-#ifdef LIFT_T73_SIX_CORE
-    { extern void lift_2c0_bind(const char *,int); lift_2c0_bind("apm",0); }
-#endif
-    Result rc = apmInitialize();
-    printf("LIFT_PERF apmInitialize rc=0x%x\n", (unsigned)rc);
-    ApmPerformanceMode mode = ApmPerformanceMode_Invalid;
-    rc = apmGetPerformanceMode(&mode);
-    printf("LIFT_PERF apmGetPerformanceMode rc=0x%x mode=%d\n", (unsigned)rc, (int)mode);
-    if (R_FAILED(rc)) {
-        fflush(stdout);
-        return;
-    }
-    u32 orig = 0;
-    rc = apmGetPerformanceConfiguration(mode, &orig);
-    printf("LIFT_PERF apmGetPerformanceConfiguration rc=0x%x cfg=0x%08x\n", (unsigned)rc, (unsigned)orig);
-    u32 want_cfg = (mode == ApmPerformanceMode_Boost) ? 0x9222000Bu : 0x9222000Cu;
-    rc = apmSetPerformanceConfiguration(mode, want_cfg);
-    printf("LIFT_PERF apmSetPerformanceConfiguration(mode=%d,cfg=0x%08x) rc=0x%x\n",
-           (int)mode, (unsigned)want_cfg, (unsigned)rc);
-    log_state("apm_after");
-    fflush(stdout);
+void lift_perf_clock_format(char *out,size_t size) {
+ snprintf(out,size,"clk_cpu_mhz=%u clk_gpu_mhz=%u clk_emc_mhz=%u clk_rc=0x%x",__atomic_load_n(&g_clk[0],__ATOMIC_RELAXED),__atomic_load_n(&g_clk[1],__ATOMIC_RELAXED),__atomic_load_n(&g_clk[2],__ATOMIC_RELAXED),__atomic_load_n(&g_clk_rc,__ATOMIC_ACQUIRE));
 }
-
 void lift_perf_boost_start(void) {
-    Result rc = appletInitialize();
-    printf("LIFT_PERF appletInitialize rc=0x%x\n", (unsigned)rc);
-    log_state("start_before");
-    rc = appletSetCpuBoostMode(ApmCpuBoostMode_FastLoad);
-    printf("LIFT_PERF appletSetCpuBoostMode(FastLoad) rc=0x%x\n", (unsigned)rc);
-    g_boost_on = R_SUCCEEDED(rc);
-    log_state("start_after");
-    Result tr = threadCreate(&g_apm_thread, apm_main, NULL, NULL, 0x10000, 0x3B, -2);
-    if (R_SUCCEEDED(tr)) tr = threadStart(&g_apm_thread);
-    printf("LIFT_PERF apm thread rc=0x%x\n", (unsigned)tr);
-    fflush(stdout);
+ Result rc=appletInitialize(); lift_overlay_log("LIFT_PERF appletInitialize rc=0x%x",(unsigned)rc);
+ rc=appletSetCpuBoostMode(ApmCpuBoostMode_Normal); lift_overlay_log("LIFT_PERF start Normal rc=0x%x",(unsigned)rc); sample_clocks();
 }
-
-/* called for every guest file open: EntryMenu = the load is over */
-void lift_perf_note_open(const char *path) {
-    if (!path || !strstr(path,"EntryMenu") || g_entry_done) return;
-    g_entry_done=1;
-}
-
+void lift_perf_note_open(const char *path) { (void)path; }
 void lift_perf_overlay_tick(void) {
-    static uint64_t previous_bytes, last_io, last_check;
-    static int attempted=-1, active=-1;
-    uint64_t now=armTicksToNs(armGetSystemTick());
-    if(last_check && now-last_check<100000000ull) return;
-    last_check=now;
-    uint64_t bytes=lift_overlay_disk_read_bytes(); if(bytes!=previous_bytes) {last_io=now; previous_bytes=bytes;}
-    unsigned mode=lift_overlay_apm_mode();
-    int want=lift_overlay_apm_want(mode,last_io && now-last_io<1000000000ull);
-    if(want==attempted) return;
-    Result rc=appletSetCpuBoostMode(want?ApmCpuBoostMode_Type2:ApmCpuBoostMode_Normal);
-    if(R_SUCCEEDED(rc)) active=want;
-    lift_overlay_set_apm_result(active<0?2:active,(unsigned)rc);
-    lift_overlay_log("OVERLAY APM ts=%llu requested=%d rc=0x%x",(unsigned long long)now,want,(unsigned)rc);
-    attempted=want;
+ static uint64_t last_clock,last_check; static int attempted=-1,active=-1;
+ uint64_t now=armTicksToNs(armGetSystemTick());
+ if(!last_clock || now-last_clock>=5000000000ull) {sample_clocks();last_clock=now;}
+ if(last_check && now-last_check<100000000ull)return;
+ last_check=now;
+ unsigned mode=lift_overlay_apm_mode();if((int)mode==attempted)return;
+ sample_clocks();
+ ApmCpuBoostMode want=mode==1?ApmCpuBoostMode_Type2:mode==2?ApmCpuBoostMode_FastLoad:ApmCpuBoostMode_Normal;
+ Result rc=appletSetCpuBoostMode(want);if(R_SUCCEEDED(rc))active=(int)mode;
+ lift_overlay_set_apm_result(active<0?3:active,(unsigned)rc);
+ lift_overlay_log("OVERLAY APM ts=%llu requested=%u rc=0x%x",(unsigned long long)now,mode,(unsigned)rc);
+ sample_clocks();attempted=(int)mode;
 }
