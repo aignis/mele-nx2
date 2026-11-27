@@ -63,6 +63,7 @@ original=json.loads(a.command.read_text());include=[v for v in original if v.sta
 include=[v.replace(str(a.tree),str(OVER)) for v in include]
 include=['-I'+str(OVER),*include,'-I'+str(UP/'externals/sirit/src')]
 flags=['--target=aarch64-linux-gnu','--sysroot='+str(OUT/'sysroot'),'-stdlib=libc++','-nostdinc++','-isystem',str(OUT/'sysroot/usr/lib/llvm-19/include/c++/v1'),'-O2','-g','-std=gnu++23','-fexperimental-library','-DNDEBUG','-DT285_ARENA','-DME1_PC_PIPELINE_CACHE_OVERLAY=1','-DME1_HOST_IMPORT_BUFFERS=1','-DFMT_HEADER_ONLY','-DSPDLOG_HEADER_ONLY','-DVULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL=0','-DT8B_NATIVE_DIAGNOSTICS','-ffunction-sections','-fdata-sections','-Wno-ignored-attributes','-MD',*include,'-include',str(OVER/'t8_guest_memory.h')]
+flags.append('-DT590_DIAGNOSTIC_BUILD=\"'+hashlib.sha256(json.dumps(provenance,sort_keys=True).encode()).hexdigest()[:32]+'\"')
 (OUT/'flags.json').write_text(json.dumps(flags,indent=2))
 video=[x for x in (UP/'src/video_core').rglob('*.cpp') if x.name not in ['vk_presenter.cpp','renderdoc.cpp'] and 'host_passes' not in x.parts]
 sources=video+list((UP/'src/shader_recompiler').rglob('*.cpp'))+list((UP/'externals/sirit/src').rglob('*.cpp'))
@@ -88,6 +89,8 @@ readback=readback[:start]+r''' const bool bgra=format==vk::Format::eB8G8R8A8Srgb
 readback=readback.replace('T8B_NATIVE PNG=%s','T8B_NATIVE IMAGE=%s').replace('(prefix+".png").c_str()','(prefix+".ppm").c_str()')
 (OVER/'readback.cpp').write_text(readback)
 items.extend([str(OVER/'readback.cpp'),str(OVER/'t8_diag_switches.cpp')])
+from diagnostics import prepare_diagnostics
+prepare_diagnostics(ROOT,OUT,OVER,items)
 (OUT/'sources.json').write_text(json.dumps(items,indent=2))
 (OUT/'source-inputs.json').write_text(json.dumps({'tree':str(a.tree),'command':str(a.command),'inputs':provenance},indent=2))
 guard=OUT/'t196-platform-guards'
