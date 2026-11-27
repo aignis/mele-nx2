@@ -1,0 +1,17 @@
+ME1 Preparador Windows
+Doble clic en ME1-Preparador.exe. La consola acompaña a la GUI para conservar CLI y diagnósticos.
+Selecciona dump, destino nuevo, exportación del motor, python.exe Windows, go.exe y perfil JSON.
+Motor validado externo: V:\masseffect\t587-preparer-source-20261127
+Perfil existente: profile.json en esa exportación; todas sus rutas Linux son editables.
+Solo ME1 CUSA19500 A0100, archivo ME1/LTCG-BioGame.elf.
+Requiere Python >=3.9 Windows, Go Windows, WSL Ubuntu con Python, corpus B1 sellado,
+backend publicado 46d1fcaa y los SDK/toolchains del perfil. No es un instalador autónomo.
+El exe solo incluye GUI e intérprete para ella: no incluye juego, corpus, SDK ni shaders.
+No muevas ni edites la exportación validada; selecciona su carpeta. Los paquetes anteriores no cambian.
+Comprobar requisitos valida herramientas y recursos; la preparación valida edición, destino y espacio.
+Cancelar espera al proceso y conserva staging parcial, como el motor original.
+Shaders: compilación en consola; carga offline pendiente. vkpc no es portable.
+CLI: ME1-Preparador.exe --engine CARPETA --python PYTHON.EXE --cli --config PERFIL.JSON [opciones originales]
+Build: Python 3.11.9 x64, venv limpio; pip install -r prepare-exe-requirements.txt
+powershell -File build-prepare-exe.ps1 -Python VENV\Scripts\python.exe -Source tools\prepare_exe.py -Output DIRECTORIO
+Reproducibilidad por receta y versiones; no se promete identidad binaria entre distintos entornos Windows.
