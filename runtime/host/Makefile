@@ -38,7 +38,7 @@ endif
 # bare pad shim clears 128 bytes although OrbisPadData is 120 bytes.
 IO_HLE ?= 1
 ifeq ($(IO_HLE),1)
-OBJS += lift_hle_io
+OBJS += lift_hle_io lift_rumble
 IO_PATCH := | sed -f host_io_patch.sed
 endif
 # A/B: default retains the original instantaneous silent port.
@@ -215,3 +215,5 @@ $(BUILD)/lift_threads.o: $(SRC)/lift_sync.h $(SRC)/lift_service_owner.h
 $(BUILD)/lift_threads.o $(BUILD)/lift_spin_yield.o: $(SRC)/lift_thread_state.h
 
 $(BUILD)/sw_gnm_driver.o: $(BARE)/hle_service_locks.h $(SRC)/lift_sync.h $(SRC)/lift_service_owner.h
+
+$(BUILD)/lift_hle_io.o $(BUILD)/lift_rumble.o: $(SRC)/lift_rumble.h

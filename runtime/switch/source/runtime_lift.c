@@ -26,6 +26,7 @@
 #include <unistd.h>
 #include "lift_guest_arena.h"
 #include "lift_hle_io.h"
+#include "lift_rumble.h"
 #include "lift_exit_chord.h"
 #include "lift_diag.h"
 #include "lift_session.h"
@@ -259,6 +260,7 @@ static void ceiling_noop_sink(const LiftRenderJob *job, void *user) {
 static int stop_here(int n) {
     if (LIFT_STOP != n) return 0;
     markf("LIFT_STOP_%ld clean exit (build s%ld)", n, n);
+    lift_rumble_shutdown();
     lift_sampler_stop();
 #ifdef LIFT_VIDEOCORE
     { extern void lift_vc_bridge_stop(void); lift_vc_bridge_stop(); }
@@ -392,8 +394,14 @@ idle:
 #ifdef LIFT_GFX
     int diag_chord = 0;
 #endif
-    for (;;) {
+    while (appletMainLoop()) {
         padUpdate(&pad);
+        /* Select only an active source; never use PadState's aggregate style
+         * when initializing actuators for a particular controller. */
+        HidNpadIdType rumble_id = padIsHandheld(&pad) ? HidNpadIdType_Handheld : HidNpadIdType_No1;
+        bool rumble_connected = padIsConnected(&pad) && padIsNpadActive(&pad, rumble_id);
+        lift_rumble_tick(rumble_id, rumble_connected ? hidGetNpadStyleSet(rumble_id) : 0,
+                         rumble_connected);
         uint64_t hid = padGetButtons(&pad);
         {
             const uint64_t masks[] = {HidNpadButton_ZL,HidNpadButton_ZR,HidNpadButton_Minus,HidNpadButton_Up,HidNpadButton_Down,HidNpadButton_Left,HidNpadButton_Right,HidNpadButton_A,HidNpadButton_B};
@@ -447,6 +455,7 @@ idle:
         }
         svcSleepThread(8000000ll);
     }
+    lift_rumble_shutdown();
 #ifdef LIFT_CEILING_SINK
     {
         char result[256]; size_t n=lift_ceiling_format(result,sizeof result);

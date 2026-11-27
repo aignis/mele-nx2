@@ -1,0 +1,74 @@
+/* Reuse the actuator mocks and run their complete behavior suite first. */
+#define main t549_main
+#include "../t549/test_rumble.c"
+#undef main
+#include "lift_hle_io.h"
+#include <string.h>
+
+static _Thread_local unsigned locks;
+int __real_pthread_mutex_lock(pthread_mutex_t*);
+int __real_pthread_mutex_unlock(pthread_mutex_t*);
+int __wrap_pthread_mutex_lock(pthread_mutex_t* m) {
+ int rc=__real_pthread_mutex_lock(m); if(!rc) ++locks; return rc;
+}
+int __wrap_pthread_mutex_unlock(pthread_mutex_t* m) {
+ assert(locks); --locks; return __real_pthread_mutex_unlock(m);
+}
+void test_assert_no_io_lock(void) { assert(!locks); }
+static uint8_t guest[64];
+static uint64_t call(const char *name,uint64_t handle,uint64_t ptr) {
+ uint64_t args[38]={0},ret=0xdeadbeef;
+ args[5]=handle;args[4]=ptr;
+ unsigned before=sends;
+ assert(me1_io_hle(name,args,guest,sizeof guest,&ret));
+ assert(sends==before); /* HLE may publish atomics, never talk to HID. */
+ assert(!locks);
+ return ret;
+}
+static void *hle_producer(void *unused) {
+ (void)unused; assert(call("scePadSetVibration",1,1)==0); return NULL;
+}
+int main(void) {
+ assert(!t549_main());
+ tick();
+ me1_io_reset();me1_io_set_strict(1);
+ assert(call("scePadSetVibration",1,1)==ME1_PAD_ERROR_NOT_INITIALIZED);
+ assert(call("scePadInit",0,0)==0);
+ assert(call("scePadSetVibration",1,1)==ME1_PAD_ERROR_INVALID_HANDLE);
+ assert(call("scePadOpen",0,0)==1);
+ guest[1]=128;guest[2]=255;
+ pthread_t worker;assert(!pthread_create(&worker,NULL,hle_producer,NULL));
+ assert(!pthread_join(worker,NULL));tick();
+ assert(last[0].amp_low==1 && fabsf(last[0].amp_high-128.f/255)<1e-6);
+ uint64_t published=lift_rumble_snapshot();
+ assert(call("scePadSetVibration",2,1)==ME1_PAD_ERROR_INVALID_HANDLE);
+ assert(call("scePadSetVibration",0x100000001ULL,1)==ME1_PAD_ERROR_INVALID_HANDLE);
+ for(unsigned i=0;i<4;i++) {
+  uint64_t ptrs[]={0,63,64,UINT64_MAX};
+  assert(call("scePadSetVibration",1,ptrs[i])==ME1_PAD_ERROR_INVALID_ARG);
+ }
+ uint64_t args[38]={0},ret=0;args[5]=1;args[4]=1;
+ assert(me1_io_hle("scePadSetVibration",args,NULL,64,&ret));
+ assert(ret==ME1_PAD_ERROR_INVALID_ARG && lift_rumble_snapshot()==published);
+ guest[62]=255;guest[63]=0;
+ assert(call("scePadSetVibration",1,62)==0);tick();
+ assert(last[0].amp_low==0 && last[0].amp_high==1); /* exact 2-byte upper bound */
+ guest[1]=guest[2]=0;assert(call("scePadSetVibration",1,1)==0);tick();
+ assert(last[0].amp_low==0 && last[0].amp_high==0);
+ guest[1]=guest[2]=255;assert(call("scePadSetVibration",1,1)==0);tick();
+ unsigned stopped=stops;assert(call("scePadClose",1,0)==0);tick();
+ assert(stops>=stopped+2 && last[0].amp_low==0);
+ assert(call("scePadSetVibration",1,1)==ME1_PAD_ERROR_INVALID_HANDLE);
+ me1_io_set_strict(0);assert(call("scePadSetVibration",1,1)==ME1_PAD_ERROR_INVALID_HANDLE);
+ assert(call("scePadOpen",0,0)==1);
+ assert(call("scePadSetVibration",1,1)==0);tick();assert(last[0].amp_low==1);
+ lift_rumble_tick(0,0,false);assert(last[0].amp_low==0);tick();assert(last[0].amp_low==0);
+ assert(call("scePadSetVibration",1,1)==0);tick();assert(last[0].amp_low==1);
+ lift_rumble_tick(1,1,true);assert(last[0].amp_low==0);
+ assert(call("scePadSetVibration",1,1)==0);lift_rumble_tick(1,1,true);assert(last[0].amp_low==1);
+ me1_io_reset();lift_rumble_tick(1,1,true);assert(last[0].amp_low==0);
+ assert(call("scePadOpen",0,0)==1);assert(call("scePadSetVibration",1,1)==0);
+ lift_rumble_tick(1,1,true);lift_rumble_shutdown();assert(last[0].amp_low==0);
+ puts("T551 PASS: guest HLE -> atomic mailbox -> HID; bounds/handle/close/reset/reconnect/exit; no HID under io_lock");
+ return 0;
+}
