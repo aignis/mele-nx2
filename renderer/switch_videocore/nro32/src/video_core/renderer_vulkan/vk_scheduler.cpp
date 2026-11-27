@@ -17,6 +17,7 @@ extern "C" void t33_fatal(const char*,int32_t);
 #include "common/thread.h"
 
 #include "video_core/renderer_vulkan/vk_instance.h"
+#include "t609_vulkan_trace.h"
 #include "t514_device_fault.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "t577_progress.h"
@@ -366,6 +367,9 @@ void Scheduler::AllocateWorkerCommandBuffers() {
     };
 
     current_cmdbuf = command_pool.Commit();
+    T609::SetContext(static_cast<VkCommandBuffer>(current_cmdbuf),
+        T609::ID(static_cast<VkQueue>(instance.GetGraphicsQueue())),CurrentTick(),
+        T609::ID(static_cast<VkSemaphore>(master_semaphore.Handle())));
     Check(current_cmdbuf.begin(begin_info));
     BeginTimestamp(this);
 
@@ -662,6 +666,7 @@ namespace T487 { void BeginCategory(Vulkan::Scheduler&, Category) {} void EndCat
 #include "common/thread.h"
 #include "imgui/renderer/texture_manager.h"
 #include "video_core/renderer_vulkan/vk_instance.h"
+#include "t609_vulkan_trace.h"
 #include "t514_device_fault.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #if ME1_HOST_IMPORT_BUFFERS
@@ -885,6 +890,9 @@ void Scheduler::AllocateWorkerCommandBuffers() {
     };
 
     current_cmdbuf = command_pool.Commit();
+    T609::SetContext(static_cast<VkCommandBuffer>(current_cmdbuf),
+        T609::ID(static_cast<VkQueue>(instance.GetGraphicsQueue())),CurrentTick(),
+        T609::ID(static_cast<VkSemaphore>(master_semaphore.Handle())));
     Check(current_cmdbuf.begin(begin_info));
     BeginTimestamp(this);
 

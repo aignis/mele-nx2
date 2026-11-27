@@ -153,9 +153,10 @@ extern "C" void t33_fatal(const char* op,int32_t result) {
  // can block behind the very logger whose assert is terminating another thread.
  // Newest submit, newest allocations, then remaining newest submits. Explicit
  // omission counts distinguish the output budget from ring overwrites.
- static char batch[65536]; size_t used=0;
+ static char batch[131072]; size_t used=0;
  char line[768]; auto emit=[&](int n){if(n>0 && n<(int)sizeof line && used+size_t(n)<=sizeof batch){memcpy(batch+used,line,n);used+=n;}};
  for(const auto& w:T577::windows) if(w.initialized.load(std::memory_order_acquire)) w.Dump([&](const char* text,int n){if(n>0 && used+size_t(n)<=sizeof batch){memcpy(batch+used,text,n);used+=n;}});
+ T55::trace.Dump([&](const char* text,int n){if(n>0 && used+size_t(n)<=sizeof batch){memcpy(batch+used,text,n);used+=n;}},64);
  const uint64_t ns=count<64?count:64, na=acount<128?acount:128;
  emit(snprintf(line,sizeof line,"T537_DUMP snapshot=%u order=newest_first submit_kept=%llu allocation_kept=%llu submit_omitted=%llu allocation_omitted=%llu\n",unsigned(snapshot),(unsigned long long)ns,(unsigned long long)na,(unsigned long long)(count-ns),(unsigned long long)(acount-na)));
 

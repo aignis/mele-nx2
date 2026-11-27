@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
+#include "t55_cpu_trace.h"
 #include <array>
 #include <atomic>
 #include <chrono>
@@ -80,8 +81,8 @@ struct Window {
  void Freeze(){latest.fetch_or(Frozen,std::memory_order_acq_rel);}
  template<class Emit> void Dump(Emit emit) const {
   char line[640];auto id=latest.load(std::memory_order_acquire)&~Frozen;
-  if(id) {const auto& a=rows[id-1];emit(line,std::snprintf(line,sizeof line,"T577_PROGRESS stream=%llu queue=%llu submit=%llu id=%llu graphics=%016llx compute=%016llx observed_ns=%llu lower_bound=1 culprit_proof=0 scope=dispatch_or_complete_render_pass\n",(unsigned long long)stream,(unsigned long long)a.queue,(unsigned long long)a.submit,(unsigned long long)a.id,(unsigned long long)a.graphics,(unsigned long long)a.compute,(unsigned long long)a.observed_ns));}
-  if(!id)emit(line,std::snprintf(line,sizeof line,"T577_PROGRESS stream=%llu id=0 confirmed=none lower_bound=1 culprit_proof=0\n",(unsigned long long)stream));
+  if(id) {const auto& a=rows[id-1];emit(line,std::snprintf(line,sizeof line,"T577_PROGRESS stream=%llu queue=%llu submit=%llu id=%llu graphics=%016llx compute=%016llx observed_ns=%llu lower_bound=1 prefix_complete=0 culprit_proof=0 scope=dispatch_or_complete_render_pass\n",(unsigned long long)stream,(unsigned long long)a.queue,(unsigned long long)a.submit,(unsigned long long)a.id,(unsigned long long)a.graphics,(unsigned long long)a.compute,(unsigned long long)a.observed_ns));}
+  if(!id)emit(line,std::snprintf(line,sizeof line,"T577_PROGRESS stream=%llu id=0 confirmed=none lower_bound=1 prefix_complete=0 culprit_proof=0\n",(unsigned long long)stream));
   emit(line,std::snprintf(line,sizeof line,"T577_COST stream=%llu capacity=%u published=%u saturated=%llu init_ns=%llu record_ns=%llu poll_ns=%llu polls=%llu errors=%llu\n",(unsigned long long)stream,Capacity,published.load(),(unsigned long long)saturated.load(),(unsigned long long)init_ns.load(),(unsigned long long)record_ns.load(),(unsigned long long)poll_ns.load(),(unsigned long long)polls.load(),(unsigned long long)errors.load()));
  }
  // Called only after the scheduler's existing lifetime wait, never by fatal code.
@@ -90,5 +91,5 @@ struct Window {
 inline std::array<Window,Queues> windows;
 inline std::atomic<unsigned> allocated{0};
 inline Window* Allocate(){auto i=allocated.fetch_add(1);if(i>=Queues)return nullptr;windows[i].stream=i+1;return &windows[i];}
-inline void Freeze(){fatal.store(true,std::memory_order_release);for(auto& w:windows)w.Freeze();}
+inline void Freeze(){T55::trace.Freeze();fatal.store(true,std::memory_order_release);for(auto& w:windows)w.Freeze();}
 }

@@ -1,0 +1,107 @@
+{
+  "row": "numeric words are hexadecimal; ordinal/tick/generation/last_user/completed/fault are decimal; domain is timeline semaphore handle",
+  "kinds": {
+    "0": "command or metadata",
+    "1": "create",
+    "2": "destroy",
+    "3": "resource use",
+    "4": "submit",
+    "5": "dependency",
+    "6": "observed timeline completion",
+    "7": "pipeline to SPIR-V"
+  },
+  "fault_bits": {
+    "1": "unknown: capture missing or table exhausted",
+    "2": "dead or duplicate life transition",
+    "4": "generation mismatch",
+    "8": "buffer range outside tracked size",
+    "16": "pending or unresolved cross-domain usage; NOT proof of GPU lifetime violation",
+    "32": "resource table exhausted"
+  },
+  "words": {
+    "vkCmdDispatch": [
+      "groups_x",
+      "groups_y",
+      "groups_z",
+      "reserved",
+      "reserved",
+      "reserved",
+      "pipeline"
+    ],
+    "pipeline_shaders": [
+      "SPIR-V FNV1a64 hashes, up to 8 stages; creation rows map stage and module"
+    ],
+    "create_pipeline_shader": [
+      "stage",
+      "module",
+      "module_generation",
+      "SPIR-V FNV1a64"
+    ],
+    "work_binding": [
+      "work_ordinal",
+      "set_index",
+      "set_handle_or_zero_for_push",
+      "binding",
+      "element",
+      "resource",
+      "resource_generation",
+      "offset_bytes",
+      "range_bytes",
+      "resource_type",
+      "set_generation"
+    ],
+    "binding_or_transfer": [
+      "resource_type",
+      "offset_bytes",
+      "range_bytes_or_unknown_zero",
+      "command_ordinal",
+      "expected_generation_or_unknown_zero",
+      "tracked_buffer_size",
+      "memory_handle_if_known",
+      "memory_generation_if_known"
+    ],
+    "submit_result": [
+      "signed VkResult as u64",
+      "entry_index",
+      "command_buffer_count"
+    ],
+    "submit_wait": [
+      "stage_mask",
+      "timeline_bool"
+    ],
+    "push_bda_candidate": [
+      "push_offset",
+      "address",
+      "buffer_offset",
+      "buffer_size; candidate only, not a proven shader dereference"
+    ]
+  },
+  "limits": {
+    "records": 2048,
+    "resources": 8192,
+    "descriptor_entries": 4096,
+    "command_contexts": 128,
+    "fatal_records": 64,
+    "record_words": 12
+  },
+  "interpretation": [
+    "The trace is CPU command recording, not GPU execution.",
+    "GPU T577 maximum observed event is explicitly NOT a complete prefix.",
+    "Cross-domain outstanding use is conservatively marked incomplete (detail_lost), never cleared by an unrelated timeline.",
+    "Contention, bounded metadata exhaustion, unsupported dynamic descriptor offsets and bounded detail truncation are counted.",
+    "Image ranges/subresources are recorded; byte spans are not inferred from format/extent.",
+    "No physical Switch validation or crash culprit is claimed."
+  ],
+  "resource_types": {
+    "1": "buffer",
+    "2": "image",
+    "3": "image view",
+    "4": "SPIR-V shader module",
+    "5": "pipeline",
+    "6": "descriptor set",
+    "7": "command buffer reserved",
+    "8": "timeline semaphore",
+    "9": "buffer view",
+    "10": "device memory"
+  }
+}
