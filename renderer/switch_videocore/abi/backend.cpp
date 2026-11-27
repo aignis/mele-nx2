@@ -44,6 +44,10 @@
 #include <vk_mem_alloc.h>
 #include "t8_fps_hud.h"
 #include "t488_present_slots.h"
+// Strong entry point allows archive verification of the T488 present policy.
+extern "C" __attribute__((noinline)) bool t488_present_requires_finish(unsigned images, bool eop_finish) {
+ return T488::RequiresFinish(images, eop_finish);
+}
 #include "t8_invalidation_queue.h"
 #include "t8_frame_profile.h"
 #include "t487_gpu_passes.h"
@@ -310,7 +314,7 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   barrier.srcStageMask=vk::PipelineStageFlagBits2::eTransfer;barrier.srcAccessMask=vk::AccessFlagBits2::eTransferWrite;barrier.dstStageMask=vk::PipelineStageFlagBits2::eNone;barrier.dstAccessMask={};barrier.oldLayout=vk::ImageLayout::eTransferDstOptimal;barrier.newLayout=vk::ImageLayout::ePresentSrcKHR;
   cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
   Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);const u64 submit_tick=scheduler.CurrentTick();scheduler.Flush(submit);c.presents.Submitted(submit_tick);
-  if(T488::RequiresFinish(swapchain.GetImageCount(),T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH)){ T8::Profile::FinishScope site{T8::Profile::FinishSite::Present}; scheduler.Finish(); c.presents.Drained(); }
+  if(t488_present_requires_finish(swapchain.GetImageCount(),T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH)){ T8::Profile::FinishScope site{T8::Profile::FinishSite::Present}; scheduler.Finish(); c.presents.Drained(); }
  });
  {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
  c.presents.Presented();

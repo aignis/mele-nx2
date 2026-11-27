@@ -6,7 +6,7 @@ extern "C" void lift_overlay_diagnostic_line(unsigned index, char* dst, size_t s
     static const char* names[] = {"EOP", "HASH", "COMPUTE", "GC"};
     static const char* values[][4] = {{"Deferred","Finish"},{"Scoped","Full","Sampled","Off"},{"BaseAddr","RangeOverlap"},{"Default","Aggressive","Relaxed"}};
     if (index < 4) std::snprintf(dst,size,"%s %s",names[index],values[index][t8_diag_get(index)]);
-    else if(index == 4) { auto s=t8_diag_shader_options(); std::snprintf(dst,size,"SHADERS MRT %u LDS %u (REQ. REINICIO)",s.mrt_remap,s.lds_barriers); }
+    else if(index == 4) { auto s=t8_diag_shader_options(); std::snprintf(dst,size,"SHADERS: M%u L%u (REINICIO)",s.mrt_remap,s.lds_barriers); }
     else std::snprintf(dst,size,"%s",index==5 ? "DUMP SNAPSHOT" : "");
 }
 extern "C" void lift_overlay_diagnostic_action(unsigned index, int delta) {

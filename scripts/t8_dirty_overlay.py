@@ -179,7 +179,10 @@ def generate(root, u):
                    r->GetTextureCache().HasGpuModifiedImageInRegion(a, n);
         },
         liverpool_,
-        [](const void* ctx) { return static_cast<const AmdGpu::Liverpool*>(ctx)->IsOnGpuThread(); });
+        [](const void* ctx) { return static_cast<const AmdGpu::Liverpool*>(ctx)->IsOnGpuThread(); },
+        [](Rasterizer* r, VAddr a, u64 n) {
+            return r->GetTextureCache().HasGpuModifiedImageInRegion(a, n);
+        });
     buffer_cache.SetDirtyScanner(&dirty_scanner);
     texture_cache.SetDirtyScanner(&dirty_scanner);'''
     s = _replace_all(
@@ -377,7 +380,15 @@ void TextureCache::RefreshImage(Image& image) {
         t8_test_fresh_image_addr = 0;
     }
 #endif
-    if (dirty_scanner && image.info.guest_size > 0) {
+    const bool gpu_owned = True(image.flags & ImageFlagBits::GpuModified) &&
+                           True(image.flags & ImageFlagBits::GpuContentWritten);
+    if (gpu_owned && False(image.flags & ImageFlagBits::GpuDirty) &&
+        False(image.flags & ImageFlagBits::CpuDirty) &&
+        False(image.flags & ImageFlagBits::MaybeCpuDirty)) {
+        return;
+    }
+    if (dirty_scanner && !gpu_owned &&
+        False(image.flags & ImageFlagBits::GpuDirty) && image.info.guest_size > 0) {
         dirty_scanner->Scan(image.info.guest_address, image.info.guest_size);
     }
     if (False(image.flags & ImageFlagBits::Dirty) || image.info.num_samples > 1) {''',

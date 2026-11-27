@@ -1,4 +1,8 @@
 #include "t8_diag_switches.h"
+#ifndef __SWITCH__
+#include <atomic>
+extern "C" { std::atomic<uint64_t> t450_gpu_dirty_marks{0}; }
+#endif
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2024-2026 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -794,7 +798,18 @@ void TextureCache::RefreshImage(Image& image) {
         t8_test_fresh_image_addr = 0;
     }
 #endif
-    if (dirty_scanner && image.info.guest_size > 0) {
+    // GpuModified is set at binding time, before the initial upload. Only actual
+    // GPU content establishes ownership; GpuDirty then selects a newer GPU buffer
+    // alias (including the stencil proxy handled above), never stale guest RAM.
+    const bool gpu_owned = True(image.flags & ImageFlagBits::GpuModified) &&
+                           True(image.flags & ImageFlagBits::GpuContentWritten);
+    if (gpu_owned && False(image.flags & ImageFlagBits::GpuDirty) &&
+        False(image.flags & ImageFlagBits::CpuDirty) &&
+        False(image.flags & ImageFlagBits::MaybeCpuDirty)) {
+        return;
+    }
+    if (dirty_scanner && !gpu_owned &&
+        False(image.flags & ImageFlagBits::GpuDirty) && image.info.guest_size > 0) {
         dirty_scanner->ScanImage(image.image_uid, image.info.guest_address, image.info.guest_size);
     }
     if (False(image.flags & ImageFlagBits::Dirty) || image.info.num_samples > 1) {
@@ -873,7 +888,8 @@ void TextureCache::RefreshImage(Image& image) {
 
     T400::Upload(image.info.guest_address);
     T8::Profile::img_upload_bytes += uploaded_bytes;
-    if (is_gpu_modified || image.usage.render_target || image.usage.depth_target) ++T8::Profile::rt_reuploads;
+    // Exclude initial loads and GPU buffer aliases from CPU RT refreshes.
+    if (gpu_owned && !is_gpu_dirty) ++T8::Profile::rt_reuploads;
     scheduler.EndRendering();
 
     const auto [in_buffer, in_offset] =
@@ -2013,7 +2029,18 @@ void TextureCache::RefreshImage(Image& image) {
         t8_test_fresh_image_addr = 0;
     }
 #endif
-    if (dirty_scanner && image.info.guest_size > 0) {
+    // GpuModified is set at binding time, before the initial upload. Only actual
+    // GPU content establishes ownership; GpuDirty then selects a newer GPU buffer
+    // alias (including the stencil proxy handled above), never stale guest RAM.
+    const bool gpu_owned = True(image.flags & ImageFlagBits::GpuModified) &&
+                           True(image.flags & ImageFlagBits::GpuContentWritten);
+    if (gpu_owned && False(image.flags & ImageFlagBits::GpuDirty) &&
+        False(image.flags & ImageFlagBits::CpuDirty) &&
+        False(image.flags & ImageFlagBits::MaybeCpuDirty)) {
+        return;
+    }
+    if (dirty_scanner && !gpu_owned &&
+        False(image.flags & ImageFlagBits::GpuDirty) && image.info.guest_size > 0) {
         dirty_scanner->ScanImage(image.image_uid, image.info.guest_address, image.info.guest_size);
     }
     if (False(image.flags & ImageFlagBits::Dirty) || image.info.num_samples > 1) {
@@ -2092,7 +2119,8 @@ void TextureCache::RefreshImage(Image& image) {
 
     T400::Upload(image.info.guest_address);
     T8::Profile::img_upload_bytes += uploaded_bytes;
-    if (is_gpu_modified || image.usage.render_target || image.usage.depth_target) ++T8::Profile::rt_reuploads;
+    // Exclude initial loads and GPU buffer aliases from CPU RT refreshes.
+    if (gpu_owned && !is_gpu_dirty) ++T8::Profile::rt_reuploads;
     scheduler.EndRendering();
 
     const auto [in_buffer, in_offset] =

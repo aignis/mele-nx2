@@ -759,6 +759,45 @@ void test_is_mapped_false(Env& e) {
     std::fprintf(stderr, "PASS is_mapped_false (NEVER->unmapped->mapped->KNOWN)\n");
 }
 
+void test_gpu_image_no_cpu_reupload(Env& e) {
+    const VAddr addr=e.arena_base+0x00d00000;
+    std::memset(reinterpret_cast<void*>(addr),0x31,65536);
+    VideoCore::ImageId id{};
+    e.on_gpu([&] {
+        auto& tc=e.rasterizer->GetTextureCache();
+        auto desc=Env::make_r8_desc(addr,256,256);
+        id=tc.FindImage(desc);tc.UpdateImage(id);
+        auto& img=tc.GetImage(id);
+        img.flags|=VideoCore::ImageFlagBits::GpuModified;
+        vk::ClearValue clear{};VideoCore::SubresourceRange range{};
+        range.extent.levels=1;range.extent.layers=1;img.Clear(clear,range);
+        auto& ds=e.rasterizer->GetDirtyScanner();
+        auto hashes=ds.GetTotalCounters().bytes_hashed;
+        auto scans=T8::Profile::scan.load();auto uploads=T8::Profile::rt_reuploads.load();
+        for(unsigned frame=0;frame<8;frame++) {
+            // Imported GPU buffers may update host backing; this is NOT a CPU
+            // ownership transfer. It must never invalidate the live GPU image.
+            std::memset(reinterpret_cast<void*>(addr),0x40+frame,65536);
+            ds.AdvanceFrame();ds.Scan(addr,65536);tc.UpdateImage(id);
+        }
+        std::fprintf(stderr,"T484_RT_BENCH frames=8 rt_reuploads=%llu bytes_hashed_f=%llu scan_ms_f=%.6f\n",
+            (unsigned long long)(T8::Profile::rt_reuploads.load()-uploads),
+            (unsigned long long)((ds.GetTotalCounters().bytes_hashed-hashes)/8),
+            (T8::Profile::scan.load()-scans)/8e6);
+        check(ds.GetTotalCounters().bytes_hashed==hashes,"GPU image was CPU hashed");
+        check(T8::Profile::rt_reuploads.load()==uploads,"GPU image was CPU reuploaded");
+    });
+    auto gpu=e.readback_image_r8(id,256,256);check(gpu[0]==0,"GPU clear lost to stale guest data");
+    e.on_gpu([&] {
+        auto& bc=e.rasterizer->GetBufferCache();auto& tc=e.rasterizer->GetTextureCache();
+        bc.FillBuffer(addr,65536,0x6a6a6a6a,false);
+        tc.InvalidateMemoryFromGPU(addr,65536);
+        tc.UpdateImage(id);
+    });
+    auto alias=e.readback_image_r8(id,256,256);check(alias[0]==0x6a && alias.back()==0x6a,"GPU buffer-image alias refresh lost");
+    std::fprintf(stderr,"PASS gpu_image_no_cpu_reupload_and_gpu_alias\n");
+}
+
 void test_general_shaderwrite_barriers(Env& e) {
     e.on_gpu([&] {
         const auto target_mask = Vulkan::SelectForceGeneralAccessMask(true);
@@ -829,6 +868,7 @@ int main() {
         test_unmap_scope(env);
         test_same_4k_page_clobber_parity(env);
         test_is_mapped_false(env);
+        test_gpu_image_no_cpu_reupload(env);
         test_general_shaderwrite_barriers(env);
         std::fprintf(stderr, "ALL_DIRTY_SCANNER_REGRESSIONS_PASS\n");
         Common::Log::Flush();

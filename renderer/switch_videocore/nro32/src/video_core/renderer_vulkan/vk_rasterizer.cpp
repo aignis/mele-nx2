@@ -49,7 +49,10 @@ Rasterizer::Rasterizer(const Instance& instance_, Scheduler& scheduler_,
                    r->GetTextureCache().HasGpuModifiedImageInRegion(a, n);
         },
         liverpool_,
-        [](const void* ctx) { return static_cast<const AmdGpu::Liverpool*>(ctx)->IsOnGpuThread(); });
+        [](const void* ctx) { return static_cast<const AmdGpu::Liverpool*>(ctx)->IsOnGpuThread(); },
+        [](Rasterizer* r, VAddr a, u64 n) {
+            return r->GetTextureCache().HasGpuModifiedImageInRegion(a, n);
+        });
     buffer_cache.SetDirtyScanner(&dirty_scanner);
     texture_cache.SetDirtyScanner(&dirty_scanner);
     if (!EmulatorSettings.IsNullGPU()) {
@@ -1552,7 +1555,10 @@ Rasterizer::Rasterizer(const Instance& instance_, Scheduler& scheduler_,
                    r->GetTextureCache().HasGpuModifiedImageInRegion(a, n);
         },
         liverpool_,
-        [](const void* ctx) { return static_cast<const AmdGpu::Liverpool*>(ctx)->IsOnGpuThread(); });
+        [](const void* ctx) { return static_cast<const AmdGpu::Liverpool*>(ctx)->IsOnGpuThread(); },
+        [](Rasterizer* r, VAddr a, u64 n) {
+            return r->GetTextureCache().HasGpuModifiedImageInRegion(a, n);
+        });
     buffer_cache.SetDirtyScanner(&dirty_scanner);
     texture_cache.SetDirtyScanner(&dirty_scanner);
     if (!EmulatorSettings.IsNullGPU()) {

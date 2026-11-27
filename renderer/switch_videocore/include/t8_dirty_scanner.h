@@ -77,7 +77,9 @@ public:
 
     void Bind(Vulkan::Rasterizer* rasterizer_, InvalidateFn invalidate_fn_,
               IsGpuModifiedFn is_gpu_modified_fn_, const void* gpu_ctx_,
-              IsGpuThreadFn is_gpu_thread_fn_) noexcept {
+              IsGpuThreadFn is_gpu_thread_fn_,
+              IsGpuModifiedFn is_gpu_image_modified_fn_ = nullptr) noexcept {
+        is_gpu_image_modified_fn = is_gpu_image_modified_fn_;
         rasterizer = rasterizer_;
         invalidate_fn = invalidate_fn_;
         is_gpu_modified_fn = is_gpu_modified_fn_;
@@ -179,6 +181,14 @@ public:
                 if (p == last_page) {
                     break;
                 }
+                continue;
+            }
+
+            // GPU image bytes have no authoritative CPU hash. In particular, do not
+            // turn an imported-buffer GPU write into a CpuDirty image invalidation.
+            // Leave the shadow untouched so a later ownership release is rechecked.
+            if (is_gpu_image_modified_fn && is_gpu_image_modified_fn(rasterizer, p, PageSize)) {
+                if (p == last_page) break;
                 continue;
             }
 
@@ -410,6 +420,7 @@ private:
     Vulkan::Rasterizer* rasterizer{};
     InvalidateFn invalidate_fn{};
     IsGpuModifiedFn is_gpu_modified_fn{};
+    IsGpuModifiedFn is_gpu_image_modified_fn{};
     const void* gpu_ctx{};
     IsGpuThreadFn is_gpu_thread_fn{};
 
