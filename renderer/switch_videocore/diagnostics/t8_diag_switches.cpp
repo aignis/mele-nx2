@@ -63,6 +63,26 @@ int t8_diag_get_breakdown(T8DiagBreakdown* out) {
  out->stencil_refreshes=T8::Profile::stencil_refreshes.load(std::memory_order_relaxed);
  return 0;
 }
+// Monitor-only delta reader: never resets or changes SAMPLER/snapshot counters.
+int t8_diag_monitor_breakdown(T8DiagBreakdown* out) {
+ static LiftVcProfile previous{}; static uint64_t previous_gpu;
+ LiftVcProfile current{}; T8::Profile::snapshots.Read(current);
+ uint64_t gpu=T8::Profile::gpu_ns.load(std::memory_order_relaxed);
+ t8_diag_get_breakdown(out);
+ const bool valid=current.frames>=previous.frames && gpu>=previous_gpu;
+ const double frames=valid?double(current.frames-previous.frames):0;
+ const double scale=frames>0?1.0/(frames*1e6):0;
+ out->cp_ms=valid?(current.R_cp_ns-previous.R_cp_ns)*scale:0;
+ out->gpu_ms=valid?(gpu-previous_gpu)*scale:0;
+ out->drain_ms=valid?(current.W_drain_ns-previous.W_drain_ns)*scale:0;
+ out->finish_ms=valid?(current.W_finish_ns-previous.W_finish_ns)*scale:0;
+ out->scan_ms=valid?(current.S_scan_ns-previous.S_scan_ns)*scale:0;
+ const uint64_t total=valid?current.F_ns-previous.F_ns:0;
+ const uint64_t renderer=valid?(current.R_cp_ns-previous.R_cp_ns)+(current.W_drain_ns-previous.W_drain_ns)+(current.W_finish_ns-previous.W_finish_ns):0;
+ out->game_ms=(total>renderer?total-renderer:0)*scale;
+ out->bytes_hashed_mb=valid?double(current.bytes_hashed-previous.bytes_hashed)/(1024*1024):0;
+ previous=current; previous_gpu=gpu; return 0;
+}
 int t8_diag_dump_snapshot(void) {
  static std::atomic<uint64_t> seq{};
  T8DiagBreakdown b{}; t8_diag_get_breakdown(&b);
