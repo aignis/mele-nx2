@@ -42,7 +42,8 @@
     "Uniformity audit is fixture-specific; not a proof for arbitrary translator control flow.",
     "No claim that every possible LDS path has a producer; the tested output is independent of the two seeds after barriers.",
     "No all-pass GPU-state equivalence proof: the full acceptance records CPU states and emitted SPIR-V, final RGBA; it adds no intermediate GPU observations.",
-    "No Switch physical/target-package acceptance, NRO or FTP."
+    "No Switch physical/target-package acceptance, NRO or FTP.",
+    "The synchronized op70 output is uniformly 64 for these frozen inputs and differs at all 518400 texels from the original (mostly 0/2). Exact final replay agreement is not an independent guest visual oracle."
   ],
   "evidence": {
     "isolated": "/home/icasula/e3-t235-native-resume/tests/t235/evidence/t603-lds/isolated.json",
@@ -55,5 +56,12 @@
     "renderer/switch_videocore/patches/t106_shared_memory_barrier_pass.cpp": "c27b8252dab3140c30d2de670a5b1fae46441740dc0eff4950666eb45bf4a9ec",
     "tests/t235/isolated_op70.cpp": "500e29a3ab419788f3cef9abe65d44b4ae39a36afbd3939e60a66fc46daea98d"
   },
-  "isolated_fixed_shader_equals_full_replay_shader_bytes": "/home/icasula/e3-t603-fixed-acceptance/baseline-1/trace/shader-ef9fd36c9c004d09f7ac3863010936e2.spv"
+  "isolated_fixed_shader_equals_full_replay_shader_bytes": "/home/icasula/e3-t603-fixed-acceptance/baseline-1/trace/shader-ef9fd36c9c004d09f7ac3863010936e2.spv",
+  "legacy_final_image_comparison": {
+    "old": "/home/icasula/e3-t593-trace-cases/baseline-1/present-0.rgba",
+    "new": "/home/icasula/e3-t603-fixed-acceptance/baseline-1/present-0.rgba",
+    "different_bytes": 3468290,
+    "different_pixels": 1507094,
+    "max_delta": 174
+  }
 }
