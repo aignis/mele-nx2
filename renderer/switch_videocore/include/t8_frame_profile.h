@@ -32,6 +32,8 @@ inline std::atomic<uint64_t> fin_img{};
 inline std::atomic<uint64_t> fin_present{};
 inline std::atomic<uint64_t> fin_other{};
 inline std::atomic<uint64_t> img_upload_bytes{};
+// CPU refreshes of existing GPU content; initial loads and GPU buffer aliases
+// are counted in img_upload_bytes, not as CPU RT reuploads.
 inline std::atomic<uint64_t> rt_reuploads{};
 inline std::atomic<uint64_t> t450_gpu_dirty_marks{};
 inline std::atomic<uint64_t> stencil_refreshes{};
