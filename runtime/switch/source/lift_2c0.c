@@ -61,7 +61,8 @@ void lift_2c0_bind_role(Lift2c0Role role){
  Lift2c0Record r={0};r.ideal=-1;r.priority=-1;
  r.info_rc=svcGetInfo(&r.process,InfoType_CoreMask,CUR_PROCESS_HANDLE,0);
  r.before_rc=svcGetThreadCoreMask(&r.ideal,&r.before,CUR_THREAD_HANDLE);
- r.priority_rc=svcGetThreadPriority(&r.priority,CUR_THREAD_HANDLE);
+ if(role==LIFT_2C0_CP) r.priority_rc=svcSetThreadPriority(CUR_THREAD_HANDLE,0x2b);
+ if(!r.priority_rc) r.priority_rc=svcGetThreadPriority(&r.priority,CUR_THREAD_HANDLE);
  uint64_t g=r.process & (0-r.process),rest=r.process & ~g;
 #ifdef LIFT_T73_SIX_CORE
  (void)rest;
