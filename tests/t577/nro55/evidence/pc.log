@@ -1,0 +1,70 @@
+PASS Vulkan real fill/copy/barrier2, descriptor dispatch + internal push descriptor dispatch, pipeline SPIR-V identity, timeline dependencies, completed ticks, injected CPU range/lifetime and integrated CPU fatal
+RUN_BEGIN build=0123456789abcdef0123456789abcdef run=00000000000000010000000000000002
+T55_CPU snapshot=1 capacity=2048 bytes=1507424 total=72 kept=64 overwritten=0 output_omitted=8 contention_lost=0 table_full=0 attempts=76 cost_ns=343566 frozen=1 order=newest_first gpu_prefix_proof=0 resource_capacity=8192 binding_capacity=4096 context_capacity=128 detail_lost=0 binding_lost=0 context_lost=0 metadata_bytes=320512 frozen_rejected=0 gpu_culprit_proof=0
+T55_ROW ordinal=72 ns=121077908909900 kind=4 name=submit_result queue=55ead8ca6a80 tick=2 domain=55ead8c80540 object=0 generation=0 last_user=0 completed=0 fault=0 words=fffffffffffffffc,0,0
+T55_ROW ordinal=71 ns=121077908909698 kind=5 name=submit_signal queue=55ead8ca6a80 tick=2 domain=55ead8c80540 object=55ead8c80540 generation=0 last_user=0 completed=0 fault=0 words=1,0,0
+T55_ROW ordinal=70 ns=121077908909563 kind=5 name=submit_wait queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c80540 generation=0 last_user=0 completed=0 fault=0 words=10000,1
+T55_ROW ordinal=69 ns=121077908909399 kind=4 name=submit_begin queue=55ead8ca6a80 tick=2 domain=55ead8c80540 object=0 generation=0 last_user=0 completed=0 fault=0 words=1,0,0
+T55_ROW ordinal=68 ns=121077908903660 kind=2 name=destroy queue=55ead8ca6a80 tick=0 domain=55ead8c80540 object=55ead8c83730 generation=1 last_user=1 completed=2 fault=0 words=a,0
+T55_ROW ordinal=67 ns=121077908886229 kind=2 name=destroy queue=55ead8ca6a80 tick=0 domain=55ead8c80540 object=55ead8c83640 generation=1 last_user=1 completed=2 fault=0 words=a,0
+T55_ROW ordinal=66 ns=121077908885921 kind=2 name=destroy queue=0 tick=0 domain=0 object=55ead8e15b70 generation=1 last_user=0 completed=0 fault=0 words=4,0
+T55_ROW ordinal=65 ns=121077908885709 kind=2 name=destroy queue=55ead8ca6a80 tick=0 domain=55ead8c80540 object=55ead8c90670 generation=1 last_user=1 completed=2 fault=0 words=5,0
+T55_ROW ordinal=64 ns=121077908885044 kind=2 name=destroy queue=55ead8ca6a80 tick=0 domain=55ead8c80540 object=55ead8c83f00 generation=1 last_user=1 completed=2 fault=0 words=5,0
+T55_ROW ordinal=63 ns=121077908884726 kind=2 name=destroy queue=55ead8ca6a80 tick=0 domain=55ead8c80540 object=55ead8d3ae90 generation=1 last_user=1 completed=2 fault=0 words=1,0
+T55_ROW ordinal=62 ns=121077908884592 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c83640 generation=1 last_user=1 completed=2 fault=0 words=a,0,1,2a,1,100,0,0
+T55_ROW ordinal=61 ns=121077908884515 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8cd04e0 generation=1 last_user=1 completed=2 fault=2 words=1,0,1,2a,1,100,55ead8c83640,1
+T55_ROW ordinal=60 ns=121077908883513 kind=2 name=destroy queue=55ead8ca6a80 tick=0 domain=55ead8c80540 object=55ead8cd04e0 generation=1 last_user=1 completed=2 fault=0 words=1,0
+T55_ROW ordinal=59 ns=121077908883186 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c83640 generation=1 last_user=1 completed=2 fault=8 words=a,ff,2,2a,1,100,0,0
+T55_ROW ordinal=58 ns=121077908883080 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8cd04e0 generation=1 last_user=1 completed=2 fault=8 words=1,ff,2,2a,1,100,55ead8c83640,1
+T55_ROW ordinal=57 ns=121077908881866 kind=6 name=complete_observed queue=55ead8ca6a80 tick=2 domain=55ead8c80540 object=0 generation=0 last_user=0 completed=0 fault=0 words=
+T55_ROW ordinal=56 ns=121077908857665 kind=4 name=submit_result queue=55ead8ca6a80 tick=2 domain=55ead8c80540 object=0 generation=0 last_user=0 completed=0 fault=0 words=0,0,0
+T55_ROW ordinal=55 ns=121077908833310 kind=5 name=submit_signal queue=55ead8ca6a80 tick=2 domain=55ead8c80540 object=55ead8c80540 generation=0 last_user=0 completed=0 fault=0 words=1,0,0
+T55_ROW ordinal=54 ns=121077908833176 kind=5 name=submit_wait queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c80540 generation=0 last_user=0 completed=0 fault=0 words=10000,1
+T55_ROW ordinal=53 ns=121077908832944 kind=4 name=submit_begin queue=55ead8ca6a80 tick=2 domain=55ead8c80540 object=0 generation=0 last_user=0 completed=0 fault=0 words=1,0,0
+T55_ROW ordinal=52 ns=121077908832627 kind=6 name=complete_observed queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=0 generation=0 last_user=0 completed=0 fault=0 words=
+T55_ROW ordinal=51 ns=121077907190219 kind=4 name=submit_result queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=0 generation=0 last_user=0 completed=0 fault=0 words=0,0,1
+T55_ROW ordinal=50 ns=121077907152208 kind=5 name=submit_signal queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c80540 generation=0 last_user=0 completed=0 fault=0 words=1,0,1
+T55_ROW ordinal=49 ns=121077907151823 kind=4 name=submit_command_buffer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=0,0
+T55_ROW ordinal=48 ns=121077907151669 kind=4 name=submit_begin queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=0 generation=0 last_user=0 completed=0 fault=0 words=1,0,1
+T55_ROW ordinal=47 ns=121077907116826 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c83730 generation=1 last_user=1 completed=0 fault=0 words=a,20,60,2a,1,100,0,0
+T55_ROW ordinal=46 ns=121077907116759 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8d3ae90 generation=1 last_user=1 completed=0 fault=0 words=1,20,60,2a,1,100,55ead8c83730,1
+T55_ROW ordinal=45 ns=121077907116701 kind=0 name=work_binding queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=2a,0,0,0,0,55ead8d3ae90,1,20,60,1,0
+T55_ROW ordinal=44 ns=121077907116585 kind=7 name=pipeline_shaders queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c90670 generation=1 last_user=0 completed=0 fault=0 words=210eb68427de1810,0,0,0,0,0,0,0
+T55_ROW ordinal=43 ns=121077907116547 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c90670 generation=1 last_user=1 completed=0 fault=0 words=5,0,0,2a,0,0,0,0
+T55_ROW ordinal=42 ns=121077907116479 kind=0 name=vkCmdDispatch queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=4,1,1,0,0,0,55ead8c90670
+T55_ROW ordinal=41 ns=121077907115882 kind=0 name=vkCmdPushDescriptorSetKHR queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=1,55ead8c83c60,0,1
+T55_ROW ordinal=40 ns=121077907115776 kind=0 name=descriptor_write queue=0 tick=0 domain=0 object=0 generation=0 last_user=0 completed=0 fault=0 words=0,0,1,55ead8d3ae90,1,20,60
+T55_ROW ordinal=39 ns=121077907113677 kind=0 name=vkCmdBindPipeline queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=55ead8c90670,1
+T55_ROW ordinal=38 ns=121077907087829 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c83640 generation=1 last_user=1 completed=0 fault=0 words=a,10,40,20,1,100,0,0
+T55_ROW ordinal=37 ns=121077907087772 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8cd04e0 generation=1 last_user=1 completed=0 fault=0 words=1,10,40,20,1,100,55ead8c83640,1
+T55_ROW ordinal=36 ns=121077907087704 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8f4a790 generation=1 last_user=1 completed=0 fault=0 words=6,0,0,20,0,0,0,0
+T55_ROW ordinal=35 ns=121077907087579 kind=0 name=work_binding queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=20,0,55ead8f4a790,0,0,55ead8cd04e0,1,10,40,1,1
+T55_ROW ordinal=34 ns=121077907087483 kind=7 name=pipeline_shaders queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c83f00 generation=1 last_user=0 completed=0 fault=0 words=210eb68427de1810,0,0,0,0,0,0,0
+T55_ROW ordinal=33 ns=121077907087444 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c83f00 generation=1 last_user=1 completed=0 fault=0 words=5,0,0,20,0,0,0,0
+T55_ROW ordinal=32 ns=121077907087348 kind=0 name=vkCmdDispatch queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=2,3,1,0,0,0,55ead8c83f00
+T55_ROW ordinal=31 ns=121077907085884 kind=0 name=vkCmdBindDescriptorSets queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=0,55ead8f4a790,0
+T55_ROW ordinal=30 ns=121077907085268 kind=0 name=vkCmdBindPipeline queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=55ead8c83f00,1
+T55_ROW ordinal=29 ns=121077907084507 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c83640 generation=1 last_user=1 completed=0 fault=0 words=a,0,100,1b,1,100,0,0
+T55_ROW ordinal=28 ns=121077907084449 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8cd04e0 generation=1 last_user=1 completed=0 fault=0 words=1,0,100,1b,0,100,55ead8c83640,1
+T55_ROW ordinal=27 ns=121077907084334 kind=0 name=buffer_barrier2 queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=55ead8cd04e0,0,100,1000,800,1000,20,ffffffff,ffffffff
+T55_ROW ordinal=26 ns=121077907084237 kind=0 name=vkCmdPipelineBarrier2 queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=0,0,1,0
+T55_ROW ordinal=25 ns=121077907083419 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c83730 generation=1 last_user=1 completed=0 fault=0 words=a,0,100,15,1,100,0,0
+T55_ROW ordinal=24 ns=121077907083342 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8d3ae90 generation=1 last_user=1 completed=0 fault=0 words=1,0,100,15,0,100,55ead8c83730,1
+T55_ROW ordinal=23 ns=121077907083149 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c83640 generation=1 last_user=1 completed=0 fault=0 words=a,0,100,15,1,100,0,0
+T55_ROW ordinal=22 ns=121077907083091 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8cd04e0 generation=1 last_user=1 completed=0 fault=0 words=1,0,100,15,0,100,55ead8c83640,1
+T55_ROW ordinal=21 ns=121077907082966 kind=0 name=vkCmdCopyBuffer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=55ead8cd04e0,55ead8d3ae90,0,0,100
+T55_ROW ordinal=20 ns=121077907082032 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c83640 generation=1 last_user=1 completed=0 fault=0 words=a,0,100,12,1,100,0,0
+T55_ROW ordinal=19 ns=121077907081964 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8cd04e0 generation=1 last_user=1 completed=0 fault=0 words=1,0,100,12,0,100,55ead8c83640,1
+T55_ROW ordinal=18 ns=121077907081820 kind=0 name=buffer_barrier2 queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=55ead8cd04e0,0,100,1000,1000,1000,800,ffffffff,ffffffff
+T55_ROW ordinal=17 ns=121077907081733 kind=0 name=vkCmdPipelineBarrier2 queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=0,0,1,0
+T55_ROW ordinal=16 ns=121077907081011 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c83640 generation=1 last_user=1 completed=0 fault=0 words=a,0,100,e,1,100,0,0
+T55_ROW ordinal=15 ns=121077907080934 kind=3 name=binding_or_transfer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8cd04e0 generation=1 last_user=1 completed=0 fault=0 words=1,0,100,e,0,100,55ead8c83640,1
+T55_ROW ordinal=14 ns=121077907080404 kind=0 name=vkCmdFillBuffer queue=55ead8ca6a80 tick=1 domain=55ead8c80540 object=55ead8c89360 generation=0 last_user=0 completed=0 fault=0 words=55ead8cd04e0,0,100,12345678
+T55_ROW ordinal=13 ns=121077907056762 kind=0 name=descriptor_write queue=0 tick=0 domain=0 object=55ead8f4a790 generation=0 last_user=0 completed=0 fault=0 words=0,0,1,55ead8cd04e0,1,10,40
+T55_ROW ordinal=12 ns=121077907009843 kind=1 name=create queue=0 tick=0 domain=0 object=55ead8f4a790 generation=1 last_user=0 completed=0 fault=0 words=6,0
+T55_ROW ordinal=11 ns=121077906992769 kind=7 name=create_pipeline_shader queue=0 tick=0 domain=0 object=55ead8c90670 generation=0 last_user=0 completed=0 fault=0 words=20,55ead8e15b70,1,210eb68427de1810
+T55_ROW ordinal=10 ns=121077906992634 kind=1 name=create queue=0 tick=0 domain=0 object=55ead8c90670 generation=1 last_user=0 completed=0 fault=0 words=5,0
+T55_ROW ordinal=9 ns=121077906970426 kind=7 name=create_pipeline_shader queue=0 tick=0 domain=0 object=55ead8c83f00 generation=0 last_user=0 completed=0 fault=0 words=20,55ead8e15b70,1,210eb68427de1810
+T537_DUMP snapshot=1 order=newest_first submit_kept=0 allocation_kept=0 submit_omitted=0 allocation_omitted=0
+T33_FATAL operation=T609_PC_injected_fatal result=-4 bink=none submit_total=0 allocation_total=0 allocation_overwritten=0
+T537_DUMP_END submit_latest=0 allocation_latest=0

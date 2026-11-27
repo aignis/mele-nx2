@@ -1,0 +1,19 @@
+PASS injected range overflow / use-after-destroy / generation reuse / destroy-pending / unknown handle
+T55_CPU snapshot=1 capacity=2048 bytes=1507424 total=10 kept=10 overwritten=0 output_omitted=0 contention_lost=0 table_full=0 attempts=11 cost_ns=11641 frozen=1 order=newest_first gpu_prefix_proof=0 resource_capacity=8192 binding_capacity=4096 context_capacity=128 detail_lost=0 binding_lost=0 context_lost=0 metadata_bytes=0 frozen_rejected=1 gpu_culprit_proof=0
+T55_ROW ordinal=10 ns=120991215053415 kind=3 name=use queue=7 tick=12 domain=0 object=123 generation=2 last_user=12 completed=10 fault=10 words=1,ffffffffffffffff,2
+T55_ROW ordinal=9 ns=120991215053280 kind=3 name=use queue=7 tick=11 domain=0 object=999 generation=1 last_user=0 completed=0 fault=1 words=1,0,1
+T55_ROW ordinal=8 ns=120991215053116 kind=2 name=destroy queue=7 tick=0 domain=0 object=123 generation=2 last_user=10 completed=10 fault=0 words=1,0
+T55_ROW ordinal=7 ns=120991215052924 kind=6 name=complete_observed queue=7 tick=10 domain=0 object=0 generation=0 last_user=0 completed=0 fault=0 words=
+T55_ROW ordinal=6 ns=120991215042679 kind=3 name=use queue=7 tick=10 domain=0 object=123 generation=2 last_user=10 completed=0 fault=4 words=1,0,1
+T55_ROW ordinal=5 ns=120991215042544 kind=1 name=create queue=7 tick=0 domain=0 object=123 generation=2 last_user=10 completed=0 fault=16 words=1,40
+T55_ROW ordinal=4 ns=120991215042419 kind=3 name=use queue=7 tick=10 domain=0 object=123 generation=1 last_user=10 completed=0 fault=2 words=1,0,1
+T55_ROW ordinal=3 ns=120991215042275 kind=2 name=destroy queue=7 tick=0 domain=0 object=123 generation=1 last_user=10 completed=0 fault=16 words=1,0
+T55_ROW ordinal=2 ns=120991215042053 kind=3 name=use queue=7 tick=10 domain=0 object=123 generation=1 last_user=10 completed=0 fault=8 words=1,3f,2
+T55_ROW ordinal=1 ns=120991215041812 kind=1 name=create queue=0 tick=0 domain=0 object=123 generation=1 last_user=0 completed=0 fault=0 words=1,40
+
+PASS fatal busy producer finite / no mutable read / post-freeze publication rejected
+PASS fatal races active CPU producer without waiting or reading mutable rows
+T55_CPU snapshot=1 capacity=2048 bytes=1507424 total=21698 kept=64 overwritten=19650 output_omitted=1984 contention_lost=138302 table_full=0 attempts=160000 cost_ns=4114236 frozen=1 order=newest_first gpu_prefix_proof=0 resource_capacity=8192 binding_capacity=4096 context_capacity=128 detail_lost=0 binding_lost=0 context_lost=0 metadata_bytes=0 frozen_rejected=0 gpu_culprit_proof=0
+PASS concurrent producers exact accounting / bounded wrap / CPU freeze
+PASS fixed resource capacity reports exhaustion without aliasing
+PASS timeline domains sharing a queue never cross-complete resources

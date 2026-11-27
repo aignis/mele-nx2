@@ -18,6 +18,7 @@
 #include "sdl_window.h"
 #include "video_core/renderer_vulkan/liverpool_to_vk.h"
 #include "video_core/renderer_vulkan/vk_instance.h"
+#include "t609_vulkan_trace.h"
 #include "t514_device_fault.h"
 #include "video_core/renderer_vulkan/vk_platform.h"
 
@@ -594,6 +595,7 @@ bool Instance::CreateDevice() {
     device = std::move(dev);
 
     VULKAN_HPP_DEFAULT_DISPATCHER.init(*device);
+    T609::Install(VULKAN_HPP_DEFAULT_DISPATCHER);
 
     graphics_queue = device->getQueue(queue_family_index, 0);
     present_queue = device->getQueue(queue_family_index, 0);
@@ -880,6 +882,7 @@ vk::Format Instance::GetSupportedFormat(const vk::Format format,
 #include "sdl_window.h"
 #include "video_core/renderer_vulkan/liverpool_to_vk.h"
 #include "video_core/renderer_vulkan/vk_instance.h"
+#include "t609_vulkan_trace.h"
 #include "t514_device_fault.h"
 #include "video_core/renderer_vulkan/vk_platform.h"
 
@@ -1453,6 +1456,7 @@ bool Instance::CreateDevice() {
     device = std::move(dev);
 
     VULKAN_HPP_DEFAULT_DISPATCHER.init(*device);
+    T609::Install(VULKAN_HPP_DEFAULT_DISPATCHER);
 
     graphics_queue = device->getQueue(queue_family_index, 0);
     present_queue = device->getQueue(queue_family_index, 0);

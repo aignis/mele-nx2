@@ -1,0 +1,38 @@
+[
+  {
+    "name": "vk_instance-1",
+    "status": "PASS",
+    "sha256": "f1198f3560eb47b444e889f50e7670aacfd46c75e49436c722b7e20b917899b4",
+    "depfile": "/home/icasula/e3-t609-release-switch/vk_instance-1.d",
+    "depfile_sha256": "4fe5cd613c9ef1507d605647f9ebc92fc8d7eb5fa7329dc9165b5dd379a1bdf5",
+    "dependency_tokens": 1349,
+    "includes_trace": true
+  },
+  {
+    "name": "vk_scheduler-1",
+    "status": "PASS",
+    "sha256": "bd6dc1566d7536e0534e8c2dcd39e82ae2f0ac3e89340cba3b643222775f84e2",
+    "depfile": "/home/icasula/e3-t609-release-switch/vk_scheduler-1.d",
+    "depfile_sha256": "a4bd36e28122187fad3c2fe2358dd354161e3a96be32f6a168d5df7b4d72520a",
+    "dependency_tokens": 1367,
+    "includes_trace": true
+  },
+  {
+    "name": "vk_rasterizer-1",
+    "status": "PASS",
+    "sha256": "2f21127b0654db02489a17651570b793f6b3fda27d330b74a0df3291a92d959c",
+    "depfile": "/home/icasula/e3-t609-release-switch/vk_rasterizer-1.d",
+    "depfile_sha256": "7460e6410f564b5752115802a4d805e25df25f3fb1a8322fae94c4d7a59f5c7a",
+    "dependency_tokens": 2741,
+    "includes_trace": false
+  },
+  {
+    "name": "t8_oom_diag-1",
+    "status": "PASS",
+    "sha256": "b47861e00d9c4a158d9393e5379f468401f2e90e031851bd10d74b165c0482cc",
+    "depfile": "/home/icasula/e3-t609-release-switch/t8_oom_diag-1.d",
+    "depfile_sha256": "f27e9cbc54fb7dbcba23ba8162b0d9395b70a8a0a704049f7be81078d830f9e1",
+    "dependency_tokens": 565,
+    "includes_trace": true
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "task": "T609",
+  "status": "PASS integrated CPU diagnostic; no physical validation",
+  "base": "3f2590bd",
+  "preserved_offline": "abd2edf30b248d3252e3cf6af46e0ff51c9b2d75",
+  "pc": "/home/icasula/e3-t609-published-pc",
+  "switch": "/home/icasula/e3-t609-release-switch",
+  "tests": "/home/icasula/e3-t609-release-tests",
+  "real_capture_summary": "T55_CPU snapshot=1 capacity=2048 bytes=1507424 total=72 kept=64 overwritten=0 output_omitted=8 contention_lost=0 table_full=0 attempts=76 cost_ns=343566 frozen=1 order=newest_first gpu_prefix_proof=0 resource_capacity=8192 binding_capacity=4096 context_capacity=128 detail_lost=0 binding_lost=0 context_lost=0 metadata_bytes=320512 frozen_rejected=0 gpu_culprit_proof=0",
+  "checks": [
+    "real Vulkan fill/copy/barrier2 and normal/push dispatch",
+    "exact command->range/generation/pipeline->SPIR-V/timeline audit",
+    "real timeline dependencies/results plus CPU-only downstream failure injection",
+    "integrated t33_fatal zero intercepted Vulkan forwards",
+    "range/use-after-destroy injection never forwarded to driver",
+    "concurrent producers, fatal racing active producer, saturation and domain isolation",
+    "T537 fatal I/O failures/concurrency/reentry/locked producer",
+    "T579 one-shot event IDs and freeze",
+    "all three trace-dependent Switch TUs plus unchanged rasterizer control with -MD depfiles"
+  ],
+  "scope_limits": [
+    "bounded history and metadata; explicit omissions and contention counters",
+    "dynamic descriptor offsets logged and counted as incomplete binding detail",
+    "BDA push matches are candidates, not proven shader dereferences",
+    "cross-domain unresolved outstanding use counted incomplete",
+    "T577 maximum observed event is not a complete GPU prefix",
+    "no crash culprit established; no NRO/FTP or synchronization changes"
+  ],
+  "code_sha256": {
+    "renderer/switch_videocore/include/t55_cpu_trace.h": "8528844a86a8c99c5f26124ebc28d477148887ba11bfdf83a229aac07243b83b",
+    "renderer/switch_videocore/include/t609_vulkan_trace.h": "85f2b5997b9c975b3bdda87fbc3bb35ecc3c1ef98864c087ef7c811681f90c30",
+    "renderer/switch_videocore/include/t577_progress.h": "393f1f4068b12020a227ab7e164b0034cf81f32427a99b5c279773fb7fa20029",
+    "renderer/switch_videocore/diagnostics/t8_oom_diag.cpp": "ea547a11aefc3c0d316b3ad3e4272c4e63bc27f9bc59fc02520b110140dbe5c2"
+  }
+}
