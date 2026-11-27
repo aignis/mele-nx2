@@ -3,6 +3,7 @@
 #include "lift_2c0.h"
 #include "lift_vc_profile.h"
 extern void t8_phase0_counters(uint64_t*, size_t) __attribute__((weak));
+extern void t497_cp_counters(uint64_t*, size_t) __attribute__((weak));
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -45,6 +46,11 @@ static int snapshot(char *out,size_t cap,void *unused) {
       uint64_t counts[11]={0};t8_phase0_counters(counts,11);
       const char* names[]={"submits","fin_eop","fin_relmem","fin_buf","fin_img","fin_present","fin_other","img_upload_bytes","rt_reuploads","t450_gpu_dirty_marks","stencil_refreshes"};
       for(unsigned i=0;i<11;++i) if(!append(out,cap,&n," %s=%llu",names[i],(unsigned long long)counts[i])) return (int)cap;
+    }
+    if(t497_cp_counters) {
+      uint64_t counts[6]={0}; t497_cp_counters(counts,6);
+      const char* names[]={"cp_pm4_ns","cp_t351_flush_ns","cp_upload_ns","cp_detile_ns","cp_stencil_ns","cp_submit_ns"};
+      for(unsigned i=0;i<6;++i) if(!append(out,cap,&n," %s=%llu",names[i],(unsigned long long)counts[i])) return (int)cap;
     }
     return (int)n;
 }

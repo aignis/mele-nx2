@@ -27,14 +27,14 @@ namespace {
 constexpr unsigned MaxPasses=4096;
 struct Capture {
  VkQueryPool pool{}; VkDevice device{}; Vulkan::Scheduler* owner{}; uint32_t bits{}; double period{};
- std::vector<Pass> passes; int render=-1, compute=-1; unsigned dropped{};
+ std::vector<Pass> passes; int render=-1, compute=-1, transfer=-1; unsigned dropped{};
 };
 Capture capture;
 int Begin(Vulkan::Scheduler& s,bool compute,uint64_t hash,int lds) {
  auto& c=capture;
  if(c.passes.size()>=MaxPasses){++c.dropped;return -1;}
  auto index=static_cast<uint32_t>(c.passes.size());
- c.passes.push_back({index,compute,hash,0,lds,0});
+ c.passes.push_back({index,compute,hash,0,lds,0,compute ? Category::Compute : Category::Draw});
  VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(static_cast<VkCommandBuffer>(s.CommandBuffer()),VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,c.pool,index*2);
  return static_cast<int>(index);
 }
@@ -53,6 +53,12 @@ void Draw(uint64_t hash){
 }
 void BeginCompute(Vulkan::Scheduler& s,uint64_t hash,int lds){if(Active())capture.compute=Begin(s,true,hash,lds);}
 void EndCompute(Vulkan::Scheduler& s){if(Active()){End(s,capture.compute);capture.compute=-1;}}
+void BeginCategory(Vulkan::Scheduler& s,Category category){
+ if(!Active() || capture.transfer>=0 || (category!=Category::UploadDetile && category!=Category::Stencil))return;
+ capture.transfer=Begin(s,false,0,0);
+ if(capture.transfer>=0)capture.passes[capture.transfer].category=category;
+}
+void EndCategory(Vulkan::Scheduler& s){if(Active()){End(s,capture.transfer);capture.transfer=-1;}}
 void Cancel(Vulkan::Scheduler& s) {
  if(!capture.owner) {state.store(0,std::memory_order_release);return;}
  if(capture.owner!=&s)return;
@@ -386,7 +392,8 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     std::vector<T351::Range> flushed_ranges;
     ASSERT_MSG(T351::FlushPending(flushed_ranges),"host arena batch flush failed");
 #endif
-    auto submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence);
+    vk::Result submit_result;
+    { T8::Profile::CpScope timer{T8::Profile::cp_submit_ns}; submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence); }
 #if ME1_HOST_IMPORT_BUFFERS
     if (submit_result == vk::Result::eSuccess) T351::Submitted();
     else T351::SubmitFailed(flushed_ranges);
