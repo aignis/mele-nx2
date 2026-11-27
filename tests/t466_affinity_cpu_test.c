@@ -45,6 +45,12 @@ int main(void) {
     assert(lift_thread_tick_delta(&st, 0x1002, 51920000ULL) == 1920000ULL);
     assert(lift_thread_ticks_to_ms(1920000ULL, 19200000ULL) == 100ULL);
 
+    uint64_t last = 0; LiftThreadTickPrev retained = {0, 0};
+    assert(lift_thread_sample_retained(&retained, &last, 1, 100, 1, 0) == 0);
+    assert(lift_thread_sample_retained(&retained, &last, 1, 150, 1, 0) == 50);
+    assert(lift_thread_sample_retained(&retained, &last, 1, 150, 1, 1) == 50);
+    assert(lift_thread_sample_retained(&retained, &last, 1, 0, 0, 1) == 50);
+    assert(lift_thread_sample_retained(&retained, &last, 2, 10, 1, 0) == 0);
     /* 6. SAMPLER formatting: top-4 sorted descending + cpu_top=none case */
     LiftThreadCpuDelta guests[5] = {
         {2, 10, 192000},

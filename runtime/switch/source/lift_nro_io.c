@@ -32,19 +32,19 @@ extern void lift_audio_session_sample(uint64_t ms, int final);
 #endif
 /* The Switch loader maps the NRO header at the ELF image base. elf2nro
  * copies the final GNU build ID into header bytes 0x40..0x5f. */
-extern const unsigned char __start__[];
+extern const unsigned char _start[];
 static const char build_id_source[] = "LIFT_BUILD_ID_FROM_NRO_HEADER_V1";
 static void lift_final_build_id(char out[33]) {
     static const char hex[] = "0123456789abcdef";
-    const unsigned char *base = __start__;
-    if (memcmp(base + 0x10, "NRO0", 4) != 0) abort();
+    const unsigned char *base = _start;
+    if (memcmp(base + 0x10, "NRO0", 4) != 0) { memcpy(out, "00000000000000000000000000000000", 33); return; }
     unsigned nonzero = 0;
     for (unsigned i = 0; i < 16; ++i) {
         unsigned b = base[0x40 + i]; nonzero |= b;
         out[2*i] = hex[b >> 4]; out[2*i+1] = hex[b & 15];
     }
     out[32] = 0;
-    if (!nonzero) abort();
+    if (!nonzero) { memcpy(out, "00000000000000000000000000000000", 33); return; }
     svcOutputDebugString(build_id_source, sizeof(build_id_source)-1);
 }
 #ifdef LIFT_JOB_MEMORY

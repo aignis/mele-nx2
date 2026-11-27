@@ -28,6 +28,21 @@ static inline uint64_t lift_thread_tick_delta(LiftThreadTickPrev *state, uint32_
     return delta;
 }
 
+/* A failed read (for example after thread exit) retains the last valid delta.
+ * A newly registered handle starts a fresh baseline, never inherits old data. */
+static inline uint64_t lift_thread_sample_retained(LiftThreadTickPrev *state, uint64_t *last,
+                                                   uint32_t handle, uint64_t ticks, int valid, int final) {
+    if (!valid || !handle) return *last;
+    if (state->prev_handle != handle || ticks < state->prev_ticks) {
+        *last = 0;
+        (void)lift_thread_tick_delta(state, handle, ticks);
+        return 0;
+    }
+    uint64_t delta = lift_thread_tick_delta(state, handle, ticks);
+    if (!final || delta) *last = delta;
+    return *last;
+}
+
 static inline uint64_t lift_thread_ticks_to_ms(uint64_t ticks, uint64_t freq_hz) {
     if (!freq_hz) freq_hz = UINT64_C(19200000);
     return (ticks * UINT64_C(1000)) / freq_hz;

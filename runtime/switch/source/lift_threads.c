@@ -938,9 +938,10 @@ void me1_wg_dump_threads(void){
 
 /* T466 step (c): per-thread CPU tick delta sampler (called only from SAMPLER thread,
  * zero locks on guest/GPU hot paths). */
-int lift_threads_sample_cpu(char *buf, size_t cap) {
+int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
 #ifdef __SWITCH__
  static LiftThreadTickPrev prev_main, prev_cp, prev_pend, prev_guest[THREAD_MAX];
+ static uint64_t last_cp, last_pend;
  uint64_t freq = armGetSystemTickFreq();
  if (!freq) freq = UINT64_C(19200000);
  u64 ticks = 0;
@@ -948,11 +949,11 @@ int lift_threads_sample_cpu(char *buf, size_t cap) {
  uint64_t d_main = (h_main && R_SUCCEEDED(svcGetInfo(&ticks, InfoType_ThreadTickCount, (Handle)h_main, TickCountInfo_Total)))
                    ? lift_thread_tick_delta(&prev_main, h_main, ticks) : 0;
  uint32_t h_cp = lift_2c0_role_handle(LIFT_2C0_CP);
- uint64_t d_cp = (h_cp && R_SUCCEEDED(svcGetInfo(&ticks, InfoType_ThreadTickCount, (Handle)h_cp, TickCountInfo_Total)))
-                 ? lift_thread_tick_delta(&prev_cp, h_cp, ticks) : 0;
+ int cp_valid = h_cp && R_SUCCEEDED(svcGetInfo(&ticks, InfoType_ThreadTickCount, (Handle)h_cp, TickCountInfo_Total));
+ uint64_t d_cp = lift_thread_sample_retained(&prev_cp, &last_cp, h_cp, ticks, cp_valid, final);
  uint32_t h_pend = lift_2c0_role_handle(LIFT_2C0_PENDING_OPS);
- uint64_t d_pend = (h_pend && R_SUCCEEDED(svcGetInfo(&ticks, InfoType_ThreadTickCount, (Handle)h_pend, TickCountInfo_Total)))
-                   ? lift_thread_tick_delta(&prev_pend, h_pend, ticks) : 0;
+ int pend_valid = h_pend && R_SUCCEEDED(svcGetInfo(&ticks, InfoType_ThreadTickCount, (Handle)h_pend, TickCountInfo_Total));
+ uint64_t d_pend = lift_thread_sample_retained(&prev_pend, &last_pend, h_pend, ticks, pend_valid, final);
  LiftThreadCpuDelta guests[THREAD_MAX];
  size_t n_guests = 0;
  for (int i = 0; i < THREAD_MAX; i++) {
@@ -978,7 +979,7 @@ int lift_threads_sample_cpu(char *buf, size_t cap) {
                                lift_thread_ticks_to_ms(d_pend, freq),
                                guests, n_guests);
 #else
- (void)buf; (void)cap;
+ (void)buf; (void)cap; (void)final;
  return 0;
 #endif
 }

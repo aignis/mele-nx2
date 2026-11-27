@@ -153,8 +153,8 @@ void lift_profile_register(lift_profile_source source, void *context) {
     if (!profile_final) { profile_source = source; profile_context = context; }
     unlock(&sample_lock);
 }
-__attribute__((weak)) int lift_threads_sample_cpu(char *buf, size_t cap) {
-    (void)buf; (void)cap; return 0;
+__attribute__((weak)) int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
+    (void)buf; (void)cap; (void)final; return 0;
 }
 int lift_profile_sample(uint64_t tick, int final) {
     char payload[4096] = {0}, cpu_buf[256] = {0}, clocks[160] = {0}, line[5120];
@@ -173,7 +173,7 @@ int lift_profile_sample(uint64_t tick, int final) {
     else {
         for (int i = 0; i < n; i++) if (payload[i] == '\r' || payload[i] == '\n' || !payload[i]) payload[i] = ' ';
         if (n > 0) payload[n] = 0;
-        int cn = lift_threads_sample_cpu(cpu_buf, sizeof cpu_buf);
+        int cn = lift_threads_sample_cpu(cpu_buf, sizeof cpu_buf, final);
         if (cn <= 0 || (size_t)cn >= sizeof cpu_buf) cpu_buf[0] = 0;
         int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s\n",
                            session_build, session_run, (unsigned long long)tick, (unsigned long long)seq,
