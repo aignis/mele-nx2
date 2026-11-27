@@ -67,9 +67,14 @@ static int make_buffer(Buffer *b, int kind) {
         bits &= hp.memoryTypeBits;
         if(mp.memoryTypeCount<=2 || !(bits&(1u<<2)) || !(mp.memoryTypes[2].propertyFlags&VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT) || (mp.memoryTypes[2].propertyFlags&VK_MEMORY_PROPERTY_HOST_COHERENT_BIT)) {record("required noncoherent type2 unavailable bits=%x\n",bits);goto done;}
         type=2;
-    } else for(uint32_t i=0;i<mp.memoryTypeCount;i++) {
-        VkMemoryPropertyFlags flags=mp.memoryTypes[i].propertyFlags;
-        if((bits&(1u<<i)) && (kind==0 ? !!(flags&VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT) : (flags&(VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT))==(VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT))) {type=i;break;}
+    } else {
+        type=(uint32_t)kind;
+        VkMemoryPropertyFlags required=kind==0?VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT:
+            VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT|VK_MEMORY_PROPERTY_HOST_COHERENT_BIT;
+        if(type>=mp.memoryTypeCount || !(bits&(1u<<type)) ||
+           (mp.memoryTypes[type].propertyFlags&required)!=required) {
+            record("required exact memory type %u unavailable\n",type); goto done;
+        }
     }
     if(type==UINT32_MAX) goto done;
     record("buffer kind=%d type=%u flags=%x allocation=%llu alignment=4096\n",kind,type,mp.memoryTypes[type].propertyFlags,(unsigned long long)req.size);
@@ -102,7 +107,7 @@ static int run(void) {
     VkInstance instance=VK_NULL_HANDLE;
     VkCommandPool pool=0; VkShaderModule shader=0; VkPipelineLayout layout=0; VkPipeline pipeline=0; VkQueryPool queries=0;
     Buffer buffers[3]={0};
-    VkApplicationInfo app={.sType=VK_STRUCTURE_TYPE_APPLICATION_INFO,.pApplicationName="probe-imported-vs-devlocal",.apiVersion=VK_API_VERSION_1_1};
+    VkApplicationInfo app={.sType=VK_STRUCTURE_TYPE_APPLICATION_INFO,.pApplicationName="probe-atomics-memtypes",.apiVersion=VK_API_VERSION_1_1};
     VkInstanceCreateInfo ici={.sType=VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,.pApplicationInfo=&app};
     Result applet_rc=appletInitialize();
     record("appletInitialize rc=0x%x\n",applet_rc);
@@ -154,7 +159,7 @@ static int run(void) {
     VkMappedMemoryRange range={.sType=VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,.memory=buffers[2].m,.size=VK_WHOLE_SIZE};
     CHECK(vkFlushMappedMemoryRanges(device,1,&range));
     VkShaderModuleCreateInfo sci={.sType=VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO,.codeSize=sizeof(bda_spirv),.pCode=bda_spirv}; CHECK(vkCreateShaderModule(device,&sci,NULL,&shader));
-    VkPushConstantRange push={.stageFlags=VK_SHADER_STAGE_COMPUTE_BIT,.size=16};
+    VkPushConstantRange push={.stageFlags=VK_SHADER_STAGE_COMPUTE_BIT,.size=20};
     VkPipelineLayoutCreateInfo lci={.sType=VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO,.pushConstantRangeCount=1,.pPushConstantRanges=&push}; CHECK(vkCreatePipelineLayout(device,&lci,NULL,&layout));
     VkComputePipelineCreateInfo cpi={.sType=VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO,.stage={.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO,.stage=VK_SHADER_STAGE_COMPUTE_BIT,.module=shader,.pName="main"},.layout=layout}; CHECK(vkCreateComputePipelines(device,0,1,&cpi,NULL,&pipeline));
     VkCommandPoolCreateInfo pci={.sType=VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO,.flags=VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT,.queueFamilyIndex=family}; CHECK(vkCreateCommandPool(device,&pci,NULL,&pool));
@@ -166,41 +171,69 @@ static int run(void) {
     CHECK(vkEndCommandBuffer(cmd));
     VkSubmitInfo submit={.sType=VK_STRUCTURE_TYPE_SUBMIT_INFO,.commandBufferCount=1,.pCommandBuffers=&cmd};
     CHECK(vkQueueSubmit(queue,1,&submit,0)); CHECK(vkQueueWaitIdle(queue));
-    record("T480 input_bytes=%llu passes=%u timestampPeriod_ns=%f validBits=%u staging_copy_excluded=1 GB=decimal\n",BYTES,PASSES,props.properties.limits.timestampPeriod,families[family].timestampValidBits);
-    const ApmCpuBoostMode modes[]={ApmCpuBoostMode_Normal,ApmCpuBoostMode_Type2,ApmCpuBoostMode_FastLoad};
-    const char *names[]={"Normal","Type2","FastLoad"};
-    for(int mode=0;mode<3;mode++) {
-        Result rc=appletSetCpuBoostMode(modes[mode]);record("mode=%s request rc=0x%x\n",names[mode],rc);svcSleepThread(500000000);clocks(names[mode]);
-        double total[2]={0};
-        for(int trial=0;trial<5;trial++) for(int order=0;order<2;order++) {
-            int which=order^(trial&1), index=which?2:0;
+    record("atomic_GBps=logical_RMW_8_bytes_per_op not_bus_traffic\n");
+    record("T517 input_bytes=%llu passes=%u timestampPeriod_ns=%f validBits=%u staging_copy_excluded=1 GB=decimal\n",BYTES,PASSES,props.properties.limits.timestampPeriod,families[family].timestampValidBits);
+    Result normal=appletSetCpuBoostMode(ApmCpuBoostMode_Normal);
+    record("mode=Normal request rc=0x%x\n",normal);
+    if(R_FAILED(normal)) goto done;
+    svcSleepThread(500000000); clocks("Normal");
+    const char *paths[]={"DEVICE_LOCAL","Stream_type1","Imported_type2"};
+    const char *operations[]={"read","write","atomicAdd"};
+    // Atomics contend on one uint across 64 workgroups; avoid a multi-second TDR.
+    const uint32_t atomic_lanes=4096;
+    for(uint32_t op=0;op<3;op++) {
+        double total[3]={0};
+        for(int trial=0;trial<5;trial++) for(int order=0;order<3;order++) {
+            int index=(order+trial)%3;
             CHECK(vkResetCommandBuffer(cmd,0)); CHECK(vkBeginCommandBuffer(cmd,&begin));
             vkCmdResetQueryPool(cmd,queries,0,2);
-            VkMemoryBarrier ready={.sType=VK_STRUCTURE_TYPE_MEMORY_BARRIER,.srcAccessMask=VK_ACCESS_HOST_WRITE_BIT|VK_ACCESS_TRANSFER_WRITE_BIT|VK_ACCESS_SHADER_WRITE_BIT,.dstAccessMask=VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT};
+            VkMemoryBarrier reset_ready={.sType=VK_STRUCTURE_TYPE_MEMORY_BARRIER,.srcAccessMask=VK_ACCESS_MEMORY_WRITE_BIT|VK_ACCESS_MEMORY_READ_BIT,.dstAccessMask=VK_ACCESS_TRANSFER_WRITE_BIT};
+            vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT,0,1,&reset_ready,0,NULL,0,NULL);
+            if(op) vkCmdFillBuffer(cmd,buffers[index].b,0,op==2?4:BYTES,op==2?0:0xdeadbeefu);
+            VkMemoryBarrier ready={.sType=VK_STRUCTURE_TYPE_MEMORY_BARRIER,.srcAccessMask=VK_ACCESS_HOST_WRITE_BIT|VK_ACCESS_TRANSFER_WRITE_BIT|VK_ACCESS_SHADER_WRITE_BIT|VK_ACCESS_TRANSFER_READ_BIT,.dstAccessMask=VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT};
             vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_ALL_COMMANDS_BIT|VK_PIPELINE_STAGE_HOST_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,0,1,&ready,0,NULL,0,NULL);
             vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_COMPUTE,pipeline);
             VkDeviceAddress addresses[]={buffers[index].addr,buffers[1].addr+BYTES};
             vkCmdPushConstants(cmd,layout,VK_SHADER_STAGE_COMPUTE_BIT,0,16,addresses);
+            vkCmdPushConstants(cmd,layout,VK_SHADER_STAGE_COMPUTE_BIT,16,4,&op);
             vkCmdWriteTimestamp(cmd,VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,queries,0);
             for(unsigned p=0;p<PASSES;p++) {
-                vkCmdDispatch(cmd,LANES/64,1,1);
-                VkMemoryBarrier repeat={.sType=VK_STRUCTURE_TYPE_MEMORY_BARRIER,.srcAccessMask=VK_ACCESS_SHADER_WRITE_BIT,.dstAccessMask=VK_ACCESS_SHADER_WRITE_BIT};
+                vkCmdDispatch(cmd,(op==2?atomic_lanes:LANES)/64,1,1);
+                VkMemoryBarrier repeat={.sType=VK_STRUCTURE_TYPE_MEMORY_BARRIER,.srcAccessMask=VK_ACCESS_SHADER_WRITE_BIT,.dstAccessMask=VK_ACCESS_SHADER_READ_BIT|VK_ACCESS_SHADER_WRITE_BIT};
                 vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,0,1,&repeat,0,NULL,0,NULL);
             }
             vkCmdWriteTimestamp(cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,queries,1);
-            VkMemoryBarrier read={.sType=VK_STRUCTURE_TYPE_MEMORY_BARRIER,.srcAccessMask=VK_ACCESS_SHADER_WRITE_BIT,.dstAccessMask=VK_ACCESS_HOST_READ_BIT};
-            vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_HOST_BIT,0,1,&read,0,NULL,0,NULL);
+            VkMemoryBarrier read={.sType=VK_STRUCTURE_TYPE_MEMORY_BARRIER,.srcAccessMask=VK_ACCESS_SHADER_WRITE_BIT,.dstAccessMask=VK_ACCESS_HOST_READ_BIT|VK_ACCESS_TRANSFER_READ_BIT};
+            vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_HOST_BIT|VK_PIPELINE_STAGE_TRANSFER_BIT,0,1,&read,0,NULL,0,NULL);
+            // Device-local validation copy is outside GPU timestamps.
+            if(op && index==0) {
+                VkBufferCopy validation={.size=op==2?4:BYTES};
+                vkCmdCopyBuffer(cmd,buffers[0].b,buffers[1].b,1,&validation);
+                VkMemoryBarrier host={.sType=VK_STRUCTURE_TYPE_MEMORY_BARRIER,.srcAccessMask=VK_ACCESS_TRANSFER_WRITE_BIT,.dstAccessMask=VK_ACCESS_HOST_READ_BIT};
+                vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_HOST_BIT,0,1,&host,0,NULL,0,NULL);
+            }
             CHECK(vkEndCommandBuffer(cmd)); CHECK(vkQueueSubmit(queue,1,&submit,0)); CHECK(vkQueueWaitIdle(queue));
             uint64_t ts[2]; CHECK(vkGetQueryPoolResults(device,queries,0,2,sizeof(ts),ts,8,VK_QUERY_RESULT_64_BIT|VK_QUERY_RESULT_WAIT_BIT));
             uint32_t bits=families[family].timestampValidBits; uint64_t mask=bits==64?UINT64_MAX:((1ull<<bits)-1);
             double ms=((ts[1]-ts[0])&mask)*props.properties.limits.timestampPeriod/1e6;
-            unsigned bad=0;uint32_t *out=(uint32_t*)((char*)buffers[1].map+BYTES);
-            for(uint32_t i=0;i<LANES;i++) {uint32_t expected=64u*i+LANES*2016u;if(out[i]!=expected) bad++;}
-            record("mode=%s trial=%d path=%c gpu_ms=%.6f GBps=%.3f mismatches=%u warmup=%d\n",names[mode],trial,which?'B':'A',ms,(double)BYTES*PASSES/ms/1e6,bad,trial==0);
+            if(op && index==2) CHECK(vkInvalidateMappedMemoryRanges(device,1,&range));
+            unsigned bad=0;
+            uint32_t *out=op ? (uint32_t*)buffers[index==0?1:index].map : (uint32_t*)((char*)buffers[1].map+BYTES);
+            uint32_t words=op==2?1:(op==1?BYTES/4:LANES);
+            for(uint32_t i=0;i<words;i++) {
+                uint32_t expected=op==2?atomic_lanes*PASSES:(op==1?i:64u*i+LANES*2016u);
+                if(out[i]!=expected) bad++;
+            }
+            double bytes=op==2?(double)atomic_lanes*PASSES*8:(double)BYTES*PASSES;
+            record("mode=Normal op=%s trial=%d path=%s gpu_ms=%.6f GBps=%.3f Mops=%.3f mismatches=%u warmup=%d\n",operations[op],trial,paths[index],ms,bytes/ms/1e6,op==2?(double)atomic_lanes*PASSES/ms/1000:0,bad,trial==0);
             if(bad || ms<=0) goto done;
-            if(trial) total[which]+=ms;
+            if(trial) total[index]+=ms;
         }
-        record("SUMMARY mode=%s A_gpu_ms=%.6f B_gpu_ms=%.6f A_GBps=%.3f B_GBps=%.3f ratio_B_over_A=%.6f\n",names[mode],total[0]/4,total[1]/4,(double)BYTES*PASSES*4/total[0]/1e6,(double)BYTES*PASSES*4/total[1]/1e6,total[1]/total[0]);
+        for(int i=0;i<3;i++) {
+            double ms=total[i]/4;
+            double bytes=op==2?(double)atomic_lanes*PASSES*8:(double)BYTES*PASSES;
+            record("SUMMARY mode=Normal op=%s path=%s gpu_ms=%.6f GBps=%.3f ratio_ms_vs_DEVICE_LOCAL=%.6f ratio_GBps_vs_DEVICE_LOCAL=%.6f\n",operations[op],paths[i],ms,bytes/ms/1e6,total[i]/total[0],total[0]/total[i]);
+        }
         clocks("after_load");
     }
     pass=1;
@@ -224,12 +257,12 @@ int main(void) {
     mkdir("sdmc:/me1",0777);
     // Preserve prior executions while keeping the requested latest-report path.
     char archive[128];
-    snprintf(archive,sizeof(archive),"sdmc:/me1/probe-imported-vs-devlocal-%llu.log",(unsigned long long)armGetSystemTick());
-    rename("sdmc:/me1/probe-imported-vs-devlocal.log",archive);
-    logfile=fopen("sdmc:/me1/probe-imported-vs-devlocal.log","w");
-    if(!logfile) {fsdevMountSdmc();mkdir("sdmc:/me1",0777);logfile=fopen("sdmc:/me1/probe-imported-vs-devlocal.log","w");}
+    snprintf(archive,sizeof(archive),"sdmc:/me1/probe-atomics-memtypes-%llu.log",(unsigned long long)armGetSystemTick());
+    rename("sdmc:/me1/probe-atomics-memtypes.log",archive);
+    logfile=fopen("sdmc:/me1/probe-atomics-memtypes.log","w");
+    if(!logfile) {fsdevMountSdmc();mkdir("sdmc:/me1",0777);logfile=fopen("sdmc:/me1/probe-atomics-memtypes.log","w");}
     if(!logfile) {smExit();return 2;}
-    record("T480 build=" STR(PROBE_BUILD_ID) " compiled=%s %s\n",__DATE__,__TIME__);
+    record("T517 build=" STR(PROBE_BUILD_ID) " compiled=%s %s\n",__DATE__,__TIME__);
     int result=run();record("exit=%d; PLUS para salir\n",result);
     // OunceVK must release NVK before the console claims the display.
     consoleInit(NULL);

@@ -1,11 +1,17 @@
 #version 450
 #extension GL_EXT_buffer_reference : require
 layout(local_size_x=64) in;
-layout(buffer_reference,std430,buffer_reference_align=4) readonly buffer Input { uint words[]; };
-layout(buffer_reference,std430,buffer_reference_align=4) writeonly buffer Output { uint words[]; };
-layout(push_constant,std430) uniform Push { Input src; Output dst; } pc;
+layout(buffer_reference,std430,buffer_reference_align=4) buffer Data { uint words[]; };
+layout(push_constant,std430) uniform Push { Data src; Data dst; uint operation; } pc;
 void main() {
-    uint i=gl_GlobalInvocationID.x, sum=0;
-    for(uint k=0;k<64;k++) sum+=pc.src.words[i+k*262144u];
-    pc.dst.words[i]=sum;
+    uint i=gl_GlobalInvocationID.x;
+    if(pc.operation==2u) {
+        atomicAdd(pc.src.words[0],1u);
+    } else if(pc.operation==1u) {
+        for(uint k=0;k<64;k++) { uint j=i+k*262144u; pc.src.words[j]=j; }
+    } else {
+        uint sum=0;
+        for(uint k=0;k<64;k++) sum+=pc.src.words[i+k*262144u];
+        pc.dst.words[i]=sum;
+    }
 }
