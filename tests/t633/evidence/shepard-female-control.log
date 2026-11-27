@@ -1,0 +1,8 @@
+T8B_ABI init result=0
+T8B_ABI register_buffers result=0
+T8B_ABI submit_gfx result=0
+T8B_ABI present result=0
+T8B_ABI present result=0
+T8B_ABI present result=0
+T171_CACHE hit=0 absent=0 identity=0 size=0 io_error=0 read_bytes=0 write_ok=0 write_failed=0
+T8B_ABI shutdown returned

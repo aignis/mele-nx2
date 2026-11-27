@@ -1,3 +1,4 @@
+#include "t633_resolution_measure.h"
 #include <cstdint>
 namespace Vulkan { class Scheduler; void T577Mark(Scheduler&, uint64_t, uint64_t); void T577Draw(Scheduler&,uint64_t); }
 #include "t8_diag_switches.h"
@@ -930,6 +931,7 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
     attachment_feedback_loop = false;
     const auto& regs = liverpool->regs;
     const auto& key = pipeline->GetGraphicsKey();
+    const bool resolution_sample = T633::Begin();
     RenderState state;
     state.width = instance.GetMaxFramebufferWidth();
     state.height = instance.GetMaxFramebufferHeight();
@@ -952,6 +954,15 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
         const auto slice = image_view.info.range.base.layer;
         const auto mip = image_view.info.range.base.level;
 
+        if (resolution_sample) {
+            auto& sample = T633::collector.pending;
+            const auto& guest = regs.color_buffers[cb];
+            const auto hint = liverpool->last_cb_extent[cb];
+            sample.attachments[cb] = {cb, guest.Pitch(), guest.Height(), hint.width, hint.height,
+                desc.info.size.width, desc.info.size.height,
+                image->info.size.width, image->info.size.height, mip,
+                image_view.info.range.extent.layers, guest.Address()};
+        }
         const auto& col_buf = regs.color_buffers[cb];
         const bool is_clear = texture_cache.IsMetaCleared(col_buf.CmaskAddress(), slice);
         texture_cache.TouchMeta(col_buf.CmaskAddress(), slice, false);
@@ -995,6 +1006,14 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
         const auto& image_view = texture_cache.FindDepthTarget(image_id, desc);
         auto& image = texture_cache.GetImage(image_id);
 
+        if (resolution_sample) {
+            const auto& guest = regs.depth_buffer;
+            const auto hint = liverpool->last_db_extent;
+            T633::collector.pending.attachments[8] = {0, guest.Pitch(), guest.Height(), hint.width, hint.height,
+                desc.info.size.width, desc.info.size.height,
+                image.info.size.width, image.info.size.height, image_view.info.range.base.level,
+                image_view.info.range.extent.layers, guest.DepthAddress()};
+        }
         const auto slice = image_view.info.range.base.layer;
         const bool is_depth_clear =
             (regs.depth_render_control.depth_clear_enable && regs.depth_control.depth_enable &&
@@ -1049,6 +1068,11 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
         state.num_layers = 1;
     }
 
+    if (resolution_sample) {
+        auto& sample = T633::collector.pending;
+        sample.width=state.width; sample.height=state.height; sample.layers=state.num_layers;
+        sample.colors=state.num_color_attachments;
+    }
     return state;
 }
 
@@ -1370,6 +1394,11 @@ void Rasterizer::UpdateViewportScissorState() const {
     }
 
     auto& dynamic_state = scheduler.GetDynamicState();
+    for (unsigned i=0; i<viewports.size(); ++i) {
+        const auto& v=viewports[i]; const auto& sc=scissors[i];
+        T633::Viewport(i,v.x,v.y,v.width,v.height,sc.offset.x,sc.offset.y,sc.extent.width,sc.extent.height);
+    }
+    T633::Commit();
     dynamic_state.SetViewports(viewports);
     dynamic_state.SetScissors(scissors);
 }
@@ -2461,6 +2490,7 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
     attachment_feedback_loop = false;
     const auto& regs = liverpool->regs;
     const auto& key = pipeline->GetGraphicsKey();
+    const bool resolution_sample = T633::Begin();
     RenderState state;
     state.width = instance.GetMaxFramebufferWidth();
     state.height = instance.GetMaxFramebufferHeight();
@@ -2483,6 +2513,15 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
         const auto slice = image_view.info.range.base.layer;
         const auto mip = image_view.info.range.base.level;
 
+        if (resolution_sample) {
+            auto& sample = T633::collector.pending;
+            const auto& guest = regs.color_buffers[cb];
+            const auto hint = liverpool->last_cb_extent[cb];
+            sample.attachments[cb] = {cb, guest.Pitch(), guest.Height(), hint.width, hint.height,
+                desc.info.size.width, desc.info.size.height,
+                image->info.size.width, image->info.size.height, mip,
+                image_view.info.range.extent.layers, guest.Address()};
+        }
         const auto& col_buf = regs.color_buffers[cb];
         const bool is_clear = texture_cache.IsMetaCleared(col_buf.CmaskAddress(), slice);
         texture_cache.TouchMeta(col_buf.CmaskAddress(), slice, false);
@@ -2526,6 +2565,14 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
         const auto& image_view = texture_cache.FindDepthTarget(image_id, desc);
         auto& image = texture_cache.GetImage(image_id);
 
+        if (resolution_sample) {
+            const auto& guest = regs.depth_buffer;
+            const auto hint = liverpool->last_db_extent;
+            T633::collector.pending.attachments[8] = {0, guest.Pitch(), guest.Height(), hint.width, hint.height,
+                desc.info.size.width, desc.info.size.height,
+                image.info.size.width, image.info.size.height, image_view.info.range.base.level,
+                image_view.info.range.extent.layers, guest.DepthAddress()};
+        }
         const auto slice = image_view.info.range.base.layer;
         const bool is_depth_clear =
             (regs.depth_render_control.depth_clear_enable && regs.depth_control.depth_enable &&
@@ -2580,6 +2627,11 @@ RenderState Rasterizer::BeginRendering(const GraphicsPipeline* pipeline) {
         state.num_layers = 1;
     }
 
+    if (resolution_sample) {
+        auto& sample = T633::collector.pending;
+        sample.width=state.width; sample.height=state.height; sample.layers=state.num_layers;
+        sample.colors=state.num_color_attachments;
+    }
     return state;
 }
 
@@ -2901,6 +2953,11 @@ void Rasterizer::UpdateViewportScissorState() const {
     }
 
     auto& dynamic_state = scheduler.GetDynamicState();
+    for (unsigned i=0; i<viewports.size(); ++i) {
+        const auto& v=viewports[i]; const auto& sc=scissors[i];
+        T633::Viewport(i,v.x,v.y,v.width,v.height,sc.offset.x,sc.offset.y,sc.extent.width,sc.extent.height);
+    }
+    T633::Commit();
     dynamic_state.SetViewports(viewports);
     dynamic_state.SetScissors(scissors);
 }

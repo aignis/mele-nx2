@@ -1,4 +1,7 @@
 #include "t8_diag_switches.h"
+#ifndef T8B_SUBMIT_TEST
+#include "t633_resolution_measure.h"
+#endif
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Initial synchronous backend: callers retain FIFO ownership; no hidden frame queue.
 #ifdef T8B_SUBMIT_TEST
@@ -489,6 +492,7 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
+   T633::Flush();
 #ifdef __SWITCH__
    T487::FrameBoundary(*c.scheduler,*c.instance);
 #endif
