@@ -4,7 +4,7 @@ import json,subprocess,shutil
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'out/t285';BUILD=OUT/'host';BUILD.mkdir(exist_ok=True)
 shutil.copyfile('/home/icasula/e1-t22-two-core-game/paced-build/filelist.txt',BUILD/'filelist.txt')
 corpus=sorted(Path('/home/icasula/e1-t22-two-core-evidence/qemu-corpus').glob('*.o'));assert len(corpus)==466
-cmd=['make','-C',str(ROOT/'runtime/host'),'-j3','all','BUILD='+str(BUILD),'TARGET='+str(BUILD/'lift-host'),'ARTIFACT_ROOT=/home/icasula/e2-t200-nro19','CORPUS='+' '.join(map(str,corpus)),'VC_LINUX=1','OODLE=1','HEAP=1','HOST_AUDIO_PACED=1','T257=1','JOBDUMP=1','EXTRA_CFLAGS=-DLIFT_SYNC_CHECKS -DLIFT_NATIVE_2CORE -DLIFT_T73_SIX_CORE -DLIFT_LOADING_MEMORY']
+cmd=['make','-C',str(ROOT/'runtime/host'),'-j3','all','BUILD='+str(BUILD),'TARGET='+str(BUILD/'lift-host'),'ARTIFACT_ROOT=/home/icasula/e2-t200-nro19','CORPUS='+' '.join(map(str,corpus)),'VC_LINUX=1','VC_MOCK=0','HOST_ROOT=assets','OODLE=1','HEAP=1','HOST_AUDIO_PACED=1','T257=1','JOBDUMP=1','EXTRA_CFLAGS=-DLIFT_SYNC_CHECKS -DLIFT_NATIVE_2CORE -DLIFT_T73_SIX_CORE -DLIFT_LOADING_MEMORY']
 if '--objects-only' in __import__('sys').argv:
  # make -n gives the final target list without invoking a failing partial link.
  result=subprocess.run(cmd+['-n'],capture_output=True,text=True)

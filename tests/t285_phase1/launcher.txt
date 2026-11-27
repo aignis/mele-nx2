@@ -1,0 +1,53 @@
+T285 Windows launcher / WSL runner
+
+Build on Windows (no installation performed):
+  powershell -File tests/t285_phase1/build_windows.ps1 -Output out/t285-app
+Run out/t285-app/T285-Qemu.exe with launcher.py beside it.
+T285_PYTHON selects an external Windows python.exe; otherwise python.exe on PATH.
+Required: Python 3.11+ with tkinter, Windows .NET Framework 4, WSL Ubuntu,
+Linux Python 3.11+ and qemu-aarch64-static. The executable is a controller,
+not a standalone emulator. The build also needs the existing csc.exe.
+
+Select the Linux /home/... worktree, a Windows JSON receipt, the Windows ME1
+game directory and a local Windows output directory. Network paths are rejected.
+Resources named in the receipt are Linux paths (or relative to its WSL path).
+The GUI sends argument arrays to wsl.exe, never a shell command string.
+The game directory is exposed as assets/ in each run directory. The runtime
+must be compiled with HOST_ROOT=assets, embedding the corresponding filelist.
+The runtime, guest image and game must belong to the same compatible corpus.
+
+Receipt schema (paths below are examples, not installed resources):
+{
+  "backend": "vulkan", "vc_mock": false, "host_root": "assets/",
+  "binary": "/home/icasula/bank/host/lift-host",
+  "sysroot": "/home/icasula/bank/sysroot",
+  "guest_image": "/home/icasula/bank/guest_image.bin",
+  "filelist": "/home/icasula/bank/filelist.txt",
+  "link_map": "/home/icasula/bank/host/lift-host.map",
+  "sha256": {"binary": "...", "guest_image": "...", "filelist": "...", "link_map": "..."}
+}
+The receipt is produced from a reviewed build. Hashes identify artifacts;
+they do not prove rendering correctness. The runner rejects mock link maps,
+wrong architecture, missing files and hash mismatches before reserving QEMU.
+The local sysroot must contain one lavapipe ICD and its AArch64 libraries.
+The real bank must enable the existing Vulkan image readback path; PNG/PPM
+files in the run directory are shown directly. ME1FRAME/PM4 dumps alone do
+not constitute a rendered image. No alternative replay is launched by the GUI.
+
+Real mode has no runner-imposed RLIMIT_AS. OOM mode applies a single
+9,600,000,000-byte RLIMIT_AS to the QEMU host process, including QEMU mappings,
+the guest arena, software Vulkan and shared libraries. It is a host virtual
+address experiment, not a Horizon memory model. CLI --limit-bytes overrides
+this value only in OOM mode. Both modes require the real Vulkan receipt.
+
+Stop writes stop.request. The runner sends SIGINT to its process group,
+waits up to 15 seconds, then uses SIGKILL if necessary, reaps the child and
+releases the exclusive bank lock. Closing the GUI waits for the runner.
+Full logs and result.json remain in the timestamped output directory.
+GUI progress indicates process activity, not a percentage of game loading.
+
+GUI-only smoke (does not launch QEMU or validate Vulkan):
+  T285-Qemu.exe --self-test C:\path\gui-test.json
+Resource validation tests (synthetic receipts, no Vulkan validation):
+  cd tests/t285_phase1
+  python3 test_launcher.py -v
