@@ -17,6 +17,10 @@
 #define PROBE_BUILD_ID unversioned
 #endif
 static FILE *logfile;
+static char transcript[512 * 1024];
+static size_t transcript_used;
+static int transcript_truncated;
+static int applet_ready;
 static void debug_error(const char *operation, long code) {
     char text[256];
     int n=snprintf(text,sizeof(text),"external-host-probe %s error=%ld\n",operation,code);
@@ -26,7 +30,13 @@ static void record(const char *fmt, ...) {
     char text[1024];
     va_list a, copy; va_start(a,fmt); va_copy(copy,a);
     int n=vsnprintf(text,sizeof(text),fmt,copy); va_end(copy);
-    printf("%s",text); consoleUpdate(NULL);
+    size_t length=strnlen(text,sizeof(text));
+    size_t available=sizeof(transcript)-1-transcript_used;
+    size_t copied=length<available?length:available;
+    memcpy(transcript+transcript_used,text,copied);
+    transcript_used+=copied;
+    transcript[transcript_used]=0;
+    if(copied<length) transcript_truncated=1;
     if(n>0) svcOutputDebugString(text,strnlen(text,sizeof(text)));
     if(vfprintf(logfile,fmt,a)<0) debug_error("log.write",errno);
     va_end(a);
@@ -94,6 +104,10 @@ static int run(void) {
     Buffer buffers[3]={0};
     VkApplicationInfo app={.sType=VK_STRUCTURE_TYPE_APPLICATION_INFO,.pApplicationName="probe-imported-vs-devlocal",.apiVersion=VK_API_VERSION_1_1};
     VkInstanceCreateInfo ici={.sType=VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,.pApplicationInfo=&app};
+    Result applet_rc=appletInitialize();
+    record("appletInitialize rc=0x%x\n",applet_rc);
+    if(R_FAILED(applet_rc)) goto done;
+    applet_ready=1;
     CHECK(vkCreateInstance(&ici,NULL,&instance));
     VkPhysicalDevice physical[8]; uint32_t count=8;
     CHECK(vkEnumeratePhysicalDevices(instance,&count,physical));
@@ -191,7 +205,7 @@ static int run(void) {
     }
     pass=1;
 done:
-    record("restore Normal rc=0x%x\n",appletSetCpuBoostMode(ApmCpuBoostMode_Normal));
+    if(applet_ready) record("restore Normal rc=0x%x\n",appletSetCpuBoostMode(ApmCpuBoostMode_Normal));
     if(device) {
         vkDeviceWaitIdle(device);
         if(queries) vkDestroyQueryPool(device,queries,NULL);
@@ -207,7 +221,6 @@ done:
 }
 int main(void) {
     Result rc=smInitialize();if(R_FAILED(rc)) return 2;
-    consoleInit(NULL);
     mkdir("sdmc:/me1",0777);
     // Preserve prior executions while keeping the requested latest-report path.
     char archive[128];
@@ -215,10 +228,15 @@ int main(void) {
     rename("sdmc:/me1/probe-imported-vs-devlocal.log",archive);
     logfile=fopen("sdmc:/me1/probe-imported-vs-devlocal.log","w");
     if(!logfile) {fsdevMountSdmc();mkdir("sdmc:/me1",0777);logfile=fopen("sdmc:/me1/probe-imported-vs-devlocal.log","w");}
-    if(!logfile) {consoleExit(NULL);smExit();return 2;}
+    if(!logfile) {smExit();return 2;}
     record("T480 build=" STR(PROBE_BUILD_ID) " compiled=%s %s\n",__DATE__,__TIME__);
     int result=run();record("exit=%d; PLUS para salir\n",result);
+    // OunceVK must release NVK before the console claims the display.
+    consoleInit(NULL);
+    printf("%s",transcript);
+    if(transcript_truncated) printf("\n[Screen transcript truncated; complete report is on SD]\n");
+    consoleUpdate(NULL);
     PadState pad;padConfigureInput(1,HidNpadStyleSet_NpadStandard);padInitializeDefault(&pad);
-    while(appletMainLoop()) {padUpdate(&pad);if(padGetButtonsDown(&pad)&HidNpadButton_Plus) break;consoleUpdate(NULL);svcSleepThread(16666667);}
-    fclose(logfile);consoleExit(NULL);smExit();return result;
+    while(applet_ready && appletMainLoop()) {padUpdate(&pad);if(padGetButtonsDown(&pad)&HidNpadButton_Plus) break;consoleUpdate(NULL);svcSleepThread(16666667);}
+    fclose(logfile);consoleExit(NULL);if(applet_ready) appletExit();smExit();return result;
 }
