@@ -24,10 +24,10 @@ typedef struct LoChannelError {
     uint32_t errorInfoRc;       // nvIoctl result of the error info query
     uint32_t errorInfo[32];     // NvError: type + 31 words
 } LoChannelError;
-// Copies the recorded error. When none was recorded yet and the driver has
-// queried a channel before, asks that channel now (for stops the driver
-// reports without a health check, e.g. a refused submit). Returns recorded.
+// Copies only already captured CPU data; never calls the driver.
 int lo_ouncevk_channel_error(LoChannelError* out);
+void lo_ouncevk_channel_dump(void);
+void lo_ouncevk_channel_range(uint64_t host, uint64_t size, uint64_t buffer, int live);
 // Readable name of info32.
 const char* lo_ouncevk_channel_error_name(uint32_t info32);
 #ifdef __cplusplus

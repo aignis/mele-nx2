@@ -1,3 +1,6 @@
+#ifdef __SWITCH__
+#include "ouncevk_channel_tap.h"
+#endif
 #include "t577_progress.h"
 #include "../../../runtime/switch/source/lift_session.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later */
@@ -137,6 +140,9 @@ extern "C" void t33_fatal(const char* op,int32_t result) {
   return;
  }
  t33_in_dump=true;
+#ifdef __SWITCH__
+ lo_ouncevk_channel_dump();
+#endif
  T577::Freeze();
  static T33Row rows[512]{}; static Allocation allocs[4096]{};
  uint64_t acount=0,count=0; char bink[48]="unavailable";

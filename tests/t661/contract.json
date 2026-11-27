@@ -1,0 +1,23 @@
+{
+  "task": "T661",
+  "base": "3f2590bd",
+  "pr593": {
+    "url": "https://github.com/freefrank/LostOdysseyRecomp/pull/593",
+    "head": "5cf6cb8ddfabe55798988665805fff3f3d8f9b30",
+    "diff_sha256": "7802652213be48e96df4c25e2afc13b0d7d877cf457e74d295ac795495961696",
+    "contrast": "No channel tap in head tree or diff. Changes include queued logging, stop handling and detached exit thread; none copied. Existing nvIoctl interceptor passes through to real function; no driver callback installed or replaced."
+  },
+  "capture": "First unsuccessful health observation, at existing nvIoctl return; extra raw query only after a successful notification with nonzero status. No polling or per-command write. CPU snapshot release/acquire publication. Failed health query captures rc only.",
+  "fatal": "Fixed stack text 4096B, no device/driver calls, allocation, stdio, new sleeps or corrective waits; one existing preopened lift_session_fatal_write call. Contention skips map. Concurrent in-flight capture can be unavailable.",
+  "raw": "128 bytes, schema=1 denotes local serialization only; actual driver format/version unknown. Raw result and source ioctl explicit. No address decoded.",
+  "map": "At most 8 imported T351 host CPU ranges and Vulkan buffer handles, registered only after successful Create, removed before Destroy. Not GPU VA, image map or full VMA allocation map. Losses explicit.",
+  "cost": "Fixed CPU storage; healthy wrapper forwards and compares request/status only. One raw ioctl at most on first successful error notification. Map mutation only at imported arena lifecycle. Host synthetic timing is full mock query path, not incremental cost or Switch measurement. Switch tap size: text\t   data\t    bss\t    dec\t    hex\tfilename;    5612\t      0\t    380\t   5992\t   1768\t/home/icasula/e3-t661-switch-final/tap.o",
+  "limitations": [
+    "Real Switch callback chain and libvulkan nvIoctl symbol binding not physically validated. Host link tests prove GNU wrap forwarding with a simulated existing interceptor.",
+    "No error if driver never queries health or exits before snapshot publication.",
+    "Class labels inherited from local tap; raw info32 authoritative, unknown codes remain unknown.",
+    "Address unavailable until raw layout independently verified.",
+    "61 frozen; no EOS, audio, resolution or LDS changes; no NRO/FTP.",
+    "nvIoctl2/3 are not intercepted; real libouncevk references all three variants. No new callback registration."
+  ]
+}

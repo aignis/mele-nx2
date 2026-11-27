@@ -1,0 +1,48 @@
+{
+  "result": "PASS",
+  "bank": "/home/icasula/e3-t661-bank",
+  "switch_build": "/home/icasula/e3-t661-switch-final",
+  "units": [
+    {
+      "object": "src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "62dfc8a3644dc71ca4f69777c1ada679f270e69e344536eb74aa52b856704f62",
+      "depfile_sha256": "7508f1415c7d591e8f7d344ea39fd60b691ace307f9b96b41e4fe68efe870f1b"
+    },
+    {
+      "object": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "d7949907934e748e1aae7651d693c0e9b714411b682ecf6eba180b2a56ff162a",
+      "depfile_sha256": "94bb27d4ad6ab645892441d2cb9aeb51e61cf2cf9f6bddfccebb148b3cdb66d4"
+    },
+    {
+      "object": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "bd59d73ce145afa2278773637599468d5ad6d0bac783fa38a0e7b3ac4c072c0e",
+      "depfile_sha256": "27c015807b365490f6a71407cd907fb6fc7d24d52e8c87c594df50425fb24377"
+    },
+    {
+      "object": "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "sha256": "48cd28c23b22f5f721248ac62674e3726cb1f2c99267dfa3fad06c9e9448f71b",
+      "depfile_sha256": "b150ad078c2d6e14dec07a457a7861632a6f8119747c02335484e93faabac958"
+    },
+    {
+      "object": "src__video_core__buffer_cache__buffer.cpp.o",
+      "sha256": "ed0bf9e1da5c8022e6886d705aa0b5c3f0c72d765d555f688527d16b93f42e76",
+      "depfile_sha256": "8c982d37b77f6313a45ab70b26133bb726a815e009afb99eceaf6fa5bf3f3389"
+    },
+    {
+      "object": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "ba1d75bc951550dd9aa590b2a4e7523fafa004afb0b795501fca58d7543994c0",
+      "depfile_sha256": "bf2b563cb03280f78ed2726b1a86aab0f42e54a7f4d3d7f51d980ece42bbd218"
+    }
+  ],
+  "headers": {
+    "runtime/switch/source/ouncevk_channel_tap.h": "5188d6e9cc149a27a9cf696b60b72cb94b95604f141906f1d578a48bcc8e8fca",
+    "renderer/switch_videocore/diagnostics/t351_host_import.h": "9aee652e8cb327dc90c7340b4d39ab13c685a1642f833dfc2e18e30f027e8be5",
+    "renderer/switch_videocore/diagnostics/t8_oom_diag.cpp": "d969e698eff7125879e5bb996067a21cfff3f569e06a47228730a7cf06b24427"
+  },
+  "tap_object_sha256": "4dc7e6dd8f87c8ec63bcf2f5c53aa144e15bd648eabddc89e7792f6a0670943e",
+  "size": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n   5612\t      0\t    380\t   5992\t   1768\t/home/icasula/e3-t661-switch-final/tap.o\n",
+  "link": "AArch64 relocatable mock driver link, no __real_nvIoctl unresolved; real ouncevk has U nvIoctl",
+  "physical_validation": false,
+  "nro_generated": false,
+  "notes": "No new shared shader/runtime ABI headers. All six baseline depfile consumers of T351 recompiled. Baseline build recipe e3-t529 tree refreshed with base54 repo overlays; no library packaged."
+}
