@@ -1,0 +1,28 @@
+{
+  "branches": {
+    "e2/t500-nro48-phase2-bitmap": "385b7baa5fb9904ee275635bb393453562808755",
+    "e2/t509-fix-cp-ms-telemetry": "bb89644dc6f76b38064607dcb90cedef6c8438f1",
+    "e2/t516-audio-import-diag": "5666e58294e9fd31c21ac005ea17244f78f37476",
+    "e2/t521-vkpc-periodic-save": "cfc05e4562ecf899ba035f4679849338ef41f43e",
+    "e3/t525-nro49-lib": "f170e64decbda17c266359d4d8adfc12eed4f024",
+    "e3/t512-stencil-fast-detile": "8d73a6c6d2eb1a9baa54eedb59288c86528b81f9",
+    "e3/t506-gds-devlocal-stencil-prof": "0b44f3775a0cafc4cd369b709c9087f2ae1fe5f7",
+    "e1/t514-vma-budget-devicelost-diag": "ff9c599613b15d48e9df1bb46224f00e03410b18",
+    "e3/t499-nro48-lib": "82492d83b136f2834b287def4b0e1363c31b5ce7"
+  },
+  "bytes": 181846072,
+  "build_id": "72732031f875a5824aec5983ff8805bf",
+  "sha256": "5c0ecd70ec450a6b401bfa92b7afdea3cd622c32831111ae84a616fde61f0007",
+  "library_sha256": "06fb7df22c997e8cab1541376d9f733bd937b327c540fe55a02d1ea6df4f8c3d",
+  "guards": {
+    "ar-abi-mtime": "PASS",
+    "abi-sentinels": "PASS",
+    "mrt-remap-export": "PASS",
+    "build_id": "PASS",
+    "run-link": "PASS",
+    "nm": "PASS",
+    "objdump": "PASS",
+    "sessions": "PASS",
+    "ISA": "PASS"
+  }
+}
