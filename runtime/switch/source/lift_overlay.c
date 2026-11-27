@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+#include <errno.h>
 #ifdef __SWITCH__
 #include <switch.h>
 #endif
@@ -78,16 +79,32 @@ int lift_overlay_save(const LiftOverlayConfig *c,const char *path) {
  FILE *f=fopen(tmp,"w"); if(!f)return 0;
  int ok=fwrite(buf,1,(size_t)n,f)==(size_t)n && fflush(f)==0 && fsync(fileno(f))==0;
  if(fclose(f)!=0)ok=0;
- if(ok)ok=rename(tmp,path)==0;
+ if(ok && rename(tmp,path)!=0) {
+  /* Horizon rename does not replace an existing file. Retain the old file
+   * until the flushed replacement is ready, and recover after interruption. */
+  int error=errno;
+  if(error==EEXIST) {
+   char backup[512]; int len=snprintf(backup,sizeof backup,"%s.bak",path);
+   if(len<0 || (size_t)len>=sizeof backup)ok=0;
+   else if(access(backup,F_OK)==0) {errno=EEXIST;ok=0;}
+   else if(rename(path,backup)!=0)ok=0;
+   else if(rename(tmp,path)!=0) {int e=errno;(void)rename(backup,path);errno=e;ok=0;}
+   else (void)remove(backup);
+  } else {errno=error;ok=0;}
+ }
 #ifdef __SWITCH__
- if(ok) (void)fsdevCommitDevice("sdmc");
+ if(ok && R_FAILED(fsdevCommitDevice("sdmc"))) {errno=EIO;ok=0;}
 #endif
- if(!ok) (void)remove(tmp);
+ if(!ok) {int error=errno;(void)remove(tmp);errno=error;}
  return ok;
 }
 int lift_overlay_load(LiftOverlayConfig *c,const char *path) {
- FILE *f=fopen(path,"r"); if(!f)return 0; char b[160]; size_t n=fread(b,1,sizeof(b)-1,f); int ok=!ferror(f) && feof(f); fclose(f); b[n]=0;
- return ok && lift_overlay_parse(c,b);
+ FILE *f=fopen(path,"r");
+ if(!f && errno==ENOENT) {char backup[512];int n=snprintf(backup,sizeof backup,"%s.bak",path);if(n>0 && (size_t)n<sizeof backup)f=fopen(backup,"r");}
+ if(!f)return 0;
+ char b[160]; size_t n=fread(b,1,sizeof(b)-1,f); int ok=!ferror(f) && feof(f); fclose(f); b[n]=0;
+ if(!ok || !lift_overlay_parse(c,b)) {errno=EINVAL;return 0;}
+ return 1;
 }
 
 int lift_overlay_format_change(char *out,size_t n,uint64_t ts,const char *option,unsigned old,unsigned value) {return snprintf(out,n,"OVERLAY CHANGE ts=%llu option=%s old=%u new=%u",(unsigned long long)ts,option,old,value);}
@@ -98,6 +115,7 @@ int lift_overlay_format_mark(char *dst,size_t n,unsigned marker,uint64_t timesta
 #include "lift_session.h"
 #include <time.h>
 #include <unistd.h>
+#include <errno.h>
 static FILE *g_overlay_log;
 void lift_overlay_log(const char *fmt, ...) {
  char text[512]; va_list ap; va_start(ap,fmt); int n=vsnprintf(text,sizeof(text),fmt,ap); va_end(ap); if(n<0)return;
@@ -113,7 +131,16 @@ static LiftOverlay g_present;
 static unsigned g_refresh_ms=1000;
 unsigned lift_overlay_refresh_ms(void) { return __atomic_load_n(&g_refresh_ms,__ATOMIC_ACQUIRE); }
 static unsigned g_hud=1, g_apm, g_fps=60, g_open, g_submenu, g_selected, g_marker, g_revision;
-static unsigned g_resolution_pending, g_resolution_applied, g_resolution_error;
+static unsigned g_resolution_pending, g_resolution_applied, g_resolution_error, g_config_save_error;
+static const char *const config_path="sdmc:/me1/overlay.cfg";
+static void runtime_save(void) {
+ int ok=lift_overlay_save(&g_ui.config,config_path);
+ LiftOverlayConfig stored;
+ if(ok && (!lift_overlay_load(&stored,config_path) || memcmp(&stored,&g_ui.config,sizeof stored))) {errno=EIO;ok=0;}
+ int error=ok?0:errno;
+ __atomic_store_n(&g_config_save_error,!ok,__ATOMIC_RELEASE);
+ lift_overlay_log("OVERLAY CONFIG_SAVE path=%s ok=%d errno=%d pending=%u applied_boot=%u",config_path,ok,error,g_ui.config.resolution,g_resolution_applied);
+}
 void lift_overlay_resolution_result(int accepted) {__atomic_store_n(&g_resolution_error,!accepted,__ATOMIC_RELEASE);}
 unsigned lift_overlay_resolution_mode(void) {return g_resolution_applied;}
 static unsigned g_apm_rc, g_apm_active=3;
@@ -125,7 +152,8 @@ static uint64_t runtime_now(void) { struct timespec t; clock_gettime(CLOCK_MONOT
 void lift_overlay_runtime_init(void) {
  lift_overlay_init(&g_ui); lift_overlay_init(&g_present);
  char path[512]; if(lift_session_path(path,sizeof(path),"overlay.log")) g_overlay_log=fopen(path,"a");
- LiftOverlayConfig c; if(lift_overlay_load(&c,"sdmc:/me1/overlay.cfg")) g_ui.config=c;
+ LiftOverlayConfig c; int loaded=lift_overlay_load(&c,config_path); int load_error=loaded?0:errno; if(loaded) g_ui.config=c;
+ lift_overlay_log("OVERLAY CONFIG_LOAD path=%s ok=%d errno=%d resolution=%u",config_path,loaded,load_error,g_ui.config.resolution);
  g_ui.config.apm=0;
  lift_overlay_boot_resolution(&g_ui);
  g_resolution_applied=g_ui.resolution_applied;
@@ -147,10 +175,10 @@ uint32_t lift_overlay_runtime_input(uint32_t b,uint64_t now) {
   if(old.hud!=g_ui.config.hud){lift_overlay_format_change(change,sizeof change,now,"Monitor",old.hud,g_ui.config.hud);lift_overlay_log("%s",change);}
   if(old.apm!=g_ui.config.apm){lift_overlay_format_change(change,sizeof change,now,"Energia",old.apm,g_ui.config.apm);lift_overlay_log("%s",change);}
   if(old.fps!=g_ui.config.fps){lift_overlay_format_change(change,sizeof change,now,"Limite",old.fps,g_ui.config.fps);lift_overlay_log("%s",change);}
-  if(!lift_overlay_save(&g_ui.config,"sdmc:/me1/overlay.cfg"))lift_overlay_log("OVERLAY ERROR config_save_failed");
+  runtime_save();
  }
  if(was_open && was_submenu && selected<4 && (down&(OVERLAY_LEFT|OVERLAY_RIGHT)) && lift_overlay_diagnostic_line) {char newdiag[128]={0};lift_overlay_diagnostic_line(selected,newdiag,sizeof newdiag);lift_overlay_log("OVERLAY CHANGE ts=%llu option=Avanzado_%u old=%s new=%s",(unsigned long long)now,selected,olddiag,newdiag);}
- if(was_open && !was_submenu && selected==5 && (down&OVERLAY_A)) {lift_overlay_log("OVERLAY RESET_DEFAULTS ts=%llu",(unsigned long long)now); if(!lift_overlay_save(&g_ui.config,"sdmc:/me1/overlay.cfg"))lift_overlay_log("OVERLAY ERROR config_save_failed");}
+ if(was_open && !was_submenu && selected==5 && (down&OVERLAY_A)) {lift_overlay_log("OVERLAY RESET_DEFAULTS ts=%llu",(unsigned long long)now); runtime_save();}
  if(marker!=g_ui.marker) { char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); }
  return out;
 }
@@ -209,6 +237,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   if(sub)lift_overlay_resolution_line(rows[8],128,__atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE),g_resolution_applied);
   size_t used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%s",sub?"Avanzado":"Opciones");
   for(unsigned i=0;i<(sub?9u:6u);i++){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",sel==i?'>':' ',rows[i]);}
+  if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR config no guardada; reintente cambio");}
   if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR perfil rechazado; ver log");}
  }
 }
