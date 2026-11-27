@@ -42,6 +42,7 @@ class Job:
         self.emit = emit
         self.log = None
     def check(self):
+        if getattr(self,'cancel_file',None) and self.cancel_file.exists(): self.cancel.set()
         if self.cancel.is_set(): raise Cancelled('Cancelado; staging parcial conservado')
     def say(self, text):
         self.emit(text)
@@ -69,12 +70,16 @@ class Job:
         self.check(); self.say('Ejecutando '+repr(list(map(str,argv))))
         # File output avoids pipe deadlocks and keeps cancellation responsive.
         with (self.stage/'commands.log').open('ab') as log:
-            proc=subprocess.Popen(list(map(str,argv)),cwd=cwd,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+            proc=subprocess.Popen(list(map(str,argv)),cwd=cwd,stdout=log,stderr=subprocess.STDOUT,**({'creationflags':subprocess.CREATE_NEW_PROCESS_GROUP} if os.name=='nt' else {'start_new_session':True}))
             try:
                 while proc.poll() is None:
                     self.check(); time.sleep(.1)
             except BaseException:
-                os.killpg(proc.pid, signal.SIGTERM)
+                if os.name=='nt':
+                    if argv[0]=='wsl':
+                        (self.stage/'cancel.request').touch(); proc.wait(timeout=30)
+                    else:subprocess.run(['taskkill','/PID',str(proc.pid),'/T','/F'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                else:os.killpg(proc.pid, signal.SIGTERM)
                 try: proc.wait(timeout=3)
                 except subprocess.TimeoutExpired:
                     os.killpg(proc.pid, signal.SIGKILL); proc.wait()
@@ -99,6 +104,9 @@ class Job:
         return seal
 
     def prepare(self, dump, destination, resources=RESOURCE, go='go', receipt=RECEIPT):
+        if os.name=='nt':
+            from prepare_sd_native import prepare_windows
+            return prepare_windows(self,dump,destination,resources,go,receipt)
         self.check()
         dump=linux_path(dump); destination=linux_path(destination); resources=linux_path(resources)
         receipt=linux_path(receipt)
@@ -119,7 +127,7 @@ class Job:
         try:
             self.say(SHADERS)
             self.say('1/6 Validando dump y dependencias')
-            eboot=dump/'eboot.bin'; require(eboot.is_file() and not eboot.is_symlink(),'Falta eboot.bin regular')
+            eboot=dump/'ME1/LTCG-BioGame.elf'; require(eboot.is_file() and not eboot.is_symlink(),'Falta eboot.bin regular')
             files=[]
             for f in sorted((dump/'ME1').rglob('*')):
                 self.check(); require(not f.is_symlink(),'Enlaces en dump no admitidos: '+str(f))
@@ -186,7 +194,7 @@ def gui():
     win=tk.Tk(); win.title('Preparador ME1 SD ? T583'); win.geometry('900x620')
     events=queue.Queue(); job=None
     fields={}
-    defaults={'Dump':'','Destino nuevo':'','Recursos Linux':RESOURCE,'Go Linux':'go','Recibo Linux':RECEIPT,'Backend Linux':'/home/icasula/e2-t583-prepare-gui/tools/prepare_sd.py'}
+    defaults={'Dump':'','Destino nuevo':'','Recursos Linux':RESOURCE,'Go Linux':(shutil.which('go') or 'go'),'Recibo Linux':RECEIPT,'Backend Linux':'/home/icasula/e2-t583-prepare-gui/tools/prepare_sd.py'}
     for row,(label,value) in enumerate(defaults.items()):
         tk.Label(win,text=label).grid(row=row,column=0,sticky='w')
         var=tk.StringVar(value=value); fields[label]=var
@@ -194,9 +202,7 @@ def gui():
         def browse(v=var):
             value=(filedialog.askopenfilename() if v in [fields.get('Go Linux'),fields.get('Recibo Linux'),fields.get('Backend Linux')] else filedialog.askdirectory())
             if value:
-                if os.name=='nt':
-                    value=subprocess.check_output(['wsl','-d','Ubuntu','--','wslpath','-a',value],text=True).strip()
-                if v is fields.get('Destino nuevo'):value=value.rstrip('/')+'/ME1-SD-'+time.strftime('%Y%m%d-%H%M%S')
+                if v is fields.get('Destino nuevo'):value=str(Path(value)/'ME1-SD-')+time.strftime('%Y%m%d-%H%M%S')
                 v.set(value)
         tk.Button(win,text='Carpeta?',command=browse).grid(row=row,column=2)
     tk.Label(win,text=SHADERS,wraplength=850).grid(row=6,columnspan=3)
@@ -205,28 +211,30 @@ def gui():
     def start():
         nonlocal job
         if job is not None:return
-        values=[v.get() for v in fields.values()];job=Job(events.put);start_button.config(state='disabled');bar.start()
+        values=[v.get() for v in fields.values()];job=Job(events.put);job.backend=values[5];start_button.config(state='disabled');bar.start()
         def worker():
             try:
-                if os.name=='nt':
-                    # Backend source must be checked out alongside selected Linux resources.
-                    cmd=['wsl','-d','Ubuntu','--','python3',values[5],'--cli','--dump',values[0],'--destination',values[1],'--resources',values[2],'--go',values[3],'--receipt',values[4]]
-                    proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1)
-                    def cancel_watch():
-                        while proc.poll() is None:
-                            if job.cancel.wait(.1):
-                                try:proc.stdin.write('cancel\n');proc.stdin.flush()
-                                except (OSError,ValueError):pass
-                                return
-                    threading.Thread(target=cancel_watch,daemon=True).start()
-                    for line in proc.stdout:events.put(line.rstrip())
-                    events.put('Backend termin? rc='+str(proc.wait()))
-                else:job.prepare(*values[:5])
+                job.prepare(*values[:5])
             except Exception as exc:events.put(str(exc))
             finally:events.put(None)
         threading.Thread(target=worker,daemon=True).start()
     start_button=tk.Button(win,text='Preparar',command=start);start_button.grid(row=8,column=0)
     tk.Button(win,text='Cancelar',command=lambda: job.cancel.set() if job else None).grid(row=8,column=1)
+    def validate_only():
+        nonlocal job
+        if job is not None:return
+        values=[v.get() for v in fields.values()];job=Job(events.put);bar.start();start_button.config(state='disabled')
+        def worker():
+            try:
+                if os.name=='nt':
+                    result=subprocess.run(['wsl','-d','Ubuntu','--','python3',values[5],'--cli','--check-resources','--receipt',values[4]],capture_output=True,text=True)
+                    events.put(result.stdout+result.stderr)
+                else:job.validate_resources(values[4])
+                events.put('Validaci?n de recursos terminada; NO genera paquete SD')
+            except Exception as exc:events.put(str(exc))
+            finally:events.put(None)
+        threading.Thread(target=worker,daemon=True).start()
+    tk.Button(win,text='Validar recursos (sin paquete)',command=validate_only).grid(row=8,column=2)
     def poll():
         nonlocal job
         while not events.empty():
@@ -244,22 +252,14 @@ def main():
     ap.add_argument('--backend',default='/home/icasula/e2-t583-prepare-gui/tools/prepare_sd.py');ap.add_argument('--check-resources',action='store_true');ap.add_argument('--dump');ap.add_argument('--destination');ap.add_argument('--resources',default=RESOURCE);ap.add_argument('--go',default='go');ap.add_argument('--receipt',default=RECEIPT)
     a=ap.parse_args()
     if not a.cli:gui();return 0
-    if os.name=='nt':
-        cmd=['wsl','-d','Ubuntu','--','python3',a.backend,'--cli','--resources',a.resources,'--go',a.go,'--receipt',a.receipt]
-        if a.check_resources:cmd+=['--check-resources']
-        else:
-            if not a.dump or not a.destination:ap.error('--dump y --destination requeridos')
-            cmd+=['--dump',a.dump,'--destination',a.destination]
-        proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,text=True)
-        try:return proc.wait()
-        except KeyboardInterrupt:
-            proc.stdin.write('cancel\n');proc.stdin.flush();return proc.wait()
+    if os.name=='nt' and a.check_resources:
+        return subprocess.call(['wsl','-d','Ubuntu','--','python3',a.backend,'--cli','--check-resources','--receipt',a.receipt])
 
     if a.check_resources:
         try:Job().validate_resources(a.receipt);return 0
         except (Blocked,OSError,ValueError,KeyError) as exc:print('BLOQUEADO:',exc);return 2
     if not a.dump or not a.destination:ap.error('--dump y --destination requeridos')
-    job=Job(lambda t:print(t,flush=True))
+    job=Job(lambda t:print(t,flush=True));job.backend=a.backend
     signal.signal(signal.SIGTERM,lambda *_:job.cancel.set());signal.signal(signal.SIGINT,lambda *_:job.cancel.set())
     def listen():
         for line in sys.stdin:
