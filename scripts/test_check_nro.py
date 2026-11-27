@@ -433,5 +433,224 @@ class RealArtifactTest(unittest.TestCase):
         self.assertEqual(v["kaihen"], "SKIP")
 
 
+
+
+def _build_rel_obj(defined_syms, undef_syms=()):
+    """Build a minimal ELF64 LE AArch64 ET_REL (.o) with given symbol definitions and machine words.
+
+    defined_syms: list of (name, words_tuple) placed in .text.
+    undef_syms: iterable of undefined symbol names.
+    """
+    text = bytearray()
+    sym_entries = []
+    strtab = bytearray(b"\x00")
+
+    def add_str(s):
+        off = len(strtab)
+        strtab.extend(s.encode("utf-8") + b"\x00")
+        return off
+
+    # Null symbol
+    sym_entries.append((0, 0, 0, 0, 0, 0))
+    for name, words in defined_syms:
+        val = len(text)
+        for w in words:
+            text.extend(struct.pack("<I", w))
+        sz = len(words) * 4
+        sym_entries.append((add_str(name), 0x12, 0, 1, val, sz))  # STB_GLOBAL|STT_FUNC, shndx=1 (.text)
+    for name in undef_syms:
+        sym_entries.append((add_str(name), 0x10, 0, 0, 0, 0))  # STB_GLOBAL, SHN_UNDEF
+
+    symtab = bytearray()
+    for e in sym_entries:
+        symtab.extend(struct.pack("<IBBHQQ", *e))
+
+    shstrtab = bytearray(b"\x00.text\x00.symtab\x00.strtab\x00.shstrtab\x00")
+    off_text = 64
+    off_symtab = (off_text + len(text) + 7) & ~7
+    off_strtab = off_symtab + len(symtab)
+    off_shstrtab = off_strtab + len(strtab)
+    off_shdrs = (off_shstrtab + len(shstrtab) + 7) & ~7
+
+    out = bytearray(off_shdrs + 5 * 64)
+    # ELF64 LE header: ET_REL=1, EM_AARCH64=183
+    out[0:16] = b"\x7fELF\x02\x01\x01" + b"\x00" * 9
+    struct.pack_into("<HHIQQQIHHHHHH", out, 16,
+                     1, 183, 1, 0, 0, off_shdrs, 0, 64, 0, 0, 64, 5, 4)
+    out[off_text:off_text + len(text)] = text
+    out[off_symtab:off_symtab + len(symtab)] = symtab
+    out[off_strtab:off_strtab + len(strtab)] = strtab
+    out[off_shstrtab:off_shstrtab + len(shstrtab)] = shstrtab
+
+    # Section headers: 0=NULL, 1=.text, 2=.symtab, 3=.strtab, 4=.shstrtab
+    shdrs = [
+        (0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+        (1, 1, 6, 0, off_text, len(text), 0, 0, 4, 0),
+        (7, 2, 0, 0, off_symtab, len(symtab), 3, 1, 8, 24),
+        (15, 3, 0, 0, off_strtab, len(strtab), 0, 0, 1, 0),
+        (23, 3, 0, 0, off_shstrtab, len(shstrtab), 0, 0, 1, 0),
+    ]
+    for i, sh in enumerate(shdrs):
+        struct.pack_into("<IIQQQQIIQQ", out, off_shdrs + i * 64, *sh)
+    return bytes(out)
+
+
+def _build_ar(members):
+    """Build a GNU ar archive from [(name, mtime_int, payload_bytes), ...]."""
+    out = bytearray(check_nro.AR_MAGIC)
+    long_tab = bytearray()
+    long_offsets = {}
+    for name, _mtime, _payload in members:
+        if len(name) > 15:
+            long_offsets[name] = len(long_tab)
+            long_tab.extend(name.encode("utf-8") + b"/\n")
+    if long_tab:
+        hdr = (
+            b"//".ljust(16, b" ")
+            + b"0".ljust(12, b" ")
+            + b"0".ljust(6, b" ")
+            + b"0".ljust(6, b" ")
+            + b"0".ljust(8, b" ")
+            + str(len(long_tab)).encode("ascii").ljust(10, b" ")
+            + b"`\n"
+        )
+        out.extend(hdr)
+        out.extend(long_tab)
+        if len(long_tab) & 1:
+            out.append(0x0A)
+    for name, mtime, payload in members:
+        if name in long_offsets:
+            field_name = ("/%d" % long_offsets[name]).encode("ascii").ljust(16, b" ")
+        else:
+            field_name = (name + "/").encode("ascii").ljust(16, b" ")
+        hdr = (
+            field_name
+            + str(mtime).encode("ascii").ljust(12, b" ")
+            + b"1000".ljust(6, b" ")
+            + b"1000".ljust(6, b" ")
+            + b"100644".ljust(8, b" ")
+            + str(len(payload)).encode("ascii").ljust(10, b" ")
+            + b"`\n"
+        )
+        out.extend(hdr)
+        out.extend(payload)
+        if len(payload) & 1:
+            out.append(0x0A)
+    return bytes(out)
+
+
+# AArch64 instruction snippets for ExportRenderTarget synthetic tests:
+# Legacy: ldrb w3, [x2, #241]; add x2, x2, #0xac; ret
+LEGACY_EXPORT_RT_WORDS = (0x3943c443, 0x9102b042, 0xd65f03c0)
+# Remapped: ldrb w3, [x2, x3]; cmp w3, #7; add x2, x2, #0xb4; ret
+REMAPPED_EXPORT_RT_WORDS = (0x38636843, 0x71001c7f, 0x9102d042, 0xd65f03c0)
+
+BROKEN_COLOR_ARCHIVE = "/home/icasula/e3-t460-color/libshadps4_videocore_sw2.a"
+BROKEN_43_ELF = "/home/icasula/e2-t461-nro43-color/runtime/switch/build-43-shepard-color-ME1/43-shepard-color-ME1-nx2.elf"
+CLEAN_42_ARCHIVE = "/home/icasula/e2-t451-all-in-one/out/libshadps4_videocore_sw2.a"
+
+
+class VideoCoreAbiGuardTests(unittest.TestCase):
+    """T462 / #671: ABI/ODR and MRT remap guards on archives and ELFs."""
+
+    def _write_tmp(self, data, suffix=".a"):
+        fd, path = tempfile.mkstemp(suffix=suffix)
+        os.close(fd)
+        with open(path, "wb") as f:
+            f.write(data)
+        self.addCleanup(lambda: os.path.exists(path) and os.unlink(path))
+        return path
+
+    def test_synthetic_uniform_mrt_remap_archive_passes(self):
+        sentinel = "me1_videocore_abi_sentinel_v2"
+        pc_o = _build_rel_obj([
+            ("_ZN6Shader13BuildMrtRemapIN6AmdGpu4RegsEEESt5arrayIhLm8EERKT_", (0xd65f03c0,)),
+        ], [sentinel])
+        exp_o = _build_rel_obj([
+            ("_ZN6Shader3Gcn10Translator18ExportRenderTargetERKNS0_7GcnInstE", REMAPPED_EXPORT_RT_WORDS),
+        ], [sentinel])
+        spirv_o = _build_rel_obj([("EmitContextC2", (0xd65f03c0,))], [sentinel])
+        gp_o = _build_rel_obj([("GraphicsPipelineC2", (0xd65f03c0,))], [sentinel])
+        ar = _build_ar([
+            ("src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o", 1795650000, pc_o),
+            ("src__shader_recompiler__frontend__translate__export.cpp.o", 1795650001, exp_o),
+            ("src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o", 1795650002, spirv_o),
+            ("src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o", 1795650003, gp_o),
+        ])
+        path = self._write_tmp(ar, ".a")
+        findings = check_nro.check_videocore_archive(path)
+        self.assertTrue(all(f.ok() for f in findings), findings)
+        v = _verdicts(findings)
+        self.assertEqual(v["ar-abi-mtime"], "PASS")
+        self.assertEqual(v["abi-sentinels"], "PASS")
+        self.assertEqual(v["mrt-remap-export"], "PASS")
+
+    def test_synthetic_mixed_1970_and_legacy_export_fails(self):
+        pc_o = _build_rel_obj([
+            ("_ZN6Shader13BuildMrtRemapIN6AmdGpu4RegsEEESt5arrayIhLm8EERKT_", (0xd65f03c0,)),
+        ])
+        exp_o = _build_rel_obj([
+            ("_ZN6Shader3Gcn10Translator18ExportRenderTargetERKNS0_7GcnInstE", LEGACY_EXPORT_RT_WORDS),
+        ])
+        spirv_o = _build_rel_obj([("EmitContextC2", (0xd65f03c0,))])
+        gp_o = _build_rel_obj([("GraphicsPipelineC2", (0xd65f03c0,))])
+        ar = _build_ar([
+            ("src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o", 1795650000, pc_o),
+            ("src__shader_recompiler__frontend__translate__export.cpp.o", 0, exp_o),
+            ("src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o", 0, spirv_o),
+            ("src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o", 1795550000, gp_o),
+        ])
+        path = self._write_tmp(ar, ".a")
+        findings = check_nro.check_videocore_archive(path)
+        v = _verdicts(findings)
+        self.assertEqual(v["ar-abi-mtime"], "FAIL")
+        self.assertEqual(v["abi-sentinels"], "FAIL")
+        self.assertEqual(v["mrt-remap-export"], "FAIL")
+
+    def test_synthetic_mismatched_abi_sentinels_fails(self):
+        pc_o = _build_rel_obj([
+            ("_ZN6Shader13BuildMrtRemapIN6AmdGpu4RegsEEESt5arrayIhLm8EERKT_", (0xd65f03c0,)),
+        ], ["me1_videocore_abi_sentinel_v2"])
+        exp_o = _build_rel_obj([
+            ("_ZN6Shader3Gcn10Translator18ExportRenderTargetERKNS0_7GcnInstE", REMAPPED_EXPORT_RT_WORDS),
+        ], ["me1_videocore_abi_sentinel_v1"])
+        spirv_o = _build_rel_obj([("EmitContextC2", (0xd65f03c0,))], ["me1_videocore_abi_sentinel_v2"])
+        gp_o = _build_rel_obj([("GraphicsPipelineC2", (0xd65f03c0,))], ["me1_videocore_abi_sentinel_v2"])
+        ar = _build_ar([
+            ("src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o", 1795650000, pc_o),
+            ("src__shader_recompiler__frontend__translate__export.cpp.o", 1795650001, exp_o),
+            ("src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o", 1795650002, spirv_o),
+            ("src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o", 1795650003, gp_o),
+        ])
+        path = self._write_tmp(ar, ".a")
+        findings = check_nro.check_videocore_archive(path)
+        v = _verdicts(findings)
+        self.assertEqual(v["ar-abi-mtime"], "PASS")
+        self.assertEqual(v["abi-sentinels"], "FAIL")
+        self.assertEqual(v["mrt-remap-export"], "PASS")
+
+    @unittest.skipUnless(os.path.exists(BROKEN_COLOR_ARCHIVE), "broken e3-t460-color archive not present")
+    def test_real_broken_e3_t460_color_archive_must_fail(self):
+        """Negative integration test: partial e3-t460-color .a must FAIL ABI/ODR checks."""
+        findings = check_nro.check_videocore_archive(BROKEN_COLOR_ARCHIVE)
+        v = _verdicts(findings)
+        self.assertEqual(v["ar-abi-mtime"], "FAIL", findings)
+        self.assertEqual(v["abi-sentinels"], "FAIL", findings)
+        self.assertEqual(v["mrt-remap-export"], "FAIL", findings)
+        rc = check_nro.main([BROKEN_COLOR_ARCHIVE])
+        self.assertEqual(rc, 1)
+
+    @unittest.skipUnless(os.path.exists(BROKEN_43_ELF), "broken 43-shepard-color ELF not present")
+    def test_real_broken_43_elf_must_fail_mrt_remap(self):
+        findings = check_nro.check_elf(BROKEN_43_ELF)
+        v = _verdicts(findings)
+        self.assertEqual(v["mrt-remap-export"], "FAIL", findings)
+
+    @unittest.skipUnless(os.path.exists(CLEAN_42_ARCHIVE), "clean 42-all-in-one archive not present")
+    def test_real_clean_42_archive_passes(self):
+        findings = check_nro.check_videocore_archive(CLEAN_42_ARCHIVE)
+        self.assertTrue(all(f.ok() for f in findings), findings)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
