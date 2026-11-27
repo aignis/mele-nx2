@@ -1,3 +1,5 @@
+#include "t8_diag_switches.h"
+extern "C" void t537_work(int);
 #include "t487_gpu_passes.h"
 #include "t8_frame_profile.h"
 #ifdef __SWITCH__
@@ -252,6 +254,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
         cmdbuf.draw(regs.num_indices, regs.num_instances.NumInstances(), vertex_offset,
                     instance_offset);
     }
+    t537_work(0);
     DebugState.IncDrawCall();
 
     ResetBindings();
@@ -327,6 +330,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         } else {
             cmdbuf.drawIndexedIndirect(buffer->Handle(), base, max_count, stride);
         }
+        t537_work(0);
         DebugState.IncDrawCall();
     } else {
         ASSERT(sizeof(VkDrawIndirectCommand) == stride);
@@ -337,6 +341,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         } else {
             cmdbuf.drawIndirect(buffer->Handle(), base, max_count, stride);
         }
+        t537_work(0);
         DebugState.IncDrawCall();
     }
 
@@ -372,6 +377,7 @@ void Rasterizer::DispatchDirect() {
     if (T487::Active()) T487::BeginCompute(scheduler,cs.pgm_hash,-1);
     cmdbuf.dispatch(cs_program.dim_x, cs_program.dim_y, cs_program.dim_z);
     if (T487::Active()) T487::EndCompute(scheduler);
+    t537_work(1);
     DebugState.IncDispatch();
 
     ResetBindings();
@@ -408,6 +414,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     if (T487::Active()) T487::BeginCompute(scheduler,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,-1);
     cmdbuf.dispatchIndirect(buffer->Handle(), base);
     if (T487::Active()) T487::EndCompute(scheduler);
+    t537_work(1);
     DebugState.IncDispatch();
 
     ResetBindings();
@@ -1758,6 +1765,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
         cmdbuf.draw(regs.num_indices, regs.num_instances.NumInstances(), vertex_offset,
                     instance_offset);
     }
+    t537_work(0);
     DebugState.IncDrawCall();
 
     ResetBindings();
@@ -1828,6 +1836,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         } else {
             cmdbuf.drawIndexedIndirect(buffer->Handle(), base, max_count, stride);
         }
+        t537_work(0);
         DebugState.IncDrawCall();
     } else {
         ASSERT(sizeof(VkDrawIndirectCommand) == stride);
@@ -1838,6 +1847,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         } else {
             cmdbuf.drawIndirect(buffer->Handle(), base, max_count, stride);
         }
+        t537_work(0);
         DebugState.IncDrawCall();
     }
 
@@ -1870,6 +1880,7 @@ void Rasterizer::DispatchDirect() {
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, pipeline->Handle());
     cmdbuf.dispatch(cs_program.dim_x, cs_program.dim_y, cs_program.dim_z);
+    t537_work(1);
     DebugState.IncDispatch();
 
     ResetBindings();
@@ -1903,6 +1914,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, pipeline->Handle());
     cmdbuf.dispatchIndirect(buffer->Handle(), base);
+    t537_work(1);
     DebugState.IncDispatch();
 
     ResetBindings();

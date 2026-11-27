@@ -7,6 +7,7 @@
 #include "t209_growth.h"
 #include "../../../runtime/switch/source/lift_session.h"
 #include <cstring>
+#include <chrono>
 #include <atomic>
 #include "t31_metrics.h"
 #include "t32_drain.h"
@@ -22,6 +23,7 @@ extern "C" uint32_t svcGetInfo(uint64_t*, uint32_t, uint32_t, uint64_t);
 static constexpr uint32_t ProcessTotalMemory = 6, ProcessUsedMemory = 7;
 static constexpr uint32_t CurrentProcessHandle = 0xffff8001u;
 #endif
+extern "C" void t537_allocate(uint64_t,uint32_t,int32_t,uint64_t);
 namespace {
 int trace_fd = -1;
 std::atomic<uint64_t> sequence{}, active{}, pending{}, destroyed{};
@@ -47,7 +49,9 @@ void record(const char* event, const char* fields, bool durable = false) {
 VKAPI_ATTR VkResult VKAPI_CALL allocate_trace(VkDevice device,const VkMemoryAllocateInfo* info,
  const VkAllocationCallbacks* callbacks,VkDeviceMemory* memory) {
  ++driver_calls;
+ const auto begin=std::chrono::steady_clock::now();
  VkResult result=allocate_real(device,info,callbacks,memory);
+ t537_allocate(info->allocationSize,info->memoryTypeIndex,int(result),std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-begin).count());
  char fields[256]; snprintf(fields,sizeof fields,"call=%llu size=%llu memory_type=%u result=%d",
  (unsigned long long)driver_calls,(unsigned long long)info->allocationSize,info->memoryTypeIndex,int(result));
  if(result!=VK_SUCCESS) record("vkAllocateMemory",fields,true);

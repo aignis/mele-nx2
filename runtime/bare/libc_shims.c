@@ -1006,6 +1006,8 @@ static uint64_t fios_hread(int h, uint64_t pos, uint64_t buf, uint64_t len) {
 }
 static void fios_hclose(int h) {
     if (!fios_handle_ok(h)) { return; }
+    extern void t537_bink_handle(unsigned,int) __attribute__((weak));
+    if (t537_bink_handle) t537_bink_handle((unsigned)h,0);
     int64_t fd = fios_handles[h].shfd;
     fios_handles[h].used = 0;
     if (fd >= 0) sh_close(fd);
@@ -2021,6 +2023,9 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             if (n) {
                 extern void t33_bink_read(const char *) __attribute__((weak));
                 if (t33_bink_read) t33_bink_read(fios_handles[h].tail);
+                extern void t537_bink_handle(unsigned,int) __attribute__((weak));
+                const char *tail=fios_handles[h].tail; unsigned len=0; while(tail[len])++len;
+                if(t537_bink_handle && len>=4 && tail[len-4]=='.' && (tail[len-3]|32)=='b' && (tail[len-2]|32)=='i' && (tail[len-1]|32)=='k') t537_bink_handle((unsigned)h,1);
             }
             if (n) fios_patch_coalesced(h, pos, rdx, n);   /* in-memory config tweak (P-D47) */
             {

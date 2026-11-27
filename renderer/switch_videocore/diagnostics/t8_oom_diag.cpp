@@ -84,32 +84,52 @@ extern "C" void t8_oom_report(VmaAllocator allocator,const VkBufferCreateInfo *b
 extern "C" uint64_t t33_active_bytes(void);
 extern "C" uint64_t t33_cached_vma(void);
 namespace {
-struct T33Row { uint64_t seq,tick,tick_ms,gfx,compute,vma,type0,active,pending,tex; unsigned drain; char bink[48]; };
+struct T33Row { uint64_t seq,tick,tick_ms,gfx,compute,vma,type0,active,pending,tex; unsigned drain; uint64_t draws,dispatches; char bink[48]; };
 std::mutex t33_mutex;
-T33Row t33_rows[32]{}; uint64_t t33_seq; char t33_bink[48]="none";
+T33Row t33_rows[512]{}; uint64_t t33_seq; char t33_bink[48]="none";
 std::atomic<uint64_t> t33_gfx{},t33_compute_hash{};
+uint64_t t537_draws{},t537_dispatches{};
+struct Allocation { uint64_t seq,ns,submit,delta_ns,size,duration_ns; uint32_t type; int32_t result; };
+Allocation allocations[4096]{}; uint64_t alloc_seq{},last_submit_ns{};
+uint64_t now_ns(){return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
 std::atomic_flag t33_dumped=ATOMIC_FLAG_INIT;
 }
 extern "C" void t33_bink_read(const char* name) {
  if(!name) return; size_t n=strnlen(name,48); if(n<4 || n>=48 || name[n-4]!='.' || (name[n-3]|32)!='b' || (name[n-2]|32)!='i' || (name[n-1]|32)!='k') return;
  std::lock_guard lock(t33_mutex); for(size_t i=0;i<n;++i) { unsigned char c=name[i]; t33_bink[i]=(c<=32 || c>=127 || c=='=')?'_':c; } t33_bink[n]=0;
 }
+// Tracks handles that have actually read Bink bytes, until their close.
+static bool bink_handles[1024]{};
+static unsigned bink_active{};
+extern "C" void t537_bink_handle(unsigned h,int active) {
+ if(h>=1024)return;
+ std::lock_guard lock(t33_mutex);
+ if(bink_handles[h]!=bool(active)){bink_handles[h]=active; if(active)++bink_active;else --bink_active;}
+}
+extern "C" int t537_bink_active(){std::lock_guard lock(t33_mutex);return bink_active!=0;}
+extern "C" void t537_work(int compute) {std::lock_guard lock(t33_mutex);if(compute)++t537_dispatches;else ++t537_draws;}
+extern "C" void t537_allocate(uint64_t size,uint32_t type,int32_t result,uint64_t duration) {
+ auto ns=now_ns();std::lock_guard lock(t33_mutex);auto seq=++alloc_seq;
+ allocations[(seq-1)%4096]={seq,ns,t33_seq,last_submit_ns?ns-last_submit_ns:0,size,duration,type,result};
+}
 extern "C" void t33_graphics(uint64_t h) { t33_gfx.store(h); }
 extern "C" void t33_compute(uint64_t h) { t33_compute_hash.store(h); }
 extern "C" void t33_submit(uint64_t tick,unsigned drain) {
  auto ms=std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
  auto vma=t33_cached_vma();
- std::lock_guard lock(t33_mutex); auto seq=++t33_seq;
- t33_rows[(seq-1)%32]={seq,tick,(uint64_t)ms,t33_gfx.load(),t33_compute_hash.load(),vma,T31::type_used[0].load(),t33_active_bytes(),t32_pending_bytes(),T32::image_bytes.load(),drain,{}};
-  memcpy(t33_rows[(seq-1)%32].bink,t33_bink,sizeof t33_bink);
+ std::lock_guard lock(t33_mutex); auto seq=++t33_seq; last_submit_ns=now_ns();
+ t33_rows[(seq-1)%512]={seq,tick,(uint64_t)ms,t33_gfx.load(),t33_compute_hash.load(),vma,T31::type_used[0].load(),t33_active_bytes(),t32_pending_bytes(),T32::image_bytes.load(),drain,t537_draws,t537_dispatches,{}};
+ t537_draws=t537_dispatches=0;
+  memcpy(t33_rows[(seq-1)%512].bink,t33_bink,sizeof t33_bink);
 }
 extern "C" void t33_fatal(const char* op,int32_t result) {
  if(t33_dumped.test_and_set()) return;
- T33Row rows[32]{}; uint64_t count; char bink[48];
- {std::lock_guard lock(t33_mutex); count=t33_seq; memcpy(bink,t33_bink,sizeof bink); for(unsigned i=0;i<32;++i)rows[i]=t33_rows[i];}
- char line[512]; auto emit=[&](int n){if(n<=0 || n>=(int)sizeof line)return; (void)write(2,line,n); (void)lift_session_fatal_write(line,(unsigned long)n);};
- emit(snprintf(line,sizeof line,"T33_FATAL operation=%s result=%d bink=%s\n",op,result,bink));
- uint64_t start=count>32?count-31:1;
- for(uint64_t i=start;i<=count;++i){auto &r=rows[(i-1)%32];emit(snprintf(line,sizeof line,"T33_SUBMIT seq=%llu tick=%llu tick_ms=%llu graphics_hash=%016llx compute_hash=%016llx vma_block_bytes=%llu type0_used=%llu active_bytes=%llu pending_bytes=%llu tex_image_bytes=%llu preventive=%u bink=%s\n",(unsigned long long)r.seq,(unsigned long long)r.tick,(unsigned long long)r.tick_ms,(unsigned long long)r.gfx,(unsigned long long)r.compute,(unsigned long long)r.vma,(unsigned long long)r.type0,(unsigned long long)r.active,(unsigned long long)r.pending,(unsigned long long)r.tex,r.drain,r.bink));}
-
+ static T33Row rows[512]{}; static Allocation allocs[4096]{}; uint64_t acount; uint64_t count; char bink[48];
+ {std::lock_guard lock(t33_mutex); count=t33_seq; acount=alloc_seq; memcpy(allocs,allocations,sizeof allocs); memcpy(bink,t33_bink,sizeof bink); for(unsigned i=0;i<512;++i)rows[i]=t33_rows[i];}
+ char line[768]; auto emit=[&](int n){if(n<=0 || n>=(int)sizeof line)return; (void)write(2,line,n); (void)lift_session_fatal_write(line,(unsigned long)n);};
+ emit(snprintf(line,sizeof line,"T33_FATAL operation=%s result=%d bink=%s submit_total=%llu allocation_total=%llu allocation_overwritten=%llu\n",op,result,bink,(unsigned long long)count,(unsigned long long)acount,(unsigned long long)(acount>4096?acount-4096:0)));
+ uint64_t start=count>512?count-511:1;
+ for(uint64_t i=start;i<=count;++i){auto &r=rows[(i-1)%512];emit(snprintf(line,sizeof line,"T33_SUBMIT seq=%llu tick=%llu tick_ms=%llu graphics_hash=%016llx compute_hash=%016llx vma_block_bytes=%llu type0_used=%llu active_bytes=%llu pending_bytes=%llu tex_image_bytes=%llu preventive=%u draws=%llu dispatches=%llu bink=%s\n",(unsigned long long)r.seq,(unsigned long long)r.tick,(unsigned long long)r.tick_ms,(unsigned long long)r.gfx,(unsigned long long)r.compute,(unsigned long long)r.vma,(unsigned long long)r.type0,(unsigned long long)r.active,(unsigned long long)r.pending,(unsigned long long)r.tex,r.drain,(unsigned long long)r.draws,(unsigned long long)r.dispatches,r.bink));}
+ for(uint64_t i=acount>4096?acount-4095:1;i<=acount;++i){auto &a=allocs[(i-1)%4096];
+ emit(snprintf(line,sizeof line,"T537_ALLOC seq=%llu ns=%llu last_submit_seq=%llu since_submit_ns=%llu size=%llu duration_ns=%llu type=%u result=%d\n",(unsigned long long)a.seq,(unsigned long long)a.ns,(unsigned long long)a.submit,(unsigned long long)a.delta_ns,(unsigned long long)a.size,(unsigned long long)a.duration_ns,a.type,a.result));}
 }
