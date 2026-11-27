@@ -92,7 +92,7 @@ void LoadVector(BlobType type,std::filesystem::path& path,std::vector<T>& v) {
  s=s.replace('if(T8::Cache::Read(vkpc_path,raw) && raw.size()>=32)','if(Storage::DataBase::Instance().IsOpened() && T8::Cache::Read(vkpc_path,raw) && raw.size()>=32)',1)
  p.write_text(s)
  p=root/'src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp';s=p.read_text()
- s=s.replace('Storage::DataBase::Instance().Open();','Storage::DataBase::Instance().Open(&profile,sizeof(profile));')
+ s=s.replace('Storage::DataBase::Instance().Open();','Storage::DataBase::Instance().Open(&profile,sizeof(profile));\n    if (!Storage::DataBase::Instance().IsOpened()) return;')
  a=s.index('    if (profile_data.empty()) {');b=s.index('    if (profile_data.size() != sizeof(Shader::Profile))',a)
  s=s[:a]+'''    if (profile_data.empty()) {
         // Never publish a replacement profile over unverified existing keys.

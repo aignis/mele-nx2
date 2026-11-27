@@ -318,7 +318,8 @@ void PipelineCache::WarmUp() {
     }
 #endif
 
-    Storage::DataBase::Instance().Open();
+    Storage::DataBase::Instance().Open(&profile,sizeof(profile));
+    if (!Storage::DataBase::Instance().IsOpened()) return;
 
     // Check if cache is compatible
     std::vector<u8> profile_data{};
@@ -824,7 +825,8 @@ void PipelineCache::WarmUp() {
     }
 #endif
 
-    Storage::DataBase::Instance().Open();
+    Storage::DataBase::Instance().Open(&profile,sizeof(profile));
+    if (!Storage::DataBase::Instance().IsOpened()) return;
 
     // Check if cache is compatible
     std::vector<u8> profile_data{};

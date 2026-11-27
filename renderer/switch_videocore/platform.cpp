@@ -43,7 +43,7 @@ u64 EstimateRDTSCFrequency(){u64 f;asm volatile("mrs %0, cntfrq_el0":"=r"(f));re
 namespace Common::FS {
 const std::filesystem::path& GetUserPath(PathType){
 #ifdef __SWITCH__
- static const std::filesystem::path p(std::filesystem::path("sdmc:/me1/t8-cache")/T8::Cache::BuildComponent());
+ static const std::filesystem::path p("sdmc:/me1/t8-cache");
  return p;
 #else
  static std::filesystem::path p;

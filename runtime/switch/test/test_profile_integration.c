@@ -8,7 +8,7 @@
 #include <unistd.h>
 void lift_vc_gpu_hash_metrics(uint64_t *v){memset(v,0,5*sizeof(*v));}
 static int stopped;
-void lift_vkpc_format(char *out,size_t cap){snprintf(out,cap,"vkpc_saves=2 vkpc_save_ms=12.500 vkpc_bytes=4096");}
+void lift_vkpc_format(char *out,size_t cap){snprintf(out,cap,"vkpc_saves=2 vkpc_save_ms=12.500 vkpc_bytes=4096 vkpc_first_skip=empty_directory vkpc_skip=interval vkpc_profile=ready vkpc_errno=0");}
 void t497_cp_counters(uint64_t *v,size_t n){assert(n>=6);for(size_t i=0;i<6;i++)v[i]=i+1;}
 static Lift2c0FatalSink affinity_sink;
 static LiftVcShutdownFatalSink shutdown_sink;
@@ -29,6 +29,7 @@ int main(void){
  f=fopen(b,"r");assert(f);fseek(f,0,SEEK_END);long n=ftell(f);rewind(f);char *text=calloc(1,n+1);assert(text);assert(fread(text,1,n,f)==(size_t)n);fclose(f);
  assert(strstr(text,"cp_pm4_ns=1 cp_t351_flush_ns=2 cp_upload_ns=3 cp_detile_ns=4 cp_stencil_ns=5 cp_submit_ns=6"));
  assert(strstr(text,"vkpc_saves=2 vkpc_save_ms=12.500 vkpc_bytes=4096"));
+ assert(strstr(text,"vkpc_first_skip=empty_directory vkpc_skip=interval vkpc_profile=ready vkpc_errno=0"));
  assert(strstr(text,"FATAL_AFFINITY")&&strstr(text,"FATAL_SHUTDOWN")&&strstr(text,"fatal error"));
  assert(strstr(text,"tick=5 SAMPLER seq=1 errno=0 snapshot_busy=0 snapshot_error=0 final=0 PROFILE valid=1 frames=22"));assert(strstr(text,"message=bad line"));assert(strstr(text,"guest_valid=1")&&strstr(text,"cp_valid=1")&&strstr(text,"pending_ops_valid=1")&&strstr(text,"audio_valid=1"));
  char *stop=strstr(text,"BRIDGE_STOP"),*final=strstr(text,"tick=9 SAMPLER"),*end=strstr(text,"RUN_END");assert(stop&&final&&end&&stop<final&&final<end);assert(strstr(final,"drain_completed=1"));
