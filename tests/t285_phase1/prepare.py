@@ -61,6 +61,21 @@ for src in sources:
  items.append(str(candidate if candidate.exists() else src))
 items.extend(str(OVER/f) for f in ['backend.cpp','platform.cpp'])
 items.extend(str(UP/'src/common'/f) for f in ['spin_lock.cpp','io_file.cpp','recursive_lock.cpp','serdes.cpp','number_utils.cpp'] if (UP/'src/common'/f).exists())
+# Reuse the existing GPU image->buffer readback. Only file serialization changes:
+# emit PPM with std::ofstream, avoiding a new libpng installation in the sysroot.
+readback=(Path('/home/icasula/e2-integration-me1/tests/t8b_native/readback.cpp')).read_text()
+readback=readback.replace('#include <png.h>','#include <vector>')
+readback=readback.replace('format!=vk::Format::eB8G8R8A8Srgb && format!=vk::Format::eR8G8B8A8Srgb','format!=vk::Format::eB8G8R8A8Srgb && format!=vk::Format::eR8G8B8A8Srgb && format!=vk::Format::eB8G8R8A8Unorm && format!=vk::Format::eR8G8B8A8Unorm')
+start=readback.index(' png_image png{};');end=readback.index('\n {std::ofstream f(prefix+".rgba"',start)
+readback=readback[:start]+r''' const bool bgra=format==vk::Format::eB8G8R8A8Srgb || format==vk::Format::eB8G8R8A8Unorm;
+ std::vector<unsigned char> rgb(size_t(width)*height*3);
+ const auto* rgba=static_cast<const unsigned char*>(mapped.pMappedData);
+ for(size_t pixel=0;pixel<size_t(width)*height;++pixel){rgb[pixel*3]=rgba[pixel*4+(bgra?2:0)];rgb[pixel*3+1]=rgba[pixel*4+1];rgb[pixel*3+2]=rgba[pixel*4+(bgra?0:2)];}
+ {std::ofstream f(prefix+".ppm",std::ios::binary);f<<"P6\n"<<width<<" "<<height<<"\n255\n";f.write(reinterpret_cast<const char*>(rgb.data()),rgb.size());if(!f)throw std::runtime_error("PPM readback write");}
+'''+readback[end:]
+readback=readback.replace('T8B_NATIVE PNG=%s','T8B_NATIVE IMAGE=%s').replace('(prefix+".png").c_str()','(prefix+".ppm").c_str()')
+(OVER/'readback.cpp').write_text(readback)
+items.extend([str(OVER/'readback.cpp'),str(OVER/'t8_diag_switches.cpp')])
 (OUT/'sources.json').write_text(json.dumps(items,indent=2))
 (OUT/'source-inputs.json').write_text(json.dumps({'tree':str(a.tree),'command':str(a.command),'inputs':provenance},indent=2))
 guard=OUT/'t196-platform-guards'
