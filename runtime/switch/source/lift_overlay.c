@@ -73,38 +73,104 @@ int lift_overlay_parse(LiftOverlayConfig *c,const char *text) {
  *c=(LiftOverlayConfig){h,a,f,r,res}; return 1;
 }
 int lift_overlay_format(const LiftOverlayConfig *c,char *dst,size_t n) { return snprintf(dst,n,"hud=%u\napm=%u\nfps=%u\nrefresh_ms=%u\nresolution=%u\n",c->hud,c->apm,c->fps,c->refresh_ms,c->resolution); }
-int lift_overlay_save(const LiftOverlayConfig *c,const char *path) {
- char tmp[512],buf[128]; int plen=snprintf(tmp,sizeof(tmp),"%s.tmp",path), n=lift_overlay_format(c,buf,sizeof(buf));
- if(plen<0 || (size_t)plen>=sizeof(tmp) || n<0 || (size_t)n>=sizeof(buf))return 0;
- FILE *f=fopen(tmp,"w"); if(!f)return 0;
- int ok=fwrite(buf,1,(size_t)n,f)==(size_t)n && fflush(f)==0 && fsync(fileno(f))==0;
- if(fclose(f)!=0)ok=0;
- if(ok && rename(tmp,path)!=0) {
-  /* Horizon rename does not replace an existing file. Retain the old file
-   * until the flushed replacement is ready, and recover after interruption. */
-  int error=errno;
-  if(error==EEXIST) {
-   char backup[512]; int len=snprintf(backup,sizeof backup,"%s.bak",path);
-   if(len<0 || (size_t)len>=sizeof backup)ok=0;
-   else if(access(backup,F_OK)==0) {errno=EEXIST;ok=0;}
-   else if(rename(path,backup)!=0)ok=0;
-   else if(rename(tmp,path)!=0) {int e=errno;(void)rename(backup,path);errno=e;ok=0;}
-   else (void)remove(backup);
-  } else {errno=error;ok=0;}
- }
+/* Single writer (overlay input thread). Never replace a destination with rename:
+ * Horizon rejects that operation. .bak remains the recovery copy across commit
+ * and readback, including a boot which itself recovered from .bak. */
+static int config_error(const char *stage,int error,unsigned rc) {
+ if(!error)error=EIO;
 #ifdef __SWITCH__
- if(ok && R_FAILED(fsdevCommitDevice("sdmc"))) {errno=EIO;ok=0;}
+ lift_overlay_log("OVERLAY CONFIG_IO stage=%s errno=%d rc=0x%08x",stage,error,rc);
+#else
+ fprintf(stderr,"OVERLAY CONFIG_IO stage=%s errno=%d rc=0x%08x\n",stage,error,rc);
 #endif
- if(!ok) {int error=errno;(void)remove(tmp);errno=error;}
- return ok;
+ errno=error; return 0;
+}
+#ifndef LIFT_CONFIG_COMMIT
+#ifdef __SWITCH__
+#define LIFT_CONFIG_COMMIT() fsdevCommitDevice("sdmc")
+#else
+#define LIFT_CONFIG_COMMIT() 0u
+#endif
+#endif
+static int config_commit(const char *stage) {
+ unsigned rc=LIFT_CONFIG_COMMIT();
+ return rc?config_error(stage,EIO,rc):1;
+}
+static int config_read(LiftOverlayConfig *c,const char *path,const char *stage) {
+ FILE *f=fopen(path,"r"); if(!f)return config_error(stage,errno,0);
+ char b[160]; errno=0; size_t n=fread(b,1,sizeof(b)-1,f);
+ int error=ferror(f)?(errno?errno:EIO):!feof(f)?(errno?errno:EINVAL):0;
+ if(error)config_error(stage,error,0);
+ if(fclose(f)!=0) {int e=errno;config_error(stage,e,0);if(!error)error=e;}
+ b[n]=0;
+ if(!error && (memchr(b,0,n) || !lift_overlay_parse(c,b))) {
+  error=EINVAL;config_error(stage,error,0);
+ }
+ if(error) {errno=error;return 0;}return 1;
+}
+static int config_remove(const char *path,const char *stage) {
+ if(remove(path)==0 || errno==ENOENT)return 1;
+ return config_error(stage,errno,0);
+}
+static int config_rename(const char *from,const char *to,const char *stage) {
+ return rename(from,to)==0?1:config_error(stage,errno,0);
+}
+int lift_overlay_save(const LiftOverlayConfig *c,const char *path) {
+ char tmp[512],backup[512],buf[128]; LiftOverlayConfig old,back,check;
+ int plen=snprintf(tmp,sizeof tmp,"%s.tmp",path);
+ int blen=snprintf(backup,sizeof backup,"%s.bak",path);
+ int n=lift_overlay_format(c,buf,sizeof buf);
+ if(plen<0 || (size_t)plen>=sizeof tmp || blen<0 || (size_t)blen>=sizeof backup || n<0 || (size_t)n>=sizeof buf)
+  return config_error("paths",ENAMETOOLONG,0);
+ if(!lift_overlay_parse(&check,buf))return config_error("input",EINVAL,0);
+ int primary=config_read(&old,path,"read_primary"), pe=errno;
+ if(!primary && pe!=ENOENT && pe!=EINVAL)return 0;
+ int recovery=config_read(&back,backup,"read_backup"), be=errno;
+ if(!recovery && be!=ENOENT && be!=EINVAL)return 0;
+ /* Confirm the currently valid primary BEFORE retiring a previous backup.
+  * No rollback or cleanup ever deletes the sole known valid old config. */
+ if(primary) {
+  if(!config_commit("commit_old") || !config_read(&check,path,"verify_old"))return 0;
+  if(memcmp(&check,&old,sizeof old))return config_error("verify_old_value",EIO,0);
+  if(!config_remove(backup,"retire_backup"))return 0;
+  if(!config_rename(path,backup,"backup_primary"))return 0;
+  recovery=1;
+ } else if(pe!=ENOENT) {
+  if(!recovery)return config_error("no_valid_recovery",EINVAL,0);
+  if(!config_remove(path,"retire_invalid_primary"))return 0;
+ } else if(!recovery && be!=ENOENT) {
+  return config_error("invalid_backup",EINVAL,0);
+ }
+ FILE *f=fopen(tmp,"w"); if(!f)return config_error("open_tmp",errno,0);
+ int ok=1;
+ if(fwrite(buf,1,(size_t)n,f)!=(size_t)n)ok=config_error("write_tmp",errno,0);
+ if(ok && fflush(f)!=0)ok=config_error("flush_tmp",errno,0);
+ if(ok && fsync(fileno(f))!=0)ok=config_error("sync_tmp",errno,0);
+ int saved=errno;
+ if(fclose(f)!=0) {int e=errno;config_error("close_tmp",e,0);if(ok)saved=e;ok=0;}
+ if(!ok) {errno=saved;return 0;}
+ if(!config_read(&check,tmp,"verify_tmp"))return 0;
+ if(memcmp(&check,c,sizeof check))return config_error("verify_tmp_value",EIO,0);
+ if(!config_rename(tmp,path,"publish"))return 0;
+ ok=config_commit("commit_new");
+ if(ok)ok=config_read(&check,path,"verify_new");
+ if(ok && memcmp(&check,c,sizeof check))ok=config_error("verify_new_value",EIO,0);
+ if(ok)return 1;
+ saved=errno;
+ if(recovery) {
+  /* Keep .bak in place even if rollback or its commit fails. On restart the
+   * loader can recover it without a destructive rename over a destination. */
+  if(config_remove(path,"rollback_remove"))config_commit("commit_rollback");
+ }
+ errno=saved; return 0;
 }
 int lift_overlay_load(LiftOverlayConfig *c,const char *path) {
- FILE *f=fopen(path,"r");
- if(!f && errno==ENOENT) {char backup[512];int n=snprintf(backup,sizeof backup,"%s.bak",path);if(n>0 && (size_t)n<sizeof backup)f=fopen(backup,"r");}
- if(!f)return 0;
- char b[160]; size_t n=fread(b,1,sizeof(b)-1,f); int ok=!ferror(f) && feof(f); fclose(f); b[n]=0;
- if(!ok || !lift_overlay_parse(c,b)) {errno=EINVAL;return 0;}
- return 1;
+ LiftOverlayConfig value;
+ if(config_read(&value,path,"load_primary")) {*c=value;return 1;}
+ char backup[512];int n=snprintf(backup,sizeof backup,"%s.bak",path);
+ if(n<0 || (size_t)n>=sizeof backup)return config_error("load_paths",ENAMETOOLONG,0);
+ if(!config_read(&value,backup,"load_backup"))return 0;
+ *c=value;return 1;
 }
 
 int lift_overlay_format_change(char *out,size_t n,uint64_t ts,const char *option,unsigned old,unsigned value) {return snprintf(out,n,"OVERLAY CHANGE ts=%llu option=%s old=%u new=%u",(unsigned long long)ts,option,old,value);}
