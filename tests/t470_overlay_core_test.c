@@ -23,7 +23,7 @@ int main(void) {
  lift_overlay_input(&s,0,4); lift_overlay_input(&s,OVERLAY_LEFT,5); assert(s.config.refresh_ms==2000);
  LiftOverlayConfig legacy; assert(lift_overlay_parse(&legacy,"hud=1\napm=0\nfps=60\n") && legacy.refresh_ms==1000);
  assert(!lift_overlay_parse(&legacy,"hud=1\napm=0\nfps=60\nrefresh_ms=100\n"));
- LiftOverlayConfig c={2,1,40,1000}, d={0}; char buf[128]; lift_overlay_format(&c,buf,sizeof(buf));assert(lift_overlay_parse(&d,buf));assert(!memcmp(&c,&d,sizeof(c)));assert(!lift_overlay_parse(&d,"hud=1\napm=0\nfps=120\n"));
+ LiftOverlayConfig c={2,1,40,1000,0}, d={0}; char buf[128]; lift_overlay_format(&c,buf,sizeof(buf));assert(lift_overlay_parse(&d,buf));assert(!memcmp(&c,&d,sizeof(c)));assert(!lift_overlay_parse(&d,"hud=1\napm=0\nfps=120\n"));
  assert(lift_overlay_save(&c,"/tmp/t470-test-overlay.cfg")); memset(&d,0,sizeof(d)); assert(lift_overlay_load(&d,"/tmp/t470-test-overlay.cfg")); assert(!memcmp(&c,&d,sizeof(c))); remove("/tmp/t470-test-overlay.cfg");
  lift_overlay_format_mark(buf,sizeof(buf),17,12345); assert(!strcmp(buf,"OVERLAY MARK tramo=17 ts=12345"));
  return 0;

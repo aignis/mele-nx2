@@ -362,7 +362,8 @@ guest_context_asm.o: $(ROOT)/runtime/bare/guest_context.S $(ROOT)/runtime/bare/g
 lift_heap.o lift_equeue.o lift_videoout.o lift_render_job.o lift_pm4_queue.o lift_sync.o lift_videocore_bridge.o lift_hle_io.o: $(TOPDIR)/source/lift_sync.h $(TOPDIR)/source/lift_service_owner.h
 
 lift_threads.o lift_nro_io.o sw_libc_shims.o: $(TOPDIR)/source/lift_sync.h $(TOPDIR)/source/lift_service_owner.h
-sw_libc_shims.o: $(ROOT)/runtime/bare/hle_service_locks.h
+sw_libc_shims.o: $(ROOT)/runtime/bare/hle_service_locks.h $(ROOT)/runtime/bare/lift_resolution_config.h
+sw_libc_shims.o: CFLAGS += -MD -MP -MF $(DEPSDIR)/sw_libc_shims.d
 
 lift_threads.o lift_spin_yield.o: $(TOPDIR)/source/lift_thread_state.h
 

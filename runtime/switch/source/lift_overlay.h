@@ -5,10 +5,16 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct { unsigned hud, apm, fps, refresh_ms; } LiftOverlayConfig;
-typedef struct { uint64_t chord_start, previous, next_frame, io_last; unsigned capture_until_release, chord_armed, open, submenu, selected, marker, count, cursor; uint64_t interval_ns, interval_frames; uint64_t frame_ns[120]; LiftOverlayConfig config; } LiftOverlay;
+typedef struct { unsigned hud, apm, fps, refresh_ms, resolution; } LiftOverlayConfig;
+typedef struct { uint64_t chord_start, previous, next_frame, io_last; unsigned capture_until_release, chord_armed, open, submenu, selected, marker, count, cursor; uint64_t interval_ns, interval_frames; uint64_t frame_ns[120]; LiftOverlayConfig config; unsigned resolution_applied; } LiftOverlay;
 enum { OVERLAY_ZL=1u<<0, OVERLAY_ZR=1u<<1, OVERLAY_MINUS=1u<<2, OVERLAY_UP=1u<<3, OVERLAY_DOWN=1u<<4, OVERLAY_LEFT=1u<<5, OVERLAY_RIGHT=1u<<6, OVERLAY_A=1u<<7, OVERLAY_B=1u<<8 };
 void lift_overlay_init(LiftOverlay *s);
+/* Call once after loading config, before guest startup. Never changed by input. */
+void lift_overlay_boot_resolution(LiftOverlay *s);
+int lift_overlay_resolution_line(char *,size_t,unsigned pending,unsigned applied);
+/* Selected boot profile, not a claim about observed render-target dimensions. */
+unsigned lift_overlay_resolution_mode(void);
+void lift_overlay_resolution_result(int accepted);
 uint32_t lift_overlay_input(LiftOverlay *s,uint32_t buttons,uint64_t now_ns);
 unsigned lift_overlay_refresh_ms(void);
 /* Neutralize the guest pad while open and until the closing buttons are released. */
