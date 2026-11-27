@@ -21,6 +21,7 @@ static void sample_clocks(void) {
  __atomic_store_n(&g_clk_rc,(unsigned)result,__ATOMIC_RELEASE);
  lift_overlay_log("LIFT_PERF CLOCK clkrst_init_rc=0x%x pcv_init_rc=0x%x clkrst_cpu_rc=0x%x clkrst_gpu_rc=0x%x clkrst_emc_rc=0x%x cpu_rc=0x%x gpu_rc=0x%x emc_rc=0x%x cpu_mhz=%u gpu_mhz=%u emc_mhz=%u",(unsigned)ci,(unsigned)pi,(unsigned)clkrst_errors[0],(unsigned)clkrst_errors[1],(unsigned)clkrst_errors[2],(unsigned)errors[0],(unsigned)errors[1],(unsigned)errors[2],hz[0]/1000000u,hz[1]/1000000u,hz[2]/1000000u);
 }
+uint64_t lift_overlay_clk_gpu_mhz(void) {return __atomic_load_n(&g_clk[1],__ATOMIC_RELAXED);}
 void lift_perf_clock_format(char *out,size_t size) {
  snprintf(out,size,"clk_cpu_mhz=%u clk_gpu_mhz=%u clk_emc_mhz=%u clk_rc=0x%x",__atomic_load_n(&g_clk[0],__ATOMIC_RELAXED),__atomic_load_n(&g_clk[1],__ATOMIC_RELAXED),__atomic_load_n(&g_clk[2],__ATOMIC_RELAXED),__atomic_load_n(&g_clk_rc,__ATOMIC_ACQUIRE));
 }
