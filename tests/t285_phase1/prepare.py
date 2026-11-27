@@ -28,6 +28,18 @@ for src in sorted(OVER.rglob('*')):
  text=src.read_text();provenance.append({'relative':str(src.relative_to(OVER)),'sha256':hashlib.sha256(src.read_bytes()).hexdigest()})
  text=arena_wrapper(text).replace('cntpct_el0','cntvct_el0')
  if src.name=='t8_guest_memory.h':text=text.replace('#ifdef __SWITCH__','#ifdef T285_ARENA')
+ if src.relative_to(OVER).as_posix()=='core/emulator_settings.h':text=text.replace('bool IsPipelineCacheEnabled()const{return true;}','bool IsPipelineCacheEnabled()const{return false;}')
+ if src.name=='vk_pipeline_cache.cpp':
+  needle='    Storage::DataBase::Instance().Open(&profile,sizeof(profile));'
+  assert text.count(needle)==1
+  text=text.replace(needle,'''    {FILE* dump=std::fopen("t590-vulkan-profile.bin","wb");
+     if(!dump)throw std::runtime_error("T590 Vulkan profile dump open failed");
+     const bool written=std::fwrite(&profile,1,sizeof(profile),dump)==sizeof(profile);
+     const int close_rc=std::fclose(dump);
+     if(!written || close_rc)throw std::runtime_error("T590 Vulkan profile dump write failed");
+     std::fprintf(stderr,"T590_VULKAN_PROFILE bytes=%zu persistence=disabled_missing_build_id\\n",sizeof(profile));}
+'''+needle,1)
+ if src.name=='texture_cache.cpp':text=text.replace('#ifndef __SWITCH__\n#include <atomic>\nextern "C" { std::atomic<uint64_t> t450_gpu_dirty_marks{0}; }','#if !defined(__SWITCH__) && !defined(T285_ARENA)\n#include <atomic>\nextern "C" { std::atomic<uint64_t> t450_gpu_dirty_marks{0}; }',1)
  if src.name=='sdl_window.h':text=text.replace('NWindow* nwindow=nwindowGetDefault()','NWindow* nwindow=nullptr').replace('type=WindowSystemType::Switch','type=WindowSystemType::Headless')
  if src.name=='vk_platform.cpp':
   begin=text.index('    const VkViSurfaceCreateInfoNN info');end=text.index('\n}',begin)
@@ -50,7 +62,7 @@ platform=platform.replace('(void)lift_session_failure("assert","upstream_assert"
 original=json.loads(a.command.read_text());include=[v for v in original if v.startswith('-I') and '/opt/devkitpro' not in v]
 include=[v.replace(str(a.tree),str(OVER)) for v in include]
 include=['-I'+str(OVER),*include,'-I'+str(UP/'externals/sirit/src')]
-flags=['--target=aarch64-linux-gnu','--sysroot='+str(OUT/'sysroot'),'-stdlib=libc++','-nostdinc++','-isystem',str(OUT/'sysroot/usr/lib/llvm-19/include/c++/v1'),'-O2','-g','-std=gnu++23','-fexperimental-library','-DNDEBUG','-DT285_ARENA','-DME1_HOST_IMPORT_BUFFERS=1','-DFMT_HEADER_ONLY','-DSPDLOG_HEADER_ONLY','-DVULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL=0','-DT8B_NATIVE_DIAGNOSTICS','-ffunction-sections','-fdata-sections','-Wno-ignored-attributes','-MD',*include,'-include',str(OVER/'t8_guest_memory.h')]
+flags=['--target=aarch64-linux-gnu','--sysroot='+str(OUT/'sysroot'),'-stdlib=libc++','-nostdinc++','-isystem',str(OUT/'sysroot/usr/lib/llvm-19/include/c++/v1'),'-O2','-g','-std=gnu++23','-fexperimental-library','-DNDEBUG','-DT285_ARENA','-DME1_PC_PIPELINE_CACHE_OVERLAY=1','-DME1_HOST_IMPORT_BUFFERS=1','-DFMT_HEADER_ONLY','-DSPDLOG_HEADER_ONLY','-DVULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL=0','-DT8B_NATIVE_DIAGNOSTICS','-ffunction-sections','-fdata-sections','-Wno-ignored-attributes','-MD',*include,'-include',str(OVER/'t8_guest_memory.h')]
 (OUT/'flags.json').write_text(json.dumps(flags,indent=2))
 video=[x for x in (UP/'src/video_core').rglob('*.cpp') if x.name not in ['vk_presenter.cpp','renderdoc.cpp'] and 'host_passes' not in x.parts]
 sources=video+list((UP/'src/shader_recompiler').rglob('*.cpp'))+list((UP/'externals/sirit/src').rglob('*.cpp'))

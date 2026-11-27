@@ -51,3 +51,12 @@ GUI-only smoke (does not launch QEMU or validate Vulkan):
 Resource validation tests (synthetic receipts, no Vulkan validation):
   cd tests/t285_phase1
   python3 test_launcher.py -v
+
+T590 smoke cache policy: ME1_PC_PIPELINE_CACHE_OVERLAY is uniform across all
+renderer units to select the current Linux interface. Its PersistentSrtInfo
+serializer is known to dump vector pointers and is not validated for reuse.
+Each run creates a new empty cache directory. Pipeline cache is disabled in
+the Linux settings, and the existing missing-build-id gate must keep the disk
+DataBase closed: the host runtime must not define lift_session_build.
+The actual Vulkan-derived profile is saved to t590-vulkan-profile.bin purely
+as diagnostic evidence, never loaded as a portable cache or shader package.

@@ -20,9 +20,11 @@ LIMIT=args.limit_bytes if args.mode=='oom' else None
 
 out=args.output.resolve();out.mkdir(parents=True,exist_ok=False);(out/'jobdump').mkdir()
 binary=res['binary'];sysroot=res['sysroot']
+(out/'cache').mkdir()
+assert not any((out/'cache').iterdir())
 (out/'filelist.txt').write_bytes(res['filelist'].read_bytes())
 (out/'assets').symlink_to(args.game.resolve(),target_is_directory=True)
-env=['ME1_ENTRY=0x80','ME1_YIELD_QUOTA=4096','ME1_HLE_LIMIT=0','ME1_STOP_AT_PLACEHOLDER=0','ME1_HEAP_ALLOC=1','ME1_RENDER_STATS=1','ME1_FAST_HLE=1','ME1_FAST_TIER2=0','ME1_GUEST_IMAGE='+str(res['guest_image']),'ME1_NATIVE_THREADS=1','ME1_JOBDUMP=1','T257_DIR='+str(out),'T267_CAREER=1','T257_STAGE=menu','ME1_PAD_SCRIPT='+'+'.join('%d-%d.6:0x8'%(t,t) for t in range(20,601,20)),'VK_DRIVER_FILES='+str(sysroot/'usr/share/vulkan/icd.d/lvp_icd.aarch64.json'),'VK_ICD_FILENAMES='+str(sysroot/'usr/share/vulkan/icd.d/lvp_icd.aarch64.json'),'LD_LIBRARY_PATH='+str(sysroot/'usr/lib/aarch64-linux-gnu')+':'+str(sysroot/'usr/lib/llvm-19/lib'),'LP_NUM_THREADS=4']
+env=['ME1_T8_CACHE_DIR='+str(out/'cache'),'ME1_ENTRY=0x80','ME1_YIELD_QUOTA=4096','ME1_HLE_LIMIT=0','ME1_STOP_AT_PLACEHOLDER=0','ME1_HEAP_ALLOC=1','ME1_RENDER_STATS=1','ME1_FAST_HLE=1','ME1_FAST_TIER2=0','ME1_GUEST_IMAGE='+str(res['guest_image']),'ME1_NATIVE_THREADS=1','ME1_JOBDUMP=1','T257_DIR='+str(out),'T267_CAREER=1','T257_STAGE=menu','ME1_PAD_SCRIPT='+'+'.join('%d-%d.6:0x8'%(t,t) for t in range(20,601,20)),'VK_DRIVER_FILES='+str(sysroot/'usr/share/vulkan/icd.d/lvp_icd.aarch64.json'),'VK_ICD_FILENAMES='+str(sysroot/'usr/share/vulkan/icd.d/lvp_icd.aarch64.json'),'LD_LIBRARY_PATH='+str(sysroot/'usr/lib/aarch64-linux-gnu')+':'+str(sysroot/'usr/lib/llvm-19/lib'),'LP_NUM_THREADS=4']
 # Accommodate Mesa package naming while using an absolute local ICD manifest.
 icds=list((sysroot/'usr/share/vulkan/icd.d').glob('*lvp*'));assert len(icds)==1,icds
 env=[x.split('=',1)[0]+'='+str(icds[0]) if x.startswith(('VK_DRIVER_FILES=','VK_ICD_FILENAMES=')) else x for x in env]
