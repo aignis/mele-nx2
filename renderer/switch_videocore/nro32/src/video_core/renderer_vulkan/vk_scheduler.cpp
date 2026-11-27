@@ -597,6 +597,8 @@ void DynamicState::Commit(const Instance& instance, const vk::CommandBuffer& cmd
 } // namespace Vulkan
 
 #else
+// GPU pass capture is currently Switch-only; host retains CPU subphase timing.
+namespace T487 { void BeginCategory(Vulkan::Scheduler&, Category) {} void EndCategory(Vulkan::Scheduler&) {} }
 // SPDX-FileCopyrightText: Copyright 2025 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 

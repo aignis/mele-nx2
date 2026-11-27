@@ -33,7 +33,7 @@ void t8_diag_capture_pm4_one_frame(void);
 }
 #include <atomic>
 namespace T8::Diag {
-inline std::atomic<uint32_t> options[4]{};
+inline std::atomic<uint32_t> options[4]{0, T8_HASH_TRACKED, 0, 0};
 inline std::atomic<uint64_t> hash_revision{}, frame{}, compiling{};
 inline uint32_t Get(uint32_t option) { return options[option].load(std::memory_order_relaxed); }
 inline uint64_t GcThreshold(uint64_t base) {

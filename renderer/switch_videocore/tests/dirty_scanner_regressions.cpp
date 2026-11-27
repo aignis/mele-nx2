@@ -886,6 +886,7 @@ int main() {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     std::setvbuf(stderr, nullptr, _IONBF, 0);
     try {
+        T8::Diag::options[T8_DIAG_HASH]=T8_HASH_SCOPED;
         Env env;
         test_b1_case1(env);
         test_b1_case2(env);

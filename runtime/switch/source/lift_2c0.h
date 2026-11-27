@@ -28,6 +28,7 @@ void lift_2c0_snapshot(Lift2c0Snapshot *out);
 /* T61/T73 profile objects only: -1 pending/error, 0 unavailable, 1 verified.
  * Not called by the default runtime or the guest executor. */
 int lift_2c0_profile_available(void);
+uint32_t lift_2c0_role_handle(Lift2c0Role role);
 void lift_2c0_bind_role(Lift2c0Role role);
 void lift_2c0_bind(const char *name,int guest);
 #ifdef __cplusplus

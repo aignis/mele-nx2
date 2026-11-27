@@ -1,3 +1,4 @@
+#include "t487_gpu_passes.h"
 #include "t8_diag_switches.h"
 #ifndef __SWITCH__
 #include <atomic>
@@ -737,7 +738,9 @@ void TextureCache::RefreshImage(Image& image) {
         if (depth.image_uid != image.depth_uid || depth.info.num_samples != 1) {
             return;
         }
+        T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
         scheduler.EndRendering();
+        T487::BeginCategory(scheduler, T487::Category::Stencil);
         const auto [source, source_offset] =
             buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);
         if (auto barrier = source->GetBarrier(vk::AccessFlagBits2::eTransferRead,
@@ -759,7 +762,8 @@ void TextureCache::RefreshImage(Image& image) {
         stencil_info.mips_layout[0].size = image.info.guest_size;
         stencil_info.mips_layout[0].offset = 0;
         const auto [buffer, offset] =
-            tile_manager.DetileImage(source->Handle(), source_offset, stencil_info);
+            [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
+            return tile_manager.DetileImage(source->Handle(), source_offset, stencil_info); }();
         const vk::BufferMemoryBarrier2 barrier{
             .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
             .srcAccessMask = vk::AccessFlagBits2::eMemoryWrite,
@@ -785,6 +789,7 @@ void TextureCache::RefreshImage(Image& image) {
         depth.Transit(vk::ImageLayout::eGeneral,
                       vk::AccessFlagBits2::eDepthStencilAttachmentRead |
                       vk::AccessFlagBits2::eDepthStencilAttachmentWrite, {});
+        T487::EndCategory(scheduler);
         image.flags &= ~ImageFlagBits::Dirty;
         return;
     }
@@ -886,11 +891,13 @@ void TextureCache::RefreshImage(Image& image) {
         return;
     }
 
+    T8::Profile::CpScope upload_time{T8::Profile::cp_upload_ns};
     T400::Upload(image.info.guest_address);
     T8::Profile::img_upload_bytes += uploaded_bytes;
     // Exclude initial loads and GPU buffer aliases from CPU RT refreshes.
     if (gpu_owned && !is_gpu_dirty) ++T8::Profile::rt_reuploads;
     scheduler.EndRendering();
+    T487::BeginCategory(scheduler, T487::Category::UploadDetile);
 
     const auto [in_buffer, in_offset] =
         buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);
@@ -909,12 +916,14 @@ void TextureCache::RefreshImage(Image& image) {
     }
 #endif
     const auto [buffer, offset] =
-        tile_manager.DetileImage(in_buffer->Handle(), in_offset, image.info);
+        [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
+            return tile_manager.DetileImage(in_buffer->Handle(), in_offset, image.info); }();
     for (auto& copy : image_copies) {
         copy.bufferOffset += offset;
     }
 
     image.Upload(image_copies, buffer, offset);
+    T487::EndCategory(scheduler);
 }
 
 vk::Sampler TextureCache::GetSampler(const AmdGpu::Sampler& sampler,
@@ -1968,7 +1977,9 @@ void TextureCache::RefreshImage(Image& image) {
         if (depth.image_uid != image.depth_uid || depth.info.num_samples != 1) {
             return;
         }
+        T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
         scheduler.EndRendering();
+        T487::BeginCategory(scheduler, T487::Category::Stencil);
         const auto [source, source_offset] =
             buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);
         if (auto barrier = source->GetBarrier(vk::AccessFlagBits2::eTransferRead,
@@ -1990,7 +2001,8 @@ void TextureCache::RefreshImage(Image& image) {
         stencil_info.mips_layout[0].size = image.info.guest_size;
         stencil_info.mips_layout[0].offset = 0;
         const auto [buffer, offset] =
-            tile_manager.DetileImage(source->Handle(), source_offset, stencil_info);
+            [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
+            return tile_manager.DetileImage(source->Handle(), source_offset, stencil_info); }();
         const vk::BufferMemoryBarrier2 barrier{
             .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
             .srcAccessMask = vk::AccessFlagBits2::eMemoryWrite,
@@ -2016,6 +2028,7 @@ void TextureCache::RefreshImage(Image& image) {
         depth.Transit(vk::ImageLayout::eGeneral,
                       vk::AccessFlagBits2::eDepthStencilAttachmentRead |
                       vk::AccessFlagBits2::eDepthStencilAttachmentWrite, {});
+        T487::EndCategory(scheduler);
         image.flags &= ~ImageFlagBits::Dirty;
         return;
     }
@@ -2117,11 +2130,13 @@ void TextureCache::RefreshImage(Image& image) {
         return;
     }
 
+    T8::Profile::CpScope upload_time{T8::Profile::cp_upload_ns};
     T400::Upload(image.info.guest_address);
     T8::Profile::img_upload_bytes += uploaded_bytes;
     // Exclude initial loads and GPU buffer aliases from CPU RT refreshes.
     if (gpu_owned && !is_gpu_dirty) ++T8::Profile::rt_reuploads;
     scheduler.EndRendering();
+    T487::BeginCategory(scheduler, T487::Category::UploadDetile);
 
     const auto [in_buffer, in_offset] =
         buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);
@@ -2140,12 +2155,14 @@ void TextureCache::RefreshImage(Image& image) {
     }
 #endif
     const auto [buffer, offset] =
-        tile_manager.DetileImage(in_buffer->Handle(), in_offset, image.info);
+        [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
+            return tile_manager.DetileImage(in_buffer->Handle(), in_offset, image.info); }();
     for (auto& copy : image_copies) {
         copy.bufferOffset += offset;
     }
 
     image.Upload(image_copies, buffer, offset);
+    T487::EndCategory(scheduler);
 }
 
 vk::Sampler TextureCache::GetSampler(const AmdGpu::Sampler& sampler,

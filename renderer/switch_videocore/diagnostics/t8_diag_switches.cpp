@@ -16,6 +16,7 @@ const char* lift_session_build(void) __attribute__((weak));
 void t8_diag_capture_pm4_one_frame(void) __attribute__((weak));
 void t8_diag_reset(void) {
  for (auto& option:T8::Diag::options) option.store(0,std::memory_order_relaxed);
+ T8::Diag::options[T8_DIAG_HASH].store(T8_HASH_TRACKED,std::memory_order_relaxed);
  ++T8::Diag::hash_revision;
  T8::Diag::frame.store(0);
 }
