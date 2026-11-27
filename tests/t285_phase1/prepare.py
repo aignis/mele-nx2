@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """T590: snapshot current NRO54 inputs and adapt only the Linux platform boundary."""
 from pathlib import Path
-import argparse,hashlib,json,re,shutil
+import argparse,hashlib,json,re,shutil,subprocess,sys
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'out/t285';OVER=OUT/'overlay'
 p=argparse.ArgumentParser();p.add_argument('--tree',type=Path,default=Path('/home/icasula/e2-integration-me1/out/nro54-library/tree'));p.add_argument('--command',type=Path,default=Path('/home/icasula/e2-integration-me1/out/nro54-library/backend.cpp.o.json'));p.add_argument('--upstream',type=Path,default=Path('/home/icasula/e3-t5-f952-20261123/upstream'));a=p.parse_args();UP=a.upstream
 if OVER.exists():raise SystemExit('Refuse to overwrite a prepared snapshot')
@@ -63,4 +63,7 @@ items.extend(str(OVER/f) for f in ['backend.cpp','platform.cpp'])
 items.extend(str(UP/'src/common'/f) for f in ['spin_lock.cpp','io_file.cpp','recursive_lock.cpp','serdes.cpp','number_utils.cpp'] if (UP/'src/common'/f).exists())
 (OUT/'sources.json').write_text(json.dumps(items,indent=2))
 (OUT/'source-inputs.json').write_text(json.dumps({'tree':str(a.tree),'command':str(a.command),'inputs':provenance},indent=2))
+guard=OUT/'t196-platform-guards'
+subprocess.run([sys.executable,str(ROOT/'scripts/t196_buffer_overlay.py'),'--source',str(OVER),'--cache-source',str(OVER),'--output',str(guard),'--guard-existing'],check=True)
+shutil.copyfile(guard/'src/video_core/buffer_cache/buffer.cpp',OVER/'video_core/buffer_cache/buffer.cpp')
 print('prepared current snapshot',len(items),'translation units')

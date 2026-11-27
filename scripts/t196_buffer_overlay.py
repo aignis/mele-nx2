@@ -4,14 +4,27 @@ Diagnostic implementation is included by existing t8_oom_diag.cpp in buffer.cpp.
 Does not alter allocation, overlap, lifetime, synchronization or GC policy.
 """
 from pathlib import Path
-import argparse,json,hashlib
-p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--cache-source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+import argparse,json,hashlib,re
+p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--cache-source',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--guard-existing',action='store_true',help='Apply only the two platform guards to an already instrumented current buffer.cpp');a=p.parse_args()
 def replace(s,old,new):
  assert s.count(old)==1,(old,s.count(old))
  return s.replace(old,new,1)
+def guard_vma_telemetry(s):
+ # Only telemetry is platform-specific: do not move the attempt or allocation.
+ for name in ['t196_vma_begin','t196_vma_end']:
+  pattern=r'(?m)^(?P<indent>[ \t]*)(?P<call>'+name+r'\([^\n]*\);)$'
+  matches=list(re.finditer(pattern,s));assert len(matches)==1,(name,len(matches))
+  match=matches[0]
+  if s[:match.start()].rstrip().endswith('#ifdef __SWITCH__'):continue
+  s=s[:match.start()]+'#ifdef __SWITCH__\n'+match.group(0)+'\n#endif'+s[match.end():]
+ return s
 result={}
-for rel in ['buffer_cache/buffer_cache.cpp','buffer_cache/buffer.cpp','renderer_vulkan/vk_instance.cpp']:
- s=((a.cache_source if rel=='buffer_cache/buffer_cache.cpp' else a.source)/'src/video_core'/rel).read_text();assert 't196_' not in s
+rels=['buffer_cache/buffer.cpp'] if a.guard_existing else ['buffer_cache/buffer_cache.cpp','buffer_cache/buffer.cpp','renderer_vulkan/vk_instance.cpp']
+for rel in rels:
+ s=((a.cache_source if rel=='buffer_cache/buffer_cache.cpp' else a.source)/'src/video_core'/rel).read_text()
+ if a.guard_existing:
+  result[rel]=guard_vma_telemetry(s);continue
+ assert 't196_' not in s
  if rel=='buffer_cache/buffer_cache.cpp':
   # Instrument only the first (__SWITCH__) implementation.
   head,tail=s.split('#else',1)
@@ -53,7 +66,7 @@ for rel in ['buffer_cache/buffer_cache.cpp','buffer_cache/buffer.cpp','renderer_
   # Original source contains both Switch and untouched host versions.
   assert s.count(needle)==2
   s=s.replace(needle,needle+'\n        .vkAllocateMemory = t196_wrap_allocate(VULKAN_HPP_DEFAULT_DISPATCHER.vkAllocateMemory),',1)
- result[rel]=s
+ result[rel]=guard_vma_telemetry(s) if rel=='buffer_cache/buffer.cpp' else s
 # Fail before writing on unexpected source shapes.
 a.output.mkdir(parents=True,exist_ok=False)
 for rel,s in result.items():
