@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "t8_diag_switches.h"
 #include "t8_frame_profile.h"
+#include "t487_gpu_passes.h"
 #include <algorithm>
 #include <cerrno>
 #include <cstdio>
@@ -76,8 +77,10 @@ int t8_diag_dump_snapshot(void) {
  std::error_code ec; std::filesystem::create_directories(root+id,ec);
  if(ec) return -ec.value();
  int fd=-1;
+ uint64_t snapshot_seq=0;
  for(unsigned tries=0;tries<1024;++tries) {
-  auto path=root+id+"/snapshot-"+std::to_string(++seq)+".txt";
+  snapshot_seq=++seq;
+  auto path=root+id+"/snapshot-"+std::to_string(snapshot_seq)+".txt";
   fd=open(path.c_str(),O_WRONLY|O_CREAT|O_EXCL,0644);
   if(fd>=0) break;
   if(errno!=EEXIST) return -errno;
@@ -90,6 +93,8 @@ int t8_diag_dump_snapshot(void) {
  int rc=0; size_t done=0;
  while(done<size_t(n)) { auto wrote=write(fd,text+done,n-done);if(wrote<0&&errno==EINTR)continue;if(wrote<=0){rc=-errno;break;}done+=wrote; }
  if(close(fd)<0 && !rc) rc=-errno;
+ if(!rc && !T487::Request(root+id+"/gpu-passes-"+std::to_string(snapshot_seq)+".txt"))
+  std::fprintf(stderr,"T487 GPU capture already pending\n");
  if(!rc && t8_diag_capture_pm4_one_frame) t8_diag_capture_pm4_one_frame();
  return rc;
 }
