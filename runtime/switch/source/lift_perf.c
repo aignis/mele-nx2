@@ -38,8 +38,9 @@ void lift_perf_overlay_tick(void) {
  last_check=now;
  unsigned mode=lift_overlay_apm_mode();if((int)mode==attempted)return;
  sample_clocks();
- ApmCpuBoostMode want=mode==1?ApmCpuBoostMode_Type2:mode==2?ApmCpuBoostMode_FastLoad:ApmCpuBoostMode_Normal;
- Result rc=appletSetCpuBoostMode(want);if(R_SUCCEEDED(rc))active=(int)mode;
+ /* Type2 and FastLoad lower GPU clocks on Switch 2; reject during gameplay. */
+ Result rc=mode==0 ? appletSetCpuBoostMode(ApmCpuBoostMode_Normal) : (Result)0xffffffffu;
+ if(mode==0 && R_SUCCEEDED(rc))active=0;
  lift_overlay_set_apm_result(active<0?3:active,(unsigned)rc);
  lift_overlay_log("OVERLAY APM ts=%llu requested=%u rc=0x%x",(unsigned long long)now,mode,(unsigned)rc);
  sample_clocks();attempted=(int)mode;
