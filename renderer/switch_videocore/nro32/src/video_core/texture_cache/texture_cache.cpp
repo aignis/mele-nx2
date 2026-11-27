@@ -740,7 +740,7 @@ void TextureCache::RefreshImage(Image& image) {
         }
         T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
         scheduler.EndRendering();
-        T487::BeginCategory(scheduler, T487::Category::Stencil);
+        T487::BeginCategory(scheduler, T487::Category::StencilFlush);
         const auto [source, source_offset] =
             buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);
         if (auto barrier = source->GetBarrier(vk::AccessFlagBits2::eTransferRead,
@@ -761,9 +761,11 @@ void TextureCache::RefreshImage(Image& image) {
         stencil_info.pixel_format = vk::Format::eR8Uint;
         stencil_info.mips_layout[0].size = image.info.guest_size;
         stencil_info.mips_layout[0].offset = 0;
+        T487::EndCategory(scheduler);
         const auto [buffer, offset] =
             [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
-            return tile_manager.DetileImage(source->Handle(), source_offset, stencil_info); }();
+            return tile_manager.DetileImage(source->Handle(), source_offset, stencil_info, true); }();
+        T487::BeginCategory(scheduler, T487::Category::StencilCopy);
         const vk::BufferMemoryBarrier2 barrier{
             .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
             .srcAccessMask = vk::AccessFlagBits2::eMemoryWrite,
@@ -1979,7 +1981,7 @@ void TextureCache::RefreshImage(Image& image) {
         }
         T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};
         scheduler.EndRendering();
-        T487::BeginCategory(scheduler, T487::Category::Stencil);
+        T487::BeginCategory(scheduler, T487::Category::StencilFlush);
         const auto [source, source_offset] =
             buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);
         if (auto barrier = source->GetBarrier(vk::AccessFlagBits2::eTransferRead,
@@ -2000,9 +2002,11 @@ void TextureCache::RefreshImage(Image& image) {
         stencil_info.pixel_format = vk::Format::eR8Uint;
         stencil_info.mips_layout[0].size = image.info.guest_size;
         stencil_info.mips_layout[0].offset = 0;
+        T487::EndCategory(scheduler);
         const auto [buffer, offset] =
             [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};
-            return tile_manager.DetileImage(source->Handle(), source_offset, stencil_info); }();
+            return tile_manager.DetileImage(source->Handle(), source_offset, stencil_info, true); }();
+        T487::BeginCategory(scheduler, T487::Category::StencilCopy);
         const vk::BufferMemoryBarrier2 barrier{
             .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
             .srcAccessMask = vk::AccessFlagBits2::eMemoryWrite,

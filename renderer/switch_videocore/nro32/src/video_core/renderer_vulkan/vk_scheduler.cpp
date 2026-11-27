@@ -54,7 +54,7 @@ void Draw(uint64_t hash){
 void BeginCompute(Vulkan::Scheduler& s,uint64_t hash,int lds){if(Active())capture.compute=Begin(s,true,hash,lds);}
 void EndCompute(Vulkan::Scheduler& s){if(Active()){End(s,capture.compute);capture.compute=-1;}}
 void BeginCategory(Vulkan::Scheduler& s,Category category){
- if(!Active() || capture.transfer>=0 || (category!=Category::UploadDetile && category!=Category::Stencil))return;
+ if(!Active() || capture.transfer>=0 || (category!=Category::UploadDetile && category!=Category::Stencil && category!=Category::StencilFlush && category!=Category::StencilDetile && category!=Category::StencilCopy))return;
  capture.transfer=Begin(s,false,0,0);
  if(capture.transfer>=0)capture.passes[capture.transfer].category=category;
 }

@@ -12,6 +12,7 @@
 #include "video_core/amdgpu/liverpool.h"
 #include "video_core/renderer_vulkan/liverpool_to_vk.h"
 #include "video_core/renderer_vulkan/vk_instance.h"
+#include <vk_mem_alloc.h>
 #include "video_core/renderer_vulkan/vk_rasterizer.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/renderer_vulkan/vk_shader_hle.h"
@@ -1123,9 +1124,39 @@ void Rasterizer::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, b
 }
 
 u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
-    auto* gds_buf = buffer_cache.GetGdsBuffer();
+    const auto* gds = buffer_cache.GetGdsBuffer();
+    ASSERT_MSG(gds_offset <= gds->SizeBytes() - sizeof(u32), "GDS read out of bounds");
+    const u32 aligned_offset = gds_offset & ~3u;
+    const u32 copy_size = (gds_offset & 3u) ? 8u : 4u;
+    // EOS is synchronous. Keep the small staging allocation alive until the
+    // copy finishes, then invalidate noncoherent memory before touching it.
+    VideoCore::Buffer staging{instance, scheduler, VideoCore::MemoryUsage::Download,
+                              0, vk::BufferUsageFlagBits::eTransferDst, copy_size};
+    scheduler.EndRendering();
+    const auto cmdbuf = scheduler.CommandBuffer();
+    const vk::BufferMemoryBarrier2 before{
+        .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
+        .srcAccessMask = vk::AccessFlagBits2::eMemoryWrite,
+        .dstStageMask = vk::PipelineStageFlagBits2::eTransfer,
+        .dstAccessMask = vk::AccessFlagBits2::eTransferRead,
+        .buffer = gds->Handle(), .offset = aligned_offset, .size = copy_size};
+    cmdbuf.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,
+                                              .pBufferMemoryBarriers=&before});
+    cmdbuf.copyBuffer(gds->Handle(), staging.Handle(),
+                     vk::BufferCopy{.srcOffset=aligned_offset, .dstOffset=0, .size=copy_size});
+    const vk::BufferMemoryBarrier2 after{
+        .srcStageMask = vk::PipelineStageFlagBits2::eTransfer,
+        .srcAccessMask = vk::AccessFlagBits2::eTransferWrite,
+        .dstStageMask = vk::PipelineStageFlagBits2::eHost,
+        .dstAccessMask = vk::AccessFlagBits2::eHostRead,
+        .buffer = staging.Handle(), .offset=0, .size=copy_size};
+    cmdbuf.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,
+                                              .pBufferMemoryBarriers=&after});
+    { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); }
+    ASSERT(vmaInvalidateAllocation(instance.GetAllocator(), staging.buffer.allocation,
+                                   0, VK_WHOLE_SIZE) == VK_SUCCESS);
     u32 value;
-    std::memcpy(&value, gds_buf->mapped_data.data() + gds_offset, sizeof(u32));
+    std::memcpy(&value, staging.mapped_data.data() + (gds_offset & 3u), sizeof(value));
     return value;
 }
 
@@ -1523,6 +1554,7 @@ void Rasterizer::ScopedMarkerInsertColor(const std::string_view& str, const u32 
 #include "video_core/amdgpu/liverpool.h"
 #include "video_core/renderer_vulkan/liverpool_to_vk.h"
 #include "video_core/renderer_vulkan/vk_instance.h"
+#include <vk_mem_alloc.h>
 #include "video_core/renderer_vulkan/vk_rasterizer.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/renderer_vulkan/vk_shader_hle.h"
@@ -2618,9 +2650,39 @@ void Rasterizer::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, b
 }
 
 u32 Rasterizer::ReadDataFromGds(u32 gds_offset) {
-    auto* gds_buf = buffer_cache.GetGdsBuffer();
+    const auto* gds = buffer_cache.GetGdsBuffer();
+    ASSERT_MSG(gds_offset <= gds->SizeBytes() - sizeof(u32), "GDS read out of bounds");
+    const u32 aligned_offset = gds_offset & ~3u;
+    const u32 copy_size = (gds_offset & 3u) ? 8u : 4u;
+    // EOS is synchronous. Keep the small staging allocation alive until the
+    // copy finishes, then invalidate noncoherent memory before touching it.
+    VideoCore::Buffer staging{instance, scheduler, VideoCore::MemoryUsage::Download,
+                              0, vk::BufferUsageFlagBits::eTransferDst, copy_size};
+    scheduler.EndRendering();
+    const auto cmdbuf = scheduler.CommandBuffer();
+    const vk::BufferMemoryBarrier2 before{
+        .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
+        .srcAccessMask = vk::AccessFlagBits2::eMemoryWrite,
+        .dstStageMask = vk::PipelineStageFlagBits2::eTransfer,
+        .dstAccessMask = vk::AccessFlagBits2::eTransferRead,
+        .buffer = gds->Handle(), .offset = aligned_offset, .size = copy_size};
+    cmdbuf.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,
+                                              .pBufferMemoryBarriers=&before});
+    cmdbuf.copyBuffer(gds->Handle(), staging.Handle(),
+                     vk::BufferCopy{.srcOffset=aligned_offset, .dstOffset=0, .size=copy_size});
+    const vk::BufferMemoryBarrier2 after{
+        .srcStageMask = vk::PipelineStageFlagBits2::eTransfer,
+        .srcAccessMask = vk::AccessFlagBits2::eTransferWrite,
+        .dstStageMask = vk::PipelineStageFlagBits2::eHost,
+        .dstAccessMask = vk::AccessFlagBits2::eHostRead,
+        .buffer = staging.Handle(), .offset=0, .size=copy_size};
+    cmdbuf.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,
+                                              .pBufferMemoryBarriers=&after});
+    { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); }
+    ASSERT(vmaInvalidateAllocation(instance.GetAllocator(), staging.buffer.allocation,
+                                   0, VK_WHOLE_SIZE) == VK_SUCCESS);
     u32 value;
-    std::memcpy(&value, gds_buf->mapped_data.data() + gds_offset, sizeof(u32));
+    std::memcpy(&value, staging.mapped_data.data() + (gds_offset & 3u), sizeof(value));
     return value;
 }
 

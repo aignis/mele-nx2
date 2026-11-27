@@ -53,7 +53,7 @@ BufferCache::BufferCache(const Vulkan::Instance& instance_, Vulkan::Scheduler& s
       stream_buffer{instance, scheduler, MemoryUsage::Stream, UboStreamBufferSize},
       download_buffer{instance, scheduler, MemoryUsage::Download, DownloadBufferSize},
       device_buffer{instance, scheduler, MemoryUsage::DeviceLocal, DeviceBufferSize},
-      gds_buffer{instance, scheduler, MemoryUsage::Stream, 0, AllFlags, DataShareBufferSize},
+      gds_buffer{instance, scheduler, MemoryUsage::DeviceLocal, 0, AllFlags, DataShareBufferSize},
       bda_pagetable_buffer{instance, scheduler, MemoryUsage::DeviceLocal,
                            0,        AllFlags,  BDA_PAGETABLE_SIZE} {
     Vulkan::SetObjectName(instance.GetDevice(), gds_buffer.Handle(), "GDS Buffer");
@@ -63,7 +63,8 @@ BufferCache::BufferCache(const Vulkan::Instance& instance_, Vulkan::Scheduler& s
     memory_tracker = std::make_unique<MemoryTracker>(tracker);
 #include "t32_pc_bank.inc"
 
-    std::memset(gds_buffer.mapped_data.data(), 0, DataShareBufferSize);
+    // Initialization is ordered on the GPU; DeviceLocal has no CPU mapping.
+    gds_buffer.Fill(0, DataShareBufferSize, 0);
 
 #if ME1_HOST_IMPORT_BUFFERS
 #ifdef __SWITCH__
@@ -352,6 +353,16 @@ void BufferCache::FillBuffer(VAddr address, u32 num_bytes, u32 value, bool is_gd
         const auto [buffer, offset] = ObtainBuffer(address, num_bytes, true);
         return buffer;
     }();
+    if (is_gds) {
+        scheduler.EndRendering();
+        const vk::MemoryBarrier2 barrier{
+            .srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,
+            .srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,
+            .dstStageMask=vk::PipelineStageFlagBits2::eTransfer,
+            .dstAccessMask=vk::AccessFlagBits2::eTransferWrite};
+        scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{
+            .memoryBarrierCount=1, .pMemoryBarriers=&barrier});
+    }
     buffer->Fill(buffer->Offset(address), num_bytes, value);
 }
 
@@ -394,7 +405,7 @@ void BufferCache::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, 
     const vk::BufferMemoryBarrier2 buf_barriers_before[2] = {
         {
             .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
-            .srcAccessMask = vk::AccessFlagBits2::eMemoryRead,
+            .srcAccessMask = vk::AccessFlagBits2::eMemoryRead | vk::AccessFlagBits2::eMemoryWrite,
             .dstStageMask = vk::PipelineStageFlagBits2::eAllCommands,
             .dstAccessMask = vk::AccessFlagBits2::eTransferWrite,
             .buffer = dst_buffer.Handle(),
@@ -991,7 +1002,7 @@ void BufferCache::WriteDataBuffer(Buffer& buffer, VAddr address, const void* val
     const auto cmdbuf = scheduler.CommandBuffer();
     const vk::BufferMemoryBarrier2 pre_barrier = {
         .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
-        .srcAccessMask = vk::AccessFlagBits2::eMemoryRead,
+        .srcAccessMask = vk::AccessFlagBits2::eMemoryRead | vk::AccessFlagBits2::eMemoryWrite,
         .dstStageMask = vk::PipelineStageFlagBits2::eTransfer,
         .dstAccessMask = vk::AccessFlagBits2::eTransferWrite,
         .buffer = buffer.Handle(),
@@ -1143,7 +1154,7 @@ BufferCache::BufferCache(const Vulkan::Instance& instance_, Vulkan::Scheduler& s
       stream_buffer{instance, scheduler, MemoryUsage::Stream, UboStreamBufferSize},
       download_buffer{instance, scheduler, MemoryUsage::Download, DownloadBufferSize},
       device_buffer{instance, scheduler, MemoryUsage::DeviceLocal, DeviceBufferSize},
-      gds_buffer{instance, scheduler, MemoryUsage::Stream, 0, AllFlags, DataShareBufferSize},
+      gds_buffer{instance, scheduler, MemoryUsage::DeviceLocal, 0, AllFlags, DataShareBufferSize},
       bda_pagetable_buffer{instance, scheduler, MemoryUsage::DeviceLocal,
                            0,        AllFlags,  BDA_PAGETABLE_SIZE} {
     Vulkan::SetObjectName(instance.GetDevice(), gds_buffer.Handle(), "GDS Buffer");
@@ -1153,7 +1164,8 @@ BufferCache::BufferCache(const Vulkan::Instance& instance_, Vulkan::Scheduler& s
     memory_tracker = std::make_unique<MemoryTracker>(tracker);
 #include "t32_pc_bank.inc"
 
-    std::memset(gds_buffer.mapped_data.data(), 0, DataShareBufferSize);
+    // Initialization is ordered on the GPU; DeviceLocal has no CPU mapping.
+    gds_buffer.Fill(0, DataShareBufferSize, 0);
 
 #if ME1_HOST_IMPORT_BUFFERS
 #ifdef __SWITCH__
@@ -1439,6 +1451,16 @@ void BufferCache::FillBuffer(VAddr address, u32 num_bytes, u32 value, bool is_gd
         const auto [buffer, offset] = ObtainBuffer(address, num_bytes, true);
         return buffer;
     }();
+    if (is_gds) {
+        scheduler.EndRendering();
+        const vk::MemoryBarrier2 barrier{
+            .srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,
+            .srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,
+            .dstStageMask=vk::PipelineStageFlagBits2::eTransfer,
+            .dstAccessMask=vk::AccessFlagBits2::eTransferWrite};
+        scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{
+            .memoryBarrierCount=1, .pMemoryBarriers=&barrier});
+    }
     buffer->Fill(buffer->Offset(address), num_bytes, value);
 }
 
@@ -1481,7 +1503,7 @@ void BufferCache::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, 
     const vk::BufferMemoryBarrier2 buf_barriers_before[2] = {
         {
             .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
-            .srcAccessMask = vk::AccessFlagBits2::eMemoryRead,
+            .srcAccessMask = vk::AccessFlagBits2::eMemoryRead | vk::AccessFlagBits2::eMemoryWrite,
             .dstStageMask = vk::PipelineStageFlagBits2::eAllCommands,
             .dstAccessMask = vk::AccessFlagBits2::eTransferWrite,
             .buffer = dst_buffer.Handle(),
@@ -2054,7 +2076,7 @@ void BufferCache::WriteDataBuffer(Buffer& buffer, VAddr address, const void* val
     const auto cmdbuf = scheduler.CommandBuffer();
     const vk::BufferMemoryBarrier2 pre_barrier = {
         .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
-        .srcAccessMask = vk::AccessFlagBits2::eMemoryRead,
+        .srcAccessMask = vk::AccessFlagBits2::eMemoryRead | vk::AccessFlagBits2::eMemoryWrite,
         .dstStageMask = vk::PipelineStageFlagBits2::eTransfer,
         .dstAccessMask = vk::AccessFlagBits2::eTransferWrite,
         .buffer = buffer.Handle(),

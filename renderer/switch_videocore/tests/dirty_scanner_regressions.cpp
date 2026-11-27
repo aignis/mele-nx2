@@ -882,12 +882,34 @@ void test_general_shaderwrite_barriers(Env& e) {
 
 } // namespace
 
+static void test_device_local_gds(Env& env) {
+ env.on_gpu([&]{
+  auto& bc=env.rasterizer->GetBufferCache();
+  auto* src=reinterpret_cast<u32*>(env.arena_base+0x00c00000);
+  *src=0x76543210;env.rasterizer->InvalidateMemory(reinterpret_cast<VAddr>(src),4);
+  bc.CopyBuffer(48,reinterpret_cast<VAddr>(src),4,true,false);
+  check(env.rasterizer->ReadDataFromGds(48)==0x76543210,"guest to GDS mismatch");
+  bc.CopyBuffer(env.arena_base+0x00c01000,48,4,false,true);
+  check(bc.GetGdsBuffer()->usage==VideoCore::MemoryUsage::DeviceLocal,"GDS is not device local");
+  check(env.rasterizer->ReadDataFromGds(0)==0,"GDS init not zero");
+  bc.FillBuffer(16,8,0x1234abcd,true);
+  check(env.rasterizer->ReadDataFromGds(16)==0x1234abcd,"GDS fill/readback mismatch");
+  check(env.rasterizer->ReadDataFromGds(17)==0xcd1234ab,"GDS unaligned readback mismatch");
+  bc.CopyBuffer(32,16,4,true,true);
+  check(env.rasterizer->ReadDataFromGds(32)==0x1234abcd,"GDS to GDS mismatch");
+ });
+ auto copied=env.readback_buffer(env.arena_base+0x00c01000,4);
+ u32 value;std::memcpy(&value,copied.data(),4);check(value==0x76543210,"GDS to guest mismatch");
+ puts("PASS device_local_gds_init_fill_copy_readback");
+}
+
 int main() {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     std::setvbuf(stderr, nullptr, _IONBF, 0);
     try {
         T8::Diag::options[T8_DIAG_HASH]=T8_HASH_SCOPED;
         Env env;
+        test_device_local_gds(env);
         test_b1_case1(env);
         test_b1_case2(env);
         test_b2_case1(env);
