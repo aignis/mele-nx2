@@ -158,10 +158,12 @@ __attribute__((weak)) int lift_threads_sample_cpu(char *buf, size_t cap, int fin
     (void)buf; (void)cap; (void)final; return 0;
 }
 int lift_profile_sample(uint64_t tick, int final) {
-    char payload[4096] = {0}, cpu_buf[512] = {0}, clocks[160] = {0}, line[5120];
+    char payload[4096] = {0}, cpu_buf[512] = {0}, clocks[160] = {0}, vkpc[128] = {0}, line[5120];
 #ifdef __SWITCH__
     extern void lift_perf_clock_format(char *, size_t) __attribute__((weak)); if(lift_perf_clock_format) lift_perf_clock_format(clocks,sizeof clocks);
 #endif
+    extern void lift_vkpc_format(char *, size_t) __attribute__((weak));
+    if(lift_vkpc_format)lift_vkpc_format(vkpc,sizeof vkpc);
     if (__atomic_exchange_n(&sample_lock, 1, __ATOMIC_ACQUIRE)) return 0;
     if (profile_final || !session_active) { unlock(&sample_lock); return 0; }
     if (final) profile_final = 1;
@@ -176,10 +178,10 @@ int lift_profile_sample(uint64_t tick, int final) {
         if (n > 0) payload[n] = 0;
         int cn = lift_threads_sample_cpu(cpu_buf, sizeof cpu_buf, final);
         if (cn <= 0 || (size_t)cn >= sizeof cpu_buf) cpu_buf[0] = 0;
-        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s\n",
+        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s%s%s\n",
                            session_build, session_run, (unsigned long long)tick, (unsigned long long)seq,
                            lift_telemetry_errno(), 0, n < 0, final, payload,
-                           cpu_buf[0] ? " " : "", cpu_buf, clocks);
+                           cpu_buf[0] ? " " : "", cpu_buf, clocks, vkpc[0] ? " " : "", vkpc);
         if (len > 0 && (size_t)len < sizeof line) ok = lift_session_append_profile(line, (unsigned long)len, final);
     }
     unlock(&sample_lock); return ok;
