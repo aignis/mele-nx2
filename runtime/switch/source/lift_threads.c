@@ -843,6 +843,9 @@ int me1_thread_metadata(const char *name,const uint64_t *a,uint64_t *out) {
  if(!(init||destroy||setdetach||getdetach||setparam||getparam||setaff||getaff||setprio||getprio||setsched||getsched))return 0;
  uint64_t rdi=a[5],rsi=a[4],rdx=a[3],error=name[0]=='p'?22u:0x80020016u;
  lift_mutex_lock(&thread_lock);int *priority=NULL;uint64_t *affinity=NULL;
+#if defined(__SWITCH__) && defined(LIFT_T73_SIX_CORE)
+ Handle aff_handle=0;int aff_ideal=-1;uint64_t aff_mask=0;
+#endif
  if(attr) {
   if(!meta_range(rdi,8)){*out=error;goto done;}
   GuestThreadAttr *slot=NULL,*free_slot=NULL;
@@ -858,9 +861,6 @@ int me1_thread_metadata(const char *name,const uint64_t *a,uint64_t *out) {
   int idx=(int)rdi-1;if(idx<0 || idx>=THREAD_MAX || g_threads[idx].state==TH_FREE){*out=error;goto done;}
   priority=&g_threads[idx].ps4_priority;affinity=&g_threads[idx].ps4_affinity;
  }
-#if defined(__SWITCH__) && defined(LIFT_T73_SIX_CORE)
- Handle aff_handle=0;int aff_ideal=-1;uint64_t aff_mask=0;
-#endif
  if(setprio)*priority=(int)rsi;
  if(setaff){
   *affinity=rsi;
