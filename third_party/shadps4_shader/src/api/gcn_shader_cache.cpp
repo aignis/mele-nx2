@@ -31,7 +31,7 @@ namespace {
 constexpr u32 kMagic = 0x534E4347; // "GCNS"
 // Bump when the serialized layout below changes without a source change elsewhere.
 #define GCN_SHADER_CACHE_FORMAT "3"
-constexpr u32 kFormatVersion = 10; // 2: Info::uses_guest_memory, 3: Info::null_image_reads,
+constexpr u32 kFormatVersion = 11; // 2: Info::uses_guest_memory, 3: Info::null_image_reads,
                                    // 4: Info::zeroed_write_lanes,
                                    // 5: Info::unpredicated_wave_regions / per_subgroup_lane_ops,
                                    // 6: Info::per_lane_ends (u4-graphics) or Info::image_tables,
@@ -50,7 +50,7 @@ constexpr char kCacheId[] = GCN_BUILD_ID "-f" GCN_SHADER_CACHE_FORMAT;
 static_assert(sizeof(InfoPersistent) == 8696, "update gcn_shader_cache.cpp for InfoPersistent");
 // [me1-sw2] size tripwire disabled for the Windows/MSVC-ABI validation build
 // static_assert(sizeof(Info) == 9128, "update gcn_shader_cache.cpp for Info");
-static_assert(sizeof(StageSpecialization) == 1536, "update gcn_shader_cache.cpp for StageSpecialization");
+static_assert(sizeof(StageSpecialization) == 1544, "update gcn_shader_cache.cpp for StageSpecialization");
 // [me1-sw2] size tripwire disabled for the Windows/MSVC-ABI validation build
 // static_assert(sizeof(gcn_shader) == 11208, "update gcn_shader_cache.cpp for gcn_shader");
 static_assert(std::is_trivially_copyable_v<RuntimeInfo>);
