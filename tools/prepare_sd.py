@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
-"""Windows GUI / CLI SD preparer. Only sealed NRO54 reuse is supported.
+"""Windows GUI / CLI ME1 SD preparer, T583.
 
-Windows: python tools/prepare_sd.py (GUI), or --cli with Linux paths.
-All backend inputs/output must be under /home/icasula. Windows dump/imagepack stages run natively; build and B1 gates run in Ubuntu.
-No FTP. Supported edition: ME1 CUSA19500 A0100, LTCG-BioGame.elf.
+GUI: scripts/prepare-sd.cmd
+CLI: scripts/prepare-sd.cmd --cli --dump V:/path/to/dump --destination V:/new/package
+     --go "C:/Program Files/Go/bin/go.exe"
+Resources only: --cli --check-resources (does not generate a package).
+Dump, destination and Go use Windows paths. Resources, receipt and backend use
+Linux paths in Ubuntu. Windows runs extraction/imagepack/verification/filelist;
+WSL rebuilds the NRO with that filelist using sealed B1/VideoCore from NRO54.
+Only ME1 CUSA19500 A0100 LTCG-BioGame.elf is supported. Other editions block.
+Copy only the completed package's sd/ contents to SD. No automatic FTP.
+Shaders currently compile on the console; offline loading is pending a separate
+runtime capability, and vkpc is never treated as portable.
 """
 import argparse
 import hashlib
