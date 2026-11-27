@@ -1,0 +1,10 @@
+start
+A fence done
+B_BLOCKED
+B_RESET_OK
+B_SET_OK
+concurrent fatal preserves previous observation PASS
+T577_PROGRESS stream=0 queue=1 submit=2 id=4096 graphics=0000000000000101 compute=0000000000000000 observed_ns=110792357857424 lower_bound=1 culprit_proof=0 scope=dispatch_or_complete_render_pass
+T577_COST stream=0 capacity=4096 published=4096 saturated=1 init_ns=4499794 record_ns=4665226 poll_ns=24371701 polls=68081 errors=0
+
+PASS

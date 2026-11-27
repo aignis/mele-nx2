@@ -17,6 +17,7 @@ extern "C" uint64_t t32_pending_bytes(){return 789;}
 extern "C" uint64_t t33_active_bytes(){return 987;}
 extern "C" uint64_t t33_cached_vma(){return 654321;}
 """
+prefix='#include "'+str(r/'renderer/switch_videocore/include/t577_progress.h')+'"\n'+prefix
 test=r"""
 int main(){
  if(!lift_session_reserve("runs","0123456789abcdef0123456789abcdef",1,2))return 1;

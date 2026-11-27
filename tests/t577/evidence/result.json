@@ -1,0 +1,32 @@
+{
+  "base": "5a2b05ca",
+  "task": "T577",
+  "design": "T578 single-use VkEvent after dispatch or entire render pass; no pass split, no new submit/Finish/wait per operation",
+  "default": "T577_ENABLE=0; physical driver validation required before enabling",
+  "capture": "First 4096 eligible operations per scheduler; eight scheduler windows; no reuse/rearm; at most 64 event status checks per existing submit boundary",
+  "interpretation": "Lower bound on queue progress; never proof of culprit command; no draw-level discrimination within a render pass; graphics=0 means mixed or missing fragment hashes",
+  "PC": "Lavapipe with Khronos validation: A retained while B blocked; B advances after external release; zero VUID; concurrent fatal freezes previous observation; fatal CPU dump works after event destruction; saturation=1",
+  "cost_ns": {
+    "event_pool_init": 4499794,
+    "core_record_total_4096": 4665226,
+    "core_record_average": 1138.97119140625,
+    "status_poll_total": 24371701,
+    "status_calls": 68081,
+    "status_poll_average": 357.9809491634964
+  },
+  "cost_scope": "CPU core timing includes driver calls; excludes scheduler mutex/dispatch wrappers; no physical GPU cost claim",
+  "switch": "Three dependent TUs compile at T577_ENABLE=0 and 1 with -MD from one materialized tree; no .a update, NRO or FTP",
+  "reproduce": [
+    "python3 tests/t577/event_gate.py NEW_OUT event_probe.cpp",
+    "python3 tests/t577/event_gate.py NEW_OUT probe.cpp",
+    "FORCE_WATCHDOG=1 python3 tests/t577/event_gate.py NEW_OUT event_probe.cpp",
+    "python3 tests/t537/test_fatal.py",
+    "python3 tests/t537/test_ring.py",
+    "python3 tests/t577/build_switch.py NEW_OUT"
+  ],
+  "evidence_paths": [
+    "/home/icasula/e3-t577-pc-verified",
+    "/home/icasula/e3-t577-switch-verified"
+  ],
+  "pending": "Physical driver event nonblocking behavior and gameplay/GPU overhead; standalone PC core test does not assert full-game replay coverage"
+}
